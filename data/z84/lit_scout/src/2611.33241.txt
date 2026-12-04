@@ -1,0 +1,843 @@
+                                              OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF
+                                                      UNIT FRACTION REPRESENTATIONS
+
+
+                                                               THOMAS F. BLOOM AND WOUTER VAN DOORN
+arXiv:2611.33241v1 [math.GM] 24 Nov 2026
+
+
+
+
+                                                    Abstract. This paper gives a human-written exposition and simplification
+                                                    of proofs that were recently posted by OpenAI [17]. We prove that every
+                                                    a/b ∈ (0, 1) can be written as the sum of O(log log b) many distinct unit
+                                                    fractions. We also prove that the number of representations of 1 as the sum
+                                                    of k distinct unit fractions grows doubly exponentially in k.
+
+
+
+
+                                                                                1. Introduction
+                                              The study of unit fractions1 is one of the oldest areas in number theory. It was,
+                                           in particular, a favourite topic of Erdős and Graham, who asked many fascinating
+                                           questions concerning unit fractions. There has been great progress made on under-
+                                           standing many of these questions; see, for example, [4] for a recent survey covering
+                                           aspects of this progress that we do not address here.
+                                              In October 2026 OpenAI released hundreds of AI-generated proofs, addressing
+                                           problems from across pure mathematics. One of these papers [17] concerned unit
+                                           fractions, and resolved three questions which were asked by Erdős and Graham (in
+                                           [13], among other places). The proofs were formalised in Lean, and hence one can
+                                           verify their correctness mechanically; yet the AI-generated accompanying paper is
+                                           difficult to read, contains a lot of unnecessary material, and makes it difficult to
+                                           see what the new ideas are. We therefore thought it would be useful to present
+                                           our own exposition of these proofs, incorporating some simplifications. For more
+                                           discussion on how the proofs in this paper differ from the AI-generated proofs, see
+                                           Section 6.
+                                              In the remainder of this introduction we will briefly state the three main results;
+                                           further historical details are given in the relevant sections. These results address
+                                           problems #304, #148, and #293 respectively in the online collection of Erdős
+                                           problems [3].
+                                              The first (and, in our view, most interesting) result concerns how efficiently a
+                                           given rational number can be represented as the sum of distinct unit fractions.
+
+                                           Theorem 1. Any rational a/b ∈ (0, 1) can be written as the sum of O(log log b)
+                                           distinct unit fractions.
+
+                                              The second result concerns how many ways there are to write 1 as the sum of k
+                                           distinct unit fractions.
+
+
+                                             1
+                                               Often called Egyptian fractions, after the ancient Egyptian practice of writing all rational
+                                           numbers as the sum of unit fractions.
+                                                                                          1
+2                              T. F. BLOOM AND W. VAN DOORN
+
+
+Theorem 2. If F (k) counts how many ways 1 can be written as the sum of k
+distinct unit fractions then2
+                              log log F (k) ≫ k.
+   A similar bound holds for the number of ways of writing any fixed a/b ∈ (0, 1]
+as a sum of k distinct unit fractions. The third result concerns which denominators
+can appear in a unit fraction representation of 1.
+Theorem 3. If v(k) is the least integer n ⩾ 2 which does not appear as a denom-
+inator in any representation of 1 as the sum of k distinct unit fractions then
+                                        log log v(k) ≫ k.
+   All three bounds are, up to the implicit constants, the best possible. The com-
+plementary bounds which show this are classical and have been known at least since
+[12] if not before; we reproduce the elementary proofs in Appendix A.
+   We also note that an easy argument shows that v(k) ⩽ kF (k) + 2, and so The-
+orem 2 is an immediate consequence of Theorem 3. We also include an alternative
+direct proof of Theorem 2.
+   In the following sections we will give proofs of these three theorems, together
+with further historical remarks and context. We conclude with a brief discussion of
+the implicit constants; we have chosen to present the proofs of the main results in
+a mostly constant-free fashion, to better highlight the main ideas. In Section 6 we
+give a brief commentary on the AI-generated paper [17], and compare the proofs
+as presented here with the AI version. To keep this paper self-contained we have
+also reproduced some existing arguments from the literature in Appendix A.
+Acknowledgements. TB is a Royal Society University Research Fellow. Chat-
+GPT Astra was used in the early stages to help explain the proofs in [17]. This
+paper was entirely written by the authors.
+
+                   2. Efficient unit fraction representations
+    It has long been known that every positive rational number can be written as the
+sum of distinct unit fractions; this can be proved with a simple greedy algorithm,
+as noted by Fibonacci in the 13th century. Although this provides a finite number
+of summands, it is often far from the most efficient representation. For example,
+the greedy algorithm applied to 641/796 writes it as the sum of 13 distinct unit
+fractions, of which the largest denominator has 1348 digits, when in fact there is a
+much more efficient representation in
+                            641    1 1       1    1      1
+                                = + +          +     +
+                            796    2 4 20 199 3980
+which uses only 5 unit fractions.
+    For a/b ∈ (0, 1) the greedy algorithm terminates in at most a steps, although
+it is conjectured (first by Schinzel in [19]) that 3 unit fractions already suffice as
+long as b is sufficiently large in terms of a. The most notable special case of this is
+the Erdős-Straus conjecture that 4/b can be written as the sum of 3 distinct unit
+
+   2In this paper we make frequent use of Vinogradov notation ≫, which means the inequality
+holds up to an absolute multiplicative constant. In other words, f ≪ g is equivalent to f = O(g).
+We also use the convention that we interpret log x = 1 whenever x < e, to ensure that e.g. log log b
+remains strictly positive for all integers b ⩾ 1.
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                        3
+
+
+fractions for all b ≥ 3. Here we are instead concerned with the dependence on the
+denominator b.
+   This question first appeared in the literature in a paper of Erdős [12], and it
+was later popularised further by Erdős and Graham [13]. For any 1 ⩽ a < b define
+N (a, b) to be the smallest k such that a/b can be written as the sum of k distinct
+unit fractions, and let N (b) be the maximum of N (a, b) over all 1 ⩽ a < b.
+                                               log b
+   The first non-trivial bound of N (b) ≪ log log  log b was proved by de Bruijn (as
+reported in [12], although this was never published). Erdős [12] provided both a
+lower bound as well as an improved upper bound, and showed
+                                                     log b
+                             log log b ≪ N (b) ≪             .
+                                                   log log b
+The lower bound is attained by b−1 b , which we will prove in Appendix A. The upper
+                                                  √
+bound was later refined by Vose [24] to N (b) ≪ log b, and AI-generated proofs [8]
+recently improved this to N (b) ≪ (log log b)2 . Before turning to the proof of the
+optimal N (b) ≪ log log b, we will describe the existing strategy for obtaining upper
+bounds, as pioneered by Erdős [12] and used in all other works on the topic since.
+   To begin, we note that thanks to a theorem of Takenouchi [22] (proved in Ap-
+pendix A), any representation as a sum of k unit fractions can be converted into a
+sum of k distinct unit fractions. This elementary fact, often overlooked in papers
+on this topic, is simple to prove, but makes investigating N (b) significantly simpler,
+as we can ignore the distinct denominators requirement.
+
+2.1. Practical numbers. A positive integer n is k-practical if every positive in-
+teger smaller than n can be written as the sum of at most k divisors of n. This
+definition is due to Srinivasan [21], although Fibonacci used them in his study of
+unit fractions in the 13th century.
+    To see why these are useful in the context of unit fractions, let ab ∈ (0, 1) be given.
+We then choose a practical number n > b and let m be such that m          n ⩽ b <
+                                                                                 a    m+1
+                                                                                        n .
+As n is assumed to be k-practical, we can write both m < n and an − bm < b < n
+as sums of divisors of n, say m = u1 + · · · + ur and an − bm = v1 + · · · + vs , where
+r, s ⩽ k. With this, we write
+                   a   m an − bm
+                     =    +
+                   b   n          bn
+                       u1 + · · · + ur    v1 + · · · + vs
+                     =                 +
+                             n                 bn
+                         1               1          1              1
+                     =       + ··· +         +           + ··· +
+                       n/u1            n/ur     bn/v1            bn/vs
+as a sum of at most 2k unit fractions. (Note the ui and vj being divisors of n is
+essential to ensure that all denominators are integers.)
+   This means that one strategy for obtaining good upper bounds for N (b) is to
+identify an infinite sequence of practical numbers, in which k is small as a function
+of n. For example, Erdős [12] used that n! is n-practical. The improved upper
+bounds of Vose [24] and the recent AI-generated proofs [8] follow this strategy,
+constructing ad hoc practical sequences which require fewer summands.
+   The key observation to improve on this strategy is the simple one that we did
+not need to write m, say, as the sum m = u1 + · · · + ur where the ui are divisors of
+4                          T. F. BLOOM AND W. VAN DOORN
+
+
+n; it would suffice to write
+                                        u1         ur
+                                   m=      + ··· +    ,                             (1)
+                                        w1         wr
+where the ui are still divisors of n, but the denominators wi can be arbitrary.
+In other words, it suffices to write every m < n as the sum of a small number of
+fractions whose numerators are divisors of n. (One could call such n semipractical.)
+    Perhaps surprisingly, with this relaxed notion of semipracticality, the number of
+summands required for sufficiently small m < n can be bounded by an absolute
+constant, even for simple sequences such as the factorials or the sequence of lowest
+common multiples. The proof writes m as a sum of primes p using Vinogradov’s
+theorem, and then uses ideas from sum-product theory to find smooth integers that
+add up to a multiple of p. Taken together, they lead to an expression in the form
+of (1). (Although this constitutes a fairly simple combination of known results,
+this idea of using finite field sum-product results to elevate additive representations
+using primes to additive representations using fractions with a particular structure
+is, we believe, both new and delightful.)
+    There is one slight wrinkle, which is that the number of summands required to
+write m is only O(1) if the integer m is small; this√means that this strategy only
+produces an efficient representation for a/b if a ⩽ b, say. For general a < b we
+begin by subtracting unit fractions following a greedy algorithm to reduce to this
+case.
+
+2.2. Proof of Theorem 1. We start by reminding the reader      Q       of some classical
+concepts from analytic number theory. We write P (y) = p⩽y p for the product
+of all primes at most y. An application of Mertens’ first theorem then implies
+P (y) ⩽ eO(y) , which is sufficient for our purposes. An integer n is y-smooth if every
+prime dividing n is ⩽ y, and it is squarefree if it is not divisible by any square > 1.
+   We require the following sum-product result, which was proved by Hart and
+Iosevich [15].
+
+Lemma 4. If A ⊆ Fp satisfies |A| ⩾ p3/4 then F∗p ⊆ AA + AA. In particular
+−1 ∈ AA + AA.
+
+   For our purposes weaker results would also suffice: for example, that there exists
+some c > 0 such that if |A| ⩾ p1−c then −1 can be written as the sum and product
+of O(1) many elements from A. There are a number of results of this type; perhaps
+the first appeared in a paper of Glibichuk [14]. (Such results can also be quickly
+deduced from earlier work, such as the sum-product result of Bourgain, Katz, and
+Tao [5], or from exponential sum estimates of Vinogradov [23].)
+   We wish to apply Lemma 4 with A being the set of squarefree y-smooth numbers
+(so that every element of A divides P (y)), but it is hard to prove |A (mod p)| ⩾ p3/4
+for all primes p in the range we are considering. Fortunately, it suffices to show
+that this inequality holds for almost all primes, which can be established via a short
+elementary argument.
+
+Lemma 5. For all except x3/4+o(1) many primes p ⩽ x there exist squarefree
+O(log x log log x)-smooth integers u1 , v1 , u2 , v2 with
+
+                               u1 v1 + u2 v2 ≡ −1   (mod p).
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                        5
+
+
+Proof. Let x be given and define y = C log x log log x for a sufficiently large constant
+C. With A the set of squarefree y-smooth integers, we then find
+                                 |A| = 2π(y) ⩾ 2x3/4 ,
+where the final inequality holds if C is sufficiently large. By Lemma 4 it suffices to
+bound the number of primes p ⩽ x such that |A (mod p)| < p3/4 .
+   Let Q be the set of such primes and consider the number of triples (a, b, p) where
+a ̸= b ∈ A, p ∈ Q and a ≡ b (mod p). On one hand, since 0 < |a − b| ⩽ P (y), the
+integer |a − b| has at most y distinct prime factors, so the number of such triples is
+               2
+trivially ⩽ |A| y.
+   On the other hand, if p ∈ Q then A occupies < p3/4 ⩽ x3/4 residue classes so
+there are at least
+                                  2
+                               |A|                2
+                                    − |A| ≫ |A| /x3/4
+                               x3/4
+distinct a, b ∈ A whose difference is divisible by p. Hence, the number of such
+                    2
+triples is ≫ |Q| |A| /x3/4 . Comparing the upper and lower bounds implies
+                               |Q| ≪ x3/4 y = x3/4+o(1)
+as claimed.                                                                           □
+
+   We can now prove the main lemma establishing the kind of semipracticality
+condition mentioned above: all small integers can be written as the sum of O(1)
+many fractions with smooth numerators.
+   This problem does not appear to have been considered before; it should be
+compared to the problem of writing integers as the sum of few smooth numbers
+(in other words, insisting the denominators be 1). For example, Balog and Sárközy
+[1] proved
+         √ that all m can be written as the sum of 3 integers, each of which is
+exp(O( log m log log m))-smooth. At the much stronger level of smoothness we
+require, namely O(log m log log m), no O(1) bound on the number of summands
+is possible, since there are only mo(1) integers ⩽ m which are this smooth. The
+flexibility of allowing arbitrary denominators is therefore essential.
+Lemma 6. Every integer m ⩾ 1 can be written as the sum of at most 10 fractions
+of the shape uv/w where u, v, w ⩾ 1 are positive integers, and u and v are squarefree
+and O(log m log log m)-smooth.
+Proof. By increasing the constants in the O(·) notation as necessary, and using an
+extra summand of +1 for even integers, it suffices to prove that every sufficiently
+large odd integer m can be written as the sum of 9 such fractions.
+   Call a prime p ⩽ m good if it satisfies the conclusion of Lemma 5, and bad
+otherwise. By Vinogradov’s theorem [23] every large odd integer m can be written
+                                              2
+as the sum of three primes in at least ≫ (logmm)3 many ways. Since there are at most
+m3/4+o(1) many bad primes, the number of such representations of m involving a
+bad prime is ≪ m7/4+o(1) . Hence, provided m is large enough, there exists a
+representation m = p1 + p2 + p3 where all pi are good.
+   By the definition of a good prime there exists, for 1 ⩽ i ⩽ 3, squarefree
+                                    (i) (i)
+O(log m log log m)-smooth integers uj , vj such that
+                              (i) (i)   (i) (i)
+                             u1 v1 + u2 v2 + 1 = pi wi
+6                           T. F. BLOOM AND W. VAN DOORN
+
+
+for some wi ⩾ 1. We then finish the proof by writing
+                                         3
+                                                                            !
+                                                      (i) (i)     (i) (i)
+                                         X        u1 v1  u v    1
+                 m = p1 + p2 + p3 =                     + 2 2 +                 .         □
+                                          i=1
+                                                    wi     wi   wi
+
+    Note that, at the cost of replacing the constant 10 by some larger unspecified
+O(1), the full strength of Vinogradov’s theorem is not needed; it would suffice to
+know that, given any fixed set of primes with positive relative density, every large
+integer is the sum of O(1) many primes from this set. This in turn can be established
+using elementary methods, such as Schnirelmann’s elementary argument coupled
+with Brun’s sieve [18].
+    We may now prove Theorem 1. We first prove this in the special case when the
+numerator is small, in which case the proof follows along similar lines to the earlier
+strategy with practical numbers. After this we use a simple greedy algorithm to
+reduce to the case of small numerator, completing the proof of Theorem 1.
+                         √
+Lemma 7. If 1 ⩽ a ⩽ b then a/b can be written as the sum of O(log log b) many
+unit fractions.
+                      √
+    The bound a ⩽ b is not particularly special here; the same argument would
+work for a ⩽ b1−c for any c > 0, with the implicit constants depending on c.
+                                  √
+Proof. Let a/b with 1 ⩽ a ⩽ b and b sufficiently large be given and write y =
+c log b. Here, c√> 0 is a sufficiently small constant so that, by defining N = P (y)2 ,
+we have N < b. We also let B be the largest integer m for which the smoothness
+parameter O(log m log log m) from Lemma 6 is at most y. With these definitions,
+Lemma 6 then implies that every m ⩽ B can be written as the sum of at most 10
+fractions, each of whose numerator divides N .
+    By definition of B we get log B ≫ logloglogb b . That is, there exists a k = O(log log b)
+such that b ⩽ B k . We now write
+                                        aN B k = bd + e
+where 0 ⩽ e < b ⩽ B k . Since aN < b we also have 0 ⩽ d < B k . Writing d and e in
+base B we therefore have, for some di , ei ∈ [0, B),
+                              X                   X
+                          d=     di B i and e =      ei B i ,
+                                  i<k                       i<k
+
+whence
+                  a    d       e      X di       X    ei
+                    =      +        =          +            .
+                  b   N Bk   bN B k    N B k−i     bN B k−i
+                                                i<k               i<k
+
+Since di < B, it follows from Lemma 6 that di can be written as the sum of at most
+10 fractions uj vj /wj with uj vj dividing N , so that
+                   di      X uj vj        X         1
+                     k−i
+                         =          k−i
+                                        =          k−i /(u v )
+                                                               ,
+                  NB       j
+                             wj N B       j
+                                            wj N B        j j
+
+
+where the wj N B k−i /(uj vj ) are all positive integers. As this holds for all 0 ⩽ i < k,
+as well as for all the ei , we conclude that a/b is the sum of at most 20k ≪ log log b
+many unit fractions.                                                                    □
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                        7
+
+
+Proof of Theorem 1. By Takenouchi’s theorem (Theorem 8) it suffices to write a/b
+as the sum of O(log log b) many
+                              √ unit fractions that are not necessarily distinct.
+Lemma 7 does the job if a ⩽ b. To reduce to this case, we subtract unit fractions
+greedily: let a/b = a0 /b0 and, for i ⩾ 1, choose xi ⩾ 2 such that
+                                 1    ai−1      1
+                                    ⩽      <        ,
+                                 xi   bi−1   xi − 1
+and let
+                       ai = ai−1 xi − bi−1        and    bi = bi−1 xi ,
+so that ai /bi = ai−1 /bi−1 − 1/xi .
+   Note that the choice of xi ensures that ai < ai−1 (so this process terminates in
+at most a steps). We√continue until either ar /br = 0, or br ⩾ b2 . At this point we
+have ar ⩽ a ⩽ b ⩽ br , and hence Lemma 7 represents ar /br with O(log log br )
+many unit fractions.
+   The total number of unit fractions required for a/b is
+                                   ≪ r + log log br .
+To bound br note that xi = ⌈bi−1 /ai−1 ⌉ ⩽ bi−1 , and so bi ⩽ b2i−1 . In particular,
+since r is minimal such that br ⩾ b2 , we have br ⩽ b2r−1 < b4 .
+   To bound r, note that if yi = ai /bi then
+                                   1             yi−1      2
+                     yi = yi−1 −      < yi−1 −          < yi−1 ,
+                                   xi          yi−1 + 1
+                                   i−1
+and hence by induction yi < 2−2      for all i ⩾ 1. (For i = 1 note that a1 /b1 < 1/2
+since either a/b < 1/2 or if a/b ⩾ 1/2 then x1 = 2 and a1 /b1 = a/b − 1/2 < 1/2.)
+If we have not halted with yi = 0 then yi ⩾ 1/bi , and hence
+                                          i−1
+                                         22       ⩽ bi                              (2)
+                                              4
+for all i ⩾ 0. Recalling the bound br < b we deduce that r ≪ log log br ≪ log log b,
+and the proof is complete.                                                        □
+
+           3. Counting unit fraction representations of unity
+  Let F (k) be the number of solutions to
+                                         1          1
+                                   1=       + ··· +
+                                         x1         xk
+where 1 ⩽ x1 < · · · < xk are distinct integers. It is a folklore observation (recorded
+in the introduction to [16], for example) that F (k) satisfies F (k) ⩽ F (k + 1) for all
+k ⩾ 3; this can be seen by noting that the map on ordered tuples
+            (x1 < · · · < xk ) 7→ (x1 < · · · < xk−1 < xk + 1 < xk (xk + 1))
+is injective and preserves the property of reciprocals summing to 1, since
+                               1     1      1
+                                 =      +         .
+                               x   x + 1 x(x + 1)
+  It is a classical fact that F (k) is finite, and in fact grows at most doubly expo-
+nentially in k, i.e.
+                                   log log F (k) ≪ k.                             (3)
+8                         T. F. BLOOM AND W. VAN DOORN
+
+
+(We prove this in Appendix A.) There has been some work on improving the implicit
+constants in this upper bound; the best current bounds are proved by Elsholtz and
+Planitzer [11]. Until recently the best lower bound available was
+                                                    k
+                                log log F (k) ≫         ,
+                                                  log k
+proved by Konyagin [16]. A comparable lower bound for the counting problem in
+which we restrict to only odd denominators was proved by Elsholtz [10].
+   In this section we prove Theorem 2, which gives the improved lower bound
+                                  log log F (k) ≫ k.
+By (3) this is optimal up to the implicit constants. One way to prove this lower
+bound is as an immediate consequence of the bound in Theorem 3, thanks to the
+simple observation that
+                                         v(k) − 2
+                                 F (k) ⩾          .
+                                            k
+Indeed, this inequality holds since, by definition of v(k), all integers in [2, v(k))
+occur in at least one of the k-tuples counted by F (k). In the rest of this section
+we will give an alternative proof which couples Theorem 1 with the strategy of
+Konyagin.
+
+3.1. Konyagin’s strategy. The idea of Konyagin’s proof is as follows. Using
+elementary identities he writes 1 as the sum of k − 1 distinct unit fractions, where
+one denominator n has many divisors. This is useful since, if d | n with d < n, then
+                                1     1      1
+                                  =      +                                         (4)
+                                n   n + d n + nd2
+where the denominators on the right-hand side are distinct. Inserting this repre-
+sentation yields a representation of 1 as the sum of k unit fractions; there may
+be duplication of one of the new denominators with one of the unchanged k − 2
+denominators, but this can only happen for at most 2(k − 2) many d. This implies
+                            F (k) ⩾ τ (n) − 1 − 2(k − 2).
+To give a good lower bound for F (k) it therefore suffices to find a single represen-
+tation of 1 as a sum of k − 1 distinct unit fractions, in which one denominator has
+many divisors.
+    Konyagin used a series of elementary identities to find, for many k and any
+m ≪ 3k , a representation of 1 as the sum of k − 1 unit fractions, where one
+denominator is divisible by 2m +1. He then used the elementary inequality (for odd
+m) τ (2m + 1) ⩾ 2τ (m)−1 . The proof concludes by choosing m as the product of the
+first O(k/ log k) odd primes, so that m ≪ 3k as required, and log τ (m) ≫ k/ log k.
+Combining these facts yields
+                                                                    k
+               log log F (k) ≫ log log τ (2m + 1) ≫ log τ (m) ≫         .
+                                                                  log k
+   A variant of this strategy (with 2n +1 replaced by 2n −1, and a different set of el-
+ementary identities) was used by Elsholtz [10] to prove a lower bound of comparable
+strength even if we restrict to odd denominators.
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                        9
+
+
+3.2. The new bound. To obtain the new bound we use exactly the strategy
+above, except that the initial unit fraction decomposition is obtained by applying
+Theorem 1 to Q−1Q , where Q is a primorial (and hence has many divisors) – adding
+1/Q to this representation yields a representation of 1 as the sum of O(log log Q)
+unit fractions where one denominator has many divisors.
+
+Proof of Theorem 2. Let Q be the product of the first r odd primes, so that log log Q ≪
+log r. By Theorem 1 we can write Q−1
+                                   Q as the sum of O(log r) many unit fractions.
+By adding 1/Q we obtain a representation of 1 as the sum of k = O(log r) unit
+fractions, in which one denominator is Q.
+   These denominators may not be distinct (as Q could appear twice) but applying
+Theorem 8 produces a representation of 1 as the sum of k distinct unit fractions
+in which one denominator is divisible by Q. By the argument surrounding (4) we
+deduce that
+                       F (k + 1) ⩾ τ (Q) − 1 − 2(k − 1) ≫ 2r ,
+since Q has 2r divisors. It follows that
+                        log log F (k + 1) ⩾ log r − O(1) ≫ k.
+This bound does not apply for all k, but it does provide, for any r ⩾ 1, some
+k = O(log r) for which it holds. The monotonicity property F (k) ⩽ F (k + 1)
+completes the proof for all k.                                              □
+
+                    4. The smallest missing denominator
+   In this section we discuss Theorem 3; this states that, if v(k) is the smallest
+integer ⩾ 2 which does not appear in any representation of 1 as the sum of k
+distinct unit fractions, then
+                                  log log v(k) ≫ k.                              (5)
+The study of v(k) was initiated by Erdős and Graham [13], who noted that the
+bound v(k) ≫ k! should follow from the work of Bleicher and Erdős [2], but spec-
+ulated that the stronger lower bound of (5) may hold.
+   The upper bounds log log F (k) ≪ k and v(k) ⩽ kF (k) + 2, as noted in the
+previous section, imply that log log v(k) ≪ k, so (5) is, up to constants, the best
+possible bound. The first serious investigation of v(k) after [13] was undertaken by
+van Doorn and Tang [9], who proved log v(k) ≫ k 2 .
+
+Proof of Theorem 3. By [9, Lemma 2.1] it suffices to prove that for any b, there is
+a representation of 1 with O(log log b) many distinct unit fractions, including b as
+a denominator.
+   This is equivalent to representing b−1
+                                        b as the sum of O(log log b) many distinct
+unit fractions, none of which are 1/b. We therefore run a similar greedy procedure
+as in the proof of Theorem 1, where we assume b ⩾ 7 without loss of generality.
+Let y0 = (b − 1)/b − 1/2 − 1/3, so that y0 < 1/6, and while yi−1 > 0 choose xi ⩾ 7
+minimal such that xi ̸= b and 1/xi ⩽ yi−1 , and let yi = yi−1 − 1/xi .
+   Note that, by minimality,
+                                1              1
+                                   ⩽ yi−1 <
+                                xi          xi − 2
+10                             T. F. BLOOM AND W. VAN DOORN
+
+
+(the −2 instead of −1 is because we may have to skip the denominator b). Therefore
+                                      1             yi−1        2
+                        yi = yi−1 −      < yi−1 −           < 2yi−1 .
+                                      xi          2yi−1 + 1
+By induction it follows that log log(1/yi ) ≫ i for all i ⩾ 1. Similarly, since
+                          1                 1         2        1
+                              ⩽ yi = yi−1 −    <             ⩽
+                         xi+1               xi   xi (xi − 2)   xi
+we also have xi < xi+1 , so the denominators xi are all distinct.
+   We continue this procedure for r steps until either yi = 0 for some i ⩽ r or
+yr < 1/b. Since log log(1/yi ) ≫ i the latter occurs for some r = O(log log b). If
+some yi = 0 for i ⩽ r then we are done, having represented b−1    b as the sum of
+O(log log b) distinct unit fractions, none of which are 1/b.
+   Otherwise
+                         b−1      1 1       1          1
+                                = + +         + ··· +     + yr
+                            b     2 3 x1              xr
+where 2 < 3 < x1 < · · · < xr are distinct denominators, none of which are b. If
+bi = bi−1 xi then yi is a fraction with denominator bi , and
+                                                −1
+                                      xi − 2 < yi−1 ⩽ bi−1
+and hence (assuming b ⩾ 2) we have xi ⩽ 2bi−1 , whence bi ⩽ 2b2i−1 . It follows that
+                                                       r
+                                           br ⩽ O(b)2 ,
+and hence by Theorem 1 the remainder yr can be written as the sum of
+                           ≪ log log br ≪ r + log log b ≪ log log b
+distinct unit fractions. Since yr < 1/b and yr < 1/xr < 1/xi for all i ⩽ r none of
+the denominators in this representation of yr can be b or any xi , and hence we have
+written b−1
+          b as the sum of O(log log b) distinct unit fractions, none of which are 1/b
+as required.                                                                       □
+
+                                5. On explicit constants
+    Even though Theorem 1, 2 and 3 are all optimal up to the implied constants,
+that still leaves room to determine what the correct constants should be.3
+    To this end, recall that we defined C in the proof of Lemma 5 such that, with
+y = C log x log log x, we have 2π(y) ≥ 2x3/4 . By the prime number theorem it
+follows that one can take C = 3/(4 log 2) + o(1). That is, the implicit constant in
+the smoothness parameter in Lemma 5 and 6 is 3/(4 log 2) + o(1).
+    As for Lemma 7, one can apply the prime number theorem once again to take
+the constant c in the definition of y = c log b to be 14 + o(1). This ensures that we
+                          √
+still have N = P (y)2 < b. Combining these constants we find
+                                            (log 2 + o(1)) log b
+                                 log B =                         ,
+                                                 3 log log b
+implying                                             
+                                            3
+                                 k=             + o(1) log log b.
+                                          log 2
+
+     3There is disagreement among the authors to what extent this question is interesting.
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                       11
+
+
+Since the proof of Lemma 7 uses at most 20k unit fractions, whereas the initial
+greedy reduction uses another r unit fractions (where r ⩽ logloglog2 b + O(1) by (2)),
+the total number of required fractions is at most
+                                                
+                                      61
+                       20k + r =           + o(1) log log b.
+                                     log 2
+The number of fractions needed for the greedy reduction cannot, in general, be
+improved beyond logloglog2 b + O(1) (see Appendix A for more context), but there are
+                                                             
+                                                   60
+various ways to reduce the remaining at most log     2 + o(1)   log log b fractions that
+we use, so let us very briefly comment on two of these ideas.
+   The first thing to note is that we only have to consider those a in Lemma 7 with
+a = bo(1) . One can check that this does not significantly increase the number of
+fractions needed in the greedy reduction, but it does allow us to increase c from
+1            1
+4 + o(1) to 2 + o(1) for a factor of two improvement.
+   For another factor of two improvement, recall that we wrote aN B k as bd + e in
+the proof of Lemma 7, after which d and e were written in their base B expansion
+with at most k terms each. A different strategy, with analogous definitions of B,
+N and k, starts with the greedy reduction to obtain a fraction ar /br , after which
+ar N is written as the sum of at most k terms de with d | br and e ⩽ B. Such an
+expansion is possible thanks to the fact that, by construction, br contains a divisor
+in every interval
+                 [x, bx] with x ⩽ br . Combining both of these ideas gives a final
+                 16
+result that log    2 + o(1) log log b unit fractions suffices.
+   Stronger versions of Lemma 4 or stronger results on prime numbers from multi-
+plicative or additive number theory can bring the constant down further still, but
+this would significantly lessen the elementary nature of the arguments, and it is un-
+clear if the optimal log1 2 is even achievable this way. One way to, in principle, reach
+this would be to lower the smoothness parameter from Lemma 5 to o(log x log log x).
+However, the lemma would then no longer be true as the number of such smooth
+integers ui , vi is simply insufficient to cover almost all primes. Hence, different ideas
+might be necessary in order to obtain the optimal constant.
+   Finally, we note that every proof of Theorem 1 along similar lines that gives, up
+to o(1) terms, an implied constant of c, then implies a corresponding constant of 1c
+for Theorem 2 and 3.
+
+                  6. Comparison to the AI-generated paper
+   The AI-generated paper [17] proves Theorem 1 in a different, much more elab-
+orate way; this proof occupies Sections 2-5 of that paper. After this, in Section
+6 it proves Theorem 2 using the divisor based argument we present in Section 3.
+Finally, in Sections 7 and 8 it proves Theorem 3. As we have done here, this is done
+by proving a slightly stronger form of Theorem 1 in which we find a representation
+of b−1
+     b as a sum of O(log log b) unit fractions omitting 1/b.
+   This latter proof is done by a completely different, much more elementary,
+method than it used to prove Theorem 1. This offers an alternative, and much
+simpler, route to proving Theorem 1. Some elementary preparations, in particular
+Takenouchi’s theorem and the greedy reduction process, appear in Section 2, and
+are still used; however the technical arguments of Sections 3-5 (occupying 15 pages,
+out of 33 total) are entirely redundant.
+12                        T. F. BLOOM AND W. VAN DOORN
+
+
+   Strangely, nowhere in the paper is this oddity mentioned: the AI appears to
+have found the complicated proof of Theorem 1 first, then moved on later to prove
+Theorem 3 with a different method, and not noticed that this actually provides a
+simpler proof for Theorem 1. The paper also does not make the observation that,
+since v(k) ⩽ kF (k) + 2, the lower bound for F (k) immediately follows from the
+lower bound for v(k).
+   Our proof of Theorem 1 is extracted from the simpler proof of Theorem 3 in
+[17], with some further simplifications made. (Most notably [17] employs an extra
+iterative procedure which we avoid by passing to the base-B representations in
+Lemma 7.)
+   The original complicated proof of Theorem 1 in [17] proceeds via a similar strat-
+egy: after some initial reductions with a greedy algorithm, it finds an efficient
+representation of a wide range of rationals as a sum of unit fractions. Instead of
+using the sum-product/sum of primes trick employed in the simpler proof (and in
+this paper), however, it finds such a representation using Fourier methods (closely
+related to work of Croot (see, for example, [6]) on other questions concerning unit
+fractions). This requires difficult estimates on the moments of restricted divisor
+functions and a delicate probabilistic argument. The authors of this paper have
+not yet read those sections in detail, as they seemed unnecessary for the results dis-
+cussed here (although they may well contain ideas useful for deeper investigation
+into unit fractions).
+   Reassuringly, most of the important references to earlier work do appear in [17],
+although it is often unclear which parts of its lengthy arguments appear in these
+earlier references, and which are novel. This seems to be a common flaw in the
+current generation of AI-generated papers – after listing some key references they
+launch into a lengthy proof, with no attempt made to explain which parts of the
+proof come from the cited references, and which parts are new. To be fair, the same
+criticism can be applied to many human-written papers, but it makes reading these
+AI-generated papers difficult, when the main question an expert has is ‘what are
+the new ideas’ ?
+   The main flaw of [17] (aside from the fact that almost half of its length is taken
+up with a redundant alternative proof) is its verbosity. As frequent readers of AI-
+generated mathematics are accustomed to by now, almost every proof is written in
+more detail than is required, often introducing unnecessary notation and variables.
+Easy parts of the arguments, which are standard and usually omitted in research
+papers, are gone over in unnecessary levels of detail, and paid the same attention
+as the new steps of the proof on which the entire argument rests.
+   This makes it difficult to extract what the important ideas of the proof are, and
+can be a frustrating experience for an expert. It also does not help a newcomer
+to the area, who would be better served by first encountering these ‘standard’
+arguments in another setting before seeing how they are applied here.
+   This is not meant to be a wider criticism of AI-generated proofs or expositions,
+but rather an observation of the shortcomings of [17]. The quality of AI writing
+can improve significantly after several iterative rounds of passing the AI-generated
+paper back to an AI, especially when given the specific criticisms mentioned above.
+Doubtless many or all of the simplifications and observations made in this paper
+could also be made by an AI when fed the paper [17].
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                       13
+
+
+   Nonetheless, we found the process of writing this paper and thinking how to
+simplify the proofs to help in our own understanding. While AI may be able to
+produce some exposition of these ideas, it could not have produced our exposition
+of them, which contains many personal choices: which context is relevant, which
+steps are important and novel and should be expanded, and which steps are routine
+and should be condensed.
+   The relative quality of expositions is up to the reader to decide. We hope that
+the choices we have made, and this exposition we have prepared, are helpful to
+some readers who would like to explore the fascinating world of unit fractions.
+
+                          Appendix A. Other results
+  In this appendix we gather a couple of elementary arguments that are already
+well-known in the area.
+A.1. Takenouchi’s theorem. The following was proved by Takenouchi [22, Sec-
+tions II–III].
+Theorem 8. If a/b ∈ (0, 1] is the sum of k ⩾ 3 unit fractions then it is the sum of
+k distinct unit fractions.
+   Furthermore, if it is the sum of k unit fractions, one of whose denominators is
+divisible by an odd number n, then it is the sum of k distinct unit fractions, one of
+whose denominators is divisible by n.
+Proof. Suppose
+                                 a     1          1
+                                    =     + ··· +    .
+                                 b    x1          xk
+Note that, since k ⩾ 3 and a/b ⩽ 1, any repeated denominator must be ⩾ 3. If
+xi = xj = 2y for some y ⩾ 2 then we produce a new representation using the
+identity
+                            1      1       1         1
+                              +       =        +        .
+                           2y 2y         y + 1 y(y + 1)
+If xi = xj = 2y + 1 for some y ⩾ 1 then we produce a new representation using the
+identity
+                       1        1          1           1
+                           +          =         +              .
+                    2y + 1 2y + 1        y + 1 (y + 1)(2y + 1)
+These substitutions preserve the total number of summands; they also preserve the
+property of at least one denominator being divisible by any fixed odd number n.
+   It remains to check that this procedure must terminate eventually; this follows
+from noting that the sum of the denominators strictly increases after each substi-
+tution. The sum of denominators is bounded simply because there are only finitely
+many ways of writing a/b as the sum of k unit fractions, which itself can be seen by
+induction on k, and noting that there must exist a denominator which is ⩽ kb/a. □
+A.2. Optimality. In this section we give short elementary proofs that provide
+complementary bounds for the quantities considered in this paper. The proofs here
+are probably best attributed to ‘folklore’; certainly similar arguments appear in
+both [12] and [22]. The main observation behind the bounds is the following.
+Lemma 9. If
+                                      1          1
+                                 1=      + ··· +
+                                      x1         xk
+14                             T. F. BLOOM AND W. VAN DOORN
+
+                                            k−1
+with 1 ⩽ x1 ⩽ · · · ⩽ xk then xk ⩽ k 2            .
+Proof. Note that for 0 ⩽ i < k the quantity 1 − j⩽i x1j is strictly positive and
+                                                P
+
+can be written as a rational number with denominator x1 · · · xi , where we take the
+empty product to be equal to 1. Hence,
+                          1           X 1    X 1         k
+                                  ⩽1−      =        ⩽          .
+                     x 1 · · · xi       xj       xj    xi+1
+                                           j⩽i         i<j⩽k
+
+It follows that, for all 0 ⩽ i < k,
+                                       xi+1 ⩽ kx1 · · · xi .
+By induction we then deduce that
+                                                      i−1
+                                           xi ⩽ k 2
+for all i with 1 ⩽ i ⩽ k. Taking i = k completes the proof.                                    □
+   A variant of this argument, which we leave as an illuminating exercise to the
+reader,4 proves the stronger bound that
+                                                       k
+                                            xk ⩽ c2
+where c ≈ 1.26408 is the Vardi constant, defined as
+                                                       −n
+                                          c = lim u2n
+where u1 = 1 and ui+1 = ui (ui + 1).
+   We will now discuss a couple of applications of Lemma 9. The first argument is
+from [12]: recall N (a, b) as defined in Section 2 and consider two representations
+               a     1            1          b−1−a       1          1
+                  =      + ··· +      and             =     + ··· + ,
+               b     x1          xk              b       y1         yl
+with k = N (a, b) and l = N (b − a − 1, b). By combining these and adding 1b we
+obtain
+                         1          1      1         1   1
+                     1=     + ··· +     +     + ··· + + .
+                         x1         xk     y1        yl  b
+                                                            k+l
+By applying Lemma 9 we deduce b ⩽ (k + l + 1)2                    and so
+                       k + l = N (a, b) + N (b − 1 − a, b) ≫ log log b.
+In particular, for half of all 1 ⩽ a < b we have N (a, b) ≫ log log b, and so certainly
+we must have N (b) ≫ log log b. One can be a little more explicit about for which a
+this lower bound is attained: since N (a, b) ⩽ a by the greedy algorithm, it follows
+that N (a, b) ≫ log log b for all a with b − a = o(log log b) (in particular for a = b − 1,
+say).
+   Secondly, Lemma 9 immediately implies upper bounds for F (k), which counts
+the number of 1 ⩽ x1 < · · · < xk such that 1 = x11 + · · · + x1k , since Lemma 9 yields
+                                              2k−1 
+                                               k
+                                    F (k) ⩽           ,
+                                                 k
+whence
+                                    log log F (k) ≪ k.
+     4See [4] for a simple proof of a slightly weaker bound. This stronger bound perhaps first ap-
+peared in the literature in a paper of Curtiss [7]. A more recent proof was given by Soundararajan
+[20].
+OPTIMAL BOUNDS FOR THE LENGTH AND NUMBER OF UNIT FRACTION REPRESENTATIONS
+                                                                       15
+
+
+The bound v(k) ⩽ kF (k) + 2 yields log log v(k) ≪ k also.
+
+                                           References
+ [1] A. Balog and A. Sárközy. On sums of integers having small prime factors. I, II. Studia Sci.
+     Math. Hungar., 19(1):35–47, 81–88, 1984.
+ [2] M. N. Bleicher and P. Erdős. Denominators of Egyptian fractions. J. Number
+     Theory, 8(2):157–168, 1976. URL: https://doi-org.manchester.idm.oclc.org/10.1016/
+     0022-314X(76)90098-6, doi:10.1016/0022-314X(76)90098-6.
+ [3] T. F. Bloom. www.erdosproblems.com. accessed 2026-10-08. URL: https://www.
+     erdosproblems.com.
+ [4] Thomas F. Bloom and Christian Elsholtz. Egyptian fractions. Nieuw Arch. Wiskd. (5),
+     23(4):237–245, 2022.
+ [5] J. Bourgain, N. Katz, and T. Tao. A sum-product estimate in finite fields, and applications.
+     Geom. Funct. Anal., 14(1):27–57, 2004. URL: https://doi-org.manchester.idm.oclc.org/
+     10.1007/s00039-004-0451-1, doi:10.1007/s00039-004-0451-1.
+ [6] Ernest S. Croot, III. On a coloring conjecture about unit fractions. Ann. of Math. (2),
+     157(2):545–556, 2003. URL: https://doi-org.manchester.idm.oclc.org/10.4007/annals.
+     2003.157.545, doi:10.4007/annals.2003.157.545.
+ [7] D. R. Curtiss. On Kellogg’s Diophantine Problem. Amer. Math. Monthly, 29(10):380–387,
+     1922. URL: https://doi-org.manchester.idm.oclc.org/10.2307/2299023, doi:10.2307/
+     2299023.
+ [8] W. van Doorn and GPT-6 Astra Pro. Practical numbers and Egyptian fractions.
+     GitHub: Woett/ChatGPT-s-note-on-Erdos18, 2026. URL: https://github.com/Woett/
+     ChatGPT-s-note-on-Erdos18/blob/main/Practical%20numbers%20and%20Egyptian%
+     20fractions.pdf.
+ [9] W. van Doorn and Q. Tang. The smallest denominator not contained in a unit fraction
+     decomposition of 1 with fixed length. Math. Proc. Cambridge Philos. Soc., pages 1–9, 2026.
+     doi:10.1017/S0305004126102102.
+[10] Christian Elsholtz. Egyptian fractions with odd denominators. Q. J. Math., 67(3):425–
+     430, 2016. URL: https://doi-org.manchester.idm.oclc.org/10.1093/qmath/haw020, doi:
+     10.1093/qmath/haw020.
+[11] Christian Elsholtz and Stefan Planitzer. Sums of four and more unit fractions and approx-
+     imate parametrizations. Bull. London Math. Soc., 53(3):695–709, 2021. doi:10.1112/blms.
+     12452.
+[12] P. Erdős. Az 1/x1 + 1/x2 + . . . + 1/xn = a/b egyenlet egész számú megoldásairól. Mat. Lapok,
+     1:192–210, 1950.
+[13] P. Erdős and R. L. Graham. Old and new problems and results in combinatorial number
+     theory. 28:128, 1980.
+[14] A. A. Glibichuk. Properties of the sums and products of subsets in a finite field of prime
+     order. Chebyshevskiĭ Sb., 8(2(22)):30–43, 2007.
+[15] Derrick Hart and Alex Iosevich. Sums and products in finite fields: an integral geometric view-
+     point. In Radon transforms, geometry, and wavelets, volume 464 of Contemp. Math., pages
+     129–135. Amer. Math. Soc., Providence, RI, 2008. URL: https://doi-org.manchester.idm.
+     oclc.org/10.1090/conm/464/09080, doi:10.1090/conm/464/09080.
+[16] S. V. Konyagin. Double exponential lower bound for the number of representations of
+     unity by Egyptian fractions. Math. Notes, 95(1-2):277–281, 2014. Translation of Mat. Za-
+     metki 95 (2014), no. 2, 312–316. URL: https://doi-org.manchester.idm.oclc.org/10.
+     1134/S0001434614010295, doi:10.1134/S0001434614010295.
+[17] OpenAI. Short Egyptian fractions. GitHub:openai/math, 2026. URL: https://github.
+     com/openai/math/blob/main/preprints/Short-Egyptian-fractions-September-25-2026/
+     Short-Egyptian-fractions-September-25-2026.pdf.
+[18] L. Schnirelmann. Über additive eigenschaften von zahlen. Math. Ann., 107:649–690, 1933.
+     doi:10.1007/BF01448914.
+[19] W. Sierpiński. Sur les décompositions de nombres rationnels en fractions primaires. Mathesis,
+     65:16–32, 1956.
+[20] K. Soundararajan. Approximating 1 from below using n Egyptian fractions. arXiv:0502247,
+     2005.
+16                           T. F. BLOOM AND W. VAN DOORN
+
+
+[21] A. K. Srinivasan. Practical numbers. Current Sci., 17:179–180, 1948.
+[22] T. Takenouchi. On an indeterminate equation. Proceedings of the Physico-Mathematical So-
+     ciety of Japan, Third Series, 3:78–92, 1921.
+[23] I. M. Vinogradov. The method of trigonometrical sums in the theory of numbers. Trav. Inst.
+     Math. Stekloff, 23:109, 1947.
+[24] Michael D. Vose. Egyptian fractions. Bull. London Math. Soc., 17(1):21–24, 1985.
+     URL: https://doi-org.manchester.idm.oclc.org/10.1112/blms/17.1.21, doi:10.1112/
+     blms/17.1.21.
+
+     University of Manchester, United Kingdom
+     Email address: bloommaths@gmail.com
+
+     Groningen, the Netherlands
+     Email address: wonterman1@hotmail.com
+

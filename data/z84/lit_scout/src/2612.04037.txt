@@ -1,0 +1,1344 @@
+                                                             IMPROVED BOUNDS FOR UNIT FRACTIONS
+
+                                                                                  HUIXI LI AND ZIHAN ZHANG
+
+
+                                                  Abstract. We prove that there is an absolute constant C > 0 such that, for all sufficiently
+                                                  large integers N , every subset A ⊆ {1, . . . , N } satisfying
+                                                                        X1                q                                   
+                                                                                  > exp       log log N log3 N − log4 N + C
+                                                                              n
+                                                                        n∈A
+
+                                                  contains a subset whose reciprocals sum to 1. Here logj denotes the j-fold iterated natural
+arXiv:2612.04037v1 [math.NT] 2 Dec 2026
+
+
+
+
+                                                  logarithm. The bound is smaller than every fixed positive power of log N .
+
+
+
+
+                                                                                      1. Introduction
+                                             An Egyptian fraction representation of a rational number is a finite sum of reciprocals of
+                                          distinct positive integers, such as 1 = 12 + 13 + 16 . For a finite set A of positive integers, we define
+                                          its reciprocal sum (or reciprocal mass) by
+                                                                                                 X 1
+                                                                                     R(A) =            ,
+                                                                                                 n∈A
+                                                                                                     n
+                                          with the convention that R(∅) = 0.
+                                             We study the quantitative form of a question about Egyptian fractions posed by Erdős and
+                                          Graham [6, p. 36]. How large must R(A) be for an arbitrary set A ⊆ {1, . . . , N } to contain a
+                                          subset B with R(B) = 1? The survey of Bloom and Elsholtz [2] gives broader background.
+                                             Erdős and Graham [6, p. 36] asked whether every finite coloring of {2, 3, . . .} contains a
+                                          monochromatic finite subset whose reciprocals sum to 1. On the same page, they posed the
+                                          stronger density question of whether every set of positive upper density has this property. They
+                                          also noted that divergence of the reciprocal sum does not suffice. The primes have divergent
+                                          reciprocal sum, but no finite set of distinct primes has reciprocal sum 1.
+                                             Croot [5, Corollary] resolved the finite coloring question, and Bloom [1, Theorem 1.2] proved
+                                          the density conjecture. Every set A ⊆ N with positive upper density,
+                                                                                        |A ∩ [1, N ]|
+                                                                               lim sup                > 0,
+                                                                                N →∞         N
+                                          contains a finite subset B with R(B) = 1. Bloom also gave a quantitative version phrased in
+                                          terms of the reciprocal sum [1, Theorem 1.3]. To formulate this quantitative problem, define
+                                                        λ(N ) = max {R(A) | A ⊆ {1, . . . , N },            R(B) ̸= 1 for every B ⊆ A} .
+                                          Thus λ(N ) is the largest reciprocal mass a subset of {1, . . . , N } can have while avoiding all
+                                          representations of 1. Bloom [1, Theorem 1.3] and later Liu and Sawhney [8] established the
+                                          upper bounds
+                                                                          log N log3 N
+                                          (1.1)                   λ(N ) ≪                 ,    λ(N ) ≪ε (log N )4/5+ε ,
+                                                                            log log N
+                                          where the second bound holds for every fixed ε > 0. A construction of Pomerance, recorded by
+                                          Croot [3, p. 15], gives λ(N ) ≫ (log log N )2 . For a proof, see [1, Theorem A.1].
+                                             Our main result gives an upper bound for λ(N ) below every fixed positive power of log N .
+                                            2020 Mathematics Subject Classification. Primary 11D68. Secondary 11B30, 11P05.
+                                            Key words and phrases. Egyptian fractions, unit fractions, Fourier analysis.
+                                                                                                     1
+2                                   HUIXI LI AND ZIHAN ZHANG
+
+Theorem 1.1. There is an absolute constant C > 0 such that, for all sufficiently large integers
+N,
+                                     q                                  
+(1.2)                    λ(N ) ≤ exp log log N log3 N − log4 N + C .
+Therefore, for each fixed ε > 0 and all sufficiently large N depending on ε, every set A ⊆
+{1, . . . , N } satisfying
+                                                q                  
+                            R(A) ≥ exp (1 + ε) log log N log3 N
+
+contains a subset B with R(B) = 1.
+
+   Since log log N log3 N = o(log log N ), (1.2) gives λ(N ) ≤ (log N )o(1) suggested by Bloom
+         p
+
+[1, Section 1] and later posed as an open problem by Liu and Sawhney [8].
+   The main step is a recursive decomposition of an arbitrary set of denominators. Consider a
+class of denominators pm with a common large prime p. If a set of cofactors m represents one,
+multiplying the denominators by p gives a representation of 1/p. If the cofactors represent every
+multiple of 1/Q in an interval, we can first choose pa/Q in that interval, then recover a/Q in
+the original class. We can thus add contributions from different classes on their associated grids.
+Proposition 4.5 gives the resulting decomposition and bounds the reciprocal sum left over.
+   The selection argument starts with the Fourier method of Croot [4, 5]. Liu and Sawhney [8]
+choose the sampling probability so that the expected reciprocal sum equals the target r. The
+major arc then gives a positive main term. To control the minor arcs, one needs a common
+multiple in a short interval for the prime powers whose multiples contribute little to Fourier
+decay. Croot’s deletion procedure [5, Lemma 4] removes prime power classes of small normalized
+reciprocal sum. Croot [5, Section 6] uses divisors of a product of two differences to control
+denominators missed by two candidate integers. Bloom [1, Proposition 5.1] compares the
+candidates and passes to a subset when the required common multiple is missing.
+   We refine the estimate of Liu and Sawhney [8] for the reciprocal sum of rough factors. We
+use the same separation into large and small prime factors, but sum only over factors that
+actually occur. Lemma 3.1 bounds their reciprocal sum using the ratio of their largest and
+smallest values. On an interval [N e−U , N ], the resulting bound has order log log N instead of
+(log N )(log log N )/U . This reduces the reciprocal sum required from a prime power class to
+obtain a useful candidate multiple.
+   We also allow O(log log N ) candidate integers instead of requiring at most two. Each candidate
+then needs only a fixed positive lower bound for its weight in primes greater than (log N )2 . The
+candidates must still account for almost all the relevant reciprocal sum. Lemmas 3.3 and 3.4
+prove this by an estimate for divisors of a product of differences, with a bound uniform in
+the number of candidates. Proposition 3.5 then increases the ratio of reciprocal sum to prime
+weight until the required common multiple property holds. Together, these steps allow selection
+from an initial reciprocal sum of order (log log N )4 under the stated conditions.
+   Proposition 3.6 selects one set before choosing the target. It represents every integer multiple
+of 1/Q in a specified interval, where Q is the least common multiple of the selected set. This
+gives the interval of targets needed for the cofactor argument above.
+   Croot [4, Proposition 1] already removes large prime factors from the denominator of a
+sum by deleting terms from a full interval. Our decomposition must work inside an arbitrary
+prescribed set and its arbitrary cofactor subsets. After discarding multiples of sufficiently large
+prime powers of exponent at least two, we retain the classes with a large prime factor and apply
+the same decomposition to their cofactors. Each returned set may have reciprocal sum below
+one. Lemma 4.1 adds represented intervals from disjoint sets when their associated integers have
+a large common divisor. Lemma 4.3 combines the returned sets into sets that again contain
+a representation of one and retain the interval property, leaving reciprocal sum O(log log N )
+unused.
+                            IMPROVED BOUNDS FOR UNIT FRACTIONS                                    3
+
+   The original parameter N remains fixed when prime weights and endpoint errors are measured.
+The error after combining disjoint sets has the same form as before, as expressed by (4.5). The
+conditions recorded in (4.3) can therefore be used at every depth of the recursion. The loss
+from large prime classes consists of the cofactor remainders, divided by their corresponding
+primes, and the small remainder from the grouping. The full reciprocal sums of these classes are
+not discarded. This gives the recursive inequality in Lemma 4.4. Lemma 4.4 gives an explicit
+function satisfyingthis inequality. We use it to bound the remainder in Proposition 4.5
+   Section 2 collects the prime power estimates and uses Fourier inversion to reduce the
+representation of a rational target to an estimate on the minor arcs. Section 3 uses divisibility
+in short intervals to select a single set of denominators that represents every grid point in a
+prescribed interval. Section 4 applies this result recursively to the cofactors of large primes,
+combines the resulting sets, and bounds the remaining reciprocal sum to prove Theorem 1.1.
+   We write N = {1, 2, . . .} and Z for the integers. All logarithms are natural. We write log log x
+in full and set log1 x = log x and logj+1 x = log(logj x) whenever the expression is defined. For
+example, log3 x = log(log log x). The notation f ≪ g, or f = O(g), means that |f | ≤ Cg for an
+absolute constant C > 0. Subscripts indicate any permitted dependence of this constant. We
+write f ≍ g when both f ≪ g and g ≪ f hold, and f = o(g) when f /g → 0. All asymptotic
+statements refer to the size parameter tending to infinity.
+
+
+                2. Prime power estimates and the Fourier framework
+  We record the estimates for prime powers used below. Lemmas 2.1 and 2.2 then give the
+Fourier estimates used to prove Theorem 1.1.
+  Throughout, p denotes a prime and q denotes a prime power pj with j ≥ 1. For a real number
+u ≥ 1, define
+                                         L(u) = lcm(1, 2, . . . , ⌊u⌋).
+By
+P
+   unique factorization, a prime p divides L(u) to the largest power pj ≤ u, so log L(u) =
+ pj ≤u log p. The prime number theorem and Mertens’ estimates give
+
+                                                          (1 − 1/p)−1 ≍ log u,
+                                                     Y
+                            log L(u) ∼ u,
+                                                    p≤u
+                               X1
+(2.1)                                    = log log u + O(1),
+                              p≤u
+                                    p
+                               X1
+                                         = log log u + O(1),
+                              q≤u
+                                     q
+
+The last estimate follows from the preceding one because the reciprocals of all higher prime
+powers pj , with j ≥ 2, have a convergent sum. Its tail satisfies
+                                        √
+                              X 1         u    X 1
+(2.2)                              j
+                                     ≪      +          2
+                                                         ≪ u−1/2 .
+                               j
+                                  p      u       √   m
+                              p >u                    m> u
+                               j≥2
+                            √
+Indeed, for each prime p ≤ u, if jp ≥ 2 is the least exponent with pjp > u, then the geometric
+                                                       √                         √
+series j≥jp p−j ≤ 2p−jp < 2/u, and there are at most u such primes. For p > u, all powers
+        P
+
+with j ≥ 2 contribute at most 2/p2 .
+   We will also need a rough upper bound for the reciprocal sum of prime powers in a range
+(z, N ]. The more precise form of Mertens’ estimate writes the prime reciprocal sum as log log u
+plus a constant and an error O(1/ log u). By (2.2), the same statement holds for all prime
+powers, with a different constant. Subtracting the estimates at u = N and u = z cancels that
+4                                        HUIXI LI AND ZIHAN ZHANG
+
+constant. Since log(1 + x) ≤ x for x ≥ 0, we obtain, uniformly for 2 ≤ z ≤ N ,
+                              1       log N       1                          1 + log(N/z)
+                          X                                         
+(2.3)                           = log        +O                          ≪                .
+                        z<q≤N
+                              q        log z    log z                            log z
+
+  We now set up the Fourier framework. For real v, write e(v) = exp(2πiv) and ∥v∥ =
+minj∈Z |v − j| for the distance from v to the nearest integer. We follow Liu and Sawhney [8] in
+choosing the sampling probability and expanding the characteristic function near zero.
+Lemma 2.1. Let 1 ≤ M ≤ N , let A ⊆ [M, N ] ∩ N be nonempty, and let Q be a positive
+integer divisible by every element of A. Form a random subset of A by selecting each n ∈ A
+independently with probability 0 < θ ≤ 1/2. Let T be the reciprocal sum of the chosen subset,
+set r = θR(A), and define
+                                   X 1                                   Y
+                  σ 2 = θ(1 − θ)
+                                                                                                 
+                                              ,    Φ(t) = e(−rt)                 1 − θ + θe(t/n) .
+                                   n∈A
+                                         n2                              n∈A
+
+If Qr ∈ Z, then
+                                                           Z Q/2
+                                                      1
+(2.4)                                 Pr(T = r) =                    Φ(t) dt.
+                                                      Q       −Q/2
+
+For every real t,
+                                                                                   !
+                                                                     X
+(2.5)                             |Φ(t)| ≤ exp −8θ(1 − θ)                ∥t/n∥2 .
+                                                                  n∈A
+
+Moreover, along any sequence of such choices for which M σ → ∞,
+                                         Z M/2
+                                                         1 + o(1)
+(2.6)                                          Φ(t) dt = √        .
+                                          −M/2              2π σ
+Proof. For each n ∈ A, let
+                         P n
+                            X ∈ {0, 1} be the indicator random variable of the event that
+n is selected. Then T = n∈A Xn /n. Since E[Xn ] = θ and Var(Xn ) = θ(1 − θ), linearity of
+expectation gives E[T ] = r, and independence of the Xn gives Var(T ) = σ 2 as well as the
+identity
+                                                        Y                      
+                          E e(t(T − r)) = e(−rt)                E e(tXn /n) = Φ(t).
+                                                          n∈A
+Because each Q/n and Qr are integers, so is Q(T − r) =                   n∈A Xn (Q/n) − Qr. With the change
+                                                                         P
+
+of variables t = Qu, we obtain
+                      Z Q/2                       Z 1/2                                (
+                  1                                                                   1,   T = r,
+                              e(t(T − r)) dt =            e uQ(T − r) du =
+                  Q    −Q/2                        −1/2                                0,   T ̸= r.
+There are only finitely many outcomes, so expectation and integration can be interchanged.
+This proves (2.4). Every subset B ⊆ A has positive probability θ|B| (1 − θ)|A|−|B| . Hence
+Pr(T = r) > 0 is equivalent to the existence of a subset B ⊆ A with R(B) = r.
+  To prove (2.5), expand the squared modulus of a single factor. For every real v,
+        |1 − θ + θe(v)|2 = (1 − θ + θ cos(2πv))2 + θ2 sin2 (2πv) = 1 − 4θ(1 − θ) sin2 (πv).
+Since | sin(πv)| = sin(π∥v∥) and sin(πu) ≥ 2u on [0, 1/2] (by concavity of sin), we have
+4 sin2 (πv) ≥ 16∥v∥2 . Applying the elementary inequality 1 − u ≤ e−u and taking square roots
+gives
+                             |1 − θ + θe(v)| ≤ exp −8θ(1 − θ)∥v∥2 .
+                                                                 
+
+Multiplying this bound over n ∈ A and noting |e(−rt)| = 1 proves (2.5).
+                               IMPROVED BOUNDS FOR UNIT FRACTIONS                                  5
+
+  It remains to establish the major arc asymptotic (2.6). For any real z with |z| ≤ 1/2, Taylor’s
+theorem gives eiz = 1 + iz − 12 z 2 + O(|z|3 ). Setting w = θ(eiz − 1), we have |w| ≤ θ|z| ≤ 1/4, so
+the power series log(1 + w) = w − 21 w2 + O(|w|3 ) converges and gives
+                                                  θ(1 − θ) 2
+                        log(1 − θ + θeiz ) = iθz −         z + O(θ|z|3 ),
+                                                      2
+with an implied constant independent of θ ∈ (0, 1/2].
+   Now suppose |t| ≤ M/(4π). For every n ∈ A, we have n ≥ M and hence |2πt/n| ≤ 1/2.
+Applying the preceding expansion with z = 2πt/n and summing over n ∈ A, the linear terms
+sum to 2πit θR(A) = 2πirt, which cancels the term −2πirt from the factor e(−rt). The
+quadratic terms sum to −2π 2 σ 2 t2 , and the cubic error is bounded by using 1/n ≤ 1/M and
+1 − θ ≥ 1/2 to obtain
+                               X 1             θ X 1         σ2       2σ 2
+                           θ             3
+                                           ≤            =           ≤      .
+                               n∈A
+                                     n         M n∈A n2   M (1 − θ)   M
+Therefore,
+                                                                !!
+                                                σ 2 |t|3                              M
+                                                                                         
+(2.7)               Φ(t) = exp −2π 2 σ 2 t2 + O                                 |t| ≤    .
+                                                  M                                   4π
+For every |t| ≤ M/2, each n ∈ A satisfies |t|/n ≤ 1/2, so ∥t/n∥ = |t|/n. Thus (2.5) gives
+|Φ(t)| ≤ exp(−8σ 2 t2 ) throughout [−M/2, M/2].
+  Finally, make the change of variables u = σt. On any fixed bounded interval [−T0 , T0 ], the
+expansion (2.7) gives
+                                                                     !!
+                                                 |u|3                               2 2
+                       Φ(u/σ) = exp −2π 2 u2 + O                          −→ e−2π u
+                                                 Mσ
+uniformly as M σ → ∞. Outside [−T0 , T0 ] (and still within |u| ≤ M σ/2), the tail is dominated
+                  2
+by |Φ(u/σ)| ≤ e−8u , whose integral over |u| > T0 tends to 0 as T0 → ∞. Therefore,
+                               Z M/2                    Z ∞
+                                                                2 2      1
+                          σ              Φ(t) dt −→         e−2π u du = √ ,
+                                −M/2                     −∞              2π
+which proves (2.6). (Note that Φ(−t) = Φ(t), so the integral over any symmetric interval is
+real.)                                                                                   □
+  Because Q/n and Qr are integers, Φ(t) has period Q. We divide one period [−Q/2, Q/2] into
+the major arc and minor arcs, defined by
+                         M = [−M/2, M/2],                 m = [−Q/2, Q/2] \ M.
+Equation (2.4) then becomes
+                                                    Z                Z
+(2.8)                          Q Pr(T = r) =             Φ(t) dt +       Φ(t) dt.
+                                                     M               m
+In all our applications we take 1/3 ≤ r ≤ R(A)/2. The target r may grow with N in Sections 3
+and 4. Using 1/(N n) ≤ 1/n2 ≤ 1/(M n), 1/2 ≤ 1 − θ ≤ 1, and θR(A) = r, we always have the
+simple variance bounds
+                                          r            r
+(2.9)                                         ≤ σ2 ≤     .
+                                         2N            M
+                                        √
+In particular, whenever r ≥ 1/3, M/ N → ∞, and r/M → 0, (2.9) forces M σ → ∞ and
+σ → 0,R so the major arc integral in (2.6) is positive and tends to +∞. It then suffices to show
+that m |Φ(t)| dt = o(1).
+   To connect the decay exponent n∈A ∥t/n∥2 to divisibility properties of integers near t, fix a
+                                   P
+
+scale 2 ≤ K < M and let It = [t − K/2, t + K/2] be the interval of length K centered at t. If a
+6                                      HUIXI LI AND ZIHAN ZHANG
+
+denominator n ∈ A has no multiple in It , then the distance from t to the nearest multiple of n
+is at least K/2. Since that distance is n∥t/n∥, it follows that
+                                                         K2     K2
+(2.10)                                   ∥t/n∥2 ≥            ≥      .
+                                                         4n2   4N n
+   The following lemma is an integral form of the minor arc frequency count of Liu and Sawhney
+[8]. Its common multiple condition will be verified in Section 3 after selecting a suitable subset.
+Lemma 2.2. Assume the hypotheses and notation of Lemma 2.1, including Qr ∈ Z, and let
+2 ≤ K < M . Let F ⊆ [2, N ] ∩ N have least common multiple Q. Suppose each n ∈ A is divisible
+by at most D elements of F, where D ≥ 1. For q ∈ F, define
+                                                         X
+                                             Eq (t) =        ∥t/n∥2 .
+                                                         n∈A
+                                                          q|n
+
+Let V ⊆ [−Q/2, Q/2] \ [−M/2, M/2] be measurable. Suppose that for every t ∈ V , the interval
+It = [t − K/2, t + K/2] contains an integer divisible by every q ∈ F satisfying
+                                         Eq (t) < 2Dθ−1 log N.
+Then                                    Z
+                                                 |Φ(t)| dt = O(N −5 ).
+                                             V
+
+Proof. Fix t ∈ V , and let s be the number of q ∈ F for which Eq (t) ≥ 2Dθ−1 log N . Every
+denominator occurs in at most D of these sums, so
+           2sDθ−1 log N ≤
+                                X                 X                                   X
+                                    Eq (t) =            |{q ∈ F | q | n}|∥t/n∥2 ≤ D       ∥t/n∥2 .
+                              q∈F                 n∈A                                 n∈A
+
+Substituting into (2.5) gives
+                             |Φ(t)| ≤ exp −16(1 − θ)s log N ≤ N −8s ,
+                                                                        
+(2.11)
+since 1 − θ ≥ 1/2.
+   We have s ≥ 1. Otherwise the integer supplied by the hypothesis would be divisible by
+every member of F, and hence by Q. Its absolute value is at most (Q + K)/2 < Q, because
+K < M ≤ Q. It must therefore be zero. This gives |t| ≤ K/2 < M/2, contrary to t ∈ V .
+   Fix a subset B ⊆ F of size s ≥ 1, and consider the frequencies at which precisely its members
+have energy at least 2Dθ−1 log N . Put R = lcm(F \ B), with       the convention that the least
+common multiple of the empty set is 1. Then R | Q. Also R q∈B q is divisible by every member
+                                                            Q
+
+of F and hence by Q. Thus
+                                                 Q   Y
+(2.12)                                             ≤   q ≤ N s.
+                                                 R q∈B
+
+For each of the frequencies under consideration, the hypothesis supplies a multiple of R within
+distance K/2. There are Q/R such multiples in a period of length Q. Their neighborhoods,
+viewed modulo Q, have total length at most KQ/R, even when they overlap. By (2.12) and
+K < N , the frequencies associated with this choice of B therefore occupy length at most N s+1 .
+   There are at most N s choices of B. Using (2.11) and summing over s ≥ 1, we obtain
+                                                                    N −5
+                    Z
+                                             N s N s+1 N −8s =             = O(N −5 ).
+                                       X
+                         |Φ(t)| dt ≤
+                     V                 s≥1
+                                                                  1 − N −6
+
+The count uses Q/R, rather than Q itself, so it remains useful when the period is very large. □
+                                 IMPROVED BOUNDS FOR UNIT FRACTIONS                                                  7
+
+        3. Divisibility in short intervals and uniform rational representations
+   To apply Lemma 2.2, we need a suitable subset of the prescribed set of denominators. For
+every short interval that contains multiples of almost all of its reciprocal sum, the subset must
+provide one integer divisible by all relevant prime powers. We obtain this property in three
+steps. First we estimate only the factors that occur in the given set. We then allow a growing
+collection of candidate integers and bound the reciprocal sum missed by all of them. Finally
+we pass to a subset whose ratio of reciprocal sum to prime weight increases whenever the
+required property fails. The selection depends only on divisibility, not on the target r. Under
+the additional bound on prime powers in Proposition 3.6, the Fourier estimates then give every
+required rational target on the same selected set.
+
+3.1. Rough factors and candidate multiples in short intervals. Throughout this section,
+let N be sufficiently large and fix a parameter U in the range
+                                          log N
+(3.1)               (log N )1/2 ≤ U ≤           ,          M = N e−U ,              K = N e−2U .
+                                            32
+All estimates in this section are uniform over this range of U . Note that K < M and K/M = e−U .
+   For a finite set B ⊆ [1, N ] ∩ N, we measure the size of the set of large primes dividing its
+elements by the prime weight
+                                                     X        1
+                                      h(B) =                    ,
+                                                         2
+                                                              p
+                                                         p>(log N )
+                                                      p|n for some n∈B
+
+where each prime p is counted at most once even if it divides many elements of B. By (2.1),
+0 ≤ h(B) ≤ 2 log log N for all sufficiently large N .
+   We omit the small primes to make the common contribution from two distinct candidate
+integers small. If x, x′ lie in an interval of length K < N , every common prime divisor divides
+the nonzero integer x − x′ . If this difference has r distinct prime divisors, then 2r ≤ |x − x′ | < N ,
+so r ≤ (log N )/ log 2. Each prime greater than (log N )2 contributes at most (log N )−2 . Hence
+                                           X           1         1
+(3.2)                                                    ≤                .
+                                                     2
+                                                       p   (log N ) log 2
+                                        p>(log N )
+                                         p|x, p|x′
+
+  The weight h(B) also controls R(B). There is an absolute constant C0 > 0 such that
+
+(3.3)                                   R(B) ≤ C0 log log N eh(B)
+for every B ⊆ [1, N ] ∩ N. Indeed, enlarging B to the set of all positive integers whose prime
+divisors all divide some element of B gives the bound
+                                        −1                                −1                             −1
+                                    1                                  1                               1
+                      Y                               Y                              Y            
+         R(B) ≤                  1−           ≤                     1−                              1−           .
+                                    p                                  p                               p
+                        p|n                       p≤(log N )2                       p>(log N )2
+                  for some n∈B                                                   p|n for some n∈B
+
+By (2.1), the first product is ≪ log((log N )2 ) = 2 log log N . For the second product, − log(1 −
+1/p) = 1/p + O(1/p2 ), and p 1/p2 converges, so the second product is ≪ eh(B) . This proves
+                             P
+
+(3.3).
+   Bloom [1, Lemmas 4.1–4.3 and Proposition 5.1] used common prime divisors to compare
+candidate integers. Omitting the primes p ≤ (log N )2 preserves that comparison and makes the
+overlap in (3.2) tend to zero.
+   We next bound the sum of reciprocals of factors that occur in a specified range. An integer
+is called y-rough when every prime factor is greater than y.
+8                                               HUIXI LI AND ZIHAN ZHANG
+
+Lemma 3.1. Let y ≥ 2 and let T be a nonempty finite set of positive integers all of whose
+prime factors are strictly greater than y. If d− and d+ denote the smallest and largest elements
+of T , then
+                                   X 1          1 + log(d+ /d− )
+                                         ≤1+                     .
+                                   d∈T
+                                       d              log y
+
+Proof. Consider all products ad with d ∈ T and 1 ≤ a ≤ ⌊y⌋. Every prime factor of a is at
+most y, whereas every prime factor of d exceeds y. By unique prime factorization, d is uniquely
+determined as the product of all prime powers in ad with prime base greater than y, and
+a = (ad)/d is then also uniquely determined. Hence all products ad are distinct positive integers
+in the interval [d− , yd+ ], which gives
+                                  
+                X1         X 1
+                                     ≤
+                                                 X     1           yd+
+                                                      ≤ 1 + log     = 1 + log y + log(d+ /d− ).
+            a≤y
+                  a        d∈T
+                                 d         d− ≤m≤yd+
+                                                       m           d−
+                 R ⌊y⌋+1 dt
+        a≤y 1/a ≥ 1       t ≥ log y, dividing both sides by log y proves the lemma.
+        P
+Since                                                                                                □
+
+  For the rest of this section, Ω(n) denotes the number of prime factors of n, counted with
+multiplicity. We consider sets A ⊆ [M, N ] ∩ N satisfying Ω(n) ≤ 4 log log N for every n ∈ A.
+We write Q(A) for the set of all prime powers dividing at least one element of A. For a prime
+power q, an integer x, and an interval I of length K, we set
+                            Aq = {n ∈ A | q | n},             A(x) = {n ∈ A | n | x},
+                                 AI = {n ∈ A | n divides some integer in I}.
+Thus Aq selects denominators divisible by q, A(x) selects denominators dividing x, and AI
+selects denominators with at least one multiple in I. Writing (AI )q imposes both conditions.
+Because every n ∈ A satisfies n ≥ M > K, each n ∈ A has at most one multiple in any interval
+I of length K.
+   Fix an absolute constant C1 ≥ 40C0 e20 . We use C1 (log log N )2 as the threshold in the deletion
+procedure below. The next lemma shows that every prime power q with large normalized
+mass qR((AI )q ) divides some integer xq ∈ I carrying large prime weight h(A(xq )), and that
+altogether there cannot be many distinct integers xq .
+Lemma 3.2. Let I be an interval of length K. For every q ∈ Q(A) satisfying qR((AI )q ) ≥
+1                2
+2 C1 (log log N ) , there exists an integer xq ∈ I such that q | xq and h(A(xq )) ≥ 20. As q ranges
+over all such prime powers, the number of distinct integers among the xq is strictly less than
+⌈(log log N )/5⌉. Moreover, if w1 , . . . , ws are any distinct integers in I, then
+                                         s
+                                         X                                s
+                                                                          2
+(3.4)                                          h(A(wi )) ≤ h(A) +                    .
+                                         i=1
+                                                                    (log N ) log 2
+
+Proof. Fix a prime power q ∈ Q(A) with qR((AI )q ) ≥ 12 C1 (log log N )2 , and set y =
+exp(U/(8 log log N )). For each n ∈ (AI )q , factor the cofactor as n/q = dc, where d contains all
+prime factors greater than y, with their full multiplicities, and c contains the remaining prime
+factors. This separation of large and small prime factors follows Liu and Sawhney [8]. Since
+Ω(n/q) ≤ 4 log log N , we have c ≤ y 4 log log N = eU/2 , and hence
+                                                  n                         M e−U/2    N
+(3.5)             c ≤ eU/2 ,             qd =       ≥ M e−U/2 > K,                  ≤d≤ ,
+                                                  c                            q       q
+where M e−U/2 > K follows from (3.1). In particular, the largest and smallest values of d
+that actually occur satisfy d+ /d− ≤ (N/M )eU/2 = e3U/2 . Applying Lemma 3.1 to the set of
+                               IMPROVED BOUNDS FOR UNIT FRACTIONS                                          9
+
+occurring values of d gives
+                              X1                1 + 3U/2
+                                        ≤1+                    ≤ 20 log log N
+                               d
+                                    d         U/(8 log log N )
+for all sufficiently large N . The Euler product used by Liu and Sawhney [8] over all primes in
+(y, N ] gives a bound of order log N/ log y = 8(log N )(log log N )/U . Lemma 3.1 replaces this by
+O(log log N ) because it uses log(d+ /d− ) ≤ 3U/2 rather than log N .
+   For each value of d that occurs, let Cd consist of the factors c paired with d in this factorization.
+Thus every prime factor of each c ∈ Cd is at most y. Every n ∈ (AI )q corresponds to a unique
+pair (d, c), so
+                                                         X R(Cd )
+(3.6)                                    qR((AI )q ) =                .
+                                                         d
+                                                                  d
+
+In (3.6), the left side is at least 12 C1 (log log N )2 and   d 1/d ≤ 20 log log N . Averaging therefore
+                                                              P
+
+shows that at least one occurring d satisfies
+                                               C1 log log N
+                                          R(Cd ) ≥           .
+                                                    40
+   Fix such a d. For every c ∈ Cd , the integer qdc lies in (AI )q , so it divides some integer in I.
+Any such integer is a multiple of qd. By (3.5), the spacing qd between consecutive multiples of
+qd exceeds the length K of I, so I contains at most one multiple of qd. Because Cd is nonempty,
+I contains exactly one multiple of qd, which we write as xq . Then every qdc (c ∈ Cd ) divides xq ,
+and in particular q | xq .
+   Since every prime dividing an element of Cd also divides a denominator in A(xq ), we have
+h(Cd ) ≤ h(A(xq )). Applying (3.3) to Cd gives
+                                                      R(Cd )       C1
+                          eh(A(xq )) ≥ eh(Cd ) ≥                ≥      ≥ e20 ,
+                                                   C0 log log N   40C0
+so h(A(xq )) ≥ 20.
+   Next, let w1 , . . . , ws be any distinct integers in I. Every prime counted in any h(A(wi ))
+is counted in h(A). If a prime p > (log N )2 appears in exactly k of the sums h(A(wi )), it is
+counted extra k − 1 ≤ k2 times, so the extra contribution is at most the sum over all unordered
+                             
+
+pairs {i, j} of the primes dividing both wi and wj . Applying (3.2) to each of the 2s pairs proves
+(3.4).
+   Finally, suppose there were at least J = ⌈(log log N )/5⌉ distinct integers among the xq .
+Applying (3.4) to J of them gives
+                              J
+                              X                                           J
+                                                                          2
+        4 log log N ≤ 20J ≤         h(A(wi )) ≤ 2 log log N +                      = 2 log log N + o(1),
+                              i=1
+                                                                  (log N ) log 2
+a contradiction for sufficiently large N . Thus fewer than J distinct integers occur.                      □
+   We next recall Croot’s iterative deletion procedure [5, Lemma 4], which we will invoke
+repeatedly. Starting from any set B ⊆ [1, N ] ∩ N, whenever there is a prime power q ∈ Q(B)
+satisfying 0 < qR(Bq ) < C1 (log log N )2 , we remove all multiples of q from B and repeat on the
+remaining set. Because each step deletes at least one integer, the process terminates at a subset
+B ′ ⊆ B. Once a prime power q has been removed, none of its multiples can ever reappear, and
+removing Bq loses reciprocal sum R(Bq ) < C1 (log log N )2 /q. Summing over all prime powers
+q ≤ N and using (2.1), we see that one complete application of this procedure loses reciprocal
+sum at most
+                                             X 1
+(3.7)                 E = C1 (log log N )2         = (C1 + o(1))(log log N )3 ,
+                                            q≤N
+                                                 q
+10                                              HUIXI LI AND ZIHAN ZHANG
+
+uniformly in the starting set B. The number E is an upper bound for one complete application
+of the deletion procedure. The set B ′ left at the end satisfies
+(3.8)                              qR(Bq′ ) ≥ C1 (log log N )2                    (q ∈ Q(B ′ )).
+There are no conditions to check when B ′ is empty.
+   We next show that the candidates w1 , . . . , ws account for almost all of R(AI ). Different prime
+powers in one denominator may divide different candidates, even when the denominator itself
+divides none of them. We control these missed denominators by a bound for the number of
+divisors of a product of differences. Croot [5, Section 6] uses differences from two candidates.
+Here we need to sum the divisor bound uniformly for a number of candidates that grows with
+N . For background on moments of the divisor function, see [9, 10] and [7, Section 18.2]. We
+include a direct proof of the bound needed here because s is allowed to grow with N .
+Lemma 3.3. Let τ (v) be the number of positive divisors of v ∈ N. For every integer s ≥ 1 and
+every real number T ≥ 1,
+                                                                                      s
+                                                   τ (v)s ≤ T (1 + log T )2 −1 .
+                                             X
+(3.9)
+                                             v≤T
+Therefore, if w1 , . . . , ws are distinct integers in an interval I of length K ≥ 2, then
+                                                   s
+                                                                      !
+                                                                                                    s
+                                                                           ≤ 2K(1 + log K)2 −1 .
+                                   X               Y
+(3.10)                                      τ          (x − wi )
+                               x∈I∩Z               i=1
+                            x̸=w1 ,...,ws
+
+Proof. Let τk (n) count the ordered tuples of k positive integers whose product is n. We first
+show that
+                                                     τ (n)s ≤ τ2s (n).
+Both sides are multiplicative, so it is enough to take n = pa . An ordered tuple of s divisors of
+pa is specified by (b1 , . . . , bs ) ∈ {0, . . . , a}s . For each integer j ∈ {1, . . . , a}, form the subset
+                                             Jj = {i ∈ {1, . . . , s} | bi ≥ j}.
+For
+P
+    each of the 2s possible subsets J, let cJ be the number of indices j for which Jj = J. Then
+     J cJ = a, and the numbers cJ recover the original tuple because
+                                                                     X
+                                                            bi =           cJ .
+                                                                     J∋i
+The map is therefore injective. The nonnegative integer tuples (cJ ) with total a are counted by
+τ2s (pa ), which proves the pointwise bound.
+   For any positive integer k, count the first k − 1 factors before choosing the final one. This
+gives
+                                                        T
+                         X                 X                   
+                             τk (n) =
+                         n≤T          n ···n ≤T
+                                                  n1 · · · nk−1
+                                                   1       k−1
+                                                                    k−1
+                                                           X 1
+                                             ≤T                              ≤ T (1 + log T )k−1 .
+                                                         m≤T
+                                                             m
+For k = 1, this is the bound ⌊T ⌋ ≤ T . Taking k = 2s proves (3.9) with constant one for every
+s ≥ 1.
+   For positive integers u, v, prime factorization gives τ (uv) ≤ τ (u)τ (v). Apply this repeatedly
+to the product in (3.10), and then apply Hölder’s inequality with s equal exponents. We obtain
+                                                                                                        1/s
+                                       s                             s 
+                                                            !
+                       X               Y                             Y            X
+                                                                                            τ (|x − wi |)s 
+                                                                                                         
+                                   τ        (x − wi )            ≤         
+                                                                                                              .
+                      x∈I∩Z            i=1                           i=1       x∈I∩Z
+                   x̸=w1 ,...,ws                                            x̸=w1 ,...,ws
+                              IMPROVED BOUNDS FOR UNIT FRACTIONS                                        11
+
+For each fixed i, as x varies over I ∩ Z \ {w1 , . . . , ws }, the distance |x − wi | is a positive integer
+at most K, and each value occurs at most twice (once to the left of wi and once to the right).
+                                                                   s
+Applying (3.9) bounds each inner sum by 2K(1 + log K)2 −1 , proving (3.10).                              □
+Lemma 3.4. Suppose A ⊆ [M, N ] ∩ N satisfies Ω(n) ≤ 4 log log N for all n ∈ A and (3.8)
+with B ′ = A. For an interval I of length K, let w1 , . . . , ws be the distinct integers supplied by
+Lemma 3.2. If s ≥ 1, then
+                                     s
+                                     X
+(3.11)                                     R(A(wi )) ≥ R(AI ) − E.
+                                     i=1
+
+Proof. First discard simultaneously from AI all denominators divisible by any prime power q
+with qR((AI )q ) < 21 C1 (log log N )2 . Summing over all q ≤ N , the total reciprocal mass removed
+                               2
+is at most q≤N C1 (log2qlog N ) = E/2.
+            P
+
+   Now consider any surviving denominator n ∈ AI that divides none of w1 , . . . , ws . By
+definition of AI , n divides some integer x ∈ I ∩ Z (which is unique because n ≥ M > K),
+and x ∈ / {w1 , . . . , ws } because n divides none of the wi . For each prime p | n, let q be the
+exact power of p dividing n. Since n survived the deletion, qR((AI )q ) ≥ 21 C1 (log log N )2 , so
+Lemma 3.2 provides some wi with q | wi . Because q divides both x and wi , we have q | (x − wi ).
+As these prime powers are pairwise coprime and multiply to n, it follows that
+                                                  s
+                                                  Y
+(3.12)                                       n|         (x − wi ),
+                                                  i=1
+
+where theQs
+           product is nonzero. For each fixed x, (3.12) bounds the number of such denominators
+n by τ (| i=1 (x − wi )|), and each contributes at most 1/M to the reciprocal sum. By (3.10),
+the total reciprocal mass of all surviving denominators missed by w1 , . . . , ws is at most
+                                       2K              s
+                                           (1 + log K)2 −1 .
+                                        M
+By Lemma 3.2, s < ⌈(log log N )/5⌉, so 2s ≤√
+                                           2(log N )(log 2)/5 ≤ 2(log N )1/5 and log(1 + log K) =
+O(log log N ). Using K/M = e −U  and U ≥ log N from (3.1), this missed mass is at most
+                            2 exp −U + O((log N )1/5 log log N ) = o(1).
+                                                                     
+
+Together with the initial deletion of mass at most E/2, the total loss is at most E/2 + o(1) ≤ E
+forSlarge N . Every other element of AI belongs to at least one A(wi ), so si=1 R(A(wi )) ≥
+                                                                               P
+
+R( si=1 A(wi )) ≥ R(AI ) − E.                                                                  □
+
+3.2. Subset selection and representing an interval of rationals. We now select a subset
+for which every required interval contains one common multiple of the relevant prime powers.
+The selection follows Bloom’s argument [1, Proposition 5.1]. Here the number of candidates
+is allowed to grow with N . The covering bound in Lemma 3.4 keeps the resulting loss under
+control. If there are at least two candidates, we pass to a suitable subset of the divisors of one
+candidate and repeat the deletion. We choose this subset so that the ratio of reciprocal sum to
+prime weight increases. At the same time, the prime weight decreases by at least 10, which
+ensures that the process stops.
+Proposition 3.5. There is an absolute constant C2 > 0 with the following property. Suppose
+A∗ ⊆ [M, N ] ∩ N satisfies Ω(n) ≤ 4 log log N for every n ∈ A∗ and R(A∗ ) ≥ C2 (log log N )4 .
+Then A∗ contains a subset A satisfying (3.8) and R(A) ≫ (log log N )3 such that, for every
+interval I of length K with
+                                                    R(A)
+                                     R(A \ AI ) ≤           ,
+                                                  log log N
+some integer in I is divisible by every q ∈ Q(A) satisfying qR((AI )q ) ≥ 12 C1 (log log N )2 .
+12                                       HUIXI LI AND ZIHAN ZHANG
+
+Proof. For any subset B ⊆ A∗ , define its shifted weight
+                                       w(B) = max{10, h(B) − 10}.
+This weight is positive and nondecreasing with inclusion. The lower bound 10 allows division by
+w(B) after deletions. Subtracting 10 gives a strict saving when we compare the sum of several
+new weights with the old weight.
+   Apply Croot’s deletion procedure preceding (3.8) to A∗ to obtain an initial set A satisfying
+(3.8), and set d = R(A)/w(A). Since w(A) ≤ 2 log log N and E ≤ 2C1 (log log N )3 by (3.7),
+choosing C2 = 16C1 ensures that
+                                             C2 (log log N )4 − E
+                                       d≥                         ≥ 2E
+                                                  2 log log N
+for sufficiently large N . We will iteratively replace A by smaller subsets while preserving (3.8)
+and d ≥ 2E.
+   Suppose the current set A fails the conclusion for some interval I of length K with R(A\AI ) ≤
+R(A)/ log log N . Let w1 , . . . , ws be the distinct integers produced by Lemma 3.2. Then s ≥ 2.
+If s = 1, the integer w1 is the required common multiple. If s = 0, no prime power needs to
+divide it, so any integer in I works. Such an integer exists because K ≥ 2.
+   Set Ai = A(wi ) for 1 ≤ i ≤ s. Equation (3.11) gives
+                      s
+                                                         1
+                      X                                                    
+                          R(Ai ) ≥ R(AI ) − E ≥ 1 −                             R(A) − E.
+                      i=1
+                                                    log log N
+
+Apply Croot’s deletion procedure separately to each Ai to obtain Bi ⊆ Ai satisfying (3.8). Each
+deletion loses at most E, so
+                             s
+                                                          1
+                             X                                  
+(3.13)                             R(Bi ) ≥ 1 −                      R(A) − (s + 1)E.
+                             i=1
+                                                     log log N
+
+The sets Ai are pairwise disjoint. Indeed, a common member n would divide wi − wj , although
+0 < |wi − wj | ≤ K < M ≤ n. The subsets Bi are therefore pairwise disjoint as well.
+   For the weights, Lemma 3.2 gives h(Ai ) ≥ 20 for every i, so w(Bi ) ≤ w(Ai ) = h(Ai ) − 10 and
+w(A) = h(A) − 10. Since s = O(log log N ), the error in (3.4) is less than 1 for all sufficiently
+large N , uniformly in s. Therefore
+            s
+            X                s
+                             X
+(3.14)            w(Bi ) ≤         h(Ai ) − 10s ≤ h(A) − 10s + 1 = w(A) − 10(s − 1) + 1.
+            i=1              i=1
+
+Subtracting d times (3.14) from (3.13) and substituting R(A) = d w(A) gives
+              s
+                                                                       w(A)
+              X                                                                  
+                                         
+                    R(Bi ) − d w(Bi ) ≥ d 10(s − 1) −                          − 1 − (s + 1)E.
+              i=1
+                                                                     log log N
+
+For large N , we have w(A)/ log log N ≤ 2. Since s ≥ 2, the parenthesized factor is at least
+10(s − 1) − 3 ≥ 7(s − 1). Using d ≥ 2E, the right side is at least
+                               14(s − 1)E − (s + 1)E = (13s − 15)E > 0.
+Therefore, there exists an index i such that
+                                                     R(Bi )
+(3.15)                                                      > d.
+                                                     w(Bi )
+In particular, Bi is nonempty. Replace A by Bi . Condition (3.8) holds by construction, and
+(3.15) preserves d ≥ 2E.
+                               IMPROVED BOUNDS FOR UNIT FRACTIONS                                  13
+
+  To see that this loop must terminate, pick any j ̸= i. Every prime counted in both h(Ai ) and
+h(Aj ) divides wi − wj , so by (3.2) their overlap is at most 1/((log N ) log 2). Since all primes in
+h(Ai ) and h(Aj ) belong to h(A) and h(Aj ) ≥ 20, we have
+                                                             1
+                  h(Bi ) ≤ h(Ai ) ≤ h(A) − h(Aj ) +                   ≤ h(A) − 10
+                                                       (log N ) log 2
+for large N . Thus each replacement decreases the nonnegative quantity h(A) by at least 10. Since
+initially h(A) ≤ 2 log log N , the process terminates after finitely many steps. At termination,
+no failing interval exists, and the final set satisfies R(A) = d w(A) ≥ 20E ≫ (log log N )3 . □
+  We now combine Proposition 3.5 with the Fourier inversion and minor arc count of Section 2.
+Because the selected set C is fixed before any target rational r is chosen, the same set C
+represents every integer multiple of 1/ lcm(C) in the stated interval.
+Proposition 3.6. There is an absolute constant C2 > 0 such that the following holds for all
+sufficiently large real numbers x. Suppose (log x)1/2 ≤ U ≤ (log x)/32, and let A0 ⊆ [xe−U , x]∩N
+satisfy
+                     R(A0 ) ≥ C2 (log log x)4 ,   Ω(n) ≤ 4 log log x (n ∈ A0 ).
+Suppose further that every prime power dividing an element of A0 is at most xe−8U . Then there
+exists a subset C ⊆ A0 with R(C) ≫ (log log x)3 such that every rational number r satisfying
+                                1       R(C)
+(3.16)                            ≤r≤        ,            lcm(C)r ∈ Z
+                                3        2
+is the reciprocal sum of a subset of C.
+Proof. Set M = xe−U and K = xe−2U , and apply Proposition 3.5 with x in place of N . We
+obtain a subset C ⊆ A0 with R(C) ≫ (log log x)3 . Put Q = lcm(C). The selected set satisfies
+(3.17)                       qR(Cq ) ≥ C1 (log log x)2      for all q ∈ Q(C).
+Moreover, for every interval I of length K with R(C \ CI ) ≤ R(C)/ log log x, some integer in I
+is divisible by every q ∈ Q(C) satisfying qR((CI )q ) ≥ 21 C1 (log log x)2 .
+   Since every prime power dividing an element of C is at most xe−8U , we have Q | L(xe−8U ),
+and (2.1) gives
+(3.18)                                      log Q ≪ xe−8U .
+Now fix any rational r satisfying (3.16) and set θ = r/R(C) ∈ (0, 1/2]. Applying Lemma 2.1 to
+C, the variance bounds (2.9) give r/(2x) ≤ σ 2 ≤ r/M . Because r ≥ 1/3, R(C) ≤ 1 + log x, and
+U ≤ (log x)/32, we have
+                                  x15/32                    1 + log x
+(3.19)                    M σ ≥ √ −→ ∞,                σ2 ≤           −→ 0,
+                                      6                      2x31/32
+uniformly in U and r. By (2.6), the major arc integral over [−M/2, M/2] is positive and tends
+to +∞ uniformly in U and r.
+   We split the minor arcs m = [−Q/2, Q/2] \ [−M/2, M/2] into two regions according to how
+much reciprocal mass of C misses It = [t − K/2, t + K/2].
+   First, let V1 be the set of t ∈ m for which R(C \ CIt ) > R(C)/ log log x. For every n ∈ C \ CIt ,
+(2.10) gives ∥t/n∥2 ≥ K 2 /(4xn). Since 8θ(1 − θ) ≥ 4θ = 4r/R(C), substituting this into (2.5)
+gives                                                !                       !
+                                            rK 2                    K2
+                        |Φ(t)| ≤ exp −                 ≤ exp −                 .
+                                         x log log x            3x log log x
+Since V1 has measure at most Q, (3.18) and K 2 /x = xe−4U give
+                                                                          !
+                                                              xe−4U
+                      Z
+                                                   −8U
+(3.20)                       |Φ(t)| dt ≤ exp O(xe        )−                   = o(1),
+                        V1                                  3 log log x
+14                                     HUIXI LI AND ZIHAN ZHANG
+
+because xe−4U ≥ x7/8 and e4U / log log x → ∞ uniformly in U .
+  On the remaining minor arc region V2 = m \ V1 , we have R(C \ CIt ) ≤ R(C)/ log log x. Each
+n ∈ C is divisible by exactly Ω(n) prime powers. We therefore apply Lemma 2.2 with F = Q(C)
+and multiplicity bound 4 log log x. If
+                                    Eq (t) < 8θ−1 (log x)(log log x),
+then (2.10), q ≤ xe−8U , and θ = r/R(C) ≥ 1/(3R(C)) give
+                                     4qx
+                   qR Cq \ (CIt )q ≤ 2 Eq (t)
+(3.21)                                K
+                                    ≤ 96R(C)(log x)(log log x)e−4U = o(1).
+                                                          √
+This is uniform because R(C) ≤ 1 + log x and U ≥ log x. Subtracting (3.21) from (3.17)
+shows that
+                                qR((CIt )q ) ≥ 12 C1 (log log x)2 .
+The selection property now supplies Rone integer in It divisible by every prime power below the
+energy threshold. Lemma 2.2 gives V2 |Φ(t)| dt = O(x−5 ).
+  Combining this with (3.20), the total minor arc integral is o(1), whereas the major arc integral
+tends to +∞. By (2.8), Pr(T = r) > 0, so r is the reciprocal sum of a subset of C.              □
+  The interval of targets is needed when the original denominators are restored. If C represents
+pa/Q, then multiplying the selected denominators by p gives a representation of a/Q in pC.
+Thus pC represents every integer multiple of 1/Q in the corresponding scaled interval. In the
+application all cofactors are smaller than p, so p ∤ Q.
+
+                4. Recursive decomposition and proof of Theorem 1.1
+   We now pass from the interval representation in Proposition 3.6 to arbitrary prescribed
+denominators. The required conclusion is the partition in Proposition 4.5. Every extracted set
+contains a representation of one and also keeps an interval of represented values. The remaining
+set has a controlled reciprocal sum.
+   The interval property is needed because the induction is applied to cofactor sets. Multiplying
+their denominators by a large prime preserves an interval of possible values, but may leave
+the entire reciprocal sum below one. We therefore combine the returned sets before recording
+them as completed parts of the partition. The following addition rule and the fixed choice of
+endpoint error allow this operation to be repeated without changing the conditions required by
+the induction.
+
+4.1. Adding rational grids. For any finite set D ⊆ N, let
+                                       S(D) = {R(B) | B ⊆ D}
+be the set of all reciprocal subsums of D (including 0 = R(∅)). Whenever D1 and D2 are
+disjoint, taking unions of subsets gives the sumset inclusion S(D1 ) + S(D2 ) ⊆ S(D1 ∪ D2 ).
+Letg = gcd(q1 , q2 ). The next lemma shows that adding intervals on the two grids costs at most
+1/g at each endpoint.
+Lemma 4.1. Let q1 , q2 be positive integers, and put g = gcd(q1 , q2 ) and q = lcm(q1 , q2 ). If
+[a1 , b1 ] and [a2 , b2 ] are real intervals of length at least 1/g, then
+(4.1)     (q1−1 Z ∩ [a1 , b1 ]) + (q2−1 Z ∩ [a2 , b2 ]) ⊇ q −1 Z ∩ [a1 + a2 + 1/g, b1 + b2 − 1/g].
+Proof. Take t in the set on the right side of (4.1). Since q = q1 q2 /g and q1 /g, q2 /g are coprime,
+Bézout’s identity gives integers m, n with
+                                         q2     q1
+                                            m + n = qt.
+                                         g       g
+                             IMPROVED BOUNDS FOR UNIT FRACTIONS                                    15
+
+Thus x = m/q1 satisfies q1 x ∈ Z and q2 (t − x) ∈ Z. The difference between any two such
+choices of x belongs to q1−1 Z ∩ q2−1 Z = g −1 Z. To check this identity, note that q1 z, q2 z ∈ Z
+implies gz ∈ Z, because g is an integer linear combination of q1 , q2 . The converse follows from
+g | q1 , q2 . Adding any integer multiple of 1/g to one solution gives another. The possible first
+terms therefore form a translate of g −1 Z.
+   To put both terms in their required intervals, we need
+                                      x ∈ [a1 , b1 ] ∩ [t − b2 , t − a2 ].
+This intersection has length at least 1/g. Indeed, each original interval has length at least 1/g,
+and the bounds on t give
+                           t − a2 − a1 ≥ 1/g,             b1 − (t − b2 ) ≥ 1/g.
+These four inequalities compare each upper endpoint with each lower endpoint. Every closed
+interval of length at least 1/g meets a translate of g −1 Z. Choose a solution there and write
+t = x + (t − x). This proves (4.1).                                                         □
+
+  In our recursion below, we will merge two grids only when g = gcd(q1 , q2 ) > N 3 , ensuring
+that each merge loses at most N −3 at each endpoint.
+
+4.2. Recursive decomposition over large primes. Fix a sufficiently large integer
+N throughout the recursion. For a positive integer Q, define the prime weight
+                                                          X         1
+                                          hN (Q) =                    .
+                                                         p|Q
+                                                                    p
+                                                      p>(log N )2
+
+We use the same cutoff (log N )2 at every step. When a cofactor set is multiplied by a large
+prime, we keep its associated integer Q, so its weight hN (Q) does not change.
+   For any nonempty set D ⊆ {1, . . . , N }, define the endpoint error
+                                                         |D| − 1
+                                            δN (D) =             .
+                                                           N3
+Since every element of D is at most N , we have R(D) ≥ |D|/N , and therefore
+                                                            R(D)
+(4.2)                                     0 ≤ δN (D) ≤           .
+                                                             N2
+Our recursive decomposition will extract pairwise disjoint subsets D ⊆ {1, . . . , N }, each equipped
+with an associated integer Q ∈ N satisfying
+                                     Q | lcm(D),          hN (Q) ≥ 20,
+                                    R(D)           R(D)
+                                                                            
+(4.3)                 Q−1 Z ∩            + δN (D),      − δN (D) ⊆ S(D),
+                                     4               2
+                                              1 ∈ S(D).
+The three lines of (4.3) have different roles. The prime weight will ensure that the returned
+sets can be put into few groups with large common divisors. The interval in the second line
+provides choices of values that can be scaled and added. The last line is used at the end, since
+a set avoiding reciprocal sum one cannot contain any completed part with that property. We
+allow Q | lcm(D) rather than requiring equality. When a cofactor set is multiplied by a large
+prime p, we keep its associated Q. The middle interval is then preserved with its size divided
+by p, although the representation of one may be lost. Lemma 4.3 will recover that last property
+by combining disjoint returned sets.
+   We first adapt Proposition 3.6 to the fixed cutoff (log N )2 .
+16                                     HUIXI LI AND ZIHAN ZHANG
+
+Lemma 4.2. There exist absolute constants A0 , c0 > 0 such that the following holds for all
+sufficiently large N . Suppose
+                                                                          log x
+                       exp (log log N )10 ≤ x ≤ N,
+                                                         p
+                                                            log x ≤ u ≤         .
+                                                                           32
+Let A′0 ⊆ [xe−u , x] ∩ N satisfy Ω(n) ≤ 4 log log x for all n ∈ A′0 , and assume every prime power
+dividing an element of A′0 is at most xe−8u . If R(A′0 ) ≥ A0 (log log N )4 , then there exists a
+nonempty subset D ⊆ A′0 satisfying (4.3) with Q = lcm(D) and R(D) ≥ c0 (log log N )2 log log x.
+In fact, D represents every rational r with 1/3 ≤ r ≤ R(D)/2 and Qr ∈ Z.
+Proof. Use M = xe−u and K = xe−2u . The parameter N remains fixed, so we take
+                                          X1
+                    Ex = C1 (log log N )2       ≍ (log log N )2 log log x.
+                                          q≤x
+                                              q
+
+We check the changes needed in Propositions 3.5 and 3.6. For a nonempty B ⊆ {1, . . . , ⌊x⌋},
+the Euler product argument in (3.3) gives
+                                                                          
+(4.4)                         R(B) ≤ C0 log log N exp hN (lcm(B)) .
+Also hN (lcm(B)) ≤ 2 log log x. Two distinct integers at distance less than x have common prime
+weight above (log N )2 at most
+                                           log x              1
+                                                      ≤               .
+                                      (log N )2 log 2   (log x) log 2
+Thus the comparison of distinct candidates remains valid at scale x.
+  Repeat Lemma 3.2 using Ω(n) ≤ 4 log log x. The factor estimate gives d 1/d ≤ 20 log log x.
+                                                                                P
+
+A class satisfying qR((AI )q ) ≥ 21 C1 (log log N )2 therefore gives a cofactor set Cd with
+                                            C1 (log log N )2   C1 log log N
+                              R(Cd ) ≥                       ≥              .
+                                             40 log log x           40
+Equation (4.4) and C1 ≥ 40C0 e20 then give a candidate xq ∈ I with hN (lcm(A(xq ))) ≥ 20. The
+comparison of prime weights gives fewer than ⌈(log log x)/5⌉ distinct candidates.
+   Let w1 , . . . , ws be the distinct candidates. We bound the covering loss in two steps. In AI ,
+first delete all denominators belonging to a class with qR((AI )q ) < 12 C1 (log log N )2 . This costs
+at most Ex /2. If s = 0, no prime power class meets the threshold. Every n ∈ AI exceeds 1 and
+hence belongs to a class removed in this step, so R(AI ) ≤ Ex /2. Suppose now that s ≥ 1. For
+the denominators that remain and divide none of the candidates, Lemma 3.3 gives the bound
+                           2 exp −u + O((log x)1/5 log log x) = o(1).
+                                                                    
+                                          √
+The last estimate is uniform because u ≥ log x and log x ≥ (log log N )10 → ∞. In either case
+the complete covering loss is at most Ex /2 + o(1) ≤ Ex , and the candidates satisfy
+                                      s
+                                      X
+                                            R(A(wi )) ≥ R(AI ) − Ex .
+                                      i=1
+     Use the weight
+                            w(B) = max{10, hN (lcm(B)) − 10},
+with w(∅) = 10. It is at most 2 log log x for large N . Choosing A0 large enough gives
+                                             R(A′0 ) − Ex
+                                                          ≥ 2Ex ,
+                                              2 log log x
+because Ex log log x ≪ (log log N )2 (log log x)2 ≤ (log log N )4 . The selection proof in Proposi-
+tion 3.5 now applies with this covering loss and this weight. It gives a subset D with
+                      R(D) ≥ 20Ex ,         qR(Dq ) ≥ C1 (log log N )2    (q ∈ Q(D)).
+                             IMPROVED BOUNDS FOR UNIT FRACTIONS                                     17
+
+It also gives the following property. If an interval I of length K satisfies
+                                                          R(D)
+                                         R(D \ DI ) ≤             ,
+                                                        log log x
+then I contains an integer divisible by every q ∈ Q(D) for which qR((DI )q ) ≥ 12 C1 (log log N )2 .
+The denominator in this condition is log log x, since the upper bound for the total weight is
+measured at scale x.
+  Put Q = lcm(D) and fix a target r ∈ [1/3, R(D)/2] with Qr ∈ Z. Apply Lemma 2.1 with
+θ = r/R(D). As in (3.19),
+                              x15/32                           1 + log x
+                         M σ ≥ √ −→ ∞,                  σ2 ≤             −→ 0.
+                                 6                              2x31/32
+These limits are uniform for the permitted x, u, r. Also Q | L(xe−8u ), so log Q ≪ xe−8u . Split
+the minor arcs m = [−Q/2, Q/2] \ [−M/2, M/2] according to the mass missed by It . Let V1
+consist of the t ∈ m for which R(D \ DIt ) > R(D)/ log log x. The integral of |Φ(t)| over V1 is at
+most                                                       !
+                                       −8u        xe−4u
+                              exp O(xe ) −                   = o(1),
+                                               3 log log x
+by the calculation in (3.20).
+  On V2 = m \ V1 , apply Lemma 2.2 with F = Q(D) and multiplicity bound 4 log log x. If
+Eq (t) < 8θ−1 (log x)(log log x), then (2.10) and r ≥ 1/3 give
+                                          4qx
+                     qR Dq \ (DIt )q ≤         Eq (t)
+                                           K2
+                                         ≤ 96R(D)(log x)(log log x)e−4u = o(1).
+
+The class lower bound then gives qR((DIt )q ) ≥ 12 C1 (log log N )2 for all sufficiently large N . The
+selected  set therefore supplies the common multiple required by Lemma 2.2. It follows that
+                    −5
+R
+ V2 |Φ(t)| dt = O(x ). The full minor arc contribution is o(1), while the major arc contribution
+is positive and tends to infinity. Thus r ∈ S(D) by (2.8).
+   Finally, (4.4) gives
+                                  R(D)
+                                               
+                                                                                 
+                  hN (Q) ≥ log                      ≥ log c log log N log log x ≥ 20
+                               C0 log log N
+for large N . The last step is uniform because log log x ≥ 10 log3 N . Since R(D) ≥ 20Ex → ∞,
+the target 1 and the interval in (4.3) lie in [1/3, R(D)/2]. All the required properties follow. □
+
+   In the application below, restoring the original denominators changes a cofactor set C0 into
+pC0 . Equation (4.15) will show that its reciprocal sum is less than 1/10. Such a set cannot
+represent one by itself, although it still represents its stated interval on the associated grid. The
+next lemma combines these sets. It restores the representation of one and leaves a remainder of
+reciprocal sum O(log log N ).
+Lemma 4.3. Let N be sufficiently large, and let D1 , . . . , Dm ⊆ {1, . . . , N } be nonempty pairwise
+disjoint sets with R(Di ) ≤ 1/10. Suppose that each Di has an associated positive integer Qi
+satisfying the first two lines of (4.3). Then there is a disjoint partition
+                                     m
+                                     [
+                                          Di = E ⊔ B1 ⊔ · · · ⊔ Br
+                                    i=1
+
+such that R(E) ≪ log log N . Each Bj is a union of some of the Di and has an associated
+integer satisfying all of (4.3). The case r = 0 is allowed.
+18                                      HUIXI LI AND ZIHAN ZHANG
+
+Proof. Form a graph with vertex set {1, . . . , m}. Join distinct vertices i, j when gcd(Qi , Qj ) >
+N 3 . We first bound its number of connected components. Choose one representative from
+each component. For any two representatives, their associated integers have greatest common
+divisor at most N 3 . This common divisor has at most 3 log N/ log 2 distinct prime factors.
+Their common weight above (log N )2 is therefore at most 3/((log N ) log 2).
+   Every representative has weight at least 20, whereas the weight of all available primes
+is at most 2 log log N . If there were at least J = ⌈(log log N )/5⌉ components, choose one
+representative from each of J of them. The same comparison as in (3.4) would give
+                                                        !
+                                              J       3
+            4 log log N ≤ 20J ≤ 2 log log N +                  = 2 log log N + o(1),
+                                              2 (log N ) log 2
+a contradiction. Thus there are O(log log N ) components.
+   Fix a component with vertex set J. Order its vertices v1 , . . . , vk so that each vertex after
+the first is adjacent to an earlier one. Such an order is obtained by starting at one vertex and
+repeatedly adding a neighboring vertex in the component. For each 2 ≤ j ≤ k,
+                                  gcd Qvj , lcm(Qv1 , . . . , Qvj−1 ) > N 3 .
+                                                                   
+
+Apply Lemma 4.1 in this order. Each addition costs less than N −3 at either endpoint. For any
+first v sets in the order, with union D, disjointness gives
+                     v                                      Pv
+                                                   −3        j=1 |Dvj | − 1
+                     X
+(4.5)                      δN (Dvj ) + (v − 1)N         =                   = δN (D).
+                     j=1
+                                                                 N3
+
+Thus (4.5) keeps the accumulated loss in the required form. By (4.2), each interval used along
+the way has length at least
+                            R(D)                R(D)     1
+                                  − 2δN (D) ≥         ≥     > N −3 .
+                              4                   8     8N
+The length
+      S
+            assumption of Lemma 4.1 therefore holds at every step. It follows that the union
+DJ = i∈J Di satisfies the first two lines of (4.3) with QJ = lcmi∈J Qi .
+   Suppose now that R(DJ ) ≥ 4. Take the first part of the same ordering whose union D′ has
+reciprocal sum at least 3. Since every R(Di ) ≤ 1/10, we have 3 ≤ R(D′ ) ≤ 3.1. For the integer
+Q′ associated with this partial union, all points of
+                                       R(D′ )             R(D′ )
+                                                                               
+                             ′ −1
+                           (Q )     Z∩        + δN (D′ ),        − δN (D′ )
+                                         4                  2
+are represented. The bound δN (D′ ) ≤ R(D′ )/N 2 shows that this interval contains 1 for large N .
+Since Q′ · 1 is an integer, we have 1 ∈ S(D′ ) ⊆ S(DJ ). Thus DJ satisfies all three lines of (4.3).
+   Let B1 , . . . , Br be the unions belonging to the components of reciprocal sum at least 4. Put
+all other components in E. There are O(log log N ) such components, each of reciprocal sum
+less than 4, so R(E) ≪ log log N . The component unions are disjoint, which gives the stated
+partition.                                                                                       □
+     The recursion below leaves three contributions to the remainder. The smaller denominators
+cost at most FN (t − u), the omissions in the current interval cost O((log log N )4 ), and the
+cofactor remainders cost O((u/t)FN (8u)), where t = log x. To see the scale of the bound,
+write s = log t and seek FN (t) proportional to exp(g(s)). With u = t exp(−g(s)), we have
+log(8u) = s − g(s) + log 8. After division by (u/t)FN (t), the increment FN (t) − FN (t − u) has
+size g ′ (s), while the cofactor term has size exp(g(s − g(s) + log 8) − g(s)). For increasing concave
+g, the latter is bounded above by exp(−(g(s) − log 8)g ′ (s)). Balancing    p this upper bound with
+g ′ (s) suggests g(s)g ′ (s) = log(1/g ′ (s)) + O(1). At the scale g ′ (s) ≍ log s/s, the right-hand
+side is 12 (log s − log log s) + O(1). This accounts for the − log4 N term at t = log N . The next
+lemma makes this choice quantitative.
+                               IMPROVED BOUNDS FOR UNIT FRACTIONS                                          19
+
+Lemma 4.4. Let C3 , C4 > 0 be fixed. There exists a constant c > 0 depending only on C3 , C4
+such that, for every sufficiently large N , there is a nondecreasing function FN on [0, ∞) with
+the following properties.
+                                                                          √
+    (1) For every t ∈ [(log log N )10 , log N ], there exists u satisfying t ≤ u ≤ t/32 and 8u < t/2
+         such that
+                                                                        u
+(4.6)                  FN (t) − FN (t − u) ≥ C3 (log log N )4 + C4 FN (8u).
+                                                                        t
+                                                      10
+    (2) FN (t) ≥ 1 + t for all 0 ≤ t ≤ (log log N ) , and
+                                                    q
+                 FN (log N ) = 2(log log N )10 exp log log N log3 N − log4 N + c .
+                                                                                              
+(4.7)
+
+Proof. Choose
+       p      c ≥ 4 to be fixed sufficiently large in terms of C4 below. For s ≥ e2 , define
+g(s) = s(log s − log log s + c), and set
+                                (
+                                 2(log log N )10 exp(g(e2 )),      0 ≤ t ≤ exp(e2 ),
+                     FN (t) =
+                                 2(log log N )10 exp(g(log t)),    t > exp(e2 ).
+For t ∈ [(log log N )10 , log N ], write s = log t ≥ 10 log3 N and choose
+(4.8)                                       u = t exp(−g(s)).
+                                                                                         √
+Since g(s) → ∞ and g(s)/s → 0 uniformly as s → ∞, the conditions                             t ≤ u ≤ t/32 and
+8u < t/2 hold for all sufficiently large N .
+  Direct differentiation gives
+                                                                           s
+                               log s − log log s + c + 1 − 1/ log s   1        log s
+(4.9)                g ′ (s) =       p                              ∼                .
+                                   2 s(log s − log log s + c)         2          s
+A second differentiation gives
+                   4g(s)3 g ′′ (s) = − (log s − log log s + c)2
+                                   2(log s − log log s + c)             1 2
+                                                                               
+                                 +                           −   1 −           < 0.
+                                           (log s)2                   log s
+The inequality follows from log s ≥ 2 and c ≥ 4. Hence g is strictly increasing and concave on
+[e2 , ∞), and FN is nondecreasing.
+   By (4.8), log(8u) = s − g(s) + log 8. For large N , this lies between s/2 and s, and hence
+exceeds e2 . By concavity of g and (4.9),
+                                                        log s − log log s + c + 1
+            g(s) − g(log(8u)) ≥ (g(s) − log 8)g ′ (s) =                           − o(1),
+                                                                    2
+which implies
+                                                                                 s
+                    FN (8u)                                                      log s
+                              = exp g(log(8u)) − g(s) ≤ e−(c+1)/2 + o(1)
+                                                         
+(4.10)                                                                                  ,
+                      FN (t)                                                         s
+uniformly for s ≥ 10 log3 N .
+     On the interval v ∈ [t − u, t], we have log v = s + O(u/t), so FN (v) ≥ FN (t)/2 for large N ,
+while concavity gives g ′ (log v) ≥ g ′ (s). Integrating FN′ (v) = FN (v)g ′ (log v)/v over [t − u, t] gives
+                                                             u
+(4.11)                             FN (t) − FN (t − u) ≥ g ′ (s)FN (t).
+                                                            2t
+Comparing (4.11) with (u/t)FN (8u) via (4.9) and (4.10), we see that their ratio is at least
+( 14 + o(1))e(c+1)/2 . Fix c large enough (depending only on C4 ) that this ratio exceeds 2C4 for all
+sufficiently large N . Half of the increment then bounds C4 (u/t)FN (8u).
+     For the other half, (4.8) gives (u/t)FN (t) = 2(log log N )10 , and since s ≤ log log N ,
+           u ′                                                       q
+              g (s)FN (t) = (log log N )10 g ′ (s) ≫ (log log N )19/2 log3 N ≥ 2C3 (log log N )4
+           2t
+20                                   HUIXI LI AND ZIHAN ZHANG
+
+for large N . Adding the two halves proves (4.6). Finally, FN (t) ≥ 2(log log N )10 ≥ 1 + t on
+[0, (log log N )10 ], and evaluating at t = log N gives (4.7).                               □
+   We now assemble the recursive decomposition. The inductive conclusion includes the whole
+interval in (4.3), not just the representation of one. This is what permits the same statement to
+be applied to a cofactor set and then used again after its original denominators are restored.
+Proposition 4.5. For all sufficiently large N , every integer 1 ≤ x ≤ N , and every set
+A ⊆ {1, . . . , x}, there is a disjoint partition
+                                     A = D1 ⊔ · · · ⊔ Dm ⊔ AC ,
+where AC denotes the remainder. Each Di has an associated integer satisfying (4.3), and the
+remainder satisfies
+                                  R(AC ) ≤ FN (log x),
+where FN is the function from Lemma 4.4 for suitable absolute constants C3 , C4 .
+Proof. Fix C3 , C4 in Lemma 4.4 sufficiently large to dominate the absolute constants arising in
+the bounds for the remaining reciprocal sum below, and proceed by strong induction on the
+integer x ∈ [1, N ].
+   If log x ≤ (log log N )10 , set AC = A (with m = 0). By the harmonic sum bound and
+Lemma 4.4, R(A) ≤ 1 + log x ≤ FN (log x).
+   Now suppose t = log x > (log log N )10 . Choose u as in Lemma 4.4 and set
+                         x− = ⌊et−u ⌋,        Z = xe−8u ,           Y = ⌊e8u ⌋.
+Both x− and Y are positive integers strictly smaller than x. Applying the induction hypothesis
+at x− partitions A ∩ {1, . . . , x− } with remaining reciprocal sum at most FN (t − u). It remains
+to partition the top interval Atop = A ∩ (x− , x] ⊆ [xe−u , x].
+   First, move into AC every n ∈ Atop divisible by a prime power q > Z of exponent at least 2. For
+each such q, the multiples of q up to x have reciprocal sum at most (1 + log(x/q))/q ≤ (1 + 8u)/q.
+By (2.2), the total reciprocal sum discarded here is
+                                     O (1 + 8u)Z −1/2 = o(1),
+                                                        
+(4.12)
+uniformly
+     √    since Z ≥ x3/4 and u ≤ (log x)/32. Let A′ be the remaining subset of Atop . Since
+Z > x, every n ∈ A′ either has all its prime powers at most Z (the smooth part), or has a
+unique prime factor p > Z, which divides n to the first power (the part with a large prime
+factor).
+Smooth part. Among the elements of A′ with all prime powers at most Z, move into AC those
+with Ω(n) > 4 log log x. Using the Euler product
+                         X (3/2)Ω(n)                         −1
+                                             Y          3
+                                         ≤         1−              ≪ (log x)3/2 ,
+                         n≤x
+                                 n           p≤x
+                                                        2p
+Markov’s inequality bounds the discarded reciprocal sum by
+                                 O (log x)3/2−4 log(3/2) = o(1),
+                                                             
+(4.13)
+since 3/2 − 4 log(3/2) < 0. From the remaining smooth set, as long as its reciprocal sum is at
+least A0 (log log N )4 , apply Lemma 4.2 to extract a nonempty subset D satisfying (4.3), remove
+D, and repeat. Only this selected set is removed at each application. Any denominators omitted
+while finding D remain available for later applications. When the process ends, the leftover
+smooth elements have reciprocal mass less than A0 (log log N )4 and are placed into AC .
+Denominators with a large prime factor. For each prime p ∈ (Z, x], define the cofactor set
+Cp = {m ∈ N | pm ∈ A′ } ⊆ {1, . . . , Y }. The sets pC
+                                                     √ p are pairwise disjoint because no integer
+up to x has two prime divisors exceeding Z > x. Applying the induction hypothesis at
+Y to each Cp partitions Cp into extracted sets and a remaining set Cp,C of mass at most
+                            IMPROVED BOUNDS FOR UNIT FRACTIONS                                      21
+
+FN (log Y ) ≤ FN (8u). Scaling Cp,C back by p contributes total remaining reciprocal sum at
+most
+                                            X    1  u
+(4.14)                           FN (8u)           ≪ FN (8u).
+                                           Z<p≤x
+                                                 p  t
+
+Indeed, the prime version of (2.3) gives
+                                 1          t          1              u
+                            X                                
+                                   = log         +O               ≪     .
+                           Z<p≤x
+                                 p       t −  8u    t −  8u           t
+                                                     √
+The estimate is uniform because t − 8u ≥ 3t/4 and u ≥ t.
+  Now take any extracted cofactor set C0 ⊆ Cp with associated integer Q0 , and set D = pC0 .
+For any integer a satisfying
+                          R(D) δN (C0 )   a    R(D) δN (C0 )
+                              +         ≤    ≤     −         ,
+                           4      p       Q0    2      p
+
+multiplying by p places pa/Q0 inside the represented interval of C0 on the grid Q−10 Z. Hence
+some subset of C0 has reciprocal sum pa/Q0 , and multiplying its denominators by p gives a
+subset of D with reciprocal sum a/Q0 . Since |D| = |C0 |, we have δN (C0 )/p ≤ δN (D), while
+Q0 | lcm(C0 ) | lcm(D) and hN (Q0 ) ≥ 20 remain unchanged. Thus (D, Q0 ) satisfies the first two
+lines of (4.3).
+   Moreover, all sets D = pC0 arising across all primes p > Z are pairwise disjoint and satisfy
+                             1 + log Y      t −3t/4         1
+                                                   
+(4.15)                R(D) ≤           ≤ 1+   e     = o(1) < .
+                                 Z          4               10
+Equation (4.15) allows us to apply Lemma 4.3 to all the sets pC0 together. It partitions their
+union into sets satisfying all of (4.3) and a remaining set of reciprocal sum O(log log N ). We
+place this remaining set in AC .
+   Collecting the bounds for the remaining reciprocal sum from x− , (4.12), (4.13), the leftover
+smooth part, (4.14), and the remainder from Lemma 4.3 gives
+                                                            u
+                 R(AC ) ≤ FN (t − u) + C3 (log log N )4 + C4 FN (8u) ≤ FN (t)
+                                                            t
+by (4.6). All pieces use disjoint subsets of A, completing the induction.                           □
+
+4.3. Proof of Theorem 1.1.
+
+Proof of Theorem 1.1. Let A ⊆ {1, . . . , N } have no subset with reciprocal sum 1, and apply
+Proposition 4.5 with x = N . Every extracted set Di would satisfy 1 ∈ S(Di ), which is impossible.
+Hence m = 0 and A = AC . By (4.7),
+                                             q
+                  R(A) ≤ 2(log log N )10 exp log log N log3 N − log4 N + c .
+                                                                             
+(4.16)
+
+To absorb the factor 2(log log N )10 in (4.16), replace c by C = c + 1. The exponent increases by
+                                                                                  s
+                                   log log N                                 1        log log N
+   p                                        p                              ∼                    ,
+     log log N (log3 N − log4 N + c + 1) + log log N (log3 N − log4 N + c)   2         log3 N
+
+which
+p       exceeds log 2 + 10 log3 N for all sufficiently
+                                                 p     large N . This gives (1.2). Finally, since
+  log log N (log3 N − log4 N + C) = (1 + o(1)) log log N log3 N , the second statement of The-
+orem 1.1 follows immediately.                                                                  □
+22                                       HUIXI LI AND ZIHAN ZHANG
+
+                                            AI use disclosure
+  The authors studied and developed the methods of Bloom [1] and Liu and Sawhney [8].
+ChatGPT 6.2 was used interactively in the subsequent mathematical exploration, including
+the development, testing, and refinement of parts of the construction and proof. The authors
+independently verified the final arguments and take full responsibility for the paper.
+
+                                            Acknowledgments
+  Huixi Li is supported by the National Natural Science Foundation of China (Grant No.
+12561001).
+
+                                                 References
+ [1] T. F. Bloom, On a density conjecture about unit fractions (with an appendix by T. F. Bloom and B. Mehta),
+     J. Eur. Math. Soc. 27 (2025), no. 11, 4563–4589. DOI 10.4171/JEMS/1456.
+ [2] T. F. Bloom and C. Elsholtz, Egyptian fractions, Nieuw Arch. Wiskd. (5) 23 (2022), no. 4, 237–245.
+ [3] E. S. Croot III, Unit Fractions, Ph.D. thesis, University of Georgia, Athens, GA, 2000.
+ [4] E. S. Croot III, On unit fractions with denominators in short intervals, Acta Arith. 99 (2001), no. 2, 99–114.
+     DOI 10.4064/aa99-2-1.
+ [5] E. S. Croot III, On a coloring conjecture about unit fractions, Ann. of Math. (2) 157 (2003), no. 2, 545–556.
+     DOI 10.4007/annals.2003.157.545.
+ [6] P. Erdős and R. L. Graham, Old and New Problems and Results in Combinatorial Number Theory, Mono-
+     graphies de L’Enseignement Mathématique, vol. 28, Université de Genève, Geneva, 1980.
+ [7] G. H. Hardy and E. M. Wright, An Introduction to the Theory of Numbers, 6th ed., Oxford University Press,
+     Oxford, 2008.
+ [8] Y. P. Liu and M. Sawhney, On further questions regarding unit fractions, Int. Math. Res. Not. IMRN 2026
+     (2026), no. 2, rnaf382. DOI 10.1093/imrn/rnaf382.
+ [9] S. Ramanujan, Some formulae in the analytic theory of numbers, Messenger of Math. 45 (1916), 81–84.
+[10] B. M. Wilson, Proofs of some formulae enunciated by Ramanujan, Proc. London Math. Soc. (2) 21 (1923),
+     no. 1, 235–255. DOI 10.1112/plms/s2-21.1.235.
+
+     School of Mathematical Sciences, Nankai University, Tianjin 300071, China
+     Email address: lihuixi@nankai.edu.cn
+
+     School of Mathematical Sciences, Nankai University, Tianjin 300071, China
+     Email address: 2211056@mail.nankai.edu.cn
+
