@@ -1,0 +1,8 @@
+one root exchange at p=26881, debt root 3695474639 full input (227608880186460916, 841214629669646181000185849, Fraction(91775314599552034507804, 13656532807492180321)) output (61591244, 6721, Fraction(2709712324, 1))
+two-step roots 13658023040899628821 3695474639 1 factorization of outer root [(911, 1), (3035059, 1), (4939719929, 1)]
+409 #integral/#seeds/single-conic miss/any-relabelled-conic miss by squareclass/2-move local clears/cancellation-hyperbola miss 15 24 21 3 22 24
+577 #integral/#seeds/single-conic miss/any-relabelled-conic miss by squareclass/2-move local clears/cancellation-hyperbola miss 18 18 18 2 17 18
+2521 #integral/#seeds/single-conic miss/any-relabelled-conic miss by squareclass/2-move local clears/cancellation-hyperbola miss 9 14 14 3 14 14
+3361 #integral/#seeds/single-conic miss/any-relabelled-conic miss by squareclass/2-move local clears/cancellation-hyperbola miss 15 14 14 14 12 14
+3361 elliptic/chord closure: class group size, seeds, admitted roots, positive classes 32 14 [3, 7, 13, 3, 11, 3, 13, 7, 29, 3, 53, 3, 69] [-97469, -16805, -173, -113, -101, -79, -55, -51, -29, -26, -17, -13]
+2521 stopping root / smaller neighbor 17 1047

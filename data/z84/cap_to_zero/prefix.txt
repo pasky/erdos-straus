@@ -1,0 +1,8 @@
+color elimination vs forward incidences 127 381 19
+color elimination vs forward incidences 379 1895 53
+127 1 381 good negative digits 26 first [7, 12, 14, 24, 28]
+q2 lift, modeled full boxes (7, 285)
+379 1 1895 good negative digits 73 first [2, 3, 8, 10, 11]
+q2 lift, modeled full boxes (2, 1422)
+1009 1 7063 good negative digits 352 first [11, 19, 22, 33, 34]
+4001 2 28007 good negative digits 1205 first [3, 6, 11, 12, 15]
