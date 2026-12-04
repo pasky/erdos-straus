@@ -1,0 +1,4 @@
+# legendre check on /tmp/z84_sols_60000.txt: Type I lines 220883, Type II lines 93754, violations 0
+# slices check on /tmp/z84_sols_60000.txt: primes 3018, instances {'a,b': 108628, 'c': 17816, 'd': 18098, 'd-even': 8090}, violations 0
+# legendre check on /tmp/z84_sols_M.txt: Type I lines 239645, Type II lines 118320, violations 0
+# slices check on /tmp/z84_sols_M.txt: primes 2822, instances {'a,b': 101592, 'c': 43800, 'd': 16932, 'd-even': 14089}, violations 0
