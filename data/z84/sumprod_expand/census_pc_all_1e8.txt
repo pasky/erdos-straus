@@ -1,0 +1,19 @@
+record least PC-certified k = 1 at p = 3
+record least PC-certified k = 3 at p = 5
+record least PC-certified k = 7 at p = 73
+record least PC-certified k = 11 at p = 1129
+record least PC-certified k = 23 at p = 1201
+record least PC-certified k = 31 at p = 21169
+record least PC-certified k = 35 at p = 26161
+record least PC-certified k = 63 at p = 35809
+NO-PC p=87481 (p mod 840 = 121)
+record least PC-certified k = 71 at p = 474049
+record least PC-certified k = 95 at p = 806521
+NO-PC p=944329 (p mod 840 = 169)
+NO-PC p=1915201 (p mod 840 = 1)
+record least PC-certified k = 119 at p = 2315161
+NO-PC p=5410441 (p mod 840 = 1)
+record least PC-certified k = 139 at p = 34103161
+record least PC-certified k = 159 at p = 35350561
+SUMMARY mode=all limit=100000000 M=4: primes=5761454, without PC certificate (exhaustive in k)=4, max least-certified k=159 at p=35350561, PC-certified primes without EC certificate at k<=399: 1 (first few: [196561])
+least-certified-k histogram (k<100 exact, else by hundreds): {1: 2880950, 3: 2591132, 7: 235146, 11: 34472, 15: 7989, 19: 5204, 23: 4213, 27: 544, 31: 1158, 35: 177, 39: 231, 43: 7, 47: 141, 51: 10, 55: 24, 59: 11, 63: 16, 71: 10, 75: 1, 79: 2, 83: 3, 87: 1, 95: 2, 100: 6}

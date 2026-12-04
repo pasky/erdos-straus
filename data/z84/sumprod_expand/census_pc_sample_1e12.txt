@@ -1,0 +1,4 @@
+record least PC-certified k = 15 at p = 1006395781801
+record least PC-certified k = 23 at p = 1729304478169
+SUMMARY mode=sample limit=1000000000000 M=4: primes=400, without PC certificate (k <= 60000)=0, max least-certified k=23 at p=1729304478169, PC-certified primes without EC certificate at k<=399: 0 (first few: [])
+least-certified-k histogram (k<100 exact, else by hundreds): {3: 224, 7: 86, 11: 71, 15: 10, 19: 5, 23: 4}
