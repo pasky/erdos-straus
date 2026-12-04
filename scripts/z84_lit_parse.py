@@ -1,11 +1,18 @@
-"""Parse arXiv API Atom dumps (data/z84/lit_scout/raw/*.xml) into TSV listings."""
-import sys, glob, os, xml.etree.ElementTree as ET
+"""Parse the four arXiv category feeds (data/z84/lit_scout/raw/{nt,CO,LO,AG}.xml.gz) into listing.tsv.
+
+Auxiliary feeds (kw*, watch, authors) are deliberately excluded: they contain older papers outside the
+2026-11-20..12-04 submission window. Fails loudly on missing or empty inputs, before touching the output.
+"""
+import gzip, sys, xml.etree.ElementTree as ET
 ns = {'a': 'http://www.w3.org/2005/Atom', 'arxiv': 'http://arxiv.org/schemas/atom'}
 d = 'data/z84/lit_scout'
 seen = {}
-for f in sorted(glob.glob(f'{d}/raw/*.xml')):
-    root = ET.parse(f).getroot()
-    for e in root.findall('a:entry', ns):
+for feed in ('AG', 'CO', 'LO', 'nt'):  # order fixes tie-breaking in the sort
+    with gzip.open(f'{d}/raw/{feed}.xml.gz') as fh:
+        entries = ET.parse(fh).getroot().findall('a:entry', ns)
+    if not entries:
+        sys.exit(f'empty feed {feed}')
+    for e in entries:
         aid = e.find('a:id', ns).text.rsplit('/abs/', 1)[1]
         pub = e.find('a:published', ns).text[:10]
         upd = e.find('a:updated', ns).text[:10]

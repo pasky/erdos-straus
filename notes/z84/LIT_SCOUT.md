@@ -1,243 +1,281 @@
-Result: The single high-impact change since the z81 sweep (2026-11-19) is a verification event, not a new ES mechanism. GRH for all Dirichlet L-functions (Alpöge–Claude Lean proof, announced 2026-11-20; z76/z78 treated it as an unverified announcement) was certified on 2026-11-21 by the Lean FRO and Mathlib Initiative and kernel-checked independently by 2026-11-27. The campaign's "CONDITIONAL on Dirichlet GRH" items therefore become candidates for relabelling "PROVED rel. Dirichlet GRH (Lean-verified)". Nothing new gives a transferable mechanism for B2 or pointwise ES (Assessment). On the direct side there are a human exposition of the OpenAI O(log log b) Egyptian-fraction theorem (Bloom–van Doorn) and λ(N) ≤ (log N)^{o(1)} for the Erdős–Graham density problem (Li–Zhang).            Label: Assessment (literature screen). External theorems are quoted as stated, from opened abstracts, PDFs and web pages. No external proof was audited. No Lean build was run here: the GRH verification facts come from the Lean FRO blog and Sutherland's check page.
-Scope: (a) The arXiv API over math.NT (468 entries), math.CO (771), math.LO (104) and math.AG (384), submitted 2026-11-20 00:00 … 2026-12-05 00:00 UTC. Coverage was checked: the oldest entry in each dump is dated 11-20 and all were under the result cap. Merged: 1562 unique (`data/z84/lit_scout/listing.tsv`). (b) arXiv-wide keyword sweeps (Erdős–Straus, Egyptian fraction(s), unit fractions) sorted by lastUpdatedDate. (c) A version check of the watch list via id_list. (d) A delta of the openai/math GitHub repository since 2026-10-29. (e) A web sweep on the RH/GRH verification. NT titles were screened one by one; CO, LO and AG were screened by keyword filter only. Negative findings mean "not found in these searches". ES remains open.
-Review: cross-lab hostile review by GPT Astra (deep), `data/z84/xreview/REVIEW_LIT_SCOUT_R1_ASTRA.md` (fixes recorded there).
-Triage: DATA, plus one label-upgrade proposal (the Dirichlet-GRH relabel, §2). An upgrade goes through the export after review (AGENTS.md §5).
-STATUS delta (proposal; the orchestrator should check each row's GRH flavour against its source note before applying it): in STATUS §1, replace each "CONDITIONAL on Dirichlet GRH" (lines ≈52, 64, 112, and wherever else a note certifies that only Dirichlet-character zeros are used) with "PROVED rel. GRH for Dirichlet L-functions (Alpöge 2026, Lean proof kernel-verified per Lean FRO/Mathlib 2026-11-21 and Sutherland's checks; unrefereed; not rebuilt here)". Leave "Gallagher or GRH" (≈106, 115) and every Dedekind/Hecke/Kummer/Chebotarev use unchanged until the note is checked. Add one §4 line: "Dirichlet GRH is now a Lean-verified theorem (`notes/z84/LIT_SCOUT.md` §2); it does not touch B2 (`notes/z78/MASULLO_GRH_TRANSFER.md`, `notes/z76/ALPO_TRANSFER.md` §7)."
+Result: No new mechanism for B2 or pointwise ES was found in 2026-11-20 … 12-04. Two literature changes matter: (1) GRH for all Dirichlet L-functions (Alpöge–Claude) is now Lean-checked (§2), which makes several CONDITIONAL rows candidates for relabelling; (2) Kovalyov 2611.32205 Thm 3.1 transfers the existing IOpen ⊬ ES to IOpen + (Exp) ⊬ ES (§4, Lane 3).            Label: Assessment (literature screen); the §4 Lane 3 corollary is PROVED rel. Kovalyov Thm 3.1, `Z64_UNPROV.md` and the PA⁻ witness bound of `notes/z83/IE1_DECIDER.md`.
+Scope: Sources were opened and statements are quoted as stated; no external proof was audited and no Lean build was run here. The arXiv query window is 2026-11-20 … 12-05 by submission date; the latest entry retrieved was published on 12-03 (§6). ES in ℕ remains open.
+Review: cross-lab hostile review by GPT Astra (deep), `data/z84/xreview/REVIEW_LIT_SCOUT_R1_ASTRA.md`, REQUEST CHANGES; all findings were applied in R1-fix, listed in §7.
+Triage: DATA, plus a label-upgrade proposal (§2; upgrades go through the export after review, AGENTS.md §5) and one Lane 3 ledger item (METHOD/logic corollary: WAVES line, STATUS only if the gate is met).
+STATUS delta: proposal, row by row in §2.2. Do not relabel whole rows; relabel only the GRH-range clauses of the vetted candidates, as "PROVED rel. GRH for Dirichlet L-functions (Alpöge 2026 Lean proof; statement and kernel checks of all five headline theorems by Sutherland, finished 2026-11-27; RH part also certified by the Lean FRO/Mathlib statement of 2026-11-21; unrefereed; the campaign's own deductions are not formalised)". Optional §4 line: "Dirichlet GRH is Lean-checked (`notes/z84/LIT_SCOUT.md` §2); no B2 transfer (`notes/z76/ALPO_TRANSFER.md` §7, `notes/z78/MASULLO_GRH_TRANSFER.md`)."
 
 # z84 LIT_SCOUT — literature catch-up and indirect-inspiration scout, 2026-11-20 … 2026-12-04 (Round 1)
 
-ES is OPEN. ✔ means the statement was re-read by the author in an opened source: an arXiv abstract from the API dump
-(`data/z84/lit_scout/raw/*.xml (stored gzipped)`, parsed by `scripts/z84_lit_parse.py`) or a PDF/web text in
-`data/z84/lit_scout/src/`. Every item is an unrefereed preprint unless stated otherwise. **All gradings are Assessment.**
-Grades: **A** = worth a lane-hour now; **B** = a tool or idea, possibly useful in a scoped sub-step, no mechanism for B2;
-**C** = blind to the problem or already priced in.
+ES is OPEN.
+
+**Conventions.**
+* ✔ means the statement was re-read by the author in an opened source. Sources are the arXiv API abstracts in
+  `data/z84/lit_scout/raw/*.xml.gz` (the four category feeds are parsed by `scripts/z84_lit_parse.py` into
+  `listing.tsv`) and the PDF and web texts in `data/z84/lit_scout/src/`.
+* Everything is an unrefereed preprint unless stated otherwise.
+* **All gradings are Assessment.** A = worth a lane-hour now; B = a tool or idea for a scoped sub-step, with no
+  mechanism for B2; C = blind to the problem, or already priced in.
+* "Item k" means FRONTIER §4 checklist line k. B2 is item 4. F1–F4 are the falsifier controls of `notes/z81/LIT.md` §1:
+  * F1: odd squares, for strict/line witnesses;
+  * F2: full 8/n failures versus C-even R₈ zeros;
+  * F3: composite and strict-family controls such as 4545;
+  * F4: the known (★)-zero primes 409 … 8 813 281 and 17 401 609.
 
 ## 1. One-screen summary
 
-1. **Dirichlet GRH is now Lean-verified (§2).** This changes labels, not mechanisms. It is the only item that should
-   reach the master files this round.
-2. **Direct ES or Egyptian-fraction items (§3).** No paper on 4/n = 1/x+1/y+1/z itself appeared in the window. There are
-   no new versions of Trybushnyi 2611.14167 (v1), Dahan 2611.08717 (v1) or Jiang–Lau–Lü 2611.12467 (v2 of 11-11, already
-   before the cutoff). Dahan 2608.24035 v2 is dated 11-05, also before the cutoff. Gao–Geroldinger–Wang–Zeng
-   2611.24775 is now at **v5** (updated 12-03) with a broadened abstract. New items: Bloom–van Doorn 2611.33241, Li–Zhang
-   2612.04037, Campbell 2612.01830 and Gaiser–Zavhorodko 2612.02949.
-3. **Indirect items (§4).** No lane gets an A. B-tools by lane:
-   * Lanes 1 and 7: an unconditional, effective least quadratic non-residue ≤ 2 log²p, and pointwise effective
-     least-prime-in-class bounds, both rel. Lean GRH.
-   * Lane 3: Kovalyov 2611.32205 (IOpen + exp is Π₁-conservative over IOpen).
-   * Lane 5: Pascadi 2611.34917 (Kloosterman fractions, beyond Bettin–Chandee).
-   * Lane 6: Harper–Matthiesen–Shparlinski 2612.05935 (additive energy of smooth numbers) and Cochrane–Cochrane–Spencer
-     2611.28533 (Stepanov sumsets for subgroups).
-   * Lanes 2 and 8: Han–Zhong 2612.03591 (Olson / zero-sum-free subset sums).
-4. **Off-lane frontier claims (§5), logged for context only:**
-   * openai/math added on 11-23/24 claims of VP ≠ VNP, ω = 9/4, an exponential sunflower bound, strongly polynomial LP,
-     and a superpolynomial diameter for simple polytopes.
-   * Bounded prime gaps ≤ 176 (Song–Yue).
-   * A claimed proof of the inverse and strong Littlewood conjectures.
+1. **Dirichlet GRH is Lean-checked (§2).** This changes labels, not mechanisms.
+2. **Lane 3 gets a direct, if modest, transfer:** IOpen + (Exp) ⊬ ES (§4). It says nothing about IE₁ or ES in ℕ.
+3. **Direct ES and Egyptian-fraction news (§3).**
+   * No paper on 4/n = 1/x + 1/y + 1/z appeared in the window.
+   * No new versions of Trybushnyi 2611.14167 (v1), Dahan 2611.08717 (v1) or Jiang–Lau–Lü 2611.12467. JLL's v2 is dated
+     11-11, which is pre-cutoff, as is Dahan 2608.24035 v2 (11-05). These come from an id_list check of nine IDs only.
+   * Gao–Geroldinger–Wang–Zeng 2611.24775 is now at **v5** (12-03).
+   * New: Bloom–van Doorn 2611.33241, Li–Zhang 2612.04037, Campbell 2612.01830, Gaiser–Zavhorodko 2612.02949. All C.
+4. **Indirect items (§4).** One A (Lane 3, above). B tools:
+   * Lanes 1 and 7: the least-QNR and least-prime-in-AP bounds rel. Lean-GRH.
+   * Lane 2: Han–Zhong 2612.03591.
+   * Lane 5: Pascadi 2611.34917, for averaged records only.
+   * Lane 6: Harper–Matthiesen–Shparlinski 2612.05935, and Cochrane–Cochrane–Spencer 2611.28533 (a subgroup tool with
+     its generation hypothesis).
+   * Lane 8: no B.
+5. **Off-lane frontier claims (§5), for context only.**
+   * openai/math releases of 11-23 and 11-24: VP ≠ VNP, ω = 9/4, an exponential sunflower bound, strongly polynomial LP,
+     and polytope diameter.
+   * Song–Yue: H₁ ≤ 176.
+   * A claimed proof of the strong and inverse Littlewood conjectures.
    * Counterexamples to Beurling's conjecture.
-   * Baiying Liu's claimed ERH for totally real and CM fields (not Lean-verified).
+   * Liu's ERH claim for totally real and CM fields.
 
-## 2. HEADLINE (label-level): GRH for Dirichlet L-functions is a Lean-verified theorem
+## 2. HEADLINE (label-level): GRH for Dirichlet L-functions is Lean-checked
 
-**What is claimed and verified** ✔ (`src/drew_grh.md`, `src/lean_blog_rh.md`, `src/alpoge_remark.txt`).
-* Alpöge announced on 2026-11-20 (alpo.ge/remark.pdf, 4 pp., PDF dated 2026-11-20): "working with Claude", a proof of
-  RH that extends to GRH, formalised in Lean. He *expects* ERH "with more time". ERH is not claimed as done.
-* **Lean FRO + Mathlib Initiative joint statement (2026-11-21).** They "certify that both the statement and the proof of
-  the Riemann Hypothesis are correct", under four criteria:
-  * the statement is Mathlib's `RiemannHypothesis`;
-  * the library compiles;
-  * the statement was matched by `comparator` and `con-leche --compare`;
-  * the export was accepted by several independent kernels, including con-leche and con-ron, which carry formal
-    soundness proofs relative to set theory.
-* **Sutherland's verification page** (MIT, last updated 2026-11-27, "All checks have finished"):
-  * 175 187 files and 17.4 M lines;
-  * the five headline theorems use only `propext`, `Classical.choice` and `Quot.sound`;
-  * nanoda, con-leche, the Lean default kernel and the Lean paranoid kernel accept the full export;
+### 2.1 What is claimed, and who checked what ✔ (`src/alpoge_remark.txt`, `src/lean_blog_rh.md`, `src/drew_grh.md`)
+
+* **The announcement.** Alpöge, alpo.ge/remark.pdf (4 pp., PDF dated 2026-11-20): "working with Claude", a proof of
+  RH that "easily extends" to GRH, formalised in Lean. ERH is only *expected* "with more time".
+* **The Lean FRO + Mathlib Initiative joint statement (2026-11-21)** certifies **RH**: Mathlib's `RiemannHypothesis`
+  statement, compilation, a comparator match and several independent kernels. It does **not** speak to the Dirichlet
+  statements.
+* **Sutherland's verification page** (MIT, last updated 2026-11-27, "All checks have finished") covers **all five**
+  headline theorems of `Main.lean`:
+  * they use only `propext`, `Classical.choice` and `Quot.sound`;
+  * con-leche and con-ron `--compare` report all five "justified by the solution";
+  * nanoda, the Lean default kernel and the Lean paranoid kernel accept the full export;
   * a sandboxed rebuild reproduces the export byte for byte.
-* **The five theorems, in Mathlib terms:**
+* **The five theorems:**
   1. `RiemannHypothesis`;
   2. `riemannZeta_eq_zero_re`;
   3. `LFunction_ne_zero_of_half_lt_re`: for every N ≥ 1 and every Dirichlet character χ mod N, primitive or not,
      L(χ, s) ≠ 0 for Re s > 1/2, except χ = 1 at s = 1;
-  4. `LFunction_eq_zero_re`: zeros in 0 < Re s < 1 have Re s = 1/2;
+  4. `LFunction_eq_zero_re`: for every N and every χ, zeros in 0 < Re s < 1 have Re s = 1/2;
   5. the same as 4 for primitive χ.
-* **The page's own scope line:** "'GRH' here means Dirichlet L-functions: all moduli and all characters. Dedekind
-  zeta functions, Hecke L-functions and automorphic L-functions in general are not among the statements that were
-  checked." A shorter Lean proof (Sernau) was published on 2026-11-25 and has a separate check page (not opened).
-* **Human write-ups** (arXiv, unrefereed): Baiying Liu 2611.38136 (v2 11-27, "complete written proof … without
-  reference to … the Lean formalization"); Holtz 2612.03144 ("the arithmetic bound … is not derived here");
-  Askianakis 2612.00887 (a provenance study of 58 steps); Dehaye–Fröhlich 2612.04205; Planat 2612.05457.
-* **Prior repo handling.** z76 (`notes/z76/ALPO_TRANSFER.md` §1) and z78 (`MASULLO_GRH_TRANSFER.md`) read the
-  announcement on its release day as unverified and used no zero claim as a theorem. **The verification event is new
-  since then.** The z78 transfer grading still stands: the (★)/B2 count expands only into Dirichlet characters, and the
-  termwise GRH bound loses N^{1/2−o(1)} at one integer.
+* **The page's scope line:** "'GRH' here means Dirichlet L-functions: all moduli and all characters. Dedekind zeta
+  functions, Hecke L-functions and automorphic L-functions in general are not among the statements that were checked."
+* A shorter Lean proof (Sernau, 2026-11-25) has a separate check page, which was not opened here.
+* **Human write-ups** (arXiv, unrefereed): Baiying Liu 2611.38136 v2 (a claimed complete written proof of Dirichlet
+  GRH); Holtz 2612.03144 ("the arithmetic bound … is not derived here"); Askianakis 2612.00887 (provenance of 58 steps);
+  Dehaye–Fröhlich 2612.04205; Planat 2612.05457.
+* **Prior repo handling.**
+  * z76 (`notes/z76/ALPO_TRANSFER.md` §1) read the Alpöge announcement on its release day as unverified.
+  * `notes/z78/MASULLO_GRH_TRANSFER.md` graded a *different* claim, Masullo's Hecke-GRH manuscript. It is evidence for
+    the transfer ledger, not a second audit of Alpöge.
+  * **The verification event is new.**
 
-**What changes for the campaign (Assessment; orchestrator to execute at export).**
-* **(i) Labels.** Every result whose source note certifies that it uses only Dirichlet-L zero information becomes
-  "PROVED rel. GRH for Dirichlet L-functions (Lean-verified, unrefereed)". The campaign already writes "PROVED rel.
-  named published theorems". This input is machine-checked but not published. The orchestrator or user should decide
-  whether "rel. Lean-verified Dirichlet GRH" is an acceptable PROVED basis, or a separate tag
-  ("PROVED rel. Lean-GRH"). Candidate rows (from `git grep 'GRH' STATUS.md FRONTIER.md`; none audited here):
-  * M_gen(p) ∼ M₀(p) at p ≡ 1 (4) (`ALPO_TRANSFER.md` Thm G);
-  * M_BM = M₀ + O((log log p)²) (`BM_LVALUE.md`);
-  * `K_sub(p) ≪ log²p` (`BEYOND_34` §9.4);
-  * e*(n) ≤ exp(O(√(log₂R log₃R))) (`notes/z75/ANALYTIC_BREAK.md` §4a);
-  * the z81 `CAP_ZERO` QR rates;
-  * the z79 `LOWER_TAIL` power-fibre ranges;
-  * `LOWERTAIL_DEEP_ASTRA` Thm 5.4 (any fixed zero-free strip; this also retires the OAI-003 dependence);
-  * V_φ (FRONTIER l. 483), if Dirichlet-only.
-* **(ii) Kept CONDITIONAL.** Anything that needs Dedekind, Hecke or Kummer GRH, or effective Chebotarev in non-abelian
-  fields, stays CONDITIONAL. Examples:
-  * Hooley-type Artin results (Kummer fields Q(ζ_k, a^{1/k}));
-  * Bach-type class-group generation;
-  * class-group characters of order ≥ 3;
-  * `CAP_INTERPOLATION.md` Thm 4.2 (Dedekind/Kummer).
+### 2.2 What changes (Assessment; the orchestrator vets each item against its note at export)
 
-  Exception: **ζ_{ℚ(√p)} = ζ·L(·, χ_p) is covered**, because it is a product of Riemann zeta and one Dirichlet L-function.
-* **(iii) The (PC) bridge.** `notes/z76/ALPO_TRANSFER.md` §6 has an endpoint bridge, CONDITIONAL on GRH for quadratic
-  Dirichlet L-functions **and** on PC(F, η): log F(y) ≤ c_η√y eventually implies ES for every sufficiently large prime.
-  This becomes "PC(F, η) ⟹ eventual ES", rel. Lean-GRH only.
-  * This is **not** an ES claim: (PC) is unproved and is a B2-type statement.
-  * It does upgrade (PC) to a GRH-free sufficient condition. The orchestrator may weigh it as TARGET wording
-    (FRONTIER l. 2693; STATUS §2 cap 6).
-  * The z68 checkpoint parked fable-3. That verdict is unaffected, because the parking was for method reasons.
-* **(iv) Effectivity.**
-  * Results that are ineffective only through Siegel zeros (Siegel–Walfisz inside BV, Landau–Page, Stark/TZ-type
-    inputs) become candidates for effective versions rel. Lean-GRH.
-  * Two examples: our short-interval m^{−1/4} Thm A ("ineffective (BV)", z81 LIT §0.3), and the z80–z82 "PROVED,
-    ineffective" rows.
-  * **Each note's ineffective inputs must be re-audited.** Some inputs, e.g. Maynard Thm 1.1 as used in `BEYOND_34`,
-    may be ineffective for other reasons. Not checked here.
-  * Granville 2611.40179 ✔ independently gives elementary consequences of "no Siegel zeros", including an explicit
-    Linnik constant p ≤ Q^{138} via Pollack/MMT. That is a GRH-free route for some of these items.
-* **(v) What it does not do** (FRONTIER §4 items 4–7).
-  * GRH gives level of distribution 1/2 pointwise, not EH. So it does not reach the z83 `D(0.9544)` hypothesis or the
-    B2 lower tail.
-  * `(J)98`: GRH gives only M_gen(p) ≥ (1 − o(1)) log log p per character, and the termwise loss is N^{1/2−o(1)}.
-  * F1: Dirichlet GRH is true at every n, including squares, so by itself it has no T1 content.
+* **(i) Relabel candidates.** Relabel only the GRH-range clauses, keeping every other named input (e.g. Chowla, CTS or HC
+  where present). The candidates, per the review's source check:
+  * z76 `ALPO_TRANSFER` Thm G (Dirichlet twists, p ≡ 1 (4); asymptotic M_gen ∼ M₀ only);
+  * `BM_LVALUE` Cor 3.2 (quadratic L(1, χ), same setting);
+  * **z82** `BEYOND_34` §9.4 (`K_sub ≪ log²p`, via the biquadratic ℚ(i, √p), which is abelian, so its zeta factors into
+    Dirichlet L-functions; a bound on K_sub, not on g);
+  * z75 `ANALYTIC_BREAK` §4a (e* at large radical, capped);
+  * z81 `CAP_ZERO` §1 (the smaller-U range, other inputs and the existing ineffectivity retained);
+  * z79 `LOWER_TAIL` Thms B, E, G, J, K, L (their GRH ranges only, relative on fibres, not pointwise);
+  * `LOWERTAIL_DEEP_ASTRA` Thm 5.4 (H_θ for nonprincipal primitive Dirichlet L-functions). The z53 unconditional genus
+    lower bound already supersedes this as a record.
+  * The "Gallagher or GRH" variant of `H4_NOT_POLYLOG` (STATUS l. 106) uses only a reduced-AP estimate (Lemma 7; z78
+    ledger), so it is also a candidate. This is an alternative proof, not an improved rate.
+* **(ii) Kept CONDITIONAL.**
+  * `V_φ` over ℤ[φ] (Lenstra/Kummer GRH; `MASULLO_GRH_TRANSFER.md` §2.6).
+  * The GRH proof of `CAP_INTERPOLATION.md` Thm 4.2 (radical extensions). Its *conclusions* might still be reachable by
+    a Dirichlet route; that is not checked.
+  * Hooley-type Artin results.
+  * Bach-type class-group generation.
+  * Class-group characters of order ≥ 3.
+  * Non-abelian Chebotarev.
+  * **A "Dedekind" citation is not by itself a veto.** Abelian fields over ℚ have Dedekind zeta equal to a product of
+    Dirichlet L-functions. For a quadratic field K with fundamental discriminant D, ζ_K = ζ · L(·, χ_D) with χ_D = (D/·):
+    * D = p for p ≡ 1 (4), giving ℚ(√p);
+    * D = 4p for p ≡ 3 (4).
+
+    So ζ_{ℚ(√p)} is covered in both cases. Note that the Legendre character mod p ≡ 3 (4) belongs to the *imaginary*
+    field ℚ(√−p).
+* **(iii) The (PC) bridge** (`notes/z76/ALPO_TRANSFER.md` §6, FRONTIER l. 2693).
+  * The bridge reads: for fixed 0 < η < 1/2, PC(F, η) **together with** log F(y) ≤ c_η√y eventually implies ES for
+    every sufficiently large prime. It was CONDITIONAL on GRH for quadratic Dirichlet L-functions. It becomes the same
+    implication rel. Lean-GRH; both hypotheses on F stay.
+  * Not an ES claim: (PC) is unproved and B2-type.
+  * The orchestrator may weigh whether this GRH-free sufficient condition deserves TARGET wording (STATUS §2 cap 6).
+* **(iv) Effectivity: candidates only, with a mandatory note-by-note re-audit.**
+  * Results that are ineffective only through Siegel zeros may admit effective versions rel. Lean-GRH. Examples are the
+    short-interval m^{−1/4} Thm A ("ineffective (BV)", `notes/z81/LIT.md` §0.3) and the z80–z82 "PROVED, ineffective"
+    rows.
+  * `notes/z80/BEYOND_34.md` Thm QB is ineffective *as written* through Maynard's use of Siegel–Walfisz. That input has
+    to be replaced inside the downstream proof; crossing out a zero is not enough.
+  * Every other source of ineffectivity must be checked, e.g. Stark/TZ in a non-abelian field.
+  * No numerical onset is supplied.
+  * Granville 2611.40179 ✔ (Thm 4) gives p ≤ Q^{138} in every reduced class mod Q, **for sufficiently large Q**. That is
+    an exponent, not an effective cutoff and not a BV estimate. It is an unrefereed alternative for the matching
+    Dirichlet-zero step only.
+* **(v) What it does not do.**
+  * GRH gives square-root error terms for individual AP counts, hence an averaged level of distribution up to 1/2 with
+    log losses. It gives no EH and no z83 `D(0.9544)`.
+  * `(J)98` / `SINGLE_P_COUNT` Prop 4.1 is a lower bound for the aggregate genus mass under GRH. It is not a ceiling on
+    what GRH can give, as Thm G shows.
+  * The N^{1/2−o(1)} figure is the loss of the termwise estimate (z78 Lemma 3), not a lower bound on the true error.
+  * A nontrivial Jacobi character does distinguish non-squares from squares, but no Dirichlet-zero input selects a
+    divisor of the one prescribed integer at its tied modulus (item 4).
+  * Nothing explains away the F2–F4 controls.
   * **No ES claim, CLAIMED or otherwise, results.**
 
 ## 3. Direct ES and Egyptian-fraction news
 
-| item | statement as stated ✔ | relation to ES (Assessment) | grade |
+| item | as stated ✔ | relation to ES (Assessment) | grade |
 |---|---|---|---|
-| **Bloom–van Doorn, arXiv:2611.33241** (math.GM, 11-24) | A human exposition and simplification of OpenAI family 025 (`openai/math`, "Short Egyptian fractions", 2026-09-25; already in the repo, `OAI_DUMP_IMPACT.md`). Thm 1: every a/b ∈ (0,1) is a sum of O(log log b) distinct unit fractions. Thms 2–3: log log F(k) ≫ k and log log v(k) ≫ k. Erdős #304, #148, #293. | The key new step (src l. 155–245) is "semipractical" numbers: write m = Σ u_i/w_i with u_i | n. Vinogradov's three-primes theorem plus the Hart–Iosevich lemma AA + AA ⊇ F_p^× for \|A\| ≥ p^{3/4} is applied to the squarefree y-smooth numbers, y ≍ log x log log x, so \|A\| = 2^{π(y)} ≥ x^{3/4}. This holds for all but x^{3/4+o(1)} primes (Lemma 5). **Transfer to 3-term ES fails on scale and averaging:** it needs a power-size multiplicative set (B3, item 6), its exceptional set of primes is averaged (B6/T7, item 5), and its term count is O(1) per prime rather than 3. It is also true at squares (F1). | C (Lane 6 idea logged) |
-| **Li–Zhang, arXiv:2612.04037** (math.NT, 12-02) | λ(N) ≤ exp(√(log log N (log₃N − log₄N + C))) for the largest reciprocal mass in [1, N] avoiding a subset with Σ1/n = 1. This improves Bloom and Liu–Sawhney's (log N)^{4/5+ε} to (log N)^{o(1)}. Method: Croot Fourier selection, O(log log N) candidates, a recursive cofactor-grid decomposition (src l. 60–110). | A density problem with a free choice of denominators inside A. ES has a fixed length of 3 and a fixed target 4/p. Their "divisors of a product of differences" lemma (Lemmas 3.3–3.4) is a uniform divisor-counting tool. Fails F1 and F2 (numerator-blind). | C |
-| **Campbell, arXiv:2612.01830** (12-01) | Erdős (1983) question: f(n)/log log n → ∞ on practical n. Proves f(n) ≥ (1/128) log log n · log log log n. | It concerns sums of distinct divisors. It is the companion lower-bound side of the practical-number method behind O(log log b), with no ES content. | C |
-| **Gaiser–Zavhorodko, arXiv:2612.02949** (CO, 12-02) | Off-diagonal Rado numbers: f(U_k, U_ℓ) = kℓ² for large k, where U_ℓ is Σ_{i≤ℓ} 1/x_i = 1/x_{ℓ+1}. | A colouring result. No transfer. | C |
-| **Gao–Geroldinger–Wang–Zeng, arXiv:2611.24775 v5** (12-03) | Abstract now: the van Emde Boas–Kruyswijk conjecture D(C_n^r) = r(n−1)+1 is disproved **for all n > 1 that are not prime powers**. For each fixed r ≥ 3, equality holds for all large n. | This replaces the z81 TRAP wording ("n = 2k, k ≥ 3 odd"). The trap is wider. Any lane-2 bound that assumes D(C_n^r) = r(n−1)+1 for composite non-prime-power n with large r is false. Fixed-rank use with large n is safe. | trap (Lane 2) |
+| **Bloom–van Doorn, arXiv:2611.33241** (math.GM, 11-24) | A human exposition and simplification of OpenAI family 025 ("Short Egyptian fractions", 2026-09-25; already in the repo, `OAI_DUMP_IMPACT.md`). Thm 1: every a/b ∈ (0,1) is a sum of O(log log b) distinct unit fractions. Thms 2–3: log log F(k) ≫ k and log log v(k) ≫ k. Erdős #304, #148, #293. | The new step is "semipractical" n: m = Σ u_i/w_i with u_i \| n (src l. 155–245). Lemma 5 applies Hart–Iosevich (AA + AA ⊇ F_p^× when **\|A mod p\| ≥ p^{3/4}**) to the squarefree y-smooth numbers with y ≍ log x log log x, for all but x^{3/4+o(1)} primes p ≤ x. Lemma 6 uses Vinogradov to choose three good primes and at most 10 auxiliary fractions. The final bound is O(log log b) terms, not three. For 4/p the argument averages over p (item 5), uses a power-size residue set (item 6), has no length-3 control, and holds at squares (F1). | C |
+| **Li–Zhang, arXiv:2612.04037** (12-02) | λ(N) ≤ exp(√(log log N (log₃N − log₄N + C))), where λ(N) is the largest reciprocal mass in [1, N] with no subset summing to 1. This improves Bloom and Liu–Sawhney's (log N)^{4/5+ε}. Method: Croot Fourier selection, O(log log N) candidates, a recursive cofactor-grid decomposition (src l. 60–110). | The subset is free, of unrestricted length, with target 1. ES has length 3 and the fixed target 4/p. The lemma on divisors of a product of differences (Lemmas 3.3–3.4) is a uniform divisor-counting tool. | C |
+| **Campbell, arXiv:2612.01830** (12-01) | Erdős (1983): f(n)/log log n → ∞ on practical n; proves f(n) ≥ (1/128) log log n log log log n for all sufficiently large practical n. | Sums of distinct divisors. No ES content. | C |
+| **Gaiser–Zavhorodko, arXiv:2612.02949** (CO, 12-02) | f(U_k, U_ℓ) = kℓ² for k sufficiently large **relative to ℓ**, where U_ℓ: Σ_{i≤ℓ} 1/x_i = 1/x_{ℓ+1}. | A colouring result. | C |
+| **Gao–Geroldinger–Wang–Zeng, arXiv:2611.24775 v5** (12-03) | Abstract: the van Emde Boas–Kruyswijk conjecture is disproved for every n > 1 that is not a prime power. For each fixed r ≥ 3, D(C_n^r) = r(n−1)+1 for all sufficiently large n. | It widens the z81 TRAP: for each non-prime-power n, *some* rank fails; this does not say every rank fails at that n. Fixed rank with large n is safe. | trap (Lane 2) |
 
-Not found in the window: new Erdős–Straus or Schinzel m/n papers, or new versions from Kandukoori–Ramesh–Kumar, Akaka,
-Salez, Elsholtz, Tao or Mihnea-Bogdan (keyword and author sweeps, §1 Scope (b)–(c)). The K-R-K GitHub and Zenodo were
-not re-checked this round.
+**Not found in the completed searches:** new Erdős–Straus or Schinzel m/n papers. Coverage was the four category feeds
+by submission date, six keyword queries sorted by lastUpdatedDate, and an author query (Elsholtz, Salez, Trybushnyi,
+Dahan, Kandukoori, Akaka, Bloom) filtered by date. Tao and Mihnea-Bogdan were not queried, and neither were the K-R-K
+GitHub and Zenodo deposits.
 
-## 4. Indirect inspiration by lane (Assessment; F-numbers refer to FRONTIER §4 items 1–4, B2 is item 4)
+## 4. Indirect inspiration by lane (Assessment)
 
-**Lane 1 (z84-word-sign): mp+1, reciprocity across coupled moduli.**
-* **Rel. Lean-GRH (Dirichlet):**
-  * Bach's least quadratic non-residue n(p) ≤ 2 log²p and an effective least prime in a class mod q ≪ (φ(q) log q)² (as
-    classically stated under Dirichlet GRH; our recollection of the constants, not re-opened here) are now unconditional
-    and effective, **pointwise at fixed p**.
-  * This sharpens witness-size statements, e.g. "Type II witness moduli ≥ least QNR" (STATUS ≈ l. 109), into two-sided
-    polylog windows for the *character* step.
-  * FRONTIER §3 table row M2 already prices this in: the class event is at a tied modulus (F4/B2), so a fixed-modulus
-    character fact cannot place a divisor.
-  * Grade **B** (tool; check that each use is Dirichlet-only).
-* Nothing new on shifted-divisor factorizations of mp + 1 in the window.
+**Lane 1 (z84-word-sign).**
+* **The bounds, rel. Lean-GRH.** Lamzouri–Li–Soundararajan Cors 1.1–1.2 (in-tree:
+  `data/z63/precedent/sources/lls_grh_least_qnr_and_least_prime_ap.txt` l. 45–46, 93–95) state, under Dirichlet GRH:
+  * n_p < (log p)² for primes p ≥ 5;
+  * P(a, q) ≤ (φ(q) log q)² for q > 3 and (a, q) = 1.
 
-**Lane 2 (z84-budget-multi): zero-sum, Kneser, Olson, Davenport.**
-* **Han–Zhong 2612.03591** ✔: min \|Σ(A)\| = ⌊d²/2⌋+1 over d-element zero-sum-free A, for large d, so every A with
-  \|A\| ≥ √(2\|G\|) has a nonempty zero-sum subset.
-  * It is a clean Olson-type input for signed-subsum budgets.
-  * It is group-theoretic and blind to (·/p) unless the group is built from the character (z81 §3 row), and it holds
-    equally at squares (F1).
-  * Grade **B** (tool).
-* **Hao–Ning 2612.04436** (proof of the DKSS conjecture: distinct sums a_i + b_{σ(i)} for k < p(Z)) and **Kuang–Wang
-  2612.02209** (Graham rearrangement in finite groups): grade **C**.
-* **Gao et al. v5:** a trap update (§3).
+  Bach's 2(log p)² is the older, weaker form. Both become unconditional rel. Lean-GRH and are pointwise.
+* **What does not follow.** From "witness modulus ≥ n_p" and n_p ≤ (log p)² one gets **no upper bound** on a Type II
+  witness modulus, nor a non-residue among its factors.
+* The bounds give a bounded *free* character witness. The class event sits at a tied modulus (item 4; FRONTIER §3
+  row M2).
+* Grade **B** (tool).
 
-**Lane 3 (z84-ie1-algo): weak arithmetic.**
-* **Kovalyov 2611.32205** ✔ (math.LO, 11-24): IOpen + {exp(1) = 2, exp(x+y) = exp(x)exp(y), exp(x) > x} is
-  Π₁-conservative over IOpen and ∀-conservative over discretely ordered ℤ-semirings. This extends Wilkie and partly
-  answers a question of Jeřábek.
-  * Caveat: the ES sentence ∀n∃x,y,z(…) is ∀∃, not Π₁ in the open language. So the result does **not** by itself turn
-    an IOpen ⊬ ES countermodel into an (IOpen + exp) ⊬ ES countermodel.
-  * Its model construction (exp-closed DOR extensions) is a plausible template for the lane's countermodels: check
-    whether the lane's nonstandard rings embed into exp-closed ones preserving "no ES solution" (FRONTIER §4 item 18
-    constrains PID choices).
-  * Grade **B** (method). Lane 3 should read §§2–4 of the source.
-* **Saitou 2611.39493** (bounded arithmetic over first-order structures) and **Enayat 2611.41073** (a Lessan survey):
-  grade **C** (background).
+**Lane 2 (z84-budget-multi).**
+* **Han–Zhong 2612.03591** ✔: over d-element zero-sum-free subsets of finite **abelian** groups, min \|Σ(A)\| = ⌊d²/2⌋ + 1
+  for large d. So every subset of size ≥ √(2\|G\|) of a group of large order has a nonempty zero-sum subset.
+  * A zero in a subset sum is not a prescribed nonzero target under a divisor budget.
+  * Blind to (·/p) unless the group is built from the character.
+  * Grade **B** (abstract tool), **C** for direct ES.
+* Hao–Ning 2612.04436 (the DKSS conjecture) and Kuang–Wang 2612.02209 (Graham rearrangement): grade **C**.
+* Gao et al. v5: the trap update in §3.
 
-**Lane 4 (z84-cap-to): rational and integral points.**
-* **Browning–Zanoli 2611.33932** ✔: almost all cubic surfaces (by height) satisfy
-  the Hasse principle, which completes Poonen–Voloch for Fano hypersurfaces. Also an upper bound on the least height of
-  a rational point for almost all surfaces.
-  * It averages over surfaces and is about rational points. The ES surfaces are a thin special family needing
-    positive integral points (items 5 and 13; BM is empty at every n ≥ 2).
-  * Grade **C**.
-* Connected-descent / BM for 0-cycles (2611.30562, 2611.39009): grade **C** (item 19).
+**Lane 3 (z84-ie1-algo).**
+* **Kovalyov 2611.32205** ✔ (`src/2611.32205.txt` l. 124–125, 393–394): every model of IOpen has an **end-extension**
+  to a model of IOpen + (Exp), where (Exp) is exp(1) = 2, exp(x + y) = exp(x)exp(y), exp(x) > x. Hence IOpen + (Exp) is
+  Π₁-conservative over IOpen. Here Π₁ means ∀ followed by a Δ₀ matrix.
+* **Corollary (PROVED rel. the cited inputs; found by the reviewer, checked by the author).**
+  * PA⁻ bounds ES witnesses: sort a positive triple; then x ≤ 3n/4, y ≤ 2nx and z ≤ nxy, so all witnesses are
+    ≤ 2(n+1)⁴ (`notes/z83/IE1_DECIDER.md`, as cited by the review). ES therefore has a Π₁ form.
+  * With IOpen ⊬ ES (`Z64_UNPROV.md`), conservation gives **IOpen + (Exp) ⊬ ES**.
+  * More directly: an end-extension of the Z64 model adds no elements below 2(P+1)⁴, so it preserves the failure at the
+    nonstandard counterexample P.
+* **Scope.** It says nothing about adding (Log), induction in the expanded language, IΔ₀ + exp, keeping all extra
+  structure of the z83 models, IE₁, or ES in ℕ. Kovalyov notes that his construction does not add integer parts of
+  logarithms (l. 524).
+* Grade **A** for a short Lane 3 ledger entry. It is not a new IE₁ separation.
+* Saitou 2611.39493 and Enayat 2611.41073 (a Lessan retrospective): grade **C**.
 
-**Lane 5 (z84-noncrt-pointwise): beyond-BV.**
-* **Pascadi 2611.34917** ✔: improved bilinear and trilinear bounds for Kloosterman fractions, beyond
-  Duke–Friedlander–Iwaniec and Bettin–Chandee. It saves N^{1/12}A^{1/3} at M = N, with a new large sieve averaged over
-  levels in the exceptional spectrum.
-  * Useful for averaged exceptional-set records (STATUS §1A type) if a dispersion step there runs into
-    Bettin–Chandee-shaped sums.
-  * It averages over moduli (item 5), and z83 (`THIN_DISP`) already found that fixed-residue beyond-BV theorems do not
-    apply to the CRT residue.
-  * Grade **B** for averaged records, **C** pointwise.
-* **Song–Yue 2612.03693** (H₁ ≤ 176) and Dudek–Lee 2612.01218 (explicit primes in APs in short intervals under GRH,
-  now rel. Lean-GRH): grade **C**.
+**Lane 4 (z84-cap-to).**
+* **Browning–Zanoli 2611.33932** ✔: almost every cubic surface (ordered by height) satisfies the Hasse principle,
+  which completes Poonen–Voloch for Fano hypersurfaces. It also bounds the least height of a rational point on almost
+  all **everywhere locally soluble** cubic surfaces.
+* For ES: on the all-solution surface U_n the integral BM **set is nonempty** at every n ≥ 2, so there is no
+  obstruction. On the (★)/Type II positive-integral models it is empty exactly at squares (items 1 and 13).
+  Rational-point results averaged over surface height give no positive integral point on the prescribed ES member.
+* Grade **C**. BM for 0-cycles (2611.30562, 2611.39009): grade **C** (item 19).
+
+**Lane 5 (z84-noncrt-pointwise).**
+* **Pascadi 2611.34917** ✔: bilinear and trilinear bounds for Kloosterman fractions, building on
+  Duke–Friedlander–Iwaniec and Bettin–Chandee. It saves N^{1/12}A^{1/3} **over the trivial bound when M = N and A is
+  small**, which is not an unrestricted gain over Bettin–Chandee. It includes a large sieve averaged over levels in the
+  exceptional spectrum.
+  * It averages over moduli (item 5). z83 `THIN_DISP` found that fixed-residue beyond-BV theorems do not apply to the
+    CRT residue.
+  * Grade **B** only for averaged exceptional-set records; **C** pointwise.
+* Song–Yue 2612.03693 (H₁ ≤ 176) and Dudek–Lee 2612.01218 (explicit primes in APs in short intervals, now rel.
+  Lean-GRH): grade **C**.
 
 **Lane 6 (z84-sumprod-expand).**
-* **Harper–Matthiesen–Shparlinski 2612.05935** ✔: E₊(S(x,y)) ≪ Ψ(x,y)³ exp(−δ log x/log log x) in the missing range
-  c log x ≤ y ≤ (log x)^K.
-  * Relevant if a lane step needs additive energy of smooth witnesses.
-  * The saving is relative to Ψ³, not pointwise at one p (item 6 scale).
+* **Harper–Matthiesen–Shparlinski 2612.05935** ✔: additive energy of y-smooth n ≤ x is ≪ Ψ(x,y)³ exp(−δ log x/log log x)
+  for c log x ≤ y ≤ (log x)^K.
+  * A relative saving. It gives no occupancy in one moving class.
   * Grade **B** (tool).
-* **Cochrane–Cochrane–Spencer 2611.28533** ✔: \|A + A\| ≥ \|A\|^{3/2}/8 for proper multiplicative subgroups A of
-  F_q^× with \|A\| < q^{2/3}, uniformly in F_q, via "Stepanov in reverse".
-  * ES divisor sets D(x) mod k are not subgroups.
-  * Grade **B** only if the lane passes to the subgroup generated by small witnesses.
-* **Garaev–Konyagin 2611.38975** (\|KA^N\| ≫ \|A\|^m): grade **C**.
-* The Bloom–van Doorn use of Hart–Iosevich (§3) is the instructive negative example: sum-product closes the gap only for
-  power-size sets.
+* **Cochrane–Cochrane–Spencer 2611.28533** ✔: \|A + A\| ≥ \|A\|^{3/2}/8 for a proper multiplicative subgroup A < F_q^×
+  **that generates F_q over its prime field**, with \|A\| < q^{2/3}.
+  * The hypothesis is essential. A = F_101^× inside F_{101²} fails the bound (review §6).
+  * ES divisor sets are not subgroups. Passing to the generated subgroup enlarges the set, and a hit there need not
+    lift to realisable divisor products, even in a prime field.
+  * Grade **B** as a subgroup tool only. Use needs a bridge back to the actual divisor support, the CRT/composite
+    modulus and the particular target.
+* Garaev–Konyagin 2611.38975 (\|KA^N\| ≫ \|A\|^m): grade **C**.
+* Bloom–van Doorn (§3) is an instructive negative example: the quoted Hart–Iosevich covering needs a power-size residue
+  set. This describes that argument, not every possible sum-product argument.
 
 **Lane 7 (z84-geom-lattice).**
-* **Kala–Kominers–Oller–Yatsyna 2611.37744** ✔: the only totally real fields with a universal classical ternary form
-  are Q(√2), Q(√3) and Q(√5) (Kitaoka's conjecture). Grade **C**: it is about universality, not representation at a
-  tied modulus.
-* Nagel–Pillichshammer 2611.27627 (Markov-type lattices): grade **C**.
-* The Lean-GRH least-QNR and least-prime bounds (Lane 1) also apply to Q(√p) class and unit arguments **only** through
-  the Dirichlet factor L(s, χ_p). Grade **B**.
+* Kala–Kominers–Oller–Yatsyna 2611.37744 ✔ (Kitaoka: the only totally real fields with a universal classical ternary
+  form are ℚ(√2), ℚ(√3), ℚ(√5)): grade **C**.
+* Nagel–Pillichshammer 2611.27627: grade **C**.
+* The Lane 1 bounds enter Q(√p) arguments only through L(s, χ_D). A prime in a rational AP is not a prime ideal in a
+  specified non-genus ideal class. Grade **B**.
 
 **Lane 8 (z84-egypt-descent).**
-* Li–Zhang's cofactor-grid recursion (§3) is a genuine descent idea for Egyptian representations, but it needs a large
-  reciprocal mass in a free set. Grade **C** for fixed length 3.
-* Hao–Ning (DKSS, a Combinatorial-Nullstellensatz lineage) and the Alon–Tarsi item 2611.40501: grade **C**.
-* No Zagier-involution or parity fixed-point paper of ES relevance appeared in the window.
+* Li–Zhang's cofactor-grid recursion (§3) is a genuine descent idea, but it needs a large reciprocal mass in a free set.
+* Hao–Ning (DKSS) and 2611.40501 (Alon–Tarsi).
+* No Zagier-involution or parity paper of ES relevance appeared.
+* Grade **C** throughout.
 
 ## 5. Off-lane frontier claims, for context only (no ES transfer; Assessment)
 
-* **openai/math, commits e07100d36 (11-23) and 92b516ef8 (11-24)** ✔ (`history.md` diff):
-  * family 379, seven manuscripts: Euclidean tensor geometry, "Paths, trees and grids separate Valiant's hierarchy"
-    (subsuming "VP and VNP are different", 11-23), "The matrix multiplication exponent is nine fourths", "An
-    exponential bound for sunflowers", and others;
-  * family 380: "Strongly polynomial linear programming" (Smale's 9th problem) and a superpolynomial diameter for
-    simple polytopes (disproving the polynomial Hirsch conjecture).
-  * All are unrefereed. Lean formalisations exist for selected results. Nothing is on unit fractions.
-* **Alsalem 2612.03970:** a claimed proof of Green's strong and inverse Littlewood conjectures.
-* **Pavlenkov 2611.37453 / 2611.36417:** a counterexample to Beurling's generalised-prime conjecture; Cramér ⟹ ¬Beurling.
-* **Baiying Liu 2612.00545 (v2):** a claimed ERH for Dedekind zeta of every totally real or CM field.
-  * Not Lean-verified, unrefereed.
-  * If correct, it would cover Q(ζ_k)⁺-type and CM fields but not general Kummer fields.
-  * **Do not** use it to relabel the Dedekind/Kummer rows of §2(ii).
+* **openai/math** ✔ (`src/oai_history_92b516ef8.md`, history.md at commit 92b516ef8):
+  * Released on 11-23: "VP and VNP are different".
+  * Released on 11-24: family 379, seven manuscripts including "Paths, trees and grids separate Valiant's hierarchy",
+    "Circuit lower bounds for Hamiltonian cycle and the permanent" (both subsume the VP/VNP paper), "The matrix
+    multiplication exponent is nine fourths" and "An exponential bound for sunflowers".
+  * Also released on 11-24: family 380, "Strongly polynomial linear programming" (Smale's 9th problem) and
+    "Superpolynomial graph diameter of simple polytopes".
+  * The commit timestamps are 11-24/25 UTC. All are unrefereed. Nothing is on unit fractions.
+* **Alsalem 2612.03970:** a claimed proof of the strong and inverse Littlewood conjectures.
+* **Pavlenkov 2611.37453 / 2611.36417:** a counterexample to Beurling's conjecture; Cramér ⟹ ¬Beurling.
+* **Baiying Liu 2612.00545 v2:** claims ERH for the Dedekind zeta of every totally real or CM field. It is not
+  Lean-checked and unrefereed. **Do not** use it for §2.2(ii).
 
-## 6. Not done (Round 1)
+## 6. Coverage and not done
 
-* No titles screened one by one outside math.NT.
-* No full-text read beyond the three direct PDFs and the GRH pages.
-* The Sernau short-proof check page, the Rubinstein expository page and the K-R-K and Zenodo deposits were not opened.
-* No audit of which campaign notes use only Dirichlet characters; that is the orchestrator's export task, §2(i).
-* Erdős Problems site and blog sweeps were limited to the web-search hits quoted above.
+* **Query window.** The category counts (NT 468, CO 771, LO 104, AG 384; 1562 unique) equal the API totals for a
+  submittedDate window 2026-11-20 … 12-05, fetched at about 23:00 UTC on 12-04. The latest entries are published 12-03.
+  Submissions of 12-04 were not yet announced, so the next sweep should overlap from 12-03.
+* **Screening depth.** NT titles were screened one by one. CO, LO and AG were screened by keyword filter only.
+* **Unopened sources.** No full text beyond the three direct PDFs, Kovalyov, and the GRH pages. The Sernau check page
+  and Rubinstein's page were not opened.
+* **The Dirichlet-only audit** of each relabel candidate is the orchestrator's export task (§2.2(i)).
+
+## 7. R1 review resolutions (`data/z84/xreview/REVIEW_LIT_SCOUT_R1_ASTRA.md`)
+
+| # | finding | resolution |
+|---|---|---|
+| 1 | Lane 3 | Reversed: the corollary IOpen + (Exp) ⊬ ES is now graded A. Thm 3.1 and the Π₁ definition were re-read in the PDF. |
+| 2 | Attribution | The FRONTIER statement is credited for RH; Sutherland is credited for all five theorems. z78 is identified as Masullo. |
+| 3 | Ledger | V_φ and `CAP_INTERPOLATION` 4.2 are kept conditional. The χ_D factorisation and the abelian-field rule are added. The PC bridge keeps both hypotheses. The candidate list is replaced by the review's source-checked one. |
+| 4 | Lane 4 | BM direction corrected. Everywhere-locally-soluble qualifier added. |
+| 5 | Parser | Now reads only the four gzip category feeds and fails on empty input. It reproduces `listing.tsv` byte for byte. |
+| 6 | Lane 6 | The generation hypothesis and the lifting caveat are added. |
+| 7 | Lane 1 | The bounds now cite LLS. The witness-modulus inference is deleted, and so is the Lane 7 overreach. |
+| — | Other | Fixed: the (J)98 wording, level-of-distribution wording, F-nomenclature, Bloom–van Doorn Lemma 5/6 detail, Gaiser–Zavhorodko range, Gao v5 reading, Han–Zhong and Pascadi qualifiers, the Lane 8 cross-listing, the coverage and author-query scope, the openai history source and dates, and §0 brevity. |
