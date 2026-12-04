@@ -1,0 +1,609 @@
+                                                 Some conservativity results for weak arithmetic theories in a
+                                                                             language with exponentiation
+
+                                                                                          Konstantin Kovalyov
+
+                                                   Steklov Mathematical Institute of Russian Academy of Sciences, Moscow, Russia
+                                                                                          kovalyov.ka@mi-ras.ru
+arXiv:2611.32205v1 [math.LO] 24 Nov 2026
+
+
+
+
+                                                                                            November 25, 2026
+
+
+                                                                                                   Abstract
+
+                                                    Recall that IOpen denotes the theory of quantifier-free induction in the pure arithmetic language. In
+                                                 this paper, we consider an extension of IOpen in the arithmetical language expanded by the unary function
+                                                 exp : x 7→ 2x , obtained by adding certain simple universal axioms for exp, namely,
+
+                                                                           exp(1) = 2,    exp(x + y) = exp(x) exp(y),    exp(x) > x.
+
+                                                 We prove that this theory is Π1 -conservative over IOpen and ∀-conservative over the theory of discretely
+                                                 ordered Z-semirings. This result extends a result of A. Wilkie [1] and provides a partial answer to a question
+                                                 of E. Jeřábek [2] concerning the strength of the theory of exponential integer parts.
+
+
+
+                                           1     Introduction
+                                           Recall that IOpen denotes the theory of discretely ordered semirings with quantifier-free induction in the pure
+                                           arithmetic language. In this paper, we study an extension of IOpen in a language with the unary base-2
+                                           exponentiation exp. Our main results are presented in Theorem 3.1 and Corollary 3.3. We discuss the context
+                                           and details of these results below.
+                                               The theory IOpen is well known and has been extensively studied; see, for instance, [3, 1, 4, 5, 6, 7, 8, 9]
+                                           and the references therein. In particular, IOpen is known for Shepherdson’s Theorem [3], which states that the
+                                           models of IOpen are precisely the nonnegative integer parts of real closed fields (a discretely ordered subring M
+                                           of an ordered ring R is called an integer part if every element of R admits an integer part in M). Moreover,
+                                           M. H. Mourgues and J.-P. Ressayre [7] proved that every real closed field admits an integer part. This yields
+                                           an algebraic method for constructing models of IOpen, which we will use later.
+                                               Several extensions of Shepherdson’s Theorem have been studied; see, for instance, [10, 11, 2, 12]. These
+                                           papers employ the notion of an exponential integer part of an exponential field (see Section 2 for the precise
+                                           definitions). Note that every base-2 real closed exponential field (RCEF for short) satisfying the growth axiom
+                                           admits an exponential integer part (see [13]). In [2], E. Jeřábek showed that the class of exponential integer
+
+
+
+
+                                                                                                        1
+parts of RCEFs satisfying the growth axiom is axiomatized by IOpen together with
+
+                             exp(1) = 2,exp(x + y) = exp(x) exp(y),            exp(x) > x,                  (Exp)
+                                                                
+                            (x > 0) → ∃y exp(y) ≤ x < exp(y + 1) .                                           (Log)
+
+Following [2], denote the theory IOpen + (Exp) + (Log) by TEIP+
+                                                              2x . This theory is not conservative over
+
+IOpen: TEIP+
+           2x proves a purely arithmetical Π1 -sentence that is not provable in IOpen. This naturally raises the
+
+question, posed in [2], of how much stronger TEIP+                                                          +
+                                                 2x is than IOpen. In particular, it is unknown whether TEIP2x
+
+is ∀-conservative over IOpen.
+    In this paper, we consider the fragment IOpen+(Exp) of TEIP+
+                                                               2x . Similar to [2, Theorem 3.2], it is easy to see
+
+that IOpen + (Exp) is an axiomatization of the class of exponential integer parts of real closed weak exponential
+fields satisfying the growth axiom (see Section 2.6). Hence, the theory IOpen + (Exp) is quite natural.
+    We approach the above question from [2] by proving that the theory IOpen + (Exp) is Π1 -conservative
+(and, hence, ∀-conservative) over IOpen. The proof is model-theoretic: using Shepherdson’s Theorem, we show
+that every model of IOpen admits an end-extension to a model of IOpen + (Exp). Since A. Wilkie [1] proved
+that IOpen is ∀-conservative over the theory of discretely ordered Z-semirings, the theory IOpen + (Exp) is
+∀-conservative over the theory of discretely ordered Z-semirings. Hence, our result may also be viewed as an
+extension of Wilkie’s theorem. Note that IOpen (and, hence, IOpen + (Exp)) is not Π1 -conservative over the
+theory of discretely ordered Z-semirings, since, for instance, the sentence
+
+                                            ∀x ∃y ≤ x y 2 ≤ x < (y + 1)2
+                                                                           
+
+
+is not provable in the latter theory, but is provable in IOpen.
+
+
+
+2     Preliminaries
+
+2.1    Conventions and notation
+
+By a ring, we mean an associative commutative ring with unity. Structures will usually be denoted by calligraphic
+letters (such as M, F, R, . . . ), and their domains by the corresponding letters M, F, R, . . . . Given a language
+L, an L-structure M, and a function symbol f ∈
+                                             / L, we denote by L(f ) the expansion of L by f , and by
+(M, fM ) the expansion of M by the function fM . When no confusion can arise, we omit the subscript M from
+interpretations of symbols of L in the structure M. For example, if
+
+                                           M = (M, +M , −M , ·M , 0M , 1M )
+
+is a ring, we may denote it by (M, +, −, ·, 0, 1).
+    We write M ⊆ N to indicate that M is a substructure of N . For a formula φ and a tuple of variables
+⃗x = (x1 , . . . , xn ), we write φ(⃗x) to indicate that all free variables of φ are among the variables in ⃗x. An
+analogous convention applies to terms. In order to simplify notation, we will sometimes omit ∀-quantifiers at
+the beginning of formulas when writing axioms of a theory. For instance, we will write x + y = y + x instead of
+∀x ∀y (x + y = y + x). We will write T1 + T2 for deductive closure of the union of theories T1 and T2 . Given a
+theory T in a language L and a theory T ′ ⊇ T in a language L′ ⊇ L, we say that T ′ is ∀-conservative over T if
+for any universal L-sentence φ, such that T ′ ⊢ φ, we have T ⊢ φ.
+
+
+                                                          2
+      We will consider ordered semirings and ordered rings (the precise definitions will be given later in this
+   section) in the languages
+                                            LOSR := (+(2) , ·(2) , 0, 1, ≤(2) )
+
+   of ordered semirings and
+                                          LOR := (+(2) , −(1) , ·(2) , 0, 1, ≤(2) )
+
+   of ordered rings, respectively. We will denote the term
+
+                                                   1 + (1 + (1 + . . . ))
+                                                   |       {z           }
+                                                          n times
+
+   simply by n. A formula φ is said to be bounded, or a ∆0 -formula, if every quantifier occurring in φ is of the
+   form ∃x ≤ t or ∀x ≤ t, where x does not occur in t. A formula φ is said to be a Π1 -formula, if it is of the form
+   ∀⃗x θ, where θ a ∆0 -formula.
+      If M = (M, ≤, . . . ) is an ordered structure and a ∈ M , then we set
+
+                                             M >a := {m ∈ M | m > a}.
+
+   For a subset A ⊆ M and an element a0 ∈ M , we write A > a0 (respectively, A ≥ a0 ) if a > a0 (respectively,
+   a ≥ a0 ) for all a ∈ A. We write A < B if a < b for all a ∈ A and b ∈ B.
+      If M = (M, +, −, ·, 0, 1, ≤) is an ordered ring, then we denote by M+ the semiring of nonnegative elements
+
+                                                   (M + , +, ·, 0, 1, ≤),
+
+   where
+                                               M + := {a ∈ M | a ≥ 0}.
+
+
+   2.2     Ordered rings and fields
+
+   Definition 2.1. OR is a theory in the language LOR , consisting of the following axioms:
+
+ (OR0) x + (y + z) = (x + y) + z;
+
+ (OR1) x + y = y + x;
+
+ (OR2) x + 0 = x;
+
+ (OR3) x · (y · z) = (x · y) · z;
+
+ (OR4) x · y = y · x;
+
+ (OR5) x · 1 = x;
+
+ (OR6) x · (y + z) = x · y + x · z;
+
+ (OR7) x ≤ x;
+
+ (OR8) (x ≤ y ∧ y ≤ x) → x = y;
+
+ (OR9) (x ≤ y ∧ y ≤ z) → x ≤ z;
+
+(OR10) x ≤ y ∨ y ≤ x;
+
+
+                                                             3
+(OR11) x ≤ y → x + z ≤ y + z;
+
+(OR12) (x ≤ y ∧ 0 ≤ z) → x · z ≤ y · z;
+
+(OR13) 0 < 1;
+
+(OR14) x + (−x) = 0.
+
+  Models of OR will be called ordered rings (OR for short).
+
+  Definition 2.2. OF is a theory in the language LOR , consisting of the theory OR and the axiom
+
+                                                 (x ̸= 0) → ∃y (x · y = 1).
+
+  Models of OF will be called ordered fields (OF for short).
+
+  Remark. As usual, we will omit the symbol of multiplication · in the rest of the paper.
+
+
+  2.3    Discretely ordered rings and semirings
+
+  Definition 2.3. DOR is a theory in the language LOR , consisting of the theory OR and the axiom
+
+                                                       x ≤ 0 ∨ 1 ≤ x,
+
+  which says that the order is discrete. Models of DOR will be called discretely ordered rings (DOR for short).
+
+  Definition 2.4. DOSR is a theory in the language LOSR , consisting of the axioms (OR0)–(OR13) and the
+  following axioms:
+                                                       x = 0 ∨ 1 ≤ x;
+
+                                                 x ≤ y ↔ ∃z(x + z = y).
+
+  Models of DOSR will be called discretely ordered semirings (DOSR for short).
+
+      The theory DOSR will serve us as the basic arithmetic theory.
+
+  Remark. One can freely move from models of DOR to DOSR and back. More precisely, for every DOR its
+  nonnegative part is a DOSR and every DOSR is isomorphic to a nonnegative part of some DOR (just consider
+  the ring of pairs (m, n) modulo an equivalence relation (m, n) ∼ (m′ , n′ ) : ⇐⇒ m + n′ = m′ + n). In the
+  rest of the paper we are mostly dealing with DORs and their nonnegative parts without any mentioning of this
+  equivalence. For more details see, for instance, [14].
+
+  Definition 2.5. Z-DOSR is a theory in the language LOSR , consisting of the theory DOSR and the axiom
+  scheme
+                                               n−1
+                                               _               
+                                          ∃y         x = ny + k ,   n ∈ N, n ≥ 2.
+                                               k=0
+
+  Models of Z-DOSR will be called discretely ordered Z-semirings (Z-DOSR for short).
+
+  Definition 2.6. IOpen is a theory in the language LOSR , consisting of the theory DOSR and the open induction
+  schema
+                                                                     
+                                    φ(0, y) ∧ ∀x φ(x, y) → φ(x + 1, y) → ∀x φ(x, y),
+
+  where φ(x, y) is a quantifier-free formula in the language LOSR .
+
+
+                                                             4
+Remark. It is easy to see that IOpen ⊢ Z-DOSR.
+
+Theorem 2.7 ([1]). Every Z-DOSR can be embedded into a model of IOpen.                  Equivalently, IOpen is ∀-
+conservative over Z-DOSR.
+
+
+2.4    Real closed fields
+
+Definition 2.8. RCF is a theory in the language LOR , consisting of the theory OF and the scheme
+
+                       (x < y ∧ t(x, w) ≤ 0 ∧ t(y, w) ≥ 0) → ∃z((x ≤ z ≤ y) ∧ t(z, w) = 0)
+
+for every LOR -term t(x, w). Models of RCF will be called real closed fields (RCF for short).
+
+   For a detailed exposition of real closed fields, see, for instance, [15] and [16]. Here we state only the results
+that we will need.
+
+Definition 2.9. If F ⊆ R are ordered fields, then R is called a real closure of F if R is real closed and the
+extension F ⊆ R is algebraic.
+
+Theorem 2.10 ([15, Chapter XI, Theorem 2.9]). For every ordered field F there exists its real closure R.
+Moreover, this R is unique up to an isomorphism fixing F .
+
+Remark. Due to the theorem above one can speak about the real closure of a given ordered field.
+
+Lemma 2.11 ([15, Chapter XI, Lemma 3.4]). If R is a real closed field and M ⊆ R is an ordered subring,
+then the relative algebraic closure of M in R is the real closure of (the fraction field of ) M.
+
+   We now recall the following standard construction of formal series fields. Let F be an ordered field and
+P an ordered additive abelian group. Let X be a formal variable. Denote by X P the ordered multiplicative
+abelian group with domain {X m | m ∈ P } and operations defined in the obvious way. Thus, X P is an ordered
+multiplicative copy of P. For a function f : P → F , denote by supp(f ) the set
+
+                                                 {a ∈ P | f (a) ̸= 0},
+
+and define
+                       F ((X P )) := {f : P → F | the ordered set supp(f ) is Noetherian}.
+
+Elements of F ((X P )) may be viewed as formal sums of the form
+                                                    X
+                                                         f (m)X m .
+                                                   m∈P
+
+One can define the field operations and the ordering on F ((X P )) in a natural way as f > 0 iff f max(supp(f )) >
+                                                                                                                
+
+0 (i.e. for every m > 0, X m is infinitely large); we denote the resulting ordered field by F((X P )).
+
+Theorem 2.12 ([17, Theorem 4.3.7]). If an ordered field F is real closed and an ordered abelian additive group
+P is divisible, then F((X P )) is real closed.
+
+   In Section 3, this construction will be used to extend models of IOpen.
+   We will also use the following construction to embed ordered abelian groups into ordered divisible abelian
+groups.
+
+
+                                                          5
+ Definition 2.13. Given an ordered additive abelian group P, we denote by N−1 P the ordered divisible hull of
+ P, that is, the set P × N>0 / ∼, where (m, k) ∼ (m′ , k ′ ) if and only if k ′ m = km′ , with the group operations
+ and ordering defined in the natural way. The equivalence class of a pair (m, k) is denoted by m
+                                                                                               k.
+
+
+    Clearly, N−1 P is divisible.
+
+
+ 2.5    Integer parts and Shepherdson’s Theorem
+
+ Definition 2.14. Let M and R be ordered rings, M ⊆ R and M is DOR. Then M is called an integer part
+ of R if for all r ∈ R there is m ∈ M such that m ≤ r < m + 1. Notation: M ⊆IP R.
+
+ Remark. Since M is discretely ordered, for every r ∈ R its integer part is uniquely defined.
+
+    Let M be a discretely ordered ring. Denote by M+ the semiring of the nonnegative elements of M, by
+ F(M) the quotient field of M and by R(M) the real closure of F(M) (which is unique up to an isomorphism).
+
+ Theorem 2.15 (J. Shepherdson, [3]). Let M be a discretely ordered ring. Then M+ ⊨ IOpen iff M ⊆IP R(M).
+
+    According to Theorem 2.10 and Lemma 2.11, we can reformulate Theorem 2.15 in the following form:
+
+ Theorem 2.16. Let M be a discretely ordered ring. Then M+ ⊨ IOpen iff there exists an ordered field R such
+ that M ⊆IP R and R ⊨ RCF.
+
+
+ 2.6    Extensions of IOpen, exponential fields and exponential integer parts
+
+ Definition 2.17. Denote by (Exp) the universal closure of the conjunction of the formulas
+
+                             exp(1) = 2,   exp(x + y) = exp(x) exp(y),     exp(x) > x,
+
+ and by (Log) the universal closure of the formula
+                                                                        
+                                    (x > 0) → ∃y exp(y) ≤ x < exp(y + 1) .
+
+ Remark. Here, exp stands for the unary base-2 exponentiation.
+
+    We now explain the origin of these axioms.
+
+ Definition 2.18. EF− is a theory in the language LOR (exp), consisting of the theory OF and the following
+ axioms:
+
+(EF0) exp(x) > 0;
+
+(EF1) exp(x + y) = exp(x) exp(y);
+
+(EF2) (x < y) → (exp(x) < exp(y)).
+
+ EF is a theory in the language LOR (exp), consisting of the theory EF− and the axiom
+                             
+(EF4) (x > 0) → ∃y x = exp(y) .
+
+ Models of EF− will be called weak exponential fields and models of EF will be called exponential fields.
+
+ Remark. It is not very hard to show that in fact (EF0) is provable in OF + (EF1)–(EF2). Some authors use
+ different terminology: for instance, in [18], models of EF− are called exponential fields.
+
+
+                                                         6
+    The standard examples of exponential fields are Rexp := (R, ex ) and (R, 2x ), where R denotes the ordered
+field of the real numbers.
+
+Definition 2.19. Let (F, exp) be a weak exponential field, M ⊆ F be an ordered ring. Then M is called an
+exponential integer part of (F, exp) if M ⊆IP F and M + is closed under exp (i.e. for all m ∈ M + we have
+exp(m) ∈ M + ).
+
+Theorem 2.20 ([2, Theorem 3.2]). IOpen + (Exp) + (Log) is an axiomatization of the theory of exponential
+                                                               
+integer parts of models of RCF + EF + exp(1) = 2 + ∀x exp(x) > x .
+
+    The following proposition is proved in the same way.
+
+Proposition 2.21. IOpen + (Exp) is an axiomatization of the theory of exponential integer parts of models of
+RCF + EF− + exp(1) = 2 + ∀x exp(x) > x .
+                                         
+
+
+Proof. The proof follows the same argument as that of [2, Theorem 3.2], based on Robinson’s joint consistency
+theorem.
+
+
+2.7    End-extensions of discretely ordered semirings
+
+Definition 2.22. Let M and N be discretely ordered semirings. Then N is called an end-extension of M if
+M ⊆ N and for every m ∈ M and n ∈ N , n ≤ m implies n ∈ M . Notation: M ⊆end N .
+    For discretely ordered rings M and N , we say that N is an end-extension of M, and write M ⊆end N , if
+M+ ⊆end N + .
+
+    The following facts are standard.
+
+Proposition 2.23 ([14, Theorem 2.7]). Let M and N be discretely ordered semirings with M ⊆end N . Then
+for every ∆0 -formula θ(⃗x) and every ⃗a ∈ M ,
+
+                                           M ⊨ θ(⃗a) ⇐⇒ N ⊨ θ(⃗a).
+
+Corollary 2.24. Let T be a theory in the language LOSR and let U be a theory in an expansion of the language
+LOSR such that DOSR ⊆ T, U . Suppose that every model of T admits an end-extension to a model of U . Then
+U is Π1 -conservative over T , that is, every Π1 -sentence provable in U is also provable in T .
+
+
+
+3     Conservativity results for IOpen + (Exp)
+The main result of this section is as follows.
+
+Theorem 3.1. Every model of IOpen admits an end-extension to a model of IOpen + (Exp). Consequently, the
+theory IOpen + (Exp) is Π1 -conservative over IOpen.
+
+    Before the proof, we observe the following known construction, which allows us to extend models of IOpen.
+
+Proposition 3.2 (see [3, 7]). Let M be an ordered ring such that M+ ⊨ IOpen, and let P be an ordered additive
+abelian divisible group. Denote by R the real closure of the fraction field of M, and by N the ordered ring with
+domain
+                                N := {f ∈ R((X P )) | supp(f ) ≥ 0, f (0) ∈ M }.
+
+Then M ⊆end N and N + ⊨ IOpen.
+
+
+                                                         7
+Proof. By Theorem 2.12, the ordered field R((X P )) is real closed since P is divisible. Clearly, N is discretely
+ordered and M ⊆end N . Since N is an integer part of the real closed field R((X P )), by Theorem 2.16 we obtain
+N + ⊨ IOpen.
+
+Proof of Theorem 3.1. Let M be a discretely ordered ring such that M+ ⊨ IOpen. We construct recursively a
+sequence of models
+                                                N0 ⊆ N1 ⊆ N2 ⊆ . . . ,
+
+sets Pi+1 ⊆ Ni+1 and maps expi : Ni+ → Ni+1
+                                        +
+                                            for all i ∈ N such that for all i ∈ N the following conditions hold:
+
+ (0) N0 = M;
+
+       +
+ (1) Ni+1 ⊨ IOpen and Ni ⊆end Ni+1 ;
+
+ (2) (Pi+1 , +, 0, ≤) is a subgroup of (Ni+1 , +, 0, ≤);
+
+                                                                             >0
+ (3) Ni+1 = Ni ⊕ Pi+1 as abelian groups; moreover, for all m0 ∈ Ni and m1 ∈ Pi+1 , we have m0 < m1 ;
+
+ (4) expi satisfies the axiom (Exp) on Ni+ ;
+
+ (5) expi |N + = expi−1 for i > 0.
+             i−1
+
+
+
+   First, let us describe the idea informally. On every step, the model Ni is decomposed into a “small” part
+(Ni−1 , if i > 0, and Z, if i = 0) and a “big” part (Pi , if i > 0 and N0basis , if i = 0). We already have the
+exponential function constructed on the nonnegative elements of the “small” part of Ni . Then we construct a
+model Ni+1 from Ni as in Proposition 3.2 and decompose it into its “small” part Ni and its “big” part Pi+1 .
+After that, we extend the exponential function on Ni+ by sending an element m of the “big” part of Ni to the
+element X m ∈ Pi+1 of the “big” part of Ni+1 .
+   Now let us proceed with the construction. N0 is already constructed. On the i-th step we construct Ni+1 ,
+Pi+1 and expi : Ni+ → Ni+1
+                       +
+                           .
+   We begin with the base case i = 0. Denote by R0 the real closure of the fraction field of N0 , and denote by
+N0ad the additive ordered group (N0 , +, 0, ≤). By Theorem 2.15, N0 ⊆IP R0 . Let N0basis be a maximal subset
+of N0+ \ {1} such that {1} ∪ N0basis is linearly independent over Q in N−1 N0ad ; such exists by Zorn’s Lemma.
+Clearly, every element of N0 has a unique representation as a linear combination of elements of {1} ∪ N0basis with
+rational coefficients (though not every such rational linear combination need lie in N0 ). Now define a discretely
+ordered ring N1 with domain
+
+                                                 N−1 N0ad
+                           N1 := {f ∈ R0 ((X0               )) | supp(f ) ≥ 0 and f (0) ∈ N0 },
+
+and define
+                                                        N−1 N0ad
+                                    P1 := {f ∈ R0 ((X0             )) | supp(f ) > 0}.
+
+Clearly, the conditions (2) and (3) hold. By Proposition 3.2, N1+ ⊨ IOpen and N0 ⊆end N1 ; hence, condition
+(1) also holds. It remains to define exp0 : N0+ → N1+ . Let m ∈ N0+ . Then m is uniquely represented as
+           n                                                                                   n
+              qj mj with q0 , . . . , qn ∈ Q, m1 , . . . , mn ∈ N0basis , and n ∈ N. Note that
+          P                                                                                    P
+m = q0 +                                                                                         qj mj is either zero or
+           j=1                                                                                    j=1
+nonstandard (i.e., larger than any standard integer) and hence nonnegative. Now define
+                                                                    n
+                                                                    P
+                                                                         qj mj
+                                              exp0 (m) := 2q0 X0
+                                                                   j=1
+                                                                                 .
+
+
+                                                              8
+Since 2q0 is real algebraic, it belongs to R0 , and so exp0 (m) ∈ N1+ . One can readily verify that exp0 satisfies
+(Exp) on its domain, i.e., condition (4) holds.
+   Now consider the inductive step. The construction is analogous to the base case. Suppose, as the induction
+hypothesis, that Ni+1 , Pi+1 , and expi : Ni+ → Ni+1
+                                                 +
+                                                     have been constructed satisfying conditions (1)–(5). Denote
+by Ri+1 the real closure of the fraction field of Ni+1 . Now define a discretely ordered ring Ni+2 with domain
+
+                                                          N−1 Pi+1
+                            Ni+2 := {f ∈ Ri+1 ((Xi+1                 )) | suppf ≥ 0 and f (0) ∈ Ni+1 },
+
+where Pi+1 = (Pi+1 , +, 0, ≤), and define
+
+                                                                     N−1 Pi+1
+                                       Pi+2 := {f ∈ Ri+1 ((Xi+1                 )) | suppf > 0}.
+
+                                                                +
+Clearly, the conditions (2) and (3) hold. By Proposition 3.2, Ni+2 ⊨ IOpen and Ni+1 ⊆end Ni+2 , and so condition
+                                               +      +
+(1) also holds. It remains to define expi+1 : Ni+1 → Ni+2 . Extend expi to Ni by expi (−m) := exp1(m) ∈ Ri+1
+                                                                                                             i
+                           +                                   m1
+for m ∈ Ni . Then for m ∈ Ni+1 define expi+1 (m) as expi (m0 )Xi+1 , where m0 ∈ Ni and m1 ∈ Pi+1 are the
+unique elements such that m = m0 + m1 (note that m1 ≥ 0 by condition (3)). Clearly, the conditions (4) and
+(5) are also satisfied.
+                                                      expi : N + → N + . Then N + ⊨ IOpen since IOpen is ∀∃-axiomatizable
+                          S                     S
+   Finally, set N :=            Ni and exp :=
+                          i∈N                   i∈N
+and unions of chains preserve ∀∃-sentences (see, e.g., [19, Lemma 3.1.6]), and (N + , exp) ⊨ (Exp) since (Exp) is
+purely universal. Clearly, M ⊆end N .
+
+Corollary 3.3. The theory IOpen + (Exp) is ∀-conservative over the theory Z-DOSR.
+
+Proof. Apply Theorem 3.1 and Theorem 2.7.
+                                                                                
+Corollary 3.4. The formula (x > 0) → ∃y                  exp(y) ≤ x < exp(y + 1) is not provable in IOpen + (Exp).
+                                                                        
+Proof. Suppose that IOpen + (Exp) ⊢ (x > 0) → ∃y exp(y) ≤ x < exp(y + 1) . This implies that IOpen + (Exp)
+and TEIP+                                                                                             +
+        2x are equivalent. But by Theorem 3.1, IOpen + (Exp) is Π1 -conservative over IOpen while TEIP2x is
+
+not (see [2, Example 4.9]).
+
+   However, the question of the ∀-conservativity of TEIP+
+                                                        2x over IOpen, posed in [2], remains unanswered. The
+
+construction used in the proof of Theorem 3.1 does not allow us to add integer parts of logarithms to models of
+IOpen. We leave this question and the following related questions open.
+
+Question 3.5.      (1) Is IOpen + (Exp) conservative over IOpen?
+
+ (2) More generally, what is the LOSR -fragment of IOpen + (Exp)?
+
+ (3) Is TEIP+
+            2x ∀-conservative over IOpen + (Exp) in the language LOSR (exp)?
+
+
+
+
+Funding
+This work was supported by the Russian Science Foundation under grant no. 25-21-00632; see https://rscf.ru/project/25-
+21-00632/.
+
+
+
+
+                                                                     9
+References
+ [1] A. J. Wilkie. Some results and problems on weak systems of arithmetic. In A. Macintyre, L. Pacholski, and
+    J. Paris, editors, Logic Colloquium ’77, volume 96 of Studies in Logic and the Foundations of Mathematics,
+    pages 285–296. North-Holland, 1978.
+
+ [2] E. Jeřábek. On the theory of exponential integer parts. Zeitschrift für Mathematische Logik und Grundlagen
+    der Mathematik, 72:175–196, 2026.
+
+ [3] J. C. Shepherdson.     A non-standard model for a free variable fragment of number theory.            Bulletin
+    de l’Académie Polonaise des Sciences, Série des Sciences Mathématiques, Astronomiques et Physiques,
+    12(2):79–86, 1964.
+
+ [4] L. van den Dries. Which curves over Z have points with coordinates in a discrete ordered ring? Transactions
+    of the American Mathematical Society, 264(1):181–189, 1981.
+
+ [5] L. van den Dries. Some model theory and number theory for models of weak systems of arithmetic. In
+    L. Pacholski, J. Wierzejewski, and A. J. Wilkie, editors, Model theory of algebra and arithmetic, volume
+    834 of Lecture Notes in Mathematics, pages 346–362. Springer, 1980.
+
+ [6] M. Otero. On Diophantine equations solvable in models of open induction. The Journal of Symbolic Logic,
+    55(2):779–786, 1990.
+
+ [7] M.-H. Mourgues and J.-P. Ressayre. Every real closed field has an integer part. The Journal of Symbolic
+    Logic, 58(2):641–647, 1993.
+
+ [8] J. Glivická and P. Glivický. Shepherdson’s theorems for fragments of open induction. arXiv:1701.02001
+    [math.LO], 2017.
+
+ [9] K. Kovalyov. Fragments of IOpen. Archive for Mathematical Logic, 63(7–8):969–986, 2024.
+
+[10] S. Boughattas and J.-P. Ressayre. Arithmetization of the field of reals with exponentiation: extended
+    abstract. RAIRO – Theoretical Informatics and Applications, 42(1):105–119, 2008.
+
+[11] E. Jeřábek. Models of VTC0 as exponential integer parts. Mathematical Logic Quarterly, 69(2):244–260,
+    2023.
+
+[12] K. Kovalyov. Analogues of Shepherdson’s theorem for a language with exponentiation. Journal of Logic
+    and Computation, 36(3):exag013, 2026.
+
+[13] J.-P. Ressayre. Integer parts of real closed exponential fields. In P. Clote and J. Krajíček, editors, Arith-
+    metic, proof theory and computational complexity, volume 23 of Oxford Logic Guides, pages 278–288. Oxford
+    University Press, 1993.
+
+[14] R. Kaye. Models of Peano arithmetic, volume 15 of Oxford Logic Guides. Oxford University Press, 1991.
+
+[15] S. Lang. Algebra, volume 211 of Graduate Texts in Mathematics. Springer, revised third edition, 2002.
+
+[16] D. Marker, M. Messmer, and A. Pillay. Model theory of fields, volume 5 of Lecture Notes in Logic. Springer,
+    1996.
+
+
+                                                        10
+[17] A. J. Engler and A. Prestel. Valued fields. Springer Monographs in Mathematics. Springer, 2005.
+
+[18] L. van den Dries, A. Macintyre, and D. Marker. Logarithmic-exponential series. Annals of Pure and Applied
+    Logic, 111(1–2):61–113, 2001.
+
+[19] K. Tent and M. Ziegler. A course in model theory, volume 40 of Lecture Notes in Logic. Cambridge
+    University Press, 2012.
+
+
+
+
+                                                     11
+

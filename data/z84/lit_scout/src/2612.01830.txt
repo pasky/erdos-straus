@@ -1,0 +1,953 @@
+                                                 ON A PROBLEM DUE TO ERDŐS RELATED TO
+                                                          PRACTICAL NUMBERS
+
+                                                                           JOHN M. CAMPBELL
+arXiv:2612.01830v1 [math.NT] 1 Dec 2026
+
+
+
+
+                                                  Abstract. A positive integer n is said to be practical if each integer
+                                                  m in {1, 2, . . . , n} can be written as a sum of pairwise distinct positive
+                                                  divisors of n. For a practical number n, we write f (n) in place of the
+                                                  least integer k such that each element m in {1, 2, . . . , n} can be written
+                                                  as a sum of at most k distinct and positive divisors of n. The problem
+                                                  as to whether or not logf (n)  log n
+                                                                                       → ∞ (for practical numbers n → ∞)
+                                                  was posed by Erdős in 1983 [Congr. Numer.] and in 1998, via the
+                                                  Proceedings of the International Conference in Eger, Hungary. This
+                                                  problem seems to have remained open, and was originally motivated by
+                                                  the study of Egyptian fractions. We succeed in solving this problem in
+                                                  the affirmative, and, moreover, we prove the stronger result such that
+                                                                                     1
+                                                                          f (n) ≥      log log n log log log n
+                                                                                   128
+                                                  for all sufficiently large practical numbers n.
+
+
+
+
+                                                                            1. Introduction
+                                             The purpose of this paper is to solve a problem that was twice given
+                                          as an unsolved problem by Erdős [2, 3] and that seems to have remained
+                                          open. This problem, as formulated in an equivalent way below, concerns the
+                                          concept of a practical number, as defined below, and does not seem to be
+                                          included in the usual Erdős problems site1. We solve, in this paper, Erdős’s
+                                          problem in the affirmative, by building on our extensive interactions with
+                                          GPT-6 Astra Pro.
+                                             If n > 0 is an integer such that each integer in the interval [1, n] is the
+                                          sum of the elements of some subset of the positive divisors of n, then n is
+                                          said to be practical.
+                                          Example 1. We see that the integer 8 is a practical number, in view of
+                                          the integer partitions illustrated with the equalities among 1 = 1, 2 = 2,
+                                          3 = 2 + 1, 4 = 4, 5 = 4 + 1, 6 = 4 + 2, 7 = 4 + 2 + 1, and 8 = 8. In contrast,
+                                          the integer n = 10 is not a practical number, since the set of positive divisors
+                                          of 10 is {1, 2, 5, 10}, and since the integer 4 ≤ n cannot be expressed as a
+                                          sum of distinct elements in the given divisor set.
+                                             2020 Mathematics Subject Classification. Primary 11A25; Secondary 11B13.
+                                             Key words and phrases. practical number, divisor, subset sum, additive base, Egyptian
+                                          fraction.
+                                             1
+                                              See https://www.erdosproblems.com/
+                                                                                       1
+2                                     JOHN M. CAMPBELL
+
+   Following the work of Wu [7], we let qn denote the nth (smallest) practical
+number. This gives rise to the integer sequence (qn : n ∈ N) indexed in the
+On-line Encyclopedia of Integer Sequences2 as A005153. The extent of the
+number-theoretic interest in the study of practical numbers may be seen in
+relation to many notable references, over the decades, on practical numbers,
+again with reference to the given OEIS entry.
+   For a positive integer n, let D(n) denote the set of distinct positive divisors
+of n. Now, let n be a practical number. Define
+                                    (                             )
+                                                       X
+(1)         f (n) =     max min |S| : S ⊆ D(n),             d=m .
+                         m∈{1,2,...,n}
+                                                                     d∈S
+
+The definition in (1) agrees with the definition of a function that Erdős
+[3] denoted as in (1) and previously defined in 1983 [2]. More precisely,
+Erdős defined f (n), again for practical n, so that f (n) is the smallest integer
+for which each positive integer m < n is the sum of at most f (n) distinct
+positive divisors of n. It is nearly immediate that this is equivalent, for
+practical n ≥ 2, to the definition in (1), as may be verified.
+Example 2. The sixth practical number q6 is equal to 12, and we claim
+that f (q6 ) = 3. The set of positive divisors of 12 is {1, 2, 3, 4, 6, 12}, and
+we proceed to form an integer partition for each m ∈ {1, 2, . . . , 11} with
+distinct parts taken from the given divisor set, as in the integer partitions
+corresponding to the equalities among 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 4 + 1,
+6 = 6, 7 = 6 + 1, 8 = 6 + 2, 9 = 6 + 3, 10 = 6 + 4, and 11 = 6 + 4 + 1.
+Each such partition has at most three distinct parts, so f (12) ≤ 3. On the
+other hand, for a partition of 11 with distinct parts from the given divisor
+set, the part 12 could not appear, and the sum of the two largest possible
+parts strictly less than 12 is 10 < 11, so 11 cannot be written using only one
+or two distinct divisors of 12, so that f (12) ≥ 3.
+    Erdős [2, 3] suggested that
+                                           f (n)
+(2)                                                → ∞,
+                                         log log n
+for practical numbers n → ∞, and left proving this as an open problem. We
+succeed in proving (2), as in Section 3 below. Based on the extant references
+citing Erdős’s published works involving the above problem, it seems that
+this problem has not been solved in these citing references. As of this work
+being completed, the integer sequence
+                     
+    f (qn ) : n ∈ N =
+                                                                                                     
+     1, 1, 2, 2, 3, 3, 4, 3, 4, 3, 4, 4, 5, 4, 4, 4, 4, 4, 5, 4, 6, 5, 4, 6, 5, 4, 6, 4, 4, 6, . . .
+is not included in the OEIS.
+    2See https://oeis.org/.
+      ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                   3
+
+                              2. Background
+   A landmark result in the study of practical numbers is due to Weingartner
+[6], who proved, in an equivalent way, that there exists a constant c > 0 such
+that
+                                      n log n
+(3)                             qn ∼          .
+                                         c
+From (3), we find that Erdős’s conjectured result indicated in (2) holds if
+                     f (qn )
+and only if limn→∞ log  log n = +∞.
+  An immediate implication of an earlier result due to Erdős [4] is such that
+(4)                          log log n − 1 < f (n)
+holds for each practical integer n ≥ 2. Yokota [8] also studied the arithmetic
+function on the right-hand side of (4) (and denoted it by l(n)), and obtained
+a lower bound for f (n) involving the number of positive divisors of n.
+   The Erdős Problem #18, as recorded in the current Erdős Problems site,
+concerns upper bounds for expressions equivalent to f (qn ), but we see that
+whether or not (2) holds depends on lower bounds for expressions of the
+form f (qn ). See also the Erdős Problem #304, which concerns the minimum
+number N (a, b) of distinct unit fractions summing to ab , which is related to
+the f -function defined above, in the sense that: If N (b) = max1≤a<b N (a, b),
+then
+(5)                              N (n) ≤ f (n)
+for practical n ≥ 2. The Erdős Problem #304 is given by the general problem
+of estimating N (b) and concerns a purported upper bound for N (b), but we
+would require a lower bound for N (b) in order to apply (5) in relation to the
+problem indicated in (2).
+   A recent preprint from OpenAI3 provides a purported proof of the bound
+(6)                            N (b) ≪ log log b
+conjectured by Erdős, as in the above referenced Erdős Problem #304. As
+suggested above, since N (n) ≤ f (n) for practical n ≥ 2, the purported upper
+bound in (6) does not imply any lower bound for f (n) that would imply (2).
+   The problem indicated in (2) was originally motivated by the study of
+Egyptian fractions [2]. Indeed, the connection between f (n) and Egyptian
+fractions may be seen as follows. First, expressing an integer m as a sum of
+distinct divisors of n is equivalent, after division by n, to expressing m n as
+a sum of distinct unit fractions such that each of the denominators of these
+unit fractions divides n. If n ≥ 2 is a practical integer, we have that f (n) is
+the least uniform bound on the number of terms required for such Egyptian
+fraction expansions over m ∈ {1, 2, . . . , n − 1}.
+
+  3See https://github.com/openai/math/blob/main/lean/docs/025.md.
+4                              JOHN M. CAMPBELL
+
+                           3. Main construction
+   We recall some standard notation for familiar number-theoretic functions,
+for the purposes of our construction. In this direction, we write pi in place
+of the ith smallest prime. For an integer n exceeding 1, we write Ω(n) in
+place of the total number of prime factors of n, counted with multiplicities,
+and we adopt the convention whereby Ω(1) = 0.
+   For an integer n > 0 and a real value x ≥ 1, define
+(7)                      Dn (x) = #{d : d | n, d ≤ x}.
+An equivalent version of the function in (7) is defined by de la Bretèche [1],
+and Theorem 3 from de la Bretèche implies that
+                                                                
+                   t        t              log n           log n
+(8)       log Dn (e ) ≤            1 + log         +o
+                        log log n            t           log log n
+uniformly for 0 < t ≤ 21 log n, as n → ∞. The error term in (8) is not
+sufficient for our purposes, but the result proved below provides the required
+uniform bound. Our proof of this result uses a counting argument related to
+that employed in de la Bretèche’s derivation of the cited result implying (8).
+   Before stating and proving the lemma required below, we state some el-
+ementary inequalities required for our purposes. First, we require the well
+known inequality
+                               k  
+                              X     n       en k
+(9)                                     ≤
+                                    j         k
+                               j=0
+
+for k ∈ {1, 2, . . . , n} arising in applications related to high-dimensional prob-
+ability [5, p. 4]. Also, we require the inequality such that
+                                       A
+                                               2A
+(10)                                   B
+                                        C
+                                           ≤
+                                        B
+                                                C
+for real numbers A, B, and C such that A ≥ 0 and C ≥ B > 0, and the
+relation in (10) can be verified in a nearly immediate way.
+Lemma 1. For all sufficiently large positive integers n (where n is not nec-
+essarily practical), the relation
+                                                            
+                              t       16t              log n
+(11)                 log Dn (e ) ≤             1 + log
+                                   log log n             t
+holds uniformly for t such that
+                             p               log n
+(12)                            log n ≤ t ≤        .
+                                                2
+Proof. Let n be a sufficiently large positive integer, and let t be an arbitrary
+real number satisfying the relations displayed in (12). Write
+                                          t
+(13)                              y=           .
+                                      (log t)2
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                           5
+
+For all sufficiently large t, the definition in (13) gives us that the relations
+among
+                                              1
+(14)                                 log y ≥ log t and
+                                         2
+                                     t
+(15)                     log 1 +           ≤ 2 log t
+                                   log 2
+hold. Choose√ a fixed t0 ≥ e such that these inequalities hold for each t ≥ t0 .
+Since t ≥ log n, the inequalities in (14) and (15) hold for each t in the
+interval indicated in (12) whenever
+                                                 2
+(16)                                    n ≥ et0 .
+   For a given divisor d ≥ 2 of n satisfying
+(17)                                     d ≤ et ,
+we highlight the unique factorization
+(18)                                     d = uv
+such that all prime factors of u are at most y and each prime factor of v
+exceeds y. For the d = 1 case, we take u = v = 1.
+   For a prime p, writing a in place of its exponent in the prime factorization
+of d, since pa | d, we find that 2a ≤ pa ≤ d ≤ et , so that a ≤ logt 2 . So, the
+exponent of each prime p ≤ y in u has at most 1 + logt 2 ≤ 1 + logt 2 possible
+                                                         
+
+values (including the case for exponents equal to 0). Here n and t are fixed,
+and d ranges over all positive divisors of n such that d ≤ et . So, since there
+are at most y primes  y not exceeding y, the number of possible values of u
+                    t
+is at most 1 + log 2 . As a consequence, the logarithm of the number of
+possible values of u is at most
+                                          
+                                       t
+                          y log 1 +          ≤ 2y log t
+                                     log 2
+(19)
+                                                 2t
+                                             =        .
+                                                log t
+From (12) and (19) together, we find that
+                                                               4t
+(20)               log # of possible values of u ≤                     ,
+                                                             log log n
+again for d | n ranging over all possible values d ≤ et .
+  Now, for v > 1, write
+(21)                              v = pi1 pi2 · · · piΩ(v)
+for prime factors pi1 , pi2 , . . ., piΩ(v) , allowing for the possibility of repetitions.
+By construction, each prime factor on the right-hand side of (21) exceeds y,
+so that (21) gives us that
+(22)                                   v > y Ω(v) .
+6                                JOHN M. CAMPBELL
+
+Moreover, since
+(23)                                  v ≤ d ≤ et ,
+recalling (17) and (18), a combined application of (22) and (23) gives us that
+y Ω(v) < et , i.e., so that Ω(v) log y < t. Recalling how we defined y in terms
+of t, as in (13), we have that y > 1 for sufficiently large t, and we are thus
+permitted to divide by log y > 0, writing
+                                                  t
+(24)                                Ω(v) <            .
+                                                log y
+For v = 1, the relation in (24) also holds. By writing the prime factorization
+of n, counting multiplicities, as
+(25)                n=     pj1 pj2 · · · pjℓ1      pk1 pk2 · · · pkℓ2 ,
+                           |      {z        }      |      {z        }
+                         each prime factor ≤ y each prime factor > y
+
+allowing for ℓ1 = 0 and for ℓ2 = 0 with the understanding that the products
+over the empty set equal 1, we obtain, from (25), that
+                               n ≥ pj1 pj2 · · · pjℓ1 y ℓ2
+(26)
+                                  ≥ y ℓ2 .
+From (26), we see that the number of prime factors of n exceeding y, counted
+with multiplicity, is at most log         n
+                                      log y .
+   Now, from (21), (24), and the above bound for the number of prime fac-
+tors of n exceeding y (with multiplicity), we find that each possible value
+for v can be obtained by selecting at most logt y entries from the tuple
+(pk1 , pk2 , . . . , pkℓ2 ), which consists of at most log
+                                                         n
+                                                         log y prime factors (counting
+multiplicities). Suppose that v may be obtained by selecting exactly j entries
+from the same tuple, where j ∈ {0, 1, . . . , ℓ2 }, letting it be understood that
+the j = 0 case corresponds to the trivial         case whereby v = 1. Since v can
+                                              t
+be obtained by selecting at most log y entries from the specified tuple, we
+find that j ∈ 0, 1, . . . , min ℓ2 , logt y
+                                             
+                                                    . By considering the combinations
+obtained by selecting entries with distinct positions in the tuple, we find that
+                                                       n j          ko
+                                                    min ℓ2 , logt y        
+                                                                X      ℓ2
+                # of possible values of v ≤
+                                                                       j
+                                                                j=0
+(27)                                                j           k
+                                                      j   t   k
+                                                  X  log n 
+                                                        log y
+                                                        log y
+                                                ≤               .
+                                                  j=0
+                                                          j
+
+To clarify, the number of possible values of v referenced in (27) and elsewhere
+refers to the number of distinct values of v for v as in (18) as d ranges over
+all positive divisors of n satisfying d ≤ et .
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                    7
+
+
+   Since 1 ≤ logt y ≤ log
+                    n
+                        log y for all sufficiently large n, we see that the rela-
+tions among (27) and the binomial sum inequality indicated in (9) together
+give us that
+                                                            j       k
+                                              j          k t
+                                                e log   n     log y
+                                                    log y
+(28)           # of possible values of v ≤      j      k            .
+                                                        t
+                                                      log y
+
+Recalling the definition in (13), we find that t ≥ log y > 0 for sufficiently
+large t, recalling the bounds on t in (12). Similarly, the upper bound in (12)
+gives us that 2e log
+                   t
+                     n
+                       > 1 holds. So, the bound in (28) and the property of
+the floor function highlighted in (10) together give us that
+                                                       j           k
+                                                           t
+                                           2e log n        log y
+         # of possible values of v ≤
+                                               t
+                                                 t
+                                        2e log n log y
+                                    ≤
+                                            t
+                                                                  
+                                               t            2 log n
+                                    = exp           1 + log            .
+                                             log y             t
+Since each divisor d ≤ et of n is uniquely determined by a pair (u, v) of the
+form indicated in (18), an application of the bound in (20) and the final
+bound above for the number of possible values of v gives us that
+                                                             
+                      t        4t        t            2 log n
+(29)         log Dn (e ) ≤           +        1 + log           .
+                           log log n log y               t
+Since log y ≥ 21 log t ≥ 14 log log n, where this first relation is from (14), the
+relation in (29) gives us that
+                                                                
+                         t         4t                      log n
+(30)           log Dn (e ) ≤              2 + log 2 + log          .
+                               log log n                     t
+Finally, since t ≤ 12 log n, we have that
+                                                         
+                                  log n             log n
+(31)              2 + log 2 + log       ≤ 2 1 + log         ,
+                                    t                 t
+so that an application of (30) and (31) gives us the desired result concerning
+(11).
+   Since t0 is fixed, the condition in (16) guarantees that the foregoing ar-
+gument applies to every real value t satisfying the relations in (12). This
+establishes the required uniformity in t.                                   □
+Remark 1. It can be shown that Lemma 1 holds for every integer n ≥ 55, but
+this explicit threshold is not directly needed for our purposes. In a similar
+spirit, for y as in (13), the relation in (14) can be shown to hold for all real
+t ≥ 5504, and the relation in (15) can be shown to hold for all real t ≥ 2.
+8                                JOHN M. CAMPBELL
+
+   Our proof of Lemma 2 requires a well-known basic counting argument
+referred to as the generalized pigeonhole principle, and it is useful for our
+purposes to state this explicitly: If N objects are distributed among B con-
+tainers, where N and  B are positive integers, then at least one container
+contains at least NB objects.
+   As in our proof of Lemma 1, we require an elementary inequality involving
+binomial coefficients. Namely, for integers n ≥ 1 and k ∈ {0, 1, . . . , n}, we
+require the relation
+                                   
+                                    n
+(32)                                    ≤ nk ,
+                                    k
+                                                                     k
+which is immediate from the relations in nk = n(n−1)···(n−k+1)   ≤ nk! .
+                                               
+                                                         k!
+Lemma 2. Let n be an integer exceeding 1, and let k be a positive integer.
+Suppose that each integer m ∈ {1, 2, . . . , n} can be expressed as a sum of at
+most k distinct positive divisors of n. Letting J denote a positive integer, we
+then let tJ , tJ−1 , . . ., t1 denote real values such that
+(33)                     0 < tJ < tJ−1 < · · · < t1 ≤ log n.
+                                                                      PJ
+Then there exist nonnegative integers ρ1 , ρ2 , . . ., ρJ such that     i=1 ρi ≤ k
+and such that: For each j ∈ {1, 2, . . . , J}, the relation
+                   J
+                   X
+                         ρi log Dn (eti ) ≥ tj − (J + 1) log(k + 1)
+                   i=j
+
+holds.
+Proof. From the initial hypothesis, for an integer m ∈ {1, 2, . . . , n}, there
+necessarily exists a subset Fm ⊆ D(n) satisfying both |Fm | ≤ k and
+                                     X
+(34)                            m=        d.
+                                          d∈Fm
+
+For each member m in {1, 2, . . . , n}, fix one such set Fm , and define
+                              nn              o
+(35)                   Am =         : d ∈ Fm ⊆ D(n).
+                                 d
+From the definition in (35), we find that
+                                     |Am | = |Fm |
+(36)
+                                           ≤ k.
+From (34) and (35) together, we find that
+                              m      X 1
+(37)                              =         .
+                              n           a
+                                          a∈Am
+    Now, define
+                   (
+                    #{a ∈ Am : eti+1 < a ≤ eti }, if i ∈ {1, 2, . . . , J − 1};
+(38)     ri (m) :=
+                    #{a ∈ Am : a ≤ etJ },         if i = J.
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                                       9
+
+Observe that each expression of the form ri (m) is an integer (as each such
+expression is the cardinality of a finite set). Recalling the order in (33), we
+find that the intervals among [1, etJ ], (etJ , etJ−1 ], . . ., (et2 , et1 ] are pairwise
+disjoint with union [1, et1 ]. So, each element of Am not exceeding et1 is
+counted precisely once, and each larger element is counted zero times. We
+then see that
+                      XJ
+                          ri (m) = #{a ∈ Am : a ≤ et1 }
+(39)                  i=1
+                                          ≤ |Am |,
+so that (39) and (36) together give us that
+                                         J
+                                         X
+(40)                                           ri (m) ≤ k.
+                                         i=1
+Since each expression of the form ri (m), for i ∈ {1, 2, . . . , J}, is
+                                                                      a nonnegative
+integer not exceeding k, the tuple r1 (m), r2 (m), . . . , rJ (m) takes at most
+(k + 1)J distinct values as m ranges over the values in {1, 2, . . . , n}.
+   For
+(41)                           a1 , a2 , . . . , aJ ∈ {0, 1, . . . , k},
+define
+           Ma1 ,a2 ,...,aJ =
+(42)             
+                    ℓ ∈ {1, 2, . . . , n} : ri (ℓ) = ai for every i ∈ {1, 2, . . . , J} .
+    Let (a1 , a2 , . . . , aJ ) and (b1 , b2 , . . . , bJ ) be unequal tuples, for a1 , a2 , . . ., aJ
+∈ {0, 1, . . ., k} and for b1 , b2 , . . . , bJ ∈ {0, 1, . . . , k}. Suppose that an integer
+m ∈ {1, 2, . . . , n} were to belong to both Ma1 ,a2 ,...,aJ and Mb1 ,b2 ,...,bJ . Then
+ri (m) = ai for each i ∈ {1, 2, . . . , J} and ri (m) = bi for each i ∈ {1, 2, . . . , J},
+contradicting that (a1 , a2 , . . . , aJ ) and (b1 , b2 , . . . , bJ ) are unequal.
+    Fix an integer m in {1, 2, . . . , n}. From the definition on display in (38),
+we find that each expression of the form ri (m) is the cardinality of a subset
+of Am . This and (36) together give us that each expression of the form ri (m)
+is in {0, 1, . . . , k} So, from (41), we are permitted to let ai = ri (m) for each
+index i ∈ {1, 2, . . . , J}. With this understanding, we proceed to claim that
+(43)                              m ∈ Mr1 (m),r2 (m),...,rJ (m)
+for each integer m ∈ {1, 2, . . . , n}. Indeed, from the definition on display in
+(42), we find that
+       Mr1 (m),r2 (m),...,rJ (m) =
+(44)         
+               ℓ ∈ {1, 2, . . . , n} : ri (ℓ) = ri (m) for every i ∈ {1, 2, . . . , J} ,
+and from (44), it is immediate (after choosing ℓ = m ∈ {1, 2, . . . , n}) that
+(43) holds for all m ∈ {1, 2, . . . , n}.
+  So, since each integer m ∈ {1, 2, . . . , n} belongs to at most one set of
+the form Ma1 ,a2 ,...,aJ ⊆ {1, 2, . . . , n} for a1 , a2 , . . . , aJ ∈ {0, 1, . . . , k}, and,
+10                                  JOHN M. CAMPBELL
+
+moreover, belongs to at least one set of the form Ma1 ,a2 ,...,aJ ⊆ {1, 2, . . . , n}
+for a1 , a2 , . . . , aJ ∈ {0, 1, . . . , k}, we find that the set of nonempty sets of
+the form Ma1 ,a2 ,...,aJ ⊆ {1, 2, . . . , n} for a1 , a2 , . . . , aJ ∈ {0, 1, . . . , k} is a
+partition of {1, 2, . . . , n} into at most (k + 1)J sets.
+   Now, recalling the notation given above and associated with the general-
+ized pigeonhole principle, let B denote the number of sets in the set partition
+formed above, so that 1 ≤ B ≤ (k + 1)J . By the generalized pigeonhole prin-
+ciple (with N = n), there exists at least one tuple
+(45)                        (s1 , s2 , . . . , sJ ) ∈ {0, 1, . . . , k}J
+such that
+                                                       lnm
+(46)                            |Ms1 ,s2 ,...,sJ | ≥
+                                                      B
+                                                     n
+                                                   ≥
+                                                     B
+                                                        n
+(47)                                               ≥          ,
+                                                     (k + 1)J
+and we proceed to let it be understood that the tuple in (45) (satisfying
+the above) is fixed. Observe that Ms1 ,s2 ,...,sJ is nonempty by construction,
+i.e., since it is a member of a family of nonempty sets forming a partition
+of {1, 2, . . . , n}. So, we proceed to choose an integer µ in the nonempty set
+Ms1 ,s2 ,...,sJ . So, from the definition in (42), we see that si = ri (µ) for all
+i ∈ {1, 2, . . . , J}. This and (40) together give us that
+                                     J
+                                     X            J
+                                                  X
+                                           si =         ri (µ)
+(48)                                 i=1          i=1
+                                              ≤ k.
+     Now, we fix an integer
+(49)                                 j ∈ {1, 2, . . . , J}.
+For each integer ν ∈ Ms1 ,s2 ,...,sJ , define
+                                                    X 1
+(50)                                  Sj (ν) :=                 .
+                                                           a
+                                                   a∈Aν
+                                                   a≤etj
+
+From the identity shown in (37) and the definition presented in (50), it is
+immediate that
+                          ν            X 1
+(51)                        − Sj (ν) =
+                          n                 a
+                                                        a∈Aν
+                                                        a>etj
+for a given integer ν in Ms1 ,s2 ,...,sJ . So, through a combined application of
+(36) and (51), we see that
+                                         ν
+                                 0 ≤ − Sj (ν)
+                                         n
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                          11
+
+                                      ≤ |Aν |e−tj
+                                      ≤ ke−tj ,
+again for a member ν of Ms1 ,s2 ,...,sJ . We fix a real number z, and consider
+the integers ν ∈ Ms1 ,s2 ,...,sJ satisfying Sj (ν) = z. For such integers ν, the
+preceding inequalities give us that
+                                     ν
+(52)                            0 ≤ − z ≤ ke−tj ,
+                                     n
+and we rewrite (52) so that
+(53)                           nz ≤ ν ≤ nz + kne−tj .
+So, from (53), we find that: For each real number z, the integers ν ∈
+Ms1 ,s2 ,...,sJ such that Sj (ν) = z are in the interval [nz, nz + kne−tj ]. So,
+there are at most ⌊kne−tj ⌋ + 1 such integers. Also observe that: From the
+inequalities in (33), it is the case that tj ≤ log n, which, in turn, implies that
+ne−tj ≥ 1. So, the number of integers ν ∈ Ms1 ,s2 ,...,sJ such that Sj (ν) = z
+is at most
+(54)                         kne−tj + 1 ≤ (k + 1)ne−tj .
+   Recall that s1 , s2 , . . ., sJ are as in (45) and are fixed, according to our
+application of the generalized pigeonhole principle to obtain a lower bound
+for the size of Ms1 ,s2 ,...,sJ . Also recall that j is a fixed element of the set
+indicated in (49). For ν ∈ Ms1 ,s2 ,...,sJ , and for an integer i in {j, j +1, . . . , J},
+by letting m = ν in (38), the set indicated in the right-hand side of the
+definition in (38) (again for m = ν) such that ri (ν) is equal to the cardinality
+of this set has si = ri (ν) elements, according to the definition in (42).
+   Now, again with reference to the definition in (38), we see that si is either
+equal to the cardinality of
+(55)                         {a ∈ Aν : eti+1 < a ≤ eti }
+or the cardinality of
+(56)                             {a ∈ Aν : a ≤ etJ },
+also recalling the definition in (35). So, the expression si is the size of a
+set of positive divisors of n (again with reference to (35)) not exceeding eti .
+Consequently, each of the sets among (55) and (56) takes at most
+                              Dn (eti )
+                                      
+                                         ≤ Dn (eti )si
+                                 si
+distinct values, where we have made use of (32), and where i ∈ {j, j +
+1, . . . , J − 1} in the first case and i = J in the latter case. Now, observe that
+sets of the form indicated in (55) for i ∈ {j, j + 1, . . . , J − 1} along with the
+set in (56) are pairwise disjoint, and that the union of the specified sets is
+{a ∈ Aν : a ≤ etj }. Observe that Sj (ν), as defined in (50), is equal to the
+sum of the reciprocals of the elements in this union.
+12                                 JOHN M. CAMPBELL
+
+     For each ν ∈ Ms1 ,s2 ,...,sJ and each integer i ∈ {j, j + 1, . . . , J}, write
+                 (
+                  {a ∈ Aν : eti+1 < a ≤ eti }, if i ∈ {j, j + 1, . . . , J − 1};
+       Ci (ν) :=
+                  {a ∈ Aν : a ≤ etJ },            if i = J.
+
+Now, define
+                  
+(57)           T = (Cj (ν), Cj+1 (ν), . . . , CJ (ν)) : ν ∈ Ms1 ,s2 ,...,sJ .
+                                                                               ti 
+Since, for fixed i ∈ {j, j + 1, . . . , J}, the set Ci (ν) takes at most Dns(ei )
+distinct values for ν ∈ Ms1 ,s2 ,...,sJ , the number of tuples in the right-hand
+side of (57) is such that
+                                           J 
+                                               Dn (eti )
+                                           Y            
+                                  |T | ≤
+                                                       si
+                                           i=j
+(58)
+                                           J
+                                           Y
+                                      ≤          Dn (eti )si .
+                                           i=j
+
+     From (50), we find that
+                                          J
+                                          X X 1
+(59)                             Sj (ν) =
+                                              a
+                                             i=j a∈Ci (ν)
+
+for each ν ∈ Ms1 ,s2 ,...,sJ , and that any two integers in Ms1 ,s2 ,...,sJ that give
+rise to the same tuple in T produce the same value when inputted into Sj .
+This gives us the relation such that
+(60)                      #{Sj (ν) : ν ∈ Ms1 ,s2 ,...,sJ } ≤ |T |.
+  Recalling that j is still fixed as in (49), and recalling that s1 , s2 , . . ., sJ
+are still fixed as in (45), we proceed to define
+(61)                       R = #{Sj (ν) : ν ∈ Ms1 ,s2 ,...,sJ },
+recalling that expressions of the form Sj (ν) are rational values according to
+(59). Also, let z1 , z2 , . . . , zR ∈ Q denote the distinct values taken by Sj (ν)
+for ν ∈ Ms1 ,s2 ,...,sJ .
+   Now, for ℓ ∈ {1, 2, . . . , R}, consider the set
+(62)                        {ν ∈ Ms1 ,s2 ,...,sJ : Sj (ν) = zℓ }.
+For distinct ℓ1 , ℓ2 ∈ {1, 2, . . . , R}, if an integer ν ∈ Ms1 ,s2 ,...,sJ were to belong
+to both
+                           {ν ∈ Ms1 ,s2 ,...,sJ : Sj (ν) = zℓ1 }
+and
+                           {ν ∈ Ms1 ,s2 ,...,sJ : Sj (ν) = zℓ2 },
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                      13
+
+this would give us that zℓ1 = Sj (ν) = zℓ2 , contradicting that zℓ1 and zℓ2 are
+distinct. Since every integer ν ∈ Ms1 ,s2 ,...,sJ satisfies Sj (ν) = zℓ for some
+ℓ ∈ {1, 2, . . . , R}, we find that
+               R
+               [ 
+(63)              ν ∈ Ms1 ,s2 ,...,sJ : Sj (ν) = zℓ = Ms1 ,s2 ,...,sJ ,
+              ℓ=1
+
+recalling that the sets indexed by ℓ ∈ {1, 2, . . . , R} in (63) are pairwise
+disjoint. Since each of the R pairwise disjoint sets indicated in (63) contains
+at most (k + 1)ne−tj integers (recalling (54)), we find that
+                                    R
+                                    X
+             |Ms1 ,s2 ,...,sJ | =         #{ν ∈ Ms1 ,s2 ,...,sJ : Sj (ν) = zℓ }
+(64)                                ℓ=1
+                               ≤ R(k + 1)ne−tj .
+From (60) and (61) together, we find that R ≤ |T |. From this and (58) and
+(64), we find that
+                    |Ms1 ,s2 ,...,sJ | ≤ (k + 1)ne−tj |T |
+                                                            J
+(65)                                                  −tj
+                                                            Y
+                                      ≤ (k + 1)ne                  Dn (eti )si .
+                                                             i=j
+
+From the bounds among (47) and (65), we write
+                                                         J
+                         n                −tj
+                                              Y
+(66)                           ≤ (k + 1)ne      Dn (eti )si .
+                      (k + 1)J
+                                                        i=j
+
+As a direct consequence of (66), we find that
+                  J
+                  X
+(67)                      si log Dn (eti ) ≥ tj − (J + 1) log(k + 1).
+                    i=j
+
+Since j ∈ {1, 2, . . . , J} was arbitrary (recalling (49)), and since the nonneg-
+ative integers among s1 , s2 , . . ., sJ were fixed before j was chosen (recalling
+(45)), we find that the relation in (67) holds for arbitrary j ∈ {1, 2, . . . , J}.
+The upper bound for Ji=1 si in (48) then allows us to complete the proof,
+                           P
+by taking ρi = si for every element i ∈ {1, 2, . . . , J}.                       □
+
+  We are now in a position to prove our main result and solve Erdős’s
+problem in the affirmative.
+Theorem 1. There exists an absolute integer n0 such that each practical
+number n ≥ n0 is such that
+                                      1
+(68)                       f (n) ≥       log log n log log log n.
+                                     128
+14                               JOHN M. CAMPBELL
+
+Proof. Let n ≥ 55 be a practical integer (recalling the thresholds indicated in
+Remark 1). If f (n) ≥ (log log n)2 , then the desired lower bound in (68) would
+hold by virtue of the relation log log log n < log log n. So, we henceforth
+assume that f (n) < (log log n)2 .
+   Now, let k = f (n), let
+                                                
+                                       log log n
+(69)                           J=                  ,
+                                        2 log 2
+
+and, for each integer i ∈ {1, 2, . . . , J}, let ti = log
+                                                        2i
+                                                           n
+                                                             . Since n ≥ 55 > e4 , we
+                                                                          √
+have that J ≥ 1, and the definition in (69) gives us that 2J ≤ log n. In
+turn, this gives rise to the relations among
+                    p                                 log n
+(70)                 log n ≤ tJ < tJ−1 < · · · < t1 =       .
+                                                        2
+From (70), an application of Lemma 1 gives us that
+                                             16ti
+(71)                     log Dn (eti ) ≤             (1 + i log 2)
+                                           log log n
+for each i ∈ {1, 2, . . . , J}. Recalling that k = f (n), Lemma 2 guarantees the
+existence of nonnegative integers ρ1 , ρ2 , . . ., ρJ such that Ji=1 ρi ≤ k and
+                                                               P
+such that
+                  J
+                  X
+(72)                     ρi log Dn (eti ) ≥ tj − (J + 1) log(k + 1)
+                   i=j
+
+for each j ∈ {1, 2, . . . , J}, and we proceed to fix a tuple (ρ1 , ρ2 , . . . , ρJ )
+consisting of integers of the specified form. A combined application of (71)
+and (72) then gives us that
+                         J                          J
+               16     X                       X
+                        ρi ti (1 + i log 2) ≥   ρi log Dn (eti )
+(73)        log log n
+                         i=j                       i=j
+                                                ≥ tj − (J + 1) log(k + 1).
+                                                         √
+Since k < (log log n)2 , J ≤ log log n
+                              2 log 2 , and tJ ≥             log n, we find that
+
+                       (J + 1) log(k + 1)
+                   0≤
+                                  tJ
+                                                        
+                         log log n                       2
+                          2 log 2 + 1 log 1 + (log log n)
+(74)                 ≤                 √                     .
+                                         log n
+We also may verify that the expression in (74) (and the right-hand side of the
+last inequality) tends to 0 as n → ∞. Consequently, for all n large enough
+so that the right-hand side of the last inequality above is at most 21 , we have
+       ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                    15
+
+that
+                                                    tJ
+                                   (J + 1) log(k + 1) ≤
+(75)                                                 2
+                                                    tj
+                                                 ≤
+                                                    2
+for each element j in {1, 2, . . . , J}. From (75), we write
+                                                       tj
+(76)                    tj − (J + 1) log(k + 1) ≥ .
+                                                       2
+From (73) and (76) together, we write
+                                       J
+                              16     X                      tj
+(77)                                   ρi ti (1 + i log 2) ≥ .
+                           log log n                        2
+                                       i=j
+
+By exploiting (77) and the relation ttji = 2j−i , this allows us to deduce that
+the relation
+                      J
+                     X                           log log n
+(78)                    ρi (1 + i log 2)2j−i ≥
+                                                    32
+                           i=j
+
+holds for each element j in {1, 2, . . . , J}. Dividing both sides of (78) by the
+positive value 1 + j log 2 and summing over j ∈ {1, 2, . . . , J}, we find that
+         J                    J                                             J
+         X         1       X                        log log n X     1
+(79)                         ρi (1 + i log 2)2j−i ≥                         .
+               1 + j log 2                             32       1 + j log 2
+         j=1                 i=j                                           j=1
+
+By reversing the order of summation on the left-hand side of (79), this gives
+us that
+             J      i                            J
+            X      X  1 + i log 2 j−i log log n X       1
+                ρi                2  ≥                          .
+                      1 + j log 2        32         1 + j log 2
+               i=1   j=1                                           j=1
+For integers i and j such that 1 ≤ j ≤ i ≤ J, we find that
+                        1 + i log 2       (i − j) log 2
+                                    =1+
+                        1 + j log 2        1 + j log 2
+                                    ≤ 1 + (i − j) log 2,
+making use of the relations among i − j ≥ 0 and 1 + j log 2 ≥ 1. As a con-
+sequence, for every integer i in {1, 2, . . . , J}, a reindexing argument applied
+with h = i − j allows us to obtain the relations such that
+                     i                                 i−1
+                     X 1 + i log 2                     X
+                                         2   j−i
+                                                   ≤         (1 + h log 2)2−h
+                           1 + j log 2
+                     j=1                               h=0
+                                                       X∞
+                                                   ≤         (1 + h log 2)2−h
+                                                       h=0
+                                                   = 2 + 2 log 2
+                                                   < 4.
+16                                JOHN M. CAMPBELL
+
+                                          PJ
+Since each ρi is nonnegative and              i=1 ρi ≤ k, we find that
+                                      J                               J
+                        log log n X     1          X
+                                                ≤4   ρi
+                           32       1 + j log 2
+                                    j=1                              i=1
+                                                                ≤ 4k.
+In turn, this produces the relation
+                                                  J
+                                  log log n X     1
+(80)                      k≥                              .
+                                    128       1 + j log 2
+                                                j=1
+
+Since the mapping x 7→ 1+x1log 2 is decreasing for real x ≥ 1, we find that
+               J                      Z J+1
+               X         1                     dx
+                                 ≥
+                     1 + j log 2     1     1 + x log 2
+               j=1
+                                                                 
+                                      1         1 + (J + 1) log 2
+                                  =       log                       .
+                                    log 2           1 + log 2
+The definition of J gives us that J +1 > log   log n
+                                            2 log 2 , so that the inequality above
+then gives us that
+                 J
+                                                                 !
+                X        1          1           1 + 12 log log n
+(81)                            >       log                        .
+                    1 + j log 2   log 2            1 + log 2
+                j=1
+
+Since
+                                          1+ 21 log log n
+                                                           
+                                log         1+log 2                   1
+                         lim                                    =         ,
+                         n→∞ log 2 log log log n                    log 2
+we may deduce from (81) that
+                          J
+                          X         1
+(82)                                        ≥ log log log n
+                                1 + j log 2
+                          j=1
+
+for all sufficiently large n. Recalling that k = f (n), a combined application
+of (80) and (82) gives us that
+                                   1
+                        f (n) ≥       log log n log log log n.
+                                  128
+This and the preceding case whereby f (n) ≥ (log log n)2 establish the as-
+serted lower bound for all sufficiently large practical integers n. As a conse-
+quence, we have that
+                             f (n)      1
+                                     ≥     log log log n
+                           log log n   128
+as n → ∞ through the practical integers.                                        □
+      ON A PROBLEM DUE TO ERDŐS RELATED TO PRACTICAL NUMBERS                    17
+
+                                4. Conclusion
+   We briefly conclude by encouraging the exploration of variants and exten-
+sions of the number-theoretic function in (1) central to our work. For ex-
+ample, one could also study the analogue of f (n) obtained by allowing only
+unitary divisors, with n restricted to integers for which every m ∈ {1, . . . , n}
+is a sum of distinct unitary divisors of n. What can be said in regard to the
+growth or behavior of the resultant function?
+AI disclosure. The following AI disclosure is based on AI disclosures used
+and written by the author previously (with numerous parts taken verbatim
+from previous AI disclosures used and written by the author).
+   Our solution above to Erdős’s problem is, as indicated above, based on
+our extensive interactions with GPT-6 Astra Pro, and this is described in
+more detail below. All AI-generated suggestions were substantially revised,
+corrected, and independently verified by the author, who assumes full re-
+sponsibility for the mathematical content. The author’s use of AI is fully in
+accordance with editorial standards on the responsible, ethical, and trans-
+parent use of AI.
+   The author inputted a prompt into GPT-6 Astra Pro containing an equiva-
+lent version of Erdős’s problem [2, 3], (with an explicit attribution to Erdős’s
+1998 contribution), concluding with an explicit request that GPT-6 Astra
+Pro solve the given problem. After 10m 55s of thinking, GPT-6 Astra Pro
+provided a response beginning with the following, and provided an outline
+of a proof (where h(n) = f (n) in the below excerpt):
+        “I obtain an affirmative answer, with the stronger uniform
+        lower bound
+                                1
+                       h(n) ≥      log log n log log log n
+                               128
+        for every sufficiently large practical integer n.
+
+        The argument is elementary. Its main step is to impose count-
+        ing constraints at several denominator sizes on the same
+        family of representations. Summing these compatible
+        constraints produces the additional factor log log log n.”
+   After extensive clarifications, corrections, revisions, suggestions, verifica-
+tions, calculations, etc., through extensive discussions between the author
+and GPT-6 Astra Pro, and after extensive and careful reviews of such discus-
+sions on the part of the author, this provided a basis for the above solution,
+written by the author, to Erdős’s problem.
+   Specific illustrations of clarifications, corrections, revisions, etc. due to
+the author include: The use of the binomial sum inequality in (9) in the
+proof of Lemma 1, the use of the floor function inequality in (10) in the
+proof of Lemma 1, the derivation of (26) in the proof of Lemma 1, the
+derivation of (27) in the proof of Lemma 1, the clarification in the proof
+18                               JOHN M. CAMPBELL
+
+of Lemma 1 concerning how the number of possible values for each of u
+and v (as in (20) and (27) and elsewhere) is meant to be understood for d
+ranging through positive divisors of n such that d ≤ et , a justification of the
+uniformity property required in Lemma 1, the use of (14) toward the end of
+thePproof of Lemma 1, the thresholds involved in Remark 1, the justification
+of Ji=1 ri (m) ≤ k involved in the proof of Lemma 2, the justification within
+the proof of Lemma 2 that each integer m ∈ {1, 2, . . . , n} belongs to exactly
+one set of the form Ma1 ,a2 ,...,aJ , the justification within the proof of Lemma 2
+on how we are permitted to let ai = ri (m) for each index i ∈ {1, 2, . . . , J}, the
+justification concerning (43) within the proof of Lemma 2, clarifications and
+a correction regarding the use of the generalized pigeonhole principle within
+the proof of Lemma 2, a correction of the notation in (46) that prevented a
+conflict (arising from a suggestion from GPT-6 Astra Pro) with the notation
+in (44), a clarification/correction of the possible values for n and for k in the
+formulation in Lemma 2, and a justification that sets of the form indicated
+in (62) are disjoint for ℓ ∈ {1, 2, . . . , R}.
+   The author has written extensive Mathematica programs for numerically
+verifying the construction employed above to solve Erdős’s problem, and
+these programs are available upon request.
+
+                                    References
+[1] R. de la Bretèche. Nombre de valeurs polynomiales qui divisent un entier. Math. Proc.
+    Cambridge Philos. Soc., 131(2):193–209, 2001.
+[2] P. Erdős. On some of my conjectures in number theory and combinatorics. In Pro-
+    ceedings of the fourteenth Southeastern conference on combinatorics, graph theory and
+    computing (Boca Raton, Fla., 1983), volume 39, pages 3–19, 1983.
+[3] Paul Erdős. Some of my new and almost new problems and results in combinatorial
+    number theory. In Number theory (Eger, 1996), pages 169–180. de Gruyter, Berlin,
+    1998.
+[4] Pál Erdös. On a Diophantine equation. Mat. Lapok, 1:192–210, 1950.
+[5] Roman Vershynin. High-dimensional probability, volume 47 of Cambridge Series in
+    Statistical and Probabilistic Mathematics. Cambridge University Press, Cambridge,
+    2018. An introduction with applications in data science, With a foreword by Sara van
+    de Geer.
+[6] Andreas Weingartner. Practical numbers and the distribution of divisors. Q. J. Math.,
+    66(2):743–758, 2015.
+[7] X.-H. Wu. Special forms and the distribution of practical numbers. Acta Math. Hun-
+    gar., 160(2):405–411, 2020.
+[8] Hisashi Yokota. On a sum of divisors. Canad. Math. Bull., 35(3):423–430, 1992.
+
+  Department of Mathematics and Statistics, Dalhousie University, Halifax,
+NS B3H 4R2, Canada
+  Email address: jh241966@dal.ca
+
