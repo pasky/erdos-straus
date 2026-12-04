@@ -1,0 +1,17 @@
+k axes m(any negative occurrence), + unsaturated p where listed literally
+7 [(2, 1)] 1
+15 [(2, 1)] inf
+15 [(2, 2)] 1
+23 [(2, 1)] 9
+23 [(2, 2)] 7
+23 [(2, 5)] 1
+31 [(2, 1)] 9
+31 [(2, 2)] 3
+39 [(2, 2)] inf
+63 [(2, 3)] 3
+91 [] inf
+91 [(83, 1)] inf
+91 [(83, 2)] 5
+k=91 4 marks (11, 17, 149, 199) p 152790772681 pmod91 1 H [1, 34, 64, 83] min distinct marks with p,H None
+k=91 5 marks (11, 17, 37, 131, 163) p 4071162211201 pmod91 85 H [1, 34, 64, 83] min distinct marks with p,H 2
+p-free split 131 15521

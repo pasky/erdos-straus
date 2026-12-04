@@ -1,0 +1,10 @@
+record index=3 q=71 p=10001209
+record index=4 q=71 p=10027921
+record index=11 q=251 p=10028209
+record index=12 q=239 p=18779041
+record index=14 q=227 p=38769361
+record index=16 q=359 p=46383481
+record index=18 q=631 p=137423281
+record index=33 q=719 p=231472081
+record index=35 q=1151 p=983880241
+[10000001,10000000001) primes=14195194 qcap=4003 misses=0 max_forced_prime_index=35 at=983880241

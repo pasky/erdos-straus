@@ -1,0 +1,5 @@
+record index=1 q=11 p=1009
+record index=2 q=23 p=1201
+record index=3 q=23 p=2521
+record index=20 q=383 p=3361
+[5,10000001) primes=20513 qcap=2003 misses=0 max_forced_prime_index=20 at=3361

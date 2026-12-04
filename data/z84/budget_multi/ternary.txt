@@ -1,0 +1,2 @@
+rank-two multisets through length 6 x all sign lists: 18942 bad all-mark length-4 multisets 6 all length-5 rescued by <=3 126
+512 mixed-sign random cases through rank 6 match, all reported words verified
