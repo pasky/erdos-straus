@@ -1,0 +1,2 @@
+Phi24(T) known composite with 97^2 dividing; expected symbol for T+c: +1
+tests 408 max norm bits 408 all passed
