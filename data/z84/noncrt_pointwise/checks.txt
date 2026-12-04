@@ -1,0 +1,6 @@
+O {'bad_prime': 0, 'compatible': 100941}
+D {'bad_prime': 12243, 'compatible': 97422}
+P {'bad_prime': 1662, 'compatible': 4423, 'forced_bad': 899, 'forcing': 517}
+complete index cosets and twists 5368
+W added area 3/28 union 6/7
+primitive norm two-endpoint test 52 distinct primes; first,last 3361 225961
