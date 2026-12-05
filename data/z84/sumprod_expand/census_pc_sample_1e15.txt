@@ -3,5 +3,5 @@ record least PC-certified k = 7 at p = 1737848173695649
 record least PC-certified k = 11 at p = 1015000599992689
 record least PC-certified k = 19 at p = 1444674594832681
 record least PC-certified k = 31 at p = 1098764164340929
-SUMMARY mode=sample limit=1000000000000000 M=4: primes=400, without PC certificate (k <= 60000)=0, max least-certified k=31 at p=1098764164340929, PC-certified primes without EC certificate at k<=399: 0 (first few: [])
+SUMMARY mode=sample limit=1000000000000000 M=4: primes=400, without PC certificate (k <= 60000)=0, of which without FC certificate at k <= 60000: 0, max least-certified k=31 at p=1098764164340929, PC-certified primes without EC certificate at k<=399: 0 (first few: [])
 least-certified-k histogram (k<100 exact, else by hundreds): {3: 256, 7: 95, 11: 35, 15: 9, 19: 4, 31: 1}

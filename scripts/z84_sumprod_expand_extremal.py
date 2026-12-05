@@ -6,15 +6,19 @@ Writes data/z84/sumprod_expand/extremal.txt.  Runtime ~1-3 min.
 Part A (abstract, Theorem B):  for primes k == 3 (mod 4) the two sets
      QR_k   = squares mod k                      (a subgroup; the T1 shape)
      HB_k   = { g^j : 0 <= j < (k-1)/2 }, g a primitive root   (a half geometric progression; generates F_k^*)
-  have |A| = (k-1)/2 = phi(k)/2, A disjoint from -A (so 0 not in A+A), every NONZERO residue in A+A, and all
-  non-trivial additive Fourier coefficients of size O(sqrt(k) log k).  Printed: max_t |sum_{a in A} e(ta/k)| / sqrt(k).
+  have |A| = (k-1)/2 = phi(k)/2 and A disjoint from -A (so 0 not in A+A).  QR_k + QR_k contains every nonzero residue
+  for k >= 7 (proved); for HB_k the table shows this for the listed k >= 11 only (at k = 7 one nonzero residue is
+  missed).  Proved Fourier bounds: (sqrt(k)+1)/2 for QR_k, 1 + sqrt(k)(1 + ln(k)/2) for HB_k (k >= 7).
+  Printed: #nonzero residues missed by A+A, |A*A|, and max_t |sum_{a in A} e(ta/k)| / sqrt(k) (floating point; evidence).
 Part B (inside the ES family, CERTIFIED examples):  primes p with p mod 840 in the Mordell classes and x = (p+k)/4 squarefree
   with r prime factors such that  (i) the 2^{r+1} divisors of p*x occupy exactly phi(k)/2 distinct classes mod k
   (pigeonhole ratio rho = 1, the largest value compatible with a miss),  (ii) the prime factors of p*x generate
   (Z/k)^*, in particular -1 lies in the generated group and some prime factor of x is a non-residue mod p,
   (iii) 0 is NOT in D(px)+D(px) mod k.
   Construction: l_i == g^(2^i) (mod k), i < r, with 2^r = (k-3)/2; the search keeps only directly verified examples.
-Part C: the power-map invariance of Lemma Z on the Part B examples (hit status invariant, additive statistics not).
+  For the printed examples R(px;k) is also checked to be a multiplicative translate c*HB_k(g') of a half-progression,
+  and |R*R| = phi(k) - 1 (the largest value compatible with a miss, since a miss means -px is not in R*R).
+Part C: the power-map invariance of Lemma Z on the Part B examples (hit status invariant; the Fourier maximum varies).
 """
 import cmath
 import itertools
@@ -56,7 +60,7 @@ def sumset(A, k):
 
 
 def part_a():
-    say("PART A: extremal sets in F_k^*  (columns: k, set, |A|, phi(k)/2, 0 in A+A, #nonzero residues missed by A+A, max|hat A(t)|/sqrt(k), generates F_k^*)")
+    say("PART A: extremal sets in F_k^*  (columns: k, set, |A|, phi(k)/2, 0 in A+A, #nonzero residues missed by A+A, |A*A|, max|hat A(t)|/sqrt(k), generates F_k^*)")
     for k in (7, 11, 19, 67, 131, 499, 1019, 2003):
         h = (k - 1) // 2
         g = prim_roots(k)[0]
@@ -65,7 +69,8 @@ def part_a():
         for name, A, gen in (("QR", qr, False), ("HB", hb, True)):
             S = sumset(A, k)
             assert not (A & {(k - a) % k for a in A})
-            say(f"  {k}\t{name}\t{len(A)}\t{h}\t{0 in S}\t{k - 1 - len(S - {0})}\t{fourier_max(A, k) / math.sqrt(k):.3f}\t{gen}")
+            AA = {a * b % k for a in A for b in A}
+            say(f"  {k}\t{name}\t{len(A)}\t{h}\t{0 in S}\t{k - 1 - len(S - {0})}\t{len(AA)}\t{fourier_max(A, k) / math.sqrt(k):.3f}\t{gen}")
 
 
 def subgroup_size(gens, k):
@@ -118,8 +123,13 @@ def part_b():
             f"{sum(1 for b in best if b[0] == h)} of them with |R(px;k)| = phi(k)/2 exactly")
         for nR, _, p, x, combo, nR2, g in best[:3]:
             nq = [q for q in combo if jacobi(q, p) == -1]
+            R = residues({q: 1 for q in combo}, k, extra=(p,))
+            RR = {a * b % k for a in R for b in R}
+            tr = [(c, gg) for gg in prim_roots(k) for c in range(1, k) if R == {c * pow(gg, j, k) % k for j in range(h)}]
+            assert tr and len(RR) == k - 2 and (-p * x) % k not in RR
             say(f"    p={p} (mod 840: {p % 840}), x={x} = {'*'.join(map(str, combo))}, tau(px)={2 ** (len(combo) + 1)}, "
-                f"|R(x;k)|={nR2}, |R(px;k)|={nR}, rho={nR / h:.4f}, primes of x that are non-residues mod p: {nq}, hit=False")
+                f"|R(x;k)|={nR2}, |R(px;k)|={nR}, rho={nR / h:.4f}, |R*R|={len(RR)}=phi(k)-1, "
+                f"R = c*HB_k(g) with (c,g)={tr[0]}, primes of x that are non-residues mod p: {nq}, hit=False")
         if best:
             found[k] = best[0]
     return found
@@ -127,7 +137,7 @@ def part_b():
 
 def part_c(found):
     say("PART C: power maps u -> a^u on (Z/k)^* (gcd(u,k-1)=1) applied to R = R(px;k) of the first Part B example: "
-        "hit status is invariant (Lemma Z); additive statistics are not")
+        "hit status is invariant (Lemma Z); the Fourier maximum is not")
     for k, (nR, _, p, x, combo, nR2, g) in found.items():
         R = residues({q: 1 for q in combo}, k, extra=(p,))
         rows = []

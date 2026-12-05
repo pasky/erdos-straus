@@ -10,12 +10,14 @@ Objects (notation of notes/z84/SUMPROD_EXPAND.md):
 import math
 import random
 
-_SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+_SMALL = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41)
+_MR_LIMIT = 3317044064679887385961981  # the 13 prime bases <= 41 are a deterministic test below this (Sorenson-Webster)
 
 
 def is_prime(n):
     if n < 2:
         return False
+    assert n < _MR_LIMIT, "is_prime: outside the deterministic range of the 13-base Miller-Rabin test"
     for q in _SMALL:
         if n % q == 0:
             return n == q
@@ -23,7 +25,7 @@ def is_prime(n):
     while d % 2 == 0:
         d //= 2
         s += 1
-    for a in _SMALL:  # deterministic for n < 3.3e24
+    for a in _SMALL:  # deterministic for n < _MR_LIMIT (R1 review: 12 bases stop at 318665857834031151167461)
         y = pow(a, d, n)
         if y in (1, n - 1):
             continue

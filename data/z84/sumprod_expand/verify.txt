@@ -1,7 +1,7 @@
 V1 literal-vs-sumset: 4136 (p,x) pairs, primes 5<=p<300, mismatches = 0
 V3 character transfer (a/k) = (n*/a), n* = (-1)^((n-1)/2) n: 191154 (n,x,a) triples, random odd n < 10^6, mismatches = 0
 V4a T1: 1051432 (m,x) pairs, odd m<250, gcd(x,m)=1: hits of 0 in {1,n}D(x)+{1,n}D(x) = 0
-V4b product identity on 12323 Type II solutions (a<=b) of primes p<2000: (4Ga'-1)(4Gb'-1) = 4gc*m0^2*n+1 holds in 12323; brief's (2gc*m0)^2*n+1 holds in 1486; solutions with gc=1: 1486
+V4b product identity on 12323 Type II divisor-pair witnesses (a<=b) of primes p<2000: (4Ga'-1)(4Gb'-1) = 4gc*m0^2*n+1 holds in 12323; brief's (2gc*m0)^2*n+1 holds in 1486; witnesses with gc=1: 1486
 V5 numerator 8, odd primes p<20000 with no x in (p/8,3p/8] hitting 0 in D(px)+D(px) mod (8x-p): [3, 11, 17, 131, 241]
 V7 p=409 (p mod 840 = 409): smallest k = 7, type II, x = 104 = {2: 3, 13: 1}, a = 1, b = 13, m = 2; identity 4/p=1/x+1/y+1/z verified
 V7 p=577 (p mod 840 = 577): smallest k = 3, type II, x = 145 = {5: 1, 29: 1}, a = 5, b = 1, m = 2; identity 4/p=1/x+1/y+1/z verified
@@ -27,9 +27,19 @@ V7 p=4367159449 (p mod 840 = 289): smallest k = 15, type II, x = 1091789866 = {2
 V7 p=113035442521 (p mod 840 = 1): smallest k = 7, type II, x = 28258860632 = {2: 3, 89: 1, 39689411: 1}, a = 2, b = 89, m = 13; identity 4/p=1/x+1/y+1/z verified
 V7 p=3153419441929 (p mod 840 = 169): smallest k = 127, type I, x = 788354860514 = {2: 1, 13: 1, 37: 1, 164789: 1, 4973: 1}, a = 13, b = 3153419441929, m = 24830074346; identity 4/p=1/x+1/y+1/z verified
 V7 p=3189177846574333650961 (p mod 840 = 1): smallest k = 3, type II, x = 797294461643583412741 = {114619186261: 1, 1583: 1, 313: 1, 101: 1, 139: 1}, a = 1, b = 101, m = 34; identity 4/p=1/x+1/y+1/z verified
-V8 p=87481 (mod 840: 121): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000 (max ratio 1.000); least hit (k, |R|, phi/2) = (31, 8, 15); k < 400 with |R| = phi(k)/2 and no hit: [3, 7, 11, 19, 35, 71]; least prime non-residue mod p: 29
-V8 p=944329 (mod 840: 169): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000 (max ratio 1.000); least hit (k, |R|, phi/2) = (47, 22, 23); k < 400 with |R| = phi(k)/2 and no hit: [3, 7, 11, 15, 23, 55]; least prime non-residue mod p: 19
-V8 p=1915201 (mod 840: 1): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000 (max ratio 1.000); least hit (k, |R|, phi/2) = (47, 15, 23); k < 400 with |R| = phi(k)/2 and no hit: [3, 7, 11, 31, 63]; least prime non-residue mod p: 11
-V8 p=5410441 (mod 840: 1): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000 (max ratio 1.000); least hit (k, |R|, phi/2) = (31, 14, 15); k < 400 with |R| = phi(k)/2 and no hit: [3, 7, 11, 23, 47, 55, 119]; least prime non-residue mod p: 29
+V8 p=87481 (mod 840: 121): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000; least hit (k, |R|, phi/2) = (31, 8, 15); least k with R*R = all units: 63; cells with |R| = phi(k)/2: misses at k = [3, 7, 11, 19, 35, 71], hits at k = [215]; equality misses with k < 400 where R = ker(./k): [3, 7, 11, 19, 35, 71]; least prime non-residue mod p: 29
+V8 p=944329 (mod 840: 169): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000; least hit (k, |R|, phi/2) = (47, 22, 23); least k with R*R = all units: 47; cells with |R| = phi(k)/2: misses at k = [3, 7, 11, 15, 23, 55], hits at k = [95]; equality misses with k < 400 where R = ker(./k): [3, 7, 11, 15, 23, 55]; least prime non-residue mod p: 19
+V8 p=1915201 (mod 840: 1): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000; least hit (k, |R|, phi/2) = (47, 15, 23); least k with R*R = all units: 55; cells with |R| = phi(k)/2: misses at k = [3, 7, 11, 31, 63], hits at k = []; equality misses with k < 400 where R = ker(./k): [3, 7]; least prime non-residue mod p: 11
+V8 p=5410441 (mod 840: 1): |R(px;k)| <= phi(k)/2 for every k == 3 (mod 4), k <= 19000; least hit (k, |R|, phi/2) = (31, 14, 15); least k with R*R = all units: 31; cells with |R| = phi(k)/2: misses at k = [3, 7, 11, 23, 47, 55, 119], hits at k = []; equality misses with k < 400 where R = ker(./k): [3, 7, 11, 23, 47, 55, 119]; least prime non-residue mod p: 29
+V8 least PC-certified k at the b=1 / a=1 fixture primes: {193: 7, 66529: 31, 5101441: 19}
+V9 p=944329, k=47: |R| = 22 (phi/2 = 23), |R*R| = 46 (phi = 46), |R+R| = 47, hit = True
+V9 p=5410441, k=31: |R| = 14 (phi/2 = 15), |R*R| = 30 (phi = 30), |R+R| = 31, hit = True
+V9 p=87481, k=215: |R| = 84 (phi/2 = 84), |R*R| = 168 (phi = 168), |R+R| = 215, hit = True
+V9 p=944329, k=95: |R| = 36 (phi/2 = 36), |R*R| = 72 (phi = 72), |R+R| = 95, hit = True
+V9 p=87481, k=31: |R| = 8 (phi/2 = 15), |R*R| = 10 (phi = 30), |R+R| = 25, hit = True
+V9 p=1915201, k=47: |R| = 15 (phi/2 = 23), |R*R| = 32 (phi = 46), |R+R| = 46, hit = True
+V9 p=21156407699281, k=67: |R| = 33 (phi/2 = 33), |R*R| = 65 (phi = 66), |R+R| = 66, hit = False
+V9 p=25938529, k=19: |R| = 9 (phi/2 = 9), |R*R| = 17 (phi = 18), |R+R| = 18, hit = False
+V10 the 17 Type II PH-zero primes of Z61_PIGEON §3: no Type II pigeonhole cell at any k <= kbound (re-checked); without a full PC cell (generator p included): [87481, 944329, 1915201]; the other 14 are PC-certified
 V2 classical-vs-sumset: 296912 (p,x) pairs, primes 5<=p<3000, Type II mismatches = 0, full mismatches = 0
 V6 odd non-squares n<2*10^5: no x with a,b | x, a+b == 0 mod (4x-n): [];  no x with ab | x, a+b == 0 mod (4x-n) [= N_II(n)=0, ET (2.15)]: [4545]
