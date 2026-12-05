@@ -1,0 +1,11 @@
+POOR p=2521 (mod 840: 1): FC cells=3 PC cells=1 hits=7 (k <= 2000)
+POOR p=3361 (mod 840: 1): FC cells=2 PC cells=2 hits=10 (k <= 2000)
+POOR p=3889 (mod 840: 529): FC cells=3 PC cells=3 hits=13 (k <= 2000)
+POOR p=5569 (mod 840: 529): FC cells=3 PC cells=2 hits=18 (k <= 2000)
+POOR p=19441 (mod 840: 121): FC cells=2 PC cells=2 hits=11 (k <= 2000)
+POOR p=31249 (mod 840: 169): FC cells=3 PC cells=3 hits=29 (k <= 2000)
+POOR p=61681 (mod 840: 361): FC cells=3 PC cells=2 hits=29 (k <= 2000)
+POOR p=118801 (mod 840: 361): FC cells=3 PC cells=2 hits=21 (k <= 2000)
+SUMMARY count M=4 [3, 100000000] KMAX=2000 class=mordell: primes=179468, total hits=11295879, FC cells=3595864, PC cells=1975211
+HIST number of FC cells per prime [0..10, >=11]: 0 0 2 6 14 47 89 205 341 619 1072 177073
+FIRST: the least hit cell is an FC cell at 177707 primes; the least FC cell comes later at 1761; no FC cell with k <= KMAX at 0

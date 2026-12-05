@@ -1,0 +1,19 @@
+p=313986271960080721 mod840=1 n_odd=59 least_hit=7 least_FC=7 least_PC=7
+p=889627770553562041 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=941958815880242161 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=994289861206922281 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=1308276133167003001 mod840=1 n_odd=47 least_hit=7 least_FC=7 least_PC=7
+p=1465269269147043361 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=2302565994373925281 mod840=1 n_odd=59 least_hit=7 least_FC=7 least_PC=7
+p=2354897039700605401 mod840=1 n_odd=53 least_hit=7 least_FC=7 least_PC=7
+p=2564221221007325881 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=2616552266334006001 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=2825876447640726481 mod840=1 n_odd=47 least_hit=7 least_FC=7 least_PC=7
+p=3035200628947446961 mod840=1 n_odd=59 least_hit=3 least_FC=3 least_PC=3
+p=3139862719600807201 mod840=1 n_odd=47 least_hit=19 least_FC=23 least_PC=27
+p=3506180036887568041 mod840=1 n_odd=53 least_hit=7 least_FC=7 least_PC=7
+p=3820166308847648761 mod840=1 n_odd=47 least_hit=3 least_FC=3 least_PC=3
+p=4343476762114449961 mod840=1 n_odd=73 least_hit=3 least_FC=3 least_PC=3
+p=4500469898094490321 mod840=1 n_odd=61 least_hit=3 least_FC=3 least_PC=3
+p=4552800943421170441 mod840=1 n_odd=59 least_hit=7 least_FC=7 least_PC=7
+SUMMARY list M=4 KMAX=20000: primes=18, no hit=0, no FC=0, no PC=0 (within k <= KMAX); max least hit k=19 at 3139862719600807201, max least FC k=23 at 3139862719600807201, max least PC k=27 at 3139862719600807201

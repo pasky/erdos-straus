@@ -1,0 +1,242 @@
+# census M=8 LO=3 HI=20000000 class=all
+# exhaustive cut-offs: max tau = 432, max tau(n^2) = 8505 for n <= 7500001; PC scanned to k < 6912, FC (if needed) to k <= 102060
+FCZERO p=3 (mod 840: 3) least hit k=0 (0 = none found in the scanned range)
+FCZERO p=11 (mod 840: 11) least hit k=0 (0 = none found in the scanned range)
+FCZERO p=17 (mod 840: 17) least hit k=0 (0 = none found in the scanned range)
+FCZERO p=113 (mod 840: 113) least hit k=31 (0 = none found in the scanned range)
+FCZERO p=131 (mod 840: 131) least hit k=0 (0 = none found in the scanned range)
+FCZERO p=241 (mod 840: 241) least hit k=0 (0 = none found in the scanned range)
+PCZERO p=1009 (mod 840: 169) least FC k=31 least hit k=23
+PCZERO p=1201 (mod 840: 361) least FC k=23 least hit k=23
+FCZERO p=1249 (mod 840: 409) least hit k=71 (0 = none found in the scanned range)
+FCZERO p=2161 (mod 840: 481) least hit k=23 (0 = none found in the scanned range)
+PCZERO p=3041 (mod 840: 521) least FC k=79 least hit k=39
+record least FC k=79 at p=3041
+PCZERO p=3049 (mod 840: 529) least FC k=31 least hit k=31
+FCZERO p=3361 (mod 840: 1) least hit k=175 (0 = none found in the scanned range)
+PCZERO p=3889 (mod 840: 529) least FC k=63 least hit k=47
+PCZERO p=10091 (mod 840: 11) least FC k=37 least hit k=29
+PCZERO p=10321 (mod 840: 241) least FC k=63 least hit k=31
+PCZERO p=14401 (mod 840: 121) least FC k=31 least hit k=31
+PCZERO p=18481 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=22369 (mod 840: 529) least FC k=71 least hit k=47
+PCZERO p=28081 (mod 840: 361) least FC k=47 least hit k=47
+FCZERO p=30241 (mod 840: 1) least hit k=79 (0 = none found in the scanned range)
+FCZERO p=33601 (mod 840: 1) least hit k=111 (0 = none found in the scanned range)
+PCZERO p=35401 (mod 840: 121) least FC k=119 least hit k=31
+record least FC k=119 at p=35401
+PCZERO p=36529 (mod 840: 409) least FC k=47 least hit k=47
+PCZERO p=43691 (mod 840: 11) least FC k=37 least hit k=37
+PCZERO p=54001 (mod 840: 241) least FC k=63 least hit k=23
+FCZERO p=56897 (mod 840: 617) least hit k=23 (0 = none found in the scanned range)
+PCZERO p=65521 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=67211 (mod 840: 11) least FC k=29 least hit k=29
+PCZERO p=67369 (mod 840: 169) least FC k=71 least hit k=31
+PCZERO p=83449 (mod 840: 289) least FC k=39 least hit k=39
+PCZERO p=87481 (mod 840: 121) least FC k=167 least hit k=31
+record least FC k=167 at p=87481
+PCZERO p=97441 (mod 840: 1) least FC k=47 least hit k=7
+FCZERO p=110881 (mod 840: 1) least hit k=7 (0 = none found in the scanned range)
+PCZERO p=113089 (mod 840: 529) least FC k=255 least hit k=87
+record least FC k=255 at p=113089
+PCZERO p=121081 (mod 840: 121) least FC k=71 least hit k=55
+PCZERO p=129529 (mod 840: 169) least FC k=215 least hit k=47
+FCZERO p=134401 (mod 840: 1) least hit k=95 (0 = none found in the scanned range)
+FCZERO p=140449 (mod 840: 169) least hit k=7 (0 = none found in the scanned range)
+PCZERO p=144481 (mod 840: 1) least FC k=79 least hit k=79
+PCZERO p=147409 (mod 840: 409) least FC k=143 least hit k=71
+PCZERO p=155689 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=190129 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=196561 (mod 840: 1) least FC k=239 least hit k=103
+PCZERO p=197521 (mod 840: 121) least FC k=111 least hit k=23
+PCZERO p=200929 (mod 840: 169) least FC k=111 least hit k=71
+PCZERO p=211681 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=223217 (mod 840: 617) least FC k=127 least hit k=95
+PCZERO p=225289 (mod 840: 169) least FC k=119 least hit k=47
+PCZERO p=232681 (mod 840: 1) least FC k=39 least hit k=15
+PCZERO p=244129 (mod 840: 529) least FC k=71 least hit k=71
+FCZERO p=295201 (mod 840: 361) least hit k=47 (0 = none found in the scanned range)
+PCZERO p=309121 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=312601 (mod 840: 121) least FC k=215 least hit k=71
+PCZERO p=348769 (mod 840: 169) least FC k=71 least hit k=23
+FCZERO p=393121 (mod 840: 1) least hit k=175 (0 = none found in the scanned range)
+PCZERO p=418321 (mod 840: 1) least FC k=31 least hit k=23
+PCZERO p=427249 (mod 840: 529) least FC k=63 least hit k=63
+PCZERO p=454609 (mod 840: 169) least FC k=23 least hit k=23
+PCZERO p=530209 (mod 840: 169) least FC k=71 least hit k=71
+PCZERO p=547681 (mod 840: 1) least FC k=23 least hit k=7
+PCZERO p=549169 (mod 840: 649) least FC k=191 least hit k=63
+PCZERO p=552841 (mod 840: 121) least FC k=55 least hit k=15
+PCZERO p=571201 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=589681 (mod 840: 1) least FC k=63 least hit k=31
+PCZERO p=667921 (mod 840: 121) least FC k=63 least hit k=63
+PCZERO p=696361 (mod 840: 1) least FC k=71 least hit k=71
+PCZERO p=701401 (mod 840: 1) least FC k=79 least hit k=15
+PCZERO p=800521 (mod 840: 1) least FC k=39 least hit k=39
+PCZERO p=806521 (mod 840: 121) least FC k=103 least hit k=79
+FCZERO p=833281 (mod 840: 1) least hit k=79 (0 = none found in the scanned range)
+PCZERO p=868849 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=878089 (mod 840: 289) least FC k=87 least hit k=87
+PCZERO p=944329 (mod 840: 169) least FC k=183 least hit k=47
+PCZERO p=956881 (mod 840: 121) least FC k=111 least hit k=87
+PCZERO p=961073 (mod 840: 113) least FC k=31 least hit k=31
+PCZERO p=972721 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=977209 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=994561 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=1093681 (mod 840: 1) least FC k=159 least hit k=23
+PCZERO p=1114801 (mod 840: 121) least FC k=71 least hit k=55
+PCZERO p=1177201 (mod 840: 361) least FC k=239 least hit k=23
+PCZERO p=1231129 (mod 840: 529) least FC k=119 least hit k=31
+PCZERO p=1248241 (mod 840: 1) least FC k=39 least hit k=39
+PCZERO p=1299601 (mod 840: 121) least FC k=31 least hit k=31
+PCZERO p=1354321 (mod 840: 241) least FC k=95 least hit k=39
+PCZERO p=1427521 (mod 840: 361) least FC k=143 least hit k=71
+PCZERO p=1431601 (mod 840: 241) least FC k=207 least hit k=39
+PCZERO p=1564369 (mod 840: 289) least FC k=191 least hit k=135
+PCZERO p=1614649 (mod 840: 169) least FC k=151 least hit k=31
+PCZERO p=1629601 (mod 840: 1) least FC k=79 least hit k=15
+PCZERO p=1639849 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=1673281 (mod 840: 1) least FC k=79 least hit k=71
+PCZERO p=1726201 (mod 840: 1) least FC k=95 least hit k=31
+PCZERO p=1759921 (mod 840: 121) least FC k=31 least hit k=31
+PCZERO p=1858081 (mod 840: 1) least FC k=111 least hit k=71
+PCZERO p=1900369 (mod 840: 289) least FC k=63 least hit k=55
+FCZERO p=1915201 (mod 840: 1) least hit k=47 (0 = none found in the scanned range)
+PCZERO p=1929841 (mod 840: 361) least FC k=31 least hit k=31
+PCZERO p=1948801 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=1977361 (mod 840: 1) least FC k=63 least hit k=63
+PCZERO p=1995841 (mod 840: 1) least FC k=47 least hit k=31
+FCZERO p=2143969 (mod 840: 289) least hit k=71 (0 = none found in the scanned range)
+PCZERO p=2172803 (mod 840: 563) least FC k=29 least hit k=29
+PCZERO p=2274289 (mod 840: 409) least FC k=71 least hit k=39
+PCZERO p=2458369 (mod 840: 529) least FC k=87 least hit k=55
+PCZERO p=2489761 (mod 840: 1) least FC k=111 least hit k=7
+PCZERO p=2522809 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=2543641 (mod 840: 121) least FC k=95 least hit k=79
+PCZERO p=2606041 (mod 840: 361) least FC k=199 least hit k=15
+PCZERO p=2648161 (mod 840: 481) least FC k=639 least hit k=111
+record least FC k=639 at p=2648161
+PCZERO p=2847601 (mod 840: 1) least FC k=95 least hit k=95
+PCZERO p=2996449 (mod 840: 169) least FC k=191 least hit k=135
+PCZERO p=3021769 (mod 840: 289) least FC k=95 least hit k=87
+PCZERO p=3104641 (mod 840: 1) least FC k=71 least hit k=71
+PCZERO p=3669961 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=3675361 (mod 840: 361) least FC k=47 least hit k=47
+PCZERO p=3677041 (mod 840: 361) least FC k=159 least hit k=47
+PCZERO p=3725569 (mod 840: 169) least FC k=111 least hit k=7
+PCZERO p=3867361 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=3949969 (mod 840: 289) least FC k=191 least hit k=151
+PCZERO p=3956401 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=4003729 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=4037881 (mod 840: 1) least FC k=119 least hit k=103
+PCZERO p=4062361 (mod 840: 121) least FC k=215 least hit k=87
+PCZERO p=4370809 (mod 840: 289) least FC k=191 least hit k=31
+PCZERO p=4379929 (mod 840: 169) least FC k=39 least hit k=39
+PCZERO p=4427641 (mod 840: 1) least FC k=79 least hit k=79
+PCZERO p=4766689 (mod 840: 529) least FC k=47 least hit k=39
+PCZERO p=4887481 (mod 840: 361) least FC k=103 least hit k=15
+PCZERO p=5017321 (mod 840: 1) least FC k=167 least hit k=15
+PCZERO p=5048401 (mod 840: 1) least FC k=79 least hit k=55
+PCZERO p=5076241 (mod 840: 121) least FC k=95 least hit k=95
+PCZERO p=5077321 (mod 840: 361) least FC k=71 least hit k=55
+PCZERO p=5101441 (mod 840: 121) least FC k=39 least hit k=39
+PCZERO p=5156449 (mod 840: 529) least FC k=191 least hit k=71
+PCZERO p=5223409 (mod 840: 289) least FC k=191 least hit k=111
+PCZERO p=5332321 (mod 840: 1) least FC k=39 least hit k=23
+PCZERO p=5372929 (mod 840: 289) least FC k=47 least hit k=47
+PCZERO p=5410441 (mod 840: 1) least FC k=263 least hit k=87
+PCZERO p=5417329 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=5548321 (mod 840: 121) least FC k=63 least hit k=63
+PCZERO p=5581489 (mod 840: 529) least FC k=71 least hit k=71
+PCZERO p=5596369 (mod 840: 289) least FC k=111 least hit k=103
+PCZERO p=5644801 (mod 840: 1) least FC k=23 least hit k=7
+PCZERO p=5647321 (mod 840: 1) least FC k=79 least hit k=79
+PCZERO p=5680921 (mod 840: 1) least FC k=71 least hit k=47
+PCZERO p=5685241 (mod 840: 121) least FC k=103 least hit k=103
+PCZERO p=5719921 (mod 840: 361) least FC k=63 least hit k=63
+PCZERO p=5848441 (mod 840: 361) least FC k=31 least hit k=31
+PCZERO p=5876641 (mod 840: 1) least FC k=111 least hit k=7
+PCZERO p=5973361 (mod 840: 121) least FC k=175 least hit k=95
+PCZERO p=6009481 (mod 840: 121) least FC k=71 least hit k=15
+PCZERO p=6029521 (mod 840: 1) least FC k=143 least hit k=143
+PCZERO p=6369001 (mod 840: 121) least FC k=63 least hit k=47
+PCZERO p=6605281 (mod 840: 361) least FC k=23 least hit k=23
+FCZERO p=6904801 (mod 840: 1) least hit k=47 (0 = none found in the scanned range)
+PCZERO p=7023361 (mod 840: 121) least FC k=47 least hit k=31
+PCZERO p=7187881 (mod 840: 1) least FC k=47 least hit k=31
+PCZERO p=7414801 (mod 840: 121) least FC k=191 least hit k=23
+PCZERO p=7543201 (mod 840: 1) least FC k=47 least hit k=39
+PCZERO p=7590361 (mod 840: 121) least FC k=215 least hit k=71
+PCZERO p=7711201 (mod 840: 1) least FC k=63 least hit k=15
+PCZERO p=7728361 (mod 840: 361) least FC k=151 least hit k=31
+PCZERO p=8205121 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=8328961 (mod 840: 361) least FC k=47 least hit k=15
+PCZERO p=8413729 (mod 840: 289) least FC k=79 least hit k=79
+PCZERO p=8550481 (mod 840: 121) least FC k=63 least hit k=31
+PCZERO p=8628481 (mod 840: 1) least FC k=191 least hit k=87
+PCZERO p=8714281 (mod 840: 121) least FC k=103 least hit k=31
+PCZERO p=9335089 (mod 840: 169) least FC k=127 least hit k=47
+PCZERO p=9555121 (mod 840: 121) least FC k=31 least hit k=31
+PCZERO p=9596161 (mod 840: 1) least FC k=159 least hit k=55
+PCZERO p=9935641 (mod 840: 121) least FC k=47 least hit k=47
+PCZERO p=9987961 (mod 840: 361) least FC k=87 least hit k=87
+PCZERO p=10056001 (mod 840: 361) least FC k=39 least hit k=39
+PCZERO p=10071601 (mod 840: 1) least FC k=31 least hit k=31
+PCZERO p=10146481 (mod 840: 121) least FC k=39 least hit k=23
+PCZERO p=10162609 (mod 840: 289) least FC k=31 least hit k=31
+PCZERO p=10520449 (mod 840: 289) least FC k=831 least hit k=103
+record least FC k=831 at p=10520449
+PCZERO p=10573369 (mod 840: 289) least FC k=119 least hit k=87
+PCZERO p=10673521 (mod 840: 481) least FC k=63 least hit k=63
+PCZERO p=10866409 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=10979281 (mod 840: 481) least FC k=31 least hit k=31
+PCZERO p=11007481 (mod 840: 121) least FC k=103 least hit k=71
+PCZERO p=11172001 (mod 840: 1) least FC k=79 least hit k=7
+PCZERO p=11205769 (mod 840: 169) least FC k=71 least hit k=71
+PCZERO p=11557081 (mod 840: 361) least FC k=119 least hit k=63
+PCZERO p=11616529 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=11646721 (mod 840: 121) least FC k=23 least hit k=23
+PCZERO p=11850001 (mod 840: 121) least FC k=31 least hit k=31
+PCZERO p=11980609 (mod 840: 529) least FC k=255 least hit k=167
+PCZERO p=12149881 (mod 840: 121) least FC k=87 least hit k=87
+PCZERO p=12514321 (mod 840: 1) least FC k=71 least hit k=71
+PCZERO p=12733081 (mod 840: 361) least FC k=63 least hit k=63
+PCZERO p=12784489 (mod 840: 529) least FC k=31 least hit k=31
+PCZERO p=12974641 (mod 840: 1) least FC k=119 least hit k=63
+PCZERO p=13181809 (mod 840: 529) least FC k=87 least hit k=87
+PCZERO p=13334281 (mod 840: 121) least FC k=71 least hit k=71
+PCZERO p=13807249 (mod 840: 169) least FC k=151 least hit k=127
+PCZERO p=13976881 (mod 840: 121) least FC k=71 least hit k=71
+PCZERO p=13999441 (mod 840: 1) least FC k=303 least hit k=63
+PCZERO p=14066809 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=14253649 (mod 840: 529) least FC k=71 least hit k=23
+PCZERO p=14888161 (mod 840: 1) least FC k=63 least hit k=63
+PCZERO p=14895011 (mod 840: 131) least FC k=61 least hit k=61
+PCZERO p=14944609 (mod 840: 169) least FC k=119 least hit k=95
+PCZERO p=15086761 (mod 840: 361) least FC k=31 least hit k=31
+PCZERO p=15103201 (mod 840: 1) least FC k=143 least hit k=71
+PCZERO p=15180721 (mod 840: 241) least FC k=143 least hit k=23
+PCZERO p=15200641 (mod 840: 1) least FC k=39 least hit k=7
+PCZERO p=15321601 (mod 840: 1) least FC k=159 least hit k=159
+PCZERO p=16511041 (mod 840: 1) least FC k=111 least hit k=71
+PCZERO p=16615561 (mod 840: 361) least FC k=71 least hit k=47
+PCZERO p=16668961 (mod 840: 1) least FC k=575 least hit k=95
+PCZERO p=16896289 (mod 840: 529) least FC k=311 least hit k=39
+PCZERO p=17535961 (mod 840: 121) least FC k=103 least hit k=31
+PCZERO p=17603281 (mod 840: 241) least FC k=79 least hit k=71
+PCZERO p=18149881 (mod 840: 1) least FC k=407 least hit k=79
+PCZERO p=18164161 (mod 840: 1) least FC k=47 least hit k=47
+PCZERO p=18317569 (mod 840: 529) least FC k=47 least hit k=39
+FCZERO p=18476641 (mod 840: 1) least hit k=95 (0 = none found in the scanned range)
+PCZERO p=18749641 (mod 840: 1) least FC k=71 least hit k=47
+PCZERO p=18997441 (mod 840: 1) least FC k=47 least hit k=39
+PCZERO p=19053241 (mod 840: 361) least FC k=231 least hit k=103
+PCZERO p=19136041 (mod 840: 1) least FC k=47 least hit k=15
+PCZERO p=19158889 (mod 840: 169) least FC k=31 least hit k=31
+PCZERO p=19222921 (mod 840: 361) least FC k=47 least hit k=47
+PCZERO p=19736809 (mod 840: 169) least FC k=183 least hit k=87
+PCZERO p=19956049 (mod 840: 169) least FC k=191 least hit k=39
+PCZERO p=19991329 (mod 840: 169) least FC k=47 least hit k=47
+SUMMARY M=8 [3, 20000000] class=all: primes=1270606 (k=1 trivial: 317668), slow-path primes=231, PC-zero=231, FC-zero=22, max least PC k=671 at p=6682369, max least FC k=831 at p=10520449
+HIST least PC k [1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >=4096]: 317668 317693 256266 373163 5285 295 5 0
+HIST least FC k [same bins]: 317668 317693 256266 374194 4601 158 4 0

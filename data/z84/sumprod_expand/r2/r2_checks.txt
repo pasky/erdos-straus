@@ -1,0 +1,11 @@
+X1 cross-engine (C list vs Python, explicit divisors): 33 fixture primes, least hit/FC/PC cells agree
+X2 cross-engine on the CRT family crt43: first 60 primes (up to 732634634573524489), least hit/FC/PC cells agree
+X4 Proposition D, K = 23: L = 53542288800; for t < 2000 every p = 1 + L t has p + k = (k+1) r_k, r_k == p == 1 (mod k), gcd(r_k, L) = 1 for k in [3, 7, 11, 15, 19, 23]; the 7 linear forms have no fixed prime divisor (primes < 200 checked; primes > 7 not dividing L cannot be fixed divisors)
+X3 columns: group, cells (k == 3 mod 4, k <= 399), forced cells, PC cells, PC cells in forced windows, PC cells certified by Lemma GP, cells with more than phi(k)/2 divisors of px below k, hits in unforced windows
+X3 star0: 1400 623 78 42 10 0 83
+X3 hard: 1000 388 83 34 4 0 115
+X3 M1e9: 2500 1108 358 183 33 6 380
+X3 M1e12: 2500 1085 446 212 26 1 462
+X3 M1e15: 2500 1055 536 245 28 0 563
+X3 M1e18: 2500 1118 624 299 28 1 607
+X5 odd non-squares n < 20000, cells with gcd(x, n) = 1, R = D(nx) mod (4x-n): no hit at n in []; no FC cell at n in []; no PC cell at n in []
