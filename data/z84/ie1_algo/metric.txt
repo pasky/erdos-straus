@@ -1,0 +1,3 @@
+weighted CVP cases 960 largest coefficient difference from Babai 2
+unit exponent / prime pairs below 200 1991 all ordinates nonzero
+61 exact odd powers; checked P((A_j-1)/2)=B_j^2
