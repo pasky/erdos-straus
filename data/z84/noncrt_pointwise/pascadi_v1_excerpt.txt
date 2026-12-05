@@ -1,0 +1,104 @@
+Author-read PDF text excerpts, arXiv:2611.34917v1 (Pascadi); pdftotext -layout. Use the PDF for typesetting, including exponents and inverse bars.
+
+
+--- excerpt ---
+Theorem 1.1. Let N ∈ Z+ , a ∈ Z \ {0}, and (αm )N          N
+                                                m=1 , (βn )n=1 be complex sequences. Then,
+                              4/3
+uniformly in the range |a| ≪ N , one has
+                            N X
+                              N                     
+                            X                   m
+                                      αm βn e a          ≪ ∥α∥∥β∥N 11/12+o(1) .
+                                                n
+                            m=1 n=1
+                            (m,n)=1
+
+
+
+--- excerpt ---
+Theorem 1.2. Let N, A ∈ Z+ and (αm )N               N          A
+                                         m=1 , (βn )n=1 , (νa )a=1 be complex sequences. Then, uni-
+formly in the range A ≪ N 1/14 , one has
+                   N X
+                     N X
+                       A                       
+                   X                          m
+                                 αm βn νa e a     ≪ ∥α∥∥β∥∥ν∥N 11/12+o(1) A1/6 .
+                                              n
+                   m=1 n=1 a=1
+                   (m,n)=1
+
+                                                             √
+
+--- excerpt ---
+Theorem 4.7. Let M, N, A ≥ 12 with M ≥ N , and let (αm )m∼M , (βn )n∼N , (νa )a∼A be complex
+sequences. For any ϑ ∈ Z \ {0}, one has
+                                 m 2
+      XX X                        
+                  αm βn νa e ϑa        ≪ (M N )o(1) ∥α∥2 ∥β∥2 ∥ν∥2
+                                 n
+     m∼M,n∼N a∼A
+      (m,n)=1
+                                                                                 !            (4.10)
+                     X                   1               1               1 
+       ×   |ϑ|A2 +           K + KM   2b   b+1      3 2 b        3  2 2  b
+                                               + K(M A ) 2b+1 + K (M N A) 2b+3    ,
+                     (K,b)
+
+where (K, b) runs through the four pairs
+                             AN 3/2 , 2 ,          |ϑ|1/8 A9/8 M 3/8 N 9/8 , 1 ,
+                                                                             
+
+                 AM 3θ N 3/2−2θ , 2 − 7θ ,         |ϑ|1/8 A9/8 M 3/8+3θ N 9/8−2θ , 1 − 7θ .
+                                                                                        
+
+For M < N , the same bound holds with M, N interchanged on the right-hand side.
+
+
+--- excerpt ---
+Corollary 4.8. Let N, A ∈ Z+ and let (αm )N          N              A
+                                          m=1 , (βn )n=1 , and (νa )a=1 be complex sequences. For
+any ϑ ∈ Z \ {0}, one has
+       N X  N XA                 
+                                                          √
+       X                        m
+                  αm βn νa e ϑa     ≪ ∥α∥∥β∥∥ν∥N 1+o(1) A
+                                n
+       m=1 n=1 a=1
+       (m,n)=1
+                                          p                                                1/32
+                                             |ϑ|A (|ϑ|A)1/16
+                                                                                  
+                                                                         1            |ϑ|
+                                       ×            + (1−2θ)/4 + 1/12 1/3 +
+                                             N         N            N      A        N 4 A7
+                                                                               1
+                                                 1                  |ϑ|         16(2−7θ)
+                                       +    1−2θ     2−7θ +
+                                         N 12−28θ A 6−14θ     N 4(1−2θ) A7−56θ
+                                                                             1
+                                                            3 56θ−5  16(5−14θ)  !
+                                                1           |ϑ| A
+                                       +           2−7θ  +                          .
+                                         N 3/28 A 14−28θ     N 12(1−2θ)
+
+In particular, if A ≪ N 1/14 and |ϑ|A11/3 ≪ N 4/3 , the factor in parentheses is ≪ N −1/12 A−1/3 .
+                                                                     √
+
+--- excerpt ---
+Corollary 4.10. Let N, A ∈ Z+ and let (αm )N          N              A
+                                           m=1 , (βn )n=1 , and (νa )a=1 be complex sequences.
+Then one has
+      N XN X A               
+                                                   √
+     X                      m
+               αm βn νa e a     ≪ ∥α∥∥β∥∥ν∥N 1+o(1) A
+                            n
+     m=1 n=1 a=1
+     (m,n)=1
+                                                                                           √ !
+                                            1               1                 1             A
+                                    ×     1/12   1/3
+                                                     +    1−2θ    2−7θ +           2−7θ  +     .
+                                        N      A       N 12−28θ A 6−14θ  N 3/28 A 14−28θ   N
