@@ -11,8 +11,11 @@ transform, separately on three populations: all solutions, Type I only, Type II 
   11 m = 7 (mod 8)   [m = 4x - p, x the smallest denominator]
 All these sums are 0 at odd squares and at 8/11, 8/17, 8/131, 8/241 for the trivial reason that the solution sets are
 empty there (primitive shapes), so F1/F2 are automatic; the test is whether some W_chi is NON-ZERO, or non-zero modulo
-q in {3,4,5,7,8}, at EVERY prime of the sample.  A character is called TRIVIAL on a population if it is constant there
-on the whole sample (then W_chi = +- the plain count, and non-vanishing is ES itself).
+q in {3,4,5,7,8}, at EVERY prime of the sample.  A character is called TRIVIAL on a population if at every prime of the
+sample it is constant on the solutions of that prime, i.e. |W_chi(p)| = N(p) (then non-vanishing is ES itself).
+Note W_chi = N (mod 2) for every character.  The sample must contain every prime p = 1 (4) [of M if MONLY] between its
+smallest and largest prime; this is asserted, so that a prime without any solution row cannot be silently skipped.
+The result is a statement about these 4096 characters, these moduli and the given sample only.
 Output: for each population and each modulus (0 = exact vanishing), the number of non-trivial characters that never
 vanish, and the non-trivial characters with the fewest vanishing primes.  For the exact case every never-vanishing
 character is listed with its sign pattern and bias |W|/N: a biased ("majority") character is non-zero because one kind
@@ -67,6 +70,9 @@ def main():
         h[t, idx] += 1
     primes = sorted(hist)
     n = len(primes)
+    from sympy import primerange
+    expect = [q for q in primerange(primes[0], primes[-1] + 1) if q % 4 == 1 and (not monly or q % 840 in MSET)]
+    assert expect == primes, "sample does not cover every prime of its range"
     print(f"# file {fn} M-only={monly} primes={n} characters={1 << K}")
     pops = ["all", "TypeI", "TypeII"]
     for pi in range(3):

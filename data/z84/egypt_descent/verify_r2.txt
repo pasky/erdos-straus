@@ -1,0 +1,7 @@
+# verify data/z84/egypt_descent/flipdist_canon_all_100000.txt: seed canon, population all in [5,100000]: 4783 summary primes (11 barren), 0 certificates (summaries only), failures 0
+# verify data/z84/egypt_descent/flipdist_canon_1mod24_100000.txt: seed canon, population 1mod24 in [5,100000]: 1181 summary primes (11 barren), 1170 certificates, failures 0
+# verify data/z84/egypt_descent/flipdist_canon_M_200000.txt: seed canon, population M in [5,200000]: 511 summary primes (4 barren), 507 certificates, failures 0
+# verify data/z84/egypt_descent/flipdist_canon_hard.txt: seed canon, population list:data/z84/egypt_descent/hard_primes_18.txt in [5,9000000]: 18 summary primes (0 barren), 18 certificates, failures 0
+# verify data/z84/egypt_descent/flipdist_greedy_7000.txt: seed greedy, population 1mod8 in [5,7000]: 214 summary primes (0 barren), 0 certificates (summaries only), failures 0
+# verify data/z84/egypt_descent/bridge_3361_2521.txt: 8 seeds, 7 chains, failures 0
+# skeleton check, primes p = 1 (4) in [5,20000]: 1125 primes, violations 0

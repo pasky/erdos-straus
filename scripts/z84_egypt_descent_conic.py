@@ -8,7 +8,10 @@ Here the third term is split into unit fractions:
   * two terms, r^2/Z = 1/u + 1/v (Lemma 5: dl | Z^2, dl = -Z mod r^2): a node (x, y, u, v) of the flip graph G4(p);
   * if that fails (or no mergeable node is reached), three terms r^2/Z = 1/u + 1/v + 1/w such that the 5-term
     representation (x, y, u, v, w) has a pair with unit sum; merging that pair gives a node of G4(p).  (Capped search:
-    the first 120 000 values of u, at most 400 nodes, BFS depth <= 6 and <= 20 000 nodes per start.)
+    u0 <= u <= u0 + 120 000 with u0 the least admissible u; the scan stops after the first u at which at least 400
+    start nodes have been collected; BFS from each start with depth <= 6 and stop threshold 20 000 nodes.)
+The chain reported for a seed is the shortest among those FOUND by this capped search; it is not claimed to be a
+shortest path, and "no chain found" is not a proof that the seed cannot be cleared.
 From such a node a shortest flip path to a mergeable node is searched (z84_egypt_descent_bfs), and the squareclass of
 the ES triple reached is compared with that of the seed.
 
@@ -17,7 +20,10 @@ the ES triple reached is compared with that of the seed.
                      class of some ES triple of p (ES triples from the exhaustive 3-term enumerator).
   bridge P         : as "seeds", and for every seed the shortest chain found; prints a CHAIN line
                      "CHAIN p | m0 -> m1 -> ... -> mk" of multisets (entries integers or Z/r^2), m0 the seed, mk an ES triple.
-  verify FILE      : re-verify all CHAIN lines by exact rational arithmetic only: every multiset has reciprocal sum 4/p;
+  verify FILE      : audit a "bridge" output file by exact rational arithmetic only: every CHAIN line starts at a seed
+                     listed in a SEED line of the same file (x <= y, the cap-one conditions re-checked), every SEED line
+                     followed by "chain found" has exactly one CHAIN line, the file is non-empty;
+                     every multiset has reciprocal sum 4/p;
                      the first step splits the rational term of the seed into 2 or 3 unit fractions, every later step
                      is a merge of two entries into one or a 2-flip (two entries replaced by two); m0 is a cap-one seed;
                      mk consists of three positive integers.  Prints the two squareclasses.  Exit 1 on any failure.
@@ -151,7 +157,19 @@ def best_chain(p, x, y, Z, r):
 def verify(fn):
     from fractions import Fraction
     bad = n = 0
+    seeds = {}
+    found = set()
+    chains = set()
+    last_seed = None
     for line in open(fn):
+        if line.startswith("SEED "):
+            kv = dict(t.split("=") for t in line.split()[1:] if "=" in t)
+            last_seed = (int(kv["p"]), int(kv["x"]), int(kv["y"]), int(kv["Z"]), int(kv["r"]))
+            seeds[last_seed] = int(kv["class"])
+            continue
+        if line.strip().startswith("chain found"):
+            found.add(last_seed)
+            continue
         if not line.startswith("CHAIN "):
             continue
         n += 1
@@ -184,13 +202,19 @@ def verify(fn):
             x, y, z = int(seed[0]), int(seed[1]), seed[2]
             r = isqrt(z.denominator)
             ok = (r * r == z.denominator and r > 1 and r % 2 == 1 and r % p != 0 and x % r == 0 and y % r == 0
-                  and all(e == 1 for e in factorint(r).values()))
+                  and x <= y and all(e == 1 for e in factorint(r).values()))
             cs = sqfree_part(x * y * z.numerator)
             ct = sqfree_part(int(tri[0]) * int(tri[1]) * int(tri[2]))
+            key = (p, x, y, z.numerator, r)
+            ok = ok and seeds.get(key) == cs and key not in chains
+            chains.add(key)
         bad += (not ok)
         print(f"# chain p={p}: steps {len(ms) - 1}, seed class {cs}, ES triple class {ct},"
               f" class changed {cs != ct} -> {'VALID' if ok else 'INVALID'}")
-    print(f"# verify {fn}: {n} chains, invalid {bad}")
+    if chains != found or n == 0:
+        bad += 1
+        print("CHAIN / 'chain found' MISMATCH or empty file")
+    print(f"# verify {fn}: {len(seeds)} seeds, {n} chains, failures {bad}")
     return 1 if bad else 0
 
 

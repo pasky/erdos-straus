@@ -5,29 +5,45 @@ Nodes are sorted 4-tuples x1<=x2<=x3<=x4 with sum 1/xi = 4/p; a flip re-splits o
 note: the re-splittings of a pair with reduced sum al/be are the divisors dl | be^2, dl = -be (mod al)).  A node is
 MERGEABLE if some pair sums to a unit fraction (then the node collapses to an ES triple).
 
-  dist P [SEED] [MAXDEPTH] [MAXNODES]
-      exact flip distance from the seed to the mergeable set, by level-synchronous BFS (every node of level k is
-      expanded before the answer k+1 is reported, so the reported distance is exact).  "BARREN EXACT" means that the
-      whole connected component of the seed was enumerated (no cap hit) and contains no mergeable node;
-      "UNDETERMINED" is printed if a cap is hit first.  SEED = canon (p,p,p,p) [default] | greedy (greedy 4-term node, p = 1 mod 8) | x1,x2,x3,x4.
-      Prints the level sizes and one shortest path as a replayable certificate (each step: pair flipped, al/be, dl).
-  batch LO HI [M] [SEED] [MAXDEPTH] [MAXNODES]
-      one line "p dist status levels nodes" (and one CERT line) for every prime p = 1 (4), LO <= p <= HI
-      (M = 1: only p mod 840 in {1,121,169,289,361,529}); a list file of primes may be given instead of LO HI as
-      "list FILE".
+  dist P [SEED] [MAXDEPTH=8] [THRESHOLD=400000]
+      flip distance from the seed to the mergeable set, by level-synchronous BFS: all nodes of level k are expanded
+      (all six pairs, all admissible divisors) before level k+1 is examined, so the first level containing a mergeable
+      node is the distance.  SEED = canon (p,p,p,p) [default] | greedy (greedy 4-term node, p = 1 mod 8) | x1,x2,x3,x4.
+      Output: one summary line
+          P seed=SEED dist=K EXACT|UPPER-BOUND(divisor cap hit) levels=[...] nodes=N      and one line
+          CERT P | node0 -> node1 -> ... -> nodeK | merge i j        (a path of K flips and the mergeable pair), or
+          P seed=SEED BARREN EXACT levels=[...] nodes=N    (the whole connected component of the seed was enumerated,
+                                                             no cap was hit, and it contains no mergeable node), or
+          P seed=SEED UNDETERMINED (cap reached) ...         (exit status 3).
+      Caps: a pair whose be^2 has more than 2*10^6 divisors is skipped (then a later hit is only an UPPER BOUND and an
+      empty frontier is UNDETERMINED); the search stops BETWEEN levels when the depth reaches MAXDEPTH or the number
+      of nodes seen exceeds THRESHOLD (a level is always completed, so more than THRESHOLD nodes can be held).
+  batch LO HI [M=0] [SEED=canon] [MAXDEPTH=10] [THRESHOLD=200000]      (or: batch list FILE [M] [SEED] ...)
+      the same for every prime p = 1 (4), LO <= p <= HI (M = 1: only p mod 840 in {1,121,169,289,361,529};
+      SEED = greedy: only p = 1 mod 8).  Exit status 3 if some prime is UNDETERMINED.
+      The archived files were produced with MAXDEPTH = 12 and THRESHOLD = 300000 (canon, all / M), 200000 (hard, greedy).
   skeleton LO HI
       check Theorem 7 of the note for every prime p = 1 (4), LO <= p <= HI, with h = (p+1)/2:
         (a) (p,p,p,p) has the single neighbour A = (h,p,p,ph);
         (b) the reduced sums of the pairs (h,p), (p,ph) of A are (3h-1)/(ph), (h+1)/(ph), and the neighbours of A are
             (p,p,p,p), B = (h,h,ph,ph) and one node for each divisor pair {dl, p^2h^2/dl} other than {h^2,p^2}, resp.
             {p,ph^2}, with dl = -ph mod 3h-1, resp. mod h+1;
-        (c) the neighbours of B are A, C(dl) (dl | h^2, dl < h), C'(ep) (ep | p^2h^2, ep < ph): 2 tau(h^2) - 1 nodes;
+        (c) the neighbours of B are A, C(dl) (dl | h^2, dl < h), C'(ep) (ep | p^2h^2, ep < ph): 2 tau(h^2) nodes in all;
         (d) for dl | h^2, dl < h, D(dl) = (u,v,pu,pv), u=(h+dl)/2, v=hu/dl, is a neighbour of C(dl); if dl | h and
             h/dl = 3 (mod 4) it is mergeable with ES triple (u, pu, pu/(2 dl));
         (e) F = (x0,px0,px0,px0), x0=(p+3)/4, is a neighbour of D(1).
       Exit 1 on any violation.
-  verify FILE
-      re-verify certificates "p | node0 -> node1 -> ... | merge i j" by exact arithmetic only (no search).
+  verify FILE SEED LO HI MODE
+      audit an archived file against its declared population, by exact arithmetic only (no search):
+        MODE = all | M | 1mod24 | 1mod8 | list:FILE  selects the expected primes p = 1 (4) in [LO, HI];
+        * the primes of the summary lines are exactly the expected primes, each once; no UNDETERMINED line;
+        * every CERT line: four sorted positive integers per node, reciprocal sum 4/p, first node = the declared SEED
+          node of p, consecutive nodes distinct and sharing two entries (a flip), 0 <= i < j < 4, last node mergeable
+          at (i, j), no earlier node mergeable;
+        * if the file contains CERT lines: every summary line "dist=K" has exactly one CERT line, with exactly K
+          flips, and BARREN lines have none; a file without CERT lines is reported as "summaries only".
+      A valid certificate proves "distance <= K from the declared seed"; it does not prove minimality.
+      Exit 1 on any failure (including an empty file).
 Factorisations of the entries of expanded nodes are obtained with sympy.factorint and cached.
 """
 import sys
@@ -120,7 +136,8 @@ def seed_node(p, seed):
         assert r.numerator == 1, "greedy does not give exactly four terms"
         return tuple(sorted(gr + [r.denominator]))
     nd = tuple(sorted(int(t) for t in seed.split(",")))
-    assert sum(Fraction(1, t) for t in nd) == Fraction(4, p)
+    if len(nd) != 4 or min(nd) <= 0 or sum(Fraction(1, t) for t in nd) != Fraction(4, p):
+        raise ValueError("seed must consist of four positive integers with reciprocal sum 4/p")
     return nd
 
 
@@ -171,40 +188,101 @@ def bfs(p, seed="canon", maxdepth=8, maxnodes=400000, limit=2000000, quiet=False
     return depth, sizes, (path, i, j)
 
 
-def verify(fn):
-    bad = n = 0
-    for line in open(fn):
-        if not line.startswith("CERT "):
+def expected_primes(lo, hi, mode):
+    if mode.startswith("list:"):
+        ps = [int(t) for t in open(mode[5:]).read().split()]
+        return sorted(q for q in ps if lo <= q <= hi)
+    out = []
+    for q in range(lo, hi + 1):
+        if q % 4 != 1 or not isprime(q):
             continue
-        n += 1
-        head, chain, mg = line[5:].split("|")
-        p = int(head)
-        nodes = [tuple(int(t) for t in s.split(",")) for s in chain.split("->")]
-        i, j = (int(t) for t in mg.split()[1:3])
-        ok = isprime(p)
-        for nd in nodes:
-            ok = ok and tuple(sorted(nd)) == nd and sum(Fraction(1, t) for t in nd) == Fraction(4, p)
-        for a, b in zip(nodes, nodes[1:]):
-            # a flip: the two nodes share (at least) two entries as multisets and differ
-            ca = list(a)
-            common = 0
-            for t in b:
-                if t in ca:
-                    ca.remove(t)
-                    common += 1
-            ok = ok and a != b and common >= 2
-        last = nodes[-1]
-        ok = ok and (last[i] * last[j]) % (last[i] + last[j]) == 0
-        for nd in nodes[:-1]:
-            ok = ok and mergeable(nd) is None
-        if ok:
-            w = last[i] * last[j] // (last[i] + last[j])
-            tri = sorted([w] + [last[k] for k in range(4) if k not in (i, j)])
-            ok = sum(Fraction(1, t) for t in tri) == Fraction(4, p)
-        bad += (not ok)
-        if not ok:
-            print("INVALID", line.strip()[:120])
-    print(f"# verify {fn}: {n} certificates, invalid {bad}")
+        if mode == "M" and q % 840 not in (1, 121, 169, 289, 361, 529):
+            continue
+        if mode == "1mod24" and q % 24 != 1:
+            continue
+        if mode == "1mod8" and q % 8 != 1:
+            continue
+        out.append(q)
+    return out
+
+
+def verify(fn, seed, lo, hi, mode):
+    if mode not in ("all", "M", "1mod24", "1mod8") and not mode.startswith("list:"):
+        print("unknown MODE")
+        return 1
+    summ = {}
+    certs = {}
+    bad = 0
+    for line in open(fn):
+        w = line.split()
+        if not w:
+            continue
+        if w[0] == "CERT":
+            try:
+                head, chain, mg = line[5:].split("|")
+                p = int(head)
+                nodes = [tuple(int(t) for t in part.split(",")) for part in chain.split("->")]
+                i, j = (int(t) for t in mg.split()[1:3])
+            except ValueError:
+                bad += 1
+                print("MALFORMED", line.strip()[:100])
+                continue
+            ok = isprime(p) and p not in certs and 0 <= i < j < 4
+            for nd in nodes:
+                ok = ok and len(nd) == 4 and min(nd) > 0 and tuple(sorted(nd)) == nd
+                ok = ok and sum(Fraction(1, t) for t in nd) == Fraction(4, p)
+            ok = ok and nodes[0] == seed_node(p, seed)
+            for x, y in zip(nodes, nodes[1:]):
+                cx = list(x)
+                common = 0
+                for t in y:
+                    if t in cx:
+                        cx.remove(t)
+                        common += 1
+                ok = ok and x != y and common >= 2
+            ok = ok and all(mergeable(nd) is None for nd in nodes[:-1])
+            if ok:
+                last = nodes[-1]
+                ok = (last[i] * last[j]) % (last[i] + last[j]) == 0
+            if ok:
+                wv = last[i] * last[j] // (last[i] + last[j])
+                tri = [wv] + [last[k] for k in range(4) if k not in (i, j)]
+                ok = sum(Fraction(1, t) for t in tri) == Fraction(4, p)
+            if not ok:
+                bad += 1
+                print("INVALID CERT", line.strip()[:100])
+            else:
+                certs[p] = len(nodes) - 1
+        else:
+            try:
+                p = int(w[0])
+            except ValueError:
+                bad += 1
+                print("UNRECOGNISED LINE", line.strip()[:100])
+                continue
+            if p in summ or w[1] != f"seed={seed}" or w[2] == "UNDETERMINED":
+                bad += 1
+                print("BAD SUMMARY", line.strip()[:100])
+                continue
+            summ[p] = -1 if w[2] == "BARREN" else int(w[2].split("=")[1])
+    exp = expected_primes(lo, hi, mode)
+    if sorted(summ) != exp:
+        bad += 1
+        print(f"COVERAGE MISMATCH: {len(summ)} summary primes, {len(exp)} expected")
+    if certs:
+        for p, k in summ.items():
+            if (k >= 0) != (p in certs) or (k >= 0 and certs[p] != k):
+                bad += 1
+                print("SUMMARY/CERT MISMATCH", p)
+        for p in certs:
+            if p not in summ:
+                bad += 1
+                print("CERT WITHOUT SUMMARY", p)
+    if not summ:
+        bad += 1
+    nb = sum(1 for k in summ.values() if k < 0)
+    print(f"# verify {fn}: seed {seed}, population {mode} in [{lo},{hi}]: {len(summ)} summary primes ({nb} barren),"
+          f" {len(certs)} certificates{'' if certs else ' (summaries only)'}, failures {bad}")
     return bad
 
 
@@ -269,7 +347,7 @@ if __name__ == "__main__":
         md = int(a[3]) if len(a) > 3 else 8
         mn = int(a[4]) if len(a) > 4 else 400000
         d, _, _ = bfs(p, seed, md, mn)
-        sys.exit(0)
+        sys.exit(3 if d is None else 0)
     elif a and a[0] == "batch":
         if a[1] == "list":
             ps = [int(t) for t in open(a[2]).read().split()]
@@ -281,18 +359,20 @@ if __name__ == "__main__":
         seed = rest[1] if len(rest) > 1 else "canon"
         md = int(rest[2]) if len(rest) > 2 else 10
         mn = int(rest[3]) if len(rest) > 3 else 200000
+        und = 0
         for q in ps:
             if monly and q % 840 not in (1, 121, 169, 289, 361, 529):
                 continue
             if seed == "greedy" and q % 8 != 1:
                 continue
             FACT.clear()
-            bfs(q, seed, md, mn)
+            d, _, _ = bfs(q, seed, md, mn)
+            und += d is None
             sys.stdout.flush()
-        sys.exit(0)
+        sys.exit(3 if und else 0)
     elif a and a[0] == "skeleton":
         sys.exit(1 if skeleton(int(a[1]), int(a[2])) else 0)
-    elif a and a[0] == "verify":
-        sys.exit(1 if verify(a[1]) else 0)
+    elif len(a) == 6 and a[0] == "verify":
+        sys.exit(1 if verify(a[1], a[2], int(a[3]), int(a[4]), a[5]) else 0)
     print(__doc__)
     sys.exit(2)
