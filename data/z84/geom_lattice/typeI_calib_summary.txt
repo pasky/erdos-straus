@@ -1,0 +1,12 @@
+n=400 M-primes; mean N1=11.77, mean NI=7.59, mean EI=7.77 (naive EI0=10.25); I_q zeros=8, sum exp(-EI)=2.47; II_1 zeros=1
+Pearson corr(NI, EI)=0.506; Pearson corr(N1, NI)=0.189; Spearman corr(N1, NI)=0.220
+by q:   q  n  mean NI  mean EI  NI/EI  EI*phi(4q)/log^2(p/2q)  I_q zeros  mean N1
+   11  210   10.07   10.22   0.99    1.655    0   13.44
+   13  101    5.05    4.84   1.04    0.969    2    9.48
+   17   44    5.68    6.79   0.84    1.895    0    9.41
+   19   28    3.64    4.28   0.85    1.369    3   11.64
+   23    9    2.67    3.12   0.85    1.269    2   12.33
+   29    5    4.80    4.34   1.11    2.366    0    9.40
+   31    2    6.00    1.92   3.13    1.144    0   11.50
+   37    1    0.00    0.79   0.00    0.564    1    7.00
+within q=11 (n=210): Pearson corr(N1, NI)=0.025, Spearman=0.058

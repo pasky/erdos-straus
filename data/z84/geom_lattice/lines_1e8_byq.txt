@@ -1,0 +1,22 @@
+primes p==1(4) <= 100000000: 2880504 (in M: 179468)
+II_e e=1: zeros=203 last=85047253 | in M: zeros=26 last=18133369
+I_q (q=least QNR): zeros=1430 last=99756409 | in M: zeros=1234 last=99756409
+II_1 u I_q: zeros=1 last=3361 | in M: zeros=1 last=3361
+union II_e (e<=1): zeros=203 last=85047253
+no hit with an odd parameter (II_e, e odd <=1, or I_q with q odd) [parameter parity, NOT parity of the solution]: zeros=78 last=85047253 | in M: zeros=1 last=3361
+in M, by least non-residue q: q  #primes  #I_q zeros  #II_1 zeros
+  q=11  90128  15  8
+  q=13  44884  207  10
+  q=17  22588  42  6
+  q=19  11200  163  1
+  q=23  5643  299  1
+  q=29  2708  41  0
+  q=31  1315  185  0
+  q=37  598  228  0
+  q=41  236  9  0
+  q=43  110  33  0
+  q=47  38  9  0
+  q=53  14  2  0
+  q=59  3  1  0
+  q=61  1  0  0
+  q=67  2  0  0

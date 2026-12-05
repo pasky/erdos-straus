@@ -1,0 +1,1 @@
+mode=c classes=2 primes in [100000001,100000000000]: 42839421 ; II_1 zeros=0 last=0

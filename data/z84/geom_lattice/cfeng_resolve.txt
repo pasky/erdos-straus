@@ -1,0 +1,1 @@
+resolve: 141 NOWIT primes; 140 have a verified II_1 witness (largest least b = 20391); II_1 zeros (complete b-range, no witness): [11119687681]

@@ -86,6 +86,7 @@ int main(int argc, char **argv) {
     uint64_t nOdd = 0, lastOdd = 0, nOddM = 0, lastOddM = 0; /* union II_e, e odd <=EMAX, u I_q(q odd): parameter parity only;
                                                                  the normalised level e*gamma^2 may be even (Prop 4) */
     uint64_t np = 0, npM = 0;
+    uint64_t cntq[128] = {0}, ziq[128] = {0}, z1q[128] = {0};   /* in M, by least non-residue q (< 128) */
     for (uint64_t p = 5; p <= LIM; p += 4) {
         if (spf[p] != p) continue;
         np++; int im = inM(p); npM += im;
@@ -99,6 +100,7 @@ int main(int argc, char **argv) {
         uint64_t q = 2;
         while (powmod(q, (p - 1) / 2, p) == 1) { q++; while (spf[q] != q) q++; }
         int ri = typeI(p, q);
+        if (im && q < 128) { cntq[q]++; if (!ri) ziq[q]++; if (!r1) z1q[q]++; }
         if (!ri) { nIq++; lastIq = p; if (im) { nIqM++; lastIqM = p; } }
         if (!ri && !r1) { nU++; lastU = p; if (im) { nUM++; lastUM = p; } if (dump) printf("ZU %llu q=%llu\n", (unsigned long long)p, (unsigned long long)q); }
         if (!anyII) { nAll++; lastAll = p; }
@@ -115,6 +117,9 @@ int main(int argc, char **argv) {
     printf("union II_e (e<=%d): zeros=%llu last=%llu\n", EMAX, (unsigned long long)nAll, (unsigned long long)lastAll);
     printf("no hit with an odd parameter (II_e, e odd <=%d, or I_q with q odd) [parameter parity, NOT parity of the solution]: zeros=%llu last=%llu | in M: zeros=%llu last=%llu\n", EMAX,
            (unsigned long long)nOdd, (unsigned long long)lastOdd, (unsigned long long)nOddM, (unsigned long long)lastOddM);
+    printf("in M, by least non-residue q: q  #primes  #I_q zeros  #II_1 zeros\n");
+    for (int qq = 0; qq < 128; qq++) if (cntq[qq])
+        printf("  q=%d  %llu  %llu  %llu\n", qq, (unsigned long long)cntq[qq], (unsigned long long)ziq[qq], (unsigned long long)z1q[qq]);
     free(spf);
     return 0;
 }

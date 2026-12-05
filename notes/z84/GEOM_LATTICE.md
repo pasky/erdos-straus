@@ -1,8 +1,8 @@
-Result: ES(p) at a prime p is exactly "some positive definite binary form [A,B,C] with 4e | B, e | C has (disc = −4ep and B | A+1) or (disc = −4e and B | A+p)"; this dictionary locates F1/F2 exactly and gives a continued-fraction shape theorem and a marked-CM-point ("hypercycle") picture; censuses of the two single-lattice lines II₁ (disc −4p; this is S₁ of `Z60_RAYCLASS.md`) and I_q (disc −4q, q = least non-residue) find a new 𝔐-zero 11 119 687 681 of II₁; no forcing mechanism was found — every geometry-of-numbers route tested ends at the tied-modulus barrier B2.            Label: PROVED (Thms 1–3, 5; Props 4, 6; elementary) + CERTIFIED (censuses §7) + EVIDENCE (§6) + Assessment (§8–9). **Not a proof of ES; nothing here is CLAIMED.**
-Scope: Claimed: the equivalences of §2–§5 for primes p ≥ 5 (Thm 3 and Cor 3.1 for p ≡ 1 (4) only); the finite censuses of §7 with the stated engines and ranges; §6 as EVIDENCE only. Not claimed: ES(p) for any new p; eventual positivity of II₁, I_q or II₁ ∪ I_q; anything at composite n beyond the listed spot checks; novelty of the ingredients — the Type I/II parametrisation is Elsholtz–Tao's, II₁(p) ≠ ∅ ⟺ S₁(p) > 0 exactly (S₁ = #{4abc = a + b + pc}, `Z60_RAYCLASS.md` l. 10, with (a,b,c) = (b,d,f)), the L(1,χ)(log p)² law for S₁ and the low L-values at its zeros are already in `Z60_RAYCLASS.md` §5 (§6 below is a replication on another sample), and Thm 2(II) is the norm form quoted in FRONTIER §4 item 4. The lane was lightly primed; other overlaps are possible.
-Review: cross-model (data/z84/xreview/REVIEW_GEOM_LATTICE_R1_ASTRA.md) — request-changes; all findings addressed in this revision (§11)
-Triage: NULL (mechanism) / DATA (§7.2: new 𝔐-zero 11 119 687 681 of the single-field line II₁ = S₁)
-STATUS delta: none for §1; datum offered to the orchestrator for wherever the S₁ census is quoted (FRONTIER §4 item 14): "S₁ on 𝔐: 27 zero primes ≤ 10¹¹, last 11 119 687 681 (`notes/z84/GEOM_LATTICE.md` §7.2; CERTIFIED: two engines to 10⁹, one table-free engine on (10⁹, 10¹¹], the new zero re-verified by two further independent checks); a claim 'S₁(p) > 0 for p > P in 𝔐' needs P ≥ 11 119 687 681."
+Result: ES(p) at a prime p is exactly "some positive definite binary form [A,B,C] with 4e | B, e | C has (disc = −4ep and B | A+1) or (disc = −4e and B | A+p)"; this locates F1/F2, gives a continued-fraction shape theorem (and from it a factoring-free census engine) and a marked-CM-point picture on the theta curve; the single-field line II₁ (= S₁ of `Z60_RAYCLASS.md`) has exactly 27 zeros in 𝔐 up to 10¹¹ (new: 11 119 687 681; two independent engines) and exceptional set ≪ N·exp(−c√log N) on all integers; II₁ ∪ I_q (I_q = Type I on ℤ[√−q], q the least non-residue) has the single zero 3361 among all primes p ≡ 1 (4) up to 10¹¹; no forcing mechanism was found — every route tested ends at the tied-modulus barrier B2.            Label: PROVED (Thms 1–3, 5, 8; Props 4, 6, 7, 10, 11; Thm 8 rel. Bombieri–Vinogradov and the large sieve) + CERTIFIED (censuses §7, §12) + EVIDENCE (§6, §13) + Assessment (§8–9, §12–14). **Not a proof of ES; nothing here is CLAIMED.**
+Scope: Claimed: the equivalences of §2–§5 and §14 for primes p ≥ 5 (Thm 3, Cor 3.1, Props 7, 11(iii) for p ≡ 1 (4) only); Thm 8 for the family S₁ on all positive integers; the finite censuses with the stated engines and ranges; §6 and §13 as EVIDENCE only. Not claimed: ES(p) for any new p; eventual positivity of II₁, I_q or II₁ ∪ I_q; an exceptional-set bound for I_q (Prop 9 is an outline); anything at composite n beyond Thm 8 and the listed spot checks; novelty of the ingredients — the Type I/II parametrisation is Elsholtz–Tao's, II₁(p) ≠ ∅ ⟺ S₁(p) > 0 exactly (S₁ = #{4abc = a + b + pc}, `Z60_RAYCLASS.md` l. 10, with (a,b,c) = (b,d,f)), the L(1,χ)(log p)² law for S₁ and the low L-values at its zeros are in `Z60_RAYCLASS.md` §5, Thm 2(II) is the norm form quoted in FRONTIER §4 item 4, Thm 8 is the classical large-sieve argument restricted to one field, and Prop 11 re-reads `notes/z84/CAP_TO_ZERO.md` §1 (branch side-agent/z84-cap-to). The lane was lightly primed; other overlaps are possible.
+Review: cross-model R1 (data/z84/xreview/REVIEW_GEOM_LATTICE_R1_ASTRA.md), request-changes, all findings addressed (§11); cross-model R2 (data/z84/xreview/REVIEW_GEOM_LATTICE_R2_ASTRA.md), see §15
+Triage: NULL (mechanism) / DATA (§7.2, §12: new 𝔐-zero 11 119 687 681 of S₁ = II₁; 3361 the only zero of II₁ ∪ I_q to 10¹¹)
+STATUS delta: none for §1; datum offered to the orchestrator for wherever the S₁ census is quoted (FRONTIER §4 item 14): "S₁ on 𝔐: 27 zero primes ≤ 10¹¹, last 11 119 687 681 (`notes/z84/GEOM_LATTICE.md` §7.2; CERTIFIED by two independent engines to 10¹¹, the second factoring-free); a claim 'S₁(p) > 0 for p > P in 𝔐' needs P ≥ 11 119 687 681. S₁(n) > 0 for all but O(N·exp(−c√log N)) integers n ≤ N (ibid. Thm 8, PROVED rel. Bombieri–Vinogradov; R2 cross-review)."
 
 # GEOM_LATTICE — binary forms, ℤ[√−ep], ℤ[√−q] and continued fractions at one prime (z84, lane 7)
 
@@ -33,6 +33,15 @@ x, y, z are divisible by p (none: 4xyz = p(xy+yz+zx) forces p | xyz; three: 4 = 
   up to 10¹¹ there is exactly one more, the **new zero 11 119 687 681** (≡ 361 mod 840; rescued by I₁₃). II₁ ∪ I_q:
   the only zero p ≡ 1 (4) up to 10⁹ is **3361**. II₁ holds at all 14 (★)-zero primes and at the listed large hard
   primes (including 3 153 419 441 929 and 3 189 177 846 574 333 650 961); it fails at 37, 193, 1621 and 3361.
+* **Round 2 (§12–14).** (a) Outside 𝔐 ∪ C₇ (C₇ = {p ≡ 1 (24), ±1 (5), 6 (7)}) the union II₁ ∪ I_q is non-empty by an
+  explicit identity (Prop 7); with the censuses of 𝔐 and C₇, **3361 is the only zero of II₁ ∪ I_q among all primes
+  p ≡ 1 (4) up to 10¹¹**; an adversarial low-L(1) slice of 𝔐 up to 10¹² has no further II₁ zero. (b) S₁(n) > 0 for all
+  but O(N·exp(−c√log N)) integers n ≤ N (Thm 8; exponent 1/2, against 2/3 for all of Type II). The I_q mean is p-free:
+  ≈ Σ_b 2(τ(4qb² + 1) − 2)/φ(4qb) ≍ L(1,χ₋₄q)(log p)²/φ(4q); the I_q zero rate by q is monotone in L(1,χ₋₄q)/φ(4q);
+  at fixed q the II₁ and I_q counts are uncorrelated (no negative correlation). (c) The marked forms are stable under
+  Γ_θ ∩ Γ⁰(e) (Prop 10); the conic root exchange of CAP_TO_ZERO is the same Type I criterion in the order of conductor
+  r, and forces (e/p) = −1 on every such packet (Prop 11). (d) The CF theorem gives a factoring-free engine that
+  re-verified the whole 𝔐 census on (10⁹, 10¹¹].
 * **Assessment (§8–9).** No pointwise forcing mechanism. Every route reduces to "a marked CM point in a region of
   area ≍ (log p)²/√p" — polylogarithmically many Voronoi cells, the same power scale as one cell — i.e. a hole
   problem: B2/B3 in geometric clothes.
@@ -341,9 +350,19 @@ independence predicts. The union statement is a census, not evidence of a comple
 
 So II₁ has exactly **27** zeros among the 128 671 219 primes of 𝔐 up to 10¹¹ (as a check, π(10¹¹)/32 ≈ 128 689 213),
 the last being 11 119 687 681 ≡ 361 (mod 840). Coverage: ≤ 10⁹ two independent engines (§7.1 and this one);
-(10⁹, 10¹¹] this engine only (the cross-review replayed a window around the new zero, not the full ranges). The new
-zero itself does not depend on completeness: it was re-verified by the Python engine (all b ≤ 52 725, no admissible
-divisor) and again, independently, by the cross-review. It has q = 13 and the I₁₃ witness b = 11, m = 899,
+(10⁹, 10¹¹] this engine and, since Round 2, the factoring-free CF engine below. The new zero itself does not depend
+on completeness: it was re-verified by the Python engine (all b ≤ 52 725, no admissible divisor) and again,
+independently, by the R1 cross-review.
+
+**Second engine on (10⁹, 10¹¹] (R2).** `scripts/z84_geom_lattice_cfeng.c` uses no integer factorisation: by Thm 5 and
+Remark (ii) of §2, II₁(p) ≠ ∅ iff some A ≡ 3 (4) has an even Euclid step of (A, −p mod A) with a_{i+1} = 4γ² − 1 and
+the unimodular identity. It searched A ≤ 3·10⁶ for every 𝔐-prime (files `cfeng_1e9_5e10.txt`, `cfeng_5e10_1e11.txt`;
+≈ 6 min each): 64 642 900 + 62 440 738 = 127 083 638 primes, exactly the first engine's count
+(128 671 219 − 1 587 581), of which 141 had no witness with A ≤ 3·10⁶. For these 141,
+`scripts/z84_geom_lattice_resolve.py` (Python, Miller–Rabin + Pollard ρ, complete b-range) finds an explicit II₁ witness,
+verified with exact fractions, at 140 (largest least b = 20 391) and none at **11 119 687 681**
+(`cfeng_resolve.txt`). So the zero list on (10⁹, 10¹¹] is confirmed by a second, methodologically different engine.
+As a calibration, on [2, 3·10⁶] the CF engine with A ≤ 4·10⁶ leaves exactly the 22 known zeros without witness. It has q = 13 and the I₁₃ witness b = 11, m = 899,
 d = 19 440 015, x = 2 779 922 145 (exact check), so it is not a zero of II₁ ∪ I_q. The 27 zeros: 3361, 7681, 31081,
 51361, 58321, 88729, 167521, 197521, 217681, 225289, 231961, 285121, 290761, 291481, 370801, 704449, 711649,
 1 093 681, 1 312 921, 1 456 921, 2 084 041, 2 476 321, 3 622 081, 3 888 889, 6 193 441, 18 133 369, 11 119 687 681.
@@ -414,8 +433,9 @@ The composite 17 401 609 and the U₇ composites are outside the scope of the pr
    census. (b) Thm 5 gives an O(log A)-step per-modulus test and the bound #{even i : a_{i+1} ≡ 3 (4)}. (c) The
    over-dispersion of N₁ (§6) is unexplained; an explanation would be needed before any zero-count heuristic for
    single-field lines is trusted.
-4. Not done: a second engine for the I_q and II_e (e ≥ 2) zero counts; a full replay of (10⁹, 10¹¹] by a second
-   engine; composite n; the Type I hypercycle; a derivation of κ; the quaternion correspondence of K5.
+4. Not done: a second engine for the I_q and II_e (e ≥ 2) zero counts and for the C₇ and low-L slices of §12;
+   composite n beyond Thm 8; the Type I hypercycle; a derivation of κ and κ_I; a complete proof of Prop 9; the
+   quaternion correspondence of K5; the five-slot dictionary of WORD_SIGN.
 
 ## 10. Replay
 
@@ -435,6 +455,22 @@ uv run --offline --no-project python -B scripts/z84_geom_lattice_q3.py 60       
 uv run --offline --no-project python -B scripts/z84_geom_lattice_q3.py v2                                  # ≈ 2 min
 cc -O3 -std=c11 -Wall -Wextra -Werror -o /tmp/z84_cond scripts/z84_geom_lattice_cond.c   # stdin: primes; ≈ 1 min for [1e5,2e5]
 uv run --offline --no-project python -B scripts/z84_geom_lattice_condsum.py data/z84/geom_lattice/cond_1e5_2e5.txt
+# Round 2
+uv run --offline --no-project python -B scripts/z84_geom_lattice_r2check.py auto 300000     # Prop 7
+uv run --offline --no-project python -B scripts/z84_geom_lattice_r2check.py marked 3000     # Prop 10
+uv run --offline --no-project python -B scripts/z84_geom_lattice_r2check.py bridge 120      # Prop 11 (≈ 1 min)
+cc -O3 -std=c11 -Wall -Wextra -Werror -o /tmp/z84_cfeng scripts/z84_geom_lattice_cfeng.c -lm
+/tmp/z84_cfeng 2 3000000 4000000                      # ≈ 1 s: the 22 zeros
+/tmp/z84_cfeng 11000000000 11400000000 3000000        # ≈ 3 s: slice around the new zero
+/tmp/z84_cfeng 1000000001 50000000000 3000000         # ≈ 6 min; (5e10,1e11] ≈ 6 min
+uv run --offline --no-project python -B scripts/z84_geom_lattice_resolve.py data/z84/geom_lattice/cfeng_1e9_5e10.txt data/z84/geom_lattice/cfeng_5e10_1e11.txt
+cc -O3 -std=c11 -Wall -Wextra -Werror -o /tmp/z84_hunt scripts/z84_geom_lattice_hunt.c
+/tmp/z84_hunt 100000001 100000000000 c                # C7, ≈ 10 min
+/tmp/z84_hunt 2 1000000000000 lowl                    # low-L slice of M, ≈ 19 min
+cc -O3 -std=c11 -Wall -Wextra -Werror -o /tmp/z84_typeI scripts/z84_geom_lattice_typeI.c
+/tmp/z84_typeI < data/z84/geom_lattice/typeI_calib_primes.txt > typeI_calib.txt   # ≈ 3 min
+uv run --offline --no-project python -B scripts/z84_geom_lattice_typeIsum.py data/z84/geom_lattice/typeI_calib.txt
+/tmp/z84_lines 100000000 1                            # by-q table, ≈ 5 min
 ```
 
 ## 11. Round-1 cross-review and dispositions
@@ -459,3 +495,191 @@ Script fixes: `dict.py` (vacuous assert removed; triples reconstructed from ever
 brute-force sets for 4/p and, after halving, 8/p; non-zero exit on mismatch), `probe.py` (`cf` exits non-zero on
 mismatch; `genus` tests all Q_i including even ones), `lines.c` (EMAX and LIM range check; relabelled last line),
 `m1.c` (header: Pollard ρ with Floyd cycle detection; certified range stated).
+
+## 12. Round 2 (a): where II₁ ∪ I_q can vanish, and the hunt for a second zero
+
+**Proposition 7 (PROVED).** Let p ≡ 1 (mod 4) be prime and put C₇ := {p ≡ 1 (24), p ≡ ±1 (5), p ≡ 6 (7)}
+(the classes 601 and 769 mod 840). If p ∉ 𝔐 ∪ C₇ then II₁(p) ∪ I_q(p) ≠ ∅, by one of these rows:
+
+| class of p | witness |
+|---|---|
+| p ≡ 5 (8) | q = 2; (I.b): b = 1, m = 3 (3 ∣ 9, 3 ≡ −p mod 8) |
+| p ≡ 1 (8), p ≡ 2 (3) | (II.b), e = 1: b = 1, A = 3 (3 ∣ p + 4) |
+| p ≡ 1 (24), p ≡ ±2 (5) | q = 5; (I.b): b = 1, m = 3 if p ≡ 2 (5), m = 7 if p ≡ 3 (5) (m ∣ 21, m ≡ −p mod 20) |
+| p ≡ 1 (24), ±1 (5), p ≡ 3 (7) | (II.b), e = 1: b = 1, A = 7 (7 ∣ p + 4) |
+| p ≡ 1 (24), ±1 (5), p ≡ 5 (7) | (II.b), e = 1: b = 2, A = 7 (7 ∣ p + 16, 7 ≡ −1 mod 8) |
+
+On C₇ the least non-residue is q = 7, and neither line has a b = 1 identity there (I₇ at b = 1 needs m ∣ 29,
+m ≡ −p mod 28, i.e. p ≡ 3 mod 4; the class 6 mod 7 is covered by A = 7 only at level e = 2).
+*Proof.* Each row is a direct check of (I.b)/(II.b); the rows exhaust the primes p ≡ 1 (4) for which 2, 3, 5 or 7 is a
+non-residue, except p ≡ 6 (7) with 2, 3, 5 residues. The values of q follow from (2/p), (p/3), (p/5), (p/7). ∎
+(`scripts/z84_geom_lattice_r2check.py auto 300000`: all 11 940 primes p ≡ 1 (4) below 3·10⁵ outside 𝔐 ∪ C₇.)
+
+**Census of the union (CERTIFIED).** By Prop 7 a zero of II₁ ∪ I_q lies in 𝔐 ∪ C₇ and is a zero of II₁.
+
+| class | range | primes | II₁ zeros | of these with I_q = ∅ | engines for the II₁ list |
+|---|---|---|---|---|---|
+| 𝔐 | ≤ 10¹¹ | 128 671 219 | 27 (§7.2) | 1: **3361** | two (§7.2) |
+| C₇ | ≤ 10¹¹ | 60 093 + 42 839 421 | 2: 6481, 129 121 | 0 | `z84_geom_lattice_hunt.c` (`hunt_c7_*.txt`); ≤ 10⁹ also `union.c` |
+| other p ≡ 1 (4) | all | – | – | 0 (Prop 7) | proof |
+
+I_q witnesses: for the 26 zeros ≤ 10⁹ of 𝔐 other than 3361 and the two of C₇, the pairs (x,b) in
+`union_1e9.txt` (I₇: x = 1631, b = 233 at 6481; x = 32 781, b = 1561 at 129 121), verified with exact fractions by
+`z84_geom_lattice_verify.py`; for 11 119 687 681, §7.2. Hence **3361 is the only prime p ≡ 1 (4) up to 10¹¹ with
+II₁(p) ∪ I_q(p) = ∅**. (The C₇ list above 10⁹ rests on one engine.)
+
+**Adversarial slice (CERTIFIED, one engine).** II₁-zeros concentrate at small L(1,χ₋₄ₚ) (§6). The slice
+𝔏 := {p ∈ 𝔐 : 11, 13, 17, 19, 23 all inert in ℚ(√−p)} = {(p/11) = (p/19) = (p/23) = +1, (p/13) = (p/17) = −1} has
+q = 13 (no b = 1 identity for I₁₃) and the smallest possible Euler factors of L(1,χ₋₄ₚ) at these primes. It contains
+3 of the 27 𝔐-zeros (285 121, 3 622 081, 11 119 687 681) although it has 1/32 of the primes. Up to 10¹² it contains
+36 727 543 primes and **no further II₁ zero** (`hunt_lowl_1e12.txt`), hence no zero of the union.
+
+**Why a second zero is hard to find (Assessment).** A zero of the union needs a zero of II₁, and those are scarce:
+27 in 𝔐 and 2 in C₇ up to 10¹¹. At such a prime the chance that I_q is also empty is the I_q zero rate for its q, which
+for 𝔐-primes ≤ 10⁸ is 0.017 % (q = 11), 0.46 % (q = 13), 0.19 % (q = 17) (§13; the 26 𝔐-zeros ≤ 10⁸ have q = 11, 13,
+17, 19, 23 with multiplicities 8, 10, 6, 1, 1). 3361 is small enough that I₁₁ has model mean E_I ≈ 2.8 rows only. On these
+figures a second zero is unlikely but nothing excludes one. Dickson-type hypotheses do not decide the question either
+way: they produce primes avoiding a *bounded* set of rows (FRONTIER §4 items 4, 8), whereas emptiness of II₁ at p is
+≍ √p simultaneous conditions and emptiness of I_q is ≍ p/q of them. No proof of infinitely many zeros, or of
+finiteness, is offered.
+
+## 13. Round 2 (b): exceptional sets and main terms
+
+**Theorem 8 (PROVED rel. the Bombieri–Vinogradov theorem and Montgomery's large sieve).** There is an absolute
+c > 0 such that #{n ≤ N : S₁(n) = 0} ≪ N·exp(−c√(log N)), where S₁(n) = #{(a,b,c) ∈ ℕ³ : 4abc = a + b + nc}. In
+particular II₁(p) ≠ ∅ for all primes p ≤ N outside a set of that size. (c = (log 3)/(6√2) ≈ 0.129 is admissible.)
+
+*Proof.* For a prime ℓ ≡ 3 (4) let Ω_ℓ := {−4b² mod ℓ : b ∣ (ℓ + 1)/4}. If n ≥ 1 and n ≡ −4b² (mod ℓ) with
+b ∣ (ℓ + 1)/4, put f = (ℓ + 1)/(4b), s = (n + 4b²)/ℓ; then (4bf − 1)s = n + 4b² gives n + s = 4b(fs − b), so
+d := fs − b ≥ 1 and b + d + nf = f(n + s) = 4bdf, i.e. S₁(n) > 0. The classes in Ω_ℓ are distinct (for divisors b ≠ b′
+of (ℓ + 1)/4, 0 < |b − b′| and 0 < b + b′ are < ℓ), so ω(ℓ) := |Ω_ℓ| = τ((ℓ + 1)/4) < ℓ. The exceptional n ≤ N avoid
+Ω_ℓ for every prime ℓ ≡ 3 (4), so by Montgomery's large sieve their number is ≤ (N + Q²)/L(Q) for any Q ≥ 1, with
+L(Q) = Σ_{d ≤ Q squarefree} ∏_{ℓ ∣ d} ω(ℓ)/(ℓ − ω(ℓ)) (ω(ℓ) := 0 for other primes).
+
+Put g(ℓ) = ω(ℓ)/ℓ ≤ ω(ℓ)/(ℓ − ω(ℓ)), S(y) = Σ_{ℓ ≤ y} g(ℓ), S₂ = Σ_ℓ g(ℓ)². First, S₂ ≤ Σ_n τ(n)²/(4n − 1)² ≤
+(1/9)ζ(2)⁴/ζ(4) < 1. Second, T(x) := Σ_{ℓ ≤ x} ω(ℓ) ≥ Σ_{b ≤ x^{1/4}} π(x; 4b, −1), and by Bombieri–Vinogradov
+Σ_{b ≤ x^{1/4}} |π(x; 4b, −1) − li(x)/φ(4b)| ≪ x/(log x)²; since φ(4b) ≤ 2b, Σ_{b ≤ x^{1/4}} 1/φ(4b) ≥ (log x)/8, so
+T(x) ≥ x/9 for x ≥ x₀. By partial summation S(y) ≥ ∫_{x₀}^{y} T(u)u^{−2} du ≥ (1/9)log(y/x₀).
+Third, for k ≥ 1 and y = Q^{1/k}, the products of k distinct primes ℓ ≤ y are squarefree d ≤ Q, so
+L(Q) ≥ e_k := Σ_{ℓ₁ < … < ℓ_k ≤ y} ∏ g(ℓ_i), and k!·e_k ≥ S(y)^k − (k(k−1)/2)·S₂·S(y)^{k−2} (ordered k-tuples with a
+repeated prime contribute at most the subtracted term). With Λ = log Q and k = ⌊√Λ/6⌋: S(y) ≥ Λ/(9k) − (log x₀)/9 ≥
+(2/3)√Λ − O(1) ≥ √Λ/2 ≥ 3k for large Λ, hence k!·e_k ≥ S^k(1 − (1/2)(k/S)²) ≥ S^k/2 and
+L(Q) ≥ (S/k)^k/2 ≥ 3^k/2 ≥ (1/6)·3^{√Λ/6}. Take Q = √N. ∎
+
+**Remarks (Assessment).** (i) The same argument with ω(ℓ) of average order (log ℓ)^k gives exp(−c(log N)^{k/(k+1)}):
+here k = 1 (one divisor b of (ℓ + 1)/4, the cofactor being f, e = 1). Letting e vary (classes −b/f with ebf = (ℓ+1)/4,
+three-fold divisor function) gives k = 2 and Vaughan's exponent 2/3 for all of Type II. So the single field ℚ(√−p)
+carries exponent 1/2; this lane has no route to 3/4. (ii) Thm 8 is an upper bound for the exceptional set; it says
+nothing about a given prime. (iii) The bound is for all integers; on primes it is non-trivial because
+N·exp(−c√log N) = o(π(N)).
+
+**Proposition 9 (outline only; not claimed PROVED).** Fix a prime q₀ and a class a mod 4q₀ with χ₋₄q₀(−a) = +1. For
+primes r ∤ 2q₀ and integers n ≡ a (4q₀), the level-q₀ criterion (I.b) with b = r holds if n ≡ −m (mod r) for some
+prime m ≡ −a (4q₀) with m ∣ 4q₀r² + 1, m < r. Sieving n in the progression by these classes, the same large-sieve
+argument needs Σ_{r ≤ y} ω(r)/r ≳ (1/φ(4q₀))(log log y)², which should follow from Bombieri–Vinogradov applied to
+the two root classes of 4q₀r² ≡ −1 (mod m) for primes m ≤ r^{1/3} and Mertens in progressions; it would give
+≪_{q₀} N·(log N)^{−c log log N} exceptional n, and with composite m (a divisor sum of a quadratic polynomial over
+primes) presumably exp(−c_{q₀}√log N). The dyadic bookkeeping was not written out, so this is an Assessment.
+For the union it is not needed: Thm 8 already bounds its exceptional set.
+
+**The I_q mean is p-free (EVIDENCE).** In (I.b) the divisors m of 4qb² + 1 lie in the kernel of the character (−q/·),
+of index 2 in (ℤ/4qb)^×, the class −p lies in that kernel, and the divisors 1 and 4qb² + 1 are ≡ 1, never ≡ −p. This
+suggests the model
+
+  E_I(p) := Σ_{b : 2qb ≤ p + 1} 2·(τ(4qb² + 1) − 2)/φ(4qb),
+
+which depends on p only through q and the range of b. On 400 random 𝔐-primes in [10⁶, 2·10⁶]
+(`scripts/z84_geom_lattice_typeI.c`, `data/z84/geom_lattice/typeI_calib_summary.txt`; N_I = number of rows of (I.b)
+with 2qb ≤ p + 1): mean N_I = 7.59, mean E_I = 7.77 (the naive model with τ in place of τ − 2 gives 10.25);
+N_I/E_I = 0.99, 1.04, 0.84, 0.85 for q = 11, 13, 17, 19 (n = 210, 101, 44, 28). Since the mean of τ(4qb² + 1) over b
+is proportional to L(1,χ₋₄q), E_I ≍ L(1,χ₋₄q)·(log(p/2q))²/φ(4q); on the sample
+E_I·φ(4q)/(L(1,χ₋₄q)·(log(p/2q))²) ∈ [1.09, 1.35] for q ≤ 37 (not an asymptotic constant). So:
+
+| line | governing L-value | mean |
+|---|---|---|
+| II₁ | L(1,χ₋₄ₚ) — the class number of ℤ[√−p] | ≈ 0.089·L(1,χ₋₄ₚ)(log p)² (§6) |
+| I_q | L(1,χ₋₄q) — the class number of ℤ[√−q] — and 1/φ(4q) | ≈ κ_I·L(1,χ₋₄q)(log(p/2q))²/φ(4q), κ_I ≈ 1.1–1.35 near 10⁶ |
+
+The by-q zero rates of I_q among the 𝔐-primes ≤ 10⁸ (`z84_geom_lattice_lines.c 100000000 1`,
+`lines_1e8_byq.txt`, `Iq_zero_rate_by_q.txt`; one engine) are monotone in the score L(1,χ₋₄q)/φ(4q), up to the
+near-tie of q = 29 and q = 19:
+
+| q | 11 | 17 | 13 | 29 | 19 | 41 | 23 | 31 | 47 | 43 | 37 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 𝔐-primes ≤ 10⁸ | 90 128 | 22 588 | 44 884 | 2 708 | 11 200 | 236 | 5 643 | 1 315 | 38 | 110 | 598 |
+| I_q zeros | 15 | 42 | 207 | 41 | 163 | 9 | 299 | 185 | 9 | 33 | 228 |
+| rate | 0.017 % | 0.19 % | 0.46 % | 1.5 % | 1.5 % | 3.8 % | 5.3 % | 14 % | 24 % | 30 % | 38 % |
+| L(1,χ₋₄q)/φ(4q) | 0.071 | 0.048 | 0.036 | 0.031 | 0.030 | 0.025 | 0.022 | 0.014 | 0.013 | 0.009 | 0.007 |
+
+So the least non-residue is a poor level when ℤ[√−q] has small class number relative to q (37, 43, 31): an Assessment
+is that a non-residue level e maximising L(1,χ₋₄ₑ)/φ(4e) would be a better canonical choice than e = q. As for II₁,
+the zeros are commoner than the mean predicts (8 zeros in the sample against Σ e^{−E_I} = 2.47).
+
+**No negative correlation (EVIDENCE; PROVED coupling is weak).** If q = q(p) then χ_p(ℓ) = +1 for ℓ < q, so
+L(1,χ₋₄ₚ) = P_q·T_q(p) with the p-free factor P_q = ∏_{2 < ℓ < q}(1 − χ₋₄(ℓ)/ℓ)^{−1} ∈ [0.75, 0.87] for 11 ≤ q ≤ 23
+(P₁₁ = 0.820, P₁₃ = 0.752, P₁₇ = 0.815; P_q → π/4) and the tail T_q(p) over ℓ ≥ q. Thus a large q pins the small Euler
+factors of L(1,χ₋₄ₚ) near π/4 but leaves the tail free: II₁-hardness (small L(1,χ₋₄ₚ)) and I_q-hardness (small
+L(1,χ₋₄q)/φ(4q)) are governed by different data. On the 400-prime sample the Pearson (Spearman) correlation of the
+row counts N₁ and N_I is +0.19 (+0.22) overall, an effect of q (the q = 11 group has both means largest), and
++0.03 (+0.06) within q = 11 (n = 210). Among the 20 513 𝔐-primes ≤ 10⁷ there are 25 II₁ zeros and 318 I_q zeros with one
+in common, against 0.39 expected under independence. There is no sign of a complementarity mechanism, and none of
+anti-complementarity; the union is rarely empty because both lines are rarely empty.
+
+## 14. Round 2 (c): marked forms, the theta group, and the conic exchange
+
+**Proposition 10 (PROVED; odd e, p ≡ 1 (4)).** Let 𝓜_{e,p} be the set of positive definite forms [A,B,C] of
+discriminant −4ep with 4e ∣ B and e ∣ C. Then A and C/e are odd with A·(C/e) ≡ p (mod 4), and 𝓜_{e,p} is stable under
+the substitutions of Γ_θ ∩ Γ⁰(e), where Γ_θ = {γ ∈ SL₂(ℤ) : γ ≡ I or S (mod 2)} is the theta group and Γ⁰(e) the
+matrices with upper right entry ≡ 0 (e). For e = 1, 𝓜_{1,p} consists exactly of the forms of discriminant −4p whose
+reduction mod 2 is (X + Y)², one third of each SL₂(ℤ)-class in the sense that SL₂(𝔽₂) permutes the three possible
+reductions X², Y², (X + Y)² transitively. The cusp −1/(2f) is Γ_θ-equivalent to ∞ (by [[1,0],[2f,1]] ∈ Γ(2)).
+*Proof.* A·(C/e) = p + 4eb² with B = 4eb. For γ = [[α,β],[γ′,δ]] the new coefficients are
+C′ = Aβ² + Bβδ + Cδ² and B′ = 2Aαβ + B(αδ + βγ′) + 2Cγ′δ. If e ∣ β then e ∣ C′ and e ∣ B′; and
+B′/2 ≡ αβ + γ′δ (mod 2) because A, C are odd and B/2 is even, which is even exactly for γ ≡ I, S (mod 2); as e is odd,
+4e ∣ B′. The discriminant is invariant. For e = 1 a form with even B reduces mod 2 to AX² + CY² = (AX + CY)², and
+4 ∣ B iff AC ≡ 1 (4) iff A, C are both odd. ∎ (`scripts/z84_geom_lattice_r2check.py marked 3000`.)
+
+So the corrected geometric statement of Prop 6 for e = 1 is: **II₁(p) ≠ ∅ iff a CM point of the Γ_θ-stable set 𝓜_{1,p}
+lies, for some f, on the hypercycle of Prop 6**; the geodesics involved join the cusp ∞ of the theta curve Γ_θ\ℍ to
+itself. The R1 counterexample [5, 6, 674] at 3361 reduces to X² mod 2 and lies in another coset. For even e the
+marking is stable under a congruence subgroup of level dividing 4e that was not identified. The substitution
+[[1,0],[2f,1]] carries the solution form [4fb − 1, 4b, s] to [4fd − 1, −4d, s]: on the cover the move to the cusp ∞ is
+just the symmetry b ↔ d, so no simplification results. No counting statement on the cover is proved.
+
+**Proposition 11 (conductor-r dictionary for the root exchange of `notes/z84/CAP_TO_ZERO.md` §1; PROVED).** Let p be
+an odd prime and e, b, r, l, t ≥ 1. The following are equivalent:
+ (i) r² + 4eb² + pl = 4eb·l·t·r (equation (1) of CAP_TO_ZERO with M = 4, n = p, c = 1, k = e, a = b);
+ (ii) the form [A,B,C] := [4ebtr − p, 4eb, el] has discriminant −4e·r².
+Then A > 0, B ∣ A + p with r ∣ (A + p)/B, and with b′ := ltr − b ≥ 1 the rational triple
+(etrb, etrb′, peb b′/r²) has reciprocal sum 4/p; for r = 1 it is the Type I solution of Thm 1 (I.c).
+ (iii) If moreover p ≡ 1 (4) and p ∤ eb, then **(e/p) = −1**: the level of every such packet is a non-residue.
+ (iv) The exchange r ↦ r′ = 4eblt − r = (4eb² + pl)/r keeps (e,b,l,t), hence B and C, and replaces the conductor r by
+ r′; b ↦ b′ keeps (e,l,t,r). Both are the Vieta involutions of the indefinite form Φ(r,b) = r² − 4elt·rb + 4eb² of
+ discriminant 16e(el²t² − 1) on the conic Φ = −pl.
+*Proof.* disc = 16e²b² − 4el(4ebtr − p) = −4e(4ebltr − pl − 4eb²), which is −4er² iff (i). Then
+A·l = 4eb² + r² > 0. The numerator of the reciprocal sum over the denominator p·e·t·r·b·b′ is
+p(b + b′) + tr³ = tr(pl + r²) = tr·4eb(ltr − b) = 4eb b′tr. (iii) A ≡ −p (mod 4eb) is prime to 2eb; a prime ℓ ∣ A
+dividing r would divide 4eb², so ℓ ∤ r and −e ≡ (r/2b)² (mod ℓ); hence (−e/A) = 1 and the computation of Thm 3(b)
+gives (e/p) = −1. (iv) is Vieta for the two quadratics. ∎
+
+(`scripts/z84_geom_lattice_r2check.py bridge 120`: 179 packets found for the primes p ≡ 1 (4) below 120, all with the
+stated form, sum, exchange and (e/p) = −1; the two worked examples of CAP_TO_ZERO — 2521 with k = 38, l = 7, t = a = 1,
+r = 17, and 26 881 with k = 11, l = 15, t = 611, a = 15t − 1, r = 1 — satisfy (i), with (38/2521) = (11/26881) = −1.)
+
+**Reading (Assessment).** In the language of §2 the cap-one / root-linked packets of CAP_TO_ZERO on its c = 1 branch
+are the *same* Type I criterion "B ∣ A + p" on marked forms of the non-maximal discriminant −4e·r², with the extra
+condition r ∣ (A + p)/B; the root exchange moves the conductor r inside a fixed level e and reaches ES exactly when it
+reaches r = 1. It does not connect different levels e, and by (iii) it never leaves the non-residue levels: Thm 3(b)
+extends verbatim from r = 1 to all conductors. So binary-form reduction over several levels gives no multi-level
+criterion beyond "(e/p) = −1 at every level and every conductor"; the obstruction at 2521 recorded in CAP_TO_ZERO (the
+orbit of Φ stops at r = 17) is a statement about one orbit of the automorph group of one indefinite form. Whether the
+reduced point of an orbit can be forced to be r = 1 is again a divisor-in-a-class question (l·A = 4eb² + r²).
+
+**Relation to `notes/z84/WORD_SIGN.md` (branch side-agent/z84-word-sign; Assessment, that note's theorems were not
+checked here).** Its outer-q words satisfy p + r + t = m·r·t with r ∈ {q, 4q}, i.e. (mr − 1)(mt − 1) = mp + 1. When
+4 ∣ m this is a row of (II.b) with f = 1, level e = m/4 and b = r: a form of discriminant −4ep whose middle
+coefficient B = 4er is divisible by q. So there the least non-residue enters as a *factor of B on the Type II side*
+(discriminant −4ep), whereas in I_q it is the *level* on the Type I side (discriminant −4q); these are different
+lines, and by Thm 3(a) the modulus A = 4er − 1 of such a word must still satisfy (A/p) = −1. For 4 ∤ m the word is a
+solution of the numerator-m equation and is converted to 4/p by that note's five-slot theorem, which this lane did not
+study; no statement about it is made here.
