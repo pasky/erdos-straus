@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
 """z84 lane 8 -- "decorated odd count" law search (Attack 1).
 
-A Zagier two-involution proof of ES(p) is equivalent to exhibiting a decorated set F(p) of ES solutions with
-|F(p)| odd (note section 2).  This script tests, on the exhaustive solution lists produced by
-z84_egypt_descent_enum.c, whether ANY decoration measurable with respect to a menu of residue data works.
+A Zagier two-involution proof of ES(p) yields a set F(p) of odd cardinality mapping to ES solutions (note section 2.1).
+This script tests, on the exhaustive solution lists produced by z84_egypt_descent_enum.c, whether a decoration that is
+a union of cells of one menu of residue data (or an F_2-sum of such unions over the 15 menus: POOLED) has odd size at
+every prime of the sample.
 
 For a menu (a function  solution -> cell key)  let N[p][cell] = number of solutions of 4/p in the cell.
-  F_q test (q = 2, 3):  is the all-ones vector in the F_q-column span of N?  (<=> some F_q-combination of the
-       cell counts is = 1 mod q at every prime of the sample; q = 2 is exactly "a union of cells of odd size")
-  Q test:               is the all-ones vector in the Q-column span (rank mod two 61-bit primes)?
-  classical test (q=2): does the F_2-column span of N meet the span of the classical columns
-       {1, [p=5 mod 8], [p = 9..15 mod 16], [2 quartic residue], [p=1 mod 3], [(p/5)=1], [(p/7)=1], [h(-4p)/2.. via x^2+..]}
-       nontrivially?  (a parity formula "decorated count = classical bit")
-A planted-law control (ones + a random combination of real columns, appended as an extra cell) checks that the
-linear algebra does detect a law when there is one.
+  F_q test (q = 2, 3):  is the all-ones vector in the F_q-column span of N?  Exact.
+  Q test:  is the all-ones vector in the Q-column span of N?  Certified "no" iff
+       rank_mod([N|1]) > rank_Q(N), where rank_mod is the rank modulo 2^61-1 (a lower bound for the rational rank) and
+       rank_Q(N) is certified from above by exhibiting K - rank_mod(N) independent INTEGER kernel vectors (the modular
+       kernel basis lifted to the symmetric residue system and re-verified exactly over Z).  Anything else is reported
+       as "undetermined".
+  classical test (q=2): dimension of (F_2-column span of N) intersected with the span of the classical columns
+       {1, [p=5 mod 8], [p = 9,13 mod 16], [p=1 mod 3], [(p/5)=1], [(p/7)=1], [(p/11)=1], [(p/13)=1], quartic residuacity
+       of 2, 3, 5};  0 = no parity formula "decorated count = classical bit".
+  POOLED: the F_2 test on the union of the columns of all menus (this is the SUM of the 15 column spans, not the
+       algebra of Boolean functions of the joint keys); F_3 and Q are not run on it.  Also printed: the F_2 rank of the
+       0/1 matrix with one row PER SOLUTION (distinct rows); the difference between it and the per-prime rank counts the
+       pooled relations that are not already valid solution by solution.
+  For K <= 200 all F_2 dependencies among (classical bits, cells) are printed ("# DEP").
+A planted-law control (ones + a combination of real columns, appended as an extra column) checks that the linear
+algebra does detect a law when there is one.
 
 Usage: z84_egypt_descent_declaw.py SOLFILE [MONLY]
    SOLFILE lines "p t A B C D" (t=2: a b c d ; t=1: a b d e);  MONLY=1 keeps only p in M mod 840.
@@ -94,6 +103,48 @@ def rank_mod(rows, q):
     return rk
 
 
+def rational_rank_upper(rowsZ, q):
+    """(r, certified): r = rank of the integer matrix modulo q; certified = True iff K - r independent integer kernel
+    vectors were found (symmetric lift of the modular kernel basis, verified exactly), so that rank_Q = r."""
+    rows = [[v % q for v in r] for r in rowsZ]
+    K = len(rows[0])
+    piv = []
+    rk = 0
+    for c in range(K):
+        pr_i = None
+        for i in range(rk, len(rows)):
+            if rows[i][c]:
+                pr_i = i
+                break
+        if pr_i is None:
+            continue
+        rows[rk], rows[pr_i] = rows[pr_i], rows[rk]
+        inv = pow(rows[rk][c], q - 2, q)
+        pr = [(v * inv) % q for v in rows[rk]]
+        rows[rk] = pr
+        for i in range(len(rows)):
+            if i != rk and rows[i][c]:
+                f = rows[i][c]
+                ri = rows[i]
+                rows[i] = [(ri[j] - f * pr[j]) % q for j in range(K)]
+        piv.append(c)
+        rk += 1
+        if rk == len(rows):
+            break
+    free = [c for c in range(K) if c not in piv]
+    ok = True
+    for f in free:
+        v = [0] * K
+        v[f] = 1
+        for i, c in enumerate(piv):
+            t = (-rows[i][f]) % q
+            v[c] = t if t <= q // 2 else t - q
+        if any(abs(t) > 10**6 for t in v) or any(sum(a * b for a, b in zip(r, v)) != 0 for r in rowsZ):
+            ok = False
+            break
+    return rk, ok
+
+
 def rank2(cols_as_ints):
     """F_2 rank of column vectors given as python ints (bit i = prime i)."""
     basis = {}
@@ -169,19 +220,27 @@ def main():
     ncl = len(cl[0])
     cl_cols = [sum((cl[i][j] & 1) << i for i in range(n)) for j in range(ncl)]
     rk_cl = rank2(cl_cols)
-    Q1, Q2 = (1 << 61) - 1, (1 << 89) - 1
+    Q1 = (1 << 61) - 1
     rng = random.Random(84)
     pooled = {}
-    print("# menu | cells | F2: rank, rank+ones, LAW? | F3: rank, rank+ones, LAW? | Q: rank, rank+ones, LAW? | classical F2: rank+cl - rank - rk_cl (0 = no parity formula) | planted control detected")
+    sol_keys = []
+    print("# menu | cells K | F2: rank, rank+ones, LAW? | F3: rank, rank+ones, LAW? | Q: rank mod 2^61-1, rank+ones, certified? | dim(F2 span of cells ∩ span of classical bits) | planted control detected")
     for name, key in list(menus().items()) + [("POOLED(all menus)", None)]:
         if key is not None:
             cells = {}
             N = [defaultdict(int) for _ in range(n)]
+            first = not sol_keys
+            si = 0
             for i, p in enumerate(primes):
                 for (t, A, B, C, D) in sols[p]:
                     k = (name,) + tuple(key(p, t, A, B, C, D))
                     N[i][k] += 1
                     cells[k] = 1
+                    if first:
+                        sol_keys.append([k])
+                    else:
+                        sol_keys[si].append(k)
+                    si += 1
             cl_list = sorted(cells)
             cols = {k: [N[i].get(k, 0) for i in range(n)] for k in cl_list}
             pooled.update(cols)
@@ -202,15 +261,26 @@ def main():
             rowsZ = [[cols[k][i] for k in cl_list] for i in range(n)]
             r3 = rank_mod([r[:] for r in rowsZ], 3)
             r3o = rank_mod([r + [1] for r in rowsZ], 3)
-            rq = rank_mod([r[:] for r in rowsZ], Q1)
             rqo = rank_mod([r + [1] for r in rowsZ], Q1)
-            rq2 = rank_mod([r[:] for r in rowsZ], Q2)
-            rqo2 = rank_mod([r + [1] for r in rowsZ], Q2)
+            if rqo == K + 1:
+                rq, verdict = K, "no (certified: [N|1] has full column rank)"
+            else:
+                rq, cert_ok = rational_rank_upper(rowsZ, Q1)
+                if cert_ok and rqo > rq:
+                    verdict = f"no (certified: rank_Q(N) = {rq} by {K - rq} exact integer kernel vectors)"
+                else:
+                    verdict = "undetermined"
             s3 = f"{r3}, {r3o}, {'LAW' if r3 == r3o else 'no'}"
-            sq = f"{rq}, {rqo}, {'LAW' if (rq == rqo or rq2 == rqo2) else 'no'}"
+            sq = f"{rq}, {rqo}, {verdict}"
         else:
-            s3 = sq = "skipped (K>700)"
+            s3 = sq = "not run"
         print(f"{name} | {K} | {r2}, {r2o}, {'LAW' if r2 == r2o else 'no'} | {s3} | {sq} | {r2 + rk_cl - r2c} | {ctl}")
+        if key is None:
+            index = {k: j for j, k in enumerate(cl_list)}
+            distinct = {sum(1 << index[k] for k in ks) for ks in sol_keys}
+            rsol = rank2(distinct)
+            print(f"#   POOLED: per-solution 0/1 matrix: {len(sol_keys)} solution rows, {len(distinct)} distinct, F2 rank {rsol};"
+                  f" per-prime F2 rank {r2}; difference {rsol - r2}")
         if K <= 200 and (r2 < K or r2 + rk_cl - r2c > 0):
             for dep in dependencies(cl_cols, cl_list, c2):
                 print("#   DEP (sum = 0 mod 2 on the whole sample):", dep)

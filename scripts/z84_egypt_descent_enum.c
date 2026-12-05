@@ -6,6 +6,9 @@
  *   Type II <=> d' | x^2, d' = -x (mod m), d' < x:   y' = (d'+x)/m, z' = (x^2/d'+x)/m
  *   Type I  <=> d' | x^2, 4d' = -1 (mod m):          y'' = (p d'+x)/m, z = (x^2/d'+p x)/m, kept iff z > x.
  * Every emitted line is re-verified by exact integer arithmetic (abort on failure).
+ * Range: p <= PSAFE = 3 000 000 is enforced.  Then x <= 3p/4 < 2.25e6, x^2 < 5.1e12, and every intermediate below is
+ * computed in 128 bits and narrowed only after an explicit bound check (R1 review: the earlier 64-bit narrowing of
+ * (p d' + x)/m overflowed from p ~ 1.4e7 on; the committed censuses, p <= 1 199 689, were not affected).
  * Build: cc -O3 -std=c11 -Wall -Wextra -Werror -o z84_egypt_descent_enum z84_egypt_descent_enum.c
  * Usage: ./z84_egypt_descent_enum PLO PHI [list-file]   (with list-file: one prime per line, PLO/PHI ignored)
  */
@@ -30,6 +33,8 @@ static u64 pr[32]; static int ex[32], nf;
 static u64 X2;
 
 static void die(const char *s) { fprintf(stderr, "VERIFY FAIL %s p=%llu x=%llu\n", s, P, X); exit(2); }
+#define PSAFE 3000000ULL
+static u64 narrow(u128 v) { if (v > (u128)UINT64_MAX) die("narrow"); return (u64)v; }
 
 static void emit(u64 dp) {
     /* dp | x^2 */
@@ -38,8 +43,9 @@ static void emit(u64 dp) {
         u64 y = (dp + X) / M, z = (co + X) / M;
         if ((co + X) % M) die("II-z");
         u64 t0 = gcd64(y, z), a = y / t0, b = z / t0;
-        if (X % (a * b)) die("II-ab");
-        u64 d = X / (a * b);
+        u64 ab = narrow((u128)a * b);
+        if (X % ab) die("II-ab");
+        u64 d = X / ab;
         if (t0 % d) die("II-d");
         u64 c = t0 / d;
         if ((u128)4 * a * b * c * d != (u128)a + b + (u128)P * c) die("II-eq");
@@ -49,11 +55,12 @@ static void emit(u64 dp) {
     if ((4 * (dp % M) + 1) % M == 0) {            /* Type I */
         u128 num_y = (u128)P * dp + X, num_z = (u128)co + (u128)P * X;
         if (num_y % M || num_z % M) die("I-int");
-        u64 yy = (u64)(num_y / M), z = (u64)(num_z / M);
+        u64 yy = narrow(num_y / M), z = narrow(num_z / M);
         if (z > X) {
             u64 g = gcd64(X, z), a = X / g, b = z / g;
-            if (yy % (a * b)) die("I-ab");
-            u64 d = yy / (a * b);
+            u64 ab = narrow((u128)a * b);
+            if (yy % ab) die("I-ab");
+            u64 d = yy / ab;
             if (g % d) die("I-d");
             u64 e = g / d;
             if ((u128)e * ((u128)4 * a * b * d - 1) != (u128)P * (a + b)) die("I-eq");
@@ -92,7 +99,9 @@ int main(int argc, char **argv) {
     if (argc == 4) {
         FILE *f = fopen(argv[3], "r"); if (!f) return 1;
         u64 p, mx = 0;
-        while (fscanf(f, "%llu", &p) == 1) { if (!is_prime(p) || p % 4 != 1 || p > 400000000ULL) return 3; if (p > mx) mx = p; }
+        int rc;
+        while ((rc = fscanf(f, "%llu", &p)) == 1) { if (!is_prime(p) || p % 4 != 1 || p > PSAFE) return 3; if (p > mx) mx = p; }
+        if (rc != EOF || !feof(f) || mx == 0) { fprintf(stderr, "malformed or empty list file\n"); return 3; }
         sieve(3 * mx / 4 + 1);
         rewind(f);
         while (fscanf(f, "%llu", &p) == 1) run(p);
@@ -100,7 +109,7 @@ int main(int argc, char **argv) {
     }
     if (argc < 3) return 1;
     u64 lo = strtoull(argv[1], 0, 10), hi = strtoull(argv[2], 0, 10);
-    if (hi > 400000000ULL) return 3;        /* x <= 3e8: x^2 < 2^63, sieve <= 1.2 GB; all products inside 64/128 bits */
+    if (hi > PSAFE) { fprintf(stderr, "PHI exceeds the supported bound %llu\n", PSAFE); return 3; }
     sieve(3 * hi / 4 + 1);
     for (u64 p = lo; p <= hi; p++) if (p % 4 == 1 && is_prime(p)) run(p);
     return 0;

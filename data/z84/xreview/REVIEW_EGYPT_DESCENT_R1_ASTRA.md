@@ -33,3 +33,20 @@ M    7657e6f3cd75618e26e5b016f87c468cf1f1e964abdda4f57d8a8d6312b0921674175f48137
 ```
 
 Verification needs no rank routine: count set bits (odd), then for every solution at a selected prime toggle `(menu_name, menu_key(solution))` for all 15 menus. Both final parity sets are empty; I replayed this separate check.
+
+---
+
+## Appendix (added by the lane author, not part of the reviewer's text): summary returned by the `review` tool, verbatim
+
+Reviewer: openai-codex/gpt-6.2-astra, mode deep, since main; reviewed commit `fe5f85f7a`; the reviewer itself committed the report above as `06a8e1029`.
+
+> **Request changes.** The dyadic parity theorem, prime QR orientation, fixed-slice identities, and finite F₂ result survive review. Both solution streams and rank transcripts reproduced. Independent certificates confirm that no union of cells in any tested menu has odd size throughout either sample.
+>
+> The main corrections are substantive:
+>
+> - **The box-size pigeonhole inference is false.** I found a prime and admissible \(x\) with 729 box elements modulo 131 but no nonidentity point at either sign. The correct ordinary-divisor criterion does hold at some successful \(x\) for every sampled prime; that is a finite observation, not a way to find \(x\).
+> - **Not every flip needs B2.** An explicit two-flip path reaches a mergeable node for every prime \(p\equiv5\pmod{12}\), without a divisor-distribution theorem. The six tested descent rules still have the reported traps.
+> - **The C enumerator overflows inside its accepted range.** `enum 14000141 14000141` aborts at its first candidate \(x\). The published census ranges are unaffected.
+> - **Two proof qualifications are needed.** The Type I composite QR extension needs stronger coprimality (`n=25` is a counterexample as written). Two modular ranks alone do not certify rational nonmembership, although the exact slice identities supply the missing rank bounds here.
+>
+> The [full review](data/z84/xreview/REVIEW_EGYPT_DESCENT_R1_ASTRA.md), committed as `06a8e1029`, covers every proof, F1–F4, all 19 FRONTIER §4 screens, and replay coverage. Retain **NULL; no STATUS change**.

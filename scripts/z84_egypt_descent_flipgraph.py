@@ -11,6 +11,14 @@ Reported per prime p = 1 (4):
   greedy node to the mergeable set, and for each potential Phi in a menu the outcome of STEEPEST DESCENT
   (move to the neighbour of smallest Phi while it is strictly smaller) from each start node:
   'M' = stops at / passes through a mergeable node, 'T(n)' = trapped at a non-mergeable local minimum after n moves.
+  The six tested rules (exactly as coded; ties are part of the rule):
+    sum        : x1+x2+x3+x4
+    max        : (x4, x3, x2, x1) lexicographically  (largest denominator first)
+    prod       : x1 x2 x3 x4
+    lcm        : lcm(x1..x4)
+    min        : (x1, x2, x3, x4) lexicographically  (smallest denominator first)
+    minpairnum : (smallest reduced numerator of a pair sum 1/xi+1/xj, then x1+x2+x3+x4)
+  For p = 5 (mod 12) the explicit two-flip path of the note (Remark after Lemma 5) is checked: 'twoflip=OK'.
 Usage: z84_egypt_descent_flipgraph.py PMAX [PMIN]
 """
 import sys
@@ -171,6 +179,14 @@ def analyse(p):
         res.append(f"{sname}:dist={bfs(s)}")
         for pn, phi in POT.items():
             res.append(f"{sname}/{pn}={descend(s, phi)}")
+    if p % 12 == 5:
+        h = (p + 1) // 2
+        A = tuple(sorted((h, p * h, p, p)))
+        B = tuple(sorted(((p + 1) // 3, p * (p + 1), p * h, p)))
+        okp = (A in N and B in N and B in merg
+               and tuple(sorted((p, p))) in set(compl_pairs(A)) and tuple(sorted((p, p))) in set(compl_pairs(canon))
+               and tuple(sorted((p * h, p))) in set(compl_pairs(A)) and tuple(sorted((p * h, p))) in set(compl_pairs(B)))
+        res.append("twoflip=" + ("OK" if okp else "FAIL"))
     nmin = {pn: sum(1 for nd in N if all(phi(v) >= phi(nd) for cp in set(compl_pairs(nd)) for v in idx[cp]) and nd not in merg)
             for pn, phi in POT.items()} if len(N) <= 60000 else {}
     return len(N), len(merg), comps, res, nmin
