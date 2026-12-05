@@ -261,3 +261,23 @@ The replay was a clean `git archive 9d84bfa1a` of the four scripts plus `scripts
 |minor|m8|§11|Π₁ conclusions follow from Kovalyov conservativity directly|
 |minor|m9|L132, L225|replay needs the repo `.venv` (sympy)|
 |triage|—|L4|RECORD for §§1–2; BARRIER-BROAD for §9|
+
+## 8. Addendum, written after the verdict was committed (8e31d82bb): comparison with R1/R2
+
+I read `REVIEW_IE1_ALGO_R1_OPUS.md` and `_R2_OPUS.md` only after committing §§0–7; those sections are unchanged.
+* **R2** contains no critique, only a provider error, so there is nothing to compare.
+* **R1** reviewed commit `0ac3a6110`, which predates the note's §§8–11 (the interface proof, the §9 LLL separation, §10
+  and §11). R1's line-by-line checks of §§1–6 match mine wherever we overlap: §2 algebra and ES exclusion, the §3 bounds,
+  §4/§4.1 lattice arguments, §4.2, the §5 primes and transparency, the §6 Dickson family, and the replays.
+* R1 major 1 (possible order/valuation coupling) is now answered by §2 items 1–5 and §8. My N3/N5 found no hidden coupling,
+  but this is still a relative interface audit and not a replay of z82 §10 for the new seed.
+* Both reviews independently flag the same RECORD triage and scope concerns. R1 majors 2–3 (prior art for §5, STATUS
+  wording) appear to have been applied at `9d84bfa1a`: L91 and L1/L5 are reworded.
+* New in this audit, absent from R1 because it postdates that commit:
+  * verification of the §9 separation;
+  * the extension to `T_mix` (S1);
+  * the class-wide rigidity corollary (C1);
+  * checks of §10 and of §11 against the Kovalyov source;
+  * the quaternion replay.
+
+The verdict stays **ACCEPT-WITH-FIXES**.
