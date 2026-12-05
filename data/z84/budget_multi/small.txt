@@ -1,0 +1,10 @@
+record k=23 p=1009
+record k=31 p=3049
+record k=39 p=3361
+record k=47 p=3889
+record k=79 p=65881
+record k=95 p=158449
+record k=143 p=196561
+[5,300001) primes=765 cap=1607 over703=0 misses=0 max_finite=143 at=196561
+direct,forced-universal1,measured-universal1,specific: 131 0 397 237
+least k 7,15,23,later: 228 189 231 117

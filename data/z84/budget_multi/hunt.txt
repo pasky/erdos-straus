@@ -1,0 +1,18 @@
+forced-index record 1 k 43 n 1327848762241
+sparse record 7 n 1327848762241
+forced-index record 3 k 71 n 2655697524481
+sparse record 15 n 2655697524481
+sparse record 31 n 6196627557121
+sparse record 47 n 13278487622401
+sparse record 55 n 21245580195841
+sparse record 87 n 42048544137601
+forced-index record 5 k 131 n 44261625408001
+sparse record 103 n 467402764308481
+forced-index record 6 k 163 n 604171186819201
+sparse record 135 n 1352192656214401
+sparse record 223 n 2443241722521601
+forced-index record 8 k 179 n 3110707033674241
+sparse record 239 n 4291607199559681
+sparse record 311 n 10070405012828161
+forced-index record 10 k 167 n 10773722240561281
+t half-open interval 1 80001 nprimes 13508 max 10 311

@@ -1,0 +1,16 @@
+record index=1 q=11 p=10000001041
+record index=2 q=31 p=10000009009
+record index=3 q=67 p=10000050481
+record index=5 q=167 p=10000271689
+record index=7 q=191 p=10000641961
+record index=8 q=139 p=10002518761
+record index=9 q=227 p=10008295441
+record index=10 q=239 p=10083486121
+record index=11 q=311 p=10121707201
+record index=16 q=383 p=10216612561
+record index=17 q=359 p=10257123241
+record index=18 q=491 p=10543980001
+record index=20 q=479 p=11187781081
+record index=23 q=571 p=15639235921
+record index=27 q=727 p=31482297001
+[10000000001,100000000001) primes=114455512 qcap=4003 misses=0 max_forced_prime_index=27 at=31482297001

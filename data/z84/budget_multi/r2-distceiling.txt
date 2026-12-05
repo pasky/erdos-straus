@@ -1,0 +1,23 @@
+p 3153419441929 bound 2623123
+literal-size survivor 27 distinct n 2 B 3
+literal-size survivor 191 distinct n 3 B 43
+test subgroups at 191
+literal-size survivor 215 distinct n 2 B 39
+literal-size survivor 239 distinct n 3 B 27
+test subgroups at 239
+literal-size survivor 251 distinct n 2 B 119
+test subgroups at 251
+literal-size survivor 271 distinct n 2 B 45
+literal-size survivor 295 distinct n 2 B 45
+literal-size survivor 311 distinct n 2 B 75
+literal-size survivor 383 distinct n 2 B 139
+test subgroups at 383
+literal-size survivor 455 distinct n 4 B 37
+test subgroups at 455
+literal-size survivor 759 distinct n 2 B 108
+literal-size survivor 959 distinct n 2 B 219
+literal-size survivor 1175 distinct n 2 B 165
+literal-size survivor 1671 distinct n 2 B 414
+test subgroups at 1671
+literal-size survivor 1791 distinct n 2 B 243
+size coarse/literal, detailed windows, actual forced windows 36 15 6 0

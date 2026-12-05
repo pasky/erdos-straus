@@ -1,0 +1,6 @@
+p 556879355633821494787621458367707649 u 1084656244489426 marked primes [43, 347, 317, 499, 601] split A,C 347 109048
+z,Y 11 90000 direct b 2 elimination superset 211
+z,Y 23 90000 direct b 5 elimination superset 263
+z,Y 31 90000 direct b 2 elimination superset 278
+z,Y 121 90000 direct b 0 elimination superset 342
+z,Y 529 90000 direct b 0 elimination superset 163
