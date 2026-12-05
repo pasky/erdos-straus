@@ -1,0 +1,12 @@
+5 sqrt(-1) 2 norm-l lines 6
+13 sqrt(-1) 5 norm-l lines 14
+17 sqrt(-1) 4 norm-l lines 18
+29 sqrt(-1) 12 norm-l lines 30
+37 sqrt(-1) 6 norm-l lines 38
+41 sqrt(-1) 9 norm-l lines 42
+53 sqrt(-1) 23 norm-l lines 54
+61 sqrt(-1) 11 norm-l lines 62
+73 sqrt(-1) 27 norm-l lines 74
+89 sqrt(-1) 34 norm-l lines 90
+97 sqrt(-1) 22 norm-l lines 98
+LLL lattices 515 norm multipliers [(1, 515)]
