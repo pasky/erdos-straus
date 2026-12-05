@@ -1,0 +1,75 @@
+n class11 actual_outer11 first_middle_to_80 (m,r,t); - inapplicable
+25 - None None
+49 - None None
+121 - None None
+169 - None None
+289 - None None
+361 - None None
+529 - None None
+841 - None None
+6355441 - None None
+11 - - -
+17 - None (2, 3, 4)
+131 - - -
+241 fixed (2, 11, 12) (2, 4, 35)
+1590284203561 - None (4, 1568, 253593399)
+ reservoir 43 43 []
+6955940568721 - None (3, 6, 409172974631)
+ reservoir 17 68 [3]
+105 - None None
+1465 hit (15, 11, 9) (5, 15, 20)
+3865 - (7, 11, 51) (7, 11, 51)
+4545 - None (7, 6, 111)
+10305 - None (3, 20, 175)
+12145 - None (9, 7, 196)
+39361 - None (3, 18, 743)
+67425 - None (5, 12, 1143)
+17401609 - None (2, 15, 600056)
+409 hit (2, 11, 20) (2, 4, 59)
+ reservoir 7 7 []
+577 - (2, 11, 28) (2, 3, 116)
+ reservoir 5 20 [3]
+5569 - None (2, 24, 119)
+ reservoir 13 52 [7, 11]
+9601 - None (2, 19, 260)
+ reservoir 13 52 [7]
+23929 - (2, 11, 1140) (2, 4, 3419)
+ reservoir 7 7 []
+83449 - (6, 11, 1284) (5, 79, 212)
+ reservoir 13 52 [11]
+102001 - None (3, 38, 903)
+ reservoir 23 23 [3, 13]
+329617 miss1 None (2, 3, 65924)
+ reservoir 5 20 [3]
+712321 - None (2, 12, 30971)
+ reservoir 23 23 [3]
+1134241 - (2, 11, 54012) (2, 4, 162035)
+ reservoir 7 7 []
+1724209 - None (2, 7, 132632)
+ reservoir 13 52 [7, 11]
+1726201 - None (2, 331, 2612)
+ reservoir 19 19 [5]
+5212561 miss2 None (2, 15, 179744)
+ reservoir 11 11 [3]
+8813281 - (2103, 11, 381) (5, 420, 4199)
+ reservoir 17 68 [3]
+2521 miss1 None (15, 2, 87)
+ reservoir 11 11 [3]
+3361 miss1 None (7, 5, 99)
+ reservoir 11 11 [3]
+21841 miss2 None (64, 9, 38)
+ reservoir 11 11 [3]
+76441 miss1 None (10, 3, 2636)
+ reservoir 11 11 [3]
+113035442521 - None (2, 64, 890042855)
+ reservoir 17 68 [3]
+183783601 - None (2, 687, 133856)
+ reservoir 19 19 [5]
+2238327841 miss1 None (3, 10, 77183719)
+ reservoir 11 11 [3]
+4367159449 - None (7, 50, 12513351)
+ reservoir 17 68 [3, 7]
+3153419441929 - None (3, 60, 17616868391)
+ reservoir 41 164 [3, 37]
+3189177846574333650961 - (28060, 11, 10332366289576308) (3, 36, 29805400435274146271)
+ reservoir 13 52 []
