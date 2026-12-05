@@ -1,0 +1,7 @@
+strip rational area coefficient: 1/937500 marked increment: 7.35923962527e-08
+U mean cap: 1.424083707 shadow exponent: 0.828427125
+squarefree polynomial sieve densities: 210
+nondegenerate lifts / ordered hits / degenerate checks: 778 1437 14
+squarefree shifted phases / exceptional shift gcds: 28278 9621
+marked P parity panels: exact Haar mean and factorial pairs [(7, 4608), (7, 4608)]
+two-color tilted mean, variance and normalizer exact on three progressions
