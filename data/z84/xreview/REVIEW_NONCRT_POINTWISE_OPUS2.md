@@ -202,4 +202,28 @@ verified at the stated scopes, relative to the internal unrefereed z80 inputs.
 
 ## 9. Post-verdict note (written after §§0–8 were complete; verdict unchanged)
 
-See the appended paragraph below, written after reading R1 and R2.
+After committing §§0–8 (commit `5ab7abf7f`), I read R1 and R2 (both Claude Opus, archived at 917d59f80). Both
+approve with minor fixes, and so does this audit. There is no substantive disagreement: all three audits independently
+rederive (4), the gcd identities, the 1/112 area, the 6/7 total, the marked dilation, the (10) margins and the U constant.
+
+Overlap with R1/R2:
+* M1 coincides with R1 fix 1 and R2 fix 7, which ask that the delta and labels name the z80 inputs. At 917d59f80
+  the delta still names only §4.1 Step 1 and §3/§5.3, so M1 remains open.
+* The R2 items already fixed at 917d59f80 check out:
+  - §2.2 is back to CONDITIONAL;
+  - line 289 now says "already matches 4/3";
+  - Q is scoped to chart O;
+  - the Pascadi excerpt is archived;
+  - the delta shows ≈7.4·10⁻⁸.
+
+New in this audit (not raised by R1/R2):
+* M2: the U label omits z80 §5.1 BT.
+* M3: the LIT_SCOUT/drew_grh pointers are absent from the pinned tree. R1 and R2 noted only that the lit_scout diff
+  "deletions" were spurious.
+* M4: the index-period count for nonunit steps is used without justification.
+* M5: the `K=0` case on P is not mentioned.
+* M6: `y≤.521` is used without being stated.
+* M7: the superseded 1.54 mean should be tagged.
+
+R2's remark that the U factor `2/θ` holds pointwise in H (exact Haar density `𝔖(H)/(4H)`) is consistent with my §3
+and only strengthens it. **Verdict unchanged: ACCEPT-WITH-FIXES.**
