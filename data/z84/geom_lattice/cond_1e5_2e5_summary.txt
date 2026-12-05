@@ -1,0 +1,9 @@
+n=4194 mean N1=15.75 mean E=13.59 corr(N1,E)=0.835 zeros=16 sum exp(-E)=1.39
+ E in [2,4): n=2 mean N1=2.00 zeros=1 sum exp(-E)=0.04 n*exp(-mean N1)=0.27
+ E in [4,6): n=148 mean N1=3.60 zeros=7 sum exp(-E)=0.77 n*exp(-mean N1)=4.04
+ E in [6,8): n=499 mean N1=6.15 zeros=4 sum exp(-E)=0.49 n*exp(-mean N1)=1.06
+ E in [8,12): n=1282 mean N1=10.24 zeros=4 sum exp(-E)=0.10 n*exp(-mean N1)=0.05
+ E in [12,16): n=1033 mean N1=17.13 zeros=0 sum exp(-E)=0.00 n*exp(-mean N1)=0.00
+ E in [16,24): n=995 mean N1=24.06 zeros=0 sum exp(-E)=0.00 n*exp(-mean N1)=0.00
+ E in [24,40): n=235 mean N1=32.67 zeros=0 sum exp(-E)=0.00 n*exp(-mean N1)=0.00
+ zeros (p,E): [(100501, 8.7), (100549, 5.5), (114277, 4.7), (117709, 6.4), (129121, 10.2), (131497, 6.1), (137713, 5.7), (140617, 5.5), (143137, 5.8), (151237, 3.9), (167521, 8.9), (175261, 7.2), (177913, 5.5), (196837, 5.2), (197521, 8.4), (199753, 6.4)]

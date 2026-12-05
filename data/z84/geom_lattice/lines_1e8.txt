@@ -1,0 +1,7 @@
+primes p==1(4) <= 100000000: 2880504 (in M: 179468)
+II_e e=1: zeros=203 last=85047253 | in M: zeros=26 last=18133369
+II_e e=2: zeros=5637 last=99928781 | in M: zeros=268 last=98092849
+I_q (q=least QNR): zeros=1430 last=99756409 | in M: zeros=1234 last=99756409
+II_1 u I_q: zeros=1 last=3361 | in M: zeros=1 last=3361
+union II_e (e<=2): zeros=3 last=31081
+4-specific (odd e<=2 II, or I_q with q odd): zeros=78 last=85047253 | in M: zeros=1 last=3361
