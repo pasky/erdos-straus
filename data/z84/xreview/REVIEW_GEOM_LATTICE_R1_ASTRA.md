@@ -32,3 +32,23 @@
 * `lines.c:78–81,91,106`: `EMAX` is an unrestricted CLI integer used as an inclusive index into 64-element arrays; `EMAX=64` already reads past the end. Reject outside `[1,63]` or allocate for the input. Document/enforce the certified LIM/HI range and bound SPF indices, divisor scratch arrays and arithmetic before generalizing the C tools. `m1.c` implements Floyd rho, not Pollard–Brent as its header says. The advertised census ranges are not implicated. Escape the raw vertical bars in table cells (e.g. K6); fix §0's theorem numbering and the garbled `−n″` in F1.
 * **Replayed at the reviewed revision** with timeouts <15 min and memory caps: dictionary (85 primes; four 8/p failures, odd squares and composite screen), CF (1560 moduli/215 triples), genus, hard witnesses (byte match), L controls, tube calibration, q₃ (`60`, byte match), conditional predictor (independently generated list of all 4194 primes; byte-identical raw table), and its summary. Compiled all four C engines with the documented warning flags. `lines 10^7 8 dump`, `lines 10^8 2`, `union 10^9`, `m1 2 10^8` reproduced the tracked files byte for byte. In a separate reconstruction of all 890 II and 2857 I criterion rows for primes `5≤p<450`, the resulting 2638 distinct triples matched the brute-force 4/p solution sets exactly, and the halved normalized-even subsets matched the full 8/p sets. The Python verifier reconfirmed all 231 listed II₁ zeros and checked all 230 I_q rescues exactly; it checks listed entries, not list completeness. Exhaustive at 3361: II levels `{5,29}`, Type I levels as printed.
 * For **11 119 687 681** I replayed a C window `[11119687000,11119688000]` (3 𝔐 primes, just that zero), exhaustively factored `p+4b²` with the Python engine for all **52 725** admissible b, and checked `q=13`, `b=11,m=899,d=19440015`, `x=2779922145` by exact fractions. I did **not** replay the three full high-range jobs. Their single-engine coverage as stated remains the basis for completeness above 10⁹; the existence of this new zero does not depend on completeness. No master-file edit or external certification in this review.
+
+---
+
+## Appendix (archival, added by the lane): the reviewer's returned summary message, verbatim
+
+Reviewer: openai-codex/gpt-6.2-astra, mode deep, range `main..` at 005b1f923. The text above this appendix is the
+reviewer's own file (its commit 0e7bf0513), unmodified. The tool call returned the following message:
+
+> **Request changes before export.** The binary-form dictionary, odd-square obstruction, and continued-fraction theorem survive review. I confirmed the new II₁ zero **11,119,687,681** across all 52,725 admissible values of `b` and verified its I₁₃ rescue exactly.
+>
+> Four claims need correction:
+>
+> - **F2:** Odd *presentation* level does not mean a solution is specific to numerator 4. II₁ at 1801 and I₁₁ at 1009 both give all-even denominators and hence solutions for numerator 8. The parity theorem holds for **normalized** level.
+> - **Splitting:** The claimed Gaussian prime-factor restriction is false: `N(1+2(1+6i)) = 153 = 3²·17`. The real-quadratic character argument likewise does not exclude using arbitrary continued-fraction data.
+> - **Geometry:** At 3361 the form `[5,6,674]` lies exactly on the proposed II₁ hypercycle, yet II₁ is empty. The tube does not enforce the required coefficient congruences.
+> - **F4:** “All F4 primes except 3361 lie on II₁” is false at 193, 37, and 1621. All 14 specifically listed (★)-zero primes do pass.
+>
+> The union census through 10⁹ reproduced byte-for-byte; I did not replay the full higher intervals. The proof audit, all 19 FRONTIER screens, statistical and script findings, and replay coverage are in `data/z84/xreview/REVIEW_GEOM_LATTICE_R1_ASTRA.md`, committed as `0e7bf0513`.
+
+Dispositions: `notes/z84/GEOM_LATTICE.md` §11.

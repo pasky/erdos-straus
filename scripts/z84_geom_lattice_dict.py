@@ -104,6 +104,7 @@ def main():
     P = int(sys.argv[1]) if len(sys.argv) > 1 else 500
     bad = 0
     nchk = 0
+    nrows = ntrip = 0
     for p in range(5, P):
         if not is_prime(p):
             continue
@@ -116,21 +117,35 @@ def main():
             a, b_ = sorted([v for v in (x, y, z) if v % p == 0])
             c = [v for v in (x, y, z) if v % p][0]
             Y, Z = a // p, b_ // p
-            assert (Y * Z) % c == 0 or True
+            assert (Y * Z) % c == 0, (p, x, y, z)          # YZ/x = e f^2 is an integer
             assert (4 * Y - 1) * (4 * Z - 1) * c == c + 4 * p * Y * Z, (p, x, y, z)
         for (x, y, z) in t1:
             pz = [v for v in (x, y, z) if v % p == 0][0]
             X, Y = [v for v in (x, y, z) if v % p]
             Zq = pz // p
+            assert (X * Y) % Zq == 0, (p, x, y, z)         # XY/Z = e d^2 is an integer
             assert (4 * X - p) * (4 * Y - p) * Zq == p * p * Zq + 4 * X * Y, (p, x, y, z)
         cII = crit_II(p)
         cI = crit_I(p)
         ok = (bool(t2) == bool(cII)) and (bool(t1) == bool(cI))
-        # numerator 8
+        # reconstruct the triples from every criterion row; the sets must equal the brute-force solution sets
+        recII = set()
+        for (e, b, A) in cII:
+            g = 4 * e * b; f_ = (A + 1) // g; s_ = (p + g * b) // A; d = f_ * s_ - b
+            assert d >= 1 and p * f_ + b + d == 4 * e * f_ * b * d
+            recII.add(tuple(sorted((e * b * d, p * e * b * f_, p * e * d * f_))))
+        recI = set()
+        for (e, b, m) in cI:
+            g = 4 * e * b; d = (m + p) // g; k = (g * b + 1) // m; t = k * d - b
+            assert t >= 1 and d * (4 * e * b * t - 1) == p * (b + t)
+            recI.add(tuple(sorted((e * b * d, e * d * t, p * e * b * t))))
+        ok = ok and recII == set(t2) and recI == set(t1)
+        nrows += len(cII) + len(cI); ntrip += len(recII) + len(recI)
+        # numerator 8: existence via an even parameter e, and exact set equality via halving the all-even triples
         s8 = all_solutions(8, p)
         c8 = bool(crit_II(p, parity=0)) or bool(crit_I(p, parity=0))
-        ok8 = (bool(s8) == c8)
-        # solution counts: number of distinct solutions equals number of distinct (x,y,z) generated
+        halved = set(tuple(v // 2 for v in tr) for tr in (recII | recI) if all(v % 2 == 0 for v in tr))
+        ok8 = (bool(s8) == c8) and halved == s8
         nchk += 1
         if not (ok and ok8):
             bad += 1
@@ -139,7 +154,8 @@ def main():
             eI = sorted(set(e for e, _, _ in cI)); eII = sorted(set(e for e, _, _ in cII))
             print(f"p={p}: #sol={len(sols)} typeI={len(t1)} typeII={len(t2)} 8/p sols={len(s8)} "
                   f"e-values II={eII[:12]} I={eI[:12]}")
-    print(f"checked {nchk} primes < {P}: mismatches = {bad}")
+    print(f"checked {nchk} primes < {P}: mismatches = {bad}; criterion rows = {nrows}, distinct reconstructed triples = {ntrip} "
+          f"(= brute-force solution sets; halved all-even triples = brute-force 8/p solution sets)")
     # squares
     sqbad = 0
     for N in range(3, 60, 2):
@@ -148,9 +164,12 @@ def main():
             sqbad += 1
             print("SQUARE HIT", n)
     print("odd squares N^2, N<60: divisor-criterion hits =", sqbad)
-    # composites of F3 (criteria as divisor statements; II = N_II family, I = Type-I family with p∤ replaced by n)
+    # composites of F3: rows of the two divisor criteria within the search cutoffs b(4eb-2)<=n resp. 2eb<=n+1
+    # (not orientation-normalised solution counts; only emptiness / non-emptiness is meaningful)
     for n in (105, 4545, 1465, 3865):
-        print(f"n={n}: critII hits={len(crit_II(n))} critI hits={len(crit_I(n))}")
+        print(f"n={n}: critII rows={len(crit_II(n))} critI rows={len(crit_I(n))}")
+    if bad or sqbad:
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()

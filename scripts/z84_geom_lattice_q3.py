@@ -44,5 +44,19 @@ def main():
                   f"mean model={sum(m for _, m in sel)/len(sel):.1f} ratio={sum(c for c, _ in sel)/sum(m for _, m in sel):.2f}")
     print("  (p, N1, model, q3):", [(p, c, round(m, 1), q) for p, c, m, q in sorted(zip(ps, cnt, model, qq), key=lambda t: t[1])[:6]])
 
+def v2():
+    """N_1 on 25 random M-primes near 1.1e10 with 2^k || p-1, k = 3, 7, 11 (does 2-adic closeness to 1 matter?)."""
+    random.seed(5)
+    for k in (3, 7, 11):
+        out = []
+        while len(out) < 25:
+            x = random.randrange(10**10, 12 * 10**9); x -= x % (2**k); x += 1
+            if x % 840 in M and (x - 1) % (2**(k + 1)) != 0 and is_prime(x): out.append(x)
+        cnt = [N1(p) for p in out]; mod = [0.089 * L1(p, PR) * log(p) ** 2 for p in out]
+        mean = sum(cnt) / len(cnt); sd = (sum((c - mean) ** 2 for c in cnt) / (len(cnt) - 1)) ** .5
+        print(f"2^{k} || p-1: n={len(out)} mean N1={mean:.1f} (sd {sd:.1f}, s.e. {sd/len(cnt)**.5:.1f}) min={min(cnt)} "
+              f"mean model={sum(mod)/len(mod):.1f} ratio={sum(cnt)/sum(mod):.2f}", flush=True)
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "v2": v2()
+    else: main()

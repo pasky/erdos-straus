@@ -77,12 +77,14 @@ int main(int argc, char **argv) {
     uint64_t LIM = argc > 1 ? strtoull(argv[1], 0, 10) : 1000000;
     int EMAX = argc > 2 ? atoi(argv[2]) : 6;
     int dump = argc > 3;
+    if (EMAX < 1 || EMAX > 63 || LIM < 5 || LIM > 1000000000ULL) { fprintf(stderr, "need 1<=EMAX<=63, 5<=LIM<=1e9\n"); return 1; }
     sieve(2 * LIM + 100000);
     uint64_t nz[64] = {0}, last[64] = {0}, nzM[64] = {0}, lastM[64] = {0};
     uint64_t nIq = 0, lastIq = 0, nIqM = 0, lastIqM = 0;
     uint64_t nU = 0, lastU = 0, nUM = 0, lastUM = 0;        /* II_1 u I_q */
     uint64_t nAll = 0, lastAll = 0;                          /* union II_e, e<=EMAX */
-    uint64_t nOdd = 0, lastOdd = 0, nOddM = 0, lastOddM = 0; /* union II_e, e odd <=EMAX, u I_q(q odd) */
+    uint64_t nOdd = 0, lastOdd = 0, nOddM = 0, lastOddM = 0; /* union II_e, e odd <=EMAX, u I_q(q odd): parameter parity only;
+                                                                 the normalised level e*gamma^2 may be even (Prop 4) */
     uint64_t np = 0, npM = 0;
     for (uint64_t p = 5; p <= LIM; p += 4) {
         if (spf[p] != p) continue;
@@ -111,7 +113,7 @@ int main(int argc, char **argv) {
     printf("II_1 u I_q: zeros=%llu last=%llu | in M: zeros=%llu last=%llu\n",
            (unsigned long long)nU, (unsigned long long)lastU, (unsigned long long)nUM, (unsigned long long)lastUM);
     printf("union II_e (e<=%d): zeros=%llu last=%llu\n", EMAX, (unsigned long long)nAll, (unsigned long long)lastAll);
-    printf("4-specific (odd e<=%d II, or I_q with q odd): zeros=%llu last=%llu | in M: zeros=%llu last=%llu\n", EMAX,
+    printf("no hit with an odd parameter (II_e, e odd <=%d, or I_q with q odd) [parameter parity, NOT parity of the solution]: zeros=%llu last=%llu | in M: zeros=%llu last=%llu\n", EMAX,
            (unsigned long long)nOdd, (unsigned long long)lastOdd, (unsigned long long)nOddM, (unsigned long long)lastOddM);
     free(spf);
     return 0;

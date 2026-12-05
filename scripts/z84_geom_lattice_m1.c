@@ -1,7 +1,8 @@
 /* z84 GEOM_LATTICE: table-free census of the single-lattice line II_1 on Mordell classes.
  * For every prime p in [LO,HI] with p mod 840 in {1,121,169,289,361,529}:
  *   II_1(p): exists b>=1, b(4b-2)<=p : p+4b^2 has a divisor A == -1 (mod 4b).
- * Engine: deterministic Miller-Rabin (64-bit) + trial division + Pollard-Brent rho; independent of the SPF-table engines.
+ * Engine: deterministic Miller-Rabin (64-bit) + trial division + Pollard rho (Floyd cycle detection); independent of the SPF-table engines.
+ * Certified use: 2 <= LO <= HI <= 1e11 (p+4b^2 < 2^38; all products via 128-bit).
  * usage: m1 LO HI   -> prints "Z1M p" for every zero, then totals. */
 #include <stdio.h>
 #include <stdlib.h>

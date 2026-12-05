@@ -109,6 +109,7 @@ def cf_check(P):
                 bad += 1
                 if bad < 5: print("CF MISMATCH", p, A, direct, viaE)
     print(f"cf: primes<{P}, moduli tested={tot}, coprime Type-II triples (e,f,b)={nsol}, mismatches={bad}")
+    if bad: sys.exit(1)
 
 # ---------------------------------------------------------------- hard
 def cf_list(num, den):
@@ -214,7 +215,7 @@ if __name__ == "__main__":
 def genus(P):
     """Check Thm 3 on all criterion hits for primes p==1(4) < P:
        II hits (e,b,A): Jacobi (A/p) = -1 and A == 3 (4);  I hits (e,b,m): Jacobi (e/p) = -1.
-       Also: every denominator Q_i of the continued fraction of sqrt(p) has (Q_i/p) != -1 (norms)."""
+       Also: every complete-quotient denominator Q_i of the continued fraction of sqrt(p) has Legendre symbol (Q_i/p) = +1."""
     sys.path.insert(0, "scripts")
     from z84_geom_lattice_dict import crit_II, crit_I
     from math import isqrt
@@ -230,10 +231,10 @@ def genus(P):
             ai = (a0 + Pi) // Qi
             Pi = ai * Qi - Pi
             Qi = (p - Pi * Pi) // Qi
-            if Qi % 2: assert jacobi(Qi, p) != -1
+            assert jacobi(Qi % p, p) == 1, (p, Qi)     # Legendre symbol; Q_i = +-(h^2 - p k^2), even Q_i included
             nq += 1
             if Qi == 1: break
-    print(f"genus: primes p==1(4) < {P}: II hits checked={n2} (all (A/p)=-1, A==3 mod 4); I hits checked={n1} (all (e/p)=-1); CF(sqrt p) Q_i checked={nq}")
+    print(f"genus: primes p==1(4) < {P}: II hits checked={n2} (all (A/p)=-1, A==3 mod 4); I hits checked={n1} (all (e/p)=-1); CF(sqrt p) Q_i checked={nq} (all (Q_i/p)=+1)")
 
 if __name__ == "__main__" and sys.argv[1] == "genus":
     genus(int(sys.argv[2]))
