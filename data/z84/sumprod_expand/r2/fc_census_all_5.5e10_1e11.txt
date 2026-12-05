@@ -1,0 +1,10 @@
+# census M=4 LO=55000000001 HI=100000000000 class=all
+# exhaustive cut-offs: max tau = 3600, max tau(n^2) = 200475 for n <= 75000000001; PC scanned to k < 57600, FC (if needed) to k <= 2405700
+record least FC k=63 at p=55001827609
+record least FC k=71 at p=55095612961
+record least FC k=79 at p=55396428649
+record least FC k=95 at p=55867877521
+record least FC k=103 at p=57086826889
+SUMMARY M=4 [55000000001, 100000000000] class=all: primes=1795831701 (k=1 trivial: 897917787), slow-path primes=0, PC-zero=0, FC-zero=0, max least PC k=407 at p=57222100321, max least FC k=103 at p=57086826889
+HIST least PC k [1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >=4096]: 897917787 822978589 63400747 11485748 48777 52 1 0
+HIST least FC k [same bins]: 897917787 822978589 63400747 11498464 36110 4 0 0

@@ -1,0 +1,9 @@
+# 30487 primes, p in [898716289, 9999392680489], least odd prime non-residue between 83 and 149
+SUMMARY list M=4 KMAX=20000: primes=30487, no hit=0, no FC=0, no PC=0 (within k <= KMAX); max least hit k=103 at 9394632409009, max least FC k=111 at 9394632409009, max least PC k=135 at 2774894171449
+HIST least hit k (<= (3, 7, 11, 15, 19, 23, 31, 47, 63, 95, 127, 20000), none): [12542, 7134, 4202, 2654, 1415, 978, 897, 550, 96, 18, 1, 0, 0]
+HIST least FC k (<= (3, 7, 11, 15, 19, 23, 31, 47, 63, 95, 127, 20000), none): [12542, 7134, 4171, 2675, 1338, 1015, 878, 586, 115, 30, 3, 0, 0]
+HIST least PC k (<= (3, 7, 11, 15, 19, 23, 31, 47, 63, 95, 127, 20000), none): [12542, 7134, 4171, 2675, 1257, 1045, 838, 642, 121, 51, 7, 4, 0]
+least hit cell is an FC cell: 30255; least FC cell later: 232; least PC cell later than least FC cell: 221
+TOP least hit: p=9394632409009 (n_odd=83): hit 103, FC 111, PC 111; p=3196475144641 (n_odd=97): hit 91, FC 103, PC 103; p=9780470213089 (n_odd=89): hit 91, FC 91, PC 91; p=536134876369 (n_odd=83): hit 83, FC 83, PC 83; p=3133201166209 (n_odd=83): hit 83, FC 83, PC 111
+TOP least FC: p=9394632409009 (n_odd=83): hit 103, FC 111, PC 111; p=3196475144641 (n_odd=97): hit 91, FC 103, PC 103; p=9581424930841 (n_odd=97): hit 51, FC 103, PC 103; p=3676363863769 (n_odd=103): hit 35, FC 91, PC 103; p=9780470213089 (n_odd=89): hit 91, FC 91, PC 91
+TOP least PC: p=2774894171449 (n_odd=97): hit 63, FC 63, PC 135; p=3259226425009 (n_odd=89): hit 55, FC 55, PC 131; p=3953782087369 (n_odd=89): hit 43, FC 43, PC 131; p=3993793147369 (n_odd=89): hit 43, FC 51, PC 131; p=3133201166209 (n_odd=83): hit 83, FC 83, PC 111

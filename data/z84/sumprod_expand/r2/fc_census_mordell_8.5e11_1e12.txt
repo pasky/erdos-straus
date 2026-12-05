@@ -1,0 +1,9 @@
+# census M=4 LO=850000000001 HI=1000000000000 class=mordell
+# exhaustive cut-offs: max tau = 6144, max tau(n^2) = 426465 for n <= 750000000001; PC scanned to k < 98304, FC (if needed) to k <= 5117580
+record least FC k=71 at p=850355174881
+record least FC k=79 at p=854847561649
+record least FC k=83 at p=854999934721
+record least FC k=127 at p=857236517281
+SUMMARY M=4 [850000000001, 1000000000000] class=mordell: primes=170139516 (k=1 trivial: 0), slow-path primes=0, PC-zero=0, FC-zero=0, max least PC k=171 at p=894989071729, max least FC k=127 at p=857236517281
+HIST least PC k [1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >=4096]: 0 97428636 41024481 31587967 98378 54 0 0
+HIST least FC k [same bins]: 0 97428636 41024481 31613230 73156 13 0 0
