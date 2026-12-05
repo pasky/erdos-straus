@@ -1,0 +1,25 @@
+# p=3361: 5 cap-one seeds in the box p/4 < x <= 3p/4, x <= y <= 60p; ES triples 15, ES squareclasses [5, 29, 43693, 57137, 87386, 97469, 171411, 184855, 265519, 339461, 379793, 581453]
+SEED p=3361 x=847 y=106414 Z=562033142 r=7 class=36971 class_is_ES_class=False 2-splittings=1
+   no chain found (no admissible splitting, barren component, or caps reached)
+SEED p=3361 x=858 y=199914 Z=8614243 r=13 class=36971 class_is_ES_class=False 2-splittings=0
+   chain found: 3-splitting + merge, then 3 flips, merge -> ES triple (841, 942210, 91836266490) class=97469 class_changed=True
+CHAIN 3361 | 858,199914,8614243/169 -> 858,54549,199914,777288,203873178168 -> 858,54549,159016,203873178168 -> 858,40716,16543224,203873178168 -> 841,999108,16543224,203873178168 -> 841,942210,167114134440,203873178168 -> 841,942210,91836266490
+SEED p=3361 x=880 y=18645 Z=200530704 r=5 class=36971 class_is_ES_class=False 2-splittings=19
+   chain found: 2-splitting, then 2 flips, merge -> ES triple (990, 5555, 336066390) class=184855 class_changed=True
+CHAIN 3361 | 880,18645,200530704/25 -> 880,18645,8217360,336066390 -> 880,27720,56560,336066390 -> 990,6160,56560,336066390 -> 990,5555,336066390
+SEED p=3361 x=924 y=9273 Z=290887828 r=3 class=36971 class_is_ES_class=False 2-splittings=33
+   chain found: 2-splitting, then 2 flips, merge -> ES triple (990, 5555, 336066390) class=184855 class_changed=True
+CHAIN 3361 | 924,9273,290887828/9 -> 924,9273,35760060,336066390 -> 924,11088,56560,336066390 -> 990,6160,56560,336066390 -> 990,5555,336066390
+SEED p=3361 x=924 y=10083 Z=1035188 r=3 class=1 class_is_ES_class=False 2-splittings=12
+   chain found: 2-splitting, then 4 flips, merge -> ES triple (990, 5555, 336066390) class=184855 class_changed=True
+CHAIN 3361 | 924,10083,1035188/9 -> 924,10083,115500,27728250 -> 1375,2750,10083,27728250 -> 1210,2750,27728250,305010750 -> 1210,2750,27497250,336066390 -> 1210,5445,5555,336066390 -> 990,5555,336066390
+# p=2521: 3 cap-one seeds in the box p/4 < x <= 3p/4, x <= y <= 60p; ES triples 9, ES squareclasses [1, 2, 11, 27731, 47899, 73109, 118487, 133613, 821846]
+SEED p=2521 x=646 y=76228 Z=11304164 r=17 class=95798 class_is_ES_class=False 2-splittings=0
+   chain found: 3-splitting + merge, then 2 flips, merge -> ES triple (644, 30252, 1217643) class=1 class_changed=True
+CHAIN 2521 | 646,76228,11304164/289 -> 646,42126,76228,574788,11399962 -> 646,27132,574788,11399962 -> 646,30252,257142,574788 -> 646,30252,208012,1217643 -> 644,30252,1217643
+SEED p=2521 x=660 y=151260 Z=138655 r=3 class=5 class_is_ES_class=False 2-splittings=0
+   chain found: 3-splitting + merge, then 0 flips, merge -> ES triple (644, 30252, 1217643) class=1 class_changed=True
+CHAIN 2521 | 660,151260,138655/9 -> 660,26565,37815,151260,1217643 -> 644,37815,151260,1217643 -> 644,30252,1217643
+SEED p=2521 x=760 y=100840 Z=95798 r=5 class=2 class_is_ES_class=True 2-splittings=1
+   chain found: 3-splitting + merge, then 2 flips, merge -> ES triple (644, 30252, 1217643) class=1 class_changed=True
+CHAIN 2521 | 760,100840,95798/25 -> 760,3933,100840,151260,10436940 -> 760,3933,60504,10436940 -> 644,57960,60504,10436940 -> 644,60504,60504,1217643 -> 644,30252,1217643

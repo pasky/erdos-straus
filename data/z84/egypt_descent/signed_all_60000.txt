@@ -1,0 +1,37 @@
+# file /tmp/z84_sols_60000.txt M-only=False primes=3018 characters=4096
+## population all: trivial characters 1; primes with empty population 0
+   mod exact: non-trivial characters never vanishing: 7; fewest vanishing primes: a&1: 0, a&1*b&1*D&1: 0, a&1*b&1*a&2*b&2: 0; plain count vanishes at 0 primes
+      never vanishing: a&1: (#W>0, #W<0) for p=1 mod 8: (0, 1491), p=5 mod 8: (0, 1527); mean |W|/N = 0.393; primes with |W| = 1: 1; max |W| = 115
+      never vanishing: a&1*b&1*D&1: (#W>0, #W<0) for p=1 mod 8: (1491, 0), p=5 mod 8: (1527, 0); mean |W|/N = 0.711; primes with |W| = 1: 0; max |W| = 238
+      never vanishing: a&1*b&1*a&2*b&2: (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (1525, 2); mean |W|/N = 0.366; primes with |W| = 1: 2; max |W| = 104
+      never vanishing: D&1*D&2: (#W>0, #W<0) for p=1 mod 8: (1, 1490), p=5 mod 8: (7, 1520); mean |W|/N = 0.372; primes with |W| = 1: 5; max |W| = 111
+      never vanishing: a&2*b&2*D&2: (#W>0, #W<0) for p=1 mod 8: (0, 1491), p=5 mod 8: (0, 1527); mean |W|/N = 0.701; primes with |W| = 1: 1; max |W| = 221
+      never vanishing: a&1*b&1*D&1*a&2*b&2*D&2: (#W>0, #W<0) for p=1 mod 8: (0, 1491), p=5 mod 8: (0, 1527); mean |W|/N = 0.719; primes with |W| = 1: 0; max |W| = 225
+      never vanishing: a&1*D&1*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (5, 1522); mean |W|/N = 0.508; primes with |W| = 1: 4; max |W| = 181
+   mod 3: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(C/p)*b&1*C&2: 929, (C/p)*a&1*C&1*b&2*D&2: 929, (C/p)*C&1*a&2*C&2*D&2*m=7(8): 930; plain count vanishes at 1037 primes
+   mod 4: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*C&1*a&2*b&2*C&2*m=7(8): 681, (a/p)*(C/p)*a&1*C&1*D&1*C&2*m=7(8): 684, (a/p)*(C/p)*(D/p)*b&1*C&1*D&1*a&2*b&2*m=7(8): 688; plain count vanishes at 744 primes
+   mod 5: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(C/p)*(D/p)*a&1*b&1*C&1*D&1*a&2*b&2*C&2*D&2: 528, (D/p)*a&1*D&1*C&2: 529, (a/p)*(D/p)*b&1*C&1*a&2*D&2*m=7(8): 532; plain count vanishes at 611 primes
+   mod 7: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*a&1*b&1*C&1*D&1*b&2*C&2*m=7(8): 369, (a/p)*(C/p)*(D/p)*C&1*D&1*C&2*D&2*m=7(8): 371, (C/p)*b&1*D&1*a&2*b&2: 372; plain count vanishes at 420 primes
+   mod 8: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*a&1*C&1*a&2: 318, a&1*C&1*a&2*D&2*m=7(8): 318, (D/p)*b&1*C&1*a&2*D&2: 319; plain count vanishes at 374 primes
+## population TypeI: trivial characters 8; primes with empty population 0
+   mod exact: non-trivial characters never vanishing: 8; fewest vanishing primes: b&1*m=7(8): 0, (C/p)*b&1*m=7(8): 0, a&1*D&1*m=7(8): 0; plain count vanishes at 0 primes
+      never vanishing: b&1*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (5, 1522); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: (C/p)*b&1*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1, 1490), p=5 mod 8: (1522, 5); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: a&1*D&1*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (5, 1522); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: (C/p)*a&1*D&1*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1, 1490), p=5 mod 8: (1522, 5); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: b&1*a&2*b&2*D&2*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1, 1490), p=5 mod 8: (1522, 5); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: (C/p)*b&1*a&2*b&2*D&2*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (5, 1522); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: a&1*D&1*a&2*b&2*D&2*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1, 1490), p=5 mod 8: (1522, 5); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+      never vanishing: (C/p)*a&1*D&1*a&2*b&2*D&2*m=7(8): (#W>0, #W<0) for p=1 mod 8: (1490, 1), p=5 mod 8: (5, 1522); mean |W|/N = 0.602; primes with |W| = 1: 5; max |W| = 161
+   mod 3: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*a&1*b&1*a&2: 938, (a/p)*(C/p)*(D/p)*a&1*b&1*a&2: 938, (a/p)*(D/p)*D&1*a&2: 938; plain count vanishes at 989 primes
+   mod 4: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*a&1*b&1*C&1: 688, (a/p)*(C/p)*(D/p)*a&1*b&1*C&1: 688, (a/p)*(D/p)*C&1*D&1: 688; plain count vanishes at 748 primes
+   mod 5: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(D/p)*b&1*C&2: 541, (a/p)*(C/p)*(D/p)*b&1*C&2: 541, (a/p)*(D/p)*a&1*D&1*C&2: 541; plain count vanishes at 632 primes
+   mod 7: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*C&2: 369, (a/p)*(C/p)*C&2: 369, (a/p)*a&1*b&1*D&1*C&2: 369; plain count vanishes at 428 primes
+   mod 8: non-trivial characters never vanishing: 0; fewest vanishing primes: (D/p)*a&1*b&1*b&2*C&2: 320, (C/p)*(D/p)*a&1*b&1*b&2*C&2: 320, (D/p)*D&1*b&2*C&2: 320; plain count vanishes at 392 primes
+## population TypeII: trivial characters 4; primes with empty population 0
+   mod exact: non-trivial characters never vanishing: 0; fewest vanishing primes: a&1*b&1*m=7(8): 1, C&1*m=7(8): 1, a&1*b&1*a&2*b&2*C&2*m=7(8): 1; plain count vanishes at 0 primes
+   mod 3: non-trivial characters never vanishing: 0; fewest vanishing primes: (C/p)*(D/p)*D&2*m=7(8): 917, (C/p)*(D/p)*a&1*b&1*C&1*D&2*m=7(8): 917, (C/p)*(D/p)*a&2*b&2*C&2*D&2*m=7(8): 917; plain count vanishes at 1005 primes
+   mod 4: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(C/p)*a&1*b&1*D&2*m=7(8): 677, (a/p)*(C/p)*C&1*D&2*m=7(8): 677, (a/p)*(C/p)*a&1*b&1*a&2*b&2*C&2*D&2*m=7(8): 677; plain count vanishes at 693 primes
+   mod 5: non-trivial characters never vanishing: 0; fewest vanishing primes: (a/p)*(C/p)*(D/p)*a&1*b&1*b&2*D&2: 541, (a/p)*(C/p)*(D/p)*C&1*b&2*D&2: 541, (a/p)*(C/p)*(D/p)*a&1*b&1*a&2*C&2*D&2: 541; plain count vanishes at 584 primes
+   mod 7: non-trivial characters never vanishing: 0; fewest vanishing primes: (C/p)*(D/p)*D&2: 379, (C/p)*(D/p)*a&1*b&1*C&1*D&2: 379, (C/p)*(D/p)*a&2*b&2*C&2*D&2: 379; plain count vanishes at 415 primes
+   mod 8: non-trivial characters never vanishing: 0; fewest vanishing primes: a&1*a&2*D&2: 325, b&1*C&1*a&2*D&2: 325, a&1*b&2*C&2*D&2: 325; plain count vanishes at 342 primes
