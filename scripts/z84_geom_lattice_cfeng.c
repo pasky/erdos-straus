@@ -3,7 +3,9 @@
  *                    a_{i+1} = 4 g^2 - 1 (g >= 1)  and  f_i r_i - f_i r_{i+1} - f_{i-1} r_i = 1
  * (normalised level e = g^2 a perfect square; (e,f,b) = (g^2, f_i, r_i), A = 4 e f b - 1).
  * For every prime p in M within [LO,HI] search A <= ACAP; print the primes with no witness ("NOWIT p").
- * Independent of z84_geom_lattice_m1.c in method (no integer factorisation; only Miller-Rabin for primality of p).
+ * This is a FILTER: a prime without witness A <= ACAP is not thereby a zero; unresolved primes go to
+ * z84_geom_lattice_resolve.py (complete divisor search).  No integer factorisation here; the Miller-Rabin primality
+ * routine is the same code as in z84_geom_lattice_m1.c.
  * usage: cfeng LO HI ACAP */
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,6 +51,7 @@ static uint64_t witness(uint64_t p, uint64_t cap) {
 int main(int argc, char **argv) {
     if (argc < 4) return 1;
     uint64_t LO = strtoull(argv[1], 0, 10), HI = strtoull(argv[2], 0, 10), CAP = strtoull(argv[3], 0, 10);
+    if (LO < 2 || LO > HI || HI > 1000000000000ULL || CAP < 3 || CAP > 4000000000ULL) { fprintf(stderr, "need 2<=LO<=HI<=1e12, 3<=ACAP<=4e9 (all Euclid products stay below 2^64)\n"); return 1; }
     static const int M840[6] = {1, 121, 169, 289, 361, 529};
     uint64_t np = 0, nz = 0, maxA = 0, pmax = 0;
     for (uint64_t base = LO - LO % 840; base <= HI; base += 840)

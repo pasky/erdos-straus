@@ -1,1 +1,3 @@
+resolve: data/z84/geom_lattice/cfeng_1e9_5e10.txt: [1000000001,50000000000], 64642900 primes, 86 NOWIT (cap 3000000)
+resolve: data/z84/geom_lattice/cfeng_5e10_1e11.txt: [50000000001,100000000000], 62440738 primes, 55 NOWIT (cap 3000000)
 resolve: 141 NOWIT primes; 140 have a verified II_1 witness (largest least b = 20391); II_1 zeros (complete b-range, no witness): [11119687681]

@@ -89,7 +89,8 @@ int main(int argc, char **argv) {
     if (argc < 4) return 1;
     uint64_t LO = strtoull(argv[1], 0, 10), HI = strtoull(argv[2], 0, 10);
     int mode = argv[3][0];   /* 'c', 'l', 'm' */
-    if (HI > 1000000000000ULL || LO < 2) { fprintf(stderr, "range\n"); return 1; }
+    if (HI > 1000000000000ULL || LO < 2 || LO > HI) { fprintf(stderr, "range\n"); return 1; }
+    if ((mode != 'c' && mode != 'l' && mode != 'm') || (argv[3][1] && argv[3][0] != 'l' && argv[3][1] != '7')) { fprintf(stderr, "mode must be c7, lowl or m\n"); return 1; }
     int cls[16], nc = 0;
     leg_init();
     for (int r = 1; r < 840; r += 2) {

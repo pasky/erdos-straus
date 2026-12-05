@@ -38,7 +38,8 @@ for q in sorted(set(x[1] for x in d)):
     sc = sum(x[4] * phi(4 * q) / math.log(x[0] / (2 * q)) ** 2 for x in s) / len(s)
     print(f"  {q:3d} {len(s):4d} {mNI:7.2f} {mEI:7.2f} {mNI/mEI if mEI else float('nan'):6.2f} {sc:8.3f} {sum(1 for x in s if x[3]==0):4d} {sum(x[2] for x in s)/len(s):7.2f}")
 
-big = [x for x in d if x[1] == 11]
-if len(big) > 30:
-    print(f"within q=11 (n={len(big)}): Pearson corr(N1, NI)={corr([x[2] for x in big],[x[3] for x in big]):.3f}, "
-          f"Spearman={corr(rank([x[2] for x in big]), rank([x[3] for x in big])):.3f}")
+print("within-q correlation of (N1, NI):   q  n  Pearson  Spearman   (small n: not a population estimate)")
+for q in sorted(set(x[1] for x in d)):
+    g = [x for x in d if x[1] == q]
+    if len(g) >= 9:
+        print(f"  {q:3d} {len(g):4d} {corr([x[2] for x in g],[x[3] for x in g]):+.3f} {corr(rank([x[2] for x in g]), rank([x[3] for x in g])):+.3f}")

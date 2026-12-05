@@ -172,3 +172,16 @@ I_q (q=least QNR): zeros=429 last=9971641 | in M: zeros=318 last=9971641
 II_1 u I_q: zeros=1 last=3361 | in M: zeros=1 last=3361
 union II_e (e<=8): zeros=0 last=0
 no hit with an odd parameter (II_e, e odd <=8, or I_q with q odd) [parameter parity, NOT parity of the solution]: zeros=3 last=541 | in M: zeros=0 last=0
+in M, by least non-residue q: q  #primes  #I_q zeros  #II_1 zeros
+  q=11  10301  10  8
+  q=13  5232  88  9
+  q=17  2612  20  6
+  q=19  1289  50  1
+  q=23  621  73  1
+  q=29  263  12  0
+  q=31  127  29  0
+  q=37  48  30  0
+  q=41  13  1  0
+  q=43  3  2  0
+  q=47  3  3  0
+  q=53  1  0  0

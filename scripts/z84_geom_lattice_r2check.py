@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""z84 GEOM_LATTICE R2: exact checks of Props 7, 9, 10 (notes/z84/GEOM_LATTICE.md).
-  auto   : Prop 7 - explicit witnesses outside M u C7 for all primes p == 1 (4) below a bound
-  marked : Prop 9 - stability of the marked forms under Gamma_theta ∩ Gamma^0(e) (odd e), on random samples
-  bridge : Prop 10 - conductor-r dictionary for the CAP_TO_ZERO root exchange; (e/p) = -1 on every packet found
+"""z84 GEOM_LATTICE R2: exact checks of Props 7, 10, 11 (notes/z84/GEOM_LATTICE.md).
+  auto   : Prop 7  - explicit witnesses outside M u C7 for all primes p == 1 (4) below a bound
+  marked : Prop 10 - stability of the (sign-unrestricted) marked forms under Gamma_theta ∩ Gamma^0(e) (odd e), on
+                     random samples; and the substitution [[1,0],[-2f,1]] : [4fb-1,4b,s] -> [4fd-1,-4d,s] on II_1 rows
+  bridge : Prop 11 - index-r dictionary for the CAP_TO_ZERO root equation; (e/p) = -1 on every packet found; the
+                     packets with r > 1 whose triple is already integral are counted (r^2 need not be the exact denominator)
 """
 import sys, random
 from fractions import Fraction as F
@@ -61,12 +63,26 @@ def marked(trials):
         C2 = A * be * be + B * be * de + C * de * de
         assert B2 * B2 - 4 * A2 * C2 == -4 * e * p and B2 % (4 * e) == 0 and C2 % e == 0, (e, p, A, B, C, al, be, ga, de)
         ok += 1
-    # the unmarked form of the R1 review is in another Gamma_theta coset: [5,6,674] has B/2 odd
     print(f"marked: {ok} random (form, substitution) pairs: marking 4e|B, e|C preserved by Gamma_theta ∩ Gamma^0(e)")
+    # the swap b <-> d: pull back [A,B,C] = [4fb-1, 4b, s] by (X,Y) -> (X, -2fX + Y), i.e. the matrix [[1,0],[-2f,1]]
+    from z84_geom_lattice_dict import crit_II
+    nsw = 0
+    for p in (13, 17, 29, 37, 41, 409, 2521):
+        for (e, b, A) in crit_II(p):
+            if e != 1: continue
+            fpar = (A + 1) // (4 * b); sq = (p + 4 * b * b) // A; d = fpar * sq - b
+            al, be, ga, de = 1, 0, -2 * fpar, 1
+            B, C = 4 * b, sq
+            A2 = A * al * al + B * al * ga + C * ga * ga
+            B2 = 2 * A * al * be + B * (al * de + be * ga) + 2 * C * ga * de
+            C2 = A * be * be + B * be * de + C * de * de
+            assert (A2, B2, C2) == (4 * fpar * d - 1, -4 * d, sq), (p, b, A)
+            nsw += 1
+    print(f"marked: {nsw} II_1 rows: pull-back by [[1,0],[-2f,1]] sends [4fb-1,4b,s] to [4fd-1,-4d,s]")
 
 def bridge(P):
     """enumerate packets r^2 + 4 e b^2 + p l = 4 e b l t r (gcd(r,2p)=1) for small parameters; check the form, the sum, (e/p)"""
-    n = 0; nint = 0
+    n = 0; nint = 0; nred = 0
     for p in [q for q in range(13, P, 4) if is_prime(q)]:
         for e in range(1, 40):
             for b in range(1, 25):
@@ -89,8 +105,15 @@ def bridge(P):
                         # exchange: r' = (4 e b^2 + p l)/r is an integer and gives another packet with the same (e,b,l,t)
                         assert (4 * e * b * b + p * l) % r == 0 and (4 * e * b * b + p * l) // r == 4 * e * b * l * t - r
                         n += 1; nint += (r == 1)
-    print(f"bridge: {n} packets (primes p==1(4) < {P}), {nint} with r=1; form [4ebtr-p, 4eb, el] has disc -4e r^2, "
-          f"r | (A+p)/B, the triple sums to 4/p, r' = 4eblt - r, and (e/p) = -1 in every case")
+                        if r > 1 and (p * e * b * b2) % (r * r) == 0: nred += 1   # triple already integral
+    print(f"bridge: {n} packets (primes p==1(4) < {P}), {nint} with r=1, {nred} with r>1 but an integral triple; "
+          f"form [4ebtr-p, 4eb, el] has disc -4e r^2, r | (A+p)/B, the triple sums to 4/p, r' = 4eblt - r, and (e/p) = -1 in every case")
+    # R2 review counterexample: r = 3 but the triple is integral
+    p, e, b, r, l, t = 173, 5, 3, 3, 27, 1
+    assert r * r + 4 * e * b * b + p * l == 4 * e * b * l * t * r
+    b2 = l * t * r - b
+    assert (e * t * r * b, e * t * r * b2, F(p * e * b * b2, r * r)) == (45, 1170, 22490)
+    print("bridge: (p,e,b,r,l,t) = (173,5,3,3,27,1) satisfies (i) with r = 3 and gives the integral triple (45, 1170, 22490)")
     # the two CAP_TO_ZERO examples
     for (p, e, l, t, b, r) in ((2521, 38, 7, 1, 1, 17), (26881, 11, 15, 611, 15 * 611 - 1, 1)):
         assert r * r + 4 * e * b * b + p * l == 4 * e * b * l * t * r and jacobi(e % p, p) == -1

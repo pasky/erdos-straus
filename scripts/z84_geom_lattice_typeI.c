@@ -82,6 +82,7 @@ int main(void) {
     unsigned long long pin;
     while (scanf("%llu", &pin) == 1) {
         uint64_t p = pin, q = 2;
+        if (p > 2000000000ULL || p % 4 != 1 || !isprime(p)) { fprintf(stderr, "skip %llu (need a prime p == 1 (4), p <= 2e9)\n", pin); continue; }
         while (powmod(q, (p - 1) / 2, p) == 1) { q++; while (!isprime(q)) q++; }
         uint64_t n1 = 0, ni = 0; double E = 0.0, E0 = 0.0;
         for (uint64_t b = 1; b * (4 * b - 2) <= p; b++) {

@@ -8,7 +8,20 @@ sys.path.insert(0, "scripts")
 from z84_geom_lattice_probe import is_prime, divisors
 
 def main(files):
-    ps = sorted(set(int(l.split()[1]) for fn in files for l in open(fn) if l.startswith("NOWIT ")))
+    import re
+    ps = set(); tot = 0
+    for fn in files:
+        lines = open(fn).read().splitlines()
+        foot = [l for l in lines if l.startswith("CF engine:")]
+        if len(foot) != 1 or lines[-1] != foot[0]:
+            sys.exit(f"{fn}: missing or misplaced footer (truncated log?)")
+        mt = re.search(r"M-primes in \[(\d+),(\d+)\]: (\d+) ; without witness A<=(\d+): (\d+)", foot[0])
+        now = [int(l.split()[1]) for l in lines if l.startswith("NOWIT ")]
+        if not mt or int(mt.group(5)) != len(now) or any(not (int(mt.group(1)) <= p <= int(mt.group(2))) for p in now):
+            sys.exit(f"{fn}: footer does not match the NOWIT records")
+        ps.update(now); tot += int(mt.group(3))
+        print(f"resolve: {fn}: [{mt.group(1)},{mt.group(2)}], {mt.group(3)} primes, {len(now)} NOWIT (cap {mt.group(4)})")
+    ps = sorted(ps)
     zeros = []; maxb = 0
     for p in ps:
         assert is_prime(p)
