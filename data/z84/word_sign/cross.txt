@@ -1,0 +1,85 @@
+M 3361 11 Iword None qletters None small 0 11/23 0 adaptive (29, (39, 29, 3))
+M 7681 13 Iword None qletters (296, 13, 2) small 1 11/23 1 adaptive (13, (296, 13, 2))
+M 31081 11 Iword None qletters None small 0 11/23 0 adaptive (13, (1196, 13, 2))
+M 51361 11 Iword None qletters (519, 11, 9) small 1 11/23 1 adaptive (11, (519, 11, 9))
+M 58321 11 Iword None qletters (442, 11, 12) small 1 11/23 1 adaptive (11, (442, 11, 12))
+M 88729 17 Iword None qletters (17, 7, 752) small 1 11/23 1 adaptive (47, (35, 47, 54))
+M 167521 11 Iword None qletters (11, 14, 1095) small 1 11/23 1 adaptive (17, (704, 17, 14))
+M 197521 23 Iword (31, 3, 2147) qletters (2863, 23, 3) small 1 11/23 1 adaptive (23, (2863, 23, 3))
+M 217681 11 Iword None qletters (2199, 11, 9) small 1 11/23 1 adaptive (11, (2199, 11, 9))
+M 225289 17 Iword None qletters None small 0 11/23 0 adaptive (41, (916, 41, 6))
+M 231961 13 Iword None qletters None small 1 11/23 0 adaptive (29, (800, 29, 10))
+M 285121 13 Iword None qletters None small 1 11/23 1 adaptive (17, (5591, 17, 3))
+M 290761 17 Iword (39, 7, 1069) qletters None small 0 11/23 1 adaptive (47, (221, 47, 28))
+M 291481 13 Iword None qletters None small 1 11/23 0 adaptive (19, (14, 19, 1100))
+M 370801 11 Iword None qletters (11, 55, 614) small 1 11/23 1 adaptive (17, (404, 17, 54))
+M 704449 13 Iword None qletters (224, 13, 242) small 1 11/23 1 adaptive (13, (224, 13, 242))
+M 711649 17 Iword None qletters None small 1 11/23 1 adaptive (29, (2231, 29, 11))
+M 1093681 11 Iword None qletters None small 1 11/23 1 adaptive (37, (14780, 37, 2))
+M 1312921 17 Iword (3, 23, 19308) qletters (12872, 17, 6) small 1 11/23 1 adaptive (17, (12872, 17, 6))
+M 1456921 13 Iword None qletters (191, 13, 587) small 1 11/23 0 adaptive (13, (191, 13, 587))
+M 2084041 13 Iword (7, 119, 2505) qletters (80156, 13, 2) small 1 11/23 1 adaptive (13, (80156, 13, 2))
+M 2476321 19 Iword None qletters None small 1 11/23 0 adaptive (29, (4744, 29, 18))
+M 3622081 13 Iword None qletters None small 1 11/23 0 adaptive (599, (84, 599, 72))
+M 3888889 17 Iword None qletters (16340, 17, 14) small 1 11/23 1 adaptive (17, (16340, 17, 14))
+M 6193441 13 Iword None qletters None small 1 11/23 0 adaptive (29, (106784, 29, 2))
+M 18133369 13 Iword None qletters None small 1 11/23 1 adaptive (31, (206, 31, 2840))
+M 11119687681 13 Iword None qletters (427680296, 13, 2) small 1 11/23 1 adaptive (13, (427680296, 13, 2))
+miss counts among II1 misses (M includes the extra prime) [(('M', 'I-face'), 23), (('M', 'joined'), 3), (('M', 'q-letter'), 13), (('M', 'small'), 4), (('all', 'I-face'), 24), (('all', 'joined'), 3), (('all', 'q-letter'), 13), (('all', 'small'), 4), (('extra', 'I-face'), 1)]
+adaptive outer only: misses; max least, p, M; count [] (599, 3622081, 1) 232
+adaptive outer only: misses; max least, p, M; count [] (599, 3622081, 1) 27
+private <=100 (q), first k for slot/PC/both 25 None None None
+private <=100 (q), first k for slot/PC/both 49 None None None
+private <=100 (q), first k for slot/PC/both 121 None None None
+private <=100 (q), first k for slot/PC/both 169 None None None
+private <=100 (q), first k for slot/PC/both 289 None None None
+private <=100 (q), first k for slot/PC/both 361 None None None
+private <=100 (q), first k for slot/PC/both 529 None None None
+private <=100 (q), first k for slot/PC/both 105 None None None
+private <=100 (q), first k for slot/PC/both 1465 None None None
+private <=100 (q), first k for slot/PC/both 3865 None None None
+private <=100 (q), first k for slot/PC/both 4545 None None None
+private <=100 (q), first k for slot/PC/both 10305 None None None
+private <=100 (q), first k for slot/PC/both 12145 None None None
+private <=100 (q), first k for slot/PC/both 39361 None None None
+private <=100 (q), first k for slot/PC/both 67425 None None None
+private <=100 (q), first k for slot/PC/both 11 None None None
+private <=100 (q), first k for slot/PC/both 17 None None None
+private <=100 (q), first k for slot/PC/both 131 None None None
+private <=100 (q), first k for slot/PC/both 241 None None None
+private <=100 (q), first k for slot/PC/both 1590284203561 43 None None
+private <=100 (q), first k for slot/PC/both 6955940568721 None None None
+private <=100 (q), first k for slot/PC/both 17401609 None None None
+private <=100 (q), first k for slot/PC/both 409 None None None
+private <=100 (q), first k for slot/PC/both 577 None None None
+private <=100 (q), first k for slot/PC/both 5569 None None None
+private <=100 (q), first k for slot/PC/both 9601 None None None
+private <=100 (q), first k for slot/PC/both 23929 None None None
+private <=100 (q), first k for slot/PC/both 83449 123 None None
+private <=100 (q), first k for slot/PC/both 102001 None None None
+private <=100 (q), first k for slot/PC/both 329617 None None None
+private <=100 (q), first k for slot/PC/both 712321 None None None
+private <=100 (q), first k for slot/PC/both 1134241 None None None
+private <=100 (q), first k for slot/PC/both 1724209 None None None
+private <=100 (q), first k for slot/PC/both 1726201 None None None
+private <=100 (q), first k for slot/PC/both 5212561 None None None
+private <=100 (q), first k for slot/PC/both 8813281 None None None
+private <=100 (q), first k for slot/PC/both 2521 None None None
+private <=100 (q), first k for slot/PC/both 3361 None None None
+private <=100 (q), first k for slot/PC/both 21841 None None None
+private <=100 (q), first k for slot/PC/both 76441 None None None
+private <=100 (q), first k for slot/PC/both 113035442521 None None None
+private <=100 (q), first k for slot/PC/both 183783601 None None None
+private <=100 (q), first k for slot/PC/both 2238327841 None None None
+private <=100 (q), first k for slot/PC/both 4367159449 59 None None
+private <=100 (q), first k for slot/PC/both 3153419441929 None None None
+private <=100 (q), first k for slot/PC/both 3189177846574333650961 None None None
+private <=100 (q), first k for slot/PC/both 87481 None None None
+private <=100 (q), first k for slot/PC/both 944329 None None None
+private <=100 (q), first k for slot/PC/both 1915201 None None None
+private <=100 (q), first k for slot/PC/both 5410441 None None None
+private <=100 (q), first k for slot/PC/both 4071162211201 11 11 11
+private <=100 (q), first k for slot/PC/both 152790772681 11 None None
+direct faces 13 None (3, 3, 2)
+direct faces 3361 None None
+direct faces 7681 None None
