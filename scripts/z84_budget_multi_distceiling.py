@@ -1,6 +1,6 @@
-"""R2 full range: distinctness promise modulo any fully paid positive subgroup,
-all positive p-free seed corrections permitted (once with legal multiplicity).
-Every actual hit of the rule is explicitly checked; avoiders are signed DP tests.
+"""R2 full range: distinctness promise modulo any subgroup contained in the
+positive box; all positive p-free seed corrections permitted with legal multiplicity.
+Surviving count tests are searched for explicit avoiding lists using signed DP.
 """
 from itertools import combinations
 from math import gcd,isqrt,prod
