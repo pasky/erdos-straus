@@ -1,6 +1,6 @@
-Result: For `R = D(px) mod k`, `k = 4x − p`, a solution at `x` is exactly `−px ∈ R·R`; the certificates `|R| > φ(k)/2` (PC) and `R·R = (ℤ/k)^×` (FC) satisfy `PC ⟹ FC ⟹ solution` and are sharp; among all odd primes ≤ 10¹¹ and all Mordell-class primes ≤ 10¹² PC fails at exactly 87 481, 944 329, 1 915 201, 5 410 441 and FC fails nowhere; simultaneous PC failure in `J` windows has density `≪ (log X)^{−J/2}` among primes; no proof of ES is obtained.            Label: PROVED (rel. Kneser's theorem and the upper-bound sieve; Lemmas 1–3, C, Z, GP, Theorem B, P1, E, P2, S, Theorem M) + CONDITIONAL on Dickson (Prop. D) + CERTIFIED (censuses §5; up to 10⁸ / 1.9·10⁹ PC by three engines from two labs and FC by two engines of this lab; beyond that, one C engine with the regression and cross-engine checks of §5) + CONJECTURE (FC⁺, PC⁺, §7) + Assessment (§7)
-Scope: Claimed: the exact lemmas of §§1–4A; that cardinality of `R` alone, and the listed properties of `QR_k` and half-progressions at the stated thresholds, do not force a solution at a single `x`; Theorem M and its corollary (almost all primes, any power of `log`); the finite censuses of §5. NOT claimed: ES, ES for large `p`, a proof of FC or PC at any prime outside the censused sets, any positivity statement at composites beyond the listed calibration, novelty of the Type II pigeonhole test or of the Dickson construction (prior art below), or a barrier against growth arguments in general.
-Review: cross-model (R1: data/z84/xreview/REVIEW_SUMPROD_EXPAND_R1_ASTRA.md, "request changes", all findings addressed; R2: data/z84/xreview/REVIEW_SUMPROD_EXPAND_R2_ASTRA.md; §9)
+Result: For `R = D(px) mod k`, `k = 4x − p`, a solution at `x` is exactly `−px ∈ R·R`; the certificates `|R| > φ(k)/2` (PC) and `R·R = (ℤ/k)^×` (FC) satisfy `PC ⟹ FC ⟹ solution` and are sharp; among all odd primes ≤ 10¹¹ and all Mordell-class primes ≤ 10¹² PC fails at exactly 87 481, 944 329, 1 915 201, 5 410 441 and FC fails nowhere; no proof of ES is obtained.            Label: PROVED (rel. Kneser's theorem and the upper-bound sieve; Lemmas 1–3, C, Z, GP, Theorem B, P1, E, P2, S, Theorem M) + CONDITIONAL on Dickson (Prop. D) + CERTIFIED (censuses §5; see "Engines" for which engine covers which range) + CONJECTURE (FC⁺, PC⁺, §7) + Assessment (§7)
+Scope: Claimed: the exact lemmas of §§1–4A; that cardinality of `R` alone, and the listed properties of `QR_k` and half-progressions at the stated thresholds, do not force a solution at a single `x`; Theorem M (the PC form of a known fixed-window sieve bound); the finite censuses of §5. NOT claimed: ES, ES for large `p`, a pointwise proof of FC or PC at an arbitrary uncensused prime, any positivity statement at composites beyond the listed calibration, novelty of the Type II pigeonhole test, of the fixed-window sieve bound for misses, of single-window failure counts or of the Dickson construction (prior art below), or a barrier against growth arguments in general.
+Review: cross-model (R1: data/z84/xreview/REVIEW_SUMPROD_EXPAND_R1_ASTRA.md; R2: data/z84/xreview/REVIEW_SUMPROD_EXPAND_R2_ASTRA.md; both "request changes", all findings addressed, §9)
 Triage: DATA (certificate censuses; scoped METHOD-CX: half-cardinality plus generation does not force a hit), with two CONJECTUREs offered for the orchestrator's triage
 STATUS delta: none
 
@@ -15,12 +15,12 @@ STATUS delta: none
 * Two cardinality certificates are sharp: `|R| > φ(k)/2` (pigeonhole, PC) and `|R·R| = φ(k)` (full product cover, FC),
   with `PC ⟹ FC`. Misses with `|R| = φ(k)/2`, `|R·R| = φ(k) − 1` and `⟨R⟩ = (ℤ/k)^×` occur at Mordell-class primes.
 * PC fails at exactly four primes among all odd primes ≤ 10¹¹ and all Mordell-class primes ≤ 10¹²; FC at none, also
-  not at 61 759 primes with least non-residue ≥ 83 below 10¹⁴ nor at 818 CRT-built primes below 2⁶² (Round 2, §5.4).
-  Neither is proved for a single further prime: both need the residues mod `k` of the prime factors of `p + k`,
-  which is B2.
-* Round 2 adds: a sieve bound for simultaneous failure in `J` windows (Theorem M: density `≪ (log X)^{−J/2}` among
-  primes, hence PC and FC for all but `O_A(X/(log X)^A)` primes); the forced-window packing Lemma GP with its
-  cross-check against `WORD_SIGN`; and the conditional unboundedness of the least FC window (Prop. D).
+  not at the 61 759 primes of two families with least non-residue ≥ 83 below 10¹⁴ nor at 795 CRT-built primes below
+  2⁶² (Round 2, §5.4). No pointwise proof at an arbitrary remaining prime is obtained: both certificates need the
+  residues mod `k` of the prime factors of `p + k`, which is B2.
+* Round 2 also records, in this language: the forced-window packing Lemma GP and its relation to `WORD_SIGN`; the
+  fixed-window sieve bound of `POINTWISE_XWIN` for the larger event "PC fails in `J` windows" (Theorem M); and the
+  Dickson construction with a finite least FC window above any bound (Prop. D).
 
 **Prior art (found by the cross-review; this lane was run with light priming).**
 * The exponent-box form for `D(px)`: `notes/z80/ES_JUGULAR.md` §11 (FRONTIER §4 "Anatomy"), and the lane brief.
@@ -30,14 +30,18 @@ STATUS delta: none
 * The window form, the forced-support lemma and the Kneser threshold at prime modulus (conclusion: the ternary box is
   the whole generated group): `JOINT_BUDGET.md` §3 (Lemma 3.1, Prop. 3.2), which attributes them to
   `LONGSHOT_PIGEONHOLE` (O135) Lemma 1.1, Prop. 1.4, Lemma 2.1.
-* Forced windows, packing at the least non-residue and programmed hit/miss patterns: `WORD_SIGN.md` §1 and
-  `BUDGET_MULTI.md` Thm A (branches `side-agent/z84-word-sign`, `side-agent/z84-budget-multi`); the Dickson
-  construction of Prop. D: `CAP_BOUNDED.md` Thm 1.3 as cited there, and FRONTIER §4 item 4.
+* Forced windows, packing at the least non-residue, programmed hit/miss patterns and an almost-all PC statement:
+  `main:notes/z84/WORD_SIGN.md` §1, §5 and `main:notes/z84/BUDGET_MULTI.md` Thm A (main at `c588c52c4`).
+* The fixed-window sieve bound with exponent `1 + J/2` for Type II misses, and growing menus: `POINTWISE_XWIN.md`
+  Thm 1.2, Cor. 1.3, Thm 1.5. Single-window failure counts of order `X/(log X)^{3/2}`: `POINTWISE_WINDOW.md` Thm W1
+  (`k = 3`) and `notes/z80/EXTREME.md` Thm I (every fixed `k`). The Dickson construction: `CAP_BOUNDED.md` Thm 1.3,
+  `POINTWISE_SIZE.md` Prop. 8.4.
 * **Increment here:** (i) the full test with the Type I generator `p` and its census to 10¹¹ (all odd primes) and
   10¹² (`𝔐`), with a numerator-8 control; (ii) the certificate FC, the chain `EC ⟹ PC ⟹ FC ⟹ hit`, and FC's census;
   (iii) Mordell-class cells with `|R| = φ(k)/2`, `|R·R| = φ(k) − 1`, `⟨R⟩ = (ℤ/k)^×` and no hit; (iv) Lemma E;
-  (v) a correction of the brief's T1 identity; (vi) Theorem M. Priority against the rest of the repository was
-  **not** checked beyond the files named here.
+  (v) a correction of the brief's T1 identity; (vi) the extension of the fixed-window sieve bound from misses to PC
+  failure (Theorem M). Priority against the rest of the repository was **not** checked beyond the files named here
+  (all of them were pointed out by the two cross-reviews).
 
 Notation: `D(m)` = positive divisors; `R(m; k) = {d mod k : d ∣ m}`; a **hit** at `x` means `0 ∈ R + R (mod k)` for the
 relevant residue set. `𝔐 = {1, 121, 169, 289, 361, 529} mod 840`. Scripts: `scripts/z84_sumprod_expand_{lib,verify,stats,
@@ -164,8 +168,9 @@ genuine growth certificate below the pigeonhole bound (§4, FC).
 * In the §5.3 samples the largest `ρ := |R(px; k)|/(φ(k)/2)` among non-hitting cells with `−1 ∈ ⟨R⟩` is exactly 1 in
   every group of primes.
 
-So a step "`D(px) mod k` is large and generates, hence `0 ∈ D + D`" is false at these `(p, x)` unless its hypothesis
-implies `|R| > φ(k)/2` or `|R·R| = φ(k)`.
+So a step "`D(px) mod k` is large and generates, hence `0 ∈ D + D`" is false at these `(p, x)` whenever its hypothesis
+holds for them. This does not say that a valid hypothesis must imply PC or FC: at `p = 3313`, `k = 35`, `x = 837` one
+has `|R| = 12 = φ(k)/2`, `⟨R⟩` full, `|R·R| = 23 < 24`, and a hit (`3p ≡ −1`) with neither certificate.
 
 ## 4. Certificates: pigeonhole, product cover, energy, Kneser (PROVED)
 
@@ -242,82 +247,104 @@ resp. EC. Each implies ES(p). PC is finite to decide: a certificate requires `φ
 `|R(px; k)| ≤ φ(k)/2`; `|R·R| ≤ φ(k) − 1`; `px` has at most `φ(k)/2` divisors below `k`; `N⁺(x) ≥ 2τ(px)²/φ(k)`; and
 some subgroup `H ∌ −1` of `(ℤ/k)^×` violates the inequality of P2.
 
-## 4A. Many windows: forced windows, packing, a sieve bound, a conditional obstruction (Round 2; PROVED unless marked)
+## 4A. Many windows: forced windows, packing, fixed-window sieve bound, a conditional obstruction (Round 2)
 
-Here `p ≡ 1 (4)` is prime and a *window* is a `k ≡ 3 (4)`, `k ≤ 2p`, with `x = x_k = (p + k)/4` and `ε = (·/k)`.
+Here `p ≡ 1 (4)` is prime and a *window* is a `k ≡ 3 (4)`, `k ≤ 2p`, with `x = x_k = (p + k)/4` and `ε = (·/k)`. Most of
+this section restates known results of the campaign in the language of `R`; the increments are marked.
 
-**Forced windows (terminology of `BUDGET_MULTI.md` §1).** `x ≡ p/4 (mod k)`, so `ε(x) = ε(p) = (p/k) = (x/p)`. The window is
-*forced* if `(p/k) = −1`. Then the complement map `d ↦ x/d` on `D(x)` flips `ε`, and `x`, `p` are non-kernel elements
-of `R` that cost nothing. At an unforced window a hit needs at least two prime factors of `x`, counted with multiplicity, that
-are non-residues mod `p`. At an odd square no window is forced; this is where the next lemma fails for squares (F1).
+**Forced windows (terminology of `main:notes/z84/BUDGET_MULTI.md` §1).** `x ≡ p/4 (mod k)` and 4 is a square unit, so
+`ε(x) = ε(p) = (p/k) = (x/p)`. The window is *forced* if `ε(x) = −1`. Then complementation `d ↦ x/d` on `D(x)` flips
+`ε`, so it is a bijection between the residues of `D(x)` in `ker ε` and those outside:
+`|R(x; k)| = 2·|R(x; k) ∩ ker ε|`. At an unforced window a hit needs at least two prime factors of `x`, counted with
+multiplicity, that are non-residues mod `p`. At an odd square no window is forced (F1). For a general numerator `M`,
+`ε(p) = ε(M)ε(x)`, and the hypothesis that matters is `ε(x) = −1`, not `(p/k) = −1` (for `M = 8`, `p = 5`, `k = 3`, `x = 1`:
+`(p/3) = −1` but `ε(x) = +1` and there is no hit).
 
-**Lemma GP (packing in a forced window).** Let `(p/k) = −1` and let `U ⊂ D(x)` be a set of divisors with pairwise
-distinct residues mod `k` and `(d/p) = +1` for `d ∈ U`. Then `|R(x; k)| ≥ 2|U|`; so `|U| > φ(k)/4` gives PC (hence FC and
-a Type II solution). In particular this holds if `x` has `s` distinct prime factors `ℓ ≤ y` with `(ℓ/p) = +1`,
-`y^j < k`, and `Σ_{i ≤ j} C(s, i) > φ(k)/4`.
-*Proof.* `U` and `{x/d : d ∈ U}` have `|U|` residues each, in `ker ε` and in its complement. Products of at most `j`
-distinct primes `≤ y` are distinct integers below `k`. ∎
+**Lemma GP (packing in a forced window; PROVED).** Let `ε(x) = −1` and let `U ⊂ D(x)` be a set of divisors with
+pairwise distinct residues mod `k` and `(d/p) = +1` for `d ∈ U`. Then `|R(x; k)| ≥ 2|U|`; so `|U| > φ(k)/4` gives PC
+(hence FC and a Type II solution). By the displayed identity the lemma with the best `U` detects exactly the forced
+windows with `|R(x; k)| > φ(k)/2`. Two sufficient specialisations: `U` = the divisors `d < k` of `x` with `(d/p) = +1`
+(distinct integers below `k`); and, if `x` has `s` distinct prime factors `ℓ ≤ y` with `(ℓ/p) = +1` and `y^j < k`, the
+products of at most `j` of them, so that `Σ_{i ≤ j} C(s, i) > φ(k)/4` suffices.
+*Proof.* `U` and `{x/d : d ∈ U}` have `|U|` residues each, in `ker ε` and in its complement. ∎
 
-Lemma GP is the crude (pigeonhole) form, in a `k`-window, of the packing theorem of
-`side-agent/z84-word-sign:notes/z84/WORD_SIGN.md` §1. That theorem works in the single window `k = n_p` (row 1, the
-least non-residue, when `n_p ≡ 3 (4)`) or `4n_p`-outer row 2, where every small prime factor of `p + k` is automatically
-a residue; it replaces the pigeonhole by block growth plus Kneser and reaches a subgroup of index `D`, then needs an
-order test or a repair. Both need many small prime factors of the one integer `p + k`: Lemma GP needs
-`Σ_{i≤j} C(s, i) > φ(k)/4`, the packing theorem `s ≥ 2DjL`. Such a supply exists for primes prescribed by CRT
-(WORD_SIGN's own scope line: "no uniform supply at a prescribed prime") and is a congruence condition on `p` (Lemma S).
-In the samples of §5.6 (X3) Lemma GP certifies only a small minority of the PC cells; the others come from prime
-factors above `k`, whose classes are not forced by anything.
+Relation to `main:notes/z84/WORD_SIGN.md` (main at `c588c52c4`). Its §1 packing theorem treats the window `k = n_p`
+(row 1, the least non-residue, when `n_p ≡ 3 (4)`), where every small prime factor of `p + k` is a residue; its row 2 is
+an outer `4q` word, not a window in the present sense. It replaces the pigeonhole by block growth plus Kneser, reaches
+a subgroup of index at most `D`, and then needs an order test or a repair. Both it and the binomial form of Lemma GP
+ask for many small prime factors of the one integer `p + k`, which is available for primes prescribed by CRT
+(WORD_SIGN's scope line: "no uniform supply at a prescribed prime") and, for fixed primes, is a congruence condition
+on `p` (Lemma S). In the samples of §5.6 (X3) the small-divisor form (`d < k`) certifies 4–13 % of the PC cells. This
+says nothing about the unrestricted lemma, and PC cells do not need large prime factors: at `p = 577`, `k = 11`,
+`x = 147 = 3·7²` (unforced) the divisors of `x` alone occupy six of the ten units.
 
 Two cited tools (`main:notes/z84/LIT_SCOUT.md` §4, Lane 6) do not bridge either: Cochrane–Cochrane–Spencer
 (`|A + A| ≥ |A|^{3/2}/8` for suitable subgroups) is an additive-growth bound for subgroups, whereas the cell needs
 multiplicative cover by a capped box (Lemma Z, Lemma C); Harper–Matthiesen–Shparlinski bounds additive energy of
 smooth numbers on average, not the residues of the divisors of one integer modulo a tied `k`. Rel. the Dirichlet-GRH
 bound `n_p < (log p)²` quoted there, for `p ≡ 1 (24)` the first forced window is at most `3n_p < 3(log p)²` (`k = n_p`
-if `n_p ≡ 3 (4)`, else `k = 3n_p`); this locates a free non-kernel element, not a certificate.
+if `n_p ≡ 3 (4)`, else `k = 3n_p`); this locates a free non-kernel element, not occupancy.
 
-**Theorem M (simultaneous failure on `J` windows).** Let `k_1 < … < k_J` be integers `≡ 3 (mod 4)`. The number of
-primes `p ≤ X`, `p ≡ 1 (4)`, at which PC fails in each of the windows `k_1, …, k_J` is `≪_{k_1,…,k_J} X/(log X)^{1 + J/2}`.
-The same bound holds for the primes at which FC fails in each of these windows, and for those with no hit in them.
+**Theorem M (fixed-window stacking for the PC predicate; PROVED rel. the upper-bound sieve).** Let `k_1 < … < k_J` be
+integers `≡ 3 (mod 4)`. The number of primes `p ≤ X`, `p ≡ 1 (4)`, at which PC fails in each of the windows
+`k_1, …, k_J` is `≪_{k_1,…,k_J} X/(log X)^{1 + J/2}`.
+
+This is `POINTWISE_XWIN.md` Thm 1.2 / Cor. 1.3 with the predicate enlarged: that theorem proves the same bound, by the
+same sieve, for primes with no Type II hit in the windows. PC failure is a larger event (a window can hit, even with
+the generator `p`, without a PC cell), and it is the only increment of Theorem M. FC failure and a miss are
+sub-events, so the bound holds for them too.
 *Proof.* If PC fails at `k_j`, put `B_j = (ℤ/k_j)^× ∖ R(px_j; k_j)`; then `|B_j| ≥ φ(k_j)/2`, and no odd prime `ℓ` with
 `ℓ mod k_j ∈ B_j` divides `p + k_j` (such an `ℓ` would divide `x_j`, so its class would be in `R`). There are finitely
 many tuples `(B_j)`; fix one. Sift the integers `n ≤ X` by the primes `ℓ < z = X^{1/2}`, removing `n ≡ 0 (ℓ)` for all
 `ℓ`, and `n ≡ −k_j (ℓ)` for `ℓ > k_J` with `ℓ mod k_j ∈ B_j`. For `ℓ > k_J` the classes `0, −k_1, …, −k_J` are distinct
 mod `ℓ`, so `ω(ℓ) = 1 + #{j : ℓ mod k_j ∈ B_j} ≤ J + 1 < ℓ`. Every prime `p > z` in question survives. By the
-upper-bound sieve (Halberstam–Richert, *Sieve Methods*, Thm 2.2, dimension `κ = J + 1`) the number of survivors is
+upper-bound sieve (Halberstam–Richert, *Sieve Methods*, Thm 2.2 = Richert, *Lectures on Sieve Methods*, Thm 11.3;
+dimension at most `J + 1`, remainders `|r_d| ≤ ω(d)` for an interval of integers) the number of survivors is
 `≪ X ∏_{ℓ<z}(1 − ω(ℓ)/ℓ) ≤ X exp(−Σ_{ℓ<z} ω(ℓ)/ℓ)`, and by Mertens' theorem in progressions to the fixed moduli `k_j`,
-`Σ_{ℓ<z} ω(ℓ)/ℓ = (1 + Σ_j |B_j|/φ(k_j)) log log z + O(1) ≥ (1 + J/2) log log z + O(1)`. FC failure and a miss both
-imply PC failure (§4). ∎
+`Σ_{ℓ<z} ω(ℓ)/ℓ = (1 + Σ_j |B_j|/φ(k_j)) log log z + O(1) ≥ (1 + J/2) log log z + O(1)`. ∎
 
-**Corollary M1 (almost all primes).** For every `A > 0` the number of primes `p ≤ X` at which PC fails is
-`≪_A X/(log X)^A`; a fortiori the same holds for FC and for ES.
-*Proof.* Use the windows `3, 7, …, 4J − 1` with `J = 2A`; they are admissible for `p > 2J`. ∎
+**Corollary M1.** For every `A > 0` the number of primes `p ≤ X` at which PC fails is `≪_A X/(log X)^A`.
+*Proof.* Primes `p ≡ 3 (4)` have the trivial window `k = 1`. For `p ≡ 1 (4)` use the windows `3, 7, …, 4J − 1` with
+`J = ⌈2A⌉`; finitely many small primes are absorbed in the constant. ∎
 
-Comparison. For ES itself this is much weaker than Vaughan's `X exp(−c (log X)^{2/3})`, whose large sieve uses, for
-each prime `ℓ`, a fixed set of residue classes of `n` in which a solution exists. PC failure has no such fixed
-description — the forbidden classes `B_j` depend on the pattern — and the union over patterns costs `2^{φ(k)}` per
-window. Making the bound uniform in `J` would give roughly `X exp(−c (log log X)²)` (Assessment; not proved here).
-The exponent `J/2` is the natural one: the kernel pattern "every prime factor of every `x_j` is a residue mod `p`" has
-sieve dimension exactly `1 + J/2` and makes PC fail in all `J` windows (Assessment: no matching lower bound is
-proved).
+M1 is recorded only as the fixed-window consequence. It is superseded on each Mordell class by the private-window
+theorem of `main:notes/z84/WORD_SIGN.md` §5, whose exceptional set (for a success that includes PC) is `O(X·2^{−K})`
+with `K` the number of primes in `(7, (log X)^{1/8}]`, and `POINTWISE_XWIN.md` Thm 1.5 treats growing menus for misses.
+For ES itself all of these are weaker than Vaughan's `X exp(−c (log X)^{2/3})`. The factor `2^{φ(k)}` per window in the
+proof above is a feature of this proof, not of the predicate: PC failure implies that the law `μ` of a random squarefree
+subproduct of the primes of `x` has `|supp μ| ≤ φ(k)/2`, hence `Σ_{χ ≠ 1} |μ̂(χ)|² ≥ 1` by Cauchy–Schwarz and Parseval,
+which gives character-product majorants as in `notes/z80/EXTREME.md` §6 without enumerating missing sets (remark of the
+R2 review; not carried out here).
 
-**Proposition D (CONDITIONAL on Dickson's conjecture; cf. `CAP_BOUNDED.md` Thm 1.3 as cited in `BUDGET_MULTI.md`, and
-FRONTIER §4 item 4, (I)8).** For every `K ≥ 7` there are infinitely many primes `p ≡ 1 (840)` with no hit — hence no FC
-and no PC cell — in any window `k ≤ K`. So the least FC window is unbounded, conditionally.
-*Proof.* Let `𝒦 = {k ≤ K : k ≡ 3 (4)}` and `L = lcm(840, lcm 𝒦, ∏_{ℓ ≤ K+1} ℓ^{1 + max_{k∈𝒦} v_ℓ(k+1)})` (all primes
-`ℓ ≤ K + 1`). For `p = 1 + Lt` and
-`k ∈ 𝒦`: `v_ℓ(p + k) = v_ℓ(k + 1)` for every prime `ℓ ∣ k + 1`, so `p + k = (k + 1) r_k` with
-`r_k = 1 + (L/(k+1)) t`, and `p ≡ r_k ≡ 1 (mod k)`. The forms `1 + Lt` and `1 + (L/(k+1))t`, `k ∈ 𝒦`, have no fixed
-prime divisor: a prime `q ≤ K + 1` divides `L` and every slope, so all forms are `≡ 1 (q)`; a prime `q > K + 1` exceeds
-the number of forms, each of which has at most one root mod `q`. Dickson's conjecture gives infinitely many `t` with all of them prime. Then
-`R(px_k; k) = {d mod k : d ∣ (k+1)/4}`, a set of integers in `[1, (k+1)/4]`; two of them sum to at most `(k+1)/2 < k`,
-so there is no hit. ∎ (X4 checks the bookkeeping for `K = 23`.)
+Lower bounds (prior results, quoted). A single window does fail on the expected scale: `POINTWISE_WINDOW.md` Thm W1
+gives `≫ X/(log X)^{3/2}` primes `p ≡ 1 (840)` with no hit at `k = 3` (there `R = {1}`, so PC and FC fail), and
+`notes/z80/EXTREME.md` Thm I gives order `≍_k X/(log X)^{3/2}` on `𝔐` for every fixed `k ≡ 3 (4)` (rel. the preprint cited
+there). So the exponent `J/2` is sharp for `J = 1`. Simultaneous lower bounds for `J ≥ 2` windows are the open
+distinction (`POINTWISE_WINDOW.md` W2 for `{3, 7}` is conditional on Elliott–Halberstam).
 
-Unconditionally, `BUDGET_MULTI.md` Thm A programs hit/miss patterns on the first `J` *forced* windows (rough
-cofactors plus an upper sieve for class occurrences). It does not control unforced windows, and already `J = 1` for
-all windows — infinitely many primes `p ≡ 1 (12)` with every prime factor of `(p + 3)/4` `≡ 1 (3)`, i.e. no FC cell at
-`k = 3` — is a half-dimensional sieve problem over shifted primes that is not settled here. In the other direction
-Theorem M bounds the number of primes with `J` simultaneous failures. No prime at which FC fails in every window was
-found (§5.4), and none can be produced by Proposition D, which only reaches `K ≪ log p`.
+**Proposition D (CONDITIONAL on Dickson's conjecture; (i) is `CAP_BOUNDED.md` Thm 1.3 / `POINTWISE_SIZE.md` Prop. 8.4 in
+the present language, (ii) is the R2 review's addition).** Let `K ≥ 7`.
+* (i) There are infinitely many primes `p ≡ 1 (840)` with no hit — hence no FC and no PC cell — in any window `k ≤ K`.
+* (ii) Let `q ≡ 3 (4)` be a prime `> K + 1`. There are infinitely many such `p` that in addition have a PC (hence FC)
+  cell at the window `q`. So the least FC window, and the least PC window, take finite values exceeding any bound.
+
+*Proof.* (i) Let `𝒦 = {k ≤ K : k ≡ 3 (4)}` and `L = lcm(840, lcm 𝒦, ∏_{ℓ ≤ K+1} ℓ^{1 + max_{k∈𝒦} v_ℓ(k+1)})` (all primes
+`ℓ ≤ K + 1`). For `p = 1 + Lt` and `k ∈ 𝒦`: `v_ℓ(p + k) = v_ℓ(k + 1)` for every prime `ℓ ∣ k + 1`, so `p + k = (k + 1) r_k`
+with `r_k = 1 + (L/(k+1)) t`, and `p ≡ r_k ≡ 1 (mod k)`. The forms `1 + Lt` and `1 + (L/(k+1))t`, `k ∈ 𝒦`, have no fixed
+prime divisor: a prime `q′ ≤ K + 1` divides `L` and every slope, so all forms are `≡ 1 (q′)`; a prime `q′ > K + 1` exceeds
+the number of forms, each of which has at most one root mod `q′`. Dickson's conjecture gives infinitely many `t` with
+all of them prime. Then `R(px_k; k) = {d mod k : d ∣ (k+1)/4}`, a set of integers in `[1, (k+1)/4]`; two of them sum to
+at most `(k+1)/2 < k`, so there is no hit.
+(ii) Let `s > q` be a prime that is a primitive root mod `q`, and restrict `t` to the class with
+`1 + Lt ≡ −q (mod s^{q−2})` (possible since `s ∤ L`). Modulo `s` the forms are now constant and non-zero
+(`p ≡ −q`, `r_k ≡ (k − q)/(k + 1)`, and `0 < q − k < s`), and nothing changes at the other primes; so Dickson applies
+again. At the window `q`, `s^{q−2} ∣ x_q` and the residues of `1, s, …, s^{q−2}` are all `q − 1` units. ∎
+(X4 checks the bookkeeping of both parts for `K = 23`, `q = 31`, `s = 43`.)
+
+The construction has `log p ≫ K` (primorial in `L`); it gives no lower bound of order `log p` for the first successful
+window. Unconditionally, `main:notes/z84/BUDGET_MULTI.md` Thm A programs hit/miss patterns on the first `J` *forced*
+windows; it does not control unforced windows. Theorem M bounds the number of primes with `J` simultaneous failures
+from above. No prime at which FC fails in every window was found (§5.2, §5.4).
 
 ## 5. Data (CERTIFIED unless marked)
 
@@ -330,10 +357,21 @@ stated in the review. Round 2 adds a third engine, `scripts/z84_sumprod_expand_f
 trial division on the exhaustive slow path, 64-bit Miller–Rabin and Pollard rho only in `list` mode). It reproduces
 the Round 1 Python censuses exactly (all odd primes ≤ 10⁸: same four PC-negative primes, same least FC cells, same
 histogram and record; numerator 8 ≤ 2·10⁷: 231 and 22) and agrees with the Python library cell by cell on the
-fixture primes and on 60 primes near 10¹⁸ (X1, X2). Up to 10⁸ (all primes) and 1.9·10⁹ (`𝔐`) FC therefore rests on two
-engines, both from this lab, and EC on the Python engine only. **Beyond those ranges the censuses of §5.2 and the
-lists of §5.4 are single-engine (C) results.** The big runs were made before a last edit that touched only the `count`
-mode and a comment; the final source was re-run on `[3, 10¹⁰]`, the numerator-8 census and two lists, byte-identical.
+fixture primes and on 60 primes near 10¹⁸ (X1, X2).
+
+Coverage, per claim:
+* PC, all odd primes ≤ 10⁸ and `𝔐`-primes ≤ 1.9·10⁹, numerator 8 ≤ 2·10⁷: lane Python, lane C, and the R1 reviewer's
+  C++ (archived).
+* FC, all odd primes ≤ 10⁸ and numerator 8 ≤ 2·10⁷: lane Python (at the PC-negative primes), lane C, and an independent
+  cross-lab re-enumeration reported in the R2 review (smallest-prime-factor sieve, explicit divisors, pair products;
+  no artefact other than the review text). EC: lane Python only.
+* Beyond those ranges (to 10¹¹ / 10¹²): the lane C engine alone classified every prime. The R2 reviewer independently
+  reproduced the prime populations of the six Mordell chunks, the least windows at every chunk record, and the
+  histograms on ten slices of 67 201 integers, and re-enumerated both `lqnr` families of §5.4 in full with matching
+  counts, ranges, maxima and histograms.
+* Reproducibility: after the last source edits (input validation, the numerator-8 histogram label) the final binary
+  was re-run on `[3, 10¹⁰]` (all), on the first Mordell chunk `(10¹¹, 2.5·10¹¹]`, on the fixture and CRT lists and on
+  the `count` run, byte-identical; the numerator-8 file was regenerated (only its histogram label changed).
 
 **5.1 Calibration (`verify.txt`; every expectation is asserted).** V1: literal search for `4/p`, `p < 300`, agrees with
 Lemma 2(i) on 4 136 pairs `(p, x)`. V2: the criterion `d ∣ N²`, `d ≡ −N (k)` agrees with Lemmas 1–2 on 296 912 pairs
@@ -346,7 +384,7 @@ V10: agreement with the `Z61_PIGEON.md` list.
 **5.2 Certificate censuses (`r2/fc_census_*.txt`, C engine; Round 1 Python files `census_pc_*.txt`).** Each census is
 exhaustive in `k`: a PC cell needs `φ(k) < 4τ(x)` and an FC cell `φ(k) ≤ 3τ(x²)`; `k` is odd and at most `2·10¹²`, so it has
 at most ten distinct prime factors and `k/φ(k) < 3.28`; with the exact maxima `T₁ = max τ(n)`, `T₂ = max τ(n²)` over
-`n ≤ 3·HI/4` (printed in each file; e.g. 6144 and 426 465 for `HI = 10¹²`) no PC cell exists at `k ≥ 16T₁` and no FC cell
+`n ≤ ⌊3·HI/4⌋ + 1` (printed in each file; e.g. 6144 and 426 465 for `HI = 10¹²`) no PC cell exists at `k ≥ 16T₁` and no FC cell
 at `k > 12T₂`. The engine scans PC to `16T₁`, records the least FC cell on the way, and would scan FC to `12T₂` for a
 prime without one (this never happened for numerator 4). The Round 1 Python engine used the weaker but sufficient
 `kbound` (Rosser–Schoenfeld); V10 re-checks the 17 Type II PH-zeros of `Z61_PIGEON.md` §3 against it.
@@ -369,8 +407,9 @@ in `𝔐` (classes 121, 169, 1, 1) with least prime non-residue 29, 19, 11, 29. 
 hits with equality, `(87 481, 215)` and `(944 329, 95)` (V8, V9). PC-positive primes without an EC cell at `k ≤ 399`
 (Python engine, ranges of Round 1): 196 561, 957 402 601, 1 214 369 209.
 
-Numerator 8 (same engine, exhaustive): the 22 primes without an FC cell are 3, 11, 17, 131, 241 (no solution of `8/p`
-at all) and 17 primes that do have hits (113, 1249, 2161, 3361, 30 241, …, 18 476 641). So for numerator 8 "FC" is
+Numerator 8 (same engine, exhaustive): of the 231 primes without a PC cell, 91 exceed 5 410 441 (the first is
+5 417 329). The 22 primes without an FC cell are 3, 11, 17, 131, 241 (no solution of `8/p` at all) and 17 primes that
+do have hits (113, 1249, 2161, 3361, 30 241, …, 18 476 641). So for numerator 8 "FC" is
 strictly stronger than solubility at prime level, and neither PC nor FC is numerator-uniform; for numerator 4 no such
 prime is known.
 
@@ -402,8 +441,11 @@ the least non-residue lies in `ker ε`).
 | all primes `p = 1 + jQ < 2⁶²` (`one43`; `p ≡ 1` mod 8 and mod every odd prime ≤ 43) | 18 | 47 … 73 | 0 / 0 / 0 | 19, 23, 27 |
 | fixtures: (★)-zeros, hard primes < 2⁶², PC-negative primes, item-14 primes, census records | 33 | — | 0 / 0 / 4 | 127, 127, 251 |
 
-No prime without an FC cell was found. At the record prime 3 153 419 441 929 the least hit (`k = 127`) is already an FC
-cell; its least PC cell is `k = 191`.
+No prime without an FC cell was found. The rows overlap: `one43` is the `m = 1` part of `crt43`, and `crt43`, `crt47`
+share five further primes, so the three CRT rows contain 795 distinct primes; the two `lqnr` rows are disjoint (61 759
+primes). The `lqnr` rows are exhaustive for their stated conditions only (`p ≡ 1 (8)`; residues up to 79, resp. 97);
+they are not all primes below 10¹⁴ with least non-residue ≥ 83. At the record prime 3 153 419 441 929 the least hit
+(`k = 127`) is already an FC cell; its least PC cell is `k = 191`.
 
 **5.5 How far from FC-zero (Round 2; `r2/fc_count_mordell_1e8_k2000.txt`).** For the 179 468 Mordell-class primes
 ≤ 10⁸ and the windows `k ≤ 2000` (not exhaustive in `k`): 11 295 879 hits, 3 595 864 FC cells, 1 975 211 PC cells. No prime
@@ -411,11 +453,13 @@ has fewer than two FC cells; exactly two occur only at 3361 and 19 441; at most 
 61 681, 118 801; 177 073 primes have at least eleven. The least hit cell is itself an FC cell at 177 707 primes (99.0 %);
 in the two `lqnr` families this holds at 99.2 % and 99.3 %.
 
-**5.6 Python-side checks (Round 2; `r2/r2_checks.txt`, every expectation asserted).** X1, X2: cross-engine agreement
-(above). X3: on the §5.3 sample, Lemma GP certifies 10, 4, 33, 26, 28, 28 of the 78, 83, 358, 446, 536, 624 PC cells;
+**5.6 Python-side checks (Round 2; `r2/r2_checks.txt`; the transcript is written only after every assertion, including
+the populations and the numbers quoted here, has passed).** X1, X2: cross-engine agreement (above), on the
+regenerated families. X3: on the §5.3 sample, the small-divisor form of Lemma GP (`d < k`) certifies 10, 4, 33, 26, 28, 28 of the 78, 83,
+358, 446, 536, 624 PC cells;
 the integer count "more than `φ(k)/2` divisors of `px` below `k`" certifies 0, 0, 6, 1, 0, 1; about half of the PC cells
 (42, 34, 183, 212, 245, 299) lie in forced windows, and 83, 115, 380, 462, 563, 607 hits lie in unforced windows. X4:
-the bookkeeping of Prop. D for `K = 23` (`L = 53 542 288 800`). X5 (F3 calibration): for odd non-squares `n < 20 000`,
+the bookkeeping of Prop. D for `K = 23` (`L = 53 542 288 800`; part (ii) with `q = 31`, `s = 43`). X5 (F3 calibration): for odd non-squares `n < 20 000`,
 with cells restricted to `gcd(x, n) = 1` and `R = D(nx) mod k`, every `n` has a hit, an FC cell and a PC cell.
 
 ## 6. Falsifier table and FRONTIER §4 screens
@@ -423,9 +467,9 @@ with cells restricted to `gcd(x, n) = 1` and `R = D(nx) mod k`, every `n` has a 
 | screen | status of this note |
 |---|---|
 | **F1 odd squares** | For the two-layer box `{1, n}D(x)`, `n = m²`, `gcd(x, m) = 1`, every certificate fails at one named step: the box lies in `ker(·/k)` (Cor. 3.2), so `|R| ≤ φ(k)/2`, `R·R ⊂ ker`, `N⁺ ≥ 2τ²/φ(k)`, and P2 with `n` as a single generator of cap 1 fails at `H = ker(·/k)`. V4a. For `D(nx)` with the proper divisors of `n` nothing is claimed and T1 does not apply (mixed solutions such as `4/9 = 1/4 + 1/6 + 1/36`). Lemma GP needs a forced window `(n/k) = −1`, which does not exist for a square `n`. Theorem M and Prop. D are statements about primes. |
-| **F2 numerator 8** | Lemmas 1, C, Z, Theorem B, P1, FC, E, P2 are implications "certificate at `x` ⟹ solution at `x`", valid for every numerator, and assert no existence; Lemma 3 and Lemma GP need `4 ∣ M`. No certificate exists at 8/3, 8/11, 8/17, 8/131, 8/241 (V5; all five have no PC and no FC cell, exhaustively). Theorem M and Cor. M1 are numerator-uniform but are upper bounds for the *number* of failing primes, so they prove nothing false at these five. The numerator-4 statements "PC except at four primes" and "FC everywhere" are finite censuses, and both conjectures of §7 are false for numerator 8: PC⁽⁸⁾ fails at 231 and FC⁽⁸⁾ at 22 primes ≤ 2·10⁷ (last 19 991 329, resp. 18 476 641; exhaustive in `k`). Numerator 8 differs from 4 in two ways: the admissible `k` are `≡ −p` mod 8 instead of mod 4, and at a common `k` the divisor set shrinks, `x₈ = x₄/2` (at `p = 17`, `k = 7`: `x₄ = 6` gives five residues and a hit, `x₈ = 3` gives `{1, 2, 3}` and a miss). Nothing is asserted about the C-even (★) sub-line or pure numerator-8 Type II. |
+| **F2 numerator 8** | Lemmas 1, C, Z, Theorem B, P1, FC, E, P2 are implications "certificate at `x` ⟹ solution at `x`", valid for every numerator, and assert no existence; Lemma 3 needs `4 ∣ M`; Lemma GP needs `ε(x) = −1`, which for a general numerator is `ε(p)ε(M) = −1`, not `(p/k) = −1` (§4A). No certificate exists at 8/3, 8/11, 8/17, 8/131, 8/241 (V5; all five have no PC and no FC cell, exhaustively). Theorem M and Cor. M1 are numerator-uniform but are upper bounds for the *number* of failing primes, so they prove nothing false at these five. The numerator-4 statements "PC except at four primes" and "FC everywhere" are finite censuses, and both conjectures of §7 are false for numerator 8: PC⁽⁸⁾ fails at 231 primes ≤ 2·10⁷ (91 of them above the cutoff 5 410 441 of PC⁺, last 19 991 329) and FC⁽⁸⁾ at 22 (last 18 476 641), exhaustively in `k`; this refutes the transported conjectures, not every eventual version. Numerator 8 differs from 4 in two ways: the admissible `k` are `≡ −p` mod 8 instead of mod 4, and at a common `k` the divisor set shrinks, `x₈ = x₄/2` (at `p = 17`, `k = 7`: `x₄ = 6` gives five residues and a hit, `x₈ = 3` gives `{1, 2, 3}` and a miss). Nothing is asserted about the C-even (★) sub-line or pure numerator-8 Type II. |
 | **F3 composites** | No positivity statement is made at composites. Lemma 3, Cor. 3.2 and V6 are statements about odd `n`; calibration: the `ab ∣ x` object has the single odd non-square zero 4545 below 2·10⁵ (V6), which does not obstruct full composite ES. With cells restricted to `gcd(x, n) = 1` and the full `D(nx)`, every odd non-square `n < 20 000` (4545 and 105 included) has a PC cell (X5); the conjectures of §7 are stated for primes only. |
-| **F4 hard primes** | All 14 (★)-zero primes and all listed hard primes have hits (V7) and PC certificates (§5.2); so do the item-14 fixtures 193, 66 529, 5 101 441 (least PC `k` = 7, 31, 19). These are tests of the full divisor set, not rescues on a zero line. 87 481, 944 329, 1 915 201, 5 410 441 are test inputs for arguments whose output is `|D(px) mod k| > φ(k)/2` — not for growth arguments in general (FC holds there). Round 2: no prime without an FC cell among all odd primes ≤ 10¹¹, the Mordell-class primes ≤ 10¹², 61 759 primes below 10¹⁴ with least non-residue ≥ 83, and 818 CRT-built primes below 2⁶² with least non-residue ≥ 47 (§5.2, §5.4). |
+| **F4 hard primes** | All 14 (★)-zero primes and all listed hard primes have hits (V7) and PC certificates (§5.2); so do the item-14 fixtures 193, 66 529, 5 101 441 (least PC `k` = 7, 31, 19). These are tests of the full divisor set, not rescues on a zero line. 87 481, 944 329, 1 915 201, 5 410 441 are test inputs for arguments whose output is `|D(px) mod k| > φ(k)/2` — not for growth arguments in general (FC holds there). Round 2: no prime without an FC cell among all odd primes ≤ 10¹¹, the Mordell-class primes ≤ 10¹², the 61 759 primes of the two `lqnr` families below 10¹⁴ (least non-residue ≥ 83), and 795 distinct CRT-built primes below 2⁶² with least non-residue ≥ 47 (§5.2, §5.4). The square-class and CRT experiments give no near-square theorem and no thin-family transfer. |
 | **B2 tied modulus (§4 item 4)** | Not broken. `|R|`, `|R·R|`, `N⁺` and the P2 sums are functions of the residues mod `k`, with caps, of the prime factors of the single integer `p + k` and of `p mod k`; no theorem controls them at even one `k`. |
 | items 5–7 | `p` is fixed in every lemma of §§1–4 and in Lemma GP; Theorem M and Cor. M1 average over `p` (B6: they are almost-all statements and say nothing at a prescribed prime); the sample statistics are measurements; no asymptotic and no lower-tail bound is claimed. |
 | item 8 | P1 through divisors below `k`, Lemma GP through small prime factors, and Lemma S are congruence-plus-shape conditions for fixed `d`; they inherit B1. |
@@ -441,21 +485,20 @@ with cells restricted to `gcd(x, n) = 1` and `R = D(nx) mod k`, every `n` has a 
    theorem gives such growth only from knowledge of the classes and caps of the prime factors (P2), in the worst case
    with about `φ(k)/2` of them. Nothing here proves either endpoint at a single new prime.
 2. *Choosing `x`.* `k` is tied to `x`. For a fixed `d`, divisor-richness through `d ∣ x` is a congruence condition on
-   `p` (Lemma S). There is no uniform polylogarithmic cut-off for counting certificates: the divisor bound only gives
-   `k ≤ exp(O(log p/log log p))`, and for primes in suitable classes mod `4d`, `d` a product of `r` primes, one has
-   `k = 3^r`, `log p = O(r log r)` and `τ(px)²/φ(k) → ∞` (cross-review, finding 4; this gives no occupancy conclusion
-   either).
-3. *Simultaneity over `x`.* Different `x` live in different groups. Two things survive. (a) Lemma E can be summed over
-   `x`; it would need an upper bound for colliding divisor pairs below twice the density value at one `x`, which is
-   sufficient but not necessary, and which fails at squares. (b) Theorem M: failure in `J` prescribed windows forces
-   the prime factors of `J` shifted values `p + k_j` into half of the classes mod `k_j`, a sieve condition of dimension
-   at least `J/2`; this bounds the *number* of such primes and gives PC, FC and ES for all but `O_A(X/(log X)^A)` primes.
-   It cannot be upgraded to Vaughan's quality by the same route, because PC failure has no description by fixed
-   forbidden classes of `p` modulo primes `ℓ` (single-prime events give `|R| ≥ 4` at most), and it is not pointwise.
-4. *The other direction.* Conditionally on Dickson the least FC window is unbounded (Prop. D), with `K ≪ log p`; the
-   largest least FC window found is 167 (`p = 10 848 758 761`), the largest least hit window known is 127. No prime at
-   which FC fails in every window was found, and no mechanism for producing one is known: the natural candidates
-   (large least non-residue) still have FC cells at `k ≤ 127` (§5.4).
+   `p` (Lemma S). For counting certificates the divisor bound gives only `k ≤ exp(O(log p/log log p))`, and this
+   cannot be improved to a polylogarithmic cut-off through `τ` alone: for primes in suitable classes mod `4d`, `d` a
+   product of `r` primes, one has `k = 3^r`, `log p = O(r log r)` and `τ(px)²/φ(k) → ∞` (R1 review, finding 4). This
+   says nothing about the size of the least successful window.
+3. *Simultaneity over `x`.* Different `x` live in different groups. Two things are available. (a) Lemma E can be
+   summed over `x`; it would need an upper bound for colliding divisor pairs below twice the density value at one `x`,
+   which is sufficient but not necessary, and which fails at squares. (b) The fixed-window sieve (Theorem M, after
+   `POINTWISE_XWIN`): failure in `J` prescribed windows forces the prime factors of `J` shifted values `p + k_j` into
+   half of the classes mod `k_j`. This bounds the *number* of such primes; with `WORD_SIGN` §5 it gives PC outside a
+   set of size `O(X·2^{−K})` on each Mordell class. None of this is pointwise.
+4. *The other direction.* Single windows fail on the scale `X/(log X)^{3/2}` (`POINTWISE_WINDOW`, `EXTREME`), and
+   conditionally on Dickson the least FC window is finite and unbounded (Prop. D). The largest least FC window found
+   is 167 (`p = 10 848 758 761`); the largest least hit window known is 127. No prime at which FC fails in every window
+   was found, and the natural candidates (large least non-residue) still have FC cells at `k ≤ 127` (§5.4).
 
 **Conjectures (CONJECTURE; evidence §5.2, §5.4, §5.5; offered for triage, not proposed as STATUS targets).**
 * **FC⁺.** For every odd prime `p` there is an integer `x ∈ (p/4, 3p/4]` such that the divisors of `(px)²` meet every
@@ -463,23 +506,24 @@ with cells restricted to `gcd(x, n) = 1` and `R = D(nx) mod k`, every `n` has a 
 * **PC⁺.** For every prime `p > 5 410 441` there is an integer `x ∈ (p/4, 3p/4]` with `|D(px) mod (4x − p)| > φ(4x − p)/2`.
 
 Each implies ES at the primes it covers (Lemma FC, P1). Screens: both fail at odd squares for the box `{1, n}D(x)`
-(Cor. 3.2); both are false for numerator 8 (22, resp. 231 exceptions ≤ 2·10⁷), so a proof must use the numerator 4
+(Cor. 3.2); both are false for numerator 8 (22 exceptions, resp. 91 above the cutoff, ≤ 2·10⁷), so a proof must use the numerator 4
 through the density of windows and the size of `x`, or carry a threshold; neither is a statement about one fixed line,
 and neither breaks B2 — a proof would have to control the classes mod `k` of the prime factors of some `p + k`.
-Caveat (Assessment): no validated heuristic supports PC⁺. A Poisson model with mean equal to the measured number of
-PC cells per prime (17.8 near 10¹² in the windows `k ≤ 399`, §5.3) predicts about 19 PC-negative primes among the
-1.05·10⁹ Mordell primes in `(10¹¹, 10¹²]`, where none occurs; so the cells are not independent in the way such a model
-assumes, the census is the only support, and the exceptional set of PC could still be infinite. FC cells are about
-1.5–1.8 times as frequent as PC cells in the same windows (§5.3, §5.5).
+Caveat (Assessment): no validated heuristic supports either conjecture; the censuses are the only support, and the
+exceptional set of PC could still be infinite. (A Poisson comparison in the R2 draft was withdrawn: it used a mean
+measured on a different population and window range, and independent cells would not be Poisson anyway.) FC cells
+are about 1.5–1.8 times as frequent as PC cells in the same windows (§5.3, §5.5).
 
 **Proposed master-file text (for the orchestrator; not applied).** One line for FRONTIER §6, to be merged with the
 existing `Z61_PIGEON` entry if there is one: *Full divisor-residue certificates on `D(px) mod (4x−p)` (z84,
 `notes/z84/SUMPROD_EXPAND.md`; PROVED + CERTIFIED): `EC ⟹ PC ⟹ FC ⟹ hit`, PC: `|R| > φ(k)/2`, FC: `R·R = (ℤ/k)^×`; both
 thresholds are sharp (misses with `|R| = φ(k)/2`, `|R·R| = φ(k) − 1`, `⟨R⟩` full, at `𝔐`-primes). With the Type I
 generator `p`, PC fails at exactly 87 481, 944 329, 1 915 201, 5 410 441 among odd primes ≤ 10¹¹ and `𝔐`-primes ≤ 10¹²;
-FC at none there, nor at 61 759 primes < 10¹⁴ with least non-residue ≥ 83; numerator 8: 231 resp. 22 failures ≤ 2·10⁷.
-Simultaneous PC failure in `J` fixed windows: `≪ X/(log X)^{1+J/2}` primes (sieve), so PC and FC hold for all but
-`O_A(X/(log X)^A)` primes. Sufficient tests only; no pointwise growth is proved.* No FRONTIER §4 item is proposed. The
+FC at none there, nor at two families of 61 759 primes < 10¹⁴ with least non-residue ≥ 83; numerator 8: 231 resp. 22
+failures ≤ 2·10⁷. The fixed-window bound `≪ X/(log X)^{1+J/2}` of `POINTWISE_XWIN` Thm 1.2 holds for the larger event
+"PC fails in `J` windows". Sufficient tests only; no pointwise growth is proved; independent-check coverage: three
+engines to 10⁸ / 1.9·10⁹ (PC), one C engine beyond, with cross-lab spot checks (R2 review).* No FRONTIER §4 item, no
+new barrier and no new single-window problem is proposed. The
 census could also be weighed for STATUS §1F if the `Z61_PIGEON` census is listed there (AGENTS §3: a census reaches
 §1F only if it extends a listed one).
 
@@ -539,3 +583,30 @@ Process note: the reviewer subagent wrote the review file itself and also commit
 `scripts/z84_sumprod_r1_crosscheck.cpp`, a path outside this lane's `scripts/z84_sumprod_expand_*` pattern. It is left
 in place and unmodified, because the verbatim review cites it by that path and by output hash; whether to rename it is
 for the orchestrator.
+
+### R2
+
+Verdict: request changes; the numerator-4 census and Theorem M were confirmed (including an independent
+re-enumeration to 10⁸, of numerator 8, and of both `lqnr` families). Dispositions, by finding of
+`data/z84/xreview/REVIEW_SUMPROD_EXPAND_R2_ASTRA.md`:
+
+1. *Prior art for window failures and for the sieve bound.* Accepted. §4A now presents Theorem M as the PC form of
+   `POINTWISE_XWIN` Thm 1.2, quotes the single-window lower bounds (`POINTWISE_WINDOW` W1, `EXTREME` Thm I), records
+   that Cor. M1 is superseded by `WORD_SIGN` §5, and drops the "not settled here" sentence and the Vaughan-only
+   comparison; the character/Parseval remark is quoted.
+2. *Lemma GP.* Accepted: hypothesis `ε(x) = −1`; exactness remark; X3 described as the small-divisor form; the false
+   sentence about factors above `k` removed (`p = 577` example); numerator-8 counterexample recorded in §4A and F2.
+3. *818 rows vs 795 primes; `lqnr` not exhaustive for "least non-residue ≥ 83".* Accepted; counts corrected, X2
+   asserts 795.
+4. *Prop. D and a finite least FC window.* Accepted; part (ii) added with the reviewer's construction (X4), and the
+   `K ≪ log p` remark corrected.
+5. *Poisson comparison.* Accepted; withdrawn. The numerator-8 count above the PC⁺ cutoff (91) is stated.
+6. *Remnants of the R1 overstatement.* Accepted; the three sentences are corrected (`p = 3313` example added).
+* Proof-audit items: accepted (`J = ⌈2A⌉` and the trivial window in M1; "index at most `D`"; row 2 of `WORD_SIGN` is not
+  a window; citations pinned to `main` at `c588c52c4`; `CAP_BOUNDED` / `POINTWISE_SIZE` credited; `⌊3·HI/4⌋ + 1`).
+* Script items: accepted. C engine: `lqnr` rejects `Y < 17`; integer arguments, ranges and list lines are validated;
+  the numerator-8 histogram bin is labelled "other `k < 35`". `r2.py`: populations regenerated rather than read from
+  the transcript, quoted numbers asserted, transcript written last. Summariser rejects truncated or inconsistent
+  input. `stats_per_prime.tsv`: column renamed `sum_Nplus_offdiag`.
+* Export advice: accepted; no new barrier and no single-window open problem is proposed.
+

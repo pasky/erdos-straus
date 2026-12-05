@@ -1,7 +1,8 @@
 X1 cross-engine (C list vs Python, explicit divisors): 33 fixture primes, least hit/FC/PC cells agree
-X2 cross-engine on the CRT family crt43: first 60 primes (up to 732634634573524489), least hit/FC/PC cells agree
+X2 cross-engine on the CRT family crt43: first 60 primes (up to 732634634573524489), least hit/FC/PC cells agree; the lists crt43, crt47, one43 are the regenerated families and contain 795 distinct primes
+X4 Proposition D (ii), K = 23: q = 31, s = 43; p == -q (mod s^29) is compatible with p == 1 (mod L), keeps the 7 forms without fixed prime divisor (primes < 200 checked), and the powers of s below s^30 cover all 30 units mod q
 X4 Proposition D, K = 23: L = 53542288800; for t < 2000 every p = 1 + L t has p + k = (k+1) r_k, r_k == p == 1 (mod k), gcd(r_k, L) = 1 for k in [3, 7, 11, 15, 19, 23]; the 7 linear forms have no fixed prime divisor (primes < 200 checked; primes > 7 not dividing L cannot be fixed divisors)
-X3 columns: group, cells (k == 3 mod 4, k <= 399), forced cells, PC cells, PC cells in forced windows, PC cells certified by Lemma GP, cells with more than phi(k)/2 divisors of px below k, hits in unforced windows
+X3 columns: group, cells (k == 3 mod 4, k <= 399), forced cells, PC cells, PC cells in forced windows, PC cells certified by the small-divisor form of Lemma GP, cells with more than phi(k)/2 divisors of px below k, hits in unforced windows
 X3 star0: 1400 623 78 42 10 0 83
 X3 hard: 1000 388 83 34 4 0 115
 X3 M1e9: 2500 1108 358 183 33 6 380

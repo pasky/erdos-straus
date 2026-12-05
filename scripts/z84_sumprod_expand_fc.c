@@ -10,7 +10,10 @@
  *   /tmp/z84_fc census M LO HI all|mordell      primes LO <= p <= HI (HI <= 1.2e12), all odd or p mod 840 in Mordell classes
  *   /tmp/z84_fc list M KMAX < primes.txt         one prime per line (p < 2^62); least hit / FC / PC cell with k <= KMAX
  *   /tmp/z84_fc lqnr LO HI Y                     primes p == 1 (mod 8) in [LO, HI] with every prime <= Y a quadratic residue
+ *                                                (17 <= Y < 512: the wheel already imposes this for the primes <= 17)
  *   /tmp/z84_fc count M LO HI KMAX all|mordell   per-prime number of FC cells with k <= KMAX; prints the poorest primes
+ *                                                (for M = 4, "all" means all p == 1 (mod 4): p == 3 (mod 4) has k = 1)
+ * All integer arguments are digits or <digits>e<digits>; malformed input, LO > HI and out-of-range values are rejected.
  *
  * census: for every prime the cells are scanned in increasing k until a PC cell is found; the least FC cell is recorded on
  * the way (it is <= the least PC cell).  The fast path uses a segmented smallest-prime-factor sieve for x and covers
@@ -323,6 +326,7 @@ static int in_mordell(u64 p) {
 /* ---------------- census ---------------- */
 static int cmd_census(int M, u64 LO, u64 HI, int mord) {
     if (HI > 1200000000000ULL) die("HI too large");
+    if (LO > HI) die("LO > HI");
     u64 xmax = (3 * HI) / (u64)M + 1;
     u64 T1 = max_tau(xmax, 0), T2 = max_tau(xmax, 1);
     u64 KPC = 16 * T1, KFC = 12 * T2;
@@ -348,7 +352,7 @@ static int cmd_census(int M, u64 LO, u64 HI, int mord) {
     u64 nprimes = 0, ntrivial = 0, npczero = 0, nfczero = 0, nslow = 0;
     u32 maxpc = 0, maxfc = 0;
     u64 maxpc_p = 0, maxfc_p = 0;
-    u64 hist_pc[8] = {0}, hist_fc[8] = {0}; /* k: 1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >= 4096 */
+    u64 hist_pc[8] = {0}, hist_fc[8] = {0}; /* k: 1, 3, 7, other k < 35, 35-99, 100-399, 400-4095, >= 4096 */
     fac_t f;
     for (u64 A = LO - LO % SEG; A <= HI; A += SEG) {
         /* prime sieve on [A, A+SEG) */
@@ -459,7 +463,8 @@ static int cmd_census(int M, u64 LO, u64 HI, int mord) {
     printf("SUMMARY M=%d [%" PRIu64 ", %" PRIu64 "] class=%s: primes=%" PRIu64 " (k=1 trivial: %" PRIu64 "), slow-path primes=%" PRIu64
            ", PC-zero=%" PRIu64 ", FC-zero=%" PRIu64 ", max least PC k=%u at p=%" PRIu64 ", max least FC k=%u at p=%" PRIu64 "\n",
            M, LO, HI, mord ? "mordell" : "all", nprimes, ntrivial, nslow, npczero, nfczero, maxpc, maxpc_p, maxfc, maxfc_p);
-    printf("HIST least PC k [1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >=4096]:");
+    printf("HIST least PC k [%s]:", M == 4 ? "1, 3, 7, 11-31, 35-99, 100-399, 400-4095, >=4096"
+                                           : "1, 3, 7, other k < 35, 35-99, 100-399, 400-4095, >=4096");
     for (int i = 0; i < 8; i++) printf(" %" PRIu64, hist_pc[i]);
     printf("\nHIST least FC k [same bins]:");
     for (int i = 0; i < 8; i++) printf(" %" PRIu64, hist_fc[i]);
@@ -481,7 +486,10 @@ static int cmd_list(int M, u32 KMAX) {
     u64 mxp[3] = {0, 0, 0};
     while (fgets(line, sizeof line, stdin)) {
         if (line[0] == '#' || line[0] == '\n') continue;
-        u64 p = strtoull(line, NULL, 10);
+        char *end;
+        u64 p = strtoull(line, &end, 10);
+        while (*end == ' ' || *end == '\r' || *end == '\n') end++;
+        if (end == line || *end) die("list: malformed input line");
         if (p < 3 || p >= ((u64)1 << 62) || !is_prime64(p)) die("list: input is not an odd prime below 2^62");
         n++;
         u32 k0 = (u32)((M - p % M) % M);
@@ -514,6 +522,8 @@ static int cmd_list(int M, u32 KMAX) {
 
 /* ---------------- lqnr ---------------- */
 static int cmd_lqnr(u64 LO, u64 HI, u32 Y) {
+    if (Y < 17 || Y >= 512) die("lqnr: Y must satisfy 17 <= Y < 512");
+    if (LO > HI || HI > ((u64)1 << 62)) die("lqnr: bad range");
     /* wheel W = 8*3*5*7*11*13*17, classes == 1 (mod 8) and nonzero squares mod each wheel prime */
     static const u32 wp[6] = {3, 5, 7, 11, 13, 17};
     const u64 W = 8ULL * 3 * 5 * 7 * 11 * 13 * 17;
@@ -576,6 +586,7 @@ static int cmd_lqnr(u64 LO, u64 HI, u32 Y) {
 
 /* ---------------- count ---------------- */
 static int cmd_count(int M, u64 LO, u64 HI, u32 KMAX, int mord) {
+    if (LO > HI || HI > 1200000000000ULL) die("count: bad range");
     init_phi(KMAX + 8);
     u32 blim = 2;
     while ((u64)blim * blim <= HI + KMAX) blim++;
@@ -632,10 +643,12 @@ static int cmd_count(int M, u64 LO, u64 HI, u32 KMAX, int mord) {
 }
 
 static u64 parse_u64(const char *s) {
-    /* digits, or <digits>e<digits> */
+    /* digits, or <digits>e<digits>; anything else is rejected */
+    if (*s < '0' || *s > '9') die("bad integer argument");
     char *end;
     u64 v = strtoull(s, &end, 10);
     if (*end == 'e' || *end == 'E') {
+        if (end[1] < '0' || end[1] > '9') die("bad integer argument");
         long e = strtol(end + 1, &end, 10);
         for (long i = 0; i < e; i++) {
             if (v > UINT64_MAX / 10) die("limit overflow");
@@ -644,6 +657,11 @@ static u64 parse_u64(const char *s) {
     }
     if (*end) die("bad integer argument");
     return v;
+}
+static u32 parse_kmax(const char *s) {
+    u64 v = parse_u64(s);
+    if (v < 3 || v > 100000000ULL) die("KMAX must be in [3, 1e8]");
+    return (u32)v;
 }
 
 int main(int argc, char **argv) {
@@ -657,14 +675,18 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "list") && argc == 4) {
         int M = atoi(argv[2]);
         if (M != 4 && M != 8) die("M must be 4 or 8");
-        return cmd_list(M, (u32)parse_u64(argv[3]));
+        return cmd_list(M, parse_kmax(argv[3]));
     }
-    if (!strcmp(argv[1], "lqnr") && argc == 5) return cmd_lqnr(parse_u64(argv[2]), parse_u64(argv[3]), (u32)parse_u64(argv[4]));
+    if (!strcmp(argv[1], "lqnr") && argc == 5) {
+        u64 Y = parse_u64(argv[4]);
+        if (Y >= 512) die("lqnr: Y must satisfy 17 <= Y < 512");
+        return cmd_lqnr(parse_u64(argv[2]), parse_u64(argv[3]), (u32)Y);
+    }
     if (!strcmp(argv[1], "count") && argc == 7) {
         int M = atoi(argv[2]);
         if (M != 4 && M != 8) die("M must be 4 or 8");
         if (strcmp(argv[6], "all") && strcmp(argv[6], "mordell")) die("class must be all or mordell");
-        return cmd_count(M, parse_u64(argv[3]), parse_u64(argv[4]), (u32)parse_u64(argv[5]), !strcmp(argv[6], "mordell"));
+        return cmd_count(M, parse_u64(argv[3]), parse_u64(argv[4]), parse_kmax(argv[5]), !strcmp(argv[6], "mordell"));
     }
     die("usage: see source header");
     return 2;

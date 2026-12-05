@@ -6,6 +6,8 @@ Run:  uv run --offline --no-project python -B scripts/z84_sumprod_expand_adversa
                    and p == 1 (mod 840) when m == +-1 mod 3, 5, 7 ... (all Mordell classes occur).
   FAMILY = crt47 : 400 primes p = m^2 + Q', Q' = 8 * prod_{3 <= q <= 47} q, least non-residue >= 53.
   FAMILY = one43 : all primes p = 1 + j*Q < 2^62 (p == 1 modulo 8 and every odd prime <= 43: the 'p looks like 1' family).
+                   These 18 primes are the m = 1 part of crt43; crt43 and crt47 share 5 further primes; the three
+                   families contain 795 distinct primes.
   FAMILY = fixed : the lane's fixture primes below 2^62 ((*)-zeros, hard primes, the four PC-zeros, item-14 fixtures).
   FAMILY = summarize : reads the C engine's list output on stdin and prints a compact summary (for the two large
                    least-non-residue families produced by the engine's lqnr mode, whose full lists exceed the data cap).
@@ -60,12 +62,22 @@ def summarize():
     tail = []
     for line in sys.stdin:
         if line.startswith("p="):
-            d = dict(t.split("=") for t in line.split())
-            rows.append(tuple(int(d[key]) for key in ("p", "n_odd", "least_hit", "least_FC", "least_PC")))
+            try:
+                d = dict(t.split("=") for t in line.split())
+                rows.append(tuple(int(d[key]) for key in ("p", "n_odd", "least_hit", "least_FC", "least_PC")))
+            except (ValueError, KeyError):
+                raise SystemExit("summarize: malformed input line (truncated stream?)")
         elif line.startswith("SUMMARY"):
             tail.append(line.strip())
     print(f"# {len(rows)} primes, p in [{min(r[0] for r in rows)}, {max(r[0] for r in rows)}], "
           f"least odd prime non-residue between {min(r[1] for r in rows)} and {max(r[1] for r in rows)}")
+    if len(tail) != 1:
+        raise SystemExit("summarize: expected exactly one SUMMARY line (truncated or concatenated input?)")
+    m = {key: int(val) for key, val in __import__("re").findall(r"(primes|no hit|no FC|no PC)=(\d+)", tail[0])}
+    if m["primes"] != len(rows) or len({r[0] for r in rows}) != len(rows):
+        raise SystemExit("summarize: SUMMARY line inconsistent with the listed primes")
+    if (m["no hit"], m["no FC"], m["no PC"]) != tuple(sum(1 for r in rows if r[i] == 0) for i in (2, 3, 4)):
+        raise SystemExit("summarize: SUMMARY counts inconsistent with the listed rows")
     for t in tail:
         print(t)
     bins = (3, 7, 11, 15, 19, 23, 31, 47, 63, 95, 127, 20000)
@@ -82,25 +94,31 @@ def summarize():
         print(f"TOP {name}: " + "; ".join(f"p={r[0]} (n_odd={r[1]}): hit {r[2]}, FC {r[3]}, PC {r[4]}" for r in top))
 
 
-if __name__ == "__main__":
-    fam = sys.argv[1]
-    if fam == "summarize":
-        summarize()
-        raise SystemExit(0)
+def family(fam):
     if fam == "crt43":
-        ps = crt(43, 400, False)
-    elif fam == "crt47":
-        ps = crt(47, 400, True)
-    elif fam == "one43":
+        return crt(43, 400, False)
+    if fam == "crt47":
+        return crt(47, 400, True)
+    if fam == "one43":
         Q = Qof(43)
         ps = [1 + j * Q for j in range(1, LIM // Q + 1) if 1 + j * Q < LIM and is_prime(1 + j * Q)]
         for p in ps:
             check(p, 43)
-    elif fam == "fixed":
-        ps = [p for p in STAR_ZERO_PRIMES + HARD_PRIMES + (87481, 944329, 1915201, 5410441, 193, 66529, 5101441, 8803369,
-                                                          35350561, 566181001) if p < LIM]
-    else:
-        raise SystemExit("unknown FAMILY")
+        return ps
+    if fam == "fixed":
+        return [p for p in STAR_ZERO_PRIMES + HARD_PRIMES + (87481, 944329, 1915201, 5410441, 193, 66529, 5101441, 8803369,
+                                                             35350561, 566181001) if p < LIM]
+    raise SystemExit("unknown FAMILY")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: z84_sumprod_expand_adversarial.py crt43|crt47|one43|fixed|summarize")
+    fam = sys.argv[1]
+    if fam == "summarize":
+        summarize()
+        raise SystemExit(0)
+    ps = family(fam)
     print(f"# family {fam}: {len(ps)} primes")
     for p in ps:
         print(p)

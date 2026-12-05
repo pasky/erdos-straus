@@ -1,4 +1,4 @@
-group	p	kmin	hits	grp_ok	kneser_certs	pigeon_certs	max_rho_fail_grp	k_at_max	sum_Nplus	sum_Nminus
+group	p	kmin	hits	grp_ok	kneser_certs	pigeon_certs	max_rho_fail_grp	k_at_max	sum_Nplus_offdiag	sum_Nminus
 star0	409	7	8	55	1	4	0.6667	95	186	112
 star0	577	3	10	56	3	6	1.0000	63	282	96
 star0	5569	7	15	49	1	2	0.7778	19	636	188

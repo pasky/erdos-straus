@@ -143,7 +143,7 @@ if __name__ == "__main__":
     os.makedirs("data/z84/sumprod_expand", exist_ok=True)
     summ = []
     with open("data/z84/sumprod_expand/stats_per_prime.tsv", "w") as fh:
-        fh.write("group\tp\tkmin\thits\tgrp_ok\tkneser_certs\tpigeon_certs\tmax_rho_fail_grp\tk_at_max\tsum_Nplus\tsum_Nminus\n")
+        fh.write("group\tp\tkmin\thits\tgrp_ok\tkneser_certs\tpigeon_certs\tmax_rho_fail_grp\tk_at_max\tsum_Nplus_offdiag\tsum_Nminus\n")
         for name, ps in groups:
             agg = dict(n=0, hits=0, grp=0, kn=0, pg=0, fc=0, knonly=0, np=0, nm=0, kmin=[], maxrho=0.0, nohit_grp=0, cells=0,
                        hit_prime_k=0, prime_k=0, hit_comp_k=0, comp_k=0, no_cert=0)
