@@ -4,12 +4,12 @@ Exhaust the contractible I_q words on that list by their 4*q*g^2 denominator.
 from collections import Counter
 from math import isqrt
 from pathlib import Path
-from subprocess import check_output
+from hashlib import sha256
 from z83_jug_dyadic import divisors
 from z84_word_sign_check import at_outer,negative,check_es
 from sympy import primerange
 
-GEOM='0e7bf05132bb1aa9aea37086157c0007971c2c82'
+CENSUS='8054f790d027deaa7ae5d430df8dadecef2110f44057da6f9cd35581abc09099'
 
 def middle(p,m):
     n=m*p+1
@@ -40,7 +40,9 @@ def IIword(p):
 
 
 def main():
-    linefile=check_output(['git','show',GEOM+':data/z84/geom_lattice/union_1e9.txt'],text=True)
+    raw=Path('data/z84/word_sign/geom_union_input.txt').read_bytes()
+    assert sha256(raw).hexdigest()==CENSUS
+    linefile=raw.decode('ascii')
     rows=[(int(w[1]),int(w[2][2:]),int(w[3][4:]),int(w[4][4:])) for w in map(str.split,linefile.splitlines()) if w and w[0]=='Z1']
     assert len(rows)==231 and sum(r[2] for r in rows)==26
     rows.append((11119687681,13,1,1))
