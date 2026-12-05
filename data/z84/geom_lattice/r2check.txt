@@ -1,0 +1,7 @@
+auto: 11940 primes p==1(4) < 300000 outside M u C7, all with the explicit witness of Prop 7: {'I_2': 6523, 'II_1(A=3)': 3255, 'I_5': 1628, 'II_1(A=7,b=1)': 270, 'II_1(A=7,b=2)': 264}
+auto: C7 classes mod 840: [601, 769] ; least non-residue is 7 on C7: True
+marked: 3000 random (form, substitution) pairs: marking 4e|B, e|C preserved by Gamma_theta ∩ Gamma^0(e)
+marked: 13 II_1 rows: pull-back by [[1,0],[-2f,1]] sends [4fb-1,4b,s] to [4fd-1,-4d,s]
+bridge: 179 packets (primes p==1(4) < 120), 140 with r=1, 0 with r>1 but an integral triple; form [4ebtr-p, 4eb, el] has disc -4e r^2, r | (A+p)/B, the triple sums to 4/p, r' = 4eblt - r, and (e/p) = -1 in every case
+bridge: (p,e,b,r,l,t) = (173,5,3,3,27,1) satisfies (i) with r = 3 and gives the integral triple (45, 1170, 22490)
+bridge: CAP_TO_ZERO examples 2521 (k=38,l=7,t=a=1,r=17) and 26881 (k=11,l=15,t=611,a=15t-1,r=1) satisfy (1); (k/p) = -1 at both

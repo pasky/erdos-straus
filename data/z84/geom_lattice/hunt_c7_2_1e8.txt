@@ -1,0 +1,3 @@
+Z1 6481
+Z1 129121
+mode=c classes=2 primes in [2,100000000]: 60093 ; II_1 zeros=2 last=129121

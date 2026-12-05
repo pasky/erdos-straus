@@ -1,0 +1,2 @@
+NOWIT 11119687681
+CF engine: M-primes in [11000000000,11400000000]: 539877 ; without witness A<=3000000: 1 ; largest least-A = 1741151 at p=11364485521
