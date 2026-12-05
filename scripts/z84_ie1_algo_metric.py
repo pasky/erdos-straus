@@ -25,7 +25,10 @@ def check(t, target):
     A,B,C=(image(t,v) for v in basis)
     assert A==(2,0,0) and B[1:]==(3,0) and C[2]==1
     assert abs(B[0])<=1 and abs(C[0])<=1 and abs(C[1])<=1
-    assert 9>3 and 4*(t+1)>=27   # Lovasz even without the adjacent coefficient
+    # The triangular image has orthogonal components on the three axes.
+    hs=(A[0]**2,B[1]**2,(t+1)*C[2]**2)
+    adj=(F(B[0],A[0]),F(C[1],B[1]))
+    assert all(F(hs[i+1],hs[i])+adj[i]**2>=F(3,4) for i in range(2))
     a,b,c=target
     z0=nearest(c); y0=nearest((b-t*z0)/3); x0=nearest((a-t*y0-t*t*z0)/2)
     base=(x0,y0,z0)
