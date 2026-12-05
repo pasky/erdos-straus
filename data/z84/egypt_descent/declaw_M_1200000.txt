@@ -1,0 +1,28 @@
+# file /tmp/z84_sols_M.txt  M-only=True  primes=2822  range=[1009,1199689]  solutions=357965
+# menu | cells K | F2: rank, rank+ones, LAW? | F3: rank, rank+ones, LAW? | Q: rank mod 2^61-1, rank+ones, certified? | dim(F2 span of cells ∩ span of classical bits) | planted control detected
+mod4(a,b,C,D) | 96 | 96, 97, no | 96, 97, no | 96, 97, no (certified: [N|1] has full column rank) | 0 | True
+legendre(a,b,C,D) | 12 | 12, 13, no | 12, 13, no | 12, 13, no (certified: [N|1] has full column rank) | 0 | True
+par(a,b,C,D)xleg(ab,C,D) | 36 | 36, 37, no | 36, 37, no | 36, 37, no (certified: [N|1] has full column rank) | 0 | True
+small(a,C,D) | 62 | 53, 54, no | 55, 56, no | 55, 56, no (certified: rank_Q(N) = 55 by 7 exact integer kernel vectors) | 0 | True
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 1, 4, 1), ('cell', 2, 1, 1, 3), ('cell', 2, 1, 1, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 2, 4, 1), ('cell', 2, 1, 2, 3), ('cell', 2, 1, 2, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 3, 4, 1), ('cell', 2, 1, 3, 1), ('cell', 2, 1, 3, 2), ('cell', 2, 1, 3, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 2, 1, 3, 1), ('cell', 2, 1, 4, 1)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 2, 1, 1, 3), ('cell', 2, 1, 2, 3), ('cell', 2, 1, 4, 3)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 1, 4, 2), ('cell', 2, 2, 1, 3), ('cell', 2, 2, 1, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 3, 4, 2), ('cell', 2, 2, 3, 1), ('cell', 2, 2, 3, 2), ('cell', 2, 2, 3, 3), ('cell', 2, 2, 3, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 1, 4, 3), ('cell', 2, 3, 1, 1), ('cell', 2, 3, 1, 2), ('cell', 2, 3, 1, 4)]
+#   DEP (sum = 0 mod 2 on the whole sample): [('cell', 1, 2, 4, 3), ('cell', 2, 3, 2, 1), ('cell', 2, 3, 2, 2), ('cell', 2, 3, 2, 3), ('cell', 2, 3, 2, 4)]
+mod8(a,b) | 96 | 96, 97, no | 96, 97, no | 96, 97, no (certified: [N|1] has full column rank) | 0 | True
+mod8(C,D) | 128 | 128, 129, no | 128, 129, no | 128, 129, no (certified: [N|1] has full column rank) | 0 | True
+mod8(a+b,ab) | 44 | 44, 45, no | 44, 45, no | 44, 45, no (certified: [N|1] has full column rank) | 0 | True
+mod3(a,b,C,D) | 52 | 52, 53, no | 52, 53, no | 52, 53, no (certified: [N|1] has full column rank) | 0 | True
+mod5(C,D) | 50 | 50, 51, no | 50, 51, no | 50, 51, no (certified: [N|1] has full column rank) | 0 | True
+mod7(C,D) | 98 | 98, 99, no | 98, 99, no | 98, 99, no (certified: [N|1] has full column rank) | 0 | True
+(m mod 16, x mod 4, (x/p)) | 32 | 32, 33, no | 32, 33, no | 32, 33, no (certified: [N|1] has full column rank) | 0 | True
+m mod (3,5,7,8) | 420 | 420, 421, no | 420, 421, no | 420, 421, no (certified: [N|1] has full column rank) | 0 | True
+orient x mod4(a,b,C,D) | 192 | 192, 193, no | 192, 193, no | 192, 193, no (certified: [N|1] has full column rank) | 0 | True
+orient x mod8(a,b) | 192 | 192, 193, no | 192, 193, no | 192, 193, no (certified: [N|1] has full column rank) | 0 | True
+orient x par(a,b,C,D) x leg(C,D) | 72 | 72, 73, no | 72, 73, no | 72, 73, no (certified: [N|1] has full column rank) | 0 | True
+POOLED(all menus) | 1582 | 1149, 1150, no | not run | not run | 0 | True
+#   POOLED: per-solution 0/1 matrix: 357965 solution rows, 307767 distinct, F2 rank 1158; per-prime F2 rank 1149; difference 9

@@ -1,0 +1,15 @@
+# satur census on /tmp/z84_sols_M.txt: primes 2822
+# ordinary-divisor criterion tau(px) > phi(m)/2 at some SUCCESSFUL x: holds for 2822 primes, fails for 0: []
+# worst prime for the criterion: p=87481 min phi(m)/(2 tau(px))=0.875 (type, x, m)=(2, 21924, 215)
+# modulus m of the best solution (m: #primes): [(3, 862), (7, 496), (11, 390), (15, 380), (19, 37), (23, 306), (27, 6), (31, 116), (35, 14), (39, 85), (47, 68), (55, 9), (59, 2), (63, 4), (71, 26), (79, 1), (87, 1), (95, 8), (111, 1), (119, 7), (159, 1), (191, 1), (215, 1)]
+# information only (NOT a forcing criterion): box size 3 tau(x^2); worst prime p=18481 min phi(m)/(2*box)=0.111, largest m used 359
+# hard / (star)-zero primes present in file (p, #solutions, min phi(m)/(2 tau(px)), type, x, m):
+2521 9 0.458 1 636 23
+3361 15 0.167 2 841 3
+5569 27 0.188 2 1394 7
+9601 23 0.469 2 2408 31
+21841 26 0.319 2 5472 47
+76441 37 0.125 2 19111 3
+83449 47 0.156 1 20865 11
+102001 61 0.188 2 25502 7
+712321 87 0.344 2 178086 23

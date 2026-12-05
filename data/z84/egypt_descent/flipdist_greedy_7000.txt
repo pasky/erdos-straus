@@ -1,0 +1,214 @@
+17 seed=greedy dist=2 EXACT levels=[1, 13, 11] nodes=25
+41 seed=greedy dist=2 EXACT levels=[1, 13, 17] nodes=31
+73 seed=greedy dist=5 EXACT levels=[1, 13, 9, 57, 69, 182] nodes=331
+89 seed=greedy dist=2 EXACT levels=[1, 13, 44] nodes=58
+97 seed=greedy dist=2 EXACT levels=[1, 22, 32] nodes=55
+113 seed=greedy dist=2 EXACT levels=[1, 13, 19] nodes=33
+137 seed=greedy dist=2 EXACT levels=[1, 364, 173] nodes=538
+193 seed=greedy dist=4 EXACT levels=[1, 67, 52, 397, 354] nodes=871
+233 seed=greedy dist=2 EXACT levels=[1, 13, 47] nodes=61
+241 seed=greedy dist=5 EXACT levels=[1, 67, 38, 235, 130, 238] nodes=709
+257 seed=greedy dist=2 EXACT levels=[1, 40, 61] nodes=102
+281 seed=greedy dist=2 EXACT levels=[1, 67, 41] nodes=109
+313 seed=greedy dist=4 EXACT levels=[1, 13, 44, 373, 164] nodes=595
+337 seed=greedy dist=2 EXACT levels=[1, 202, 127] nodes=330
+353 seed=greedy dist=2 EXACT levels=[1, 40, 26] nodes=67
+401 seed=greedy dist=2 EXACT levels=[1, 40, 30] nodes=71
+409 seed=greedy dist=5 EXACT levels=[1, 121, 22, 115, 140, 368] nodes=767
+433 seed=greedy dist=4 EXACT levels=[1, 13, 41, 162, 162] nodes=379
+449 seed=greedy dist=2 EXACT levels=[1, 40, 87] nodes=128
+457 seed=greedy dist=2 EXACT levels=[1, 40, 52] nodes=93
+521 seed=greedy dist=2 EXACT levels=[1, 13, 16] nodes=30
+569 seed=greedy dist=2 EXACT levels=[1, 121, 140] nodes=262
+577 seed=greedy dist=2 EXACT levels=[1, 67, 71] nodes=139
+593 seed=greedy dist=2 EXACT levels=[1, 13, 205] nodes=219
+601 seed=greedy dist=6 EXACT levels=[1, 67, 56, 234, 121, 202, 132] nodes=813
+617 seed=greedy dist=2 EXACT levels=[1, 121, 36] nodes=158
+641 seed=greedy dist=2 EXACT levels=[1, 121, 93] nodes=215
+673 seed=greedy dist=5 EXACT levels=[1, 67, 88, 819, 470, 929] nodes=2374
+761 seed=greedy dist=2 EXACT levels=[1, 40, 29] nodes=70
+769 seed=greedy dist=4 EXACT levels=[1, 202, 76, 415, 217] nodes=911
+809 seed=greedy dist=2 EXACT levels=[1, 121, 115] nodes=237
+857 seed=greedy dist=2 EXACT levels=[1, 364, 185] nodes=550
+881 seed=greedy dist=2 EXACT levels=[1, 40, 49] nodes=90
+929 seed=greedy dist=2 EXACT levels=[1, 67, 77] nodes=145
+937 seed=greedy dist=2 EXACT levels=[1, 121, 88] nodes=210
+953 seed=greedy dist=2 EXACT levels=[1, 40, 47] nodes=88
+977 seed=greedy dist=2 EXACT levels=[1, 202, 102] nodes=305
+1009 seed=greedy dist=2 EXACT levels=[1, 40, 96] nodes=137
+1033 seed=greedy dist=4 EXACT levels=[1, 121, 166, 2303, 1991] nodes=4582
+1049 seed=greedy dist=2 EXACT levels=[1, 40, 33] nodes=74
+1097 seed=greedy dist=2 EXACT levels=[1, 67, 87] nodes=155
+1129 seed=greedy dist=5 EXACT levels=[1, 121, 90, 455, 229, 495] nodes=1391
+1153 seed=greedy dist=2 EXACT levels=[1, 67, 102] nodes=170
+1193 seed=greedy dist=2 EXACT levels=[1, 40, 32] nodes=73
+1201 seed=greedy dist=5 EXACT levels=[1, 283, 152, 2374, 1759, 2838] nodes=7407
+1217 seed=greedy dist=2 EXACT levels=[1, 121, 120] nodes=242
+1249 seed=greedy dist=6 EXACT levels=[1, 40, 48, 336, 178, 452, 379] nodes=1434
+1289 seed=greedy dist=2 EXACT levels=[1, 121, 174] nodes=296
+1297 seed=greedy dist=2 EXACT levels=[1, 202, 99] nodes=302
+1321 seed=greedy dist=4 EXACT levels=[1, 40, 49, 421, 185] nodes=696
+1361 seed=greedy dist=2 EXACT levels=[1, 202, 182] nodes=385
+1409 seed=greedy dist=2 EXACT levels=[1, 40, 51] nodes=92
+1433 seed=greedy dist=2 EXACT levels=[1, 121, 96] nodes=218
+1481 seed=greedy dist=2 EXACT levels=[1, 40, 42] nodes=83
+1489 seed=greedy dist=4 EXACT levels=[1, 364, 84, 512, 249] nodes=1210
+1553 seed=greedy dist=2 EXACT levels=[1, 40, 48] nodes=89
+1601 seed=greedy dist=2 EXACT levels=[1, 40, 47] nodes=88
+1609 seed=greedy dist=4 UPPER-BOUND(divisor cap hit) levels=[1, 121, 166, 3803, 1915] nodes=6006
+1657 seed=greedy dist=2 EXACT levels=[1, 121, 72] nodes=194
+1697 seed=greedy dist=2 EXACT levels=[1, 202, 98] nodes=301
+1721 seed=greedy dist=2 EXACT levels=[1, 121, 42] nodes=164
+1753 seed=greedy dist=5 EXACT levels=[1, 40, 75, 515, 235, 608] nodes=1474
+1777 seed=greedy dist=2 EXACT levels=[1, 364, 189] nodes=554
+1801 seed=greedy dist=2 EXACT levels=[1, 364, 174] nodes=539
+1873 seed=greedy dist=4 EXACT levels=[1, 364, 167, 2309, 1854] nodes=4695
+1889 seed=greedy dist=2 EXACT levels=[1, 40, 227] nodes=268
+1913 seed=greedy dist=2 EXACT levels=[1, 121, 58] nodes=180
+1993 seed=greedy dist=4 EXACT levels=[1, 40, 64, 450, 283] nodes=838
+2017 seed=greedy dist=2 EXACT levels=[1, 121, 47] nodes=169
+2081 seed=greedy dist=2 EXACT levels=[1, 121, 53] nodes=175
+2089 seed=greedy dist=4 EXACT levels=[1, 13, 121, 405, 192] nodes=732
+2113 seed=greedy dist=2 EXACT levels=[1, 67, 161] nodes=229
+2129 seed=greedy dist=2 EXACT levels=[1, 40, 46] nodes=87
+2137 seed=greedy dist=2 EXACT levels=[1, 121, 88] nodes=210
+2153 seed=greedy dist=2 EXACT levels=[1, 202, 223] nodes=426
+2161 seed=greedy dist=5 EXACT levels=[1, 121, 43, 170, 99, 279] nodes=713
+2273 seed=greedy dist=2 EXACT levels=[1, 40, 76] nodes=117
+2281 seed=greedy dist=6 EXACT levels=[1, 67, 52, 274, 168, 317, 184] nodes=1063
+2297 seed=greedy dist=2 EXACT levels=[1, 607, 326] nodes=934
+2377 seed=greedy dist=2 EXACT levels=[1, 121, 116] nodes=238
+2393 seed=greedy dist=2 EXACT levels=[1, 40, 131] nodes=172
+2417 seed=greedy dist=2 EXACT levels=[1, 67, 114] nodes=182
+2441 seed=greedy dist=2 EXACT levels=[1, 283, 170] nodes=454
+2473 seed=greedy dist=5 EXACT levels=[1, 40, 85, 891, 250, 808] nodes=2075
+2521 seed=greedy dist=7 EXACT levels=[1, 13, 22, 91, 43, 119, 121, 304] nodes=714
+2593 seed=greedy dist=2 EXACT levels=[1, 121, 97] nodes=219
+2609 seed=greedy dist=2 EXACT levels=[1, 40, 133] nodes=174
+2617 seed=greedy dist=2 EXACT levels=[1, 121, 245] nodes=367
+2633 seed=greedy dist=2 EXACT levels=[1, 40, 59] nodes=100
+2657 seed=greedy dist=2 EXACT levels=[1, 1822, 670] nodes=2493
+2689 seed=greedy dist=5 EXACT levels=[1, 40, 133, 568, 268, 581] nodes=1591
+2713 seed=greedy dist=4 EXACT levels=[1, 202, 142, 2001, 1839] nodes=4185
+2729 seed=greedy dist=2 EXACT levels=[1, 121, 161] nodes=283
+2753 seed=greedy dist=2 EXACT levels=[1, 40, 300] nodes=341
+2777 seed=greedy dist=2 EXACT levels=[1, 121, 57] nodes=179
+2801 seed=greedy dist=2 EXACT levels=[1, 121, 27] nodes=149
+2833 seed=greedy dist=4 EXACT levels=[1, 40, 290, 872, 279] nodes=1482
+2857 seed=greedy dist=2 EXACT levels=[1, 1093, 542] nodes=1636
+2897 seed=greedy dist=2 EXACT levels=[1, 67, 160] nodes=228
+2953 seed=greedy dist=5 EXACT levels=[1, 40, 40, 436, 267, 656] nodes=1440
+2969 seed=greedy dist=2 EXACT levels=[1, 40, 75] nodes=116
+3001 seed=greedy dist=5 EXACT levels=[1, 121, 151, 592, 250, 517] nodes=1632
+3041 seed=greedy dist=2 EXACT levels=[1, 13, 70] nodes=84
+3049 seed=greedy dist=5 EXACT levels=[1, 121, 173, 2937, 1691, 4601] nodes=9524
+3089 seed=greedy dist=2 EXACT levels=[1, 283, 77] nodes=361
+3121 seed=greedy dist=2 EXACT levels=[1, 40, 64] nodes=105
+3137 seed=greedy dist=2 EXACT levels=[1, 121, 66] nodes=188
+3169 seed=greedy dist=6 UPPER-BOUND(divisor cap hit) levels=[1, 40, 47, 1949, 1418, 6064, 3608] nodes=13127
+3209 seed=greedy dist=2 EXACT levels=[1, 40, 157] nodes=198
+3217 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 1093, 471] nodes=1565
+3257 seed=greedy dist=2 EXACT levels=[1, 364, 110] nodes=475
+3313 seed=greedy dist=5 EXACT levels=[1, 40, 40, 310, 184, 688] nodes=1263
+3329 seed=greedy dist=2 EXACT levels=[1, 202, 105] nodes=308
+3361 seed=greedy dist=2 EXACT levels=[1, 337, 191] nodes=529
+3433 seed=greedy dist=5 EXACT levels=[1, 40, 56, 430, 222, 586] nodes=1335
+3449 seed=greedy dist=2 EXACT levels=[1, 40, 226] nodes=267
+3457 seed=greedy dist=2 EXACT levels=[1, 364, 116] nodes=481
+3529 seed=greedy dist=4 EXACT levels=[1, 40, 62, 417, 181] nodes=701
+3593 seed=greedy dist=2 EXACT levels=[1, 121, 90] nodes=212
+3617 seed=greedy dist=2 EXACT levels=[1, 121, 262] nodes=384
+3673 seed=greedy dist=5 EXACT levels=[1, 121, 135, 544, 236, 531] nodes=1568
+3697 seed=greedy dist=2 EXACT levels=[1, 67, 84] nodes=152
+3761 seed=greedy dist=2 EXACT levels=[1, 40, 128] nodes=169
+3769 seed=greedy dist=2 EXACT levels=[1, 121, 152] nodes=274
+3793 seed=greedy dist=4 EXACT levels=[1, 364, 273, 2993, 2229] nodes=5860
+3833 seed=greedy dist=2 EXACT levels=[1, 40, 242] nodes=283
+3881 seed=greedy dist=2 EXACT levels=[1, 364, 142] nodes=507
+3889 seed=greedy dist=6 UPPER-BOUND(divisor cap hit) levels=[1, 40, 36, 905, 902, 5496, 3159] nodes=10539
+3929 seed=greedy dist=2 EXACT levels=[1, 121, 33] nodes=155
+4001 seed=greedy dist=2 EXACT levels=[1, 364, 184] nodes=549
+4049 seed=greedy dist=2 EXACT levels=[1, 40, 61] nodes=102
+4057 seed=greedy dist=2 EXACT levels=[1, 364, 188] nodes=553
+4073 seed=greedy dist=2 EXACT levels=[1, 67, 84] nodes=152
+4129 seed=greedy dist=5 EXACT levels=[1, 40, 422, 765, 282, 492] nodes=2002
+4153 seed=greedy dist=6 EXACT levels=[1, 40, 89, 347, 233, 579, 821] nodes=2110
+4177 seed=greedy dist=2 EXACT levels=[1, 121, 81] nodes=203
+4201 seed=greedy dist=5 EXACT levels=[1, 13, 43, 395, 132, 396] nodes=980
+4217 seed=greedy dist=2 EXACT levels=[1, 121, 51] nodes=173
+4241 seed=greedy dist=2 EXACT levels=[1, 121, 89] nodes=211
+4273 seed=greedy dist=5 EXACT levels=[1, 121, 83, 525, 300, 785] nodes=1815
+4289 seed=greedy dist=2 EXACT levels=[1, 364, 195] nodes=560
+4297 seed=greedy dist=2 EXACT levels=[1, 1012, 330] nodes=1343
+4337 seed=greedy dist=2 EXACT levels=[1, 364, 541] nodes=906
+4409 seed=greedy dist=2 EXACT levels=[1, 13, 205] nodes=219
+4441 seed=greedy dist=2 EXACT levels=[1, 283, 245] nodes=529
+4457 seed=greedy dist=2 EXACT levels=[1, 364, 125] nodes=490
+4481 seed=greedy dist=2 EXACT levels=[1, 121, 68] nodes=190
+4513 seed=greedy dist=4 EXACT levels=[1, 40, 138, 382, 237] nodes=798
+4561 seed=greedy dist=5 EXACT levels=[1, 121, 94, 2215, 1482, 4639] nodes=8552
+4649 seed=greedy dist=2 EXACT levels=[1, 67, 35] nodes=103
+4657 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 3037, 276] nodes=3314
+4673 seed=greedy dist=2 EXACT levels=[1, 121, 301] nodes=423
+4721 seed=greedy dist=2 EXACT levels=[1, 40, 12] nodes=53
+4729 seed=greedy dist=5 UPPER-BOUND(divisor cap hit) levels=[1, 607, 374, 7724, 6206, 12837] nodes=27749
+4793 seed=greedy dist=2 EXACT levels=[1, 121, 201] nodes=323
+4801 seed=greedy dist=7 EXACT levels=[1, 40, 51, 378, 180, 447, 237, 283] nodes=1617
+4817 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 1822, 443] nodes=2266
+4889 seed=greedy dist=2 EXACT levels=[1, 364, 93] nodes=458
+4937 seed=greedy dist=2 EXACT levels=[1, 364, 108] nodes=473
+4969 seed=greedy dist=2 EXACT levels=[1, 121, 288] nodes=410
+4993 seed=greedy dist=4 EXACT levels=[1, 13, 205, 644, 288] nodes=1151
+5009 seed=greedy dist=2 EXACT levels=[1, 40, 55] nodes=96
+5081 seed=greedy dist=2 EXACT levels=[1, 121, 221] nodes=343
+5113 seed=greedy dist=6 EXACT levels=[1, 40, 50, 575, 207, 729, 1024] nodes=2626
+5153 seed=greedy dist=2 EXACT levels=[1, 13, 17] nodes=31
+5209 seed=greedy dist=6 EXACT levels=[1, 13, 70, 494, 191, 479, 302] nodes=1550
+5233 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 3280, 645] nodes=3926
+5273 seed=greedy dist=2 EXACT levels=[1, 40, 74] nodes=115
+5281 seed=greedy dist=7 EXACT levels=[1, 40, 53, 191, 111, 383, 147, 296] nodes=1222
+5297 seed=greedy dist=2 EXACT levels=[1, 202, 87] nodes=290
+5393 seed=greedy dist=2 EXACT levels=[1, 121, 186] nodes=308
+5417 seed=greedy dist=2 EXACT levels=[1, 121, 190] nodes=312
+5441 seed=greedy dist=2 EXACT levels=[1, 40, 15] nodes=56
+5449 seed=greedy dist=2 EXACT levels=[1, 364, 189] nodes=554
+5521 seed=greedy dist=5 EXACT levels=[1, 67, 66, 635, 164, 412] nodes=1345
+5569 seed=greedy dist=4 UPPER-BOUND(divisor cap hit) levels=[1, 121, 99, 2306, 5034] nodes=7561
+5641 seed=greedy dist=2 EXACT levels=[1, 364, 667] nodes=1032
+5657 seed=greedy dist=2 EXACT levels=[1, 40, 109] nodes=150
+5689 seed=greedy dist=6 EXACT levels=[1, 40, 57, 300, 201, 693, 418] nodes=1710
+5737 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 4009, 805] nodes=4815
+5801 seed=greedy dist=2 EXACT levels=[1, 40, 22] nodes=63
+5849 seed=greedy dist=2 EXACT levels=[1, 364, 214] nodes=579
+5857 seed=greedy dist=2 EXACT levels=[1, 121, 249] nodes=371
+5881 seed=greedy dist=7 EXACT levels=[1, 364, 88, 274, 115, 307, 219, 1128] nodes=2496
+5897 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 1012, 344] nodes=1357
+5953 seed=greedy dist=5 EXACT levels=[1, 202, 77, 471, 288, 572] nodes=1611
+6073 seed=greedy dist=5 EXACT levels=[1, 202, 204, 5552, 6003, 16275] nodes=28237
+6089 seed=greedy dist=2 EXACT levels=[1, 40, 48] nodes=89
+6113 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 1822, 323] nodes=2146
+6121 seed=greedy dist=6 EXACT levels=[1, 13, 13, 60, 50, 135, 104] nodes=376
+6217 seed=greedy dist=2 EXACT levels=[1, 364, 107] nodes=472
+6257 seed=greedy dist=2 EXACT levels=[1, 121, 356] nodes=478
+6329 seed=greedy dist=2 EXACT levels=[1, 283, 125] nodes=409
+6337 seed=greedy dist=2 EXACT levels=[1, 121, 49] nodes=171
+6353 seed=greedy dist=2 EXACT levels=[1, 40, 165] nodes=206
+6361 seed=greedy dist=4 EXACT levels=[1, 121, 96, 3196, 1970] nodes=5384
+6449 seed=greedy dist=2 EXACT levels=[1, 40, 31] nodes=72
+6473 seed=greedy dist=2 EXACT levels=[1, 121, 221] nodes=343
+6481 seed=greedy dist=7 UPPER-BOUND(divisor cap hit) levels=[1, 40, 13, 59, 57, 192, 105, 403] nodes=870
+6521 seed=greedy dist=2 EXACT levels=[1, 121, 57] nodes=179
+6529 seed=greedy dist=2 EXACT levels=[1, 364, 178] nodes=543
+6553 seed=greedy dist=2 EXACT levels=[1, 40, 213] nodes=254
+6569 seed=greedy dist=2 EXACT levels=[1, 121, 76] nodes=198
+6577 seed=greedy dist=2 EXACT levels=[1, 121, 523] nodes=645
+6673 seed=greedy dist=5 EXACT levels=[1, 40, 77, 356, 220, 601] nodes=1295
+6689 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 1093, 227] nodes=1321
+6737 seed=greedy dist=2 EXACT levels=[1, 364, 128] nodes=493
+6761 seed=greedy dist=2 EXACT levels=[1, 202, 164] nodes=367
+6793 seed=greedy dist=6 EXACT levels=[1, 121, 143, 601, 239, 691, 1610] nodes=3406
+6833 seed=greedy dist=2 EXACT levels=[1, 121, 102] nodes=224
+6841 seed=greedy dist=2 UPPER-BOUND(divisor cap hit) levels=[1, 364, 179] nodes=544
+6857 seed=greedy dist=2 EXACT levels=[1, 472, 350] nodes=823
+6961 seed=greedy dist=5 EXACT levels=[1, 40, 32, 293, 234, 547] nodes=1147
+6977 seed=greedy dist=2 EXACT levels=[1, 2551, 300] nodes=2852
