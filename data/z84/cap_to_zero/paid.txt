@@ -1,6 +1,6 @@
 # z84_cap_to_zero_paid.py; full residue and denominator identity, not an asymptotic test
-q,s,p,K 37 7 13001 3315 subgroup, radius-one box, cap 54 54 4
-q,s,p,K 43 17 401209 100485 subgroup, radius-one box, cap 168 168 2
+q,s,p,K 37 7 13001 3315 subgroup, ball, diameter, cap 54 27 2 4
+q,s,p,K 43 17 401209 100485 subgroup, ball, diameter, cap 168 130 2 2
 squarefree window factors, actual p, sign prime, basis size, odd power (23, 47, 167) 1437472228332169 173 8 20999
 squarefree window factors, actual p, sign prime, basis size, odd power (23, 47) 4874303393540561 179 9 253
 squarefree window factors, actual p, sign prime, basis size, odd power (23, 3) 54552135242185249 239 9 11

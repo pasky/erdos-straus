@@ -38,9 +38,13 @@ def packets():
                 js=H[-pow(B,-1,m)%m];w=B*prod(t**(2*j) for (t,_),j in zip(fac,js));assert (w+1)%m==0
                 y=p*K*((w+1)//m);Z=F(y,w);r=isqrt(Z.denominator)
                 assert F(4,p)==F(1,K)+F(1,y)+1/Z and r==prod(t**j for (t,_),j in zip(fac,js)) and r*r==Z.denominator
-                L=2;ball={prod(pow(t,2*j,m) for (t,_),j in zip(fac,ex))%m for ex in product(range(-L,L+1),repeat=len(fac))}
-                assert max(js)<=6*len(H)*L/len(ball)
-                print('q,s,p,K',q,s,p,K,'subgroup, radius-one box, cap',len(H),len(ball),max(js));break
+                L=1;ball={prod(pow(t,2*j,m) for (t,_),j in zip(fac,ex))%m for ex in product(range(-L,L+1),repeat=len(fac))}
+                reached={1};diam=0
+                while len(reached)<len(H):
+                    new={v*d%m for v in reached for d in ball};assert len(new)>len(reached);reached=new;diam+=1
+                assert diam*len(ball)<=3*len(H) and max(js)<=2*L*diam
+                if q==37:assert diam>1
+                print('q,s,p,K',q,s,p,K,'subgroup, ball, diameter, cap',len(H),len(ball),diam,max(js));break
     assert seen=={1,3}
 
 def two_lifts():
