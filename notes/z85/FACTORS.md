@@ -38,7 +38,7 @@ The first odd-part obligation is empty. The second holds because `n+m+1=m(m+1)�
 
 The larger `k` is at most `m+√(m−1)`. To recognize the family there is no search: test if `m²−n−2` is a square with one root `3 mod 8`, then test the two conditions on `m`. The actual costs of extending this approach to all primes are visible here: an arbitrary input need not have this square difference, let alone the odd-part divisibility.
 
-**Theorem B.** Every `n=m²−11`, integer `m≥4`, satisfies ES. If `n` is a prime in the Mordell classes, then **one of the consecutive integers**
+**Theorem B.** Every `n=m²−11`, integer `m≥4`, satisfies ES. This existence assertion is also Lean-checked (`lean/ES/ES/BelowEleven.lean`, `ESBelowEleven.belowEleven`, axioms `propext, Classical.choice, Quot.sound`; not the menu lower bound, prime claims or twist test). If `n` is a prime in the Mordell classes, then **one of the consecutive integers**
 
     x_{m−3} = (m²+m−14)/4,          x_{m+1} = x_{m−3}+1
 

@@ -209,6 +209,8 @@ at 3 and 5 (inert) N(π) ≡ □, i.e. m ≡ 0 (3), m ≡ ±2 (5); at 7 = 𝔩�
 (m ≡ 1 (7) is the degenerate 7 | n class). So at these levels the polynomial-sterile set is exactly Z_K⁺ (CONJECTURE in
 general: CONJECTURE Y10-S below).
 
+> **Erratum (z85):** The reverse inclusion of Y10-S is false at `j=23`: the point with `m₁₁=39/8` and all other components `12` is sterile by the twisted test but not in `Z_K⁺` (`notes/z85/FACTORS.md` §4, PROVED rel. `MENU_STERILITY.md` Thm A). The proved inclusion is unaffected. The same note gives full coverage of the indicated unit locus at `j=11`.
+
 **CONJECTURE Y10-S (sterile set below the squares).** For k = −j < 0, j not a square, an m* ∈ Ẑ with n(m*) ∈ Ẑ^× and
 n(m*) ≡ 1 (mod 4) lies in the closure of the class of no polynomial family iff m* ∈ Z_K⁺ or m* is a positive integer
 T1 point with n(m*) = 1 (Thm 3.3). Equivalently: the T1 obstruction for polynomial families on p = m² − j is "π = m − √j is a square in

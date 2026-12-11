@@ -194,6 +194,8 @@ finite R suffices, and r must grow with m (B6 at a single m).
 
 ## 5. CONJECTURE Y10-S "⊆" (goal 3): tools and an inconclusive first test
 
+> **Erratum (z85):** The general inclusion sought here is false at `j=23`; see `notes/z85/FACTORS.md` §4 (PROVED rel. `MENU_STERILITY.md` Thm A). This does not decide equality at `j=8`.
+
 **5.1 The Type I (1,0,1), Λ = 1 families form a 3-parameter set (PROVED, direct expansion).** For n = m² − j and rational
 (x, α, λ) with c := −α·n(x) > 0, λ > 0 and κ := α/λ + λn(x)/α − 2x > 0, put
   a = λ(m − x) + α,  d = (m − x)/(4cλ) − 1/(4α²),  f = 4acd − n = κ(m − x),  b = (na + c)/f,  e = (4a²d + 1)/f.
