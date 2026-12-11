@@ -1,4 +1,4 @@
-"""Replay the reciprocal Proth certificates in notes/z85/CROSS.md. Assertions required."""
+"""Replay notes/z85/CROSS.md from the repository root, with assertions enabled."""
 import json
 from math import gcd, lcm, prod
 from pathlib import Path
@@ -98,7 +98,8 @@ def check(s):
             assert (pow(2, 2*P, odd)-1) % odd == 0
             T = lcm(T, 2*P)
     coverage(rows, H)
-    print('s, rows, period, transfer:', s, len(rows), H, T if transfer else '-')
+    assert T == 2*H
+    print('s, rows, period H, fixed transfer part 2H:', s, len(rows), H, T)
     return transfer
 
 

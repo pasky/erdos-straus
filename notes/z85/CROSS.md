@@ -1,7 +1,7 @@
 ## §0
 Result: For `N(m,s)=(4^m−1)2^s+1`, ES holds on nine entire horizontal rows including all even `4≤s≤18`, and on two-variable domains in both directions, in particular **every `m=2+15st`**, `s,t≥0`. Label: PROVED (A elementary relative to the z75 explicit triples; B computer-assisted relative to §2's named positive rules and direct triples).
 Scope: `m≥1,s≥0`. No assumption that N is prime, no assertion about infinitude of prime values. Not all exponents for infinitely many fixed m. Not general ES.
-Review: none
+Review: cross-model (Claude Opus, `data/z85/xreview/REVIEW_CROSS_OPUS.md`, ACCEPT-WITH-FIXES on ac19ffd9f; text fixes applied, official replay and independent sampled checks).
 Triage: HEADLINE (thin families)
 STATUS delta: Proposed §1C: “For `N=(4^m−1)2^s+1`, all m at `s=4,6,8,9,10,12,14,16,18`; the two-variable wedges of z85 `CROSS` A,B include all `m=2+15st` and all `s=s₀+2Hmt` for the tabled rows and periods (`t≥0`).”
 
@@ -42,7 +42,7 @@ We have `A≡6 mod 7`, `A≡1 mod 8`. With `V=(n+14)/A`, one gets `V≡−n mod 
 
 The diagonal family `m=2+15st′` for **each** fixed `t′≥1` has a square-unit point in its tail closure: let s tend to infinity through multiples of all prescribed odd-modulus orders of 2. At every such odd part n tends to 16, and at 2 it tends to 1. Thus no finite covering by ET classes of n and fixed prime-divisor classes, even after an initial segment (rel. `EXPONENT_COVERING.md` Thm 1.4, square-unit part). This is not a statement about formulas using the parameters.
 
-## 2. Varying the shift (PROVED, computer-assisted)
+## 2. Varying the shift (PROVED, computer-assisted rel. Mordell, `DEDEKIND_ES.md` Thm 4.5, `Z64_SDEEPF.md` Thm 2.1, z77 §2 and z80 Thms 3,13)
 
 **B.** Take any row below. For **every** `m≥1` and `s≥s₀` satisfying
 
@@ -94,9 +94,9 @@ The script also checks A's fixed residues on the period and multiplies out sampl
 
 |screen|scope|
 |---|---|
-|F1 odd squares|`s=2m+2` is an actual square. For A with `m≡2 mod 15` it has `s≡6 mod 30` (fixed divisor 31); B includes small m by the old proof. The moving X row is impossible at an odd square with `gcd(n,f)=1` by the Jacobi sign test (`notes/z84/SUMPROD_EXPAND.md` §2). No good-word assertion at a square.|
+|F1 odd squares|`s=2m+2` is an actual square. For A with `m≡2 mod 15` it has `s≡6 mod 30` (fixed divisor 31). In B these squares occur for unbounded m at each even `s₀`: put `a=s₀/2−1`, take `m≡a mod 2H` (so `v₂(m)=v₂(a)`). Necessarily `m≡a mod H`, with B's dyadic test still required. For `m≥31` the certificates cover that class by M at `s₀=4,10,16`, and by D with `q=31,127,23,8191,131071` at `s₀=6,8,12,14,18` respectively. In no case does e divide a. No good-word assertion at a square.|
 |F2 numerator 8|The triples use 4. In B, `x` and its available powers of two are computed after division by 4, not 8. No all-numerator statement, no `8/131,8/241`, no claim on the C-even line.|
 |F3 composites|Scaling at M and D is allowed, and all displayed identities at n are direct. No strict-type inheritance at 4545 or the eight `Z₇` controls.|
 |F4 restricted zeros|There is no uniform `(★)` or Type A assertion, e.g. at 409 or 193. X uses the full divisor-pair window, not the `c=1` line.|
 
-Assessment: neither proof averages or uses local information to assert that a divisor exists. The cost is a special exponent relation to force factors literally. A still leaves `s=30·2^(v₂(t))` for `t>0` and B does not cover an arbitrary shift. Even all pairs `(m,s)` here would not by themselves imply ES.
+Assessment: `s=0,1,2` already work for every m by evenness, `3 mod 4`, `5 mod 8` respectively. The table leaves `s=3,5,7,11,13,15,17` untreated as whole rows below 19. Neither proof averages or uses local information to assert that a divisor exists. The cost is a special exponent relation to force factors literally. A still leaves `s=30·2^(v₂(t))` for `t>0` and B does not cover an arbitrary shift. Even all pairs `(m,s)` here would not by themselves imply ES.

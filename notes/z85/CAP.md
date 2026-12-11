@@ -1,6 +1,6 @@
 Result: A power-saving dispersion estimate after removing low conductors gives a polylogarithmic **log cap** without Chowla; at a hard prime with least nonresidue q one may take scale log q, and with Dirichlet GRH also keep the same window polynomial in q.            Label: PROVED (rel. §1–3: Heath-Brown identity, primitive multiplicative large sieve, rational-function Weil, Gallagher (G) as in H4_NOT_POLYLOG, PNT; §4–6 also z80 TZ/Stark prime supply, z81 I/P and z84 §6 packet algebra; smaller radical scale and polynomial-q window rel. Lean-checked Dirichlet GRH per z84 LIT_SCOUT §2, unrefereed).
 Scope: Pointwise positive capped relaxation, not bounded cap, not ES. Absolute large power C, not every C>2 as under Chowla. No effective onset or external priority claimed.
-Review: cross-model Opus ACCEPT WITH MINOR FIXES (`data/z85/xreview/REVIEW_CAP_OPUS.md`, candidate 68419f0a3; C2–C7 and exposition addressed here).
+Review: cross-model Opus ACCEPT WITH MINOR FIXES (`data/z85/xreview/REVIEW_CAP_OPUS.md`, candidate 68419f0a3; C2–C7 and exposition addressed here); independent second Opus audit of §§1–3 only (`data/z85/xreview/REVIEW_CAP_DISPERSION_OPUS2.md`, same candidate; grouping and harmonic loss clarified).
 Triage: RECORD (repository comparison)
 STATUS delta: §1B capped relaxation: PROVED rel. CAP §§1–6 inputs: for some absolute C, log(1+e) ≪ (log U)^C at U=log rad(n) (root 1 or prime power), and at hard primes at U=log q for q the least nonresidue (unrestricted root); rel. Dirichlet GRH also at U=log₂ rad(n) with root 1 or prime power, and the log q bound simultaneously with m=q^O(1). This is a polylog **log-cap** (cap ≤ exp(O((log U)^C))), not a constant cap; effectivity not claimed. Keep Chowla for every C>2 and the quantitative refinement.
 
@@ -74,6 +74,8 @@ We show `Σ ≪ MN²/R · X^(−2δ+o(1))`. Expand in `u₁,u₂`, `n,n'` and un
 
     ≪ X^o(1) Σ_{g>T²} R (Q²/g²) (M g/(RQ²)) N (N/(Rg)+1)
     ≪ X^o(1) MN²/R · (1/T²+R/N).
+
+Here the `+1` in the pair count costs `Σ_{T²<g≪Q}1/g ≪ log X`, included in the `X^o(1)` multiplying `R/N`.
 
 ## 2. Nonzero modes: isolate a smooth piece of the common modulus
 
