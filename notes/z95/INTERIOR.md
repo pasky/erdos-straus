@@ -1,8 +1,8 @@
 ## §0
 
-Result: A minimal-anchor argument lowers the two-sided weight threshold from 4(1−1/m) to 3(1−1/m) along any odd subgroup chain, paying an integral ES triple even in an example where both old charge-two tests fail. Label: PROVED (rel. EGZ); finite example EVIDENCE
+Result: Movable-anchor forcing (§5) and a complete extraction from the two AP sources p±2 when retaining their product as the Type II label (§§6–7); the extraction can succeed after all single-source shifts miss. Label: PROVED (rel. EGZ in §§2,5); finite §4–5 checks CERTIFIED, §7 example EVIDENCE
 Scope: Sufficient at one prescribed hard prime, not proof of the supply, not ES generally. The coupled 3-power case uses elementary triple grouping only.
-Review: none
+Review: cross-model §§1–5 at ef13e84f2 (`data/z95/xreview/REVIEW_INTERIOR_OPUS.md`, wording fixes applied); later work unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -10,11 +10,11 @@ STATUS delta: none
 
 ## 1. Shrink the modulus before trying to pay
 
-Fix a hard prime p, h positive odd coprime to p. Write N=p+4h and b=∏ℓ^⌈vℓ(h)/2⌉, the least positive integer with h|b². I use the following elementary Type II rule, not claiming novelty of the parametrization. If D|N, D≡−1 mod 4b, put Q=N/D and X=(p+Q)/4. Then Q≡3 mod4, X is integral, b|X since 4X=(D+1)Q−4h, and h|X². Since X≡−h mod Q, the two positive integers
+Fix a prime p≡1 (4), h positive odd coprime to p. Write N=p+4h and b=∏ℓ^⌈vℓ(h)/2⌉, the least positive integer with h|b². I use the following elementary Type II rule, not claiming novelty of the parametrization. If D|N, D≡−1 mod 4b, put Q=N/D and X=(p+Q)/4. Then Q≡3 mod4, X is integral, b|X since 4X=(D+1)Q−4h, and h|X². Since X≡−h mod Q, the two positive integers
 
     Y=p(X+h)/Q,       Z=p(X+X²/h)/Q
 
-pay with X: 1/Y+1/Z=Q/(pX). For Z use (Q,h)=1. This differs from requiring D≡−1 mod 4h (a word with outer 4h), and need not give the requested interior word. It still pays integrally.
+pay with X: 1/Y+1/Z=Q/(pX). For Z use (Q,h)=1. This differs from requiring D≡−1 mod 4h (a word with outer 4h), and need not give the requested interior word. It still pays integrally. Indeed p∤Q and p∤X. This is precisely full Type II at odd parameter h, not a new solution family (compare Elsholtz–Tao §2, Props. 2.6–2.7 and (2.18)–(2.19), `sources/lit2026/audit-elsholtz-tao-1107.1010.txt`, with h=a²d). Conversely a Type II triple X,pY′,pZ′ with p∤X gives Q=4X−p>0, (QY′−X)(QZ′−X)=X² with both factors positive. For h=QY′−X odd we have h|X² so b|X, (Q,b)=1. Thus Q|p+4h and D+1=4(X+h)/Q is a multiple of 4b. Necessity at fixed odd h is not a claim that odd h exhausts Type II. The same proof of the payment and converse works at even h with the literal modulus 4b (but the CRT sign switch in §2 would not).
 
 ## 2. Simultaneous depths (pointwise forcing lemma)
 
@@ -56,7 +56,7 @@ These letters lie in the subgroup of order six of (ℤ/b)×, isomorphic to (ℤ/
 
 On one side alone, three equal c are impossible under avoidance by the two operations. With seven letters the sides must therefore be 4 and 3. On the four-letter side there are two of each c, and on the other side both signs occur with one duplicated. Take the duplicated pair and any letter on the four-letter side. According as its c agrees with theirs or not, the first or the second operation forces its ε to equal the sum of the pair's ε or the opposite. Thus on the four-letter side the two ε within each c agree. Taking each such pair and a matching c on the other side, the direct test now forces every ε on the three-letter side to be zero. Taking the same pairs and an opposite c on that side violates the second test. This proves the theorem. With six letters, classes (2,4) and (2,4,4,7) in the order-six model modulo 9 avoid both tests (direct check in the script). This sharpness ignores other factors in the sides.
 
-**Actual distinction (EVIDENCE, exact single-engine check).** At the hard prime p=19,154,594,449 use h=27, d=647. Then
+**Actual distinction (CERTIFIED, author and Opus engines).** This distinguishes z93 §9's 4h subtest from full Type II at the same h, not from a new family. At the hard prime p=19,154,594,449 use h=27, d=647. Then
 
     F=2dh−1=34937=7²·23·31,   V=548261=7²·67·167,
     M=dV−2=354724865=5·11·373·17291,
@@ -66,7 +66,7 @@ Both tests of z93 `CRITICAL` §9 miss even allowing all divisors: no −1 mod108
 
     (4788748854, 228763321504407, 40573707173757873229614).
 
-Replay: `(ulimit -v 1200000; timeout 12 uv run --offline --no-project python scripts/z95_interior.py)` checks primality by trial division, divisor sets by products, all four payments by exact fractions, and the 1716 and 3432 abstract six- and seven-letter multisets with sides distinguished. No independent rerun. No claim that less structured tests or other words fail at this p.
+Replay: `(ulimit -v 1200000; timeout 12 uv run --offline --no-project python scripts/z95_interior.py)` checks primality by trial division, divisor sets by products, all four payments by exact fractions, and the 1716 and 3432 abstract six- and seven-letter multisets with sides distinguished. Opus independently replayed the example and abstract cutoff (review §§5–6). No claim that less structured tests or other words fail at this p.
 
 **Remaining supply.** Two adaptive sources of the required split exist even without a charge-two witness. For *each* odd F|p+1, in the nontrivial case F≡1 mod4 (a 3 mod4 divisor already pays the usual boundary), take h=((F+1)/2)²; then V=(p+1)/F+F+2 and b=(F+1)/2. Or take F|p+2, F≡1 mod4, h=(F+1)/2 and V=(p+2)/F+2, so b|h. These are exact factorizations by expansion. But neither source forces the weight. In the first, no prime 3 mod4 can be in F under failure; in the second p+2 can have just a single prime 3 mod4 (take p=1201, p+2=3·401). No positive statement about all the required V's follows. The next argument does allow changing the allocation.
 
@@ -88,4 +88,47 @@ In the possible whole-list zero case, m times the initial weight is a sum of an 
 
 At m=3 equality really can miss in the abstract model: the six classes of §4 have weight 2, the first two already multiply to −1 mod9 and give a 1 mod4 anchor, and the direct test, which covers all divisor sublists, misses. No realizability at an ES failure is claimed.
 
-The argument is algorithmic: a proper zero sum found while compressing F gives an immediate payment or a strictly smaller anchor; after restarting as necessary the remaining high weight must be on V. It does not derive the anchor or the weight from p alone. In particular for the Gaussian corner with no 3 mod4 factors neither side has any weight. The next direct target is to vary h and exploit the forced negative primes of the *new* rows, or replace the anchor by a simultaneous pair of different shifts; an improvement only to an abstract letter cutoff would not address the missing supply.
+The list estimate is a chain version of the cross-number argument: the weight is at most 1/order, equal along a full cyclic prime-power chain (not necessarily on a mixed-order cyclic group). The argument is algorithmic: a proper zero sum found while compressing F gives an immediate payment or a strictly smaller anchor; after restarting as necessary the remaining high weight must be on V. It does not derive the anchor or the weight from p alone. In particular for the Gaussian corner with no 3 mod4 factors neither side has any weight. The next direct target is to vary h and exploit the forced negative primes of the *new* rows, or replace the anchor by a simultaneous pair of different shifts; an improvement only to an abstract letter cutoff would not address the missing supply.
+
+## 6. R1b — an unconditional source of a full-weight letter
+
+At each prescribed hard prime, use **every** divisor q≡3 mod4 of p−2. There is always one, even a prime, since p−2≡3 mod4. Write K=(p−2)/q and H=(q−1)/2. Now
+
+    p+4H=q(K+2).
+
+Thus q gives an actual letter of weight 1 at b=b(H) in §1: q≡1 modulo b. It repairs the mod-4 sign for free. Any divisor of K+2 equal to −1 mod b pays, by multiplying by q if necessary. This does not assert such a divisor. At p=3361 the only such q is 3359, K+2=3, and no such divisor exists. At p=5569 the choice q=19 gives H=9, b=3, K+2=295 with divisor 5; D=95 pays. Conversely every F≡1 mod4 dividing p+2 gives the earlier opposite supply at h=(F+1)/2. When q−F=2 the two shifts align: Fq is a paid product at h=H.
+
+Rather than discard mismatched pairs, one can move h **arbitrarily** while retaining both actual factors. This has a complete positive extraction rule: for a≥1 let U₀=0,U₁=1,U_{j+2}=2aU_{j+1}+U_j. For any odd n≥1, the simultaneous divisibilities
+
+    U_{n+1}−U_n | p+2,      U_{n+1}+U_n | p−2
+
+pay with D=U_{n+1}²−U_n², h=aU_n² (including even h via the direct Type II rule). Together with D≡7 mod8 dividing p+2 (a degenerate case) these capture every Type II payment with D dividing p²−4. This uses all paired factors, not only primes, and gives a new shift at which they jointly suffice without inspecting the remaining cofactor. It does not force such a pair at every p.
+
+## 7. Exact two-source extraction (elementary)
+
+Write U=U_n, W=U_{n+1}. The two factors W±U are odd and coprime by the recursion. The identity W²−2aUW−U²=(−1)^n follows by substitution starting at n=0. At odd n we obtain D=2aUW−1≡3 mod4 and ((D+1)/4)²=h·a(W/2)². Modulo W−U the identity gives 2aU²≡1; modulo W+U it gives 2aU²≡−1. Thus D|p+4h by exactly the displayed pair of divisibilities. Here a,U<p since W+U≤p−2. This proves positive extraction by §1. The exceptional D≡7 mod8 dividing p+2 pays by taking h=(D+1)/2, with ((D+1)/4)²/h=(D+1)/8. This too is prime to p for the hard inputs considered.
+
+**Completeness.** Suppose a payment of §1 at any positive h has D|p²−4. Put r=2h and s=8((D+1)/4)²/h. Then rs=(D+1)² and r≡s mod D, since 4h²≡1 mod D. Both are even. If equal, r=s=D+1 and 8|D+1; this is exactly the degenerate case. Otherwise let u be the smaller. Their difference is 2aD for a positive integer a, so
+
+    u(u+2aD)=(D+ε)²,    ε=1.
+
+Keep a fixed, allowing ε=±1 in the descent. From an odd D>0, positive even u (hence D≥3, u≤D−1), set
+
+    E=(u²−1)/D = D+2ε−2au,      v=u−2aE.
+
+Then E is positive odd and E<u. Substitution gives uv=(E−ε)². Thus v≥0 and v(v+2aE)=(E−ε)². This decreases D and reverses the sign. At v=0 necessarily ε=1, E=1, u=2a and D=4a²−1. Reversing is unique: the next u is u+2aD, the next D is ((u+2aD)²−1)/D. Starting at the terminal pair, these are exactly
+
+    u_n=2aU_n²,   D_n=U_{n+1}²−U_n²,    n=1,2,… .
+
+Indeed u_{n+1}−u_n=2aD_n, and D_n D_{n+1}=u_{n+1}²−1 by the displayed alternating identity at n and n+1. The original sign requires odd n. Since p≡−2u mod D independently of which of r,s was smaller, the two AP conditions follow. This classification concerns **labels D**, not uniqueness of h, and does not assume that any other divisor of the remaining cofactor has an accessible class.
+
+**Pruning.** At n=1 this is the neighbouring pair 2a−1,2a+1, including even a. For n≡3 mod4 one has U_{n+1}−U_n≡7 mod8: modulo 8, expansion of the recursion gives U_{2j+1}≡1+4a²·binom(j+1,2), U_{2j+2}≡2a(j+1), by induction; take j odd. Such a divisor of p+2 already pays (★): if t=8C−1 divides p+2 then p=4C·2·((p+2)/t)−2−(p+2)/t. Hence n=5 is the first non-neighbouring index of interest here.
+
+**A genuine jump (EVIDENCE, exact single-engine check).** At p=18,025,319,467,848,452,281≡361 mod840 the 24 shifts from F|p+2, F≡1 mod4, and 16 shifts from q|p−2, q≡3 mod4, all miss the full §1 test at their respective (F+1)/2 and (q−1)/2. There is no neighbouring pair even allowing a even. Every prime of p+2 is 1 or 3 mod8. But n=5, a=17 give
+
+    U=1339805, W=45592742, h=30516316446425,
+    D=2076903045640539, Q=8679, X=4506329866962115240.
+
+The actual two factors W−U and W+U suffice. Replay `(ulimit -v 1200000; timeout 30 uv run --offline --no-project --with sympy python scripts/z95_interior_ap.py)`: SymPy proposes factors, recursive full-order Lucas tests verify them, exhaustive divisor products check the misses, exact fractions verify the resulting triple. No independent rerun or claim about unrelated tests. Note W−U≡1 mod4 and W+U≡3 mod4 here: these really were individual source factors. The product mechanism pays directly, not by implying a large weight in §5.
+
+**Gap and screens.** The forced q supplies weight 1 on the wrong side of the sign choice. Even the entire two-source test can miss (EVIDENCE, same engine): at p=3361, p−2=3359 is prime and p+2=3·19·59 has no divisor 7 mod8. The pair needs W+U=3359. Looping 1≤a≤1679 and recurring while W+U≤3359 in the replay above finds only a=1679, n=1, which requires 3357|3363, false. This does not exclude other labels, and is not an ES failure. §3 applies: the paid label is a negative Jacobi witness, the 4b price uses four and not eight, no (★) or composite assertion follows. These are simultaneous divisibilities at the same p, not counts averaged over p or a coset-coverage argument. The principal-cycle menus at √p are unrelated to this Vieta recursion in the auxiliary a. This does not circumvent B4 by a transparent coset cover: it uses the full paid class at an actual product of possibly large factors, and the signal given by q alone does not meet the hypotheses of §2 or §5. Moving beyond these APs would require changing the retained product (e.g. letting another factor come from a third shift) or a different forcing step.
