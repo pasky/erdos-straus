@@ -143,6 +143,8 @@ where z_ℓ is the hidden residue. Indeed (e/a) is that product by reciprocity a
 
 The factor-pair check scans through the integer square root of the product along **both** residue classes, retaining both orientations even if the classes agree. The two restricted counts at 266401 are through the first M where the unrestricted cover is complete, not through the whole cap. Each covered digit is replayed by integer cross-multiplication on a corresponding CRT representative. The <p multiple tests use least residues only. For the panels the cap is M=256, e>1 and L=35, testing only the six hidden digits even for inputs outside the hard classes.
 
+> **Erratum (z88):** In F1, “all divisors of px” means only `d` and `pd` with `d|x`, treating the square input p as indivisible. The unrestricted statement is false: `p=83²`, `x=42²`, `k=167` give opposite divisors 1 and 166 of px by splitting p. See `notes/z88/OVERLAP.md` F1. No prime-input result is affected.
+
 |Screen|Both rounds|
 |---|---|
 |F1 odd squares|No positivity inference from counting. At a coprime square window all divisors of px have positive Jacobi sign mod k by reciprocity (`notes/z85/FACTORS.md` §2), hence no opposites. Also D|X² would imply (D/a)=+1 by reciprocity, contradicting (D/a)=−1 since ab=4D+1. In the nine odd-square controls of the script no digit is deleted (each mask would permit an odd-square CRT representative).|
