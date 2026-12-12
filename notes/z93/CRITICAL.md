@@ -1,7 +1,7 @@
 ## §0
-Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation; §§6–7 give necessary factorial-block conditions for a signed carry minimum and partial exits; §§8–10 limit simple complementary descent and transfer some of the first unmatched charge directly to length three. Label: PROVED elementary (§1 minors, §4 split and converse, §§6–10 algebra, standard five-slice input `DEDEKIND_ES.md`); EVIDENCE (§10 example); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
+Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation; §§6–7 give necessary factorial-block conditions for a signed carry minimum and partial exits; §§8–10 limit simple complementary descent and transfer some of the first unmatched charge directly to length three. Label: PROVED elementary (§1 minors, §4 split and converse, §§6–10 algebra, standard five-slice input `DEDEKIND_ES.md`); CERTIFIED (§10 example, exact integer checks by two engines); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
 Scope: A construction of a free digit of size ≍N^(.1−ρ) with other cost O_M(log p+N^ρ); not a length bound or record, nor ES. §1 identifies a C-vector quantifier step in the printed proof of Shk Prop.35 that cannot be instantiated as written; it does not show any stated lemma, proposition or theorem of Shk/Zh false.
-Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1B_OPUS.md` at 25312ec5a (W3, O1–4 incorporated); §§8–10 none.
+Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1B_OPUS.md` at 25312ec5a (W3, O1–4 incorporated); §§8–10 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1C_OPUS.md` at e0d6f1e88 (R1 corrected and O1–4 incorporated).
 Triage: METHOD-CX (specific triple strategy)
 STATUS delta: none
 
@@ -132,9 +132,11 @@ Fix a §6 witness with 1<k<q, d≥2. The usual exit if V=1 is immediate here: M=
 
 Indeed assume V≥k (else the bound holds), so M=dV−k≥V; equality would imply V=k and V|p, impossible. Write b=(M+1)/d′, k′=k(M,d′). Since p≡−V mod M, b k′≡V mod M. Put b k′=V+jM with j≥0. Since b≤M+1 and k′<k≤V we have j<k′. Now b divides V−j, so t=(V−j)/b is a positive integer. Reducing dV−k+1 modulo b shows that w=(k−1−jd)/b is integral. Thus
 
-    d′=dt−w,    k′=t+j d′=k−1+t−(b+j)w.
+    d′=dt−w,    k′=t+j d′=t(1+jd)−jw.
 
-The strict decrease forces w≥1. Hence b≤k−1−jd, and V≤b k′≤(k−1)². Conversely the j=0 branch is attainable whenever V/gcd(V,k−1)<k: take b=gcd(V,k−1), which divides M+1, giving k′≤V/b. This argument retains the complementary **integer**, not just the residue or the character. It does not exclude using a proper factor or changing M.
+> **Correction (R1c Opus R1):** The earlier display omitted jd(t−1) in expanding this expression in terms of k. For example at p=12721, F=979, d=2, k=12, M=26, V=19, d′=3, we get b=9, j=1, t=2, w=1 and k′=5, not 3.
+
+The strict decrease forces w≥1: if w≤0 then k′≥1+jd≥k by the definition of w. Hence b≤k−1−jd, and V≤b k′≤(k−1)². Conversely the j=0 branch is attainable whenever V/gcd(V,k−1)<k: take b=gcd(V,k−1), which divides M+1, giving k′≤V/b. This argument retains the complementary **integer**, not just the residue or the character. It does not exclude using a proper factor or changing M.
 
 **At the first unmatched charge** k=2, d≥3 odd, H=2h with h≡3 mod 4, F=2dh−1, V>1, we have V≡1 mod 4, M=dV−2. Neither M nor F itself can be reused as a negative modulus to get charge one. For F a charge-one divisor would imply `(F+1)/d′ ≡ −p ≡ 4h mod F`; the only possibility is 4h since 1<4h<F, but 4h∤F+1. This differs from the odd height-two result of `notes/z86/WILD.md` §1 (an even multiplier clears there). In fact the complementary factor gives exactly the negative length-four word
 
@@ -148,10 +150,10 @@ Use both actual products
 
     p+4h=FV,    pd+2=FM.
 
-* A divisor t|V with t≡1+2h mod4h gives a length-three exit: Ft≡−1 mod4h, so `p=4h ((Ft+1)/(4h))(V/t)−4h−V/t`. This is the outer-letter 4|4h slot (the boundary V/t=1 is impossible since it would imply 4|p+1).
+* A divisor t|V with t≡1+2h mod4h gives a length-three exit: Ft≡−1 mod4h, so `p=4h ((Ft+1)/(4h))(V/t)−4h−V/t`. No separate sign test is needed: χ(t)=(−h/t)=+1 by reciprocity since t≡3 mod4 and t≡1 mod h. This is the outer-letter 4|4h slot (the boundary V/t=1 is impossible since it would imply 4|p+1).
 * A divisor t|M with t≡1 mod d, t≡−F mod8, gives a Type II exit: Ft≡−1 mod8d, so replace F,M by Ft,M/t and use §6 with H′=(Ft+1)/d divisible by 8. This same exit works with any divisor of pd+2 congruent to −1 mod8d, including one not divisible by F.
 
-For d=3 the second test allowing arbitrary divisors is exactly the 23 mod 24 test. Since 3p+2≡5 mod24 for p≡1 mod8, the complementary 19 test is equivalent. This recovers `notes/z88/EXTRACT.md` §14 at U=3 (not its wider K2 search). It succeeds here whenever 3p+2 has a prime 3 mod4: the factors F,M have classes 17,13 mod24. A prime 3 mod4 is in {7,11,19,23}; if in {7,11} multiply it by the *other* factor of {F,M} to reach 19 or 23. Thus failure forces every prime of 3p+2 to be 1 mod4.
+For d=3 the second test allowing arbitrary divisors is exactly the 23 mod 24 test. Since 3p+2≡5 mod24 for p≡1 mod8, the complementary 19 test is equivalent. This recovers `notes/z88/EXTRACT.md` §14 at U=3 (there stated at p≡1 mod24; not its wider K2 search). It succeeds here whenever 3p+2 has a prime 3 mod4: the factors F,M have classes 17,13 mod24. A prime 3 mod4 is in {7,11,19,23}; if in {7,11} multiply it by the *other* factor of {F,M} to reach 19 or 23. Thus failure forces every prime of 3p+2 to be 1 mod4.
 
 There is a simultaneous analogous test on V for **h=3**, p≡1 mod24, at any odd d in this branch. F≡5 mod12, p+12≡1 mod12, V≡5 mod12. A prime 3 mod4 in either F or V is 7 or 11 mod12; multiplying 7 by the other factor gives 11. Thus such a prime always supplies a star-union exit via a divisor ≡−1 mod12 of p+12. In the most rigid corner h=d=3 this requires simultaneous primitive Gaussian norms V, M=3V−2. This is the progression p≡5 mod17 at hard primes: V=(p+12)/17, F=17 and χ(17)=−1. The endpoint 5 at 17 in `notes/z79/R17_ALLDEPTH.md` survives through depth 14, not an all-depth result. Thus a forced congruence exit on this entire progression would require more than the tested profile levels.
 
@@ -173,9 +175,9 @@ Any z≡−1 mod D with χ(z)=−1 suffices: z and F L_j/z are the two −1 mod 
 
 **Interior example, including both failed Gaussian tests.** At h=d=3, j=0 the new F row is D=10, L=10V−7. A divisor z≡29 or 39 mod40 suffices: `(z/p)=(−10/z)=−1` by 10p+1=17L and reciprocity. At p=6180049≡169 mod840, V=363533 and M=1090597 are both prime 1 mod4. Neither §9 test works, even allowing arbitrary divisors of the two products: 17,V,M are all 1 mod4. Nevertheless
 
-    L=3635323=5989·607,    z=5989≡29 mod40,
+    L=3635323=5989·607,    z=5989=53·113≡29 mod40,
     F t=10319,    X=1032,    Y=599,    D=10.
 
-So the actual negative word is `[[1032,10,599]]`; its 4|X gives an ES solution. This requires l=60, not a rescaling on the original V or M. Single-engine check, no population claim; for replay check the products above and trial-divide the three asserted primes up to their square roots.
+So the actual negative word is `[[1032,10,599]]`; its 4|X gives an ES solution. This requires l=60, not a rescaling on the original V or M. Exact integer check with independent replay in `data/z93/xreview/REVIEW_CRITICAL_R1C_OPUS.md` §5, no population claim; for replay check the products above and trial-divide the three asserted primes up to their square roots.
 
 **Outstanding.** Even on the 5 mod17 branch I cannot force one of these two released products to contain a paid divisor. §8 limits strict descent with the whole negative complement fixed; it is not an obstruction to new factors or all transitions. The screens of §§5–7 apply: the new lift retains χ exactly, pays via the 4-specific slots, asserts nothing for 8, composites or (★), and does not infer a bound from conditional finite-family blockers. The tie in this last attempt is the actual common j of D and L_j.
