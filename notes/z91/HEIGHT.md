@@ -2,7 +2,8 @@
 Result: Ordinary abc forces a simultaneous squarefree law on moving levels uniformly in p (asymptotic, ineffective), compatible with complete two-type failure along polynomially many signed square rays. Label: CONDITIONAL on abc (law); PROVED (ray misses, rel. PNT in fixed progressions)
 Scope: No implication to eventual ES; a pointwise way of checking proposed radical contradictions, not a lower bound for solutions.
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified); none for §§5–7
+Result (R1c): In the forced minimum cross a fourth minimum needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified); none for §§5–9
 Triage: NULL
 STATUS delta: none
 
@@ -151,3 +152,60 @@ PY
 **R1b screens.** F1: no coprime negative Jacobi seed at a square. F2: the orientation uses 4 in `m₀,D`; the bounds do not force a 4 or 8 hit (even 241 has the synchronous test with q=7 and t=11,67 by reciprocity). F3: the complete-coverage step for the matrix uses a prime, not composite zeros. F4: neither a (★) zero nor a G-star zero is an all-miss matrix; §3 uses actual opposite divisors. No lower bound by a detector size, pooling of unrelated factors, or p-average in §§5–7. The support family tests a specific mechanism for applying abc, not a purported supply of integral points.
 
 **Obstruction.** None of (5)–(8) has a moving-mark loss. What is missing is arithmetic: a maximal use of shared factors in the forced family leaves a zero difference, not a nonzero low-radical difference. Breaking that equality by changing one exponent costs *new* divisors of `1+w` unless some separate constraint forces the two reduced h's to be smooth. Neither `U>1` in every cell nor the valuation inequalities just proved supply that constraint. No conditional ES claim.
+
+## 8. R1c: where the minimum really uses failure
+
+**Elementary.** In §5 at a hard p, if all cells miss, the minimum U is **exactly 2**: `h=1, X=(p+2)/3` realizes it. This is not the linked odd-carrier minimum of `notes/z82/CAP_TO_ES.md` §6. Put `K=(p+3)/4`, `B=(3p+1)/4=3K−2`. More strongly, at a failure every divisor of both K and B is 1 mod 3 (otherwise §1 at t=3). Thus there is a cross of global minima about `(X,h)=(K,B)`:
+
+    X=K, h_d=(K+2d)/3      for d|pK²,
+    h=B, X_e=(B+2e)/3      for e|B², e<B.
+
+In the first line `D=2d`, so `U=2d/gcd(2d,pK²)=2` by multiplying `pKh_d` by 3 (a unit mod 2d). In the second `s=p, m=3, A=2e`, hence `U=2` by §5. Both K and B are odd. If h_d is outside §5, retain only the in-range entries. Conversely at `h=B` this is the full list of minima: A must be twice a divisor of B² and the column bound gives `e<B`. The center has `d=p,e=1`.
+
+**Attempt at a fourth minimum.** The unforced corner has
+
+    D(X_e,h_d)=2((8e+1)d+p(e−1))/9.
+
+Thus in (7) the other three U's cancel to leave just this new U up to a factor 2. One cannot cancel its new primes by appealing to the two arms. Moreover if B is prime there is **no** second column on the horizontal arm. Example: the F4 prime 409 has K=103, B=307 both prime (trial division). This is compatible with the *full* t=3 failure used here. On Dickson there are even arbitrarily large prime triples `p=840n+1,K=210n+1,B=630n+1` by admissibility at n=0. Neither is evidence for full ES failure. The special minima use a real absence, but one still local to two budgets. I did not get a second arm from all the other absences.
+
+**General row restriction (PROVED, elementary).** In *any* row with `s=1`, two entries U=2 at `i<j` require that i be the very first positive column. In particular there are at most two such entries. In fact `D(i,h)/2` and `D(j,h)/2` both divide h² and their gcd divides `j−i` by §5. Hence for `a=4−1/h` and `u=D(i,h)/h=ai−p>0`,
+
+    u(u+a(j−i)) ≤ 4(j−i),  so  u < 4/a ≤ 4/3 < a.
+
+This also gives `h < i/(4i−p−4/3)`. Consequently a rectangle of four U=2 cells as in the bulk example of §6 is impossible even without abc: there both rows would need `s=p`, so must differ by at least p. This uses full valuations, not a radical estimate.
+
+**Even a full minimum rectangle in the forced cross is too spread out for (7) (PROVED, elementary).** Suppose `e>1`, `d≠p` and the fourth U is 2. Then either `p|d`, so `d≥2p`, or
+
+    4d² < K²+3d,    in particular d<p/2.
+
+Indeed in the second case `p∤4h_d−1`, so `s=1`. Put `N=D(X_e,h_d)/2`. Both d and N divide `h_d²` by the exact denominator formula in §5. But `gcd(d,N)|e−1` by the displayed corner identity, since p is coprime to d. Consequently
+
+    (K+2d)²=9h_d² ≥ 9dN/(e−1) > d(8d+p).
+
+Use `4K=p+3`. Thus `|h_d−B| ≫ d+p`, and `|X_e−K| ≫ e`. In (7), `L=4p max(N,de) ≪ p(d+p)e`; the gap factor alone already has this scale even though `V=1`. This uses the specific arm structure, not a general no-go for sharper valuation estimates or different minima. Full rectangles do occur: `p=17901241`, `d=43p`, `e=37`, `K=43·199·523`, `B=37·362863` (all factors prime and 1 mod 3), `X_e=4475335`, `h_d=514660679`, `N=p·1423`, `1423|h_d`. These are local minima tests, not a claim about all cells at that p.
+
+## 9. Orthogonal pivot: three projections, no abc
+
+Now suppose p fails. For each d=1,2,3 we have **integer** representations
+
+    dp+1=x_d²+d y_d²,  x_d,y_d≥0.                               (9)
+
+Indeed `Z68_U7F.md` Lemma 2 forces the prime factors of `(p+1)/2` to be 1 mod 4 and of `2p+1` to be 1 or 3 mod 8. Use the norm-Euclidean Gaussian and √−2 rings. For d=3 all prime factors of B are 1 mod 3 by §8, so B is an Eisenstein norm; multiplying by 4 clears the halves. This is a joint consequence of three genuine absences. Compare `notes.md` §9.4 (coexistence of norms alone) and `Z68_U7F.md` §9.2 (single-representation formulas). I tried to extract forbidden simultaneous **heights** of the projections from the remaining absences.
+
+**Near the common axis (PROVED relative to Fermat's theorem on four squares in arithmetic progression).** For at least one d, **every** representation has `x_d≥p^(1/4)`, for p sufficiently large. Otherwise choose one small x in each. The three integer y's have squares in `(p−√p,p+1]`, hence are the same y (adjacent squares in this range differ by more than `√p+1`). Then `1,x₁²,x₂²,x₃²` form an arithmetic progression of difference `p−y²`. Fermat rules it out unless p is square. This is the precise odd-square escape: at p=m² take x=1 and y=m at all three places. Even simultaneous alignment without smallness, i.e. a single common y, suffices.
+
+**Near the other axis (PROVED relative to Schmidt's Subspace Theorem).** For any ε>0 at sufficiently large p, all choices in (9) satisfy
+
+    (1+y₁²+y₂²)(1+y₁²+y₃²) ≥ p^(1/2−ε).                        (10)
+
+Indeed on a violating sequence all `x_d/√p→√d`. By (9), `|x_d−√d x₁| ≪ (1+y₁²+y_d²)/√p`. The product of the three fixed independent forms `X₁, X₂−√2 X₁, X₃−√3 X₁` at this vector of height ≍√p is `≪p^(−ε)`. Thus infinitely many of the vectors would lie on one fixed proper rational subspace. Its limit direction `(1,√2,√3)` admits no rational linear relation. This proves (10); in particular simultaneous `y_d≤p^(1/8−ε)` is impossible eventually. The forms and the place are fixed, not chosen from p. Neither conclusion asserts small projections in the first place.
+
+**Pressure and exact gap.** The alignment attempt would need the remaining absences to imply a common y in (9) or to force a violation of (10) with some **fixed** ε. No such extraction. In particular an independent norm representation at each d gives no common denominator smaller than the ones in (10). Allowing arbitrary rotations with p-dependent algebraic directions in that proof would invalidate the fixed-form input. The distinction matters: for a common y, the *same* `p−y²` supplies the three successive squares; mere splitting of the three integers does not give this.
+
+Replay (EVIDENCE; SymPy divisor lists, integer square roots and direct reduced-denominator checks, one engine):
+
+```
+(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z91_height_axes.py >data/z91/height/axes.txt)
+```
+
+Of the 43 primes from `Z68_U7F.md` §9.2 keep the 28 where B also has every prime factor 1 mod 3. Five have no second column in §8. None of the 1,842 off-center pairings in the other cases gives U≤2. Minimizing each y independently, **none** has even the left side in (10) ≤√p (e.g. at the F4 zero 83449 the minima are 67,25,38). This tests the proposed pressure at actual failures of the eight old families and both t=3 prices, *not* full failures. F1: common y at squares as above; F2: the costs 2 and t=3 formulas use 4, not the even-level 8 constraint; F3: no implication from a composite star zero to (9); F4: neither the arms nor the axis tests claim a solution at a star zero. No average over p, bounded-cover claim, or passage from a norm to a paid divisor.
