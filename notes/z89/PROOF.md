@@ -11,7 +11,9 @@ Triage: NULL (checkpoint)
 STATUS delta: none
 ```
 
-## 1. Core-pair encoding (PROVED, elementary)
+## 1. Core-pair encoding (PROVED, elementary — **not new**: K(p) is DEDEKIND_ES Lemma 1.1's L₃(p) incl. boundary letters,
+I1 is DK Cor 1.2 "Type I, a = 1", and DK Thm 4.5 shows the five slices 4|t, 4|u, 4|v, 4|tu−1, 4|tv−1 are exactly the
+Jacobi-(−1) words; also = Z62_PARITYF's S_n. Credit there; my §1 adds only the numerator-8 bookkeeping below.)
 
 For a prime p ≡ 1 (4) put **K(p) = {(x,y,m) ∈ ℕ³ : p = mxy − x − y}** ⟺ (mx−1)(my−1) = mp+1 ⟺ (for gcd(x,y)=1)
 x | p+y and y | p+x, with m = (p+x+y)/(xy).
@@ -19,9 +21,11 @@ x | p+y and y | p+x, with m = (p+x+y)/(xy).
 * **(★) ⟺ ∃ (x,y,m) ∈ K(p) with 4 | m** (x=u, y=B, m=4C).
 * **Type I, e-slice e=m, sub-slice b=1 ⟺ ∃ (x,y,m) ∈ K(p) with m ≡ 3 (4) and my ≡ 1 (4)** (or mx ≡ 1): then δ=mx−1 divides
   N=(mp+1)/4 and δ ≡ −1 (mod e), i.e. a=δ, b=1 in the e-slice criterion (`FRONTIER` §1).
-* m ≡ 1,2 (4) give nothing (mp+1 ≡ 2,3 (4)). **Numerator 8:** the same with 8 | m, resp. m ≡ 7 (8) and 8 | my−1.
-  So "where 4 enters" on these lines is exactly *m ≡ 4 (8)* (odd C) and *m ≡ 3 (8)* — the 8-screen says a proof must
-  produce a K(p)-point in one of these two residue classes of m.
+* m ≡ 1,2 (4) give nothing (mp+1 ≡ 2,3 (4)). **Numerator 8:** the same with 8 | m, resp. m ≡ 7 (8) and 8 | my−1;
+  the latter needs e = m ≡ −p (8), i.e. **p ≡ 1 (8)** (at p ≡ 5 (8) I1_8 is empty by congruence).
+  So on these lines "where 4 enters" is: m ≡ 4 (8) (odd C); m ≡ 3 (8); **and m ≡ 7 (8) with 4 ∥ my−1** (R1b repair:
+  m ≡ 7 alone does not separate 4 from 8). gcd: at prime p, g = gcd(x,y) divides p, so g = 1; at composites (F3) the
+  decider does not impose coprimality, correctness is by the exact-fraction check.
 * CF form: with x,m,y ≥ 2 this is p/A = [[x,m,y]] (negative CF), A = my−1, i.e. regular CF p/A = [x−1,1,m−2,1,y−1].
 
 ## 2. Type I is a p-free covering (PROVED, elementary; ET-equivalent)
@@ -70,13 +74,43 @@ Replay: `uv run --offline --no-project python scripts/z89_proof_core.py 131 241 
 | 14 (★)-zeros 409…8 813 281 (F1) | 0 | **1–12 each** | 0–8 | | F1: covered by the Type I b=1 class |
 | 4 R₈-zeros at 1.0–1.05·10¹⁰ (F3) | 15–28 | 32–80 | **0** | 9–21 | F3: star8 = R₈ = 0 ✓, I1_8 > 0 |
 
-Reading (Assessment): the 4-specific classes m ≡ 4 (8) and m ≡ 3 (4) carry everything at the F1/F3 screens; F2/F4 not
-yet run. The union "(★) ∪ Type I b=1" is a two-slice family; it is *not* claimed beyond the tested inputs and it is a
-fixed menu, so by FRONTIER §4 item 4 it fails somewhere conditionally on H. This is a screen, not progress on B2.
+Screen labels (R1b repair, campaign convention): **F1 odd squares, F2 numerator 8, F3 composites, F4 zeros.** In the
+table above the "F1/F3" labels of checkpoint 1 mean F4 ((★)-zeros) and F2 (R₈-zeros). F3 added in R1b: on the 285
+composite R-zeros ≤ 8·10⁶, I1_4 = 0 exactly at 105, 465, 801, 2641, 2929, 3705, 13041 (all inside DK §4.4's list of 22);
+all hits verified. Reading (Assessment): this is DK's interior-slice evidence again, not progress on B2.
+**Withdrawn (R1b):** checkpoint 1 called "(★) ∪ Type I b=1" a fixed menu that fails conditionally on H. Wrong: it ranges
+over unbounded levels m, so it is not a fixed menu in B2's two-coordinate sense, and I have no proof that it fails.
 
-## 7. Exact hole after checkpoint 1
+## 7. Exact hole after checkpoint 1 (superseded by §8)
 Every route tried (Attempts A, B; CF/K(p)/covering forms) reduces to: *some K(p)-point (an integer factorization
 mp+1 = (mx−1)(my−1)) in the 4-specific class of m*. The only p-global constraint found on K(p) is quadratic (Jacobi
 parity of mx−1, my−1 against p), which item 9 says cannot single out the class. Next: look for a non-quadratic global
 relation on K(p) (e.g. counting K(p) with signs by m mod 8 via the theta-quotient identity, asking whether the
 4-specific signed count is forced nonzero), and attack it if it survives F1–F4.
+
+## 8. R1b — all-m signed invariant: tested, collapses; pivot
+
+**8.1 The candidate.** S(p) := Σ_{A∈L₃(p)} (A/p) over *all* levels t (all m), or any Jacobi-weighted count on L₃(p).
+ES ⟸ S(p) < |L₃(p)|, or ⟸ N₂⁻+N₃⁻ > 0 (length-2 non-residue words = the boundary certificate DK §4.2).
+**8.2 Collapse (PROVED, from DK Cor 4.1).** On each length the sign is a polynomial in the letters mod 8. So every
+Jacobi weighting of L₃(p) is a *fixed* signed combination of mod-8 cell counts, i.e. of the same B2 divisor counts. There
+is no global term left over. For p ≡ 1 (8) I recomputed the bad (+1) cells from actual words (`/tmp`, replay in
+§8.4): mod 4, (t,u,v) ∈ {(3,1,1), (1,2,3), (1,3,2), (2,1,2), (2,2,1)}; every t ≡ 0 (4) or t ≡ 7 (8) word is good.
+So a counterexample to (S) is a purely 2-adic constraint on all of L₃(p): for odd t the even letter has v₂ = 1, for
+t ≡ 2 (4) the odd letter is ≡ 1 (4), and t ≡ 3 (8) forces u ≡ v ≡ 1 (4). This is a "carry" condition, not a sign that
+any reciprocity law can see. This is DK Thm 4.5 in 2-adic form, not new.
+**8.3 Global twisted moment over all A (EVIDENCE, new to me, possibly classical).** M₁(p) := Σ_{A=1}^{p−1} (A/p)·r(p/A)
+(r = HJ length) is > 0 for every prime p ≡ 1 (4) < 1500 tested. Also M₁/(h log ε)² = 4.3, 3.5, …, 2.67 (409),
+2.60 (1201), 2.57 (1489) decreases slowly (24/π² ≈ 2.43?). So M₁ looks like an L(1,χ_p)²·p main term, the same species
+as BM's T(p). It is dominated by words of length ≍ log p and puts no constraint on L₂ ∪ L₃ (B3). Killed as a forcing
+route.
+**8.4 Replay.** `python3` snippets (pure stdlib) are reproduced in `scripts/z89_proof_sign.py` (moments, length/sign table) and `scripts/z89_proof_sign_cells.py` (cells).
+
+**Verdict R1b.** The signed all-m route gives nothing beyond DK/PARITYF. Exact remaining hole: force one length-3 word of p
+into a 2-adically good cell (§8.2). Any reciprocity or character input only sees the Jacobi layer, which is already
+exactly the cell partition.
+**Next forcing attack (R2 proposal):** the 2-adic carry itself. For p ≡ 1 (8), t ≡ 3 (8) words have
+(tu−1)(tv−1) = tp+1 with both factors ≡ 2 (4). Ask whether the *2-power part* of tp+1 across the AP t ≡ 3 (8),
+together with the odd-part words at t' = 2t, 4t (the refinement/contraction maps of Z68 restricted to powers of 2), gives
+a forced transfer from a bad cell to a good cell. Kill test: find p ≤ 10⁷ where the transfer graph has a bad-only
+connected component containing all of L₃(p).
