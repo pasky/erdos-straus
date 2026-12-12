@@ -785,6 +785,18 @@ by summing reciprocal k after division (μ_Mob denotes Möbius). The same formul
 
 **Bearing on deep endpoint selection.** For an endpoint with preceding denominators protected up to p^(1/2−δ), even allowing only a bound on the weighted *mean* truncated cost there, (41) requires Fourier exponent ≥1/2−δ, and dictionary exponent ≥min{1/4,1/2−δ}, to reduce it to o(L log L). It is therefore not enough to exploit the choice of a more efficient subpopulation and pay absolute coefficient sums in (34). This does not rule out an aggregate estimate using cross-frequency cancellation.
 
+### 16.2. A non-Fourier sufficient condition and the remaining loss
+
+For clarity the deep-set gap can instead be posed as a one-sided distribution question with two different shift lengths. Use the symmetric depths of §13.3. Write B=⌊p^σ⌋, with 0<σ<δ/100, and N=⌊p^δ⌋. For some 0<ρ<1/10 ask, for every S⊂F_p with |S|≥p/B^3.5, J⊂[1,B] with |J|≥B^(1−ρ), and a uniform independent choice of a∈S,j∈J,t∈[1,N], whether
+
+    Pr[(a+j)⁻¹ + t ∈ G⁺] ≤ |G| + O(B^(−ρ)),                                 (42)
+
+where G⁺ is the set of residues b with b/p∈G enlarged by the shifts [1,N], and 0⁻¹=0. Only a **chosen** family G at each δ is needed. Total variation closeness to uniform would be stronger than needed. As before all constants including ρ and σ must allow d sufficiently small. This is a question, not an available estimate.
+
+**Sufficiency.** Since |G⁺|/p=|G|+O_M(p^(−δ)), and every hit of G before translation gives a hit of G⁺, (42) bounds from above the centered average over S×J. Integrate over superlevel sets J of any one nonnegative model weight of (33), using the trivial bound for smaller J. Then E_{a∈S} Z_w(a)≪B^(−ρ). Thus for each such weight at most p/B^3.5 inputs exceed B^(−ρ/2) for large p. Union over the O(B^3.2) models costs a proportion O(B^(−.3)). The upper-cover argument of §15.2 now gives (29) for the central scales by taking 2d<σρ/2, in addition to the off-centre conditions. This needs no eighth moment or two-sided bound. The protected-end constants remain fixed before p→∞.
+
+**Loss.** The §1 mixing argument applied with these two sets of shifts bounds the probability error by O(p^(−c)√(|G⁺|/|S|)) with c depending on the smaller shift exponent. The square-root ratio can cost B^1.75. Even the hoped-for operator saving B^(−1/2) alone would not meet this budget. Thus neither this norm argument nor termwise Weil applied to (34) resolves (42). The point of the asymmetric choice N≫B^100 is to leave room for a stronger estimate on sparse inputs; it is not itself a gain. This condition is sufficient only, and may be much stronger than the actual central test.
+
 ## 17. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
