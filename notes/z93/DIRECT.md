@@ -1,9 +1,10 @@
 ## §0
 Result: The first same-split even return can be 4 instead of 2 (infinitely often under Dickson), and simultaneous supply of power marks can still miss the base. Label: PROVED (order and sign tests); CERTIFIED (first return 4 at 422041, 424 primes with return 2); CONDITIONAL on Dickson (infinitude)
-Scope: Power-transfer tests and a two-donor construction on restricted inputs, not ES or an implication from solubility of squares.
-Review: none for §§6ff; cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
+Scope: Power-transfer tests, a two-donor construction and a separate trace test on restricted inputs, not ES or an implication from solubility of squares.
+Review: none from §8; cross-model (§§6–7: `a2de543bb:data/z93/xreview/REVIEW_DIRECT_R1C_OPUS.md`, accepted with label and parity clarification); cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
 R1b: PROVED (elementary base equivalence and large-prime lemma; rel. Bombieri–Vinogradov, ineffective threshold, linear sieve, Mertens for quantitative supply on every odd exponent progression); CERTIFIED (fixed-H examples; independent Opus replay).
-R1c: PROVED (elementary reciprocal chord recovery and a family); EVIDENCE (finite tests, one author). No general chord supply established.
+R1c: PROVED (elementary reciprocal chord recovery and a family); CERTIFIED (finite §7 table, independent Opus replay). R2a: even allowing all donor types, strict chord supply fails at 5410441 and 1378441 (EVIDENCE, exhaustive §8, one triple engine).
+R2a pivot: PROVED (elementary critical-trace supply, separation and lifting); EVIDENCE (one-engine failures §9).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -92,11 +93,11 @@ Take the primitive projective reciprocal coordinates of an ordered triple x,y,z 
 
 **Completeness of the donor and target tests.** For 2/p every denominator has p-valuation at most 1. Otherwise two are ≥p², and the third t>p/2 must give a residual ≤2/p². Hence t=(p+1)/2 since at (p+3)/2 the residual already exceeds that bound. At (p+1)/2 the residual is 2/(p(p+1)), strictly between 3/(2p²) and 2/p², impossible with two p²-multiples. For 4/p use §4. With L the lcm, any prime ℓ≠p dividing two of the three reciprocal labels L/xᵢ divides the third as well by summing to 2L/p or 4L/p, impossible. At least one denominator contains p, and after the exclusion there are exactly the two U patterns. The stripped primitive labels Rᵢ divide L/p, so abc|L/p. For 2/p, d=(U·R)/(2abc)=L/(p abc) is odd exactly on the one-odd inputs: the denominators are p abc d/(UᵢRᵢ) and exactly one of a,b,c is even. Conversely primitive data with that odd integral d produce donors by the same formulas. In both types c|a+b. Thus one can generate donors by choosing a,b freely and c dividing their sum, testing prime-to-p, coprimality and the **odd** quotient only. The all-even population is not needed for reconstruction.
 
-**Analytic family from two universal donors.** U=(p,p,1), P=(1,1,2), Q=(1,2,1) have d=(p+1)/2,(3p+1)/4, both odd. They give −3a+b+c=0, C=(p−1,−p−3,4p). Take c=1 and b=3a−1. For a≥1 and p=1+4am with m positive, 4ab divides p(a+b)+1 iff b|p−m iff m≡−3 mod b (use 3(4a−1)≡1 mod b). Thus m=(3a−1)t−3>0 works. The subfamily p=4s²−3 with s≡5 mod 6 takes a=(s+1)/3, b=s, t=3. This constructs a simultaneous payment on the chord at 3361 with R=(10,29,1); the factor 29 lies outside the 3361 recurrent conductor. No claim this elementary family is new as an ES family or extends to arbitrary p.
+**Analytic family from two universal donors.** U=(p,p,1), P=(1,1,2), Q=(1,2,1) have d=(p+1)/2,(3p+1)/4, both odd. They give −3a+b+c=0, C=(p−1,−p−3,4p). Take c=1 and b=3a−1. For a≥1 and p=1+4am with m positive and am even, 4ab divides p(a+b)+1 iff b|p−m iff m≡−3 mod b (use 3(4a−1)≡1 mod b). Thus m=(3a−1)t−3>0 works. The subfamily p=4s²−3 with s≡5 mod 6 takes a=(s+1)/3, b=s, t=3. This constructs a simultaneous payment on the chord at 3361 with R=(10,29,1); the factor 29 lies outside the 3361 recurrent conductor. No claim this elementary family is new as an ES family or extends to arbitrary p.
 
 ## 7. A square-mimic pressure test
 
-`first` in `scripts/z93_direct_chords.py` constructs donors as above using min(a,b)≤40 and max(a,b,c)≤64 (5000 for 120121); take lines by increasing maximum donor coordinate. Enumerate divisors at the two smallest |Cᵢ|, solve the linear equation for the remaining coordinate, then check the full payment and unit fractions. The table shows the first successful line and the achieved triple of labels. EVIDENCE, exact integer and Fraction checks, no independent review yet.
+`first` in `scripts/z93_direct_chords.py` constructs donors as above using min(a,b)≤40 and max(a,b,c)≤64 (5000 for 120121); take lines by increasing maximum donor coordinate. Enumerate divisors at the two smallest |Cᵢ|, solve the linear equation for the remaining coordinate, then check the full payment and unit fractions. The table shows the first successful line and the achieved triple of labels. CERTIFIED, exact integer and Fraction checks, independent Opus enumeration and incidence test (§0 review).
 
     p        U type     P             Q             R              min height   incidences
     3361        I     1,1,2         1,2,1         10,29,1                2           5
@@ -117,4 +118,42 @@ Replay in repo root:
     timeout 12 g++ -Wall -O3 scripts/z93_direct_donors.cpp -o data/z93/direct/donors
     timeout 30 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors
 
-**Gap and next attack.** No lower bound for successful donor pairs. A sharp next question is whether one can choose n among these donor normals so the two smallest projections Cᵢ *force* divisor choices reconstructing a positive R with the third coordinate and dyadic budget already paid. At a hypothetical failure every such line has only odd quotients among integral numerator-two points. The tie includes the exact linear relation among three divisor choices and 4abc|U·R, not just two independent projection conditions. No p-average, signed reflection, polylog search bound or assertion that small factors or a main term cover all classes. F1–4: strict ET orientation is still required (odd squares fail); 4abc instead of 8abc matters, e.g. the 3361 quotient 113 is odd. Neither composite nor restricted zeros are targets; 1724209 is a (★)-zero. No general result for ES.
+**Gap (universal supply now refuted in §8).** The two smallest projections Cᵢ cannot in general force divisor choices reconstructing a positive R with the third coordinate and dyadic budget already paid. At a hypothetical failure every such line has only odd quotients among integral numerator-two points. The tie includes the exact linear relation among three divisor choices and 4abc|U·R, not just two independent projection conditions. No p-average, signed reflection, polylog search bound or assertion that small factors or a main term cover all classes. F1–4: strict ET orientation is still required (odd squares fail); 4abc instead of 8abc matters, e.g. the 3361 quotient 113 is odd. Neither composite nor restricted zeros are targets; 1724209 is a (★)-zero. No general result for ES.
+
+## 8. R2a. Strict chords miss even without alignment
+
+The §7 pressure test gives an aligned transverse chord at all 14 (★)-zero primes of `data/z58/screens/star_prime_zeros.txt` (one incidence each at 1726201 and 8813281). It also gives one or more at 7909441 and 8604961 (`Q3_PIVOT.md`) and 944329 and 1915201 (`notes/z84/SUMPROD_EXPAND.md` §5). But at the remaining large PC miss **5410441** it gives **none**, likewise at **1378441** found screening 1 mod 840 with 11,13,17 residues. This falsifies the hoped-for chord theorem, not ES.
+
+**Even stronger check (same triple engine).** Include *every* one-odd 2/p source, even the all-p-divisible source, every permutation and all types, without requiring the same p pattern between the two sources or with the target. For every unordered all-even 2/p target (x,y,z), look for equal rational slopes among donors (a,b,c), in reciprocal coordinates. The slope used is
+
+    (1/a−1/x)/(1/b−1/y) = (x−a)by / ((y−b)ax).
+
+Remove equal-coordinate or equal-pair-ratio matches first (exactly the fixed-slot and fixed-ratio degeneracies in §6 when aligned). Distinct sources on a common line through this target are now exactly collisions of the signed reduced slopes; the third coordinate follows by the common sum. Permuting every slot simultaneously allows the sorted target convention. At 5410441 there are 2853 ordered sources and 104 targets, zero collisions, and at 1378441 respectively 1899,132,zero. The largest p for these and the panel is below 10⁷: x≤1.5·10⁷, N≤1.5·10¹⁴, N²+N fits signed 128 bits, and the engine checks the reconstructed identities with arbitrary-precision integers. Reuse the §7 compilation, then:
+
+    ulimit -v 500000
+    timeout 130 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors stress
+
+Only the strict test is refuted; no claim about lines retaining a slot or pair ratio. I retire the donor approach.
+
+## 9. R2a pivot: repeated-root interpolation within one divisor budget
+
+At a static level h≡3 mod 4 put N=(ph+1)/4. Seek two divisors of N which are opposite mod h; cancelling their gcd gives two labels with product dividing N and sum divisible by h, hence splits h/N after removing 1/(pN). Try to produce these from two *different* critical values of the trace map T(a)=a+N/a, a|N. Two distinguished discriminant-zero targets (not all CRT roots in general) are T(a)≡σ mod h, σ=±1: exactly h|(2a−σ)² since 4N≡1 mod h. For squarefree h the two signs suffice. This does not start with a 2/p source. A source at +1 is guaranteed for every p≡1 (8): let 2a be the full dyadic part of p−1 and h=2a−1; then 4a|ph+1. A −1 source exists at h=3, a=1. The question is whether one can coordinate these or other actual factorizations at the same h, including a common lift of the root signs when h is not squarefree.
+
+**Actual supply and separation.** Write h=d u², d squarefree (so d≡3 mod 4). At any critical pair a,b=N/a of sign σ,
+
+    2a=duv+σ,  2b=duw+σ,  e=(v+w)/u,   p=dvw+σ e.                (3)
+
+Indeed du is the least root of a square multiple of h; use h|(2a−σ)² and similarly for b, and substitute in the product. All parameters are positive and odd except e, a positive even integer. Conversely such data produce a genuine factorization, with a+b≡σ mod h. Both signs with a common h give a payment from these two pairs exactly when v+r or v+s is 0 mod u, writing r,s for the minus pair's parameters, v,w for the plus pair's. This follows by adding the two displayed expressions for 2a at opposite signs, and w≡−v, s≡−r mod u. If it holds for divisors a,a′ then A=a/g,B=a′/g for g=gcd(a,a′) give denominators pN, (N/A)·((A+B)/h), (N/B)·((A+B)/h).
+
+The e=2 populations have an unconditional full supply: take **every** squarefree 3 mod 4 divisor d of p−2σ, split (p−2σ)/d=vw arbitrarily and set u=(v+w)/2. This is odd since vw≡1 mod 4. Such d exist since p−2σ≡3 mod 4. These two populated sets are automatically disjoint in h, even allowing **every** allocation of factors. More generally if e,f are the plus and minus parameters at a common h, then
+
+    e+f=d(rs−vw) ≥ 2d.
+
+In particular no pair produced by keeping both e and f below d can work. Reducing the square root to du but not preserving the quotient u is insufficient: at p=193, h=63, N=3040 the factorizations 32·95 and 10·304 have the two signs, but among **all** divisors there is no opposite pair. In contrast at p=433,h=63, N=6820, the signs from 11·620 and 682·10 pay despite 2·11≢1 mod 63: 11+682=11·63.
+
+**Full test fails even before lifting.** At p=3361 there are 15 levels for each sign, with **no** common level (positive, no cutoff). The smaller a of a pair is ≤(3p+1)/4: a+b≥h−1 gives b≥(h−1)/2, whence a≤(ph+1)/(2(h−1)). Enumerate every divisor h≡3 mod 4 of (2a−σ)² and retain integral b≥a. `scripts/z93_direct_trace.py` prints both complete lists and checks the 193 exclusion by trial division. One engine; unlike §8 this does not depend on enumerating triples.
+
+    ulimit -v 500000
+    timeout 12 uv run --offline --no-project python -B scripts/z93_direct_trace.py
+
+**Screens.** This attacks the actual Type I budget, not the graph or donor setting. A success has the usual strict orientation: abelian signs alone cannot supply opposite divisors at an odd square (for N=(m²h+1)/4 every divisor has Jacobi + modulo h by reciprocity; if 2|N then h≡7 mod 8). F2: the critical values use 4N≡1; 8N≡1 changes the discriminant. F3–4: no claim about composites, (★) or restricted coverage. No p-average or assumed coset coverage. The obstruction in (3) concerns this supply, not all integral solutions. The issue at 3361 is that the critical values are too restrictive, not that any sign or norm test on N obstructs ES.
