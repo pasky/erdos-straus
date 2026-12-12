@@ -1,9 +1,9 @@
 # COVER — two endpoint tests for one prime
 
 ## §0
-Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two primes where three independent line capacities fail. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–9, elementary); CERTIFIED (§§6–7 tables and §8 inverse at four primes, independent Opus engines as below); EVIDENCE (§5 and §9 computations, §6 fourteen-zero control, §8 modular sieve, §9 pressure test)
+Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two independent-line misses; the numerator-two source has a depth/sign conservation law and a cross-depth exit at 2521. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–11, elementary including quadratic reciprocity); CERTIFIED (§§6–7 tables and §8 inverse at four primes, independent Opus engines as below); EVIDENCE (§5 and §9 computations, §6 fourteen-zero control, §8 modular sieve, §§9–11 pressure tests)
 Scope: A stress test for a pointwise proof, not a prime failure of ES, U₇ or the good-word conjecture; no upper height bound for the primes constructed.
-Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); cross-model (§§6–7 at f773be0b7 `data/z92/xreview/REVIEW_COVER_R1C_OPUS.md`, ACCEPT; §8 at 6a11691a4 `data/z92/xreview/REVIEW_COVER_R2_OPUS.md`, ACCEPT); §9 none
+Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); cross-model (§§6–7 at f773be0b7 `data/z92/xreview/REVIEW_COVER_R1C_OPUS.md`, ACCEPT; §8 at 6a11691a4 `data/z92/xreview/REVIEW_COVER_R2_OPUS.md`, ACCEPT); §9 cross-model (`data/z92/xreview/REVIEW_COVER_R2B_OPUS.md`, ACCEPT); §§10–11 none
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -289,3 +289,45 @@ W≡1. If W=(A/B)² in lowest terms, AB|N/2 and k|A+B, use the same T. At 2521 t
 **Replay.** `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z92_cover_halves.py`. Enumerate 2/p from its smallest denominator x∈(p/2,3p/2]. For the other two use `(ky−n)(kz−n)=n²`, now k=2x−p,n=px, and (smaller factor)≤n with both integrality checks. All divisors of n² arise from products of divisors of x² and p² even at x=p. Retain only odd-sum triples, recording both even coordinates. Two or three odd coordinates are impossible by clearing denominators modulo 2. Source count is finite without prescribing any target. The last test uses −2≤t≤2; each output is checked in exact fractions.
 
 **Gap (Assessment).** No global lower bound on product growth yet. At a hypothetical prime failure every prime-power fibre is closed under integral geometric midpoints of pairs from the same square class. The challenge is to use the simultaneous incidence of the *same* one-odd triple in two fibres, or a new guaranteed family of source pairs not confined to equal signs. Neither a count of available 2/p solutions nor mere common square class suffices. The exact AB|N/2 is the 4-specific step (AB|N/4 would be needed for 8 in the analogous residual, and v/4 integral); F1/F3 are not used as prime hypotheses and 409,577,5569,9601 are (★)-zero controls, all passing the consecutive-pair test. No p-average or signed-denominator transport.
+
+## 10. Simultaneous incidence from both slots
+
+**An invariant of the whole triple (PROVED, elementary).** Pin p≡1 (8) prime. Use only one-odd 2/p triples (u;v,w) as in §9, u odd. At v the quotient d_v/N_v is u/w. Divide by the neutral factor 2v/p of §9 and get
+
+    C = pu/(2vw) = (d_v/N_v)/(2v/p) = (d_w/N_w)/(2w/p).
+
+C is −1 modulo both k_v and k_w, with fractions reduced. Write puvw=D T² with D squarefree. Each denominator divides T since e.g. puv/w=2uv−p(u+v) is integral. Put A=T/u, B=T/v, E=T/w. Then
+
+    2DABE=p²(A+B+E),    D A E=pv,   D A B=pw,   D B E=pu,
+    C=p²/(2D A²),       p²+2D A²=(2v−p)(2w−p).
+
+Indeed the first four equalities follow by substitution and the last by expansion. Since v,w have common 2-adic valuation a≥1 and D is odd, v₂(A)=a and B,E odd; also v₂(B+E)=a. Thus the product of the **two** raw levels is quadratic in the same root A and v₂(p²+2D A²−p²)=2a+1. The raw levels are the reduced levels up to powers of p. There is no need to identify an incidence path.
+
+**A genuine cross-depth transfer (PROVED).** Take an anchor v with k=k_v prime to p. A second source of the same D with root H at depth h<a supplies the square identity (H/A)²≡1 mod k whenever k divides its product of raw levels. Indeed k is prime to 2DA. Write L=A/gcd(A,H), R=H/gcd(A,H). If k|L+R and LR|N_v/2 the §9 formula with L,R gives ES. The dyadic cost is automatic: v₂(LR)=a−h≤a−1. For the odd part, A is already supported on pv, though the p-part can be lost when reducing to N_v. Opposite signs must be simultaneous on all components of k. For a prime power, it suffices to rule out equal residues.
+
+**At 2521 (EVIDENCE, exact Python).** Anchor (2488227;1316,30252) gives D=2521,A=4,a=2,k=111. Source (1265;388234,4058810) gives the same D, H=35294,h=1. The second raw-level product is divisible by 111; L=2,R=17647, L+R=159·111 and N_v/(2LR)=47. Hence the denominators are **658,14946,131876031**. Neither source uses an all-even triple or the k=87 shift from §9. The 2521 source splits 83,6,4 at depths 1,2,3. This particular transfer across *strictly* decreasing depth, tested on both anchor slots, succeeds at 73,337,2521 and not at 97,193,241,409,577,1009,3361,5569,9601,21841. Replay `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z92_cover_strata.py`; same complete source engine as §9. The gcd used to extract D is that of DA², DB², DE², hence has squarefree part D.
+
+**Global consequence of no payment (PROVED).** For fixed D collect the *distinct* roots A across all strata. For each pair A,H of depths a>h, collect the levels k_v from both even slots of **all** records with A where k_v is a prime power coprime to p, divides p²+2DH², and the odd part of LR divides N_v as above. Write J(A,H) for their lcm (1 if none). None of these definitions tests the choice of opposite sign. If no such transfer pays anywhere then every k_v collected divides A−H by the odd prime-power square-root dichotomy. Since v₂(A−H)=h, necessarily
+
+    ∏_{D,A,H} 2^h J(A,H) ≤ ∏_{D,A,H} |A−H|.
+
+This charges each distinct level only up to the maximum valuation at its prime, without counting duplicate incidences as independent signs. The same divisibility holds for any subproduct. No estimate forcing the reverse strict inequality was found: the common-level and odd-part price requirements can leave J=1. In particular this prime-power inequality is *not* how the composite 111 exit above was found.
+
+## 11. Exact sign conservation across the dyadic cut
+
+**Theorem (PROVED).** For an ordered triple for 2/p, take the pair r,s of the same p-divisibility (both prime to p or both divisible by p), write r=G b, s=G c with (b,c)=1. Mark the triple by ε=(bc/p). If all three are divisible by p, mark it +1 instead: after dividing the denominators by p the only triple for 2 is (1,2,2) up to order. Then:
+
+* on the one-odd source ε=+1 exactly in depth 1, and ε=−1 at every depth ≥2;
+* every all-even triple has ε=−1.
+
+Proof. Let t be the remaining denominator. If r,s are p-free then t=pz. Clearing the equation gives `pz(b+c)=(2z−1)Gbc`; hence p|2z−1. Set m=(2z−1)/p. If r,s are divisible by p then take z=t and m=2z−p. In both cases `z(b+c)=m G′bc` with G′ respectively G or G/p, and (z,m)=1. Thus z=dbc, m|b+c, G′=d(b+c)/m and p∤bc (in the first case from r,s; in the second from z). Here m is odd and positive. For every odd divisor f of bc, reciprocity gives `(f/p)=(−m/f)`: p≡−m or pm≡−1 mod f. Consequently for m≡3 mod 4 this equals (f/m), and for m≡1 mod 4 it equals (−1/f)(f/m). Also `(bc/m)=(−1/m)` by m|b+c, including the convention at m=1.
+
+If d even all denominators are even; if d odd, precisely one is odd by separating bc even and odd. With d even we have m≡3 mod 4, and m≡7 mod 8 if bc is even. Thus ε=−1 including the factor 2, since (2/p)=1. With d odd and bc even the depth is a=v₂(bc); m≡3 mod 8 for a=1 and 7 mod 8 otherwise. Hence ε=−(2/m)^a. Finally for d and bc odd, m≡1 mod 4, ε=(−1/bc), positive exactly when b+c≡2 mod 4, i.e. at depth one. This proves the theorem.
+
+Let R₄ count ordered ES triples and W⁻ count ordered negative marks at 2/p. For each odd u>p/2 write `K/B=2/p−1/u` in lowest terms, B odd. Define `L_j(u)=#{e|B² : e≡−B mod 2^j K}`. Then the exact conservation formula is
+
+    R₄ = W⁻ − 3 Σ_{u odd >p/2} L₂(u).
+
+Indeed the two even denominators at u are `(e+B)/K,(B²/e+B)/K`; both have depth ≥j iff e contributes to L_j. Thus the exact-depth correction is `3 Σ_u (L_j(u)−L_{j+1}(u))` for every j≥2. The factor 3 chooses the odd slot, with order of the other two already counted, including ties. These sums have finite support by the usual sorted-denominator bounds. All-even triples halve bijectively to ES. The §10 replay also checks the sign rule on the one-odd source.
+
+**Comparisons and gap (Assessment).** `Z62_PARITYF.md` §1 gives the master equation, and `notes/z84/EGYPT_DESCENT.md` Lemma 2 gives the negative orientation on pre-existing numerator-four solutions. Its dyadic tower merges equal coordinates modulo 2; the present equality counts exact depths *before* halving, with a sign determined on the numerator-two source. `notes/z75/PROOF_WILD.md` §1 item 4, `EGYPT_DESCENT` §6, `notes/z85/DESCENT.md` and `notes/z86/ESCAPE.md` use splits/merges or rerootings, not the simultaneous level product and its quadratic marker. `notes/z79/LOWER_TAIL.md` on doubling from 8 to 4 concerns the all-even subcount; `notes/z91/AMPLIFY.md` §9 combines ratios at common levels without this same-squareclass half-power transfer. I found no earlier proof of strict excess in the displayed formula. Crucially W⁻ itself includes the sought solutions: without an *independent* lower bound beating the depth correction, conservation does not force any. The new 2521 exit is a direct recovery from two one-odd triples, not a proof of universal transfer. No standard conjecture supplying either missing inequality identified. F1–F4 as in §9, with T1 entering via the primitive Legendre orientation at p, not by denying ES at composite squares.
