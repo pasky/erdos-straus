@@ -58,7 +58,7 @@ author's per-allocation check).
   almost all p ✓.
 * Local version: `D|Y ⇔ B≡−p (4D)`; progression length `H/(8D)≥p^{1/4+ε}/8`, Burgess uniform in the shift after factoring
   `χ(4D)` ✓; `a∤D` forced under direct miss, so some prime power of a exceeds w ✓.
-* Different-row identity: `pt+b≡b(pa+1)≡0 (B)`; `b(4et²+1)≡t·4ebt+b≡tp+b·… ≡0` with `(b,B)=1` (as `(Y,B)=(p,B)=1`);
+* Different-row identity: `pt+b≡b(pa+1)≡0 (B)`; `4et²·b=t·4ebt≡tp≡abp≡−b (B)`, so `B|4et²+1` using `(b,B)=1` (as `(Y,B)=(p,B)=1`);
   `bs′=z+t`, `ps′+1=4etz`, `s′≡3 (4)`; `b=1,t=a` returns s ✓. Exact-fraction triples checked on all instances.
 
 ## 4. Tests, scope, context
