@@ -28,6 +28,8 @@
   the reviewed hashes (`10b2bca1f`, `4da4eaa77`), the notes changed only in the §0 Review/label lines, the R3c T1 label
   split and the O1 word "repairs"→"generalizes". I checked these diffs.
 
+> **Erratum (z90 director):** In E3 the direction of the comparison with an individual `gcd(rs,K)` is reversed. By (22.1), H is the attained maximum **by divisibility**, i.e. `gcd(rs,K) | H | K` within the marked family. “Never a matching pair” should read “not necessarily a matching pair” (see §27). The export uses the corrected scope.
+
 ## Required fixes
 
 **E1 (STATUS §0 stale range).** The proposal bumps only the STATUS header. The "Campaign state" bullet still reads "Waves

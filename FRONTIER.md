@@ -1,4 +1,4 @@
-# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z89)
+# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z90)
 
 > **For the short current picture read `STATUS.md` first.** This file is the deep reference: the reduction, the barrier
 > map, the checklist, the records, the dead ends and the open problems. Edit it in place, under the rules in `AGENTS.md`
@@ -1517,6 +1517,7 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * (z81, PROVED; `notes/z81/GEOM_COMB.md` §10) Target-specific Euclidean transference in Type II divisor groups has optimal linear order in dimension, not a universal dimension-free constant.
 * (z81, PROVED; `notes/z81/GAP_ES.md` §12) For each fixed nonzero rational `h`, the resulting `k=3,7` slice polynomial is an absolutely irreducible quartic.
 * (z81, PROVED; `notes/z81/B2_DUALITY.md` §2) One-negative seeds stay one-negative under proper chords/tangents with finite nonzero residual intersections on `S_p`; Law C's quaternion identity requires three distinct intersections.
+* (z90, `notes/z90/BRIDGE.md` §§20–29) Enlarging the divisors inherited from congruent-number twists does not by itself select a pair. PROVED rel. Tian Thm 1.3/Lemma 5.1 (rank one, point existence), elliptic descent and reduction: on `3049·31` the row `K=770` has (1,154) but no marked triangle inherits a winning pair (7 lost globally despite local solubility); adjoining 29569 restores 154. CONDITIONAL on two-quadratic Schinzel H (§28): even a single twist admitting every candidate pair price leaves the matching test equivalent to ES(p).
 * (z81, PROVED; `notes/z81/B2_DUALITY.md` §§3,7) At primes `p≡1 (4)`, the positive-rank plane section `x+y−z=p(p²+3)/4` has no positive integral point (`den z≡3 mod 4` at positive points of odd joint denominator); the rank-≥2 deformation passes inherited BM and has a positive point of prime joint denominator (not a capped square).
 * (z81, PROVED; `notes/z81/B2_DUALITY.md` §4) For positive integral outer seed letters `≤H` and `p>3·10⁷H⁹`, integral positive words on the Lyness fibre are the seed or its immediate neighbours up to reversal.
 * (z81, CERTIFIED; `notes/z81/B2_DUALITY.md` §9) At `183,783,601` the alternating walk freezes at both least-QNR starts even with composite divisors (not the z82 `WALKS_FIBRES` §1 one-way graph, which escapes here); infinitely many such primes CONDITIONAL on Dickson.
