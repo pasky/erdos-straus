@@ -1,9 +1,9 @@
 # COVER — two endpoint tests for one prime
 
 ## §0
-Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; three line capacities on actual convergents can all fail to detect the endpoints at 977209. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); EVIDENCE (§5 computation)
+Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two primes where three independent line capacities fail. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–7, elementary); EVIDENCE (§§5–7 computations)
 Scope: A stress test for a pointwise proof, not a prime failure of ES, U₇ or the good-word conjecture; no upper height bound for the primes constructed.
-Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 onward none)
+Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); §§6–7 none
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -63,7 +63,7 @@ and the analogous bound for the number of ordinary divisor residues has log 2 in
 
 This proves the claim; v+1≤2^v handles the ordinary box. For the consequence use φ(h)=h^{1−o(1)}.
 
-**Interpretation (Assessment).** The §2 construction decorates the sterile-profile argument of `notes/z86/WILD.md` §4 with full generators and high-resolution projections at *every* large row of the finite strip, unlike a split-only square mimic (`Z62_INVERSE.md` Prop 4), a bounded-shift word cascade (`Z68_U7O.md` Prop K), or a selected forced window (`notes/z84/BUDGET_MULTI.md`). Prior low-cut saturation: `notes/z90/BRIDGE.md` §17, rel. Dirichlet GRH as in z84, PNT and divisor bound, obtains tagged equidistribution on all small cuts of many individual rows at a prescribed prime. See also `notes/z84/CAP_TO_ZERO.md` §6 on allocating factors to a composite root, and `notes/z86/PAYMENT.md` A on every-level prefix failure. The distinction here is simultaneous coverage up to near-full modulus (not h=k) at **every** large row of one finite strip, even given the first negative layer and both ET orientations. §3 rules out blindly extending this particular configuration to power-sized rows. It does **not** go in the direction ‘failure implies large boxes’: the actual hits may be isolated, and almost all large rows can be very sparse even at soluble p. The open step must exploit scarcity or individual residues, not assume all rows look like §2. In particular neither compactness of the profiles nor the height inequality gives the desired existential conclusion.
+**Interpretation (Assessment).** The §2 construction decorates the sterile-profile argument of `notes/z86/WILD.md` §4 with full generators and high-resolution projections at *every* large row of the finite strip, unlike a split-only square mimic (`Z62_INVERSE.md` Prop 4), a bounded-shift word cascade (`Z68_U7O.md` Prop K), or a selected forced window (`notes/z84/BUDGET_MULTI.md`). Prior low-cut saturation: `notes/z90/BRIDGE.md` §17, rel. Dirichlet GRH as in z84, PNT and divisor bound, obtains tagged equidistribution on all small cuts of many individual rows at a prescribed prime. See also `notes/z84/CAP_TO_ZERO.md` §6 on allocating factors to a composite root, and `notes/z84/CAP_TO_ZERO.md` §§4,8 and `notes/z86/PAYMENT.md` A on prefix failure. The distinction here is simultaneous coverage up to near-full modulus (not h=k) at **every** large row of one finite strip, even given the first negative layer and both ET orientations. §3 rules out blindly extending this particular configuration to power-sized rows. It does **not** go in the direction ‘failure implies large boxes’: the actual hits may be isolated, and almost all large rows can be very sparse even at soluble p. The open step must exploit scarcity or individual residues, not assume all rows look like §2. In particular neither compactness of the profiles nor the height inequality gives the desired existential conclusion.
 
 §5 tests the two actual endpoint jumps together.
 
@@ -144,10 +144,76 @@ Proof: on each line delete endpoints and apply the definition of C to the surviv
 |977209|82/82|140/109|none|none|
 |1083289|78/78|136/107|none|none|
 
-**Exhaustion.** A line not meeting an endpoint cannot overflow. To get all endpoint records with their lines, at j=1 use k≤s+b≤2sb≤2sbd, implying X=sbd≤p/2. At j=p first impose b≤t by symmetry, so 4sbd=p+(s+pb)/t≤2p+s≤2p+X, giving X≤2p/3. Restore both orders *before* imposing f>2st. This operation preserves primitivity by the pairwise coprimality above (the argument used no CF bound). Both have X>p/4. The code tries every X through 3p/4, splits into s,b,d and tests t=(s+jb)/k. For each endpoint incidence it then counts along the arithmetic progression through it. The unfiltered count is 1+⌊(j−1)/(4h)⌋+⌊(M−a)/h⌋. The unit maximum is truncated once it reaches the actual count, which does not affect the positive part. Incidence totals are not distinct-line counts. Storage for the bounded sieve of divisor lists is O(p log p) references, reused within one input; the final cap-check table is bounded by 4096 cache entries.
+**Exhaustion.** In the table, both the unfiltered and unit comparisons are restricted to lines through primitive CF endpoint records. A line not meeting an endpoint cannot overflow for the unit test; allowing nonprimitive *interior* jumps is a comparison on this same set of lines, not a search for nonprimitive endpoints. To get all endpoint records with their lines, at j=1 use k≤s+b≤2sb≤2sbd, implying X=sbd≤p/2. At j=p first impose b≤t by symmetry, so 4sbd=p+(s+pb)/t≤2p+s≤2p+X, giving X≤2p/3. Restore both orders *before* imposing f>2st. This operation preserves primitivity by the pairwise coprimality above (the argument used no CF bound). Both have X>p/4. The code tries every X through 3p/4, splits into s,b,d and tests t=(s+jb)/k. For each endpoint incidence it then counts along the arithmetic progression through it. The unfiltered count is 1+⌊(j−1)/(4h)⌋+⌊(M−a)/h⌋. The unit maximum is truncated once it reaches the actual count, which does not affect the positive part. Incidence totals are not distinct-line counts. Storage for the bounded sieve of divisor lists is O(p log p) references, reused within one input; the final cap-check table is bounded by 4096 cache entries.
 
 ```sh
 ulimit -v 1000000; timeout 180 uv run --offline --no-project python scripts/z92_cover_budget.py 2521 3361 174169 977209 1083289
 ```
 
 **Gap and next attack (Assessment).** All variations retain both slots j=1,p, hence the factor 4 and T1. None asserts that a positive frequency of interior jumps gives one endpoint. Large unfiltered counts for h≪N spend essentially the same N/h main term in capacity. The unit comparison probes a discrepancy of order one; it does not infer a lower bound from a count averaged over inputs. §4 still applies. What was relaxed is the **common phase**: for fixed k and X=(p+k)/4 all K lines arise by splitting the *same* X=sbd. Their costs obey j≡−s/b mod k, and hence phases from different splits multiply and invert with prescribed signs. A next test is to maximize their combined primitive counts over one multiplicative phase assignment respecting those identities, not to maximize each independently. It would have to use only partial information on the assignment: fixing the residues of all primes of X individually just retests the box.
+
+## 6. R1c: joint interior capacity and common labels across levels
+
+**Theorem (PROVED, elementary).** Pin p as above and 3≤k<p, k≡3 mod 4. Set X=(p+k)/4, G=(ℤ/k)×. Take the coprime ordered splits sb|X, d=X/(sb). On these K lines there is no clipping: 2sb≤2X<p. Compute J(s,b) on the slope side, counting integers t with
+
+    (s+b)/k ≤ t ≤ (s+pb)/k,    kt≡s+b mod 4b,    (t,s)=1.
+
+Indeed j=(kt−s)/b, so these are precisely the actual convergent records, with multiplicity as in §5. No phase mod k is needed for this count. Let C_s(c) count 5≤j≤p−4 with j≡1 mod 4, j≡c mod k, (j,s)=1. Use any family of multiplicative labels z on primes of X with values in G, containing the genuine assignment (reduction mod k). Write z on products and ratios by extension. On any subset W of these splits, the endpoint count is at least
+
+    Σ_W J(s,b) − max_z Σ_W C_s(−z(s)/z(b)).                        (6.1)
+
+Proof: actual interior records match the second sum at the genuine assignment, since k|s+jb and primitivity is exactly (j,s)=1. This is a joint capacity, not the sum of separate maxima; no assignment is discarded by testing for an endpoint.
+
+**Reciprocal pair (EVIDENCE, exact Python calculations).** On W={(s,b),(b,s)} relax the two phases to an arbitrary c∈G and c⁻¹. At these examples max C_s and max C_b individually equal the two J's, yet max(C_s(c)+C_b(c⁻¹)) falls short:
+
+|p|k|s,b|J(s,b),J(b,s)|joint maximum|
+|---:|---:|---|---|---:|
+|977209|11|305,3|17477,14807|32283|
+|1083289|31|265,14|6858,7489|14346|
+|409|7|13,1|14,15|28|
+
+**Using other levels (PROVED).** Merely requiring z(X)=X mod k need not win even in aggregate. Instead assign a single multiplicative label on all primes not dividing k up to 3p/4. Require
+
+    z(n)=X mod k whenever p/4<n≤3p/4 and n≡X mod k.             (6.2)
+
+These are exactly the product identities from windows 4n−p divisible by k, reduced mod k; no labels of individual prime factors were supplied. For p≥32k³ the restrictions on divisors of X are **exactly** z(a)=F(a mod k), F:G→G an endomorphism fixing X mod k. The converse follows by choosing F on all primes by residue.
+
+To prove necessity let T=p/(8k)≥4k². For integers r≤v≤2r with r,v≤T and r≡v mod k units, take an integer n≡X/r mod k in (p/(4r),3p/(4v)]. Length ≥p/(8r)≥k. Comparing rn,vn via (6.2) gives z(r)=z(v). Chain consecutive representatives in [k,T] of each unit residue, defining F. Multiplying two representatives in [k,2k) stays within [k,T], so F is multiplicative. Multiplying by k+1 brings the small representatives in too, since F(1)=1. At most one prime occurrence in X can exceed T because T²>X; its label is forced by z(X)=X once F(X)=X is known. To see F(X)=X, take r in [4k,5k) in class X and n≡1 mod k in (p/(4r),min(T,3p/(4r))]. This interval has length ≥p/(16k)≥k and r≤T. Hence z(rn)=F(X)=X as required.
+
+**Cross-level effect (EVIDENCE).** k prime here, so just maximize over powers i=1,…,k−1 with X^i=X mod k. W consists of *all* coprime splits. The displayed loose capacity is achieved by one assignment satisfying z(X)=X alone (in ascending order of primes). Thus even the sum of all J would not exceed the uncoupled maximum. The cross-level maximum leaves the last-column surplus:
+
+|p,k|splits|powers|Σ J|loose capacity (labels)|cross maximum|surplus|
+|---|---:|---:|---:|---|---:|---:|
+|977209,31|81|15|577643|577653 (1,1,9,24)|577638|5|
+|1083289,31|243|2|1866594|1866618 (1,1,1,1,14)|1866589|5|
+|83449,11|81|2|123796|123822 (1,1,1,9)|123789|7|
+|8813281,11|27|10|4794352|4794353 (1,8,7)|4794349|3|
+
+At the last example X≡1; even the trivial endomorphism survives the product constraints and sends every phase to −1, neither 1 nor p≡4. Thus it is the occupancy test, not the abstract endpoint classes of every admissible assignment, that wins. The two last rows are (★) zeros, not U₇ or ES zeros. On the other hand X≡−1 in the first row already gives a direct hit, so it is only a comparison of budgets.
+
+Replay: `ulimit -v 1000000; timeout 15 uv run --offline --no-project python scripts/z92_cover_joint.py`. Pure Python, exact, single engine. Inclusion-exclusion over odd primes of s in both counts (even s forces odd t; j always odd), one split per signed exponent vector. Extra controls: on the fourteen (★) zeros, (6.1) with all splits and primes k≤69 meeting the cross-level size condition gives positive surplus on 8, not all (the first two have no eligible k). These are isolated tests, not an exhaustive search over p or over menus.
+
+## 7. Can one avoid measuring J? (R1c)
+
+**Worst-case lower bound (PROVED, elementary).** Use D_s(c) defined like C_s(c) but on the closed interval [1,p]. For any family of endomorphisms fixing X that contains the identity, replace ΣJ in (6.1) by
+
+    min_F Σ_W D_s(−F(s/b)).                                    (7.1)
+
+Indeed the identity gives exactly ΣJ. This allows different adversaries for the two terms. In particular use all endomorphisms in the interior maximum, but only automorphisms in the minimum, corresponding to retaining that distinct unit residues have distinct labels for the full count. Or retain just F(−1)=−1 for the full count (odd powers for prime k). No need to evaluate t or ask whether a split hits. This is independence of the *choice* of the actual phase assignment, **not** independence of the multiplicative incidence data. On the examples in §6 in order the same script gives:
+
+|p|full minimum, all|full minimum, F(−1)=−1|full minimum, automorphisms|last minus unrestricted interior max|
+|---:|---:|---:|---:|---:|
+|977209|577634|577634|577639|1|
+|1083289|1866589|1866594|1866594|5|
+|83449|123789|123796|123796|7|
+|8813281|4794346|4794350|4794350|1|
+
+**EVIDENCE (same coverage).** The first and last minima over automorphisms still allow 8 and 4 powers respectively; the two middle minima over automorphisms have only the identity and hence buy nothing new. For 8813281 just the weaker sign constraint (5 powers) buys the positive comparison to the full 10-power maximum. Thus a collective overflow can really occur without knowing which of those powers is actual. This does not yet explain why *some* level should allow such a comparison at every prescribed prime. In fact for X≡1 mod prime k the full minimum over *all* powers cannot beat the interior maximum: the trivial endomorphism gives only −1 phases, missing both endpoints since p≡4 mod k (for k≥3, k≡3 mod 4). More generally positive surplus forces an endpoint for every assignment retained in the lower minimum. Conversely, at a forced prime window (X/k)=−1, all powers fixing X are odd, so if one is free to select W after seeing a Type II hit then its singleton split already has invariant phase 1. This is why the all-splits comparison is more interesting than optimizing the weights after inspection.
+
+**Archimedean cost cancellation (PROVED).** There is an exact simplification of (6.1), (7.1) that limits this route. For each odd g|s let h be the representative in [1,4k] with h≡g mod 4 and gh≡c mod k. Use Möbius inversion to count j=gℓ. Write X/g=kQ+R, 0≤R<k. Then in D_s(c) the g-term before multiplying by μ(g) is
+
+    1 + Q + floor((4R − h − k/g)/(4k)).
+
+In C_s(c) replace k/g by (k+4)/g and subtract 1 if g=h=1 (the lower endpoint). This follows by counting positive ℓ=h+4ki, with upper bound (4X−k)/g or (4X−k−4)/g. The large term 1+Q cancels identically between the two budgets for *every* pair of assignments. The §6 replay compares both formulas against arithmetic-progression counts at every tested split and every unit c, same engine. If g≥k+4 the subtraction inside either floor is positive and ≤1; since 4R−h is odd it can be replaced by 1. Thus it suffices to retain the multiplicities and residues mod 4k of the primes of X plus exact values for primes below k+4: they give R, all h, and all small g. This is a cancellation at one fixed p, not an estimate averaged over p or a projection on small factors. It includes the large prime residues and is not a forbidden transparent certificate of B4.
+
+**Assessment.** This explains why replacing counts of order p/k by a relative estimate is not enough: the comparison is decided by bounded rounding terms per squarefree divisor in each split. The sharp surplus at 8813281 is 1 on totals near 4.8 million. Products of all windows in (6.2) restrict the legal interior maxima but, after the common-label reduction, supply no further joint term in the surplus at k. Still missing is a lower bound for *some* k on the resulting signed residue sums, without selecting levels by actual successes. No transfer from these finite computations to MS-U₇ or full ES. Tests F1–F4 in §4 apply: the genuine assignment is present on both sides, so this cannot force an endpoint where the exact box is empty; it uses both numerator-four endpoints and neither asserts nor needs positivity on restricted zeros or at numerator 8.
