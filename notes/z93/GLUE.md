@@ -544,6 +544,23 @@ per selected point on average, for large p. Here the denominator is the signed c
 
 **Gap.** The point of this transfer is that a polynomially rare selection does not necessarily lose its entire density factor in the remaining moment. Unlike the concentration question in §12, it gives an actual low-cost tail with such selection. But getting an order improvement by the same calculation would require η approaching 1/2, or a way of repeatedly conditioning new ranges. The elementary Fourier ℓ¹ loss T⁴ on the interior already precludes that with (25), and the edge completion budget would also fail. (27) alone is numerically weaker than (11); it gives additional structure, not another λ record. Nor does (25) accommodate the arbitrary second-wing weights from §6.
 
+### 13.3. An order-level test in the lattice picture (conditional only)
+
+There is a specific operator question that would give an order saving without taking a variable-parameter limit in the expansion theorem. For each fixed 0<δ<1/10 take T=p^(1/2−δ), endpoints E,G as above with M large depending on δ and density losses small enough to use (1). Put
+
+    Λ_a=p^(−1/2){(k,l)∈ℤ² : l≡−ak (mod p)},
+    g_K=diag(√p/K,K/√p).
+
+Let F_H count primitive vectors of a lattice in [1,2)×(0,1/H]. In these coordinates the selected digit vector (k,l) from (15) at modulus p with K≤k<2K and c≥H gives a primitive vector counted by F_H(g_K Λ_a), since in the displayed lattice the basis coordinates are k,(l+ak)/p. Consider the following upper bound, **not proved** here:
+
+    ∑_{a/p∈E, a⁻¹/p∈G} F_H(g_K Λ_a) ≤ C p |E| |G| / H                       (29)
+
+for all K∈[T,p/T], H∈[2,(log p)²], with C absolute (more generally C=C(δ) with δC(δ)→0). Only nonzero residues are counted. The sign was intentionally dropped. This is a question about a marked subset of the inverse graph, not the claim of cancellation with arbitrary row weights from §6.
+
+**Implication.** If (29) holds with the stated quantifiers then λ(p)=o(log p log₂ p). Indeed the signed denominator count follows from (1), so the average number of unprotected paid digits ≥H is O(C(δ)δ log p/H) over the negative points, by dyadic K starting at T. Truncate at ⌈log p log₂ p⌉, removing o(1) of the points. The resulting average cost is O(C(δ)δ log p log₂ p)+O_M(log p). Take the limsup for each fixed δ before sending δ to zero. This argument would not by itself give O(log p).
+
+A feature of this test is the exact dynamics: on the p+1 index-p sublattices (adjoin the line at infinity), a↦a+j acts by lower shear [[1,0],[−j,1]] and a⁻¹↦a⁻¹+j by upper shear [[1,−j],[0,1]]. The respective endpoint indicators tolerate shifts j≪p^δ away from negligible boundary strips. They do **not** make the lattice marker invariant. In particular (2) directly estimates a product of the two shear averages on the nonconstant subspace, whereas a typical marked term would insert multiplication by a nonconstant observable **between** them. A possible next test is a relative mixing bound for this operator with a smooth compact test function on the modular surface, then controlling the cusp truncation and the anisotropy g_K. Near the ends of the K-range a shear is rescaled by as much as p^(2δ); an error estimate depending polynomially on this factor must be checked, not silently absorbed.
+
 ## 14. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
