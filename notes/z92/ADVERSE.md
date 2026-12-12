@@ -1,7 +1,7 @@
 ## §0
-Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; each sum permits at most one triple per type; the Type II gap gives a combined-height test; §13 supplies unequal integral Pell triples for every p, but on a nonregular branch, and §14 converts some other nonregular triples. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs; §§11–14 elementary and reciprocity, §11 sharpness and §14 infinitude rel. Dirichlet); CERTIFIED (§5, §8 dual split, §9); EVIDENCE (other finite tests)
-Scope: Prime p≡1 (24). Structural consequences, no proof of connectivity or disproof of ordinary ES.
-Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, `data/z92/xreview/REVIEW_ADVERSE_R1C_OPUS.md` on bab7d9f76 §§9–10, `data/z92/xreview/REVIEW_ADVERSE_R2_OPUS.md` on d88bfba81 §§11–12; rescopes applied; none §§13ff.)
+Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; each sum permits at most one triple per type; the Type II gap gives a combined-height test; mixed Pell roots with negative sign occur at 3361 even over a nonpaying slot, and forcing the full mixed-root cut by nearest-unit height requires c≤27 (§17). Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs; §§11–15 elementary, reciprocity and Pell theory; §§16–17 also continued fractions, Dirichlet for progressions); CERTIFIED (§5, §8 dual split, §9, §14 exclusion); EVIDENCE (other finite tests)
+Scope: Prime p≡1 (24). Structural consequences and obstructions to the stated sufficient tests, no proof or disproof of ordinary ES.
+Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, `data/z92/xreview/REVIEW_ADVERSE_R1C_OPUS.md` on bab7d9f76 §§9–10, `data/z92/xreview/REVIEW_ADVERSE_R2_OPUS.md` on d88bfba81 §§11–12, `data/z92/xreview/REVIEW_ADVERSE_R2B_OPUS.md` on bf8cedb21 §§13–14; rescopes applied; none §§15ff.)
 Triage: NULL
 STATUS delta: none
 
@@ -207,7 +207,7 @@ This precludes `|h|≤4p/5`, hence `|Δ|>3p²/2` at p≥73. For the stated small
 
 ## 13. R2b: natural Pell height, and an unconditional unequal supply
 
-**Pressure (EVIDENCE).** No small-volume failure surfaced on 𝔐 up to 10⁷ (`scripts/z92_adverse_pressure.cpp`, one C++ engine using the divisor enumeration of §12 and stopping at the first successful x per input; no range extension sought). Replay with `mkdir -p data/z92/adverse; ulimit -v 900000; timeout 12 g++ -std=c++17 -Wall -O3 scripts/z92_adverse_pressure.cpp -o data/z92/adverse/pressure && timeout 30 data/z92/adverse/pressure`. The 577 issue concerns volume, not integrality of all the Pell candidates below.
+**Pressure (EVIDENCE).** No small-volume failure surfaced at the 20513 primes in 𝔐 up to 10⁷ (two engines: `scripts/z92_adverse_pressure.cpp` using the divisor enumeration of §12 and stopping at the first successful x per input; independent Opus ET-parametrisation scan, R2b review §E; no range extension sought). Replay with `mkdir -p data/z92/adverse; ulimit -v 900000; timeout 12 g++ -std=c++17 -Wall -O3 scripts/z92_adverse_pressure.cpp -o data/z92/adverse/pressure && timeout 30 data/z92/adverse/pressure`. The 577 issue concerns volume, not integrality of all the Pell candidates below.
 
 **A short-height criterion (PROVED, elementary).** Keep a,b,c positive 3 mod 4, `3≤b<p`, `p|ac−1`, `E=cb−p>0, F=ab−p>0`. For the moment require only `EF=N²` with positive integer N; D need not be tested for square class. There is a unique **signed** n among ±N with `n≡b mod p`, since EF≡b² mod p. Put
 
@@ -254,4 +254,65 @@ Here 4|D₀, and `p≡−E mod c` gives `c|1+pD₀`. Thus a₀ is a positive int
 
 This works unboundedly: take all sufficiently large primes `p≡1 mod 840, p≡7 mod 23`, with c,E,k unchanged and `b=(p+16)/23, t=6b−1, N=b+pt, W=6p+26`. Indeed 8|W, `W≡−1 mod 23`, so `D=W²/16` is a multiple of 4 and `a=(1+pD)/23` integral and 3 mod 4. The vanishing error identity gives `W²=(c+1)²+2c(h−1)` with `h=t+p(t²−1)/(2b)`, forcing `Db=a+c+2h` by expansion; thus `EF=N²`. These are genuine supplied **nonregular** integer triples on a progression (infinite by Dirichlet), with N of order p². The converted solution was already forced by the progression, not new ES coverage. This construction by itself cannot reach square-mimicking primes avoiding the progression (B1).
 
-**The supply obstruction for this particular extension.** Every nonregular exit through this price test must satisfy `k=2(c+1)/E` odd at the *resulting* hit. Already at 3361 neither Type II solution has such a designation of c: the two possible b are 3,39, with c respectively 1159 or 33639, 99 or 679. Only `(3,1159)` has integral k, equal to 20. Replay both examples with the §12 Python command (exact fractions, one engine; EVIDENCE). This does not obstruct the t=1 branch. The §13 universal supply therefore cannot be repaired merely by finding another point in this cheap range at every p. Even unbounded Pell-unit supply fails to control the real and congruence sizes simultaneously. No standard independent conjecture was identified supplying the missing height. The remaining tie includes `cb−p=E`, `p|ac−1` and the two actual square products; no claim that a small regulator or a soluble rational norm equation alone suffices.
+**The supply obstruction for this particular extension.** Every nonregular exit through this price test must satisfy `k=2(c+1)/E` odd at the *resulting* hit. Already at 3361 neither Type II solution has such a designation of c: the two possible b are 3,39, with c respectively 1159 or 33639, 99 or 679. Only `(3,1159)` has integral k, equal to 20. **CERTIFIED** at 3361 (author Python and independent Opus enumeration, R2b review §D): this excludes **all** nonregular input points on **every** branch for this particular rule, since its output is forced to have that odd k. Replay both examples with the §12 Python command (exact fractions). This does not obstruct the t=1 branch. The §13 universal supply therefore cannot be repaired merely by finding another point in this cheap range at every p. Even unbounded Pell-unit supply fails to control the real and congruence sizes simultaneously. No standard independent conjecture was identified supplying the missing height. The remaining tie includes `cb−p=E`, `p|ac−1` and the two actual square products; no claim that a small regulator or a soluble rational norm equation alone suffices.
+
+## 15. R2c: mixed roots at the prescribed prime
+
+**Question.** Can we produce the negative character, both integer squares, and an actual mixed root of unity from one construction without having the height-one triple first? Yes, at the blocking prime 3361, but on a different Pell orbit from the one needed. There is an exact arithmetic reason for this split. The following is for the full three-product case of §§12–14, not just EF. Fix `3≤b<p`, `c>0`, both 3 mod 4, `p∤c`, `E=bc−p>0`. We do not assume there is a positive crossing. Set `M=pbc`, `G=pc−b>0` and take integer points on
+
+    c n²−p b W²=−EG.                                        (15)
+
+**Budget (PROVED).** A point gives a twisted triple if `W≠0, W²≡1 mod c, 4E|W²`. In fact take `D=W²/E, a=(1+pD)/c`; this is integral 3 mod 4 since E≡−p mod c and 4|D. Equation (15) gives `n²=EF`, F=ab−p>0 (n cannot vanish since `n²≡b² mod p`). Thus §13 applies after choosing the sign n≡b mod p. Conversely all the triples satisfy these tests. The **actual** regular hit at b,c is equivalent to `4E|(c+1)²` by §§11–12. A rational conic parametrization that clears denominators without these tests would not do.
+
+The norm-one action with `U²−M V²=1` is
+
+    n′=U n+p b V W,    W′=c V n+U W.                         (16)
+
+For **integral** U,V both budget tests are invariant. Indeed `W′²≡W² mod c`; also `4E|W²` implies `4E|n²` from (15), since `4|G` and `(c,4E)=1`. Thus n,W are both multiples of the least positive r with `4E|r²`, and the same holds after (16). Use the inverse for the converse. For the normalized root t with n=b+pt, (16) replaces t mod b by
+
+    η t,  η=σ U mod b,  σ∈{1,−1},  σ U≡1 mod p.
+
+This follows by normalizing the sign at p, then reducing n′ mod b. All integral norm-one units together give at most **two** root labels from a given label, not arbitrary signs at the prime powers of b: the group modulo ±1 is cyclic for nonsquare M by Pell theory and the multiplier has square 1. For square M integral units give only the identity action on labels. To descend to t=1 the starting root has to be in this two-element set from 1. That alone says nothing about the height or the correct orbit.
+
+**Two elementary seeds, even allowing half-units (PROVED).** Before payment (15) always has `(n,W)=(b+σp,c+σ)` for σ=±1. Allow *all* units of norm 1 of `ℤ[(1+√M)/2]` (here M≡1 mod 4), including U=u/2,V=v/2 for odd u,v. For the plus seed the budget is met only if already paid, i.e. `4E|(c+1)²`. For the minus seed the integral units never pay. Half-integral units pay on that seed precisely when
+
+    E≡4 mod 8,   E|(c−1)²,    u−pv≡2 mod 4.
+
+Consequently at E>4 this last supply **cannot** support any regular crossing at the same b,c: the odd part of E would divide both `(c−1)²` and `(c+1)²`.
+
+*Proof.* Integral units were handled above; `4E∤(c−1)²`. For a half-unit, `u²−M v²=4` implies M≡5 mod 8, hence E≡4 mod 8. Both transformed entries are integral and `W′²≡1 mod c` by (16) since 2 is a unit mod c. On the seed,
+
+    2W′=(u+σ p v)(c+σ)+vE.
+
+At every odd prime of E the first coefficient is a unit by `M≡p² mod E`. This gives the odd budget exactly. For σ=+ the right side is 4 mod 8, so W′ fails. For σ=−, W′ is divisible by 4 iff `u−pv≡2 mod 4`. The nonvanishing W′ follows from its congruence mod c. This proves the claims. In particular switching signs via a half-unit can produce genuine integer twisted triples, not just the two formal seeds, but not a repair of missing odd factors at a positive exit.
+
+## 16. Two genuine mixed lifts, one with no possible return
+
+**EVIDENCE (one exact engine).** Replay `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z92_adverse_mixed.py`. Keep p=3361. Both examples have `(c/p)=−1`. We use the first positive norm-one unit >1 in the indicated order, testing the convergents u/v of √M for `u²−M v²=1,4` and taking `(U,V)=(u,v)` or `(u/2,v/2)` respectively. This is exhaustive up to the reported first unit by Legendre's criterion (`|u/v−√M|≤4/(v²√M)<1/(2v²)`); equality 4 at a reduced convergent makes u,v odd. For either normalization the unit increases with v divided by its denominator; at the two stopping indices there is no earlier unit, and the script also checks the next convergent if a change to denominator 2 could lower this ratio. Two steps later the convergent denominator more than doubles. The mixed-lift identities themselves require no minimality.
+
+* At b=39, c=99, E=500, M=12976821 the plus seed is already paid. Convergent index 47 (starting at 0) supplies an integral unit with U of 77 bits. Both signs of V give actual paid points with `t≡14 mod 39` (1 at 13, −1 at 3), with |t| of 74 and 78 bits. This is a genuine mixed label over a successful slot, **not** a way to discover success without paying first.
+* At b=51, c=43031, E=2191220=`4·5·331²`, M=7375986741, take the **minus** seed. This uses no ordinary solution: for example `(c−1)²/E=845` and the input is recovered by the direct search `E|(p−b)², c=(p+E)/b`, testing the §15 conditions. Convergent 4065 supplies a half-unit with u of 7019 bits. The sign V<0 gives a paid point with |t| of 7023 bits and `t≡16 mod 51` (1 at 3, −1 at 17). V>0 fails the dyadic condition. All coordinates, including a and the three square products, are checked by integer arithmetic, with no bound truncation inferred as failure. **No regular candidate exists at this b,c**, since the odd part of E is >1. Neither a smaller unit nor a different mixed orientation can fix the plus budget here. The other slots at this p remain available.
+
+Thus the desired negative sign and mixed splitting can genuinely occur together, including at a hard prime outside §14's conversion, but they do not solve the height problem. This also falsifies an inference from *existence* of coherent negative mixed data to an ordinary solution at the same pair.
+
+## 17. Can nearest-unit reduction force the required height?
+
+**A concrete sufficient condition, and its obstruction (PROVED, elementary and Pell theory).** Keep the assumptions of §15 with M nonsquare, and suppose an integral paid point on (15) is supplied, of arbitrary size, not necessarily from either seed. Let `U+V√M>1` be any integral Pell unit of norm one (V>0), and `T=p√(8b+1)−b`. A sufficient condition for the proposed reduction is
+
+    EG (U−1) < 2 c T².                                        (17)
+
+Then b,c pay for a genuine solution. But (17) itself requires **c≤27**. In particular on every prime 1 modulo `8·∏_{3≤ℓ≤27, ℓ prime}ℓ`, this strategy is dead even with a free supply of the paid twisted triples (infinitely many such primes by Dirichlet).
+
+*Proof of sufficiency.* Write `(√c n, √(pb) W) = √(EG) (sinh z,cosh z)` after an overall choice of sign. Equation (16) with integral powers of the unit adds multiples of `L=log(U+V√M)` to z without losing payment. Move into `|z|≤L/2`. Thus `n²≤EG (U−1)/(2c)` by the half-angle identity. By (17) and §13, normalizing the sign at p, only t=1 is possible. This is a fixed-p orbit argument, not an equidistribution estimate.
+
+*Proof of obstruction.* Since `G=pc−b>2pc/3` and `T²<9p² b`, (17) implies `U−1<27pb/E`. Now `M=p(p+E)` and `U≡ε mod p`, ε=±1. Put `U=p m+ε`. From U>pV and V≥1 we have m≥V. Equality forces `EV=2ε`, impossible as E≥4. Hence
+
+    2≤m<27 b/E+2/p,      p(m−V)(m+V)=E V²−2ε m.
+
+If E>p then `2−2/p<27(1+p/E)/c<54/c`, forcing c≤27 since p≥73. Otherwise
+
+    1 ≤ m−V ≤ E m/(2p)+2/p < 27 b/(2p)+E/p²+2/p ≤ 27/c+3/p,
+
+where `V²/(m+V)≤m/2` and `bc=p+E`. Again c≤27 as c≡3 mod 4. Every actual Type II hit has `(c/p)=−1` by `notes/z84/GEOM_LATTICE.md` Thm 3, while each such c is positive in character on the indicated progression.
+
+**Scope.** The same proof with any fixed `T≤Kp√b` gives `c≪1+K²`, so a constant factor in this height criterion does not overcome the progression trap. This is *not* an impossibility theorem about Pell methods. An unusually well-centered orbit may beat the worst-case half-period bound; also the true first nontrivial root can be much larger than √b, e.g. at prime powers (§13). These two escapes need actual arithmetic supply, not just small units. The mixed sign classes in §16 do not guarantee either. At the positive 3361 slot b=39, `E=500`, the first unit already has U of 77 bits and fails (17) even if T is replaced by `25p+b` (the first mixed label t=25); the existing hit is centered much better than the regulator alone predicts. Thus the bounded-label failure is a B1 obstruction to this particular supply theorem, not to the underlying arithmetic statement. F1–F4 as in §4: signs of real crossings use primality and T1, the 4-adic residue tests do not imply numerator 8 or C-even positivity, and no composite or fixed-line result is asserted. No variable-p average enters; distinguishing the actually centered orbit retains the B2 divisibility `4E|(c+1)²`. No standard independent conjecture was found forcing that orbit or excluding every alternative at a single prime.
