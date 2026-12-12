@@ -1,13 +1,13 @@
 ## §0
-Result: Every prescribed positive-character multiplier t coprime to the least 3 mod 4 nonresidue q admits a signed pair of defect v divisible by t with v/t ≪ q log q (log log q)²; signed division of its actual shifted product to defect one escapes all three §4 traps but leaves a divisor test. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
+Result: At primes p≡1 (24), every t coprime to pq with χ(t)=1 (q the least 3 mod 4 nonresidue) admits a signed pair with t|v and v/t ≪ q log q (log log q)²; refactoring escapes the failed lifts at 329617, 1724209 and 183783601 but leaves a divisor test. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
 Scope: The mark theorem and all forced sign supplies are for primes p≡1 (24). Necessary consequences of a hypothetical prime failure; neither a global obstruction at an actual prime nor a proof of ES. No supply theorem for a payable triangle.
-Review: none
+Review: cross-model (Opus `data/z89/xreview/REVIEW_OBSTRUCT_OPUS.md` at 8e5a353c8, §§1–8 at 757cd719c; §0 wording and clarifications applied). §§9ff not reviewed.
 Triage: NULL
 STATUS delta: none
 
 ## 1. Three linked windows, not a prime T1
 
-Keep a prime p≡1 (4) fixed, M=(p−1)/4. At any positive k≡3 (4) consider
+Keep a prime p≡1 (4) fixed, M=(p−1)/4. At any positive k≡3 (4), with p∤k for X, consider
 
     C_k=(k+1)/4,  X_k=(p+k)/4,  Y_k=(pk+1)/4.
 
@@ -26,7 +26,7 @@ Then all three levels and the following factorizations are forced:
 
 These are identities by multiplication, with r,s positive. Conversely the same incidence is reached from **either** X end or from the Y level: if `r|Y_h, T|C_h, r+T=0 mod h`, put `A=C_h/T, S=(r+T)/h, s=Y_h/r`. Since `4rs=1 mod h`, `s=−A mod h` so `B=(s+A)/h` is integral. This recovers the display. Thus mixed pairs at either family can be propagated into the other, including the complementary divisor at Y. All variables are allowed to move. We have `p≥(5/9)qQ` by `4SB≤(q+1)(Q+1)/4`, so q,Q<p; also `p≥(4A−1)(4T−1)−4` (minimize in S,B) implies h<p even at A=T=1.
 
-**Sign.** In fact both r and s are nonresidues at p. Since `r|X_q`, quadratic reciprocity gives `(r/p)=(r/q)` (Jacobi on the right): for odd factors use p≡−q, and if 2|r then q≡−p mod 8. Also `(S/q)=1` since `4S|q+1` (reciprocity and the supplement at 2). Thus `(r/q)=(−S/q)=−1`; similarly for s. In particular these incidences are impossible at odd squares on unit levels. This uses actual divisors: no implication from a genus average or a bounded Brauer test (`Z56_PRIMET1.md`, `notes/z76/DISPROOF_DEEP.md`, `notes/z77/DISPROOF_KUMMER.md`).
+**Sign.** In fact both r and s are nonresidues at p. Since `r|X_q`, quadratic reciprocity gives `(r/p)=(r/q)` (Jacobi on the right): for odd factors use p≡−q, and if 2|r then q≡−p mod 8. Also `(S/q)=1` since `4S|q+1` (reciprocity and the supplement at 2). Thus `(r/q)=(−S/q)=−1`; similarly for s. In particular these incidences are impossible at odd squares n on levels coprime to n: the same calculation with Jacobi symbol (r/n) would give −1, though gcd(r,n)=1 forces +1. This uses actual divisors: no implication from a genus average or a bounded Brauer test (`Z56_PRIMET1.md`, `notes/z76/DISPROOF_DEEP.md`, `notes/z77/DISPROOF_KUMMER.md`).
 
 ## 2. Simultaneous restriction at every incidence
 
@@ -104,7 +104,7 @@ Indeed `4RE=1 mod p`; positivity and the two congruences follow directly. No sig
 
 The equations after the first denominator are as in §§1–2. Here `X_k=R ceil(p/(4R))` is prime to p, and `C_k<p` since `R<p`. Moreover the old factor split can be varied **inside** this restriction: for any positive-character prime l separating the two sides of the allocation one can move it across and enforce the three tests also at `[lR]` or `[R/l]`. Products of any two negative factors on the same side likewise. This does not claim that factors can be reused. Just testing the existence of negative divisors, even after the exact decrease to v′=1, is insufficient.
 
-**Nonvacuous refactoring, finite.** Use v=`m·[−p/(4m)]_q`, with the bracket now mod q, skipping nonunits m mod q and nonpositive characters of v. Test all D negative and u positive in character (a subset of the rule). The first successful allocations in the replay for the three sterile inputs are
+**Nonvacuous refactoring, finite.** Use v=`m·[−p/(4m)]_q`, with the bracket now mod q, skipping nonunits m mod q and nonpositive characters of v. Test all D negative and u positive in character (a subset of the rule). The first successful allocations in the replay (SymPy divisor order) for the three sterile inputs are
 
 | p | m | v | D | u | R | E | exit (first denominator) |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -122,7 +122,7 @@ Return to p≡1 (24), q and ℓ as in §4. All signs are at p. Write `L(q)=log(3
 
 **Lemma.** For **every** unit a mod q there is an integer `w≪q L(q)` of positive character representing a. More precisely one can take `w=m d_m`, `m≪L(q)`, where `d_m` is the least positive residue of a/m mod q. For `3∤q` one can take `m≤32`.
 
-*Proof.* The dyadic proof in §4 used only that c was a unit, so handles `3∤q`. If `3|q`, we must have `q=3ℓ`: q/3 is negative and q≤3ℓ. In particular ℓ≡1 mod 4. We prove that all `d_m` for units m≤H cannot be negative when `H=⌈C L(q)⌉` for sufficiently large absolute C and large q. Then m itself is positive in character since H<ℓ. Bounded q are covered by §4 with an enlarged constant.
+*Proof.* The dyadic proof in §4 used only that c was a unit, so handles `3∤q`. If `3|q`, we must have `q=3ℓ`: q/3 is negative and q≤3ℓ. In particular ℓ≡1 mod 4. We prove that all `d_m` for units m≤H cannot be negative when `H=⌈C L(q)⌉` for sufficiently large absolute C and q≥q₀(C) large enough for H<ℓ=q/3. Then m itself is positive in character. Bounded q are covered by §4 with an enlarged constant.
 
 Assume joint negativity. By §4 we have the exact pattern
 
@@ -159,3 +159,93 @@ Distinguish two tests at **any** cost v positive and coprime to p. Set `N=p+4v`,
 Consequently a global sign obstruction to making this *particular* decrease is impossible: take the original q and `v=c<q` in §4, then `χ(X_q)=−1` suffices even without lifting. This does **not** make §7 redundant: the latter keeps both original negative ends, while prescribing arbitrary positive marks simultaneously. At `329617` even the unsigned `v=5` gives an exit via `D=661,u=5,R=131979,E=374,H=599`. At `1724209` the full test at `v=c=8` still misses. The script's `full, least c` uses the full §6 sign allocation at the specific split from q, not every split of N.
 
 **Gap after R1b.** A proposed all-miss prime must defeat the three exact tests in §6 for all these representatives, despite the ability to impose small marks and redistribute every factor. It need not satisfy the much stronger all-positive condition in (2), which only characterizes the failure to get a *test*. The missing step is forcing the divisibility on a tested row, not another sign. One candidate next move is to couple the two carries: for `D=r,u=t` the row satisfies `4tR=q+p a, qE=t+p b` with `qH=4Rb+a, tH=aE+b`. A descent would need to force a payment using a,b jointly or shift D to a proper factor while improving one carry without losing the other.
+
+## 9. R2a: Contract both carries, keeping both reduced residues
+
+Work at the same prime p, now starting at **any** negative `1≤R<p`. Complete the row symmetrically:
+
+    E=[1/(4R)],  4RE=pH+1,
+    m=ceil(p/(4R)),   n=ceil(p/(4E)),
+    k=4mR−p,          l=4nE−p,
+    c=mH−E,           d=nH−R,            W=(4cd−1)/H.
+
+Here l is a label, not the least nonresidue ℓ. Thus `X_k=mR, X_l=nE, Y_H=RE`. With `k,H` the **least** positive representatives of `−p,−1/p mod 4R`, the price c of the single edge is `(kH−1)/(4R)`. The coupled price W is symmetric, and satisfies
+
+    kH=4Rc+1,  lH=4Ed+1,   pW=kl−4mn,
+    k+W=4nc,   l+W=4md,    RW+n=kd,   EW+m=lc.        (9)
+
+All are direct identities, with `0<c<H, 0<d<H`: for example `kH>1` gives positivity and `m<p/(4R)+1` gives `c<H`. Hence W is a positive integer 1 mod 4, and
+
+    n=ceil(R/H),   d=−R mod H,   W=4n c−k=(k d−n)/R < 12R.         (10)
+
+Indeed `k,H<4R`; if H>R then d=H−R<3R, else d<H≤R. One can also compute `n=ceil(k/(4c))`, since `0<W<4c` by (9) and `kH=4Rc+1, n−1<R/H`.
+
+**At the bottom.** W=1 is exactly §1 with `(S,A,T,B)=(n,c,d,m)`. Conversely that incidence is canonical since `4r>q,4s>Q` and `0<A,T<h`; hence its labels and factors give this row. All four simultaneous exclusions of §2 apply, but isolated nonpaying bottoms really occur (§3). At general W the two Type I tests
+
+    c | m²R    or    d | n²E
+
+still pay, equivalently `c | m(p−W)/4` or `d | n(p−W)/4` by (9). For the former `cR|X_k²` and `4cR≡−1 mod k`. There is no presumption that solving ES for W lifts to p.
+
+**Double reduction (PROVED).** Move from R to a negative divisor Z of R. Replacing R by Z keeps an actual divisor on both old budgets `X_k,Y_H`, but does *not* keep the canonical labels. The correctly reduced new ones are
+
+    K=k mod 4Z,    J=H mod 4Z,   N=ceil(Z/J),
+    W_Z=(K(NJ−Z)−N)/Z.                                            (11)
+
+This follows from (10) since the two least residues reduce together. It applies also with E,l in place of R,k. Thus there is a contraction whenever `K(NJ−Z) < Z W + N`, in particular at any negative prime of either R or E of size ≤W/12. If both reduced labels fail to shrink, the substitution is not necessarily useful. For general negative Z dividing `X_k` but not R, recompute J by inversion; for `Z|Y_H, Z<p` recompute K. No reduction of p itself occurs.
+
+**Three full misses.** For the §8 least-c tests, use the indicated allocation R (or interchange R,E), then apply (11) to `Z|E`. All three allow strict contraction to W=1 and integral splits at the *new* X label K.
+
+|p|R|E|W|Z|K|J|triple|
+|---|---:|---:|---:|---:|---:|---:|---|
+|1724209|143686|599725|9|23989|2999|7999|431802,1985378385648,248286096|
+|2094481|535798|1752990|114365|71|19|15|523625,877378090900,61787189500|
+|4617649|1154417|1458205|5|305|51|311|1154425,31984376680950,104866808790|
+
+The order of normalization matters: if one splits the old `RE` as `Z,F=RE/Z` and uses the unreduced H with prices `−F,−Z mod H`, the raw W values would instead be `21993,480001,243781`, **all increases**. This uses fresh factors of the normalized §6 budget (e.g. at 4617649 the row at v=4 gave E=1458205), not an assumption that all factors of the original shifted budget were reused.
+
+## 10. Joint restrictions on actual divisors at a minimum
+
+Under the all-miss assumption, take a negative R minimizing W; or work locally, testing all moves to the canonical pair based at `[Z]` for **each** negative divisor Z of `X_k, X_l, Y_H, C_k, C_l`. The letter p in a full budget may not be used as a seed (its character is zero). The following are necessary conditions if **none** of those moves decreases W; they do not follow from a mere miss at the original row. At any negative seed the labeled exit tests themselves use all divisors, irrespective of sign.
+
+**X slopes.** For every negative `Z|X_k`, set `b=−1/(4Z) mod k` in `[1,k)`. Then
+
+    4 ceil(k/(4b)) b − k ≥ W,                         (12)
+
+strict if `k>4Z`. In particular if `W≥k` then every such b satisfies `b≥(k+W)/4`. The same holds at l. Proof: `X_k=mR<p` since for `m=1` it is R, otherwise `R<p/4` and `mR<p/4+R`. Put `M′=X_k/Z`. At the new canonical pair Z,U, where `U=[1/(4Z)]`, write `J=(4ZU−1)/p`. If we first keep k instead of reducing it, the raw price `M′J−U=(kJ−1)/(4Z)` is b: positive, correct residue and below k since `J<4Z`. The other carry `d′=ceil(p/(4U))J−Z` is independent of this choice. With `L=4U ceil(p/(4U))−p` the raw coupled price `4M′d′−L` is at least the new W, with equality only if k is canonical. By (9) this raw price is also `4 ceil(p/(4U)) b−k`. Positivity and `kU=pb+M′` imply the ceiling equals `ceil(k/(4b))`. This proves (12); if that ceiling is at least two the left hand side is `<4b<k`.
+
+**Y products.** For every negative `Z|RE`, write `F=RE/Z`, and let `x′,y′` be the positive residues of Z,F mod H. Then
+
+    (H−x′)(H−y′) ≥ c d,                               (13)
+
+strict if either factor exceeds p. Indeed choose the larger factor as Z; F<p. The unreduced pair has prices `H−y′, H−x′` by (10), valid also at `Z>p` because `ceil(p/(4F))=ceil(Z/H)` (the subtracted term is `1/(4FH)`, and Z/H is not integral). If `Z=Z₀+jp`, `j≥1`, put `n′=ceil(p/(4F)), L=4n′F−p, d₀=(L Z₀−n′)/p`. The raw second price is `d₀+j L` and its m is 1. Thus the raw W less the reduced W equals
+
+    4(j L − (ceil(p/(4Z₀))−1)d₀) > 3L,
+
+since `d₀<L Z₀/p`. For factors below p equality of raw and reduced costs is automatic. This proves (13) by comparing the raw cost `(4(H−x′)(H−y′)−1)/H` to the original W.
+
+**No factors in an explicit interval.** With x,y the residues of R,E mod H, R has no positive-character divisor t>1 with `x < t y < H`; likewise after swapping R and E. Otherwise take `Z=R/t, F=tE`. Then `x′≥x/t` and `y′=ty`, and `(H−x/t)(H−ty)<(H−x)(H−y)`, contradicting (13). For instance if `W≥2H` then `cd>H²/2`, so x,y are both below H/2, and the wing having the smaller residue must be odd (at p≡1 mod 8). More generally every negative prime appearing anywhere in the five budgets, if below p, must be `>W/12` by (10). These conditions control the individual factors, not just the sign of their product. They are weakest near the desired price 1.
+
+### Why a strict step cannot be assumed even above W=1
+
+Call the row isolated if **even allowing increased W**, all the negative divisors just specified reduce mod p to R or E. In the case `(R,E)=1` this happens **iff**
+
+* R,E are distinct negative primes;
+* `m∈{1,R}, n∈{1,E}` (at most one nontrivial);
+* C_k has only positive prime factors, or is E or E²; and C_l has only positive prime factors, or is R or R².
+
+Indeed a negative prime of R or E is itself an option, below p and not the other endpoint by coprimality. If `m>1` then `E=mH−c>(m−1)H≥3(m−1)≥m`, so a prime factor f of m cannot be E. It cannot be positive since `fR` is then a new negative divisor of X_k. Hence f=R, and `R²|m` would allow `R³`. The intervals `4j(j−1)<p<4j²` for `j=R,E` are disjoint. Also `R∤C_k`: otherwise `p≡1 mod R`, impossible for a negative prime by reciprocity. Thus any negative prime of `C_k≤R` must be E, and neither a further positive factor nor a third E is possible. Reverse for C_l. Sufficiency follows by listing the negative divisors, including those of RE.
+
+For completeness if `(R,E)>1`, isolation is equivalent up to interchange to the following, still for an actual row: R a negative prime, n=1, **both** C budgets having only positive prime factors, `E=R f` with f a positive-character prime, `m∈{1,R,f}`.
+
+Indeed `R=E` is impossible since `2R≡±1 mod p` would have positive character. At least one of R,E must be prime by the same negative-factor test. Take it to be R. The only possible negative prime of E is then R, and it divides E to an odd exponent. A positive prime f of E forces `Rf=E`; if none exists, `R³` is an option, so E would equal it. But then `2R²≡±1 mod p` gives `p≤2R²+1<R³=E`, impossible. A negative prime of either C budget would be R, excluded as above since R divides both endpoints. Since `n<R`, no prime of n can be negative, and no positive prime of n is possible either by multiplying it into E. Similarly the only negative prime allowed in m is R, and any positive prime of m forces `Rf=E`; using `m<E` and testing `R f²` or `R³` when present leaves exactly the stated possibilities. Conversely just list the negative divisors of the five budgets (in particular RE is `R² f`). This classification concerns isolation, not sterility of the exits.
+
+At `2094481`, a different initial allocation from the same full miss gives
+
+    R=523631, E=1753519, H=1753555, m=n=1, k=43, l=4919595,
+    c=36, d=1229924, W=101.
+
+This is isolated, with all exit tests empty. **W itself**, however, is negative at p. Taking it as a new seed, outside these five divisor moves, gives `H′=39, K=259, W′=41` and the X triple `(523685,42771794452390,4235354806)`. Nothing proves that W always has this sign or that the change would always decrease it. The bottom at `1724209`, isolated in the *different* incidence sense of §3, is a further warning against a universal same-label rule.
+
+**Replay.** `(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -m scripts.z89_obstruct_dual)` rechecks the full misses in the §8 sense, the strict contractions and the isolated example; audits raw vs reduced X and Y costs for all negative divisor choices on the initial 24,8,36 oriented rows respectively. Exact Fraction checks of the exits. Single-lane EVIDENCE, not an independent review. F1–4 as in §§5–6: p fixed prime 1 mod 24; F1 has no negative seed and the ceiling identities use numerator 4 specifically, no transfer to 8. No new census or conclusions at composites.
+
+**Gap (B1–6).** This descent preserves both reductions for the chosen Z, not merely quadratic signs. But (12)–(13) can be vacuous on proper signed divisors; W=1 itself gives a mixed pair, not necessarily a payment. A disproof would require excluding *every* triple, not exhibiting a closed row. No such obstruction or global forced exit is obtained. A next target is the transverse step at an isolated row: use the sign at W, its individual factors, or the real budgets at the interchanged labels, rather than more moves at the same five budgets.
