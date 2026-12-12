@@ -18,6 +18,12 @@ def h_neg(D): # class number of disc D<0 (forms)
             if math.gcd(math.gcd(a,abs(b)),c)!=1: continue
             h+=1
     return h
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "ratio":
+    for p in [5,13,29,37,53,61,101,109,113,137,193,241,409,601,1009,1201,1489]:
+        M1=sum(leg(A,p)*hj_len(p,A) for A in range(1,p))
+        hR=-0.5*sum(leg(a,p)*math.log(math.sin(math.pi*a/p)) for a in range(1,p))
+        print(p,M1,round(hR,3),round(M1/hR**2,3))
+    sys.exit()
 for p in range(5,1500):
     if p%4!=1 or not isprime(p): continue
     D={}
