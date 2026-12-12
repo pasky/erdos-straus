@@ -1,7 +1,7 @@
 ## §0
-Result: At fixed p a quaternion difference gcd realizes every proper divisor of `4f²p+1` with variable square dilation; bounded dilations can lose arbitrarily many genuine marked outputs simultaneously. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply; §§9–10 simultaneous negative-digit count rel. Burgess, Mertens and Granville–Soundararajan); EVIDENCE §§5,8,10
-Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows; §§9–10 supply Θ(H) actual negative divisors within relative H/(p+H) of Type I moduli but not the final payment. No lower bound for ES or a fixed line at all p.
-Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); cross-model R1b (`data/z88/xreview/REVIEW_EXTRACT_R1B_OPUS.md`, d2352dd90, W1 clarified); none for §§9ff.
+Result: At fixed p a quaternion difference gcd realizes every proper divisor of `4f²p+1` with variable square dilation; bounded dilations can lose arbitrarily many genuine marked outputs simultaneously. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply; §§9–10 simultaneous negative-digit count rel. Burgess, Mertens and Hall–Tenenbaum/Granville–Soundararajan; §§11–12 elementary); EVIDENCE §§5,8,10,13
+Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows; §§9–10 supply Θ(H) actual negative divisors within relative H/(p+H) of Type I moduli but not the final payment. §§11–12 extract balanced solutions from two exact tests on the supplied data, with a gap to remaining lifts. No lower bound for ES or a fixed line at all p.
+Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); cross-model R1b (`data/z88/xreview/REVIEW_EXTRACT_R1B_OPUS.md`, d2352dd90, W1 clarified); cross-model R2a (`data/z88/xreview/REVIEW_EXTRACT_R2_OPUS.md`, aaad83ff1); none for §§11–13.
 Triage: NULL
 STATUS delta: none
 
@@ -150,6 +150,8 @@ Replay: `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m s
 
 ## 9. R2a: simultaneous supply of negative digits at fixed p
 
+Context for §§9–10 (metadata via user, overlap not audited, no dependency, novelty or priority claim): Alderliefste `2612.00589v2` on prescribed-c kernel concentration; Murakami `2612.00768v1` on Type II search depth under GRH. Here the rows are Type I and the count concerns marked divisors, not solved inputs or a GRH search bound.
+
 New target: supply an **actual divisor just below the modulus**, then strip its small deficit using the other factors. Use **all** `s≡3 mod 4` now, not just primes. Write `X_s=(ps+1)/4`. Call q negative if `(q/p)=−1`. For any negative `q|X_s` with `0<q<s≤p`, put `a=s−q` (digit), `B=(pa+1)/q` (cost). Then
 
     B≡3 mod 4,    (B/p)=−1,    Y=(p+B)/4,    X_s=qY,
@@ -179,7 +181,7 @@ If Q is used, interchange so `b=Qr`, `CY=ert`. Multiplying `Qr+t≡0` by C gives
 
 If **all direct tests** `a|Y` miss on those rows, any remaining solution in them must break the following barrier on the known negative q: its occurrences must be distributed among `b,t,X_s/(bt)` so each bin's complementary product of q occurrences is `≫p^{(1−3α)/4}`. This is (3), since `s≥p/B`, `C≥1`. In fact on all but `o(H)` supplied rows the bound improves to **`C≥p^{(1−2α)/4−o(1)}`**: take `V=max_{n≤pH+1} τ(n)=p^{o(1)}` tending to infinity. At most `H/V` rows have `a≤H/V²` by the same multiplicity bound. Else `s≥p a/B≥p/V²`, giving the improvement. This applies to every allocation, even for primes shared with Y. In particular leaving one arbitrary large cofactor of q intact and using only smaller total corrections than this bound cannot rescue any of these simultaneous misses, even spending every prime power of Y. No claim is made that a small relative deficit actually implies ES.
 
-*Proof of size.* Here are details to get a positive proportion rather than just the least nonresidue bound. Write `χ=(·/p)`, `Z=H/3`, choose `β` strictly between `1/(4√exp(1))` and α, and `γ>1/4` with `β<γ<β√exp(1)` and `γ<1`. By Burgess on integers up to `p^γ`, a fraction `1/2+o(1)` are negative. Each has a negative prime factor. By Mertens the sum of reciprocals of primes between `p^β` and `p^γ` is `log(γ/β)+o(1)<1/2−c` for some c>0. Hence `L=∑_{ℓ≤p^β, χ(ℓ)=−1}1/ℓ≥c`. By the classical Granville–Soundararajan theorem on the spectrum of multiplicative functions (real `[-1,1]`, lower endpoint greater than `−0.7`), at least a fixed proportion of integers through `Z/ℓ` are positive for χ, uniformly for these ℓ: these cutoffs tend uniformly to infinity and there are no zeros. Counting `n=ℓm≤Z` with `χ(m)=1`,
+*Proof of size.* Here are details to get a positive proportion rather than just the least nonresidue bound. Write `χ=(·/p)`, `Z=H/3`, choose `β` strictly between `1/(4√exp(1))` and α, and `γ>1/4` with `β<γ<β√exp(1)` and `γ<1`. By Burgess on integers up to `p^γ`, a fraction `1/2+o(1)` are negative. Each has a negative prime factor. By Mertens the sum of reciprocals of primes between `p^β` and `p^γ` is `log(γ/β)+o(1)<1/2−c` for some c>0. Hence `L=∑_{ℓ≤p^β, χ(ℓ)=−1}1/ℓ≥c`. By the Hall–Tenenbaum lower bound (1991, δ₁; also recovered by Granville–Soundararajan on the spectrum of multiplicative functions; real `[-1,1]`, lower endpoint greater than `−0.7`), at least a fixed proportion of integers through `Z/ℓ` are positive for χ, uniformly for these ℓ: these cutoffs tend uniformly to infinity and there are no zeros. Counting `n=ℓm≤Z` with `χ(m)=1`,
 
     ∑_{n≤Z, χ(n)=−1} ω₋(n) ≫ ZL,   ∑_{n≤Z} ω₋(n)² ≤ Z(L+L²),
 
@@ -195,3 +197,93 @@ where ω₋ counts distinct primes in this sum. The second bound is by expanding
 * At the near-square `p=1140²+1=1299601, H=108`, **all seven rows miss even after full splitting**, costs `11,43,55,59,67,71,99`. So one cannot simply declare the supplied arc enough. This does not say all Type I rows miss. At the hard input 3153419441929 with H=14000, 1394 rows supply 1097 distinct digits, six directly paid (no full enumeration there).
 
 **Screen.** For R2a F1 needs actual negatives and F2 uses `4X_s=ps+1` and the same decoder as §6, with no parity transport. F3–4 as in §8; these are neither star nor Type II claims. B1: growing Y and q factorizations. B2 remains exact modulo s or B. B3–4: each row comes once, the large count is for *near* digits only; even every Y factor can be insufficient, not a claim of universal mark payment beating `BUDGET_MULTI`. B6: only the B-variable and auxiliary integers at fixed p are averaged. A next attack would need to exploit a **balanced** split of q or transfer enough Y-ratios across the B's to force an actual payment.
+
+## 11. R2b: extracting a balanced split from a second lift
+
+At a row (2), put `g=(a,Y)`, `u=a/g`. In `OVERLAP.md` §§4,8–9 (read at 9db8749e3) the lifts are `(B,s)`, unpaid product `D=(Bs−1)/4=aY`, maximal paid part `gY`, rank u (the sign of this maximal payment need not be negative). I do not minimize u. Fix s, let the other endpoint move, and ask what a solution using the large factors of q must look like. Assume `u>1` throughout this section.
+
+**Balanced square extraction.** Test the single square
+
+    Δ=(aB)²+4Bq,   C=(√Δ+aB+2)/(2a).
+
+If C is an integer `3 mod 4` greater than B, there is an actual Type I solution on s. In fact putting `X=aC−1`, the square equation says
+
+    Bq=X(X−aB),      p+C=(C−B)X.                                (4)
+
+Thus `B|X²`. With `G=gcd(B,X)` put
+
+    k=B/G,     l=X/G,     e=B(C−B)/(4k²),     t=k s−l.
+
+Here `k²|B`, so e is a positive integer; `4e k l=p+C`. Also `4e l²+1=s C`: substitute (4) and `s=q+a`. Hence `4e l t=ps+1`, proving positivity and the split. Use `e k l, e k t, p X_s` as denominators. In particular this can succeed by **dividing the moving q**, not solely by stripping factors of Y, and does not assume q squarefree. For squarefree B the same branch gives an easier Type II hit: `B|X`, `Y=(C−B)(X−1)/4` so the factor `X−1` is `−1 mod B` (use the two divisors `1,X−1` to split `B/(pY)`). Composite square support matters.
+
+**A gap to the other lifts (elementary).** For any split `lt|X_s`, `l≤t`, let `k=(l+t)/s`, `e=X_s/(lt)`, `C=4e k l−p>0`. If
+
+    p > 8 a² k³ B⁵,
+
+then either the square test passes with this C, or
+
+    C³ > 3 p²/(8 k a B).                                      (5)
+
+Here k is the multiplier of the exact sum, **not** the unpaid rank u. In particular this statement has a growing-cost restriction and does not cover every supplied row from §10.
+
+*Proof.* The split gives `4e l²+1=s C`; `e k l≤2p/3` by ordering the two p-free denominators and `pX_s≥p`. Thus `C≤5p/3`. Compare the two lifts with the integer
+
+    h=a k C−B l,    4e l h=(C−B)(a C−1),    h(p+C)=k(C−B)(a C−1).
+
+Indeed eliminate s and then multiply by k. In particular
+
+    l | (h−akB)(h−k)                                           (6)
+
+by multiplying the middle equality by `a k²` and reducing mod l. If C<B then `0<|h|<kaB²/p<1`, impossible. If C=B, `h=0`, `l=ak`, `Y=e k l` so u=1. Hence C>B and `0<h<kaC²/p`, `B l>3kaC/8` (use `h<kaC·C/(p+C)`). At `h=k` we get exactly (4). At `h=akB`, `B l=ak(C−B)` and `4e k²=(a C−1)/a²`, impossible since `a≥2`.
+
+If `h<k`, (6) gives `l≤ak²B`, `C<8k B²/3`, whence `p<kaC²` contradicts the hypothesis. If `k<h<akB`, then `l≤akB h`, so `C<8B²h/3`, giving both `C<8akB³/3` and `p<8kaB²C/3`, again impossible. Otherwise `h>akB`, and `3kaC/(8B)<l<h²<(ka C²/p)²` gives (5).
+
+## 12. A second extraction, reaching the cubic scale
+
+**Cubic test.** On the same data try the unique possible integer `E>B/(2a)` satisfying
+
+    V=4aE−2B,    M=1+aV,    B²Y=E V M.                          (7)
+
+The right side increases strictly on this interval. If found, put
+
+    W=V+B,   C=(W²+4E)/B,   l/k=W M/B² in lowest terms.
+
+This also gives an actual balanced split `e=E/k², l, t=k s−l`. Specifically `B|E M`: for a prime power `r^m∥B`, if `0<v_r(E)<m`, then `v_r(V)=v_r(E)` by `(a,B)=1`, `r` is odd, and M is a unit, contradicting (7). Otherwise either `r^m|E` or `r^{2m}|M`. Hence `C−B=4E M/B` is integral and divisible by 4, and C>B. With `z=l/k` one has
+
+    p+C=4E z,   a C−B z=1+aW,   a C−1=W(1+aW)/B.
+
+These follow from (7), `p=4Y−B`. Thus `(p+C)(a C−B z)=(C−B)(a C−1)`, or `s C=4E z²+1` by (2). Since `s,C≡3 mod 4`, this implies `k²|E`. As in §11, `4elt=ps+1` and all denominators are positive integers.
+
+**Completeness at bounded k through a growing range of C.** For `p>8a²k³B⁵` and any split as in §11, if neither the square nor the cubic test passes then both
+
+    C³ > 3 p²/(8 k a B),
+    C² ≤ 48 k a B⁴ p    OR    C⁴ > 3 p³/(1024 k a B²)           (8)
+
+hold. In particular with a,B,k fixed and p sufficiently large, any solution at `C=o(p^{3/4})` forces a successful extraction on s. There is no uniform fixed-k hypothesis on real solutions. Neither this conclusion nor the first inequality of (8) alone says the supplied rows in §10 have to succeed.
+
+*Proof.* After §11 only `h>akB` remains. By (6), `j=(h−akB)(h−k)/l` is a positive integer. Expanding the identity for `4e l h` in §11 gives
+
+    4 a k² h e j = [B(h−akB)+j][B(h−k)+j].                   (9)
+
+In particular `h|(j−akB²)(j−kB)`. First take the two zero-product cases.
+
+* `j=kB` gives `4ak³ e=B(h−akB+k)` and `C=h²/(ak²)−Bh/k+B`. At any prime r dividing a, the first identity forces `v_r(h)=v_r(k)` (divide through by k, using `r∤B`); the second is then nonintegral. Such an r exists as `a>1`.
+* `j=akB²` gives `4a²k³e=h−k+akB`. Taking `E=e k²`, `W=4aE−B`, we have `h=k(1+aW)` and `V=W−B>0`. From `j l=(h−akB)(h−k)` one gets `l/k=W(1+aV)/B²`. Substituting into `B l=akC−h` gives C of the cubic test. Finally `p+C=4E l/k` gives (7).
+
+Otherwise `h≤(j+akB²)²`. Here `C²>pB` since `h>akB`, so `C>2B` by the size hypothesis. Thus
+
+    ka C²/(12p) ≤ h,       j < 8kaB C³/(3p²)
+
+by `h=k(C−B)(aC−1)/(p+C)` and the §11 bounds for h,l. Either `akB²≥√h/2` or `j≥√h/2`; these give the alternatives in (8).
+
+**The two scales are real.** For fixed B,a, (4) has `C` of order `√p`; (7) has `C` of order `p^{2/3}`. These orders occur on unbounded *integer* examples by varying C in (4) by multiples of `4B` from the square example below, or E in (7) by multiples of `B²` from the cubic example, keeping `a` fixed and defining `p` by the respective identity. Then `B|pa+1` persists in (4); in (7) one can use multiples of `B³` to preserve `p mod B`. To keep the rank and Mordell progression as well, multiply both steps by `840a`. No primality along the pencils is asserted. They are consequences of the extraction, not a way to choose the necessary factors for an arbitrary p.
+
+## 13. R2b controls and transfers
+
+* **Same B, same digit, same unpaid rank; opposite outcomes.** At `p=1140²+1=1299601` and `p=4189609`, take B=99. Both have `a=u=53`, and neither has **any** two-term completion at Y. But the second has the square extraction `C=335, k=3, l=538, t=6728387`. It really transfers away from Y. At the first all seven §10 rows fail both tests and all actual splits. So u and the negative digit do not force even the existence of the requisite factorization in their own row.
+* **Escaping the near-square.** The same bad input has the shared digit `a=25` at B=43 and B=71, rank 25 both times. Instead of trying to lower that rank on s, use the inverse orientation in §10: respectively `b=31,t=1` and `b=54,t=1` with `bt|Y`, `t≡ab mod B`. The new rows are `s′=975,339`. The former gives `(324911,9820110064,411684672880144)`. In contrast the rank-three start `B=11, a=9` here admits neither a full Y completion nor any split of s. This does not preclude escaping by changing both endpoints as in OVERLAP.
+* **Cubic hit.** At `p=44908983961`, `B=55, a=u=9`, (7) passes at `E=55·26=1430`. The split is `k=1, C=48082479, l=7859627, t=7340883212`, `j=27225`. At `p=28921, B=23`, the §10 hit has `k=1, C=343, h=60, j=−77` and both tests miss; it is outside the size hypothesis, which must not be dropped.
+
+Replay: `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m scripts.z88_extract_balanced` (single-lane evidence, trial division and exact fractions; §§9–10 replay for the seven-row exhaustive negative). To check a full Y miss, test every `d|Y²` for `B|d+Y` or `B|4d+1`: the two-term criterion is opposite ratios on the divisors of `pY` mod B. Using `p≡4Y mod B`, the p-free ratios give the first test, and the p-using ratios give the second after inversion if necessary. F1–4 scope as §§8,10: in particular negative B is absent at square units, neither lift imposes even normalized level, and the two examples are not prime-uniform positivity claims. No external priority claim.
+
+**Remaining gap.** The tests spend the whole q rather than assuming a coset cover from its small factors. They can succeed when the Y support is useless. But nothing forces the square or cubic identities across moving B at prescribed p, nor rules out large k or a lift outside the explicit range (8). The supplies of §10 alone do not reach this. A prospective transfer would need, for example, to control `j` in (9) through the actual factors at both endpoints rather than merely its size.
