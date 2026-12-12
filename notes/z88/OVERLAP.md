@@ -1,8 +1,8 @@
 ## §0
-Result: Every balanced central label in the z86 WILD box occurs at a signed match; label-preserving rank descent can stall (§5), but joint lifts force signed rank ≤4 when 11 or 13 is negative and genuine hits in §9's families.            Label: PROVED (rel. Burgess, Mertens, PNT, Weil–Estermann and the elementary WILD §7.1 continuation; §7 also lower linear sieve) + CERTIFIED finite checks
-Scope: At fixed sufficiently large hard p, separate coordinates (tail interval at h=2 or interior points); the descent trap is for a specific prime and specified moves. §§8–9 force small signed ranks and exact Type I solutions on specified families only. No simultaneous exterior-pair or general ES theorem.
-Review: cross-model §§1–3 (`data/z88/xreview/REVIEW_OVERLAP_OPUS.md`, W1–W2 wording fixes applied); §§4–7 (`data/z88/xreview/REVIEW_OVERLAP_R1B_OPUS.md`, independent §§5–6 replay, N1 notation fix applied); §8 onward none
-Triage: METHOD-CX (§5); NULL for ES overall; no novelty claimed for finite congruence families
+Result: At every large hard p, force strict chains of Type I rank drops through pairwise coprime negative cofactor supports (§10); any global-minimum payment on all but at most six of the h+1 right endpoints per chain must split both sides (§11; asymptotic only, astronomically large p).            Label: PROVED (rel. Burgess, Mertens, PNT, Weil–Estermann and the elementary WILD §7.1 continuation; §7 also lower linear sieve; §§10–11 Burgess, Mertens, PNT and Bourgain–Garaev Thm 8) + CERTIFIED finite checks
+Scope: At fixed sufficiently large hard p, separate coordinates (tail interval at h=2 or interior points); the descent trap is for a specific prime and specified moves. §§8–9 force small signed ranks and exact Type I solutions on specified families only. §§10–11 are real rank drops on selected rows, not a decrease of the best global upper bound. §§12–14 characterize only the positive-charge split (13), including unrestricted companions. No simultaneous exterior-pair or general ES theorem.
+Review: cross-model §§1–3 (`data/z88/xreview/REVIEW_OVERLAP_OPUS.md`, W1–W2 wording fixes applied); §§4–7 (`data/z88/xreview/REVIEW_OVERLAP_R1B_OPUS.md`, independent §§5–6 replay, N1 notation fix applied); §§8–9 (`data/z88/xreview/REVIEW_OVERLAP_R2_OPUS.md`, independent symbolic recipe and factor-set replay, R2-1 scope clarified); §§10–11 (`data/z88/xreview/REVIEW_OVERLAP_R2B_OPUS.md`, R2b-1 precision applied); §§12–14 none
+Triage: METHOD-CX (§5); BARRIER-SCOPED (§13); NULL for ES overall; no novelty claimed for finite congruence families
 STATUS delta: none
 
 # Cross-word completion
@@ -161,7 +161,7 @@ On the a progression sieve X free of primes `ℓ≤p^.02` outside `2qr`: each su
 
 A structural difference from enumerating fixed pairs `(a,b)` is that the payment d can use an entire private cofactor of X (or Y), with multiplicity 0, 1 or 2. At a fixed a put `X=M R`. For each `d₀|M²`, try `d=d₀ R^e`, `0≤e≤2`, and `u≡−1/(4d) mod a`. If the p-class is known mod `4Ma`, then R mod a is known. The sign of d is negative iff `(u/a)=1`, by §4; no unknown factor sign is imposed. The same applies to b with `Y=MR`, only needing p mod `4M` since `4MR≡1 mod b`. No distribution input. Crucially this is a test of actual positive divisibility, not a demanded residue of an unavailable divisor.
 
-**First reduction.** For every hard prime p with q=11, the signed minimum is at most 4. In fact at `p≡3361 mod 9240` one can force an integral Type I solution except possibly `p≡1 mod 27`. At this class set `a=27`, `M=77`. In order of `p mod 27 = 1,4,7,10,13,16,19,22,25`, use `(u,d₀,e)`
+**First reduction.** For every hard prime p with χ(11)=−1, the signed minimum is at most 4. In fact at `p≡3361 mod 9240` one can force an integral Type I solution except possibly `p≡1 mod 27`. At this class set `a=27`, `M=77`. In order of `p mod 27 = 1,4,7,10,13,16,19,22,25`, use `(u,d₀,e)`
 
     (4,11,2), (1,77,2), (1,5929,1), (1,49,1), special,
     (1,7,1), (1,539,2), (1,847,1), (1,11,2).
@@ -172,7 +172,7 @@ At 13 use `(a,b)=(599,119)` since `p≡3361 mod 3960`, `990|X` and `D=17820|990�
 
 ## 9. Two negative primers: rank and surviving factor restrictions
 
-**Proposition (PROVED by finite symbolic checks).** Let p be any prime in the six hard classes. If **either** 11 or 13 is a nonresidue, the signed minimum is ≤4. If **both** are nonresidues, this construction gives an actual Type I hit on 172 of the 180 classes mod 120120, and after refining by the two further ternary digits, on at least 1581 of the 1620 classes mod `9·120120`. The unsolved classes have additional factor restrictions below. This is a fixed-input implication, not a frequency assertion; the two negative primes need not be the only ones. These small-primer statements are not claimed to be new congruence records.
+**Proposition (PROVED by finite symbolic checks).** Let p be any prime in the six hard classes. If **either** 11 or 13 is a nonresidue, the signed minimum is ≤4. If **both** are nonresidues, this construction gives an actual Type I hit on 172 of the 180 classes mod 120120, and after refining by the two further ternary digits, on at least 1581 of the 1620 classes mod `9·120120`. The classes left by these particular recipes have additional endpoint restrictions below. These are **not** survivors of the full §8 family: the broader Opus search (`REVIEW_OVERLAP_R2_OPUS.md` §3) reports 1609/1620 hits already in that family. This is a fixed-input implication, not a frequency assertion; the two negative primes need not be the only ones. These small-primer statements are not claimed to be new congruence records.
 
 *Proof and replay details.* In the right version of §8, `4MR≡1 mod b` and the three tests are respectively
 
@@ -182,7 +182,7 @@ For d dividing Y², `(d/b)=χ(d)` by reciprocity using `pb≡−1` at each prime
 
 First for `q₀=11,13` separately, let `K=840q₀`. For every `m|210` put `M=q₀ m` and take every `h|M, a|4Mh+1` with `a≡3 mod 4`. Use `u=1,d=Mh` on all classes `p≡−a mod 4M`. Among the 30 and 36 eligible classes mod K, respectively, the residue tests in `single()` cover all but 4 and 12 this way. For the exceptions that function lists the right-hand recipes `(b,M,d₀,e,u)` explicitly, checked with `d₀|M²`. The numbers assigned ranks 1,2,3,4 (not asserting minimality) become `(26,0,2,2)` and `(26,4,4,2)`. This includes the improvement at `p≡2041,3361 mod 9240` to rank 3 via `b=119,M=330,d₀=9,e=1`.
 
-Next take the better assignment when both primers are negative and allow both at once in M. Four further classes join rank one by right-hand `u=1,e=2` recipes: `49561,66721 mod 120120` via `(b,M,d₀)=(31,286,52)` and `60601,94921` via `(203,429,117)`. The remaining eight are shown below. This is not a claim that every successful payment retains both primers.
+Next take the better assignment when both primers are negative and allow both at once in M. Four further classes join rank one by right-hand `u=1,e=2` recipes: `49561,66721 mod 120120` via `(b,M,d₀)=(31,286,52)` and `60601,94921` via `(203,429,117)`. The eight left by this particular list are shown below, not all minimal even within §8. This is not a claim that every successful payment retains both primers.
 
 **Saturation.** At `u=ℓ=2,3` and `d=d₀R^e` we need exactly
 
@@ -190,7 +190,7 @@ Next take the better assignment when both primers are negative and allow both at
 
 for that row to pay; the other primes are already paid. Thus at `b=47,M=78,d₀=52,e=2,u=2` the 2 is *always* saturated. In contrast all three rank-3 recipes `b,M,d₀=(119,330,9),(11,39,9),(239,390,6084)` have e=1 and pay when `3|R`, an actual ternary digit condition. Combining those digits with §8 at `3361 mod 9240` gives 33 additional classes. Here `P=p mod 120120`; the third column lists the sufficient additional residues of p mod 27, not residues of a lift index.
 
-|P|assigned u|additional paid digits|window for the remaining rows|
+|P|u from this list|additional paid digits|window for rows left by this list|
 |---|---:|---|---|
 |3361|3|all `1 mod 3` except 1|`b=11,M=39`|
 |20521|3|4,13,22|`b=11,M=39`|
@@ -201,7 +201,7 @@ for that row to pay; the other primes are already paid. Thus at `b=47,M=78,d₀=
 |104161|3|7,16,25|`b=239,M=390`|
 |113401|4|none|`b=19,M=65`|
 
-**Use *all* factors of the new window.** Write r for the indicated endpoint and R for its cofactor as in §8. On any remaining input, the failure of every rank-one row retaining that endpoint implies the following restrictions on the prime factors of R, counted with multiplicity:
+**Use *all* factors of the new window.** Write r for the indicated endpoint and R for its cofactor as in §8. On any input left by this list (including classes already covered by other recipes), the failure of every rank-one row retaining that endpoint implies the following restrictions on the prime factors of R, counted with multiplicity:
 
 * At `b=11` every prime factor is `1 mod 11` except **exactly one** `6 mod 11`.
 * At `b=19` or `a=27`, put `z=3 mod 19` or `z=5 mod 27`, respectively. The non-1 residues are exactly one of the multisets `(z)`, `(z⁻¹,z,z)`, `(z⁻¹,z²)`.
@@ -214,4 +214,173 @@ ulimit -v 700000
 timeout 30 uv run --offline --no-project python -B scripts/z88_overlap_shift.py
 ```
 
-One exact lane check, no independent replay yet. Each recipe is checked for **all** `p=P+kK` via the constant term and vanishing of the step of R mod r when e>0. §8's named prime triple is checked by cross multiplication. F1–F4: as in §6, these rows require a negative primer, are specific to 4, use no composite extension, and are not restricted (★) or R₈ rows. The factor sets concern actual Type I payments; neither a bound on the number of untested classes nor small u implies a missing hit. There is still no argument forcing a contradiction to all remaining factorizations or treating arbitrary least nonresidues.
+Exact lane check plus Opus independent replay of the stated recipes, saturation and factor sets (not a claim of optimal coverage). Each recipe is checked for **all** `p=P+kK` via the constant term and vanishing of the step of R mod r when e>0. §8's named prime triple is checked by cross multiplication. F1–F4: as in §6, these rows require a negative primer, are specific to 4, use no composite extension, and are not restricted (★) or R₈ rows. The factor sets concern actual Type I payments; neither a bound on the number of untested classes nor small u implies a missing hit. There is still no argument forcing a contradiction to all remaining factorizations or treating arbitrary least nonresidues.
+
+## 10. R2b: strict rank descent through distinct negative supports
+
+Write B for a negative cost in `notes/z88/EXTRACT.md` §§9–10 (ef6b1410f), `X=(p+B)/4` (there Y), and `α=−1/p mod B` least positive. The supplied digit gives exactly `(B,s,α,X)` here. Direct payment is `α|X`. I use two-variable inverse equidistribution to start a **chain** in a very narrow band of these digits, not to assume the cofactor independent of its row. In particular there is no hypothesis on 11 or 13.
+
+**Theorem (relative to Burgess, Mertens and Bourgain–Garaev Thm 8).** For each sufficiently large hard p put
+
+    P=p^.3325,   δ=p^{−.001},   h=⌊10^{−8} log p / log log p⌋,   D=2^h.
+
+Let F be 1 or the square of **any prescribed prime** `f>D` with `F≤p^.00008`. For at least `p^.3312` distinct costs `P/5≤B≤P` the following hold. One has `DF|X`. With `u₀=α` and `u_j=2u_{j−1}−B` through j=h put
+
+    d_j=X/2^j,   b_j=(4u_j d_j+1)/B,   V_j=(p u_j+2^j)/B.
+
+These are signed rows `(B,b_j,u_j,d_j)` at strictly decreasing positive ranks and strictly decreasing positive right endpoints. One has `δB≤u_h≤2δB`, `F|u_h`. Thus one can additionally pay F at the last row: `d'=F d_h|X²`, `u'=u_h/F`, still with χ(d′)=−1. Moreover
+
+    (p b_j+1)/4=d_j V_j,     χ(V_j)=−1,
+    V_j=p−2^j(p−V₀),          gcd(V_i,V_j)=1   (0≤i<j≤h).
+
+In particular the new right supports have pairwise distinct negative prime factors available in their V-parts. This is not a claim that the **whole** right supports are coprime. The terminal rank **upper** bound remains much larger than the global `<4q` of §4. Within each chain all V-parts are pairwise coprime, not across different chains; but all b endpoints are distinct even across the chosen costs.
+
+*Algebra.* Require `α/B∈1−1/D+[δ,2δ]/D`. Then the positivity and rank inequalities hold, `b_j=b_{j−1}−4d_j`, and `B b₀=4αX+1`. The signs follow from `χ(2)=+1`, `χ(B)=−1`. The displayed formulas follow by substitution. For the distinctness assertion, with `L=2^j`, `b_j=p·u_j/(LB)+u_j/L+1/B`. The first coefficient is reduced since `(u_j,B)=1` and `u_j` is odd for j>0. Its denominator distinguishes the pair (B,j); the gap after scaling is at least `p/(DP)²≫P` since `P³=p^.9975` and `D=p^{o(1)}`. This exceeds the possible error from the last two terms. Since `V_j` is a p-unit, every common prime at i,j divides `2^{j−i}−1`. It suffices to keep every V off the primes in `S={ℓ prime : ℓ|∏_{k=1}^h(2^k−1)}`. This costs control at only `O(h²)` primes, each `<D`.
+
+*Supply of the chain.* Take B=xy in two origin-based dyadic intervals at exponents .28 and .0525. For a modulus m small enough, prescribing `α mod m` at fixed B mod m and `(B,m)=1` is one inverse arc: choose `0≤k<m` with `α+kB≡0 mod m`. Then `z=(α+kB)/m` is the least positive representative of `−1/(pm) mod B`, and
+
+    z/B=(α/B+k)/m = (B^{-1} mod pm)/(pm) − 1/(pmB).
+
+The inverse on the right splits by CRT into a fixed term and the bilinear phase `m^{-1} x^{-1} y^{-1}/p` with inverses mod p. This is the gain over merely counting supported B: Bourgain–Garaev applies with both coefficient sets freely restricted. It will even let us impose the simultaneous no-collision conditions above.
+
+Here are details. Put `W=F ∏_{3≤ℓ≤20h} ℓ` (products over primes), `Q=4DW`, and `N₁=⌊p^.28⌋`, `N₂=⌊p^.0525⌋`. Work with
+
+    N₁/2<x≤N₁,    N₂/2<y≤N₂,   x≡−p mod Q,   y≡1 mod Q,
+    χ(xy)=−1,     (xy,∏_{ℓ∈S}ℓ)=1.
+
+Thus `Q≤p^{.00008+o(1)}`, `DF|X`. Before restricting α there are `N≫P/Q²` such pairs. Indeed we may even delete all primes in `(20h,h⁶]` from each variable. Their reciprocal sum is ≤`log 6+o(1)`; inclusion-exclusion through 21 factors gives a positive constant lower bound relative to the progression length, since the product of the local densities is `≥exp(−2+o(1))` and the truncation error ≤`2^22/22!`. Products at this truncation are `p^{o(1)}`, so all accumulated counting errors are negligible. For x the same lower bound up to a constant holds on *either* character sign by Burgess on the progression indices (length `≥p^{.2799}` for large p, step a unit); y needs no sign. The remaining primes of S are larger than h⁶, so deleting their multiples by the union bound costs relative `O(h²/h⁶+h²Q/N_i)=o(1)`.
+
+For `m≤p^.00009` supported on W and S and divisible by W, prescribe any collection of α residues mod m depending on B mod m, of the same size J in every occupied class. The number of pairs also meeting the required arc for α/B is
+
+    N (δ/D) J/m + O(P m³ p^{−.00211}).                         (10)
+
+Indeed fix x,y separately mod m and one α residue, and use the inverse arc above, of length `δ/(Dm)`; the converse is exact since `m z=kB+α`, `0<α<B`, and k fixes its residue. The perturbation `1/(pmB)` is absorbed by enlarging and shrinking the arc by `1/p`. Apply Erdős–Turán through `⌊p^.01⌋`. Each nonzero frequency is a unit mod p. The sign projector splits into two products of bounded weights, and all restrictions on x,y including the S filter are separable. Bourgain–Garaev, *Sumsets of reciprocals in prime fields and multilinear Kloosterman sums*, Thm 8 (`sources/lit2026/arxiv-1211.4184-bour-gar-reciprocals.pdf`), on `[1,N₁]×[1,N₂]` with `k₁=2,k₂=10` gives `≪P p^{−.002125+o(1)}`: in the two factors `N_i^{k_i−1}/√p+√p/N_i^{k_i}` the savings are .06 and .025, both raised to `1/40`. Sum the logarithmic weights and at most m³ choices. No assertion about a **single** arbitrarily short interval sum of inverses is needed.
+
+Prescribe α mod W by `α≡B−1/p` at the small odd primes and `Dα≡(D−1)B mod F`. Then `V₀≡p`, hence every `V_j≡p` at the small primes, and `F|u_h`. For each remaining `ℓ∈S` delete α residues giving `ℓ|V_j` at any j. Their number `ρ_ℓ≤h+1` is independent of B: the forbidden residues are
+
+    α ≡ B−1/p−2^{−j}B mod ℓ.
+
+For `20h<ℓ≤h⁶` in S impose these deletions by Bonferroni, through `100h−1` terms for the lower bound and `100h` for the upper. The density product `Π=∏(1−ρ_ℓ/ℓ)` is `≥exp(−5h)` for large p since `∑ρ_ℓ/ℓ≤(h+1)(log 6+o(1))≤2h` by Mertens on `(20h,h⁶]` (only that range here) and every fraction is below 1/10. The next elementary symmetric sum at either truncation is `≤(2eh/(100h))^{100h}=o(Π)` (or smaller). In each intersection use (10) with `m=W` times the selected prime product, `J` the product of their ρ's. The same calculation gives an upper bound if one further `ℓ>h⁶` of S is required to be bad, with the density multiplied by `ρ_ℓ/ℓ`. Those multipliers sum to `O(h³/h⁶)=o(1)`, so the union bound now works *relative* to Π.
+
+In all applications `m≤W(h⁶)^{100h}D≤p^.00009`, with at most `p^.00001` terms in total (use `log h≤log log p`). Thus the combined errors are `≪P p^{−.00183}`, negligible against `NδΠ/(DW) ≥ P p^{−.00124−o(1)}`. Divide by maximal divisor multiplicity `p^{o(1)}` for distinct B to obtain the stated bound. This completes the proof at the fixed p.
+
+## 11. Global-rank pressure at both supports
+
+Write `L=2^j`, `u=u_j`, `b=b_j`, `d=d_j`, `V=V_j`. Thus `V=L b−u`, `4u d=B b−1`, `4dV=pb+1`. For j≥1, `(u,V)=1` by `BV=p u+L` and oddness of u. Across the chain, `(u_i,u_j)|2^{j−i}−1` because `(u_i,B)=1`. Consequently at most **five** indices with j≥1 have `u/(u,d)≤p^.16`: otherwise at six indices `(u,d)≥p^{.1715−o(1)}` since `u≥δB`, and their lcm divides X yet is `≥p^{6·.1715−o(1)}>X`, by the pairwise gcd bound `≤D=p^{o(1)}`. This rules out simply repaying the remaining cofactor in the same row at all other indices. Including j=0 there are at most six exceptions among h+1 endpoints per chain. This is purely asymptotic: even h≥1 needs log p of order billions or more; the growing chain has no nontrivial length on computationally accessible primes.
+
+A stronger target is **every** new payment of rank `n≤p^.16` keeping only b. Such a payment requires `n A+E≡0 mod b` with `AE|dV`: reduce the paid divisor divided by dV to A/E. Indeed that divisor divides `(dV)²` and `4dV≡1 mod b`. This includes every possible signed global minimizer at b since `4q<p^.16` eventually by Burgess–Vinogradov. The sign need not be imposed for the obstruction.
+
+**At every nonexceptional index above, in every such payment, the occurrences of V in *each* of the three bins A, E and `dV/(AE)` have complementary product `>p^.003`. The same is true separately for d.** For an actual hit (`n=1`) the lower bound becomes `>p^.08`. Any allocation of common primes is allowed. In particular a prime V cannot work. This extends EXTRACT §9 (3) to many ranks and a whole chain, rather than only testing the initial right endpoint.
+
+*Proof.* Suppose a bin contains `Q'=V/C` with C below or equal to the threshold. In every case write `dC=e r t`, with r,t the A,E factors after removing Q′ from its bin if necessary. We have `4u e r t=C(Bb−1)`, `C` a unit mod b since `(b,V)=1` by `4dV=pb+1`. The following table gives the congruence, the bound on one small factor obtained by dividing the product by the dominant side (which is ≥b, or ≥b/2 for sums), and a multiple of b by substitution.
+
+|Q′ in|comparison|bound|multiple|
+|---|---|---|---|
+|unused: `nr+t≡0`|`nr≥t`|`et<nBC/(2u)`|`4u e t²−nC`|
+|same|`t>nr`|`er<BC/(2u)`|`4u n e r²−C`|
+|A: `nu r≡Ct`|`nu r>Ct`|`et<nBC/4`|`4e t²+n`|
+|same|`Ct>nu r`|`er<BC²/(4u)`|`4n u² e r²+C²`|
+|E: `nCr≡ut`|`nCr>ut`|`et<nBC²/(4u)`|`4u² e t²+nC²`|
+|same|`ut>nCr`|`er<BC/4`|`4n e r²+1`|
+
+Equality in either difference comparison gives `u|nd` since `(u,C)=1`, impossible by the index choice. The two signed multiples cannot vanish since `u>nC`. All six have absolute value `≪ n² B² C⁴`, at most `O(p^.997)` for general n, `O(p^.985)` at n=1. Yet `b=(4u X/L+1)/B ≥ p^{.999−o(1)}`. Contradiction.
+
+For **d** write instead `Q'=d/C`, `VC=e r t`. Now `4uCQ'≡−1 mod b`, `ert≡−u C mod b`, `VC<LCb`. The table becomes
+
+|Q′ in|comparison|bound|multiple|
+|---|---|---|---|
+|unused: `nr+t≡0`|`nr≥t`|`et<2nLC`|`e t²−n u C`|
+|same|`t>nr`|`er<2LC`|`n e r²−u C`|
+|A: `nr≡4uCt`|`nr>4uCt`|`et<nLC`|`4e t²+n`|
+|same|`4uCt>nr`|`er<4uLC²`|`n e r²+4u² C²`|
+|E: `4unCr≡t`|`4unCr>t`|`et<4unLC²`|`e t²+4n u² C²`|
+|same|`t>4unCr`|`er<LC`|`4n e r²+1`|
+
+Equality of the compared differences would imply `u|nC` since `(u,V)=1`. Vanishing in either of the first two lines also implies `u|nC`: use `e t²,e r² | (VC)²` and cancel C. But `C|d` and `u/(u,d)>n`. All bounds now cost at most `O(n² B² L² C⁴)` with `L=p^{o(1)}`, again strictly below b. This proves both assertions.
+
+**Actual common vs private parts.** All `d_j` come from X and contain W. But even allowing all of the divisors of `DW` does not bypass the need to redistribute the rest of d, since `DW≤p^{.00008+o(1)}`. The V's are pairwise coprime, so all but at most 1000 have `(V_j,X)≤p^.001` (multiply the gcds). At any such nonexceptional index, a putative global-rank witness must put V factors of total size `>p^.002` outside each bin even after deleting `gcd(V_j,X)` from the V budget. More literally, the part left after dividing by this gcd can still contain primes of X with higher valuation; the assertion concerns copies in excess of the X budget, not necessarily different primes from X. The required contributions from different V's are coprime. This is a simultaneous constraint on possible **payments**, not a claim that absence of a payment forces balanced factors to exist.
+
+**Controls (one exact lane script).** For `B≤200000, B³<p`, start only on a failed direct test and follow the chain as long as it is positive, integral and the V's pairwise coprime, without the asymptotic narrow-band requirement. At `746711268909775849`, `B=3143` gives `2358→1573→3`; `X=186677817227444748` pays at `b₂=178184362609715`. Thus even two consecutive real displacements of the right endpoint and the paid divisor can lead from a failed start to a hit. Neither this actual exit nor coprimality is guaranteed in small boxes: there is no such successful path at `1299601,229849,471241,8089,322030801`. At `11119687681` the descent `20→1` at `B=39` pays. These finite checks are not estimates of asymptotic onset.
+
+```
+ulimit -v 700000
+timeout 30 uv run --offline --no-project python -B scripts/z88_overlap_chain.py
+```
+
+F1–F4: no negative B at squares; the centre and factor 4 in `4u_j d_j+1` are for numerator 4 (and even the prescribed 2-power in X need not make all other denominators even). These arguments are for primes, not strict-type claims at 4545. The finite chain test hits 2/14 (★), 5/30 restricted and 7/11 R₈-zero controls among `p≡1 mod 8`. B1–6: the cost and chain lengths grow, at one p; all character and sum estimates concern x and y, not p. The power count is for signed *partial* payments only; no pigeonhole covering or counting-to-existence step. The new pressure goes in a specific direction: moving to these b-endpoints, even a rank as small as the unconditional global ceiling demands two separate balanced allocations. It does **not** show that any b is a global minimizer, that the whole space of rows outside these chains is exhausted, or that a chain can continue through the remaining cofactor after F. The latter is still the exact tied factor condition, B2. ES is open.
+
+## 12. R3: exact endpoint collisions, changing type
+
+Consider **any** cost B≡3 mod 4, `X=(p+B)/4=Ld`, with `u>0`, `B|p u+L`, and `b=(4u d+1)/B` integral. Thus `V=(p u+L)/B=Lb−u`, `dV=(pb+1)/4=Y`. We no longer assume short costs or negative signs. Seek a second cost C at exactly the **same b**, with data `X'=(p+C)/4=Jd'`, rank v, `V'=Jb−v`, `d'V'=Y`. Equating the products and retaining all common factors gives
+
+    d=g r,    V=h t,     d'=g t,    V'=h r.
+
+Here h is local notation unrelated to chain length. Such an allocation always exists (take `g=gcd(d,d')`); any positive integral allocation is allowed. As `4ghrt≡1 mod b`, `u≡−ht`, `v≡−hr`, the charge `k=(4g u v−h)/b` is integral. Substitution gives
+
+    h B=4g J u−k,      h C=4g L v−k,
+    k t+L=u C,         k r+J=v B,       h B C=p k+4g L J.       (12)
+
+This produces an actual exit, *without* making b a successful Type I endpoint, when
+
+    k>0,     k L | g J.                                            (13)
+
+Indeed `k t` and L have product dividing `X'=gJt` and sum `u C`, a Type II hit. The denominators are `X', u p X'/(kt), u p X'/L`. If `(L,up)=1` (as in §10), this product condition is exact for integrality of **these two proposed denominators** when k>0. Indeed integrality forces `L|X'`, hence `(C,L)=1`. Then `kt+L=uC` gives `(kt,L)=(kt,u)=1`, and `kt|N=pu+L` gives `(kt,p)=1`. Thus `kt|X'` too. Not every possible split or route through a different denominator is tested. For k=0, (12) gives `L=uC`, `J=vB`, so the original and companion rows both already pay. A negative k gives no positive split by (13).
+
+**All compatible collisions.** Keeping the original `(B,L,u)` fixed, a companion (not necessarily distinct) satisfying (13) exists iff
+
+    N=p u+L  has a divisor  H≡−1 mod 4uL.                          (14)
+
+Necessity: put `e=gJ/(kL)`, so `hB=k(4uLe−1)=kH` and `N=BV=kHt`. In particular `C=(p+4eL²)/H`. Conversely for such H write
+
+    z=gcd(B,H),   k₀=B/z,   h₀=H/z,    t₀=N/(k₀H)=V/h₀,
+    e=(H+1)/(4uL),          v₀=(d+Le)/z.
+
+These are positive integers: `lcm(B,H)|N` and `4u d≡−1`, `4uLe≡1 mod z`. Take `g=1, r=d, k=k₀, h=h₀, t=t₀, J=k₀Le, v=v₀`. Then `C=4Jt−p=(kt+L)/u>0` and `Jb−v=hd`, so the second row really has the same b. More generally **all** choices over H are
+
+    s|t₀,    g|gcd(d,s k₀ L e,s v₀),
+    k=s k₀,   h=s h₀,    t=t₀/s,   r=d/g,   J=s k₀ L e/g,   v=s v₀/g.
+
+Indeed `hB=kH` forces the common scale s, and (12) then gives the formulas; conversely the second window and row identities are unchanged after scaling. This includes repeated primes and common factors. If a distinct cost, a sign, or a reduced rank `v<C` is required it must still be checked in this list. The least J is `k₀Le/gcd(d,k₀Le,v₀)`: divide g by `(s,g)` to bound `g/s`, with equality available at s=1.
+
+For the dyadic L of §10, `χ(H)=−1`: indeed `p u≡−L mod H`, `(uL/H)=1` by reciprocity and `H≡−1 mod 4uL`, and `H≡3 mod 4`. In general (14) implies `e,L<p` by `4euL−1≤pu+L`, so p divides neither H nor `kt` and the output really has Type II. For negative B and dyadic L, `χ(C)=−χ(e)` by `HC=p+4eL²`, and `χ(d')=χ(g s z)` since `χ(t₀)=χ(z)`. The sign requirement on the companion payment can thus be checked on the actual allocation, without extrapolating from its endpoint.
+
+The key loss is now explicit: **the possible exits C and triples at given (u,L) are independent of the chosen negative label B** for unrestricted companions. Indeed `kt=N/H` and `X'=eL(kt)` are fixed by H. Many different composite labels B can be aliases of the very same hit. Conversely using all B's cannot create that hit without the actual divisor (14).
+
+## 13. Testing the whole chain for compatible breaks
+
+There are two separate problems with trying to force (13) by the §10 construction, even leaving the companion cost unbounded.
+
+**Reduced dyadic companions.** For any nonterminal j of §10, if `J` is a power of 2 and `v<C` (the least-rank convention at C), any (13) exit already gives a Type II solution at the original X. Thus this variant cannot rescue even *one* initially failed unrestricted X. Indeed `k₀|J` by §12 since `g|d` and `(d,B)=1`. As B is odd we have `k₀=1`. By (14),
+
+    C=(p+4eL²)/H = p/H + (L/u)(1+1/H) ≪ p/u,
+    J=(p+C)v/(Cb−1) < (1+O(1/u+1/b)) p/b.
+
+Here `p/b≤LB/u`, and `u/B≥(1+δ)/2` for j<h of §10. Since `1/u+1/b=o(δ)`, we get `J<2L`, hence `J|L`. In §12 we may now cancel s from both g and h (`g=sLe/J`), keeping the same J, v and both costs, taking `k=1`, `r` and `t` multiplied by s. In these new variables `r+J=vB`, `rJ|gLr=X`, giving the original-window solution. This argument imposes no sign on the second label. It does not exclude terminal collisions, non-dyadic J or unreduced v.
+
+**Even unrestricted companions must split V.** Resume §10 notation, writing `D=2^h`, `w=u_h`, so `D u=(D−L)B+Lw` (the h of §10 is not the common factor of §12). For every nonterminal j, any H of (14) must split V into `h₀,t₀>p^.0009`, irrespective of how much of B it contains. Indeed `B t₀+Lz=u C z` and `B h₀+k₀=4uLe k₀`. Eliminating B mod u, using `(u,L)=1`, gives
+
+    u | (D−L)z − w t₀,        u | (D−L)k₀ − L w h₀.
+
+We have `z≤B t₀/(u−L)≤3t₀`, `k₀≤B h₀/(4uL−1)≤h₀`. Thus either small factor would give a **nonzero** multiple of u (since `w≫D`) smaller than u in absolute value (since `w≤2δB`, `u>B/2`, `D=p^{o(1)}`). This contradicts integrality. In particular neither an opaque V nor any prescribed factor as small as the supports installed in §10 suffices. Shared primes between B and V cause no exception: the decomposition `H=z h₀`, `N/H=k₀ t₀` already accounted for them.
+
+There is also a simple uniform test including the terminal step. Even if one discards every cost where a collision can use a small part `min(h₀,t₀)≤p^{1/4}` at *any* step, one retains all but `O(p^{.251+o(1)})` of the ≥`p^.3312` costs. In fact `H≤B h₀`, `N/H≤B t₀`, and `u≥δB`, so respectively `e≪p^.251` or `C≪p^.251`. For fixed e and L, `H|p+4eL²` determines u up to divisor-many choices; for fixed C and L use `N/H=uC−L | (p+C)/4`. In either case `B|pu+L` leaves only divisor-many labels, and L has `p^{o(1)}` choices. This pruning does not imply the remaining costs hit. In particular the terminal step need not obey the stronger *exception-free* geometric argument above.
+
+## 14. A genuine nonnative collision and its aliases
+
+A compatible break can bypass §11 by **changing type**, not by finding an overlooked split at the same Type I endpoint. At the §5 prime `p=746711268909775849`, use two different composite costs whose first doublings give the **same** `(u,L)=(327,2)`:
+
+|B|initial α|b after doubling|`(d,V)` gcd|k|J|v|
+|---|---:|---:|---:|---:|---:|---:|
+|2575|1451|47412540763785931|7|5|182260|181240599250017|
+|4223|2275|28910085831576851|1|41|1494532|906202996250087|
+
+Neither X nor pY after doubling has **any** two-term completion in either row. Both have a signed companion in §12 above `H=47679215=5·103·92581`, `e=18226`; here `z=515,103`, respectively, and `s=g=1`. The companions have negative cost C and negative paid divisor t. In both cases the output is **the same** `C=15661148551`, `kt=N/H`, hence the same actual triple from (13). The large unreduced v is unavoidable here: the minimum J formula gives the displayed J in both cases, already forcing `v>C`. The complete H list is `1729175,47679215,1074414158633375`, independent of the chosen B. At these finite parameters the initial and once-doubled ranks fail direct payment; no assertion about the asymptotic bands of §10.
+
+```
+ulimit -v 700000
+timeout 30 uv run --offline --no-project python -B scripts/z88_overlap_collision.py
+```
+
+CERTIFIED finite scope, one lane engine: prime factors checked by the §6 procedure, all H from the actual factorization of N, all outputs cross-multiplied. At X and pY the null tests enumerate divisors of `(pX)²` and `Y²` looking for `−pX mod B` and `−Y mod b`, respectively (`(ka−n)(kc−n)=n²` for a putative split of `k/n`). For `p=193,241,409`, `b≡3 mod 4` through 39, `d|Y`, `L=⌊V/b⌋+1`, the script enumerates companions with `J≤35` directly and by (14); the sets agree (56 compatible cases, counting allocations).
+
+**Final assessment.** (14) is literally a Type II divisor problem: `t*=N/H`, `p=4eL t*−C`, `t*+L=u C`. Conversely these equations supply H without any auxiliary labels. For `L=1` it asks for a divisor of `pu+1` in `−1 mod 4u`, **not** the (★) test on `4up+1`. Letting u vary, this is precisely the López b=1 line `H|p+4e, H≡−1 mod 4e` (`FRONTIER.md` §2.1): from the latter put `u=(H+1)/(4e)` to recover (14). Even the signed starts impose no loss if size restrictions are dropped: take `B=H`, `L=1`, `0<u<B`, and the canonical companion has `k=1`, negative paid divisor. More generally the same choice works on any dyadic L with `4L|p−1` (then `L|X`); the second cost itself need not be negative. Thus even *all* these L=1 charges cannot force a hit at the known b=1 misses 193, 2521 and 66529. The script rechecks this through `H≤(p+1)/2`, sufficient because `C≡3 mod 4` and `p=HC−4e≥2H−1`. This distinguishes the arithmetic issue from sign supply: arbitrary composite B, full square-payment data and common divisors can change how a given output is reached but do not change the remaining divisor test for this split. B1–6: p stays fixed; the alias count does not imply independence or a positive lower bound. At odd squares no negative label starts the construction and (14) fails by the strict Type II obstruction; the factor 4 is essential, with no transfer to 8. No generalization to composites or prediction of hits at the restricted zeros (F1–F4 in §§3,11). The charge test does not exhaust other possible collisions or solutions outside this method. No proof or disproof of ES.
