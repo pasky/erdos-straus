@@ -215,7 +215,29 @@ Apply the positive-weight discrepancy comparison in §5.3 with Y replaced by dY 
 
 **Remaining tie.** The other end of the long wing would bring frequencies e(h p X⁻¹/(qY)) with inversion modulo the varying qY; (6) pays only for additive frequencies. And a rare large even digit still defeats a total bound, whereas boundedness of every odd digit is unnecessary. The present theorem does not force low total even-digit sums. No conclusion for λ≤3 follows, even if those sums could be made logarithmic.
 
-## 6. Screens
+## 6. R1c: a resonance of the weighted inverse estimate
+
+This concerns a possible **method**, not an obstruction to short words. Even imposing (7) and many prime factors on Y cannot give (6) for inverse phases in place of additive ones at an arbitrary prescribed scale.
+
+**Example (relative to the lower linear sieve, PNT, Dirichlet).** Let q grow through odd primes and N=q^A for fixed A≥10000. Take an integer t∈[N^3.2,2N^3.2] congruent to 1 mod 4, a nonresidue mod q, with no prime factor ≤2N. Indeed fix a single such residue class mod 4q and apply the lower linear sieve with level N^2.5 and sieving limit 2N; divisibility counts have remainder O(1) for each squarefree modulus coprime to 4q and we omit the primes dividing 4q. The level ratio tends to 2.5, and the total error O(N^2.5) is negligible against ≫N^3.2/(q log N). Now take arbitrarily large primes p congruent to t modulo 4q and every positive integer ≤3N⁹ with all prime factors ≤2N (one admissible class modulo the lcm). In particular χ(q)=−1.
+
+Consider Y∈[N⁸,2N⁸] products of 100 distinct primes in [N^.08,2^.01 N^.08]. There are N^(8−o(1)) such Y by PNT. All but O(N^7.7) satisfy (7): otherwise Y divides tc+l for 0<|c|≤2q N^7.5, 1≤l≤N^.1. None of these integers vanishes, and each has N^o(1) divisors. For X prime in [N,2N] we have
+
+    e(p X⁻¹/Y) = e(−t Y⁻¹/X) e(t/(XY)),                   (8)
+
+inverses taken modulo the respective denominators. In particular the second factor is 1+O(N^(−5.8)). Put f_X(Y)=(1+cos(2πtY⁻¹/X))/2 on units and zero otherwise. The real part of (f_X−m_X)e(−tY⁻¹/X) has mean 1/4+O(1/X) over Y mod X by complete additive orthogonality. After centering these bounded real variables, CRT gives second moment O(N) for the sum over X averaged over Y∈[N⁸,2N⁸]: off-diagonal endpoint errors total O(N⁴/N⁸). Thus except on O(N⁷ log²N) integers Y the real part of the corresponding sum in (8) is ≫N/log N. So (6) can fail at inverse frequency **one** even on almost all of the indicated smooth family passing (7). This is not a counterexample to the particular bounded-digit weights or to changing scales.
+
+### 6.1. All four ends and a compulsory large **paid** digit
+
+More strongly, this construction is a counterexample to **total cost from the same-pair constraints on a fixed scale**, not just to Fourier cancellation. Keep any Y above, any d≤N^.06, D=dY or qdY, and X as above. Write s=(−p/D mod X), b=(−p/X mod D). We have the exact equality
+
+    b/D = (X−s)/X − t/(XD).                                                   (9)
+
+Indeed p≡t modulo XD, so CRT gives this modulo 1, and the right side is strictly between 0 and 1 since t<D. Thus (X−s)/X is a convergent of b/D, by error <1/(2X²), and lies **above** it. The next ordinary digit is even-indexed and ≥D/(tX)−2 ≫ N^3.8. In particular these actual negative glues, regardless of which D is needed, cannot have logarithmic length. Yet whenever the X wing has all ordinary digits ≤M, the D wing b/D has digits O_M(1) through preceding denominator X−1: indeed k‖kb/D‖≥1/(M+2)−ktk/(XD) for each 1≤k<X. (The last error is k²t/(XD).)
+
+This is nonvacuous **including** the inverse D prefix. In the family of Y above, discard those failing (7), and those failing (6) at any dY, d≤N^.06, for either guess of §5.4 with the nonexceptional restriction. The latter discards O(N^(8+.12−.7)) integers, applying (6) up to 2N^(8+.06) for each d. Thus almost every Y in this family passes both tests. For each such Y the additive large sieve argument of §5.4 selects some d and ≥N^.99 primes X with the whole X cost controlled and the inverse D prefix through N^.001 bounded. Equation (9) then gives **both ends** of the long wing on the same pair, and still a single unavoidable payment ≫N^3.8. The argument is relative to §5.4's inputs. A large negative digit sum here refers to HJ *length*, not to the sign of a partial quotient. Other scales, nonsmooth moduli and λ(p) itself are not addressed by this counterexample.
+
+## 7. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
