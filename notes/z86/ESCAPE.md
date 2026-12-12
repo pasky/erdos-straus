@@ -1,8 +1,8 @@
 ## §0
-Result: Retaining least failed corrections escapes 322030801 but can close at 229849; a different, unbounded-width search has a polynomial peak bound and simultaneous traps on ≫ R/log^{3/2}R soluble hard primes in (R,2R], without Schinzel H.            Label: PROVED (elementary peak bound; supply rel. BV, semilinear and Selberg sieves, Mertens and the z79 almost-all result); CERTIFIED finite tests (one engine each, §6)
+Result: Ranked defect factors escape three least-correction traps including 229849 (finite); a different, unbounded-width search has a polynomial peak bound and simultaneous traps on ≫ R/log^{3/2}R soluble hard primes in (R,2R], without Schinzel H.            Label: PROVED (elementary peak bound; supply rel. BV, semilinear and Selberg sieves, Mertens and the z79 almost-all result; elementary §7 prefix with eventual applicability rel. Burgess–Vinogradov); CERTIFIED finite tests (one engine each, §§6–8)
 Scope: Full 4/p as exit test in the unbounded search. Widths 2+u from sparse catalogs with restricted collisions and divisibility chains at high targets (§2); **one singleton plus repeated equal terms** per edge. Not arbitrary partitions, not a trap for arbitrary failed-state rules, not a resolution of ES.
 Review: none
-Triage: BARRIER-SCOPED; METHOD-CX (§1)
+Triage: BARRIER-SCOPED; METHOD-CX (§1); NULL (§§7–8)
 STATUS delta: none
 
 # Failed reverse divisibilities and unbounded fans
@@ -153,3 +153,51 @@ done
 ```
 
 Python integers, `scripts/z85_descent.py` recursive full Lucas prime certificates with factor proposals from SymPy, direct `Fraction` verification of hits. The retained search enumerates all divisors of p+y and queues unseen legal states until a hit or exhaustion. The dyadic search tests both orientations for every possible exponent up to the p⁷ level bound, and for positive reduced residual A/B tests `d|B², d≤B, A|B+d`; its partner `B²/d` works automatically by invertibility. Only denominators above the general height bound are skipped. The discovery exponent in `fan.txt` is a BFS diagnostic, not a truncation hypothesis.
+
+## 7. R2 — descending ceiling memory at a fixed prime
+
+This round is independent of the sieve and fans. A failure at y carries the **factorization** of its defect and a strict bound on the next rank. Start at the least nonresidue q, with no restriction on the first rank. At an orientation `(y,a)` of §1, `p+y=ab`, `χ(ay)=−1`, put
+
+    t=⌊b/y⌋+1,  f=t y−b,  p=t a y−af−y,  1≤f≤y.
+
+At f=1 exit by §1. Otherwise, when `t≥2`, try every `d|f` with `χ(d)=1` and go to `z=a d<p`. At z we can use **only orientations with new t strictly smaller**. In the full version allow also a terminal check at every reached y equal to 3 mod 4: try all two-term completions with first denominator `(p+y)/4`, `p(y+1)/4`, or `p(py+1)/4`. These are respectively the ordinary, static and dual faces, with no factor-budget shortcut. The terminal checks do not add states. Every path has a well-founded rank, including if d=1 is used. It is not asserted that every path wins.
+
+**A forced sign-sensitive contraction (PROVED, elementary).** For `z=af<p`, any `r|y` with `χ(r)=χ(f)` gives a legal opposite-sign orientation `(af,y/r)`, since `p+af=y(at−1)`. Its rank is
+
+    t′=⌊r(at−1)/(a f)⌋+1 ≤ ⌈r t/f⌉.
+
+So for `f≥2r, t≥2` the rank at most halves, rounded up. This is a separate **repair** if χ(f)=−1, not part of the positive-d rule. With χ(f)=+1 and r=1 we get exactly `t′=⌈t/f⌉`; if also `f|t` then `p=(t/f)(af)y−af−y` already wins. The guard `af<p` must still be checked in general: `p−af=a(b−f)−y` need not be positive.
+
+**Forced prefix.** For `p>q⁵` the deterministic full-payment path starting at `(q,1)`, taking r=1 whenever possible and otherwise the least negative divisor of y, either reaches a word exit or makes three rank contractions with endpoint rank `>p/q⁵`. This size condition holds for all sufficiently large p by the classical Burgess–Vinogradov least-nonresidue bound `q≪_ε p^{1/(4√e)+ε}`. Indeed, until a defect 1 occurs, the first two defects are `R=−p mod q<q` and `F=−((p+R)/q) mod R<R`, both positive-character. The first three orientations are `(q,1),(R,q),(qF,R)`. At the third, `b=q t₂−1`, where t₂ is the second rank, so its defect `g<qF` is `1 mod q`. If g has negative character, then `g≥2q+1`: q+1 is composite with all prime factors below q. Thus the repair r=q divides the current y and still at most halves the rank. The fourth orientation is `(Rg,qF/r)`, with `r=1` or q. At each of the four rows `ay<q⁵`, whence `t>p/(ay)>1`, with the claimed endpoint bound. This uses no cancellation estimate for any factorization.
+
+**Self-attack.** The next step can lose every possible sign on full payment. At `13784401`, the first three defects are 6,5,14. The fourth orientation is `y=84,a=65,t=2525,f=31`. But `p+af=2⁴·3³·7·47·97`, all five primes positive-character. This rules out even arbitrary refactorization at the prescribed next state 2015. And at 229849 the deterministic repair gets to rank 1 with defect 2250, not 1. Thus decreasing rank alone is not a proof.
+
+**Different failures from proper divisors (CERTIFIED, replay below).** Unlike that repair, the positive-d rule exits on all 50 controls *even with only word stops*. The three joint misses in §1 give these chains; each arrow uses the indicated divisor d of the current f. The ranks include the final word.
+
+|p|successive y|successive `(d,f)`|ranks|
+|---|---|---|---|
+|229849|23,16|(2,16)|1250,2|
+|3354649|17,12,119,16|(12,12),(7,7),(8,40)|197334,16445,14096,9116|
+|4681609|23,9|(9,18)|203550,111|
+
+For instance at 3354649 the last step has `a=2, f=40`; using 8 instead yields 16, where `a=23` exits. With full faces the first and third cases already exit at 23 and the middle case can use `17→3` via `d=3|12` and the dual face. Even *excluding* d=1, with full faces all 50 exit. Keeping only d=f misses 2521,14281,101641 despite those faces. At 2521 one actual escape is `11→108→55`, using `d=5|85` at the second step. Here divisors of the failure are not cosmetic.
+
+## 8. R2 — a square lift instead of a subfactor
+
+**PROVED, elementary.** From any negative y with `10y<p`, set
+
+    u=⌊√(p/y+2)⌋+1,    z=u²y−p.
+
+This is the positive lift of the `(y,1)` defect `−p mod y` obtained by rounding the multiplier **up to a square**. Then `2y<z≤3y+2√(y(p+2y))<p` (at `y/p=1/10`, the upper ratio is `<1`). It preserves negative sign, and the rank `⌊p/y⌋+2` at a=1 decreases strictly. Thus the lift cannot cycle and gives a new non-polynomial seed with a completely factored multiplier in `p+z=y u²`. It is not a branch visiting arbitrary parents.
+
+**Stress test (CERTIFIED).** On 322030801, the three §1 traps, both near-square flanks `40013²±840`, and `13784401,27720001,2521,21841`, no new z along this square path has a word exit with positive-character `a|u²` or any of the three face stops. Instead switch to the factor-of-defect rule at the **first** z, keeping the previous rank bound. This escapes eight of ten, including `13784401` where the repair lost all signs: `13→7299` uses u=1030, then `a=1,d=5|3410` reaches 5 and the word with a=2714. But at 2521 and 3354649 the resulting searches exhaust after 9 and 27 queue removals, respectively. It is unsafe to replace the least-nonresidue start by the new seed.
+
+**Gap and next attack.** A positive target still consistent with these tests is that from q at least one path using just `d>1` and full faces must win at every hard prime. The bound always drops, but neither a face exit at rank one nor the existence of a winning choice among siblings follows. The factorization in the fourth-row obstruction suggests studying *simultaneous* sign loss at all proper divisor siblings and earlier pivots, not strengthening the full-payment lemma at a single bad row. No general contraction-to-success theorem is claimed. F1–F4 of §6 apply: all 46 old controls plus both near-square primes and `13784401,27720001`, not composite transfers. The Legendre sign and four-specific slot are essential. Full stops still enforce the moving divisor classes at the original p.
+
+**Replay.** Same engine coverage as §6. `whole` means d=f only, `proper` d>1 including f, `all` every positive-character divisor, `words` the latter without face stops. The largest previously enqueued rank bound dominates smaller ones at a fixed y; no depth or time cutoff inside the enumeration. `repair` tests the prescribed orientations only. `square` reports the successive `(u,z)` pairs and the subsequent search from the first z.
+
+```
+ulimit -v 2500000
+timeout 115 uv run --offline --no-project --with sympy python -B scripts/z86_escape_rank.py > /tmp/esc-rank.txt
+diff -u data/z86/escape/rank.txt /tmp/esc-rank.txt
+```
