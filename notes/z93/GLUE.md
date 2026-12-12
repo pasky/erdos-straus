@@ -1,8 +1,8 @@
 ## §0
-Result: Both signs mix on inverse gluing at a prescribed prime, with even a power-large paid middle digit possible in most chunks; paired dilates give one-wing projections (§3) a separated short list (§4), and **one entire short wing plus a prefix of the other on the same pair** (§5). Label: PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit.
+Result: Both signs mix on inverse gluing at a prescribed prime, with even a power-large paid middle digit possible in most chunks; paired dilates give one-wing projections (§3) a separated short list (§4), and **one entire short wing plus a prefix of the other on the same pair** (§5). Label: PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
 Scope: Partial digits, **not** a new upper bound on λ yet. No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); later sections none.
-Triage: NULL
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 none.
+Triage: BARRIER-SCOPED (§6.2); otherwise NULL
 STATUS delta: none
 
 # Twisting the gluing, before trying to close the gap
@@ -59,11 +59,11 @@ Next take z=−u/p mod r and w=(qz)⁻¹ mod r. The choices of u and qu for X gi
 
 This is the same unweighted estimate with two further fixed translations, which commute with the smoothing translations. If an interval contains the pole it merely contributes no pair there (projective infinity is not in the output); the proof applies to cyclic intervals. It gives ≫u^(1−2δ) choices per t. This argument uses no composite-modulus expansion.
 
-**Where the joint step is missing.** At u and qu in the first proposition we have prescribed the pair of ends for −p/X mod r, not for −p/r mod X. The change between u and qu need not preserve digit cost on the latter wing. Even averaging r does not fix this immediately: ABH gives an exceptional fraction for the other wing, whereas for fixed digit bound we just bought a sparse set of pairs. Forcing both via (1) would require a correlation across *varying* inversion moduli; neither (1) nor translating by a second short unipotent at r has such a conclusion. The converse projection just proved takes a full interval Y≤qu and unrestricted unit Y, not prime r at scale u. For Y≤u, for instance, one would have to intersect the a-list with {a: −pa mod qu ≤u}, a highly tilted progression; if −p≡1 mod qu this even forces the first ordinary digit ≥q. The `WILD` §3.1 separated-modulus device is relevant here. A next test is to smooth only along translations j small both absolutely and after multiplication by p, and to bound the mass of the digit set on this progression via a Fourier-decaying measure or direct approximation avoidance. Even a successful extension to a short list would still need a genuine two-modulus correlation, not just both projections.
+**Where the joint step is missing.** At u and qu in the first proposition we have prescribed the pair of ends for −p/X mod r, not for −p/r mod X. The change between u and qu need not preserve digit cost on the latter wing. Even averaging r does not fix this immediately: ABH gives an exceptional fraction for the other wing, whereas for fixed digit bound we just bought a sparse set of pairs. Forcing both via (1) would require a correlation across *varying* inversion moduli; neither (1) nor translating by a second short unipotent at r has such a conclusion. The converse projection just proved takes a full interval Y≤qu and unrestricted unit Y, not prime r at scale u. For Y≤u, for instance, one would have to intersect the a-list with {a: −pa mod qu ≤u}, a highly tilted progression; if −p≡1 mod qu this even forces the first ordinary digit ≥q. The `WILD` §3.1 separated-modulus device is relevant here; §4 below imposes a factor 4|u that in particular excludes this example when p≡1 (4). A next test is to smooth only along translations j small both absolutely and after multiplication by p, and to bound the mass of the digit set on this progression via a Fourier-decaying measure or direct approximation avoidance. Even a successful extension to a short list would still need a genuine two-modulus correlation, not just both projections.
 
 ## 4. R1b: the simultaneous short list at a separated modulus
 
-**Theorem.** Fix 0<η<1. For some sufficiently large constant B=B(η), every sufficiently large odd prime q, and every prime p≡1 (4) with χ(q)=−1 and p>q^(4B), one can fix an integer v≤q^3300, prime to q, such that for **every** prime r∈[q^B,2q^B], putting u=vr, X=qu, one has
+**Theorem.** Fix 0<η<1. For some sufficiently large constant B=B(η)≥10⁴, every sufficiently large odd prime q, and every prime p≡1 (4) with χ(q)=−1 and p>q^(4B), one can fix an integer v≤q^3300, prime to q, such that for **every** prime r∈[q^B,2q^B], putting u=vr, X=qu, one has
 
     ≫ u q^(−1/2) choices of Y≤u, (Y,X)=1,
 
@@ -119,7 +119,7 @@ Let A be the units a mod X with a/X∈E and 1≤(−pa mod X)≤u, and C the uni
 
     |A| ≫ |E| X/q.                                                            (5)
 
-Count with d|a for squarefree d|v, ignoring units for now. Write L=X/d. The sequence to test against (0,1/q] is {−p j/L} with 0≤j<L and j/L∈E; d divides u. Use the Fourier majorant and minorant of the interval of degree ⌊q⁴⌋ (Selberg polynomials, or Vaaler's sawtooth approximation). The constant coefficient is 1/q+O(q^(−4)), and the others at frequency l differ from the interval Fourier coefficients by O(q^(−4)), by the L¹ error. Thus for q|l≠0 the cost is O(q^(−2)L) or smaller even trivially, since the interval coefficient vanishes. At other frequencies (3) gives |pl|_L>q^800. The discrete coefficient on E, normalized by L, is O_η(q^(−90)+qT²/L) by (4): replace each selected grid point by a centred cell of width 1/L, differing in union from E by O_η(qT²/L) in length. At the centred representative m of the frequency this multiplies the coefficient by sinc(πm/L)≥2/π. For B sufficiently large qT²/L≤q^(−100). Summing the coefficients therefore gives
+Count with d|a for squarefree d|v, ignoring units for now. Write L=X/d. The sequence to test against (0,1/q] is {−p j/L} with 0≤j<L and j/L∈E; d divides u. Use the Fourier majorant and minorant of the interval of degree ⌊q⁴⌋ (Selberg polynomials, or Vaaler's sawtooth approximation). The constant coefficient is 1/q+O(q^(−4)), and the others at frequency l differ from the interval Fourier coefficients by O(q^(−4)), by the L¹ error. For frequencies q|l **including zero**, use positivity, not the termwise O(1/K) errors which could total O(L/q), K=⌊q⁴⌋ (G1). The q|l part of either polynomial S± is (1/q)∑_{s=0}^{q−1} S±(y+s/q). The q translates of the half-open interval I=(0,1/q] partition the circle, so this part is 1/q ± G±(y), where G± is the periodization by the same averaging of ±(S±−1_I). Each G± is a nonnegative trigonometric polynomial of degree ≤K and integral O(1/K). Consequently its sum on y_j={−pj/L} restricted to j/L∈E is bounded above by its sum over **all** j mod L, exactly L∫G±=O(L/q⁴) because p is a unit mod L and K<L. This handles both majorant and minorant. At other frequencies (3) gives |pl|_L>q^800. The discrete coefficient on E, normalized by L, is O_η(q^(−90)+qT²/L) by (4): replace each selected grid point by a centred cell of width 1/L, differing in union from E by O_η(qT²/L) in length. At the centred representative m of the frequency this multiplies the coefficient by sinc(πm/L)≥2/π. For B sufficiently large qT²/L≤q^(−100). Summing the coefficients therefore gives
 
     |E|L/q + O_η(q^(−2)L).
 
@@ -182,7 +182,7 @@ For every integer 1≤h≤N^.01, Dirichlet approximation to hα_Y with parameter
 
     |∑_{n≤L} Λ(n)e(n hα_Y)| ≪ (L/√b + L^(4/5) + √(Lb)) log⁴(2L)
 
-for N≤L≤2N. Removing prime powers and partial summation therefore give |∑_X e(X hα_Y)|≪N^.96. Erdős–Turán gives unnormalised interval discrepancy O(N^.99) for {X α_Y} on these primes, using PNT for their count. The same discrepancy bound holds **with weights f_X−m_X relative to their total** by (6) (apply the positive-weight discrepancy inequality separately only if each Fourier bound is available; alternatively use the following direct positive-weight comparison).
+for N≤L≤2N. Removing prime powers and partial summation therefore give |∑_X e(X hα_Y)|≪N^.96. Erdős–Turán gives unnormalised interval discrepancy O(N^.99) for {X α_Y} on these primes, using PNT for their count. For the signed weights f_X−m_X use the following positive-weight comparison.
 
 More explicitly, take a fixed large R and build the real set E of §3 through denominator N^.001 with the two dilations 1,q. Its measure is ≥N^(−.001) by taking R large, and it has O_R(q N^.002)≤N^.003 intervals by construction. To avoid any signed discrepancy issue use the positive weights
 
@@ -215,7 +215,77 @@ Apply the positive-weight discrepancy comparison in §5.3 with Y replaced by dY 
 
 **Remaining tie.** The other end of the long wing would bring frequencies e(h p X⁻¹/(qY)) with inversion modulo the varying qY; (6) pays only for additive frequencies. And a rare large even digit still defeats a total bound, whereas boundedness of every odd digit is unnecessary. The present theorem does not force low total even-digit sums. No conclusion for λ≤3 follows, even if those sums could be made logarithmic.
 
-## 6. Screens
+## 6. R1c: a resonance of the weighted inverse estimate
+
+This concerns a possible **method**, not an obstruction to short words. Even imposing (7) and many prime factors on Y cannot give (6) for inverse phases in place of additive ones at an arbitrary prescribed scale.
+
+**Example (relative to the lower linear sieve, PNT, Dirichlet).** Let q grow through odd primes and N=q^A for fixed A≥10000. Take an integer t∈[N^3.2,2N^3.2] congruent to 1 mod 4, a nonresidue mod q, with no prime factor ≤2N. Indeed fix a single such residue class mod 4q and apply the lower linear sieve with level N^2.5 and sieving limit 2N; divisibility counts have remainder O(1) for each squarefree modulus coprime to 4q and we omit the primes dividing 4q. The level ratio tends to 2.5, and the total error O(N^2.5) is negligible against ≫N^3.2/(q log N). Now take arbitrarily large primes p congruent to t modulo 4q and every positive integer ≤3N⁹ with all prime factors ≤2N (one admissible class modulo the lcm). In particular χ(q)=−1.
+
+Consider Y∈[N⁸,2N⁸] products of 100 distinct primes in [N^.08,2^.01 N^.08]. There are N^(8−o(1)) such Y by PNT. All but O(N^7.7) satisfy (7): otherwise Y divides tc+l for 0<|c|≤2q N^7.5, 1≤l≤N^.1. None of these integers vanishes, and each has N^o(1) divisors. For X prime in [N,2N] we have
+
+    e(p X⁻¹/Y) = e(−t Y⁻¹/X) e(t/(XY)),                   (8)
+
+inverses taken modulo the respective denominators. In particular the second factor is 1+O(N^(−5.8)). Put f_X(Y)=(1+cos(2πtY⁻¹/X))/2 on units and zero otherwise. The real part of (f_X−m_X)e(−tY⁻¹/X) has mean 1/4+O(1/X) over Y mod X by complete additive orthogonality. After centering these bounded real variables, CRT gives second moment O(N) for the sum over X averaged over Y∈[N⁸,2N⁸]: off-diagonal endpoint errors total O(N⁴/N⁸). Thus except on O(N⁷ log²N) integers Y the real part of the corresponding sum in (8) is ≫N/log N. So (6) can fail at inverse frequency **one** even on almost all of the indicated smooth family passing (7). This is not a counterexample to the particular bounded-digit weights or to changing scales.
+
+### 6.1. All four ends and a compulsory large **paid** digit
+
+More strongly, this construction is a counterexample to **total cost from the same-pair constraints on a fixed scale**, not just to Fourier cancellation. Keep any Y above, any d≤N^.06, D=dY or qdY, and X as above. Write s=(−p/D mod X), b=(−p/X mod D). We have the exact equality
+
+    b/D = (X−s)/X − t/(XD).                                                   (9)
+
+Indeed p≡t modulo XD, so CRT gives this modulo 1, and the right side is strictly between 0 and 1 since t<D. Thus (X−s)/X is a convergent of b/D, by error <1/(2X²), and lies **above** it. The next ordinary digit is even-indexed and ≥D/(tX)−2 ≫ N^3.8. In particular these actual negative glues, regardless of which D is needed, cannot have logarithmic length. Yet whenever the X wing has all ordinary digits ≤M, the D wing b/D has digits O_M(1) through preceding denominator X−1: indeed k‖kb/D‖≥1/(M+2)−k²t/(XD) for each 1≤k<X. (The last error is k²t/(XD).)
+
+This is nonvacuous **including** the inverse D prefix. In the family of Y above, discard those failing (7), and those failing (6) at any dY, d≤N^.06, for either guess of §5.4 with the nonexceptional restriction. The latter discards O(N^(8+.12−.7)) integers, applying (6) up to 2N^(8+.06) for each d. Thus almost every Y in this family passes both tests. For each such Y the additive large sieve argument of §5.4 selects some d and ≥N^.99 primes X with the whole X cost controlled and the inverse D prefix through N^.001 bounded. Equation (9) then gives **both ends** of the long wing on the same pair, and still a single unavoidable payment ≫N^3.8. The argument is relative to §5.4's inputs. Other scales, nonsmooth moduli and λ(p) itself are not addressed by this counterexample.
+
+### 6.2. Even with **least** nonresidue q: a power of q is compulsory on a fixed asymmetric box
+
+A stronger cost obstruction uses a different p. Fix a sufficiently large prime q, N=q^A with fixed A≥10000. Take arbitrarily large primes p congruent to 1 modulo **all** integers ≤3N¹⁰ coprime to q, but in a fixed nonsquare class mod q. These exist by Dirichlet and have **least nonresidue exactly q**, by reciprocity and the 2-adic condition. For **every** coprime pair
+
+    2≤X≤2N,     N⁸≤D≤N⁹,    Q_D=q^ord_q(D)≤N³,
+
+the D wing costs ≫N in HJ length, regardless of sign. In fact put b=−p/X mod D. Then D/Q_D divides Xb+1, so b/D+1/(XD) is a rational strictly between 0 and 1 of denominator at most X Q_D. This upper approximant is a convergent, and the next digit is even-indexed and at least D/(X Q_D²)−2. For D≤M in this range, the excluded D with Q_D>N³ number at most M/N³, since they are all multiples of the same power. More precisely an O(log q) cost at such a cut would require Q_D ≫ √(D/(X log q)) by the same test. This obstruction also allows X to be divisible by q. It is not a fixed-scale lower bound on λ itself.
+
+**Compatibility with the selection hypotheses.** Put Q=q^(⌈.2 log N/log q⌉), Y=(Q/q)V, with V coprime to q and N⁸≤Y≤2N⁸. Then α_Y=j/Q−1/(QV) modulo 1 with q∤j, since p≡1 mod V but p is not 1 mod q. Thus (7) holds: for l≤N^.1 the distance is at least 1/Q−l/(QV)≫N^(−.201). There are ≫N^(8−.201) such Y, so the O(N^(8+.12−.7)) exceptional count from §6.1 does not exhaust them. Apply §5.4 to a surviving Y, obtaining again a full bounded X wing and the inverse D prefix for ≥N^.99 primes X with D=dY or qdY, d≤N^.06. Here Q_D≤N^.261; the large payment applies in every case. This time the obstruction holds at the least q and the exceptional-set comparison does not require smooth V. The explicit test shows why a product density argument at a fixed scale must retain the freedom to enter substantially higher q-powers or change scales.
+
+## 7. Factorized inverse-phase estimate, with the precise weight limitation
+
+**Lemma (relative to finite-field Weil and Vaughan's identity).** For Y as in §6 (product of 100 distinct primes in [N^.08,2^.01 N^.08]), **any** integer a coprime to Y and **any** real α, for an absolute κ>0,
+
+    |∑_{N≤X≤2N prime} e(α X + a X⁻¹/Y)| ≪ N^(1−κ).                              (10)
+
+There is no dependence on the height of a. This is the elementary factorized-modulus van der Corput argument; no novelty claim. In particular for either p≡t or unrestricted p>Y it applies with a=hp and 1≤|h|<N^.08. The contrast with §6 is exactly the weight f_X(Y)−m_X, not just the presence of the additive phase in (10).
+
+**Proof.** First on any subinterval of an interval of length L≥N^.49 (L≤3N), the corresponding sum on integers coprime to Y is ≪ L N^(−κ₀) for some absolute κ₀>0 even if a is merely nonzero modulo **one** prime s|Y. Write the exponential as a product of the additive phase and 100 CRT factors, one per prime w, with local numerator a times the inverse of Y/w mod w. Set the value of each local factor at nonunits to 1 so it has modulus one, at initial cost O(L N^(−.08)+1) with an absolute constant from the number of primes.
+
+Difference successively by the 99 primes other than s, using shifts wj, 1≤j≤H=⌊N^.01⌋ at the w step. Namely the squared absolute sum normalised by L² is ≪1/H plus the average of absolute normalised shifted correlations, by averaging H translates of the zero-extended function and Cauchy (the enlarged support length is ≤2L). Each such step removes the w factor, even if it is already a product of prior translates, and the linear additive phase becomes constant at step one. The final correlations on an interval of length at most L have phase mod s given by a nonzero constant times
+
+    ∑_{ε∈{0,1}^99} (−1)^|ε| / (x + ∑ ε_i w_i j_i).
+
+Except for O(1/H) of all shift tuples, the poles are distinct mod s: each collision fixes one coordinate mod s and H<s. The modified values at poles cost O(L/s+1) with a large absolute constant. On full periods the rational Weil bound is O(√s) due to the simple poles (not an Artin–Schreier difference plus a constant); the leftover costs ≤s. Thus the average of absolute normalised correlations is O(1/H+s^(−1/2)+s/L). Iterated Cauchy/Jensen at the preceding stages gives the asserted saving, however small.
+
+Apply Vaughan's identity at both cutoffs N^.2 on [N,2N], also with any upper endpoint in this range. The Type I sums have outer m≤N^.4 and inner lengths ≍N/m before endpoint truncation, with possible log weights handled by partial summation; the inner coefficient is a m⁻¹ mod Y. Restrict factors to units since we are evaluating Λ on units. Type II has m,n>N^.2; partition dyadically, denote the longer scale by M≥c√N, the other by V≤C√N, MV≍N. Coefficients in both types are ≪N^o(1) by the divisor bound. Cauchy over m costs M N^o(1) in the squared bound. Opening the inner square, the diagonal costs O(MV N^o(1)), and each of O(V²) off-diagonal m-sums has inverse coefficient a(n⁻¹−n′⁻¹), nonzero at some s|Y since |n−n′|<Y, n≠n′. The additive phase remains linear and endpoint restrictions give intervals. Use the integer bound at L≍M and absorb divisor and logarithmic losses. This proves power saving for Λ, then (10) after removing prime powers and partial summation. ∎
+
+Thus the inverse end by itself, or against an arbitrary **additive** twist, really has small Fourier coefficients on these moduli. Even adding (7) for the other end would only give a density statement counting X *without the short-row restriction*. The positive-proportion strategy for total cost cannot be deduced from this cancellation: §6.1 applies on the very same moduli.
+
+## 8. Separate p-scale test
+
+For p≤q^C the natural target is O(log p) with an absolute constant (or O_C(log q)). In §1 the twist charges no extra exponent on top of the unsigned gluing; §2 warns that an empty-chunk proof is unavailable. Here is another way to get genuinely short prescribed pieces in that regime, **not** to cross the critical interval.
+
+**Proposition (relative to Weil).** At every sufficiently large prime p, take any X≍p^.05 and any unit s mod X, 1≤s<X. There exists Y∈[p^.8,2p^.8] with χ(XY)=−1, −p/Y≡s mod X, such that b=(−p/X mod Y) and its inverse a mod Y both give fractions b/Y,a/Y with ordinary digits bounded by an absolute constant through preceding denominator p^.01. One may for example take consecutive Fibonacci numbers X,s, making the entire short wing bounded as well. This does not require the BK input or either pointwise preprint.
+
+Indeed, for Y≡−p/s mod X,
+
+    b/Y ≡ −s/X − p/(XY),       a/Y ≡ X Y⁻¹/p − X/(pY)          (mod 1),
+
+with inverse on the right mod p, by reciprocity. Choose one ordinary fundamental interval from a fixed bounded alphabet stopping at denominator p^.01 (first crossing), of length ≍p^(−.02). The first real phase sweeps ≍p^.15 periods with derivative ≍p^(−.65); take a preimage interval where its value mod 1 lies inside the middle half of the fundamental interval, of length ≍p^.63. Restricting to the progression gives ≍p^.58 terms. To put the second phase in the same cylinder, test X Y⁻¹/p in its middle half. With either prescribed sign of χ(Y) the main term is ≍p^.56 and the error O(√p log² p): complete the progression interval in its running index, and the target interval in F_p, using Fourier coefficient ℓ¹ norms O(log p) in normalised convention. The nonconstant frequencies give Kloosterman sums and their quadratic twists after the affine change to Y (Weil, including one-frequency degeneracies). The correction X/(pY) is negligible. This proves the claim; all glues have central digit ≥2, though it need not be uniquely largest.
+
+**Scope and next test.** Neither §8 nor §5.4 implies a numerical improvement for λ. Already for these particular bounded ends a crude bound from y=|k b|_Y and the two prefix tests is only c≤Y/p^.02 for an uncontrolled ordinary digit c, multiplied by O(log p) digits, much worse than `WILD`. For §1 with threshold T=p^((1−η)/2) this crude cap is p^η. To get O(log p) by that gluing one needs *one* χ-negative glued point with
+
+    ∑_{i even, T≤x_{i−1}≤p/T} c_i ≤ C log p,
+
+not an absolute cap on every digit. Large odd digits may be useful. In particular in the convergent description a forced huge approximant **above** the input consumes this budget, as in (9); one below does not. A next test is to force an approximant from below near the entire missing scale and bound the residual even sums on both adjacent transitions. Merely forcing a polynomial-size odd digit inside the gap is not enough. This approach and (10) make no use of a critical-window assertion from a preprint.
+
+## 9. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
