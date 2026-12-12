@@ -4,11 +4,11 @@
 Result: Final for R1–R3. No proof of ES. Exact METHOD-CX: share-letter transfer closure from p+1 seeds is bad-only at
         322030801 (§9), explained by an elementary sign-flip lemma; I/II feedback identities and a forced-factor
         routing lemma (§11) with an e₀-slice failure census. §§1–2, 10 are credited re-encodings (DK, PARITYF, ET).
-Label: PROVED (elementary) for §§1–2, 9.2, 10, 11.1–11.3; CERTIFIED as stated (single engine) for §§6, 9.3, 11.4;
+Label: PROVED (elementary) for §§1–2, 9.2, 10, 11.1–11.3; CERTIFIED as stated (lane engine, independent Astra replays per reports) for §§6, 9.3, 11.4;
        Assessment for §§3–4, 8, 12.
 Scope: Nothing here proves ES for any prime outside known classes. No relaxation/family is claimed as ES.
 Review: Astra hostile R1 `data/z89/xreview/REVIEW_PROOF_ASTRA.md` (13c11caa0, fixes §0.1); Astra hostile R2
-        `data/z89/xreview/REVIEW_PROOF_R2_ASTRA.md` (31f0eb253, fixes §0.2); R3 (§12, m=1 re-check) unreviewed
+        `data/z89/xreview/REVIEW_PROOF_R2_ASTRA.md` (31f0eb253, fixes §0.2); R3 `data/z89/xreview/REVIEW_PROOF_FINAL_ASTRA.md` (f42267fd4, fixes applied incl. §12)
 Triage: METHOD-CX (sign-flip lemma + 322030801 closure) / NULL otherwise
 STATUS delta: none (FRONTIER §6 one-liner proposed in §12)
 ```
@@ -49,7 +49,7 @@ x | p+y and y | p+x, with m = (p+x+y)/(xy).
   N=(mp+1)/4 and δ ≡ −1 (mod e), i.e. a=δ, b=1 in the e-slice criterion (`FRONTIER` §1).
 * m ≡ 1,2 (4) give nothing **for the two scripted tests** (mp+1 ≡ 2,3 (4)); other DK slices (4|u, 4|v) can still fire
   there (§0.1: p = 17, (3,4,2)). **Numerator 8:** the same with 8 | m, resp. m ≡ 7 (8) and 8 | my−1;
-  the latter needs e = m ≡ −p (8), i.e. **p ≡ 1 (8)** (at p ≡ 5 (8) I1_8 is empty by congruence).
+  the latter needs e = m ≡ −p (8), i.e. **p ≡ 1 (8)** (at p ≡ 5 (8) the scripted m ≡ 7 I1_8 subclass is empty by congruence).
   So on these lines "where 4 enters" is: m ≡ 4 (8) (odd C); m ≡ 3 (8); **and m ≡ 7 (8) with 4 ∥ my−1** (R1b repair:
   m ≡ 7 alone does not separate 4 from 8). gcd: at prime p, g = gcd(x,y) divides p; g = p is impossible (x = pr, y = ps gives mprs = 1+r+s ≤ 3rs), so g = 1. The two-divisibility converse (x | p+y, y | p+x ⇒ point) needs gcd(x,y) = 1; at composites (F3) the
   decider does not impose coprimality, correctness is by the exact-fraction check.
@@ -137,8 +137,7 @@ t = 2 can be good through DK's 4|u / 4|v Type II slices (cell (2,0,3)). The R2a 
 p = mxy − x − y (length-3 words plus the boundary letter 1). Edges: two words share an outer letter value L, so that
 p+L = o(mL−1) = o′(m′L−1) refactors one integer, or share the middle letter, so that mp+1 refactors. *Good* means
 the code produced an explicit ES identity (4|t, 4|tu−1, 4|tv−1, 4|u, 4|v; formulas from DK Cor 1.2 / Thm 4.5) **and
-checked it in exact rationals**. The supplied seeds are the words with x = 1, i.e. divisors of p+1. These are the only
-words available for every p without factoring a further shifted integer.
+checked it in exact rationals**. The supplied seeds are the words with x = 1, i.e. divisors of p+1. These are a particular choice, not all automatic seeds.
 
 **9.2 Sign-flip lemma (PROVED, elementary; prior art `notes/z83/ES_JUGULAR.md` §5: (tu−1)v ≡ u (mod p) gives the word
 sign (uv/p) directly, also on the boundary, which handles both edge types; the code checks only outer-letter pairs, first
@@ -152,7 +151,7 @@ excludes only transfers keeping the relevant factors of positive character; a 2-
 word to move to by 2-adic data) need not preserve sign and is not excluded. (Same-middle-letter
 edges flip by ((mx−1)(mx′−1)/p), a product of two divisors of mp+1; same conclusion with "divisor" in place of "letter".)
 
-**9.3 Exact computation (CERTIFIED as stated: complete enumeration of length-3 words, x ≤ √p+2; single engine).**
+**9.3 Exact computation (CERTIFIED as stated: complete enumeration of length-3 words, x ≤ √p+2; independent Astra replay, including the three m=1 extensions).**
 
 | p | p mod 840 | q | words | good | seeds | good seeds | reached | good reached | good unreached |
 |---|---|---|---|---|---|---|---|---|---|
@@ -221,7 +220,7 @@ By the sign-flip lemma (§9.2) and Lemma CT, no *multiplicative* combination of 
 constructions from residue data are not excluded; R2 review). A hit must use a nonresidue
 prime from a *fresh* factorization. The only unconditional forced supply I find is §11.1(d)'s twin for Type II: **if
 (p/e) = −1 for a prime e ≡ 3 (4), then N_e has an odd number (≥ 1) of nonresidue prime factors** ((N_e/p) = (e/p) =
-(p/e)). Such e exist for every non-square p. Let e₀ be the least one.
+(p/e)). Such e exist for each prime p here by CRT and Dirichlet (take e ≡ 3 mod 4 in a nonsquare class mod p). Let e₀ be the least one.
 
 **11.3 Attack: route the forced factor ℓ | N_{e₀} into a firing slice.**
 * *Lemma (PROVED, scoped to **later** Type II indices).* Along its own Type II progression e_j = e₀ + 4ℓj, j ≥ 1, the factor ℓ is never ≡ −1 (mod e_j) by
@@ -237,14 +236,14 @@ prime from a *fresh* factorization. The only unconditional forced supply I find 
   single Type I test; elsewhere it needs a cofactor in a prescribed class.
 
 **11.4 Pressure test of the e₀-slice (CERTIFIED as stated; `scripts/z89_proof_e0.py 840 2000000`, exact ratio-set
-test, single engine).** Among the 4519 𝔐-primes below 2·10⁶, the e₀ Type II slice fires at 3660 and **fails at 859**.
+test, independently reproduced by Astra).** Among the 4519 𝔐-primes below 2·10⁶, the e₀ Type II slice fires at 3660 and **fails at 859**.
 The first failures are (p, e₀) = (1201,11), (2521,11), (2689,19), (3361,11), (3529,19), (5569,19), …
 So the forced nonresidue ℓ sits in N_{e₀} but is not usable there in about 19% of hard primes. **Killed as a forcing step
 for the e₀-slice alone**: parity forces existence of ℓ but not its class mod e₀. Rescue at earlier indices or in Type I
 is not excluded (both R2 counterexamples above); the census does not measure it.
 
 **Verdict R2b.** I/II feedback is exact but it transports only residue data (p²−1, small primes) or one forced
-nonresidue whose class is unconstrained. No new forcing step. (A two-forced-nonresidue CRT meeting test was proposed and is not pursued: it is again one
+nonresidue whose class is not fixed: for forced odd ℓ one has (ℓ/e₀) = (−e₀/ℓ) = (p/ℓ) = (ℓ/p) = −1, not necessarily ℓ ≡ −1 mod e₀. No new forcing step. (A two-forced-nonresidue CRT meeting test was proposed and is not pursued: it is again one
 exact divisibility event per pair, with no forced lift; it would need **distinct** ℓ's, since a repeated ℓ needs a lift
 mod 4ℓ².)
 
@@ -252,18 +251,16 @@ mod 4ℓ².)
 ## 12. R3 — search for a different global mechanism: none found (Assessment, with exact kills)
 
 No proof of a forced simultaneous lift for any pair; per steering I did not run further CRT checks. Candidate global
-mechanisms considered this round and why each dies:
+mechanisms considered this round and what remains missing:
 * **Twisted length polynomial** P_p(z) = Σ_A (A/p) z^{r(p/A)} (P_p(1) = 0, P_p′(1) = M₁ of §8.3). ES ⟸ the z²+z³
-  coefficients are not those of a pure-residue configuration. Finitely many evaluations or L-value identities cannot
-  isolate low coefficients of a polynomial of degree ≍ log p with polylog low mass. Killed (structural, not computed).
+  coefficients are not those of a pure-residue configuration. **Correction (R3 review):** the degree is p−1, not logarithmic: HJ remainders strictly decrease so r≤A, with equality at A=p−1 (all 2s). One exact evaluation at 2p+1 would recover all coefficients by balanced digits since each has absolute value ≤p−1. I found no efficient evaluation or forcing law.
 * **Pigeonhole / Thue for Type I** (4abk ≡ 1 (p), e = (4abk−1)/p | a+b). Exact: e < 4abk/p, so boxes with abk ≤ p
-  (Thue/Minkowski scale) reach only e = 3. A general slice needs abk ≈ ep/4. No lattice controls e | a+b there.
+  (Thue/Minkowski scale) reach only e = 3. A general slice needs abk ≈ ep/4. I found no lattice argument forcing e | a+b there.
 * **Numerator lift** 4/p = 4m/(pm) with a word of pm having middle letter 4m. Exact: pm = 4muv−u−v ⟺ p = 4uv−(u+v)/m,
   which is Type II with k = 1 again (re-encoding, killed).
 * **Reduced forms / Heegner points of disc −4p** (A ≡ −1 mod B for some form [A,B,C], 4 | B): this is the tie again,
-  and the power-size count is B3, already in FRONTIER §3 (Heegner/CM equidistribution). Killed by prior art.
-* **Minimal-counterexample descent across primes:** p ∉ V (§10) gives no smaller prime outside V, because V-classes of
-  modulus > p act on p as exact equations. No map found.
+  and I found no bounded-multiplicity detector connecting the power-size count to the sparse hits (compare FRONTIER §3 B3).
+* **Minimal-counterexample descent across primes:** I found no map from p ∉ V (§10) to a smaller prime outside V. Large moduli alone do not rule one out.
 
 **Lane verdict (Assessment).** ES remains open. Durable outputs:
 * the exact share-letter transfer graph, with the sign-flip lemma (§9.2) and the seed-closure refutation at 322030801 (§9.3);
