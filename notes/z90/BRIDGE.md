@@ -1,6 +1,6 @@
-Result: At a prescribed large hard prime, a longer progression forces actual signed prime divisors near p^.49 with part of the complementary class, but not the complete class. Label: PROVED rel. Dirichlet GRH, PNT, elementary square sieve, Brun–Titchmarsh, Weil, Vaughan, second derivative and Vaaler as specified in §§2,5–7; §8 cutoff extension CONDITIONAL on EPC; Assessment of transfer; finite tests EVIDENCE
-Scope: §5 supplies ≍log³Q sign-compatible replacement digits at each of ≫Q/log Q eligible q, not the original digit q|p+4eb². §7 gets actual divisibility by changing sizes, without forcing 4eb|qR+1. No conditional proof of eventual ES.
-Review: §§1–6 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_OPUS.md`, reviewed 799336ecb, R1–3 wording fixes incorporated); §§7 onward none
+Result: For every sufficiently large prime p≡1 (8), ≫p^.48998 levels e have an actual prime q in (p^.49,2p^.49], (p/q)=−1, qR|p+4eb², but the A-class qR≡−1 is imposed only mod 4bW≤4T¹³ (T=p^(1/10000000)), leaving e/W≥p^.49/T²⁴ unpaid (§7). Label: PROVED rel. Dirichlet GRH, PNT, elementary square sieve, Brun–Titchmarsh, Weil, Vaughan, second derivative and Vaaler as specified in §§2,5–7; §8 cutoff extension CONDITIONAL on EPC for shifted dyadic reciprocal and inverse-square phases as specified there, using Selberg's sieve; Assessment of transfer; finite tests EVIDENCE
+Scope: §5 supplies ≍log³Q sign-compatible replacement digits at each of ≫Q/log Q eligible q, not the original digit q|p+4eb². §7 gets actual divisibility by changing sizes, without forcing 4eb|qR+1. No conditional proof of eventual ES. R2a: common-conductor support, packet and cotangent bounds PROVED (rel. PNT, Pólya–Vinogradov, and for §10's small eigenvalues Dirichlet GRH); no Rayleigh lower bound from full failure.
+Review: §§1–6 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_OPUS.md`, reviewed 799336ecb, R1–3 wording fixes incorporated); §§7–9 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R1C_OPUS.md`, reviewed f1b05e8f0, RC1 incorporated); R2 unreviewed
 Triage: NULL pending transfer
 STATUS delta: none
 
@@ -211,3 +211,103 @@ Use the elementary Selberg upper-bound sieve on these m with squarefree weights 
 **Quantified opening, then stop R1.** There is genuine fixed-p room to impose auxiliary congruences: e.g. (7.1) allows any W prime of size through `T⁴`, bW is paid, and one still gets `≫p^.48998` actual e. But `h=e/W≥Q/T^24` is left, and *all* exact static payments on these labels combined cost at most `p^(.021+o(1))` pairs for fixed b,R. No relative-density argument on this supply can do the job. At the shorter original e-scale the conditional logarithmic test crosses the size threshold but not the interval or class. These are different conclusions, neither an implication to eventual ES. Repeating the same discrepancy analysis with smaller errors is not a promising next round.
 
 **R2 candidate (not proved).** Reverse the direction of GRH: from simultaneous misses try to manufacture an odd Dirichlet character obstruction at *one common conductor*, rather than ask for prime distribution on a bespoke locus. For an odd common M and each `k|M`, `k≡3 mod 4`, `k<p`, lift the divisor residues of `(p+k)/4` to the units mod M by full inverse image (use just the preimage of the residue set, not arbitrary integer divisors mod M). A miss makes this set disjoint from its negative, so its indicator minus the reflected indicator is a nonzero odd function. The precise contradiction to target is a unit odd vector in this group algebra with Rayleigh quotient ≥1/2 for the symmetrized average of translations by primes `l∤M` weighted by `log(l) w(l/Y)`, `Y=C log²M`, fixed smooth nonnegative w in `(1/2,1)` with positive integral and sufficiently large absolute C. Indeed all eigenvalues on the odd subspace have absolute value <1/2 by the very same GRH explicit formula as §2, uniformly for large M (imprimitive factors deleted). The new step would have to be a **joint** lower bound for that quotient from the arithmetic of misses, not an any-order inverse claim at a single k (`Z52D_FOURIER.md` §§3.4–3.6). First hostile test: compute the lost correlations on projecting to nested moduli and the cross terms between incomparable k. A prime l dividing one row gives no translation control on the others, and mere oddness supplies no large quotient. A fixed M or a proof using only small prime factors is not proposed. This is a direction for an attempted contradiction, not an additional distribution hypothesis.
+
+## 10. R2a. Primitive support under arbitrary cancellation
+
+Fix a prime p≡1 (4). Use an odd common conductor M coprime to p, and any family of rows `k|M`, `k≡3 (4)`, `k<p`. Write `X_k=(p+k)/4`, `V_k={a mod k : a|X_k, a>0}`. A Type II miss at k says `V_k∩(−V_k)=∅`: opposite divisors give the positive split of `k/(pX_k)` (`Z52D_FOURIER.md` §1). On a miss let `f_k=1_{V_k}−1_{−V_k}`, inflated to `G_M=(ℤ/M)^×`; `||f_k||²=2|V_k|/φ(k)` in uniform probability. Norm alone is **not** a translation correlation.
+
+**A common phase fixed by p (PROVED).** All rows satisfy `f_k(x)=f_k(c/x)` for `c=p/4 mod M` by pairing complementary divisors, even when some residues occur many times. Thus `f̂_k(χ)=χ̄(c) conjugate(f̂_k(χ))` with the conjugated-character Fourier convention. All nonzero contributions at a given χ are collinear over ℝ, not necessarily of the same sign. Every real χ with `χ(c)=−1` disappears from **every** row. In particular at forced k, `(p/k)=−1`, the odd Jacobi character at k is absent, not a witness. This differs from the signed exponent-box kernel in `Z52D_FOURIER.md` §3.2; here the ordinary divisor support (or its multiplicity function) is paired before taking powers.
+
+**Cross terms (PROVED).** Let `P_c` hereafter denote conditional expectation to modulus c, `Π_d=Σ_{c|d} μ(d/c) P_c` the primitive projector at d. For `c|k` put `n_{k,c}(x)=#{a∈V_k:a≡x (c)}−#{a∈V_k:a≡−x (c)}`. With `T_l f(x)=f(lx)` for a unit l, `g=(k,k′)`,
+
+    ⟨f_k,T_l f_{k′}⟩ = φ(g)/(φ(k)φ(k′)) Σ_{x∈G_g} n_{k,g}(x)n_{k′,g}(lx).
+
+Indeed the two lifts are independent conditional on the common digit by CRT, and the conditional means are `φ(g)n/φ(k)` and its analogue. At primitive d the cross term vanishes unless `d|g`; then take the Möbius combination of the right side evaluated at c|d in place of g. In particular coprime rows do not exchange any mass. For a single miss the fraction of energy pulled back from modulus `c|k` is at most `2|V_k|φ(c)/φ(k)` by bounding the absolute counts. This last estimate need not be summable over many rows and does not survive division by the norm of an arbitrary cancelling combination.
+
+**Rectangle lemma (PROVED).** Let `F=Σ_k α_k f_k`, coefficients arbitrary, and `g_d=Π_d F`, read on `G_d`. Let `s_d` be the size of the union of the images of `±V_k` in `G_d` over the rows with `d|k`. For `d>1` one has
+
+    ||g_d||₁ ≤ 2^ω(d) √(s_d/φ(d)) ||g_d||₂.                         (10.1)
+
+In particular every Fourier coefficient has this upper bound. This is relative to the **projected norm**, even if the Gram matrix of the rows is singular. To see it, rows with `d∤k` contribute no primitive coefficient. The sum of the others conditioned to d, say h, is supported on at most s_d points. The primitive projector is the product over primes r|d of `I−P_{d/r}`. Given the lower digits `mod d/rad(d)`, the top digits are independent uniform on their local fibers (size r or r−1), and each factor subtracts the mean in one coordinate. Form a random rectangle by taking two independent copies of each top digit given the same lower digits. Write Δ for the alternating sum on its `2^ω(d)` corners with initial sign positive. Then `Δh=Δg_d`, and the conditional expectation of this sum given the first corner is g_d there. Also `E|Δg_d|²=2^ω(d)||g_d||²` because any two different corners have at least one independently resampled coordinate with zero conditional mean. The probability of a nonzero difference is at most `2^ω(d)s_d/φ(d)` by the support of h. Jensen then Cauchy–Schwarz proves (10.1).
+
+**What a common-conductor argument would have to produce.** Take `Y=C(log M)²`, C fixed positive, a fixed nonnegative smooth w compactly supported inside `(0,1)` with positive integral, and average `(T_l+T_l^*)/2` over primes l∤M with probability weights proportional to `log(l) w(l/Y)`. Call this operator P. For any fixed δ,η>0, uniformly for `d|M, d≥M^δ, s_d≤d^(1/2−η)`, as M grows,
+
+    ||P g_d||₂ = o(||g_d||₂).                                        (10.2)
+
+This statement is **unconditional**, relative to PNT, and applies even to signed combinations of the actual rows. Let `j=⌊log(d/2)/log Y⌋`, so products of j test primes are below d. For the complex average λ(χ) of χ(l), before taking real parts, the mean of `|λ|^(2j)` over characters modulo d is at most `j! (O(log Y/Y))^j`: equality of two products modulo d entails integer equality, only permutations count, and the largest prime weight is `O(log Y/Y)` by PNT (discarded primes cost `O(log M)`). The bound is `d^(−1/2+o(1))` or smaller, uniformly since `log d ≍ log M`. Thus the number of characters with `|λ|≥ε` for fixed ε>0 is `≤d^(1/2+o(1))`. By (10.1) those characters take at most `d^(−η+o(1))` of the primitive energy. Let ε decrease after M grows. This proves (10.2).
+
+For `1<d<M^δ` the smoothed explicit formula under Dirichlet GRH bounds every odd eigenvalue in absolute value by `O_w(δ/√C)+o(1)`: use the conductor d, not M, for the primitive character and charge the other excluded primes `O(log M)` before normalization. If `log M≫log p` then `s_d≤2τ(M)max τ(X_k)=M^o(1)`; more generally this holds whenever `log M/(log p/log log p)→∞`. Thus the Rayleigh quotients on the entire row span then tend uniformly to zero relative to GRH, by taking δ arbitrarily small. The structural restriction here is (10.2), not this GRH consequence. Compared with the direct GRH upper bound `O_w(1/√C)`, it works even for small fixed C. To try to contradict GRH at fixed large C by forcing a positive constant Rayleigh quotient, the large-d sector must escape the sparsity estimate, or the argument must force a correlation already on some small conductor. For any fixed δ and η and M large, the former requires an individual row with `|V_k|≥d^(1/2−η)/(2τ(M))` at a contributing `d≥M^δ`; just producing many different rows with nonzero projections does not suffice. This is about the indicated vector strategy only, not a necessary condition for ES.
+
+## 11. Actual cross terms: shared divisors and the complement
+
+The phase constraint of §10 admits a concrete test where the *whole packet* misses and includes forced rows. Let `D=p^(3/4)`, `H=⌊log p⌋`, use `D<d≤2D`, `d≡3 (4)`, and all `k=dh` for `h≤H`, `h≡1 (4)`. Put `M=d·lcm(h)` over those h, so `log M≍log p` by the elementary Chebyshev bound, and take P as in §10. In this section abbreviate `X_{dh}` to `X(h)`. No divisibility between h and d is assumed or excluded.
+
+**Packet lemma (PROVED rel. PNT, divisor bound, Pólya–Vinogradov for the sign count).** At every sufficiently large fixed p, outside `o(D)` choices of d, *all* these rows miss. For all `l=1` or primes l tested by P, their cross terms are **nonnegative** and exactly
+
+    ⟨f_{dh}, T_l f_{dh′}⟩ = 2/φ([dh,dh′]) ×
+        (# {a|X(h) : la|X(h′)} + 1[h≠h′] # {a|X(h′) : la|X(h)}).
+
+Nevertheless `|⟨F,PF⟩|=o(||F||²)` uniformly for every combination in this packet. One may require `(p/d)=−1` on `≫D` such d: by reciprocity and Pólya–Vinogradov on this progression roughly half qualify. In particular every square h in these packets gives a forced row, including h=1. These are simultaneous misses at growingly many rows, **not** at all k, and give no evidence for ES failure.
+
+*Proof.* Take all integers `1≤l≤L=C′(log p)²` coprime to d (C′ fixed large enough for Y). We show that for almost all d, if `x|X(h)`, `x′|X(h′)`, and `x′≡σ l x mod d` with σ=±1 then σ=+1 and either `x′=l x` or `X(h)/x=l X(h′)/x′`. Indeed both x,x′ small (≤ their respective square roots) give the first alternative immediately since `L√p=o(D)`. Both large give the second by the complement involution modulo d.
+
+For the mixed case write `x=a` small and `x′=X(h′)/b` large with b small. Then `x′=j d+σ l a`, `0≤j≪p/(bD)`. Zero gives exact equality. Otherwise
+
+    p = 4σ l a b + d(4bj−h′),     a | 4bj−h′+h.
+
+The divisibility follows by reducing `p+dh` modulo a and using `(a,d)=1`. The coefficient of d is nonzero (else p divides a product of smaller factors). If the right side of the divisibility were zero then `4bj≤H` and `p+dh=4σ l a b` would be too small in absolute value. Thus each b,j leaves `p^o(1)` choices of a, and these fix d. In the other mixed case `x=X(h)/a` large and `x′=b` small, write `l x=j d+σ b` with `0≤j≪l p/(aD)`. For j positive use
+
+    l p = 4σ a b + d(4aj−l h),     b | 4aj−l h+l h′.
+
+Again the coefficient cannot vanish, and vanishing of the integer on the right would give `a≤l H/4`, `l(p+dh′)=4σ a b`, impossible. These two counts together exclude `≪p^(1+o(1)) H² L² /D=o(D)` values after summing h,h′,l, both signs and the small denominator b or a. No independence of rows or of their actual factors was used.
+
+At l=1 this excludes opposite residues even mod d and proves injectivity within each row. Each exact positive equality also gives the congruence modulo `g=(dh,dh′)` since `X(h)≡X(h′) mod g`. Both equalities can occur together only when h=h′, when they are equivalent. Thus CRT gives the formula including its factor two for the reflected copies. For h≠h′ a direct equality uses `a|(h−h′)`; the complementary one has the same restriction on the smaller complementary divisor. In particular Gram entries can be positive just from endpoints, but both translated terms for prime l are zero unless `l|X(h)X(h′)`.
+
+Finally for these unit primes the total logarithmic weight of the union of such prime divisors has mean `O(H log L+HL/D)` over d (sum over h,l, noting `l∤h` when l is a unit modulo M, so at most `D/l+1` choices of d). This is `o(log²p)`. For all but `o(D)` d the fraction of total operator weight is therefore o(1) by Markov and PNT; Cauchy–Schwarz bounds the contribution of *each* such translation by `||F||²`. This step also holds for arbitrary complex coefficients and does not divide by a Gram lower bound. ∎
+
+## 12. Change direction: project a long progression onto one small d
+
+Here there is **no** cost of taking the lcm of h. We push even rows whose modulus does not divide the testing conductor down to d. We can compute the entire pooled vector rather than estimate its odd norm. Use divisor **multiplicity**, not support, and fixed `δ>0`, `d≡3 (4)`, `d→∞`, `d≤p^(1/2−δ)`. Take `c=p/4 mod d` and all `k=dh≡3 (4)` in `(p/2,p)`. There are `H+O(1)` rows, `H=p/(8d)`. Put
+
+    F(x) = H⁻¹ Σ_k Σ_{a|X_k} (1[a≡x (d)]−1[a≡−x (d)]),    x∈G_d.
+
+This is the sum of the signed **pushforwards** (each divisor contributes one, with no division by the fiber size). With counting rather than probability norms for this paragraph:
+
+**Cotangent law (PROVED, elementary + PNT for the translation weights).** Uniformly in p,d,
+
+    ||F − B||₁ ≪ d/√p,         B(x)=b(x)+b(c/x),        b(x)=(π/d)cot(πx/d).
+
+If the row k=d misses, `c≠−1` (else X_d and 1 are opposite), so `||F||₂≫1`. Nevertheless for P as in §10 at `M=d, Y=C log²d`,
+
+    |⟨F,PF⟩| / ||F||₂² ≪_w log³(2Y)/Y + d/√p.                         (12.1)
+
+This accounts for all primitive conductors and their overlap for this vector. No cancellation conjecture on shifted divisors is needed.
+
+*Proof.* Pair divisors at `√X_k`, counting each square midpoint with half weight before adding the reflected term. For each `a≤√(p/2)`, `(a,d)=1`, `a|X_k` is one class of h modulo `4a` since `dh≡−p mod4a`, already imposing `h≡1 (4)`. Restrict further by `a²≤X_k`. Its count is `H W(a)/a+O(1)`, where W is the fraction of the real k interval `(p/2,p)` satisfying that restriction. W decreases from 1 through `[√(3p/8),√(p/2)]` to zero, and midpoint corrections cost O(1) per a. After normalization and pairing, the total rounding cost in ℓ¹ is `O(√p/H)`. The unweighted signed sum of `1/a` in classes ±x is exactly b(x) by the partial fractions for cotangent. The difference on inserting W is `O(1/√p)` per x by summation by parts (partial sums of the difference of class indicators are bounded by 1). Reflection permutes the units. This proves the norm estimate. At x=1 we have `b(1)=1+O(d^(−2))` whereas `b(c)≥−1/2` unless `c=−1`; this gives the lower bound. Also `|b(x)|≤1/min(x,d−x)` for `1≤x<d`. Cut b and its reflected copy at distance `Y²` from the endpoints **in their respective arguments**. The deleted ℓ² norm is `O(1/Y)`, the retained ℓ¹ norm `O(log(2Y))`, and the entire ℓ² norm `O(1)`. For large d each pair of units can be connected by at most one forward prime l≤Y, of weight `O_w(log(2Y)/Y)` by PNT. Apply this bound to the retained vector, and contractivity to the errors. ∎
+
+The shared inversion phase is thus visible in the leading term at every fixed p. It is not created by simultaneous misses. On a miss no divisor cancels its opposite **upstairs**, but taking this first moment downstairs erases that distinction. In particular a strategy using just the many small conductors in this particular projection would have to manufacture correlations not present in the exact kernel.
+
+## 13. R2a pressure tests and next question
+
+**EVIDENCE (one lane, exact factorization and incidence checks; floating FFT, optimization and error sizes).** Replay separately:
+
+    (ulimit -v 1200000; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 80 uv run --offline --no-project python -B scripts/z90_bridge_spectrum.py)
+    (ulimit -v 1200000; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 timeout 80 uv run --offline --no-project python -B scripts/z90_bridge_spectrum.py --packet)
+    (ulimit -v 1200000; timeout 60 uv run --offline --no-project python -B scripts/z90_bridge_pool.py)
+
+Take `M=45045`, all indicated k coprime to the input n with `k<n`, keeping exactly the misses at k. There are 24 possible k. The test P uses `Y=round(4 log² M)=459` for illustration, not a GRH constant, `w(t)=exp(1−1/(4t(1−t)))` on `(0,1)` and zero elsewhere (smooth to the boundary; the tabulation does not use (10.2)). The script expands each **unit-normalized** row in all 17280 Fourier coordinates and checks the common phase (on coprime divisors for composite n) and real-negative vanishing. For each panel take medians over inputs with a nonempty family: `N` is the number of such inputs, `G` the squared norm of the sum divided by row count, `low` its energy fraction at primitive conductors `d≤√M`, `diag` the mean of the individual prime correlations, `sum` the actual Rayleigh quotient of the sum, `span` the maximum quotient over all linear combinations by the Gram pencil (discard eigenvalues below `10^−10`).
+
+    panel                    N        G      low      diag       sum     span
+    F4 star                 14    1.962     .750    −.0068    −.0085    .0510
+    F4 G-star               38    1.982     .735    −.0055    −.0061    .0425
+    F2 R8                   12    1.646     .679    −.0028    −.0053    .0409
+    F3 composite           271    1.293     .889    −.0107    −.0145    .0219
+    F1 nearby odd squares   64    1.991     .785    −.0085    −.0121    .0584
+
+F4, F2, F3 are the files in `data/z58/screens/`; 14 composites have no eligible miss. F1 uses the first three lists with repetitions, replacing each n by a nearby odd square coprime to M (start at `floor(√n) OR 1` and increase the root by 2 as necessary). All their rows miss and no row has `(n/k)=−1`; e.g. at `332929` the unit rows for k=7 and 63 even coincide. At primes, the forced-only restriction gives a nonempty family on 10/14, 27/38 and 9/12 respectively, with median sum quotients `−.0066,−.0049,−.0060`. No 8/p claim follows. At `31121` (`Z52D_FOURIER.md`'s any-order control, not a test of k=43 here), using only `k>√M`, there are 11 missed rows and the span maximum is `.0211`. The panels are **not** known failures of ES and most include successful rows omitted from the calculation.
+
+**An entire packet, not a postselected miss set.** At `M=20295=9·5·11·41`, `Y=393`, `p=3153419441929`, all twelve rows miss; `123,451,615,2255,4059,20295` are forced. `G=1.41086`, `low=.65367`, with fractions `.06527,.02206,.00229,.13850,.13127,.05588` at `d=3,5,9,11,41,123` respectively. The actual sum quotient is `−.00761`, the forced-only quotient `.00223`, and the two span maxima `.06450,.02069`. For comparison the full odd operator maximum is `.28811`. The nearby square `3153426572521` also misses all twelve; `low=.65888`, sum `−.01329`, span `.05922`. This detects real overlap and small-conductor support but no favorable coherent prime correlation. It is not a test at a hypothesized globally bad p.
+
+**Arithmetic checks.** At `8813281`, for d=43,103,211,431 the §12 pooled divisor counts agree entrywise with the hyperbola progression formula using exact endpoints; the ℓ¹ errors divided by `d/√p` are `.625,.835,1.617,1.860`. Of 400 consecutive d≡3 (4) starting near `p^.75`, 397 satisfy the §11 no-opposite, injectivity and direct/complement count checks at the tested translations (1 and unit primes through 19); 3 do not. This checks examples, not the asymptotic exceptional bound.
+
+**What survives.** The escape from §10 most worth testing is to keep a genuinely small d and project *many* larger rows without paying their lcm. The unweighted multiplicity first moment in §12 cannot do this: opposite divisors at different rows cancel after projection regardless of misses. Next test the centered second moment on d, subtracting the cotangent term before projecting. For `k=dh` write `z_h(x)=Σ_{a|X_k}(1[a≡x (d)]−1[a≡−x (d)])`. A concrete diagnostic is the prime-translation trace `Σ_h ⟨z_h−B,P(z_h−B)⟩` relative to the centered energy, expanded before projection by pairs of divisors of **one** `X_k`. A negative term at `a≡−l b (d)` is not forbidden by failure: only `a≡−b (dh)` is. The open question for this direction is whether incorporating the h-component of the pair can enforce an excess over the square controls without putting all h back into the conductor. One must distinguish a correlation due merely to shared integer factors (as in §11) from one due to actual simultaneous failure. No inverse theorem or contradiction to a standard input is asserted here.
