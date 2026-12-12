@@ -1,7 +1,7 @@
 ## §0
 Result: At every large hard p, force strict chains of Type I rank drops through pairwise coprime negative cofactor supports (§10); any global-minimum payment on all but at most six of the h+1 right endpoints per chain must split both sides (§11; asymptotic only, astronomically large p).            Label: PROVED (rel. Burgess, Mertens, PNT, Weil–Estermann and the elementary WILD §7.1 continuation; §7 also lower linear sieve; §§10–11 Burgess, Mertens, PNT and Bourgain–Garaev Thm 8) + CERTIFIED finite checks
 Scope: At fixed sufficiently large hard p, separate coordinates (tail interval at h=2 or interior points); the descent trap is for a specific prime and specified moves. §§8–9 force small signed ranks and exact Type I solutions on specified families only. §§10–11 are real rank drops on selected rows, not a decrease of the best global upper bound. §§12–14 characterize only the positive-charge split (13), including unrestricted companions. No simultaneous exterior-pair or general ES theorem.
-Review: cross-model §§1–3 (`data/z88/xreview/REVIEW_OVERLAP_OPUS.md`, W1–W2 wording fixes applied); §§4–7 (`data/z88/xreview/REVIEW_OVERLAP_R1B_OPUS.md`, independent §§5–6 replay, N1 notation fix applied); §§8–9 (`data/z88/xreview/REVIEW_OVERLAP_R2_OPUS.md`, independent symbolic recipe and factor-set replay, R2-1 scope clarified); §§10–11 (`data/z88/xreview/REVIEW_OVERLAP_R2B_OPUS.md`, R2b-1 precision applied); §§12–14 none
+Review: cross-model §§1–3 (`data/z88/xreview/REVIEW_OVERLAP_OPUS.md`, W1–W2 wording fixes applied); §§4–7 (`data/z88/xreview/REVIEW_OVERLAP_R1B_OPUS.md`, independent §§5–6 replay, N1 notation fix applied); §§8–9 (`data/z88/xreview/REVIEW_OVERLAP_R2_OPUS.md`, independent symbolic recipe and factor-set replay, R2-1 scope clarified); §§10–11 (`data/z88/xreview/REVIEW_OVERLAP_R2B_OPUS.md`, R2b-1 precision applied); §§12–14 `data/z88/xreview/REVIEW_OVERLAP_R3_OPUS.md` (independent enumeration and R3-1 correction below)
 Triage: METHOD-CX (§5); BARRIER-SCOPED (§13); NULL for ES overall; no novelty claimed for finite congruence families
 STATUS delta: none
 
@@ -324,7 +324,11 @@ This produces an actual exit, *without* making b a successful Type I endpoint, w
 
     k>0,     k L | g J.                                            (13)
 
-Indeed `k t` and L have product dividing `X'=gJt` and sum `u C`, a Type II hit. The denominators are `X', u p X'/(kt), u p X'/L`. If `(L,up)=1` (as in §10), this product condition is exact for integrality of **these two proposed denominators** when k>0. Indeed integrality forces `L|X'`, hence `(C,L)=1`. Then `kt+L=uC` gives `(kt,L)=(kt,u)=1`, and `kt|N=pu+L` gives `(kt,p)=1`. Thus `kt|X'` too. Not every possible split or route through a different denominator is tested. For k=0, (12) gives `L=uC`, `J=vB`, so the original and companion rows both already pay. A negative k gives no positive split by (13).
+Indeed `k t` and L have product dividing `X'=gJt` and sum `u C`, a Type II hit. The denominators are `X', u p X'/(kt), u p X'/L`. If `(L,up)=1` (as in §10), this product condition is exact for integrality of **these two proposed denominators** when `k>0` and `p∤k`. Indeed integrality forces `L|X'`, hence `(C,L)=1`. Then `kt+L=uC` gives `(kt,L)=(kt,u)=1`, and `t|V` with `BV=pu+L` gives `p∤t`. Thus `kt|X'` too when `p∤k`.
+
+> **Correction (z88 Opus R3-1):** `kt|N` cannot be assumed here. With the same coprimality and `k>0` but `p|k`, integrality requires and suffices that `(k/p)L|gJ` by cancelling one p in the first proposed denominator. Here `p∤uC` by `kt+L=uC`, so `p∤X'`. This gives a Type I branch outside (13): e.g. `p=193, b=3, d=5, V=29, L=10, u=1, B=7`, with `g=1, d'=29, J=50, v=145`, gives `k=193`, `C=5607`, `4/193=1/1450+1/50+1/27985`. The following classification concerns (13) only.
+
+Not every possible split or route through a different denominator is tested. For k=0, (12) gives `L=uC`, `J=vB`, so the original and companion rows both already pay. A negative k gives no positive split by (13).
 
 **All compatible collisions.** Keeping the original `(B,L,u)` fixed, a companion (not necessarily distinct) satisfying (13) exists iff
 

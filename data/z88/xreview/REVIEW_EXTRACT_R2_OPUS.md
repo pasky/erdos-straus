@@ -70,7 +70,7 @@ author's per-allocation check).
 * Scope: §0 correctly says supply of near negative divisors, "not the final payment"; the 1299601 example shows the
   supplied rows can all fail, so nothing here approaches ES; the every-p statements are only the supply count and the
   rigidity bound.
-* **User context (abstracts only, not audited):** §§9–10 use no GRH and are Type I, so no dependence on the Type II
+* **Context from the main GPT assistant (landing pages only, not audited):** §§9–10 use no GRH and are Type I, so no dependence on the Type II
   search-depth result under GRH (2612.00768v1); nothing in §§9–10 relies on a prescribed-c-kernel theorem (2612.00589v2).
   The §6 non-reliance sentence does not cover §§9–10; **optional:** repeat a one-line non-reliance/credit statement there,
   since §10's "request `D|Y` in advance" is a prescribed-factor device of the kind the second abstract may address. I could
