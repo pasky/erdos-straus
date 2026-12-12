@@ -1,0 +1,11 @@
+# z94 UNORTHODOX — Astra cross-lab review
+
+**ACCEPT with minor fixes as Assessment / NULL only.** Authoritative `notes/z94/UNORTHODOX.md` at `f49b600606091fe5ad36b042272f591ede445c24`; script unchanged since `c23cee9b3`. No new theorem, barrier or STATUS delta. Keep the withdrawals.
+
+**§1 passes. Fix the citation (L13):** Elsholtz–Tao Prop 1.6 is odd-square vanishing, not this parametrisation. Cite `Z62_INVERSEF.md` Thms 3.1–3.2 or ET §2, (2.1)–(2.2), (2.13)–(2.14), Props 2.2, 2.6 (`sources/lit2026/audit-elsholtz-tao-1107.1010.txt`). For reduced `k/N=1/u+1/v`, write `(u,v)=g(a,b)` with coprime a,b. Then `kgab=N(a+b)` gives `ab|N, k|a+b`; conversely take `g=N/(ab)·(a+b)/k`. II uses `N=x, (y,z)=p(u,v)`; `k≤a+b≤N+1` implies `3k≤p+4`, so the II loop suffices. In I, `p∤yz` forces `p|4x₁−1`; conversely `N=x₁` is prime to p and `(a+b)/k≤(p+5/k)/4<p`, so indeed `p∤uv`.
+
+**Script check passes as scoped.** Replayed `scripts/z94_unorthodox_kform.py 600` via offline uv: zero mismatches. Independently enumerated sorted triples by factoring `(hy−B)(hz−B)=B²`, `h=4x−p, B=px`, for `p/4<x≤3p/4`, and matched the normalized pairs in range to fresh divisor enumeration. Both flags true at all 51 primes; 664 I and 336 II triples. The I cutoff misses 39 triples, e.g. `p=101,k=451,(26,876,1150188)`, not an existence mismatch. No check above 600. L22 could say “covers all sorted triples” since the loop allows one extra y endpoint without explicitly testing `z≥y`.
+
+**§2: tighten the residual wording.** Replace “each reduced to” with “I found no way past B2”; no general reduction is shown. Specify least positive inverse representatives, `r>0, 4|r, r|α+1` for the two-factors-`<p` (★) test. Say “I did not control the carry,” not an inherent limitation of polynomial methods (finite-field functions admit interpolation).
+
+**Earlier drafts only:** `c23cee9b3` square sterility fails at `p=13,k=3,x=4,(a,b)=(1,2)`; complementary II at `p=17,k=3,x=5,(1,5)` has `a+b=2k`. At `4d4455775`, restricted Chevalley excludes a singleton, not divisibility (`x−y` on `{0,1,2,3}²` over F₅ has four zeros); the valid cubic count was already z52 `BRAINSTORM/z52_deep_thin_pointwise_opus.md` Lemma 2.1(c). None is a live objection to the pruned result.
