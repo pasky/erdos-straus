@@ -53,7 +53,7 @@ disproof, so there is no CLAIMED item.
 * Degeneracies:
   * nᵢ=0 means the two other coordinates have a fixed ratio;
   * Cᵢ=0 means eᵢ∈span(U,n), i.e. Rᵢ/(U·R) is fixed.
-  
+
   Both are correct. ✔
 * `solve` is complete on each line. It takes a and b over all divisors of the two smallest |Cᵢ|, gets the third
   coordinate from n·R=0 with n_k≠0, and then checks divisibility, coprimality, payment, and the unit-fraction sum by
