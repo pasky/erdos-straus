@@ -4,7 +4,8 @@ Scope: No implication to eventual ES; a pointwise way of checking proposed radic
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
 Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
 Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified)
+Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; polynomial-size smooth multipliers amplify this cost to any fixed power of the least nonresidue. Label: PROVED (elementary, PNT, Burgess as scoped)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); none §§12–13
 Triage: NULL
 STATUS delta: none
 
@@ -261,3 +262,53 @@ Indeed take the product set S of `{1,q,q⁻¹}` over prime occurrences q in **pX
 ```
 (ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z91_height_split.py >data/z91/height/split.txt)
 ```
+
+## 12. R2b: force all choices above a cutoff
+
+Write χ for the character mod p, ℓ for its least negative input (an odd prime). Keep p fixed. At *any* odd negative prime R<p take the conductor t=bR with b positive, `χ(b)=+1`, `bR≡3 mod 4`, `bR<p`. Then `X_t=(p+bR)/4` has negative sign. A successor means **any** prime `r` of negative sign appearing to **odd** valuation in `X_t`. There is at least one. Under a full failure every such prime satisfies the actual budget condition below; it need not be itself 3 mod 4. We need to distinguish supply of new primes from forcing payment. `notes/z80/ES_JUGULAR.md` §3 has a two-prime trap when one tests just p+R; `notes/z83/ES_JUGULAR.md` §1 gives saturation on allowing arbitrary composite divisors. Neither sort of reachability by itself gives ES.
+
+**Growth lemma (PROVED rel. Mertens and PNT).** Fix `1<α<√exp(1)`. Let `H=⌊ℓ^α⌋`. For every `R<p/H`, as ℓ tends to infinity, at least
+
+    (1−2 log α−o(1)) H/4
+
+different b≤H have the following property simultaneously. Every successor is >H and **no** successor can serve two of these b. In particular this gives a superlinear number in ℓ of distinct forced negative primes above H from ℓ itself (use the Burgess least-nonresidue bound in §1). There is no assumption of a fixed small nonresidue.
+
+*Proof.* Take b of the requisite class mod 4. Delete b if a negative prime r≤H divides b or `p+bR`. Each prime `ℓ≤r≤H` deletes at most `2H/(4r)+O(1)` candidates (when r=R the second test is empty). Sum using Mertens and `π(H)=o(H)`. Every remaining b is positive in sign, not just free of a small subset of possible negative factors. A common successor divides `R(b−b′)` and cannot divide R. ∎
+
+**Necessary price at every forced occurrence (PROVED).** Put `v=v_r(X_t)` and `L=pX_t/r^v`. If r has order 2d mod t with `r^d=−1` then `v<d`. More fully there are no `1≤j≤v` and `u,w|L` with `r^j u≡−w mod t`. This follows by the exact denominator test at the same t; no cofactor is transferred between children. On a prime level every negative prime divisor has such a d by reciprocity. On a composite level the even order by itself would *not* suffice.
+
+## 13. R2b: amplifying a stall into a valuation bill
+
+**Lemma (PROVED rel. Bertrand and PNT; unreviewed).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
+
+    c ≫ min(√ℓ, (ℓ²/log p)^(1/3)).
+
+In particular no choice of the private primes can keep the chain confined to `[p/C,p)` for fixed C when `ℓ²/log p→∞`. This is a prime-only, positively divided rule, not arbitrary composite reachability. It does *not* say an ES miss forces such confinement. The following valuation mechanism was motivated by the forced prime powers in `notes/z87/SIBLINGS.md` §10; here the multipliers are different.
+
+*Proof.* Assume ℓ large and `c<√ℓ/1000`, or we are done. Choose a prime `16c<M<32c`, put `Y=ℓ/(2M)` (so Y≫c with ample absolute margin). For any visited Z and `1<D<ℓ` we may take `b=D−a_D`, where `a_D=p/Z mod D` in `[1,D)` since Z,p are primes ≥ℓ. The quotient is ≥R, hence
+
+    a_D ≤ p/Z + D(Z−R)/Z.
+
+At R take `a=a_M≤c`. Thus `N=p−aR` is strictly positive and below p. At **any** visited Z with `p≡aZ mod M` and `R≤Z≤R(1+1/(4Y))`, we have
+
+    n | p−aZ   for every integer 1≤n≤Y.
+
+Indeed use D=Mn, for which the displayed upper bound is ≤c+M/4<M. This locks the least residue to a itself; the argument does not require n coprime to M.
+
+For each prime `Y/2<e≤Y` choose an integer `Y/4≤u<Y/2` prime to M such that `b=eu−a` is supported below ℓ. To see it, take the least power of two v≥Y²/ℓ, allowing 1, and impose `eu≡a mod v`. We have `v≤max(1,2Y²/ℓ)≤Y/16` for large ℓ; the interval gives at least three consecutive choices in that progression, so avoid M. Now `0<b/v<ℓ`. Put `d=eu`. This d can be far above ℓ; both **coprime** components are covered by the lock. Also `(d,M)=1`, `e∤a`.
+
+Starting at `Z₀=R` the lock forces `d|p−aZ_i` and gives the legal quotient
+
+    Z_{i+1}= Z_i + (p−aZ_i)/d,       p−aZ_{i+1}=(p−aZ_i)(d−a)/d.
+
+This works through `⌊Y/(64c)⌋` steps: each increment is positive and ≤`8cR/Y²`, so we stay in the indicated interval. The quotient is itself a visited prime since it has a visited divisor ≥R and is <2R. The congruence mod M persists by invertibility of d. Each step removes exactly one e-adic valuation of `p−aZ_i`, hence **the same initial N** is divisible by `e^⌊Y/(64c)⌋` for every such e independently. Taking logs gives `log p ≫ Y²/c ≫ ℓ²/c³`, as claimed. ∎
+
+**Power amplification (PROVED, elementary given the lock).** For any fixed `A>0` allow the same rule with `d≤ℓ^B` for a sufficiently large constant B depending on A. Then for some δ>0 depending on A, either `c≥ℓ^δ` or `log p≥ℓ^A` at sufficiently large ℓ. Thus when ℓ exceeds a fixed positive power of log p, a suitable polynomial family forces a power-sized contraction in ℓ.
+
+Choose a fixed odd squarefree m with `m/(2φ(m))>A+4` (Euler product). Put `δ=1/(20φ(m))`. Suppose `c<ℓ^δ`, take M and the lock as before, and put `L=⌊ℓ/(2M)⌋`. Choose x between `ℓ^(1/(2φ(m)))` and twice this quantity divisible by `2mMa`, possible by size. Take
+
+    d=a(x^m+1)=a ∏_{j|m} Φ_{2j}(x),   b=d−a=a x^m.
+
+All factors shown in d are ≤L eventually by degree (a≤c), and pairwise coprime: every prime dividing the product of cyclotomic factors is prime to 2m and sees a unique multiplicative order 2j, and cannot divide a. Also `(M,d)=1`. Both b and d are supported below ℓ and `d≤ℓ^B` for `B=m+2`. In the lock interval the same iteration works through `⌊d/(8Yc)⌋` steps, because each increment is at most cR/d. Any prime of x+1 is absent from b; its valuation in N therefore pays at least one per step. Hence `log p≫d/(Yc)≥ℓ^(A+2)` eventually. This is a fixed-degree construction, not a uniform assertion as m grows.
+
+**Missing inference.** This forces motion to a lower scale, not a payment. Both §§12–13 work on soluble inputs too. Only the exclusion of the exact signed ratios in §12 uses failure; no lower bound for R above the resulting cutoff follows from that exclusion. In particular taking R=ℓ at the start is consistent with the estimate. The pressure is on a *stall high up*, not on all chains. F1–F4: the prime sign and least nonresidue have no square analogue; the growth claims do not make a numerator-8 inference or imply a hit on any composite or prime zero panel. Only the exact `pX_t` payment uses numerator 4. No denominator from another shift is used to pay it.
