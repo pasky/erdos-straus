@@ -1,7 +1,7 @@
 ## §0
-Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation. Label: PROVED elementary (§1 minors, §4 split and converse); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
+Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation; §§6–7 give necessary factorial-block conditions for a signed carry minimum and partial exits; §§8–10 limit simple complementary descent and transfer some of the first unmatched charge directly to length three. Label: PROVED elementary (§1 minors, §4 split and converse, §§6–10 algebra, standard five-slice input `DEDEKIND_ES.md`); EVIDENCE (§10 example); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
 Scope: A construction of a free digit of size ≍N^(.1−ρ) with other cost O_M(log p+N^ρ); not a length bound or record, nor ES. §1 identifies a C-vector quantifier step in the printed proof of Shk Prop.35 that cannot be instantiated as written; it does not show any stated lemma, proposition or theorem of Shk/Zh false.
-Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 none. R1b: PROVED elementary necessary conditions at a global minimum, not a proof of payment.
+Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1B_OPUS.md` at 25312ec5a (W3, O1–4 incorporated); §§8–10 none.
 Triage: METHOD-CX (specific triple strategy)
 STATUS delta: none
 
@@ -98,7 +98,7 @@ has positive ℓ-valuation iff k(ℓ,d)≤T, by Legendre's formula or the produc
 
     K ≤ [−M]_V     if [−M]_V < q,
 
-where brackets denote the positive residue. In fact take k=[−M]_V, H=(p+V)/M, d=(M+k)/V and F=dH−1=(p+kH)/V. Then χ(F)=χ(kH/V)=χ(M)=−1 and k(F,d)≤k by pd+k=FM. In particular if K>T, the d=1 product has no negative prime factor and for every V≥K all negative divisors of p+V must avoid the entire last interval of K−1 classes mod V. The latter condition applies far outside the original factorial range. It is not a pooling of primes of different shifts. What is missing is still a force for the stipulated carry.
+where brackets denote the positive residue. In fact take k=[−M]_V, H=(p+V)/M, d=(M+k)/V and F=dH−1=(p+kH)/V. Then χ(F)=χ(kH/V)=χ(M)=−1 and k(F,d)≤k by pd+k=FM. In particular if K>T, the d=1 product has no negative prime factor and for every K≤V<p all negative divisors of p+V must avoid the entire last interval of K−1 classes mod V. The latter condition applies far outside the original factorial range. It is not a pooling of primes of different shifts. What is missing is still a force for the stipulated carry.
 
 A different exit is available before K=1: at any such row with 4k|H put e=H/(4k), so p+4e k²=VF with F=4ekd−1. Then p+V=HM, so X=keM has 4X−p=V and k+M=dV. Consequently the remaining two denominators are pdX/k and pdX/M (Type II, cf. `notes/z79/LOWER_TAIL.md` §1).
 
@@ -112,14 +112,70 @@ A different exit is available before K=1: at any such row with 4k|H put e=H/(4k)
        S ≤ s,       [p]_V = S u v,       1≤u,v≤s/S,
 
    with the equality over integers. More precisely, for *every* splitting P+s=S A B into two negative factors A,B after removing S, u=[A]_V, v=[B]_V. Such a split always exists on a marked row. In particular P itself is unmarked when K<q (as always). The condition includes the private cofactor through the forced remainder [p]_V, not just a count of primes on the block.
-3. For each j≤R let s_j be the first index ≥0 with j|P+s_j. If K+R<q then all rows s_j are unmarked. More generally, over each run of marked indices [l,r]⊆[1,R], the Z-smooth part of `(P+r)!/(P+l−1)!` divides the product of `[p]_{K+s}` there and is at most `r!/(l−1)!`. In particular if such a run starts at 1 then **P is divisible by lcm(1,…,r)**: for each j≤r the only possible first multiple is at 0. This forces r≪log P. This uses all the indices; a total number of small factors alone would miss the first-multiple constraint.
+3. For each j≤R let s_j be the first index ≥0 with j|P+s_j. If K+R<q then all rows s_j are unmarked. More generally, over each run of marked indices [l,r]⊆[1,R] with K+r<q, the Z-smooth part of `(P+r)!/(P+l−1)!` divides the product of `[p]_{K+s}` there and is at most `r!/(l−1)!`. In particular if such a run starts at 1 then **P is divisible by lcm(1,…,r)**: for each j≤r the only possible first multiple is at 0. This forces r≪log P. This uses all the indices; a total number of small factors alone would miss the first-multiple constraint.
 
-*Proof.* The first claim about V<K follows from §6. For a negative divisor F of p+V write g=gcd(V,F+1). With d=(F+1)/g one has −pd≡V/g mod F. Therefore K≤V/g. If V even, p+V is odd and g≥2. If 3|V, V<3K, every negative divisor must be 1 mod 3. Multiplying a negative prime by any positive prime of the row then forces that positive prime to be 1 mod 3 as well. If necessary take V<p in these uses: for p≡1 (8), q≤√p+1 by the elementary division of p by q (or use K≤q−1 and −1 a square: writing p=aq+b with b<q and q>√p gives a,b of positive character, contradiction). Thus 3K<p for p≥17.
+*Proof.* The first claim about 1<V<K follows from §6. At V=1 a negative divisor F of p+1 would already have k(F,1)=1. For a negative divisor F of p+V write g=gcd(V,F+1). With d=(F+1)/g one has −pd≡V/g mod F. Therefore K≤V/g. If V even, p+V is odd and g≥2. If 3|V, V<3K, every negative divisor must be 1 mod 3. Multiplying a negative prime by any positive prime of the row then forces that positive prime to be 1 mod 3 as well. If necessary take V<p in these uses: for p≡1 (8), q≤√p+1 by the elementary division of p by q (or use K≤q−1 and −1 a square: writing p=aq+b with b<q and q>√p gives a,b of positive character, contradiction). Thus 3K<p for p≥17.
 
 For s≤R and any negative divisor M, §6 forces `[M]_V≤s` since `[−M]_V=V−[M]_V` and V>1, gcd(V,M)=1. This alone rules out s=0. All primes ≤Z are positive since Z≤K<q. Starting at A, multiply in the primes of S one at a time, retaining a negative divisor of the actual row. Its positive residue is always ≤s, and **cannot wrap** since sZ≤K<V. Thus S[A]_V≤s; likewise S[B]_V≤s. Existence uses χ(P+s)=χ(V)=+1 and the even positive multiplicity of negative occurrences on a marked row. Now S u v≤s²/S<V so no wrap in the complementary multiplication either. Each j≤R is Z-smooth and s_j<j, proving the last assertions by multiplication over rows. The lcm bound follows since every entry of binomial row r divides this lcm (each prime-power floor difference is 0 or 1), and the largest entry is ≥2^r/(r+1).
 
 **Constructive reading (nonvacuous even if K=1).** Replace K in items 2–3 by *any trial lower bound* T with 2≤T≤q−1, R²<T. A violation produces an explicit negative F with charge <T: take a negative divisor M with `[M]_V>s` from the row (one exists by the no-wrap proof), then apply §6 with k=V−[M]_V and d=(M+k)/V. For a first-multiple violation at s_j, one need only start with a negative prime of that row and successively multiply by the prime factors of j, stopping at the first such residue. In particular at V=T the single marked row already gives a strict decrease. This does not iterate automatically because the resulting charge does not necessarily index a marked row. Example by substitution: at p=229849, q=23 (`notes/z86/WILD.md` §1), T=20, j=2, s=1, V=21, the negative prime 127 divides p+V=229870 (χ(127)=−1 by Euler's criterion). Its residue is only 1, but 254 gives residue 2, producing H=905, k=19, d=13, F=11764 with 13p+19=254F. In fact j≤R and a starting residue ≤s give j·s≤R²<T, so this single small-multiplier step with s≥1 cannot reach residue V−1 or k=1; continued descent is essential.
 
-**A genuine exit at the first two charges, but not a general descent.** For k=2, d even would give k(F,d/2)=1, and for d odd the factors F,M of pd+2 are odd. If F≡7 mod 8 then 8|H and §6 pays. If F≡3 mod 4, reciprocity gives χ(F)=(−2d/F)=(−2/F) since F≡−1 mod d; hence only the 7 mod 8 case occurs. For F≡1 mod 4 we have H=2h with h odd, and χ(F)=(2/F)(−1/d)=(−1/h), so h≡3 mod 4 is necessary. For d=1 the complementary factor M is also eligible; as p+2≡3 mod 8 and both negative factors must be 5 or 7 mod 8, one pays. For other odd d the complement M≡−2 mod d need not be eligible. The first unmatched branch already includes d=3, F≡17 mod 24, M≡13 mod 24. This is a residue possibility, not a claimed failure at K=2.
+**Exit at charge 1 and in several charge-2 branches; one odd-d branch open.** For k=2, d even would give k(F,d/2)=1, and for d odd the factors F,M of pd+2 are odd. If F≡7 mod 8 then 8|H and §6 pays. If F≡3 mod 4, reciprocity gives χ(F)=(−2d/F)=(−2/F) since F≡−1 mod d; hence only the 7 mod 8 case occurs. For F≡1 mod 4 we have H=2h with h odd, and χ(F)=(2/F)(−1/d)=(−1/h), so h≡3 mod 4 is necessary. For d=1 the complementary factor M is also eligible; as p+2≡3 mod 8 and both negative factors must be 5 or 7 mod 8, one pays. For other odd d the complement M≡−2 mod d need not be eligible. The first unmatched branch already includes d=3, F≡17 mod 24, M≡13 mod 24. This is a residue possibility, not a claimed failure at K=2.
 
 **Gap and screens.** The factorial conclusion is one-sided: a long run of *marked* rows would cost a large lcm, but an unmarked row does not itself pay. Negative sign supply somewhere below q (`COVER` §1) does not give such a run about K. Conversely K=1 is itself an exact solution route; no uniform bound of one is proved. F1: no negative F at squares with Jacobi on units. F2: the boundary word uses the five-slice theorem for 4 only and the direct payment requires 4k|H, not 8k|H. F3–4: no claims on composites or a fixed ES line. The proof does not pool private factors; neither the signed prefix nor a smooth threshold forces a split by B4. No census; the example can be replayed by integer multiplication and `pow(127,114924,229849)==229848`.
+
+## 8. R1c. Switching without throwing away the complementary factor
+
+Fix a §6 witness with 1<k<q, d≥2. The usual exit if V=1 is immediate here: M=d−k is a negative divisor of p+1. Otherwise minimize the new charge over **all** divisors of M+1 at the negative complement M. There is an exact quadratic limit for any strict decrease:
+
+    k(M,d′)<k, d′|M+1  ⇒  V≤(k−1)².
+
+Indeed assume V≥k (else the bound holds), so M=dV−k≥V; equality would imply V=k and V|p, impossible. Write b=(M+1)/d′, k′=k(M,d′). Since p≡−V mod M, b k′≡V mod M. Put b k′=V+jM with j≥0. Since b≤M+1 and k′<k≤V we have j<k′. Now b divides V−j, so t=(V−j)/b is a positive integer. Reducing dV−k+1 modulo b shows that w=(k−1−jd)/b is integral. Thus
+
+    d′=dt−w,    k′=t+j d′=k−1+t−(b+j)w.
+
+The strict decrease forces w≥1. Hence b≤k−1−jd, and V≤b k′≤(k−1)². Conversely the j=0 branch is attainable whenever V/gcd(V,k−1)<k: take b=gcd(V,k−1), which divides M+1, giving k′≤V/b. This argument retains the complementary **integer**, not just the residue or the character. It does not exclude using a proper factor or changing M.
+
+**At the first unmatched charge** k=2, d≥3 odd, H=2h with h≡3 mod 4, F=2dh−1, V>1, we have V≡1 mod 4, M=dV−2. Neither M nor F itself can be reused as a negative modulus to get charge one. For F a charge-one divisor would imply `(F+1)/d′ ≡ −p ≡ 4h mod F`; the only possibility is 4h since 1<4h<F, but 4h∤F+1. This differs from the odd height-two result of `notes/z86/WILD.md` §1 (an even multiplier clears there). In fact the complementary factor gives exactly the negative length-four word
+
+    p/M = [[2h,d,(V+1)/2,2]].
+
+Its successive residues are V,2,1. `Z68_SIGN.md` Thm 3 would contract at d for an even d, but cannot contract there here; the other interior contraction requires 2h|(V+1)/2, impossible by parity. The finite-family selector restriction of its Thm 6 must also be kept in mind. Neither the bare complementary charge switch nor a demand for one of these two contractions can close this branch.
+
+## 9. Two transfers out of the unmatched branch
+
+Use both actual products
+
+    p+4h=FV,    pd+2=FM.
+
+* A divisor t|V with t≡1+2h mod4h gives a length-three exit: Ft≡−1 mod4h, so `p=4h ((Ft+1)/(4h))(V/t)−4h−V/t`. This is the outer-letter 4|4h slot (the boundary V/t=1 is impossible since it would imply 4|p+1).
+* A divisor t|M with t≡1 mod d, t≡−F mod8, gives a Type II exit: Ft≡−1 mod8d, so replace F,M by Ft,M/t and use §6 with H′=(Ft+1)/d divisible by 8. This same exit works with any divisor of pd+2 congruent to −1 mod8d, including one not divisible by F.
+
+For d=3 the second test allowing arbitrary divisors is exactly the 23 mod 24 test. Since 3p+2≡5 mod24 for p≡1 mod8, the complementary 19 test is equivalent. This recovers `notes/z88/EXTRACT.md` §14 at U=3 (not its wider K2 search). It succeeds here whenever 3p+2 has a prime 3 mod4: the factors F,M have classes 17,13 mod24. A prime 3 mod4 is in {7,11,19,23}; if in {7,11} multiply it by the *other* factor of {F,M} to reach 19 or 23. Thus failure forces every prime of 3p+2 to be 1 mod4.
+
+There is a simultaneous analogous test on V for **h=3**, p≡1 mod24, at any odd d in this branch. F≡5 mod12, p+12≡1 mod12, V≡5 mod12. A prime 3 mod4 in either F or V is 7 or 11 mod12; multiplying 7 by the other factor gives 11. Thus such a prime always supplies a star-union exit via a divisor ≡−1 mod12 of p+12. In the most rigid corner h=d=3 this requires simultaneous primitive Gaussian norms V, M=3V−2. This is the progression p≡5 mod17 at hard primes: V=(p+12)/17, F=17 and χ(17)=−1. The endpoint 5 at 17 in `notes/z79/R17_ALLDEPTH.md` survives through depth 14, not an all-depth result. Thus a forced congruence exit on this entire progression would require more than the tested profile levels.
+
+## 10. Release the other two letters
+
+The failure of bare reuse in §8 does not require giving up either F or M as a **factor**. Here is a positive lifting test, exhaustive for charge-one transitions retaining the indicated whole factor. Keep the unmatched hypotheses of §8. Let j,l be arbitrary nonnegative integers. Use the rows
+
+    retained R    D                       X         t=(DX−1)/R                  test
+      F       (d+(2j+1)F)/2           2H+lF       1+(2j+1)H+lD              t | V+l
+      M       (d+(2j+1)M)/2            V+lM       (1+(2j+1)V)/2+lD          t | H+l.
+
+In each case add χ(t)=+1. For the first row write Y=(V+l)/t, for the second Y=(H+l)/t. Direct substitution gives p+X=RtY, hence p=DXY−X−Y. This is charge one for the modulus Rt and pays by §6. Conversely if a charge-one modulus is Rt, write p+X=RtY, DX=Rt+1 as in §6. Modulo R these force X=−p and D=−1/p. For R=F we have 1<2H<F, for R=M we have 1<V<M and d<M. The representatives of X are therefore as above, and in both cases 2D≡d mod R with odd d<R forces exactly the displayed sequence. The χ condition is necessary. For F necessarily V≥H+1; for M necessarily H≥(1+V)/2. These follow from t≤V+l or t≤H+l respectively; at least one of the sizes always allows the attempt.
+
+On the F row one can instead fix j and take divisors z of the **new** integer
+
+    L_j=(M+(2j+1)p)/2,     Dp+1=F L_j.
+
+Any z≡−1 mod D with χ(z)=−1 suffices: z and F L_j/z are the two −1 mod D factors with negative sign. This is also necessary at this j for the F row, since z=DY−1. For the M row interchange F,M in this paragraph. No claim that varying j gives independent trials: these are full shifts in an arithmetic progression.
+
+**Interior example, including both failed Gaussian tests.** At h=d=3, j=0 the new F row is D=10, L=10V−7. A divisor z≡29 or 39 mod40 suffices: `(z/p)=(−10/z)=−1` by 10p+1=17L and reciprocity. At p=6180049≡169 mod840, V=363533 and M=1090597 are both prime 1 mod4. Neither §9 test works, even allowing arbitrary divisors of the two products: 17,V,M are all 1 mod4. Nevertheless
+
+    L=3635323=5989·607,    z=5989≡29 mod40,
+    F t=10319,    X=1032,    Y=599,    D=10.
+
+So the actual negative word is `[[1032,10,599]]`; its 4|X gives an ES solution. This requires l=60, not a rescaling on the original V or M. Single-engine check, no population claim; for replay check the products above and trial-divide the three asserted primes up to their square roots.
+
+**Outstanding.** Even on the 5 mod17 branch I cannot force one of these two released products to contain a paid divisor. §8 limits strict descent with the whole negative complement fixed; it is not an obstruction to new factors or all transitions. The screens of §§5–7 apply: the new lift retains χ exactly, pays via the 4-specific slots, asserts nothing for 8, composites or (★), and does not infer a bound from conditional finite-family blockers. The tie in this last attempt is the actual common j of D and L_j.
