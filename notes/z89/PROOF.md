@@ -114,3 +114,49 @@ exactly the cell partition.
 together with the odd-part words at t' = 2t, 4t (the refinement/contraction maps of Z68 restricted to powers of 2), gives
 a forced transfer from a bad cell to a good cell. Kill test: find p ≤ 10⁷ where the transfer graph has a bad-only
 connected component containing all of L₃(p).
+
+## 9. R2a — exact share-letter transfers from supplied seeds: refuted at 322030801
+
+**Repair to §1.** "m ≡ 1,2 (4) give nothing" was true only for the star/I1 classes. Length-3 words with middle letter
+t = 2 can be good through DK's 4|u / 4|v Type II slices (cell (2,0,3)). The R2a code includes m ≥ 2.
+
+**9.1 Graph (exact definitions; `scripts/z89_proof_transfer.py`).** Vertices: all (t,u,v) = (m,x,y), m ≥ 2, x,y ≥ 1,
+p = mxy − x − y (length-3 words plus the boundary letter 1). Edges: two words share an outer letter value L, so that
+p+L = o(mL−1) = o′(m′L−1) refactors one integer, or share the middle letter, so that mp+1 refactors. *Good* means
+the code produced an explicit ES identity (4|t, 4|tu−1, 4|tv−1, 4|u, 4|v; formulas from DK Cor 1.2 / Thm 4.5) **and
+checked it in exact rationals**. The supplied seeds are the words with x = 1, i.e. divisors of p+1. These are the only
+words available for every p without factoring a further shifted integer.
+
+**9.2 Sign-flip lemma (PROVED, elementary; the code checks it on the first 20×20 pairs of every fibre: 0
+violations).** On an outer-letter edge with shared letter L and other letters o, o′ ≥ 2, p ∤ oo′:
+(A′/p) = (A/p)·(oo′/p). *Proof:* A* = (p+L)/o and A*′ = (p+L)/o′, so A*A*′ = o o′(A*′/o)², and (A/p) = (A*/p). ∎
+**Consequence (exact).** A component in which every outer letter is a quadratic residue mod p keeps the sign of its
+seeds. Residue seeds then reach only bad (+1) words. At p ≡ 1 (8), the letters ±2^j and every prime < q
+(the least nonresidue) are residues. So **no purely 2-adic or q-smooth transfer can exit the bad class.** The 2-adic
+carry of §8.2 cannot be paid 2-adically; an exit needs a letter with a nonresidue prime factor ≥ q. (Same-middle-letter
+edges flip by ((mx−1)(mx′−1)/p), a product of two divisors of mp+1; same conclusion with "divisor" in place of "letter".)
+
+**9.3 Exact computation (CERTIFIED as stated: complete enumeration of length-3 words, x ≤ √p+2; single engine).**
+
+| p | p mod 840 | q | words | good | seeds | good seeds | reached | good reached | good unreached |
+|---|---|---|---|---|---|---|---|---|---|
+| 3361 | 1 | 11 | 21 | 4 | 6 | 0 | 21 | 4 | 0 |
+| 21841 | 1 | 11 | 18 | 5 | 8 | 4 | 18 | 5 | 0 |
+| 229849 | 529 | 23 | 43 | 11 | 12 | 0 | 33 | 4 | 7 |
+| 3354649 | 529 | 17 | 76 | 19 | 36 | 0 | 64 | 10 | 9 |
+| 8813281 | 1 | 17 | 60 | 23 | 8 | 0 | 37 | 9 | 14 |
+| **322030801** | 1 | 17 | 67 | 45 | 4 | 0 | **6** | **0** | **45** |
+| 13784401 | 1 | 13 | 62 | 44 | 4 | 0 | 17 | 6 | 38 |
+| 27720001 | 1 | 17 | 66 | 45 | 4 | 0 | 24 | 8 | 37 |
+
+(also 409, 2521, 76441, 4681609: closures reach good words.) **At 322030801 the seed closure is exactly six words,**
+(t,u,v) = (p+2,1,1), (3,1,161015401), ((p+1)/2,1,2), (2,1,p+1), (2,2,107343601), (53671801,2,3). Every letter is a
+residue (p+1 = 2·161015401, the second factor prime ≡ 1 (4)), all six are bad, and the fibres over letters 1, 2, 3 and
+the large letters contain no further words. The 45 good words sit in components that the seeds cannot reach. **So any
+proof by connectivity of this exact transfer graph from the p+1 seeds is refuted at 322030801** (exact). This agrees
+with z86 ESCAPE's 2-power-label trap at the same prime and gives the reason. Theoretical reading (Assessment, not a
+theorem): such closures are trap-point phenomena whenever p+1, p+2, p+3, … have few factors in residue classes.
+Whether they occur infinitely often, or conditionally on H, is not claimed.
+
+**9.4 Status.** The 2-adic/transfer route has no traction. Forced exit requires a nonresidue letter, i.e. the
+CT/B2 input again. Pivot (R2b): a global attack on full ES rather than a parity statistic.
