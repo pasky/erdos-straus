@@ -124,5 +124,14 @@ with branch index b = ((4u−1)w−1)/p dividing u". Forcing b = q exactly by co
 leaves expected count UW/(pq²) < 1/(2q), against a Weil error of about √p. So the exactness constraint always pins the
 expected count below 1. This is B3/B2 seen from the one genuinely pointwise tool at fixed p.
 
-## 4. Status after R1c
-No surviving forcing mechanism. Cone/orbit: dead (§2). 4-specificity: only quantitative on 𝔐 (§3, Assessment).
+## 6. Status after R1c
+No surviving forcing mechanism.
+- Cone/orbit: dead (§2).
+- 4-specificity: only quantitative on 𝔐 (§3, Assessment).
+- Numerator spectrum: collapses by Lemma S(iii) (§5).
+- Fixed-p Weil: the exactness constraint pins the expected count below 1 (§5).
+
+Candidate next swing (not started): a source of *exact* equality other than "divisor of a specified integer".
+The idea is to make the tied modulus a primitive-divisor rank: an inert primitive prime of a Lucas term U_n has
+ℓ ≡ −1 (mod n). Its first screen fails at general p, because it needs p+4δk² to be an algebraic factor of U_{4δk},
+i.e. a thin norm-form family (FRONTIER §4 item 16).
