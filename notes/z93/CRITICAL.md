@@ -1,7 +1,7 @@
 ## §0
-Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation. Label: PROVED (construction rel. `GLUE.md` §1); Assessment of applicability.
-Scope: A fixed-power saving on the crude critical cap, not a length record, ES, or a verdict on either pointwise Zaremba theorem.
-Review: none
+Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation. Label: PROVED elementary (§1 minors, §4 split and converse); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
+Scope: A construction of a free digit of size ≍N^(.1−ρ) with other cost O_M(log p+N^ρ); not a length bound or record, nor ES. §1 identifies a C-vector quantifier step in the printed proof of Shk Prop.35 that cannot be instantiated as written; it does not show any stated lemma, proposition or theorem of Shk/Zh false.
+Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated).
 Triage: METHOD-CX (specific triple strategy)
 STATUS delta: none
 
@@ -15,7 +15,7 @@ Sources read directly: `sources/z53_lit/shkredov-2603.14116.pdf` (Shk), in parti
 
     S ≤ x ≤ √p N^(2/7+1/1000),      S ≤ y,z ≤ √p.
 
-These include the ranges used at (121)–(128), (129) and the end of Prop.35 of Shk. Put X₁=2Jx, X₂=√p, X₃=2Jz and Cᵢ=2√(12 X₁X₂X₃/t)/Xᵢ exactly as in the application of (116), pp.29–30 (the auxiliary threshold times y there is √p). Then there is a **nonzero** integer relation
+These include the ranges used at (121)–(128), (129) and the end of Prop.35 of Shk. Put X₁=2Jx, X₂=√p, X₃=2Jz and Cᵢ=2√(12 X₁X₂X₃/t)/Xᵢ exactly as in the application of (116), pp.29–30 (M̃ is overloaded on p.29: the auxiliary threshold times y there is √p). Then there is a **nonzero** integer relation
 
     αx+βy+γz=0,     |α|/C₁, |β|/C₂, |γ|/C₃ ≪ N^(−.006).
 
