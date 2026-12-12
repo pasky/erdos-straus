@@ -1,9 +1,9 @@
 ## §0
-Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Dirichlet GRH. Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
+Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. `WILD` §2 transfer, `Z68_SIGN` Lemma 1, ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
 Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess). Not λ≤3. Partial digits and method tests in §§1–8. No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 cross-model `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated; second review pending); §10 none.
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated) and `data/z93/xreview/REVIEW_GLUE_LAMBDA_OPUS2.md` at e4d4c46bd;  §10 none.
 Triage: RECORD (§9, repository comparison), BARRIER-SCOPED (§6.2)
-STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed). §10 gives `λ(p)≤(42/π²+o(1)) log q log₂ q` for any odd prime nonresidue q→∞ at p≡1 (4), rel. ABH, Weil–Estermann, lower linear sieve, Mertens and reciprocity.
+STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). §10 gives `λ(p)≤(42/π²+o(1)) log q log₂ q` for any odd prime nonresidue q→∞ at p≡1 (4), rel. ABH, Weil–Estermann, lower linear sieve, Mertens and reciprocity.
 
 # Twisting the gluing, before trying to close the gap
 
@@ -287,11 +287,11 @@ not an absolute cap on every digit. Large odd digits may be useful. In particula
 
 ## 9. R2a: a full-length saving by unbalanced gluing
 
-**Theorem (PROVED relative to the inputs below; first independent hostile review in §0).** At all sufficiently large primes p (including 3 mod 4), write χ=(·/p), r(p/A) for negative continued-fraction length with digits ≥2, λ(p) for its minimum at 1≤A<p with χ(A)=−1, and log_j for j-fold iterated log. Then
+**Theorem (PROVED relative to the inputs below; two independent hostile reviews in §0).** At all sufficiently large primes p (including 3 mod 4), write χ=(·/p), r(p/A) for negative continued-fraction length with digits ≥2, λ(p) for its minimum at 1≤A<p with χ(A)=−1, and log_j for j-fold iterated log. Then
 
     λ(p) ≤ (21/(8π²√e) + o(1)) log p log₂ p.                              (11)
 
-Relative also to the Dirichlet GRH input of `WILD` §2.2 (Lean-checked, unrefereed, `notes/z84/LIT_SCOUT.md` §2),
+Relative also to the Dirichlet GRH input of `WILD` §2.2 (Lean-checked, unrefereed, `notes/z84/LIT_SCOUT.md` §2; deduction not formalized),
 
     λ(p) ≤ (21/π² + o(1)) log₂ p log₃ p.                                   (12)
 
@@ -313,7 +313,7 @@ Write ρ=φ(X)/X. The list has size ρU+O(τ(X)), with ρ≥N^(−o(1)). For the
 
     1≤k<X,     1≤l=Xn−ak≤X/(Tk),    (k,n)=1,    kY≡p l (mod X).            (15)
 
-For fixed Y this injection has no multiplicity: the odd-index convergents have distinct denominators. Only one sign of l is used. Conversely in counting this larger set of lattice hits n=(ak+l)/X is an integer. Relax coprimality to absence of common primes ≤B, for B sufficiently large fixed, using inclusion-exclusion over d dividing P=∏_{ℓ≤B prime}ℓ. When d|k,n one has d|l, and **after division** by d we still have the same congruence with k/d,l/d. Conversely the divided congruence implies divisibility of n for the original pair. Hence the number of these digits on the whole list is at most
+For fixed Y this injection has no multiplicity: the odd-index convergents have distinct denominators. Only one sign of l is used. Conversely in counting this larger set of lattice hits n=(ak+l)/X is an integer. Relax coprimality to absence of common primes ≤B, for B sufficiently large fixed, using inclusion-exclusion over d dividing P=∏_{ℓ≤B prime}ℓ. When d|k,n one has d|l, and **after division** by d we still have the same congruence with k/d,l/d. Conversely the divided congruence implies divisibility of n for the original pair. This is exact even when (d,X)>1: no modular cancellation of d is used. Hence the number of these digits on the whole list is at most
 
     ∑_{d|P} μ(d) H_d(T),
     H_d(T)=#{1≤Y≤U, (Y,X)=1,   k,l≥1, kl≤X/(T d²), kY≡p l (mod X)}.
@@ -352,7 +352,7 @@ since (log T₀)²=o(log N log₂ N). Take B large so the product is <6/π²+ε/
 
 ### 9.2. Joining on those same pairs
 
-Suppose X with χ(X)=−1 satisfying (13) occur ≫N times in [c₀N,N], p>N³. Suppose also that all but o(U) of 1≤Y≤U have χ(Y)=+1. Then we have
+Suppose X with χ(X)=−1 satisfying (13) occur ≫N times in [c₀N,N], p>N³, with fixed implied constant along the sequence. Suppose also that all but o(U) of 1≤Y≤U have χ(Y)=+1. Then we have
 
     λ(p) ≤ (6(1+α)/π² + o(1)) log N log₂ N.                                 (17)
 
@@ -364,7 +364,7 @@ For (11) fix θ>1/(4√e) sufficiently close to that threshold with θ<1/3 and t
 
 Every prefix 1≤Y≤J with J→∞, J≤U, must then have o(J) negatives, uniformly in the sequential sense. Indeed a mixed prefix with both signs in fixed positive proportions would give the `WILD` §2 transfer at J, with coefficient at most 12α/π² in units of log N log₂ N, strictly less than 6(1+α)/π². A prefix with negatives in positive proportion but almost no positives would also yield such a mixed prefix: the positive harmonic mass through J is ≥(1/2+o(1))log J by 1*χ≥0 (`WILD` §2.1). Partial summation gives a prefix between J^(1/4) and J with positive proportion bounded below, and consecutive proportions change by o(1) there. This proves the assertion. It gives uniform o(1) over J∈[c N^κ,√N] for any fixed c,κ>0 when nonempty: otherwise selecting a violating J along a subsequence contradicts the sequential assertion. Also the negative harmonic mass to U is o(log U) by partial summation (discard J≤U^δ first and then let δ↓0).
 
-**Unconditional supply.** The negative primes ℓ≤√N have reciprocal mass o(1). To recall the argument, write H for their reciprocal mass and w(n) for the number dividing n. On negative n≤U the sum of w(n)/n is ≫ H log U, by taking n=ℓm with m of positive sign and U/ℓ≥N^(α−1/2)/2. Over all n≤U the sum of w(n)²/n is ≤(1+log U)(H+H²), by expanding. Cauchy gives the claim. On the other hand take β>1/4 and κ>0 such that β/((1−κ)θ)<√e and 1−κ>1/2. Burgess gives (1/2+o(1))p^β negatives through p^β (choose β<1), so by removing one negative prime divisor and Mertens the negative primes ℓ≤N^(1−κ) have reciprocal mass ≥1/2−log(β/((1−κ)θ))+o(1)≫1. Thus there are ≫N negative X=mℓ in (N/2,N] using √N<ℓ≤N^(1−κ) negative and m positive in sign: all but o(N/ℓ) possible m work by the prefix assertion, and ℓ is unique. For (13) discard at most N^(1/3+o(1)) integers X: there are O(N^(1/3) log N) pairs c,l to test and each nonzero pl−c has N^o(1) divisors since p=N^(1/θ). This supplies (17), a contradiction.
+**Unconditional supply.** The negative primes ℓ≤√N have reciprocal mass o(1). To recall the argument, write H for their reciprocal mass and w(n) for the number dividing n. On negative n≤U the sum of w(n)/n is ≫ H log U, by taking n=ℓm with m of positive sign and U/ℓ≥N^(α−1/2)/2. Over all n≤U the sum of w(n)²/n is ≤(1+log U)(H+H²), by expanding. Cauchy gives the claim. On the other hand take β>1/4 and κ>0 such that 1<β/((1−κ)θ)<√e and 1−κ>1/2. Burgess gives (1/2+o(1))p^β negatives through p^β (choose β<1), so by removing one negative prime divisor and Mertens the negative primes ℓ≤N^(1−κ) have reciprocal mass ≥1/2−log(β/((1−κ)θ))−o(1)≫1. Thus there are ≫N negative X=mℓ in (N/2,N] using √N<ℓ≤N^(1−κ) negative and m positive in sign: all but o(N/ℓ) possible m work by the prefix assertion, and ℓ is unique. For (13) discard at most N^(1/3+o(1)) integers X: there are O(N^(1/3) log N) pairs c,l to test and each nonzero pl−c has N^o(1) divisors since p=N^(1/θ). This supplies (17), a contradiction.
 
 **Dirichlet GRH supply.** As in `WILD` §2.2, take m≤N^b with 0<b<1/10 and (2+ν)(1−b)>2. There are ≫ N/(m log N) primes ℓ∈(N/(2m),N/m] of the sign opposite to χ(m) by the smooth explicit formula and PNT (the weighted error at scale z is O(√z log(pz))). Summing in m gives ≫_b N distinct negative X=mℓ. Now p is not polynomial in N. But every pl−c in the separation test has O(log p) distinct prime factors, and these X all have m≤N^.1. Thus at most N^(1/3+.1+o(1))log p≤N^(1/3+.1+.5+o(1))=o(N) candidates fail (13). This too supplies (17), a contradiction.
 
@@ -404,7 +404,7 @@ Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, includi
 
 |`data/z58/screens`|Logical screen, no new finite census|
 |---|---|
-|F1 odd squares (B5/T1)|Jacobi is trivial on units; the no-invariant twist fails.|
+|F1 odd squares (B5/T1)|Jacobi is trivial on units; the no-invariant twist fails in §1 and there is no negative sign supply in §9.|
 |F2 numerator 8; 11,17,131,241 and `r8_zeros_1e10`|The only contemplated exit uses `DEDEKIND_ES.md` Cor.4.6 at p≡1 (8), requiring 4, not 8, in the five-slice test; long negative words imply neither.|
 |F3 `composite_zeros_le8e6`, 4545|Prime field used in coset escape and transitivity; no Type II assertion.|
 |F4 `star_prime_zeros`, `gstar_zeros`, 3361|No fixed line predicted. A large paid digit is not a contraction, consistent with the failed 3361 cuts in `WILD` §5.|
