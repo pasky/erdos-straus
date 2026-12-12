@@ -2,8 +2,9 @@
 Result: Ordinary abc forces a simultaneous squarefree law on moving levels uniformly in p (asymptotic, ineffective), compatible with complete two-type failure along polynomially many signed square rays. Label: CONDITIONAL on abc (law); PROVED (ray misses, rel. PNT in fixed progressions)
 Scope: No implication to eventual ES; a pointwise way of checking proposed radical contradictions, not a lower bound for solutions.
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
-Result (R1c): In the forced minimum cross a fourth minimum needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified); none for §§5–9
+Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
+Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); none §§10–11
 Triage: NULL
 STATUS delta: none
 
@@ -194,7 +195,7 @@ Indeed `Z68_U7F.md` Lemma 2 forces the prime factors of `(p+1)/2` to be 1 mod 4 
 
 **Near the common axis (PROVED relative to Fermat's theorem on four squares in arithmetic progression).** For at least one d, **every** representation has `x_d≥p^(1/4)`, for p sufficiently large. Otherwise choose one small x in each. The three integer y's have squares in `(p−√p,p+1]`, hence are the same y (adjacent squares in this range differ by more than `√p+1`). Then `1,x₁²,x₂²,x₃²` form an arithmetic progression of difference `p−y²`. Fermat rules it out unless p is square. This is the precise odd-square escape: at p=m² take x=1 and y=m at all three places. Even simultaneous alignment without smallness, i.e. a single common y, suffices.
 
-**Near the other axis (PROVED relative to Schmidt's Subspace Theorem).** For any ε>0 at sufficiently large p, all choices in (9) satisfy
+**Near the other axis (PROVED relative to Schmidt's Subspace Theorem; ineffective).** For any ε>0 at sufficiently large p, all choices in (9) satisfy
 
     (1+y₁²+y₂²)(1+y₁²+y₃²) ≥ p^(1/2−ε).                        (10)
 
@@ -209,3 +210,54 @@ Replay (EVIDENCE; SymPy divisor lists, integer square roots and direct reduced-d
 ```
 
 Of the 43 primes from `Z68_U7F.md` §9.2 keep the 28 where B also has every prime factor 1 mod 3. Five have no second column in §8. None of the 1,842 off-center pairings in the other cases gives U≤2. Minimizing each y independently, **none** has even the left side in (10) ≤√p (e.g. at the F4 zero 83449 the minima are 67,25,38). This tests the proposed pressure at actual failures of the eight old families and both t=3 prices, *not* full failures. F1: common y at squares as above; F2: the costs 2 and t=3 formulas use 4, not the even-level 8 constraint; F3: no implication from a composite star zero to (9); F4: neither the arms nor the axis tests claim a solution at a star zero. No average over p, bounded-cover claim, or passage from a norm to a paid divisor.
+
+## 10. R2a: a cross-conductor constraint on **every** factor
+
+Fix a hypothetical failing hard prime p, in particular p≡1 (24). The question after `notes.md` §9.4 and `Z68_U7O.md` §§4,6A.3 is not whether several quadratic norms can coexist. It is whether a *departure* from a quadratic splitting law forces a separate, stronger splitting law, including on other shifts. Here is a linked example. It uses actual divisors and the full signed ratio tests, not the generated subgroup or a Heegner average (`CLASS_FORCING.md` §§3–4, `Z60_RAYCLASS.md` §§3–4, `FRONTIER.md` §3 B3/B6). No new class-field input for the converse is presumed.
+
+**Five (PROVED relative to the negative-word decoder).** For each of
+
+    F=(p+5)/6,       J=(5p+1)/6=5F−4
+
+independently, **either** every prime divisor splits in ℚ(√−5), **or** every prime divisor splits completely in ℚ(ζ₅). More precisely these are the exact alternatives for the absence of an interior negative word with outer 5 (F) or middle 5 (J). Here and below ordinary splitting criteria for quadratic and cyclotomic fields are used.
+
+*Proof.* Write L for F or J. It is odd and coprime to 5. On each odd prime factor of 6L the sign at p is `χ(q)=(−5/q)`, by p≡−5 or −1/5 mod q and reciprocity. Positives are `1,3,7,9` and negatives `11,13,17,19` mod 20. Both 2 and 3 have positive sign. For any negative divisor n of L, its residues 13,17,19 would respectively give
+
+    D=3n, 2n, n,   with D|6L, D≡−1 mod 5 and (D/p)=−1.
+
+These are actual words `p=m r t−r−t`. In the first family take `r=5, m=(D+1)/5, t=6L/D`. In the second take `m=5, r=(D+1)/5, t=(6L/D+1)/5`; the complement is 4 mod 5 and cannot be 4 by `v₂(6L)=1`. Every letter is ≥2. The sign of `mr−1=D` is negative, so the decoder (`notes/z83/ES_JUGULAR.md` §5, `DEDEKIND_ES.md` Thm 4.5) gives ES. Hence every negative divisor of L is 11 mod 20. If there is a negative prime, multiplying it by any positive prime of L forces that prime to be 1 mod 20. Thus all primes of L are 1 mod 5. Conversely in the first alternative all factors of 6L are positive and in the second its divisors are 1,2 or 3 mod 5, never −1. ∎
+
+**Eleven (PROVED, elementary).** Put `K=(p+11)/12, T=(11p+1)/12=11K−10`. At either **full** budget `p A(11)=3pK, B(11)=3T`, if opposite divisors modulo 11 are absent, remove the prime occurrences 1 mod 11 from K or T. The remaining list either consists entirely of squares mod 11, or is one of
+
+    {2}, {6}, {2,6}    (entries mod 11).
+
+In fact this is exact. Use `±3^j`, with exponents mod 5. A negative prime must have exponent ±2 because a copy of 3 with either sign of its exponent is available. If also a positive nonidentity occurrence is present *in the list*, its exponent and the reserved 3 together can supply either ±2, paying the price. With three negative occurrences, choose signs of exponents to make their sum 6 and subtract 1 using 3; again the price is paid. Two equal negatives are excluded by the total for T (which is 1 mod 11); for K they would give `p≡K≡3` or 4 mod 11, and the extra positive slot p supplies the missing exponent together with 3. This slot is legitimate by `(11y−pA)(11z−pA)=(pA)²` after taking 1/A first. Conversely all-positive lists have no negative product (including p on the K side); for {2,6} the total is 1, and for a singleton the extra p is a second identical negative. One must use just one negative slot and the reserved 3 is insufficient. Here signed products mean ratios of actual divisors: each occurrence can be used once with exponent −1,0,1. Compare `notes/z84/WORD_SIGN.md` §2, which tests ordinary subproducts in the outer and middle words; the full prices thin the exceptional lists.
+
+**Cascade (PROVED).** Suppose `(p/11)=−1`. Then `p≡K≡2` or `6 mod 11` and
+
+    K=r A,   r prime, r≡p mod 11, (r,A)=1,
+    every prime of A splits completely in ℚ(ζ₁₁).
+
+The unique exception r is inert there (2 and 6 have order ten). Moreover if p≡6 (resp. 2), 11 divides `F=2K−1` (resp. `J=10K−9`). It is negative. So the five test forces **all** primes in that entire other budget to split completely in ℚ(ζ₅), including every private factor. The number of occurrences 11 mod 20 there is even since F and J are both 1 mod 4; at least two occur. In both cases p≡1 mod 5: immediate from F when p≡6 mod 11; when p≡2, note that `5|K` at p≡4 mod 5 would put the positive nonidentity 5 into the exceptional list (p is in the Mordell classes).
+
+**Actual simultaneous splitting stress (CONDITIONAL on Dickson, rel. Dirichlet).** Even imposing many genuinely split prime factors on each side does not produce an impossibility from these two conductors. In each nonresidue case, take the base row
+
+    p₀      F     J      K     T
+    2521    421   11·191 211   2311
+    12601   11·191 10501 1051  11551.
+
+The indicated factors are prime. Both rows miss all four tests, with the respective mandatory quartic alternatives. In the first row work with the five affine forms `p,F,J/11,K,T`, in the second `p,F/11,J,K,T`. Take p on the progression `p₀ mod M`, `M=12·11·20·11·840`; the forms have integral coefficients in the new parameter, and residues as at the base row modulo 220. In each of the four non-input forms prescribe any finite number of distinct new primes, all 1 mod M, with disjoint lists. Choose them sufficiently large to avoid the nonzero leading coefficients and pairwise determinants. By CRT refine the progression to place each prime to valuation one on the assigned form, hence absent in the other forms. Divide off the assigned products. The resulting affine system (p unchanged) has no fixed prime divisor: through 5 all constants are nonzero mod that prime, at an assigned prime all values are units, and every other prime >5 sees at most five roots (the original leading coefficients have support only at 2,3,5,7,11, and at 7,11 the divided forms are units by the base rows). Thus Dickson gives infinitely many p with every remaining form prime. The new primes multiply in without changing any of the four miss tests. This is a stress test of the **joint** restriction, not a simultaneous miss of unrelated levels or a proof that such primes fail ES.
+
+## 11. Moving fields: what can actually be forced uniformly
+
+**PROVED, rel. finite Kneser and cyclotomic splitting.** For *every* prime t≡3 mod 4 below p with `(p/t)=−1`, a miss implies there is a cyclic subfield of ℚ(ζ_t) of degree `2m≥6`, with m odd dividing `(t−1)/2`, in which all but at most `m−2` prime occurrences of `X=(p+t)/4` split completely. The nonresidue occurrences are odd in number and all among the exceptions. No exceptional Frobenius can be complex conjugation. This is a stabilizer argument (cf. `CLASS_FORCING.md` §4 and `notes/z84/WORD_SIGN.md` §§1–2), not a claim that the field is fixed or that an arbitrary degree suffices.
+
+Indeed take the product set S of `{1,q,q⁻¹}` over prime occurrences q in **pX** modulo t, H its stabilizer. S misses −1, so H is odd. The quotient has order `2m` with m odd. H lies in the squares; the image of p cannot be trivial and cannot be the unique element of order 2, because the whole coset would belong to S. Thus m≥3. Every nontrivial occurrence in the quotient contributes three distinct options, since order 2 is excluded in the same way. Kneser in the quotient with trivial stabilizer gives `1+2n≤2m−1` for the number n of such occurrences. The p slot uses one, proving the bound after taking the fixed field of H. The negative parity comes from `4X≡p mod t`. This uses a consequence of an actual miss, not a supposition that containing −1 in a generated group would pay.
+
+**Exact obstruction to the attempted contradiction (Assessment).** The index here has a lower bound but no useful upper bound: if H is trivial and `(t−1)/2≥Ω(X)+2`, this does not even force one split factor. Nor is the 11 sign guaranteed. The two-conductor argument worked because a particular *negative exception* at one modulus was forced to divide an entirely different shifted integer; total-product information alone gives no such placement in general. The rise to conductor 11 does not by itself iterate to arbitrary primes. No standard simultaneous-splitting contradiction or ES conclusion.
+
+**Checks (EVIDENCE, single engine; no hit count extrapolation).** `scripts/z91_height_split.py` explicitly enumerates words and actual divisor sets in the four tests (SymPy, signs from modular powers) on primes through 300000 with p>11, p≡1 (24), p≡±1 (5), and on the eligible F4 star/G-star and F2 panels for numerator 4. All comparisons pass; 5 and 8 inputs respectively in the small-prime run reach the two cascade branches. F1: the negative 11 branch is impossible at a square. F2: no 8-decoder is claimed. F3: no implication from composite star failure. F4: neither the star nor G-star zeros are full failures. B1–6: the local control explains why even rich admissible split support is not sufficient, no power-scale detector, thin-family transfer, or averaging to reach p is used.
+
+```
+(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z91_height_split.py >data/z91/height/split.txt)
+```
