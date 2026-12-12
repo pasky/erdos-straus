@@ -1,7 +1,7 @@
 ## §0
-Result: The reciprocal involution propagates failure at p to superpolylogarithmic packets of ordinary forbidden slots at many smaller inputs, with bounded mixed escapes; these partial failures are too common. Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only the internally used unrefereed Dirichlet GRH input); EVIDENCE (one-engine test)
+Result: An all-choices finite test needs a joint cancellation from two smaller prime inputs in the one-join calculus (§10). Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only the internally used unrefereed Dirichlet GRH input); EVIDENCE (one-engine test)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: none
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Later sections not included.)
 Triage: NULL
 STATUS delta: none
 
@@ -89,7 +89,7 @@ Replay (single lane, Python integers, `Fraction` for the output and trial divisi
 
 Thus the positive prime-pair theorem does not give a viable total induction as it stands. Both arms spend at least one full donor level and keep d; `q²<AB` is a cost even after *removing* the integral-j condition. The general missing step is to force something at the prescribed p, not to find more primes in the image. No implication for the existence of solutions at untested p.
 
-## 5. R1b: the entire reciprocal permutation propagates empty slots
+## 5. R1b: the reciprocal permutation selects slots for elementary transports
 
 Use `p≡1 (8)` prime. At each negative residue r in `[1,p)` let `s=[1/(4r)]` in that range, also negative. Put `u=p−s` and
 
@@ -98,6 +98,8 @@ Use `p≡1 (8)` prime. At each negative residue r in `[1,p)` let `s=[1/(4r)]` in
 Then `4rs=ph+1` and `4u(p−r)=pH+1`. The same q labels the complementary pair `(u,p−r)`. Unlike the search at fixed p of `notes/z89/OBSTRUCT.md` §§9–11, look at the entire ordinary input **q**. At *any* positive integer q write `N=(pq−1)/4` when integral. For *every* `x|N` with `4x>q`, put `k=4x−q`, `v=p−N/x`. Then `v>0`, `4xv=pk+1`, `qv≡1 mod k`. No character condition is needed for this implication.
 
 Suppose `4/q` has a triple with denominator x. Its residual `k/(qx)` is reduced. Thus for coprime U,V with `UV|qx` one has `k|U+V`, and conversely. This follows by reducing the ratio of the two remaining denominators. If the q parts of U,V are both 1, or one is q, then replacing q by `1/v` modulo k and clearing v gives two opposite divisors of `xv` modulo k. Indeed `(q,x)=1`, and in the second case the side not carrying q can absorb v. Their product divides xv. Hence `k/(xv)` splits and `4/p=1/(pxv)+k/(xv)` is solved. In particular failure at p rules out *every* such slot at every prime q, not just one type of triple. At composite q call the other cases mixed.
+
+**Attribution and scope (Opus R1).** The nonmixed exclusion is just the contrapositive of elementary witness transports. For Type II at q we have `x=abd`, so `4x|pq−1` implies the switched transport `4ab|pq−1` of `AMPLIFY_EXCEPTION.md` Thm 2.2. For Type I put `x=acd, f=4acd−q`; `ef=4a²d+1≡1 mod 4ad`. Already `4ad|pq−1` gives `p≡−e mod 4ad`, so I1 fires with e and f exchanged (Type I to Type I; not literally the 4ab transport). Theorem 2.2(a,b) explains why isolation of exceptions under witness transports does not by itself amplify any failure. The contributions here are the mixed-split restriction (§6) and the supply and control (§7), not a new unconditional propagation to smaller exceptions.
 
 ## 6. Mixed splits cannot repeat on a common packet
 
@@ -134,7 +136,7 @@ with `tq` free of primes below `p^ε`, where `q=(4Dtw+1)/p`. For each selected d
 
     |I| |J| φ(p)/(2p²) · φ(b)/(a b²).
 
-The error is `O((pb)^{1/2+o(1)})` uniformly. Here are details of the inputs: complete both interval indicators modulo `m′=pb` using the ordinary and Legendre-twisted Kloosterman sums (twist only at p after CRT). The joint zero frequency vanishes for the twist and contributes φ(m′) for the ordinary sum before normalization. At other frequencies i,j use `≤2^{ω(m′)}√(m′ gcd(i,j,m′))` by prime Weil and the quadratic twist bound (trivial when both zero locally). For each `v|m′` the normalized absolute Fourier mass of nonzero frequencies divisible by v is `O(log(2m′)/v)` by geometric summation; the constant coefficient is at most 1. Summing with weights √v gives the asserted error, also absorbing endpoint rounding.
+The error is `O((pb)^{1/2+o(1)})` uniformly. Here are details of the inputs: complete both interval indicators modulo `m′=pb` using the ordinary and Legendre-twisted Kloosterman sums (twist only at p after CRT). The joint zero frequency vanishes for the twist and contributes φ(m′) for the ordinary sum before normalization. At other frequencies i,j use `≤2^{ω(m′)}√(m′ gcd(i,j,m′))` by prime Kloosterman bounds at factors of b, and Kloosterman or Salié bounds at p (trivial when both zero locally). For each `v|m′` the normalized absolute Fourier mass of nonzero frequencies divisible by v is `O(log(2m′)/v)` by geometric summation; the constant coefficient is at most 1. Summing with weights √v gives the asserted error, also absorbing endpoint rounding.
 
 Thus the density is multiplicative with `g(l)=1/l+1[l∤4D](l−1)/l²` at primes, ≤`1−(1−1/l)²`. The dimension-two lower fundamental lemma of sieve theory applies uniformly by Mertens, since the partial product of inverse survival factors is bounded by the squared Mertens product on every interval. Choose ε small enough that `.1/ε` exceeds the fixed lower-sieve threshold. The total absolute remainder through this level is `≤p^{.65+o(1)}` by summing also over a,b. Hence `≫p/(D log²p)` pairs survive. Each q repeats at most `τ((pq−1)/4)=p^{o(1)}` times. Keep one packet per q.
 
@@ -156,3 +158,61 @@ Take **all** odd primes q<p, and every slot x with either `4x|pq−1` or `4x|p�
 The interval has length `≫pB/D`. Dirichlet GRH gives the stated supply by orthogonality at `4D` and the twisted prime sum with the additional character modulo p: the latter characters are all nonprincipal by CRT. The usual GRH prime number theorem for characters has error `O(√p log²(p·4Dp))` for Λ sums, also after normalizing the character expansion; prime powers cost `O(√p log² p)`. The principal contribution before removing log weights is `≫pB/D²`, and `D=p^{.01+o(1)}`. For every selected d put `x=d(p−q)/(4D)`. The interval bounds give the slot range. Since `q≡p≡1 mod 8` and `q≡p mod D`, reciprocity gives `(x/q)=(q/p)(D/p)(d/p)=−1`. Thus square mimicry at q does not explain the lack of a forced compatible solution. The prime packets are subject to the same control: **all but** `p^{3/5+o(1)}` of these q have no compatible success even when p is soluble.
 
 **Open combination step.** At a common product level k, different inputs `q_i=4x_i−k` with `x_i|Y_k` have `q_i≡(Y_k/x_i)^{-1} mod k`. Write every divisor of `q_i x_i` modulo k as `a` or `a/(Y_k/x_i)` with `a|x_i`. These fractions have their prime exponent vectors inside boxes `[-v(Y_k/x_i),v(x_i)]` of **identical width** `v(Y_k)`. Opposite classes even from *different* inputs force ES(p) if their exponent differences are within that width at each prime: divide the fractions, reduce, and use the numerator and denominator as opposite divisors of `Y_k`. Thus at a failure every cross-input opposite pair must exceed the width at some prime, necessarily one where the slots have different valuations. This is stronger than testing the slots separately but does not force any opposite pair. The width issue is real: p=97, k=47, `Y=1140` gives `(q,x)=(29,19),(13,15)`. Both x are negative at p. The divisors 551 and 13 are opposite mod 47, but the ratio in the indicated coordinates is `(19/60)/(1/76)=19²/15`, overspending 19. This Y has **no** split (replay as in §6: `assert all((d+1140)%47 for d in div(1140**2))`). This is one row, not failure of ES(97). A possible next test is a common-level collision across inputs with enough simultaneous control of these valuation differences, not enlarging the packet counts.
+
+## 9. R1c: use the successes *outside* both tests
+
+At q<p prime one is guaranteed some witness by leastness. If p fails, the witness must avoid both §8 tests. Instead of assuming its ratios are favorable, take **any** witness, change the input to r≤p prime using a divisibility it supplies, and reuse **all three slots of the resulting witness**, including those not used in the move. A simultaneous forcing attempt is to combine ratios throughout this closure from one arbitrary witness at each smaller prime. These moves use no fresh two-term solver; every output is determined by the source, the move parameters and r. They are still witness transports in the sense cautioned against in `AMPLIFY_EXCEPTION.md` Thm 2.2: an edge to p is not known to exist just because intermediate inputs are soluble.
+
+**Operations (PROVED by splitting).** At a triple `(x,y,z)` at q write `u:v=y:z` reduced, allowing interchange. For `h|U+V, UV|B`, the split of `h/B` has denominators `B(U+V)/(hU), B(U+V)/(hV)`. A common factor in U,V is harmless here. All target slots can be decoded in this way. At any choice of distinguished x:
+
+* X,Y: for **any** odd `h|u+v`, send the pair unchanged to `X=(r+h)/4` or `Y=(rh+1)/4` if `uv` divides that integer. Use `1/X` and `h/(rX)` or `1/(rY)` and `h/Y` respectively. This allows changing the cost away from `4x−q`, not just lowering it.
+* D,P: if `q∤x, u=qa`, then `av|x`. Take any `h|4x−q` and `X=mx` or `Y=mx`. In D send `(u,v)` to `(ra,mv)` for the X split, since `r≡mq mod h`. In P use `(a,mv)` for the Y split, since `mq≡1 mod h`. These are generalized slot transports of §§5,8.
+* L,I: at `x=qL` and `k=4L−1` prime to q, the residual `k/(qL)` is reduced. Thus `uv|qL`, `k|u+v`; one entry must contain q since `L+1<4L−1`. Write `u=qa`. For `r≡q mod k` use `(ra,v)` and for `rq≡1 mod k` use `(a,rv)`, for the residual `k/(rL)` after `1/(rL)`. The label I here means inverse, not solution type.
+
+**Outside-slot forcing really can occur (EVIDENCE: exact finite, single engine).** At p=2521 none of the eight unordered triples at q=241 has **any** compatible denominator as in §8. Nevertheless every possible choice yields a path of at most five moves reaching p with all intermediate primes `1 mod 24` below p. Shortest path lengths in the script's order are `5,3,3,5,5,3,4,3`. For example:
+
+    241   (62,2169,134478)
+    Y → 433   (110,6820,2953060)
+    P → 2137  (550,18700,7992380)
+    X → 1489  (374,81895,2784430)
+    I → 433   (110,9526,23815)
+    L → 2521  (638,55462,804199)
+
+The two visits to 433 are different. This proves neither general forcing nor that a soluble source is indispensable: the numerical target has its own simple congruence certificates. It tests that the changed costs do unblock actual otherwise unusable donor triples.
+
+**Simultaneous valuation test.** At each h, for every available triple, collect each ratio u/v with `h|u+v`, at all slots. An odd product (inverses allowed) is −1 mod h. Require the absolute valuation of the product at each prime to be at most that in `pX_h` or, separately, `Y_h`. Then reduction leaves numerator and denominator with product dividing the respective budget, so a hit occurs. This allows cancelling overspends between inputs. It does not follow from matching just a character of the product.
+
+At p=2521 a *hard-primes-only* induction nevertheless has adversarial answers, even with arbitrary length products at common h after closing the single-witness moves. In fact there is a set of 9 triples closed under these moves to the smaller hard primes and with no move to p. It has respectively `1,2,3,3` triples at `1009,1129,1201,1801` (all smaller Mordell primes). None of the three reduced pair sums of any member is divisible by **any** productive h, so no odd product at such h is even available. Here productive h means that `pX_h` or `Y_h` has the split at h. These are included among the fully reduced slot costs `(4x−p)/gcd(4x−p,px)` of actual triples at p: in X if p divides x then `h=p(4x/p−1)` and coprimality upon reduction forces both split labels prime to p, whose sum is at most `x/p+1<h`; in Y a split gives slot `x=pY_h` directly. This particular test does not feed products back into the smaller inputs and does not exclude other donor transformations.
+
+Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B -m scripts.z91_amplify_chain)`. Enumerate triples at each allowed prime q via the least denominator `q/4<x≤3q/4`, trying all divisors `D≤qx` of `(qx)²` with `D≡−qx mod 4x−q`; since x<q only q exponents 0,1 occur. Check every triple by exact fractions. Every move must locate its output in that enumeration. Backward BFS from p gives the distances (903 states on primes 1 mod 24); adding all states with a productive divisor to the initial forbidden set and propagating backwards on the 81-state hard set gives the complement of the 9. No full coverage requirement on every witness is assumed in the ES conjecture itself.
+
+## 10. Simultaneous forcing, small model (EVIDENCE, exact single-engine)
+
+**Question.** Can two forced successes outside the direct tests break isolation when neither input forces a payment by itself? Here is a positive finite example for one explicit calculus. Restrict all inputs to primes `1 mod 4` in `[840,2521]`. Start with **any one** triple at each of 953 and 1013. Allow arbitrarily many §9 moves. Allow **once** a join as follows:
+
+* At common h, take one or three factors, with repetitions and inversions allowed, from the ratios `a=y/z` of available triples `(x,y,z)` at inputs q. Require `a≡−1 mod h` (use the reduced fraction). Also allow `a·(4x/q)^{±1}` if `4x≡q mod h` and `(q,h)=1`; this retains the sign but can change the valuation vector completely.
+* Multiply these fractions, reduce exactly to U/V, take a new allowed input r and slot X with `h=(4X−r)/gcd(r,X)`. Require `UV | rX/gcd(r,X)`; split this residual with ratio U/V. This is a **one-cancellation rule**, not necessarily a reduced residual. In particular at `X=rL`, the cost is `4L−1` even if r divides it. The split still works since `h|U+V`, and conversely an indexed ratio produced by the join automatically meets this divisibility and hence the width by the split equation and `(U,V)=1`. Resume §9 moves from the new triple. These conditions suffice by the split formula. In the search one can equivalently index all triples at r by the reduced ratio of their other two denominators and by h, because the ratio and the positive residual determine those two denominators uniquely up to order. The index is used for testing, not as a supply theorem.
+
+**Result.** Every choice of the two supplied triples gives a path to 2521. Neither input alone works for every possible answer, even with one join. Among the 41 triples at 953 all but one reach by individual moves; among the 35 at 1013 all but three do. Two of those three reach after one join within their own closure. Exhausting the one-join rule on each remaining closure separately leaves exactly these two survivors:
+
+    953   (440,520,681395)
+    1013  (360,855,769880).
+
+The first gives by P the triple `(275,100600,242788040)` at 1097. The second gives by Y the triple `(880,2090,41415440)` at 2477. At h=3, take slots 275, 769880, 41415440 at 1097, 1013, 2477 respectively. The signed factors are
+
+    (12067/5)(1100/1097) = 2420,
+    (19/8)·3040          = 7220,
+    (8/19)/66880         = 1/158840.
+
+All are −1 mod 3. Their product is **110**: `158840=22·7220` and `2420=22·110`. This is an exact cancellation, not modular substitution for the overspent labels. Now `4·220−877=3` and `110|877·220`. It yields `(220,64898,7138780)` at 877; the rest of the path is
+
+    X → 2089  (550,10445,1148950)
+    L → 2393  (630,11965,1507590)
+    X → 1889  (504,7556,952056)
+    L → 1289  (344,5156,443416)
+    Y → 1289  (326,28036,36138404)
+    P → 2521  (652,18908,23833534).
+
+Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B -m scripts.z91_amplify_joint)`. On the 4,972 states compute the reverse-reachable set by §9 alone. For each supplied triple outside it, collect the ratios in its entire forward closure, trying every normalized target cost on a reverse-reachable triple. Test intersection for one factor or three by exact rational division. Only the two survivors need the pooled computation. The script prints their paths. The two inputs and interval were selected **after** testing alternatives. The finite necessity assertion concerns these two individual closures with one cancellation, not all possible ways of solving 2521 or a lower bound with multiple joins. **Sensitivity check:** the script repeats the singleton test with `gcd(4X−r,rX)` in both places, i.e. allows joining at the fully reduced slot cost. Then 953 retains its survivor but 1013 alone reaches from every answer. The joint construction still works but is not necessary under that convention.
+
+**Where the induction stops.** The join changes the input, the slot and the transferred factor support, even though its last hop to p is still an elementary transport. But its *useful* ratio is known to be 110 from the reverse search. No argument forces even a single such intersection for general p, let alone one for every simultaneous answer. A target avoiding circularity would have to select intermediate slots before knowing any productive levels at p. The abundance of intermediate successes is not evidence that they must cover those levels. F1–F4: the prime output tests are exact, no transfer at squares or composites, no claim at numerator 8; the 3361/241 cases and the restricted zeros impose no universal positive conclusion. No average is used here.
