@@ -1,9 +1,9 @@
 # COVER — two endpoint tests for one prime
 
 ## §0
-Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two primes where three independent line capacities fail. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–7, elementary); EVIDENCE (§§5–7 computations)
+Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two primes where three independent line capacities fail. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–8, elementary); EVIDENCE (§§5–8 computations, including no rational projection from the greedy indefinite frame at 2521)
 Scope: A stress test for a pointwise proof, not a prime failure of ES, U₇ or the good-word conjecture; no upper height bound for the primes constructed.
-Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); §§6–7 none
+Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); §§6–8 none
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -217,3 +217,45 @@ Indeed the identity gives exactly ΣJ. This allows different adversaries for the
 In C_s(c) replace k/g by (k+4)/g and subtract 1 if g=h=1 (the lower endpoint). This follows by counting positive ℓ=h+4ki, with upper bound (4X−k)/g or (4X−k−4)/g. The large term 1+Q cancels identically between the two budgets for *every* pair of assignments. The §6 replay compares both formulas against arithmetic-progression counts at every tested split and every unit c, same engine. If g≥k+4 the subtraction inside either floor is positive and ≤1; since 4R−h is odd it can be replaced by 1. Thus it suffices to retain the multiplicities and residues mod 4k of the primes of X plus exact values for primes below k+4: they give R, all h, and all small g. This is a cancellation at one fixed p, not an estimate averaged over p or a projection on small factors. It includes the large prime residues and is not a forbidden transparent certificate of B4.
 
 **Assessment.** This explains why replacing counts of order p/k by a relative estimate is not enough: the comparison is decided by bounded rounding terms per squarefree divisor in each split. The sharp surplus at 8813281 is 1 on totals near 4.8 million. Products of all windows in (6.2) restrict the legal interior maxima but, after the common-label reduction, supply no further joint term in the surplus at k. Still missing is a lower bound for *some* k on the resulting signed residue sums, without selecting levels by actual successes. No transfer from these finite computations to MS-U₇ or full ES. Tests F1–F4 in §4 apply: the genuine assignment is present on both sides, so this cannot force an endpoint where the exact box is empty; it uses both numerator-four endpoints and neither asserts nor needs positivity on restricted zeros or at numerator 8.
+
+## 8. R2a: reciprocity, then a different construction
+
+Summing §7 at the actual assignment over the whole 3≤k<p range and interchanging g and the windows gives a very short calculation: each odd g>1 divides s<p, so it divides neither 1 nor p. Its two floors agree individually. For g=1 the losses simply count k|s+b and k|s+pb. Writing X=sbd the first global sum is over divisors k|s+b, k≡−p mod 4sb, and the second over k|s+pb with the same congruence, subject to the original range. Conversely a positive such k gives d=(p+k)/(4sb). This is just the old two-chart divisor count; no estimate on either floor was needed. I leave this line.
+
+**Lorentz projection attack (PROVED identities, no existence claim).** Keep p prime 1 mod 24. Put x=(p+3)/4, y=(px+2)/3, z=(pxy−1)/2. These are integers and `4xyz−p(xy+yz+zx)=−1`. Thus the unrestricted real lattice with Gram matrix
+
+    A=4 diag(x,y,z)−p 11ᵀ
+
+has leading principal minors 3,8,−16. Instead of the positive-definite interior frames counted in `notes/z90/JOINT.md` §§7–16 or the four-term denominator operations of `notes/z84/EGYPT_DESCENT.md`, start from this *indefinite* integral near miss. A negative line h=(a,b,c)>0 with Δ=−hᵀAh>0 gives a genuine rank-two positive semidefinite Gram matrix `B=A+uuᵀ/Δ`, u=Ah. Require all `F_i=pΔ−u_j u_k` positive ({i,j,k}={1,2,3}). Rescale by positive diagonal entries λ_i with `λ_j λ_k=pΔ/F_i`. This makes all off-diagonal entries −p again. The new diagonal entries, written 4X_i−p, satisfy
+
+    X_i = 4pΔ h_j h_k/(F_j F_k),         4/p = Σ 1/X_i.
+
+Indeed the kernel is positive after diagonal scaling; the second identity follows by the determinant lemma. The ij principal minor before scaling is 16h_k²/Δ by taking the determinant on e_i,e_j,h and a Schur complement. After scaling it is `4p X_i X_j/X_k`. Multiplying two such equations proves the first formula. If the three explicit quotients are integers, this is a solution. A common multiple scaling of h changes none. For the greedy near miss all negative lines are parameterized by the *fixed* open ellipse
+
+    U=3a−p(b+c),  V=2b−px c,     3Δ=6c²−U²−2V².
+
+This follows by completing squares. The hope is to choose a rational point of this p-independent domain paying the three integrality conditions simultaneously. The denominators and numerator 4 enter the actual projection; no assumption on residues above 8 and 3.
+
+**Where to search (PROVED).** Normalize a rational direction by taking U,V,c=C integral with gcd(U,V,C)=1; the inverse formulas for a,b involve only 2 and 3. An integral projected triple requires
+
+    C>p/√6,    p|UVC.
+
+Indeed mod p, A is diagonal with units since p∤xyz. If all h coordinates are units then all F_i are units, so p divides all X_i, impossible by positivity (4 would be a sum of three reciprocals of integers). Since 3a≡U, 2b≡V, this gives the product. If just c vanishes mod p, F_1,F_2 vanish, so integrality of X_3 forces p|Δ, i.e. U²+2V²≡0 mod p. It remains to treat the two central diameters, since |U|,|V|<√6 C.
+
+* For V=0 put w=U/c. Direct substitution gives `X_1=x(1−w²/6)/(1+w/p)`. Thus X_1≤x+x·3/(2p²(1−√6/p))<x+1 by completing the square. In an integral solution X_1≥x, so w=0 or −6/p. The center gives (x,y,z+1/2), the other gives X_2=y−4/p² by substitution.
+* For U=0, u_1=0. Scale u to (0,n,−r), n,r coprime signed integers (the overall sign is immaterial). Write M=px, L=4xy−p(x+y)=2, R=4xz−p(x+z)=(M²−3)/2. The inverse of A gives `Q=4Δ=Rn²−2Mnr+2r²`. The off-diagonal normalization gives λ_2²=λ_3²=pQ/(pQ+4nr), λ_1² reciprocal. Hence with α=X_1−x we have
+
+      α=3nr/(pQ),   (3+4α)X_2=3y+3n²/Q+pα,
+      (3+4α)X_3=3z+3r²/Q+pα.
+
+  Integrality implies Q|3 by coprimality. But `2Q=(2r−Mn)²−3n²` precludes Q=1 modulo 3. So Q=3, and
+
+      D=4X_1 X_2−p(X_1+X_2)=2+n²=3v²,  v=(2r−Mn)/3.
+
+  This is impossible: `(4X_1−p)(4X_2−p)=p²+12v²`. Every prime factor of this odd product is 1 mod 3: it is not 3, and either it is p or −3 is a square modulo it, by reciprocity. Thus X_1,X_2 are both 2 mod 3, contradicting `D X_3=p X_1 X_2`.
+
+**First modular lifting attempt (EVIDENCE).** Seek a direction using an actual root of −2 mod p, not a phase chosen after finding a solution. At C=p the case of one vanishing coordinate has U≡±√(−2)V mod p; include also both other possible branches p|U or p|V. Enumerate the resulting lattice points in the open ellipse, discarding imprimitive ones. For p=73,97,193,241,409,577,1009,2521,3361 there is **no** point even paying two of the three quotient integrality conditions with F_i>0. At 3361 the 179164 directions after the modular sieve give 12534 positive triples, two with exactly one integral coordinate. At 409 these counts are 21764,1895,2. Replay: `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z92_cover_lorentz.py` (bounded exact Python arithmetic, single engine; scales h by 6). No assertion about larger C, irrational directions, other starting tripods or unrestricted solutions. The greedy source is genuinely one-sided, H=−1, not a conversion of signed ES. The determinant and inverse calculations are specific to 4, not numerator 8; §4 controls still apply and the two small (★) zeros above are actual inputs. The prime step excludes dividing all denominators by p and is not a square-class forcing law.
+
+**Decisive inverse test (EVIDENCE, exact single engine).** The modular seed fixes one obstruction to integrality, not the simultaneous division of `4pΔ h_j h_k` by both F's. The stronger conjecture that some rational direction works, with *no* bound on C, already fails for this greedy starting frame at **2521≡1 mod 840**. At 73,97,409,2521 the 42,48,90,54 ordered ES triples respectively had **zero** admissible rational preimages. This explicitly tests a proposed construction, not a way to prove existence by testing successes.
+
+Replay: `ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python scripts/z92_cover_inverse.py` (SymPy 1.14.0). Enumerate sorted denominators r≤s≤t by p/4<r≤3p/4 and pr/(4r−p)<s≤2pr/(4r−p), with t forced, then permute. A lift of any target (X₁,X₂,X₃) must satisfy both homogeneous cubics `X_i h_i F_3 = X_3 h_3 F_i`, i=1,2. Scale to c=6 (no admissible point lost), i.e. a=2U+p(b+6), b=3(V+px) in rational variables now denoting the ellipse coordinates divided by c. Eliminate V by the resultant, nonzero at every tested triple. For every rational root U of the resultant take the rational roots of a surviving nonzero equation in V (they never both vanish identically), check both equations and positivity of a,b,Δ,F_i. `ground_roots` uses exact polynomial factorization, not a precision cutoff. This leaves real irrational directions or different starting lattices as separate questions; no reason found for a simultaneous rational lift from the greedy lattice at all large primes.
