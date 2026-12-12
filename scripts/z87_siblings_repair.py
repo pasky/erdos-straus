@@ -31,12 +31,13 @@ def route(p, M, path, face_divisor, debt, dual=False):
     if dual:
         x = (p*y+1)//4
         assert y % 4 == 3 and gcd(M//4, x)**2 % face_divisor == 0
-        assert (face_divisor+x) % y == 0
+        assert (4*face_divisor+1) % y == 0 and (face_divisor+x) % y == 0
         print('dual', y, face_divisor)
         return
     fixed = face_divisor or 1
     assert y % 4 == 3 and M % (4*y*fixed) == 0
     x = (p+y)//4
+    assert gcd(face_divisor or p, y) == 1
     assert x % fixed == 0 and (p*x+(face_divisor or p)) % y == 0
     print('face', y, face_divisor or 'p')
 
