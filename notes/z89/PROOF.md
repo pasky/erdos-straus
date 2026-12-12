@@ -160,3 +160,22 @@ Whether they occur infinitely often, or conditionally on H, is not claimed.
 
 **9.4 Status.** The 2-adic/transfer route has no traction. Forced exit requires a nonresidue letter, i.e. the
 CT/B2 input again. Pivot (R2b): a global attack on full ES rather than a parity statistic.
+
+## 10. R2b pivot (started; Assessment + sketch, nothing claimed proved)
+
+**Full ES as a p-free open covering (PROVED, elementary; §2 plus its Type II twin).** Type II ⟺ ∃ coprime a,b and
+e | a+b with p ≡ −e (mod 4ab) (from p+e = 4abk). Type I ⟺ ∃ a,k and d | 4a²k+1 with p ≡ −d (mod 4ak). So for
+primes, **ES(p) ⟺ p ∈ V := U_I ∪ U_II**, a union of residue classes whose data do not depend on p, i.e. an open subset
+of Ẑ. T1 says the odd squares lie outside V; the sign lemma says each class lies in a nonresidue half for one character.
+**Profinite non-coverage (SKETCH, to be proved or killed next).** Take x ∈ Ẑ with x ≡ 1 at every prime other than ℓ₀
+and x a nonresidue at ℓ₀. Then V-classes can contain x only if ℓ₀ ∣ k (Type I) or ℓ₀ ∣ ab (Type II). The sign lemma
+shows this, and the remaining equations become twisted (★)/Type II equations for N = ℓ₀^j with targets mod ℓ₀^{i}.
+A measure count (Σ_classes ℓ₀^{−level} against the coset measure 1/ℓ₀, with the polylog solution counts) suggests that
+some such x avoids V for large ℓ₀. If proved, this gives an *unconditional* replacement for the H-conditional trap-point
+statement: for every M, infinitely many primes (Dirichlet) that are nonresidues mod ℓ₀ avoid every ES class of
+modulus dividing M. Hence **every proof of ES must use classes of modulus not dividing any fixed M**, ultimately
+archimedean ones (modulus > p turns "p ≡ −e (4ab)" into the exact equation 4ab − p = e | a+b).
+**Next (R2b proper):** (i) prove or refute the sketch with an explicit ℓ₀ (counting bound for the twisted equations at
+N = ℓ₀^j); (ii) if it holds, attack the archimedean side directly: for moduli n = 4ab ∈ (p, p + a+b], the condition is
+a short-interval statement about the hyperbola ab ≈ p/4 near p. This is the only place where the integer p, not its
+profinite image, enters.
