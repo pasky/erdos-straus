@@ -21,7 +21,7 @@ Nothing here amounts to an ES claim, so there is no ALERT.
 | §8 early kill at p=29761: no Type II solution has a label D with gcd(D,p²−4)>1 | **confirmed by an independent engine**, with no divisor lists and the X range widened to all of (p/4,p) | CERTIFIED (two engines) |
 | §9 crossing identity pδ=4Cab−a−b, its converse, sign δ>0 | correct | PROVED (elementary) |
 | §9 supply (least nonresidue q, F=q or 3q, δ<3q) | correct | PROVED (elementary) |
-| §9 payment at δ≤3; general e\|h and 4nh/e lifts; Jacobi steps | correct; one implicit coprimality hypothesis, automatic at δ≤3 (F1) | PROVED |
+| §9 payment at δ≤3; general e\|h and 4nh/e lifts; Jacobi steps | correct; the implicit hypothesis p∤C is automatic for every negative crossing (F1, amended) | PROVED |
 | §9 δ≤3 ⇔ Type II with ET c≤3 | correct in both directions; all coprimality steps checked | PROVED (elementary; a known restriction, as the note says) |
 | 14 (★) zeros: crossing certificates; F=11/111 price table at 29761 | replayed, and each certificate turned into an exact ES triple | CERTIFIED (two engines) |
 | §0 Triage NULL, STATUS none | agree; optionally one FRONTIER §6 METHOD-CX line for §8 | — |
@@ -86,10 +86,21 @@ The note claims no external priority, and none is needed.
 * **Lift when e|4nh and 4h|en.** h″=4nh/e divides n². Then e(p+4h″) ≡ pe+4h ≡ 0 mod F, using 4n≡1 and gcd(e,F)=1. ✓
 * **The actual crossing.** h=Ca², since 4Ca² = a(F+1) ≡ a. For δ=2, (2/F)=1 forces F≡7 mod 8, so 2|n=Ca, so 2|Ca². For δ=3, (3/F)=−(F/3)=1 forces F≡2 mod 3, so 3|n, so 3|Ca². ✓
 
-**F1 (recommended wording; not a gap at δ≤3).** §1 needs the parameter h/δ to be prime to p, i.e. p∤C as well as p∤a. The note assumes only that a and b are prime to p.
-* At δ≤3, p∤C is automatic. If C=pC′, then δ = 4C′ab − (a+b)/p ≥ 4ab − (a+b)/5. With a+b ≤ ab+1, δ≤3 would force 19ab≤16, which is impossible.
-* For the general "h|n², e" statement and for larger δ the hypothesis must be stated. A crossing with p|C forces p|a+b, and then §1 does not apply.
-* Suggest one clause: "(p∤C, automatic for δ≤3)".
+**F1 (optional wording; not a gap).** §1 needs the parameter h/δ, and in general every h|n², to be prime to p. That means p∤C as well as p∤a.
+
+> **Amended (R1c-a).** The first version of this item said p∤C was automatic only for δ≤3 and had to be stated for
+> larger δ. That was too weak.
+
+* **p∤C holds for every negative crossing, whatever δ is.** If p|C, then F=4Ca−1≡−1 mod p. Because p≡1 mod 4 (a
+  standing hypothesis), −1 is a square mod p, so (F/p)=+1. That contradicts the requirement (F/p)=−1.
+* **Consequence.** n=Ca is a p-unit, so every h|n² is prime to p. This covers h/e and 4nh/e in the general lifts, and
+  h=Ca²/δ in the actual crossing. The same fact gives p∤w in the c≤3 forward direction.
+* **Nuances checked.**
+  * The argument uses p≡1 mod 4, which holds for all hard inputs.
+  * It applies only to *negative* crossings. Sign-blind crossings with p|C do exist: p=5, C=5, a=1, b=4 gives
+    pδ=75, δ=15, with F=19≡−1 mod 5 a square. But §9 keeps only negative crossings.
+  * My earlier size argument for δ≤3 (19ab≤16) is still correct but is now unnecessary.
+* Suggested clause, optional: "(p∤C is automatic: otherwise F≡−1 is a square mod p)".
 
 **δ≤3 ⇔ ET c≤3.**
 * **Forward.**
@@ -97,7 +108,7 @@ The note claims no external priority, and none is needed.
   * With A=a/g, B=b/g, c=δ/g, we get pc = 4CgAB − (A+B).
   * A prime dividing c and A would divide A+B, hence B. So (c,AB)=1.
   * δ|Ca² ⇔ c|CgA², which gives c|Cg. Put w=Cg/c, so 4wcAB = A+B+pc. This is exactly ET Prop 2.7's second bullet with (a,b,c,d)=(A,B,c,w).
-  * p∤w follows from p∤C (F1) and p∤g.
+  * p∤w follows from p∤C (automatic for negative F; F1) and p∤g.
 * **Converse.**
   * Take δ=c, (a,b)=(A,B), C=wc. Then F=4wcA−1 ≡ −1 mod c, so F is coprime to c, and F|c(p+4wA²) gives F|p+4wA².
   * F is negative by the §1 reciprocity screen, since wA² divides (wcA)².
@@ -132,7 +143,7 @@ The note claims no external priority, and none is needed.
 
 * **Labels.** §8's 29761 kill and §9's F=11/111 table and 14 certificates can be upgraded from EVIDENCE to **CERTIFIED (author and Opus engines)**. §0's label line should mention §§8–9, and its Review line should cite this report.
 * **Triage.** NULL with STATUS delta none is appropriate. §8 is a method counterexample, a "retain one p²−4 base" principle that fails at 29761; one FRONTIER §6 METHOD-CX line is optional. §9 ends, as the note says, at a known Type II parameter restriction (ET c≤3), with no supply.
-* **Edits.** (F1) Add "p∤C (automatic for δ≤3)" to the payment paragraph and to the general e-lift. Optionally note that c|A+B is implied by the equation.
+* **Edits (all optional).** (F1, amended) Add one clause to the payment paragraph: "p∤C is automatic, since otherwise F≡−1 is a square mod p". Optionally note that c|A+B is implied by the equation.
 
 ## 7. Not checked
 
