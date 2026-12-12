@@ -1,7 +1,7 @@
 ## §0
-Result: Some soluble hard inputs require slopes of height ≫√p (I) or ≫p^{1/3} (II) from **every** p+2 pair; changing anchors admits a common square lift and simultaneous digit exclusions, not a proof of supply.            Label: PROVED (elementary per input; rel. FHRSS for §2); CONDITIONAL on Dickson only for infinitely many in §3; CERTIFIED examples §§4,6–7
+Result: The §3 prime pattern forces height ≫√p (I) or ≫p^{1/3} (II, extra prime condition for all anchors) from **every** p+2 pair; changing anchors admits a common square lift and simultaneous digit exclusions, not a proof of supply.            Label: PROVED (elementary per input; rel. FHRSS for §2); CONDITIONAL on Dickson only for infinitely many in §3; CERTIFIED examples §§4,6–7
 Scope: The lower bounds are for the specified two-product comparison, including rational payment and both orders of II, not for ES window sizes. The changed-anchor results concern Type I. No proof or disproof of ES.
-Review: none
+Review: cross-model (`data/z86/xreview/REVIEW_CARRY_OPUS.md`; §3 Type II assertion corrected below)
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -48,13 +48,19 @@ Suppose p>100 and the following four numbers are prime:
 
     q=(p+2)/3,    (p+1)/2,    (2p+1)/3,    (p+3)/4.
 
-Then all successes in §1 are moving and **p≤1000 H² in I, p≤1000 H³ in II**, at every ordered factorization AB=p+2. Infinitely many such p are available **conditionally on Dickson**: at p=840t+1 the five distinct affine forms including p are all 1 at t=0, so admissible. To ensure a known hit even in this conditional infinitude, impose additionally p≡1 mod 16 and p≡−4 mod 47. At 2 all five forms are odd, at 47 all are units, and at every other prime the old progression is unchanged locally. Now k=47 has 4|x and k|p+4, giving payment 4.
+Then all successes in §1 are moving and **p≤1000 H² in I, p≤1000 H³ in II** at every ordered factorization AB=p+2, **except** that the II bound excludes `(B,w,m)=(3,2,1)`. To remove the exception assume additionally that `(8p+1)/9` is prime. Infinitely many such p are available **conditionally on Dickson**: at p=2520t+1 the six distinct affine forms including p are all 1 at t=0, so admissible. To ensure a known hit even in this conditional infinitude, impose additionally p≡1 mod 16 and p≡−4 mod 47. At 2 all six forms are odd, at 47 all are units, and at every other prime the old progression is unchanged locally. Now k=47 has 4|x and k|p+4, giving payment 4.
+
+> **Correction (z86 Opus review):** The four auxiliary primes alone do not suffice for the all-anchor II bound. At p=24685201, u=632954, c=5, w=2, m=1, the anchor `(q,3)` gives slope 3/2, H=3; see `data/z86/xreview/REVIEW_CARRY_OPUS.md` §2 for the certificate and the source of the repair. The inference from `d | ((B+1)L+2s)²` was invalid.
 
 **Proof.** Here A or B is 1 or 3 and the other is ≥p/3. The q factor is 1 mod 8. At k=3 all divisors of px are 1 mod 3. Also k=A is impossible: q is 1 mod 4, and k=p+2 gives prime x=(p+1)/2, where the residues of 1,x,p,px are 1,−1/2,−2,1 modulo p+2, with no opposites. Thus k≥7. In I, b=B is excluded as at the end of §2. For II we check b=B in the two cases below.
 
-*B≤3.* In II b=B would require b=3, w=u=m=1, p=3k−4, impossible mod 3. In II the right side of (2) cannot vanish either: that would give m/u=(B+1)/2 and hence u=1 since (m,u)=1. If B=1 then m=1, p+1=(4w−1)c, impossible by (p+1)/2 prime and 1 mod 4. If B=3 then m=2, 2p+1=(8w−1)c, impossible by 2p+1=3 times a prime 1 mod 8. Thus d divides the square of the nonzero right side of (2), since d|(h+1)². In I we have (2) itself. It follows that |g|,|L|≤8H in I or ≤36H² in II by (1). Now k≤3H+|L| and A≤k+|g|H, proving both bounds.
+*B≤3, I.* Since `0<2j−(B+1)<2j`, (1) gives `|L|<2v+s/j≤7H/3`. By (2), `d≤4|L|+2s<34H/3`, so `|g|≤|d−2v|≤34H/3`. Now `k≤3H+|L|` and `A≤k+|g|H`, proving the bound.
 
-*A≤3, I.* Since b≤(p+1)/(k−1)≤(p+1)/6 we have |g|≥vp/(6H), so |L|≤v(b+7)/(3|g|)≤H. Thus b≤4H by (1), whence |g|≤v(b+7)/3≤4v H, proving the bound.
+*B≤3, II.* Here b=B would require b=3, w=u=m=1, p=3k−4, impossible mod 3. Write `G=|g|, W=4w`. By (1), G divides both `Wu²−2` and `Wum−(B+1)`, hence also `u(B+1)−2m` and `Φ=2Wm²−(B+1)²` (multiply the preceding linear expression by Wm). The first cannot vanish: since `(m,u)=1`, vanishing would give u=1. If B=1 then m=1, `p+1=(4w−1)c`, impossible by `(p+1)/2` prime and 1 mod 4. If B=3 then m=2, `2p+1=(8w−1)c`, impossible by `2p+1` being 3 times a prime 1 mod 8. Thus `G≤6 max(u,m)`. Also Φ vanishes precisely in the excluded case, which gives `8p+1=(8u−1)(8c−1)`. If `(8p+1)/9` is prime it is 1 mod 8 and all divisors of `8p+1` are 1 or 3 mod 8, ruling this out.
+
+Suppose Φ nonzero. We have `Wum≤GH+4`. When `u≤m`, this gives `Wu≤10H`, hence `G,|L|≤Wu²≤25H²`. When `u>m`, it gives `Wm≤8H`, hence `G≤|Φ|≤max(2Wm²,16)≤32H²`. Also `u/m≤(|Φ|H+4)/(Wm²)≤5H` and `|L|≤Wu²/G≤(u/m)(H+4/G)≤25H²`. Again `k≤3H+|L|`, `A≤k+GH`, proving the bound.
+
+*A≤3, I.* Since b≤(p+1)/(k−1)≤(p+1)/6 we have |g|≥v(p−1)/(6H), so |L|≤v(b+7)/(3|g|)≤H. Thus b≤4H by (1), whence |g|≤v(b+7)/3≤4v H, proving the bound.
 
 *A≤3, II.* Put W=4w and C=c−mA. If C=0, m=1 and c=A, so WA−1 divides p+A. For A=1 this contradicts the p+1 factorization, for A=3 the p+3 factorization (WA−1 is odd and 2 mod 3). Write t=k−A>0. We have
 
@@ -89,7 +95,7 @@ Indeed (b,C)=1 and g=gcd(R,C)=gcd(S,C). Cancel g and use (C/g,R/g)=1. Thus the a
 
     X,    y=bE−X,    z=p(bX−D).
 
-Here 4(bX−D)=bp+1, Xy=E(bX−D), and 4Xy−p(X+y)=E. Thus positivity and the integer third payment are exact. Conversely on a Type I solution take the two p-free coordinates X,y. With a=4X−p and E=4Xy−p(X+y)>0 one has E|Xy since E|pXy and p∤E. Hence b=(X+y)/E is integral (E|p(X+y)), and D=(ab−1)/4=X²/E is integral: indeed E|X(X+y) and E|Xy. This gives a lift at N. No bounded digit-sum or denominator hypothesis enters. This is the Type I parametrization in a symmetric normalization, not a new equivalence to ES via Type I alone.
+Here 4(bX−D)=bp+1, Xy=E(bX−D), and 4Xy−p(X+y)=E. Thus positivity and the integer third payment are exact. Conversely on a Type I solution take the two p-free coordinates X,y. With a=4X−p and E=4Xy−p(X+y)>0 one has E|Xy since E|pXy and p∤E. Hence b=(X+y)/E is integral (E|p(X+y)), and D=(ab−1)/4=X²/E is integral: indeed E|X(X+y) and E|Xy. This gives a lift at N. No bounded digit-sum or denominator hypothesis enters. This is the Type I parametrization (`notes/z84/GEOM_LATTICE.md` Thm 1 (I.b)) in a symmetric normalization, not a new equivalence to ES via Type I alone.
 
 **What survives a prescribed prime seed f?** Allow all M divisible by f, and arbitrary a,b. The test is exact for Type I with **f|Y**: necessity is immediate. For sufficiency write D=T v², X=T v w, (v,w)=1, by reducing X/D=w/v and using D|X². Then Y=bX−D=T v(bw−v), y=T w(bw−v). Reversing X,y keeps b and replaces v by bw−v. For a **prime** f|Y one orientation has f|T v, hence f|N. For composite f this argument would require a single orientation in which f|N, not merely f|Y. This shows exactly where the free multiples end: at q the least nonresidue (not the q of §3) one must still force an actual Type I modulus b with b≡−1/p mod q. The normalized level T need not equal q (compare `notes/z84/GEOM_LATTICE.md` §2). The converse formula also gives a way to test this without bounding the larger coordinate: the smaller of X,y is at most 2p/3 because the third denominator is a multiple of p, and for each candidate smaller X one need only try D|X².
 
