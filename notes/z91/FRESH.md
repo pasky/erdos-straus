@@ -25,10 +25,15 @@ CERTIFIED (brute force): bijection with direct Type II enumeration for all prime
 **R1b (Type I).** p | x: the Type I solutions are given by coprime a, b and t with 4abt = pw+1 and w | a+b
 (w | t(a+b) and gcd(w,t) = 1).
 
-**R1c (form version of R1a).** Type II(p) ⟺ ∃ δ ≥ 1 and an integral binary form [D, 2b, E] with b² − DE = −δp,
-b > 0, 2δ | b and **2b | D+1**. (Map: k = b/(2δ), c = (D+1)/(2b), m = c²δ, u = (D+1)/4 = cδk; D | b²+δp ⟺
-D | 4pc²δ+1 because 4cδk ≡ 1 (mod D).) Then D, E > 0 automatically. CERTIFIED: same triple sets as R1a for
-primes p ≡ 1 (4), 5 < p < 300.
+**R1c (form version of R1a).** Type II(p) ⟺ ∃ δ ≥ 1 and an integral binary form [D, 2b, E] with **D > 0**,
+b² − DE = −δp, b > 0, 2δ | b and **2b | D+1**. Then E > 0. Positivity of D must be imposed: D = −1 satisfies
+2b | D+1 = 0 for every b, and Q₀ of §2 is such a point. Map: k = b/(2δ), c = (D+1)/(2b) ≥ 1, m = c²δ,
+u = (D+1)/4 = cδk. Since D = 4cδk − 1, we have **4cδk ≡ +1 (mod D)**, and therefore D | b²+δp ⟺ D | 4δk²+p ⟺
+D | 4pc²δ+1 (gcd(D, 4c²δ) = 1). CERTIFIED: same triple sets as R1a for primes p ≡ 1 (4), 5 < p < 300.
+
+*Range lemma (PROVED, used by all checks).* In a Type II solution with u ≤ v, 4x−p ≥ 3 and
+(4x−p)/(px) = 1/(pu) + 1/(pv) ≤ 2/(pu), so u ≤ 2x/(4x−p) ≤ 2x/3 ≤ p/2 (x ≤ 3p/4). Hence min(u,v) ≤ p/2 and
+D = 4·min(u,v) − 1 ≤ 2p − 1. The scripts' cutoff u ≤ p+1 is therefore complete for unordered pairs.
 
 **R2 (residue-pair form of (★)).** For d ≥ 2 with gcd(d,p) = 1 let r_d, κ_d ∈ [1, d−1] be the least positive residues
 of −p and −p⁻¹ mod d (d | p+1 gives r_d = κ_d = 1). Then r_dκ_d ≡ 1 (mod d), and **(★)(p) ⟺ [∃ d: r_dκ_d = d+1 and
@@ -36,8 +41,9 @@ of −p and −p⁻¹ mod d (d | p+1 gives r_d = κ_d = 1). Then r_dκ_d ≡ 1 (
 κ_d = 1 ≠ 4C. (Solution: u = r_d, 4C = κ_d, d = 4uC−1 | p+u.) CERTIFIED: agrees with direct (★) for primes
 p ≡ 1 (4) below 1500, including the (★)-zeros 409 and 577.
 
-**R3 (all numerators).** Coprime pairs (u,B) with u | p+B and B | p+u are exactly the c = 1 Type II lines of C/p for
-all C, with C = (p+u+B)/(uB) and C/p = 1/(uB) + 1/(pu) + 1/(pB). (★) is the part with 4 | C.
+**R3 (all numerators).** For p ≥ 3, coprime pairs (u,B) with u | p+B and B | p+u are exactly the c = 1 Type II lines of C/p for
+all C, with C = (p+u+B)/(uB) and C/p = 1/(uB) + 1/(pu) + 1/(pB). This includes degenerate pairs such as (1,1), C = p+2,
+whose representation has a denominator 1. (★) is exactly the part with 4 | C; its pairs have u, B < p.
 
 (Turn-1 "R4" (window/Heegner remarks) withdrawn: it used undefined exponent-box conventions and proved nothing.)
 
@@ -85,5 +91,38 @@ nine levels m ∈ {1,2,3,4,6,9,12,18,36}, plus Type I w = 3. That is a fixed fin
 some N/p has a solution with all denominators ≡ 0 (mod 4). An upward 2-adic step would be a local move on solutions,
 which is excluded by the steering, so I did not pursue it.
 
-## 4. Status after R1b
+## 5. R1c: global structure of the numerator spectrum — collapses
+Setup: Spec(p) = {N ≥ 1 : N/p = 1/x+1/y+1/z solvable}, so N ≤ 3p. Each solution (N; x, y, z) has a primitive part
+T = (x,y,z)/g, g = gcd(x,y,z), with N(T) := p(xy+yz+zx)/(xyz) = gN.
+
+**Lemma S (PROVED, elementary).** (i) Spec(p) is closed under divisors (N/p = Σ1/x_i ⟹ (N/t)/p = Σ1/(t x_i)).
+(ii) Scaling: N ∈ Spec via a triple with t | gcd ⟹ tN ∈ Spec. (iii) **(x,y,z) ↦ (x,y,z)/gcd is a bijection from the
+solutions of 4/p onto the primitive triples T with N(T) ≡ 0 (mod 4)** (gcd g ↔ N(T) = 4g). In particular
+#{primitive T : 4 | N(T)} = f₄(p).
+*Consequence (Assessment).* "Using all soluble numerators at once" contributes only two things.
+- Multiples of 4: this is literally the ES solution set under the bijection (iii), so there are no extra tickets.
+- Numerators N ≢ 0 (mod 4): these give no 4/p solution without a numerator-transport law. Uniform laws of this kind
+  are refuted (FRONTIER §4 items 2–3), and I found no p-specific one.
+A divisor-closed set avoiding 4ℤ is no contradiction ({N : 4 ∤ N} is itself divisor-closed). So size or density of
+Spec(p) cannot force 4 ∈ Spec. Additive 4-specific splits (4 = 1+3: 4/p = 1/x + (4x−p)/(px)) are just the Type I/II windows.
+
+*Data (CERTIFIED, `scripts/z91_fresh_spec.py 420`, `data/z91/fresh/spec_420.json`, one engine).* For primes p ≡ 1 (4),
+13 ≤ p ≤ 409, I listed all (N; x ≤ y ≤ z) by N mod 4, total and primitive. Spec(p) has 18–103 numerators; the least
+missing numerator lies between 8 (at 241, where 8/241 fails) and 29. The N ≡ 1 (mod 4) class dominates. There is no
+visible exact relation between the class counts. This is not a systematic identity search: FRONTIER §6 already records
+the exact-identity nulls.
+
+*Equivalent forms found on the way (PROVED, elementary; equivalent to Elsholtz–Tao's parametrisations, not new).*
+- Type II ⟺ ∃ coprime a, b and t ≥ 1 with (4abt−1) | (a+pb). Equivalently, a+pb has a divisor ≡ −1 (mod 4ab).
+- Type I ⟺ ∃ t, j ≥ 1 such that p² + 4tj² has a divisor X ≡ −p (mod 4tj), with X = 4tja − p and
+  (4tja−p)(4tjb−p) = p²+4tj².
+- Together with R1d: ES(p) ⟺ ∃ δ, k such that p+4δk² has a divisor ≡ −1, or p²+4δk² has a divisor ≡ −p,
+  (mod 4δk). These are not yet replay-checked; they are not used for any claim.
+
+*Fixed-modulus-p (Weil) kill test for the next swing (Assessment).* The a = 1 Type II slice is "(4u−1)w ≡ 1 (mod p)
+with branch index b = ((4u−1)w−1)/p dividing u". Forcing b = q exactly by congruences (q | b, q | u and box UW < pq/2)
+leaves expected count UW/(pq²) < 1/(2q), against a Weil error of about √p. So the exactness constraint always pins the
+expected count below 1. This is B3/B2 seen from the one genuinely pointwise tool at fixed p.
+
+## 4. Status after R1c
 No surviving forcing mechanism. Cone/orbit: dead (§2). 4-specificity: only quantitative on 𝔐 (§3, Assessment).
