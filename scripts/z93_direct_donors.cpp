@@ -1,4 +1,4 @@
-// Ordered-by-size 2/p source and pressure-test enumeration. 17 <= p <= 5000000.
+// Ordered-by-size 2/p source and pressure-test enumeration. 17 <= p <= 10000000.
 #include <cassert>
 #include <cstdio>
 #include <cstdlib>
@@ -7,7 +7,7 @@ using I=__int128;
 using L=long long;
 void out(I n) {if(n>=10) out(n/10); putchar('0'+n%10);}
 int main(int argc,char** argv){
-    assert(argc==2); int p=atoi(argv[1]); assert(p>=17&&p<=5000000&&p%8==1);
+    assert(argc==2); int p=atoi(argv[1]); assert(p>=17&&p<=10000000&&p%8==1);
     int M=3*p/2;
     std::vector<int> s(M+1);
     for(int i=2;i<=M;++i) if(!s[i]) for(int j=i;j<=M;j+=i) s[j]=i;

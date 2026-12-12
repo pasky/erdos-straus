@@ -3,7 +3,7 @@ Result: The first same-split even return can be 4 instead of 2 (infinitely often
 Scope: Power-transfer tests and a two-donor construction on restricted inputs, not ES or an implication from solubility of squares.
 Review: none for §§6ff; cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
 R1b: PROVED (elementary base equivalence and large-prime lemma; rel. Bombieri–Vinogradov, ineffective threshold, linear sieve, Mertens for quantitative supply on every odd exponent progression); CERTIFIED (fixed-H examples; independent Opus replay).
-R1c: PROVED (elementary reciprocal chord recovery and a family); EVIDENCE (finite tests, one author). No general chord supply established.
+R1c: PROVED (elementary reciprocal chord recovery and a family); EVIDENCE (finite tests, one author). R2a: even allowing all donor types, strict chord supply fails at 5410441 and 1378441 (EVIDENCE, exhaustive §8, one triple engine).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -117,4 +117,19 @@ Replay in repo root:
     timeout 12 g++ -Wall -O3 scripts/z93_direct_donors.cpp -o data/z93/direct/donors
     timeout 30 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors
 
-**Gap and next attack.** No lower bound for successful donor pairs. A sharp next question is whether one can choose n among these donor normals so the two smallest projections Cᵢ *force* divisor choices reconstructing a positive R with the third coordinate and dyadic budget already paid. At a hypothetical failure every such line has only odd quotients among integral numerator-two points. The tie includes the exact linear relation among three divisor choices and 4abc|U·R, not just two independent projection conditions. No p-average, signed reflection, polylog search bound or assertion that small factors or a main term cover all classes. F1–4: strict ET orientation is still required (odd squares fail); 4abc instead of 8abc matters, e.g. the 3361 quotient 113 is odd. Neither composite nor restricted zeros are targets; 1724209 is a (★)-zero. No general result for ES.
+**Gap (universal supply now refuted in §8).** The two smallest projections Cᵢ cannot in general force divisor choices reconstructing a positive R with the third coordinate and dyadic budget already paid. At a hypothetical failure every such line has only odd quotients among integral numerator-two points. The tie includes the exact linear relation among three divisor choices and 4abc|U·R, not just two independent projection conditions. No p-average, signed reflection, polylog search bound or assertion that small factors or a main term cover all classes. F1–4: strict ET orientation is still required (odd squares fail); 4abc instead of 8abc matters, e.g. the 3361 quotient 113 is odd. Neither composite nor restricted zeros are targets; 1724209 is a (★)-zero. No general result for ES.
+
+## 8. R2a. Strict chords miss even without alignment
+
+The §7 pressure test gives an aligned transverse chord at all 14 (★)-zero primes of `data/z58/screens/star_prime_zeros.txt` (one incidence each at 1726201 and 8813281). It also gives one or more at 7909441 and 8604961 (`Q3_PIVOT.md`) and 944329 and 1915201 (`notes/z84/SUMPROD_EXPAND.md` §5). But at the remaining large PC miss **5410441** it gives **none**, likewise at **1378441** found screening 1 mod 840 with 11,13,17 residues. This falsifies the hoped-for chord theorem, not ES.
+
+**Even stronger check (same triple engine).** Include *every* one-odd 2/p source, even the all-p-divisible source, every permutation and all types, without requiring the same p pattern between the two sources or with the target. For every unordered all-even 2/p target (x,y,z), look for equal rational slopes among donors (a,b,c), in reciprocal coordinates. The slope used is
+
+    (1/a−1/x)/(1/b−1/y) = (x−a)by / ((y−b)ax).
+
+Remove equal-coordinate or equal-pair-ratio matches first (exactly the fixed-slot and fixed-ratio degeneracies in §6 when aligned). Distinct sources on a common line through this target are now exactly collisions of the signed reduced slopes; the third coordinate follows by the common sum. Permuting every slot simultaneously allows the sorted target convention. At 5410441 there are 2853 ordered sources and 104 targets, zero collisions, and at 1378441 respectively 1899,132,zero. The largest p for these and the panel is below 10⁷: x≤1.5·10⁷, N≤1.5·10¹⁴, N²+N fits signed 128 bits, and the engine checks the reconstructed identities with arbitrary-precision integers. Reuse the §7 compilation, then:
+
+    ulimit -v 500000
+    timeout 130 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors stress
+
+Only the strict test is refuted; no claim about lines retaining a slot or pair ratio. I retire the donor approach.

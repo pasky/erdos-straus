@@ -1,6 +1,6 @@
 """One-odd 2/p donors only. No ordinary ES search used in constructing lines."""
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import gcd, isqrt, lcm
 from subprocess import check_output
 import sys
@@ -127,7 +127,40 @@ def pressure(path,p):
     print('pressure',p,sum(map(len,T.values())),len(heights),min(heights,default=None))
 
 
+def any_type(path,p):
+    # No alignment or exclusion of the all-p-divisible source. Work directly
+    # with slopes on the plane of reciprocal coordinates, in Q, not mod p.
+    rows = {tuple(map(int,s.split())) for s in check_output([path,str(p)]).splitlines()}
+    assert all(2*x*y*z == p*(x*y+y*z+z*x) for x,y,z in rows)
+    sources = {s for r in rows if sum(r)%2 for s in permutations(r)}
+    targets = {r for r in rows if not sum(r)%2}
+    hits = 0
+    for x,y,z in targets:
+        count = {}
+        for a,b,c in sources:
+            if x==a or y==b or z==c or x*b==y*a or x*c==z*a or y*c==z*b:
+                continue
+            u,v = (x-a)*b*y,(y-b)*a*x
+            g = gcd(u,v)*(1 if v>0 else -1)
+            key = u//g,v//g
+            hits += count.get(key,0)
+            count[key] = count.get(key,0)+1
+    print('any type',p,len(sources),len(targets),hits)
+    if p==5410441:
+        assert (len(sources),len(targets),hits)==(2853,104,0)
+
+
 if __name__ == '__main__':
+    if len(sys.argv)==3 and sys.argv[2]=='stress':
+        with open('data/z58/screens/star_prime_zeros.txt') as panel:
+            for line in panel:
+                if line.strip() and not line.startswith('#'):
+                    pressure(sys.argv[1],int(line))
+        for p in (7909441,8604961,944329,1915201,5410441,1378441):
+            pressure(sys.argv[1],p)
+            if p in (5410441,1378441):
+                any_type(sys.argv[1],p)
+        sys.exit()
     for p in (3361,876481,1724209,422041,120121):
         if len(sys.argv)>1:
             pressure(sys.argv[1],p)
