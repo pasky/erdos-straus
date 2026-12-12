@@ -1,6 +1,6 @@
 ## §0
-Result: Mixed incidences force four simultaneous exclusions from the divisors of (p−1)/4; from the least 3 mod 4 nonresidue q one can always force a coupled negative pair with defect <8q², not necessarily a payable incidence. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
-Scope: Necessary consequences of a hypothetical prime failure; neither a global obstruction at an actual prime nor a proof of ES. No supply theorem for a payable triangle.
+Result: Every prescribed positive-character multiplier t coprime to the least 3 mod 4 nonresidue q admits a signed pair of defect v divisible by t with v/t ≪ q log q (log log q)²; signed division of its actual shifted product to defect one escapes all three §4 traps but leaves a divisor test. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
+Scope: The mark theorem and all forced sign supplies are for primes p≡1 (24). Necessary consequences of a hypothetical prime failure; neither a global obstruction at an actual prime nor a proof of ES. No supply theorem for a payable triangle.
 Review: none
 Triage: NULL
 STATUS delta: none
@@ -83,3 +83,79 @@ Replay from the repository root: `ulimit -v 1000000; timeout 30 uv run --offline
 | F4 line zeros | §4 checks the 14 star zeros and 30 G-star zeros in 1 mod 24. No reliance on a fixed cofactor or on success of either line. 1724209 gives failures of both proposed sufficiency tests. |
 
 **Assessment (B1–6).** The ratio prices constrain *every* mixed incidence, not a local model for p. No signed reflection, pooled factors, fixed menu, averaging over p, or claim that parity or a positive main term supplies divisors. A proof still needs the exact tied factor or an exit off its own incidence. Next: allow new decompositions at the shifted `ph+v`, and seek a strict decrease in v by refactoring either end before returning. Reducing v modulo q alone loses the sign at Q already at 329617.
+
+## 6. R1b: the defect can always be removed — at a price
+
+First a caution. If one keeps `r′s′=rs` exactly and reroots by `q′=4r′−p, Q′=4s′−p`, the new `(q′Q′−p)/4` differs from v by `p(r+s−r′−s′)`. Thus **no strict positive decrease below p** can come from that raw refactor alone. Instead use both factorizations, of `rs=(ph+v)/4` and of v. Write `[z]` for the representative in `[1,p)` of a nonzero residue; fractions in brackets are evaluated in the field.
+
+**Rule (PROVED).** For every `D|rs, u|v` such that `χ(Du)=−1`, put
+
+    R=[D/u],     E=[(rs/D)/(v/u)],     H=(4RE−1)/p,     k=−p mod 4R (least positive).
+
+Then `χ(R)=χ(E)=−1`, H and k are positive levels 3 mod 4, and
+
+    Y_H=RE,        R | X_k,       kH=1 mod 4R.
+
+Indeed `4RE=1 mod p`; positivity and the two congruences follow directly. No sign hypothesis on the individual primes assigned to either side. To decrease to any intermediate `v′|v` of positive character, do the same with u and `(v/v′)/u` for `u|v/v′`: `4RE=pH+v′` with both signs negative (H need not be positive for arbitrary v′). Canonical reduction by p is essential. The resulting level is generally **not** the old h, and `p=kQ′−4` is not asserted. In particular removing v here is not a descent to the S=B=1 case of §1.
+
+**Joint all-miss restriction.** At every factor allocation in this rule each of the following three divisor sets must be disjoint from its negative, taken modulo the indicated level:
+
+    divisors of RE mod H;      divisors of p X_k mod k;      divisors of p C_k mod k.
+
+The equations after the first denominator are as in §§1–2. Here `X_k=R ceil(p/(4R))` is prime to p, and `C_k<p` since `R<p`. Moreover the old factor split can be varied **inside** this restriction: for any positive-character prime l separating the two sides of the allocation one can move it across and enforce the three tests also at `[lR]` or `[R/l]`. Products of any two negative factors on the same side likewise. This does not claim that factors can be reused. Just testing the existence of negative divisors, even after the exact decrease to v′=1, is insufficient.
+
+**Nonvacuous refactoring, finite.** Use v=`m·[−p/(4m)]_q`, with the bracket now mod q, skipping nonunits m mod q and nonpositive characters of v. Test all D negative and u positive in character (a subset of the rule). The first successful allocations in the replay for the three sterile inputs are
+
+| p | m | v | D | u | R | E | exit (first denominator) |
+|---|---:|---:|---:|---:|---:|---:|---|
+|329617|2|16|39|4|82414|270455|X at 39, `82414`|
+|1724209|3|54|37483|54|1118237|69|Y at 179, `133037126667777`|
+|183783601|1|9|74|1|74|148392840|Y at 239, `2018140616838446160`|
+
+In particular at 1724209, `s=449796=12·37483`; the new Y-level uses a private factor of the *new* shifted product, not just rearrangement of r. At this input `m=2^j`, `0≤j≤14` all miss or are skipped, then `j=15` gives X at 79. So it is worth leaving the dyadic chain even if one can restore the signs on it.
+
+**Replay and screens.** `(ulimit -v 1000000; timeout 60 uv run --offline --no-project --with sympy python -m scripts.z89_obstruct_lift)`; SymPy 1.14.0 divisor lists, exact Fraction checks of reported triples, one lane. At m=1,2,3 the same tests pass the near-square `1299601=1140²+1` via X at 559 and `7623960367129=2761152²+25` via X at 693087306103, also `4189609,322030801,3153419441929`. For `p≡1 (24)` in the F4/F2 panels they pass all 14 star zeros and the 6 R₈ zeros (numerator 4 only), miss `2094481,4617649` among the 30 G-star zeros. F1, F3 and the full 8/n controls as in §5. The tiny multiplier cutoff is an experiment, not a proposed universal bound.
+
+## 7. A simultaneous sign theorem for every mark
+
+Return to p≡1 (24), q and ℓ as in §4. All signs are at p. Write `L(q)=log(3q) (log log(9q))²`. The implicit constants are absolute.
+
+**Lemma.** For **every** unit a mod q there is an integer `w≪q L(q)` of positive character representing a. More precisely one can take `w=m d_m`, `m≪L(q)`, where `d_m` is the least positive residue of a/m mod q. For `3∤q` one can take `m≤32`.
+
+*Proof.* The dyadic proof in §4 used only that c was a unit, so handles `3∤q`. If `3|q`, we must have `q=3ℓ`: q/3 is negative and q≤3ℓ. In particular ℓ≡1 mod 4. We prove that all `d_m` for units m≤H cannot be negative when `H=⌈C L(q)⌉` for sufficiently large absolute C and large q. Then m itself is positive in character since H<ℓ. Bounded q are covered by §4 with an enlarged constant.
+
+Assume joint negativity. By §4 we have the exact pattern
+
+    d_m=e_m ℓ+g_m,    e_m=1 or 2,    0<g_m<2ℓ,
+    d_m/e_m a negative prime 1 mod 4 strictly above ℓ.
+
+Indeed take e_m=1 for odd d_m and 2 for even d_m; equality to ℓ is excluded by coprimality. If `2m≤H` then **`g_{2m}=g_m/2`**. For even d_m this is ordinary halving; for odd d_m the new residue is `(d_m+3ℓ)/2`, even since d_m and ℓ are 1 mod 4. Consequently the largest power of 2 at most H/m divides g_m.
+
+Here is the constraint across chains. If `4m j²≤H` with m,j units mod q, then
+
+    g_m=j g_{mj}.
+
+Indeed their difference is a multiple of ℓ by the residue equation, and also of the largest dyadic power ≤H/(mj), strictly greater than 2j. Its absolute value is <2jℓ. Therefore every g_m is divisible by the lcm of all units j through `√(H/m)/2`. For any real U sufficiently large the lcm of units up to U is `≥exp(c₀ U)` with absolute c₀>0: the unrestricted lcm contains the largest binomial coefficient of row `⌊U⌋` by the factorial valuation formula (each prime-power floor difference is 0 or 1), and deleting 3,ℓ loses at most U².
+
+Now take `m≤H/(K log² H)` a unit, K a sufficiently large absolute constant. Both g_m and g₁ are divisible by the same lcm through `√(H/m)/2`, exceeding 2H. Therefore `g₁−m g_m`, again a multiple of ℓ, vanishes. Hence g₁ itself is divisible by every such m. Applying the same lcm estimate again gives `log(2ℓ)≥c₀ H/(K log² H)`, impossible for the stated choice of H and large C. This proves the lemma.
+
+**Corollary.** For **every** prescribed positive-character t coprime to q, apply the lemma to `a=−p/(4t) mod q`. Then `v=tw` supplies §4 with `v/t≪q L(q)`. Thus there is no sign obstruction to marking any desired product of positive factors in the defect, even without taking arbitrary multiples of p. In particular in §6 taking `u=t` realizes `[D/t]` for every negative divisor D of the original r, and also for every negative divisor of the new s. Unlike the dyadic-only procedure this is simultaneous in all requested factors of t. This controls the signs and cost, not H or the needed divisor class.
+
+**Self-attack.** Without a cost constraint all negative R can be reached even more simply: use `D=r,u=v`, taking v congruent to `r/R mod p` and `−p/4 mod q` by CRT. This is not a forcing argument. The new issue is whether the marked, low-cost products must contain a split giving opposite divisors at one of their *actual* coupled levels. There is no averaging over p, and no implication from subgroup generation to a budgeted split.
+
+**Example for the cross-chain argument.** At `54211053961`, `q=123=3·41`, a=89. The successive defects a mod q are `89,212,335`; the first two are negative and the third positive. In particular m=5 gives `d₅=67` and reaches 335, whereas the §4 dyadic iteration `89→53→44` reaches 704. Checked in the §6 replay. This concerns signs only.
+
+## 8. Which signs can really block descent?
+
+Distinguish two tests at **any** cost v positive and coprime to p. Set `N=p+4v`, allow all `N=qQ` with both q,Q positive 3 mod 4 (no least assumption here).
+
+1. If χ(v)=1, failure to obtain **two negative ends** at this cost is equivalent to: either every prime factor of N is 1 mod 4 or every prime factor of N is positive in character. Indeed if N has a 3 mod 4 prime, it is itself a possible end; any negative prime 1 mod 4 can be multiplied into that end, if the latter is positive, to make a negative end. The other end then has the same sign. When χ(v)=−1 the two ends automatically disagree.
+2. More strongly, the **division** in §6 needs neither sign on v or on the ends. Both resulting R,E are negative whenever `χ(Du)=−1`, by `4RE=1 mod p`. For a given split, such a choice exists iff at least one prime factor of `v·X_q·X_Q` is negative: just take one such prime in D or u, the other variable being 1. Thus joint inability even to orient a defect-one refactoring over **all** splits of N requires either no 3 mod 4 prime or that **every** prime factor of
+
+        v N ∏_{k|N, k≡3 mod 4} X_k
+
+   be positive in character. This condition is also sufficient for inability in the latter case: any split is included. Necessity of positivity at the primes of N follows as in (1), since every eligible k must have `χ(k)=χ(X_k)=1`. No pooling across v is used.
+
+Consequently a global sign obstruction to making this *particular* decrease is impossible: take the original q and `v=c<q` in §4, then `χ(X_q)=−1` suffices even without lifting. This does **not** make §7 redundant: the latter keeps both original negative ends, while prescribing arbitrary positive marks simultaneously. At `329617` even the unsigned `v=5` gives an exit via `D=661,u=5,R=131979,E=374,H=599`. At `1724209` the full test at `v=c=8` still misses. The script's `full, least c` uses the full §6 sign allocation at the specific split from q, not every split of N.
+
+**Gap after R1b.** A proposed all-miss prime must defeat the three exact tests in §6 for all these representatives, despite the ability to impose small marks and redistribute every factor. It need not satisfy the much stronger all-positive condition in (2), which only characterizes the failure to get a *test*. The missing step is forcing the divisibility on a tested row, not another sign. One candidate next move is to couple the two carries: for `D=r,u=t` the row satisfies `4tR=q+p a, qE=t+p b` with `qH=4Rb+a, tH=aE+b`. A descent would need to force a payment using a,b jointly or shift D to a proper factor while improving one carry without losing the other.
