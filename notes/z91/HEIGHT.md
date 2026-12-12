@@ -5,8 +5,8 @@ Result (R1b): Under abc, private radicals survive on almost every column in ever
 Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
 Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
 Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; unbounded contraction in §13 requires ℓ²/log p→∞ in the first estimate, or ℓ exceeding a fixed positive power of log p for the polynomial multiplier amplification, neither known for a hypothetical failure. Label: PROVED (elementary, PNT, Mertens, Bertrand; Burgess as scoped)
-Result (R2c): A positive small carry precludes two full prices; an honest decreasing prime link survives all three prices at both endpoints' bounded multiples and inverse levels. Label: PROVED (carry, inverse, rel. Burgess where used); CONDITIONAL on Schinzel H (prime link with all prices); EVIDENCE (finite control)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); `data/z91/xreview/REVIEW_HEIGHT_R2B_OPUS.md` §§12–13; none §§14–16
+Result (R2c): A positive small carry precludes two full prices; an honest decreasing prime link survives all three prices at both endpoints' bounded multiples and inverse levels. Label: PROVED (carry, inverse, rel. Burgess where used); CONDITIONAL on Schinzel H and Dirichlet (prime link with all prices); EVIDENCE (finite control)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); `data/z91/xreview/REVIEW_HEIGHT_R2B_OPUS.md` §§12–13; `data/z91/xreview/REVIEW_HEIGHT_R2C_OPUS.md` §§14–16 (R2c-1 corrected)
 Triage: NULL
 STATUS delta: none
 
@@ -342,7 +342,7 @@ Indeed multiply the two expressions, using `16A²X²=(SZ+N)²`; j,k are positive
     (jZ−N)(kZ−A)=16AN D D′=AN(bZ+1)²,
     (jk−AN b²)Z=jA+kN+2AN b,
 
-where `4AD=jZ−N`, `4ND′=kZ−A`. For `Z>2(A+N)` we have `jk≤8AN b²` and again the positive difference gives the bound. ∎
+where `4AD=jZ−N`, `4ND′=kZ−A`. Indeed `4AD≡−N mod Z` and `16DD′≡1 mod Z` give `4ND′≡−A mod Z`. For `Z>2(A+N)` we have `jk≤8AN b²` and again the positive difference gives the bound. ∎
 
 **A whole forced direction, at every p (PROVED rel. Burgess).** At a sufficiently large hard prime take `Z=p−2ℓ`, an odd negative number, not necessarily prime. Then `d=4,b=1` is an honest charge with `Y=(p−ℓ)/2<Z`, negative, and `Y=X_Z`. It violates the putative high lock directly: `a₄=3>p/Z`. Yet **every** `b≤ℓ²` with `t=bZ≡3 mod 4` misses the entire X and static prices. This follows with `A=a=1`, `N=2ℓ` since both bounds are `O(ℓ⁶)=o(p)` by the least-nonresidue bound in §1. This includes all the honest d-choices in the first §13 rule at Z (if dropping primality of the start), with no cofactor hidden. The same holds for any fixed multiplier exponent B on the subrange `ℓ^(2B+2)=o(p)` for B≥1. Thus even simultaneous misses at these charges do not in themselves entail the lock.
 
@@ -362,7 +362,7 @@ Here j is integral by substitution, and the last relation follows from `4ZG≡1 
 
 No two divisors of B(s) can be opposite mod s for p sufficiently large. Cancel their gcd. Since Z is prime, one possibility is `u v w=G` and `s|u+v`, u≥v. Then `v w≤2G/s`, but `s|j+4v²w`, impossible by size. Otherwise put the factor Z on the first side, `s|Zu+v`, `u v w=G`; multiplying by j gives `s|u+jv`. If `u≥jv`, then `v w≤2G/s` and `s|j(1+4v²w)`. If `u<jv`, then `u w≤2jG/s` and `s|j²+4u²w`. In both cases the divisible quantity is positive and `O_a(j²)=o(s)`. Thus there is no split after `1/(pB(s))` since its remainder is `s/B(s)`.
 
-The other two pivots at s also miss. Indeed `jp=Ns+(a+jN)` is a **positive** carry of §14; `(s,p)=1` since `p|s` would give `p|a+jN` which is impossible by size. With b=1 the §14 bounds are `O_a(N² j² N²)` for X and `O_a(j³ N²)` for C, each `o(s)` by `j≤4N`, `N⁶=o(p)` and the lower bound for s. Thus controlling the canonical inverse face does not by itself forbid the downward step.
+The other two pivots at s also miss. Indeed `jp=aN·s+(a+jN)` is a **positive** carry of §14, with coefficient aN still `O_a(N)`; `(s,p)=1` since `p|s` would give `p|a+jN` which is impossible by size. With b=1 the §14 bounds are `O_a(N² j² N²)` for X and `O_a(j³ N²)` for C, each `o(s)` by `j≤4N`, `N⁶=o(p)` and the lower bound for s. Thus controlling the canonical inverse face does not by itself forbid the downward step.
 
 ## 16. The downward step is real
 
