@@ -33,7 +33,7 @@ Checked line by line.
   * `p ≡ 1 (4)`.
   * The edges −1→−1/2→1/2→1 hold.
 
-  By `scripts/../block.py` (scratch), **every** chain edge is in A for p ∈ {73, 97, 193, 241, 313, 337, 409, 433, 457,
+  By the scratch script `block.py`, **every** chain edge is in A for p ∈ {73, 97, 193, 241, 313, 337, 409, 433, 457,
   577, 601}. This uses an independent membership test: `r/s ∈ A ⟺ ∃k: (r+4ks) | ps`. ✓ B is strongly connected, and so
   is −B; −B reaches B.
 * **Amplification.** `p/4 < x ≤ 3p/4` ✓. `4x−p ≡ 3 (4)`, so it is ≥ 3 ✓. `2px/(4x−p)` decreases in x, with its maximum
