@@ -1,7 +1,7 @@
 ## §0
 Result: The §3 prime pattern forces height ≫√p (I) or ≫p^{1/3} (II, extra prime condition for all anchors) from **every** p+2 pair; changing anchors admits a common square lift and simultaneous digit exclusions, not a proof of supply.            Label: PROVED (elementary per input; rel. FHRSS for §2); CONDITIONAL on Dickson only for infinitely many in §3; CERTIFIED examples §§4,6–7
 Scope: The lower bounds are for the specified two-product comparison, including rational payment and both orders of II, not for ES window sizes. The changed-anchor results concern Type I. No proof or disproof of ES.
-Review: cross-model (`data/z86/xreview/REVIEW_CARRY_OPUS.md`; §3 Type II assertion corrected below)
+Review: cross-model (`data/z86/xreview/REVIEW_CARRY_OPUS.md`; §3 Type II correction rechecked in `data/z86/xreview/REVIEW_CARRY_FIX_OPUS.md`)
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -48,7 +48,7 @@ Suppose p>100 and the following four numbers are prime:
 
     q=(p+2)/3,    (p+1)/2,    (2p+1)/3,    (p+3)/4.
 
-Then all successes in §1 are moving and **p≤1000 H² in I, p≤1000 H³ in II** at every ordered factorization AB=p+2, **except** that the II bound excludes `(B,w,m)=(3,2,1)`. To remove the exception assume additionally that `(8p+1)/9` is prime. Infinitely many such p are available **conditionally on Dickson**: at p=2520t+1 the six distinct affine forms including p are all 1 at t=0, so admissible. To ensure a known hit even in this conditional infinitude, impose additionally p≡1 mod 16 and p≡−4 mod 47. At 2 all six forms are odd, at 47 all are units, and at every other prime the old progression is unchanged locally. Now k=47 has 4|x and k|p+4, giving payment 4.
+Then all successes in §1 are moving and **p≤1000 H² in I, p≤1000 H³ in II** at every ordered factorization AB=p+2, **except** that the II bound excludes `(B,w,m)=(3,2,1)`. To remove the exception it suffices that `8p+1` not split into two factors 7 mod 8; in particular one can assume additionally that `(8p+1)/9` is prime. Infinitely many such p are available **conditionally on Dickson**: at p=2520t+1 the six distinct affine forms including p are all 1 at t=0, so admissible. To ensure a known hit even in this conditional infinitude, impose additionally p≡1 mod 16 and p≡−4 mod 47. At 2 all six forms are odd, at 47 all are units, and at every other prime the old progression is unchanged locally. Now k=47 has 4|x and k|p+4, giving payment 4.
 
 > **Correction (z86 Opus review):** The four auxiliary primes alone do not suffice for the all-anchor II bound. At p=24685201, u=632954, c=5, w=2, m=1, the anchor `(q,3)` gives slope 3/2, H=3; see `data/z86/xreview/REVIEW_CARRY_OPUS.md` §2 for the certificate and the source of the repair. The inference from `d | ((B+1)L+2s)²` was invalid.
 
@@ -56,7 +56,7 @@ Then all successes in §1 are moving and **p≤1000 H² in I, p≤1000 H³ in II
 
 *B≤3, I.* Since `0<2j−(B+1)<2j`, (1) gives `|L|<2v+s/j≤7H/3`. By (2), `d≤4|L|+2s<34H/3`, so `|g|≤|d−2v|≤34H/3`. Now `k≤3H+|L|` and `A≤k+|g|H`, proving the bound.
 
-*B≤3, II.* Here b=B would require b=3, w=u=m=1, p=3k−4, impossible mod 3. Write `G=|g|, W=4w`. By (1), G divides both `Wu²−2` and `Wum−(B+1)`, hence also `u(B+1)−2m` and `Φ=2Wm²−(B+1)²` (multiply the preceding linear expression by Wm). The first cannot vanish: since `(m,u)=1`, vanishing would give u=1. If B=1 then m=1, `p+1=(4w−1)c`, impossible by `(p+1)/2` prime and 1 mod 4. If B=3 then m=2, `2p+1=(8w−1)c`, impossible by `2p+1` being 3 times a prime 1 mod 8. Thus `G≤6 max(u,m)`. Also Φ vanishes precisely in the excluded case, which gives `8p+1=(8u−1)(8c−1)`. If `(8p+1)/9` is prime it is 1 mod 8 and all divisors of `8p+1` are 1 or 3 mod 8, ruling this out.
+*B≤3, II.* Here b=B would require b=3, w=u=m=1, p=3k−4, impossible mod 3. Write `G=|g|, W=4w`. By (1), G divides both `Wu²−2` and `Wum−(B+1)`, hence also `u(B+1)−2m` and `Φ=2Wm²−(B+1)²` (multiply the preceding linear expression by Wm). The first cannot vanish: since `(m,u)=1`, vanishing would give `u|2` and u=2 would give `m=B+1` even, leaving only u=1. If B=1 then m=1, `p+1=(4w−1)c`, impossible by `(p+1)/2` prime and 1 mod 4. If B=3 then m=2, `2p+1=(8w−1)c`, impossible by `2p+1` being 3 times a prime 1 mod 8. Thus `G≤6 max(u,m)`. Also Φ vanishes precisely in the excluded case, which gives `8p+1=(8u−1)(8c−1)`. If `(8p+1)/9` is prime it is 1 mod 8 and all divisors of `8p+1` are 1 or 3 mod 8, ruling this out.
 
 Suppose Φ nonzero. We have `Wum≤GH+4`. When `u≤m`, this gives `Wu≤10H`, hence `G,|L|≤Wu²≤25H²`. When `u>m`, it gives `Wm≤8H`, hence `G≤|Φ|≤max(2Wm²,16)≤32H²`. Also `u/m≤(|Φ|H+4)/(Wm²)≤5H` and `|L|≤Wu²/G≤(u/m)(H+4/G)≤25H²`. Again `k≤3H+|L|`, `A≤k+GH`, proving the bound.
 
