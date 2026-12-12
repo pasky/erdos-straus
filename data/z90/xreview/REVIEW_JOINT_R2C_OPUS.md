@@ -103,7 +103,7 @@ p-dependent subpacket, not the full packet.
   * for each pair, exactly one a mod d with W/p = [−(Hu+2Xw₀) + 2a(D/d)ν]/D integral, W ≡ u (mod 2), and pairings
     −1 and 0;
   * the order d/(d,a) equals d/(d,X).
-* Coverage: 1 440 marks at p ∈ {73, 97, 193, 241, 409}, of which 309 have composite d and 39 have 1 < r < d. There were
+* Coverage: 1 440 marks at p ∈ {73, 97, 193, 241, 409}, of which 397 have composite d and 43 have 1 < r < d. There were
   zero mismatches. I skipped 112 marks with huge second norm. Exact rational (8M₅ − M₄)/7 matches the script's values
   (e.g. 2.7225, 2.9022, 3.5310, 0.8026, 4.6164), and its ceiling equals Z.
 
