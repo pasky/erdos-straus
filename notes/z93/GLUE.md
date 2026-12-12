@@ -1,5 +1,5 @@
 ## §0
-Result: Both signs mix on inverse gluing at a prescribed prime, with even a power-large paid middle digit possible in most chunks; paired dilates give one-wing projections (§3) and a separated short list (§4). Label: PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), and (§4) Selberg/Vaaler approximation.
+Result: Both signs mix on inverse gluing at a prescribed prime, with even a power-large paid middle digit possible in most chunks; paired dilates give one-wing projections (§3) a separated short list (§4), and **one entire short wing plus a prefix of the other on the same pair** (§5). Label: PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit.
 Scope: Partial digits, **not** a new upper bound on λ yet. No ES result.
 Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); later sections none.
 Triage: NULL
@@ -135,7 +135,87 @@ Write A_t,C_{t′} for the sliced sets. Each |C_{t′}|=r|E|+O_η(qT²+1), by in
 
 Indeed the real set is a union of O_η(qT²) intervals, and the tilt permutes j affinely mod r before testing an interval. Both translation sets have size ≥r^(η/4) for B sufficiently large, so the coset and flattening argument of §1 still gives an operator saving r^(−c₁(η)) (coset mass ≤2r^(−η/4)); the fixed translations and diagonal factor are handled as in §3. The smoothed count on each slice differs from |A_t||C_{t′}|/(r+1) by O_η(r^(1−c₁)); unsmoothing costs at most the symmetric differences since the projective map is injective. Choose B large enough that r^(−c₁)+H qT²/r≤q^(−10) uniformly. Summing errors costs O_η(X/q^10), whereas the main term is ≫ X|E|²/q by (5). This gives the asserted count because a↦Y is injective and reductions mod u of (a,b) are also inverse. For the D wing use §2 on the two prefixes. All choices of B above depend only on η, not on M, which is chosen last. ∎
 
-## 5. Screens
+## 5. R1b: a same-pair theorem by a maximal CRT moment
+
+Here we can actually cross the two moduli, asymmetrically. The new device is that one end of the long wing asks only for an **additive frequency**, which may be chosen adversarially *after* examining every short row. The resulting correlation estimate handles any bounded row test depending on the opposite variable modulo a prime. We use both ends of the short wing for concreteness. The proof does not depend on §4. See §5.4 for an upgrade to the entire X wing at the chosen sign.
+
+**Theorem.** Fix 0<η<1. For a constant C=C(η), every sufficiently large odd prime q and every prime p≡1 (4) with χ(q)=−1 and p>q^C, there are a scale N between q and q^(C/40) and an integer Y∈[N⁸,N⁹] with the following property. For ≥N^.99 primes X∈[N,2N], the pair (X,Y) is coprime with X∤q, and for **both** D=Y,qY:
+
+* On the X wing the ordinary digits of (−p/D mod X)/X with preceding denominator outside [T_X,X/T_X], T_X=X^((1−η)/2), are O_η(1).
+* On the D wing the ordinary digits of the **inverse** slope (−X/p mod D)/D with preceding denominator ≤N^.001 are O_η(1).
+
+Choosing D by χ(XD)=−1 gives actual negative words with all these constraints, not just good projections. Inversion reverses HJ words and preserves cost. Thus we get O_η(log q) cost on the indicated parts of **both** wings in their chosen orientations, not a bound for the full length. The small exponent .001 is just for room in the estimates.
+
+### 5.1. Maximal correlation for arbitrary short rows
+
+Let f_X(Y)∈[0,1] be arbitrary X-periodic functions for primes X∈[N,2N], and m_X their means. Write e(t)=exp(2πit). For any M≥N⁸ all but O(M N^(−.7)) integers Y≤M satisfy
+
+    sup_α |∑_X (f_X(Y)−m_X) e(αX)| ≤ N^.95.                                 (6)
+
+Indeed at a fixed frequency the fourth moment averaged over Y≤M is O(N²): in the expansion, tuples with a singleton vanish over a complete period by CRT, and the others give O(N²); the endpoints of periods cost O(N⁸/M) in all. The derivative in α is O(N²), so a grid of mesh ≤N^(−1.06) suffices for large N. Markov at half threshold and the union bound give (6), since 2−3.8+1.06<−.7. This uses no average over p and no relation between the f_X.
+
+Use as f_X the indicator of X∤Y and the two end conditions on X for both D, checked on Y mod X, including a fixed common digit cap. By the proof in §3 before selecting the sign, m_X≥N^(−.001) for a sufficiently large cap, provided q≤N^min{η/2,.0001}. Indeed allowing the input to range over all residues mod X exactly matches the u-list of that proof.
+
+### 5.2. Selecting a good long modulus without a small rational resonance
+
+Put α_Y=(−1/p mod qY)/(qY), always assuming p>qY. Besides (6) require
+
+    ‖l α_Y‖ ≥ N^(−.5)    for every 1≤l≤N^.1,                                  (7)
+
+where the norm is distance to the nearest integer. We show that both can be imposed at some scale, even if p is chosen by CRT to create obstructions. Set N₀=q^A with fixed A>max{10000,2/η}, N_{i+1}=N_i^1.01, up through the first fixed index J with N_J≥N₀^200. Take Y₀ uniform among integers in [N₀⁸,2N₀⁸] and Y_{i+1}=d_i Y_i, independently multiplying by random integers in [N_i^.08,2N_i^.08]. Thus N_i⁸≤Y_i≤2^(J+1)N_i⁸. For sufficiently large C depending only on A,J, all sizes in this argument meet N≤q^(C/40), qY<p and the gluing size constraints. They are powers of q with fixed exponents.
+
+With probability 1−o(1), (6) holds for each (N_i,Y_i), and also for **every** (N_J,F Y_J), 1≤F≤N_J^.25. Indeed the largest point mass of Y_i is at most N_i^(−8+o(1)): each tuple has probability O_J(N_i^(−8)) and the number of ordered factorizations into i+1 parts of any such Y_i is N_i^o(1) by the divisor bound for fixed i. Apply (6) with M=2^(J+2)N_i⁸, enlarging M at the last scale by N_J^.25 and summing the exceptional count over ≤N_J^.25 possible F. This costs at most N_J^(−.2+o(1)) there. Fix one such chain.
+
+If (7) fails all along the chain there are nonzero integers c_i with
+
+    p c_i ≡ −l_i (mod qY_i),    1≤l_i≤N_i^.1,    |c_i|<q Y_i N_i^(−.5).
+
+Then c_i/l_i is **constant**: consecutive cross determinants are multiples of qY_i with absolute value at most qY_i times
+
+    N_i^(−.5) N_{i+1}^.1 + 2N_i^.08 N_{i+1}^(−.5) N_i^.1 = o(1).
+
+The identical argument compares Y_J to F Y_J at the same scale since (1+F)N_J^(−.4)=o(1). Write the reduced common rational as a/b, b>0, with |a|,b≤N₀⁹≤N_J^.045. If |ab|>1 choose a prime h|ab, so h∤pa+b. If a/b=1 take h=2 (valuation of p+1 is 1); if −1 take h=q (q∤1−p by reciprocity). Choose F the smallest power of h exceeding 2N_J^.1, hence F≤N_J^.25. Failure at F Y_J would give c=ma, l=mb with 1≤m≤N_J^.1 and F|m(pa+b), impossible. Thus at least one pair (N,Y) satisfies (6),(7); all candidates have N⁸≤Y≤N⁹ for large q.
+
+### 5.3. Intersecting on the same pair
+
+For every integer 1≤h≤N^.01, Dirichlet approximation to hα_Y with parameter ⌈2N^.5⌉ gives a reduced fraction a/b with error ≤1/b², N^.09<b≤3N^.5 by (7). By the classical Vaughan estimate for a linear phase with this approximation,
+
+    |∑_{n≤L} Λ(n)e(n hα_Y)| ≪ (L/√b + L^(4/5) + √(Lb)) log⁴(2L)
+
+for N≤L≤2N. Removing prime powers and partial summation therefore give |∑_X e(X hα_Y)|≪N^.96. Erdős–Turán gives unnormalised interval discrepancy O(N^.99) for {X α_Y} on these primes, using PNT for their count. The same discrepancy bound holds **with weights f_X−m_X relative to their total** by (6) (apply the positive-weight discrepancy inequality separately only if each Fourier bound is available; alternatively use the following direct positive-weight comparison).
+
+More explicitly, take a fixed large R and build the real set E of §3 through denominator N^.001 with the two dilations 1,q. Its measure is ≥N^(−.001) by taking R large, and it has O_R(q N^.002)≤N^.003 intervals by construction. To avoid any signed discrepancy issue use the positive weights
+
+    w_X=f_X−m_X+1,          0≤w_X≤2.
+
+For 1≤h≤N^.01, their exponential sums are O(N^.96) by (6) and the prime estimate, and their total differs from the prime count by ≤N^.95. Thus for **both** weights w_X and 1 we have discrepancy O(N^.99) per interval. Subtracting these estimates on E gives
+
+    ∑_{X: {X α_Y}∈E} f_X(Y)
+      ≥ N^(−.001) ( |E| #{X} − O(N^.993) ) − O(N^.993) ≫ N^.998/log N.
+
+The first term used only m_X≥N^(−.001); the term |E|N^.95 was absorbed. On these primes the two dilates of the fractional part are the required inverse slopes at qY and Y respectively. Both are reduced since X∤qY. This proves the theorem. ∎
+
+### 5.4. One *entire* short wing and the same long prefix
+
+**Corollary (relative to the following published input).** In §5's theorem we may require **every** ordinary digit on the X wing to be bounded by an absolute constant, retaining the D wing prefix, if we ask this for the actual negative choice of D only. Thus on one and the same pair we get
+
+    r(X/(−p/D mod X)) ≪ log q,     ∑_{even i : x_{i−1}≤N^.001} c_i ≪ log q,
+
+where c_i are the ordinary digits of (−X/p mod D)/D and x_{i−1} are their preceding denominators. Here one may fix η=1/2, so the scale and size constants are absolute. No use of pointwise Zaremba or any conjecture on character signs in thin sets.
+
+Input: Bourgain–Kontorovich, *On Zaremba's conjecture*, Ann. Math. 180 (2014), Thm 1.8, in the form in `sources/lit2026g/zaremba_bk.txt`: for fixed sufficiently large alphabet [1,M] of dimension δ_M>δ₀, outside O_M(N^(1−c_M/log log N)) exceptional denominators in [N,2N], there are ≫_M N^(2δ_M−1001/1000) reduced numerators with all digits ≤M. All denominators are admissible here (the two digit matrices for 1,2 generate both unit triangular groups by quotients on the two sides, and inverses cost nothing in finite reductions; equivalently the digit semigroup has all denominators locally). The multiplicity can absorb the factor two from the two finite CF conventions. Take δ_M>.9998 by Hensley's limit. This gives ≥X N^(−.002) numerators at every nonexceptional prime X in the dyadic interval for large N. We do not need a power saving for the exceptional count: it is o(N/log N), but one must **not** simply discard it from a thin selected subset of primes.
+
+Here is the required modification for that last point. For each of the two guesses σ=±1 for χ(Y) define the row test at X using D=Y if χ(X)σ=−1 and D=qY otherwise. Test X∤Y and that the ordinary digits of (−p/D mod X)/X are all ≤M. This is genuinely periodic in Y mod X for the fixed guess. The mean is independent of the guess (inversion and multiplication permute the units) and is ≥N^(−.002) on nonexceptional X. Impose (6) for **both** guesses, also multiplying each row test by the indicator that X is nonexceptional. On the chain of §5.2 impose (6) even after multiplying each candidate Y by **any** integer d≤N^.06. This is possible: enlarge the range of multipliers in the probability estimate to N_i^.31 at every stage, including the final extra F, and the total failure bound at a stage is still N_i^(−.08+o(1)). First find a candidate Y satisfying (7), before this extra multiplication.
+
+For d in [N^.06/2,N^.06] put β_d=α_{dY}. Since dβ_d≡α_Y mod 1, for each fixed h≤N^.01 the frequencies hβ_d are pairwise separated modulo 1 by ≥N^(−.62): multiply a difference by dd′ and use (7) on h(d′−d). Write S(θ)=∑ e(Xθ) over the **nonexceptional** primes in the dyadic interval. The additive large sieve gives ∑_d |S(hβ_d)|² ≪ (N+N^.62)N. Consequently for some d,
+
+    ∑_{1≤h≤N^.01} |S(hβ_d)|/h ≪ N^.97 log N.
+
+Apply the positive-weight discrepancy comparison in §5.3 with Y replaced by dY (still ≤N⁹), α_Y by β_d, all prime sums restricted to the nonexceptional primes, and the guess σ=χ(dY). The last display replaces the use of Vaughan, and (6) remains available for the guessed test at dY. There are ≫N/log N nonexceptional primes by PNT and the cited exceptional count. Thus the same argument gives at least ≫N^.997/log N hits, replacing the mean lower bound N^(−.001) by N^(−.002). Each has the required sign and the actual chosen short wing fully bounded. The construction uses the same long prefix test at both dilates, not an independence assumption about exceptional prime sets. ∎
+
+**Remaining tie.** The other end of the long wing would bring frequencies e(h p X⁻¹/(qY)) with inversion modulo the varying qY; (6) pays only for additive frequencies. And a rare large even digit still defeats a total bound, whereas boundedness of every odd digit is unnecessary. The present theorem does not force low total even-digit sums. No conclusion for λ≤3 follows, even if those sums could be made logarithmic.
+
+## 6. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
