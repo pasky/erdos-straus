@@ -66,6 +66,8 @@ def orient(p,q,split):
 
 
 def trial(p,q,r,s,a,b,split):
+    assert p%8==1 and q%8==7 and isprime(p) and isprime(q)
+    assert pow(q,(p-1)//2,p)==p-1 and pow(p,(q-1)//2,q)==q-1
     D=p*q
     K=(p+q if split else 1+D)//4
     x=2*r*s; y=r*r-s*s; z=r*r+s*s
@@ -146,3 +148,8 @@ for p,q in [(1009,23),(125329,311),(11119687681,239)]:
     K=(p+q)//4
     H=prod(l**e for l,e in factorint(K).items() if l%4!=1 or pow(p,(l-1)//2,l)==1)
     print('local',p,q,K,H,hit(K,q),hit(H,q))
+
+p,q,m=1009,2087,23
+assert isprime(q) and q%8==7 and pow(q,(p-1)//2,p)==p-1
+assert (p+q)//4==774 and (p+m)//4==258 and (q-m)%(4*3*43)==0
+assert (3+43)%m==0 and 3*q>p+4
