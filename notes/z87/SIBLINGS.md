@@ -1,7 +1,7 @@
 ## §0
-Result: **152217035788476481** traps every ranked path from q=97 with all three faces even allowing d=1 (§1B), refuting both modes. A different planted pattern traps infinitely many ES-soluble Mordell primes under Schinzel H (Dickson alone for d>1).            Label: CERTIFIED (explicit trap, two in-lane checks); PROVED (elementary packet criterion); CONDITIONAL (§§2–3)
+Result: **152217035788476481** traps every ranked path from q=97 with all three faces even allowing d=1 (§1B), refuting both modes. A different planted pattern traps infinitely many ES-soluble Mordell primes under Schinzel H (Dickson alone for d>1).            Label: CERTIFIED (explicit trap, two in-lane checks and independent Opus replay); PROVED (elementary packet criterion and local contractions §§6,9–10); CONDITIONAL (§§2–3 and §7 replant)
 Scope: §§1B,2 trap only the **unamended** `notes/z86/ESCAPE.md` §7 positive-character divisor rule. Not a counterexample to ES. §§6–8 PROVED elementary negative-payment and joint contractions, CERTIFIED strict repair exits at both explicit traps, PROVED elementary repair with bounded rank loans at all sufficiently large primes on the exact §3 and §7 variant progressions; the simultaneous second-loss replant is CONDITIONAL on Schinzel H. §§9–10 PROVED elementary local obstruction to stopping (neutral returns, power amplification and orbit bound), CERTIFIED two examples; not a proof of ultimate termination at a hit.
-Review: cross-model Opus ACCEPT, `data/z87/xreview/REVIEW_SIBLINGS_OPUS.md` (§§1–4), `data/z87/xreview/REVIEW_SIBLINGS_R2_OPUS.md` (§§6–8, coverage in each report); §§9–10 unreviewed
+Review: cross-model Opus ACCEPT, `data/z87/xreview/REVIEW_SIBLINGS_OPUS.md` (§§1–4), `data/z87/xreview/REVIEW_SIBLINGS_R2_OPUS.md` (§§6–8, coverage in each report); `data/z87/xreview/REVIEW_SIBLINGS_R2B_OPUS.md` (§§9–10, independent example replay)
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -189,8 +189,8 @@ More generally if `a q≤A`, allow also testing the pivots below. A stall requir
 
 Assume `2R≤A`, let `g=1+qk` be the principal (a=R) defect and suppose it is a negative prime. It is enough to consider that case if testing the primitive losses of §1A. Suppose *every* available positive-character pivot `R≤a≤A` at Y stalls in the preceding tests. In particular with `z=Rg`, Y and z are one each 1 and 2 mod 4:
 
-* No 4-slot is possible. If Y and z were odd then D would be even. If Y is even, `Y≡2` and D odd implies `z≡1`. If z is even but `Y≡3`, C is even. Now `2R|p+Y`, and at that pivot the new paid state is divisible by 4, impossible for a stall. This proves the assertion. In particular C is also odd.
-* At **any** stalled `a=R g^{2j}` its defect v satisfies `v≡g mod 4`. For Y even, use D odd at that row as above. For Y odd, `a≡2 (4)` so v is odd. For a neutral word with Y≡1 and `a v=2w`, `FOREST_DEEP_ASTRA.md` (2.2) gives `1=(2/Y)(−1)^((w−1)/2)`. Thus w has fixed residue mod 4; `a/2≡R/2 (4)` proves the claim.
+* No 4-slot is possible. If Y and z were odd then D would be even. If Y is even, `Y≡2` and D odd implies `z≡1`. If z is even but `Y≡3`, C is even. Now `2R|p+Y`, and at that pivot the defect is `(g+Y)/2` and the new paid state `R(g+Y)` is divisible by 4, impossible for a stall. This proves the assertion. In particular C is also odd.
+* At **any** stalled `a=R g^{2j}` (when available; see amplification below) its defect v satisfies `v≡g mod 4`. For Y even, use D odd at that row as above. For Y odd, `a≡2 (4)` so v is odd. For a neutral word with Y≡1 and `a v=2w`, `FOREST_DEEP_ASTRA.md` (2.2) gives `1=(2/Y)(−1)^((w−1)/2)`. Thus w has fixed residue mod 4; `a/2≡R/2 (4)` proves the claim.
 
 **Amplification.** Put `U=(p+Y)/R`. Suppose another negative-character `X≡g mod Y`, `(X,g)=1`, divides U. This is not arbitrary supplementary data: if `1<d<q` divides the principal C and `Rd≤A`, take the pivot `Rd`. Its stalled defect `s=−(p+Y)/(Rd) mod Y` gives `X=ds=g+mY`, `0≤m<d`, `X|U`. Since d cannot divide the prime g we have m>0; `m<q<g` gives coprimality. Also χ(X)=−1.
 
