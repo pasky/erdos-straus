@@ -1,7 +1,7 @@
 ## §0
-Result: The order-(p−1) moment is evaluable without identifying hits via Bernoulli and Lucas arithmetic, also from even moments through (p−1)/2; no strict positivity (§§17–19). The §13 product re-encodes absence of negative diagonal hits; §14's obstruction requires odd g. Common-shift rigidity (§§15–16) transmits floor constraints across rows at 3361, not a general hit. Canonical prices contract in geometric mean but large prime-power deficits can recur across ≫log p pairwise coprime levels even at soluble inputs (§§11–12). The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, fundamental lemma, ET Prop. 1.7, `DEDEKIND_ES.md` Thm 4.5/Cor. 4.6, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (one-engine test)
+Result: Nonwrapping on a region with no hits pins the Bernoulli constant; even optimal fractional coprime-scale rank packing gives o(p) against dimension (p−1)/4 (§§20–21). The top moment is computable without hit data but its positivity test is an exact re-encoding (§§17–19); §14's common-rule obstruction requires odd g. The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, van der Corput, fundamental lemma, ET Prop. 1.7, `DEDEKIND_ES.md` Thm 4.5/Cor. 4.6, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (finite tests, replay coverage below)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2_OPUS.md` §§11–12 through 0144aa2c5; §11 replayed, no rough-regime computation in §12. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2B_OPUS.md` §§13–14 through 7f27c0d17, independent replay. §§15–19 unreviewed.)
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2_OPUS.md` §§11–12 through 0144aa2c5; §11 replayed, no rough-regime computation in §12. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2B_OPUS.md` §§13–14 through 7f27c0d17, independent replay. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2C_OPUS.md` §§15–16 through 42090633b, independent 3361 replay. Opus `data/z91/xreview/REVIEW_AMPLIFY_R3_OPUS.md` §§17–19 through 65d990e62, S6 addressed. §§20–21 unreviewed.)
 Triage: NULL
 STATUS delta: none
 
@@ -411,8 +411,84 @@ There is another exact top-moment computation. Form `A=(1−4w)Z²` in R; `Tr(A^
 
 These are Newton's identities for `det(1−T·multiplication by A)`. As all coordinates are in the base field and d<p, the degree is exactly the number of nonzero coordinates. Hence the order-(p−1) moment is **twice the largest k with c_k nonzero**, as an integer, and a zero is forced iff `c_d=0`. Only even moments through `2d=(p−1)/2` are used. The script checks this against the top-moment trace through p=577 on its panel. This avoids supplying *any* diagonal decisions but does not reduce the wanted sign to fixed order. In contrast to `notes/z90/BRIDGE.md` §14's small integer histogram reconstruction, here multiplicity is over all reciprocal orbits, with a different observable and linearly many moments.
 
-**Normalization pressure.** Change B to `B−1/2`, retaining every nonconstant Bernoulli coefficient and the reflection differences. This fails the normalization at 1 and is not multiplicative-to-additive. The evaluation using `B(Su)−B(Sv)−B(u)+B(v)` keeps exactly the same Z polynomial, but the predicted G becomes `G+1`. At **193 and 1201** both `G+1` and `Z(G+1)` are units in R (script verifies their `(p−1)`-st powers are 1). Thus no proof from the nonconstant spectrum alone that tolerates such a constant error works even on these small hard primes.
+**Normalization pressure.** Change B to `B−1/2`, retaining every nonconstant Bernoulli coefficient and the reflection differences. This fails the normalization at 1 and is not multiplicative-to-additive. The evaluation using `B(Su)−B(Sv)−B(u)+B(v)` keeps exactly the same Z polynomial, but the predicted G becomes `G+1`. At **193 and 1201** both `G+1` and `Z(G+1)` are units in R (script verifies their `(p−1)`-st powers are 1). Thus no proof from the nonconstant spectrum alone that tolerates such a constant error works even on these small primes (1201 is Mordell-hard, 193 is not). The Opus review §5 finds 44 such examples among 186 primes 1 mod 8 below 6000, including 1009, 1129, 1201, 2689, 3049 and 5209 in the hard classes. The unit test on `G+1` alone is automatic since `g<min(x,y)≤p−2`.
 
 Even the relation between the two idempotents does not remove that control. At any shifted scalar S nonzero at w, simultaneous zeros for `Z(S/2), Z(S/3)` require `S=2D/m₂=3D/m₃` in the field by the same equal-products argument. Since `D|g<x`, `x+1≥2D` and `y+1≥3D`, so `m₂,m₃≤M≤(p−1)/3`. Thus `3m₂=2m₃` over the integers and `Z(S)=0`. A zero-free shifted specialization consequently satisfies the intersection identity with both sides zero. This argument does **not** make the shifted G consistent with the arithmetic definition `xy=pg+1` or with all of §18's nonwrapping progressions.
 
-**Comparison and gap.** The mod-p height loss in `Z53_WILDCARD.md` §2.5 (Chevalley–Warning paragraph) and `Z63_PRECEDENT.md` F1–F3 is addressed for this test by the first p-adic digit: the equal products lie below p². No low-degree point-existence theorem applies to these growing-degree observables. `Z64_EQUIV.md` E11 concerns quotients of Fermat **curves**, not the Fermat quotient homomorphism; `Z65_LIFT.md` G/O lifts cover data, not a carry equality. The parity requirement of `Z62_PARITY.md` P0 still applies in substance: independent coefficient evaluation is not independent **nonvanishing**. Here inversion is quotiented out before taking traces, not a free-swap parity count (`Z62_PARITYF.md` §3). F1–F4 are as in §13: the 4-specific step is `DEDEKIND_ES.md` 4.5–4.6 at a prime; no positivity asserted at 8, composites or on (★). This does not average over p or assume a genus hit. I do not have a reason the exact normalized Bernoulli convolution must have `c_d=0` or `Tr(E₂ E₃)>0`.
+**Comparison and gap.** The trace, Newton degree deficit and 2–3 intersection are exact re-encodings of the same unordered hit count; nonorthogonality alone is just a restatement of positivity. The mod-p height loss in `Z53_WILDCARD.md` §2.5 (Chevalley–Warning paragraph) and `Z63_PRECEDENT.md` F1–F3 is addressed for this test by the first p-adic digit: the equal products lie below p². No low-degree point-existence theorem applies to these growing-degree observables. `Z64_EQUIV.md` E11 concerns quotients of Fermat **curves**, not the Fermat quotient homomorphism; `Z65_LIFT.md` G/O lifts cover data, not a carry equality. The parity requirement of `Z62_PARITY.md` P0 still applies in substance: independent coefficient evaluation is not independent **nonvanishing**. Here inversion is quotiented out before taking traces, not a free-swap parity count (`Z62_PARITYF.md` §3). F1–F4 are as in §13: the 4-specific step is `DEDEKIND_ES.md` 4.5–4.6 at a prime; no positivity asserted at 8, composites or on (★). This does not average over p or assume a genus hit. I do not have a reason the exact normalized Bernoulli convolution must have `c_d=0` or `Tr(E₂ E₃)>0`.
+
+## 20. R3b: use all scales at once
+
+**Rank gap (PROVED).** At a component w let x<y as in §18. Let M be the rank of the diagonal matrix of indicators `1[Z(S)=0]` over all `S∈F_p^×`. This is also the number of roots tested when *all* scales are used. M has **no dependence on the additive constant of B**: the tested polynomial is the divided difference of `B(Su)−B(Sv)−B(u)+B(v)`. In contrast to checking t=1, this asks for a full image-size constraint. There is a gap:
+
+    If the row pays, M=x−1. Otherwise M≤(x−1)/2.
+
+Here payment means the §13 negative diagonal only. Indeed `Mh<x` by §18. If `h=1`, `g=D` divides `y−x` and hence `y≥x+g`; so `M=⌊x−(x+g+1)/(y+1)⌋=x−1`. Thus positivity is **equivalent** to exceeding half somewhere. It is not enough to get many roots on a row with x much larger still. Another consequence with an elementary reason to pool primes: at a failure every two coprime scale projections are orthogonal; in particular `Σ_{l<p prime} Tr(E_l)≤(p−1)/4`. This does not give a contradiction just from nonzero projections.
+
+**Can the common constant force a crossing?** Try to use the exact nonwrapping property from §18 to eliminate zero-free translates of B. If `B→B−c/2`, the proposed scalar G becomes `g+c`. The following rigidity uses the normalization across many different levels but **needs no eligible rows**:
+
+For every sufficiently large prime `p≡1 (8)`, restrict the entire test to negative pairs
+
+    p/3 < x < p/2,       2p/3 < y < 3p/4.                         (20)
+
+Every row there misses. Yet if `g+c≠0` and the support of `Z((g+c)/t)=0` on every such row is a nonwrapping segment `h′,2h′,…,Mh′`, with h′ positive, then `c=0 mod p`. This requires neither the true height cut `Mh′<x` nor any specified first scale. PROVED rel. Kloosterman and Salié bounds and PNT.
+
+*Proof.* First, every paying row has `g≤(p+5)/6`. Indeed `a=(x+1)/D,b=(y+1)/D` are integers with `2≤a<b`, and at payment `p=gab−a−b`, so `g=(p+a+b)/(ab)` is maximized at 2,3. On (20), `g>2p/9−1/p`.
+
+By the equal-products argument in §18 the putative support is the set of residues `[(g+c)m/D]_p`, `1≤m≤M`. Summing the set mod p identifies `h′≡(g+c)/D`, since `1≤M≤(p−1)/3` by §19. Moreover `M≥D`, as `y+1≤p−1`. Thus `1≤D h′≤M h′<p`. Taking `0≤c<p`, the integer `D h′−g` is either c or `c−p`. In particular `D|c(p−c)` for every row in the test.
+
+Every prime `l≤p^{1/5}` divides D on some row in (20): impose `x=l i−1, y=l j−1` in the indicated intervals. The count with `xy≡1 mod p, χ(x)=−1` is `p/(144 l²)+O(√p log² p)` uniformly. Complete the two intervals in i,j as in §7, inserting `(1−χ(x))/2`; the affine changes preserve the prime Kloosterman and Salié bounds and the interval lengths are `p/(6l)+O(1)` and `p/(12l)+O(1)`. This is positive for large p. By PNT the product of those primes exceeds p². Therefore c=0. ∎
+
+Thus the full set of common-constant constraints has **already fired** on rows with uniformly low normalized rank. It cannot be counted a second time as evidence of high rank on the remaining rows. This does not exclude other uses of the arithmetic normalization.
+
+## 21. Can dimensions force two scales to meet?
+
+A positive argument would be this: choose scales after learning p, weight them, and force some row to carry weight above one. The following test allows **all** weights simultaneously, not just fixed small primes. For `2≤t<p` take real `w_t≥0` satisfying
+
+    Σ_{t:l|t} w_t ≤ 1                    for every prime l<p.          (21)
+
+At h>1 any prime factor of h certifies this upper bound on the row, by §18. Thus if `Σ w_t rank(E_t) > (p−1)/4`, an actual diagonal hit follows, hence ES(p). Ranks here are ordinary integers, not field traces added mod p. Pairwise coprime menus with unit weights qualify. The argument does not assume the dimensions are independent. There is real finite pressure: at p=409 the prime scales alone have total rank 105 against 102; at 2521 it is 365 against 630 (EVIDENCE, direct arithmetic check). Replay both by running the following as in §6:
+
+    from math import gcd
+    from scripts.z91_amplify import prime
+    for p in (409,2521):
+        r = 0
+        for x in range(2,p):
+            y = pow(x,-1,p)
+            if x >= y or pow(x,(p-1)//2,p) != p-1: continue
+            D = gcd(x+1,y+1)
+            h = (x*y-1)//p//D
+            r += sum(prime(m*h) for m in range(1,(p-1)*D//(y+1)+1))
+        print(p,r,(p-1)//4)
+
+**Uniform rank theorem (PROVED rel. PNT, elementary divisor bound, Kloosterman and Salié bounds and van der Corput).** For every sufficiently large prime 1 mod 8,
+
+    sup_{(21)} Σ w_t rank(E_t) = o(p).
+
+There is no ES assumption. This rules out the dimension surplus even with optimal fractional allocation. It does **not** preclude a positive intersection of small subspaces, or a method controlling a proper ambient space rather than the full dimension.
+
+**1. Nonpaying rows.** For any fixed h the number of rows of this height is at most `p^{3/4+o(1)}` uniformly. If `h≥√p` there are at most `√p` possible g and at most `τ(1+gp)` pairs per g. If `h≤√p`, write `a=(x+1)/D, b=(y+1)/D` as above. Then
+
+    ph=Dab−a−b,    2≤a<b,     (a,b)=1.
+
+Hence `(a−1)(b−1)≤ph+1`, giving `a≤1+√(ph+1)`, and `b|ph+a` leaves `p^{o(1)}` choices per a, each fixing D. Each fixed t therefore occurs on at most `p^{3/4+o(1)}` rows because `h|t`. For any fixed bound L, all rows whose h has a prime factor ≤L contribute at most `π(L) p^{3/4+o(1)}` by (21), even if the weights are selected at p.
+
+The rows with h free of those primes are few for large L. Indeed for each odd prime l≤L,
+
+    xy≡1 mod l    implies    x≡y≡−1 mod l,
+
+since `l|g=Dh` then requires `l|D`. This removes `l−2` out of `l²` classes. For fixed L the full inverse pairs in N are asymptotically uniform on the joint residue pairs by the same two-interval completion as in §20, now with the fixed product modulus and arbitrary residues (use both orientations). The surviving fraction is at most `∏_{3≤l≤L prime}(1−(l−2)/l²)+o_L(1)`, tending to zero in the iterated limit. At h>1 each such row has weight at most one. This proves the nonpaying part, but not the theorem: discarding rows with h=1 here would discard exactly the amplification sought.
+
+**2. Paying rows, including their full multiplicities.** The weight at such a row is at most `π(x−1)` by assigning each scale to a prime factor and applying (21). For each b there is at most one a: `b|p+a`, `0<a<b`. Now `x=(p+a)/b` and b≤p−1. For `b>p^{3/4}` we have `x≤p^{1/4}+1`, and the small-h argument above with `h=1` gives at most `p^{1/2+o(1)}` rows. Their contribution is o(p). For `b≤p^ε`, fixed `0<ε<1/4`, the prime bound `π(x)≪x/log x` gives `O(εp+p/log p)` by harmonic summation, with absolute constant.
+
+For the remaining dyads `B≤b<2B`, `p^ε/2≤B≤p^{3/4}`, I claim only `o_ε(B)` b are possible, uniformly. In fact set `K=⌊p/b⌋+1`, so `a=bK−p`. Since `a|p+b` and `(a,b)=1`, we have `a|K+1`. For every fixed prime l≠p this forbids the `l−2` pairs
+
+    bK≡p mod l,     K≠−1 mod l.
+
+For a fixed product W of small primes, `(b,K)` is asymptotically uniform mod W on every such dyad. This time one needs the **ordinary integer floor**, not the field inverse. In each class `b=Wj+r`, the fractional part of `p/(Wb)` is uniformly distributed, giving the assertion by dividing the unit interval into W equal pieces. For each fixed nonzero Fourier frequency, the k-th derivative of the phase in j has constant sign and magnitude comparable to `λ=p/B^{k+1}` with constants depending on W, frequency and k. Take fixed `k≥3` with `(k+1)ε>1`. Then `λ→0` and `λ B^k→∞`, uniformly. To spell out van der Corput, choose H strictly between
+
+    max(1,(B²λ)^{−1/(k−2)})  and  min(B,λ^{−1/(k−2)})
+
+with ratios tending to infinity on both sides (e.g. geometric mean). After k−2 differencings with positive steps ≤H, steps below ηH cost `O_k(η)` of the tuples for fixed η>0. Otherwise the second derivative has size comparable to `μ=λ H^{k−2}` by iterated integration, so the normalized second derivative bound is `O_η(√μ+1/(B√μ))=o(1)`. Let η decrease to zero; Weyl's criterion proves the claimed uniform distribution. Applying CRT and then increasing the fixed W gives the same vanishing product as in part 1. Thus the middle dyads each cost `o_ε(p/log p)` since `x≍p/B`. Summing the dyads and finally letting ε decrease proves the theorem.
+
+**Assessment.** This is not a detection algorithm. It tests the specific global forcing inequality on the true arithmetic data, including the contribution from all hits which individually create a full interval of occupied scales. The normalization is already rigid on a sterile sector, and whole-space dimension packing has slack of order p. Neither supplies a strict rank excess on an individual row. F1–F4: as in §§17–19, the application to ES uses the five-slice theorem at a prime and 4, not a prime-square inference, a statement about 8, or a prediction on a single restricted line. All distribution here is internal to one fixed p. I see no remaining route from these exact identities to a proof without a different source of positivity.
