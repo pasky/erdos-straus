@@ -66,4 +66,24 @@ of the quadric.
 *Verdict (Assessment, scoped to this pivot).* Dead: the positivity is free and the tie is the whole problem. This
 is not a general barrier; it says only that Prop 8.3's sign gap is the degenerate tie solution.
 
-## 3. Next: pivot specific to 4 (in progress)
+## 3. Where 4 enters (R1b pivot search)
+**R1d (unified Type II, CERTIFIED p<300 vs R1a, unordered (u,v)).** Type II(p) ⟺ ∃ M ≡ 0 (mod 4) and k | M/4 such that
+**p + kM has a divisor d ≡ −1 (mod M)** (M = 4δk, c = (d+1)/M, m = c²δ, u = (d+1)/4). c = 1 is (★) (d = 4δk−1 | p+k).
+Replay: `scripts/z91_fresh_unified.py`. For numerator N the same derivation gives M ≡ 0 (mod N), k | M/N.
+So in this form the numerator enters only through "N | M".
+
+*Assessment (4 vs 8 on 𝔐).* In R1d the only numerator dependence is the restriction N | M on the moduli. Going from
+N = 4 to N = 8 halves the admissible moduli and roughly halves the expected count (the leading means differ by the factor
+1/2, `Z59_MSPLUS` Remark 2.3). The qualitative difference between 4/p and 8/p sits in the Mordell identity classes off 𝔐:
+131 ≡ 3 (mod 4), and 241 is a nonresidue class mod 7. No 8/p failure is known in 𝔐. On 𝔐 I found no qualitative
+4-specific input beyond the parity-only levels: the class −1 (mod M) is genus-determined only for M | 24, i.e. for the
+nine levels m ∈ {1,2,3,4,6,9,12,18,36}, plus Type I w = 3. That is a fixed finite menu, which fails infinitely often under H
+(FRONTIER §4 item 4). So "specific to 4" on 𝔐 reduces to a threshold p₀(N) (screen 2's alternative), not a new forcing source.
+*Scope:* Assessment only; it does not exclude a 4-specific step that I did not find.
+
+*Also examined:* the numerator spectrum Spec(p) = {N : N/p has a Type I/II solution} is closed under divisors. ES(p) holds iff
+some N/p has a solution with all denominators ≡ 0 (mod 4). An upward 2-adic step would be a local move on solutions,
+which is excluded by the steering, so I did not pursue it.
+
+## 4. Status after R1b
+No surviving forcing mechanism. Cone/orbit: dead (§2). 4-specificity: only quantitative on 𝔐 (§3, Assessment).
