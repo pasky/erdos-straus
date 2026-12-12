@@ -1,10 +1,12 @@
 Result: At every large prime p, a negative Hirzebruch–Jung word exists of length ≤ (3/(π²√e)+o(1)) log p log₂ p, and ≤ (24/π²+o(1)) log₂ p log₃ p under Dirichlet GRH; at p≡1 (4) also ≪ log(2q) log₂(3q) for any odd negative prime q.            Label: PROVED rel. ABH, Mertens, Burgess (§2.1), lower linear sieve and Weil–Estermann (§3), Dirichlet GRH only in §2.2 (unrefereed Lean verification reported in `notes/z84/LIT_SCOUT.md` §2)
-Scope: The λ(p) relaxation only. This does not reach λ ≤ 3, imply ES or give any uniform finite length bound. §4 separates the glues from short words (PROVED rel. sterile-line and ET inputs) and from any single polynomial output coordinate with unrestricted completion (CONDITIONAL on Dickson). §5 finite checks only (CERTIFIED, one engine).
+Scope: The λ(p) relaxation only. This does not reach λ ≤ 3, imply ES or give any uniform finite length bound. §4 separates the glues from short words (PROVED rel. sterile-line and ET inputs) and from any single polynomial output coordinate with unrestricted completion (CONDITIONAL on Dickson). §§6–7 force many matched blocks at large products, **not** an exit (PROVED rel. Bettin–Chandee, Burgess, Weil and ET). §§5,8 finite checks only (CERTIFIED, lane code, no independent replay).
 Review: none
 Triage: RECORD (repository comparison on a relaxation; cross-review owed, no priority claim)
 STATUS delta: §1B optional: For all large primes λ(p) ≤ (3/(π²√e)+o(1)) log p log₂ p, or (24/π²+o(1)) log₂ p log₃ p rel. Dirichlet GRH, via ABH on two short blocks; for p≡1 (4), λ(p) ≪ log(2q) log₂(3q) for any odd prime nonresidue q (rel. also to lower linear sieve and Weil–Estermann); not λ ≤ 3.
 
 # Carry reduction and a two-block forcing argument at one prime
+
+**Guide for hostile review.** The proposed λ record is §§2–3 only. The key checks are that the transfer needs `N³<p` as stated, that (3.1) would follow from *failure* of the many-word claim, that the two rough numbers kill all short vectors at once, and that the exceptional lines in §3.2 are charged only once before divisor multiplicity. §4 is not an ES result. R2 (§§6–8) moves to `XY≍p` without using the earlier λ proof. It forces an arbitrarily prescribed complementary HJ block up to a power of p, with two large straddling letters. A direct exit if the block occupies the whole interior does not extend to an occurrence deep inside a word. The inter-word hit at 322030801 uses an unrestricted pair of divisors, not the local contraction. No priority claim or external review.
 
 ## 1. First checkpoint
 
@@ -183,3 +185,112 @@ timeout 60 uv run --offline --no-project python -B scripts/z86_wild.py
 ```
 
 **Screening / assessment.** `Z68_SIGN.md` Lemma 1 gives the cut algebra; its §§2–3 concern contraction and bounded selectors and §10 tests moves. `ZAREMBA_TRANSFER.md` §2 uses ABH at the input, not on two independent-sized blocks. The savings claimed here are against that repository comparison, not priority claims. Sections 2–3 use moving lists at prescribed p, average only over auxiliary variables (B6), and have power counts **only for the relaxation** (B3); no short denominator or divisor coverage from small factors (B1/B4), no signed reflection, no local-global or finite-menu transfer. Section 4 varies p only to disprove proposed transfers. For direct contraction the tie is `X′Y′ | b` after gluing; even at a retained integral x one still needs opposite actual divisors of `p x` mod `4x−p` (B2). The ABH input removes a small exceptional fraction, not all but a sparse exceptional fraction. It cannot force either that divisibility or length one on both sides. A next test would have to use cuts whose sizes grow with p **even when q stays fixed**, e.g. at `XY` comparable to p so that multiple neighboring large-product cuts of the same word can interact. Their central letter need no longer be uniquely large; this is outside the distinct-word count here. I have no forcing argument for a short overlap in that range. No ES proof or disproof.
+
+## 6. R2: the critical-cut defect is a single integer all along the word
+
+Work at fixed hard p. Unlike the large middle digit in §§2–3, allow `XY` comparable to p. At a cut with both sides nonempty use `X,s=X′,Y,t=Y′,b` of §2 (X and Y need not be small). Put `u=s⁻¹ mod X`, `v=t⁻¹ mod Y`, taking least positive representatives. Concretely, u and v are the **same wings with their outermost letters removed**, by reversal and determinant one. Put `A` equal to the full word's denominator, `B=A⁻¹ mod p` in `[1,p)`, and `H=(AB−1)/p`, the continuant after removing both outermost letters. Write `u′=(su−1)/X`, `v′=(tv−1)/Y` (zero allowed). The split identity on that inner word gives
+
+    H = b u v − u′v − v′u,          p u v = H X Y − X u − Y v.
+
+Consequently for any `D>0` and `k=4DXY−p`,
+
+    k u v − X u − Y v = (4D u v − H) X Y.                         (6)
+
+**Exact overlap.** If the right side vanishes, `u=v`. Indeed `uv|H` in the first identity gives `u|u′v`, `v|v′u` with coprime `(u,u′),(v,v′)`. Thus `ku=X+Y` and there is a genuine Type II triple
+
+    DXY, p D u X, p D u Y.
+
+Conversely if `4DXY=p+(X+Y)/h`, `h<min(X,Y)`, then `h≡−Y/p mod X`, `h≡−X/p mod Y`, hence `h=u=v` at this cut when the central digit is valid. In fact for coprime `X,Y>1` with those data `b=(p+sY+tX)/(XY)` is integral ≥2: `p/(XY)≥4−1/X−1/Y`. Equality in (6) means `b=4D` at `u=v=1`, or else `b=4D+1` and `u′+v′=u`. So longer words can exit here without a reduction to length three. The two continuants shrink/grow in opposite directions and can be equal at **at most one** internal cut (empty trimmed side has continuant 1). The integer H in (6) is shared by *all* neighboring cuts.
+
+This also isolates the scale problem: every cut with `0<k`, `k u v < XY` and `X u + Y v ≤ XY` must hit by integrality. At a hit the two left-hand quantities `k u v` and `X u + Y v` agree, so strict `<` for one is equivalent to strict `<` for the other. One needs more than a moderately large central digit: simultaneously small trimmed wings relative to X and Y and proximity to the correct side of the critical product. The overlap is tested at the *inner continuant of the entire word*, not by jumping between arbitrary anchors of `p+2` (compare CARRY §§1,5, at R2 start). I have not forced the inequality.
+
+The wrapping case is explicit too. Suppose `X≥Y`, `k>0`, `k≡3 mod 4`. Then `k|X+Y` iff
+
+    H = 4D u v + (u−v)/Y.                                      (7)
+
+Indeed `h=(X+Y)/k<X` must equal u and reduce to v modulo Y. Conversely substitute (7) into (6) to get `ku=X+Y`. Thus division by the *same* H is not a family of independent trials at the consecutive cuts. If `k|X+Y`, comparison in `p=bXY−sY−tX` gives `b=4D` or `4D+1` since `k≤X+Y` and `sY+tX<2XY`. In the first case `s=t=1` and `k=X+Y`: length three. In the second `s/X+t/Y>1`; both adjacent HJ digits cannot be ≥3, as either such digit gives its ratio `<1/2` (or `≤1/3` for a terminal letter). In fact if the left neighbor is `M≥3`, the right wing begins with at least `M−2` twos: `t/Y>1−1/(M−1)`, and subtractive HJ recursion removes one from `Y/(Y−t)` at each 2. Thus two huge **immediate** neighbors do not force a new split-ratio hit. The relevant forcing target has a complementary run, not two identical adjacent spikes.
+
+## 7. Exact matching blocks with two large exterior digits, at the critical product
+
+**Theorem (PROVED rel. Bettin–Chandee Thm 1, Burgess and ET Prop. 1.7).** Put `Δ=p^{−1/100}`. At *each* sufficiently large hard prime p, prescribe **any** `0<a<h≤p^{1/400}`, `(a,h)=1`. Define the block
+
+    W = reverse(HJ(h/a)), 5, HJ(h/(h−a)).
+
+Then `≫ p^{.97}/log p` distinct negative HJ words of numerator p contain W with letters `≫p^{1/200}` immediately outside **both** ends. At the 5, the two wings are balanced, `X,Y=(1+O(Δ))√p/2`, with `k=4XY−p ≍ Δp >0`. For `a=1` the forced block is `h,5,2,...,2` with **exactly h−1 twos** after the 5. All these words share a pattern that would give a genuine integral exit if it were the entire inner word, by (6) with `D=1` and `u=v=h`. This is not a claim that one can make it the entire inner word.
+
+**Simultaneous failure of exits on most of these words.** At most `p^{.9+o(1)}` words in the whole numerator-p set allow any of the following products to divide **any denominator in any ES solution**, even with unrestricted two-term completion:
+
+* `X_i Y_i` at any cut i (prefix and suffix continuants excluding letter i);
+* either crossed product `X_i Y_j, X_j Y_i`, `i<j`, with intervening continuant `K(b_{i+1},...,b_{j−1})≤p^{.3}` (empty = 1). In particular **all adjacent cuts** qualify, irrespective of individual digit size. Even every cross-product within the prescribed W qualifies for large p, since `K(W)=4h²` by the identity for H.
+
+This is a fixed-p comparison, not a proof of absence on the exceptional words. There could be precisely one useful match among them. It does mean that a positive density or even just the exhibited abundance and matching depth cannot certify a point by treating *each* occurrence as an exit.
+
+### 7.1 Forcing proof
+
+Use all coprime X,Y in the same interval
+
+    I = (√p/2) [1+Δ, 1+1.01Δ],
+
+with `χ(XY)=−1`. There are `≫|I|²` pairs. Indeed the coprime count is `~|I|²/ζ(2)` by ordinary Möbius inversion (total floor errors `O(√p + |I| log p)`). Its character-weighted version is `o(|I|²)`: truncate the gcd sum at a fixed large J with tail `O(|I|²/J + |I| log p + √p)`, and use Burgess on `I/d` for each `d≤J` before sending J to infinity. In particular no short *prime* interval estimate is required.
+
+Prescribe `s/X∈[a/h+3Δ,a/h+4Δ]`, `s=−p/Y mod X`. There are `≫Δ |I|²` such pairs with the required sign. To see the saving use Erdős–Turán through `F=⌊p^{.011}⌋`. On frequencies `j∈[J/2,J]`, absorb the phases of the individual sums and the `1/j` weights into the third coefficient in Bettin–Chandee, *Trilinear forms with Kloosterman fractions* (1.2) (`sources/bettin-chandee-1502.00769.pdf`, p.2; compare `Z53_HYPKLOOST.md` K(c)). Split the sign projector into two products of bounded weights on I. With phase `−p j Y⁻¹/X`, norms product `≪ |I| J^{−1/2}` and both dyadic side scales `≍√p`, their bound is
+
+    ≪ p^{o(1)} |I| [p^{7/20+1/8} J^{7/20} + p^{3/8+1/16} J^{1/2}].
+
+Here `(1+pJ/p)^{1/2}≪J^{1/2}` absorbs the frequency norm. The larger exponent is at most `.49+.475+.011·.35=.96885`, strictly below `.97`. Summing the dyads and adding `O(|I|²/F)` proves the assertion. This directly controls a height-dependent pair selection at one p, at a power-density scale only.
+
+Since `4−p/(XY)∈(7.9Δ,8.2Δ)` for large p, the identity `s/X+t/Y ≡ −p/(XY) mod 1` locates `t/Y` in `(1−a/h+3.9Δ,1−a/h+5.2Δ)` and gives `b=5`. For the HJ prefix assertion, a reduced `a/h` in `(0,1)` with `h/a=[[d₁,...,d_l]]` has the continuation after these digits given by
+
+    (a T−a₀)/(h T−h₀) = a/h + 1/(h(h T−h₀)),
+
+where `a₀/h₀` is the preceding reciprocal convergent (`a₀=0,h₀=1` at length one), by determinant one. Thus moving to the right by `ε≍Δ` gives the same prefix and next letter `⌈T⌉ ≫1/(h²Δ)≥p^{1/200}` up to absolute constants. Apply to both sides. A full word has `O(log p)` possible centers since each 5 at least quadruples the preceding prefix continuant. This gives the stated distinct count without assuming uniqueness of the large digit. The two neighboring products are `s(5Y−t)` and `(5X−s)t`, both `≍p` when `a/h` stays in a compact subinterval of `(0,1)`.
+
+**Pooling labels from different words (PROVED rel. the same inputs).** For each prescribed block, every X in I with at most `p^{.4877+o(1)}` exceptions occurs in a match made by this construction. In fact apply the estimate with X restricted to a set E of exceptions. For each X the coprime opposite-sign Y count is `≫ |I|φ(X)/X`: use Möbius on divisors of X, Burgess for `d≤p^{.1}` (length `≫p^{.39}`), and the trivial `O(τ(X)(|I|p^{−.1}+1))` tail. Erdős–Turán's zero-mode error is negligible compared with `Δ |E| |I| p^{−o(1)}`; the BC bound gains `√(|E|/|I|)` from the X norm. Thus `|E|p^{.48−o(1)} ≪ p^{.96885+o(1)}√(|E|/p^{.49})`, as asserted. Interchange the orientations for the complementary block to get the corresponding supply on the other side. Pooling thus has access to nearly the whole interval of individual factors. It does **not** follow that any specified product of two accessible factors is an ES denominator.
+
+One can even remove all exceptions on a slightly shorter side, without BC. Use the same relative interval at `X₀=p^{.45}/2`, `Y₀=p^{.55}/2` respectively. Fix any X in the first interval. The test on `s/X` and coprimality is a bounded X-periodic weight `w(Y)` on the second interval of length `L≍p^{.54}`. There are `≫L Δ φ(X)/X` successes ignoring sign: count full periods by inversion of units and the ordinary interval divisor bound. For sign, group Y by residue modulo X, drop w after Cauchy, and expand the square to get
+
+    |∑ w(Y)χ(Y)|² ≪ X [ L + (L/X) √p log p ].
+
+Indeed every nonzero displacement jX with `|j|≤L/X` contributes `O(√p log p)` by Fourier completion of `χ(Y(Y+jX))` and the mixed Weil bound (distinct roots modulo p). The square root is `O(p^{.52}√log p)`, smaller than `p^{.53−o(1)}`. Thus the same matching and sign can be forced with any prescribed X there. This is coverage of labels, not of their tied divisors.
+
+### 7.2 Testing the whole matching region for exits
+
+For a fixed denominator z in an actual ES triple, a divisor `X_i Y_i|z` gives only `p^{o(1)}` possible A by factoring and `X_i A=Y_i mod p`. For crossed products use
+
+    X_j Y_i − X_i Y_j = p K(b_{i+1},...,b_{j−1}),
+
+by the adjacent determinant identity and the continuant recurrence. Each choice of the intervening continuant and of one product dividing z therefore determines both products; splitting them and reading A from a single cut gives `p^{o(1)}` choices. Here all wings are `<p`, and `z≤p^{O(1)}` by the elementary sorted two-residual bound (least denominator at most p, second at most `2p²`, third at most `2p⁴`). ET Prop. 1.7 gives `f(p)≤p^{.6+o(1)}`. Multiplying proves the exceptional-word bound. This argument even allows gluing two positions separated by an unbounded number of small letters within the specified continuant budget.
+
+### 7.3 Where a direct ES proof would have to sharpen it
+
+The critical arithmetic is particularly visible if `e=hs−aX`, `f=ht−(h−a)Y`:
+
+    hk=eY+fX,       (4hX−e)(4hY−f)=4h²p+ef.
+
+The matched shape alone need not make either **outer tail** e,f equal 1. They are `≍ h√p Δ` in the forced family. In fact `k>X+Y`, so the direct split ratio cannot work there. For `e=f=1` we get an actual hit. For the larger tails, existence of a two-term completion at `x=XY` requires the full tied divisor test, not just the matching. For comparison with CARRY's §5, here the determinant is p, the same H is retained across positions in *one* word, and the change `ef` on the right is paid by the exterior tails; there is no assumption of a simultaneous correction at anchor `4M`. The single-frequency control just proved cannot be extrapolated to a strip of thickness `1/(h√p)` on both coordinates. This is the remaining single-prime shortage.
+
+## 8. R2 controls and cross-word test
+
+**CERTIFIED, one exact Python engine.** The second script checks (6), the wrapping rule (7), the adjacent determinant, and the immediate digit restriction at all positions of all words of length ≥2 for primes `193,241,409,577,2521,3361`. For the terminal test `W=(2,5,2)` as **entire inner word**, the end letters `l,r≥2` give `X=2l−1,Y=2r−1`. Thus `16p+1=(16l−9)(16r−9)`, necessary and sufficient, and checking all divisors gives the terminal column and the panel counts below. These are finite control parameters, **not** the asymptotic cutoffs of §7.
+
+A different test accepts arbitrary exteriors: enumerate `√p/2<X<Y≤(1+1/w)√p/2` coprime, opposite signs, central letter 5, adjacent 2s and both next letters at least L. The exact filter on `s/X` is `0<2s−X<X/(2L−3)` from `T>L−1` in §7.1, and similarly on the right. For each match try every product `X_iY_i` and both products across **each adjacent** pair of positions along the entire word as an exact denominator, unrestricted completion. Then, without any requirement that the labels ever shared a word, pool the six wing sizes at the three positions of W across *all* matches, and test **every** unordered pair with repetition as an exact product when it exceeds `p/4`. These finite tests are at the product itself, not at arbitrary multiples. Each completion test is exhaustive: divisors of `p x y` are the products of divisors of `p,x,y` even with common factors, and we test opposite residues mod `4xy−p`. No generated Cartesian arrays of pairs are stored.
+
+|p|w,L|matches (cut pairs)|any same-word success in these tests|pooled labels|successful pooled pairs / tested|terminal words up to reversal|
+|---|---|---:|---:|---:|---:|---:|
+|322030801|10,6|131|0|543|1 / 101596|0|
+|11119687681|80,16|140|0|676|0 / 156898|0|
+|8813281|10,6|2|0|11|0 / 48|0|
+
+**The single escape is real.** At `322030801` the two central pairs `(8976,9139)` and `(9009,9052)` supply the crossed product `8976·9009=80864784`, completing with `18231683184,13040757476762734026`. The pooled factors even share 33, so cannot form the two sides of one p-word. The larger `11119687681` is the §1F `II₁` adversary; this time even pool recombination fails. The script rechecks the first triple by cross multiplication. No claim that all other possible neighborhoods or products fail.
+
+* F1: At an odd square, opposite unit signs are impossible for this input condition. The split identity itself is sign-blind. §7 uses sign abundance at the prescribed prime, not local solubility.
+* F2: The sample terminal test passes on 6 of the 12 R₈ zeros, not a C-even claim. Equations (6)–(7) ask for `4D` and allow odd D. The 241 control has no implication to 8/241; there is no universal positivity step even at 4.
+* F3: The arithmetic of cuts does not supply signs for arbitrary composites, nor does the test predict Type II at 4545. No upgrade from §5's 285 controls.
+* F4: 5 of the 14 (★) zeros and 10 of the 38 restricted zeros have a terminal word in this specific test. For `3361,229849,471241,2031121,266401` and near-squares `8089,260089`, the `(10,6)` finite box has no match. The terminal test has two words at 229849 and one at 8089, none on the other five. Neither the finite box nor a null there measures the large-p estimate.
+
+```
+ulimit -v 1500000
+timeout 130 uv run --offline --no-project python -B scripts/z86_wild_overlap.py
+```
+
+**Bottom line.** The adjacency calculation finds a real structural restriction (opposite sides of the run are complementary) and §7 forces its local pattern at power depth. The actual equalities involve the entire word, and the pooling experiment shows that even a successful product need not come from a single word. The count upper bound in §7.2 does not extend to products of labels from independent words. The missing step is now to give an arithmetic reason why a pair of the available labels, perhaps far from the balanced box, admits a genuine two-term completion. Nothing proved here supplies it.
