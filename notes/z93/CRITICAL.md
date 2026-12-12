@@ -1,7 +1,7 @@
 ## §0
-Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation; §§6–7 give necessary factorial-block conditions for a signed carry minimum and partial exits; §§8–10 limit simple complementary descent and transfer some of the first unmatched charge directly to length three. Label: PROVED elementary (§1 minors, §4 split and converse, §§6–10 algebra, standard five-slice input `DEDEKIND_ES.md`); CERTIFIED (§10 example, exact integer checks by two engines); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh).
-Scope: A construction of a free digit of size ≍N^(.1−ρ) with other cost O_M(log p+N^ρ); not a length bound or record, nor ES. §1 identifies a C-vector quantifier step in the printed proof of Shk Prop.35 that cannot be instantiated as written; it does not show any stated lemma, proposition or theorem of Shk/Zh false.
-Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1B_OPUS.md` at 25312ec5a (W3, O1–4 incorporated); §§8–10 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1C_OPUS.md` at e0d6f1e88 (R1 corrected and O1–4 incorporated).
+Result: At the prime critical cut one can force an unpaid power-sized digit with prescribed character, but the three-convergent independence step at the printed repulsion scales has an explicit small relation; §§6–7 give necessary factorial-block conditions for a signed carry minimum and partial exits; §§8–10 limit simple complementary descent and transfer some of the first unmatched charge directly to length three; §§11–12 change both factors and pay at infinitely many primes where both whole-factor transfers are impossible. Label: PROVED elementary (§1 minors, §4 split and converse, §§6–10 algebra, standard five-slice input `DEDEKIND_ES.md`); CERTIFIED (§10 example, exact integer checks by two engines); PROVED rel. `GLUE.md` (1) (§§2–3); Assessment (applicability to Shk/Zh); PROVED (§11 algebra, §12 rel. Dirichlet and Siegel–Walfisz); EVIDENCE (§§11–12 examples).
+Scope: A construction of a free digit of size ≍N^(.1−ρ) with other cost O_M(log p+N^ρ); not a length bound or record. ES only for the indicated subfamilies, not for all charge-two inputs. §1 identifies a C-vector quantifier step in the printed proof of Shk Prop.35 that cannot be instantiated as written; it does not show any stated lemma, proposition or theorem of Shk/Zh false.
+Review: §§1–5 cross-model `data/z93/xreview/REVIEW_CRITICAL_OPUS.md` at 36d838f62 (W1–W2 incorporated); §§6–7 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1B_OPUS.md` at 25312ec5a (W3, O1–4 incorporated); §§8–10 cross-model `data/z93/xreview/REVIEW_CRITICAL_R1C_OPUS.md` at e0d6f1e88 (R1 corrected and O1–4 incorporated); §§11–12 none.
 Triage: METHOD-CX (specific triple strategy)
 STATUS delta: none
 
@@ -181,3 +181,74 @@ Any z≡−1 mod D with χ(z)=−1 suffices: z and F L_j/z are the two −1 mod 
 So the actual negative word is `[[1032,10,599]]`; its 4|X gives an ES solution. This requires l=60, not a rescaling on the original V or M. Exact integer check with independent replay in `data/z93/xreview/REVIEW_CRITICAL_R1C_OPUS.md` §5, no population claim; for replay check the products above and trial-divide the three asserted primes up to their square roots.
 
 **Outstanding.** Even on the 5 mod17 branch I cannot force one of these two released products to contain a paid divisor. §8 limits strict descent with the whole negative complement fixed; it is not an obstruction to new factors or all transitions. The screens of §§5–7 apply: the new lift retains χ exactly, pays via the 4-specific slots, asserts nothing for 8, composites or (★), and does not infer a bound from conditional finite-family blockers. The tie in this last attempt is the actual common j of D and L_j.
+
+## 11. R2a. Change both factors
+
+I tested the §10 suggestion before trying to force j. At p=96769 (F=17,d=3,V=5693,M=17077) the only unsigned successful division in either row is on F at j=1,l=5,t=154. It has χ(t)=−1, the **wrong** sign for multiplying the negative F. More decisively, the following direct positive range misses **all** the divisions, regardless of sign. Thus I dropped the whole-factor requirement.
+
+**A moving exit inside the empty region.** Use the unmatched k=2 setting: d≥3 odd, H=2h with h≡3 mod4, p=(dH−1)V−2H prime ≡1 mod8 and V>1. Take
+
+    V=H+r,       1<r<H−1.
+
+Both rows of §10 are empty. In fact F gives t≥1+H+lD, where D≥(3H+2)/2, so t≤V+l forces l=0. Then j≥1 is too large and t=1+H cannot divide V. On M similarly D≥(3V+1)/2, leaving only j=l=0, where t=(V+1)/2 is strictly between H/2 and H. This uses all parameters, not a cut-off.
+
+Instead at the **difference** use
+
+    p+r=H(M−1),     X=(p+r)/4=h(M−1)/2.
+
+If r|h+1, put a=(h+1)/r; there is an actual ES triple X, apX/h, apX. In fact h=ar−1, so p=(ar−1)·2(M−1)−r is a three-letter word with a divisible by 4 (r is odd). Thus this is a K=1 transition requiring neither old label. Equivalently take a≥4 divisible by 4 and r>1 odd, h=ar−1, V=2h+r; the integral triple works even without primality or the mod-8 condition. This is a subfamily, not a claim that r|h+1 is forced. No prime-values conjecture is used.
+
+## 12. The new exit can be necessary among these tests on a moving prime family
+
+**Theorem (rel. Dirichlet, Siegel–Walfisz).** For every fixed B≥1 there are infinitely many primes p≡1 mod 840B with unmatched-form negative charge-two data (not claiming minimality), and all three letters in the §11 charge-one output arbitrarily large, such that neither whole factor can be retained as in §10, and even the following two unrestricted divisor tests miss:
+
+    f|p+4h, f≡−1 mod4h;        f|dp+2, f≡−1 mod8d.
+
+The new witness does not require either whole negative factor of the charge-two input. This is a separation **with actual ES solutions**, not just an empty projection. The prime construction is for a subfamily only; it is not a lower bound for ES at a given prime outside it.
+
+*Choice of parameters.* Let J=840B, fix a large multiple a of J and choose r≡7 mod8, r≡3 modulo the odd part of J, with V=(2a+1)r−2 prime, arbitrarily large. This is Dirichlet on a reduced class: V is odd, 1 at the odd primes of J, and prime to 2a+1. Use §11's h,H and V. We have gcd(H,V)=gcd(2ar−2,r)=1. As d varies let
+
+    p=dHV−S,   S=2H+V,          p≡1 mod J.
+
+This prescribes a single reduced progression mod lcm(HV,J): gcd(S,HV)=1 and gcd(HV,J)=2 since H≡6 mod8 and H≡−2 at odd primes of J. Also V≡5 mod8, so d≡3 mod4. Thus F=dH−1≡1 mod4 and the sign is genuinely negative: χ(F)=(−1/h)=−1 as in §7. Here H≥6 and 1<r<H−1. For x=exp(H^(1/4)), Siegel–Walfisz on [x,2x] gives ≫_J x/(HV log x) primes on this progression since its modulus is O_J(H²). Each supplies one d≍D=x/(HV). In particular d grows faster than any power of H.
+
+*Second test.* Any qualifying divisor has form Ad−1 with 8|A, and the complement is Cd−2 by reduction modulo d (positive C). Then
+
+    (AC−HV)d=2A+C−S.
+
+Since (Ad−1)(Cd−2)=dp+2, AC≪HV, so the right side is smaller than d in modulus. Hence AC=HV and 2A+C=S. This forces A=H or V/2, impossible since H≡6 mod8 and V odd.
+
+*First test.* A qualifying divisor of FV has form t u, t=1 or V and u|F, by primality of V, even if V|F. As F≡−1 mod H and gcd(t,H)=1, either u≤√F and u≡−1/t mod H, or w=F/u≤√F and w≡t mod H. In both cases the small factor is ≫_a H:
+
+* For u, at t=1 this is immediate; at t=V use u≡−a mod h since aV≡ar≡1 mod h.
+* For w the t=V class starts at r, and for t=1 one must exclude w=1. The latter would make f=F, which is not −1 mod 4h because d is odd.
+
+For each possible small factor b≤O(√(DH)), b|dH−1 puts d in one residue class modulo b (or none). Summing D/b+1 up to constants in each of the four progressions with spacing H costs
+
+    O_a(D log x/H + √(DH)/H + 1) = o_a(D/log x).
+
+This is negligible against the prime supply. Hence all tests really can miss simultaneously while the new split pays. We may choose a arbitrarily large first, then r and d; this proves the quantifiers. ∎
+
+**Screen.** For F1 the actual input uses a negative symbol, impossible at odd squares; §11's elementary triple for other integers does not assert primality. For F2 the gap is 4X−p, not 8X−p. F3–4: no claim on the composite panel or a fixed ES line. The final congruence p≡1 mod J excludes any preassigned finite collection of ET progressions by their square obstruction if J contains their moduli. It does not exclude progressions chosen after the parameters. The auxiliary prime count is only for the separation result. The direct payment at fixed p still requires a shared row with r|h+1; no proof that every charge-two input can be put in this position.
+
+**Examples (EVIDENCE, exact single-engine check).** At p=9047761≡121 mod840 take d=3, a=12, r=71, h=851, V=1773, M=5317. Both tested divisor classes are absent and both rows of §10 empty, but X=2261958 works. Replay for this and §11 (at 96769, M-row t≥2847+lD>6+l; F-row bounds follow from t≤V+l):
+
+```sh
+(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B - <<'PY'
+from math import isqrt
+for n in (96769,5693,17077,9047761):assert all(n%k for k in range(2,isqrt(n)+1))
+V,H,d,p=5693,6,3,96769
+hits=[]
+for j in range((V-H-1)//(2*H)+1):
+ c=1+(2*j+1)*H; D=10+17*j
+ for l in range(1+(V-c)//(D-1)):
+  t=c+D*l
+  if (V+l)%t==0:hits.append((j,l,t,pow(t,(p-1)//2,p)))
+print(hits)
+p=9047761;h=851;M=5317;r=71; a=12; X=h*(M-1)//2
+assert 4*X-p==r and a*r==h+1
+for n,k in [(p+4*h,4*h),(3*p+2,24)]:assert all(n%i or (i%k!=k-1 and n//i%k!=k-1) for i in range(1,isqrt(n)+1))
+print(p%840,X)
+PY
+)
+```
