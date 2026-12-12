@@ -1,4 +1,4 @@
-# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z92)
+# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z93)
 
 > **For the short current picture read `STATUS.md` first.** This file is the deep reference: the reduction, the barrier
 > map, the checklist, the records, the dead ends and the open problems. Edit it in place, under the rules in `AGENTS.md`
@@ -606,10 +606,9 @@ fields surveyed). Every pointwise existence theorem surveyed uses at least one i
 | M4 freedom to choose objects | AGP Carmichael, Bloom/Croot, fibration methods | p and K = (p+q)/4 are forced |
 
 The sharpest test is Zaremba, *claimed* proved pointwise in 2026 (Shkredov arXiv:2603.14116, every prime/squarefree q; X. Zhang
-arXiv:2605.02518, all q, building on Shkredov's framework — unrefereed; only the statements were checked here, not the
-proofs): pointwise by M1 + M2; ES₅ keeps M2 but has only
+arXiv:2605.02518, all q, building on Shkredov's framework — unrefereed; only selected proof steps examined, see §6 z93): pointwise by M1 + M2; ES₅ keeps M2 but has only
 ≍ log²p expected certificates (the quadratic non-residues A with HJ-length(p/A) ≤ 3). For p ≡ 1 (8), ES₅ ⟺ λ(p) ≤ 3 (`DEDEKIND_ES.md` Cor. 4.6), λ the minimum HJ length over all nonresidues. Direct application of Aistleitner–Borda–Hauke gives λ(p) ≤ (6/π²) log p log log p + O(log p) ((J)105).
-(z86, PROVED `notes/z86/WILD.md` §§2–3, inputs `STATUS.md` §1B.) Gluing two shorter blocks gives `λ(p)≤(3/(π²√e)+o(1)) log p log₂ p`, or `≤(24/π²+o(1)) log₂ p log₃ p` rel. Lean-checked Dirichlet GRH; at `p≡1 (4)`, `λ(p)≪log(2q) log₂(3q)` for any odd prime nonresidue q. These are relaxations, not a transfer to length three. Literature survey ((J)103, Assessment): **no every-n theorem was found for any natural
+(z93, PROVED `notes/z93/GLUE.md` §§9–11, inputs `STATUS.md` §1B.) An asymmetric cut and a sharp short-list moment give `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p`, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. Lean-checked Dirichlet GRH (unrefereed; deduction not formalized); at `p≡1 (4)`, `λ(p)≪log(2q) log₂(3q)` for any odd prime nonresidue q (z86 `notes/z86/WILD.md` §3), with upper coefficient `165/(4π²)+o(1)` on `log q log₂ q` as `q→∞`. These bounds do not use either pointwise Zaremba claim and do not transfer to length three. Literature survey ((J)103, Assessment): **no every-n theorem was found for any natural
 problem with a polylog main term.**
 
 **Rooted constructions and bounded windows die under Dickson.** (J)106 (`LOWER_TAIL_ASTRA.md`), (J)83 (`CAP_BOUNDED.md`).
@@ -1463,7 +1462,7 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * Quaternion orders / supersingular graph / Eichler orders → dictionary only (genus layer) → (I)6, (J)33, (J)35, (J)65.
 * Transport of ES^{(S)}, V_φ, ES^□ certificates into ES → no transport; ES is a finite search → (J)25, (J)28.
 * Intermediate power rungs → ladder is flat → (J)108.
-* Zaremba / thin orbits / CF length → density at relaxed lengths ((J)95, (J)105). PROVED (z86 `notes/z86/WILD.md` §§2–3; inputs §3): gluing improves the `log p log₂ p` upper coefficient, gives `λ≪log₂ p log₃ p` rel. Dirichlet GRH and `λ≪log(2q) log₂(3q)` at `p≡1 (4)` for any odd prime nonresidue q; no transfer to λ≤3.
+* Zaremba / thin orbits / CF length → improved constants but not λ≤3 ((J)95, (J)105; §3; z93 `notes/z93/GLUE.md` §§9–11). PROVED (GLUE §6.2, rel. Dirichlet and reciprocity): at each large prime q, fixed `A≥10000`, `N=q^A`, arbitrarily large primes p of least nonresidue q force HJ cost ≫N on the D wing for every coprime `2≤X≤2N`, `N⁸≤D≤N⁹` with q-part of D ≤N³. Not a lower bound on λ. PROVED (z93 `notes/z93/CRITICAL.md` §1): signed minors give a small relation throughout the stated three-convergent ranges. Assessment: Shkredov's printed Prop. 35 independence step cannot use those coefficient bounds as written; no theorem refuted.
 * Amplifying one exception (transport, congruence recombination, non-congruential lifts) → isolated / T1-blocked / collapse to B2 → (J)86, (J)88.
 * Cross-field net (13 fields) → no sharp transfer; pattern M1a–M5 → (J)94.
 * Boards: Davenport forcing, √−2 norm shifts, clean-side norm towers, one-child lemma, W_binom, HJ grammars (trap at 193), CEGAR, Λ-damped counts, iso-modulus packets, Fermat splitting, consecutive blocks, mod-8 escape → each refuted or a restatement → `~/.pi/boards/20261018-es-routes/memo.md` §dead, `…-es-lowertail/memo.md` §dead.
@@ -1543,6 +1542,8 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * (z86, `notes/z86/WILD.md` §4) PROVED rel. ET 1.9, Dirichlet and z80 sterile-line inputs: for fixed prime `q≥83` or `q=73`, infinitely many soluble hard primes of least nonresidue q defeat any given finite polynomial list of negative HJ denominators of length ≤3. CONDITIONAL on Dickson, also any finite list of single ES denominators `f(p)` with unrestricted completion **excluding** `f(P)=P D(P), D(0)=1/4` (corrected after Opus review). (z88 `notes/z88/OVERLAP.md`, PROVED) At every sufficiently large hard p, each central label in OVERLAP §2's balanced box occurs in a signed matching word; no joint guarantee in one word (§§1–3, rel. Burgess, PNT, Mertens, Weil–Estermann and z86 continuation). In the different Type I rank construction at fixed u,L, a companion at the same right endpoint satisfying OVERLAP (13) exists iff `pu+L` has a divisor `H≡−1 mod 4uL` (López b=1 at L=1), independently of the cost label (OVERLAP §12, elementary; not all exits, notably p-divisible charge). At every **nonterminal** step of §10's chains any such H requires splitting V into factors `>p^.0009` (§13, chain supply rel. also to Bourgain–Garaev Thm 8).
 * (z84, `notes/z84/SUMPROD_EXPAND.md` §§3–4A) PROVED: at a single `x`, half-cardinality, generation and `|R·R|=φ(k)−1` together need not hit (explicit Mordell-prime cells). CONDITIONAL on Dickson: the least PC and FC windows can both be finite and arbitrarily late (Prop D). (z92, `notes/z92/COVER.md` §2, CONDITIONAL on Dickson, rel. Dirichlet, `Z66_UCOVER` Thm T, ET 1.9): for arbitrarily long strips `3≤k≤T`, `k≡3 (4)`, both X and Y ratio boxes can miss −1 throughout, yet for every such k above a fixed cutoff both have size `≥k^{1−δ(k)}`, generate all units and project onto all units mod every `h|k`, `h≤k^{1−δ(k)}`, `δ(k)→0⁺`. PROVED (§3, rel. Mertens): this simultaneous box size requires `log T≪√log p`; no upper height bound on p.
 * (z84, `notes/z84/NONCRT_POINTWISE.md` §§2,5) Single-axis `1/τ(4Cp+1)` damping still spikes infinitely often (PROVED rel. PNT, Landau–Page, TZ). CERTIFIED 202-bit prime: 13,555 verified levels alone give `R_w≥18433/128>2M_w`, with `M_w<72` for the whole weighted panel; **not** a comparison with the unweighted BM main term.
+
+* (z93, `notes/z93/DIRECT.md`) CERTIFIED (C++/Python and independent Opus replay, §§8–9): strict reciprocal chords through two one-odd `2/p` donors reach no all-even target at 5410441 or 1378441 even without type alignment; opposite critical traces at a shared level miss at 3361. PROVED (§10, rel. Burgess, fundamental lemma and Mertens): at large primes `p≡1 (8)`, matching all unit nonsquare classes of periods ≤⌊√p/8⌋ by earlier samples requires asymptotically balanced nonsquare masses of both signs, not a barrier to matching only ET classes.
 
 ## 7. Open sub-problems that are well-posed and plausibly tractable
 
@@ -2342,6 +2343,7 @@ Ordered roughly by (relevance to the lower tail) × (tractability), an Assessmen
     image; `LOWER_TAIL_FABLE.md`.) *Why:* decides whether the cleaner Legendre-form/forest picture loses anything.
     *(z52.)* The coprime-category analogue fails on composites: 3985 has coprime Type I solutions but every five-slot word
     has gcd(uv, 3985) = 5 (CERTIFIED). At primes the coprimality is automatic and the question is unchanged.
+    **Shortening the relaxation (z93).** Can one prove the one-sided central lattice bound (29) at two depths `p^(1/2−δ)` for arbitrarily small fixed δ? `notes/z93/GLUE.md` §§13–17: PROVED rel. §0 inputs at asymmetric depths (32), second exponent `<1/16`; the distinct eight-shift estimate (46) would suffice for `λ(p)=o(log p log₂ p)`, not length three. PROVED (§16.1, elementary): termwise Fourier budgets below exponent `1/2−δ` cannot even suppress the mean truncated cost throughout that prefix. No barrier to cancellation between frequencies.
 15. **A "prime T1"** for disproof ((J)97): a global invariant at one prime forcing all ≍ (log p)³ events into the wrong
     class — or a proof that none exists beyond squares. *Why:* the only conceivable disproof shape.
     *(z52 calibration, `ES_APPROACH_GENERATORS.md` G2–G4.)* In the pencil 4xyz − n(xy+yz+zx) = m² (m ≥ 1), the class (−q, −d)
