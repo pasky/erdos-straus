@@ -1,9 +1,9 @@
 ## §0
-Result: Both signs mix on inverse gluing at a prescribed prime, with even a power-large paid middle digit possible in most chunks; paired dilates give one-wing projections (§3) a separated short list (§4), and **one entire short wing plus a prefix of the other on the same pair** (§5). Label: PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
-Scope: Partial digits, **not** a new upper bound on λ yet. No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 none.
-Triage: BARRIER-SCOPED (§6.2); otherwise NULL
-STATUS delta: none
+Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Dirichlet GRH. Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
+Scope: Full λ at every large prime in §9, not λ≤3 or a change to the arbitrary-q order; partial digits and method tests in §§1–8. No ES result.
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 none, cross-review owed.
+Triage: RECORD (§9, repository comparison), BARRIER-SCOPED (§6.2)
+STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed). Keep z86 arbitrary-q result.
 
 # Twisting the gluing, before trying to close the gap
 
@@ -239,13 +239,13 @@ This is nonvacuous **including** the inverse D prefix. In the family of Y above,
 
 ### 6.2. Even with **least** nonresidue q: a power of q is compulsory on a fixed asymmetric box
 
-A stronger cost obstruction uses a different p. Fix a sufficiently large prime q, N=q^A with fixed A≥10000. Take arbitrarily large primes p congruent to 1 modulo **all** integers ≤3N¹⁰ coprime to q, but in a fixed nonsquare class mod q. These exist by Dirichlet and have **least nonresidue exactly q**, by reciprocity and the 2-adic condition. For **every** coprime pair
+A stronger cost obstruction uses a different p. The profinite family “1 off q” is that of `notes/z86/WILD.md` §4. The increment over the bounded-in-q short-word obstruction there is an explicit payment on growing asymmetric boxes, compatible with the full selection of §5.4. Fix a sufficiently large prime q, N=q^A with fixed A≥10000. Take arbitrarily large primes p congruent to 1 modulo **all** integers ≤3N¹⁰ coprime to q, but in a fixed nonsquare class mod q. These exist by Dirichlet and have **least nonresidue exactly q**, by reciprocity and the 2-adic condition. For **every** coprime pair
 
     2≤X≤2N,     N⁸≤D≤N⁹,    Q_D=q^ord_q(D)≤N³,
 
 the D wing costs ≫N in HJ length, regardless of sign. In fact put b=−p/X mod D. Then D/Q_D divides Xb+1, so b/D+1/(XD) is a rational strictly between 0 and 1 of denominator at most X Q_D. This upper approximant is a convergent, and the next digit is even-indexed and at least D/(X Q_D²)−2. For D≤M in this range, the excluded D with Q_D>N³ number at most M/N³, since they are all multiples of the same power. More precisely an O(log q) cost at such a cut would require Q_D ≫ √(D/(X log q)) by the same test. This obstruction also allows X to be divisible by q. It is not a fixed-scale lower bound on λ itself.
 
-**Compatibility with the selection hypotheses.** Put Q=q^(⌈.2 log N/log q⌉), Y=(Q/q)V, with V coprime to q and N⁸≤Y≤2N⁸. Then α_Y=j/Q−1/(QV) modulo 1 with q∤j, since p≡1 mod V but p is not 1 mod q. Thus (7) holds: for l≤N^.1 the distance is at least 1/Q−l/(QV)≫N^(−.201). There are ≫N^(8−.201) such Y, so the O(N^(8+.12−.7)) exceptional count from §6.1 does not exhaust them. Apply §5.4 to a surviving Y, obtaining again a full bounded X wing and the inverse D prefix for ≥N^.99 primes X with D=dY or qdY, d≤N^.06. Here Q_D≤N^.261; the large payment applies in every case. This time the obstruction holds at the least q and the exceptional-set comparison does not require smooth V. The explicit test shows why a product density argument at a fixed scale must retain the freedom to enter substantially higher q-powers or change scales.
+**Compatibility with the selection hypotheses.** Put Q=q^(⌈.2 log N/log q⌉), Y=(Q/q)V, with V coprime to q and N⁸≤Y≤2N⁸. Then α_Y=j/Q−1/(QV) modulo 1 with q∤j, since p≡1 mod V but p is not 1 mod q. Thus (7) holds: for l≤N^.1 the distance is at least 1/Q−l/(QV)≫N^(−.201). There are ≫N^(8−.201) such Y, so the O(N^(8+.12−.7)) exceptional count from §6.1 does not exhaust them. Apply §5.4 to a surviving Y, obtaining again a full bounded X wing and the inverse D prefix for ≥N^.99 primes X with D=dY or qdY, d≤N^.06. Here Q_D≤N^.261; the payment is ≫N^6.47 in every case. This time the obstruction holds at the least q and the exceptional-set comparison does not require smooth V. The explicit test shows why a product density argument at a fixed scale must retain the freedom to enter substantially higher q-powers or change scales.
 
 ## 7. Factorized inverse-phase estimate, with the precise weight limitation
 
@@ -285,7 +285,92 @@ with inverse on the right mod p, by reciprocity. Choose one ordinary fundamental
 
 not an absolute cap on every digit. Large odd digits may be useful. In particular in the convergent description a forced huge approximant **above** the input consumes this budget, as in (9); one below does not. A next test is to force an approximant from below near the entire missing scale and bound the residual even sums on both adjacent transitions. Merely forcing a polynomial-size odd digit inside the gap is not enough. This approach and (10) make no use of a critical-window assertion from a preprint.
 
-## 9. Screens
+## 9. R2a: a full-length saving by unbalanced gluing
+
+**Theorem (PROVED relative to the inputs below; independent hostile review owed).** At all sufficiently large primes p (including 3 mod 4), write χ=(·/p), r(p/A) for negative continued-fraction length with digits ≥2, λ(p) for its minimum at 1≤A<p with χ(A)=−1, and log_j for j-fold iterated log. Then
+
+    λ(p) ≤ (21/(8π²√e) + o(1)) log p log₂ p.                              (11)
+
+Relative also to the Dirichlet GRH input of `WILD` §2.2 (Lean-checked, unrefereed, `notes/z84/LIT_SCOUT.md` §2),
+
+    λ(p) ≤ (21/π² + o(1)) log₂ p log₃ p.                                   (12)
+
+These are 7/8 of the respective z86 leading constants; comparison only to the repository, no external priority claim. No claim of removing an iterated logarithm. This part does **not** rely on §§1–8 or the Zaremba preprints. It counts *all paid digits*, not just prefixes and suffixes. The one very large digit in the glued HJ word costs one; no shortening by dropping any uncontrolled subword.
+
+### 9.1. A sharp upper first moment on a short list
+
+Fix 3/4<α<1, put U=⌊N^α⌋ and let N→∞. Fix c₀>0 and X∈[c₀N,N], an integer prime to p. Assume
+
+    c ≡ p l (mod X), c l ≠ 0   ⇒   |c l| > N^(1/3).                          (13)
+
+p can otherwise be arbitrary. In the list 1≤Y≤U, (Y,X)=1, use a=−Y/p mod X (least positive representative). For every fixed ε>0, a positive fraction (depending on ε, uniformly for large N) satisfy
+
+    r(X/a) ≤ (6/π²+ε) log N log₂ N.                                         (14)
+
+Here r is HJ length, and the same length holds at a⁻¹=−p/Y mod X by reversal. This sharp constant, as opposed to a bound up to an unspecified factor, is important.
+
+Write ρ=φ(X)/X. The list has size ρU+O(τ(X)), with ρ≥N^(−o(1)). For the ordinary digits of a/X, every even-index digit ≥T has a preceding convergent n/k **above** a/X with
+
+    1≤k<X,     1≤l=Xn−ak≤X/(Tk),    (k,n)=1,    kY≡p l (mod X).            (15)
+
+For fixed Y this injection has no multiplicity: the odd-index convergents have distinct denominators. Only one sign of l is used. Conversely in counting this larger set of lattice hits n=(ak+l)/X is an integer. Relax coprimality to absence of common primes ≤B, for B sufficiently large fixed, using inclusion-exclusion over d dividing P=∏_{ℓ≤B prime}ℓ. When d|k,n one has d|l, and **after division** by d we still have the same congruence with k/d,l/d. Conversely the divided congruence implies divisibility of n for the original pair. Hence the number of these digits on the whole list is at most
+
+    ∑_{d|P} μ(d) H_d(T),
+    H_d(T)=#{1≤Y≤U, (Y,X)=1,   k,l≥1, kl≤X/(T d²), kY≡p l (mod X)}.
+
+Using the closed upper endpoint for k makes no difference to this upper bound. Uniformly for integer 1≤T≤(log N)² and fixed d we show, for some γ>0,
+
+    H_d(T) = ρU/(T d²) · (log X + O_d(1+log T)) + O_d(U N^(−γ)).           (16)
+
+**Small k≤N^(3/4).** For fixed k the lattice in (Y,l) given by kY≡p l has determinant X, and adding e|Y for e|X gives determinant eX since Y ranges over all integers in the original lattice. Apply Möbius to test (Y,X)=1. In the rectangle (0,U]×(0,L_k], L_k=X/(T d² k), this gives
+
+    ρ U L_k/X + O(τ(X)(1+J_k)),
+
+where J_k is the largest integer number of positive multiples of one nonzero vector of the **original** lattice fitting in [−U,U]×[−L_k,L_k]. Indeed after scaling to a unit square the boundary error is O(1+1/λ₁) for the shortest vector length λ₁, and passing to a sublattice only increases that length. For example, count on parallel lines along a shortest primitive vector, with O(1) rounding per line. Their spacing is ≫λ₁ by reducing the second basis vector along the first. The sum of chord lengths times the spacing differs from area by O(spacing) by bounded variation, giving that error after dividing by the covolume (also for half-open edges).
+
+We detail the sum of J_k, adapting `WILD` §3.2. Put ξ=α−3/4>0. Values J_k≤N^(ξ/3) cost O(N^(3/4+ξ/3)) altogether. For axis vectors the l-axis gives ≤1 and the Y-axis contributes at most U·gcd(k,X)/X for each k, costing ≪ U N^(3/4) τ(X)/X by the divisor sum. For non-axis long lines split k dyadically, K≤k<2K. Map (Y,l) to (c,l)=(kY,l) in the single lattice c≡p l mod X, in the box
+
+    |c|≤2KU,    |l|≤X/(KTd²).
+
+Each relevant line has ≥N^(ξ/3) positive multiples of its primitive vector in this box. For lines having between J and 2J such multiples (dyadic), the primitive vectors lie in the box divided by J. If these span the plane there are O(U/J²+1) by area and determinant X (triangulate the convex hull); otherwise at most one line. Thus the original box contains ≪ U/J+J nonzero lattice points on such lines. By (13), J≪√(UX/N^(1/3))≪N^(α/2+1/3), a power smaller than U. Each point can come from at most τ(|c|)=N^o(1) different k. This counts all the multiples needed for the sum of J_k, since the images for fixed k are injective. Summing dyadically and including τ(X) still costs O(U N^(−γ)) for some γ>0. Thus the small-k contribution is ρU/(T d²) times ∑_{k≤N^(3/4)}1/k, to this accuracy.
+
+**Large k>N^(3/4).** Now l≤X/(Td²N^(3/4)), and for each such l use the entire interval N^(3/4)<k≤X/(Td²l). Completion of the k and Y intervals for k≡p l/Y mod X, Y a unit, gives the zero mode ρU/X times the number of integers in that k interval. The error by Weil–Estermann is
+
+    ≪ X^(1/2+o(1)) (l,X)^(1/2).
+
+Indeed at a nonzero frequency pair j,h use (jl,h,X)≤(l,X)(j,h,X); summing the normalized interval coefficients times (j,h,X)^(1/2) costs X^o(1) as in `WILD` §3.2 (sum over common divisors of j,h,X, excluding (0,0)). Crucially, ∑_{l≤L}(l,X)^(1/2)≤L τ(X) by summing divisors, so the total error is ≤N^(3/4+o(1)), not N^(7/8+o(1)). Reordering the zero-mode count in k gives ∑_{N^(3/4)<k≤X/(Td²)}⌊X/(Td²k)⌋ times ρU/X. Floor errors cost O(ρU/(Td²)). Adding the small-k part proves (16).
+
+Therefore the digit count is at most
+
+    ρU/T · ( log X ∏_{ℓ≤B}(1−ℓ⁻²) + O_B(1+log T) ) + O_B(U N^(−γ)).
+
+Take T₀=⌈log N log₂ N⌉. Only o(ρU) choices have a paid digit >T₀. Summing the count over 1≤T≤T₀ bounds the truncated total by
+
+    (∏_{ℓ≤B}(1−ℓ⁻²)+o(1)) ρU log N log₂ N,
+
+since (log T₀)²=o(log N log₂ N). Take B large so the product is <6/π²+ε/3. Markov leaves a positive fraction with the desired bound after removing the o(ρU) exceptional choices, since HJ length is at most one plus the even-index sum. This proves (14).
+
+### 9.2. Joining on those same pairs
+
+Suppose X with χ(X)=−1 satisfying (13) occur ≫N times in [c₀N,N], p>N³. Suppose also that all but o(U) of 1≤Y≤U have χ(Y)=+1. Then we have
+
+    λ(p) ≤ (6(1+α)/π² + o(1)) log N log₂ N.                                 (17)
+
+Indeed one may insist on ρ≫1 for ≫N of these X since ∑_{X≤N} X/φ(X)≪N by expanding the Euler product (∑_d μ²(d)/(dφ(d))<∞). Use (14) and discard the o(U) negative Y per X. This leaves ≫_ε NU pairs, from which we can also discard Y≤c₁U for sufficiently small fixed c₁. For each Y≥c₁U the list −p/X mod Y has multiplicity at most 1+N/Y. Thus the Aistleitner–Borda–Hauke (ABH) upper bound at Y used in `WILD` §2, with deviation a fixed large multiple of log Y, removes as small a fraction of NU as desired. Glue the two actual HJ wings as in `WILD` §2: with X′=−p/Y mod X, Y′=−p/X mod Y use reverse(HJ(X/X′)), (p+X′Y+XY′)/(XY), HJ(Y/Y′). The middle letter is integral by CRT and >N. The continuant is p and the denominator A satisfies XA≡+Y mod p (`Z68_SIGN.md` Lemma 1), hence χ(A)=−1 without any condition on χ(−1). Send ε to zero to obtain (17). No independence of sign, length and position was assumed.
+
+### 9.3. Supplying the signs and separation at fixed p
+
+For (11) fix θ>1/(4√e) sufficiently close to that threshold with θ<1/3 and take N=p^θ. For (12) fix a small ν>0 and take N=(log p)^(2+ν). In either case we prove the limsup bound (17). Suppose on a sequence p→∞ its leading coefficient is exceeded by a fixed positive amount.
+
+Every prefix 1≤Y≤J with J→∞, J≤U, must then have o(J) negatives, uniformly in the sequential sense. Indeed a mixed prefix with both signs in fixed positive proportions would give the `WILD` §2 transfer at J, with coefficient at most 12α/π² in units of log N log₂ N, strictly less than 6(1+α)/π². A prefix with negatives in positive proportion but almost no positives would also yield such a mixed prefix: the positive harmonic mass through J is ≥(1/2+o(1))log J by 1*χ≥0 (`WILD` §2.1). Partial summation gives a prefix between J^(1/4) and J with positive proportion bounded below, and consecutive proportions change by o(1) there. This proves the assertion. In particular the negative harmonic mass to U is o(log U).
+
+**Unconditional supply.** The negative primes ℓ≤√N have reciprocal mass o(1). To recall the argument, write H for their reciprocal mass and w(n) for the number dividing n. On negative n≤U the sum of w(n)/n is ≫ H log U, by taking n=ℓm with m of positive sign and U/ℓ≥N^(α−1/2)/2. Over all n≤U the sum of w(n)²/n is ≤(1+log U)(H+H²), by expanding. Cauchy gives the claim. On the other hand take β>1/4 and κ>0 such that β/((1−κ)θ)<√e and 1−κ>1/2. Burgess gives (1/2+o(1))p^β negatives through p^β (choose β<1), so by removing one negative prime divisor and Mertens the negative primes ℓ≤N^(1−κ) have reciprocal mass ≥1/2−log(β/((1−κ)θ))+o(1)≫1. Thus there are ≫N negative X=mℓ in (N/2,N] using √N<ℓ≤N^(1−κ) negative and m positive in sign: all but o(N/ℓ) possible m work by the prefix assertion, and ℓ is unique. For (13) discard at most N^(1/3+o(1)) integers X: there are O(N^(1/3) log N) pairs c,l to test and each nonzero pl−c has N^o(1) divisors since p=N^(1/θ). This supplies (17), a contradiction.
+
+**Dirichlet GRH supply.** As in `WILD` §2.2, take m≤N^b with 0<b<1/10 and (2+ν)(1−b)>2. There are ≫ N/(m log N) primes ℓ∈(N/(2m),N/m] of the sign opposite to χ(m) by the smooth explicit formula and PNT (the weighted error at scale z is O(√z log(pz))). Summing in m gives ≫_b N distinct negative X=mℓ. Now p is not polynomial in N. But every pl−c in the separation test has O(log p) distinct prime factors, and these X all have m≤N^.1. Thus at most N^(1/3+.1+o(1))log p≤N^(1/3+.1+.5+o(1))=o(N) candidates fail (13). This too supplies (17), a contradiction.
+
+Finally let α↓3/4, and θ↓1/(4√e) or ν↓0 respectively. Since log N log₂ N is asymptotic to θ log p log₂ p or to (2+ν) log₂ p log₃ p, these are (11) and (12). The inputs are elementary besides ABH (Thms 1,6 and Barkan–Hickerson as cited in `ZAREMBA_TRANSFER.md` §2), Weil–Estermann, Burgess and Mertens for (11), and PNT and Dirichlet GRH for (12) instead of Burgess and Mertens. This argument does not treat the arbitrary q endpoint by setting N=q: neither the supply of negative X at that scale nor the polynomial-height separation count is then justified.
+
+## 10. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
