@@ -2,10 +2,10 @@
 
 Result: At a pinned prime p, deleting one reciprocal from a four-term expansion of a moving prime-denominator perturbation returns a paid ES triple for all but `p^{2+o(1)}` large auxiliary primes, uniformly in the multiplier (§2). Label: PROVED (§2 elementary, no exceptions for `Q>9p⁸/m`; §3 prime-denominator window density relative to Dirichlet GRH, Lean-checked unrefereed per `STATUS.md` §0, qualitative transfer unconditional).
 Scope: Transfer, **not** existence of auxiliary expansions; no general implication to ES from a standard conjecture claimed.
-Review: cross-model §§1–5 (`data/z94/xreview/REVIEW_STANDARD_OPUS.md`, reviewed at `290d51193`, R1/R2 wording fixed); §§6–7 (`data/z94/xreview/REVIEW_STANDARD_R1B_OPUS.md`, reviewed at `c2f2f2e0d`, O1/O2 clarified); later work unreviewed.
+Review: cross-model §§1–5 (`data/z94/xreview/REVIEW_STANDARD_OPUS.md`, reviewed at `290d51193`, R1/R2 wording fixed); §§6–7 (`data/z94/xreview/REVIEW_STANDARD_R1B_OPUS.md`, reviewed at `c2f2f2e0d`, O1/O2 clarified); §§8–9 (`data/z94/xreview/REVIEW_STANDARD_R2_OPUS.md`, reviewed at `b07e21cf5`, accepted).
 Triage: NULL
 Secondary result: Binary + binary allocation for the prime-denominator input has at most `p^{1/2+o(1)}` auxiliary primes and a non-deletion payment on the `2 mod 3` branch (§5). Label: PROVED
-R2a: Even arbitrarily many best sign-filtered harmonic approximations of `p/4` can miss by a nonintegral last denominator; this persists for square defects and nearest rounding at prescribed content (§8, PROVED rel. Dirichlet, ET Prop. 1.9 and z80 sterile-line inputs, via z86 `WILD` §4). Scope: method test, not a prime exception.
+R2a: Even arbitrarily many best sign-filtered harmonic approximations of `p/4` can miss by a nonintegral last denominator; this persists for square defects and nearest rounding at prescribed content (§8, PROVED rel. Dirichlet, ET Prop. 1.9 and z80 sterile-line inputs, via z86 `WILD` §4). Scope: method test, not a prime exception. §9: a negative-content first-y pair with `e|p²−1` yields a triple on the 3-line for primes `p≡1 mod 24` (PROVED, reciprocity); such pairs eventually miss every fixed strip on the §8 sequence (PROVED rel. §8 inputs).
 R1b: Two-slot retention has subpower non-deletion fibres (§6, PROVED); a cheap single-split donor fails all retained endpoints at `11929129` (CERTIFIED, two implementations sharing SymPy divisors). A 4-specific support move in five dimensions also survives off the rank-two boundary (§7, PROVED rel. Fermat two squares).
 STATUS delta: none
 
@@ -153,7 +153,7 @@ Here `p<D<√2 p` by `A>B` and `2p²−D²=(A²−B²−2AB)²>0`; `p∤xy`, `j=
     ef=p²+4gD,     h=x²/g integral,     n=(4h+D)/e,
     δ=4 e g D / ((p+e)²+4gD).
 
-For `x<p`, `(g/p)=−(D/e)` in Jacobi notation. Indeed `g|x²`, so `e≡−p mod ℓ` for each odd prime ℓ dividing g, and `(ℓ/e)=(ℓ/p)` by reciprocity since `e≡3 mod 4`. If g is even, x is even, `e≡7 mod 8`, and `(2/e)=(2/p)`. Now `−4gD≡p² mod e` and `(p,e)=1`. In particular a square D, including 1, forces the negative sign. If `δ≤C/p²` for fixed C, then `2x≤4m/n≤p+C/p²`, so `e≤p+o(1)` and
+For `x<p`, `(g/p)=−(D/e)` in Jacobi notation. Indeed `g|x²`, so `e≡−p mod ℓ` for each odd prime ℓ dividing g, and `(ℓ/e)=(ℓ/p)` by reciprocity since `e≡3 mod 4`. If g is even, x is even, `e≡−p≡7 mod 8` since p is hard, and `(2/e)=(2/p)`. Now `−4gD≡p² mod e` and `(p,e)=1`. In particular a square D, including 1, forces the negative sign. If `δ≤C/p²` for fixed C, then `2x≤4m/n≤p+C/p²`, so `e≤p+o(1)` and
 
     e g D = ((p+e)²/4) · δ / (1−δ/e) ≤ (1+o(1)) C.
 
