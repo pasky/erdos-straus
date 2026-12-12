@@ -1,53 +1,55 @@
 # z94 UNORTHODOX — independent direct attack on ES at a prescribed prime (Opus lane)
 
 ```
-Result: round-1 checkpoint (partial). Exact k-form of ES at primes (verified p ≤ 600); two short structural
-        lemmas; four candidate unorthodox mechanisms screened, none yet survives its core forcing step.
-Label: PROVED (elementary lemmas §1–§2) | Assessment (§3)
+Result: R1b checkpoint. The finite-field polynomial mechanism (restricted Chevalley–Warning in grids) cannot force
+        an exact (★)/k-form certificate: grid size Σ|A_i| ≳ deg·p vs exactness volume ∏|A_i| ≲ p. No positive lemma.
+Label: PROVED (the FF-1 dimension count, elementary) | Assessment (screens §2–§3)
 Scope: ordinary ES at a fixed prime p ≡ 1 (4). Nothing here proves ES for any infinite family or eventually.
 Review: none
 Triage: NULL (so far)
 STATUS delta: none
 ```
 
-## 1. Exact k-form (PROVED, elementary; numerically re-checked)
-For a prime p ≡ 1 (4) and k ≡ 3 (4) put N_II(k) = (p+k)/4 and N_I(k) = (kp+1)/4. Say Q(N,k) if there are
-coprime a,b ≥ 1 with ab | N and k | a+b. Then
-* Type II solution of 4/p exists ⟺ ∃k: Q(N_II(k),k);  Type I solution exists ⟺ ∃k: Q(N_I(k),k).
-Proof: Type II, x ∤ p: (4x−p)/x = 1/y₁+1/z₁ with gcd(4x−p,x)=1, and m/x = 1/y₁+1/z₁ ⟺ ∃ coprime a,b, ab|x,
-m | a+b (g = gcd(y₁,z₁), y₁=ga, z₁=gb). Type I: p∤yz forces p | 4x₁−1, x₁=(kp+1)/4, then the same lemma
-for k/x₁. ∎  Check: `scripts/z94_unorthodox_kform.py 600` (brute-force ES types vs k-form, 0 mismatches).
-So ES(p) ⟺ "−1 lies in the unitary ratio set {a/b} of N mod k" for one of the two integers attached to k.
+## 1. Reformulation used (known; `Z62_INVERSEF.md` and ET Prop 1.6 have the k-form)
+Fix a prime p ≡ 1 (4). Type II (p ∤ x, p | y, p | z): with k = 4x−p > 0 (gcd(k,x) = gcd(p,x) = 1) a solution exists iff
+there are coprime a,b ≥ 1 with ab | x and k | a+b. Type I (p | x = p·x₁, p ∤ yz): forces p | 4x₁−1, k = (4x₁−1)/p,
+then the same criterion for k/x₁. Cross-check `scripts/z94_unorthodox_kform.py 600` (0 mismatches vs brute force).
+(Round-1 Lemmas 1.1–1.2 and the old §2 geometry paragraph are withdrawn: 1.2 wrongly assumed a,b unitary, and §2
+asserted facts about all curves and automorphism groups without proof.)
 
-**Lemma 1.1 (complementary pairs).** If ab = N (C = 1): in Type I, k | 4a²+1, impossible for k ≡ 3 (4) (a
-prime ≡ 3 (4) divides k); in Type II it is k | 4a²+p, i.e. the C = 1 line 4p+1 = (4a−1)(4b−1). So every Type I
-certificate needs a third unitary block c = N/(ab) > 1.
+## 2. Finite-field polynomial mechanism (R1b): forcing attempts and the exact failure point
+Target object. For α ∈ [1,p) let ᾱ ∈ [1,p) be its inverse and r(α) = (αᾱ−1)/p. Then (★) with both factors < p
+⟺ ∃α: 4 | r(α), r(α) | α+1 (equivalently α = rs−1, ᾱ = rt−1, rst−s−t = p).
 
-**Lemma 1.2 (square x is sterile).** If N_II(k) = s² then (unitary a = α², b = β²) k | α²+β² with
-gcd(αβ,k)=1 is impossible since k ≡ 3 (4) has a prime factor ≡ 3 (4). (Elementary; recorded only because
-route U-A below was tempted by it.)
+**FF-1 (restricted Chevalley–Warning / Nullstellensatz in grids).** Restricted CW (Brink, Schauz): for
+f₁…f_m ∈ F_p[x₁…x_n] and grids A_i ⊂ F_p, if Σ_j (p−1)deg f_j < Σ_i (|A_i|−1) the number of common grid zeros
+is ≡ 0 (mod p), so one zero forces another. *Forcing step:* a grid zero of rst−s−t ≡ 0 (mod p) on integer grids
+with 0 < rst−s−t < 2p is an exact (★) word. *Failure (PROVED, one line):* exactness needs the grids inside the
+hyperbolic region rst ≲ 2p, so Σ(|A_i|−1) ≤ 3·(2p)^{1/3}·O(1)·… ≪ 3(p−1) = (p−1)·deg. Adding auxiliary
+variables does not help: a new variable with full grid (|A| = p) contributes p−1 to the right side and
+(p−1)·d to the left through its defining equation of degree d ≥ 1. The same count kills every formulation
+whose exactness is enforced by sizes: CW needs Σ |A_i| ≳ deg·p, exactness needs ∏ |A_i| ≲ p.
 
-## 2. Geometry: why no Pell/unit-orbit mechanism exists (Assessment + elementary facts)
-S_p: 4xyz = p·w(xy+yz+zx) is the Cayley 4-nodal cubic (nodes at the 4 coordinate points), with 9 lines, all
-over ℚ (e.g. {x=y=0}, {w=x=0}, {x+y=0, 4z=pw}). Every conic lies in a plane through a line; for all three line
-types the residual conic is split (difference of squares, e.g. through {x+y=0,4z=pw}:
-(2λZ−p)² − Y² = (4λ+1)p²). The affine part S_p∖{w=0} is log Calabi–Yau with a triangle of ℚ-lines as boundary,
-so no curve on it meets the boundary in a conjugate pair of real points: no Pell orbit, no infinite group of
-integral automorphisms. This is the geometric reason every route lands in a divisor event (B2). (Known in
-substance: FRONTIER "M3 homogeneity" row, `GAUSSIAN_PELL_MENU.md`.)
+**FF-2 (Weil/Kloosterman on the modular hyperbola).** Points (α,ᾱ) in a region Ω are counted with error
+O(p^{1/2+ε}) per smooth piece; the level-r strip with α ≡ ᾱ ≡ −1 (mod r) has expected mass ≍ log p / r².
+Gap: p^{1/2} at every r. Not new (B3); recorded only as the size comparison for FF-1.
+
+**FF-3 (square roots in F_p).** Using i = √−1 or √c for small c gives finitely many hyperbola points per p
+(a Gaussian menu), barred by `GAUSSIAN_PELL_MENU.md`.
+
+Conclusion (Assessment). The finite-field structure enters only through mod-p counts, while the certificate is
+an archimedean carry condition (the level r). Grid polynomial methods need power-size grids, and exactness
+allows only grids of volume ≲ p. I found no positive forcing lemma; the line is closed for this lane.
 
 ## 3. Candidate mechanisms screened in round 1 (core forcing step and where it breaks)
 | route | forcing step | breaks at |
 |---|---|---|
 | U-A CRT highly-composite x in the consecutive window x=(p+k)/4 | x ≡ 0 mod primorial P ≤ window | k ≍ P ≫ 3^{ω} unitary ratios (M1b/B3) |
-| U-B Pell/unit orbits on curves of S_p, archimedean pigeonhole | orbit visits bounded positive arc | §2: no conjugate boundary pairs |
+| U-B Pell/unit orbits on curves of S_p | orbit visits bounded positive arc | no such curve found; not proved impossible |
 | U-C Thue lattice for (★) | lattice + size ⇒ exact equation | (★) is a split norm XY=4Cp+1; lattices do not find divisors |
 | U-D signed all-level identity Σ_t(D_t⁻−D_t⁺)(tp+1) | exact identity, positivity | = (J)101/METAPLECTIC K; t∤4 terms dominate |
 | U-E Zolotarev sign of an arithmetic permutation | sign −1 ⇒ even cycle ⇒ certificate | already `BRAINSTORM/bsB_zolotarev_transpose.md` |
 | U-F conditional on a standard conjecture (Cramér, H, GRH, abc) | prime/prime-value input | bottleneck is divisibility of one integer, not primality; H gives no uniform bound in p |
 
-## 4. Next (round 2)
-Pending steering. Plan if none: leave pure reformulations; try a mechanism that uses p's primality through the
-**field structure of ℤ/p beyond the Legendre symbol** (polynomial method on the modular hyperbola
-αᾱ ≡ 1 with level r(α) = (αᾱ−1)/p, (★) ⟺ r | α+1, 4 | r for α,ᾱ < p) and test any sharp claim at the 14
-(★)-zeros and numerator 8 at 131, 241 first.
+## 4. Next
+The strongest remaining lead is not finite-field. Leave it to steering.
