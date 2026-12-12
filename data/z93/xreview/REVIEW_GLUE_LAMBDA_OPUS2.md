@@ -2,7 +2,9 @@
 
 **Assigned commit:** `eaa7f089661367b5d41293e9d41e743459772f00`. I read it only via `git show eaa7f0896:notes/z93/GLUE.md`.
 Its single change is to `notes/z93/GLUE.md`, which gains §9 and the §0 lines for §9.
-**Reviewer:** Claude Opus. The author is Claude-lineage, so this is a second review and not a cross-lab one. Per the brief I
+**Reviewer:** Claude Opus. **Bookkeeping correction:** the author is GPT-6.3 Astra (deep mode), as es-director verified
+in the z93-glue tmux pane. This report is therefore a **cross-lab** review. It is independent of the other Opus §9
+review; the two share a lab with each other but not with the author. Per the brief I
 did **not** read any z93 review of §9, including the first λ review. I did read the z86 review
 `REVIEW_WILD_LAMBDA_OPUS2.md`, but only for its dependency list.
 **Dependencies read at that commit:** `notes/z86/WILD.md` §§0, 2, 2.1, 2.2, 3.2; `ZAREMBA_TRANSFER.md` §2 (the HJ↔CF
@@ -22,8 +24,9 @@ GRH); the λ lines of `STATUS.md`, `FRONTIER.md` and `WAVES.md`.
 * **Promotion.** Replacing the z86 λ constants in STATUS §1B with exactly 7/8 of each (3/(π²√e) → 21/(8π²√e) and
   24/π² → 21/π²) is **warranted** under the hypotheses above. The scope is a repository comparison on the λ relaxation:
   no external priority claim, no effectivity claim, not λ≤3 and no ES content. The z86 arbitrary-q clause (p≡1 (4),
-  `≪ log(2q) log₂(3q)`) stays unchanged, since §9 does not touch it. The gate still needs the cross-lab review that
-  AGENTS §3 requires. This report is a second same-lab opinion and cannot substitute for that review.
+  `≪ log(2q) log₂(3q)`) stays unchanged, since §9 does not touch it. This is a cross-lab review (corrected
+  authorship above). Together with the other independent Opus review it can close the AGENTS §3 gate for a RECORD, if
+  that review also passes.
 * **No candidate ES proof or disproof**, so no ALERT.
 
 ## 1. §9.1: the sharp first moment on the short list
@@ -139,8 +142,8 @@ priority was not checked, and the note makes no external priority claim.
 ## 4. Required and optional items
 
 **Required, bookkeeping only (no mathematics changes):**
-* **R1.** The §0 Review line ("§9 none, cross-review owed") has to be updated with this and the other §9 reviews. The
-  RECORD gate needs a **cross-lab** review: this report alone does not close it.
+* **R1.** The §0 Review line ("§9 none, cross-review owed") has to be updated with this and the other §9 reviews. This report is a
+  cross-lab review (author GPT-6.3 Astra), independent of the other Opus §9 review.
 * **R2.** The STATUS replacement must keep "(unrefereed; deduction not formalized)" and "Lean-checked Dirichlet GRH" for
   (12), as STATUS l.81 has them. It must name ABH, Weil–Estermann, Burgess and Mertens for (11), and leave the
   arbitrary-q clause as is. The proposed STATUS delta already satisfies this except for the phrase "deduction not
@@ -173,8 +176,8 @@ priority was not checked, and the note makes no external priority claim.
   |---|---|---|---|---|---|---|
   | full units (sample) | 6.098 | 3.688 | 1.940 | 0.979 | 0.480 | 31.08 |
   | generic p ≈ 10¹⁵ | 6.096 | 3.689 | 1.937 | 0.974 | 0.475 | 30.93 |
-  | p ≡ 1 (X), violates (13) | — | — | — | — | 1.336 | 54.0 |
-  | p ≡ 2/3 (X), violates (13) | — | — | — | — | — | 41.8 |
+  | p ≡ 1 (X), violates (13) | 5.452 | 3.727 | 2.415 | 1.701 | 1.336 | 54.02 |
+  | p ≡ 2/3 (X), violates (13) | 5.781 | 3.920 | 2.355 | 1.434 | 0.815 | 41.82 |
 
   The generic p matches the full average. The rows that violate (13) are inflated, which confirms that (13) is
   necessary. The short list is not automatically equidistributed.
