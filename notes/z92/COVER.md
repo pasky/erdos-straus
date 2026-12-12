@@ -3,7 +3,7 @@
 ## §0
 Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; joint capacities force endpoints at the two independent-line misses; the numerator-two source has a depth/sign conservation law and a cross-depth exit at 2521. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); PROVED (§§6–11, elementary including quadratic reciprocity); CERTIFIED (§§6–7 tables and §8 inverse at four primes, independent Opus engines as below); EVIDENCE (§5 and §9 computations, §6 fourteen-zero control, §8 modular sieve, §§9–11 pressure tests)
 Scope: A stress test for a pointwise proof, not a prime failure of ES, U₇ or the good-word conjecture; no upper height bound for the primes constructed.
-Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); cross-model (§§6–7 at f773be0b7 `data/z92/xreview/REVIEW_COVER_R1C_OPUS.md`, ACCEPT; §8 at 6a11691a4 `data/z92/xreview/REVIEW_COVER_R2_OPUS.md`, ACCEPT); §9 cross-model (`data/z92/xreview/REVIEW_COVER_R2B_OPUS.md`, ACCEPT); §§10–11 none
+Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 at d3b3ef9d6 `data/z92/xreview/REVIEW_COVER_R1B_OPUS.md`, pass with minor fix, applied); cross-model (§§6–7 at f773be0b7 `data/z92/xreview/REVIEW_COVER_R1C_OPUS.md`, ACCEPT; §8 at 6a11691a4 `data/z92/xreview/REVIEW_COVER_R2_OPUS.md`, ACCEPT); §9 cross-model (`data/z92/xreview/REVIEW_COVER_R2B_OPUS.md`, ACCEPT); §§10–11 cross-model (`data/z92/xreview/REVIEW_COVER_R2C_OPUS.md` at 9459daaae, ACCEPT)
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -315,7 +315,7 @@ This charges each distinct level only up to the maximum valuation at its prime, 
 
 ## 11. Exact sign conservation across the dyadic cut
 
-**Theorem (PROVED).** For an ordered triple for 2/p, take the pair r,s of the same p-divisibility (both prime to p or both divisible by p), write r=G b, s=G c with (b,c)=1. Mark the triple by ε=(bc/p). If all three are divisible by p, mark it +1 instead: after dividing the denominators by p the only triple for 2 is (1,2,2) up to order. Then:
+**Theorem (PROVED).** For a prime p≡1 (8) and an ordered triple for 2/p, take the pair r,s of the same p-divisibility (both prime to p or both divisible by p), write r=G b, s=G c with (b,c)=1. Mark the triple by ε=(bc/p). If all three are divisible by p, mark it +1 instead: after dividing the denominators by p the only triple for 2 is (1,2,2) up to order. Then:
 
 * on the one-odd source ε=+1 exactly in depth 1, and ε=−1 at every depth ≥2;
 * every all-even triple has ε=−1.
