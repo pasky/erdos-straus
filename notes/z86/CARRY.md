@@ -1,6 +1,6 @@
 ## §0
-Result: There are soluble hard inputs on which **every** successful deformation of **any** factor pair of p+2 into the paid products below has reduced slope height ≫√p (I) or ≫p^{1/3} (II), irrespective of separation.            Label: PROVED (elementary per input; rel. FHRSS for §2); CONDITIONAL on Dickson only for infinitely many in §3; CERTIFIED examples §4
-Scope: Applies to the specified two-product comparison including rational payment and both orders of II. Not a lower bound on ES window sizes; not an obstruction to changing the anchor itself. No proof or disproof of ES.
+Result: Some soluble hard inputs require slopes of height ≫√p (I) or ≫p^{1/3} (II) from **every** p+2 pair; changing anchors admits a common square lift and simultaneous digit exclusions, not a proof of supply.            Label: PROVED (elementary per input; rel. FHRSS for §2); CONDITIONAL on Dickson only for infinitely many in §3; CERTIFIED examples §§4,6–7
+Scope: The lower bounds are for the specified two-product comparison, including rational payment and both orders of II, not for ES window sizes. The changed-anchor results concern Type I. No proof or disproof of ES.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -9,7 +9,7 @@ STATUS delta: none
 
 ## 1. Both prices and both motions
 
-Fix a Mordell-class prime p. A divisor k of p+2 that is 7 mod 8 works immediately: x=(p+k)/4 is even, so p and 2 are opposite divisors of px modulo k. Otherwise **all** divisors of p+2 are 1 or 3 mod 8: 3 divides p+2, and multiplying any prime 5 mod 8 by 3 would give 7 (`Z68_U7O.md` §4). Take any ordered AB=p+2, including 1.
+Fix a Mordell-class prime p; χ_p denotes the Legendre symbol, and a negative integer **in the character sense** has χ_p=−1. A divisor k of p+2 that is 7 mod 8 works immediately: x=(p+k)/4 is even, so p and 2 are opposite divisors of px modulo k. Otherwise **all** divisors of p+2 are 1 or 3 mod 8: 3 divides p+2, and multiplying any prime 5 mod 8 by 3 would give 7 (`Z68_U7O.md` §4). Take any ordered AB=p+2, including 1.
 
 Allow all windows p/4<x≤3p/4, k=4x−p. Use the complete opposite-divisor test (`notes/z84/SUMPROD_EXPAND.md` Lemmas 1–2): after cancelling a common divisor, either
 
@@ -72,15 +72,76 @@ Finally p≤Wu c≤WDE(1+3m/D)≤8H(WD²+3WDm)≤896H³, using W≥4. This proof
 
 CERTIFIED by one same-lane Python enumeration (no independent engine): the four prime hypotheses by trial division also at 471241, 2031121 and the z85 `DESCENT` adversary 322030801. At 266401 (121 mod 840) all windows in §1 give 77 reduced I pairs and 62 **ordered** II pairs in total. Over all anchors the minimal H are 1941 (k=183,d=47,v=1,A=3) and 2959 (k=31,u=8,c=23,A=88801) respectively. The replay cross-multiplies every triple.
 
-## 5. Changed anchors (R2 in progress)
+## 5. Change the anchor: joint square lifting (PROVED)
 
-For any M coprime to p take a,b positive representing −p,−1/p mod 4M. The products X=(p+a)/4=MR, Y=(bp+1)/4=MS are simultaneous; ab=4MC+1 and S=bR−C. If C|X then C|Y; splitting C into g=gcd(M,C) and l=C/g gives l|R,S, hence S/l≡−g mod b and g(S/l)|Y. More generally MC|X² suffices. Looking at larger multiples and both orientations, not just iterating C.
+Leave AB altogether. The starting congruences are related to the negative-word height in z86 WILD §1 and `Z68_U7F.md` Lemma 1. We do **not** shorten a word or assume the height divides a multiplier. Take any M coprime to p and **any positive lifts** a,b of −p,−1/p mod 4M. Write
 
-|Screen|R1|
+    X=(p+a)/4=MR,    Y=(bp+1)/4=MS,   D=(ab−1)/4=MC.
+
+These are exact simultaneous products with S=bR−C, aS=R+pC. A switch of a by 4Mi and b by 4Mj changes R,S by i,pj and changes C by bi+aj+4Mij. Both the separation and the paid factor vary. The following tests are equivalent:
+
+1. D|X²;
+2. C|MR²;
+3. C|MS²;
+4. with g=gcd(R,S), C/g divides Mg.
+
+Indeed (b,C)=1 and g=gcd(R,C)=gcd(S,C). Cancel g and use (C/g,R/g)=1. Thus the anchor can be enlarged to **N=gcd(X,Y)=Mg**, at which the whole remaining defect divides N. Tests using just C|R or even C|X miss legitimate lifts. With E=X²/D the decoded triple is
+
+    X,    y=bE−X,    z=p(bX−D).
+
+Here 4(bX−D)=bp+1, Xy=E(bX−D), and 4Xy−p(X+y)=E. Thus positivity and the integer third payment are exact. Conversely on a Type I solution take the two p-free coordinates X,y. With a=4X−p and E=4Xy−p(X+y)>0 one has E|Xy since E|pXy and p∤E. Hence b=(X+y)/E is integral (E|p(X+y)), and D=(ab−1)/4=X²/E is integral: indeed E|X(X+y) and E|Xy. This gives a lift at N. No bounded digit-sum or denominator hypothesis enters. This is the Type I parametrization in a symmetric normalization, not a new equivalence to ES via Type I alone.
+
+**What survives a prescribed prime seed f?** Allow all M divisible by f, and arbitrary a,b. The test is exact for Type I with **f|Y**: necessity is immediate. For sufficiency write D=T v², X=T v w, (v,w)=1, by reducing X/D=w/v and using D|X². Then Y=bX−D=T v(bw−v), y=T w(bw−v). Reversing X,y keeps b and replaces v by bw−v. For a **prime** f|Y one orientation has f|T v, hence f|N. For composite f this argument would require a single orientation in which f|N, not merely f|Y. This shows exactly where the free multiples end: at q the least nonresidue (not the q of §3) one must still force an actual Type I modulus b with b≡−1/p mod q. The normalized level T need not equal q (compare `notes/z84/GEOM_LATTICE.md` §2). The converse formula also gives a way to test this without bounding the larger coordinate: the smaller of X,y is at most 2p/3 because the third denominator is a multiple of p, and for each candidate smaller X one need only try D|X².
+
+**One-step carry.** Write C=d e, d|M, (e,M)=1. Suppose e=2 or 3 and χ_p(Md)=−1. Then this row pays. Indeed (Md/a)=χ_p(Md) by reciprocity applied to M|X (for 2 use 2|X ⇒ a≡7 mod 8). Since (D/a)=−1 we have (e/a)=1. For e=2 this forces a≡7 mod 8, hence R even. For e=3 it forces a≡−1 mod 3, hence 3|R. In either case C|MR². In particular at **any** negative M, C≤3 pays (if C=2 or 3 divides M there is nothing to check). This uniform threshold is sharp for that pair: at 9601, M=13, (a,b,C,R)=(19,11,4,185). On the other hand C=4 with R even already pays: at 2031121, M=17, (a,b,C,R)=(39,7,4,29870); even C|X is false.
+
+## 6. Pressure tests of the lift
+
+At 471241 the natural rule starting from the least nonresidue and replacing M by C for the least a,b misses forever, even testing **both** squares of §5:
+
+    19 → 29 → 41 → 11 → 42 → 166 → 98 → 47 → 73 → 14 → 54 → 47.
+
+The multiple M=19·13 instead gives (a,b,C)=(35,367,13). At 3361 the multiple 11·15 gives (599,119,108), R=6 and C∤X, but 108|165·6². At **26041, 1672609** even **every** multiple M of q=13,37 respectively below p misses if both residues must be least. Unrestricted lifts work:
+
+|p|M|a|b|C|T=M/C|
+|---|---:|---:|---:|---:|---:|
+|26041|2171|11|10263|13|167|
+|1672609|49153797|194942579|2351|2331|21087|
+
+In the first row b is not reduced, in the second M>p. Neither row needs T=q. The finite negative checks do not exclude least residues at larger M. These are solutions at the original integers, not character-only tests.
+
+## 7. Simultaneous unpaid digits (PROVED criterion)
+
+A way to turn failures at **different** lifts into a contradiction without knowing all digits of p is to hide a squarefree odd L, (L,p)=1. Use anchors M prime to L. For d|M and 1<e|L² take **every** factor pair
+
+    ab=4Mde+1,   a≡−p mod 4M.                                (3)
+
+The b congruence follows. This can be done without p mod L. In a search also allowing e=1 discard that case after paying it immediately. Put l=rad(e). This pair pays **iff**
+
+    p≡−a mod l.                                               (4)
+
+Indeed C=de and C|MR² iff l|R. It is the square in the lift that allows two copies of each hidden prime. A hypothetical failure therefore deletes that entire set of tuples of digits. If the surviving set, intersected with the known signs of p at the hidden primes, is empty, the union forces ES, although the winning anchor depends on those digits. This is a joint exclusion, not multiplication of independent probabilities. For e a single prime ℓ, the deleted digit has Legendre symbol (−a/ℓ)=−χ_p(Md) by the same argument as the one-step carry. More generally every tuple deleted inside an assigned sign cell satisfies
+
+    χ_p(Md) ∏_{ℓ|e} (z_ℓ/ℓ)^{v_ℓ(e)} = −1,
+
+where z_ℓ is the hidden residue. Indeed (e/a) is that product by reciprocity and (4); (Md/a)=χ_p(Md). Thus with all hidden signs positive the new anchor has M≥q: **Md must be negative**, not necessarily M itself. This is a genuine obstruction to filling the cell from small positive primes. For comparison with the opposite-sign blocks U,V of WILD §2, if they are coprime one can set M=UV and d=1. The sign condition then holds, but (3) asks for 4UVe+1 to split in the prescribed classes, whereas CRT on the glued slopes only determines a modulo U and V. Even if a lies in range, the b congruence does not give the integer equality in (3).
+
+**Completeness in this scope.** At the actual p the unbounded search (3)–(4) is exact for solutions in §5 for which D meets L and v_ℓ(D)≤2 for each ℓ|L, in at least one orientation. In fact remove all L-parts from N=gcd(X,Y) to form M. Then M|D and outside L one has D|N² by §5, giving D=Mde as required. Conversely the displayed factorization ensures the valuation condition. This also exposes the unresolved tie: the condition p≡−a mod 4M is on an actual divisor of 4Mde+1. A Type I failure at the true input would leave its digits in the intersection for every L. We have no proof of emptiness for some L at arbitrary p. In particular (3) with L fixed and M bounded is still a finite congruence menu, and the WILD §4 fixed-q obstruction (draft, conditional on Dickson with its stated inputs) would apply to extracting any single denominator from bounded lifts at fixed q. Neither HJ length control nor a claim of equidistribution of the remaining factors is used.
+
+**Examples.** Hide both 5 and 7: at hard inputs the possible p mod 35 are {1,4,9,11,16,29}. At 471241, already off these primes the three rows (M,a,b,d,e)=(23,167,27,1,49), (41,423,19,1,49), (146,47,87,1,7) hit all six possibilities. At 266401, through M=228, the joint rows cover all six, but allowing only prime support of e covers five, and allowing only squarefree e (including 35) also covers five. A necessary mixed correction in this search is seen at digit 1 with (187,10359,139,11,175). Here only d=11 is spent from M, and 5·7² is charged using just 5·7 in R. The check is before revealing the actual digits, not a claim that the actual input needs this particular row. At 2031121, 322030801 and 3153419441929 the six digits are covered through M=148,319,3879 respectively. None of these bounds is extrapolated.
+
+**Replay §§5–7 (CERTIFIED finite scope, one same-lane Python engine).**
+
+    ulimit -v 1000000
+    timeout 60 uv run --offline --no-project python -B scripts/z86_carry_lift.py
+
+The factor-pair check scans through the integer square root of the product along **both** residue classes, retaining both orientations even if the classes agree. The two restricted counts at 266401 are through the first M where the unrestricted cover is complete, not through the whole cap. Each covered digit is replayed by integer cross-multiplication on a corresponding CRT representative. The <p multiple tests use least residues only. For the panels the cap is M=256, e>1 and L=35, testing only the six hidden digits even for inputs outside the hard classes.
+
+|Screen|Both rounds|
 |---|---|
-|F1 odd squares|No positivity inference from counting. At a coprime square window all divisors of px have positive Jacobi sign mod k by reciprocity (`notes/z85/FACTORS.md` §2), hence no opposites.|
-|F2 numerator 8|k=23 with p≡1 mod 8 still gives integral (p+23)/8; §2 is restricted to that progression. The 2-price branch needs x even, which may be lost by halving; no claim on 8 at 11,17,131,241 or R₈.|
-|F3 composites|Prime hypotheses; not a claim at 4545, 105 or other composite zeros in `data/z58/screens`.|
-|F4 restricted zeros|Neither type is restricted to (★); the four adversaries are examples, not a threshold extrapolation. R2 tests the panels.|
+|F1 odd squares|No positivity inference from counting. At a coprime square window all divisors of px have positive Jacobi sign mod k by reciprocity (`notes/z85/FACTORS.md` §2), hence no opposites. Also D|X² would imply (D/a)=+1 by reciprocity, contradicting (D/a)=−1 since ab=4D+1. In the nine odd-square controls of the script no digit is deleted (each mask would permit an odd-square CRT representative).|
+|F2 numerator 8|k=23 with p≡1 mod 8 still gives integral (p+23)/8; §2 is restricted to that progression. The 2-price branch needs x even, which may be lost by halving; no claim on 8 at 11,17,131,241 or R₈. E.g. the 3361 output starts at X=990 with y=5555 odd. The §7 panel covers all six digits at 10 of 12 R₈ zeros in `data/z58/screens`, not a C-even claim.|
+|F3 composites|R1 uses prime hypotheses. §7 covers the six **unit square** digits at 132 of 285 composite controls, including artificial digits at 105 and 4545, neither of whose true digits is among the six. Never a strict Type II assertion.|
+|F4 restricted zeros|Neither type is restricted to (★); the four adversaries are examples, not a threshold extrapolation. §7 covers all six at 6/14 (★) and 28/38 restricted 𝔊* prime zeros. No claim beyond the cap on those not covered.|
 
 **Scope.** No pooling of private primes, signed transport, coset or average-to-pointwise inference. The size bound concerns the comparison with p+2 (B1, near-square item 16), not all possible constructions: a moving window, even one close to the anchor, need not have low reduced slope. B2 remains open at an arbitrary prime.
