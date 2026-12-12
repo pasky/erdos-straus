@@ -1,7 +1,7 @@
 ## §0
-Result: At fixed p a quaternion difference gcd realizes every proper divisor of `4f²p+1` with variable square dilation; bounded dilations can lose arbitrarily many genuine marked outputs simultaneously. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply; §§9–10 simultaneous negative-digit count rel. Burgess, Mertens and Hall–Tenenbaum/Granville–Soundararajan; §§11–12 elementary); EVIDENCE §§5,8,10,13
-Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows; §§9–10 supply Θ(H) actual negative divisors within relative H/(p+H) of Type I moduli but not the final payment. §§11–12 extract balanced solutions from two exact tests on the supplied data, with a gap to remaining lifts. No lower bound for ES or a fixed line at all p.
-Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); cross-model R1b (`data/z88/xreview/REVIEW_EXTRACT_R1B_OPUS.md`, d2352dd90, W1 clarified); cross-model R2a (`data/z88/xreview/REVIEW_EXTRACT_R2_OPUS.md`, aaad83ff1); none for §§11–13.
+Result: At fixed p quaternion differences can recover all divisors; product conservation and transfers between two factored endpoints can force individual Type I solutions but do not establish the needed input at every p. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply; §§9–10 simultaneous negative-digit count rel. Burgess, Mertens and Hall–Tenenbaum/Granville–Soundararajan; §§11–15 algebra elementary including reciprocity); EVIDENCE §§5,8,10,13,15
+Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows; §§9–10 supply Θ(H) actual negative divisors within relative H/(p+H) of Type I moduli but not the final payment. §§11–12 extract balanced solutions from two exact tests on the supplied data, with a gap to remaining lifts. §§14–15 switch sides of an OVERLAP chain. No lower bound for ES or a fixed line at all p.
+Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); cross-model R1b (`data/z88/xreview/REVIEW_EXTRACT_R1B_OPUS.md`, d2352dd90, W1 clarified); cross-model R2a (`data/z88/xreview/REVIEW_EXTRACT_R2_OPUS.md`, aaad83ff1); cross-model R2b (`data/z88/xreview/REVIEW_EXTRACT_R2B_OPUS.md`, c1cbb963c, §§11–13; optional V>0 clarification added); none for §§14–15. See §15 for replay scope.
 Triage: NULL
 STATUS delta: none
 
@@ -268,7 +268,7 @@ hold. In particular with a,B,k fixed and p sufficiently large, any solution at `
 In particular `h|(j−akB²)(j−kB)`. First take the two zero-product cases.
 
 * `j=kB` gives `4ak³ e=B(h−akB+k)` and `C=h²/(ak²)−Bh/k+B`. At any prime r dividing a, the first identity forces `v_r(h)=v_r(k)` (divide through by k, using `r∤B`); the second is then nonintegral. Such an r exists as `a>1`.
-* `j=akB²` gives `4a²k³e=h−k+akB`. Taking `E=e k²`, `W=4aE−B`, we have `h=k(1+aW)` and `V=W−B>0`. From `j l=(h−akB)(h−k)` one gets `l/k=W(1+aV)/B²`. Substituting into `B l=akC−h` gives C of the cubic test. Finally `p+C=4E l/k` gives (7).
+* `j=akB²` gives `4a²k³e=h−k+akB`. Taking `E=e k²`, `W=4aE−B`, we have `h=k(1+aW)` and `V=W−B≥0` since `h>akB`; equality will give `Y=0` in (7), impossible. From `j l=(h−akB)(h−k)` one gets `l/k=W(1+aV)/B²`. Substituting into `B l=akC−h` gives C of the cubic test. Finally `p+C=4E l/k` gives (7).
 
 Otherwise `h≤(j+akB²)²`. Here `C²>pB` since `h>akB`, so `C>2B` by the size hypothesis. Thus
 
@@ -287,3 +287,50 @@ by `h=k(C−B)(aC−1)/(p+C)` and the §11 bounds for h,l. Either `akB²≥√h/
 Replay: `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m scripts.z88_extract_balanced` (single-lane evidence, trial division and exact fractions; §§9–10 replay for the seven-row exhaustive negative). To check a full Y miss, test every `d|Y²` for `B|d+Y` or `B|4d+1`: the two-term criterion is opposite ratios on the divisors of `pY` mod B. Using `p≡4Y mod B`, the p-free ratios give the first test, and the p-using ratios give the second after inversion if necessary. F1–4 scope as §§8,10: in particular negative B is absent at square units, neither lift imposes even normalized level, and the two examples are not prime-uniform positivity claims. No external priority claim.
 
 **Remaining gap.** The tests spend the whole q rather than assuming a coset cover from its small factors. They can succeed when the Y support is useless. But nothing forces the square or cubic identities across moving B at prescribed p, nor rules out large k or a lift outside the explicit range (8). The supplies of §10 alone do not reach this. A prospective transfer would need, for example, to control `j` in (9) through the actual factors at both endpoints rather than merely its size.
+
+## 14. R3: changing the row rather than paying a fourth pencil
+
+Read `OVERLAP.md` §§10–11 at e5a3d63c8. On a descending chain put `z=B−a`, `Br=pz−1`. At a multiplier `L=2^i` the rank and negative letter are `U=B−Lz`, `V=p−Lr`. In this section lower-case i indexes that chain; j still means (9). The right endpoint and its norm are
+
+    S=(U+V)/L,     (pS+1)/4=dV,     d=Y/L,     B S=4U d+1.
+
+The cost B here is the original negative cost. Look first at the actual factors that would solve on S. The derivation to (9) works with the rational digit `A=U/L` in place of a, and the factorization `s−a=q` is replaced by `S−A=V/L`. For a prospective sum `l+t=kS` and a second lift C, the pre-cancellation form of (9) has an especially simple version:
+
+    h t=(B l−k)(l−kA),     h=kA C−B l.
+
+Indeed `l C` need not be known: `C=(4e l²+1)/S`, `4e l t=pS+1` give `C=(p l+k)/t`. The displayed identity follows from `B S=A(p+B)+1`. The two factors naturally belong to the two supports: `Bl−k≡−Bt mod d`, `Ll−kU≡−Lt mod V`, with B a unit mod d and, for i>0, L a unit mod V. Thus even after choosing `l|dV`, getting those factors to supply the whole t is a separate task, not implicit in (9).
+
+I tried `k=L` so `kA=U` is the actual rank. If V is split into coprime parts `Q,R>1`, allocate Q to l and R to t. Let `l∈(0,V]` be the CRT solution of `l≡0 mod Q`, `l≡U mod R`, and set `t=V+U−l`. The exact remaining multiplier is
+
+    m=l t/V=l+l(U−l)/V.
+
+If `m|d` this is a balanced solution. But when `V>U²` and `(U,V)=1` this elementary CRT redistribution always has `m>U`: `l<U` contradicts integrality, and `l=U,V` are excluded. For `U<l<V` use `m−U=(l−U)(V−l)/V`. This is a pressure on this attempted descent only. It does not show `m/(m,d)` cannot be small. In particular neither the CRT freedom nor the pairwise coprimality of the V's across i provides a paid multiplier.
+
+**Switching sides at the first descent.** Keep the left factor `B|pz−1`, but try to pay the positive `U=B−2z` from **the other integer** `pz+1`. If `U|pz+1` and `B−z≡3 mod 4`, then set `S′=B−z`. Both B and U divide `p S′+1`. They are odd and coprime since `(B,z)=1`. Consequently `BU|(p S′+1)/4`, and `B+U=2 S′`. This succeeds without any balanced factors of the old V: writing `e=(p S′+1)/(4BU)`, use the three positive denominators
+
+    2eB,  2eU,  peBU.
+
+This is a k=2 Type I witness in the new row. It is not necessary that B be a small cost or that the old direct test fail. In particular the argument also works at `B≡1 mod 4` where `(p+B)/4` was not even integral. It is specific to the two-sided shift: `U|pz+1` amounts to `U|rz+1` by `pz−1=Br` and odd U, not a condition on an arbitrary residue of one of V's divisors.
+
+This hits with the **actual negative V** on the other side. Indeed `B V=pU+2`, so `p+V=8eU`. Thus the new p-free cost `4(2eU)−p` is exactly V. In particular with `2|Y`, `z≡0 mod 4` and positive U the transfer uses a real first chain step. It does not claim that V itself has a balanced split at the old endpoint S. There is also a companion at `L=1`: if `U=B−z>0`, `U|pz+1`, and `4U|p+V` with `V=p−r`, take `S′=B+U`, `e=(p+V)/(4U)`. Then `BV=pU+1`, so `4eBU=p S′+1`. The denominators are `eB,eU,peBU`. At L=1 the extra factor 4 cannot be dropped. More generally the same construction at L would need `L|B+U` in addition to `B−U=Lz`. Since `(B,L)=1` on the dyadic chain, this requires `L|2`: simply waiting for more steps is not a proof.
+
+**Can we force the opposite factor?** For L=2 with B,U odd one can start at U and use actual divisor signs rather than generate B by a particular chain. The condition is a divisor `B>U` of `pU+2` with `U|pB+2` and `B+U≡6 mod 8`. Indeed `2z=B−U` then gives both required divisibilities, and conversely. This is precisely the odd-letter k=2 Type I test: `8eBU=p(B+U)+2`. Two small starts illustrate genuine forcing but not how to extend it to unbounded U:
+
+* At U=1 a negative prime of `p+2` suffices. It is 5 or 7 mod 8 by reciprocity. Take it or its cofactor to get B of class 5 since `p+2≡3 mod 8`.
+* At U=3 (`p≡1 mod 24`), B must be 19 mod 24. The test succeeds iff `3p+2` has a negative prime and a `3 mod 4` prime, not necessarily different. The negative primes are exactly classes `13,17,19,23 mod 24` by `(−6/·)`. A common prime has class 19 or 23. If there is no common one, take the product of the two indicated primes; it is again negative and 3 mod 4. Use this divisor or its cofactor to get 19 since `3p+2≡5 mod 24`. Necessity follows by factoring a 19-class divisor.
+
+These are *specific* classes forced from actual factorizations. For general odd U, absence of these two sign defects does not fix a class modulo U. In particular there is no inference that fresh negative factors of the V's solve either test.
+
+## 15. Final checks and hole
+
+`ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m scripts.z88_extract_chain` (R3, one engine, trial primality, literal fractions). Both mechanisms can give genuine exits; the examples use the chain algebra, not the narrow-band asymptotic bounds of OVERLAP.
+
+**Actual paid CRT split.** At `p=19609`, `B=319`, `z=151`, `L=2`, the rank `U=17` does not divide `d=2491`. Instead use `V=1045=19·55`. The CRT gives `l=1007,t=55`, hence `m=53>17` but `53|2491`. This gives the split at `S=531`, `C=359023` and `(94658,5170,51044089855)`. At `p=14401, B=191` the allocation `377=13·29` changes 5 to `96|1824` with `l=208,t=174`. In both cases the larger nominal multiplier clears using the actual left factors. No inference that the global rank must decrease is made.
+
+**Opposite-factor exit when the CRT route fails.** At `p=314329` use `B=47,z=20`, so `Y=78594`. The two levels give `(U,V,S)=(27,180572,180599),(7,46815,23411)`. Neither direct payment works. The Y completion test and both full old S boxes miss, by enumerating the divisors of `Y²` and all assignments on `dV` respectively. But `7|20p+1`. Switching sides gives `S′=27`, `e=6449` and the solution `(606206,90286,666918440209)`. At `1140²+1` the same opposite-product test works with `B=5603,z=2792,U=19`, giving `(96136274,326002,1186918579353403)`; this B is outside §10's arc and Y is odd, so here we use the test without claiming an integral dyadic step.
+
+One cannot demand even unrestricted odd-letter k=2 on all hard primes: the script finds **none at 1201**. For completeness assume `B≥U`, both odd; equality forces `B=U=1` and fails the sum congruence. From `8eBU=p(B+U)+2` obtain `8eU≤2p+2`, so `U≤√p` or `e≤√p`. In the first range enumerate divisors of `pU+2`, in the second use `(8eU−p)(8eB−p)=p²+16e` (both factors positive). At this same prime the L=1 companion works from `B=155,z=151,U=4`. This does not show that either start is available in every chain. F1–4: strict Type I with actual positives as in §§6,8; no square-blind existence step or automatic halving (e.g. at 1201 one p-free coordinate is odd). The existence attempts keep p fixed; no moment argument, universal coverage, or use of a sample as a proof.
+
+**Independent coverage through R2b.** The Opus reviews cited in §0 include: R1, pair counts at 98 primes and explicit recovery samples for 50 `(p,f)`; R1b, abstract parity stress tests and the seed construction at all 196 indicated primes in `[19,6000)`; R2a, direct short-deficit bijections at 25 hard primes and the factor-allocation check on 3745 rows; R2b, 7991 parametrized consistent splits and 1573 cubic instances, plus the §13 numerical examples. The R2b integer pencils were spot-checked, not an independent primality theorem. R3 is not part of any of these reviews.
+
+**Remaining hole.** In the supplied chains we control `B|pz−1`, the sign and size of `B−2z` only insofar as the constructions actually impose them, and the factorizations can be queried. To force the new transfer at the first descent one would need a cost with `B−z≡3 mod 4` and the *same* `B−2z` dividing `pz+1`; neither its magnitude nor a quadratic symbol suffices. The exact product test from (9) instead requires a paid CRT allocation on the old side, not just integrality of m. The two mechanisms can work on different rows. I have no argument forcing their union, or an integral solution for every hard p.
