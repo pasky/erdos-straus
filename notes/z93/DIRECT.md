@@ -1,8 +1,9 @@
 ## §0
-Result: The first same-split even return can be 4 instead of 2, infinitely often under Dickson. Label: PROVED (order and sign tests); CERTIFIED (first return 4 at 422041, 424 primes with return 2); CONDITIONAL on Dickson (infinitude)
-Scope: Transfer test, not ES or an implication from solubility of squares.
-Review: none for §§4–5; cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
-R1b: PROVED (rel. Bombieri–Vinogradov, linear sieve, Mertens) quantitative supply of powers on every exponent progression, not at exponent 1; EVIDENCE (finite tests).
+Result: The first same-split even return can be 4 instead of 2 (infinitely often under Dickson), and simultaneous supply of power marks can still miss the base. Label: PROVED (order and sign tests); CERTIFIED (first return 4 at 422041, 424 primes with return 2); CONDITIONAL on Dickson (infinitude)
+Scope: Power-transfer tests and a two-donor construction on restricted inputs, not ES or an implication from solubility of squares.
+Review: none for §§6ff; cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
+R1b: PROVED (elementary base equivalence and large-prime lemma; rel. Bombieri–Vinogradov, ineffective threshold, linear sieve, Mertens for quantitative supply on every odd exponent progression); CERTIFIED (fixed-H examples; independent Opus replay).
+R1c: PROVED (elementary reciprocal chord recovery and a family); EVIDENCE (finite tests, one author). No general chord supply established.
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -53,7 +54,7 @@ B1–6: This is not a count or a congruence proof of ES. No large factors pooled
 
 ## 4. R1b. Power data *without* knowing a base solution
 
-Change the object being returned. At any positive H coprime to p, write D for the divisors of H and mark a unit r mod 4H when
+Use the three-step sum of `notes/z92/ADVERSE.md` §§1,3 with the valuation-one lemma (`SIGNED_REFACTOR.md` §2); the twist here is to vary the exponent on one modulus. At any positive H coprime to p, write D for the divisors of H and mark a unit r mod 4H when
 
     0 ∈ D+D+rD   or   0 ∈ rD+rD+D          (mod 4H).
 
@@ -79,4 +80,41 @@ On j=a mod M the periodic count Z of firing q (t_q|j) has mean Σ 1/t_q by copri
 
 Indeed separate d=gcd(t,u), write u=dv and enlarge; t has at most 12 prime factors counted with multiplicity, and the reciprocal sum is bounded by the Euler product on (z,z^12], bounded by Mertens. Thus E Z²≪E Z, proving the density by Cauchy. ∎
 
-**Gap and screens.** The proof uses no mean over p, only auxiliary primes q and the explicitly stated mean over exponents. It pays the whole divisibility test at the indicated powers; odd j and (p/q)=−1 are indispensable (F1); 1+2q+p^j need not be 0 mod 16 (F2, e.g. p=17, q=3, j=1), and the claim is not for composites or restricted zeros (F3–4 as §3). It is no estimate on the polylog base count. On the enlarged progression j=1 mod lcm(M,all t_q) **none** of these firings remain. One cannot pass to the limit H→∞ in this argument: the witnesses can escape every fixed height, even though their log height is polynomial in log M. **Even mixing these large primes cannot help at p.** More generally let K be any integer prime to p. Adjoining to K any primes >3pK, to any multiplicity, does not change whether p is marked. Divide the congruence by the enlarged height: three positive terms 1/n or p/n, n dividing that height, sum to a multiple of 4. All terms with n∤K together sum to less than 1/K; the others are in (1/K)ℤ, so the former are absent. Conversely marks persist by scaling. Taking K=2 (unmarked since p≡1 mod 8 and 2+2+2<8) proves that the very same H in the theorem leaves p unmarked. Thus there is no non-circular return here even with every mixed divisor. New supply would have to involve small primes of the actual base denominator, not just auxiliary congruences. No conclusion on ES at p.
+**Gap and screens.** The proof uses no mean over p, only auxiliary primes q and the explicitly stated mean over exponents. It pays the whole divisibility test at the indicated powers; odd j and (p/q)=−1 are indispensable (F1); 1+2q+p^j need not be 0 mod 16 (F2, e.g. p=17, q=3, j=1), and the claim is not for composites or restricted zeros (F3–4 as §3). It is no estimate on the polylog base count. On the enlarged progression j=1 mod lcm(M,all t_q) **none** of these firings remain. One cannot pass to the limit H→∞ in this argument: the witnesses can escape every fixed height, even though their log height is polynomial in log M. **Even mixing these large primes cannot help at p** (compare the true-conductor restrictions of `notes/z92/ADVERSE.md` §§6–7). More generally let K be any integer prime to p. Adjoining to K any primes >3pK, to any multiplicity, does not change whether p is marked. Divide the congruence by the enlarged height: three positive terms 1/n or p/n, n dividing that height, sum to a multiple of 4. All terms with n∤K together sum to less than 1/K; the others are in (1/K)ℤ, so the former are absent. Conversely marks persist by scaling. Taking K=2 (unmarked since p≡1 mod 8 and 2+2+2<8) proves that the very same H in the theorem leaves p unmarked. Thus there is no non-circular return here even with every mixed divisor. New supply would have to involve small primes of the actual base denominator, not just auxiliary congruences. No conclusion on ES at p.
+
+## 6. R1c. Construct the exact denominator by intersecting reciprocal lines
+
+Discard the powers. Use **two one-odd inputs** from a different numerator and try to construct a point with all its prime powers from those. No dependence on recurrence: at 3361 the maximum core of `notes/z92/ADVERSE.md` §9 has no crossing. In contrast the input pool here consists of triples for 2/p with one odd and two even denominators (as in `notes/z92/COVER.md` §9). No all-even triple is allowed as a donor. The operation here does not keep a fixed denominator or take a geometric mean at a slot.
+
+Take the primitive projective reciprocal coordinates of an ordered triple x,y,z (lcm divided by each denominator). Remove a factor p from each coordinate containing it, writing the result R=(a,b,c), and record the coefficients U=(1,1,p) or (p,p,1) up to permutation. Exclude the all-p-divisible source. For each U use chords joining distinct donors P,Q in this projective plane. Write n for their primitive cross product. Require the three components of n and those of C=U×n all nonzero: no ratio of two denominators and no denominator is held fixed.
+
+**Recovery.** On this chord test only a|C₁, b|C₂, c|C₃, positive, solving n·R=0. Require primitive pairwise coprime entries prime to p. A payment is exactly 4abc|U·R. Indeed the projective coordinates with p restored are UᵢRᵢ, and clearing by p abc·((U·R)/(4abc)) gives three integral denominators summing reciprocally to 4/p. Conversely every aligned prime solution on the chord passes these tests: divisibility by each entry follows from clearing and gcd, and R×C=−n(U·R) by the vector triple product. Equivalently modulo a, both equations n·R=0 and U·R=0 mod a annihilate (b,c), with b a unit, so a|C₁; likewise cyclically. This gives a finite divisor search on numbers determined by the two donors, not requiring a target to start. A zero nᵢ would mean the other two projective coordinates stay in a fixed ratio; a zero Cᵢ means Rᵢ/(U·R) stays fixed. These restrictions are to test genuine three-slot interpolation, not necessary for ES.
+
+**Completeness of the donor and target tests.** For 2/p every denominator has p-valuation at most 1. Otherwise two are ≥p², and the third t>p/2 must give a residual ≤2/p². Hence t=(p+1)/2 since at (p+3)/2 the residual already exceeds that bound. At (p+1)/2 the residual is 2/(p(p+1)), strictly between 3/(2p²) and 2/p², impossible with two p²-multiples. For 4/p use §4. With L the lcm, any prime ℓ≠p dividing two of the three reciprocal labels L/xᵢ divides the third as well by summing to 2L/p or 4L/p, impossible. At least one denominator contains p, and after the exclusion there are exactly the two U patterns. The stripped primitive labels Rᵢ divide L/p, so abc|L/p. For 2/p, d=(U·R)/(2abc)=L/(p abc) is odd exactly on the one-odd inputs: the denominators are p abc d/(UᵢRᵢ) and exactly one of a,b,c is even. Conversely primitive data with that odd integral d produce donors by the same formulas. In both types c|a+b. Thus one can generate donors by choosing a,b freely and c dividing their sum, testing prime-to-p, coprimality and the **odd** quotient only. The all-even population is not needed for reconstruction.
+
+**Analytic family from two universal donors.** U=(p,p,1), P=(1,1,2), Q=(1,2,1) have d=(p+1)/2,(3p+1)/4, both odd. They give −3a+b+c=0, C=(p−1,−p−3,4p). Take c=1 and b=3a−1. For a≥1 and p=1+4am with m positive, 4ab divides p(a+b)+1 iff b|p−m iff m≡−3 mod b (use 3(4a−1)≡1 mod b). Thus m=(3a−1)t−3>0 works. The subfamily p=4s²−3 with s≡5 mod 6 takes a=(s+1)/3, b=s, t=3. This constructs a simultaneous payment on the chord at 3361 with R=(10,29,1); the factor 29 lies outside the 3361 recurrent conductor. No claim this elementary family is new as an ES family or extends to arbitrary p.
+
+## 7. A square-mimic pressure test
+
+`first` in `scripts/z93_direct_chords.py` constructs donors as above using min(a,b)≤40 and max(a,b,c)≤64 (5000 for 120121); take lines by increasing maximum donor coordinate. Enumerate divisors at the two smallest |Cᵢ|, solve the linear equation for the remaining coordinate, then check the full payment and unit fractions. The table shows the first successful line and the achieved triple of labels. EVIDENCE, exact integer and Fraction checks, no independent review yet.
+
+    p        U type     P             Q             R              min height   incidences
+    3361        I     1,1,2         1,2,1         10,29,1                2           5
+    876481      I     1,1,2         1,2,1         8,23,1                 2          16
+    1724209     I     1,2,1         5,1,6         2,13,1                 6          23
+    422041     II     1,34,1        9,50,1        69,170,1              50           8
+    120121     II     6,589,17      14,4295,31    4,3875,1            4295           1
+
+At 120121≡1 mod 120120, the two donor quotients are 17 and 1. The primitive normal is (−1053,1,337), C=(−119784,−126487750,1054); the payment quotient (U·R)/(4abc)=2 gives actual denominators 930937750,960968,31000. A search among just the smallest donors misses this line.
+
+**Separate falsifier.** The last two columns test *all* donors and targets at those inputs. `pressure` enumerates 2/p by least denominator x∈(p/2,3p/2] and all divisors ≤px in `(ky−px)(kz−px)=(px)²`, k=2x−p. The C++ helper factors x by a largest-prime-factor sieve; possible repeated divisors at x=p are deduplicated. Take the all-even triples as targets after stripping, one per exchange of a,b, with a≤b; fix that orientation, allow both orientations of each one-odd donor of matching type. For each target R group the donors P by primitive normal of P×R up to sign, excluding the fixed-slot and fixed-ratio degeneracies. Incidences count unordered distinct donor pairs in each such group summed over targets; minimum height means the least maximum of the six donor coordinates. Thus the last input has a **unique** incidence in these conventions despite 58 ordinary triples. These selected successes give neither a prevalence estimate nor an implication from ES to chord existence.
+
+Replay in repo root:
+
+    ulimit -v 500000
+    timeout 30 uv run --offline --no-project python -B scripts/z93_direct_chords.py
+    mkdir -p data/z93/direct
+    timeout 12 g++ -Wall -O3 scripts/z93_direct_donors.cpp -o data/z93/direct/donors
+    timeout 30 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors
+
+**Gap and next attack.** No lower bound for successful donor pairs. A sharp next question is whether one can choose n among these donor normals so the two smallest projections Cᵢ *force* divisor choices reconstructing a positive R with the third coordinate and dyadic budget already paid. At a hypothetical failure every such line has only odd quotients among integral numerator-two points. The tie includes the exact linear relation among three divisor choices and 4abc|U·R, not just two independent projection conditions. No p-average, signed reflection, polylog search bound or assertion that small factors or a main term cover all classes. F1–4: strict ET orientation is still required (odd squares fail); 4abc instead of 8abc matters, e.g. the 3361 quotient 113 is odd. Neither composite nor restricted zeros are targets; 1724209 is a (★)-zero. No general result for ES.
