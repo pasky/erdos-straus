@@ -25,7 +25,10 @@ Target object. For α ∈ [1,p) let ᾱ ∈ [1,p) be its inverse and r(α) = (α
 f₁…f_m ∈ F_p[x₁…x_n] and grids A_i ⊂ F_p, if Σ_j (p−1)deg f_j < Σ_i (|A_i|−1) the number of common grid zeros
 is ≡ 0 (mod p), so one zero forces another. *Forcing step:* a grid zero of rst−s−t ≡ 0 (mod p) on integer grids
 with 0 < rst−s−t < 2p is an exact (★) word. *Failure (PROVED, one line):* exactness needs the grids inside the
-hyperbolic region rst ≲ 2p, so Σ(|A_i|−1) ≤ 3·(2p)^{1/3}·O(1)·… ≪ 3(p−1) = (p−1)·deg. Adding auxiliary
+hyperbolic region rst ≲ 2p, so take positive integer grids with maxima R (4 | r), S, T and all grid values rst−s−t < 2p, in particular
+RST−S−T < 2p. If S = T = 1 then R < 2p+2; otherwise ST ≥ 2, so R ≤ (2p+S+T)/(ST) and
+S+T ≤ ST+1 < (2p+S+T)/4+1, which gives S+T < (2p+4)/3. In both cases Σ(|A_i|−1) ≤ R+S+T−3 ≤ 2p+1 < 3(p−1) =
+(p−1)·deg for p ≥ 5. So the hypothesis of restricted CW never holds. Adding auxiliary
 variables does not help: a new variable with full grid (|A| = p) contributes p−1 to the right side and
 (p−1)·d to the left through its defining equation of degree d ≥ 1. The same count kills every formulation
 whose exactness is enforced by sizes: CW needs Σ |A_i| ≳ deg·p, exactness needs ∏ |A_i| ≲ p.
