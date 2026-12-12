@@ -1,11 +1,13 @@
 ## §0
-Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. `WILD` §2 transfer, `Z68_SIGN` Lemma 1, ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
-Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess), sharpened in §11 using Pólya–Vinogradov and the Katz–Deligne product bound. Not λ≤3. Partial digits and method tests in §§1–8,12. §13 proves a signed rare-endpoint conditional full-cost estimate, not a better λ bound. §14 gives pointwise one-sided central bounds rel. van der Corput and Erdős–Turán and a reduction to an unproved high moment. §15 proves joint central mixing and total-cost transfer at asymmetric depths (not an order gain) relative to §1's signed expansion, §14, finite-field Weil and Selberg approximation. §16 is a method test (PROVED by elementary Fourier and divisor estimates). No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated) and `data/z93/xreview/REVIEW_GLUE_LAMBDA_OPUS2.md` at e4d4c46bd; §10 and §9 P1–P3 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_Q_OPUS.md` at 2757808fb and `data/z93/xreview/REVIEW_GLUE_Q_OPUS2.md` at d2e953271; §§11–12 cross-lab `data/z93/xreview/REVIEW_GLUE_R2B_OPUS.md` at 82d3c3001 and §11 also `data/z93/xreview/REVIEW_GLUE_21_OPUS2.md` at 1c2efd88a; §13 cross-lab `data/z93/xreview/REVIEW_GLUE_R2C_OPUS.md` at d27998c2a; §14 cross-lab `data/z93/xreview/REVIEW_GLUE_R3_OPUS.md` at 3249bb965; §15 cross-lab `data/z93/xreview/REVIEW_GLUE_R3B_OPUS.md` at 7437dbd7d; §16 cross-lab `data/z93/xreview/REVIEW_GLUE_R3C_OPUS.md` at 28073b196 (W1 incorporated).
+Result: Asymmetric gluing lowers both z86 leading constants for λ(p) by one eighth (§9), and gives an explicit coefficient 165/(4π²) for any odd prime nonresidue q at p≡1 (4) (§11). Label: PROVED rel. `WILD` §2 transfer, `Z68_SIGN` Lemma 1, ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
+Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess), sharpened in §11 using Pólya–Vinogradov and the Katz–Deligne product bound. Not λ≤3. Partial digits and method tests in §§1–8,12. §13 proves a signed rare-endpoint conditional full-cost estimate, not a better λ bound. §14 gives pointwise one-sided central bounds rel. van der Corput and Erdős–Turán and a reduction to an unproved high moment. §15 proves joint central mixing and total-cost transfer at asymmetric depths (not an order gain) relative to §1's signed expansion, §14, finite-field Weil and Selberg approximation. §16 is a method test (PROVED by elementary Fourier and divisor estimates). §17 proves a two-point estimate and conditional reductions, **not** (42) or (46). No improvement in order; no ES result.
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated) and `data/z93/xreview/REVIEW_GLUE_LAMBDA_OPUS2.md` at e4d4c46bd; §10 and §9 P1–P3 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_Q_OPUS.md` at 2757808fb and `data/z93/xreview/REVIEW_GLUE_Q_OPUS2.md` at d2e953271; §§11–12 cross-lab `data/z93/xreview/REVIEW_GLUE_R2B_OPUS.md` at 82d3c3001 and §11 also `data/z93/xreview/REVIEW_GLUE_21_OPUS2.md` at 1c2efd88a; §13 cross-lab `data/z93/xreview/REVIEW_GLUE_R2C_OPUS.md` at d27998c2a; §14 cross-lab `data/z93/xreview/REVIEW_GLUE_R3_OPUS.md` at 3249bb965; §15 cross-lab `data/z93/xreview/REVIEW_GLUE_R3B_OPUS.md` at 7437dbd7d; §16 cross-lab `data/z93/xreview/REVIEW_GLUE_R3C_OPUS.md` at 28073b196 (W1 incorporated); §17 none.
 Triage: RECORD (§§9–11, repository comparison), BARRIER-SCOPED (§6.2)
 STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Retain z86 `λ(p)≪log(2q) log₂(3q)` for every odd prime nonresidue q at p≡1 (4); explicitly `λ(p)≤(165/(4π²)+o(1)) log q log₂ q` as q→∞ (§11, rel. ABH, Weil–Estermann, lower linear sieve, Mertens, reciprocity, Pólya–Vinogradov and Katz–Deligne).
 
-# Twisting the gluing, before trying to close the gap
+# Shorter negative words and the remaining central cost
+
+**Reading guide.** The full-length records are (11), (12) in §9 and (21) in §11. Read §§9–11 independently of the moment and endpoint experiments: none of (29), (31), (42), (46), pointwise Zaremba, or a claim about a critical window in a preprint is an input to them. The order-level attempt ends in §17.3 at a sufficient distinct-shift correlation estimate (46) for *one* family of deep endpoints; no mechanism here supplies it. That target would give o(log p log₂ p), not O(log p), and changing the q-order would still need control across both varying moduli. For λ≤3 a fixed bound on the wings as a function of q alone is already excluded on sterile profiles (`WILD` §4A); see §18 for the actual divisibility tie.
 
 ## 1. Prescribed prime, no per-interval character estimate
 
@@ -797,7 +799,75 @@ where G⁺={b+t mod p : b/p∈G, 1≤t≤N}, and 0⁻¹=0. Only a **chosen** fam
 
 **Loss.** The §1 mixing argument applied with these two sets of shifts bounds the probability error by O(p^(−c)√(|G⁺|/|S|)) with c depending on the smaller shift exponent. The square-root ratio can cost B^1.75. Even the hoped-for operator saving B^(−1/2) alone would not meet this budget. Thus neither this norm argument nor termwise Weil applied to (34) resolves (42). The point of the asymmetric choice N≫B^100 is to leave room for a stronger estimate on sparse inputs; it is not itself a gain. This condition is sufficient only, and may be much stronger than the actual central test.
 
-## 17. Screens
+## 17. R4a: isolating the sparse-input loss in (42)
+
+We have **not** proved (42) at the needed size of S. Here is a test of it separating the two-point question from the higher joint input. The possible need for many separate estimates with repeated poles in (34) is avoidable. The sufficient higher-order condition below involves just the **distinct** eight-shift terms and only their upper excess. This section does not change any λ bound.
+
+### 17.1. The actual two-point operator
+
+Let 0<δ<1/10 be fixed, N=⌊p^δ⌋, B=⌊p^σ⌋, σ<δ/100 to be chosen sufficiently small. Take a target indicator f on F_p of a union of intervals of length ≫_M p^(2δ), extended by zero at ∞. In particular we may take the integer version of G, or G⁺ of §16.2 (merge overlaps, using cyclic intervals). With β the mean on the projective line define
+
+    g_j(x)=f(1/(x+j))−β,       1≤j≤B.
+
+We use uniform x on the projective line; changing to x∈F_p with 0⁻¹=0 in any single product of ≤8 factors costs O(1/p). Uniformly for j≠k,
+
+    E_x g_j(x)g_k(x) ≪_M p^(−c(δ)),      E_x g_j(x)² = β(1−β).               (43)
+
+Indeed in the coordinate y=1/(x+j) the second inverse is y/(1+(k−j)y). This determinant-one lower shear has nonzero lower-left entry. In the proof of (2) put it in place of S and use two independent intervals of translations of length N, since both tested functions are smooth on the larger scale p^(2δ). The coset bound is uniform: two right-shift choices at one left shift force the full upper unipotent group in the subgroup, a second left shift adds a conjugate fixing a different line. These generate SL₂ (translate the second fixed point to zero with an upper translation). Thus §1 applies with translation insertion cost O_M(p^(−δ/2)) in normalized L². This proves (43) and holds for arbitrary distinct shifts mod p, not just small ones. It avoids any height dependence on k−j.
+
+In particular the centered translates satisfy, for all complex weights w,
+
+    E_x |∑ w_j g_j(x)|² = (β(1−β) + O_M(B p^(−c(δ)))) ∑ |w_j|².             (44)
+
+Choose σ small compared with c(δ). For an arbitrary J⊂[1,B] and source S⊂F_p of density α this gives, up to negligible power errors, an absolute bias bound √(β/(α|J|)) on S×J. This identifies the diagonal loss, even without appealing to a hypothetical optimal operator saving in §16.2. At α=B^(−3.5) and |J|=B it is B^1.25 √β. It is the **passage to a sparse set of inputs**, not remaining pairwise cancellation, which is not justified by this second moment. This calculation alone does not disprove (42).
+
+### 17.2. A single distinct-shift sufficient condition
+
+Define the real numbers
+
+    C(j₁,…,j₈) = E_x ∏_{i=1}^8 g_{j_i}(x),
+    D₈(f) = B^(−8) ∑_{ordered distinct j₁,…,j₈∈[1,B]} max{0,C(j₁,…,j₈)}.
+
+No shifts t or source sets appear in D₈. The following reduction is elementary. For any real 0≤w_j≤1,
+
+    E_x |B⁻¹∑ w_j g_j(x)|⁸ ≤ 2 D₈(f) + O(B^(−4)).                           (45)
+
+To see it write z_j=w_j g_j(x), P_i=∑ z_j^i. The sum over ordered distinct tuples of the products of z_j is P₁⁸ plus a fixed linear combination of monomials ∏P_{s_i} indexed by partitions of 8 other than all-singletons (inclusion-exclusion of coincidences). Such a monomial has magnitude ≤|P₁|^a B^b with a+2b≤8, a≤6. Hence the error in the identity is ≤(1/2)|P₁|⁸+O(B⁴), by splitting at a sufficiently large constant times √B. Move this term to the left, average and use nonnegativity of the weights. This avoids erroneously estimating all repeated tuples trivially at cost O(B^(−1)). The same proof works with D₈ replaced by the single **signed**, weighted distinct sum divided by B⁸ for the chosen w, without taking any positive parts.
+
+For instance, take f to indicate the further enlargement G⁺−[1,N] modulo p. Its mean is still |G|+O_M(p^(−δ)). A bound D₈(f)≪B^(−4) would imply (42) at ρ=.01: every hit after the shift t forces a hit of f beforehand. Take w=1_J, use Hölder on the source S at density ≥B^(−3.5), and multiply by B/|J|. The resulting error is ≪B^(.01−.5/8). Endpoint conventions cost negligibly. For the actual central test one can drop this extra uniformity altogether: (45) at f=1_G with D₈(f)≪B^(−3−κ), for any fixed 0<κ<1, suffices by the revised criterion of §15.4. The fixed bound on the model weights there can be scaled to 1. In fact one only needs the weighted upper estimate for each model, or a summed estimate on the family as below. All these estimates of D₈ or of the weighted sum at **deep** G remain unproved.
+
+### 17.3. Restricted test with no arbitrary source or trajectory weights
+
+Here is the most economical version obtained in this direction. It uses just one G family, and a single **independent** Haar lattice rather than the p-correlated lattice. Write dν for Haar probability on the space of unimodular lattices, U_j as in §15.1, and W⁺ the upper model test there (for the given K,H). Take f=1_G, and let
+
+    m=∫ W⁺(Λ) dν(Λ),            R_j(Λ)=W⁺(U_j Λ)−m.
+
+For fixed δ choose 0<κ<1, 0<σ<min(δ/100,c(δ)/2) with c from (43), 0<ε<min(σ/100,κσ/30), and the deep equal thresholds T=p^(1/2−δ) of §13.3. The following **one-sided** estimate is sufficient for the order-level improvement; it is **not proved**:
+
+    B^(−8) ∑_{ordered distinct j_i∈[1,B]} C(j₁,…,j₈) ∫ ∏_{i=1}^8 R_{j_i}(Λ) dν(Λ)
+         ≪ B^(−3−κ).                                                           (46)
+
+Here ≪ denotes an upper bound without absolute values. It is required only for p^(1/2−ε)≤K≤p^(1/2+ε), 2≤H≤(log p)², for one sufficiently dense admissible G family, with 2d<σκ/16 and d also small enough for the two unmarked mixing estimates (§13.3, (1)), at each arbitrarily small fixed δ. No uniformity for every measurable subset of an endpoint, arbitrary S, or arbitrary J is required. The j's do not range over a large part of F_p, and the lattice in (46) is not constrained by x. This is not a necessary condition.
+
+**Proof of sufficiency.** With x,Λ independent and Z(x,Λ)=B⁻¹∑_j R_j(Λ)g_j(x), (46) gives
+
+    E_x ∫ |Z(x,Λ)|⁸ dν(Λ) ≪ B^(−3−κ)
+
+by the signed distinct-sum version of (45), since the weights are uniformly bounded. Conversely the distinct expression is bounded above by a constant times this moment plus O(B^(−4)) by the same polynomial identity. For comparison, (43) gives E_x∫|Z|²=β(1−β) Var_ν(W⁺)/B + O_M(p^(−c(δ))); it does not give the requisite eighth moment.
+
+In the original average with x∈F_p, restrict to x/p∈E and average over shifts 1≤j≤B as in §15.2, paying O_M(Bp^(−2δ)) to undo the shift on the first indicator. If there is a mark on Λ_x during these times, the whole neighbourhood DΛ_x from §15.1 has Haar measure ≫B^(−3)p^(−12ε), and every Λ there satisfies
+
+    W(U_jΛ_x) ≤ W⁺(U_jΛ) ≤ W⁺⁺(U_jΛ_x).
+
+Use the first inequality against the nonnegative f(1/(x+j)), averaging over this neighbourhood. The term in β is bounded using the second inequality and (30) as in §15.2. The remaining centered term is Z(x,Λ) plus m B⁻¹∑g_j(x). For x with no mark the original shifted expression is zero; on the marked x we bound the latter term in **absolute** value. Its mean absolute value is O(B^(−1/2)) by (44) with σ sufficiently small, requiring e.g. σ<c(δ)/2. The remaining error in the whole normalized count is at most
+
+    O((B³ p^(12ε) E_x ∫|Z(x,Λ)|⁸ dν(Λ))^(1/8)) ≪ B^(−κ/16)
+
+by Hölder. This absorbs the losses in |E||G|/H by the indicated condition on d. This proves central (29), hence the implication in §13.3 with the stated order of quantifiers. The constants in the errors may depend on fixed δ and the chosen M; only the main upper bound from (30) must be absolute. No density exponent is sent to zero inside a fixed-p count.
+
+**Open step.** Even after the pair estimate, centering both factors and eliminating all partial diagonals, I do not have the distinct eight-shift bound (46). One could seek cancellation in the j average between the real horocycle correlation and the inverse-residue correlation, or a stronger estimate on just the latter as in §17.2. The norm tests of §16 apply to termwise absolute-value strategies, not to (46). No assertion about mixing of this order is imported from a Zaremba theorem.
+
+## 18. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
