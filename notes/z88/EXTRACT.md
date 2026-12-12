@@ -1,7 +1,7 @@
 ## §0
-Result: At fixed p a quaternion difference gcd realizes every proper divisor of `4f²p+1` with variable square dilation; bounded dilations can lose arbitrarily many genuine marked outputs simultaneously. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply); EVIDENCE §§5,8
-Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows. No lower bound for ES or a fixed line at all p.
-Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); none for §§6–8
+Result: At fixed p a quaternion difference gcd realizes every proper divisor of `4f²p+1` with variable square dilation; bounded dilations can lose arbitrarily many genuine marked outputs simultaneously. Label: PROVED (rel. two squares and Dirichlet; §3 quantitative corollary also Gauss and Siegel; §§6–7 elementary except Dirichlet supply; §§9–10 simultaneous negative-digit count rel. Burgess, Mertens and Granville–Soundararajan); EVIDENCE §§5,8,10
+Scope: Ordinary positive denominators, fixed hard prime p; §§6–8 give a sufficient sign-selective Type I criterion at variable prime windows; §§9–10 supply Θ(H) actual negative divisors within relative H/(p+H) of Type I moduli but not the final payment. No lower bound for ES or a fixed line at all p.
+Review: cross-model R1 (`data/z88/xreview/REVIEW_EXTRACT_OPUS.md`, f7999a0af; §5 evidence clarified); cross-model R1b (`data/z88/xreview/REVIEW_EXTRACT_R1B_OPUS.md`, d2352dd90, W1 clarified); none for §§9ff.
 Triage: NULL
 STATUS delta: none
 
@@ -102,7 +102,7 @@ For every prime factor r of X, `(r/s)=(r/p)` by `ps≡−1 mod r` and reciprocit
 
 All products and divisions of sets in H here are modulo s; in `uv|P` the two inputs are actual positive integers. D is symmetric, with no sign ambiguity. Write m for the number of negative prime occurrences in X, counted with multiplicity (necessarily even).
 
-**Conservation test (elementary).** If `m>2|B|`, then ES holds, by a Type I solution. In particular with `|B|=1`, even when the single-letter test and the unrestricted four-letter guarantee both fail, **three** negative prime occurrences suffice. With `B=∅` one suffices.
+**Conservation test (elementary).** If `m≥2|B|+2`, then ES holds, by a Type I solution. In particular with `|B|=1`, even when the single-letter test and the unrestricted four-letter guarantee both fail, detecting **three** negative prime occurrences guarantees at least four. With `B=∅`, detecting one guarantees at least two.
 
 *Proof and extraction.* Group `X/P` into m negative integers, putting leftover positives into one of them. Write their residue classes as `−a_i`, with `a_i∈H`, so `∏a_i=w`. If an odd subset product of the a's lies in D, correct it by the inverse paid ratio. Removing the minus signs in the notation (that is, taking the original positive integers corresponding to the chosen negative letters) gives actual `bt|X`, `b/t≡−1 mod s`. If two ordinary subset products of opposite parities coincide in H, cancel their common indices and take the ratio of the two remaining integer products; this gives the same conclusion without P. With `d=(b+t)/s`, `e=X/(bt)`, use
 
@@ -147,3 +147,51 @@ Replay: `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m s
 | F3–4 | Prime scope, distinct from the (★), G-star and full Type II tests in §5. No positivity claim on these lines or on a prescribed row. Actual hit and miss in Mordell classes above. |
 
 **Gap (B1–6).** The tie here is to actual ratios mod s at the exact X, not a class of a recovered norm. The test removes knowledge of the individual negative residues only by keeping their **whole complementary product**. This still spends an opaque cofactor and a substantial positive seed, not a refutation of B4. B3 and B6: no multiplicity-to-existence step, no averaged input in the criterion. I cannot force a positive seed with sufficiently small B and enough negatives for one of the moving s at an arbitrary prime. A next attack would have to exploit the individual classes to tolerate much larger holes, not postulate uniform supply of these seeds.
+
+## 9. R2a: simultaneous supply of negative digits at fixed p
+
+New target: supply an **actual divisor just below the modulus**, then strip its small deficit using the other factors. Use **all** `s≡3 mod 4` now, not just primes. Write `X_s=(ps+1)/4`. Call q negative if `(q/p)=−1`. For any negative `q|X_s` with `0<q<s≤p`, put `a=s−q` (digit), `B=(pa+1)/q` (cost). Then
+
+    B≡3 mod 4,    (B/p)=−1,    Y=(p+B)/4,    X_s=qY,
+    4aY=Bs−1,     a/s = B/(p+B) − 1/(s(p+B)).                  (2)
+
+In particular the required *negative sign* is already on an explicitly factored side of the right size; q need not be prime. There is no positive seed assumption. The other factor Y is also negative. Under the all-miss hypothesis `a∤Y`, since otherwise `q+a=s` pays directly in the Type I decoder of §6.
+
+**Supply, elementary.** For `1≤H`, `(H+1)³<p`, there are exactly
+
+    #{B≤H: B≡3 mod 4, (B/p)=−1}
+
+*distinct rows* with such a digit of cost ≤H, one digit each. Equivalently require `a/s≤H/(p+H)`. For every such B take the least positive `a≡−1/p mod B`, set `q=(pa+1)/B` and `s=q+a`. Then `s=(a(p+B)+1)/B≤p` by `a≤B−1`, and (2) holds. Conversely (2) and `s≤p` give `a<B`, forcing the construction. For different B the reduced fractions `a/B` are separated by at least `1/H²`, but `s=p(a/B)+a+1/B`, so no two rows coincide. Finally `a/s≤H/(p+H)` gives `q≥sp/(p+H)` and `B=(pa+1)/q≤H+(1+H/p)/s<H+1`, proving the relative cutoff claim.
+
+**Rigidity of the simultaneous misses (elementary).** On each supplied row, consider a split `bt|X_s`, `s|b+t`. If `a∤Y`, every divisor Q of q allocated entirely to one of b, t or the unused part `X_s/(bt)` has complementary factor `C=q/Q` satisfying
+
+    s ≤ C² + C⁴ B²/4.                                            (3)
+
+In particular a prime q permits no rescue in the row outside the direct payment `a|Y`. For a cost much smaller than `p^{1/3}`, (3) forces the use of a genuinely growing factor of the negative letter itself, not just some divisors of Y, to improve on the direct test.
+
+*Proof.* If Q is unused, rename b as r, with `CY=e r t` and `t≤r` by interchange. Then `te≤2CY/s<CB/(2a)`, and `4aert=C(Bs−1)` with `r≡−t mod s` implies `s|4aet²−C`. This is nonzero: equality gives `a|C|q`, hence `a=1`, excluded. Its absolute value is at most `max(C,C² B²/a)`. If `C≥2` this is bounded by the right side of (3); if `C=1`, `4aet²−1≤B²<s` by the size of p, impossible.
+
+If Q is used, interchange so `b=Qr`, `CY=ert`. Multiplying `Qr+t≡0` by C gives `ar≡Ct mod s`. Equality over the integers implies `a|t`, hence `a|Y` by coprimality with q, excluded. If `ar>Ct` then `et≤aCY/s<CB/4` and `s|4et²+1` by (2), using `(C,s)=1`. If `ar<Ct`, then `er≤C²Y/s<C² B/(4a)` and `s|4a²er²+C²`. Both give (3). Finally `s≥p/B>B²+1` rules out C=1.
+
+## 10. Simultaneous size, pressure on an actual miss
+
+**Theorem (relative to Burgess, Mertens and the Granville–Soundararajan spectrum theorem).** Fix `1/(4√exp(1))<α<1/3`, `H=⌊p^α⌋`. For every sufficiently large Mordell prime p, a set of `Θ_α(H)` different rows `s≤p` has a negative divisor at relative deficit at most `H/(p+H)`. This order of magnitude is sharp by the exact supply in §9, and holds for *every* such p, not in prime probability. Their digits a take `H p^{−o(1)}` distinct values since a given a permits only divisors of `pa+1` as B. The *relative* error is about `p^(α−1)` per row at the upper end; the absolute digit need **not** be 1.
+
+If **all direct tests** `a|Y` miss on those rows, any remaining solution in them must break the following barrier on the known negative q: its occurrences must be distributed among `b,t,X_s/(bt)` so each bin's complementary product of q occurrences is `≫p^{(1−3α)/4}`. This is (3), since `s≥p/B`, `C≥1`. In fact on all but `o(H)` supplied rows the bound improves to **`C≥p^{(1−2α)/4−o(1)}`**: take `V=max_{n≤pH+1} τ(n)=p^{o(1)}` tending to infinity. At most `H/V` rows have `a≤H/V²` by the same multiplicity bound. Else `s≥p a/B≥p/V²`, giving the improvement. This applies to every allocation, even for primes shared with Y. In particular leaving one arbitrary large cofactor of q intact and using only smaller total corrections than this bound cannot rescue any of these simultaneous misses, even spending every prime power of Y. No claim is made that a small relative deficit actually implies ES.
+
+*Proof of size.* Here are details to get a positive proportion rather than just the least nonresidue bound. Write `χ=(·/p)`, `Z=H/3`, choose `β` strictly between `1/(4√exp(1))` and α, and `γ>1/4` with `β<γ<β√exp(1)` and `γ<1`. By Burgess on integers up to `p^γ`, a fraction `1/2+o(1)` are negative. Each has a negative prime factor. By Mertens the sum of reciprocals of primes between `p^β` and `p^γ` is `log(γ/β)+o(1)<1/2−c` for some c>0. Hence `L=∑_{ℓ≤p^β, χ(ℓ)=−1}1/ℓ≥c`. By the classical Granville–Soundararajan theorem on the spectrum of multiplicative functions (real `[-1,1]`, lower endpoint greater than `−0.7`), at least a fixed proportion of integers through `Z/ℓ` are positive for χ, uniformly for these ℓ: these cutoffs tend uniformly to infinity and there are no zeros. Counting `n=ℓm≤Z` with `χ(m)=1`,
+
+    ∑_{n≤Z, χ(n)=−1} ω₋(n) ≫ ZL,   ∑_{n≤Z} ω₋(n)² ≤ Z(L+L²),
+
+where ω₋ counts distinct primes in this sum. The second bound is by expanding divisibility. Cauchy gives `≫_α Z` negative integers. Remove multiples of a sufficiently large **fixed** power of 2 at a loss of at most half, strip powers of 2 from the rest and multiply by 3 if necessary to get class 3 mod 4. Both 2 and 3 are positive, so this gives `≫_α H` admissible B by bounded multiplicity. Apply (2).
+
+**A local version with requested factors, at fixed p.** For `1/4<α<1/3`, `0<ε<α−1/4`, and **any** integer `1≤D≤H/p^{1/4+ε}`, one can request `D|Y` in advance: impose `B≡−p mod 4D` and take `H/2<B≤H`. Burgess on the interval of progression indices gives `(1+o(1))H/(16D)` such negative B (factor out `χ(4D)` and shift by the residue times the modular inverse of `4D`), uniformly. This supplies prescribed prime factors **and** the actual negative digit at once without asking for a universal positive covering seed. With `D=lcm(1,…,w)` permitted, any simultaneous direct miss there forces `a∤D`, so at least one prime power of a is larger than w. This does not put all prime powers of a into the paid factors, the missing direction.
+
+**Can the same Y fix a different row?** If `b t | Y` and `t≡ab mod B`, then `Y=e b t` and `z=(p t+b)/B` is integral. Put `s′=(4e t²+1)/B` (integral since `4Y≡p`, `(b,B)=1`). Then `b s′=z+t`, `X_{s′}=e t z`. Thus `z,t` split the new row. The original direct test is `b=1,t=a`. This explains why simultaneous Type I failure would require *all* Y-ratios to avoid the digit mod B, stronger than not dividing Y. The different-row observation is the usual Type I criterion, not a proof of supply of the final ratio. It is not affected by (3), which is at s only.
+
+**Tests (EVIDENCE).** `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -m scripts.z88_extract_digits` compares the construction to an independent direct scan of all s and short deficits for `(p,H)=(1801,11),(3049,12),(15241,21),(28921,29)`. Every resulting row is exhaustively split by assigning actual factor occurrences independently to three bins. The bound (3) and the literal fractions are checked. The m-even clarification requested in R1b W1 is in §6.
+
+* At 3049, B=11 supplies `s=1391, q=1386, a=5, Y=765`: a direct payment. At 15241, B=19 supplies `s=4819, q=4813` prime and `a=6∤3815`; no rescue. At 28921 none of the three supplied rows pays directly, but at B=23 the negative letter `20119=11·31·59` really does split: `s=20135, a=16, Y=7236`, `b=236, t=19899`. Thus one must not equate the direct and the full tests.
+* At the near-square `p=1140²+1=1299601, H=108`, **all seven rows miss even after full splitting**, costs `11,43,55,59,67,71,99`. So one cannot simply declare the supplied arc enough. This does not say all Type I rows miss. At the hard input 3153419441929 with H=14000, 1394 rows supply 1097 distinct digits, six directly paid (no full enumeration there).
+
+**Screen.** For R2a F1 needs actual negatives and F2 uses `4X_s=ps+1` and the same decoder as §6, with no parity transport. F3–4 as in §8; these are neither star nor Type II claims. B1: growing Y and q factorizations. B2 remains exact modulo s or B. B3–4: each row comes once, the large count is for *near* digits only; even every Y factor can be insufficient, not a claim of universal mark payment beating `BUDGET_MULTI`. B6: only the B-variable and auxiliary integers at fixed p are averaged. A next attack would need to exploit a **balanced** split of q or transfer enough Y-ratios across the B's to force an actual payment.
