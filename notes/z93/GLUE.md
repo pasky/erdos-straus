@@ -565,7 +565,39 @@ A feature of this test is the exact dynamics: on the p+1 index-p sublattices (ad
 
 Thus it suffices to obtain (29) for |log(K/√p)|≤ε log p for some fixed 0<ε<δ/4 at each δ, taking d small enough for both expansions and δ C(δ)→0. For the dyadic edges one may apply the reduction with ε/2, in either orientation, and use (29) in the original orientation if neither coordinate is small.
 
-## 14. Screens
+## 14. R3a: the central marker at every individual good endpoint
+
+We can control the previously unresolved central scales **uniformly on a single cylinder**, even on short subintervals of it. Below, for the two-sided problem this bounds the degrees of the marked inverse graph on both vertex sets. It is not yet a relative mixing bound. This part uses a real third derivative instead of a character sum.
+
+Fix 0<δ<1/10 and 0<ε<δ/100, T=p^(1/2−δ), and take ordinary prefix cylinders at the first denominator ≥T with digits ≤M through the crossing, M fixed. Let
+
+    p^(1/2−ε)≤K≤p^(1/2+ε),                    2≤H≤(log p)².
+
+For a∈[1,p−1] let W(a)=F_H(g_K Λ_a), so W counts primitive (k,l) with K≤k<2K, 0<l≤p/(HK), ak+l≡0 mod p. It is 0 or 1: the determinant between two candidates is strictly smaller than p in absolute value, and primitive vectors on the same positive ray coincide. In this range primitiveness is equivalently (k,l)=1 because k,l<p.
+
+**Local bound (PROVED rel. van der Corput's third derivative test and Erdős–Turán).** Let C be any of the cylinders and I any subinterval of C with |I|≥p^(−δ/40)|C|. Then
+
+    ∑_{a/p∈I} W(a) ≪ p |I|/H.                                               (30)
+
+The constant is absolute, for p sufficiently large depending on M,δ,ε. There is also the bound with a⁻¹/p∈I instead, as detailed below. Only positive upper bounds are asserted.
+
+**Proof.** Write C=P((0,1)) with P(t)=(u+u′t)/(v+v′t) and |uv′−u′v|=1. Here T≤v≤(M+1)T and v/(M+1)≤v′≤v. The marked slope gives
+
+    n/k=a/p+l/(pk),      n=(ak+l)/p,     (n,k)=1.
+
+Its distance to I is at most 1/(HK²). It lies inside C since K/v→∞ and the endpoints have denominators ≤2v (a primitive n/k cannot equal either). Parametrize n/k=P(s/r) in reduced terms, with 0<s<r and k=vr+v′s. Put R=K/v; thus R/2≤r≤2R. Set z=v² |I|, so z≥p^(−δ/40)/2. Since |P′|≥1/(4v²), for fixed r all possible s lie in an interval of length O(Rz+1) with an absolute constant, ignoring coprimality. Each such pair r,s contributes at most 1+W₀ possible a, with
+
+    0<pP(s/r)−a≤ W₀:=p/(HK²).
+
+For W₀≥1 this proves (30) since R² z W₀=p|I|/H. For W₀<1 we must count fractional parts of pP(s/r) within W₀ of zero. For 1≤j≤p^(δ/20), the absolute third derivative in s of jpP(s/r) is
+
+    6 j p r (v′)² / (v r+v′s)^4 ≍_M j p/(K²R) =: λ_j  (up to constants).
+
+In particular p^(−1.04δ)≪_M λ_j ≪_M p^(−.91δ) by the choice of ε. The third derivative bound on any subinterval (enlarging length in the upper bound to O(R)) costs O_M(R λ_j^(1/6)+R^(1/2) λ_j^(−1/6)), hence ≪_M R p^(−.14δ). Erdős–Turán gives an error O_M(R p^(−.05δ)) per r, using the full R bound on the number of terms in its truncation error. This is o(Rz W₀), since W₀≥p^(−2ε)/(log p)². Thus the main upper bound O(Rz W₀) per r has an absolute constant. Summing proves (30).
+
+For the inverse version one must allow the other coordinate to be smaller than the central scale, not just interchange the two sides of the dyadic box. Write b=a⁻¹, so bl+k≡0. For a relevant l one has l≥T for large p: if l<T then l‖lb/p‖≥1/(M+2), whereas k<2K and l<T give lk/p=o(1). For l in [L,2L) with T≤L≤p/(HK), the analogous reduced fraction n′/l is within 2K/(pL) of I. This is o(1/(vL)) since Kv/p→0, so it lies in C or equals an endpoint. For L large relative to v one can count possible (r,s) as above, but for very small subintervals I and small L this may introduce a rounding error. We give the inverse estimate here for **I=C** first. Then l≥v up to a constant by the endpoint denominators and the Farey property, and there are O((L/v)²) candidates; each costs at most 1+2K/L possible b. If L≤2K this costs O(K L/v²) and sums geometrically to O(p|C|/H). If L>2K then L is central, and the same third derivative argument with K replaced by L and threshold 2K/L gives O(K L/v²), since 2K/L≥p^(−2ε). Summing again proves the bound. For a subinterval I, put z=v²|I|. At L≥v the parameter count is O((L/v)² z+L/v), including endpoints. When L≤2K the added term costs O(K/v) per scale, negligible even after O(log p) scales since K v H log p/(p z)=o(1). For L>2K the third derivative estimate works unchanged. This establishes the inverse claim as well.
+
+## 15. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
