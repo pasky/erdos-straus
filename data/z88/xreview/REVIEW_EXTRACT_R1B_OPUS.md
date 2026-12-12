@@ -11,7 +11,7 @@ key logic described below). R1 is `REVIEW_EXTRACT_OPUS.md` (f7999a0af).
 |---|---|
 | R1 fix: full e=1 line at 37, 3361 | **closed**. Bound `f≤p` is valid (`p=4bd−(b+d)/f ≥ 2bd ≥ b+d ≥ f`), and the new assert passes at the exact commit |
 | §6 reciprocity `(r/s)=(r/p)`, m even, Type I identity | **correct** |
-| §6 conservation test `m>2|B| ⇒ ES` | **correct** (proof checked line by line; 0 failures in a 4.3M-tuple abstract check). One wording fix is required (W1) |
+| §6 conservation test `m>2|B| ⇒ ES` | **correct** (proof checked line by line; 0 failures in a 5.9M-tuple abstract check, 1.68M of them in the test range). One wording fix is required (W1) |
 | §6 adaptive pairing | **correct**; the "gain iff B loses ≥2" criterion is right |
 | §7 half-size seeds, `|D|=2j+1`, `|B|=2j−c≤1`, length bound and optimality | **correct**; independent reimplementation for all 196 primes `s≡3 (8)` in [19, 6000) |
 | §7 four-letter miss | **correct**; the adverse four letters also violate conservation |
