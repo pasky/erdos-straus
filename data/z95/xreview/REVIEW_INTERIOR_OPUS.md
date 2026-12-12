@@ -9,7 +9,7 @@ Reviewer: Claude (Opus), independent of the author's lab. No ES proof or disproo
 
 | item | verdict | label I support |
 |---|---|---|
-| §1 Type II rule (D≡−1 mod 4b) | correct; it is the **exact** classical Type II criterion at odd parameter h (see F1) | PROVED (classical; ET Prop 1.6-type) |
+| §1 Type II rule (D≡−1 mod 4b) | correct; it is the **exact** classical Type II criterion at odd parameter h (see F1) | PROVED (classical; ET §2 Props 2.6–2.7, (2.18)–(2.19)) |
 | §2 one-sided forcing lemma, threshold 2(1−1/m) | correct; all side choices and both signs checked | PROVED rel. EGZ |
 | §2 3-power weights, a=1 case, abstract sharpness | correct | PROVED (elementary) |
 | §4 two-sided 3-power theorem, 10/3−4/m and seven-letter cutoff | correct; every case of the case analysis was rechecked; 6-letter sharpness replayed | PROVED (elementary); sharpness CERTIFIED (abstract) |
@@ -35,8 +35,36 @@ The note leaves several conditions implicit. I checked each one.
 **F1 (recommended wording fix; does not change the results).** The rule is also *necessary*. Take any Type II solution
 4/p=1/X+1/(pY′)+1/(pZ′) with p∤X. Put Q=4X−p and u=QY′−X>0. Then (QY′−X)(QZ′−X)=X², so u|X² and Q|X+u. It follows that
 Q|p+4u, D=(p+4u)/Q satisfies D+1=4(X+u)/Q, and b(u)|X gives 4b(u)|D+1 (p∤u since u|X²). So for odd h, "a divisor of p+4h
-≡−1 mod 4b" is *exactly* "a Type II solution with parameter h". This is the classical (Mordell / Elsholtz–Tao Prop 1.6)
-parametrisation, and the note correctly disclaims novelty.
+≡−1 mod 4b" is *exactly* "a Type II solution with parameter h". This is the classical parametrisation, and the note
+correctly disclaims novelty.
+
+> **Correction (R1a, attribution and scope).** The R0 text of this report cited "Elsholtz–Tao Prop 1.6" and "ET Prop 1.6-type".
+> That was wrong: ET Prop 1.6 is the odd-square vanishing f_I(n)=f_II(n)=0 (B5/T1). The correct source is ET §2
+> (`sources/lit2026/audit-elsholtz-tao-1107.1010.txt`, lines 661–741):
+> * the variety Σ_n^II, with (2.13) 4abd=n+e, (2.14) ce=a+b, (2.18) 4acd=f+1 and (2.19) ef=n+4a²d;
+> * Prop 2.6 (every Type II solution of a natural number n is π_n^II(a,b,c,d,e,f)=(abd, acdn, bcdn) for natural numbers
+>   with abd coprime to n);
+> * Prop 2.7's fourth equivalent form, n=(4acd−1)e−4a²d with (n+e)/4 coprime to n, which ET attribute to Rosati [58].
+>
+> **Dictionary (rechecked).** Set h=a²d, D=f, Q=e. Then X=abd=(n+e)/4 and Y′=acd. Moreover
+> u=QY′−X=acde−abd=ad(ce−b)=a²d by (2.14), so my u is exactly ET's a²d. Conversely, given §1 data, write h=a²d with
+> a=∏ℓ^⌊v_ℓ/2⌋ and d equal to the squarefree part of h. Then ad=b(h), and c=(D+1)/(4b) is a natural number, so
+> (2.18)–(2.19) hold.
+>
+> **Exact scope of necessity.** Let p be prime, p≡1 mod 4, and let h≥1 with p∤h; the §1 proof never uses that h is odd.
+> For such h, D↦(X, pY′, pZ′) is a bijection between:
+> * divisors D of p+4h with D≡−1 mod 4b(h), and
+> * Type II solutions (ordered, y attached to u) whose parameter u=QY′−X=a²d equals h.
+>
+> The inverse is u=h, D=(p+4h)/Q. Swapping y and z replaces u by X²/u.
+>
+> **Consequences.**
+> * **Every** Type II solution of 4/p arises from §1 at *some* h=a²d. That h can be even, and INTERIOR states §1 only for
+>   odd h. The claim "exactly the Type II criterion" therefore applies only at a fixed odd h, as written above. It is not a
+>   claim that odd h exhaust Type II.
+> * Odd h suffice when the solution has odd a²d (equivalently, a and d both odd). The opposite ordering is also covered if
+>   X²/u is odd.
+> * This changes no verdict. It only fixes the citation and makes the scope explicit.
 
 Consequence for §4 "Actual distinction": the miss of z93 §9's first test (−1 mod 4h=108) against the success at
 −1 mod 4b=36 is mostly a statement that z93 §9's first test is a strict sub-test of full Type II at the *same* h=27. The
@@ -269,7 +297,7 @@ uses D=(d+(2j+1)R)/2, L_j=(R′+(2j+1)p)/2 with Dp+1=R·L_j, (R,R′)∈{(F,M),(
 ## 8. Not checked
 
 * Lean: not attempted.
-* Literature beyond the repository: only classical results I recognised (ET Prop 1.6, cross number); no external search.
+* Literature beyond the repository: only classical results I recognised (ET §2 Props 2.6–2.7, cross number; R1a: corrected from a wrong "Prop 1.6" citation); no external search.
 * The trap notes listed in §3 (`Z52D_PELLCYCLE`, `LOWER_TAIL_ASTRA`, z86 `WILD` §4, z87 `SIBLINGS`, z89 `PROOF`) were not
   reopened. I relied on z93 §§7–11 and FRONTIER B2/B4 only.
 * Whether K=1 (charge one) already holds at p=19,154,594,449 through other z93 routes: not checked. The note makes no
