@@ -4,8 +4,9 @@ Scope: No implication to eventual ES; a pointwise way of checking proposed radic
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
 Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
 Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
-Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; polynomial-size smooth multipliers amplify this cost to any fixed power of the least nonresidue. Label: PROVED (elementary, PNT, Burgess as scoped)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); none §§12–13
+Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; unbounded contraction in §13 requires ℓ²/log p→∞ in the first estimate, or ℓ exceeding a fixed positive power of log p for the polynomial multiplier amplification, neither known for a hypothetical failure. Label: PROVED (elementary, PNT, Mertens, Bertrand; Burgess as scoped)
+Result (R2c): A positive small carry precludes two full prices; an honest decreasing prime link survives all three prices at both endpoints' bounded multiples and inverse levels. Label: PROVED (carry, inverse, rel. Burgess where used); CONDITIONAL on Schinzel H (prime link with all prices); EVIDENCE (finite control)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); `data/z91/xreview/REVIEW_HEIGHT_R2B_OPUS.md` §§12–13; none §§14–16
 Triage: NULL
 STATUS delta: none
 
@@ -279,7 +280,7 @@ different b≤H have the following property simultaneously. Every successor is >
 
 ## 13. R2b: amplifying a stall into a valuation bill
 
-**Lemma (PROVED rel. Bertrand and PNT; unreviewed).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
+**Lemma (PROVED rel. Bertrand and PNT).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
 
     c ≫ min(√ℓ, (ℓ²/log p)^(1/3)).
 
@@ -312,3 +313,73 @@ Choose a fixed odd squarefree m with `m/(2φ(m))>A+4` (Euler product). Put `δ=1
 All factors shown in d are ≤L eventually by degree (a≤c), and pairwise coprime: every prime dividing the product of cyclotomic factors is prime to 2m and sees a unique multiplicative order 2j, and cannot divide a. Also `(M,d)=1`. Both b and d are supported below ℓ and `d≤ℓ^B` for `B=m+2`. In the lock interval the same iteration works through `⌊d/(8Yc)⌋` steps, because each increment is at most cR/d. Any prime of x+1 is absent from b; its valuation in N therefore pays at least one per step. Hence `log p≫d/(Yc)≥ℓ^(A+2)` eventually. This is a fixed-degree construction, not a uniform assertion as m grows.
 
 **Missing inference.** This forces motion to a lower scale, not a payment. Both §§12–13 work on soluble inputs too. Only the exclusion of the exact signed ratios in §12 uses failure; no lower bound for R above the resulting cutoff follows from that exclusion. In particular taking R=ℓ at the start is consistent with the estimate. The pressure is on a *stall high up*, not on all chains. F1–F4: the prime sign and least nonresidue have no square analogue; the growth claims do not make a numerator-8 inference or imply a hit on any composite or prime zero panel. Only the exact `pX_t` payment uses numerator 4. No denominator from another shift is used to pay it.
+
+## 14. R2c: the sign of the carry relative to the actual charge
+
+**Attempt.** At `d|p+bZ` one can require `4|d`; then `t=bZ≡3 mod 4` and `X=(p+t)/4` actually contains `d/4` and the *entire* quotient `(p+bZ)/d`, with valuations added. I tried to use a charge at this t to forbid the decreasing quotients that violate the §13 lock. The issue isn't just how many of the primes of d are forced. Here is a pointwise test even if every digit of the quotient and the external p are used. Compare the polynomial-coordinate discussion of `notes/z86/WILD.md` §4; the bounds below allow all coefficients to move and the other two denominators need not be polynomial.
+
+**Positive carry exclusion (PROVED, elementary).** Suppose
+
+    A p = a Z + N,   A,a,Z,N>0,  t=bZ≡3 (4),   (p,t)=1,
+    S=a+bA,          X=(p+t)/4,    C=(1+t)/4.
+
+Then for arbitrary odd prime p≡1 (4):
+
+* A completion after `1/X` requires `Z ≤ 20 S² N²`.
+* A completion after `1/(p C)` requires `Z ≤ 20 AN b²(A+N)`.
+
+These are **necessary** bounds for actual integrality. The separate pivot `1/(p B(t))` with `B(t)=(pt+1)/4` is not covered.
+
+*Proof.* After `1/X` the remainder is `t/(pX)`. Opposite divisors of pX mod t are necessary by completing the rectangular hyperbola. If opposite divisors of X suffice, write `X=h u v`, `u≤v`, `u+v=c t` by canceling gcds. Then `h u≤2X/t≤S/(A b)` for Z>N, and `p=(4huc−1)t−4hu²`. Thus Z divides `N+4Ahu²`, a **positive** integer at most `N+4S²`.
+
+Otherwise `D D′=X²` with `4D≡−1 mod t`: cancel a common p if present, orient the ratio as `p u/v=−1 mod t` for divisors u,v of X, and use `D=Xu/v`. By `4AX=SZ+N` we have
+
+    4D=jbZ−1,  4A²D′=kZ−N²,
+    (jbk−S²) Z=jbN²+k+2SN.
+
+Indeed multiply the two expressions, using `16A²X²=(SZ+N)²`; j,k are positive integers. If `Z>2N²`, the two factors on the first line are at least `jbZ/2,kZ/2`, giving `jbk≤9S²`. The last right side is strictly positive and at most `20 S² N²`. This proves the first assertion. In the static case after `1/(pC)` the remainder is `t/(pC)`. Opposite divisors of C cannot work since `C+1<t`. Thus `D D′=C²` and `4D≡−p mod t` by the same ratio argument, now using `4C≡1 mod t`. Consequently
+
+    (jZ−N)(kZ−A)=16AN D D′=AN(bZ+1)²,
+    (jk−AN b²)Z=jA+kN+2AN b,
+
+where `4AD=jZ−N`, `4ND′=kZ−A`. For `Z>2(A+N)` we have `jk≤8AN b²` and again the positive difference gives the bound. ∎
+
+**A whole forced direction, at every p (PROVED rel. Burgess).** At a sufficiently large hard prime take `Z=p−2ℓ`, an odd negative number, not necessarily prime. Then `d=4,b=1` is an honest charge with `Y=(p−ℓ)/2<Z`, negative, and `Y=X_Z`. It violates the putative high lock directly: `a₄=3>p/Z`. Yet **every** `b≤ℓ²` with `t=bZ≡3 mod 4` misses the entire X and static prices. This follows with `A=a=1`, `N=2ℓ` since both bounds are `O(ℓ⁶)=o(p)` by the least-nonresidue bound in §1. This includes all the honest d-choices in the first §13 rule at Z (if dropping primality of the start), with no cofactor hidden. The same holds for any fixed multiplier exponent B on the subrange `ℓ^(2B+2)=o(p)` for B≥1. Thus even simultaneous misses at these charges do not in themselves entail the lock.
+
+**Iterating with all actually discarded factors (PROVED).** From that same Z take any number of steps `Z_{i+1}=(p+b_i Z_i)/d_i` with positive integer parameters and outputs. If the step keeps only a negative prime of the quotient, include *the entire discarded cofactor* in d_i. Put `H=∏ max(d_i,1+b_i)`. A hit at either of the two §14 prices at the final `t=bZ_final` with the stated guards requires
+
+    p ≤ 240 (1+b)² ℓ² H⁵.
+
+Indeed the parameters `(A,a,N)` update to `(a+b_i A, d_i a, b_i N)` without any sign loss, so at the end `A,a≤H` and `0<N≤2ℓ H`. If `p>4ℓ H` then `Z_final≥p/(2H)`; both §14 upper bounds are ≤`120(1+b)²ℓ²H⁴`. Thus a bounded step rule cannot use just whole quotients and small removed parts to force an early X or static payment here, even with no locality restriction on how the path is selected. This is a lower bound on the cumulative cost of reaching a hit, not a proof of a hit beyond the bound.
+
+## 15. Retaining both linked prime seeds, including their inverse levels
+
+**Inverse test (PROVED, elementary).** Suppose `p=aZ+N` where a is a fixed positive integer, Z prime, `1≤N≤2ℓ`, and Z is large at this scale. Let s be the unique integer `0<s<4Z` with `ps≡−1 mod 4Z` (so `s≡3 mod 4`). Then
+
+    Ns+1=jZ,   1≤j≤4N,   B(s)=ZG,   4NG=jp−a,   4G≡j mod s.
+
+Here j is integral by substitution, and the last relation follows from `4ZG≡1 mod s`. We have `s≫_a jp/N`, `G/s=O_a(1)`. These are the actual linked levels of `notes/z89/OBSTRUCT.md` §6, not an arbitrary extra menu.
+
+No two divisors of B(s) can be opposite mod s for p sufficiently large. Cancel their gcd. Since Z is prime, one possibility is `u v w=G` and `s|u+v`, u≥v. Then `v w≤2G/s`, but `s|j+4v²w`, impossible by size. Otherwise put the factor Z on the first side, `s|Zu+v`, `u v w=G`; multiplying by j gives `s|u+jv`. If `u≥jv`, then `v w≤2G/s` and `s|j(1+4v²w)`. If `u<jv`, then `u w≤2jG/s` and `s|j²+4u²w`. In both cases the divisible quantity is positive and `O_a(j²)=o(s)`. Thus there is no split after `1/(pB(s))` since its remainder is `s/B(s)`.
+
+The other two pivots at s also miss. Indeed `jp=Ns+(a+jN)` is a **positive** carry of §14; `(s,p)=1` since `p|s` would give `p|a+jN` which is impossible by size. With b=1 the §14 bounds are `O_a(N² j² N²)` for X and `O_a(j³ N²)` for C, each `o(s)` by `j≤4N`, `N⁶=o(p)` and the lower bound for s. Thus controlling the canonical inverse face does not by itself forbid the downward step.
+
+## 16. The downward step is real
+
+**Proposition (CONDITIONAL on Schinzel H, ordinary fixed polynomials; Dirichlet).** Given any fixed modulus M₀, for arbitrarily large prime ℓ, and for **any finite L chosen after ℓ**, there are arbitrarily large primes p≡1 mod M₀ in the hard class 1 mod 840 with least nonresidue ℓ, and primes
+
+    Z=p−2ℓ,       Y=(p−ℓ)/6,       p+Z=12Y.
+
+The `d=12,b=1` step is legitimate in §13, a negative prime of valuation one is forced (there is only Y in the quotient), and `a₁₂=11>p/Z` violates the proposed lock. In fact `Z≡3 mod 4`, `X_Z=3Y`; both Z and Y are negative at p. All three pivots of §§14–15 miss at **every** `t=bZ` and `bY` with `b≤L, t≡3 mod 4`, and at both canonical inverse levels. In particular L may include the whole ℓ^B range of any specified §13 amplification. Without the B(t) tests on the multiples one needs only Dickson. No uniformity of the prime-values hypotheses is used.
+
+*Linear construction.* Replace M₀ by a multiple containing 840 and 9. Choose ℓ larger than its prime divisors, `ℓ≡3 mod 8`, `ℓ≡7 mod 9` and `ℓ≡2` mod each prime ≥5 dividing M₀, by Dirichlet. For p prescribe 1 mod M₀, a nonzero nonsquare mod ℓ, and at every other prime below ℓ a nonzero square avoiding ℓ and 2ℓ. This is possible: those remaining primes exceed 7. Then p,Z,Y are integral affine forms in the progression parameter, all units at primes ≤ℓ (at 3 use p−ℓ≡3 mod 9). At 2, Z is 3 and Y is 1 mod 4. The three forms have distinct roots 0,2ℓ,ℓ in the p-coordinate and are admissible, so Dickson suffices for primality. The signs follow by reciprocity and χ(2)=χ(3)=+1. Apply §§14–15 at each seed, with `(a,N)=(1,2ℓ),(6,ℓ)` respectively. Here all coefficients and b are fixed before p grows.
+
+*Other dual budgets.* At a seeded multiple `t=b(p−N)/a` the integer `B(t)=(bp²−bNp+a)/(4a)` is an irreducible quadratic in the progression parameter. Indeed the discriminant of the numerator is `b²N²−4ab`, strictly between `(bN−1)²` and `(bN)²` for ℓ sufficiently large. Deal with duplicates just once. Refine the linear progression as follows. At primes through the sum of degrees of all forms and at the prime divisors of the linear leading coefficients, choose p in the progression locally keeping all three linears units and avoiding exact p-adic zeros of every quadratic. This is possible since the unit condition is open and each quadratic has finitely many roots. Freeze all these valuations at finite precision by CRT. Divide each quadratic by its corresponding fixed content D, the product of those prime powers. The quotient is an integer polynomial after sufficiently deep refinement (clear the fixed denominators too, including their primes in the local list). At the listed primes all forms are units. At any remaining prime the unrefined polynomials are nonzero modulo the prime: for the quadratics the leading term could vanish when the prime divides b, but then the constant in the p-coordinate is nonzero. The degree bound gives admissibility. Schinzel H now makes the three linears and every remaining quadratic prime simultaneously. For large p write `B(t)=D Q` with Q prime >D. Opposite divisors, canceled to be coprime, cannot both divide D for large t. Otherwise they are `Q u,v` with `uv|D`, which forces `t|1+4(D/u)v` by `4B(t)≡1 mod t`, also impossible. This is full factorization, not a random private-cofactor supposition. ∎
+
+**Finite check (EVIDENCE; SymPy divisor lists, modular powers, one engine).** At p=99961 with `ℓ=19,Z=99923,Y=16657`, both inverse levels (276103,19287) and all 181 eligible multiples through b=361 miss in all three tests. Replay:
+
+```
+(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z91_height_lock.py >data/z91/height/lock.txt)
+```
+
+**Scope.** The lock cannot be inferred merely from failure to pay all these charges, even retaining both endpoints and their inverse levels. A genuine use of a global failure would have to involve *other* levels (for instance finer factors arising after the next decrease). No assertion that the whole successor closure misses, let alone ES. F1–F4: the construction needs actual prime nonresidues; the elementary exclusions use 4 exactly and assert no solution for another numerator or at a restricted zero. No p-average or bounded-menu proof is attempted; this is a stress test of the precise step needed to exploit §13.

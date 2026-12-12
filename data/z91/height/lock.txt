@@ -1,0 +1,7 @@
+p least Z Y 99961 19 99923 16657
+seed inverse hits 99923 276103 (False, False, False)
+positive multipliers 91 hits 0 0 0
+any hits []
+seed inverse hits 16657 19287 (False, False, False)
+positive multipliers 90 hits 0 0 0
+any hits []
