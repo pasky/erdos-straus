@@ -1,6 +1,6 @@
 ## §0
-Result: A two-sided integral norm transport works for infinitely many pairs of distinct primes 1 mod 840 with neither norm factor fixed and no old Type I chart of the supplied witness firing at the target. Label: PROVED (rel. Dirichlet); EVIDENCE (one-engine test)
-Scope: An individual donor relation, not propagation of ordinary ES failure and not an ES proof. No uniformity over donor witnesses or prescribed targets.
+Result: The reciprocal involution propagates failure at p to superpolylogarithmic packets of ordinary forbidden slots at many smaller inputs, with bounded mixed escapes; these partial failures are too common. Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7); EVIDENCE (one-engine test)
+Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
 Review: none
 Triage: NULL
 STATUS delta: none
@@ -88,3 +88,56 @@ Replay (single lane, Python integers, `Fraction` for the output and trial divisi
     timeout 60 uv run --offline --no-project python -B scripts/z91_amplify.py
 
 Thus the positive prime-pair theorem does not give a viable total induction as it stands. Both arms spend at least one full donor level and keep d; `q²<AB` is a cost even after *removing* the integral-j condition. The general missing step is to force something at the prescribed p, not to find more primes in the image. No implication for the existence of solutions at untested p.
+
+## 5. R1b: the entire reciprocal permutation propagates empty slots
+
+Use `p≡1 (8)` prime. At each negative residue r in `[1,p)` let `s=[1/(4r)]` in that range, also negative. Put `u=p−s` and
+
+    pq=4ru+1,  h=4r−q,  H=4u−q.
+
+Then `4rs=ph+1` and `4u(p−r)=pH+1`. The same q labels the complementary pair `(u,p−r)`. Unlike the search at fixed p of `notes/z89/OBSTRUCT.md` §§9–11, look at the entire ordinary input **q**. At *any* positive integer q write `N=(pq−1)/4` when integral. For *every* `x|N` with `4x>q`, put `k=4x−q`, `v=p−N/x`. Then `v>0`, `4xv=pk+1`, `qv≡1 mod k`. No character condition is needed for this implication.
+
+Suppose `4/q` has a triple with denominator x. Its residual `k/(qx)` is reduced. Thus for coprime U,V with `UV|qx` one has `k|U+V`, and conversely. This follows by reducing the ratio of the two remaining denominators. If the q parts of U,V are both 1, or one is q, then replacing q by `1/v` modulo k and clearing v gives two opposite divisors of `xv` modulo k. Indeed `(q,x)=1`, and in the second case the side not carrying q can absorb v. Their product divides xv. Hence `k/(xv)` splits and `4/p=1/(pxv)+k/(xv)` is solved. In particular failure at p rules out *every* such slot at every prime q, not just one type of triple. At composite q call the other cases mixed.
+
+## 6. Mixed splits cannot repeat on a common packet
+
+Suppose `q<p`, `tD|N`, `1≤d≤D`, `d|D`, `x=td`, `4td−q≥c p` for a fixed `0<c<1`, and `t<p`. Assume the least prime of q exceeds `20D²/c`. For an actual split write
+
+    U=A α f, V=B β g, AB|t, αβ|d, fg|q,
+    L(4td−q)=Aαf+Bβg, Af≥Bg,
+
+where f,g are the full q parts and the factors in t and d may be allocated in any one way. At a mixed split `f<q`, `L≤2D Af/(cp)`. If `f=1` then `g>1`, and `g|4(t/A)dL−α`. This is strictly positive by the split and is at most `8D²/c`, impossible. Thus `f>1`. If the **same** `(A,B,f,g)` works at d and d′, reduction modulo A gives `A|Lβ′−L′β` since `(q,A)=1`. Both products are smaller than A by roughness of q. Equality, followed by subtraction of the two splits multiplied by β′,β respectively, gives `f|4tLβ′(d−d′)`. For distinct d,d′ this implies `f|L` by roughness and `(q,t)=1`. But `f|U` and `L(4td−q)=U+V`, so `f|V` too, impossible by `(U,V)=1`. Therefore failure of p implies at most `τ₃(t)τ₃(q)` ordinary successful slots throughout the packet (τ₃ counts ordered factorizations into three factors). This bounds actual mixed successes, not how many would have some chosen factorization if they existed.
+
+**Sharp distinction at composite q.** At p=193 the negative x=34 has s=44, q=105, h=31. The triple `(34,119,3570)` works for q; the residual ratio is 1:30, using the proper q part 15. But `xv=1496=2³·11·17` has no opposite divisors mod 31. One small replay (Python as in §4, from repo root):
+
+    from scripts.z91_amplify import div, Fraction
+    assert pow(34,96,193)==192 and 4*34*44==31*193+1
+    assert sum(Fraction(1,n) for n in (34,119,3570))==Fraction(4,105)
+    assert all((d+1496)%31 for d in div(1496**2))
+
+## 7. A simultaneous amplification, with a built-in control (PROVED relative to standard inputs below)
+
+For every sufficiently large prime `p≡1 (8)` there are `≥p^0.98` distinct smaller inputs `q∈(.47p,.50p)` with the following property. Each has a set of at least `exp(κ log p/log log p)` different slots x, for an absolute κ>0, with
+
+    .4q < x < .45q,   (x/p)=−1,   4x|pq−1.
+
+If p fails ES then **at most an absolute constant** of these slots per input occur in *any* ordinary triple for that q, even allowing mixed splits. These are simultaneous constraints on actual inputs and denominators, not on the form of a conjectural solution at p. The smaller inputs need not be prime. And the same conclusion for all but `p^{3/5+o(1)}` of the constructed inputs holds **without assuming p fails**. In particular this degree of amplification alone does not contradict any known almost-all result.
+
+**Construction.** Fix a sufficiently small absolute ε in `(0,.01)` to be specified by the sieve. Take D the product of primes up to `(ε/4) log p`; then `D=p^{ε/4+o(1)}`. Group the divisors of D into multiplicative intervals `[B,1.01B)` starting at 1, and by character at p. Some bin of sign σ has at least the claimed number of divisors, by the PNT and pigeonhole (decrease κ if necessary). Keep them all. Choose integers t,w in
+
+    .200 p/B ≤ t ≤ .201 p/B,     .600 p B/D ≤ w ≤ .601 p B/D,
+    4Dtw≡−1 mod p,              (t/p)=−σ,
+
+with `tq` free of primes below `p^ε`, where `q=(4Dtw+1)/p`. For each selected d take `x=td`, so the other factor of N is `u=wD/d`. The bounds follow by multiplication and `4x−q>.30p`. In particular s=p−u is the actual reciprocal of 4x in `[1,p)`; all the pairs have the same q. Now §6 with `c=.30` applies, and `τ₃(t)τ₃(q)≤3^{2/ε}` by roughness.
+
+**Supply, at fixed p.** Write I,J for the two real intervals. For squarefree `m≤p^.1`, count the pairs before roughness with `m|tq`. Splitting `m=ab, a|t,b|q` is unique since `(t,q)=1`, and requires `(b,4D)=1`. With `t=aT` the congruence is a single unit hyperbola `4DaTw≡−1 mod pb` on `I/a × J`. The main term including the sign is
+
+    |I| |J| φ(p)/(2p²) · φ(b)/(a b²).
+
+The error is `O((pb)^{1/2+o(1)})` uniformly. Here are details of the inputs: complete both interval indicators modulo `m′=pb` using the ordinary and Legendre-twisted Kloosterman sums (twist only at p after CRT). The joint zero frequency vanishes for the twist and contributes φ(m′) for the ordinary sum before normalization. At other frequencies i,j use `≤2^{ω(m′)}√(m′ gcd(i,j,m′))` by prime Weil and the quadratic twist bound (trivial when both zero locally). For each `v|m′` the normalized absolute Fourier mass of nonzero frequencies divisible by v is `O(log(2m′)/v)` by geometric summation; the constant coefficient is at most 1. Summing with weights √v gives the asserted error, also absorbing endpoint rounding.
+
+Thus the density is multiplicative with `g(l)=1/l+1[l∤4D](l−1)/l²` at primes, ≤`1−(1−1/l)²`. The dimension-two lower fundamental lemma of sieve theory applies uniformly by Mertens, since the partial product of inverse survival factors is bounded by the squared Mertens product on every interval. Choose ε small enough that `.1/ε` exceeds the fixed lower-sieve threshold. The total absolute remainder through this level is `≤p^{.65+o(1)}` by summing also over a,b. Hence `≫p/(D log²p)` pairs survive. Each q repeats at most `τ((pq−1)/4)=p^{o(1)}` times. Keep one packet per q.
+
+**Control.** Any escape above the constant requires a nonmixed success and so via §5 a Type I solution at p with denominator `pY_k`, `Y_k=(pk+1)/4`. It is Type I because k and `xv` are prime to p here (`k<p`, `x,v<p`); the two completing denominators can be taken as `Y_k(U′+V′)/(k U′)` and its partner for the resulting opposite divisors U′,V′. Their sum of labels `U′+V′` could in principle contain p, but both denominators would then be multiples of p, impossible. Each triple fixes k; `x|Y_k` and q=4x−k leave at most `p^{o(1)}` possibilities. Apply Elsholtz–Tao Prop. 1.7, `f_I(p)≤p^{3/5+o(1)}`. Thus the packets witnessing the *difference* between failure and solubility can be a tiny fraction of the family. No estimate here forces even one extra success.
+
+**Screens for §§5–7.** F1 uses nonempty negative residues and prime inversion; F2 the target specifically subtracts 1/(pY) at numerator 4 (an analogous conditional propagation need not imply positivity at 8); F3 mixed escapes are essential even at 105; F4 no claim of positivity on any of the restricted lines. B1–6: the unbounded sieve is on t,w at a fixed p and counts packets, not solutions; ET is used only for the control. There is no inference from a power count of inputs to a hit. The remaining tie is an actual opposite pair modulo `4td−q` among factors of `qtd`. The ample supply of partly excluded inputs does not constrain the rest of their denominators.
