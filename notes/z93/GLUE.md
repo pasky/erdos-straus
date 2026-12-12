@@ -452,7 +452,31 @@ Replace z of §10 by z₁ z₂, primes with log_q z₁∈[.40,.41], log_q z₂�
 
 Form four blocks initially (z₂,D₁,D₂,z₁). Multiply the first three by distinct new prime factors to put their respective base-q logarithms in [.90,.903], [.84,.843], [.73,.733]. Each choice has reciprocal mass ≫1 uniformly by Mertens since the exponent intervals for the added primes have fixed length and stay inside [.05,1], and exclusion of boundedly many previous prime factors costs o(1). Multiply the last block by a free integer w to put u∈(U/2,U], avoiding q and primes in the first three blocks. This leaves ≫U/(zD·product of added primes) choices: the w scale is at least a constant times q^(.458−.41), and the excluded primes are bounded in number, each ≥q^.012. The final fourth block has base-q logarithm at most 2.95−.90−.84−.73=.48. Thus all four blocks qualify. Multiplicity is bounded since every prescribed prime except the unrestricted factors of w is ≥q^.012. The reciprocal masses therefore yield ≫U distinct u. Finish as in §10 with ABH at Y and (14) at X, then send b↓47/16 to give (21). ∎
 
-## 12. Screens
+## 12. R2b second route: monitoring a block of digits instead of one digit
+
+There is a different bilinear structure when monitoring the *previous denominator* as well as (15). Here is a proved nonzero-mode estimate, for now at a prime modulus. This route has not entered (21).
+
+**Lemma.** Let P be prime, u a unit, I any interval of residues mod P, K L=P, P^.1≤K≤P^.9. For any subintervals of [K,2K] and [L,2L], summing k,l over their respective integer points with (k,l)=1, and 1≤|h|≤P^.005, one has
+
+    |∑_{k,l} 1_I(u l/k mod P) e(hP l⁻¹/k)| ≪ P^.99,                          (24)
+
+where the exponential uses inverse mod k. In (15), when X=P, u=p and Y in I, one has n≡l/P mod k and hence n⁻¹≡P/l mod k. For an upper convergent the preceding denominator is this inverse (n k_prev−k n_prev=1). Conversely for the unique admissible residue Y with kY≡p l, the indicated primitive condition (n,k)=1 is exactly (l,k)=1. Thus (24) detects a coordinate that determines the reversed continued-fraction prefix, on these primitive candidates.
+
+**Proof (rel. Weil–Estermann and rational-function Weil).** Expand 1_I at cost O(log P) in coefficient ℓ¹. For each frequency r the extra phase is e(r u l k⁻¹/P) with inverse mod P. When K≤P^.6 fix k. Complete the l-sum mod k, splitting into periods and treating the extra linear phase as a real twist; the normalized Fourier coefficients of a twisted interval of length ≤k have ℓ¹ norm O(log(2k)) by the geometric series. The Kloosterman bound gives in total
+
+    ≪ P^o(1) K (1+L/K) √(K|h|) ≤ P^(.953+o(1)),
+
+since P∤k. When K>P^.6, reciprocate the h-phase to e(−hP k⁻¹/l)e(hP/(kl)) with inverse now mod l. The smooth factor costs O(1+|h|) by partial summation for each l, so it remains to sum in k the product of a bounded l-periodic weight (including (k,l)=1) and e(r u l k⁻¹/P).
+
+For r=0 the l-periodic weight has period sum bounded by (h,l)≤|h| by Ramanujan; the incomplete remainder costs O(l). For r nonzero mod P use the shifted Cauchy inequality of §11.1 with shifts l j, 1≤j≤⌊P^.05⌋, first removing the l-periodic factor. The shift range is O(P^.45)=o(K). The off-diagonal correlations on intervals of length ≤2K have phase
+
+    e_P( r u l ((k+lj)⁻¹ − k⁻¹) ),        0<|j|≤P^.05.
+
+Each costs O(√P log P) by completion and rational-function Weil: the two simple poles are distinct and remain so after adding a linear phase. Therefore the k-sum before partial summation is ≪K(P^(−.05)+√P log P/K)^(1/2)≪K P^(−.025). Summing l and including the smooth cost and Fourier ℓ¹ proves (24). ∎
+
+**What this does and does not address.** This is a way to control the angular coordinate at the 2/3 transition between the two elementary one-variable completions: the extra modulus l from the angle itself gives a short period to difference out. It gives saving relative to the zero mode only if |I| is sufficiently close to P in exponent. In particular it does **not** solve the original 3/4 problem for prime P. A possible use is to show a nearly full list (length P^(1−δ)) has the typical leading HJ cost on almost all its members: derive lower concentration by detecting short blocks with (24), then combine with the sharp upper first moment. This would attack the second wing when making Y larger than u in §11. There remain the actual convergence inequalities, scale endpoints, composite moduli, sufficient separation on the second side and a quantitative intersection with the first side. No such concentration is asserted here.
+
+## 13. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
