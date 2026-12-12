@@ -99,7 +99,8 @@ every hit:
   3153419441929;
 * the panels: 14/14 star zeros and 6/6 R₈ zeros (p≡1 (24)) pass, and the G-star zeros miss exactly at
   {2094481, 4617649};
-* "full, least c" over all signed allocations: a hit at 329617 (the note's v=5 exit reproduces under the lane's order)
+* "full, least c" over all signed allocations: a hit at 329617 (my order found D=78, X at 167; the note's D=661, Y at 599 triple and the other lane-reported triples
+  were independently re-checked with `Fraction`)
   and at 183783601, and None at 1724209, 2094481 and 4617649.
 
 The lane scripts also replay as documented (0.7 s and 0.5 s).
