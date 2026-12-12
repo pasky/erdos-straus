@@ -1,6 +1,6 @@
-Result: A p-adic degree law blocks polynomial one-sided returns; degree-two carrier curves force the trace conic, and both trace orientations have singleton admissible Vieta orbits.            Label: PROVED (elementary; §3 rel. Siegel; §5 supply rel. z86 PAYMENT C under ordinary Schinzel H)
-Scope: Fixed prime input, polynomial packets or the stated quintic families; no restriction on general higher-degree curves or Pell-unit returns, no bounded-cap or ES theorem.
-Review: none
+Result: A two-step return through an even carrier can reduce arbitrarily high starting packet caps to two on prime progressions; the p-adic obstruction extends through degree four for inverse-letter carriers. Label: PROVED (elementary; §3 rel. Siegel, §5 per-seed supply rel. Pell, §8 rel. fixed-AP PNT and Brun–Titchmarsh); §5 unbounded-L clause CONDITIONAL on Schinzel H via z86 C.
+Scope: Fixed input for each transfer; §8 supply varies p. Packet caps, not lower bounds on e*, no all-prime bounded-cap or ES theorem.
+Review: cross-model (data/z87/xreview/REVIEW_SWITCH_OPUS.md at 35d3f2e00 for R1 §§1–6, required fixes incorporated); none on §§7–8.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -26,9 +26,9 @@ Now grow the disks, merging at first contact, until one disk remains. On the res
 
 Indeed, rational functions integral at infinitely many integers are polynomials (divide, use the fixed rational grid for polynomial values and the decaying remainder). Put `A=4x/p−1`, `B=y/x`, `U=AB−1=y/z`. If U is nonconstant, every irreducible factor of U divides x. Otherwise its values after clearing denominators have prime support in a fixed finite set: any prime outside the fixed coefficient denominators dividing U but not x cannot divide y either, by `AB=1+U`; it then divides the denominator of z, contrary to linkage. Use the bounded gcd with x by Bézout. At each of the finitely many remaining primes, along samples where the factor has arbitrarily high valuation, `v(x)` stays bounded above by the same Bézout argument. Then `AB=1+U` gives `v(B)=−v(A)`; to bound this when A is close to zero one must also exclude common roots of the factor with A, which follows from `U=AB−1`. Hence `v(y)` is bounded above, contradicting the denominator bound for `z=y/U`. A nonconstant integer polynomial cannot stay bounded on the samples. Thus every zero of U has `A=B=−1`; neither A nor B can be constant since both are positive at samples. But `v_p(A)=−1` and `v_p(B)≥0`, contradicting the lemma. Constant U forces both constant. ∎
 
-This applies directly to C, and also to `m|s⁵+p`, `y=K(s⁵+p)/m`, `z=py/s⁵`, the negative p-letter variant. In fact for those two polynomial carrier returns no valuation bound is needed: the zeros of `U=s⁵` or `s⁵/p` already vanish on x since `s|x` at all samples and `x/s` is polynomial. The obstruction is not limited to degree five. For example solving the parabolic limit of the trace equation gives `s=(4t²+11)/8`, `k=s+t+1/2` and `W=sk−1` with `W(t)W(−t)=Φ₁₀(s)` (where `Φ₁₀(s)=s⁴−s³+s²−s+1`). This is a true polynomial factorization with W negative at s zeros, but `s` is never integral at rational t since `8s−11` cannot be a square mod 8. The lemma is not confined to that parity obstruction.
+This applies directly to C, and also to `m|s⁵+p`, `y=K(s⁵+p)/m`, `z=py/s⁵`, the negative p-letter variant. In fact for those two polynomial carrier returns no valuation bound is needed: the zeros of `U=s⁵` or `s⁵/p` already vanish on x since `s|x` at all samples and `x/s` is polynomial. The argument with U also applies to every positive exponent in place of five. Returning to five, solving the parabolic limit of the trace equation gives `s=(4t²+11)/8`, `k=s+t+1/2` and `W=sk−1` with `W(t)W(−t)=Φ₁₀(s)` (where `Φ₁₀(s)=s⁴−s³+s²−s+1`). This is a true polynomial factorization with W negative at s zeros, but `s` is never integral at rational t since `8s−11` cannot be a square mod 8. The lemma is not confined to that parity obstruction.
 
-**Mixed payments.** Drop the requirement `x|y` but retain `p∤x` and the bounded linkage of the corollary. A nonconstant family now forces `p∤y` and `deg x=deg y`. In fact take A as before but put `B=4y/p−1`, `U=AB−1=4xy/(p z)`. Every factor of U must divide x: otherwise at primes outside a fixed set where the factor vanishes, x is a unit by Bézout, hence y is a unit too by `p²U=16xy−4p(x+y)`, violating linkage. At each remaining prime high valuation of that factor keeps `v(x)` bounded, so the same identity keeps `v(y)` bounded as well; this contradicts the cap on `z=4xy/(p U)`. Similarly for y. Apply the lemma to conclude that B has negative p-valuation, necessarily −1 like A, and the degrees agree. This still leaves the equal-degree mixed branch and the `p|x,y` branch.
+**Mixed payments.** Drop the requirement `x|y` but retain `p∤x` and the bounded linkage of the corollary. A nonconstant family now forces `p∤y` and `deg x=deg y`. In fact take A as before but put `B=4y/p−1`, `U=AB−1=4xy/(p z)`. Every factor of U must divide x: otherwise at primes outside a fixed set where the factor vanishes, x is a unit by Bézout, hence y is a unit too by `p²U=16xy−4p(x+y)`, violating linkage. At each remaining prime high valuation of that factor keeps `v(x)` bounded, and Bézout with `4x−p` also bounds its valuation since A and U have no common root. Thus the same identity keeps `v(y)` bounded as well; this contradicts the cap on `z=4xy/(p U)`. Similarly for y. Apply the lemma to conclude that B has negative p-valuation, necessarily −1 like A, and the degrees agree. This still leaves the equal-degree mixed branch and the `p|x,y` branch.
 
 ## 3. Two poles: rigidity of the principal conic
 
@@ -48,7 +48,7 @@ On an unbounded subsequence `k/s→ρ>0` (simple poles, positive samples), so `L
 
 ## 4. Finite return attempt: even the whole Vieta group cannot change s
 
-**Proposition.** Start with *any* admissible positive quintic packet as at the beginning of §1, odd s. Use either W of §3. Apply any word in the two conic root exchanges and interchange of s,k. On the resulting pair allow either interpretation of its product minus 1 as `p f` or `m/p`. The only possible admissible output `(s,m)` is the original one. This remains true if changing trace orientation after each admissible return. No conclusion for words that change the conic at a non-packet or multiply by arbitrary units of the Pell order.
+**Proposition.** Start with *any* admissible positive quintic packet as at the beginning of §1, odd s. Use either W of §3. Apply any word in the two conic root exchanges and interchange of s,k. On the resulting pair allow either interpretation of its product minus 1 as `p f` or `m/p`. Require also an **odd output carrier**, with exact root its square as in `PAYMENT` §1 (`(r,2p)=1`). The only possible such admissible output `(s,m)` is the original one. This remains true if changing trace orientation after each admissible odd return. No conclusion for words that change the conic at a non-packet or multiply by arbitrary units of the Pell order.
 
 *Proof.* The entire group gives consecutive pairs, in either order, in
 
@@ -59,7 +59,9 @@ At any first coordinate t the two neighbor products minus 1 multiply to `Φ₁�
 * At `W=p f` the central pair is s,k. Reversing it preserves W but cannot use the same f: `k+1=(s+1)(m+pΦ₁₀(s))/(ms)` has 2-valuation at least `v₂(s+1)+2` since `Φ₁₀(s)≡1 mod 4`. Hence `(k⁵+1)/f` is even. For either central t, going to the *outer* neighbor gives `W'=Φ₁₀(t)/(p f)`; only the interpretation `m'=p W'` has the right p-valuation, but this is nonintegral at 2 since t is odd and f even.
 * At `W=m/p` the other neighbor of s gives `W'=p Φ₁₀(s)/m`, of valuation +1 at p. So this neighbor `(1+W')/s` is a p-unit and even at 2. It cannot itself be a first coordinate. As second coordinate it would require `f'=Φ₁₀(s)/m`, a 2-unit instead of an even integer. ∎
 
-Thus the issue is not failing to find a sufficiently long word in these elementary transformations. For a fixed admissible conic its Vieta step has eigenvalue with a p-adic pole; it is **not** the integral norm-one unit used to switch cones in `PAYMENT`.
+**Even returns are real (Opus R1 correction).** At `p=2689,s=17,m=7171`, `Φ₁₀(s)/m=11`; `u₋₁=1740`, taking the outer neighbor yields `m''=832826978351`. It has exact denominator `1740⁴=2⁸3⁴5⁴29⁴`, so is not an allowed cap. This counterexample to dropping oddness was found by the reviewer, who separately saw 167 even returns on 2093 seeds. I replay the example in §8, not that search. The same reviewer independently checked the dual seed at 2689 with `L=280481/2689` (a hard class).
+
+Thus the issue for odd-to-odd returns without an intervening change of carrier parity is not failing to find a sufficiently long word in these elementary transformations. For a fixed admissible conic its Vieta step has eigenvalue with a p-adic pole; it is **not** the integral norm-one unit used to switch cones in `PAYMENT`.
 
 ## 5. What can still be varied
 
@@ -69,11 +71,11 @@ Indeed, the 2-adic test gives nonsquare positive discriminant. Center at `s=k=�
 
 Use `m=p(sk−1)`, `f=(s+1)(s k'−1)/p`, `k'=(L−2)s+1−k`; their product is `s⁵+1`. The fixed rational polynomial denominators in `s,pk` allow preserving integrality and congruences of m and f, `4|pk`, oddness of s and `p∤sm`. Thus `K=s(pk)/4` works provided `(s,pk/4)=1`. Any common odd prime outside the denominators and p must divide the numerator of `L−1` by the trace equation; preserve the seed modulo those finitely many primes too. This proves admissibility, including **exact** root `s²`. To obtain unbounded L take the sequence on one fixed conic of z86 C with `m≍s³`; in the dual orientation `k≍s²` and `L≍s`. Only the *initial* supply invokes H. Distinct L need not be distinct quadratic fields.
 
-**Remaining gap.** Even on this branching collection, congruences preserving the packet do not control all valuations of s. In particular switching to the inert direction ensures a nonsquare discriminant, not a prime or power-free carrier. The proof does not use H on recurrence values. A possible next test is a return through a *nonadmissible* intermediate with a changed signed ratio, for example replacing a common high-power part by a paid negative block; it must meet the equal-degree constraint of §2 if it is polynomial and on the coprime face. Another opening is the inverse p-letter with carrier pole order two at each end: now the norm degrees could both be 10 and §3 no longer forces a trace conic.
+**Remaining gap.** Even on this branching collection, congruences preserving the packet do not control all valuations of s. In particular switching to the inert direction ensures a nonsquare discriminant, not a prime or power-free carrier. The proof does not use H on recurrence values. A possible next test is a return through a *nonadmissible* intermediate with a changed signed ratio, for example replacing a common high-power part by a paid negative block; it must meet the equal-degree constraint of §2 if it is polynomial and on the coprime face. Another apparent opening is the inverse p-letter with carrier pole order two at each end: now the norm degrees could both be 10 and §3 no longer forces a trace conic. Section 7 tests this beyond the norm calculation.
 
 ## 6. Exact checks
 
-**CERTIFIED finite controls (one engine only).** From repository root run `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z87_switch.py`. For `3≤s≤401` odd it uses divisors of `s+1,Φ₁₀(s)` and takes the first coprime hit per input. On the prime lists it verifies the fractions, reduced denominator, signs, both local trace tests and 22 consecutive coordinates per orientation by integer and rational arithmetic, checking all interpretations at the two possible first coordinates. It does not evaluate the huge original C Pell terms. As a separate small-input check of the dual construction (outside the hard classes), `p=17, s=39, m=41011` has `L=71/17` on the `W=m/p` conic. On the centered `(S,J)` use the determinant-one matrix with rows `(-56,85),(-85,129)` six times. The exact return has `pk=173128861277612` and `s=6711133775079=3·103·12071·1799261` (trial division), so this **single** new carrier pays cap two, with no residual valuation condition. The seed already paid cap two.
+**CERTIFIED finite controls (one engine only).** From repository root run `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z87_switch.py`. For `3≤s≤401` odd it uses divisors of `s+1,Φ₁₀(s)` and takes the first coprime hit per input. On the prime lists it verifies the fractions, reduced denominator, signs, both local trace tests and 22 consecutive coordinates per orientation by integer and rational arithmetic, checking both interpretations at the **positive odd integral** candidates among the two possible first coordinates (even ones skipped). It does not evaluate the huge original C Pell terms. As a separate small-input check of the dual construction (outside the hard classes), `p=17, s=39, m=41011` has `L=71/17` on the `W=m/p` conic. On the centered `(S,J)` use the determinant-one matrix with rows `(-56,85),(-85,129)` six times. The exact return has `pk=173128861277612` and `s=6711133775079=3·103·12071·1799261` (trial division), so this **single** new carrier pays cap two, with no residual valuation condition. The seed already paid cap two.
 
 |Screen|Actual test|
 |---|---|
@@ -83,3 +85,102 @@ Use `m=p(sk−1)`, `f=(s+1)(s k'−1)/p`, `k'=(L−2)s+1−k`; their product is 
 |F4 primes|Hits 14/14 `star_prime_zeros`, 38/38 `gstar_zeros`, also `1009,2521,3361,21841,76441,3153419441929,6955940568721`; e.g. `(s,m)=(13,2411)` at 3361. No assertion on the restricted lines. At `577, s=29, m=2051115` the dual supply applies unconditionally with `L=11119/1731`.|
 
 **Checklist.** B1–B2: s and the discriminant need not be bounded, but `m|s⁵+1` in the class `−p mod 4s` is still tied to that actual carrier. B3–B4: neither counting integral winners nor a pigeonhole argument; the potentially infinite supply is on the relaxed surface. B5–B6: reciprocity above, no averaging in p. No pooling, sign reflection, local-to-global inference, transfer to cap zero, near-square exemption, logical or Brauer input. The first coordinate is always p-coprime in the targeted packet. No cap bound at arbitrary p is obtained.
+
+## 7. Round two: the inverse p-letter on a two-pole curve
+
+For the negative p-letter let `m=4K−p`, `p∤K`, `s|K`, `m f=s⁵+p`, `y=K f`, `z=py/s⁵`. Only an odd s with `(s,K/s)=1` is of interest for the original cost `s²`. Then `k=(1+f)/s` is an integer and, putting `H=4K/s`,
+
+    D=H k−s³=(H+p k)/s,       p k²+s³+D=D k s.
+
+On an algebraic curve with s of pole order two and `m,f` both of order five this gives D of order one, so a natural quadratic base change of an elliptic fibration. But the following obstruction uses *all* degree-four s maps, even if D is not specified. It is local on an actual rational point.
+
+**Local theorem.** Let a genus zero curve over ℚ with a rational point have two conjugate poles. Suppose `s,A,B` are rational functions over ℚ regular away from these poles, s has pole order two at each, and
+
+    AB=1+U,    U=C s^h,    A=B=−1 at every zero of s,
+
+where `h≥3` is an odd prime, `e=−v_p(C)=±1`. Assume A,B nonconstant. There is **no** rational point with `v_p(s)=0`, `v_p(A)=−1`. This tests the valuation of m/p itself; it does not require bounded valuations or even linkage on any other point. Thus in §3 for either p-letter, `h=5`, the first possible degree of s for an infinite family is at least six (the pole orders are equal). This still assumes `s,K,K/s,y/K` integral on infinitely many points. Finitely many sporadic hits are not ruled out.
+
+*Proof.* Norms to `ℚ(s)` now multiply to `(1+C s^h)^4`. By irreducibility as in §3 each degree is a positive even multiple of h, so both degrees are `2h`, and each of A,B has pole order h at both ends. Over a local field E of degree ≤2 over `ℚ_p` put the poles at `0,∞` in a coordinate u. All functions are Laurent polynomials. Every root of A or B over E has orbit size a multiple of h, since its s-value has valuation `−e/h` and `h∤[E:ℚ_p]`. Consequently there are at most two root radii for each. Use logs to base p, normalized `|p|=1/p`. Along the line of radii `|u|=p^r` write `H(r)` for the log Gauss norm of s (maximum over terms of log coefficient norm plus exponent times r), and `a(r),b(r)` for those of A,B. These are convex piecewise linear functions. A slope jump counts roots at that radius, by factoring and taking Gauss norms. In particular
+
+    a(r)+b(r)=max(0,e+h H(r))
+
+except possibly on a constant segment `H=−e/h`; such a segment is impossible, since constant coefficient norms have logs in `½ℤ`. For h=5 the minimum of H cannot equal `−e/h`: at a vertex of the five lines of slopes −2 to 2 its height has denominator dividing `2(i−j)` for two distinct slopes i,j. For h=3 a meeting of slopes differing by 3 can have denominator 3; this equality case is included below.
+
+**If `min H≥−e/h`**, the strict inequality case gives the degree law of §2 on this two-ended tree, with `log⁺|A|=log⁺|B|=½ log⁺|U|`. Indeed `|U|≤1` is a union of disks at the roots of s, *not containing 0*: expand each until the norm reaches 1. This happens before the radius of the disk equals the norm of its center since the entire line has log norm of U positive. The nearest-root argument of §2 works on each fixed radius (the pole factor has constant norm on smaller disks). All roots of A,B lie in those disks. Grow and merge the disks of §2 up to that line and join the attachments along it. The difference of log norms of A and B has balanced outgoing slopes at each junction, by counting zeros and poles. It vanishes on the initial disks and has slope zero on both exterior rays (equal pole orders), so vanishes throughout. Evaluate at a point outside the initial disks by the same nearest-disk argument as in §2, using its radius on the line if it is in none of the smaller branches. The law excludes the specified point. In the equality case, since H has a unique minimum, the same argument works with the minimum vertex as one additional leaf of prescribed difference zero: the norm of AB there is 1, and both norms are at least 1 by evaluation at a root of s at that radius. For clarity, at this radius a root of A or B need not lie in a disk of radius strictly smaller than the center norm grown from an s zero. Count these roots only at the minimum vertex, where no balancing is needed; point norms of A and B at this radius are both ≤1.
+
+**If `min H<−e/h`**, let `r₋<r₊` be the endpoints of the resulting open interval `I` with `H<−e/h`. On I, `a+b=0`, so both are linear with opposite slopes. If they are constant then both are zero by a root of s at the minimum. The previous balanced-tree argument on each exterior part, taking the endpoint of I at value zero, again excludes the point (on the closed interval both norms are 1). In handling an endpoint, point norms there are ≤1, as in the equality case.
+
+Otherwise, after reversing u if necessary the slope of a is h: it is nonzero, bounded by h, and congruent to h modulo h by the root orbit sizes. Since the slopes of a start at −h and end at h, **all** its jumps are to the left of or at `r₋`; all jumps of b are at or to the right of `r₊`. Thus a has no roots to the right of `r₋` and b none to the left of `r₊` (in the sense of radii). In I each root of s has the same radius `r₀` since `a(r)=h(r−r₀)`, `b(r)=−a(r)` and the functions have value −1 there. Such a radius exists at the minimum of H. In fact no root of s is elsewhere: to the right `b` could have roots, but `a(r)>0` with no roots of A, so the value of A has that same positive log norm; likewise to the left with B. Therefore
+
+    H(r)=H(r₀)+2|r−r₀|.
+
+The pole pair must split over `ℚ_p`. Otherwise local conjugation acts on the coordinate by inversion times a constant and sends the radii of roots of A and of B to themselves by the same reflection. This cannot preserve two nonempty finite sets on strictly opposite sides. Use E=`ℚ_p` and scale the sample argument to `u=1`. At `r₀`, `4r₀` is integral by the two outer lines for H, and `h r₀` integral by the line for a. Thus `r₀` is integral. At the sample, if `0>r₋`, `log|A(1)|=−h r₀` is a multiple of h, impossible. Otherwise `0≤r₋`; the sample is left of `r₀`, where s has no roots, so `H(0)=0` and necessarily `e=1`, `r₋=1/(2h)` (use the line of slope −2). All jumps of a are now at `r₋` by `a+b=max(0,e+h H)`. Consequently
+
+    log|A(1)|=a(0)=2h r₋−h r₀=1−h r₀,
+
+which could equal 1 only at `r₀=0`, contrary to `r₀>r₋`. ∎
+
+**Allowing a nonintegral ratio does change the polynomial problem.** A genuine rational identity on the equal-degree escape of §2 is
+
+    P=1+3u²,    a,b=P(P+6) ± 6u(P+2),    ab=P⁴+48,
+    x=p P(P+6)a/96,    y=p P(P+6)b/96,    z=p(P⁴+48)/(4P⁴).
+
+It satisfies the reciprocal equation directly, has a varying quotient y/x and generically only *one* copy of P on each integral side versus four copies in the last denominator. It fails **every** rational specialization for odd p: if `v₂(u)<0` or `>0` (including u=0), then `v₂(z)=−2`; at `v₂(u)=0`, `P≡4 mod 8` and `v₂(z)=−6`. This time it is cancellation at 2 rather than the p-adic law that must change.
+
+## 8. Cancelling the entire even part on a second return
+
+**Proposition (fixed-p transfer).** Use positive integers `s,g,t` and a hard prime p satisfying
+
+    g|Φ₁₀(s),    st=pg+1,    s≡5 mod 8,    t≡768 mod 1024,
+    (t,s−1)=4,    (s,t−1)=1.
+
+Write `k=s(t+1)−1`, `w=k/4`. There is a chain of three exact rational payments, changing trace orientation in the middle:
+
+|quintic base b|m|`f=(b⁵+1)/m`|reduced denominator of z|
+|---|---|---|---|
+|s|`Φ₁₀(s)/g`|`(s+1)g`|`s⁴`|
+|t|`Φ₁₀(t)/g`|`(t+1)g`|`t⁴` — not allowed|
+|k|`s Φ₁₀(k)/g`|`(t+1)g`|`w⁴`, **odd**|
+
+In each row `x=(p+m)/4`, `y=p x f`, `z=y/b⁵`. In particular the **odd carrier w** in the last row has root `w²` and actual cap `2 max v_ℓ(w)`. The last ratio is `2¹⁰ w⁵`, not `w⁵`: the 2-digit is paid *inside* the ordinary budget. We neither require nor count an even-root relaxation.
+
+*Proof.* The first switch uses the edge `st−1=p g`, so the outer neighbor on either side has product minus one `Φ₁₀(s)/(p g)` resp. `Φ₁₀(t)/(p g)` by §4; it is the `W=m/p` orientation. At t change to `W=p f_t` and reverse the pair: `tk−1=(t+1)(st−1)`. These are exact Vieta moves, not a Pell power. The three m and f follow since `k+1=s(t+1)`. Indeed g is odd, coprime to s,t and divides `Φ₁₀(t),Φ₁₀(k)` by reciprocity of the polynomial and `k≡s mod g`. Also `g≡−1 mod 8`. None of `s,t,k` is divisible by p (`st≡tk≡1 mod p`). None of the m can be divisible by p. Indeed `4s|p+m_s` below gives `m_s≡3 mod 4`; thus `(s/m_s)=−1` by `s⁵≡−1 mod m_s`, and `(s/p)=(s/m_s)` by reciprocity and `m_s≡−p mod s`. This does **not** assume `p∤m_s`. Consequently `p∤s⁵+1` since `p≡1 mod 4`. The same nondivisibility follows for t and k since `st≡1` and `k≡s mod p`.
+
+For the first two rows, `4x/b=(c−1+b−b²+b³)/g` with `(b,c)=(s,t),(t,s)`. The numerator is divisible by g (multiply by b), and by 4, by the congruences. This quotient divided by 4 is coprime to b at odd primes by the two gcd conditions. For t it is odd since `s−1≡4 mod 8`. Also `f` is prime to b. Thus the exact denominators are `s⁴,t⁴` respectively. For the third row
+
+    x/k=(k⁴+t)/(4(t+1)g).
+
+The numerator is divisible by `(t+1)g` from `tk−1=p f` and `k⁵+1=m f` (k is a unit modulo f). No odd prime of k divides `x/k` since `(k,t)=(s−1,t)=4`. Now `k≡4 mod 8`, so `k⁴≡256 mod 1024` and `k⁴+t≡0 mod 1024`. Hence `v₂(x)≥2+10−2=10=5v₂(k)`; the endpoints of the 2-budget **include equality**. This checks every valuation, and `w|y` holds. ∎
+
+**Corollary (PROVED rel. fixed-AP PNT and Brun–Titchmarsh).** For every n≥2 there are infinitely many hard primes p, in fact a positive lower proportion of primes for each fixed n, with an input packet of cap at least `2n` for which this particular return pays cap **two**. This concerns the packets, *not* large values of the optimum e*. The starting carrier can be fixed in terms of n.
+
+Fix `g=71`, take a positive s with `s≡117 mod 8·5·7·71`, `s≡0 mod 3^n` by CRT; `71|Φ₁₀(117)`. Choose t by
+
+    t≡768 mod 1024,      st≡1 mod 71,      st≡72 mod 35,
+    t≡2 mod ℓ for every odd prime ℓ|s(s−1).
+
+These are compatible since s is neither 0 nor 1 at `5,7,71`. They force the gcd conditions, and `p=(st−1)/71` is an integer `1 mod 840` (at 3 use `3|s`). At 71 lift the congruence modulo `71²` to keep p a unit. The resulting affine form p in the progression parameter is primitive: at the other prescribed primes this follows from the displayed choices; the step contains no other primes. And `w=(71p+s)/4` is odd and a unit at every odd prime of the progression step: at 71 use s, at 5 and 7 use `71+s`, and at primes of `s(s−1)` use `s(t+1)−1`. Thus p can be taken prime with w squarefree. Explicitly, at every remaining odd prime q the joint condition prime p and `q²∤w` loses at most `1/φ(q²)` of the p-unit classes, a positive limiting product for fixed cutoffs by PNT in progressions. For primes p up to X, the tail from `Y<q≤X^.2` costs `O_s(X/(Y log X))` by Brun–Titchmarsh (one residue modulo `q²`); larger squares cost `O_s(X^.8+√X)` by counting terms, since `w≪_s X`. Let Y be sufficiently large after fixing s. The proposition now gives the claimed cap drop. ∎
+
+**Arbitrarily large cancellation, including odd primes.** In the proposition one may replace `(t,s−1)=4` by `(t,s−1)=4d` and `d⁴|t` for odd d, and take `w=k/(4d)`. At each `ℓ^a∥d` one has `v_ℓ(s−1)=v_ℓ(k)=a` and `ℓ∤g` by `st=pg+1`. The intermediate denominator is now `t⁴/d` by the displayed formula for `4x/t` (its numerator has valuation a), still not allowed. The final quotient `x/k` contains `ℓ^(4a)` from `k⁴+t`, whether or not the two terms cancel further. All other odd primes of k are coprime to t as before. Thus **every** prime in `4d` has been fully paid, with final denominator exactly `w⁴`.
+
+The progression proof still works with *any prescribed* d coprime to `2·3·5·7·71`: add `s≡1+d mod d²`, and at primes of d replace `t≡2` by `t≡0 mod d⁴` (impose this last condition once on the block). Both p and w are units there by construction, and w remains integral affine in the progression parameter. Equivalently for the sieve, `4d w=71p+s`, with `4d` invertible at all unprescribed primes. Thus one may simultaneously demand arbitrarily high initial cap and arbitrarily high valuations actually erased from the new quintic base, while still obtaining cap two. No growth rate in d or n is asserted.
+
+**Checks and scope.** `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z87_switch_even.py` (one engine; run separately from §6). This independently replays the reviewer's 2689 even example, not their full census. The new hard-prime tests are `(p,s,g)=(110881,29,31),(12103561,117,71)`. The second starts with `s=3²·13` at cap four, goes through `t=7344896`, and ends with `k=859352948`, `w=41·109·48073` (trial division), `v₂(x)=10` exactly, cap two. It also tests `p=2359316048161,s=77,g=31,d=19`, where `t=949854512896`, `w=3·320784199531` and both 2 and 19 disappear. It checks all fractions and denominator identities. Separately it evaluates the mixed identity at `u=i/j`, `|i|≤23,1≤j≤18`; direct inverse-letter packets for odd `3≤s≤99` exist at all 14 star controls plus 2689 and 3361 (none in this box at 2521), checking D and the reduced cost; no conflict with §7's curve theorem.
+
+F1–F4 of §6 still apply: the first return uses `4t|p+m_t`, and the second consumes a full 2-digit budget specific to division by four (the equality example would lose one copy if divided by eight). No composite or restricted-line assertion. The progression supply chooses p only after s; it cannot force the return at prescribed p. At fixed p the missing seed condition includes `g|Φ₁₀(s)` and `s|pg+1` together with the stated 2-adic digits; even obtaining such a seed would not guarantee squarefree w by the progression sieve. No use of H on recurrences or of finite prime avoidance in lieu of squarefreeness.
+
+## 9. Paying after cancellation at the *same* window
+
+**Exact test and size gap.** Start from a §1 packet, s odd. Write `u=pK/s` (coprime to s). Retain one paid copy of s, replace the root `s²` by a divisor r, put `H=s²/r`, and allow *any* paid signed factor `U/V` off s: `UVw=u`, `U,V` coprime. The targeted ratio `y/z=s r² U/V` succeeds exactly for
+
+    m | U−V H².
+
+Indeed `m|s⁵+1` and `(m,H)=1` identify this with `m|s r² U+V`. Take `y=pK(s r² U+V)/(mV)`, `z=yV/(s r² U)`; since `U|u/V`, these give integral y and **exact** denominator `r²` of z (the numerator `s r² U+V` is a unit at every prime of s). Thus `rad(r)|y`. `V>1` coprime to p makes `y/K` nonintegral. There is no assumption of independence of the factors of u.
+
+For *any* sequence of z86 C packets at fixed p with `m≍s³`, every successful strict cancellation (`H>1`) of this type has
+
+    s^(3/4) ≪ r ≪ s.
+
+Constants may depend on p and the comparability bounds. Indeed `u≍s²=o(m)`, so `V H²≥m`: equality `U=V H²` is excluded by coprimality with s. If `p²H²≥m` the upper bound follows at once. Otherwise use `4su=p(p+m)` to obtain `m|4s w U²−p² H²`. The difference is odd, not zero, so `4s w U²≥m`. This gives `U/V≥m/(4su)≫1`, hence `V≪s` and `H²≫s²`. For the lower bound we can assume `p² r²<m/2`; now `m|4w V²+p²r²` by multiplying `s r² U+V` by `4w V`. Thus `V/U≥m/(8u)≫s`, `U≪√s`, and `s r² U≥m−V≫m` gives the result. In particular removing only a small repeated-prime defect cannot work in this box. A bounded cap can still have a composite root in the displayed interval; this is not a bound on the actual maximum valuation. Changing the first coordinate as in §8 escapes the test entirely.
+
+**Actual mixed returns** (same §8 replay). On the numerator-eight control prime `10773657233` at numerator four, exhaustive search over the paid factors for `s=27,m=271` found `r=9,U/V=499/4`, lowering cap six to two. At hard `p=359125552801≡1 mod 840`, `s=117,m=2616911`, `r=39,U/V=2863313/2` gives cap **one** rather than four (`z=18740278888361018284/1521`). This one was planted by choosing U modulo m first, then `p=4sUV·134−m` prime. The script rechecks the individual certificates by trial division and exact fractions, not the discovery searches. Neither example presumes an allowed even denominator. Both have genuinely nonintegral y/K. The large-s asymptotic gap is not applied in these finite tests.
