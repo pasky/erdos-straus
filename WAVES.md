@@ -11,6 +11,14 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z94 (2026-12-12 UTC): mixed divisor tests and four-term perturbations
+`+` PROVED (`notes/z94/SIMULTANEOUS.md` §§3,5,7, rel. §0 inputs): a hypothetical exception with `(p/11)=−1` faces two individual Type II tests with a shared factor 55. For moving mixed pairs the §5 shared divisor j being prime suffices for Type II; a single §7 exchange can pay only at `z<8e²t³` in the stated translation range.
+`+` PROVED (`notes/z94/STANDARD.md` §2, elementary): fix prime `p≡1 (4)` and `1≤m≤p`. For all but at most `p^{2+o(1)}` primes `Q>100p²`, every four-unit expansion of `4/p+1/(mQ)` contains `mQ`; deletion gives ES(p). No exceptions for `Q>9p⁸/m`. No source of expansions.
+`−` CERTIFIED (independent Opus replays): no positive reduced pairs at 3361 or 76441 (`SIMULTANEOUS` §6); all 27 first-split endpoints fail at 11929129 (`STANDARD` §6, two implementations sharing SymPy). Assessment: `notes/z94/UNORTHODOX.md` §2 finite-field and geometry attempts NULL; overclaims withdrawn.
+`−` PROVED (`STANDARD` §8, rel. Dirichlet, ET 1.9 and sterile-line inputs via z86 `WILD` §4): along soluble hard primes with fixed prime least nonresidue q=73 or q≥83, arbitrarily many negative-content pairs with nontrivial square defect beat every paid pair in harmonic gap, even with content-constrained rounding.
+`→` No pointwise supply, no standard-conjecture implication, no change to the headline targets. ES open.
+`R` Six Opus hostile reports on Astra work and one Astra report on Opus work (`data/z94/xreview/REVIEW_*`); scope and dependency fixes applied. Export consistency: Opus ACCEPT WITH ONE SMALL FIX (`data/z94/xreview/EXPORT_OPUS.md`), applied.
+
 ### z93 (2026-12-12 UTC): asymmetric negative words and the central digit cost
 `+` RECORD (repository comparison, PROVED rel. inputs in `STATUS.md` §1B; `notes/z93/GLUE.md` §§9–11). At all large primes `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p`, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Both coefficients are 7/8 of z86's; neither uses pointwise Zaremba.
 `+` PROVED (same sources): at `p≡1 (4)` uniformly over odd prime nonresidues q as `q→∞`, `λ(p)≤(165/(4π²)+o(1)) log q log₂ q`. The iterated logarithm remains.
