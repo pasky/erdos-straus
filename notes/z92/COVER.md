@@ -1,7 +1,9 @@
+# COVER — two endpoint tests for one prime
+
 ## §0
-Result: The first negative layer can fail; even simultaneous coverage in large reductions of the actual divisor boxes need not lift over arbitrarily long initial segments. Label: PROVED (example, §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below)
+Result: The first negative layer can fail; projected boxes need not lift over arbitrarily long initial segments; three line capacities on actual convergents can all fail to detect the endpoints at 977209. Label: CERTIFIED (§1 example, Python trial division and Euler's criterion, independent SymPy replay in Opus review); PROVED (§1 and §5 algebra, Legendre's criterion; §3 rel. Mertens); CONDITIONAL on Dickson (§2 construction, relative inputs below); EVIDENCE (§5 computation)
 Scope: A stress test for a pointwise proof, not a prime failure of ES, U₇ or the good-word conjecture; no upper height bound for the primes constructed.
-Review: none
+Review: cross-model (§§1–4 at e4d858249, `data/z92/xreview/REVIEW_COVER_OPUS.md`, ACCEPT WITH MINOR FIXES, applied; §5 onward none)
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -19,7 +21,7 @@ This fails at 908041 ≡1 mod 840. For k=1,2,3,4 the prime supports, listing p+k
 
 Try *all* layers; test whether full generation and coverage modulo every substantially smaller divisor can force either an exact −1 or a hit somewhere nearby. The relevant ET windows for k≡3 mod 4 are X=(p+k)/4 and Y=(kp+1)/4. Write B(Z;k)={a/b mod k : a,b|Z}; these are precisely products of the primes of Z with arbitrary integer exponents in [−v,v] for v their multiplicity. −1 in B(X;k) or B(Y;k) suffices for ES; −1 in B(pX;k) is **equivalent** to a solution containing X (`notes/z84/SUMPROD_EXPAND.md` §1). On a finite strip even the following is consistent.
 
-**Proposition (CONDITIONAL on Dickson for linear forms, rel. Dirichlet, `Z66_UCOVER.md` Thm T, ET Prop. 1.9 as used in `notes/z86/WILD.md` §4).** There exist a fixed least nonresidue q, a constant K, and δ(k)→0 such that for every T>K there are arbitrarily large hard primes p with this q and:
+**Proposition (CONDITIONAL on Dickson for linear forms, rel. Dirichlet, `Z66_UCOVER.md` Thm T, ET Prop. 1.9 as used in `notes/z86/WILD.md` §4).** There exist a fixed least nonresidue q (Thm T threshold not computed), a constant K depending on the profile below, and positive δ(k)→0 such that for every T>K there are arbitrarily large hard primes p with this q and:
 
 * no hits in any of the three boxes above for 3≤k≤T, k≡3 mod 4; no f hits of either type from §1 for any k≤T; no word p=xyz−x−z with min(x,y,z)≤T and one of x,y,z,xy−1,yz−1 divisible by 4 (this includes every U₇ word with a letter ≤T);
 * for every K≤k≤T and **every** coprime pair ts=k, B(N(t,s);k) generates the entire unit group, has size ≥k^{1−δ(k)}, and projects onto all units mod h for every h|k with h≤k^{1−δ(k)}. For X,Y the same assertions hold *after* removing the factor 4.
@@ -61,9 +63,9 @@ and the analogous bound for the number of ordinary divisor residues has log 2 in
 
 This proves the claim; v+1≤2^v handles the ordinary box. For the consequence use φ(h)=h^{1−o(1)}.
 
-**Interpretation (Assessment).** The §2 construction decorates the sterile-profile argument of `notes/z86/WILD.md` §4 with full generators and high-resolution projections at *every* large row of the finite strip, unlike a split-only square mimic (`Z62_INVERSE.md` Prop 4), a bounded-shift word cascade (`Z68_U7O.md` Prop K), or a selected forced window (`notes/z84/BUDGET_MULTI.md`). Thus coverage in all those projections does not suffice, even given the first negative layer and both ET orientations. §3 rules out blindly extending this particular configuration to power-sized rows. It does **not** go in the direction ‘failure implies large boxes’: the actual hits may be isolated, and almost all large rows can be very sparse even at soluble p. The open step must exploit scarcity or individual residues, not assume all rows look like §2. In particular neither compactness of the profiles nor the height inequality gives the desired existential conclusion.
+**Interpretation (Assessment).** The §2 construction decorates the sterile-profile argument of `notes/z86/WILD.md` §4 with full generators and high-resolution projections at *every* large row of the finite strip, unlike a split-only square mimic (`Z62_INVERSE.md` Prop 4), a bounded-shift word cascade (`Z68_U7O.md` Prop K), or a selected forced window (`notes/z84/BUDGET_MULTI.md`). Prior low-cut saturation: `notes/z90/BRIDGE.md` §17, rel. Dirichlet GRH as in z84, PNT and divisor bound, obtains tagged equidistribution on all small cuts of many individual rows at a prescribed prime. See also `notes/z84/CAP_TO_ZERO.md` §6 on allocating factors to a composite root, and `notes/z86/PAYMENT.md` A on every-level prefix failure. The distinction here is simultaneous coverage up to near-full modulus (not h=k) at **every** large row of one finite strip, even given the first negative layer and both ET orientations. §3 rules out blindly extending this particular configuration to power-sized rows. It does **not** go in the direction ‘failure implies large boxes’: the actual hits may be isolated, and almost all large rows can be very sparse even at soluble p. The open step must exploit scarcity or individual residues, not assume all rows look like §2. In particular neither compactness of the profiles nor the height inequality gives the desired existential conclusion.
 
-**Next attack.** On each fixed input try a two-endpoint inequality on the actual reduced fractions b/t above p/f, not another statement about large boxes. When f>2ts, b/t is a continued-fraction convergent since b/t−p/f=s/(tf) (coprimality from fb=tp+s). Here f can be as large as order p². For f≡3 mod 4 mark (−1−f)/4 mod ts on the interval [0,(p−1)/4]. ES follows if either endpoint is marked in any row. Seek control of the two boundary jumps together, using the determinant separation in §3 to account for overlapping interior marks. No such inequality is claimed.
+§5 tests the two actual endpoint jumps together.
 
 ## 4. Checks
 
@@ -95,3 +97,57 @@ for k in range(1,6):
         if neg: assert {d%5 for d in D}=={1,2,3}
 PY
 ```
+
+## 5. R1b: the three jump budgets
+
+`notes/z84/GEOM_LATTICE.md` §5 already gives the exact complementary-tail condition at j=1. `notes/z86/WILD.md` §6 and `Z68_SIGN.md` §§2–3 warn that cuts of one word need not be independent, and a short contraction needs an exact integer defect. `BRAINSTORM/farey_ford_cf.md`, `farey_chain_frieze.md` there, and `notes/z83/ES_JUGULAR.md` C (including the semiconvergent gate) rule out treating a Farey size bound or a fixed formal selector as enough. Here both the rational target and the length of the list vary, but p never does.
+
+Take all positive b,t,s,d with (t,s)=1,
+
+    4sbtd=pt+jb+s,   1≤j≤p,   f=4std−j>2st.
+
+Impose separately j≡1 mod 4. Set N=(p−1)/4, a=(j−1)/4, and k=4sbd−p, u=4btd−1. The identities
+
+    fb=pt+s,    kt=s+jb,    us=pt+jb
+
+give s≤p(t+b)/(4bt−1)≤2p/3 (3(t+b)≤8bt−2). Thus p∤b, by fb=pt+s. They also imply (b,t)=(b,s)=1 since a common factor of b,t divides s, and a common factor of b,s divides pt. Hence b/t is an upper regular convergent to p/f since b/t−p/f=s/(tf)<1/(2t²). No converse on all regular convergents or semiconvergents is needed. Either a=0 or a=N gives ES by §1. The three budgets keep repeated slopes; an occurrence is a tuple, not a rational value.
+
+* D: hold f,t,s (thus b), vary d. The period of a is ts, with j≤p.
+* U: hold b,t,d (thus the actual slope), vary f. Here j=uf−4dpt², s=fb−pt; f advances by 4, a by u. Clip by (2tb−1)j<(4d−2)pt², precisely f>2st.
+* K: hold s,b,d, vary t. When (p,b)=1 the congruence pt≡−s mod b fixes t mod b; f≡3 mod 4 refines to mod 4b. Thus a advances by k. Clip by (2sb−p)j<(4d−2)s², precisely f>2st.
+
+Let M be the largest allowed a including the clip and a≤N; drop empty ranges. The number J of jumps on a line of period h satisfies
+
+    number of endpoint jumps ≥ J − ceil(min(M,N−1)/h).
+
+Indeed the interior positions lie in [1,min(M,N−1)] in one class. For full M=N a strict overflow can occur only when h|N or h|N−1 (compare ceil((N+1)/h) with ceil((N−1)/h)). At M<N one needs h|M. For example D actually overflows at 2521: (j,b,t,s,d)=(1,159,7,2,2), h=14, J=46, capacity 45. But at p=174169≡289 mod 840 **not even one** of the three slices overflows, including clipped capacities, although 72 first and 81 second endpoint records survive. This first comparison uses the unfiltered count allowing nonprimitive interior jumps against the correspondingly unfiltered capacity.
+
+**Why one chart needs sharpening (PROVED).** Full-range U with the unfiltered capacity cannot itself overflow at any hard prime p>7. For u|N, p≡1 mod u, so either endpoint would require u|t+b, impossible since u>t+b. For u|N−1 we have p≡5 mod u, (u,p)=1 (u≡3 mod 4 cannot divide 5); j=p is ruled out the same way. At j=1 one needs u|5t+b. Then (4bd−5)t≤b+1 forces b(4d−1)≤6. The pair (b,d)=(1,1) gives u|9 and hence u=3, impossible since p≡1 mod 3. The pair (1,2) gives 3t≤2; (2,1) forces t=1,u=7,p≡5 mod 7 outside the hard classes. This uses the actual slope period, not an expectation over p.
+
+**A selective occupancy inequality (PROVED, elementary).** Charge *only* primitive jumps and count how many interior slots could in principle be primitive. Write m=1,t,s respectively on D,U,K. On a U line meeting the primitive records, (b,t)=1 and (s,t)=(fb,t)=(f,t)=(j,t). On a K line meeting the primitive records, (s,b)=1, (k,s)=1 and (s,t)=(s,j) by kt=s+jb. Therefore the exact unit filter is (4a+1,m)=1. Let I=min(M,N−1) and write
+
+    C(h,m,I) = max over r mod h of #{1≤a≤I : a≡r mod h, (4a+1,m)=1}.
+
+For *any* finite set of such lines with J_L now counting the actual primitive records, and any nonnegative weights w_L whose sum through each record is at most 1,
+
+    #endpoint records ≥ Σ_L w_L ( J_L − C(h_L,m_L,I_L) )₊ .
+
+Proof: on each line delete endpoints and apply the definition of C to the surviving class; charge endpoint records by the weights. This allows overlapping lines but makes no disjointness claim for denominators or rational values. Distinct visits to the same reduced slope b/t occur on different U lines as d varies and at different f on a single U line. No extension at negative f is counted: for U the equations give s=(pt+jb)/u>0, f=(pt+s)/b>0; for K they give t=(s+jb)/k>0, f=(pt+s)/b>0. For D the increase is in positive d=(f+j)/(4st). Conversely starting at any record, all integral steps indicated above in the clipped range are genuine apart from the stated primitive filter. For instance on K increasing a by k changes t by 4b and f by 4p, and on U increasing a by u changes f by 4 and s by 4b. Thus the budgets use actual jumps rather than a volume approximation.
+
+**Pressure test (EVIDENCE, exact single-engine computations).** The unit inequality now succeeds at 174169: on K with (s,b,d)=(19,4,573), k=23, M=N=43542, J=1795, C=1794. Here the primitive phase of a=0 starts at t=1, f=43547. The filtering really matters. However at **977209** no line in any orientation exceeds even its unit budget. The weight inequality therefore has zero right-hand side for *every* choice of admissible weights there. This is not a scalable counterexample or a bound on the actual count of ES solutions.
+
+|p|primitive j=1 before/after CF cut|primitive j=p before/after CF cut|unfiltered overflowing orientations (clipped)|unit overflowing orientations|
+|---:|---:|---:|---|---|
+|2521|6/6|12/10|D|D|
+|3361|4/4|26/22|D,K|D,K|
+|174169|72/72|108/81|none|K|
+|977209|82/82|140/109|none|none|
+|1083289|78/78|136/107|none|none|
+
+**Exhaustion.** A line not meeting an endpoint cannot overflow. To get all endpoint records with their lines, at j=1 use k≤s+b≤2sb≤2sbd, implying X=sbd≤p/2. At j=p first impose b≤t by symmetry, so 4sbd=p+(s+pb)/t≤2p+s≤2p+X, giving X≤2p/3. Restore both orders *before* imposing f>2st. This operation preserves primitivity by the pairwise coprimality above (the argument used no CF bound). Both have X>p/4. The code tries every X through 3p/4, splits into s,b,d and tests t=(s+jb)/k. For each endpoint incidence it then counts along the arithmetic progression through it. The unfiltered count is 1+⌊(j−1)/(4h)⌋+⌊(M−a)/h⌋. The unit maximum is truncated once it reaches the actual count, which does not affect the positive part. Incidence totals are not distinct-line counts. Storage for the bounded sieve of divisor lists is O(p log p) references, reused within one input; the final cap-check table is bounded by 4096 cache entries.
+
+```sh
+ulimit -v 1000000; timeout 180 uv run --offline --no-project python scripts/z92_cover_budget.py 2521 3361 174169 977209 1083289
+```
+
+**Gap and next attack (Assessment).** All variations retain both slots j=1,p, hence the factor 4 and T1. None asserts that a positive frequency of interior jumps gives one endpoint. Large unfiltered counts for h≪N spend essentially the same N/h main term in capacity. The unit comparison probes a discrepancy of order one; it does not infer a lower bound from a count averaged over inputs. §4 still applies. What was relaxed is the **common phase**: for fixed k and X=(p+k)/4 all K lines arise by splitting the *same* X=sbd. Their costs obey j≡−s/b mod k, and hence phases from different splits multiply and invert with prescribed signs. A next test is to maximize their combined primitive counts over one multiplicative phase assignment respecting those identities, not to maximize each independently. It would have to use only partial information on the assignment: fixing the residues of all primes of X individually just retests the box.
