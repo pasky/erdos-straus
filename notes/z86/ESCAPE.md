@@ -1,5 +1,5 @@
 ## §0
-Result: Ranked defect factors escape three least-correction traps including 229849 (finite, even with word stops only); a different, unbounded-width search has a polynomial peak bound and simultaneous traps on ≫ R/log^{3/2}R ES-soluble primes p≡1 (840) in (R,2R], without Schinzel H.            Label: PROVED (elementary peak bound; supply rel. BV, semilinear and Selberg sieves, Mertens and the z79 almost-all result; elementary §7 prefix with eventual applicability rel. Burgess–Vinogradov); CERTIFIED finite tests (one engine each, §§6–8)
+Result: Ranked defect factors escape three least-correction traps including 229849 (finite, even with word stops only); a different, unbounded-width search has a polynomial peak bound and simultaneous traps on ≫ R/log^{3/2}R ES-soluble primes p≡1 (840) in (R,2R], without Schinzel H.            Label: PROVED (elementary peak bound; supply rel. BV, semilinear and Selberg sieves, Mertens and the z79 almost-all result; elementary §7 prefix with eventual applicability rel. Burgess–Vinogradov); CERTIFIED finite tests (lane engines plus scoped Opus replays, §§6–8)
 Scope: Full 4/p as exit test in the unbounded search. Widths 2+u from sparse catalogs with restricted collisions and divisibility chains at high targets (§2); **one singleton plus repeated equal terms** per edge. Not arbitrary partitions, not a trap for arbitrary failed-state rules, not a resolution of ES.
 Review: cross-model (`data/z86/xreview/REVIEW_ESCAPE_OPUS.md`, scope and independent replay ranges §§4–6)
 Triage: BARRIER-SCOPED; METHOD-CX (§1); NULL (§§7–8)
@@ -141,7 +141,7 @@ Here factors `τ(N²), (Q/φ(Q))²` and the small-prime losses on G are all `N^{
 
 **Scope.** The pointwise computations keep p fixed; the lower sieve produces *method failures* at many primes only. No average is used to infer ES at an individual prime. Neither sign, subgroup generation nor an abundance of large reachable states supplies the class in (4). The peak argument is independent of congruence traps; the later sparse-list argument does require the stated selection rules. The two searches are separate, not free to intermix their moves. A useful next test would allow unequal groups of repeated terms, where the parent for a fixed label need no longer be unique; any proposed descent must handle the two-step common-multiple construction without calling connectivity itself an exit.
 
-**Replay (CERTIFIED finite computations, one lane engine per rule; Opus replayed all files, independently checked all 46 fan outcomes and three §1 trap counts, rank and square searches on 12 primes and 307 output identities; see review §5).** From repo root:
+**Replay (CERTIFIED finite computations, one lane engine per rule; Opus replayed all files, independently checked all 46 fan outcomes and three §1 trap counts, rank and square searches on 12 primes and 307 output identities; see review §§4–5).** From repo root:
 
 ```
 ulimit -v 2500000
