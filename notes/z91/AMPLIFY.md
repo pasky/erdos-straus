@@ -1,7 +1,7 @@
 ## §0
-Result: The §13 product re-encodes absence of negative diagonal hits; §14's obstruction requires odd g. Common-shift rigidity (§§15–16) transmits floor constraints across rows at 3361, not a general hit. Canonical prices contract in geometric mean but large prime-power deficits can recur across ≫log p pairwise coprime levels even at soluble inputs (§§11–12). The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, fundamental lemma, ET Prop. 1.7, `DEDEKIND_ES.md` Thm 4.5/Cor. 4.6, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (one-engine test)
+Result: The order-(p−1) moment is evaluable without identifying hits via Bernoulli and Lucas arithmetic, also from even moments through (p−1)/2; no strict positivity (§§17–19). The §13 product re-encodes absence of negative diagonal hits; §14's obstruction requires odd g. Common-shift rigidity (§§15–16) transmits floor constraints across rows at 3361, not a general hit. Canonical prices contract in geometric mean but large prime-power deficits can recur across ≫log p pairwise coprime levels even at soluble inputs (§§11–12). The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, fundamental lemma, ET Prop. 1.7, `DEDEKIND_ES.md` Thm 4.5/Cor. 4.6, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (one-engine test)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2_OPUS.md` §§11–12 through 0144aa2c5; §11 replayed, no rough-regime computation in §12. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2B_OPUS.md` §§13–14 through 7f27c0d17, independent replay. §§15–16 unreviewed.)
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2_OPUS.md` §§11–12 through 0144aa2c5; §11 replayed, no rough-regime computation in §12. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2B_OPUS.md` §§13–14 through 7f27c0d17, independent replay. §§15–19 unreviewed.)
 Triage: NULL
 STATUS delta: none
 
@@ -350,3 +350,69 @@ where brackets denote representatives in `[0,p)`. These are necessary because (1
 Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B -m scripts.z91_amplify_shift)`. The replay uses **no Fermat quotient evaluations as inputs**. To build an affine origin, write `λ=Q′(2)`. For `w=[2r]_p`, `Q′(w)−Q′(r)=λ+1[w odd]/w` by reflection and the ordinary product rule. The doubling cycle of 1 fixes λ (length prime to p). Propagate around every signed doubling orbit, leaving one constant per coset, and fix the sums of constants at inverse cosets from the high inverse constraints. Choose one coordinate arbitrarily where a free pair remains. Compute all g,j,k from that origin. For each nonconstant error linear form group its scalar multiples by first nonzero coefficient. For each group separately try all p values of the normalized form and remove values violating (16). At 3361, 24 directions have only one value left; their modular rank is 9. Gaussian elimination gives all predictions; the actual floor at a low row is used only to check the output. This suffices without testing combinations. At 1201 and 2521 the parameter dimensions are 1 and 0, and all actual zeros are fixed already by the linear constraints. These examples do not assert that a high-row box system always suffices for rigidity.
 
 **Viability.** Even global uniqueness with *all* multipliers is not a proof: it recovers the true table, not a reason that `Q(j)−Q(k)` must meet the specified affine value at even one negative pair. The fixed-zero criterion above would be circular as a proposed general sufficient condition if it merely requested an existing hit with a small label in H. The direct independent cancellation of §15 stops at skew symmetry. The finite high-to-low inference is stronger than the polynomial identity alone but does not overcome this second gap. F1–F4 and B1–6 as in §14: actual 4-specific output needs a negative HJ hit, no averaging or parity of the ordered solution set, no conclusion at 8, composites or on (★).
+
+## 17. R3a: evaluate the top moment without supplying any cells
+
+Use the p, N, x, y, g, j, k, z of §§13,15. Put `n=(p−1)/2`, `d=n/2`. The following computation in a degree-d polynomial algebra uses **only Bernoulli numbers and the Lucas recurrence**. The resulting integer trace counts unordered hits of the diagonal test. It is not a proof of strict positivity.
+
+**Actual arithmetic transform (PROVED).** Use `B₁=−1/2` and put
+
+    b_i=B_i/i,    b(T)=Σ_{1≤i≤p−2} b_i T^i,    B(T)=b(T)−b(1).
+
+Then `Q(r)=B(1/r)` in `F_p` on the canonical section. To see the coefficient, take `1≤i≤p−2`, set `S=Σ r^i Q(r)` over all units and choose `a^i≠1`. Write `m_r=⌊ar/p⌋`. Substituting the representatives `ar−pm_r` in S gives
+
+    (1−a^i) S = a^{i−1} Σ r^{i−1} m_r.
+
+Expanding the same substitution in `Σ r^i mod p²` shows the right side is `(a^i−1)B_i/i`: indeed `Σ r^i ≡ pB_i mod p²` by the power-sum formula, and Bernoulli numbers through index `p−2` are p-integral by their recurrence. Orthogonality now supplies all nonconstant coefficients; `Q(1)=0` fixes the constant. In particular it is essential not to replace the constant by an arbitrary parameter when computing g.
+
+**Lucas algebra (PROVED).** Let `u=1/(1+x), v=1−u`, so `x=v/u` and `w=uv`. Set
+
+    P_i(w)=u^i+v^i,  U_i(w)=(u^i−v^i)/(u−v),
+    V_i(w)=(u/v)^i+(v/u)^i.
+
+The first two have recursion `F_{i+1}=F_i−w F_{i−1}` starting `(2,1)` and `(0,1)`; the last starts `(2,1/w−2)` with recursion `V_{i+1}=(1/w−2)V_i−V_{i−1}`. For the monic normalization H of `P_n`, work in `R=F_p[w]/H`. This splits simply with one root per unordered inverse pair of N: `1+x^n=0`, w determines the unordered pair u,v, and the degree is d with leading coefficient `2(−1)^d` before normalization. Neither `u=v` nor `w=0` occurs. In R form
+
+    G=2 b(1)−Σ b_i V_i,
+    Z(S)=Σ b_i (S^i−1) U_i,   Z=Z(G),   E=1−Z^{p−1}.
+
+Pointwise G=g by §15. Moreover `x(y+1)=x+1+pg` gives `Q(y+1)−Q(x+1)=−Q(x)−g/(x+1)`. Therefore
+
+    z_x = B(gu)−B(gv)−B(u)+B(v) = (u−v) Z.
+
+Consequently the order-(p−1) moment is `n−2 Tr(E) mod p`. Here `Tr(E)=[w^{d−1}] (H′E mod H)` by Lagrange interpolation, taken in `[0,p)`; it counts exactly the unordered diagonal hits since `0≤Tr(E)≤d` as an integer count. This gives an *independent computational route*: no inverse pairs, prices, hit searches, Fermat quotient values or oracle calls are needed in that trace. It does not imply that the trace must differ from zero.
+
+**Finite check (EVIDENCE).** `(ulimit -v 900000; timeout 60 uv run --offline --no-project python -B -m scripts.z91_amplify_moment)` uses coefficient arrays and packed integer convolution through 3361. For `p=193,409,1201,2521,3361` the traces are `5,4,5,2,4`; the last three agree with the separate grid replay (§14). The normalized Z has respectively `48/48,101/102,299/300,630/630,840/840` nonzero coefficients. The cancellations in the odd moments (§15) do not recur as a visibly sparse polynomial here.
+
+## 18. Vary the multiplier, not the table
+
+Can the true top moment be obtained without even using the diagonal argument G of Z? For `1≤t<p` put `E_t=1−Z(G/t)^{p−1}` in R. Scaling the additive Fermat quotient homomorphism by `1/t` scales g to g/t, and changes the normalized test accordingly (an overall nonzero scalar does not matter). The normalization is distinguished; the reflection correction of §15 then becomes `1/(tr)` instead of `1/r`.
+
+**Progression law (PROVED).** At a root w order the labels so `x<y`. Define
+
+    D=gcd(x+1,y+1),   h=g/D,   M=⌊(p−1)D/(y+1)⌋.
+
+Here D divides g since `D|xy−1` and `D<p`. The set of t with `E_t(w)=1`, as *ordinary representatives*, is exactly
+
+    h, 2h, …, M h.
+
+Proof. At any scalar `S≠0` the test `Z(S)=0` is equality of `Q(j′(y+1))` and `Q(k′(x+1))`, where `j′=[(x+1)/S]_p` and `k′=[(y+1)/S]_p`. The arguments are congruent units mod p. Thus equality of Q means congruence mod p² by §15's carry law, hence exact equality since both products are positive and <p². Consequently `(j′,k′)=m((x+1)/D,(y+1)/D)` for some `1≤m≤M`, or equivalently `S=D/m` in the field. For `S=g/t` this means `t=mh`, with **no wrap** since `M h≤(p−1)g/(y+1)<x<p`.
+
+In particular `E_{p−1}=0` identically; the homomorphism law alone cannot force any hit. At primes `p≡1 (24)` one has the exact identity
+
+    E_1 = E_2 E_3 = 1−(Z(G/2)²−w Z(G/3)²)^{p−1}.
+
+Indeed `x≥5` since 2 and 3 are residues. If `h=1` then `M=⌊x−(x+g+1)/(y+1)⌋≥x−2≥3`. Conversely the presence of 2 and 3 forces h=1. The last equality uses that w is a nonresidue on every component. Thus the original moment can even be inferred from two other specializations by a norm and a trace, with neither hit list supplied. This is not a positivity argument: what is needed now is **nonorthogonality** of two idempotents, not separately positive traces. In the §17 replay, `Tr(E₂),Tr(E₃),Tr(E₂ E₃)` at 409 are `5,7,4`, at 577 `10,12,9`; both equalities of idempotents were checked as polynomial identities in R, not just at the level of ranks.
+
+## 19. Lower moments and the role of the constant
+
+There is another exact top-moment computation. Form `A=(1−4w)Z²` in R; `Tr(A^i)` is half the original `2i`-th moment. Compute
+
+    c₀=1,   c_k=−(Σ_{i=1}^k Tr(A^i) c_{k−i})/k,   k=1,…,d.
+
+These are Newton's identities for `det(1−T·multiplication by A)`. As all coordinates are in the base field and d<p, the degree is exactly the number of nonzero coordinates. Hence the order-(p−1) moment is **twice the largest k with c_k nonzero**, as an integer, and a zero is forced iff `c_d=0`. Only even moments through `2d=(p−1)/2` are used. The script checks this against the top-moment trace through p=577 on its panel. This avoids supplying *any* diagonal decisions but does not reduce the wanted sign to fixed order. In contrast to `notes/z90/BRIDGE.md` §14's small integer histogram reconstruction, here multiplicity is over all reciprocal orbits, with a different observable and linearly many moments.
+
+**Normalization pressure.** Change B to `B−1/2`, retaining every nonconstant Bernoulli coefficient and the reflection differences. This fails the normalization at 1 and is not multiplicative-to-additive. The evaluation using `B(Su)−B(Sv)−B(u)+B(v)` keeps exactly the same Z polynomial, but the predicted G becomes `G+1`. At **193 and 1201** both `G+1` and `Z(G+1)` are units in R (script verifies their `(p−1)`-st powers are 1). Thus no proof from the nonconstant spectrum alone that tolerates such a constant error works even on these small hard primes.
+
+Even the relation between the two idempotents does not remove that control. At any shifted scalar S nonzero at w, simultaneous zeros for `Z(S/2), Z(S/3)` require `S=2D/m₂=3D/m₃` in the field by the same equal-products argument. Since `D|g<x`, `x+1≥2D` and `y+1≥3D`, so `m₂,m₃≤M≤(p−1)/3`. Thus `3m₂=2m₃` over the integers and `Z(S)=0`. A zero-free shifted specialization consequently satisfies the intersection identity with both sides zero. This argument does **not** make the shifted G consistent with the arithmetic definition `xy=pg+1` or with all of §18's nonwrapping progressions.
+
+**Comparison and gap.** The mod-p height loss in `Z53_WILDCARD.md` §2.5 (Chevalley–Warning paragraph) and `Z63_PRECEDENT.md` F1–F3 is addressed for this test by the first p-adic digit: the equal products lie below p². No low-degree point-existence theorem applies to these growing-degree observables. `Z64_EQUIV.md` E11 concerns quotients of Fermat **curves**, not the Fermat quotient homomorphism; `Z65_LIFT.md` G/O lifts cover data, not a carry equality. The parity requirement of `Z62_PARITY.md` P0 still applies in substance: independent coefficient evaluation is not independent **nonvanishing**. Here inversion is quotiented out before taking traces, not a free-swap parity count (`Z62_PARITYF.md` §3). F1–F4 are as in §13: the 4-specific step is `DEDEKIND_ES.md` 4.5–4.6 at a prime; no positivity asserted at 8, composites or on (★). This does not average over p or assume a genus hit. I do not have a reason the exact normalized Bernoulli convolution must have `c_d=0` or `Tr(E₂ E₃)>0`.
