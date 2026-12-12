@@ -73,6 +73,8 @@ def main():
     for p in (5,13,17,29,37,41,97,193,241,409,577,3361,5569):
         a,b = test(p, True)
         print('raw+dual', p, len(a), len(b), (a+b)[:2])
+    for p in (37, 3361):
+        assert not any(list(words(p, f)) for f in range(1, p+1))
     p, f, a = 55609, 732, 2927
     m = 1 + 4*f*f*p
     print('lost', p, f, a, m//a, decode(p,f,1,a))
