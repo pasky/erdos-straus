@@ -1,6 +1,6 @@
 Result: For every sufficiently large prime p≡1 (8), ≫p^.48998 levels e have an actual prime q in (p^.49,2p^.49], (p/q)=−1, qR|p+4eb², but the A-class qR≡−1 is imposed only mod 4bW≤4T¹³ (T=p^(1/10000000)), leaving e/W≥p^.49/T²⁴ unpaid (§7). Label: PROVED rel. Dirichlet GRH, PNT, elementary square sieve, Brun–Titchmarsh, Weil, Vaughan, second derivative and Vaaler as specified in §§2,5–7; §8 cutoff extension CONDITIONAL on EPC for shifted dyadic reciprocal and inverse-square phases as specified there, using Selberg's sieve; Assessment of transfer; finite tests EVIDENCE
-Scope: §5 supplies ≍log³Q sign-compatible replacement digits at each of ≫Q/log Q eligible q, not the original digit q|p+4eb². §7 gets actual divisibility by changing sizes, without forcing 4eb|qR+1. No conditional proof of eventual ES. R2a: common-conductor support, packet and cotangent bounds PROVED (rel. PNT, Pólya–Vinogradov, and for §10's small eigenvalues Dirichlet GRH); no Rayleigh lower bound from full failure. R2b: exact joint recovery and positive-semidefinite constraint PROVED (family sizes rel. Shiu, Mertens and PNT in fixed progressions); no contradiction to the constraint. R2c: §17 arithmetic saturation PROVED rel. Dirichlet GRH, PNT and divisor bound; §18 twin masks PROVED rel. Dirichlet, prime-input version CONDITIONAL on Dickson. No global ES claim.
-Review: §§1–6 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_OPUS.md`, reviewed 799336ecb, R1–3 wording fixes incorporated); §§7–9 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R1C_OPUS.md`, reviewed f1b05e8f0, RC1 incorporated); §§10–13 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R2_OPUS.md`, reviewed 018ee817f, RS1 incorporated); R2b–c unreviewed
+Scope: §5 supplies ≍log³Q sign-compatible replacement digits at each of ≫Q/log Q eligible q, not the original digit q|p+4eb². §7 gets actual divisibility by changing sizes, without forcing 4eb|qR+1. No conditional proof of eventual ES. R2a: common-conductor support, packet and cotangent bounds PROVED (rel. PNT, Pólya–Vinogradov, and for §10's small eigenvalues Dirichlet GRH); no Rayleigh lower bound from full failure. R2b: exact joint recovery and positive-semidefinite constraint PROVED (family sizes rel. Shiu, Mertens and PNT in fixed progressions); no contradiction to the constraint. R2c: §17 arithmetic saturation PROVED rel. Dirichlet GRH, PNT and divisor bound; §18 twin masks PROVED rel. Dirichlet, prime-input version CONDITIONAL on Dickson. §19: elementary reuse, also PNT in progressions and Linnik, simultaneous two-factor packets CONDITIONAL on Dickson. §§20–21: elementary descent and tests; triangle supply CONDITIONAL on the congruent number conjecture. No global ES claim.
+Review: §§1–6 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_OPUS.md`, reviewed 799336ecb, R1–3 wording fixes incorporated); §§7–9 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R1C_OPUS.md`, reviewed f1b05e8f0, RC1 incorporated); §§10–13 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R2_OPUS.md`, reviewed 018ee817f, RS1 incorporated); §§14–16 cross-model (Opus `data/z90/xreview/REVIEW_BRIDGE_R2B_OPUS.md`, reviewed 4b12d84bb); R2c onward unreviewed
 Triage: NULL pending transfer
 STATUS delta: none
 
@@ -444,3 +444,74 @@ For nonempty J write `b_J=lcm_{i∈J} b_i`. Powers `q^a` on the J projection hav
 **Decision (Assessment).** GRH does give a substantial joint arithmetic statement about the low cuts (§17), but not the needed sign of the pooled form. Even forcing individual compatibility at every proper cut would leave a genuine one-unit effect (§18). This does not justify another analytic-error iteration on the pooled forms. The remaining substantive condition would have to connect the exceptionally few *high*-cut rows of §17 to prices in other rows. I do not have a standard theorem doing so. No reduction of ES to a standard conjecture was obtained.
 
 **R3 proposal (not a theorem).** Leave the projections. Try the dual *high-cut* family `d|p+4au²` with the actual varying prime-power prices, using Hall's marriage theorem as a precise simultaneous test. A static miss at `d≡3 (4)` means `au²∤((d+1)/4)²`. It has to charge at least one deficient prime power of `au²`. The test must first derive a nontrivial capacity on reuse of a charged prime across different prices from the original divisibility (one cannot assume disjointness). Try it on prices with a common smooth core and mutually different large parts: a divisor shared across two prices divides four times their difference, but the deficient prime need not divide that divisor. Unless these two kinds of reuse can be related this is not a Hall argument. Check JOINT before proceeding, and abandon this candidate if it repeats their charges.
+
+## 19. R3a. The Hall test reverses direction
+
+`ad3687dae:notes/z90/JOINT.md` §§4–6 bound repetition in a packet and repetition of whole left/right factors of different linear products. Here the proposed resources were instead individual prime powers ℓ^j at which `s∤C_k²`, where `C_k=(k+1)/4`, `k|p+4s`, `k≡3 (4)`. In particular they need not divide k. No unit capacity is implicit in this test.
+
+**At the prescribed input (PROVED).** Suppose even just the additive row 3 misses at `p≡1 (24)`, and put `T=(p+3)/4`. Then all its prime factors are 1 mod 3: 3∤T and a factor 2 mod 3 would pair with 1. For **every** prime ℓ≡2 mod 3 and every `t|T` put
+
+    s=ℓt,   k=(p+4s)/3,   C_k=t(T/t+ℓ)/3.
+
+Here k is integral, 3 mod 4, and the formula for C_k shows `t|C_k` and `ℓ∤C_k`. Hence **each of the τ(T) prices has the unique deficient prime power ℓ¹**. If `t≤p/(4ℓ)` these k are high but below p. Thus the absence assumption itself supplies a reuse mechanism. The right factors `f=T/t` in JOINT §6 mode II are distinct, and the complement h is always 3. This does not imply that τ(T) is large at a putative failure.
+
+**Distinct complements too (PROVED rel. PNT in fixed progressions and Linnik; final strengthening conditional on ordinary Dickson).** Fix ℓ=11. For large W take disjoint lists of `J≫W/log W` distinct primes `t_i∈(W,2W]` and `D_i∈(3W,6W]` with `D_i≡3 mod 4, D_i≡1 mod 11`. Impose
+
+    p≡1 mod 840,   p≡2 mod 11,   p≡−44t_i mod D_i,   p≡−D_i mod t_i.
+
+These are compatible unit conditions. A further coprime prime modulus in `(W⁶,2W⁶)` with digit −1 ensures `p≫W⁶`. Linnik gives a prime with `log p≪W` since the combined modulus has log `O(W)` (take J of order W/log W). At all prices `s_i=11t_i` the different labels `k_i=(p+4s_i)/D_i` satisfy `k_i≡−1 mod 4t_i`, `k_i≡2 mod 11`, so again **only 11¹** can be charged. They are distinct since any equality would force a common divisor of size ≫p/W to divide `44(t_i−t_j)`. Both sides of the factorization `p+4s_i=k_i D_i` miss the static test at 11. Neither orientation pays JOINT's moving square test either: `r=(p−1)/4+s_i`, `X_d−r=C_d−s_i` for either d, `D_i(X_{k_i}−r)−r=C_{D_i}−D_i s_i` by expansion, and these last small differences at `D_i` and after multiplication and reduction modulo r at `k_i` are nonzero of size `O(W²)` with square below r. Even after excluding the easy mixed channel, for `k_i` the mode II coefficients `B=11, m=C_{k_i}/t_i` both fail to divide `(p−1)/4`: m is ≫p/W² but would divide `1+D_i+44t_i` by subtraction. Thus unconditionally `≫log p/log log p` different such high-label demands can share a single deficient prime.
+
+**Separately**, for any fixed J one can make every selected packet miss in its entirety, with no bound on p, conditional on Dickson. Take W sufficiently large depending on J. Require each t_i to equal 2 modulo each odd prime up to `max(11,J+1)`, before choosing D_i. At t_i exclude `D_i≡44t_j mod t_i` for all j, removing only `O(J)` candidates per i. The prime supplies remain by fixed-AP PNT. In the p progression above refine p modulo `D_i²` so k_i is nonzero mod D_i. At `D_i` the other numerators `p+44t_j` are nonzero by distinctness and the t range. At 2,3,5,7 they are units (`1+44·2=89`), also at 11 and the large auxiliary modulus. At each other prime ≤J+1 pin p to a unit avoiding the single forbidden digit −88. Thus the J+1 linear forms p,k_i have no local obstruction; at the remaining primes each has at most one root. Their rational roots are distinct. Dickson now gives simultaneous primes and the only eligible divisors of each product are the two checked above. This does not impose global failure. A Hall argument on these resources alone has no supply of distinct neighbors; in particular the observed scarcity of shared **whole** complementary factors is inapplicable. I drop this route.
+
+## 20. R3a pivot: two-descent on congruent-number twists
+
+**Standard input and purpose.** Use the classical congruent number conjecture, specifically that **every squarefree positive integer D≡7 mod 8 is the area of a rational right triangle** (equivalently `y²=x³−D²x` has positive rational rank; one may instead assume BSD rank parity and the standard root number formula for these curves). This is a pointwise hypothesis independent of Egyptian fractions. We need the universal quantifier, not the known positive-density results. No effective bound on height is part of it. The intended target is the union of the X and Y rows, not (★). This is not a map by regular functions on an elliptic curve: we use integral primitive legs and squareclass descent.
+
+Fix p≡1 (8) prime. Use **any** prime `q≡7 (8)` with `(q/p)=−1`; there are infinitely many by Dirichlet and one `≪log²p` relative to Dirichlet GRH by the smoothed explicit formula in §2 with the fixed mod-8 projector. Let `D=pq`. Define
+
+    ε_p=( (1+√2)/p ),
+
+with inner entry in the prime field and outer Legendre symbol. Either square root gives the same value since `(1+√2)(1−√2)=−1`.
+
+**Branch lemma (elementary given congruence of D in the right-triangle sense).** There exist coprime positive integers r odd, s even, and positive a,b such that, writing
+
+    A=r²+2rs−s²,        B=−r²+2rs+s²,       A+B=4rs,
+
+we have exactly the following shape selected at p:
+
+    ε_p=−1:      A=p a²,     B=q b²;             (split)
+    ε_p=+1:      A=a²,       B=p q b².           (joined)
+
+In particular these formulas do not ask for independent positive ranks on two twists or for prescribed coordinates on a real component. All quantities are ordinary integers. Conversely either representation yields congruence of D: `x=2rs`, `y=|r²−s²|` have `x>y`, `x²+y²` a square and `x²−y²=D(ab)²`. Taking Euclidean parameters `x²,y²` gives area D times a square.
+
+*Proof.* Take a primitive integral right triangle of area D times a square with minimal hypotenuse. Such triangles exist by scaling a rational triangle and removing the gcd: an integer of squarefree class D is D times an integer square. For Euclidean parameters `m>n>0` coprime of opposite parity, `mn(m+n)(m−n)` is D times a square, and the four factors are pairwise coprime. Modulo p the three factors not divisible by p differ by units in `⟨−1,2⟩` (their pairwise ratios lie in this group), hence have the same quadratic sign. As q is negative, it must divide the p factor: otherwise two of the other three are squares and one is q times a square.
+
+Neither m nor m+n can be the D factor. In the first case `2m=(m+n)+(m−n)` is a sum of two coprime squares, in the second `m+n` is; the prime q≡3 (4) forbids both. If `n=D u²` and `m=v², m±n=w_±²`, then n is even (m even square would make the odd squares m±n sum to 0 mod 8 rather than 2). The legs `(w_++w_−)/2,(w_+−w_−)/2` have hypotenuse v and area `n/4=D(u/2)²`, contradicting minimality after primitive reduction. Thus `m=x²,n=y²,m+n=z²,m−n=D w²`. Since the last difference is 7 mod 8, x is even. Parametrize the primitive triple x,y,z by r,s ordered by parity, not by size. Then `A,B=x±(r²−s²)` are positive coprime odd numbers with product `D w²`; A≡1 and B≡7 mod 8 (use `s≡0,2 mod4`). Thus q is in B and p may at first be in either.
+
+If `p|A` then `r/s≡−1±√2 mod p` and `B≡4rs`; so `(B/p)=ε_p`. But `B=q b²` in this case. If `p|B` then `r/s≡1±√2` and `A≡4rs`, so `(A/p)=ε_p`, and A is a square. The quotients are legitimate because `(rs,AB)=1`. This gives the two branches. ∎
+
+## 21. What the triangle would have to deliver
+
+Use `(P,Q)=(p,q)` or `(1,pq)` on the two branches. The natural additive or inverse window is
+
+    K=(P+Q)/4,   K = rs − P(a²−1)/4 − Q(b²−1)/4.
+
+The first denominator is K on the split branch and pK on the joined branch. The residual is respectively `q/(pK)` or `q/K`. Consequently it suffices to find coprime positive u,v with `uv|K`, `u+v=q f` for some positive f. With residual denominator N (`pK` or K), the other two denominators are `Nf/u, Nf/v`. The point of the branch lemma is that a single standard rank prediction supplies the **same marked numerator q** for two distinct ES rows selected by p itself. It does not say those rows succeed.
+
+**Price and height (PROVED).** Raw `r,s` do not supply this pair: if q divided `r+s`, reduction of `B=(r+s)²−2r²` would force `q|r,s`. Also `rs` does not even divide K unless `a=b=1`. However, for *arbitrary heights* the exact amount of the raw product inherited is
+
+    G = gcd(rs,K) = gcd(rs, |a²−b²|/4).
+
+Indeed `rs=b²K+P(a²−b²)/4` and `(rs,P b)=1`. Thus an opposite pair of divisors of G is sufficient (reduce by their gcd); it may come from just parts of r and s. At odd primes `l|G`, those from r have `(−P/l)=1`, those from s have `(P/l)=1`, by the two expressions for A. Moreover `(l/q)=(p/l)` since `q≡−p` or `−1/p mod l` and q≡3 (4). The factor 2 has positive symbol at both primes. Therefore in the split case any successful pair from G must use a prime `l≡3 (4)` from r with `(p/l)=−1`. This is a restriction on the **location** of an inherited factor, not a way to generate one.
+
+Even without the inheritance restriction, q must be finite at fixed p. In the split case `q≤u+v≤uv+1≤K+1`, so `3q≤p+4`. In the joined case set `K=euv`, `u≤v`. Then `v≥q/2`, `4euv=1+pq`, `eu≤(p−1)/2`, and `q(4euf−p)=1+4eu²`. Hence `q≤1+(p−1)²`. Infinite supply over q cannot substitute for success in these ranges. The small nonresidue estimate in §20 does lie within both ranges for large p. If one insists on `a=b=1` then `rs=K`, `√2−1<r/s<√2+1` by positivity, so heights of r,s must even be `O(√p)` or `O(p^(3/2))` respectively. The congruent number conjecture gives no such heights. The rational-point approach here concerns divisors surviving the displayed subtraction, not a morphism from a complete elliptic curve to a torus (`BRAINSTORM/z52b_pass1_L00.md`, Z0423).
+
+**Checks (single-engine EVIDENCE).** `(ulimit -v 1200000; timeout 60 uv run --offline --no-project --with sympy python -B scripts/z90_bridge_twist.py)`. The §19 fixed-row calculation gives 2 and 8 charges, respectively, per tested prime at `3153419441929,6955940568721`. For §20 the script checks coprimality, the quartics, branch character, gcd and actual opposite residues. Some exact data `(p,q;r,s;a,b;K,G)`:
+
+    joined (113,47; 25,56; 17,1; 1328,8), (313,7; 85,44; 113,1; 548,4)
+    split  (193,3607; 71,46; 7,1; 950,2)
+    split  (1009,463; 23,16; 1,1; 368,368), (125329,71; 275,114; 1,1; 31350,31350).
+
+The last control has `5+66=71`, `5·66|31350`; the other four have no opposite pair even at full K. In the finite square `1≤r,s≤500`, 1537 primitive split inputs of this `a=b=1` form with the two required prime classes and negative symbol occur; 8 have a pair, and 1 of 186 in Mordell classes does. This is not a rank or ES census. F1: no such negative symbol at a square. F2: no halving assumption; the price is the displayed factor 4. F3: primality and squarefreeness are used in descent. F4: includes a known b=1-line zero (193), not an obstruction to other ES rows. The minimality argument produces *some* triangle in the stated class, not necessarily one of minimal quartic height.
+
+**Gap and next test.** The current arrow is to primitive integral marked data at fixed p and q, not to an ES solution. A bad p would require every such point, on every eligible twist, to avoid the divisor ratio in G. The next test is arithmetic rather than a height estimate: at a fixed eligible q, for `l^j|K` compute which reductions on the quartic force `l^j|rs` and whether one progression of rational points can impose several such reductions simultaneously. Positive rank by itself does **not** give weak approximation in the finite groups; the same multiplier has to work at all l. Even full inheritance cannot help at a q with no pair in K. A continuation needs a way to use variation of q or different denominators, not just better rational-point supply.
