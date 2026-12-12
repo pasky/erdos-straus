@@ -1,7 +1,7 @@
 ## §0
 Result: Canonical prices contract in geometric mean but large prime-power deficits can recur across ≫log p pairwise coprime levels even at soluble inputs (§§11–12). The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (one-engine test)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. §§11–12 unreviewed.)
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R2_OPUS.md` §§11–12 through 0144aa2c5; §11 replayed, no rough-regime computation in §12.)
 Triage: NULL
 STATUS delta: none
 
@@ -169,7 +169,7 @@ At q<p prime one is guaranteed some witness by leastness. If p fails, the witnes
 * D,P: if `q∤x, u=qa`, then `av|x`. Take any `h|4x−q` and `X=mx` or `Y=mx`. In D send `(u,v)` to `(ra,mv)` for the X split, since `r≡mq mod h`. In P use `(a,mv)` for the Y split, since `mq≡1 mod h`. These are generalized slot transports of §§5,8.
 * L,I: at `x=qL` and `k=4L−1` prime to q, the residual `k/(qL)` is reduced. Thus `uv|qL`, `k|u+v`; one entry must contain q since `L+1<4L−1`. Write `u=qa`. For `r≡q mod k` use `(ra,v)` and for `rq≡1 mod k` use `(a,rv)`, for the residual `k/(rL)` after `1/(rL)`. The label I here means inverse, not solution type.
 
-**Outside-slot forcing really can occur (EVIDENCE: exact finite, single engine).** At p=2521 none of the eight unordered triples at q=241 has **any** compatible denominator as in §8. Nevertheless every possible choice yields a path of at most five moves reaching p with all intermediate primes `1 mod 24` below p. Shortest path lengths in the script's order are `5,3,3,5,5,3,4,3`. For example:
+**Outside-slot forcing really can occur (EVIDENCE: exact finite, Opus replay in R1C).** At p=2521 none of the eight unordered triples at q=241 has **any** compatible denominator as in §8. Nevertheless every possible choice yields a path of at most five moves reaching p with all intermediate primes `1 mod 24` below p. Shortest path lengths in the script's order are `5,3,3,5,5,3,4,3`. For example:
 
     241   (62,2169,134478)
     Y → 433   (110,6820,2953060)
@@ -186,7 +186,7 @@ At p=2521 a *hard-primes-only* induction nevertheless has adversarial answers, e
 
 Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B -m scripts.z91_amplify_chain)`. Enumerate triples at each allowed prime q via the least denominator `q/4<x≤3q/4`, trying all divisors `D≤qx` of `(qx)²` with `D≡−qx mod 4x−q`; since x<q only q exponents 0,1 occur. Check every triple by exact fractions. Every move must locate its output in that enumeration. Backward BFS from p gives the distances (903 states on primes 1 mod 24); adding all states with a productive divisor to the initial forbidden set and propagating backwards on the 81-state hard set gives the complement of the 9. No full coverage requirement on every witness is assumed in the ES conjecture itself.
 
-## 10. Simultaneous forcing, small model (EVIDENCE, exact single-engine)
+## 10. Simultaneous forcing, small model (EVIDENCE, exact finite, Opus replay in R1C)
 
 **Question.** Can two forced successes outside the direct tests break isolation when neither input forces a payment by itself? Here is a positive finite example for one explicit calculus. Restrict all inputs to primes `1 mod 4` in `[840,2521]`. Start with **any one** triple at each of 953 and 1013. Allow arbitrarily many §9 moves. Allow **once** a join as follows:
 
@@ -239,7 +239,7 @@ Use the substitution u=4mx−1 on the interval with ceiling m (j=m−1 when m>1)
 
 ## 12. Can the same missing factor be charged at many unrelated levels?
 
-**Attempt.** A miss implies for every d∈N that `t_d` has an actual prime-power factor absent from `m²d`. One might hope to use §11 as a multiplicative descent: send each d to this smaller factor and show using order or divisibility that too many different d cannot charge it. (The decrease in §11 is only in the product, not termwise.) Since the prime-power choice might vary, first require the *entire* price to repeat with very few prime factors. Even forbidding all common factors between the additive levels does not stop these repetitions. The following is about the multiplicative structure of actual rows, not their density in a random model.
+**Attempt.** This is the fixed-cost setup `k|pB+m` of `notes/z90/JOINT.md` §5 with k=e and B=t. A miss implies for every d∈N that `t_d` has an actual prime-power factor absent from `m²d`. One might hope to use §11 as a multiplicative descent: send each d to this smaller factor and show using order or divisibility that too many different d cannot charge it. (The decrease in §11 is only in the product, not termwise.) Since the prime-power choice might vary, first require the *entire* price to repeat with very few prime factors. Even forbidding all common factors between the additive levels does not stop these repetitions. The following is about the multiplicative structure of actual rows, not their density in a random model.
 
 **Repeated costs theorem (PROVED rel. Kloosterman and Salié bounds, Mertens, PNT, fundamental lemma, ET Prop. 1.7).** For every sufficiently large `p≡1 (24)` prime there are `≥p^.93` distinct integers t in `[p^.95/2,2p^.95]` each occurring as `t_d` at `≫log p` different negative d, with the following simultaneous properties for the selected occurrences of each t, for an absolute δ>0:
 
