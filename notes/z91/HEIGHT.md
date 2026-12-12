@@ -4,7 +4,8 @@ Scope: No implication to eventual ES; a pointwise way of checking proposed radic
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
 Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
 Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); none §§10–11
+Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; polynomial-size smooth multipliers amplify this cost to any fixed power of the least nonresidue. Label: PROVED (elementary, PNT, Burgess as scoped)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); none §§12–13
 Triage: NULL
 STATUS delta: none
 
@@ -240,7 +241,7 @@ In fact this is exact. Use `±3^j`, with exponents mod 5. A negative prime must 
 
 The unique exception r is inert there (2 and 6 have order ten). Moreover if p≡6 (resp. 2), 11 divides `F=2K−1` (resp. `J=10K−9`). It is negative. So the five test forces **all** primes in that entire other budget to split completely in ℚ(ζ₅), including every private factor. The number of occurrences 11 mod 20 there is even since F and J are both 1 mod 4; at least two occur. In both cases p≡1 mod 5: immediate from F when p≡6 mod 11; when p≡2, note that `5|K` at p≡4 mod 5 would put the positive nonidentity 5 into the exceptional list (p is in the Mordell classes).
 
-**Actual simultaneous splitting stress (CONDITIONAL on Dickson, rel. Dirichlet).** Even imposing many genuinely split prime factors on each side does not produce an impossibility from these two conductors. In each nonresidue case, take the base row
+**Actual simultaneous splitting stress (CONDITIONAL on Dickson, rel. Dirichlet; compare `Z68_U7O.md` Prop K).** Even imposing many genuinely split prime factors on each side does not produce an impossibility from these two conductors. In each nonresidue case, take the base row
 
     p₀      F     J      K     T
     2521    421   11·191 211   2311
@@ -250,14 +251,64 @@ The indicated factors are prime. Both rows miss all four tests, with the respect
 
 ## 11. Moving fields: what can actually be forced uniformly
 
-**PROVED, rel. finite Kneser and cyclotomic splitting.** For *every* prime t≡3 mod 4 below p with `(p/t)=−1`, a miss implies there is a cyclic subfield of ℚ(ζ_t) of degree `2m≥6`, with m odd dividing `(t−1)/2`, in which all but at most `m−2` prime occurrences of `X=(p+t)/4` split completely. The nonresidue occurrences are odd in number and all among the exceptions. No exceptional Frobenius can be complex conjugation. This is a stabilizer argument (cf. `CLASS_FORCING.md` §4 and `notes/z84/WORD_SIGN.md` §§1–2), not a claim that the field is fixed or that an arbitrary degree suffices.
+**PROVED, rel. finite Kneser and cyclotomic splitting.** For *every* prime t≡3 mod 4 below p with `(p/t)=−1`, a miss implies there is a cyclic subfield of ℚ(ζ_t) of degree `2m≥6`, with m odd dividing `(t−1)/2`, in which all but at most `m−2` prime occurrences of `X=(p+t)/4` split completely. The nonresidue occurrences are odd in number and all among the exceptions. No exceptional Frobenius can be complex conjugation. The inequality here is exactly `LONGSHOT_PIGEONHOLE.md` Prop 1.4 with target t₀=−1 (see `CLASS_FORCING.md` Lemma 4.1 on sharpness; also `notes/z84/WORD_SIGN.md` §§1–2). The field description reads this existing bound in terms of actual splitting, accounting for the p slot. No new Kneser bound, fixed field or sufficient arbitrary degree is claimed.
 
 Indeed take the product set S of `{1,q,q⁻¹}` over prime occurrences q in **pX** modulo t, H its stabilizer. S misses −1, so H is odd. The quotient has order `2m` with m odd. H lies in the squares; the image of p cannot be trivial and cannot be the unique element of order 2, because the whole coset would belong to S. Thus m≥3. Every nontrivial occurrence in the quotient contributes three distinct options, since order 2 is excluded in the same way. Kneser in the quotient with trivial stabilizer gives `1+2n≤2m−1` for the number n of such occurrences. The p slot uses one, proving the bound after taking the fixed field of H. The negative parity comes from `4X≡p mod t`. This uses a consequence of an actual miss, not a supposition that containing −1 in a generated group would pay.
 
 **Exact obstruction to the attempted contradiction (Assessment).** The index here has a lower bound but no useful upper bound: if H is trivial and `(t−1)/2≥Ω(X)+2`, this does not even force one split factor. Nor is the 11 sign guaranteed. The two-conductor argument worked because a particular *negative exception* at one modulus was forced to divide an entirely different shifted integer; total-product information alone gives no such placement in general. The rise to conductor 11 does not by itself iterate to arbitrary primes. No standard simultaneous-splitting contradiction or ES conclusion.
 
-**Checks (EVIDENCE, single engine; no hit count extrapolation).** `scripts/z91_height_split.py` explicitly enumerates words and actual divisor sets in the four tests (SymPy, signs from modular powers) on primes through 300000 with p>11, p≡1 (24), p≡±1 (5), and on the eligible F4 star/G-star and F2 panels for numerator 4. All comparisons pass; 5 and 8 inputs respectively in the small-prime run reach the two cascade branches. F1: the negative 11 branch is impossible at a square. F2: no 8-decoder is claimed. F3: no implication from composite star failure. F4: neither the star nor G-star zeros are full failures. B1–6: the local control explains why even rich admissible split support is not sufficient, no power-scale detector, thin-family transfer, or averaging to reach p is used.
+**Checks (EVIDENCE; independent Opus replay and checks described in review §8; no hit count extrapolation).** `scripts/z91_height_split.py` explicitly enumerates words and actual divisor sets in the four tests (SymPy, signs from modular powers) on primes through 300000 with p>11, p≡1 (24), p≡±1 (5), and on the eligible F4 star/G-star and F2 panels for numerator 4. All comparisons pass; 5 and 8 inputs respectively in the small-prime run reach the two cascade branches. F1: the negative 11 branch is impossible at a square. F2: no 8-decoder is claimed. F3: no implication from composite star failure. F4: neither the star nor G-star zeros are full failures. B1–6: the local control explains why even rich admissible split support is not sufficient, no power-scale detector, thin-family transfer, or averaging to reach p is used.
 
 ```
 (ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z91_height_split.py >data/z91/height/split.txt)
 ```
+
+## 12. R2b: force all choices above a cutoff
+
+Write χ for the character mod p, ℓ for its least negative input (an odd prime). Keep p fixed. At *any* odd negative prime R<p take the conductor t=bR with b positive, `χ(b)=+1`, `bR≡3 mod 4`, `bR<p`. Then `X_t=(p+bR)/4` has negative sign. A successor means **any** prime `r` of negative sign appearing to **odd** valuation in `X_t`. There is at least one. Under a full failure every such prime satisfies the actual budget condition below; it need not be itself 3 mod 4. We need to distinguish supply of new primes from forcing payment. `notes/z80/ES_JUGULAR.md` §3 has a two-prime trap when one tests just p+R; `notes/z83/ES_JUGULAR.md` §1 gives saturation on allowing arbitrary composite divisors. Neither sort of reachability by itself gives ES.
+
+**Growth lemma (PROVED rel. Mertens and PNT).** Fix `1<α<√exp(1)`. Let `H=⌊ℓ^α⌋`. For every `R<p/H`, as ℓ tends to infinity, at least
+
+    (1−2 log α−o(1)) H/4
+
+different b≤H have the following property simultaneously. Every successor is >H and **no** successor can serve two of these b. In particular this gives a superlinear number in ℓ of distinct forced negative primes above H from ℓ itself (use the Burgess least-nonresidue bound in §1). There is no assumption of a fixed small nonresidue.
+
+*Proof.* Take b of the requisite class mod 4. Delete b if a negative prime r≤H divides b or `p+bR`. Each prime `ℓ≤r≤H` deletes at most `2H/(4r)+O(1)` candidates (when r=R the second test is empty). Sum using Mertens and `π(H)=o(H)`. Every remaining b is positive in sign, not just free of a small subset of possible negative factors. A common successor divides `R(b−b′)` and cannot divide R. ∎
+
+**Necessary price at every forced occurrence (PROVED).** Put `v=v_r(X_t)` and `L=pX_t/r^v`. If r has order 2d mod t with `r^d=−1` then `v<d`. More fully there are no `1≤j≤v` and `u,w|L` with `r^j u≡−w mod t`. This follows by the exact denominator test at the same t; no cofactor is transferred between children. On a prime level every negative prime divisor has such a d by reciprocity. On a composite level the even order by itself would *not* suffice.
+
+## 13. R2b: amplifying a stall into a valuation bill
+
+**Lemma (PROVED rel. Bertrand and PNT; unreviewed).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
+
+    c ≫ min(√ℓ, (ℓ²/log p)^(1/3)).
+
+In particular no choice of the private primes can keep the chain confined to `[p/C,p)` for fixed C when `ℓ²/log p→∞`. This is a prime-only, positively divided rule, not arbitrary composite reachability. It does *not* say an ES miss forces such confinement. The following valuation mechanism was motivated by the forced prime powers in `notes/z87/SIBLINGS.md` §10; here the multipliers are different.
+
+*Proof.* Assume ℓ large and `c<√ℓ/1000`, or we are done. Choose a prime `16c<M<32c`, put `Y=ℓ/(2M)` (so Y≫c with ample absolute margin). For any visited Z and `1<D<ℓ` we may take `b=D−a_D`, where `a_D=p/Z mod D` in `[1,D)` since Z,p are primes ≥ℓ. The quotient is ≥R, hence
+
+    a_D ≤ p/Z + D(Z−R)/Z.
+
+At R take `a=a_M≤c`. Thus `N=p−aR` is strictly positive and below p. At **any** visited Z with `p≡aZ mod M` and `R≤Z≤R(1+1/(4Y))`, we have
+
+    n | p−aZ   for every integer 1≤n≤Y.
+
+Indeed use D=Mn, for which the displayed upper bound is ≤c+M/4<M. This locks the least residue to a itself; the argument does not require n coprime to M.
+
+For each prime `Y/2<e≤Y` choose an integer `Y/4≤u<Y/2` prime to M such that `b=eu−a` is supported below ℓ. To see it, take the least power of two v≥Y²/ℓ, allowing 1, and impose `eu≡a mod v`. We have `v≤max(1,2Y²/ℓ)≤Y/16` for large ℓ; the interval gives at least three consecutive choices in that progression, so avoid M. Now `0<b/v<ℓ`. Put `d=eu`. This d can be far above ℓ; both **coprime** components are covered by the lock. Also `(d,M)=1`, `e∤a`.
+
+Starting at `Z₀=R` the lock forces `d|p−aZ_i` and gives the legal quotient
+
+    Z_{i+1}= Z_i + (p−aZ_i)/d,       p−aZ_{i+1}=(p−aZ_i)(d−a)/d.
+
+This works through `⌊Y/(64c)⌋` steps: each increment is positive and ≤`8cR/Y²`, so we stay in the indicated interval. The quotient is itself a visited prime since it has a visited divisor ≥R and is <2R. The congruence mod M persists by invertibility of d. Each step removes exactly one e-adic valuation of `p−aZ_i`, hence **the same initial N** is divisible by `e^⌊Y/(64c)⌋` for every such e independently. Taking logs gives `log p ≫ Y²/c ≫ ℓ²/c³`, as claimed. ∎
+
+**Power amplification (PROVED, elementary given the lock).** For any fixed `A>0` allow the same rule with `d≤ℓ^B` for a sufficiently large constant B depending on A. Then for some δ>0 depending on A, either `c≥ℓ^δ` or `log p≥ℓ^A` at sufficiently large ℓ. Thus when ℓ exceeds a fixed positive power of log p, a suitable polynomial family forces a power-sized contraction in ℓ.
+
+Choose a fixed odd squarefree m with `m/(2φ(m))>A+4` (Euler product). Put `δ=1/(20φ(m))`. Suppose `c<ℓ^δ`, take M and the lock as before, and put `L=⌊ℓ/(2M)⌋`. Choose x between `ℓ^(1/(2φ(m)))` and twice this quantity divisible by `2mMa`, possible by size. Take
+
+    d=a(x^m+1)=a ∏_{j|m} Φ_{2j}(x),   b=d−a=a x^m.
+
+All factors shown in d are ≤L eventually by degree (a≤c), and pairwise coprime: every prime dividing the product of cyclotomic factors is prime to 2m and sees a unique multiplicative order 2j, and cannot divide a. Also `(M,d)=1`. Both b and d are supported below ℓ and `d≤ℓ^B` for `B=m+2`. In the lock interval the same iteration works through `⌊d/(8Yc)⌋` steps, because each increment is at most cR/d. Any prime of x+1 is absent from b; its valuation in N therefore pays at least one per step. Hence `log p≫d/(Yc)≥ℓ^(A+2)` eventually. This is a fixed-degree construction, not a uniform assertion as m grows.
+
+**Missing inference.** This forces motion to a lower scale, not a payment. Both §§12–13 work on soluble inputs too. Only the exclusion of the exact signed ratios in §12 uses failure; no lower bound for R above the resulting cutoff follows from that exclusion. In particular taking R=ℓ at the start is consistent with the estimate. The pressure is on a *stall high up*, not on all chains. F1–F4: the prime sign and least nonresidue have no square analogue; the growth claims do not make a numerator-8 inference or imply a hit on any composite or prime zero panel. Only the exact `pX_t` payment uses numerator 4. No denominator from another shift is used to pay it.
