@@ -4,7 +4,7 @@
 Result: No proof or disproof of ES. Three pivots (cone/orbit, 4-specific levels, numerator spectrum) found no forcing input; elementary exact forms replayed.
 Label: NULL (forms PROVED, elementary, known in substance; replays CERTIFIED as scoped; Lemma S PROVED)
 Scope: prime p ≡ 1 (4). Nothing about ES, no barrier, no master-file change.
-Review: Astra hostile cross-review through R1b, data/z91/xreview/REVIEW_FRESH_ASTRA.md (da98cc380); all issues applied here.
+Review: Astra hostile cross-reviews through R1b, data/z91/xreview/REVIEW_FRESH_ASTRA.md (da98cc380), and through 368423daf, REVIEW_FRESH_FINAL_ASTRA.md (1741866ef). Required fixes including Lemma S and scopes applied here.
 Triage: NULL
 STATUS delta: none
 ```
@@ -17,7 +17,7 @@ reference is direct Type II enumeration: x in (p/4, 3p/4], then h = 4x−p and x
 ## 1. Exact forms (p prime, p ≡ 1 (4), all variables positive integers)
 **R1a (Type II, level form).** Type II solutions 4/p = 1/x + 1/(pu) + 1/(pv), p ∤ x, correspond to triples (m,u,v):
 - From a solution: x(4uv−u−v) = puv and p ∤ x make m := uv/x an integer, with u+v = (4x−p)m.
-- Conversely, the triples are exactly those with **d := 4u−1 | 4pm+1, e := (4pm+1)/d ≡ 3 (4), and m | u²**.
+- Conversely, the triples are exactly those with **d := 4u−1 | 4pm+1, e := (4pm+1)/d ≡ 3 (4), v = (e+1)/4 and m | u²**.
 - Why the converse holds: with v = (e+1)/4, (d+1)²e ≡ d+e+2 (mod 4m) and 16m | (d+1)² give m | u+v, and
   uv ≡ −u² ≡ 0 (mod m) gives integral x.
 - With m = c²δ, δ squarefree, the condition m | u² is equivalent to d ≡ −1 (mod 4cδ). The case c = 1 is (★) at
@@ -51,7 +51,7 @@ CERTIFIED (`z91_fresh_unified.py`): equal unordered sets for the 28 primes p ≡
 residues of −p and of −p⁻¹ mod d. Then r_dκ_d ≡ 1 (mod d), and
 **(★)(p) ⟺ [∃ d: r_dκ_d = d+1 and 4 | κ_d] or [p+1 has a divisor d ≡ 3 (mod 4)]**.
 - The second clause is the case u = 1, where r_d = κ_d = 1.
-- Solution: u = r_d, 4C = κ_d, d = 4uC−1 divides p+u, and B = (p+u)/d.
+- In the first clause u = r_d and 4C = κ_d; in the second u = 1 and 4C = d+1. In both, d = 4uC−1 divides p+u and B = (p+u)/d.
 - Search range: d ≤ p+u ≤ (4p+1)/3.
 
 CERTIFIED (`z91_fresh_check.py`): agrees with direct (★) for the 115 primes p ≡ 1 (4), 5 < p < 1500. The only
@@ -68,19 +68,18 @@ p+u+B = C·uB, and then C/p = 1/(uB) + 1/(pu) + 1/(pB). Degenerate pairs are inc
   that positivity is "free"; Prop 8.2(iii) distinguishes the two sheets.
 * **4-specific input.** No forcing input was found here.
 * **Numerator spectrum.** Let Spec(p) = {N : N/p is a sum of three unit fractions} (N ≤ 3p). For a solution
-  (N; x,y,z), let T = (x,y,z)/gcd(x,y,z) and N(T) = p(xy+yz+zx)/(xyz) = N·gcd.
+  (N; x,y,z), let g = gcd(x,y,z), T = (a,b,c) = (x,y,z)/g and N(T) = p(1/a+1/b+1/c) = gN.
   **Lemma S (PROVED, elementary).**
   - (i) Spec(p) is closed under divisors.
   - (ii) If t divides every denominator of a solution for N, then tN ∈ Spec(p).
   - (iii) (x,y,z) ↦ (x,y,z)/gcd is a bijection from the solutions of 4/p onto the primitive triples T with
-    4 | N(T), with gcd g ↔ N(T) = 4g.
+    N(T) ∈ 4ℕ, with inverse T ↦ (N(T)/4)T.
 
-  So the multiples of 4 in the spectrum are exactly the ES solutions. The other numerators give a 4/p solution only
-  through a numerator-transport law; uniform laws of that kind are refuted (FRONTIER §4 items 2–3), and I found no
-  p-specific one. Divisor-closure alone forces nothing, since {N : 4 ∤ N} is itself divisor-closed.
+  Thus ES(p) iff Spec(p) contains a multiple of 4. The numerator alone does not determine the primitive triple.
+  Divisor-closure alone forces nothing, since {N : 4 ∤ N} is itself divisor-closed.
 * EVIDENCE only (one engine, not cross-checked; `scripts/z91_fresh_spec.py 420`, `data/z91/fresh/spec_420.json`):
   for primes p ≡ 1 (4), 13 ≤ p ≤ 409, the counts of (N; x ≤ y ≤ z) split by N mod 4 show no visible relation. The
-  least missing numerator ranges from 8 (at 241) to 29.
+  least missing numerator ranges from 8 (at 17 and 241) to 29 (at 373).
 
 ## 3. Outcome
 NULL. Every route tried came back to the tied-modulus divisor event (FRONTIER §4 item 4). No master-file change is
