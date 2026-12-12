@@ -83,7 +83,7 @@ No other reviews were used.
   `W₊−W₋≈1`.
 
 **Sign masses (rel. Burgess r=2, fundamental lemma, Mertens).** The statement is for *any* weights that are exact only on
-unit nonsquare classes at the periods m≤T, so it covers the ET-class quadrature.
+unit nonsquare classes at the periods m≤T, so it covers the displayed simultaneous quadrature, not necessarily a rule tailored only to ET atoms (director scope clarification).
 * For a non-perfect-square `n≤p`, take the character χ of ℚ(√n), which has conductor `≤4p`.
 * For `m∈B`, which is z-rough and hence odd, with `(m,n)=1`, the Jacobi symbol `(n/m)` equals `χ(m)`. Any m sharing a
   prime with the square part of n also has `(m,n)>1`. Such m number `O_s(T/z)`, because n has at most `16s` prime
