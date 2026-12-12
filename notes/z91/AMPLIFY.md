@@ -1,7 +1,7 @@
 ## §0
-Result: An all-choices finite test needs a joint cancellation from two smaller prime inputs in the one-join calculus (§10). Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only the internally used unrefereed Dirichlet GRH input); EVIDENCE (one-engine test)
+Result: Canonical prices contract in geometric mean but large prime-power deficits can recur across ≫log p pairwise coprime levels even at soluble inputs (§§11–12). The search-selected pair 953,1013 needs joint cancellation to handle arbitrary answers only under §10's unreduced-cost one-join convention; with fully reduced costs 1013 alone suffices. Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, Pólya–Vinogradov, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only Lean-checked Dirichlet GRH (Alpöge; unrefereed; deduction not formalized)); EVIDENCE (one-engine test)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Later sections not included.)
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Opus `data/z91/xreview/REVIEW_AMPLIFY_R1C_OPUS.md` §§8–10 through eea682f57, R2 addressed. §§11–12 unreviewed.)
 Triage: NULL
 STATUS delta: none
 
@@ -146,7 +146,7 @@ Thus the density is multiplicative with `g(l)=1/l+1[l∤4D](l−1)/l²` at prime
 
 ## 8. Pool all the smaller prime inputs, both signs
 
-Take **all** odd primes q<p, and every slot x with either `4x|pq−1` or `4x|p−q` and `4x>q`, with no core restriction. An actual triple at *any* of these slots implies ES(p). Indeed §5 handles the product. For the difference write `p−q=4x(m−1)`, so `k=4x−q` and `p+k=4mx`, `p≡mq mod k`. Here `q∤x` since `x|p−q`. In a reduced split with the q factor in U, replace `(qa,b)` by `(pa,mb)`; otherwise retain both terms. The product divides `pmx`, the sum is a multiple of k, so the residual `k/(pmx)` splits after taking `1/(mx)`. This works even if x is not the least denominator.
+Take **all** odd primes q<p, and every slot x with either `4x|pq−1` or `4x|p−q` and `4x>q`, with no core restriction. An actual triple at *any* of these slots implies ES(p). Indeed §5 handles the product. For the difference write `p−q=4x(m−1)`, so `k=4x−q` and `p+k=4mx`, `p≡mq mod k`. Here `q∤x` since `x|p−q`. In a reduced split with the q factor in U, replace `(qa,b)` by `(pa,mb)`; otherwise retain both terms. The product divides `pmx`, the sum is a multiple of k, so the residual `k/(pmx)` splits after taking `1/(mx)`. This works even if x is not the least denominator. For Type II the difference test is a special case of the same-type transport of `AMPLIFY_EXCEPTION.md` Thm 2.2 (`4ab|p−q`); for Type I it is I1 with f fixed (`4ad|p−q`).
 
 **Global budget (PROVED rel. ET Prop. 1.7).** Even after combining both tests on **all** these primes, the total number of successful pairs `(q,x)` is at most `p^{3/5+o(1)}`, unconditionally. To see the bounded loss, hold the output triple at p fixed and choose its distinguished slot, at most three choices. In the product case this is `pY_k`, in the difference case `X_k=mx`. In each case this fixes k, and x divides `Y_k` or `X_k` respectively; then q is forced. Since `x<p²`, `k<4p²`, the divisor bound gives `p^{o(1)}` possibilities. Use ET's bounds on both types. This does **not** preclude a proof of one hit, but prevents a positive-density argument even after taking every q.
 
@@ -216,3 +216,54 @@ All are −1 mod 3. Their product is **110**: `158840=22·7220` and `2420=22·11
 Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B -m scripts.z91_amplify_joint)`. On the 4,972 states compute the reverse-reachable set by §9 alone. For each supplied triple outside it, collect the ratios in its entire forward closure, trying every normalized target cost on a reverse-reachable triple. Test intersection for one factor or three by exact rational division. Only the two survivors need the pooled computation. The script prints their paths. The two inputs and interval were selected **after** testing alternatives. The finite necessity assertion concerns these two individual closures with one cancellation, not all possible ways of solving 2521 or a lower bound with multiple joins. **Sensitivity check:** the script repeats the singleton test with `gcd(4X−r,rX)` in both places, i.e. allows joining at the fully reduced slot cost. Then 953 retains its survivor but 1013 alone reaches from every answer. The joint construction still works but is not necessary under that convention.
 
 **Where the induction stops.** The join changes the input, the slot and the transferred factor support, even though its last hop to p is still an elementary transport. But its *useful* ratio is known to be 110 from the reverse search. No argument forces even a single such intersection for general p, let alone one for every simultaneous answer. A target avoiding circularity would have to select intermediate slots before knowing any productive levels at p. The abundance of intermediate successes is not evidence that they must cover those levels. F1–F4: the prime output tests are exact, no transfer at squares or composites, no claim at numerator 8; the 3361/241 cases and the restricted zeros impose no universal positive conclusion. No average is used here.
+
+## 11. R2a: contraction of the actual inverse prices
+
+Leave witness graphs. Write `χ=(·/p)` for a fixed prime `p≡1 (24)`, N its negative residues in `[1,p)`. At **every** d∈N take the two least positive digits
+
+    e=−p mod 4d,  f=−1/p mod 4d,  t_d=(ef−1)/(4d),
+    m=ceil(p/(4d)),  s=[1/(4d)]_p,  X_e=dm, Y_f=ds.
+
+Thus `p t_d=e s−m`, `t_d=m f−s`. These are the canonical carries of `notes/z89/OBSTRUCT.md` §9 (there R,E,k,H,c are d,s,e,f,t_d). The relevant actual factor test from that §9 and `notes/z90/JOINT.md` §4 is `t_d|m²d`. Indeed `4dt_d≡−1 mod f`, `4ds≡1 mod f`, so `s≡−t_d mod f`; for the valuation test also use `(f,t_d)=1`. Directly `Y_f=ds`, and `s=m f−t_d` with `(f,t_d)=1`, so `t_d|d s²`. Thus `dt_d|Y_f²` and `dt_d≡−Y_f mod f`, giving the residual split by the two-term divisor test. No solution is assumed.
+
+**Global product.** Multiplication over N cancels the factors s/d exactly by permutation. Therefore
+
+    ∏_{d∈N} (t_d+m/p)/d = ∏_{d∈N} e/p.
+
+The geometric mean on the right is bounded **strictly below one** at every sufficiently large such p. To see the scale, the limiting logarithm is
+
+    ∫₀¹ log(4x ceil(1/(4x))−1) dx
+    = (3 log 3−3)/4 − Σ_{j≥1}(1+log j)/(4j(j+1)).
+
+Use the substitution u=4mx−1 on the interval with ceiling m (j=m−1 when m>1). Even dropping the log j terms gives a negative bound. For the upper bound alone, truncate the integrand below at −L and discard x<δ at a cost at most δ log 3 in the integral; for fixed L and δ, Pólya–Vinogradov gives the uniform-distribution limit on this finite collection of pieces. Then let δ decrease and L increase. This is a contraction of **actual integers** before any sign filter on t, not a claim that the t are distinct or negative. A proposed contradiction must account for both defects. For completeness the lower bound giving the stated limit also holds: `e_d≤yp` implies for each m an interval of length `yp/(4m)` and also length `O(p/m²)` for m≥2. The count over m≤√p is `O(p y log(2/y)+√p)` for `0<y<1` by splitting at 1/y, and larger m give only `O(√p)` choices of d. Integrate the normalized bound in `dy/y` down to `1/p` and then send the truncation endpoint to zero.
+
+## 12. Can the same missing factor be charged at many unrelated levels?
+
+**Attempt.** A miss implies for every d∈N that `t_d` has an actual prime-power factor absent from `m²d`. One might hope to use §11 as a multiplicative descent: send each d to this smaller factor and show using order or divisibility that too many different d cannot charge it. (The decrease in §11 is only in the product, not termwise.) Since the prime-power choice might vary, first require the *entire* price to repeat with very few prime factors. Even forbidding all common factors between the additive levels does not stop these repetitions. The following is about the multiplicative structure of actual rows, not their density in a random model.
+
+**Repeated costs theorem (PROVED rel. Kloosterman and Salié bounds, Mertens, PNT, fundamental lemma, ET Prop. 1.7).** For every sufficiently large `p≡1 (24)` prime there are `≥p^.93` distinct integers t in `[p^.95/2,2p^.95]` each occurring as `t_d` at `≫log p` different negative d, with the following simultaneous properties for the selected occurrences of each t, for an absolute δ>0:
+
+* The e digits are pairwise coprime, have all prime factors ≥`p^δ`, and the multipliers m are distinct and ≤`p^{δ/4}`.
+* Every prime factor of t is ≥`p^δ`. There is a **single exact prime power** `l^a∥t` missing from `m²d` at all the selected occurrences, i.e. `v_l(m²d)<a`. Thus `ef≡1 mod l^a` simultaneously and all the corresponding levels divide different `pt+m` in an interval shorter than `l^{1/4}+1`.
+
+This applies without assuming failure. It is not a family of necessarily empty ES levels; it concerns a particular factor allocation at each. In particular a low-capacity argument for missing factors based on the coprimality of e cannot be used without another constraint.
+
+**Proof.** Put `T=p^.95`, `0<δ<.01` sufficiently small. For `1≤m≤p^{δ/4}` use disjoint dyadic choices of E between `p^.97` and `p^.98` and set `S=pT/E`. Use the integer d and s in the rectangle
+
+    E ≤ e=4md−p < 1.1E,   S ≤ s < 1.1S,   es≡m mod p,   χ(s)=−1.
+
+These are actual canonical rows since `e<4d`, `0<s<p`, `4ds≡1 mod p`; moreover `t=(es−m)/p` is in the asserted interval. No d is counted twice.
+
+Sieve `et` free of primes below `p^δ`. For a squarefree index `j≤p^.1`, split `j=ab` according as the prime divides e or t. This is disjoint since `gcd(e,m)=1` and `pt=es−m`. Necessarily `(a,2m)=1`; set `b₀=(b,2m)`, `b₁=b/b₀`. At primes dividing m, the condition on t is `s≡0`; at 2, e is odd and the condition is `s≡m`. Thus modulo b₀ fix one class of s, and modulo a one class of d. Modulo `p b₁` we have the unit hyperbola `es≡m`. In the indices of both progressions the coordinates e,s are invertible affine changes modulo `p b₁`; the sign condition twists the second coordinate at p only.
+
+As in §7, completion gives main term
+
+    (.1E/(4m)) (.1S) · φ(p)/(2p²) · φ(b₁)/(a b₀ b₁²)
+
+and error `O((p b₁)^{1/2+o(1)})` per split. In detail the affine changes add phases and scale frequencies by units, so the Fourier gcd bound and joint zero calculation of §7 apply unchanged. The local density at l is `1/l` for `l|2m` and `1/l+(l−1)/l²` otherwise. The same dimension-two fundamental lemma applies uniformly for a sufficiently small fixed δ. Remainders cost at most `p^{.65+o(1)}` per rectangle, against sifted count `≫ T/(m log²p)`. Summing the harmonic m and the logarithmic number of E gives `≫T` rows.
+
+There are `O_δ(T/log p)` possible t by the upper sieve on the interval (or count the boundedly many prime factors, with a final prime by PNT and reciprocal sums bounded by Mertens). For fixed t,m there are `O_δ(1)` possible rough e, since `e|pt+m` and the latter has at most `2/δ` prime factors at that scale counting multiplicity. Distinct m at the same t force coprime e since their gcd divides the m difference.
+
+Discard all rows with `t|m²d`. There are `≤p^{3/5+o(1)}`: §11 gives a triple with denominator `pY_f`, determining f and leaving `d|Y_f` with `Y_f<p²`, so use ET and the divisor bound. For each t retain at most one row per m, still `≫_δ T` rows in total. Discard costs with fewer than `c_δ log p` remaining rows for a sufficiently small positive constant. The remaining `≫_δ T` rows have at most `p^{δ/4}` occurrences per price, proving the asserted count of prices. Pigeonhole on the at most `1/δ` prime powers of each t now gives the shared deficit.
+
+**Assessment and screens.** This uses actually factored `pt+m`, not merely a common character kernel, and the short length is *smaller* than the least permitted prime factor of e. The levels themselves have no large collisions (SS8 privacy). Even the logarithmic contraction of §11 survives restricting to the unpaid rows: deleting all paid d changes the sum by `O(p^{3/5+o(1)} log p)` by the same ET argument over the whole negative permutation, since `1≤t_d<4d` and `1≤m<p`. Thus these conclusions survive while p has solutions and are insufficient as an inverse theorem for ES. F1 uses the negative permutation at a prime; F2 the exact 4-branch of the split and no inference at 8; F3 no composite implication; F4 no claim that any restricted line succeeds. B1–6: averaging only internal d,s,j at a fixed p; the power count is of unpaid allocations, not witnesses. A contradiction would have to use simultaneous misses at the **other** allocations or the rare prices lost in the discard, not just total multiplicative loss or low capacity of one omitted factor.
