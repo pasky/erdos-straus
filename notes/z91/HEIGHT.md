@@ -4,8 +4,8 @@ Scope: No implication to eventual ES; a pointwise way of checking proposed radic
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
 Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
 Result (R2a): Negative sign at 11 in a putative counterexample forces a unique inert occurrence at conductor 11 and complete quartic splitting on a different shift; general signed prime levels give a field-degree/exception trade. Label: PROVED (rel. word decoder, reciprocity, Kneser); controls CONDITIONAL on Dickson
-Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; polynomial-size smooth multipliers amplify this cost to any fixed power of the least nonresidue. Label: PROVED (elementary, PNT, Burgess as scoped)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); none §§12–13
+Result (R2b): A high closed set of prime successors forces repeated valuations in one integer below p; unbounded contraction in §13 requires ℓ²/log p→∞ in the first estimate, or ℓ exceeding a fixed positive power of log p for the polynomial multiplier amplification, neither known for a hypothetical failure. Label: PROVED (elementary, PNT, Mertens, Bertrand; Burgess as scoped)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9); `data/z91/xreview/REVIEW_HEIGHT_R2_OPUS.md` §§10–11 (R2-1 attribution clarified); `data/z91/xreview/REVIEW_HEIGHT_R2B_OPUS.md` §§12–13
 Triage: NULL
 STATUS delta: none
 
@@ -279,7 +279,7 @@ different b≤H have the following property simultaneously. Every successor is >
 
 ## 13. R2b: amplifying a stall into a valuation bill
 
-**Lemma (PROVED rel. Bertrand and PNT; unreviewed).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
+**Lemma (PROVED rel. Bertrand and PNT).** Starting at **any** negative prime below p use this integer rule. At a visited prime Z allow all `1≤b<d≤ℓ²` supported on primes strictly below ℓ (both b and d), with `d|p+bZ`. Adjoin a negative prime of odd valuation in `(p+bZ)/d` for each such pair; **one arbitrary choice per pair suffices**. These quotients are negative in character and below p. Thus in any closed set of these primes, its minimum R and `c=p/R` satisfy
 
     c ≫ min(√ℓ, (ℓ²/log p)^(1/3)).
 
