@@ -1,7 +1,7 @@
 ## §0
-Result: Splitting one shell modulus gives an aligned donor with a quadratic cutoff; a negative 11 forces restrictions on two individual slices with a common reserved 55. §5 pairs moving mixed moduli, with an exact one-sided win if the residual divisor cannot split across two specified factors. §7 bounds the initial unpaid part of a mixed point that can be rescued outside the reduced region; §8 gives a separate factorable-defect test and a failed supply lemma. Label: PROVED (elementary, rel. `notes/z84/GEOM_LATTICE.md` Thm 1 and for §8 Thm 3; §3 also rel. `notes/z91/HEIGHT.md` §10, hence its negative-word decoder); CERTIFIED (§§2–3 finite lists, §6 cases stated, author Python plus independent Opus engines); EVIDENCE (other stress tests)
+Result: Splitting one shell modulus gives an aligned donor with a quadratic cutoff; a negative 11 forces restrictions on two individual slices with a common reserved 55. §5 pairs moving mixed moduli, with an exact one-sided win if the residual divisor cannot split across two specified factors. §7 bounds the initial unpaid part of a mixed point that can be rescued outside the reduced region; §8 gives a separate factorable-defect test and a failed supply lemma. Label: PROVED (elementary, rel. `notes/z84/GEOM_LATTICE.md` Thm 1 and for §8 Thm 3 and `Z68_U7O.md` Lemma N; §3 also rel. `notes/z91/HEIGHT.md` §10, hence its negative-word decoder); CONDITIONAL (§7 supply for general p,H on the specified negative Pell solution); CERTIFIED (§§2–3 finite lists, §6 cases stated, §8 at 3361 and 9601, author Python plus independent Opus engines); EVIDENCE (other stress tests)
 Scope: Necessary restrictions at a fixed hypothetical prime failure; no conclusion of ES, even eventually.
-Review: cross-model Opus §§1–4 at 8e1dcb128 (`01d5322a9:data/z94/xreview/REVIEW_SIMULTANEOUS_OPUS.md`, R1–3 addressed), §§5–6 and R1–3 at e1e41c3f3 (`17d703085:data/z94/xreview/REVIEW_SIMULTANEOUS_R1B_OPUS.md`); none on §7 onwards
+Review: cross-model Opus §§1–4 at 8e1dcb128 (`01d5322a9:data/z94/xreview/REVIEW_SIMULTANEOUS_OPUS.md`, R1–3 addressed), §§5–6 and R1–3 at e1e41c3f3 (`17d703085:data/z94/xreview/REVIEW_SIMULTANEOUS_R1B_OPUS.md`); §§7–8 at 128d077b8 (`587475fd9:data/z94/xreview/REVIEW_SIMULTANEOUS_R1C_OPUS.md`, C1 addressed)
 Triage: NULL
 STATUS delta: none
 
@@ -135,7 +135,7 @@ More seriously, **no positive reduced pair at all**, before asking for the exit,
 
 ## 7. R1c: a height bill outside the reduced region
 
-**Attempt.** Generate mixed points by the unit group instead of an integral reflection. Fix N=4H−p−1>2√p with H=eh, A=(N+2)/4. From any primitive mixed point, meaning (b,c)=1, set
+**Attempt.** Generate mixed points from a norm −1 solution of a negative Pell equation instead of an integral reflection. Fix N=4H−p−1>2√p with H=eh, A=(N+2)/4. From any primitive mixed point, meaning (b,c)=1, set
 
     X=b+c,    X/h=z/t  reduced,    S=N+2=4A.
 
@@ -144,11 +144,11 @@ Here z is the smallest possible residual from §1, t is the remaining part of h.
     X²−ScX+4Hc²=−h,
     e ( (2c−A z/(et))² − (A²−H) (z/(et))² ) = −1.
 
-Indeed `X/h=z/t` and the second equation is the first divided by h. At e=t=1 this suggests using `U²−(A²−H) z²=−1`, with `2c=U+Az, b=Hz−c`. An integral c gives the conic; when c>0 the norm identity forces b>0. If the Pell equation has a solution, its large positive odd powers preserve the parity condition when the starting solution has `U+Az` even and H odd. More precisely modulo 2 one has U≡1+(A²−H)z, so for H odd z odd suffices. For example p=3361, A=47, H=887, `U=29851,z=821` give `b=694008,c=34219`. Here the Pell norm is −1 and `(U+z√1322)²≡1 mod 2`, so the large odd powers give infinitely many genuine mixed points at this same p and H. Primitivity follows from `H z²−4Acz+4c²=−1`. A norm −1 unit need not exist in every order. The intended gain was to exchange such a large solution at an unreduced translate; this fails for a height reason, even granting supply.
+Indeed `X/h=z/t` and the second equation is the first divided by h. At e=t=1 the first identity reduces to `H z²−4Acz+4c²=−1`, forcing H≡3 mod 4 and z odd. In particular there are no such points for H even. Supply in general is **conditional** on H odd and a positive solution with z odd of the negative Pell equation `U²−(A²−H) z²=−1`; norm +1 units alone do not supply a point. Put `2c=U+Az, b=Hz−c`. Modulo 2 one has U≡1+(A²−H)z, so c is integral. This gives the conic and the norm identity forces b>0. Every positive odd power of the norm −1 element preserves the norm and both coefficient parities, since its square is 1 modulo 2. Unconditionally, for example p=3361, A=47, H=887, `U=29851,z=821` give `b=694008,c=34219`. Here the Pell norm is −1 and `(U+z√1322)²≡1 mod 2`, so the odd powers give infinitely many genuine mixed points at this same p and H. Primitivity follows from `H z²−4Acz+4c²=−1`. A norm −1 unit need not exist in every order. The intended gain was to exchange such a large solution at an unreduced translate; this fails for a height reason, even granting supply.
 
 **Proposition (elementary).** Consider **any** translation with `0≤a<d`, `a+d=N`, `k=p−ad>0`, `s=b−ac>0`, `k|es²` as in §5. No reduction inequalities. If its partner pays then
 
-    z ≤ 8 e² t³.
+    z < 8 e² t³.
 
 If e=t=1 then **z=1**: the input already pays, even allowing a negative a. Thus large powers solving the displayed Pell equation cannot pay this way. This concerns one exchange, not arbitrary compositions.
 
@@ -162,7 +162,7 @@ As `m²−k=mS−4H`, multiplying the first by t gives `W|e m S t c`, and hence 
 
 At any prime ℓ of h, compare valuations of m and v. If ν(m)≤ν(v), use `v|eg`. Otherwise the second identity gives `ν(W)=ν(eg)` since c is a unit and `e′=eg/v`. Other primes are already covered by e.
 
-If `m²≥k`, use `c<X/m` in the first identity to obtain `W≥eg X/m`. Combining with divisibility yields `X≤e m S t`. If `m²<k`, then `W≥em X/v` and the first divisibility gives `X≤v S t≤eg S t≤e m S t²`. In both cases use `h>mn/(4e)` and S<2n to obtain the claim.
+If `m²≥k`, use `c<X/m` in the first identity to obtain `W≥eg X/m`. Combining with divisibility yields `X≤e m S t`. If `m²<k`, then `W≥em X/v` and the first divisibility gives `X≤v S t≤eg S t≤e m S t²`, using g≤tm (here a≥0 is needed). In both cases use `h>mn/(4e)` and S<2n to obtain the claim.
 
 For e=t=1 the first norm identity divided by h gives `h z²≡−1 mod 4`, so H=h is odd. We have `g|m`, `k|g²`, including at negative a by the same divisibility proof. If m=0 then k=4H is even but g|h is odd, impossible. Otherwise `m²≥k`. With negative a this is impossible since `k−m²=p−1−aS>0`. For the remaining a we have `W|g A` instead of `W|g S`. Thus `X≤m A`, giving `z=X/H<(m+n)/n<2`. This proves the assertion.
 
@@ -191,7 +191,7 @@ Assume every prime dividing p+1 has positive character mod p, a necessary condit
 
 In fact at an exact triple a=pxy/z. Use `notes/z84/GEOM_LATTICE.md` Thms 1 and 3. For Type I, denominators ebf, ecf, pebc give only the possibilities `ef², p²eb², p²ec²`. None divides a δ_i since e is negative at p. For Type II, denominators ebd, pebf, pedf give `peb², ped², p³ef²`. The third is impossible by p-valuation. The first two can use only δ₁ or δ₂, and the p-free support with multiplicities in δ₂ divides that in δ₁. So δ₁ alone suffices, with x=ebd≤3p/4 since this is the only denominator below p and at least one must be ≤3p/4. In particular every shared-edge success has a solution in the small-x test; this restriction did not assume Type I always takes its smaller x on the common edge.
 
-**Pressure, EVIDENCE.** At 9601 this wins with `x=2406,y=1008105,z=269500070`, δ₁ and a=86409. At 3361 **no edge** works: p+1=2·41² with positive factors; all `p/4<x≤3p/4` and all divisors of each gcd tested. The Type II tuples `(e,b,d,f)=(29,1,29,10),(5,5,34,1)` show the two different losses. In the first, 29 is negative; in the second, 5³ overspends the 5-budget of two and 17 does not divide p²−1. No absence of ES claimed.
+**Pressure, CERTIFIED at 3361 and 9601** (author gcd-divisor test and independent Opus full-solution, all-edge enumeration). At 9601 this wins with `x=2406,y=1008105,z=269500070`, δ₁ and a=86409. At 3361 **no edge** works: p+1=2·41² with positive factors; all `p/4<x≤3p/4` and all divisors of each gcd tested. The Type II tuples `(e,b,d,f)=(29,1,29,10),(5,5,34,1)` show the two different losses. In the first, 29 is negative; in the second, 5³ overspends the 5-budget of two and 17 does not divide p²−1. No absence of ES claimed.
 
 **Replay and screens.** `ulimit -v 2000000; timeout 25 uv run --offline --no-project python scripts/z94_simultaneous_defect.py` (unit example and direct gcd test, integer trial division, one engine). F1: the §7 point has the §2 Jacobi obstruction; §8 uses primality in the split classification and exact type restriction, not a local-global statement. F2: the conic parity and determinant use 4, not a proof of 8/p; at 9601 §8 uses `e b²=9`, necessarily odd e. F3: no exhaustion over composite inputs. F4: 3361 defeats **both** the reduced supply of §6 and the unrestricted split-edge test despite the infinite unreduced supply of §7. B1–6: the new mechanism tries to remove the tied modulus by splitting in x *before* selecting x; it never uses a count heuristic, reflection of a signed triple or an average over p. What remained was an actual divisor of a gcd; its support restriction shows why this family does not suffice. The §7 height bill concerns no chain of multiple exchanges.
 
