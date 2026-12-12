@@ -48,7 +48,7 @@ Fix k with (k/p) = −1 (e.g. k = q). Need a and an ideal 𝔡 | β_a := 1+2a√
 **Hole (exact):** the mod-a condition is a ray-class condition on a divisor of the *specific* element β_a whose ray modulus
 is a itself — B2 with the tie moved from p to a. Choosing a | p±1 makes the target ±1 mod a but the trivial divisors
 (1, β_a) then violate the mod-4k condition; nothing forces a nontrivial divisor of β_a into the class. Linear-in-k variant
-(a fixed, k moving) reduces to the same core event (§1) with m = d′.
+(a fixed, k moving) reduces to the same core event (§1) with m = d′. [WITHDRAWN, see below]
 
 ## 4. Attempt B — descent on K(p)
 

@@ -4,7 +4,7 @@ def hj_len(n,A):
     while A:
         b=-(-n//A); n,A=A,b*A-n; r+=1
     return r
-def leg(a,p): 
+def leg(a,p):
     t=pow(a,(p-1)//2,p); return -1 if t==p-1 else t
 def isprime(n): return n>1 and all(n%q for q in range(2,int(n**.5)+1))
 def h_neg(D): # class number of disc D<0 (forms)
