@@ -1,6 +1,6 @@
 """Finite closed sets in the reciprocal link; standalone exact integer checks."""
 from math import gcd, isqrt
-from pathlib import Path
+from itertools import combinations_with_replacement
 
 
 def atoms(L, a):
@@ -45,6 +45,27 @@ def test(bound):
     print('L<=', bound, 'tested/silent/nonempty', tested, survivors, retained)
 
 
+def dual_check(L, p, q, splits):
+    assert p % 24 == 1 and gcd(L, p) == 1
+    assert all(p % i for i in range(2, isqrt(p)+1))
+    if p == 876481:
+        assert all(pow(i, (p-1)//2, p) == 1 for i in range(1, q))
+    assert pow(q, (p-1)//2, p) == p-1 and L % q == 0
+    m = 4*L
+    divisors = sorted({v for d in range(1, isqrt(L)+1) if L % d == 0
+                       for v in (d, L//d)})
+    generated = {1}
+    for t in divisors:
+        if any(t-x in generated for x in generated):
+            generated.add(t)
+    for a, pair in zip((p, pow(p, -1, m)), splits):
+        assert sum(pair) == a % m and set(pair) <= generated
+    S = {c*d % m for d in divisors for c in (1, p)}
+    sums = {(u+v) % m for u,v in combinations_with_replacement(S, 2)}
+    assert S <= sums and 1 in S and not any((-u) % m in sums for u in S)
+    print('dual counterexample', L, p, p % 840, q, len(S), len(sums))
+
+
 if __name__ == '__main__':
     for p, L in [(409, 20), (577, 140)]:
         S = atoms(L, p)
@@ -55,15 +76,5 @@ if __name__ == '__main__':
             assert U == closed(4 * L, U) and not hit(4 * L, U)
             assert 1 in U and {L//10, L//2, p*L//5 % (4*L)} <= T
     test(1200)
-    for file in sorted(Path('data/z58/screens').glob('*.txt')):
-        ns = [int(s.split()[0]) for s in file.read_text().splitlines()
-              if s.strip() and not s.startswith('#')]
-        print(file.stem, len(ns), 'in 1 mod 24', sum(n % 24 == 1 for n in ns))
-        if file.stem.startswith('composite'):
-            continue
-        for p in ns:
-            if p % 24 != 1:
-                continue
-            J = (p-1)//3
-            D = J*(p-1)
-            assert J+p == 4*J+1 and D//J+1 == p and p*(p+3) <= 6*D
+    dual_check(43758, 876481, 13, ((34, 1287), (78, 187)))
+    dual_check(3813984, 2473, 19, ((136, 2337), (697, 5472)))
