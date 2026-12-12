@@ -149,3 +149,5 @@ unit nonsquare classes at the periods m≤T, so it covers the ET-class quadratur
 * The explicit `η(s)` in the fundamental lemma.
 * Primes other than 40009 in the quadrature replay.
 * External priority; no claim is made.
+* The brief asks for a check of explicit-formula claims. The range contains none: §10 uses Burgess, the sieve and ET,
+  not an explicit formula. So nothing of that kind needed checking here.
