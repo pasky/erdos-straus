@@ -1,7 +1,7 @@
 ## §0
 Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. `WILD` §2 transfer, `Z68_SIGN` Lemma 1, ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
-Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess), sharpened in §11 using Pólya–Vinogradov and the Katz–Deligne product bound. Not λ≤3. Partial digits and method tests in §§1–8,12. §13 proves a signed rare-endpoint conditional full-cost estimate, not a better λ bound. §14 gives pointwise one-sided central bounds rel. van der Corput and Erdős–Turán and a reduction to an unproved high moment. §15 proves joint central mixing and total-cost transfer at asymmetric depths (not an order gain) relative to §1's signed expansion, §14, finite-field Weil and Selberg approximation. No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated) and `data/z93/xreview/REVIEW_GLUE_LAMBDA_OPUS2.md` at e4d4c46bd; §10 and §9 P1–P3 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_Q_OPUS.md` at 2757808fb and `data/z93/xreview/REVIEW_GLUE_Q_OPUS2.md` at d2e953271; §§11–12 cross-lab `data/z93/xreview/REVIEW_GLUE_R2B_OPUS.md` at 82d3c3001 and §11 also `data/z93/xreview/REVIEW_GLUE_21_OPUS2.md` at 1c2efd88a; §13 cross-lab `data/z93/xreview/REVIEW_GLUE_R2C_OPUS.md` at d27998c2a; §14 cross-lab `data/z93/xreview/REVIEW_GLUE_R3_OPUS.md` at 3249bb965; §15 cross-lab `data/z93/xreview/REVIEW_GLUE_R3B_OPUS.md` at 7437dbd7d.
+Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess), sharpened in §11 using Pólya–Vinogradov and the Katz–Deligne product bound. Not λ≤3. Partial digits and method tests in §§1–8,12. §13 proves a signed rare-endpoint conditional full-cost estimate, not a better λ bound. §14 gives pointwise one-sided central bounds rel. van der Corput and Erdős–Turán and a reduction to an unproved high moment. §15 proves joint central mixing and total-cost transfer at asymmetric depths (not an order gain) relative to §1's signed expansion, §14, finite-field Weil and Selberg approximation. §16 is a method test (PROVED by elementary Fourier and divisor estimates). No ES result.
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_R2_OPUS.md` at 3058a39c6 (P1–P3 incorporated) and `data/z93/xreview/REVIEW_GLUE_LAMBDA_OPUS2.md` at e4d4c46bd; §10 and §9 P1–P3 two independent cross-lab reviews `data/z93/xreview/REVIEW_GLUE_Q_OPUS.md` at 2757808fb and `data/z93/xreview/REVIEW_GLUE_Q_OPUS2.md` at d2e953271; §§11–12 cross-lab `data/z93/xreview/REVIEW_GLUE_R2B_OPUS.md` at 82d3c3001 and §11 also `data/z93/xreview/REVIEW_GLUE_21_OPUS2.md` at 1c2efd88a; §13 cross-lab `data/z93/xreview/REVIEW_GLUE_R2C_OPUS.md` at d27998c2a; §14 cross-lab `data/z93/xreview/REVIEW_GLUE_R3_OPUS.md` at 3249bb965; §15 cross-lab `data/z93/xreview/REVIEW_GLUE_R3B_OPUS.md` at 7437dbd7d; §16 none.
 Triage: RECORD (§§9–11, repository comparison), BARRIER-SCOPED (§6.2)
 STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed; deduction not formalized). Retain z86 `λ(p)≪log(2q) log₂(3q)` for every odd prime nonresidue q at p≡1 (4); explicitly `λ(p)≤(165/(4π²)+o(1)) log q log₂ q` as q→∞ (§11, rel. ABH, Weil–Estermann, lower linear sieve, Mertens, reciprocity, Pólya–Vinogradov and Katz–Deligne).
 
@@ -709,7 +709,83 @@ Thus θ<1/16 is the threshold of the **termwise** eighth-moment Weil budget p^(�
 
 for some fixed r and κ>0, uniformly just on the model sequences of (33) for each given central K,H (the net depends on the test box but not on E,G). Indeed take ε<min(σ/100,κσ/30), so the net costs O(B^(3+κ/2)). The centered error is then O(B^(−κ/(4r))), and take 2d<σκ/(4r) as well as d small enough for off-centre mixing. This is sufficient only if the family remains available after imposing these parameter inequalities (in particular the rarity exponent cannot be chosen independently *after* fixing G). The main terms have absolute constants, so §13.3 applies. This reduction is not a proof of the displayed moment for deep G; (36) explains why the summed absolute errors of the present Weil expansion cannot supply it.
 
-## 16. Screens
+## 16. R3c: full cost versus Fourier budget, allowing leakage
+
+A softened endpoint might be cheap *on average* without excluding every large digit. Thus (36), which uses support exclusions, does not by itself settle the low-Wiener-weight strategy. Here is a stronger test using cancellation between the frequencies of rational approximants. It applies also to signed combinations of a broad class of trace functions when the final weight is nonnegative. It does **not** preclude cancellation in the actual shifted products (34).
+
+**Theorem (PROVED, elementary).** Let μ be a probability on 1≤a<p, p prime tending to infinity. Put L=log p and suppose for fixed 0≤θ<1/2 that
+
+    ‖μ̂‖₁ := ∑_{h mod p} |E_μ e_p(ha)| ≤ p^(θ+o(1)).
+
+Then
+
+    E_μ r(p/a) ≥ (3/π²)(1−2θ)² L² − o(L²).                                 (37)
+
+In particular even a soft weight giving expected HJ cost O(L log L), without pointwise exclusions, needs norm at least p^(1/2−o(1)). This is about an expectation: it is **not** a lower bound for λ or for what a first moment with truncation and removal of a small exceptional set can do. The uniform probability itself has bounded norm and typical cost of order L log L, not L².
+
+**Proof.** For dyadic K and integer H≥3 let D_{K,H}(a) count
+
+    K≤k<2K,     1≤l≤p/(Hk),     a≡−l/k mod p,
+
+without a primitivity restriction, 2K<p. Each pair gives n=(ak+l)/p and hence an approximation n/k above a/p with error ≤1/(Hk²). If j=(n,k), the reduced rational is an upper convergent with next ordinary digit c even-*indexed*, and 1/(c+2) < 1/(H j²) by the error formula. For each fixed convergent and j the pair k,l is unique at given a. Consequently over any disjoint k blocks and any choices of threshold ranges H≥3,
+
+    ∑_{K,H} D_{K,H}(a) ≤ ∑_{even-index digits c} ∑_{j≥1}(c+2)/j²
+                        ≤ ζ(2) (r(p/a)+O(L)).                              (38)
+
+Here the digit count is O(L) by Fibonacci. No truncation of c has been made; keeping multiplicity in (38) is important.
+
+Test each block against μ by Fourier inversion. At nonzero frequency h the complete Fourier sum of D is, up to sign,
+
+    ∑_{K≤k<2K} ∑_{l≤p/(Hk)} e_p(h l/k) ≪ p^o(1)(K+p/(HK)).                  (39)
+
+Indeed the inner sum is bounded by O(min{p/(HK),p/|h/k|_p}) with centred residue distance. For |h/k|_p≤V there are ≪(1+KV/p)p^o(1) possible k: write k v=h+np, a nonzero integer of size O(p²), and use the divisor bound for the O(1+KV/p) choices of n, with h centred. Sum over dyadic V. Thus for fixed small ε>0, uniformly for
+
+    K≥p^(θ+ε),     3≤H≤p^(1−θ−ε)/K,
+
+we have E_μ D_{K,H}=(log 2 + o(1))/H. The zero mode contributes H⁻¹∑_{K≤k<2K}1/k+O(K/p) and the other frequencies cost ≪p^(θ−1+o(1))(K+p/(HK))=o(1/H). Summing H then K gives
+
+    ∑ E_μ D_{K,H} ≥ (1/2)(1−2θ−2ε)² L² + o(L²),
+
+by summing the linear function log(p^(1−θ−ε)/K) on the dyadic grid (O(L) total endpoint errors). Apply (38), then send ε to zero. This proves (37).
+
+**A wider dictionary.** Suppose instead pμ(a), extended by zero at a=0, is a linear combination of functions each with *normalized* Fourier coefficients bounded by C/√p off at most C frequencies, and bounded there by C, with sum of absolute coefficients ≤p^(θ+o(1)), for fixed 0≤θ<1/4 and absolute C. Then
+
+    E_μ r(p/a) ≥ (3/π²)(1/2−2θ)² L² − o(L²).                               (40)
+
+Indeed the Fourier ℓ¹ sum of the **unnormalized** sums (39) over h is O(p K log p), by summing absolute geometric-series bounds for each k. For each dictionary term the exceptional nonzero frequencies cost (39), the rest cost O(K p^(−1/2) log p) in the expectation. After weighting we still have the same relative asymptotic in the triangle K≥p^(θ+ε), H≤p^(1/2−θ−ε)/K. Sum as before. Examples include additive characters, their products with bounded-degree rational additive phases with a nonzero simple pole (Weil, poles omitted), and normalized classical Kloosterman traces of linear arguments with nonzero slope (by direct Fourier transformation). No uniform claim about arbitrary functions termed “trace functions” is intended.
+
+Thus replacing linear modes by these packets and then using termwise square-root bounds in the eighth moment would still be far short if the chosen endpoint weight must have low expected **total** cost: even a coefficient budget just below p^(1/4) is excluded by (40), versus p^(1/16) for that termwise approach. We next strengthen the obstruction to partial prefixes, truncated moments, and even some signed tests.
+
+### 16.1. Primitive inversion at no power loss
+
+Allow μ even to be real signed with mass 1 on [1,p−1]. In the dictionary case likewise permit a signed final combination, normalized to this mass and zero at residue 0. Take fixed exponents
+
+    θ < x < y < 1−θ             for the ordinary Fourier budget,
+    θ < x < y < 1/2−θ           for the wider dictionary budget.
+
+For each a let S⁎(a) sum over **even** ordinary digits c of a/p with preceding denominator k∈[p^x,p^y]. For preceding convergent n/k put l=pn−ak. Give each digit the score
+
+    #{H integer : 3≤H≤⌊L⌋, kl≤p/H}.
+
+Thus S⁎≥0 and its difference from the sum of min(c,⌊L⌋) in that range is O(L) pointwise (two removed thresholds and the convergent formula). Then
+
+    ∑_a μ(a) S⁎(a) = ((6/π²)(y−x)+o(1)) L log L.                            (41)
+
+In particular the actual **truncated** leading cost on every such interior band is unchanged for probability weights, not just lower bounded. A real signed minorant nonpositive away from points of total cost o(L log L) on the band cannot have both such a budget and bounded total positive mass, since the nonnegative score is then uniformly o(L log L) on its positive support. There is no inference for minorants with arbitrarily large positive mass or for a signed cancellation strategy used *inside* the shifted products.
+
+**Proof.** For H≥3, the primitive pairs in D_{K,H} are precisely the score contributions, by the upper-convergent argument; gcd(k,n)=gcd(k,l) since k<p. Apply Möbius over j|k,l. After division by j the frequency sum is of the form (39) on the k range scaled by 1/j, with cap p/(H j²) on the product. Thus the bound at nonzero frequency is
+
+    ≪ p^o(1) (K/j + p/(HKj)).
+
+Summing over all j≤2K costs only a logarithm. Similarly the absolute sum over frequencies used in the dictionary case is O(p K log² p) after inversion. These arguments work for any subinterval of [K,2K), including end blocks. At frequency zero the normalized count for a full block is
+
+    ∑_{j≤2K} μ_Mob(j) [ (log 2)/(H j²) + O(1/(HjK)+K/(jp)) ],
+
+by summing reciprocal k after division (μ_Mob denotes Möbius). The same formula holds for half-open subintervals replacing log 2 by their logarithmic width; singleton endpoints can instead be absorbed by enlarging the half-open upper bound by one at integer equality. Summing errors, the tail of ∑μ_Mob(j)/j², and all nonzero frequencies as in (39)–(40) gives an absolute power saving uniformly for H≤L in the stated interior range. This proves (41) by summing dyadic blocks and thresholds. ∎
+
+**Bearing on deep endpoint selection.** For an endpoint with preceding denominators protected up to p^(1/2−δ), even allowing only a bound on the weighted *mean* truncated cost there, (41) requires Fourier exponent ≥1/2−δ, and dictionary exponent ≥min{1/4,1/2−δ}, to reduce it to o(L log L). It is therefore not enough to exploit the choice of a more efficient subpopulation and pay absolute coefficient sums in (34). This does not rule out an aggregate estimate using cross-frequency cancellation.
+
+## 17. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
