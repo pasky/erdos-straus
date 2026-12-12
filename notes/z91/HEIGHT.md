@@ -1,7 +1,8 @@
 ## §0
 Result: Ordinary abc forces a simultaneous squarefree law on moving levels uniformly in p (asymptotic, ineffective), compatible with complete two-type failure along polynomially many signed square rays. Label: CONDITIONAL on abc (law); PROVED (ray misses, rel. PNT in fixed progressions)
 Scope: No implication to eventual ES; a pointwise way of checking proposed radical contradictions, not a lower bound for solutions.
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified)
+Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified); none for §§5–7
 Triage: NULL
 STATUS delta: none
 
@@ -76,3 +77,77 @@ For B the same ordering gives uch≪X. Also `t | 4u²h+1` since `4uvh=pt+1`. Fir
 Indeed one way fixes h and solves for u with at most eight roots (e is odd, squarefree with at most three prime factors); the other fixes u and solves for h with one root. Nonunits yield none. For each pair, t has at most X^o(1) options by the divisor bound, and c≪X/(UW); these choices determine p. Since U²W≫e in nonempty boxes, max(U,W)≫e^(1/3). Thus there are at most `X^(1+o(1)) e^(−1/3)` inputs after summing boxes. The union over both lists costs `≪X^(.99+o(1))`. The progression conditions have ≫X/log X primes, and `(33/p)=−1`. ∎
 
 **Limit.** This does not impose any absence at unrelated levels and in particular does not control the *least* signed seed. It kills the step “a full ray of misses, or even polynomially many, forces a radical deficit” in the generality of §2. To exploit abc one needs a different inverse implication using overlap with the rest of the levels. No route yet from all-level failure to such a deficit.
+
+## 5. R1b: the full matrix of unpaid fractions, not a ray
+
+**Exact normalization (elementary).** Fix a hard prime p. Use first denominators X and ph, `p/4<X≤3p/4`, `1≤h≤2p³`. This covers every solution after sorting the least denominator first and choosing a p-multiple in one other position. Indeed if ph is largest the middle denominator z is ≤2pX/(4X−p) and positivity gives `ph≤pXz`; if ph is middle it is itself ≤2pX. A p-multiple must occur by clearing the original denominators. Write
+
+    m₀=4h−1,  s=gcd(m₀,p),   m=m₀/s,   P=p/s,
+    A_X=mX−Ph,   U_X=A_X/gcd(A_X,h²)    (A_X>0).
+
+The missing denominator would be `PXh/A_X`. Its reduced denominator is **exactly** U_X: `(A_X,mP)=1` by `(X,p)=1` and `(m,Ph)=1`. Multiply `Xh` by m to reduce it to `Ph²` mod A_X. Thus failure forces `U_X>1` in every positive cell, including the s=p rows. The shifted level attached to X is `4X−p`; moving X moves the level. Compare `CAP_DOWN.md` §3 from the other coordinate.
+
+**Pair test (CONDITIONAL on abc).** For any two different positive cells in one row, let `R_ij` be the product of the numerator and denominator of `U_i/U_j` in lowest terms (indices here are the X's themselves). Then
+
+    rad(R_ij) · rad(hm) · |i−j| ≫_ε max(A_i,A_j)^(1−ε).       (5)
+
+In fact if `c=gcd(A_i,A_j)` then `c | i−j` as `(A_i,m)=1`. Apply ordinary abc to the two primitive entries with difference `m(i−j)/c`. Outside h their reduced product is supported on exactly the primes of R_ij outside h. Bound the radical of the difference by `rad(m)|i−j|/c`, and cancel c. This works even if the canceled common part has enormous height. No summation in p or the row.
+
+**Block test (CONDITIONAL on abc).** On any arithmetic progression `X_j=X₀+jB`, `0≤j<k`, B positive, of positive cells in this row, let R be the radical of the lcm of all the reduced products R_ij in this block, omitting primes of h. Set `C=gcd(A_{X₀},mB)`, `Y=A_{X₀}/C`, `Z=mB/C`, `M=max(Y,Z)`. Then for fixed k≥2,
+
+    R · rad(h) · rad(Z) ≫_{k,ε} M^(k−1−ε).                  (6)
+
+Indeed `Y+jZ` are the fixed marks of §2 on the primitive pair Y,Z (use 0,∞ and −1,…,−(k−1)). The only primes that can divide two such values are ≤k. More precisely every prime of a primitive entry outside h survives in *some* ratio, as no prime divides all primitive entries. The exponents of C cancel before taking radicals; deleting whole primes on the grounds that they divide C would be wrong. Thus the product of marked radicals (union of supports) is bounded by the left side, giving (6).
+
+**All rows, growing progressions (CONDITIONAL on abc).** Fix δ,η>0. For every h in §5 and every such progression of length `N≥p^δ`, put `E_j=Y+jZ`. On all but `o_{δ,η}(N)` columns, uniformly, the radical of `E_j` **outside h** is ≥`E_j^(1−η)`. In particular this lower bound on the radical of U_X survives even after canceling the common content C of the entire progression in the A's and dropping all primes that could be paid from h. Here “private” refers to the remaining support: a prime can still recur at differences divisible by it.
+
+Indeed partition the progression into consecutive blocks of fixed length k, losing the first ⌈√N⌉ indices and a final remainder. In a block starting at j the content is still C and the new M equals `E_j≥√N`. The sum over this block of `log(E_i / rad_outside_h(E_i))` is at most `3 log M + log h + O_k(1)` by (6) with ε=1, `rad Z≤M` and `E_i≤kM`. The product of these outside radicals is at least R, as every prime counted in R divides a primitive entry. Since `h≤2p³`, at most `O_{δ,η}(1)` entries can be exceptional per block for p sufficiently large depending on k. Now take k arbitrarily large **after** the limsup. No bound here on the support at the best single column, where a hit could live.
+
+## 6. Linking both directions: four private parts need not be independent
+
+**Rectangle test (CONDITIONAL on abc).** Write `D(X,h)=4Xh−ph−X=s A_X` and put back the row index on U. Take distinct i,j and h,k with all four cells positive. Set
+
+    V = U(i,h) U(j,k) / (U(i,k) U(j,h)),
+    L = max(D(i,h) D(j,k), D(i,k) D(j,h)),
+    G = gcd(ij,hk).
+
+Write rad on a positive rational for the product of primes of nonzero valuation *after cancellation*. Then
+
+    rad(V) · rad(G) · p |i−j| |h−k|  ≫_ε  L^(1−ε).        (7)
+
+Indeed the two integer products differ by `−p(i−j)(h−k)` by the 2-by-2 determinant. Off p, any prime lost when replacing D by U divides both the row and column of its cell: it divides h and A, hence X as `(m,h)=1`. Thus outside pG the valuations in the quotient of the two products are **exactly** those of V. Divide all three terms by their gcd C and apply abc. The valuation equality also holds at p: s cancels row by row, and `gcd(A_X,h²)` is prime to p (if p divides h then m is a p-unit and p does not divide X). Thus even when p is entirely canceled in the difference, no extra p is needed for the quotient. Use `rad(p(i−j)(h−k)/C) ≤ p|i−j||h−k|/C` and cancel C as in (5). For example, take both columns in `[p/3,p/2]` and both rows in `[p,2p]`. Here `L≫p⁴`, `G≤p²`, so if both gaps are ≤p^.1 then `rad(V)≫p^(.8−4ε)`. It would suffice to force just one such rectangle of misses with all residual primes canceling in V. This is not a conclusion from `U>1`. In fact large cells that already pay are not expected to be near each other in such a rectangle either.
+
+## 7. A simultaneous forced family and the equal-ratio degeneration
+
+Use **all** levels `3≤t<p`, `t≡3 mod 4`, `i_t=(p+t)/4`. A support-only completion means here
+
+    rad(w_t) | i_t,   w_t≡−1 mod t,   h_t=i_t(1+w_t)/t.
+
+Indeed `D(i_t,h_t)=i_t w_t`. Its exact reduced unpaid denominator in §5 is `w_t/gcd(w_t,i_t)` since `gcd(w_t,t)=1` and `gcd(w_t,1+w_t)=1` (and p is absent). Thus failure would imply **w_t∤i_t at every such choice**. We allow h outside the solution bound in §5: all the identities still hold, and no hit at such heights is possible.
+
+**Actual sharing at every seed (PROVED).** Take any odd prime q with `(q/p)=−1`. Group together all primes `t≡3 (4)` below p with `q|i_t`. Then `(q/t)=(p/q)=−1` by reciprocity and `p≡−t mod q`. These groups taken together cover *every* prime t in this range with `(p/t)=−1`: indeed `(i_t/p)=(t/p)=−1`, and 2 has positive character. For any one group take any odd multiple M of the lcm of `(t−1)/2` in it. The same `w_t=q^M` works at every member by Euler's criterion. Even the second coordinates have the actual common multiplier `1+q^M` before division by t. But on a miss all this implies for the one-prime test is `v_q(i_t)<ord_t(q)/2`, since the order has exactly one factor of 2. In particular one cannot use M in place of `v_q(i_t)` for payment.
+
+**Unequal ratio test (CONDITIONAL on abc).** For *any* two support-only completions at levels t,s, set `w=w_t`, `v=w_s`, `g=gcd(w,v)`, and `L=max(w,v)`. If `w≠v` then
+
+    rad(h_t/h_s) · rad(t s i_t i_s) · |w/g−v/g| ≫_ε L^(1−ε).        (8)
+
+Indeed `(w+1)/(v+1)=t h_t i_s/(s h_s i_t)`. The difference of the integer entries before reducing is `g(w/g−v/g)`. On dividing by their gcd C (coprime to g, hence dividing the small difference), apply ordinary abc. In the union of prime supports count g only once: `rad(g)|rad(i_t i_s)`. The radical is at most the left side divided by C, while the height is ≥L/C. This gives (8) with fixed marks 0,1,∞, uniform even for moving p and arbitrary shared private factors. The estimate uses the **reduced** h ratio, not the two individual radicals.
+
+**Stress test.** On the entire simultaneous construction the two ratios of interest can both be extraordinarily simple: `w/v=1`, `h_t/h_s=i_t s/(i_s t)` of height <p², for arbitrarily large L. Equation (8) is then *inapplicable*, because its third term is zero. At fixed p take instead `w=q^(M+ord_t(q))`, `v=q^M` in the same group. The altered entries still satisfy all support congruences, and `w/g−v/g=q^ord_t(q)−1` is fixed. Now (8) forces a radical of size `≫_{p,ε} L^(1−ε)` in the second-coordinate ratio, even though its real value stays bounded as M grows. The two regimes already occur without any input-failure assumption. Example at p=3361, q=11: t,s=71,379 have i's 858,935 (each with one 11); half-orders 35,27. At M=945 the h ratio is 29562/6035, and raising just the first exponent to 1015 preserves the first congruence. Elementary replay:
+
+```
+(ulimit -v 1000000; timeout 10 uv run --offline --no-project python -B - <<'PY'
+from fractions import Fraction
+assert pow(11,1680,3361)==3360
+for t,i,j in [(71,858,35),(379,935,27)]:
+    assert 4*i==3361+t and i%11==0 and i%121
+    assert next(k for k in range(1,190) if pow(11,k,t)==t-1)==j
+    assert pow(11,945,t)==t-1
+assert pow(11,1015,71)==70 and Fraction(858*379,935*71)==Fraction(29562,6035)
+PY
+)
+```
+
+**R1b screens.** F1: no coprime negative Jacobi seed at a square. F2: the orientation uses 4 in `m₀,D`; the bounds do not force a 4 or 8 hit (even 241 has the synchronous test with q=7 and t=11,67 by reciprocity). F3: the complete-coverage step for the matrix uses a prime, not composite zeros. F4: neither a (★) zero nor a G-star zero is an all-miss matrix; §3 uses actual opposite divisors. No lower bound by a detector size, pooling of unrelated factors, or p-average in §§5–7. The support family tests a specific mechanism for applying abc, not a purported supply of integral points.
+
+**Obstruction.** None of (5)–(8) has a moving-mark loss. What is missing is arithmetic: a maximal use of shared factors in the forced family leaves a zero difference, not a nonzero low-radical difference. Breaking that equality by changing one exponent costs *new* divisors of `1+w` unless some separate constraint forces the two reduced h's to be smooth. Neither `U>1` in every cell nor the valuation inequalities just proved supply that constraint. No conditional ES claim.
