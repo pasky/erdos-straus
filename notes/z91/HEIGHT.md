@@ -2,8 +2,8 @@
 Result: Ordinary abc forces a simultaneous squarefree law on moving levels uniformly in p (asymptotic, ineffective), compatible with complete two-type failure along polynomially many signed square rays. Label: CONDITIONAL on abc (law); PROVED (ray misses, rel. PNT in fixed progressions)
 Scope: No implication to eventual ES; a pointwise way of checking proposed radical contradictions, not a lower bound for solutions.
 Result (R1b): Under abc, private radicals survive on almost every column in every long progression in every row of the exact unpaid matrix; synchronized shared factors can instead produce a zero difference outside the unequal-ratio test. Label: CONDITIONAL on abc (estimates); PROVED (synchronization)
-Result (R1c): In the forced minimum cross a fourth minimum needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
-Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified); none for §§5–9
+Result (R1c): In the forced minimum cross a fourth minimum with e>1 and d≠p needs widely separated rows; on a different route, simultaneous norm axes obey two pointwise exclusion bounds. Label: PROVED (elementary spacing; projections rel. Fermat and Schmidt)
+Review: cross-model (`data/z91/xreview/REVIEW_HEIGHT_OPUS.md`, §§1–4; R1 clarified; `data/z91/xreview/REVIEW_HEIGHT_R1B_OPUS.md` §§5–7; `data/z91/xreview/REVIEW_HEIGHT_R1C_OPUS.md` §§8–9)
 Triage: NULL
 STATUS delta: none
 
@@ -194,7 +194,7 @@ Indeed `Z68_U7F.md` Lemma 2 forces the prime factors of `(p+1)/2` to be 1 mod 4 
 
 **Near the common axis (PROVED relative to Fermat's theorem on four squares in arithmetic progression).** For at least one d, **every** representation has `x_d≥p^(1/4)`, for p sufficiently large. Otherwise choose one small x in each. The three integer y's have squares in `(p−√p,p+1]`, hence are the same y (adjacent squares in this range differ by more than `√p+1`). Then `1,x₁²,x₂²,x₃²` form an arithmetic progression of difference `p−y²`. Fermat rules it out unless p is square. This is the precise odd-square escape: at p=m² take x=1 and y=m at all three places. Even simultaneous alignment without smallness, i.e. a single common y, suffices.
 
-**Near the other axis (PROVED relative to Schmidt's Subspace Theorem).** For any ε>0 at sufficiently large p, all choices in (9) satisfy
+**Near the other axis (PROVED relative to Schmidt's Subspace Theorem; ineffective).** For any ε>0 at sufficiently large p, all choices in (9) satisfy
 
     (1+y₁²+y₂²)(1+y₁²+y₃²) ≥ p^(1/2−ε).                        (10)
 
