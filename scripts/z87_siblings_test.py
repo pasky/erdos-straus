@@ -70,6 +70,11 @@ if __name__ == '__main__':
         prove(p)
         q = first(p)
         print('planted', p, packet(p, q))
+        cap, g = state(p, 1261, 82)
+        assert g == 389 and chi(p, g) < 0 and state(p, 31898, 13)[0] < cap
+        onward = run(p, 82*g, cap, 'proper')
+        assert onward[2][0] in ('word', 'dual')
+        print('strict repair', onward)
         if p == 152217035788476481:
             T = state(p, 82, 97)[0]
             t, g = state(p, 1261, 1)

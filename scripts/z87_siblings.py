@@ -24,7 +24,7 @@ def forms(Q):
     return (p, Q, p+q, p+Y, p+1, p+2, p+s, Q+1, p+Q, p*Q+1)
 
 
-def check():
+def progression():
     assert all(map(prime, (q, s, h, L, 2*R-q, *G)))
     assert len(set(G)) == 4 and min(G) > L > q and L % 4 == 3
     D = R*R-4*q
@@ -58,7 +58,12 @@ def check():
     assert -Q0 % R == h and -q % R == 2*R-q
     assert tuple(-(p+Y)//a % Y for a in A) == G
     assert all((p+Y) % a == 0 for a in A)
-    print('CRT primes', len(loc), 'modulus bits', M.bit_length(), 'discriminant', D)
+    return Q0, M, len(loc), D
+
+
+def check():
+    Q0, M, size, D = progression()
+    print('CRT primes', size, 'modulus bits', M.bit_length(), 'discriminant', D)
     print('defects at', Y, list(zip(A, G)))
     # Fixed residues modulo the growing Q. Units are evaluated at Q=0.
     bound = 0
