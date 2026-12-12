@@ -136,7 +136,7 @@ The F1–F4 and B1–6 screens are honest: no average over p, and odd j with (p/
    not EVIDENCE. Add explicit labels:
    * "PROVED (elementary): ES at p ⟺ some H marks p; large-prime lemma";
    * the theorem as "PROVED rel. BV (ineffective threshold), linear sieve, Mertens".
-   
+
    Update Review to cite this file for §§4–5.
 
 **Optional:**
