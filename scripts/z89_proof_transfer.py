@@ -9,6 +9,7 @@ from fractions import Fraction as F
 sys.path.insert(0, 'scripts')
 from z89_proof_core import primes_upto
 
+MMIN = 2
 def kpoints2(n):
     X = math.isqrt(n) + 2
     rem = [n + x for x in range(X + 1)]; fac = [[] for _ in range(X + 1)]
@@ -25,7 +26,7 @@ def kpoints2(n):
         for y in divs:
             if y < x or (n + x + y) % (x * y): continue
             m = (n + x + y) // (x * y)
-            if m >= 2: out.append((m, x, y))
+            if m >= MMIN: out.append((m, x, y))
     return out
 
 def good(n, t, u, v):
@@ -75,5 +76,6 @@ def run(p):
     print(p, p % 840, 'q', q, 'K', len(pts), 'good', ng, 'seeds', len(seeds), 'goodseeds', sg,
           'reach', len(seen), 'goodreach', rg, 'unreached_good', ng - rg, 'lemma_viol', bad_lemma)
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    if sys.argv[1] == "--m1": MMIN = 1; sys.argv.pop(1)
     for a in sys.argv[1:]: run(int(a))

@@ -1,14 +1,15 @@
 # z89 PROOF — independent pointwise tryhard (Claude Opus lane)
 
 ```
-Result: Checkpoint 1. No proof of ES. A unified "core pair" encoding of (★), the Type I b=1 slice and the numerator-8 lines
-        (§1), the p-free Type I covering + nonresidue-anchor lemma (§2), two attempts with exact holes (§3–4).
-Label: PROVED for the elementary encodings in §§1–2 (re-encodings, ET-equivalent, not new mathematics about ES);
-       Assessment for §§3–4.
+Result: Final for R1–R3. No proof of ES. Exact METHOD-CX: share-letter transfer closure from p+1 seeds is bad-only at
+        322030801 (§9), explained by an elementary sign-flip lemma; I/II feedback identities and a forced-factor
+        routing lemma (§11) with an e₀-slice failure census. §§1–2, 10 are credited re-encodings (DK, PARITYF, ET).
+Label: PROVED (elementary) for §§1–2, 9.2, 10, 11.1–11.3; CERTIFIED as stated (single engine) for §§6, 9.3, 11.4;
+       Assessment for §§3–4, 8, 12.
 Scope: Nothing here proves ES for any prime outside known classes. No relaxation/family is claimed as ES.
 Review: none
-Triage: NULL (checkpoint)
-STATUS delta: none
+Triage: METHOD-CX (sign-flip lemma + 322030801 closure) / NULL otherwise
+STATUS delta: none (FRONTIER §6 one-liner proposed in §12)
 ```
 
 ## 0.1 Astra R1 review fixes (applied; `data/z89/xreview/REVIEW_PROOF_ASTRA.md` at 13c11caa0)
@@ -25,7 +26,7 @@ STATUS delta: none
   both ≡ 2 (4) in general, only on bad words.
 * The screen table in §6 is corrected in place (squares 49 vs 2401; column shift for the (★)-zero row; the F2 range).
 
-## 1. Core-pair encoding (PROVED, elementary — **not new**: K(p) is DEDEKIND_ES Lemma 1.1's L₃(p) incl. boundary letters,
+## 1. Core-pair encoding (PROVED, elementary — **not new**: K(p) is Z62_PARITYF Thm 2.1's set (= DK's L₃(p) when all letters ≥ 2),
 I1 is DK Cor 1.2 "Type I, a = 1", and DK Thm 4.5 shows the five slices 4|t, 4|u, 4|v, 4|tu−1, 4|tv−1 are exactly the
 Jacobi-(−1) words; also = Z62_PARITYF's S_n. Credit there; my §1 adds only the numerator-8 bookkeeping below.)
 
@@ -74,11 +75,6 @@ K(p) is never empty: (1,y,(p+1)/y+1) for y | p+1. Moves: fix y, replace x by (p+
 iff x | p−1 — not automatic; no Vieta involution exists (every variable enters linearly). **Hole:** each move needs a new
 divisor of a new shifted integer in a class tied to the current coordinate (B2 again); no well-founded quantity found.
 
-## 5. Next forcing attack (planned)
-Test K(p) for the 4-specific classes on F1–F4 and 8/131, 8/241 (script `scripts/z89_proof_core.py`), then attack a
-*global* (all-m) sign/parity invariant on K(p): the product formula over (Jacobi symbols of) the two factors mx−1, my−1,
-looking for a forced point with m ≡ 4 (8) or 3 (8) rather than a single slice.
-
 ## 6. Pressure test of §1 (CERTIFIED as stated: exhaustive x ≤ √n+2 sieve, every reported class verified by exact
 `Fraction` identities on its first 5 hits; one engine, no independent replay)
 Replay: `uv run --offline --no-project python scripts/z89_proof_core.py 131 241 11 17 1681 2401 7921 <F1 primes> <F3 first 4>`
@@ -96,13 +92,6 @@ composite R-zeros ≤ 8·10⁶, I1_4 = 0 exactly at 105, 465, 801, 2641, 2929, 3
 all hits verified. Reading (Assessment): this is DK's interior-slice evidence again, not progress on B2.
 **Withdrawn (R1b):** checkpoint 1 called "(★) ∪ Type I b=1" a fixed menu that fails conditionally on H. Wrong: it ranges
 over unbounded levels m, so it is not a fixed menu in B2's two-coordinate sense, and I have no proof that it fails.
-
-## 7. Exact hole after checkpoint 1 (superseded by §8)
-Every route tried (Attempts A, B; CF/K(p)/covering forms) reduces to: *some K(p)-point (an integer factorization
-mp+1 = (mx−1)(my−1)) in the 4-specific class of m*. The only p-global constraint found on K(p) is quadratic (Jacobi
-parity of mx−1, my−1 against p), which item 9 says cannot single out the class. Next: look for a non-quadratic global
-relation on K(p) (e.g. counting K(p) with signs by m mod 8 via the theta-quotient identity, asking whether the
-4-specific signed count is forced nonzero), and attack it if it survives F1–F4.
 
 ## 8. R1b — all-m signed invariant: tested, collapses; pivot
 
@@ -127,12 +116,6 @@ the ratios trend down on selected examples but not monotonically (37 → 53). Dr
 **Verdict R1b.** The signed all-m route gives nothing beyond DK/PARITYF. Exact remaining hole: force one length-3 word of p
 into a 2-adically good cell (§8.2). Any reciprocity or character input only sees the Jacobi layer, which is already
 exactly the cell partition.
-**Next forcing attack (R2 proposal):** the 2-adic carry itself. For p ≡ 1 (8), t ≡ 3 (8) words have
-(tu−1)(tv−1) = tp+1 with 2-adic valuation sum 2, both factors ≡ 2 (4) **only on bad words** (Astra:
-(3,2,15) gives 73 with factors 5, 44). Ask whether the *2-power part* of tp+1 across the AP t ≡ 3 (8),
-together with the odd-part words at t' = 2t, 4t (the refinement/contraction maps of Z68 restricted to powers of 2), gives
-a forced transfer from a bad cell to a good cell. Kill test: find p ≤ 10⁷ where the transfer graph has a bad-only
-connected component containing all of L₃(p).
 
 ## 9. R2a — exact share-letter transfers from supplied seeds: refuted at 322030801
 
@@ -168,19 +151,21 @@ edges flip by ((mx−1)(mx′−1)/p), a product of two divisors of mp+1; same c
 | 13784401 | 1 | 13 | 62 | 44 | 4 | 0 | 17 | 6 | 38 |
 | 27720001 | 1 | 17 | 66 | 45 | 4 | 0 | 24 | 8 | 37 |
 
-(also 409, 2521, 76441, 4681609: closures reach good words.) **At 322030801 the seed closure is exactly six words,**
+(also 409, 2521, 76441, 4681609: closures reach good words.) **At 322030801 the seed closure (middle letter ≥ 2) is exactly six words,**
 (t,u,v) = (p+2,1,1), (3,1,161015401), ((p+1)/2,1,2), (2,1,p+1), (2,2,107343601), (53671801,2,3). Every letter is a
 residue (p+1 = 2·161015401, the second factor prime ≡ 1 (4)), all six are bad, and the fibres over letters 1, 2, 3 and
-the large letters contain no further words. The 45 good words sit in components that the seeds cannot reach. **So any
+the large letters contain no further words. The 45 good words sit in components that the seeds cannot reach. **R3 re-check including middle letter m = 1**
+(`scripts/z89_proof_transfer.py --m1`; Astra: m = 1 belongs to K and can be good via the 4|u, 4|v formulas): the closure
+grows to 8 words, still 0 good, 45 good unreached (13784401: 19 reached, 6 good; 3361: all 24 reached). **So any
 proof by connectivity of this exact transfer graph from the p+1 seeds is refuted at 322030801** (exact). This agrees
 with z86 ESCAPE's 2-power-label trap at the same prime and gives the reason. Theoretical reading (Assessment, not a
 theorem): such closures are trap-point phenomena whenever p+1, p+2, p+3, … have few factors in residue classes.
 Whether they occur infinitely often, or conditionally on H, is not claimed.
 
 **9.4 Status.** The 2-adic/transfer route has no traction. Forced exit requires a nonresidue letter, i.e. the
-CT/B2 input again. Pivot (R2b): a global attack on full ES rather than a parity statistic.
+CT/B2 input again.
 
-## 10. R2b pivot (started; Assessment + sketch, nothing claimed proved)
+## 10. Full ES as a p-free covering (elementary; sketch withdrawn)
 
 **Full ES as a p-free open covering (PROVED, elementary; §2 plus its Type II twin).** Type II ⟺ ∃ coprime a,b and
 e | a+b with p ≡ −e (mod 4ab) (from p+e = 4abk). Type I ⟺ ∃ a,k and d | 4a²k+1 with p ≡ −d (mod 4ak). So for
@@ -190,8 +175,6 @@ of Ẑ. T1 says the odd squares lie outside V; the sign lemma says each class li
 every prime r ≥ 83 and r = 73 (STATUS §1D; `notes/z80/R17_WALK.md`, `R17_CRUSH.md`, `Z67_ELL0.md`), so the ℓ₀ sketch
 duplicates prior art. Also "classes whose modulus divides no fixed M" does **not** imply modulus > p. The earlier
 "ultimately archimedean / modulus > p" reading is withdrawn.
-**Former next steps (both dropped):** (i) the ℓ₀ sketch; (ii) withdrawn: the box 4ab ∈ (p, p+a+b] is only the k = 1 part of Type II (p+e = 4abk) and excludes all k ≥ 2
-solutions; it was never ensured to contain a solution.
 
 ## 11. R2b — simultaneous Type I/II feedback at a putative counterexample
 
@@ -234,7 +217,31 @@ step: parity forces existence of ℓ but not its class mod e₀. This is item 9'
 pointwise form, and §11.3 shows that its own progressions cannot repair it alone.
 
 **Verdict R2b.** I/II feedback is exact but it transports only residue data (p²−1, small primes) or one forced
-nonresidue whose class is unconstrained. No new forcing step. Remaining genuinely open idea from this lane: make two forced
-nonresidues (from two slices e₀, e₁ with (p/e)=−1) meet in one integer via §11.1(b). They meet iff ℓ₀ℓ₁ | N_e for
-e ≡ e₀ (4ℓ₀), e ≡ e₁ (4ℓ₁) (CRT, if (e₀−e₁)/4 is suitable), and their product is then ≡ −1 (mod e) iff
-e | ℓ₀ℓ₁+1 — one exact test per pair, size e ≤ ℓ₀ℓ₁+1 vs CRT modulus 4ℓ₀ℓ₁. That is a falsifiable next step.
+nonresidue whose class is unconstrained. No new forcing step. (A two-forced-nonresidue CRT meeting test was proposed and is not pursued: it is again one
+exact divisibility event per pair, with no forced lift.)
+
+
+## 12. R3 — search for a different global mechanism: none found (Assessment, with exact kills)
+
+No proof of a forced simultaneous lift for any pair; per steering I did not run further CRT checks. Candidate global
+mechanisms considered this round and why each dies:
+* **Twisted length polynomial** P_p(z) = Σ_A (A/p) z^{r(p/A)} (P_p(1) = 0, P_p′(1) = M₁ of §8.3). ES ⟸ the z²+z³
+  coefficients are not those of a pure-residue configuration. Finitely many evaluations or L-value identities cannot
+  isolate low coefficients of a polynomial of degree ≍ log p with polylog low mass. Killed (structural, not computed).
+* **Pigeonhole / Thue for Type I** (4abk ≡ 1 (p), e = (4abk−1)/p | a+b). Exact: e < 4abk/p, so boxes with abk ≤ p
+  (Thue/Minkowski scale) reach only e = 3. A general slice needs abk ≈ ep/4. No lattice controls e | a+b there.
+* **Numerator lift** 4/p = 4m/(pm) with a word of pm having middle letter 4m. Exact: pm = 4muv−u−v ⟺ p = 4uv−(u+v)/m,
+  which is Type II with k = 1 again (re-encoding, killed).
+* **Reduced forms / Heegner points of disc −4p** (A ≡ −1 mod B for some form [A,B,C], 4 | B): this is the tie again,
+  and the power-size count is B3, already in FRONTIER §3 (Heegner/CM equidistribution). Killed by prior art.
+* **Minimal-counterexample descent across primes:** p ∉ V (§10) gives no smaller prime outside V, because V-classes of
+  modulus > p act on p as exact equations. No map found.
+
+**Lane verdict (Assessment).** ES remains open. Durable outputs:
+* the exact share-letter transfer graph, with the sign-flip lemma (§9.2) and the seed-closure refutation at 322030801 (§9.3);
+* the I/II feedback identities, the fresh-nonresidue principle and the forced-factor routing lemma (§11), with the e₀-slice failure
+  census (859/4519).
+
+Everything else is re-encoding of DK/PARITYF/ET with credited sources. No STATUS delta proposed. FRONTIER §6 candidate (one
+line, merge with z86 ESCAPE): "seed-closure / transfer connectivity from p±1 and q-smooth data cannot exit the residue class
+(sign-flip lemma); exact bad-only closure at 322030801".
