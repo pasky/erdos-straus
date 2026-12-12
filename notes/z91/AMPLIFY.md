@@ -1,7 +1,7 @@
 ## §0
-Result: The reciprocal involution propagates failure at p to superpolylogarithmic packets of ordinary forbidden slots at many smaller inputs, with bounded mixed escapes; these partial failures are too common. Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only the internally used unrefereed Dirichlet GRH input); EVIDENCE (one-engine test)
+Result: Mixed escapes cannot repeat with one factor allocation (§6), yielding superpolylogarithmic packets of nearly empty slots with a control showing how common they are (§7). The nonmixed exclusions are contrapositives of elementary transports (Type II switched, `AMPLIFY_EXCEPTION.md` Thm 2.2(a,b); Type I I1 e↔f, §5). Separately, a two-sided Type I transport works for infinitely many pairs of distinct primes 1 mod 840. Label: PROVED (rel. Dirichlet, Weil–Estermann, twisted Weil, PNT, fundamental lemma, ET Prop. 1.7, and for §8 prime packet supply only the internally used unrefereed Dirichlet GRH input); EVIDENCE (one-engine test)
 Scope: Slot failure is not failure of ES at the smaller input. No proof of ES or propagation to even one full smaller exception.
-Review: none
+Review: cross-model (Opus `data/z91/xreview/REVIEW_AMPLIFY_OPUS.md` through 1344695da, §§1–7; R1 addressed. Later sections not included.)
 Triage: NULL
 STATUS delta: none
 
@@ -89,7 +89,7 @@ Replay (single lane, Python integers, `Fraction` for the output and trial divisi
 
 Thus the positive prime-pair theorem does not give a viable total induction as it stands. Both arms spend at least one full donor level and keep d; `q²<AB` is a cost even after *removing* the integral-j condition. The general missing step is to force something at the prescribed p, not to find more primes in the image. No implication for the existence of solutions at untested p.
 
-## 5. R1b: the entire reciprocal permutation propagates empty slots
+## 5. R1b: the reciprocal permutation selects slots for elementary transports
 
 Use `p≡1 (8)` prime. At each negative residue r in `[1,p)` let `s=[1/(4r)]` in that range, also negative. Put `u=p−s` and
 
@@ -98,6 +98,8 @@ Use `p≡1 (8)` prime. At each negative residue r in `[1,p)` let `s=[1/(4r)]` in
 Then `4rs=ph+1` and `4u(p−r)=pH+1`. The same q labels the complementary pair `(u,p−r)`. Unlike the search at fixed p of `notes/z89/OBSTRUCT.md` §§9–11, look at the entire ordinary input **q**. At *any* positive integer q write `N=(pq−1)/4` when integral. For *every* `x|N` with `4x>q`, put `k=4x−q`, `v=p−N/x`. Then `v>0`, `4xv=pk+1`, `qv≡1 mod k`. No character condition is needed for this implication.
 
 Suppose `4/q` has a triple with denominator x. Its residual `k/(qx)` is reduced. Thus for coprime U,V with `UV|qx` one has `k|U+V`, and conversely. This follows by reducing the ratio of the two remaining denominators. If the q parts of U,V are both 1, or one is q, then replacing q by `1/v` modulo k and clearing v gives two opposite divisors of `xv` modulo k. Indeed `(q,x)=1`, and in the second case the side not carrying q can absorb v. Their product divides xv. Hence `k/(xv)` splits and `4/p=1/(pxv)+k/(xv)` is solved. In particular failure at p rules out *every* such slot at every prime q, not just one type of triple. At composite q call the other cases mixed.
+
+**Attribution and scope (Opus R1).** The nonmixed exclusion is just the contrapositive of elementary witness transports. For Type II at q we have `x=abd`, so `4x|pq−1` implies the switched transport `4ab|pq−1` of `AMPLIFY_EXCEPTION.md` Thm 2.2. For Type I put `x=acd, f=4acd−q`; `ef=4a²d+1≡1 mod 4ad`. Already `4ad|pq−1` gives `p≡−e mod 4ad`, so I1 fires with e and f exchanged (Type I to Type I; not literally the 4ab transport). Theorem 2.2(a,b) explains why isolation of exceptions under witness transports does not by itself amplify any failure. The contributions here are the mixed-split restriction (§6) and the supply and control (§7), not a new unconditional propagation to smaller exceptions.
 
 ## 6. Mixed splits cannot repeat on a common packet
 
@@ -134,7 +136,7 @@ with `tq` free of primes below `p^ε`, where `q=(4Dtw+1)/p`. For each selected d
 
     |I| |J| φ(p)/(2p²) · φ(b)/(a b²).
 
-The error is `O((pb)^{1/2+o(1)})` uniformly. Here are details of the inputs: complete both interval indicators modulo `m′=pb` using the ordinary and Legendre-twisted Kloosterman sums (twist only at p after CRT). The joint zero frequency vanishes for the twist and contributes φ(m′) for the ordinary sum before normalization. At other frequencies i,j use `≤2^{ω(m′)}√(m′ gcd(i,j,m′))` by prime Weil and the quadratic twist bound (trivial when both zero locally). For each `v|m′` the normalized absolute Fourier mass of nonzero frequencies divisible by v is `O(log(2m′)/v)` by geometric summation; the constant coefficient is at most 1. Summing with weights √v gives the asserted error, also absorbing endpoint rounding.
+The error is `O((pb)^{1/2+o(1)})` uniformly. Here are details of the inputs: complete both interval indicators modulo `m′=pb` using the ordinary and Legendre-twisted Kloosterman sums (twist only at p after CRT). The joint zero frequency vanishes for the twist and contributes φ(m′) for the ordinary sum before normalization. At other frequencies i,j use `≤2^{ω(m′)}√(m′ gcd(i,j,m′))` by prime Kloosterman bounds at factors of b, and Kloosterman or Salié bounds at p (trivial when both zero locally). For each `v|m′` the normalized absolute Fourier mass of nonzero frequencies divisible by v is `O(log(2m′)/v)` by geometric summation; the constant coefficient is at most 1. Summing with weights √v gives the asserted error, also absorbing endpoint rounding.
 
 Thus the density is multiplicative with `g(l)=1/l+1[l∤4D](l−1)/l²` at primes, ≤`1−(1−1/l)²`. The dimension-two lower fundamental lemma of sieve theory applies uniformly by Mertens, since the partial product of inverse survival factors is bounded by the squared Mertens product on every interval. Choose ε small enough that `.1/ε` exceeds the fixed lower-sieve threshold. The total absolute remainder through this level is `≤p^{.65+o(1)}` by summing also over a,b. Hence `≫p/(D log²p)` pairs survive. Each q repeats at most `τ((pq−1)/4)=p^{o(1)}` times. Keep one packet per q.
 
