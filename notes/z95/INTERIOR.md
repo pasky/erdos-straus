@@ -1,8 +1,8 @@
 ## §0
 
-Result: A minimal-anchor argument lowers the two-sided weight threshold from 4(1−1/m) to 3(1−1/m) along any odd subgroup chain, paying an integral ES triple even in an example where both old charge-two tests fail. Label: PROVED (rel. EGZ); finite example EVIDENCE
+Result: A minimal-anchor argument lowers the two-sided weight threshold from 4(1−1/m) to 3(1−1/m) along any odd subgroup chain, paying an integral ES triple even in an example where both old charge-two tests fail. Label: PROVED (rel. EGZ); finite §4–5 checks CERTIFIED
 Scope: Sufficient at one prescribed hard prime, not proof of the supply, not ES generally. The coupled 3-power case uses elementary triple grouping only.
-Review: none
+Review: cross-model §§1–5 at ef13e84f2 (`data/z95/xreview/REVIEW_INTERIOR_OPUS.md`, wording fixes applied); later work unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -10,11 +10,11 @@ STATUS delta: none
 
 ## 1. Shrink the modulus before trying to pay
 
-Fix a hard prime p, h positive odd coprime to p. Write N=p+4h and b=∏ℓ^⌈vℓ(h)/2⌉, the least positive integer with h|b². I use the following elementary Type II rule, not claiming novelty of the parametrization. If D|N, D≡−1 mod 4b, put Q=N/D and X=(p+Q)/4. Then Q≡3 mod4, X is integral, b|X since 4X=(D+1)Q−4h, and h|X². Since X≡−h mod Q, the two positive integers
+Fix a prime p≡1 (4), h positive odd coprime to p. Write N=p+4h and b=∏ℓ^⌈vℓ(h)/2⌉, the least positive integer with h|b². I use the following elementary Type II rule, not claiming novelty of the parametrization. If D|N, D≡−1 mod 4b, put Q=N/D and X=(p+Q)/4. Then Q≡3 mod4, X is integral, b|X since 4X=(D+1)Q−4h, and h|X². Since X≡−h mod Q, the two positive integers
 
     Y=p(X+h)/Q,       Z=p(X+X²/h)/Q
 
-pay with X: 1/Y+1/Z=Q/(pX). For Z use (Q,h)=1. This differs from requiring D≡−1 mod 4h (a word with outer 4h), and need not give the requested interior word. It still pays integrally.
+pay with X: 1/Y+1/Z=Q/(pX). For Z use (Q,h)=1. This differs from requiring D≡−1 mod 4h (a word with outer 4h), and need not give the requested interior word. It still pays integrally. Indeed p∤Q and p∤X. This is precisely full Type II at odd parameter h, not a new solution family (compare Elsholtz–Tao §2 (2.18)–(2.19), `sources/lit2026/audit-elsholtz-tao-1107.1010.txt`, with h=a²d). Conversely a Type II triple X,pY′,pZ′ with p∤X gives Q=4X−p>0, (QY′−X)(QZ′−X)=X² with both factors positive. For h=QY′−X odd we have h|X² so b|X, (Q,b)=1. Thus Q|p+4h and D+1=4(X+h)/Q is a multiple of 4b.
 
 ## 2. Simultaneous depths (pointwise forcing lemma)
 
@@ -56,7 +56,7 @@ These letters lie in the subgroup of order six of (ℤ/b)×, isomorphic to (ℤ/
 
 On one side alone, three equal c are impossible under avoidance by the two operations. With seven letters the sides must therefore be 4 and 3. On the four-letter side there are two of each c, and on the other side both signs occur with one duplicated. Take the duplicated pair and any letter on the four-letter side. According as its c agrees with theirs or not, the first or the second operation forces its ε to equal the sum of the pair's ε or the opposite. Thus on the four-letter side the two ε within each c agree. Taking each such pair and a matching c on the other side, the direct test now forces every ε on the three-letter side to be zero. Taking the same pairs and an opposite c on that side violates the second test. This proves the theorem. With six letters, classes (2,4) and (2,4,4,7) in the order-six model modulo 9 avoid both tests (direct check in the script). This sharpness ignores other factors in the sides.
 
-**Actual distinction (EVIDENCE, exact single-engine check).** At the hard prime p=19,154,594,449 use h=27, d=647. Then
+**Actual distinction (CERTIFIED, author and Opus engines).** This distinguishes z93 §9's 4h subtest from full Type II at the same h, not from a new family. At the hard prime p=19,154,594,449 use h=27, d=647. Then
 
     F=2dh−1=34937=7²·23·31,   V=548261=7²·67·167,
     M=dV−2=354724865=5·11·373·17291,
@@ -66,7 +66,7 @@ Both tests of z93 `CRITICAL` §9 miss even allowing all divisors: no −1 mod108
 
     (4788748854, 228763321504407, 40573707173757873229614).
 
-Replay: `(ulimit -v 1200000; timeout 12 uv run --offline --no-project python scripts/z95_interior.py)` checks primality by trial division, divisor sets by products, all four payments by exact fractions, and the 1716 and 3432 abstract six- and seven-letter multisets with sides distinguished. No independent rerun. No claim that less structured tests or other words fail at this p.
+Replay: `(ulimit -v 1200000; timeout 12 uv run --offline --no-project python scripts/z95_interior.py)` checks primality by trial division, divisor sets by products, all four payments by exact fractions, and the 1716 and 3432 abstract six- and seven-letter multisets with sides distinguished. Opus independently replayed the example and abstract cutoff (review §§5–6). No claim that less structured tests or other words fail at this p.
 
 **Remaining supply.** Two adaptive sources of the required split exist even without a charge-two witness. For *each* odd F|p+1, in the nontrivial case F≡1 mod4 (a 3 mod4 divisor already pays the usual boundary), take h=((F+1)/2)²; then V=(p+1)/F+F+2 and b=(F+1)/2. Or take F|p+2, F≡1 mod4, h=(F+1)/2 and V=(p+2)/F+2, so b|h. These are exact factorizations by expansion. But neither source forces the weight. In the first, no prime 3 mod4 can be in F under failure; in the second p+2 can have just a single prime 3 mod4 (take p=1201, p+2=3·401). No positive statement about all the required V's follows. The next argument does allow changing the allocation.
 
@@ -88,4 +88,4 @@ In the possible whole-list zero case, m times the initial weight is a sum of an 
 
 At m=3 equality really can miss in the abstract model: the six classes of §4 have weight 2, the first two already multiply to −1 mod9 and give a 1 mod4 anchor, and the direct test, which covers all divisor sublists, misses. No realizability at an ES failure is claimed.
 
-The argument is algorithmic: a proper zero sum found while compressing F gives an immediate payment or a strictly smaller anchor; after restarting as necessary the remaining high weight must be on V. It does not derive the anchor or the weight from p alone. In particular for the Gaussian corner with no 3 mod4 factors neither side has any weight. The next direct target is to vary h and exploit the forced negative primes of the *new* rows, or replace the anchor by a simultaneous pair of different shifts; an improvement only to an abstract letter cutoff would not address the missing supply.
+The list estimate is a chain version of the cross-number argument: the weight is at most 1/order, equal along a full cyclic prime-power chain (not necessarily on a mixed-order cyclic group). The argument is algorithmic: a proper zero sum found while compressing F gives an immediate payment or a strictly smaller anchor; after restarting as necessary the remaining high weight must be on V. It does not derive the anchor or the weight from p alone. In particular for the Gaussian corner with no 3 mod4 factors neither side has any weight. The next direct target is to vary h and exploit the forced negative primes of the *new* rows, or replace the anchor by a simultaneous pair of different shifts; an improvement only to an abstract letter cutoff would not address the missing supply.
