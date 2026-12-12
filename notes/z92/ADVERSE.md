@@ -1,0 +1,136 @@
+## §0
+Result: Primitive Test R fails at p=876481, including both additive splits; at fixed p all finite recurrent layers divide a universal conductor from the one-negative signed solutions. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs); EVIDENCE (finite tests)
+Scope: Prime p≡1 (24). Structural consequences, no proof of connectivity or disproof of ordinary ES.
+Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4 only; rescope applied)
+Triage: NULL
+STATUS delta: none
+
+## 1. What a disproof would have to separate
+
+Keep p prime, 1 mod 24. Use the group of rationals modulo 4ℤ and the positive step set
+
+    A = {p/d : d≥1} = {p/d : p∤d} ∪ {1/d : d≥1}.
+
+An element is a class, not its positive representative. An equation a+b+c=0 with a,b,c∈A gives 4m=p/d₁+p/d₂+p/d₃ with m≥1, hence an ordinary ES solution with denominators m dᵢ. Conversely use m=1. There are no loops or opposite pairs: scaling an opposite pair would give a two-term decomposition of 4/p, impossible by `(4x−p)(4y−p)=p²` (both factors positive since each reciprocal is below 4/p, but 3 mod 4). This uses both types at once. Failure is a global orientation constraint on **all** translates of these steps. In particular take the link with vertices A and −A and directed edges u→v iff v−u∈A. Failure forbids every step from A to −A. The reverse steps are *not* forbidden. The restriction to the link is essential: 1→2→3=−1 would work in the ambient graph.
+
+## 2. A strongly linked block
+
+Write J=(p−1)/3, D=(p−1)J. Even before assuming a solution, one strong component contains
+
+    B={1/j:1≤j≤J} ∪ {p/i:1≤i≤D}.
+
+Indeed 1→1/J is legal since `1+p/J=4+1/J`. For either h=1 or h=p the move `h/(i+1)→h/i` costs the single step `h/(i(i+1))`. Finally `1/J→p/D` costs `1/D`, and `p/1=1` in the group. Negation reverses all arrows so −B also lies in one strong component. Also −1→−1/2→1/2→1 is legal.
+
+**Amplification.** If ES holds then these two components coincide. In fact order a solution x≤y≤z. We have `p/4<x≤3p/4` and
+
+    y ≤ 2px/(4x−p) ≤ p(p+3)/6 ≤ D,
+
+because `4x−p≥3` and p≥73. Thus `p/x→−p/y` is a cross edge witnessed by p/z. This includes Type I even with y>p and a much larger multiple of p in the last slot. Conversely any path 1→−1 must have an A→−A edge, giving the positive solution of §1. The proof does not need to classify edges locally or orient any signed solution by fiat. Even the link induced on ±B suffices if differences are still tested in the full A. Within each family the listed elements are distinct for p-free indices by cancellation modulo 4; in particular this concerns Ω(p²) distinct classes. The argument does **not** make Ω(p²) different solutions: the same cross edge can service the entire block.
+
+## 3. Can the two components be sustained internally?
+
+The proof uses steps *outside* the block. Try a stronger structural disproof: perhaps a prime can act like a square on every finite piece which sustains its own steps, with no way to close up the non-square part. This suggests testing a local rigidity assertion **independently** of trying to produce such pieces. At L coprime to p, scale fractions by L. Take
+
+    m=4L,   V={d,pd mod m : d|L, d>0}.
+
+This is exactly A on the p-free denominator grid of divisors of L (1/d or p/d there; no assertion about representations with p dividing d). Work in ℤ/m. Call T closed here if `T⊆V, T⊆T+T` (every step can be split indefinitely within T). The largest T results by iterating `T←T∩(T+T)` starting at V: monotonicity and finiteness. Nonempty T gives a finite self-supported strongly connected piece: take any source component for edges x→x+y within T with y∈T. Each decomposition of a member has *both* summands in that component, by symmetry. A single infinite chain of subdivisions would give nothing of this kind.
+
+**Test R (false, §5).** If `0∉V+V+V`, must every t in this largest T vanish modulo every odd prime `q|L` with `(p/q)=−1`? This asks about the **top** q-adic layer. A positive answer would rule out a closed T using the full denominator at q. Conversely, producing such a T at even one L at a given p would then force an actual solution at that p. Neither part is proved. In this direction full use of the ambient divisor grid, including steps outside the recurrent set, seems important.
+
+**Early kill of the intrinsic version.** At p=577, L=140, q=5 the following T′ works (coordinates mod 560):
+
+    1 2 4 5 7 10 14 17 20 28 34 35 68 85 119 170 238 340 476.
+
+It contains 1, `(577/5)=−1`, every entry is a sum of two entries, but no three sum to zero. This is *not* an R counterexample: restoring 70 and 140 gives the largest T, with `14+70+476=560`. For comparison at p=409, L=20 (image 9), the largest T contains 1, has size ten, and all of V avoids zero triples, but `(409/5)=1`. Exact checks by `scripts/z92_adverse.py` (single engine). This is a divisibility constraint, not a local move from one existing solution to another.
+
+**Weak absence EVIDENCE (rescoped following Opus §B).** At `L≤1200`, run a over *all* units mod 4L compatible with `1 mod 24` with at least one such negative q. Of 231181 pairs `(L,a)`, 210768 had no zero triple and of these 308 had nonempty T. No R violation, but Opus found all 308 are lifts of the single primitive core (20,9 mod 80) above. In fact among **all** residues tested by Opus including those with no negative q (same unit and 24 conditions) only five primitive bases occur for nonempty silent cores, at L=20,156,272,600,780, all squares mod 4L. Hence zero nontrivial confirmations. Replay of the original counts: `ulimit -v 900000; timeout 30 uv run --offline --no-project python -B scripts/z92_adverse.py`. This screen is for falsifying a proposed implication, not an ES census.
+
+**Simultaneous splits.** A way to build a closed T is to generate divisors of L starting at 1, adding two available integers when the sum divides L. If p and its inverse mod 4L are each sums of two generated divisors, take the generated list and its p-multiple. Both roots 1 and p then have decompositions as well. At 577 above use `17=7+10`, `33=5+28`, `17·33=561`. Attack R first on these simultaneous splits, then ask for supply or a proof that such split data cannot reach a prescribed negative prime. No assertion that this is typical. Enlarging L so that its divisors generate well does **not** preserve either residue identity.
+
+## 4. Screens and gap (checkpoint)
+
+| Screen | Outcome |
+|---|---|
+| F1 odd squares | No negative q on unit grids. The full A at an odd square tests ordinary ES there, not the vanishing typed counts (T1). |
+| F2 numerator 8 | The directed link would be modulo 8, not 4. Even at 241 the move using `1+p/J=4+1/J` fails. No C-even positivity. The R₈ controls in `data/z58/screens` do not test the mechanism. |
+| F3 composites | Primality in the opposite-pair exclusion. No inference on the 285 composites in `data/z58/screens` or on strict Type II at 4545. |
+| F4 line zeros | All witnesses are eligible; no restriction to (★) or 𝔊*. The old parameter checks were tautological, not validation. Both examples of §3 are (★) zeros. |
+
+B1–6: p fixed; no finite congruence menu, positivity reflection, denominator relaxation, count estimate or averaging over primes. The tie remains: e.g. the difference `−p/y−p/x` being a step requires the *exact* reciprocal class `p/z` modulo 4. A high-multiplicity reachability statistic has a fixed-p dichotomy, but a separation argument must show that **every** path between the components is blocked. Positive-density or spectral estimates blind to one edge cannot force a crossing.
+
+## 5. R1b: primitive simultaneous-split counterexample
+
+Take p=876481 (361 mod 840), L=43758, m=4L. Then p mod m is 1321=34+1287 and its inverse is 265=78+187, with all four summands generated divisors as in §3. The least nonresidue q=13 divides L. **All 88 elements of V** split, including 1; V+V has size 3399 and misses −V. In particular the obstruction survives at the primitive level, with the entire divisor grid. Even taking p literally one of the summations and requiring product m+1 does not repair R: use p=2473 (1 mod 24, not in 𝔐), L=3813984, q=19 (not least), `2473=136+2337, 6169=697+5472`. Here all 284 elements split and the 35070 sums again miss −V. These statements are small exact checks by `scripts/z92_adverse.py` (same command as §3, one lane, trial primality, generation by addition, direct pair sums). The C++ discovery scan used the equivalent condition on `m−pd mod m` or `m−d/p mod m` being a sum of divisors, since three ordinary divisors cannot total m. To recover the examples use `mkdir -p data/z92/adverse; ulimit -v 900000; timeout 30 g++ -std=c++17 -Wall -O3 scripts/z92_adverse_splits.cpp -o data/z92/adverse/splits` and run the binary under `timeout 30` with arguments `50000` then `4000000 exact` (second mode restricts product and asks for a prime representative 1 mod 24). No completeness claim. Neither prime obstructs ordinary ES: respective triples `(219121,66801875896,1536443145608)` and `(620,229989,4599780)`.
+
+## 6. Which layers actually recur? A fixed-prime restriction
+
+For a finite set T of classes in A define its conductor C as the lcm of the reduced denominators. When T is given by integer labels mod 4L, this is `L/gcd(L,labels)`; if p∤L the gcd with 4L gives the same answer for nonempty T. Dividing the labels and L by this common gcd identifies the subgrid of multiples with the grid at C. This explains the lifts in §3 (Opus §B). For general L allow **all** A on the grid, even if p|L.
+
+**Prime-specific recurrent bound (PROVED).** Let U be the lcm of the reduced denominators of `p/z` over all solutions
+
+    4/p=1/x+1/y−1/z,   x,y,z>0.
+
+Every finite T⊆A with T⊆T+T has C|U. In particular **p∤C**, including for a putative core at a ramified level. One has `log U ≤ p^{3/5+o(1)}`. This is independent of the ambient L and uses actual whole denominators, not an order condition.
+
+For each t fix a positive real lift `w(t)=p/d(t)` in A's defining list. For a prime power Q exactly dividing C, take a vertex of minimum w among those whose reduced denominator is divisible by Q. In a split t=u+v at least one summand has denominator divisible by Q, hence weight ≥w(t). Thus `w(u)+w(v)−w(t)=4m` with **m≥1**. The resulting signed solution has `z=m d(t)`, so the reduced denominator of `p/z` is a multiple of Q. This is where the *whole finite* assumption enters: the dyadic splits on A itself escape to zero. The p-adic assertion follows from the signed valuation lemma (`SIGNED_REFACTOR.md` §2, proof at lines 67–78): every p-divisible denominator in such a triple has valuation one. The same minimum argument over **all** t shows that every chosen lift weighs at least p divided by the largest z from these triples. No direction from a signed solution to an ordinary one is used.
+
+**Size proof.** Adapt the Elsholtz–Tao Prop. 1.7 determining products (`POINTWISE_MN3.md` Lemma 5.2 for I; `notes/z84/GEOM_LATTICE.md` §2 for the unsigned normalization). Details for signs follow. By the valuation lemma the two possible shapes, with positive parameters and signs σ,τ, are
+
+    I:  x=ebd, σ edt, τ p ebt,    (b,t)=1,   4ebdt=p(t+σ b)+τ d,
+    II: x=ebd, σ p ebf, τ p edf,  (b,d)=1,   4ebdf=pf+σ d+τ b.
+
+Here x denotes a positive p-free slot, not necessarily the first denominator of the preceding display. In I take the smaller positive p-free slot when both are positive. Write their magnitudes gb,gt with (b,t)=1. Then bt divides the remaining magnitude after dividing out p, say ebt, and `g(4ebt−τ)=pe(t+σ b)` gives e|g, hence g=ed. In II the p-free slot must be positive as the others contribute at most 2/p; writing p-divisible magnitudes pgb,pgd with (b,d)=1 gives bd|x and x/(bd)|g, so g=ef. In either case x≤p (in I, if the other p-free denominator is negative then x<p/3). Put k=4x−p≠0.
+
+In I, `H=(4ebt−τ)/p=(t+σ b)/d` is integral and positive. Then `kt=σ pb+τ d, Hk=4σ eb²+τ` and
+
+    |Hk| (ed)² (bd) ≤ 5x³.
+
+Each of H,k,ed,bd determines the triple up to `p^{o(1)}` choices by the ordinary divisor bound. H fixes ebt, k fixes x, and t+σ b=dH or kt=σ pb+τ d recovers the missing variable. At fixed ed, `k | σ p²+4τ ed²` by multiplying kt by 4ed; at fixed bd, `k | σ pb+τ d`. Neither integer is zero (parity or p∤d). Thus at most `p^{3/5+o(1)}` triples.
+
+In II order b≤d. Then `kf=σ d+τ b`, so
+
+    k² (ef)(eb)(bf) ≤ 4x².
+
+Here k fixes x; ef fixes the product `(4efb−σ)(4efd−τ)=4ef²p+στ`; bf fixes the right side of `(4efb−σ)d=pf+τ b`; and eb gives `k|σ p+4τ eb²`. Nonvanishing follows from p∤b or parity. This gives `p^{2/5+o(1)}` triples. In both shapes all coordinates are polynomially bounded from x≤p and the displayed equations; hence the claimed log bound for U follows by summing log denominators.
+
+## 7. Actual crossing height, not formal level
+
+**PROVED (rel. `notes/z84/GEOM_LATTICE.md` Thm 3(b), reciprocity; sharpness examples also Dirichlet).** Write q for the least quadratic nonresidue at p. The conductor of the three steps in *any* crossing divides the conductor C of the resulting ordinary solution, defined by `C=lcm(x,y,z)/p` on its three denominators. Indeed scaling by the positive m of §1 can only increase the reduced denominators by integer factors, and the p-adic assertion follows as in §6. For the actual solution take x to be its smallest denominator; then
+
+    (p+3)/4 ≤ x ≤ C,
+    Type I:   C ≤ (p+1)(p+3)²/(48q),
+    Type II:  C ≤ (p+q)(p+q+4)/(16q).
+
+In particular arbitrarily high L is allowed for the *ambient* test but cannot supply arbitrarily high primitive crossings. More precisely an L containing a crossing contains it on a subgrid dividing L within these upper bounds. The lower bound here is for C of an actual solution, not for unscaled labels.
+
+Use the §6 parameters with both signs +, `k=4x−p`, so `3≤k≤2p`. Type I: `C=ebtd` from coprimality, `kt=pb+d`, and `e≥q` by the cited sign theorem. Thus
+
+    C=px²/(ked)+xd/k ≤ (p+1)x²/(kq).
+
+The maximum of `(p+k)²/k` on that interval is at k=3 (convex, compare endpoints for p≥73). Type II: `C=ebdf=xf` since `kf=b+d` implies `(bd,f)=1`. We have `k≤x/e+1≤x+1`, so `k≤(p+4)/3<p`. Also `χ_p(ek)=−1`: indeed `χ_p(k)=χ_p(x)`, and `χ_p(bd)=(bd/k)=−1` by `b≡−d mod k`. For the transfer use `p≡−k` at odd prime factors and reciprocity with k≡3 mod 4; if 2|bd then k≡−p mod 8. Therefore k≥q or e≥q. For k≥q, `C≤x(x+1)/k` decreases as an upper bound until k=p. For k<q,
+
+    C≤x²/(qk)+x/k ≤ (p+3)²/(48q)+(p+3)/12,
+
+smaller than the claimed bound by expansion.
+
+Both leading constants occur already at hard primes. Use `p≡1 mod 840`, q=11. For I prescribe `p≡−3 mod 11` and take `e=11,d=1,b=(p+3)/44,t=(pb+1)/3`. Then k=3 and `C∼p³/(48·11)`. For II prescribe `p≡−15 mod 11` and take `e=b=1,d=(p+11)/4,f=(d+1)/11`. Then k=11 and the displayed II bound is exact. The two residues at 11 are nonresidues; all divisions are integral and `3t=pb+1` in I forces `(b,t)=1`. These examples are for *individual* crossings, not growth of the least successful conductor.
+
+## 8. Failure of supply and true prime-specific reachability
+
+**All-level dual split supply fails already at 3361 (EVIDENCE, exact single-engine check).** Even without the addition chains, let p mod 4L be the sum of two positive divisors of L and let its inverse be c+d with c≤d both dividing L. Each sum is automatically below 4L. Since `(c,d)=1`, `cd|L` and
+
+    e=(pc−1)/d ∈ [1,p),   4L | p(c+d)−1 = d(p+e).
+
+Hence `e≡3 mod 4`, `c|(p+e)/4`, `L=cdz` with `z|(p+e)/(4c)`. These loops are exhaustive, including p>4L, and in particular `L≤d(p+e)/4<p³/4`. At 3361 (a hard prime) the **only** L is 2824080, with both splits `1680+1681`. All prime factors are residues (`1681=41²` and `1680|p−1`, p≡−1 mod 41). This instance belongs to the universal choice `L=(p²−1)/4`, `p=(p−1)/2+(p+1)/2`, for which the negative primes of L can only come from primes 3 mod 4 dividing p+1. Such a factor would itself give (★) by the u=1 test, so this universal choice cannot force a new case.
+
+**Largest finite recurrent set (PROVED).** At a fixed p there is a *single largest* finite T⊆A satisfying `T⊆T+T`. By §6 all such T lie on the finite U grid. One can compute it without factoring U. Start with
+
+    W = { p r/z mod 4 : 4/p=1/x+1/y−1/z,   r|gcd(x,y,z) }.
+
+Close W under sums that are in A. Then peel by the §3 deletion test to stability. For the proof, choose lifts w as in §6 and order any candidate T by increasing w. For each `t=u+v` in T, either `w(t)≥w(u)+w(v)` so the two earlier atoms generate it, or the positive wrap m of §6 places t in W via `r=m`. Thus all of T is generated, and peeling retains it. Throughout, generated atoms belong to the U grid by addition, so no infinitary saturation assumption is needed. Equivalently, on scaling by U the only permitted nonzero residues w are those where w or `w/p mod 4U` divides U. This is a fixed-p method; the bound on U does not make saturation cheap.
+
+**Pressure tests.** At p=73 there are 46 one-negative triples (order the positives), W generates 261 atoms, and the largest core has 89 atoms with conductor 6580080 and contains a crossing. But at p=3361 neither direction of a same-grid equivalence can be assumed. All 15 unordered ordinary triples have **empty** recurrent set on their own grid C. Two of them cannot even belong to the largest finite recurrent set together with all their steps: `(841,942210,91836266490)` and `(884,16978,1940143972)` have `C/gcd(C,U)=19,653` respectively (488 one-negative triples). The other direction, a primitive recurrent core implying a crossing on its own grid, already fails in §5. No claim about the full saturated core at 3361. Exploratory larger saturations exceeded the 1500-atom working cap; that is not emptiness.
+
+Replay: `ulimit -v 900000; timeout 30 uv run --offline --no-project python -B scripts/z92_adverse_fixed.py`. Single-engine EVIDENCE. To enumerate `4/p=1/x+1/y±1/z`, take x the least positive denominator, hence x≤3p/4 or p/2 respectively. Put `k=4x−p, M=px`. The factors `ky−M` and `±kz−M` multiply to M² and the first is `±My/z`. Enumerate divisors, check integrality and order; this is also a direct check that no signed denominator was moved to a positive slot by reflection.
+
+**Gap and next attack.** U is an upper envelope from signed solutions, not a way to turn them positive. The generation procedure still needs the actual sums, with the tied divisor test inside the grid. A prospective global proof must force a crossing at the supplied p, not just at a prescribed solution, on some closed set, or from the abstract size of the block. The strongest candidate to test next is whether *all* one-negative splitting data together make an unavoidable encounter: does the largest finite recurrent set itself always contain a crossing? Test by excluding every possible crossing via the finite conductors and generation order before trying to force inclusion.
