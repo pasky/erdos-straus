@@ -1,5 +1,5 @@
-# z91 FRESH: numerator spectrum G(p) = {(N; x<=y<=z): N/p = 1/x+1/y+1/z}, all N (N<=3p). Counts by N mod 4, primitivity.
-import sys, json
+# z91 FRESH (EVIDENCE only, one engine): numerator spectrum G(p) = {(N; x<=y<=z): N/p = 1/x+1/y+1/z}, all N (N<=3p). Counts by N mod 4, primitivity.
+import sys, json, os
 from math import gcd
 def factor(n):
     f={};d=2
@@ -29,7 +29,7 @@ def G(p):
                 out.append((N,x,y,z))
     return out
 if __name__=="__main__":
-    P=int(sys.argv[1]); res={}
+    P=int(sys.argv[1]) if len(sys.argv)>1 else 420; assert P<=1000, 'bounded replay'; res={}
     from z91_fresh_check import primes
     for p in primes(P):
         if p%4!=1 or p<13: continue
@@ -41,4 +41,4 @@ if __name__=="__main__":
         spec=sorted(set(N for (N,_,_,_) in S))
         res[p]=dict(A=A,Ap=Ap,nspec=len(spec),spec4=[N for N in spec if N%4==0][:5],miss=[N for N in range(1,41) if N not in spec])
         print(p,A,Ap,len(spec),res[p]['miss'][:12])
-    json.dump(res,open('../data/z91/fresh/spec_%d.json'%P,'w'))
+    json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','z91','fresh','spec_%d.json'%P),'w'))
