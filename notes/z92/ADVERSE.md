@@ -1,7 +1,7 @@
 ## §0
-Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; each sum permits at most one triple per type; the Type II integer multigrade test is exact below a p²-scale gap (§12), without a supply theorem. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs); CERTIFIED (§5, §8 dual split, §9); EVIDENCE (other finite tests)
+Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; each sum permits at most one triple per type; the Type II gap gives a combined-height test; §13 supplies unequal integral Pell triples for every p, but on a nonregular branch, and §14 converts some other nonregular triples. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs; §§11–14 elementary and reciprocity, §11 sharpness and §14 infinitude rel. Dirichlet); CERTIFIED (§5, §8 dual split, §9); EVIDENCE (other finite tests)
 Scope: Prime p≡1 (24). Structural consequences, no proof of connectivity or disproof of ordinary ES.
-Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, `data/z92/xreview/REVIEW_ADVERSE_R1C_OPUS.md` on bab7d9f76 §§9–10; rescopes applied; none §§11ff.)
+Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, `data/z92/xreview/REVIEW_ADVERSE_R1C_OPUS.md` on bab7d9f76 §§9–10, `data/z92/xreview/REVIEW_ADVERSE_R2_OPUS.md` on d88bfba81 §§11–12; rescopes applied; none §§13ff.)
 Triage: NULL
 STATUS delta: none
 
@@ -203,4 +203,55 @@ This precludes `|h|≤4p/5`, hence `|Δ|>3p²/2` at p≥73. For the stated small
 
 **What is missing.** One can first force `ac=1+4pe f²` by taking a factorization at a chosen positive e,f, but the other two tests then require `cb−p=4e d², ab−p=4e g²` for the *same* b. Even integer Pell solutions of `a d²−c g²=p(c−a)/(4e)` require the divisibility `c|p+4e d²` and size. An unbounded supply alone need never return to small volume. Indeed given a starting hit with ac nonsquare, write `D=4e f²,E=4e d²,F=4e g²` with e squarefree (4 divides each integer). The point `ad+g√(ac)` has norm `a p(c−a)/(4e)`. Multiply by powers of a positive Pell unit >1 congruent to 1 modulo ac in `ℤ[√(ac)]` (take a power by finiteness). This preserves the norm, integrality and `d′≡d mod c`, giving unbounded b′ with the three pair products square, but **all sufficiently large b′ miss the equality** since D is fixed. For example start at p=3361 with `(c,a,b)=(99,679,39)`; the starting solution is already known. The nonregular simultaneous examples in §11 use only **one** square in each row. Neither the small triple supply nor a global obstruction has been proved; this is a pointwise threshold theorem, not a standard-conjecture bridge.
 
-**Early volume screen (EVIDENCE).** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z92_adverse_multigrade.py` gives least `abc` of 710875, 250263, 2621619 at 577,1009,3361. By the theorem it suffices to enumerate actual hits to test for `abc≤p²`: with `p/4<x≤3p/4, b=4x−p`, enumerate divisors in `(by−x)(bz−x)=x²`, using the full denominators x,py,pz. Thus 577 (not hard) excludes universal small-volume supply over all primes 1 mod 24. The exact equality with small-volume triples is still subject to T1; the 3 mod 4 gap condition is not 7 mod 8. This does not claim the same minima at numeral 8 or for restricted lines like (★). No p-average or signed closure is involved.
+**Early volume screen (EVIDENCE).** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z92_adverse_multigrade.py` gives least `abc` of 710875, 250263, 2621619 at 577,1009,3361. At a Type II solution with denominators x,pY,pZ, one has `abc=S=4p(Y+Z)+4x−p`, with `0<4x−p<p` by §7. Thus `abc≤p²` is exactly `Y+Z<p/4` by integrality and p≡1 (4). This is an equivalent small-solution test, not stronger. By the theorem it suffices to enumerate actual hits to test for `abc≤p²`: with `p/4<x≤3p/4, b=4x−p`, enumerate divisors in `(by−x)(bz−x)=x²`, using the full denominators x,py,pz. Thus 577 (not hard) excludes universal small-volume supply over all primes 1 mod 24. The exact equality with small-volume triples is still subject to T1; the 3 mod 4 gap condition is not 7 mod 8. This does not claim the same minima at numeral 8 or for restricted lines like (★). No p-average or signed closure is involved.
+
+## 13. R2b: natural Pell height, and an unconditional unequal supply
+
+**Pressure (EVIDENCE).** No small-volume failure surfaced on 𝔐 up to 10⁷ (`scripts/z92_adverse_pressure.cpp`, one C++ engine using the divisor enumeration of §12 and stopping at the first successful x per input; no range extension sought). Replay with `mkdir -p data/z92/adverse; ulimit -v 900000; timeout 12 g++ -std=c++17 -Wall -O3 scripts/z92_adverse_pressure.cpp -o data/z92/adverse/pressure && timeout 30 data/z92/adverse/pressure`. The 577 issue concerns volume, not integrality of all the Pell candidates below.
+
+**A short-height criterion (PROVED, elementary).** Keep a,b,c positive 3 mod 4, `3≤b<p`, `p|ac−1`, `E=cb−p>0, F=ab−p>0`. For the moment require only `EF=N²` with positive integer N; D need not be tested for square class. There is a unique **signed** n among ±N with `n≡b mod p`, since EF≡b² mod p. Put
+
+    t=(n−b)/p,    D=(ac−1)/p,    h=(Db−a−c)/2.
+
+Then `t≡1 mod 4`, and `t²≡1 mod 8b`. Indeed `n²=b²+2bph+p²` gives `2b(h−t)=p(t²−1)`; b is odd and t is odd. Hence either t=1, an actual Type II hit, or
+
+    |t| ≥ √(8b+1),   N ≥ p√(8b+1)−b,   h=t+4pj,   j=(t²−1)/(8b)≥1.
+
+The equivalence at t=1 follows from h=1 (or §12). If b is a prime power, `t≡±1 mod b`, so the least possible |t| other than 1 is **2b−1**, with t=2b−1, from the two CRT progressions modulo 4b. Here `N≥p(2b−1)+b` because the other nearest possibility has magnitude at least 2b+1 and b<p. Thus it suffices to reach below the first nonregular height; this includes *all* Type II solutions regardless of volume. For example `p=577, (x,Y,Z)=(147,14,294)` yields t=1 despite missing the volume cut. Requiring only EF square does not, by itself, unpin the tie: t=1 is exactly the missing sum equation.
+
+**Actual supply at every p≡1 mod 24 (PROVED).** We can produce all three square products, a≠c, b<p, with no known ES solution as input. Take
+
+    c=3,    b=(p+8)/3,    u=1+(p−1)b/4,    a=(8u²+p)/b.
+
+Here a is integral since u≡1 mod b and b|p+8; both b and a are 3 mod 4. We have `a=4p−1+(p−1)²b/2` and
+
+    D=(p+3)²/2=8((p+3)/4)²,   E=8,   F=8u².
+
+The combined Pell height is `N=8u=b+p(2b−1)`. It reaches the first nonregular branch of the prime-power criterion **exactly** when b is a prime power (e.g. at 73, b=27). For composite b it does not rule out intervening nontrivial roots. This is an unconditional construction of integer twisted triples, **not** of the required height. The discriminant of the remaining Pell problem is pinned: with c,b fixed the other square `W²=DE` obeys `c N²−p b W²=E(b−pc)`. Its rational regular pair is always `N=b+p, W=c+1`, but the forced value `a=(1+p(c+1)²/E)/c` is `(1+2p)/3≡1 mod 4` here. Reducing the norm to that point misses the necessary residue. Also c=3 has positive character here whereas a true Type II gap c must be negative (`GEOM_LATTICE` Thm 3).
+
+## 14. Admitting nonregular height: a second square forces a new triple
+
+Here c is the label we keep along with b. Retain all §13 hypotheses, now requiring `DE=W²` too, as in §12. Let `(c/p)=−1`. **PROVED (elementary and quadratic reciprocity).** In addition to t=1 it suffices to find *any* such Pell point on a branch
+
+    t=2kb+ε,    ε∈{−1,1},    k nonzero rational of reduced denominator r,
+    c+1 ≤ |k|p,     r² E (2(c+1)+|k| E) < 2p−1.
+
+This can allow |t| much larger than the first nonregular height. The conclusion need not use the original a: it replaces it integrally at the same b,c. This is a sufficient condition for ES(p), not just for a rational point on a Pell curve.
+
+*Proof.* Put `A=2kp+kE+ε c+1`. Substituting t and `cb=p+E` into `W²=c²+2ch+1` gives
+
+    W²=A²−kE(kE+2(ε c−1)).
+
+We have `|A|≥|k|p`. The integer squares `(rW)²,(rA)²` differ by less than `|k|(2p−1)`. To apply the adjacent-square gap when |k| is large and r=1, note that **k is then an integer**, so `|k|(2p−1)≤2|rA|−1`. For r>1 write `|k|=j/r`, j≥1; then `2|rA|−1≥2jp−1>|k|(2p−1)`. Thus `kE=2(1−εc)`. Since r divides b (t odd), and `(b,E)=(b,p)=1`, k is integral. If ε=1 then k is even by `t≡1 mod 4`, impossible since 4|E but 8∤2(c−1). Hence ε=−1, k positive odd and `E=2m, mk=c+1`.
+
+By reciprocity `(c/p)=(p/c)=(−2m/c)=−(2/c)`: every odd prime dividing m has Jacobi symbol +1 at c by `c≡−1` at that prime and `c≡3 mod 4`; when `c≡3 mod 8` the power of 2 in m is exactly two, and when `c≡7 mod 8` the supplement gives +1 anyway. So c≡7 mod 8 and 8|m. Put
+
+    D₀=(c+1)²/E=m k²/2,       a₀=(1+pD₀)/c.
+
+Here 4|D₀, and `p≡−E mod c` gives `c|1+pD₀`. Thus a₀ is a positive integer 3 mod 4. Since `D₀ E=(c+1)²`, §11 supplies the solution. In particular this argument uses the exact factor budget and a negative sign, not just independent local norm conditions.
+
+**An honest conversion.** Take p=29401 (1 mod 840), c=23, b=1279, E=16, k=3, ε=−1. Then `(23/p)=−1`, t=7673, N=225595152, W=176432, D=1945515664 and a=2486961132055. These satisfy the two squares, with r=1 and price `16·96<2p−1`. The replacement is `a₀=46019`. The old a is not a solution at b,c. The new denominators are `(7670,176406,338258505)`.
+
+This works unboundedly: take all sufficiently large primes `p≡1 mod 840, p≡7 mod 23`, with c,E,k unchanged and `b=(p+16)/23, t=6b−1, N=b+pt, W=6p+26`. Indeed 8|W, `W≡−1 mod 23`, so `D=W²/16` is a multiple of 4 and `a=(1+pD)/23` integral and 3 mod 4. The vanishing error identity gives `W²=(c+1)²+2c(h−1)` with `h=t+p(t²−1)/(2b)`, forcing `Db=a+c+2h` by expansion; thus `EF=N²`. These are genuine supplied **nonregular** integer triples on a progression (infinite by Dirichlet), with N of order p². The converted solution was already forced by the progression, not new ES coverage. This construction by itself cannot reach square-mimicking primes avoiding the progression (B1).
+
+**The supply obstruction for this particular extension.** Every nonregular exit through this price test must satisfy `k=2(c+1)/E` odd at the *resulting* hit. Already at 3361 neither Type II solution has such a designation of c: the two possible b are 3,39, with c respectively 1159 or 33639, 99 or 679. Only `(3,1159)` has integral k, equal to 20. Replay both examples with the §12 Python command (exact fractions, one engine; EVIDENCE). This does not obstruct the t=1 branch. The §13 universal supply therefore cannot be repaired merely by finding another point in this cheap range at every p. Even unbounded Pell-unit supply fails to control the real and congruence sizes simultaneously. No standard independent conjecture was identified supplying the missing height. The remaining tie includes `cb−p=E`, `p|ac−1` and the two actual square products; no claim that a small regulator or a soluble rational norm equation alone suffices.
