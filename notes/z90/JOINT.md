@@ -2,6 +2,7 @@
 Result: The ≍H log D distinct inverse labels need not be distinct demands; after alias collapse repeated small charges concentrate on divisors of w p²−x, and genuine right cofactor sharing across products has the unconditional bounds in §6. Label: PROVED (elementary including divisor bound in §§4–6; §1 rel. Burgess and Weil for Kloosterman/Salié sums); EVIDENCE (tests)
 Result (R2a): Exact I₄ multiplicity and a rank-sensitive parity formula on a full normal period, with an independent binary-lattice evaluation; the rank-three part can supply or cancel the odd count. Label: PROVED (rel. Legendre three squares, elementary binary norm counts, Hermite bound in ranks 2,3 and internal `notes/z84/GEOM_LATTICE.md` Thms 1,3); EVIDENCE (tests).
 Result (R2b): Dyadic saturation recovers all Type I boundary parity and a separate divided marking sees selected Type II; even after coupling both types, the proposed inter-mark cancellation fails. Label: PROVED (rel. same inputs and quadratic reciprocity); EVIDENCE (finite tests).
+Result (R2c): The fourth and fifth pooled unit traces detect an integral lower bound, but up to o(1) use only a sparse small-order part; even inside height a sign-matched comparator can predict growing mass on an empty-boundary packet. Label: PROVED (rel. §12, divisor bound; §17 also Dirichlet GRH as in z84 LIT_SCOUT and BRIDGE §2, unrefereed); EVIDENCE (tests).
 Scope: Pointwise supply and exclusions, not a proof of any eventual ES assertion. The short two-level payment assertion J fails at 1201. R2 parity is a restricted Type I detector, not all ES.
 Review: cross-model Opus `data/z90/xreview/REVIEW_JOINT_OPUS.md` at 44cb85c03 (review file at 63ff744c4); required R1,R2 alias corrections applied including reduced-count tests. Opus `data/z90/xreview/REVIEW_JOINT_R1C_OPUS.md` at ad3687dae (file at 86af5f510), C1 applied. Opus `data/z90/xreview/REVIEW_JOINT_R2_OPUS.md` at e54cc8c83 (file at 7017f16e4), L1 applied. §§12 onward unreviewed.
 Triage: NULL
@@ -331,3 +332,71 @@ Among the 1181 primes p≡1 (24) through 100000, exactly eight have no odd §9 c
 **Screens.** F1: (6) does not exclude squares. The primitive charts use a unit p-free pair in I and an actual prime in the decomposition of D=pq and in the character test in II. The external requirement `(q/p)=−1` on §13 marks is impossible for a Jacobi square; it is automatic for the Type I hits at D=q or 2q by `GEOM_LATTICE` Thm 3 after removing the square of the common factor of the two outer parameters, but is a restriction on II. The divisibility and sign steps for denominators at primes do not transfer to composite inputs like 4545 (F3). F2: the unit 4 is used in the marked factorization and in the norm parity; the actual numerator-eight controls above do not follow from the I₄ multiplicity alone. F4: includes p=409,577 where (★) itself has no witnesses. No implication for (★), R₈, U₇, or composite 17401609.
 
 **Remaining question.** A visible boundary at some odd q would suffice, not a proof of ES from genus solubility. At fixed q the first nonlinear parity idea does not give that: the zero phase is still a tied class (`q|X`). A different experiment would sum over q *before* folding, using that for fixed p,g,A the divisibility `A|p²+4g²q` fixes q in one progression (II: `A|p+4g²q`). To avoid the tautological boundary projector one would need a relation on this prime sum which retains singular terms after removing phases. Simply choosing marks with q|X or counting p-compatible residues before testing A repeats B2 or BRIDGE. No such relation is established.
+
+## 15. R2c: integral traces before folding
+
+Use the §12 Type I marking and **sum over all primitive discriminants**, not just q. Take all `p/4<x≤3p/4`, `g|x`, X=x/g, A=4x−p. At each keep every
+
+    0<D=A H−4X²≤p,  Y=gH−X>X,  p∤Y,  4∤D,
+
+with X even if D even. Put d=D/(D,2), and keep −2A square mod d. Here (A,D)=1, (p,D)=1, since `D=4XY−pH`. This gives exactly the marked pairs of §12 in these cuts, each with multiplicity `c=2^(ω(d)−1)`; indeed y=gY, Q=g²D, and the 2-adic requirements follow from the displayed data. All Type I zero-phase pairs of §12 are inside: x is the least denominator and D|X. For each gluing use the *oriented* residue a mod d of §12, before folding the two signs into one normal period. Its additive order is exactly
+
+    r=d/(d,X).
+
+Indeed the order of the class of `W₀=−p(Hu+2Xw₀)/D` in the dual modulo the saturated pair is `d/(d,H,X)=d/(d,X)` by `AH=D+4X²` and the dyadic test. The gluing identifies it with the opposite class of `(2pa/d)ν` in the normal discriminant group, also of order d/(d,a). This proves the assertion even with prime powers and makes the order independent of the choice of gluing and sign.
+
+Here is a pooled arithmetic constraint. Use a common multiple m of all d in the packet, let `F(u)=Σ exp(2πi u a/d)` with multiplicities c understood as summing over gluings, and take
+
+    M_j = average of F(u₁+…+u_j) over j independent uniform units modulo m.
+
+This averages only the winding parameters, with p and the entire list fixed. One does not construct m. By the Ramanujan sum (prime powers by subtraction, then CRT), `M_j=Σ c T(r)^j`, `T(r)=μ(r)/φ(r)`. For odd r>1, `−1/2≤T(r)≤1/8` (the smallest two distinct primes are 3,5). Thus with Z the integer number of zero-phase pair orbits, every subpacket satisfies
+
+    ceil((8M_{2j+1}−M_{2j})/7) ≤ Z ≤ floor(M_{2j})      (j≥1).           (8)
+
+In particular failure forces `8M₅≤M₄` on the **whole sum**, regardless of the total rank-three mass. This is not parity of individual marks. It works with true multiple occupancies, not just prime d, and uses no n=0 slice in defining the moments. However it is not automatically independent *information*: in the available arithmetic evaluation r=1 is exactly the paid test. Already for `4^j>Σ c` the upper rounding is exact by exponential suppression, but this alone merely gives a near-projector. The question is whether at low j one can get the sign of (8) by a method that does not know which labels fire.
+
+**A positive comparator, not a proof.** Replace the normal residue of each gluing by a uniform residue mod d, retaining the packet, then for one gluing
+
+    E T(r)^k = (1/d) ∏_{ℓ|d}(1+(−1)^k/(ℓ−1)^(k−1)).
+
+There are φ(r) residues of order r. In particular E T⁵ / E T⁴ exceeds 1/2 uniformly: the deficit is at most the sum over integers n≥2 of `1/n⁴+1/n³`, below 1/2 by summing the first term and integrating the tails. Thus even the *unrounded* lower expression predicts `≫Σ c/d`. Contrast `4b12d84bb:notes/z90/BRIDGE.md` §§14–15: low-order products of agreement bits there lose the rare event on a smooth law. Here each complete unit translation already sees every prime power of d. This is not a small-conductor transfer, and a uniform normal residue is generally not an admissible gluing at that mark. We test a version respecting the local split sign below.
+
+## 16. Where the traces live
+
+**Pointwise concentration, unconditional apart from the §12 dictionary.** The whole packet has at most `p^(1+o(1))` orbits: at x,g there are at most `1+p/A` choices of D, and both divisor multiplicities and c are `p^o(1)`. For **each** order r, the mass is at most `p^(2/3+o(1))`, uniformly. Indeed put `t=(D,X)`, so `D=rt` even in the even-D case (X even). Since A is prime to X, `t|H`; hence t divides Y. Write `X=t u, Y=t v, H=t s`. Then
+
+    u+v=g s,                 4tuv=p s+r,
+    A s=4tu²+r,               A v=p u+g r,
+    A(4g t v−p)=p²+4g²t r.
+
+As `g t u=x≤3p/4`, one of `tu,gu,gt` is at most p^(2/3). Given that pair of parameters, one of the last three positive products fixes at most `p^o(1)` choices for A. This determines everything else: recover g from A and tu, t from A and gu, or u from A and gt. The number of pairs with product bounded by p^(2/3) costs just a harmonic factor. This is a fixed-p argument over **all** the markings simultaneously. It used no absence hypothesis.
+
+Consequently for fixed j≥2 and R≥1,
+
+    Σ_{r>R} c |T(r)|^j ≪ p^(2/3+o(1)) R^(1−j),
+
+by `1/φ(r)≤r^(−1+o(1))`. In particular up to `O(p^(−1/12+o(1)))` **both M₄ and M₅** in (8) come from at most `p^(11/12+o(1))` orbits, those with r≤p^(1/4). One can cut just above `p^(2/9)` for o(1). **An additional implication of failure across all saturations.** The identity `A v=p u+g r` suggests the moving table of §6. Put ν=(u,g); since (r,u)=1 and (A,u)=1, ν divides v. The primitive cost and other coefficient would be `B=u/ν, m=g r/ν`. Its precondition `m|x` holds iff **r|t**, and then B automatically divides x/m. Equivalently, if r²|d, then `r|t`, `r|s` by `A s=4tu²+r`, and another allowed saturation at the same x,y has
+
+    g′=g r,   X′=X/r,   Y′=Y/r,   H′=H/r²,   D′=D/r²=t/r.
+
+It has zero phase since D′|X′. The dyadic condition survives since r is odd, and every prime in the new gluing test was already tested. Thus failure forces **r²∤d at every mark**, not just r>1 at the selected saturation. In fact this is sharp for unweighted existence in a fixed x,y fibre: at each odd ℓ the condition `r²|d` says `2vℓ(X)≥vℓ(d)`, equivalently `2vℓ(x)≥vℓ(Q)` independently of g, and the 2-part already holds. This is Q|x² again, not a way to force an extra independent payment. In the gluing range `r²∤d` might hold even for many very small r.
+
+**Numerical pressure, EVIDENCE.** Run `(ulimit -v 600000; timeout 38 uv run --offline --no-project --with sympy python scripts/z90_joint_trace.py)`. Single factorization engine, all choices above, no selected g or sign of χ(X); exact orders. It checks the three product identities, checks actual zero-phase and resaturated triples by multiplication, and bounds the roundoff of each pooled expression by directed rational integer floors after grouping by order. For `p=73,97,193,241,409,577,1201,2689,3361,4801`, the j=2 lower rounding in (8) gives respectively `3,3,4,1,5,8,4,6,6,4`, each equal to Z. These are orbit masses, not distinct triples. At 241 even the unrounded j=1 lower expression is negative. At 4801 there are 18668 orbits, of which just 27 have r≤p^(1/4). The only extra r>1 mark in this panel with r²|d is p=193, x=50, g=2, d=125, r=5, recovering g′=10 from §12. This is not a test of whether any of these moments can be *estimated* without exact phases.
+
+## 17. Missing resonances in an in-height packet
+
+Here the cost of the smooth-law step can be isolated even without looking at composite d. At every sufficiently large p≡1 (24), take g=1,
+
+    p^.15 ≤ A ≤ p^.20,    A≡3 mod 4,
+    p^.94 ≤ q ≤ p/8,      q prime, q≡3 mod 8, (q/p)=−1,
+    q≡−p²/4 mod A,        D=q.
+
+These are actual primitive marks: `X=(p+A)/4`, `H=(4X²+q)/A`, `Y=H−X>X`; apply §13. The gluing exists, `q<X`, and both q and the complementary quotient `(p²+4q)/A` are within the §15 enumeration. The arithmetic bound below is relative to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` and `4b12d84bb:notes/z90/BRIDGE.md` §§2,5. It is not conditional ES.
+
+**A local model with the correct gluing test.** At each mark, only as a comparator, replace A mod q by a uniform unit a with −2a square, and calculate the local X,H by `4X=p+a, aH=4X²`. The conditional chance of zero phase is `2/(q−1)`: −p is allowed since (2p/q)=1. Otherwise T=−1/(q−1). Thus the expected contribution to `(8M₅−M₄)/7` is `2/(q−1)+O(q^−4)` (only linearity of the final sum is used). This matches the quadratic sign and quantization, not global consistency of local digits.
+
+**Actual arithmetic.** On each full dyad `[U,2U]` of this prime range and for every such A, the sum of 1/q is `≫1/(φ(A) log U)`. Use a fixed nonnegative smooth bump inside the dyad and orthogonality modulo 8A with the two-sign projector at p. The weighted Λ-sum has a main term a positive constant times `U/φ(8A)`; twisted characters are nonprincipal since p∤8A, and the total GRH error is `O(√U log² p)` after character averaging, also allowing prime powers. The power margins make this uniform. Summing the dyads gives `≫1/φ(A)`; summing A gives **≫log p**. The orbit count is at least `p^(1−o(1))` even from a final dyad near p/8.
+
+Now delete A dividing **any** `p u+1` for `1≤u≤p^.06`. This deletes at most `p^(.06+o(1))` A by the divisor bound. Its entire comparator mass is o(1) even by spacing: for each A at most `1+p/A` q's cost `O(p^−.94)` each. Yet all surviving marks have **empty boundary**. Indeed q|X gives `X=q u` with u in this small range and, reducing `4q u=p+A` modulo A and using the q progression, `p u≡−1 mod A`. This argument deliberately deletes a p-dependent set of potential carriers, not an assertion that the full packet avoids them. It exhibits a precise failure of any smooth comparison stable under a change of negligible comparator mass. On either packet the actual fourth and fifth moments equal the actual zero mass up to o(1), since every nonzero order is q. Thus on the surviving packet even the positive model of order log p has the wrong sign for the lower expression (8).
+
+**Assessment at the checkpoint.** The rank-sensitive picture does distinguish integral phases, but the only evaluation of the new positive test already locates the small orders. An estimate of its diagonal alone would lose an exact cancellation: on a miss of order q the zero-frequency-in-the-sum probability `Pr(q|u₁+⋯+u_j)` is about 1/q, but the whole translation average is `(−1/(q−1))^j`. This is not a random fluctuation to bound in absolute value. No pressure survives here on a hypothetical failure at **all** levels. The §11/§14 controls apply: the new panel uses actual prime character −1, unavailable at a Jacobi square; the moments themselves work for arbitrary formal phases and have no numerator-four or prime positivity by themselves. I would retire the frame route unless there is a way to control the sparse carrier set without estimating away its entire effect.
