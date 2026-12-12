@@ -1,9 +1,9 @@
 ## §0
 Result: §9 lowers both z86 leading constants for λ(p) by one eighth via the full even-digit cost on an asymmetric cut. Label: PROVED rel. ABH, Weil–Estermann, Burgess, Mertens; for the log₂ p log₃ p bound replace Burgess/Mertens by PNT and Dirichlet GRH. Independent earlier partial attacks (§§1–5, including one entire short wing plus a prefix of the other on the same pair in §5): PROVED rel. Tao's noncommutative BSG, Helfgott's product theorem for SL₂(F_p), Frobenius' dimension bound (derived below), (§4) Selberg/Vaaler approximation, (§5) Vaughan's prime exponential-sum estimate, PNT and Erdős–Turán, (§5.4) additive large sieve, the specified Bourgain–Kontorovich almost-all input and Hensley's dimension limit. §§6–8: PROVED rel. also to lower linear sieve, Dirichlet, divisor bound, Vaughan identity and finite-field Weil; fixed-scale cost obstruction even at the least q (§6.2).
-Scope: Full λ at every large prime in §9, not λ≤3 or a change to the arbitrary-q order; partial digits and method tests in §§1–8. No ES result.
-Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §9 none, cross-review owed.
+Scope: Full λ at every large prime in §9; §10 gives an explicit arbitrary-q coefficient (same order; PROVED relative also to lower linear sieve and reciprocity, without Burgess). Not λ≤3. Partial digits and method tests in §§1–8. No ES result.
+Review: §§1–3 cross-model `data/z93/xreview/REVIEW_GLUE_OPUS.md` at 43f206b6e (W1–W3 scope/wording incorporated); §§4–5 cross-model `data/z93/xreview/REVIEW_GLUE_R1B_OPUS.md` at 1c42f8073 (§5 accepted; G1 correction to §4.3 incorporated below); §§6–8 and G1 cross-model `data/z93/xreview/REVIEW_GLUE_R1C_OPUS.md` at c55e1beaa; §§9–10 none, cross-review owed.
 Triage: RECORD (§9, repository comparison), BARRIER-SCOPED (§6.2)
-STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed). Keep z86 arbitrary-q result.
+STATUS delta: §1B negative CF length, replace p constants by `λ(p)≤(21/(8π²√e)+o(1)) log p log₂ p` at large primes rel. ABH, Weil–Estermann, Burgess and Mertens, or `≤(21/π²+o(1)) log₂ p log₃ p` rel. ABH, Weil–Estermann, PNT and Lean-checked Dirichlet GRH (unrefereed). §10 gives `λ(p)≤(42/π²+o(1)) log q log₂ q` for any odd prime nonresidue q→∞ at p≡1 (4), rel. ABH, Weil–Estermann, lower linear sieve, Mertens and reciprocity.
 
 # Twisting the gluing, before trying to close the gap
 
@@ -370,7 +370,35 @@ Every prefix 1≤Y≤J with J→∞, J≤U, must then have o(J) negatives, unifo
 
 Finally let α↓3/4, and θ↓1/(4√e) or ν↓0 respectively. Since log N log₂ N is asymptotic to θ log p log₂ p or to (2+ν) log₂ p log₃ p, these are (11) and (12). The inputs are elementary besides ABH (Thms 1,6 and Barkan–Hickerson as cited in `ZAREMBA_TRANSFER.md` §2), Weil–Estermann, Burgess and Mertens for (11), and PNT and Dirichlet GRH for (12) instead of Burgess and Mertens. This argument does not treat the arbitrary q endpoint by setting N=q: neither the supply of negative X at that scale nor the polynomial-height separation count is then justified.
 
-## 10. Screens
+## 10. An explicit arbitrary-q fallback (same order as z86)
+
+**Corollary (PROVED relative to §9.1, the mixed-prefix transfer of `WILD` §2, Mertens, quadratic reciprocity and the lower linear sieve).** Uniformly as an odd prime q→∞ and p ranges over primes ≡1 mod 4 with (q/p)=−1,
+
+    λ(p) ≤ (42/π² + o(1)) log q log₂ q.                                      (18)
+
+We do not need (11) or Burgess: p>2XY suffices to glue, without uniqueness of the middle digit. For any fixed δ∈(0,.1) take U=⌊q^(3+δ)⌋, N=q^(4+δ), α=(3+δ)/(4+δ), so U=⌊N^α⌋. Apply ABH at p for p≤2NU, with coefficient (42+12δ)/π²+o(1); henceforth suppose p>2NU. We target that same coefficient as a limsup at this δ, then send δ↓0. If p stays bounded the claim is immediate.
+
+Suppose by contradiction the targeted coefficient is exceeded by a fixed amount along a sequence. Then every prefix up to U of length tending to infinity has o(1) negative proportion. For this inference one must check the mixed-prefix transfer size condition: even for J=U the middle digit need **not** be uniquely largest, since p may be below J³. But p>2J² suffices for the length conclusion of `WILD` §2: the proof counts pairs, glues with middle letter ≥2, and distinctness of the resulting words is unnecessary. The mixed bound would have coefficient 12(3+δ)/π², smaller than the target. Thus §9.3's interpolation applies, and the same Cauchy argument for w there gives
+
+    ∑_{ℓ≤q^1.3, χ(ℓ)=−1} 1/ℓ = o(1)                                        (19)
+
+on primes ℓ, since U/ℓ≫U^.5.
+
+We need ≫U integers u∈(U/2,U] such that X=qu is separated at threshold q^1.01 in place of N^(1/3) in (13). This threshold suffices in §9.1 since the bound for J becomes ≪√(UX/q^1.01)≪U q^(−.005); all other estimates there are unchanged.
+
+Take a prime z∈[q^1.1,q^1.2]. Its possible values have reciprocal mass ≫1 by Mertens. Any violations |cl|≤q^1.01 with c,l nonzero and c≡p l mod qz have a single rational slope a/b=c/l by cross multiplication (2q^2.02<qz). If there is a violation, put t=ab for this reduced rational. Then |t|≤q^1.01 and (t/q)=−1: q divides neither coordinate, since it would divide both and q²>q^1.01; thus (t/q)=(p/q)=(q/p). We will append to z a product D of primes ℓ∈(q^.01,q^1.3] different from q,z with
+
+    χ(ℓ)=1,      (t/ℓ)=−1,      q^.51<D≤q^1.3.                               (20)
+
+There is ≫1 reciprocal mass of choices uniformly. Indeed the dimension-one lower linear sieve on odd n with Jacobi (t/n)=−1 gives ≫1 reciprocal mass of n in [q^1.2,q^1.3] free of prime factors ≤q^.01. On a dyadic interval of scale V inside that range use the nonprincipal character on units modulo 4|t| (test at q). Divisibility by squarefree d coprime to 2t gives density φ(4|t|)/(8|t|d) with error O(|t|) in the count by complete periods, and other d contribute zero. Level q^.08 gives sieve ratio 8 and total remainder O(q^1.09); the main term is ≫V/log q since factors of 2t up to the sieve limit cancel against the initial density and the remaining factors of 2t thereabove are bounded in number, each ≫q^.01. The dimension condition follows by comparison with all primes by Mertens. Sum over ≫log q disjoint dyadic intervals.
+
+Removing one prime with (t/ℓ)=−1 from these n costs at most a bounded factor in reciprocal mass, since the remaining rough cofactor has reciprocal sum bounded by the Euler product on (q^.01,q^1.3]. By (19), deleting negative χ and q,z still leaves ≫1 reciprocal mass of primes of the desired two signs. If a positive constant of this mass lies above q^.51 take D to be one such prime. Otherwise draw ordered factors from the rest with replacement, stopping when their product first exceeds q^.51. At most 52 factors suffice, with product ≤q^1.02. Normalizing the reciprocal weights to probabilities shows the stopped words have total reciprocal mass ≫1 (each weight is its probability times the total prime mass to a power ≤52), and multiplicity per product is bounded. This proves (20).
+
+For X a multiple of qzD, a violation of the separation threshold would have c=ma, l=mb. For each ℓ|D, (20) and reciprocity imply ℓ∤pb−a. Thus D|m, impossible since |m|≤q^.505. If z admitted no violation to begin with take D=1. The integers u=zDw in (U/2,U] number ≫U after summing over z,D: zD≤q^2.5, and multiplicities are bounded since u has O(1) prime factors above q^.01 counted with repetitions. This proves the claimed supply.
+
+Discard the o(U) u of negative sign. Also restrict to φ(X)/X≫1 on ≫U choices by averaging u/φ(u) as in §9.2. Then χ(X)=−1. For each such X, (14) gives ≫_ε U choices of Y, and we may insist on χ(Y)=+1 and Y≫_ε U. For the other wing the list u↦−p/(qu) mod Y has bounded multiplicity on units (q∤Y). ABH thus discards as small a proportion of U² pairs as desired. Joining costs at most (6(7+2δ)/π²+o(1)) log q log₂ q, by the same ε argument as in §9.2, a contradiction. This proves (18). The explicit coefficient is a fallback relative to the unspecified constant in `WILD` §3, not an order improvement or a claim that the earlier implicit optimal constant was larger.
+
+## 11. Screens
 
 Prior screens: `FRONTIER.md` §§2–4; `ZAREMBA_TRANSFER.md` §§1–5, including the per-interval Burgess conflict, which (1) bypasses only in aggregate. The z86 reviews `REVIEW_WILD_LAMBDA_OPUS2.md` and `EXPORT_OPUS.md` audit **ABH-sized** exceptional sets; (1) has a power loss, not an ABH exception estimate. No bounded-in-q short-cut conclusion survives `notes/z86/WILD.md` §4A at fixed q. Neither the repeated defect of §§6–7 there nor the separate coordinate matches of `notes/z88/OVERLAP.md` §§1–3 settle a compatible pair. At a cut p=bXY−X′Y−XY′ with XA≡Y mod p, forcing X′=Y′=1 and χ(XY)=−1 would give the desired three letters (`Z68_SIGN.md` §§2–3; the broader contraction needs X′Y′|b). Without contraction the integral test at an admissible first denominator x still needs actual divisors of px opposite mod 4x−p (B2), not (1). No bounded congruence menu (B1), ES-sized power count (B3), product coverage (B4), or averaging over p (B6); no lifting from signed or relaxed words.
 
