@@ -1,10 +1,11 @@
 ## §0
-Result: The first same-split even return can be 4 instead of 2 (infinitely often under Dickson), and simultaneous supply of power marks can still miss the base. Label: PROVED (order and sign tests); CERTIFIED (first return 4 at 422041, 424 primes with return 2); CONDITIONAL on Dickson (infinitude)
-Scope: Power-transfer tests, a two-donor construction and a separate trace test on restricted inputs, not ES or an implication from solubility of squares.
-Review: none from §8; cross-model (§§6–7: `a2de543bb:data/z93/xreview/REVIEW_DIRECT_R1C_OPUS.md`, accepted with label and parity clarification); cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
+Result: The first same-split even return can be 4 instead of 2 (infinitely often under Dickson), simultaneous supply of power marks can still miss the base, strict chords fail at two primes and common-level critical traces require e+f≥2d and fail at 3361. Label: PROVED (order and sign tests); CERTIFIED (first return 4 at 422041, 424 primes with return 2); CONDITIONAL on Dickson (infinitude)
+Scope: Power-transfer tests, a two-donor construction and a separate trace test on restricted inputs, plus an unfinished first-failure argument, not ES or an implication from solubility of squares.
+Review: none for §10; cross-model (§§8–9: `a61988828:data/z93/xreview/REVIEW_DIRECT_R2_OPUS.md`, accepted with labels and wording fixed); cross-model (§§6–7: `a2de543bb:data/z93/xreview/REVIEW_DIRECT_R1C_OPUS.md`, accepted with label and parity clarification); cross-model (§§4–5: `fc73b5da8:data/z93/xreview/REVIEW_DIRECT_R1B_OPUS.md`, accepted with attribution and label fixes); cross-model (§§1–3 at 9ca5ec6a5, `0676c9ec5:data/z93/xreview/REVIEW_DIRECT_OPUS.md`, accepted with label and wording fixes applied)
 R1b: PROVED (elementary base equivalence and large-prime lemma; rel. Bombieri–Vinogradov, ineffective threshold, linear sieve, Mertens for quantitative supply on every odd exponent progression); CERTIFIED (fixed-H examples; independent Opus replay).
-R1c: PROVED (elementary reciprocal chord recovery and a family); CERTIFIED (finite §7 table, independent Opus replay). R2a: even allowing all donor types, strict chord supply fails at 5410441 and 1378441 (EVIDENCE, exhaustive §8, one triple engine).
-R2a pivot: PROVED (elementary critical-trace supply, separation and lifting); EVIDENCE (one-engine failures §9).
+R1c: PROVED (elementary reciprocal chord recovery and a family); CERTIFIED (finite §7 table, independent Opus replay). R2a: even allowing all donor types, strict chord supply fails at 5410441 and 1378441 (CERTIFIED, §8 independent Opus enumeration and projective collision test; positive stress panel EVIDENCE).
+R2a pivot: PROVED (elementary critical-trace supply, separation and lifting); CERTIFIED (absence of common levels at 3361, second method in Opus review); EVIDENCE (other numerical checks).
+R2b: PROVED (sample reconstruction elementary; applicability rel. ET; variation bound rel. Burgess r=2, fundamental lemma of the sieve and Mertens). The signs leave an open gap, not an induction proof.
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -133,17 +134,17 @@ Remove equal-coordinate or equal-pair-ratio matches first (exactly the fixed-slo
     ulimit -v 500000
     timeout 130 uv run --offline --no-project python -B scripts/z93_direct_chords.py data/z93/direct/donors stress
 
-Only the strict test is refuted; no claim about lines retaining a slot or pair ratio. I retire the donor approach.
+The two zero-collision results are CERTIFIED with the independent projective test in the §0 review. Only the strict test is refuted; no claim about lines retaining a slot or pair ratio. I retire the donor approach.
 
 ## 9. R2a pivot: repeated-root interpolation within one divisor budget
 
-At a static level h≡3 mod 4 put N=(ph+1)/4. Seek two divisors of N which are opposite mod h; cancelling their gcd gives two labels with product dividing N and sum divisible by h, hence splits h/N after removing 1/(pN). Try to produce these from two *different* critical values of the trace map T(a)=a+N/a, a|N. Two distinguished discriminant-zero targets (not all CRT roots in general) are T(a)≡σ mod h, σ=±1: exactly h|(2a−σ)² since 4N≡1 mod h. For squarefree h the two signs suffice. This does not start with a 2/p source. A source at +1 is guaranteed for every p≡1 (8): let 2a be the full dyadic part of p−1 and h=2a−1; then 4a|ph+1. A −1 source exists at h=3, a=1. The question is whether one can coordinate these or other actual factorizations at the same h, including a common lift of the root signs when h is not squarefree.
+At a static level h≡3 mod 4 put N=(ph+1)/4. Seek two divisors of N which are opposite mod h; cancelling their gcd gives two labels with product dividing N and sum divisible by h, hence splits h/N after removing 1/(pN). Try to produce these from two *different* critical values of the trace map T(a)=a+N/a, a|N. Two distinguished discriminant-zero targets (not all CRT roots in general) are T(a)≡σ mod h, σ=±1: exactly h|(2a−σ)² since 4N≡1 mod h. For squarefree h no lift is needed: h|(2a−σ)² implies h|2a−σ, so divisors with the two specified signs are opposite. This does not start with a 2/p source. A source at +1 is guaranteed for every p≡1 (8): let 2a be the full dyadic part of p−1 and h=2a−1; then 4a|ph+1. A −1 source exists at h=3, a=1. The question is whether one can coordinate these or other actual factorizations at the same h, including a common lift of the root signs when h is not squarefree.
 
 **Actual supply and separation.** Write h=d u², d squarefree (so d≡3 mod 4). At any critical pair a,b=N/a of sign σ,
 
     2a=duv+σ,  2b=duw+σ,  e=(v+w)/u,   p=dvw+σ e.                (3)
 
-Indeed du is the least root of a square multiple of h; use h|(2a−σ)² and similarly for b, and substitute in the product. All parameters are positive and odd except e, a positive even integer. Conversely such data produce a genuine factorization, with a+b≡σ mod h. Both signs with a common h give a payment from these two pairs exactly when v+r or v+s is 0 mod u, writing r,s for the minus pair's parameters, v,w for the plus pair's. This follows by adding the two displayed expressions for 2a at opposite signs, and w≡−v, s≡−r mod u. If it holds for divisors a,a′ then A=a/g,B=a′/g for g=gcd(a,a′) give denominators pN, (N/A)·((A+B)/h), (N/B)·((A+B)/h).
+Indeed du is the least root of a square multiple of h; use h|(2a−σ)² and similarly for b, and substitute in the product. The parameters d,u,v,w are positive and odd; e is a positive even integer. Conversely such data produce a genuine factorization, with a+b≡σ mod h. Both signs with a common h give a payment from these two pairs exactly when v+r or v+s is 0 mod u, writing r,s for the minus pair's parameters, v,w for the plus pair's. This follows by adding the two displayed expressions for 2a at opposite signs, and w≡−v, s≡−r mod u. If it holds for divisors a,a′ then A=a/g,B=a′/g for g=gcd(a,a′) give denominators pN, (N/A)·((A+B)/h), (N/B)·((A+B)/h).
 
 The e=2 populations have an unconditional full supply: take **every** squarefree 3 mod 4 divisor d of p−2σ, split (p−2σ)/d=vw arbitrarily and set u=(v+w)/2. This is odd since vw≡1 mod 4. Such d exist since p−2σ≡3 mod 4. These two populated sets are automatically disjoint in h, even allowing **every** allocation of factors. More generally if e,f are the plus and minus parameters at a common h, then
 
@@ -151,9 +152,47 @@ The e=2 populations have an unconditional full supply: take **every** squarefree
 
 In particular no pair produced by keeping both e and f below d can work. Reducing the square root to du but not preserving the quotient u is insufficient: at p=193, h=63, N=3040 the factorizations 32·95 and 10·304 have the two signs, but among **all** divisors there is no opposite pair. In contrast at p=433,h=63, N=6820, the signs from 11·620 and 682·10 pay despite 2·11≢1 mod 63: 11+682=11·63.
 
-**Full test fails even before lifting.** At p=3361 there are 15 levels for each sign, with **no** common level (positive, no cutoff). The smaller a of a pair is ≤(3p+1)/4: a+b≥h−1 gives b≥(h−1)/2, whence a≤(ph+1)/(2(h−1)). Enumerate every divisor h≡3 mod 4 of (2a−σ)² and retain integral b≥a. `scripts/z93_direct_trace.py` prints both complete lists and checks the 193 exclusion by trial division. One engine; unlike §8 this does not depend on enumerating triples.
+**Full test fails even before lifting.** At p=3361 there are 15 levels for each sign, with **no** common level (positive, no cutoff). The smaller a of a pair is ≤(3p+1)/4: a+b≥h−1 gives b≥(h−1)/2, whence a≤(ph+1)/(2(h−1)). Enumerate every divisor h≡3 mod 4 of (2a−σ)² and retain integral b≥a. `scripts/z93_direct_trace.py` prints both complete lists and checks the 193 exclusion by trial division. CERTIFIED at 3361 with the independent Opus method in §0; unlike §8 this does not depend on enumerating triples.
 
     ulimit -v 500000
     timeout 12 uv run --offline --no-project python -B scripts/z93_direct_trace.py
 
 **Screens.** This attacks the actual Type I budget, not the graph or donor setting. A success has the usual strict orientation: abelian signs alone cannot supply opposite divisors at an odd square (for N=(m²h+1)/4 every divisor has Jacobi + modulo h by reciprocity; if 2|N then h≡7 mod 8). F2: the critical values use 4N≡1; 8N≡1 changes the discriminant. F3–4: no claim about composites, (★) or restricted coverage. No p-average or assumed coset coverage. The obstruction in (3) concerns this supply, not all integral solutions. The issue at 3361 is that the critical values are too restrictive, not that any sign or norm test on N obstructs ES.
+
+## 10. R2b. First failure and signed interpolation
+
+Assume p is the first failing integer. I tried using the whole lower interval as sampling data for the exact periodic ET counts, with free corrections at the squares. This does not start with a special-value solution. The issue is the cost of negative samples, even if positive samples could exploit induction on many more primes than the height cutoff actually guarantees.
+
+**What the induction would supply.** By scaling, p must be prime. Work at large p≡1 (8). Take T=⌊√p/8⌋. Let F(n) count the periods m≤T at which n belongs to at least one of the following classes, counting each m at most once. Use the union of I1,II1 of `notes/z78/WILD_ES.md` §6 Lemma E: m=4ad, n≡−f for f|4a²d+1; or m=4ab, n≡−e for e|a+b. Use only unit classes. Each hit at p gives ES(p), and F vanishes on squares by the ET class obstruction there (even squares excluded by units). Unlike `AMPLIFY_EXCEPTION.md` Thm 2.2, the proposal is not to send an individual solution at q along one of its periods.
+
+For **every** odd prime q≤T/4 induction gives F(q)≥1, relative to ET's prime parametrization. In Type I take the smaller q-free slot x=acd; the other is bcd and the q-slot is qabd, so 4/q≤2/x+1/q and 4ad≤4x≤8q/3. In II the sole q-free slot x=abd satisfies 4/q≤1/x+2/q so 4ab≤2q. The q-free condition gives the unit restriction in both. A smaller input with a longer-period certificate alone need not contribute. We do not infer F(n)≥1 at composites just because they admit scaled ES triples.
+
+**Simultaneous quadrature (elementary).** Without querying the hit classes at p one can construct real weights w₁,…,w_{p−1}, of total absolute mass O(T), with
+
+    F(p)=Σ_{1≤n<p} w_n F(n).
+
+In fact this holds simultaneously for any sum of functions of periods ≤T. Take Ω the distinct frequencies r/m mod 1 at these periods, K=|Ω|≤T². They are separated by δ=1/T². For M=⌊p/3⌋ let μ be the distribution of 1+i+j with independent i,j uniform on {0,…,M−1}. In L²(μ) form the Gram matrix of e(nθ)=exp(2πinθ), θ∈Ω. Its diagonal is 1. Each off-diagonal entry for a difference α is at most 1/(4M²‖α‖²) by geometric summation. The off-diagonal row sum is bounded by 2ζ(2)/(4M²δ²)<1/2 by ordering the two half-circles. Evaluation at p on the span therefore has norm ≤√(2K), by Cauchy on the coefficient vector. Take its Riesz representative, multiply its conjugate by μ(n), and take real parts to get w; Cauchy gives the asserted absolute mass. This matches all frequencies at once, not just averages over periods.
+
+**Size of the two signs (unconditional, rel. Burgess r=2, fundamental lemma and Mertens).** I also tried to save the negative side by imposing exactness only for unit nonsquare classes at each modulus m≤T, allowing arbitrary errors on square classes. Even for that weakened quadrature, let W₊,W₋ be the positive and absolute negative weight sums over *nonsquares* n<p. Then
+
+    W₊ ≫ T/log p,       W₋ = (1+o(1)) W₊.
+
+This statement still asks for all unit nonsquare classes at once, **not just** the actual ET classes. Fix s sufficiently large, D=p^(1/16), z=D^(1/s), and take **all** integers m in (T/2,T] free of prime divisors ≤z. Denote this set by B. Then |B| ≫_s T/log p, and for every nonsquare n∈[1,p] uniformly, the proportion of m∈B with Jacobi (n/m)=−1 is 1/2+O(η(s))+o_s(1) with η(s)→0 and absolute O constant.
+
+To see this take the primitive quadratic character χ of the field ℚ(√n), of conductor ≤4p. For weights 1±χ(m), nonnegative including at ramified primes, the sums on d|m in the interval are
+
+    T/(2d) + O_ε(1+(T/d)^(1/2) p^(3/16+ε)),     d≤D.
+
+Use complete multiplicativity and the Burgess character sum bound with r=2 (primitive character, arbitrary modulus; complete periods may be discarded, the trivial bound suffices at short lengths). The errors sum to O_ε(p^(15/32+ε)). Apply the dimension-one fundamental lemma at level D with density 1/ℓ on all sieve primes ℓ, including 2, using Mertens. Each sifted sum equals (T/2)∏_{ℓ≤z}(1−1/ℓ) times 1+O(η(s))+o_s(1). Their average counts B. Outside O_s(T/z) exceptions with (m,n)>1 (at most 16s prime factors of n exceed z), χ(m)=(n/m)=±1. This proves the proportion.
+
+Use first a fixed large s and the m∈B with (p/m)=−1. For each such m the positive nonsquare mass on n≡p mod m is at least 1 by exactness for this unit nonsquare class. Each n<p serves at most O_s(1) such m: the part of p−n composed of primes >z has at most 16s prime factors with multiplicity. This gives the lower bound. Now for any fixed sufficiently large s, average the exact evaluations of the indicators [(n/m)=−1] over B; these are unions of unit nonsquare classes and vanish on squares. Thus
+
+    |W₊−W₋−1| ≤ (O(η(s))+o_s(1)) · (1+W₊+W₋).
+
+Let p grow first, then s. This gives the balance. The same two bounds hold for the masses restricted to **odd nonsquares**, even if the quadrature only matches all unit nonsquare classes at periods divisible by 4, as appropriate to the two chosen charts. Indeed take B instead in (T/8,T/4], apply the first test at the single class p mod 4m, and average the second test [n odd, (n/m)=−1] using the classes mod 4m. The sieve calculations change only by constant factors. No estimate averaged over a free p is substituted for reconstruction at the given p.
+
+**Where the attempt ends.** One sufficient inequality using just the induction lower bounds is
+
+    Σ_{odd prime q≤T/4, w_q>0} w_q  >  Σ_{n<p, w_n<0} |w_n| F(n).
+
+The right side involves actual counts only at earlier arguments. But even replacing it by a uniform allowance of **two** per odd nonsquare negative sample costs more than the entire positive nonsquare mass. The variation calculation does not exclude concentrating negative weights at actual low-count sites, using only the ET atoms in place of arbitrary nonsquare classes, or choosing a different nonperiodic statistic. I have no estimate controlling the needed weighted lower tail. Simply enlarging T to guarantee an input from every earlier prime leaves the separated-frequency range of this reconstruction, and near-flat prior counts are not given by leastness. So the argument does not force any individual I1/II1 residue at p. F1 uses exact zeros on squares; F2 uses 4ad,4ab not 8ad,8ab; F3–4 require neither a composite lower bound nor a hit in a fixed line. B1–6: p stays fixed and both the interpolation and its sign cost concern the full growing period range, not a local move, density-to-pointwise inference or proof of a class hit by reciprocity. I close without a bridge from minimality to ordinary ES.
