@@ -1,7 +1,9 @@
 ## §0
 Result: The ≍H log D distinct inverse labels need not be distinct demands; after alias collapse repeated small charges concentrate on divisors of w p²−x, and genuine right cofactor sharing across products has the unconditional bounds in §6. Label: PROVED (elementary including divisor bound in §§4–6; §1 rel. Burgess and Weil for Kloosterman/Salié sums); EVIDENCE (tests)
-Scope: Pointwise supply and exclusions, not a proof of any eventual ES assertion. The short two-level payment assertion J fails at 1201.
-Review: cross-model Opus `data/z90/xreview/REVIEW_JOINT_OPUS.md` at 44cb85c03 (review file at 63ff744c4); required R1,R2 alias corrections applied including reduced-count tests. §6 onward unreviewed.
+Result (R2a): Exact I₄ multiplicity and a rank-sensitive parity formula on a full normal period, with an independent binary-lattice evaluation; the rank-three part can supply or cancel the odd count. Label: PROVED (rel. Legendre three squares, elementary binary norm counts, Hermite bound in ranks 2,3 and internal `notes/z84/GEOM_LATTICE.md` Thms 1,3); EVIDENCE (tests).
+Result (R2b): Dyadic saturation recovers all Type I boundary parity and a separate divided marking sees selected Type II; even after coupling both types, the proposed inter-mark cancellation fails. Label: PROVED (rel. same inputs and quadratic reciprocity); EVIDENCE (finite tests).
+Scope: Pointwise supply and exclusions, not a proof of any eventual ES assertion. The short two-level payment assertion J fails at 1201. R2 parity is a restricted Type I detector, not all ES.
+Review: cross-model Opus `data/z90/xreview/REVIEW_JOINT_OPUS.md` at 44cb85c03 (review file at 63ff744c4); required R1,R2 alias corrections applied including reduced-count tests. Opus `data/z90/xreview/REVIEW_JOINT_R1C_OPUS.md` at ad3687dae (file at 86af5f510), C1 applied. Opus `data/z90/xreview/REVIEW_JOINT_R2_OPUS.md` at e54cc8c83 (file at 7017f16e4), L1 applied. §§12 onward unreviewed.
 Triage: NULL
 STATUS delta: none
 
@@ -139,11 +141,11 @@ For every 1≤r≤20000 the script checks the alias identities for each divisor 
 
 In both rows `m h=B+f` and payment is **B|L**. For I, `m(4fL−1)=p(f+B)` so h is integral. For II, `m(4fL−p)=f+B`. The packet column follows by substitution. Conversely the gcd choices in §§4–5 give exactly these primitive data (`m=X_k/L` or `C_k/L`, `B=r/L` or `s/L`, (B,m)=1; the gcd L equals the table L by coprimality). The complementary f is positive since `k(mh−B)=pB+m` or `pm+B`, respectively. Thus at a failure every slot above has a prime with `v_ℓ(B)>v_ℓ(L)`. In product language this forbids divisors **−p and −1 modulo 4ij** of the same integer `p i+j`; the preconditions use only 4j or 4i. This is a joint exclusion, not a way to count those two classes as independent. Under either mode payment gives a genuine split as in §4.
 
-**Comparison to BRIDGE** (`799336ecb:notes/z90/BRIDGE.md` §§5–6 and the final complementary-S question there). Write `A S=p+4eb²`, `A=4ebF−1`. This is *exactly* a paid static label with k=A, h=S. For `g=(F,b)` take
+**Comparison to BRIDGE** (`799336ecb:notes/z90/BRIDGE.md` §§5–6 and the final complementary-S question there). The dictionary is for **actual factorizations**, not §5's supply of replacement digits. In `f1b05e8f0:notes/z90/BRIDGE.md` §§7–7.1, the (7.1) slots are actual with partial payment: k=A, s=eb² in §4 and E_k need not be paid. For an actual hit write `A S=p+4eb²`, `A=4ebF−1`. This is *exactly* a paid static label with k=A, h=S. For `g=(F,b)` take
 
     m=F/g, B=b/g, L=ebg, f=(FS−b)/g.
 
-Indeed `p m+B=A f` and `B|L`. In the opposite direction take `e=L/B, b=B, F=m` on a paid label. Different g presentations are not new demands. Thus the original qR divisor is the left k; the complementary S is h, **not** generally the right f in the linear product. The p-independent product `1+4eb²` is the partnered moving chart, with the left factor now required to be −p mod 4eb. BRIDGE has extra sign, digit and size restrictions not implied by this dictionary.
+Indeed `p m+B=A f` and `B|L`. In the opposite direction take `e=L/B, b=B, F=m` on a paid label. Different g presentations are not new demands. Thus the original qR divisor is the left k; the complementary S is h, **not** generally the right f in the linear product. In JOINT alone, the p-independent product `1+4eb²` gives the moving chart, with the left factor now required to be −p mod 4eb. BRIDGE has extra sign, digit and size restrictions not implied by this dictionary.
 
 **Collective cofactor bounds, unconditional.** Take *all* the table slots with B≤T<p (integer T; no bound on m other than as specified). Repetition below means exact equality of the whole factor k or f, not just of one prime dividing it. Count distinct primitive slots, not ordered pairs of slots.
 
@@ -172,3 +174,160 @@ Indeed `p m+B=A f` and `B|L`. In the opposite direction take `e=L/B, b=B, F=m` o
 A substantially different question is to force the rank-two boundary in a count of **all** integral frames with three prescribed off-diagonal entries. For positive integers x,y,z let `G=4 diag(x,y,z)−p 11ᵀ`, with 1 the all-ones vector. By the determinant lemma, or conjugating by the inverse square root of the diagonal, G is singular iff the desired ES equation holds, and then G is positive semidefinite of rank two. So seek integral vectors of rank two, pairwise dot products −p and squared lengths ≡−p mod 4. Conversely any such integral frame gives a triple immediately. No representation theorem for the converse embedding is being used.
 
 First obstruction (elementary): ambient I₃ is **impossible** at p≡1 (8). Each vector of squared norm 3 mod 4 has all three coordinates odd and squared norm 3 mod 8, forcing x,y,z all odd. Clearing the ES denominators modulo 2 contradicts this. In I₄ all three vectors must have the same parity pattern (three odd coordinates, with the same remaining coordinate since the dot products are odd); the fourth coordinate can change the norm by 4 mod 8. This does not yet show I₄ suffices. The exact test to try first is whether the aggregate count in a height box, with the diagonal entries varying, can separate rank three by a divisibility law that leaves a nonzero boundary count at hard p. A rank-three orbit divisor shared by rank two would be useless; test on actual ES triples and empty numerator-eight boxes first. Distinct from the word-specific embeddings in `TWO_FIBRES.md`; still to screen in depth against the Gram/level and T1 barriers, in particular `DIFF_DEEP.md`. No claim that local or genus representability or a power-size interior count forces that boundary.
+
+## 8. R2a: exact I₄ multiplicity, including the content
+
+For odd n and numerator M=4 or 8, take any solution with positive x,y,z and count integral frames with Gram `G=M diag(x,y,z)−n 11ᵀ`, in that specified order. Let g=(n,x,y,z), D the gcd of the three principal 2-minors of G. Write r₃ for ordered signed three-square representations. The exact I₄ weight is
+
+    R₄(G) = 8 Σ_{d|g} d r₃(D/d²).                                      (6)
+
+In particular the frame exists iff D is not of the form `4^j(8a+7)` by Legendre. This is a binary representation formula (no priority claim), not a genus implication that a suitable G exists.
+
+*Proof.* The saturated kernel is a primitive line; any integral realization kills it, so this counts representations of the quotient binary lattice. Its discriminant is D: in a unimodular basis with the kernel last the adjugate has just one nonzero entry, the binary determinant; on transforming back the three principal minors are that determinant times the squares of the primitive kernel coordinates. The content is g by the entries of G, and some diagonal is odd (needed). Choose a basis with Gram `[A,C; C,B]`, A odd (the original unit coordinate vectors are primitive in the source; alternatively at least one of any quotient basis pair has odd norm).
+
+Use the Hurwitz order, Euclidean for norm by rounding to nearest integer components or half-integer components (distance squared <1). For vectors X,Y of norms A,B and dot C the quaternion `X̄Y=C+w` has `w∈ℤ³, |w|²=D`. Conversely, for each w count right ideals of norm A containing C+w. A generator X̄ of norm A gives Y by division. Among its 24 unit associates exactly eight are integral: a half-integral generator has an integral associate by choosing the signs of a half-unit so its numerator reduces mod 4 to the conjugate numerator of the generator, making their product integral. For an integral generator of odd norm precisely the eight integral units keep it integral. Then `Y=X(C+w)/A` has odd denominator and is Hurwitz, hence integral.
+
+For clarity the ideal count is elementary. Such ideals contain A times the order and have additive index A². At odd ℓ^a∥A the order modulo ℓ^a is the full 2 by 2 matrix ring (take i the quarter-turn and j symmetric trace zero with first row u,v, u²+v²=−1 by intersecting square sets mod ℓ and lifting; 1,i,j,ij are a basis). Right ideals correspond to restricting both columns to one subgroup of index ℓ^a. Over ℤ_ℓ the matrix of C+w has elementary-divisor valuations j≤k where j is the minimum valuation of its four coordinates and j+k=a+v_ℓ(B) by norm. The number of allowed column subgroups is `Σ_{t=0}^{min(a,j,v_ℓ(B))} ℓ^t`: in a Smith basis use generators `(ℓ^i,0),(s,ℓ^{a−i})` with `0≤i≤min(a,j)`, `a−i≤k`, s modulo ℓ^i and `ℓ^{k−a+i}s=0 mod ℓ^i`. If k≥a this gives ℓ^i choices; otherwise shift i down by a−k. CRT and summation over w now give (6).
+
+At primes p≡1 (4), g=1 (all denominators divisible by p would imply M≤3). For M=4 in the normalized coordinates of `notes/z84/GEOM_LATTICE.md` Thm 1, D=4e on Type I and D=4pe on Type II. Indeed a principal minor is `4pxy/z`; in Type I divide all three by 4e to get d²,p²b²,p²t², and in II divide by 4pe to get b²,t²,p²f². The stated gcd follows by normalization. Thus lifts are not automatic: at 73 the triple (21,140,30660) has D=28 and no lift, while (20,210,30660) has D=40 and 192 frames.
+
+## 9. Two normalizations
+
+Keep x,y,z in a fixed order (sort when summing over solutions). At p≡1 (24), M=4, every frame count at the boundary is divisible by 192. Indeed D/4 cannot be a square, twice a square or thrice a square: for Type I use `(e/p)=−1` (`notes/z84/GEOM_LATTICE.md` Thm 3), for Type II use p∤e. Outside these classes the signed permutation orbits of three-square vectors have size 24 or 48. A rank-three frame has stabilizer of order at most two under the signed permutations of I₄, so also has count divisible by 192. This kills the naive orbit modulus, **not** the parity after division.
+
+In fact the boundary weight `R₄/192 mod 2` is 1 precisely for Type I where the odd part of e has just one prime q to odd exponent, `q≡3,5 mod 8` and `v_q(e)≡1 mod 4`. To see this remove powers of four from D and put the result t. The size-24 orbits have either a zero or two equal absolute components. Thus `r₃(t)/24 ≡ r_{1,1}(t)/8 + r_{1,2}(t)/4 mod 2` with ordered signed representations by `a²+j b²` in each term. The two counts are respectively 4 and 2 times the divisor sums of the characters of discriminant −4 and −8 (unique factorization in the two norm-Euclidean rings). After halving each divisor sum an odd result requires exactly one odd prime with odd exponent, that exponent 1 mod 4 and that prime split. Exactly one of the fields splits it iff q≡3,5 mod 8. In II the odd exponent at p itself rules this out. This is an exact prime-factor filter on all triples, not a proof of nonzero parity.
+
+## 10. A full-period frame count with two evaluations
+
+Fix p≡1 (24) prime. Take x<y positive, x+y odd, p∤xy, A=4x−p>0, Q=4xy−p(x+y)>0. Then Q is odd and coprime to pA. Use every integer `0≤n≤(Q−1)/2` for which
+
+    h=(x+y+8n²)/Q is integral,    z=p(ph+1)/4.
+
+Here n is a normal coordinate, not the original denominator. Then h≡7 mod 8, z even, and `det G=32p² n²` for G at (x,y,z), M=4. The Gram is positive definite off n=0, positive semidefinite there. Put R(n)=R₄(G)/192, using zero if h is nonintegral. Keep the indicated order, no further swaps. For divisors g of (x,y) with g²|Q set D_g=Q/g² and
+
+    c_g = 2^(ω(D_g)−1) if −2A is a square mod D_g, else 0.
+
+D_g>1 because Q is −4x² mod A, impossible for a square since A≡3 mod 4 and (A,x)=1. Then
+
+    Σ_n R(n) ≡ Σ_g c_g   (mod 2),       R(0) ≡ Σ_{g: Q|xg} c_g   (mod 2).    (7)
+
+In particular the large total of interior frames does not enter as a volume heuristic. Even the pair count on the right, which need not test any three-term split, is only sensitive modulo 2 to **prime powers** D_g.
+
+**Reflection step.** For these triples, all integral I₄ frames have the same location of the even coordinate in each column. The even row cannot be zero since at least one norm is 7 mod 8. The only possible stabilizer under signed permutations of ambient axes comes from equal rows up to sign. Two disjoint repetitions or a triple repetition force rank at most two in an ambient plane with determinant 4 or 3, excluded by the boundary discriminant classes of §9. Thus the count modulo 384 comes just from the twelve distinct reflection planes `r_i=±r_j`, without overlap. Each plane is `J=diag(2,1,1)`. It follows that R(n) modulo two equals the number of J frames divided by 16, the order of O(J), which acts freely: the two unit axes are permuted with signs, the other axis has its own sign. Already the first two vectors have trivial stabilizer since their even coordinate is not identically zero, their doubled coordinate is odd, and the two single coordinates have opposite parity. This counts all I₄ frames with the specified Gram, not only a selected orbit.
+
+**Normal period.** Write u,v for the first two vectors in J. The third is pW: mod p the pair spans a nondegenerate plane (determinant 4Q), and its orthogonal line contains no nonzero vector of zero norm. We need W of norm h with both products −1. With ordinary coordinate cross product set `r=diag(1,2,2)(u×v)`. The real possibilities are
+
+    W = (−yu−xv ± n r)/Q,
+
+by orthogonality and `|r|²_J=8Q`. At n=0 use only one choice. As n ranges over the folded period, the two signs give every residue mod Q once. Integrality forces h integral automatically. Write `w=(v−u)/2`, integral by parity. The pair u,w has Gram `[A,−2x;−2x,x+y]` of determinant Q. If its saturation index in J is g, then g²|Q and `gcd(Q,r_1,r_2,r_3)=g` by the minors formula and oddness. For each orbit of u,v, the signed n making W integral form either no class or one class modulo Q/g. The latter contributes g (odd) to the period count in J/16.
+
+**Which pairs contribute?** Solubility requires an integral functional with values −1,0 on u,w given by pairing with W. On the saturation its kernel is generated by w/g up to sign: u maps to −1, and the index of the original span is g. Thus `g|2x`, `g²|x+y`, giving g|x,y. Conversely g|x,y and g²|Q imply g²|x+y by p∤Q. Every primitive embedding of the lattice on u,w/g admits this functional from J: at odd primes extend the functional on a primitive submodule and use unimodularity, and at 2 the binary determinant is odd. Equivalently apply Smith reduction to those two linear equations. For such an integral W satisfying the two linear equations, `QW+yu+xv` is a rational multiple of r. We need only the following odd-prime check on that multiple.
+
+At odd primes a primitive pair u,w/g is independent modulo every ℓ, and its normal `r/g` is primitive there. As `QW+yu+xv` is divisible by g, its coefficient on r is integral at every odd prime. Thus the equation `n r ≡ yu+xv mod Q` is soluble at all primes dividing Q, hence integrally by CRT. This argument needs no parity of W. Finally n=0 works iff `Q|(x+y)` and `Q|2xg` by primitivity of u,w/g, equivalently Q|xg (since g|y and p∤Q).
+
+**Counting the primitive embeddings.** For fixed g the complement has rank one and norm 2D_g: the index of the orthogonal sum is D_g at odd primes by unimodularity and primitivity, and odd by the unit determinant at 2 of the binary part. More explicitly the gluing group injects into each discriminant group, and its squared size times 2 is the product of their orders; at each odd prime these facts force equal orders and full gluing. The binary discriminant group is cyclic with generator of pairing A/D_g by the inverse Gram and (A,Q)=1. In the rank-one complement the order-D_g part has pairing 2/D_g. The integral gluings therefore correspond to units t with `A+2t²≡0 mod D_g`, up to sign on the complement, since the binary basis is marked. Each such graph in the two discriminant groups gives an integral overlattice by inverse image, with both summands primitive. Every positive integral ternary lattice of determinant 2 is J: the Hermite bound gives a unit vector, and another after splitting it off in rank two. Hence exactly c_g orbits contribute. This proves (7).
+
+**Character filter and its limit.** Form `R(0)+Σ_{n>0}R(n)(Z^n+Z^(−n))` over characteristic two at a primitive Q-th root of unity. Each soluble pair orbit with class containing zero contributes 1: the nonzero choices cancel in pairs at each n. Otherwise the contribution is the class sum over the signed residues plus its inverse, zero when g>1 by the geometric series. Thus if c₁=0 it isolates the boundary. This does **not** evaluate it independently: the same geometric series over signed residues without folding kills even the zero-containing classes of size g>1. A fixed root order does not suffice in general. No Frobenius or congruence shortcut (compare `TORSION_FIRING.md`), nor a claim that arbitrary weights give a computable nonzero index (`Z62_PARITY.md` §1).
+
+## 11. R2a pressure tests and gap
+
+Single-engine EVIDENCE; replay each command under `(ulimit -v 650000; timeout 60 …)`:
+
+    uv run --offline --no-project --with sympy python scripts/z90_joint_frames.py
+    uv run --offline --no-project --with sympy python scripts/z90_joint_reflect.py
+
+The first uses least-denominator enumeration and (6), checking directly on its small rows n≤17 with second vector norm ≤70 by listing pairs and solving for the third. The second explicitly enumerates the J pairs, checks their linear congruences over a full signed period, compares the primitive embedding formula and the folded parity, and tests the boundary against (6). The finite period table gives the odd coefficients R(n), then the two *integer* counts Σ c_g and Σ g c_g (before mod 2).
+
+|p,x,y|Q|odd n-slots (including 0 if odd weight)|soluble pair orbits|J/16 period|
+|---|---:|---|---:|---:|
+|73,19,464|5|2|1|1|
+|73,21,150|117|9,30,48|1|3|
+|97,25,850|125|0,50|2|6|
+|241,99,154|11|0|1|1|
+|577,150,3765|45|0|1|3|
+
+The auxiliary `same pair` scan in `z90_joint_reflect.py` also tests even Q outside §10; in particular 193,50,1450 is examined separately in §12. The numerator-eight and square controls below are not tests of (7). Nor can 1 mod 24 simply be replaced by 1 mod 8: at 257, (x,y)=(72,597), Q=3, h=223, (6) gives 64 frames, since e=3 is now possible (Opus O2). Both 2 and 3 need to be residues in §9.
+
+So an odd period can come entirely from rank three. At 97 the interior at n=50 has J/16 weight 3, cancelling the boundary of weight 1. At 577 the primitive-root filter has c₁=0 (−2A is nonsquare mod 3) and value 1; at the second 73 example c₁=0 for the same reason but the filter gives 0. No forced nonzero value. In particular the entire 73 solution list has no boundary of odd weight in this opposite-parity x,y cut (its three odd weights have e=10,5,11; the relevant x,y have the same parity). This does not refute an eventual assertion.
+
+|Screen|R2a outcome|
+|---|---|
+|F1|Full ES at squares is not sterile. At 9 and 25 all 6 and 10 sorted triples lift; at 49 only 13 of 18. The prime argument uses p∤xy and the normalized character restrictions.|
+|F2|At 8/11,17,131,241 no triples. At 241 for numerator four, six lifts of eight triples and R(0)=1 at (99,154). The h≡7, opposite parity and normalized p formulas use 4. No inference about R₈ on its large zeros.|
+|F3|At 4545, 1742 of 2127 sorted solutions lift; no strict Type II or U₇ inference. No prime formula applied to Z₇.|
+|F4|At 409,577 respectively 14/15 and 15/18 sorted ES triples lift despite (★) being empty. The normalized total R₄/192 has opposite parity (85 and 172). No composite 17401609 claim.|
+
+The object differs from `TWO_FIBRES.md` A (an embedding of pre-existing words with positive sign) and `DIFF_DEEP.md` §§1–4 (supersingular realization of preselected Gram indices). The larger set here includes interior frames before testing singularity. Sorting avoids `Z62_PARITYF.md` Lemma 3.1. But the new pair evaluation in (7) has not yet supplied an interior-free count in terms of p. B2 persists at `Q|xg`, B3 forbids simply keeping an interior main term, and no p-average occurs. **Next attack:** group the signed normal periods by the primitive binary discriminant D_g (only prime powers survive in the total parity). Seek cancellation of *nonzero* phase classes across different marked pairs rather than within each geometric series. Test first whether the boundary-free classes can imbalance the total even after summing all markings: `Q=g²D_g` gives `(4x−p)(4y−p)=p²+4g²D_g`, a finite divisor search at fixed g,D_g. Do not assume those marks are independent, or count swaps again.
+
+## 12. R2b: remove the opposite-parity cut
+
+**Extension of (7).** Keep p≡1 (24), x<y positive, A>0, Q>0, p∤xy. Allow x,y **both even** as well as of opposite parity; do not allow both odd. Write `Q=S²·2^ε·R`, S a power of two, ε=0,1 and R odd. Fold the period at `n=S b`, `0≤b≤(R−1)/2`, retaining `h=(x+y+8n²)/Q` integral and 3 mod 4, otherwise weight zero. This includes every Type I boundary (its two p-free denominators cannot both be odd by clearing the ES equation). The §10 reflection reduction is unchanged: at least one of the first two norms is 7 mod 8. For the opposite-parity case z is even as before.
+
+Take g|x,y with g²|Q and `v₂(g)=v₂(S)`. Put
+
+    X=x/g,  Y=y/g,  H=(x+y)/g²,  D=Q/g²=2^ε d,  d odd.
+
+Then H is integral by p∤Q. Discard ε=1 with X odd. Set `c_g=2^(ω(d)−1)` when −2A is a square mod d, zero otherwise. Here d>1: for ε=0 use §10; for ε=1, A≡7 mod 8, `(2/A)=1` but `(Q/A)=−1`. Then the full folded parity is again Σ c_g, and the rank-two parity is Σ c_g over **d|X**. For ε=1 the assumed even X makes the latter equivalent to D|X. Thus the enlarged period sees the full I₄ parity in §9, including e even. It does not force its nonvanishing.
+
+*Proof and a second chart.* Work in J with u,v as in §10. Use `w=(v−u)/2` and let the third vector W now have products **−p**, i.e. it is not divided by p. Require W≡u mod 2, automatic for a frame with all three norms 3 mod 4 and these dot products (write J inside I₄). Since p∤xy, W=p times an integral vector as before. Its products with u,w are −p,0. On the saturation T of u,w the functional given by W has values in pℤ, and after dividing by p we obtain a basis u,w₀=w/g as in §10. Moreover `w₀·u≡0 mod 2` by the parity of W, hence g|x and also g|y. In this basis
+
+    T=[A,−2X; −2X,H],     det T=D.
+
+At 2, u has odd doubled coordinate and one odd single coordinate. If H is even, w₀ has both single coordinates even by its product with u, and the doubled coordinate odd by primitivity. Then H≡2 mod 4 and v₂(D)=1. Otherwise D is odd. This proves the claimed v₂(g).
+
+For H odd the gluing count is as in §10. For H even the orthogonal primitive vector has **odd norm**: with u's second coordinate odd and third even, `diag(1,2,2)(u×w₀)/2` is integral with second coordinate even and third odd. It has norm D/2 and is primitive (at odd primes use primitivity of the pair). The gluing index is d; the odd-order cyclic subgroup on T has generator twice the vector dual to w₀, pairing 2A/d. The complement generator has pairing 1/d. Thus the gluing count up to sign is the claimed c_g in either case. Conversely every such gluing gives J by the determinant-2 argument and yields the specified pair, since `v=u+2g w₀`. Here and below `×` is the ordinary coordinate cross product.
+
+The projection of W onto T is `W₀=−p(Hu+2Xw₀)/D`. For H even, its 2-adic residue is u+Xw₀, and the normal has a nonzero third coordinate mod 2 while u,w₀ have zero there. Thus exactly X even is allowed. For H odd the projection already reduces to u. In either case all W with the given parity and linear products are
+
+    W = W₀ + (2p a/d) ν,
+
+where ν is the primitive normal of norm `2d` when ε=0 and `d` when ε=1. Indeed the normal coefficient has denominator dividing d by the gluing, is even at 2 by the parity check, and is a multiple of p locally at p since W≡0 mod p. The gluing prescribes a single class a mod d for each pair orbit; W₀ has integral pairings with T and is integral at 2. Zero belongs to the class iff d|X by the two projection coefficients and `D=A H−4X²`. The norm divided by p² is `(H+8a²)/D`, so n=g a. In the folded variable b each signed class occurs g/S times (odd), counting both signs but n=0 once. This proves the extension.
+
+**Early test.** `scripts/z90_joint_even.py` compares direct pair orbits with the phase formula (same replay wrapper as §11). At p=73 the previously lost pairs (20,210), (20,220), (22,110) all give odd boundary, at g=1,4,2 and D=10,5,11 respectively. At p=193, (50,1450) has odd coefficients at b=0,25 and thus zero total parity. The two small even grids in the script exercise 59 pairs including empty ones, not a proof by test.
+
+## 13. Complete markings and a Type II channel
+
+Keep p prime, 1 mod 24. Fix an odd prime q≡3,5 mod 8 with (q/p)=−1. Use D=q or 2q in §12. All marked pairs are obtained by
+
+    pH+D=4XY,     X+Y=gH,     X<Y,     x=gX, y=gY,
+    A=4gX−p>0,    A H=4X²+D,   (p,gXY)=1,
+
+with X even if D=2q. Indeed `A(4gY−p)=p²+4g²D`; try every divisor A below the square root with A≡−p mod 4g. The cofactor has the same residue, and `g≤(p+D+4)/4` by X+Y≤XY+1. The derived H is integral by p∤g. Conversely these equations give §12, including the dyadic constraints. For D odd, H is odd, so x,y cannot both be odd; for D even, H≡2 mod 4. Each mark gives **one** soluble pair orbit: from `(D/A)=−1`, and A≡7 mod 8 if D is even, `(q/A)=−1`, giving `(-2A/q)=1` by reciprocity. Its folded phase is the unique `0≤a≤(q−1)/2` with `8a²≡−H mod q`. It vanishes iff q|X: use `AH=4X²+D`. Thus interior phase and zero are evaluated by the same calculation, without looking for a third denominator. But a test solely for H=0 mod q would already be the desired output.
+
+**A different marking, not I₄ parity.** To see Type II put D=pq and distinguish the p-free denominator x. Take
+
+    H=4XV−q>0,   X+pV=gH,   x=gX, y=pgV,
+    A=4gX−p>0,   p∤gX,    (A/p)=1,    qg<X.
+
+These are finite: `A(4gV−1)=p+4g²q`, `g≤(p+1)(q+1)/4` from `X+pV≤(p+1)XV`. Now `AH=4X²+pq`, and `(pq/A)=−1` implies `(q/A)=−1`. Thus −2A is a square modulo both p and q. Take the **primitive** embeddings of `[A,−2X;−2X,H]` in J. There are exactly two orbits by the odd-discriminant gluing of §10. Use v=u+2g w₀; the third vector W has products −p, hence projection `−(Hu+2Xw₀)/q`. Its class in the dual modulo the lattice has order dividing q. The gluing therefore gives
+
+    W=−(Hu+2Xw₀)/q+(2a/q)ν,       |W|²=p(H+8a²)/q,
+
+where ν has norm 2pq. Here impose W≡u mod 2. At 2 the projection already reduces to u; the normal coefficient has denominator dividing q by the order of the class. Each gluing selects a single a mod q. The two orbits thus have the same folded phase, again the unique solution up to sign of `8a²≡−H mod q`; **divide their combined count by two before taking parity**. This normalization of the selected J pairs is essential: the raw I₄ parity of Type II is zero. No claim is made about accounting for all Type II interiors.
+
+At phase zero, q|X,V and `x,y,z=(gqR,pgqU,pqRU)` with `R=X/q, U=V/q`, since `H/q=4qRU−1`. The orientation qg<X means y<z and avoids counting the reversed boundary twice. Also x<y follows from `R=(pU+g)/(4qgU−1)<pU`. Conversely these triples with R>g, `4qRgU=R+g+pU` and `(A/p)=1` supply the marks. In particular at p=97, q=5 the mark `(H,g,X,V)=(995,1,25,10)` gives `(25,970,4850)`. This channel is genuinely nonempty and independent of using Type I as a sufficient condition.
+
+## 14. Cancellation test
+
+Compare phase histograms of the **entire** marked families for D=q, 2q and pq (denote these I, I′ and II, with the normalization above). First try I and II: if every nonzero bin of the combined histogram were even, parity of the total marked-pair count, evaluated before the normal lift, would be boundary parity. At the first q=5 this works for the §11 obstruction primes: at 73 the I histogram `(1,0,5)` and II `(0,0,1)` give precisely one zero-phase count modulo 2. At 97 the two are `(2,2,2)` and `(1,0,0)`, again giving odd boundary. But **at 193** they are `(1,2,4)` and `(1,0,1)`: odd total, even boundary. These bins are a mod sign, not winding labels n=g a. The extension to include I′ does not repair it: at 193 I′ contributes `(1,1,0)`.
+
+**First nonlinear test.** At q=5 take the six parity bits of the two nonzero bins in each of I,I′,II. A fixed cancellation built from a linear combination of these counts and pair correlations (products, including between different types), with coefficients depending on p mod 5, must make its non-boundary polynomial vanish throughout that residue class. Over F₂, after reducing squares there are 21 nonconstant monomials of degree ≤2. Both evaluation matrices have full column rank: in class 3 at 25 inputs through 5113, class 2 at 26 inputs through 7057, p≡1 (24). Thus even a quadratic correction in **these six bits** cannot give a nontrivial identically cancelling interior. This does not test varying weights depending on the marks themselves, a higher-degree construction, or a claim beyond a threshold. A projector weighting each mark by `1−1[q∤H]` is vacuous: that is the split itself.
+
+**Hard zero.** At q=11, 1249 and 3361 have the same residue p≡6 mod q and the same I and II pair counts, 17 and 4. At 1249 the I mark `(H,g,X,Y)=(341,2,242,440)` pays. At **3361≡1 mod 840**, both these families and I′ miss entirely: the I, I′ and II histograms are `(0,4,5,3,4,1)`, `(0,0,0,0,1,0)`, `(0,0,0,1,2,1)`. This is also the least nonresidue q there. It is not a failure across q; q=13 pays on I and I′. Compare `notes/z84/GEOM_LATTICE.md` §§7,12 for the prior failure of II₁ and I₁₁.
+
+**Replay** (EVIDENCE, single engine; no independence or priority claim). The script checks the factorizations, symbols and actual triples at every zero bin, and does binary elimination.
+
+    (ulimit -v 500000; timeout 65 uv run --offline --no-project --with sympy python scripts/z90_joint_marks.py)
+
+### 14.1. Is any odd coefficient left? (EVIDENCE)
+
+The §11 opposite-parity cut really can be empty in hard classes. The dyadic extension is not just a second description of the same visible set. `scripts/z90_joint_boundary.c` checks individual Type I boundary coefficients, **not** parity of their sum, using the following small direct control. For M=4,8 enumerate `p/M<x≤3p/M`, `k=Mx−p`, `r|x²` with `k|Mr+1`. Then `Q=x²/r, y=(px+Q)/k`; require y≥x. These give exactly the sorted Type I triples. Indeed for any such triple `z=pZ`, `Q=Mxy−p(x+y)=xy/Z`, so `Q|xy`, `Q≡−px mod y` and `Q=ky−px` imply `Q|p x²`. Since p∤xy we get Q|x², and `k|Mr+1` follows by reducing `px+Q` modulo k (x and Q are units there). Conversely `Mr+1=k h`, `Z=(ph+1)/M` is integral since p≡1 mod M, and `xy=QZ` by substitution. The normalized form of `GEOM_LATTICE` Thm 1 works with M replacing 4 by the same gcd proof; `z/y=b(Mebt−1)/(b+t)>1` for x=ebd≤y=etd. Therefore `Q=e d²` in that notation (d here is the denominator parameter), `e=gcd(x,y)²/Q`. For M=8 the solution doubles into one at M=4 with the same Gram and normalized level 2e. Thus the §9 odd-part test applies unchanged; the extra Q odd comparison at M=8 is on the *undoubled* variables, not the opposite parity of the doubled solution.
+
+    (ulimit -v 500000; cc -O3 -Wall -Wextra -o /tmp/z90-jb scripts/z90_joint_boundary.c && timeout 60 /tmp/z90-jb 100000)
+    (ulimit -v 650000; timeout 60 uv run --offline --no-project --with sympy python scripts/z90_joint_even.py)
+
+Among the 1181 primes p≡1 (24) through 100000, exactly eight have no odd §9 coefficient with Q odd at M=4: 73,193,1489,2689,3433,4801,67369,78241 (the hard ones are 2689,67369,78241). None lacks an odd coefficient after allowing even Q. At M=8, 80 lack such an odd coefficient with Q odd, 12 even without the Q restriction; 241 has no triple at all. Single C enumeration; only small overlaps with §11. The fourth count column tests dropping the exponent 1 mod 4 restriction on q while retaining the single odd-exponent prime and Q odd; the zero counts do not change in this sample.
+
+**Screens.** F1: (6) does not exclude squares. The primitive charts use a unit p-free pair in I and an actual prime in the decomposition of D=pq and in the character test in II. The external requirement `(q/p)=−1` on §13 marks is impossible for a Jacobi square; it is automatic for the Type I hits at D=q or 2q by `GEOM_LATTICE` Thm 3 after removing the square of the common factor of the two outer parameters, but is a restriction on II. The divisibility and sign steps for denominators at primes do not transfer to composite inputs like 4545 (F3). F2: the unit 4 is used in the marked factorization and in the norm parity; the actual numerator-eight controls above do not follow from the I₄ multiplicity alone. F4: includes p=409,577 where (★) itself has no witnesses. No implication for (★), R₈, U₇, or composite 17401609.
+
+**Remaining question.** A visible boundary at some odd q would suffice, not a proof of ES from genus solubility. At fixed q the first nonlinear parity idea does not give that: the zero phase is still a tied class (`q|X`). A different experiment would sum over q *before* folding, using that for fixed p,g,A the divisibility `A|p²+4g²q` fixes q in one progression (II: `A|p+4g²q`). To avoid the tautological boundary projector one would need a relation on this prime sum which retains singular terms after removing phases. Simply choosing marks with q|X or counting p-compatible residues before testing A repeats B2 or BRIDGE. No such relation is established.
