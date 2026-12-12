@@ -1,0 +1,7 @@
+primes through 300000 {'eligible': 1574, '5 passes both miss tests': 632, '5 both strict cyclo': 0, 'cascade 2': 5, 'cascade 6': 8}
+star_prime_zeros {'eligible': 12, '5 passes both miss tests': 7, '5 both strict cyclo': 0}
+gstar_zeros {'eligible': 24, '5 passes both miss tests': 14, '5 both strict cyclo': 0}
+r8_zeros_1e10 {'eligible': 5}
+2521 both C True True
+12601 C both True True
+1897561 C C False False
