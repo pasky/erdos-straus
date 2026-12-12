@@ -1,7 +1,7 @@
 ## §0
-Result: A subpower saving exp(−(log p)^(1−o(1))) suffices for the order transfer; all proper subpatterns in a long alternating trace have the independent main term, leaving a positive full-return upper bound. Label: PROVED reductions relative to `notes/z93/GLUE.md` §§1,13.3 (First reduction and Implication),14 (W), elementary continued fractions including Legendre's criterion, and (§§3–4) Weil–Estermann. The saving itself is unproved.
+Result: A subpower saving exp(−(log p)^(1−o(1))) suffices for the order transfer; all proper subpatterns in a long alternating trace have the independent main term, leaving a positive full-return upper bound. On fully marked returns the chart product has power cancellation against centered tests modulo primes ≍p^20; this does not bound its untwisted mass. Label: PROVED reductions relative to `notes/z93/GLUE.md` §§1,13.3 (First reduction and Implication),14 (W), elementary continued fractions including Legendre's criterion, (§§3–4) Weil–Estermann, and (§5) `GLUE` §1 at the auxiliary prime. The saving itself is unproved.
 Scope: Partial work at a prescribed prime; no new λ bound or ES claim.
-Review: §§1–2 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_OPUS.md` at ee0f71d09 (W1–W4 and central C1 incorporated); R1b additions none.
+Review: §§1–2 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_OPUS.md` at ee0f71d09 (W1–W4 and central C1 incorporated); §§3–4 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_R1B_OPUS.md` at c1d8e6686 (R1–R4 incorporated); R1c §5 none.
 Triage: NULL
 STATUS delta: none
 
@@ -71,7 +71,7 @@ by the elementary even-index digit formula (`ZAREMBA_TRANSFER.md` §2). This pro
 
 **R1b.** Take 0<δ<1/100, 0<ε<δ/100, N as in §1. We prove that **every long trace monomial missing even one mark** gives the independent main term to power accuracy, not just paths with a long gap. Consequently it is enough to count **positive**, fully marked returns with an upper bound and the right leading constant. The following pair calculation, using only Weil–Estermann among complete sum bounds, will be used in the trace argument. It concerns a pair of *central marks*, not the pair of endpoint labels in `GLUE` (43).
 
-Let β=E_X W. Uniformly for p^(δ/2)≤|j|≤2N and S=U,V,
+Take p^(.5−ε)≤K₀≤p^(.5+ε), 2≤H≤L²; the same bounds hold for any rectangular subbox as in §4.1. Let β=E_X W for the box tested. Uniformly for p^(δ/2)≤|j|≤2N and S=U,V,
 
     E_X W(x) W(S_j x) = β² + O(p^(−δ/25)).                                 (H6)
 
@@ -95,7 +95,7 @@ For fixed k,a,n≠0 (meaning n≠0, with a allowed to vanish), replace the sum o
 
 Here φ is Euler's totient. We include the discrepancy details because both the box and j can grow with p. In any subrectangle in (l,θ) the discrepancy from (H8) is ≪p^(.26) for large p. Split l into O(1+|J₀|/k) periods or parts thereof, and on each complete both interval sums mod k. The zero frequencies have the stated area term up to O(1) rounding per period. At nonzero pairs the Weil–Estermann bound is τ(k)√(k gcd(h,h′,k)), since (p,k)=1, and the normalized interval coefficients cost O((1+|h|)⁻¹) on centered frequencies. Summing by common divisors costs k^o(1) after extracting √k (for d|k, multiples of d in at least one nonzero coordinate cost O((log k)²/d)). Thus the bound follows from k≤2p^(.5+ε), |J₀|/k≪p^(δ/10+ε). For (H7) the permitted θ interval at fixed l is cut out by constant bounds and two monotone functions of l of the form (C/(l−jk)−a)/n. No pole occurs. After clipping to [0,1] the boundary functions have bounded total variation. Partition J₀ into ⌈p^.08⌉ equal intervals and use inner and outer rectangles on each. The total area difference is O(|J₀|p^(−.08)) by the variation bound, and the sum of rectangle discrepancies is O(p^.34). This is O(p^.43) error per k,a,n. Summing over O(p^(.5+ε)) choices of k and O(p^(2δ+4ε)) choices of a,n, then dividing by p+1, costs O(p^(−.04)).
 
-In (H8) we can restore the full sum over a and nonzero n (the size bounds still apply). On integrating θ and summing a coprime to n, the t-density is φ(|n|)/|n|, since any interval of length |n| contains that many coprime integers up to endpoints. For fixed k,l put
+In (H8) we can restore the full sum over a and nonzero n (the size bounds still apply). On integrating θ and summing a coprime to n, the t-density is φ(|n|)/|n|, since a half-open interval of length |n| contains exactly that many coprime integers. For fixed k,l put
 
     F(y)=∫_{I/k} 1_{t(l−jk)+y p/k∈J₀} dt.
 
@@ -108,7 +108,7 @@ Finally ∑_{k∈I} (φ(k)/k)|J₀|/(p+1)=A₀/(p ζ(2))+O(p^(−.48)), the same
 
 ## 4. All proper subpatterns cancel
 
-Let T=P diag(W) Q, and let T* denote its adjoint. For an integer m≥m₀(δ) consider the alternating product of length 2m of T,T*, starting with T. Omit any marks by replacing the corresponding factors by K,K* respectively. For every pattern with r retained marks, **0≤r<2m**, the trace of the product is
+Let T=P diag(W) Q, and let T* denote its adjoint. The exponents b in (H9)–(H10) and a in (H11) are local to this argument, not the b of (H3) or the integer a of (H7),(H13). Take m₀(δ)=⌈1/c⌉+1, above 1/(2δ) by C1. For an integer m≥m₀(δ) consider the alternating product of length 2m of T,T*, starting with T. Omit any marks by replacing the corresponding factors by K,K* respectively. For every pattern with r retained marks, **0≤r<2m**, the trace of the product is
 
     β^r + O(m p^(−b)),          b=b(δ)>0.                                    (H9)
 
@@ -122,7 +122,7 @@ The binomial coefficients cost at most 4^m and all but the full subset contribut
 
     tr (TT*)^m ≤ β^(2m) + O(p^(−a))                                        (H11)
 
-for some a=a(δ)>0 and one such m, uniformly in the central boxes at some ε per δ. This suffices by §2. Conversely a power estimate for the centered trace at such m implies (H11), and the reverse inequality with an O(p^(−b/2)) error is unconditional by positivity of the left side in (H10). There is no sign cancellation still being *assumed* among proper subsets in (H11).
+for some a=a(δ)>0 and one such m, uniformly in the central boxes at some ε per δ. This suffices by §1 for fixed m, giving (H3), or by §2 for m=L^o(1), giving (H4). Conversely a power estimate for the centered trace at such m implies (H11), and the reverse inequality with an O(p^(−b/2)) error is unconditional by positivity of the left side in (H10). There is no sign cancellation still being *assumed* among proper subsets in (H11).
 
 For clarity, (H11) is a weighted count of explicit integral loops. Take 2m cyclically indexed primitive pairs (k_i,l_i) in the original rectangle. For each successive edge choose j_i with probability mass (1_{1≤|j|≤N}/(2N)) convolved with itself at j_i, independently. Impose
 
@@ -148,7 +148,49 @@ Indeed if the singular value in question exceeds p^(−b) then by (H2) both unit
 
 by the `GLUE` §1 operator bound ‖PQ−J‖≤p^(−c). Choose b=c/(8m); the other singular values already save a power. Recentering costs at most α more. In particular one may ask for the savings only with K₀≤√p (use the smaller-coordinate orientation of §2) and with **both coordinates ≥p^(.5−ε)**. Removing the strip l<p^(.5−ε) there costs O(p^(−ε/2)+p^(−c′)) in operator norm by (H12). Thus the C1 test and indeed arbitrary exceptional sets of power-small density cannot be the obstacle to (H4), allowing harmless slack in η. It also suffices to test (H11) with these cutoffs: (H6)–(H10) still hold for the shortened interval (the proof works for interval subboxes, with β its own mean). The same-vector persistence length along V is now O(p^(2ε)), much shorter than N.
 
-## 5. Screens and replay
+## 5. R1c: the closed product in the small-modulus coordinates
+
+Here there is power cancellation on **fully marked** loops for a class of oscillations, including arbitrary mean-zero functions of the product of the chart changes modulo an auxiliary prime. But there is also a rigidity issue in using (H13) one inverse at a time. This calculation does **not** give (H11).
+
+Use the cutoff in §4.1. At each step orient the current pair (k,l) so the outgoing shift is a translation. Use the integral basis
+
+    B_i = [[k,kθ],[l,lθ+p/k]],    det B_i=p,
+
+with 0≤θ<1 from §3. It depends only on the point and the orientation, has entries O(p^(.5+ε)), and its first column is uniquely determined by the mark. Shifting then interchanging coordinates gives
+
+    B_{i+1} = L_{j_i} B_i C_i,    L_j = [[−j,1],[1,0]],    det C_i=−1.
+
+Here C_i is integral, with first column (a,n) of (H7), and second column (b,d) where d≡−a⁻¹ mod |n| for n≠0; the choice of lift is exactly (H13). The matrix identity holds even for n=0. In particular with r=2m,
+
+    F=L_{j_r}⋯L_{j_1},     D=C_1⋯C_r,      D=B_1⁻¹ F⁻¹ B_1                 (H14)
+
+on a return. Both products have determinant one. In the fixed rather than alternating orientation, F is just the product of the ordinary lower and upper shears: the two consecutive coordinate interchanges conjugate one lower shear into an upper one.
+
+**A cancellation estimate on the actual returns.** Let q be any auxiliary prime in [p^20,2p^20] (not the nonresidue parameter of the length problem), G=SL₂(F_q). For every sufficiently large fixed m in terms of δ, the sum in (H11) restricted by D≡g mod q is
+
+    tr (TT*)^m / |G| + O(q^(−5)),              g∈G,                        (H15)
+
+uniformly, and the same holds with F. In particular every bounded-by-one centered test of this **full** product gives O(q^(−2)). This holds even with arbitrary bounded-by-one real weights on the marks, adjusting the unconditioned trace accordingly. The bound is absolute, not a division by an unknown return probability.
+
+**Proof.** Lift each elementary shear permutation on X by left multiplication by the corresponding integral shear modulo q on a second coordinate in G. Namely x↦x+j acts on column vectors by the lower shear with entry −j, and the inverse translation by the upper shear with that entry. Average for 1≤|j|≤N as usual to get self-adjoint lifted operators P̃,Q̃. They commute with the right regular action on G. Let R=P̃ diag(W) Q̃ (or use any mark weight bounded by 1). The q-only product of the two averages has norm ≤q^(−c₁) off constants by `GLUE` §1 at q, c₁=c₁(δ)>0: the shifts have length ≥q^(δ/21), and the same coset proof works at that length, with the upper/lower product equivalent to inserting a Weyl element up to endpoint permutations. For integer h≥⌈2/c₁⌉,
+
+    tr (RR*)^h ≤ (p+1)(1+|G|q^(−2hc₁)).
+
+Indeed replace mark factors by 1 in absolute value and forget the X-return: for any q-return there are at most p+1 starting points over it. The q-only return trace is bounded by the singular values just stated. On the subspace orthogonal to functions independent of G, each singular value of R that occurs has multiplicity ≥(q−1)/2 by commutation with right translations and the nontrivial dimension bound of `GLUE` §1. Hence on this subspace ‖R‖≤q^(−1/(3h)) for large p. The same holds for the adjoint, and separately for every other choice of mark.
+
+To count with prescribed F take the product of 2m such lifted factors in the order of the path, cyclically placing the starts at mark vertices (adjacent half-steps combine into the squared shift law). More explicitly the kernel from mark vertex to mark vertex is a product of 2m squared averages separated by 2m diagonal weights. Group every interior diagonal with the two half-steps touching it, leaving the endpoint diagonal and two boundary half-steps. This gives at least 2m−1 factors of the R or R* type between contractions. On the nonconstant G part the norm is thus ≤q^(−(2m−1)/(3h)). Take m so this is ≤q^(−7). Read the matrix entry from (x,1) to (x,g) in counting coordinates. The constant G part gives exactly the ordinary closed kernel at x divided by |G|, and the error is ≤q^(−7). Sum over x. For prescribed D use (H14) to change g at each x to B_1 g⁻¹ B_1⁻¹ mod q; the entry error is uniform and B_1 is invertible there. This proves (H15). ∎
+
+**Why the local inverse sum does not survive this conditioning.** Fix the first r−1 shifts and the single prefix product C_1⋯C_{r−1} mod q. Except on a set of first r−1 shifts of probability O(p^(−28)), this fixes at most one marked starting point. In particular even with the *last shift unspecified*, at most one completion can return, so there is no last complete inverse sum in (H13) in these fibers.
+
+Indeed if two starts work, denote their basis sequences by B_i,B′_i. Then M_i=B_i adj(B′_i) has integer entries O(p^(1+2ε)), and for F₀=L_{j_{r−1}}⋯L_{j_1} one has
+
+    M_r ≡ F₀ M_1 F₀⁻¹   mod q.
+
+If M_1 is scalar mod q it is scalar over ℤ by its height, hence ±p I by determinant and then +p I by the positive first columns. The points coincide. Otherwise for fixed M_1,M_r the probability is O(q^(−2)) for uniform F₀ on its determinant coset: the centralizer of a nonscalar 2 by 2 matrix consists of linear polynomials in it (choose a cyclic vector), with at most 2q elements of determinant one by the monic quadratic in the constant term. The actual law has the same upper bound since the q-only expansion above on the paired steps (a squared upper average followed by a squared lower average contains the same upper-lower transition), followed by one extra shift and interchange, gives pointwise error ≤q^(−5) for sufficiently large m. There are O(p^(8+16ε)) pairs of possible integral matrices by height. The union bound proves the assertion. Even counting all starts the exceptional shifts contribute O(p^(−27)) to the full trace. The final shift taking a prescribed point back is unique since the marked points in both orientations are finite nonzero and 4N<p.
+
+Thus the cancellation in (H15) really is global in the chart labels: freezing their prefix product at this resolution already freezes the remaining inverse. Conversely (H15) alone removes **no** error from the untwisted mass. For example, using a function of both F and D to force a special residue via conjugacy must preserve the exact identity (H14); these two products are not independently uniform. This leaves the trivial representation in (H15), precisely the mass needed for (H11).
+
+## 6. Screens and replay
 
 `FRONTIER.md` §§2–4, §7 item 14; `GLUE` §§1–2,13–17 and `data/z93/xreview/REVIEW_GLUE_R4_OPUS.md`. This is not a use of critical-window preprints or of unmarked mixing with a marker silently inserted. The cycle approach above is an alternative to (46); no joint eight-shift bound follows from (H1). The saving would be at a fixed p (B6), over variable numerator only, with growing CF cut, not a finite menu or product cover (B1,B4). Many long words are consistent with B3. An actual ES exit at p≡1 (8) needs length ≤3 plus decoding (`DEDEKIND_ES.md` Cor. 4.6), or e.g. at some first denominator x a divisor pair of (px)² in the required class −px modulo 4x−p (B2), not a sublogarithmic factor in the cost.
 
