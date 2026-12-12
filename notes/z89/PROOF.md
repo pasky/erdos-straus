@@ -192,3 +192,49 @@ duplicates prior art. Also "classes whose modulus divides no fixed M" does **not
 "ultimately archimedean / modulus > p" reading is withdrawn.
 **Former next steps (both dropped):** (i) the ℓ₀ sketch; (ii) withdrawn: the box 4ab ∈ (p, p+a+b] is only the k = 1 part of Type II (p+e = 4abk) and excludes all k ≥ 2
 solutions; it was never ensured to contain a solution.
+
+## 11. R2b — simultaneous Type I/II feedback at a putative counterexample
+
+Notation: e ≡ 3 (4), N_e = (p+e)/4 (Type II integer), M_e = (pe+1)/4 (Type I integer). The e-slice fires iff
+−1 ∈ {a/b mod e : ab | N, gcd(a,b) = 1} for N = N_e resp. M_e (FRONTIER §1). p ≡ 1 (8) hard throughout.
+
+**11.1 Exact feedback identities (PROVED, elementary).**
+(a) e·N_e − M_e = (e²−1)/4, so gcd(N_e, M_e) divides (e²−1)/4.
+(b) A prime ℓ divides both N_e and M_{e′} iff ℓ | p+e and ee′ ≡ 1 (mod ℓ). Every prime of a Type II integer therefore
+reappears in the Type I integers along the progression e′ ≡ e^{−1} (mod ℓ), and vice versa.
+(c) For g | p−1 and e ≡ −1 (mod g), or g | p+1 and e ≡ 1 (mod g), g divides both N_e and M_e. So p²−1 feeds *every*
+slice in fixed progressions.
+(d) M_e ≡ 1/4 (mod e) is always a square mod e. So for prime e, M_e has an even number of prime factors that are
+nonresidues mod e, equivalently mod p by the §2 sign rule. Also N_e ≡ p/4 (mod e).
+
+**11.2 Fresh-nonresidue principle (PROVED, given DK §4.2).** At a hard prime with no ES solution, every "free" datum is
+a quadratic residue mod p:
+* primes < q;
+* prime factors of p−1;
+* prime factors of (p+1)/2 — otherwise the DK boundary certificate fires.
+By the sign-flip lemma (§9.2) and Lemma CT, no combination of these can produce a hit. A hit must use a nonresidue
+prime from a *fresh* factorization. The only unconditional forced supply I find is §11.1(d)'s twin for Type II: **if
+(p/e) = −1 for a prime e ≡ 3 (4), then N_e has an odd number (≥ 1) of nonresidue prime factors** ((N_e/p) = (e/p) =
+(p/e)). Such e exist for every non-square p. Let e₀ be the least one.
+
+**11.3 Attack: route the forced factor ℓ | N_{e₀} into a firing slice.**
+* *Lemma (PROVED).* Along its own Type II progression e_j = e₀ + 4ℓj, j ≥ 1, the factor ℓ is never ≡ −1 (mod e_j) by
+  itself. *Proof:* 4ℓj ≡ −e₀ (mod e_j), so ℓ ≡ −1 would give e_j | 4j − e₀. Here 0 < |4j−e₀| < e_j, since 4j ≠ e₀ for
+  e₀ odd. ∎
+* Along the Type I progression e′ ≡ e₀^{−1} (mod ℓ) (§11.1b), ℓ ≡ −1 (mod e′) needs e′ | ℓ+1, i.e. one test on the
+  least representative.
+* So the forced nonresidue can fire alone only in the e₀-slice itself or one Type I slice. Elsewhere it needs a
+  cofactor in a prescribed class mod e, which is B2 again.
+
+**11.4 Pressure test of the e₀-slice (CERTIFIED as stated; `scripts/z89_proof_e0.py 840 2000000`, exact ratio-set
+test, single engine).** Among the 4519 𝔐-primes below 2·10⁶, the e₀ Type II slice fires at 3660 and **fails at 859**.
+The first failures are (p, e₀) = (1201,11), (2521,11), (2689,19), (3361,11), (3529,19), (5569,19), …
+So the forced nonresidue ℓ sits in N_{e₀} but is not usable there in about 19% of hard primes. **Killed** as a forcing
+step: parity forces existence of ℓ but not its class mod e₀. This is item 9's "class, not parity" in its sharpest
+pointwise form, and §11.3 shows that its own progressions cannot repair it alone.
+
+**Verdict R2b.** I/II feedback is exact but it transports only residue data (p²−1, small primes) or one forced
+nonresidue whose class is unconstrained. No new forcing step. Remaining genuinely open idea from this lane: make two forced
+nonresidues (from two slices e₀, e₁ with (p/e)=−1) meet in one integer via §11.1(b). They meet iff ℓ₀ℓ₁ | N_e for
+e ≡ e₀ (4ℓ₀), e ≡ e₁ (4ℓ₁) (CRT, if (e₀−e₁)/4 is suitable), and their product is then ≡ −1 (mod e) iff
+e | ℓ₀ℓ₁+1 — one exact test per pair, size e ≤ ℓ₀ℓ₁+1 vs CRT modulus 4ℓ₀ℓ₁. That is a falsifiable next step.
