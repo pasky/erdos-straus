@@ -1,7 +1,7 @@
 ## §0
-Result: At primes p≡1 (24), every t coprime to pq with χ(t)=1 (q the least 3 mod 4 nonresidue) admits a signed pair with t|v and v/t ≪ q log q (log log q)²; refactoring escapes the failed lifts at 329617, 1724209 and 183783601 but leaves a divisor test. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
+Result: For p≡1 (24) prime the canonical tests over all negative seeds capture every Type II triple; any hidden Type I triple has 4x−p>2√p at its smallest denominator and the prime-factor restrictions of §11. The §7 signed lift and refactoring escape failed lifts at 329617, 1724209 and 183783601. Label: PROVED (elementary and quadratic reciprocity); EVIDENCE (finite tests)
 Scope: The mark theorem and all forced sign supplies are for primes p≡1 (24). Necessary consequences of a hypothetical prime failure; neither a global obstruction at an actual prime nor a proof of ES. No supply theorem for a payable triangle.
-Review: cross-model (Opus `data/z89/xreview/REVIEW_OBSTRUCT_OPUS.md` at 8e5a353c8, §§1–8 at 757cd719c; §0 wording and clarifications applied). §§9ff not reviewed.
+Review: cross-model (Opus `data/z89/xreview/REVIEW_OBSTRUCT_OPUS.md` at 8e5a353c8, §§1–8 at 757cd719c, clarifications applied; `data/z89/xreview/REVIEW_OBSTRUCT_R2_OPUS.md` at 0106cc710, §§9–10 at ec162be0d). §11 not reviewed.
 Triage: NULL
 STATUS delta: none
 
@@ -249,3 +249,41 @@ This is isolated, with all exit tests empty. **W itself**, however, is negative 
 **Replay.** `(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -m scripts.z89_obstruct_dual)` rechecks the full misses in the §8 sense, the strict contractions and the isolated example; audits raw vs reduced X and Y costs for all negative divisor choices on the initial 24,8,36 oriented rows respectively. Exact Fraction checks of the exits. Single-lane EVIDENCE, not an independent review. F1–4 as in §§5–6: p fixed prime 1 mod 24; F1 has no negative seed and the ceiling identities use numerator 4 specifically, no transfer to 8. No new census or conclusions at composites.
 
 **Gap (B1–6).** This descent preserves both reductions for the chosen Z, not merely quadratic signs. But (12)–(13) can be vacuous on proper signed divisors; W=1 itself gives a mixed pair, not necessarily a payment. A disproof would require excluding *every* triple, not exhibiting a closed row. No such obstruction or global forced exit is obtained. A next target is the transverse step at an isolated row: use the sign at W, its individual factors, or the real budgets at the interchanged labels, rather than more moves at the same five budgets.
+
+## 11. R2b: global projection onto the negative seeds
+
+Fix a prime `p≡1 (24)`; χ is the Legendre symbol mod p. Consider **every** `1≤R<p, χ(R)=−1` at once. These are precisely the available oriented seeds if the §7 marks have no cost restriction (CRT at the end of §7). For each R keep the **canonical** k,H of §9 and test all three completions of §6. A triple is *visible* if one such test produces that triple up to permutation. No graph moves, choice of start, or strict ranking is required. This is different from `Z62_INVERSE.md` §§2–3 (small-slice structure at zeros of the star line) and `Z62_INVERSEF.md` §§2–3 (its subproduct criterion and the full two-type parametrization). We use the latter parametrization in the notation of `notes/z84/GEOM_LATTICE.md` Thms 1,3. No priority claim.
+
+**Global alternative (PROVED relative to those elementary parametrizations and reciprocity).** Every Type II solution is visible. If all the negative-seed tests miss, then either ES fails or **every** solution is Type I of the following restricted shape. In fact the restrictions hold for any invisible triple separately. Write
+
+    x=e b d,  y=e t d,  z=p e b t,    b≤t,   (b,t)=1,
+    k=4x−p,   H=(4ebt−1)/p,    b+t=dH,    kH=4eb²+1.
+
+Here k,H are the actual levels of this putative triple, *not* asserted to be the canonical pair of any one seed. Put `ρ` equal to the least prime of negative character dividing eb. Then
+
+* `χ(e)=χ(b)=−1, χ(d)=χ(t)=+1`, `x<p<y`, and `X_k=x, Y_H=ebt` have **no negative divisor** in `(k/4,p)` and `(H/4,p)` respectively.
+* `k>4ebd/ρ, H>4eb/ρ`, and `ρ²>4ed`. In particular e contains **exactly one** negative prime occurrence, and its remaining factor is `<ρ/(4d)`. Every prime factor of d is positive in character.
+* `k>2√(pd)`, `b³>p+k`, `4d<ρ≤min(e,b)` and `k<eb`. Thus `d³<x/16`, and even one solution in a smallest-denominator window `k≤2√p` would force a canonical hit.
+* Every positive-character divisor u of t satisfies `u<ρ²/(4ed)` or `u>2ρd`. This is a true divisor gap for t, not an assertion that the corresponding residues fail to generate a group.
+
+**Visibility principle.** At a level j≡3 mod 4, every negative divisor `R<p` of `X_j` with `4R>j` gives the canonical X label j, because `j≡−p mod 4R`. Likewise for `R|Y_j,4R>j`, by `j≡−1/p mod 4R`. Conversely those conditions are necessary to generate that label. All splittings after its first denominator are tested: if `a/L` is the reduced remainder, a split gives `(a y−L)(a z−L)=L²` with positive factors, the first congruent to `−L mod a`. Dividing that factor by L and cancelling gives a ratio of two divisors of L opposite mod a, and the decoder of §1 reproduces the split. In particular this is a projection statement for actual triples, not just for signs.
+
+**Type II.** Write the denominators as `x=e b t, p e b f, p e t f` with `b≤t`, `j=4x−p`, `jf=b+t`. The smallest denominator must be x and `x≤3p/4`. On divisors u of X_j or Y_j the transfer `χ(u)=(u/j)` holds by the reciprocity argument of §1 (for Y use `p j≡−1` at each odd prime factor; the same supplement at 2). Thus `χ(bt)=−1` from `b≡−t mod j` and `j≡3 mod 4`. If t is negative, take R=t; if t is positive and e negative, take R=et; otherwise take R=x. In all cases `R≥t≥j/2` and X captures the triple.
+
+**Type I.** Here x is smallest since `z≥p`, so `x≤3p/4`. We have χ(e)=−1 by `GEOM_LATTICE` Thm 3(b); `χ(bt)=−1` follows as above on Y_H. Suppose first that b is positive in character. Then eb is negative; if `k<4eb`, X sees the triple. Otherwise `H=(4eb²+1)/k≤b` by integrality, so `t=(pH+1)/(4eb)<p` and `4t>H`; t is negative and Y sees it. Thus invisibility requires b negative and t positive. Also d is positive in character, or else x itself works at X. This proves the signs and the two divisor exclusions by visibility.
+
+Put `L=max(e,b)`. Both ed and bd are negative divisors of x, so `k>4Ld`; both et and bt are negative divisors of Y_H at least `t≥H/2`, so both must exceed p (no factor p occurs). Thus `y>p` and `H>4L`. Now `x/ρ` is negative, giving `k>4ebd/ρ`. Also `ρt` is negative, so `ρt>p`, whence `H=(4ebt−1)/p>4eb/ρ` (multiply by pρ and use `4eb>ρ`). These strict rational bounds with integral k,H require a little care when multiplying. Since `ρ|eb`, each bound is an integer; `kH=4eb²+1` therefore gives `4eb²>16e²b²d/ρ²`, as claimed. Each of e,b is at least ρ. It follows that `ρ>4d`, that a negative prime of e leaves a cofactor `<ρ/(4d)` (all its prime factors are positive by minimality of ρ), and `b²>4ed`. If d had a negative prime factor f then `x/f` would be a negative divisor at least eb, impossible since `k=(4eb²+1)/H<eb`. Finally `k>4Ld≥4√(xd)>2√(pd)`, and `b³>4ebd=p+k`.
+
+For the last bullet, if `u|t, χ(u)=1, u≤2ρd`, then `ρt/u≥t/(2d)≥H/4`, with equality impossible. It is a negative divisor of Y_H and must exceed p. Hence `H>4ebu/ρ` since `pρH=4ebρt−ρ≥4ebup+4eb−ρ`. Multiplication gives `ρ²>4edu`.
+
+**Why this is not ES.** The conclusion under simultaneous failure concerns *all* triples rather than arrangements in individual failed slices. It does not show that there must be any triple; the inverse alternative includes the empty set. Nor can an arbitrary Type I solution be put at a canonical seed without further work.
+
+**A genuine hidden triple, but no prime failure.** At `p=200041` (121 mod 840) take `(e,b,t,d)=(71,719,34616,1)`. This gives `(51049,2457736,353494888399544)` and `(k,H)=(4155,35335)`. The only negative divisors of x are 71,719; the negative divisors of ebt below p are all ≤5752, below H/4. The other p-free denominator is >p, beyond any canonical X (see §10); getting z via C instead of Y would require the label `pH`, divisible by p and therefore impossible at a canonical X/C row. Thus this triple is invisible. But at the **same prime**, seed 23 sees Type II `(50025,6671367350,174035670)` and seed 11 sees Type I `(310127163038,7751590,50335)`. `(ulimit -v 1000000; timeout 12 uv run --offline --no-project python -m scripts.z89_obstruct_projection)` checks primality by trial division, exact fractions and the claimed divisor gaps, and independently tests possible first denominators of the three triples directly at every negative seed (single-lane EVIDENCE).
+
+**Disproof requirement and remaining gap.** After a hypothetical failure on all signed rows one would still have to exclude the following finite arithmetic test. Search `e,b,d` only in the bounds above (in particular `ebd<p`, `b³>p+k`, `16d³<ebd`, and the asserted prime factor restrictions), requiring
+
+    k=4ebd−p > 2√(pd),    k | 4eb²+1,    t=d(4eb²+1)/k−b ≥ b
+
+and the two divisor gaps. This is necessary by the projection and sufficient for **a hit** because `4ebt=pH+1` and `b+t=dH` follow by multiplication. No all-row failure at an actual prime was found. Conversely I do not know how to force a triple with small k, or any of these large-k splits, from the signed supplies of §7. The unsigned level minima of §10 alone cannot stand for this all-seed hypothesis.
+
+**Screens.** F1: the nontrivial signs here are transferred from actual witnesses of a prime, not produced at squares. F2: the defining residue intervals are mod 4R, not 8R, and the proof uses the numerator-4 sign law for the type parameters. F3: no composite implication. F4: neither projection nor tail test restricts to a star line; see §§5–6 for those controls. B1–6: the p-dependent seed set is exhaustive only as stated, no averaging, no estimate of the number of winners or inference from a sign to a solution. The exact residual tied divisibility is displayed above. Assessment: the combined approach has not produced a global obstruction or an unconditional positive solution for arbitrary p.
