@@ -1,5 +1,6 @@
 Result: Every sufficiently large least nonresidue q allows an exact-payment obstruction through exp(q^δ) for fixed cap, not just to polynomial height, unconditionally with one opaque tail and under Dickson with every actual factor available. Label: PROVED (Mertens, fixed-AP PNT and Brun–Titchmarsh; §4 also z68 Q); unrestricted prefix exclusions CONDITIONAL on ordinary Dickson.
-Scope: A sequence of primes chosen after q and the cutoff. Not a lower bound for unrestricted e*, not a claim about all primes of least nonresidue q, and not ES. §4 separately treats small roots rather than small cap.
+Scope: A–B concern a sequence of primes chosen after q and a cutoff, not a lower bound for unrestricted e*. §4 treats small roots rather than small cap. C concerns a fixed prime with unbounded window and possibly composite carrier; no bounded-cap or ES conclusion.
+Result (R2): At every fixed hard prime, arbitrarily late quintic carriers avoiding any finite prime list via a trace conic with forced Pell orientation. Label: CONDITIONAL on Schinzel H (also Dirichlet, Pell and quadratic character Weil); unconditional instances at 1009, 2521, 3361 without the prescribed list.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -163,3 +164,103 @@ The unconditional part of A really leaves an escape. Holding **the very same fin
 **CERTIFIED, finite controls (one lane engine, no independent replay).** `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z86_payment.py`. Trial division, integer modular arithmetic and exact Fractions. For F4 the script checks one exposed prime power at a time with a complementary block, on both sides for `m≤127`, not solution counts. At `p=5174401`, `m=3`, `K=1013·1277`, both p and the whole cofactor are 1 mod 3, but one actual large factor pays. The two cubic examples `(p,s,h)=(51241,1761665729,1),(74761,577853209,3)` have exact reduced denominator `s²` and transfer to integral `x=12814,18708` with ratios `149/1,1559/3`. The broader cubic pairing at `p=13441,t=74,j=15,b=60961,s=70373,h=16228111` gives a miss at `x=58185,k'=219299` by testing all 189 divisors of `(px)²` against `−px mod k'`. These are checks of the algebra, not examples in the asymptotic HC boxes or tests of Dickson.
 
 **FRONTIER §4.** B1–B2: A permits a growing list, testing divisibility in one integer, not pooling primes across shifts. B3–B4: no two-sided estimate or uniform mark budget; the denominator cost is an upper bound on the chance of a *particular-target* hit in the specified box, summed over legal words including collisions. B5–B6: the square screen and the random-digit argument above are for an obstruction, not a positive inference at a prescribed prime. No reflection, logic, Brauer argument or near-square exception is used. At fixed p the missing constructive ingredient is a residue of a proper factor of the unplanted part of one side, or a later window than A, not merely an order in its generated subgroup. Neither cap zero nor uniformly bounded cap is proved.
+
+## 7. Beyond the cubic height bound: fixed-p quintic payment
+
+**Theorem C (CONDITIONAL on ordinary Schinzel H; also Dirichlet, Pell, Weil).** Let p be **any fixed** prime in the six Mordell classes and S any finite set of primes. There are arbitrarily large positive odd integers s, prime to p and avoiding S, and positive m with
+
+    m | s⁵+1,    m≡3 mod 4,    4K=p+m,    s|K,    (K/s,s)=1,
+    (s/p)=−1,    m ≍ s³.
+
+The implied constants may depend on the auxiliary progression and p. Thus the **specific** target `s⁵≡−1 mod m` is met, with s itself actually paid in K. The packet
+
+    x=K,     y=pK(1+s⁵)/m,     z=y/s⁵
+
+has exact reduced root `s²`, hence cap **`2 max_l v_l(s)`**, not necessarily two. Neither a prime s nor power-free values are claimed. One may take successive s pairwise coprime by enlarging S. There is a distinction between this avoidance and a bound on *all* prime valuations of a *single* s.
+
+The polynomial-height obstruction at exponent three (`notes/z81/CAP_ZERO.md` §6) does not extend to exponent five, even unconditionally for the individual p in §9. The point of C is to produce solutions on a new conic from a negative seed that is available without an ES or positive Pell-packet input. In contrast with `MARKOFF_ES.md` §§2,6 and `CAP_TWO.md` §§2,6 we force the change of real component **and** the required finite digits rather than presuppose a soluble positive fibre. No theorem on k-free values of recurrences is used.
+
+### 7.1 The trace conic and the seed
+
+Notation reset. Use a prime `D>5`, `D≠p`, `d=2D`, `R=dp`. Seek positive s,k with
+
+    sk=1+RF,     F | Φ₁₀(s)=s⁴−s³+s²−s+1,     d | s+1.
+
+Write `T=s+k`. Since `sk≡1 mod F`, multiplying `T²−T−1` by `s²` gives `Φ₁₀(s)` mod F. Choose the coefficient and conic
+
+    λ=R²+5R+5,       R(T²−T−1)=λ(sk−1),                         (4)
+
+so the negative pair `(s₀,k₀)=(−1−R,−1)` lies on (4) with `F=1`. Since `(λ,R)=1`, every integral point has `sk≡1 mod R`. We want a positive point with `(s,k)=1` and
+
+    s≡−1−R,   k≡−1  mod 8D.                                    (5)
+
+Then `F=(sk−1)/R` is a positive integer `1 mod 4` for large s,k. With
+
+    m=(s+1) Φ₁₀(s)/(d F)
+
+we get `m≡3 mod 4` since `(s+1)/d≡−p mod 4`, `s≡1 mod 4`. Also `dF(p+m)=s(k+s⁴)`, so `(s,4dF)=1` and `(s,k)=1` give precisely the two K conditions. By Jacobi reciprocity `(s/p)=(s/m)=−1`, since `m≡−p mod s` and `s⁵≡−1 mod m`. Thus `p∤s⁵+1` since `−1` is a square at p; m really is reduced. In the packet `y=pK dF` has exactly the valuations of s on its support. Checking `4/p=1/x+1/y+1/z` is immediate from `4K=p+m`.
+
+### 7.2 A finite prime pattern forcing the correct unit
+
+Put
+
+    H=λ−4R,    B=λ−2R,    Δ=λH=B²−4R²,    N=λ−R=(R+2)²+1.
+
+For now assume the following finite pattern:
+
+* `D≡3 mod 4`, `R≡1 mod 5`, `λ=gL`; H, g, L and `N/5` are distinct primes >5, `g≡9 mod 40`, `(g/p)=−1`, `(L/g)=1` (Legendre symbols).
+
+In particular `H,L≡7 mod 8`, `H,L` are prime to D, `L≡−1 mod 5`. For `v=g,L` we have `(R/v)=−1`. Indeed `R+2` is a root of `u²+u−1=0`, so in the quadratic extension `R+2=ζ+1/ζ` for a primitive fifth root ζ. As `v≡−1 mod 5`, Frobenius negates `ζ³−ζ^(−3)`, whose square is R. Since `H≡−4R mod v`, we obtain
+
+    (H/g)=(g/H)=−1,    (H/L)=1, (L/H)=−1,    (L/g)=(g/L)=1.
+
+Let `ε=x+y√Δ>1` be the smallest norm-one unit of this form with positive integers x,y. Existence is the ordinary Pell theorem. As `Δ≡1 mod 8`, x is odd, y even (reduce mod 4). Write
+
+    (x+1)/2=A a²,   (x−1)/2=C b²,   AC=Δ,  y=2ab.
+
+The consecutive halves are coprime; A,C are squarefree. `A=1` would give the smaller positive Pell unit `a+b√Δ`. `C=1` is impossible modulo H. For each prime v in C we need `(A/v)=1`; for each in A we need `(−C/v)=1`. Among proper nonempty supports for A, `H,g,L,HL` fail the first test at `g,H,H,g` respectively, and `gL` fails the second at g. Thus
+
+    A=Hg,     C=L.                                                (6)
+
+This orientation, not just Pell solubility, will be essential. Modulo 4 it implies a even, b odd. Then `(x−1)/2≡7 mod 8`, so `x≡−1 mod 16`, `4|a`, `8|y`.
+
+At D, `(g/D)=(D/g)=1` by `R=2pD`, `(p/g)=−1` and `(2/g)=1`. Also `(5/D)=−1` since `R≡1 mod 5` and `p≡±1 mod 5`. Hence `(Hg/D)=(L/D)=−1`. As `Δ≡25 mod D`, let `w=x+5y mod D`. It is a unit with inverse `x−5y`; `w=1` would contradict `(x+1)/2=Hg a²`. Therefore `(w−1)²=4w L b²` gives `(w/D)=−1`. Since `D≡3 mod 4`, the order of w has 2-part exactly 2.
+
+### 7.3 Turning both signs; keeping the valuations
+
+Set `X=Hs+R`, `Y=Hk+R`. Then (4) is equivalent to
+
+    R X²−BXY+R Y² = −H[(λ−R)H+R²] < 0.
+
+For `ε^n=x_n+y_n√Δ`, n any signed odd integer, use on the centered seed
+
+    (X,Y)^t = − M_n (Hs₀+R,Hk₀+R)^t,
+    M_n = [[x_n−B y_n, 2R y_n], [−2R y_n, x_n+B y_n]].
+
+The part multiplying `y_n` squares to `Δ I`; the matrix has determinant 1, preserves the displayed form by expansion, and `M_n=M_1^n`. It preserves each negative-value cone (the same matrices with continuous real exponent starting at 0 give a path). The seed is in the negative-coordinate cone. The outer minus puts the output in the positive-coordinate cone, with both coordinates tending to infinity comparably as `|n|→∞`: the two eigenlines have positive finite slopes and form value 0, so both seed projections are nonzero.
+
+Modulo H we have `x_n≡x^n≡−1` for n odd by (6); the row sums of `M_n` are `x_n∓H y_n`. Thus X,Y are R mod H and give integers s,k. Take n divisible by the odd part of `ord_D(w)`; then `M_n≡−I mod D`. Also `M_n≡−I mod 8` by §7.2. As H is prime to `8D`, this gives (5).
+
+To keep 5 out of s take n also divisible by 3. Modulo 5, `Δ≡2`, so a norm-one element lies in a group of order 6 and its nth power is `±1`. In these two cases s is either `s₀` or `−s₀−2R/H` mod 5, both units (`R≡1, H≡2`). If a prime divides both s,k then it divides N by (4). It remains to exclude `v=N/5`. Of the two choices n and −n at most one sends the pair to `(0,0) mod v`: otherwise `M_n` and `M_{−n}` agree on the centered seed mod v. Here `Δ≡−3R²≠0 mod v`, so their difference is invertible unless `y_n≡0`. But then `M_n=±I mod v`, impossible since the first centered seed coordinate divided by R is `4+3R mod v`, which cannot be `±1` for large R as `v=N/5 ≫ R²`. This chooses the sign, without changing any preceding condition. Taking arbitrarily large allowed `|n|` gives `s,k→∞` and `m≍s³`.
+
+## 8. Supply and avoiding a prescribed list
+
+Choose g larger than the primes to avoid and p, `g≡9 mod 40`, `g≡2 mod 3`, `(g/p)=−1`, by Dirichlet and reciprocity. Choose D in a progression, initially without requiring primality. Impose `D≡3 mod 4`, `R=2pD≡1 mod 25`. Choose a root of `R²+5R+5` mod g (discriminant 5 is a square) and lift to give `L=λ/g≡1 mod g`. This is a unit digit for D mod g and a simple root. Then H and N are nonzero mod g. At 5 the lift gives `N/5≡2 mod 5`.
+
+For a prescribed odd prime l other than `5,p` we will choose R so that `R H λ N` are units mod l, and make any further restrictions on n invariant under its final sign change. At p, `s` is automatically a unit, and 2,5 were handled above.
+
+* At 3 take `R≡1`. Then `H≡1`, `Δ≡2`, `Hg≡−1`. For the possible `(x_n,y_n) mod 3` the norm equation gives `(±1,0),(0,±1)`; `(1,0)` cannot occur because `(x+1)/2=Hg a²` rules it out for n=1, and n is odd. The other three give `s≡1,2,2` by the displayed matrix.
+* At 7 take `R≡3`. Here `λ≡1`, and if `7|s` then (4) would give `k²−k−3≡0 mod 7`, impossible.
+* At `l≥11` require additionally `R+1≠0`, `(R+1)H−2R≠0`, `((−Δ)/l)=−1`. Then the norm-one group mod l has order `l−(Δ/l)`, with 2-part exactly 2 (split or nonsplit). Require n divisible by its odd part, making `M_n≡±I`. The exclusions are precisely what we need for `s₀` and `−s₀−2R/H` to be units. For `l=11,13,17,19,23,29,31,37` use respectively `R=3,7,4,1,1,1,4,2` mod l. For larger primes use the quadratic-character Weil bound `3√l` for the quartic `−Δ` in R (discriminants `−19,5`, no shared root). At least `(l−4−3√l)/2>7` inputs have the required character; excluding zeros of `R N(R+1)((R+1)H−2R)` costs at most 7.
+
+All progression choices are compatible. Apply Schinzel H to the four polynomials in the progression parameter
+
+    D,   H,   λ/g,   N/5.
+
+These have positive leading coefficients, are distinct and irreducible over the rationals (quadratic discriminants before the linear substitution and division are `−19,5,−4`). The coefficients are integral by construction, with no fixed prime divisor of the product. Indeed at primes of the progression modulus all values are units. At p the three quadratics are nonzero constants and D can be a unit. Outside these primes there are at most seven roots, enough above 7; include the choices at 3 and 7 even when not requested. Thus we get arbitrarily large D with exactly the pattern of §7.2. All additional divisibilities on n are odd and finite. This proves C. ∎
+
+**Quantifier and self-attack.** The auxiliary primes and Pell discriminant depend on p and the entire finite avoidance list *before* selecting n. This is a standard fixed-polynomial H invocation for each such choice, not a uniform small-prime estimate. The negative seed has no positive solution status of its own. Without the sign control (6) merely raising a unit to a highly divisible power can preserve the wrong real component or give nonintegral coordinates. Even after the switch we need one s with bounded prime multiplicities. On a fixed admissible conic these are shifted binary recurrence values; unlike the prime pattern used to build the conic, they are not polynomial values at integer indices. No application of H, Chebotarev or the finite-list avoidance here proves one power-free term. Compare the recurrence issue in `CAP_TWO.md` §5. This is not a reduction of the cap in `notes/z85/CAP.md`, and not a way to make `s⁵` itself divide K.
+
+## 9. Quintic controls
+
+The prime pattern in §7.2 suffices unconditionally **without** extra prescribed primes. Three instances `(p,D,g)` are `(1009,92927,2822129)`, `(2521,4663,85750289)` and `(3361,156943,14088145458035569)`. **CERTIFIED, one lane engine:** `ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z86_payment_quintic.py` checks the pattern by trial division and recursive Lucas order certificates, the local eliminations in (6), and the small-prime choices in §8. It does not evaluate or factor large Pell terms. F1 uses `(g/p)=−1` and ultimately `(s/p)=−1`. F2 uses `4K=p+m` and the exact payment of s in K, no transfer to numerator eight. F3 and F4: C is only for primes in the hard classes, including hard prime control zeros; it has no claim on the `(★)` or `U₇` lines. No pooling of factors across the late windows or averaging in p is used.
