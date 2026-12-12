@@ -1,7 +1,7 @@
 ## §0
-Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; an actual denominator sum permits at most one unordered signed-or-positive triple of each type. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs); CERTIFIED (§5, §8 dual split); EVIDENCE (other finite tests)
+Result: Primitive Test R fails at p=876481; all finite recurrent layers divide a universal conductor from one-negative solutions, but even their union at 3361 supports no positive crossing; each sum permits at most one triple per type; the Type II integer multigrade test is exact below a p²-scale gap (§12), without a supply theorem. Label: PROVED (elementary, §§6–7 also divisor bound and §7 cited inputs); CERTIFIED (§5, §8 dual split, §9); EVIDENCE (other finite tests)
 Scope: Prime p≡1 (24). Structural consequences, no proof of connectivity or disproof of ordinary ES.
-Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, rescopes applied; none §§9ff.)
+Review: cross-model (Opus `data/z92/xreview/REVIEW_ADVERSE_OPUS.md` on 404eaf7e6 §§1–4, `data/z92/xreview/REVIEW_ADVERSE_R1B_OPUS.md` on 596e4ed3a through §8, `data/z92/xreview/REVIEW_ADVERSE_R1C_OPUS.md` on bab7d9f76 §§9–10; rescopes applied; none §§11ff.)
 Triage: NULL
 STATUS delta: none
 
@@ -137,7 +137,7 @@ Replay: `ulimit -v 900000; timeout 30 uv run --offline --no-project python -B sc
 
 ## 9. R1c: all signed roots still miss every crossing
 
-**Counterexample to the largest-recurrent-set criterion (two same-lane exact engines; EVIDENCE pending review).** At p=3361 the universal finite recurrent set consists of **208 distinct classes**, with primitive conductor `C=2824080=(p²−1)/4`. The **entire** C-grid is the core: ordinary divisors D of C with pD modulo 4C, union of size `2τ(C)−τ(840)=208` (overlap occurs exactly at equal reduced denominators d with `4d|p−1`). Since `C=1680·41²` and `p≡1 mod 1680`, `p≡−1 mod 41²`, p is a unit square modulo 4C (at 2 use p≡1 mod 8; −1 is a square at 41). Thus T1 on the grid, or direct pair sums, excludes every crossing. This is the actual **maximum over all finite cores**, not a cutoff or one selected input closure. It rules out a universal argument requiring even one crossing whose three atoms can be split indefinitely in a finite pool. Not an obstruction to ES: §8 gives the 15 ordinary solutions at this very p.
+**Counterexample to the largest-recurrent-set criterion (CERTIFIED: author C++, author Python, independent Opus label closure and class map, completeness checked in R1c review §A).** At p=3361 the universal finite recurrent set consists of **208 distinct classes**, with primitive conductor `C=2824080=(p²−1)/4`. The **entire** C-grid is the core: ordinary divisors D of C with pD modulo 4C, union of size `2τ(C)−τ(840)=208` (overlap occurs exactly at equal reduced denominators d with `4d|p−1`). Since `C=1680·41²` and `p≡1 mod 1680`, `p≡−1 mod 41²`, p is a unit square modulo 4C (at 2 use p≡1 mod 8; −1 is a square at 41). Thus T1 on the grid excludes every crossing (Dirichlet prime-square lift and `GEOM_LATTICE` Thms 1,3 as proved in R1c review §B); the direct sumset check suffices independently. This is the actual **maximum over all finite cores**, not a cutoff or one selected input closure. It rules out a universal argument requiring even one crossing whose three atoms can be split indefinitely in a finite pool. Not an obstruction to ES: §8 gives the 15 ordinary solutions at this very p.
 
 **First replay.** Under `ulimit -v 900000` use `mkdir -p data/z92/adverse; timeout 30 g++ -std=c++17 -Wall -O3 scripts/z92_adverse_recur.cpp -o data/z92/adverse/recur` and `timeout 30 data/z92/adverse/recur 3361 2`. The positive pair enumeration of §8 extends to all three sign patterns: take x the least positive denominator, 1≤x≤3p/4; enumerate both signs of divisors of `(px)²` as `ky−px` with k=4x−p. The complementary divisor gives `kz−px`. Retain exact nonzero integers with the stated order (when only x is positive, order the other two by absolute value). There are 488 one-negative and 420 two-negative triples. For every common divisor r, dividing the absolute denominators by r gives a relation mod 4, respectively `p/(|z|/r)=p/(x/r)+p/(y/r)` or `p/(x/r)=p/(|y|/r)+p/(|z|/r)`. Conversely these exhaust every nonzero wrap by scaling (§6, using the other sign if needed). The same scaling with all signs positive exhausts all crossings, including nonprimitive ones.
 
@@ -159,3 +159,48 @@ The converses follow by substitution and square parity; e.g. in I, `(1/X+1/Y)=H/
 **Early kill of an overlap conjecture (EVIDENCE).** For Type II write `r=R mod p` in `[0,p)` and require `p/4<r≤p/2, R>r`; for I require `H>0,u>0` with H chosen as above. Requiring both tests even if only one type decodes is too strong on all primes 1 mod 24. At 577 (not in 𝔐) none of the 18 positive triples passes both, among 264 signed-or-positive triples. At 3361 exactly three of the 15 pass both, among 923. Replay `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z92_adverse_sums.py` enumerates via §9 and checks each decoder and injectivity separately. This does not refute an eventual or 𝔐-only overlap hypothesis. No finite menu of R is used.
 
 **Proposed arithmetic attack, still missing a forcing step.** Define `u` and H for any R by the nearest rule when untied. In the overlap region where x also exists, the *same* S must pay `k | S` for II or `H | S` for I. These are exactly the respective divisibility tests since p∤k, H odd. In fact `u=x+p(J−Z)` and `H | x+p(J−Z)` tests I in the natural II coordinates. The two positive sectors `J,k>0` (x in its range) and `H,u>0` are known **before** testing either square. In their intersection, every integral point even with signs allowed is necessarily positive, so any disproof needs a hole on that entire intersection, plus the single-type fringes. Conversely ordinary signed supplies cannot be taken as inputs there: they lie outside by the theorem. A possible proof would have to force integrality with R free, e.g. by using the common factorization `(4X−p)(4Y−p)(4W−p)=p² S` with `X+Y+W=R` (by expansion, equivalent for nonzero denominators), rather than moving any individual signed point. The three gaps thus have the same sum and product as `−p,−p,S`; this baseline has zero denominators and is never admissible. I have no such integral-point theorem. B2 survives as the tied square conditions, and no pointwise lower bound follows from the sign separation. No claim that these arithmetic sectors supply a step failing at squares or a numerator-8 proof; the p-adic normalization and modulus 4 are hypotheses.
+
+## 11. R2a. A sharp square-product window for integer multigrades
+
+Let c,a,b all be positive 3 mod 4. Use only **positive** competing gaps U,V,W; the equal sum and equal product with `−p,−p,S` require `S=U+V+W+2p` and `UVW=p²S`. Since p is prime, one gap contains p² or two contain p. Set
+
+    case    (U,V,W)       M²                                  M₀
+    I       (p²c,a,b)     (ca−1)(cb−1)                       pc+1
+    II      (pc,pa,b)     (ca−1)(cb−p)/p                     c+1.
+
+In II require `p|ca−1` (automatic for an actual Type II triple: reducing `cab−b=p(a+c+2)` mod p uses p∤b). Require M² to be a **positive integer square** (positive root M). Then 4|M. Write `Δ=UVW/p²−S`. In I `M²−M₀²=cΔ`; in II `M²−M₀²=cΔ/p`. Equality therefore gives an ordinary integral solution, with denominators `(p+gap)/4`, and every solution occurs in a row. These are square-product conditions on *unrestricted* integer triples before imposing the target equality, not hypotheses that already require the sum or product to match.
+
+**Threshold (PROVED).** It suffices that `|M−M₀| < √(8c+1)−1`. Indeed c divides `δ(δ+2)` for `δ=M−M₀`, as `M₀≡1 mod c`. Also 4|δ. Unless δ=0, `δ(δ+2)` is positive divisible by 8c. The signed inequality is `−1−√(8c+1) < δ < −1+√(8c+1)`. It cannot be relaxed even by admitting the upper endpoint in this test of an individual row.
+
+**Sharpness simultaneously (PROVED rel. Dirichlet).** Choose positive t congruent to 5 mod 8, 2 mod 3, 1 mod 5 and 7, and 0 mod 11. Put `c=t(2t+1)`, `ρ=4t+1`, `E=3c−1`. Then `ρ²=8c+1`, `c≡7 mod 8`, `E≡4 mod 8`. Choose primes
+
+    p≡1 mod 840,   p≡−ρ mod c,   pc≡−ρ mod E.
+
+Indeed c is prime to 840, gcd(E,840)=4, gcd(E,c)=1. Any prime common to ρ,E divides 11 (use `8E=3ρ²−11`), excluded by t. The condition mod 4 on p is 1. Thus there are infinitely many arbitrarily large hard p for each such t. In I take `v=(pc+ρ)/E, a=3, b=(1+Ev²)/c`, integral since `v≡−ρ mod c`. Both a,b are 3 mod 4, M=pc+ρ. In II put `M=c+ρ, a=(1+pM)/c, b=(p+M)/c`, integral since `M≡ρ mod c`, and again a,b are 3 mod 4. In both, `δ=4t=√(8c+1)−1`. This constructs two genuine nonzero spills at arbitrary scales; it does not block other choices at those primes.
+
+## 12. All three pair products: an automatic equality theorem
+
+**PROVED, elementary.** Take case II of §11 with p∤b, and require the three positive integers
+
+    D=(ca−1)/p,  E=cb−p,  F=ab−p
+
+to have the same squarefree part; equivalently their pair products are all squares. This asks for a twisted Diophantine triple of integers, with no sum equality imposed. Then
+
+    Δ=0   or   |Δ| > 3p²/2.
+
+In particular **any such triple with abc≤p² works**, giving `4/p=4/[p(c+1)]+4/[p(a+1)]+4/(p+b)` with all three denominators after reducing by 4 integral. There is no rational clearing step. Every ordinary Type II solution supplies such a triple without the size restriction: use gaps `pc,pa,b`, `p∤b`. The first pair product DE is `(c+1)²` by §11, and similarly DF=`(a+1)²`; positivity follows from D>0.
+
+*Proof.* Write `2h=Db−a−c`, so `Δ=2p(h−1)`. Since D is divisible by 4, h is odd. The three squares are
+
+    DE=(c+h)²−(h²−1),  DF=(a+h)²−(h²−1),
+    EF=(b+ph)²−p²(h²−1).
+
+The case h=−1 is impossible: 4 divides √DE but not c−1. For |h|>1 put `K=h²−1`. We have c+h>0, since for h negative the alternative would give `(c+h)²<K`; similarly a+h>0. Then `c+h±√DE` are positive even factors of K. Their sum is ≤`2+K/2`; similarly for a. Thus `4b≤Db≤2+K/2`, giving `b≤(h²+3)/8`. Now `b+ph±√EF` are even factors of `p²K`, possibly negative, and cannot both be divisible by p since p∤b. One has magnitude ≥`2p²`. Therefore
+
+    2p² < 2|b+ph| ≤ (h²+3)/4+2p|h|.
+
+This precludes `|h|≤4p/5`, hence `|Δ|>3p²/2` at p≥73. For the stated small-volume criterion, `pa,pc<abc` by E,F>0 and `b<abc/(4p)` by D≥4. Thus `Δ=abc−p(a+c+2)−b` has magnitude below `abc+abc/(4p)+2p`. This proves the claim. In I the single square of §11 already gives either equality or `|Δ|=|δ|(M+M₀)/c>4p`; it does not give the p²-scale gap of II.
+
+**What is missing.** One can first force `ac=1+4pe f²` by taking a factorization at a chosen positive e,f, but the other two tests then require `cb−p=4e d², ab−p=4e g²` for the *same* b. Even integer Pell solutions of `a d²−c g²=p(c−a)/(4e)` require the divisibility `c|p+4e d²` and size. An unbounded supply alone need never return to small volume. Indeed given a starting hit with ac nonsquare, write `D=4e f²,E=4e d²,F=4e g²` with e squarefree (4 divides each integer). The point `ad+g√(ac)` has norm `a p(c−a)/(4e)`. Multiply by powers of a positive Pell unit >1 congruent to 1 modulo ac in `ℤ[√(ac)]` (take a power by finiteness). This preserves the norm, integrality and `d′≡d mod c`, giving unbounded b′ with the three pair products square, but **all sufficiently large b′ miss the equality** since D is fixed. For example start at p=3361 with `(c,a,b)=(99,679,39)`; the starting solution is already known. The nonregular simultaneous examples in §11 use only **one** square in each row. Neither the small triple supply nor a global obstruction has been proved; this is a pointwise threshold theorem, not a standard-conjecture bridge.
+
+**Early volume screen (EVIDENCE).** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z92_adverse_multigrade.py` gives least `abc` of 710875, 250263, 2621619 at 577,1009,3361. By the theorem it suffices to enumerate actual hits to test for `abc≤p²`: with `p/4<x≤3p/4, b=4x−p`, enumerate divisors in `(by−x)(bz−x)=x²`, using the full denominators x,py,pz. Thus 577 (not hard) excludes universal small-volume supply over all primes 1 mod 24. The exact equality with small-volume triples is still subject to T1; the 3 mod 4 gap condition is not 7 mod 8. This does not claim the same minima at numeral 8 or for restricted lines like (★). No p-average or signed closure is involved.
