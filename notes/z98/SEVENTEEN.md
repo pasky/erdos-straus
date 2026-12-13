@@ -369,3 +369,32 @@ We have s≤ab+1≤(n+4)/3, so 2r≥2(n−2)/3. As in §13, e′(u+v−2)/v≤4(
 Finally h=bt−pf Zj is divisible by f. Hence 2f|u−1 and then 2f|v−1 by their sum. Consequently 4f² divides (u−1)(v−1)+u+v−2=4p e′f′²z². Coprimality with e′f′ and squarefreeness of p give f|z. ∎
 
 There is even forced growth `f′≥4(n−2)ef²/(3(pz²+1))`. The obstruction arises from the *actual* new state and persists without the prime-r restriction. It does not exclude escaping from (15) by a different kind of move.
+
+## 17. Stronger: no terminal exact cancellation from any canonical state
+
+**Theorem (elementary).** At a hard prime p, no move in §16 from (15) can have z=1. This includes both orientations and every integral direction, without any bound on the old Z. In particular no exact-cancellation chain that has once entered the format (15) can solve ES at p. The actual §12 success was neither a move from this canonical format nor an exact cancellation.
+
+*Proof.* Suppose otherwise. By §16 we have f=1, t=−2ee′. Set
+
+    A=a′,   B=b′,   S=A+B=f′s′,          P=2e′f′A,   R=2e′f′B,
+    d=2eb−1,   c=2ea−1.
+
+Thus P,R are positive even, d,c positive odd. Now
+
+    dc=1+2er=e′f′S,         PR=e′f′²(p+s′)≡dc mod p.
+
+The first identity is the sign cost of cancellation. The column equation supplies more: h=e′(P−1)≡bt=−2ee′b mod p. Since e′≤e′AB≤(p+1)/3 and f′≤S≤AB+1≤(p+4)/3, p does not divide e′ or P. Consequently
+
+    P+d=pK,          R+c=pJ
+
+for positive integers K,J. It matters that the complementary quantities c,d are positive *integers*, not just residue labels. Multiplying the first equality by 2B and the second by 2A gives
+
+    2Bd=pm−S,   2Ac=pn−S,    m=2BK−f′,   n=2AJ−f′,
+
+with m,n positive integers. Since 4ABdc=f′S(p+s′), multiplication and cancellation give
+
+    p m n=S(m+n+f′).
+
+Hence m+n+f′=wp for an integer w≥1 and mn=wS. But m+n≤mn+1, so w(p−S)≤1+f′≤1+S. This contradicts p>2S+1 by the displayed bound S≤(p+4)/3 and p>11. ∎
+
+Thus it is not sufficient to try to reach *some* favorable (15) with exact cancellation on the final step. The no-go uses that particular method of ensuring the price, not the mere integrality of a point in the new order or absence of Type II payments at p.
