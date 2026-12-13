@@ -1,8 +1,8 @@
 ## §0
 Result: Both P and Q admit a uniform polynomial ceiling on the modulus of a hit at a positive rational endpoint. Label: PROVED relative to the explicit integer abc inequality in §1 (OpenAI Lean challenge, independent checks by Sutherland, unrefereed); the interpretation uses the repository's box reduction.
-Scope: Single-r generic line, nonsquare cell. In particular x=5 and 1/5 at 17 are now finite tests even with free square classes. The cutoff is enormous. Not a decision of those tests, a sterile point, a finite cover or ordinary ES.
-Review: none yet; cross-review owed.
-Triage: HEADLINE candidate (covering target only; no external priority claim)
+Scope: Positive rational x=q/p≠1, r∤pq, at the single-r generic line in a nonsquare cell. In particular x=5 and 1/5 at 17 are now finite tests even with free square classes. The cutoff is enormous. Not a decision of those tests, a sterile point, a finite cover or ordinary ES.
+Review: cross-model, two independent Opus audits of de6086363, `data/z99/xreview/REVIEW_ENDPOINT_OPUS.md` and `REVIEW_ENDPOINT_OPUS2.md` (both accept, wording fixes applied).
+Triage: TARGET (covering target only; no external priority claim)
 STATUS delta: §2 item 5: replace the abc-conditional small-de P exclusion by a uniform effective ceiling for both boxes at every positive rational endpoint, relative to the checked explicit integer abc input; keep actual unsearched depths open.
 
 # Positive rational endpoints cannot keep hitting
@@ -16,7 +16,7 @@ Let r be an odd prime. Write p,q for positive integer **weights**, not the ES pr
 * P: U=r^L, L≥1, B=U/r, N=UB, Mb=N+e, U | pa+qb;
 * Q: F=r^k, k≥1, Mb=Fe+1, F | pa+qb.
 
-These are the relevant necessary conditions in `STERILE_EXPLICIT.md` §3.1, `notes/z77/R17_F3.md` §2 and `notes/z78/R17_ENDPOINT.md` §§1–3. For the endpoint x=q/p one tests both orientations (swap p,q), since the centre is −a/b or its inverse. In Q one only needs odd k; here we allow all k. In either box r|c would force the square cell 1. No further box restrictions will be used.
+These are the relevant necessary conditions in `STERILE_EXPLICIT.md` §3.1, `notes/z77/R17_F3.md` §2 and `notes/z78/R17_ENDPOINT.md` §§1–3. For the endpoint x=q/p one tests both orientations (swap p,q), since the centre is −a/b or its inverse. In Q one only needs odd k; here we allow all k. In either box r|c would force the square cell 1. No further box restrictions will be used. The inequality for the displayed unit data does not require nonsquareness itself.
 
 **Theorem.** Set δ=1/100000. Suppose for all coprime positive integers A,B and C=A+B,
 
@@ -108,17 +108,17 @@ Apply (3) successively:
 
 * G≤pq at the first contact, giving F≤T⁴ma, hence c≤T⁵.
 * G≤pq at the second since gcd(f,mc)=1 (r∤mc). Thus F≤T⁹ m f, using c≤T⁵ in `rad(pq f² m c²)≤pq fmc`; hence a≤T¹⁵ f, using mac≤3F. In turn `e=(ma²+1)/f≤T¹⁶F`, `b≤ce≤T²¹F`, `H≤T²³`.
-* G≤4u|D|⁴ at the third: modulo mc one has `t≡DF`, so gcd(t,mc) divides |D|. Here D≠0 is essential. Thus F²≤T¹³ m |t| by c≤T⁵. But `|t|≤T F²/f` by ff*=F²+mc² and f≤f*. So f≤T¹⁴m and a²≤T³¹ F.
+* G≤4uD² at the third: modulo mc one has `t≡DF`, so gcd(t,mc) divides |D|. Here D≠0 is essential. Thus F²≤T¹³ m |t| by c≤T⁵. But `|t|≤T F²/f` by ff*=F²+mc² and f≤f*. So f≤T¹⁴m and a²≤T³¹ F.
 
 Now
 
     L=H f−q a=(p a f+q c)/F
 
-is a positive integer (use ef=ma²+1). Since f≤(q a+L)/H≤q a+L and p a/F<1/2 by a²≤T³¹ F, we get `L≤2u a²/F+2q c/F≤T³⁴`. From `F=mac−f` we obtain `a | q c+L f`, and hence
+is a positive integer (multiply FH=pa+qb by f and use bf=Fa+c). Since f≤(q a+L)/H≤q a+L and p a/F<1/2 by a²≤T³¹ F, we get `L≤2u a²/F+2q c/F≤T³⁴`. From `F=mac−f` we obtain `a | q c+L f`, and hence
 
     a | q c H+L².
 
-The latter positive integer gives a≤T⁷⁰, whence f≤T⁹⁴. Set `R=(p f²+q m c²)/F`, a positive integer ≤T¹³ by mac≤3F. Substituting F again gives
+The latter positive integer gives a≤T⁷⁰, whence f≤T⁹⁴. Set `R=(p f²+q m c²)/F`, a positive integer ≤T¹³ since pf²/F<1 by f≤T⁹⁴ and F>T⁵⁰⁰, and mc²≤3Fc. Substituting F again gives
 
     m(ac R−q c²)=fR+p f²>0.
 
