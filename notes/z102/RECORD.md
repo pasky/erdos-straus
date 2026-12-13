@@ -1,7 +1,7 @@
 ## §0
-Result: Minimum determinant protects records; even above that minimum one can force any finite paid/unpaid word as consecutive strict records by different factorizations on a single shell. Label: PROVED (families relative to §3 inputs); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); EVIDENCE (other finite examples, §9 single C++ engine plus Python blocker checks)
+Result: Minimum determinant protects records; even above that minimum at infinitely many constructed hard primes of least nonresidue 73 one can force any finite paid/unpaid word as consecutive strict records by different factorizations on a single shell. Label: PROVED (families relative to §3 inputs); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); EVIDENCE (other finite examples, §§9–10 partial replays as stated)
 Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexample concerns two determinant shells, not the unrestricted method; no general forcing or proof of ES.
-Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); none on §§7 onward
+Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); Opus §§7–9 at `a25971a3a` (`data/z102/xreview/REVIEW_RECORD_R1B_OPUS.md`, `6a75e7d89`, accepts, partial finite coverage below); none on §§10 onward
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -91,7 +91,7 @@ The first two are strict records at lift one by §2. **Neither even admits a dif
 
 The complementary risk is already visible at 2521. None of its 23 records (even the paid ones) admits a Type II completion at its actual X. There **is** an exit between the records: the unpaid `(x,y,d,n)=(43,269,17,4)` has `T=68` and `j=403=13·31`; replacing j by 31 on the same shell gives `U=638` with `2·29|U, 31|2+29`, hence `r=U·2/29` passes. A jump to a different factorization can matter. At 1129 all 27 records have `y²G≥39/8`, so not even the enlarged §1 sufficient test is universal (a nonrecord cannot lower the minimum of `y²G`).
 
-**Replay** (one Python engine, no independent check). The small cases use the z99 §2 exhaustive first-eligible-y bound; the two-shell certificate checks primality by trial division and enumerates all divisors from the displayed or scripted factorizations. No census extension.
+**Replay** (Python, plus independent Opus cyclic sweeps at 1129/2521 and sympy shell check at 42401209, `REVIEW_RECORD_OPUS.md` §§4–5). The small cases use the z99 §2 exhaustive first-eligible-y bound; the two-shell certificate checks primality by trial division and enumerates all divisors from the displayed or scripted factorizations. No census extension.
 
 ```
 (ulimit -v 500000; timeout 14 uv run --offline --no-project python -B scripts/z102_record.py)
@@ -156,7 +156,7 @@ Any record with budget between the extreme marked budgets also has gap at most t
 
     y = (p²+pj+4T)/(4W) ≥ p²/(4W),    y ≤ (1+o(1))p²/(4H).
 
-Hence `W≥(1−o(1))H`. If `T≥3q`, monotonicity in T with `j≤W<10H` gives `G≥(3−o(1))·16 q H/p³`, impossible. Thus `T=2q`. Now `W≤(6/5+o(1))H` by the lower bound on y from the marked budgets. If j contains no L in S it divides `1+8q=585` by the same congruence argument, and `d|T` makes W bounded. Otherwise W is a multiple of L>H, so `W=j=L, d=1`. This exhausts every lift and proves consecutiveness. ∎
+Hence `W≥(1−o(1))H`. If `T≥3q`, monotonicity in T with `j≤W<10H` gives `G≥(3−o(1))·16 q H/p³`, impossible. Thus `T=2q`. Now `W≤(6/5+o(1))H` by the lower bound on y from the marked budgets. If j contains no L in S it divides `1+8q=585` by the same congruence argument, and `d|T` makes W bounded. Otherwise W is a multiple of L>H, so `W=j=L, d=1`. This exhausts every lift and proves consecutiveness. In particular every marked pair also has a d=2 lift, but that has W=2L and occurs before the interval. ∎
 
 Thus an arbitrary interior segment, even restricted to a single nonminimal determinant and requiring consecutive strict improvements, need not contain a payment. Conversely one may force a new payment immediately after any such miss pattern. The construction does not exclude other Type I or II solutions in the same windows, or prescribe first payment.
 
@@ -180,7 +180,7 @@ All rows so obtained are admissible since `χ(s)=−1`; equality of the gaps doe
 
 * At 2521 the only successful `(T,j)` is `(68,31)`, by Type II or `r=3509` in Type I. **No** shell of an unpaid record has any payment retaining its determinant, even outside the records.
 * At 5209 the whole Type II test on these 35 labels fails. However `(11,1655)` pays at r=11 and gives a strict record by §2, while `(1106,27)` has a Type I exit with r=539. These are all the hits. This is not a failure of unrestricted Type II.
-* At 242617369 the first 36 and last 32 records give no exits **from unpaid sources**. Exactly `(T,j)=(146,2087391),(642,13430207)` give same-determinant payments. Each has a strictly better competitor at lift one (4 and 71 such rows respectively), but none at `d=T` by the `<2T` enumeration, so the latter lifts really pay on the record path. The other successful labels are `j=31,135,155` at `T=356` and `j=239` at `T=642`, all admitting Type II. This input is not hostile to direct payment in the initial prefix, only to the unpaid-source method.
+* At 242617369 the record list is single-engine for records 45–83. Opus independently swept records 1–44, repeated the two payment/blocker checks and recomputed exits on the author's entire list; at 2521 and 5209 the independent sweep and exits are complete (`REVIEW_RECORD_R1B_OPUS.md` §4). At 242617369 the first 36 and last 32 records give no exits **from unpaid sources**. Exactly `(T,j)=(146,2087391),(642,13430207)` give same-determinant payments. Each has a strictly better competitor at lift one (4 and 71 such rows respectively), but none at `d=T` by the `<2T` enumeration, so the latter lifts really pay on the record path. The other successful labels are `j=31,135,155` at `T=356` and `j=239` at `T=642`, all admitting Type II. This input is not hostile to direct payment in the initial prefix, only to the unpaid-source method.
 
 **Replay.** `scripts/z102_record_all.cpp` uses the z99 §2 bound `p/(4d)<x≤⌊p/(2d)⌋+1` and first eligible y; no unbounded tail is discarded. It checks all pairs up to `B=min(2000,⌊p/2⌋)` at minimum d, and chooses z<B with signs opposite at z and B. For `x≤z`, any `4d>p/x+p/z` already has an eligible y≤B; for `x>z` the z99 upper bound gives `d≤p/(2(x−1))`. A dyadic cache skips a row only if an actual strictly smaller gap at an earlier budget already beats the unconstrained first y; increasing y increases the gap. A sorted map removes dominated rows with strict inequality only, as ties at fixed y and distinct x<p would force equal reduced denominators. In the three runs the asserted `n≤10¹¹, y≤p²` keep gap cross-products below `10¹¹ p³<2¹²⁷`; ordinary `jy` uses the first rounding or a checked n (j≤3p, each increment adds j). The Python script checks all printed rows, factors the actual shell numbers via sympy, and independently tests the indicated two lifted payments via the protection bound, not a second full record sweep.
 
@@ -191,3 +191,38 @@ All rows so obtained are admissible since `χ(s)=−1`; equality of the gaps doe
 ```
 
 **R1b decision.** No proof that the full path contains a payment, no hard prime refuting that method. On a given unpaid shell one really needs divisor classes of `p²+4T`, and under full Type II failure all its §5 Type II tests are unavailable. §8 forces genuine switches but by controlling both lower blockers and the actual prime factors, not by inspecting the pattern of preceding records. Next falsifier: use every unpaid source and allow a Type II exit at any switched slot or a *same-determinant* paid record there; test if these two alternatives alone can miss jointly, before trying an argument that does not change T. This would still leave direct Type I exits changing determinant. The screens in §6 apply; in particular §7 uses `p≡1 mod 8` to exclude W=6 and §8 uses the actual coefficient 4.
+
+## 10. R1c: a path that skips programmed blocks
+
+Keep a row only if its inverse slope `w=1/(yG)=x/n=X/T` exceeds **all** earlier-budget inverse slopes and is maximal at its budget. Call this a fresh maximum. Every one is a strict gap record: a competitor with no larger gap at smaller budget would have strictly larger inverse slope. Conversely one may filter the complete gap records by this running maximum. At fixed y the maximizing x (with least admissible d) is the same two-colour cyclic predecessor as in z99 §4. Every fresh maximum is primitive: g>1 would already have produced the same w at `(x/g,y/g,dg)`. In particular w is in lowest terms, of denominator n; a denominator ≤3 forces an actual paid record by §1.
+
+The entire programmed interval of §8 is invisible to this path. One of the extra §3 primes `j₀>10H` produces a smaller-budget row at T=q with strictly larger `(p+j₀)/(4q)` than any of the marked rows of determinant 2q. This is a genuine cross-budget constraint; it does not yet force a low denominator. At each increase, if payment fails then `x>4w_old` by §1. The live question is whether some primitive maximum must actually satisfy `n|d`.
+
+**Global cutoff and sparse final part (elementary).** For every row
+
+    4T w² ≤ 2p w+1,          w=(pY/T+1)/(4Y−p).
+
+The first follows from `(4X−p)²≤p²+4T`; the second uses `X(4Y−p)=pY+T`. Thus the **first** budget attaining or exceeding any threshold z>0 can be found just from shells `T≤p/(2z)+1/(4z²)`: try the §9 labels and use the largest possible d=`(X,Y)` on each (w unchanged), minimizing budget and breaking ties by maximal w. If attained, this returns a fresh maximum, not merely a candidate. Along this path a transition to a weakly larger d must strictly decrease T: Y increases, and the second formula strictly decreases with Y and with T.
+
+Let `t₀` be the terminal t of §7. There is always a crossing of `w₀=(p+3)/(4t₀)`; starting from that crossing **all** fresh maxima satisfy `T<2t₀≤4q`, by the cutoff (`t₀<p`). Every such T is sr for `s∈{1,2,3}` and a negative prime r≥q. In particular T is squarefree. At a fresh maximum `T=dn` and `n|d` can therefore hold only with `n=1`, and the converse holds. In the unpaid case `n≥4` forces `r|n` and `d|s`. This proves a dichotomy on this entire final part:
+
+* paid, `d=T` and `n=1`; or
+* unpaid, `d≤3, n≥q, y>p/6`.
+
+For each T,d at most one label can occur on this path: a larger j gives both larger w and earlier y. Thus under nonpayment there are at most two maxima per determinant on the final part. Even an unbounded same-shell block as in §8 cannot make this part arbitrarily long at fixed q. To force a fresh payment it suffices to attain `w₀` by `p/6`; no assumption that the first crossing is this early is justified.
+
+**Another pointwise protection test, not requiring early crossing.** Suppose q is the only negative integer below 2q, take the largest `J≡3 mod 4` dividing `p²+4q` up to its square root, and let j be the largest label in (R) on this same smaller side, assuming such labels exist. If `J≤qj`, the primitive lift of j is itself a fresh maximum. Indeed `w=(p+j)/(4q)≥(p+3)/(4q)` restricts all competing rows to `T<2q` and hence `T=q`. Every unpaid such row must have lift one and budget at least `(p+(p²+4q)/J)/4`, strictly larger than the tested budget `(p+(p²+4q)/j)/(4q)`. No larger j pays by choice; smaller j cannot compete, and the same j has no larger lift since its two coordinates have gcd dividing q. Example: at 12601, `q=11`, the smaller labels are `3,15,27,135`, and only 27 pays. The primitive row `(287,133944,11,1)` is fresh even though its budget exceeds p, and the largest label alone misses.
+
+**Joint falsifier and fresh-max tests (EVIDENCE).** I did not find a joint failure of the last §9 test. I screened especially primes with no early additive-gap exit, then rejected candidates by checking eligible endpoints and common T on exact initial and terminal portions, finally sweeping selected full paths. No completeness claim for this hunt. A near failure is 4129129: across all 50 records there is no T common to paid and unpaid rows, and of the 15 unpaid shells only `T=556` has a Type II exit, at `j=191, r=25` and its complement. Even here 7 of the 11 fresh maxima pay. Conversely at 51769 none of the 13 fresh maxima among 50 records has `n≤3`, but `(x,y,d,n)=(89,169,222,6)` pays and is the only fresh maximum to do so. So neither a blanket small-determinant lemma nor the §8 word obstruction decides this path.
+
+In the original z99 panel of 506923 hard primes through 300M, every prime also has a *paid fresh maximum*. Largest first budget 137083, at 138726361 (first such maximum is record 39, `x=30938,d=1374,n=3`). This different test is stricter than z99, not a census extension or a proposed bound. `scripts/z102_record_anchors.cpp` uses the z99 §4 ordered predecessor (before `y=p`, same gap at fixed y impossible), retaining strict increases of `x/n` even if other intervening records pay. The 250000 limit is a loud-failure search cutoff only. At `x,y≤250000`, `d≤p`, `4dxy<8·10¹⁹` alone is not a signed-64 guarantee, but by construction `4dxy≤p(x+y)+4xy<2·10¹⁴`; slope comparisons use signed 128. Panel: one engine. The four named inputs use the full §9 route (in addition to the panel's prefix check); no independent lab replay of this section.
+
+```
+(ulimit -v 900000; set -e
+ timeout 14 g++ -O3 -std=c++17 -Wall -fsanitize=undefined -fno-sanitize-recover=all scripts/z102_record_anchors.cpp -o /tmp/z102_record_anchors
+ timeout 65 /tmp/z102_record_anchors
+ # after compiling /tmp/z102_record_all_check as in §9
+ timeout 65 uv run --offline --no-project --with sympy python -B scripts/z102_record_path.py /tmp/z102_record_all_check)
+```
+
+**Bridge and pivot.** A paid fresh maximum gives an actual all-lifts record, hence Type I. A label with just a Type II exit would solve ordinary ES without proving the path claim. Even the fresh path is not a proof: it remains to force `n|d` at some step, with the tied divisor constraints of §§2,9 still present. Next pivot: at successive threshold crossings, test if all unpaid steps can avoid a Type II exit and the competing smaller-budget paid labels simultaneously, especially where T leaves the sparse range in reverse. §6 screens continue to apply.
