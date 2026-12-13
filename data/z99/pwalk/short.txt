@@ -1,0 +1,6 @@
+T=1 tuples=0 stops=0 mod17=0 mod17^5=0
+T=5 tuples=1461 stops=1 mod17=0 mod17^5=0
+T=25 tuples=168618 stops=23 mod17=2 mod17^5=0
+T=125 tuples=11583000 stops=136 mod17=19 mod17^5=0
+T=625 tuples=611363219 stops=604 mod17=64 mod17^5=0
+T=3125 tuples=27741405260 stops=1210 mod17=165 mod17^5=0
