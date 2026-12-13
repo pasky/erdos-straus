@@ -1,8 +1,9 @@
 """One-input signed cyclotomic unit test; no floating-point endpoints."""
 from collections import Counter
-from math import gcd
+from itertools import product
+from math import gcd, prod
 from pathlib import Path
-from sympy import divisors, factorint, primerange, primitive_root
+from sympy import divisors, factorint, isprime, primerange, primitive_root
 
 
 def negative(a, t):
@@ -98,7 +99,39 @@ def panel(file):
     return [int(s.split()[0]) for s in (Path('data/z58/screens')/file).read_text().splitlines() if s and not s.startswith('#')]
 
 
+def four_reserves():
+    # Recheck the selected input, not a census or a minimality assertion.
+    p, t = 1776294679009, 227
+    bases = (3, 7, 11**2, 19**2)
+    A = prod(bases)
+    X = (p+t)//4
+    D = X//A
+    assert isprime(p) and isprime(t) and p % 840 == 529
+    assert A*D == X and factorint(D) == {17: 1, 28477: 1}
+    assert negative(D,t) and not any(negative(r,t) for r in bases)
+    logs = {pow(A,k,t): k for k in range(t//2)}
+    assert len(logs) == t//2
+    exps = [logs[q%t if q%t in logs else -q%t] for q in (17,28477)]
+    signs = [(-1)**sum(113 < 4*((j*a)%113) < 339 for a in exps) for j in range(113)]
+    assert exps == [55,56] and turn_count(signs,1) == 1
+    pairs = set()
+    for w in product((-1,0,1), repeat=4):
+        a = prod(q for q,k in zip(bases,w) if k == 1)
+        b = prod(q for q,k in zip(bases,w) if k == -1)
+        for u in divisors(D):
+            v = D//u
+            if (a*u+b*v)%t == 0:
+                c = (a*u+b*v)//t
+                h = X//(D*a*b)
+                y,z = p*h*c*a*u,p*h*c*b*v
+                assert 4*X*y*z == p*(y*z+X*(y+z))
+                pairs.add((w,u,c))
+    assert pairs == {((1,1,1,1),17,68822),((-1,-1,-1,-1),28477,68822)}
+    print('four reserves', p, t, exps, pairs)
+
+
 if __name__ == '__main__':
+    four_reserves()
     for p in (3361, 2521, 409, 577, 8813281, 3153419441929):
         print(p,probe(p, min(999,p-1)))
     for name in ('star_prime_zeros.txt','gstar_zeros.txt','r8_zeros_1e10.txt','composite_zeros_le8e6.txt'):

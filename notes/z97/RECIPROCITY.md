@@ -1,13 +1,14 @@
 ## §0
-Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary test); EVIDENCE (finite tests)
-Scope: One prescribed p; no lower bound for successful levels; no ES claim outside certified-by-hand budgets.
-Review: none
+Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary tests; §4 rel. Lean-checked Dirichlet GRH, unrefereed, deduction not formalized); CERTIFIED (§5 panels, §2–3 exact examples, scope below)
+Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; at almost all these levels even the enlarged correction box misses for every signed subbudget. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary); EVIDENCE (§8 replay)
+Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); R1b none
 Triage: NULL
 STATUS delta: none
 
 ## 1. Screen and attack
 
-Take p prime 1 mod 4, t prime 3 mod 4 below p with `(p/t)=−1`. Set `X=(p+t)/4`, `m=(t−1)/2`. Seek actual divisors u,v with `uv|X`, `t|u+v`. This is the Type II criterion (`Z62_INVERSEF.md` §3, `notes/z84/GEOM_LATTICE.md` §2), not a generating-group question. I allow t, hence the orders used below, to grow. I use the whole projection of each actual prime occurrence in X to the units modulo t up to sign. This is not inferred from product reciprocity: `TWO_POWER_LADDER.md` §3 and `Z53_GENUSREDEI.md` §§3–5 explain the problem with this inference, `notes/z81/S_U7_FORCE.md` §§4,6 the limitations of joint ring-class detection. No class translation (`Z70_CLASS.md` §1.7), extension of one twist's carrier (`notes/z90/BRIDGE.md` §§20–29) or conclusion from a small-index field with possibly many exceptions (`notes/z91/HEIGHT.md` §11). The extra step attempted here is to force the actual signed *central coefficient*, not to force one more character.
+Take p prime 1 mod 4, t prime 3 mod 4 below p with `(p/t)=−1`. Set `X=(p+t)/4`, `m=(t−1)/2`. Seek actual divisors u,v with `uv|X`, `t|u+v`. The divisor condition is the Type II criterion at that level (`Z62_INVERSEF.md` §3, `notes/z84/GEOM_LATTICE.md` §2), not a generating-group question. The **signed level restriction `(p/t)=−1` is self-imposed** to give a known negative D, namely X. Neither this restriction nor primality of t is needed for decoding; §2 works at unsigned prime levels too if a negative D is available. I allow t, hence the orders used below, to grow. I use the whole projection of each actual prime occurrence in X to the units modulo t up to sign. This is not inferred from product reciprocity: `TWO_POWER_LADDER.md` §3 and `Z53_GENUSREDEI.md` §§3–5 explain the problem with this inference, `notes/z81/S_U7_FORCE.md` §§4,6 the limitations of joint ring-class detection. No class translation (`Z70_CLASS.md` §1.7), extension of one twist's carrier (`notes/z90/BRIDGE.md` §§20–29) or conclusion from a small-index field with possibly many exceptions (`notes/z91/HEIGHT.md` §11). The extra step attempted here is to force the actual signed *central coefficient*, not to force one more character.
 
 ## 2. A positive test and a parity test
 
@@ -49,13 +50,13 @@ In particular `H_0>0` asks only for a pair projecting into the cyclic subgroup, 
 
 Indeed every summand is nonnegative by symmetry, the j=0 one positive. The sampled polynomial is a linear combination of `η^{ij}`, `|i|≤c`; orthogonality makes the last strict inequality impossible if all `N_i` there are zero. By reversal take `0≤i≤c`. The actual ratio `u/v` is **minus** `r^i mod t`: its Jacobi sign is negative. Thus `u,v r^i` are opposite divisors whose product divides X, and §2 decodes them. In the generalized statement use `u d_i,v a_i`. ∎
 
-**What matters.** Positivity is only needed after taking the relative trace, with a price in sign changes, not for individual characters. The auxiliary polynomial can have either sign in its coefficients: those are *not* weights of a supposed signed solution. Nor is the whole issue the availability of high-order characters. An important circularity hazard if arbitrary r is allowed: in any actual opposite pair one factor u has negative Jacobi sign, one v has positive, and `D=u,r=v,b=1` already puts a term in the first harmonic but need not guarantee low variation of the other terms. In particular with u prime it works automatically. The aim would be to bound variation without first finding such a pair.
+**What matters.** Positivity is only needed after taking the relative trace, with a price in sign changes, not for individual characters. The auxiliary polynomial can have either sign in its coefficients: those are *not* weights of a supposed signed solution. Nor is the whole issue the availability of high-order characters. An important circularity hazard if arbitrary r is allowed: in any actual opposite pair one factor u has negative Jacobi sign, one v has positive, and `D=u,r=v,b=1` already puts a term in the first harmonic but need not guarantee low variation of the other terms. In particular with u prime it works automatically. In fact `c≥min_{N_i>0} min(i,h−i)` always when `H_0>0`; testing support directly cannot be weaker. The aim would be to bound variation without first finding such a pair.
 
 **An actual recovery.** At `1201, t=23`, use `D=34, r=3, b=1`. The quotient has order 11 generated by 3. Logs of 2 and 17 mod sign are 7 and 8. `H_j=4 cos(2π·7j/11) cos(2π·8j/11)` has half-list signs `+ + + + − −`. One copy of 3 therefore suffices (pair `17,6`); the a priori exponent distances 4 and 3 of the separate factors sum to 7, so this is not the bound obtained by just adding their radii.
 
-**Falsify the stronger attempt.** Use prime t, signed at p as in §1. Allow `b=0` (total positivity here means all entries nonnegative), or spend powers of a single prime in the reserve with `[r]` a generator, taking the square of that prime if its sign is negative. Even testing all such D and primes, this misses `p=2377` while the odd trace works. But at `t=31, X=602`, **dropping generation recovers the pair**. Use `D=301, r=2, b=1`. Here h=5 (index 3). The four ordered ratios are `24,29,15,22` mod 31. Only 29 and 15 survive the projection; the relative traces are `2 cos(2πj/5)`, so `c=1`. Output `7,86`.
+**Falsify the stronger attempt.** Use prime t, signed at p as in §1. Allow `b=0` (total positivity here means all entries nonnegative), or spend powers of a single prime in the reserve with `[r]` a generator, taking the square of that prime if its sign is negative. Even testing all such D and primes, this misses `p=2377` **among signed prime levels** while the odd trace works. Without signing, t=3 already succeeds (`X=595, D=5`). But at `t=31, X=602`, **dropping generation recovers the pair**. Use `D=301, r=2, b=1`. Here h=5 (index 3). The four ordered ratios are `24,29,15,22` mod 31. Only 29 and 15 survive the projection; the relative traces are `2 cos(2πj/5)`, so `c=1`. Output `7,86`.
 
-At `p=3361` take the **composite** `t=39, X=850, D=34, r=5, b=1`. The four ratios `31,7,28,34` mod 39 leave `31,34` in `±⟨5⟩`, with `h=4`. The half-list `2,0,−2` gives `c=1` and `34,5`, hence denominators `850,3361·170,3361·25`. Neither relative-trace example asserts a new ES family.
+At `p=3361` take the **composite** `t=39, X=850, D=34, r=5, b=1`. The four ratios `31,7,28,34` mod 39 leave `31,34` in `±⟨5⟩`, with `h=4`. The half-list `2,0,−2` gives `c=1` and `34,5`, hence denominators `850,3361·170,3361·25`. This last choice is exactly the circular `D=u, r=v` situation above. Again t=3, unsigned, already works (`X=841, D=29`). Neither relative-trace example asserts a new ES family.
 
 ## 4. Supplying actual high orders and reserves
 
@@ -65,15 +66,86 @@ Indeed impose `t≡−p mod 2^{b+2}` and `(t/p)=−1`. Expand the first congruen
 
 **Gap and next attack.** Large h does not imply H₀ positive, and b is only logarithmic. In particular with D prime and 2 generating the quotient, the sign changes just measure the wrapped distance of the one digit; there is no general gain from reordering. A next test is to force *several* actual power reserves at the same prime levels by CRT, get full joint projection with an order sieve, then use a separating polynomial supported on their actual box of products rather than a single interval. Full projection alone would still leave the latter step. No growth assumption on the number of factors of the unallocated cofactor is justified here.
 
-## 5. Checks (EVIDENCE)
+## 5. Checks (CERTIFIED: exact integer examples and panel counts, independently replayed by Opus, review §§1,2,4; not certifying floating-point diagnostics)
 
 `(ulimit -v 1100000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z97_reciprocity.py)` uses exact integer sine signs and actual divisors, checks each pair's denominators by integer products. The check for even/odd counts uses the proved equality above, not a second trace engine.
 
 |Screen|Outcome|
 |---|---|
-|F1|No prime t has the required negative symbol at an odd square.|
-|F2|The decoder uses `(p+t)/4`; t=3 mod 8 already precludes the numerator-8 quotient at p=1 mod 8. At 17 the t=3 output has X=5 odd; 241 admits t=7 at numerator 4 but the test does not supply a budget in X/2. 11 and 131 are outside `p≡1 (4)`. All twelve R₈ zeros in `data/z58/screens` pass positivity for 4 through t=127.|
+|F1|At any odd square n, any `t≡3 (4)`, no D dividing `X=(n+t)/4` has negative Jacobi symbol mod t. Indeed each odd prime ℓ dividing X and coprime to t has `(ℓ/t)=(−t/ℓ)=+1` by reciprocity and the square congruence, and `2∣X` forces `t≡7 (8)`. Nonunits have symbol zero.|
+|F2|The decoder uses `(p+t)/4`; t=3 mod 8 already precludes the numerator-8 quotient at p=1 mod 8. At 17 the t=3 output has X=5 odd; 241 admits t=7 at numerator 4 but the test does not supply a budget in X/2. 11 and 131 are outside `p≡1 (4)`. All twelve R₈ zeros in `data/z58/screens` pass positivity for 4 through t=127. **§4 alone is numerator-blind:** there t is 7 mod 8 and replacing X by X/2 leaves b−1 copies of 2; supply is not payment.|
 |F3|No strict Type II inference at composite inputs including 4545. Of 285 composite star zeros, 247 have an odd count, 192 pass positivity and 218 the widened generator test through t=127.|
 |F4|At t≤127 (and t<p), the 14 star zeros all have some odd count (12 pass positivity); of 38 G-star zeros, 37 and 31 do. The widened generator test gets 13,34 respectively. Neither is a star test. 3361 has no signed-prime hit through 999.|
 
 B1–6: no fixed cutoff for proof; B2 tie is t and the unforced input is the supply of signed subbudgets with the required conjugate sum. No power-sized main term, coverage by small primes, signed-denominator reflection, shared large factors, local-global principle, prime average or transfer of a thin-family result. Restricted successes cannot be extrapolated to near-squares or all primes. No logic-model or Brauer obstruction argument.
+
+## 6. R1b. Force the full projection with actual power reserves
+
+**Theorem.** Take any sufficiently large hard prime p (in 𝔐). If `s|p+1` for `s=11` or 19, set `X=(p+s)/4`, `c=(p+1)/s`; `X,cX,pcX` solve ES. Otherwise put
+
+    T = (log p)^64, p^{1/2} or p^{3/4},      (r₁,…,r₄)=(3,7,11²,19²),     A=∏r_i,
+    b=⌊log T/(100 log A)⌋,       R=A^b ≍ T^.01.
+
+Relative to the §0 inputs, there are `≫ T/(R log² T)` primes `T<t≤2T` with
+
+    t=3 mod 8,    (p/t)=−1,    R | X=(p+t)/4,
+    each (r_i/t)=+1,    [r₁],…,[r₄] generate G=(ℤ/t)^×/{±1}.
+
+Moreover a **single** `r=∏ r_i^{w_i}`, `0≤w_i≤4`, generates G at each such level. Thus `D=X/R` has negative symbol; `H_0=τ(D)` and `D r^{⌊b/4⌋}|X`. This resolves the nonzero projection problem of §4 with an unbounded actual power budget. It does not bound c from above. Here X is odd, so this supply genuinely cannot be reused at numerator 8 by halving X.
+
+*Proof.* Sieve the primes t in the one reduced class `t≡−p (4R), t≡3 (8)` by odd prime divisors of `m=(t−1)/2`. No prime of R divides m: at 3 and 7 use the Mordell classes and at 11 and 19 use the elementary exit. Impose `(t/p)=−1`. For squarefree odd `d≤T^.45` prime to R, the log-weighted count with `d|m` is
+
+    T/(2φ(8R)φ(d)) + O(√T log² p).
+
+Indeed `t≡1 (d)` is one further CRT condition; as in §4 expand both characters, with moduli dividing `8Rdp`. Primes dividing the moduli contribute at most their log product in the prime sum, and prime powers are within the displayed error. Since `p∤8Rd`, the χ_p twists cannot be principal. The normalized GRH error summed up to this level is `O(T^.95 log² p)=O(T^.98125)` even at the smallest T. Apply the dimension-one lower linear sieve to these nonnegative weights up to `z=T^.22` at level `T^.45`. Here `s=.45/.22>2`; local densities `1/(ℓ−1)` off the fixed excluded primes 2,3,7,11,19 give the dimension-one product and remaining factor `≍1/log T` by Mertens. This gives the stated order lower bound after removing the log weight. Reciprocity gives `(p/t)=−1` and `(q/t)=(−t/q)=(p/q)=+1` for q=3,7. The two other reserves are squares.
+
+If the joint subgroup is proper its size is at most `T^.78` (the index divides the sifted m). For such a t there is a nonzero vector `|e_i|≤L=⌈T^{.78/4}⌉` with `∏ r_i^{e_i}≡±1 (t)` by collision in `[0,L]^4`. The four bases are multiplicatively independent. Clearing denominators, the two nonzero sum/difference integers per vector have log `O(L)`, so at most `O(L⁵/log T)=O(T^.975/log T)` primes in this interval are lost. For the last assertion m has at most four distinct prime factors. Modulo each such ℓ the exponent of the proposed generator in G must avoid one zero linear form, nontrivial by joint generation. At most a fifth of `[0,4]^4` is lost per ℓ (each ℓ>5). ∎
+
+## 7. Control the variation with the available powers
+
+This time retain all the supplied primes on one input. For `w∈ℤ⁴` write `a/b′=∏r_i^{w_i}`, using the positive and negative parts respectively. Look for an actual complementary factorization `uv=D`, **any** `D|X`, with
+
+    a u + b′ v = c′ t,      c′>0.                                  (7.1)
+
+In the original payment only corrections with `a b′ D | X` are allowed. The following counts even those artificially allowed to exceed the budget. It uses the two linked integer equations, not a random model of coefficients.
+
+**Theorem.** In §6 at `T=√p`, except at `o(T/(R log² T))` levels, there is no (7.1) with `‖w‖∞≤48b`. At `T=p^{3/4}` the same holds with `‖w‖∞≤⌊p^.014⌋`. In particular for every generator produced in §6 and every negative D dividing X, the sign-change count c of §3 is respectively `>12b` or `>⌊p^.014/4⌋` there. More generally, for such negative D, if a direction with exponent vector w has `H_0>0` (use the corresponding residue if exponents are negative), then `c ‖w‖∞` exceeds the corresponding box radius. This compares to the actual allocated cube `[-b,b]^4` at `D=X/R`, not to an arbitrary choice of a new axis after seeing a hit.
+
+*Proof for the square-root band.* Fix w, write `X=h u v`, and suppose `u≤v` (interchange a and b′ if necessary). Put `M=max(a,b′)≤R^{48}≤T^.48`. By (7.1),
+
+    h u c′ ≤ 2M X/t ≪ M p/T.
+
+Two of the three variables on the left have product `≪(Mp/T)^{2/3}`. Each pair fixes t up to `p^{o(1)}` possibilities:
+
+* h,u: `t | b′p+4a h u²`.
+* u,c′: `v | c′p+a u`, then use (7.1).
+* h,c′: `(4hc′u−b′)(4hc′v−a)=4h(c′)²p+a b′`. Both factors are positive by `4hc′uv=c′p+a u+b′v`.
+
+All factored integers have polynomial size. The divisor bound and hyperbola count cost `T^{o(1)}` factors, as do the `O((b+1)^4)` w. Thus at most `T^{(1+.48)·2/3+o(1)}` levels can work; the exponent is below .99.
+
+*Proof for the higher band.* Set `E=⌊p^.014⌋`, so `log(2M)≪E`. Now two of h,u,v have product `≪p^{2/3}`. According to the pair, t must divide one of
+
+    b′p+4a h u²,       a p+4b′ h v²,       a u+b′ v.
+
+All are positive, with at most `O(1+E/log p)` prime divisors above T. Summing over the pairs and w costs `p^{2/3+5·.014+o(1)}`, below `p^{.75·.99}`. Finally §3's polynomial argument ensures a projected ratio at wrapped distance at most c whenever `H_0>0`, independently of the valuation budget. Its sign forces (7.1) with vector some multiple of w of sup norm at most `c ‖w‖∞`. ∎
+
+**Scope.** These bounds do not show every supplied level fails; the entire expected polylog number of winners fits in the exceptions. No p-average. They show why just supplying a higher-order direction even with an honest, growing reserve cannot give a uniform small-variation proof on this progression. A multivariable polynomial in the same box cannot give positive correlation there either: expanding any monomial against the divisor polynomial and averaging over all characters picks exactly the projection in (7.1) for negative D. F1–4 remain as in §5, except the new parity choice in §6; the large-p supply and exception bounds make no finite claim about the panels.
+
+## 8. Upper control and an actual simultaneous payment
+
+**Folding lemma.** Let t be prime `3 mod 4`, r positive in symbol generating G, D negative as in §3. For each `q^e || D` write the log of `[q]` to base `[r]` up to sign as `0≤a≤(m−1)/2`. Choose either `d=a` or `d=m/2−a` (a fold). Require the sum of the e on folded factors to be even. Then
+
+    c ≤ Σ floor(e d).
+
+More precisely one may count only roots of odd *combined* multiplicity on the open interval `0<x<1/2` of the factors `sin(2π(e+1)d x)/sin(2π d x)`, removing common zeros **within** each ratio first and treating `d=0` as the constant `e+1`.
+
+*Proof.* At `x=j/m` a fold changes the symmetric character sum by `(-1)^{ej}`; these changes cancel. Between successive nonzero samples with opposite signs the continuous product must have an odd-multiplicity zero. In each factor with `d>0` the interior roots are simple after removal and number `⌈(e+1)d⌉−⌈d⌉ = floor(e d)` since d is integral or half-integral. Endpoint zeros do not enter. This bounds c without enumerating the support `N_i` (though a small sum of distances can also make a direct signed combination easy). ∎
+
+**Selected test (EVIDENCE, single engine; same command as §5).** To test actual necessity of simultaneous axes at one fixed negative D, I searched `p=4AD−t` with the §6 bases, starting with small primes t having joint product A of full order and varying odd D, looking for a turn but no payment omitting any one axis. This is postselection, not a frequency assertion; the replay checks only the example. Take
+
+    p=1776294679009 ≡ 529 mod 840,   t=227,    X=A D,
+    A=917301,    D=484109=17·28477.
+
+Here `[A]` has order 113. Logs for 17 and 28477 are respectively 55 and 56 modulo sign; both fold, to `3/2,1/2`. Thus **one turn suffices**, paid by the four reserves together, each used once. Indeed `17 A + 28477 = 68822 t`. The 81 vectors in `[-1,1]^4` give only `(1,1,1,1)` and its reversal for (7.1) at this D. This is the box on `3,7,11²,19²`; it is not the unrestricted divisor box on the prime factors, nor is the pair asserted unique on this t. This checks the mechanism at b=1, **not** in the asymptotic band of §6.
+
+**Decision.** The problem is now selecting a rare level before knowing the signed pair. A further generator or a better sign interpolant cannot work on the bulk of either **power-scale** §6 band. But §6 actually supplies generators at `T=(log p)^64` with `R≍(log p)^.64` and `b≍log log p`; neither argument of §7 controls this band. There the unallocated part `X/R` can have far more divisors than t. The sharper next test would be to use its actual private factors to control the turn count at those levels, not assume a generic sign bound, or merely invert (7.1) to another divisor problem. No lower bound on the number of these factors is implied by the order sieve.
