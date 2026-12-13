@@ -43,7 +43,7 @@ Checked in detail:
   j<10H of p²+4q (resp. p²+8q) avoiding S, 73 and the §3 primes has all prime powers in lcm(1..10H) ⇒ p≡1 (j) ⇒ j|293 (resp.
   j|585): T=q impossible there, so (§2) all marked rows are strict records. ✓
 * Interlopers in the window: y≥p²/(4W) and y≤(1+o(1))p²/(4H) ⇒ W≥(1−o(1))H; T≥3q ⇒ G≥(3−o(1))16qH/p³ > (12/5)16qH/p³ ⇒ T=2q;
-  W≤(6/5+o(1))H<2L ⇒ j∤-free case gives j|585, d|146, W bounded (contradiction), else W=j=L, d=1. **All lifts covered**,
+  W≤(6/5+o(1))H<2L ⇒ a label with no prime from S gives j|585, d|146, W bounded (contradiction), else W=j=L, d=1. **All lifts covered**,
   including d∈{2,73,146}. Note the d=2 lift of each marked row exists (X,Y both even) but has W=2L, budget ≈p²/(8L) < window, and
   larger G — consistent with the proof (and visible as interleaved `T=26, d=2` records in the 242617369 tail). ✓
 * Simultaneous z99 prefix/drops and §3 multiplicity: lcm(1..H)|M; z99 needs only p≡π mod 4·lcm(1..H)², p>H, log p≪H; drop
