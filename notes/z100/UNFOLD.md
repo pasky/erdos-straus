@@ -4,9 +4,9 @@ For that slice union U_s, the ℓ-generic points x(2), x(1/2) and x(3) lie in th
 The x(2) case is **prior**: `NONCONG_LIFTS.md` §5 Thm 2.6(b,c). The x(3) case and the self-similar form U1 are clean specialisations; the U-to-Type-II transformation is already in `POINTWISE_MORDELL17.md` §§5.
 For the **full** seven ET families the slice statements are **false**: (Q) = II2 boxes cover x(2), x(6) at 11, x(2) at 13 and x(3) at 17 at level 1 (§3a).
 The round-1 "PC_ℓ refuted" consequence is withdrawn as a statement about ET. Round 2 (§7) found no forcing mechanism; the lane is retired (NULL).
-Label: PROVED (elementary; U1–U2 for K_s only); CERTIFIED-small (level-1 II2 controls, hand-checked and by script)
+Label: PROVED (elementary; U1–U2 for K_s only); CERTIFIED (level-1 II2 controls, hand-checked and by script); EVIDENCE (§7 finite panels, Python and independent Astra checks)
 Scope: Fixed-slice classes II1 ∪ I4 on the ℓ-generic line, for odd primes ℓ ≥ 11 under the stated residue hypotheses. The success test of §2 is for odd primes p ≡ 1 (4) only. Nothing about the full ET failure set, all-seven finite menus, composites in general, or ES at any n.
-Review: cross-model Astra round 1 `data/z100/xreview/REVIEW_UNFOLD_ASTRA.md` (120ae55bd; target b8e4cffce: "major scope repair required"; repairs applied; its ET "Prop 1.6" citation is not used: Prop 1.6 is the odd-square vanishing, the parametrisations are §2 Props 2.2–2.3, 2.6–2.7 and the seven-class list is Prop 1.9, per `sources/lit2026/audit-elsholtz-tao-1107.1010.txt`). Astra supplement through R2b `data/z100/xreview/REVIEW_UNFOLD_R2_ASTRA.md` (df530da36; target c4b16febb..42891777f: accept fixed-slice scope, P1–P3 as algebra with P2 as corrected, both size bounds and the exact bridge; accept retirement/NULL; required withdrawals applied in §7).
+Review: cross-model Astra round 1 `data/z100/xreview/REVIEW_UNFOLD_ASTRA.md` (120ae55bd; target b8e4cffce: "major scope repair required"; repairs applied; its ET "Prop 1.6" citation is not used: Prop 1.6 is the odd-square vanishing, the parametrisations are §2 Props 2.2–2.3, 2.6–2.7 and the seven-class list is Prop 1.9, per `sources/lit2026/audit-elsholtz-tao-1107.1010.txt`). Astra supplement through R2b `data/z100/xreview/REVIEW_UNFOLD_R2_ASTRA.md` (df530da36; target c4b16febb..42891777f: accept fixed-slice scope, P1–P3 as algebra with P2 as corrected, both size bounds and the exact bridge; accept retirement/NULL; required withdrawals applied in §7). Citation corrected in 5de72eb46; final consistency addendum be574c937 on a91ca6b6f, scope edits applied.
 Triage: NULL (at most a scoped B1 remark: the x(3) extension of `NONCONG_LIFTS` Thm 2.6; nothing for STATUS/FRONTIER)
 STATUS delta: none
 
@@ -65,7 +65,7 @@ Round 1's "the points 2 and 6 are never covered" is therefore true for slices, b
 
 **Consequence (fixed slice lists only).** For any fixed finite list of II1/I4 classes, Dirichlet gives infinitely many primes they miss in the class x(2) mod lcm(840·11, moduli): not one prime missed by all lists, and nothing about all-seven menus.
 
-## 3a. Exact controls against the full seven families (CERTIFIED-small; hand-verified; `scripts/z100_unfold_pq.py`)
+## 3a. Exact controls against the full seven families (CERTIFIED; hand-verified; `scripts/z100_unfold_pq.py`)
 Each row is a direct II2 = (Q) hit: 4ad | f+1, g = f/ℓ | 4a²d+1, box −4a²d (mod f) ≡ 1 (mod g) and ≡ ν (mod ℓ).
 
 | ℓ | ν | (a,d,f) | −4a²d mod f | checks |
@@ -117,17 +117,17 @@ Raw outputs: `data/z100/unfold/round1_outputs.txt`.
 
 **Kept (elementary, as reviewed).**
 * *k = 3 joint test.* If both §2 tests fail at k = 3, then every prime factor of A₃ and B₃ coprime to 3 is ≡ 1 (3). This concerns the §2 tests, not the actual least-denominator window: at p = 73, B₃ = 55 admits (1,5).
-* *Window size bounds* (necessary conditions on a hit; loose upper bounds, not attained maxima; the quadratic scale is prior, ET Lemma 2.8):
+* *Window size bounds* (necessary conditions on a hit; upper bounds, not claimed sharp; the quadratic scale is prior, ET Lemma 2.8):
   * Type II: k ≤ u+v ≤ uv+1 ≤ A_k + 1, hence k ≤ (p+4)/3.
   * Type I: with u ≤ v, u+v = kt and d = B_k/(uv), f := 4udt − p satisfies fv = pu + t. Hence f ≥ 1, t(4u−1) ≤ 2p and k ≤ (p+1)(2p+1)/4 + 1 (slightly above p²/2).
 * *P1–P3 (identities only).* Take positive x, y with x² + 1 = py² (from the least unit of norm −1 in ℤ[√p]; x even, y odd), x = 2x′, and positive j ≡ 3 (4). Then window k = jy² has B_k = (j(x²+1)+1)/4, in particular 3x′² + 1 at j = 3.
   * P2 as corrected: complementary Type I pairs uv = B_k with k | u+v are impossible (they would give (2u)² ≡ −1 mod k), so a Type I hit needs the proper cofactor B_k/(uv) > 1.
-  * Modulo y², u² ≡ x′² holds with signs ±x′ chosen independently on each prime-power factor of y².
+  * For local complementary pairs uv = B_k with y² | u+v, u² ≡ x′² modulo y² holds with signs ±x′ chosen independently on each prime-power factor of y².
 * *Finite panels only:*
   * **Cross pairs.** `z100_unfold_cross.py 600` covers primes 5 ≤ p ≤ 600, p ≡ 1 (4), 3 ≤ k ≤ (p+4)/3, k ≡ 3 (4) and gcd(u,v) = 1. Of 445 windows with a cross pair (u | A_k, v | B_k, k | u+v), 147 have no same-k Type I/II hit (first (37, 11)). So cross existence does not imply a same-k hit on this panel. Nothing is tested about other indices or other identities.
   * **Pell windows.** `z100_unfold_pellsize.py 20000`: among the 1125 primes p ≡ 1 (4) up to 2·10⁴, **1053 fail** the necessary test 3y₀² ≤ (p+1)(2p+1)/4 + 1 for the least y₀. The next odd power has y₁ = y₀(4py₀² − 3) ≥ 4p − 3, so all higher odd powers fail too. For those 1053 inputs, no window k = jy² of the orbit can carry a hit. The 72 passing inputs (25 with y = 1) are not analysed. No density statement is claimed.
 
 ## 8. Decision: retire UNFOLD (NULL)
-No forcing mechanism was found for ordinary ES at a fixed prime. Profinite compression holds only for the slice sub-menu, and the cross merge has no identity. The Pell windows give only identities, plus the finite size panel.
+No forcing mechanism was found for ordinary ES at a fixed prime. Profinite compression holds only for the slice sub-menu, and no cross-merge identity was found. The Pell windows give only identities, plus the finite size panel.
 
 **Exact bridge (for the record).** For odd primes p ≡ 1 (4), ES(p) ⇔ there exist positive integers k ≡ 3 (4) and u, v with gcd(u,v) = 1 such that uv | N and k | u+v for one N ∈ {A_k, B_k}. Hits satisfy k ≤ (p+4)/3 (Type II) or k ≤ (p+1)(2p+1)/4 + 1 (Type I). These cutoffs make a finite search; they are not a lower bound.
