@@ -121,7 +121,23 @@ def tower():
             print('D, starts, gap, E, missing', D, starts, gap, E, missing)
 
 
+def joint():
+    # One specified cyclic group, no search over primes or windows.
+    k, m = 103, 51
+    assert pow(2, m, k) == 1 and len({pow(2, j, k) for j in range(m)}) == m
+    T = range(-16, 29, 4)
+    F = {(x+g) % m for x in T for g in (2, 3, 4)}
+    M = {(x-y+g) % m for x in T for y in T for g in (-1, 0, 1)}
+    single = {(u*x+g) % m for x in T for u in (-1, 0, 1) for g in (-1, 0, 1)}
+    square = {(u*x+g) % m for x in T for u in (0, 1, 2) for g in (2, 3, 4)}
+    assert set(range(m))-M == {2, 49} and F | M == set(range(m))
+    assert 33 not in single | square and 33 == 28+1-(-4)
+    assert 49 in F-M and 33 in M-F
+    print('joint: fall, mixed, union, mixed-only witness', len(F), len(M), len(F | M), 33)
+
+
 def main():
+    joint()
     tower()
     for p in (20521, 118801, 21169, 52369):
         rows = list(cells(p))
