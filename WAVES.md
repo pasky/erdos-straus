@@ -11,6 +11,15 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z103 (2026-12-13 UTC): joint Fourier tests and characteristic-two traces
+`+` PROVED (`notes/z103/FOURIER.md` §§1–6, finite Fourier analysis; Dirichlet for prescribed families): isolated projective rows strengthen the z99 simultaneous Gram bound and separate at 8089. For any b, a hitting subbox on 20b prime axes can still pass every strengthened block test on ≤b axes.
+`+` PROVED (`FOURIER` §§7–10, Dirichlet for the families): genuine separations between the stated relaxations at two programmed hard primes, including one needing simultaneous translations at even projective size. Both have simpler complementary hits, and the uniform certificate in §10 reduces to signed energy on one window. Exact Python checks with Opus replays (coverage in note).
+`−` PROVED (`FOURIER` §§11–13): after all proper tests pass, any hit is a coprime complementary pair detected by odd occupancy in a Sylow-2 fibre. Thus any strict joint gain on whole windows alone needs II₁ (absent at 3361, CERTIFIED §11, Python and independent Opus check). Subboxes and local gains are not excluded.
+`+` PROVED (`FOURIER` §§14–15): a characteristic-two trace detects strict subbox hits as a polynomial. CERTIFIED (§15, Python and independent Opus counts): its four global XOR totals vanish together at 2521 despite hits.
+`−` PROVED (`FOURIER` §§16–17): the same coprime split colliding on reciprocal A and I levels forces the classical p+1 line. Off it, the stated common-factor Frobenius test needs ≥3 distinct hits, at least one per level, to improve on both separate tests (supply absent at 3361 by §15).
+`→` No argument forces a nonzero coefficient at each prime. ES open.
+`R` Six Opus hostile reviews `data/z103/xreview/REVIEW_*` through §17, R3a optional equivalence withdrawn in R3b. Opus consistency audit: `data/z103/xreview/EXPORT_OPUS.md`.
+
 ### z102 (2026-12-13 UTC): payment on the record path and signed rotations
 `+` PROVED (`notes/z102/RECORD.md` §§1–4,7–8,10): reduced charge ≤3 pays; every lift-one row of minimum attainable determinant is a strict record; the terminal record is unique. Relative to the z99 sterile point, Linnik and fixed-AP PNT, any finite paid/unpaid word occurs consecutively on a single nonminimal shell for infinitely many hard primes of least nonresidue 73.
 `+` PROVED (`RECORD` §§11–13, same inputs plus Weil and linear sieve): even the stricter path of fresh inverse-slope maxima can have `≫log p/log log p` consecutive unpaid then paid steps meeting at the first payment. EVIDENCE (§10, C++ and Opus checks): a fresh payment at every one of the 506923 hard primes through 300M.
