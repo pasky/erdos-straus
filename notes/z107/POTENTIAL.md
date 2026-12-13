@@ -10,7 +10,8 @@ Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly 
 Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, Opus R3 same-engine replay only) stronger separations at 21841. No general source theorem.
 Fourth attack: PROVED (rel. classical PNT in AP with Page term, Siegel, Mertens, divisor bound, Bonferroni; Vaughan only for solubility control) on infinitely many hard primes a width jump with arbitrary signed binary donor products has no nonword output, and even mixing chains at that level requires an already word-soluble level. Not an exclusion of general valuation mixing.
 Extension: PROVED (rel. §9 inputs) the already-soluble-level obstruction also holds for any fixed bound on odd charge parts, with unlimited exponents on the products (§12).
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8–11 cross-model (`dbe3bbd95:data/z107/xreview/REVIEW_POTENTIAL_R4_OPUS.md`, ACCEPT on cf4dcefd0; dominant terms and structure checked, not every constant re-derived); §12 none
+Last attack: PROVED (rel. divisor bound) outside a sparse exceptional set actual two-chain exits have a scale gap even without any restriction on odd factors (§13); not an all-level or pointwise obstruction.
+Review: cross-model Opus, files under `data/z107/xreview/`: §§1–2 `REVIEW_POTENTIAL_OPUS.md` (ACCEPT on 03f9e83ef with link fix applied); §§3–5 `REVIEW_POTENTIAL_R2_OPUS.md` (ACCEPT on f36f7b496; replay scopes in §5); §§6–7 `REVIEW_POTENTIAL_R3_OPUS.md` (ACCEPT on 9a380d0d5); §§8–11 `REVIEW_POTENTIAL_R4_OPUS.md` (ACCEPT on cf4dcefd0; O2 corrected on integration); §12 `REVIEW_POTENTIAL_R5_OPUS.md` (ACCEPT on 3ae85c546). R4 and R5 check structure and dominant terms, not every constant. §13 none.
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -395,3 +396,65 @@ This reproduces the middle estimate, with `τ(E+c)=E^{o(1)}` choices of m. For `
 **Generators from one slot.** For `p∤z₀`, `2z₀/p=E/p` with `E=2^i R>p`, R odd and `R≤C`. As in §11 the other two slots give a reduced ratio `b/(2^{i−1} c)` with `bc|pR`, and `E−p | b+2^{i−1}c`. Replace p inside b or c by E; the right hand side is then one of boundedly many positive integers of polynomial size, costing `X^{o(1)}` choices for p. For `p|z₀`, write `2z₀/p=E=2^i R`. Bounded E is again harmless. At `i≥2` the same ratio calculation gives `E−1 | 2Rb+c` when `p∤E−1`. With `bc|pR` this is either bounded or `E−1|Up+V`, `1≤U,V≤C₀`. When `p|E−1`, instead `(E−1)/p | 2Rb+c` with `bc|R`, costing boundedly many p per E. In the affine case §9 as modified forces `E−1|U+V` for `i≤t`, hence bounded E. For larger i, `gcd(E−1,M)≤U+V`; after cancelling any common coefficient factors, (9) costs `≪_C w(E−1)/(E−1)` relative to `XV/M`, besides rounding, through i=T. Beyond T use `O_C(X/E+1)`. These are negligible as before. This proves both sign exclusions, and hence the extension. ∎
 
 The obstruction is local to these **positive-phase primary levels**. Neither §12 nor §8 forces any chain to exist. For a direct proof one would still have to secure the old word supply, use growing odd charges or leave these anchors entirely.
+
+## 13. Last attack: can unbounded odd charges force the pair?
+
+Return to **two actual chain rows**, one on each side, `pQ` divided by `pS` as in §6, now without imposing any restriction on prime factors of the two prices. A necessary joint divisibility turns out to make even this growing supply sparse over a whole interval of scales. We count the pair itself, not just primary levels or prime supports. This argument does not use the sieve.
+
+**Scale gap (PROVED relative to the elementary divisor bound).** For `X<p≤2X`, `U≥2`, all but
+
+```
+              O( X (log X)²/U^{1/4} + X^{.97+o(1)} )                      (11)
+```
+
+hard primes satisfy the following: every such paying pair has either
+
+```
+        h≤X^.05 and S<U,           or          h>X^.05 and S>X^.01.
+```
+
+Thus for example `U=(log X)^16` leaves `o(X/log X)` exceptional primes. On the thin primes constructed in §12 one can instead take `U=exp(t³)`, `t=⌈64 log log X⌉`, and lose only a negligible fraction of those primes. This is a restriction on *where* to force a payment, not a way to turn an almost-all fact into a pointwise proof.
+
+**The joint price.** Suppose `h≤X^.05` and `S≥U`. We need only the following consequences, with S even and `h>1` odd:
+
+```
+     h|pS−1,      j|pS+1,       S|pj+1,       S|(ph+1)² .                (12)
+```
+
+The first is the neutral sign, the next two come from the second chain equation, and the last follows from the actual price: (7) gives `4S | a Q²` with `aQ=ph+1`. The crucial fact is that a large part of S then occurs **simultaneously** at both levels with the same residue. Write
+
+```
+       g=∏_{q^e || S} q^{⌈e/2⌉},     D=S/g,      B=(pS+1)/j.
+```
+
+Then `D|g`, `g|ph+1`, `j≡h mod g` and `B h≡1 mod g`. Also `h≠j` since h is odd and divides `pS−1`. We count all configurations (12) in the sense of bounding their projection to p. All integers in the count have polynomial size since `S≤(ph+1)²`.
+
+**Short-factor counts.** At fixed `h,S,F`, where F stands for j or B, p is in one class modulo `S h F`: use the opposite signs at h and F, and additionally `p≡−1/j` or `p≡−B mod S`. These moduli are pairwise coprime by (12), in particular `(h,F)=1` by oddness. The count costs `O(X/(S h F)+1)`. Regardless of cutoffs on F, summing the first term over both choices, h and S, costs `O(X(log X)²/U^{1/4})`. Indeed at each S we have `F≡h mod g, F≠h` or `Fh≡1 mod g, Fh>1`. At least one of h,F is `≥√g`; hold the other fixed and sum reciprocals in the prescribed residue class from `√g` on, getting `O(1/√g + (log X)/g)`. Sum harmonically in the other variable, then use `g≥√S` and sum `S^{-5/4}`.
+
+If `g≤X^.4` take the smaller F, at most `√(2XS+1)`. At fixed h,g and `D|g` this leaves `O(√X)` choices by the progression modulo g since `S≤g²`. Rounding therefore costs `X^{.95+o(1)}` in total. For `g>X^.4` write
+
+```
+              ph+1=g m,          j=h+g n,          B h=1+g l.
+```
+
+Here n and l are positive since `g>h` and `h>1`. If `min(n,l)≤X^.9/g`, take the corresponding F in the short-factor count. There are at most `2 X^.9/g` choices per h,g,D even when `g>X^.9` (then none); the rounding cost is again `X^{.95+o(1)}`.
+
+**Long factors: switch to the overflow quotient.** Multiplying `j B=pS+1` by h gives
+
+```
+            b = mD−nl > 0,          bg = hl+n+D .                       (13)
+```
+
+Since `B≡−p mod S`, we have `l≡−m mod D`. Also `n≡−hl mod D` by `D|g`. Consequently `D|hm²−b`. Importantly this last dividend cannot vanish. If `D>hm` then `n≥hm` and `l≥D−m`, contradicting `nl<mD` for `h≥3`. Thus `D≤hm` and `b<mD≤hm²`.
+
+Both factors now exceed `X^.9/g`, so `nl<mD≪XhD/g` gives `max(n,l)≪X^.1 hD`. From (13) and `D≤g`,
+
+```
+                    b≪X^.1 h²,        m≪X^.6 h.
+```
+
+At fixed h,m,b there are only `X^{o(1)}` choices of D by the nonzero dividend just proved, then `X^{o(1)}` choices of n,l by `nl=mD−b`. Equation (13) fixes g, hence p. This costs `≪X^{.7+o(1)} Σ_{h≤X^.05} h³ ≤ X^{.9+o(1)}`. This completes the small-h part without a bound on S other than that forced by payment.
+
+**Large h, modest S.** For `h>X^.05`, `S≤X^.01`, repeat §10's first column, now at every integer S. In `h≤X^.7` each of `Q+S` and `Sa+1` is available for divisor switching. The estimate there is `O(X S log X/X^.05)+X^{.85+o(1)}` per S since `h>2S`; summation costs `X^{.97+o(1)}`. For `h>X^.7`, the bounds on r and k there give `X^{.6+o(1)} S³` per S or less. This proves (11).
+
+**Final scope.** The overflow argument uses the legitimate price and both actual inverse congruences, not just the signs of two factors or a formal valuation cancellation. It does not cover synthesizing S without the second row, or exclude jumps in either surviving scale range. In particular neither the supply of a new positive pair nor a globally successful descent has been established. No ES conclusion.
