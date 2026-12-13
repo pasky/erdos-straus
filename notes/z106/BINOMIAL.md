@@ -1,7 +1,7 @@
 ## §0
 Result: On a pair of integral factorials a common negative top carry pays Type I, and a nearby downward valuation step with negative complement pays Type II; all rescalings by factors of (p−1)/4 collapse to one gcd at each eligible pair of edges. Label: PROVED (elementary implications); EVIDENCE (finite tests, one engine)
 Scope: A sufficient condition on integer factorials of a prescribed prime p ≡ 1 mod 24; no universal carry supply or ES claim.
-Review: none
+Review: cross-model Opus at 20507b466 (`4951facf7:data/z106/xreview/REVIEW_BINOMIAL_OPUS.md`, R1 hypothesis clarified below, including converse strip check); subsequent work unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -33,7 +33,7 @@ No coprimality of c and d was assumed: each divides A_a, hence their product div
 
 are positive integers. The first two reciprocals sum to j/B_b, giving exactly 4/p. This cross-window use is not multiplying an A-only factor by a B-only factor (`notes/z100/UNFOLD.md` §§2,7). It is joint divisibility of a specific determinant.
 
-**Finite range for the adverse test.** In (2), j≥3 and if c=3 then j≥7 since kj=12d+1. From kj=4cd+1≤c(p+k)+1 we have k≤(cp+1)/(j−c)<p (for c=2 use j≡7 mod 8 by kj≡1 mod 8 and k≡7 mod 8). Also j≤c+(cp+1)/k<p since k≥3 and for c=3, k≥7. Thus enumerating k<p, d|A_a and the three c, reconstructing j and checking d>ab is exhaustive. For general a,b the condition K|A_a², without the strip, still pays by (3); our issue is *forcing* a covered entry, not checking one.
+**Finite range for the adverse test.** In (2), j≥3 and if c=3 then j≡11 mod 12 since k≡11 mod 12 and kj=12d+1. From kj=4cd+1≤c(p+k)+1 we have k≤(cp+1)/(j−c)<p (for c=2 use j≡7 mod 8 by kj≡1 mod 8 and k≡7 mod 8). Also j≤c+(cp+1)/k<p since k≥3 and for c=3, k≥7. Thus enumerating k<p, d|A_a and the three c, reconstructing j and checking d>ab is exhaustive. For general a,b the condition K|A_a², without the strip, still pays by (3); our issue is *forcing* a covered entry, not checking one.
 
 ## 2. Use the falling steps of the same integer
 
@@ -47,7 +47,7 @@ These are again integers through index p−1, by (1). For ℓ∤pR and L=ℓ^e w
     Δv_ℓ(Y_t(w)) ≥ e    iff L | pt−R,
     Δv_ℓ(Y_t(w)) ≤ −e   iff L | t.                               (4)
 
-These are exact because the respective numerator and denominator of the last ratio cannot both contain ℓ. Thus not only a common *rise*, but a rise and a *fall*, give information on ordinary ES at this p. Set a=wi, b=wt and d=wL. A rise of X at i gives d|A. For each such rise consider these necessary conditions under joint failure:
+These are exact because the respective numerator and denominator of the last ratio cannot both contain ℓ. Thus not only a common *rise*, but a rise and a *fall*, give information on ordinary ES at this p. Set a=wi, b=wt and d=wL. A rise of X at i gives d|A. For each such rise consider these necessary conditions if neither (3) nor (6) pays at any of the indicated cells (in particular if ES(p) fails):
 
 * (+) If χ_p(L)=−1 then **no rise** of the indicated size in Y at 1≤t<L/(wi).
 * (−) If χ_p(A/d)=−1 then **no fall** of the indicated size in Y at
@@ -76,7 +76,7 @@ These are integers, both in [1,k−1]: the first from jA−B_b, b₊≤d, k>a an
 
     h ≡ pc mod k.                                                 (7)
 
-At joint failure **c≥4** by the §1 payment proof (which only needs c≤3, not d>ab once c is known). If χ_p(A)=+1 then **h≥4** too. In (7) the common multiplier p cannot be adjusted from cell to cell. These restrictions do not bound how close a different jump comes to its own threshold. For the falling branch the test also uses *positive* L when χ_p(A)=−1. Merely computing total valuations on whole prefixes loses (4).
+If neither (3) nor (6) pays at these cells (in particular if ES(p) fails), **c≥4** by the §1 payment proof. If χ_p(A)=+1 then **h≥4** too. In fact the two inequalities under these sign conditions also follow from emptiness of the respective strips: for (+) one must check the converse *with the negative sign*. If c≤3 then d/(ab₊)=(4−1/a−1/b₊)/c. For c=1 this is ≥2. For c=2 the sign forces k,j≡7 mod 8 so a,b₊≥2, giving ≥3/2. For c=3 similarly k,j≡11 mod 12 give a,b₊≥3, hence ≥10/9. Thus d>ab₊, exactly the (+) inequality. For (−), h≤3 gives (5) directly and the finite bound places the index in range. In (7) the common multiplier p cannot be adjusted from cell to cell. These restrictions do not bound how close a different jump comes to its own threshold. For the falling branch the test also uses *positive* L when χ_p(A)=−1. Merely computing total valuations on whole prefixes loses (4).
 
 **Collapse across all scales (elementary).** Despite the family of factorials the physical endpoints of a scaled success are forced *before* selecting w. More precisely, for a given prime power L coprime to p:
 
@@ -89,14 +89,14 @@ The first assertion tests *both first carries*, not the sign of a product of poo
 
 Replay `(ulimit -v 600000; timeout 30 uv run --offline --no-project python -B scripts/z106_binomial.py)`. EVIDENCE, one Python engine. For the four controls below `cells` trial-divides A over 1≤a≤P and reconstructs every qualifying index: (+) uses §1's enumeration; (−) uses the least residue h of −A/d modulo k (h=k impossible). The tests below count (2) only for the rise, not every possible K|A². A **raw power** means w=1 and d a prime power, i.e. *all* its levels line up without rescaling, not just some individual level. Scaled powers use (4) with w arbitrary.
 
-|p|all (2)|raw power +|coprime (d,P)=1 +|scaled power +|raw power either|a scaled power fall (a,b,d,w,h)|
+|p|all (2)|raw power +|coprime (d,P)=1 +|scaled power +|raw power either|first scaled edge (a fall here), (a,b,d,w,h)|
 |--:|--:|--:|--:|--:|--:|:--|
 |20521|5|0|2|2|2|(3,472,59,1,1)|
 |118801|12|0|0|3|1|(15,504,7,1,3)|
 |21169|1|0|1|0|2|(9,152,19,1,1)|
 |52369|11|0|3|0|0|(12,279,9,3,1)|
 
-Thus the raw power top strip fails even allowing *all* lengths. At 21169 the sole (2) has a=8, b=43 and d=1325=25·53: no individual prime power does its job, even with scaling. At 52369 the two raw edge tests fail together; the scaled fall has R=4364, i=4, t=93, L=3. In the unscaled table d=9 loses the level 3 because 3|P. The scaled test counts exactly the remaining factor 3, with w=3 at both endpoints. At 2521 the fall (6,28,4,2,2) has A=636 and H=8, so H∤A; the squared budget is material.
+Thus the raw power top strip fails even allowing *all* lengths. Conversely Opus found no scaled fall at 241 and 1201 (R1 review; replay by filtering `cells(p)` on `r[0]=='-' and r[-1]`). At 21169 the sole (2) has a=8, b=43 and d=1325=25·53: no individual prime power does its job, even with scaling. At 52369 the two raw edge tests fail together; the scaled fall has R=4364, i=4, t=93, L=3. In the unscaled table d=9 loses the level 3 because 3|P. The scaled test counts exactly the remaining factor 3, with w=3 at both endpoints. At 2521 the fall (6,28,4,2,2) has A=636 and H=8, so H∤A; the squared budget is material.
 
 |screen (`data/z58/screens`)|result / scope|
 |:--|:--|
@@ -105,6 +105,6 @@ Thus the raw power top strip fails even allowing *all* lengths. At 21169 the sol
 |F3 composite zeros|No inference about the 285 composites (including 105 and 4545); the column integrality proof uses p prime and the signs use reciprocity at that prime.|
 |F4 restricted zeros|All 14 (★) zeros, all 30 of 38 𝔊* zeros in scope, 193,2521,66529,3361,5101441 and the four PC misses of `notes/z84/SUMPROD_EXPAND.md` §5 pass a scaled power test with (3) or (6) checked. This does not claim either single line.|
 
-**Screen and gap (Assessment).** B1: unbounded actual factorials and w, not fixed menus. B2 remains: (7) involves exact classes at the moving k. B3/B6: no lower bound from a power-sized count or average over p. B4: no coset saturation or reuse of private factors; endpoint divisibility is indispensable. B5 and numerator tests above. Compare `Z62_INVERSE.md` §§2–3 and `Z62_INVERSEF.md` §§2–3: negative factors alone do not control a class. Unlike `notes/z91/AMPLIFY.md` §§13–21 these are not mod-p moments or a free translation of a carry table. Unlike `notes/z93/CRITICAL.md` §§6–10 there is no assumption of a run of marked rows near a global minimum, or descent with one complement held fixed. Neither the finite profiles nor cross pairs of `notes/z100/UNFOLD.md` §§2,7 give these aligned valuations.
+**Screen and gap (Assessment).** B1: unbounded actual factorials and w, not fixed menus. B2 remains: (7) involves exact classes at the moving k. Once (4) is applied the factorials so far are bookkeeping for divisibility; none of their integrality alone forces a step in the stipulated range. B3/B6: no lower bound from a power-sized count or average over p. B4: no coset saturation or reuse of private factors; endpoint divisibility is indispensable. B5 and numerator tests above. Compare `Z62_INVERSE.md` §§2–3 and `Z62_INVERSEF.md` §§2–3: negative factors alone do not control a class. Unlike `notes/z91/AMPLIFY.md` §§13–21 these are not mod-p moments or a free translation of a carry table. Unlike `notes/z93/CRITICAL.md` §§6–10 there is no assumption of a run of marked rows near a global minimum, or descent with one complement held fixed. Neither the finite profiles nor cross pairs of `notes/z100/UNFOLD.md` §§2,7 give these aligned valuations.
 
 An incompatibility of the two avoidance conditions in §2 for every fixed Mordell-class prime would give ordinary ES there by (3)/(6), hence all primes by the known easy classes, and then all n by scaling. **Missing:** a reason the two strips cannot both stay empty for all w,L. Individual valuation size and the character at p do not supply one. A falsifier for this proposed intermediate target is a single hard prime with no scaled power edge in either orientation; the raw and one-sided substitutes are already false. Next attack if steered: use the simultaneous rise/fall intervals across *different* rows of a shared ℓ-adic tower, testing whether forced avoidance at one scale forces a sign-changing cofactor at another, rather than counting a repeated factor twice.
