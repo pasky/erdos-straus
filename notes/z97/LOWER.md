@@ -1,7 +1,7 @@
 ## §0
 Result: Same-period primitive windings with nonunit source and defect ≤K could pay at most X^{8/9+ε} K^{4/3} joint-failure primes in (X,2X] up to constants, and a direct Type I first-crossing rule fails. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
 Scope: Pointwise auxiliary counts and tests, no positive lower bound for ES or (★). §7 is purely asymptotic (astronomically large inputs).
-Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); Opus ACCEPT §11 at `b6b20645d` with frequency correction applied (`data/z97/xreview/REVIEW_LOWER_R1C_OPUS.md` at `d8d317007`); Opus ACCEPT §12 at `b4471860f` (`data/z97/xreview/REVIEW_LOWER_R2_OPUS.md` at `27093e258`); §13 onward unreviewed
+Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); Opus ACCEPT §11 at `b6b20645d` with frequency correction applied (`data/z97/xreview/REVIEW_LOWER_R1C_OPUS.md` at `d8d317007`); Opus ACCEPT §12 at `b4471860f` (`data/z97/xreview/REVIEW_LOWER_R2_OPUS.md` at `27093e258`); §§13–14 at `694bdc64d` accepted in `data/z97/xreview/REVIEW_LOWER_R2B_OPUS.md` (`f1f29b76a`).
 Triage: NULL
 STATUS delta: none
 
@@ -429,7 +429,7 @@ The congruence is not equality by §12.2. Therefore some `B_s≫(Y/k)^{1/3}`. Fi
 
     4^{-s} ∏_{i≠s} B_i^{i−s} − k.                                           (21)
 
-This numerator has size `X^{O(1)}`. Crucially it is **nonzero**. Otherwise `a C₁/(c U)= k (4m)^s` over the rationals. For s=0 this is §12.2's impossible equality. For s≥1, `a C₁=4m k c U (4m)^{s−1}` implies `C₁` is divisible by `4k c²v U` and so `a=m/(cv)` is divisible by k, impossible. For s≤−1, `kU=4v a² C₁ (4m)^{−s−1}`; `(va,k)=1` gives `v a²|U|cva`, so `a|c`, impossible because `a>1` and `(a,c)=1`. This is the one place where a unit source could escape the argument.
+This numerator has size `X^{O(1)}`. Crucially it is **nonzero**. Otherwise `a C₁/(c U)= k (4m)^s` over the rationals. For s=0 this is §12.2's impossible equality. For s≥1, `a C₁=4m k c U (4m)^{s−1}` implies `C₁` is divisible by `4k c²v U` and so `a=m/(cv)` is divisible by k, impossible. For s≤−1, `kU=4v a² C₁ (4m)^{−s−1}`; `(va,k)=1` gives `v a²|U|cva`, so `a|c`, impossible because `a>1` and `(a,c)=1`. Here a unit source could escape the argument: for a=1 even the s≤−2 identity is not excluded by this step. The bound (19) assumes a>1.
 
 The divisor bound on (21) gives `X^{o(1)}` choices of d, hence of m, then another such factor for all factorizations. For each fixed label, `p≡−U/C₁ mod d` costs at most `O(1+X/Y)` integers. By (20), both `Y^{2/3}` and `X/Y^{1/3}` are `≪X^{8/9}`; sum dyads and k to obtain (19).
 
@@ -451,7 +451,7 @@ Indeed `F|xy` implies `F|S` by the displayed identity, and if `F|S` then `xy/F=(
 
 **Sharp failed trial.** Minimize the *negative-symbol* F among first crossings `1≤k<p`. Does a minimizer pay, perhaps after rechoosing the pair with the very same F? No, even on a hard U failure. At `p=3361` (§11.4), `k=182, B=803` gives `S=3543, F=17, S mod F=7`. In the whole range `1≤F≤17` the nonresidues modulo p are just `11,13,17`. The possible smaller factors `q≡3 mod 4` of `p²+4F` are respectively `{3,15}`, `{11}`, `{3,39,163,2119}`. Only the last q at F=17 gives `S=(q+(p²+4F)/q+2p)/4<2p` (the cut `k<p`). Dropping that cut actually **repairs** this example: `q=39` gives `S=74103=17·4359`, satisfying (20a). But the repair fails at the hard J failure `p=2521`. The minimum with `1≤k<p` is `F=19` at `k=460,B=1171`. Even without the k cut the only smaller factors `q≡3 mod 4` at this F are `7,1099`; both yield `S≡17 mod 19`. Thus going to all orientations at the minimum does not always pay. Returning to 3361, at a later actual first crossing `k=3184, B=4565, F=55` one has `S=6545=119F`, so `(x,y)=(990,5555)` and (20a) pays. This is a falsifier, not a census or a new family. J succeeds at 3361 and U at 2521, so this is not a refutation conditional on simultaneous J,U failure.
 
-Two-example replay (one engine; EVIDENCE for the finite check):
+Two-example replay (CERTIFIED for the 3361/2521 calculations, exact Python and independent Opus replay, R2b §4):
 
     ulimit -v 6000000
     timeout 10 uv run --offline --no-project python -B - <<'PY'
