@@ -11,6 +11,14 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z97 (2026-12-13 UTC): integer error shells and relative traces
+`+` PROVED (`notes/z97/LOWER.md` §§2–4, rel. §0 inputs): at every sufficiently large hard prime, each signed error shell of (3) has `≫_b B log³p` distinct ordered inverse pairs for `B=⌊p^b⌋`, `2/3<b<1`. These are **nonzero** errors. PROVED (§11, elementary): tests J,U and a grouped signed comparison together detect full Type II; no lower bound for the signed dual under joint J,U failure.
+`+` PROVED (`notes/z97/RECIPROCITY.md` §§3,6,9, supply rel. Lean-checked Dirichlet GRH and linear sieve; unrefereed, deduction not formalized): a relative trace sign-variation test pays an actual pair with sufficient reserves. Full generation is available; separately, at log-power levels one can force clusters with three negative prime marks per row.
+`−` PROVED (`RECIPROCITY` §§7,10, elementary counts; supply comparison as above): even enlarged reserve boxes miss at almost all supplied power-band levels. The §9 cluster can be chosen to require a large cofactor split at every completion after `1/X`. Neither theorem excludes rare winning levels.
+`−` PROVED (`LOWER` §13, elementary): (19) bounds primes with simultaneous J,U failure **and** a successful nonunit small-defect winding, not all failures. Assessment (`RECIPROCITY` §§12–16): a variable-endpoint interval can pay the last rounding but is not forced.
+`→` No pointwise lower bound for solutions, no change of headline targets. ES open.
+`R` Ten Opus hostile reports on Astra work (`data/z97/xreview/REVIEW_*`). Opus export audit `data/z97/xreview/EXPORT_OPUS.md`, R1 applied.
+
 ### z96 (2026-12-13 UTC): signed transfers and donor induction
 `+` PROVED (`notes/z96/SIGNS.md` §§2,7–8, rel. signed valuations and colour): from a two-negative donor at prime p≡1 (4), conorm similarity requires Type II, but preserving the ratio of the two negative slots requires a Type I donor. CERTIFIED (§§3,7, independent Opus replays): minimum similarity index 316608 at 3361; a two-sided ratio exchange pays at 16267729 after both one-sided tests miss.
 `+` PROVED (`notes/z96/CONV.md` §5 elementary; §7 rel. Burgess for a small nonresidue): an exact common-translation criterion for Type I at primes p≡1 (4); on large hard primes, simultaneous first roundings with negative content and prescribed determinant bits. Not exact divisibility.
