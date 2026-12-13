@@ -85,7 +85,44 @@ def replay(p, row):
     return u, v, z
 
 
+def tower():
+    p, k, q = 302445361, 103, 131
+    assert p % 840 == 1 and all(map(prime, (p, k, q)))
+    a, A = (k+1)//4, (p+k)//4
+    assert gcd(p//4, a) == 2 and A % q**2 == 0 and A % q**3
+    assert pow(p, (k-1)//2, k) == k-1
+    table = {}
+    for w in factors(gcd(p//4, a)):
+        for r in (1, 2):
+            d = w*q**r
+            c = -pow(4*d, -1, k) % k
+            h = -p*pow(4*d, -1, k) % k
+            assert (a+c*d) % k == (A+h*d) % k == 0
+            b1, b2 = (a+c*d)//k, (A+h*d)//k
+            assert (p*b1-p//4) % d == b2 % d == 0
+            assert min(c,h) > 3
+            table[w,r] = (c,h)
+    assert table[1,1][0]+table[1,2][1] == k and (p+q) % k == 0
+    y, z = A*(p+q)//k, p*A*(p+q)//(k*q)
+    assert 4*A*y*z == p*(A*y+A*z+y*z)
+    print('mixed', table, (A,y,z))
+    m = (k-1)//2
+    powers = [pow(q,v,k) for v in range(m)]
+    assert len(set(powers)) == m and pow(q,m,k) == 1
+    D = powers.index(2)
+    starts = sorted((g+2)*D % m for g in range(3))
+    gap = max(y-x for x,y in zip(starts, starts[1:]+[m+starts[0]]))
+    for E in range(1, gap+1):
+        missing = [v for v in range(m) if not any(
+            (4*2**g*pow(q,r,k))%k == powers[v]
+            for g in range(3) for r in range(1,E+1))]
+        assert bool(missing) == (E < gap)
+        if E >= gap-1:
+            print('D, starts, gap, E, missing', D, starts, gap, E, missing)
+
+
 def main():
+    tower()
     for p in (20521, 118801, 21169, 52369):
         rows = list(cells(p))
         up = [r for r in rows if r[0] == '+']
@@ -97,6 +134,10 @@ def main():
         print('  first scaled', row, replay(p, row))
         if p in (20521, 21169):
             print('  all rises', up)
+        if p == 52369:
+            scaled = [r for r in rows if r[-1]]
+            assert len(scaled) == 3 and {4*r[1]-1 for r in scaled} == {47, 255}
+            print('  all scaled', scaled)
     seen = set()
     for name in ('star_prime_zeros', 'gstar_zeros', 'r8_zeros_1e10'):
         path = Path('data/z58/screens') / (name+'.txt')

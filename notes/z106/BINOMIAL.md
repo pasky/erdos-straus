@@ -1,6 +1,7 @@
 ## §0
 Result: On a pair of integral factorials a common negative top carry pays Type I, and a nearby downward valuation step with negative complement pays Type II; all rescalings by factors of (p−1)/4 collapse to one gcd at each eligible pair of edges. Label: PROVED (elementary implications); EVIDENCE (finite tests, one engine)
-Scope: A sufficient condition on integer factorials of a prescribed prime p ≡ 1 mod 24; no universal carry supply or ES claim.
+R1b: A dyadically scaled tower at one window has a sharp fall threshold G, achievable at G∼(k−1)/(2(z+2)) with 2^z∥(k+1)/4 and z unbounded. Label: PROVED (threshold elementary; family rel. Dirichlet; supply limitation rel. Brun–Titchmarsh and PNT in fixed progressions). Mixed off-strip example and adverse scan: EVIDENCE (one engine each).
+Scope: Sufficient conditions on integer factorials of a prescribed prime p ≡ 1 mod 24; G is sharp only for the specified tower at that window, not for other funded tests or ES. No universal carry supply.
 Review: cross-model Opus at 20507b466 (`4951facf7:data/z106/xreview/REVIEW_BINOMIAL_OPUS.md`, R1 hypothesis clarified below, including converse strip check); subsequent work unreviewed
 Triage: NULL
 STATUS delta: none
@@ -107,4 +108,81 @@ Thus the raw power top strip fails even allowing *all* lengths. Conversely Opus 
 
 **Screen and gap (Assessment).** B1: unbounded actual factorials and w, not fixed menus. B2 remains: (7) involves exact classes at the moving k. Once (4) is applied the factorials so far are bookkeeping for divisibility; none of their integrality alone forces a step in the stipulated range. B3/B6: no lower bound from a power-sized count or average over p. B4: no coset saturation or reuse of private factors; endpoint divisibility is indispensable. B5 and numerator tests above. Compare `Z62_INVERSE.md` §§2–3 and `Z62_INVERSEF.md` §§2–3: negative factors alone do not control a class. Unlike `notes/z91/AMPLIFY.md` §§13–21 these are not mod-p moments or a free translation of a carry table. Unlike `notes/z93/CRITICAL.md` §§6–10 there is no assumption of a run of marked rows near a global minimum, or descent with one complement held fixed. Neither the finite profiles nor cross pairs of `notes/z100/UNFOLD.md` §§2,7 give these aligned valuations.
 
-An incompatibility of the two avoidance conditions in §2 for every fixed Mordell-class prime would give ordinary ES there by (3)/(6), hence all primes by the known easy classes, and then all n by scaling. **Missing:** a reason the two strips cannot both stay empty for all w,L. Individual valuation size and the character at p do not supply one. A falsifier for this proposed intermediate target is a single hard prime with no scaled power edge in either orientation; the raw and one-sided substitutes are already false. Next attack if steered: use the simultaneous rise/fall intervals across *different* rows of a shared ℓ-adic tower, testing whether forced avoidance at one scale forces a sign-changing cofactor at another, rather than counting a repeated factor twice.
+An incompatibility of the two avoidance conditions in §2 for every fixed Mordell-class prime would give ordinary ES there by (3)/(6), hence all primes by the known easy classes, and then all n by scaling. **Missing:** a reason the two strips cannot both stay empty for all w,L. Individual valuation size and the character at p do not supply one. A falsifier for this proposed intermediate target is a single hard prime with no scaled power edge in either orientation; the raw and one-sided substitutes are already false. R1b tests the shared tower in §§4–6.
+
+## 4. Shared prime-power tower: phase lock
+
+Fix a≤P, k=4a−1. For w|gcd(P,a), ℓ∤p(P/w) and L=ℓ^r|A/w, retain *all* r from 1 to the available valuation. At d=wL let c(d),h(d) be the two charges of (7), whether or not the respective signs permit a strip test. These are determined at once by
+
+    4d c(d) ≡ −1,    4d h(d) ≡ −p   (mod k),    0<c(d),h(d)<k.
+
+In particular raising the tower multiplies both by the same ℓ-inverse, not by independent digits. A small h gives the physical falling endpoint b=(A+h d)/k. Different charges times d give *different* b. Even when the same b occurs at two scales this is only one possible payment, as the collapse in §2 warned.
+
+**A genuine coupled exit outside both strips.** If c(d₁)+h(d₂)=k, then k|p d₁+d₂. Divide d₁,d₂ by their common gcd to get u,v; k still divides pu+v as k is coprime to A. Now uv|A since u,v are coprime divisors. With N=pA the denominators are
+
+    A,  N(pu+v)/(kpu),  N(pu+v)/(kv).                              (8)
+
+This is the standard divisor-ratio test, *not* a new classification. Within one tower it only uses the difference of the exponents after cancellation. A near equality or a large order by itself does not give it.
+
+At p=302445361, k=103, a=26, ℓ=131, one has A=75611366, v_ℓ(A)=2, gcd(P,a)=2. Here is the full tower at this ℓ and a, including every rescaling:
+
+    w      r       c       h
+    1      1      80      26
+    1      2      47      23
+    2      1      40      13
+    2      2      75      63
+
+Neither strip fires there, but **80+23=103**, giving u=1,v=131 in (8). This does not need 131² in the final denominator budget. It is not a failure of the global edge target: other towers or other windows may pay. The table illustrates precisely what one loses by just looking for a single small charge.
+
+## 5. Force a scaled strip, not just a mixed solution
+
+Here is a forcing result that uses the successive *falling* indices in Y, all tied to one X-rise at each allowed scaling. Its scope is narrower than forcing (8) or arbitrary divisor-ratio coverage, in that it produces an actual (5) with a specified prime base. Compare the full signed-budget tests in `notes/z83/ES_JUGULAR.md` §2 (order and available negative letters) and `notes/z84/BUDGET_MULTI.md` §§2–3. There is no claim of beating those tests for ordinary ES. The intended gain is to avoid assuming either a complete orbit or any specified discrete logarithm of p.
+
+**Threshold.** Let k be prime, 7 mod 24, a=(k+1)/4≤P, m=(k−1)/2. Put 2^z∥a (z≥1). Take p as before, with
+
+    (p/k)=−1,     2^z | P,     ℓ>k prime generating QR modulo k,
+    E=v_ℓ(A)≥1,   D=log_ℓ 2 mod k  (in the order-m group).
+
+Define G as the largest circular gap in the set of starts
+
+    {(g+2)D mod m : 0≤g≤z+1}                                      (9)
+
+(singleton gap m). If E≥G, then **a scaled fall (5) occurs at this a on this ℓ-tower**. More precisely G is the exact threshold for covering every possible phase of −p with these dyadic scalings. When gcd(P,a)=2^z these are *all* scalings for this tower. We prove sharpness with actual hard primes below.
+
+Indeed ℓ∤P since ℓ|P+a and ℓ>a. Reciprocity gives χ_p(ℓ)=(ℓ/k)=+1, so there is no (+) strip at any of its powers. Also χ_p(A)=(k/p)=−1; thus **every** d=2^u ℓ^r, 0≤u≤z and 1≤r≤E has the required complementary sign in (5). The only possible h≤3 are 1 and 2 since (3/k)=−1. A fall occurs exactly when
+
+    −p ≡ 4·2^g ℓ^r mod k,      0≤g≤z+1,  1≤r≤E.                   (10)
+
+For g≤z take w=2^g,h=1; for g=z+1 take w=2^z,h=2. Conversely every h=2 step with u<z just duplicates h=1 at the next w. To check the required Y endpoint, (10) gives k|A+hd, hence b=(A+hd)/k is integral and divisible by d, giving (4),(5) at t=b/w with t<p by §2. There is no use of virtual powers beyond E. Since −p is a square modulo k, its logarithm is in the union of the positive intervals of length E following the starts (9) exactly in case (10). These cover the circle iff E≥G. Each different pair (g,r) gives a different hd, since ℓ is odd. This uses all the candidate Y endpoints, not a simultaneous funding of their product. In particular with w=1 alone there are at most 2E phases; the dyadic shifts affect actual eligibility.
+
+**Unbounded sharp families (rel. Dirichlet).** Even with z→∞ one can attain
+
+    G = (1+o(1)) m/(z+2),                                        (11)
+
+matching the elementary counting lower bound for this test. For each integer z≥1 choose a sufficiently large prime k with
+
+    k≡2^{z+2}−1 mod 2^{z+3},       k≡1 mod 105.
+
+Then k≡7 mod 24, 2^z∥a, (a,105)=1. Let n=ord_k(2); n≥log₂(k+1), n|m. As the generator ℓ varies, D runs through (m/n)b with b a reduced residue mod n: use a fixed generator and lift units from n to m by CRT. Every such generator is realized by primes ℓ>k. Choose b so b/n is within 1/(z+2)^4 of 1/(z+2). For each fixed z and all sufficiently large n this is possible by inclusion-exclusion: an interval of length n/(z+2)^4 contains φ(n)/(z+2)^4+O(2^{ω(n)}) units, positive eventually (e.g. φ(n)≥n/2^{ω(n)}, 4^{ω(n)}=n^{o(1)} by ω(n)!≤n). Now (z+1)D<m and G=max(D,m−(z+1)D), giving (11) upon choosing k in this order as z grows.
+
+For any E≥1 and any desired phase v mod m, impose −p≡ℓ^v mod k, p≡−k+4ℓ^E mod ℓ^{E+1}, p≡1 mod lcm(840,2^{z+2}) and p≡2 mod every odd prime dividing a. These are compatible unit classes at pairwise coprime moduli. Dirichlet supplies infinitely many p with exactly the specified E, gcd(P,a)=2^z and all hypotheses. Thus a gap at E=G−1>0 is a **real** missed tower for these primes, not an abstract bad character list. Conversely at E=G one can pick a phase missed by w=1 if 2G<m, and force a nontrivially scaled hit. For z large one can even choose a phase requiring the *last* exponent at a start followed by a maximal gap (the next start itself has shortest strictly positive distance G from the set of starts). This statement concerns (5) alone, not mixed exits, other prime towers, or absence of ES.
+
+**Limits.** This does not manufacture a tower at a prescribed prime. In fact (11) still asks for log A≥E log ℓ and the construction chooses p after k and ℓ for sharpness, not in the fixed-p implication. The small charge 2 is paid using the forced 2 in A; this is precisely where the 8-control in §3 breaks. The F1–F4 and B1–6 screens of §3 apply. In particular, discrete-log intervals are used only with all their actual representative powers present, not as a proxy for the unbounded subgroup.
+
+## 6. R1b stress, scope and remaining test
+
+**Threshold vs ordinary payment.** At k=103, ℓ=131 as in §4, D=16, m=51, z=1. The starts are 13,32,48, so G=19. At E=18 only phase 32 is missed. At E=19 it requires r=19, g=2, i.e. the scaled w=2 and h=2. These phases can be realized by the same CRT proof as in §5 (a=26, odd part coprime to 105). Yet at E=18, phase 32, (8) already pays: 32≡−16−3 mod 51, so −p≡1/(2ℓ³), d₁=2ℓ⁴, d₂=ℓ. This prevents reading the sharp strip threshold as a necessary ES threshold, even restricting to the same tower. The Python replay in §3 now checks the §4 example and enumerates (10) at these parameters.
+
+**Adversarial search (EVIDENCE, single C++ engine; no new census proposed).** Sought a hard prime defeating *both* scaled strips on every tower; no candidate from the following test. Independent in the sign calculation from the Python implementation, but not a second range replay. Each d|A with d/gcd(d,a) a nontrivial prime power is eligible, by §2. For multiplier s=1,2,3 test k|4sd+1 or k|A/d+s. By the signed converse in §2 these are exactly the two edges after requiring (s/k)=1: always for s=1, k≡7 mod 8 for 2, k≡2 mod 3 for 3. Indeed the sign of d or A/d in the corresponding orientation is −(s/k), from the divisibility itself. No extra sign test is needed. The scan stops on a candidate or after the hard primes through the argument; it does not count successes. Memory: 2 bytes per integer for a divisor sieve (largest run about 1 GB) plus a single row's divisors.
+
+    (ulimit -v 1350000; exe=$(mktemp /tmp/z106_R1b.XXXXXX) &&
+      timeout 20 g++ -O3 -Wall -Wextra -std=c++17 scripts/z106_binomial_adverse.cpp -o "$exe" &&
+      timeout 30 "$exe" 500000000)
+
+**Self-attack on supply of the §5 sufficient threshold.** In fact positive lower relative density among primes can miss *every* instance of E≥G in §5. This says nothing against actual falls at E<G. Take a sufficiently large fixed B, M=840 times the product of primes ≤B, and restrict to primes p≡1 mod M. Thus (p/k)=−1 requires k>B. Put F(k)=⌈(k−1)/(2(log₂ k+2))⌉ with log₂ here base two. A threshold success at p≤X requires E≥G≥F(k)≥4 and
+
+    ℓ^{F(k)} | p+k,     k<ℓ,     ℓ^{F(k)} ≤ A < X.
+
+Consequently k=O(log X), since F(k) log k ≫ k. When ℓ^{F(k)}≤X^{1/3}, the two residue requirements on p give one unit class modulo Mℓ^{F(k)}. By Brun–Titchmarsh for sufficiently large X depending on B this costs at most 4X/(φ(M)φ(ℓ^{F(k)}) log X). The sum of 1/φ(ℓ^{F(k)}) over k>B and ℓ>k tends to zero with B, by comparison with 2∑_{k>B}∑_{n>k} n^{-4}. For the larger powers count integers, at most X^{2/3}+1 per pair and O(X^{1/4} log X) pairs. The fixed-progression PNT therefore leaves a positive fraction of the progression without any such tower. This average only limits an auxiliary sufficient hypothesis; it does not enter the pointwise forcing proof or select a specific exceptional prime. As a finite control, 52369's scaled hits in §3 (all three from `cells`) use only k=47 and 255, outside §5.
+
+**Remaining bridge.** All three exits (3), (6), (8) are integral and sufficient for ordinary ES. The tower calculation has not forced *any* of their hypotheses at an arbitrary hard prime. The shared ℓ-adic digits do real work for the restricted strip problem, but after (4) they are rotations at one fixed k; a missing large-scale input is to make the phases from different k interact, or to force a much shorter inhabited interval than the worst-case G. One specific adverse test for a next pivot: on the same negative k collect the actual positive prime powers of A and ask whether their translated intervals cover the QR phases *jointly* when no single tower does. Do not equate such coverage with ordinary ES or extrapolate from the finite stress.
