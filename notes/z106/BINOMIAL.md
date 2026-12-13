@@ -1,7 +1,8 @@
 ## §0
 Result: On a pair of integral factorials a common negative top carry pays Type I, and a nearby downward valuation step with negative complement pays Type II; all rescalings by factors of (p−1)/4 collapse to one gcd at each eligible pair of edges. Label: PROVED (elementary implications); EVIDENCE (finite tests, one engine)
 R1b: A dyadically scaled tower at one window has a sharp fall threshold G, achievable at G∼(k−1)/(2(z+2)) with 2^z∥(k+1)/4 and z unbounded. Label: PROVED (threshold elementary; family rel. Dirichlet; supply limitation rel. Brun–Titchmarsh and PNT in fixed progressions). Mixed off-strip example and adverse scan: EVIDENCE (one engine each).
-Scope: Sufficient conditions on integer factorials of a prescribed prime p ≡ 1 mod 24; G is sharp only for the specified tower at that window, not for other funded tests or ES. No universal carry supply.
+Final: At one window the joint fall and mixed masks can cover all phases while neither alone does; the fall-size bound under mixed failure is asymptotically attained even under joint failure. Label: PROVED (elementary sets, planted families rel. Dirichlet).
+Scope: Sufficient conditions on integer factorials of a prescribed prime p ≡ 1 mod 24; G and the joined masks concern only specified towers at that window, not all funded tests or ES. No universal carry supply.
 Review: cross-model Opus at 20507b466 (`4951facf7:data/z106/xreview/REVIEW_BINOMIAL_OPUS.md`, R1 hypothesis clarified below, including converse strip check); subsequent work unreviewed
 Triage: NULL
 STATUS delta: none
@@ -185,4 +186,32 @@ For any E≥1 and any desired phase v mod m, impose −p≡ℓ^v mod k, p≡−k
 
 Consequently k=O(log X), since F(k) log k ≫ k. When ℓ^{F(k)}≤X^{1/3}, the two residue requirements on p give one unit class modulo Mℓ^{F(k)}. By Brun–Titchmarsh for sufficiently large X depending on B this costs at most 4X/(φ(M)φ(ℓ^{F(k)}) log X). The sum of 1/φ(ℓ^{F(k)}) over k>B and ℓ>k tends to zero with B, by comparison with 2∑_{k>B}∑_{n>k} n^{-4}. For the larger powers count integers, at most X^{2/3}+1 per pair and O(X^{1/4} log X) pairs. The fixed-progression PNT therefore leaves a positive fraction of the progression without any such tower. This average only limits an auxiliary sufficient hypothesis; it does not enter the pointwise forcing proof or select a specific exceptional prime. As a finite control, 52369's scaled hits in §3 (all three from `cells`) use only k=47 and 255, outside §5.
 
-**Remaining bridge.** All three exits (3), (6), (8) are integral and sufficient for ordinary ES. The tower calculation has not forced *any* of their hypotheses at an arbitrary hard prime. The shared ℓ-adic digits do real work for the restricted strip problem, but after (4) they are rotations at one fixed k; a missing large-scale input is to make the phases from different k interact, or to force a much shorter inhabited interval than the worst-case G. One specific adverse test for a next pivot: on the same negative k collect the actual positive prime powers of A and ask whether their translated intervals cover the QR phases *jointly* when no single tower does. Do not equate such coverage with ordinary ES or extrapolate from the finite stress.
+**Remaining bridge.** All three exits (3), (6), (8) are integral and sufficient for ordinary ES. The tower calculation has not forced *any* of their hypotheses at an arbitrary hard prime. The shared ℓ-adic digits do real work for the restricted strip problem, but after (4) they are rotations at one fixed k; a missing large-scale input is to make the phases from different k interact, or to force a much shorter inhabited interval than the worst-case G. §7 tests joining distinct towers at the same k.
+
+## 7. Final: two masks at a single window
+
+Use the k,a,z,m,P hypotheses of §5, in particular (p/k)=−1 and 2^z|P. Put Q=QR mod k, v=−p mod k in Q. Take **distinct actual primes** ℓ>k dividing A with residues in Q (no generator hypothesis now). Let T⊂Q consist of their nontrivial powers through the paid exponents, i.e. ℓ^r for **positive** r≤v_ℓ(A), including residue 1 if it occurs. For S⊆Q write [i,j]S for its union of translates by 2^g, i≤g≤j. Consider only the following two masks:
+
+    D=[0,z]T,       F=4[0,z+1]T,       M=D/D=[−z,z](T/T).
+
+F is exactly the union of the dyadically scaled (5) phases by (10), and M exactly the phases in (8) from these d₁,d₂. Ratios are valid even with overlapping prime support by the gcd cancellation in (8). No (+) at these powers by their positive signs. Thus v∈F∪M suffices. **Joint** failure says vD∩D=∅ and v∉F. There is no third independent test from equality of residues at the two ends of (8): it is the ratio condition itself.
+
+**Restriction and its price.** If the mixed test fails, then
+
+    |F| ≤ (z+2)|D|/(z+1) ≤ m(z+2)/(2(z+1)).                      (12)
+
+Indeed each new translate adds weakly fewer elements than the previous one: translate the previous union by 2 and compare. Also vD and D are disjoint. This is pigeonhole, not an independent divisor supply theorem (compare `notes/z84/SUMPROD_EXPAND.md` §§3–4). In particular full F already implies full M: for any x∈T, both x and 2x belong to D so F⊂8x M.
+
+**The extra exclusion v∉F can still decide a case.** Use k=103, z=1, and write exponents to base 2 in Q (order 51). Take twelve different primes with exponent labels T={−16,−12,…,28} in steps of four, all at depth one. Then
+
+    F=T+{2,3,4},             M={−44,−40,…,44}+{−1,0,1} mod 51.
+
+F has size 36 and M misses exactly ±2, both in F. Thus these actual tower data force a payment whatever the phase, though neither mask alone covers. For example phase −2 needs F among the two. Phase 33 needs M and genuinely uses **distinct** towers: 33=28+1−(−4). Even allowing the bare dyadic factors, 33 is absent from {0,±x}+{−1,0,1} and {0,x,2x}+{2,3,4} for each x∈T. These include the mixed tests and (6) with H dividing (2ℓ)² of each single selected tower. No assertion about unrelated factors or general ES at this window. Replay these finite set operations only: `(ulimit -v 600000; timeout 12 uv run --offline --no-project python -B -c 'from scripts.z106_binomial import joint; joint()')`.
+
+**Joint failure does not lower the asymptotic size bound (12).** For fixed z use the growing k of §5, n=ord_k 2→∞, R=2z+2, s=⌊n/R⌋. In each coset of ⟨2⟩ in Q choose a representative (1 in the identity coset), multiplied for T by the powers
+
+    2^{z+Rj},    2≤j≤s−3.          Choose v=2^{3z+3}.
+
+F misses v: in the identity coset the first exponent is 2R+z+2>3z+3 and the last is below n. For M only same-coset differences could pay v, and those have exponents Ri+δ with |i|≤s−5 and |δ|≤z. Their absolute values are below n−(3z+3), and 3z+3≡z+1 mod R is impossible. Yet the F intervals are disjoint in each coset, giving |F|/m=(s−4)(z+2)/n→(z+2)/(2(z+1)). This is sharp for the **two specified masks**, not for products of more letters.
+
+**Realization and gap.** For either design choose one prime ℓ>k per label by Dirichlet and require p≡−k+4ℓ mod ℓ² simultaneously. Combine with the §5 CRT for −p=v, prescribing p≡1 mod lcm(840,2^{z+3}) so v₂(A)=z (at k=103 use odd part 13 of a). Dirichlet gives hard primes realizing the selected towers at exactly depth one and every indicated phase; the residual cofactor is not controlled. The finite comparison is therefore not a claim that one can vary v after factoring a fixed p. Conversely neither joint mask is forced to cover at an arbitrary prescribed p. Even full union needs m≤(z+2)|T|+(2z+1)|T|²; equal residues do not increase |T|. The decisive missing step remains to force the actual v into a paid set at **some** k, not just to bound that set's possible size. The §3 screens still apply; no p-average or extra census.
