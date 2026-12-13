@@ -1,7 +1,7 @@
 ## §0
-Result: Common-divisor grouping gives a lossless Type II test with two short divisor charts; a growing winding gives an integral payment on a restricted family but does not force positivity at an arbitrary prime. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
+Result: Same-period primitive windings with nonunit source and defect ≤K could pay at most X^{8/9+ε} K^{4/3} joint-failure primes in (X,2X] up to constants, and a direct Type I first-crossing rule fails. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
 Scope: Pointwise auxiliary counts and tests, no positive lower bound for ES or (★). §7 is purely asymptotic (astronomically large inputs).
-Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); Opus ACCEPT §11 at `b6b20645d` with frequency correction applied (`data/z97/xreview/REVIEW_LOWER_R1C_OPUS.md` at `d8d317007`); §12 onward unreviewed
+Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); Opus ACCEPT §11 at `b6b20645d` with frequency correction applied (`data/z97/xreview/REVIEW_LOWER_R1C_OPUS.md` at `d8d317007`); Opus ACCEPT §12 at `b4471860f` (`data/z97/xreview/REVIEW_LOWER_R2_OPUS.md` at `27093e258`); §13 onward unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -364,7 +364,7 @@ At k=2, v is odd and `(2/d)=1` requires `2|c` since `d=4cv−1`; at k=4 integral
 
     4/p=1/(p X)+1/(a v ((a+b)/k))+1/(b v ((a+b)/k)).
 
-At k=3 every negative d in (17) satisfies this hypothesis: `(3/d)=1` and `d≡3 mod 4` imply `d≡−1 mod 3`, hence `3|c` since `3∤va`. This is a true integral payment, but no new universality assertion: it falls inside the known B test (`notes/z91/HEIGHT.md` §8); e.g. if `B=(3p+1)/4` is prime in the hard classes, all divisors are 1 mod 3 and the required sum cannot occur. There is no reason from just the sign for a general k to divide a+b.
+At k=3 every negative row of (17) **with j′=1** satisfies this hypothesis: `(3/d)=1` and `d≡3 mod 4` imply `d≡−1 mod 3`, hence `3|c` since `3∤va`. This is a true integral payment, but no new universality assertion: it falls inside the known B test (`notes/z91/HEIGHT.md` §8); e.g. if `B=(3p+1)/4` is prime in the hard classes, all divisors are 1 mod 3 and the required sum cannot occur. There is no reason from just the sign for a general k to divide a+b.
 
 ### 12.2. Non-native collision using the same d
 
@@ -384,7 +384,7 @@ Concretely the original row has `b=(a²−1)z−a`, `j′=4z`, giving
 
     p=(a³−a−1)z−a².
 
-The new (11) letters are `U=a+1, W=az−1, C₁=a, V=(a−1)/4` and **the paying window is `j=z+1`**, not z. The identity gives ES on this family for every integer `a>1, a≡1 mod 4, z≥1`, regardless of primality, using the denominators of §2. For p prime, joint J,U failure would force `z+1>P` and `(a²−1)/4>P`. No novelty claim for this parametric family: fixed a gives a single ordinary Type II progression. The attempted application to the open signed mass fails for a stronger reason. The source row has `C=c² k v`, `M₀=cv` and hence `C/M₀²=4`, whereas any rectangle record in §11 has `C/M²≤33/32` and `M≤M₀`. This particular adjacent-shift rescue can **never** come from those grouped off-center records.
+The new (11) letters are `U=a+1, W=az−1, C₁=a, V=(a−1)/4` and **the paying window is `j=z+1`**, not z. The identity gives ES on this family for every integer `a>1, a≡1 mod 4, z≥1`, regardless of primality, using the denominators of §2. The source is primitive as in (17) iff `(a,z)=1`, since `(a,4c)=1` and ab is odd. For p prime, joint J,U failure would force `z+1>P` and `(a²−1)/4>P`. No novelty claim for this parametric family: fixed a gives a single ordinary Type II progression. The attempted application to the open signed mass fails for a stronger reason. The source row has `C=c² k v`, `M₀=cv` and hence `C/M₀²=4`, whereas any rectangle record in §11 has `C/M²≤33/32` and `M≤M₀`. This particular adjacent-shift rescue can **never** come from those grouped off-center records.
 
 ### 12.3. Growing winding repairs the support problem
 
@@ -403,8 +403,78 @@ Then b and p are positive and `4vab=4p+4z`. There is an **actual** payment
 
     C₁=a,   U=v(a+1),   W=az−v,   V=(a−1)/(4v),   j=z+v.
 
-Indeed `U+W=aj`, `4UVW=p+j`, and `4U V C₁−1=d`. This uses the same d even though the window has shifted by v. It proves ES on the displayed integer family, regardless of primality, using §2. For a prime, if the original J and U both fail, the payment still works, necessarily with `z+v>P` and `UV=(a²−1)/4>P`. No priority or coverage claim for the family; the identity can also be found by prescribing the output letters.
+Indeed `U+W=aj`, `4UVW=p+j`, and `4U V C₁−1=d`. This uses the same d even though the window has shifted by v. It proves ES on the displayed integer family, regardless of primality, using §2. The source is primitive as in (17) iff v is odd and `(a,z)=1`: a,b are odd and `(a,4c)=1`, so `(a,b)=(a,z)`. Neither condition is needed for the payment. For a prime, if the original J and U both fail, the payment still works, necessarily with `z+v>P` and `UV=(a²−1)/4>P`. No priority or coverage claim for the family; the identity can also be found by prescribing the output letters.
 
-Unlike §12.2 the source is compatible with **all the size cuts** of the open test. For instance let `V=1`, `v→∞` through `1 mod 4`, `z=a²+1`. Then `p≡1 mod 4`, `p∼a⁵`, `P∼a^{5/3}`, `(a,b)=1`, `vab` odd. The noncentral record has `M=cv`, `n=4c=4(a+1)`, `C=Mn`, `g=4Mb−1`; `n≤P` and `M≥n` eventually, `d,g≤4pP`. Its three unrounded ratios in (16) are `z, va/4, vb/4`, all greater than `P+1`, and the two *paying* short-chart parameters `z+v, UV` are also larger than P. The source sign is negative by the k=4 calculation (Jacobi even at composite p). This is only an illustration of the inequalities, not proof of primes or joint failures on this sequence. The actual error is at a quarter of a turn, not arbitrarily small: the denominator of t is 4. Thus a direct payment need not come from the large Fejér peak of the source record.
+Unlike §12.2 the source is compatible with **all the size cuts** of the open test. For instance let `V=1`, `v→∞` through `1 mod 4`, `z=a²+1`. Then `p≡1 mod 4`, `p∼a⁵`, `P∼a^{5/3}`, `(a,b)=1`, `vab` odd. The noncentral record has `M=cv`, `n=4c=4(a+1)`, `C=Mn`, `g=4Mb−1`; `n≤P` and `M≥n` eventually, `d,g≤4pP`. Its three unrounded ratios in (16) are `z, va/4, vb/4`, all greater than `P+1`, and the two *paying* short-chart parameters `z+v, UV` are also larger than P. The source sign is negative by the k=4 calculation (Jacobi even at composite p). The full unrounded inequalities hold for `v≥1025` on this progression (`a≥4101`, p already of order `10¹⁸`): the binding comparison is `va/4=a(a−1)/16>a^{5/3}+2>P+1`, verified by cubing at 4101 then dividing through by `a^{5/3}` for monotonicity. Opus R2 §5 reports a prime member at `v=69` (`p=1630787653849`, EVIDENCE, below this threshold). This illustrates the inequalities, not any joint failures on this sequence. The actual error is at a quarter of a turn, not arbitrarily small: the denominator of t is 4. Thus a direct payment need not come from the large Fejér peak of the source record.
 
 **Screens and gap.** F1 still excludes negative d at odd squares. F2 the defect-k arithmetic and `4cva−1` are for numerator 4; no transfer to 8. F3 the displayed identities give solutions without prime assumptions when their positive integer hypotheses hold; no coverage of all composites. F4 the joint branch is not exercised by the reviewed finite range, and no new scan was made. These exact payments leave the issue of forcing a row; in particular I have no strict lower bound under joint failure. A remaining direction is to force a supply in (17) admitting more general windings of (18), beyond the special E=1 family. At present no reason is known why even one such source must exist at a prescribed surviving prime.
+
+## 13. R2b: does the unrestricted winding have a source?
+
+**A quantitative reason to switch constructions (PROVED, elementary + divisor bound).** Let `X<p≤2X`, with J and U both failing at §11's cut. Count p having *any* successful collision (18) from a primitive row (17) with `a>1` and `2≤k≤K`, with no restriction on winding or location of the source. For `2≤K≤X` their number is
+
+    ≪_ε X^{8/9+ε} K^{4/3}.                                                  (19)
+
+In particular forcing such a source with `K=X^η`, `0<η<1/12`, would itself imply a power saving for **joint J,U failure**, not just for ES failure. This does not refute that possibility: the intersection might even be empty. It is not a bound for joint failure unless such a forcing step is actually proved. The point is to test how much breadth is bought by opening up all windings of §12.3, not to assert failure of ES by a density argument.
+
+*Proof.* Write `m=acv=U C₁ V` and `d=4m−1`. A payment (18) gives `W=(C₁p+U)/d` and `j=(U+W)/C₁`. By J and U failure, `j, UV, WV > P`. Since `4UVW=p+j` and `j≤U+W≤2UVW`, we have `UVW≤p/2`. Moreover `C₁=(U+W)/j≤p/(P+1)²` because `U,W≤p/(2(P+1))`. Thus
+
+    X^{1/3}<m≪X^{4/3}.                                                       (20)
+
+Fix k and take `Y≤m<2Y`. Spread the prime factors of m with multiplicity over a 3-by-3 array of positive integers, with row products `a,c,v` and column products `U,C₁,V` (for each prime match the two lists of its copies in any order). Give the rows exponents `+1,−1,0` and columns `−1,+1,0`. Let `B_i` be the product of entries whose exponents add to i. Then `∏_{i=−2}^2 B_i=m`, and
+
+    a C₁/(c U) = ∏ B_i^i,    B₂² B₁ ≡ k B_{−2}² B_{−1} mod d.
+
+The congruence is not equality by §12.2. Therefore some `B_s≫(Y/k)^{1/3}`. Fix its index s and the other four products; there are `≪_ε Y^{2/3+ε} k^{1/3}` possibilities by their product bound. Modulo d substitute `B_s=(4∏_{i≠s}B_i)^{-1}`. Hence d divides the cleared numerator of
+
+    4^{-s} ∏_{i≠s} B_i^{i−s} − k.                                           (21)
+
+This numerator has size `X^{O(1)}`. Crucially it is **nonzero**. Otherwise `a C₁/(c U)= k (4m)^s` over the rationals. For s=0 this is §12.2's impossible equality. For s≥1, `a C₁=4m k c U (4m)^{s−1}` implies `C₁` is divisible by `4k c²v U` and so `a=m/(cv)` is divisible by k, impossible. For s≤−1, `kU=4v a² C₁ (4m)^{−s−1}`; `(va,k)=1` gives `v a²|U|cva`, so `a|c`, impossible because `a>1` and `(a,c)=1`. This is the one place where a unit source could escape the argument.
+
+The divisor bound on (21) gives `X^{o(1)}` choices of d, hence of m, then another such factor for all factorizations. For each fixed label, `p≡−U/C₁ mod d` costs at most `O(1+X/Y)` integers. By (20), both `Y^{2/3}` and `X/Y^{1/3}` are `≪X^{8/9}`; sum dyads and k to obtain (19).
+
+**Unit escape.** The s=−1 rational identity with a=1 says `kU=4v C₁`. These are not new independent trials: every primitive payment with `(U,C₁)=1` can be presented this way by taking `g=(U,4)`, `a=1`, `v=U/g`, `k=4C₁/g`, `c=g C₁ V`. Indeed `kp+4v=g^{-1}4d W` and `b=(ckp+1)/d` is integral since `ckU/C₁=4c v=d+1`, giving `ckp≡−1 mod d`. Thus `b` is positive, `4cvb−1−b=ckp`, and `(k,vb)=1` by the chosen g and the last identity. This also covers `k=1`, when it is no defect. Consequently a proof using the exceptional rational identity on unit rows needs actual control of a family that already contains the desired payments, not just a count of rows with a negative symbol.
+
+## 14. Constructive pivot: try the first positive Type I crossing
+
+Instead of correcting a Type II fraction at the same period, construct two p-free denominators at a time. For a hard prime p, choose an integer k≥1 and `S=p+k`. Take the **largest** nonnegative B of the parity of S with `B²<k S`. Then
+
+    x=(S−B)/2,  y=(S+B)/2,  F=4xy−p(x+y)=kS−B² ∈ (0,4B+4].
+
+Thus the third denominator would be `p x y/F`. Work only with `p∤F`. The following is an exact payment test:
+
+    F|S  and  S/F≡3 mod 4.                                                   (20a)
+
+Indeed `F|xy` implies `F|S` by the displayed identity, and if `F|S` then `xy/F=(1+p(S/F))/4`. At a payment x and y are prime to p because `4xy≡F mod p`. This approach seeks Type I, not an interpolation of the errors at kp. It is related to the quadratic slice in `WINDMILL_REDUCTION.md` §6 by `(4x−p)(4y−p)=p²+4F`; the novelty sought was the *selection rule*, not this factorization.
+
+**Sign and parity (PROVED, elementary).** Every payment has `(F/p)=−1`. Conversely for `4∤F`, just `F|S` and `(F/p)=−1` suffice. Here is a check valid for every B giving F positive, not only the first crossing. Put `q=4x−p` and `F=2^e D`, D odd. Then `q>0`, `q≡3 mod 4`, `gcd(q,F)=1` and `(-F/q)=1` from the factorization. If `F|S`, each odd prime of D divides B and S and hence x, so reciprocity gives `(D/q)=(p/D)=(D/p)`. Therefore `(F/p)=−(2/q)^e` since `p≡1 mod 8`. For odd F, `4xy=F+pS` gives (20a) automatically when `F|S`. For even F at a payment, S is even and `F|xy`, so both x,y are even and `(2/q)=1`. Finally if e=1 and the sign is negative then `(2/q)=1`, x and y are even, giving `F|xy` because D already divides xy.
+
+**Sharp failed trial.** Minimize the *negative-symbol* F among first crossings `1≤k<p`. Does a minimizer pay, perhaps after rechoosing the pair with the very same F? No, even on a hard U failure. At `p=3361` (§11.4), `k=182, B=803` gives `S=3543, F=17, S mod F=7`. In the whole range `1≤F≤17` the nonresidues modulo p are just `11,13,17`. The possible smaller factors `q≡3 mod 4` of `p²+4F` are respectively `{3,15}`, `{11}`, `{3,39,163,2119}`. Only the last q at F=17 gives `S=(q+(p²+4F)/q+2p)/4<2p` (the cut `k<p`). Dropping that cut actually **repairs** this example: `q=39` gives `S=74103=17·4359`, satisfying (20a). But the repair fails at the hard J failure `p=2521`. The minimum with `1≤k<p` is `F=19` at `k=460,B=1171`. Even without the k cut the only smaller factors `q≡3 mod 4` at this F are `7,1099`; both yield `S≡17 mod 19`. Thus going to all orientations at the minimum does not always pay. Returning to 3361, at a later actual first crossing `k=3184, B=4565, F=55` one has `S=6545=119F`, so `(x,y)=(990,5555)` and (20a) pays. This is a falsifier, not a census or a new family. J succeeds at 3361 and U at 2521, so this is not a refutation conditional on simultaneous J,U failure.
+
+Two-example replay (one engine; EVIDENCE for the finite check):
+
+    ulimit -v 6000000
+    timeout 10 uv run --offline --no-project python -B - <<'PY'
+    from math import isqrt
+    p = 3361
+    for F in range(1,18):
+        if pow(F,(p-1)//2,p) != p-1: continue
+        N = p*p+4*F
+        for q in range(3,isqrt(N)+1,4):
+            if N%q: continue
+            S = (q+N//q+2*p)//4
+            print(F,q,S,S%F)
+    for k in (182,3184):
+        S=p+k; B=isqrt(k*S-1); B-=(S-B)%2; F=k*S-B*B
+        print(k,S,B,F,divmod(S,F))
+    p=2521; N=p*p+4*19
+    rows=[]
+    for k in range(1,p):
+        S=p+k; B=isqrt(k*S-1); B-=(S-B)%2; F=k*S-B*B
+        if pow(F,(p-1)//2,p)==p-1: rows.append((F,k,B))
+    print(min(rows))
+    for q in range(3,isqrt(N)+1,4):
+        if N%q==0: print(q,((q+N//q+2*p)//4)%19)
+    PY
+
+**Screens and status.** §13 uses no averaging to infer a solution at one p; its dyadic upper bound only assesses a proposed method. §14 uses negative Jacobi sign, impossible at an odd square, and (20a) uses the exact numerator 4 (an 8 version would require `1+p(S/F)≡0 mod 8` and a different crossing). No composite or restricted-zero coverage is asserted. The real gap here is the divisibility of S, not detecting a sign change of F. I do not have a route from the two absences to either type of payment.
