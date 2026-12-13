@@ -71,7 +71,10 @@ So (9) holds. My independent GF(2^m) computation confirms it.
 
 The 8089 example (`L=7·17` cancels; `L=17` survives) is confirmed in the replay.
 
-**Optional O1 (clarification).**
+**Optional O1 (withdrawn).**
+
+> **Erratum (z103, reviewer correction in `REVIEW_FOURIER_R3B_OPUS.md` §0):** The equivalence below with infeasibility is false: at 8089/59 the corrected Gram tests are infeasible although no strict subbox hits. See `FOURIER.md` §14 for the correct equivalence with opposite columns in a proper block.
+
 * The proper 2×2 tests fail iff some strict subbox hits:
   - a strict hit cancels to coprime opposite columns in a strict block;
   - conversely, if every strict subbox misses, the true measure is feasible.
