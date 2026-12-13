@@ -105,19 +105,41 @@ The raw file is a digest of stdout, not a literal copy.
 Raw outputs: `data/z100/unfold/round1_outputs.txt`.
 
 ## 7. Pivot (R1b): direct fixed-p mechanism. Status: no forcing proposition yet
-Screened and discarded in this turn; each one reduces to a known barrier:
-* **Gaussian or norm-form two-variable identities in p = s² + t².** These are congruence classes of (s,t) mod M. Pythagorean pairs reach most classes, so they meet T1/B1.
-* **Small-window norm compression.** Failure at k = 3 gives 3A₃ − B₃ = 2, where A₃ and B₃ are built only from primes ≡ 1 (3), i.e. Eisenstein norms. That equation is Pell-like with infinitely many solutions, so nothing is forced (B1).
-* **Unbounded windows x ≫ p.** The extra windows only recount the same solutions.
+Screened and discarded (R2b: **withdrawn as claims**; these are Assessments with no proof):
+* *Gaussian two-variable identities in p = s² + t².* "Pythagorean pairs reach most classes" was not proved. The only proved relevant barrier is `GAUSSIAN_PELL_MENU.md` (fixed polynomial menus in a, b and integral negative-Pell witnesses; its scope applies). Nothing further is claimed.
+* *Small-window norm compression.* 3A₃ − B₃ = 2 is an identity. Failure at k = 3 does force every prime factor of A₃ and B₃ coprime to 3 to be ≡ 1 (3). The claim that this equation has infinitely many prime-compatible solutions ("Pell-like") was not proved and is withdrawn.
+* *Windows x ≫ p.* "Only recount" means: every solution has a smallest denominator ≤ 3p/4. Larger windows give nothing new for existence. This is elementary and standard.
 
 Next direct attempt (round 2): look for an **identity** (not a statistic) that uses a divisor of A_k = (p+k)/4 *together with* a divisor of B_k = (pk+1)/4 at the same modulus k. Here kA_k − B_k = (k²−1)/4. Such an identity would merge the two per-window sets. A sum-set (Kneser-type) argument could then apply to |S_II ∪ S_I|, which is still below φ(k)/2 at polylog k. Kill test: an explicit identity, or a proof that no such cross identity exists within the ET coordinates. Kill it immediately if the cross condition is just Type I or Type II in disguise.
 
 ## 8. R2a (director R2a): cross identity, then a T1-sensitive primality input
-**Cross identity: killed by screen.** The proposed same-modulus merge of a divisor of A_k with a divisor of B_k is exactly `notes/z94/SIMULTANEOUS.md` §1. There, on the `GEOM_LATTICE` shell k = 4ebd − p, k = uv with u | b+d and v | 4eb²+1. §1 derives the exact donor identities and simultaneous exits, and §2 the slope falsifier (it misses 5, 7, 10, 12 at 17). No new rule follows. I drop the §7 plan.
+**Cross identity: retired, not killed by z94 (R2b correction).** z94 `SIMULTANEOUS.md` §1 merges, inside the single shell number A_k = ebd at k = 4ebd − p, the Type II test (k | b+d) with the mixed Type I test (k | 4eb²+1). Here 4eb²+1 = 4·(eb)·b + 1 with eb and b both dividing A_k. Its Type I solutions are parametrised through A_k, not through B_k = (pk+1)/4, so it is related to my proposal but **not identical**. My proposed cross pair (u | A_k, v | B_k, k | u+v) has no known solution identity. Check (`scripts/z100_unfold_cross.py 600`): over primes p ≡ 1 (4) ≤ 600, 147 of the 445 windows with a cross pair have no Type I or II hit at the same k (first: p = 37, k = 11). So cross pairs are not solutions in disguise, and with no identity the merge plan has no support.
+Original text, now superseded: There, on the `GEOM_LATTICE` shell k = 4ebd − p, k = uv with u | b+d and v | 4eb²+1. §1 derives the exact donor identities and simultaneous exits, and §2 the slope falsifier (it misses 5, 7, 10, 12 at 17). No new rule follows. I drop the §7 plan.
 
 **Pivot: negative Pell as the T1-sensitive input (partial math, no forcing yet).** For a prime p ≡ 1 (4), x² + 1 = py² is solvable (Legendre). It is unsolvable at odd squares, so T1 is built in, and it is a genuine primality consequence. `GAUSSIAN_PELL_MENU.md` bars fixed polynomial menus in (a, b, x, y). It explicitly leaves open divisor selection and growing (orbit) menus. Exact facts at fixed p (x even, x = 2x′, y odd):
 * (P1) Window k = 3y² ≡ 3 (4) has B_k = (pk+1)/4 = 3x′² + 1 (elementary). So Type I at this window ⇔ there are coprime u, v with uv | 3x′² + 1 and 3y² | u+v.
-* (P2) Since 4x′² ≡ −1 (mod y²), B_k ≡ −x′² (mod y²). A complementary pair u·v = B_k therefore needs u ≡ ±x′ (mod y²). It is excluded mod 3, because B_k ≡ 1 (mod 3) and −1 is a non-square mod 3. So any hit at this window needs a proper cofactor c > 1, as at every window (−1 is a non-square mod k).
+* (P2) Since 4x′² ≡ −1 (mod y²), B_k ≡ −x′² (mod y²). A complementary pair u·v = B_k with u ≡ −v (mod y²) needs u² ≡ x′² (mod y²). *(R2b repair.)* That means u ≡ ±x′ modulo **each** prime-power factor of y², with the signs chosen independently, not globally ±x′ (mod y²). It is excluded mod 3, because B_k ≡ 1 (mod 3) and −1 is a non-square mod 3. So any hit at this window needs a proper cofactor c > 1, as at every window (−1 is a non-square mod k).
 * (P3) The same construction gives windows k = jy² for any j ≡ 3 (4), each with B_k = (j(x² + 1) + 1)/4. Along the unit orbit ε^{2n+1}, (x_n, y_n) runs over a growing family (E1).
 **Decisive missing step:** a reason why some window k = j·y_n², or another orbit-built window, must contain a proper pair u + v ≡ 0 (mod k). This is once again a divisor-in-class event for the single integer (j(x_n² + 1) + 1)/4 (B2), now with height exp(O(√p log p)) instead of O(p). The Pell structure fixes B_k mod y_n² to −x_n′², but says nothing about how B_k factors.
 **Pivot test (next):** look for an *algebraic* factorization of j(x² + 1) + 1, or of a Type II analogue, in ℤ[i] or ℤ[√p] that is forced by x² + 1 = py². For example, find j for which j(x² + 1) + 1 is a norm from a field where the norm form forces a factor ≡ −1 (mod k). Kill it if every such factorization is a fixed polynomial identity, which is already barred.
+
+## 8b. R2b: size bound — the Pell windows are generically impossible (PROVED; elementary)
+**Window bounds.** Let p ≡ 1 (4) be prime and k ≡ 3 (4).
+* **Type II** at k needs u + v ≥ k with uv | A_k. Since u + v ≤ uv + 1 ≤ A_k + 1 = (p+k)/4 + 1, we get **k ≤ (p+4)/3**.
+* **Type I** at k: write u + v = kt and d = (pk+1)/(4uv), with u ≤ v. Then 4uvdt = p(u+v) + t, so v(4udt − p) = pu + t. Hence 4udt > p, and 4udt ≤ 2p + t/v gives t(4u−1) ≤ 2p. Also v ≤ pu + t. Therefore k = (u+v)/t ≤ (p+1)u + 1 ≤ **(p+1)(2p+1)/4 + 1** (maximised at t = 1). This matches the shape of ET Lemma 2.8.
+
+**Consequence for §8.** A window k = j·y² with j ≥ 3 can exist only if 3y² ≤ (p+1)(2p+1)/4 + 1, i.e. y ≲ p/√6. Along the unit orbit y_n only grows, so only the fundamental y can qualify; that needs ε_p ≲ p^{3/2}.
+Count (`scripts/z100_unfold_pellsize.py 20000`; continued fraction of √p): among the 1125 primes p ≡ 1 (4) up to 2·10⁴, only **72** pass. They are mostly p = s²+1 (y = 1) or y = 5; e.g. 5, 13, 17, 37, 41, 101, …, 389 (y = 65).
+For the rest, every window k = jy² exceeds both window bounds, so P1–P3 are vacuous. **Decision: no factorisation work on Pell windows.** For the qualifying p these windows are just a handful of ordinary small windows, with nothing new in them.
+
+## 9. Decision (R2b): retire UNFOLD as a direct-proof lane
+Three mechanisms were tested, plus three screened ideas:
+* profinite compression (§§2–3a; sub-menu only; the full-ET version is the known R17 programme);
+* the same-modulus cross merge (§8; no identity, cross pairs are not hits);
+* negative-Pell windows (§§8–8b; excluded by size for almost all p);
+* §7: three screened ideas, withdrawn as claims.
+
+Each lands on B2: one integer of size ≍ p or pk must have a divisor pair in a class modulo its own window. I have no fresh forcing ingredient that gets past this.
+* **Retire unless:** a mechanism produces a divisor *pair* summing to 0 (mod k) from structure tied to primality and the numerator 4. Examples: an identity making cross pairs into solutions, or a primality input that is non-menu and window-sized (≤ p²/2), unlike the Pell unit.
+* **What would reopen:** an explicit identity turning any non-solution event at a fixed window into a hit at another window with a *smaller* certified size budget, i.e. a strictly decreasing descent in k. That is the only shape I see that is not B2 in disguise.
+* **Exact bridge** (for the record): for odd primes p ≡ 1 (4), ES(p) ⇔ ∃ k ≡ 3 (4), k ≤ (p+1)(2p+1)/4 + 1, with a coprime pair u, v, uv | A_k or B_k, k | u+v (Type II needs only k ≤ (p+4)/3).
