@@ -104,7 +104,28 @@ def search(seed, cap):
     print('directions tested', n, 'all receivers', sorted(hits))
 
 
+def unit_test(seed):
+    p,r,L,X,Y,Z = seed
+    M = matrix(*seed)
+    H = (2*r+1)//L
+    (i,j,x,y), = directions(M,Z)
+    assert 2*x*x+4*r*x*y-r*y*y == p*(L*i*i+(4*r+2)*i*j+H*j*j)
+    assert not list(receivers(p,Z,abs(x)))
+    limit = p*p*(Z-1)**4
+    for w in (x+2*r*y,(1+8*r)*x-2*r*y):
+        u,v = x,w
+        assert abs(v)>abs(u)
+        checked = [x]
+        while abs(v)<limit:
+            checked.append(v)
+            assert not list(receivers(p,Z,abs(v)))
+            u,v = v,(8*r+2)*v-u
+        print('unit miss', checked, 'first above bound', v, limit)
+
+
 if __name__ == '__main__':
     search((3361,1123,21,549,2887,89),None)
     search((3361,1453,51,61,778,9),122)
     search((2521,1237,3,1,2,3),43265)
+    unit_test((2521,1237,3,1,2,3))
+    unit_test((3361,1453,51,61,778,9))

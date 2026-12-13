@@ -284,3 +284,32 @@ The algebra at (11) gives **both** c′d′=B′(B′f′²+1) and 4c′Y′²�
 The guard is the composite r′=1661 with singleton s=39 verified in §11. The other hit (e′,f′,a,z)=(5,5,1,79) gives B′=103820610 and fails the guard. This example was developed knowing the desired output, not blind evidence for success elsewhere. The algorithm itself only uses the nonintegral start; there is no call to the paid-row enumerator. Even the short-vector choice is fixed before testing divisors of h.
 
 **Pressure.** Shortest need not work. From (p,r,L,X,Y,Z)=(3361,1453,51,61,778,9) the shortest is (1,2), h=186, no receiver. The first hit by squared length is at 122 via (1,11), h=245. At (2521,1237,3,1,2,3) the shortest is (1,1), h=689. The first hit instead requires squared length **43265**: (208,1), h=965, z=1, B′=2466, d′=28359,c′=1930,Y′=2, with composite guard 1233. Both inputs have prime source guard; their stated Z need not be minimal. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z98_seventeen_drop.py)` (one engine, exact, checking both entries and all divisors, all z below Z; enumerate the disk up to the exhibited length, up to simultaneous sign). No minimality statement for other projection rules.
+
+## 13. R2a. Does the new coefficient actually come from the old arithmetic?
+
+**Freedom and its limit.** Discarding shortness is circular when gcd(A,C)=1. Every h can then be imposed by Ai+Cj=Zh, and the second congruence follows since multiplying Ui+Pj by either A or C gives a multiple of Z by the determinant. Prescribing h from an already paid row and rationalizing it this way is no progress. Conversely the shortest search in §12 fixes the vector independently of testing receivers. The new price at h, including 2-adic integrality, is not guaranteed by the short-vector bound. In particular with z=1 and the guard, every success has c′=2e′(2e′f′a−1) as in §11. Even allowing z>1, a successful receiver places the **actual** product `p f′ z²+a` in the required class, not merely its sign.
+
+**All unit translates.** Apply λ of §10 to the signed input dX+2Y√D before taking the column. This replaces (X,Y) by `((1+4r)X+8H Y, rL X+(1+4r)Y)` and left-multiplies M by
+
+    T = [[1+8r,−2r],[−4,1]] ∈ SL₂(ℤ).
+
+Hence even if signs are unrestricted in the source, the short direction lattice does not change. For each fixed vector, writing (x,y) for its original divided column, the signed first coordinates xₙ on all translates have x₀=x, x₁=(1+8r)x−2r y, x₋₁=x+2r y, and recurrence xₙ₊₁=(2+8r)xₙ−xₙ₋₁. In particular xₙ≡x mod 2r. There is also a height cutoff. For a receiver `h=e′(2e′f′a−1)<2e′²a(a+b)≤4(e′ab)²` because f′≤a+b. Since a+b≤ab+1 and pz²=4e′ab−s we have 3e′ab≤pz²+1, so h<p²(Z−1)⁴ for any strict decrease.
+
+At **both** shorter stress starts in §12 (Z=3 at 2521, Z=9 at 3361), neither side of the unit orbit of the unique shortest direction gives *any* strict receiver. In the first case only h=689,6809137,10585 remain below the bound; in the second only 186,113520,1319783334,2048916,23820697230. Both |x₁| and |x₋₁| exceed |x₀| and the recurrence gives strict growth thereafter outwards. See `unit_test` in the §12 replay. This concerns the orbit by λ powers and simultaneous sign, not all changes of the form. It kills even the attempt to force a decrease by waiting for arbitrary powers at the short vector.
+
+**An invariant for a possible next step.** Orient (i,j) so that M(i,j)ᵀ=Z(h,t)ᵀ with h>0. There is a second, exact constraint independent of the unit exponent:
+
+    2h²+4rht−r t² = p F,     F=L i²+(4r+2)ij+H j².
+
+Expand using the source equation and LH=2r+1 (the left side is −det[(h,t)ᵀ,T(h,t)ᵀ]/2). In the receiver trial set E=e′f′²z². Then
+
+    F(1+4Ep) = F + 2E[(2r+1)e′²−2r(t+e′)²]
+                 + 2E(2h+e′)(2h−e′+4rt).
+
+Thus an **exact cancellation** of the first line with (F,u)=1 forces u|1+4Ep. This gives u|pf′z²+a by multiplying the latter by 4e′f′, a unit modulo u; the condition for 2u is then just pf′z²+a even. This is a more restrictive test, not a conjectured universal law. For example F is odd at the shortest 89→1 hit so that hit cannot be explained this way. **Early kill of exact cancellation for the last step.** In fact at z=1 this cancellation can pay only at t=−2e′ and u+v−2=8r, where v=4e′f′b−1. Indeed uv=1+4Ep, so substituting the cancellation value of F and cancelling 2Eu gives
+
+    2r t [(t+2e′)v−2e′] = e′²(u+v−2).
+
+The right side is positive, but less than 2r e′v: since v≥3e′f′b and b≥2 we have e′(u+v−2)/v≤4e′(a+b)/(3b)≤4e′ab/3≤4(p+1)/9<2r. The left side is nonpositive on −2e′<t≤0 and at least 2r e′v for t≥1 or t<−2e′. The remaining endpoint gives the stated equality. At 3361 the only even-b row has u=99,v=679 (both primitive rows have squarefree e so no rescaling); thus even changing direction cannot force a terminal payment this way. Relaxing to arbitrary divisibility of the first line when (F,u)=1 would merely assume the original odd price. A falsifiable next pivot is to look instead for a **nonterminal** cancellation z>1, keeping the guard: the estimate used p rather than pz² and no longer kills this. Test it first at Z=3 on 2521 (only z=2) and Z=9 on 3361, requiring the actual new point to admit another step.
+
+**Bridge and gap.** The 3361 descent is genuine at one input. It does not show existence of a suitable source at every hard p, nor a uniform change at a nonintegral point. To prove standard ES one could supply such starts across the six Mordell classes and force strict moves to Z=1 with the guard maintained and with the hypotheses of each next move preserved (the new level need not have e=f=1, so the present rule does not even iterate in that generality). The base payment is literal, then use Mordell and scaling. No such supply or descent principle proved. F1–4 and B1–6: there is no square-blind existence step or p-average; the 4efab identity is not for 8, no implication from composite or restricted zeros, and 3361 is explicitly tested. Shortness, the invariant and the guard alone have not forced 2u|pf′z²+a in general.
