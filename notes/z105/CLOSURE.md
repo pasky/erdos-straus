@@ -10,8 +10,9 @@ Linked repair: CONDITIONAL on the enlarged stage interfaces of §6. A different,
 Further repair: CONDITIONAL on §6 including the NEW proposed §12.2 variable-Gram freeze extending z81 §§7,12. All arithmetic positive quaternary forms with reserve-square determinant, hence the determinant-nine tests, and all positive forms in ranks ≤3 with reserve determinant. No supplied action. Not general LLL or U.
 Surviving test (§§16–18): PROVED rel. the stated upper-edge hypotheses also after scalar extension, true-arithmetic scalar class transfer, z84 §4.1, §3 Arason–Brauer injection, Chevalley in the Bézout variant and the conic Brauer kernel (also Chebotarev for §17's field-list extension). Arbitrary such scalar quaternion twists still miss a rank-eight Gram input of constant square determinant 784, hence also a rank-sixteen unimodular input. The abstract obstruction is independent; application to the proposed repairs is CONDITIONAL on their twist geometry (§§6,7,12.1).
 Rule normal form (§§19–23): PROVED rel. first-order compactness and z83 IE1_DECIDER §10 for the IE₁ comparison. Over discretely ordered rings a single theorem-rule layer suffices: every provable bounded open search reduces to one piecewise affine descent with product checks. Whole U, not a closed list of geometric witnesses. No decision of U ⊢ ES.
+Polynomial form (§§24–25): PROVED rel. §§19–21. Over DOR the whole of U is equivalent to unit-neighbor local minima on boxes for polynomials of total state degree ≤5, even an interpolation of two separately convex quartics with a single binary coordinate. No oracle or coded sequence in this axiom list.
 Review: §§1–5 cross-model (data/z105/xreview/REVIEW_CLOSURE_OPUS.md at e69f9363c, ACCEPT with wording fixes on 37b9c9d8d, applied); §§6–11 cross-model (data/z105/xreview/REVIEW_CLOSURE_R2_OPUS.md at 2766b16f9, ACCEPT §§6–10 as CONDITIONAL, §11 relative to the stated upper edges, scope fixes on ed8c73497 applied); §§12–15 cross-model (data/z105/xreview/REVIEW_CLOSURE_R3_OPUS.md at c5f1d1562, ACCEPT as CONDITIONAL on e4f864006); §§16–18 cross-model (data/z105/xreview/REVIEW_CLOSURE_R4_OPUS.md at 4ee005932, ACCEPT relative to stated edge hypotheses on 11c9e8b6e, scope fix applied); §§19 onward none
-Triage: §§19–23 positive structural reduction (review and priority check owed); §§1–18 METHOD-CX (potential BARRIER-BROAD for the upper-edge inventory after review)
+Triage: §§19 onward positive structural reduction (review and priority check owed); §§1–18 METHOD-CX (potential BARRIER-BROAD for the upper-edge inventory after review)
 STATUS delta: none
 ```
 
@@ -536,3 +537,62 @@ Over the base with ordinary nonnegative integer division, also reduce the state 
 This is a bijection by a fixed number of divisions and the uniqueness inequalities, with inverse `Σ (z_j+L) A^j`. Conjugate the update by this bijection and use the original cost on decoded registers. Thus a single-input **unary rational-floor descent scheme** suffices over division: the only needed floors in the map and cost are these digit extractions; the pieces are affine in the digits, with digit-product tests after the shift. Conversely division itself is available in `U` and this scheme follows by decoding. Division in this statement is a base assumption, not a way of obtaining all (Sink) assertions from z83 `U_TRAP`'s rational host. The lookup of a state with local nondecrease is exactly the missing operation there.
 
 **Sanity and limitation.** Without division or a code check, merely projecting an inductive state can lose the decreasing potential or produce spurious terminals. And even for the deterministic unencoded normal form the unbounded run at a symbolic input says little: the square-floor scan, with potential `n−j+1`, keeps `j` ordinary at every ordinary step on an infinite input; the eventual required square floor need not lie in `ℤ[n]`. No contradiction to the §20 argument, which uses induction on the existence of a certified state and **not** term closure under ordinary iteration.
+
+## 24. Remove the update altogether: polynomial local optimality
+
+**Theorem (PROVED relative to §§19–21).** The following axiom list over `DOR` axiomatizes **the entire `U`**. For every fixed ordinary dimension, every rectangular box of nonnegative integers `0≤z_i≤b_i` and every integer polynomial `P(z)` of total degree ≤5, there is a point in the box satisfying
+
+```
+              P(z) ≤ P(z±e_i)   whenever z±e_i is in the box.        (L5)
+```
+
+The coefficients, signed, and the bounds are arbitrary number parameters. All neighbors are the ordinary coordinate unit moves. This is a fixed finite open check per dimension. Total degree refers only to the **state variables**, not to the arithmetic parameters. One may require just the following special class: one binary selector `h∈[0,1]`, and
+
+```
+                  (1−h) A(z) + h A(σ z),                            (5)
+```
+
+where `σ` exchanges two identical rectangular blocks, `A` has degree ≤4 and is quadratic or lower and convex in each coordinate separately on the box. To make the axiom syntax independent of testing convexity one can simply use the full (L5) list, or use just the explicit circuit family constructed below, whose separate convexity is automatic. No claim that 5 is optimal. Equivalently, **a `U` search proof for ES would give a single such family of pairs of quartics for which every discrete local minimum in every discretely ordered ring yields a solution by projection from the selected block.** This is a reduction to a *local* existence problem, not an assertion that `U` proves global polynomial minimization.
+
+**Easy direction.** For arbitrary `P`, bound `|P|≤M` by substituting the box bounds and absolute coefficients monomial by monomial. Use cost `P+M`, and take the first strictly improving allowed neighbor, freezing otherwise. All comparisons are open; arbitrary signed inputs for coefficients are legitimate. The one-rule potential argument gives a local minimum. A shift of coordinates permits signed boxes as well.
+
+**The two-copy principle.** Start with a box `X` and a self-map `F` and nonnegative cost `c` as in (Sink). First ignore polynomiality, using
+
+```
+               A₀(s,t) = K c(s) + Σ_i (t_i−F_i(s))².
+```
+
+Take `K` strictly above the maximum possible sum of squares. A local minimum of the two-sheet energy with `A₀` active forces `t=F(s)` by stepping one target coordinate toward the desired value. Switching sheets at fixed `s,t` then gives `c(t)≥c(s)`, or else the new sheet value would be smaller even paying the whole mismatch penalty. This works over `DOR` since the selector has only two possible values and any strict cost drop is at least one. Merely adding hard algebraic equalities `t=F(s)` to a minimization domain would not do this: a point might be stuck because the next point is many unit moves away.
+
+**Polynomial evaluator with a unique zero and no spurious local minima.** Shift the raw box `X` to nonnegative coordinates and compile `F,c` into one finite circuit of additions, subtractions, products and positive parts. On integers the positive test on `a` is `(a)_+−(a−1)_+`; Boolean tests and conditional selection follow by products and sums. Thus this circuit computes the specified maps over `DOR`. Let `w` be all auxiliary wires, stored as nonnegative pairs, signed values read as differences. For each gate with signed desired output `a` (a degree ≤2 expression in earlier wires and inputs), use a fresh pair `u,v` and the polynomial loss
+
+```
+             L(u,v;a) = (u−v−a)² + 2uv
+                        = u²+v²−2a u+2a v+a².
+```
+
+When a gate is a positive part, simply read the first component of the split of its argument. Use a fresh copy gate before a product with repeated operands so the desired output is affine in *each* previous wire separately, even for squares. More explicitly give each factor its own separate earlier copy register pair. The final readings for `F,c` are affine in output wires. Bound each new pair by an input polynomial dominating `|a|` for the **whole preceding wire box**, not just for correct evaluations. This is possible successively in a fixed DAG. On such boxes the unique zero at fixed predecessors is `u=(a)_+,v=(−a)_+`. Unless there, some unit change of just one of these two entries strictly improves, by the separated-square formula. This includes the cases of a wrong sign and both entries positive.
+
+Choose weights on the losses from last to first, each a positive integer exceeding the sum of all later weighted loss bounds on the whole box. Use their weighted sum `E(s,w)`, and bound it by `R` there. Weights can be input polynomials by formal absolute majorants. For fixed `s`, a wrong evaluation has a unit move on the first incorrect gate strictly decreasing `E` by at least 1: the earlier gates do not change, and the later gates cannot undo the drop. Exactly the correct evaluation has `E=0`. There is no global minimization premise in this observation. Let `f(w),d(w)` be the readings of `F,c`, allowing also direct affine dependence on `s`. Off correct evaluations the readings need not lie in their intended ranges. Keep their **whole-box** bounds.
+
+**One polynomial.** Use two copies `(s,w),(t,v)` of the raw box with its wires. Write `A` for the first sheet:
+
+```
+     A = H E(s,w) + K d(w) + J Σ_i (t_i−f_i(w))² + E(t,v).           (6)
+```
+
+Choose `J>R`. Take `K` larger than a bound on the entire variation of the last two terms, then `H` larger than a bound on the entire variation of all terms after the first. Use twice absolute polynomial majorants plus 1 if necessary, so all are integer polynomials in the inputs. These choices do not depend on either sheet's correctness. Use (5). All terms of (6) have degree ≤4 in the state variables, and are separately convex: each squared expression has affine dependence on any single coordinate, `2uv` is separately linear, and all losses have positive weights. Interpolating on `0≤h≤1` preserves this property, with affine dependence on `h`.
+
+At a local minimum orient names so the first sheet is active. The following three conditions are forced in this order:
+
+1. `E(s,w)=0`; otherwise the source wire improvement beats all later terms by the choice of `H`.
+2. `t=F(s)`; otherwise one step on `t` decreases the squared difference by at least 1, beating the entire variation of the target evaluator by `J`. The source and its reading are unchanged.
+3. `E(t,v)=0`; otherwise a target wire step improves the last term without touching any other.
+
+Thus the active value is `K c(s)`. On the other sheet **both** evaluator losses are still zero, and its value is `K c(t)` plus a mismatch penalty strictly below `K`. Switching the single binary coordinate would improve if `c(t)<c(s)`. So this is an actual (Sink) witness. The use of a low-weight evaluation on the *inactive* block is essential: a sheet swap with uninitialized wires there could otherwise be arbitrarily expensive. All terms and local moves in this proof are fixed finite over `DOR`, including existence of an improving unit move when a check fails. The `§21` decoder reads the specified slots of the active raw state, undoing the signed shift. This proves the theorem, and by §23 only a single numerical input to the families of coefficients and box bounds is needed if polynomial parameterizations are used.
+
+## 25. General attack criterion after flattening
+
+**PROVED.** For *all* codes (5) with integer-polynomial input coefficients and box bounds, and all specified triples of affine readings from the selected state, require a discretely ordered ring, `n≥2`, and one local minimum with failing ES readings. This is necessary and sufficient for `U ⊬ ES`. Necessity follows by choosing any countermodel of `U` with a bad input: the polynomial local-minimum theorem works in it. Sufficiency follows by §§19–24, since a proof would give one code with no such miss. It suffices to use the constructed (6) codes; allowing the larger class costs nothing in the necessity direction. As in §22 one can equivalently require simultaneous *finite* polynomial gap tests over the reals for each code, without `DC` or hypotheses about a tower. In particular there is no need to glue unrelated potential minima chosen for different codes in the sufficiency direction.
+
+**Limit.** Being small after specializing a generic angle is not the task. The local-minimum obstruction is a simultaneous condition on a single point for all coordinate directions. One-dimensional existence separately is already in `IOpen` by the open counterstep on successive polynomial differences (or an endpoint); the minimizing choices for different coordinates need not agree. The continuously interpolated real polynomial always has a global minimum on an ordinary compact real box, but that gives neither the finite gap tests nor integrality in the generated subring. The powers in the conditional geometric constructions do not supply (L5). No argument here passes from the strictly easier affine-guard host to a model for polynomial local optimality.
