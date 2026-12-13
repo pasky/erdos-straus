@@ -1,0 +1,4 @@
+P 22071059353921 levels 355 1063330435 inflation index 2988036
+level 355 projective 14 proper blocks incl. 1 15
+single-shift lower bound 81811/10000
+mixed energy 3 tau(K)*energy 48 required 64

@@ -1,0 +1,21 @@
+reciprocal 2521 23 318 318 719 []
+reciprocal 2521 23 318 636 1991 []
+reciprocal 2521 31 58 58 15 [29]
+reciprocal 2521 31 58 638 247 []
+2521 A [(23, 1), (31, 1)] all/prime parity 0 0
+2521 I [(15, 2), (27, 1), (35, 1), (83, 2)] all/prime parity 0 0
+reciprocal 3361 3 29 29 39 []
+reciprocal 3361 3 29 841 2243 []
+reciprocal 3361 39 170 170 279 []
+reciprocal 3361 39 170 850 959 []
+3361 A [(3, 1), (39, 1)] all/prime parity 0 1
+3361 I [(7, 2), (11, 2), (39, 2), (119, 2), (143, 1), (551, 1), (687, 1), (4359, 1), (32519, 1)] all/prime parity 1 0
+trace,corr,strict,hit,raw!=unitary 73 3 False ([], [], [], False, False)
+trace,corr,strict,hit,raw!=unitary 3361 3 False ([], [1], [1], True, False)
+trace,corr,strict,hit,raw!=unitary 3361 39 False ([1, 5], [1], [5], True, False)
+trace,corr,strict,hit,raw!=unitary 3361 119 True ([1, 6], [6, 43], [1, 43], True, False)
+trace,corr,strict,hit,raw!=unitary 2521 83 True ([], [], [], True, False)
+trace,corr,strict,hit,raw!=unitary 8089 3 False ([], [1], [1], True, True)
+trace,corr,strict,hit,raw!=unitary 8089 59 False ([], [1], [], False, False)
+trace,corr,strict,hit,raw!=unitary 3466849 43 False ([], [], [], True, False)
+trace,corr,strict,hit,raw!=unitary 22071059353921 355 False ([], [1, 141], [], False, False)
