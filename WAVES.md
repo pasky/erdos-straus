@@ -11,6 +11,15 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z104 (2026-12-13 UTC): additive complements and HJ splicing
+`+` PROVED (`notes/z104/COMPLEMENT.md` §12, rel. Dirichlet GRH and §10 analytic inputs, unrefereed, deduction not formalized): at every sufficiently large hard p, prescribe an admissible root modulo `W≤p^.02` leaving one split prime P in `K=WP` on the short arc; not the required root there. This is separate from the prime-displacement theorem. CERTIFIED (§6, two engines): the gap-four rule misses at 5569, where gap eight pays (§7, EVIDENCE).
+`−` PROVED (`COMPLEMENT` §§13–15, rel. §14 spectral and classical inputs): exact central rows with Q the least nonresidue times a bounded multiplier occur only on a density-zero set of hard primes. With polylogarithmic Q and P prime the §12 test still has density zero when W must be prime. Neither excludes the general Type I family.
+`−` PROVED (`COMPLEMENT` §21, elementary): across all lines `b²X+c²Y=C` with coprime positive b,c and ≥J≥6 raw points in the §21 strip, only `≪N log^A(2N)/J` primes in `(N,2N]` have a central Type I hit there with `bX≠cY`. No such bound asserted for ratio points.
+`+` PROVED (`notes/z104/SPLICE.md` §§1–7, rel. §0 inputs): at large hard primes, four failed-window HJ pairs with prescribed pair signs can span the whole mod-4 lattice with signed multiplicities, not the nonlinear price. EVIDENCE (§5): at 1201 admitting mixed pair signs (−,+) or adding opposite defect signs repairs the χ(xy)=−1-filtered subtraction miss.
+`−` PROVED (`SPLICE` §10, rel. BV, linear and semilinear sieves, z82 switching inputs): at `≫X/log^{5/2} X` primes `p≡1 (2520)` in `(X,2X]`, every Type II level `4r−1` that pays has `r>1` coprime to `(p+11)/12`.
+`→` No pointwise forcing rule or ES counterexample.
+`R` Nine Opus hostile reports on Astra work in `data/z104/xreview/REVIEW_*`. SPLICE through R2a only; interrupted R2b excluded. Opus consistency audit `data/z104/xreview/EXPORT_OPUS.md`, O1–2 applied.
+
 ### z103 (2026-12-13 UTC): joint Fourier tests and characteristic-two traces
 `+` PROVED (`notes/z103/FOURIER.md` §§1–6, finite Fourier analysis; Dirichlet for prescribed families): isolated projective rows strengthen the z99 simultaneous Gram bound and separate at 8089. For any b, a hitting subbox on 20b prime axes can still pass every strengthened block test on ≤b axes.
 `+` PROVED (`FOURIER` §§7–10, Dirichlet for the families): genuine separations between the stated relaxations at two programmed hard primes, including one needing simultaneous translations at even projective size. Both have simpler complementary hits, and the uniform certificate in §10 reduces to signed energy on one window. Exact Python checks with Opus replays (coverage in note).
