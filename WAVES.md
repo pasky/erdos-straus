@@ -11,6 +11,14 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z105 (2026-12-13 UTC): theorem-rule witnesses and horizontal lattice tests
+`+` PROVED (`notes/z105/CLOSURE.md` §§19–23, rel. Herbrand/compactness, signed translation and z83 `IE1_DECIDER` §10 for comparison to `IE₁`): every `U`-provable bounded open search reduces over discretely ordered rings to a single deterministic local descent with affine updates and product tests. Polynomial bounds in numerical values, not bit lengths.
+`+` PROVED (`CLOSURE` §§24–25, same inputs): unit-neighbor local minima on integer boxes for polynomials of state degree ≤5 axiomatize `U` over that base. Even two separately convex quartics with a binary selector suffice. No global polynomial minimization assumed.
+`−` PROVED (`CLOSURE` §§26–28, rel. z83 `U_TRAP` §5, semialgebraic preparation, compactness and fixed-progression PNT): two uniformly predictable output readings in an occupied trapping family refute a proposed ES descent. One predictable coordinate can coexist with two escaping ones at a successful minimum. No uniform adversary.
+`−` PROVED (`CLOSURE` §§1–5,11,16–18, rel. the specified upper-algebra hypotheses, z84 Gram-LLL and Brauer inputs): horizontal tests defeat untwisted spheres at rank four and even scalar-class quaternion twists at rank eight or unimodular rank sixteen. The lower-rank repairs and application to them are CONDITIONAL on §§6–10,12–15 interfaces.
+`→` No decision of `IE₁ ⊢ ES` or of ordinary ES. No priority claim: `data/z105/xreview/PRIORITY.md` compares Jeřábek and Buss–Krajíček in richer languages.
+`R` Eight Opus hostile reports in `data/z105/xreview/REVIEW_*`, two independent ones on §§19–23; scope fixes applied. Consistency audit `data/z105/xreview/EXPORT_OPUS.md`.
+
 ### z104 (2026-12-13 UTC): additive complements and HJ splicing
 `+` PROVED (`notes/z104/COMPLEMENT.md` §12, rel. Dirichlet GRH and §10 analytic inputs, unrefereed, deduction not formalized): at every sufficiently large hard p, prescribe an admissible root modulo `W≤p^.02` leaving one split prime P in `K=WP` on the short arc; not the required root there. This is separate from the prime-displacement theorem. CERTIFIED (§6, two engines): the gap-four rule misses at 5569, where gap eight pays (§7, EVIDENCE).
 `−` PROVED (`COMPLEMENT` §§13–15, rel. §14 spectral and classical inputs): exact central rows with Q the least nonresidue times a bounded multiplier occur only on a density-zero set of hard primes. With polylogarithmic Q and P prime the §12 test still has density zero when W must be prime. Neither excludes the general Type I family.
