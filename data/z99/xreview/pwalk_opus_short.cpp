@@ -83,7 +83,7 @@ static int forward(mpz_t x0, mpz_t R0, mpz_t T0, int beta0, mpz_t m, mpz_t H, in
     int xt = mpz_cmp(l,r)>0;
     mpz_mul_ui(l,R,10); mpz_mul(r,m,H); mpz_mul(r,r,x);
     int yt = mpz_cmp(l,r)>0;
-    if(xt&&yt){ fprintf(stderr,"BOTH TESTS\n"); exit(3);}    
+    if(xt&&yt){ fprintf(stderr,"BOTH TESTS\n"); exit(3);}
     if(xt){ mpz_mul(r,H,R); mpz_mul_ui(r,r,17); mpz_sub(x,r,x); beta=5/beta; nm++; }
     else if(yt){ mpz_mul(r,m,H); mpz_mul(r,r,x); mpz_mul_ui(l,R,5); mpz_sub(R,r,l); mpz_mul_ui(x,x,5); mpz_mul_ui(T,T,5); beta=5/beta; nm++; ny++; }
     else break;
@@ -109,7 +109,7 @@ static void reverse_and_test(u64 x, u64 R, u64 m, int beta){
       }
     }
     cnt_paths++;
-    if(ny!=I){fprintf(stderr,"ny mismatch\n");exit(4);}    
+    if(ny!=I){fprintf(stderr,"ny mismatch\n");exit(4);}
     // positivity of reversed point (all genuine points are positive)
     int pos = mpz_sgn(rx_)>0 && mpz_sgn(rR_)>0;
     if(mpz_divisible_ui_p(rR_,17)){ cnt_m17++; if(curC5) cnt_m17_C5++; }
@@ -157,7 +157,7 @@ static void full_check(u64 x, u64 m){
   mpz_mul(z_t2,z_R,z_R); mpz_mul_ui(z_t2,z_t2,85*BETA); mpz_add(z_t1,z_t1,z_t2);
   if(!mpz_divisible_ui_p(z_t1,cg)){fprintf(stderr,"filter bug\n");exit(5);}
   mpz_divexact_ui(z_e,z_t1,cg);
-  u64 C = cu/(x*m); if(C*x*m!=cu){fprintf(stderr,"C bug\n");exit(6);}  
+  u64 C = cu/(x*m); if(C*x*m!=cu){fprintf(stderr,"C bug\n");exit(6);}
   mpz_set_ui(z_C,C);
   // H = (eC + D x)/(17 beta R)
   mpz_mul(z_t1,z_e,z_C); if(D>0) mpz_add_ui(z_t1,z_t1,(u64)D*x); else mpz_sub_ui(z_t1,z_t1,(u64)(-D)*x);

@@ -1,7 +1,7 @@
 ## §0
-Result: A marked rational descent gives an exp(O(√L)) search for P hits of 5 at 17 and extends their exclusion from depth 16 to 39. Label: PROVED (descent); CERTIFIED (finite search, exact C++/C-GMP engines, independent check pending).
+Result: A marked rational descent gives an exp(O(√L)) search for P hits of 5 at 17 and extends their exclusion from depth 16 to 39. Label: PROVED (descent); CERTIFIED (finite search, exact C++/C-GMP engines; independent Opus implementations, §4).
 Scope: Both orientations of the specified endpoint, not the entire cylinder of any depth. No abc input to this search. Not all-depth sterility, and not ES.
-Review: pending.
+Review: cross-model, `data/z99/xreview/REVIEW_DESCENT_OPUS.md` (ACCEPT) and `REVIEW_DESCENT_OPUS2.md` (CONFIRMED) on 5168d6c0c. Both verified the proof; scope of computation below.
 Triage: RECORD (internal finite covering test; no priority claim)
 STATUS delta: §2 item 5: at 17, 5 and 1/5 avoid P through depth 39 and Q through odd level 39 (Q unchanged). The huge gap up to the relative-to-abc ceiling in `ENDPOINT.md` is not checked.
 
@@ -40,7 +40,7 @@ Indeed `16eC+D x K=17H(DmH x+16βR)` and `gcd(e,17H)=1`. No assumption is made t
 
 ## 2. Short walks: turn a stop into two factorizations
 
-At a stop `2x≤17HR, 10R≤mHx`. Thus A is nonzero: if D=−4 then β=1 and its numerator is negative. The two numbers `x/(17HR), 5R/(mHx)` are ≤1/2 with product ≤5/68, so their sum is ≤`1/2+10/68=11/17` by multiplying the two nonnegative differences from 1/2. Hence
+At a stop `2x≤17HR, 10R≤mHx`. Thus A is nonzero: for D=4 both terms are positive; for D=−4 we have β=1 and its numerator is negative. The two numbers `x/(17HR), 5R/(mHx)` are ≤1/2 with product ≤5/68, so their sum is ≤`1/2+10/68=11/17` by multiplying the two nonnegative differences from 1/2. Hence
 
     5eT² ≥ 6mH xR,     eC≤85HR,      e≤|eA|≤12mH x.
 
@@ -52,7 +52,7 @@ For the first identity expand `17α A R−D u`, multiply by e and use `D²=16, �
 
 1. At i Y moves set `T=5^i`, enumerate both β and u within these bounds, a multiple of 4 and additionally of 5 if i>0. Factor u as `m x C` with the stated restrictions, and take R from the positive divisors of `|D u−80T²|/(17α)` when that is a nonzero integer.
 2. Recover e by (3), then `H=(eC+D x)/(17βR)`; reject nonintegral or inadmissible data. This requires no trial over H. In particular at a stop `mH≤4000T⁴`: use `e≤mα x²+85βR²`, so `mH≤(5/6)T²(αmx/R+85βR/x)` and `mx≤71T², R≤10T²`.
-3. Reverse i Y moves with alternating X, allowing either last move when i>0. For the finite search at L≥17 it suffices to do this modulo `17^5`, multiplying **both** coordinates by 5 at each inverse Y to avoid division. The resulting second coordinate must vanish, since initially `R=B=17^(L−1)` and all scale factors are 17-units. For a general exact search reverse over the rationals, require R/T=B at the start, then check the original integer tuple and the desired box conditions.
+3. Reverse i Y moves with alternating X, allowing either last move when i>0. For the finite search at L≥17 it suffices to do this modulo `17^5`, using the unscaled inverse `(X,Y)↦(X,mHX/5−Y)` and multiplying **both** outputs by 5 at each such step to avoid division. The resulting second coordinate must vanish, since initially `R=B=17^(L−1)` and all scale factors are 17-units. For a general exact search reverse over the rationals, require R/T=B at the start, then check the original integer tuple and the desired box conditions.
 
 A nonempty control **off** the power condition: `m=4,H=7,e=31,β=1,x=22,R=123,T=1` has unweighted a,b equal to 22,2923. Y then X reaches `T=5,x=9,R=1,β=1,C=5,A=−32,u=180`. Here (3) recovers e and the H formula recovers 7; reversing gives back 123, not a power of 17. This is a control for the descent, not a hit.
 
@@ -77,7 +77,9 @@ Indeed `e≤K`. With `w=(UH)²−floor(20N/m)−1`, it suffices for exclusion to
 
 ## 4. Finite exclusion
 
-**CERTIFIED, exact arithmetic** (author engines; replay coverage to be updated). Use k=5. `data/z99/pwalk/{short,long}.txt` gives the transcripts. `scripts/z99_pwalk_short.cpp` has no survivor modulo `17^5` at any i=0..5; at i=5 it checks 27,741,405,260 factorizations after filters, 1,210 stopping tuples, and 165 reverse paths survive modulo 17 alone. `scripts/z99_pwalk_long.c` tests all 186,059,853 pairs in (4) for `17≤L≤39`, with `4|m,17∤m`, not a single square-remainder survivor. This includes both orientations because the descent uses the smaller weighted coordinate and the square test is symmetric. Earlier depths and Q are inherited, not rerun here (`notes/z80/R17_WALK.md` and its reviews).
+**CERTIFIED, exact arithmetic** (author engines; Opus 1 replayed both byte-identically, independently checked the exact-K interval, reversed the reported stops and brute-forced stops through T=25). Use k=5. `data/z99/pwalk/{short,long}.txt` gives the transcripts. `scripts/z99_pwalk_short.cpp` has no survivor modulo `17^5` at any i=0..5; at i=5 it checks 27,741,405,260 factorizations after filters, 1,210 stopping tuples, and 165 reverse paths survive modulo 17 alone. `scripts/z99_pwalk_long.c` tests all 186,059,853 pairs in (4) for `17≤L≤39`, with `4|m,17∤m`, not a single square-remainder survivor. This includes both orientations because the descent uses the smaller weighted coordinate and the square test is symmetric. The author inherits earlier P depths and Q from `notes/z80/R17_WALK.md` and its reviews.
+
+**Independent check.** Opus 2 separately implemented both searches (`data/z99/xreview/pwalk_opus_*`, `REVIEW_DESCENT_OPUS2.md` §§2–6). Ordered by R,A, without the 5|C filter, it reversed all 3,243 stops exactly over ℚ; the independent long-walk test used the exact K interval at **every L=1..39**. Neither yielded a P hit in either orientation. Thus the independent computation also rechecks P1–16 by descent. Q was not rerun in z99. Its extra bounded-box brute checks are distinct from the full enumerations. See the review for the original full run and the hardened wrapper's quick-mode validation.
 
 ```
 (ulimit -v 1100000; set -e

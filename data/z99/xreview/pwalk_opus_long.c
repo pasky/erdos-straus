@@ -31,7 +31,7 @@ int main(int argc,char**argv){
       u64 mmax=mpz_get_ui(q);
       /* sanity of the root bound */
       { mpz_t z; mpz_init(z); mpz_ui_pow_ui(z,mmax,6); mpz_mul(z,z,Hp); if(mpz_cmp(z,Lam)>=0){fprintf(stderr,"root bug\n");return 3;}
-        mpz_ui_pow_ui(z,mmax+1,6); mpz_mul(z,z,Hp); if(mpz_cmp(z,Lam)<0){fprintf(stderr,"root bug2\n");return 3;} mpz_clear(z);}  
+        mpz_ui_pow_ui(z,mmax+1,6); mpz_mul(z,z,Hp); if(mpz_cmp(z,Lam)<0){fprintf(stderr,"root bug2\n");return 3;} mpz_clear(z);}
       mpz_mul_ui(UH2,U,H); mpz_mul(UH2,UH2,UH2);
       for(u64 m=4;m<=mmax;m+=4){
         if(m%17==0) continue;

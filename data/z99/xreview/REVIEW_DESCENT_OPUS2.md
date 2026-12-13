@@ -54,7 +54,7 @@ On complexity: §3's exp(O(√L)) algorithm statement and the bound "m,H,e ≤ e
 
 # 3. Results (logs `pwalk_opus_short.log`, `pwalk_opus_long.log`, `pwalk_opus_controls.log`)
 
-**Short walks, i=0..5, both stop weights.** Stops are all integer stop tuples. "5∤-filtered" keeps only C%5==0, the author's filter.
+**Short walks, i=0..5, both stop weights.** Stops are all integer stop tuples. "5|C-filtered" keeps only C%5==0, the author's filter.
 
 | i | T | stops (all) | of which 5\|C | paths R₀≡0 mod 17 (5\|C subset) | ≡0 mod 17⁵ | R₀/T₀=17^k |
 |---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ On complexity: §3's exp(O(√L)) algorithm statement and the bound "m,H,e ≤ e
 - Run time: 17.5 s + 10.6 s.
 
 **Completeness controls** (these test that the enumeration misses nothing):
-1. **Box brute force (`pwalk_opus_box.cpp`).** It uses only the *defining* stop system, with none of the derived bounds, R parity or 16|A. Boxes: i=0..5 with (m,H,x) ≤ (400,300,3000), (400,300,3000), (200,300,2·10⁴), (100,200,5·10⁴), (40,100,10⁵), (12,40,4·10⁵). Within each box, the brute-force stop set is **identical** to the enumerated set: 0/11/31/62/56/33 stops. The x ranges far exceed the derived bound mx≤71T².
+1. **Box brute force (`pwalk_opus_box.cpp`).** It uses only the *defining* stop system, with none of the derived bounds, R parity or 16|A. Boxes: i=0..5 with (m,H,x) ≤ (400,300,3000), (400,300,3000), (200,300,2·10⁴), (100,200,5·10⁴), (40,100,10⁵), (12,40,4·10⁵). Within each box, the brute-force stop set is **identical** to the enumerated set: 0/11/31/62/56/33 stops. [Export clarification: only for i≤2 does the box x limit exceed 71T²/4, the uniform x bound from mx≤71T². The other boxes are partial checks, not the full enumeration.]
 2. **Off-power instances (`pwalk_opus_gen.cpp`).** These are genuine P-type starts with B replaced by an arbitrary odd R, found by the discriminant square test rather than the descent, then walked forward. Results:
    - In the replayed run, all 13 distinct stops (i=1..5) are present in the enumeration. An earlier, wider exploratory scan gave 16/16, including two at i=5 and the author's control (m=4, H=7, e=31, R=123 → stop x=9, R=1).
    - Two long walks satisfy (4).
