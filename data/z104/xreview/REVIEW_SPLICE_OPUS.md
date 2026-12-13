@@ -1,5 +1,9 @@
 # Hostile cross-lab review (Opus): z104 SPLICE
 
+> **Erratum (R1b supplement, `REVIEW_SPLICE_R1B_OPUS.md`):**
+> * In R1, "u=10" is a transcription error. The successful alignment is (a−j, b−h) = (11−3, 40−1), so **(u,v)=(8,39)**. My own replay printed 8 39 at the time. Nothing else changes: r=1, W=312, Z=312, the triple (312, 9608, 46839) and the verdict all stand.
+> * The R1 sensitivity counts quoted for 3361 (32 relaxed, 32 after deletion) are for the **any-length** pool. With both words required long, the counts are 31 and 31. For 2521 the counts are 17 and 13 in both pools.
+
 **Assigned commit:** `7543f4f77`, inspected via `git show`. It adds `notes/z104/SPLICE.md` and `scripts/z104_splice.py`.
 **Reviewer:** Claude Opus. The author lane is Claude-side; this is the Opus review the director requested.
 **Dependencies quoted by the note:**
