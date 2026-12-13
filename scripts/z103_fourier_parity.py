@@ -4,7 +4,7 @@ from itertools import product
 from math import gcd, isqrt, prod
 
 from z103_fourier import factors
-from z103_fourier_lp import phi, proj
+from z103_fourier_lp import box, phi, proj
 
 
 def chart(n,t,I):
@@ -104,7 +104,7 @@ def audit(t,K):
 
 def strict_rows(p,I):
     # Separate direct arithmetic enumeration, no projective counts or log tables.
-    out=Counter()
+    out=[]
     limit=2*p//3 if I else (p+1)//3
     for e in range(2,limit+1):
         for u in range(1,(limit//e if I else isqrt(limit//e))+1):
@@ -115,12 +115,27 @@ def strict_rows(p,I):
                     t=(4*e*u*u+1)//r;v=k*t-u
                     if v>=u and gcd(u,v)==1 and t%p:
                         assert 4*e*u*v==p*t+1
-                        out[t]+=1
+                        out.append((t,u,v))
             else:
                 for v in range(max(u,p//(4*e*u)+1),limit//(e*u)+1):
                     t=4*e*u*v-p
-                    if (u+v)%t==0 and gcd(u,v)==1:out[t]+=1
+                    if (u+v)%t==0 and gcd(u,v)==1:out.append((t,u,v))
     return out
+
+
+def check_shared(p,A,I):
+    assert all(r%4==1 for r in factors((p+1)//2))
+    for t,u,v in sorted(A):
+        d=u*v
+        budget=chart(p,t,False)
+        q=Counter(factors(budget//d))
+        for w in box(tuple(q),tuple(q.values())):
+            D=d*w
+            assert -p%(4*D)==t
+            b=pow(-p,-1,4*D)
+            usable=[i*j for s,i,j in I if s==b and D%(i*j)==0]
+            print('reciprocal',p,t,d,D,b,sorted(usable))
+            assert not usable or (p,t,D,b,usable)==(2521,31,58,15,[29])
 
 
 def main():
@@ -128,8 +143,10 @@ def main():
                 if 4*b*d>3361 and (b+d)%(4*b*d-3361)==0]
     for p in (2521,3361):
         assert p%840==1 and factors(p)==(p,)
+        rows=[strict_rows(p,I) for I in (False,True)]
+        check_shared(p,*rows)
         for I in (False,True):
-            hits=strict_rows(p,I)
+            hits=Counter(t for t,u,v in rows[I])
             print(p,'I' if I else 'A',sorted(hits.items()),'all/prime parity',sum(hits.values())%2,
                   sum(n for t,n in hits.items() if factors(t)==(t,))%2)
             for t,n in hits.items():
