@@ -1,5 +1,5 @@
 ## §0
-Result: A two-negative solution and a positive solution can have rationally similar conorm planes only in Type II at matching gcd squareclass; even with arbitrary multiplier the minimum integral index at p=3361 is 316608. Label: PROVED (algebra, relative to signed valuation and colour); EVIDENCE (finite tests)
+Result: The signed-to-positive integral similarity count has an exact linear main term weighted by the lcm of conorm determinants; only Type II at matching gcd squareclass contributes and even the minimum index at p=3361 is 316608. Label: PROVED (relative to signed valuation and colour, elementary lattice theory); EVIDENCE (finite tests)
 Scope: Standard 4/p, p prime 1 mod 4; one binary-lattice transfer attempt, NOT an existence result.
 Review: none
 Triage: NULL
@@ -51,7 +51,29 @@ Indeed its pairing with h and the oriented area are prescribed relative to `F_S[
 
 Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z96_signs.py)`. Enumerate by least positive x≤3p/k and `(a y−b)(a z−b)=b²`, `a=kx−p,b=px`, either sign and smaller absolute factor first. No cap on y,z. Both numerator controls agree with `notes/z80/EXTREME` §8. The comparison at 131 is for counts only (p not 1 mod 4).
 
-## 4. Screens and gap
+## 4. Remove all height escape and account for multiplicity (PROVED)
+
+There is a way to ask for a large count here without contradicting the ES scale. For a fixed two-negative S, take **all** nonsingular integer matrices T with `|det T|≤L`. Divide `Tᵀ F_S T` by its matrix content, read off a,b,c as in §1, and retain iff
+
+    a,b,c>0,     4abc | p(ab+bc+ca).
+
+Call the count W_S(L). This definition does not need any supplied target. For fixed p,S,
+
+    W_S(L) = 2π L Σ_P 1/√lcm(D_S,D_P) + O_{p,S}(√L),               (3)
+
+where P runs over **ordered** positives matching r and the squarefree kernel of e. Also W_S is nonzero somewhere iff nonzero already by
+
+    L = (2/√3) max_P √lcm(D_S,D_P),
+
+with empty maximum zero. One can use the coarse target-independent bound `(4/√3)√(D_S p⁵)` instead: only Type II contributes, and there `X=ebd<p`, `f≤b+d≤bd+1≤p`, so `D_P=4pe(bdf)²≤4p⁵`. Thus a putative existence proof does not have to rely on index escaping to infinity. Conversely the many matrices counted do **not** give many distinct positives.
+
+**Proof.** Each retained matrix has a unique ordered primitive conorm triple and hence a unique P. Fix such a compatible pair, set `H=gcd(D_S,D_P)`, so `D_S=H U², D_P=H V²`. In the congruence kernel of §3 let `M=UB I+w J F_S, K=UA`. Then `det M=U²AC`. Its kernel modulo K has index exactly K in ℤ² (meaning the preimage in ℤ²). Indeed, by Smith normal form the index is K² divided by the gcd of `K²`, `K·(each entry of M)`, `det M`. Removing K leaves the gcd of K, the entries of M, and UC. A prime dividing that gcd and U would divide all entries of `F_S`, since w is a unit there. A prime not dividing U forces A,C both zero mod that prime and B a unit. The trace forces that prime to be 2, incompatible with `4|D_P` since `D_P=AC−B²`.
+
+Hence `m=F_S[h]/(U²A)` on the rank-two kernel has determinant exactly H: the basis change multiplies the determinant by K². Every nonzero h there gives an integral similarity by §3; m is integral by §2. By reduction the minimum satisfies `3m²≤4H` (the determinant in a reduced basis is at least three quarters the square of the first length squared). Nonzero vectors with `m≤L/(UV)` number `π L/(UV√H)+O_{S,P}(√L)` per orientation by the area estimate for a fixed ellipse, e.g. covering the boundary by unit squares. This proves both assertions since `UV√H=√lcm(D_S,D_P)`; the positive set at fixed p is finite by §3's enumeration. The replay now also checks the kernel index and minimum bound separately in both orientations.
+
+**A supply of S, not P.** For every divisor e of `j=(p−1)/4`, use `b=1,d=j/e,f=d+1` in the two-negative Type II formula. Thus summing (3) over this explicit family would at least include any Type II P with gcd squarefree kernel dividing j. The unrestricted W-count over all S may cover more; no assertion that this restriction is universal. In fact at p=13, to test just Type II use `X=ebd`, `p/4<X`, `4X−p≤b+d≤X+1`, giving `X=4`. The only split `1/Y+1/Z=3/4` is `(2,4)` up to order, so its gcd label 2 does not divide j=3. This also warns against assuming e=1 from the existence of the e=1 donor.
+
+## 5. Screens and gap
 
 | Test | Result |
 |---|---|
@@ -60,4 +82,4 @@ Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B s
 | F3 composites | The valuation argument is for primes. Nothing on 4545 or the 285 restricted zeros. |
 | F4 hard lines | The test uses both types, not (★) or 𝔊*. Actual transfers at 409,577,5569,9601, but not a proof of supply on any zero list. |
 
-B1–6: p fixed throughout, no bounded menu, no pooling large primes, average, detector estimate, class inference from parity or finite-level test (`notes/z75/DISPROOF_OBSTRUCT`, `notes/z77/DISPROOF_KUMMER`). A single P can accept arbitrarily many matrices. In particular a lattice-point count of matrices is not a count of P's. The exact tie is the integer quotient in §1, equivalently at a positive Type II endpoint `4efb−1 | p+4eb²` with the divisor in `−1 mod 4eb`. Unbounded index permits escape without ever meeting it. Next question: can a discontinuity across the signed and positive sheets be forced **without** selecting a target first? The reverse shortest-vector calculation does not do this.
+B1–6: p fixed throughout, no bounded menu, no pooling large primes, average, detector estimate, class inference from parity or finite-level test (`notes/z75/DISPROOF_OBSTRUCT`, `notes/z77/DISPROOF_KUMMER`). A single P can accept arbitrarily many matrices. In particular a lattice-point count of matrices is not a count of P's. The exact tie is the integer quotient in §1, equivalently at a positive Type II endpoint `4efb−1 | p+4eb²` with the divisor in `−1 mod 4eb`. Even the exact multiplicity in (3) leaves its leading coefficient unknown without first selecting outputs. The potential next attack is on W directly, by fixing the difference w of its columns and slicing along the line of fixed pairing with w. For instance when a is the p-free conorm and p divides both others, b,c are proportional to the two complementary projections onto w. This has to produce an actual integral quotient, not just approximate the continuous angular sector.
