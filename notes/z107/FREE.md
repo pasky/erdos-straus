@@ -2,13 +2,15 @@
 
 ```
 Result: no proof, no disproof. Five fresh mechanisms screened; the pressed one (mod-p small-value forcing, a
-        two-squares/Thue analogue) fails at its first step: square-root lattices mod p exist only on the χ_p = +1 side,
-        where no Type I level lives, and the Type II order is ramified at p (§4). No new lemma survives as new.
+        two-squares/Thue analogue) fails at its first step: prime-to-p square-root lattices mod p exist only on the
+        χ_p = +1 side, where no Type I level lives; the Type II mod-p lattice is degenerate (p ramified) (§4). No new lemma survives as new.
 Label: Assessment (screen §2, §4.3) + PROVED (elementary: L2′ §4.1, §4.2 dichotomy); L1 is prior (§0.1 item 3)
 Scope: ordinary ES at primes p ≡ 1 (mod 4), mainly p ∈ 𝔐; nothing proved or disproved about ES; §3 data are for the
        restricted families stated, p ≤ 40 000 only, single engine
 Review: Astra hostile review of checkpoint 1 (d13efb7a3), `data/z107/xreview/REVIEW_FREE_ASTRA.md` at 0f3f254ad:
-        REJECT as written / NULL retained; all its corrections applied below (§0.1). This revision is unreviewed.
+        REJECT as written / NULL retained; all its corrections applied below (§0.1). Astra R2 review of checkpoint 2
+        (`REVIEW_FREE_R2_ASTRA.md` at 7a3375946): all required fixes applied in checkpoint 4 (§§2, 3, 4.0, 4.2, 4.3, 5, 6,
+        scripts thue/levels/typeI). Checkpoint 4 itself is unreviewed.
 Triage: NULL (mechanism) + METHOD-CX (same root cause as z84 GEOM_LATTICE Cor 3.1; merge there if recorded at all)
 STATUS delta: none
 ```
@@ -71,8 +73,8 @@ The **tie at fixed input**: one integer (p² + c, 4ef²p + 1, 4eb² + 1, b + d) 
 | # | mechanism | where it lands | failing step |
 |---|---|---|---|
 | A | mod-p small-value forcing (two-squares/Thue analogue) | pressed in §4 | §4.3 |
-| B | F_p inverse map d ↦ d̄, k = (dd̄ − 1)/p | (★) with b, c ≥ 2 only (§0.1 item 5); FRONTIER §2.1 SL₂ form; z106 territory | not pursued (overlap) |
-| C | Machin/Størmer: on the slice (p + √−c)(1 + m√−c) = −D + (pm+1)√−c = D(−1 + w√−c), arguments sum to π | for p ∤ c: ideal (D, p + √−c) with quotient ℤ/D (z84 Thm 2; Type II analogues `Z60_RAYCLASS.md` L1, `COMPOSITION_ES.md` 5.1); least-nonresidue anchoring is z84's I_q | B2 in ideal clothing |
+| B | F_p inverse map d ↦ d̄ (least positive inverse) with hit test k := (dd̄ − 1)/p > 0, 4 ∣ k, k ∣ d + 1, k ∣ d̄ + 1 | (★) with b, c ≥ 2 only (§0.1 item 5); FRONTIER §2.1 SL₂ form; z106 territory | not pursued (overlap) |
+| C | Machin/Størmer: on the slice (p + √−c)(1 + m√−c) = −D + (pm+1)√−c = D(−1 + w√−c); so arg(p + √−c) + arg(1 + m√−c) = π − arctan(w√c), i.e. the three angles arctan(√c/p), arctan(m√c), arctan(w√c) sum to π | for p ∤ c: ideal (D, p + √−c) with quotient ℤ/D (z84 Thm 2; Type II analogues `Z60_RAYCLASS.md` L1, `COMPOSITION_ES.md` 5.1); least-nonresidue anchoring is z84's I_q | B2 in ideal clothing |
 | D | Zagier/parity on {kbc − b − c = p} | unique swap fixed point (1, 1, p+2) has k ≡ 3 (4) | parity of the 4 ∣ k part is always even (§0.1 item 8); P0 of `Z62_PARITY.md` |
 | E | disproof mechanism | genus layer = z84 Thm 3 (one specified character); slices can carry further real-character obstructions (§0.1 item 6) | no obstruction ruling out a prime found |
 
@@ -85,17 +87,23 @@ The **tie at fixed input**: one integer (p² + c, 4ef²p + 1, 4eb² + 1, b + d) 
 * Slice r = 1 on the 108 primes of 𝔐 up to 40 000: empty only at **2521**; the least-nonresidue field t = q occurs (as
   squarefree part of the slice level j) at 73/108 and is that of the least level at 63/108
   (`data/z107/free/anchor_40000.txt`). At 409 the slice misses level 7 = q, but general Type I (z84 (I.b)) has level 7;
-  at 2521 general (I.b) has level 11 = q (`scripts/z107_free_levels.py`, search eb ≤ p). Anchoring at I_q is z84's
+  at 2521 general (I.b) has level 11 = q (`scripts/z107_free_levels.py`; hits (e,b,m,d) = (7,3,11,5) at 409 and
+  (11,17,471,4) at 2521). Cutoff eb ≤ p suffices up to the swap b ↔ t: orienting b ≤ t, 4ebd = p(1 + b/t) + d/t ≤
+  2p + 2 since d ≤ b + t. Exact level e = q (not q·□) with complete range b ≤ (p+1)/(2q): nonempty at **99/108**
+  (`data/z107/free/thue_40000.txt`, regenerated after audit R2; checkpoint 2's "0" there was an unrun counter). Anchoring at I_q is z84's
   II₁ ∪ I_q (zero only at 3361 up to 10¹¹, STATUS §1F) — not pursued.
 
 ## 4. The pressed mechanism: small-value forcing from a mod-p lattice
 
 ### 4.0 Idea and the tie it was meant to force
 Two-squares template: (i) a congruence holding on a **lattice** Λ ⊂ ℤ² of covolume p, (ii) Minkowski/Thue gives a nonzero
-v ∈ Λ in a convex body of area > 4p, (iii) the value window (0, 2p) contains only the multiple p, forcing equality.
-For ES the window step (iii) is real: kbc − b − c ≡ 0 (mod p) with 0 < kbc − b − c < 2p forces kbc − b − c = p (Type II
-(★)); likewise 4ebt − 1 ≡ 0 (mod p) in z84 (I). The intended tie to force: one lattice vector whose coordinates are the
-certificate variables, with the level and modulus read off from it. The missing implication: (i).
+v ∈ Λ in an origin-symmetric convex body of area > 4p, (iii) the value window (0, 2p) contains only the multiple p,
+forcing equality. For (★) the window step (iii) is real on the positive box: k, b, c ≥ 1, 4 | k,
+kbc − b − c ≡ 0 (mod p) and 0 < kbc − b − c < 2p force kbc − b − c = p. (Checkpoint 2 said "likewise" for Type I; that
+was vacuous: in z84 (I), 4ebt − 1 = hp with p ≡ 1 (4) forces h ≡ 3 (4), so no (0, 2p) window exists, and the actual
+relation also needs dh = b + t.) The intended tie to force: one lattice vector whose coordinates are the certificate
+variables, with level and modulus read off from it. Missing: (i), and in addition the positivity/4 | k constraints are
+not symmetric-convex conditions, so (ii) does not apply to them directly.
 
 ### 4.1 L2′ (PROVED, as polynomial containment over any field)
 The affine lines contained in {kbc − b − c = 0} ⊂ 𝔸³ are exactly {b = c = 0} and {k = 0, b + c = 0}.
@@ -109,16 +117,22 @@ Neither line mod p lifts into the box {4 | k, b, c ≥ 1, 0 < kbc − b − c < 
 
 ### 4.2 Square-root lattices point to the wrong side (PROVED, elementary)
 The two-squares-type lattices Λ_t = {(x, y) : x ≡ λy (mod p)}, λ² ≡ −t, give x² + ty² ≡ 0 (mod p) and, by Minkowski,
-rp = x² + ty² with 1 ≤ r ≤ (4/π)√t. Domain: p prime ≡ 1 (mod 4), integer t ≥ 1 with p ∤ t. On that domain they exist
-**iff (−t/p) = 1, i.e. (t/p) = +1** (Euler's criterion; −1 is a square mod p).
+rp = x² + ty² with 1 ≤ r ≤ (4/π)√t (Minkowski on the ellipse x² + ty² ≤ R, area πR/√t; take R > 4p√t/π and
+decrease to the endpoint by discreteness). Domain: p prime ≡ 1 (mod 4), integer t ≥ 1 with **p ∤ t** (so any root λ is
+nonzero). On that domain they exist **iff (−t/p) = 1, i.e. (t/p) = +1**. (For p | t, λ = 0 gives pℤ × ℤ, e.g. t = p,
+vector (0, 1) of norm p; such radicands are excluded from the comparison below.)
 * **Type I.** Every Type I level e has (e/p) = −1 (z84 Thm 3(b); for the full-gcd d in the general product, §0.1 item 1).
-  So no Type I level has a lattice Λ_e, and every t with a lattice Λ_t is an empty level, with all of t·□ (z84
-  Cor 3.1(i): p = u² + Dv² forces (D/p) = +1). Lattice-bearing fields and certificate-bearing fields are disjoint.
-* **Type II.** The relevant order is ℤ[√−ep] (z84 Thm 2: ideal (A, 1 + 2f√−ep)); p ramifies, λ ≡ 0, and the mod-p
-  lattice is {x ≡ 0 (mod p)}, carrying no information on A ≡ −1 (mod 4ef).
+  So no Type I level has a lattice Λ_e; conversely a unit t (p ∤ t) with a root has (t/p) = +1, and no Type I level
+  equals t·□ (z84 Cor 3.1(i), quoted for nondegenerate p = u² + Dv² with p ∤ uv; u = 0, D = p is not an example).
+  Among prime-to-p radicands, lattice-bearing and Type-I-level-bearing square classes are disjoint.
+* **Type II.** The radicand is −ep with p ∤ e for a solution (z84 Thm 2: ideal (A, 1 + 2f√−ep)); p ramifies and the
+  only root is 0, so the mod-p lattice is {x ≡ 0 (mod p)}. The sign −1 sits on **A** (z84 Thm 3(a)), not necessarily
+  on the level e: p = 3361, (e,f,b,d) = (5,1,5,34) has (5/p) = +1 and (A = 99 / p) = −1. So there is no common sign
+  obstruction on both kinds of *levels*; and the degenerate lattice merely fails to encode the A-class — this is not
+  an impossibility theorem about other uses of its vectors.
 * **Run** (`scripts/z107_free_thue.py 40000`): at all 108 primes of 𝔐 ≤ 40 000, √−q mod p does not exist (q the least
-  prime non-residue), so the "Thue lattice for I_q" pivot is refuted by construction; recorded in
-  `data/z107/free/thue_40000.txt`.
+  prime non-residue), so the "Thue lattice for I_q" pivot is refuted by construction (no vector menu was tested);
+  the independent level-q search is now actually run there (99/108 nonempty, §3). `data/z107/free/thue_40000.txt`.
 * **T1.** (Corrected after audit: checkpoint-2 text "at N² every Λ_t exists" was false — e.g. −1 has no square root
   mod 9; Jacobi symbol +1 is not sufficient modulo a composite.) At N² the analogous lattice exists iff −t is a square
   mod N²; whether or not it does, no strict certificate exists (z84 Thm 3(c)). The mechanism never produces a
@@ -129,23 +143,24 @@ A mod-p small-value argument needs a lattice on which the *certificate* congruen
 of the (★) variety; §4.2 removes the square-root lattices for Type I (wrong character) and Type II (ramified). Other
 lattices are not excluded by a theorem here. What is left is a congruence modulo the **moving** modulus (4eb, 4ef,
 4ebd − p): the B2 tie, with no single lattice of covolume ≍ p to which Minkowski applies. Unioning over parameter cells
-(k, b): windows of length 2p/(kb − 1), total ≍ p log²p, expected hits ≍ log² p (heuristic, random-residue model);
-the available incomplete-Kloosterman *upper* bounds on the error are of size √p up to logs, far above that main term
-(heuristic comparison with B3 only; no lower bound for the error is asserted). Same root cause as z84 Cor 3.1 (certificates live on the χ_p = −1 side, Lemma CT).
+(k, b) with 4 | k and (k − 1)b − 1 < 2p: windows of length 2p/(kb − 1), total ≍ p log²p by harmonic summation, i.e.
+≍ log²p expected hits in a random-residue model. This is a scale comparison only (`PARITY_AUDIT.md` Assessment 2.2):
+a square-root-size upper bound for one box is not a lower bound on any error and not an estimate for the tied union. Same root cause as z84 Cor 3.1 (certificates live on the χ_p = −1 side, Lemma CT).
 
 ## 5. Falsifier table F1–F4
 
 | screen | behaviour | label |
 |---|---|---|
 | F1 odd squares | strict certificates never (z84 Thm 3(c)), whatever the lattices mod N²; no certificate produced, so no false statement; slice run empty at 9, 25, 49, 121, 225 | PROVED (cited) / run |
-| F2 numerator 8 | §4.1–4.2 are numerator-blind (same character with e → 2e for 8/p); no positivity claimed, so 131/241 are not contradicted. Slice runs for 4/n at 131 (≡ 3 mod 4, outside Thm 3(b)): checkpoint-2 data used the wrong progression D ≡ 3 (4) there and is withdrawn; rerun with D ≡ −n (4), D ≥ 1 (script fixed after audit): 9 oriented hits, levels with (t/131) = +1 incl. t = 1, as expected off p ≡ 1 (4). 241: 4 hits, all (t/241) = −1 | Assessment / run |
-| F3 composites | slice empty at 105, nonempty at 4545 (levels 22, 26, 37); no prime/composite separation claimed | run |
+| F2 numerator 8 | §4.1–4.2 are numerator-blind (for 8/p the even-parameter criterion is z84 Prop. 4, and the Type I sign condition applies to 2e after substitution, not automatically to e; the scripts do not solve 8/p); no positivity claimed, so 131/241 are not contradicted. Slice runs for 4/n at 131 (≡ 3 mod 4, outside Thm 3(b)): checkpoint-2 data used the wrong progression D ≡ 3 (4) there and is withdrawn; rerun with D ≡ −n (4), D ≥ 1 (script fixed after audit): 9 oriented hits, levels with (t/131) = +1 incl. t = 1, as expected off p ≡ 1 (4). 241: 4 hits, all (t/241) = −1 | Assessment / run |
+| F3 composites | slice empty at 105, nonempty at 4545 (levels j = 26, 88, 148; squarefree kernels 22, 26, 37); no prime/composite separation claimed | run |
 | F4 known zeros | Panel `data/z58/screens/`: (★) zeros 409, 577, 5569, 9601, 23929, 83449, 102001, 329617 (all ≤ 3.3·10⁵ of the 14) and 𝔊* zeros 37, 157, 1621, 4357, 12301, 23041, 26209, 60217, 98017 run in `data/z107/free/f4_panel_slice.txt`; plus 3361 (II₁ ∪ I_q zero; not a (★) zero — checkpoint 2 mislabelled it), 2521 (b = 1 line zero), 21841, 76441 (U₇ C exceptions): slice nonempty at all 17 panel primes run (empty, among all inputs tried, only at 2521); general Type I has level q at 409 and 2521. No positivity claimed, so no zero contradicts anything | run |
 
 ## 6. Bottom line and the one resumable question
-No mechanism; NULL. The structural point (not new in substance, z84 Cor 3.1): small-value forcing needs a lattice; mod-p
-square-root lattices live on χ_p = +1, certificates on χ_p = −1. A resumable idea would need a lattice **modulo the
-certificate modulus chosen before p is used** (e.g. in (b, d) modulo 4ebd − p); none is known.
+No mechanism; NULL. The structural point (not new in substance, z84 Cor 3.1/Thm 3): for Type I, prime-to-p mod-p
+square-root lattices live on χ_p = +1 and levels on χ_p = −1; for Type II the mod-p lattice is degenerate and the sign
+sits on A. Assessment (not a necessary form for every argument): a small-value route would seem to need a lattice
+modulo the certificate modulus chosen before p is used (e.g. in (b, d) modulo 4ebd − p); none is known.
 
 ### 6.1 Last lever checked (Assessment; restatement of z84 (I.b)+(II.b), not new)
 At a shell point with **prime** m = 4ebd − p, 4ebd ≡ p (mod m) turns the two alternatives into m | 4eb² + 1 (Type I) or
