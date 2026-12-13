@@ -3,8 +3,9 @@ Result: A sign-variation bound on relative cyclotomic traces forces an actual op
 Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; only in the `√p` and `p^{3/4}` bands, all but `o(T/(R log² T))` of the supplied levels miss every signed subbudget even at correction radii `48b` and `⌊p^.014⌋` respectively. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary; comparison to supply inherits the supply inputs); CERTIFIED (§8 example)
 Result (R1c): In the log-power band a growing cluster with three disjoint negative prime marks per row still requires a genuine large split of the unmarked cofactor for **any** completion after 1/X. Label: PROVED (cluster rel. §6 GRH and linear sieve; split exception bound elementary); Assessment (§11 pivot); CERTIFIED (§11 check at 409)
 Result (R2a): An automatic interval between two exact positive end steps would require Type I with p in the middle slot and grid index h ≫ p/log p. Label: PROVED (elementary, §13); CERTIFIED (§13 examples, independent Opus replay)
+Result (R2b): A variable reciprocal translation permits automatic intervals of width greater than one on all selected controls, but at fixed reduced denominator even those intervals have at most one candidate numerator for large p. Label: PROVED (formulas, spacing and a simultaneous-step construction; §16 family rel. Dirichlet); EVIDENCE (finite tests)
 Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
-Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); §§9–11 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1C_OPUS.md`, `e5c8e3fe3`; O1–3 clarifications applied); §§12–13 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R2_OPUS.md`, `26aca4d97`; M1 and O1 clarifications applied)
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); §§9–11 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1C_OPUS.md`, `e5c8e3fe3`; O1–3 clarifications applied); §§12–13 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R2_OPUS.md`, `26aca4d97`; M1 and O1 clarifications applied); R2b none; R2b none
 Triage: NULL
 STATUS delta: none
 
@@ -264,3 +265,53 @@ and `4xz−p(x+z)=(4k−1)l−p²k` is divisible by `(k,l)`. Thus **`u²/(N,u²)
 **Test (CERTIFIED below, independent Fraction replay in R2 review §5).** `(ulimit -v 900000; timeout 14 uv run --offline --no-project --with sympy python -B scripts/z97_reciprocity_width.py)` exhausts all admissible d,e on the indicated grids and checks paid triples by cross multiplication. Even the weaker hope that integer intermediates suffice fails at p=20521: no hit on h=1, but h=2 has `(5133,9585022,10001401854)`. At p=48409 grids 1,2,4 miss while 5 pays. These are exact payments, not small-gap certificates.
 
 **Screen.** This uses all possible endpoint splittings on each grid, no fixed polynomial menu, p-average, signed repair or new frame equality. The tie is `hg|UV`; the least-nondivisor proposal was intended to pay it on a whole interval. B3–4: no main-term or full-coset argument. Prime p forces the resulting triple to be strict Type I or II; that step cannot be assumed at composite n, and strict hits are impossible at odd squares by T1. The interval identity by itself is **not** square-sensitive: it uses the positive difference on a specific n and has no proof of supply. For numerator 8 the same endpoint construction would require `u=(p−1)/8`, not integral at 11,131, and no supply is asserted at 17,241. No strict-type claim at 4545 or other Z₇ inputs, nor a star claim at 409. This is a pressure test of a construction, not a proof of ES.
+
+## 14. R2b: freeing the endpoints
+
+Allow the last endpoint to be any `1/V`, V a positive integer; the first is now `4/p+1/V`. Work with the rational heights themselves, *before* inversion. Given positive integers x,z such that `R=4/p−1/x−1/z>0`, put in lowest terms
+
+    F=4/p+1/V−1/x=f/c,   D=1/V+1/z=d/b.
+
+Then `1/F,1/D` are the intermediate points in the notation of §12. On the **least** grid `h=lcm(f,d)` the gap g and the number through which to check divisibility are
+
+    g=(fb−cd)/(f,d),       h/(FD)=bc/(f,d).
+
+Since `(f,d)` is coprime to bc, the interval requirement includes `(f,d)=1`. Thus if `H≥fb−cd>0` and `lcm(1,…,H)|bc`, we get the exact solution with `y=bc/(fb−cd)`. This is a genuine range of permitted integers in the last expression, not a general supply of x,z or d. Refining the grid by m cannot help: `m·lcm(1,…,g)` divides `lcm(1,…,mg)`. I test g≥2 on the least grid to avoid a vacuous g=1. In fact g=1 with no lower bound on the width admits the following circular construction from **every** Type I triple: take p-divisible y, V=x. Then F=4/p and `D=4/p−1/y` has reduced denominator `y/p` (write `y=p Y`, `p|4Y−1`); the difference is `1/y`. Allowing a completely free positive rational translation is even worse: translate by `1−1/z`, so D=1 and the gap simply becomes the reduced numerator of R.
+
+**Early test, inverse search (elementary proof of completeness).** For an already paid ordered triple, `(f,d)=1`: any common prime would divide the numerator of `1/y`. Thus `g=bc/y`. Since `F=d/b+1/y`,
+
+    c=by/gcd(b²,yd+b),   g=b²/gcd(b²,yd+b).
+
+For each g with `lcm(1,…,g)|g y` try `b|g y` and `e|b²` with `d=(e+b)/z` integral and `(d,b)=1`. Indeed `e=dz−b` must divide `bz` because `V=bz/e`; multiplying by d shows `e|b²`. Conversely `e|b²` and `gcd(d,e)=1` imply `e|bz`. Check the formula for g and reconstruct V. Only `g<4·bit_length(y)+4` need be tried: `lcm(1,…,g)≥2^{g−1}` (standard lcm bound; e.g. `lcm(1,…,g)` is a multiple of each `g binom(g−1,j)` by the prime-power floor formula), already too large past that cutoff. The underlying triples are enumerated by choosing the smallest a between `p/4` and `3p/4`, factoring `( (4a−p)b₁−pa ) ( (4a−p)b₂−pa )=(pa)²`, and permuting.
+
+**EVIDENCE (one engine; postselection).** `(ulimit -v 900000; timeout 14 uv run --offline --no-project --with sympy python -B scripts/z97_reciprocity_translate.py)`. All selected inputs admit a gap ≥2. In particular at 3361 the least V among these certificates is **102**, with `x=969,y=403844316,z=6324,g=2`. At 20521 and 48409 the script finds g=2 at V=112,34 respectively; 21529 admits g=8 at V=60. Only the small-panel second loop computes minima. No example implies a way of obtaining V or the two ends before the triple.
+
+## 15. Is there room to force the landing?
+
+**Spacing (elementary).** Given x,V and a candidate denominator b, the integer `fb−cd` as d varies has step c. In fact `c>√(p/8)` for large p. If `c≥p/8` this follows immediately. Otherwise `1/V=F−(4/p−1/x)≥1/c−4/p>1/(2c)`, so `V<2c`; distinct fractions give `4/p>F−1/V≥1/(cV)>1/(2c²)`. Similarly `b²+b≥z>p/4` by the e formula. On the other hand any successful interval has `H=O(log p)` since `bc=g y≤H y`, y is polynomially bounded as in §13, and the lcm grows exponentially. Thus at fixed b at most one numerator is in range. Even for a width H>1 the required residue `(fb mod c)` has to be in the first H positions (and `d/b−1/V` has to be a unit fraction). This does **not** preclude varying b jointly with d; it explains why paying a width is not enough to round in the dual numerator.
+
+For a second, denominator-side test I tried to obtain two consecutive candidate z below the equal split at the same x. The assertion that such a pair must exist even among *all* completions is already false at 97, 193, 241, 577, 2521 and 3361 (same enumeration, `z<y`); it holds at 73,337,409. Not an eventual refutation.
+
+## 16. Make b and d move together: an automatic last step
+
+**Positive construction (elementary).** This avoids the large step c, and both endpoints can be chosen *before* rounding. Take `T/N=4/p−1/x>0` in lowest terms with `T≥2`. For any V≥1, retain `F=f/c=T/N+1/V`. Put
+
+    W=V f−c,     J_W=lcm{1≤i<W : gcd(i,W)=1}.
+
+If `J_W|c²`, there is an ES triple with first term `1/x`. Indeed take `d=⌊f/W⌋+1`, `b=Vd−1`, `z=Vb`. These are positive (`f/W>1/V`); `D=d/b=1/V+1/z`. The raw determinant is now
+
+    G=fb−cd=W d−f,     1≤G<W,     (G,W)=1,      W b−V G=c.
+
+Here `(W,f)=1` and `W≥T` as seen below. Thus **every possible coprime rounding error** in the step pays, since `G|bc` iff `G|c²`. Use `y=bc/G`, without another condition. This is a sufficient interval in the raw determinant; unlike the inverse search, it does not postselect a solution. In fact once paid the raw and least-grid gaps agree.
+
+**The translation can actually unlock this step.** For `p≡1 (24), 385|p+3`, take `x=(p+3)/4`, so `T=3`, `N=px` odd and divisible by `385=5·7·11`. At V=1 the criterion fails (`2∤N²`). At V=2, `Q=1` in the formula below, `W=12`, `c=2N`, `J_W=385`; thus the larger step is paid, with no restriction on the particular error. At `p=47737`, G=11 gives `(11935,9836512775725790,189913702)`, directly checkable by cross multiplication. This progression is outside 𝔐 (`p≡2 mod 5`).
+
+Example of supply in 𝔐 (not new coverage): for any prime `T>7` congruent to `311 mod 840`, let `M=lcm(1,…,T−1)`. For primes `p≡−T mod 4M` take `x=(p+T)/4, V=1`; `gcd(px,T)=1`, `N=px`, `W=T`, `c=N`. These p are hard-class primes (`−311≡529 mod 840`); both progression choices are infinite by Dirichlet. This example already contains e.g. the available opposite residue `T−1` in x. It illustrates the cost of the sufficient hypothesis, not a way around B1.
+
+**Test on all V, even allowing x to move.** Write `Q=gcd(N+TV,NV)`. Then `W=TV²/Q` with `Q|V²` because `(N+TV,T)=1` and `Q|TV²`; also `c=NV/Q`. At each prime ℓ not dividing W the ℓ-valuation of c is at most that of N (Q has the full ℓ-valuation of V²). Therefore `J_W|N²` is necessary. Moreover for `W≥256`,
+
+    J_W ≥ 2^{W−1}/W^{log₂ W} > 2^{W/2},
+
+since at most `log₂ W` maximal prime powers are removed from `lcm(1,…,W)` and `1+(log₂ W)²<W/2`. It suffices to check multiples W of T below `max(256,4 bit_length(N))`. The script's `hurdle` loop tests this weaker condition over every x in an actual triple, which by the implication is enough for a **negative** test of the construction. None qualifies at `241,409,2521,3361` (EVIDENCE). In contrast §14 found automatic intervals at each by starting at paid triples. The full coprime-error hypothesis is not necessary for an individual landing.
+
+**Screen and decision.** B1–6: single-input elementary test; no scale or averaging transfer. Forcing a full set of possible errors by small factors is exactly where the coverage obstruction matters. Neither the spacing calculation nor the rounding step itself distinguishes a square or numerator 8; they cannot be extrapolated to a universal argument. At odd squares the strict prime-type inference is unavailable; the 8-analog has no paid triple at 11,17,131,241 and the log-power supply in §6 cannot simply be halved. No assertion on composite zeros. The 409 test concerns ES, not a star hit. Variable endpoints really can give room to round, but I have no way to ensure the actual small residue without covering many errors or starting at a paid pair. I would retire this route, not iterate further grid bounds.
