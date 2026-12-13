@@ -10,7 +10,7 @@ Scope: ordinary ES at primes p ≡ 1 (mod 4), mainly p ∈ 𝔐; nothing proved 
 Review: Astra hostile review of checkpoint 1 (d13efb7a3), `data/z107/xreview/REVIEW_FREE_ASTRA.md` at 0f3f254ad:
         REJECT as written / NULL retained; all its corrections applied below (§0.1). Astra R2 review of checkpoint 2
         (`REVIEW_FREE_R2_ASTRA.md` at 7a3375946): all required fixes applied in checkpoint 4 (§§2, 3, 4.0, 4.2, 4.3, 5, 6,
-        scripts thue/levels/typeI). Astra R3 at f986b8d62 (`REVIEW_FREE_R3_ASTRA.md`): ACCEPT WITH SCOPE FIXES, applied.
+        scripts thue/levels/typeI). Astra R3 at f986b8d62 (`REVIEW_FREE_R3_ASTRA.md`): ACCEPT WITH SCOPE FIXES, applied and verified (`REVIEW_FREE_FIXES_ASTRA.md` on 11186ab54).
 Triage: NULL (mechanism) + METHOD-CX (same root cause as z84 GEOM_LATTICE Cor 3.1; merge there if recorded at all)
 STATUS delta: none
 ```

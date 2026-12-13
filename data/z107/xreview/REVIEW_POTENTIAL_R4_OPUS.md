@@ -95,6 +95,8 @@ Moduli are `exp(O(t⁹))` with `t≍log log X`, well inside the uniform range.
 **Optional O1.** §0 "Fourth attack … PROVED (rel. classical PNT in AP with Page term and Siegel)". The analytic list could add Mertens,
 the divisor bound and Bonferroni truncation, matching §9's "Inputs". It could also note "Vaughan only for the solubility control".
 
+> **Erratum (z107, integration):** In O2 below, the simultaneous congruence is modulo `lcm(L,840)`, not necessarily their product, and 21841 **is** 1 mod 4. It has `ν₂(21841−1)=4`, so fails the growing L condition. See the corrected §8 at 009f39910.
+
 **Optional O2.** In §8 (1), "including every binary width repair of §6" should be read as at levels h of the surviving primes. State
 once that the thin set is in `p≡1 mod L·840`, so §6's 21841 example (with `p≢1 mod 4`·…) lies outside it. This avoids any apparent
 tension with §6.
