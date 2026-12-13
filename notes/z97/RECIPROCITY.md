@@ -1,9 +1,9 @@
 ## §0
 Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary tests; §4 rel. Lean-checked Dirichlet GRH, unrefereed, deduction not formalized); CERTIFIED (§5 panels, §2–3 exact examples, scope below)
 Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; only in the `√p` and `p^{3/4}` bands, all but `o(T/(R log² T))` of the supplied levels miss every signed subbudget even at correction radii `48b` and `⌊p^.014⌋` respectively. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary; comparison to supply inherits the supply inputs); CERTIFIED (§8 example)
-Result (R1c): In the log-power band a growing cluster with three disjoint negative prime marks per row still requires a genuine large split of the unmarked cofactor for **any** completion after 1/X. Label: PROVED (cluster rel. §6 GRH and linear sieve; split exception bound elementary)
+Result (R1c): In the log-power band a growing cluster with three disjoint negative prime marks per row still requires a genuine large split of the unmarked cofactor for **any** completion after 1/X. Label: PROVED (cluster rel. §6 GRH and linear sieve; split exception bound elementary); Assessment (§11 pivot); CERTIFIED (§11 check at 409)
 Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
-Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); R1c none
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); §§9–11 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1C_OPUS.md`, `e5c8e3fe3`; O1–3 clarifications applied)
 Triage: NULL
 STATUS delta: none
 
@@ -149,7 +149,7 @@ More precisely one may count only roots of odd *combined* multiplicity on the op
 
 Here `[A]` has order 113. Logs for 17 and 28477 are respectively 55 and 56 modulo sign; both fold, to `3/2,1/2`. Thus **one turn suffices**, paid by the four reserves together, each used once. Indeed `17 A + 28477 = 68822 t`. The 81 vectors in `[-1,1]^4` give only `(1,1,1,1)` and its reversal for (7.1) at this D. This is the box on `3,7,11²,19²`; it is not the unrestricted divisor box on the prime factors, nor is the pair asserted unique on this t. This checks the mechanism at b=1, **not** in the asymptotic band of §6.
 
-**Decision.** The problem is now selecting a rare level before knowing the signed pair. A further generator or a better sign interpolant cannot work on the bulk of either **power-scale** §6 band. But §6 actually supplies generators at `T=(log p)^64` with `R≍(log p)^.64` and `b≍log log p`; neither argument of §7 controls this band. There the unallocated part `X/R` can have far more divisors than t. The sharper next test would be to use its actual private factors to control the turn count at those levels, not assume a generic sign bound, or merely invert (7.1) to another divisor problem. No lower bound on the number of these factors is implied by the order sieve.
+**Decision.** The problem is now selecting a rare level before knowing the signed pair. A further generator or a better sign interpolant cannot work on the bulk of either **power-scale** §6 band. But §6 actually supplies generators at `T=(log p)^64` with `R≍(log p)^.64` and `b≍log log p`; neither argument of §7 controls this band. There the unallocated part `X/R` can have far more divisors than t. The sharper next test would be to use its actual private factors to control the turn count at those levels, not assume a generic sign bound, or merely invert (7.1) to another divisor problem. No lower bound on the number of these factors is implied by the order sieve. §§9–10 below partially control the log-power band by a different sieve and a necessary large split.
 
 ## 9. R1c. Three negative private primes in each row
 
@@ -163,7 +163,7 @@ Here `[A]` has order 113. Logs for 17 and 28477 are respectively 55 and 56 modul
 
 Here both marked primes occur just once; `W` has negative symbol mod t, so at least one further prime q₃ to odd multiplicity has `(q₃/t)=(q₃/p)=−1`. We can require the §10 conclusion on **every one** of these rows, and then extract `≫T^.055/log⁴ T` rows in one interval of length `T^.065` with all `X/R` pairwise coprime. This is privacy within the selected cluster, **not** a claim that the marked factors exceed T or occur in no other row of the dyadic interval.
 
-*Proof.* First sum over candidate q₁,q₂. In each band the negative primes have reciprocal sum bounded below by a positive constant. Indeed the GRH log-weighted prime sum with χ_p twist has error `O(√y log² p)` up to y, uniformly `o(y)` for `y≥T^.065` since `2/64<.065/2`. Apply partial summation (or use dyadic intervals) and PNT. For each pair choose the one class
+*Proof.* First sum over candidate q₁,q₂. In each band the negative primes have reciprocal sum bounded below by a positive constant. Indeed the GRH log-weighted prime sum with χ_p twist has error `O(√y log² p)` up to y, uniformly `o(y)` for `y≥T^.065` since `2/64<.065/2` (margin `T^{−.00125}` in the relative error, asymptotic only). Apply partial summation (or use dyadic intervals) and PNT. For each pair choose the one class
 
     p+t ≡ 4 R q₁ q₂ mod 8 R rad(R) q₁ q₂.
 
