@@ -1,4 +1,4 @@
-# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z97)
+# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z98)
 
 > **For the short current picture read `STATUS.md` first.** This file is the deep reference: the reduction, the barrier
 > map, the checklist, the records, the dead ends and the open problems. Edit it in place, under the rules in `AGENTS.md`
@@ -1546,6 +1546,8 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * (z93, `notes/z93/DIRECT.md`) CERTIFIED (C++/Python and independent Opus replay, §§8–9): strict reciprocal chords through two one-odd `2/p` donors reach no all-even target at 5410441 or 1378441 even without type alignment; opposite critical traces at a shared level miss at 3361. PROVED (§10, rel. Burgess, fundamental lemma and Mertens): at large primes `p≡1 (8)`, matching all unit nonsquare classes of periods ≤⌊√p/8⌋ by earlier samples requires asymptotically balanced nonsquare masses of both signs, not a barrier to matching only ET classes.
 
 * (z96, `notes/z96/CONV.md` §§2,4,6) CERTIFIED (Python and independent Opus replay): at 3529, one adversarial Type II tuple at every smaller odd nonsquare can avoid eight primes collectively meeting every ordinary target triple. Pooling the prime factors of the four letters plus p fails even with arbitrary reuse, not a barrier to well-chosen answers, new primes or a larger induction base. Shared-gap transport with one adversarial answer per eligible input fails separately at 2521; translating both denominators of `2/q` for `q<p` to obtain a Type I pair fails at 1801.
+
+* (z98, `notes/z98/INDEX.md` §§9–11) CERTIFIED (Python and independent Opus replay): all 48 second marks after the last first mark at the least nonresidue miss the §8 exits at 2521. At 285121 both minimum-charge witnesses (E=5) fail repairs retaining either endpoint in the tested shells (Type II either slot, Type I squared slot only). Neither prime is an ES failure.
 
 ## 7. Open sub-problems that are well-posed and plausibly tractable
 
