@@ -1,7 +1,7 @@
 ## §0
-Result: Minimum determinant protects records; the inverse-slope path has a sparse final part and, on infinitely many constructed hard primes with least nonresidue 73, long consecutive unpaid and paid runs meeting at the very first payment. Label: PROVED (§10 elementary; families relative to §3 inputs and, for the longest runs, §12); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); EVIDENCE (other finite examples and §10 panel, independent coverage as stated)
-Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexample concerns two determinant shells, not the unrestricted method. §§11–13 force the first payment on a constructed family with bounded-range Type II exclusion only; no general forcing or proof of ES.
-Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); Opus §§7–9 at `a25971a3a` (`data/z102/xreview/REVIEW_RECORD_R1B_OPUS.md`, `6a75e7d89`, accepts, partial finite coverage below); Opus §10 at `84c3affe9` (`data/z102/xreview/REVIEW_RECORD_R1C_OPUS.md`, `3dc713b74`, accepts); none on §§11 onward
+Result: Minimum determinant protects records; the inverse-slope path has a sparse final part and, on infinitely many constructed hard primes with least nonresidue 73, long consecutive unpaid and paid runs meeting at the very first payment. Label: PROVED (§10 elementary; families relative to §3 inputs and, for the longest runs, Weil and the linear sieve in §12); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); PROVED (§16 relative to Burgess); EVIDENCE (other finite examples and §10 panel, independent coverage as stated)
+Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexamples concern two determinant shells and the inverse-trigger band with its own Type II exits, not the unrestricted method. §§11–13 force the first payment on a constructed family with bounded-range Type II exclusion only; no general forcing or proof of ES.
+Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); Opus §§7–9 at `a25971a3a` (`data/z102/xreview/REVIEW_RECORD_R1B_OPUS.md`, `6a75e7d89`, accepts, partial finite coverage below); Opus §10 at `84c3affe9` (`data/z102/xreview/REVIEW_RECORD_R1C_OPUS.md`, `3dc713b74`, accepts); Opus §§11–14 at `b06b31cb2` (`data/z102/xreview/REVIEW_RECORD_R2_OPUS.md`, `2c562e84e`, accepts); none on §§15 onward
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -238,7 +238,7 @@ In the original z99 panel of 506923 hard primes through 300M, every prime also h
 |U|`a∈(1.81,1.82), a≡1 (16)`|`b∈(1.85,1.87), b≡3 (16)`|`(a,b)`|4|
 |P|`r∈(1,1.005), r≡1 (4)`|`c∈(1.95,1.96), c≡5 (8)`|`(c,2r)`|1|
 
-Write S=x+y on a row. At each of its two primes u prescribe `p S≡−n mod u`. These classes are units, because u divides just one coordinate of the row and is odd. Elsewhere require `p≡π mod 4M²` with the sterile π of §3, `M=lcm(1,…,⌊Y⌋)` divided by the product of **all selected primes**. Each selected prime exceeds √Y. Linnik gives `log p≪H` and `log p≫H` follows as in §3 since M contains `lcm(1,…,H)`. Thus p is hard with q=73. The list selection in §12 ensures the extra Type II assertion; all the Type I and path assertions apply to **any** such increasing lists.
+Write S=x+y on a row. At each of its two primes u prescribe `p S≡−n mod u`. These classes are units, because u divides just one coordinate of the row and is odd. Elsewhere require `p≡π mod 4M²` with the sterile π of §3, `M=lcm(1,…,⌊Y⌋)` divided by the product of **all selected primes**. Here the common budget means `y≤Y=2.01H` for Type I and `max(A,B)≤Y` in the Type II convention of §12. Each selected prime exceeds √Y. Linnik gives `log p≪H` and `log p≫H` follows as in §3 since M contains `lcm(1,…,H)`. Thus p is hard with q=73. The list selection in §12 ensures the extra Type II assertion; all the Type I and path assertions apply to **any** such increasing lists.
 
 The prescribed rows have positive integral `d=(pS+n)/(4xy)<p`. On U, `S≡4 mod 16`, so `d=(pS/4+1)/(ab)≡2 mod 4`; the row does not pay. It has opposite signs by reciprocity: `χ(ab)=(−4/a)(−4/b)(b/a)(a/b)=−1`. On P, `S≡7 mod 8` and the row pays with opposite signs by z99 §1. These are actual pairs before taking any minimum.
 
@@ -258,7 +258,7 @@ If A contains a selected prime u, then `A=u` or `2u` and its requirement is
 
     k S≡n mod u,      1≤k≤2Y.
 
-For fixed u this determines the partner prime of u modulo u from k (since `S≡λ·partner mod u` with `λ=1` or 2), hence at most one partner in its specified interval. If B contains no selected prime, write `B=73^v B₀` so `B₀|k+1`. For `k>√H` we have `f=(A+B)/k≪√H` and `B₀|A+f`. For fixed A this gives at most `H^{1/2+o(1)}` possibilities for B and k by the elementary divisor bound and O(log H) choices of v. Smaller k give at most √H further possibilities. Remove these forbidden partners on both sides of each grid.
+For fixed u this determines the partner prime of u modulo u from k (since `S≡λ·partner mod u` with `λ=1` or 2), hence at most one partner in its specified interval. If B contains no selected prime, write `B=73^v B₀` so `B₀|k+1`. For `k>√H` we have `f=(A+B)/k≪√H` and `B₀|A+f`. For fixed A this gives at most `H^{1/2+o(1)}` possibilities for B and k by the elementary divisor bound and O(log H) choices of v. Smaller k give at most √H further possibilities. Remove these forbidden partners on both sides of each grid. These exclusions range over all B satisfying the indicated necessary conditions, even primes that might later be discarded from a grid. Likewise build conflicts for every possible surviving simultaneous choice; discarding cells cannot introduce a new allowed conflict.
 
 Both endpoints cannot use the same prime. If they use the two primes of **one** chosen pair u,v, then `uv|S(A+B)−nf`. For U this would require `ab|(b−a)²−4f`, strictly between zero and ab for large H. For P, either `A+B=S` or `A+B=r+c`. In the first case `S²−8rc=(2r−c)²` lies between a fixed positive multiple of H² and `rc`; in the second `(r+c)S/(rc)=3+c/r+2r/c` lies strictly between 5 and 6 bounded away from both. Subtracting `f=O(H)` cannot give a multiple of rc.
 
@@ -272,7 +272,7 @@ Take η sufficiently small using PNT in the fixed APs. Each remaining bipartite 
 
 ## 13. Nearly quadratic Type II exclusion (relative to §3 inputs only)
 
-**Variant.** Fix `0<ε<1` and put `L=H^{2−ε}`. Use the same height budget Y for the Type I construction; forbid Type II with **both** coprime endpoints up to L. One can retain `≫H^{1/3}` consecutive rows of each kind. Thus if F is the very first payment budget, there are `≫F^{1/3}` fresh misses immediately before it, and Type II has no reduced pair with maximum endpoint `≤c_ε F^{2−ε}`. Here `F≍H≍(log p)^{1/(2−ε)}`. This comparison concerns reduced endpoints, not the additive gap `4X−p` or the size of the actual first slot.
+**Variant.** Fix `0<ε<1` and put `L=H^{2−ε}`. Use the same height budget Y for the Type I construction; forbid Type II with **both** coprime endpoints up to L. One can retain `≫H^{1/3}` consecutive rows of each kind. Thus if F is the very first payment budget, there are `≫F^{1/3}` fresh misses immediately before it, and Type II has no reduced pair with maximum endpoint `≤c_ε F^{2−ε}`. Here `F≍H≍(log p)^{1/(2−ε)}`, so each run has length `≫(log p)^{1/(3(2−ε))}`. This comparison concerns reduced endpoints, not the additive gap `4X−p` or the size of the actual first slot.
 
 Use L instead of Y in M. Since every selected prime exceeds √L, each is removed once; the omitted primes cost `O(H)` in log modulus by Chebyshev, so PNT and Linnik give `log p≍L`. The proof for Type I through Y is unchanged. As in §12, a prospective Type II solution must use at least one selected prime u. Write `A=m u`, so `m≤L/H<H`. Neither endpoint can contain a product of two selected primes, even with repetition. Separate powers of 73 by `m=Q m₀`, with Q a power of 73 and `73∤m₀`. Write `B=Q′b₀` if B uses no selected prime, or `B=Q′ b₀ v` if it uses the selected prime v, again with `73∤b₀` and Q′ a power of 73. Both powers may be 1.
 
@@ -303,3 +303,62 @@ Indeed if `n|d` then `Z=(x+y)/n` is an integer with `pZ+1=4(d/n)xy` and `0<Z<4y`
 On the entire U run, `Z_y=S/4+2y, Z_x=S/4+2x`, since `p S/4+1=dxy`, `d≡2 mod 4`, x,y odd and comparable. Hence **both digits are 9 throughout**. On the P run both equal 1 by the same height bounds. Thus even a fixed pair of nonpaying inverse digits can persist arbitrarily long before the first payment, in the presence of the §13 Type II exclusions.
 
 **Checkpoint.** The forced strict maxima in §11 use the jump from n=4 to n=1, not a local inference from preceding misses. Full Type II failure would imply all the endpoint exclusions here, but the reverse does not follow. The primes are selected by simultaneous congruences, not arbitrary, so B1/B2 remain; the F1–F4 distinctions of §6 apply (in particular the constructive signs use the two odd residues mod 4 and the n=1 congruence uses 8). One still needs an actual charged pair for a prescribed p. A next pivot is to try to force an increase *at a budget with small inverse relative to the preceding maximum* or use those skipped budgets for a direct Type II exit. A bound depending only on q on the number of successive n=4 steps is refuted here.
+
+## 15. Which skipped budgets could force anything? (R2b)
+
+Write `W(h)` for the largest inverse slope at budget ≤h, zero on the empty prefix. Fix a p-unit y, put `W=W(y−1)`, `z=Z_y`, and `B=(p z+1)/(4y)`; B is the representative in `[1,p)` of `(4y)⁻¹ mod p`. At an increase, §14 gives `w=z/(1+m y/x)<z/2`. Thus **no** increase is possible if `z≤2W`. At the remaining budgets in the proposed trigger `z≤6W`, we have the exact rule
+
+    2W < z ≤ 6W:     increase iff some x|B has yW/(z−W) < x < y and z|x+y.       (S)
+
+Indeed every such increase pays with m=1, so `x+y=nz`, `dx=nB` and `x|B` by primitivity. Conversely set `n=(x+y)/z`, `d=nB/x`. Then `4dxy−p(x+y)=n` and `n z=x+y≤xy+1≤By+1=(pz+5)/4`, so `n<p`. Consequently `p∤d` and the integer payment implies opposite signs by z99 §1. It beats W; any maximizing row at y then pays, too.
+
+In fact put `E=B/x`. Then `4Exy=pz+1`, so `χ(E)=χ(xy)=−1`. Thus **every candidate in (S)** must satisfy
+
+    B/y < E < B(z−W)/(Wy) ≤ 5B/y,    E|B,    χ(E)=−1.
+
+This prescribes a divisor interval before testing `z|x+y`. In particular the entire region `y≥5B/q` is **automatically skipped**. This is a geometric loss, not lack of accurate data on W. A rise also requires `j=4dx−p>p/5`, since `jy=px+n` and `x>y/5`. Thus it is impossible to activate a large supply of late unbalanced payments via this narrow trigger. The Type II exit tested here uses the actual slot `U=(p+z)/4` when z<p: as in §5 it requires opposite divisors `u,v` with `uv|U` and `z|u+v`. A hit gives ordinary ES, not a payment certificate on the record path.
+
+## 16. Long runs of skipped inverse labels at every large p
+
+**Theorem (relative to Burgess's ordinary interval character bound).** Fix `0<ε<1/4`, `K=p^{1/4−ε}`. For all sufficiently large hard p and **every** `1≤B≤K`, there is an h with `4K≤h<p/q+1/p` such that **every**
+
+    h < z ≤ 3h,    p z ≡ −1 mod 4B
+
+occurs in (S) at `y=(p z+1)/(4B)` and is skipped. All these y are before the unique terminal record. This gives `≫K log K` distinct skipped budgets. For `B=1` it includes a whole interval of levels `3 mod 4`, not just sparse samples. It does not force any of their divisor tests.
+
+*Acquire inverse slope without assuming a payment.* Put `D=p^{1/4−ε/2}`. There is an **even** m in `(√(p+1)−p^{1/4+ε/2},√(p+1))` with opposite signs at m−1 and m+1. Otherwise all the consecutive odd numbers in this range have constant sign. Removing the common step 2 modulo p gives a constant sign on a translated interval of length `≫p^{1/4+ε/2}`, impossible by Burgess. Use
+
+    x=(p+1−m)/2,    y=(p+1+m)/2,    d=1,    n=p+1−m².
+
+Here `χ(n)=χ((m−1)(m+1))=−1` and `0<n≪p^{3/4+ε/2}`, so `W(p−1)≫D`. Under full Type II failure this particular pair cannot pay: payment would require `n|xy`, hence every prime factor of n divides `p+1=x+y`. But any prime `r≡3 mod 4` dividing p+1 gives (★) with `u=1, C=(r+1)/4, B′=(p+1)/r`. All remaining prime factors of p+1 have positive character at p by reciprocity and the supplement, contradicting `χ(n)=−1`. This uses a pair to control a threshold, not a claim that the pair itself is a record.
+
+*Last crossing on a progression.* Among positive z in the progression let h be the **last** satisfying `z≤2W(y−1)`. It exists: a z between `4K` and `8K` has `y≥p` and works by the preceding estimate. Also `2W≤(p+√(p²+4q))/(2q)<p/q+1/p` by §10. Thus at every specified later z the strict lower inequality in (S) holds by choice of h, and the upper one holds by monotonicity from h. Indeed `Z_y=z` since `4By=pz+1` and `B<p`. All have `y≥p>5B`, so no increases. As `q≥11`, even `y≤(3ph+1)/4` lies below the terminal budget in §7. Each progression contributes `⌊2h/(4B)⌋≫K/B` budgets, and y determines B uniquely. ∎
+
+Thus any proof forcing Type II at a level `z≡3 mod 4` in the interval `(h,3h]` for B=1 would suffice. These are genuine levels passed over by the running maximum, not merely a list of residues. But there is no implication from length alone: one needs opposite divisors inside the **individual** inventories `(p+z)/4`.
+
+## 17. First activation versus all skipped slots
+
+**Restriction on a first fresh payment.** Suppose the first paid fresh maximum uses (S), and its predecessor in the fresh path is `(u,v,D,N)` in the `(x,y,d,n)` convention. There is a predecessor since W>0. Necessarily
+
+    4 ≤ N < 6ny/(x+y) < 5n,        1 < w/W ≤ 6x/(x+y) < 3.
+
+Indeed `W=u/N`, `z=(x+y)/n≤6W`, `u<v<y`, and the predecessor is unpaid. In particular with `n=1` it must immediately follow `N=4`, and `2x<y<5x`, `u/v>4/5`, `w/W<2`: use `u≥2(x+y)/3` and `x>y/5`. The first paid row of §11 is outside (S), not a trigger proof. A strategy relying on a large jump to activate (S) has the direction backwards.
+
+**Joint failure at 29761 (EVIDENCE, exact single-engine check).** Consider the proposal: somewhere at `2W<Z_y≤6W`, either a fresh rise occurs (automatically paid), or a skipped y gives Type II at **its inverse label** `Z_y` as additive gap. This fails even testing all budgets with no upper bound. At this prime the complete fresh list `(y,w)` is
+
+    (11,1/16) (13,11/164) (14,11/103) (17,13/10) (25,11/4)
+    (185,54) (257,126) (7649,742) (22780,11049/11).
+
+There are 8969 budgets in the band, giving 1130 different z. None increases w, and none of these z gives a Type II solution at `(p+z)/4`. The necessary interval for negative E in §15 gives 29 offers counting `(y,E)` before the class condition, 20 even with `x+y≥z`; none has `z|x+y`. This is not a failure of fresh payment: `(x,y,d,n)=(13,17,1010,10)` at z=3 pays by `10|1010` but overshoots the band (`W=11/103`). Nor does it rule out an ES exit at other slots or at `z≤2W`. For example, additive gap 7 has a Type II hit at `U=7442` using `2·61|U` and `7|2+61`. It is outside all 1130 labels of this band.
+
+**Replay.** Use the §9 C++ engine and `scripts/z102_record_skip.py`. From the fresh list one only needs `z≤⌊6 max w⌋=6026`, and for each `z≡3 mod 4` enumerate all `y|(p z+1)/4` with `4y>z`. These are exactly the budgets with `Z_y=z`: p does not divide the inventory. Test (S) using divisors of B and the necessary sign; independently of the Type I test, enumerate `u,v` with `uv|U` at each proposed Type II level (all z<p here). No extension in p.
+
+```
+(ulimit -v 900000; timeout 14 uv run --offline --no-project --with sympy python -B scripts/z102_record_skip.py /tmp/z102_record_all_check)
+```
+
+**What a no-payment path must do at overshoots (elementary).** Call a pair `x<y` balanced here if `y<5x`. In contrast to (S), when `Z_y=z>6W(y−1)` **any** divisor `x|B` in `(y/5,y)` with `z|x+y` forces a paid fresh maximum. Indeed the construction in §15 gives `w>z/6>W(y−1)`, and any fresh maximum reaching that weight has `m=1` by §14. This is not a criterion for unbalanced payments, which can occur, for instance the only paid fresh rows at 1801 have `(x,y)=(5,114),(44,587)`.
+
+More generally suppose there is no paid fresh maximum. For **every** `z≡3 mod 4` and `x<y<5x` with `xy|(pz+1)/4, z|x+y`, the first crossing of `w≥z/6` must be at **strictly smaller** budget v than y and have `Z_v>z`. Here `z=(x+y)/n<4y` assures `Z_y=z`; the pair itself would exceed z/6 and a first crossing at y could not be unpaid. Thus the absence forces an ascent in labels against a descent in budgets, not merely a missed congruence at the given y. Starting from any such balanced pair one cannot continue finding balanced pairs of the new label with budget ≤v indefinitely. The missing step is to force an initial balanced pair and prevent the ascent from stopping (or get a Type II exit when it stops). Neither is established.
+
+**Decision.** The full path assertion is open. §§15–17 isolate a loss: the inverse-trigger interval exists at every sufficiently large p, but has a provably long part that cannot give a fresh hit; even adding Type II at every skipped label in that interval fails at a hard prime. Full Type II failure remains stronger than this hypothesis. The §6 screens apply, with no transfer in the numerator (in particular the least nonzero excess in the digit is 4), no averaging over p and no inference to divisibility from character cancellation. A next test must see the **overshoots** `Z_y>6W` where the first payment can live, not merely the list of skips.
