@@ -1,7 +1,7 @@
 ## §0
-Result: At a prescribed large hard prime one can isolate the exact zero by a polylogarithmic exclusion gap and test for it by shorter positive-coefficient Fourier sums on panels retaining logarithmic reciprocal mass; positivity remains open. Label: PROVED rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds (internal)
-Scope: Pointwise auxiliary count, not a lower bound for ES or (★).
-Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); §§7 onward unreviewed
+Result: Common-divisor grouping gives a lossless Type II test with an O(p^{1/3} log p) cutoff in one angular frequency and two short divisor charts, but the signed positivity inequality remains open. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
+Scope: Pointwise auxiliary counts and tests, no positive lower bound for ES or (★). §7 is purely asymptotic (astronomically large inputs).
+Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); §§11 onward unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -145,15 +145,17 @@ By (5), *no actual error* on such a row can be in this punctured interval. For t
 
     H₀ L^{−I(c)+o(1)}.                                                     (7)
 
-In particular `∑1/h = L^{3−I(c)+o(1)}` on the whole panel (all disjoint dyad triples from this box). This is a fixed-p statement, not an expectation over primes. Even imposing either broad outer shell from §4 retains `≫ p^b L^{3−I(c)+o(1)}` in total there. Only the **total panel**, not these two outer shells, is used to seek the central atom. Different records represent different pairs because h is squarefree; the count does not sum over repeated aliases.
+In particular `∑1/h = L^{3−I(c)+o(1)}` on the whole panel (all disjoint dyad triples from this box). This is a fixed-p statement, not an expectation over primes. Even imposing either broad outer shell from §4 (there `B₀=⌊p^b⌋`, not the isolation radius B) retains `≫ p^b L^{3−I(c)+o(1)}` in total there. Only the **total panel**, not these two outer shells, is used to seek the central atom. Different records represent different pairs because h is squarefree; the count does not sum over repeated aliases.
 
 *Proof: local digits.* Before the squarefree cut or marking, use the independent-letter main term from §3, optionally with the subrectangle and circle interval in §4. At fixed A, adding `m|h` for `m` coprime to p means
 
     (4Aa−1)b ≡ a mod A m.
 
-There are exactly `A m ∏_{q|m,q∤A}(1−1/q)` possible a residues mod `A m`, and each determines b. Thus the main-term proportion for `m|h` is `m^{-1}∏_{q|m,q∤A}(1−1/q)`. In particular at fixed A the q marks are independent in this model with probabilities
+There are exactly `A m ∏_{q|m,q∤2A}(1−1/q)` possible a residues mod `A m`, and each determines b. Thus the main-term proportion for `m|h` is `m^{-1}∏_{q|m,q∤2A}(1−1/q)`. In particular at fixed A the q marks are independent in this model with probabilities
 
-    λ_q(A)=(1−1[q∤A]/q)/q.
+    λ_q(A)=(1−1[q∤2A]/q)/q.
+
+In particular `λ₂(A)=1/2` also for odd A: `4Aa−1` is always odd (Opus R1b O1; no effect on 𝒬 or the upper bound for the squarefree cut).
 
 The formula for `q^e|h` is `λ_q(A) q^{1−e}`. The weight when averaging over A is a constant times `A^{-3}` in (7), or `A^{-1}` in the subrectangle with interval width proportional to `p^b/H` from §4. In either case A digits modulo products of `O_c(l)` primes of 𝒬 are uniform and independent to main-term precision, by summing a monotone power on progressions of modulus `p^{o(1)}` inside `[U,2U)`.
 
@@ -199,14 +201,14 @@ Here are details. On `‖θ‖≤1/(10K√m)` the sinc quotient gives `F^m≫1` 
 
 **Exact remaining inequality.** Let `S_m` be the sum of W over §7's full panel and `Z_m` the sum of the constant coefficients. With `S_m=Z_m+Y_m`, the signed term is exactly
 
-    Y_m = 2 Re ∑_H ∑_{1≤k≤m(K−1)+1} w_{m,H}(k) e(kp/4)
-                       ∑_{panel, H≤h<2H} e(kp/(4d)) e(kp/(4g)).
+    Y_m = 2 Re ∑_H ∑_{1≤ν≤m(K−1)+1} w_{m,H}(ν) e(νp/4)
+                       ∑_{panel, H≤h<2H} e(νp/(4d)) e(νp/(4g)).
 
 Here `Z_m=(B/√m) L^{3−I(c)+o(1)}` by P and (9). It is enough to prove `Y_m>−Z_m`, with **no** upper control. At m=2 this suffices at frequencies only `O(H/B)`. At `m=⌈log p⌉` and `κ>1/2` the test is even an equivalence on this panel for large p: the total negative leakage is at most `p·16^{-m}=o(1)` since there are at most `p−1` ordered pairs and no repetitions, and a single central record contributes `1−o(1)`. A zero forces `−p·16^{-m}≤Z_m+Y_m≤0`; any positive count gives `Z_m+Y_m≥1−o(1)`. The equivalent test has cutoff `O(H L/B)`, e.g. `O(H/L^{1.7})` at `c=4, κ=2.7`. It actually tests the central atom; in contrast a positive Fejér peak alone would be consistent with **only** leakage. Thus within this typical-isolation calculation the optimum equivalent-test log saving compatible with a growing reciprocal mass exponent is approached as `c↑c₀`, `κ↑c₀ log 2` from below with `κ<c log 2`, where `c₀>1` solves `I(c₀)=3`: the cutoff exponent saving tends to `c₀ log 2−1`. This optimization concerns the displayed constant-parameter family, not arbitrary panel selection. The gain is logarithmic over resolving individual integer spacings, not over the available analytic estimates, which lose powers. The shorter cutoff does **not** make the panel weights independent of `d,g`: squarefreeness, the exact number of marks and isolation still have to be handled in Y. Nor should one expect a fixed relative margin over `−Z_m` merely because of a single hit. I have no lower bound for this signed sum.
 
 ## 9. R1b stress test
 
-`data/z97/lower/filter.txt` tests `B=1,3,8` on the entire height cut with canonical squarefree h and `h≥4B`, not the very narrow asymptotic box of §7. `disc_cent` counts central records surviving isolation by (6) using all odd primes of h. `both_cent` allows either test of (5) as well, separately per r; `isolated` counts all records passing this enlarged isolation. `kernel_sum` uses `W_2` on this enlarged collection. `sum_inv_h` is its reciprocal mass. The integer counts are **EVIDENCE (exact, one engine)**; kernel and reciprocal sums floating-point diagnostics only.
+`data/z97/lower/filter.txt` tests `B=1,3,8` on the entire height cut with canonical squarefree h and `h≥4B`, not the very narrow asymptotic box of §7. `disc_cent` counts central records surviving isolation by (6) using all odd primes of h. `both_cent` allows either test of (5) as well, separately per r; `isolated` counts all records passing this enlarged isolation. `kernel_sum` uses `W_2` on this enlarged collection. `sum_inv_h` is its reciprocal mass. The integer columns are **CERTIFIED** (Opus R1b §5, independent replay of all 63 rows); kernel and reciprocal sums floating-point diagnostics only. This analogue imposes no exact-k condition or 𝒬 restriction: in the asymptotic regime even nonemptiness of 𝒬 requires `L>(10+κ) l³`, far beyond these inputs.
 
 * A sharp test of actual forcing fails even at width 1: at 3361 there are two raw central records above the height floor on h, **neither** isolated, versus 54 isolated records. At 8813281, width 3, 88138 isolated records, positive reciprocal mass, but again no isolated central one despite six raw. Thus isolation can eliminate the *solutions*, not merely the spurious near misses. No implication of positivity just from many isolated trials.
 * The asymmetric sign is useful at actual hits: at 5212561, width 3, (6) retains 0 of 16 central pairs; (5) rescues six, with kernel sum about 5.997. At 9601, width 1, the analogous change is 0 to 2. At width 8 none of the tested rows has an isolated central hit. This refutes no eventual criterion.
@@ -234,3 +236,110 @@ Then, discarding `o(1)` of the pairs per triple of dyads, we have `J≤L l·2^{-
 has nonnegative Fourier coefficients totaling one, degree `n≤h/s`, and vanishes at both `±s/h`. Multiply over S (empty product one) and square. By Cauchy the constant term of the square is at least the reciprocal of the number of frequencies of the product, hence the stated bound. Evaluate at the **exact** `t=(p+T)/4 = p/4+(d+g+2)/(16A²h)`; the nearest displacement is some `r/h`, and if not zero then `|r|∈S` by (5), even at a tie. This proves E. Considering the empty product does not presume such panels exist.
 
 In particular at `c=4` the typical degree is at most `2h L^{1−4 log 2+o(1)}`, with no sign ambiguity or assumption that **all** the near errors are killed. On these retained rows one can replace the kernel in §8 by this polynomial, obtaining the actual count and again needing the signed nonconstant contribution strictly above minus its constant term. Unlike K this does **not** give common coefficients per dyad or a separated reciprocal phase independent of h. The shortening by itself therefore does not imply a corresponding saving on the analytic remainder. The finite examples of lost hits in §9 motivate retaining small surviving s rather than imposing a rigid gap. No estimate here forces even one actual solution.
+
+## 11. R1c: group by a common divisor, not by the obstructing primes
+
+Take `p≥17` prime, `p≡1 mod 4`, not necessarily in 𝔐. There is a power-scale alternative. It avoids both possible losses in §§7–10: the close errors are separated **on the support of the actual arithmetic weights**, and no central hit needs to be discarded. The tradeoff is that now even counting the support is hard. There is no reason to carry over P's lower mass.
+
+**Grouping lemma (PROVED, elementary).** Allow all positive inverse pairs `dg≡1 mod p, d,g≡−1 mod 4`, not just `d,g<p`, and do not impose a sign. Let `x=(d+1)/4, y=(g+1)/4`. As in §2 let `C=(dg−1)/(4p)`, `T=(x+y)/C`. For *each* common divisor `M|x,y` write
+
+    x=M a,      y=M b,      C=M n,      4Mab−a−b=pn.                      (10)
+
+Here `p∤M` is required and will be imposed throughout; (10) follows from `pC=4xy−x−y`. For `t=(p+T)/4` we have `nt=Mab` exactly. Consequently either `t∈ℤ` or `‖t‖≥1/n`, **without** squarefreeness, a probabilistic conditioning assumption, or a typical-spacing assertion.
+
+At `t∈ℤ` suppose `M₀=gcd(x,y)` is prime to p. Write `a₀=x/M₀,b₀=y/M₀,n₀=C/M₀`. Then `(n₀,a₀b₀)=1` by (10), whence `n₀|M₀`. Thus the largest common divisor satisfies `M₀≥√C`. This is why a cut *from below* on the common divisor can keep the central hits. More generally, without a restriction on `M₀`, at an integer t we still have `C|xy` and `C|x+y`. Write `C=s²v` with v squarefree; then `sv|x,y` and `u=x/(sv), w=y/(sv), c=s` give
+
+    p+j=4vuw,      u+w=cj,      j=T>0.                                     (11)
+
+Indeed `j=(x+y)/C`; the sign `χ_p(d)=−1` follows as in §2 since `d=4ucv−1` and `d|cp+u`. These are actual positive denominators by §2. Conversely from any (11) in positive integers (v need not now be squarefree),
+
+    d=4ucv−1,  g=4wcv−1,  C=c²v,  M=cv,  n=c
+
+satisfy (10) with t integral. To see `p∤M`, `p∤v` is automatic since otherwise the three ES denominators would all be divisible by p; if `p|c` then `u+w≥p j`, yet `p=4vuw−j≥2vuw` because `j≤u+w≤2uw`. Thus `u+w≤uw+1≤p/2+1<p`. In particular `c≤p`. The large common divisor is explicit on these hits; we do **not** insist on computing a gcd or knowing the hit's decomposition in order to choose a weight.
+
+### 11.1. A lossless three-chart test for full Type II
+
+Take `P=⌊p^{1/3}⌋`. Orient a solution (11) so `u≤w`. Then
+
+    (uv) c j = uv(u+w) ≤ 2vuw ≤ p.
+
+Hence one of `j,uv,c` is ≤P. These are familiar divisor charts (`Z57_BFII.md` Lemma 1.1); the point here is how to perform the last one using common grouped frequencies.
+
+* J: For `j≤P, j≡−p mod 4` put `X=(p+j)/4`. Test for a divisor `z|X²` with `z≡−X mod j`. Necessity: `z=v u²`; sufficiency: write `z/X=u/w` in lowest terms, so `uw|X` (using also `X²/z∈ℤ`). Since `(X,j)=1`, `j|u+w`. Set `v=X/(uw), c=(u+w)/j`.
+* U: For `m≤P`, `u|m`, test for a divisor `d|p+4um` with `d≡−1 mod 4m`. This is (11) with `m=uv`: `c=(d+1)/(4m), w=(cp+u)/d` since `4m(cp+u)≡p+4mu mod d`. J and U both have exact finite additive Fourier tests of length ≤4P, by ordinary orthogonality. They require the actual divisors.
+* G: For `c≤P`, the pair above lies in `3≤d,g≤4pP`, `M≤2p` since `cv≤(u+w)v≤2uvw≤p` (the looser cutoff is harmless). Use the rectangles below. G may also capture hits of larger c. A G hit **always** gives (11).
+
+Partition each axis into integer intervals `D≤d≤1.01D` starting at D=3 and starting each next interval at the next unused integer, clipping at `4pP`; similarly for g with lower bound G₀. On a given rectangle put
+
+    Q=max(1,(D G₀−1)/(4p)),   H=⌊(33/32) min(P,√Q)⌋.
+
+Sum over **all** `M≤2p`, `p∤M`, `M≥max(√Q,Q/P)`, and all `d,g` in that rectangle in the single class `−1 mod 4M` on both axes with `dg≡1 mod p`. Call this a record, keeping the M multiplicity. On such a pair `Q≤C≤(33/32)Q` by `D G₀≥9`, so `1≤n=C/M≤H`. No true `c≤P` hit is lost: `M=cv≥√C` and `M=C/c≥C/P`. This use of `C` inequalities does not couple the two interval weights once the rectangle and M are fixed.
+
+### 11.2. A signed lower bound with controlled loss
+
+Use the separated θ of (8) and the **same H for the entire rectangle**, including all M. Then
+
+    0<t−θ=(2+1/d+1/g)/(16C) ≤ 1/(6Q) ≤ 11/(64H).
+
+Thus on an exact hit `H‖θ‖≤11/64` and at every non-hit `H‖θ‖≥53/64`, by (10). With
+
+    F(θ)=|(2H)^{-1} ∑_{0≤k<2H} e(kθ)|²,
+
+we have `F≥3/5` on the former, `F≤1/10` on the latter. For the lower bound use `sin z/z≥1−z²/6` for `0≤z≤11π/32`, then square. For the upper use `|sin(πθ)|≥2‖θ‖` to get `(16/53)²`. This covers H=1 too, when there cannot be a non-hit. The cut is arithmetic, not an expectation that small errors remain rare after reweighting.
+
+Let `N_G` count central G records, with multiplicities, and for positive integer R put
+
+    S_R=−∑_{G records} χ_p(d) F(θ)^R,    N=#G records.
+
+**Theorem G (PROVED, elementary).** At the prescribed prime,
+
+    (3/5)^R N_G − 10^{−R} N ≤ S_R ≤ N_G + 10^{−R} N.                      (12)
+
+The sign on the central records is crucial for the first inequality. With `R=⌈8 log p⌉` and `N≤2p(4pP)²≤32p^{11/3}`, (12) proves
+
+    N_G>0   iff   2^R S_R>1/2                                             (13)
+
+for p≥17: the total scaled leakage is `≤32p^{11/3} 5^{−R}<1/2`, and one hit contributes `≥(6/5)^R`. Thus J or U or (13) is **equivalent** to full Type II, without a prescribed-prime exception, and it suffices to prove a one-sided inequality only when both J,U fail. This is not a guarantee of any positive count. The interest in the signed version is that the dual no longer needs the ordinary Kloosterman sum and there are no row-dependent interpolation coefficients. No claim on complexity: these are cutoff lengths in the displayed characters, not the number of records, divisors, or complete sums.
+
+### 11.3. What to lower-bound at the prescribed prime
+
+The separation is useful because the **exact dual** is now a sum of explicitly signed square roots, not an arbitrary-coefficient Kloosterman discrepancy. On each rectangle let `w(k)` be the probability coefficients of the R-fold convolution of `(2H−|k|)_+/(2H)²`, supported on `|k|≤R(2H−1)`. For one admissible M, put
+
+    A_k(r) = p^{-1} ∑_{d in first interval, d≡−1 mod 4M} e(kp/(4d) − rd/p)
+
+and similarly `B_k(s)` for g. Then the contribution to `S_R` is exactly
+
+    −√p ∑_k w(k) e(kp/4) ∑_{r,s mod p} A_k(r) B_k(s) L_p(r,s),
+    L_p(r,s) = χ_p(s)∑_{z²=4rs mod p} e(z/p)    if s≠0,
+               χ_p(r)                           if s=0.                       (14)
+
+Indeed invert the two additive Fourier transforms on residue classes (sum all lifts first). On `dg=1 mod p` the complete sum is the Salié sum `∑_{x≠0}χ_p(x)e((rx+s/x)/p)`; use its classical evaluation at `p=1 mod 4` and Gauss at `s=0` (`Z60_DYNAMICS.md` §4). Thus after grouping, even very close *nonzero* errors have been handled uniformly; (13) requires this **signed** sum above `2^{−R−1}`, with no upper bound, not a preservation of spacing in some independent model. It has no zero-frequency `(r,s)=(0,0)` main term. I cannot control its sign. The power shortening from the generic C-sized grid to `O(p^{1/3} log p)` does not put (14) within reach of termwise complete-sum estimates.
+
+**A sharper falsifiable sufficient inequality.** Let `T₁=∑ F(θ)` over the same G records, with no character. Then
+
+    (9/10)N_G ≥ S₂ − T₁/10.                                                  (15)
+
+On off-center records `F²≤F/10`; on a hit `F²−F/10≤9/10`. So strict positivity of (15)'s right side suffices with angular frequencies `<4P`, still retaining the sign in (14) on the first term. The second term has the same transform with ordinary Kloosterman in place of Salié and no minus sign. A direct positive-part test charging `N/10` against `S₁` instead loses even when the off-center mass is actually tiny. For instance at 3361 that cruder bound is negative. This is a fixed-p comparison, not a bound for one column inferred from its marginal distribution.
+
+### 11.4. Hostile subtest and replay
+
+Test also the **open rectangles** left by J and U, retaining only groups satisfying
+
+    p min(D+G₀+2, M(D+1), M(G₀+1)) ≥ (P+1)(D G₀−1).                         (16)
+
+If J,U both fail, the recovered true record with `M=cv` has `j,uv,wv≥P+1`, and these three quantities equal `p(d+g+2), pM(d+1), pM(g+1)` respectively divided by `dg−1`. Each ratio is decreasing in each coordinate; thus (16) preserves the equivalence conditional on those failures, with the same separable weights. This is a stress test of whether the signed lower bound is just paying for easy solutions.
+
+`data/z97/lower/group.txt` (EVIDENCE, integer enumeration, kernel values floating diagnostic) shows:
+
+* On all 17 rows tested the unrestricted right side of (15) is positive. But **every** row also has J or U, so none demonstrates a rescue in the event of joint failure. In particular at the (★)-zero `p=577` the height cut from §§1–10 misses, whereas the new G test has 14 central records. The record count includes both order and M multiplicity.
+* At `p=23041` (`361 mod 840`, a 𝔊*-zero), J and U succeed already at `j=11,m=1`, and unrestricted G has 28 central records. The open test (16) has four records and **no** central record, and `S₂−T₁/10≈−1.52·10^{-4}` there. At the (★)-zero `23929` (`409 mod 840`, outside 𝔐) again four open records and none central. Thus the unconditional positive-source conjecture on all nonempty open panels fails even inside the hard classes. At 3361, U fails, J succeeds, but two open records are central. The screening question is genuinely conditional on excluding **both** other exits, not just applying (16).
+* F1: central records force `Jacobi(p,d)=−1`; there are none at odd squares. Formula (14) also needs the nonprincipal prime character. F2: the periods and the divisibility of `p+j` are numerator-four conditions; a numerator-eight test has different periods and j residue, and (12) gives no positive source uniform in the numerator. In particular 17,131,241 do not license such a transfer. F3: no prime-dual inference from any composite row. F4: includes the seven listed (★)-zero primes through 102001, the boundary example 4201 and the controls in §5. No contradiction with the larger censuses; no asymptotic inference from the panel.
+
+Replay:
+
+    ulimit -v 6000000
+    timeout 60 uv run --offline --no-project python -B scripts/z97_lower_group.py > data/z97/lower/group.txt
+
+For efficient finite enumeration the code uses `n≤33P/32, M≥32n/33` (from `C≤33Q/32≤33M²/32`) and `pn≥2Mab` from (10), so `a≤√(33p/64)` in the `a≤b` orientation. For each n,a it factors `pn+a` for possible d, restores both orders, and cross-checks the records directly by inverse congruences for the tested `p≤577`. The `hopen` column counts central records in (16), `Lopen` is the right side of (15) there. The code also compares all complete signed sums at p=17,41 with (14) numerically. No replay of a generic bound for the signed dual is implied.
+
+**Remaining gap.** Forcing through these short frequencies needs a lower bound for (14) conditional on the actual simultaneous J,U failures. The natural next experiment is to exploit those failures in (10), rather than treating (16) as their replacement: for `n≤H`, a near error `r=Mab−n(p+j)/4` also satisfies `a+b=nj+4r`, coupling a shifted J input to a factorization. It is not permissible to round that factorization or to assume a missing small-modulus divisor at `r=0` controls its shift.
