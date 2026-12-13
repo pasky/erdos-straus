@@ -1,7 +1,7 @@
 ## §0
-Result: Both integer error shells at B=p^b (2/3<b<1) have ≫_b B log³p distinct signed inverse pairs at every large hard prime, not a result at error zero. Label: PROVED rel. Weil, Salié, Selberg and elementary divisor bounds (internal)
+Result: At a prescribed large hard prime one can isolate the exact zero by a polylogarithmic exclusion gap and test for it by shorter positive-coefficient Fourier sums on panels retaining logarithmic reciprocal mass; positivity remains open. Label: PROVED rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds (internal)
 Scope: Pointwise auxiliary count, not a lower bound for ES or (★).
-Review: none
+Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); §§7 onward unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -28,7 +28,7 @@ Equivalently, given the first two conditions (with positive integral a,b), `A|a+
     4ab−(a+b)/A = ph,     T=(a+b)/(Ah),
     r_j = h(T−j)/4 = ab−h(p+j)/4   for j≡−p mod 4.               (1)
 
-**Central atom (elementary).** `r_j=0` gives a positive integral ES solution. Indeed `h|ab` and `h|a+b`, so writing `h=s²v` with v squarefree, `sv|gcd(a,b)` (at every prime, the smaller valuation is at least half the valuation in h). Put `u=a/(sv), w=b/(sv), c=As`. Then `4vuw=p+j` and `u+w=cj`. Thus `4cuvw=u+w+cp`, giving the denominators `vuw, ucvp, wcvp`. Conversely the primitive Type II equations `p=4vuw−(u+w)/c` with v here allowed arbitrary give `d=4ucv−1, g=4wcv−1`, `C=c²v` and a zero at A=c whenever both factors are <p. The sign follows from `d|cp+u` and `(-uc/d)=−1` (Jacobi: every odd prime of uc has symbol +1 against d by reciprocity and `d≡−1 mod 4uc`; if uc even then `d≡7 mod 8`). Hence `(d/p)=(p/d)=−1`. This is a subfamily via the height condition; it need not exhaust Type II. The test allows more than (★): `C|((d+1)/4)²` is enough, not `C|(d+1)/4`. In fact given the inverse pair this square divisibility is equivalent to `T` integral **with `T≡−p mod 4`** because `(d+1)(g+1)=4Cp+d+g+2`, and `d(d+1)(g+1)=(d+1)²+4Cp(d+1)≡(d+1)² mod 16C` with d a unit there.
+**Central atom (elementary).** `r_j=0` gives a positive integral ES solution. Indeed `h|ab` and `h|a+b`, so writing `h=s²v` with v squarefree, `sv|gcd(a,b)` (at every prime, the smaller valuation is at least half the valuation in h). Put `u=a/(sv), w=b/(sv), c=As`. Then `4vuw=p+j` and `u+w=cj`. Thus `4cuvw=u+w+cp`, giving the denominators `vuw, ucvp, wcvp`. Conversely the primitive Type II equations `p=4vuw−(u+w)/c` with v here allowed arbitrary give `d=4ucv−1, g=4wcv−1`, `C=c²v` and a zero at A=c whenever both factors are <p. The sign follows from `d|cp+u` and `(-uc/d)=−1` (Jacobi: every odd prime of uc has symbol +1 against d by reciprocity and `d≡−1 mod 4uc`; if uc even then `d≡7 mod 8`). Hence `(d/p)=(p/d)=−1`. This is a subfamily via the height condition; it need not exhaust Type II. Within the height cut it contains every (★) solution with both endpoints ≥2 (`Z60_DYNAMICS.md` Lemma 1); a boundary solution need not occur, e.g. `(382,1,3)` at `p=4201` has factor `4583>p` (Opus O1). The divisibility condition is weaker than (★)'s: `C|((d+1)/4)²` is enough, not `C|(d+1)/4`. In fact given the inverse pair this square divisibility is equivalent to `T` integral **with `T≡−p mod 4`** because `(d+1)(g+1)=4Cp+d+g+2`, and `d(d+1)(g+1)=(d+1)²+4Cp(d+1)≡(d+1)² mod 16C` with d a unit there.
 
 The multiplicity over A is intentional: for fixed d,g, `A|gcd((d+1)/4,(g+1)/4)` and `A²|C`. All these rows enter the central atom together. The noncentral rows have different integer spacings. One-sided idea: can the same-prime costs at small nonzero r be charged to the central atom? For these rows we have the exact factorization
 
@@ -38,7 +38,7 @@ The r=0 argument does not use rounding; nonzero r do not count as solutions.
 
 ## 3. First pointwise estimate
 
-**Proposition (relative to classical Weil and Salié bounds and Erdős–Turán).** Fix positive α,δ,β such that
+**Proposition (relative to classical Weil and Salié bounds, Kusmin–Landau and Beurling–Selberg).** Fix positive α,δ,β such that
 
     3δ + 3α + 2β < 1/2.
 
@@ -52,7 +52,7 @@ uniformly in A,I. In particular we count actual signed divisors of `4Cp+1` in `�
 
     e(t a/A + k p/(4(4Aa−1)))
 
-is `≪ log p + √(1+k p/D)` for integer k≥0. Indeed within `O((1+k p/D)/L)` of the linear frequency t/A on the circle, use Cauchy and Parseval (at most `O(1+p(1+k p/D)/L)` frequencies, squared norm `O(L/p)`). Else the derivative is monotone and stays away from integers by at least half that distance; the first derivative test followed by harmonic summation gives the log. This is uniform in t.
+is `≪ log p + √(1+k p/D)` for integer k≥0. Indeed within `O((1+k p/D)/L)` of the linear frequency t/A on the circle, use Cauchy and Parseval (at most `O(1+p(1+k p/D)/L)` frequencies, squared norm `O(L/p)`). Else the derivative is monotone and stays away from integers by at least half that distance; the Kusmin–Landau first derivative test followed by harmonic summation gives the log. In the range used below, `kpA/D²≪p^{β+η+α+2δ−1}=o(1)` by the hypothesis with small η; thus the reciprocal phase per step stays below one. This is uniform in t.
 
 At each frequency pair the completed sum over `dg=1 mod p` with sign cut is a linear phase times half the difference of Kloosterman and Legendre-twisted Kloosterman sums (invert the affine maps). The constant pair gives `(p−1)/2`, all others are `O(√p)` including a single zero frequency. Thus the raw k-th Fourier sum has error `O(√p(log² p+k p/D))` over its **independent-letter** model, the sum on the same intervals with `A|a+b` but no inverse or sign test, times `(p−1)/(2p²)`. At k=0 this model gives `(1+o(1)) L²/(2pA)`. At positive k≤`p^{β+η}` with η sufficiently small, fix b; a runs with step A and the reciprocal phase has monotone absolute derivative in step units comparable to `k(p/D)A/L=o(1)`. The first derivative bound gives `O(L/(Ak p^δ))` per b. Thus the model Fourier bound is `≪ L²/(pA k p^δ)`. For intervals of length as small as `p^{−β}`, use the Selberg form of Erdős–Turán (trigonometric majorant/minorant of degree K with constant coefficient `|I|±1/(K+1)` and other coefficients `O(min(|I|+1/K,1/k))`), not just `1/k`. Take `K=⌊p^{β+η}⌋`. The model's nonzero modes are a relative `O(p^{−δ} log p)`; the completion errors cost `O(√p(log³p+Kp^δ))=o(p^{−β}L²/(pA))` by the displayed strict inequality. This proves the proposition.
 
@@ -107,9 +107,9 @@ This never asks for an upper bound on the central spikes. At `B=⌊p^.75⌋`, (3
 |F1 odd squares|The signed starting set is empty: `Jacobi(n,d)=+1` for every inverse pair. Checked also at `9,25,121,841,10201`. The completion argument needs a nonprincipal Legendre symbol.|
 |F2 numerator 8|Replacing 4 by 8 requires both factors `−1 mod 8`, `j≡−p mod 8`; (4a) is not asserted there. All of `11,17,131,241` have zero central counts for 8. At 131 the numerator-four test already has `(d,g,j)=(7,75,21)`, excluded at 8. At 241 even the numerator-four test misses; the signed noncentral count in the 8-test is positive at width 16. The `data/z58/screens/r8_zeros_1e10.txt` rows restrict (★) to even C, not full Type II, and are not assumed to be zeros of our test. No eventual argument distinguishing 4 from 8 has been obtained.|
 |F3 composite rows|At 4545 the central count is zero but there are 30 records in `0<|r|≤16`; no inference from the latter. At 105 the central factor pair (71,71) occurs. No use of primitivity of denominators at composite inputs.|
-|F4 restricted zeros|All 14 listed (★) failures tested, plus `17401609,193,2521,3361`; no new ES failure. A central witness escapes (★) at 13 of the listed 14. The other restricted tests (e.g. 𝔊*) are not necessary for the central witness.|
+|F4 restricted zeros|All 14 listed (★) failures tested, plus `193,2521,3361` and the composite `17401609=47·370247` (Jacobi row); no new ES failure. A central witness escapes (★) at 13 of the listed 14. The other restricted tests (e.g. 𝔊*) are not necessary for the central witness.|
 
-**Replay (single lane, exact integer code; no independent check).** From the root:
+**Replay (CERTIFIED, exact integer code; independent Opus replay of all 33 rows' counts and ES check for all m=4 central pairs, review §6).** From the root:
 
     ulimit -v 6000000
     timeout 150 uv run --offline --no-project python -B scripts/z97_lower.py > data/z97/lower/panel.txt
@@ -126,3 +126,111 @@ This never asks for an upper bound on the central spikes. At `B=⌊p^.75⌋`, (3
 Indeed `ab≡r`, `a+b≡4Ar mod h` give the first relation. Since `db−a=pAh`, `(p/d)=−(h/d)` by the same reciprocity as in §2. Thus `(h/d)=1` and `(-d/H)=(H/d)=(2/d)^e`. Now `dr≡a²` and `d(4A²r−1)≡(2Aa−1)² mod h`. This proves the separate Jacobi constraints. The finite code checks (5) at all retained `|r|≤16` records for m=4. In particular with odd h the first **positive** error `+1` costs `h≡1 mod 4`, the first **negative** error has no such restriction from `−r`. At zero the two tests are vacuous or automatic in the odd case.
 
 **Gap and next step.** Neither varying A inside the same pair nor counting its aliases can change a miss to a hit. Try a one-sided comparison of small signed errors after the squarefree-h pruning: (5) constrains each *nonzero* error through primes of h in the discriminant test, and by a global symbol not symmetric in the two signs. Test whether local thinning of the two error sides can actually remove the noncentral mass at a controllable scale, before trying an upper sieve on (2). The key problem is scale: sieving a fixed finite set of errors on otherwise unrestricted h would not suffice; conditioning h to eliminate those errors must preserve enough signed inverse pairs **at that width**. No implication of this kind proved.
+
+## 7. R1b: isolating the actual central atom
+
+Here the radius is in **integer error units**. We arrange a *forbidden punctured interval* by using only a few of the prime factors of h already on the pair, not by demanding that h be divisible by a particular large primorial. We then put a low-degree test entirely inside this gap in the one-sided sense. The result is a sufficient inequality with no leakage problem at zero. I cannot prove the inequality.
+
+Use `L=log p`, `l=log L`, natural logs. Fix constants `c>0`, `0<κ<c log 2`, and set
+
+    B=⌊L^κ⌋,   k=⌈c l⌉,   I(c)=1−c+c log c.
+
+Say `(A,h)` passes **isolation** if for every `0<|r|≤B` some odd prime q dividing h has
+
+    (r(4A²r−1)/q) = −1.                                                 (6)
+
+By (5), *no actual error* on such a row can be in this punctured interval. For the analytic lower bound we use just primes in `𝒬=(L^{10+κ},exp(L/l²)]`. The additional global sign tests in (5) may only enlarge the collection of isolated rows if used as **alternative obstructions** for each r. Their finite effect is substantial (§9).
+
+**Proposition P (PROVED relative to §4.1 and Mertens).** Take the inverse-pair dyads in a small fixed box as in §4.1, with separate D,G and now `U≤A<2U`, `U=p^α`. Use `H₀=DG/(4pU²)`. Among the signed pairs with the nested digit of §2 and squarefree h, take those with exactly k factors of h in 𝒬 and satisfying (6) using 𝒬. Their number in each triple of dyads is
+
+    H₀ L^{−I(c)+o(1)}.                                                     (7)
+
+In particular `∑1/h = L^{3−I(c)+o(1)}` on the whole panel (all disjoint dyad triples from this box). This is a fixed-p statement, not an expectation over primes. Even imposing either broad outer shell from §4 retains `≫ p^b L^{3−I(c)+o(1)}` in total there. Only the **total panel**, not these two outer shells, is used to seek the central atom. Different records represent different pairs because h is squarefree; the count does not sum over repeated aliases.
+
+*Proof: local digits.* Before the squarefree cut or marking, use the independent-letter main term from §3, optionally with the subrectangle and circle interval in §4. At fixed A, adding `m|h` for `m` coprime to p means
+
+    (4Aa−1)b ≡ a mod A m.
+
+There are exactly `A m ∏_{q|m,q∤A}(1−1/q)` possible a residues mod `A m`, and each determines b. Thus the main-term proportion for `m|h` is `m^{-1}∏_{q|m,q∤A}(1−1/q)`. In particular at fixed A the q marks are independent in this model with probabilities
+
+    λ_q(A)=(1−1[q∤A]/q)/q.
+
+The formula for `q^e|h` is `λ_q(A) q^{1−e}`. The weight when averaging over A is a constant times `A^{-3}` in (7), or `A^{-1}` in the subrectangle with interval width proportional to `p^b/H` from §4. In either case A digits modulo products of `O_c(l)` primes of 𝒬 are uniform and independent to main-term precision, by summing a monotone power on progressions of modulus `p^{o(1)}` inside `[U,2U)`.
+
+*Precision of this comparison.* Any list of `O(l)` primes of 𝒬, with bounded powers, costs `p^{o(1)}` both in modulus and in number of expanded terms summed over such lists (also allowing a bounded number of possible states per prime). For a required mark at q we may impose any subset of A mod q, e.g. the subset not obstructing a specified r. For each fixed A the progression-count and completion proof of §4.1 works for the combined modulus `A m`, with `A m` possible class pairs instead of A, and the same two short-interval margins; summing over A, residue restrictions and all lists loses only `p^{o(1)}` beyond the extra A cost already allowed in §4.1. The endpoint and model nonzero-mode errors there have power savings too: keep the strict margins on the compact box, and in the interval sandwich the relative padding is power-small. The progression error for averaging A costs `p^{o(1)}/U` relatively to the unrestricted main term. Hence all these comparisons have error smaller than any fixed negative power of L times the unrestricted mass. No independence of the *whole* factorization at the prescribed input is asserted.
+
+*Number of marks and failed exclusions.* Uniformly for fixed A in the model, `∑_{𝒬} λ_q(A)=l+O(log l)` and `∑_{𝒬} λ_q(A)²=o(1/l²)`. The probability of exactly k marks is `L^{−I(c)+o(1)}`: multiply `∏(1−λ_q)` by the kth elementary symmetric function of the odds `λ_q/(1−λ_q)`; this function is `(1+o(1))(∑ λ_q/(1−λ_q))^k/k!` since the relative cost of a repeat in k draws is `o(1)`. Apply Stirling. For a fixed `0<|r|≤B`, conditional on a q-mark in the independent A-digit model, the chance of **not** obstructing r at q is at most `1/2+O(1/q)`. Indeed the quadratic character of `4r² A²−r` sums to −1 over A mod q by counting differences of squares, with at most two zeros, and the mark slightly reweights the zero residue of A. Under this model the marked digits stay independent conditional on the entire marked set. Thus the probability of exactly k marks and a failure of isolation at some r is at most
+
+    L^{−I(c)+o(1)} · 2B · (1/2+O(L^{−10−κ}))^k = o(L^{−I(c)+o(1)})
+
+with a fixed power of L to spare (the saving is `c log 2−κ`).
+
+To transfer these statements one need not compare all digits at once. Sum over the k distinguished marks (each required to pass that r when testing a failure) and impose absence of all other marks by successive even and odd Bonferroni truncations at `J=⌊C l⌋` and `J+1`. The width in the model is bounded by `(∑ 1/q)^{k+J+1}/(k!(J+1)!)` with the sum over 𝒬, after choosing the parities as these two neighboring integers. It is smaller than any prescribed log power with C large in terms of c,κ and that power. This pays for the union over r too. The expansions satisfy the preceding precision comparison. This is the same bounded-list principle as `notes/z84/NONCRT_POINTWISE.md` §9; here we mark the actual level quotient of a signed inverse pair.
+
+*Squarefree cut.* Discard all `q²|h` with `q≤p^ρ` as in §4.1. For `q≤L^{10+κ}` outside 𝒬 the preceding comparison for exactly k marks applies with the additional `q²|h`: in the model the cost at each A is at most `1/q²` times its exact-k mass. For 𝒬 use the following direct estimate. Conditional on exactly k marks at fixed A, a marked q has one more digit with probability `1/q`; the total cost is at most `k/L^{10+κ}`. This comparison uses the same lists with one distinguished index repeated; summing over it costs only `p^{o(1)}`. For unmarked-range primes `q>max 𝒬` through `p^ρ` the unrestricted estimate of §4.1 costs `o(L^{-N})` relatively for any fixed N (the summed main fractions are `≪1/max 𝒬`, and the completion error has power saving). For primes beyond `p^ρ` the divisor estimate of §4.1 saves a power even relative to the thinner shell; the argument only uses `α+β<ρ`. Hence the squarefree cut costs at most `.65+o(1)` of the exact-k mass before removing the negligible failed exclusions. This proves P.
+
+**Sharp transition for this particular choice of blockers (PROVED relative also to Weil's multiplicative character bound for squarefree quartics).** If instead `κ>c log 2`, then among the exact-k rows in (7) *before* imposing (6), the fraction isolated using 𝒬 goes to zero, even on the squarefree-h panel. Indeed, let V be the number of nonzero trials `|r|≤B` surviving the selected marks' discriminant tests. In the independent A-digit model, conditional on any particular k marked primes, the first moment is `(1+O(k/Q₀)) 2B/2^k`, `Q₀=L^{10+κ}`. For two distinct trials r,s, at one marked q their joint survival probability is `1/4+O(q^{-1/2})`: the polynomials `4r² A²−r,4s² A²−s` have simple roots and no common root over the algebraic closure mod q (`q>2B`), and the quadratic character sum of their product has magnitude `≤3√q`. Zero digits and the bias of A cost `O(1/q)`. Thus conditional on the marked set, the relative mean square deviation about `2B/2^k` is `O(2^k/B+k/√Q₀)`. The preceding bounded-list comparison transfers the first two moments with any needed fixed log saving: simply require the k marks to let one or two specified r's survive, and choose the truncation constant before summing over the `O(B²)` choices. This bounds the fraction with `V=0` by `o(1)`; the squarefree restriction retains positive proportion and so cannot reverse this conclusion. This is a threshold for **typical isolation by the designated marks only**, not a no-go using all prime factors or the global sign or selecting a much thinner family.
+
+**Scope.** With c=1 any `κ<log 2` costs no fixed log power. More aggressively one may use `c=4, κ=2.7`, with `I(4)=4 log 4−3<3` so that reciprocal mass still tends to infinity. These are **not** estimates of the mass in `|r|≤B`: on this panel the latter would be an estimate of actual solutions. In particular P makes it unsafe to just assume a continuous law down to a polylogarithmic width.
+
+## 8. Transfer without a leakage hypothesis
+
+**Proposition K (PROVED, elementary).** Use any collection of the signed inverse pairs of §2 on which nonzero integer errors `|r|≤B` are impossible (e.g. §7, or the enlarged isolation rule using (5)). Require `h≥4B`, squarefree, and `B≥1` integral. Group h in dyads `H≤h<2H` with H a power of two, so `H>2B`. Use the *separated* phase
+
+    θ = p/4 + p/(4d) + p/(4g),
+    h((p+T)/4−θ) = (2+1/d+1/g)/(16A²) ≤ 1/(6A²).                           (8)
+
+Since T is positive and `j≡−p mod 4`, a central record is exactly `(p+T)/4∈ℤ`; in the absence of one the distance to the nearest integer is ≥`(B+1)/h` by isolation. Thus the following is an actual one-sided test, not a way of paying for a near miss. Set
+
+    ρ=B/(2H),   K=⌈2/ρ⌉,   F(θ)=|K^{-1} ∑_{0≤a<K} e(aθ)|²,
+    W_m(θ)=F(θ)^m (1−sin²(πθ)/sin²(πρ)),    m≥2 integral.
+
+Every off-center record has `‖θ‖>ρ` and hence `−16^{-m}≤W_m≤0`: use `F≤(K sin πθ)^{-2}` (absolute value understood) and `K sin(πρ)≥4`. On a central record, `‖θ‖≤1/(6h)` and `K‖θ‖≤(4+B/H)/(6B)≤.75/B`, so `W_m>0`, and `W_m=1−O(m/B²)` for large B. These statements use the non-rounded phase and, for positivity of j at an integer T, positivity of T itself.
+
+**Positive Fourier coefficients.** `W_m` is even of degree ≤`m(K−1)+1`, with nonnegative Fourier coefficients summing to one. For `m=2` write `u(n)=(K−|n|)_+`, `f=(u*u)/K⁴`, the coefficients of `F²`. Those of `W_2` are `f(n)+Δ²f(n)/(2(1−cos(2πρ)))` with centered second difference
+
+    K⁴ Δ² f(n) = u(n+K)+u(n−K)−2u(n).
+
+The difference is negative only for `|n|<2K/3`. There `f(n)≥1/(24K)` by restricting convolution indices to `[n/2−K/6,n/2+K/6]` (at least K/6 integers since K≥8). The negative correction has magnitude at most `1/(K³·8ρ²)≤1/(32K)`. Thus in that interval the coefficients are even `≥1/(96K)`. Higher m follows by convolution with the coefficients of `F^{m−2}`. For the constant coefficient `w_{m,H}(0)` we have
+
+    w_{m,H}(0) ≍ 1/(K√m).                                                   (9)
+
+Here are details. On `‖θ‖≤1/(10K√m)` the sinc quotient gives `F^m≫1` and the sign factor is ≥1/2. For `|θ|≤1/(2K)`, `1−F` is the average of `1−cos(2π(a−b)θ)` over `a,b<K`, so `F≤exp(−c₀ K²θ²)` there with absolute `c₀>0`. For `1/(2K)≤|θ|≤1/K`, `K sin(π|θ|)≥K sin(π/(2K))≥√2`, and beyond that `F≤(2K|θ|)^{-2}` on the remaining half-period. These give the upper bound by integrating `F^m`. To get the lower bound without a negative-tail loss, convolve `W_2` with the coefficients of `F^{m−2}`: just using the single index 0 would lose a K. Instead note for `m≥3` that **each** coefficient of `F^{m−2}` at `|n|≤K/4` is `≫1/(K√m)`. Indeed in its cosine integral the negative region is beyond `1/K`, costing `O(4^{−(m−2)}/(K(m−2)))`, while the small interval gives the stated positive order. For bounded m use convolution directly, keeping the first `m−3` indices within `K/(4m)` of zero (including index zero if this is <1), leaving the last within `K/2`. Sum against the above `1/(96K)` lower bound on `W_2`. This proves (9).
+
+**Exact remaining inequality.** Let `S_m` be the sum of W over §7's full panel and `Z_m` the sum of the constant coefficients. With `S_m=Z_m+Y_m`, the signed term is exactly
+
+    Y_m = 2 Re ∑_H ∑_{1≤k≤m(K−1)+1} w_{m,H}(k) e(kp/4)
+                       ∑_{panel, H≤h<2H} e(kp/(4d)) e(kp/(4g)).
+
+Here `Z_m=(B/√m) L^{3−I(c)+o(1)}` by P and (9). It is enough to prove `Y_m>−Z_m`, with **no** upper control. At m=2 this suffices at frequencies only `O(H/B)`. At `m=⌈log p⌉` and `κ>1/2` the test is even an equivalence on this panel for large p: the total negative leakage is at most `p·16^{-m}=o(1)` since there are at most `p−1` ordered pairs and no repetitions, and a single central record contributes `1−o(1)`. A zero forces `−p·16^{-m}≤Z_m+Y_m≤0`; any positive count gives `Z_m+Y_m≥1−o(1)`. The equivalent test has cutoff `O(H L/B)`, e.g. `O(H/L^{1.7})` at `c=4, κ=2.7`. It actually tests the central atom; in contrast a positive Fejér peak alone would be consistent with **only** leakage. Thus within this typical-isolation calculation the optimum equivalent-test log saving compatible with a growing reciprocal mass exponent is approached as `c↑c₀`, `κ↑c₀ log 2` from below with `κ<c log 2`, where `c₀>1` solves `I(c₀)=3`: the cutoff exponent saving tends to `c₀ log 2−1`. This optimization concerns the displayed constant-parameter family, not arbitrary panel selection. The gain is logarithmic over resolving individual integer spacings, not over the available analytic estimates, which lose powers. The shorter cutoff does **not** make the panel weights independent of `d,g`: squarefreeness, the exact number of marks and isolation still have to be handled in Y. Nor should one expect a fixed relative margin over `−Z_m` merely because of a single hit. I have no lower bound for this signed sum.
+
+## 9. R1b stress test
+
+`data/z97/lower/filter.txt` tests `B=1,3,8` on the entire height cut with canonical squarefree h and `h≥4B`, not the very narrow asymptotic box of §7. `disc_cent` counts central records surviving isolation by (6) using all odd primes of h. `both_cent` allows either test of (5) as well, separately per r; `isolated` counts all records passing this enlarged isolation. `kernel_sum` uses `W_2` on this enlarged collection. `sum_inv_h` is its reciprocal mass. The integer counts are **EVIDENCE (exact, one engine)**; kernel and reciprocal sums floating-point diagnostics only.
+
+* A sharp test of actual forcing fails even at width 1: at 3361 there are two raw central records above the height floor on h, **neither** isolated, versus 54 isolated records. At 8813281, width 3, 88138 isolated records, positive reciprocal mass, but again no isolated central one despite six raw. Thus isolation can eliminate the *solutions*, not merely the spurious near misses. No implication of positivity just from many isolated trials.
+* The asymmetric sign is useful at actual hits: at 5212561, width 3, (6) retains 0 of 16 central pairs; (5) rescues six, with kernel sum about 5.997. At 9601, width 1, the analogous change is 0 to 2. At width 8 none of the tested rows has an isolated central hit. This refutes no eventual criterion.
+* Screens: F1 still empty (121). F2: for 8 the inverse congruences and central j change as in §5; the discriminant becomes `4r(16A²r−1)` with the same generic quadratic character calculation, so the frequency saving alone does **not** distinguish 4. F3: at 4545 width 1, 34 isolated records and zero central; the row at 17401609 is composite as before. F4: includes all 14 (★)-zero primes. Nothing transfers through averaging the input.
+
+Replay (one unsigned-int sieve table of `⌊17401609/4⌋+1` entries, streaming pairs):
+
+    ulimit -v 6000000
+    timeout 180 uv run --offline --no-project python -B scripts/z97_lower_filter.py > data/z97/lower/filter.txt
+
+## 10. Exact interpolation even when the nearest error survives
+
+**Proposition E (PROVED relative to §7).** There is another way to avoid *all* off-center leakage, at the price of coefficients depending on A,h. Use the same exact-k squarefree panel **before** imposing isolation. For each A,h let S consist of `1≤s≤h/2` for which at least one of the errors `±s` is not obstructed by the marked primes of h in (6). Do not use knowledge of d or g beyond A,h. Define
+
+    J(A,h)=∑_{s∈S} 1/s.
+
+Then, discarding `o(1)` of the pairs per triple of dyads, we have `J≤L l·2^{-k}`. On **every** pair (even discarded ones, using its own J), a trigonometric polynomial with nonnegative Fourier coefficients summing to one, of degree `≤2h J`, gives exactly 1 at a central hit and exactly 0 otherwise. Its constant coefficient is at least `1/(1+2h J)`.
+
+*Harmonic budget.* For any fixed nonzero integer `|r|≤p`, not just the small trials, the conditional probability of passing all marked primes in the independent-digit model given exactly k marks is `≤(1+o(1))2^{-k}`, uniformly. Indeed the only new issue is primes `q|r`. Their total odds are `O(L/L^{10+κ})` since there are at most `O(L)` distinct such primes. Average each mark probability over the uniform A digit; the odds of a marked q are `w_q=Pr(mark)/Pr(no mark)`. Requiring survival at that q replaces its odds by `w_q·Pr(pass | mark)` in the elementary symmetric polynomial, leaving the prefactor unchanged. The new sum of odds is at most `(1/2+o(1/l))∑w_q` by the character calculation of §7, bounding the conditional survival probability by one at the exceptional primes. Bound the new kth elementary symmetric function from above by the kth power sum-of-odds bound divided by k!, and use the no-repeat estimate of §7 in the denominator. This proves the probability assertion. The same bounded-list transfer applies with log-power savings uniformly per r, since r enters only via allowed residue sets for A. Summing the errors with weights `1/|r|` costs only `O(L)`; enlarge the s range to `1≤s≤p` for this upper bound. The squarefree cut retains positive proportion by §7, so the mean of J is `O(L·2^{-k})`. Apply Markov. This step averages only over inverse pairs at the fixed input.
+
+*Exact test.* For `s∈S` choose n the nearest integer to `h/(2s)` and `z=cos(2π n s/h)`. Then `|ns/h−1/2|≤s/(2h)≤1/4`, hence `z≤0`. The factor
+
+    (cos(2π n t)−z)/(1−z)
+
+has nonnegative Fourier coefficients totaling one, degree `n≤h/s`, and vanishes at both `±s/h`. Multiply over S (empty product one) and square. By Cauchy the constant term of the square is at least the reciprocal of the number of frequencies of the product, hence the stated bound. Evaluate at the **exact** `t=(p+T)/4 = p/4+(d+g+2)/(16A²h)`; the nearest displacement is some `r/h`, and if not zero then `|r|∈S` by (5), even at a tie. This proves E. Considering the empty product does not presume such panels exist.
+
+In particular at `c=4` the typical degree is at most `2h L^{1−4 log 2+o(1)}`, with no sign ambiguity or assumption that **all** the near errors are killed. On these retained rows one can replace the kernel in §8 by this polynomial, obtaining the actual count and again needing the signed nonconstant contribution strictly above minus its constant term. Unlike K this does **not** give common coefficients per dyad or a separated reciprocal phase independent of h. The shortening by itself therefore does not imply a corresponding saving on the analytic remainder. The finite examples of lost hits in §9 motivate retaining small surviving s rather than imposing a rigid gap. No estimate here forces even one actual solution.
