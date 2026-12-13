@@ -1,81 +1,107 @@
 ## §0
-Result: R1b correction. Round 1 used only the (U) and (U⁻¹) boxes (= ET II1, I4) of the seven Elsholtz–Tao families. For that sub-menu, the ℓ-generic points x(2), x(3) are sterile (Lemmas U1–U2). For the **full** seven families this is false: x(2) is covered at level 1 by a (Q) box at ℓ=11 and at ℓ=13 (§3a). The round-1 "PC_ℓ refuted" consequence is withdrawn as a statement about ET. What remains is a sub-menu remark that is redundant with the z78–z80 R17 sterile-measure programme.
-Label: PROVED (U1–U2, scoped to (U)/(U⁻¹) only); CERTIFIED-small (level-1 (P)/(Q) boxes, one script)
-Scope: Sub-menu (U)∪(U⁻¹) boxes on the ℓ-generic line only. Nothing about the full ET failure set, about finite ET menus, or about ES at any n.
-Review: director R1b correction applied; no cross-model review
-Triage: NULL (sub-menu instance of the known R17 programme; nothing for FRONTIER)
+Result: R1b repair. Round 1 used only the fixed-slice families II1 and I4 of Elsholtz–Tao (ET) §2 (the (U) and (U⁻¹) boxes of `POINTWISE_MORDELL17.md` Lemma 1.1).
+For that slice union U_s, the ℓ-generic points x(2), x(1/2) and x(3) lie in the complement K_s, under the residue hypotheses below (Lemmas U1–U2).
+The x(2) case is **prior**: `NONCONG_LIFTS.md` §5 Thm 2.6(b,c). The x(3) case and the self-similar form U1 are clean specialisations; the U-to-Type-II transformation is already in `POINTWISE_MORDELL17.md` §§5.
+For the **full** seven ET families the slice statements are **false**: (Q) = II2 boxes cover x(2), x(6) at 11, x(2) at 13 and x(3) at 17 at level 1 (§3a).
+The round-1 "PC_ℓ refuted" consequence is withdrawn as a statement about ET.
+Label: PROVED (elementary; U1–U2 for K_s only); CERTIFIED-small (level-1 II2 controls, hand-checked and by script)
+Scope: Fixed-slice classes II1 ∪ I4 on the ℓ-generic line, for odd primes ℓ ≥ 11 under the stated residue hypotheses. The success test of §2 is for odd primes p ≡ 1 (4) only. Nothing about the full ET failure set, all-seven finite menus, composites in general, or ES at any n.
+Review: cross-model Astra `data/z100/xreview/REVIEW_UNFOLD_ASTRA.md` (commit 120ae55bd; round-1 target b8e4cffce: "major scope repair required"). All required repairs applied here except the review's ET "Prop 1.6" citation: in ET, Prop 1.6 is the odd-square vanishing; the parametrisations are §2 Props 2.2–2.3 and 2.6–2.7, as checked in `sources/lit2026/audit-elsholtz-tao-1107.1010.txt`.
+Triage: NULL (at most a scoped B1 remark: the x(3) extension of `NONCONG_LIFTS` Thm 2.6; nothing for STATUS/FRONTIER)
 STATUS delta: none
 
-# z100 UNFOLD — round 1 checkpoint (Opus, direct-ES lane)
+# z100 UNFOLD — round 1 checkpoint (Opus, direct-ES lane), repaired
 
-## 1. Screen (before investing)
-* **T1:** odd squares lie in K (every ET class is a non-square class), so a compression "K-membership ⇒ square" would have to fail exactly at squares. That is the target shape.
-* **4 vs 8:** the families below are the numerator-4 ET families (k = 4x − p ≡ 3 (4)). The numerator-8 analogue needs its own class list; not run yet.
-* **B1/B6:** profinite membership is local data at a fixed p. This lane tests whether local data alone can force membership. Answer (§3): no, even off squares. This is the unconditional form of B1 restricted to non-squares.
-* **Prior traps:** Z62_INVERSE/F (slice-type inverse) and z91 AMPLIFY (Fermat-quotient tables and ranks) are not used. No density-to-pointwise step is used.
+## 1. Screen
+* **T1:** odd squares lie in K_s, because each slice class is a non-square class (Astra replay, F1 below).
+* **4 vs 8:** U1's algebra works with 8 in place of 4, so it is not a 4-specific mechanism (§5 F2).
+* **B1/B6:** profinite slice membership is local data at a fixed p. §3 shows only that **fixed finite slice lists** miss infinitely many primes in a non-residue class. That is a scoped B1 line, not an all-ET statement.
+* **Prior traps:** not used: Z62_INVERSE/F, z91 AMPLIFY, density-to-pointwise steps.
 
-## 2. The compressed failure table (known form, Elsholtz–Tao §2 parametrisations; restated)
-Let p ≡ 1 (4) be prime. Then ES(p) holds iff there are a, b ≥ 1 with gcd(a,b) = 1 and e | a+b such that
-`p ≡ −e (mod 4ab)` (Type II) or `p ≡ −e⁻¹ (mod 4ab)` (Type I).
-Equivalently, ES(p) **fails** iff for every window k ≡ 3 (4) neither A_k = (p+k)/4 nor B_k = (pk+1)/4 has coprime divisors u, v with uv | N and k | u+v (necessity uses gcd(k,N)=1).
-Both A_k and B_k are symmetric in (p, k). The size side-condition is automatic, since M | p+e forces p+e ≥ M.
-Hence, with U_UU := ∪ of these (U)/(U⁻¹) classes ⊂ Ẑ (open) and K_UU := Ẑ∖U_UU (closed): **ES(p) ⇔ p ∉ K_UU for primes p**. *(R1b scope.)* The open set depends on the family list. The full seven-family set U_ET ⊋ U_UU agrees with it on primes but not on Ẑ. The primality step used is gcd(k,N)=1 together with the Type I/II dichotomy. For composite n, membership in U_UU is sufficient for ES(n) but not necessary. K_UU contains the closure of the **odd** squares (T1 for these classes); the points x(ν) below are units, not squares.
-Compactness turns any "local" proof into a finite menu: if the non-residue set P_ℓ = {u ∈ Ẑ^× : u ≡ 1 (4), (u/ℓ) = −1} lay in U, finitely many classes would cover P_ℓ.
-**(PC_ℓ) for all ℓ, with uniform control of the menu primes ⇒ ES** (every p ≡ 1 (4) is a non-residue modulo some ℓ < p). This was the bridge tested.
+## 2. The slice test at primes (ET §2 Props 2.2–2.3 and 2.6–2.7; restated)
+Let p ≡ 1 (4) be an odd prime. ES(p) holds iff there exist a, b, e ≥ 1 with e | a+b, gcd(e, 4ab) = 1 (e a unit), and
+`4ab | p+e` (Type II) or `4ab | pe+1` (Type I).
+* Common factors of a, b may be normalised away because e is a unit.
+* The coprimality side conditions of ET Props 2.3 and 2.7 hold automatically at primes in this range.
+* The size condition is automatic, since M | p+e forces p+e ≥ M.
 
-## 3. (Withdrawn as an ET statement) The test on the sub-menu
-**EVIDENCE** (`z100_unfold_cover.py`). Finite menus with moduli 4ab | L cover Mordell-hard classes that are non-residues at 11.
-* All such classes: the uncovered share falls 13% → 7.8% → 4.9% as 13 and 17 are added to L.
-* Classes that are squares at every prime except 11: the uncovered share stays at about 8.6–8.9%.
+Equivalently, ES(p) holds iff **for some** k ≡ 3 (4), the number N = A_k = (p+k)/4 or N = B_k = (pk+1)/4 has coprime u, v with uv | N and k | u+v. (Necessity uses gcd(k, N) = 1.) ES(p) fails iff this happens for no k.
 
-**Lemma U1 (PROVED).** Let x(ν) ∈ Ẑ be ν (a unit at ℓ) at ℓ and 1 at every other prime. If some Type II or Type I class contains x(ν), then for some j ≥ 1 there are b, w, t, D ≥ 1 with
-`4btw − D = ℓ^j`, `D | b+w`, and `b + νw ≡ 0` or `w + νb ≡ 0 (mod ℓ^j)`.
-In words: the class yields an ES Type II datum of ℓ^j with a ratio condition, a self-similar "unfolding".
-*Proof.*
-1. If ℓ ∤ ab, then x ≡ 1 (mod 4ab) forces e ≡ −1 (mod 4ab) with e ≤ a+b. This is impossible.
-2. So by the a↔b symmetry take ℓ^j ∥ a, a = ℓ^j a′, and put m = a′b. Then x ≡ −e (resp. −e⁻¹) (mod 4m) gives e ≡ −1 (mod 4m), i.e. e = 4a′bt − 1.
-3. Since e | ℓ^j a′ + b, we get e | 4bt(ℓ^j a′ + b) − ℓ^j e = 4b²t + ℓ^j. Put D = (4b²t + ℓ^j)/e and w = Da′ − b.
-4. Then 4btw = ℓ^j + D (so w ≥ 1), and b + w = Da′.
-5. Finally e·w = (4b²t + ℓ^j)a′ − eb ≡ b(4a′bt − e) = b (mod ℓ^j). So ν ≡ −e gives b + νw ≡ 0, and ν ≡ −e⁻¹ gives w + νb ≡ 0. ∎
+Let U_s ⊂ Ẑ be the union of these II1/I4 unit classes (open) and K_s = Ẑ∖U_s (closed). Then **ES(p) ⇔ p ∉ K_s for odd primes p ≡ 1 (4)**. The open set depends on the family list:
+* the seven-family union U_ET ⊋ U_s agrees with U_s on primes, not on Ẑ;
+* for composite n, U_s-membership is sufficient for ES(n), not necessary.
 
-**Lemma U2 (PROVED).** Let ℓ ≥ 11. Then x(2) ∈ K if (2/ℓ) = −1, and x(3) ∈ K if (3/ℓ) = −1.
-*Proof.*
-* By U1 and the b↔w symmetry it suffices to treat b + cw ≡ 0 (mod ℓ^j). This forces b + cw ≥ ℓ^j, while 4bw ≤ ℓ^j + D ≤ ℓ^j + b + w ≤ 2b + (c+1)w.
-* For c = 2 this gives (4b − 3)(4w − 2) ≤ 6, so ℓ^j ≤ 5.
-* For c = 3 it gives b = 1 (or b = 2, w = 1). Then 1 + 3w = ℓ^j, t = 1 and D = (ℓ^j − 4)/3 must divide (ℓ^j + 2)/3, so D | 2 and ℓ^j = 7. ∎
+Compactness applies only in this form: *if* the compact set P_ℓ = {u ∈ Ẑ^× : u ≡ 1 (4), (u/ℓ) = −1} lay inside U_s, finitely many slice classes would cover it.
+A sufficient bridge (PC_ℓ) would need a uniform-control condition, e.g.: for each target p, a qualifying ℓ whose chosen menu has lcm prime to p (replace p's p-component by 1). This was the tested bridge; it is withdrawn for ET.
 
-Replay: at ℓ = 11 the depth-1 covered set is exactly {7, 8, 10}. The cylinders 2, 6 = 2⁻¹ are covered only on thin deeper sub-cylinders; for instance (b, w, t, D) = (1, 9, 37, 1) at 11³ covers one lift of 6. The points ν = 2 and 6 themselves are never covered.
+## 3. The sub-menu test (fixed slices only)
+**EVIDENCE** (`z100_unfold_cover.py`). Finite slice menus with moduli 4ab | L **partially cover** the Mordell-hard classes that are non-residues at ℓ:
+* ℓ=11: all such classes are uncovered at 4/30 (13.33%), 28/360 and 284/5760 as 13 and 17 are added to L.
+* ℓ=11, classes that are squares at every prime of L except 11: 4/30, 16/180 (8.89%), 124/1440 (8.61%).
+* ℓ=13: 8/36 and 400/5760; square-elsewhere 8/36 and 198/1440.
 
-**Consequence (sub-menu only; WITHDRAWN for ET, see §3a).**
-* No finite menu covers all p with (p/11) = −1. Infinitely many primes p ≡ 2 (mod 11) are missed by any given finite menu: take primes close to x(2) in the profinite topology.
-* More generally, whenever a class covers a point that is 1 away from ℓ, that point's ℓ-adic component must agree with a rational −b/w with bw ≤ (ℓ^j + b + w)/4 to depth j. This is a **Diophantine-approximation (carry) condition**, and small-height ν fail it.
+The script's `classes=` counts emissions across triples, not distinct classes. Distinct counts: 128, 471, 1702, 136, 1702 (Astra).
 
-## 3a. R1b check against the full seven families (CERTIFIED-small, `scripts/z100_unfold_pq.py 11 300`, `… 13 300`)
-On the ℓ-generic line the (P), (Q) and (Q⁻¹) boxes of `POINTWISE_MORDELL17.md` Lemma 1.1 cover, at level 1:
-* **ℓ=11:** the classes {2, 6, 7, 8, 10}, i.e. every non-residue. Class 2 comes from (Q) (a,d,f) = (4,1,143), with g = 13 | 65, 16 | 144 and box −64 ≡ 2. Class 6 is its inverse.
-* **ℓ=13:** every non-residue, consistent with "r = 13 fully covered at level 1" (FRONTIER lines 1286 and 2304; `notes/z79/R17_ALLDEPTH.md`).
+**Lemma U1 (PROVED; specialisation of `POINTWISE_MORDELL17.md` §5's U→Type II transformation with full U precision).** Let ℓ be an odd prime. Let x(ν) ∈ Ẑ be ν ∈ ℤ_ℓ^× at ℓ and 1 at every other prime (including 2). If a II1 or I4 slice class contains x(ν), then for some j ≥ 1 there are b, w, t, D ≥ 1 with
+`4btw − D = ℓ^j`, `D | b+w`, and `b + νw ≡ 0` (II1) or `w + νb ≡ 0` (I4) (mod ℓ^j).
+*Proof.* Unchanged from round 1. Steps:
+1. ℓ ∤ ab is impossible.
+2. Take ℓ^j ∥ a = ℓ^j a′; then e = 4a′bt − 1.
+3. Put D = (4b²t + ℓ^j)/e and w = Da′ − b.
+4. Then 4btw = ℓ^j + D and b + w = Da′.
+5. ew = ℓ^j a′ + b, so ew ≡ b (mod ℓ^j).
 
-So U2 is **false for ET** at 11 and 13; it is an artefact of dropping (P) and (Q). The correct full-family statement is the known one: sterile points of positive measure exist for r ≥ 83 and r = 73 (z80), and at r = 17 they are open beyond depth 16. Round 1 added nothing to it.
+The proof uses ℓ ∤ 4 and that the ℓ-power lies in exactly one of a, b. ∎
+
+**Lemma U2 (PROVED for K_s; x(2) is prior, `NONCONG_LIFTS.md` §5 Thm 2.6(b,c)).** Let ℓ ≥ 11.
+* x(2) ∈ K_s, and by the b↔w symmetry x(1/2) ∈ K_s.
+* x(3) ∈ K_s.
+* The inequality does not use the residue hypothesis. That hypothesis only makes the points non-squares: (2/ℓ) = −1, resp. (3/ℓ) = −1.
+
+*Proof.* As in round 1: b + cw ≥ ℓ^j and 4bw ≤ ℓ^j + b + w. For c = 2 this leaves b = 1, w ≤ 2. For c = 3 it leaves b = 1 with 1 + 3w = ℓ^j, t = 1 and D | 2, so ℓ^j ≤ 10. ∎
+
+**x(6) caveat (repair).** 6 ≡ 2⁻¹ only modulo 11, not in ℤ₁₁; inversion gives x(1/2), not x(6). x(6) at 11 does lie in K_s, by a separate inequality (Astra review §2, credited, not re-derived here): (4b−7)w ≤ 2b leaves b = 2, w ≤ 4 (or b = 3, w = 1), forcing N ≤ 26, or b = 1, forcing N ≤ 13. Both are excluded by the level-1 check.
+Round 1's "the points 2 and 6 are never covered" is therefore true for slices, but the 6 part needed this extra argument. "Thin" sub-cylinders means only within the tested truncation (j ≤ 3). The quoted lift −1/9 ≡ 1183 (mod 1331) comes from II1 (13310, 1, 1479).
+
+**Consequence (fixed slice lists only).** For any fixed finite list of II1/I4 classes, Dirichlet gives infinitely many primes they miss in the class x(2) mod lcm(840·11, moduli): not one prime missed by all lists, and nothing about all-seven menus.
+
+## 3a. Exact controls against the full seven families (CERTIFIED-small; hand-verified; `scripts/z100_unfold_pq.py`)
+Each row is a direct II2 = (Q) hit: 4ad | f+1, g = f/ℓ | 4a²d+1, box −4a²d (mod f) ≡ 1 (mod g) and ≡ ν (mod ℓ).
+
+| ℓ | ν | (a,d,f) | −4a²d mod f | checks |
+|---|---|---|---|---|
+| 11 | 2 | (4,1,143) | 79 | 16 \| 144, 13 \| 65 |
+| 11 | 6 | (9,1,143) | 105 | 36 \| 144, 13 \| 325 |
+| 13 | 2 | (9,2,143) | 67 | 72 \| 144, 11 \| 649 |
+| 17 | 3 | (2,3,119) | 71 | 24 \| 120, 7 \| 49 |
+
+Script `z100_unfold_pq.py 17 300` confirms the 17 row. At level 1 at 17 it leaves exactly 5 and 7 = 5⁻¹ uncovered, matching the known surviving cell of 5 (FRONTIER line 1286).
+So x(2), x(6) at 11, x(2) at 13 and x(3) at 17 lie in U_ET although they lie in K_s. U1 therefore does **not** extend to arbitrary ET hits.
+This does not show that all of P_11 is ET-covered (its other coordinates are not fixed to 1). It also does not refute all-seven (PC_ℓ).
+For the known full-family picture see FRONTIER lines 1286 and 2304, `notes/z79/R17_ALLDEPTH.md` and `POINTWISE_MORDELL17.md`. Round 1 adds nothing to it.
 
 ## 4. Bridge, missing step, falsifier (Assessment)
-* **(i) Bridge.** ES for all primes ⇔ no prime lies in K. The local bridge (PC_ℓ) is now refuted, so any proof must use p's archimedean size: p ∉ K because p is an *integer of height p*. Its profinite position alone is not enough, since K has non-square points near which primes accumulate.
+* **(i) Bridge.** For odd primes p ≡ 1 (4), ES(p) ⇔ p ∉ K_s. The withdrawn slice bridge says nothing about necessity of archimedean arguments for ET or for ES.
 * **(ii) Decisive missing step.** Turn U1's mechanism around. For the actual p, unfold with p in the role of ℓ: a datum of p corresponds to covering y(ν) = (ν at p, 1 elsewhere) at depth 1. So ES-II(p) ⇔ the set {−b/w mod p} of data ratios is nonempty, which is circular as it stands. A non-circular version needs a reason why the *integer* p (all components equal to p) and the *points* y(ν) cannot all escape together. No such link is in hand.
 * **(iii) Falsifier / pivot test (superseded by R1b: no height-clustering statistics; pivot in §7).** U2 shows that height controls escape. Next test (round 2): at the 14 (★)-zero primes and at 3361, compute for each window the height of the best ℓ-adic rational approximant forced by the failure table. Check whether simultaneous failure forces p to be ℓ-adically close, at many ℓ, to small-height rationals: the "pseudo-x(c)" structure. If failing windows show no such small-height clustering compared with controls, the archimedean route is dead too, and I pivot to a different direct mechanism.
 
 ## 5. F1–F4 (data/z58/screens)
 | | status |
 |---|---|
-| F1 odd squares | lie in K (compatible). U2's escape points are non-squares, so they are not T1 artefacts. |
-| F2 R₈ / numerator 8 | U1–U2 are profinite statements and do not see the numerator. The same unfolding with 8abt − D = ℓ^j gives the same escape algebra, so nothing here separates 4 from 8 (131, 241). Consistent with the withdrawal. |
-| F3 composites | For composite n, U_UU-membership is sufficient but not necessary for ES(n). 4545 lies outside all Type II classes (FRONTIER §1F). No claim. |
-| F4 known zeros | The 14 (★)-zeros and 3361 lie in U_UU (ES holds; certified censuses). No positive claim is made, so no conflict. |
+| F1 odd squares | In K_s. A square hit needs −e to be a square mod 4ab, so e ≡ 3 (4); reciprocity then gives (ab/e) = 1, but ab ≡ −b² (mod e) gives −1 (Astra replay). The escape points of U2 are non-squares. |
+| F2 R₈ / numerator 8 | U1's algebra works with 8 in place of 4, and the size exclusion only gets stronger (cf. `NONCONG_LIFTS` Thm 2.6(a)), so this is a negative test, not a 4-specific mechanism. 8/n has no decomposition at 11, 17, 131 or 241 (Astra independent scan). All 12 R₈-zero inputs have slice hits for both numerators. |
+| F3 composites | 4545 misses II1 but is **not** in K_s: I4 (1,41,7), since 4545·7+1 = 164·194. Of the 285 screen composites, 284 have slice hits; 105 has none (Astra exhaustive bounds). Composite membership in U_s is sufficient for ES, not equivalent to it. |
+| F4 known zeros | All 14 (★)-zeros, 3361 and all 38 𝔊*-zeros have slice hits (II1 even with a = 1 at the (★)-zeros). These are positive witnesses, not re-certifications of the censuses. |
 
 ## 6. Replay
 ```
 uv run --offline --no-project python scripts/z100_unfold_cover.py 11 13 17      # coverage table, ~1 min
 uv run --offline --no-project python scripts/z100_unfold_onepoint.py 11 3 3000  # x(nu) coverage
 uv run --offline --no-project python scripts/z100_unfold_ratio.py 11 5          # -b/w mod 11 of data of 11^j
+# also: cover.py 11 | 11 13 | 13 | 13 11 17 ; onepoint.py 11 1 2000 | 11 2 2000 | 13 1 2000 | 13 2 2000
+uv run --offline --no-project python scripts/z100_unfold_pq.py 11 300          # level-1 (P)/(Q) controls (also 13, 17)
 ```
+The raw file is a digest of stdout, not a literal copy.
 Raw outputs: `data/z100/unfold/round1_outputs.txt`.
 
 ## 7. Pivot (R1b): direct fixed-p mechanism. Status: no forcing proposition yet
@@ -85,3 +111,13 @@ Screened and discarded in this turn; each one reduces to a known barrier:
 * **Unbounded windows x ≫ p.** The extra windows only recount the same solutions.
 
 Next direct attempt (round 2): look for an **identity** (not a statistic) that uses a divisor of A_k = (p+k)/4 *together with* a divisor of B_k = (pk+1)/4 at the same modulus k. Here kA_k − B_k = (k²−1)/4. Such an identity would merge the two per-window sets. A sum-set (Kneser-type) argument could then apply to |S_II ∪ S_I|, which is still below φ(k)/2 at polylog k. Kill test: an explicit identity, or a proof that no such cross identity exists within the ET coordinates. Kill it immediately if the cross condition is just Type I or Type II in disguise.
+
+## 8. R2a (director R2a): cross identity, then a T1-sensitive primality input
+**Cross identity: killed by screen.** The proposed same-modulus merge of a divisor of A_k with a divisor of B_k is exactly `notes/z94/SIMULTANEOUS.md` §1. There, on the `GEOM_LATTICE` shell k = 4ebd − p, k = uv with u | b+d and v | 4eb²+1. §1 derives the exact donor identities and simultaneous exits, and §2 the slope falsifier (it misses 5, 7, 10, 12 at 17). No new rule follows. I drop the §7 plan.
+
+**Pivot: negative Pell as the T1-sensitive input (partial math, no forcing yet).** For a prime p ≡ 1 (4), x² + 1 = py² is solvable (Legendre). It is unsolvable at odd squares, so T1 is built in, and it is a genuine primality consequence. `GAUSSIAN_PELL_MENU.md` bars fixed polynomial menus in (a, b, x, y). It explicitly leaves open divisor selection and growing (orbit) menus. Exact facts at fixed p (x even, x = 2x′, y odd):
+* (P1) Window k = 3y² ≡ 3 (4) has B_k = (pk+1)/4 = 3x′² + 1 (elementary). So Type I at this window ⇔ there are coprime u, v with uv | 3x′² + 1 and 3y² | u+v.
+* (P2) Since 4x′² ≡ −1 (mod y²), B_k ≡ −x′² (mod y²). A complementary pair u·v = B_k therefore needs u ≡ ±x′ (mod y²). It is excluded mod 3, because B_k ≡ 1 (mod 3) and −1 is a non-square mod 3. So any hit at this window needs a proper cofactor c > 1, as at every window (−1 is a non-square mod k).
+* (P3) The same construction gives windows k = jy² for any j ≡ 3 (4), each with B_k = (j(x² + 1) + 1)/4. Along the unit orbit ε^{2n+1}, (x_n, y_n) runs over a growing family (E1).
+**Decisive missing step:** a reason why some window k = j·y_n², or another orbit-built window, must contain a proper pair u + v ≡ 0 (mod k). This is once again a divisor-in-class event for the single integer (j(x_n² + 1) + 1)/4 (B2), now with height exp(O(√p log p)) instead of O(p). The Pell structure fixes B_k mod y_n² to −x_n′², but says nothing about how B_k factors.
+**Pivot test (next):** look for an *algebraic* factorization of j(x² + 1) + 1, or of a Type II analogue, in ℤ[i] or ℤ[√p] that is forced by x² + 1 = py². For example, find j for which j(x² + 1) + 1 is a norm from a field where the norm form forces a factor ≡ −1 (mod k). Kill it if every such factorization is a fixed polynomial identity, which is already barred.
