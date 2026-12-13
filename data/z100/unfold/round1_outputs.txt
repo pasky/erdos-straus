@@ -1,0 +1,16 @@
+# z100 UNFOLD round 1 raw outputs (commands in notes/z100/UNFOLD.md §6)
+## scripts/z100_unfold_cover.py  (finite menus with moduli 4ab | L)
+ell=11 L=9240 classes=154  T=30 uncovered=4 frac=0.1333 | square-elsewhere T2=30 uncovered=4
+ell=11 L=120120 classes=621  T=360 uncovered=28 frac=0.0778 | square-elsewhere T2=180 uncovered=16
+ell=11 L=2042040 classes=2248  T=5760 uncovered=284 frac=0.0493 | square-elsewhere T2=1440 uncovered=124
+ell=13 L=10920 classes=170  T=36 uncovered=8 frac=0.2222 | square-elsewhere T2=36 uncovered=8
+ell=13 L=2042040 classes=2248  T=5760 uncovered=400 frac=0.0694 | square-elsewhere T2=1440 uncovered=198
+## scripts/z100_unfold_onepoint.py  (point x(nu) = nu at ell, 1 elsewhere)
+ell=11 J=1 MMAX=2000: nonresidues mod ell^J = 5, uncovered = 2   [2, 6]
+ell=11 J=2 MMAX=2000: nonresidues mod ell^J = 55, uncovered = 22  (all lifts of 2,6)
+ell=11 J=3 MMAX=3000: nonresidues mod ell^J = 605, uncovered = 230 (12 of the 242 lifts of 2,6 covered, e.g. ('II',3,13310,1,1479))
+ell=13 J=1 MMAX=2000: nonresidues mod ell^J = 6, uncovered = 4   [2, 5, 7, 8]
+ell=13 J=2 MMAX=2000: nonresidues mod ell^J = 78, uncovered = 52
+## scripts/z100_unfold_ratio.py 11 5  (-b/w mod 11 over Type II data 4btw-D=11^j, D|b+w)
+j=1: data=5   {7,8,10};  j=2: data=0;  j=3: data=48 {2,6,7,8,10} e.g. 6:(1,9,37,1), 2:(37,9,1,1)
+j=4: data=0;  j=5: data=107 {2,6,7,8,10}
