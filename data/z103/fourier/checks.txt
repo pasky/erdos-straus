@@ -1,0 +1,32 @@
+z99 3466849 (14, [11, 11, 11, 10, 10], [11, 11, 13, 10, 12])
+isolated 8089 (7, [4, 4, 4], [4, 4, 4])
+singleton gap 102001 (2, 2, 7, 911) (10, [7, 7, 6, 6], [7, 7, 9, 8])
+two rows 246920025707710446841 (18, [17, 17, 17, 17, 17, 14, 14, 14]) (5, [4, 4, 3])
+composite_zeros_le8e6.txt 285 {'base': 268, 'leak': 9, 'open': 8}
+gstar_zeros.txt 38 {'base': 37, 'leak': 1, 'open': 0}
+r8_zeros_1e10.txt 12 {'base': 12, 'leak': 0, 'open': 0}
+star_prime_zeros.txt 14 {'base': 13, 'leak': 1, 'open': 0}
+409 base A 7
+577 base A 3
+5569 base A 7
+9601 base I 7
+23929 base I 3
+83449 base A 11
+102001 base I 3
+329617 base A 3
+712321 base I 19
+1134241 base A 3
+1724209 base A 7
+1726201 leak I 47
+5212561 base I 7
+8813281 base A 3
+control 193 base I 3
+control 2521 leak A 31
+control 66529 base I 3
+control 3361 base A 3
+control 4545 base I 7
+control 87481 leak I 31
+control 944329 base I 3
+control 1915201 base I 3
+control 5410441 base I 3
+control 3153419441929 base I 3

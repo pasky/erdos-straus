@@ -1,6 +1,6 @@
 # STATUS — the master summary of current results
 
-*Last wave included: **z102** (2026-12-13 UTC). This file is curated, not a log, and is capped at about 250 lines. Rules for
+*Last wave included: **z103** (2026-12-13 UTC). This file is curated, not a log, and is capped at about 250 lines. Rules for
 changing it are in `AGENTS.md` §3. When this page and a source note disagree, the source wins; fix this page.
 The wave-by-wave history is in `WAVES.md` (z44 onwards) and in `STATUS_HISTORY.md` (through 2026-10-19). The
 expert-level deep reference is `FRONTIER.md`. Citations of "STATUS.md §…" written before 2026-11-19 refer to
