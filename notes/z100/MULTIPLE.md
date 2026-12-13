@@ -1,11 +1,11 @@
 ## §0
 
-Result: Two nonscaling solutions at a common multiple can descend by reciprocal midpoint, but at 2521 and 3361 no odd prime power works, however large. Label: PROVED (finite reduction, elementary); EVIDENCE (exact one-engine falsifiers, §3).
-Result: Every fixed finite pool of multiplier primes gives only boundedly many normalized matches. Moving primes give maximal-power growth of genuinely mismatched matches if ES holds, but also of provably unmatchable rows unconditionally. Label: PROVED rel. Evertse–Schlickewei–Schmidt (§5) and the lower-bound fundamental lemma of sieve and Mertens (§6).
+Result: Two nonscaling solutions at a common multiple can descend by reciprocal midpoint, but at 2521 and 3361 no odd prime power works, however large. Label: PROVED (finite reduction, elementary); CERTIFIED (exact Python/SymPy and independent Opus replay, §3).
+Result: For odd multipliers supported on a fixed set S, the number of normalized matches is bounded in terms of |S| per ordered target and split (§5), hence in terms of p and |S| overall. Moving primes give maximal-power growth of genuinely mismatched matches if ES holds, but also of provably unmatchable rows unconditionally. Label: PROVED rel. Evertse–Schlickewei–Schmidt (§5) and the lower-bound fundamental lemma of sieve and Mertens (§6).
 Result: Four moving primes in a prescribed exchange profile give the optimal power H² of matches given ES, but the same power of unmatchable rows independently (§7). Label: PROVED rel. Green–Tao–Ziegler on linear forms in primes.
 Result: Closing the exchange to a three-cycle leaves only finitely many normalized matches even with moving pairwise coprime costs (§8). Label: PROVED (elementary).
 Scope: One simultaneous three-column rule, not arbitrary descent, and not a failure of ordinary ES. The positive matched-row growth is a reverse control, not a way to find the first solution.
-Review: cross-model (Opus `data/z100/xreview/REVIEW_MULTIPLE_OPUS.md`, 4ad822d89, §§1–4 at 60d0396b3; §3 orientation bug fixed and rerun); not §§5 onward.
+Review: cross-model (Opus `data/z100/xreview/REVIEW_MULTIPLE_OPUS.md`, 4ad822d89, §§1–4 at 60d0396b3; §3 orientation bug fixed and rerun); §§5–8 at 9b220cf1d accepted in `data/z100/xreview/REVIEW_MULTIPLE_R1A2_OPUS.md` (0f7447c62), §3 fix at 358665195 verified in the addendum (543106360).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -52,13 +52,13 @@ For `m=q^k`, q an odd prime, both r and t are positive powers of q. Reducing the
 
 In the latter case B likewise gives `q|(2X−p)(Y+b')−pX`. The common-column integers are nonzero by the even-denominator argument. The all-mixed integer is nonzero since `1/Y+1/Z=2/p` would give `1/X=2/p`. These controls do not assume `q∤pXYZ`.
 
-## 3. Falsifier (EVIDENCE)
+## 3. Falsifier (CERTIFIED)
 
 At **2521 and 3361** (both 1 mod 840) the complete reverse test gives 9 and 15 sorted ordinary triples respectively, and no joins (1) at any odd prime power, even allowing a common paid column. Also none at 97, 193 or 577. At 13 there are two all-mixed hits at 27, both giving `(5,10,130)`; one uses `(90,3780,49140)` and `(270,140,1820)`.
 
 **Correction after Opus review.** The first replay imposed `Y≤Z` as well as `W≤V` in the all-mixed branch. Only the latter is legitimate. Removing the former recovers a second all-mixed match at 241 with `m=23`, `A=(1386,8381016,92191176)`, `B=(1518,364392,16632)`, `T=(63,30366,1446)`, and raises the all-mixed count at 17 from two to three. Every stated null survives. Printed common-column counts can include both row orders.
 
-Replay from root, Python integers, SymPy 1.14 factor proposals checked for primality below 2⁶⁴ and product, lane replay after correction. The Opus review independently reproduced the corrected hit sets for the displayed inputs except 17, plus direct small-m tests at 13, 97, 241, 2521 and 3361:
+Replay from root, Python integers, SymPy 1.14 factor proposals checked for primality below 2⁶⁴ and product, lane replay after correction. The Opus review independently reproduced the corrected hit sets for the displayed inputs (17 in the addendum), plus direct small-m tests at 13, 97, 241, 2521 and 3361:
 
     ulimit -v 500000
     timeout 90 uv run --offline --no-project --with sympy python -B scripts/z100_multiple.py 13 17 97 193 241 409 577 2521 3361
@@ -78,11 +78,11 @@ B1–6: unbounded m before the proof; p fixed, no mean, no main-term inference f
 
 ## 5. Overlapping unpaid columns: rigidity with fixed support
 
-Now both costs in a column may exceed one. In lowest terms write `r/L+s/M=2/T`, with r,s odd, hence coprime. The same calculation gives
+Take m odd throughout this section, with S a finite set of odd primes. Both costs in a column may exceed one. In lowest terms write `r/L+s/M=2/T`, with r,s odd, hence coprime. The same calculation gives
 
     2L=rT+s d,   2M=sT+r e,   de=T².
 
-Indeed `s|2L−rT` by `(s,M)=1`, and symmetrically for r. Thus if multiplier primes stay in S, the ratios `x_i=s_i/r_i` are positive S-units, and the first row requires
+Indeed `s|2L−rT` by `(s,M)=1`, and symmetrically for r. Recovering exact reduced costs in the converse requires `(d,r)=(e,s)=1` as well as integral L,M. Thus if multiplier primes stay in S, the ratios `x_i=s_i/r_i` are positive S-units, and the first row requires
 
     Σ 1/(T_i+d_i x_i) = 2/p.                                      (3)
 
@@ -96,7 +96,7 @@ This controls arbitrarily high exponents on any given finite set, not just prime
 
 ## 6. Moving primes: how much abundance actually costs
 
-Fix a hard prime p. Measure a normalized row `R_i=r_i/L_i` by maximum reduced numerator. For the forward experiment take **all** ordered positive rows summing to `4/p` with `r_i≤H, L_i≤4p⁸H`. This denominator bound excludes no match with both rows of height ≤H: for sorted T, `T₁≤p`, `T₂≤2p²`, `T₃≤pT₁T₂≤2p⁴` by positive residuals, and apply §5. We restrict matches to odd m. Call a pair *separated* when the six reduced numerators are >1 and their product m is odd, squarefree and has at most B prime factors, B an absolute constant. In particular every column has two unpaid entries, not a scaled slot. These rows give solutions at the **same** mp by taking `A_i=m L_i/r_i` and similarly B (here the row name B and the absolute bound are distinct).
+Fix a hard prime p. In §§6–7 we use `p≡1 (3)` for the unmatchability argument, `p≡1 (4)` for distinct T, and `p∉{5,7,13}` for the local checks. Measure a normalized row `R_i=r_i/L_i` by maximum reduced numerator. For the forward experiment take **all** ordered positive rows summing to `4/p` with `r_i≤H, L_i≤4p⁸H`. This denominator bound excludes no match with both rows of height ≤H: for sorted T, `T₁≤p`, `T₂≤2p²`, `T₃≤pT₁T₂≤2p⁴` by positive residuals, and apply §5. We restrict matches to odd m. Call a pair *separated* when the six reduced numerators are >1 and their product m is odd, squarefree and has at most B prime factors, B an absolute constant. In particular every column has two unpaid entries, not a scaled slot. These rows give solutions at the **same** mp by taking `A_i=m L_i/r_i` and similarly B (here the row name B and the absolute bound are distinct).
 
 **Proposition.** For some absolute B and all sufficiently large H depending on p:
 
@@ -104,7 +104,7 @@ Fix a hard prime p. Measure a normalized row `R_i=r_i/L_i` by maximum reduced nu
 * There are `≫_p H³/log⁶ H` distinct rows belonging to separated pairs but having **no possible midpoint partner**, even outside the experiment or at another multiple.
 * **If** ES(p) holds, there are `≫_p H³/log⁶ H` distinct rows in separated **matches**. This last assertion is reversible by (1), and is **only a control** on the use of multiplicity.
 
-**Upper bound.** For fixed denominators, put `Q=lcm(L₁,L₂,L₃)`. Since each entry is strictly below 1, the numerators inject into their residue groups. The map from the product of those groups to `ℚ/ℤ` given by the sum has image of order Q, so any specified sum gives at most `L₁L₂L₃/Q` rows. There are at most `τ(Q)³` denominator triples at Q. Sum for `Q≤(4p⁸H)³` using `τ(Q)³≤τ₈(Q)` (prime powers by induction) and the elementary harmonic sum bound for the eightfold divisor function.
+**Upper bound.** For fixed denominators, put `Q=lcm(L₁,L₂,L₃)`. Since each entry is strictly below 1, the numerators inject into their residue groups. The map from the product of those groups to `ℚ/ℤ` given by the sum has image of order Q, so any specified sum gives at most `L₁L₂L₃/Q` rows. This fibre bound is at most `(4p⁸H)³/Q` by the denominator cut. There are at most `τ(Q)³` denominator triples at Q. Sum for `Q≤(4p⁸H)³` using `τ(Q)³≤τ₈(Q)` (prime powers by induction) and the elementary harmonic sum bound for the eightfold divisor function.
 
 **Both supplies.** For the negative control use the rational centre
 
@@ -114,7 +114,7 @@ Its sum is `4/p`. Take the two rows
 
     (a_i N ± b_i h_i)/(b_i N),     h₃=−h₁−h₂.                    (4)
 
-Require all six chosen numerators to be odd, pairwise coprime, squarefree and almost prime as specified, and `N` prime to every b. Then fractions are reduced: a prime in common with N divides both signs, and `gcd(a_i N,b_i)=1`. In a small box about `(N,h₁,h₂)=(H/20,0,0)` of side `c_p H`, all numerators lie between a positive multiple of H and H, the denominators are within the experiment and every entry is **greater than 1/p**. Any midpoint with any positive partner would have `T_i<2p` throughout. Clearing the target equation forces some T divisible by p, thus equal to p. But `3/p=1/Y+1/Z` would imply `(3Y−p)(3Z−p)=p²`, impossible at `p≡1 (3)`. Hence each row is unmatchable on its own, not just badly paired. For the positive control replace the centre by `1/T_i` from a given ES solution. Use the same box with smaller constant if necessary, dropping the lower bound `1/p` on entries. The midpoint then pays automatically. Different parameter triples give distinct first rows because the reduced denominators recover N.
+Require all six chosen numerators to be odd, pairwise coprime, squarefree and almost prime as specified, and `N` prime to every b. Then fractions are reduced: a prime in common with N divides both signs, and `gcd(a_i N,b_i)=1`. In a small box about `(N,h₁,h₂)=(H/20,0,0)` of side `c_p H` (take a sufficiently small absolute multiple of H/p), all numerators lie between a positive multiple of H and H, the denominators are within the experiment and every entry is **greater than 1/p**. Any midpoint with any positive partner would have `T_i<2p` throughout. Clearing the target equation forces some T divisible by p, thus equal to p. But `3/p=1/Y+1/Z` would imply `(3Y−p)(3Z−p)=p²`, impossible at `p≡1 (3)`. Hence each row is unmatchable on its own, not just badly paired. For the positive control replace the centre by `1/T_i` from a given ES solution. Use the same box with smaller constant if necessary, dropping the lower bound `1/p` on entries. The midpoint then pays automatically. Different parameter triples give distinct first rows because the reduced denominators recover N.
 
 **Sieve details.** The six homogeneous forms in (4) are pairwise nonproportional. Fix a residue class on all primes up to a sufficiently large constant depending on p (and T in the positive control), including all prime divisors of the b's and of one nonzero rank-two minor per pair of forms. Require N prime to these primes and all forms nonzero there. For the unit centre choose `N=1,h₁=h₂=0`. The same works for the negative centre except at 5 and 7. At 5 take `h₁=0,h₂=1` and N nonzero avoiding `7N=±6p`; at 7 take `h₁=h₂=1`, N nonzero avoiding `5N=±6p`. This works since p>7. Combine by CRT.
 
