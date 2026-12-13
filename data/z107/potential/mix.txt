@@ -1,0 +1,10 @@
+donors 123 targets 26 marked 5 extra 21
+one signed donor [('mod 2', 52), ('mod 3', 7), ('no minus', 7367), ('support', 323)]
+missing from bank 137
+one unrestricted donor for this target [('mod 2', 43), ('mod 3', 3), ('mod 5', 1), ('support', 322)]
+one unrestricted donor (10989, 1751904, 4247230214304) all targets [('mod 2', 14), ('mod 3', 1), ('support', 63)]
+one unrestricted donor (15808, 35321, 49372541504) all targets [('mod 2', 4), ('mod 3', 3), ('mod 5', 4), ('support', 67)]
+two donors at 13237568008 111 386498336 1397824 553/2
+reverse 6688 4911 829958 minus plus
+reverse 29744 97135 1/3691129 minus plus
+reverse 24686270752 207 169/38 minus 143/64 1152722/475 12212 23162424182 plus 4521088

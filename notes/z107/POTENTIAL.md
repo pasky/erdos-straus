@@ -7,7 +7,8 @@ Result: A reduced-numerator potential on the common bank of one-odd 2/p donors s
 Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python; Opus replay all ten, independent SymPy enumeration seven through 59929, §2).
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5)
+Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, no independent replay) stronger separations at 21841. No general source theorem.
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6 onward none
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -156,3 +157,72 @@ timeout 15 /tmp/z107_potential_single 20000000
 ```
 
 **Decision.** This is an actual cost-2 payment rule and an exact account of its images at the word level, not a proof of supply. Forcing a jump or the double-payment alternative at each hard prime would suffice, but taken together these are exactly the old marked word menu (including the boundary), so this route now needs a genuinely non-word mechanism. In particular neither minimizing over the donors, nor independently rerunning the shift on the two orientations, creates extra independent attempts. The pressure test next is to make the bank see prime powers from **different valuation defects**, not just repeat (J).
+
+## 6. Cancelling overspends before introducing the missing prime
+
+**Allowed jump.** Here the bank of §1 supplies the source, not a required multiple of the output. For a `2/p` donor `d=(x,y,z)` use the ratios `x/y, 2z/p`, at **every** ordering. Fix the new first denominator `Z`, and write `h/N=4/p−1/Z>0` in lowest terms. A signed factor is any of those positive rationals reducing to `±1 mod h`, after cancelling first. Combine arbitrarily many, with inverses allowed, total sign minus. If the reduced product is `A/B`, the exact price test is
+
+```
+              AB | N ;      T=(A+B)/h ;      output (Z, NT/A, NT/B).        (M)
+```
+
+Indeed `h|A+B`, and `T` is prime to `AB`, so failure to cover a prime power really would leave a nonintegral slot. Conversely, in any output with `Z` distinguished, the other two slots fix the required ratio up to inversion. At hard primes all genuine outputs have `h≥3`: a residual unit would give `4/p=1/Z+1/N`, impossible by `(4Z−p)(4N−p)=p²` and `p≡1 mod 4`; `h` is odd. This uses the product idea of z91 `AMPLIFY` §9 with a different source (just the cost-2 population at the *same* p). The point of the following move is to **force** the payment test on a pair of rows, not to assume its result in order to choose a triple.
+
+**A width lemma (PROVED).** Use integers `h>1` odd, `Q` divisible by 4 and
+
+```
+      2 Q h r = p(Q+h)+1,       r positive odd.
+```
+
+They give the donor `(h r; Q r, p Q h r)` directly. In particular `(Q,h)=1`, `h≡3 mod 4`, `a=2hr−p=(ph+1)/Q` is positive odd, `pQ≡−1 mod h`. This is a deep chain row: its two even slots are nested. **Neither** orientation pays via (J): one requires `ph|hr` and the other `ph|p`, while `p∤r` by the displayed equation. At `Z=pY`, `Y=(ph+1)/4=Qa/4`, the first row supplies `pQ` from the last and odd slots. Alone it overspends the entire prime p and two extra powers of 2. Bring in a positive-sign ratio `pS` from another row, `S` integral. The quotient `Q/S` now pays iff
+
+```
+                           4S | a gcd(Q,S)².                              (7)
+```
+
+Indeed `N=Y` in (M) and `AB=QS/gcd(Q,S)²`. In particular if `S=2^γ`, `d=ν₂(Q)`, the **whole interval** `2≤γ≤2d−2` works, including `d<γ≤2d−2` where one buys back more twos than the first row used. The first test only needs the second ratio to be `+1 mod h`, not that its source be at the same anchor or even have the same depth. Thus any other chain row `2 S j r′=p(S+j)+1` with odd `r′,j`, `S=2^γ` in this window and `h|pS−1` forces the jump, even though its own anchor has the *opposite* sign `pS≡−1 mod j`. This gives a strict 2→1 exit from a pair of unpaid states, not a search assuming some successful minimum.
+
+**An infinite separation (PROVED, rel. Dirichlet for infinitude).** Put
+
+```
+  p₀=21841,   (Q,h)=(17696,111),  (S,j)=(64,143),
+  L=840·(2Qh)(2Sj)·11·19·137,        p prime ≡p₀ mod L.
+```
+
+At `p₀`, `r=99, r′=247` and `p₀ S≡1 mod 111`. Throughout this progression the two r's remain positive integers in the same classes modulo `840·11·19·137`; `p₀` is prime to `L`. The width lemma at `d=5,γ=6` gives `A/B=553/2`, `T=5`, hence
+
+```
+              (5Y/553, 5Y/2, pY),                 Y=(111p+1)/4.            (8)
+```
+
+This is **not** any marked-word triple of §4. It has exactly one p-slot, while a Type I marked-word output has integral ratio of its two p-free entries. Moreover neither row has 137 in any denominator, yet `137|Y` throughout (`Y₀=606088=8·7·79·137`), so **their entire joint denominator bank** misses (8).
+
+Even dropping the sign restriction **on the generators**, no monomial from either one donor can recover (8) at *any* of its slots. Indeed for general chain data `(Q,h,r)` the raw ratio group is generated by `Q/h, pQ, 2hr/p`. To recover `553/2` the exponent of p must vanish. This leaves `(Q/h)^i (2Qhr)^k`. The factor 11 of r, absent in `Qh` and in `553/2`, forces `k=0`, then the factor 3 of h forces `i=0`. On the second donor use 19 in `r′` and 11 in j. At either other slot one would need `2p/5` or `553p/5`, impossible because neither donor contains the prime 5, nor is `p=5`. This is an actual complementary price cancellation, not selection of one effective row. **Scope:** this argument does not deny other solutions on the progression, or other one-row moves to other triples. Its fixed modulus cannot address primes in every hard class.
+
+## 7. Two-way pressure at the same prime
+
+**CERTIFIED** (same engines as §§2,5 plus exact valuation projections in Python; no independent replay). At `p=21841` the two chain inputs are
+
+```
+       (10989; 1751904,4247230214304),     (35321; 15808,49372541504).
+```
+
+Neither can individually supply **any** ES target via arbitrary raw monomials, at any slot. Yet `386498336/1397824` from the two rows gives `(5480,1515220,13237568008)`. The respective uncancelled integer prices `D/gcd(D,Y)` are `87364,174728`. This output's lcm still misses the factor 137 even after using **all** donor banks. No single one of the 123 donors gives that output via raw monomials. Moreover even the choice among all 123 with arbitrary powers and inverses within **one** donor (sign-restricted generators as in §6) cannot give *any* of the 21 nonword targets; five of the 26 targets are in the marked menu.
+
+**Reverse adversary.** Another nonword target `(6688,29744,24686270752)` is funded even by the second donor's bank alone. But no product of **arbitrary many** sign-restricted generators even across **all** donors gives it. The three residual numerators h are respectively `4911,97135,207`. The first two have no minus generator. At the third the full list, up to inversion and omitting 1, is
+
+```
+   − : 143/64, 1152722/475, 12212, 23162424182 ;      + : 4521088 .
+```
+
+To supply `169/38` the last three minus generators disappear by the prime coordinates `47,43,21841`, respectively. The 11-coordinate leaves only powers of `4521088/(143/64)=2^13·13·19`, impossible. Thus neither unrestricted bank divisors nor arbitrary signed products at a common h subsume the other as **targeted** jumps.
+
+**Replay and coverage.** Use the binary compiled in §2. `scripts/z107_potential_mix.py` enumerates all `2/p` rows, halves all-even ones, removes the three types of §4 marked outputs (including both orientations) using §5's word enumeration, and tests all three slots. For each of the `21·3·123=7749` one-donor signed cases, 7367 have no minus generator, 323 omit a required prime, and the remaining 52+7 fail linear span of valuation projections modulo 2 or 3. Missing support uses repeated gcd stripping against generator support. The span check uses Gaussian elimination on the explicit short prime list in `separates`, also modulo 5 for raw tests; even *one* projection outside the span rules out every integer exponent vector. No positive inference from passing projections is used. See `data/z107/potential/mix.txt` for breakdowns. Opus R1 did not independently enumerate this prime.
+
+```
+ulimit -v 1200000
+timeout 12 uv run --offline --no-project python -B scripts/z107_potential_mix.py /tmp/z107_potential_scan > /tmp/z107_mix.txt
+diff -u data/z107/potential/mix.txt /tmp/z107_mix.txt
+```
+
+**What is still missing.** At a failure there cannot even be two chain rows as in the width lemma. But this does not force the rows. For example, for any fixed finite list of chain pairs `(Q,h)` take `p≡1` modulo all the `Qh`. A row would then require `Q|h+1` and `h|Q+1`, impossible for even `Q≥4` and odd `h>1`: their difference is at most 1, hence the smaller would divide 2. The example uses exact integer payments, not a positive-density argument or a presumed path from a canonical pool. §2's screens still apply; the prime step uses p-free slots, and the width `2,…,2d−2` spends exactly the factor 4, not 8. This does not give a new uniform drop for the whole bottom layer.
