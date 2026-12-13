@@ -138,6 +138,15 @@ No mechanism; NULL. The structural point (not new in substance, z84 Cor 3.1): sm
 square-root lattices live on χ_p = +1, certificates on χ_p = −1. A resumable idea would need a lattice **modulo the
 certificate modulus chosen before p is used** (e.g. in (b, d) modulo 4ebd − p); none is known.
 
+### 6.1 Last lever checked (Assessment; restatement of z84 (I.b)+(II.b), not new)
+At a shell point with **prime** m = 4ebd − p, 4ebd ≡ p (mod m) turns the two alternatives into m | 4eb² + 1 (Type I) or
+m | 4eb² + p (Type II, since 4eb² + p ≡ 4eb(b + d) mod m). So ES(p) ⟸ for some (e, b), one of the two integers
+4eb² + 1 (p-independent) or 4eb² + p has a divisor in the class −p, resp. −1 (mod 4eb). The Type I integer is the
+p-independent universal table (z84 Remark (i)): failure of Type I at p is avoidance of the classes −Div(4eb² + 1)
+mod 4eb for every 4eb ≲ p. That is a covering/sieve question whose usable outputs (large sieve, exceptional sets,
+STATUS §1A) average over p (B6); at one p the moduli run up to p and nothing forces coverage. Two linked cells
+(the Type II cofactor ≡ −1, the Type I cofactor ≡ −1/p) do not combine into one fixed-modulus condition. Stopped here.
+
 ## 7. Replay
 ```
 uv run --offline --no-project python scripts/z107_free_typeI.py 409 577 5569 9601 2521 3361 21841 76441 131 241 1201 9 25 49 121 225 105 4545
