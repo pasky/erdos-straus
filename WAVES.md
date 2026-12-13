@@ -11,6 +11,13 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z100 (2026-12-13 UTC): auxiliary multiples and fixed slices
+`+` PROVED (`notes/z100/MULTIPLE.md` §§5–8, rel. Evertse–Schlickewei–Schmidt, lower sieve, Mertens and Green–Tao–Ziegler): odd multipliers on fixed prime support yield finitely many normalized midpoint matches per p. At fixed hard primes, four moving primes in the §7 exchange profile give `≫_p H²/log⁴H` unmatchable rows and, given ES(p), as many rows with matches. The latter is a reverse construction, not a way to force the first solution.
+`−` CERTIFIED (`MULTIPLE` §§1–3, elementary cutoff, Python/SymPy and independent Opus replay): no midpoint of two nonscaling solutions at mp descends at 2521 or 3361 for any odd prime power m. Corrected double-ordering bug recovers a missed match at 241; nulls survive.
+`−` PROVED (`notes/z100/UNFOLD.md` §§2–3, elementary): generic-line exclusions for II1 and I4. These do not carry to all seven ET families (level-one exceptions at 11, 13 and 17, CERTIFIED §3a by hand and Python). The x(2) slice result is prior (`NONCONG_LIFTS.md` §5). EVIDENCE (§7, Python and independent Astra checks): 147 of 445 cross-positive windows on the p≤600 panel lack a same-index hit. The negative-Pell size test rejects 1053 of 1125 primes 1 mod 4 through 20000, not an almost-all theorem.
+`→` No fixed-prime forcing rule found. ES open.
+`R` Two Opus reports on MULTIPLE through 358665195 (no result claimed from interrupted follow-up), two Astra reports on UNFOLD incl. scope repairs (`data/z100/xreview/REVIEW_*`). Opus export audit incl. director edits: `data/z100/xreview/EXPORT_OPUS.md`.
+
 ### z99 (2026-12-13 UTC): December literature, marked descent at 17 and opposite-sign records
 `+` PROVED rel. explicit integer abc (`notes/z99/ENDPOINT.md`): a P or Q hit at a positive rational nonsquare endpoint `q/p`, `r∤pq`, has modulus `≤(10000rpqK)^600`, K as in `ENDPOINT.md` §1. `RationalEndpoint.lean` checks only two integer closing steps. No practical evaluation of this cutoff.
 `+` PROVED (`notes/z99/DESCENT.md`): preserving a second divisibility gives `exp(O(√L))` search for P at 5 and 1/5 over 17. CERTIFIED: no hit through **P depth 39**, extending 16 (C++ short stops, GMP long walks; independent Opus engines check P1–39; Q through odd level 39 unchanged, `notes/z80/R17_WALK.md`). No abc input to this search.

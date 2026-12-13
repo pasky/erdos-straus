@@ -1,4 +1,4 @@
-# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z99)
+# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z100)
 
 > **For the short current picture read `STATUS.md` first.** This file is the deep reference: the reduction, the barrier
 > map, the checklist, the records, the dead ends and the open problems. Edit it in place, under the rules in `AGENTS.md`
@@ -1550,6 +1550,8 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * (z98, `notes/z98/INDEX.md` §§9–11) CERTIFIED (Python and independent Opus replay): all 48 second marks after the last first mark at the least nonresidue miss the §8 exits at 2521. At 285121 both minimum-charge witnesses (E=5) fail repairs retaining either endpoint in the tested shells (Type II either slot, Type I squared slot only). Neither prime is an ES failure.
 
 * (z99 `notes/z99/RECORDS.md` §§2–4) PROVED rel. z86 `WILD` §4 construction, ET 1.9, z80, Linnik and fixed-AP PNT: infinitely many soluble primes of least nonresidue 73 have arbitrarily many strict opposite-sign records with no payment through `c log p`, even allowing all dilations. CERTIFIED (Python and independent Opus C): at 2521 lifting restores payment but neither paid record has a two-negative ratio donor. At 12289 no paid record uses the signed rotation selection (§4, EVIDENCE, independent spot check). Neither separate search is refuted.
+
+* (z100 `notes/z100/MULTIPLE.md` §§1–3) CERTIFIED (Python/SymPy, independent Opus replay and elementary reduction): at 2521 and 3361 no two solutions at mp, neither scaled throughout by m, give an ES triple at p by reciprocal midpoint after scaling the fractions by m, for **any odd prime power m**. This does not exclude other multipliers or descent rules.
 
 ## 7. Open sub-problems that are well-posed and plausibly tractable
 
