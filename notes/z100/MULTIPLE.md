@@ -5,7 +5,7 @@ Result: Every fixed finite pool of multiplier primes gives only boundedly many n
 Result: Four moving primes in a prescribed exchange profile give the optimal power H² of matches given ES, but the same power of unmatchable rows independently (§7). Label: PROVED rel. Green–Tao–Ziegler on linear forms in primes.
 Result: Closing the exchange to a three-cycle leaves only finitely many normalized matches even with moving pairwise coprime costs (§8). Label: PROVED (elementary).
 Scope: One simultaneous three-column rule, not arbitrary descent, and not a failure of ordinary ES. The positive matched-row growth is a reverse control, not a way to find the first solution.
-Review: none
+Review: cross-model (Opus `data/z100/xreview/REVIEW_MULTIPLE_OPUS.md`, 4ad822d89, §§1–4 at 60d0396b3; §3 orientation bug fixed and rerun); not §§5 onward.
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -43,7 +43,7 @@ These are twice the reduced denominators in A; (2) forces the other row by the c
 
     1/L+1/J = D + a/(XU).
 
-If `2X<p`, positivity forces `r<p a/(p−2X)≤pX²`; also `L≤2pU≤2p(pX³+X²)=:H` by integrality of the numerator over pU. If `2X>p`, `L≤2pX/(2X−p)=:H`. Crucially **`1/L≠D`**. Every expansion `2/p=1/X+1/L` comes from `(2X−p)(2L−p)=p²`; all positive divisors are 1 mod 4, so L is odd. This uses the half-numerator 2 at a limiting two-term expansion; at numerator 8 the binary expansion of 4/p would be impossible outright for these primes, so this is not a 4-only positive mechanism. If `1/L>D`, then `a/(XU)>1/(pXL)`, hence `r<pXL`. If `1/L<D`, then `J≤pXL`, so `r≤2LJ` by reducing (2) (`gcd(r,U)=1`). Thus in this second regime `r≤2pXH²`. With r bounded, `J≤pUL` by subtracting `1/L` in (2). This bounds every cost in terms of T, hence p, without a prime support restriction. It is not a bound on a common scaling of a match.
+If `2X<p`, positivity forces `r<2a/(p−2X)≤pX²`; also `L≤2pU≤2p(pX³+X²)=:H` by integrality of the numerator over pU. If `2X>p`, `L≤2pX/(2X−p)=:H`. Crucially **`1/L≠D`**. Every expansion `2/p=1/X+1/L` comes from `(2X−p)(2L−p)=p²`; all positive divisors are 1 mod 4, so L is odd. This uses the half-numerator 2 at a limiting two-term expansion; at numerator 8 the binary expansion of 4/p would be impossible outright for these primes, so this is not a 4-only positive mechanism. If `1/L>D`, then `a/(XU)>1/(pXL)`, hence `r<pXL`. If `1/L<D`, then `J≤pXL`, so `r≤2LJ` by reducing (2) (`gcd(r,U)=1`). Thus in this second regime `r≤2pXH²`. With r bounded, `J≤pUL` by subtracting `1/L` in (2). This bounds every cost in terms of T, hence p, without a prime support restriction. It is not a bound on a common scaling of a match.
 
 For `m=q^k`, q an odd prime, both r and t are positive powers of q. Reducing the cleared (2) mod q, using `q∤U`, gives
 
@@ -54,9 +54,11 @@ In the latter case B likewise gives `q|(2X−p)(Y+b')−pX`. The common-column i
 
 ## 3. Falsifier (EVIDENCE)
 
-At **2521 and 3361** (both 1 mod 840) the complete reverse test gives 9 and 15 sorted ordinary triples respectively, and no joins (1) at any odd prime power, even allowing a common paid column. Also none at 97, 193 or 577. At 13 prime powers matter: one hit at 27 uses `(90,3780,49140)` and `(270,140,1820)`, giving `(5,10,130)`.
+At **2521 and 3361** (both 1 mod 840) the complete reverse test gives 9 and 15 sorted ordinary triples respectively, and no joins (1) at any odd prime power, even allowing a common paid column. Also none at 97, 193 or 577. At 13 there are two all-mixed hits at 27, both giving `(5,10,130)`; one uses `(90,3780,49140)` and `(270,140,1820)`.
 
-Replay from root, Python integers, SymPy 1.14 factor proposals checked for primality below 2⁶⁴ and product, one lane, no independent replay:
+**Correction after Opus review.** The first replay imposed `Y≤Z` as well as `W≤V` in the all-mixed branch. Only the latter is legitimate. Removing the former recovers a second all-mixed match at 241 with `m=23`, `A=(1386,8381016,92191176)`, `B=(1518,364392,16632)`, `T=(63,30366,1446)`, and raises the all-mixed count at 17 from two to three. Every stated null survives. Printed common-column counts can include both row orders.
+
+Replay from root, Python integers, SymPy 1.14 factor proposals checked for primality below 2⁶⁴ and product, lane replay after correction. The Opus review independently reproduced the corrected hit sets for the displayed inputs except 17, plus direct small-m tests at 13, 97, 241, 2521 and 3361:
 
     ulimit -v 500000
     timeout 90 uv run --offline --no-project --with sympy python -B scripts/z100_multiple.py 13 17 97 193 241 409 577 2521 3361

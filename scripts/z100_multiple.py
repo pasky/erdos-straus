@@ -126,14 +126,13 @@ def joins(p, T, common):
 
 
 def run(p):
+    assert p % 4 == 1 and isprime(p)
     ts = list(targets(p))
     for common in (False, True):
         hits = set()
         for T in ts:
             for T1 in permutations(T):
-                # With no common column normalise by ordering the last two.
-                if not common and T1[1] > T1[2]:
-                    continue
+                # joins already orders W <= V if all mixed. Y and Z need not follow.
                 hits.update(joins(p, T1, common))
         print(p, len(ts), 'common' if common else 'all-mixed', len(hits), min(hits, default=None), flush=True)
 
