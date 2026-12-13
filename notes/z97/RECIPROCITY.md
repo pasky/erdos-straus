@@ -1,8 +1,8 @@
 ## §0
 Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary tests; §4 rel. Lean-checked Dirichlet GRH, unrefereed, deduction not formalized); CERTIFIED (§5 panels, §2–3 exact examples, scope below)
-Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; at almost all these levels even the enlarged correction box misses for every signed subbudget. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary); EVIDENCE (§8 replay)
+Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; only in the `√p` and `p^{3/4}` bands, all but `o(T/(R log² T))` of the supplied levels miss every signed subbudget even at correction radii `48b` and `⌊p^.014⌋` respectively. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary; comparison to supply inherits the supply inputs); CERTIFIED (§8 example)
 Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
-Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); R1b none
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied)
 Triage: NULL
 STATUS delta: none
 
@@ -91,7 +91,7 @@ Relative to the §0 inputs, there are `≫ T/(R log² T)` primes `T<t≤2T` with
     t=3 mod 8,    (p/t)=−1,    R | X=(p+t)/4,
     each (r_i/t)=+1,    [r₁],…,[r₄] generate G=(ℤ/t)^×/{±1}.
 
-Moreover a **single** `r=∏ r_i^{w_i}`, `0≤w_i≤4`, generates G at each such level. Thus `D=X/R` has negative symbol; `H_0=τ(D)` and `D r^{⌊b/4⌋}|X`. This resolves the nonzero projection problem of §4 with an unbounded actual power budget. It does not bound c from above. Here X is odd, so this supply genuinely cannot be reused at numerator 8 by halving X.
+Moreover a **single** `r=∏ r_i^{w_i}`, `0≤w_i≤4`, generates G at each such level. Thus `D=X/R` has negative symbol; `H_0=τ(D)` and `D r^{⌊b/4⌋}|X`. This resolves the nonzero projection problem of §4 with an unbounded actual power budget. It does not bound c from above. Here X is odd, so this supply genuinely cannot be reused at numerator 8 by halving X. These bands are asymptotic only: even `b≥1` needs `T≥917301^100`, or `log p≥917301^{100/64}` in the smallest band, not an onset for the theorem itself.
 
 *Proof.* Sieve the primes t in the one reduced class `t≡−p (4R), t≡3 (8)` by odd prime divisors of `m=(t−1)/2`. No prime of R divides m: at 3 and 7 use the Mordell classes and at 11 and 19 use the elementary exit. Impose `(t/p)=−1`. For squarefree odd `d≤T^.45` prime to R, the log-weighted count with `d|m` is
 
@@ -129,7 +129,7 @@ All factored integers have polynomial size. The divisor bound and hyperbola coun
 
 All are positive, with at most `O(1+E/log p)` prime divisors above T. Summing over the pairs and w costs `p^{2/3+5·.014+o(1)}`, below `p^{.75·.99}`. Finally §3's polynomial argument ensures a projected ratio at wrapped distance at most c whenever `H_0>0`, independently of the valuation budget. Its sign forces (7.1) with vector some multiple of w of sup norm at most `c ‖w‖∞`. ∎
 
-**Scope.** These bounds do not show every supplied level fails; the entire expected polylog number of winners fits in the exceptions. No p-average. They show why just supplying a higher-order direction even with an honest, growing reserve cannot give a uniform small-variation proof on this progression. A multivariable polynomial in the same box cannot give positive correlation there either: expanding any monomial against the divisor polynomial and averaging over all characters picks exactly the projection in (7.1) for negative D. F1–4 remain as in §5, except the new parity choice in §6; the large-p supply and exception bounds make no finite claim about the panels.
+**Scope.** Since w=0 is included there is **no Type II pair at all** on a nonexceptional supplied power-band level. These bounds do not show every supplied level fails; an expected polylog number of winners (heuristic only) fits in the exceptions. No p-average. They show why just supplying a higher-order direction even with an honest, growing reserve cannot give a uniform small-variation proof on this progression. A multivariable polynomial in the same box cannot give positive correlation there either: expanding any monomial against the divisor polynomial and averaging over all characters picks exactly the projection in (7.1) for negative D. F1–4 remain as in §5, except the new parity choice in §6; the large-p supply and exception bounds make no finite claim about the panels.
 
 ## 8. Upper control and an actual simultaneous payment
 
@@ -141,7 +141,7 @@ More precisely one may count only roots of odd *combined* multiplicity on the op
 
 *Proof.* At `x=j/m` a fold changes the symmetric character sum by `(-1)^{ej}`; these changes cancel. Between successive nonzero samples with opposite signs the continuous product must have an odd-multiplicity zero. In each factor with `d>0` the interior roots are simple after removal and number `⌈(e+1)d⌉−⌈d⌉ = floor(e d)` since d is integral or half-integral. Endpoint zeros do not enter. This bounds c without enumerating the support `N_i` (though a small sum of distances can also make a direct signed combination easy). ∎
 
-**Selected test (EVIDENCE, single engine; same command as §5).** To test actual necessity of simultaneous axes at one fixed negative D, I searched `p=4AD−t` with the §6 bases, starting with small primes t having joint product A of full order and varying odd D, looking for a turn but no payment omitting any one axis. This is postselection, not a frequency assertion; the replay checks only the example. Take
+**Selected test (CERTIFIED, same command as §5; independent Opus replay, R1b review §4).** To test actual necessity of simultaneous axes at one fixed negative D, I searched `p=4AD−t` with the §6 bases, starting with small primes t having joint product A of full order and varying odd D, looking for a turn but no payment omitting any one axis. This is postselection, not a frequency assertion; the replay checks only the example. Take
 
     p=1776294679009 ≡ 529 mod 840,   t=227,    X=A D,
     A=917301,    D=484109=17·28477.
