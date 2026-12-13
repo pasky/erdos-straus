@@ -2,9 +2,9 @@
 
 ## 0. Checkpoint
 
-Result: All trace-one generating pairs of the constructed order O stay in one plane; allowing square-index suborders can turn out of that plane and give genuine integral exits, but ≍ X/(log X)^{3/2} hard primes up to X have no such nonparallel exit from any of these seeds. Label: PROVED (rel. standard quaternion discriminant and ramification facts, Dirichlet and §6 sieve inputs); finite rows EVIDENCE
-Scope: Ordinary primes in the six Mordell classes. In §3 arbitrary separation is tested only on L=1. The §6 obstruction is to nonparallel pairs with the indicated paid square index inside O, not all changes in O, or arbitrary maximal overorders. §7 drops that index restriction; the unrestricted-index result covers the b=1 line and gives a summability bound only for outputs beyond it, not an infinite miss theorem for the union. §7 uses also quadratic ideal and unit facts. No ES claim.
-Review: cross-model (Opus on 9f4b6920b §§1–3, `data/z107/xreview/REVIEW_LINES_OPUS.md`, scope, F2 and replay fixes applied); §§4–7 none
+Result: All trace-one generating pairs of the constructed order O stay in one plane; allowing square-index suborders can turn out of that plane and give genuine integral exits, but ≍ X/(log X)^{3/2} hard primes up to X have no such nonparallel exit from any of these seeds. With arbitrary index, a level swap recovers every b=1 exit; beyond that line the nonparallel outputs use Oε(Z^{9/10+ε}) classes per modulus dyad. Label: PROVED (rel. standard quaternion discriminant and ramification facts, Dirichlet, §6 sieve inputs and quadratic ideal/unit facts); finite rows EVIDENCE
+Scope: Ordinary primes in the six Mordell classes. In §3 arbitrary separation is tested only on L=1. The §6 obstruction is to nonparallel pairs with the indicated paid square index inside O, not all changes in O, or arbitrary maximal overorders. §7 drops that index restriction; the unrestricted-index result covers the b=1 line and gives a summability bound only for outputs beyond it, not an infinite miss theorem for the union. §8 constructs a paid 5-neighbor at 2521 without using a solution as input. No ES claim.
+Review: cross-model (Opus on 9f4b6920b §§1–3, `data/z107/xreview/REVIEW_LINES_OPUS.md`, scope, F2 and replay fixes applied); Opus on a27b22ba9 §§4–6, `data/z107/xreview/REVIEW_LINES_R2_OPUS.md`, §4 wording fixed; Opus on c67fd6fe3 §7, `data/z107/xreview/REVIEW_LINES_R3_OPUS.md`, presentation fixes applied; §8 none
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -74,28 +74,28 @@ Replay (one-engine EVIDENCE, exact integer and Fraction checks): `(ulimit -v 500
 
 Indeed write W=S−R and T=2R−1. For a trace-one point the general pure double minus one is
 
-    Z=L T + B W + C V,       J=2nL−kB,
-    L odd, B≡C mod 2,        N(Z)=(p L²+e J²)/k+pe C².           (3)
+    Z=L T + B W + C V,       I=2nL−kB,
+    L odd, B≡C mod 2,        N(Z)=(p L²+e I²)/k+pe C².           (3)
 
 These are exact integer parameters: use 2RS=R+S−h+V in the basis of §3 (h=2er even). The formula follows from §3 and perpendicularity. Take u≤v, A=4a−1. We have K≤uv+1, so K≤(p+4e)/(4e−1)≤(p+4)/3<p/2. Hence
 
     A < 4eFu ≤ 8euv/K = 2(p+K)/K < p.
 
-Thus C=0 for P. Put N=J/2 for P (a signed coordinate, not norm), so N≡nL mod k. As AK=p+4eu²,
+Thus C=0 for P. Put N=I/2 for P (a signed coordinate, not norm), so N≡nL mod k. As AK=p+4eu²,
 
     N²−u² L²=A(k−L²K)/(4e).                                    (4)
 
 The left side is a multiple of A since gcd(A,4e)=1. If k<min(p,4e) then N²<A; also u²L²<A since L²≤k A/p and either u=1 or p=4euv−K≥(4e−1)uv≥k u², strictly at the last comparison with p by primality and u>1. Thus (4) vanishes. For squarefree k we get L=±1, N=±u, m=uv, u≡±n mod k, as claimed. This conclusion is about outputs, not uniqueness of lifts.
 
-**Exact two-dimensional turn.** Keep L,N for P; write t,j,C for the L,J,C parameters of Q and put H=(L j−2N t)/k, integral by (3). Orthogonality means p L t+2eN j=−k. The determinant of the pure Gram matrix is 4pe F², so
+**Exact two-dimensional turn.** Keep L,N for P; write t,j,C for the L,I,C parameters of Q and put H=(L j−2N t)/k, integral by (3). Orthogonality means p L t+2eN j=−k. The determinant of the pure Gram matrix is 4pe F², so
 
     H²+A C²=4F²,   A t=−L−2eN H,   A j=−2N+p L H.                (5)
 
 Conversely start with P as in (3) in the plane, choose any F|a/e when e|a, and solve the first equation of (5). If the two quotients are integral with t odd and 2nt−j≡kC mod 2k, they give an actual Q in O. The determinant and dot identities reverse. Then (4a−1)b=peF²+a forces eF|b automatically. This test retains the **integral** lift after the line condition, not just H²≡4F² mod A. C≠0 is exactly the nonparallel case. Swapping the pair, conjugating both, and negating C if necessary allow the engine to use a≤b,L>0,C≥0.
 
-At **5569** (a star zero) on the row k=47,e=2,n=12 the line fails but (L,N,t,j,C,H)=(1,12,1,−117,3,−3) works. It changes K to **39**, with (u,v,F)=(1,701,18), giving the triple (1402,36p,25236p). Here P=R and 2Q−1=T+3W+3V; a=36 and the norm-circle check is 9+143·9=4·18². At 409,k=39 and 577,k=47 even the **whole** initial row (all e and roots up to sign) has no line exit, yet a turn pays. At 2521 neither k=11 seed has **any** paid pair (one finite engine, not just the small-k theorem). At 3361 the separating pair in §3 remains parallel, likewise the 200041 pair there.
+At **5569** (a star zero) on the row k=47,e=2,n=12 the line fails but (L,N,t,j,C,H)=(1,12,1,−117,3,−3) works. It changes K to **39**, with (u,v,F)=(1,701,18), giving the triple (1402,36p,25236p). Here P=R and 2Q−1=T+3W+3V; a=36 and the norm-circle check is 9+143·9=4·18². At 409 and 577 even the **whole** k=39 (respectively k=47) row (all e and roots up to sign) has no line exit, yet a turn pays. At 2521 neither k=11 seed has **any** paid pair (one finite engine, not just the small-k theorem). At 3361 the separating pair in §3 remains parallel, likewise the 200041 pair there.
 
-Replay from repository root (single-lane EVIDENCE; `seed.txt` also Opus-replayed before capture). The second engine builds Q before decoding u,v and checks all outputs by exact fractions. It compares with the first engine for line containment, not independent exhaustive verification of all turns. Rows are witnesses, not necessarily distinct ES triples.
+Replay from repository root (single-lane EVIDENCE; `seed.txt` also Opus-replayed before capture). The second engine builds Q before decoding u,v and checks all outputs by exact fractions. It compares with the first engine for line containment and for equality under the small-k squarefree condition (5569 at k=47,e≥12 and 577 at k=47,e=12), not independent exhaustive verification of all turns. Rows are witnesses, not necessarily distinct ES triples.
 
 ```
 ( set -o pipefail; ulimit -v 500000
@@ -181,7 +181,7 @@ Require trace one and orthogonality as before. Thus pF+u+v=4EFuv. The short-leg 
 
     P=R,     Q=R+(W+V)/2.
 
-This is integral in O by (3). Since ⟨R,W⟩=−en it gives exact orthogonality. Here H=−1,C=1, J=a, and the target level and cofactor are E=n/2, F=e. Indeed (4a−1)b=pea+a so a|b and u=1. Conversely **every** u=1 exit on the b=1 line (`../../B1_LINE.md`) can be made in this way. Given its parameters E,F,1,v put K=4Ev−p=(1+v)/F, and take
+This is integral in O by (3). Since ⟨R,W⟩=−en it gives exact orthogonality. Here H=−1,C=1, J=a, and the target level and cofactor are E=n/2, F=e. Indeed (4a−1)b=pea+a so a|b and u=1. Conversely **every** u=1 exit on the b=1 line (`../../B1_LINE.md`) can be made in this way by some §3 seed (the order can depend on the exit). Given its parameters E,F,1,v put K=4Ev−p=(1+v)/F, and take
 
     e=F,     n=2E,     k=K+4E,     m=E K.
 
@@ -193,7 +193,7 @@ There are also genuine turns beyond this swap. For example take a hard prime p�
 
 Then N(R)=12, A=47. For k>28 the entire affine line fails since 14(k−14)>m. Yet the integral P=R, 2Q−1=−3T−5W+V has H=5,C=1,J=18 by (3),(5) with 4J in place of 4F² (t=−3,j=−84+5k). The exact output is (E,F,u,v)=(2,3,2,3K−2). This parameter tuple does not normalize to u=1, though p can have other solutions. Primes exist even at 1 mod 840 by Dirichlet, for instance 63841. This AP is a test of the transfer, not a new progression theorem for ES.
 
-**Which turns remain beyond the swap?** Over *every* §3 seed and all J, the nonparallel outputs which do **not** normalize to u=1 fit a summable list of APs (PROVED rel. standard ideal factorization and units in quadratic fields). More precisely, for A in [Z,2Z) they use Oε(Z^{9/10+ε}) classes (8) with E replacing e. This is not a count of the outputs of the swap itself. It gives no estimate of the proportion covered *among b=1 misses*.
+**Which turns remain beyond the swap?** Over *every* §3 seed and all J, the nonparallel outputs which do **not** normalize to u=1 fit a summable list of APs (PROVED rel. standard ideal factorization and units in quadratic fields). More precisely, for A in [Z,2Z) they use Oε(Z^{9/10+ε}) classes (8) with E replacing e; the sum over listed classes of 1/φ(A) therefore converges. This is not a count of the outputs of the swap itself. It gives no estimate of the proportion covered *among b=1 misses*.
 
 To see this, write
 
@@ -213,11 +213,29 @@ For square h factor the left side over ℤ. Otherwise work in the maximal order 
 
 Thus the dyad costs ≪ε Z^ε B T₀ √(D/T₀) ≪ε Z^{1+ε}/√D. Conversely fix s,t,C. Then |H|≤2√h s and (11) fixes h for each H, at cost ≪D T₀ √(D/T₀) √B D ≪ Z^{1/2}D². Use the first bound above D=Z^{1/5} and the second below. Recovering E,F,u from a adds only divisor losses, and the dyads are logarithmic. Each row imposes A|p+4Eu², proving the claim. In particular switching levels removes the §6 obstruction by admitting an entire unsummed b=1 channel; the remaining nonparallel outputs still have a power saving in the number of available classes per modulus dyad.
 
-**Finite attack.** `scripts/z107_lines_level.py` exhausts all potential (10) at the three b=1 zero primes in `../../B1_LINE.md`. It uses K=4Euv−p≤u+v, hence 3uv≤p+1 and (4u−1)v≤p+u, including nonprimitive tuples. At 193,2521,66529 there are respectively 2,3,18 tuples and **none** admits (10), even allowing every divisor J before testing the integral lift. Thus these are failures of this entire nonparallel proposal, not just of the swap. One-engine EVIDENCE, including positive controls at 3361 and 63841. Replay:
+**Finite attack.** `scripts/z107_lines_level.py` exhausts all potential (10) at the three b=1 zero primes in `../../B1_LINE.md`. It uses K=4Euv−p≤u+v, hence 3uv≤p+1 and (4u−1)v≤p+u, including nonprimitive tuples. At 193,2521,66529 there are respectively 2,3,18 tuples and **none** admits (10), even allowing every divisor J before testing the integral lift. Thus these are failures of this entire nonparallel proposal, not just of the swap. This test does not concern parallel exits. One-engine EVIDENCE, including positive controls at 3361 and 63841. Opus replayed the same engine and independently checked the exact quaternion lifts at 3361 and 63841 and (3) at 200 random parameters at the former seed (`REVIEW_LINES_R3_OPUS.md` §5). Replay:
 
 ```
 ( set -o pipefail; ulimit -v 500000
   timeout 30 uv run --offline --no-project python -B scripts/z107_lines_level.py | diff -u data/z107/lines/level.txt - )
 ```
 
-**Remaining question.** A proof for all sufficiently large hard primes still needs actual supply. The swaps preserve the b=1 tie; the summable additions above are genuine but do not by themselves imply b=1 or refute eventual coverage by the union. Parallel exits are not controlled by (10). A different test would allow a primitive *rational* turn with denominators d: Tr(P)=Tr(Q)=1, integral norms, orthogonal, dP,dQ in O, and pay the level after clearing the denominator. The angle calculation would then need a new argument (in particular, (10) no longer holds with integral H,C). A first falsifier for such a move is whether an integral paid pair at 2521 is reachable in a prescribed neighbor of the k=11 orders, keeping track of which new prime powers have to divide the norms. I have not established this, nor a mechanism for forcing such a neighbor at arbitrary p.
+**Remaining question.** A proof for all sufficiently large hard primes still needs actual supply. The swaps preserve the b=1 tie; the summable additions above are genuine but do not by themselves imply b=1 or refute eventual coverage by the union. Parallel exits are not controlled by (10). A different test would allow a primitive *rational* turn with denominators d: Tr(P)=Tr(Q)=1, integral norms, orthogonal, dP,dQ in O, and pay the level after clearing the denominator. The angle calculation would then need a new argument (in particular, (10) no longer holds with integral H,C). A first falsifier for such a move is whether an integral paid pair at 2521 is reachable in a prescribed neighbor of the k=11 orders, keeping track of which new prime powers have to divide the norms. I have not established this, nor a mechanism for forcing such a neighbor at arbitrary p in this round.
+
+## 8. Next round — actually select the neighbor first
+
+**Forward rule, elementary.** Use level e=1, and for this trial first take the least k≡3 mod 4 with a root 4n²≡−p mod k and the least positive n≤k/2. Such k exists by Dirichlet and reciprocity as in §3 (or choose any available seed; only the indicated test inputs are used for the least choice). Set A=(p+4n²)/k. On the prime-to-p seeds A≡3 mod 4 with n<p, look for the smallest nontrivial coprime factorization A=d j with d≤j. Flip the root at d **before** testing any new payment: take z≡−n mod d, z≡n mod j in (−A/2,A/2), and put
+
+    W′=W+2(n−z)T/A,    K=N(W′)=(p+4z²)/A,    O′=ℤ[ R,W′ ].
+
+Here T=2R−1, W=S−R as in §4. Since ⟨T,W⟩=−2n, the new pairing is −2z. The cross product is unchanged, so 1,R,W′,RW′ give an integral order of reduced discriminant p by the §2 calculation. Moreover this is a genuine d-neighbor: O′ modulo O∩O′ is cyclic of order d. The new fractional contributions are multiples of (n−z)T/A modulo O, since RT=(T−A)/2. This has denominator d by gcd(n,A)=1. The reverse index is also d by equal discriminants. Reduce z modulo K by taking W′-translates of R. With u the least absolute residue in magnitude, the new pure norm is B=(p+4u²)/K. It strictly decreases from A when |z|>K/2, but the test is 4u|B+1, not decrease alone.
+
+At **2521** the two k=11 orders of §4 have no integral paid pair. The forward rule selects (k,n,A)=(11,4,235), then d=5, z=51, K=55 and u=4, B=47. In O′ we have W′=W−2T/5. Now P=R+W′ and Q=R−2W′ are trace one and orthogonal, of norms 12,483 and index 9 in O′. They give (644,30252,1217643). The flip and reduction require no target input. The apparent descent does not force payment in general: at 66529 the same least d=5 lowers A from 3515 to 1303, still unpaid; at 200041 the least d=13 lowers 18187 to 13079, still unpaid.
+
+**A second selector — make the missing quotient canonical.** On the same seed write h=(A+1)/4, t=⌈h/n⌉ and
+
+    D=1+4(nt−h),      A+D=4nt.
+
+If D|t, take K=kD, F=t/D and v=FK−n. Then A/D=4nF−1 and p+K=4nv, so v>0 and (nv,pnF,pvF) pays exactly. D is the least positive candidate for this particular change: a transfer keeping n and multiplying k by a positive d with d|A, A/d≡−1 mod 4n requires d≡D mod 4n. This is a different calculation from the flip. It also picks D=5 and pays at 2521 and 66529 (the latter at K=95, F=22), yet at 200041 the same D misses because t=2274. Here it is not necessary to infer a rational conjugating matrix from a norm divisor. It is the changed row that pays. The rule has a residual B2 test: D|t forces D|A, and if D|A then gcd(D,n)=1 and D|t. Allowing all seeds, including D=1, would admit hits one started with. Thus I do **not** propose arbitrary neighbor supply or a connectivity argument as a bridge to ES.
+
+Replay (single-lane EVIDENCE): `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z107_lines_neighbor.py)`. The program does not call either of the solution enumerators. No theorem for all hard primes or claim of a 4→8 transfer. The prime-to-p hypothesis gives the unit and sign restrictions; the new e=1 exits are strict Type II, impossible at odd squares by §2. This is not a claim about 4545 or a restricted line.
