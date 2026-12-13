@@ -2,6 +2,8 @@
 
 Reviewer: Claude Opus 5.5.
 
+> **Erratum (z105, integration):** Corrected two determinant notations in §§0 and 6 to agree with §3. It is the matrix that is divided by `m`, equivalently the determinant by `m⁴`.
+
 **Assigned material:** `git diff 37b9c9d8d ed8c73497`, consisting of eed0d490c (the new §§6–11) and ed8c73497 (labels and the §§1–5 fixes from R1). Final text read at
 **ed8c73497**.
 
@@ -15,7 +17,7 @@ Reviewer: Claude Opus 5.5.
 * **§11 (determinant nine): ACCEPT as PROVED, relative to the specified upper-edge hypotheses.** These hypotheses are satisfied by the repair's actual twist edges (all of §7 type, with Hamilton-isometric generic part via the Lag witness `Q_*`).
   * The pole/valuation argument at a twist (minus degree, then generic reduction in constant Hamilton coordinates) is correct.
   * The conic Brauer kernel `⟨[H]⟩` keeps `[D₃]` out.
-  * The determinant-9 `U` request is genuine. I verified symbolically the polynomial basis, the line congruences and `det(BᵀDB/m⁴)=9`, and it is true in ℤ on 507/507 small instances.
+  * The determinant-9 `U` request is genuine. I verified symbolically the polynomial basis, the line congruences and `det(BᵀDB/m)=9`, and it is true in ℤ on 507/507 small instances.
 * **§§1–5 label fixes from R1: all applied.** These cover: the Result wording ("tested ring containing an upper indeterminate"); Arason, Chevalley and the z81 profiles/division in the Label; z101 called CONDITIONAL; z84 §10 cited; the z101 §§8, 10 quotient-adjunction controls; and the explicit `m|N` identity.
 
 **Triage:** METHOD-CX. §11 strengthens the §§1–5 barrier to "untwisted plus any fixed finite set of scalar-type twists". BARRIER-BROAD after a GPT review is reasonable. STATUS delta: none.
@@ -42,7 +44,7 @@ Reviewer: Claude Opus 5.5.
   * Chevalley, for the Bézout variant;
   * the transfer of `[D₃]∉⟨[H]⟩` to `K=Frac B` (stated in the text);
   * the hypothesis that each twist has generic quadratic part similar to Hamilton norm.
-  
+
   The last one is met by §7 twists because `U_*=H⁻¹L_{Q_*}` gives `U_*ᵀGU_*=1` over the old field once a Lag witness `Q_*` exists.
 * §5's replay line ("No computation") now conflicts with §11's finite sanity script. Minor.
 
@@ -82,7 +84,7 @@ Reviewer: Claude Opus 5.5.
   * Backward induction:
     * on each generic fibre (affine space, the rank-four sphere, or the twist, all with a rational point and `SL₂`-type geometry), `Br=Br(base field)` by purity plus Hochschild–Serre (`Pic X̄=0`, `Br X̄=0`);
     * at old height-one primes the surviving prime has index one and a regular residue extension, so `H¹` restriction is injective and the residue vanishes.
-  
+
   This descends unramifiedness without purity on singular stages, which is correct.
   * The class is constant and definite (specialize at a positive scalar point, which is the density interface). It splits at every odd PA prime: `G` is integral unimodular in the local pair, so its Clifford class is Hamilton's there, and Hamilton splits over the pseudo-finite residue field `B/qB`.
   * The transferred rational statement ("a definite quaternion algebra split at every odd prime is Hamilton") gives `D₀≅H`. Then `G≃a·N≃N` via a Lag witness of norm `a`.
@@ -145,7 +147,7 @@ The UFD property of `A∞[√−1]` and the density of positive scalar points ar
 
 ## 6. Replay (throwaway, not committed)
 
-* sympy, with symbolic `n,T,t`, for `r=1,3`: `det B=−m²`, `BᵀDB≡0 mod m` as polynomials, `det(BᵀDB/m⁴)=1` and `9` respectively, and both line congruences hold formally.
+* sympy, with symbolic `n,T,t`, for `r=1,3`: `det B=−m²`, `BᵀDB≡0 mod m` as polynomials, `det(BᵀDB/m)=1` and `9` respectively, and both line congruences hold formally.
 * Determinant-9 request in ℤ (`x≤3`, all `t`): 507/507 solvable.
 * §8 variant `(δ)=(b²)` up to powers of 2: 150 random Lipschitz right ideals, 0 violations.
 * The note's own §11 snippet reproduces (`x≤7`, 8 points per line).
