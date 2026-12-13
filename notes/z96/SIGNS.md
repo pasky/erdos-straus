@@ -1,7 +1,7 @@
 ## §0
-Result: Only Type II contributes to integral conorm similarity (exact multiplicity, minimum index 316608 at 3361), whereas only Type I can supply either positive type preserving the ratio of the two negative slots. Label: PROVED (relative to signed valuation and colour, elementary lattice theory); CERTIFIED (§3 at 3361); EVIDENCE (other new finite tests)
-Scope: Standard 4/p, p prime 1 mod 4; binary-lattice and ratio transfers, NOT a general existence result.
-Review: cross-model (Opus `data/z96/xreview/REVIEW_SIGNS_OPUS.md`, through §5 at `1917d4412`; §6 onward not reviewed)
+Result: Only Type II contributes to integral conorm similarity (exact multiplicity, minimum index 316608 at 3361), whereas only Type I can supply either positive type preserving the ratio of the two negative slots. Label: PROVED (relative to signed valuation and colour, elementary lattice theory); CERTIFIED (§3 at 3361 and §7 one-sided tests and §§7–8 exchange examples, two engines); EVIDENCE (other new finite tests)
+Scope: Standard 4/p, p prime 1 mod 4; binary-lattice and ratio transfers, NOT a general existence result. Lane incomplete; only reviewed work through R1b included.
+Review: cross-model (Opus `data/z96/xreview/REVIEW_SIGNS_OPUS.md`, through §5 at `1917d4412`; §§6–8 at `4b1af484c`, `data/z96/xreview/REVIEW_SIGNS_R1B_OPUS.md`)
 Triage: NULL
 STATUS delta: none
 
@@ -98,7 +98,7 @@ Strict positivity just asks for the open range `p e₀ η²>bd`. But §2 applied
 
     e = (pf+b+d)/(4bdf) = e₀·(pη/(2bd))².
 
-Conversely for any such integer e in this squareclass, choose η by this formula. All that is left is `4ebd−p>0` and `4ebd−p | b+d`. In particular *every* slope admits open angular choices even on the empty donor at 13 (§4). On fixing the projection, the angle is already prescribed by the gcd and yields no extra rounding parameter. I left W rather than count angles as if they were independent.
+Conversely for any such integer e in this squareclass, choose η by this formula. All that is left is `4ebd−p>0` and `4ebd−p | b+d`. In particular *every* slope admits open angular choices even at 13, where the j-family supplies no matching donor (§4). On fixing the projection, the angle is already prescribed by the gcd and yields no extra rounding parameter. I left W rather than count angles as if they were independent.
 
 ## 7. A constructive exchange outside the similarity model (PROVED)
 
@@ -122,9 +122,9 @@ Indeed `j=4abe−p`, `jh=pa+b`. No denominator retained by assumption. In revers
 
 Conversely start from any Type II in §2 with `e=r,f=a`. Mark b (allow both orders). If `k|d` and `k≡p mod 4ab`, take the signed donor at k and `n=L,m=1`; here `d<p` since `rbd<p`. If `j|d, j≡−p mod 4ab` and `jL<p`, take `k=jL, m=L,n=1`. This enumerates both one-sided tests exactly. In particular the k=1 subcase of the first is just `notes/z93/DIRECT.md` §2 (2), already known to fail; no claim that this part is new.
 
-**EVIDENCE.** At 422041 (z93's order-one failure) `k=9,a=13,b=2,d=3105,r=17` works. But at 317209 all 54 ordered Type II options miss the `m=1` test. Exactly one gives the reverse orientation: `a=5,b=1,d=154,r=515,j=11`. Its signed input `(50980,−142744,−226398407480)` gives the two outputs with `(m,n)=(10299,1),(33,7)` respectively (the second is genuinely two-sided). **Both one-sided tests fail** at 16267729: none of the 98 ordered Type II options works. Yet `a=9,b=1,k=13,j=59` gives an exchange `(13,59)` from signed `(4066929,−5089207637394,−745108656028702724034)` to `(4066947,1121355798394,164177210167670045034)`.
+**CERTIFIED (two engines).** At 422041 (z93's order-one failure) `k=9,a=13,b=2,d=3105,r=17` works. But at 317209 all 54 ordered Type II options miss the `m=1` test. Exactly one gives the reverse orientation: `a=5,b=1,d=154,r=515,j=11`. Its signed input `(50980,−142744,−226398407480)` gives the two outputs with `(m,n)=(10299,1),(33,7)` respectively (the second is genuinely two-sided). **Both one-sided tests fail** at 16267729: none of the 98 ordered Type II options works. Yet `a=9,b=1,k=13,j=59` gives an exchange `(13,59)` from signed `(4066929,−5089207637394,−745108656028702724034)` to `(4066947,1121355798394,164177210167670045034)`.
 
-Replay: `(ulimit -v 900000; timeout 25 uv run --offline --no-project python -B scripts/z96_signs_ratio.py)`. Enumerate `p/4<X=rbd≤(p+1)/3` by `4X−p≤b+d≤bd+1≤X+1`. For `i=min(b,d)`, `l=max(b,d)` use `3ri²≤p+1` and `p/(4ri)<l≤(p+i)/(4ri−1)`; equality `i=l` is impossible by coprimality and `4X−p≥3`. Check both orders, with `a=(b+d)/(4X−p)` when integral. Exact integer arithmetic, single engine.
+Replay: `(ulimit -v 900000; timeout 25 uv run --offline --no-project python -B scripts/z96_signs_ratio.py)`. Enumerate `p/4<X=rbd≤(p+1)/3` by `4X−p≤b+d≤bd+1≤X+1`. For `i=min(b,d)`, `l=max(b,d)` use `3ri²≤p+1` and `p/(4ri)<l≤(p+i)/(4ri−1)`; equality `i=l` is impossible by coprimality and `4X−p≥3`. Check both orders, with `a=(b+d)/(4X−p)` when integral. Independent Opus replay by enumeration of the p-free slot and binary completion, with exact Fraction checks of the exchanges (§§7–8); see `REVIEW_SIGNS_R1B_OPUS.md`.
 
 **Gap and screens.** The exchange pays both types in the one-sided case and uses the actual signed supply. But at fixed k,t the existence of a pair of divisors summing to zero modulo the actual `4ab` has not been forced. No symmetry of independent orientations or large supply by itself implies this. F1 and F3 use the prime valuation/colour facts, F2 uses 4 in the sum and would need 8 dividing the corresponding sum at numerator 8; F4 does not assume any restricted line. No p-average, pooling or lift from a finite-level test.
 
@@ -140,6 +140,6 @@ because the positive denominators must be `r(pab,bd,pad)` and `L=4abr−1, Ld=pa
 
     (a+b)² + M = 4RMab.
 
-This is impossible even without the divisibilities. For RM=1 the equation says `(a−b)²+1=0`. Otherwise fix R,M and take a solution minimizing a+b with `a≥b`. The monic quadratic in a has a positive integral other root `a′=(4RM−2)b−a=(b²+M)/a`. At b the polynomial is `M−4(RM−1)b²<0` since `4(RM−1)>M` for RM≥2. Thus `a′<b<a`, contradicting minimality. Together with §7 this excludes **every** two-negative Type II donor in the ratio construction, opposite to §2's restriction for conorm similarity. It does not rule out changing both the ratio and the plane.
+This is impossible even without the divisibilities, by Vieta jumping. For RM=1 the equation says `(a−b)²+1=0`. Otherwise fix R,M and take a solution minimizing a+b with `a≥b`. The monic quadratic in a has a positive integral other root `a′=(4RM−2)b−a=(b²+M)/a`. At b the polynomial is `M−4(RM−1)b²<0` since `4(RM−1)>M` for RM≥2. Thus `a′<b<a`, contradicting minimality. Together with §7 this excludes **every** two-negative Type II donor in the ratio construction, opposite to §2's restriction for conorm similarity. It does not rule out changing both the ratio and the plane.
 
 **Remaining issue.** For Type I, signed supply is easy at `k=1`, but then both ratio targets reduce to z93's restricted divisor test. Escaping that restriction at a fixed p needs a signed row `k>1` supplying either a genuine two-part opposite pair (§7), a divisor of the combined kt as above, or another one-sided exchange. The finite examples do not force such a row.
