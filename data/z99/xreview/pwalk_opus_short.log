@@ -1,0 +1,13 @@
+i=0 T=1 beta=1 pairs=0 tuples=0 e_integral=0 stops=0 (C%5==0:0 u%20==0:0) paths=0 genuine_paths=0 R0%17==0:0 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:0 R0%17^5==0:0
+i=0 T=1 beta=5 pairs=0 tuples=0 e_integral=0 stops=0 (C%5==0:0 u%20==0:0) paths=0 genuine_paths=0 R0%17==0:0 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:0 R0%17^5==0:0
+POW17 i=1 beta_stop=1 lastY=1 L=1 x=10 R=3 m=4 H=1 e=7 beta0=5
+i=1 T=5 beta=1 pairs=8 tuples=351 e_integral=7 stops=5 (C%5==0:1 u%20==0:5) paths=10 genuine_paths=10 R0%17==0:0 R0%17^5==0:0 R0/T0=17^k:1 HITS=0 | among C%5==0 stops: R0%17==0:0 R0%17^5==0:0
+i=1 T=5 beta=5 pairs=28 tuples=837 e_integral=9 stops=6 (C%5==0:0 u%20==0:1) paths=12 genuine_paths=12 R0%17==0:0 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:0 R0%17^5==0:0
+i=2 T=25 beta=1 pairs=389 tuples=37968 e_integral=77 stops=30 (C%5==0:15 u%20==0:30) paths=60 genuine_paths=60 R0%17==0:4 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:1 R0%17^5==0:0
+i=2 T=25 beta=5 pairs=1224 tuples=68187 e_integral=107 stops=35 (C%5==0:8 u%20==0:11) paths=70 genuine_paths=70 R0%17==0:3 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:1 R0%17^5==0:0
+i=3 T=125 beta=1 pairs=14635 tuples=2448222 e_integral=417 stops=138 (C%5==0:77 u%20==0:138) paths=276 genuine_paths=276 R0%17==0:17 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:10 R0%17^5==0:0
+i=3 T=125 beta=5 pairs=44471 tuples=4147369 e_integral=753 stops=242 (C%5==0:59 u%20==0:95) paths=484 genuine_paths=484 R0%17==0:32 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:9 R0%17^5==0:0
+i=4 T=625 beta=1 pairs=487601 tuples=126790395 e_integral=1731 stops=318 (C%5==0:215 u%20==0:318) paths=636 genuine_paths=636 R0%17==0:49 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:34 R0%17^5==0:0
+i=4 T=625 beta=5 pairs=1458227 tuples=204189606 e_integral=3338 stops=524 (C%5==0:389 u%20==0:430) paths=1048 genuine_paths=1048 R0%17==0:48 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:30 R0%17^5==0:0
+i=5 T=3125 beta=1 pairs=15232981 tuples=5684812455 e_integral=5915 stops=933 (C%5==0:583 u%20==0:933) paths=1866 genuine_paths=1866 R0%17==0:129 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:83 R0%17^5==0:0
+i=5 T=3125 beta=5 pairs=45122900 tuples=8861718855 e_integral=9934 stops=1012 (C%5==0:627 u%20==0:746) paths=2024 genuine_paths=2024 R0%17==0:138 R0%17^5==0:0 R0/T0=17^k:0 HITS=0 | among C%5==0 stops: R0%17==0:82 R0%17^5==0:0
