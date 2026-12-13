@@ -42,6 +42,8 @@ Earlier reviews of this note: `4951facf7` (REVIEW_BINOMIAL_OPUS) and `24c4e52cf`
    **Optional fix:** drop "For z large".
 6. **Union count.** m≤(z+2)|T|+(2z+1)|T|² is a valid necessary size condition for F∪M=Q. ✓
 
+> **Erratum (z106, director):** In check 5 the backward interval is `[s,s′)` along the circle (including s), as needed for the conclusion. In the 12-tower replay below, the mixed test fails exactly at ±2 in exponent notation; the equality `|F|=3|D|/2` holds independently of the phase. Neither slip affects the verdict.
+
 ## Independent replays (`/tmp/rb/final.py`, `/tmp/rb/asym.py`; sympy; not committed)
 * **The 12 towers, realized at actual primes.** I chose twelve primes ℓ>103 with log₂(ℓ mod 103) equal to the labels
   −16,…,28. For **each of the 51 phases** I built a prime p by CRT: p≡1 mod 1680, p≡2 mod 13, p≡−k+4ℓ mod ℓ² for all
