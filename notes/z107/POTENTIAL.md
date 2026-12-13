@@ -7,7 +7,7 @@ Result: A reduced-numerator potential on the common bank of one-odd 2/p donors s
 Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python; Opus replay all ten, independent SymPy enumeration seven through 59929, §2).
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3 onward none
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5)
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -121,7 +121,7 @@ Include `k=1` or an endpoint 1. This counts jumps, **not necessarily different o
 |`(3,1,3)`|p|`Y`|`(kX−1)/2`|`h(kY−1)`|
 |`(2,0,3)`|p|`Y`|`p H`, `H=k/2`|`H X`|
 
-*Proof.* The mod-4 check is just `kXY−X−Y≡1`: the other possible sorted residues are `(0,0,3),(1,2,3),(2,1,2),(3,0,3),(3,1,1),(3,3,3)`, respectively with `2,0,0,2,0,2` marks. For a word, `p∤XY` since otherwise both are divisible by `p` and `kXY−X−Y≥p²−2p>p`. Also `p∤k`, since `XY>1` in the displayed cases and `p(XY−1)>X+Y` for `p≥17`. Thus `p∤(kX−1)(kY−1)` by reducing `p+X=(kX−1)Y` and its mate. Each row makes `a,b` coprime odd, `h` odd, `4|g`, and
+*Proof.* The mod-4 check is just `kXY−X−Y≡1`: the other possible sorted residues are `(0,0,3),(1,2,3),(2,1,2),(3,0,3),(3,1,1),(3,3,3)`, respectively with `2,0,0,2,0,2` marks. For a word, `p∤XY` since otherwise both are divisible by `p` and `kXY−X−Y≥p²−2p>p`. Also `p∤k`, since `XY>1` in the displayed cases and `p(XY−1)>X+Y` for `p≥17`. Thus `p∤(kX−1)(kY−1)` by reducing `p+X=(kX−1)Y` and its mate. Each row makes `a,b` coprime odd, `h` odd, `4|g` (from the displayed residues, respectively via the factors `k,kY−1,X,kY−1,X`), and
 
 ```
                    a g z = p h(a+b),     z=2b h−p.                 (6)
@@ -143,9 +143,9 @@ In each case substituting gives the indicated word and its residues: `2bh−p≡
 
 ## 5. Checks and decision on this pivot
 
-The direct donor test computes both divisions in (J) before checking the factor criterion; a second enumeration uses `kXY=p+X+Y`, positive, `X≤Y`. For `k≥2` both endpoints are at most `p+1` by `Y=(p+X)/(kX−1)`, hence at least one of the three letters is ≤`(3p+2)^(1/3)`. At fixed small middle letter factor `kp+1=(kX−1)(kY−1)`; at fixed small endpoint factor `p+X=(kX−1)Y`. For `k=1` use `(X−1)(Y−1)=p+1`. The two sets of oriented donor triples agree at all 17 panel primes in `shift.txt` (including 2521, 3361 and 59929), with no duplication. EVIDENCE, one author, independent enumeration routes not a cross-review.
+The direct donor test computes both divisions in (J) before checking the factor criterion; a second enumeration uses `kXY=p+X+Y`, positive, `X≤Y`. For `k≥2` both endpoints are at most `p+1` by `Y=(p+X)/(kX−1)`, hence at least one of the three letters is ≤`(3p+2)^(1/3)`. At fixed small middle letter factor `kp+1=(kX−1)(kY−1)`; at fixed small endpoint factor `p+X=(kX−1)Y`. For `k=1` use `(X−1)(Y−1)=p+1`. The two sets of oriented donor triples agree at all 17 panel primes in `shift.txt` (including 2521, 3361 and 59929), with no duplication. EVIDENCE; Opus R2 replayed all 17 and independently compared the two counts at 73, 2521, 3361, 59929 (3, 2, 4, 6), using SymPy for the donors and brute force for words.
 
-For a sharp supply falsifier I also screened `p∈𝔐` through 20 million for a prime with **no** single mark. The small-ray loop fixes `X≤500,k≤5000`, `X≤Y`, keeping `p=(kX−1)Y−X≡1 mod 24` and exactly one mark. These suffice for all 39,391 primes in that range (`single.txt`, EVIDENCE only, no second check). The fallback full enumeration in this script was not needed. An earlier unarchived, slower repeated-donor scan timed out at 60 seconds; no result from it is used. The small-ray success cannot extrapolate: on the class `p≡1` modulo all the fixed ray periods any such ray would give a successful polynomial triple evaluating integrally at 1. Its positive component extends to 1 by the reciprocal identity, impossible. The increasing parameter and 4-specific marks are essential, as in the F1 and F2 screens of §2.
+For a sharp supply falsifier I also screened `p∈𝔐` through 20 million for a prime with **no** single mark. The small-ray loop fixes `X≤500,k≤5000`, `X≤Y`, keeping `p=(kX−1)Y−X≡1 mod 24` and exactly one mark. These suffice for all 39,391 primes in that range (`single.txt`, EVIDENCE only, Opus R2 replayed the same engine, not reimplemented). The fallback full enumeration in this script was not needed. An earlier unarchived, slower repeated-donor scan timed out at 60 seconds; no result from it is used. The small-ray success cannot extrapolate: on the class `p≡1` modulo all the fixed ray periods any such ray would give a successful polynomial triple evaluating integrally at 1. Its positive component extends to 1 by the reciprocal identity, impossible. The increasing parameter and 4-specific marks are essential, as in the F1 and F2 screens of §2.
 
 ```
 ulimit -v 1800000
