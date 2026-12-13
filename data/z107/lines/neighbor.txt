@@ -1,0 +1,8 @@
+seed 2521 11 4 235 ceiling 15 5
+  paid 55 3 4 161 (644, 30252, 1217643)
+  flip 5 51 55 4 47 payment remainder 0
+seed 66529 19 8 3515 ceiling 110 5
+  paid 95 22 8 2082 (16656, 11709104, 3047294316)
+  flip 5 -1398 2243 845 1303 payment remainder 1304
+seed 200041 11 2 18187 ceiling 2274 5
+  flip 13 8396 15515 7119 13079 payment remainder 13080
