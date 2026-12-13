@@ -1,7 +1,8 @@
 ## §0
 Result: On primitive quaternion orbits approaching the hard point, both Gaussian tests miss but a proportion tending to one by orbit count has actual II₁ payments with the shift parameter and paying prime both power-sized. Label: PROVED (proof sketch rel. strong approximation for SL₁(B), level-uniform congruence spectral gap for O¹ via Jacquet–Langlands and Selberg 3/16, spherical decay and smoothed lattice-point counting, Bombieri–Vinogradov)
 Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), exact single-engine tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
-Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied); R1b from §5 unreviewed
+Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c from §9 unreviewed.
+Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied).
 Triage: NULL
 STATUS delta: none
 
@@ -141,7 +142,7 @@ this actually **factors** pf+k=(A−u)(A+u), with both arms positive. No prime o
     (f,k,u,v) ∈ {(1,2,−1,0),(3,2,−2,1),(4,3,−3,0),(7,2,−4,1),(9,2,−5,0)},
     p = 16e²fk² + 4ek(2u−2) + 1,      e=(D+1)/(4fk).
 
-Conversely for any such row with e positive integral, D=4efk−1, d=D+2u positive and p as displayed, reversing gives an exact lift and a payment. This is not a classification of all Type II.
+Conversely for any such row with e positive integral, D=4efk−1, d=D+2u positive and p as displayed, reversing gives an exact lift and a payment. Thus only the larger arm (u<0) can pay whole. This is not a classification of all Type II.
 
 *Proof.* The near equality d=D+2u gives the exact index
 
@@ -149,13 +150,13 @@ Conversely for any such row with e positive integral, D=4efk−1, d=D+2u positiv
 
 But j=3−((u−1)²+3v²)/f≤3, and j>−5 by k≥1 and |u|<√(3f). At j=3 one has v=0, u=1, A=4efk; hence p+3=16e²fk², impossible at p≡1 mod 8. At j=−1, f=1−k−2u≤2√(3f−1), so f≤11. Checking u²+3v²<3f with k=3f−3v²−u² gives exactly the table (script loops through 13 for slack). Now substitute in the index. ∎
 
-**Prime stress where the lift pays.** Take p=376609792609, f=7,k=2,e=28994. Here p≡5 mod 17, V,M and R are *all prime*. The representation (A,v)=(1623659,1) gives (D,d)=(1623663,1623655), exactly priced. This does not claim that some other cheap payment is absent; indeed 43 divides p+1. The constraint j illustrates why simply making v tiny in one norm representation is insufficient.
+**Prime stress where the lift pays.** Take p=376609792609, f=7,k=2,e=28994. Here p≡5 mod 17, V,M and R are *all prime*. The representation (A,v)=(1623659,1) gives (D,d)=(1623663,1623655), exactly priced. This does not claim that some other cheap payment is absent; indeed 43 divides p+1, giving §1's ordinary payment with (e,f,b)=(11,1,1). The constraint j illustrates why simply making v tiny in one norm representation is insufficient.
 
 ## 8. Release both arms and test the bridge
 
-Allow **any** divisor D≡−1 mod 4fk of the product, not just an arm. This stronger sufficient criterion is still false as a uniform forcing step, even for prime V,M. At each of 2521, 68209 and 96769, R has no divisor 2 mod 3, yet no choice of f,A,v,u above admits even this relaxed payment.
+Allow **any** divisor D≡−1 mod 4fk of the product, not just an arm. This stronger sufficient criterion is still false as a uniform forcing step, even for prime V,M. At each of 2521, 68209 and 96769, R has no divisor 2 mod 3, yet no choice of f,A,v,u above admits even this relaxed payment. V,M are both prime at 68209 and 96769; at 2521 only V=149 is prime and M=445=5·89.
 
-For completeness the test must include nonprimitive rows. Given a payment, write s=gcd(k,d); by §6, s|f. Normalizing divides k,d,f by s and multiplies e by s², preserving D. Thus for each primitive oriented row (k,d,e,f) enumerate s²|e, putting F=sf, K=sk. Check K<3F and every integer
+For completeness the test must include nonprimitive rows. Given a payment, write s=gcd(k,d); by §6, s|f. Normalizing divides k,d,f by s and multiplies e by s², preserving D. Thus for each primitive oriented row (k,d,e,f) enumerate s²|e, putting F=sf, K=sk. K>3F is impossible by construction. K=3F forces the primitive ratio (f,k)=(1,3), so D≡−1 mod 12 divides p+3=4R; this would give a divisor 2 mod 3 of R, excluded here. Check K<3F and every integer
 
     √(pF+K) ≤ A ≤ √((p+3)F).
 
@@ -171,6 +172,10 @@ At p=2521 the entire list of possible t is
 
     843, 3267, 8067, 158763, 175563, 1241687, 1590123, 12977163.
 
-All are composite. Indeed enumerate s and the primitive rows as above, and all same-parity factor pairs a,b of pF+K, so A=(a+b)/2. For each v≥0 with v²<F the only possible source is (A²−pF)/(F−v²); conversely a positive integral value 3 mod 4 yields a valid lift. See `all_sources` in the same replay. This refutes a *prime-source* version even allowing new representations, not just multiplications of old ones. There is a genuine cross-gap success: t=843 gives X=(p+t)/4=29² with no direct completion (the divisor residues of pX contain no opposite pair mod t), yet A=58,F=1,v=0,u=29 produces K=2, D=87, d=29.
+All are composite. Indeed enumerate s and the primitive rows as above, and all same-parity factor pairs a,b of pF+K, so A=(a+b)/2. For each v≥0 with v²<F the only possible source is (A²−pF)/(F−v²); conversely a positive integral value 3 mod 4 yields a valid lift. See `all_sources` in the same replay. This refutes a *prime-source* version even allowing new representations, not just multiplications of old ones, **only at 2521** (M composite, R prime). The R1b Opus replay §4 found prime sources already with m=1, t≤2p at both prime–prime inputs: at 68209, (t,A,v,F,K,D)=(19211,493,1,3,6,143); at 96769, (2711,443,1,2,7,391). There is a genuine cross-gap success: t=843 gives X=(p+t)/4=29² with no direct completion (the divisor residues of pX contain no opposite pair mod t), yet A=58,F=1,v=0,u=29 produces K=2, D=87, d=29.
 
-**Next falsifiable pivot.** Try a rational rather than integral lift, first with denominator m=2. Replace F by m²F in the norm, require A²−u²=m²(pF+K), and insist on the *original* price after dividing by m². This gets past the last obstruction at 2521: take t=599 prime, F=1, A=109, v=1, u=41. Then (109−41)(109+41)/4=2550, K=29, D=1275≡−1 mod 116 (trial-divide 599 up through 23 and check 109²+599=4·3120). This does not force the price. A sharp next test is whether m=1,2 with prime t≤2p survives the prime–prime cases with direct 3 failure under the same exhaustive factor-pair check. Any positive approach needs a reason to get the class with the residual factors *after removing the square*. This is not proposed as a hypothesis: assuming an already paid lift would assume a restricted solution.
+**Next falsifiable pivot.** Try a rational rather than integral lift, first with denominator m=2. Replace F by m²F in the norm, require A²−u²=m²(pF+K), and insist on the *original* price after dividing by m². This gets past the last obstruction at 2521: take t=599 prime, F=1, A=109, v=1, u=41. Then (109−41)(109+41)/4=2550, K=29, D=1275≡−1 mod 116 (trial-divide 599 up through 23 and check 109²+599=4·3120). This does not force the price. The prime–prime examples do not test the additional freedom since m=1 already suffices. Any positive approach needs a reason to get the class with the residual factors *after removing the square*. This is not proposed as a hypothesis: assuming an already paid lift would assume a restricted solution.
+
+## 9. R1c. Early kill for the rational-lift plan
+
+**Single-engine exact check.** The general implication for every hard p fails at 14401≡121 mod 840 (not a 5 mod 17 input). Here R=3601=13·277 has no divisor 2 mod 3; no prime t≤2p, t≡3 mod 4, pays via the §8 lift with m=2. This includes m=1 by doubling A,u,v. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_lift)`. Use §8's normalization to exhaust all paid rows; enumerate equal-parity factors of m²(pF+K) to recover A,u. Set H=m²F. Then v²<H and t=(A²−pH)/(H−v²), with A²≤3pH. This checks every possible representation, not a selection by ideal class. No claim for unrestricted t or m. For arbitrary m the input to this inverse construction is a paid divisor already: I have no independent way to force that divisor by picking a lift, so drop the route.
