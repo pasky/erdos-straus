@@ -1,8 +1,8 @@
 ## §0
-Result: Four pairs of long HJ words selected independently of the target from failed windows generate the full integral mod-4 lattice even with prescribed pair signs and fixed subtraction pattern; 1201 only misses the positive-defect subtraction with both donors filtered to χ(xy)=−1, not unrestricted subtraction or signed summation. Label: PROVED (identities; §§6–8 rel. Weil–Estermann, twisted Weil, ET, PNT and Burgess), EVIDENCE (sample)
-Scope: Each sufficiently large hard prime for the selection theorems; signed integer multiplicities in §7. Not a proof that a paid direction exists or of ES generally.
-Review: cross-model §§1–4 at 7543f4f77 (`138573edb:data/z104/xreview/REVIEW_SPLICE_OPUS.md`, scope fix applied below); R1b unreviewed
-Triage: NULL
+Result: Four failed-window HJ pairs span the full mod-4 lattice with prescribed signs; a nonlinear carry pays at 1724209, but on ≫X/log^{5/2} X hard primes every Type II level 4r−1 requires r>1 and gcd(r,(p+11)/12)=1. Label: PROVED (identities; §§6–8 rel. Weil–Estermann, twisted Weil, ET, PNT and Burgess; §10 rel. the sieve inputs there), EVIDENCE (sample)
+Scope: Each sufficiently large hard prime for §§6–8; signed multiplicities in §7. §10 excludes Type II only at the specified family of levels, not arbitrary levels or ES.
+Review: cross-model §§1–4 at 7543f4f77 (`data/z104/xreview/REVIEW_SPLICE_OPUS.md`, scope fix applied below); §§5–8 at 62c03b1a5 (`9edc7de46:data/z104/xreview/REVIEW_SPLICE_R1B_OPUS.md`, includes the R1 alignment erratum in the earlier review); R2a unreviewed
+Triage: BARRIER-SCOPED
 STATUS delta: none
 
 # SPLICE — crossing two canonical p-words
@@ -101,7 +101,7 @@ For T negative even use (4) unchanged: c<0, n=(ec−a−b)/p<0, s=c+n<0. We can 
 
 At **1201** use the following (s,a,b,c,x,y,X) data; all words have length ≥4 and each source X fails every Type II test.
 
-* Opus R1's positive-defect subtraction uses (189,11,40,129,22,80,440), (188,1,3,147,256,768,384), with pair signs −,+. The successful alignment is **(u,v)=(11−3,40−1)=(8,39)** (not the review's (10,39), which mixes alignments). Here r=1, W=312, giving (312,9608,46839).
+* Opus R1's positive-defect subtraction uses (189,11,40,129,22,80,440), (188,1,3,147,256,768,384), with pair signs −,+. The successful alignment is **(u,v)=(11−3,40−1)=(8,39)** (not the review's original (10,39), which mixes alignments; now corrected at 9edc7de46). Here r=1, W=312, giving (312,9608,46839).
 * With the original −,− filter the signed **sum** (18,1,13,16,52,676,338) plus (−17,7,26,−14,28,104,364) gives the same triple. In contrast with (5), using c+k instead of s+t would get the wrong r.
 * Even +,+ works: (254,1,9,223,76,684,342) plus (−253,5,8,−211,90,144,360) gives (u,v,r)=(6,17,1), W=306, d=3, triple (306,21618,61251).
 
@@ -132,7 +132,7 @@ or use 2.9<S₂<3.1 for subtraction. In fact u=(1+(x−1)p)/x and v=y⁻¹ mod p
 
     S=xv/p−1−1/(bp).
 
-Each open interval is available by taking v/p in a slightly smaller fixed interval and v≡p−u mod 2. Impose χ(y)=±1 as desired (χ(x)=1). There are ≫p choices independently: the standard inverse box count with sign and arithmetic progressions of bounded steps has main term half the product of the two progression counts divided by p, error O(√p log²p) by completion and the Kloosterman and twisted Kloosterman bounds (as in `notes/z90/JOINT.md` §1 (2), here just one rectangle). We use no input averaged over p. Remove y with p/y of length ≤3: O(p^{1/2+o(1)}) since at length three p=tij−i−j with i≤j up to reversal, i≪√p and j|p+i; length two uses divisors of p+1. Also remove every b dividing any denominator of any ordinary ES solution. This costs p^{.6+o(1)} by ET and the divisor bound (denominators are polynomial by bounding the successive sorted residuals). This deletion ensures in particular that X cannot pay at either type. Make all labels and all X distinct. There is still linear choice in each box. The fixed choices can use an exhaustive exclusion test, not a purported efficient ES algorithm. Here s,c have the required signs by the displayed formula and (4); n cannot vanish since X fails. This gives independent actual HJ data, not a formal point allowed to move after a target is selected.
+Each open interval is available by taking v/p in a slightly smaller fixed interval and v≡p−u mod 2. Impose χ(y)=±1 as desired (χ(x)=1). There are ≫p choices independently: the standard inverse box count with sign and arithmetic progressions of bounded steps has main term half the product of the two progression counts divided by p, error O(√p log²p) by completion and the Kloosterman and twisted Kloosterman bounds (as in `notes/z90/JOINT.md` §1 (2), here just one rectangle). We use no input averaged over p. Remove y with p/y of length ≤3: O(p^{1/2+o(1)}) since at length three p=tij−i−j with i≤j up to reversal, i≪√p and j|p+i; length two uses divisors of p+1. Also remove every b dividing any denominator of any ordinary ES solution. This costs p^{.6+o(1)} by ET Prop. 1.7 (at prime p the total number f(p) of triples is ≪p^{3/5+O(1/log log p)}, from f_I(n)≪n^{3/5+O(1/log log n)} and f_II(n)≪n^{2/5+O(1/log log n)}) and the divisor bound (denominators are polynomial by bounding the successive sorted residuals). This deletion ensures in particular that X cannot pay at either type. Make all labels and all X distinct. There is still linear choice in each box. The fixed choices can use an exhaustive exclusion test, not a purported efficient ES algorithm. Here s,c have the required signs by the displayed formula and (4); n cannot vanish since X fails. This gives independent actual HJ data, not a formal point allowed to move after a target is selected.
 
 **Cone proof.** Divide each vector by bᵢ and put wᵢ=1/bᵢ. The columns are P=(w₁,1,S₁), Q=(w₂,1,S₂), R=(1,w₃,S₃). Solve
 
@@ -160,7 +160,7 @@ In the variant with negative defect on the second donor, use a positive multipli
 
 Use §6 with b₁ even, b₂,c₂ odd. These are allowed single residue choices on y and v in the box count (for c₂ we impose v≡p−u+2 mod 4). The V parities are then 0,1,0 since X=(x/2)bᵢ. The two columns with V even have independent first two coordinates mod 2. Hence the absolute determinant Δ of the first three in lattice coordinates is odd, nonzero and O(p³).
 
-Arrange additionally that these three have rank at least two at **every** prime. After choosing columns 1,2 we need only consider odd primes ℓ dividing b₁−b₂, which is nonzero by the disjoint b intervals. At each require b₁ b₃≠1 mod ℓ, ensuring independence in the first two coordinates. For ℓ≤.001 log p impose b₃≡0 mod ℓ: their product M₃ is ≤p^.002 by PNT. This leaves ≫p/M₃ choices by the inverse box count, whose error is uniform for progression steps prime to p. Each remaining excluded class costs at most O(1+p/(ℓ M₃)) choices among those multiples, with an empty exclusion if ℓ|b₁. Their combined cost is o(p/M₃) since there are O(log p/log log p) such primes. The §6 deletions are negligible. Now fix the third column and thus Δ.
+Arrange additionally that these three have rank at least two at **every** prime. After choosing columns 1,2 we need only consider odd primes ℓ dividing b₁−b₂, which is nonzero by the disjoint b intervals. At each require b₁ b₃≠1 mod ℓ, ensuring independence in the first two coordinates. For ℓ≤.001 log p impose b₃≡0 mod ℓ: their product M₃ is ≤p^.002 by PNT. This leaves ≫p/M₃ choices by the inverse box count, whose error is uniform for progression steps prime to p. Each remaining excluded class costs at most O(1+p/(ℓ M₃)) choices among those multiples, with an empty exclusion if ℓ|b₁. Their combined cost is o(p/M₃) since there are O(log p/log log p) such primes. The §6 deletions are negligible. Now fix the third column and thus Δ. Rank at least two at every prime means the first two Smith invariant factors are 1, so the quotient of Λ by these three columns is cyclic of order Δ.
 
 For column 4 take x=16, y=xb, .82p<y<.85p. With u=(k p+1)/x for 1≤k<x take .1<xv/p+k−x<.2 and v≡p−u mod 2. This is a fixed-width subinterval of 0<v/p<1. Then T is positive of order p, and n>0 after the exclusions. The length of p/x is at least four: using the recurrence (p,x)→(x,−p mod x) the residues p mod 16 to check are 1,9. The column before passing to lattice coordinates is (1,b,s), with
 
@@ -204,3 +204,80 @@ Take A a power of two in [p^.04,2p^.04]. Choose e in [p^.65,2p^.65] with e≡−
 Again this is possible by Burgess since the progression length is ≫p^.27 and its step 2e is a p-unit. With C=(A+B)/e we have B≍p^.96, C≍p^.31 and (6), as well as (A,B,C)∈Λ with W=CZ. This proves the assertion by §7, including the output price and signs since χ(2)=1. No p-average or statement about primes in the auxiliary intervals is involved. Nor does this pay a fabricated signed solution by reflection: the *positive* price is strictly between 1 and 2. At the nearest integer d=1 the missing condition is already visible as e∤p+4A²: otherwise B′=Z/A would satisfy B′≡−A mod e, giving an actual solution at the excluded Z.
 
 **Checkpoint.** Exact payment in (8) at one direction per hard p, or the Type I test of §7, suffices; no universal or eventual solution is claimed. The joint-failure implication from §§6–8 is that each selected signed system spans the whole linear lattice and passes even the displayed approximate-price tests while still missing every exact payment. A next falsifiable pivot would have to impose a *nonlinear* price constraint before generation. For example, releasing d but keeping A,e, simultaneous d|Z/A and e|p+4A²d are already sufficient (put B=Z/(Ad), using (e,Ad)=1); no selection law using only the two signs and the near-integer bound can force those two divisibilities at the same A,e. The exact failures in §5 and the Z exclusion here are controls for such a law. I would not pursue unrestricted donor sign selection further.
+
+## 9. R2a — lock the nonlinear price first
+
+Write P=(p−1)/4. Before generating any donor, take a factor pair
+
+    p+4H=(4m−1)(4n−1),          H=4mn−m−n−P>0.
+
+At level e=4r−1 put Z=P+r. The simultaneous test for §8 is: choose w>0, h=ew−Z>0 and require **h|w²**. This is the classical reciprocal-budget decoder (`notes/z95/INTERIOR.md` §1 with the two factors in the appropriate orientation), not a new equivalence. Indeed with g=(h,w), set
+
+    A=h/g,   C=w/g,   d=g²/h,   B=Ce−A.
+
+Then d is integral, dA²=h, dAC=w, and dAB=ew−h=Z>0. Thus d|Z/A and e|p+4dA² simultaneously; (Z,pdAC,pdBC) pays. Conversely these equations on a Type II solution give such h,w. Under absence of short negative words we need h∤w and w∤h at a hit: otherwise A=1 or C=1, excluded in §6. In particular **squarefree h cannot rescue that branch**. No cancellation of a common scale in a signed lattice has been used.
+
+**Carry with a changed cost.** For k≥2 dividing n, first refactor mn as r=km, s=n/k. Set q=4m−1. Use w=s−t with integral t<s and e=4r−1; then
+
+    h = H−(k−1)m+(k−1)s−et = (k−1)w + K,
+    K = H−(k−1)m−kqt.
+
+Thus h|K² is necessary and, when (h,k−1)=1, sufficient. At k=2 the test is exact without that caveat. In the particularly cheap double take t the quotient on dividing H−m+n/2 by 8m−1 and require a nonzero remainder h. Then w>0 by ew=Z+h. This constrains a divisor of a square whose base at fixed t depends on the old small parameters H,m, not on n. It does *not* guarantee the divisor. Large t is allowed; taking all t and all factorizations r s=mn just tests the full Type II condition on the levels 4r−1, r|mn.
+
+**A genuine changed A,e.** Take the mixed incidence of `notes/z89/OBSTRUCT.md` §§1–3, in notation m=ac, n=bd, H=ab (here a,b,c,d are seed letters only). At p=1724209 take (a,b,c,d)=(9,123,7,14), so m=63, n=1722, H=1107. All four original tests at each of the levels 251,6887,391 miss. Doubling m and halving n gives e=503, t=3, K=−462 and h=396|K². In fact w=858, g=66. This gives (A,B,C,d)=(6,6533,13,11) and the triple (431178,1479371322,1610788807771). This is not the price of the original mixed incidence nor the known 179 or 2999 exits of that note. A star-zero prime, not asserted to lack short words.
+
+**Universal input and adverse tests.** Every hard p gives m=1, n=(p+11)/12 odd, H=2. The unshifted refactor never pays: for r≤s, rs=n, h=(r−1)(s−1)+2. At r=1, h=2 and both factors odd. For r≥3, h>r²/2, but to check both orientations use h≡3−r mod s and h≡3−s mod r. If h|s² then h|(3−r)², impossible by size except r=3 where h=2s is even. For h|r², oddness gives h≥(r−1)²+2>r²/2, hence h=r², which would require r−1|1 by reducing modulo r−1. With a carry, however, for s=4t+3 we get h=2r−3t, w=3(t+1); it suffices that 0<h|(2r+3)² since h+w=2r+3. This works at 5569 with r=15,s=31, h=9 and (A,B,C,d)=(3,469,8,1).
+
+Even with **arbitrary shifts** this universal product misses at 1201 (n=101). A harder failure: p=132409, mixed (a,b,c,d)=(5,7,17,14), m=85,n=98,H=35. All four original tests miss at 339,391,951; the entire Type II payment test misses for each of the 24 divisors r of mn=8330. This is a falsifier for product preservation on an arbitrary mixed seed, not for other seeds or conditional on joint failure. Compare the obstruction for the fixed (p+11)/12 progression in `LOWER_TAIL_ASTRA.md`; a fixed anchor alone was never a plausible forced source.
+
+**Releasing the product at the adverse seed.** A separate trial at m odd, n even: move m down by one, take r the full power of 2 in (m−1)n, and take w=(m−1)n/r+n/2. Test h=(2r−3)n−w+H+m−r, obtained by substituting P=4mn−m−n−H into ew−Z. At the 132409 seed this gives r=8 (not a divisor of 8330), e=31, w=1078, h=308|w² and (A,B,C,d)=(2,215,7,77). This is an example of a changed-cost rescue chosen on the source letters, not a forcing law; in particular this dyadic trial still retains a prime of mn.
+
+Replay (EVIDENCE, exact Python, single lane): `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z104_splice_carry.py)`. Trial division, exact fractions, and opposite divisor residues on Z,pZ,pr,(pe+1)/4 for each mixed level as in z89 §1. At all product divisors the first of those tests is exhaustive for Type II by §1 here.
+
+## 10. R2a — the loss persists even with all nonlinear corrections at the universal product
+
+**Theorem (rel. BV, the classical linear and semilinear sieves and the vector-presieve and switched summation of `notes/z82/GAP11_JLL.md` §4.1 Thm 3a, including its z81 inputs).** For all large X there are ≫X/(log X)^{5/2} primes p≡1 mod 2520 in (X,2X] for which **every** Type II payment at 4r−1 requires r>1 and gcd(r,N)=1, where N=(p+11)/12. Thus not even one prime of the old product can survive on r, regardless of the other factors added or the height of the allowed carry. This is not a Dickson hypothesis, or a claim that the primes have no Type I or other Type II exit. We give the changes to the cited proof in detail because replacing a half-dimensional direction by a full-dimensional one matters here.
+
+**Large-divisor restriction, even after changing the product.** For |j|≤J, 1≤J≤X, consider gcd(r,N+j)≥R≥1. Except for O((2J+1) X^{1+o(1)}/R) inputs p in the interval, *every* Type II payment at such a level, in §6 notation A≤B, must satisfy
+
+    d A(A+C)=3(j+1).                                            (11)
+
+Indeed P=3N−3; reducing Z=P+r=dAB and B=C(4r−1)−A modulo G=gcd(r,N+j) gives G|dA(A+C)−3(j+1). We have B≥(4r−1)C/2≥rC, so dAC≤X/R by §1. Except at (11) each triple d,A,C gives only X^{o(1)} possible G per j by the divisor bound. For each G the **entire** set of multiples r≤X/(dAC) has size at most X/(G dAC), with no rounding loss. Each determines B and then p. Sum 1/(dAC) over the positive triples up to product X/R to get O(log³(2X)). This uses all orientations and does not assume h is least or any particular carry. For j=0 the identity requires A=d=1 and C=2; then B=8r−3 and p=28r−11, impossible at p≡1 mod 7. In particular with R=X^.001 even polynomially many small changes J=X^.0002 have negligible exceptional set, but the resonances and *smaller* r must not be discarded. At any hit with (11), N+j=r(4dAC−1)/3 by substitution.
+
+**Small-divisor suppression for j=0.** We force N rough alongside a full failure at r=1. Put L=log X, a=.445, b=.001, x₃=(p+3)/4. On the fixed progression x₃≡1 mod 630, N≡1 mod 210. Sift the primes p in the progression against inert primes of x₃ (ℓ≡2 mod 3) below X^a and **all** primes of N below X^b. For ℓ>7 put i=[ℓ≡2 mod 3], f=[ℓ≠11]. The two roots on p are distinct where both occur; the N root at 11 is impossible. Normalize by
+
+    U=V X/(576 √a b L^{5/2}),
+    V=lim_{z→∞} (log z)^{3/2} ∏_{7<ℓ<z} (1−(i+f)/(ℓ−1)).
+
+Use the lower vector bound of Thm 3a with levels s=(.499−4b)/a and 4; the latter direction now uses the **linear** functions. Exactly as there, presieve jointly to exp(O(L^{1/3})) with level exp(O(L^{2/3})); independence in the outer main sums costs only a log power times the tail sum of ℓ^{-2}. BV handles root assignments up to X^{.499+o(1)} with the fixed modulus 2520, as in that proof. Fixed-class Mertens gives U for the product density including the prime base. Writing D=2√(exp(γ)/π), the lower factor in units U is at least
+
+    f_half(s) − (D/√s)(F_lin(4)−f_lin(4)) − o(1) > .30,
+    f_half(s)=D asinh(√(s−1))/√s.
+
+Indeed 1<s<2, F_half(s)=D/√s, f_lin(4)=exp(γ)log(3)/2>.97 and F_lin(4)=exp(γ)(1+∫₂³ log(t−1)dt/t)/2<1.061 by bounding log(t−1)≤t−2. Here the two-component vector expression first keeps the same upper factor on both terms as in Thm 3a.
+
+**Remove the remaining inert tail.** By parity on x₃ there are zero or two such primes, with repeated ones negligible (O(X^{1−a}+√X) by counting multiples). For x₃=m r₁r₂ with split m and inert r₁<r₂, put Y=X/(4mr₁). Then r₂ prime in a complete dyad with endpoints Y+O(1),2Y+O(1) suffices for the upper count, and r₂ is in a single reduced class mod 630. As in Thm 3a we only need m r₁²≤(2X+3)/4, hence Y≫X^a. Sift r₂ against the primality root of 4mr₁r₂−3 up to Y^{δ/2}, δ=.499−4b/a, and the roughness root of N=(mr₁r₂+2)/3 up to X^b. At ℓ∤210mr₁ these are two distinct units except for coincidence at 11, counted just once; at ℓ|mr₁ neither occurs. Levels 2 and 4 now give upper factors exp(γ), F_lin(4), with product of levels ≤Y^{.499+o(1)}. Thus the same BV argument on the switched prime (fixed modulus 630) applies. The progression factor Y/(144 log Y) replaces Y/(48 log Y), in step with 576 in place of 192 above.
+
+For explicit normalization the switched product is bounded by
+
+    (1+o(1)) V′ w(mr₁)/(log(Y^{δ/2}) bL),
+    V′=lim (log z)² ∏_{7<ℓ<z} (1−(1+f)/(ℓ−1)),
+    w(l)=∏_{ℓ|l, ℓ>7}(1−(1+f)/(ℓ−1))^{-1}.
+
+The split-m harmonic measure at v=log m/L is C_m √L d√v/Γ(3/2), in the weak limit of the weighted sum w(m)/m with the same omissions as Thm 3a. Its Euler constant satisfies C_m V′/V=exp(−γ/2) as there: at inert primes the ratio of local factors is 1, at split primes the ratio times 1+w(ℓ)/(ℓ−1) equals 1, so changing the second direction does not affect the identity. Use w(r₁)=1+o(1), the inert measure dt/(2t), t=log r₁/L. Hence in units U the switched upper cost is
+
+    (D √a F_lin(4)/δ) J₂(a)+o(1) < .24,
+    J₂(a)=∫_a^{1/2} dt/t ∫₀^{1−2t} d√v /(1−t−v)² < .101405
+
+with the last bound from Thm 3a at the identical a. This proves positive remaining mass. Now all factors of x₃ are 1 mod 3, so opposite divisors at r=1 are impossible. Any nontrivial gcd with N is ≥X^.001 and the large-divisor exception at j=0 is o(U). This proves the theorem without JLL or a distribution theorem for primes conditioned on the first failure.
+
+**R2a assessment and screens.** The carry in §9 selects before generation: h|w² gives a new pair of actual divisibilities, not just the right sign or small height. I do not have a contradiction from absence of all short negative words and full Type II. §10 is a genuine restriction for **one** forced product on primes not assumed to be failures; it does not disprove conditional rescue from every mixed seed under those absences. A next pivot would have to release the prime support itself. One discriminating test beyond the dyadic example is to start at (85,98,35) and force a new split with **r coprime to 8330** and A,C≥2, without simply inspecting all windows. A universal-product pivot must survive analogous coprimality at arbitrarily large prime inputs. No density statement supplies such a split at a given prime.
+
+|Screen|R2a|
+|---|---|
+|F1 odd squares|At an exact hit the §1 character argument (Jacobi for unit factors) excludes odd squares; §10 counts primes only.|
+|F2 numerator eight|The price e=4r−1 uses four; e=503 at 1724209 has d=11 odd. No C-even or 8-criterion.|
+|F3 composite zeros|No assertion of Type II on composites; §10 uses primality in the sieve.|
+|F4 restricted zeros|Both 5569 and 1724209 are star zeros; the new payments have A,C≥2.|
+
+B1–6: the input product moves with p and its actual factors enter. No cancellation/control of a signed mass or transparent coset is used. The required tie after a carry is h|w², not a local condition; §10 averages over p only for a scoped obstruction, not to infer pointwise supply.
