@@ -1,8 +1,8 @@
 ## §0
 Result: On primitive quaternion orbits approaching the hard point, both Gaussian tests miss but a proportion tending to one by orbit count has actual II₁ payments with the shift parameter and paying prime both power-sized. Label: PROVED (proof sketch rel. strong approximation for SL₁(B), level-uniform congruence spectral gap for O¹ via Jacquet–Langlands and Selberg 3/16, spherical decay and smoothed lattice-point counting, Bombieri–Vinogradov)
-Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), exact single-engine tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
+Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), finite tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
 Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests CERTIFIED (author + Opus replay); §11 reductions elementary. No general class-selection step.
-R2a §§12–13: identities PROVED elementary; 89→1 instance and unit-orbit misses CERTIFIED (author + Opus replay). Developed with known target; blind shortest-column rule 0/140 guarded or terminal (R2 review §5). R2b from §14 unreviewed.
+R2a §§12–13: identities PROVED elementary; 89→1 instance and unit-orbit misses CERTIFIED (author + Opus replay). Developed with known target; blind shortest-column rule 0/140 guarded or terminal (R2 review §5). R2b §§14–19 unreviewed: §§15–18 PROVED (elementary, Dirichlet for independent starts); §§14,19 finite tests one exact engine. In particular exact cancellation cannot finish from a canonical state; no general ES claim.
 Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1C_OPUS.md`, R1c §§9–11 at 383bda638, O1–4 addressed; `data/z98/xreview/REVIEW_SEVENTEEN_R2_OPUS.md`, R2a §§12–13 at 34ef0be4a, O1–3 applied).
 Triage: NULL
 STATUS delta: none
@@ -345,6 +345,12 @@ Indeed at even b this is the §12 construction with X=U=1, Y=b/2 and the general
 
 For example the two pure coefficients before division by Z² are LpZ² and HpZ² by applying rL+n=2eH b² in both orientations; the mixed one is 2LH pZ².
 
+This column image already includes all unit translates. More explicitly the action on (h,t) corresponding to §13 is
+
+    T = [[1+8er f²,−2rf],[−4ef,1]].
+
+It has determinant one and preserves the quadratic form on the left. For the norm action, use d=rL, c=2eH as in §11: multiplying dX+2Y√D by λ gives X′=(1+4erf²)X+8efHY, Y′=rfLX+(1+4erf²)Y. Consequently `(2Y,4efY−LX)` transforms by T. For the full matrix write A=2Y, U=2efA−LX, C=(X+HU)/(2ef)=HA−rfX and P=4efC−X, specializing to A=b, U=X=1, C=a at the canonical start. Substitution gives C′=C+2rfX and P′=P−4efC, i.e. the second column (C,P) transforms by T as well. For h≡bt mod pfZ, the new first coordinate minus b times the second is congruent to `2ft(4erfb+2eb²−r)=2ft nL≡0`. Thus T preserves the same image lattice, with equality by unimodularity. Unit waiting does not supply an escape from the following statements.
+
 ## 16. A repeatability test stronger than individual misses
 
 Consider a strict transition from (15) to another such state, now priming all target letters and writing z<Z, b′ even. Put u=4e′f′a′−1, v=4e′f′b′−1, h=e′(u−1)/2, E=e′f′²z². Thus 1+4Ep=uv. The analogue of §13 is
@@ -398,3 +404,37 @@ with m,n positive integers. Since 4ABdc=f′S(p+s′), multiplication and cancel
 Hence m+n+f′=wp for an integer w≥1 and mn=wS. But m+n≤mn+1, so w(p−S)≤1+f′≤1+S. This contradicts p>2S+1 by the displayed bound S≤(p+4)/3 and p>11. ∎
 
 Thus it is not sufficient to try to reach *some* favorable (15) with exact cancellation on the final step. The no-go uses that particular method of ensuring the price, not the mere integrality of a point in the new order or absence of Type II payments at p.
+
+## 18. Could a noncanonical seed finish directly?
+
+A §12 seed need not have the canonical denominator-one letters X=U=1. The proof of §17 would then want the complementary numbers d=LX/U, c=HU/X instead of integers (local names here, not the norm coefficients of §12). In fact for a terminal exact cancellation §§12–13 give
+
+    dc=2r+1=e′f′S,      PU+LX≡0 mod p,
+
+where P=2e′f′A, S=A+B as in §17. The congruence follows from U h−A₀ t≡0 mod p with A₀=2Y, t=−2e′, h=e′(P−1) and 2A₀=LX+U. If both d,c are integers, the very same contradiction applies: since 2r+1=e′f′S is coprime to p, p∤LH, and one may first divide X,U by gcd(X,U) in the congruence **provided that gcd is prime to p**. Here impose that proviso (e.g. at any primitive seed with p∤Z, for which p|X,U would imply p|Y and then p²|pZ²). Then p∤U after division, since p|U would imply p|X. Thus P+d≡0 and the rest of §17 follows. This argument does not exclude arbitrary rational d,c.
+
+There is a separate direction constraint even without the proviso. Put M=LH=2r+1. A direct terminal cancellation requires
+
+    L i²+2Mij+H j² = −2e′³f′²,       M=e′f′²s′.
+
+Indeed t=−2e′ makes the squared term in §13's first line unchanged. Every negative value −N of this form satisfies N≥M−1. For a useful sharper test, write x=|i|, y=|j| (the signs oppose) and reduce to x≤Hy, y≤Lx by reflecting x to 2Hy−x or y to 2Lx−y whenever decreasing. The new letter is positive by negativity of the form, so this terminates. Then Lx/y+Hy/x≤M+1 by convexity on [1/L,H]. Consequently
+
+    N≥(M−1)xy,       (Mxy−N/2)²−M(xy)² = ((Lx²−Hy²)/2)².
+
+In particular s′≤2e′²+1/(e′f′²), so **e′=1 is impossible**: s′≡3 mod 4 and equality at s′=3 would force f′=1, M=3. This test is specific to the chosen cancellation. Trying to manufacture a source *after* fixing a Type II solution would again reverse the quantifiers. In particular the independent starts of §15 do not supply a noncanonical source with the fractional coefficients needed to bypass §17.
+
+## 19. Dropping exact cancellation instead
+
+There is a simple genuine contraction on (15) that needs no cancellation identity. For a common divisor g>1 of a,b,Z, use `(a/g,b/g,e,fg,Z/g)` in (15) by dividing the original equality by g. This absorbs a factor 2 of even Z as long as a letter is even (the other is then even too), but odd letters may remain. Independently if g|Z and g²|e one can replace e,f,Z by e/g²,fg²,Z/g. Neither step treats a general primitive state.
+
+Another attempt is to keep only one factor of the known product
+
+    (4efa−1)(4efb−1)=1+4ef²pZ².
+
+For instance with q≡3 mod 4 prime dividing the product when e=1, replace fZ by its least absolute residue at q. If this gives 0<z<Z, then e′=f′=1, a′=(q+1)/4 and b′=(pz²+a′)/q are an actual descent to (15); no parity is needed. This is a true divisor transfer at the same p, not the use of a unit orbit. It can fail intrinsically at the very last step even after allowing either sign and arbitrary coefficients.
+
+**Sharp obstruction at denominator two.** For the hard prime p=2521≡5 mod 17, take e=f=1, Z=2. Now 16p+1=11·19·193. The two labels must be 3 mod 4, so (up to order) they are (11,3667) or (19,2123), both giving valid states, with both letters odd. Every actual denominator-one row of (15) has both its labels coprime to this entire product. In fact the primitive rows in §8 have labels 47,87,111,1275,1931,8903, unchanged under any nonprimitive scaling, and no label even equals any of the four old ones modulo p up to sign. This also covers inverses since each partner is inverse mod p. Replay `support()` in the §14 command. Thus neither retaining a factor nor transporting an old label by sign and inversion can give a strict step here. This only tests those preservation rules, not arbitrary simultaneous changes of both labels or a Type I exit.
+
+**Decision / bridge.** A forced descent on (15), starting independently by §15 and finishing at Z=1, would give Type II at every hard prime, hence standard ES via Mordell and scaling. The guard and the existence of initial states are no longer the missing inputs. The decisive missing step is a rule that **changes both labels** and forces the exact positive divisibility independently of any known output. Exact column cancellation cannot do this from *any* canonical state, even in one step to the goal; the cheap alternatives above can already die at Z=2. Without such a new mechanism I would **retire the lane**, not run another round enlarging the column or level search. A concrete falsifier for a proposed replacement is whether it can leave both old supports at 2521 while producing the complete new denominator-one identity without taking a paid row as input. The R2a known-target hit at 3361 does not meet that general need.
+
+F1–4 and B1–6: the supply uses a prime nonresidue and the last-step contradiction uses primality at the fixed input, not a local inference at odd squares. The numerator 4 occurs in (15) and in both complementary products; there is no halving rule or prediction for the 8 failures. No claim is made for composite zero panels, a fixed star line or any class selected by averaging. All descents require integral coefficients at the original p; merely postulating such a terminal output would assume a restricted solution.
