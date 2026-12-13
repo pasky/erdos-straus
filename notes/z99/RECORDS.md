@@ -1,7 +1,7 @@
 ## §0
 Result: At fixed least nonresidue 73 there are soluble primes with arbitrarily many strict opposite-sign records before any payment; at 2521 lifting restores payment but no paid record admits a signed ratio donor. Label: PROVED (analytic assertion relative to §3 inputs); CERTIFIED (finite tests, §2, independent Python and C enumerations); EVIDENCE (§4 computations).
 Scope: A test of an unbounded Type I search. Not an exclusion of eventual payment along the records, and not an ES counterexample.
-Review: cross-model, `data/z99/xreview/REVIEW_RECORDS_OPUS.md` at ce4536ca6 (accept with minor fixes, applied).
+Review: cross-model, `data/z99/xreview/REVIEW_RECORDS_OPUS.md` at ce4536ca6 (accept with minor fixes, applied); `data/z99/xreview/REVIEW_FIRST_OPUS.md` at 1ce322565 (§4 accepted: full author-engine rerun, independent 12289 and selected spot checks, not a second full census).
 Triage: METHOD-CX
 STATUS delta: none
 
