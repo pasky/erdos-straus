@@ -1,7 +1,7 @@
 ## §0
-Result: Common-divisor grouping gives a lossless Type II test with an O(p^{1/3} log p) cutoff in one angular frequency and two short divisor charts, but the signed positivity inequality remains open. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
+Result: Common-divisor grouping gives a lossless Type II test with two short divisor charts; a growing winding gives an integral payment on a restricted family but does not force positivity at an arbitrary prime. Label: PROVED (elementary grouping; Salié evaluation for the dual; §§1–10 rel. Weil, Salié, Beurling–Selberg, Kusmin–Landau, Mertens and elementary divisor bounds; internal)
 Scope: Pointwise auxiliary counts and tests, no positive lower bound for ES or (★). §7 is purely asymptotic (astronomically large inputs).
-Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); §§11 onward unreviewed
+Review: cross-model Opus ACCEPT through §6 at `c6105601a`, including independent arithmetic replay (`data/z97/xreview/REVIEW_LOWER_OPUS.md` at `bcafbda32`); Opus ACCEPT §§7–10 at `b0074bf06` (`data/z97/xreview/REVIEW_LOWER_R1B_OPUS.md` at `713d1fff4`; local factor at 2 corrected below); Opus ACCEPT §11 at `b6b20645d` with frequency correction applied (`data/z97/xreview/REVIEW_LOWER_R1C_OPUS.md` at `d8d317007`); §12 onward unreviewed
 Triage: NULL
 STATUS delta: none
 
@@ -266,7 +266,7 @@ Take `P=⌊p^{1/3}⌋`. Orient a solution (11) so `u≤w`. Then
 Hence one of `j,uv,c` is ≤P. These are familiar divisor charts (`Z57_BFII.md` Lemma 1.1); the point here is how to perform the last one using common grouped frequencies.
 
 * J: For `j≤P, j≡−p mod 4` put `X=(p+j)/4`. Test for a divisor `z|X²` with `z≡−X mod j`. Necessity: `z=v u²`; sufficiency: write `z/X=u/w` in lowest terms, so `uw|X` (using also `X²/z∈ℤ`). Since `(X,j)=1`, `j|u+w`. Set `v=X/(uw), c=(u+w)/j`.
-* U: For `m≤P`, `u|m`, test for a divisor `d|p+4um` with `d≡−1 mod 4m`. This is (11) with `m=uv`: `c=(d+1)/(4m), w=(cp+u)/d` since `4m(cp+u)≡p+4mu mod d`. J and U both have exact finite additive Fourier tests of length ≤4P, by ordinary orthogonality. They require the actual divisors.
+* U: For `m≤P`, `u|m`, test for a divisor `d|p+4um` with `d≡−1 mod 4m`. This is (11) with `m=uv`: `c=(d+1)/(4m), w=(cp+u)/d` since `4m(cp+u)≡p+4mu mod d`. The U test is symmetric in the choice of orientation of (11), so `wv≤P` also suffices. J and U both have exact finite additive Fourier tests of length ≤4P, by ordinary orthogonality. They require the actual divisors.
 * G: For `c≤P`, the pair above lies in `3≤d,g≤4pP`, `M≤2p` since `cv≤(u+w)v≤2uvw≤p` (the looser cutoff is harmless). Use the rectangles below. G may also capture hits of larger c. A G hit **always** gives (11).
 
 Partition each axis into integer intervals `D≤d≤1.01D` starting at D=3 and starting each next interval at the next unused integer, clipping at `4pP`; similarly for g with lower bound G₀. On a given rectangle put
@@ -319,7 +319,7 @@ Indeed invert the two additive Fourier transforms on residue classes (sum all li
 
     (9/10)N_G ≥ S₂ − T₁/10.                                                  (15)
 
-On off-center records `F²≤F/10`; on a hit `F²−F/10≤9/10`. So strict positivity of (15)'s right side suffices with angular frequencies `<4P`, still retaining the sign in (14) on the first term. The second term has the same transform with ordinary Kloosterman in place of Salié and no minus sign. A direct positive-part test charging `N/10` against `S₁` instead loses even when the off-center mass is actually tiny. For instance at 3361 that cruder bound is negative. This is a fixed-p comparison, not a bound for one column inferred from its marginal distribution.
+On off-center records `F²≤F/10`; on a hit `F²−F/10≤9/10`. So strict positivity of (15)'s right side suffices with angular frequencies `≤4H−2≤4⌊33P/32⌋−2`, still retaining the sign in (14) on the first term. The second term has the same transform with ordinary Kloosterman in place of Salié and no minus sign. A direct positive-part test charging `N/10` against `S₁` instead loses even when the off-center mass is actually tiny. For instance at 3361 that cruder bound is negative. This is a fixed-p comparison, not a bound for one column inferred from its marginal distribution.
 
 ### 11.4. Hostile subtest and replay
 
@@ -329,7 +329,7 @@ Test also the **open rectangles** left by J and U, retaining only groups satisfy
 
 If J,U both fail, the recovered true record with `M=cv` has `j,uv,wv≥P+1`, and these three quantities equal `p(d+g+2), pM(d+1), pM(g+1)` respectively divided by `dg−1`. Each ratio is decreasing in each coordinate; thus (16) preserves the equivalence conditional on those failures, with the same separable weights. This is a stress test of whether the signed lower bound is just paying for easy solutions.
 
-`data/z97/lower/group.txt` (EVIDENCE, integer enumeration, kernel values floating diagnostic) shows:
+`data/z97/lower/group.txt` (CERTIFIED integer columns by independent Opus replay, R1c §6; kernel values floating diagnostics) shows:
 
 * On all 17 rows tested the unrestricted right side of (15) is positive. But **every** row also has J or U, so none demonstrates a rescue in the event of joint failure. In particular at the (★)-zero `p=577` the height cut from §§1–10 misses, whereas the new G test has 14 central records. The record count includes both order and M multiplicity.
 * At `p=23041` (`361 mod 840`, a 𝔊*-zero), J and U succeed already at `j=11,m=1`, and unrestricted G has 28 central records. The open test (16) has four records and **no** central record, and `S₂−T₁/10≈−1.52·10^{-4}` there. At the (★)-zero `23929` (`409 mod 840`, outside 𝔐) again four open records and none central. Thus the unconditional positive-source conjecture on all nonempty open panels fails even inside the hard classes. At 3361, U fails, J succeeds, but two open records are central. The screening question is genuinely conditional on excluding **both** other exits, not just applying (16).
@@ -340,6 +340,71 @@ Replay:
     ulimit -v 6000000
     timeout 60 uv run --offline --no-project python -B scripts/z97_lower_group.py > data/z97/lower/group.txt
 
-For efficient finite enumeration the code uses `n≤33P/32, M≥32n/33` (from `C≤33Q/32≤33M²/32`) and `pn≥2Mab` from (10), so `a≤√(33p/64)` in the `a≤b` orientation. For each n,a it factors `pn+a` for possible d, restores both orders, and cross-checks the records directly by inverse congruences for the tested `p≤577`. The `hopen` column counts central records in (16), `Lopen` is the right side of (15) there. The code also compares all complete signed sums at p=17,41 with (14) numerically. No replay of a generic bound for the signed dual is implied.
+For efficient finite enumeration the code uses `n≤33P/32, M≥32n/33` (from `C≤33Q/32≤33M²/32`) and `pn≥2Mab` from (10), so `a≤√(33p/64)` in the `a≤b` orientation. For each n,a it factors `pn+a` for possible d, restores both orders, and cross-checks the records directly by inverse congruences for the tested `p≤577`. The `hopen` column counts central records in (16), `Lopen` is the right side of (15) there. The code also checks the Salié/Gauss evaluation at p=17,41 numerically; Opus R1c R2 covers (14) end to end. Separately, Opus R1c §5 reports no joint J,U failure among the 928777 primes `p≡1 mod 4` in `[17,3·10⁷]` (EVIDENCE, reviewer scan only): the conditional branch was not exercised there. No replay of a generic bound for the signed dual is implied.
 
 **Remaining gap.** Forcing through these short frequencies needs a lower bound for (14) conditional on the actual simultaneous J,U failures. The natural next experiment is to exploit those failures in (10), rather than treating (16) as their replacement: for `n≤H`, a near error `r=Mab−n(p+j)/4` also satisfies `a+b=nj+4r`, coupling a shifted J input to a factorization. It is not permissible to round that factorization or to assume a missing small-modulus divisor at `r=0` controls its shift.
+
+## 12. R2a: try to pay from a nonzero error
+
+**Trial.** Instead of replacing simultaneous failures by the size cut (16), try to force an actual exit from the *same* signed record, using either J, U, or a new denominator. With `M₀=gcd(x,y)` put `a=x/M₀,b=y/M₀`, `n₀=C/M₀` when `p∤M₀`. Here we may also begin with any positive primitive row of the following shape. Write `c=gcd(n₀,M₀), n₀=ck, M₀=cv`. Then
+
+    4vab=kp+j′,    a+b=cj′,    (a,b)=(k,vab)=1,    d=4cva−1.               (17)
+
+Indeed `n₀` is coprime to ab by (10) and `c|a+b`. Here `t=vab/k`; the reduced denominator k is the **actual defect**, not its centered residue. This is the Type II equation at kp, *not* at p (`Z59_CONV2.md` §4 explains the issue with scaling). A negative sign at d is equivalent to `(k/d)=1` by Jacobi: `d|ckp+a` and `(-ca/d)=−1`. Thus each of the following tests can be made on rows even before imposing negativity. They do not use average p or pool private primes.
+
+### 12.1. Genuine payments and their conditioning
+
+**Elementary.** For `k∈{2,4}`, `j′=kz` with z integral since `k|4`. A signed row with `a=1` gives a positive (★) witness at p. Put
+
+    u=4v/k,    w=z,    v₁=ck/4.
+
+At k=2, v is odd and `(2/d)=1` requires `2|c` since `d=4cv−1`; at k=4 integrality is automatic. Now `b=ckz−1` and `p=(4cv−1)z−u`, so `p=4v₁uw−u−w`. In particular simultaneous J,U failure forces **both** `u+z>P` and `cv>P` for every such signed row, and if even one exists ES is paid. This particular route is not an independent positive source: the identity reads backwards on a witness with the indicated coprimalities. Do not count the common representation at kp as evidence for one at p.
+
+**A Type I escape at k=3.** At `j′=1` put `X=vab=(kp+1)/4`. If `k|a+b` then
+
+    4/p=1/(p X)+1/(a v ((a+b)/k))+1/(b v ((a+b)/k)).
+
+At k=3 every negative d in (17) satisfies this hypothesis: `(3/d)=1` and `d≡3 mod 4` imply `d≡−1 mod 3`, hence `3|c` since `3∤va`. This is a true integral payment, but no new universality assertion: it falls inside the known B test (`notes/z91/HEIGHT.md` §8); e.g. if `B=(3p+1)/4` is prime in the hard classes, all divisors are 1 mod 3 and the required sum cannot occur. There is no reason from just the sign for a general k to divide a+b.
+
+### 12.2. Non-native collision using the same d
+
+Can a noncentral row with `a>1` still pay by retaining the p-denominator indexed by d? By `Z57_BFII.md` Lemma 1.1 we need positive `U,V,C₁` with
+
+    U V C₁=cva,    U/C₁≡a/(ck) mod d.                                    (18)
+
+This produces `W=(C₁p+U)/d` and (11) with letters `U,W,V,C₁`. In particular if `UV≤P` this contradicts U failure, and if `(U+W)/C₁≤P` it contradicts J failure. The identity `Uck=aC₁` is impossible for k>1: `(a,ck)=1` by (17), so `a|U, ck|C₁`, forcing `k|v`. Thus a genuine collision has nonzero winding.
+
+**An adjacent-shift calculation (PROVED, elementary).** For k=4 the target in (18) is `v a² mod d` since `4cva≡1`. In the first positive winding `U=v a² C₁−d`, requiring the smallest positive remainder `a C₁−4c=1` gives
+
+    C₁=(4c+1)/a,    U=va+1,    V=cva/(U C₁).
+
+For `a>1` these are integral **if and only if** `v=1, c=(a²−1)/4, a≡1 mod 4`. Indeed `C₁|va` since it is coprime to c. Also `va+1|c`, so `a C₁≡1 mod va+1`, giving `C₁≡−v mod va+1`. The only candidate is `C₁=va+1−v>va/2`, which divides va only if `v=1`. This gives the asserted c, and `V=(a−1)/4` settles integrality and the converse.
+
+Concretely the original row has `b=(a²−1)z−a`, `j′=4z`, giving
+
+    p=(a³−a−1)z−a².
+
+The new (11) letters are `U=a+1, W=az−1, C₁=a, V=(a−1)/4` and **the paying window is `j=z+1`**, not z. The identity gives ES on this family for every integer `a>1, a≡1 mod 4, z≥1`, regardless of primality, using the denominators of §2. For p prime, joint J,U failure would force `z+1>P` and `(a²−1)/4>P`. No novelty claim for this parametric family: fixed a gives a single ordinary Type II progression. The attempted application to the open signed mass fails for a stronger reason. The source row has `C=c² k v`, `M₀=cv` and hence `C/M₀²=4`, whereas any rectangle record in §11 has `C/M²≤33/32` and `M≤M₀`. This particular adjacent-shift rescue can **never** come from those grouped off-center records.
+
+### 12.3. Growing winding repairs the support problem
+
+**Positive transfer (PROVED, elementary).** Still take k=4. In `U=va² C₁−t₀ d` let `E=a C₁−4c t₀>0` and `t₀≥1`. This gives the necessary bound
+
+    v < t₀(1+1/E).
+
+Indeed `U=vaE+t₀` and `C₁|cva` imply `D=vaE/C₁` is integral. From `UV C₁=cva` obtain `va²=D+4t₀ V U`, or `va B=D+4t₀² V` with `B=a−4t₀ V E>0`. Since `D|vaE`, also `D|4t₀² V E`. Thus `va≤va B≤4t₀²V(E+1)<a t₀(1+1/E)`. This explains why bounded positive windings of this kind miss large v.
+
+Take instead `t₀=v, E=1`. For **arbitrary** positive v, V and z put
+
+    a=4vV+1,  c=(a²−1)/(4v),  b=4cz−a,  d=a³−a−1,
+    p=d z−v a².
+
+Then b and p are positive and `4vab=4p+4z`. There is an **actual** payment
+
+    C₁=a,   U=v(a+1),   W=az−v,   V=(a−1)/(4v),   j=z+v.
+
+Indeed `U+W=aj`, `4UVW=p+j`, and `4U V C₁−1=d`. This uses the same d even though the window has shifted by v. It proves ES on the displayed integer family, regardless of primality, using §2. For a prime, if the original J and U both fail, the payment still works, necessarily with `z+v>P` and `UV=(a²−1)/4>P`. No priority or coverage claim for the family; the identity can also be found by prescribing the output letters.
+
+Unlike §12.2 the source is compatible with **all the size cuts** of the open test. For instance let `V=1`, `v→∞` through `1 mod 4`, `z=a²+1`. Then `p≡1 mod 4`, `p∼a⁵`, `P∼a^{5/3}`, `(a,b)=1`, `vab` odd. The noncentral record has `M=cv`, `n=4c=4(a+1)`, `C=Mn`, `g=4Mb−1`; `n≤P` and `M≥n` eventually, `d,g≤4pP`. Its three unrounded ratios in (16) are `z, va/4, vb/4`, all greater than `P+1`, and the two *paying* short-chart parameters `z+v, UV` are also larger than P. The source sign is negative by the k=4 calculation (Jacobi even at composite p). This is only an illustration of the inequalities, not proof of primes or joint failures on this sequence. The actual error is at a quarter of a turn, not arbitrarily small: the denominator of t is 4. Thus a direct payment need not come from the large Fejér peak of the source record.
+
+**Screens and gap.** F1 still excludes negative d at odd squares. F2 the defect-k arithmetic and `4cva−1` are for numerator 4; no transfer to 8. F3 the displayed identities give solutions without prime assumptions when their positive integer hypotheses hold; no coverage of all composites. F4 the joint branch is not exercised by the reviewed finite range, and no new scan was made. These exact payments leave the issue of forcing a row; in particular I have no strict lower bound under joint failure. A remaining direction is to force a supply in (17) admitting more general windings of (18), beyond the special E=1 family. At present no reason is known why even one such source must exist at a prescribed surviving prime.
