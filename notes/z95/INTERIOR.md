@@ -1,8 +1,8 @@
 ## §0
 
-Result: Movable-anchor forcing (§5) and a complete extraction from the two AP sources p±2 when retaining their product as the Type II label (§§6–7); the extraction can succeed after all single-source shifts miss. Label: PROVED (rel. EGZ for §§2,5; §7 classification elementary); finite §§4–5,7–9 checks CERTIFIED
+Result: Movable-anchor forcing (§5) and a complete extraction from the two AP sources p±2 when retaining their product as the Type II label (§§6–7); the extraction can succeed after all single-source shifts miss, but even retaining one prime factor of p²−4 on D fails at 29761 (§8). Label: PROVED (rel. EGZ for §§2,5; §§6–7,9–10 elementary lemmas); finite §§4–5,7–9 checks CERTIFIED
 Scope: Sufficient at one prescribed hard prime, not proof of the supply, not ES generally. The coupled 3-power case uses elementary triple grouping only.
-Review: cross-model §§1–5 at ef13e84f2 (`data/z95/xreview/REVIEW_INTERIOR_OPUS.md`), fixes and §§6–7 at f1ea68a6e (`data/z95/xreview/REVIEW_INTERIOR_R1B_OPUS.md`), §§8–9 at 6ef10006f (`data/z95/xreview/REVIEW_INTERIOR_R1C_OPUS.md`); later work unreviewed
+Review: cross-model §§1–5 at ef13e84f2 (`data/z95/xreview/REVIEW_INTERIOR_OPUS.md`), fixes and §§6–7 at f1ea68a6e (`data/z95/xreview/REVIEW_INTERIOR_R1B_OPUS.md`), §§8–9 at 6ef10006f (`data/z95/xreview/REVIEW_INTERIOR_R1C_OPUS.md`), §10 and R1c fixes at 5aa7ea335 (`data/z95/xreview/REVIEW_INTERIOR_R2_OPUS.md`, scope clarified).
 Triage: NULL
 STATUS delta: none
 
@@ -157,14 +157,14 @@ The tempting shortcut was to vary **all** h|n² before minimizing the price, ins
 
 ## 10. R2a — simultaneous root test (failed attempt)
 
-I tried forcing a **strict** trace inequality, allowing all interior letters together. On the chain 1,…,p take all the nondecreasing maps T_a(x)=⌊(p+x)/a⌋ for 2≤a<p (not just negative a); they preserve the chain. For weights w_a let K(w) act on functions by Σ_a w_a f(T_a(x)). The test for ordinary ES was
+I tried forcing a **strict** trace inequality, allowing all interior letters together. On the chain 1,…,p take all the nondecreasing maps T_a(x)=⌊(p+x)/a⌋ for 2≤a<p (not just negative a); they preserve the chain. For weights w_a let K(w) act on functions by Σ_a w_a f(T_a(x)). For a prime p≡1 mod 8 the proposed sufficient test for ordinary ES was
 
     tr(K(1)²) − (p−2)²  >  tr(K(χ) K(1)) − (p−2) Σ_a χ(a),
 
-with χ the Legendre symbol mod p. This uses all the roots before comparing signs and would suffice, not be necessary.
+with χ the Legendre symbol mod p. This compares all the roots in the stated range before testing the sign. No necessity for ordinary ES is claimed.
 
 Indeed every pair supplies **one** fixed point of the composition: the floors of the real solution X=(b+1)p/(ab−1), Y=(a+1)p/(ab−1) solve x=T_a(y), y=T_b(x), since a⌊X⌋≤p+⌊Y⌋≤p+Y=aX, and likewise for b. Here 1<X,Y≤p, with equality at the upper end only at a=b=2.
 
-On 1,…,p two ordered fixed pairs differing by i in x and j in y must satisfy j≥a(i−1)+1, i≥b(j−1)+1 when i,j>0. Thus i=j=1 and at the larger point both divisions are exact. Conversely if X,Y are integers then X,Y≥2, and (X−1,Y−1) works too. Except at a=b=2, exactness implies ab≡1 mod p (reduce (ab−1)X=(b+1)p modulo p), and t=(ab−1)/p gives X=(b+1)/t, Y=(a+1)/t and p=tXY−X−Y. The a=b=2 contribution cancels in the comparison for hard p (χ(2)=1). Conversely every interior word occurs since its two labels a=tY−1 and b=tX−1 are in [2,p). The excess in the strict inequality therefore detects negative labels, which pay by `LOWERTAIL_ROUND2_FABLE.md` Thm 1 and the five slots.
+On 1,…,p two ordered fixed pairs differing by i in x and j in y must satisfy j≥a(i−1)+1, i≥b(j−1)+1 when i,j>0. Thus i=j=1 and at the larger point both divisions are exact. Conversely if X,Y are integers then X,Y≥2, and (X−1,Y−1) works too. Except at a=b=2, exactness implies ab≡1 mod p (reduce (ab−1)X=(b+1)p modulo p), and t=(ab−1)/p gives X=(b+1)/t, Y=(a+1)/t and p=tXY−X−Y. The a=b=2 contribution cancels in the comparison for hard p (χ(2)=1). Conversely every word with X,Y≥2 and both labels a=tY−1 and b=tX−1 in [2,p) occurs. The boundary examples (t,X,Y)=(1,2,p+2) and (1,p+2,2) are excluded and have positive sign. Since bY=p+X, χ(a)=χ(b)=χ(XY) for the included words. Thus strictness is equivalent to the existence of a negative word in this range, not a weaker count. Negative labels pay by `LOWERTAIL_ROUND2_FABLE.md` Thm 1 and the five slots.
 
 The global inequality did not materialize. The immediately tempting two-sided twist tr(K(χ)²) instead of the mixed trace gives *identically the same excess as the unsigned trace*, since χ(a)χ(b)=1 on every extra fixed pair. For the mixed trace, passing to consecutive differences removes the constant eigenfunction, but the resulting matrix has entries w_a at i=aj−p in row i, column j. The trace of its square still requires a genuine reciprocal pair. In particular monotone contraction gives the baseline, not a strict inequality. I have no mechanism forcing strictness, and no new claim from this test.

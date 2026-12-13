@@ -1,7 +1,7 @@
 ## §0
 Result: A subpower saving exp(−(log p)^(1−o(1))) suffices for the order transfer; all proper subpatterns in a long alternating trace have the independent main term, leaving a positive full-return upper bound. On fully marked returns the chart product has power cancellation against centered tests modulo primes ≍p^20; this does not bound its untwisted mass. Label: PROVED reductions relative to `notes/z93/GLUE.md` §§1,13.3 (First reduction and Implication),14 (W), elementary continued fractions including Legendre's criterion, (§§3–4) Weil–Estermann, and (§5) `GLUE` §1 at the auxiliary prime. The saving itself is unproved.
-Scope: Partial work at a prescribed prime; no new λ bound or ES claim.
-Review: §§1–2 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_OPUS.md` at ee0f71d09 (W1–W4 and central C1 incorporated); §§3–4 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_R1B_OPUS.md` at c1d8e6686 (R1–R4 incorporated); R1c §5 none.
+Scope: Incomplete lane. Only the finished reductions through R1c are included. No new λ bound or ES claim.
+Review: §§1–2 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_OPUS.md` at ee0f71d09 (W1–W4 and central C1 incorporated); §§3–4 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_R1B_OPUS.md` at c1d8e6686 (R1–R4 incorporated); §5 cross-model `data/z95/xreview/REVIEW_HOROCYCLE_R1C_OPUS.md` at 672d6ad48 (accepted as scoped).
 Triage: NULL
 STATUS delta: none
 
