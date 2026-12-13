@@ -1,8 +1,9 @@
 ## §0
 Result: On primitive quaternion orbits approaching the hard point, both Gaussian tests miss but a proportion tending to one by orbit count has actual II₁ payments with the shift parameter and paying prime both power-sized. Label: PROVED (proof sketch rel. strong approximation for SL₁(B), level-uniform congruence spectral gap for O¹ via Jacquet–Langlands and Selberg 3/16, spherical decay and smoothed lattice-point counting, Bombieri–Vinogradov)
 Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), exact single-engine tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
-Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests CERTIFIED (author + Opus replay); §11 reductions elementary. R2a from §12 unreviewed, single engine. No general class-selection step.
-Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1C_OPUS.md`, R1c §§9–11 at 383bda638, O1–4 addressed).
+Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests CERTIFIED (author + Opus replay); §11 reductions elementary. No general class-selection step.
+R2a §§12–13: identities PROVED elementary; 89→1 instance and unit-orbit misses CERTIFIED (author + Opus replay). Developed with known target; blind shortest-column rule 0/140 guarded or terminal (R2 review §5). R2b from §14 unreviewed.
+Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1C_OPUS.md`, R1c §§9–11 at 383bda638, O1–4 addressed; `data/z98/xreview/REVIEW_SEVENTEEN_R2_OPUS.md`, R2a §§12–13 at 34ef0be4a, O1–3 applied).
 Triage: NULL
 STATUS delta: none
 
@@ -281,7 +282,7 @@ The algebra at (11) gives **both** c′d′=B′(B′f′²+1) and 4c′Y′²�
     B′=16610,   d′=563079,   c′=490,   (X′,Y′)=(1,17),
     563079−4·490·17²=−3361.
 
-The guard is the composite r′=1661 with singleton s=39 verified in §11. The other hit (e′,f′,a,z)=(5,5,1,79) gives B′=103820610 and fails the guard. This example was developed knowing the desired output, not blind evidence for success elsewhere. The algorithm itself only uses the nonintegral start; there is no call to the paid-row enumerator. Even the short-vector choice is fixed before testing divisors of h.
+The guard is the composite r′=1661 with singleton s=39 verified in §11. The other hit (e′,f′,a,z)=(5,5,1,79) gives B′=103820610 and fails the guard. The coefficients 563079 and 490 are exactly the §11 circularity image of the unique even-b row at 3361; both 3361 starts below reach h=245. This example was developed knowing the desired output, not blind evidence for success elsewhere. The R2 Opus review §5 found zero terminal or guarded nonterminal releases among 140 blind shortest-column starts (two unguarded only). The algorithm itself only uses the nonintegral start; there is no call to the paid-row enumerator. Even the short-vector choice is fixed before testing divisors of h.
 
 **Pressure.** Shortest need not work. From (p,r,L,X,Y,Z)=(3361,1453,51,61,778,9) the shortest is (1,2), h=186, no receiver. The first hit by squared length is at 122 via (1,11), h=245. At (2521,1237,3,1,2,3) the shortest is (1,1), h=689. The first hit instead requires squared length **43265**: (208,1), h=965, z=1, B′=2466, d′=28359,c′=1930,Y′=2, with composite guard 1233. Both inputs have prime source guard; their stated Z need not be minimal. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z98_seventeen_drop.py)` (one engine, exact, checking both entries and all divisors, all z below Z; enumerate the disk up to the exhibited length, up to simultaneous sign). No minimality statement for other projection rules.
 
@@ -310,6 +311,61 @@ Thus an **exact cancellation** of the first line with (F,u)=1 forces u|1+4Ep. Th
 
     2r t [(t+2e′)v−2e′] = e′²(u+v−2).
 
-The right side is positive, but less than 2r e′v: since v≥3e′f′b and b≥2 we have e′(u+v−2)/v≤4e′(a+b)/(3b)≤4e′ab/3≤4(p+1)/9<2r. The left side is nonpositive on −2e′<t≤0 and at least 2r e′v for t≥1 or t<−2e′. The remaining endpoint gives the stated equality. At 3361 the only even-b row has u=99,v=679 (both primitive rows have squarefree e so no rescaling); thus even changing direction cannot force a terminal payment this way. Relaxing to arbitrary divisibility of the first line when (F,u)=1 would merely assume the original odd price. A falsifiable next pivot is to look instead for a **nonterminal** cancellation z>1, keeping the guard: the estimate used p rather than pz² and no longer kills this. Test it first at Z=3 on 2521 (only z=2) and Z=9 on 3361, requiring the actual new point to admit another step.
+The right side is positive, but less than 2r e′v: since v≥3e′f′b and b=2Y′≥2 (so (a+b)/b≤ab) we have e′(u+v−2)/v≤4e′(a+b)/(3b)≤4e′ab/3≤4(p+1)/9<2r. The left side is nonpositive on −2e′<t≤0 and at least 2r e′v for t≥1 or t<−2e′. The remaining endpoint gives the stated equality. At 3361 the only even-b row has u=99,v=679 (both primitive rows have squarefree e so no rescaling); thus even changing direction cannot force a terminal payment this way. Relaxing to arbitrary divisibility of the first line when (F,u)=1 would merely assume the original odd price. A falsifiable next pivot is to look instead for a **nonterminal** cancellation z>1, keeping the guard: the estimate used p rather than pz² and no longer kills this. Test it first at Z=3 on 2521 (only z=2) and Z=9 on 3361, requiring the actual new point to admit another step.
 
 **Bridge and gap.** The 3361 descent is genuine at one input. It does not show existence of a suitable source at every hard p, nor a uniform change at a nonintegral point. To prove standard ES one could supply such starts across the six Mordell classes and force strict moves to Z=1 with the guard maintained and with the hypotheses of each next move preserved (the new level need not have e=f=1, so the present rule does not even iterate in that generality). The base payment is literal, then use Mordell and scaling. No such supply or descent principle proved. F1–4 and B1–6: there is no square-blind existence step or p-average; the 4efab identity is not for 8, no implication from composite or restricted zeros, and 3361 is explicitly tested. Shortness, the invariant and the guard alone have not forced 2u|pf′z²+a in general.
+
+## 14. R2b. Nonterminal cancellation, without any direction cutoff
+
+For the proposed test at 2521 and 3361, §13 requires
+
+    2r | e′²(u+v−2),    u=4e′f′a−1,  v=4e′f′b−1,
+    p z² f′+a+b=4e′f′ab,    b positive even,   1<z<Z.
+
+There is **no** such row even without imposing the guard or membership of the source lattice. At 2521, r=1237, Z=3 the only trial z=2 has no row at all. At 3361, r=1453, Z=9 the counts before the 2r check for z=2,…,8 are 2,18,2,28,18,47,24, all zero afterwards. Exact single-engine check: `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_cancel)`. Indeed writing n=pz² and c=4e′a gives n/c<b≤(n+a)/(c−1), hence 7e′a≤(8e′−1)a≤n+2 since b≥2. The quotient (a+b)/(cb−n) must be a positive integer f′. There is no normalization assumption at the composite n.
+
+## 15. Remove the guard between moves and supply starts independently
+
+The output of a successful column test already satisfies an exact relation. Work directly with states of positive integers
+
+    n=p Z²,   nf+a+b=4efab.                                    (15)
+
+It is enough to get to Z=1, as (15) then gives the triple eab, peaf, pebf. At Z>1 this is **not** an ES payment at p. A nonterminal state need not have p as a split prime in any auxiliary order. We may allow *all* these states before a move, with no parity condition. In particular every §12 receiver is eligible for the next move, even if its B′ lacks a guard. This addresses repeatability of the input format, not existence of a next output.
+
+**Supply, not using any solution (relative to Dirichlet).** For any hard p take a prime q≡3 mod 8 with (p/q)=−1, using reciprocity and Dirichlet. Put e=f=1, a=(q+1)/4. Solve 4pZ²≡−1 mod q (possible since (−p/q)=+1), choose an odd representative Z>1, and set b=(pZ²+a)/q. This is a positive even integer and (15) holds. No upper bound on the start is needed if there is true strict descent. The character condition is unavailable at odd squares.
+
+**The same column arithmetic.** Write s=(a+b)/f, r=(n−s)/2>0 (an integer since s=4eab−n). Use
+
+    L=2efb−1,   H=2efa−1,   LH=1+2er f²,
+    M = [[b,a],[1,4efa−1]],     det M=pf Z².
+
+Indeed at even b this is the §12 construction with X=U=1, Y=b/2 and the general e,f: rL+pZ²=2eH b². No need to divide b by two for the matrix. Define (h,t)ᵀ=M(i,j)ᵀ/Z integral with h>0. Equivalently **h=bt−pf Z j**, i=Zt−(4efa−1)j. Direct expansion gives
+
+    2e h²+4efr ht−r t²=p F,     F=L i²+2LH ij+H j².
+
+For example the two pure coefficients before division by Z² are LpZ² and HpZ² by applying rL+n=2eH b² in both orientations; the mixed one is 2LH pZ².
+
+## 16. A repeatability test stronger than individual misses
+
+Consider a strict transition from (15) to another such state, now priming all target letters and writing z<Z, b′ even. Put u=4e′f′a′−1, v=4e′f′b′−1, h=e′(u−1)/2, E=e′f′²z². Thus 1+4Ep=uv. The analogue of §13 is
+
+    F(1+4Ep) = F+2E[e e′²−4efr e′t−2r t²]
+                 +2E(2h+e′)[e(2h−e′)+4efr t].
+
+Here exact cancellation means the first line on the right vanishes. We even omit (F,u)=1, and require an actual receiver, not an unpaid formal cancellation.
+
+**Proposition (elementary).** Every such exact-cancellation transition has
+
+    t=−2ef e′,     e′f′(a′+b′)=1+2er f²,     f | z,      f′≥3 odd.
+
+In particular no two consecutive strict transitions of this kind can end at denominator one. This includes every source direction regardless of length or of any guard.
+
+*Proof.* Substitute F from the first line and cancel 2Eu, obtaining
+
+    2r t [(t+2ef e′)v−2ef e′] = e e′² (u+v−2).
+
+We have s≤ab+1≤(n+4)/3, so 2r≥2(n−2)/3. As in §13, e′(u+v−2)/v≤4(pz²+1)/9<2r. The right side in the display is positive and less than 2r e e′v. For t≥1 or t<−2ef e′ the left side is at least 2r ef e′v; for −2ef e′<t≤0 it is nonpositive. This forces t=−2ef e′ and then u+v−2=8er f², giving the second equality. Thus e′f′ is odd and coprime to f. Since e′(a′+b′)≤3e′a′b′/2≤(pz²+1)/2 and 2r≥2(n−2)/3, we get f′>1.
+
+Finally h=bt−pf Zj is divisible by f. Hence 2f|u−1 and then 2f|v−1 by their sum. Consequently 4f² divides (u−1)(v−1)+u+v−2=4p e′f′²z². Coprimality with e′f′ and squarefreeness of p give f|z. ∎
+
+There is even forced growth `f′≥4(n−2)ef²/(3(pz²+1))`. The obstruction arises from the *actual* new state and persists without the prime-r restriction. It does not exclude escaping from (15) by a different kind of move.
