@@ -18,7 +18,7 @@ def partial(p):
     for x in range(2, p):
         k = pow(x, -1, p)
         y = k*x//p
-        if 10*x < 13*y and (p+k) % 8 == 0 and y % 8 == 2:
+        if 10*x < 13*y and (p+k) % 8 == 0 and y % 16 == 2:
             if pow(x*y, (p-1)//2, p) == p-1:
                 assert k*x == p*y+1
                 yield x, y, k
