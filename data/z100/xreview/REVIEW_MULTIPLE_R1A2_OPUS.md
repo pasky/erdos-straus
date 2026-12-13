@@ -173,3 +173,35 @@ coprimality. The conclusion is finite and effective. ✓
 * Priority of §§5–8 against the earlier repository notes.
 * No Lean formalisation.
 * §8's effective enumeration at a hard prime: the "adverse next test" at 2521 has not been run.
+
+## 5. Addendum: verifying the script fix at exact 358665195 (range 9b220cf1d..358665195)
+
+**The diff.**
+* `scripts/z100_multiple.py` drops the `T1[1] > T1[2]` filter. All six orientations are now tried, and `joins` keeps W≤V. It also
+  adds `assert p % 4 == 1 and isprime(p)`. This is exactly the fix R1a required, plus the optional assertion.
+* The note changes:
+  * the §2 bound becomes r<2a/(p−2X);
+  * §3 now states two hits at 13;
+  * a correction paragraph adds the 241 match and the 17 count, and says that every null survives.
+
+**Replays** (each <90 s):
+* **The fixed script at 358665195**, on 13 17 97 193 241 409 577 2521 3361 under `ulimit -v 500000`, runs in 10 s.
+  * Its output is identical to my earlier corrected replay: 13 mixed 2, 241 mixed 2, 241 common 4, 409 common 2, and every other
+    count 0.
+  * The new input 17 gives mixed 3 and common 0.
+  * The original 60d0396b3 script gives mixed 2 at 17. The note's "from two to three" is confirmed.
+* **17, which my earlier review had not covered.**
+  * My independent engine (`q|2X−p` filter) finds the same three all-mixed hits: m=5 with T=(6,17,102), and two at m=7 with
+    T=(5,30,510) and (5,170,34).
+  * A definitional brute force for odd prime powers m≤125 finds exactly these hits at 5 and 7, their scalings at 25, 49 and 125,
+    and nothing else.
+* **The 241 match** quoted in the correction is verbatim the one from my R1a report.
+
+**Verdict.** The fix is correct, and the amended §3 claims agree with all independent replays. The 2521/3361 (and 97/193/577) nulls
+are unchanged.
+* Promotion of the §3 nulls to CERTIFIED is now warranted: two engines, a reviewed reduction, and a definitional check at small m.
+  §3's heading still says EVIDENCE; relabelling is the author's or orchestrator's choice.
+* The note's "except 17" coverage caveat can now be dropped.
+* Stale bookkeeping: the §0 Review line says "not §§5 onward". §§5–8 were reviewed in this report (0f7447c62, at 9b220cf1d).
+* Not yet applied: the non-blocking R1a2 scope edits in §3 above (odd S, the fibre step, hard-prime properties, the old §0 EVIDENCE
+  line).
