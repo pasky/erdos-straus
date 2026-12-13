@@ -45,6 +45,7 @@ def typeI(n):
         for m in divisors(M):
             if (n*m+1)%D==0:
                 j=M//m; w=(n*m+1)//D
+                assert 4*j*m*w==n*(m+w)+1  # audit R2: verify the slice identity
                 if math.gcd(m,w)==1: sols.append((j,m,w,D))
     return sols
 if __name__=="__main__":
