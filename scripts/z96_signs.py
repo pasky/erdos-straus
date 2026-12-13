@@ -83,6 +83,7 @@ def shortest(F, M, K):
         if g:
             h = K // gcd(K, g)
             u, v = combine(h*x, u, h*y, v), combine(-b//g, u, a//g, v)
+    assert abs(u[0]*v[1] - u[1]*v[0]) == K
     while True:
         if dot(F, v, v) < dot(F, u, u):
             u, v = v, u
@@ -109,6 +110,7 @@ def bridge(S, P):
         assert not r and dot(F, u, v) == t*B and dot(F, v, v) == t*C
         m, r = divmod(t, U**2)
         assert not r and u[0]*v[1] - u[1]*v[0] == m*U*w
+        assert 3*m*m <= 4*g
         yield m*U*V, U, V, m, S, P, u, v
 
 
