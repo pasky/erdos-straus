@@ -98,3 +98,33 @@ large-p induction, or CONV-II itself.
 Triple census: `for x: e=4x−p (skip e≤0, stop 4x>3p); for y=x..⌊2px/e⌋: den=ey−px>0, z=pxy/den integral, z≥y; verify.`
 Donor census A: `for a (3a²≤q+1), d (3a²d≤q+1), c ≤ 2(q+1)/(3ad)+2: f=4acd−1; if f | cq+a: b=(cq+a)/f, keep b≥a; verify.`
 Donor census B: `for x ≤ (q+1)/3, k=4x−q>0, a|x, a≤b, ab|x, k|a+b: c=(a+b)/k, d=x/(ab).` Both: 34 562 / 28 567 T-free.
+
+## Supplement — CONV through 21f53e9de (R1a complete)
+
+Scope of supplement: `git diff 82ed3bd87 21f53e9de -- notes/z96/CONV.md scripts/z96_conv.py` = one new §2 paragraph
+("Exact boundary at this p") + `boundary()` and its asserts in the script. No other change to the note; the F4 "3361"
+wording error (required fix 1 above) is **still present** at 21f53e9de.
+
+**Claim.** If the donor gap k = 4x−q = (a+b)/c is also admitted, the two composite donors 543 and 3105 alone recover an
+ES answer at 3529 for every choice of their answers: at 543, (x,k) ∈ {(136,1),(140,17)}; at 3105 the answer is forced,
+(2,13,1,30); with r = x/8 (k = 1) or r = k (k = 17), the quadruple (1,B,A,A²r) = (1,13,2,68) solves the p-equation.
+
+**Checks.**
+* Author script at 21f53e9de replays (`timeout 90`, `ulimit -v 1000000`, <1 s): `Boundary pairs: 17`, earlier output unchanged.
+* `boundary()` completeness: q/4 < x ≤ (q+1)/3 follows from k ≥ 1 and k ≤ a+b ≤ ab+1 ≤ x+1; all a ≤ b with ab | x and
+  k | a+b are looped. Correct.
+* **Independent replay** (my (a,d,c)↦b enumerator, different parametrisation): q = 543 has exactly 17 answers with a ≤ b,
+  16 with (x,k) = (136,1) and one, (7,10,1,2), with (140,17); q = 3105 has exactly one, (2,13,1,30) (matching the census in
+  §2 of this report). In both 543-cases r = 17. Target: 4·1·13·2·68 = 7072 = 1+13+2·3529; x = 884, k = 7, 1+13 = 2·7;
+  denominators (884, 3529·136, 3529·1768) = (884, 479944, 6239272), which is in the 24-triple list (sole T-hit 17). ✓
+* Consistency with §2: the T-free adversary at 543 must take (7,10,1,2) (all x = 136 answers carry 17 in a letter), and
+  then 17 enters only through the gap — exactly the "new primes from a+b" escape that §2 already lists as not ruled out.
+  So the paragraph correctly marks where the §2 certificate stops, at this p.
+* Scope: the paragraph says explicitly the donors were picked after the target split and that this is not a construction
+  at general p. Agreed. Minor (optional): the recovery map also uses fixed constants (1, 8, the form A²r) and a case split
+  on k; "even without prime factorization" is true but the title "Exact boundary" should be read as "the gap suffices here",
+  not as a minimality statement (no claim that fewer/other donors fail). Optional rewording: "Boundary at this p".
+
+**Verdict for the R1a note through 21f53e9de: ACCEPT-WITH-FIXES** — the only required fix is still the F4 "3361" label;
+the new paragraph is correct and correctly scoped. Promotion recommendation (§5) unchanged; the FRONTIER §6 line may add
+"admitting the donor gap k recovers p = 3529 from donors 543 and 3105 (post hoc)".
