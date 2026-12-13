@@ -47,7 +47,7 @@ def small(p):
         assert [(d*n, j) for _, x, y, d, n, j in records if p*d*x*y % n == 0] == [(76, 1583)]*2
         assert [j for j in range(3, isqrt(p*p + 44)+1, 4) if (p*p+44) % j == 0] == [3, 15]
     else:
-        assert min(records)[0] == Fraction(39, 8)
+        assert len(records) == 27 and min(records)[0] == Fraction(39, 8)
 
 
 def masked():
