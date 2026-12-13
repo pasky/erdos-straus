@@ -11,6 +11,14 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z95 (2026-12-13 UTC): paired shifts and incomplete marked-return attack
+`+` PROVED (`notes/z95/INTERIOR.md` §§2,5–7, rel. EGZ for the weight test): minimizing the retained divisor gives the sufficient factor-weight test `W>3(1−1/m)` under §2's split and chain hypotheses. Separately, a Vieta descent classifies Type II labels D dividing `p²−4`.
+`+` CERTIFIED (`INTERIOR` §§7–8; Lucas/divisor and independent Miller–Rabin/rho checks for the large prime, trial division and independent denominator sweep at 29761): at 18025319467848452281 the paired test pays after 40 individual shifts miss. At 29761 every Type II label is coprime to `p²−4`.
+`+` PROVED (`notes/z95/HOROCYCLE.md` §§1–5, rel. §0 inputs): every proper marked subpattern in a sufficiently long alternating trace has the independent main term. But cancellation against centered auxiliary-product tests does not establish the untwisted full-return estimate (H11).
+`−` Assessment (`INTERIOR` §§4,7–8,10): monotone floor maps guarantee a baseline trace, not the strict excess needed to force a negative label. No general source of the required factors.
+`→` No improved length bound or target change. ES for all primes remains open.
+`R` Seven Opus reports on Astra work (`data/z95/xreview/REVIEW_*`). HOROCYCLE incomplete after provider block; only reviewed work through R1c retained. Export consistency: Opus CONSISTENT (`data/z95/xreview/EXPORT_OPUS.md`).
+
 ### z94 (2026-12-12 UTC): mixed divisor tests and four-term perturbations
 `+` PROVED (`notes/z94/SIMULTANEOUS.md` §§3,5,7, rel. §0 inputs): a hypothetical exception with `(p/11)=−1` faces two individual Type II tests with a shared factor 55. For moving mixed pairs the §5 shared divisor j being prime suffices for Type II; a single §7 exchange can pay only at `z<8e²t³` in the stated translation range.
 `+` PROVED (`notes/z94/STANDARD.md` §2, elementary): fix prime `p≡1 (4)` and `1≤m≤p`. For all but at most `p^{2+o(1)}` primes `Q>100p²`, every four-unit expansion of `4/p+1/(mQ)` contains `mQ`; deletion gives ES(p). No exceptions for `Q>9p⁸/m`. No source of expansions.
