@@ -11,6 +11,13 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z96 (2026-12-13 UTC): signed transfers and donor induction
+`+` PROVED (`notes/z96/SIGNS.md` §§2,7–8, rel. signed valuations and colour): from a two-negative donor at prime p≡1 (4), conorm similarity requires Type II, but preserving the ratio of the two negative slots requires a Type I donor. CERTIFIED (§§3,7, independent Opus replays): minimum similarity index 316608 at 3361; a two-sided ratio exchange pays at 16267729 after both one-sided tests miss.
+`+` PROVED (`notes/z96/CONV.md` §5 elementary; §7 rel. Burgess for a small nonresidue): an exact common-translation criterion for Type I at primes p≡1 (4); on large hard primes, simultaneous first roundings with negative content and prescribed determinant bits. Not exact divisibility.
+`−` CERTIFIED (`CONV` §§2,4,6, independent Opus replays): adversarial pooling of all smaller odd nonsquare Type II donors fails at 3529, adversarial shared-gap transport at 2521, all smaller binary donors under common translation at 1801. PROVED (§8, elementary; PNT in progressions for relative density): the §7 near-root construction misses exact payment for almost all hard primes.
+`→` No pointwise supply or change to headline targets. ES open.
+`R` Five Opus reports on Astra work (`data/z96/xreview/REVIEW_*`). Provider incidents: SIGNS incomplete after R1b (reviewed results only); WIDE incomplete, excluded. Export consistency: Opus CONSISTENT (`data/z96/xreview/EXPORT_OPUS.md`).
+
 ### z95 (2026-12-13 UTC): paired shifts and incomplete marked-return attack
 `+` PROVED (`notes/z95/INTERIOR.md` §§2,5–7, rel. EGZ for the weight test): minimizing the retained divisor gives the sufficient factor-weight test `W>3(1−1/m)` under §2's split and chain hypotheses. Separately, a Vieta descent classifies Type II labels D dividing `p²−4`.
 `+` CERTIFIED (`INTERIOR` §§7–8; Lucas/divisor and independent Miller–Rabin/rho checks for the large prime, trial division and independent denominator sweep at 29761): at 18025319467848452281 the paired test pays after 40 individual shifts miss. At 29761 every Type II label is coprime to `p²−4`.
