@@ -9,7 +9,8 @@ Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an ind
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
 Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, Opus R3 same-engine replay only) stronger separations at 21841. No general source theorem.
 Fourth attack: PROVED (rel. classical PNT in AP with Page term, Siegel, Mertens, divisor bound, Bonferroni; Vaughan only for solubility control) on infinitely many hard primes a width jump with arbitrary signed binary donor products has no nonword output, and even mixing chains at that level requires an already word-soluble level. Not an exclusion of general valuation mixing.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8–11 cross-model (`dbe3bbd95:data/z107/xreview/REVIEW_POTENTIAL_R4_OPUS.md`, ACCEPT on cf4dcefd0; dominant terms and structure checked, not every constant re-derived)
+Extension: PROVED (rel. §9 inputs) the already-soluble-level obstruction also holds for any fixed bound on odd charge parts, with unlimited exponents on the products (§12).
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8–11 cross-model (`dbe3bbd95:data/z107/xreview/REVIEW_POTENTIAL_R4_OPUS.md`, ACCEPT on cf4dcefd0; dominant terms and structure checked, not every constant re-derived); §12 none
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -347,3 +348,50 @@ Multiplication by `τ(S+1)=S^{o(1)}` and summation over dyadic `S≥L` leave `o(
 **Remaining generators `2z₀/p`.** Since `z₀>p/2` and `p²∤z₀`, the only additional possibilities are `S/p` with `z₀=S/2`, or S with `z₀=p S/2`. For `i≥3` this slot is even; the other two have ratio odd to even with 2-valuation `1−i`. In the first case their residual is `(S−p)/(p S/2)` in lowest terms; in the second it is `(S−1)/(p S/2)` before reduction. If `p|S−1` in the second case the reduced denominator is `S/2`, so `(S−1)/p|S/2+1`, whence `(S−1)/p|3`, costing at most two p per S. Otherwise the reduced pair ratio must have numerator times denominator dividing `p S/2` by (M)'s elementary splitting calculation. Thus the residual numerator divides one of `S/2+1,S/2+p,1+p S/2`. In the first case `S−p` therefore divides `S+2,3S` or `S²+2`, costing `X^{o(1)}` possibilities at each S. In the second case `S−1` must divide `3,2p+1` or `p+2`. For `i≤t` this contradicts the small-factor property of §9. For `t<i≤T` each of the latter two divisibilities fixes p modulo `S−1` with `gcd(S−1,M)≤3` by `p≡1 mod M`. Use (9) with `D₀=(S−1)/gcd(S−1,M)`, `n=S−1`, noting `w(n)≤2^{ω(n)}=S^{o(1)}`. For `i>T` again use `O(X/S+1)`. This finishes the second property.
 
 **Positive control, scope and decision.** The surviving primes have density `≥exp(−O((log log X)²))` relative to primes on the stated interval. Even Vaughan's classical ES exceptional-set upper bound `≪X exp(−c(log X)^{2/3})` (`STATUS.md` §1A) leaves soluble examples. None of the preceding exclusions needs this comparison. F1 uses p-field slots, not specialization to squares; F2 the width and word exit are for four; F3 no strict-type transfer to composites; F4 no claim of a star zero or of excluding all marked words. The obstructed population is thin, not a prime-density model for ES failure. This exhausts the **binary** second-charge pivot as a universal way of forcing a new output. An argument using genuine odd-prime debt on both rows would still need to force that debt and its cancellation.
+
+## 12. Allowing all bounded odd-prime defects
+
+**Extension of §8(2) (PROVED relative to the same inputs).** For any fixed `C≥1` allow each assisting generator from §6 to have arbitrary valuations at 2 and p and **both** remaining numerator and denominator at most C, after reduction and removing all powers of 2 and p. Use generators only at signs `±1 mod h`, as before. They may come from any one-odd donors. Do not bound the odd parts of *products*, the number of factors, or the sizes of any of the primary `pQ` at h. There are again infinitely many hard primes on which every exit in this enlarged §8(2) rule forces `h|p−1` and hence already has a marked output at the same Z. We do **not** extend the assertion of §8(1) about the specific output. The thin set here may depend on C. This does not treat arbitrary exponents at even a fixed odd prime **in an individual assisting generator**.
+
+*Proof.* We give the changes to §§9–11. The aim is to exclude, whenever `h∤p−1`, every positive-sign charge of nonzero p-valuation and every negative-sign charge of zero p-valuation. This suffices by the same sign argument, since the nonzero p-valuations are all ±1. Put `C₀=10(C+1)²`. At the sieve primes forbid the unit classes
+
+```
+    B/A for (A,B)=1, A≠B, odd parts ≤C, max(ν₂(A),ν₂(B))≤t;
+    −V/U for 1≤U,V≤C₀.
+```
+
+This is `O_C(t)` classes per prime since only one side can be even. In M and the sieve cutoff replace `10t` by `K_C t` with a sufficiently large fixed constant (at least ten times the implied constant). The §9 proof applies verbatim to the estimates with constants depending on C, changing `6t` in (9) to `O_C(t)`; the conductor with only small primes is still polylogarithmic. At `q≤K_C t` the comparison of valuations for `pA−B` against `A−B` up to exponent i=t needs only `0<|A−B|≤C·2^t`, and similarly `Up+V` against `U+V`. Thus any divisor ≤z of `pA−B` from the first line divides `A−B`, and analogously for the second line. We take X sufficiently large in terms of C throughout.
+
+**Large h at a positive phase.** Orient a nonzero p-valuation as `pA/B`. If `h|pA−B`, with charges in the first sieve line, then `h≤z` gives `h|p−1` and `h>z` is again negligible. Indeed the two divisibilities in §10 become
+
+```
+                     h | BQ+A,       h | A a+B.
+```
+
+Here both A and B are units at h. The small-h count of §10 (`z<h≤X^.7`) applies with `S=max(A,B)` in the estimates. For `h>X^.7`, put `k=(BQ+A)/h`; now `Q+h | 2r A²+(k+B)²` since `(k+B)h≡A mod Q+h`, giving the same bound. The case `A=B=1` already requires `h|p−1`.
+
+**Charges `pA/B` from pairs at high 2-valuation.** Let `i>t`, E the even one of A,B and c the other, so `2^i≤E≤C·2^i`, `1≤c≤C`. The pair is `(p A u,B u)` and
+
+```
+   K=2ABu−pA−B,       K v=p ABu,       K | p(pA+B),
+```
+
+since K is prime to AB. Removing one factor p from K if present gives `j|pA+B`. Modulo E the two factor residues (j and its complement) are
+
+```
+   E=A :  (−c,−1) or (−c/p,−p),
+   E=B :  (−pc,−1) or (−c,−p).
+```
+
+For `t<i≤T` let F again be the smaller factor. A useful modification is `m=gcd(F,M), n=F/m`; no lifting estimate to depth T is needed. We have `m|E+c` since `p≡1 mod m`; F is odd. The divisibility condition fixes p modulo F and extending M by F costs exactly n, even if m and n share a prime. In the p-dependent cases the extra dyadic modulus costs `2^i/L` as in §11. Thus the same (9) applies with these `D₀` and n. To check (10)'s lower cutoff, put `m′=(E+c)/m`.
+
+* In the p-independent case `mn≡−c` or `−1 mod E`, so `n` or `cn` is congruent to `−m′ mod E`. Thus `n≫_C E`: if `m=1` use the original congruence, otherwise `m′≤(E+c)/3`. Use the one class for n modulo `2^i` in (10).
+* Otherwise the corresponding congruences hold modulo L. If `n<L/(2C)`, then `m′≥L/2` and `mn≥L−C`, whence `n≫_C L²/E`; this bound holds also for larger n. Use (10) modulo L.
+
+This reproduces the middle estimate, with `τ(E+c)=E^{o(1)}` choices of m. For `i>T`, in the `E=B` case use the factor `−1` or `−c mod E` up to `pA+B≤2CX+E`. For `E=A` in the first case use the smaller factor `−1` or `−c` up to `√(2XE+C)`. For the last case the same short-factor bounds by CRT apply, and when `E,j>X^.25` we have `k=(p(E+j)+c)/(Ej)` integral and `E+j | kE²+c`. This completes the tail just as in §11.
+
+**p-free ratios from pairs.** At `E/c` the calculation gives `K=2Ecu−p(E+c)=p^e j` with `0≤e≤2` and `j|E+c`. If the pair is odd over odd its ratio has bounded numerator and denominator and can have negative sign only at bounded h, which already divides `p−1`. Likewise discard `E≤4C` for this purpose. Then `j≡−c mod E` is impossible: a proper divisor is at most `(E+c)/3` and the full divisor also fails. This excludes `e=1` and all `i≤t+1` since then `p≡1 mod E`. Otherwise `j≡−cp` or `−c/p mod E`, so j and its complement are at least `L−C` and `L−1`, respectively. Thus `E≫L²` and each j specifies p modulo `2^i`; the pure-power estimates of §11 apply.
+
+**Generators from one slot.** For `p∤z₀`, `2z₀/p=E/p` with `E=2^i R>p`, R odd and `R≤C`. As in §11 the other two slots give a reduced ratio `b/(2^{i−1} c)` with `bc|pR`, and `E−p | b+2^{i−1}c`. Replace p inside b or c by E; the right hand side is then one of boundedly many positive integers of polynomial size, costing `X^{o(1)}` choices for p. For `p|z₀`, write `2z₀/p=E=2^i R`. Bounded E is again harmless. At `i≥2` the same ratio calculation gives `E−1 | 2Rb+c` when `p∤E−1`. With `bc|pR` this is either bounded or `E−1|Up+V`, `1≤U,V≤C₀`. When `p|E−1`, instead `(E−1)/p | 2Rb+c` with `bc|R`, costing boundedly many p per E. In the affine case §9 as modified forces `E−1|U+V` for `i≤t`, hence bounded E. For larger i, `gcd(E−1,M)≤U+V`; after cancelling any common coefficient factors, (9) costs `≪_C w(E−1)/(E−1)` relative to `XV/M`, besides rounding, through i=T. Beyond T use `O_C(X/E+1)`. These are negligible as before. This proves both sign exclusions, and hence the extension. ∎
+
+The obstruction is local to these **positive-phase primary levels**. Neither §12 nor §8 forces any chain to exist. For a direct proof one would still have to secure the old word supply, use growing odd charges or leave these anchors entirely.
