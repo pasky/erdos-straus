@@ -1,5 +1,5 @@
 ## §0
-Result: A reciprocal Pell identity obstructs linked Type I and II shifts at the same prime, but genuine late hits of both kinds survive; power-scale pairs usually defeat even the combined quadratic-character and common-valuation screen below. Label: PROVED (scoped statements, rel. Weil, PNT, Mertens and for the interval step Dirichlet GRH as specified); EVIDENCE (single-lane replay)
+Result: The reciprocal Pell and common-valuation approaches fail; at a second prime above 10^17 an exact row-dependent test excludes both types in 758,472,020 late windows but explicit hits of both types survive elsewhere. Label: PROVED (scoped statements, rel. Weil, PNT, Mertens and for the interval step Dirichlet GRH as specified); EVIDENCE (single-lane replay)
 Scope: Standard integers, prime p in the six hard classes, no assumption of a visible witness. No counterexample, no global lower bound, no claim of exhaustively solving a large input.
 Review: none
 Triage: NULL
@@ -104,3 +104,95 @@ Replay from root: `ulimit -v 1000000; timeout 90 uv run --offline --no-project p
 **Screen and decision.** B1: the proposed nonlocal input was an exact Pell square, not merely a square class. B2 remains `r|vp+u` with modulus `4uv`. B3–6: no heuristic count of winners, pigeonhole or square transfer; q varying in §3 is used only to falsify *branch-level* exclusions, never to infer ES(p). This is not BM, signed transport or a relaxation argument. The starting caveat from `Z58_DISPROOF.md` §§2,4–5 is real: fixed square mimics leave a growing tail; exact reciprocal splitting does not fix that here.
 
 **Checkpoint.** Kill this projected-tree approach. Bridge: simultaneous misses in §1 (or full §4 exhaustion) at one prime. Gap: the residual exact factorization, even after both projections, with no practical large zero verifier yet. Falsifier: §2's actual long hits; in §3 even a prime hitting either target is compatible separately with the listed retained data. Next action if continuing: attack a genuinely row-dependent source of valuation data, e.g. extract complete factors of `vp+u` at primes of `a(u²+v²)−Buv` *after changing the pencil with the row*. For one fixed pencil these common primes already divide Z, so this is not new unless the union of the extracted supports escapes the common polylogarithmic list. Require a deterministic reduction of the entire §4 residual workload; abandon if it only increases the least gap.
+
+## 5. R2: a row-dependent exact test, not a common list
+
+I dropped choosing a new Pell pencil to *discover* the large factors of a given row: making its Z divisible by a desired factor already presupposes it. Instead try adapting the **inequality** to each denominator by its rational approximants, leaving a thin collection of exact norm checks. In this round use
+
+    p = 19·lcm(1,…,37) + 1 = 101515697684200801,    q = least nonresidue = 47.
+
+This is the first multiplier putting this square-mimic progression above `10^17` (a prime by the Lucas replay below). The aim is to price all the late losses at *this same p*, not infer their behavior from §3's other prime. The result is a negative decision: there are late splits of both types. The test can nevertheless certify simultaneous absences, not just small-denominator successes.
+
+### 5.1. Exact price of the two deep ends (PROVED rel. z84 Thms 1,3)
+
+Use a positive integer D, and write `D=e₀ h²` with e₀ squarefree; put `T=4e₀h`. The two **different** norm rows are
+
+| type | D in §1 | N | target for `r` dividing `N`, `r≤√N` |
+|---|---|---|---|
+| I | `ed²` | `p²+4D` | `r=k≡−p mod T` |
+| II | `ef²` | `1+4pD` | `r=A≡−1 mod T` |
+
+This is the squarefree consolidation of `GEOM_LATTICE` Thm 1(d), not a new parametrization. To see it exactly, use `m=p,1` respectively. The factors are `4ebd−p,4etd−p` in I and `4ebf−1,4etf−1` in II. If `e=e₀ g²` then multiply b,t and d or f by g, replacing e by e₀; all denominators stay unchanged. For `D<p` the target is a unit, so the complementary factor also meets it. Recover the possibly unnormalized b,t as `(r+m)/T,(N/r+m)/T` and d or f as h. The norm equations give actual triples by §1. Distinct r give distinct sorted triples: in I the first denominator gives k; in II the smaller p-multiple gives A. D itself equals `k y−p x` for sorted `(x,y,z)` in I, `yz/(p²x)` in II. Thus large k, small H, and hidden Type I are **not** to be conflated.
+
+For I, `D=(p+k)²/[4(kH−1)]` and `(e/p)=−1`. For II, `jA=p+4eb²≤2p+j`, so `D≤((A+1)/4)²≤((p+j)/(2j))²`. Consequently:
+
+* Checking `D≤B` covers every II split with `j≥p/(2√B−1)`.
+* It covers every I split with `k≥K, H≥J` if `KJ>1` and
+
+      max{ (p+K)²/[4(KJ−1)], 9p²/[4(2pJ−1)] } ≤ B.
+
+  Indeed `k≤2p` and the upper bound function with H replaced by J has no interior maximum (derivative sign `J(k−p)−2`). No assertion for k alone here.
+
+### 5.2. Factor-blind screen, then actual factors at the same p
+
+Before using any factor oracle on N, take characters with period dividing T, given by Kronecker symbols `(a/·)` for `a=−1`, also 2 if `8|T`, and `a=ℓ*=(−1)^((ℓ−1)/2)ℓ` for odd prime factors ℓ of T. On the whole N, then on its cofactor R after removing primes through 97 with **exact** multiplicities, try modular exponentiation/squaring to get `w²≡a mod R` (Tonelli–Shanks-style probes without assuming R prime). Require actual verification; failure conveys nothing. For any verified a, every divisor of R has symbol +1 by coprimality. Thus a divisor of N on target needs one divisor of `N/R` matching the target on **all** the verified characters. If `R=1` just test the class exactly. In I also discard `(e₀/p)=+1` before these tests. This uses actual roots mod the row, no prior hidden factor, no assumed symbol law about an unknown cofactor. The probe is weak: the majority of nonsign rows still require factorization. The separate inequality §6 does not require either a root or a factor at the k it excludes.
+
+**EVIDENCE (one lane, exact checks, replay §7)** at `B=1024`:
+
+| rows | sign | whole | after peeling | factored miss | hit rows | distinct triples |
+|---|---:|---:|---:|---:|---:|---:|
+| I | 726 | 7 | 7 | 267 | 17 | 22 |
+| II | 0 | 42 | 99 | 839 | 44 | 58 |
+
+These are **not** full ES counts. But the endpoint inequalities make the following two extrema *global* at this p:
+
+* I: largest `min(k,H)=2909854723889519`, at `D=201, k=4834471622790479` and H equal to that minimum. Three I triples have both `32k>p` and `100H>p`. The first hit row already has `D=q=47, k=5523` with huge H. The large-k risk is real even on a square mimic: `D=179` has `k=80421508219765859, H=574854328243439`.
+* II: largest `j=2159908461365975` at `D=24, A=47`. In particular none has `32j>p`.
+
+The replay checks the bounds of §5.1 with K,J equal to the displayed minimum and separately `⌊p/32⌋,⌊p/100⌋`, and with j equal to the displayed maximum. Thus unseen rows cannot change the maxima. To reconstruct any example use §5.1; `D=201` uses `h=1`, `D=24` uses `h=2`. No seed visibility assumed.
+
+## 6. Individual late k without a lower bound on H
+
+**Rational-approximant exclusion (PROVED, elementary given §5.1).** Use positive integers u,v; put `r=up−vk>0` (here r is a remainder, **not** a divisor). For a hypothetical I triple with `D>B` and `H≥J`, define `E=ed`. Then
+
+    E²=eD>qB,     d²=D/e≤(p+k)²/[4q(kJ−1)],
+    0 < ut−vb = (r b+u d)/k
+              < r(p+k)/(4k√(qB)) + u(p+k)/(2k√(q(kJ−1))).     (1)
+
+Use `kt=pb+d` and `b=(p+k)/(4E)`; the integral left side forces the last expression to exceed 1. This is an exact, row-dependent obstruction: choose u,v from the *input* and the gap only, not from a purported factor. In particular use `J=3` for free. For negative r, replacing r by its absolute value on the right works only if `ut≠vb`; in the equality case take both pairs primitive (and recompute r after reducing u,v) to get `(b,t)=(u,v)` and `d=−r` in the normalized convention, which needs a separate exact check. We use only positive r.
+
+**At the test p**, take `p/4<k<p`, `k≡3 mod 4`, `1≤r≤128`, `u≤v≤2^27`. With `J=3` the right side is at most
+
+    160/219 + (5/2)·2^27/(15·10^8) < 1
+
+since `√(qB)>219` and `√(47(3k−1))>15·10^8`. Therefore no I split on these k outside §5. The script checks for **all** I hits of §5 with `4k>p` that `−r/k mod p` has least positive representative `>2^27` for every such r; this is necessary for our exclusion because `v≡−r/k mod p` would be forced by the cone. II was already globally excluded here. Unlike the cheap common-valuation projection in §3, these are simultaneous exact misses at p regardless of the actual factors of X or Y.
+
+**EVIDENCE (exact C count, single lane).** Restrict r to 1 or a prime ≤128, and require `(r,v)=1`. For each such r,v the unique possible u is `r p⁻¹ + 3v mod 4v` in `[0,4v)` since `p≡1 (4)`. Accept exactly `v<4u≤4v` (equivalently `p/4<k<p` since `4r<p`). Then k is integral and 3 mod 4. There are no duplicates: the same k would imply `p(u₁v₂−u₂v₁)=r₁v₂−r₂v₁` with right side of magnitude <p, hence identical reduced fractions (any common factor of u,v divides r) and identical r. Counts at `v≤2^20,2^24,2^27` are `5,891,117; 94,750,602; 758,472,020` respectively. This is a count of **different gaps**, not a count of inputs. A gap here means a candidate *least* denominator, not an arbitrary denominator of a triple.
+
+**Height cost (PROVED, scoped to (1)).** Even allowing any positive r,u,v making the right side of (1) at most 1 on `p/4<k<p`, necessarily
+
+    r<2√(qB),    u<√(qpJ),    v<4u.
+
+If `qB<p²/4`, each `(v,r)` determines at most one k in the interval when `v<p` (solve `vk≡−r mod p`); if `4√(qpJ)≥p`, the trivial p bound suffices. So this exclusion covers at most `8q√(pBJ)` labels. Even allowing either sign and separate checks for equality costs only an absolute factor in this bound (for negative r, `v<4u+4|r|/p`); this is not a bound for arbitrary valuation tests. With J=3, B=1024 and our p the positive-r upper bound is below `6.7·10^12`, versus about `1.90·10^16` labels `3 mod 4` in the band. Even to *address* a positive proportion by (1) needs `BJ≫p/q²`; the screen has no mechanism to fill every gap at that price. Testing every D through B or H through J is not itself covered by the label-count upper bound. In particular a separate argument might route all putative solutions to far fewer than a positive proportion of labels.
+
+## 7. Replay and decision
+
+```
+ulimit -v 1000000
+timeout 90 uv run --offline --no-project python -B scripts/z101_obstruction_rows.py
+gcc -O3 -Wall -Wextra -Werror -o /tmp/z101-obstruction-cones-0019 scripts/z101_obstruction_cones.c
+timeout 180 /tmp/z101-obstruction-cones-0019
+```
+
+The first command after the limit reads `data/z101/obstruction/rows.json` (per-row cofactor lists and prime-minus-one lists only), verifies products, recursively proves primes by Lucas with trial-division leaves below 10000 (a base per distinct prime divisor of n−1 suffices), redoes root tests and divisor lists, and checks all resulting triples by rational arithmetic. Optional regeneration: `timeout 240 uv run --offline --no-project python -B scripts/z101_obstruction_rows.py --build` uses local SymPy as a factor finder only. Small independent controls within this lane: `D≤64` at 3361 agrees exactly with §4 (seven triples); the hidden 200041 triple is recovered at D=71. The C check counts by u modulo 4v, cross-checks via k modulo p (`k=−r/v mod p` in `[1,p)`; the integer `(vk+r)/p` is then ≤v since `r<p`), and directly tests the defining relation for accepted pairs at `v<5000`. No allocation proportional to p or V. No outside audit.
+
+| R2 screen | result |
+|---|---|
+| F1 odd squares | The least nonresidue q and the type-I sign bound `E²≥qD` use the prime setting; no mixed-solution claim. |
+| F2 numerator 8 | The two factorizations use numerator 4 and do not require even normalized e. No 8-success claim; §4 checks the 12 prime controls at numerator 4. |
+| F3 composites | The converse from arbitrary triples uses the prime type split; the 285 composites and 4545 are not covered by it. |
+| F4 known zeros | §4 checks both lists and R2 recovers both chart shapes at 3361 without assuming a star hit. |
+
+B1–6: the input is fixed. Exact classes of divisors of `p²+4D,1+4pD` remain, but only through a height selected by (1) and §5.1. No independence, omitted large factor, reflection, or multiplicity estimate stands in for a negative decision. All true hits on this input are fatal to disproof; no restricted miss is an ES failure.
+
+**Decision: pivot to a different lane.** A genuine counterexample still requires *every* gap ruled out, or the equivalent full dual-chart certificate. The row test can now remove large families of actual late splits at modest cost. But the same input has the exact deep hits above, and even with perfect suppression on `D≤B`, the rational inequality cannot cover the remaining band at this price. Making B and J large enough for the crude height test still gives no guarantee of covering gaps with a large one-sided approximation error. A retry would need a new way to force *every potential witness*, not most k, into the testable windows; neither more square-mimic primes nor a deeper fixed D run addresses that.
