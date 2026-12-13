@@ -174,6 +174,62 @@ def unpaid():
         print('exchange misses', p, q, w, v, sorted(tests))
 
 
+def transfer_control():
+    p, q, w, v = 41018041, 71, 154458, 24
+    ell, forms, qs = labels(p)
+    assert ell == 47 and (-1, -14079939) in forms and 14079939 % q == 0
+    assert q in qs and chi(p, v) == 1 and v <= w
+    s = 4*q*w-p
+    g = gcd(w*w, v)
+    e, r = v//g, w*w//g
+    t, rem = divmod(4*q*r+e, s)
+    c = t*w-r
+    assert not rem and (p*p+4*q*v) % s == 0
+    assert (s, e, r, t, c) == (2848031, 2, 1988106147, 198250, 28633192353)
+    assert 4*q*next(rows(p, q))[0]-p == 79
+    all_short = set()
+    for u in range(p//(4*q)+1, 2*p//(4*q)+1):
+        offset = 4*q*u-p
+        for y in range(offset-p*u % offset, u+1, offset):
+            if y == 2*gcd(y, u*u):
+                all_short.add((u, y))
+    assert all_short == {(w, v)}
+    def offsets(power, bound):
+        ds = [1]
+        for value in (s, c):
+            for a, j in factors(value):
+                # Any power >= bit_length(p) is too large, even at 2.
+                end = j*power+1 if power else p.bit_length()
+                ds = [d*a**k for d in ds for k in range(end) if d*a**k < p]
+        return {d*m for m in range(1, bound+1) for d in ds if d*m % 4 == 3 and d*m < p}
+
+    legal = offsets(1, 1)
+    bounded = offsets(1, 19)
+    unlimited = offsets(None, 1)
+    trials = set()
+    for f in bounded | unlimited:
+        x = (p+f)//4
+        # All e=2 trials, even allowing v>W: r must be odd and divide W².
+        for label in qs:
+            if x % label:
+                continue
+            budget = (x//label)**2
+            for divisor in divisors_square(x//label):
+                if divisor % 2 and (4*label*divisor+2) % f == 0:
+                    trials.add((label, f, 2*budget//divisor))
+        assert all((x+b) % f and (4*b+1) % f for b in divisors_square(x))
+        assert all((p+4*b) % f for b in divisors_square((f+1)//4))
+        if f <= 19:
+            y = (p*f+1)//4
+            assert all((y+b) % f for b in divisors_square(y))
+    assert trials == {(q, s, v)}
+    assert 1215 in offsets(2, 15)
+    x, b = (p+1215)//4, 374239182116
+    assert x*x % b == 0 and (4*b+1) % 1215 == 0
+    print('sC misses', p, q, sorted(legal), 'multiplier <=19', len(bounded),
+          'unlimited powers without multiplier', len(unlimited), 'e=2 closure', sorted(trials))
+
+
 def screens():
     for name in ('star_prime_zeros', 'gstar_zeros', 'r8_zeros_1e10'):
         path = Path('data/z58/screens') / (name+'.txt')
@@ -189,5 +245,6 @@ def screens():
 if __name__ == '__main__':
     screens()
     unpaid()
+    transfer_control()
     for prime in (3072001, 21079081, 718966609):
         adverse(prime)
