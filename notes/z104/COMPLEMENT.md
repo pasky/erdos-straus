@@ -1,7 +1,7 @@
 ## §0
-Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Label: PROVED (elementary; §4 also relative to Dirichlet, Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); EVIDENCE (finite tests)
+Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. The gap 8 pays 5569 forward; a separate complementary splitting pays 3361 and admits forced sign-compatible first roundings. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 least-nonresidue supply relative to Burgess, Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); EVIDENCE (other finite tests)
 Scope: Sufficient construction at fixed input, not a proof of supply at every prime, not an implication from Chen or Goldbach.
-Review: none
+Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); none §§7–8
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -56,7 +56,7 @@ are positive integers with 4efij=pf+i+j, by expansion of XY. The actual denomina
 
 Indeed these are the two general positive solutions of the Bezout equations, and expansion gives ab−cd=1+h+l. So no congruence or factorization of the last line automatically follows from Chen supply. The tied test remaining is *exactly* landing on p, not just achieving the correct sign of (1). With h fixed, the slope in l is 4md−B=FG X.
 
-**Initial falsifier.** `scripts/z104_complement.py` with r,s≤12, C,D≤61 and h,l≤6 hits no (★)-zero prime from the screen, but does hit 801 (a composite (★)-zero) with (F,C,G,D)=(9,1,5,1), (a,b,c,d)=(9,23,51,4), u=4,v=1, giving (229,1602,366858). This is only a box test.
+**Initial falsifier.** `scripts/z104_complement.py` with r,s≤12, C,D≤61 and h,l≤6 hits no (★)-zero prime from the screen, but does hit 801 (a composite (★)-zero) with (F,C,G,D)=(9,1,5,1), (a,b,c,d)=(9,23,51,4), u=4,v=1, (h,l)=(0,2), giving (229,1602,366858). This is only a box test.
 
 ## 3. Remove the cutoffs
 
@@ -66,7 +66,7 @@ Let T=max(m,n). At h=l=0, nc₀+md₀=mn−1. Hence
 
 using 1≤d₀≤n−1 and n≥5; likewise >4n/5−1. As B<√(ABuv)≤T, the base value p₀=4c₀d₀−B exceeds 2T−4. The two linear coefficients in (5) are positive: for example nc₀=mb₀−1≥m−1 and nc₀≥n. So the same bound holds for every h,l. This makes (5) falsifiable with no external height cutoff. In particular at fixed p it is **not** legitimate to invoke Dirichlet to supply auxiliary primes of unbounded height.
 
-Replay: `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z104_complement.py`. The second test `sweep` checks 27151 coefficient/leftover choices with T≤11966. It runs C,D odd through √11966, s in the class −1/D mod C with C(C+4s) in range, r=(1+sD)/C, then u,v bounded by m,n. For each target it suffices to run the smaller of h,l up to √((p−p₀)/(4mn)) and solve the remaining linear equation exactly. **No hit** at 409,577,3361,5569,9601,23929 in this nondegenerate construction. In particular 3361 is a hard prime, so the positive r,s proposal with (2),(4) cannot by itself work at every hard p. No test of arbitrary decompositions of 4/p. One Python engine, no independent check.
+Replay: `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z104_complement.py`. The second test `sweep` checks 27151 coefficient/leftover choices with T≤11966. It runs C,D odd through √11966, s in the class −1/D mod C with C(C+4s) in range, r=(1+sD)/C, then u,v bounded by m,n. For each target it suffices to run the smaller of h,l up to √((p−p₀)/(4mn)) and solve the remaining linear equation exactly. **No hit** at 409,577,3361,5569,9601,23929 in this nondegenerate construction. In particular 3361 is a hard prime, so the positive r,s proposal with (2),(4) cannot by itself work at every hard p. No test of arbitrary decompositions of 4/p. Python engine plus independent Opus divisor-engine confirmation of the six misses, not an independent replay of the base count.
 
 ## 4. Can both sides actually be spent independently?
 
@@ -114,7 +114,7 @@ Then an−md=bm−nc=H and
 
     (4md−BH)(4nc−BH)=4mnp+ABH².
 
-Allow arbitrary positive divisors of the two factors, with product ABH², by which to divide them, asking that the two quotients be 4ef i−1 and 4ef j−1 with ef²=mn/(ABH²). This is a fixed product normalization, **not** arbitrary refactorization of the quotient product. Then H divides both m and n.
+Allow arbitrary positive divisors of the two factors, with product ABH², by which to divide them, asking that the two quotients be 4ef i−1 and 4ef j−1 with ef²=mn/(ABH²). This is a fixed product normalization, **not** arbitrary refactorization of the quotient product. Then H=gcd(m,n).
 
 Indeed remove gcd(m,n) from m,n,H and multiply g accordingly; the new m,n are coprime, and integrality ABH²|mn persists. If ℓ^w exactly divides H with w≥1, say ℓ^{2w}|m, then ℓ^w divides both a and c by the two determinant equations, so ℓ^w|p. Thus either H=1 or H=p. In the latter case exchange a,b and c,d if needed, so a=p a′, c=p c′. Then
 
@@ -124,10 +124,71 @@ Consequently m=p(a′+c′)/g≤p(B+3)/2 and n=(b+d)/g≤(B+3)/2. This contradic
 
 For **H=1** the allocation is forced. By AB|mn, (A,B)=(m,n)=1, split A=FC and B=GD with CG|m and FD|n (each prime power of AB goes to its unique side). Then FG must be taken from 4md−B and CD from 4nc−B: e.g. every prime of G divides m and B so is absent from 4nc−B=4bm−A, and similarly for the other three. To give −1 mod 4 the quotients require F≡D and G≡C mod 4 by (3)'s undivided identities. Therefore (2)–(4) are necessary here. If s=0 then r=C=G=1, F=D+4 and u=m=1. Hence d=an−1, t=a+c and p=4v(Da)(Fc)−Da−Fc is on (★). The case r=0 is equivalent by exchange. For nonzero r,s their signs must agree and swapping sends (r,s) to (−s,−r). Thus at the hard prime 5569 (529 mod 840), an (★)-zero in the supplied screen, the §3 result excludes every such H=1 allocation.
 
-**Unrestricted H check at 5569 (EVIDENCE, exact single engine).** Common scaling could allow a *different* allocation: inflating m,n,H requires H|t, and can transfer divisors between the two reduced factors. So the preceding H=1 miss by itself is not enough. Instead `any_transfer` even drops the allocation test initially and asks if the reduced m,n admit the correct product **at all**.
+**Unrestricted H check at 5569 (CERTIFIED, `any_transfer` plus independent Opus divisor engine, which includes m=1 without using the (★) screen; review §2).** Common scaling could allow a *different* allocation: inflating m,n,H requires H|t, and can transfer divisors between the two reduced factors. So the preceding H=1 miss by itself is not enough. Instead `any_transfer` even drops the allocation test initially and asks if the reduced m,n admit the correct product **at all**.
 
 1. Enumerate the possible E=ef² from actual Type II pairs. In 4efij=pf+i+j put x=eij, k=4x−p. Then k≤i+j≤x+1, so k≤(p+4)/3, k≡3 mod 4. In particular x<p. A common factor γ=gcd(i,j) divides f, so replacing (i,j,e,f) by (i/γ,j/γ,eγ²,f/γ) preserves E and both factors. Run coprime ij|x with k|i+j. At 5569 there are 20 ordered pairs with E in {4,24,25,40,50,64,150,648,1025,1224}.
 2. Normalize m,n as above, so mn=E B(B+4), and exchange to m≤n since all ordered pairs are allowed. If m=1, then d=an−1, t=a+c, p=4E(Ba)(Ac)−Ac−Ba, impossible by (★). Otherwise m,n≥2. The same inverse parameterization (5) holds independent of any coefficient splitting. With 2 instead of 5 as the minimum, c₀d₀>T/2−1 for T=max(m,n), by the argument of §3. Since B<T and both slopes are positive, T<p+4.
 3. For each E the engine loops all odd B with E B(B+4)≤(p+4)², then all coprime factor pairs in that range, h through (p−p₀)/(4nc₀−B), and solves linearly for l. **Zero** choices even before testing the allocation (`raw=0`). Thus this specific target fails also with arbitrary common scaling, even if the remaining product after division were freely refactored. This is not a failure of ordinary ES.
 
-**Decision.** Retire the unit determinant with gap four as a universal route. A different next test would allow A−B=4K and K>1 coprime to p; the payment becomes ABH²|Kmn. Check whether K can support prime powers of H not dividing both m,n while still paying 5569, rather than doing more searches on (5).
+**Decision.** Retire the gap-four unit determinant with B>0 and fixed divisor product ABH² as a universal route. With A>0>B one gets 4mnp−|AB|H², not the positive constant for this normalization. A different next test would allow A−B=4K and K>1 coprime to p; the payment becomes ABH²|Kmn. Check whether K can support prime powers of H not dividing both m,n while still paying 5569, rather than doing more searches on (5).
+
+## 7. R1b: the extra factor does pay 5569
+
+**Forward test, no ES list.** Work with A=B+4K, K≥2, (K,p)=1 and B positive odd. Set B=1,K=2,m=2,n=9. Take a₀=1,d₀=4,c₀=1 as in (5), and l=0. The output progression is p=31+71h, so at **5569** set h=78. This gives
+
+    p=9·1·706−157·5,    (a,b,c,d)=(157,5,1,706),   t=79.
+    X=(8md−1)/9=1255, Y=8nc−1=71, E=4, q=2.
+    4/5569=1/1413+1/1748666+1/100242.
+
+This is not an acquisition of a new prime by a counting theorem: the progression is soluble by the ordinary Type II divisor criterion (71|p+324). The advance over §6 is a direct hit from varying the gap, at the same target. In general with m=K, n=A=B+4K for B=1, c=1, the divisibility m|A c+1 forces K|2, so the small success does not generalize this way.
+
+**What K supplies.** In §6's common-divisor version, integrality now means ABH²|Kmn. Still remove gcd(m,n) from m,n,H first. A common prime of K,H divides p=4Kcd−BHg and hence is impossible. Thus H=1 or p as in §6; if H=p then (with a,c divisible by p) the bounds on m,n are now p(A+B+2)/(4K), (A+B+2)/(4K). They still contradict Kmn≥ABp²: (A+B+2)²<16KABp for K≥2, B≥1 and p≥5 (expand). So the common scaling does not explain the extra win. Rather K permits a **new leftover m** even in the degeneracy of §6.
+
+After reduction AB|mn, since (AB,K)=1 by p=Acd−Bab. Factor m=CG u, n=FD v as in §6. The forced base pair (before any transfer) is
+
+    X=(4Kmd−B)/(FG), Y=(4Knc−B)/(CD), XY=4Ep+1, E=Kuv.
+
+Here F X=4K C u d−D, G X=4K D v a−C, so again require F=D+4r, G=C+4s. Equations (3) now have K on the leading terms and rC−sD=K. The exact test for this base pair becomes Ku|r² and Kv|s²: this is E|x² for x=(X+1)/4, since F,G are units at K and lcm(Ku,Kv)=E. In the example F=9, C=G=D=1, r=2,s=0, u=2,v=1. It is the allowance u|K instead of u=1 at s=0 that pays.
+
+**Exhaustion of the challenge.** For reduced m,n≥2 let T=max(m,n). As in §6, now c₀d₀≥(T−1)/2, so p≥(2K−1)T−2K, T²≥4K+1. Both slopes in the two-shift expression are positive. Thus K<p, and one can stop at the first failing T bound. With m=1, the calculation in §6 gives (★) with E=Kn/(AB), so it cannot matter on an (★)-zero. In `scripts/z104_complement_gap.py` enumerate K,B as bounded, J=gcd(m,AB), L=AB/J, then coprime multiples m,n of J,L respectively, 2≤m<n. Solve linearly for l after h. This loop does **not** preselect E or any answer at p.
+
+For arbitrary common scaling, the reduced X,Y can be replaced only by Xα/β, Yβ/α with coprime α|gcd(Y,t), β|gcd(X,t): the new factors divide t FG X, t CD Y respectively, and (Y,FG)=(X,CD)=1 by the same forced-allocation congruences as in §6. Conversely these moves are available by choosing g=1 before reduction. Test (Xα/β+1)² divisible by 16E, which encodes both Xα/β≡−1 mod 4 and the square budget. Reconstruct actual denominators as in §2.
+
+At 5569 the loop sees 792084 bases, 13 raw representations, and **only** the hit above. At 577 and 9601 it sees one and seven raw representations respectively and no payment; both are (★)-zeros. At 3361 no hit in the m,n≥2 search (no exclusion for m=1). Single-engine EVIDENCE. Thus the exact-input step has not been solved for all hard primes. The F1–2 reasons are unchanged; in fact Y=71 gives 8|Y+1 but 16∤Y+1, and the first denominator 1413 is odd. F3–4: this is a prime construction, no assertion on composites, and the misses are scoped to this route.
+
+## 8. R1b pivot: split both summands of the exact square defect
+
+Discard the coefficient gap. Take **any** complementary pair of positive integers r+s=p. There is a square excess
+
+    1/r+1/s = 4/p + (r−s)²/(prs).
+
+Split each reciprocal *before* removing the excess: retain x=r+d and y=s+e for d|r², e|s² positive. Thus e.g. 1/r=1/x+1/(rx/d). Try to leave exactly 1/(pZ) by subtracting the excess from the two unused reciprocals. Unlike `notes/z94/STANDARD.md` §§5–6 the two donors use complementary parts of p, not a perturbation with a common auxiliary denominator. Unlike `notes/z96/CONV.md` §5 the two shifts are independent; I use its first-sum test. Write
+
+    S=x+y=p+C, C=d+e, w=x−y, D=4xy−pS=CS−w².
+
+With p∤xy the exact test is D>0, D|S **and S/D≡3 mod 4**, since Z=xy/D=(p S/D+1)/4. No inference from the signed defect alone. Exchange so x≥y. Then 2x>p; D≤S≤2x<4x−p, so y must equal ⌊px/(4x−p)⌋+1. This gives a direct one-sided search: enumerate r and d, recover y and check e|s² and the exact payment. There is no input list of triples or Type I solutions.
+
+* At 3361, r=1975,s=1386,d=79,e=36 give (2054,1422,31065723); at 5569 there are two pairs, including r=3403,s=2166,d=41,e=171 giving (3444,2337,364413084).
+* The full two-donor rule misses 409,577,9601, even though §7 covers 409. Thus some new freedom is essential. Replay both §§7–8: `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z104_complement_gap.py`. EVIDENCE, one engine, no independent check. At 5569 the first donor pair retained an odd y, so there is no doubling law for 8. As this is Type I on primes, F1 is the Type I obstruction at squares, not the square-excess identity; F3 composite extension is not used.
+
+**What can actually be forced at arbitrary large p.** At every sufficiently large hard prime choose an odd prime nonresidue R≤p^.16 (e.g. the least one by Burgess). We can force both donor factorizations with **d∈{1,3}, d|r and e|s**, the two first roundings, the correct quadratic sign and parity, and exact gcd(D,S)=gcd(xy,S)=R. This is a partial result only: the missing payment is D=R. The difference from `CONV` §7 is the simultaneous complementary splitting, not a better rounding estimate. Here x,y∼p/2, rather than one near 3p/8.
+
+Fix ε=1/100 and d=1 unless R|p+1, in which case take d=3. Thus R∤p+d. Choose S=p+C≡3R mod 4R, d<C≪R p^ε, with L=S/R prime to R and e=C−d prime to p+d. When d=3, impose also C≡1 mod 3 so 3∤eS (p≡1 mod 3, R>7). Take the first ⌈p^ε⌉ candidates C>d in the indicated progression. The prime 2 is automatic; exclude one index class at each odd prime of p+d and one at R. When d=3 the step also contains 3, but then 3∤p+d. Inclusion-exclusion gives main term p^{ε−o(1)} and error p^{o(1)} by the divisor bound. Then e is prime to S, since S−e=p+d.
+
+Choose w=R z strictly below √(CS), with z≡L mod 2e, z≡−L mod d and gcd(z,L)=1. The same inclusion-exclusion on the nearest ⌈p^ε⌉ consecutive candidates in this progression gives distance O(Re p^ε); here (2ed,L)=1. Then x=(S+w)/2, y=(S−w)/2, r=x−d, s=y−e are positive, r+s=p, d|r and e|s. We have gcd(w,S)=R and gcd(R,L)=1, so gcd(D,S)=gcd(xy,S)=R since S is odd. Also
+
+    0<D≪√(Cp) R e p^ε≪√p R^(5/2) p^(7ε/2)=o(p),
+    D/R=C L−R z²≡1 mod 4.
+
+Thus D<4x−p and D<S, giving both first roundings (for fixed x, and for fixed w since (S−1)(S−1−p)−w²=D−2S+p+1<0). The sign R is admissible for Type I with content R. Unlike a count of sign-compatible parameters this directly constructs integral x,y and both auxiliary splits at the given p. However (8.1) of `CONV` §8 also applies here: at payment, R(1+|p−(4x−p)|)≪√p R^{3/2}p^{ε/2}, power-smaller than p. Hence that narrow construction cannot itself give all large primes. The exact menu above is not restricted to this strip.
+
+**A different release of the constraint, keeping p exact.** Choose L≥1 before the split, r+s=Lp and again d|r², e|s². Retain x=(r+d)/L, y=(s+e)/L integral, hence the identical D test; the donors now come from L/r+L/s. This divides neither an ES answer at Lp nor a presumed smaller-input answer. At the three misses above, the following L were selected by experimenting on exact Type I pairs, then replayed by the forward split loop (no claim of prediction or minimality):
+
+    p     L   r      s      d      e     actual denominators
+    409   2   525    293    147    1     336,147,961968
+    577   5   1900   985    625    25    505,202,582770
+    9601  7   43428  23779  13552  49    8140,3404,898749610
+
+In fact *every* paid Type I pair x≥y, p hard, occurs if L is unrestricted. Here C=x+y−p>0 by 4xy≤S²; y<p (otherwise 1/x+1/y+1/(pZ)≤3/p), and y>1. For C≥2 put L=C−1, d=L², e=L, r=Lx−d, s=Ly−e. Then r=L(p−y+1)>0, s>0, d|r² and e|s². For C=1 take L=2,d=e=1. These automatic lifts and all their multiples do not help *find* a paid pair. In particular high multiplicity from scaling alone is not a way around B3.
+
+**Decision / next sharp test.** Neither §7 nor the unscaled complementary split forces a solution at every hard p. A next test for a forced exit is L prime with **one** shift L², the pattern at 577 and 9601. For e=L² take L<r₀<p, r=Lr₀, s=L(p−r₀): choose u|Lr₀² and put d=Lu, x=r₀+u>p/2, y=p−r₀+L, requiring p∤xy. This removes the donor integrality test completely; still require D|S and S/D≡3 mod 4 with D>0. Try to force this via a choice of L *after* r₀,u, not by an ES witness. The decisive gap is that y is already fixed by first rounding, so L cannot simply be supplied from a progression. No argument here enters the CLAIMED regime.
