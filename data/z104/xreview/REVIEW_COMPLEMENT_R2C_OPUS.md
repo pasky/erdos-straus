@@ -106,3 +106,39 @@ an error.
 * The §21 log-power bookkeeping in full (§4).
 * §19's adaptive-frame reduction ("common factors of b,c removed") was checked by algebra only.
 * No literature search.
+
+## Addendum (22:3x UTC): by-hand check of the §21 log-power bookkeeping
+
+Done by hand, with no replays. **Result: the log-power clause is correct. The §4 "sketch-level" caveat and optional
+edit 1 are withdrawn.**
+
+* **Population bound.** For fixed (B, e, l, T):
+  - m₀ | B² + 4eT² gives ≤ τ(d²)·τ(u²+4ev²) choices (with B = du, |T| = dv, d = gcd(B,|T|), τ submultiplicative);
+  - c has ≤ gcd(B,T) = d choices;
+  - (24) gives l ≤ R/(d²uve), which also forces d ≤ √R and u, v, e ≤ R;
+  - the product reproduces R·Σ_d τ(d²)/d · Σ τ(u²+4ev²)/(uve), with a factor 2 for the sign of T ✓.
+  Σ_{d≤√R} τ(d)²/d is a log-power ✓.
+* **Dyadic boxes.**
+  - There are O(log³R) boxes. The long variable is the one with the largest endpoint, and its range [M/2, M] has
+    length ≍ M ✓.
+  - w ≤ M² + 4M³ ≤ 5M³ ✓.
+  - Content: 1 for long u; gcd(4e, u²) for long v; gcd(4v², u²) for long e. Each has τ bounded by powers of the τ of
+    the short variables ✓.
+  - For each h ≤ M, #{t ≤ M : h | P(t)} ≤ 2Mρ(h)/h ✓.
+* **Block packing.** Since 5M³ < M⁴ for M ≥ 5, at most 3 prime factors exceed M (the note says "four"; harmless).
+  Greedy blocks of small primes, with adjacent pairs of product > M, number ≤ 7 (the note says nine; harmless).
+  Submultiplicativity needs no coprimality. Hence τ(w) ≤ 8·max τ(block)^9 ≤ 8·Σ_{h|w,h≤M} τ(h)^9 ✓.
+* **Root count.**
+  - If a prime of h divides A₁, then primitivity gives no root ✓.
+  - Otherwise the square roots of a = −A₂/A₁ mod ℓ^k number ≤ 2 (≤ 4 at ℓ = 2) when ℓ ∤ a, and ≤ 2·ℓ^{⌊s/2⌋} when
+    ℓ^s ‖ a.
+  - Hence ρ(h) ≤ 2τ(h)·√gcd(h, A₂), with the gcd unchanged because A₁ is a unit ✓.
+* **Moment bound.**
+  Σ_{h≤M} τ(h)^10·√gcd(h,A₂)/h ≤ Σ_{r|A₂} τ(r)^10·r^{−1/2}·Σ_{j≤M} τ(j)^10/j ≪ τ(A₂)^{11}·log^{O(1)}(2M) ✓.
+  Averaging τ(A₂)^{O(1)} and τ(content)^{O(1)} over the two short variables uses Σ_{n≤H} τ(n)^K ≪ H·log^{O(1)}H ✓.
+  The harmonic box weight 1/(uve) ≍ 1/(U·V·E′) then gives O(log^{O(1)}) per box ✓.
+* **Conclusion.** The bound ≪ (N/J)·log^A(2N) holds with an absolute A (enormous, as is standard: of order 2^{10}).
+
+**Remaining gaps:** none substantive. The cosmetic edits are: "at most three" large primes, "≤ 7 blocks", and the
+sentence "the divisor count of the content and of A₂ are bounded …" should read "is". The §21 label "PROVED
+(elementary)" is warranted.
