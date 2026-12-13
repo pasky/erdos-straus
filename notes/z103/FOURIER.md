@@ -1,6 +1,6 @@
 ## §0
 
-Result: A hard prime passes both proper leakage systems separately but violates their joint spectral bound for every pair of measures (§7); there are such charged subboxes of unbounded dimension (§8).  Label: PROVED (finite Fourier analysis, Dirichlet for realising families, Sion for optional dual formula)
+Result: Two hard-prime examples separate the proper systems jointly (§7), then separate simultaneous from individual translated overlaps with even projective size (§§9–10), with unbounded charged-box analogues.  Label: PROVED (finite Fourier analysis, Dirichlet for realising families, Sion for optional dual formula)
 Scope: One actual window or specified pair of windows at a fixed prime. No assertion that some window separates at every prime, no new uniform ES coverage.
 Review: §§1–6 at aef5b53c2 cross-lab ACCEPT (Claude Opus, `70ac7b4b0:data/z103/xreview/REVIEW_FOURIER_OPUS.md`, scope there; optional clarifications applied). §§7 onward: none.
 Triage: METHOD-CX
@@ -173,3 +173,65 @@ If moreover the lower proper tests pass and C<L, this already requires a **unita
     affinity² ≤ ν(inflated) ≤ (Σ_q |n_q| √r_q)²/(2D′).
 
 Indeed ‖1−χ′(q)‖²≤2r_q/D′ by (1), and the word contributes 4 at each inflated character. If any used r_q is positive the displayed budget is at least 1/(2D′). To contradict (3) by **this bound alone**, one therefore needs D<8τ(j)²/e with j=(m−1)/4, since 2|R|−W≤|R|≤2τ(j). This also holds for the aligned subboxes above (C|j). In particular **D≤17**. To see the absolute constant, τ(j)^5/j²≤16·(32/9)·(32/25): on prime powers the only local maxima exceeding one are at 2³,3,5 by the ratio of successive terms. Likewise φ(m)^5/m⁴≥32/81 for odd m, with loss only at 3. Since e≥φ(m) and m>4j we obtain (8τ(j)²/e)^5<1073741824/625<18^5. This does not lower-bound the attainable affinity, or limit stronger dual certificates using the distribution within the inflated modes.
+
+## 9. R2b — one cross spectrum, several translations (PROVED)
+
+**A matrix test.** Keep the projection of §5, using boxes L,L′ with L′≡L (t). For s in G let
+
+    Z(s) = ½ Σ_{g∈G′} f(π(g)s) f′(g) = √(eDD′) Σ_{χ odd} ηχ χ(s).
+
+Plancherel gives **one** η for all shifts. For every odd χ the matrix with diagonal μχ, ν_{Iχ} and off-diagonal ηχ and its conjugate is PSD: take the outer product of the two normalized Fourier amplitudes, with ν the upper probability. We relax rank one to PSD. Conjugate frequencies are paired. Also Z(s)=Z(1/s) by complementing in both boxes. A shift imposes the lower bound 2r_s−W_s whenever W_s projective upper classes contribute and r_s of them are forced to align in sign. For example take C=gcd(L,L′). If v|L/C and s=v mod t satisfies s²=1 then every class of R from §5 aligns: d|C maps to vd and L′/d maps to L/(vd) after reduction. This uses actual paid occurrences. If R fills the upper support then Z(s)=D′ exactly.
+
+For nonnegative weights summing to one on the selected shifts set F(χ)=Σ w_s χ(s). Matrix positivity and Cauchy give
+
+    (Σ w_s (2r_s−W_s))₊² ≤ eDD′ Σ ν_{Iχ}|F(χ)|².             (6)
+
+Here is a useful **additional arithmetic constraint** not imposed on arbitrary local PSD measures. If the upper projective divisor map is injective, then
+
+    eD′ ν_{Iχ} = |P(χ)|²/h,      P(χ)=∏_{q^b∥L′} Σ_{i=0}^b χ(q)^i.
+
+Indeed every upper divisor appears once in its positive lift. No lower support or orientation information is needed for this identity. In (6) only the one weighted second moment is needed; in particular this is a necessary mixed test with upper energy supplied, **not** a claim that the original proper-block inequalities alone determine ν. Define E=Σ |F P|²/h. The sufficient test (Σ w_s (2r_s−W_s))₊²>τ(L)E needs **no D at all**. Below we even replace W_s by D′ in this forcing step.
+
+**Actual two-shift example.** Use the two whole A rows
+
+    p = 22071059353921 ≡ 361 (840),     t = 355,    t′ = 1063330435 = 2995297 t,
+    L = a c v b,   L′ = a c q,    (a,c,v,b,q) = (41,761,569,310801,176854289).
+
+These are primes p,a,c,v,b,q. Write x=91, y=214 modulo 355. They have orders 7 and 2, and −1 is outside ⟨x,y⟩. The residues are
+
+    (a,c,v,b,q) = (−y x^(−2), −y x, y, −y x⁴, −x⁴).
+
+The upper projective map is injective. C=ac and R fills all eight classes. **Both shifts 1,y therefore need Z=8.** Give them equal weights, so only χ(y)=+1 survives. For z=χ(x), on this sector |P|=|(1−z)(1−z²)(1−z⁴)|, using inversion for the a factor. The square is 7 for z≠1, since ±1,±2,±4 exhaust the nonzero exponents, and zero otherwise. The 14 choices of χ(y),z have equal multiplicity on the odd characters (character extension, or orthogonality). Thus E=6·7/14=3. But 16·3<8². This separates from **every** lower probability, even dropping its local conditions. It is not a zero of the upper inflated mass: the upper singletons are not saturated and E>0. This computation uses only factor phases on seven projected modes, not a comparison of full and projective support sizes.
+
+**Why simultaneous? Exact primal witnesses for the separate tests.** The lower projected support has D=14, even. After inverting a the three non-v generators have exponents 1,2,4, each with tag −y. Their binary sums cover all of ⟨x⟩ and v supplies both y-layers. Every proper block projects injectively (without v the two endpoint tags differ), and all isolated counts on nonempty blocks vanish. The upper is a genuine miss. Use its true ν throughout. The following lower μ passes *all* proper PSD tests with leakage. Give its moments at y^i x^j for i=0,1 and j=0,1,2,3 by the array
+
+    (1/11) [ 11   2   0  −3 ]
+           [  4  −2  −2  −2 ].
+
+Use symmetry in j, Fourier inversion on the group of order 14 and uniform splitting within each frequency fibre. If p_{ε,j} is the resulting probability for χ(y)=ε, z=exp(2πij/7), then p_{ε,j} is the sum of the two rows (second multiplied by ε), with column weights 1 and 2cos(2πlj/7) for columns l=1,2,3, divided by 14. They are positive; uniform splitting among ten lifts respects the cap 14/140. Each of the two translations **separately** has maximum Z, under the cross PSD constraint with these same marginals,
+
+    Σ_{ε,j} √p_{ε,j} · |(1−ε z)(1−ε z²)(1−z⁴)| > 8.18.
+
+This follows from the normalization above by matching each cross phase to the selected shift (real signs here). Scale down to attain 8. The same η cannot do both by (6). In particular (3) passes, even with exact upper ν, and odd-size complementation cannot account for this separation.
+
+Exact replay `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z103_fourier_mixed.py)`, output `data/z103/fourier/mixed.txt`. One engine, no independent review: Lucas + trial, all 15 lower proper matrices by rational Schur complements, spectral masses and scalar lower bound by the §6 rational cosine enclosures, rounding square roots down with integer square root. The upper pass uses projective injectivity, not numerical optimization.
+
+## 10. R2b — simultaneous obstruction invisible on all short translations (PROVED)
+
+There is an unbounded-size version of §9. Take k≥3 and replace y by the product of k independent positive-Jacobi involutions y_i in G, independent also of −1 and x of order 7. For example take t=43 times k distinct primes 1 mod 4, with x supported at 43 and each y_i equal to −1 at just the corresponding extra prime. Let Y=⟨y_i⟩. Use the same three lower residues a,c,b as in §9, and replace v by the product of k primes v_i reducing to y_i. Take L=acbv and L′=acq with q reducing to −x⁴. All actual prime factors can be chosen distinct >7 by Dirichlet: choose the lower primes first; take m prime 1 mod 4ac larger than t and 2ac(ac+1), additionally require q≡ac+1 mod m. The eight upper divisors project injectively already modulo m up to sign. As in §8 choose p≡1 (840), p≡−t mod L, p≡−mt mod L′ by CRT and Dirichlet. Both paid subboxes have the same product modulo t. This makes no assertion about the other factors at either level.
+
+Then D=7·2^k, again even. All proper subcubes are injective: if all three x-axes are present the only possible x collision is between the empty and full choices, whose y-tags differ by the product of **all** y_i. Thus the complement of any nonempty proper block is also injective and leakage isolation vanishes. Every s in Y is a paid shift requiring Z(s)=8. Averaging over the two shifts 1,y still gives E=3, which no longer suffices. Instead use the uniform average over **all** of Y, giving E=6/2^k and τ(L)E=48.
+
+**Short-shift feasibility.** For all s involving strictly fewer than k/2 of the y_i, there is a *single* common η attaining all their required values 8 with proper local measures and exact upper ν. Let H(s) be +1 there, −1 on their translates by y, zero on the middle layer. Its character expansion H=Σ h_ρ ρ on Y has support on ρ(y)=−1, with 0<Σ h_ρ²≤1. Lift the §9 lower measure from (ε,z) to (ρ,z), ε=ρ(y), by these rules, then split uniformly on lifts:
+
+1. ε=+1 goes to the trivial ρ.
+2. ε=−1, z=1 has mass β=17/154 from the array. Split this equally over the k individual coordinate characters.
+3. ε=−1, z≠1 splits proportionally to h_ρ².
+
+The cap holds because there are D frequency fibres of equal size. To check a block with l involution axes and b₀ of the three other axes, restrict to characters trivial on the l selected involutions, discarding a PSD contribution. Their Gram has an all-ones tensor factor on these l axes; the remaining unnormalized Gram must dominate 8/(7·2^{l+b₀}) times J. If l=0 this is exactly §9. If l≥1 and b₀<3, retain just rule 1: the §9 test including v projected onto its constant direction gives precisely the required bound at l=1, hence also for larger l. If b₀=3 then l<k. Rule 2 contributes β(k−l)/k times J since those surviving characters take value +1 on all three marked axes. This suffices since 2^l(k−l)/k≥4/3 and β≥3/28.
+
+Finally lift the §9 cross coefficients that attain Z(1)=8. Equivalently work with their sums over frequency fibres including the √(eDD′) normalization. A fibre at (ρ,z) has available absolute coefficient √p_{ρ,z} |P(ρ,z)| as in §9. Keep the ε=+ part on the trivial character; the ε=− part at z=1 vanishes because P=0. For the other ε=− coefficients multiply each by h_ρ. This is within the available size by rule 3 and Parseval. Split uniformly within each fibre. The resulting Z on Y is the old plus contribution plus H(s) times the old minus contribution, hence equals 8 on the whole short ball. The claim concerns the stated translated-overlap relaxation, not the existence of an actual lower f or feasibility with additional constraints on its Fourier phases.
+
+**Sharp cost and hostile check.** For any weights on Y, E=6Σ w_s². Indeed for either ε the average |P|² over z is 6: after replacing the inverted factor by its inverse inside the absolute value, the polynomial (1−ε z)(1−ε z²)(1−z⁴) has its two extreme terms cancel mod z⁷−1, leaving six distinct coefficients ±1. Apply Parseval on Y. Thus the τ(L) version of (6) requires support **strictly larger than 3·2^k/4**, and (6) itself requires more than 21·2^k/32. This is a cost for the specified averaging certificate, not an optimality claim over all PSD duals.
+
+Conversely, on the uniform average F projects to the characters trivial on Y, and FP is exactly the *lower* divisor polynomial divided by 2^k: on that sector q and b have the same phase, off it one of the v_i factors vanishes. Thus this instance of the mixed bound reduces to a single-window signed energy inequality after the product is collapsed. It is not a new supply theorem. Also L/a≡−a here, so one can exhibit a pair in hindsight. The test itself needs neither a chosen a nor the lower orientation table: take the common factor C, admissible involution translations and the seven-mode calculation. The examples distinguish the PSD relaxations even with actual known labels and even D; they do not prove this test is easier than a direct search. A sharper next test would have to survive removing this compression, e.g. by using genuinely private upper factors and paying for uncontrolled projected overlaps.
