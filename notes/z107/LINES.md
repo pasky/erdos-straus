@@ -2,10 +2,10 @@
 
 ## 0. Checkpoint
 
-Result: At every hard prime one can prescribe an index line and generate the corresponding order by a trace-one pair, but all generating pairs are confined to one plane, sometimes without any orthogonal exit even after arbitrary separation. Label: PROVED (rel. standard quaternion discriminant and ramification facts, Dirichlet)
-Scope: Ordinary primes in the six Mordell classes. No supply theorem or ES claim.
-Review: none
-Triage: METHOD-CX
+Result: All trace-one generating pairs of the constructed order O stay in one plane; allowing square-index suborders can turn out of that plane and give genuine integral exits, but ≍ X/(log X)^{3/2} hard primes up to X have no such nonparallel exit from any of these seeds. Label: PROVED (rel. standard quaternion discriminant and ramification facts, Dirichlet and §6 sieve inputs); finite rows EVIDENCE
+Scope: Ordinary primes in the six Mordell classes. In §3 arbitrary separation is tested only on L=1. The §6 obstruction is to nonparallel pairs with the indicated paid square index inside O, not all changes in O, or arbitrary maximal overorders. No ES claim.
+Review: cross-model (Opus on 9f4b6920b §§1–3, `data/z107/xreview/REVIEW_LINES_OPUS.md`, scope, F2 and replay fixes applied); §§4–6 none
+Triage: BARRIER-SCOPED
 STATUS delta: none
 
 ## 1. What the short frame can prescribe
@@ -25,7 +25,7 @@ This trial changes the algebra. Take a definite rational quaternion algebra and 
 
 Indeed the pure vectors 2R−1 and 2S−1 have norms 4a−1,4b−1 and dot 2h−1. Their cross product equals 2V. When independent the basis 1,R,S,RS spans a suborder by Cayley–Hamilton and polarization, of reduced discriminant N(V): in real scalar/pure coordinates its Euclidean volume is N(V)/4, and trace pairing doubles each inner product. In a maximal order of the algebra ramified just at p and infinity this says N(V)=p times the index (using the standard discriminant formula). This is not the fixed two-factor product in `../../QUATERNION_ES.md` §3.
 
-**Forcing test (elementary).** Choose e,f positive prime to p, M=ef². In that maximal order prescribe both matrices on the same line mod M: in a basis starting with it, have R,S upper triangular, with first diagonal entries 1+ef t, 1−ef t respectively for some t. At primes dividing M use the split maximal order. Require that they have trace one and generate a suborder of index M. Then ef divides a,b, M divides a+b, and M divides h by taking the trace of R bar S. Suppose further that
+**Forcing test (elementary).** Choose e,f positive prime to p, M=ef². In that maximal order prescribe both matrices on the same line mod M: in a basis starting with it, have R,S upper triangular, with first diagonal entries 1+ef t, 1−ef t respectively for some t. At primes dividing M use the split maximal order. Require that they have trace one and generate a suborder of index M. Then ef divides a,b, M divides a+b, and M divides h by taking the trace of R bar S. These three divisibility conditions are all that the marking is used for. Suppose further that
 
     4ab−a−b < pM + M²−M,         M>1.                          (2)
 
@@ -59,9 +59,110 @@ Replay (one-engine EVIDENCE, exact integer and Fraction checks): `(ulimit -v 500
 
 |Screen|Test of the affine-line exit|
 |---|---|
-|F1 odd squares|No seed through k=127 for odd squares up to 39². In fact (m/k)=−1 from a root but for p=N², (m/k)=1 by reciprocity since k≡−N² mod 4m (including the factor 2).|
-|F2 numerator 8|At 241 the output e=1,u=1,v=62,f=9 has odd first denominator; no C-even constraint. The script tests the twelve R₈ zeros for first-seeded misses through k=31, not for 8/p.|
+|F1 odd squares|No seed through k=127 for odd squares up to 39². In fact (m/k)=−1 from a root but for p=N², (m/k)=1 by reciprocity since k≡−N² mod 4m (including the factor 2); gcd(m,k)=1 by gcd(p,k)=1.|
+|F2 numerator 8|At 241 the output e=1,u=1,v=62,f=9 has an odd denominator (2169); no C-even constraint. The script tests the twelve R₈ zeros for first-seeded misses through k=31, not for 8/p.|
 |F3 composites|4545 has k=11 seeds but no exit there. The first seeded k misses at 57 too. No prime quaternion conclusion inferred.|
 |F4 restricted zeros|409 and 577 have exits; 1726201 from both star panels fails at the first seeded k=19. The test is Type II, not star.|
 
 **Pivot:** determine whether general trace-one changes of basis outside L=1, dropping generation (index now allowed to grow by a square), can force an exit with the new index paid. Here the exact nontrivial requirement is that for separation determinant F the new norms be multiples of eF; orthogonality alone need not pay.
+
+## 4. Turn the plane, keep the order
+
+**Trial and test (elementary).** Start with any §3 seed. In its order O ask for P,Q of trace one, orthogonal, generating a suborder of index F² **in O**, with a=N(P), b=N(Q) multiples of eF. Call this a paid pair. No other congruence is imposed. By (1), 4ab−a−b=peF². This gives exactly the Type II payment in §2 even when eF²=1. Use u=a/(eF), v=b/(eF), and write K=4euv−p=(u+v)/F. In particular K≥3 since K≡3 mod 4. Call a pair nonparallel if its commutator is not parallel to V, equivalently at least one of its members is off the §3 plane. An exit at another K is allowed, but the original order, including level e, is fixed throughout a test.
+
+**Short leg theorem.** At p>8 the smaller member of every paid pair stays in the old plane. Moreover if k<min(p,4e), every paid pair has k=L²K for some odd L. For squarefree such k, even allowing **every** turn and every F, no new output over the L=1 test is possible.
+
+Indeed write W=S−R and T=2R−1. For a trace-one point the general pure double minus one is
+
+    Z=L T + B W + C V,       J=2nL−kB,
+    L odd, B≡C mod 2,        N(Z)=(p L²+e J²)/k+pe C².           (3)
+
+These are exact integer parameters: use 2RS=R+S−h+V in the basis of §3 (h=2er even). The formula follows from §3 and perpendicularity. Take u≤v, A=4a−1. We have K≤uv+1, so K≤(p+4e)/(4e−1)≤(p+4)/3<p/2. Hence
+
+    A < 4eFu ≤ 8euv/K = 2(p+K)/K < p.
+
+Thus C=0 for P. Put N=J/2 for P (a signed coordinate, not norm), so N≡nL mod k. As AK=p+4eu²,
+
+    N²−u² L²=A(k−L²K)/(4e).                                    (4)
+
+The left side is a multiple of A since gcd(A,4e)=1. If k<min(p,4e) then N²<A; also u²L²<A since L²≤k A/p and either u=1 or p=4euv−K≥(4e−1)uv≥k u², strictly at the last comparison with p by primality and u>1. Thus (4) vanishes. For squarefree k we get L=±1, N=±u, m=uv, u≡±n mod k, as claimed. This conclusion is about outputs, not uniqueness of lifts.
+
+**Exact two-dimensional turn.** Keep L,N for P; write t,j,C for the L,J,C parameters of Q and put H=(L j−2N t)/k, integral by (3). Orthogonality means p L t+2eN j=−k. The determinant of the pure Gram matrix is 4pe F², so
+
+    H²+A C²=4F²,   A t=−L−2eN H,   A j=−2N+p L H.                (5)
+
+Conversely start with P as in (3) in the plane, choose any F|a/e when e|a, and solve the first equation of (5). If the two quotients are integral with t odd and 2nt−j≡kC mod 2k, they give an actual Q in O. The determinant and dot identities reverse. Then (4a−1)b=peF²+a forces eF|b automatically. This test retains the **integral** lift after the line condition, not just H²≡4F² mod A. C≠0 is exactly the nonparallel case. Swapping the pair, conjugating both, and negating C if necessary allow the engine to use a≤b,L>0,C≥0.
+
+At **5569** (a star zero) on the row k=47,e=2,n=12 the line fails but (L,N,t,j,C,H)=(1,12,1,−117,3,−3) works. It changes K to **39**, with (u,v,F)=(1,701,18), giving the triple (1402,36p,25236p). Here P=R and 2Q−1=T+3W+3V; a=36 and the norm-circle check is 9+143·9=4·18². At 409,k=39 and 577,k=47 even the **whole** initial row (all e and roots up to sign) has no line exit, yet a turn pays. At 2521 neither k=11 seed has **any** paid pair (one finite engine, not just the small-k theorem). At 3361 the separating pair in §3 remains parallel, likewise the 200041 pair there.
+
+Replay from repository root (single-lane EVIDENCE; `seed.txt` also Opus-replayed before capture). The second engine builds Q before decoding u,v and checks all outputs by exact fractions. It compares with the first engine for line containment, not independent exhaustive verification of all turns. Rows are witnesses, not necessarily distinct ES triples.
+
+```
+( set -o pipefail; ulimit -v 500000
+  timeout 30 uv run --offline --no-project python -B scripts/z107_lines.py | diff -u data/z107/lines/seed.txt - &&
+  timeout 30 uv run --offline --no-project python -B scripts/z107_lines_turn.py | diff -u data/z107/lines/turn.txt - )
+```
+
+## 5. Is there always a suitable order for a nonparallel turn?
+
+**Image theorem.** Across all seeds the exact outputs of nonparallel turns are the Type II parameters pF+u+v=4eFuv, u≤v, for which
+
+    H²+(4eFu−1) C²=4F²               with integral H and C>0.    (6)
+
+Indeed necessity is (5). Conversely write A=4eFu−1. Then 4e²H²u²≡1 mod A. Choose arbitrarily large positive n≡−(2eH)⁻¹ mod A, prime to p. This is possible since p∤euv (else all denominators would be multiples of p), A|p+4eu² and p∤A. Thus n²≡u² mod A. Put
+
+    k=(p+4en²)/A,       m=(p+k)/(4e).
+
+These give a §3 seed: k≡−p mod 4e, p∤k, m+n²=kFu, n<k for large n. Set L=1,N=n. In (5) t is integral and odd; j=2nt+kH follows by multiplication, and H≡C mod 2. Thus (5) succeeds. This converse uses the target, so by itself does not force any payment.
+
+**Price of an angular change.** If eu=1 then A divides p+4. Conversely any prime q≡3 mod 4 dividing p+4 gives a turn: take A=q,e=u=1,F=(q+1)/4,v=(pF+1)/q, H=2F−1,C=1. Otherwise all possible turns, even pooled over all the orders, fit into a **summable list** of congruence classes. Here is a parameter bound for that list. From (6) factor
+
+    2F+H=g r x²,    2F−H=g s y²,    rs=A,   C=gxy,
+
+where g is the gcd of the two left sides. Indeed g|4F is prime to A, so g|C, and the two remaining coprime factors split A exactly. Set D=eug, z=Dxy. Then
+
+    rs+1=D(r x²+s y²),     (r−D y²)(s−D x²)=z²−1.              (7)
+
+For eu>1 both factors on the left of the second identity are strictly positive: r(s−D x²)=D s y²−1>0, and symmetrically. Consequently z²<A≪z⁴. At each z≥2 there are ≪ε z^ε choices of D,e,u,g,x,y,r,s by the divisor bound on z and z²−1, each imposing
+
+    p≡−4eu² mod A,         A>z².                                 (8)
+
+In particular the sum of 1/φ(A) converges. There is no assumption of random splitting or of bounded multiplicities of quaternions. The dimension loss comes from the **exact** square index in (5), not simply from the class condition. For a quick pointwise falsifier at 3361, its two Type II tuples (u,v,e,F)=(1,29,29,10),(5,34,5,1) from `FRONTIER.md` §4.14 and z84 normalization (both levels squarefree) have A=1159,99 respectively, each >4F². Neither can come from any nonparallel turn.
+
+## 6. Failure of the nonparallel mechanism even at arbitrarily large primes
+
+**Theorem (rel. classical Bombieri–Vinogradov, half-dimensional lower sieve, Selberg upper sieve and Mertens in fixed progressions).** Among hard primes in (X,2X], the number with **no** nonparallel paid pair in **any** of the §3 orders is ≍ X/(log X)^{3/2}. This is a method test only, not a count of primes without Type II. Here the prime average proves non-universality, not existence at a prescribed prime.
+
+Call primes 3 mod 4 inert. By §5 the primes counted must have p+4 free of inert primes. Sieving p against compositeness and p+4 against inert factors gives the upper bound. We give details of the lower bound to control conditioning costs; no uniform version of a fixed-AP lower bound on shifted norms is assumed.
+
+Fix a sufficiently large constant Y. Let Q=8 times the product of odd primes ≤Y and let S consist of classes a≡1 mod 8, nonzero squares at every odd ℓ≤Y, with (a+4,Q)=1. These are hard classes and S is nonempty: at ℓ=3 the unique square works, and at larger primes at most one square is forbidden. Write L=log X and δ=1/log Y. First, for each class in S there are
+
+    ≫ X/(φ(Q) L^{3/2})                                           (9)
+
+primes in the dyad with p+4 free of inert primes. The constant here is absolute, the onset can depend on Y.
+
+Indeed sieve the primes p in the progression against inert factors of p+4 below X^{1/2−δ}, using level X^{1/2−δ/2}. For d squarefree on inert primes >Y the density is 1/φ(d) by CRT; BV for Qd gives arbitrary log saving for fixed Y. The dimension is 1/2 by Mertens; omitting small primes can only improve the interval-product upper bound. Use the ordinary semilinear lower sieve (function as in `../z83/G11_OMEGA2.md` §9 before its weighted application): for level/cutoff log ratio s∈(1,2), the lower factor is an absolute constant times asinh(√(s−1))/√s, hence ≫√δ here. The sieving product is ≍√(log Y/L). This gives (9) before subtracting the residual cases.
+
+By parity and size any residual case has exactly two inert factors counted with multiplicity, p+4=h q r, with h≤3X^{2δ} supported on primes 1 mod 4, and q,r inert ≥X^{1/2−δ}. Order q≤r, so q≤√(3X). Fix h,q, both prime to Q. Sieve r in the one residue mod Q for primality of r and hqr−4. The number is
+
+    ≪ X/(hq Q L²) · (Q/φ(Q))² · hq/φ(hq).
+
+For clarity, outside Qhq there are two forbidden residues, at odd primes dividing hq only one is required. The Selberg upper sieve on the progression to a sufficiently small fixed power of X gives this product bound since X/(hqQ)≫X^{.4} for large Y,X and the two actual primes exceed the sieve limit. The loss at odd ℓ|hq is (ℓ−1)/(ℓ−2), absorbed by ℓ/(ℓ−1) times a convergent product. The reciprocal φ-sum over h is ≪√(δ L) by the split-prime Euler product and that over q is ≪δ by Mertens. Thus relative to (9) the error is O((Q/φ(Q))δ^{3/2})=O(1/√log Y). This proves (9).
+
+Now all turns left on this population have eu>1. Each (8) needs a prime divisor of A above Y: otherwise (A/p)=1 by reciprocity and the square restrictions, contrary to §2. Hence z≫Y^{1/4}. For A≤X^{1/4} combine (8) with a class in S. At most
+
+    |S| · Oε(A^ε)/gcd(Q,A)
+
+classes are compatible: each odd ℓ|gcd(Q,A) fixes one of ≥(ℓ−3)/2 choices (one choice at 3), and A is odd. For each compatible class use modulus U=lcm(Q,A). Sieving p for primality and p+4 for lack of inert factors gives
+
+    ≪ X/(U L^{3/2}) · (U/φ(U))².
+
+Indeed outside U omit one residue for p and a second at inert primes, ignoring all primes dividing U; use a fixed small power cutoff with X/U≥X^{.7}. This also proves the initial upper bound at U=1. In both upper sieves one may use the ordinary dimension-two upper-bound inequality with the actual local product, since the densities are ≤2/ℓ away from 2 and the progression remainders for d are ≤2^{ω(d)}. In the first sieve the modulus Q is even; ignore 2 in the second.
+
+After summing, relative to the total (9), this costs at most
+
+    ≪ε (log Y) ∑_{z≫Y^{1/4}} z^{−2+ε} = o_{Y→∞}(1),
+
+absorbing divisor losses since A≪z⁴. For A>X^{1/4} the short leg gives A<p≤2X. Even integer counting costs ≪X/A per row, and z≫X^{1/16}, so this tail is negligible at fixed Y. Taking Y large once and then X large proves the theorem.
+
+**Decision and open pivot.** Forcing new exits by turning the commutator in a supplied order, while keeping its level and paying the entire square-index increase, cannot be the whole argument. This is stronger than just a miss on a prescribed line. It does not kill changing the level with the turn: for index J with eJ=E F² one would need EF|a,b, not eF|a,b. Then (5) has 4J in place of 4F² and (7) need not follow. A positive approach would have to prescribe enough common-line data that this new nonsquare part is already paid, or force a parallel exit in a different order. No such input is proved here. The §3 screens apply to all the decoded pairs; no numerator-8, composite, star or near-square positivity is inferred.
