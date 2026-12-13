@@ -1,8 +1,8 @@
 ## §0
-Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Gap 8 finds the ordinary Type II (e,f)=(1,2) solution at 5569 by forward search, not a supply mechanism for all hard primes. The separate complementary split pays 3361; §8's forced first roundings at large p can pay at most O(X^{3/4+o(1)}) primes ≤X. §10 forces a prime scale at every large hard p with a prescribed growing divisor of the Type I modulus paid. Separately §12 forces the remaining cofactor to be one split prime, not the required root there. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 relative to Burgess and `notes/z96/CONV.md` (8.1), Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); PROVED (rel. §§10,12 inputs including Dirichlet GRH, unrefereed, not formalized; §11 without primality of the scale gives a quarter-exponent partial payment for small Q, and exponent .008 unconditionally at all large hard primes relative to Burgess–Vinogradov); EVIDENCE (other finite tests)
+Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Gap 8 finds the ordinary Type II (e,f)=(1,2) solution at 5569 by forward search, not a supply mechanism for all hard primes. The separate complementary split pays 3361; §8's forced first roundings at large p can pay at most O(X^{3/4+o(1)}) primes ≤X. §10 forces a prime scale at every large hard p with a prescribed growing divisor of the Type I modulus paid. Separately §12 forces the remaining cofactor to be one split prime, not the required root there. §§14–15: even fully moving W gives a density-zero exact target for Q equal to the least nonresidue times a bounded multiplier; with Q polylogarithmic the prime-W release and simultaneous L,P primality are also density-zero. §15.1 gives a root-list entropy threshold even with specified input-dependent choices. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 relative to Burgess and `notes/z96/CONV.md` (8.1), Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); PROVED (rel. §§10,12 inputs including Dirichlet GRH, unrefereed, not formalized; §11 elementary given Q, exponent .008 unconditional by Burgess–Vinogradov; quarter exponent at every large hard p only rel. Dirichlet GRH here); PROVED (rel. Selberg 3/16, spherical spectral theory, reduction, Siegel–Walfisz and Brun–Titchmarsh for §§14–15); EVIDENCE (other finite tests)
 Scope: Sufficient construction at fixed input, not a proof of supply at every prime, not an implication from Chen or Goldbach.
-Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); Opus §§7–8 at f55a99f56 (`e9afaf547:data/z104/xreview/REVIEW_COMPLEMENT_R1B_OPUS.md`, three required scope fixes applied; §7 counts single engine); none §§9–12
-Triage: METHOD-CX
+Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); Opus §§7–8 at f55a99f56 (`e9afaf547:data/z104/xreview/REVIEW_COMPLEMENT_R1B_OPUS.md`, three required scope fixes applied; §7 counts single engine); Opus §§9–12 at bfd511349 (`b761c0ce6:data/z104/xreview/REVIEW_COMPLEMENT_R1C_OPUS.md`, §12 typo corrected); none §§13ff
+Triage: METHOD-CX (§§14–15 proposed BARRIER-SCOPED)
 STATUS delta: none
 
 ## 1. Why move both coefficient factors?
@@ -266,7 +266,7 @@ Here li(I)=∫_I dt/log t. Indeed this is an arc of length δ/(QTd) for f(L)/(QT
 
 First impose gcd(W,K/W)=1 by inclusion-exclusion over h|rad W. Requiring h|K/W refines the L progression by a factor h, still a unit class because the added primes already divide W. Formula (9) holds with main term divided by h and the same error: only the AP indicator changes, not the angular frequencies. Thus the main term is multiplied by φ(W)/W and the error by at most X^{o(1)}.
 
-Remove primes ℓ∤QT dividing KΔ. The fraction g(ℓ) of the ℓ(ℓ−1) local pairs prohibited is at most 1/(ℓ−1)+2/ℓ (one L-class for K and a quadratic in z). For ℓ=3 it is still strictly less than 1: take any unit L avoiding K=0, then choose z avoiding at most two roots. The fractions multiply, and Mertens bounds the inverse survival products over intervals by a constant times the fourth power of the logarithm ratio. In (9) summing all errors for all classes through the level costs O(X^{.956+o(1)}). By the lower fundamental lemma in dimension four at this level, choosing an absolute s sufficiently large and c=.003/s, the number surviving for the full I is
+Remove primes ℓ∤QT dividing KΔ. The fraction g(ℓ) of the ℓ(ℓ−1) local pairs prohibited is at most 1/(ℓ−1)+2/ℓ (one L-class for K and a quadratic in z). For ℓ=3 it is still strictly less than 1: take any unit L avoiding K=0, then choose z avoiding at most two roots. The fractions multiply, and Mertens bounds the inverse survival products over intervals by a constant times the fourth power of the logarithm ratio (the third suffices; using four for slack). In (9) summing all errors for all classes through the level costs O(X^{.956+o(1)}). By the lower fundamental lemma in dimension four at this level, choosing an absolute s sufficiently large and c=.003/s, the number surviving for the full I is
 
     ≫ N / log⁴ X,       N=(φ(W)/W) li(I) δ / [φ(Q²T) QT] ≥ X^{.988−o(1)}.
 
@@ -282,7 +282,7 @@ Indeed in the L progression of step Q²Tℓ and length N₀≍X/(Q²Tℓ), the p
 
 To make K/W squarefree it remains to delete ℓ²|S for ℓ>X^c, ℓ∤QT. Above X^.02 the crude integer progression bound O(X/ℓ²+1), summed through √(2X), costs O(X^.98). Below X^.02 apply the same arc estimate as in the preceding paragraph but now the progression step is Q²Tℓ², the angular denominator QT and the arc length δ/(QT). The second derivative in the progression index is ≍Qℓ²/N₀ with N₀≍X/(Q²Tℓ²). Thus the first term of the bound is unchanged and the discrepancy at height ⌊N₀^{1/3}⌋ is ≪X^{o(1)} ℓ N₀^{2/3}. Again the total is o(NV).
 
-Finally set E=4x−p. It is an integer within 2δ of X+4L+2f(L), an increasing function of derivative ≍1 on I. Failure of (6) requires b≍a since E≍X and c₁ is small. For a≤X^.014 each (a,b) excludes an interval of L of length O(c₁X/(Qa³)+δ). Their total length is O(c₁X)+o(X). Applying the **upper** sieve bound in each, the total deleted is O(c₁NV)+o(NV) since .956+.028<.988. For larger a use the integer h=bp−aE. There are O(X/a²) possible h, including 0 (and a≪√X). Each fixes b mod a since p is prime, hence O(1) choices of b≍a, each fixing E and thus O(1) choices of L. Summing costs O(X^.986)=o(NV). Choose c₁ sufficiently small. This proves (6) and the theorem.
+Finally set E=4x−p. It is an integer within 2δ of X+4L+2f(L), an increasing function of derivative ≍1 on I. Failure of (6) requires b≍a since E≍X and c₁ is small. For a≤X^.014 each (a,b) excludes an interval of L of length O(c₁X/(Qa³)+δ). With O(a) values of b per a their total length is O(c₁X)+o(X). Applying the **upper** sieve bound in each, the total deleted is O(c₁NV)+o(NV) since .956+.028<.988. For larger a use the integer h=bp−aE. There are O(X/a²) possible h, including 0 (and a≪√X). Each fixes b mod a since p is prime, hence O(1) choices of b≍a, each fixing E and thus O(1) choices of L. Summing costs O(X^.986)=o(NV). Choose c₁ sufficiently small. This proves (6) and the theorem.
 
 ### 10.5 Exact missing step and controls
 
@@ -331,7 +331,7 @@ Thus the main term is ≍(φ(W)/W) Xδ/(Q³T²) after inclusion-exclusion, and e
 
 Here f is as in §10.2. This does **not** assert (6) or roughness of Δ. It does mean Qz²+σ vanishes at the entire prescribed W and has a root locally everywhere on the rest of K, a single prime. In particular there is no inert-prime pair hiding in the cofactor. W can vary over ≫p^.02/log p split primes of size ≍p^.02 as in §11.1 on the positive side.
 
-**Proof.** Write Y=p/(QW). Take P in (9Y/8,6Y/5). The §10.1 conditions at Q and 8 amount to one reduced class for P mod 16Q: require WP≡−σp⁻¹ mod Q, and WP≡p+2L₀ mod 16 where L₀ is the selected odd residue mod 8 from (7). The W condition on L is automatic. Take z≡1 mod 8 and z≡z₀ mod W. The real condition is thus a one-sided arc of length p^{−.025}/(8QW) for
+**Proof.** Write Y=p/(QW). Take P in (9Y/8,6Y/5). The §10.1 conditions at Q and 8 amount to one reduced class for P mod 16Q: require WP≡−σp⁻¹ mod Q, and QWP≡p+2L₀ mod 16 where L₀ is the selected odd residue mod 8 from (7). The W condition on L is automatic. Take z≡1 mod 8 and z≡z₀ mod W. The real condition is thus a one-sided arc of length p^{−.025}/(8QW) for
 
     f((QWP−p)/2)/(8QW) = √(P(P−Y))/8.
 
@@ -342,3 +342,140 @@ The large W cancels out of the angular **frequency**. The prime estimate (8) hol
 and the error is O(Y^.947). Their ratio tends to infinity since Y≥p^{.98−o(1)} and .98·.053>.025+.02. Hence the prime exists; P>W and the arc gives the asserted bound on Δ. The Jacobi calculation in §10.5, which uses only the congruences, now gives the **Legendre** symbol at P. Since 0<|Δ|<P and Δ is a unit mod W, the gcd follows. This proves the statement for both signs.
 
 **Exact residual task.** Set x,y as in §10. On the positive side this gives a forward construction with a single binary choice of *target* but still P possible residues of the rounded coordinate: for either root b of Qb²≡−1 mod P we need z≡b or −b mod P. This is equivalent to Δ=1 because |Δ|=o(P). One cannot just select the better CRT lift: z is already fixed by the short arc and changing it by a nonzero multiple of W leaves that arc. On the negative side the analogous test gives a signed identity only. The next sharp pivot is to control the **distance of the moving roots** to the real target, not to improve the splitting sieve or fix W. This does not resolve ES.
+
+## 13. R2a: price of the two signs at the last prime
+
+Let p be fixed. In §12 we have supplied W|K, K=WP, and Qz²+1≡0 mod W on the positive side. Since P is a split prime, either root b gives the same test P|z−b or P|z+b. **Exact cost:** the full test reduces to a central divisor, not a prime-density question. Indeed
+
+    (2QK−p−2Qz)(2QK−p+2Qz)=p²+4QΔ.                              (11)
+
+Thus to pay, take a factor pair d≤d′ of p²+4Q; then K=(d+d′+2p)/(4Q), z=(d′−d)/(4Q) are forced. Check integrality and the actual row conditions. Conversely these formulae recover Δ=1. This is the Type I norm identity in `notes/z84/GEOM_LATTICE.md` §2, here with both factors ≍p and the stated prime scale strictly on the unpaid side. In particular at one p, **all** §12 payments across Q≤log^A p for fixed A, all W and all root prescriptions number at most p^{o(1)}, even allowing both signs of z. There is only one possible large P|K for any such row. The same size bound holds for Δ=−1 using p²−4Q. Allowing signed identities is not sign correction.
+
+Compare this to the actual angular survivors in the §12 construction, before the second root check. For a prescribed root at W the count from the proof is asymptotic to
+
+    [li((9Y/8,6Y/5))/φ(16Q)] p^{−.025}/(8QW),  Y=p/(QW).
+
+Even summing over **all** §12 W and all roots, and Q≤C log²p, gives at most p^{.975+o(1)} survivors, since Σ_W 2^{ω(W)}/W² converges. The exponents in this comparison are not evidence of even one payment. In the actual arc, write f(L)−Qz>0. Since Δ≡1 mod 8QW and f(L)+Qz≍p, replacing p^{−.025} by cQ²W/p for a sufficiently small absolute c would force Δ=1 (or emptiness). The corresponding formal main term per root is O(1/(φ(16Q) W log p)); the estimate's error swamps it. Shrinking the miss window alone does not provide a lower bound.
+
+## 14. Even the fully moving W can hit only a thin set for the least-negative choice
+
+**Theorem (PROVED relative to Selberg 3/16, the standard hyperbolic radial spectral theorem, Siegel–Walfisz, Brun–Titchmarsh and elementary reduction of positive binary forms).** Set λ=log log X. In X<p≤2X count primes satisfying
+
+    QK²−pK−Qz²=1,   p≤QK≤2p,    Q odd squarefree.                 (12)
+
+Drop **all** restrictions on W, P, L, primality of either scale, roughness, prescribed classes and slope. This includes every positive §12 hit, with room in the archimedean interval. For every fixed 1<b<2 and 0≤γ<b log b−b+1, the number with Q≤(log X)^γ is
+
+    ≪ X (log X)^{−1−min{b log b−b+1−γ, 2−b+b log(b/2)}+o(1)}.   (13)
+
+Thus every γ<2 log 2−1 works for some power saving. For **any** Q in 1≤Q≤(log X)^{o(1)}, allowing all choices simultaneously, the saving beyond primes is
+
+    δ = 1−(1+log log 2)/log 2 = .08607…,
+
+by b=1/log 2. In particular this bound applies to the least nonresidue choice (including multiplication by 3 or by 1,5,7,35 in the stated rules). Indeed, except for O_A(X/log^A X) primes the least nonresidue is ≤(log log X)² for every fixed A at large X: require positive symbols at the first ⌈2A log log X⌉ odd primes, use CRT and Brun–Titchmarsh (product X^{o(1)}), with p≡1 mod 4 for reciprocity. This is not a bound for unrestricted Q through the GRH range log²p.
+
+**Reason.** This is the small-prime multiplication-table imbalance. At ordinary primes the norm p²+4Q sees one small-prime population; at these central rows it sees *two*. This argument is specific to actual payment, not to the raw rows of §12. See `paper/es-typei-heegner-note.tex` for the campaign's use of determinant forms and spectral inputs for a different sum; here Q is tiny and a much coarser uniform count suffices.
+
+### 14.1 Uniform orbit bound used for the lower-factor-count side
+
+The matrix
+
+    H=[A B;B C]=[QK Qz;Qz QK−p]
+
+has determinant Q, positive definite, trace ≤6X and p=A−C. By ordinary reduction, H=gᵀFg for g∈SL₂(ℤ) and one of O(√Q log(2Q)) positive integral symmetric reduced F of determinant Q. Indeed the first coefficient is O(√Q), the off-diagonal entry in absolute value at most half that coefficient, and modulo that coefficient its square is −Q, with ≤4·2^{ω} roots by squarefreeness. Multiple counting suffices.
+
+For each F use a common **nonnegative smooth majorant** for this list of g. In each residue class mod M of SL₂, the weighted mass is
+
+    V_F / |SL₂(ℤ/M)| + O(X^{3/4+o(1)}),       V_F ≪ X/√Q.           (14)
+
+Here V_F does not depend on M. To see the required uniformity, put R=Q^{−1/4}F^{1/2}∈SL₂(ℝ). The squared Frobenius norm of Rg is tr(H)/√Q=2 cosh dist(R⁻¹i,gi). Take the disk defined by 2 cosh radius = 6X/√Q, increase its radius by 2 and smooth both centers with integral-one smooth positive radial bumps of radius one or less. This majorizes the indicator by the triangle inequality. Periodize at principal level M (for a coset translate one center by the integral representative). The constant projection gives (14) by the area-index formula and surjectivity of reduction. In SL₂ one counts the central multiplicity: when −I is in the principal group it doubles the PSL₂ kernel, otherwise the PSL₂ index is half the SL₂ index. In either case V_F is twice the enlarged disk area divided by the level-one modular area.
+
+The periodized bumps have L² norms ≪Q^{O(1)} uniformly: the number of overlaps is bounded by the level-one count displacing the center by ≤4. At i this is bounded, and at R⁻¹i conjugation by R bounds the integral entries by Q^{O(1)} (reduced F has entries O(Q)). For the nonconstant projection Selberg 3/16 bounds the operator norm of the disk convolution by O((1+radius) exp(3 radius/4)). Indeed the radial multiplier integrates the spherical function; for spectral parameter s with 1/2≤Re s≤3/4 the angular integral of (cosh t+sinh t cos θ)^{−s} is ≪(1+t)exp(−t/4) by splitting at angular distance exp(−t) from π. This includes the continuous spectrum. Pair with the two bumps by Cauchy. These losses yield (14) uniformly for Q polylogarithmic. No approximation to a sharply truncated count with either sign is needed.
+
+### 14.2 The two tails
+
+Write y=X^{1/λ²} and count only distinct primes ℓ≤y, ℓ∤2Q. Let Z be their count in p²+4Q. Uniformly for Q≤log^A X,
+
+    Σ_{ℓ} (1+χ(ℓ))/ℓ = λ+o(λ),    χ(ℓ)=(−Q/ℓ).
+
+Indeed this is a nonprincipal quadratic character of conductor ≤4Q; above exp((log X)^ε) use Siegel–Walfisz and partial summation, below use Mertens and then let ε→0. Removing primes of Q costs o(λ).
+
+For **Z≥bλ**, the truncated sum Σ_{j≤⌊bλ⌋} binom(Z,j)(b−1)^j is at least b^{⌊bλ⌋}. Each summand counts squarefree moduli ≤y^{bλ}=X^{o(1)} with local root counts 1+χ(ℓ). Brun–Titchmarsh therefore bounds the exceptional primes for one Q by
+
+    ≪ (X/log X) b^{−⌊bλ⌋} ∏_ℓ(1+(b−1)(1+χ(ℓ))/(ℓ−1))
+    ≤ (X/log X) exp(−(b log b−b+1)λ+o(λ)).
+
+Sum over Q, costing (log X)^γ.
+
+For **Z<bλ** use (14) and t=b/2<1. First require Q|A. For each odd ℓ|Q the reduction F has rank one, so its value on the first column vanishes on one line: the proportion is 1/(ℓ+1). The total proportion is ≤1/Q. At each remaining ℓ, H is uniform on symmetric matrices with determinant Q mod ℓ: a single orbit under SL₂ by finite-field binary-form classification (a determinant −1 isometry flips orientation). There are ℓ(ℓ+χ(ℓ)) such matrices, by summing AC=Q+B². For each fixed residue a=A−C there are ℓ−1 matrices unless a²+4Q=0, when there are 2ℓ−1, by
+
+    (A+C−2B)(A+C+2B)=a²+4Q.
+
+Use the factor 0 if ℓ|p, t if ℓ|p²+4Q, and 1 otherwise. The first two cases are disjoint. The mean is 1−g_ℓ with
+
+    g_ℓ = [ℓ−1+(1−t)(1+χ(ℓ))(2ℓ−1)] / [ℓ(ℓ+χ(ℓ))].
+
+These are local factors on matrices, with p now the polynomial A−C. By CRT and (14), their product times the Q condition has weighted sum over all F,g
+
+    ≪ X log(2Q)/Q · exp(−(1+2(1−t))λ+o(λ)) + X^{3/4+o(1)}.
+
+For detail, majorize the product by its inclusion-exclusion expansion through the least even order ≥100λ (Bonferroni for independent deletions with the indicated probabilities). The omitted tail of the main-term expansion is bounded by Σ_{j≥100λ}(5λ)^j/j!≪exp(−100λ). Every modulus including Q is X^{o(1)}, and summing the errors in (14) over all classes and all such squarefree products still costs X^{3/4+o(1)}. On an actual row with p prime and Z<bλ the weight is at least t^{bλ}. Dividing out and summing Q with the harmonic weight costs only exp(o(λ)), giving the second exponent in (13). This proves the theorem.
+
+## 15. Can we pay by varying Q all the way through log²p?
+
+**Further upper bounds (PROVED relative to §14 inputs).** Return to §12 with P prime. Allow **every** odd squarefree Q≤log^A X for any fixed A>0. Drop the angular arc test save the original L interval; keep Δ=1, W≤p^.02. The count of primes X<p≤2X with even one exact row is
+
+* ≤X/(log X)^{2−o(1)} when W ranges over any **one dyadic band** per Q (all roots), or all primes, or **when L is also required prime** even with all W;
+* ≤X/(log X)^{3/2−o(1)} when W is arbitrary but one root per (Q,W) is specified independently of p.
+
+These are upper bounds for the whole input set, not just for p in the six classes. In particular switching between the two P-roots and choosing W from all primes in §11.1 cannot provide universal coverage. This does **not** preclude a row for each hard prime if Q, W and the prescribed roots all vary unrestrictedly and L can be composite.
+
+**Proof.** In §14.1 additionally require W|A (here A denotes the matrix entry) with W odd and coprime to Q. The determinant forces B²≡−Q mod W; prescribing z mod W prescribes B=Qz mod W. For ℓ^j exactly dividing W there are two choices of B mod ℓ^j if split, none otherwise. Each root costs a proportion 1/[ℓ^{j−1}(ℓ+1)]. Indeed modulo ℓ one root gives ℓ choices of C among ℓ(ℓ+1) matrices; as the modulus is lifted, a primitive first column e₁ in the null line lifts with one nonzero linear constraint per step since 2Fe₁ is nonzero mod ℓ. Its second-column completions to determinant one have constant multiplicity, and the original B root lifts uniquely. Thus the extra factor is bounded by ρ(W)/W, where ρ counts the admitted roots, ρ(1)=1.
+
+Apply the same Bonferroni upper bound through order 100λ, now simply excluding ℓ|pA for ℓ≤y not dividing 2QW. This is necessary since A=QWP and P≫X^.97. The local deletion density is
+
+    (2+χ(ℓ))/ℓ + O(1/ℓ²).
+
+Indeed A=0 has ℓ(1+χ(ℓ)) choices of (B,C), and intersects A=C in at most two matrices. If L is also prime, recall C=2L; sieve out ℓ|C as well, increasing the numerator of the main term to 3+2χ(ℓ) with the same error. A vanishing survival factor only helps. Removing the primes of W from the sieve changes the reciprocal sums by o(λ) uniformly (split at log²X and use ω(W)≪log X for the tail). Therefore the weighted majorant per Q,W has main-term upper bound
+
+    ≪ X log(2Q) ρ(W) / [Q W (log X)^{2+j−o(1)}],
+
+with j=1 for the extra primality requirement, 0 otherwise. All moduli in (14) are ≤X^{.02+o(1)}, hence at most X^{.06+o(1)} residue classes each. The errors summed over W, Q, forms and truncated products cost ≤X^{.83+o(1)}.
+
+For all roots, ρ(n)≤Σ_{d|n}χ(d) on odd n coprime to Q, taking ρ zero outside that support. This nonnegative majorant has sum ≪B log(2Q) for n≤B, by summing χ(d)⌊B/d⌋ and using periodic cancellation beyond the conductor. Thus the weighted sum of ρ(W)/W in a dyadic band costs (log X)^{o(1)}, as does the sum over primes by Mertens. For unrestricted W the cost is at most (log X)^{1+o(1)}. For a single prescribed root the Euler product for integers supported on split primes, by the same reciprocal sum as in §14, costs at most (log X)^{1/2+o(1)}. The harmonic cost in Q is (log X)^{o(1)}. This proves both bullets.
+
+### 15.1 Which adaptive root choices can still pay?
+
+**A simultaneous necessary profile, not a sufficient one (PROVED relative to §14).** Still allow Q through every fixed log power, all W and both last roots. For each fixed ε∈(0,1/2), outside O_ε(X/log^{1+c(ε)} X) input primes for some c(ε)>0 (constant may depend on the log power), **every** exact positive §12 row satisfies
+
+    Z(p²+4Q) ≥ (2−ε)λ,         (1−ε)λ < ω(W) < (1+ε)λ.               (15)
+
+Here Z uses the exclusions and cutoff of §14; ω counts distinct primes with no cutoff. The first is just the lower-factor-count side of §14 with b=2−ε: that half sums Q harmonically, and does not need γ<b log b−b+1. For the second, weight the sum of ρ(W)/W in §15 by t^{ω(W)}, t>0 fixed. Its upper bound from the Euler product over split primes is (log X)^{t+o(1)}, since the log has linear term Σ_{ℓ split}2t/ℓ. For either tail use t=1±ε respectively and divide by t^{tλ}, saving 1−t+t log t in the exponent relative to the all-W bound.
+
+**Input-dependent prediction test.** Fix 0<η<log 2. A menu that inspects at most (log X)^{log 2−η} possible roots z mod W per Q,W still hits on at most O(X/log^{1+c} X) primes for some c>0, even with its list depending arbitrarily on
+
+    p mod W²,  P mod W,  p mod M,  P mod M,
+
+where M≤X^.01 is any modulus coprime to W fixed per Q,W and X. This allows knowledge of the actual remaining prime's residue; it does not allow selecting the list using the whole P or p, nor existentially choosing M after seeing the input. The partially paid root in §12 cannot cheaply be chosen first by such a rule, even if the second root can be obtained for free. This is a restriction on predicting the *first* root, not on checking the last congruence at a precomputed point.
+
+Indeed, for each fixed reduced F in (14) work modulo Q M W². Impose Q|A and W|A as before, omitting primes of M in the small-prime sieve (a cost exp(o(λ))). The residues modulo QM give the outside information, including P=A/(QW) mod M. At W, conditional on W|A, all the possible B mod W (and hence z) are equiprobable by §15. This remains true jointly with **any** specification of A/W mod W and C mod W². To see it, lift any determinant-one pair of columns mod W to W². The first column v lifts uniformly, since completion multiplicities are constant including when the original second column is fixed mod W. The variation of A/W is the surjective linear form 2(Fv)ᵀ on the lift increments (up to translation), since 2 and det F are units and v primitive. Now shear the second column by j times the first: B mod W is unchanged; C runs through all classes mod W² as C+2jB+j²A, a permutation since 2B+(j+j′)A is a unit. Thus the list information, including p=A−C mod W², does not alter the conditional probabilities. This argument concerns uniform residue counting in the majorant (14), **not** a probabilistic independence assertion at p.
+
+The cost in residue classes remains acceptable: levels ≤X^{.05+o(1)}, aggregate errors ≤X^{.75+.15+.02+o(1)} even after summing W. Hence on the typical W of (15) the §15 main-term upper bound is reduced by the fraction of the root set inspected, at most (log X)^{−η+ε log 2}. Take ε sufficiently small. This proves the test. In particular (15) points toward selecting the **whole** root vector jointly with P, not iterating a single supplied-W construction.
+
+## 16. Exact second-root examples and decision
+
+**Replay.** `ulimit -v 900000; timeout 8 uv run --offline --no-project python -B scripts/z104_complement_exact.py`. Single-engine EVIDENCE (trial division for small cases, explicit Lucas certificates in the large case; integer identities asserted). The small test checks (11) exactly, including both choices of sign on the remaining prime via a single square condition, for Q≤160 as specified in the script. Here W=1 is forced by size. On the positive side there is no hit at 3361,5569,9601,35809; at 169369 the hit uses Q=53, P=3671, z=1321, and at 1099249 it uses Q=17, P=76031, z=29401. Both have least nonresidue 11. At 35809, Q=3 gives the signed-only control with P=13729, z=4961 and third denominator −4401120900960. These successes were search-selected by reversing the norm identity, not predicted at typical targets. No new claim on finite verification of ES.
+
+**Nontrivial prescribed W.** The following actual hard prime p≡121 mod 840 does take the exact second root:
+
+    p = 40004405662231271131881481,    Q=197, W=3, z₀=2,
+    P = 79766443076872510565357,     z = 93113484765311642117945.
+
+For reproducibility the forward check takes p,Q,W, tries P≡5 mod 8 between 3^48 and 3^48+10^6 and forms the rounded z directly before checking both congruences. It gives the ordinary triple with denominators x=32742662178599023620680576, y=14399305679832630123445411, pxy/197. The example itself was generated by looking at split primes in that interval, taking actual roots and testing the resulting p; the interval is not a supply lemma. In particular this success is **inside** a thin method class by §15.
+
+**Fixed-p pivot.** For any exact positive split with d the smaller factor in (11),
+
+    (d+p)²+4Q = 4Q K d.
+
+Thus K|((d+p)/2)²+Q; conversely a divisor d of p²+4Q already satisfying the residue and interval tests fixes K by this identity. In particular at every ℓ|W (ℓ odd) the root of −Q is read off from (d+p)/2. This suggests choosing the *factorization* of d first, rather than a menu of predicted roots at W. It is an alignment rule, not a way to force such a d.
+
+**Decision / checkpoint.** Neither sign-selection nor better control on a fixed list of prime scales is the next lever. The survivor count is not a lower bound for (11). The arithmetic price is now visible even with all W for the least-negative choice. Remaining scope: adaptive Q beyond the small range of (13), many scales of composite W with all roots, and no primality on L. In that scope one would have to exploit the *actual* prime factors of p²+4Q, for instance by selecting Q after detecting a large structured divisor of this integer. A precise first screen: are there even enough prime factors to evade the high tail in §14 simultaneously with a central factor pair and the correct residue? Nothing here forces a hit at every p. F1–4: the positive and signed controls are separate (§10); the upper bounds concern only a Type I restriction at numerator 4 and use a prime sieve on inputs, not a transfer to squares, 8/p, composites or the restricted zero families. B6: only the **exclusion of a universal method** uses averages over p.
