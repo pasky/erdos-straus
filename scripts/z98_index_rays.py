@@ -103,7 +103,25 @@ def first(p, expand=False):
     return None
 
 
+def last_test(p):
+    assert isprime(p)
+    q = next(a for a in range(2, p) if negative(p, a))
+    a, K, J, w, D, H = list(rays(p, q))[-1]
+    b = pow(w, -1, p)
+    print('last', p, q, a, b, w, D, H, pay(p, q), pay(p, b))
+    offsets = {}
+    for j in range(1, H):
+        c, e = divmod(p*D*j, w)
+        ell, r = divmod(q*c-a*e, p)
+        assert r == 0
+        m = e if negative(p, e) else c
+        attempts, hits = offsets.get(ell, (0, 0))
+        offsets[ell] = attempts+1, hits+int(pay(p, m) is not None)
+    print('offsets (tried, paid)', sorted(offsets.items()))
+
+
 if __name__ == '__main__':
+    last_test(2521)
     for p in (2521, 3361, 5569, 21841, 229849):
         q = next(a for a in range(2, p) if negative(p, a))
         print(p, first(p), [(row[:3], next((n for n, m in targets(p, q, row)

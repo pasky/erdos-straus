@@ -1,8 +1,8 @@
 ## §0
-Result: If the least nonresidue row is not a boundary, its last mark forces an offset progression of second marks changing the q support (§7); a small closed interior forces a controlled quadratic. Label: PROVED (elementary algebra; §4 also Chebotarev, §7 sign supply relative to Burgess–Vinogradov and Pólya–Vinogradov)
+Result: The least nonresidue forces a nonzero offset progression under §7's hypotheses but every last-mark offset can miss at 2521; even the two-type fixed-end shell test of the minimum positive charge misses at 285121. Label: EVIDENCE (exact single-engine misses), PROVED (elementary algebra; §4 also Chebotarev, §7 sign supply relative to Burgess–Vinogradov and Pólya–Vinogradov, §10 supply relative to Dirichlet)
 Scope: At fixed primes 1 mod 8. This tests a proposed sufficient mechanism for ES, not ES itself.
-Review: cross-model (Opus `data/z98/xreview/REVIEW_INDEX_OPUS.md` on f8459c6d1, §§1–5; O1–3 and S1 addressed; no review of later work)
-Triage: NULL
+Review: cross-model (Opus `data/z98/xreview/REVIEW_INDEX_OPUS.md` on f8459c6d1, §§1–5; `data/z98/xreview/REVIEW_INDEX_R1B_OPUS.md` on 5389a50ee, revisions and §§6–8; O1–3, S1, P1–2 addressed; no review of later work)
+Triage: METHOD-CX (§§9–11); otherwise NULL
 STATUS delta: none
 
 ## 1. Boundary index on the open rectangles
@@ -82,7 +82,7 @@ Indeed their base-w value is LpS, which must be a positive multiple of pD strict
 
     m=Lq if χ(L)=+1,  m=La if χ(L)=−1.
 
-This explains the degeneracy of the short return: L=1 can just invert the first operation, by the congruence −a/b=q. It need not be allowed. The arithmetic costs are not counting arbitrary multiples as free. In fact J≥⌊(p−3q)/(2q³)⌋: for 1≤n≤(p−3q)/(2q³), both Lq and La are ≤p/q−3, whereas b,w≥p/q−1, excluding the top corner too. This gives many actual arrows for large p, not many solutions.
+This explains the degeneracy of the short return: L=1 can just invert the first operation, by the congruence −a/b=q. It need not be allowed. The arithmetic costs are not counting arbitrary multiples as free. In fact J≥⌊(p−3q)/(2q³)⌋: for 1≤n≤(p−3q)/(2q³), both Lq and La are ≤p/q−3, whereas b,w≥p/q−1, excluding the top corner too. This gives many actual arrows for large p, not many solutions. In fact for p≥2q³+3q every such first-step child fails the *boundary* test: J≥1 implies G>KS≥D, so its height G/D exceeds 1 (Opus P2). This need not rule out either full type.
 
 ## 7. A forced offset, not just rescaling
 
@@ -100,7 +100,7 @@ At this positive offset take the first positive e and the stated prefix. Through
 
     q(b−c)=p(R−F)−a(1+e) ≥ p−q−p/4 > q.
 
-Thus the points are legal and stay off the forbidden corner. Finally Kq<2q²<p, so the Legendre sum in this progression is an interval sum multiplied by a sign. Pólya–Vinogradov gives O(√p log p), smaller than the prefix length by q≪_ε p^{1/(4√exp(1))+ε} (Burgess–Vinogradov least nonresidue bound; cf. `notes/z86/ESCAPE.md` §7). This concerns the one prescribed prime and signs, not divisors. ∎
+Thus the points are legal and stay off the forbidden corner. Finally Kq<2q²<p, so the Legendre sum in this progression is an interval sum multiplied by a sign. Pólya–Vinogradov gives O(√p log p), smaller than the prefix length by q≪_ε p^{1/(4√exp(1))+ε} (Burgess–Vinogradov least nonresidue bound; cf. `notes/z86/ESCAPE.md` §7). Here 3/(4√exp(1))<0.455<1/2, so take ε small enough; the threshold is unstated and may be very large. This concerns the one prescribed prime and signs, not divisors. ∎
 
 ## 8. Bridge and pivot
 
@@ -113,3 +113,43 @@ For an arriving negative m accept h(m)=1, or for either k=m or its inverse with 
 **Decisive missing step.** For primes in the six Mordell classes, proving a payment somewhere along these paths, including a direct exit on a starting or intermediate row, would prove ordinary ES together with the classical complementary classes and scaling. A large-p-only proof would still need a threshold and finite check. Nothing forces either opposite-divisor test or the HJ boundary so far: the signs supplied in §7 merely select which coordinate to try. A falsifiable next test is to allow **all** second marks with ℓ≥0 of the last first mark, together with the starting and intermediate rows (not just ℓ=0,F, which already fails above). This restricts both the row labels and the corresponding levels independently of any solutions, and is only a sufficient proposal, not an equivalent reformulation of ES. The intended pressure is that for every negative e on these progressions simultaneous failure forbids opposite divisors at *both* levels whenever e≡3 mod 4, and similarly for c when negative. It remains to couple these restrictions across offsets. A further sign or coverage count is not such a force.
 
 **Screens.** §§6–8 use q and the prime inverse permutation (F1, F3), both full tests with 4 not 8 (F2, §2 controls), no restricted-line prediction (F4). The offset and all costs vary with p (B1). The residue test modulo k is the unresolved tie (B2). Many marks are not many hits, and no small-factor cover or inference from a p-average is made (B3–6).
+
+## 9. R1c: simultaneous failure occurs, even with both offset signs
+
+**Counterexample to the §8 pivot test** (exact single-engine EVIDENCE). At p=2521≡1 mod 840 the initial data are q=11, y=1146, d=1, h=5. The last first mark has a=8, b=916, w=944, D=7, G/D=49. Neither the start nor this child pays. For j=1,…,48 divide 17647j by 944 to obtain quotient c and remainder e. At offsets −2,…,3 the counts are respectively 4,8,12,12,8,4. **No** resulting negative digit pays, including the inverse-coordinate options at every row. The same §8 replay command now includes `last_test(2521)`. This is not a failure of ES or of the all-starts graph. Indeed the earlier first mark a=4 has a central ray paying Type II at 55, as in the replay. Nor does 2521 meet p≥8q³ of §7; an eventual assertion isn't refuted. Simultaneous failures here preclude forcing an exit for *every* hard prime solely by contradicting that offset pattern. I dropped this prescribed path rather than add more marks. The failure also illustrates a real asymmetry: a negative label 29 can be hit at the earlier a=6 (j=51 gives e=29,c=245) and be absent at the last a=8; the slopes are not interchangeable.
+
+## 10. Separate pivot: spend a charge on either end of a positive form
+
+Use the II₁ form of `notes/z84/GEOM_LATTICE.md` §§2,14 but leave an integral positive error E, minimized globally at the given prime. Require
+
+    Y≡3 mod 4,   p=4AB−EY,   A+B=uY,   A,B,u,E positive.
+
+Then E≡1 mod 4. Set U=4uA−E, V=4uB−E. We get **three** simultaneous factorizations
+
+    UY=p+4A²,   VY=p+4B²,   UV=4pu²+E².
+
+In particular U,V are positive and 3 mod 4. Conversely any Y≡3 mod 4 dividing p+4A² supplies an actual charge, by taking U its cofactor, E the least positive residue of −U mod 4A, u=(U+E)/(4A), B=uY−A=(p+EY)/(4A)>0. Such data exist: choose a prime Y≡3 mod 4 with (Y/p)=−1 by Dirichlet and CRT; (−p/Y)=1. Choose 1≤A≤(Y−1)/2 solving (2A)²≡−p mod Y. Thus a least E exists and is ≤2Y−5. At its minimum, for both i=A and i=B **every** divisor Z≡3 mod 4 of p+4i² satisfies [−Z] mod 4i ≥ E (positive representatives), by putting the complementary divisor in the Y slot. This retains whole factors, not just signs. E=1 pays directly by §8 at level Y; conversely the E=1 restriction is precisely the II₁ form. Minimum E>1 is quite possible, compare the zeros in `data/z84/geom_lattice/m1_2_1e8.txt` used to choose controls.
+
+**Attempted correction.** Test the full opposite-divisor conditions of §8 directly at U,Y,V and EY (irrespective of character or size). Independently try to change the gap, keeping just A or just B of any minimum-charge witness. For example keep A and change B to B−v=d c, where v is signed and d,c>0. To get a Type II triple at the new level k=4Adc−p ask for A+c=t k with t positive. The exact correction equation is
+
+    (4Adt−1) v = (dtE−u)Y − (d−1)A.
+
+This follows by substituting k=EY−4Av. An integral v with B−v a positive multiple of d suffices: k is positive by A+c=tk and §8 gives (Adc,pdAt,pdct). Start with d=E to move the error into the denominator, then allow d completely free. At fixed d this is equivalent to looking for a divisor f≡−1 mod 4Ad of p+4dA²: f=4Adt−1 and fk=p+4dA², conversely such f gives k and c=(p+k)/(4Ad) positive integral since f≡−1 mod 4Ad. Thus the price at fixed d cannot be dropped. With d free the test has to defeat **every** solution retaining that end, not just this formula at one t.
+
+## 11. Direct tests and bridge
+
+EVIDENCE (one exact engine). `scripts/z98_index_defect.py` enumerates **all** witnesses at charges 1 and 5 for the indicated primes: take A≤B, so p≥(4A−2E)B by Y≤A+B, whence A≤⌊√p⌋+E. Enumerate divisors Y of p+4A² and test B and u exactly. At each prime the minimum is 5, and neither type's opposite-divisor test succeeds at any of the four synchronized labels of any minimum witness.
+
+* At 7681, (A,B,u,Y)=(2,987,23,43) repairs with d=5,t=1,v=2. This changes the level from 215 to 199, giving (1970,76810,7565785).
+* At 225289 all d=5 repairs at either end fail. But A=8 admits c=587,k=119,d=12 (t=5), paying.
+* At **285121**, even d free fails at both ends of both minimum witnesses, (A,B,u,Y)=(16,4514,6,755) and (171,419,2,295). The exhaustive free test for retained i runs through c≤(p+i)/(4i−1) by 4idc−p≤i+c, all k|i+c, and asks for 4ic|p+k. No narrowing to coprime or ordered endpoints is used.
+
+**Allow Type I at the retained end too.** For i one of those four endpoints test all positive d,b with k=4dib−p>0 and k|4di²+1, the other shell test of `notes/z84/GEOM_LATTICE.md` Thm 1. This keeps i in the indicated slot only. Use the identity
+
+    b(4di²+1)=i k + (pi+b).
+
+Thus k|pi+b is necessary, with no division by b and no coprimality assumption. Therefore b≤p(i+1)/(4i−1) and p<4dib≤p(i+1)+b. At **285121** every candidate throughout these bounds fails k|pi+b for each of i=16,4514,171,419. This rules out the other shell too, not arbitrary appearances of i elsewhere in a parametrization.
+
+Replay: `(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z98_index_defect.py)`.
+
+**Scope and pivot.** The §8 prime-class bridge still applies: an exit per hard prime is enough for ordinary ES. The proposed correction at a global minimum is refuted, not just unproved. It fixes a coordinate even after allowing both types at the associated levels. It is not a counterexample to ES, an eventual disproof, or a test of all Type I solutions. F1 uses nontrivial χ at the constructed prime Y; F2 the formulas pay 4 only; F3–4 no composite or (★) inference. B1–6: unbounded search at one p, no average or density transfer; the exact divisor f and the k|i+c condition locate the unpaid tie. A genuinely different step would need to break both end constraints, not just vary the subfactor d. A concrete falsifier for any suggested simultaneous-minimum law is to require a constructed payment at **285121** while respecting the two displayed triples of factors; using 7681 as the only test misses this issue.
