@@ -4,7 +4,7 @@
 
 Result: All trace-one generating pairs of the constructed order O stay in one plane; allowing square-index suborders can turn out of that plane and give genuine integral exits, but ≍ X/(log X)^{3/2} hard primes up to X have no such nonparallel exit from any of these seeds. With arbitrary index, a level swap recovers every b=1 exit; beyond that line the nonparallel outputs use Oε(Z^{9/10+ε}) classes per modulus dyad. Label: PROVED (rel. standard quaternion discriminant and ramification facts, Dirichlet, §6 sieve inputs and quadratic ideal/unit facts); finite rows EVIDENCE
 Scope: Ordinary primes in the six Mordell classes. In §3 arbitrary separation is tested only on L=1. The §6 obstruction is to nonparallel pairs with the indicated paid square index inside O, not all changes in O, or arbitrary maximal overorders. §7 drops that index restriction; the unrestricted-index result covers the b=1 line and gives a summability bound only for outputs beyond it, not an infinite miss theorem for the union. §8 constructs a paid 5-neighbor at 2521 without using a solution as input (EVIDENCE, single prime). No ES claim.
-Review: cross-model (Opus on 9f4b6920b §§1–3, `data/z107/xreview/REVIEW_LINES_OPUS.md`, scope, F2 and replay fixes applied); Opus on a27b22ba9 §§4–6, `data/z107/xreview/REVIEW_LINES_R2_OPUS.md`, §4 wording fixed; Opus on c67fd6fe3 §7, `data/z107/xreview/REVIEW_LINES_R3_OPUS.md`, presentation fixes applied; Opus on 97fa35016 §8, `data/z107/xreview/REVIEW_LINES_R4_OPUS.md`, replay target added
+Review: cross-model (Opus on 9f4b6920b §§1–3, `data/z107/xreview/REVIEW_LINES_OPUS.md`, scope, F2 and replay fixes applied); Opus on a27b22ba9 §§4–6, `data/z107/xreview/REVIEW_LINES_R2_OPUS.md`, §4 wording fixed; Opus on c67fd6fe3 §7, `data/z107/xreview/REVIEW_LINES_R3_OPUS.md`, presentation fixes applied; Opus on 97fa35016 §8, `data/z107/xreview/REVIEW_LINES_R4_OPUS.md`, replay target added; §9 none
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -239,3 +239,17 @@ At **2521** the two k=11 orders of §4 have no integral paid pair. The forward r
 If D|t, take K=kD, F=t/D and v=FK−n. Then A/D=4nF−1 and p+K=4nv, so v>0 and (nv,pnF,pvF) pays exactly. D is the least positive candidate for this particular change: a transfer keeping n and multiplying k by a positive d with d|A, A/d≡−1 mod 4n requires d≡D mod 4n. This is a different calculation from the flip. It also picks D=5 and pays at 2521 and 66529 (the latter at K=95, F=22), yet at 200041 the same D misses because t=2274. Here it is not necessary to infer a rational conjugating matrix from a norm divisor. It is the changed row that pays. The rule has a residual B2 test (`../../FRONTIER.md` §3): D|t forces D|A, and if D|A then gcd(D,n)=1 and D|t. Allowing all seeds, including D=1, would admit hits one started with. Thus I do **not** propose arbitrary neighbor supply or a connectivity argument as a bridge to ES.
 
 Replay (EVIDENCE; same-engine replay and independent exact 2521 quaternion calculations by Opus, `REVIEW_LINES_R4_OPUS.md` §4): `(set -o pipefail; ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z107_lines_neighbor.py | diff -u data/z107/lines/neighbor.txt -)`. The program does not call either of the solution enumerators. No theorem for all hard primes or claim of a 4→8 transfer. The prime-to-p hypothesis gives the unit and sign restrictions; the new e=1 exits are strict Type II, impossible at odd squares by §2. This is not a claim about 4545 or a restricted line.
+
+## 9. Decision on widening the second selector
+
+**Exact inverse bill (elementary).** The tempting relaxation is to allow any root lift but keep the starting k **prime**. This already loses the selection mechanism, even though the decoded window need not be prime. At p≡1 mod 4 prime, take a prime k≡3 mod 4, 1≤n<p, E≥1 and require the actual root k|p+4En². Set
+
+    A=(p+4En²)/k,    T=⌈A/(4En)⌉,    D=4EnT−A.
+
+Then D≡1 mod 4, 0<D<4En. If D|T, set F=T/D and v=kT−n>0. Now p+kD=4Env and n+v=kDF, so the exact output is Env,pEnF,pEvF. Conversely take **any** Type II output in the form pF+u+v=4EFuv with u≤v. Set K=4Euv−p=(u+v)/F, and choose *any* prime k≡3 mod 4 dividing K (there is one). Write d=K/k. Use n=v; indeed p≥4uv−u−v≥2v. Then
+
+    A=d(4EvF−1),      d≤(u+v)/3<4Ev.
+
+Consequently T=dF by the **ceiling itself**, D=d. Thus even a prime source and exact least transfer, without controlling how n was selected, amount to asking for Type II. This explains why further arbitrary root lifts are not a forcing argument.
+
+The short-root alternative would be genuinely restrictive. Require 2n<k. Then n is the smaller arm, and for a given Type II tuple the test is possible iff the largest prime k≡3 mod 4 dividing K satisfies both k>2u and K/k<4Eu, by the same calculation with n=u. At fixed k,n,T one would not need to guess E: the width of the interval for E in p+kD=4En(kT−n) with 0<D≤T is kT/(4n(kT−n))<1, so only E=⌈p/(4n(kT−n))⌉ can work. But the resulting remainder D still has to divide T; the interval alone does not force that. Likewise a strict decrease in A in the first selector does not pay even the next row (§8). I do not have a descent invariant preserving that last test or a way of forcing the short-root event. The scope is ordinary Type II only; no inference for Type I, squares, or 8/p.
