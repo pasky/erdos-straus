@@ -1,7 +1,7 @@
 ## §0
 Result: At every sufficiently large hard prime separately, at each scale `p^.95 ≤ H ≤ p^.9999`, a balanced opposite-sign pair can realize a prescribed factor D (any even `D≤p^.001`) of the second simultaneous label, with the whole first label met and at most four distinct rough primes left to test; for `D≤exp(.001√log p)` their separate quadratic tests can all be met. Label: PROVED rel. Dirichlet GRH as in STATUS §1B (Lean checks reported, unrefereed), Weil–Estermann, Mertens and the dimension-one linear sieve; §4 also Shiu. EVIDENCE (finite tests).
 Scope: Partial determinant-one labels, not a payment, not a bound for the least ES witness, not ES at arbitrary primes. No sign distribution conjecture for the carry.
-Review: none
+Review: cross-model §§1–4 at `54485b049` (`data/z106/xreview/REVIEW_PACKET_OPUS.md`, `d120ebec3`, accepts with required finite filter fix F1; corrected `y≡2 mod 16` run below also replayed by reviewer).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -53,9 +53,9 @@ Indeed complete the two progression indices modulo pm; M is a unit. The zero fre
 
     f(3)−o(1)=(2 exp(γ)/3) log 2 − o(1).
 
-The upper counts in the same units have main terms `g(ℓ)(F(3−u)+o(1))`, `u=log ℓ/log z`, with `F(s)=2 exp(γ)/s` for `0<s≤2`. For `s<1` one can instead stop the upper sieve at `z^s` with parameter one and use `V(z^s)/V(z)≤(1+o(1))/s`; s is bounded away from zero. The remainder sums are negligible even after summing over ℓ: a squarefree modulus ≤L arises at most three times in this sum.
+The upper counts in the same units have main terms `g(ℓ)(F(3−u)+o(1))`, `u=log ℓ/log z`, with `F(s)=2 exp(γ)/s` for `0<s≤2`. For `s<1` one can instead stop the upper sieve at `z^s` with parameter one and use `V(z^s)/V(z)≤(1+o(1))/s`; s is bounded away from zero. The remainder sums are negligible even after summing over ℓ: a squarefree modulus ≤L arises at most once in this sum since the other primes are <z.
 
-Give each sifted entry cost `∑_{z≤ℓ<Y, ℓ|t}(1−log ℓ/log Y)`. Its total cost in the same units is at most
+Use a linear Richert weight (compare the different sieve population in `notes/z83/G11_OMEGA2.md` §2). Give each sifted entry cost `∑_{z≤ℓ<Y, ℓ|t}(1−log ℓ/log Y)`. Its total cost in the same units is at most
 
     ∫₁³ (1−u/3) (2 exp(γ)/(3−u)) du/u + o(1) = (2 exp(γ)/3) log 3 + o(1)
 
@@ -73,16 +73,19 @@ Indeed `k≡−p mod 4D` gives `(D/k)=χ(D)` by reciprocity on the odd part and 
 
 |p|B|B with `10x<13y`|partial|I at z|II at z|
 |---:|---:|---:|---:|---:|---:|
-|1129|4|0|3|1|0|
+|1129|4|0|2|0|0|
 |1801|6|0|1|0|0|
-|2521|0|0|1|0|0|
-|29761|18|0|50|1|0|
-|3361|8|0|6|0|0|
-|409|7|0|1|0|0|
-|83449|12|0|156|0|0|
-|102001|12|0|184|3|0|
+|2521|0|0|0|0|0|
+|29761|18|0|31|1|0|
+|3361|8|0|2|0|0|
+|409 (non-hard)|7|0|1|0|0|
+|577 (non-hard)|7|0|1|0|0|
+|5569|11|0|3|0|0|
+|9601|8|0|7|0|0|
+|83449|12|0|92|0|0|
+|102001|12|0|92|2|0|
 
-At 2521 the sole partial row is `(989,938,2391)` in `(x,y,k)`, so `t=469=7·67`; the paid charge-two record in `notes/z99/RECORDS.md` §2 is not a (B) hit. At 1801 the partial row is `(357,290,1463)`, with `t=5·29`. Neither this row nor its sum forces a hit. At 29761 this is a different screen from the inverse band of z102 §17. These examples alone do not concern large-p forcing. Replay, including additional line-zero controls:
+**F1 replay correction.** The original script erroneously used `y≡2 mod 8`; this table and §4 use the stated `y≡2 mod 16`. At 2521 the former row `(989,938,2391)` has `t=469≡5 mod 8` and is excluded; the paid charge-two record in `notes/z99/RECORDS.md` §2 is not a (B) hit. At 1801 the partial row is `(357,290,1463)`, with `t=5·29`. Neither this row nor its sum forces a hit. At 29761 this is a different screen from the inverse band of z102 §17. These examples alone do not concern large-p forcing. Replay, including additional line-zero controls:
 
 ```
 (ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z106_packet.py)
@@ -136,6 +139,6 @@ for an absolute C, summing over that progression in the indicated range (use `pD
 
 Each remaining index has the requested choice by full rank; the product of those quadratic equalities gives `χ(xy)=−1` by §2. To avoid a multiplicity loss from switches, for each index retain **all** good choices: there are `2^(r−Ω(t))≥2^(r−4)`. A given `(x,y)` determines k by (1), and each of the `2^r` orientations determines K,X uniquely. This proves the claimed supply. ∎
 
-**Pivot test (EVIDENCE, same replay as §3).** For `ℓ|t` take `j_ℓ=−p mod 4Dℓ` in `(0,4Dℓ)`. The smaller candidate `(p+j_ℓ)/4` has `Dℓ` built in as a divisor. Test **all** II exits there. Of the §3 partial rows at 5569, two have `t>1` squarefree with at most four primes and the separate quadratic signs, but neither gives such an exit for **any** of its primes. At 3361 the figures are four signed, zero exits; at 29761 they are 27 signed, four with exits. No scale cut in these tests. Thus the least lift alone cannot be a threshold-free completion principle even after filtering the partial rows for signs. A concrete next test is to allow all positive lifts `j_ℓ+4Dℓ i<p` with `ℓ` a **proper** prime divisor of t, asking whether this extension can force an exit from some signed row or whether it merely samples isolated factors of `(p+j)/4`.
+**Pivot test (EVIDENCE, same replay as §3).** For `ℓ|t` take `j_ℓ=−p mod 4Dℓ` in `(0,4Dℓ)`. The smaller candidate `(p+j_ℓ)/4` has `Dℓ` built in as a divisor. Test **all** II exits there. Of the §3 partial rows at 9601, five have `t>1` squarefree with at most four primes and the separate quadratic signs, but none gives such an exit for **any** of its primes. At 3361 and 5569 there are no signed rows; at 29761 there are 15 signed, three with exits. No scale cut in these tests. Thus the least lift alone cannot be a threshold-free completion principle even after filtering the partial rows for signs. A concrete next test is to allow all positive lifts `j_ℓ+4Dℓ i<p` with `ℓ` a **proper** prime divisor of t, asking whether this extension can force an exit from some signed row or whether it merely samples isolated factors of `(p+j)/4`.
 
 **Checkpoint.** The dependency across scales comes from the same bounded input: nearby divisors of `py+1` preserve all old labels in D while the small-residue classes of their complementary factors are forced as well. Unlike z102 §§18–21 the unsampled label is now supported on at most four actual rough primes, even with separate quadratic compatibility in §4. This is not a small modulus or a small numerical error: the t product still has size `≍H/D`. No estimate here forces its full individual labels, and balanced (B) alone cannot cover even the small controls. The `2^r` switches give a vector space for signs only, **not** unrestricted powers for other characters. To continue, test whether the same inverse-edge construction can force exits at smaller levels extracted from t or across many different inherited D, allowing unbalanced exits rather than asserting repayment of every partial packet. The decisive step is to remove a rough place without copying any factors or paying again in an equally large new modulus.
