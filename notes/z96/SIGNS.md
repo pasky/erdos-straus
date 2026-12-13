@@ -1,7 +1,7 @@
 ## §0
-Result: The signed-to-positive integral similarity count has an exact linear main term weighted by the lcm of conorm determinants; only Type II at matching gcd squareclass contributes and even the minimum index at p=3361 is 316608. Label: PROVED (relative to signed valuation and colour, elementary lattice theory); EVIDENCE (finite tests)
-Scope: Standard 4/p, p prime 1 mod 4; one binary-lattice transfer attempt, NOT an existence result.
-Review: none
+Result: Only Type II contributes to integral conorm similarity (exact multiplicity, minimum index 316608 at 3361), whereas only Type I can supply either positive type preserving the ratio of the two negative slots. Label: PROVED (relative to signed valuation and colour, elementary lattice theory); CERTIFIED (§3 at 3361); EVIDENCE (other new finite tests)
+Scope: Standard 4/p, p prime 1 mod 4; binary-lattice and ratio transfers, NOT a general existence result.
+Review: cross-model (Opus `data/z96/xreview/REVIEW_SIGNS_OPUS.md`, through §5 at `1917d4412`; §6 onward not reviewed)
 Triage: NULL
 STATUS delta: none
 
@@ -37,7 +37,7 @@ Then necessarily
 
     t = m U²,   |det T| = m U V,   m a positive integer ≥ q,        (2)
 
-where q is the least nonresidue. Indeed t is integral by matrix content, as is the reverse multiplier `t'=det(T)²/t` from the adjugate. Since `t'/t=V²/U²`, the formula follows. If p does not divide m, then T is invertible mod p, and at each end the reduction of F is a square times `±bd` (rank one; take a to be the p-free conorm). Thus χ(m)=−1; if p divides m the lower bound is automatic. This leaves a genuine twist available, not an isometry claim disguised as a similarity. For example q is unbounded even for hard p by Dirichlet and reciprocity, so no bounded-index operation on these planes works uniformly.
+where q is the least nonresidue. Indeed t is integral by matrix content, as is the reverse multiplier `t'=det(T)²/t` from the adjugate. Since `t'/t=V²/U²`, the formula follows. Here p divides neither U nor V since e,b,d,f are p-free by the valuation lemma. If p does not divide m, then T is invertible mod p, and at each end the reduction of F is a square times `±bd` (rank one; take a to be the p-free conorm). Thus χ(m)=−1; if p divides m the lower bound is automatic. This leaves a genuine twist available, not an isometry claim disguised as a similarity. For example q is unbounded even for hard p by Dirichlet and reciprocity, so no bounded-index operation on these planes works uniformly.
 
 ## 3. Exact minimization and pressure test
 
@@ -47,7 +47,7 @@ For a fixed compatible pair write `F_S=[[a,b],[b,c]]`, `F_P=[[A,B],[B,C]]` (loca
 
 Indeed its pairing with h and the oriented area are prescribed relative to `F_S[h]` by (1),(2). Conversely this identity gives the pairing and area with `t=F_S[h]/A`; the determinant then forces the remaining length. So find the shortest nonzero h for F_S in the simultaneous congruence kernel making l integral. Each row `(r,s)` acting on the current basis gives coefficients i,j; if `d=gcd(i,j)>0` and `ix+jy=d`, change basis by columns `(x,y)·UA/gcd(UA,d)` and `(−j/d,i/d)`. This is exact by Bézout. Ordinary binary Gauss reduction finds the minimum: when `2|⟨u,v⟩|≤F_S[u]≤F_S[v]` every integral nonzero combination has norm at least `F_S[u]` by `x²−|xy|+y²≥1`. Otherwise subtract the nearest multiple and swap when shorter, decreasing the minimum until reduced.
 
-**EVIDENCE (one engine).** At p=3361 there are 15 positives, 488 one-negative and 420 two-negative. Only `(r,kernel(e))=(2,5)` matches; the only compatible positive is `(850,84025,571370)`. The separate minima of UV and m are 210 and 39; the minimum index is **316608**, at `S=(−2688800,−16805,800)`, `U=16,V=17,m=1164`, columns `(0,97),(3264,−3264)` in displayed triple orders. Even the freedom to choose any input and any homothety doesn't give a cheap sign change here. The minimum uses a *known output*; it cannot be cited as supply.
+**CERTIFIED at 3361 (script below plus Opus independent signed enumeration and brute-force minimum check by Cramer's rule; no extrapolation of the second minimum check to higher primes).** At p=3361 there are 15 positives, 488 one-negative and 420 two-negative. Only `(r,kernel(e))=(2,5)` matches; the only compatible positive is `(850,84025,571370)`. The separate minima of UV and m are 210 and 39; the minimum index is **316608**, at `S=(−2688800,−16805,800)`, `U=16,V=17,m=1164`, columns `(0,97),(3264,−3264)` in displayed triple orders. Even the freedom to choose any input and any homothety doesn't give a cheap sign change here. The minimum uses a *known output*; it cannot be cited as supply.
 
 Replay: `(ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z96_signs.py)`. Enumerate by least positive x≤3p/k and `(a y−b)(a z−b)=b²`, `a=kx−p,b=px`, either sign and smaller absolute factor first. No cap on y,z. Both numerator controls agree with `notes/z80/EXTREME` §8. The comparison at 131 is for counts only (p not 1 mod 4).
 
@@ -80,6 +80,66 @@ Hence `m=F_S[h]/(U²A)` on the rank-two kernel has determinant exactly H: the ba
 | F1 odd squares | Primality and the p-character distinction in §2; no typed witness inferred at squares. |
 | F2 numerator | Counts by 0/1/2 negatives: 8/131 `0/11/11`, 8/241 `0/60/56`; 4/131 `32/48/16`, 4/241 `8/117/98`. Reduction alone is numerator-blind. Changing 4 to 8 halves the permitted common factor; it must still be a positive integer. No assertion on C-even hits. |
 | F3 composites | The valuation argument is for primes. Nothing on 4545 or the 285 restricted zeros. |
-| F4 hard lines | The test uses both types, not (★) or 𝔊*. Actual transfers at 409,577,5569,9601, but not a proof of supply on any zero list. |
+| F4 hard lines | The test uses both types, not (★) or 𝔊*. Transfers at all nine tested inputs 73,193,409,577,1009,2521,3361,5569,9601; among them 409,577,5569,9601 are (★) zeros. Not a proof of supply on any zero list. |
 
-B1–6: p fixed throughout, no bounded menu, no pooling large primes, average, detector estimate, class inference from parity or finite-level test (`notes/z75/DISPROOF_OBSTRUCT`, `notes/z77/DISPROOF_KUMMER`). A single P can accept arbitrarily many matrices. In particular a lattice-point count of matrices is not a count of P's. The exact tie is the integer quotient in §1, equivalently at a positive Type II endpoint `4efb−1 | p+4eb²` with the divisor in `−1 mod 4eb`. Even the exact multiplicity in (3) leaves its leading coefficient unknown without first selecting outputs. The potential next attack is on W directly, by fixing the difference w of its columns and slicing along the line of fixed pairing with w. For instance when a is the p-free conorm and p divides both others, b,c are proportional to the two complementary projections onto w. This has to produce an actual integral quotient, not just approximate the continuous angular sector.
+B1–6: p fixed throughout, no bounded menu, no pooling large primes, average, detector estimate, class inference from parity or finite-level test (`notes/z75/DISPROOF_OBSTRUCT`, `notes/z77/DISPROOF_KUMMER`). A single P can accept arbitrarily many matrices. In particular a lattice-point count of matrices is not a count of P's. The exact tie is the integer quotient in §1, equivalently at a positive Type II endpoint `4efb−1 | p+4eb²` with the divisor in `−1 mod 4eb`. Even the exact multiplicity in (3) leaves its leading coefficient unknown without first selecting outputs. §6 tests the open projections directly.
+
+## 6. W without P: angular variable (PROVED)
+
+Write `F=F_S`, `D_S=4pe₀ n²` in signed Type II. Take columns h and `h−w`, fix the difference w, and put
+
+    s=F[w],  x=⟨h,w⟩/s,  y=det(w,h)/s.
+
+Up to the common factor s the conorms are exactly `(D_S y²−x(1−x),x,1−x)` by the Gram determinant. At rational level x,y run independently over all rationals at any nonzero w (solve the invertible linear system). Clearing both columns together leaves the primitive conorms unchanged. Permute so that the first conorm must be the p-free one; write `x=b/(b+d)` in lowest terms, `0<x<1`, and `η=2n(b+d)|y|`. The first conorm after scaling the latter two to b,d is
+
+    (p e₀ η²−bd)/(b+d).
+
+Strict positivity just asks for the open range `p e₀ η²>bd`. But §2 applied to any paid point requires this quotient to equal `bd/(p f)` with f a positive integer. Its desired gcd e then satisfies
+
+    e = (pf+b+d)/(4bdf) = e₀·(pη/(2bd))².
+
+Conversely for any such integer e in this squareclass, choose η by this formula. All that is left is `4ebd−p>0` and `4ebd−p | b+d`. In particular *every* slope admits open angular choices even on the empty donor at 13 (§4). On fixing the projection, the angle is already prescribed by the gcd and yields no extra rounding parameter. I left W rather than count angles as if they were independent.
+
+## 7. A constructive exchange outside the similarity model (PROVED)
+
+Instead take the Type I donors, which cannot contribute to W. Start with **any** two-negative Type I donor at p, its only positive slot first, and write
+
+    S = u(ab,−bt,−pat),     k=p−4abu>0,     kt=pa+b,    (a,b)=1.
+
+This is §2 with renamed parameters. Conversely one may choose coprime a,b and any divisor `0<k<p` of `pa+b` in the class p mod 4ab; `u,t` follow. Try to make *all* slots positive, allowing the last two to scale by the same negative rational, and the first by an independent positive rational. Pick coprime `m|k, n|t` with
+
+    m+n=4ab r.
+
+Then set `j=k n/m`, `e=u+(k/m)r`, `h=t m/n`. This gives the positive triple
+
+    P=e(ab,bh,pah).
+
+Indeed `j=4abe−p`, `jh=pa+b`. No denominator retained by assumption. In reverse any positive Type I triple paired at this ratio with the p-slot still last has `j≡−p mod 4ab`; divide j,k by their gcd to get n,m (use `(k,4ab)=1`). Thus the exchange must take **opposite divisor classes on the two actual sides of the factorization kt**, not two arbitrary divisors of their product. A Type II donor with both p-slots last cannot do the analogous exchange: it would require `k,j|a+b` and `4ab|k+j`, impossible for `ab>1` since `2(a+b)<4ab`, and for `a=b=1` since `j≡3 mod 4`.
+
+**A second output.** In either one-sided exchange (`m=1` or `n=1`), `L=4ab r−1` is the larger of m,n and divides `pa+b`; `d=(pa+b)/L`. The same data give the positive Type II triple
+
+    r(bd,pab,pad),     4rabd=pa+b+d.
+
+Conversely start from any Type II in §2 with `e=r,f=a`. Mark b (allow both orders). If `k|d` and `k≡p mod 4ab`, take the signed donor at k and `n=L,m=1`; here `d<p` since `rbd<p`. If `j|d, j≡−p mod 4ab` and `jL<p`, take `k=jL, m=L,n=1`. This enumerates both one-sided tests exactly. In particular the k=1 subcase of the first is just `notes/z93/DIRECT.md` §2 (2), already known to fail; no claim that this part is new.
+
+**EVIDENCE.** At 422041 (z93's order-one failure) `k=9,a=13,b=2,d=3105,r=17` works. But at 317209 all 54 ordered Type II options miss the `m=1` test. Exactly one gives the reverse orientation: `a=5,b=1,d=154,r=515,j=11`. Its signed input `(50980,−142744,−226398407480)` gives the two outputs with `(m,n)=(10299,1),(33,7)` respectively (the second is genuinely two-sided). **Both one-sided tests fail** at 16267729: none of the 98 ordered Type II options works. Yet `a=9,b=1,k=13,j=59` gives an exchange `(13,59)` from signed `(4066929,−5089207637394,−745108656028702724034)` to `(4066947,1121355798394,164177210167670045034)`.
+
+Replay: `(ulimit -v 900000; timeout 25 uv run --offline --no-project python -B scripts/z96_signs_ratio.py)`. Enumerate `p/4<X=rbd≤(p+1)/3` by `4X−p≤b+d≤bd+1≤X+1`. For `i=min(b,d)`, `l=max(b,d)` use `3ri²≤p+1` and `p/(4ri)<l≤(p+i)/(4ri−1)`; equality `i=l` is impossible by coprimality and `4X−p≥3`. Check both orders, with `a=(b+d)/(4X−p)` when integral. Exact integer arithmetic, single engine.
+
+**Gap and screens.** The exchange pays both types in the one-sided case and uses the actual signed supply. But at fixed k,t the existence of a pair of divisors summing to zero modulo the actual `4ab` has not been forced. No symmetry of independent orientations or large supply by itself implies this. F1 and F3 use the prime valuation/colour facts, F2 uses 4 in the sum and would need 8 dividing the corresponding sum at numerator 8; F4 does not assume any restricted line. No p-average, pooling or lift from a finite-level test.
+
+## 8. What if the p-slots change? (PROVED)
+
+The preceding exchange was I to I, with an extra II output only guaranteed in the one-sided cases. Allow any ordered positive output preserving the ratio of the two negative slots. Their p-valuations differ for a Type I donor and agree for Type II. This forces the p-slot positions for each output type, by the valuation lemma. In the I to II case we need exactly
+
+    L | kt,     L≡−1 mod 4ab,
+
+because the positive denominators must be `r(pab,bd,pad)` and `L=4abr−1, Ld=pa+b`. This permits L taking parts of **both** k and t. At 16267729 take `a=17,b=1,k=21,L=5439,d=50846`, so `L=21·259` and `r=80`. These are exact identities, and give a second way out after the one-sided failures.
+
+**II to I is impossible, too.** Write the donor as `u(ab,−pat,−pbt)`, with `(a,b)=1`, `k=p−4abu>0`, `kt=a+b`. A Type I output preserving this ratio would be `e(pab,ah,bh)` with `p∤h` by §2. Hence `pj=4eab−1` and `jh=a+b`. So `jk≡−1 mod 4ab`. Put `R=(jk+1)/(4ab)` and `M=ht`. These positive integers would give
+
+    (a+b)² + M = 4RMab.
+
+This is impossible even without the divisibilities. For RM=1 the equation says `(a−b)²+1=0`. Otherwise fix R,M and take a solution minimizing a+b with `a≥b`. The monic quadratic in a has a positive integral other root `a′=(4RM−2)b−a=(b²+M)/a`. At b the polynomial is `M−4(RM−1)b²<0` since `4(RM−1)>M` for RM≥2. Thus `a′<b<a`, contradicting minimality. Together with §7 this excludes **every** two-negative Type II donor in the ratio construction, opposite to §2's restriction for conorm similarity. It does not rule out changing both the ratio and the plane.
+
+**Remaining issue.** For Type I, signed supply is easy at `k=1`, but then both ratio targets reduce to z93's restricted divisor test. Escaping that restriction at a fixed p needs a signed row `k>1` supplying either a genuine two-part opposite pair (§7), a divisor of the combined kt as above, or another one-sided exchange. The finite examples do not force such a row.
