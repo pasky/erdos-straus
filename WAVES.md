@@ -11,6 +11,15 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z106 (2026-12-13 UTC): transferring partial labels and joining prime-power tests
+`+` PROVED (`notes/z106/PACKET.md` §§2,4, rel. Dirichlet GRH and §0 inputs; unrefereed, deduction not formalized): at each sufficiently large hard p, balanced `kx=py+1` with opposite signs can meet `4D|p+k` for any even `D≤p^.001`, leaving `y/D` squarefree with ≤4 rough primes. For `D≤exp(.001√log p)` all their separate quadratic tests can be met.
+`+` PROVED (`PACKET` §§6–7, same inputs, smaller D range): with ≤9 rough primes, take two unpaid primes from the specified band on possibly different rows. Both can be paid successively on a **new unbalanced** row, leaving one prime.
+`−` PROVED (`PACKET` §8, elementary given the §7 supply rel. Dirichlet GRH): for each terminal K almost all constructed y admit no determinant-one repair at that y. Under the old-prime Type II misses, almost all also miss every higher Type II lift at the three primes. No exclusion at other y.
+`+` PROVED (`notes/z106/BINOMIAL.md` §§2,4–7, elementary; realization rel. Dirichlet): scaled factorial jumps suffice for ordinary ES under the stated strip tests. At k=103 twelve selected towers jointly cover all 51 phases via the fall and mixed tests, neither alone. The bound on fall coverage under mixed failure remains asymptotically sharp for the two specified masks under joint failure.
+`−` PROVED (`BINOMIAL` §6, rel. Brun–Titchmarsh and fixed-AP PNT): positive lower relative density of primes miss every instance of the §5 sufficient threshold, not necessarily the actual jumps. EVIDENCE (§6, single C++ engine): no hard prime through 500 million misses both scaled strips globally.
+`→` Still need the last full residue or an exit at some window of each prescribed prime. No universal payment or ES decision.
+`R` Five Opus mathematical reports in `data/z106/xreview/REVIEW_*`; finite filter and failure hypothesis corrected. Consistency audit `data/z106/xreview/EXPORT_OPUS.md`.
+
 ### z105 (2026-12-13 UTC): theorem-rule witnesses and horizontal lattice tests
 `+` PROVED (`notes/z105/CLOSURE.md` §§19–23, rel. Herbrand/compactness, signed translation and z83 `IE1_DECIDER` §10 for comparison to `IE₁`): every `U`-provable bounded open search reduces over discretely ordered rings to a single deterministic local descent with affine updates and product tests. Polynomial bounds in numerical values, not bit lengths.
 `+` PROVED (`CLOSURE` §§24–25, same inputs): unit-neighbor local minima on integer boxes for polynomials of state degree ≤5 axiomatize `U` over that base. Even two separately convex quartics with a binary selector suffice. No global polynomial minimization assumed.

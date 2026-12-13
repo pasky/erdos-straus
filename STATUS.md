@@ -1,6 +1,6 @@
 # STATUS — the master summary of current results
 
-*Last wave included: **z105** (2026-12-13 UTC). This file is curated, not a log, and is capped at about 250 lines. Rules for
+*Last wave included: **z106** (2026-12-13 UTC). This file is curated, not a log, and is capped at about 250 lines. Rules for
 changing it are in `AGENTS.md` §3. When this page and a source note disagree, the source wins; fix this page.
 The wave-by-wave history is in `WAVES.md` (z44 onwards) and in `STATUS_HISTORY.md` (through 2026-10-19). The
 expert-level deep reference is `FRONTIER.md`. Citations of "STATUS.md §…" written before 2026-11-19 refer to
@@ -23,7 +23,7 @@ expert-level deep reference is `FRONTIER.md`. Citations of "STATUS.md §…" wri
   * The main term M_BM(p) ≍ log²p is an unconditional theorem (§1B).
   * No standard conjecture is known to imply the lower tail.
   * No precedent of this shape is known for any natural problem.
-* **Campaign state.** The December campaign continues across waves. Wave z93 reduces both z86 leading constants in p for negative Hirzebruch–Jung length by one eighth and gives an explicit coefficient for large q (§1B), without changing the order of the bounds. ES in ℕ remains open (`WAVES.md`, z86–104).
+* **Campaign state.** The December campaign continues across waves. Wave z93 reduces both z86 leading constants in p for negative Hirzebruch–Jung length by one eighth and gives an explicit coefficient for large q (§1B), without changing the order of the bounds. ES in ℕ remains open (`WAVES.md`, z86–106).
   PROVED (rel. inputs in §1A–B,E, §2 item 4): `T_Π` and `T_mix` fail rank-four Euclidean LLL independently of the z84 §8 audit; a norm-seed cut with TS at `P` fails it relative also to that audit. Rank-four LLL is a `∀E₁` theorem of `U`, so none models `U`; see §1E for the power-cut hypotheses. `IOpen+(Exp) ⊬ ES` (rel. Kovalyov `arXiv:2611.32205` Thm 3.1).
   Almost-all lower bound raised to `R(p) ≥ (C₂−ε)M₀(p)`, `C₂ = 6/7 + log(15/14)/937500` (dyadic all-prime limsup mean of `R/M₀` at most `6/7 + 36 log(64/63) < 1.425`; chart-O equilateral budget `X^{7/6+o(1)}` for recombined two-cell modes, not a power saving on `X`). At hard primes with least nonresidue `q→∞`, `log(1+e*) ≪ (log log q)^C` for some absolute C, allowing a composite root (`notes/z85/CAP.md` B; inputs in §1B).
   **Verification event (`notes/z84/LIT_SCOUT.md` §2):** GRH for Dirichlet L-functions (Alpöge–Claude Lean proof; statement/kernel checks of all five headline theorems by Sutherland finished 2026-11-27; RH part also Lean FRO/Mathlib Nov 21; unrefereed) upgrades vetted Dirichlet-only GRH clauses below; it does not touch B2.
