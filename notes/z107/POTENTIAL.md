@@ -6,7 +6,8 @@
 Result: A reduced-numerator potential on the common bank of one-odd 2/p donors starts exactly one unit from payment. The whole nonterminal bottom layer of the maximal bank is known, but a jump spending even an arbitrary single donor's lcm can fail at 59929.
 Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python; Opus replay all ten, independent SymPy enumeration seven through 59929, §2).
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied)
+Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3 onward none
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -71,3 +72,87 @@ diff -u data/z107/potential/bank.txt /tmp/z107_bank.txt
 |F4 restricted zeros|409,577,5569,2521,3361 retain their restricted scopes; targets here include both types.|
 
 B1–6: no averaging over `p`, scale estimate, CRT coverage, signed substitute or sign-only transport. The next test is a three-divisor jump in the **joint** bank. It would have to use a feature forced by coexisting donors, and not just their number or the lcm's size. An independent pool of arbitrary factorizations of a number representing half the target could lack a doubling theorem.
+
+## 3. Second move: normalize away a dyadic defect
+
+**Positive switch.** Instead of retaining the bank, start from any of its cost-2 donors `(u;v,w)`, odd slot first, and order the two even slots. Write `v=g a,w=g b`, with `(a,b)=1`. Then `a,b` are odd, `ν₂(a+b)=ν₂(g)` and `ab|pu` by
+
+```
+               2gabu=p[gab+u(a+b)].
+```
+
+Indeed the equation modulo the even power of `g` gives the valuation assertion by comparing `gab(2u−p)` with `pu(a+b)`; `2u−p` is odd. Try **one jump**
+
+```
+        4/p = 2/v + 2b/[u(a+b)] + 4a/[p(a+b)].                    (J)
+```
+
+This follows from the donor equation. Compared to the initialization, the two remaining shares have been retagged, not subjected to a common rounding. It is the neutral shift `ρ=2v/p` of z92 `COVER` §9 on one ratio, not a new identity for the ES surface. The two candidate denominators have ratio `(u/w)ρ`. The point here is an exact test of **which** exits it can reach. The last two reciprocals pay iff
+
+```
+                     4|g,     a|p,     b|u.                       (P)
+```
+
+Indeed the two denominator integrality tests reduce directly by coprimality. At depth at least two the product of their denominator debts (the reduced numerators of the reciprocals) is exactly `a b / ((a,p)(b,u))`. This last cost is not promised to be below 2. At (P) we have an actual drop to 1 without knowing any target: output `(v/2,u(a+b)/(2b),p(a+b)/(4a))`. These new slots need not divide the original bank. The paid exit is unconditional, not the supply of an orientation satisfying (P).
+
+**What forced moves would suffice?** A secondary descent on deep donors to `a|p, b|u` would suffice if one can also enter the deep layer. An immediate sufficient state is a deep donor with `p∤ab` and `u` a prime power: then `ab|u` and one of the coprime legs is 1. This test is intentionally only sufficient. The following exact characterization locates the actual difficulty even for the unrestricted (J).
+
+## 4. A bijection, not five independent chances
+
+**Theorem (elementary).** At a prime `p≡1 mod 8` the successful **oriented** donor jumps (J) are in bijection with positive words
+
+```
+                     p=k X Y−X−Y
+```
+
+up to interchanging `X,Y`, having **exactly one** of the five marks
+
+```
+                4|k,   4|X,   4|Y,   4|kX−1,   4|kY−1.            (5)
+```
+
+Include `k=1` or an endpoint 1. This counts jumps, **not necessarily different output triples**. By `DEDEKIND_ES.md` Thm 4.5 these are the usual five marks on internal good words, but the theorem here distinguishes exclusive from simultaneous marks and gives an input without assuming the word. Modulo 4 the singly marked words have, on sorting the two endpoint **residues** ascending, exactly the rows in this table. It also gives the reverse map. Write `u=b h,v=g a,w=g b`.
+
+|`(k,X,Y) mod 4`|`a`|`b`|`h`|`g`|
+|---|---:|---|---|---|
+|`(0,1,2)`|1|`kX−1`|`Y/2`|`p h k`|
+|`(3,2,3)`|1|`p k`|`X/2`|`h(kY−1)`|
+|`(1,0,3)`|1|`kX−1`|`p H`, `H=(kY−1)/2`|`H X`|
+|`(3,1,3)`|p|`Y`|`(kX−1)/2`|`h(kY−1)`|
+|`(2,0,3)`|p|`Y`|`p H`, `H=k/2`|`H X`|
+
+*Proof.* The mod-4 check is just `kXY−X−Y≡1`: the other possible sorted residues are `(0,0,3),(1,2,3),(2,1,2),(3,0,3),(3,1,1),(3,3,3)`, respectively with `2,0,0,2,0,2` marks. For a word, `p∤XY` since otherwise both are divisible by `p` and `kXY−X−Y≥p²−2p>p`. Also `p∤k`, since `XY>1` in the displayed cases and `p(XY−1)>X+Y` for `p≥17`. Thus `p∤(kX−1)(kY−1)` by reducing `p+X=(kX−1)Y` and its mate. Each row makes `a,b` coprime odd, `h` odd, `4|g`, and
+
+```
+                   a g z = p h(a+b),     z=2b h−p.                 (6)
+```
+
+This can be checked by direct substitution: the five `z` values in order are `X`, `p(kX−1)`, `p²k`, `X`, `p(kY−1)` (in the second row `X=2h`). Thus each row gives exactly the donor equation with positive denominators and passes (P).
+
+Conversely suppose (P) holds, so `a=1` or `p`, `b≡3 mod 4`, `h=u/b` odd. In (6) `z>0`. No denominator of a `2/p` triple contains `p²` (z93 `DIRECT` §6): two would have to contain it by clearing at the maximum valuation, leaving the other integer `t>p/2` with residual `≤2/p²`. This forces `t=(p+1)/2`; then the residual `2/[p(p+1)]` is strictly between `3/(2p²)` and `2/p²`, impossible for two such multiples. This excludes simultaneous `p|b,h`.
+
+* `a=1,p∤b h`: `(z,p h)=1`, so `z|b+1`. Take `k=(b+1)/z`, `X=z`, `Y=2h` (first row).
+* `a=1,p|b`: put `k=b/p`, `X=2h`. Then `z=p(kX−1)`, `kX−1|pk+1` by (6) and coprimality with `h`. With `t=(pk+1)/(kX−1)=g/h` we get `t≡0 mod 4`, `t≡−1 mod k`. Take `Y=(t+1)/k` (second row).
+* `a=1,p|h`: put `H=h/p`, `z=p(2bH−1)`. Then `2bH−1|p(b+1)`, but `2bH−1>b+1` since `b≥3`. Thus `k=(2bH−1)/p` is integral and divides `b+1`. Set `X=(b+1)/k`; from `p=2HX−(2H+1)/k` take `Y=(2H+1)/k` (third row). Losing this extra factor of `p` would miss actual jumps, e.g. at 241.
+* `a=p,p∤h`: (6) gives `z|p+b`, so `z|b(2h+1)`. Since `(b,p)=1`, `(z,b)=1`; take `X=z`, `Y=b`, `k=(2h+1)/z` (fourth row).
+* `a=p,p|h`: put `H=h/p`. Then `2bH−1|p+b` by (6); take `k=2H`, `X=(p+b)/(2bH−1)`, `Y=b` (last row).
+
+In each case substituting gives the indicated word and its residues: `2bh−p≡1 mod 4` and `b≡3 mod 4` with `h` odd; in the third and fifth rows use `4|g` and `H` odd. The maps recover the original `a,b,h,g`. This proves the bijection.
+
+**Double payments.** Each of the remaining twice-marked words gives **two distinct** ES triples (unordered). The formulas are recalled to make this a genuine second exit. Put `A=kX−1,B=kY−1`. A middle mark pays `(kXY/4,pkX/4,pkY/4)`; an `X` mark pays `(XB/4,pkX/4,pkXB/4)` and likewise for `Y`. An `A` mark pays `(pAB/4,YA/4,YAB/4)`, and likewise on reversal (`DEDEKIND_ES` §1 and Thm 4.5, or clear directly). The first two marks at `(0,0,3)` give Type II with different p-free entries, separated by `X/4`; at `(3,0,3)` the two types differ. At `(3,3,3)` the larger p-free entries are `YAB/4` and `XAB/4`, different since equality `X=Y` would imply `X|p`, impossible in that residue. This does **not** make two marks unavoidable.
+
+## 5. Checks and decision on this pivot
+
+The direct donor test computes both divisions in (J) before checking the factor criterion; a second enumeration uses `kXY=p+X+Y`, positive, `X≤Y`. For `k≥2` both endpoints are at most `p+1` by `Y=(p+X)/(kX−1)`, hence at least one of the three letters is ≤`(3p+2)^(1/3)`. At fixed small middle letter factor `kp+1=(kX−1)(kY−1)`; at fixed small endpoint factor `p+X=(kX−1)Y`. For `k=1` use `(X−1)(Y−1)=p+1`. The two sets of oriented donor triples agree at all 17 panel primes in `shift.txt` (including 2521, 3361 and 59929), with no duplication. EVIDENCE, one author, independent enumeration routes not a cross-review.
+
+For a sharp supply falsifier I also screened `p∈𝔐` through 20 million for a prime with **no** single mark. The small-ray loop fixes `X≤500,k≤5000`, `X≤Y`, keeping `p=(kX−1)Y−X≡1 mod 24` and exactly one mark. These suffice for all 39,391 primes in that range (`single.txt`, EVIDENCE only, no second check). The fallback full enumeration in this script was not needed. An earlier unarchived, slower repeated-donor scan timed out at 60 seconds; no result from it is used. The small-ray success cannot extrapolate: on the class `p≡1` modulo all the fixed ray periods any such ray would give a successful polynomial triple evaluating integrally at 1. Its positive component extends to 1 by the reciprocal identity, impossible. The increasing parameter and 4-specific marks are essential, as in the F1 and F2 screens of §2.
+
+```
+ulimit -v 1800000
+timeout 65 uv run --offline --no-project python -B scripts/z107_potential_shift.py /tmp/z107_potential_scan > /tmp/z107_shift.txt
+diff -u data/z107/potential/shift.txt /tmp/z107_shift.txt
+timeout 12 g++ -Wall -Wextra -O3 -std=c++17 scripts/z107_potential_single.cpp -o /tmp/z107_potential_single
+timeout 15 /tmp/z107_potential_single 20000000
+```
+
+**Decision.** This is an actual cost-2 payment rule and an exact account of its images at the word level, not a proof of supply. Forcing a jump or the double-payment alternative at each hard prime would suffice, but taken together these are exactly the old marked word menu (including the boundary), so this route now needs a genuinely non-word mechanism. In particular neither minimizing over the donors, nor independently rerunning the shift on the two orientations, creates extra independent attempts. The pressure test next is to make the bank see prime powers from **different valuation defects**, not just repeat (J).
