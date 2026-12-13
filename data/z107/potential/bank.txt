@@ -1,0 +1,12 @@
+73 rows 30 7 lcm 27 6 price 1 overlap 2 global 6
+193 rows 51 6 lcm 48 6 price 1 overlap 2 global 5
+409 rows 63 15 lcm 53 12 price 1 overlap 2 global 8
+577 rows 75 18 lcm 66 18 price 1 overlap 2 global 15
+2521 rows 93 9 lcm 82 9 price 1 overlap 1 global 9
+3361 rows 99 15 lcm 89 14 price 1 overlap 2 global 11
+59929 rows 249 43 lcm 224 41 price 2 overlap 2 global 21
+ nearest 7204526063868 (29972, 120217692, 30527652813) 3592383976 (14986, 60887864, 3592383976)
+ pair 48485078018 (31117, 809042, 48485078018) 48613685652 (30044, 11326581, 48613685652) -> 339395546126 (15022, 5663294, 24242539009)
+120121 rows 224 58 lcm 214 57 price 1 overlap 2 global 40
+285121 rows 272 99 lcm 265 97 price 1 overlap 2 global 40
+876481 rows 366 130 lcm 361 127 price 1 overlap 2 global 79
