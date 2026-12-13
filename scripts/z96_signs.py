@@ -105,6 +105,7 @@ def bridge(S, P):
     for w in (-V, V):
         M = [(U*B-w*b, -w*c), (w*a, U*B+w*b)]
         u = shortest(F, M, K)
+        assert all((r*u[0] + s*u[1]) % K == 0 for r, s in M)
         v = tuple((r*u[0] + s*u[1])//K for r, s in M)
         t, r = divmod(dot(F, u, u), A)
         assert not r and dot(F, u, v) == t*B and dot(F, v, v) == t*C
