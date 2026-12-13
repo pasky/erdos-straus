@@ -117,7 +117,7 @@ int main(int argc,char**argv){
         else if(lhs==rhs){ if(n==1)bone[y]=1; }
       }}
     // running max W, fresh maxima
-    ll Wx=0,Wn=1; double Rfresh=1e18; int firstcross[Y+2]; 
+    ll Wx=0,Wn=1; double Rfresh=1e18; int firstcross[Y+2];
     ll WxA[Y+2],WnA[Y+2];
     for(int y=2;y<=Y;y++){ if(bx[y]&&(Wx==0||(L)bx[y]*Wn>(L)Wx*bn[y])){ Wx=bx[y];Wn=bn[y]; nfresh++;
         // paid? any tie with n==1 counted; else check n | d x y for chosen row
