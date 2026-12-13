@@ -92,6 +92,16 @@ def sources(c):
         'kri.tex':'https://zenodo.org/api/records/25137344/files/erdos_straus_super_order.tex/content',
         'ap.tar.gz':'https://alpo.ge/statements_only.tar.gz',
     }
+    # Second-pass PDFs are separate: arXiv and Hexagon share the ID syntax.
+    for tag in ['2612.00850v1','2612.00847v1','2612.00795v2','2612.01240v1']:
+        files['aux/'+tag+'.pdf'] = 'https://hexagonmath.org/pdf/'+tag
+    for tag in ['2612.11578v1','2612.15257v1','2612.15621v1']:
+        files['aux/'+tag+'.pdf'] = 'https://arxiv.org/pdf/'+tag
+    ct = 'https://raw.githubusercontent.com/cktang88/erdos-strauss-conjecture/1a8921852059473890d4013f9869c494e35c52ce/'
+    for path in ['research/NormRotation.md','research/reviews/TwoResidues.md','STATE.md']:
+        files['ct'+Path(path).name] = ct+path
+    for path in ['research/ReflectMark.md','research/reviews/NormRotation.md','WORKQUEUE.md']:
+        files['ct2'+Path(path).name] = ct+path
     for tag in ['schanuel','abc','erh','exotic4sphere']:
         files[tag+'mit'] = 'https://math.mit.edu/~drew/'+tag+'/'
     for tag in ['381','382','383','384']:
