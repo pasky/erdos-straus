@@ -1,5 +1,5 @@
 ## §0
-Result: At fixed least nonresidue 73 there are soluble primes with arbitrarily many strict opposite-sign records before any payment; at 2521 lifting restores payment but no paid record admits a signed ratio donor. Label: PROVED (analytic assertion relative to §3 inputs); CERTIFIED (finite tests, §2, independent Python and C enumerations).
+Result: At fixed least nonresidue 73 there are soluble primes with arbitrarily many strict opposite-sign records before any payment; at 2521 lifting restores payment but no paid record admits a signed ratio donor. Label: PROVED (analytic assertion relative to §3 inputs); CERTIFIED (finite tests, §2, independent Python and C enumerations); EVIDENCE (§4 computations).
 Scope: A test of an unbounded Type I search. Not an exclusion of eventual payment along the records, and not an ES counterexample.
 Review: cross-model, `data/z99/xreview/REVIEW_RECORDS_OPUS.md` at ce4536ca6 (accept with minor fixes, applied).
 Triage: METHOD-CX
@@ -69,3 +69,32 @@ If y≤H paid, then §1 gives `4ah|pe+1`. Since `4ah|4M²`, the same divisibilit
 Indeed this holds mod r^k, and mod 4s since r≡1 (4). Therefore `d=(p+(p+3s−1)/y)/4` is integral, positive and <p. Its gap is `(3s−1)/y≤3/r^k<3r²/√Y`. On the other hand every positive gap is ≥1/Y². Thus the minimum drops strictly from Y to `⌈16 r⁴ Y⁴⌉` whenever the latter is still in range. Starting at a sufficiently large constant, we can iterate `≫log log H` times (logarithms grow at most by a fixed factor per step). Restricting to `Y≤c log p≤H` proves the assertion. This argument makes actual records, not just many close pairs with no control of their order.
 
 **Decision and screens.** The live question is whether at least one all-d record, not necessarily early, forces `b|D` at every hard p. A successful universal lemma would give ordinary ES via Type I only. A single prime with no paid record would kill that lemma, not ES. No estimate here forces divisibility; a strategy based on a fixed number of initial records, even at fixed least nonresidue, should pivot. F1: at an odd square in place of p the Jacobi symbol is +1 on every unit, so there is no opposite-sign pair. F2: changing 4 to 8 changes the lifts and (1); no 8/131, 8/241 or C-even claim. F3: primitive divisibility and sign arguments use primality, not a transfer at 4545. F4: 409 is a (★) zero but pays via Type I, 2521 and 3361 show why different restrictions must not be conflated.
+
+## 4. Late records versus the new signed rotations
+
+**Dec 13 follow-up.** The new [NormRotation](https://github.com/cktang88/erdos-strauss-conjecture/blob/1a8921852059473890d4013f9869c494e35c52ce/research/NormRotation.md) replaces scalar label generation by a supply of prime factors. Its unrestricted conclusion is open. We tested the **signed** selection in [task 4](https://github.com/cktang88/erdos-strauss-conjecture/blob/1a8921852059473890d4013f9869c494e35c52ce/WORKQUEUE.md) without the exclusion of Type II hits, and asked whether its candidates can be forced by an extremal gap. This extra requirement fails.
+
+Use ℓ for the least quadratic nonresidue. Take **both** `0<U<p` with `U²≡−5ℓ² mod p`, keeping only `ℓ∤U`. Let Q contain ℓ and all prime factors q with χ(q)=−1 from `|2ℓ±U|, |2ℓ±3U|`. These forms are negative because multiplying them by 10ℓ or 2ℓ respectively yields `(5ℓ±U)²` or `(3ℓ±U)²` modulo p, with 2,5,−1 squares at these primes and the displayed squares nonzero. Supply alone says nothing about whether q works. A one-copy hit at q asks for
+
+    A=4q,    p+s=AW,    0<s<p,    r|W²,    s|Ar+1.
+
+This targets Type I. In particular at an all-d paid record with x<y any prime q|E works (see [ReflectMark](https://github.com/cktang88/erdos-strauss-conjecture/blob/1a8921852059473890d4013f9869c494e35c52ce/research/ReflectMark.md) for the full marked-pair equivalence). Indeed take `W=(E/q)ab, s=4Eab−p, r=(E/q)a²`. Now `sh=pa+b` and `b(4Ea²+1)=as+b+pa=s(a+h)` give the test since `(s,b)=1`. Also `s e=4Ea²+1<4Eah−1=p e` since h>a. There is a negative prime q|E since χ(E)=χ(ah)=−1. Does one such q belong to Q for at least one paid record?
+
+**No at 12289 (finite test).** Here `ℓ=11`, the only primitive choice is `U=6701` (11 divides 5588), and `Q={11,23,43,83,6679}`. A row works already at `q=11, W=280, s=31, r=1600`. But the complete §2 Python engine on this prime gives 37 all-d records, only four paid, `(x,y,d,n)=(7,31,538,2),(14,62,269,4),(5,66,661,1),(13,97,268,2)`. Their E are `269,269,661,134`, coprime to every member of Q. Even the [extra signed pair](https://github.com/cktang88/erdos-strauss-conjecture/blob/1a8921852059473890d4013f9869c494e35c52ce/research/reviews/NormRotation.md) `|22ℓ±3U|=20345,19861` gives no common factor. Not a failure of the original selection, arbitrary rotations or the record search separately.
+
+**Two distinct positive finite tests (EVIDENCE).** `scripts/z99_first.cpp`, exact sieve and integer comparisons; one engine for the joint range. At all 506,923 primes in the six Mordell classes up to 300,000,000 there is a paid all-d record, first budget at most **49,916**, attained at `28743961`. This is not an all-prime bound. Separately, every one has a one-copy hit from Q. ℓ alone fails at the following p, followed by one replacement q:
+
+    (120121,23) (196081,13) (349801,41) (1195489,67) (1672609,59)
+    (2439649,41) (3072001,109) (5309329,43) (21079081,73) (41018041,59)
+
+* For y<p store the points `(p mod 4x)/x` on the circle of length 4 in two ordered sets according to χ(x), x<y. In the opposite set take the cyclic predecessor of `−p/y mod 4`. This minimizes the positive gap at y; `d=⌊(p/x+p/y)/4⌋+1<p`. There are no ties within a set or exact hits at zero gap, since any equality of the fractions modulo 4 after a sign choice would require `xy|p(y±x)`, impossible by reduced denominators for x<y<p. Compare the candidate to the running minimum with ties. Thus the whole prefix is checked at O(Y log Y) ordered-set cost through budget Y, rather than O(Y²). The implementation reports failure and exits nonzero if it runs out of prefix before a payment.
+* For each needed q the exact short check uses [TwoResidues](https://github.com/cktang88/erdos-strauss-conjecture/blob/1a8921852059473890d4013f9869c494e35c52ce/research/reviews/TwoResidues.md). With `0<k<A, pk≡−1 mod A`, try divisors ≤W of W² in the classes `(ks−1)/A` (for r) and `−pW` (for `W²/r`) modulo s. Indeed the first is positive and <s since s≡3 mod 4, and the second follows by multiplying `Ar+1` by the complementary divisor; all needed cancellations are by units. One of the two divisors is ≤W. The bound `p<3·10^8+1` keeps the modular products in signed 64 bits; the gap comparisons and payment test use 128 bits.
+
+```
+(ulimit -v 1100000; set -e
+ timeout 15 uv run --offline --no-project python -B -c 'import sys; sys.path.insert(0,"scripts"); from z99_records import audit; audit(12289,True)'
+ timeout 30 g++ -O3 -std=c++17 -Wall -fsanitize=undefined -fno-sanitize-recover=all scripts/z99_first.cpp -o /tmp/first99
+ timeout 400 /tmp/first99)
+```
+
+A proof that either test succeeds at every hard prime would suffice. The missing steps are genuinely different: a charge dividing its scale somewhere in the record process, versus the prescribed divisor for one of a small number of rotated primes, possibly far from any optimum. The 12289 calculation rules out identifying the two successful triples on an unconditional input. It does not impose the absence of Type II.
