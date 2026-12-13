@@ -30,6 +30,17 @@ def donor(q):
     raise AssertionError(q)
 
 
+def boundary(q):
+    # Full E5 list up to a,b interchange, for the two specified donors.
+    for x in range(q // 4 + 1, (q + 1) // 3 + 1):
+        k = 4*x - q
+        for a in range(1, isqrt(x) + 1):
+            if x % a == 0:
+                for b in range(a, x // a + 1):
+                    if x % (a*b) == 0 and (a+b) % k == 0:
+                        yield a, b, (a+b) // k, x // (a*b)
+
+
 def targets(p):
     # In a sorted triple e=4x-p>0, 4x<=3p; hence x<p.
     for x in range(p // 4 + 1, 3 * p // 4 + 1):
@@ -68,6 +79,16 @@ def main():
         costs[hit] += 1
         print((x, y, z), hit)
     print('Triples:', len(triples), costs)
+    left, right = list(boundary(543)), list(boundary(3105))
+    assert len(left) == 17 and right == [(2, 13, 1, 30)]
+    for a, b, c, d in left:
+        x, k = a*b*d, (a+b)//c
+        assert (x, k) in {(136, 1), (140, 17)}
+        r = x // 8 if k == 1 else k
+        for A, B, C, D in right:
+            y = A*A*r
+            assert 4*B*A*y == 1 + B + P*A
+    print('Boundary pairs:', len(left)*len(right))
 
 
 if __name__ == '__main__':

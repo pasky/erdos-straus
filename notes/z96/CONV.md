@@ -33,6 +33,8 @@ Both factors are positive. As p is prime, enumerate `ey−px=p^i D`, `i=0,1,2`, 
 
 **Precisely what fails.** This is an all-answers test, not the assertion that no *well-chosen* answers suffice. Normalizing the q-containing denominators by q is essential; if the raw donor indices themselves were thrown into the multiplicative pool one would already have every prime <p. New primes from `a+b`, from evaluating a fresh label, or from factorizing a new shift at p are **not** ruled out. The test only applies to an induction intended to work already at 3529, not beyond an arbitrary base interval. For discovery I used the largest prime factor of each Type II x, then added factors to meet the remaining ordinary triples. There is no estimate on failure frequency here.
 
+**Exact boundary at this p.** Permit also the donor gap k (a single subtraction `4x−q`, or `(a+b)/c`). Then just the two composite inputs **543 and 3105** suffice, whatever answers are supplied, even without prime factorization. Sort the two initial letters in each answer. At 543 one has `(x,k)=(136,1)` or `(140,17)`; at 3105 the tuple `(A,B,C,D)` is necessarily `(2,13,1,30)`. Take `r=x/8` in the first case at 543, `r=k` in the second. Then `(1,B,A,A²r)=(1,13,2,68)` pays exactly: `4·884−3529=7` and `1+13=2·7`. These donor assertions are exhaustive via `boundary()` in the same replay: `q/4<x≤(q+1)/3` by `k≤x+1`, then loop over every `a≤b` with `ab|x`. This is a sharp distinction for the finite test only: the two donors were picked **after** the target split, so it is not an independent construction at a general p.
+
 ## 3. Screens
 
 | `data/z58/screens/` | Check |
