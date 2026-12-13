@@ -3,10 +3,10 @@
 ## 0. Checkpoint
 
 ```
-Result: A reduced-numerator potential on the common bank of one-odd 2/p donors starts exactly one unit from payment. The whole nonterminal bottom layer is known, but a jump spending even an arbitrary single donor's lcm can fail at 59929.
-Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python, no independent replay yet).
+Result: A reduced-numerator potential on the common bank of one-odd 2/p donors starts exactly one unit from payment. The whole nonterminal bottom layer of the maximal bank is known, but a jump spending even an arbitrary single donor's lcm can fail at 59929.
+Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python; Opus replay all ten, independent SymPy enumeration seven through 59929, §2).
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
-Review: none
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied)
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -15,7 +15,7 @@ STATUS delta: none
 
 Fix a hard prime `p` in a square class modulo 840; the target is every such prime, with the classical remaining classes and scaling for ordinary ES. The z105 `CLOSURE` §§19–25 design criterion is **positive** here: try a cost with a verifiable strict drop even on states which did not come from the distinguished initializer. We allow factorization, selection of distant witnesses and large registers in ℕ. A strict move found only by assuming an ES solution exists, or optimizing over all triples without a mechanism guaranteeing a zero, would do nothing. No transfer to a weak theory is asserted.
 
-The strict greedy extremum in `EXTREMAL_ES.md` blocks monotone errors retaining one slot already at 73. z85 `DESCENT` §§1–4 excludes repeated recompletion from the two four-term pools at 322030801 and conditionally much more. z99 `RECORDS` §§1–3 has arbitrarily long unpaid opposite-sign prefixes, and z102 `RECORD` §§2,5,11–13,17 defeats minimum determinant at 2521, the first two shells at 42401209, payment by a bounded number of fresh increases, and the proposed inverse trigger with its Type II fallbacks at 29761. In particular neither reciprocal accuracy nor a favorable Legendre sign pays a new gap. z92 `COVER` §§9–10 already uses one-odd triples, including equal-squareclass collisions and their failure at 2521. z93 `DIRECT` §§6–7 interpolates **two** such triples on a chord of stripped projective labels. Here the allowed move may change **all** slots, both types and all labels; it imposes no chord, midpoint, squareclass or fixed-detector condition. It spends actual prime powers of the donors, not a projection onto a sign. The z99–102 citations in this note refer to the integrated texts on `campaign/z107` (not present at this branch's fork).
+The strict greedy extremum in `EXTREMAL_ES.md` blocks monotone errors retaining one slot already at 73. z85 `DESCENT` §§1–4 excludes repeated recompletion from the two four-term pools at 322030801 and conditionally much more. z99 `RECORDS` §§1–3 has arbitrarily long unpaid opposite-sign prefixes, and z102 `RECORD` §§2,5,11–13,17 defeats minimum determinant at 2521, the first two shells at 42401209, payment by a bounded number of fresh increases, and the proposed inverse trigger with its Type II fallbacks at 29761. In particular neither reciprocal accuracy nor a favorable Legendre sign pays a new gap. z92 `COVER` §§9–10 already uses one-odd triples, including equal-squareclass collisions and their failure at 2521. z93 `DIRECT` §§6–7 interpolates **two** such triples on a chord of stripped projective labels. Here the allowed move may change **all** slots, both types and all labels; it imposes no chord, midpoint, squareclass or fixed-detector condition. It spends actual prime powers of the donors, not a projection onto a sign. The later reviewed sources are pinned by `git show bc95f0818:notes/z99/RECORDS.md` and `git show bc95f0818:notes/z102/RECORD.md` (not present at this branch's fork).
 
 A donor is any positive triple with reciprocal sum `2/p` and exactly one odd entry. The denominator `p` is not counted as a donor by itself: all three slots must be supplied. A donor exists, e.g. `(p,p+1,p(p+1))`. A bank `M` is the lcm of all entries of a nonempty collection of donors. It is even and divisible by `p`. Write
 
@@ -45,7 +45,7 @@ Thus any higher cost can drop at once without solving ES. The unresolved move is
 
 For one donor the most liberal bank move is to seek *any* three divisors adding to `4M/p`. In reverse, this works iff some ES target has lcm `L|M`; no matching of slots is necessary. For diagnosis only, measure how far the transfer missed by `L/gcd(L,M)`. Minimize this over **all** donor-target pairs. This price is not the descent cost in §1 and uses targets, so cannot serve as an initializer.
 
-**CERTIFIED (one enumeration, no independent replay here).** At `p=59929` the minimum price is **2** over 249 donors (224 lcms) and 43 ES targets (41 lcms). Thus even changing all three slots using all the divisors of the *best single bank* can fail. The pair attaining 2 recorded in `data/z107/potential/bank.txt` has donor `(29972,120217692,30527652813)` and target `(14986,60887864,3592383976)`. In contrast two donors suffice:
+**CERTIFIED.** Opus reproduced `bank.txt` for all ten primes and independently enumerated with Python/SymPy for 73,193,409,577,2521,3361,59929, including all reported statistics and the pair ratio. The three larger inputs had only author-engine replay. The reviewer's optional exhaustive *cost-2 states* check at 73 and 193 timed out at 900 seconds, with no result used; §1's converse rests on the proof. At `p=59929` the minimum price is **2** over 249 donors (224 lcms) and 43 ES targets (41 lcms). Thus even changing all three slots using all the divisors of the *best single bank* can fail. The pair attaining 2 recorded in `data/z107/potential/bank.txt` has donor `(29972,120217692,30527652813)` and target `(14986,60887864,3592383976)`. In contrast two donors suffice:
 
 ```
    (31117,809042,48485078018),    (30044,11326581,48613685652)
