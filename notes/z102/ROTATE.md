@@ -1,8 +1,8 @@
 ## §0
-Result: True minimum trials pay through 3 but can fail at 4; the first complementary value pays at ℓ for almost all hard primes, with simultaneous exact-row supply at small negative labels. Label: PROVED §§1–5,11–13 mathematical statements (relative to PNT, divisor bound, QR, Burgess–Vinogradov for the least nonresidue, GEOM_LATTICE Thm 1 and Siegel–Walfisz as indicated); CONDITIONAL §§8–10 (Schinzel H, Dirichlet, QR); finite controls EVIDENCE
+Result: For a short reflected mark, `gcd(|L|,ρ,σ) ≪ ℓ^{1/2}p^{7/8}`; whole-coordinate square classes miss on density one. Under H, specified deficit-2 trials across the labels can defeat the bounded pooling of §8. True minimum trials pay through 3 but can fail at 4; the first complementary value pays at ℓ for almost all hard primes, with simultaneous exact-row supply at small negative labels. Label: PROVED §§1–5,11–13 mathematical statements (relative to PNT, divisor bound, QR, Burgess–Vinogradov for the least nonresidue, GEOM_LATTICE Thm 1 and Siegel–Walfisz as indicated); CONDITIONAL §§8–10 (Schinzel H, Dirichlet, QR); finite controls EVIDENCE
 Scope: Necessary conditions on one-copy Type I payments and a sufficient test with almost-all supply, not a pointwise proof. The §8 barrier fixes K,n,J and slot counts first, then takes ℓ larger than both §10.1 bounds; no battery scaling with ℓ, no assumption all other rows miss. Neither a proof nor a counterexample to the signed prime selection.
-Review: cross-model §§1–6 at `ec329cc30` (`2928a12f3:data/z102/xreview/REVIEW_ROTATE_OPUS.md`, R1 and O1–3 addressed); cross-model §§7–10 at `afb7f8bfa` (`93445f7d3:data/z102/xreview/REVIEW_ROTATE_R1B_OPUS.md`, W1 and P1–3 addressed); §11 onward none
-Triage: BARRIER-SCOPED; METHOD-CX / scoped positive §§11–13 (cross-review owed)
+Review: cross-model §§1–6 at `ec329cc30` (`2928a12f3:data/z102/xreview/REVIEW_ROTATE_OPUS.md`, R1 and O1–3 addressed); cross-model §§7–10 at `afb7f8bfa` (`93445f7d3:data/z102/xreview/REVIEW_ROTATE_R1B_OPUS.md`, W1 and P1–3 addressed); cross-model §§11–13 at `bd0d1cd19` (`c200975e6:data/z102/xreview/REVIEW_ROTATE_R1C_OPUS.md`, W1 verified). This note ends at the reviewed R1c checkpoint.
+Triage: BARRIER-SCOPED; METHOD-CX / scoped positive §§11–13
 STATUS delta: none
 
 # What survives the unreduced rotation norm?
