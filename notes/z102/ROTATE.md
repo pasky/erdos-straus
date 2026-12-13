@@ -1,8 +1,8 @@
 ## §0
-Result: Paid norm overlap is O(ℓ^{1/2}p^{7/8}); under H, arbitrarily many sign-correct deficit-2 trials at every signed label simultaneously form a closed set without a direct exit under bounded pooling of divisors of their sC. Label: PROVED §§1–5 algebraic statements (relative to PNT, divisor bound, QR; least-nonresidue power corollary relative to Burgess–Vinogradov); CONDITIONAL §§8–10 (Schinzel H, Dirichlet, QR); finite controls EVIDENCE
-Scope: Necessary conditions on one-copy Type I payments; a barrier to forcing direct exits from specified near payments, not assuming all other rows miss. Neither a proof nor a counterexample to the signed prime selection.
-Review: cross-model §§1–6 at `ec329cc30` (`2928a12f3:data/z102/xreview/REVIEW_ROTATE_OPUS.md`, R1 and O1–3 addressed); §§7–10 none
-Triage: BARRIER-SCOPED
+Result: True minimum trials pay through 3 but can fail at 4; the first complementary value pays at ℓ for almost all hard primes, with simultaneous exact-row supply at small negative labels. Label: PROVED §§1–5,11–13 mathematical statements (relative to PNT, divisor bound, QR, Burgess–Vinogradov for the least nonresidue, GEOM_LATTICE Thm 1 and Siegel–Walfisz as indicated); CONDITIONAL §§8–10 (Schinzel H, Dirichlet, QR); finite controls EVIDENCE
+Scope: Necessary conditions on one-copy Type I payments and a sufficient test with almost-all supply, not a pointwise proof. The §8 barrier fixes K,n,J and slot counts first, then takes ℓ larger than both §10.1 bounds; no battery scaling with ℓ, no assumption all other rows miss. Neither a proof nor a counterexample to the signed prime selection.
+Review: cross-model §§1–6 at `ec329cc30` (`2928a12f3:data/z102/xreview/REVIEW_ROTATE_OPUS.md`, R1 and O1–3 addressed); cross-model §§7–10 at `afb7f8bfa` (`93445f7d3:data/z102/xreview/REVIEW_ROTATE_R1B_OPUS.md`, W1 and P1–3 addressed); §11 onward none
+Triage: BARRIER-SCOPED; METHOD-CX / scoped positive §§11–13 (cross-review owed)
 STATUS delta: none
 
 # What survives the unreduced rotation norm?
@@ -170,11 +170,11 @@ All (6) miss at **every** `f|sC` in range. Indeed they miss on all 67 offsets `f
 
 ## 8. Simultaneous construction (R1b)
 
-**Theorem (CONDITIONAL on Schinzel H for integer polynomials; also uses Dirichlet and quadratic reciprocity).** Given any fixed integers K≥2, n≥1, J≥1, there are infinitely many hard primes p with **both roots primitive** and the following properties simultaneously:
+**Theorem (CONDITIONAL on Schinzel H for integer polynomials; also uses Dirichlet and quadratic reciprocity).** Fix integers K≥2, n≥1, J≥1 and the numbers of labels per slot (item 2). **After these choices** take the least nonresidue ℓ sufficiently large as in §10.1, in particular larger than `max(100(L₀+K+n₀+10)(Jn₀+2),10K·2^{Jn₀})`, where `n₀` counts all trials and `L₀=K(J+1)^{2n₀}`. This does **not** cover tests through `4ℓ` or even the first offset in each label's progression. There are infinitely many hard primes p with this least nonresidue, **both roots primitive**, and the following properties simultaneously:
 
 1. All tests (6) and the reciprocal test miss for `f≤K`.
 2. Each of the eight signed forms has exactly one negative prime factor, different for all eight, and different from ℓ. One can instead specify any fixed **odd** number of distinct negative primes per form, still disjoint. The primes are chosen in the construction and then fixed throughout the infinite family.
-3. For **every** label in the resulting Q (including ℓ) there are n distinct §5 trials with `e=2`, `v≤W`, `χ(v)=+1`. All their offsets s are distinct and larger than K. All three tests (6) miss at **every** in-range f of the form
+3. For **every** label in the resulting Q (including ℓ) there are n distinct trials in the sense of (1) without `v|W²`, with `e=2`, `v≤W`, `χ(v)=+1`. All their offsets s are distinct and larger than K. All three tests (6) miss at **every** in-range f of the form
 
        f = m F,     1≤m≤K,    F | (∏_i s_i C_i)^J,                 (8)
 
@@ -202,11 +202,11 @@ For every f, `3 mod 4`, the primes dividing j have Jacobi symbol +1 modulo f: fo
 
 Let `𝔉` consist of the **odd** constants `m∏_i (a_i^{u_i} s_i^{v_i})`, `1≤m≤K`, `0≤u_i,v_i≤J`. For every member `(p/f)=1` by §8.1 and `p≡1 mod m`, imposed below. We arrange the prime condition on Y divided by a divisor of j for every `3 mod 4` member, and the analogous condition on x for all **except** the singletons `s_i`. At such an s itself `x=2aℓq d` has negative factors. A direct hit would require a ratio of two divisors with product dividing x, congruent to `−1 mod s` (reduce `R/x` in the first test). If d is absent this is impossible by size. Otherwise invert as needed to obtain `d A/B≡−1`, `AB|2aℓq`. By the formula for d this forces `A=2qa²B` by size, impossible since `a²∤2aℓq`. For the reflected test write `R=d^i T`, `0≤i≤2`, `T|(2aℓq)²`. Substitution gives `4(−1)^i T+(2qa²)^i≡0 mod s`; by size this is equality, impossible even for i=1 since `2qa²≡2 mod 4`. The middle test was excluded by sign. These arguments require no primality of the auxiliary x at s.
 
-For closure, consider a new trial at `q′∈Q` and `f∈𝔉`. Outside the singletons, no such q′ even divides x: `x=b_f P_f` with `b_f|j` supported on primes below ℓ or the a's and `P_f` a prime tending to infinity (§10.2; use `b_f=j` through K). At a singleton s, a trial at deficit `e≤K` gives `R=q′r′|x²`, `s|4R+e`, with `(r′,e)=1` by reduction of the deficit (§5). Thus `(R,e)=1` since `q′>K`. Write `R=d^i T` as before. By size (using `K<ℓ`) we must have `4(−1)^i T+e(2qa²)^i=0`, so `i=1` and `2T=eqa²`. Coprimality forces `e=2`. Then `R=dqa²` forces `q′=q` since d tends to infinity and a is not a label. Now `W=x/q` and `r′=da²` recover exactly the original v. This also excludes trials with `v>W` at bounded deficit, if those are allowed.
+For closure, consider a new trial at `q′∈Q` and `f∈𝔉`. Outside the singletons, no such q′ even divides x: `x=b_f P_f` with `b_f|j` supported on primes below ℓ or the a's and `P_f` a prime tending to infinity (§10.2; use `b_f=j` through K). At a singleton s, a trial at deficit `e≤K` gives `R=q′r′|x²`, `s|4R+e`, with `(r′,e)=1` by reduction of the deficit (§5). Thus `(R,e)=1` since `q′>K`. Write `R=d^i T` as before. By size (using `K<ℓ`) we must have `4(−1)^i T+e(2qa²)^i=0`, so `i=1` and `2T=eqa²`. Coprimality forces `e=2`: a simultaneous scaling of `(R,e)` preserving the congruence would not be a reduced deficit. Then `R=dqa²` forces `q′=q` since d tends to infinity and a is not a label. Now `W=x/q` and `r′=da²` recover exactly the original v. This also excludes trials with `v>W` at bounded deficit, if those are allowed.
 
 ## 9. Moving prime factors of C
 
-All `d_i,h_i` grow linearly in p. Hence for large p any in-range (8) not already treated has `f=cD`, `c∈𝔉`, `D=d_i` or `h_i` for some i, even if a moving prime occurs more than once in the pool. All these moving offsets exceed `√p` eventually, so for them we consider only (6). Suppress i. Then `p=A D−B` with fixed positive rationals
+All `d_i,h_i` grow linearly in p. Hence for all sufficiently large specializations any in-range (8) not already treated has `f=cD`, `c∈𝔉`, `D=d_i` or `h_i` for some i, even if a moving prime occurs more than once in the pool. All these moving offsets exceed `√p` eventually, so for them we consider only (6). Suppress i. Then `p=A D−B` with fixed positive rationals
 
     (A,B)=(8aℓq,s)    or    (s/a,4ℓ/a), respectively.
 
@@ -285,4 +285,85 @@ At resulting prime values the only negative prime factor in S of a signed form i
 
 **Optional control: soluble inputs.** One can ensure a Type II solution at an offset outside the pool. Add to S a prime `G≡3 mod 4` much larger than all the fixed constants (including all of 𝔉), imposing `p≡−4`, `U≡0 mod G`. The new prime is negative but divides none of the labels (on the second root check `2ℓ−4b`); the norm remains a unit. All of §10.2 stays nonzero mod G: the numerators reduce to `s_i−4`, `4(ℓ−a_i)`, `f−4` or `1−4f`. Nothing else changes. Then `x=(p+G)/4` satisfies `G|x+1`, giving the first test at G, and for large p no moving factor can enter G.
 
-**Screens / next pivot.** F1–F4 as in §6; the new simultaneous falsifier uses true negative factors, is prime-only, asymptotic and for the exact 4-offset tests. It establishes no general positive result on the screen primes. B1: prime supply conditional on H, not a search upper bound. B2–6: actual divisors and congruences, no averaging, no assumption of independence, no model of full failure. The construction makes each trial v a small *fraction* of W (`v/W=4ℓ/a<1/(25K)`) but still linear in p. A next test must distinguish other trials, for example by taking the smallest actual v over **all Q** among deficit-2 trials (not merely at a fixed label: §7), or must use a direct offset not assembled as in (8). No amount of fixed-width pooling alone turns the displayed trials into the missing paid divisor.
+**Screens / next pivot.** F1–F4 as in §6; the new simultaneous falsifier uses true negative factors, is prime-only, asymptotic and for the exact 4-offset tests. It establishes no general positive result on the screen primes. B1: prime supply conditional on H, not a search upper bound. B2–6: actual divisors and congruences, no averaging, no assumption of independence, no model of full failure. The construction makes each trial v a small *fraction* of W (`v/W=4ℓ/a<1/(25K)`) but still linear in p. A next test must distinguish other trials, for example by taking the smallest actual v over **all Q** among deficit-2 trials (not merely at a fixed label: §7), or must use a direct offset not assembled as in (8). No amount of pooling alone with the fixed bounds and quantifier order in §8 turns the displayed trials into the missing paid divisor.
+
+## 11. True extrema across Q (R1c)
+
+At every actual `q∈Q`, let `p+s=4qW`, `0<s<p`. Admit *both* short residues, i.e. every `1≤d≤W` satisfying either
+
+    s | 4q d+1      or      s | p²+4q d.
+
+In either arm payment is `d|W²`. Take the minimum d across **all** q and W, retaining ties. This is different from minimizing normalized deficit, which would already need to decide payment. The set is nonempty for large hard p: at `q=ℓ`, take the least positive offset s and `d=(ks−1)/(4ℓ)` where `k=−1/p mod 4ℓ` is least positive. Then `1≤d<s<4ℓ` and `W≥s` eventually by Burgess–Vinogradov.
+
+**Automatic payment through 3.** For either arm `(d/s)=1`, since `(q/s)=(−s/q)=(p/q)=−1` and `s≡3 mod 4`. Moreover `(H/s)=(H/p)` for every `H|W²` by the calculation in §3. Hence if `d=H b` with `H|W²`, `χ(H)=1`, `b∈{2,3}` and `(H,b)=1`, payment follows. Indeed `(b/s)=1`; for 2 this forces `s≡7 mod 8`, hence `2|W`, and for 3 it forces `s≡−1 mod 3`, hence `3|W`. Here `p≡1 mod 24` and `q>7`. In particular a global minimum through 3 pays, without a Type II assumption. These are sufficient small-mark cases, not a way to force such a mark.
+
+**Sharp counterexamples to payment *at* the minimum (point tests, EVIDENCE).** `scripts/z102_rotate_extrema.py` recomputes Q, then compares only the least positive representative in each arm for every W. This suffices for the absolute minimum and **all** its ties. Here `(q,W,s)` is the minimizing row; unpaid means d does not divide `W²`.
+
+|p|d|all minimizers|first direct offset by (6)|
+|---|---|---|---|
+|9601|4|first arm `(13,185,19)` unpaid|19|
+|92401|4|complement `(17,1361,147)` unpaid|11|
+|3072001|7|complement `(29,26483,27)` unpaid; **no** payment at 29|15|
+|718966609|13|first arm `(137,1311983,75)` and complement `(137,1311998,8295)`, both unpaid|31|
+
+All have `χ(d)=1`. Thus the full tie convention does not save either arm, nor does allowing a switch to an arbitrary row of a minimizing label (3072001). Each input has other payments in Q. In contrast `41018041` has four complementary minimizers at d=4, three paid and one not. None of these checks assumes full failure of Type II.
+
+**The §10 pivot also fails at 41018041.** Over **all** of Q the complete `e=2`, `v≤W` list `(v,q,W,s)` is `(24,71,154458,2848031)` and `(31258,59,234435,14308619)`. Thus the unique smallest v is precisely the §7 obstruction. This uses all terms of the second progression, not just its start. The minimum alone supplies neither an (8) exit at `J=1,K=19` using this one trial nor a different deficit-2 trial in that set, by §7. Not a failure of the construction using both trials together.
+
+```
+(ulimit -v 1000000; timeout 60 uv run --offline --no-project python -B scripts/z102_rotate_extrema.py)
+```
+
+## 12. Forced payment from individual prime factors, including a full-failure test
+
+The next approach does not pick a near trial first. It fixes a genuine label q, using **every** divisor in a small range of potential complementary values. The test is pointwise. Its supply estimate (§13) is separate and does not settle the pointwise question.
+
+For an odd prime `q∈Q` and `j≥1`, `4qj²<p`, put `m=4qj`. Use three integers, with target residues modulo m:
+
+|integer|target|group G containing all factors and target|
+|---|---|---|
+|`N=p²+4qj²`|`−p`|kernel of the quadratic character `χ_{−4q}` in `(ℤ/m)×`|
+|`A=p+4qj²`|`−1`|`(ℤ/m)×`|
+|`B=4qj²p+1`|`−1`|`(ℤ/m)×`|
+
+The character is induced from modulus `4q`. The first line holds because `p²≡−4qj²` modulo each prime factor, all factors are units, and `χ_{−4q}(−p)=−(q/p)=+1`. **This is where using the true negative factors of the primitive forms matters.** A divisor in class in the first row makes an actual one-copy payment at q with `v=j²`: its complement has the same class, so take `s≤√N<p+1`; `s≠p`, `j|W`, and (1) holds. In the other rows such a divisor pays Type II, by `notes/z84/GEOM_LATTICE.md` Thm 1, II.b and II.d with the fixed parameter e=q, respectively. Neither implication is asserted necessary. In particular failure of *all* Type II removes **both** other exits at **every** j. The conversion from N is the square-v specialization of I.d in the same source.
+
+**Pointwise certificate.** At any of the three integers take any list of its distinct prime divisors (or occurrences within multiplicity). For each nontrivial character ψ of the indicated group put
+
+    Z(ψ) = ∏_{r in list} (1+Re ψ(r))/2.
+
+If the row misses, then
+
+    ∑_{ψ≠1} Z(ψ) ≥ 1/(|G|−1).                               (9)
+
+Indeed, the Fourier coefficient of a uniformly random labelled subproduct is `∏(1+ψ(r))/2`, with squared magnitude Z. Zero mass at the target forces the sum of nontrivial magnitudes to be at least one, so use Cauchy. The strict reverse inequality gives an actual divisor, not just subgroup membership. Thus under full Type II failure and no Q payment the three lower bounds hold simultaneously for **every** such q,j, including when keeping only prime factors from a common band. This uses full residue information; no assertion that a large factor count alone guarantees a row. Compare the subset Fourier method of `notes/z81/CAP_ZERO.md` §1. The advantage here is that its obstruction can be estimated jointly on the actual divisor lists.
+
+**A literal payment test.** By Parseval the strict reverse of (9) is equivalent to `( |G|−1 )∑ n_a² < 4^h`, with `n_a` the number of the `2^h` subproducts in each class. For example take `p≡470401 mod 598920`, `p>11`, `χ_p(11)=−1`. This gives `p≡1 mod 840`, `q=ℓ=11`; the progression is reduced with step prime to 11, so the extra character condition is compatible. At `j=1`, the factors `3,5,23,31` divide `p²+44`. Their subproducts mod 44 have counts two at `1,3,5,23,25,27` and one at `9,15,31,37`. Thus `9·28<256`: the true minimum pays even using these four factors alone. This illustrates the criterion, not a purported advance on congruence coverings.
+
+## 13. Supply for the three exact rows (almost all, not pointwise)
+
+**Proposition (PROVED relative to Siegel–Walfisz, PNT, QR and §12 inputs).** Fix positive α,β with `5α+4β<1`. Put `L=log X`, `k=⌊L^α⌋`. Outside
+
+    O_{α,β}(X exp(−c k log L))
+
+exceptional integers in `[X,2X]`, at every hard prime p, **simultaneously for all negative primes `q≤L^β`**, more than half of `1≤j≤k` pass the strict reverse of (9) in **all three rows at once**, using the same band specified below. In particular there are that many distinct actual complementary values `v≤L^{2α}` paying at each such q, not necessarily minimizing v. An averaged result only. It applies to the actual small prime factors in Q, regardless of which primitive root supplied them. No claim about larger labels or about typicality conditional on Type II failure.
+
+*Proof.* Take ε positive so small that `5α+4β+ε<1`. Use only the prime factors r in
+
+    exp(L^ε) < r ≤ z = X^{1/(1000 k log L)}.
+
+Fix q in range, and select `b=⌈k/2⌉` distinct j's and one failing row at each. For large X all parameters fit §12. By (9), their joint indicator on the primes of interest is bounded by the product of `(|G|−1)∑_{ψ≠1}Z(ψ)` over selected rows. Expand it, bounding each nonnegative term by summation over **all integers** P in the interval, without the character condition on P. For this enlargement extend the products by using the polynomial values at P and keeping just the primes in the band; at N, all such prime factors are in the kernel even for nonprime P, since the leading root equation still holds. The total prefactor times number of terms is at most `(4L^{α+β})^{2b}`.
+
+Fix one character per selected row. At each r the forbidden roots modulo r of the selected polynomials are disjoint: the polynomials `P²+4qj²`, `P+4qj²`, `4qj²P+1` are pairwise coprime over ℚ for the chosen indices and their nonzero resultants are `L^{O(1)}`. On roots of a row attach deletion probability `w_i(r)=(1−Re ψ_i(r))/2`, and zero elsewhere. For N there are two roots at each split prime and none otherwise (use zero weight outside the group). The linear rows have one each. The product of Z's on P is exactly the product of survival weights at these primes. Write `a_r=∑_i ν_i(r) w_i(r)/r`, where ν counts roots. Uniformly,
+
+    ∑_r a_r = (b/2)(1−α−ε+o(1)) log L.                      (10)
+
+Indeed each row has mean deletion weight 1/2 over unit classes by character orthogonality: for N the kernel has index two, offset by the two roots. Use Siegel–Walfisz and partial summation for each class, since `m≤4L^{α+β}` is at most a fixed power of the logarithm of the lower endpoint. Taking the error exponent sufficiently large absorbs summation over classes. The reciprocal-prime mass is `log log z−ε log L+o(1)`.
+
+For clarity, no stochastic independence across rows or across r on the interval is assumed. Use Bonferroni through an even `D=2⌈50k log L⌉` on the survival product (pointwise, by interpreting the weights as independent auxiliary coin probabilities). For every term with h primes, CRT counts its sum as the interval length times the product of the `a_r`, with error `O((2b)^h)` by counting individual residue choices. Total error `≪(D+1)(2bz)^D≪X^{1/4}` for large X. For the main terms Bonferroni differs from the full product by at most `(∑ a_r)^{D+1}/(D+1)!`, less than `exp(−100k log L)` by (10). The full product is at most `exp(−∑ a_r)`. Thus, even allowing `L^β` choices of q and at most `4^k` choices of failures, the log cost per selected row from the prefactor is at most `(2α+2β+o(1))log L`, strictly below `(1−α−ε)log L/2`. This proves the proposition.
+
+**Consequences for the actual minimum.** With `α=β<1/9`, the least nonresidue lies in range apart from `O(X exp(−c L^β/log L))` further primes: use all square-unit constraints modulo odd primes up to `L^β`, whose product is `X^{o(1)}`, then CRT and PNT. Thus the least *paid* short value across Q is at most `L^{2β}` outside the combined sets. **The first value itself.** For every fixed `0<δ<1/2`, among hard primes in the interval, except for `O_δ(X/L^{3/2−δ})`, the actual minimum is 1 and the complementary trial `v=1` pays at ℓ. More generally, fix a nonempty finite set D of distinct positive integers, `b=|D|`. Except for `O_{D,δ}(X/L^{1+b/2−δ})` primes, every hard p with `χ_p(d)=1` for all `d∈D` pays at ℓ with `v∈D`. In particular `D={1,2,3}` has no extra condition and gives `5/2−δ`. These claims concern one-copy payments, not a global exceptional-set improvement for ES.
+
+Indeed take one N-type test for each `p²+4qd`, with modulus `4qd` and kernel of `χ_{−4qd}`. This character is nontrivial (negative discriminant), and `−p` is in its kernel by `χ_p(qd)=−1`. A divisor in class again gives `s<p` and now `d|W`, so `v=d` pays. Use q through `L^γ`, `γ=δ/(10(b+1))`, using the CRT tail above for ℓ. In the proof of (10) put `k=b` fixed, `ε=γ`, and **also delete the zero residue at each r with probability 1**, since the original inputs p are primes greater than z. This root is disjoint from all others. The sum in (10) becomes `(1+b/2)(1−γ+o(1))log L`, and use `2b+1` in the CRT error in place of `2b`. The prefactor and q choices together cost `O_D(L^{(2b+1)γ})`, so the claimed exponent follows. This argument bounds the exceptional primes by a sum over integers with the added prime sieve, not a claim that the exceptional fraction among integers equals that among primes.
+
+**Missing step / screens.** The pointwise implication (9) does not show that one list has enough spread at a prescribed prime. Even (10) is an average over potential factors before checking the particular polynomial values, and the CRT bound explicitly averages over P. No inference from these estimates at a fixed failure. F1: on square units the first target is outside the kernel; F2: the tied modulus and decoder use exactly `4qj`, not a numerator-uniform conversion; F3: no extension to composite zeros; F4: 9601 itself is a star zero and has the displayed paid row. No claim for a restricted Type II line on the other screens (see §6).
