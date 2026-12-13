@@ -1,8 +1,8 @@
 ## §0
 Result: On primitive quaternion orbits approaching the hard point, both Gaussian tests miss but a proportion tending to one by orbit count has actual II₁ payments with the shift parameter and paying prime both power-sized. Label: PROVED (proof sketch rel. strong approximation for SL₁(B), level-uniform congruence spectral gap for O¹ via Jacquet–Langlands and Selberg 3/16, spherical decay and smoothed lattice-point counting, Bombieri–Vinogradov)
 Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), exact single-engine tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
-Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c from §9 unreviewed: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests exact, single engine; §11 reductions elementary. No general class-selection step.
-Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied).
+Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests CERTIFIED (author + Opus replay); §11 reductions elementary. R2a from §12 unreviewed, single engine. No general class-selection step.
+Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1C_OPUS.md`, R1c §§9–11 at 383bda638, O1–4 addressed).
 Triage: NULL
 STATUS delta: none
 
@@ -178,7 +178,7 @@ All are composite. Indeed enumerate s and the primitive rows as above, and all s
 
 ## 9. R1c. Early kill for the rational-lift plan
 
-**Single-engine exact check.** The general implication for every hard p fails at 14401≡121 mod 840 (not a 5 mod 17 input). Here R=3601=13·277 has no divisor 2 mod 3; no prime t≤2p, t≡3 mod 4, pays via the §8 lift with m=2. This includes m=1 by doubling A,u,v. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_lift)`. Use §8's normalization to exhaust all paid rows; enumerate equal-parity factors of m²(pF+K) to recover A,u. Set H=m²F. Then v²<H and t=(A²−pH)/(H−v²), with A²≤3pH. This checks every possible representation, not a selection by ideal class. No claim for unrestricted t or m. For arbitrary m the input to this inverse construction is a paid divisor already: I have no independent way to force that divisor by picking a lift, so drop the route.
+**Single-engine exact check.** The general implication for every hard p fails at 14401≡121 mod 840 (not a 5 mod 17 input). Here R=3601=13·277 has no divisor 2 mod 3; no prime t≤2p, t≡3 mod 4, pays via the §8 lift with m=2. This includes m=1 by doubling A,u,v. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_lift)`. Use §8's normalization to exhaust all paid rows; enumerate equal-parity factors of m²(pF+K) to recover A,u. Set H=m²F. Then v²<H and t=(A²−pH)/(H−v²), with A²≤3pH. This checks every possible representation, not a selection by ideal class. The cutoff matters: the R1c review gives prime t=33967 at m=1 with (F,K,D,A,u,v)=(17,1206,246023,528,181,4) and prime t=11027 at m=3 with (3,82,3935,641,146,5). For arbitrary m the input to this inverse construction is a paid divisor already: I have no independent way to force that divisor by picking a lift, so drop the route.
 
 ## 10. R1c pivot: force the price by reducing a norm-square
 
@@ -209,13 +209,13 @@ Both a,b are positive: α>p gives α>conjugate(α), and α/p<λ gives α/conjuga
 
     4r−p=s≤a+b≤ab+1≤p−2r+1,
 
-so 6r≤2p+1, impossible for an integer r>p/3 at p≡1 mod 3. Thus **p−s=2r**. Cancel it to obtain `p+s=4eab`, an actual Type II payment with denominators eab, peaf, pebf.
+so 6r≤2p+1, impossible as 3r≥p+1. Thus **p−s=2r**. Cancel it to obtain `p+s=4eab`, an actual Type II payment with denominators eab, peaf, pebf.
 
 *Conversely* given (3), take α=(a+bλ)/f. This belongs to O, is totally positive of norm p² and has 0<b≤ab=(p−r)/(2e)<p. Thus α∉pO, and p∤B. Modulo p we have `Q+1≡1−ef(a+b)` and `4efab≡a+b`. Hence p|Q+1 would imply p|(a−b)², i.e. a=b. Then 4ea²−p divides 2a and is coprime to a, hence equals 1, impossible mod 4.
 
 *Ideal interpretation.* Since p∤disc(O)=16D, invertible ideals over p behave as in the maximal order. In (2) p must split and (α) is the square of a prime above p. Conversely narrow order two gives such a generator. To rule out order one even in the ordinary group, suppose α=εξ² for ξ∈O of norm ±p and ε a totally positive unit. The real coefficient of λ is 1 mod 2B. Moreover λ generates the totally positive units: any unit >1 of norm one in O is >4√D, by subtracting its conjugate, and (4√D)²>λ. Thus λ cannot be a proper power of the positive generator (equivalently, reduce by powers of λ; if a unit lies strictly between 1 and λ so does its quotient into λ, contradicting this bound). The scalar coefficient in O is multiplicative mod 2B, and the scalar coefficient of ξ² is ±p mod 2B. Hence s≡±p mod 2B. But `0<p−s<p+s=2(p−r)<4r≤2B`. Contradiction.
 
-This explains a selection difficulty: constructing a generator of norm ±p and squaring it can **never** give the required class. One needs nonprincipal two-torsion at this specified split prime.
+This explains a selection difficulty: constructing a generator of norm ±p and squaring it can **never** give the required class. One needs nonprincipal two-torsion at this specified split prime. In fact no ξ=x+2y√D of norm ±p exists at these levels (R1c review §3): reduce |ξ| into [√(p/λ),√(pλ)] by unit powers, so 4|y|√D≤√p(√λ+1/√λ)=2√(p(Q+1)), forcing |y|≤√(p/(4B))<1.
 
 ## 11. Trying to force the class, and an exact denominator bill
 
@@ -225,11 +225,11 @@ This explains a selection difficulty: constructing a generator of norm ±p and s
 
 is p−2r: s must be on this list by the reduction. Both 3361 rows meet that guard with unique roots 3,39 respectively. At p=2521,68209,96769 the prime-r test itself pays with (r,e,f) respectively (1249,2,7),(33937,1,1),(48259,7,2). For replay one need test only 1≤b≤p²/(4B) by ab=(p²−s²)/(4B), checking x²=p²+4Db² and a=fs−b>0, s=x−2Bfb. This verifies the actual two-torsion by §10, not just genus conditions.
 
-**Ambiguous form attempt.** Rather than trying p itself as a norm, split D=dc and seek
+**Ambiguous form attempt.** Rather than trying p itself as a norm, split D=dc with d,c positive integers and seek integral X,Y with
 
     d X²−4c Y²=−p.                                                  (11)
 
-Then `(dX+2Y√D)²/d` belongs to O, is totally positive of norm p² and is not in pO (if p divides XY then it divides both by (11), impossible). Thus this pays *before* selecting any divisor of pf+a, provided the §10 guard holds and p∤D. The level is still moving. At p=68209, r=33937, e=f=1, use d=18427791,c=250, X=1,Y=136. This makes b=272 before any reduction and yields a=63. This suggests choosing a level where (11) has a primitive local solution at every prime and trying to remove the rational denominator by reduction.
+Then `(dX+2Y√D)²/d` belongs to O, is totally positive of norm p² and is not in pO (if p divides XY then it divides both by (11), impossible). Thus this pays *before* selecting any divisor of pf+a, provided the §10 guard holds and p∤D: the resulting divisor would be 4efa−1, since pf+a=b(4efa−1). The level is still moving. At p=68209, r=33937, e=f=1, use d=18427791,c=250, X=1,Y=136. This makes b=272 before any reduction and yields a=63. This suggests choosing a level where (11) has a primitive local solution at every prime and trying to remove the rational denominator by reduction.
 
 There is an exact check against circularity. Allow all divisor pairs d,c, without a coprimality restriction. At any guarded level with p∤D, **integral** (11) is equivalent to (3) with an even letter among a,b. Indeed its initial y is 2XY. Multiplication by λ or λ⁻¹ preserves even y when f is even; if f is odd then a+b=fs is odd anyway. Conversely orient b even in (3) and take
 
@@ -252,3 +252,64 @@ Its conjugate has the opposite sign, so |X|≤Z√(pQ/d) by subtracting magnitud
 **Bridge, screens, decision.** For each hard prime p, a level passing the guard with p∤D and an integral (11) imply a positive triple by §§10–11. The ordinary prime reduction and Mordell would then give standard ES. No such supply is established. In particular postulating (2) in §10 for a prime r is exactly postulating a restricted Type II solution by that proposition, *and false uniformly* at 3361. The local (11) plan fails even to force a single selected class. The test respects the numerator: norm reduction produces p+s=4eab, not 8eab. It uses p prime in ideal splitting, and primitive norm p² is not forced at odd squares. No conclusion on the F2/F3 panels or any one F4 line; the F4 exception 3361 was tested explicitly. The tie is now the nonprincipal two-torsion condition at the very p of the equation. No p-average or magnitude estimate of the number of classes can supply it.
 
 **Falsifiable next pivot.** Try a change of level before reducing a nonunit denominator. In the 89 example replace d,c first by another coprime divisor pair of the same D, then allow another r,e,f passing the guard. Keeping r=1123,e=f=1 cannot possibly solve (11) by any divisor swap by §10 and the full 3361 rows. Test whether a nonconstant change of level can decrease Z *while retaining a point* (not just local solubility), with no paid row as input. A necessary stress case is a change to a composite-r level at 3361. Without a transfer producing the integral coefficients at the new level I would retire this approach, not append a class-group hypothesis.
+
+## 12. R2a: a level change from the original point at 3361
+
+**Column rule (elementary).** Start with §11's rational point for e=f=1, with r and L,H positive and
+
+    LH=2r+1,  d=rL,  c=2H,   rL X²+pZ²=8H Y²,   X,Y>0,  Z>1.
+
+Take U=4Y−LX>0 (equivalently LX²<2pZ²). Set
+
+    A=2Y,   C=(X+HU)/2,   P=4C−X,
+    M = [[A,C],[U,P]].
+
+C is integral by parity. Direct substitution yields det M=4AC−AX−CU=pZ²: indeed 4A−U=4Y+LX and H(16Y²−L²X²)=2pZ²−LX². Seek a short nonzero (i,j) with M(i,j)ᵀ divisible by Z in both entries. The lattice has index ≤Z by Smith reduction (Z² divides the determinant), so some such vector has squared length ≤2Z by pigeonhole on [0,⌊√Z⌋]². Take the positive absolute value h of the first quotient, skipping zero. Try **c′=2h**. The rule is to use this number as the coefficient of a new form, not to divide an already found solution by Z.
+
+To find the companion, split h=e′H′ with 2e′ | H′+1, choose f′a=(H′+1)/(2e′) in positive integers, and put u=2H′+1. For 0<z<Z test
+
+    2u | p f′ z²+a,    Y′=(p f′ z²+a)/(2u),    b=2Y′.
+
+This is the actual remaining divisibility. When it holds, u=4e′f′a−1 gives p f′ z²+a+b=4e′f′ab. Therefore s=(a+b)/f′ is integral, s=4e′ab−pz², and r₀=(pz²−s)/2 is a positive integer (2e′ab>s since a≥1,b≥2). Define
+
+    B′=2e′r₀,   d′=r₀(2e′f′b−1),   c′=2h,   X′=1.
+
+The algebra at (11) gives **both** c′d′=B′(B′f′²+1) and 4c′Y′²−d′=pz². At z=1 this immediately supplies the usual triple. Also test the guard at the **original p**, not at pz²: require p∤B′(B′f′²+1), try every r′|B′/2 in (p/3,p/2), retaining primes or the singleton guard of §11 with B′,f′. A successful r′ interprets the new form with e″=B′/(2r′); there is no promise that e″=e′ or that a successful r′ exists. A decrease here refers to a presented denominator; for the §11 input we know the starting denominator is minimal.
+
+**Actual run, no paid row input.** At p=3361,r=1123,L=21,(X,Y,Z)=(549,2887,89) one gets U=19 and M=[[5774,1291],[19,4615]]. The unique shortest direction up to sign is (−4,1), producing (−245,51); this also follows from i≡−4j mod 89. At h=245 the only possible e′ are 1 and 5. For e′=5 take f′=1,a=5, u=99. Then 3361+5=198·17, so **Z drops from 89 to 1**. The actual new coefficients are
+
+    B′=16610,   d′=563079,   c′=490,   (X′,Y′)=(1,17),
+    563079−4·490·17²=−3361.
+
+The guard is the composite r′=1661 with singleton s=39 verified in §11. The other hit (e′,f′,a,z)=(5,5,1,79) gives B′=103820610 and fails the guard. This example was developed knowing the desired output, not blind evidence for success elsewhere. The algorithm itself only uses the nonintegral start; there is no call to the paid-row enumerator. Even the short-vector choice is fixed before testing divisors of h.
+
+**Pressure.** Shortest need not work. From (p,r,L,X,Y,Z)=(3361,1453,51,61,778,9) the shortest is (1,2), h=186, no receiver. The first hit by squared length is at 122 via (1,11), h=245. At (2521,1237,3,1,2,3) the shortest is (1,1), h=689. The first hit instead requires squared length **43265**: (208,1), h=965, z=1, B′=2466, d′=28359,c′=1930,Y′=2, with composite guard 1233. Both inputs have prime source guard; their stated Z need not be minimal. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z98_seventeen_drop.py)` (one engine, exact, checking both entries and all divisors, all z below Z; enumerate the disk up to the exhibited length, up to simultaneous sign). No minimality statement for other projection rules.
+
+## 13. R2a. Does the new coefficient actually come from the old arithmetic?
+
+**Freedom and its limit.** Discarding shortness is circular when gcd(A,C)=1. Every h can then be imposed by Ai+Cj=Zh, and the second congruence follows since multiplying Ui+Pj by either A or C gives a multiple of Z by the determinant. Prescribing h from an already paid row and rationalizing it this way is no progress. Conversely the shortest search in §12 fixes the vector independently of testing receivers. The new price at h, including 2-adic integrality, is not guaranteed by the short-vector bound. In particular with z=1 and the guard, every success has c′=2e′(2e′f′a−1) as in §11. Even allowing z>1, a successful receiver places the **actual** product `p f′ z²+a` in the required class, not merely its sign.
+
+**All unit translates.** Apply λ of §10 to the signed input dX+2Y√D before taking the column. This replaces (X,Y) by `((1+4r)X+8H Y, rL X+(1+4r)Y)` and left-multiplies M by
+
+    T = [[1+8r,−2r],[−4,1]] ∈ SL₂(ℤ).
+
+Hence even if signs are unrestricted in the source, the short direction lattice does not change. For each fixed vector, writing (x,y) for its original divided column, the signed first coordinates xₙ on all translates have x₀=x, x₁=(1+8r)x−2r y, x₋₁=x+2r y, and recurrence xₙ₊₁=(2+8r)xₙ−xₙ₋₁. In particular xₙ≡x mod 2r. There is also a height cutoff. For a receiver `h=e′(2e′f′a−1)<2e′²a(a+b)≤4(e′ab)²` because f′≤a+b. Since a+b≤ab+1 and pz²=4e′ab−s we have 3e′ab≤pz²+1, so h<p²(Z−1)⁴ for any strict decrease.
+
+At **both** shorter stress starts in §12 (Z=3 at 2521, Z=9 at 3361), neither side of the unit orbit of the unique shortest direction gives *any* strict receiver. In the first case only h=689,6809137,10585 remain below the bound; in the second only 186,113520,1319783334,2048916,23820697230. Both |x₁| and |x₋₁| exceed |x₀| and the recurrence gives strict growth thereafter outwards. See `unit_test` in the §12 replay. This concerns the orbit by λ powers and simultaneous sign, not all changes of the form. It kills even the attempt to force a decrease by waiting for arbitrary powers at the short vector.
+
+**An invariant for a possible next step.** Orient (i,j) so that M(i,j)ᵀ=Z(h,t)ᵀ with h>0. There is a second, exact constraint independent of the unit exponent:
+
+    2h²+4rht−r t² = p F,     F=L i²+(4r+2)ij+H j².
+
+Expand using the source equation and LH=2r+1 (the left side is −det[(h,t)ᵀ,T(h,t)ᵀ]/2). In the receiver trial set E=e′f′²z². Then
+
+    F(1+4Ep) = F + 2E[(2r+1)e′²−2r(t+e′)²]
+                 + 2E(2h+e′)(2h−e′+4rt).
+
+Thus an **exact cancellation** of the first line with (F,u)=1 forces u|1+4Ep. This gives u|pf′z²+a by multiplying the latter by 4e′f′, a unit modulo u; the condition for 2u is then just pf′z²+a even. This is a more restrictive test, not a conjectured universal law. For example F is odd at the shortest 89→1 hit so that hit cannot be explained this way. **Early kill of exact cancellation for the last step.** In fact at z=1 this cancellation can pay only at t=−2e′ and u+v−2=8r, where v=4e′f′b−1. Indeed uv=1+4Ep, so substituting the cancellation value of F and cancelling 2Eu gives
+
+    2r t [(t+2e′)v−2e′] = e′²(u+v−2).
+
+The right side is positive, but less than 2r e′v: since v≥3e′f′b and b≥2 we have e′(u+v−2)/v≤4e′(a+b)/(3b)≤4e′ab/3≤4(p+1)/9<2r. The left side is nonpositive on −2e′<t≤0 and at least 2r e′v for t≥1 or t<−2e′. The remaining endpoint gives the stated equality. At 3361 the only even-b row has u=99,v=679 (both primitive rows have squarefree e so no rescaling); thus even changing direction cannot force a terminal payment this way. Relaxing to arbitrary divisibility of the first line when (F,u)=1 would merely assume the original odd price. A falsifiable next pivot is to look instead for a **nonterminal** cancellation z>1, keeping the guard: the estimate used p rather than pz² and no longer kills this. Test it first at Z=3 on 2521 (only z=2) and Z=9 on 3361, requiring the actual new point to admit another step.
+
+**Bridge and gap.** The 3361 descent is genuine at one input. It does not show existence of a suitable source at every hard p, nor a uniform change at a nonintegral point. To prove standard ES one could supply such starts across the six Mordell classes and force strict moves to Z=1 with the guard maintained and with the hypotheses of each next move preserved (the new level need not have e=f=1, so the present rule does not even iterate in that generality). The base payment is literal, then use Mordell and scaling. No such supply or descent principle proved. F1–4 and B1–6: there is no square-blind existence step or p-average; the 4efab identity is not for 8, no implication from composite or restricted zeros, and 3361 is explicitly tested. Shortness, the invariant and the guard alone have not forced 2u|pf′z²+a in general.
