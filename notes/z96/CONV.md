@@ -1,7 +1,7 @@
 ## §0
 Result: Pooling factors from one arbitrary exact Type II answer at **every** smaller odd nonsquare need not supply even an ordinary triple, at p=3529 (§2). Label: CERTIFIED (§2 Python plus Opus independent C: direct y-loop at 3529, two complete donor enumerators and independent two-donor check)
 Scope: A failed induction on all odd nonsquares with unrestricted recombination of the supplied letters' prime factors; not a restriction on ES itself, a bound for large p, or a no-go for additive constructions.
-Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md`, through 21f53e9de; ACCEPT-WITH-FIXES, F4 corrected)
+Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md`, through 21f53e9de; ACCEPT-WITH-FIXES, F4 corrected); §§4–5 none
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -45,3 +45,27 @@ Both factors are positive. As p is prime, enumerate `ey−px=p^i D`, `i=0,1,2`, 
 | F4 (★) and G* prime zeros | Full answers, e.g. 409 and 577 included. No one-line or grammar claim. |
 
 B1–6: the input family grows, and there is no mean over p, polylog search bound, positive-density estimate, coset coverage or fixed finite menu in the attempted induction. The obstruction uses the exact full B2 tests at one integer, not just character parity. It leaves the positive direction open. The next approach needs an independent source of **new** prime factors tied to the paid split, not merely more multiplicative combinations of the answers.
+
+## 4. R1b: the shared-gap collision fails
+
+For each smaller odd nonsquare `q≡p mod 4` try shifting its slot x by `(p−q)/4`. This preserves `k=4x−q`, so one can combine answers with the same k or try entirely new factors of the shifted slot. Even arbitrary refactoring cannot force success from one arbitrary answer at each q: at p=2521 the exact Type II gaps are `{23,31,55}`, and at each such q at least one answer avoids all three (CERTIFIED, `gaps(2521)` below). The check loops `a≤b, ab≤(p+1)/3` by §2, `k|a+b`, then all `q=4abd−k`. Thus the donor gap itself cannot be relied on here, not just its associated ratio. This does not address choosing favorable answers. I dropped this collision.
+
+## 5. R1b pivot: translate both terms of a smaller binary fraction
+
+Instead of borrowing a Type II answer or preserving its ratio, produce two reciprocals summing to **2/q** and translate both denominators by the same, possibly negative, integer until their sum of reciprocals first drops below **4/p**. Try to make the difference a unit fraction with denominator divisible by p. The donors are now unconditional and chosen without looking at any target answers. This attacks ordinary ES through Type I, not CONV-II. Compare `notes/z94/STANDARD.md` §§8–9, which rank pairs by harmonic error or fix a first denominator, rather than holding their difference t.
+
+**One-step test (elementary).** For `2/q=1/a+1/b`, `a<b`, put
+
+    t=b−a,   S=⌊(p+√(p²+4t²))/2⌋+1,   D=S(S−p)−t².
+
+For prime p, a common translate `(x,y)` with positive denominators, `p∤xy` and `4/p−1/x−1/y=1/(pZ)` for an integer Z>0 exists iff
+
+    S≡t (2),    D|S,    E=S/D≡3 (4)                           (5.1)
+
+for p≡1 (4). It is unique and `x=(S−t)/2, y=(S+t)/2, Z=(1+pE)/4`. Indeed at a putative sum `s=x+y`, `D(s)=s(s−p)−t²=4xy−ps>0` and `Z=xy/D(s)`. Thus `D(s)|ps`; since `p∤xy` we have `p∤D(s)` and `D(s)|s`. This argument does not apply to a Type II pair. Since `D(s+1)−D(s)=2s+1−p>s+1` for `s>p`, `0<D(s)≤s` forces exactly S, even before imposing parity. Conversely (5.1) gives the displayed solution by multiplication, with S>t. If `p|xy` then `p|D|S` forces p to divide both x and y, impossible since three unit fractions sum to at most 3 after clearing p. In particular skipping the first integer sum because its parity fails cannot recover a p-free pair later.
+
+**Two unconditional donor lists.** Take `λ=2,3`, and all `g≥1` with `q=(λ²−1)g/2` integral and `<p`, giving `a=λ(λ−1)g/2, b=λ(λ+1)g/2`. Direct multiplication gives the binary identity and `t=λg`. These are simply all positive gaps divisible by 4 below `4p/3`, and all positive gaps divisible by 3 below `3p/4`, respectively. E.g. at 2521 this gives `q=456`, `(304,912)→(1026,1634)` and `D=76,E=35`, hence `z=55610739`. At 577 take `q=404`, `(303,606)→(202,505)` and `D=101,E=7`. Both directions of translation matter for these examples. The replay finds actual solutions at all 14 inputs in its explicit list (EVIDENCE only, not the entire F4 list). **The two rays are not universal**: both fail at 1009 (exhaustive g loop). The larger a priori list of *all* binary donors below p does pay here: `q=600`, `(372,1550)→(304,1482)` has `D=38,E=47`, checked in the replay.
+
+**Remaining payment.** For a general binary donor, writing `V=a+b`, `L=V−2q` gives `VL=t²`. Conversely any `L<V` with this product, `V≡L≡t mod 2` and `V−L<2p` gives a donor (allow q=1). Equivalently one can generate the full list from `V=d u², L=d v², t=d u v` with `u>v` coprime by removing the common divisor of V and L, retaining the parity and size tests. At 1009 this uses `(d,u,v)=(2,31,19)`. This supplies the product, **not** `D|S`. In fact `gcd(D,S)=gcd(S,VL)`; one must force `D/gcd(S,VL)=1`, not just a small positive integer, and the dyadic requirement remains. The rays need no donor existence conjecture but still no way was found to extract this divisor from their continuous ranges. This is a p-fixed nearest-rounding attempt, not a proof from a count of approximations. The exact p-free pair gives the Type I obstruction at squares (for a composite square one must retain coprimality); replacing four by eight changes both the quadratic root and the required integral quotient. No restricted count positivity is implied.
+
+Replay §§4–5 (one engine): `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z96_conv_shift.py`.
