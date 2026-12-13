@@ -7,6 +7,7 @@ for p in map(int,sys.argv[1:]):
     for u in range(1,p+2):
         for b in range(u,p+2):
             num=p+u+b
+            if u*b>num: break  # u*b−u−b is nondecreasing in b
             if num%(u*b): continue
             K=num//(u*b)
             if u%2 and b%2:
@@ -15,5 +16,4 @@ for p in map(int,sys.argv[1:]):
                     if y%4==3:
                         e=(K*y-1)//4; s=(e*x, e*x*(K*x-1), p*e*(K*x-1))
                         n+=1; ok+= F(1,s[0])+F(1,s[1])+F(1,s[2])==F(4,p) and (K*y-1)%4==0
-            if u*b>p+u+b: break
     print(p,"odd-pair certificates",n,"verified",ok,"K mod 4 on odd pairs",sorted(kres))

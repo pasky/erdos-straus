@@ -1,5 +1,5 @@
-# z107 FREE: Type I anchoring test. For n (odd, n≡1 mod 4), Type I solutions 4/n = 1/(jm)+1/(jw)+1/(jnmw), gcd(m,w)=1,
-# <=> D=4jm-n >0, D | nm+1, D ≡ -n (mod 4m). Enumerate D in [1,n+1], D≡3 (4), m | (D+n)/4 with n*m ≡ -1 (mod D).
+# z107 FREE: Type I anchoring test. For odd n, restricted Type I solutions 4/n = 1/(jm)+1/(jw)+1/(jnmw), gcd(m,w)=1,
+# <=> D=4jm-n >0, D | nm+1, D ≡ -n (mod 4m). Enumerate D in [1,n+1], D≡−n (4), m | (D+n)/4 with n*m ≡ -1 (mod D).
 # Records: total count, min j, squarefree part t of j, Jacobi (t/n), least prime nonresidue q, whether some solution has t=q.
 import sys, math
 def sqfree(j):

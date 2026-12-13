@@ -6,11 +6,11 @@ Result: no proof, no disproof. Five fresh mechanisms screened; the pressed one (
         χ_p = +1 side, where no Type I level lives; the Type II mod-p lattice is degenerate (p ramified) (§4). No new lemma survives as new.
 Label: Assessment (screen §2, §4.3) + PROVED (elementary: L2′ §4.1, §4.2 dichotomy); L1 is prior (§0.1 item 3)
 Scope: ordinary ES at primes p ≡ 1 (mod 4), mainly p ∈ 𝔐; nothing proved or disproved about ES; §3 data are for the
-       restricted families stated, p ≤ 40 000 only, single engine
+       restricted families stated, p ≤ 40 000 only, author scripts plus independent checks detailed in R3
 Review: Astra hostile review of checkpoint 1 (d13efb7a3), `data/z107/xreview/REVIEW_FREE_ASTRA.md` at 0f3f254ad:
         REJECT as written / NULL retained; all its corrections applied below (§0.1). Astra R2 review of checkpoint 2
         (`REVIEW_FREE_R2_ASTRA.md` at 7a3375946): all required fixes applied in checkpoint 4 (§§2, 3, 4.0, 4.2, 4.3, 5, 6,
-        scripts thue/levels/typeI). Checkpoint 4 itself is unreviewed.
+        scripts thue/levels/typeI). Astra R3 at f986b8d62 (`REVIEW_FREE_R3_ASTRA.md`): ACCEPT WITH SCOPE FIXES, applied.
 Triage: NULL (mechanism) + METHOD-CX (same root cause as z84 GEOM_LATTICE Cor 3.1; merge there if recorded at all)
 STATUS delta: none
 ```
@@ -78,20 +78,22 @@ The **tie at fixed input**: one integer (p² + c, 4ef²p + 1, 4eb² + 1, b + d) 
 | D | Zagier/parity on {kbc − b − c = p} | unique swap fixed point (1, 1, p+2) has k ≡ 3 (4) | parity of the 4 ∣ k part is always even (§0.1 item 8); P0 of `Z62_PARITY.md` |
 | E | disproof mechanism | genus layer = z84 Thm 3 (one specified character); slices can carry further real-character obstructions (§0.1 item 6) | no obstruction ruling out a prime found |
 
-## 3. Data (restricted families; exact finite runs, single engine, no cross-check)
+## 3. Data (restricted families; EVIDENCE, exact finite runs, independent R3 checks of the slice and I_q)
 * **Search completeness (PROVED, for the slice scripts).** Orient a slice solution with m ≤ w. Then
   4jmw = n(m+w) + 1 ≤ 2nw + 1 gives 4jm ≤ 2n + 1/w, so D = 4jm − n ≤ n + 1 (D ≥ 1 since D·w = nm + 1). Hence every
   unordered slice solution appears among D ∈ [1, n+1], D ≡ −n (mod 4), m | (D+n)/4, D | nm + 1, gcd(m, w) = 1
-  (gcd(D, n) = 1 is automatic from D | nm + 1); counts are of such oriented hits (a solution with both orientations in
-  range is counted twice). Checkpoint-2 code used D ≡ 3 (4), correct only for n ≡ 1 (4); fixed.
+  (gcd(D, n) = 1 is automatic from D | nm + 1); counts are of such oriented hits. For w>m, the reverse orientation has
+  D′=(nw+1)/m>n and cannot equal n+1 by parity. Checkpoint-2 code used D ≡ 3 (4), correct only for n ≡ 1 (4); fixed.
 * Slice r = 1 on the 108 primes of 𝔐 up to 40 000: empty only at **2521**; the least-nonresidue field t = q occurs (as
   squarefree part of the slice level j) at 73/108 and is that of the least level at 63/108
   (`data/z107/free/anchor_40000.txt`). At 409 the slice misses level 7 = q, but general Type I (z84 (I.b)) has level 7;
   at 2521 general (I.b) has level 11 = q (`scripts/z107_free_levels.py`; hits (e,b,m,d) = (7,3,11,5) at 409 and
   (11,17,471,4) at 2521). Cutoff eb ≤ p suffices up to the swap b ↔ t: orienting b ≤ t, 4ebd = p(1 + b/t) + d/t ≤
-  2p + 2 since d ≤ b + t. Exact level e = q (not q·□) with complete range b ≤ (p+1)/(2q): nonempty at **99/108**
-  (`data/z107/free/thue_40000.txt`, regenerated after audit R2; checkpoint 2's "0" there was an unrun counter). Anchoring at I_q is z84's
-  II₁ ∪ I_q (zero only at 3361 up to 10¹¹, STATUS §1F) — not pursued.
+  2p + 2 since d ≤ b + t. With the (I.b) **parameter** e fixed to q and b ≤ (p+1)/(2q), I_q is nonempty at **99/108**
+  (`data/z107/free/thue_40000.txt`, regenerated after audit R2; checkpoint 2's "0" there was an unrun counter).
+  The normalized level can be q·gcd(b,t)², e.g. 99 for (b,t,d)=(9,1851,12) at p=4729, q=11 (R3).
+  This is distinct from the slice kernel test. I_q is one arm of z84's II₁ ∪ I_q; only the union has just the
+  single zero at 3361 up to 10¹¹ (STATUS §1F).
 
 ## 4. The pressed mechanism: small-value forcing from a mod-p lattice
 
@@ -132,9 +134,9 @@ vector (0, 1) of norm p; such radicands are excluded from the comparison below.)
   an impossibility theorem about other uses of its vectors.
 * **Run** (`scripts/z107_free_thue.py 40000`): at all 108 primes of 𝔐 ≤ 40 000, √−q mod p does not exist (q the least
   prime non-residue), so the "Thue lattice for I_q" pivot is refuted by construction (no vector menu was tested);
-  the independent level-q search is now actually run there (99/108 nonempty, §3). `data/z107/free/thue_40000.txt`.
+  the separate parameter-e=q search is now actually run there (99/108 nonempty, §3). `data/z107/free/thue_40000.txt`.
 * **T1.** (Corrected after audit: checkpoint-2 text "at N² every Λ_t exists" was false — e.g. −1 has no square root
-  mod 9; Jacobi symbol +1 is not sufficient modulo a composite.) At N² the analogous lattice exists iff −t is a square
+  mod 9; Jacobi symbol +1 is not sufficient modulo a composite.) At odd N² the analogous lattice exists iff −t is a square
   mod N²; whether or not it does, no strict certificate exists (z84 Thm 3(c)). The mechanism never produces a
   certificate, so it proves nothing false at squares; it carries no T1-distinguishing step either.
 
@@ -145,7 +147,7 @@ lattices are not excluded by a theorem here. What is left is a congruence modulo
 4ebd − p): the B2 tie, with no single lattice of covolume ≍ p to which Minkowski applies. Unioning over parameter cells
 (k, b) with 4 | k and (k − 1)b − 1 < 2p: windows of length 2p/(kb − 1), total ≍ p log²p by harmonic summation, i.e.
 ≍ log²p expected hits in a random-residue model. This is a scale comparison only (`PARITY_AUDIT.md` Assessment 2.2):
-a square-root-size upper bound for one box is not a lower bound on any error and not an estimate for the tied union. Same root cause as z84 Cor 3.1 (certificates live on the χ_p = −1 side, Lemma CT).
+a square-root-size upper bound for one box is not a lower bound on any error and not an estimate for the tied union. Compare z84 Thm 3: the sign −1 is on e in I and on A in II.
 
 ## 5. Falsifier table F1–F4
 
@@ -154,7 +156,7 @@ a square-root-size upper bound for one box is not a lower bound on any error and
 | F1 odd squares | strict certificates never (z84 Thm 3(c)), whatever the lattices mod N²; no certificate produced, so no false statement; slice run empty at 9, 25, 49, 121, 225 | PROVED (cited) / run |
 | F2 numerator 8 | §4.1–4.2 are numerator-blind (for 8/p the even-parameter criterion is z84 Prop. 4, and the Type I sign condition applies to 2e after substitution, not automatically to e; the scripts do not solve 8/p); no positivity claimed, so 131/241 are not contradicted. Slice runs for 4/n at 131 (≡ 3 mod 4, outside Thm 3(b)): checkpoint-2 data used the wrong progression D ≡ 3 (4) there and is withdrawn; rerun with D ≡ −n (4), D ≥ 1 (script fixed after audit): 9 oriented hits, levels with (t/131) = +1 incl. t = 1, as expected off p ≡ 1 (4). 241: 4 hits, all (t/241) = −1 | Assessment / run |
 | F3 composites | slice empty at 105, nonempty at 4545 (levels j = 26, 88, 148; squarefree kernels 22, 26, 37); no prime/composite separation claimed | run |
-| F4 known zeros | Panel `data/z58/screens/`: (★) zeros 409, 577, 5569, 9601, 23929, 83449, 102001, 329617 (all ≤ 3.3·10⁵ of the 14) and 𝔊* zeros 37, 157, 1621, 4357, 12301, 23041, 26209, 60217, 98017 run in `data/z107/free/f4_panel_slice.txt`; plus 3361 (II₁ ∪ I_q zero; not a (★) zero — checkpoint 2 mislabelled it), 2521 (b = 1 line zero), 21841, 76441 (U₇ C exceptions): slice nonempty at all 17 panel primes run (empty, among all inputs tried, only at 2521); general Type I has level q at 409 and 2521. No positivity claimed, so no zero contradicts anything | run |
+| F4 known zeros | Panel `data/z58/screens/`: (★) zeros 409, 577, 5569, 9601, 23929, 83449, 102001, 329617 (all ≤ 3.3·10⁵ of the 14) and 𝔊* zeros 37, 157, 1621, 4357, 12301, 23041, 26209, 60217, 98017. All 17 selected panel primes have a slice hit (first four in §7 command 1, remaining 13 in `data/z107/free/f4_panel_slice.txt`). Of those 17 plus 3361 (II₁ ∪ I_q zero; not a (★) zero — checkpoint 2 mislabelled it), 2521 (Type II b=1 miss, `B1_LINE.md`), 21841 and 76441 (three-cofactor exceptions, not U₇ zeros; z81 `S_U7_FORCE.md` §1), only 2521 misses. General Type I has parameter q at 409 and 2521. No positivity claimed, so no zero contradicts anything | run |
 
 ## 6. Bottom line and the one resumable question
 No mechanism; NULL. The structural point (not new in substance, z84 Cor 3.1/Thm 3): for Type I, prime-to-p mod-p
@@ -164,22 +166,27 @@ modulo the certificate modulus chosen before p is used (e.g. in (b, d) modulo 4e
 
 ### 6.1 Last lever checked (Assessment; restatement of z84 (I.b)+(II.b), not new)
 At a shell point with **prime** m = 4ebd − p, 4ebd ≡ p (mod m) turns the two alternatives into m | 4eb² + 1 (Type I) or
-m | 4eb² + p (Type II, since 4eb² + p ≡ 4eb(b + d) mod m). So ES(p) ⟸ for some (e, b), one of the two integers
+m | 4eb² + p (Type II, since 4eb² + p ≡ 4eb(b + d) mod m). Here M=4eb, m≡3 mod 4, m≠p, so (m,M)=1.
+The quotient relative to m is −p⁻¹ mod M in Type I and −1 mod M in Type II. Separately, by z84 Thm 1, without
+requiring primality of the shell, ES(p) ⟸ for some (e, b), one of the two integers
 4eb² + 1 (p-independent) or 4eb² + p has a divisor in the class −p, resp. −1 (mod 4eb). The Type I integer is the
 p-independent universal table (z84 Remark (i)): failure of Type I at p is avoidance of the classes −Div(4eb² + 1)
-mod 4eb for every 4eb ≲ p. That is a covering/sieve question whose usable outputs (large sieve, exceptional sets,
-STATUS §1A) average over p (B6); at one p the moduli run up to p and nothing forces coverage. Two linked cells
-(the Type II cofactor ≡ −1, the Type I cofactor ≡ −1/p) do not combine into one fixed-modulus condition. Stopped here.
+mod 4eb for every 4eb ≤ 2p+2 by the orientation bound of §3. Known average estimates for this covering problem
+(STATUS §1A) do not force coverage at a prescribed p.
 
-### 6.2 Remark: one pair graph, two mod-4 labels (PROVED, elementary; a restatement of z84 (I.b) at b = 1 and the
-(★) pair form — recorded because it shows where the mod-4 information sits, not as a mechanism)
+### 6.2 Remark: one pair graph, two mod-4 labels (PROVED, elementary; prior)
+
+See `FOREST_CONNECTIVITY.md` Thm 2.1 proof Step 2 and §2.3 and `POINTWISE_SPECTRAL.md` Lemma 2.3(a).
+This restates z84 (I.b) at b = 1 and the (★) pair form.
 For p ≡ 1 (4) consider all (K, u, b) ≥ 1 with Kub − u − b = p (the additive pair graph uB | p + u + B, label K).
 (i) 4 | K is (★). (ii) If u, b are odd then K ≡ 3 (mod 4) (check the three residue cases of (u, b) mod 4). (iii) If
 Kb ≡ 1 (mod 4) (for odd u, b this is b ≡ 3 (mod 4), by (ii)), then with e = (Kb − 1)/4 the triple (eu, eu(Ku − 1), pe(Ku − 1)) is a Type I solution of 4/p
 (z84 (I.b) with level e, b_z84 = 1, m = b, cofactor K, d = u; direct check: p + b = u(Kb − 1) = 4eu). Conversely every
-z84 (I.b) hit with b_z84 = 1 (m | 4e + 1, 4eu = p + m) gives (K, u, b) = ((4e+1)/m, u, m) with Kb = 4e + 1 ≡ 1 (mod 4). So on odd edges ES fails only if **both** endpoints are ≡ 1 (mod 4);
-whether the pair graph has such an edge is again a divisor event (B2). Exact-fraction check of every produced
-certificate at 13, 409, 577, 2521, 3361, 5569, 9601, 21841 (`scripts/z107_free_oddpair.py`; none at 409, 2521).
+z84 (I.b) hit with b_z84 = 1 (m | 4e + 1, 4eu = p + m) gives (K, u, b) = ((4e+1)/m, u, m) with Kb = 4e + 1 ≡ 1 (mod 4). If ES(p) fails, **every** odd–odd edge must have both endpoints 1 mod 4.
+An odd–odd edge with at least one endpoint 3 mod 4 suffices; we have no proof such an edge exists.
+The exact-fraction check at 13, 409, 577, 2521, 3361, 5569, 9601, 21841 (`scripts/z107_free_oddpair.py`)
+tests (iii) **only on odd–odd pairs**, counting eligible orientations. It finds none at 409 and 2521,
+although (K,u,b)=(15,4,7) and (15,2,87) respectively work in (iii) with even u.
 This is the closest thing to a lever found (mod-4 labels on one graph); it is a re-encoding and, by its use of
 other-label edges, near the excluded donor lines — not pursued.
 
