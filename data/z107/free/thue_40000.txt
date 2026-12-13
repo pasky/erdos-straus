@@ -1,0 +1,1 @@
+hard primes 108 no sqrt(-q) lattice 108 Thue-menu level-q hits 0 level q nonempty (any b <= p/4q+1) 0
