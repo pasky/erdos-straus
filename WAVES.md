@@ -8,8 +8,17 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 * *`R` review status.*
 
 *Items that pass the STATUS gate (`AGENTS.md` §3) are promoted to `STATUS.md`: records, refutations and target changes.
-Entries are dated snapshots, including their open lists and GRH labels; see z84 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
+Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
+
+### z99 (2026-12-13 UTC): December literature, marked descent at 17 and opposite-sign records
+`+` PROVED rel. explicit integer abc (`notes/z99/ENDPOINT.md`): a P or Q hit at a positive rational nonsquare endpoint `q/p`, `r∤pq`, has modulus `≤(10000rpqK)^600`, K as in `ENDPOINT.md` §1. `RationalEndpoint.lean` checks only two integer closing steps. No practical evaluation of this cutoff.
+`+` PROVED (`notes/z99/DESCENT.md`): preserving a second divisibility gives `exp(O(√L))` search for P at 5 and 1/5 over 17. CERTIFIED: no hit through **P depth 39**, extending 16 (C++ short stops, GMP long walks; independent Opus engines check P1–39; Q through odd level 39 unchanged, `notes/z80/R17_WALK.md`). No abc input to this search.
+`+` Assessment (`notes/z99/LIT_UPDATE.md` §§1–7): Dec 3–13 bounded screen, 3,214 metadata records, 121 source digests. Sutherland reports independent Lean checks of explicit integer abc, Dedekind ERH and complex Schanuel (fresh whole-closure Lean replay still running at snapshot), not all companion claims. No new proof of ES found. See §2 for ES papers, scope and priority, §3 for Goldbach vs unresolved “Goldberg”.
+`+` PROVED (`LIT_UPDATE` §§4,6A): a binary rank inequality on shared divisor labels; at one failed window, a common measure on odd characters satisfies all the deletion tests. No proof that some window violates them.
+`−` PROVED rel. z86 sterile point and classical prime inputs (`notes/z99/RECORDS.md` §3): arbitrarily long unpaid record prefixes at least nonresidue 73. CERTIFIED (§2, Python/independent Opus C): lifting repairs 2521 but neither paid record has a signed ratio donor.
+`→` EVIDENCE (`RECORDS` §4): both the all-d record search and signed norm rotations succeed separately on 506,923 Mordell primes to 300M; they need not give the same triple (12289). Neither universal criterion nor all-depth sterility is settled. Ordinary ES remains open.
+`R` Opus audits in `data/z99/xreview/`: two each on ENDPOINT and DESCENT, literature and §6A, RECORDS and §4. Author-engine replay and independent spot checks, not two full 300M scans. Export audit `EXPORT_OPUS.md`: consistent; both review-count/header conditions met and wording clarified.
 
 ### z98 (2026-12-13 UTC): mixed arcs and changing quadratic levels
 `+` PROVED (`notes/z98/INDEX.md` §§3,7,13, elementary except offset signs rel. Burgess–Vinogradov and Pólya–Vinogradov): a positive interior determinant (empty remainder) is at least as strong as λ≤3 at primes 1 mod 8. From an unpaid least-nonresidue row a noncentral progression supplies both signs for large p. Separately every hard prime admits an unsigned mixed arc; wrong orientation forces a smaller numerator and `p≤k²+k³/12`, not a second split.

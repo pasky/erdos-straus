@@ -1,0 +1,29 @@
+# full run (old unhardened script), 418.7 s wall; artifacts re-checked with hardened checks
+generated stops: 13, missing from enumeration: 0
+box i=0 m<=400 H<=300 x<=3000: brute=0 enum=0 diff_lines=0
+box i=1 m<=400 H<=300 x<=3000: brute=11 enum=11 diff_lines=0
+box i=2 m<=200 H<=300 x<=20000: brute=31 enum=31 diff_lines=0
+box i=3 m<=100 H<=200 x<=50000: brute=62 enum=62 diff_lines=0
+box i=4 m<=40 H<=100 x<=100000: brute=56 enum=56 diff_lines=0
+box i=5 m<=12 H<=40 x<=400000: brute=33 enum=33 diff_lines=0
+total 418.69s
+## gen0
+instances=10 short(<=5Y)=10 long(>=6Y)=0 long_violating_(4)=0 stops_i>0_with_5∤C=0 bothtests=0
+## gen1
+instances=10 short(<=5Y)=9 long(>=6Y)=1 long_violating_(4)=0 stops_i>0_with_5∤C=0 bothtests=0
+## gen2
+instances=12 short(<=5Y)=11 long(>=6Y)=1 long_violating_(4)=0 stops_i>0_with_5∤C=0 bothtests=0
+## distinct generated stops (i ys beta x R m H e)
+1 1 9 1 4 7 31
+2 1 22 51 44 1 191
+2 1 50 15 4 1 7
+2 1 67 11 4 1 7
+2 5 10 5 32 1 7
+2 5 20 5 8 2 7
+2 5 50 25 12 1 55
+2 5 80 15 44 1 191
+3 1 152 73 24 2 103
+3 1 475 35 24 2 103
+3 5 260 119 12 1 55
+4 5 265 313 8 2 7
+5 5 6165 1945 4 1 7
