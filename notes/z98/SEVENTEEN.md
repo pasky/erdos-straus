@@ -1,7 +1,7 @@
 ## §0
 Result: On primitive quaternion orbits approaching the hard point, both Gaussian tests miss but a proportion tending to one by orbit count has actual II₁ payments with the shift parameter and paying prime both power-sized. Label: PROVED (proof sketch rel. strong approximation for SL₁(B), level-uniform congruence spectral gap for O¹ via Jacquet–Langlands and Selberg 3/16, spherical decay and smoothed lattice-point counting, Bombieri–Vinogradov)
 Scope: Integer inputs on an orbit, not a prime-counting result or a fixed-prime lower bound. R1b §§5–8: fixed-prime projection bounds (rel. planar Hermite), exact single-engine tests and a gap-three whole-arm classification; neither a universal selector nor all-depth sterility or ES for a progression.
-Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c from §9 unreviewed.
+Labels R1b: §5 PROVED elementary (upper bound rel. planar Hermite); §6 CERTIFIED (author + Opus replay); §7 whole-arm theorem PROVED elementary; §8 tests CERTIFIED (author + Opus replay). R1c from §9 unreviewed: §10 PROVED rel. standard ideal theory for quadratic orders; §§9,11 finite pressure tests exact, single engine; §11 reductions elementary. No general class-selection step.
 Review: cross-model (`data/z98/xreview/REVIEW_SEVENTEEN_OPUS.md`, R1a §§1–4 at cb33228ec, R1/O1–2 applied; `data/z98/xreview/REVIEW_SEVENTEEN_R1B_OPUS.md`, R1b §§5–8 at 666175574, S1–3/O1–3 applied).
 Triage: NULL
 STATUS delta: none
@@ -179,3 +179,76 @@ All are composite. Indeed enumerate s and the primitive rows as above, and all s
 ## 9. R1c. Early kill for the rational-lift plan
 
 **Single-engine exact check.** The general implication for every hard p fails at 14401≡121 mod 840 (not a 5 mod 17 input). Here R=3601=13·277 has no divisor 2 mod 3; no prime t≤2p, t≡3 mod 4, pays via the §8 lift with m=2. This includes m=1 by doubling A,u,v. Replay `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_lift)`. Use §8's normalization to exhaust all paid rows; enumerate equal-parity factors of m²(pF+K) to recover A,u. Set H=m²F. Then v²<H and t=(A²−pH)/(H−v²), with A²≤3pH. This checks every possible representation, not a selection by ideal class. No claim for unrestricted t or m. For arbitrary m the input to this inverse construction is a paid divisor already: I have no independent way to force that divisor by picking a lift, so drop the route.
+
+## 10. R1c pivot: force the price by reducing a norm-square
+
+Return to **any** prime p in the six Mordell classes. This attempt uses a real quadratic order, independently of the Gaussian products and the §§7–9 square lifts. In the Type II equation `pf+a+b=4efab`, put s=(a+b)/f. Then
+
+    p² = s²+4e(p−s)ab.
+
+I tried running this backwards *without* knowing s, choosing a level B in place of e(p−s). Factoring p²−s² gives two possible signs and can scatter a composite level between them. The following interval allows only one sign and actually forces payment. In particular it does not merely impose a congruence on a prospective divisor. Compare `Z70_CLASS.md` (class-group barriers) and `../z94/SIMULTANEOUS.md` §§5–6 (different Vieta and Pell problems).
+
+**Proposition (elementary apart from the standard split-prime ideal interpretation in quadratic orders).** Take any prime r with p/3<r<p/2 and any integers e,f≥1. Put
+
+    B=2er,     Q=Bf²,     D=B(Q+1),     O=ℤ[2√D],
+    λ=1+2Q+2f√D.
+
+D lies between (Bf)² and (Bf+1)². Assume p∤D. The following are equivalent:
+
+1. p splits in O and an ideal above p has order two in the narrow class group.
+2. There is a totally positive α∈O of norm p² with α∉pO.
+3. There exist positive integers a,b with `4efab=pf+a+b` and `(a+b)/f=p−2r`.
+
+In fact (3) implies p∤D even without assuming it. In this case the prime above p has order two even in the ordinary class group, not order one.
+
+*Reduction and forcing, (2)⇒(3).* The unit λ has norm one and is >1 in the embedding used here. Multiply α by an integral power of λ to get p<α<pλ (an equality would imply α∈pO). Write α=x+2y√D. Then
+
+    fα=a+bλ,    b=y,    a=fx−(1+2Q)b,    s=(a+b)/f=x−2Bfb.
+
+Both a,b are positive: α>p gives α>conjugate(α), and α/p<λ gives α/conjugate(α)<λ². Taking norms gives `p²=s²+4Bab`. In particular s is an odd positive integer <p. Now r divides p−s or p+s. In the first case p−s=2r since it is even and <3r. In the second, p+s=4r since it is even and lies between 2r and 6r. But then `ab=(p−2r)/e` and
+
+    4r−p=s≤a+b≤ab+1≤p−2r+1,
+
+so 6r≤2p+1, impossible for an integer r>p/3 at p≡1 mod 3. Thus **p−s=2r**. Cancel it to obtain `p+s=4eab`, an actual Type II payment with denominators eab, peaf, pebf.
+
+*Conversely* given (3), take α=(a+bλ)/f. This belongs to O, is totally positive of norm p² and has 0<b≤ab=(p−r)/(2e)<p. Thus α∉pO, and p∤B. Modulo p we have `Q+1≡1−ef(a+b)` and `4efab≡a+b`. Hence p|Q+1 would imply p|(a−b)², i.e. a=b. Then 4ea²−p divides 2a and is coprime to a, hence equals 1, impossible mod 4.
+
+*Ideal interpretation.* Since p∤disc(O)=16D, invertible ideals over p behave as in the maximal order. In (2) p must split and (α) is the square of a prime above p. Conversely narrow order two gives such a generator. To rule out order one even in the ordinary group, suppose α=εξ² for ξ∈O of norm ±p and ε a totally positive unit. The real coefficient of λ is 1 mod 2B. Moreover λ generates the totally positive units: any unit >1 of norm one in O is >4√D, by subtracting its conjugate, and (4√D)²>λ. Thus λ cannot be a proper power of the positive generator (equivalently, reduce by powers of λ; if a unit lies strictly between 1 and λ so does its quotient into λ, contradicting this bound). The scalar coefficient in O is multiplicative mod 2B, and the scalar coefficient of ξ² is ±p mod 2B. Hence s≡±p mod 2B. But `0<p−s<p+s=2(p−r)<4r≤2B`. Contradiction.
+
+This explains a selection difficulty: constructing a generator of norm ±p and squaring it can **never** give the required class. One needs nonprincipal two-torsion at this specified split prime.
+
+## 11. Trying to force the class, and an exact denominator bill
+
+**First falsifier.** The prime-r restriction is too strong for a literal all-hard-prime claim. At 3361 the two primitive Type II rows (a,b,e,f)=(1,29,29,10),(5,34,5,1) have r=1679,1661 respectively, both composite. Removing a common factor from a,b,f as in §8 preserves s and hence r. This agrees with the exceptional behavior recorded in `FRONTIER.md` §4.14; no ES failure is claimed. A sufficient guard for composite r in the same interval is that the only odd j in (0,p) with
+
+    4B | p²−j²,    fj ≤ (p²−j²)/(4B)+1
+
+is p−2r: s must be on this list by the reduction. Both 3361 rows meet that guard with unique roots 3,39 respectively. At p=2521,68209,96769 the prime-r test itself pays with (r,e,f) respectively (1249,2,7),(33937,1,1),(48259,7,2). For replay one need test only 1≤b≤p²/(4B) by ab=(p²−s²)/(4B), checking x²=p²+4Db² and a=fs−b>0, s=x−2Bfb. This verifies the actual two-torsion by §10, not just genus conditions.
+
+**Ambiguous form attempt.** Rather than trying p itself as a norm, split D=dc and seek
+
+    d X²−4c Y²=−p.                                                  (11)
+
+Then `(dX+2Y√D)²/d` belongs to O, is totally positive of norm p² and is not in pO (if p divides XY then it divides both by (11), impossible). Thus this pays *before* selecting any divisor of pf+a, provided the §10 guard holds and p∤D. The level is still moving. At p=68209, r=33937, e=f=1, use d=18427791,c=250, X=1,Y=136. This makes b=272 before any reduction and yields a=63. This suggests choosing a level where (11) has a primitive local solution at every prime and trying to remove the rational denominator by reduction.
+
+There is an exact check against circularity. Allow all divisor pairs d,c, without a coprimality restriction. At any guarded level with p∤D, **integral** (11) is equivalent to (3) with an even letter among a,b. Indeed its initial y is 2XY. Multiplication by λ or λ⁻¹ preserves even y when f is even; if f is odd then a+b=fs is odd anyway. Conversely orient b even in (3) and take
+
+    d=r(2efb−1),    c=2e(2efa−1),    X=1,   Y=b/2.
+
+Here (2efb−1)(2efa−1)=1+ef²(p−s)=1+Q and d−cb²=2efb(r−2eab)+2eb²−r=−p. At the second 3361 row this gives d=563079,c=490,Y=17. Thus asking only for the existence of an integral pair (even with X=1) is *not* an independent hypothesis; the intended extra input would have to be a constructive elimination of a denominator.
+
+**Failure even with unit reduction and local integrality.** At p=3361, r=1123, e=f=1, D=5046762=23583·214, p splits, but
+
+    23583 X²−856 Y²=−3361 Z²
+
+has least positive integral Z equal to **89**, at X=549,Y=2887. Nevertheless (11) has integral solutions locally everywhere. At 2 take Y=0 (−3361/23583 is 1 mod 8); at each odd q|D take the variable with unit coefficient, since −3361 divided by that coefficient is square mod q (q=3,7,107,1123). At p use (D/p)=1 and a nonzero solution of the reduced homogeneous binary equation. All those odd places lift by the nonzero derivative. At other odd primes use the surjective norm on a quadratic finite field or split algebra and lift; real solubility is immediate. The rational point with Z=89 is itself a direct check away from 89.
+
+To prove minimality multiply θ=dX+2Y√D by powers of λ; the coefficient lattice is invariant in both directions since d|D. Arrange
+
+    Z√(dp/λ) ≤ |θ| ≤ Z√(dpλ).
+
+Its conjugate has the opposite sign, so |X|≤Z√(pQ/d) by subtracting magnitudes and using (√λ−1/√λ)²=4Q. Exhaust this finite range for each Z≤89, checking `(dX²+pZ²)/(4c)` for an integral square. This checks arbitrary heights, not a naive search cutoff on X. Replay all §11 checks: `(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B -m scripts.z98_seventeen_norm)`.
+
+**Bridge, screens, decision.** For each hard prime p, a level passing the guard with p∤D and an integral (11) imply a positive triple by §§10–11. The ordinary prime reduction and Mordell would then give standard ES. No such supply is established. In particular postulating (2) in §10 for a prime r is exactly postulating a restricted Type II solution by that proposition, *and false uniformly* at 3361. The local (11) plan fails even to force a single selected class. The test respects the numerator: norm reduction produces p+s=4eab, not 8eab. It uses p prime in ideal splitting, and primitive norm p² is not forced at odd squares. No conclusion on the F2/F3 panels or any one F4 line; the F4 exception 3361 was tested explicitly. The tie is now the nonprincipal two-torsion condition at the very p of the equation. No p-average or magnitude estimate of the number of classes can supply it.
+
+**Falsifiable next pivot.** Try a change of level before reducing a nonunit denominator. In the 89 example replace d,c first by another coprime divisor pair of the same D, then allow another r,e,f passing the guard. Keeping r=1123,e=f=1 cannot possibly solve (11) by any divisor swap by §10 and the full 3361 rows. Test whether a nonconstant change of level can decrease Z *while retaining a point* (not just local solubility), with no paid row as input. A necessary stress case is a change to a composite-r level at 3361. Without a transfer producing the integral coefficients at the new level I would retire this approach, not append a class-group hypothesis.
