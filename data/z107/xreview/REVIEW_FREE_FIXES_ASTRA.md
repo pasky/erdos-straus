@@ -1,0 +1,8 @@
+# z107 FREE — Astra verification of R3 fixes
+
+**ACCEPT. All required R3 fixes applied; no further correction identified. NULL / no STATUS delta.** Checked only `11186ab544e8c3476c169aac1c34d6585f3d277a` against `REVIEW_FREE_R3_ASTRA.md` (`942317b50`). Its parent matches the R3 freeze `f986b8d62` on the FREE note, scripts and data.
+
+* §§3, 4.2 distinguish the 99/108 `e=q` parameter test from normalised level `q·gcd(b,t)²`, the slice kernel test and the union census. At 4729, `gcd(9,1851)=3`, so the example indeed gives 99. The orientation/parity correction, odd-square restriction and Type I e vs Type II A signs are sound.
+* F4 now separates the first four inputs from the 13 saved rows, scopes the single miss to the 21 listed primes and identifies the Type II and three-cofactor exceptions correctly.
+* §6.1 correctly cancels `M=4eb` for prime `m=Md−p≠p`, identifies the quotients relative to m and separates the unrestricted divisor tests. `4eb≤2p+2` suffices by orientation. §6.2 supplies the prior references, quantifies over every odd–odd edge on failure and limits the two zero counts to eligible odd–odd orientations, explicitly retaining the even-u witnesses.
+* Cleanup check: `levels` and `typeI` have unchanged executable Python ASTs. The `oddpair` break is safe because `ub−u−b` is nondecreasing in b; `thue` counts the complete parameter search once per prime before the root branch. Targeted in-memory replay from the assigned blobs (`uv run --offline --no-project python -B`) matched R3's odd-pair counts `1,0,2,0,2,1,2,2` with every fraction verified and matched `thue_40000.txt` byte-for-byte (108 absent roots, 99 parameter hits, no vector menu exercised). No fresh full census or review of other changes.
