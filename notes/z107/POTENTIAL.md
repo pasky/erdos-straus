@@ -7,8 +7,8 @@ Result: A reduced-numerator potential on the common bank of one-odd 2/p donors s
 Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor engine + Python; Opus replay all ten, independent SymPy enumeration seven through 59929, §2).
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
-Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, no independent replay) stronger separations at 21841. No general source theorem.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6 onward none
+Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, Opus R3 same-engine replay only) stronger separations at 21841. No general source theorem.
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5)
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -189,7 +189,7 @@ Indeed `N=Y` in (M) and `AB=QS/gcd(Q,S)²`. In particular if `S=2^γ`, `d=ν₂(
   L=840·(2Qh)(2Sj)·11·19·137,        p prime ≡p₀ mod L.
 ```
 
-At `p₀`, `r=99, r′=247` and `p₀ S≡1 mod 111`. Throughout this progression the two r's remain positive integers in the same classes modulo `840·11·19·137`; `p₀` is prime to `L`. The width lemma at `d=5,γ=6` gives `A/B=553/2`, `T=5`, hence
+At `p₀`, `r=99, r′=247, a=137` and `p₀ S≡1 mod 111`. Throughout this progression the two r's remain positive integers in the same classes modulo `840·11·19·137`; `p₀` is prime to `L`. The width lemma at `d=5,γ=6` gives `A/B=553/2`, `T=5`, hence
 
 ```
               (5Y/553, 5Y/2, pY),                 Y=(111p+1)/4.            (8)
@@ -201,13 +201,13 @@ Even dropping the sign restriction **on the generators**, no monomial from eithe
 
 ## 7. Two-way pressure at the same prime
 
-**CERTIFIED** (same engines as §§2,5 plus exact valuation projections in Python; no independent replay). At `p=21841` the two chain inputs are
+**CERTIFIED** (same engines as §§2,5 plus exact valuation projections in Python; Opus R3 verified the two-row identity and replayed `mix.txt` byte-identically, no independent engine for the exclusions). At `p=21841` the two chain inputs are
 
 ```
        (10989; 1751904,4247230214304),     (35321; 15808,49372541504).
 ```
 
-Neither can individually supply **any** ES target via arbitrary raw monomials, at any slot. Yet `386498336/1397824` from the two rows gives `(5480,1515220,13237568008)`. The respective uncancelled integer prices `D/gcd(D,Y)` are `87364,174728`. This output's lcm contains 137, a prime missing even from the joint bank of **all** donors. No single one of the 123 donors gives that output via raw monomials. Moreover even the choice among all 123 with arbitrary powers and inverses within **one** donor (sign-restricted generators as in §6) cannot give *any* of the 21 nonword targets; five of the 26 targets are in the marked menu.
+Neither can individually supply **any** ES target via arbitrary raw monomials, at any slot. Yet `386498336/1397824` from the two rows gives `(5480,1515220,13237568008)`, exactly (8) at `p₀`. The respective uncancelled integer prices `D/gcd(D,Y)` are `87364,174728`. This output's lcm contains 137, a prime missing even from the joint bank of **all** donors. No single one of the 123 donors gives that output via raw monomials. Moreover even the choice among all 123 with arbitrary powers and inverses within **one** donor (sign-restricted generators as in §6) cannot give *any* of the 21 nonword targets; five of the 26 targets are in the marked menu.
 
 **Reverse adversary.** Another nonword target `(6688,29744,24686270752)` is funded even by the second donor's bank alone. But no product of **arbitrary many** sign-restricted generators even across **all** donors gives it. The three residual numerators h are respectively `4911,97135,207`. The first two have no minus generator. At the third the full list, up to inversion and omitting 1, is
 
