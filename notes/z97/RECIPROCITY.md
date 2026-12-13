@@ -2,8 +2,9 @@
 Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary tests; §4 rel. Lean-checked Dirichlet GRH, unrefereed, deduction not formalized); CERTIFIED (§5 panels, §2–3 exact examples, scope below)
 Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; only in the `√p` and `p^{3/4}` bands, all but `o(T/(R log² T))` of the supplied levels miss every signed subbudget even at correction radii `48b` and `⌊p^.014⌋` respectively. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary; comparison to supply inherits the supply inputs); CERTIFIED (§8 example)
 Result (R1c): In the log-power band a growing cluster with three disjoint negative prime marks per row still requires a genuine large split of the unmarked cofactor for **any** completion after 1/X. Label: PROVED (cluster rel. §6 GRH and linear sieve; split exception bound elementary); Assessment (§11 pivot); CERTIFIED (§11 check at 409)
+Result (R2a): An automatic interval between two exact positive end steps would require last denominator prime to p and grid index h ≫ p/log p. Label: PROVED (elementary, §13); EVIDENCE (finite tests)
 Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
-Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); §§9–11 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1C_OPUS.md`, `e5c8e3fe3`; O1–3 clarifications applied)
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); §§9–11 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1C_OPUS.md`, `e5c8e3fe3`; O1–3 clarifications applied); R2a none
 Triage: NULL
 STATUS delta: none
 
@@ -216,3 +217,50 @@ for q in (3,11,27,79,87,271,407,711,771,783):
     assert all(f*((-409*f)%q)>m for f in range(1,m+1) if m%f==0)
 ```
  More generally the challenge is to make the mixed coordinates vary freely without losing their arithmetic link to p. One way to attempt this is to let the two columns undergo different denominator-cleared rational rotations with integrality in the *combination*, not separately. Fixed finite representations, fixed Pell menus and unbounded unit multiplication without an in-height output would not solve this. This pivot is preliminary, with no transfer from the sign-turn results.
+
+## 12. R2a: try an automatic middle payment instead
+
+I retired the Gaussian route: neither a mixed content nor changing the frame picks a residue with a paid lift (compare `notes/z84/GEOM_LATTICE.md` §8, `notes/z88/EXTRACT.md` §§2,14, `notes/z90/JOINT.md` §§8,15, `notes/z94/STANDARD.md` §7, `notes/z95/INTERIOR.md` §3). I tried to use the **positive** difference of two reciprocal endpoints
+
+    u=(p−1)/4,  v=pu,   4/p=1/u−1/v.
+
+No sign change of an Egyptian denominator. Insert two rational points `u<A<B<v` to give three positive reciprocal differences. Unlike `BRAINSTORM/farey_chain_frieze.md` §1 this does not ask for adjacent Farey fractions. The idea is to force an **interval** where *any* landing works, not another determinant-one condition.
+
+Write `A=U/h`, `B=V/h` on any common grid, with U,V,h positive integers. The first and last differences are unit fractions exactly when
+
+    U=hu+d,   d|hu²;      V=hv−e,   e|hv².
+
+Indeed the first and last denominators are `x=u+hu²/d` and `z=hv²/e−v`. The middle width in grid units is `g=V−U=4hu²−d−e`; one needs `hg|UV`, giving `y=UV/(hg)`. Preallocate `h|de`, so `h|UV`. With L the least positive nondivisor, it suffices to have `0<g<L(UV/h)`. For instance one can divide h between d,e, prearrange divisors of U and V after that division and insist their product is a multiple of `lcm(1,…,H)`. Then **any** gap through H pays. The idea is to force an overlap between these two sets by making h large. This is far stronger than payment. One cannot use just the common content `C=gcd(U,V)` for this: `g<L(C²/h)` with `h|C²` implies `g≤2`, since `C|g` and for g>1 one would need `g−1|C²`.
+
+## 13. Width theorem
+
+**PROVED.** For prime p=4u+1, u≥4, every positive gap satisfies:
+
+* If `p|z`, then `g≥√(hu/8)` at **every** h.
+* Otherwise, if `h≤u/4`, then `g≥u/(4h)`.
+
+*Proof, first case.* Suppose `g<√(hu/8)≤hu/2`. Since `z+v=hp²u²/e` is divisible by p, `e|hpu²`. Also `e>3hu²−hu/2`, so `e=pm` with `m|hu²`, `hu/2<m<hu`. Put `k=hu−m`. Then `m|k²` and `m|ku` by reduction of `h²u²` and `hu²` modulo m. Therefore `k≥√m>√(hu/2)` and `k>h/2`. Now `d=pk−hu−g>ku`. Both d and m divide `hu²`; their gcd divides g. Therefore `g≥dm/(hu²)>k/2`, impossible.
+
+*Second case.* Now `p∤z+v`, so `e=p²m`. Suppose `g<u/(4h)`. Positivity forces `m<h/4`; put `H=h−4m≥1`. Then `4Hu²−d=(8u+1)m+g<u²`, since `m<u/16`. In particular `d>3u²`, so `j=hu²/d` is an integer less than `h/3`. Thus
+
+    (4Hj−h)u² = j((8u+1)m+g).
+
+In particular `i=j(m+g)/u` is an integer, `0<i<j`, and `(8i−4Hj+h)u=8jg−i`. But the right side is strictly between 0 and u, since `8jg<2u/3`. ∎
+
+**Corollary.** For large p, the automatic interval requires `p∤z` and `h≫p/log p`. Indeed `L(N)=O(log(2N))` by the growth of the lcm (e.g. PNT), and `UV/h<hv²`. The first lower bound beats `O(log(ph))` uniformly for h≥1. For `h≤u/4` apply the second; larger h already suffice for the necessary lower bound.
+
+**What is left at large grids.** Any paid pair has `h≤p^{O(1)}` on the *least* grid: put `k=x−u, l=z+v`, then
+
+    A=u+u²/k,   B=v−v²/l,   h₀=lcm(k/(k,u²), l/(l,v²)).
+
+All denominators are polynomially bounded: in increasing order the first is at most `3p/4`, the second at most twice p times the first by the positive remainder, the last at most p times their product. A redundant refinement `h=m h₀` multiplies g by m too, so the automatic interval forces `m≪log(ph)`, hence `log h=O(log p)`, `g=O(log p)`. Now `p∤z` implies `p|V`, and `p|x` would imply `p|U` since `U=h u x/k` with k prime to p. Thus only **Type I with the p-slot in the middle** is possible at large p.
+
+For this orientation there is a further necessary condition. Since `p∤l`, the least index is `h₀=N/(N,u²)` with `N=lcm(k,l)`. The unscaled gap is
+
+    B−A = u²(4xz−p(x+z))/(kl),
+
+and `4xz−p(x+z)=(4k−1)l−p²k` is divisible by `(k,l)`. Thus **`u²/(N,u²)` divides g**. Any proposed dense-grid crossing must cover all but `O(log p)` in multiplicative loss of the square u² using just these two shifted denominators. A positive argument on this route would have to get that coverage *and* an interval, not just make A and B close in real distance.
+
+**Test (EVIDENCE).** `(ulimit -v 900000; timeout 14 uv run --offline --no-project --with sympy python -B scripts/z97_reciprocity_width.py)` exhausts all admissible d,e on the indicated grids and checks paid triples by cross multiplication. Even the weaker hope that integer intermediates suffice fails at p=20521: no hit on h=1, but h=2 has `(5133,9585022,10001401854)`. At p=48409 grids 1,2,4 miss while 5 pays. These are exact payments, not small-gap certificates.
+
+**Screen.** This uses all possible endpoint splittings on each grid, no fixed polynomial menu, p-average, signed repair or new frame equality. The tie is `hg|UV`; the least-nondivisor proposal was intended to pay it on a whole interval. B3–4: no main-term or full-coset argument. Prime p forces the resulting triple to be strict Type I or II; that step cannot be assumed at composite n, and strict hits are impossible at odd squares by T1. The interval identity by itself is **not** square-sensitive: it uses the positive difference on a specific n and has no proof of supply. For numerator 8 the same endpoint construction would require `u=(p−1)/8`, not integral at 11,131, and no supply is asserted at 17,241. No strict-type claim at 4545 or other Z₇ inputs, nor a star claim at 409. This is a pressure test of a construction, not a proof of ES.
