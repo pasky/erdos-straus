@@ -40,9 +40,19 @@ Scope read: RECORDS §§0–3, the script, `notes/z96/SIGNS.md` §§7–8, `note
 
 ## 4. Remaining minor items
 * §0 Review line: change to "cross-model (Opus, this file)".
-* F1 ("empty on units with square Jacobi input") and F4 ("409 pays outside the (★) line") are cryptic. F4 seems to mean that 409 is not a (★)-failing prime (FRONTIER §2.1 lists 193 and 2521) and that its paid records are Type I, outside (★). Say so explicitly.
+* F1 ("empty on units with square Jacobi input") is cryptic; spell it out. F4 is **correct as written**: 409 *is* a (★)-failing prime (the first of the 14 zeros ≤10¹⁰, FRONTIER §2.1, `data/z58/screens/star_prime_zeros.txt`), yet its records pay (8/16 all-d). 193 and 2521 are instead b=1-line (López Type A) failures, FRONTIER §2.1. Optional: cite those two sources in F4. *(Corrected in a follow-up commit: the first version of this review wrongly said 409 is not a (★) zero.)*
 * No master files quote RECORDS at `ce4536ca6`, so there is no consistency duty.
 
 ## Appendix: replay
-* C engine: `gcc -O2 bf2.c; for p in 193 409: ./bf2 p {0,1} 20000; for p in 2521 3361: ./bf2 p {0,1} 1000000`, run under `ulimit -v 3000000` and `timeout 1500`. Total time is about 1 min, with at most 2 processes. The source was kept in `/tmp/z99rev/bf2.c` and is not committed, per the instruction to commit only this file. Its algorithm is fully specified in §2 above.
+* C engine: `data/z99/xreview/records_opus.c` (standalone, libc only; usage `records_opus <p> <mode: 0=d=1, 1=all-d> <Y0>`; prints the paid records on stdout, G\*/Ymax on stderr, and a final summary line `p=… records=… paid=… final=… Ymax=…`). `Ymax=Y0` in the summary means every per-x tail bound was ≤Y0, so the scan is complete. Replay from the repository root:
+
+```
+d=$(mktemp -d); gcc -O2 -o $d/records_opus data/z99/xreview/records_opus.c
+(ulimit -v 3000000
+ for p in 193 409;   do for m in 0 1; do timeout 600  $d/records_opus $p $m 20000;   done; done
+ for p in 2521 3361; do for m in 0 1; do timeout 1500 $d/records_opus $p $m 1000000; done; done)
+```
+
+  This is single-threaded (one compute process), uses <100 MB, and takes about 1 min in total. The expected summary lines are the §2 table. The 193, 409 and 2521 lines were re-run from the committed file after the copy. The file is byte-identical (sha256 `b1674a0c…3a5a`) to the source used for 3361 in the audit.
+* The first O(Y²) engine (no x restriction) is not committed. It served only as a cross-check at 193 and 409.
 * Python checks: the §1 lemma sweep and the brute-force donor recount, both standard library with Fraction, run under `uv run --offline --no-project`.
