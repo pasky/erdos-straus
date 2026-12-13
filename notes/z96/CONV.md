@@ -1,9 +1,9 @@
 ## §0
 Result: Pooling factors from one arbitrary exact Type II answer at **every** smaller odd nonsquare need not supply even an ordinary triple, at p=3529 (§2). Label: CERTIFIED (§2 Python plus Opus independent C direct y-loop at 3529 and two complete donor enumerators; Opus two-donor check in Python).
 Result: §4 shared-gap collision misses at 2521; §5 exact one-step common-translation criterion (5.1) for Type I at primes p≡1 (4); λ=2,3 rays pay at the 14 listed primes but both miss 1009. Label: PROVED (criterion, elementary); CERTIFIED (2521 and 1009 misses, lane Python plus independent Opus replay); EVIDENCE (14 examples).
-Scope: A failed induction on all odd nonsquares with unrestricted recombination of the supplied letters' prime factors; not a restriction on ES itself, a bound for large p, or a no-go for additive constructions.
-Result: All smaller binary donors fail together at 1801 (§6); at every large hard p a λ=3 construction attains both first roundings with prescribed least-nonresidue content and many correct low bits, but §8 excludes exact payment by this construction for almost all p. Label: CERTIFIED (§6 at 1801, one Python engine); PROVED (§6 unrestricted equivalence, §§7–8 elementary with Burgess only to supply a small negative prime, PNT in progressions for relative density).
-Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md` through 21f53e9de, `data/z96/xreview/REVIEW_CONV_R1B_OPUS.md` through cda8a82ce; ACCEPT-WITH-FIXES, F4 and §0 corrected); §§6–8 none
+Scope: A failed induction on all odd nonsquares with unrestricted recombination of the supplied letters' prime factors; not a restriction on ES itself, a bound for large p, or a no-go for additive constructions. The further tests concern shared gaps (§4), common translations (§§5–6), and a specific near-root choice (§§7–8), not arbitrary Type I strategies.
+Result: All smaller binary donors fail together at 1801 (§6); at every large hard p a λ=3 construction attains both first roundings with prescribed least-nonresidue content and many correct low bits, but §8 excludes exact payment by this construction for almost all p. Label: CERTIFIED (§6 at 1801, Python plus Opus C sweep and independent factor-pair check); PROVED (§6 unrestricted equivalence, §§7–8 elementary with Burgess only to supply a small negative prime, PNT in progressions for relative density).
+Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md` through 21f53e9de, `data/z96/xreview/REVIEW_CONV_R1B_OPUS.md` through cda8a82ce; ACCEPT-WITH-FIXES, F4 and §0 corrected); §§6–8 and the R1b follow-ups at b21416a2e accepted in `data/z96/xreview/REVIEW_CONV_R1C_OPUS.md`.
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -91,7 +91,7 @@ there are positive x,y, `x∼3p/8`, `y∼3p/4`, with the following simultaneous 
 * `y=⌊px/(4x−p)⌋+1`, and S is the first integer in §5 for this t. In fact `3|t`, so even a smaller binary donor is available.
 * `gcd(xy,S)=gcd(D,S)=r`, `S/r≡3 mod 4` and `D=rΔ` with `1≤Δ≪T√(pr) p^ε`, `Δ≡1 mod T`. Thus the desired determinant is attained modulo `rT` with the correct parity and sign, **not** necessarily as an equality.
 
-The range is nonempty for the least nonresidue `r≤p^(.16)` at large p by the classical Burgess least-nonresidue bound; it is prime and >7 in 𝔐. No averaging over p.
+The range is nonempty for the least nonresidue `r≤p^(.16)` at large p by the classical Burgess least-nonresidue bound; it is prime and >7 in 𝔐. No averaging over p. The large-p threshold depends on ε and is not quantified here; the nonresidue condition keeps Δ=1 sign-admissible but is not needed to lift the low bits.
 
 **Proof.** Choose `0<K≤8r`, `K≡3 mod 4`, `K≡−9p mod r`, `3∤K` (two successive representatives modulo 4r suffice). Set
 
@@ -122,7 +122,7 @@ Indeed put `h=bp−ae`. Given `a,b,r,1+m,1+|h|` of product at most `X^{1−δ}`,
 
     e | h² + 4b²r(1+mT).
 
-The integer on the right is strictly positive even for h=0, and polynomially bounded in X. Hence `X^o(1)` divisors. Each e fixes `p=(ae+h)/b`. This counts actual inputs, regardless of type or any first-rounding restrictions.
+The integer on the right is strictly positive even for h=0, and polynomially bounded in X. Hence `X^o(1)` divisors. Each e fixes `p=(ae+h)/b`. This counts actual inputs, regardless of type or any first-rounding restrictions. On each dyadic interval (X/2,X] the lower bound also holds with p replacing X, at the same exceptional-count cost.
 
 **Consequences.** At a Type I solution with p-free pair x,y take `r=D`, `m=0`, `T=1`. Thus on almost all primes even allowing arbitrary content and arbitrary rational slopes cannot make `abD(1+|bp−ae|)` power-smaller than p. More pointedly, the §7 construction has `a=2,b=1`, `|h|≪√(pr)`, `r³≤p^{1−4ε}`. At a paid pair `m=0` this gives a product `≪p^{1−2ε}`. Hence for fixed ε the §7 construction can pay at **at most** `O(X^{1−ε+o(1)})` primes p≤X, by (8.1) with δ=ε. This applies to the near-root construction, not to the full λ=3 ray. It does not exclude other triples at those p. Relative density within 𝔐 follows from PNT in arithmetic progressions.
 
