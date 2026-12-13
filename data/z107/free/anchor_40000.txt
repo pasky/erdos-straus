@@ -1,0 +1,1 @@
+hard primes 108 restricted-TypeI empty 1 [2521] t=q present 73 t(jmin)=q 63
