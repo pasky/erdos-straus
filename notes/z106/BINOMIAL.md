@@ -1,0 +1,110 @@
+## §0
+Result: On a pair of integral factorials a common negative top carry pays Type I, and a nearby downward valuation step with negative complement pays Type II; all rescalings by factors of (p−1)/4 collapse to one gcd at each eligible pair of edges. Label: PROVED (elementary implications); EVIDENCE (finite tests, one engine)
+Scope: A sufficient condition on integer factorials of a prescribed prime p ≡ 1 mod 24; no universal carry supply or ES claim.
+Review: none
+Triage: NULL
+STATUS delta: none
+
+## 1. Two integral factorials
+
+Fix a prime p ≡ 1 mod 24 (includes all six Mordell classes), P=(p−1)/4. Take 1≤m,n<p and form
+
+    X_m = binom(P+m,m),       Y_n = ∏_{b=1}^n (pb−P)/b.
+
+The numerator progressions are precisely the two windows A_a=P+a=(p+k)/4, B_b=pb−P=(pj+1)/4, k=4a−1, j=4b−1. For each prime power L=ℓ^h with ℓ≠p let i_L,t_L be the unique representatives in [1,L] of −P and P/p modulo L. The contribution at level L to the valuations of X_m and Y_n respectively is
+
+    [i_L ≤ m mod L],          [t_L ≤ n mod L].                     (1)
+
+Indeed full blocks cancel against the denominator and only the trailing block can pay. At p neither denominator has p; this also proves integrality. These are simultaneous constraints on two tables of *integers*, not independent prime models. In particular do not infer a common carry at level h just from a common total valuation h, which might be earned at other levels.
+
+**Top strip.** If L>mn has both carries in (1), and χ_p(L)=−1 (Legendre), then ES(p). More generally take a≤m and b≤n, and a negative integer in the character sense, i.e. d>0 with χ_p(d)=−1. It suffices that
+
+    d | gcd(A_a,B_b),         d > ab.                              (2)
+
+For L>mn the carry version implies (2) at a=i_L,b=t_L,d=L. Conversely a composite (2) need not be a single carry, or even divide the common factorial gcd. The exact simultaneous endpoint contributions credited from d at lengths a,b are the levels ℓ^h|d with ℓ^h∤P: since ℓ^h divides both endpoints the only way either terminal remainder is zero is ℓ^h|P. Thus d/gcd(d,P) divides both factorials; **if (d,P)=1 each occurrence in d is actually credited on both sides**. This only uses endpoint levels and makes no claim to account for other contributions.
+
+**Proof of payment.** Put K=(kj−1)/4=4ab−a−b=jA_a−B_b. Thus K=cd with 1≤c<4. Reciprocity gives χ_p(d)=(d/k): for each odd ℓ|d use p≡−k mod ℓ and k≡3 mod 4; for ℓ=2, k≡7 mod 8 and p≡1 mod 8. Also (K/k)=−1, so (c/k)=+1. If c=2 this forces k≡7 mod 8, hence 2|A_a. If c=3 it forces k≡−1 mod 3, hence 3|A_a. Therefore c|A_a in all three cases. This uses the whole small multiplier, not a general inference from a sign to a class. We get
+
+    K | A_a²,   K | B_b²,   K ≡ −B_b mod j.
+
+No coprimality of c and d was assumed: each divides A_a, hence their product divides its square. Since (B_b,j)=1, the three denominators
+
+    (B_b+K)/j,    (B_b+B_b²/K)/j,    p B_b                        (3)
+
+are positive integers. The first two reciprocals sum to j/B_b, giving exactly 4/p. This cross-window use is not multiplying an A-only factor by a B-only factor (`notes/z100/UNFOLD.md` §§2,7). It is joint divisibility of a specific determinant.
+
+**Finite range for the adverse test.** In (2), j≥3 and if c=3 then j≥7 since kj=12d+1. From kj=4cd+1≤c(p+k)+1 we have k≤(cp+1)/(j−c)<p (for c=2 use j≡7 mod 8 by kj≡1 mod 8 and k≡7 mod 8). Also j≤c+(cp+1)/k<p since k≥3 and for c=3, k≥7. Thus enumerating k<p, d|A_a and the three c, reconstructing j and checking d>ab is exhaustive. For general a,b the condition K|A_a², without the strip, still pays by (3); our issue is *forcing* a covered entry, not checking one.
+
+## 2. Use the falling steps of the same integer
+
+Keep A=A_a, 1≤a≤P, k=4a−1. Use **all** divisors w of P. Put R=P/w and replace X,Y by
+
+    X_i(w)=binom(R+i,i),     Y_t(w)=∏_{s=1}^t (ps−R)/s.
+
+These are again integers through index p−1, by (1). For ℓ∤pR and L=ℓ^e write Δ for the difference from the preceding index. Use actual valuations, including multiplicity:
+
+    Δv_ℓ(X_i(w)) ≥ e    iff L | R+i,
+    Δv_ℓ(Y_t(w)) ≥ e    iff L | pt−R,
+    Δv_ℓ(Y_t(w)) ≤ −e   iff L | t.                               (4)
+
+These are exact because the respective numerator and denominator of the last ratio cannot both contain ℓ. Thus not only a common *rise*, but a rise and a *fall*, give information on ordinary ES at this p. Set a=wi, b=wt and d=wL. A rise of X at i gives d|A. For each such rise consider these necessary conditions under joint failure:
+
+* (+) If χ_p(L)=−1 then **no rise** of the indicated size in Y at 1≤t<L/(wi).
+* (−) If χ_p(A/d)=−1 then **no fall** of the indicated size in Y at
+
+      A/(kw) < t ≤ A/(kw) + 3L/k.                               (5)
+
+Only positive indices <p are used. In (+), w|P implies χ_p(w)=1 by reciprocity and the supplement, so violation is (2) with d=wL>ab. The relevant t satisfies t<L, hence Y is tested at its *first* L-multiple in the numerator progression. In particular with w=1 and negative L the positive edge cannot use a later occurrence in either progression.
+
+**Proof for (−).** More generally let d|A, d|b, χ_p(A/d)=−1 and
+
+    H=kb−A=(k(4b−1)−p)/4=hd,   1≤h≤3.
+
+This applies to a violation of (5). Now A/d≡−h mod k and (A,k)=1 because k<p. As in §1, (h/k)=+1 by reciprocity, hence h|A even if (h,d)>1. Therefore H|A², H≡−A mod k. Use denominators
+
+    A,    p(A+H)/k,    p(A+A²/H)/k.                             (6)
+
+The last two reciprocals sum to k/(pA), so this is a literal Type II solution. No exponent in A² is overspent; for example one does **not** need hd|A. This fall search is finite: k≤A/d+3≤A+3, hence 3k≤p+12 and b≤4A/k<p. The same proof would handle a candidate with k≥p except that the bound excludes it before reciprocity.
+
+**What scaling does.** For either test take a common endpoint factor d (of A,B_b or of A,b respectively). The only decomposition d=wL with w|P and (L,P/w)=1 is w=gcd(d,P). This w divides a,b. Thus every such d with d/gcd(d,P) a nontrivial prime power is covered by (4), including the cases where small prime levels were lost to factorial cancellation at w=1. The factor w comes from actual common endpoints, not from either factorial twice. No scaling creates a factor not in those endpoints. For a raw prime power (w=1) in (+), even c=2,3 gives K|A since c|P and (d,P)=1; the rescaled rule does not require this stronger divisibility.
+
+**One coupled restriction.** The strips are on the *same* jumps, not two samples. At an X-rise with χ_p(L)=−1 let t₊ be the first Y-rise at level e, and let t₋ be its first level-e fall strictly above A/(kw). Here one can continue the progressions formally to define the indices; t₊≤L, t₋ is a multiple of L. With b₊=wt₊, b₋=wt₋, form
+
+    c = (kb₊−a)/d,     h = (kb₋−A)/d.
+
+These are integers, both in [1,k−1]: the first from jA−B_b, b₊≤d, k>a and −4cd≡1 mod k; the second from rounding to the next multiple of d, with (A,k)=1. In particular
+
+    h ≡ pc mod k.                                                 (7)
+
+At joint failure **c≥4** by the §1 payment proof (which only needs c≤3, not d>ab once c is known). If χ_p(A)=+1 then **h≥4** too. In (7) the common multiplier p cannot be adjusted from cell to cell. These restrictions do not bound how close a different jump comes to its own threshold. For the falling branch the test also uses *positive* L when χ_p(A)=−1. Merely computing total valuations on whole prefixes loses (4).
+
+**Collapse across all scales (elementary).** Despite the family of factorials the physical endpoints of a scaled success are forced *before* selecting w. More precisely, for a given prime power L coprime to p:
+
+* For (+) with χ_p(L)=−1 use only a=i_L, b=t_L from the unscaled (1). Set W=gcd(P,a,b). There is a (+) violation for some w if and only if a≤P and **ab<WL**. Indeed a,b≥w, so ab<wL forces both a,b<L. They are the unique positive representatives modulo L, since L divides A,B_b. Conversely L is coprime to P by the sign, hence W and L together divide both endpoints and one can take w=W. If a≤P then L≤A<p, so these indices are in range.
+* For (−), fix also a≤P with L|A and take only **b=L(1+⌊A/(kL)⌋)**. Set W=gcd(P,a,b). A (−) violation exists for some w at a,L iff (L,P/W)=1, WL|A, WL|b, χ_p(A/(WL))=−1 and kb−A≤3WL (test divisibilities first). In fact 3w≤k since w|a, so the interval for b in (5) has length at most L: only this multiple of L can work. At any success w|W and (L,P/w)=1, so W/w is coprime to L and has positive character. Enlarging w to W preserves both divisibilities and the sign and relaxes the bound. Conversely these tests give the violation at W by (4); b<p follows from the fall bound. The separate divisibility tests matter when (L,W)>1.
+
+The first assertion tests *both first carries*, not the sign of a product of pooled private factors. The second uses a first multiple after a moving cut and allows later occurrences of the X-rise.
+
+## 3. Adverse tests and bridge
+
+Replay `(ulimit -v 600000; timeout 30 uv run --offline --no-project python -B scripts/z106_binomial.py)`. EVIDENCE, one Python engine. For the four controls below `cells` trial-divides A over 1≤a≤P and reconstructs every qualifying index: (+) uses §1's enumeration; (−) uses the least residue h of −A/d modulo k (h=k impossible). The tests below count (2) only for the rise, not every possible K|A². A **raw power** means w=1 and d a prime power, i.e. *all* its levels line up without rescaling, not just some individual level. Scaled powers use (4) with w arbitrary.
+
+|p|all (2)|raw power +|coprime (d,P)=1 +|scaled power +|raw power either|a scaled power fall (a,b,d,w,h)|
+|--:|--:|--:|--:|--:|--:|:--|
+|20521|5|0|2|2|2|(3,472,59,1,1)|
+|118801|12|0|0|3|1|(15,504,7,1,3)|
+|21169|1|0|1|0|2|(9,152,19,1,1)|
+|52369|11|0|3|0|0|(12,279,9,3,1)|
+
+Thus the raw power top strip fails even allowing *all* lengths. At 21169 the sole (2) has a=8, b=43 and d=1325=25·53: no individual prime power does its job, even with scaling. At 52369 the two raw edge tests fail together; the scaled fall has R=4364, i=4, t=93, L=3. In the unscaled table d=9 loses the level 3 because 3|P. The scaled test counts exactly the remaining factor 3, with w=3 at both endpoints. At 2521 the fall (6,28,4,2,2) has A=636 and H=8, so H∤A; the squared budget is material.
+
+|screen (`data/z58/screens`)|result / scope|
+|:--|:--|
+|F1 odd squares|No negative Jacobi sign on units for a square in place of p; zeros of the symbol are not negative. The signs in the two tests are on d and A/d respectively.|
+|F2 numerator 8|The top carry **itself survives** at 241: with 8 in place of 4 take P=30, a=1,b=9,k=7,j=71,d=31; A=31, B=2139=69·31, d>ab, χ=−1, c=2. But A is odd: k≡7 mod 8 no longer forces 2|A. The 4-specific payment genuinely fails. No 8 conclusion at 11,17,131,241 or the R₈ zeros; 6/12 of the latter are in scope for 4 and pass a scaled power test.|
+|F3 composite zeros|No inference about the 285 composites (including 105 and 4545); the column integrality proof uses p prime and the signs use reciprocity at that prime.|
+|F4 restricted zeros|All 14 (★) zeros, all 30 of 38 𝔊* zeros in scope, 193,2521,66529,3361,5101441 and the four PC misses of `notes/z84/SUMPROD_EXPAND.md` §5 pass a scaled power test with (3) or (6) checked. This does not claim either single line.|
+
+**Screen and gap (Assessment).** B1: unbounded actual factorials and w, not fixed menus. B2 remains: (7) involves exact classes at the moving k. B3/B6: no lower bound from a power-sized count or average over p. B4: no coset saturation or reuse of private factors; endpoint divisibility is indispensable. B5 and numerator tests above. Compare `Z62_INVERSE.md` §§2–3 and `Z62_INVERSEF.md` §§2–3: negative factors alone do not control a class. Unlike `notes/z91/AMPLIFY.md` §§13–21 these are not mod-p moments or a free translation of a carry table. Unlike `notes/z93/CRITICAL.md` §§6–10 there is no assumption of a run of marked rows near a global minimum, or descent with one complement held fixed. Neither the finite profiles nor cross pairs of `notes/z100/UNFOLD.md` §§2,7 give these aligned valuations.
+
+An incompatibility of the two avoidance conditions in §2 for every fixed Mordell-class prime would give ordinary ES there by (3)/(6), hence all primes by the known easy classes, and then all n by scaling. **Missing:** a reason the two strips cannot both stay empty for all w,L. Individual valuation size and the character at p do not supply one. A falsifier for this proposed intermediate target is a single hard prime with no scaled power edge in either orientation; the raw and one-sided substitutes are already false. Next attack if steered: use the simultaneous rise/fall intervals across *different* rows of a shared ℓ-adic tower, testing whether forced avoidance at one scale forces a sign-changing cofactor at another, rather than counting a repeated factor twice.
