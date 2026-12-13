@@ -35,7 +35,23 @@ def ray(p, lam):
         return q, a, b, x, y, z, D, E
 
 
+def donor_failure():
+    from z96_conv import targets
+    p = 1801
+    gaps_i = []
+    for triple in targets(p):
+        pair = [x for x in triple if x % p]
+        if len(pair) == 2:
+            x, y = pair
+            t = y - x
+            gaps_i.append(t)
+            assert all(isqrt(t*t + q*q)**2 != t*t + q*q for q in range(1, p))
+    assert len(gaps_i) == 12
+    print('Type I gaps at 1801:', sorted(gaps_i))
+
+
 if __name__ == '__main__':
+    donor_failure()
     gaps(2521)
     assert not (ray(1009, 2) or ray(1009, 3))
     p, q, a, b = 1009, 600, 372, 1550

@@ -2,7 +2,8 @@
 Result: Pooling factors from one arbitrary exact Type II answer at **every** smaller odd nonsquare need not supply even an ordinary triple, at p=3529 (§2). Label: CERTIFIED (§2 Python plus Opus independent C direct y-loop at 3529 and two complete donor enumerators; Opus two-donor check in Python).
 Result: §4 shared-gap collision misses at 2521; §5 exact one-step common-translation criterion (5.1) for Type I at primes p≡1 (4); λ=2,3 rays pay at the 14 listed primes but both miss 1009. Label: PROVED (criterion, elementary); CERTIFIED (2521 and 1009 misses, lane Python plus independent Opus replay); EVIDENCE (14 examples).
 Scope: A failed induction on all odd nonsquares with unrestricted recombination of the supplied letters' prime factors; not a restriction on ES itself, a bound for large p, or a no-go for additive constructions.
-Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md` through 21f53e9de, `data/z96/xreview/REVIEW_CONV_R1B_OPUS.md` through cda8a82ce; ACCEPT-WITH-FIXES, F4 and §0 corrected)
+Result: All smaller binary donors fail together at 1801 (§6); at every large hard p a λ=3 construction attains both first roundings with prescribed least-nonresidue content and many correct low bits, but §8 excludes exact payment by this construction for almost all p. Label: CERTIFIED (§6 at 1801, one Python engine); PROVED (§6 unrestricted equivalence, §§7–8 elementary with Burgess only to supply a small negative prime, PNT in progressions for relative density).
+Review: cross-model (Opus, `data/z96/xreview/REVIEW_CONV_OPUS.md` through 21f53e9de, `data/z96/xreview/REVIEW_CONV_R1B_OPUS.md` through cda8a82ce; ACCEPT-WITH-FIXES, F4 and §0 corrected); §§6–8 none
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -69,4 +70,66 @@ for p≡1 (4). It is unique and `x=(S−t)/2, y=(S+t)/2, Z=(1+pE)/4`. Indeed at 
 
 **Remaining payment.** For a general binary donor, writing `V=a+b`, `L=V−2q` gives `VL=t²`. Conversely any `L<V` with this product, `V≡L≡t mod 2` and `V−L<2p` gives a donor (allow q=1). Equivalently one can generate the full list from `V=d u², L=d v², t=d u v` with `u>v` coprime by removing the common divisor of V and L, retaining the parity and size tests. At 1009 this uses `(d,u,v)=(2,31,19)`. This supplies the product, **not** `D|S`. In fact `gcd(D,S)=gcd(S,VL)`; one must force `D/gcd(S,VL)=1`, not just a small positive integer, and the dyadic requirement remains. The rays need no donor existence conjecture but still no way was found to extract this divisor from their continuous ranges. This is a p-fixed nearest-rounding attempt, not a proof from a count of approximations. **Screen (Assessment).** The exact p-free pair gives the Type I obstruction at squares (for a composite square one must retain coprimality); replacing four by eight changes both the quadratic root and the required integral quotient. No restricted count positivity is implied.
 
-Replay §§4–5 (one engine): `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z96_conv_shift.py`.
+Replay §§4–6 (one engine): `ulimit -v 1000000; timeout 12 uv run --offline --no-project python scripts/z96_conv_shift.py`.
+
+## 6. R1c: the entire smaller-donor proposal fails
+
+For a fixed gap t, a donor of size q exists iff `t²+q²` is a square. Indeed `(a+b−q)²=t²+q²`; conversely take `a+b=q+√(t²+q²)` (correct parity automatically) and `b−a=t`. With unrestricted q **every** `t≥3` is obtained: use `V=t²,L=1` for odd t and `V=t²/2,L=2` for even t. Thus unrestricted donors add nothing: a Type I solution at prime p≥7 with p≡1 (4) has `t²=S(S−p−1/E)≥2S/3>4` by §5 (the equal pair also satisfies this identity and is thereby excluded).
+
+With all q<p, **1801** (121 mod 840) is a counterexample. `donor_failure()` uses the complete ordinary-triple enumeration of §2, taking both p-free denominators whenever exactly two occur. On all 12 resulting pairs no `1≤q<1801` makes `t²+q²` square. No assumption on which factorizations of a donor may be used. I abandoned exact forcing by this supply.
+
+## 7. R1c pivot: get the sign and first rounding simultaneously
+
+I tried forcing `D|S` from the other direction: build the true content `g=gcd(xy,x+y)` first, require the **unrestricted** first y at that x, and try to lock the normalized determinant `Δ=(4xy−p(x+y))/g` to 1 from below in powers of two. This avoids starting from an arbitrary negative label. Compare `notes/z94/STANDARD.md` §§8–9: first y *after fixing a content* need not be first overall; in the fixed `C/p²` harmonic-error strip even a negative content can be unavailable with first y. I use a growing strip, not a contradiction to that result.
+
+**Partial forcing.** Fix `0<ε<1/20`, p a sufficiently large prime in 𝔐, r any odd prime nonresidue at p with r≥11. For any power of two T with
+
+    4 ≤ T ≤ √(p/r³) p^(−2ε),
+
+there are positive x,y, `x∼3p/8`, `y∼3p/4`, with the following simultaneous properties, writing `S=x+y, t=y−x, D=4xy−pS`:
+
+* `y=⌊px/(4x−p)⌋+1`, and S is the first integer in §5 for this t. In fact `3|t`, so even a smaller binary donor is available.
+* `gcd(xy,S)=gcd(D,S)=r`, `S/r≡3 mod 4` and `D=rΔ` with `1≤Δ≪T√(pr) p^ε`, `Δ≡1 mod T`. Thus the desired determinant is attained modulo `rT` with the correct parity and sign, **not** necessarily as an equality.
+
+The range is nonempty for the least nonresidue `r≤p^(.16)` at large p by the classical Burgess least-nonresidue bound; it is prime and >7 in 𝔐. No averaging over p.
+
+**Proof.** Choose `0<K≤8r`, `K≡3 mod 4`, `K≡−9p mod r`, `3∤K` (two successive representatives modulo 4r suffice). Set
+
+    M=(9p+K)/4,   x=rA,   y=M−4x=rB,
+    e=4x−p,       h=p−2e=3p−8x.
+
+The gain from the affine line is simultaneous control of the two residuals:
+
+    4D=Ke−h²,       Δ=D/r=4rAB−p(A+B),     B=M/r−4A.
+
+As a polynomial of A, Δ has odd derivative `4r(B−4A)+3p` and equals A plus a constant modulo 2. Hence `Δ≡1 mod T` selects one class by elementary bit lifting. It implies `A+B≡3 mod 4`. Require `M−5rA≡0 mod 3` (one nonzero class) to give `3|t`. Modulo r exclude `A=0` and `A+B=0`. At every other prime dividing `M/r` exclude `A=0` unless already excluded. Here 3 does not divide M, and if M is even then `B` is even and `A` is already odd. Then `gcd(A,B)=1`, `r∤A+B`, hence `gcd(xy,S)=r`. Since S is odd, this is also `gcd(D,S)`.
+
+Choose A in an interval of length `H=T p^ε` immediately **above** the real root given by `h=h₀>0`, `h₀²=K(p−h₀)/2`. Here `h₀≍√(Kp)` and `8rH=o(h₀)` by the size hypothesis. Such an A exists: within the progression modulo 3T inclusion-exclusion has main term `≥(H/(3T)) p^(−o(1))` and error `≤3^(1+ω(M))=p^o(1)` since each excluded prime is ≥5 with at most two classes forbidden. This uses only `M=O(p)` and the elementary divisor bound.
+
+Now `0<4D=(h₀−h)(h₀+h+K/2)≪rH√(Kp)`, so `D=o(p)` and the bound follows. Since `e∼p/2` and `S∼9p/8`, both `D<e` and `D<S`; these give the two first roundings. Also `t∼3p/8`, so `q=4t/3<p` works in §5. ∎
+
+**Arithmetic illustration.** At `p=3153419441929`, `r=41`, `K=79`, `T=64`, take `x=1182530899091, y=2365070147996`. Direct substitution gives `4(4x+y)=9p+79`, `3|y−x`, `gcd(D,S)=gcd(xy,S)=41`, `0<D<4x−p<S` but `D=41(1+64·58558070)`. This is a missed pair, not a missed prime.
+
+**Actual gap.** Here `D|S` iff `Δ=1`. Forcing T above Δ would pay the exact split, but the bound loses a factor `√(pr) p^ε` relative to T. Counting these pairs as solutions would be invalid. The construction uses the negative prime r (no prime nonresidue at squares in the Jacobi analogue), the coefficient 4 in both the determinant and the parity lift, and neither a fixed witness period nor a counting estimate for ES. It asserts no hit even for 4; at 8 the same pair does not even have the same residual `D` (replace `4xy` by `8xy`), so in particular this reasoning cannot give 8/131 or 8/241. The prime-only calculation makes no assertion about the restricted F3–4 zeros.
+
+## 8. Why improving the lifting precision alone cannot close §7
+
+**Rational approximation bound (elementary).** Fix `0<δ<1, C>0`. Except at `O(X^{1−δ+o(1)})` positive integers p≤X, the following inequality holds **simultaneously** for all positive integers x,y with `e=4x−p>0`, `D=4xy−p(x+y)>0`, every factorization `D=r(1+mT)` with `r≥1`, `m≥0`, `T≤X^C` a power of two, and all positive integers a,b (r,m,T integral throughout):
+
+    a b r (1+m) (1+|bp−ae|) > X^{1−δ}.                        (8.1)
+
+Indeed put `h=bp−ae`. Given `a,b,r,1+m,1+|h|` of product at most `X^{1−δ}`, their number of choices is `O(X^{1−δ}(1+log X)^4)` by harmonic summation. There are at most two signs and `O_C(log X)` choices of T. Since `e(4y−p)=p²+4D`, one has
+
+    e | h² + 4b²r(1+mT).
+
+The integer on the right is strictly positive even for h=0, and polynomially bounded in X. Hence `X^o(1)` divisors. Each e fixes `p=(ae+h)/b`. This counts actual inputs, regardless of type or any first-rounding restrictions.
+
+**Consequences.** At a Type I solution with p-free pair x,y take `r=D`, `m=0`, `T=1`. Thus on almost all primes even allowing arbitrary content and arbitrary rational slopes cannot make `abD(1+|bp−ae|)` power-smaller than p. More pointedly, the §7 construction has `a=2,b=1`, `|h|≪√(pr)`, `r³≤p^{1−4ε}`. At a paid pair `m=0` this gives a product `≪p^{1−2ε}`. Hence for fixed ε the §7 construction can pay at **at most** `O(X^{1−ε+o(1)})` primes p≤X, by (8.1) with δ=ε. This applies to the near-root construction, not to the full λ=3 ray. It does not exclude other triples at those p. Relative density within 𝔐 follows from PNT in arithmetic progressions.
+
+There is even a matching exponent for the loss in this region at fixed r. With δ arbitrarily small, (8.1) requires
+
+    1+m ≫ p^(1/2−δ) / r^(3/2),      m=(Δ−1)/T,
+
+outside the stated exceptional set, whereas §7 gives `1+m ≪ p^(1/2+ε) √r`. For fixed r and `4≤T≤p^(1/2−η)` with fixed `0<η<1/2`, take ε arbitrarily small below `η/2` and work where r is a nonresidue. Increasing T does not remove the square-root loss in the remaining quotient. This comparison concerns the *attempt*, not a lower bound for the optimal ES determinant. The obstruction uses a count over p only to disqualify an attempted pointwise construction, never to infer an actual hit at a prescribed input.
+
+**Decision.** I would not extend the donor list or improve bit lifting on this line. Any further direct attempt via these determinants needs either large content or genuinely uncontrolled slope, already at the scale in (8.1); the nearest-square sign and parity alone miss the required divisor.
