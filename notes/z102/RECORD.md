@@ -1,7 +1,7 @@
 ## §0
-Result: Minimum determinant protects records; the inverse-slope path has a sparse final part and, on infinitely many constructed hard primes with least nonresidue 73, long consecutive unpaid and paid runs meeting at the very first payment. Label: PROVED (§10 elementary; families relative to §3 inputs and, for the longest runs, Weil and the linear sieve in §12); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); PROVED (§16 relative to Burgess); EVIDENCE (other finite examples and §10 panel, independent coverage as stated)
-Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexamples concern two determinant shells and the inverse-trigger band with its own Type II exits, not the unrestricted method. §§11–13 force the first payment on a constructed family with bounded-range Type II exclusion only; no general forcing or proof of ES.
-Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); Opus §§7–9 at `a25971a3a` (`data/z102/xreview/REVIEW_RECORD_R1B_OPUS.md`, `6a75e7d89`, accepts, partial finite coverage below); Opus §10 at `84c3affe9` (`data/z102/xreview/REVIEW_RECORD_R1C_OPUS.md`, `3dc713b74`, accepts); Opus §§11–14 at `b06b31cb2` (`data/z102/xreview/REVIEW_RECORD_R2_OPUS.md`, `2c562e84e`, accepts); none on §§15 onward
+Result: The normalized excess `y²G−1` of the best early paid fresh maximum has order `1/log p` in prime probability (§21); the path can have long consecutive unpaid and paid runs meeting at the first payment (§§11–13). Label: PROVED (§10 elementary; families relative to §3 inputs and, for the longest runs, Weil and the linear sieve in §12); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); PROVED (§§15,17 elementary; §16 relative to Burgess; §§18–21 relative to Bombieri–Vinogradov, Mertens, Brun–Titchmarsh and PNT in fixed progressions, and the Lovász local lemma for the comparison in §20); CERTIFIED (29761, §17); EVIDENCE (other finite examples and §10 panel, independent coverage as stated)
+Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexamples concern two determinant shells and the inverse-trigger band with its own Type II exits, not the unrestricted method. §§11–13 force the first payment on a constructed family with bounded-range Type II exclusion only. §§18–21 are exceptional-set and quantile statements, not general forcing or a proof of ES.
+Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); Opus §§7–9 at `a25971a3a` (`data/z102/xreview/REVIEW_RECORD_R1B_OPUS.md`, `6a75e7d89`, accepts, partial finite coverage below); Opus §10 at `84c3affe9` (`data/z102/xreview/REVIEW_RECORD_R1C_OPUS.md`, `3dc713b74`, accepts); Opus §§11–14 at `b06b31cb2` (`data/z102/xreview/REVIEW_RECORD_R2_OPUS.md`, `2c562e84e`, accepts); Opus §§15–17 at `5cd31548e` (`data/z102/xreview/REVIEW_RECORD_R2B_OPUS.md`, `d41c33c9a`, accepts); none on §§18 onward
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -320,7 +320,7 @@ This prescribes a divisor interval before testing `z|x+y`. In particular the ent
 
 ## 16. Long runs of skipped inverse labels at every large p
 
-**Theorem (relative to Burgess's ordinary interval character bound).** Fix `0<ε<1/4`, `K=p^{1/4−ε}`. For all sufficiently large hard p and **every** `1≤B≤K`, there is an h with `4K≤h<p/q+1/p` such that **every**
+**Theorem (relative to Burgess's character bound on intervals of length ≥p^{1/4+δ} for fixed δ>0, prime modulus).** Fix `0<ε<1/4`, `K=p^{1/4−ε}`. For all sufficiently large hard p and **every** `1≤B≤K`, there is an h with `4K≤h<p/q+1/p` such that **every**
 
     h < z ≤ 3h,    p z ≡ −1 mod 4B
 
@@ -338,13 +338,13 @@ Thus any proof forcing Type II at a level `z≡3 mod 4` in the interval `(h,3h]`
 
 ## 17. First activation versus all skipped slots
 
-**Restriction on a first fresh payment.** Suppose the first paid fresh maximum uses (S), and its predecessor in the fresh path is `(u,v,D,N)` in the `(x,y,d,n)` convention. There is a predecessor since W>0. Necessarily
+**Restriction on a first fresh payment.** Suppose a paid fresh maximum uses (S), and its unpaid predecessor in the fresh path is `(u,v,D,N)` in the `(x,y,d,n)` convention. There is a predecessor since W>0. Necessarily
 
     4 ≤ N < 6ny/(x+y) < 5n,        1 < w/W ≤ 6x/(x+y) < 3.
 
 Indeed `W=u/N`, `z=(x+y)/n≤6W`, `u<v<y`, and the predecessor is unpaid. In particular with `n=1` it must immediately follow `N=4`, and `2x<y<5x`, `u/v>4/5`, `w/W<2`: use `u≥2(x+y)/3` and `x>y/5`. The first paid row of §11 is outside (S), not a trigger proof. A strategy relying on a large jump to activate (S) has the direction backwards.
 
-**Joint failure at 29761 (EVIDENCE, exact single-engine check).** Consider the proposal: somewhere at `2W<Z_y≤6W`, either a fresh rise occurs (automatically paid), or a skipped y gives Type II at **its inverse label** `Z_y` as additive gap. This fails even testing all budgets with no upper bound. At this prime the complete fresh list `(y,w)` is
+**Joint failure at 29761 (CERTIFIED, author replay below plus Opus independent fresh sweep with cutoff and divisor criterion for Type II, `REVIEW_RECORD_R2B_OPUS.md` §4).** Consider the proposal: somewhere at `2W<Z_y≤6W`, either a fresh rise occurs (automatically paid), or a skipped y gives Type II at **its inverse label** `Z_y` as additive gap. This fails even testing all budgets with no upper bound. At this prime the complete fresh list `(y,w)` is
 
     (11,1/16) (13,11/164) (14,11/103) (17,13/10) (25,11/4)
     (185,54) (257,126) (7649,742) (22780,11049/11).
@@ -362,3 +362,100 @@ There are 8969 budgets in the band, giving 1130 different z. None increases w, a
 More generally suppose there is no paid fresh maximum. For **every** `z≡3 mod 4` and `x<y<5x` with `xy|(pz+1)/4, z|x+y`, the first crossing of `w≥z/6` must be at **strictly smaller** budget v than y and have `Z_v>z`. Here `z=(x+y)/n<4y` assures `Z_y=z`; the pair itself would exceed z/6 and a first crossing at y could not be unpaid. Thus the absence forces an ascent in labels against a descent in budgets, not merely a missed congruence at the given y. Starting from any such balanced pair one cannot continue finding balanced pairs of the new label with budget ≤v indefinitely. The missing step is to force an initial balanced pair and prevent the ascent from stopping (or get a Type II exit when it stops). Neither is established.
 
 **Decision.** The full path assertion is open. §§15–17 isolate a loss: the inverse-trigger interval exists at every sufficiently large p, but has a provably long part that cannot give a fresh hit; even adding Type II at every skipped label in that interval fails at a hard prime. Full Type II failure remains stronger than this hypothesis. The §6 screens apply, with no transfer in the numerator (in particular the least nonzero excess in the digit is 4), no averaging over p and no inference to divisibility from character cancellation. A next test must see the **overshoots** `Z_y>6W` where the first payment can live, not merely the list of skips.
+
+## 18. Global attack by balanced determinant-one pairs (R2c)
+
+**Deterministic bridge.** Suppose `L≤x<y≤1.3L<p` and
+
+    p(x+y) ≡ −1 mod 4xy.                                              (B)
+
+Then there is a paid fresh maximum **inside `[L,1.3L]`**, with `n=1`, regardless of all earlier maxima. Indeed (B) gives a positive integral `d=(p(x+y)+1)/(4xy)`, a p-unit by reduction, with charge one and opposite signs. At the first crossing of inverse slope x (at latest y) the maximizing row has `x′/n′≥x`, `x′<y′≤1.3L`, hence `n′=1, x′≥L`. Its inverse label is `x′+y′`, and `(y′)² G′=y′/x′≤y/x`. This does not require the triggering pair itself to be fresh. It protects large jumps: in particular, if this is the first paid fresh maximum it must overshoot the band by §17.
+
+**Theorem (relative to Bombieri–Vinogradov).** There are absolute `c,c′>0` such that in **any interval of N consecutive integers** (N sufficiently large), except for `O(N exp(−c√log N))` integers, every hard prime p has `≥c′√log N` distinct paid fresh maxima with `n=1`, at budgets `≤exp(√log N)`. More generally, let `K≥1` be integral with `σ=√((log N)/K)≥σ₀` for a sufficiently large absolute constant σ₀. In any progression of N terms with positive step `Q≤exp(exp(c Kσ))`, except for `O(N exp(−cσ))` indices, every hard prime p has `≥c′σ` distinct paid fresh maxima with
+
+    n=1,     y²G=y/x≤1+0.3/K,     y≤exp(Kσ).
+
+The step may also be arbitrarily large if supported on primes `≤exp(c Kσ)`. This is a lower-tail theorem for actual fresh records, not a result at every prime in that progression; it does not improve the general ES exceptional-set exponent.
+
+Put `H=exp(δ Kσ)` with a sufficiently small fixed δ and then choose σ₀ large enough that `δσ₀≥10`. Use the `J≍log H` powers of two L in `[H,H^{1.01}]`. At each L take K disjoint cells indexed by `i=0,…,K−1` with `U=1+i/(2K)`. The criterion (B) is the inverse of the (★) residue at a pair. We bound simultaneous absence on most cells, not just the loss at one scale. In the proof any `≥JK/3` of the cells may be retained.
+
+**Uniform supply before the two largest primes are tested.** In each retained cell take
+
+    x=A q,     U≤x/L≤U+0.1/K,          H^.01≤A≤H^.02, A odd,
+    y=B r,     U+0.2/K≤y/L≤U+0.3/K,    H^.04≤B≤H^.05, B even, (A,B)=1,
+
+where q,r are primes (local notation; q is NOT the least nonresidue). Their ranges are disjoint: `q≥H^.98, H^.95≤r<H^.98`. Keep `r≡1 (4)`. First fix **arbitrary compatible unit residues θ** at every prime power needed for `4AB`, with `θ≡1 mod 4`. Satisfy (B) modulo `4AB` by requiring
+
+    q ≡ (−θ⁻¹−B)/A mod 4B,        r ≡ −(θ B)⁻¹ mod A.
+
+These are reduced classes. The remaining demands are exactly one label on each large prime:
+
+    p ≡ −y⁻¹ mod q,               p ≡ −x⁻¹ mod r.
+
+Call the resulting options edges between q and r, retaining the two labels. With weight `1/(qr)` each, every cell has total weight `≍K^{−2}` **uniformly in θ**.
+
+To verify the weight assertion, replace weights within each A,B by `AB/L²` up to constants. The two prime counts have expected sizes comparable to `L/(K A φ(4B) log H)` and `L/(K B φ(4A) log H)`. The error from replacing both by their li main terms in this weighted product sum is `o(K^{−2})`. Indeed both a count and its main term are `≪L/(AB)` by spacing and the elementary totient bound. Thus either count error enters with multiplier `O(1/L)`. At each fixed A, summing the first absolute error over B costs `≪(L/A)/log^{10} H` by Bombieri–Vinogradov with the maximum over reduced classes; likewise at fixed B for the second count over A, including its class mod 4. All moduli are far below the square-root range. Sum over A or B to get `O((log H)^{-9})`, sufficient as `K≤log H` eventually. For the main terms use `∑_{m≤u}1/φ(m)≪log(2u)` and the lower harmonic mass `∑1/(AB)≫log² H` over the indicated coprime pairs. The former follows from `m/φ(m)=∑_{d|m} μₘ²(d)/φ(d)` (μₘ denotes Möbius); for the latter take A and B/2 odd and remove common odd primes by a union bound (relative cost `≤∑_{ℓ≥3}1/ℓ²+o(1)<1`, by harmonic summation: at each odd prime ℓ the mass in either interval is at most the total odd mass divided by ℓ plus `O(1/ℓ)`).
+
+## 19. A matching polynomial that survives the moving small residues
+
+Condition on θ. Give all large prime vertices independent uniform residues **including zero**. Thin each retained edge independently with a small constant probability ρ of keeping it; let `I_e` indicate both keeping e and hitting its two labels. Write `a_e=ρ/(qr)` and `μ=∑a_e`. By §18 choose ρ so that, uniformly even after any permitted scale deletion,
+
+    c₀ (log H)/K ≤ μ ≤ .05 (log H)/K.
+
+**Sparsity.** At any vertex the sum of incident weights is at most `η=H^{−.7}`. Even if one fixes the residue there, the expected number of incident successes is at most η (the other vertices still independent uniform). Indeed for fixed q and a fixed compatible label, y lies in a single class mod q, so there are `O(H^.03)` possibilities for y. This determines B,r uniquely since r is a prime ≥`H^.95` and y≤`1.5 H^{1.01}`. There are `O(H^.02)` choices of A. Each resulting edge has conditional probability ≤`H^{−.95}`. At fixed r the count is `O(H^.06 H^.05)`, choosing x then B. The unconditional bound follows by averaging. Moreover for two fixed endpoints and fixed labels **at most one** edge can succeed: the q label fixes B modulo q once r is known, the r label fixes A modulo r once q is known, and the dyadic cells are disjoint.
+
+In all cases discard q or r dividing Q (and incident edges). With `c≤.3δ` there are none in the smooth-step case, and at most `O(H^.3)` such vertices in the bounded-step case. Hence the total deleted weight is `O(H^.3 η)=o(1)` and the bounds on μ still hold, with c₀ decreased.
+
+Let `M_k` count k-edge matchings of successes, `M₀=1`, and let C count unordered pairs of **distinct** successful edges sharing a vertex. For `m=2⌈(log H)/K⌉`,
+
+    1[no success] ≤ P := ∑_{k=0}^m (−1)^k M_k + C ∑_{k=0}^m M_k.
+
+This is pointwise: if C vanishes use even Bonferroni, otherwise P is nonnegative. It is important not to apply independent probabilities to arbitrary tuples merely because their two primes are large.
+
+The first sum has expectation at most
+
+    exp(−μ) + μ^{m+1}/(m+1)! + O(μη exp(μ)).
+
+Indeed `E M_k` is the weighted matching sum by disjointness. Its difference from `μ^k/k!` for k≥2 is at most `μη μ^{k−2}/(k−2)!`, by selecting two positions of a repeated vertex (`∑_e a_e ∑_{f touching e} a_f ≤2μη`, including repeats). Now use Taylor's theorem. For the second sum `E C≤μη`, by conditioning on success of one edge: a different successful edge must use just one of its endpoints, and each endpoint contributes at most η in conditional expectation. Given two touching successes, the three prescribed vertex labels are fixed, and all other vertices and all untouched thinnings retain their law. The expected total number of matchings of any size conditional on this pair is `O(exp(μ))`. To see this, first choose the ≤3 matching edges meeting those vertices. Edges between prescribed vertices have at most three compatible options altogether. For each of the three vertices the sum of conditional probabilities for edges going outside is ≤η, and these probabilities multiply for disjoint edges. Thus the sum of weights for this first choice is at most `2³(1+η)³`. Given the chosen edges' success, the remaining matching avoids all used and prescribed vertices and contributes at most `∑ μ^k/k!`. This proves the claimed bound on the correction term. Consequently `E P ≪ exp(−c₁ (log H)/K)` for an absolute `c₁>0`.
+
+## 20. Transfer and pointwise limitation
+
+To use a polynomial with a fixed set of indices, take **all** tuples of §18 before the θ tests and set `I_e=0` when the tests fail. For an integer argument v, form its synthetic small-prime residues: at each odd prime ≤`H^.06` use v if a unit there, 1 otherwise, and at 2 use v if `1 mod 4`, 1 otherwise. Thus the tests of an edge depend only on v modulo `4AB` and the two large primes. For a hard prime `p>2H^{1.01}` nothing is altered. For `v=a+iQ` with i uniform on a complete period of all tests, conditional on the small residues the large residues are independent uniform by CRT because all surviving large primes are coprime to Q. Hence the preceding expectation estimate holds on that period.
+
+We do **not** pay for that period in passing to N consecutive indices i. Expand P and average also over the independent thinnings. Each term depends only on i modulo the product of ≤`m+2` edge moduli `4ABqr=4xy≤H³`. Including multiplicity there are `H^{O(m)}` terms because there are at most `H³` possible edges, by unique factorization of x,y at the indicated sizes. Each term is bounded by 1, so the total discrepancy of the **means** is `≤exp(O((log H)²/K))/N`, negligible for small enough δ. For hard primes missing every candidate on the retained cells there is no success even after thinning. Thus there are `O(N exp(−c₁ δσ))` such indices (absorbing `O(H^{1.01})=O(N^{1.01δ/σ₀})` small primes if necessary).
+
+Finally retain a uniformly random half of the JK cells (round down). If fewer than `γσ` cells hit on a given input, the probability of missing all hits is at least `3^{−γσ}` for sufficiently small absolute γ: expose the deletion status of those cells first, using `JK≫δσ`. Average the preceding bound over the retained subsets and take `γ log 3<c₁δ/2`. Each hit cell forces its **own** paid fresh maximum since the intervals `[x,y]` of different cells are disjoint. Its budget ratio is at most `1+0.3/K` and `1.5 H^{1.01}≤exp(Kσ)` for large N. Reducing the theorem's c if needed gives all stated bounds; K=1 includes the first assertion. ∎
+
+**Why this is not pointwise.** Even before thinning, for *every* θ the independent large-prime model on **unit residues** gives probability at least `exp(−C (log H)/K)` of no hit on any scale. Indeed individual event probabilities `1/((q−1)(r−1))` are `O(1/(qr))` and incident sums are `O(η)` by §19. Apply the asymmetric Lovász local lemma with parameters twice these probabilities and dependency by sharing a vertex: each neighborhood product is at least `1−O(η)>1/2`, and the product over all edges is `≥exp(−O((log H)/K))`. This concerns avoidance of the specified packets, not every balanced pair. It shows specifically why the uniform conditional supply and the two-label sparsity calculation do not force the actual residues of p to succeed. Every individual p still needs at least one pair of simultaneous labels, or an exit beyond this sufficient family.
+
+## 21. Sharp scale in prime probability (not pointwise)
+
+**Prime cost.** For Q=1 the §18 exception among primes is actually `O((N/log N) exp(−cσ))` after adjusting c. This factor matters for bounded or slowly growing σ. Here are details so no assumption of independence at prime arguments is needed. Take `D=⌊N^.03⌋` and let ℒ be the squarefree integers ≤D with no prime factor in `[H^.95,H^1.02]`. Write μₘ for the Möbius function (not the weight μ of §19), and put
+
+    G₀ = ∑_{r∈ℒ} 1/φ(r),   b_r = μₘ(r)/(φ(r) G₀),
+    λ_d/d = ∑_{r∈ℒ: d|r} μₘ(r/d) b_r,   S(v) = (∑_{d|v} λ_d)².
+
+Then `G₀≫log N`: start with the squarefree harmonic sum `(6/π²+o(1))log D` and discard at most `(1+log D)∑_{H^.95≤ℓ≤H^1.02}1/ℓ` for prime ℓ, with the last sum `log(1.02/.95)+o(1)` by Mertens. Also `λ₁=1, |λ_d|≤d` and λ vanishes off ℒ. On a full period,
+
+    E S = ∑_{d,e} λ_d λ_e/lcm(d,e)
+        = ∑_{r∈ℒ} φ(r) (∑_{d:r|d} λ_d/d)² = ∑_{r∈ℒ} φ(r)b_r² = 1/G₀
+
+by the gcd expansion and Möbius inversion. S is nonnegative and equals one at primes >D. Multiply the nonnegative polynomial majorant P of §19 by S. Conditional on **all** residues entering S and the small-prime tests, all large vertex residues are still independent uniform, since the sieve omits that prime band. The full-period expectation is at most `O(exp(−c₁δσ)/G₀)`. In the transfer to N integers the discrepancy costs an extra factor at most `O(D⁶)` (`O(D⁴)` for the total absolute coefficient weight, `D²` for the extra period). This is still negligible for δ sufficiently small. The final random deletion of cells works verbatim with this weight, absorbing primes ≤D and ≤`2H^{1.01}` trivially.
+
+**Quantile theorem (relative to §§18–20, Mertens, Brun–Titchmarsh and PNT in a fixed progression).** For fixed `0<α<1/2` take p uniform on the hard primes in `[N,2N]`. Let R be the minimum of `y²G−1` among paid fresh maxima with `y≤N^α`, or infinity if none. Then `R log N` is tight and bounded away from zero in probability, in the following sense: for every ε>0 there exist `0<b<B<∞` depending on α,ε with
+
+    Pr[b ≤ R log N ≤ B] ≥ 1−ε
+
+for all sufficiently large N. This is not a two-sided asymptotic or a limiting law. The same quantile bounds hold for the minimum over **all** admissible pairs in that budget. Indeed an excess <1 forces `n=1, x>y/2`, and first crossing of inverse slope x gives a paid fresh maximum with no larger excess by the proof of §18 (using `y<2x`).
+
+For the upper quantile fix large constant `s>max(σ₀,1/α)` and take `K=⌊log N/s²⌋`; then `σ≥s`, `exp(Kσ)≤N^{1/s}`. The prime cost and PNT in the six fixed classes give failure probability `O(exp(−cs))`; take s large and then `B>s²`.
+
+For the lower quantile, excess ≤τ<1 requires `n=1, x<y≤(1+τ)x`, hence (B) of §18, one reduced class modulo `4xy` or none. Since `4xy≤4N^{2α}`, Brun–Titchmarsh on each gives probability
+
+    ≪_α ∑_{1/τ≤x≤N^α} 1/φ(x) ∑_{x<y≤(1+τ)x} 1/φ(y) ≪_α τ log N.
+
+Here φ(xy)≥φ(x)φ(y), and the inner sum is `≪τ+log(2x)/x` by the totient expansion in §18, counting multiples of d in an interval by `τx/d+1`. Summing the remainder dyadically from `1/τ` costs `O(τ log(2/τ))` when the range is nonempty. Take `τ=b/log N` for sufficiently small b. ∎
+
+**R2c decision.** This handles the whole path on most inputs: past overshoots, collisions, and later records cannot erase these crossings. It gives no lower bound for a prescribed prime. In the §6 screens, (B) fails on odd squares by the payment sign obstruction, and uses the actual 4 in both the lift and the small congruence; no transfer to 8, no need for (★), no claim on the composite zeros. B6 is the explicit limitation of §20: the first averaging over *input* is exactly where the two large vertex labels are sampled. The bounded-degree calculation transfers that mean, not a simultaneous hit at fixed residues.
+
+A targeted search for a full-path counterexample, including primes with 11 and 13 both residues and `p≡9 mod 16` chosen to stress the long overshoots seen in §10, found none (null search, no new range claim). The uniform supply at fixed θ would only justify another direct round given a way to control the two remaining labels **as functions of a single small integer p**, not just individually or in small groups. Even a coherent adversarial sequence of unit residues avoiding these packets is easy: take the H scales sufficiently far apart that the large vertices are new each time, prescribe the intervening small residues arbitrarily and use §20's local lemma successively. This is not a sequence of actual failing primes. I do not have a further pointwise route on this path.
