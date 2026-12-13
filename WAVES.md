@@ -11,6 +11,15 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z107 (2026-12-13 UTC): prescribed lines, donor cancellations and a lattice screen
+`+` PROVED (`notes/z107/LINES.md` §§1–7, rel. quaternion discriminant, ramification and ideal inputs): changing the order index recovers all Type II b=1 exits across seeds. Other nonparallel outputs use `Oε(Z^{9/10+ε})` classes per modulus dyad. EVIDENCE (§8, Python and independent Opus calculation): a prescribed 5-neighbor at 2521 pays without a solution as input.
+`−` PROVED (`LINES` §6, rel. BV, half-dimensional and Selberg sieves, Mertens): nonparallel paid square-index turns alone miss `≍X/(log X)^{3/2}` hard primes in `(X,2X]`. Not a miss theorem for arbitrary indices. Unrestricted root lifts in §9 give back Type II.
+`+` PROVED (`notes/z107/POTENTIAL.md` §§1–7, elementary; Dirichlet for infinitude): two one-odd `2/p` donors can cancel each other's excess and reach a triple outside the marked-word menu and their joint lcm bank. CERTIFIED (§2, C++/Python, independent Opus checks): at 59929 even the best single bank fails; two suffice.
+`−` PROVED (`POTENTIAL` §§8–13, rel. the §9 PNT/Page, Siegel, Mertens and divisor estimates): for each fixed bound on the odd parts away from p of individual assisting charges, infinitely many hard primes require an already word-soluble level for the §12 rule. Two actual chain rows also face a scale restriction outside the §13 exceptional set, not at every p.
+`−` NULL (`notes/z107/FREE.md` §§3–6, prior z84 sign obstruction): the prime-to-p square-root lattice tests the wrong character for Type I. EVIDENCE (Python and independent Astra checks): I_q with parameter q the least nonresidue hits 99 of 108 hard primes through 40000, not an exact normalized-level count.
+`→` No pointwise supply argument, ordinary counterexample or provability decision. Campaign paused by request (`OPERATIONS.md`).
+`R` `data/z107/xreview/REVIEW_*`: five Opus reports on LINES, six on POTENTIAL (R4/R5 check structure and dominant terms, not every constant), four Astra reports on FREE including rejected drafts and verified fixes. Export audit: `data/z107/xreview/EXPORT_OPUS.md`.
+
 ### z106 (2026-12-13 UTC): transferring partial labels and joining prime-power tests
 `+` PROVED (`notes/z106/PACKET.md` §§2,4, rel. Dirichlet GRH and §0 inputs; unrefereed, deduction not formalized): at each sufficiently large hard p, balanced `kx=py+1` with opposite signs can meet `4D|p+k` for any even `D≤p^.001`, leaving `y/D` squarefree with ≤4 rough primes. For `D≤exp(.001√log p)` all their separate quadratic tests can be met.
 `+` PROVED (`PACKET` §§6–7, same inputs, smaller D range): with ≤9 rough primes, take two unpaid primes from the specified band on possibly different rows. Both can be paid successively on a **new unbalanced** row, leaving one prime.
