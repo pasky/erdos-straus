@@ -99,6 +99,8 @@ Reviewer: Claude Opus 5.5.
 
 ### 2.2 Missing step (inside the CONDITIONAL part; should be stated)
 
+> **Erratum (z105, reviewer correction in `REVIEW_CLOSURE_R3_OPUS.md` §0):** The suggestion below and in §4(2) to descend by faithful flatness of row edges is withdrawn. Coprime pivots need not be comaximal, and the morphism can miss their common zero locus. The revised note retains the preparatory prefix instead.
+
 §7 verifies the geometry of (T) only **after base change to a temporary-completion prefix with `√−1` adjoined**: product with `SL₂`, persistence, factoriality, geometric units. The edge, however, is adjoined to the actual stage `A`.
 
 The descent to `A` needs one more sentence:
