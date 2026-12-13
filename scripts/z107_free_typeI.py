@@ -39,7 +39,7 @@ def least_nonres(n):
         if q>10**6: return None
 def typeI(n):
     sols=[]
-    for D in range(3,n+2,4):
+    for D in range((-n)%4 or 4,n+2,4):   # D ≡ -n (mod 4), D>=1; D<=n+1 suffices (note §3 orientation)
         if math.gcd(D,n)!=1: continue
         M=(D+n)//4
         for m in divisors(M):

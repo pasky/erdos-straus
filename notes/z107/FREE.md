@@ -77,6 +77,11 @@ The **tie at fixed input**: one integer (p² + c, 4ef²p + 1, 4eb² + 1, b + d) 
 | E | disproof mechanism | genus layer = z84 Thm 3 (one specified character); slices can carry further real-character obstructions (§0.1 item 6) | no obstruction ruling out a prime found |
 
 ## 3. Data (restricted families; exact finite runs, single engine, no cross-check)
+* **Search completeness (PROVED, for the slice scripts).** Orient a slice solution with m ≤ w. Then
+  4jmw = n(m+w) + 1 ≤ 2nw + 1 gives 4jm ≤ 2n + 1/w, so D = 4jm − n ≤ n + 1 (D ≥ 1 since D·w = nm + 1). Hence every
+  unordered slice solution appears among D ∈ [1, n+1], D ≡ −n (mod 4), m | (D+n)/4, D | nm + 1, gcd(m, w) = 1
+  (gcd(D, n) = 1 is automatic from D | nm + 1); counts are of such oriented hits (a solution with both orientations in
+  range is counted twice). Checkpoint-2 code used D ≡ 3 (4), correct only for n ≡ 1 (4); fixed.
 * Slice r = 1 on the 108 primes of 𝔐 up to 40 000: empty only at **2521**; the least-nonresidue field t = q occurs (as
   squarefree part of the slice level j) at 73/108 and is that of the least level at 63/108
   (`data/z107/free/anchor_40000.txt`). At 409 the slice misses level 7 = q, but general Type I (z84 (I.b)) has level 7;
@@ -104,7 +109,8 @@ Neither line mod p lifts into the box {4 | k, b, c ≥ 1, 0 < kbc − b − c < 
 
 ### 4.2 Square-root lattices point to the wrong side (PROVED, elementary)
 The two-squares-type lattices Λ_t = {(x, y) : x ≡ λy (mod p)}, λ² ≡ −t, give x² + ty² ≡ 0 (mod p) and, by Minkowski,
-rp = x² + ty² with 1 ≤ r ≤ (4/π)√t. They exist **iff (−t/p) = 1, i.e. (t/p) = +1** (p ≡ 1 (4)).
+rp = x² + ty² with 1 ≤ r ≤ (4/π)√t. Domain: p prime ≡ 1 (mod 4), integer t ≥ 1 with p ∤ t. On that domain they exist
+**iff (−t/p) = 1, i.e. (t/p) = +1** (Euler's criterion; −1 is a square mod p).
 * **Type I.** Every Type I level e has (e/p) = −1 (z84 Thm 3(b); for the full-gcd d in the general product, §0.1 item 1).
   So no Type I level has a lattice Λ_e, and every t with a lattice Λ_t is an empty level, with all of t·□ (z84
   Cor 3.1(i): p = u² + Dv² forces (D/p) = +1). Lattice-bearing fields and certificate-bearing fields are disjoint.
@@ -113,25 +119,28 @@ rp = x² + ty² with 1 ≤ r ≤ (4/π)√t. They exist **iff (−t/p) = 1, i.e.
 * **Run** (`scripts/z107_free_thue.py 40000`): at all 108 primes of 𝔐 ≤ 40 000, √−q mod p does not exist (q the least
   prime non-residue), so the "Thue lattice for I_q" pivot is refuted by construction; recorded in
   `data/z107/free/thue_40000.txt`.
-* **T1.** At N² every Λ_t exists and no strict certificate exists (z84 Thm 3(c)); the mechanism never produces a
-  certificate, so it proves nothing false.
+* **T1.** (Corrected after audit: checkpoint-2 text "at N² every Λ_t exists" was false — e.g. −1 has no square root
+  mod 9; Jacobi symbol +1 is not sufficient modulo a composite.) At N² the analogous lattice exists iff −t is a square
+  mod N²; whether or not it does, no strict certificate exists (z84 Thm 3(c)). The mechanism never produces a
+  certificate, so it proves nothing false at squares; it carries no T1-distinguishing step either.
 
 ### 4.3 Where it ends (Assessment)
 A mod-p small-value argument needs a lattice on which the *certificate* congruence holds. L2′ removes the direct lines
 of the (★) variety; §4.2 removes the square-root lattices for Type I (wrong character) and Type II (ramified). Other
 lattices are not excluded by a theorem here. What is left is a congruence modulo the **moving** modulus (4eb, 4ef,
 4ebd − p): the B2 tie, with no single lattice of covolume ≍ p to which Minkowski applies. Unioning over parameter cells
-(k, b): windows of length 2p/(kb − 1), total ≍ p log²p, and an incomplete-Kloosterman count of the residues has main
-term ≍ log² and error ≫ √p (B3). Same root cause as z84 Cor 3.1 (certificates live on the χ_p = −1 side, Lemma CT).
+(k, b): windows of length 2p/(kb − 1), total ≍ p log²p, expected hits ≍ log² p (heuristic, random-residue model);
+the available incomplete-Kloosterman *upper* bounds on the error are of size √p up to logs, far above that main term
+(heuristic comparison with B3 only; no lower bound for the error is asserted). Same root cause as z84 Cor 3.1 (certificates live on the χ_p = −1 side, Lemma CT).
 
 ## 5. Falsifier table F1–F4
 
 | screen | behaviour | label |
 |---|---|---|
-| F1 odd squares | all Λ_t exist at N², strict certificates never (z84 Thm 3(c)); no certificate produced, so no false statement; slice run empty at 9, 25, 49, 121, 225 | PROVED (cited) / run |
-| F2 numerator 8 | §4.1–4.2 are numerator-blind (same character with e → 2e for 8/p); no positivity claimed, so 131/241 are not contradicted; 131 ≡ 3 (4) lies outside Thm 3(b) and indeed shows levels with (t/p) = +1 | Assessment / run |
+| F1 odd squares | strict certificates never (z84 Thm 3(c)), whatever the lattices mod N²; no certificate produced, so no false statement; slice run empty at 9, 25, 49, 121, 225 | PROVED (cited) / run |
+| F2 numerator 8 | §4.1–4.2 are numerator-blind (same character with e → 2e for 8/p); no positivity claimed, so 131/241 are not contradicted. Slice runs for 4/n at 131 (≡ 3 mod 4, outside Thm 3(b)): checkpoint-2 data used the wrong progression D ≡ 3 (4) there and is withdrawn; rerun with D ≡ −n (4), D ≥ 1 (script fixed after audit): 9 oriented hits, levels with (t/131) = +1 incl. t = 1, as expected off p ≡ 1 (4). 241: 4 hits, all (t/241) = −1 | Assessment / run |
 | F3 composites | slice empty at 105, nonempty at 4545 (levels 22, 26, 37); no prime/composite separation claimed | run |
-| F4 known zeros | 409, 577, 5569, 9601, 3361 ((★) zeros), 2521 (b = 1 line), 21841, 76441: slice empty only at 2521; general Type I has level q at 409 and 2521 | run |
+| F4 known zeros | Panel `data/z58/screens/`: (★) zeros 409, 577, 5569, 9601, 23929, 83449, 102001, 329617 (all ≤ 3.3·10⁵ of the 14) and 𝔊* zeros 37, 157, 1621, 4357, 12301, 23041, 26209, 60217, 98017 run in `data/z107/free/f4_panel_slice.txt`; plus 3361 (II₁ ∪ I_q zero; not a (★) zero — checkpoint 2 mislabelled it), 2521 (b = 1 line zero), 21841, 76441 (U₇ C exceptions): slice nonempty at all 17 panel primes run (empty, among all inputs tried, only at 2521); general Type I has level q at 409 and 2521. No positivity claimed, so no zero contradicts anything | run |
 
 ## 6. Bottom line and the one resumable question
 No mechanism; NULL. The structural point (not new in substance, z84 Cor 3.1): small-value forcing needs a lattice; mod-p
@@ -147,10 +156,24 @@ mod 4eb for every 4eb ≲ p. That is a covering/sieve question whose usable outp
 STATUS §1A) average over p (B6); at one p the moduli run up to p and nothing forces coverage. Two linked cells
 (the Type II cofactor ≡ −1, the Type I cofactor ≡ −1/p) do not combine into one fixed-modulus condition. Stopped here.
 
+### 6.2 Remark: one pair graph, two mod-4 labels (PROVED, elementary; a restatement of z84 (I.b) at b = 1 and the
+(★) pair form — recorded because it shows where the mod-4 information sits, not as a mechanism)
+For p ≡ 1 (4) consider all (K, u, b) ≥ 1 with Kub − u − b = p (the additive pair graph uB | p + u + B, label K).
+(i) 4 | K is (★). (ii) If u, b are odd then K ≡ 3 (mod 4) (check the three residue cases of (u, b) mod 4). (iii) If
+Kb ≡ 1 (mod 4) (for odd u, b this is b ≡ 3 (mod 4), by (ii)), then with e = (Kb − 1)/4 the triple (eu, eu(Ku − 1), pe(Ku − 1)) is a Type I solution of 4/p
+(z84 (I.b) with level e, b_z84 = 1, m = b, cofactor K, d = u; direct check: p + b = u(Kb − 1) = 4eu). Conversely every
+z84 (I.b) hit with b_z84 = 1 (m | 4e + 1, 4eu = p + m) gives (K, u, b) = ((4e+1)/m, u, m) with Kb = 4e + 1 ≡ 1 (mod 4). So on odd edges ES fails only if **both** endpoints are ≡ 1 (mod 4);
+whether the pair graph has such an edge is again a divisor event (B2). Exact-fraction check of every produced
+certificate at 13, 409, 577, 2521, 3361, 5569, 9601, 21841 (`scripts/z107_free_oddpair.py`; none at 409, 2521).
+This is the closest thing to a lever found (mod-4 labels on one graph); it is a re-encoding and, by its use of
+other-label edges, near the excluded donor lines — not pursued.
+
 ## 7. Replay
 ```
 uv run --offline --no-project python scripts/z107_free_typeI.py 409 577 5569 9601 2521 3361 21841 76441 131 241 1201 9 25 49 121 225 105 4545
 cd scripts && uv run --offline --no-project python z107_free_anchor.py 40000 && cd ..   # data/z107/free/anchor_40000.txt
 uv run --offline --no-project python scripts/z107_free_levels.py 409    # and 2521
 uv run --offline --no-project python scripts/z107_free_thue.py 40000    # data/z107/free/thue_40000.txt
+uv run --offline --no-project python scripts/z107_free_typeI.py 23929 83449 102001 329617 37 157 1621 4357 12301 23041 26209 60217 98017   # f4_panel_slice.txt
+uv run --offline --no-project python scripts/z107_free_oddpair.py 13 409 577 2521 3361 5569 9601 21841
 ```
