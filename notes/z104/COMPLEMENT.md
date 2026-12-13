@@ -1,7 +1,7 @@
 ## §0
-Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. The gap 8 pays 5569 forward; a separate complementary splitting pays 3361 and admits forced sign-compatible first roundings. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 least-nonresidue supply relative to Burgess, Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); EVIDENCE (other finite tests)
+Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Gap 8 finds the ordinary Type II (e,f)=(1,2) solution at 5569 by forward search, not a supply mechanism for all hard primes. The separate complementary split pays 3361; §8's forced first roundings at large p can pay at most O(X^{3/4+o(1)}) primes ≤X. §10 forces a prime scale at every large hard p with a prescribed growing divisor of the Type I modulus paid. Separately §12 forces the remaining cofactor to be one split prime, not the required root there. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 relative to Burgess and `notes/z96/CONV.md` (8.1), Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); PROVED (rel. §§10,12 inputs including Dirichlet GRH, unrefereed, not formalized; §11 without primality of the scale gives a quarter-exponent partial payment for small Q, and exponent .008 unconditionally at all large hard primes relative to Burgess–Vinogradov); EVIDENCE (other finite tests)
 Scope: Sufficient construction at fixed input, not a proof of supply at every prime, not an implication from Chen or Goldbach.
-Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); none §§7–8
+Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); Opus §§7–8 at f55a99f56 (`e9afaf547:data/z104/xreview/REVIEW_COMPLEMENT_R1B_OPUS.md`, three required scope fixes applied; §7 counts single engine); none §§9–12
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -132,7 +132,7 @@ For **H=1** the allocation is forced. By AB|mn, (A,B)=(m,n)=1, split A=FC and B=
 
 **Decision.** Retire the gap-four unit determinant with B>0 and fixed divisor product ABH² as a universal route. With A>0>B one gets 4mnp−|AB|H², not the positive constant for this normalization. A different next test would allow A−B=4K and K>1 coprime to p; the payment becomes ABH²|Kmn. Check whether K can support prime powers of H not dividing both m,n while still paying 5569, rather than doing more searches on (5).
 
-## 7. R1b: the extra factor does pay 5569
+## 7. R1b: gap eight finds an ordinary Type II hit at 5569
 
 **Forward test, no ES list.** Work with A=B+4K, K≥2, (K,p)=1 and B positive odd. Set B=1,K=2,m=2,n=9. Take a₀=1,d₀=4,c₀=1 as in (5), and l=0. The output progression is p=31+71h, so at **5569** set h=78. This gives
 
@@ -169,7 +169,7 @@ Split each reciprocal *before* removing the excess: retain x=r+d and y=s+e for d
 With p∤xy the exact test is D>0, D|S **and S/D≡3 mod 4**, since Z=xy/D=(p S/D+1)/4. No inference from the signed defect alone. Exchange so x≥y. Then 2x>p; D≤S≤2x<4x−p, so y must equal ⌊px/(4x−p)⌋+1. This gives a direct one-sided search: enumerate r and d, recover y and check e|s² and the exact payment. There is no input list of triples or Type I solutions.
 
 * At 3361, r=1975,s=1386,d=79,e=36 give (2054,1422,31065723); at 5569 there are two pairs, including r=3403,s=2166,d=41,e=171 giving (3444,2337,364413084).
-* The full two-donor rule misses 409,577,9601, even though §7 covers 409. Thus some new freedom is essential. Replay both §§7–8: `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z104_complement_gap.py`. EVIDENCE, one engine, no independent check. At 5569 the first donor pair retained an odd y, so there is no doubling law for 8. As this is Type I on primes, F1 is the Type I obstruction at squares, not the square-excess identity; F3 composite extension is not used.
+* The full two-donor rule misses 409,577,9601, even though §7 covers 409. Thus some new freedom is essential. Replay both §§7–8: `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z104_complement_gap.py`. EVIDENCE (the L=1 hits and misses here also independently replayed by Opus, R1b §2; §7 counts single engine). At 5569 the first donor pair retained an odd y, so there is no doubling law for 8. As this is Type I on primes, F1 is the Type I obstruction at squares, not the square-excess identity; F3 composite extension is not used.
 
 **What can actually be forced at arbitrary large p.** At every sufficiently large hard prime choose an odd prime nonresidue R≤p^.16 (e.g. the least one by Burgess). We can force both donor factorizations with **d∈{1,3}, d|r and e|s**, the two first roundings, the correct quadratic sign and parity, and exact gcd(D,S)=gcd(xy,S)=R. This is a partial result only: the missing payment is D=R. The difference from `CONV` §7 is the simultaneous complementary splitting, not a better rounding estimate. Here x,y∼p/2, rather than one near 3p/8.
 
@@ -180,9 +180,9 @@ Choose w=R z strictly below √(CS), with z≡L mod 2e, z≡−L mod d and gcd(z
     0<D≪√(Cp) R e p^ε≪√p R^(5/2) p^(7ε/2)=o(p),
     D/R=C L−R z²≡1 mod 4.
 
-Thus D<4x−p and D<S, giving both first roundings (for fixed x, and for fixed w since (S−1)(S−1−p)−w²=D−2S+p+1<0). The sign R is admissible for Type I with content R. Unlike a count of sign-compatible parameters this directly constructs integral x,y and both auxiliary splits at the given p. However (8.1) of `CONV` §8 also applies here: at payment, R(1+|p−(4x−p)|)≪√p R^{3/2}p^{ε/2}, power-smaller than p. Hence that narrow construction cannot itself give all large primes. The exact menu above is not restricted to this strip.
+Thus D<4x−p and D<S, giving both first roundings (for fixed x, and for fixed w since (S−1)(S−1−p)−w²=D−2S+p+1<0). The sign R is admissible for Type I with content R. Unlike a count of sign-compatible parameters this directly constructs integral x,y and both auxiliary splits at the given p. However (8.1) of `CONV` §8 also applies here: at payment, R(1+|p−(4x−p)|)≪√p R^{3/2}p^{ε/2}, power-smaller than p. Indeed this product is ≪p^.745. Apply (8.1) with a=b=1, r=D=R, m=0, T=1, δ=1/4 there: the narrow construction can pay for **at most O(X^{3/4+o(1)}) primes ≤X**, a density-zero set. The exact menu above is not restricted to this strip.
 
-**A different release of the constraint, keeping p exact.** Choose L≥1 before the split, r+s=Lp and again d|r², e|s². Retain x=(r+d)/L, y=(s+e)/L integral, hence the identical D test; the donors now come from L/r+L/s. This divides neither an ES answer at Lp nor a presumed smaller-input answer. At the three misses above, the following L were selected by experimenting on exact Type I pairs, then replayed by the forward split loop (no claim of prediction or minimality):
+**A different release of the constraint, keeping p exact.** Choose L≥1 before the split, r+s=Lp and again d|r², e|s². Retain x=(r+d)/L, y=(s+e)/L integral, hence the identical D test. **For L>1 this is only rational bookkeeping:** L/r=1/x+d/(rx), so the unused term is a unit fraction iff d|rx, not merely d|r². Similarly one needs e|sy. At 577 in the table neither holds; at 9601 the s-side fails. The actual triples use only x,y and the D test and require neither unused term to be a unit fraction. This divides neither an ES answer at Lp nor a presumed smaller-input answer. At the three misses above, the following L were selected by experimenting on exact Type I pairs, then replayed by the forward split loop (no claim of prediction or minimality):
 
     p     L   r      s      d      e     actual denominators
     409   2   525    293    147    1     336,147,961968
@@ -191,4 +191,154 @@ Thus D<4x−p and D<S, giving both first roundings (for fixed x, and for fixed w
 
 In fact *every* paid Type I pair x≥y, p hard, occurs if L is unrestricted. Here C=x+y−p>0 by 4xy≤S²; y<p (otherwise 1/x+1/y+1/(pZ)≤3/p), and y>1. For C≥2 put L=C−1, d=L², e=L, r=Lx−d, s=Ly−e. Then r=L(p−y+1)>0, s>0, d|r² and e|s². For C=1 take L=2,d=e=1. These automatic lifts and all their multiples do not help *find* a paid pair. In particular high multiplicity from scaling alone is not a way around B3.
 
-**Decision / next sharp test.** Neither §7 nor the unscaled complementary split forces a solution at every hard p. A next test for a forced exit is L prime with **one** shift L², the pattern at 577 and 9601. For e=L² take L<r₀<p, r=Lr₀, s=L(p−r₀): choose u|Lr₀² and put d=Lu, x=r₀+u>p/2, y=p−r₀+L, requiring p∤xy. This removes the donor integrality test completely; still require D|S and S/D≡3 mod 4 with D>0. Try to force this via a choice of L *after* r₀,u, not by an ES witness. The decisive gap is that y is already fixed by first rounding, so L cannot simply be supplied from a progression. No argument here enters the CLAIMED regime.
+**Decision / next sharp test.** Neither §7 nor the unscaled complementary split forces a solution at every hard p. A next test for a forced exit is L prime with **one** shift L², the pattern at 577 and 9601. For e=L² take L<r₀<p, r=Lr₀, s=L(p−r₀): choose u|Lr₀² and put d=Lu, x=r₀+u>p/2, y=p−r₀+L, requiring p∤xy. This meets the auxiliary divisibility d|r², e|s² only, not integrality of the two discarded reciprocals. Still require D|S and S/D≡3 mod 4 with D>0. Try to force this via a choice of L *after* r₀,u, not by an ES witness. The decisive gap is that y is already fixed by first rounding, so L cannot simply be supplied from a progression. No argument here enters the CLAIMED regime.
+
+## 9. R1c: does choosing the prime scale force the last division?
+
+Fix p, and write r for r₀ in the last paragraph. I test that orientation (the prescribed second shift on the **smaller** retained denominator y), with x≥y, 2x>p, p∤xy. Since u|Lr² and L is prime there are two branches:
+
+* Free: u=v|r². Then x=r+v is fixed, and the only possible L is 1+⌊px/(4x−p)⌋−(p−r), by §8.
+* Charged: u=Lv, v|r², u∤r². The determinant is
+
+      D(L)=4vL²+[4r−p+v(3p−4r)]L−(2r−p)².
+
+  Take only the first integer L above its positive root. Indeed at payment D(L)≤S≤2x<4x−p; the previous step subtracts (4x−p)+v(4y−p−4). If 4y−p<4 then y−1<p/4 and the previous positive denominators also give negative determinant. The positive root exists and is unique since the constant is negative.
+
+Thus there is a forward payment test from one divisor choice **with no prime search**: one forced integer, then test primality, range and D|xy. This is not a proof that the divisibility holds. For example at 577, r=380,v=25, the charged next integer is 5, and (505,202,582770) pays. The same p and r with v=8 give a signed payment one below the positive candidate (L=11, x=468,y=208, third denominator −83088). These are not interchangeable.
+
+**Replay.** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z104_complement_prime.py`. EVIDENCE: all five challenge inputs pay. On 409,577,3361,5569,9601 the counts of positive donor records are respectively 10,2,6,17,10 (auxiliary records as in §8, not necessarily integral donor splits or distinct triples); at the preceding scale the signed records number 40,89,525,175,500 (control, not an exhaustive signed search). In particular success on a few small targets is not the reason to expect the desired sign. No use of postselected solution lists.
+
+## 10. A moving prime between the two summands, outside the narrow-strip obstruction
+
+Rather than try to make the single forced integer in §9 prime, take a **prime displacement** L and solve for r. Use v=1 in the charged formula x=r+L, y=p−r+L (allow overlap with the free branch). Equivalently take a rational split on each side of the exact target Lp with **both shifts L²**. The two unused terms are units iff L|r and L|p−r respectively; they cannot both be units here. This does not affect the determinant test, which subtracts the square excess from their **sum**. This changes the search range: L is macroscopic, not the small root shifts in §8.
+
+Here is what I can force at a prescribed prime. This is a partial result about the actual last divisor test, **not ES**. The residual cofactor below must be **one**, not just rough. The signed control tracks the opposite real side throughout.
+
+**Theorem (relative to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, unrefereed; Vaughan identity, second derivative test, Erdős–Turán, Mertens and lower fundamental lemma).** Let p be any sufficiently large hard prime. Put σ=+1 for the ES side, σ=−1 for the signed control. On the positive side choose an odd squarefree Q≡1 mod 4 with (Q/p)=−1, Q≪log²p: take a prime nonresidue by `notes/z76/ALPO_TRANSFER.md` near line 79, multiplying by 3 if necessary. On the signed side take Q=3. Thus Q≡σ mod 4, (Q/p)=−σ. Take T=2^j W≤p^.004, j≥3, with W odd coprime to pQ. Supply any root z₀ of Qz₀²≡−σ mod W (W=1 allowed). For some absolute c>0 there exist a prime L and an odd integer z giving
+
+    p/16<L<p/10,  S=p+2L=QK,  w=Qz,  r=(p+w)/2,
+    x=(S+w)/2,  y=(S−w)/2,   D=4xy−pS=QΔ,  Δ=2LK−Qz²,
+    0<σΔ≪p^.996/Q,  Δ≡σ mod QT,  gcd(xy,S)=gcd(D,S)=Q,
+    W | K, z≡z₀ mod W,  gcd(W,K/W)=1,  K/W squarefree,
+    every prime divisor of |(K/W)Δ| exceeds p^c.
+
+This pays an **actual prescribed divisor of the moving modulus** K in the missing condition K|Qz²+σ, not just its Jacobi sign. One can always take W≥p^{.004−o(1)} with j=3: for σ=+ use powers of an odd prime dividing Q+1 (there is one since Q>1, Q≡1 mod 4), for σ=− powers of 11 (3 is a square mod 11), with the simple roots lifted by Hensel. Take the largest admissible power; the prime is at most polylogarithmic. The unspent part remains nearly full size.
+
+In addition these can be chosen to satisfy, simultaneously for **all** positive integers a,b,
+
+    ab Q(1+|bp−a(4x−p)|) ≥ c₁ p                                      (6)
+
+for some absolute c₁>0. This last assertion is at **paid** content Q, without getting a spurious factor from |Δ| or the lifting modulus. Contrast `CONV` §8 and our §8: their narrow raw points could only pay on a power-sparse set by rational approximation. Here even a constant-proportion version of that necessary height test can be met. No lower bound for hits is deduced from it.
+
+In fact the conditions give 0<w<p, L<r<p, x≥y>p/4 and x<p. The candidate is the very first positive rounding in L when σ=+1 and the preceding one for σ=−1 (the determinant gap there is ≫p). The analogous two roundings in §8 hold on the positive side. Since x,y are multiples of Q and the gcd is exact, **D|xy iff Δ=σ**, and in that case the denominators are x,y,p·xy/(Qσ). In the negative case this is a signed identity only. At a positive payment, reducing modulo Q in Δ=1 requires K≡−1/p mod Q; it is not enough just to arrange Q|S. This full condition is imposed below.
+
+### 10.1 Local choices
+
+Choose S/Q=K≡−σ/p mod Q by prescribing L mod Q²; this is a unit class for L and makes Δ≡σ mod Q. Prescribe z≡1 modulo the 2-part of T. We need
+
+    2L(p+2L)−Q² z²≡σQ mod T.                                     (7)
+
+Modulo 4 this holds for all odd L since σQ≡1. At each step j≥2, adding 2^{j−1} to L changes the left side by 2^j times an odd number modulo 2^{j+1}. This solves the 2-part, with L then fixed in a class modulo that part. At W set p+2L≡0, z≡z₀, which gives (7) directly. Hence we have fixed a class of L modulo Q²T and of z modulo T, with L,Δ units at all primes dividing QT and K a unit at 2Q. The actual choice of z and not merely existence of a root is prescribed on W.
+
+### 10.2 Uniform curved prime estimate
+
+Write X=p and f(t)=√(2t(X+2t)). For any interval I in (X/16,X/10), any real α, and X^{−.008}≤|β|≤X^.055,
+
+    Σ_{L prime in I} e(β f(L)+α L) ≪ X^{.94+o(1)},                     (8)
+
+where e denotes exp(2πi·). Here and below o(1) absorbs divisor bounds and logarithms. For clarity, use Vaughan's identity on Λ with both cutoffs X^.2: expand Λ=μ*log and split μ and the Λ in log=1*Λ at these cutoffs. The terms with small μ or with small μ and small Λ have a free inner 1 or log and a grouped outer index m≤X^.4; the standalone small Λ term vanishes. The remaining convolution μ_{large}*1*Λ_{large} has both grouped variables ≥X^.2. Coefficients in each group are X^{o(1)}. Since f''(t)=−X²/f(t)³, for the first sums the inner second derivative has size ≍|β|m²/X. Summing the second derivative estimate (and partial summation for log) gives
+
+    ≪ X^{o(1)}(X^.4 √(X|β|)+√(X/|β|)).
+
+In a dyadic bilinear box m∼M, n∼N, MN≍X, label M≥N. Cauchy in m followed by van der Corput in n with H=⌊X^.12⌋ bounds the squared sum divided by (MN)² by
+
+    ≪ X^{o(1)} [1/H + max_{1≤h≤H,n} |Σ_m e(β[f(m(n+h))−f(mn)]+αmh)| / M].
+
+The m-sums have interval supports from both product restrictions. The second m-derivative has magnitude ≍|β|h/M: indeed the logarithmic derivative of n²|f''(mn)| with respect to n, multiplied by n, is (X−4mn)/(2(X+2mn)), bounded away from zero throughout. Another second derivative test bounds the normalized sum by O(√(|β|h/M)+1/√(|β|hM))≪X^{−.16}, since M≫X^.5. This proves (8) after discarding prime powers and partial summation.
+
+### 10.3 Prescribe the root and sieve simultaneously
+
+Require 0<σ(f(L)−Qz)<δ=X^{−.004}. This implements the determinant size and sign in the theorem. To apply a lower sieve, take squarefree d≤X^.003 prime to QT. For each class pair (L,z) mod d with L a unit, combined with §10.1, the count for L∈I is
+
+    li(I) δ / [φ(Q²Td) QT d] + O(X^.947).                              (9)
+
+Here li(I)=∫_I dt/log t. Indeed this is an arc of length δ/(QTd) for f(L)/(QTd) relative to the residue z/(Td), with at most one z. Use Erdős–Turán to height ⌊X^.055⌋; expand the one AP indicator additively, with total absolute Fourier weight 1. Its nonzero angular frequencies meet (8), and the trivial truncation term is O(X^.945). The zero angular mode uses the Dirichlet GRH prime number theorem in progressions with error O(X^{1/2}log² X). The sign chooses the open side of the arc; endpoint conventions cost at most the same discrepancy. There is no average over p.
+
+First impose gcd(W,K/W)=1 by inclusion-exclusion over h|rad W. Requiring h|K/W refines the L progression by a factor h, still a unit class because the added primes already divide W. Formula (9) holds with main term divided by h and the same error: only the AP indicator changes, not the angular frequencies. Thus the main term is multiplied by φ(W)/W and the error by at most X^{o(1)}.
+
+Remove primes ℓ∤QT dividing KΔ. The fraction g(ℓ) of the ℓ(ℓ−1) local pairs prohibited is at most 1/(ℓ−1)+2/ℓ (one L-class for K and a quadratic in z). For ℓ=3 it is still strictly less than 1: take any unit L avoiding K=0, then choose z avoiding at most two roots. The fractions multiply, and Mertens bounds the inverse survival products over intervals by a constant times the fourth power of the logarithm ratio. In (9) summing all errors for all classes through the level costs O(X^{.956+o(1)}). By the lower fundamental lemma in dimension four at this level, choosing an absolute s sufficiently large and c=.003/s, the number surviving for the full I is
+
+    ≫ N / log⁴ X,       N=(φ(W)/W) li(I) δ / [φ(Q²T) QT] ≥ X^{.988−o(1)}.
+
+More precisely the surviving counts in any subinterval J are bounded above and below by absolute constant multiples of N·li(J)/li(I) times the same V=∏_{ℓ≤X^c,ℓ∤QT}(1−g(ℓ))≫1/log⁴ X, with additive error O(X^{.956+o(1)}) (upper and lower fundamental lemma). Here I denotes the full interval. In particular the sieve removes all prime factors ≤X^c of KΔ outside W, since those dividing 2Q are already avoided. This is a **sieve of the actual determinant and the actual quotient**, not a transfer based on the factorization shape of the summands.
+
+### 10.4 Finish the gcd and height assertions
+
+Since S is odd, gcd(xy,S)=gcd(D,S)=Q gcd(Δ,K). Any common prime ℓ of Δ,K divides z, and ℓ>X^c, ℓ∤QT. First take ℓ≤X^.7. Drop primality, retain the two prescribed classes of §10.1 and impose ℓ|S,z, one extra class each. For this single ℓ the number left is
+
+    ≪ Xδ/(Q³ T² ℓ²) + (X/(Tℓ))^{2/3} X^{o(1)}.
+
+Indeed in the L progression of step Q²Tℓ and length N₀≍X/(Q²Tℓ), the phase f(L)/(QTℓ) has second derivative of absolute size ≍Q/N₀ in the progression index. Apply Erdős–Turán to height ⌊N₀^{1/3}⌋ and the second derivative test; Q is at most polylogarithmic. The arc length is δ/(QTℓ). Summing gives o(NV), as the first sum saves X^c and the second is O(X^{.9+o(1)}). For ℓ>X^.7, z/K has both reduced coordinates ≪X^.3. For each such fraction, w/S=z/K is within O(δ/X) of f(L)/(X+2L)=√(2L/(X+2L)), whose derivative is ≍1/X. So there are O(X^.6) possibilities. This proves the content assertion after deletion.
+
+To make K/W squarefree it remains to delete ℓ²|S for ℓ>X^c, ℓ∤QT. Above X^.02 the crude integer progression bound O(X/ℓ²+1), summed through √(2X), costs O(X^.98). Below X^.02 apply the same arc estimate as in the preceding paragraph but now the progression step is Q²Tℓ², the angular denominator QT and the arc length δ/(QT). The second derivative in the progression index is ≍Qℓ²/N₀ with N₀≍X/(Q²Tℓ²). Thus the first term of the bound is unchanged and the discrepancy at height ⌊N₀^{1/3}⌋ is ≪X^{o(1)} ℓ N₀^{2/3}. Again the total is o(NV).
+
+Finally set E=4x−p. It is an integer within 2δ of X+4L+2f(L), an increasing function of derivative ≍1 on I. Failure of (6) requires b≍a since E≍X and c₁ is small. For a≤X^.014 each (a,b) excludes an interval of L of length O(c₁X/(Qa³)+δ). Their total length is O(c₁X)+o(X). Applying the **upper** sieve bound in each, the total deleted is O(c₁NV)+o(NV) since .956+.028<.988. For larger a use the integer h=bp−aE. There are O(X/a²) possible h, including 0 (and a≪√X). Each fixes b mod a since p is prime, hence O(1) choices of b≍a, each fixing E and thus O(1) choices of L. Summing costs O(X^.986)=o(NV). Choose c₁ sufficiently small. This proves (6) and the theorem.
+
+### 10.5 Exact missing step and controls
+
+We really need K|Qz²+1 on the positive side, since Δ≡−Qz² mod K and 0<Δ<K. The selected prime displacement enforces it at W simultaneously with the high content/lift precision and roughness; the cofactor K/W is not disposed of. In particular there is no implication from the sieve count to an exact hit. Even imposing local conditions at W on a positive proportion of the *logarithmic size* of K does not guarantee that the other prime factors split, much less select the required root. The Jacobi sign on K/W is already +1. Indeed, for σ=+ we have K≡3 mod 4, (K/Q)=(−1/Q)(p/Q)=−1 by K≡−p⁻¹ mod Q and (Q/p)=−1, hence (−Q/K)=1. For σ=−, K≡1 mod 4, K≡p⁻¹≡1 mod 3 and (3/K)=1. Remove W using its supplied root. So the remaining squarefree cofactor has an even number of inert factors. A sharp next test would force splitting (−Q/ℓ)=+1 at **every** prime ℓ|K/W without deleting the archimedean and prime-displacement conditions. This is a fixed-p prime plus primitive quadratic norm problem with a short curved arc, not ordinary prime supply.
+
+F1–4: the positive Q choice uses a negative symbol unavailable for odd squares, but the signed control has (Q/p)=+1. The determinant and 2-adic step use 4: at 8 the same x,y give an extra 4xy of order p², outside the strip. Nothing asserts coverage of composites or of any restricted zero list. §9 checks the two signs at individual hard points. B1–6: no fixed progression coverage or transparent covering argument; L moves, p is fixed in (8)–(9), and the large supply counts only **incomplete** matches, not a power-sized ES count. Thus no sign reflection, threshold claim or averaged recovery is being used.
+
+## 11. How far can one prescribe the actual root without requiring primality?
+
+**A quarter of the exponent at small Q (elementary second derivative test).** This is a trade, not an upgrade of all the simultaneous properties in §10. Use the same signed setup and fixed p, but now allow integer L. Keep odd squarefree Q≡σ mod 4, (Q/p)=−σ; it need not be polylogarithmic. Fix η,ε>0. For any odd W coprime to pQ with any prescribed root Qz₀²≡−σ mod W and
+
+    Q⁶ W⁴ ≤ p^{1−3η−ε},                                           (10)
+
+there is a displacement L∈(p/16,p/10) such that, with the notation of §10,
+
+    K=(p+2L)/Q integral, W|K, z≡z₀ mod W, gcd(K/W,W)=1,
+    0<σΔ≪p^{1−η}/Q, Δ≡σ mod 8QW,    Δ=2LK−Qz².
+
+No primality, roughness, exact gcd(D,S)=Q or (6) assertion here. The given root **is** the root on this divisor of the actual K for the actual retained pair; it need not be the root at the rest of K. If Δ=+1 on the positive side the same x,y,p·xy/Q pay directly. This construction uses the additive target QK−2L=p, not a prime-density or Goldbach hypothesis.
+
+**Proof.** Set T=8W, δ=X^{−η}, X=p, and impose the two classes of §10.1. As there, exclude h|K/W for primes h|W by inclusion-exclusion. For each squarefree h|W the corresponding progression in L has step Q²Th and length ≍N₀/h with N₀=X/(Q²T) (large even at h=W by (10)). The phase f(L)/(QT) in the progression index has second derivative in absolute value ≍Qh²/N₀. Count the arc of §10.3 at height H=⌊(N₀/Q)^{1/3}⌋. Erdős–Turán and the second derivative estimate at frequency j give, with n_h the actual progression population,
+
+    n_h δ/(QT) + O(n_h/H + n_h h √(HQ/N₀) + √(N₀/Q)/h)
+    = n_h δ/(QT) + O((N₀² Q)^{1/3}).
+
+Thus the main term is ≍(φ(W)/W) Xδ/(Q³T²) after inclusion-exclusion, and error ≪X^{o(1)} X^{2/3}/(QT^{2/3}). The cube of the ratio of main term to error is at least X^{1−3η−o(1)}/(Q⁶T⁴), a power gain by (10). This forces a point at the given p. The same choice of real side as in §10 gives the displayed sign and size.
+
+**Non-vacuity and the remaining barrier.** For σ=+, start with the least prime nonresidue q>7. Multiply by one of 1,5,7,35 to get Q≡5 mod 12: these are all four units mod 12, and are residues at hard p. Take W a power of 3; z₀=1 mod 3 lifts to all powers. For σ=− use Q=3 and powers of 11. Since q≤p^.16 for large p by Burgess–Vinogradov, η=.001 and W between p^.008 and 11p^.008 work even without GRH (6·.16+4·.008+3·.001=.995). With Q=p^{o(1)}, in particular relative to Dirichlet GRH, W≥p^{1/4−ρ} is possible for any fixed small ρ>0 by taking η,ε sufficiently small. This is a prescription, not an optimality claim. B2 remains: (Δ−1)/(QW) is integral on the positive side, but the bound is only O(p^{1−η}/(Q²W)). Even with W near the quarter power and Q polylogarithmic this leaves about three quarters of an exponent of uncontrolled error. Forcing it to be zero by precision alone would require Q²W≫p^{1−η}, incompatible with (10).
+
+### 11.1 Reassess the exact target: vary W, do not fix its support
+
+**Serious restriction at payment.** A prescription on a *single* large W is useful to measure precision, not a viable universal target, even with (6). In fact fix a dyadic range X<p≤2X and Q≤X^{o(1)}. For each such Q suppose one tests only X^{o(1)} different W≥X^θ, θ>0 fixed. Then at most X^{1−θ+o(1)} inputs in that range can pay Δ=1 in §§10–11 with these prescriptions. Indeed K≪X/Q is a multiple of W. For each K the relation Qz²≡−1 mod K gives at most K^{o(1)} classes by CRT (K is odd), and |z|≤K. Each z fixes 2L=(1+Qz²)/K and p=QK−2L. This excludes in particular the large fixed-support powers used just to show non-vacuity. It is not a bound for unrestricted W, and the precision theorem is **not** a claim of near-universal success at the final equation.
+
+**Actual choice at each p.** In the small-Q regime the theorem need not concentrate the payment on any such list. For example take Q as in §10, B=p^.004/16 there or B=p^{1/4−ρ} in §11 with 0<ρ<1/4, η,ε sufficiently small. There are ≫B/log B primes W in [B,2B] with (−Q/W)=1, by the prime number theorem in progressions under the same Dirichlet GRH (sum over classes modulo 4Q, Q polylogarithmic). Both roots can be forced separately at **every one** of these W, using j=3 in §10. Since K≪p has O(log p/log B) factors of this size and the arc fixes z given L, this forces ≫_ρ B/log B distinct scales even just taking one per prime. Thus there is a moving row for each of a power-sized set of **actual paid primes**, not a deduction that any of those rows pays its cofactor.
+
+**Checkpoint.** The exact task is to synchronize the remaining root with the curved choice of z at *some* row, not keep a fixed W or count rough values. A meaningful next pivot is to generate K/W from primes split by −Q at the outset and let the paid W itself range, testing whether one can achieve the required second root by multiplication rather than an independent sieve. A failure at one prime or one W is not an ES failure. No general implication for ordinary ES has been obtained.
+
+## 12. Put primality on the unpaid side: all local roots, only one unselected
+
+**Stronger exit (PROVED relative to the same Dirichlet GRH and §10.2 analytic inputs).** At every sufficiently large hard p take Q and σ as in §10. Let W≤p^.02 be any odd positive integer coprime to pQ with any prescribed root Qz₀²≡−σ mod W. There exist **a prime P** and a positive integer L (not asserted prime) with
+
+    QWP−2L=p,  p/16<L<p/10,  K=WP,  (P,W)=1,
+    z≡z₀ mod W,  w=Qz,  0<σ(f(L)−w)<p^{−.025},
+    Δ=2LK−Qz²≡σ mod 8QW,  0<σΔ≪p^.975/Q=o(P),
+    (−σQ/P)=1, gcd(K,Δ)=1.
+
+Here f is as in §10.2. This does **not** assert (6) or roughness of Δ. It does mean Qz²+σ vanishes at the entire prescribed W and has a root locally everywhere on the rest of K, a single prime. In particular there is no inert-prime pair hiding in the cofactor. W can vary over ≫p^.02/log p split primes of size ≍p^.02 as in §11.1 on the positive side.
+
+**Proof.** Write Y=p/(QW). Take P in (9Y/8,6Y/5). The §10.1 conditions at Q and 8 amount to one reduced class for P mod 16Q: require WP≡−σp⁻¹ mod Q, and WP≡p+2L₀ mod 16 where L₀ is the selected odd residue mod 8 from (7). The W condition on L is automatic. Take z≡1 mod 8 and z≡z₀ mod W. The real condition is thus a one-sided arc of length p^{−.025}/(8QW) for
+
+    f((QWP−p)/2)/(8QW) = √(P(P−Y))/8.
+
+The large W cancels out of the angular **frequency**. The prime estimate (8) holds on this new interval with X replaced by Y and phase function g(t)=√(t(t−Y)). Indeed g''=−Y²/(4g³), so |g''|≍1/Y, and the logarithmic derivative used in the bilinear step is now 2−3(2t−Y)/(2(t−Y)), bounded away from zero. These are the only derivative inputs of that proof. Use Erdős–Turán to height Y^.055 with frequencies h/8, a single AP indicator and the GRH progression estimate exactly as in (9). The main term is
+
+    [li((9Y/8,6Y/5))/φ(16Q)] p^{−.025}/(8QW),
+
+and the error is O(Y^.947). Their ratio tends to infinity since Y≥p^{.98−o(1)} and .98·.053>.025+.02. Hence the prime exists; P>W and the arc gives the asserted bound on Δ. The Jacobi calculation in §10.5, which uses only the congruences, now gives the **Legendre** symbol at P. Since 0<|Δ|<P and Δ is a unit mod W, the gcd follows. This proves the statement for both signs.
+
+**Exact residual task.** Set x,y as in §10. On the positive side this gives a forward construction with a single binary choice of *target* but still P possible residues of the rounded coordinate: for either root b of Qb²≡−1 mod P we need z≡b or −b mod P. This is equivalent to Δ=1 because |Δ|=o(P). One cannot just select the better CRT lift: z is already fixed by the short arc and changing it by a nonzero multiple of W leaves that arc. On the negative side the analogous test gives a signed identity only. The next sharp pivot is to control the **distance of the moving roots** to the real target, not to improve the splitting sieve or fix W. This does not resolve ES.
