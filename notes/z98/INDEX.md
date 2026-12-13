@@ -1,7 +1,7 @@
 ## §0
-Result: The least nonresidue forces a nonzero offset progression under §7's hypotheses but every last-mark offset can miss at 2521; even the two-type fixed-end shell test of the minimum positive charge misses at 285121. Label: EVIDENCE (exact single-engine misses), PROVED (elementary algebra; §4 also Chebotarev, §7 sign supply relative to Burgess–Vinogradov and Pólya–Vinogradov, §10 supply relative to Dirichlet)
+Result: A wrong-sign mixed arc split has a smaller numerator and forces p≤k²+k³/12; §7 forces a nonzero offset progression but every last-mark offset can miss at 2521, and the fixed-end shell test (Type II either slot, Type I squared slot only) misses at 285121. Label: EVIDENCE (exact single-engine misses), PROVED (elementary algebra; §4 also Chebotarev, §7 sign supply relative to Burgess–Vinogradov and Pólya–Vinogradov, §10 supply relative to Dirichlet)
 Scope: At fixed primes 1 mod 8. This tests a proposed sufficient mechanism for ES, not ES itself.
-Review: cross-model (Opus `data/z98/xreview/REVIEW_INDEX_OPUS.md` on f8459c6d1, §§1–5; `data/z98/xreview/REVIEW_INDEX_R1B_OPUS.md` on 5389a50ee, revisions and §§6–8; O1–3, S1, P1–2 addressed; no review of later work)
+Review: cross-model (Opus `data/z98/xreview/REVIEW_INDEX_OPUS.md` on f8459c6d1, §§1–5; `data/z98/xreview/REVIEW_INDEX_R1B_OPUS.md` on 5389a50ee, revisions and §§6–8; `data/z98/xreview/REVIEW_INDEX_R1C_OPUS.md` on 229abe7ee, §§9–11; O1–3, S1, P1–2 and Q1 addressed; no review of later work)
 Triage: METHOD-CX (§§9–11); otherwise NULL
 STATUS delta: none
 
@@ -144,7 +144,7 @@ EVIDENCE (one exact engine). `scripts/z98_index_defect.py` enumerates **all** wi
 * At 225289 all d=5 repairs at either end fail. But A=8 admits c=587,k=119,d=12 (t=5), paying.
 * At **285121**, even d free fails at both ends of both minimum witnesses, (A,B,u,Y)=(16,4514,6,755) and (171,419,2,295). The exhaustive free test for retained i runs through c≤(p+i)/(4i−1) by 4idc−p≤i+c, all k|i+c, and asks for 4ic|p+k. No narrowing to coprime or ordered endpoints is used.
 
-**Allow Type I at the retained end too.** For i one of those four endpoints test all positive d,b with k=4dib−p>0 and k|4di²+1, the other shell test of `notes/z84/GEOM_LATTICE.md` Thm 1. This keeps i in the indicated slot only. Use the identity
+**Allow Type I at the retained end too.** For i one of those four endpoints test all positive d,b with k=4dib−p>0 and k|4di²+1, the other shell test of `notes/z84/GEOM_LATTICE.md` Thm 1. This keeps i in the squared slot only; the linear slot k=4dbi−p, k|4db²+1 is untested. In the replay the witness tuple order is (A,B,u,U,Y,V). Use the identity
 
     b(4di²+1)=i k + (pi+b).
 
@@ -153,3 +153,39 @@ Thus k|pi+b is necessary, with no division by b and no coprimality assumption. T
 Replay: `(ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z98_index_defect.py)`.
 
 **Scope and pivot.** The §8 prime-class bridge still applies: an exit per hard prime is enough for ordinary ES. The proposed correction at a global minimum is refuted, not just unproved. It fixes a coordinate even after allowing both types at the associated levels. It is not a counterexample to ES, an eventual disproof, or a test of all Type I solutions. F1 uses nontrivial χ at the constructed prime Y; F2 the formulas pay 4 only; F3–4 no composite or (★) inference. B1–6: unbounded search at one p, no average or density transfer; the exact divisor f and the k|i+c condition locate the unpaid tie. A genuinely different step would need to break both end constraints, not just vary the subfactor d. A concrete falsifier for any suggested simultaneous-minimum law is to require a constructed payment at **285121** while respecting the two displayed triples of factors; using 7681 as the only test misses this issue.
+
+## 12. R2a: first release the ends, then change the mechanism
+
+If we replace 4AB in §10 by 4DAB and minimize E with **all** D, the minimum at a hard prime is trivially either 1 or 5. Take Y=3, A=1, B=2, D=(p+15)/8 and u=1. The Type I version 4DAB=pEY+1 has the same seed with D=(15p+1)/8. A strict decrease in either gives ES by §8 (and if every level fails the minimum is 5). This alone would just assume a solution. But consider how the minimum can be broken at the *same* inventory by a different pair: put M=(p+15)/4 or (15p+1)/4. When p≡1 mod 16 both are divisible by 4 (for p≡9 the argument below need not apply). In either inventory on that subprogression, a prime factor outside {1,2,4,8} mod 15 forces a payment at 15. Indeed those four residues are ⟨2⟩; multiply the factor by 2 to an exponent in [−2,2] to reach −1 modulo 15, using opposite divisors as in §8. Conversely if all factors lie in that subgroup there is no payment there. This is just a small-window instance of the budget principle (compare `notes/z84/BUDGET_MULTI.md` §§2,6).
+
+At 285121, M=71284 has factor 71≡11, so 71·4≡−1 mod 15. Taking u=284,v=1,r=251 in §8 gives a full Type II exit changing both ends. This does not link the six factors of §11 globally: at 1201 the two M are 2⁴·19 and 2³·563, with all factors in the subgroup, even though there are ordinary solutions elsewhere. A fixed inventory is not a descent principle (B1). I switch to a different global constraint below.
+
+## 13. R2a: a minimum mixed arc, no fixed ends
+
+Work on the circle modulo 4 as in `notes/z92/ADVERSE.md` §1 but forget orientation in one summand. Require p prime, 1 mod 8. For any 3≤k<p, k≡3 mod 4 put d=(p+k)/4. Seek the **least** such k with
+
+    k/d = 1/n + |p/e − 4I|,     n,e positive integers, I≥0 an integer, p∤e.      (13)
+
+The left side is 4−p/d, strictly below 2. Thus there is at most one possible nearest integer I to p/(4e) in an actual split. A positive sign p/e−4I>0 immediately gives ES: divide by p and scale all three denominators d,pn,e by I+1. The condition p∤e deliberately seeks Type I. **Unconditional start.** At every hard prime (indeed p≡1 mod 24, p>4) there is a wrong-sign split at k=p−2. Take d=(p−1)/2, e=(p−1)/6, n=(p−1)/4, I=2. Then k/d=2−2/(p−1), 8−p/e=2−6/(p−1), and the difference is exactly 1/n. Thus the minimum exists without using any solution or any signed-reflection assertion.
+
+**Global restriction (elementary).** Under failure of ordinary ES, *every* split (13) has I≥2 and supplies a smaller positive numerator z=4Ie−p≡3 mod 4 with Iz<k. Moreover
+
+    p ≤ k²+k³/12.
+
+Indeed write g=gcd(d,e), d=gD,e=gE, (D,E)=1. In a wrong-sign split
+
+    C=kE−zD = p(D−E)−4(I−1)gDE = gDE/n > 0.
+
+Since p∤DE, C is coprime to DE and hence C|g. For I=1 this would require p|g, impossible. Substituting d=(p+k)/4 and e=(p+z)/(4I) gives
+
+    (k−Iz)p = (I−1)kz + 4I g C > 0.
+
+Thus Iz<k. Since d−Ie=(k−z)/4>0 is a multiple of g, g≤(k−z)/4. Now (I−1)kz<k², 4I g C≤I k²/4<k³/12. In particular any unsigned split with p>k²+k³/12 forces an integral positive solution, without retaining either endpoint in §11. The numerator descent by itself is **not iterative**: even though z/(Ie)=4−p/(Ie), the split at k only writes this new gap as a *difference* after dividing by I.
+
+**Is the orientation really free?** For a positive wrap I≥1 put z=p−4Ie. Now C=kE−zD=gDE/n is again a divisor of g by reduction modulo D,E. Here (k−Iz)p=(I+1)kz+4IgC, so Iz<k, and 4g divides k+z. Thus p<2k²+k³. Far inside the small-k range neither wrap can help: supply there is exactly the ordinary Type I question at the same windows, not a way around B2. When I=0 we have Cg=ke−pd dividing d², giving the direct test used in the replay.
+
+**Controls (single-engine EVIDENCE).** At 285121, k=3 gives (d,e,n)=(71281,6774570006,28405772035158), hence (d,pn,e) is a positive triple. But the same prime has a wrong-sign split at k=2159, z=31, I=67, e=1064, n=1080. At 1201 there is **no** unsigned split on the whole sufficient cut k≤19; the first real split is k=23. The start k=1199 can give z=399. At k=399 the only split is wrong, with z=79, I=4, e=80, n=100; k=79 has **no split at all**. Thus even allowing every orientation, insisting on taking the next k exactly equal to z fails. Replay enumerates the unwrapped branch via divisors of d² and both wraps by z<k and I|(p±z)/4 with Iz<k:
+
+    (ulimit -v 1000000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z98_index_unsigned.py)
+
+**Bridge, gap, pivot.** For the six hard prime classes an unsigned minimum known to exist and to admit at least one positive orientation would suffice by scaling, then the standard complementary classes and divisibility reduction. The start supplies existence, not orientation. Requiring some positive orientation somewhere from the outset would merely assume a Type I solution in the tested region. The narrow unconditional orientation range is insufficient as a universal supply target (1201). A falsifiable sufficient descent step outside it would be that every k admitting a wrong-sign split but no positive split has an unsigned split at some smaller k′ via a *different* pair of denominators, not necessarily at z. This condition would need the **least** split to pay, not merely some later split; it is not asserted equivalent to ES. Even with the start, there is no proof of the step. No general implication is claimed. F1, F3: no supply at squares or composites, p prime used for the stated gcd guards. F2: the costs 4I and the gap 4−p/d are literal; no 8-supply follows. F4: neither (★) nor a restricted word exit required. No averages, fixed-factor coverage or positivity by reflection; the tied divisor remains in the I=0 supply.
