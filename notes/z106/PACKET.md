@@ -1,7 +1,8 @@
 ## §0
 Result: At every sufficiently large hard prime separately, at each scale `p^.95 ≤ H ≤ p^.9999`, a balanced opposite-sign pair can realize a prescribed factor D (any even `D≤p^.001`) of the second simultaneous label, with the whole first label met and at most four distinct rough primes left to test; for `D≤exp(.001√log p)` their separate quadratic tests can all be met. Label: PROVED rel. Dirichlet GRH as in STATUS §1B (Lean checks reported, unrefereed), Weil–Estermann, Mertens and the dimension-one linear sieve; §4 also Shiu. EVIDENCE (finite tests).
 Scope: Partial determinant-one labels, not a payment, not a bound for the least ES witness, not ES at arbitrary primes. No sign distribution conjecture for the carry.
-Review: cross-model §§1–4 at `54485b049` (`data/z106/xreview/REVIEW_PACKET_OPUS.md`, `d120ebec3`, accepts with required finite filter fix F1; corrected `y≡2 mod 16` run below also replayed by reviewer).
+Result (R1b): From two actual unpaid primes on balanced rows (relaxed to ≤9 primes), one can build a new unbalanced row with three remaining primes and pay the two old places successively on that row, with the same y and separate quadratic signs; almost all constructed y have no final determinant-one repair even by unrestricted refactorization. Label: PROVED rel. same inputs (§8 elementary); EVIDENCE (finite tests).
+Review: cross-model §§1–4 at `54485b049` (`data/z106/xreview/REVIEW_PACKET_OPUS.md`, `d120ebec3`, accepts with required finite filter fix F1; corrected `y≡2 mod 16` run below also replayed by reviewer). §§5–8 none.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -142,3 +143,94 @@ Each remaining index has the requested choice by full rank; the product of those
 **Pivot test (EVIDENCE, same replay as §3).** For `ℓ|t` take `j_ℓ=−p mod 4Dℓ` in `(0,4Dℓ)`. The smaller candidate `(p+j_ℓ)/4` has `Dℓ` built in as a divisor. Test **all** II exits there. Of the §3 partial rows at 9601, five have `t>1` squarefree with at most four primes and the separate quadratic signs, but none gives such an exit for **any** of its primes. At 3361 and 5569 there are no signed rows; at 29761 there are 15 signed, three with exits. No scale cut in these tests. Thus the least lift alone cannot be a threshold-free completion principle even after filtering the partial rows for signs. A concrete next test is to allow all positive lifts `j_ℓ+4Dℓ i<p` with `ℓ` a **proper** prime divisor of t, asking whether this extension can force an exit from some signed row or whether it merely samples isolated factors of `(p+j)/4`.
 
 **Checkpoint.** The dependency across scales comes from the same bounded input: nearby divisors of `py+1` preserve all old labels in D while the small-residue classes of their complementary factors are forced as well. Unlike z102 §§18–21 the unsampled label is now supported on at most four actual rough primes, even with separate quadratic compatibility in §4. This is not a small modulus or a small numerical error: the t product still has size `≍H/D`. No estimate here forces its full individual labels, and balanced (B) alone cannot cover even the small controls. The `2^r` switches give a vector space for signs only, **not** unrestricted powers for other characters. To continue, test whether the same inverse-edge construction can force exits at smaller levels extracted from t or across many different inherited D, allowing unbalanced exits rather than asserting repayment of every partial packet. The decisive step is to remove a rough place without copying any factors or paying again in an equally large new modulus.
+
+## 5. All higher lifts and all new factorizations at the same y
+
+Take an actual prime ℓ properly dividing t. Put `E=Dℓ`. For `j=−p mod 4E`, testing **every** positive lift for II is exactly asking for a successful p-free II slot `X` divisible by E: `j=4X−p`, `uv|X`, `j|u+v`. No need to search beyond p since `j≤X+1=(p+j)/4+1`. The denominators are `X, pX(u+v)/(ju), pX(u+v)/(jv)`. In contrast, to carry ℓ in the determinant test **retaining y** one must find
+
+    k′|py+1,          k′≡−p mod 4E,         x′=(py+1)/k′.             (3)
+
+The full label is now met at ℓ, with the other primes of t still to test. These are different searches. No restriction `k′<p` is inherent in (3); that restriction selects `x′>y` for y>1 (except the impossible `k′=p`).
+
+**Controls (EVIDENCE, same replay as §3).** Use §3 partial rows at D with the separate signs, squarefree t and `2≤Ω(t)≤4`, without a lower bound for its prime factors. Count distinct lifts j from these primes. For every `(row,ℓ)` unpaid at ℓ, count all (3), and also the moves retaining `k′<p`, every separate sign and every already-paid prime of t. These numbers count choices, not distinct outputs.
+
+|p|D|rows|primes|lifts|II-hit lifts|unpaid|all (3)|retained moves|
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|29761|2|8|15|2151|5|12|2|2|
+|29761|4|1|2|70|0|2|0|0|
+|66529|6|1|2|556|0|2|0|0|
+|83449|2|22|33|7399|5|39|16|7|
+|102001|2|21|32|8817|9|35|4|0|
+
+At `29761,D=4` the row is `(24667,23684,28575)` with t=`31·191`; even **without** restrictions on k′ there is no (3) at either prime. At `66529,D=6` the row `(35609,33270,62159)` has `t=5·1109`. Thus higher lifts plus an unlimited same-y move cannot be a threshold-free implication from this restricted signed supply. Neither prime fails ES. Switching the inherited D matters.
+
+## 6. Loading the higher-lift search from balanced rows
+
+**Lemma (relative to §4 inputs).** For fixed sufficiently large hard p and each even `2≤D≤exp(.001√log p)`, take `H₀=p^.95`, `R=p^.096`. All but `o(R/log p)` primes in `[R,2R]` actually occur as **unpaid** proper factors of t in balanced §4 rows at scale H₀, with the following change: allow `Ω(t)≤9` instead of 4. In particular these are separately sign-compatible primes of actual remainders, not chosen from an independent supply. This lemma makes no assertion about their occurrence in the four-factor subset.
+
+Use the §4 indices, `z=H₀^.101=p^.09595`, and instead of Richert weights sieve the indices with `ℓ|t` for each `R≤ℓ≤2R` prime. Increase the level L to `H₀^.307=p^.29165`. The §2 sum of errors is still `≤p^(.937475+o(1))=o(N/log^C p)` for every fixed C since `N≫p^(.94−o(1))`. All ℓ are coprime to AD. The lower sieve at level `L/ℓ` has parameter `≥(.29165−.096−o(1))/.09595>2.03`. Its main lower bound is `≫N/(R log p)` per prime. In the total errors each squarefree modulus is used only once, since the accompanying primes are <z. Remove repeated large factors and deficient sign matrices as in §§2,4, paying at most ten times for each index since `t≤H₀`. Both discards cost `o(N/log^C p)` for every fixed C. Thus outside `o(R/log p)` primes, at least one such index remains; all its t factors are ≥z, hence `Ω(t)≤9` and ℓ is proper since `t≍H₀/D`. In fact there are `≫N/(R log p)` such indices per surviving prime after shrinking the constant.
+
+For one such index at least `2^(r−9)` switches achieve all prescribed signs. At most one orientation can pay ℓ: two different products choosing one member of each distinct prime pair are distinct positive integers smaller than ℓ, and K is a unit at ℓ. Thus we can take the row **missing the full class at ℓ**. ∎
+
+In particular, if every higher II lift at the displayed proper primes fails, **every** successful II slot divisible by D avoids all but an exceptional subset of primes in that band as factors. This is a joint restriction at a single input, not a proof that such a slot exists.
+
+## 7. Two exact removals on a new common row
+
+**Theorem.** Take any two distinct primes `ℓ₁,ℓ₂` supplied in §6; the balanced rows need not be the same. Put
+
+    L=ℓ₁ℓ₂,    E=DL,    H=p^.9999.
+
+For **every** positive lift `K≡−p mod 4E`, `4E≤K≤8E p^.015`, one can build at least `p^.408` different rows `y=Eu` in `[H,1.01H]`, u prime. There is a three-step choice of divisors `k_i|py+1`, `i=0,1,2`, ending at `k₂=K`. For `x_i=(py+1)/k_i` all satisfy
+
+    x_i>p,    k_i≡−p mod 4D,    χ(x_i y)=−1,
+    (k_i/r)=(−p/r)   for every r in {ℓ₁,ℓ₂,u}.
+
+Among these three primes the exact label `k_i≡−p mod r` holds **precisely** at the first i primes in the displayed order. Thus on the **new** y we can pay two places without changing the product, changing the sign requirement or introducing a new unpaid prime at either step. This does **not** operate on an arbitrary initial y: it transfers the two actual primes and the inherited D, not the other factors of the balanced rows. It is now essential to allow unbalanced pairs. They remain valid determinant-one candidates: the identity of §1 does not require `x<p` to give the three positive integral denominators.
+
+**Proof.** Put `c=1+4D`, `b=1+4Dℓ₁ m` with `m∈{1,2,3}` chosen so that `b mod ℓ₂` is neither 0 nor ±1. The three values are distinct and none is 1. Define
+
+    k₀=c²K,      k₁=b²K,      k₂=K,      Q=c² b² K.
+
+Then `gcd(Q,4E)=1`, `p^.384 ≪ Q ≤ p^(.399+o(1))`. All three labels divide Q, have the same square class modulo p, and pay the indicated ℓ's (`1<c²<ℓ₁,ℓ₂`). Request
+
+    u≡−1/(pE) mod Q,       u≡1/L mod 4D,       χ(u)=−χ(KE).
+
+In `[H/E,1.01H/E]` the log-weighted prime count has main term `.01 H/(2E φ(4DQ)) ≥ p^(.4089−o(1))`, error `≪p^(.40395+o(1))`, by the same Dirichlet GRH argument as §2. Here `E=p^(.192+o(1))`; Q needs no primality or squarefreeness. Drop the O(1) primes u dividing one of the `p+k_i`, leaving at least the claimed supply. Now `Q|py+1`, and `x_i>p` since `y>Q`. We have `t=Lu≡1 mod 4D`, `χ(x_i)=χ(k_i)=χ(K)` so the opposite signs hold. Each ℓ already has the correct quadratic test because the multipliers are squares. The product identity in §2 then enforces the remaining test at u. ∎
+
+Thus if no II exit occurs at **any** of the §6 higher lifts, all II exits at slots divisible by `Dℓ₁` or `Dℓ₂`, including those at `k₁,k₂`, are excluded. This does not by itself exclude an exit at `k₀` or a higher lift of u. The next comparison treats even that option.
+
+## 8. The last class: a smaller exact test and a loss at fixed p
+
+**Elementary bound at one input.** For any `1≤Q<p` coprime to p, the number of different `H≤y≤1.01H` with `Q|py+1` admitting **any** positive `x` and d with `4dxy=p(x+y)+1` is at most
+
+    p^o(1) · (1+p/H+√(p/Q)).                                        (4)
+
+Here H is as above. If `x≥y` then `d≪p/H`, and for each d the equation `(4dx−p)(4dy−p)=p²+4d` leaves `p^o(1)` options. If `x<y`, multiply the original equation by p and use `py≡−1 mod Q` to obtain
+
+    Q|x(p²+4d).
+
+On `T≤x<2T` separate `m=gcd(Q,x)`. There are `O(T/m)` choices of x, each leaving only `p^o(1)` divisors `y|px+1`. Alternatively `d≪p/T` and `Q/m | p²+4d`, so `O(1+pm/(TQ))` choices for d (at most four classes), each again with `p^o(1)` factorizations. Take the smaller estimate, using `min(a,1+b)≤1+√(ab)`. Summing the `p^o(1)` dyads and divisors proves (4). This counts the entire same-y search, not just the three special moves.
+
+**The last prime rarely supports even one slot.** For the Q of §7, (4) is `≤p^(.308+o(1))`. Separately, for *any* prime `u≥H/E`, consider **all** slots `p/4<X<p/2` divisible by u, not necessarily even or divisible by D. Put `j=4X−p`. By `notes/z102/RECORD.md` §5 an exit at X requires `s|X²` with
+
+    j | 4s + p^b,      b=2 (I),  b=1 (II).
+
+In fact the test is exact since `4X≡p mod j`; for II it comes from splitting `j/X` into two unit fractions, for I from splitting `j/(pX)` with one p-free denominator. Write `X=uv`, so `v≤p^(.1921+o(1))<u`, `s=s₀ u^a`, `s₀|v²`, `0≤a≤2`. Since `4vu≡p mod j`, necessarily
+
+    j | 4s₀ p^a + p^b (4v)^a.
+
+For fixed v, enumerate `p^o(1)` choices of `a,b,s₀` and divisors of this **positive** integer; j determines u. Thus across the entire range there are at most `p^(.1921+o(1))` successful such primes u for either type combined, without invoking an average over p.
+
+With no II exits at the old primes, at least `p^.408−p^(.308+o(1))` rows per K carry both exact transfers yet admit **neither** a higher II lift at any of their three primes **nor** any (B) at that y. Even a Type I exit at a slot divisible by u in this range is excluded on the retained rows. This is an implication under the stated old-prime misses, not an assertion that those misses hold at any given large p. It does not exclude all charges >1, another y, or an exit at unrelated slots.
+
+**Residual test.** At the terminal K allow u to vary, without requiring primality or the three-move construction. Put `C=(p+K)/(4E)`. There is a (B) hit with `y=Eu`, `kx=py+1` at `k=K` iff
+
+    d | C,            4d≡−p² mod K,            u=C/d.                (5)
+
+Indeed `K|pEu+1` and `du=C` give the congruence after multiplying by `4d`; conversely `gcd(K,C)=1` by reduction, so the same multiplication is reversible. For the height in §7 impose `H≤EC/d≤1.01H`. The modulus has decreased from the size of u to K, but now `d≪p^.0001` and `K≫p^.192`. At most one positive representative fits. Even across the `≫p^.015` K lifts in §7 for a fixed E, at most `p^(.0001+o(1))` can work at this height: each d has only `p^o(1)` divisors K of `p²+4d`. This is a stronger obstruction to automatic activation than merely counting prime u in one lift.
+
+**Release the charge too.** For a lift `0<K<p`, write `X=(p+K)/4=EC`. Allow `Kx−py=n` with `n|d` in place of charge one, `y=Eu`, `du=C`. Then (5) becomes `d|C`, `n|d`, `4dn≡−p² mod K` by the same multiplication. This gives `(dx,dy,pdxy/n)`. Without a y bound it is exactly `s|C²`, `K|p²+4s`: take `s=dn` or conversely `d=gcd(C,s)`, `n=s/d`. At the §7 height the exceptional K count above remains `p^(.0001+o(1))`, since d has only `p^o(1)` choices of n. Dropping even the requirement `E|y` gives the full Type I test at X, replacing `C²` by `X²` (equivalently apply this argument at `E=1`).
+
+**Additional finite attack (EVIDENCE, §3 replay).** In the two no-move examples of §5, take `E=Dℓ` for either proper prime separately, allow *every* lift `0<K<p`, and release height, primality, charge and even the strip `s|C²`. At 29761 there are **no Type I hits either**. At 66529 the only pairs `(K,s)` are `(191,44480),(6551,812)` at ℓ=5, neither satisfying `s|C²`. This is not an exclusion of other slots, for instance K above p.
+
+**Checkpoint.** Any (5) hit solves ES by §1. The real cost of removing two places was a new common row whose last prime is extremely large. It is possible to pay those places even when their full II lift tests are assumed empty; the assumption has not supplied the final divisibility. A falsifiable next test would need to **change the last prime** while preserving actual factors, not just reverse the order of the two removals (which leaves (5) unchanged). For instance, for a given terminal K replace u by a divisor of C, also allowing a charge as above, and test the union of such transitions over **different** D: at a single D even the complete split fails in the 29761 example. A proof must find a d for some such K or a different exit, not just count many K with a valid quadratic shadow. The comparison (4) prevents inferring it for every common row even without the final-prime condition. F1–4 and B1–6 as in §1: the supply uses prime-specific sign variation, the tests use the actual factor 4, and the negative conclusion concerns transfers at the same y, not a uniform assertion about other numerators, the two López branches, or composites.
