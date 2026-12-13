@@ -36,6 +36,8 @@ state is arbitrary, and states of format (15) with large ef exist (e.g. a=1, 4eb
 vacuous a priori. Every later conclusion of §16 (t=−2efe′, f|h hence f|z, f′≥3, the growth bound) and §17's first line
 ("By §16 we have f=1, t=−2ee′") depends on excluding it.
 
+> **Erratum (z98, director):** The parenthetical `4eb−n=1` is impossible for n=pZ² with p≡1 mod 4. For a large-ef source instead take p=2521, any positive Z≡3 mod 22, a=e=1, b=(pZ²+11)/4 and f=(b+1)/11. Here pZ²≡−4 mod 11 and 4b−n=11, giving (15) with unbounded f. This only tests the source, not the existence of a transition. The sign gap and scoped repair are unchanged.
+
 **Scoped repair (assessed; correct).** Add to §§16–17 the hypothesis
 
     v > 2efe′    (equivalently 2f′b′ > ef, since v=4e′f′b′−1 is odd),
