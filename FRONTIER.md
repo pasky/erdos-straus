@@ -1,4 +1,4 @@
-# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z103)
+# FRONTIER — the Erdős–Straus problem: expert reference (base text 2026-10-19, inline (zNN) updates through z104)
 
 > **For the short current picture read `STATUS.md` first.** This file is the deep reference: the reduction, the barrier
 > map, the checklist, the records, the dead ends and the open problems. Edit it in place, under the rules in `AGENTS.md`
@@ -1554,6 +1554,10 @@ U ((J)58); b = 1 line has exactly the three failures 193, 2521, 66529 (López; [
 * (z100 `notes/z100/MULTIPLE.md` §§1–3) CERTIFIED (Python/SymPy, independent Opus replay and elementary reduction): at 2521 and 3361 no two solutions at mp, neither scaled throughout by m, give an ES triple at p by reciprocal midpoint after scaling the fractions by m, for **any odd prime power m**. This does not exclude other multipliers or descent rules.
 
 * (z102 `notes/z102/ROTATE.md` §§1–4,8–10) PROVED (rel. §0 inputs): on a short reflected mark `gcd(|L|,ρ,σ) ≪ ℓ^{1/2}p^{7/8}`; whole signed-coordinate square classes, even recombining both roots with small positive-character twists as in §4, miss on density one. CONDITIONAL (Schinzel H, Dirichlet, QR): for fixed K,n,J and slot counts, sufficiently large ℓ chosen afterwards, specified deficit-2 trials across all signed labels can defeat §8 bounded pooling. Not a barrier to payments using individual factors or other trials; see §13 for almost-all supply (PROVED rel. §0 inputs).
+
+* (z104 `notes/z104/COMPLEMENT.md` §§13–15) PROVED (rel. Selberg 3/16, spherical spectral theory, reduction, Siegel–Walfisz and Brun–Titchmarsh): exact `QK²−pK−Qz²=1`, `p≤QK≤2p`, with odd squarefree `Q≤(log X)^γ` for fixed `0≤γ<2 log 2−1`, occurs at `o(X/log X)` primes in `(X,2X]`, even choosing Q adaptively. No such claim for unrestricted Q. Separate power-sparsity bounds hold for the §18 diagonal band with power-sized prepaid factor and §21 non-ratio central hits on square-slope lines with power-many raw points (PROVED, elementary counting). CERTIFIED (§6, two engines): the gap-four construction misses at 5569; gap eight pays there (§7, EVIDENCE).
+
+* (z104 `notes/z104/SPLICE.md` §10) PROVED (rel. BV, linear/semilinear sieves and the z82 `GAP11_JLL` §4.1 Thm 3a inputs used there): at `≫X/log^{5/2} X` primes `p≡1 (2520)` in `(X,2X]`, every Type II payment at level `4r−1` needs `r>1` coprime to `(p+11)/12`. Not a Type II or ES obstruction on other levels.
 
 ## 7. Open sub-problems that are well-posed and plausibly tractable
 
