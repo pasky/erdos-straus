@@ -8,7 +8,8 @@ Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor en
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
 Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, Opus R3 same-engine replay only) stronger separations at 21841. No general source theorem.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5)
+Fourth attack: PROVED (rel. classical PNT in AP with Page term and Siegel) on infinitely many hard primes a width jump with arbitrary signed binary donor products has no nonword output, and even mixing chains at that level requires an already word-soluble level. Not an exclusion of general valuation mixing.
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8 onward none
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -226,3 +227,123 @@ diff -u data/z107/potential/mix.txt /tmp/z107_mix.txt
 ```
 
 **What is still missing.** At a failure there cannot even be two chain rows as in the width lemma. But this does not force the rows. For example, for any fixed finite list of chain pairs `(Q,h)` take `p≡1` modulo all the `Qh`. A row would then require `Q|h+1` and `h|Q+1`, impossible for even `Q≥4` and odd `h>1`: their difference is at most 1, hence the smaller would divide 2. The example uses exact integer payments, not a positive-density argument or a presumed path from a canonical pool. §2's screens still apply; the prime step uses p-free slots, and the width `2,…,2d−2` spends exactly the factor 4, not 8. This does not give a new uniform drop for the whole bottom layer.
+
+## 8. Attacking supply: a simultaneous obstruction for the binary repair
+
+Ask if the exit of §6 is unavoidable after allowing **all** the binary charges of all the donors, with unlimited multiplication. The joint signs matter: a first chain uses `pQ≡−1 mod h`, the assisting `pS` has to be positive there even if it is negative at its own level. We can make every genuine nonword exit of this kind disappear at once. This is not a fixed-ray argument.
+
+**Theorem (PROVED relative to the classical inputs in §9).** For arbitrarily large hard primes `p≡1 mod 840`, the following hold simultaneously for **every** chain level h of §6. Use `Y=(ph+1)/4`, `Z=pY` and (M). A binary charge means any of the §6 generators (or inverses) from **any** one-odd donor whose reduced prime support is contained in `{2,p}` and whose residue is `+1` or `−1 mod h`. Products need not come from a single donor or be at a single depth.
+
+1. Start with one `pQ` at h and multiply by **any** product of binary charges. Every paying product gives a §4 marked triple. This includes every binary width repair of §6, even allowing a non-chain second donor or synthesizing its charge.
+2. Even allowing *arbitrary products and inverses* of the `pQ` from all chain rows at h and of the binary charges, an exit forces `h|p−1`. There is then already a marked solution **with the same Z**, though we do not claim every such mixed output is marked.
+
+The primes can themselves be guaranteed soluble (using Vaughan only for this control). Thus this refutes universal supply of a *new* jump within (1), not supply of a word or ES. No restriction is proved here for general odd-prime neutral factors. In particular it would be wrong to impose the binary restriction on the whole menu of §7.
+
+Here are the prime properties we will arrange, writing `X<p≤2X`, `t=⌈64 log log X⌉`, `L=2^{t+1}` (local notation, logs natural). The construction works for every sufficiently large X, ineffectively.
+
+* `p≡1 mod L` and `p≡1 mod 840`.
+* Among **all** binary donor generators, up to inversion the only possible shapes are `2^i` with `0≤i≤2`, and `p·2^{±i}` with `0≤i≤t`.
+* For any primary chain, if `h|p·2^i−1` or `h|p−2^i` at `1≤i≤t`, then `h|2^i−1`.
+
+**Deduction.** Assume `h∤p−1`. Then `h≠3`. The third property excludes every positive-sign charge of nonzero p-valuation: in either case `2^i≡1 mod h` would give `p≡1`. The pure powers left cannot be negative at `h≡3 mod 4`, `h>3`. All generators with p-valuation ±1 thus have negative sign, including all primary `pQ` (`p∤Q` by the chain equation). Net p-valuation zero is required by (M) since `p∤Y`. This forces positive sign, a contradiction. When `h|p−1`, `Q≡−1 mod h` and `a≡−p≡−1 mod h`. Hence `k=h, X₁=(Q+1)/h, Y₁=(a+1)/h` give `p=kX₁Y₁−X₁−Y₁` with `4|kX₁−1=Q`. Its p-slot is `pQa/4=Z`.
+
+For (1) write the total product `Q/2^γ`. As in (7), `2≤γ≤2d−2` where `d=ν₂(Q)=ν₂(ph+1)`. It must have residue −1, so `h|2^γ−1`. If `γ≤d`, `B=1`; any such integer ratio `A≡−1 mod h, A|Y` gives exactly a marked output. Indeed take the factors `4Y/A,A` of `ph+1`, both −1 mod h, and apply the same word construction, marking the first factor.
+
+To see why `γ>d` is impossible, put `D=min(d,t+1)`, so `h≡−1 mod 2^D`. For `1≤i<2D`:
+
+* `h|2^i−1` forces `h=2^i−1`. For `i<D` use size; otherwise the complementary divisor is 1 mod `2^D` and less than `2^D+1`.
+* For `D≥3`, `h∤2^i+1`: if `i≥D` both factors would be at least `2^D−1`, whose square exceeds `2^{2D−1}+1`; smaller i fail by size.
+
+If `γ≤t` apply the first observation at i=γ since `γ≤2d−2`. Then `ν₂(ph+1)=γ` by `p≡1 mod L`. If `γ>t`, then `D>t/2`. Some binary generator with nonzero 2-valuation must be used. Since `p≡1 mod h`, we obtain `h|2^i±1` for `1≤i≤t`. Only `h=2^i−1` is possible, and `d=i`. Applying the first observation again to γ now gives a contradiction. This proves both conclusions from the three properties.
+
+## 9. Constructing the thin prime set
+
+**Inputs.** We use the PNT in progressions with one possible Page term as in `CEILINGS_UNIFIED.md` Thm 2.1, proof Case B(i) (just the classical input there), Siegel's theorem on real zeros, Mertens' estimate for prime reciprocals and `τ(n)=n^{o(1)}`. In particular the needed PNT is uniform up to `exp(c√log X)`, with absolute error `O(X exp(−c′√log X))` in ψ per reduced class and the possible term `−χ(b) X^β/(β φ(m))` in class b mod m when the primitive real character conductor divides m. No assumption of effective constants or GRH.
+
+Set `T=t³, z=exp(t⁶)` and
+
+```
+    M = L · ∏_{3≤q≤10t prime} q^{30t} .
+```
+
+Thus `log M=O(t²)`. In `p≡1 mod M` the part of `p 2^i ±1` or `p±2^i` on odd primes `q≤10t` is exactly that of `2^i±1` in absolute value (matching signs) for `1≤i≤T`. Indeed `ν_q(2^{2i}−1)≤ν_q(2^{q−1}−1)+ν_q(2i)<30t` by the order and lifting the exponent. At each prime `10t<q≤z` forbid the unit classes
+
+```
+    2^i, 2^(−i)   (1≤i≤t),     −2, −1/2          modulo q.
+```
+
+Write `b_q` for the number forbidden after removing coincidences. Define `V=∏(1−b_q/(q−1))≥exp(−O(t log t))`. Thus on surviving primes, at every `1≤i≤t`, a divisor of `p 2^i−1` or `p−2^i` either divides `2^i−1` or exceeds z. Likewise a divisor of `2p+1` or `p+2` either divides 3 or exceeds z.
+
+**Lower bound.** There are `≫ XV/(φ(M) log X)` surviving primes in `(X,2X]`. To spell out the uniformity, truncate inclusion–exclusion on forbidden primes at the nearest odd depth to `t³` (either in a tie), giving a lower bound. On uniform unit classes at the sieve primes the L¹ error against the true indicator is at most `μ^k/k!` at depth k by Bonferroni, `μ=Σ b_q/(q−1)=O(t log t)`, hence `o(V)`. The number of class terms and each modulus are `≤exp(O(t⁹))`. Use the stated PNT on ψ in the interval: all accumulated errors are negligible, as are prime powers (one can bound their contribution term by term). For the possible exceptional term integrate the truncated sum times the primitive character over the same uniform unit classes with `p≡1 mod M`, adjoining any extra conductor factors. This gives exactly the PNT character weights by orthogonality, zero on a class whose modulus is not divisible by the conductor. The L¹ error still suffices since `|χ|≤1`. If all conductor primes are ≤`10t`, the conductor is `≤exp(O(t))` since a primitive real conductor divides 8 times the product of its odd primes; Siegel gives `(1−β) log X→∞`. Otherwise at any conductor prime `q>10t` the exact allowed classes have mean character of magnitude at most `b_q/(q−1−b_q)<1/2` (zero outside the sieve range), by CRT and nontriviality. The interval weight `∫_X^{2X} u^{β−1}du` is at most X. Thus neither case can cancel the main term. Divide by `log(2X)`.
+
+**Upper bound used below.** In any one progression modulo `M D₀` already fixing `1 mod M`, even counting integers, survivors number at most
+
+```
+    O( XV w(n)/(M D₀) + exp(O(t⁹)) ),
+    w(n)=∏_{q|n, 10t<q≤z}(1+6t/q),                                    (9)
+```
+
+provided n contains all sieve primes dividing `D₀`. Use the even Bonferroni truncation, omitting those sieve primes outright. Replacing `q−1` by q in V costs `O(1)` since `Σ_{q>10t} t/q²=O(1)`. The omitted factors cost at most `w(n)`. Each class term has rounding error `O(1)`.
+
+## 10. Simultaneously killing large primary levels at small binary phases
+
+We prove the third property. Fix `S=2^i, 1≤i≤t` and a chain level `h>z`. There are two cases:
+
+```
+                 p S≡1 mod h                p≡S mod h
+                 h|Q+S                      h|S Q+1
+                 h|S a+1                    h|a+S
+```
+
+The lower lines use `Q≡−1/p, a≡−p mod h`. First let `h≤X^.7`. Since `Qa=ph+1`, at least one of `Q,a` is `≤2X^.85`; call it n. For each h,n, `p` is in one class modulo `h n` by the top congruence and `ph≡−1 mod n` (`(h,n)=1`). The sum of `O(1)` counting errors is `X^{.85+o(1)}` by the divisor bound on `n+S` or `S n+1`. The main upper bound is `O(X S log X/z)`: for fixed h, n runs in a single class modulo h starting at `≥h/(2S)` by the lower lines, hence `Σ 1/n ≪ S log X/h`.
+
+For `h>X^.7`, the last line gives `a≥h/(2S)` and `Q≪XS`. Thus `r=(p(Q+h)+1)/(2Qh)≪X^.3 S` since the middle line also gives `Q≥h/(2S)`. Write `k=(Q+S)/h` or `(SQ+1)/h`, respectively; `k≪X^.3 S²`. Now `Q+h | 2 r h²+1` by the chain equation. In the first case `(k+1)h≡S mod Q+h`, in the second `(k+S)h≡1`. Thus `Q+h` divides `2rS²+(k+1)²` or `2r+(k+S)²`, respectively. Each pair `(k,r)` leaves `X^{o(1)}` choices, since `Q+h` and k fix h and Q, hence p. This contributes `X^{.6+o(1)}`. Summed over i these errors and main upper bounds are negligible compared to §9's prime count. All remaining levels with either positive phase divide `2^i−1`.
+
+## 11. Large binary charges are simultaneously absent
+
+Here the same thin set is essential. A bound for ordinary primes losing `1/V` need not work at the first exponent above t. Only `O(log X)` exponents occur: in sorted `2/p` triples the first denominator is `O(X)`, the next is `O(X²)` from the reduced residual, and the last `O(X⁴)` from clearing the first two.
+
+**Main two shapes.** Suppose a pair of entries supplies `pS` or `p/S`, `S=2^i`, `i>t`. The pairs are `(u,p S u)` or `(p u,S u)`. In the first case
+
+```
+       K=2 S u−p S−1,     K v=p S u,     K | p(p S+1)
+```
+
+with v the remaining denominator; in the second replace `p S+1` throughout by `p+S`. Indeed K is odd so divides `p u`. Removing a factor p from K if present gives a divisor j of `p S+1` or `p+S`. With B the complementary factor, the possible residues modulo S are
+
+```
+   p S+1 :      (−1,−1) or (−1/p,−p),
+   p+S   :      (−1,−p) or (−p,−1).
+```
+
+These follow from K modulo S. In particular `F=min(j,B)` is either `−1`, `−p`, or `−1/p mod S`.
+
+**Middle range `t<i≤T`.** Here `F≤X^{.5+o(1)}`. Write `F=m n` with m its part supported at primes ≤`10t`. Thus `m|S+1` and `(n,M)=1`. At fixed F we have one p class modulo n from divisibility. When `F≡−p` or `−1/p mod S`, there is also one p class modulo S. Hence in (9) take `D₀=n S/L` in those two cases, and `D₀=n` in the `−1` case. All rounding errors together are `X^{.5+o(1)}`. To sum the main terms use the following estimate in any one residue class modulo a power of two R, for `1≤U≤X`:
+
+```
+       Σ_{U≤n≤X, n≡b mod R} w(n)/n ≪ log X/R + exp(O(√t))/√U .          (10)
+```
+
+Expand `w(n)=Σ_{e|n} c_e` over odd squarefree products of sieve primes. At each e the harmonic sum costs `O(log X/(eR)+1/max(e,U))` by CRT. Use `Σ c_e/e≪1`, `Σ c_e/√e≤exp(O(√t))` by comparison with the sums of `6t/q²,6t/q^{3/2}`.
+
+For `F≡−1 mod S`, n lies in one class modulo S and `n≥S/2`: indeed `n≡−(S+1)/m mod S`, where either `m=1` or `m≥3`. For the other two residues `mn≡−1 mod L` since `p≡1 mod L`. This forces
+
+```
+                  n≥max(1,L²/(8S)).
+```
+
+Indeed if `n<L/2`, then `(S+1)/m≡−n mod L` is at least `L/2`, while `mn≥L−1`. Apply (10) with `R=S` in the first case, or `R=L` in the other two, remembering the extra factor `L/S` from `D₀`. Per m the sum of `w(n)/D₀` is therefore
+
+```
+                 ≪ log X/S + exp(O(√t))/√S.
+```
+
+Multiplication by `τ(S+1)=S^{o(1)}` and summation over dyadic `S≥L` leave `o(1/log X)` by the choice of t. This proves negligibility relative to §9.
+
+**Tail `i>T`.** Here crude integer counts suffice since `S≥2^T` overwhelms `M/V`. For `p+S` count using the factor `f≡−1 mod S` up to `2X+S`, costing `O(X log X/S+1)` by summing `O(X/f+1)`. For `pS+1` and both factors `−1 mod S`, use the smaller up to `√(2XS+1)`, costing `O(X log X/S+√(X/S)+1)`. For the remaining pair, use `j≡−1/p mod S`. If `j≤X^.25`, sum `O(X/(Sj)+1)` by CRT. If `S≤X^.25` one may instead sum this bound with the smaller factor in either role up to `√(2XS+1)`. Finally if both S and j exceed `X^.25`, then `k=(p(S+j)+1)/(Sj)` is integral and `O(X^.75)`. Now `S+j | k S²+1`, giving `X^{.75+o(1)}` possibilities by the divisor bound. These estimates sum to a negligible count.
+
+**Pure 2-powers from pairs.** At ratio S the entries are `u,S u`, giving `K=2 S u−p(S+1)`, `K|p²(S+1)` by the same calculation. Write `K=p^e j, 0≤e≤2, j|S+1`. For `S≥4` the case `e=1` would require `j≡−1 mod S`, impossible. Otherwise `j≡−p` or `−1/p mod S`. For `i≤t+1` this is equally impossible. For `i>t+1`, j and `(S+1)/j` are both `−1 mod L`, so `S+1≥(L−1)²`. Each j fixes p modulo S. For `i≤T` use (9) with `D₀=S/L,n=1`; the relative harmonic cost `τ(S+1)L/S` summed from `S≫L²` is `o(1/log X)`. For `i>T` use `τ(S+1)(2X/S+1)`.
+
+**Remaining generators `2z₀/p`.** Since `z₀>p/2` and `p²∤z₀`, the only additional possibilities are `S/p` with `z₀=S/2`, or S with `z₀=p S/2`. For `i≥3` this slot is even; the other two have ratio odd to even with 2-valuation `1−i`. In the first case their residual is `(S−p)/(p S/2)` in lowest terms; in the second it is `(S−1)/(p S/2)` before reduction. If `p|S−1` in the second case the reduced denominator is `S/2`, so `(S−1)/p|S/2+1`, whence `(S−1)/p|3`, costing at most two p per S. Otherwise the reduced pair ratio must have numerator times denominator dividing `p S/2` by (M)'s elementary splitting calculation. Thus the residual numerator divides one of `S/2+1,S/2+p,1+p S/2`. In the first case `S−p` therefore divides `S+2,3S` or `S²+2`, costing `X^{o(1)}` possibilities at each S. In the second case `S−1` must divide `3,2p+1` or `p+2`. For `i≤t` this contradicts the small-factor property of §9. For `t<i≤T` each of the latter two divisibilities fixes p modulo `S−1` with `gcd(S−1,M)≤3` by `p≡1 mod M`. Use (9) with `D₀=(S−1)/gcd(S−1,M)`, `n=S−1`, noting `w(n)≤2^{ω(n)}=S^{o(1)}`. For `i>T` again use `O(X/S+1)`. This finishes the second property.
+
+**Positive control, scope and decision.** The surviving primes have density `≥exp(−O((log log X)²))` relative to primes on the stated interval. Even Vaughan's classical ES exceptional-set upper bound `≪X exp(−c(log X)^{2/3})` (`STATUS.md` §1A) leaves soluble examples. None of the preceding exclusions needs this comparison. F1 uses p-field slots, not specialization to squares; F2 the width and word exit are for four; F3 no strict-type transfer to composites; F4 no claim of a star zero or of excluding all marked words. The obstructed population is thin, not a prime-density model for ES failure. This exhausts the **binary** second-charge pivot as a universal way of forcing a new output. An argument using genuine odd-prime debt on both rows would still need to force that debt and its cancellation.
