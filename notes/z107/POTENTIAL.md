@@ -8,8 +8,8 @@ Label: PROVED (elementary debt lemma); CERTIFIED (finite tests by z93 divisor en
 Scope: A proposed descent at a fixed ordinary prime, not a proof of ES or an induction result. The source bank and its closure are restricted searches, not shown necessary for ES.
 Second attack: PROVED (elementary) the one-anchor switch pays exactly on singly marked positive words, including boundary words; a double mark supplies two distinct solutions. EVIDENCE on switch supply, not a proof.
 Third attack: PROVED (elementary; Dirichlet for infinitely many primes) a simultaneous two-donor cancellation can force an actual nonword payment unavailable to either row or their joint bank; CERTIFIED (z93 engine + Python, Opus R3 same-engine replay only) stronger separations at 21841. No general source theorem.
-Fourth attack: PROVED (rel. classical PNT in AP with Page term and Siegel) on infinitely many hard primes a width jump with arbitrary signed binary donor products has no nonword output, and even mixing chains at that level requires an already word-soluble level. Not an exclusion of general valuation mixing.
-Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8 onward none
+Fourth attack: PROVED (rel. classical PNT in AP with Page term, Siegel, Mertens, divisor bound, Bonferroni; Vaughan only for solubility control) on infinitely many hard primes a width jump with arbitrary signed binary donor products has no nonword output, and even mixing chains at that level requires an already word-soluble level. Not an exclusion of general valuation mixing.
+Review: §§1–2 cross-model (`ecd51077c:data/z107/xreview/REVIEW_POTENTIAL_OPUS.md`, ACCEPT on 03f9e83ef with link fix applied); §§3–5 cross-model (`6c169fb89:data/z107/xreview/REVIEW_POTENTIAL_R2_OPUS.md`, ACCEPT on f36f7b496; replay scopes in §5); §§6–7 cross-model (`1bb7d2e00:data/z107/xreview/REVIEW_POTENTIAL_R3_OPUS.md`, ACCEPT on 9a380d0d5); §§8–11 cross-model (`dbe3bbd95:data/z107/xreview/REVIEW_POTENTIAL_R4_OPUS.md`, ACCEPT on cf4dcefd0; dominant terms and structure checked, not every constant re-derived)
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -241,7 +241,7 @@ The primes can themselves be guaranteed soluble (using Vaughan only for this con
 
 Here are the prime properties we will arrange, writing `X<p≤2X`, `t=⌈64 log log X⌉`, `L=2^{t+1}` (local notation, logs natural). The construction works for every sufficiently large X, ineffectively.
 
-* `p≡1 mod L` and `p≡1 mod 840`.
+* `p≡1 mod lcm(L,840)`. Both conclusions apply only to the constructed thin set. In particular `ν₂(21841−1)=4` so the §6 example is outside these primes for large X.
 * Among **all** binary donor generators, up to inversion the only possible shapes are `2^i` with `0≤i≤2`, and `p·2^{±i}` with `0≤i≤t`.
 * For any primary chain, if `h|p·2^i−1` or `h|p−2^i` at `1≤i≤t`, then `h|2^i−1`.
 
