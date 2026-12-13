@@ -1,0 +1,4 @@
+Lucas + trial 4585020228792557975722911409 mod 840 289 K 1146255057198139493930727863 Kprime 1146255057198139493930747299
+level 43 projective 7 proper blocks incl. 1 7
+level 77787 projective 6 proper blocks incl. 1 17
+|R| 4 W 6 e 1188 affinity^2 required >= 1/12474 inflated mass forced 0
