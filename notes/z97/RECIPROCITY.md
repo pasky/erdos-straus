@@ -1,8 +1,9 @@
 ## §0
 Result: A sign-variation bound on relative cyclotomic traces forces an actual opposite pair from a signed divisor budget and a power reserve, even where total positivity fails. Label: PROVED (elementary tests; §4 rel. Lean-checked Dirichlet GRH, unrefereed, deduction not formalized); CERTIFIED (§5 panels, §2–3 exact examples, scope below)
-Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; at almost all these levels even the enlarged correction box misses for every signed subbudget. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary); EVIDENCE (§8 replay)
+Result (R1b): Four actual power reserves give a full-order paid direction at each large hard p not covered by the elementary exit; only in the `√p` and `p^{3/4}` bands, all but `o(T/(R log² T))` of the supplied levels miss every signed subbudget even at correction radii `48b` and `⌊p^.014⌋` respectively. Label: PROVED (supply relative to Lean-checked Dirichlet GRH, unrefereed, deduction not formalized, and the lower linear sieve; exception bounds and §8 turn bound elementary; comparison to supply inherits the supply inputs); CERTIFIED (§8 example)
+Result (R1c): In the log-power band a growing cluster with three disjoint negative prime marks per row still requires a genuine large split of the unmarked cofactor for **any** completion after 1/X. Label: PROVED (cluster rel. §6 GRH and linear sieve; split exception bound elementary)
 Scope: One prescribed p; no lower bound for successful levels; no general ES claim.
-Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); R1b none
+Review: §§1–5 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_OPUS.md`, `9d89beb1d`; R1–3 and O1–3 clarifications applied); §§6–8 cross-model (Opus `data/z97/xreview/REVIEW_RECIPROCITY_R1B_OPUS.md`, `7188c366b`; S1 and O1–3 clarifications applied); R1c none
 Triage: NULL
 STATUS delta: none
 
@@ -91,7 +92,7 @@ Relative to the §0 inputs, there are `≫ T/(R log² T)` primes `T<t≤2T` with
     t=3 mod 8,    (p/t)=−1,    R | X=(p+t)/4,
     each (r_i/t)=+1,    [r₁],…,[r₄] generate G=(ℤ/t)^×/{±1}.
 
-Moreover a **single** `r=∏ r_i^{w_i}`, `0≤w_i≤4`, generates G at each such level. Thus `D=X/R` has negative symbol; `H_0=τ(D)` and `D r^{⌊b/4⌋}|X`. This resolves the nonzero projection problem of §4 with an unbounded actual power budget. It does not bound c from above. Here X is odd, so this supply genuinely cannot be reused at numerator 8 by halving X.
+Moreover a **single** `r=∏ r_i^{w_i}`, `0≤w_i≤4`, generates G at each such level. Thus `D=X/R` has negative symbol; `H_0=τ(D)` and `D r^{⌊b/4⌋}|X`. This resolves the nonzero projection problem of §4 with an unbounded actual power budget. It does not bound c from above. Here X is odd, so this supply genuinely cannot be reused at numerator 8 by halving X. These bands are asymptotic only: even `b≥1` needs `T≥917301^100`, or `log p≥917301^{100/64}` in the smallest band, not an onset for the theorem itself.
 
 *Proof.* Sieve the primes t in the one reduced class `t≡−p (4R), t≡3 (8)` by odd prime divisors of `m=(t−1)/2`. No prime of R divides m: at 3 and 7 use the Mordell classes and at 11 and 19 use the elementary exit. Impose `(t/p)=−1`. For squarefree odd `d≤T^.45` prime to R, the log-weighted count with `d|m` is
 
@@ -129,7 +130,7 @@ All factored integers have polynomial size. The divisor bound and hyperbola coun
 
 All are positive, with at most `O(1+E/log p)` prime divisors above T. Summing over the pairs and w costs `p^{2/3+5·.014+o(1)}`, below `p^{.75·.99}`. Finally §3's polynomial argument ensures a projected ratio at wrapped distance at most c whenever `H_0>0`, independently of the valuation budget. Its sign forces (7.1) with vector some multiple of w of sup norm at most `c ‖w‖∞`. ∎
 
-**Scope.** These bounds do not show every supplied level fails; the entire expected polylog number of winners fits in the exceptions. No p-average. They show why just supplying a higher-order direction even with an honest, growing reserve cannot give a uniform small-variation proof on this progression. A multivariable polynomial in the same box cannot give positive correlation there either: expanding any monomial against the divisor polynomial and averaging over all characters picks exactly the projection in (7.1) for negative D. F1–4 remain as in §5, except the new parity choice in §6; the large-p supply and exception bounds make no finite claim about the panels.
+**Scope.** Since w=0 is included there is **no Type II pair at all** on a nonexceptional supplied power-band level. These bounds do not show every supplied level fails; an expected polylog number of winners (heuristic only) fits in the exceptions. No p-average. They show why just supplying a higher-order direction even with an honest, growing reserve cannot give a uniform small-variation proof on this progression. A multivariable polynomial in the same box cannot give positive correlation there either: expanding any monomial against the divisor polynomial and averaging over all characters picks exactly the projection in (7.1) for negative D. F1–4 remain as in §5, except the new parity choice in §6; the large-p supply and exception bounds make no finite claim about the panels.
 
 ## 8. Upper control and an actual simultaneous payment
 
@@ -141,7 +142,7 @@ More precisely one may count only roots of odd *combined* multiplicity on the op
 
 *Proof.* At `x=j/m` a fold changes the symmetric character sum by `(-1)^{ej}`; these changes cancel. Between successive nonzero samples with opposite signs the continuous product must have an odd-multiplicity zero. In each factor with `d>0` the interior roots are simple after removal and number `⌈(e+1)d⌉−⌈d⌉ = floor(e d)` since d is integral or half-integral. Endpoint zeros do not enter. This bounds c without enumerating the support `N_i` (though a small sum of distances can also make a direct signed combination easy). ∎
 
-**Selected test (EVIDENCE, single engine; same command as §5).** To test actual necessity of simultaneous axes at one fixed negative D, I searched `p=4AD−t` with the §6 bases, starting with small primes t having joint product A of full order and varying odd D, looking for a turn but no payment omitting any one axis. This is postselection, not a frequency assertion; the replay checks only the example. Take
+**Selected test (CERTIFIED, same command as §5; independent Opus replay, R1b review §4).** To test actual necessity of simultaneous axes at one fixed negative D, I searched `p=4AD−t` with the §6 bases, starting with small primes t having joint product A of full order and varying odd D, looking for a turn but no payment omitting any one axis. This is postselection, not a frequency assertion; the replay checks only the example. Take
 
     p=1776294679009 ≡ 529 mod 840,   t=227,    X=A D,
     A=917301,    D=484109=17·28477.
@@ -149,3 +150,69 @@ More precisely one may count only roots of odd *combined* multiplicity on the op
 Here `[A]` has order 113. Logs for 17 and 28477 are respectively 55 and 56 modulo sign; both fold, to `3/2,1/2`. Thus **one turn suffices**, paid by the four reserves together, each used once. Indeed `17 A + 28477 = 68822 t`. The 81 vectors in `[-1,1]^4` give only `(1,1,1,1)` and its reversal for (7.1) at this D. This is the box on `3,7,11²,19²`; it is not the unrestricted divisor box on the prime factors, nor is the pair asserted unique on this t. This checks the mechanism at b=1, **not** in the asymptotic band of §6.
 
 **Decision.** The problem is now selecting a rare level before knowing the signed pair. A further generator or a better sign interpolant cannot work on the bulk of either **power-scale** §6 band. But §6 actually supplies generators at `T=(log p)^64` with `R≍(log p)^.64` and `b≍log log p`; neither argument of §7 controls this band. There the unallocated part `X/R` can have far more divisors than t. The sharper next test would be to use its actual private factors to control the turn count at those levels, not assume a generic sign bound, or merely invert (7.1) to another divisor problem. No lower bound on the number of these factors is implied by the order sieve.
+
+## 9. R1c. Three negative private primes in each row
+
+**Attempt.** Force actual prime factors, including negative ones not accounted for by the reserve, and use only the two residues in a *single* opposite pair. In particular with two negative primes put in by hand at a negative level, a third negative prime must occur. Can the three negative marks cooperate with the original four axes and one entire remaining cofactor? This test dispenses with the generator requirement altogether. I keep `T=(log p)^64`, the same b,R and `t≡3 mod 8` as §6. I do **not** simultaneously require `m=(t−1)/2` rough or claim the projection theorem on the subfamily here.
+
+**Theorem (relative to the §6 GRH and linear-sieve inputs).** For every sufficiently large hard p there are `≫T/(R log⁴ T)` primes `T<t≤2T`, `(t/p)=−1`, with
+
+    X=(p+t)/4 = R q₁ q₂ W,    S=R q₁ q₂,
+    T^.065 < q₁ ≤ T^.067,   T^.068 < q₂ ≤ T^.070,
+    q₁,q₂ prime, (q₁/p)=(q₂/p)=−1,    every prime dividing W exceeds T^.14.
+
+Here both marked primes occur just once; `W` has negative symbol mod t, so at least one further prime q₃ to odd multiplicity has `(q₃/t)=(q₃/p)=−1`. We can require the §10 conclusion on **every one** of these rows, and then extract `≫T^.055/log⁴ T` rows in one interval of length `T^.065` with all `X/R` pairwise coprime. This is privacy within the selected cluster, **not** a claim that the marked factors exceed T or occur in no other row of the dyadic interval.
+
+*Proof.* First sum over candidate q₁,q₂. In each band the negative primes have reciprocal sum bounded below by a positive constant. Indeed the GRH log-weighted prime sum with χ_p twist has error `O(√y log² p)` up to y, uniformly `o(y)` for `y≥T^.065` since `2/64<.065/2`. Apply partial summation (or use dyadic intervals) and PNT. For each pair choose the one class
+
+    p+t ≡ 4 R q₁ q₂ mod 8 R rad(R) q₁ q₂.
+
+It is reduced, imposes `t≡3 (8)` and makes W coprime to `2R`. As in §6 count primes t with `(t/p)=−1`, sieving W by primes up to `T^.14` except those of `2R q₁ q₂`. For squarefree d composed of these sieving primes the condition `d|W` is one additional reduced class `t≡−p (d)`. Log-weighted main term and error are
+
+    T / (2 φ(8 R rad(R) q₁ q₂) φ(d)) + O(√T log² p).
+
+Use the lower linear sieve at level `T^.30`, `s=.30/.14>2`. The local densities `1/(ℓ−1)` have dimension one uniformly, since deleting the two moving primes changes the product only by bounded factors tending to 1 (and only reduces dimension upper products). The error `O(T^{.80+2/64})` per pair is negligible even against `T/(R q₁ q₂ log T) ≫ T^.85/log T`. Removing the log weight and summing yields `≫T/(R log² T)` incidences.
+
+For the multiplicity M(t) of pairs, `Σ_t M(t)²≪ T/R`. Indeed after dropping the signs, sieving and primality of t, a pair of pairs with lcm L of the four marks costs `O(T/(RL)+1)` rows by CRT. The reciprocal lcm sum is bounded by Mertens on the two bands (separate repetitions), and the unit errors sum to `O(T^.28)`. Cauchy gives the asserted row count. Exclude every t with `R q²|X` for any q in either band: by CRT there are `O(T^{1−.065}/R+T^.070)` such rows. This finishes the roughness condition including the two marks. Reciprocity gives `(q/t)=(−t/q)=(p/q)=(q/p)` on each odd prime factor of X, and `R` is positive in symbol by §6. Consequently W has the asserted negative factor. Finally use partition into intervals and `gcd(X_t,X_{t′}) | t−t′` for the privacy assertion. ∎
+
+## 10. Trying to pay with that same cofactor
+
+**Split theorem (elementary exception count).** At all but `o(T/(R log⁴ T))` rows of §9, simultaneously for every permitted choice of the marks, the following is necessary for any completion of `4/p` after `1/X`. There must exist positive integers `a,b′,u,v,h`, `δ∈{0,1}`, with
+
+    a b′ | S,    h u v=W,     a u + b′ p^δ v ≡ 0 mod t,
+    min(hu,hv,uv) > T^.82.
+
+In particular no use of **one opaque W** plus any selection of the reserves and q₁,q₂, even with p itself, can suffice. The second largest of h,u,v must exceed `T^.41`. If W is prime this is impossible. The sizes are necessary for the prime band in §9, not for arbitrary t.
+
+*Proof.* The remainder is `t/(pX)`. For coprime t and pX the two-unit-fraction criterion gives opposite divisors of pX mod t with product dividing pX (`notes/z84/SUMPROD_EXPAND.md` §1). Indeed `(ty−pX)(tz−pX)=(pX)²`; dividing the first factor by pX gives a reduced ratio with numerator and denominator of product dividing pX. Assign p, if used, to the second side and separate the full S-part using coprimality with W. This gives the first line. It is also sufficient: for `A=a u, B=b′p^δ v`, use `y=(pX)/(AB)·((A+B)/t)·A` and likewise z with B.
+
+For the second line fix the two marks, a,b′,δ. Use the actual equation `4S h u v=p+t`. According to which two variables have small product, t must divide, respectively,
+
+    hu:   4 S a h u² + b′ p^{δ+1},
+    hv:   a p + 4 S b′ p^δ h v²,
+    uv:   a u + b′ p^δ v.
+
+All are positive, with log `O(log p)` for pair product at most `T^.82`. Therefore the number of t is at most
+
+    T^{.14} · T^{o(1)} · O(T^.82 log T) · O(log p/log T)
+      ≤ T^{.96+1/64+o(1)},
+
+using the two bands, the divisor bound on S, the hyperbola count and the distinct large prime divisors of each integer. This is negligible as claimed. ∎
+
+**Where the argument stops.** On this cluster q₃ exists but might itself be all of W. Treating q₃ as a separate slot makes the problem finding another sufficiently large part and an **exact** congruence with these factors. Even if W has two such parts, size alone does not give the second line's target residue. Neither a uniform upper nor a uniform lower bound for the number of successful levels follows from the estimate on unsplit hits. F1–4: the prime marks use actual negative input signs absent at odd squares, the levels preclude halving X, no extension to composite n is used and no finite exception panel is covered by the asymptotic. The prime sums are over auxiliary marks and levels at the one p, not an exceptional-set estimate over p.
+
+## 11. Proposed pivot, not another projection
+
+A hypothetical failure has primitive Gaussian representations `Nβ₁=p+1, Nβ₂=4p+1`: a prime `q≡3 mod 4` dividing either number already gives a star hit (endpoint u=1 or middle C=1, respectively). In the hard class also write `Nα=p`. The pure supports are sterile; compare `Z73_PROBE_FORCING.md` §1, `Z69_MINE.md` §4.3. Try **mixed** norm frames with prescribed linear combination `n=u+2v`. If `β₂ conjugate(β₁)=U+iV` and `a=2p+1−U`, direct norm expansion gives
+
+    N(uβ₁+vβ₂) = p n² + (u+v)² − 2a u v,
+    V² = (4a+1)p − a(a−2).
+
+An odd q coprime to p dividing V gives a prescribed rational residue of p when `gcd(q,4a+1)=1`. Test whether positive f,b can be found with `q|pf+b` and `4fb|q+1` (Type II, `notes/z84/GEOM_LATTICE.md` §2). This requires the **entire** second divisibility, not a short vector. V itself is too small a menu: already at the star zero p=409, the nonnegative coordinates of all β₁ up to permutation are (7,19),(11,17); for β₂ they are (26,31). Thus `|V|∈{101,241,277,407,711,771,783,813}`. The eligible q are `3,11,27,79,87,271,407,711,771,783`; for each, every `f|(q+1)/4` gives `f·(−409f mod q)>(q+1)/4` (least positive residue; reproducible by the elementary loop below).
+
+```
+for q in (3,11,27,79,87,271,407,711,771,783):
+    m = (q+1)//4
+    assert all(f*((-409*f)%q)>m for f in range(1,m+1) if m%f==0)
+```
+ More generally the challenge is to make the mixed coordinates vary freely without losing their arithmetic link to p. One way to attempt this is to let the two columns undergo different denominator-cleared rational rotations with integrality in the *combination*, not separately. Fixed finite representations, fixed Pell menus and unbounded unit multiplication without an in-height output would not solve this. This pivot is preliminary, with no transfer from the sign-turn results.
