@@ -1,7 +1,7 @@
 ## §0
-Result: At fixed least nonresidue 73 there are soluble primes with arbitrarily many strict opposite-sign records before any payment; at 2521 lifting restores payment but no paid record admits a signed ratio donor. Label: PROVED (analytic assertion relative to §3 inputs); EVIDENCE (finite tests, §2).
+Result: At fixed least nonresidue 73 there are soluble primes with arbitrarily many strict opposite-sign records before any payment; at 2521 lifting restores payment but no paid record admits a signed ratio donor. Label: PROVED (analytic assertion relative to §3 inputs); CERTIFIED (finite tests, §2, independent Python and C enumerations).
 Scope: A test of an unbounded Type I search. Not an exclusion of eventual payment along the records, and not an ES counterexample.
-Review: pending.
+Review: cross-model, `data/z99/xreview/REVIEW_RECORDS_OPUS.md` at ce4536ca6 (accept with minor fixes, applied).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -21,13 +21,13 @@ Indeed put `g=gcd(x,y), a=x/g, h=y/g, b=n/g, D=dg`. Then `b=4Dah−p(a+h)` is pr
 
     e=(a+h)/b,    E=D/b,    4Eah=pe+1.
 
-Thus e≡3 (4) and `(ah/p)=(ah/e)=(−a²/e)=−1`. The transfer is quadratic reciprocity using `pe≡−1 mod 4ah` (including mod 8 when ah is even). In particular χ(xy)=−1. For fixed coprime a,h the remainder formula of the cited test is recovered: `b=ah−(p mod a)h−(p mod h)a`. Indeed b plus the two remainder terms is a multiple of ah, positive and <2ah because `b≤(a+h)/3`.
+Thus e≡3 (4) and `(ah/p)=(ah/e)=(−a²/e)=−1`. The transfer is quadratic reciprocity using `pe≡−1 mod 4ah` (including mod 8 when ah is even). In particular χ(xy)=−1. At payment, for fixed coprime a,h the remainder formula of the cited test is recovered: `b=ah−(p mod a)h−(p mod h)a`. Indeed b plus the two remainder terms is a multiple of ah, positive and <2ah because `b≤(a+h)/3`.
 
 In the notation of `SIGNS` the output is `E(ab,bh,pah)` with `j=4Eab−p>0, jh=pa+b`. The exact test for the signed Type I input preserving the last ratio with this marking is
 
     k | pa+b,   0<k<p,   k≡p mod 4ab.                                (1)
 
-In fact `u=(p−k)/(4ab), t=(pa+b)/k` give the donor `u(ab,−bt,−pat)`. This is the reduced ratio since gcd(a,b)=1 and p∤b. Interchanging a,h tests the other marking. The I→II route of `SIGNS` §8 is not tested by (1).
+In fact `u=(p−k)/(4ab), t=(pa+b)/k` give the donor `u(ab,−bt,−pat)`. This is the reduced ratio since gcd(a,b)=1 and p∤b. Interchanging a,h tests the other marking. As II→I is impossible by `SIGNS` §8, this exhausts two-negative ratio donors for these Type I outputs.
 
 ## 2. Two heights, two answers
 
@@ -35,7 +35,7 @@ For each budget Y minimize G over all opposite-sign pairs with y≤Y **before** 
 
 **Finite enumeration proof.** At fixed d,x with 4dx>p only the first eligible `y≥max(x,⌊px/(4dx−p)⌋+1)` can be a record: increasing y increases the gap. It exists since the two Legendre classes recur. Necessarily x>p/(4d). For x>p/(2d), take x₀=⌊p/(2d)⌋+1; this is a unit <p. If x>x₀, replace x by x₀ and y by the first integer ≥x₀ with opposite sign to x₀. It is at most y since the original x,y already have both signs, and the gap decreases strictly while staying positive. Finally d>⌊p/2⌋+1 loses to that smaller lift at the same x,y. Thus sorting the enumerated minima by y, then G, suffices, even though neither y nor d was initially bounded.
 
-**Replay** (one exact integer/Fraction engine; all cited totals include ties):
+**Replay** (author Python first-eligible-y engine, exact Fraction; independent Opus C full-pair scan with a separate tail bound and brute-force donor check, `data/z99/xreview/REVIEW_RECORDS_OPUS.md` §2; all totals include ties):
 
 ```
 (ulimit -v 1100000; timeout 14 uv run --offline --no-project python scripts/z99_records.py)
@@ -60,7 +60,7 @@ Take the profinite point π equal to 1 off r=73, nonsquare at r, through which n
 
 Thus `p≥(ℓ−1)/3>H`, `log p≪H`, and the least nonresidue is r by reciprocity. Type I holds: take `a=1,h=ℓ,e=3,b=(ℓ+1)/3,E=(3p+1)/(4ℓ)`, so `4Eah=pe+1` and `a+h=be`. These give the triple in §1 (E,b prime to p for large H: E<p, and p|ℓ+1 would imply `ℓ+1=jp` with `1≤j≤3`, so `ℓ | j(3p+1)=3(ℓ+1)+j`, impossible).
 
-If y≤H paid, then §1 gives `4ah|pe+1`. Since `4ah|4M²`, the same divisibility would hold on a whole progression through π. The triple `E(ab,bh,Pah)` with `E=(Pe+1)/(4ah)` and fixed a,b,h is polynomial in the variable P on that progression and works identically, a contradiction. This excludes every payment in the range independently of the size of d.
+If y≤H paid, then §1 gives `4ah|pe+1`. Since `4ah|4M²`, the same divisibility would hold on a whole progression through π. The triple `E(ab,bh,Pah)` with `E=(Pe+1)/(4ah)` and fixed a,b,h is polynomial in the variable P on that progression and works identically, a contradiction. This excludes every payment in the range independently of the size of d. Only the **construction** of `WILD` §4 is used, not its Part B: the last denominator `P(eP+1)/4` is precisely of the excluded single-coordinate shape, but here all three denominators are polynomials.
 
 **But the minimum keeps improving.** For every sufficiently large Y≤H choose the largest odd k with `r^(2k)≤Y`. Choose `1≤s≤r^k` with `3s≡1−p mod r^k`, so r∤s. Set `x=1,y=s r^k`. Then χ(y)=−1, since p≡1 mod 4s and k is odd. Also
 
@@ -68,4 +68,4 @@ If y≤H paid, then §1 gives `4ah|pe+1`. Since `4ah|4M²`, the same divisibilit
 
 Indeed this holds mod r^k, and mod 4s since r≡1 (4). Therefore `d=(p+(p+3s−1)/y)/4` is integral, positive and <p. Its gap is `(3s−1)/y≤3/r^k<3r²/√Y`. On the other hand every positive gap is ≥1/Y². Thus the minimum drops strictly from Y to `⌈16 r⁴ Y⁴⌉` whenever the latter is still in range. Starting at a sufficiently large constant, we can iterate `≫log log H` times (logarithms grow at most by a fixed factor per step). Restricting to `Y≤c log p≤H` proves the assertion. This argument makes actual records, not just many close pairs with no control of their order.
 
-**Decision and screens.** The live question is whether at least one all-d record, not necessarily early, forces `b|D` at every hard p. A successful universal lemma would give ordinary ES via Type I only. A single prime with no paid record would kill that lemma, not ES. No estimate here forces divisibility; a strategy based on a fixed number of initial records, even at fixed least nonresidue, should pivot. F1: the opposite-sign test is empty on units with square Jacobi input. F2: changing 4 to 8 changes the lifts and (1); no 8/131, 8/241 or C-even claim. F3: primitive divisibility and sign arguments use primality, not a transfer at 4545. F4: 409 pays outside the (★) line, 2521 and 3361 show why different restrictions must not be conflated.
+**Decision and screens.** The live question is whether at least one all-d record, not necessarily early, forces `b|D` at every hard p. A successful universal lemma would give ordinary ES via Type I only. A single prime with no paid record would kill that lemma, not ES. No estimate here forces divisibility; a strategy based on a fixed number of initial records, even at fixed least nonresidue, should pivot. F1: at an odd square in place of p the Jacobi symbol is +1 on every unit, so there is no opposite-sign pair. F2: changing 4 to 8 changes the lifts and (1); no 8/131, 8/241 or C-even claim. F3: primitive divisibility and sign arguments use primality, not a transfer at 4545. F4: 409 is a (★) zero but pays via Type I, 2521 and 3361 show why different restrictions must not be conflated.
