@@ -2,7 +2,7 @@
 Result: At every sufficiently large hard prime separately, at each scale `p^.95 ≤ H ≤ p^.9999`, a balanced opposite-sign pair can realize a prescribed factor D (any even `D≤p^.001`) of the second simultaneous label, with the whole first label met and at most four distinct rough primes left to test; for `D≤exp(.001√log p)` their separate quadratic tests can all be met. Label: PROVED rel. Dirichlet GRH as in STATUS §1B (Lean checks reported, unrefereed), Weil–Estermann, Mertens and the dimension-one linear sieve; §4 also Shiu. EVIDENCE (finite tests).
 Scope: Partial determinant-one labels, not a payment, not a bound for the least ES witness, not ES at arbitrary primes. No sign distribution conjecture for the carry.
 Result (R1b): From two actual unpaid primes on balanced rows (relaxed to ≤9 primes), one can build a new unbalanced row with three remaining primes and pay the two old places successively on that row, with the same y and separate quadratic signs; almost all constructed y have no final determinant-one repair even by unrestricted refactorization. Label: PROVED rel. same inputs (§8 elementary); EVIDENCE (finite tests).
-Review: cross-model §§1–4 at `54485b049` (`data/z106/xreview/REVIEW_PACKET_OPUS.md`, `d120ebec3`, accepts with required finite filter fix F1; corrected `y≡2 mod 16` run below also replayed by reviewer). §§5–8 none.
+Review: cross-model §§1–4 at `54485b049` (`data/z106/xreview/REVIEW_PACKET_OPUS.md`, `d120ebec3`, accepts with required finite filter fix F1; corrected `y≡2 mod 16` run below also replayed by reviewer). §§5–8 at `daeecb3ca` accepted by Opus (`data/z106/xreview/REVIEW_PACKET_R1B_OPUS.md`, `3e15e1a4e`, F1 verified).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -187,7 +187,7 @@ For **every** positive lift `K≡−p mod 4E`, `4E≤K≤8E p^.015`, one can bui
 
 Among these three primes the exact label `k_i≡−p mod r` holds **precisely** at the first i primes in the displayed order. Thus on the **new** y we can pay two places without changing the product, changing the sign requirement or introducing a new unpaid prime at either step. This does **not** operate on an arbitrary initial y: it transfers the two actual primes and the inherited D, not the other factors of the balanced rows. It is now essential to allow unbalanced pairs. They remain valid determinant-one candidates: the identity of §1 does not require `x<p` to give the three positive integral denominators.
 
-**Proof.** Put `c=1+4D`, `b=1+4Dℓ₁ m` with `m∈{1,2,3}` chosen so that `b mod ℓ₂` is neither 0 nor ±1. The three values are distinct and none is 1. Define
+**Proof.** The estimates here use only that the two primes are distinct in `[R,2R]`; §6 separately ensures they can be taken from actual unpaid rows. Put `c=1+4D`, `b=1+4Dℓ₁ m` with `m∈{1,2,3}` chosen so that `b mod ℓ₂` is neither 0 nor ±1. The three values are distinct and none is 1. Define
 
     k₀=c²K,      k₁=b²K,      k₂=K,      Q=c² b² K.
 
@@ -221,7 +221,7 @@ In fact the test is exact since `4X≡p mod j`; for II it comes from splitting `
 
 For fixed v, enumerate `p^o(1)` choices of `a,b,s₀` and divisors of this **positive** integer; j determines u. Thus across the entire range there are at most `p^(.1921+o(1))` successful such primes u for either type combined, without invoking an average over p.
 
-With no II exits at the old primes, at least `p^.408−p^(.308+o(1))` rows per K carry both exact transfers yet admit **neither** a higher II lift at any of their three primes **nor** any (B) at that y. Even a Type I exit at a slot divisible by u in this range is excluded on the retained rows. This is an implication under the stated old-prime misses, not an assertion that those misses hold at any given large p. It does not exclude all charges >1, another y, or an exit at unrelated slots.
+With no II exits at the old primes, at least `p^.408−p^(.308+o(1))` rows per K carry both exact transfers yet admit **neither** a higher II lift at any of their three primes **nor** any (B) at that y. Even a Type I exit at a slot divisible by u in this range is excluded on the retained rows: subtract the additional `p^(.1921+o(1))` exceptional primes u for either slot test, absorbed by `p^(.308+o(1))` above. This is an implication under the stated old-prime misses, not an assertion that those misses hold at any given large p. It does not exclude all charges >1, another y, or an exit at unrelated slots.
 
 **Residual test.** At the terminal K allow u to vary, without requiring primality or the three-move construction. Put `C=(p+K)/(4E)`. There is a (B) hit with `y=Eu`, `kx=py+1` at `k=K` iff
 
