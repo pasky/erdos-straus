@@ -1,7 +1,7 @@
 ## §0
-Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Gap 8 finds the ordinary Type II (e,f)=(1,2) solution at 5569 by forward search, not a supply mechanism for all hard primes. The separate complementary split pays 3361; §8's forced first roundings at large p can pay at most O(X^{3/4+o(1)}) primes ≤X. §10 forces a prime scale at every large hard p with a prescribed growing divisor of the Type I modulus paid. Separately §12 forces the remaining cofactor to be one split prime, not the required root there. §§14–15: even fully moving W gives a density-zero exact target for Q equal to the least nonresidue times a bounded multiplier; with Q polylogarithmic the prime-W release and simultaneous L,P primality are also density-zero. §15.1 gives a root-list entropy threshold even with specified input-dependent choices. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 relative to Burgess and `notes/z96/CONV.md` (8.1), Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); PROVED (rel. §§10,12 inputs including Dirichlet GRH, unrefereed, not formalized; §11 elementary given Q, exponent .008 unconditional by Burgess–Vinogradov; quarter exponent at every large hard p only rel. Dirichlet GRH here); PROVED (rel. Selberg 3/16, spherical spectral theory, reduction, Siegel–Walfisz and Brun–Titchmarsh for §§14–15); EVIDENCE (other finite tests)
+Result: A difference of two products paying an auxiliary determinant can be converted to an integral triple by splitting both coefficients across the summands; the exact last test on the leftover factors is two independent square divisibilities. Fully crossed solutions with independently prescribed payments on the two sides can coexist in any reduced hard progression; §6 normalizes the arbitrary common-divisor extension and gives a hard-prime miss at 5569. Gap 8 finds the ordinary Type II (e,f)=(1,2) solution at 5569 by forward search, not a supply mechanism for all hard primes. §18 constructs central factors with an adaptive label and a growing part of the actual residue paid, not the whole residue. The separate complementary split pays 3361; §8's forced first roundings at large p can pay at most O(X^{3/4+o(1)}) primes ≤X. §10 forces a prime scale at every large hard p with a prescribed growing divisor of the Type I modulus paid. Separately §12 forces the remaining cofactor to be one split prime, not the required root there. §§14–15: even fully moving W gives a density-zero exact target for Q equal to the least nonresidue times a bounded multiplier; with Q polylogarithmic the prime-W release and simultaneous L,P primality are also density-zero. §15.1 gives a root-list entropy threshold even with specified input-dependent choices. Label: PROVED (elementary; §4 also relative to Dirichlet, §8 relative to Burgess and `notes/z96/CONV.md` (8.1), Type II dictionary as in `notes/z84/GEOM_LATTICE.md` §2); CERTIFIED (§6 gap-four miss at 5569, two independent engines); PROVED (rel. §§10,12 inputs including Dirichlet GRH, unrefereed, not formalized; §11 elementary given Q, exponent .008 unconditional by Burgess–Vinogradov; quarter exponent at every large hard p only rel. Dirichlet GRH here); PROVED (rel. Selberg 3/16, spherical spectral theory, reduction, Siegel–Walfisz and Brun–Titchmarsh for §§14–15); PROVED (§§17–18 algebra, §18 prime supply relative to Dirichlet GRH); EVIDENCE (other finite tests)
 Scope: Sufficient construction at fixed input, not a proof of supply at every prime, not an implication from Chen or Goldbach.
-Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); Opus §§7–8 at f55a99f56 (`e9afaf547:data/z104/xreview/REVIEW_COMPLEMENT_R1B_OPUS.md`, three required scope fixes applied; §7 counts single engine); Opus §§9–12 at bfd511349 (`b761c0ce6:data/z104/xreview/REVIEW_COMPLEMENT_R1C_OPUS.md`, §12 typo corrected); none §§13ff
+Review: cross-model Opus §§1–6 at dd7b62d53 (`45c3bc9ae:data/z104/xreview/REVIEW_COMPLEMENT_OPUS.md`, optional clarity edits applied); Opus §§7–8 at f55a99f56 (`e9afaf547:data/z104/xreview/REVIEW_COMPLEMENT_R1B_OPUS.md`, three required scope fixes applied; §7 counts single engine); Opus §§9–12 at bfd511349 (`b761c0ce6:data/z104/xreview/REVIEW_COMPLEMENT_R1C_OPUS.md`, §12 typo corrected); Opus §§13–16 at 2f48e90ca (`f0a738223:data/z104/xreview/REVIEW_COMPLEMENT_R2_OPUS.md`, log-power and W range clarified); none §§17–18
 Triage: METHOD-CX (§§14–15 proposed BARRIER-SCOPED)
 STATUS delta: none
 
@@ -367,7 +367,7 @@ Drop **all** restrictions on W, P, L, primality of either scale, roughness, pres
 
     ≪ X (log X)^{−1−min{b log b−b+1−γ, 2−b+b log(b/2)}+o(1)}.   (13)
 
-Thus every γ<2 log 2−1 works for some power saving. For **any** Q in 1≤Q≤(log X)^{o(1)}, allowing all choices simultaneously, the saving beyond primes is
+Thus every γ<2 log 2−1 works for some log-power saving. For **any** Q in 1≤Q≤(log X)^{o(1)}, allowing all choices simultaneously, the saving beyond primes is
 
     δ = 1−(1+log log 2)/log 2 = .08607…,
 
@@ -424,7 +424,7 @@ For detail, majorize the product by its inclusion-exclusion expansion through th
 
 **Further upper bounds (PROVED relative to §14 inputs).** Return to §12 with P prime. Allow **every** odd squarefree Q≤log^A X for any fixed A>0. Drop the angular arc test save the original L interval; keep Δ=1, W≤p^.02. The count of primes X<p≤2X with even one exact row is
 
-* ≤X/(log X)^{2−o(1)} when W ranges over any **one dyadic band** per Q (all roots), or all primes, or **when L is also required prime** even with all W;
+* ≤X/(log X)^{2−o(1)} when W ranges over any **one dyadic band** per Q (all roots), or all primes W≤p^.02, or **when L is also required prime** even with all W;
 * ≤X/(log X)^{3/2−o(1)} when W is arbitrary but one root per (Q,W) is specified independently of p.
 
 These are upper bounds for the whole input set, not just for p in the six classes. In particular switching between the two P-roots and choosing W from all primes in §11.1 cannot provide universal coverage. This does **not** preclude a row for each hard prime if Q, W and the prescribed roots all vary unrestrictedly and L can be composite.
@@ -479,3 +479,82 @@ For reproducibility the forward check takes p,Q,W, tries P≡5 mod 8 between 3^4
 Thus K|((d+p)/2)²+Q; conversely a divisor d of p²+4Q already satisfying the residue and interval tests fixes K by this identity. In particular at every ℓ|W (ℓ odd) the root of −Q is read off from (d+p)/2. This suggests choosing the *factorization* of d first, rather than a menu of predicted roots at W. It is an alignment rule, not a way to force such a d.
 
 **Decision / checkpoint.** Neither sign-selection nor better control on a fixed list of prime scales is the next lever. The survivor count is not a lower bound for (11). The arithmetic price is now visible even with all W for the least-negative choice. Remaining scope: adaptive Q beyond the small range of (13), many scales of composite W with all roots, and no primality on L. In that scope one would have to exploit the *actual* prime factors of p²+4Q, for instance by selecting Q after detecting a large structured divisor of this integer. A precise first screen: are there even enough prime factors to evade the high tail in §14 simultaneously with a central factor pair and the correct residue? Nothing here forces a hit at every p. F1–4: the positive and signed controls are separate (§10); the upper bounds concern only a Type I restriction at numerator 4 and use a prime sieve on inputs, not a transfer to squares, 8/p, composites or the restricted zero families. B6: only the **exclusion of a universal method** uses averages over p.
+
+## 17. R2b: choose the label after the first factor, through a positive additive representation
+
+Instead of trying prime scales, generate the two structured central factors together. Use **positive summands** at the fixed target
+
+    p = m a d + n b c,   h=bd−ac>0,
+    D = m d² + n c²,   E = m a² + n b².                           (17)
+
+Then DE=p²+mn h². This is a diagonal quadratic form on two columns; no orbit action or rotation is used. D/p is a weighted mean of d/a and c/b. Take 1/3<D/p<1/2 for the challenge (a wider band than §12). Require 4|mn, Q=mn/4 and
+
+    n h | a+d,   m h | b+c.                                      (18)
+
+Writing v=(a+d)/(nh), u=(b+c)/(mh), x=av+bu and y=dv+cu gives
+
+    p+D=4Q h y,  p+E=4Q h x,  4Qxy=p(x+y)/h+1.
+
+The last identity follows by multiplying the first two, using DE−p²=4Qh². Hence the denominators Qhx,Qhy,pQxy are integral and pay 4/p. This is the Type I normalization; h=1 gives exactly the central/residue test of §13, with Q adaptive and not necessarily squarefree or odd. For h>1 the residue is modulo 4Qh, **not** 4Qh²; the square factor is accounted for in the final denominator. No claim that every central point admits this diagonal construction.
+
+**Forward generation.** At p choose a,m first, then select n among the actual divisors of p+m a². Thus the product label Q is not prescribed before detecting this factor. For a given b one needs m|p+n b². The rest can be done without factoring p²+4Qh²: require
+
+    b n v−a m u=1,   H=(p+m a²+n b²)/(mn),   x=av+bu | H.       (19)
+
+Indeed the first equation follows from (18) and bd−ac=h. The divisibilities hold since p+m a²=m a(a+d)+n b c, and likewise on the other side. Then H=h x. Conversely, put h=H/x, d=nhv−a, c=mhu−b. If c,d are positive these give (17)–(18) exactly. Thus (19) is an actual last price, not just a label sign or root. The test for v runs one class modulo am, and only after the sum x is formed do we learn h.
+
+**Pressure.** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z104_complement_adapt.py`. This loop is exhaustive for (17)–(18) in this band at the displayed prime inputs. Indeed c/b<D/p<d/a gives b≥3, a²<3p/m. Since h≤a+d, (b−1)d≤a(c+1), giving d≤a and b<4+3c. Hence b≤4+√(3p/n), m≤b+c<3b/2, n≤2a, v≤2a/n. The determinant condition in (19) forces (ma,nb)=1. These cover the loop bounds; m≡2 mod 4 is impossible by 4|mn and coprimality. Single-engine EVIDENCE:
+
+* At p=56809, (a,b,c,d)=(49,32,15,23), (m,n)=(47,8) gives h=1, Q=94, D=26663, E=121039. At p=13441, (38,47,21,17), (4,11) gives h=1 and Q=11. At 38329, (49,47,22,23), (23,12) gives h=3, Q=69 and denominators 30015,14076,26076751860. These examples were selected by producing candidate inputs first, then replayed by the forward loop; they show compatibility, not prevalence.
+* No hit at 3361,5569,9601,35809 or 169369. At the last there is even an exact §16 hit, so the diagonal restriction is substantive. This is not a miss of the general central-factor test.
+
+## 18. Force centrality at the fixed input, then select Q
+
+**Different order of construction.** In (17) take m=4,h=1. Choose coprime odd b,c with b+c=4u and 3/7<c/b<12/25. First generate the large structured divisor pair, setting the *full* label only by the leftover:
+
+    bd−ac=1,   n=(p−4ad)/(bc)>0 integral,
+    D=4d²+n c²=(cp+4d)/b,    E=4a²+n b²=(bp−4a)/c,
+    Q=(DE−p²)/4=n.                                               (20)
+
+In particular the label can be recovered **after** the factors. One can first generate D,E directly by these two linear expressions on the Bezout line. The selected label divides p+4a² iff n|a+d since p+4a²=4a(a+d)+n bc and (n,4a)=1 when n<p (n is odd). The last price is not the primality of a complementary factor. Exactly,
+
+    4n | p+D   iff   n | a+d.                                    (21)
+
+Indeed p+D=4d(a+d)+n c(b+c), and (n,d)=1 by p prime. Similarly for E. Payment gives §17 with h=1. The mod-4 part already works, since n≡3 mod 4 by p≡1 mod 4, bc≡−1 mod 4. On the positive side there is no appeal to a signed factor pair, no summation over p, and no use of a pre-existing triple.
+
+**Forced step (PROVED relative to Dirichlet GRH for choosing g, elementary once given).** At every sufficiently large hard prime p, let g∈[p^.01,2p^.01] be any prime ≡3 mod 4 with (g/p)=−1. Such a prime exists by the GRH prime number theorem with Dirichlet characters: the indicator on primes away from 2p is (1−χ₄)(1−χ_p)/4, all three nonprincipal sums have square-root times log² error, and the interval has length p^.01. The same unrefereed input as §10. Since (−p/g)=1 we can select g<u<2g with
+
+    4p u²+1≡0 mod g.
+
+Choose 6u/5<c< 5u/4 prime to 4u with neither c nor b=4u−c divisible by g. This gives the indicated ratio; there are ≫u^{1−o(1)} choices by inclusion-exclusion (error 2^{ω(4u)} and at most two further deletions). The relation bd−ac=1 has an integral line a=a₀+bt, d=d₀+ct, starting with 0<a₀<b, 0<d₀≤c. The following three conditions each select one class:
+
+    p≡4ad mod b,  p≡4ad mod c,  a+d≡0 mod g.                     (22)
+
+Modulo b, a is a unit and d moves with unit step, and conversely modulo c; b+c=4u is a unit modulo g. In the last class d≡1/(4u), a≡−1/(4u) mod g, so **also** p≡4ad mod g. Thus choose t in the unique class mod bcg immediately below the positive real root of 4ad=p. The real root is ≍√p/u and the step is O(u²g), so a,d are positive and comparable to √p. The derivative of 4ad at the root is O(u√p). Consequently
+
+    g | n,   g | a+d,    g≤n≪u g √p,     4g | p+D, p+E,
+    3/7 < D/p < 12/25 + o(1),    DE=p²+4n.
+
+In particular the factors are central, n is genuinely outside the log-power restriction, and *all* residue tests on the selected negative-symbol g are paid. We do not know that the remaining n/g is a quadratic residue at p, let alone that it divides (a+d)/g. The use of g≡3 and the negative symbol fails on square inputs; (22) itself does not imply the mod-8 price. For F3 no composite extension is claimed; §17 gives F4 controls and §16 the signed comparison.
+
+**Why only one lift matters.** Move back one full step J=bcg along that line. If a−bJ,d−cJ remain positive, n increases by
+
+    4J[ac+bd−bcJ]/(bc) ≥ 4g max(ac,bd) > a+d.
+
+Earlier positive representatives have even larger n and smaller a+d. Thus for each b,c the chosen t is the only one with a chance of payment. Even if one does *not* prepay g, use the same test with step bc instead. This is a genuine inexpensive forward sieve for (20), not a density lower bound. It also exposes a substantial height gap: the scale u g √p above exceeds even the necessary bound a+d by a growing factor.
+
+**Exact complementary check.** Put T=bd+ac. Then
+
+    pbc+1=T²+n (bc)²,      2bc(a+d)=(b+c)T+c−b.
+
+The first follows from (bd−ac)²=1. In particular every prime factor of n already splits the displayed square test, but (21) needs the particular additive lift. For instance when (n,bc)=1 it requires (b+c)T≡b−c mod n, with the sign fixed. Squaring shows n|4p u²+1 is necessary in this coprime case (indeed (b+c)²(pbc+1)−(b−c)²=4bc(4p u²+1)). This explains the choice of g in (22); it is selected on the *correct* side of the sign. No implication back from the squared condition is used. Even without (n,bc)=1, expansion gives
+
+    4p u²+1 = (a+d)(b²d+c²a)+4u² n bc
+
+using (bd−ac)²=1. The factor (a+d), not the union of the two, must carry the residual n/g after removing the prepaid g.
+
+**Actual payment and limits.** The same replay's `prepaid` loop imposes (22) first and uses the sole candidate t. In fact (bd+ac)²<pbc+1 determines the cutoff exactly. At 13441 the choice g=11 gives n=11. At the hard prime 709024801 the loop recovers g=19, u=33, b=91, c=41, a=19818, d=8929, then **n=323=19·17**, (a+d)/n=89. Both the prepaid and the unprescribed factor pay, giving (570678015,257118982,322095150597722907240510). EVIDENCE: selected by reversing (18) then checked forward without n or any answer supplied; g here is not restricted to the asymptotic interval.
+
+**Effort assessment (elementary).** Despite this gain, (22) with a power-sized g cannot itself carry another universal forcing step. For any fixed δ>0, at X<p≤2X even the whole h=1 construction in §17 can pay with max(m,n)≥X^δ at most O(X^{1−δ/2+o(1)}) inputs. Indeed a²<3p/m and c²<p/n by the cone inequalities. Thus ac≪X^{1−δ/2}. After choosing a,c the remaining b,d factor ac+1, and m,n are divisors of b+c,a+d. All choices together after a,c cost X^{o(1)} and p is determined. In particular the forced step with g≥p^.01 is confined to O(X^{.995+o(1)}) paid inputs. This is a restriction on the diagonal summands, **not** on arbitrary adaptive Q. Centrality and the actual class are compatible and demonstrably attainable, but no pressure toward ubiquitous payment follows.
+
+**Decision / next pivot.** Retire this small-determinant basis as a universal candidate. Even allowing 1≤h≤X^κ in that last count just adds X^κ and replaces ac+1 by ac+h, so κ<δ/2 still fails. A real release would allow a mixed coefficient in the quadratic form, i.e. p=mad+j(ac+bd)+nbc with determinant mn−j², and force the required congruence by choosing j *after* obtaining the two summands. The immediate falsifier is whether the resulting label can move after fixing p and the large pair, without presupposing a solution. No claim for general p.
