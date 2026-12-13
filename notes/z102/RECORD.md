@@ -1,7 +1,7 @@
 ## §0
-Result: The least attainable nonresidue determinant at lift one forces strict records (including late payments on a constructed family), but at 42401209 both lifts of the only payment on the first two nonresidue shells are masked. Label: PROVED (family relative to §3 inputs); EVIDENCE (finite tests, single Python engine)
+Result: Minimum determinant protects records; even above that minimum one can force any finite paid/unpaid word as consecutive strict records by different factorizations on a single shell. Label: PROVED (families relative to §3 inputs); CERTIFIED (1129/2521 record data and 42401209 shells, Python plus Opus C++ sweep and independent sympy shell check); EVIDENCE (other finite examples, §9 single C++ engine plus Python blocker checks)
 Scope: Hard primes as in `notes/z99/RECORDS.md`. The counterexample concerns two determinant shells, not the unrestricted method; no general forcing or proof of ES.
-Review: none
+Review: cross-model §§1–6 at `4b11a14e1`, Opus `data/z102/xreview/REVIEW_RECORD_OPUS.md` (`85195e9ea`, accepts); none on §§7 onward
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -52,7 +52,7 @@ The first obstruction is real: p=2521 has q=11, and the only `j≤√N_q` with `
 
 ## 3. Long unpaid prefix and late strict payments on the same primes
 
-**Theorem.** For each fixed `0<δ<1`, infinitely many primes `p≡1 mod 840` of least nonresidue q=73 have no payment up to `c log p` and `≫log log log p` strict unpaid records there, yet have at least `exp(c_δ log p / log log p)` **strict paid records** at `y>p^{2−δ}`. The latter are different actual pairs, all at lift one. This concerns the *presence* of late records, not the height of the first payment.
+**Theorem.** For each fixed `0<δ<1`, infinitely many primes `p≡1 mod 840` of least nonresidue q=73 have no payment up to `c log p` and `≫log log log p` strict unpaid records there, yet have at least `exp(c_δ log p / log log p)` **strict paid records** at `y>p^{2−δ}`. The latter are different actual pairs, all at lift one. This concerns the *presence* of late records, not the height of the first payment. Inputs: z99 §3, Linnik and PNT in a fixed progression. The constant c_δ depends on the Linnik exponent.
 
 Use the sterile point π of z99 §3 (`notes/z86/WILD.md` §4 Construction, rel. ET Prop 1.9 and `notes/z80/R17_WALK.md` with dependencies). For large H let `M=lcm(1,…,H)`, require `p≡π mod 4M²`. This suffices for the unpaid prefix and drops in z99 §3 once `p>H, log p≪H`; the extra congruence supplying solubility there is not used. We have `p≡1` modulo the prime-to-q part of M, so `log p≥(1−o(1))H` by PNT. Let r be the unit class modulo 4q congruent to `3 mod 4, −π mod q`. Choose `m=⌊δH/(4 log H)⌋` primes in `(H,CH]` of class r by PNT in a fixed progression, taking C sufficiently large. At each such prime L impose `p²≡−4q mod L` by choosing either root: `(-q/L)=−(L/q)=1` by reciprocity and the choice of π. Linnik gives a simultaneous prime `log p≪H` since the product of those primes is at most `exp((δ/4+o(1))H)`.
 
@@ -72,7 +72,7 @@ Indeed the complementary divisor has the same class and this row has `d=t, n=1, 
 
 using `jy=px+1>t`. Thus `2p/X′≥4−G′/d′>4p/(p+j)`, so `X′<2X` and `T′<2t` by the slope `yG`. Also `d′>p/(2y′)≥3`. If unpaid then `n′≥4` by §1. But `χ(n′d′)=−1` makes at least one of these two integers ≥q, forcing `T′≥4q`. Thus either this row itself is a record or a minimizing competitor pays.
 
-Example: `p=66529, q=13, t=19, j=6811`, `(x,y)=(965,9426)` with `y²G>9`. The lift-one payment `(18335,179094)` loses to `(18404,172767)` at `T=13` (`j′=7087`). The bound here is not explained by `y²G≤4` for the supplied row.
+Example: `p=66529, q=13, t=19, j=6811`, `(x,y)=(965,9426)` with `y²G>9`. The lift-one payment `(18335,179094)` loses to `(18404,172767)` at `T=13` (`j′=7087`). The bound here is not explained by `y²G≤4` for the supplied row. The d=19 row is itself a strict record (Opus sweep, review §4).
 
 ## 5. Erasure at both lifts and attempted Type II escape
 
@@ -87,7 +87,7 @@ A tempting pivot when a paid row is blocked is to complete the *actual* smaller 
 |23|3|10600303|149821887655450|no|no|
 |23|27|10600309|16646885828652|yes|no|
 
-The first two are strict records at lift one by §2. **Neither even admits a different Type I completion at X.** The last has `gcd(X,Y)=23`, hence only two possible lifts. At d=1 the first row blocks it; at d=23 the second row does. Namely for the respective blocker `(U,V)` we have `dV<Y, 13XY<23dUV`. There is no other payment on these shells. This disproves the transfer from a payment on the first two nonresidue shells to a **paid** record on those shells, even allowing a Type II exit at any listed X. It does **not** preclude accepting the nonrecord payment as an ordinary ES solution, changing the determinant again, or using a different slot.
+The first two are strict records at lift one by §2. **Neither even admits a different Type I completion at X.** The last has `gcd(X,Y)=23`, hence only two possible lifts. At d=1 the first row blocks it; at d=23 the second row does. Namely for the respective blocker `(U,V)` we have `dV<Y, 13XY<23dUV`. There is no other payment on these shells. This disproves the transfer from a payment on the first two nonresidue shells to a **paid** record on those shells, even allowing a Type II exit at any listed X. It does **not** preclude accepting the nonrecord payment as an ordinary ES solution, changing the determinant again, or using a different slot. In fact 42401209 has a paid record on another shell by the z99 §4 census (EVIDENCE).
 
 The complementary risk is already visible at 2521. None of its 23 records (even the paid ones) admits a Type II completion at its actual X. There **is** an exit between the records: the unpaid `(x,y,d,n)=(43,269,17,4)` has `T=68` and `j=403=13·31`; replacing j by 31 on the same shell gives `U=638` with `2·29|U, 31|2+29`, hence `r=U·2/29` passes. A jump to a different factorization can matter. At 1129 all 27 records have `y²G≥39/8`, so not even the enlarged §1 sufficient test is universal (a nonrecord cannot lower the minimum of `y²G`).
 
@@ -109,3 +109,85 @@ The complementary risk is already visible at 2521. None of its 23 records (even 
 |F4|Neither (★) nor a subline of (★) is necessary. For example the hard (★) zero 83449 has `q=13, j=10931` in (R), hence a paid record regardless of its (★) failure.|
 
 **Pivot test.** On an unpaid record let `T=dn` and allow every smaller divisor `j≡3 mod 4` of `p²+4T` up to its square root, not just its own j. Try to force a §5 completion for some such j over the **entire** record path, or exhibit a hard prime with no such exit from any unpaid record. In particular 42401209 kills restricting to the first-shell blockers; 2521 kills keeping j for Type II. This pivot would suffice if forced (the first record exists, so either it pays or the unpaid record set is nonempty). No such forcing established.
+
+## 7. A terminal record at every hard p (R1b, elementary)
+
+Write `j=4dx−p`, `W=dj`. Elimination of X,Y gives
+
+    Y = (p+(p²+4T)/j)/4,     G = 16TW / [(p+j)(p²+pj+4T)].
+
+For fixed `1≤L≤p`, every row with `W≥L` and `j≤p` has
+
+    G ≥ B(L) := 16 q L / [(p+L)(p²+pL+4q)].
+
+Indeed G increases with T and at T=q with W fixed decreases in j. Use `j≤min(W,p)` and that `z/[(p+z)(p²+pz+4q)]` increases up to `z=√(p²+4q)`. For `j>p` we have `X≥(p+1)/2`, hence `G≥4/(p+1)`.
+
+**Terminal theorem.** Put `t=min{n>0: χ(n)=−1, n≡2 mod 3}`. This is q if q is 2 mod 3; otherwise it is either a prime below 2q or 2q (take 2q as candidate, and any negative below 2q must be prime). The unique absolute minimum is
+
+    d=1, j=3, X=(p+3)/4, Y=(pX+t)/3, T=t.
+
+Indeed `t≤2q<p` since χ is symmetric and takes both signs. The displayed pair is admissible by the determinant identity. At this d,j, it has the least possible T by `T≡−pX≡2 mod 3`. All other d,j have `W≥7` (d=2,j=3 would require `8|p+3`). But
+
+    16·6q/[(p+3)(p²+3p+8q)] < B(7) < 4/(p+1),
+
+by `6(p+7)²<7(p+3)²` for p≥73 and `q<p/2`. This proves the theorem, including strictness: the last record is not a free choice.
+
+**Payment versus full Type II failure.** This terminal record pays iff `q|X` when `q≡2 mod 3`, or `t|X` when `t<2q` in the other case (equivalently, t prime and `t|X`; X is odd). Even when it misses, *any* prime factor `r≡2 mod 3` of X supplies a Type II completion by the opposite divisor pair `1,r` modulo 3. Thus in the absence of Type II all prime factors of X are `1 mod 3`, hence positive under χ by `χ(r)=(−3/r)`. Then `(X,Y)=1` since it divides t and X is odd with no negative factors; a negative prime must instead divide Y. No assertion this prime is in the required class for a different determinant.
+
+## 8. Alternative factorizations: force an entire consecutive record block
+
+**Pointwise terminal-switch criterion.** At the terminal t of §7, suppose `j≡3 mod 4` divides `p²+4t`, `j≤√(p²+4t)`, and `t|X²` for `X=(p+j)/4`. This switch pays (see §9). Use its lift-one gap G. If `G<min(B(L),4/(p+1))` for some `L≤p`, it suffices for a paid **record** that no negative `s<t` has a divisor `k≡3 mod 4` of `p²+4s` in `[j,L)`. Indeed any blocker has determinant `s<t` by §2 and `d′k<L` by §7. Since s is then prime, `d′>1` would make `n′=1`, a payment. At `d′=1` the budget requires `k≥j`: otherwise `p²(j−k)≥4p²>4tk` makes `(p²+4s)/k>(p²+4t)/j`. Here `j<p` follows from §7 and the strict gap hypothesis. Thus if the switch is blocked, every strict improvement pays, including a prefix minimum. This criterion does not assume the terminal record pays, or that its switch can be made early.
+
+**Theorem (relative to §3 inputs).** Any prescribed finite nonempty word in `paid,unpaid` occurs as consecutive strict all-d records, in order of increasing y, at infinitely many hard primes with q=73. The records in this block are all **different factorizations of the same determinant shell `T=2q`**, while the smaller T=q is attained. Their budgets are `≍p²/log p`. The same primes can have the long unpaid prefix and the late paid-record multiplicity of §3 (for fixed δ). One may instead expand each prescribed letter to a run of `≫_word log p / log log p` copies. This forces payments if requested in the word, not on arbitrary input p.
+
+**Construction.** Use the sterile π in §3. Choose disjoint positive-length subintervals of `(1,6/5)` ordered from right to left, one per letter. In each interval scaled by H choose a prime L with
+
+    L≡7 mod 8,    L≡u mod q,
+
+where `u=−π mod q` for paid and u is a different nonsquare unit mod q for unpaid. For the expanded version choose `⌊c H/log H⌋` primes in each with c sufficiently small, by PNT in fixed progressions. Write S for all these primes and `M=lcm(1,…,10H)/∏_{L∈S} L`, H a large integer. Require
+
+    p≡π mod 4M²,      p²≡−8q mod L for L in S.
+
+The second conditions are soluble: `(−2q/L)=−(L/q)=1`. Independently impose the §3 congruences for the m further primes in `(10H,CH]`, increasing C if needed. All moduli are coprime (the primes in S exceed √(10H)). Linnik and PNT again give `log p≍H`, `log p≥(1−o(1))H`; the §3 prefix and multiplicity conclusions hold since `lcm(1,…,H)|M`. In particular T=q occurs. Every positive integer below 3q except q and 2q has positive character by the congruence at the small primes and reciprocity. As `q≡1 mod 3`, the **unique terminal record is unpaid at t=2q** by §7. Thus the entire prescribed block will come from alternative factorizations of the mandatory last record, not from a freely chosen unrelated shell.
+
+**Exclusion of blockers and interlopers.** Each j=L gives the row `d=1,T=2q`, with X,Y as in §2 replacing q by 2q. Since `8|p+L`, X is even. It pays precisely when `q|X`, i.e. at the prescribed paid class. As L decreases the budget Y increases and G strictly decreases by §7. Every row with gap at most the largest marked gap has `W<10H`: that largest gap is at most `(12/5)·16 q H/p³`, below both `B(10H)` and `4/(p+1)` eventually. But T=q cannot occur there. Indeed j≤10H dividing `p²+4q` avoids q and all marked primes, hence `p≡1 mod j` and `j|293`, impossible since 293 is prime 1 mod 4 and j is 3 mod 4. Thus §2 proves strict records at **all** the selected L.
+
+Any record with budget between the extreme marked budgets also has gap at most the largest marked gap, and
+
+    y = (p²+pj+4T)/(4W) ≥ p²/(4W),    y ≤ (1+o(1))p²/(4H).
+
+Hence `W≥(1−o(1))H`. If `T≥3q`, monotonicity in T with `j≤W<10H` gives `G≥(3−o(1))·16 q H/p³`, impossible. Thus `T=2q`. Now `W≤(6/5+o(1))H` by the lower bound on y from the marked budgets. If j contains no L in S it divides `1+8q=585` by the same congruence argument, and `d|T` makes W bounded. Otherwise W is a multiple of L>H, so `W=j=L, d=1`. This exhausts every lift and proves consecutiveness. ∎
+
+Thus an arbitrary interior segment, even restricted to a single nonminimal determinant and requiring consecutive strict improvements, need not contain a payment. Conversely one may force a new payment immediately after any such miss pattern. The construction does not exclude other Type I or II solutions in the same windows, or prescribe first payment.
+
+## 9. Switching from an unpaid record: genuine payments and adversarial tests
+
+**Finite protection for an alternative.** At any negative T represented by an unpaid record, take any `j≡3 mod 4` dividing `p²+4T` up to its square root, keeping the p-free slot `X=(p+j)/4`. Whenever `X<p`, §5 gives the direct Type II alternative, which must miss at every j under full Type II failure. The Type I alternative `r|X², r≡−pX mod j` has `r≡T mod j` but may change T. In particular **r=T** pays at the same determinant. Here `T|X²` is equivalent to `T|XY`: if T divides either product the determinant equation forces every prime of T to divide both X,Y, and `jY=pX+T` with j then a unit mod T proves the equivalence. A direct completion suffices for ES; the stronger step is to force an actual record.
+
+For **any** such same-T payment, lift one needs only check shells `s<T` by §2. For `T<p, T|X` one may try `d=T` as well (`T|Y`); the calculation of §4 applies *without* `T≤2q` or `y≤p/6` up to the conclusion `s<2T`. Hence there is a record proof inspecting just these smaller-than-2T nonresidue shells, regardless of p: enumerate `k|p²+4s` with `k≡3 mod 4, k≤√(p²+4s)`, actual pair `U=(p+k)/4,V=(p+(p²+4s)/k)/4` and `e|(U,V)`. A strict blocker needs
+
+    dV ≤ eY,     seXY < TdUV.
+
+All rows so obtained are admissible since `χ(s)=−1`; equality of the gaps does not erase the candidate. A different sufficient certificate is that every strict blocker pays: then a prefix minimum pays. The cutoff bounds the number of determinants, **not** the sizes of their factors.
+
+**Unrestricted shell-switch attempt (EVIDENCE).** I tested both §5 alternatives at *all* smaller-factor labels of every unpaid record, including the original j. To stress this pivot I looked for primes missing both types at all small additive gaps and separately at the labels of early and late unpaid records. No counterexample to the full switch obtained. The following narrower failures and positive switches are exhaustive at the individual p shown. Shell counts deduplicate T; labels count `(T,j)` pairs. Source indices count all records from one in increasing budget, not just unpaid records.
+
+|p|paid / all|unpaid shells|labels|all source indices with either exit|
+|---:|---:|---:|---:|:---|
+|2521|2/23|12|47|8|
+|5209|4/22|10|35|2,4,14,16,18,20,22|
+|242617369|27/83|26|290|37,42,47,49,51|
+
+* At 2521 the only successful `(T,j)` is `(68,31)`, by Type II or `r=3509` in Type I. **No** shell of an unpaid record has any payment retaining its determinant, even outside the records.
+* At 5209 the whole Type II test on these 35 labels fails. However `(11,1655)` pays at r=11 and gives a strict record by §2, while `(1106,27)` has a Type I exit with r=539. These are all the hits. This is not a failure of unrestricted Type II.
+* At 242617369 the first 36 and last 32 records give no exits **from unpaid sources**. Exactly `(T,j)=(146,2087391),(642,13430207)` give same-determinant payments. Each has a strictly better competitor at lift one (4 and 71 such rows respectively), but none at `d=T` by the `<2T` enumeration, so the latter lifts really pay on the record path. The other successful labels are `j=31,135,155` at `T=356` and `j=239` at `T=642`, all admitting Type II. This input is not hostile to direct payment in the initial prefix, only to the unpaid-source method.
+
+**Replay.** `scripts/z102_record_all.cpp` uses the z99 §2 bound `p/(4d)<x≤⌊p/(2d)⌋+1` and first eligible y; no unbounded tail is discarded. It checks all pairs up to `B=min(2000,⌊p/2⌋)` at minimum d, and chooses z<B with signs opposite at z and B. For `x≤z`, any `4d>p/x+p/z` already has an eligible y≤B; for `x>z` the z99 upper bound gives `d≤p/(2(x−1))`. A dyadic cache skips a row only if an actual strictly smaller gap at an earlier budget already beats the unconstrained first y; increasing y increases the gap. A sorted map removes dominated rows with strict inequality only, as ties at fixed y and distinct x<p would force equal reduced denominators. In the three runs the asserted `n≤10¹¹, y≤p²` keep gap cross-products below `10¹¹ p³<2¹²⁷`; ordinary `jy` uses the first rounding or a checked n (j≤3p, each increment adds j). The Python script checks all printed rows, factors the actual shell numbers via sympy, and independently tests the indicated two lifted payments via the protection bound, not a second full record sweep.
+
+```
+(ulimit -v 900000; set -e
+ timeout 14 g++ -O3 -Wall -Wextra -std=c++17 -fsanitize=undefined -fno-sanitize-recover=all scripts/z102_record_all.cpp -o /tmp/z102_record_all_check
+ timeout 60 uv run --offline --no-project --with sympy python -B scripts/z102_record_jump.py /tmp/z102_record_all_check)
+```
+
+**R1b decision.** No proof that the full path contains a payment, no hard prime refuting that method. On a given unpaid shell one really needs divisor classes of `p²+4T`, and under full Type II failure all its §5 Type II tests are unavailable. §8 forces genuine switches but by controlling both lower blockers and the actual prime factors, not by inspecting the pattern of preceding records. Next falsifier: use every unpaid source and allow a Type II exit at any switched slot or a *same-determinant* paid record there; test if these two alternatives alone can miss jointly, before trying an argument that does not change T. This would still leave direct Type I exits changing determinant. The screens in §6 apply; in particular §7 uses `p≡1 mod 8` to exclude W=6 and §8 uses the actual coefficient 4.
