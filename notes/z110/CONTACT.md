@@ -3,7 +3,8 @@
 Result: A — At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
 Result B: At the four failures 8/11, 8/17, 8/131, 8/241 one can synchronize every `1+iM` for an unbounded initial range of i to a fixed prime ratio with **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices); extra prime-target variant of §8 at general p≥7 CONDITIONAL.
 Result C–D: At **every prime p≥5**, h=4 or 8, the same precision is possible to any one of a dense set of fixed rational ratios, in **both** pole types simultaneously. With a fixed positive exponent, 17 orders in **either** type chosen separately at each order, even with no target or ratio bounds, suffice for E(h,p). Label: supply PROVED rel. the §6 prime inputs; fixed-rate sufficiency CONDITIONAL on rational truncated Vojta, elementary for equal ratios.
-Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, equal ratios, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
+Result E: A reflected pair in opposite charts at M−1 and M+1, with matching ratio and asymptotically matching multiplier, suffices with dyadic phase only (one orientation has shape and rate conditions). Label: PROVED; power-close variant CONDITIONAL on (V) with full phase.
+Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, E's reflected match, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
 Review: cross-model `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; A–D accepted through R4a in `772638700ae484e29b567a14ccaa895e4ce548b7`).
 Triage: METHOD-CX
 STATUS delta: none
@@ -388,3 +389,80 @@ PY
 ```
 
 **Decision and screens.** The F1–F4 table of §5 still applies to D. F2 is now a simultaneous test of **both** orientations, at identical times and towards the same rational direction. None of A–D is evidence for E(4,p). Switching from an edge to a vertex has not bought a nonzero fixed rate in (16); the construction lets the exponents E in (10) diverge. For a route to existence it would be enough to supply even one direction per index in (16), or to make the two successive additive relations in (17) hold on common labels without an assumed approximation. There is no such supply here.
+
+## 11. Reflecting across a large order — two observations suffice
+
+The next test changes **both** the phase and the charts. Keep `p≥5` prime, `h=4 or 8`. Use (15) at `M+1` in either chart, and at `M−1` in the **other** chart. Thus even when M tends to zero profinitely the second order tends to **−1**, not 1. Put
+
+    (μ,ν)=(1,p) if the first chart (M+1) is II,   (μ,ν)=(p,1) if I.
+
+**Theorem E.** Suppose `L=2^{v₂(M)}→∞` along such pairs. Require **equal** reduced ratios `A/B` within each pair, and `k/l→1` for the two multipliers (at M+1 and M−1 respectively). In orientation `μ=p` assume additionally
+
+    (A+B)²/(AB) = o(L),       |k/l−1|·(A+B)/√(AB) → 0.             (18)
+
+Thus if `A/B` stays in a compact subinterval of `(0,∞)` both orientations need only `k/l→1`. There is **no** shape condition when `μ=1`. Then `E(h,p)` follows. There is no height restriction, no control on gaps between pairs and no odd-prime phase assumption. Conversely, an ordinary lift supplies such pairs with fixed labels, `k=l` and M arbitrarily divisible: take a row of (15) at p, use its chart at M+1, and take M divisible by the period of p mod `hAB`.
+
+**Power-close version.** Assuming (V) of §10.2, one may replace equal ratios by `|v₊/v₋−1|≪p^{−δM}` for some fixed `δ>0`, provided `M→0` profinitely and `log k=o(M)`; use the plus ratio in (18). Retain `k/l→1`. This uses neither a common limit nor two observations in the same chart. We impose the multiplier condition separately from directional contact.
+
+### 11.1 The reflected conic and a descent
+
+For equal ratios let `N=A+B, f=N/k, g=N/l`. In the congruence ring modulo `hAB` we have
+
+    μ k ≡ −ν p^{σ M},      μ l ≡ −ν p^{−σ M},
+
+with `σ=1` for `μ=1`, `σ=−1` for `μ=p`. Thus `μ²kl≡ν²`. Equality as integers is impossible by the p-units in (15). If `μ²kl<ν²` then `μ=1` and `hAB<p²`. Both multipliers are bounded, so eventually equal on this subsequence. Now `p^{2M}≡1` and the order is `<p²<L`, so `p^M≡1`. This already gives the ordinary mark.
+
+In the positive case put
+
+    E=(μ²kl−ν²)/(4AB),       H=Efg,
+    μ²(A+B)²−ν²fg = 4HAB.                                          (19)
+
+Here E is a positive integer. For `μ=p`, `H≤p²N²/(4AB)=o(L)` by (18); also `f≍g` so `f≪√H≪N/√(AB)` and `|g−f|=f|k/l−1|=o(1)`. Thus eventually `k=l`. For `μ=1` we have **uniform** `H≤p⁴/16`. Indeed `H=1` is immediate. Otherwise on the conic
+
+    (A+B)²−4HAB=p²fg
+
+order the two positive entries so `A≥B`. Replace A by the other root `(4H−2)B−A`. It is less than B, since at A=B the left side minus the right side is negative. The new sum is minus the old one modulo both f and g, so both still divide it. Iterate while positive. A zero entry is impossible: the gcd remains one by the replacement, but the square of the remaining entry would be `p²fg`. At the first opposite signs write the entries as `−r,s` with `r,s>0`. Thus
+
+    (s−r)²+4Efg rs=p²fg,       f,g | s−r.
+
+We have `s≠r` by parity after cancellation. Hence `f,g≤rs≤p²/(4E)`, proving the bound. In particular `k/l=g/f→1` forces equality here. This completes the reduction to `k=l` and `H=o(L)` in both orientations.
+
+### 11.2 Splitting the signs and specializing at 1
+
+Assume for now `k=l` and (19) positive. The argument works whenever
+
+    L > 16(p+1)(p²+H).                                            (20)
+
+Write `X=(μk−ν)/2`, `Y=(μk+ν)/2=X+ν`. Both are positive integers since k is odd. They are coprime by the p-unit condition; X is odd and Y even by the marks mod 4. We have `XY=EAB`. Split by the two coprime factors:
+
+    A=a a',   B=b b',   X=eab,   Y=u a'b',   E=eu,    H=eu f²,
+
+where `a,b` are supported on X and `a',b'` on Y. At every prime q dividing ab the two expressions for `μk mod q` give `p^M≡−1 mod q`. Its order divides `2M` but not M, so `2L | q−1`. Thus **`a,b≡1 mod L`**. This is the only use of odd primes in the phase argument. Also `Y≡e+ν mod L` with `0<e+ν<L`, hence `v₂(Y)<v₂(L)`. Since `p^{σ M}≡1 mod 2L` in the dyadic units, the first mark implies `v₂(hAB)≤v₂(2Y)`, i.e. `h/2|u`.
+
+Use `μ(aa'+bb')=f(eab+u a'b')` and `(A,B)=1`. Then for integers d,c of either sign,
+
+    fu a'=μ b+d a,       fu b'=μ a+c b,       dc=μ²−H.
+
+For instance `a | b'(fu a'−μ b)` and `gcd(a,b')=1`; multiplication gives the last identity. Neither d nor c is zero: `H≥2`, and `p∤H` by (19) and `p∤fg`. As `Y−X=ν`,
+
+    ν f²u = (μ b+d a)(μ a+c b)−H ab.
+
+This also holds for `a=b=1`: the difference after substitution is divisible by L and its absolute value is at most `(2μ+2)|dc|+νH<L` by (20). Consequently
+
+    (μ+d)(μ+c)=f²u(e+ν),       μ(2μ+d+c)=f²u(2e+ν).
+
+Both factors on the left of the first identity are positive by their sum. Moreover `k₀=(2e+ν)/μ` is integral by `p∤H`. The positive rationals `(μ+d)/(fu),(μ+c)/(fu)` have sum `fk₀` and product `(e+ν)/u`. Write them as `R/t,S/t` with the **same reduced denominator** t, possible by the integral sum. Then `t²|u` by the product, and t is odd: both numerators before reduction are multiples of `gcd(fu,L)` by the formulas for `a',b'`, and `fu≤H<L`. Therefore
+
+    k₀ | R+S,        μ k₀+ν=2(e+ν)=(2u/t²)RS,        h | 2u/t².
+
+This pays the ordinary mark. No primitivity or p-unit check on the new labels is necessary: substituting them in the expressions for u-coordinates of §1 or §10 at `P=p`, then multiplying the three coordinates by p, gives positive integer denominators for `h/p`.
+
+### 11.3 Power contact
+
+For the conditional version apply §10.2 with axis `p^M` and two linear marks. The normalized marks at specialization, after the substitution there, are `1+C₊ X^D,1+C₋ X^D`, where `C₊=p^{M+1}k^{±1}` and `C₋=p^{M−1}l^{∓1}`, with positive sign on k for chart I at M+1. Both are irreducible since `gcd(M±1,D)=1` eventually. They come from different linear polynomials on the axis since the normalized coefficients there have p-orders `1,−1`. Thus the same small-resultant and height argument, writing `N₊,N₋` for the actual marks (15), gives
+
+    v₊/v₋=γ N₊^b N₋^c,    ht(γ)=o(M),    |b|,|c|≤1,    b+c=0.
+
+Here the last equality is all the real log comparison gives because **the degrees coincide**. But `N₊/N₋=ρ(1+O(p^{−M+o(M)}))` where `ρ=p² k` for `μ=p` and `ρ=p²/l` for `μ=1`. So `γρ^b=1` exactly by relative contact and small rational height. Since γ is a p-unit and `ord_p ρ=2`, necessarily `b=0`. This gives the required equality.
+
+**Scope.** The controls of §5 apply to E with the same prime and numerator restrictions. At F2 even exact matches with equal multipliers can occur without deep phases: at `h=8,p=241,M=24,A=357,B=11,k=l=23`, (15) holds in I at 25 and II at 23. Replay by `gcd(357,11)=1`, `357+11=16·23`, and reducing `1+23·241^25` and `241^23+23` mod `8·357·11` by repeated squaring; §5 checks the actual failure. The example repeats by adding any period modulo `8AB` to M, not with unbounded dyadic valuation. F1 supplies no prime-base conclusion for squares, F3 no composite-base one, F4 no restricted-line supply. The pair is an existence **target**, not supplied by §§6–10. We do not know how to force simultaneous multiplier and directional contact across such a reflection.
