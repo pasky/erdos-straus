@@ -2,7 +2,7 @@
 
 ## 0. Result
 
-Result: For one code reading only n, all-minima success over DORs at infinite primes on any unbounded set of the standard small-factor progressions is already as strong as on the entire `1 mod 24` branch; existence of such a code is equivalent to fixed-cutoff prime-tail ES provability in IE₁.            Label: PROVED (rel. §§2–3 inputs; §1 separately rel. z108 `ENERGY` §§2–5,7–9 incl. primitive frame and gap lemmas and z105 `CLOSURE` §§19–25)
+Result: For one code reading only n, all-minima success on unbounded ordinary small-factor tests in DORs (§3), or on the moving-window tests in IOpen (§5), is already as strong as on the entire `1 mod 24` branch in the respective base; existence of such a code is equivalent to fixed-cutoff prime-tail ES provability in IE₁.            Label: PROVED (rel. §§2–5 inputs incl. char-zero resolution, Hensel, Chebotarev and Shepherdson in §§4–5; §1 separately rel. z108 `ENERGY` §§2–5,7–9 incl. primitive frame and gap lemmas and z105 `CLOSURE` §§19–25)
 Scope: A transfer of bad local minima, **not** their existence for arbitrary codes. No ES or IE₁ decision. No advice, no promise relative to a fixed arithmetic submodel, no assertion confined to ordinary inputs. Separately §1 defeats all the finite `ENERGY` §7 linkages even with canonical modulus.
 Review: none
 Triage: BARRIER-BROAD (proposed; §1 METHOD-CX)
@@ -117,3 +117,85 @@ The same equivalence holds with “there is some unbounded `Λ`” in 1. There i
 For `3⇒1`, the fixed-cutoff statement is `∀E₁` after bounding both factor slots by `n`, sorting and bounding the ES slots by `2(n+1)^4`, and using dummy answers outside the guard. Use z83 `IE1_DECIDER` §10 for conservation and z105 `CLOSURE` §§19–25 for compilation. This gives one code every minimum of which in every DOR reads out the required disjunction with witnesses. Keep the three ES slots as designated readings; on any prime above the cutoff the factor branch is impossible. This proves 1 even simultaneously for all `q`. ∎
 
 **Distinctions.** An ordinary-prime progression here is indexed by an ordinary `q`; the tested input `p` is **not** required to be ordinary. Each fixed `q` alone, and any fixed finite list, is easy by divisions with certified remainders and the explicit triple. If instead `q` and `X/q` are supplied to a program, the triple itself works uniformly (supply or certify `(q+1)/3`); proving such an implication in `U` does not give the one-input code in 1. Nor does `∀q ∃E_q` give `∃E ∀q`. The comparison applies to a naked growing divisor promise over arbitrary DORs whenever it includes every fixed `q∈Λ` at infinite inputs. It does **not** apply to a test restricted to ordinary arithmetic, a specified old `B` containing `p`, or `U`-models only. In particular it does not contradict the restricted positive result of z108 `ENERGY` §7. It is not a proof of either alternative for the existence of the desired energy.
+
+## 4. R2: keep division by ordinary integers, even open induction
+
+Now a **ℤ-ring** means a DOR admitting quotient and remainder by every positive ordinary integer. Equivalently `R/ℓR=𝔽_ℓ` for every ordinary prime `ℓ` (iterate divisions). §2 can lose this property. Here is a different transfer, using the prime guard **positively** in the geometry.
+
+**Theorem.** Let `p=24h+1` be an infinite prime of a ℤ-ring `R`, and mark any finite tuple `z` in `R`. For every sufficiently large ordinary prime `k≡3 (4)` there is a set `C_k` of ordinary primes `q>3`, `q≡−1 (k)`, of relative natural density at least `c>0` within that progression. The threshold and `c` can depend on the marked input, **not** on `k`. For any assignment of **distinct** primes `q` to windows `k` with `q∈C_k` (one window per assigned prime, possibly many primes per window), there is a countable model of `IOpen` in signed presentation containing the marked `p,h,z` with their full open diagram, `p` still prime, and
+
+```
+                  q^j ∣ p+k    for every ordinary j≥1
+```
+
+at every assigned pair. In particular one may take all `q∈C_k` for a single k; alternatively one may assign infinitely many distinct q per window simultaneously, by ordinary countable dovetailing. There is no assertion that the resulting model extends `R`. The proof uses resolution only in characteristic zero. It does not need a simultaneous prime-values conjecture.
+
+### 4.1. A local parameter at zero
+
+Take `S=ℤ[p,h,z]` as in §2. We need specializations of `S_ℚ` near `p=0` unramified in the `p` direction. It is not enough to normalize and find some smooth point as in §2: the function `p` itself might vanish to high order there.
+
+Localize `R` at the prime `pR`, obtaining `B` with maximal ideal `pB`. Put `J=⋂_{j≥1} p^j B` (ordinary j). Every element outside `J` is a unit times a unique power of `p`, by taking the last divisibility and using locality. Thus `J` is prime, and `B/J` is a DVR with uniformizer `p` (the same descriptions persist for nonzero images; a nonzero ideal is generated by a member of least order). Ordinary nonzero integers are units in `B` by size. Take the image `S₀` of `S_ℚ` in this DVR, and `V₀=Spec S₀`. The map need not be injective. On `Frac S₀` the restricted valuation has group `ℤ`, since `p` has value one. Write `W` for its valuation ring. This step requires neither Bézout nor finite generation of `R`.
+
+Take a proper birational resolution `V→V₀` with `V` smooth integral over `ℚ` (Hironaka). The generic point lifts, so `Spec W→V₀` lifts by properness. At the centre of its closed point, `p` vanishes but cannot lie in the square of the maximal ideal: that would give valuation ≥2. Consequently `dp` is nonzero in the cotangent space of `V/ℚ` there. Here one uses the injection of the local maximal ideal modulo its square into the fibre of differentials on a smooth variety over a perfect field (equivalently the conormal exact sequence and the dimensions at a possibly nonclosed point). Thus the morphism `p:V→𝔸¹` is smooth there. As in §2 take a **closed** point `a` over `p=0` in that open locus; let `L` be its number field.
+
+### 4.2. Varying the gap without paying a density loss
+
+Near `a` take étale coordinates `(p,t₂,…,t_r)` over `ℚ`, `r=dim V`, by completing `dp` to a basis. Over `L` cut by `t_i=t_i(a)` for `i≥2` on this chart. This gives a finite-type curve `Y/L` étale over the `p`-line with an `L`-point at 0. We only need an affine neighborhood of that point. The degrees over `L` of points over any `L`-value of `p` are bounded by a fixed `d`: the morphism is quasi-finite and separated, hence factors as an open immersion into a finite morphism by Zariski's main theorem; bound the size of a fibre algebra by the number of module generators over `L[p]`.
+
+For every sufficiently large ordinary prime `k`, take a place `v∣k` of `L`, unramified. The chart at the given point is étale also integrally outside a fixed finite set: in an affine presentation at the point take a standard étale/Jacobian presentation, clearing denominators of the equations, the point, and the inverses of all nonvanishing chart and Jacobian tests. Thus over `O_v`, changing the target `p=0` to `p=−k` admits a lift near the point by Hensel's lemma (same target modulo the maximal ideal). This yields an algebraic point over `p=−k`, with field `L_k⊆L_v`, `[L_k:L]≤d`, by the finite fibre bound. In particular there is a place of `L_k` unramified over `k`. The composite through `V₀` now gives
+
+```
+              ψ_k : S_ℚ[1/p] → L_k,        p ↦ −k.
+```
+
+The sign at this specialization is unrelated to the order in `R`.
+
+**Chebotarev step.** In a finite Galois closure `M/ℚ` containing `L_k,ζ_k`, take `G=Gal(M/ℚ)`, `H=Gal(M/L_k)` and cyclotomic projection `χ:G→(ℤ/k)^×`. At a place above the chosen unramified place, inertia fixes `L_k` pointwise (it lies locally in the maximal unramified extension). It maps onto `(ℤ/k)^×` because `ℚ_k(ζ_k)` is totally ramified of degree `k−1`. Thus `χ(H)` is the full group. Take the conjugacy closure of
+
+```
+                    H ∩ χ⁻¹(−1).
+```
+
+This union is inside `χ⁻¹(−1)` and has size at least `|H|/(k−1)`. By Chebotarev its unramified primes have relative natural density at least `1/[L_k:ℚ]≥1/(d [L:ℚ])` among primes `q≡−1 (k)`. At such `q` choose a place at which Frobenius lies in `H`. The decomposition group then fixes `L_k`, giving an embedding `L_k→ℚ_q`. Remove `q≤3` and the finite set under denominators of the `ψ_k`-images of the generators of `S`. This gives the asserted `C_k` and for each assigned prime a homomorphism
+
+```
+          φ_q : S_ℚ[1/p] → ℚ_q,     φ_q(S)⊆ℤ_q,    φ_q(p)=−k∈ℤ_q^×.
+```
+
+The map is **not** an embedding. Its kernel is useful here: it kills `p+k` exactly.
+
+### 4.3. Reassigning residues
+
+Let `P` be the set of assigned primes. Form
+
+```
+       T=S_ℚ[1/p]∩R,   D=T[1/q:q∈P],   A={a∈D : φ_q(a)∈ℤ_q for all q∈P}.
+```
+
+Unlike §2, `T` is saturated in `R` also for division by ordinary integers, so it is a ℤ-ring: subtract the ordinary residue in `R` and divide. `T∩pR=pT` and `pD` remains prime by the same saturation and size argument as in §2. The maps are defined on `D`; `pD∩A=pA` since the images of `p` are units. All marked elements lie in `A`. The finite elements of `D` are rationals with denominators supported on `P`; the local integrality tests reduce them in `A` to ordinary integers. For `q∈P` reduction by `φ_q` gives `A/qA=𝔽_q` since every element mapping to `qℤ_q` can be divided by q in `D` while retaining all tests. For `ℓ∉P` an ordinary prime, `D/ℓD=𝔽_ℓ` by localization from `T`, and `ℓD∩A=ℓA` since `ℓ` is a unit at the assigned places. Thus `A` is a countable ℤ-ring. Finally `(p+k)/q^j∈D` passes every assigned test: at `q` its numerator maps to zero, elsewhere the denominator is a unit. The order and all open comparisons are those of `Frac S`.
+
+### 4.4. Completing floors without changing the prime
+
+For clarity, the following is the standard free-floor argument (`LOGIC_BEZOUT.md` stage F, there crediting Berarducci–Otero/Wilkie), with no UFD or normality requirement. At a countable ℤ-ring stage `C` starting with `A`, let `C_ℚ=C⊗ℚ`. Its bounded elements are rationals, and each element is within finite distance of `C` by ordinary division. For `α` in the real closure of `Frac C`, if already within finite distance of `C_ℚ` it therefore has a floor in `C` (a finite difference has an ordinary integer floor). Otherwise adjoin `b=α+τ` for bounded `τ` of fresh transcendental residue over the natural archimedean residue field of that countable real closure. This is possible in an ordered extension by realizing the cut of a real transcendental over the old countable residue field. Then `b` is transcendental over `Frac C`. Use the stage
+
+```
+                        C' = C + b C_ℚ[b].
+```
+
+No positive-degree polynomial in `b` with coefficients in `C_ℚ` is bounded: if bounded, all its Taylor coefficients in `τ` are bounded by the fresh-residue test (scale by the largest coefficient and reduce). For degree `i>0` its leading coefficient `a_i` is then nonzero rational, and `i a_i α+a_{i−1}` bounded contradicts the choice of `α`. Thus `C'` is discrete. It is a ℤ-ring by ordinary division on the constant term. The prime `p` persists: `p C_ℚ[b]` is prime by localization and contracts to `pC'`, by checking the constant coefficient via `p C_ℚ∩C=pC` and dividing all other coefficients in `C_ℚ`. The new `b` is within bounded distance of `α`.
+
+Dovetail these requests over successive countable stages. Every real-closure target over the union occurs over some stage (take compatible ordered real closures), so the union satisfies `IOpen` by Shepherdson's criterion. Primality persists by contraction; all the specified divisibilities and open tests persist too. This proves the theorem. ∎
+
+## 5. R2: the exact test over IOpen
+
+For a fixed code `E` as in §3 and each ordinary prime `k≡3 (4)` let `G_k(E)` consist of the ordinary primes `q>3`, `q≡−1 (k)`, for which
+
+> In every `IOpen` model, at every infinite prime `p≡1 (24)` with `q∣p+k`, every local minimum of `E(p)` succeeds.
+
+These are true payments: `X_k=(p+k)/4`, `u=(q+1)/k`, and `(X_k,u p X_k/q,u p X_k)` works since `q∣X_k` by oddness of `q`. They are not a sign or genus substitute. No assertion of existence of the minimum in an arbitrary `IOpen` model is needed. Write `g_k` for the relative **upper** natural density of `G_k(E)` within the progression of primes `−1 mod k`.
+
+**Dichotomy.** Either `E` succeeds at all minima at **every** infinite prime `1 mod 24` in **all ℤ-rings**, or there exists `c>0` such that `g_k≤1−c` for all sufficiently large prime `k≡3 (4)`. Indeed any counterexample in a ℤ-ring transfers by §4 to a counterexample in `IOpen` at every `q∈C_k` for all large k. Conversely all `IOpen` models are ℤ-rings. Thus for this very code `limsup_{k→∞} g_k=1` along these k is equivalent to unrestricted success on this branch over ℤ-rings, or over `IOpen`. In particular demanding success even on sets of relative density one of these `q` for each of an unbounded set of k suffices. One may require all ordinary powers in the divisibility guard, by §4. This density is in the **test moduli**, not in the inputs `p`.
+
+By the two implications in §3 (use `IE₁⊇IOpen` for `2⇒3`, DOR validity from compilation for `3⇒1`), existence of one `E` with that limsup property is again equivalent to **some ordinary fixed-cutoff prime-tail proof in `IE₁`**. This changes neither the supplied-witness nor the fixed-submodel distinctions of §3.
+
+**Why change the window?** Already the open condition `X=z²+3` can accompany an infinite prime `p=4X−3=4z²+9≡1 (24)` in a ℤ-ring and rules out **every** inserted inert `q>3` at `k=3` there. For instance order `ℚ[z]` at positive infinity; take its subring of polynomials integral at the evaluations `z=2` in `ℚ₂,ℚ₃` and `z=0` in every other `ℚ_ℓ`. This is a ℤ-ring: bounded constants integral everywhere are integers and each residue evaluation modulo `ℓ` has kernel `ℓ` times the ring by division. The displayed `p` is a unit at every evaluation, so the prime ideal it generates in `ℚ[z]` (irreducible quadratic) contracts to its principal ideal in the subring. Also `(p−1)/24` belongs by those evaluations. The free floors keep this diagram in `IOpen`. This example limits transfer of an arbitrary marked tuple, not the set of possible successful codes. F1–F4 of §0 still apply: no standard strict solution on a square, no numerator-eight or restricted-line implication. A code passing the density test **would** give prime-tail ES; no such code is established here.
