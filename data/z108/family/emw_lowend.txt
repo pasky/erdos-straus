@@ -1,0 +1,4 @@
+powerful <= X: 2158391  X = 1000000000000
+mine pairs (4|n): 14  published rows <= X: 14  agree: True
+published rows failing p | n-1 and p^2 !| n-1 (divisibility only; primality of p NOT tested): []
+published rows < 10^30 (skipping 6 of 46 rows >= 10^30): 4|n and n, n+1 powerful (sympy): True
