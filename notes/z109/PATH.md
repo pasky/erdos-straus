@@ -1,6 +1,8 @@
 ## §0
 Result: An actual incoming step and outgoing label on a nonpaying cycle give a Type I exit at 51769; in contrast, arbitrarily many consecutive fresh maxima can feed one long simple cycle with opposite signs at every step, uniformly small nonzero two-step errors and no payments anywhere in the budget. Label: PROVED (finite example elementary; family relative to §3 inputs).
 Scope: Every charge and lift through a growing initial budget; Type II exclusions bound both reduced endpoints. Also excludes §2's specified complementary exits without a budget bound. Not a full-path obstruction, not ES at arbitrary primes.
+Result (R2): On a variant of the long traps, many simultaneous exits are forced by products of other visited prime labels, and every such exit at each specified pivot needs logarithmically many distinct funded labels even allowing arbitrary prime-factor splitting. Label: PROVED (relative to §3 inputs plus the classical multiplicative large sieve and elementary concentration).
+Scope (R2): §§7–10, multiplier support from cycle labels in (2), deliberately supplied second-level inverse coincidences, no product prescribed and no supply claim at arbitrary p.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -134,3 +136,79 @@ Before sampling, all but `o(N)` indices have outdegree at least `N/3` by the sub
 This proves all selection claims. By `8r=5a+b`, each two-step error is one quarter of a nonzero difference between a's or between doubled r's varying in intervals of length `O(Y^{1/2+ε})`, giving the asserted bound. ∎
 
 **Decision.** Exact recurrence of the orbit, even with uniformly small relative two-step errors and actual fresh sources, need not activate any return in the entire initial budget. The complementary jump in §2 can use more budget and solves the test input, but its stated multiplier ranges also fail simultaneously on the constructed cycle. Outside these ranges the remaining test in (2) is a divisor class of `(px+1)/v`. Nothing here prevents a payment later on the full path or a Type II exit using larger reduced endpoints.
+
+## 7. R2: force a jump with no multiplier chosen
+
+Use (2) at `v→x→y`. Call a visited prime label L **funded** at x if `L|(px+1)/v`. A way to recognize one when `x≡2 mod 4`, `x<L`, `L≡3 mod 4`, `p≡1 mod 4` and `L∤v` is a second inverse coincidence
+
+    Z_L=3L+x.                                                        (5)
+
+Indeed `3L+x≡3 mod 4`, so this is equivalent to `px≡−1 mod L`. At 51769 the outgoing prime label 23 is funded this way (`Z_23=75`). We now use **other** positions of the orbit.
+
+**Pointwise criterion.** Suppose `x=2r` with r an odd prime, `v≡1 mod 8`, `p≡1 mod 8`, `r∤pv`. Suppose K distinct funded primes L, all `7 mod 8` and prime to r, satisfy
+
+    |Σ_L χ′(L)| ≤ K/2     for every nonprincipal character χ′ modulo r,
+    2(r−1)(3/4)^{K/2} ≤ 1/2.                                      (6)
+
+Then at least `2^K/(4(r−1))` different squarefree products t of the labels give (2). In fact odd subset products cover **every** nonzero residue modulo r with at least this multiplicity. On `F_r^× × {±1}` the uniformly random subset product of `(L,−1)` has Fourier coefficients `∏_L [(1±χ′(L))/2]`. For nonprincipal χ′ their absolute values are at most `(3/4)^{K/2}` by applying AM–GM to the squared absolute values; the parity-only coefficient is zero. Fourier inversion gives the count. Use residue `−p/v` at r and odd parity: `vt≡7≡−p mod 8`. This is the entire `4x` test. Distinct primes account for the simultaneous divisibility budget, not just for subgroup generation.
+
+**Theorem (R2).** For infinitely many primes as in §3, with `Y≍log p`, one can have the Type I and Type II exclusions of §3, `≫Y^{1/20}` consecutive fresh rows with one simple forced alternating-sign cycle as there, distinct labels, errors `0<|h|≪Y^{4/5}`, and the same exclusion of the small and own-power jumps of §3. Yet at `≫Y^{1/20}/log Y` different positions simultaneously, (2) pays with products of prime labels from **elsewhere on the cycle**. At each such pivot x:
+
+* A separate bank of `K=⌈1000 log Y⌉` other labels satisfies (5)–(6). Each odd subset product in the right residue class works. No multiplier t or successful class representative is prescribed in choosing this bank.
+* Even if t can be **any positive integer supported on the prime divisors of all the cycle labels**, every success in (2) uses `≫log Y` **distinct primes from that pivot's own bank**. Thus `log t=Θ(log²Y)` at every supported success, and `u=(px+1)/(vt)=p^{1−o(1)}`. This includes arbitrary powers, combinations with cancellation giving integral t, and arbitrary selection of individual factors. It is not a bound for unrestricted multipliers.
+
+Here and below logarithms are natural. The theorem supplies coincidences by CRT, not a way to force them at a prescribed prime. Unlike prescribing the target solution, the same paid inventory will cover every possible nonzero target residue at r **before the successor fixing that target is selected**. The initial budget remains sterile. The family changes the cycle-length exponent in §3; it does not assert the additional exits on every cycle constructed there.
+
+## 8. Pricing the other labels
+
+Use §§4–6 with `ε=3/10`, replacing the congruence classes of (3) by
+
+    a≡1 mod 8,     r≡3 mod 4,     a≡r≡1 mod 73,
+    L=a+2r also prime.                                               (7)
+
+The extra linear form is nonparallel to the other three. For every odd prime except 73 choose locally `a=r=1` except at 3 where `a=1,r=−1`; at 73 the prescribed residues work. All four forms are odd. Thus the same prime theorem gives `≫Y²/log⁴Y` triples. The checks needed in §4 still hold: `S/4≡1 mod 4`, `b≡3 mod 8` (still 3 mod 4), `2r+a′≡7 mod 8`, and the two sign formulas become `χ(a_i)=(r_i/a_i)`, `χ(2r_i)=−(r_i/a_j)` by reciprocity. Hence the common symbol σ still works. All square, diagonal and conflict counts of §§5–6 apply, using the extra log loss in the initial count. We obtain `N=⌊Y^{29/40}⌋` triples. Stop at the directed graph and forbidden tuples of §6, before sampling. The possible successors of i are j; the corresponding portion of the orbit is `v=a_i → x=2r_i → y=a_j`.
+
+We will designate disjoint sets of K other retained triples per pivot i, using their prime labels L in (7). **Before choosing successors**, require `px≡−1 mod L` and `px≢−1 mod L²` at those primes (choose any such lift). At all other primes in `(Y,2Y]` take p equal to 1 locally. This extra data is compatible with every later choice of edges and retained triples containing the banks and pivots, because the funded primes are distinct and larger than Y. In addition to this data use precisely §4's classes on the primes through Y once the cycle is chosen. The log of the modulus is still `O(Y)` by PNT, and still `≫Y` already on the untouched primes through `.48Y`. As in §4, `p−1` is divisible by their product apart from 73, so `log p≍Y` for a Linnik choice. No primes in short intervals, no uniform prime-tuple hypothesis for a growing list of forms.
+
+**Complete price bound.** Every cycle label is in `(1.62Y,1.64Y)`, is odd and is 3 modulo 73. None is divisible by a selected a,b or r: the only possible odd proper multiplier would be 3 at r and even that is too small there. At a selected pivot x, a prime funded to a different pivot `x′` cannot divide `px+1` since `0<|x−x′|<L`. All other primes of the labels outside the pivot's bank act as if `p=1` for the purpose of divisibility of `px+1` (apart from those other banks just excluded). Indeed primes above Y with `p≡1` exceed `x+1`. For any label prime `ℓ≤Y` the untouched `M²` of §4 includes `ℓ^{2⌊log Y/log ℓ⌋}`. Since `x+1<Y`, this is strictly higher precision than `v_ℓ(x+1)`, hence `v_ℓ(px+1)=v_ℓ(x+1)`. It follows that every supported t in (2) is of the form
+
+    t=t₀ ∏_{L∈J} L,       t₀ | x+1,       J a subset of the pivot's own K labels.      (8)
+
+The exponent bound one is exactly why the lift modulo L² was specified. We only need necessity for general t; for `t₀=1` the divisibility in (2) always holds because the bank primes exceed v.
+
+## 9. Constructing the banks and the long cycle together
+
+**Many usable pivots, before any successor.** Write `L_s=a_s+2r_s` for the N distinct primes of the diagonal. The classical multiplicative large sieve for primitive characters, at moduli `≤Y` and coefficient length `≤4Y²`, gives
+
+    Σ_i Σ_{χ′≠1 mod r_i} |Σ_s χ′(L_s)|⁴ ≪ Y² N².
+
+Indeed use coefficients counting ordered pairs with product `L_s L_t`; their squared norm is `≤2N²` by unique factorization, and the moduli are distinct primes. Only `O(Y²/N²)` indices can have even one absolute character sum above `N/4`.
+
+**Connecting random indices.** In the §6 graph for (7) the deterministic deletions before the forbidden tuples cost `O(N Y^{.65+o(1)})` edges: `β=.65`. All but `O(Y^{.65+o(1)})` vertices have outdegree at least `N/3`. Also for each such i all but `O(Y^{.65+o(1)})` vertices j have at least `N/10` connectors c with `i→c→j`. For this quantitative form, given any set of `≥N/3` source vertices, the sum over targets j of the squared symbol sums from that set is `≪ Y^{1+o(1)} N` by the quadratic large sieve. Thus deviations above `N/20` cost `O(Y^{1+o(1)}/N)` targets; losing more than `N/40` edges per target to deterministic deletions costs `O(Y^{.65+o(1)})` more. This gives the connector assertion by taking the out-neighbors of i. For outdegrees use the transposed estimate with the full target set (reciprocity since all a are 1 mod 4). Loops cost at most one per vertex.
+
+Take `m=⌊Y^{1/20}⌋` independently and uniformly sampled ordered indices from the N, cyclically. In consecutive disjoint blocks of `K+1` samples, designate the first as pivot and the next K as its bank; leave any final incomplete block unassigned. With probability `1−o(1)`:
+
+1. The indices are all distinct, every pivot passes the `N/4` bound, and every successive pair has `≥N/10` connectors. This uses `m²/N=o(1)`, `m Y²/N³=o(1)` and `m Y^{.65+o(1)}/N=o(1)`.
+2. Every bank satisfies (6). Conditional on its pivot alone passing the bound, each nonprincipal character has sample mean with expectation of magnitude `≤1/4`. The probability of absolute sample mean above `1/2` is `≤4 exp(−K/64)` by Hoeffding on the two coordinates in `[−1,1]`, using deviation `1/(4√2)`. Union over at most `mY` tests suffices; the other inequality in (6) holds by choice of K. Here one fixes the pivot index with the stated bound and estimates over its K other independent draws, before conditioning on distinctness or good connectors.
+
+Insert between each successive pair one independent uniformly chosen connector from its available set (expose all samples first; abort if the connector counts fail). This gives a directed cycle once collisions and forbidden tuples are avoided. Indeed the probability of prescribed values at any d distinct positions in the interleaved list and proceeding past the connector counts is at most `(10/N)^d`: sample positions are independent uniforms and, conditional on them, each connector costs at most `10/N`. Thus the chance of any collision, any forbidden triple or any forbidden quadruple of §6 is
+
+    ≪ m²/N + m³ Y^{.35}/N + m⁴/N = o(1).
+
+Here `.35=1−β`. Reverse edges are not used in a simple cycle of this length. This proves that label distinctness, the full Type II exclusions and all the deterministic edge tests survive without deleting any designated bank member.
+
+**Defeat every short product at once.** For a pivot x corresponding to sampled i, its successor in triple indices is the random connector c immediately after it. By (4), for each proposed t the necessary congruence `a_i t a_c≡1 mod r_i` specifies at most one c, since the a interval is shorter than `r_i`. Conditional on the original samples the list (8) with `|J|≤⌊.01 log Y⌋` has size
+
+    ≤ τ(x+1) Σ_{j≤.01 log Y} binom(K,j) ≤ Y^{.14+o(1)}
+
+by the divisor bound and `binom(K,j)≤(exp(1)K/j)^j`. It is independent of c; this overcount even allows any divisor of `x+1` regardless of support. The probability of any short hit at any designated pivot is at most `10m Y^{.14+o(1)}/N=o(1)`. Keep a realization passing all tests, finish the CRT as in §8, and apply §7 to each bank. This proves the theorem, including simultaneous length and growth: `log(vt)=Θ(log²Y)=o(log p)` by (8) and the short-hit exclusion, and `u=(px+1)/(vt)`. In particular `x<u<p` and `d=(p+vt)/(4x)<p` eventually. These solutions are distinct even up to permutation: the ratio of the two p-free slots recovers the reduced pair `x,u`, hence the pivot and its multiplier. ∎
+
+## 10. Comparison and limit
+
+In the second moving-anchor notation of `notes/z109/ANCHOR.md` §§1–2 (comparison at `cf6acbcd0`, not a proof input), the output has `h=x+u`, paid legs x,u and inventory `(ph+1)/4=dxu`. It is not an integer ratio since `gcd(x,u)=1` by the charge-one equation and both grow. No donor-charge representation is assumed. The long jump has a particularly high price relative to small initial windows: for **any** positive integer l with `V=(p+l)/2` integral,
+
+    gcd(u,V) | l x−1,     u/gcd(u,V) ≥ u/(l x−1),
+
+because `u|px+1`. Thus for `l=p^{o(1)}` the uncovered part on that leg alone is `p^{1−o(1)}`. The construction gets the full complementary slot u by division after paying for k, not by bounding that uncovered part.
+
+The §1 screens apply; the parity adjustment in (7) is essential for the full modulus `8r_i`. There is no claim of funding (5) on arbitrary inputs or of an unconditional full-path hit. The new positive step is from multiple actual inverse coincidences with no selected multiplier to many paid jumps, with a matching order of growth for the minimum number of label primes on this family.
