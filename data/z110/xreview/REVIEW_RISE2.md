@@ -1,6 +1,6 @@
 # REVIEW_RISE2 — narrow other-lab check of three Astra-originated remarks in `notes/z110/RISE.md`
 
-Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addenda at the end cover the same three asides and one further reviewer-attributed sentence at `7256ae9ce5727263752688b216aef5eceb119510` and at `6dc9d422cd4e9c059b80499f4f72ef995d23e772`, where the variants of the director's induction (Prop. 2.5, §5) are also covered.
+Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addenda at the end cover the same three asides and one further reviewer-attributed sentence at `7256ae9ce5727263752688b216aef5eceb119510` and at `6dc9d422cd4e9c059b80499f4f72ef995d23e772` and `a20e7a7cf1cd2bd5f50707e573e319aeb1cb4778`, where the variants of the director's induction (Prop. 2.5, §5) are also covered.
 Scope: **only** these three remarks, which originate with the Astra director or the Astra reviewer and sit in a
 Claude-authored note, so they needed a check from the other lab:
 1. `RISE.md:56`, director's remark: no model of IE₁ has a Euclidean residue field at a prime (shape (E₂)).
@@ -155,3 +155,25 @@ is the author's and is **not** audited here. No review report was read.
   property cannot force a nonsquare, because in an algebraically closed field of characteristic 0 a definable set is
   finite or cofinite, and one containing 0 and closed under +1 has a complement closed under −1, hence empty.
 Verdict on (b): all three correct. No objection.
+
+## Addendum 3 — pin `a20e7a7cf1cd2bd5f50707e573e319aeb1cb4778` (22:35–22:36 UTC, 15 Dec 2026)
+
+Scope: changes since `6dc9d422cd4e9c059b80499f4f72ef995d23e772` to the attributed asides and to the director-induction
+passages covered in Addendum 2. Latest pin in `RISE.ready`; ancestry verified, `git diff --check` clean; the delta is
++5/−2 lines of `notes/z110/RISE.md`. No review report was read.
+
+* **Attributed asides:** the director's remark, the twist remark, the gluing computation and the `D_{4m}` sentence are
+  textually identical to `6dc9d422c`. Prop. 2.5 with its proof and the "What may be used" bullet are identical too.
+  Earlier verdicts stand (W3, W4 remain open as wording suggestions).
+* **§5 Remark, one sentence added (ultraproduct). Correct.** "Nor can it exclude (E₁): by Łoś every ultraproduct of
+  prime fields `𝔽_q` has the property …, and for `q≡3 (4)` such an ultraproduct is nonreal with exactly two squareclasses
+  and −1 a nonsquare." For each formula the statement "a definable set containing 0 and closed under +1 is everything"
+  is one first-order sentence (universally quantified over parameters), true in every prime field, so true in the
+  ultraproduct; this gives the property even for all definable sets, not only existential ones. "Exactly two
+  squareclasses", "−1 a nonsquare" and "−1 a sum of two squares" are first-order and hold in every `𝔽_q`, `q≡3 (4)`.
+  So a field of shape (E₁) has the property, and the general-form induction cannot rule (E₁) out. The claim is about
+  fields with the property, not about residue fields of IE₁-models being such ultraproducts; the sentence does not say
+  otherwise.
+* **Not covered:** the new Prop. 2.8 (`S₄ ⇔` two squares) and the label edit are the author's; Prop. 2.8 uses `LE₁` as
+  Prop. 2.6 does and is not a variant of the director's induction.
+Verdict: no change to any earlier verdict; the added sentence is correct. No objection.
