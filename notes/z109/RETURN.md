@@ -2,22 +2,22 @@
 
 Result: Power-close two-pole ratio changes across bounded multiplicative gaps require balanced factors of the second binomial (impossible if both phases tend to 1); separately, the height ceiling can be deleted at fixed algebraic or moving small edge targets.  Label: CONDITIONAL on rational truncated Vojta (V) below; §9 Laurent obstruction elementary; examples elementary (one uses Dirichlet).
 Scope: Rigidity, and hence weaker sufficient conditions for E(h,p), not existence at a prescribed prime. Only the first phase is needed for the factor theorem. §10 removes the height ceiling for nonlacunary returns at precision `p^{−j+o(j)}`, not for general positive rates.
-Review: none
+Review: cross-model hostile, Claude Opus ACCEPT R1 (§§0–7 at `02301bb80`, `ba322727f:data/z109/xreview/REVIEW_RETURN_OPUS.md`), conditional on (V); §6 arithmetic and §5 odd-power checks replayed, no audit of (V) or its Lean specialization. R2 (§§8–10 at `74cf600dc`) independent review pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
 # RETURN — two independent scales and a mixed logarithmic derivative
 
-## 1. Statements
+## 1. R1: factor and return theorems
 
 Use `notes/z108/GEOM.md` §§1–2,8. Fix `h=4 or 8`, prime `p≥5`, write `P_j=p^j`, and let `E(h,p)` mean a decomposition of `h/p` into three positive integer unit fractions. Rows are positive `u_i∈ℤ[1/p]`, `t_i=1/u_i`, `Σ t_i=h`, valuations `v_p(t_i)∈{0,j}` taking both values, with the shares of valuation j summing to valuation exactly j. Require two specified shares `t₁,t₂≥η>0` and `max u_i≤P_j^{1+o(1)}`. A two-pole row at large j necessarily has
 
     v=t₁/t₂=A/B,  (A,B)=1,  v≍1,  hAB | N₁=1+k₁p^j,
     k₁ | A+B,  p∤k₁AB(A+B),   u₃=N₁/h,   log k₁=o(j).          (1)
 
-Indeed the sole integer u has `p^j | hu−1`, so gives the third share; see GEOM (3) for the factorization and its converse. At order `s>j` write `w=A'/B'`, `N₂=1+k₂p^s` similarly. Write `ht` for absolute logarithmic height, so `ht(v)=log max(A,B)`.
+Indeed the sole integer u has `p^j | hu−1`, so gives the third share; see GEOM (3) for the factorization and its converse. At order `s>j` require the same sector with s replacing j, `t₁,t₂≥η` and `max u_i≤P_s^{1+o(1)}`. For a second two-pole row write `w=A'/B'`, `N₂=1+k₂p^s` as in (1), so `log k₂=o(s)`. Write `ht` for absolute logarithmic height, so `ht(v)=log max(A,B)`.
 
-**Factor theorem.** Suppose `j→∞`, `j→1` in `ℤ̂`, `s/j` bounded, and the two-pole ratios satisfy `|v−w|≪p^{−δj}` for some fixed `δ>0`. No second phase is assumed. Along this sequence, for all sufficiently late pairs with `v≠w`:
+**Factor theorem (conditional on (V)).** Suppose `j→∞`, `j→1` in `ℤ̂`, `s/j` bounded, and the two-pole ratios satisfy `|v−w|≪p^{−δj}` for some fixed `δ>0`. No second phase is assumed. Along this sequence, for all sufficiently late pairs with `v≠w`:
 
 * For a **bounded** positive integer D there are distinct coprime equal-degree polynomials `F,G∈ℤ[X]` with constant terms 1 such that
 
@@ -30,9 +30,9 @@ Indeed the sole integer u has `p^j | hu−1`, so gives the third share; see GEOM
 
   At resonance, on a subsequence with `ht(v)→∞`, (2) can be taken with `b|D` and `FG` prime to `1+k₁p^j X^{D/b}` in `ℚ[X]`.
 
-The main point is the irrational limit of `s/j`, where the two exponential variables cannot be put on a single curve by paying a negligible coefficient height. §§3–4 give the two-axis argument. The bounded D assertion is qualitative, with no numerical bound from (V). It is not a classification of which balanced factors fit an ES row. In particular the `k₂|A'+B'` test still matters. For fixed additive delay compare the sharper defect bounds of `notes/z109/PAIR.md` (independent argument).
+The main point is the irrational limit of `s/j`, where the two exponential variables cannot be put on a single curve by paying a negligible coefficient height. §§3–4 give the two-axis argument. The bounded D assertion is qualitative, with no numerical bound from (V). It is not a classification of which balanced factors fit an ES row. In particular the `k₂|A'+B'` test still matters. For fixed additive delay compare `899619655:notes/z109/PAIR.md` §§1–5 (independent argument, not reviewed here or used in the proof).
 
-**Return theorem.** In the nonlacunary criterion of GEOM §8 replace `j_{n+1}/j_n→1` by just `limsup j_{n+1}/j_n<∞`. This is still equivalent to E(h,p). More precisely, for *any* increasing sequence tending to 1 profinitely with successive share distances `≪p^{−δj_n}`, among successive two-pole pairs that change ratio, `j_{n+1}/j_n→∞` if there are infinitely many such changes.
+**Return theorem (conditional on (V)).** In the nonlacunary criterion of GEOM §8 replace `j_{n+1}/j_n→1` by just `limsup j_{n+1}/j_n<∞`. This is still equivalent to E(h,p). More precisely, for *any* increasing sequence tending to 1 profinitely with successive share distances `≪p^{−δj_n}`, among successive two-pole pairs that change ratio, `j_{n+1}/j_n→∞` if there are infinitely many such changes.
 
 Indeed an infinite subsequence of one-pole rows already gives E by the bounded integer reciprocal argument of GEOM §8. Otherwise successive ratios are power-close by `t₁,t₂≥η`. Any bounded-ratio subsequence of changes contradicts (2). In the bounded-gap criterion this forces a constant tail ratio. Then `k₁|A+B` is bounded, and `p^{j_n}≡p mod hAB` eventually, so (1) specializes. Conversely every E solution lifts along a sequence with `j_{n+1}/j_n→1` by GEOM §§2,8. In particular at `8/131,8/241` no chain with even bounded multiplicative gaps exists under (V). The conclusion on changes concerns **individual pairs**, not only chains, and excludes any fixed multiplicative enlargement of the block scales as a way to glue distinct ratios.
 
@@ -50,9 +50,9 @@ Here and below, inequalities of divisors verified on **horizontal** primes (over
 
 **One-axis rule.** Suppose a projection has function field M finite over `K(x)`, with K algebraically closed in M and x an axis `p^n`, `n≍j`. Then
 
-    M=K(T),          x=αT^d,     α∈K*,      d≥1.                  (4)
+    M=K(T),          x=αT^d,     α∈K*,      d≥1.                  (K)
 
-In fact take reduced inverse image of `x=0,∞` as boundary and allow any additional boundary of truncated count `O(1)` used below. On a smooth model resolving the boundary the generic fibre over B has genus g and r geometric punctures with `2g−2+r≤0`. Otherwise the log canonical bundle has positive degree on the generic curve. For an ample bundle A a high fixed multiple of this log canonical bundle minus A has a section on that curve by Riemann–Roch. Extend as a rational section and clear vertical poles, obtaining a log canonical height `≫H` on the sequence, contrary to (V) since the count for the axis costs only p. This is the relative argument of GEOM §4. Now x has both a zero and a pole, so `g=0,r=2`, those points are unique and K-rational, and (4) follows. In particular **any** permitted additional boundary supplies no other horizontal point. At specialization `ht(T)=(n log p)/d+o(H)`, `ord_p T=n/d+o(j)`.
+In fact take reduced inverse image of `x=0,∞` as boundary and allow any additional boundary of truncated count `O(1)` used below. On a smooth model resolving the boundary the generic fibre over B has genus g and r geometric punctures with `2g−2+r≤0`. Otherwise the log canonical bundle has positive degree on the generic curve. For an ample bundle A a high fixed multiple of this log canonical bundle minus A has a section on that curve by Riemann–Roch. Extend as a rational section and clear vertical poles, obtaining a log canonical height `≫H` on the sequence, contrary to (V) since the count for the axis costs only p. This is the relative argument of GEOM §4. Now x has both a zero and a pole, so `g=0,r=2`, those points are unique and K-rational, and (K) follows. In particular **any** permitted additional boundary supplies no other horizontal point. At specialization `ht(T)=(n log p)/d+o(H)`, `ord_p T=n/d+o(j)`.
 
 ## 3. Separating the ratio from the axes
 
@@ -75,7 +75,7 @@ We also use the same argument for one axis `x=p^s`, one mark `N₂=1+k₂ x`, `z
 
 A logarithmic wedge has at worst a simple pole. For an R zero or pole outside D₀ all axes are units and some mark `1+c x_i^m` vanishes. Replace `dlog x_i` in the wedge by `(1+c x_i^m)/(mc x_i^m) · dlog(1+c x_i^m)`; base differentials wedge to zero. This removes the pole. Over `(∞,1)` use `dlog R=((R−1)/R)dlog(R−1)` and the included x boundary. But `h_E≫H` by the real contact, using `1/x,R−1` as generators, contradicting (V). This proves the claim.
 
-For **one axis**, (4) now applies with the full D₀. Every zero or pole of R on the generic curve except `T=0,∞` is over a mark: otherwise it meets the strict-transform boundary, impossible by the rule. Hence R is a scalar times a power of T times signed powers of irreducible factors of the marked polynomials in T. This description persists after specialization, allowing further factorization (use polynomial divisibilities after shrinking B).
+For **one axis**, (K) now applies with the full D₀. Every zero or pole of R on the generic curve except `T=0,∞` is over a mark: otherwise it meets the strict-transform boundary, impossible by the rule. Hence R is a scalar times a power of T times signed powers of irreducible factors of the marked polynomials in T. This description persists after specialization, allowing further factorization (use polynomial divisibilities after shrinking B).
 
 ## 4. Irrational slope: the mixed derivative
 
@@ -86,7 +86,7 @@ Here `L/K(x,y)` is finite. With a rational top differential from B wedged into `
 **The poles of M are supported horizontally on J.** Check a horizontal prime where J has order zero, working over K.
 
 * On D₀ the wedge is a generator of relative log top forms at the generic point of that prime. The two log differentials are therefore a basis of log one-forms there. The dual fields preserve the local ring and the ideal of the prime, so `δ_x R/R` and its `δ_y` derivative are regular, whatever the order of R.
-* Off D₀ the axes are units and the differentials form an ordinary basis. Both fields preserve the local ring. If R has a zero or pole, some mark vanishes. The two marks cannot vanish together since the differentials are a basis. The vanishing mark is a uniformizer (its differential is nonzero modulo the prime), and R is a power of it times a unit. The possible singular part of `δ_x R/R` is an integer multiple of `δ_x N_i/N_i`; its transverse derivative is **identically zero**. This uses the K-derivations, not differentiation of a changing numerical coefficient.
+* Off D₀ the axes are units and the differentials form an ordinary basis. Both fields preserve the local ring. If R has a zero or pole, some mark vanishes. The two marks cannot vanish together: then x and y would both be algebraic constants on the prime, so modulo a uniformizer π both `dx,dy` would lie in the conormal line spanned by `dπ`, contradicting the basis property. The vanishing mark is a uniformizer (its differential is nonzero modulo the prime), and R is a power of it times a unit. The possible singular part of `δ_x R/R` is an integer multiple of `δ_x N_i/N_i`; its transverse derivative is **identically zero**. This uses the K-derivations, not differentiation of a changing numerical coefficient.
 
 Thus `ht(M)=o(H)` by §2. If M were transcendental over K, then `trdeg_K L=2` would give a relation between x and y over `K(M)`, contrary to the small-base independence. So `M∈K`. Taking trace down to `K(x,y)` gives
 
@@ -94,7 +94,7 @@ Thus `ht(M)=o(H)` by §2. If M were transcendental over K, then `trdeg_K L=2` wo
 
 Trace commutes with the derivation by separability. The constant Laurent coefficient at `y=0` of `δ_y` of a rational function is zero. Hence `M=0` **in the function field**. It follows that g is algebraic over `K(x)` and l over `K(y)`: for instance if g were transcendental over `K(x)`, the nonzero `δ_y` would vanish on a subfield over which L is finite.
 
-Apply (4) separately to the projections `K(x,g)` and `K(y,l)` with just their axis boundaries, obtaining
+Apply (K) separately to the projections `K(x,g)` and `K(y,l)` with just their axis boundaries, obtaining
 
     x=αT^d,       y=βS^e,       g∈K(T),     l∈K(S).
 
@@ -110,7 +110,7 @@ After specialization and replacing each curve variable by its **value times X**,
 
     U_i(X)=1+K_i X^{D_i},           K_i=k_i p^{j_i},    (j₁,j₂)=(j,s),
 
-with fixed positive degrees on our subsequence. Normalize their factors to constant term 1. They are integral by Gauss's lemma. Scalar prefactors from the function-field factorization are small: normalization at zero is done before the substitution, over K. Each factor value at 1 divides `N_i` and is a p-unit. Since `ord_p R=0`, the monomial powers of the curve variables must be zero: use (4) at p for one axis and the irrationality of λ for the two axes. In particular, with `m=1` in the one-axis case,
+with fixed positive degrees on our subsequence. Normalize their factors to constant term 1. They are integral by Gauss's lemma. Scalar prefactors from the function-field factorization are small: normalization at zero is done before the substitution, over K. Each factor value at 1 divides `N_i` and is a p-unit. Since `ord_p R=0`, the monomial powers of the curve variables must be zero: use (K) at p for one axis and the irrationality of λ for the two axes. In particular, with `m=1` in the one-axis case,
 
     R^m = γ · ∏ F_i(1)^{b_i},       ht(γ)=o(H),                    (6)
 
@@ -144,7 +144,7 @@ For the shared `U₁`, suppose its exponent is positive. Then `ord w−ord v ≥
 
 For clarity, bounded D along the original sequence follows by contradiction: choose changes whose minimum possible D tends to infinity (∞ if impossible), then the argument gives fixed D on a further subsequence. The same extraction applies to the strengthened resonant statement.
 
-**Odd-power test.** If `1+K X^D` with odd positive integer K is reducible over ℚ, some odd prime `q|D` has K a qth power. Here is a short check. Reverse the polynomial and write `D=2^t d` with d odd. If no such q exists, every rational irreducible factor has degree divisible by d, since the absolute value of its monic constant term is `K^{deg/D}`. Also `X^{2^t}+K` is irreducible: the quadratic start is clear. For nonsquare K each successive square root doubles the degree since the preceding root has nonsquare norm K. For `K=a²` odd, `ia` is not square in `ℚ(i)` (would require `a=2r²` with rational r), and nonsquareness persists up the quadratic tower by taking norms to `ℚ(i)` (the norm of a higher root down to that field is `−ia`, also nonsquare). The case `t=0` is trivial. Applying this to the dth power of a root shows its degree is divisible by `2^t`, proving irreducibility. Here `K₂` is odd since `h|1+K₂`; the test gives `q|s` and `k₂` a qth power because `p∤k₂`.
+**Odd-power test (special case of Capelli's binomial irreducibility criterion over ℚ).** If `1+K X^D` with odd positive integer K is reducible over ℚ, some odd prime `q|D` has K a qth power. Here is a short check. Reverse the polynomial and write `D=2^t d` with d odd. If no such q exists, every rational irreducible factor has degree divisible by d, since the absolute value of its monic constant term is `K^{deg/D}`. Also `X^{2^t}+K` is irreducible: the quadratic start is clear. For nonsquare K each successive square root doubles the degree since the preceding root has nonsquare norm K. For `K=a²` odd, `ia` is not square in `ℚ(i)` (would require `a=2r²` with rational r), and nonsquareness persists up the quadratic tower by taking norms to `ℚ(i)` (the norm of a higher root down to that field is `−ia`, also nonsquare). The case `t=0` is trivial. Applying this to the dth power of a root shows its degree is divisible by `2^t`, proving irreducibility. Here `K₂` is odd since `h|1+K₂`; the test gives `q|s` and `k₂` a qth power because `p∤k₂`.
 
 ## 6. Changes are real with only one phase
 
