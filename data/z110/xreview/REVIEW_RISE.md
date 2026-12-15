@@ -1,6 +1,6 @@
 # z110 RISE — independent hostile review (Astra on Fable)
 
-**R22: ACCEPT author claims as scoped at `4845172f3dbd5c21c1f8198ad8f0d4bb63d8fdbc`.** In particular §5.1 assumes a numerically least non-four-square, not just failure of four squares. The result is a collection of implications, reformulations and restricted negative tests, **not** a decision of ES in ℕ or of provability in IE₁. No countermodel of U is constructed. No external or priority audit.
+**R23: ACCEPT body at `3051ec132f415e9712f457fd886aad706bd3e6e9`; clarify §0(iv) modulus restriction.** In particular §5.1 assumes a numerically least non-four-square, not just failure of four squares. The result is a collection of implications, reformulations and restricted negative tests, **not** a decision of ES in ℕ or of provability in IE₁. No countermodel of U is constructed. No external or priority audit.
 
 ## Reviewed pins
 
@@ -31,6 +31,7 @@ Base `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`. I checked ancestry, cumulative 
 |R20|`bcca8dec4cf7d1b2968c09f909ea79d735d0730f`|§2.5 checks as a meta-implication on provability, not transfer of the implication as a formula.|
 |R21|`6d449edc2fb6c17c6be92a7eef989ed9ac0ecf80`|The proof-transfer scope, LE₁ input and sufficiency wording are now explicit.|
 |R22|`4845172f3dbd5c21c1f8198ad8f0d4bb63d8fdbc`|§2.6 prime criterion, LE₁ descent, theorem transfer and uniqueness of ordering checked.|
+|R23|`3051ec132f415e9712f457fd886aad706bd3e6e9`|§0/§5 summary: retain ordinary m coprime to P in §0(iv), and restrict the non-separation reading to this test.|
 
 **Independence.** I flagged two referee stress tests adopted as attributed asides (QUAD at P and Q, and graph gluing). Those, and the director's IE₁ induction remark, are assigned separately (`REVIEW_RISE2.md`); I do not certify another review's completion or count my own calculations as independently reviewed results. None is needed for the author's central implications. Inputs checked for applicability rather than re-proved: z79 `IE1_BASE` §§4,12, z83 `IE1_DECIDER` §10, z105 `CLOSURE` §§19–25, z108 `COMPLEX` §§2–2.2,7,9, z109 `MODEL` §§1,3–6. I inspected the relevant statements of z110 `QUAD` `b237acdd2`, `HOLZER` `467966872` and `BRAUER` `0ca00ac35`, not those lanes' proofs.
 
@@ -72,7 +73,7 @@ With the explicit minimum in R10 §5.1, the Euler-factor argument works for `0�
 
 ## Finite coverage
 
-Same-engine replays, isolated scratch, offline uv/Python, memory bound 700000 KiB: gamma `4000 4000` and parity `3000` at R1, twosq `3000` at R5 and **all three** at R7 matched their committed outputs byte for byte. Only the note changes R7→R22. Independent checks without calling the scripts:
+Same-engine replays, isolated scratch, offline uv/Python, memory bound 700000 KiB: gamma `4000 4000` and parity `3000` at R1, twosq `3000` at R5 and **all three** at R7 matched their committed outputs byte for byte. Only the note changes R7→R23. Independent checks without calling the scripts:
 
 * **Gamma.** For `5≤n<4000, n≡1 (4)` and `3≤d<4000, d≡3 (4)`, enumerate positive divisors t of `(n+d)/4`. Test `−t` by Euler's criterion at each prime dividing d (nonzero squares lift at odd primes by the simple-root lemma); compute `(t/n)` by multiplying prime symbols with multiplicities. All 1,621,850 passing `(n,d,t)` have symbol −1. Exactly 31 squares miss and 968 nonsquares hit; maximum least d is 27, first at 3705. At all 269 primes find the first prime `ℓ≡3 (4)` with `−p` square directly by Euler, check the recipe with each allowed r; 538 roots pass and maximum first ℓ is 31, first at 1453. The author's symbol loop on nonsquares tests the first success and all successes with `d<200`, not exhaustive through 3999; the docstring was corrected.
 * **Parity.** Independent of the author's divisor enumeration, scan `p/4<x≤3p/4`, `y≥x`, `px/(4x−p)<y≤2px/(4x−p)` and require integral `z=pxy/((4x−p)y−px)≥y`. All 46 prime rows agree, 1,174 triples, no repetitions within a triple. For `(f,f_I,f_II)` the only possible parity patterns are `000,011,101,110` since `f=f_I+f_II`; frequencies `14,8,14,10`. R1 fixed the earlier live ‘eight’ claim.
