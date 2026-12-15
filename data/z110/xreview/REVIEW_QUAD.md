@@ -7,12 +7,104 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 3 | `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 2: §0, new §6 tower lemma, new §8; §§1–5,7 unchanged; no scripts or data) | **ACCEPT**: §§1–8 PROVED rel. stated inputs **including Dirichlet GRH** (used for one ordinary prime in §8); no Leopoldt hypothesis remains. Remarks t1–t4, none blocking |
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5`: verified; both diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for both. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all three. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 3 (`b7ef80100`) — what is new
+
+* **§6 Tower lemma (ordinary number fields; replaces the (L₂) hypothesis).** `F₀ = ℚ`, `F_r = ℚ(A_r)`, `[F_r:ℚ] = 2^r`,
+  `A_r^{2^r} ∈ ℚ^×`, `A_{r+1}² = t_rA_r`, `t_r ∈ ℚ^×`. If `η_r ∈ Ê(F_r)` (pro-2 completed units) are norm compatible and each
+  is trivial at all dyadic places, then all `η_r = 1`. **Consequence:** norm-coherent balanced `α_r` of norm P (all-squares),
+  dyadically 1, have odd order modulo every ordinary h.
+* **§8 Theorem (now without Leopoldt).** At an all-squares odd prime P of a U-model, for each ordinary M>0 there is a divisor
+  `d > 1` of `P−1` with `(d,M) = 1`. Hence in a split `P = 1+ab`, a odd, b dyadic, both a and b are infinite.
+  Label claimed: PROVED rel. §0 inputs including ordinary Dirichlet GRH.
+
+## Pin 3 — verification
+
+**Independence.** From the 20:47 one-paragraph `QUAD.live` sketch I reconstructed the Leopoldt-removal on my own before the
+pin was read, in the equivalent T-adic form (limit cocycle `d: G_ℚ → ℤ₂[[T]](1)` with the affine action, graded pieces
+`ℤ₂(m+1)`, dévissage at the level of cocycles normalized to vanish on `D₂`). The pinned §6 is the same argument written with
+moments `c_m(g) = ∫ i^m dμ_g`. I then checked the pinned text line by line.
+
+* *Matching unit.* For each h, §5 gives `α^t ≡ u (h)`, t odd; in the finite 2-group `(O_F/h)^×{2}` the odd exponent can be
+  inverted, so α is matched by a unit; closed nonempty nested conditions on the compact group `Ê(F)` give η. `α ≡ 1 (2^j)`
+  for all j ⇒ η trivial in the pro-2 completion of `∏_{v|2} O_v^×`. ✓
+* *Kummer cocycle.* Coordinates `g(u_{g⁻¹τ,j})/u_{τ,j}`; verified the cocycle identity for the module `M_r = ℤ₂(1)[X_r]`;
+  coherent roots in j; a coboundary yields equivariant roots, hence a `2^j`-th root in `F_r` (stabilizer of the inclusion), so
+  the class detects η_r. ✓
+* *Normalization on `D₂`.* `ε_j` is a local `2^j`-th power at each dyadic completion (odd torsion is 2-divisible), so the
+  restriction to `D₂` is a coboundary at every level; compactness; uniqueness from `M_r^{D₂} = 0` (an open subgroup of `D₂`
+  fixing an embedding still has infinite cyclotomic image). Uniqueness gives exact norm compatibility; `d₀ = 0` because
+  `Ê(ℚ) = {±1}` injects 2-adically. ✓
+* *Affine action.* `X_r ≅ ℤ/2^r` via `A_r ↦ ζ^iA_r` needs exactly `[F_r:ℚ] = 2^r`; restriction is reduction of i;
+  `κ_{r+1} ≡ κ_r (2^r)` from `A_{r+1}² = t_rA_r`; action `i ↦ κ(g)+χ(g)i` with the extra χ from the twist. ✓
+* *First nonzero moment.* With lower moments identically zero, `c_m(gh) = c_m(g)+χ(g)^{m+1}c_m(h)` (binomial expansion);
+  `c_m|D₂ = 0`; all moments zero ⇒ measure zero (Mahler / the note's Lucas argument); `m ≥ 1`. ✓
+* *Odd inertia.* `c_m|I_ℓ` is a homomorphism to ℤ₂ (χ unramified), factors through tame inertia; conjugating by Frobenius:
+  the cocycle identity gives the factor `ℓ^{m+1}`, the tame relation gives ℓ; `m ≥ 1` and torsion-freeness ⇒ 0. ✓
+* *Global step.* `ρ = (c_m, χ^{m+1}) : G_ℚ → ℤ₂ ⋊ ℤ₂^×` is a homomorphism with pro-2 image, trivial on all odd inertia
+  groups. If `ρ(D₂) ≠ ρ(G_ℚ)`, a finite quotient yields an index-2 subgroup containing the image of `D₂`, i.e. a quadratic
+  field unramified at all odd primes in which 2 splits; the only quadratic fields unramified at odd primes are
+  `ℚ(i), ℚ(√2), ℚ(√−2)`, all ramified at 2. So `ρ(G_ℚ) = ρ(D₂)` and `c_m ≡ 0`. ✓ (This is the classical fact that the
+  decomposition group at 2 is all of `Gal(ℚ_{\{2,∞\}}(2)/ℚ)`.)
+* *Consequence.* The sets of matching units are compact, nonempty and mapped into each other by norms (norm commutes with
+  reduction mod h and `N(α_{r+1}) = α_r`); a coherent choice exists; the tower lemma kills it. ✓
+* *§8.* The decomposition `b = a_r s^N`, `a_r` supported in `S₀` with exponents `< N`, as an `∀E₁` alternative search:
+  IE₁ proof by least t in `b = s^Nt` (exact powers of each `q ∈ S₀` in t are `< N`; the remaining cofactor is a divisor
+  coprime to M, hence 1); transferred to U by z83 §10. `s_r` infinite and divisible by every ordinary power of 2 (§4).
+  `ρ = s_r/s_{r+1}²` satisfies `ρ^N = a_{r+1}/a_r ∈ ℚ`, so `ρ ∈ ℚ` by §2 (K ∩ Q̄ = ℚ); the exponent ranges force
+  `v_q(ρ) ∈ {0,1}`, so `t_r = ρ` is an ordinary positive integer, `a_{r+1} = a_rt_r^N`. Irreducibility of `X^N + a_r` from
+  primality of P; `A_{r+1}² = t_rA_r` consistent with `A_{r+1}^{2N} = −a_{r+1}`; `α_r = 1−A_rs_r`: norm P, balanced,
+  dyadically 1, `N_{F_{r+1}/F_r}(α_{r+1}) = 1−t_rA_rs_{r+1}² = α_r`. For large N and ℓ from §7, `ℓ > M`: `ℓ ∤ P−1`, the N
+  roots y of `X^N = −a_r` mod ℓ are distinct, `ys̄_r` runs over the roots of `X^N = 1−P ≠ 0`, all `1−ys̄_r` of odd order:
+  contradiction with §7. Smith corollary with `M = 2a`. ✓
+
+**Dependencies, as verified or not.**
+* Re-read and checked: z84 §4 (LLL as a rule-on-theorems loop at each ordinary rank), z79 §4 (Bézout in U by a
+  parameter-free loop). Not re-derived: z83 §10 (bounded-existential conservation) — used **only** for the decomposition
+  search in §8. For models of IE₁ (Smith's setting) it is not needed: the decomposition is proved in IE₁ directly and
+  `IE₁ ⊇ U`.
+* Ordinary inputs taken as classical: Dedekind ideal theory, Artin reciprocity for ray class fields, Kummer theory, tame
+  inertia relation, Dirichlet unit theorem, Mahler-type density of polynomials. Dirichlet GRH (campaign status: external
+  Lean check reported, unrefereed) is used for one ordinary prime `ℓ ≡ −1 (2N)` in `[N^{9/4}, 2N^{9/4}]`.
+
+## Pin 3 — attempted falsifications
+
+* Cyclotomic sub-case of the tower lemma (`A_r = ζ_{2^{r+1}}`, `t_r = 1`, `κ = (χ−1)/2`): the lemma then follows from the
+  known Leopoldt theorem for abelian fields — consistent; the cyclotomic units are norm-coherent but dyadically nontrivial.
+* Looked for a gap where the unit property is needed but not available: it is needed only for the zeroth moment, where the
+  note uses `d₀ = 0` instead; for `m ≥ 1` every continuous cocycle into `ℤ₂(m+1)` is automatically unramified at odd primes.
+* Looked for hidden use of a Galois or cyclotomic tower: none; only `[F_r:ℚ] = 2^r` and `A_r^{2^r} ∈ ℚ^×`.
+* Consistency with reviewer numerics C1 (§4-only coverings kill each tested ordinary a) and with the N = 2, 4 enumeration
+  (s2): no conflict.
+* Could not test the nonstandard statement numerically; the whole argument is semantic plus ordinary number theory.
+
+## Pin 3 — remarks (none blocking)
+
+* t1 Record that the IE₁ form needs no conservation (above).
+* t2 (= s1) GRH looks removable via an unconditional prime number theorem for moduli `2^r` with level exponent above 1/3
+  (recalled from the literature, **unverified offline**) after restating §7 for a window `ℓ ≤ N^{3−δ}`; otherwise every
+  summary line must keep "rel. Dirichlet GRH" (§0 does).
+* t3 Statement hygiene in the tower lemma (`Ê(ℚ) = {±1}`; the meaning of dyadic triviality) and the `r = 0` conventions in §8.
+* t4 Exports: the result is a scheme over ordinary M; the all-squares hypothesis is used semantically and nothing is claimed
+  about the existence of such P; Smith p. 430 "as read from the local OCR; later literature unchecked; no priority claim".
+* s2 of pin 2 is subsumed for finite support; it remains only as a GRH-free finite certificate for small cases.
+
+## Verdict on pin 3
+
+**ACCEPT.** I found no gap in §§1–8. Label "PROVED rel. the §0 inputs, including ordinary Dirichlet GRH" is justified as
+scoped: for each ordinary M, in every model of U an all-squares odd prime P has a divisor `d > 1` of `P−1` coprime to M;
+with a dyadic split `P = 1+ab` both factors are infinite. This is a necessary condition on hypothetical all-squares
+U-models. It is **not** a proof that every odd prime has a nonresidue in U or IE₁, **not** an ES statement and **not** a
+decision of `IE₁ ⊢ ES`. One cross-lab review by a single reviewer of a long chain (LLL transfer → ray descent → tower
+lemma → Stepanov); a second independent review is advisable before any STATUS promotion as a record, and priority has not
+been (and could not be) checked offline.
 
 ## Pin 2 (`f49d22ee5`) — what is new
 
