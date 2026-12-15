@@ -1,0 +1,1 @@
+signed sorted reps found (n<=10, m in 4,-4,1,8): 1363, bound violations: 0
