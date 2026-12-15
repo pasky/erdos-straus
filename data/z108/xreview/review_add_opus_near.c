@@ -10,8 +10,12 @@ typedef unsigned long long u64; typedef unsigned __int128 u128;
 static int *spf;
 static u64 g(u64 a,u64 b){while(b){u64 t=a%b;a=b;b=t;}return a;}
 int main(int argc,char**argv){
-  long P=atol(argv[1]); double Wf=atof(argv[2]); long M=P+4*(long)sqrt((double)P)+10;
+  if(argc!=3) return 2;
+  long P=atol(argv[1]); double Wf=atof(argv[2]);
+  if(P<3 || P>3000000 || !(Wf>=0 && Wf<=4)) return 2; // bounded reviewer replay
+  long M=P+4*(long)sqrt((double)P)+10;
   spf=calloc(M+1,sizeof(int));
+  if(!spf) return 1;
   for(long i=2;i<=M;i++) if(!spf[i]) for(long j=i;j<=M;j+=i) if(!spf[j]) spf[j]=i;
   int hard[840]={0}; hard[1]=hard[121]=hard[169]=hard[289]=hard[361]=hard[529]=1;
   double minr=1e9; long minp=0,minx=0; long nprimes=0,nhits=0,selfhit=0;
@@ -24,10 +28,14 @@ int main(int argc,char**argv){
       if(x==p){pr[k]=p;ex[k]=2;k++;} else { pr[k]=p;ex[k]=1;k++;
         while(y>1){int q=spf[y];int e=0;while(y%q==0){y/=q;e++;} pr[k]=q;ex[k]=e;k++;}}
       u64 divs[20000]; int nd=1; divs[0]=1;
-      for(int i=0;i<k;i++){int cur=nd; u64 m=1; for(int e=1;e<=ex[i];e++){m*=pr[i]; for(int j=0;j<cur;j++) divs[nd++]=divs[j]*m;}}
+      for(int i=0;i<k;i++){int cur=nd; u64 m=1; for(int e=1;e<=ex[i];e++){
+        if(nd+cur>20000) return 1;
+        m*=pr[i]; for(int j=0;j<cur;j++) divs[nd++]=divs[j]*m;}}
       int ok=0;
       for(int i=0;i<nd&&!ok;i++) for(int j=i;j<nd&&!ok;j++){u64 u=divs[i],v=divs[j];
-        if(g(u,v)!=1) continue; u128 uv=(u128)u*v; if(N%uv) continue;
+        if(g(u,v)!=1) continue;
+        u128 uv=(u128)u*v;
+        if(N%uv) continue;
         u128 val=(u128)(N/uv)*(u+v); if(val%d==0) ok=1;}
       if(ok){ nhits++; if(x==p) selfhit++; else { double r=fabs((double)(x-p))/sqrt((double)p); if(r<minr){minr=r;minp=p;minx=x;} } }
     }}
