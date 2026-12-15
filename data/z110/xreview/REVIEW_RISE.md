@@ -1,5 +1,7 @@
 # z110 RISE — independent hostile review (Astra)
 
+**R7: finite correction ACCEPT; R6 logic issue pending** at `5fed7dc37c0a1bcf9cba6bf7df1820532832e718`.
+
 **R6: REVISE a logic claim** at `59ea3259d2c6f9c990425d5909ae3ed85c541857`; R5 method correction also pending. The main Γ′, (E), (SR) and twist implications do not need the disputed principle.
 
 **R5: main results stand; minor method correction needed** at `23b522ab58af3cb67b9377ed3c02431fc570dacb` (including `09717b1d66fe727ae7f8bb5885a0ffe337f809b3`). The extra finite null is numerically correct, but the stated and implemented move sets differ. See R5.
@@ -77,3 +79,7 @@ Checked base and R4→intermediate→R5 ancestry, whitespace and full Δ (note, 
 ## R6
 
 Base and R5 ancestry, `diff --check` and the one-line note delta verified (actual parent R5, not the abbreviated parent in `.ready`). **No justification for `IE₁ ⊢ LU₁`**: this was also in §4 D, missed in my earlier review of that failed-route aside. I retract acceptance of that clause. `Z66_IE1.md:141` records Wilmers' open question; z80 `IE1_SPLIT` §7 and z83 `BCM_TS_LDIV` lines 259–260 explicitly distinguish `LE₁` from `LU₁`. Leastness of an ES failure involves a whole successful prefix, not supplied by the bounded-existential matrix. A hypothetical least failing prime is fine as an additional assumption. In the narrower §5 example with (E) and −1 nonsquare, for `0<a<P` nonsquare is equivalent to **−a square**, so `LE₁` suffices to select the least such a and then `−1=(a−1)+(−a)` is a sum of squares. This does not justify general `LU₁`. Conservation applies to the bounded factor-or-root version of `S₄`, to Γ′ and to the direct all-odd `L₃` (bounded residues and quotient); adding a factor escape to the last yields a different, prime-guarded test. It gives no *automatic* transfer of exclusions with more complex hypotheses, not a proof of nontransfer.
+
+## R7
+
+Verified base and R6 ancestry, `diff --check` and all changes (`RISE.md`, `z110_rise_twosq.py`, `twosq_lt3000.txt`). The new mode 3 ranges over **every** divisor of `−ac` as the new a; redundant neighbors do not affect the minimum predicate. All three author programs byte-replayed at this exact pin, all four local-minimum counts and the 195/211 population agree with R5's independent full scan. Inversion is accounted for in the text. R5's discrepancy is resolved. R6's `.ready` parent reference is corrected; the two leastness passages are unchanged.
