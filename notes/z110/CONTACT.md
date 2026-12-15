@@ -1,7 +1,7 @@
 ## §0
 
-Result: At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
-Result B: At all four failures 8/11, 8/17, 8/131, 8/241 even synchronization at every `1+iM` for an unbounded initial range of i is possible at **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`, to one fixed rational open-edge point. Label: PROVED rel. Dirichlet and Green–Tao–Ziegler on linear forms in primes; extension to arbitrary p≥7 CONDITIONAL on §8 prime supply (Dickson for two forms, or the specified Kummer GRH route).
+Result A: At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
+Result B–C: At **every prime p≥5**, h=4 or 8, including all four failures 8/11, 8/17, 8/131, 8/241, one can synchronize every `1+iM` for an unbounded initial range of i at **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`, to any one of a dense set of rational open-edge points. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices). The extra prime-target variant of §8 at general p≥7 is CONDITIONAL.
 Scope: A and B are separate constructions. Not the fixed exponential rate of `notes/z109/INVERT.md` §1, not existence of equal ratios and not ES.
 Review: cross-model report `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; pending).
 Triage: METHOD-CX
@@ -37,7 +37,7 @@ All six labels are comparable, tending to infinity. In fact with `H=max(A_i,B_i)
 
 Here Dickson means that twelve pairwise nonproportional integral affine forms of positive slope in one variable, with no fixed prime divisor of their product, are simultaneously prime infinitely often. Only **one tuple per (p,h)** is needed. The other number theoretic inputs are Dirichlet's theorem in reduced progressions, quadratic reciprocity with supplements, and elementary arithmetic. In particular no Artin primitive-root conjecture, field GRH or Vojta inequality is used in producing the rows.
 
-**Why these quantifiers.** In `INVERT` §2 the arithmetic input to the synchronized triple is a **common** ratio. Even replacing equality by the closest possible distinct ratios, keeping bounded k, phases, the exact orders and even imposing one rational limit, would give false positives at numerator 8. This differs from building long blocks with a variable delay (`GEOM` §11): the M,2M,4M are measured from **1**, not a free start. The hypothesis in `INVERT` that uses `RETURN` is safe: the distances here are nowhere near `p^{-δj₁}` for any fixed δ>0. The construction also exhibits a reason not to infer integrality at the limit from a unimodular triangle: its six large prime factors are made **different** so their six exponent conditions can be imposed independently.
+**Why these quantifiers.** In `INVERT` §2 the arithmetic input to the synchronized triple is a **common** ratio. A weakened test replacing equality by (2) at the displayed polynomial precision, keeping bounded k, phases, the exact orders and even imposing one rational limit, would give false positives at numerator 8. This differs from building long blocks with a variable delay (`GEOM` §11): the M,2M,4M are measured from **1**, not a free start. The hypothesis in `INVERT` that uses `RETURN` is safe: the distances here are nowhere near `p^{-δj₁}` for any fixed δ>0. The construction also exhibits a reason not to infer integrality at the limit from a unimodular triangle: its six large prime factors are made **different** so their six exponent conditions can be imposed independently.
 
 ## 2. A local triangle and a pencil
 
@@ -66,7 +66,7 @@ For each F choose a fixed positive integer `c_F` prime to pL, and require
 
 to be primes, with `q_F≡−1 mod 4p`. Here are all the local preparations for Dickson.
 
-Let S consist of the primes ≤13, p and all prime divisors of `2ab(a+b)`. Take `n₀` a large positive multiple of p avoiding the six roots modulo L (all six slopes are L-units); all F are then positive. For each F let `C_F` be the S-part of `F(n₀)`; neither p nor L occurs. Set `c_F=C_F ℓ_F` with distinct new large primes `ℓ_F∉S`. Choose `ℓ_F≡−F(n₀)/C_F` modulo every prime in S and also mod 4. Thus on a sufficiently fine residue class of `n₀` at S, `q_F≡−1` at all these primes and mod 4. This means in particular that every `r_F` is odd and neither form vanishes at any odd prime of S; at 3 the residues are 2 and 2. The actual residues of the labels at 2 or 3 may include zero; their valuations there have been removed **before** asking for primes.
+Let S consist of the primes ≤13, p and all prime divisors of `2ab(a+b)`. Take `n₀` a large positive multiple of p avoiding the six roots modulo L (all six slopes are L-units); all F are then positive. For each F let `C_F` be the S-part of `F(n₀)`; neither p nor L occurs in these parts by (3) and the root avoidance, though both are in S. Set `c_F=C_F ℓ_F` with distinct new large primes `ℓ_F∉S`. Choose `ℓ_F≡−F(n₀)/C_F` modulo every prime in S and also mod 4. Thus on a sufficiently fine residue class of `n₀` at S, `q_F≡−1` at all these primes and mod 4. This means in particular that every `r_F` is odd and neither form vanishes at any odd prime of S; at 3 the residues are 2 and 2. The actual residues of the labels at 2 or 3 may include zero; their valuations there have been removed **before** asking for primes.
 
 At `ℓ_F` choose n at the root of F and lift modulo `ℓ_F²` so `q_F≡−1 mod ℓ_F`. For each other label E require `E(n)` to be neither 0 nor `c_E mod ℓ_F`. These requirements are compatible, as follows. Choose the new primes one at a time by Dirichlet:
 
@@ -94,7 +94,7 @@ For the product of the two signs we have
 
     (−k/q)(−k/q')=(qq'/k)=(−1/k)(cd/k)=−χ(−1)χ(cd)=1.
 
-Here `(ℓ/k)=χ(ℓ)` for each prime `ℓ|cd` by `k≡−1/p mod 4ℓ` and reciprocity (for 2 use mod 8). Also `χ(cd)=χ(A_i B_i)` since both q's are −1 mod p, so (3) applies. Thus `−1/k` lies in the group generated by p at both primes: the nontrivial square p has order exactly the prime `r_F` once `q_F>p`.
+Here `(ℓ/k)=χ(ℓ)` for each prime `ℓ|cd` by `k≡−1/p mod 4ℓ` and reciprocity (for 2 use mod 8). Multiply with multiplicities to evaluate `(cd/k)`. Also `χ(cd)=χ(A_i B_i)` since both q's are −1 mod p, so (3) applies. Thus `−1/k` lies in the group generated by p at both primes: the nontrivial square p has order exactly the prime `r_F` once `q_F>p`.
 
 For each F solve `k_i p^{1+2^{i−1}M}≡−1 mod q_F` by prescribing one class of M mod `r_F` (odd prime). Let R be the product of the six `r_F`. Also impose `D|M`, with D the product of a fixed common period of p modulo all `2h c_{A_i} c_{B_i}` and the largest factorial ≤`log n`. Then `(D,R)=1` eventually; take `DR≤M<2DR` by CRT. This gives `M=n^{6+o(1)}`, the desired phases, (1) and the exact 2-part by (6). In particular `p∤A_i+B_i` by (3). Finally the share sum of the first two is `h−O(p^{-j_i})`; the ratios in (4) differ from `a/b` by `m_i/(b B_i)` in absolute value. Together with (2) and the fixed k's this proves all size and contact assertions.
 
@@ -139,7 +139,7 @@ there are rows (1) with
 
     k≤b(M),       ‖t−h(q,1,0)/(q+1)‖∞ ≤ p^{−j/b(M)},        max u_i ≤ p^{j+o(j)}.      (7)
 
-The `o(j)` bound is uniform within each configuration. The same holds for any `p≥7`, `h∈{4,8}` with the fixed seed in §8 (general prime supply conditional there). The proof uses the classical Dirichlet theorem and the Green–Tao–Ziegler linear forms in primes theorem, **no conjecture at the four failures**. N can be specified before M at each stage; there is no claimed lower bound on N in terms of M. One can also demand any fixed finite configuration of positive indices by including the intervening ones.
+The `o(j)` bound is uniform within each configuration. The same holds for any `p≥7`, `h∈{4,8}` with the fixed seed in §8 (general **prime q** supply conditional there). **§9 removes the prime restriction on the target and supplies a dense set at every p≥5, without a conjecture.** The exponents E below are fixed within a stage; j need not tend to 1 within that stage. The profinite limit is taken only as N increases. The proof uses Dirichlet's theorem and a ternary Vinogradov-type prime pattern below (we cite the more general Green–Tao–Ziegler theorem). N can be specified before M at each stage; there is no claimed lower bound on N in terms of M. One can also demand any fixed finite configuration of positive indices by including the intervening ones.
 
 In particular no choice of a diverging loss, however slow, recovers sufficiency from such returns even on the exact dyadic triple. In contrast with `GEOM` §11 the limit here is rational, the timing is anchored at 1, and the rate is just short of a fixed power. In contrast with A, the height multipliers can grow, the ratios have much larger height, and we no longer have Farey adjacency. All the k's can be powers of the **same fixed prime**. They are not claimed to be comparable. The construction uses the balanced-factor possibility from `notes/z109/RETURN.md` §§5–6 and `PAIR.md` §7, but with all factors of the common exponent escaping to infinity, and uses the order at zero to engineer the divisibility by k, not just to bound it.
 
@@ -230,3 +230,58 @@ This gives (8)'s second condition with `w=1`. **Conditional on Dickson** applied
 **Alternative, relative to Kummer-field GRH** as in `GEOM` §11 (hypothesis here; also using the Chebotarev, GRH prime ideal theorem, Brun–Titchmarsh and Mertens inputs there). It suffices that p be primitive at q and ℓ generate the squares there, with `(q−1)/2` prime to `dℓ`. In the preceding progression further exclude `q≡1 mod r` for every odd prime `r≤T`, with T fixed large including all prime factors of `pℓd`. This is a union of classes of positive density. At 2 the indices of p and ℓ have exactly the required 2-parts by reciprocity and `q≡3 mod 4`. For each odd prime `r>T` and `b=p,ℓ` the prohibited index divisibility is complete splitting in `ℚ(ζ_r,b^{1/r})`. As in `GEOM` §11 its degree is `r(r−1)` and its maximal abelian subfield cyclotomic of conductor r, disjoint from the fixed progression field. For `T<r≤U` Chebotarev therefore costs a relative fraction at most `∑_{r>T}2/(r(r−1))<1/2` for large T. For `r>U` use exactly the §11 tail bound separately for p and ℓ: upper density `O_{p,ℓ}(1/U)` among **all** primes under the stated GRH. Send U to infinity with T fixed. The resulting `R=(q−1)/2` is coprime to `2dℓ`, and `−1/p` generates the squares as p is primitive and R odd. This proves seed supply with no uniformity in varying progressions required.
 
 **Screens and decision for B.** F1 still uses a prime base and the q-nonresidue; the prime-power phase tends to 1. F2 is a direct falsifier even with the whole synchronized initial interval and the fixed rational target. In the h=4 general construction one can use `ℓp≢−1 mod 8`, giving `8∤1+k p^j` since j and E are odd. F3 and F4 have the same scope as in §5. This is a genuine prescribed-prime construction at a weakened rate, but the timing is obtained by letting the least prime of E escape. Keeping a bounded E>1 dividing j is incompatible with the profinite phase. No fixed-rate construction at arbitrary p follows.
+
+## 9. Two-way lifting: dense rational targets at every prime
+
+**Theorem C (PROVED rel. the classical prime inputs of §6).** Fix a prime `p≥5`, `h∈{4,8}`. Choose **any** two distinct primes `r₁,r₂>p+1` with `χ(r₁)=−1`. There is a prime ℓ and there are two progressions of positive integers U,V, each of positive step, such that (7) holds with target
+
+    h(Q,B₀,0)/(Q+B₀),          Q=r₁^U,    B₀=r₂^V,                (11)
+
+for **every** U,V in their respective progressions. Here k's for all rows, configurations and targets are powers of the one prime ℓ. For h=4 we can moreover have `8∤1+k p^j` throughout. The targets are dense on the open edge: the logarithms `U log r₁−V log r₂` are dense on the line by irrationality of `log r₁/log r₂` and density of irrational rotations, even with both U and V arbitrarily large. This is a fixed-target assertion, not a simultaneous limit of the targets to an arbitrary real at the rate in (7).
+
+The device replacing primitive roots is to pay with **powers on both sides**. First choose ℓ close to `−1/p` at the two target primes. Raising it to a fixed power will absorb any initial delay in lifting `r₁` at ℓ. Then the target exponents can be fixed. Only after that, lift the discrete logarithm of `−1/p` at the target primes to their now-known powers. We give the details to check the circularity risk in these choices.
+
+### 9.1 The initial accuracies
+
+Use
+
+    C=lcm(r₁(r₁−1),r₂(r₂−1)),     a_i=v_{r_i}(p^C−1),    i=1,2.
+
+Choose a sufficiently large prime `ℓ>max(r₁,r₂)` with `ℓp≡−1 mod h`, and
+
+    ℓ≡−1/p mod r_i^{a_i+1}     (i=1,2).
+
+These are reduced classes. For h=4 specify also `ℓp≡3 mod 8`. Set `d=ord_ℓ(p)`, `s=v_ℓ(p^d−1)` as before. Neither `r_i` divides d since `ℓ≢1 mod r_i` by the sizes of `r_i`. We have `(r₁/ℓ)=χ(r₁)=−1` by the same reciprocity calculation as (6), using `ℓ≡−1/p mod 4r₁`.
+
+Take a positive integer `T≡1 mod C r₁r₂` at least `v_ℓ(r₁^{ℓ−1}−1)`, and put `λ=ℓ^T`. This T is **fixed**, odd. Choose the progressions for U,V so that
+
+    U≡(ℓ−1)/2 mod ℓ−1,      r₁^U ≡ −1−λ p mod ℓ^{T+s+1},
+    V≡0 mod (ℓ−1)ℓ^{T+s}.
+
+For existence in the first line write `J=v_ℓ(r₁^{ℓ−1}−1)`. Then `r₁^{(ℓ−1)/2}≡−1 mod ℓ^J` by the sign and factorization of the difference of squares. Powers of `r₁^{ℓ−1}` fill all principal units `1 mod ℓ^J` at every higher precision by the odd-prime binomial lifting formula. Thus the line holds in a progression since `T≥J`. In particular `χ(QB₀)=(−1)^U=−χ(−1)`, so `p∤(Q+B₀)`. Also
+
+    H=(Q+B₀)/λ ∈ ℤ,            −H/B₀ ≡ p mod ℓ^{s+1}.           (12)
+
+### 9.2 Lift back at the target primes
+
+There is z such that
+
+    λ^z p ≡ −1 mod QB₀,      z≡1 mod C.                          (13)
+
+Indeed `λ≡−1/p mod r_i^{a_i+1}` since `C r_i|T−1` and `v_{r_i}(p^C−1)=a_i`. Consequently `v_{r_i}(λ^C−1)=a_i`. Solve
+
+    (λ^C)^y≡−1/(pλ) mod r_i^{n_i},         n₁=U,   n₂=V,
+
+independently by lifting: the right side is `1 mod r_i^{a_i+1}` and powers on the left fill the units `1 mod r_i^{a_i}` in that quotient. These impose classes on y modulo powers of the two distinct primes (possibly modulus 1). Combine by CRT and put `z=1+C y`. Thus with `R=ord_{QB₀}(λ)`, z is a unit mod R: every prime divisor of `φ(QB₀)` divides C. Moreover
+
+    gcd(R,dℓ^t) | C   for every t≥1.                             (14)
+
+In fact ℓ is larger than both primes, and d has no factor `r_i`; all other prime powers in R divide `lcm(r₁−1,r₂−1)` by taking the order in each prime-power factor separately. No assumption is made that one of the `r_i−1` is coprime to the other prime.
+
+### 9.3 Use the synchronized construction
+
+In §§6–7 replace `qF,G` by `QF,B₀G`, `ℓ` as the base of X and k by λ, and `q−1` in the initial modulus by `φ(QB₀)`. Explicitly `X=λ p^{j/E}`, `k=λ^E`, with all three prime indices of F,G larger than `QB₀`. By (13), `j≡1 mod φ(QB₀)` and `E≡z mod R` give `X^E≡−1 mod QB₀`. The power E is coprime to `φ(QB₀)` by construction, so `hQB₀|1+X`. Coprimality with the extra labels follows from evaluation at −1, where `F(−1)=ab, G(−1)=c`. Also `p∤(Q+B₀)` as required.
+
+Use the polynomial `W(Y)=(Q F(λY)+B₀ G(λY))/λ`. It is `H+B₀Y mod ℓ`; its unique ℓ-adic root is `−H/B₀ mod λ^{min(a,b)−1}` by (9). Take the prime indices large enough for (12) to give `v≡p mod ℓ^{s+1}`. Hence all `θ_t` in §7 exist with `w=1`. In (10) use `θ_{TE}` and modulus `E dℓ^{TE}`, so `λ^E|Q F(X)+B₀G(X)`. At a step of the induction with `t=v_ℓ(iL)`, require `E>t` as before. The two conditions determining the extra prime factor of E are compatible by (14): modulo the overlap the required E is 1 on each side, since `M₀≡0 mod d`, `θ_t≡1 mod d`, `z≡1 mod C`. The overlap with `iL` in (10) is still exactly `dℓ^t`. This completes the construction; in the last choice of M allow `b(M)≥λ^E` for every row. At h=4 the chosen lift gives `k p^j≡3 mod 8` as T,E,j are odd. No varying-field GRH or Dickson input enters C.
+
+**Scope.** The F1–F4 tests of §8 apply with (12)'s character sign at p in place of `(p/q)=−1`. The fixed input p is never averaged, and the targets can be generated without any initial ES solution. Even a nonresidue choice at an arbitrarily prescribed large first target prime and an exactly sharp dyadic valuation at four have not supplied a fixed exponential rate. Indeed simply requiring the multiplier `λ^E` itself to divide `Q+B₀` instead of using the low-order terms of the two cyclotomic products would lose the construction: `v_ℓ(Q+B₀)=T`. There is no claim of ES at any previously unresolved input.
