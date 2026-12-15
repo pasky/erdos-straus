@@ -1,7 +1,7 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` (§§0–21, pre-final). Verdict: ACCEPT throughout; no
-mathematical error found; no required fixes outstanding.** §§0–9 as before. §§10–13 relative to internal BRAUER
+**Current pin: `ca46fa01205107b74d88d5b1df00de20ea951024` (§§0–21, final pin given to me). Verdict: ACCEPT
+throughout; no mathematical error found; no required fixes outstanding.** §§0–9 as before. §§10–13 relative to internal BRAUER
 §§1,2,6,7 and HOLZER §3. §§14–17 and §§19–20 relative to §§10–11, BRAUER §7 and, where used, FIBRES Theorem parts 1
 and 2. §18 is a U-theorem relative to z109 MODEL §2 and does not use the all-squares hypothesis. §21 is correctly
 labelled CONDITIONAL (all-squares U-model with a prime-preserving true-arithmetic host; rel. §§10–11, BRAUER §7, FIBRES
@@ -10,11 +10,32 @@ me. Coverage of this report is cumulative: round 1 covered `b7ef80100653fe63ff8d
 round 2 the delta to `20d55a6db10bf2255ae765f1823499429367b81b`; round 3 to
 `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 to `fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5
 to `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (§§14–15); round 6 to `1a6d2096ccce46cefd5075b795373befc98944b9`
-(§§16–20); round 7 to `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (§21); round 8 the delta
-`8a6eb648dccb8010e6d57c781c7022ee1c5d9a76..0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` (pointers and clarifications).
+(§§16–20); round 7 to `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (§21); round 8 to
+`0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` (pointers and clarifications); round 9 the delta
+`0b7ae4e55a84ca0f959cde1d6db32f261bf43b76..ca46fa01205107b74d88d5b1df00de20ea951024` (two lines in §18).
 Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
 Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No review of QUAD, BRAUER, HOLZER or FIBRES by
 anyone else was read in any round.
+
+## Round 9 — last pin `ca46fa012` (22:59–22:59 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent check of the whole delta from `0b7ae4e55` (one commit, +2 lines: the "Shorter bound"
+paragraph of §18). Nothing else changed. **Verdict at `ca46fa01205107b74d88d5b1df00de20ea951024`: ACCEPT.**
+
+* **Claim.** In item 3 of §18's theorem one may require `d²<P`.
+* **The transferred sentence** is `∀E₁`: under the open guard `n=8a+1`, `d=4b+3`, `0≤z<d`, `n+z²=hd`, there are
+  `1≤e≤d`, `e≡3 (4)`, `e²≤n`, `0≤w<e`, k with `n+w²=ke`; all witnesses are bounded (`k≤n+d²` because `w<e≤d`).
+* **IE₁ proof, re-derived.** The set of moduli `m≡3 (4)`, `1≤m≤d`, carrying a root of −n is bounded existential and
+  contains d, so it has a least element m (`LE₁`). If `m²>n`: of the reduced root and its complement exactly one is odd
+  (m is odd; at root 0 take `r=m`), so there is an odd r with `0<r≤m`, `m|n+r²`. Then `n+r²≡2 (8)`, so
+  `t=(n+r²)/(2m)` is a positive integer with `mt≡1 (4)`, hence `t≡3 (4)`; and `t<(m²+m²)/(2m)=m` strictly because
+  `n<m²`. Since `t|n+r²`, r reduced modulo t is a root of −n modulo t, contradicting minimality. So `m²≤n`. Correct.
+* **Transfer and use.** z83 §10 moves the sentence to U; only the guarded search is transferred, not the minimisation.
+  At `n=P` prime `≡1 (8)` the guard is met by item 2, `e²≤P` is strict because P is not a square, and `e<P` gives
+  coprimality. Correct.
+* The equivalence 1 ⇔ 2 ⇔ 3 and the "Meaning" paragraph are untouched and unaffected. The paragraph adds a use of
+  z83 §10 and `LE₁` inside §18; both are already among the note's inputs, but §18's own label line ("rel. z109 MODEL §2
+  and ordinary Minkowski") could mention z83 §10 for this paragraph. Editorial only.
 
 ## Round 8 — pre-final pin `0b7ae4e55` (22:40–22:41 UTC, 15 Dec 2026)
 
