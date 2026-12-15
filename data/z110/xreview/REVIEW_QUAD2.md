@@ -1,18 +1,91 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `1a6d2096ccce46cefd5075b795373befc98944b9` (§§0–20). Verdict: ACCEPT throughout; no mathematical
+**Current pin: `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (§§0–21). Verdict: ACCEPT throughout; no mathematical
 error found.** §§0–9 as before. §§10–13 relative to internal BRAUER §§1,2,6,7 and HOLZER §3. §§14–17 and §§19–20
 relative to §§10–11, BRAUER §7 and, where used, FIBRES Theorem parts 1 and 2. §18 is a U-theorem relative to z109
-MODEL §2 and does not use the all-squares hypothesis. The inputs BRAUER, HOLZER, FIBRES and MODEL were checked for
-applicability of their statements, not audited by me. Coverage of this report is cumulative: round 1 covered
-`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
+MODEL §2 and does not use the all-squares hypothesis. §21 is correctly labelled CONDITIONAL (all-squares U-model with
+a true-arithmetic host in which P stays prime; uses §§10–11 and FIBRES part 2). The inputs BRAUER, HOLZER, FIBRES and
+MODEL were checked for applicability of their statements, not audited by me. Coverage of this report is cumulative:
+round 1 covered `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
 `20d55a6db10bf2255ae765f1823499429367b81b`; round 3 to `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 to
 `fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5 to `7d2e2585bfeb7131b71b27b440a01ef2e35292eb`
-(§§14–15); round 6 the delta `7d2e2585bfeb7131b71b27b440a01ef2e35292eb..1a6d2096ccce46cefd5075b795373befc98944b9`
-(new §§16–20, §0, edits in §14). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and
-`git diff --check` clean at every pin.
+(§§14–15); round 6 to `1a6d2096ccce46cefd5075b795373befc98944b9` (§§16–20); round 7 the delta
+`1a6d2096ccce46cefd5075b795373befc98944b9..8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (new §21, §0, one label on §18,
+Replay). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
 Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No review of QUAD, BRAUER, HOLZER or FIBRES by
 anyone else was read in any round.
+
+## Round 7 — §21 at `8a6eb648d` (22:32–22:35 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent hand check of the whole delta (one commit, +30/−5 lines): §21 line by line, with the
+local comparisons and the class-number consequence as the main targets; §0 label/scope/triage; the label added to
+§18's theorem; Replay. **Verdict at `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76`: ACCEPT; §21 correctly CONDITIONAL.**
+
+### What I checked
+**Transfer skeleton.** Correct. The Q-torsor over A attached to `G→Q` is a free A-algebra with finitely many tables;
+torsor identities are finitely many polynomial identities in R-numerators and P. Every added requirement is either
+quantifier-free in the ordered-ring language or existential with witnesses in R, so it survives the ordered embedding
+into the host. Primality of P is universal and does **not** survive by itself; it is exactly the extra hypothesis. The
+resulting sentence ("there are a prime and numerators, larger than any given bound, with …") is first-order, true in
+the host, hence true in ℤ. An ordinary solution gives a Q-torsor over `ℤ[1/(2p)]`. No conflict with the host having
+nonsquares modulo P: `R/PR` need not be all of the host's residue field.
+
+**Local comparisons.**
+* *Odd `q≤B`.* Fixing the residues of the numerators and of P modulo q fixes the `𝔽_q`-torsor, hence the Frobenius
+  class; in R it lies in a conjugate of the dyadic image by (F), so its image lies in a conjugate of `⟨c′,x′⟩`.
+  "p a square modulo q" comes from §4. Correct.
+* *Infinity.* Existence of an equivariant isomorphism with the `c′`-model over the real closure is, by Tarski, a
+  quantifier-free condition with integer coefficients on the tables; it holds in R, passes to the host and to ℤ, and
+  there it describes the real torsor. Correct.
+* *Isomorphism criterion (step 2).* `Isom_Q(U,V)=Spec (U⊗V)^Q` is finite étale of rank `|Q|`; the characteristic
+  polynomial of an invariant element has the values at geometric points as roots; a simple root in the base field
+  singles out a Galois-fixed point, i.e. an isomorphism; composing with the averaging projector only adds zero roots,
+  so "nonzero" is the right extra condition. Both directions correct. The criterion is applied in `ℚ₂` and `ℚ_p` to
+  genuine torsors on both sides, which is what it needs.
+* *At 2 (step 3).* The reference is the actual `ℚ₂`-torsor of the R-data; a simple nonzero root persists under 2-adically
+  small changes of the tables, and the required closeness is an ordinary power of 2 because all denominators are powers
+  of `2P` with `P₂=1`. So the whole local torsor is preserved: decomposition = inertia = image of the dyadic group
+  `=⟨c′,x′⟩` (§11). Correct.
+* *At P (step 4).* Over `H_P` the torsor is induced from the Kummer torsor `Z^m=P`, `m=ord(t′)`: the local pro-2 group is
+  procyclic and the totally ramified extension of degree m is unique because units are m-th powers (§10). The
+  certificate `ord b=h`, `ord F′(b)=j`, `ord F(b)>2j+h+1` does imply a root β with `ord β=h` and `ord F′(β)=j`
+  (I re-derived the Hensel margins), in `H_P` and equally in `ℚ_p`. The order of choices is sound: approximate the
+  auxiliary coordinates and ζ first, then the root of the perturbed polynomial. The conditions are valuation statements
+  in `R_(P)`, expressible by divisibility witnesses and Bézout rows, hence existential with witnesses in R. In the
+  ordinary specialisation `p≡1 (m)` is forced by the approximate root of unity of exact order m, ζ lifts, and the same
+  formal polynomial has a simple nonzero root, so the `ℚ_p`-torsor is the induced Kummer torsor: decomposition =
+  inertia `=⟨t′⟩`. This is consistent with the tame relation `στσ⁻¹=τ^p`, which only asks `m|p−1`. Correct.
+* *Connectedness.* The monodromy group contains conjugates of `⟨c′,x′⟩` and of `⟨t′⟩`; these generate Q modulo the
+  Frattini subgroup, hence Q. Correct.
+
+**Class-number consequence.** Correct as a conditional statement.
+* With the dihedral images `c′=(0,−1)`, `x′=(0,+1)` (trivial), `t′=(1,−1)`: both local groups at 2 and p are reflection
+  subgroups of order 2, meeting the translation subgroup trivially. Identifying the sign cover with `ℚ(√−p)` is one
+  more finite table isomorphism, as stated. So the cyclic `2^j`-extension of `ℚ(√−p)` is unramified everywhere and
+  split completely above 2 and p; above odd `q≤B` the Frobenius over ℚ is trivial or a reflection, so the primes above
+  q split completely in either case (the "p square modulo q" clause is not needed for this step).
+* Class field theory then gives a surjection `Cl(−4p)→ℤ/2^j` killing the classes of all primes of norm `≤B` and of the
+  primes above 2 and p. Sanity against genus theory: for `p≡1 (8)` the 2-part of `Cl(−4p)` is cyclic and the class of
+  the prime above 2 is its element of order 2, so the consequence forces `2^{j+1}|h(−4p)` and puts all small prime
+  classes in the subgroup of `2^j`-th powers. Nothing known to me contradicts infinitely many such p, and the note
+  claims neither existence nor failure. Correct and correctly hedged.
+
+**§0, §18 label, Replay.** Round-6 items G3 (§18 labelled at its theorem; scope line now says it is a separate
+U-theorem) and G4 (Replay covers §§14–21) are addressed. G1 is **not**: §0 and §14 still cite FIBRES at `58eb75d79`.
+
+### Concerns (none blocking)
+* **H1 (dependencies of §21 in the label).** The §0 label says "CONDITIONAL on an all-squares U-model with the indicated
+  true-arithmetic embedding". Add "and rel. §§10–11, BRAUER §7 and FIBRES part 2 (F)", as the section text does.
+* **H2 (strength of the host hypothesis).** Two separate requirements are bundled: R must satisfy the universal theory
+  of ℕ to embed in any model of true arithmetic, and P must remain prime in the host. The note flags the second; the
+  first deserves a sentence too.
+* **H3 (reading of the test).** Only the third bullet (Frobenius at small q) and the class-number consequence use more
+  than the shape of the local groups at 2 and p. The note rightly makes no claim about the status of these conditions
+  over ℚ; any summary should keep that sentence.
+* H4. G1 from round 6 still open (FIBRES pin). H5. The §0 Review line can cite this report for §§16–21.
+
+**Not covered in round 7:** proofs in FIBRES, BRAUER, HOLZER, MODEL; `notes/z83/U_TRAP.md` (cited as motivation only);
+whether the class-group consequence is true or false over ℚ; Lean; priority literature.
 
 ## Round 6 — §§16–20 at `1a6d2096c` (22:22–22:27 UTC, 15 Dec 2026)
 
