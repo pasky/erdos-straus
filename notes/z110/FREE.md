@@ -2,8 +2,8 @@
 
 Result: At **each fixed** prime least quadratic nonresidue q≥11 there are soluble primes at which even the least **positive rational height** of a negative HJ word of length ≤3 exceeds exp((log p)^κ), for each κ<1/3. Label: PROVED rel. the §1 inputs (including the small-q integer check in §2).
 Scope: Lower bound infinitely often, not an obstruction to ES or even to existence of a short negative word at those primes. Also applies to simultaneous record splices as specified in §6.
-Review: cross-model R1 and R1b ACCEPT through §6 at `04a4378be`; `data/z110/xreview/REVIEW_FREE.md` for coverage. R2 pending.
-R2 result: For the §7 cubic shots, s≤(1/11+o(1))p⁴ at hard primes; the leading constant is attained for unrestricted odd carriers and, conditionally, prime carriers. Label: PROVED (elementary bound, Dirichlet sharpness for unrestricted carriers); CONDITIONAL on Schinzel H for prime sharpness. Scope: the shot parameters, not arbitrary cap-one packets, and not ES. §8 is a sign test and method counterexample.
+Review: cross-model R1 and R1b ACCEPT through §6 at `04a4378be`; R2 ACCEPT at `be7acf8b4` for §§7–8; see `data/z110/xreview/REVIEW_FREE.md` for coverage. V1–V4 edits after that review.
+R2 result: For the §7 cubic shots, s≤(1/11+o(1))p⁴ at hard primes; the leading constant is attained for unrestricted odd carriers and, conditionally, prime carriers. Label: PROVED (elementary bound, Dirichlet sharpness for unrestricted carriers); CONDITIONAL on Schinzel H for prime sharpness. Scope: the shot parameters, not arbitrary cap-one packets, and not ES. §8 is a sign test and method counterexample. R2 triage: METHOD-CX / WAVES only; STATUS delta: none for §§7–8.
 Triage: RECORD (repository comparison); BARRIER-SCOPED for splices.
 STATUS delta: §1D witness sizes: sharpen the z79 A_min infinitely-often clause to “For each fixed prime least nonresidue q≥11 and fixed κ<1/3, infinitely many primes p≡1 (840) have least max(U,V) of a positive rational slope U/V mod p giving a negative HJ word of length ≤3 finite and >exp((log p)^κ) (z110 FREE §§1–5, same transfer inputs as z79 WILD_ES §9, computer-assisted).” Retain z79's prescribed-endpoint result. No external priority claim.
 
@@ -165,7 +165,7 @@ Independently of §§1–6, take n≡1 (4), n>1. A cubic shot here is an odd pos
 
     m | s³+1,    x=(n+m)/s ∈4ℕ,    (m,n)=1.                    (7)
 
-Then with K=xs/4, b=(s³+1)/m and Y=nKb one has `4/n = 1/K + 1/Y + s³/Y`. The last denominator may be nonintegral. It is integral iff s²|x, by (s,nb)=1. In particular with s prime, s∤x this is an actual linked cap-one packet of reduced root s (`notes/z85/CAP.md` §0); with unrestricted s there is **no** squarefree claim. If m|s+1 instead, simply replace s³ by s in the split, including in the definition of b: since s|K this gives ES. The purpose of allowing cubes is to seek this linear payment via other decompositions of the *same* arithmetic data.
+Then with K=xs/4, b=(s³+1)/m and Y=nKb one has `4/n = 1/K + 1/Y + s³/Y`. The last denominator may be nonintegral. It is integral iff s²|x, by (s,nb)=1. In particular with s prime, s∤x this is an actual linked cap-one packet of reduced root s (definition in `notes/z85/CAP.md` §0, first paragraph after “What is improved”: s divides both K and Y); with unrestricted s there is **no** squarefree claim. If m|s+1 instead, simply replace s³ by s in the split, including in the definition of b: since s|K this gives ES. The purpose of allowing cubes is to seek this linear payment via other decompositions of the *same* arithmetic data.
 
 The unit condition matters on composites (n=21, s=11, m=111 violates it). At primes n=p it follows from the other conditions. Indeed (s,p)=1 and `(s/p)=(−m/s)=−1` by reciprocity: m≡3 mod4 and `(s/m)=(s³/m)=(−1/m)=−1`. Thus p cannot divide s³+1. The same negative Jacobi sign, with n replacing p, excludes odd squares. This sign does not put s itself in a prescribed divisor class.
 
@@ -186,13 +186,13 @@ Indeed mb≡1 mod s and m≡−n mod s give c. Then c≡1/s mod b gives b|c³+1 
 
 ### 7.2 Height and sharpness
 
-**Theorem (PROVED).** For (7), s≪n⁴. At primes p in the six hard classes, s≤p⁴/11+O(p³). With prime s and p≡1 (840) this improves to p⁴/19+O(p³). This sharpens the cubic height cutoff s≪p⁶ in `notes/z81/CAP_ZERO.md` §6 **with the actual 4-divisibility imposed**; that note's cutoff also treats shots without it.
+**Theorem (PROVED).** For (7), s≪n⁴. At primes p in the six hard classes, s≤p⁴/11+O(p³). With prime s and p≡1 (840) this improves to p⁴/19+O(p³). In fact the order bound below sharpens the s≪p⁶ cutoff of `notes/z81/CAP_ZERO.md` §6 even **without** the 4-divisibility; the smaller leading constants use (7).
 
 Indeed if x≥y, then y≤4n. Otherwise s≤(x/y+1/4)·16/15, c≤(1+1/4)·16/15 by d=xy−n², so c=1; then b≤2 by b|c³+1 and y=(1+s)/b=n+2/b≤n+2, impossible. Thus d≤n³+y³≤65n³ and
 
     s=n⁴/(d y²) + 2n²/y² + d/y² + n y/d.                         (9)
 
-The remainder is O(n³). For x<y one gets x≤4n by symmetry (the proof only used the displayed relations), and s=x²/d+n(n²+d)/(xd)≪n³. At hard p the leading term for y≥3 has d y²≥27. When y=1, d≡3 (4) divides p³+1, divisible by neither 3 nor 7 since p is a unit square at both. Thus d≥11, and below 19 only 11 remains. At p≡1 (840), d=11 forces 5|s via (9), excluding large prime s.
+The remainder is O(n³). For x<y one gets x≤4n by symmetry (the proof only used the displayed relations), and s=x²/d+n(n²+d)/(xd)≪n³. Thus even assuming just m|s³+1 and s|n+m with n,s,m positive gives s≤n⁴+O(n³): the forward algebra for c,x,y,m',d and the identities uses neither parity nor coprimality with m, since (s,b)=(s,m)=1. This leading term is attained with y=d=1, x=n²+1, s=x²+n and m=xs−n (as in the reverse algebra). At hard p the leading term for y≥3 has d y²≥27. When y=1, d≡3 (4) divides p³+1, divisible by neither 3 nor 7 since p is a unit square at both. Thus d≥11, and below 19 only 11 remains. At p≡1 (840), d=11 forces 5|s via (9), excluding large prime s.
 
 **Sharpness.** For d=11 take p≡169 mod840 and p≡10 mod121. For d=19 take p≡1 mod840 and p≡8 mod361. In both cases y=1 works, by cubing the given residues. Hence for unrestricted carriers the respective leading terms are attained on prime progressions (Dirichlet). For prime carriers this conclusion is **CONDITIONAL on Schinzel H**. On the chosen progression require primes P and
 
@@ -215,7 +215,7 @@ Indeed xy≡n² and y≡−n mod d give x≡−n mod d since (d,n)=1. Conversely
 
     (d/n) = (−1)^(D+U+DU) (2/d₀)^ν [(2/n)(2/y₀)]^δ.
 
-If d and y are odd, the sign is positive only for d≡y≡1 mod4; in this case x,a≡2 and t≡3. At d≡3 we have 4|x, and at d≡1, y≡3 we have 4|a. This also handles odd d with x odd by symmetry. For odd d and x,y both even, d≡3 (4) and a,t≡1 (4); at d≡3 (8) both x,y are exactly twice odd numbers and the sign is positive, whereas at d≡7 (8) a multiple of four occurs and the sign is negative. For 4|d one has y≡3 (4); the last factor is 1, using y≡−n mod8 when δ≥3. Finally if d≡2 (4), xy≡3 (4); take y≡3, x≡1 after exchange. Then t is odd and the sign is negative iff y≡−n mod8, precisely 4|a. ∎
+If d and y are odd, the sign is positive only for d≡y≡1 mod4; in this case x,a≡2 and t≡3. At d≡3 we have 4|x, and at d≡1, y≡3 we have 4|a. This also handles odd d with x odd by symmetry. For odd d and x,y both even, d≡3 (4); at d≡3 (8) both x,y are exactly twice odd numbers, a,t≡1 (4) and the sign is positive, whereas at d≡7 (8) a multiple of four occurs and the sign is negative. For 4|d one has y≡3 (4); the last factor is 1, using y≡−n mod8 when δ≥3. Finally if d≡2 (4), xy≡3 (4); take y≡3, x≡1 after exchange. Then t is odd and the sign is negative iff y≡−n mod8, precisely 4|a. ∎
 
 **Only one slot pays by the displayed identity.** At d=4D it gives the known c=1 Type I slice, denominators `Da, Dt, nDat` (compare `BRAINSTORM/z52b_free_fable.md` item 300). This is not the López b=1 line of `B1_LINE.md`. At a=4A it gives `Da,Dt,nDat` with D=d/4 **rational**; the term with t can still cost a factor four. At x=4X, xa=nt+1 gives the pair budget `Xa=(nt+1)/4`, but t|na+1 does not hand over two divisors of Xa opposite mod t. There is no analogue of the five *paying* slots of `DEDEKIND_ES.md` Thm 4.5 in this argument. At p=2521 even allowing every positive pentagon (10) fails to give 4|d, despite 13 negative ones. So no descent living within (10) can turn mere negativity into that payment at every hard p.
 
