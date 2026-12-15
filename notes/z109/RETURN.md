@@ -1,7 +1,7 @@
 ## §0
 
-Result: At a fixed prime, a change of two-pole ratio at positive power contact forces the quotient of two balanced factors of the second binomial, throughout **every bounded multiplicative gap**; if both orders tend to 1 profinitely, every ratio change requires gaps with `s/j→∞`.  Label: CONDITIONAL on rational truncated Vojta (V) below; examples elementary (one uses Dirichlet).
-Scope: Rigidity, and hence a weaker sufficient recurrence condition for E(h,p), not existence at a prescribed prime. Only the first phase is needed for the factor theorem. No optimal defect exponent claimed.
+Result: Power-close two-pole ratio changes across bounded multiplicative gaps require balanced factors of the second binomial (impossible if both phases tend to 1); separately, the height ceiling can be deleted at fixed algebraic or moving small edge targets.  Label: CONDITIONAL on rational truncated Vojta (V) below; §9 Laurent obstruction elementary; examples elementary (one uses Dirichlet).
+Scope: Rigidity, and hence weaker sufficient conditions for E(h,p), not existence at a prescribed prime. Only the first phase is needed for the factor theorem. §10 removes the height ceiling for nonlacunary returns at precision `p^{−j+o(j)}`, not for general positive rates.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -163,3 +163,102 @@ Let `f(Z)=Φ₁₈(Z)=Z⁶−Z³+1`, `g(Z)=Φ₆(Z)Φ₁₀(Z)=(Z²−Z+1)(Z⁴�
 | F4 prime zeros | No designated fibre, (★) or `gstar` restriction; GEOM §7 tests ordinary lifts on both panels. No assertion that these restricted counts are positive. |
 
 Proof and examples above are symbolic; no numerical or external verification input. For the inherited finite controls only: `ulimit -v 900000; timeout 30 uv run --offline --no-project python scripts/z108_geom.py` (coverage in GEOM §7). No averaging over p supplies the missing chain. At a prescribed prime and both phases, even switching between scales with a fixed large quotient cannot circumvent the need for an eventually constant ratio. This does not exclude isolated contacts or the sparse blocks of GEOM §11, and neither constructs a global bounded-gap chain nor bounds the growth beyond divergence at a change.
+
+## 8. R2: the Laurent height ceiling at a marked edge is redundant
+
+**Height-free contact theorem** (conditional on (V)). Keep the two-pole sector, `j→∞`, `j→1` profinitely, and write `P=p^j`, `H=log P`. Drop `max u_i≤P^{1+o(1)}` altogether. Allow `t₁,t₂≥P^{-o(1)}`. Suppose that for some fixed δ>0,
+
+    |F(v)| ≤ P^{−δ},     v=t₁/t₂,                                (7a)
+
+where F is a **moving nonzero rational polynomial** of bounded degree with all coefficients of height `o(H)`. Then `ht(v)=o(H)`, `k₁=P^{o(1)}` and `F(v)=0` eventually.
+
+Thus GEOM §1 A and B have the same conclusions **without the height ceiling**: in A take `F(v)=bv−a`, in B the minimal polynomial of the fixed algebraic target ratio (decrease δ slightly). The specialization to p still uses A's specific phase versus target size, not merely small coefficient height. The one-pole argument of GEOM §2 already uses no ceiling. A further example used below is power approximation of `AB/(A+B)²` to a moving small rational z: take `F(v)=v−z(v+1)²`.
+
+Indeed (1) holds without `log k₁=o(j)` and with the weaker ratio bound `v,v^{-1}≤P^{o(1)}`: the integer coordinate cannot be first or second. From `k₁≤A+B≤P^{o(1)}√(AB)` and `AB≤(1+k₁P)/h` we get `k₁≤P^{1+o(1)}`. Thus the original variety heights in GEOM §3 are still `≍H`, `u₃≤P^{2+o(1)}`, `t₃≪1/P`.
+
+Here are details of the moving blowup, to cover multiple roots and parameters not dense in the full coefficient space. Use §2 on the coefficients and the points on the surface X of GEOM §3 (`K_X+D_X∼0`, with D_X the three edges). The parameter model B is a point if the coefficients are fixed. If needed, factor F over `ℚ(B)`, discarding constants and the root 0. These discarded values have absolute size `exp(o(H))`, so on a subsequence some nonconstant irreducible factor f still gives (7a), with a possibly smaller exponent. Its homogenization `f_h` has no root at either vertex of the third edge and is separable over the generic point of B.
+
+Suppose the points are dense in `B×X`. On the third edge `D₃≅ℙ¹` take the zero scheme of `f_h` over B, clearing coefficient poles as sections of a fixed line bundle on B. Blow up this ideal on `B×X` and resolve with the reduced inverse image of the three edges as boundary; let E be the pulled-back exceptional divisor of the ideal. On the generic fibre the centre is a reduced finite subscheme of the smooth part of the boundary. Hence log canonical divisor ≥ E up to linear equivalence and vertical correction, by the codimension-two blowup formula of GEOM §3 (further resolutions preserve the inequality by pullback of log forms). The truncated count costs `O(1)` by integrality of the u's as there. But `h_E≫H`: on the affine share chart the ideal has generators `t₃,f_h(t₁,t₂)`, the latter in a base line bundle. Their real norms are `≤P^{−min(1,δ)+o(1)}` for the retained exponent, since `t₂≤h`, base coefficients and clearing factors cost `exp(o(H))`, and the real share segment is compact. Equivalently use finitely many base trivializations; evaluation of any fixed nonzero rational base transition on the sequence has absolute value `exp(o(H))`. The local height of the ideal therefore gives the stated gain, and E is effective. This contradicts (V).
+
+Thus the minimal locus has relative dimension one over B (dimension zero gives point heights `o(H)` by root heights). As in GEOM §4, pass to the Stein base; `2g−2+r≤0` on the generic fibre by the argument of §2 here. The opposite vertex `(0,0,h)` is in its image by the same p-adic height test: a defining equation nonzero there over the base would give a nonzero small rational value of p-adic size `≤P^{−1+o(1)}`. There is also **some** open third-edge point in the geometric generic image. Indeed in the affine share chart, if all image points at `t₃=0` had `t₁t₂=0`, the Nullstellensatz would put a fixed power of `t₁t₂` in the ideal of that closed image plus `(t₃)`. Evaluating on the sequence gives `P^{-o(1)}≤P^{-1+o(1)}`, impossible (all fixed base coefficients have height `o(H)`). Use here the proper image over the base, shrinking it to spread the generic identities. The two boundary points are therefore unique over their respective images and rational over the base, since one maps to the vertex and the other to an open edge. No rational ordering of the two algebraic roots of the symmetric target was assumed.
+
+We can now use GEOM §4 (6) **up to but not including** its use of the height ceiling. On the rational generic curve choose T zero at the open edge, infinite at the vertex. After specialization, with coefficients in ℚ of height `o(H)`,
+
+    u_m=f_m(T) (m=1,2),   deg f₁=deg f₂=d≥1,
+    u₃=w(T)=1/h+Σ_{l=d}^r c_l T^{−l},     c_d c_r≠0.             (7)
+
+The degrees and lowest inverse exponent follow from exact p-adic orders `−j,−j,j` of `u₁,u₂,hu₃−1`. At the actual rational parameter `T_i`, `log |T_i|_p=H/d+o(H)`, the sum of absolute log norms at finite places other than p is `o(H)` by integrality of `f₁,w` and polynomial root bounds, and `log |T_i|_∞=−H/d+o(H)` by the product formula. The old proof used `r≤d` here. Instead the next lemma **forces** `r=d`.
+
+## 9. Gauss norm obstruction to a longer Laurent tail
+
+For each late specialization let `Y_i=p^{(j−1)/d}` (integral by the phase), `τ=T_iY_i`, so `ht(τ)=o(H)` by the place estimates. In ℚ[Y] set
+
+    X_m(Y)=pY^d f_m(τ/Y),   Z(Y)=w(τ/Y),
+    hZ=1+cY^d K(Y),   K(0)=1,   deg K=r−d=b.
+
+In this section K is a polynomial. All coefficients are small. At `Y=Y_i`, `X_m=P u_m` and `X₁+X₂` are p-units by the sector. Hence `X_m(0)` and `X₁(0)+X₂(0)` are p-units too: higher terms have p-orders tending to infinity. Likewise `ord_p c=1` since `ord_p(hZ(Y_i)−1)=j` and `K(Y_i)` is a p-unit. Each X has degree d, because the two f's are nonzero at zero, and **positive** leading coefficient by positivity at `Y_i` and the small heights. The same positivity holds for the leading coefficient of Z.
+
+Put `U=X₁/X₁(0), V=X₂/X₂(0)`, `λ=X₁(0)/(X₁(0)+X₂(0)), μ=1−λ`. Both weights are p-units. The reciprocal identity on the whole curve gives `hc K X₁X₂=p(X₁+X₂)(1+cY^dK)`. Dividing by the identity of constant terms,
+
+    K U V=(λU+μV)(1+cY^dK).
+
+Factor `U=M A, V=M B`, M the gcd with constant term 1. Then `K|λA+μB` since K is coprime to `1+cY^dK`; write `λA+μB=D K`. Since `D` is prime to `AB`, `M=D E` and
+
+    A B E=1+cY^dK,            λA+μB=D K.                        (8)
+
+All five polynomials have constant term 1. Write `a=deg A=deg B≤d`; then `b≤a` and `deg E=d+b−2a`.
+
+Use the multiplicative p-adic Gauss norm (maximum coefficient norm). Every norm is at least 1, and
+
+    ‖K‖ ≤ max(‖A‖,‖B‖) ≤ ‖A‖‖B‖‖E‖ = max(1,p^{−1}‖K‖).
+
+Thus all five polynomials are p-integral. Reduction of (8) gives `A=B=E=1` and then `D=K=1` modulo p. The coefficient of `Y^d` in ABE has order **exactly one**, so one of A,B,E must have degree at least d: otherwise producing this term needs two nonconstant coefficients. If `b>0`, `deg E≤d−a<d`, forcing `a=d`, hence `b=d` and `E=D=1`. But now
+
+    (A−cμY^d)(B−cλY^d)=1+c²λμY^{2d}.                          (9)
+
+Both factors have degree d. Here `λμ>0`: in this case U=A and V=B, their leading coefficients have positive product by `AB=hZ`, and the two X's have positive leading coefficients. Therefore `X₁(0)X₂(0)>0`. The coefficient `C=c²λμ` has `ord_p C=2`. The right side of (9) is irreducible over ℚ by the same argument as the odd-power test in §5 applied to `Y^{2d}+C`: the odd part of `2d` divides each factor degree by the p-valuation; the power-of-two part does too by successive square roots. If C is a rational square, `i√C` is not square in `ℚ(i)` since `√C=2r²` would contradict its odd p-order at our odd prime. This is impossible.
+
+Thus `b=0`. The polynomial `1+cY^d` is irreducible by `ord_p c=1`. In (8), coprime A and B of equal degree must both be constant. Consequently `v=X₂(0)/X₁(0)` has height `o(H)` and `k₁≤A_row+B_row=P^{o(1)}` in the original row notation. Rational spacing (or the elementary Liouville inequality at the fixed algebraic target) proves the stated equalities. This completes the height-free theorem. The p-adic integrality of polynomial coefficients was **derived**, not inferred from integrality at one value.
+
+## 10. Height-free natural-scale recurrence and near doubling
+
+**Elementary square gap.** For a moving positive rational target `a/b` of height `o(H)` the implication
+
+    |A/B−a/b|≤P^{−δ},   δ>1/2 fixed    ⇒    A/B=a/b eventually
+
+needs **neither phase nor height ceiling nor (V)**. Here `A,B` are as in §8, and a,b are coprime. This also removes the height ceiling in the elementary version of GEOM §1 A (the phase is still needed for specialization).
+
+Indeed put `Q=A+B`, `k=k₁`, `d=Q/k`, `e=(1+kP)/(hAB)`, `L=h e d`. Thus
+
+    L AB=P Q+d,           (L A−P)(L B−P)=P²+Ld.
+
+If `Δ=bA−aB≠0`, then `1≤|Δ|≤Q P^{−δ+o(1)}`. Since `AB=Q² P^{-o(1)}`, `L≤P^{1+o(1)}/Q`, `k≥Q²P^{−1−o(1)}` and `Ld≤P^{1+o(1)}/k`. With `U=LA−P, V=LB−P` use `bU−aV=LΔ−(b−a)P` to obtain
+
+    [(a+b)(bU+aV)]² − [(a+b)²P−(b−a)LΔ]²
+      = 4ab[(LΔ)²+(a+b)²Ld].                                  (10)
+
+The right side is positive and `≤P^{2−2δ+o(1)}`. But the second bracket on the left has magnitude `≥P/2`, so a positive difference of integer squares here is `≫P`, impossible.
+
+**Natural precision.** Suppose `j<s`, `s/j→1`, **only the first order j** tends to 1 profinitely, and `t₁,t₂≥η` in both two-pole rows. Without any height ceiling,
+
+    ‖t(j)−t(s)‖∞ ≤ P^{−1+o(1)}   ⇒   k₁,k₂=P^{o(1)} and v=w eventually.
+
+This is conditional on (V). Thus in both original criteria of GEOM §8 the height ceiling can be deleted at this precision. One-pole first rows suffice directly; with only a one-pole second row, its bounded integer reciprocal forces a fixed rational open-edge target on a subsequence by GEOM §8, so (10) suffices on the first row. The forward lifts have the required precision. This is a different trade from §1, which permits all fixed positive rates and bounded multiplicative gaps but requires a ceiling.
+
+Write `Q=p^{s−j}=P^{o(1)}`, `t=t(j)`, `t'=t(s)`. The integer shifts `a=QP/t₁'−QP/t₁`, `b=QP/t₂'−QP/t₂` are p-units because `P/t_i, QP/t_i'` are, and `|a|,|b|≤P^{o(1)}`. Exactly
+
+    a t₁t₁' + b t₂t₂' = QP(t₃'−t₃) = h/k₂ − Qh/k₁ + O(P^{−1+o(1)}).
+
+Pass to a subsequence where both `log k_i/H` have limits (they are bounded by §8). Discard any terms with positive limit on the right, which are power-small; the remaining sum c is a small rational, possibly zero. Since `t₁+t₂=h+O(1/P)`, v now solves (7a) for
+
+    F(T)=h²(aT²+b)−c(T+1)².
+
+Indeed replacing the primed shares by unprimed costs `P^{−1+o(1)}` and the ratios are bounded. This polynomial is nonzero by the linear coefficient if `c≠0`, and by `a≠0` otherwise. The theorem of §8 forces `ht(v)=o(H)`. Now apply (10) to the second row with rational target v, since `s/j→1` and `|w−v|≤P^{−1+o(1)}`. Hence `w=v`; (1) gives both k's subpower. In fact `AB|Q k₂−k₁≠0`, so `A+B≪_η Q` since `k_i≤A+B` and `AB≍(A+B)²` (here Q is again `p^{s−j}`). For fixed delay this gives bounded parameters and specialization at p by the first phase. The argument works on a further subsequence of every subsequence.
+
+**Near doubling.** A consequence relevant to the dyadic mechanism of `notes/z109/INVERT.md`: if two two-pole rows with `t₁,t₂≥η` at `j,s` have **equal** ratio `v=A/B`, `s=2j+o(j)` and `j→1` profinitely, then `ht(v)=o(j)` and both k's are subpower, **without any height ceiling**. No second phase is necessary. For if `Q=A+B≥P^ε` along a subsequence, put `c₁=p^{max(2j−s,0)}, c₂=p^{max(s−2j,0)}`. Reducing the two marks modulo AB gives a positive integer
+
+    L=(c₁k₁²+c₂k₂)/(AB) ≤ P^{o(1)},   since k_i≤Q, AB≍Q².
+
+With `d₀=Q/k₁` one has `AB/Q²=c₁/(L d₀²)+O(P^{−ε+o(1)})`. The left side is bounded below so `d₀=P^{o(1)}`. This is precisely the small moving symmetric target of §8, a contradiction. This does **not** justify applying §1 to two high-k rows on the basis of contact alone: equality here is an input.
+
+**Screen and decision.** The F1–4 scope of §7 persists. In particular removing the ceiling does not admit a fixed algebraic open-edge construction at the failures `8/131,8/241`, and for h=4 a proposed four-term construction that merges into such three-share contacts would already have to yield the small-ratio regime. A real Laurent family cannot buy a longer tail even though the naive size estimate permits `r=2d`. This is a restriction on a possible existence argument, not a way to make the approximants. No forcing step at a prescribed prime was found.
