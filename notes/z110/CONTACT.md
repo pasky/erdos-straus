@@ -5,8 +5,8 @@ Result B: At the four failures 8/11, 8/17, 8/131, 8/241 one can synchronize ever
 Result C–D: At **every prime p≥5**, h=4 or 8, the same precision is possible to any one of a dense set of fixed rational ratios, in **both** pole types simultaneously. With a fixed positive exponent, 17 orders in **either** type chosen separately at each order, even with no target or ratio bounds, suffice for E(h,p). Label: supply PROVED rel. the §6 prime inputs; fixed-rate sufficiency CONDITIONAL on rational truncated Vojta, elementary for equal ratios.
 Result E: A reflected pair in opposite charts at M−1 and M+1, with matching ratio and asymptotically matching multiplier, suffices with dyadic phase only (one orientation has shape and rate conditions). Label: PROVED; power-close variant CONDITIONAL on (V) with full phase.
 Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, E's reflected match, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
-Review: cross-model `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; A–D accepted through R4a in `772638700ae484e29b567a14ccaa895e4ce548b7`).
-Triage: METHOD-CX
+Review: cross-model `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; A–E accepted through R5 in `7d7f5761c1251966eeff48084ee601499a3d20ee`).
+Triage: METHOD-CX (A–D supply); E is an equivalent target, not a supply or a proposed STATUS item.
 STATUS delta: none
 
 # CONTACT — a Farey triangle and synchronized nearly exponential returns
@@ -402,6 +402,8 @@ The next test changes **both** the phase and the charts. Keep `p≥5` prime, `h=
 
 Thus if `A/B` stays in a compact subinterval of `(0,∞)` both orientations need only `k/l→1`. There is **no** shape condition when `μ=1`. Then `E(h,p)` follows. There is no height restriction, no control on gaps between pairs and no odd-prime phase assumption. Conversely, an ordinary lift supplies such pairs with fixed labels, `k=l` and M arbitrarily divisible: take a row of (15) at p, use its chart at M+1, and take M divisible by the period of p mod `hAB`.
 
+**Finite form.** A single pair with equal ratios and `k=l` suffices if `L>16(p+1)(p²+H)`, using H from (19) when positive and zero otherwise. For `μ=1` it is enough to take `L>(p+1)(p⁴+16p²)` independent of the labels.
+
 **Power-close version.** Assuming (V) of §10.2, one may replace equal ratios by `|v₊/v₋−1|≪p^{−δM}` for some fixed `δ>0`, provided `M→0` profinitely and `log k=o(M)`; use the plus ratio in (18). Retain `k/l→1`. This uses neither a common limit nor two observations in the same chart. We impose the multiplier condition separately from directional contact.
 
 ### 11.1 The reflected conic and a descent
@@ -443,7 +445,7 @@ Use `μ(aa'+bb')=f(eab+u a'b')` and `(A,B)=1`. Then for integers d,c of either s
 
     fu a'=μ b+d a,       fu b'=μ a+c b,       dc=μ²−H.
 
-For instance `a | b'(fu a'−μ b)` and `gcd(a,b')=1`; multiplication gives the last identity. Neither d nor c is zero: `H≥2`, and `p∤H` by (19) and `p∤fg`. As `Y−X=ν`,
+For instance `a | b'(fu a'−μ b)` and `gcd(a,b')=1`; multiplication gives the last identity. Neither d nor c is zero: `H≥2` because `h/2|u`, and `p∤H` by (19) and `p∤fg`. As `Y−X=ν`,
 
     ν f²u = (μ b+d a)(μ a+c b)−H ab.
 
