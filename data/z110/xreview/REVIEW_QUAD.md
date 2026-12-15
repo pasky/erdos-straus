@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 9 | `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` | cumulative `notes/z110/QUAD.md` §§0–15 (whole diff from base; from pin 8: §0, clarifications in §§10–13, new §§14–15; no scripts or data) | **ACCEPT**: §14 formula (14) with `f = 1`, the unit corollary and the `m = ±2^j` case of §15 PROVED rel. §§10–11 (hence rel. BRAUER at `03abc1e43`); everything using (F) or (I) is CONDITIONAL on them, as labelled; v1, v2, v4 of pin 8 applied |
 | 8 | `fb32767b72baea24abf4a215f347cb67c0488694` | cumulative `notes/z110/QUAD.md` §§0–13 (whole diff from base; from pin 7: §0, one Scope sentence in §8, new §§10–13; no scripts or data) | **ACCEPT** §§10–13 as PROVED **relative to** z110 `BRAUER.md` §§1–2,6–7 at `03abc1e43` and `HOLZER.md` §3 at `467966872` (read for applicability, **not audited here**) and standard pro-2 / Brauer-group inputs; requests v1–v4 (labelling/scope), none blocking |
 | 7 | `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base; from pin 6: §0 review line, one sentence in §6, §8 prime-input paragraph; no scripts or data) | **ACCEPT** (c1 fixed: padded smooth modulus is the primary Chang citation; no mathematical change; no open requests) |
 | 6 | `20d55a6db10bf2255ae765f1823499429367b81b` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 5: §0, §7 widened to every `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{49/20}`, §8 prime input from Chang Cor. 11 instead of GRH; no scripts or data) | **ACCEPT-WITH-ONE-FIX (c1, citation hygiene)**: §§1–9 PROVED rel. z79/z84/z83 inputs, ordinary ANT/CFT and Chang Cor. 11 (+ Wilmers for the §9 prime); no GRH, no Leopoldt |
@@ -16,9 +17,50 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all eight. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all nine. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 9 (`7d2e2585b`) — §§14–15: the two dyadic branches of norm generators over `A[√P]`
+
+**Changes to §§0, 10–13.** Requests v1 (SHAs and review files of BRAUER/HOLZER named; HOLZER now cited at `5a54c535f` — I
+diffed it against `467966872`: §3's statement is unchanged, only clarifications), v2 (§0 Scope now covers §§10–15) and v4
+(§§10–15 triaged separately as BARRIER-SCOPED) are applied. Small clarifications in §§10–13 checked (norm of an even-degree
+radical; `R[1/2]` maximals; inverse limits; CRT at 2 and P; "odd" ordinary primes in the §13 claim).
+
+**Claims.** `S₊ = A[v]`, `v² = P`; for `α = x+yv` (x, y ∈ R) let `b_± = x₂ ± y₂ ∈ ℤ₂` (2-adic images, `P₂ = 1`) and `e_±`
+the two real signs. Hypotheses, used only where stated: (F) each ordinary odd Frobenius is conjugate into the dyadic image
+D; (I) squaring is onto on `Pic(S₊[Z]/(Z^N+P))`. Formula (14): if `(α) = fJ^N` with f supported at ordinary odd primes,
+then `odd(b_±) ≡ e_± ∏ q^{ord_{q,±} f} (mod 2N)`; for `f = 1` no hypothesis. §15 extends (14) to moving support under (I)
+and draws two consequences.
+
+**Verification.**
+* `H = ker χ_P = D * τDτ⁻¹ * ⟨τ²⟩` (index-two Kurosh/Schreier in `D * ⟨τ⟩`), and `H = π₁(S₊)^{(2)}` (intersection of the
+  two conjugates of a normal subgroup with 2-group quotient is normal in G with 2-group quotient). ✓
+* Matching of branches: `χ_v` (v is an `S₊`-unit) vanishes on D because `v ↦ 1` on the chosen dyadic branch, hence on
+  `c ∈ D`; complex conjugation fixes `√v` exactly at the positive real place; so D carries the `+` dyadic and the `+` real
+  branch. ✓ (Needed, since §11 only placed *a* conjugate of `c₀` in D.)
+* `ρ = a∘χ_cyc` on D and 0 on the other two factors is a character of H killed by N; it is the local cyclotomic character
+  at the `+` dyadic branch, `a(−1)` on `c`, zero at both `−` branches and on the P-decomposition image `⟨τ²⟩`. ✓
+* `C = cores_{L/K}(ρ,α)` extends off `{2, P}` and the primes of f, fills at P (§10), descends to ℚ by BRAUER §7 with
+  h = 2∏q; invariants: `a(q)·ord_{q,+}f` at q under (F); `−a(odd b₊)` at 2 (α is a unit over the punctured valuation ring
+  because its norm is 2-adically nonzero; units act on `μ_{2^∞}` by the inverse, the uniformizer 2 trivially); `a(e₊)` at
+  infinity. I checked the sign conventions against the product formula for `a = q` and `a = −1`. Summing gives (14). ✓
+* `f = 1`: no Frobenius enters, so (14) and the unit corollary ("an `S₊`-unit with coordinates in R has both 2-adic
+  specializations equal to signed powers of 2, with the real signs") are unconditional relative to §§10–11. ✓
+* §15 extension under (I): `I = (d, Z−t)` invertible of norm d; `I = (β)C^N`; `γ = N_{T/S₊}β` is totally positive and its
+  two 2-adic values are norms from `ℚ₂(ζ_{2N})` (as `P₂ = 1`), so `odd(γ_±) ≡ 1 (2N)`; apply (14) to `α/γ`. ✓
+* Consequence 1: for ordinary `m = x²−Py² ≠ 0` under (F), `b_±` are ordinary signed divisors of m (the ideal lattice between
+  `(m)` and `S₊` is ordinary and finite); hence `P = x²+c` forces `1−c` to be an ordinary square. For `m = ±2^j` nothing is
+  assumed: `b_±` are signed powers of 2 differing by `2y₂`; with `y = 1` only `(1,−1)`, `(4,2)`, `(−2,−4)` occur, i.e.
+  `P = x²+1` or `P = x²−8`. ✓ Independent classical cross-check of one instance: `P = x²+16` is excluded here, and by
+  Gauss's criterion 2 is not a biquadratic residue of a prime `a²+b²` with `4 ∥ b`, which is incompatible with all-squares.
+* Consequence 2 under (I): `−P ≡ 1 (P+1)` has N-th roots modulo any ordinary power of `P+1` (binomial series, 2
+  invertible); with `d = (α)`, `f = 1`: `b_±` are signed powers of 2; the stated special cases follow (the norm is odd). ✓
+
+**Verdict on pin 9: ACCEPT.** The unconditional statements of §§14–15 are PROVED relative to §§10–11 and therefore relative
+to z110 BRAUER §§1–2,6–7 (`03abc1e43`), which I have not audited; the remaining statements are correctly marked CONDITIONAL
+on (F) and/or (I). None of this is a contradiction with the all-squares hypothesis, and none bears on ES.
 
 ## Pin 8 (`fb32767b7`) — §§10–13: the pro-2 group away from 2 and P under the all-squares hypothesis
 
