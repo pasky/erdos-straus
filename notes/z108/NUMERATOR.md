@@ -1,7 +1,7 @@
 ## §0
 
 Result: The single-negative-place polynomial spectrum separates ES from *every* larger standard numerator at one infinite prime, and conversely separates the whole non-4-divisible spectrum from ES; at ordinary primes this obstructs finite rational witness reductions in both directions.  Label: PROVED (rel. Dirichlet, `Z73_ES_ROW_DESCENT.md` §§1–3 and compactness for the model result; further inputs indicated below)
-Scope: Same-prime implications in weak arithmetic and specified ordinary prime-preserving procedures; not separation of global sentences or a decision of ES, Sierpiński or Schinzel. §§5–6 give actual but restricted propagation and an effective eventual-prime reduction.
+Scope: Same-prime implications in weak arithmetic and specified ordinary prime-preserving procedures. §§5–6 give restricted propagation and effective eventual-prime reduction. R2: §8 excludes even full-set two-slot transfer for close distinct prime inputs; §9 separates global eventual hypotheses **in the specified weak theory**, toward ES only, rel. z108 ADD. No decision of ES, Sierpiński or Schinzel in ℕ.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -171,3 +171,69 @@ Thus any eventual result for a fixed multiple of `m` gives the eventual result f
 ```
 
 **Assessment (other `FRONTIER.md` §4 checks).** The source is not an averaged, signed or local proxy: it is an actual integral solution, but in B one legal easy source suffices to refute a universally valid transformation. The hard residue is `1 mod H` for arbitrary *fixed* `H`, not a statement that `p` lies close in size to a square. No result needs a family transfer from near-squares or a class/group pigeonhole. Linnik changes `p` only for an explicitly existential lower example. No `IE₁` model is claimed; the obstruction does not use a bounded-exponent Brauer group. A surviving prime-preserving attack has to go beyond these finite transformations, e.g. select a different source using information about the **whole** witness set and prove the required divisor occurs, rather than assuming an arbitrary source has it. The fixed-prime estimates do not supply that information.
+
+## 8. R2: vary the prime and use **all** witnesses
+
+A particularly cheap way a global implication might work is to tune a source fraction so that the discrepancy is a single unit, then merge (or subtract) that unit at the best slot of the best triple. For instance at `Q≡1 mod 5`, `P=(4Q+1)/5`, one has `5/Q=4/P+1/(PQ)`. No requirement that a map work on every witness is warranted if one has the whole solution set. Nevertheless:
+
+**Theorem F (PROVED, elementary).** Let `P,Q` be primes with `min(P,Q)≥10⁶` and `0<|5P−4Q|≤√min(P,Q)/10`. Some triple for `4/P` and some triple for `5/Q` share two denominators (with multiplicities) **iff `5P−4Q=−1`**. This last case has `P≡3 mod 4`, already easy. There is no assumption on the answer-selection procedure, or even on which of the two problems is the source. In particular at hard `P`, varying over the whole stated interval of prime `Q` and trying every pair from every witness cannot work.
+
+*Proof.* Write the smaller fraction `m/q`, the larger `k/p` with `{m,k}={4,5}`; thus `s=kq−mp>0`, `s≤√p/10`, `q=(mp+s)/k`, `0.79p<q<1.26p`. Suppose the shared sum is `A/B` reduced. The remaining slots have denominators `qB/f, pB/g`, where
+
+```
+  f=mB−qA>0,  g=kB−pA>0,      sA=mg−kf,   sB=qg−pf.
+```
+
+Since `(f,B) | q` and `f | qB`, one has `f | q²`; likewise `g | p²`. The common pair gives coprime `u≤v` with `uv | B`, `u+v=AC` for a positive integer `C` (reduce `1/(uG)+1/(vG)` as in §2). In particular `v≥AC/2`, `u≤2B/A`, `C≤(B+1)/A`.
+
+* `g=1`: necessarily `f=1`, `m=5,k=4,s=1`. This is the stated exception. Here `A=1`, `B=q−p`; split `1/B` into two equal terms and use the indicated remaining slots. Conversely `5P−4Q=−1` gives exactly these parameters.
+* `g=p`: positivity of `B` forces `f=1`. Then `T=(q−1)/s` is an integer since `s` is prime to `p`; `T>100`, `B=pT`, `A=kT−1`. We must have `v=pt`, `ut | T`: without a factor `p`, the sum is at most `T+1<A`, and the smaller entry is `<p` by `u≤2B/A`. Now `A | m u+k t` by `mp=sA+k`. This is impossible. If `t=T` the sum is `A+m+1`; if `u=T` it is `mT+k`, strictly between zero and `2A` and different from `A`. Otherwise `u+t≤T/2+2` (if both at least 2 use `(u−2)(t−2)≥0`), again too small.
+* `g=p², f=q`: `T=(p−1)/s` integral, `A=mpT−1`, `B=pqT`. Thus `v≥A/2>max(p,q)T`, forcing `pq | v` (here `T<p` and `T` could contain `q`, but omitting either prime would still give at most `max(p,q)T`). Then `p | u+C`, impossible since `u+C≤(3B+1)/A<p`.
+* `g=p², f=q²`: `p>q`, so `m=4,k=5`. Since `s | p−q` and `s | 5q−4p`, `s=1`. Put `T=p−q=(q−1)/4`. Then `A=5qT−p`, `B=pqT`, and `v≥A/2>pT` forces `pq | v`, `u≤T`. Reducing `AC=u+v` gives `C≡4u mod q`, `C≡−5u mod p`. But `0<4u<q` and `0<C≤(B+1)/A<q`, so `C=4u` and `p | 9u`, impossible.
+* `g=p², f=1`: `T=(pq−1)/s` integral, `B=pT`, `A=(mp²−k)/s`. Again `v≥AC/2>T`, so `v=pt`; put `J=T/t`, an integer multiple of `u`. We have `J≤2B/(AC)<0.52p/C`, using `q=(mp+s)/k`. Define the positive integer `h=(s u+k C)/p` by reducing `s(u+pt)=(mp²−k)C`. Thus
+
+```
+   s t=mpC−h,     A(Jh−1)=p(1+m u J).
+```
+
+The second equality follows from `k(pq−1)=k J s t` and `kq=mp+s`. Since `p∤A`, `Jh≥p+1`, giving `h≥C`. Now `h C≤0.52s+5h C/p`, hence `h C<s`. The integer `st=mpC−h>3p` divides `pq−1`, so divides
+
+```
+       h²+s h C−mk C²
+```
+
+by reducing `mk C²(pq−1)`. This expression has absolute value at most `22s²<p`, so vanishes. The rational `r=h/C` is therefore a positive integer, `r²+sr=mk`. But
+
+```
+   u=C(rp−k)/s,    J=(p+k/r)/(Ck)
+```
+
+by factoring `k(pq−1)=(mp−r)(p+k/r)`. Thus `u | J` implies `rp−k | s(rp+k)` and hence `rp−k | 2sk`, again impossible. This exhausts the possibilities. ∎
+
+**CERTIFIED checks (one exact engine).** `scripts/z108_numerator_slots.py` uses the full §7 enumerator and intersects literal denominator pairs; `data/z108/numerator/slots.txt` has `(P,Q)=(1013041,1266301)` with 182 and 181 sorted triples, none sharing two slots, `(1008001,1260011)` with 158 and 220, also none, and `(1008407,1260509)` in the exceptional case with 14 shared pairs. Replay: `(ulimit -v 900000; timeout 300 uv run --offline --no-project python scripts/z108_numerator_slots.py) | diff -u data/z108/numerator/slots.txt -`. No independent second census. This theorem concerns **prime** queries; it does not assert an abundance of prime pairs or cover arbitrary composite `q`, exchanges altering two or three slots, or an algorithm synthesizing a fresh target witness from global statistics. The obstruction uses the actual divisibilities, not rarity at one or both primes.
+
+## 9. R2: global implication toward ES in weak arithmetic
+
+**Theorem G (PROVED relative to `notes/z108/ADD.md` §§2–5 at `f648c888b` with its dependencies, including the z73 tower, Chebotarev and square obstruction, plus ordinary Dirichlet).** Use the base `B` of ADD §1 (signed open induction, Bézout, prime divisors, Bertrand, internal unbounded Dirichlet, true universal pure-ring sentences). Write `Ev_m := ∃N ∀n>N E_m(n)` and use any fixed finite list `S` of positive ordinary numerators. Then
+
+```
+              B + {Ev_m : m∈S}  ⊢  Ev_4     iff     some m∈S is divisible by 4.
+```
+
+The negative direction extends to the scheme of **all standard** `m` not divisible by 4 by compactness, not a single internal quantification over nonstandard `m`. In particular `B + full Sierpiński ⊢ Ev_4` iff Sierpiński is false in ℕ, also with full ES as conclusion. Failure at a standard input contradicts the premise already in `B` by finite bounds (sort `x≤y≤z`, then `x≤3n/m`, `y≤2nx`, `z≤nxy`). Neither assertion adjudicates Sierpiński. This is a global separation **toward** ES, not one from ES to Sierpiński. No inference to ordinary truth, PA or `IE₁` is made.
+
+*Proof.* For the easy implication scale denominators by `m/4`. Otherwise put `M=lcm({3}∪S)`, so `4∤M`. It suffices to realize `E_M` at every infinite integer and `¬E_4` cofinally. We give the changes to ADD's simultaneous prescription; no Goldbach failures are requested. Use only its square-unit marks `P` (bit zero, empty forbidden sets), with a new one in every positive-ray interval of infinite length. Keep all normalized horizontal primes, the interval/tuple steps needed for the prime axioms, and the same integral pullback. Instead of steering the other primes to the numerator-four word, steer **every** infinite prime `Q` including marks to
+
+```
+          Q≡−u mod d,    d≡−1 mod Mu,
+```
+
+where `u≥1` is ordinary and `d` an ordinary prime, selected separately per label. Then `v=(Q+u)/d`, `C=(d+1)/(Mu)` are positive integers of the model, `Q=MuCv−u−v`, and `(uvC,QvC,QuC)` represents `M/Q`. The modifications at the three kinds of births are:
+
+1. At a square mark `P` settle one additional fresh large prime `d≡1 mod 4`, `d≡−1 mod M`; CRT is compatible because `4∤M`. Set `P≡−1 mod d`, still a square unit by Hensel. Use `u=1`. This is an extra settled column at birth, unrelated to the protected ordinary congruences, which can still include `1 mod 840`. At its old parameters use the ordinary choices of ADD §3; the new free mark is independent. A new arbitrary-large mark can also just be scheduled above each old bound, since cofinality suffices.
+2. At a tuple of prime lines `a_i+b_iY`, replace `4u` in the shift-collision argument of ADD §4 by `Mu`. Choose `u` avoiding its finitely many proportional-shift identities; at a separate fresh `d≡−1 mod Mu` set `Y≡−(a_i+u)/b_i` there. The same nonvanishings protect the other lines and earlier frozen elements while the old mark parameters remain square units. No square requirement on these new lines.
+3. For any remaining horizontal prime `f`, in ADD §5 step 2 choose its fresh residue place `d≡−1 mod M` instead of `3 mod 4`, unramified in the field of the chosen content point. The disjointness with `Q(ζ_d)` uses only unramifiedness at this prime. With `c` the already-settled content, choose the new content place `l` splitting completely there and congruent to `−φ_d(f/c) mod d`. Thus `f/(cl)≡−1 mod d` as required. All previous square marks are nonzero squares at the special reduction by inclusion of their square roots in that field, exactly as in ADD. No additive target exclusions are needed.
+
+Each label costs only finitely many fresh places. The unchanged protection, fair scheduling, primality, PID, integral approximation and square-pullback arguments of ADD §§3–5 therefore give the base axioms and `¬E_4(P)` at every mark, not merely failure of a fixed line. Every infinite integer has an infinite prime divisor by **external finite** factorization in this model, so scaling supplies `E_M` and then all the requested numerators. Thus all `Ev_m` hold (take any infinite threshold), while `Ev_4` fails even for nonstandard thresholds. If ordinary Sierpiński is true, choosing `S={5}` gives its full version in the model as well, since all other inputs are standard. This proves G.
+
+**Screens and surviving issue.** F1 is essential to G: the `M`-word and the square mark coexist precisely because of the compatible `−1` at `d`, impossible by this prescription for a multiple of 4. F2–F4: G plants no numerator-8 word on square marks, changes no bounded tests and needs only scaling at composites. F is elementary for prime inputs, at the two numerators specified, without restricted-line hypotheses; known zeros cannot imply positive supply. In particular by G there can be no deduction of eventual ES in B even from all the standard non-4-multiple eventual assertions together. The reverse global direction cannot simply substitute §2's `α` as an ADD mark: `P−1` would have infinitely many ordinary prime factors, contrary to finite factorization. It remains open here whether there is a compatible generic profile allowing polynomial ES but avoiding *all* numerator-5 classes while the other primes are steered. No ordinary global forcing was found.

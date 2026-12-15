@@ -1,0 +1,3 @@
+p4 p5 delta counts common sample 1013041 1266301 1 182 181 0 None
+p4 p5 delta counts common sample 1008001 1260011 -39 158 220 0 None
+p4 p5 delta counts common sample 1008407 1260509 -1 309 295 14 (252103, 63555670506)
