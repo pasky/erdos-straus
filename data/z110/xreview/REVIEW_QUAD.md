@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 14 | `0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` | cumulative `notes/z110/QUAD.md` §§0–21, "stable pre-final" (whole diff from base; from pin 13: 16 changed lines — §0 Label/Review, FIBRES pointer moved to `8ff5c523b`, one optional unused GRH paragraph in §8, wording in §21, a closing Assessment; no scripts or data) | **ACCEPT** as wording-only: no theorem changed; verdicts of pins 1–13 carry over unchanged (§§2–9 ACCEPT; §§10–20 ACCEPT relative to z110 BRAUER/HOLZER/FIBRES, not audited here; §18 ACCEPT; §21 light) |
 | 13 | `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` | cumulative `notes/z110/QUAD.md` §§0–21 (whole diff from base; from pin 12: §0, one label line in §18, new §21; no scripts or data) | §0/§18 edits **ACCEPT**; §21 **LIGHT REVIEW ONLY** — logical skeleton checked, steps 2–4 (finite-precision local certificates) not line-checked; label CONDITIONAL (on an all-squares U-model embedded in a true-arithmetic host keeping P prime) is appropriate |
 | 12 | `1a6d2096ccce46cefd5075b795373befc98944b9` | cumulative `notes/z110/QUAD.md` §§0–20 (whole diff from base; from pin 11: §0 and new §§19–20; no scripts or data) | **ACCEPT (relative)**: §§19–20 PROVED rel. the same inputs as §§14–17 (FIBRES §§1–4 at `58eb75d79`, BRAUER at `03abc1e43`; not audited here) and Wilmers for the IE₁ family |
 | 11 | `792164de6729ca7f02537a4e8306d6c81f8fef7d` | cumulative `notes/z110/QUAD.md` §§0–18 (whole diff from base; from pin 10: §0 label and new §18; no scripts or data) | **ACCEPT**: §18 PROVED rel. z109 `MODEL` §2 (and §§3–4 for the all-squares remark) and ordinary Minkowski; independent of §§10–17 and of the all-squares hypothesis |
@@ -21,9 +22,23 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6 → 1a6d2096c → 8a6eb648d`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all thirteen. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6 → 1a6d2096c → 8a6eb648d → 0b7ae4e55`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all fourteen. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 14 (`0b7ae4e55`) — stable pre-final (wording only)
+
+Diff from pin 13 read in full (10 insertions, 6 deletions). (a) §0 Label: FIBRES now cited at
+`8ff5c523bab9af8f3c5df5033d1fd472fb37ecbe`; I diffed FIBRES `58eb75d79..8ff5c523b`: the statements of Theorem parts 1–2
+(the sources of (I) and (F)) are unchanged; the newer version adds clarifications and a new §6 that QUAD does not use.
+(b) §0 Review line records my §21 coverage correctly as "light review only" at report `de6f26870`. (c) §8: an "optional
+alternative, not used" paragraph restoring the GRH subwindow `N^{9/4} ≤ ℓ ≤ 2N^{9/4}` — correct as stated (verified under
+pin 2) and explicitly unused; the unconditional route via Chang is unchanged. (d) §21: "quantifier-free" instead of
+"open", an added remark that the embedding entails the universal theory of ℤ, the class-number paragraph now argues via
+injectivity of the sign on a reflection subgroup; closing Assessment pointing to §18's certificate as the residual target.
+No theorem, hypothesis or proof step changed.
+
+**Verdict on pin 14: ACCEPT (wording only).**
 
 ## Pin 13 (`8a6eb648d`) — §21: what a true-arithmetic host would have to realize (conditional screen)
 
