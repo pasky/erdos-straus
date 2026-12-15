@@ -2,9 +2,9 @@
 
 Result: At **each fixed** prime least quadratic nonresidue q≥11 there are soluble primes at which even the least **positive rational height** of a negative HJ word of length ≤3 exceeds exp((log p)^κ), for each κ<1/3. Label: PROVED rel. the §1 inputs (including the small-q integer check in §2).
 Scope: Lower bound infinitely often, not an obstruction to ES or even to existence of a short negative word at those primes. Also applies to simultaneous record splices as specified in §6.
-Review: cross-lab review in progress, see `data/z110/xreview/REVIEW_FREE.md` for coverage.
-Triage: RECORD (repository comparison, cross-review owed); BARRIER-SCOPED for splices.
-STATUS delta: §1D witness sizes: propose adding “At each fixed prime least nonresidue q≥11, infinitely often the least max(U,V) of a positive rational slope U/V mod p giving a negative HJ word of length ≤3 is finite and >exp((log p)^κ) for every fixed κ<1/3 (z110 FREE §§1–5, same transfer inputs as z79 WILD_ES §9, computer-assisted).” Quantifiers as in §1. No external priority claim.
+Review: cross-model R1 ACCEPT at `de465d5c6`, `data/z110/xreview/REVIEW_FREE.md` for coverage; W1–W6 clarifications incorporated afterwards.
+Triage: RECORD (repository comparison); BARRIER-SCOPED for splices.
+STATUS delta: §1D witness sizes: sharpen the z79 A_min infinitely-often clause to “For each fixed prime least nonresidue q≥11 and fixed κ<1/3, infinitely many primes p≡1 (840) have least max(U,V) of a positive rational slope U/V mod p giving a negative HJ word of length ≤3 finite and >exp((log p)^κ) (z110 FREE §§1–5, same transfer inputs as z79 WILD_ES §9, computer-assisted).” Retain z79's prescribed-endpoint result. No external priority claim.
 
 # Negative slopes from many seeds
 
@@ -41,7 +41,7 @@ Indeed at a match q must occur in m to odd exponent a by the sign. Write Q=q^a, 
 
     klD₀−k−l=Q,    π_q≡1−kD₀ mod Q.                             (1)
 
-For fixed Q the number of such classes is ≤2∑_{k≤1+√(Q+1)} τ(Q+k), since on ordering k≤l one has (k−1)(l−1)≤Q+1 and l|Q+k. For Q≥121 this is ≤3√Q(log Q+4): count divisors through √(Q+k)≤√Q+1, at most (√Q+2)/d+1 multiples per d, and use the harmonic bound. Thus the tail from odd a onward, multiplied by q−1, is at most
+For P it is D₀=A, **not** M=AB; for example A=Q+2 and B=Q+1 allow M=(Q+1)(Q+2) in the two divisibilities (independently of the sign filter). Count both k and l as possible first letters. For fixed Q the number of such classes is ≤2∑_{k≤1+√(Q+1)} τ(Q+k), since on ordering k≤l one has (k−1)(l−1)≤Q+1 and l|Q+k. For Q≥121 this is ≤3√Q(log Q+4): count divisors through √(Q+k)≤√Q+1, at most (√Q+2)/d+1 multiples per d, and use the harmonic bound. Thus the tail from odd a onward, multiplied by q−1, is at most
 
     3 q^(1−a/2) g (a log q + 4 + 2g log q/q),    g=q/(q−1).
 
@@ -52,7 +52,7 @@ At q≥10000 even the tail from 1 has mass <1/2 by substitution and monotonicity
 primes 1225 depths [(1, 1217), (3, 6), (5, 2)] minimum bound, q (Fraction(166, 12167), 47)
 ```
 
-This completes the proof of positive measure (one exact engine; independent coverage per §0). Below choose π_q randomly from that avoiding set with normalized restricted measure. Any single prescribed unit residue mod Q has probability O_q(1/Q), including Q=1. We do **not** assume independence across different a.
+This completes the proof of positive measure (one exact engine; independent cross-lab enumeration of classes, with a different tail estimate, for all 1225 primes, plus sampled direct D/P checks per §0). Below choose π_q randomly from that avoiding set with normalized restricted measure. Any single prescribed unit residue mod Q has probability O_q(1/Q), including Q=1. We do **not** assume independence across different a.
 
 ## 3. Pinning and two weighted counting facts
 
@@ -76,7 +76,7 @@ For variables at most Z≥2 we have the following bounds for any prime power d�
     ∑ 1/(klM) ≪ W(Z) d^(−1/10)   for d|F, F>0;
     ∑ 1/(sr)  ≪ W(Z) d^(−1/10)   for P divisibilities, d|r, (d,A)=1.      (2)
 
-The second holds also after swapping the two sides. To see the first bound, a largest variable is ≥d^(1/3). If this is k or l then the congruence fixes it mod d, since (lM−1,l)=1 and similarly for k. If it is M, either (kl,d)≤√d and M is fixed modulo ≥√d, or k or l contains a power of the underlying prime >d^(1/4). Use the harmonic sum on a progression of spacing h starting at ≥b, bounded by 1/b+(1+log Z)/h, or sum multiples of that prime power.
+The second holds also after swapping the two sides. Its (d,A)=1 is automatic from d|r and A|Br+1. To see the first bound, a largest variable is ≥d^(1/3). If this is k or l then the congruence fixes it mod d, since (lM−1,l)=1 and similarly for k. If it is M, either (kl,d)≤√d and M is fixed modulo ≥√d, or k or l contains a power of the underlying prime >d^(1/4). Use the harmonic sum on a progression of spacing h starting at ≥b, bounded by 1/b+(1+log Z)/h, or sum multiples of that prime power.
 
 For P first take s≥B/d^(.1). Summing s in its progression costs ≪(d^(.1)+log Z)/B. At fixed B,r there are ≤τ(Br+1) choices of A. With z=Br, the remaining sum is bounded by
 
@@ -127,11 +127,11 @@ Thus by Markov, simultaneously S≤L^(2+ε) and all loads ≤η on some pinning:
 
 ## 5. Transfer
 
-Use `notes/z79/WILD_ES.md` §9.2 on this fixed fibre. Its hypotheses are the independent remaining prime digits, absolute moduli <T, weights β^ω(n)/φ(n) with η=(3/4)log β≤1/4 and the simultaneous load bound. Its proof works verbatim for this β (the inequalities there use only the displayed relationship with η and smallness). The number of indexed atoms is O(T²), so using the actual count in its truncation formula changes no order of magnitude. We obtain a cell minorant of avoidance with positive mean μ, mean absolute value ≤1.03μ and log level ≪L(L+S)≪L^(3+ε). This step imports the relative error, not merely a positive Haar probability.
+Use `notes/z79/WILD_ES.md` §9.2 on this fixed fibre. Its hypotheses are the independent remaining prime digits, absolute moduli <T, weights β^ω(n)/φ(n) with η=(3/4)log β≤1/4 and the simultaneous load bound. Its proof works verbatim for this β (the inequalities there use only the displayed relationship with η and smallness). In particular the energy inequality uses **absolute** atom moduli: P also has m<T because the height cutoff is √T. No pin leaves a free digit at ℓ≤Y, as the depth covers v_ℓ(m). The number of indexed atoms is O(T²), so using the actual count in its truncation formula changes no order of magnitude. We obtain a cell minorant of avoidance with positive mean μ, mean absolute value ≤1.03μ and log level ≪L(L+S)≪L^(3+ε). This step imports the relative error, not merely a positive Haar probability.
 
 Append the disjoint congruences p≡−2 mod T and p≡1 mod a prime in (3T,6T), exactly as in §9.3 there. The log of the combined fixed modulus times the level is O(L^(3+ε)). The same clean-scale subsequence transfer in §9.3 therefore yields, along unbounded T, primes p>2T in these classes avoiding every atom with log p≪_ε L^(3+2ε) (use its upper scale with the enlarged exponent). Indeed the character coefficients are bounded by 1.03μ divided by the totient of the fixed modulus and only conductors up to the combined level occur, as there; no special condition on the **values** of fixed digits enters the clean-scale argument. Alternatively its (G) transfer applies at every sufficiently large such T: the cylinder inequality there for a free odd conductor prime uses the same η. No prime-distribution input is used **at** a prescribed p.
 
-Quadratic reciprocity gives the least nonresidue q by the pinned digits. Since (−2/T)=−1, a=T gives χ(a)=−1 and an interior word with outer letters 2,(p+2)/T and middle (T+1)/2. Thus J(p) is finite but ≥√T. Taking ε small in terms of κ proves §1.
+Quadratic reciprocity gives the least nonresidue q by the pinned digits. Since (−2/T)=−1, a=T gives χ(a)=−1 and an interior word with outer letters 2,(p+2)/T and middle (T+1)/2. Thus √T≤J(p)≤T; the least ordinary good denominator is T itself by the D exclusions. This does not identify J(p) exactly or address every admissible endpoint class of z79. Taking ε small in terms of κ proves §1.
 
 ## 6. Many-seed obstruction and checks
 
@@ -155,3 +155,5 @@ For the proposed greedy version at p=2521 the negative slope 22 has records (1,2
 |F2 numerator 8|All 12 R₈ zeros have negative short words. The five-slot implication in `DEDEKIND_ES.md` is for 4 only; 11,17,131,241 pass the negative-word test, not the numerator-8 conclusion.|
 |F3 composite zeros|284/285 have a negative short word in the check; 105 does not. 4545 has a negative word (a=41), not a claim about full Type II. Transfer and least-nonresidue assertion are for primes.|
 |F4 restricted primes|14/14 (★) and 38/38 restricted zeros have a negative short word, including cases requiring other slots. Both 2521 and 3361 have one at a=29.|
+
+**Decision (Assessment).** Retire bounded-depth positive splicing from the indicated pool. The invariant is silent on signed heights, e.g. −q can have a very long chain with very large positive coordinates. Testing all signed seeds for reachability alone would still require showing where the short negative word comes from.
