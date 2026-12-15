@@ -1,0 +1,6 @@
+all sorted triples, odd 3..501: {'minus': 22060, 'I': 1057, 'II': 518, 'factor': 13327}
+star_prime_zeros one triple each: {'I': 14}
+gstar_zeros one triple each: {'I': 38}
+r8_zeros_1e10 one triple each: {'I': 12}
+composite_zeros_le8e6 one triple each: {'factor': 285}
+all collisions with +,- signs, 5..57: {'root': 87024, 'same': 36588, 'nonunit': 24261}
