@@ -154,7 +154,7 @@ exist at the time of writing; later changes to FIBRES are not covered.
 
 ---
 
-## 7. Addendum — third pin `859cf02ea26f8325298e9d1b57b2f672e1dcd1ee` (audit 21:59–22:04 UTC)
+## 7. Addendum — third pin `859cf02ea26f8325298e9d1b57b2f672e1dcd1ee` (audit 21:59–22:02 UTC)
 
 **Verdict: ACCEPT (proof audit) rel. the same inputs. No MUST-fix. Two new SHOULD (S8, S9); S6 only partly closable by me.**
 This is now the final reviewed pin and supersedes the table in §0. Ancestry `58eb75d79 → 859cf02ea` verified; the diff
