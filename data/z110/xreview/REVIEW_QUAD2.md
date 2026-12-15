@@ -1,19 +1,49 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (§§0–21). Verdict: ACCEPT throughout; no mathematical
-error found.** §§0–9 as before. §§10–13 relative to internal BRAUER §§1,2,6,7 and HOLZER §3. §§14–17 and §§19–20
-relative to §§10–11, BRAUER §7 and, where used, FIBRES Theorem parts 1 and 2. §18 is a U-theorem relative to z109
-MODEL §2 and does not use the all-squares hypothesis. §21 is correctly labelled CONDITIONAL (all-squares U-model with
-a true-arithmetic host in which P stays prime; uses §§10–11 and FIBRES part 2). The inputs BRAUER, HOLZER, FIBRES and
-MODEL were checked for applicability of their statements, not audited by me. Coverage of this report is cumulative:
-round 1 covered `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
-`20d55a6db10bf2255ae765f1823499429367b81b`; round 3 to `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 to
-`fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5 to `7d2e2585bfeb7131b71b27b440a01ef2e35292eb`
-(§§14–15); round 6 to `1a6d2096ccce46cefd5075b795373befc98944b9` (§§16–20); round 7 the delta
-`1a6d2096ccce46cefd5075b795373befc98944b9..8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (new §21, §0, one label on §18,
-Replay). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
+**Current pin: `0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` (§§0–21, pre-final). Verdict: ACCEPT throughout; no
+mathematical error found; no required fixes outstanding.** §§0–9 as before. §§10–13 relative to internal BRAUER
+§§1,2,6,7 and HOLZER §3. §§14–17 and §§19–20 relative to §§10–11, BRAUER §7 and, where used, FIBRES Theorem parts 1
+and 2. §18 is a U-theorem relative to z109 MODEL §2 and does not use the all-squares hypothesis. §21 is correctly
+labelled CONDITIONAL (all-squares U-model with a prime-preserving true-arithmetic host; rel. §§10–11, BRAUER §7, FIBRES
+part 2). The inputs BRAUER, HOLZER, FIBRES and MODEL were checked for applicability of their statements, not audited by
+me. Coverage of this report is cumulative: round 1 covered `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full;
+round 2 the delta to `20d55a6db10bf2255ae765f1823499429367b81b`; round 3 to
+`6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 to `fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5
+to `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (§§14–15); round 6 to `1a6d2096ccce46cefd5075b795373befc98944b9`
+(§§16–20); round 7 to `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` (§21); round 8 the delta
+`8a6eb648dccb8010e6d57c781c7022ee1c5d9a76..0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` (pointers and clarifications).
+Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
 Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No review of QUAD, BRAUER, HOLZER or FIBRES by
 anyone else was read in any round.
+
+## Round 8 — pre-final pin `0b7ae4e55` (22:40–22:41 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent check of the whole delta from `8a6eb648d` (one commit, +10/−6 lines), word by word.
+**Verdict at `0b7ae4e55a84ca0f959cde1d6db32f261bf43b76`: ACCEPT. No mathematical change to any audited argument.**
+
+* **FIBRES pointers (§0 label, §14).** Now `8ff5c523b`, full hash `8ff5c523bab9af8f3c5df5033d1fd472fb37ecbe` in §14; I
+  confirmed that the short and full forms are the same commit and (round 6) that Theorem parts 1 and 2 read the same
+  there. Resolves G1/H4. The review pin quoted next to it (`9cf73afe7`) belongs to another report, which I have not
+  read and cannot confirm.
+* **§21 label.** Adds "prime-preserving", "rel. §§10–11, BRAUER §7 and FIBRES part 2", and "no claim about the prior
+  status of the resulting conditions over ℚ". Accurate. Resolves H1 and H3.
+* **§0 Review line.** For this report it is accurate: §§14–15 at `7d2e2585b`, §§16–20 at `1a6d2096c`, §21 at `8a6eb648d`
+  with ACCEPT at report commit `424bf1aa1` (that is my round-7 commit `424bf1aa187327cfa55c456cade632b59f5d45c9`). The
+  statement about the first report is not mine to confirm.
+* **Optional GRH paragraph (end of §8, "not used").** Correct. `[N^{9/4},2N^{9/4}]` lies inside the §7 window
+  `ℓ≤N^{49/20}` once `N≥32`; the GRH count has main term of order `N^{5/4}` against `O(N^{9/8}log²N)`, as I verified in
+  round 1. It is marked as an alternative and the label's "No GRH" remains true of the proof actually used.
+* **§21 host hypothesis.** Now states both requirements (R satisfies the universal theory of the ordered integers; P
+  stays prime in the host). Accurate. Resolves H2.
+* **§21 step 1.** "an open test" is now "a quantifier-free test". Correct (Tarski).
+* **§21 class-number paragraph.** The step at odd `q≤B` now reads "the sign is injective on this subgroup, so Frobenius
+  is trivial at split primes, and at inert primes its square is trivial". This is the argument I gave in round 7 and it
+  no longer leans on the unneeded "p square modulo q" clause. Correct.
+* **New closing Assessment in §21.** Labelled Assessment; it makes no new claim. Its two factual sentences are
+  consistent with the note (§18 is the unconditional certificate; §21 tests only the host-prime route).
+
+**Open items after round 8:** none required. Standing caveats: inputs BRAUER, HOLZER, FIBRES, MODEL checked at statement
+level only; priority and the Smith attribution unchecked; no Lean.
 
 ## Round 7 — §21 at `8a6eb648d` (22:32–22:35 UTC, 15 Dec 2026)
 
