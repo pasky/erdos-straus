@@ -1,5 +1,7 @@
 # z110 RISE — independent hostile review (Astra)
 
+**R5: main results stand; minor method correction needed** at `23b522ab58af3cb67b9377ed3c02431fc570dacb` (including `09717b1d66fe727ae7f8bb5885a0ffe337f809b3`). The extra finite null is numerically correct, but the stated and implemented move sets differ. See R5.
+
 **R4: ACCEPT author claims as scoped** at `5d0d661f392ca6c8d7a34bb9bb4fec3f4c2208b9`; details and minor qualifications in R4. Three non-author asides are assigned separately (`REVIEW_RISE2.md`). Earlier verdicts below concern superseded pins only.
 
 **R3: main implications check; REVISE remaining claims** at `d4ac4691b8ae3317a2511b175201b69fac93c1aa`. See R3 below for exact scope and independence boundary.
@@ -61,3 +63,11 @@ Verified base and R3 ancestry, cumulative `diff --check` and full note-only Δ. 
 **New twist consequence verified.** If `Q=Σ x_i²` (four terms), then `−P=Σ σ(x_i)²`, impossible. In particular a pair giving `L₃(Q)` would yield `(x,y,1,0)` nonzero isotropic modulo Q, contradicting the conditional Hurwitz criterion in U cited at R4. With exactly two nonzero squareclasses, −1 nonsquare and no binary square-sum equal to −1, the §2 split forces a Euclidean residue field; the isomorphism transports that *field property* from Q to P. The §5 wording ‘special case’ is valid **with** the two-class condition as in Prop. 2.2. The contradiction with global `L₃` alone needs no two-class hypothesis. The argument does not construct an automorphism or establish unprovability.
 
 As a check on the §4 C example I enumerated primitive reduced forms `[a,b,c]`, `a>0>c`, `0<b<√D`, `√D−b<2a<√D+b`; the continued-fraction successor uses `a′=−c` and largest `b′<√D` congruent to `−b mod 2a′`. For `D=229,916` there are respectively 7,23 forms and cycle lengths `(1,3,3)`, `(5,9,9)`, consistent with the ordinary class number and the claimed midpoint obstruction. I do not read this assessment as a lower bound against all algorithms. R4 acknowledges separate review of the director's IE₁ remark and my two stress tests. I do not certify another review's completion.
+
+## R5
+
+Checked base and R4→intermediate→R5 ancestry, whitespace and full Δ (note, gamma docstring only, `scripts/z110_rise_twosq.py` and `data/z110/rise/twosq_lt3000.txt`). The prior n/P cutoff wording, twist qualification and gamma output description are now fixed. Same-engine twosq 3000 replay matches all three lines byte for byte.
+
+**Method discrepancy.** Mode 2 moves a single divisor from a to `−c` or vice versa, not to an arbitrary factorization of `−ac` in one step. At `P=193`, `(4,−7,−9)` is a mode-2 minimum but the refactorization `(6,−7,−6)` gives cost zero. I asked the author to rename the moves or add the stronger test. The distinction does **not** change the count of primes here. Distinguish SL₂ substitutions alone (fixed class) from negating b (inverse class).
+
+**Independent exhaustive check.** I looped over positive `a,C=−c` with `4aC<3000` and odd `−55≤b≤55`, retained sieved prime `P=4aC+b²<3000`, then compared states pairwise within each P for strict improvements. An elementary edge fixes a or C and changes b by `±2a` or `±2C` respectively. A sign flip alone preserves cost. At fixed b the prime/single-transfer tests ask whether the larger a is an integer multiple of the smaller a with prime/any ratio; the full test drops that restriction. Of 45,666 forms at 211 primes, nonzero local minima total 4640, 3484, 3484 and 3228 respectively for modes 0,1,2 and full refactorization. In the last two the sets of minima differ at 38 primes, but the same 195 primes have bad minima in **all four** enumerations. All printed examples check, including `(2,−3,−4)` at 41. The five reduced forms of discriminant 41 form one ordinary reduced cycle. No general obstruction to other potentials follows.
