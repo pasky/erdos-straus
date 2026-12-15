@@ -4,7 +4,11 @@
 
 **HU addendum — `74845224b` vs `00a666a86`: PASS.** All outstanding MUSTs of `88593a89a` addressed. For prescribed positive targets the injection into the maximal order is valid even for imprimitive forms. The ideal count uses χ of the **field discriminant**, not necessarily the displayed form discriminant Δ (or just use ≤τ by splitting). At fixed M the unrestricted c=2 curve is affine with one pole on its projective completion; no sweep of failure witnesses is asserted. The first-mismatch, r-dependent error, F3 and attribution qualifications now stand. No change to conditional status.
 
-## Remaining fixes at `9c3e1c159`
+## Final verification — `d892ed120`
+
+**PASS; no outstanding MUSTs.** Checked the full response to `9c3e1c159`. §5 now recovers (a,b,T) from the ordered 1/n triple before paying the sorting and divisor factors, with T≤n+2 and ε/2 twice. The TV_ℚ and H₁ quantifiers, Hexagon attribution, unit-chart height comparison and both peaks are corrected. The revised min-heap retains the same lexicographic top 25; my bounded `z108_fibre_pairs2.py 150 6` replay matched `pairs_r2_N150.txt` byte-for-byte (28.25 s, peak RSS 51,976 KiB). Conditional assumptions unchanged; upper bounds only.
+
+## Remaining fixes at `9c3e1c159` (resolved)
 
 * **§5 (169–170):** `τ(t₃/a)` need not exist on all of A: t=(3,3,3), n=2 gives 3/2. Restrict to the image. Simpler: T=Md≤n+2 since Tab−a−b≥T−2 for positive a,b. The ordered triple (Tab,nTb,nTa) represents **1/n** and recovers a,b by ratios of the first entry times n to the others, then T. Hence `Σ_M R_M(n) ≤ 6 f₃(1,n) max_{T≤n+2} τ(T)`; take ε/2 twice. If retaining the height proof, T=1 gives (a−1)(b−1)=n+1 hence a+b≤n+4; T≥2 gives a+b≤n+2. Thus Tab≤4n.
 * **§2:** need TV_ℚ for arbitrary possible fixed families, not a preassigned finite list depending only on k,A,B,ε. Finitely many W′ are fixed **after** the contradiction sequence, family, subsequence and r are chosen, independently of subsequent H. In §4 quantify H₁ against every η>0 on every infinite subsequence with actual marked rows, and read “cannot be made explicit” as a limitation of this presentation, not an impossibility theorem. Cite **hexagon:2612.02171v1** (`D/news/url-batch`); arXiv attribution not established.
