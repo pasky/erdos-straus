@@ -2,7 +2,7 @@
 
 Result: At a fixed failure, three roughly doubling contacts cost an explicit minimum timing defect; even two exactly doubling contacts are confined to finitely many Pell orbits with recurrent holes, and cannot approximate one arbitrary fixed real target at power rate. Label: PROVED (common-ratio arithmetic; classical Pell theorem for the orbit version); CONDITIONAL (power-contact implications on RETURN §1 under rational truncated Vojta).
 Scope: Necessary restrictions under failure and sufficient sparse returns for `E(h,p)`, h=4 or 8. No construction at a prescribed unsolved prime and no ES proof.
-Review: none
+Review: cross-model, `data/z109/xreview/REVIEW_INVERT_OPUS.md` (`f828d8058`, ACCEPT on R1 `a5e62a4c6`, phase and timing clarifications applied at integration). Geometric claims require RETURN §1, **not** GEOM §8 alone; separately accepted conditional on (V) in `data/z109/xreview/REVIEW_RETURN_OPUS.md` (`ba322727f` on `02301bb80`).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -17,13 +17,13 @@ An infinite subsequence of one-pole rows already gives E by GEOM §8. Otherwise 
     v=t₁/t₂=A/B,    (A,B)=1,   N=A+B,   AB≥c N²,    c>0,
     k_j | N,        hAB | 1+k_j p^j,     p∤N k_j AB.                (1)
 
-Here `A,B,N,k_j` are positive integers. These are GEOM (3) for two poles; take `c=(η/h)²` since `t₁+t₂≤h`. Then `u₃=(1+k_j p^j)/h`, so `log k_j=o(j)` under the geometric height hypothesis. Conversely (1) gives rows by GEOM (3). If `N` is bounded on any subsequence, pass to fixed `A,B,k_j`; eventually `p^j≡p mod hAB`, so (1) specializes to E. In particular at a failure `N→∞`.
+Here `A,B,N,k_j` are positive integers. These are GEOM (3) for two poles; take `c=(η/h)²` since `A/N=t₁/(t₁+t₂)≥η/h` and similarly for B. Then `u₃=(1+k_j p^j)/h`, so `log k_j=o(j)` under the geometric height hypothesis. Conversely (1) gives rows by GEOM (3). If `N` is bounded on any subsequence, pass to fixed `A,B,k_j`; eventually `p^j≡p mod hAB`, so (1) specializes to E. In particular at a failure `N→∞`.
 
-The **only** repulsion used below is the no-change implication of `notes/z109/RETURN.md` §1 (R1 `02301bb80`, inputs there, in particular rational-point truncated Vojta (V)). For contacts with bounded `s/j`, it gives **the same reduced ratio** at both orders eventually, since both phases tend to 1. The rest does not use (V). In the arithmetic statements equality of ratios can instead be assumed outright; neither a height bound nor comparability of orders is needed there.
+The **only** repulsion used below is the no-change implication of `notes/z109/RETURN.md` §1 (R1 `02301bb80`, inputs there, in particular rational-point truncated Vojta (V)). For contacts with bounded `s/j`, it gives **the same reduced ratio** at both orders eventually, since both phases tend to 1. The rest does not use (V). In the arithmetic statements equality of ratios can instead be assumed outright; neither a height bound nor comparability of orders is needed there. The profinite phase is still needed to specialize bounded N.
 
 **Sparse tests.** Each condition is sufficient for E, conditionally for the geometric versions just specified. In each, just an infinite sequence of configurations is needed, with no bound at all on gaps **between** configurations.
 
-1. A contact triple at `1+M,1+2M,1+4M`, or at `1+M,1+2M,1+3M`. No common limit over the sequence; k may grow. Even growing timing errors about doubling are allowed (§2).
+1. A contact triple at `1+M,1+2M,1+4M`, or at `1+M,1+2M,1+3M`. No common limit over the sequence; k may grow. §2 also permits growing timing errors for the `1:2:4` pattern only.
 2. A pair `j=1+M, s=1+2M` with both rows power-close to **one fixed real** open-edge point `h(ξ,1−ξ,0)`, `0<ξ<1`, not necessarily algebraic. More precisely, given a contacting pair it suffices that the first ratio approach one fixed real number with error `o(N^{−2})` (§3). Alternatively, with no target, it suffices to bound the first coefficient `k_j` (equivalently `u₃=O(p^j)` at the first two-pole row). In fact `k_j=o(N)` or `k_s→∞` is impossible for common-ratio dyadic pairs even at a soluble p.
 
 Conversely E supplies both the exact triples and the fixed-target pair by a single lift in GEOM §2, for example along `M=n!`. These lifts have bounded k when two-pole. Neither a whole chain nor a fixed additive delay is required. With **only** a dyadic contact pair (no target or extra condition), the surviving arithmetic alternative at failure is §3–4, not excluded here.
@@ -64,6 +64,8 @@ Consequently `v=A/B` obeys
     v+2+1/v = C/p − l d²/(pAB).
 
 At unbounded N (passing to fixed parameters and one side of 1), v tends to one of the two positive roots of `v+2+1/v=C/p` and differs from it by `Θ(N^{−2})`: the limiting derivative is nonzero. This is incompatible with `o(N^{−2})` approximation to **any** fixed real. At geometric height `log N=log d+log k=o(j)` here, so power contact to the fixed target suffices. Also the first coefficient is `≫N` and the second bounded, as claimed. Without the second row, a fixed Liouville target can work even at actual failures (GEOM §11, with its GRH hypotheses).
+
+Compare the related elimination and quadratic limits in `notes/z109/PAIR.md` §7, for fixed additive rather than dyadic delay.
 
 For the count let `F=C−4p>0`, `D=C F` and write
 
