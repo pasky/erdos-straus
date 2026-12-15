@@ -6,8 +6,8 @@
 Result: On constructed hard primes an actual jump from one common 2/p slot to a different static 4/p anchor requires all ≫log p/log log p supplied donors, even allowing arbitrary raw powers. Every charge used overspends by a common odd factor ≥p/(log p)^O(1); the product pays exactly.
 Label: PROVED (elementary fixed-input criterion and necessity; construction rel. Linnik and PNT). CERTIFIED example (Python, independently replayed by Opus). CONDITIONAL on Dickson: infinitely many misses of the starting rule.
 Scope: Planted pools only, not a prime-uniform supply theorem. Minimality is among the supplied donors for this anchor, and at any slot for this output; not over the whole 2/p population or for ES at p. EVIDENCE: among 511 natural hard primes below 200000, 491 have no §1 edge, all 8 successful inputs use L=B=b=1 (§3).
-R2: CERTIFIED static odd-charge miss at 3361 (single Python engine). PROVED relative to Mertens: an exceptional-set scale bound for generalized alternating jumps, not their existence (§§5–7).
-Review: cross-model Opus on §§1–4 at 5b7c1cf67 (`data/z108/xreview/REVIEW_DONOR_OPUS.md`, scope fix and scan applied); §§5–7 none
+R2: CERTIFIED static odd-charge miss at 3361 (Python; independently replayed by Opus with SymPy enumeration). PROVED relative to Mertens: an exceptional-set scale bound for generalized alternating jumps, not their existence (§§5–7).
+Review: cross-model Opus on §§1–4 at 5b7c1cf67 (`data/z108/xreview/REVIEW_DONOR_OPUS.md`, scope fix and scan applied); §§5–7 accepted in the same file’s R2 addendum on 863c11716
 Triage: METHOD-CX
 STATUS delta: none
 ```
@@ -164,13 +164,13 @@ Now `VLᵢ+B≡0 mod h` on *all* rows, J and W are private for V and `V−1`, an
 
 **Scope.** This proves actual, arbitrarily high minimum joint arity in the stated input pool, not that any prime needs a long chain among *all* donors. The construction of §4 engineers h and the signs by CRT. It is not a proof of supply at an adversarial prime, and the obstruction of §3 precludes simply iterating the same start under Dickson. The missing step is to force enough compatible adjacent unpaid labels from more general U, rather than choosing p to support them.
 
-## 5. R2: try every starter and every signed assistance at a fixed prime
+## 5. R2: starters `p/(cV)` and an all-generator test at 3361
 
-Let `p=2mV−k`, `U=mV`. To start with ratio `p/(cV)` from the complementary pair at U (`p∤U`), the reduced split requires `c|m` and `k|2m+c` (here take `p∤c`). Indeed `k/(pU)` is reduced and the price is `pcV`; the sign is `k|p+cV`. Thus replacing `(m,V)` by `(m/c,cV)` reduces this whole extension to **`k|2m+1`**, not `k=2m+1`. After this normalization the primary row has other slots `p m(p+V)/k, V m(p+V)/k`. Try both signs at the new static level h and include the cheap seed `k=1`, `U=(p+1)/2`. No initial word success is assumed.
+Let `p=2mV−k`, `U=mV`. To start with ratio `p/(cV)` from the complementary pair at U (`p∤U`), the reduced split requires `c|m` and `k|2m+c` (here take `p∤c`). Indeed `k/(pU)` is reduced and the price is `pcV`; the split integrality condition is `k|p+cV`. Thus replacing `(m,V)` by `(m/c,cV)` reduces this whole extension to **`k|2m+1`**, not `k=2m+1`. After this normalization the primary row has other slots `p m(p+V)/k, V m(p+V)/k`. Try both signs at the new static level h and include the cheap seed `k=1`, `U=(p+1)/2`. No initial word success is assumed.
 
 **Cheap-seed recovery at 15121.** For `U=(p+1)/2`, the residual `1/(pU)` has the two splittings `(U(p+1),pU(p+1))` and `(pU+1,pU(pU+1))`. Both give one-odd donors. At any `h≡7 mod 8` dividing `p+2` the second gives `pU≡1` and the first gives `(p+1)≡−1` (ratio to U). Their quotient `p/2` pays because C is even. At `15121` take `h=71`; both overspend the whole odd prime `U=7561`. This recovers a cheap output despite §3, not a way to force h, and uses a ratio to U rather than only the `2·slot/p` assists counted in §6.
 
-**Sharp failure (CERTIFIED, Python, one engine).** Even release common U, the starter form and every bound on arity. At `p=3361` take all 99 distinct one-odd 2/p triples. At **any** static `Z=pC`, `h=4C−1`, `p∤h`, try arbitrary signed products and inverses as in z107 §6. Call a generator cheap if its reduced price `ab/gcd(ab,pC)` for ratio `a/b` has no odd prime outside p. Then:
+**Sharp failure (CERTIFIED, Python; independent Opus replay in `data/z108/xreview/REVIEW_DONOR_OPUS_R2_screen.py`).** Even release common U, the starter form and every bound on arity. At `p=3361` take all 99 distinct one-odd 2/p triples. At **any** static `Z=pC`, `h=4C−1`, `p∤h`, try arbitrary signed products and inverses as in z107 §6. Call a generator cheap if its reduced price `ab/gcd(ab,pC)` for ratio `a/b` has no odd prime outside p. Then:
 
 * Using only noncheap generators, **no** payment is possible. This includes arbitrary odd closed walks made entirely of odd overspends, and includes the cheap *source* `k=1` on exactly the same terms.
 * Even adding all cheap assists, **every** reachable payment at any such Z is available using cheap generators alone. Up to inversion the complete `(h,ratio)` list is `(99,5/p),(679,34/p),(1159,1/(10p))`. At 679 use `680/67220`, and at the others use the listed generator directly.
@@ -187,7 +187,7 @@ diff -u data/z108/donor/screen.txt /tmp/z108-donor-screen.out
 
 ## 6. R2: how much room is there for genuine chains?
 
-**Scale theorem (PROVED rel. Mertens).** Set `L=log X`, `Z₀=exp(L^.1)`, `H=Z₀^10`, `Y=exp(L^.2)`, `T=exp(L^.5)`. For all but `O(X exp(−c L^.1))` hard primes in `(X,2X]`, with an absolute `c>0`, the following holds simultaneously.
+**Scale theorem (PROVED rel. Mertens).** Set `𝓛=log X`, `K₀=exp(𝓛^.1)`, `H₀=K₀^10`, `Y=exp(𝓛^.2)`, `T₀=exp(𝓛^.5)`. For all but `O(X exp(−c 𝓛^.1))` hard primes in `(X,2X]`, with an absolute `c>0`, the following holds simultaneously.
 
 Use the normalized starter of §5, odd m, `V≥2`, `k|2m+1`, and allow either
 
@@ -209,24 +209,24 @@ These are actual one-odd rows: use `a=αmB`, `R=V/(αBb)` and complementary slot
 For `k=1`, also allow the reciprocal orientation of the V factor: use `pV` as starter (`pV≡s mod h` in place of `p/V≡s`) and `Σ f_b=−1`. This is again a one-odd donor, with other slots `m(pV+1), mpV(pV+1)`. For both variants require sign minus and reduced numerator times denominator dividing `pC`. This includes the §1 criterion and drops both its interval and walk restrictions. Call b used only if its net exponent is nonzero. If **any** used `b≠B`, then
 
 ```
-       k≤Z₀,     h≤H,     m≤T,    every used b≤T,     V>X/(2T).
+       k≤K₀,     h≤H₀,     m≤T₀,    every used b≤T₀,     V>X/(2T₀).
 ```
 
-So a long alternating cancellation at polynomial auxiliary scales cannot be forced at arbitrary p. Almost everywhere it must be near the cheap end in *all* these coordinates despite the huge common V. This does not exclude short exits, the inherited equality `b=B`, or unbounded subpower chains. The upper count for locally clearable packets of `REFINE.md` §2 (conditional on Hu) would not force an edge or a cycle; here we instead control the coincidences required to clear the actual prime valuations.
+So a long alternating cancellation at polynomial auxiliary scales cannot be forced at arbitrary p. Almost everywhere it must be near the cheap end in *all* these coordinates despite the huge common V. This does not exclude short exits, the inherited equality `b=B`, or unbounded subpower chains. The upper count for locally clearable packets of `notes/z108/REFINE.md` §2 at `2fdf63b92` (conditional on Hu) would not force an edge or a cycle; here we instead control the coincidences required to clear the actual prime valuations.
 
 **Counting convention.** All parameters are polynomial in X: `mV≤p+1` since `V≥2`, `k≤2m+1`. In dyadic boxes of product `O(X)` for `(m,b,B,R)` we may charge polynomial logarithms for the number of boxes. We use this elementary mean divisor lemma: over a box with integer variables of dyadic sizes ≤X, the sum of `τ(|F|)` over nonzero values of any fixed nonzero integral polynomial F is at most the product of the sizes times `log(2X)^{O_F(1)}`. The same holds for any fixed power of τ.
 
 To see this, induct on the number of variables. In the largest variable of size D remove the content of the polynomial after specialization; the divisor function of that content is bounded by the sum of divisor functions on nonzero coefficients, handled by induction. Ignore the identically zero specialization. For the primitive part of degree ≤d (take `d≥1`) its absolute nonzero values n are at most `D^{O_F(1)}` for D≥2. Then `τ(n)^A ≪ ∑_{u|n,u≤D} τ(u)^{A'}` for fixed sufficiently large A′: discard the bounded number of primes >D, greedily group remaining prime factors into products ≤D, noting consecutive groups have product >D, and take the largest divisor count. The number of roots modulo `l^j` of a primitive polynomial is at most `d l^{j−⌈j/d⌉}`: otherwise interpolate at d+1 roots pairwise distinct modulo `l^⌈j/d⌉`, so each Lagrange denominator has l-valuation <j and all coefficients are divisible by l. Counting residue classes for u≤D and using CRT gives an Euler product bounded by `∏_{l≤D}(1+O_{A',d}(1/l))`, as required. Bounded boxes are harmless.
 
-**First two switches.** Use any `b≠B`. Since `k|b−B` (automatic at `k=1`), `k>Z₀` implies at least one of b,B exceeds Z₀. Fix the others and list `k|2m+1`, costing a polynomial logarithm on average by the lemma. The large variable is in one class modulo k, saving `O(1/Z₀)` including rounding. All these counts bound the projection to p since the tuple fixes p.
+**First two switches.** Use any `b≠B`. Since `k|b−B` (automatic at `k=1`), `k>K₀` implies at least one of b,B exceeds K₀. Fix the others and list `k|2m+1`, costing a polynomial logarithm on average by the lemma. The large variable is in one class modulo k, saving `O(1/K₀)` including rounding. All these counts bound the projection to p since the tuple fixes p.
 
-Next take `k≤Z₀`. Write `τ=τ_b`, `ε=2m(1−τ)+τs`. The two signs imply
+Next take `k≤K₀`. Write `τ=τ_b`, `ε=2m(1−τ)+τs`. The two signs imply
 
 ```
   h | E=(2m−s)V−k,         h | F=δ b+ε B,          V=α B b R.
 ```
 
-Indeed multiply the second sign by k and substitute `k≡(2m−s)V`; V is a unit. F is nonzero by `b≠B` for α=2 and oddness for α=1. For `h>H` one of m,b,B is `≫√H`. Eliminate that variable to list h from a nonzero multiple independent of it:
+Indeed multiply the second sign by k and substitute `k≡(2m−s)V`; V is a unit. F is nonzero by `b≠B` for α=2 and oddness for α=1. For `h>H₀` one of m,b,B is `≫√H₀`. Eliminate that variable to list h from a nonzero multiple independent of it:
 
 |variable|multiple of h|congruence fixing variable|
 |---|---|---|
@@ -234,7 +234,7 @@ Indeed multiply the second sign by k and substitute `k≡(2m−s)V`; V is a unit
 |b|`(2m−s)α B²R ε+δ k`|F|
 |B|`(2m−s)α δ b²R+ε k`|F|
 
-The first uses `VF−(1−τ)BE`. It is nonzero for α=1 by parity, for α=2 and `τ=1` by `b≠B`, and otherwise vanishing would require `k=(B−b)bR`, impossible by parity. The others are odd since m,B,b,R,k are odd. In the B row ε is a unit by F. Thus counting in the specified class saves `O(H^{-1/2})` including rounding. The lemma, including k as a box variable, costs only polynomial logarithms besides the extra `O(Z₀)` choices of k. This finishes the two switches for (4).
+The first uses `VF−(1−τ)BE`. It is nonzero for α=1 by parity, for α=2 and `τ=1` by `b≠B`, and otherwise vanishing would require `k=(B−b)bR`, impossible by parity. The others are odd since m,B,b,R,k are odd. In the B row ε is a unit by F. Thus counting in the specified class saves `O(H₀^{-1/2})` including rounding. The lemma, including k as a box variable, costs only polynomial logarithms besides the extra `O(K₀)` choices of k. This finishes the two switches for (4).
 
 **Reverse V seed.** At `k=1` with starter `pV`, only the large-h switch needs changing. Here `α=1`, `V=BbR`, all four variables m,B,b,R odd. We have
 
@@ -242,25 +242,25 @@ The first uses `VF−(1−τ)BE`. It is nonzero for α=1 by parity, for α=2 and
     h | E=2mV²−V−s,        h | F=2V(mB+b)−τB.
 ```
 
-As before `V,B,b,R` are units modulo h. Assume `h>H` and again count boxes for these four parameters (m,B,b,R); there is no cost for k. Whenever `DV≡N mod h` with D,N independent of a variable among B,b,R, list h by the mean lemma on the resultant `2mN²−ND−sD²` if nonzero. The variable is in one class modulo `h/gcd(h,D)`.
+As before `V,B,b,R` are units modulo h. Assume `h>H₀` and again count boxes for these four parameters (m,B,b,R); there is no cost for k. Whenever `DV≡N mod h` with D,N independent of a variable among B,b,R, list h by the mean lemma on the resultant `2mN²−ND−sD²` if nonzero. The variable is in one class modulo `h/gcd(h,D)`.
 
-1. For `m≥H^.05`, `VF−BE=2bV²+(1−τ)BV+sB` is odd and independent of m, and E fixes m. For `R≥H^.05` take `D=2(mB+b)`, `N=τB` by F; D is a unit modulo h and divisible by 4, so the resultant is 2 mod 4. In each case save `O(H^{−.05})` before logarithms.
-2. Otherwise, when `b≥H^.15`, use `mBR F−E` to take `D=2m²B²R+1`, `N=τmB²R−s`. D is odd and N even, so the resultant is odd. Also `gcd(h,D)` divides `D−2mτN=1+2mτs`, of size `O(H^.05)`. Thus counting b saves `O(H^{−.15})`.
-3. Otherwise set `J=2b²R−τ>0`. Then `F/B=2mBbR+J` is at least H, so `B≫H^.75`. Take `D=2m`, `N=−J`; in place of the resultant use `J²+J−2ms` by multiplying E by `2m`. If nonzero this saves `O(H^{−.75})` since `D≤2H^.05`. Even if zero we can exclude the case directly: `j=(2mBbR+J)/h` is positive, `h≡−1 mod B` gives `B|j+J`, and `h≥B` gives `j+J≤2mbR+2J≪H^.35`, a contradiction.
+1. For `m≥H₀^.05`, `VF−BE=2bV²+(1−τ)BV+sB` is odd and independent of m, and E fixes m. For `R≥H₀^.05` take `D=2(mB+b)`, `N=τB` by F; D is a unit modulo h and divisible by 4, so the resultant is 2 mod 4. In each case save `O(H₀^{−.05})` before logarithms.
+2. Otherwise, when `b≥H₀^.15`, use `mBR F−E` to take `D=2m²B²R+1`, `N=τmB²R−s`. D is odd and N even, so the resultant is odd. Also `gcd(h,D)` divides `D−2mτN=1+2mτs`, of size `O(H₀^.05)`. Thus counting b saves `O(H₀^{−.15})`.
+3. Otherwise set `J=2b²R−τ>0`. Then `F/B=2mBbR+J` is at least H₀, so `B≫H₀^.75`. Take `D=2m`, `N=−J`; in place of the resultant use `J²+J−2ms` by multiplying E by `2m`. If nonzero this saves `O(H₀^{−.75})` since `D≤2H₀^.05`. Even if zero we can exclude the case directly: `j=(2mBbR+J)/h` is positive, `h≡−1 mod B` gives `B|j+J`, and `h≥B` gives `j+J≤2mbR+2J≪H₀^.35`, a contradiction.
 
 ## 7. A large edge must share a large prime
 
-We now have `B≤H`, `k≤Z₀`. Consider any used b with `max(m,b)>T`. Put `N_b=αmB+b`. We have `N_b≤mV+V` since `αB b|V`. In fact `N_b<p`: for `m≥3` use `p≥2mV−2m−1` with `V≥6` when `α=2` (V=2 has no `b≠B`), or `p=2mV−1` for `α=1`. For `m=1` use `αB+b≤V+1`, `p≥2V−3` and `V≥b>T`. Each prime `l>Y` of `N_b` must divide some **different** `N_{b'}` with `b'|V`. Indeed it divides neither `2kBC` nor p, and after the exact V cancellation in (4) or its reverse V variant its valuation cannot be left over. Unlimited exponents make no difference.
+We now have `B≤H₀`, `k≤K₀`. Consider any used b with `max(m,b)>T₀`. Put `N_b=αmB+b`. We have `N_b≤mV+V` since `αB b|V`. In fact `N_b<p`: for `m≥3` use `p≥2mV−2m−1` with `V≥6` when `α=2` (V=2 has no `b≠B`), or `p=2mV−1` for `α=1`. For `m=1` use `αB+b≤V+1`, `p≥2V−3` and `V≥b>T₀`. Each prime `l>Y` of `N_b` must divide some **different** `N_{b'}` with `b'|V`. Indeed it divides neither `2kBC` nor p, and after the exact V cancellation in (4) or its reverse V variant its valuation cannot be left over. Unlimited exponents make no difference.
 
-We detail the exceptional costs. In the counts below summing k and B costs at most `Z₀H`; we may drop any congruences not explicitly used. Polynomial logarithmic factors are harmless. Use the elementary smooth count
+We detail the exceptional costs. In the counts below summing k and B costs at most `K₀H₀`; we may drop any congruences not explicitly used. Polynomial logarithmic factors are harmless. Use the elementary smooth count
 
 ```
   #{n≤D : all prime factors ≤Y} ≪ D exp(−log D/log Y) (log Y)^O(1),
 ```
 
-by Rankin with exponent `1−1/log Y` and Mertens. Thus if `M=max(m,b)>T`, the case `N_b` Y-smooth costs `O(X exp(−c' L^.3))`: in each box fix all but a largest of m,b, use injectivity in that variable and `N_b≪HM`. The same estimate removes smooth b when `b≥m`.
+by Rankin with exponent `1−1/log Y` and Mertens. Thus if `M=max(m,b)>T₀`, the case `N_b` Y-smooth costs `O(X exp(−c' 𝓛^.3))`: in each box fix all but a largest of m,b, use injectivity in that variable and `N_b≪H₀M`. The same estimate removes smooth b when `b≥m`.
 
-If `m≥b`, hold V fixed and choose `b,b'|V`, `b'≠b`. Then `l|b−b'`, giving `O(log X)` choices, and `l|N_b` fixes m modulo l. This saves `O(1/Y)` as m>T; the divisor choices cost only logarithms by the mean lemma on V.
+If `m≥b`, hold V fixed and choose `b,b'|V`, `b'≠b`. Then `l|b−b'`, giving `O(log X)` choices, and `l|N_b` fixes m modulo l. This saves `O(1/Y)` as m>T₀; the divisor choices cost only logarithms by the mean lemma on V.
 
 If `b>m`, take a prime `P>Y` dividing b. Discard V divisible by a square of any prime >Y, costing `O(X log X/Y)` per k by summing `O(X/V)` over V. Also discard cases with `l|m`: then `l|b` and `l|V`, costing `O(X log X/Y)` per k by summing over `mV≤2X+1`. Write `V=P W`, `b=P u`, `u|W`. The other divisor is either `v|W`, or `P v` with `v|W`, `v≠u`. In the first case l divides `αmB+v`; in the second it divides `u−v`, since l does not divide `αmB`, so `l≠P`. In either case `l|αmB+Pu` fixes P in a single class modulo l. In boxes for `m,W,P` with product `O(X)`, the two divisor choices of W and the list of l's cost only logarithms on average. Counting all integers in place of primes P saves `O(1/Y)` since P>Y. This completes the theorem.
 
