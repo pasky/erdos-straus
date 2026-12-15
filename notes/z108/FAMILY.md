@@ -1,9 +1,9 @@
 # z108 FAMILY — evidence audit of openai/math family 385 (Beal, FLT, EMW, Nagell–Ljunggren, rational Catalan) and an ES transfer screen
 
 ## §0
-Result: Source map with exact quantifiers for all four family-385 manuscripts at openai/math `d8a83e95f278…`. Only Beal's conjecture and FLT have a Lean formalization, and that proof differs from the paper's. EMW, Nagell–Ljunggren, signed rational Catalan and the two general height papers are paper claims with replayable finite searches. Round 1 found no way to bring a family-385 inequality to bear on ES witnesses (§4, scoped). Round 2 (§7) tested the strongest concrete target, the z99 ENDPOINT contacts. It gives a quantitative obstruction: those contacts are abc-critical, so every fixed κ>1 loses the leading powers, and the 385 parameters miss the budget by factors ≥ 4.2 (EMW) and by a shortfall of 0.0199 per unit log (Beal cover D). On cover X they fail outright in the generic box regime (margin −0.0175 per log U), and in extreme regimes they fail by a factor ≥3.5 if D's simple-prime cost is used as a proxy; paper B leaves that cost unpriced, an open residue noted in §7.4. So 385 gives no smaller ENDPOINT cutoff. A smaller cutoff can come only from an explicit abc pair (K,δ) with δ<1/5000, via the formula in §7.4.            Label: Assessment (audit); the monotonicity lemma in §4.1 is PROVED (elementary); the §4.2 data are EVIDENCE; the §3 replays are CERTIFIED (our own single engines: the full 2^57 Beal search with exact count match, and the EMW table low end ≤ 10^12).
+Result: Source map with exact quantifiers for all four family-385 manuscripts at openai/math `d8a83e95f278…`. Only Beal's conjecture and FLT have a Lean formalization, and that proof differs from the paper's. EMW, Nagell–Ljunggren, signed rational Catalan and the two general height papers are paper claims with replayable finite searches. Round 1 found no way to bring a family-385 inequality to bear on ES witnesses (§4, scoped line by line). Round 2 (§7) tested the z99 ENDPOINT contacts. With the published rates and the placements we enumerated, no 385 inequality yields a contradiction there or a smaller cutoff. Those contacts need abc-type input with κ close to 1, as far as our exponent bookkeeping shows. For EMW, a contradiction would need the simple part of an auxiliary integer to be small, and the box does not supply that. On Beal cover D a single deep term falls 0.0199 per unit log short of the height cost even with zero losses. On cover X the generic box regime is negative before losses, and the extreme regimes are **undecided** because paper B does not price the needed losses (§7.4). Within ENDPOINT's present chain, a drop-in replacement for its abc input must have δ<1/5000 (cutoff formula in §7.2). We do **not** claim that no other method could give a smaller cutoff.            Label: Assessment (audit and §7 budgets; the §7.2 bookkeeping is heuristic except the Q3 computation, which is conditional on its stated regime); the monotonicity lemma in §4.1 is PROVED (elementary); the §4.2 data are EVIDENCE; the §3 replays are CERTIFIED (our own single engines: the full 2^57 Beal search with exact count match, and the EMW table low end ≤ 10^12).
 Scope: Reading and static inspection only. We did not build the Lean library, did not run Comparator, and did not replay the external C++ searches. Nothing here is a referee verdict on the height inequalities. ES is untouched: open.
-Review: none (lane output; orchestrator to arrange cross-lab review).
+Review: cross-model hostile review in progress (`D/REVIEW_FAMILY_ASTRA.md.live`); its early MUST items are addressed in §8.
 Triage: NULL (audit) + BARRIER-SCOPED (§7: family-385 inequalities vs. the ENDPOINT contacts; §4 is a scoped screen only)
 STATUS delta: none. Proposed FRONTIER §6 line in §5. The WAVES line is for the orchestrator.
 
@@ -54,7 +54,7 @@ The scratch copy is in `/tmp/z108family`, outside the repo. Untrusted sources we
 * Thm A:cut: d ∈ {1,2} ⇒ ns³ ≤ W_*(n) < 2^{112.15} (d=1) or 2^{127.35} (d=2). This is closed by two ideal-lattice searches
   (Prop V:finite) up to ns³ ≤ 2^114 and 3·2^126, which find 46 and 15 distinct pairs. Each pair has a certified prime p‖(n∓d).
 * Cor A:wieferich: there are > 0.119 log X/log a − 11 odd non-Wieferich primes to base a up to X. This is unconditional as stated.
-  Before this, infinitude was known only under abc (Silverman).
+  In the standard literature this infinitude was known conditionally on abc (Silverman). Compare family 383's effective abc. We did not check novelty.
 
 **(H) "Absolute spectral height inequalities on the projective line"** (17332 lines).
 * Thm E (2.1): for E/ℚ finite Galois, L ∈ SL₂(ℝ), and stable data (marks P(u) and orders a(u) on finitely many frequency
@@ -96,8 +96,8 @@ A replay would need a Mathlib build or cache outside the worktrees (LANE forbids
 **Beal Lemma "Finite computation" (2^57), full range.** `scripts/z108_family_beal57.c` is our own C implementation, written
 from the paper's pseudocode without consulting `direct.cpp`. It runs in 19 s. It reproduces every published count exactly:
 |S|=23 299, |T|=546 773, 271 433 350 pairs, 167 sum hits, 258 difference hits, **0 primitive**
-(`data/z108/family/beal57.txt`). This is the only finite input to the paper's Beal proof, so given Thm 1.2, the Eisenstein
-theorem and Bruin, the paper proof's computational part is independently replayed.
+(`data/z108/family/beal57.txt`). The supplement says this is the only machine search used by the paper's Beal proof. So this replays that declared search. It does not
+replay any hand or congruence verifications inside Lemma "large", and it does not replay Thm 1.2, the Eisenstein theorem or Bruin.
 
 **EMW step-1 table, low end only.**
 `scripts/z108_family_emw_lowend.py` enumerates all powerful numbers ≤ 10^12 by brute force (2 158 391 of them) and lists
@@ -121,9 +121,9 @@ show that an ES failure forces no powerful structure. Failure is a joint conditi
 families at once, and auxiliary integers other than p+u (for example the ENDPOINT box quantities in §7) are not covered. What
 it shows is narrower: on a single line, extra multiplicity is never what blocks a witness, so a contradiction argument
 would have to get its deep contacts from elsewhere. §7 tests the one place where deep contacts *are* forced (the r-powers
-in the ENDPOINT boxes). The only
-"powerful" link in the ES data is T1, where odd squares, the extreme powerful case, are (★)-zeros. It points the
-wrong way: powerfulness of n kills (★), it does not rescue it.
+in the ENDPOINT boxes). **Erratum (review):** the earlier sentence "powerfulness of n kills (★)" was false. T1 concerns **odd squares** only. General powerful
+n need not be (★)-zeros, e.g. 125=5³=4·1·42·1−1−42 (u=1, B=42, C=1). T1 is a square/quadratic-character phenomenon, not a
+powerfulness phenomenon.
 
 ### 4.2 Data (EVIDENCE)
 `scripts/z108_family_powerful.py 200 280` compares the 14 (★) zeros (`data/z58/screens/star_prime_zeros.txt`, all
@@ -169,32 +169,34 @@ Rates are quoted from paper B (§§4–7, eq:rates, T_0, T_X) and from EMW Thm A
 * **Q1**: pma²+q = F·g with F≈mac, so g≈pa/c. **Q2**: pf²+qmc² = F·R. **Q3**: t²+4umc² = F²·w with t=pf−qf*, |t|≤TF²/f.
   In the t-dominant regime w≈(F/f)².
 
-### 7.2 The contacts are abc-critical (exponent bookkeeping; PROVED modulo ENDPOINT's size relations)
+### 7.2 The contacts need κ close to 1 (exponent bookkeeping; Assessment. Q3 is computed explicitly in its stated regime)
 Replace (1) by C ≤ K·rad(ABC)^κ. Then (3) becomes V₀ ≤ G·K·h^{κ−1}(r·rad XY)^κ.
 * **Q3**: F² ≤ K′F^{2−2κ}|t|^{3κ−2}, so f^{3κ−2} ≤ K″T^{3κ−2}F^{4κ−4}, i.e. f ≤ (bounded data)·F^{(4κ−4)/(3κ−2)}.
-  Since f ≤ F+2 trivially, the contact is **void for κ ≥ 2**. At κ=4.023 (the Thm 1.2 exponent, even if it applied) the F-exponent is 1.20.
+  This holds in the t-dominant regime t² ≥ 4umc²; G ≤ 4uD² is absorbed into the bounded data. In the other regime w is smaller and the contact can be
+  stronger, which we did not analyse. In the t-dominant regime f ≤ F+2 holds trivially, so the contact is **void for κ ≥ 2**. At κ=4.023 (the Thm 1.2 exponent, even if it applied) the F-exponent is 1.20.
 * **P1**: the U-powers cancel exactly at κ=1 (U⁴ against U⁴), which is how ENDPOINT's a ≤ T⁸e arises. For κ>1 the bound loses a positive
-  power of U. In the regime a≍1 the right side grows as U^{3κ−1} against U², and in every regime at least as U^{2κ}.
-* **Q1** is critical in the same way. ENDPOINT gets F ≤ T⁴ma, while F≈mac identically, so the only content is c ≤ T⁵. Any
-  bound F ≤ (ma)^{κ′} with κ′>1 fixed is void.
-* With an explicit pair (K,δ), ENDPOINT's chain closes iff 5000δ<1, with cutoff
+  power of U. In the regime a≍1 (m≍U) the right side grows as U^{3κ−1} against U². We have not bounded the loss in all regimes.
+* **Q1** is critical in the same way. ENDPOINT gets F ≤ T⁴ma, while F≈mac identically, so the only content is c ≤ T⁵. A
+  bound F ≤ (ma)^{κ′} with κ′>1 fixed gives only c ≤ (ma)^{κ′−1}·const, not c ≤ T^{O(1)}, which is what the present chain uses.
+* With an explicit pair (K,δ), ENDPOINT's chain (as written; we have not re-optimised it) closes if 5000δ<1, with cutoff
   **V ≤ (10000·r·p·q·K)^{500/(1−5000δ)}** (526.3 at δ=10⁻⁵ and 1000 at δ=10⁻⁴). The chain stays the same: T absorbs V^{10δ},
   and the contradiction is V>T^{500}. This is the formula for NEWS's abc41/mitaa comparison: only (K,δ) with δ<2·10⁻⁴ plug in unchanged.
 
 ### 7.3 The family-385 budgets
-| machinery (paper rates) | best placement of an ENDPOINT contact | gain per log of the deep r-power | forced cost | verdict |
+| machinery (paper rates) | placements enumerated | gain per log of the deep r-power | cost terms | verdict |
 |---|---|---|---|---|
-| EMW A:progression, b=√3 (b_*) | The deep term must be the **centre**, the only gaining slot. Neighbours never gain; they only avoid cost. A three-term contact fills 3 of the 4 targets N, N±D, D; the 4th is an auxiliary integer ≍ max term | (A+1.801A₀) = 0.481 (0.490), asymptotically in the exponent | aux as neighbour: (R/2)=2.02 (2.11)·log P(aux). Aux as step D: 5R/6=3.37 (3.51)·log. In P1's two-squares form (UH)²−t²=4uab the step is D=|t|≍UH, and likewise Q3 when w=□ | deficit ×4.2 (aux neighbour) or ×7.0 (step). The inequality only outputs a **lower bound on P(aux)** for an integer the box does not constrain |
-| Beal cover D | one high-power term | T₀/2=0.146745 | height 1/6=0.166667. Order-≤2 primes are allowed in **one** term only, at 0.235/log | short by 0.0199·H even at zero losses. ENDPOINT contacts have ≥2 terms with order-≤2 primes |
-| Beal cover X | measured largest term at high order | T_X=0.1162675 | height 1/12, so the deep share must exceed ρ>0.7167. The paper **prices order-1/2 primes in unmeasured terms only for 3-full data (none present)** | P1: ρ=2/(3−α); the zero-loss margin is −0.0175 (α=0, also the generic case ma²≍U), +0.0075 (α=0.3), +0.024 (α=½), +0.066 (α=1) per log U, against a simple-prime volume ≈log U, so break-even loss ≤0.066/log even with order-2 primes free. Q1: margin 0.0329 per log m against the simple primes of m. Q3: needs f>F^{0.605}. With D's 0.235/log as proxy, all are void by a factor ≥3.5 (P1, α=1) or ≥7 (Q1). **Not decided by the published rates** |
-| Height Thm E/3.3 (untruncated or two-layer approximation) | Q3 as x=t/(2c√−um) ∈ ℚ(√−um) approaching ±1 at the places over r; P1 as Mb/e approaching 0 at r | contact/height ≈1 (Liouville level) | Roth/Ridout-type thresholds are >2 (Thm 1: Σb ≤ 2h) | automatically satisfied |
+| EMW A:progression, b=√3 (b_*) | In A:progression *as stated*, only the **centre** gains; neighbours only avoid cost, so the deep term must be the centre. A three-term contact fills 3 of the 4 targets N, N±D, D; the 4th is an auxiliary integer ≍ max term | (A+1.801A₀) = 0.481 (0.490), asymptotically in the exponent | aux as neighbour: (R/2)=2.02 (2.11)·log **P**(aux). This is not a forced cost: P(aux) ≤ aux, and P(aux) may be small. Aux as step D: 5R/6=3.37 (3.51)·log. In P1's two-squares form (UH)²−t²=4uab the step is D=|t|≍UH, and likewise Q3 when w=□ | Step placement: deficit ×7.0, since D is an actual size and the cost is forced. Neighbour placement: a contradiction needs P(aux) ≲ aux^{0.24}, i.e. a nearly powerful aux, and the box conditions do not supply this. The ×4.2 holds only when P(aux) is of full size. Otherwise the inequality gives a **lower bound on P(aux)** |
+| Beal cover D (published rates) | one high-power term | T₀/2=0.146745 | height 1/6=0.166667. Order-≤2 primes are allowed in **one** term only, at 0.235/log | short by 0.0199·H even at zero losses. ENDPOINT contacts have ≥2 terms with order-≤2 primes |
+| Beal cover X (published rates) | measured largest term at high order (we did not test measuring mt²: G(2) is not tabulated) | T_X=0.1162675 | height 1/12, so the deep share must exceed ρ>0.7167. The paper **prices order-1/2 primes in unmeasured terms only for 3-full data (none present)** | P1: ρ=2/(3−α); the zero-loss margin is −0.0175 (α=0, also the generic case ma²≍U), +0.0075 (α=0.3), +0.024 (α=½), +0.066 (α=1) per log U, against a simple-prime volume ≈log U, so break-even loss ≤0.066/log even with order-2 primes free. Q1: margin 0.0329 per log m against the simple primes of m. Q3: needs f>F^{0.605}. With D's 0.235/log as proxy, all are void by a factor ≥3.5 (P1, α=1) or ≥7 (Q1). **Not decided by the published rates** |
+| Height Thm E/3.3 (untruncated or two-layer approximation) | Q3 as x=t/(2c√−um) ∈ ℚ(√−um) approaching ±1 at the places over r; P1 as Mb/e = 1+N/e approaching **1** at r (r∤e), with contact log N against height ≈ log(Mb) | contact/height ≈1 (Liouville level) | the two-target untruncated bound of Thm 1 (Σb ≤ 2h) is implied by the product formula at this level | satisfied for these single-contact readings. **We did not check the weighted multi-target specializations of Thm E/3.3** |
 
 ### 7.4 Verdict, what would close it, and the open residue
-* **No smaller cutoff from family 385** (Assessment, quantitative). ENDPOINT's contacts carry one deep r-power, and every
+* **No smaller cutoff from family 385 with the published rates and the enumerated placements** (Assessment). ENDPOINT's contacts carry one deep r-power, and every
   other factor is generic, square-times-generic or bounded. Their information sits in lower-order factors (a, e, c, f),
   so they need κ=1+o(1). Family 385 is sharp only where several terms (or the centre and both neighbours) carry multiplicity ≥2 or ≥3.
-  There its effective exponents are 4.02–7.46 (3-full), the gap exponent is 0.051, and the margins are 0.02–0.03 per log. The improvement for
-  ENDPOINT must come from an explicit abc pair with δ<1/5000 (§7.2 formula; NEWS lane).
+  There its effective exponents are 4.02–7.46 (3-full), the gap exponent is 0.051, and the margins are 0.02–0.03 per log. Within ENDPOINT's
+  present chain, a drop-in improvement needs an explicit abc pair with δ<1/5000 (§7.2 formula; NEWS lane). Other methods (re-optimised chains,
+  other covers, the general Thm E) are not excluded.
 * **Residue that is honestly open.** The exact cover-X loss for order-1 and order-2 primes in *unmeasured* terms is not
   stated in paper B. If it were ≤0.066/log for simple primes with order-2 primes free, P1 in the extreme regime M≍U with a ≥ U^{0.3} and Q1 at
   bounded m would give explicit inequalities of the shape deep ≤ cofactor^{2.53}·e^{O(1)}. Even then they would be power-saving
@@ -202,11 +204,11 @@ Replace (1) by C ≤ K·rad(ABC)^κ. Then (3) becomes V₀ ≤ G·K·h^{κ−1}(
   for non-full unmeasured terms. That is a computation inside paper B, not a new idea.
 * This analysis does **not** claim that ES failures carry no powerful structure. It concerns only these contacts with these published rates.
 
-## 5. Proposed FRONTIER §6 line (for the orchestrator; replaces round 1's proposal)
-"Family-385 weighted heights (Beal Thm 1.2 / cover D, EMW A:progression) on the z99 ENDPOINT contacts: no gain. The contacts are
-abc-critical (leading powers cancel only at κ=1; Q3 is void for κ≥2). The best EMW embedding gains 0.481·log versus a forced cost
-≥2.02·log (ratio ≥4.2). A single deep term on cover D gains 0.1467 against a height cost of 1/6 (`notes/z108/FAMILY.md` §7; Assessment + exponent
-bookkeeping)." 
+## 5. Proposed FRONTIER §6 line (for the orchestrator; HOLD pending the cross-lab review)
+"Family-385 weighted heights against the z99 ENDPOINT contacts, with the published rates and the enumerated placements: no cutoff gain. EMW A:progression
+needs a nearly powerful auxiliary integer (neighbour placement) or loses ×7 (step placement). Beal cover D falls short by 0.0199/log for one deep term. Cover X is
+negative in the generic box regime and undecided in the extreme regimes, where paper B leaves the losses unpriced. The ENDPOINT chain accepts only explicit abc with δ<1/5000
+(`notes/z108/FAMILY.md` §7; Assessment)."
 
 ## 6. Replay
 ```
@@ -216,3 +218,17 @@ uv run --offline --no-project python scripts/z108_family_budget.py      # §7 co
 ```
 Dependencies: sympy (factorint) only. Both scripts run in under 15 min with < 1 GB.
 `gcc -O2 -o /tmp/beal57 scripts/z108_family_beal57.c && /tmp/beal57` (19 s, ~25 MB).
+
+## 8. Response to early review (`D/REVIEW_FAMILY_ASTRA.md.live`, on 3c766e62a)
+* "powerfulness of n kills (★)" was false (125=5³ is a (★) hit). Corrected in §4.1: T1 covers odd squares only.
+* P1 approximation: Mb/e=1+N/e approaches **1** at r, not 0. Corrected in §7.3.
+* "forced cost" for an auxiliary neighbour was wrong: the cost is (R/2)·log P(aux), which may be small. Recast in §7.3 as a needed
+  near-powerfulness of aux. The ×4.2 ratio applies only when P(aux) is of full size. The step placement (×7.0) is a genuine size cost.
+* "only from abc" is not established. Restricted in §0/§7.4 to drop-in replacements inside ENDPOINT's present chain.
+* Self-attack: §7.2 is downgraded to Assessment, Q3 is scoped to the t-dominant regime, the unproved "at least U^{2κ}" clause is removed,
+  the Q1 claim is corrected ("gives only c ≤ (ma)^{κ′−1}", not "void"), the Thm E row is limited to what was checked, the §3 replay scope is
+  narrowed to the declared search, and the Wieferich novelty sentence is softened. §5 is put on HOLD.
+* Rate sources, for coordination (paper B `build/main.tex` line numbers at the pinned blob): eq:rates G₀,G₁,G at 1826–1832;
+  T₀=.29349, T₁=.107545 at 1944; T_X=.1162675 at 1976; cover-D repunit increment T₀/2 and the exceptional cost .235 at 3201–3260;
+  master inequality coefficients H/(3m), m=2 (D) and m=4 (X), at 1302–1309. EMW `build/main.tex`: W_* exponents at 12990–12995;
+  Y, R, A, A₀ definitions at 13001–13012; A:progression statement at 13015–13040.
