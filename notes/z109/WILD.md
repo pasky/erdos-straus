@@ -1,7 +1,7 @@
 ## §0
-Result: One can independently prescribe which of ⌊B^.01⌋ initial prime nonresidues near B^.96 are minima of Type II good classes; the others fail across small classes and both short norm charts, with first good minimum exactly B on the all-miss string. Label: PROVED rel. §4 prime input and classical BT, Mertens, PNT, quadratic form/ideal correspondence; §6 finite checks EVIDENCE.
-Scope: A sequence of soluble ordinary hard primes, all Type II levels e; no exclusion of large classes, long indices or Type I, no pointwise lower bound for solutions. Prescribed endpoint variant rel. Dirichlet GRH.
-Review: none
+Result: One can independently prescribe which of ⌊B^.01⌋ initial prime nonresidues near B^.96 are minima of Type II good classes; the others fail across small classes and both short norm charts, with first good minimum exactly B on the all-miss string. Label: PROVED rel. z79 `WILD_ES` §8 clean transfer (Landau–Page, zero-free region, Montgomery density and smoothed explicit formula), BT, Mertens, PNT in progressions, Stirling, Bonferroni, divisor bound and quadratic form/ideal correspondence. §6 finite checks EVIDENCE.
+Scope: A sequence of soluble ordinary hard primes, all Type II levels e; no exclusion of large classes, long indices or Type I, no pointwise lower bound for solutions. Prescribed endpoint variant rel. Dirichlet GRH (Lean-checked, unrefereed). No effective threshold or size record for A alone; see §6.
+Review: cross-model, `data/z109/xreview/REVIEW_WILD_OPUS.md` (`2a67ec75f` on `1a1b01e06`, math accepted; priority and scope edits applied).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -18,14 +18,14 @@ It gives denominators `(ebd,pebf,pedf)`. No coprimality normalization required. 
 **Theorem.** For arbitrarily large prime B≡3 (4), prescribe **any** `R=⌊B^.01⌋` primes q≡3 (4) in `[Q,2Q]`, `Q=B^.96`, and any subset to be on. There is a prime `p≡1 (840)` with `log p=B^{1+o(1)}` such that:
 
 1. The prescribed primes in increasing order and then B are exactly the prime quadratic nonresidues of p up to B. In particular these q split in `ℤ[√−p]`. B is always on.
-2. Each on prime r (including B) is the class minimum of an actual e=1 solution. For **every** off q, **no** Type II class of minimum `<B` has minimum divisible by q. In fact none of `A,A′,eU` can be `<B` and divisible by q. Thus on the all-off string the first minimum over all good classes is **exactly B**, a factor `≥ B^.04/2` above the least nonresidue.
+2. Each on prime r (including B) is the class minimum of an actual e=1 solution. For **every** off q, **no** good Type II class at any level e of minimum `<B` has minimum divisible by q. In fact none of `A,A′,eU` can be `<B` and divisible by q. Thus on the all-off string the first minimum over all good classes is **exactly B**, a factor `≥ B^.04/2` above the least nonresidue.
 3. For each off q, any `m=4en≤B`, and **either**
 
        N=p+4en²   or   N=1+4pen²,
 
    if `q|N`, **no divisor of N is −1 mod m**. This tests all divisors, even those not containing q, and all lifts n within this bound. Equivalently it forbids the corresponding marked Type II hit on both the arm and the f chart. The on primes r<B admit both kinds: take `(e,n)=(1,1)` and `(1,(r+1)/4)` respectively.
 
-The first minimum for a mixed string is the first on prime. With the stronger prime input of §4 one can prescribe **every sufficiently large** B≡3 (4) prime and have `log p ≍ B`. The result does not say a prime with the specified initial signs always has these properties.
+The first minimum for a mixed string is the first on prime. This does not control Type I solutions at p. With the stronger prime input of §4 one can prescribe **every sufficiently large** B≡3 (4) prime and have `log p ≍ B`. The result does not say a prime with the specified initial signs always has these properties.
 
 **Consequence for descent.** Even starting at the least negative split prime q on the all-off string, *arbitrary* changes of basis and inversion in its ordinary ideal class, interspersed with multiplications by integral ideals of total norm product `< B/q`, cannot reach a good e=1 class. This includes every sequence of the coprime root flips in z107 `LINES` §8 with product of the flipped norms `<√(B/q)` (within discriminant `−4p`, on the prime-to-p data there). Separately, the second selector in §§8–9 there, starting at **any** off q, never pays when `4en≤B`, even allowing any quotient D rather than its least representative: a payment would give `qD=U, b=n` and `A|p+4en²`. In particular this rules out every `2n<q` at every `e≤B/(2q)`. No claim about arbitrary e or all the quaternion exits of z107.
 
@@ -131,5 +131,7 @@ Replay (one Python/SymPy engine; `data/z58/screens/*.txt` and named controls, `q
 ```
 (ulimit -v 500000; timeout 40 uv run --offline --no-project --with sympy python -B scripts/z109_wild.py)
 ```
+
+**Priority and scope.** Much larger first heights are known for A and A′ alone: compare `POINTWISE_OMEGA13.md` Thm 5.1 and row II2 of `notes/z78/WILD_ES.md` §6, with their respective hypotheses (`A=4efb−1`, `p≡−4eb² mod A`). The exact endpoint uses the device of `notes/z79/WILD_ES.md` §§8–9. The point here is to control **eU as well**, by the weighted complementary-divisor sieve: II1 and II3 of the seven-period argument do not bound this class coefficient. This gives the minimum over all bases and levels, with independent choices on the first `⌊B^.01⌋` nonresidues and the two short-chart exclusions of item 3. No external novelty claim.
 
 **Assessment.** This does not use a class-field menu to recognize congruences (z81 `S_U7_FORCE` §§4,6), nor just the lower bound by the least nonresidue for A,A′ in z57 or the class identities in z70. Unlike z84 `CAP_TO_ZERO` §8 or z108 `SEEDS`, the exclusions concern complementary divisors/short chart indices and entire good classes, **not** absence of full three-term solutions at all these windows. The sign gap by itself does not produce a point: the hit here was separately imposed at B. The prime change (1) can pay, but the root residue is scarce and the two-large-factor escape can jointly fail in the indicated region. Larger class walks, `4en>B`, unmarked norms and Type I at p remain open to other attacks. This is a negative test over a constructed population, not a lower-tail estimate at a prescribed input (B2/B6), a numerical ES threshold or a solution of ES.
