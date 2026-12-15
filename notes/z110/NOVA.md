@@ -1,5 +1,5 @@
-Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–C, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
-Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `m < p`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
+Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–E, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
+Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; Lemmas D–E of §9 as stated; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `m < p`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
 Review: cross-model — data/z110/xreview/REVIEW_NOVA.md (coverage per report); live reviewer notes addressed in §7
 Triage: NULL (mechanism) / DATA (§4 OPC census)
 STATUS delta: none
@@ -159,6 +159,7 @@ the Remark of §2 requires; 327,418 have a strict one.
 
 ```
 uv run --offline --no-project python scripts/z110_nova_check.py 300      # < 5 s
+uv run --offline --no-project python scripts/z110_nova_extra.py 600      # §9: Lemmas D, E (both directions), F2 at 131; < 10 s
 uv run --offline --no-project python scripts/z110_nova_opc.py 1000000 999 M    > /tmp/a.txt   # = data/z110/nova/opc_M_1e6.txt
 uv run --offline --no-project python scripts/z110_nova_opc.py 10000000 999 M   > /tmp/b.txt   # = data/z110/nova/opc_M_1e7.txt
 uv run --offline --no-project python scripts/z110_nova_opc.py 10000000 999 all > /tmp/c.txt   # = data/z110/nova/opc_all_1e7.txt
@@ -171,3 +172,44 @@ Lemma A for `p < 4000`, `m < 200` (including `ℓ = 2`); Lemma B at prime `m`; L
 `(m/p) = −1` by constructing the solution; the cases of the Remark of §2 and its corollary (OPC at 3 or 7 for every non-Mordell prime) for `p < 20000`; F1 and F2.
 `z110_nova_opc.py` asserts at every OPC hit that `−1` lies in the full ratio set of `k`, and finds the least Type II
 window of every listed prime exhaustively.
+
+## 9. After the checkpoint: forcing candidates (Assessment) and two elementary lemmas (PROVED)
+
+**Lemma D (dyadic profile).** If `n` is odd and `4/n = 1/x+1/y+1/z`, the 2-adic valuations of the denominators are
+`(a,b,b)` with `a < b`, and the odd parts `y′, z′` of the two denominators of valuation `b` satisfy `v₂(y′+z′) = b−a`.
+*Proof.* Let `a ≤ b ≤ c` be the valuations; `4xyz = n(xy+yz+zx)` gives `2+a+b+c = v₂(xy+yz+zx)`. If `a = b = c` the right
+side is `2a` (three odd terms). If `b < c` it is `a+b` (unique least term, or `xy` alone when `a = b`). Both are
+impossible, so `a < b = c`; then `x(y+z)` has valuation `a+b+t`, `t = v₂(y′+z′) ≥ 1`, `yz` has `2b`, and the total
+`2+a+2b > 2b` forces `a+b+t = 2b`. ∎
+Consequences. (i) For `p ≡ 1 (24)` the greedy expansion `4/p = 1/x+1/y+2/(pxy)`, `x = (p+3)/4`, `y = (p²+3p+8)/12`
+(both odd), is a near-hit missing this profile by one power of 2; it comes from `p²+8 = 3·(p²+8)/3`,
+and a 2-adic repair inside `(4x−p)(4y−p) = p²+8` would need a divisor `≡ 7 (8)` of `p²+8 = N(p+2√−2)`, which never
+exists. (ii) F2 screen: every solution of `4/131` has an odd least-valuation denominator (else `8/131` would be
+soluble), so `8/131 = 2/x+1/y′+1/z′` has numerator-2 near-hits although `8/131` has no solution: no numerator-uniform
+step can repair the dyadic defect.
+
+**Lemma E (mixed-sign Pell factorisations).** Let `p` be an odd prime and `c,t,F,U ≥ 1`, `g ≥ 0` integers with
+`ct = p+g²`, `cF² − tU² = 1`, `cF ≡ gU (2)`. Put `B = (cF−gU)/2`, `D′ = (cF+gU)/2`, `A = 4FB−1`, `A′ = 4FD′−1`. Then
+`B ≥ 1`, `4BD′ = c+pU²`, `AA′ = 1+4(FU)²p`, `A ≡ A′ ≡ −1 (mod 4F)`, `A ≡ A′ ≡ +1 (mod U)`, and
+`4/p = U²/(BD′) + 1/(pFD′) + 1/(pFB)`. Conversely, if `U` is odd, `gcd(F,U) = 1` and `1+4(FU)²p = AA′` with
+`A ≡ A′ ≡ −1 (4F)`, `A ≡ A′ ≡ 1 (U)`, then `(c,t,g)` as above exist. For `U = 1` this is criterion (II.d) at `e = 1`.
+*Proof.* `c²F² − g²U² = c(cF²−tU²) + pU² = c+pU² > 0`, so `B ≥ 1`, `4BD′ = c+pU²`, `B+D′ = cF`, and
+`AA′ = 16F²BD′ − 4F(B+D′) + 1 = 1+4F²U²p`. Modulo `U`: `4FB = 2F(cF−gU) ≡ 2cF² = 2+2tU² ≡ 2`, so `A ≡ 1`; same for
+`A′`. The identity is `U²/(BD′) + (B+D′)/(pFBD′) = F(pU²+c)/(pFBD′)`. Conversely write `A = 4FB−1`, `A′ = 4FD′−1`;
+then `4BD′ − (B+D′)/F = U²p`, so `c := (B+D′)/F ∈ ℤ`; `A ≡ A′ ≡ 1 (U)` gives `U | D′−B`, `g := |D′−B|/U`, and
+`2cF² ≡ 2 (U)`, so `gcd(c,U) = 1` and `c(cF²−1) = (cF)²−c = (gU)²+pU²` gives `U² | cF²−1 =: tU²`, `ct = p+g²`. ∎
+So every Pell-type relation on a form `[c,2g,t]` of discriminant `−4p` yields a square-numerator near-hit with the Type II
+sign on the `F`-part and the opposite sign on the `U`-part; hits are `U = 1`. (Example: at `p = 3361`, where II₁ is empty,
+`(c,t,g,F,U) = (31, 8270, 503, 49, 3)` gives `4/3361 = 9/(5·1514) + 1/(3361·49·1514) + 1/(3361·49·5)`.)
+
+**Candidates tried and where they stop (Assessment; not barrier theorems).** (1) Subgroup/parity forcing ("`N` in a
+non-kernel class has a prime factor outside the kernel") cannot exclude the trivial factorisation, so it forces the class
+`−1` only when the ES integer itself is `≡ −1`; in (II.b), (II.d), (I.b), (I.d) that is the classical `p ≡ −1 (4eb)`.
+(2) Legendre–Holzer exactness (also with preselected orientations) needs a diagonal form with known coefficients; here the
+coefficient is the integer `p+s = 4bd` (or `1+4ef²p`) whose factorisation is the unknown. (3) Pell orbits with a common
+squarefree core `L` (`p = Lh²−g²`): in the language of Lemma E a hit at `g` needs the conductor `h` to be `U_jτ` with
+`τ | F_j` for an odd power of the Legendre pair of `ℚ(√L)` (elementary, not written out here) — a coincidence between two
+recurrences; nothing found that forces it. (4) Extremal principles on literal
+reciprocals (best approximations, minimal defect `m/gcd(m,b+d)`, minimal wrap on the modular hyperbola, the
+Hirzebruch–Jung chain of `p/n_p`, whose intermediate continuants are all non-residues) produce near-hits of Lemma D/E type but no
+exact hit. Every exact mechanism met here is a reciprocity-type transport law anchored by the product formula.
