@@ -213,7 +213,8 @@ solution, i.e. no relation with `U = 1` — the least odd `U > 1` with a relatio
 `data/z84/geom_lattice/m1_2_1e8.txt` per the reviewer). For five further II₁-zero inputs of `notes/z84/GEOM_LATTICE.md`
 §7.2 (3622081, 3888889, 6193441, 18133369, 11119687681) a `U = 3` witness is recorded and replayed as a relation only
 (supplied by the director; emptiness of II₁ and minimality are not re-searched here). So on this panel the square
-numerator of `4/p = U²/(BD′)+1/(pFD′)+1/(pFB)` is 9 or 25. No statement is made outside the panel; I have no arithmetic
+numerator of `4/p = U²/(BD′)+1/(pFD′)+1/(pFB)` is 9 or 25. This is not a universal cap: at `p = 93097` (`≡ 1 (4)`, not in 𝔐;
+S-line of the file, searched) II₁ is empty and the least odd `U` is 7. No statement is made outside the listed inputs; I have no arithmetic
 explanation beyond "the II₁ line of `9p` at windows `c ≡ 1 (3)` is the next family of tickets", and no step from `U = 3` to `U = 1`.
 
 **Candidates tried and where they stop (Assessment; not barrier theorems).** (1) Subgroup/parity forcing. An argument

@@ -29,3 +29,6 @@ W 3888889 3 124 70570 2719 26
 W 6193441 3 2 6967763 1135 6139
 W 18133369 3 2 20400044 31 658066
 W 11119687681 3 11 2275220279 32503147 70
+# S-line: stress example outside the panel (p = 1 (4), not a Mordell class; pointed out by the director 22:45 from
+# data/z84/geom_lattice/union_1e9.txt): searched here like the panel lines - II_1 empty, no relation with U = 3 or 5, least odd U = 7.
+S 93097 7 1 1140609 683 1670

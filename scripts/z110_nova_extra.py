@@ -113,7 +113,7 @@ def main():
                 D += U
             B += 1
         return None
-    nH = nW = 0
+    nH = nW = nS = 0
     import os
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'z110', 'nova', 'ii1_zero_U.txt')
     for line in open(path):
@@ -126,8 +126,9 @@ def main():
             assert (cc * F * F - 1) % (U * U) == 0 and cc * t == p + g * g and cc * F * F - t * U * U == 1 and cc % 3 == 1
             assert Fr(4, p) == Fr(U * U, B * D) + Fr(1, p * F * D) + Fr(1, p * F * B)
             nW += 1; continue
-        p, U, B, D, cc, F = map(int, line.split())
-        assert is_prime(p) and p % 840 in (1, 121, 169, 289, 361, 529)
+        stress = line.startswith('S')   # S-line: searched like the panel lines, but p need not be in a Mordell class
+        p, U, B, D, cc, F = map(int, line.split()[1:] if stress else line.split())
+        assert is_prime(p) and p % 4 == 1 and (stress or p % 840 in (1, 121, 169, 289, 361, 529))
         assert first_relation(p, 1) is None, ("II_1 not empty", p)
         for U2 in range(3, U, 2): assert first_relation(p * U2 * U2, U2) is None, ("smaller U", p, U2)
         assert first_relation(p * U * U, U) == (B, D, cc, F), ("witness", p)
@@ -135,8 +136,8 @@ def main():
         assert (D - B) % U == 0 and (cc * F * F - 1) % (U * U) == 0 and cc * t == p + g * g and cc * F * F - t * U * U == 1
         assert Fr(4, p) == Fr(U * U, B * D) + Fr(1, p * F * D) + Fr(1, p * F * B)
         if U == 3: assert cc % 3 == 1
-        nH += 1
-    print(f"(H) {nH} supplied II_1-zero inputs: II_1 empty, least odd U and first witness as listed; {nW} further witness-only lines replayed")
+        nH += 1 - stress; nS += stress
+    print(f"(H) {nH} supplied II_1-zero inputs: II_1 empty, least odd U and first witness as listed; {nW} further witness-only lines replayed; {nS} stress line(s) outside the panel searched")
     print(f"Lemma D on {nD} solutions (odd n < {NMAX}); 4/131: {n131} solutions, pivot always odd; greedy near-hits: {nG}")
     print(f"Lemma E forward instances: {nE}; converse factorisations: {nC}")
     print("ALL CHECKS PASSED")
