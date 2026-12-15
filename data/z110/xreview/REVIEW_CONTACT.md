@@ -12,9 +12,10 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 | `3df8ac68c178743768a86900ab983492ac9d393d` (R3) | §9 Theorem C; S1–S5 edits | ACCEPT at label PROVED rel. Dirichlet + ternary prime pattern; no MUST; S7–S8 wording (fixed in R4) |
 | `692b5665a6fc72d245b96f150d4beeaa85d0d261` (R4) | §10 Theorem D; S7–S8, Q4–Q6 edits | one MUST (M1, 2-adic compatibility in §10.1) and typo S10; superseded |
 | `3fc484d1f570e1eee83d1bec07dd854d375edddd` (R4a) | M1 and S10 corrected (two-line diff, checked) | ACCEPT: supply PROVED rel. Dirichlet + ternary prime pattern; fixed-rate test CONDITIONAL on (V), elementary at exact equality |
+| `64d967d6dbe42b8e0e93097ff4d1bb61f7342894` (R4b) | §0 `Result:`/`Review:` headers only (diff vs R4a checked; no mathematical change) | ACCEPT carries over |
 
-Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f` verified with `git merge-base --is-ancestor`.
-The full scoped diff `8167c131b..3fc484d1f` is the single file `notes/z110/CONTACT.md` (390 lines; no scripts, no data);
+Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d` verified with `git merge-base --is-ancestor`.
+The full scoped diff `8167c131b..64d967d6d` is the single file `notes/z110/CONTACT.md` (390 lines; no scripts, no data);
 `git diff --check` clean at every pin.
 Triage METHOD-CX and "STATUS delta: none" are agreed: the supply Theorems A–D are **direct F2 falsifiers** (they hold at
 `8/11, 8/17, 8/131, 8/241`, where E fails), so they limit how far the z108–z109 sufficient tests can be weakened. They
@@ -117,8 +118,8 @@ the Type II shell form `m=k | A+B`, `hAB | p+k`.
 proof's recipe (the two §5 instances are found by search and test only the determinant/order pattern, as the note says).
 For Thm B, indices `i≥2` need `E≈ℓ^{t}` with t of the size of the previous E; for Thm C even `i=1` needs
 `j≡1 (φ(r₁^U r₂^V))` with `U≥10⁹`. Thm D supply (§10.1) is likewise beyond computation. These parts rest on the hand verification of §2 above. The Thm B
-run at `p=11` completed; three further seeds were started under a time bound and are reported only if they finished
-(see `CONTACT.review`). The §10.3 scan is evidence for boundedness at small p only; the proof is the hand check.
+run at `p=11` completed; three further seeds (`p=131,241,17`, larger E) did **not** finish within the 900 s bound and
+are not counted as coverage. The §10.3 scan is evidence for boundedness at small p only; the proof is the hand check.
 
 ## 4. Screens F1–F4 and scope
 
