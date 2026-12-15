@@ -1,15 +1,93 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `fb32767b72baea24abf4a215f347cb67c0488694` (§§0–13). Verdict: §§0–9 ACCEPT (unchanged); §§10–13 ACCEPT
-relative to the z110 inputs BRAUER §§1,2,6,7 and HOLZER §3, whose statements fit exactly but whose proofs I did not
-audit (D1). No mathematical error found.** Coverage of this report is cumulative: round 1 covered
+**Current pin: `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (§§0–15). Verdict: §§0–9 ACCEPT (unchanged); §§10–13 ACCEPT
+relative to internal BRAUER §§1,2,6,7 and HOLZER §3; §§14–15 ACCEPT as CONDITIONAL on the fibre properties (F) and (I)
+exactly as labelled. No mathematical error found.** The inputs BRAUER, HOLZER and FIBRES were checked for
+applicability of their statements, not audited. Coverage of this report is cumulative: round 1 covered
 `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
-`20d55a6db10bf2255ae765f1823499429367b81b` (§7 window, Chang input, §9); round 3 the delta to
-`6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 the delta
-`6b4eaf5c74fc97118429c9f15b13c6cf11269acd..fb32767b72baea24abf4a215f347cb67c0488694` (new §§10–13, §0, one §8 scope
-sentence). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
-Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD, BRAUER or HOLZER was read
-in any round.
+`20d55a6db10bf2255ae765f1823499429367b81b`; round 3 the delta to `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4
+the delta to `fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5 the delta
+`fb32767b72baea24abf4a215f347cb67c0488694..7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (new §§14–15, §0 and label,
+clarifications in §§10–13). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check`
+clean at every pin.
+Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No review of QUAD, BRAUER, HOLZER or FIBRES by
+anyone else was read in any round.
+
+## Round 5 — §§14–15 and label fixes at `7d2e2585b` (21:49–21:55 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent hand check of the whole delta (one commit, +70/−12 lines): §§14–15 line by line, the
+§0/label/scope/triage edits, and the clarifying insertions in §§10–13. `FIBRES.md` was read at
+`58eb75d797083d50430307665a821af18655bf6d` (§§0,1,4,5) for the match with (F) and (I) only; its proofs are under
+separate audit and are not covered here. The HOLZER pin moved to `5a54c535f`; I diffed it against `467966872` and §3's
+statement is unchanged (clarifications only). **Verdict at `7d2e2585bfeb7131b71b27b440a01ef2e35292eb`: ACCEPT; §§14–15
+correctly labelled CONDITIONAL.**
+
+### What I checked
+
+**§14, principal divisor test.** Correct, given (F) where used.
+* `ker χ_P` is the maximal pro-2 group over `S₊` (index 2, so normal; the two-conjugate intersection argument is right).
+  Its decomposition `D * τDτ⁻¹ * ⟨τ²⟩` is the correct Kurosh form (two double cosets for D, one for ⟨τ⟩, free rank 0).
+* Matching of branches: the Kummer character of the unit v is trivial on the dyadic branch `v↦+1`, hence on its
+  involution c, so c is conjugation at the real place `v>0`. Correct, and the check is needed.
+* ρ (a∘cyclotomic on D, zero on the other two factors) is a well-defined character killed by N. It vanishes on the
+  negative dyadic and real branches and on the decomposition group `⟨τ²⟩` over P.
+* Marking of the two primes over an ordinary odd q: under (F) a Frobenius lies in D up to G-conjugacy; the retraction
+  onto D shows that no nontrivial element of D is H-conjugate into `τDτ⁻¹`, and `q≠1` in `ℤ₂×`, so the marking is well
+  defined and independent of α, r and of the chosen conjugate. Values of ρ: `a(q)` and 0.
+* Reciprocity. `cores(ρ,α)` extends at every maximal of R outside 2 and the q's (local generator of J removes N-th
+  powers; ρ is étale), and fills at P by §10. BRAUER §7 with `h=2∏q` applies, including the primes lying only under
+  (2) or (q), where 2 resp. q is a unit and the adjusted element is a unit (not said in §14, true as in §13).
+* Local terms: at q, `a(q)·ord_{q,+}f` after replacing α by `αγ^{−N}` (this also disposes of a local generator γ of
+  nonstandard q-valuation); at 2, α is a unit over the punctured valuation ring because `b₊b₋≠0`, and the term is
+  `−a(odd(b₊))`; at ∞, `a(e₊)`. I checked the sign conventions against the product formula for an ordinary integer n of
+  either sign: `Σ_q e_q a(q) − a(odd n) + a(sign n) = 0`. Consistent. Summing over all a gives (14) at +; conjugation
+  gives −.
+* `f=1` needs no (F): correct. So units of `S₊` with coordinates in R specialise to `e_±·2^k` at the two dyadic places.
+  This is "unconditional" relative to §§10–11 **and BRAUER §7**, not §10 alone (E2).
+
+**§15, extension and consequences.** Correct, given (I) and (F) where stated.
+* `I=(d,Z−t)` is invertible of norm d; from (I), `I=(β)C^N`; β can be made a unit over W at 2; `γ=Norm β` is totally
+  positive (all places of T over the real places are complex) and its dyadic images are norms from `ℚ₂(ζ_{2N})`, whose
+  norm group is `⟨2⟩×(1+2Nℤ₂)`. `(α/γ)=f(J·Norm C)^N`, and dividing by γ changes neither side of (14). Correct.
+* Consequence 1 (ordinary norm m, under (F)): `S₊/(m)` is a finite product of `(ℤ/q^k)²`, so `(α)` is a product of the
+  primes over ordinary odd q with ordinary exponents summing to `ord_q m`; (14) for all r gives `b_±` ordinary with
+  `b₊b₋=m`. `P=x²+c` then needs `1−c` an ordinary square. Note the 2-adic identity `x₂²=1−c` is automatic from `P₂=1`;
+  the content is that `x₂` is an ordinary integer (e.g. `c=8`, where `−7` is a 2-adic square, is excluded).
+* `m=±2^j` needs neither (F) nor (I). The enumeration of signed powers of 2 differing by 2 is complete:
+  `(1,−1)`, `(4,2)`, `(−2,−4)`, giving `c∈{1,−8}`. Correct.
+* Consequence 2 (norm dividing a power of `P+1`, under (I) alone): `d=(α)` meets the three requirements (integral,
+  unit over W at 2 since `P₂+1=2`, and `−P≡1` has an N-th root modulo any power of `P+1` because N is a unit). The
+  parity step (`x²−y²≢2 mod 4`) and the resulting `(x₂,y₂)∈{(1,0),(0,1)}` are right. Cross-check: this gives
+  `|norm|₂=1`, which agrees with FIBRES §5 (odd divisors of `P+1` are `≡1` at all dyadic precisions).
+
+**Match of (F) and (I) with FIBRES at `58eb75d79`.**
+* (F) is FIBRES Theorem 2 restricted to ordinary odd q ("every ordinary odd Frobenius lies in a conjugate of H"). Exact
+  match, with FIBRES's H = QUAD §14's D.
+* (I) is FIBRES Theorem 1 (`Pic(B)/2=0` on every 2-cover of `Spec A`) for `B=S₊[Z]/(Z^N+P)`. This B is a 2-cover in
+  FIBRES's sense: finite étale over A, Galois closure of 2-power degree, and connected, because `i∉K((−P)^{1/N})` (that
+  field is totally ramified at P while `K(i)` splits there), hence `√P∉K((−P)^{1/N})`. QUAD does not need
+  connectedness (it says "product of Prüfer domains"), so the match holds either way.
+* No circularity: FIBRES consumes QUAD §§3–4,10–11 at `fb32767b7` only.
+
+**§0, label, scope, triage; §§10–13 insertions.** My round-4 items D1 (inputs named with pins as internal; HOLZER pin
+updated), D2 (external theorems named), D3 (primes under (2); norm of the radical; inverse-limit step; `I∩R`
+principal; base change of corestriction) and D4 (scope sentence; separate BARRIER-SCOPED triage) are addressed. The
+§13 claim now says "ordinary odd prime", with 2 handled on the complete field; accurate.
+
+### Concerns (none blocking the CONDITIONAL label)
+* **E1 (dependency if (F), (I) are discharged through FIBRES).** QUAD refers to "the director's programme FIBRES"
+  without a pin; name `58eb75d79`. FIBRES is itself labelled "independent audit pending", and it brings in inputs that
+  QUAD's own list does not have: BRAUER §§3–5 (coherent sign, "detected negative sign" at ordinary q), Gabber's
+  `Br=Br′` and Merkurjev's theorem. Any unconditional restatement of §§14–15 must carry these.
+* **E2.** "For `f=1` this is unconditional relative to §10" should read "relative to §§10–11 and BRAUER §7".
+* **E3 (notation clash inside QUAD).** §11 calls the dyadic image H; §14 calls it D and uses H for `ker χ_P`; FIBRES
+  uses H for the dyadic image and D for the decomposition image at q. Harmless mathematically, but a real source of
+  misreading when the notes are combined.
+* **E4 (steps supplied, no error).** Primes under (2), (q) in §14's use of BRAUER §7(1); connectedness of T; the norm
+  group of `ℚ₂(ζ_{2N})`; the product-formula check of the sign conventions.
+* E5. §0 Review line says "both"; I confirm it for this report only, which now covers §§14–15 at `7d2e2585b`.
+
+**Not covered in round 5:** the proofs in FIBRES, BRAUER and HOLZER; their reviews; Lean; priority literature.
 
 ## Round 4 — moving-prime sections §§10–13 at `fb32767b7` (21:38–21:44 UTC, 15 Dec 2026)
 
