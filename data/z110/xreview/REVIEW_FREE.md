@@ -10,6 +10,7 @@ Scratch (untracked): `.pi/side-agents/campaign-z110/RFREE-scratch/`. Live feedba
 |---|---|---|---|
 | R1 | `de465d5c6056a4a7fe170186f3ed919593096b3f` | `notes/z110/FREE.md` §§0–6 (full), `scripts/z110_free_profile.py`, `scripts/z110_free_screens.py` | **ACCEPT** as PROVED rel. the stated inputs; no MUST; SHOULD W1–W6 |
 | R1b | `04a4378be15f268a7f4e018a1cbc4e1f4ddcebf4` | docs-only diff vs R1 (`notes/z110/FREE.md`, +10/−8; scripts unchanged) | **ACCEPT**; W1–W6 incorporated, no open item |
+| R2b | `6b9377994e72cdbc28d5ef93a518047a1e68ae1e` | docs-only diff vs R2 (`notes/z110/FREE.md`, +6/−6; scripts unchanged) | **ACCEPT**; V1–V4 incorporated, no open item |
 | R2 | `be7acf8b4220baf2cf709d22a2f0c999e385b285` | §0 change, new §§7–8 (full), `scripts/z110_free_cube.py`; §§1–6 and R1 scripts unchanged | **ACCEPT** (PROVED elementary; prime-carrier sharpness CONDITIONAL on Schinzel H); no MUST; SHOULD V1–V4; triage NULL/METHOD-CX agreed |
 
 Ancestry `8167c131b → de465d5c6` verified (`git merge-base --is-ancestor`); scoped diff is exactly the three files above.
@@ -154,3 +155,14 @@ Same-engine: `scripts/z110_free_cube.py` replayed in a clean export of the pin; 
 proof "a, t ≡ 1 (4)" holds only in the subcase `x ≡ y ≡ 2 (4)` where it is used. V3: `notes/z85/CAP.md` §0 does not
 define "linked cap-one packet"; cite the capped-relaxation definition and name the denominator carrying `rad r`.
 V4: record the R2 triage and "STATUS delta: none" for §§7–8 in the §0 block.
+
+### R2b `6b9377994e72cdbc28d5ef93a518047a1e68ae1e` (supersedes R2 as integration pin; documentation only)
+
+Ancestry `be7acf8b4 → 6b9377994` verified; `git diff --check` clean; scripts byte-identical to R2. Recheck: V1 — the
+note now states `s ≤ n⁴ + O(n³)` for all positive `n, s, m` with `m | s³+1`, `s | n+m` (no unit, parity or
+4-condition), attained at `y = d = 1`, `x = n²+1`, `s = x²+n`, `m = xs−n`. Rechecked by hand: the forward algebra needs
+only `(s,m) = (s,b) = 1`; in the height step `b | 2` gives `y = n + 2/b ≤ n+2` (resp. `x`), contradiction for every
+`n ≥ 1`; `d ≤ n³+y³` from `m'd = y³+n³`; the extremal family satisfies `sc ≡ 1 (n)` because `x ≡ 1 (n)`. It agrees with
+the reviewer's brute-force maxima 681 (`n = 5`) and 28913 (`n = 13`). V2 (wording of `a, t ≡ 1 (4)`), V3 (the
+definition is in `notes/z85/CAP.md` "## 0. What is improved"; `s` divides `K` and `Y`), V4 (R2 triage METHOD-CX / WAVES
+only, STATUS delta none for §§7–8 in the §0 block) — done. §0 Review line is accurate. Verdict: **ACCEPT**.
