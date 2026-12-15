@@ -1,6 +1,8 @@
 ## §0
 Result: Fix any sufficiently large prime ℓ≡7 mod 12. Under Schinzel H, at least nonresidue ℓ, the smaller of the two actual paid values on the entire signed selection has unbounded minimum, even with both paired norms present and a signed payment guaranteed. Label: CONDITIONAL on Schinzel H (also Dirichlet and quadratic reciprocity); digit estimates PROVED, finite checks EVIDENCE
 Scope: Ordinary primes, both primitive roots. The prime ℓ and its limiting digit are chosen **before** the bound. This rules out a bound depending only on ℓ, not the unrestricted signed selection or ES. No assumption of full Type II failure; no counterexample to ES.
+Result (R2): Without the prescribed late offset of §5, a quadratic substitution into the same branch forces an actual moving payment identically. Under H the two factors of W can both be prime, the N row pays at a moving prime j and the other two rows fail at both primes. Label: PROVED (polynomial identities and construction relative to the elementary inputs in §8); CONDITIONAL on Schinzel H (simultaneous prime specializations); finite check EVIDENCE
+Scope (R2): An infinite integer subfamily inside each indicated progression, not the whole progression. Separately §11 forces such a moving-prime hit with the four indicated Type II misses on relative density one in each fixed admissible AP. Label: PROVED relative to Bombieri–Vinogradov, PNT/Mertens in fixed progressions and QR. No claim of full Type II failure or full scaled-frame failure.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -138,7 +140,7 @@ To cover (2) at arbitrary s, we can always put the smaller of a,z first, retaini
 
 For z102 §12 at a large q, an A target would give `p+4qj²=(4qj u−1)v`, so `p=4qj(uv−j)−v` with `uv−j>0`. For B' both divisors are `−1 mod 4qj`, giving `p=4q uv−(u+v)/j`. In both cases `p=4qxy−k` with `k>0` dividing `x+y`: take `(x,y,k)=(j,uv−j,v)` or `(u,v,(u+v)/j)`. Then `X=qxy≤p/2` and `R=q x²` give (3) at `s=k`, `b=1`, impossible. The N target gives a payment as in z102 §12 (take either divisor and `v=j²`, since `j|W`); hence is excluded as well.
 
-**Paired input.** See [PairedNorm](https://github.com/cktang88/erdos-strauss-conjecture/blob/0b5819dc/research/PairedNorm.md) at the same snapshot. Here `X=M+1` and `Y=3M+1` are odd primes `1 mod 3`. Thus the first offset fails and Y has no divisor `2 mod 3`; this does **not** assert all scaled tests fail. Each prime is represented by `x²+3y²`: use a root of −3 and collide two points of `[0,⌊√X⌋]²` modulo X under that slope; the nonzero norm of the difference is a multiple of X below `4X`, cannot be `2X` mod 3, and for `3X` divide the first coordinate by 3 and interchange. Similarly for Y. Multiplication gives `c²+3D₀²=XY=3M²+p`. Then `|D₀|<M` by `XY<3(M+1)²` and nonsquareness of p; the equation modulo 4 forces `D₀` even. Taking `(M±|D₀|)/2` gives the asserted split, with no choice of signs left out of the exclusion. In particular an unbounded successful signed search cannot be replaced by a bounded arm or signed `L=3` completion just by choosing a different split.
+**Paired input.** See [PairedNorm](https://github.com/cktang88/erdos-strauss-conjecture/blob/0b5819dc/research/PairedNorm.md) at the same snapshot. Here `X=M+1` and `Y=3M+1` are odd primes `1 mod 3`. Thus the first offset fails and Y has no divisor `2 mod 3`. These are the confinement conditions sufficient for the paired square, **not** the two hypotheses of `PairedNorm`: in particular we do not assert `¬ScaledFrame.At p 3 2`. The signed and bounded exclusions in §1 do not cover unrestricted b at other labels. Each prime is represented by `x²+3y²`: use a root of −3 and collide two points of `[0,⌊√X⌋]²` modulo X under that slope; the nonzero norm of the difference is a multiple of X below `4X`, cannot be `2X` mod 3, and for `3X` divide the first coordinate by 3 and interchange. Similarly for Y. Multiplication gives `c²+3D₀²=XY=3M²+p`. Then `|D₀|<M` by `XY<3(M+1)²` and nonsquareness of p; the equation modulo 4 forces `D₀` even. Taking `(M±|D₀|)/2` gives the asserted split, with no choice of signs left out of the exclusion. In particular an unbounded successful signed search cannot be replaced by a bounded arm or signed `L=3` completion just by choosing a different split.
 
 ## 7. Self-check and limits
 
@@ -156,3 +158,131 @@ Python integer and Fraction checks (one engine, **EVIDENCE**). Using only the fi
 |F4 restricted zeros|The same label-character check passes all 9/14 hard star and 20/38 hard G-star controls. The guaranteed solution in §5 is Type I, not an asserted hit on either restricted line.|
 
 **FRONTIER §§3–4.** B1: H is used for a method obstruction, not an unconditional existence inference. B2: the tied divisors are tested in the full classes, not just their signs. B3,B6: no average over p; the covering estimates are on θ only. B4: no assumptions about random or shared factors. B5: F1. No signed denominators, weak-arithmetic deduction, or inference from a bounded cap. The next positive target would need a way to select an **unbounded** arm at a single negative prime when all rotated primes are linearly large, or to exploit the extra condition of *full* Type II failure. Even knowing that the two paired norms split and allowing all of their representations does not give a bounded prescription of the kind excluded here.
+
+## 8. R2: a moving payment inside the unpatched progression
+
+**Positive result.** Omit the entire `s_*` paragraph of §5. In choosing T there include all primes up to **twice** the old sum-of-degrees bound plus 100. Keep the resulting progression `V≡V₀ mod FJ`, with F as large as required there and `F>16ℓ`. For every such choice we can construct a quadratic progression of V **inside it** on which the following holds.
+
+* For **every** sufficiently large integer parameter, `p=(V²+20ℓ²)/F` pays by (1) at ℓ, with `0<s<p`, `W=aA`, `r=a²`, `v=A²`. All four of `s,W,r,v` are comparable to p. This is an integer identity, without primality or H. Here and below comparison constants may depend on the progression.
+* **Assuming H**, infinitely many of these p satisfy all conclusions of §1, now with **a,A themselves distinct primes**, both comparable to `√p`. The §12 row of z102 at `q=ℓ, j=A` has `4ℓj²<p` and exactly two complementary N divisors in class. The other two rows miss at **both** `j=a,A` (without a size cutoff). At this paid s both direct Type II tests in §10 also miss, and the reflected mark is unique.
+
+In particular the working j is a growing prime of W, not just a prime selected from an unrelated norm. There is no prescribed hit at a fixed offset. The auxiliary reciprocal `e` is fixed in each family, but can be taken arbitrarily large **after** the original progression is fixed. The two auxiliary primes below are used to make the quadratic substitution integral and preserve prime admissibility. We do not find the substitution for an arbitrary already given V.
+
+**Identity.** Write `C=20ℓ²`. Choose a large prime e and set t equal to twice a still larger prime as below. Define
+
+    H₀=e²C+eF,       V=(y²+H₀−t²)/(2et),     p=(V²+C)/F,
+    a=(eV+t+y)/(2eℓ),     z=(eV+t−y)/(2F),    A=(a+z)/e.         (4)
+
+The point is to complete the square **before** asking for the other factor:
+
+    (eV+t)²−y²=eF(pe+1),           4ℓ a z=pe+1.
+
+Once (4) is integral this gives `s=4ℓaA−p=(4ℓa²+1)/e` and the denominators of (2) with `D=ℓ`. All entries are eventually positive. As y tends to infinity, `a/V→1/(2ℓ)`, `z/V→e/(2F)`, so `s/p→F/(eℓ)` and `4ℓA²/p→(ℓ/F)(1+F/(eℓ))²`. Both are strictly less than 1 for large e. The auxiliary square in (4) is forced on a full quadratic sequence; we do **not** solve `y²=(eV+t)²−eF(pe+1)` by assuming a factorization at the input.
+
+**Local construction (Dirichlet and quadratic reciprocity).** Denote the prime-polynomial list in V after removing the fixed parts in §5 by `R_i(V)`; these are the rational polynomials whose values we wanted prime, including p. Write `D₀` for the degree sum. They are units on the prescribed digits at T. Outside T and F their leading coefficients are units. At F the choice of `V mod F` is already fixed; varying its next digit varies `p mod F` freely, so one can avoid all zeros there as in §5.
+
+Take e arbitrarily large outside `T∪{F}`, with
+
+    e≡−1 mod 16,     e≡−1 mod r  (odd r∈T other than ℓ),
+    e≡−θ⁻¹ mod ℓ².
+
+Also require an auxiliary odd prime `r₀` outside `T∪{F}` to divide `eC+F` exactly once; choose it first and impose one more unit class modulo `r₀²`. Since `e≡3 mod 4` and `(e/ℓ)=+1`, `(-ℓ/e)=+1`. Require the §5 digits of p through at least two digits at ℓ and four digits at 2 at the outset.
+
+Here is the local inverse of (4): take a local V, form p, choose a unit a and put
+
+    z=(ep+1)/(4ℓa),   A=(a+z)/e,   t=eℓa+Fz−eV,   y=eℓa−Fz.
+
+At each of the following places choose these values in the local integers. We need units a,A, all `R_i(V)` units, and t a unit except `v₂(t)=1`.
+
+1. At T use the §5 digits of V and p. At odd places z vanishes modulo the prime (at ℓ this uses the two digits). Thus A is a unit. Away from ℓ choose a nonzero residue avoiding `ℓa=V`; at ℓ use that V is a unit. At 2 we have `4|z`; choose a odd with `ℓa−V≡2 mod 4`. This gives the required valuation of t and A odd.
+2. At F choose V lifting the specified root to avoid the list as above. Exclude `a≡V/ℓ` and the at most two roots of `4ℓa²+ep+1≡0 mod F`, besides zero. At e choose V freely to avoid the list. Take `4ℓa²≡−1 mod e`; then `z≡−a`, t is a unit and A integral. Varying the next digit of a makes A a unit since `4ℓa²+ep+1` has simple derivative in a.
+3. Approximate these t-values by `t=2τ` with τ an arbitrarily large prime, also requiring `−H₀` square modulo τ. Indeed the symbol is a residue character by reciprocity and the unprescribed `r₀` has odd valuation, so one can choose its digit to give the positive sign, fixing any other missing unit digits of the conductor. Use Dirichlet. At τ choose a root `y²≡−H₀ mod τ`; varying the next digit makes V arbitrary mod τ. Avoid the list and the zeros of a,A, which are nonconstant affine in V mod τ at that root (`τ>F+eℓ`).
+
+At the old places approximate the previously chosen y-values, taking the t and y precisions arbitrarily high before fixing τ and the progression of y. This is legitimate by continuity at the finitely many local inverse data (t nonzero); all denominators in (4) have prime factors only among `T,F,e,τ`. CRT now gives an ordinary progression of y. With sufficient excess precision at those primes all the expressions in (4) and the substituted list have integer **coefficients** in its progression index, and a,A and the substituted list take unit values there. In particular V is in the original progression. This proves the unconditional construction.
+
+## 9. Keeping the prime conditions after composition
+
+**Irreducibility.** Each `R_i` is irreducible by §5. For a root α, adjoining y above `V=α` requires a square root of
+
+    t²+2eαt−H₀.
+
+The field norm over the conjugates of α is a monic polynomial in t of even degree, with simple roots: two different factors cannot share a root since `H₀≠0`, and a repeated root in one factor requires `α²=−C−F/e`, excluded by taking e large after the finite list. Thus the norm polynomial is not a square. For all sufficiently large **integer** t its value is not a rational square either. Indeed subtract the square of the rational polynomial obtained by matching the leading half plus the middle coefficient; the nonzero remainder has degree less than half the degree. Hence the positive square root differs from that polynomial by `O(1/t)` but is not equal for large t. Rational square roots of values would have bounded denominators. This proves the assertion and gives full doubled degrees by the tower law. Also a,z,A are irreducible quadratics: a and z have positive numerators `(y±t)²+H₀` over positive denominators, and A is a positive combination.
+
+We include a,A themselves in the prime list. Outside the local places of §8 and with the integral progression index, a has unit leading coefficient; for A the quadratic and linear coefficients before translating y are proportional by a common unit to `F+eℓ` and `2t(F−eℓ)` respectively. They cannot vanish together. All previous leading coefficients stay units outside those places. This checks local admissibility there by the degree bound.
+
+**Exact-factor extension.** We will use the complete factorizations of finitely many extra polynomials. Put `s'=(4ℓz²+1)/e=4ℓzA−p`. Include the irreducible factors over the rationals of
+
+    s,   s',   (s+1)/4,    p+4ℓj²,   4ℓj²p+1     (j=a,A).          (5)
+
+Their combined degree is at most 36. Take primitive integer representatives in the progression index with positive leading coefficients. At each local place of §8 choose an index avoiding exact zero, and remove from every added polynomial the full part of its value at these local places, restricting the index once more to a progression of sufficient precision to keep the quotients integral polynomials and units there. This does not change admissibility of the earlier list. Outside the local places each added polynomial remains nonzero modulo the prime by primitivity and the unit progression step, and the total degree is below that prime. Apply H to the union, discarding duplicates. Consequently every divisor of a value in (5) is the value of one of finitely many rational polynomials dividing the corresponding polynomial over the rationals, for sufficiently large successful indices. Indeed clear the fixed rational contents; the varying prime factors exceed all fixed denominators, and their multiplicities are the actual polynomial multiplicities. This last assertion needs no uniformity in e or t.
+
+In fact s, s' and `(s+1)/4` are each irreducible quartics. After a translation and scaling the relevant expressions have the form
+
+    (Y²+H₀)² + c t²,       c>0 fixed rational independent of t.
+
+Use the even-quartic argument of §5: `H₀²+c t²` is not square for large `t=2τ`, since after clearing a fixed square denominator a putative root is `O(τ)` and must agree up to sign with the fixed cleared H₀ modulo `τ²`. The same computation for s' uses the denominator `4Ft` of z in place of `4eℓt` for a. These three polynomials need not themselves have prime values without removing fixed factors.
+
+## 10. What actually pays on the new row
+
+Throughout, infinitely many divisibilities of specialized integer values from a fixed pair of rational polynomials imply the corresponding polynomial divisibility when the divisor polynomial has positive degree. This follows by polynomial division: the remainder divided by the divisor tends to zero, while the quotient polynomial at integer arguments has bounded denominators. Finite lists suffice by §9.
+
+**The N payment at `j=A` is exact.** We have `p²+4ℓA²=s s'`, with both s and s' congruent to `−p mod 4ℓA`. They are distinct eventually by their leading coefficients. Modulo the polynomial A, p is nonconstant: put
+
+    B=F+eℓ,     D=F−eℓ,    a=(y+eF A)/B,
+    A=[B(y²+t²+H₀)+2Dt y]/(4e²ℓFt).
+
+Then `p=4ℓaA−(4ℓa²+1)/e`, and `a²` is nonconstant mod A since `D≠0`. Any further divisor in class, after complementing if necessary, would be constant or a rational constant times s or s', by irreducibility and §9. Reduction mod A excludes constants and forces the multiplier to be 1. Thus the two actual targets are the entire list.
+
+**At the same offset s.** Put `X=ℓaA`. Modulo the irreducible s, a generates the quadratic subfield `a²=−1/(4ℓ)`, and y has degree two over it. In this field A and `A²` both lie outside the subfield: `A=(Ba−y)/(eF)` and its trace to the subfield is `2(Ba+t)/(eF)≠0`, using the trace `−2t` of y. Now `R|X²` is a monomial `ℓ^h a^i A^j` with each exponent from 0 to 2, since a,A are distinct large primes. For `s|4R+1` one needs `j=0`, then `i=2,h=1` by the displayed square; this is precisely the paid mark. For `s|X+R` one would need `R/X=−1` in the field, impossible first by the exponent of A, then by that of a and positivity of the constant. The dual direct test `s|p+4R`, `R|((s+1)/4)²` also fails: R is a fixed rational multiple of a power of `(s+1)/4`, hence constant mod s, whereas `p≡4ℓaA` is outside the subfield. None of these exclusions assumes that the other offset tests for this p fail.
+
+**Both other §12 rows miss at both primes.** Use `j=a` or A. The relevant polynomials `p+4ℓj²`, `4ℓj²p+1` are positive on the real line. All their real polynomial divisors thus have even degree. A quadratic divisor in the target `−1 mod 4ℓj` would have the form `λj−1`, λ positive rational. On setting `j=c=1/λ` in the polynomial quotient, p must be constant. At `j=a` this is impossible because `p=(4ℓc z−1)/e` and `z=(eℓc−y)/F` there. At `j=A`, constancy of `4ℓca−(4ℓa²+1)/e` requires that the two values of a at the roots of `A−c` sum to `ec`; these roots are distinct nonreal as the divisor has no real zero. Their sum in a is `−2Dt/B²+2eFc/B`, hence `c=2t/(e B)`. But the real minimum of A is `t/(eB)+B H₀/(4e²ℓFt)`, less than c for large t. This contradicts absence of real zeros. A target divisor of degree zero is impossible by size. At `p+4ℓj²` the last possibility is a positive rational multiple at most 1 of the whole polynomial. Reduction mod j excludes it: p is nonconstant mod A, and `p≡−1/e mod a`.
+
+At `4ℓj²p+1` the complement is also in class, so only a pair of quartics remains. Write them as `ju−1,jv−1` with quadratic rational polynomials u,v. Thus `4ℓp=uv−k` where `k=(u+v)/j` is constant and positive. It is a multiple of `4ℓ`: at the specializations both u,v are multiples of `4ℓ`, and the equation gives the assertion. Consequently
+
+    (u−v)²=k²j²−4(4ℓp+k).
+
+Write `j=j₂ y²+j₁ y+j₀`. Here `j₂ j₁ j₀≠0` and `j₀/j₂=t²+H₀`. Since p is even in y, comparing cubic and linear coefficients forces `u−v` to have degree two with nonzero linear term and the same constant-to-leading ratio as j. Thus, writing `p₄=1/(4e²t²F)` for the leading coefficient,
+
+    (4ℓp(0)+k)/(4ℓp₄)=(t²+H₀)².
+
+But `p(0)/p₄=(H₀−t²)²+4e²Ct²`, forcing `k=4ℓ/e`, impossible. This proves all assertions in §8.
+
+**Finite check (EVIDENCE).** `p=1349401` of least nonresidue 19 gives the pattern at `a=179,A=103,s=51811`, `e=47`. The other N divisor at A is `35144735`; both direct tests and both companion rows at both primes miss. Exact witness and divisor checks, one engine:
+
+```
+(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z108_norm_moving.py)
+```
+
+This controls the decoder and the local conclusions, **not** the asymptotic hypotheses on F, t, the §5 lifts or other signed labels. The §7 screens still apply to §§8–10: primality and nonsquareness for the signed assertions, denominator 4, no (★) inference. The polynomial identity itself does not need any of those primality hypotheses.
+
+## 11. Moving prime of W without H: almost all in a fixed progression
+
+**Theorem (relative to Bombieri–Vinogradov, PNT/Mertens in fixed progressions and QR).** Fix a prime `ℓ≡7 mod 12`, `ℓ>7`, and a reduced class `b mod L`, `4ℓ|L`, forcing hard primes of least nonresidue ℓ, with b nonsquare mod ℓ. For relative density one among primes p in this class in `[X,2X]`, there is a payment at ℓ with
+
+    X^.14 < s < X^.18 prime,     log^20 X < j < X^.01 prime,
+    W=j a,       r=a²,     v=j².
+
+Both direct tests at the paid s and both other §12 rows at `q=ℓ,j` miss. In particular this is **not** the criterion requiring joint Fourier spread on all three lists. This result is independent of the quadratic progression above; it says nothing about typicality inside it or conditional on full Type II failure. Arbitrary *fixed* compatible congruences may be included in L.
+
+**Supply.** Take primes s in the displayed band, `s≡−b mod 4ℓ`. For each choose one root `d=d_s` of `4ℓd²≡−1 mod s`, possible by `(-ℓ/s)=(s/ℓ)=+1`. For primes j in the indicated band ask for
+
+    p≡b mod L,     p≡−s mod j,     p≡4ℓj d mod s.                 (6)
+
+These are reduced and give the payment since `a=(p+s)/(4ℓj)≡d mod s`. We discard some j at each s before counting. Discard if the positive residue of s mod j is below `log^5 X`, or if `s|ℓj d+R` for some `R|((s+1)/4)²`. The latter removes the dual direct hits. The former loses `O(log^6 X)` candidates per s by counting prime divisors of `s−i`. The latter loses at most `τ((s+1)²)` per s since `j<s`. Thus the loss in `∑1/((s−1)(j−1))` is `o(1)`: use the lower bound on j and `∑_{n≤Y}τ(n²)≪Y log²(2Y)` on dyads (majorize by the ternary divisor function). By Mertens the surviving sum μ is `≍_L log log X`.
+
+On primes in the base progression, the count of surviving (6) has mean `μ+o(1)` and variance `O_L(μ+1)`. Indeed use Bombieri–Vinogradov on single moduli `Lsj` and pairwise lcms, at most `LX^.38`, all of bounded multiplicity by unique factorization and the separated bands. For the variance, distinct s and distinct j give the product of the two weights in the main term. Equal s but different j are incompatible. Equal j and distinct s, even counting incompatible pairs as compatible for the main-term upper bound, cost at most
+
+    ∑_j 1/(j−1) · (∑_s 1/(s−1))² ≪_L log log X.
+
+Diagonals cost μ. Normalize by the base prime count using the same theorem with arbitrary log saving. Thus almost all have at least `μ/2` choices. We show the remaining unwanted events have negligible total count, not just small frequency in one fixed band of divisors.
+
+**Both other §12 rows.** For `p+4ℓj²` or `4ℓj²p+1` a hit gives a divisor u at most the square root in class `−1` or `−p` mod `4ℓj` (take the complement when necessary). Thus `u≤O(X^.51)` and `u≥log^5 X` by the exclusions in (6). The two classes are fixed by (6). No such divisor is divisible by j or s: modulo s a zero of the first polynomial requires `s|4ℓj²+1`; a zero of the second requires `s|1+64ℓ³j⁶` by squaring `16ℓ²j³ d≡−1`. Both are impossible by size. Since the linear coefficient in p is a unit modulo u whenever the divisibility holds, the count of integers p in (6) for this u is `≪_L X/(s j u)+1`. The reciprocal sum on the two classes is `≪1/log^5 X+log X/j`. Even summing the unit errors trivially, the total over s,j is `o(X/log X)`.
+
+**Direct test at `X₀=ℓj a`.** A hit `s|X₀+R`, `R|X₀²`, would give `s|u+v`, `uv|X₀` by reducing `R/X₀`. Write `u=λh`, `v=νk`, `λν|ℓj`, `a=h k f`, all positive. There are boundedly many λ,ν. In dyadic boxes of product `≍_ℓ X/j` the largest variable is much larger than s, and is fixed modulo s by `h k f≡d`. The middle variable has size at least `X^.01` for large X and is restricted to at most two residues mod s given the smallest:
+
+* If f is largest use `λh+νk≡0`, so `max(h,k)≥s/(2ℓj)`.
+* If h is largest then `λd+ν k² f≡0`. Thus `s|4ℓν²k⁴f²+λ²`, forcing `max(k,f)≫_ℓ (s/j²)^{1/6}`. The case k largest is symmetric.
+
+All variables are units at s. Consequently each box costs `≪_ℓ X/(sj) · X^{−.01}` by counting the middle and largest in their classes; the logarithmic number of boxes is harmless. Summing over the prime bands proves the assertion. This argument uses a prime at a growing offset to pay the whole square-arm congruence before counting the remaining divisors of W, not just quadratic signs at their prime factors.
+
+**Limit.** The input average in (6) cannot be removed by this proof. A fixed p would need one progression of (6) to contain it (or another exit), despite all the orders, residue constraints and sizes being coupled. The §7 screens apply as in §8, with the additional restriction to primes in a fixed class and no exception-free threshold.
