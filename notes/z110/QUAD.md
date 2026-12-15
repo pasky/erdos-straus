@@ -2,13 +2,13 @@
 
 ## 0. Checkpoint
 
-Result: U forces the fixed cyclotomic congruences, hence the dyadic part of P−1 infinite at an all-squares prime P; a relative norm descent and Stepanov argument force the odd part infinite subject to a 2-adic unit hypothesis.            Label: PROVED rel. the inputs below for §§1–5,7; CONDITIONAL on 2-Leopoldt for §§6,8 as specified.
+Result: At an all-squares odd prime P in U, P−1 has infinite dyadic divisibility and a divisor >1 coprime to any prescribed ordinary integer; in Smith's dyadic split both factors are infinite.            Label: PROVED rel. the inputs below, including ordinary Dirichlet GRH in §8; no Leopoldt assumption.
 Scope: Signed discretely ordered rings satisfying U; a fixed-order answer to the fourth/eighth-root questions of Smith (1993), not nonresidue existence for arbitrary odd primes, not either ES decision, not a single assertion with variable cyclotomic order. No priority claim.
 Review: cross-model report `data/z110/xreview/REVIEW_QUAD.md` (coverage per report).
 Triage: RECORD candidate (logic); priority unchecked, no record claim outside the repository.
-STATUS delta: proposed §2 item 4 — For each fixed m≥3, U proves n|Φ_m(z), (n,m)=1, n>0 ⇒ n≡1 mod m. Thus in an all-squares model P−1 has infinite dyadic part; the odd part is infinite too conditional on 2-Leopoldt for the ordinary pure fields of §8 (also uses ordinary Dirichlet GRH).
+STATUS delta: proposed §2 item 4 — For each fixed m≥3, U proves n|Φ_m(z), (n,m)=1, n>0 ⇒ n≡1 mod m. At a hypothetical odd all-squares prime P, if P−1=ab with a odd and b dyadic then both are infinite (rel. also ordinary class field theory, Kummer theory and Dirichlet GRH).
 
-Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and the comparison of theories; `notes/z79/IE1_BASE.md` §4 and `notes/z84/IE1_ALGO.md` §§4–4.1 for Bézout, division and LLL. Compare the passage to ordinary integral lattices in `notes/z109/MODEL.md` §2. Here the determinant need **not** be standard. The ordinary algebra used below includes irreducibility of cyclotomic polynomials, Galois correspondence, Smith normal form and lying over for integral extensions. §§5–8 also use ordinary Dedekind ideal theory, ray class field theory, Dirichlet's unit theorem, and the classical prime number theorem in progressions under Dirichlet GRH (external unrefereed Lean check as reported in `notes/z84/LIT_SCOUT.md` §2). No nonstandard prime counting. For the input in §6 see the exact injectivity assumption there; the December 2026 announcements listed in `notes/z99/LIT_UPDATE.md` §§1,6 are **not** taken as a verification of that assumption.
+Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and the comparison of theories; `notes/z79/IE1_BASE.md` §4 and `notes/z84/IE1_ALGO.md` §§4–4.1 for Bézout, division and LLL. Compare the passage to ordinary integral lattices in `notes/z109/MODEL.md` §2. Here the determinant need **not** be standard. The ordinary algebra used below includes irreducibility of cyclotomic polynomials, Galois correspondence, Smith normal form and lying over for integral extensions. §§5–8 also use ordinary Dedekind ideal theory, ray class field theory, Dirichlet's unit theorem, elementary Kummer theory, the local tame inertia relation and (only to produce ordinary auxiliary primes in §8) the classical prime number theorem in progressions under Dirichlet GRH (external unrefereed Lean check as reported in `notes/z84/LIT_SCOUT.md` §2). No nonstandard prime counting. Thanks to the director for independently highlighting norm coherence of the unit corrections. §6 replaces a single-field 2-Leopoldt hypothesis by a direct argument in a tower. No general Leopoldt theorem is claimed or invoked.
 
 **Screen (`FRONTIER.md` §4, `data/z58/screens/`).** This is a §4.18 attack via *necessary* conditions at one prime. Neither a positivity proof by reciprocity (§4.9) nor an ordinary-input adversary is being used.
 
@@ -121,17 +121,50 @@ One nonzero `c_I` shows `β∈F`. The ordinary determinant ideal of J' is theref
 
 By ordinary Artin reciprocity the ideal norm of J' has trivial image in `Gal(L/F)`: it is prime to h and each norm of a prime above a prime of A raises Frobenius to its residue degree. Thus `(β)` has odd order in the ray class group. Raising to that odd power gives a generator congruent to 1 modulo `hA`, differing from the corresponding power of β by an ordinary unit. This proves the ray lemma. The crucial bounded quantities were the **ratios of minors** in (5.1); ordinary coefficients of an unbalanced generator would not follow.
 
-## 6. Removing the unit ambiguity (conditional)
+## 6. Removing the unit ambiguity in a tower
 
-Write `G{2}` for the maximal 2-primary quotient of a finite abelian group. Assume for this F the following ordinary **2-Leopoldt** input, in unit form:
+Write `G{2}` for the maximal 2-primary quotient of a finite abelian group and `Ê(F)=lim_j O_F×/(O_F×)^{2^j}` for the pro-2 completion of the ordinary units (inverse limits). For a single α in §5 there exists `η∈Ê(F)` matching α in `(O_F/hO_F)×{2}` simultaneously at all ordinary h. Indeed §5 matches any finite list using one common multiple; these are closed conditions on a compact group by Dirichlet's unit theorem. If `α≡1` at every ordinary dyadic precision then η maps trivially into the pro-2 completions of all dyadic local unit groups, by ordinary Chinese remaindering at powers of 2. Injectivity of this localization at a single field would suffice to remove η. We do **not** assume it.
+
+**Tower lemma (ordinary number fields).** Suppose
 
 ```
-      lim_j A×/(A×)^{2^j}  →  lim_j (A/2^j A)×{2}    is injective.     (L₂)
+       F₀=ℚ,      F_r=ℚ(A_r),    [F_r:ℚ]=2^r,     A_r^{2^r}∈ℚ×,
+                         A_{r+1}²=t_r A_r,        t_r∈ℚ×.
 ```
 
-Limits are inverse limits, with the natural continuous map. This is the usual 2-adic unit injectivity (rank version together with the injection on 2-primary roots of unity: use Dirichlet's unit theorem and the local 2-adic logarithm on sufficiently deep principal units). No induction in R about units or p-adic functions is involved.
+If `η_r∈Ê(F_r)` are norm compatible and each maps trivially at all dyadic places as above, all `η_r=1`.
 
-If α of §5 also satisfies `α≡1 mod 2^j S` for all ordinary j, then for **every** ordinary odd prime ℓ, its residue in `(A/ℓA)×` has odd order. Indeed apply §5 with `h=2^jℓ` for all j. On the two 2-primary quotients at `2^j` and at ℓ there is an ordinary unit mapping to 1 and to the class of α, respectively. These are nested nonempty closed conditions on the compact group on the left of (L₂), since every map to a finite abelian 2-group factors through that completion. Their intersection maps trivially on the right, so it consists of the identity. This proves the assertion. **Not** deduced from the complex Schanuel check or mere finiteness of the ordinary ideal class group.
+**Proof.** The point is to take moments in the *embedding* direction, not to assume the fields are Galois or contain a cyclotomic tower. We include the Kummer and compatibility details. Fix an algebraic closure of ℚ containing the tower, a dyadic decomposition group `D₂⊂G=Gal(ℚbar/ℚ)`, compatible primitive `2^j`-th roots of unity and the corresponding cyclotomic character `χ:G→ℤ₂×`. Put `X_r=Hom(F_r,ℚbar)` and `M_r=ℤ₂(1)[X_r]`, the free module on the embeddings with G acting by permutation and also multiplying by χ. Transition maps send each basis element to its restriction, thus summing coefficients above each embedding.
+
+For clarity, each `η_r` supplies a continuous 1-cocycle `d_r:G→M_r` up to coboundary. Represent its level j by a unit `ε_j` and take `u_{τ,j}^{2^j}=τ ε_j` at each embedding τ. The cocycle modulo `2^j` has coordinates
+
+```
+                         g(u_{g⁻¹τ,j}) / u_{τ,j}
+```
+
+in roots of unity, identified additively by the chosen generators. The cocycle identity is immediate. One may choose compatible roots since `ε_{j+1}=ε_j δ_j^{2^j}` with `δ_j` a unit: impose `u_{τ,j+1}²=u_{τ,j} τδ_j`. Changes of representatives and roots affect only a coboundary modulo each `2^j`, hence a coboundary in the inverse limit by compactness of `M_r` (the possible corrections modulo successive powers give nested nonempty closed subsets). If the cocycle is a coboundary then each `ε_j` has a `2^j`-th root in `F_r`: adjust to an equivariant tuple of roots and use the stabilizer of the inclusion embedding. Such a root is a unit by integrality in both directions. Thus the construction detects `η_r`.
+
+Dyadic triviality lets us choose `d_r` zero on `D₂`. Indeed at level j the units `ε_j` are `2^j`-th powers in every dyadic completion (local units modulo `2^j`-th powers form a finite 2-group; use the local unit filtration or Hensel on sufficiently deep principal units). Each `D₂`-orbit of embeddings therefore has a tuple of equivariant roots: take a local root fixed by the stabilizer at one embedding and translate. These algebraic roots may be viewed in the chosen algebraic closure via the place defining `D₂`. Thus the restriction is a coboundary at each level, and again use compactness. This normalization of the cocycle is **unique**: `M_r^{D₂}=0` since an open subgroup fixes the finite set of embeddings and still has infinite cyclotomic image. Multiplying the roots over all embeddings above each τ gives the cocycle of the norm, up to coboundary, by the displayed formula. By uniqueness the normalized `d_r` are exactly compatible. Also `d₀=0`, since the units `±1` of ℚ inject into the dyadic local pro-2 group.
+
+Index `X_r` by `i mod 2^r` via `A_r↦ζ_{2^r}^i A_r`. The restriction maps reduce i by the given relations. The G-action on the inverse limit `ℤ₂` of these index sets is affine:
+
+```
+                   i ↦ κ(g)+χ(g)i,
+```
+
+where `κ(g)` records `g(A_r)/A_r` at all levels. Regard the compatible coefficient lists of `d_r(g)` as the masses of a `ℤ₂`-valued measure `μ_g` on the residue classes in `ℤ₂`. Integrate a continuous `ℤ₂`-valued function by locally constant approximation; the masses are integral so uniform errors stay bounded by the same 2-adic errors. The moments `c_m(g)=∫i^m dμ_g` are continuous in g, by the same uniform approximation. They detect all coefficients: if every moment vanishes then so do integrals of integer-valued rational polynomials (clear denominators). Modulo 2, `binom(i,2^j)` is the j-th binary digit by Lucas and continuity. Products of such polynomials and their complements therefore detect the mass of each residue class modulo 2. All masses are even; divide the measure by 2 and repeat, giving zero.
+
+If some `d_r` is nonzero choose the least m with `c_m` not identically zero. Then `m≥1` since `d₀=0`. The cocycle identity, the affine action and the binomial theorem give
+
+```
+            c_m(gh)=c_m(g)+χ(g)^{m+1} c_m(h),        c_m|D₂=0.
+```
+
+For every odd prime ℓ the character χ is unramified there, so `c_m` restricts on inertia to a homomorphism, killing wild inertia. Conjugation by an arithmetic Frobenius acts on this homomorphism's values by `ℓ^{m+1}` by the cocycle equation, but by ℓ by the tame inertia relation. Hence the values vanish, since `ℓ^{m+1}≠ℓ` and `ℤ₂` is torsion-free.
+
+The image of `g↦(c_m(g),χ(g)^{m+1})` in the affine group `ℤ₂⋊ℤ₂×` is pro-2 and unramified outside 2 at finite places. The image of `D₂` must be the whole image. Otherwise some finite 2-group quotient has proper image of `D₂` by compactness, hence an index-two subgroup containing it. This would give a quadratic field unramified at all odd primes and split at 2; none of `ℚ(i),ℚ(√2),ℚ(√−2)` qualifies, and these exhaust the possibilities by the quadratic discriminant formula. Thus `c_m=0`, a contradiction proving the tower lemma.
+
+**Consequence.** In such a tower, suppose for each `r≥1` there are balanced `α_r∈O_{F_r}⊗R` as in §5, of the same norm P, with `α_r≡1` at all ordinary dyadic precisions and `N_{F_{r+1}/F_r}(α_{r+1})=α_r`. Then every `α_r` has odd order modulo every ordinary h. Indeed the compact nonempty sets of matching pro-2 units above map into each other by norms, since norms commute with reduction (use the determinant on the finite projective module, also after scalar extension). At level zero use `η₀=1`, forced by dyadic triviality. Choose a coherent sequence by compactness: for a finite set of constraints start at its highest index and norm down. The tower lemma makes all corrections trivial. This conclusion requires the entire ordinary tower, not a single level of any large fixed degree.
 
 ## 7. A finite-field obstruction (unconditional)
 
@@ -169,24 +202,34 @@ The resulting rational function is not identically zero. Take the least k with a
 
 ## 8. Smith's odd factor
 
-**Theorem (CONDITIONAL on (L₂) for the indicated ordinary fields; rel. §5 and ordinary Dirichlet GRH).** In a U-model with an all-squares odd prime `P=1+ab`, `a,b>0`, a odd, b dyadic (no odd divisor greater than 1), **a and b are both infinite**. For the conclusion that a cannot be a given ordinary integer it suffices to assume (L₂) for the fields generated by roots of irreducible `X^N+a·2^e`, `0≤e<N`, for one sufficiently large ordinary power of two N as below. Smith asks about both factors on p. 430; §4 did not require (L₂) for b.
+**Theorem (PROVED relative to the §0 inputs).** At an all-squares odd prime P in a U-model, for each fixed ordinary positive integer M there is a divisor `d>1` of `P−1` with `(d,M)=1`. In particular if `P=1+ab`, `a,b>0`, a odd, b dyadic (no odd divisor greater than 1), **a and b are both infinite**. This addresses Smith's question about both factors on p. 430. Infinitude of b already followed from §4. If a were ordinary take `M=2a`; d would be odd and divide b.
 
-*Proof.* Suppose a ordinary. For a sufficiently large ordinary `N=2^r` choose ℓ as in §7, `ℓ>a`. This uses the classical Dirichlet GRH bound `ψ(X;2N,−1)=X/φ(2N)+O(√X log²(2NX))` at the two endpoints, subtracting also `O(√X log² X)` for prime powers. Only ordinary inputs occur. In U we can write
-
-```
-                         b=2^e s^N,    0≤e<N.
-```
-
-Indeed for fixed N the alternative search on positive b returns an odd divisor >1 with cofactor, or this decomposition, an open bounded-witness test by finite cases. In IE₁ in the absence of an odd divisor minimize `t>0` in `b=s^N t` by bounded-existential leastness (Smith 1993 §2, Wilmers). The cofactor has no odd divisor >1; unless among `{2^e:0≤e<N}`, N successive halvings replace s by `2s` and decrease t. Transfer the alternative search by z83 §10, not the leastness assertion. The resulting s is infinite, dyadic, thus divisible by every ordinary power of two and not by ℓ.
-
-The ordinary polynomial `X^N+a·2^e` must be irreducible over ℚ. Otherwise a monic integral factorization would factor `1+a·2^e s^N=P` by evaluating the reciprocal polynomials at s, with both absolute values infinite since both constant terms before reversal are nonzero. Put `F=ℚ(A)` for a root A, a totally imaginary field. In `S=O_F⊗R`,
+*Proof.* Suppose the divisor assertion fails for M, which we can take even. Write `S₀` for its finite set of ordinary prime divisors. For each fixed ordinary `N=2^r` write
 
 ```
-                       α=1−As,         N(α)=P.
+              P−1=a_r s_r^N,      a_r=∏_{q∈S₀} q^{e_{r,q}},     0≤e_{r,q}<N.
 ```
 
-It is balanced since all conjugates of A have the same ordinary nonzero absolute value. It is 1 at every ordinary dyadic precision. By §6, modulo ℓ it has odd order. Every root y of `X^N=−a·2^e` in the algebraic closure of `𝔽_ℓ` is the image of A under a map from `O_F` (start on `ℤ[A]`, then use lying over). Hence **all** `1−ys` have odd order. But `ys` ranges over the roots of `X^N=−ab` modulo ℓ, a nonzero right side. This contradicts §7.
+Here is the justification **in U**. On a positive input b the alternative search returns a divisor >1 coprime to M with cofactor, or such a decomposition of b, a bounded open test by ordinary finite cases. In IE₁ in the absence of a coprime divisor minimize `t>0` in `b=s^N t` by bounded-existential leastness (Smith 1993 §2, Wilmers). No `q^N` for `q∈S₀` divides t or we could replace s by `qs`. Remove at most `N−1` copies of each q from t; what remains is coprime to M, hence 1. Transfer the alternative search by z83 §10, not the leastness assertion. At `r=0` use `a₀=1`, `s₀=P−1`.
 
-**Scope.** The §8 argument really uses ordinary a; both the defining field and every rank are fixed before LLL is invoked. It does not show existence of a dyadic split in every U-model, nor that the two infinite factors cannot occur. Even the unconditional §4 and conditional §8 together are not a nonsquare at every odd prime.
+Each `s_r` is infinite and divisible by every ordinary power of 2 (use §4 and the ordinary bound on the exponent of 2 in `a_r`; a failure would bound the exponent in `P−1` by ordinary finite divisions). Moreover
 
-**Replay.** No computational input. Check §2's determinant bounds and lift, §5's relative minor identities and §7's inequalities; the only nonstandard uses of LLL are fixed rank.
+```
+           a_{r+1}=a_r t_r^N,        s_r=t_r s_{r+1}²,
+```
+
+with `t_r` an ordinary positive integer. Indeed the ratio of the two a's is the N-th power of `s_r/s_{r+1}²`, hence this last fraction is rational by §2. Ordinary valuations and the residue ranges of the exponents now give both assertions.
+
+For each `r≥1` the ordinary polynomial `X^N+a_r` must be irreducible over ℚ. Otherwise a monic integral factorization would factor `1+a_r s_r^N=P` by evaluating the reciprocal polynomials at `s_r`, with both absolute values infinite since both constant terms before reversal are nonzero. Choose roots `A_r` with `A₀=−1`, `A_{r+1}²=t_r A_r`. For `F_r=ℚ(A_r)`, totally imaginary at `r≥1`, put
+
+```
+                  α_r=1−A_r s_r,            N(α_r)=P.
+```
+
+These are balanced since all conjugates of `A_r` have the same ordinary nonzero absolute value. They are 1 at every ordinary dyadic precision. Relative norms to the preceding fields take `α_{r+1}` to `α_r` by multiplying the two signs. Thus §6 applies.
+
+Now for sufficiently large ordinary `N=2^r` choose ℓ as in §7, `ℓ>M`. This uses the classical Dirichlet GRH bound `ψ(X;2N,−1)=X/φ(2N)+O(√X log²(2NX))` at the two endpoints, subtracting also `O(√X log² X)` for prime powers. Only ordinary inputs occur. Then `ℓ∤P−1` by the supposed failure. Every root y of `X^N=−a_r` in the algebraic closure of `𝔽_ℓ` is the image of `A_r` under a map from `O_{F_r}` (start on `ℤ[A_r]`, then use lying over). These N roots are distinct since `ℓ∤N a_r`. By §6 **all** `1−y s_r` have odd order. But `y s_r` ranges over the roots of `X^N=1−P` modulo ℓ, a nonzero right side. This contradicts §7.
+
+**Scope.** The result excludes support on any fixed finite list of ordinary primes; it does not supply a nonstandard prime divisor in U, exclude two infinite factors, or show existence of a dyadic split in every U-model. The fields and ranks are ordinary at each invocation of LLL. Norm coherence, the inverse limit and the moment argument are **external**, not encoded sequences in the arithmetic. Neither ES nor unrestricted nonsquare existence has been deduced.
+
+**Replay.** No computational input. Check §2's determinant bounds and lift, §5's relative minor identities, §6's dyadic normalization and first nonzero moment, then §7's inequalities and §8's fixed-degree alternative searches.
