@@ -1,6 +1,6 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**ACCEPT at `59c8d5f70` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
+**ACCEPT at `a18e12761` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
@@ -12,7 +12,8 @@ All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewe
 * `dbd536336c12fd38e2ec9062e092bb7faa4511a9` — REVISE. Note and check-script delta; replayed at 300 including 1,214 case instances. Matrix positivity, RD parameters, negative-prime premise, sign vs coverage, narrowed classical cases, reciprocity sign, `R(L)` vs `R(k)`, census cutoff and F2/F4 corrections check. Census script and files unchanged. Two remaining statements require restriction, below.
 * `1ef2dfc29688437fb3ae8b03deb73d185271ddf9` — ACCEPT. Note-only remedies checked against the exact preceding pin. Type II now explicit; the one-letter game requires using the letter exactly once; unrestricted norm claim removed; comparison references and cutoff clarified. No change in checked scripts/data.
 * `d4dc2af83ccb81ee5d6f23d173b73139c2909981` — ACCEPT. Note-only clarifications cover all three reading conventions below (`Y>0`, Jacobi at odd `n` in F1, `m<p` attribution). The scripts and outputs are still exactly those reviewed. No live-only ideas are included in this verdict.
-* `59c8d5f70b9d94c5e426d4bb0d7262d4c9890d5c` — ACCEPT. Only the §0 review line changed. The note, both scripts and three data files are otherwise identical to the accepted previous pin; cumulative changed paths and all seven author commits checked.
+* `59c8d5f70b9d94c5e426d4bb0d7262d4c9890d5c` — ACCEPT. Only the §0 review line changed. The note, both scripts and three data files are otherwise identical to the accepted previous pin; cumulative changed paths and the first seven author commits checked.
+* `a18e127617a26c907caaaa0fc0d45dd3f90039cd` — ACCEPT. Checked the full eighth delta: §2 classical-covering corollary, §§4 and 8 wording and `scripts/z110_nova_check.py`. Replayed the latter at 300, including 1,281 proved-case instances and the non-𝔐 disjunction at primes `p≡1 (4)` below 20,000. `scripts/z110_nova_opc.py` and all data files unchanged.
 
 ## Verification
 
@@ -50,3 +51,7 @@ The 42 misses are the same in the last two rows. Their least Type II windows run
 ## Disposition at 1ef2dfc29
 
 The repaired statements survive these objections. In the formal game the marked prime is a separate occurrence: as its allowed class varies, `−ℓ⁻¹` ranges over the entire kernel. This is the exact universal requirement for the specified decoder. It says nothing about necessity on one actual factorization. The `m=15` guarantee now requires `p≡1 (16)`, `p≡1 (3)`, `(p/5)=−1`; hence `4|k` and `2` is positive, leaving powers with exponents `−2,…,2` to cover the four-element kernel. The `m=7` version needs just `2|k`; `m=3` has trivial kernel. The remaining outside-𝔐 result is stated only as a finite census. I read the Pell converse for positive `Y`, the symbol at denominator 2 in F1 as Kronecker, and `DETERMINISTIC_EXISTENCE.md` Prop. 3.4 in its own range `m<p`; the elementary character argument itself does not need that last restriction. F1–F4 and §0 now have appropriate substantive scope.
+
+## Classical covering at a18e12761
+
+The new proof supersedes the earlier calibration with `m=15` and the finite-only outside-𝔐 conclusion. At `m=3`, the kernel is trivial. `p≡2 (3)` forces a negative factor, `p≡5 (8)` supplies 2 and `p≡2 (5)` supplies 5, each negative mod 3. At `m=7` require `p≡1 (8)` so that `k` is even. A negative prime is supplied by `(p/7)=−1` or by `5|k` at `p≡3 (5)`. It cannot be 2, so the stripped part still has ratios `1,2,2⁻¹` covering the kernel. Independently enumerating the 96 units `p≡1 (4)` modulo 840, the conditions on `(p+3)/4` and `(p+7)/4` leave exactly `1,121,169,289,361,529`. The only nonunit prime in scope, 5, passes at 3. Hence the implication for **all** non-Mordell primes in scope is valid, not an extrapolation of the census; there is no converse or general ES inference.
