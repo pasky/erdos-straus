@@ -231,4 +231,4 @@ Dependencies: sympy (factorint) only. Both scripts run in under 15 min with < 1 
 * Rate sources, for coordination (paper B `build/main.tex` line numbers at the pinned blob): eq:rates G₀,G₁,G at 1826–1832;
   T₀=.29349, T₁=.107545 at 1944; T_X=.1162675 at 1976; cover-D repunit increment T₀/2 and the exceptional cost .235 at 3201–3260;
   master inequality coefficients H/(3m), m=2 (D) and m=4 (X), at 1302–1309. EMW `build/main.tex`: W_* exponents at 12990–12995;
-  Y, R, A, A₀ definitions at 13001–13012; A:progression statement at 13015–13040.
+  Y, R, A, A₀ definitions at 13001–13012; A:progression statement at 13015–13034.
