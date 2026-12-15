@@ -27,7 +27,7 @@ SymPy only for `factor_list`/cyclotomics). ES remains open; nothing here is or c
 3. Priority: name the split as Aurifeuillian factorization (Schinzel 1962 criterion) and the §1 parity as the classical square obstruction; no novelty is claimed, but pointers avoid a reader thinking these are new.
 4. §0 Triage METHOD-CX is right; the R1 STATUS delta "none" is appropriate (no ES theorem; GEOM equivalence family).
 
-**Not covered by this review:** GEOM (4) itself and any Lean/Vojta audit; the moving-Stein-base version of GEOM (12) was checked structurally (same machinery as GEOM §10 nonlacunary, Opus-accepted), not rederived from scratch. Brute force B does not cover the 105 odd e≤15015 with >16 divisors (that run was stopped manually by the orchestrator; not rerun) nor any e>15015 — the written §4 proof is general and is what I accept.
+**Not covered by this review:** GEOM (4) itself and any Lean/Vojta audit; the moving-Stein-base version of GEOM (12) was checked structurally (same machinery as GEOM §10 nonlacunary, Opus-accepted), not rederived from scratch. Brute force B does not cover the 105 odd e≤15015 with >16 divisors (orchestrator clarification: two attempts at this optional enumeration were stopped manually, the second launched before the stop instruction was received; neither is counted) nor any e>15015 — the written §4 proof is general and is what I accept.
 
 ## R2 addendum — range `63c57536d..8996196550f5c4e3a37b388d63ff6e4952208b2c` (§0 and new §7)
 
