@@ -1,5 +1,5 @@
-Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies exactly one class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k`, and a solution is forced as soon as ratios of *other* divisors of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have no OPC window `m ≤ 999`). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–C, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
-Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, Lemma A is the T1/Lemma CT reciprocity step, Lemma B is the prime-modulus case of the cap relaxation, Lemma C/OPC is a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3, Prop. 3 is a Richaud–Degert reading already met in `MARKOFF_ES.md`. The blind phase used no repository file; overlaps were found only afterwards.
+Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and a solution is forced as soon as ratios of *other* divisors of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have no OPC window `m ≤ 999`). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–C, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
+Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, Lemmas A–B are `DETERMINISTIC_EXISTENCE.md` Prop 3.4 (Jacobi forcing; T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3, Prop. 3 is a Richaud–Degert reading already met in `MARKOFF_ES.md`. The blind phase used no repository file; overlaps were found only afterwards.
 Review: cross-model pending — data/z110/xreview/REVIEW_NOVA.md (coverage per that report); live reviewer notes of 20:18/20:19 UTC addressed in §7
 Triage: NULL (mechanism) / DATA (§4 OPC census)
 STATUS delta: none
@@ -32,7 +32,8 @@ pentagon with one frozen coefficient `p`. Equivalently `(t p; w s) ∈ SL₂(ℤ
 
 **Prop. 3 (Pell / Richaud–Degert form of II₁).** Type II solutions of square-normalised level (`pf+b+d = 4fbd`)
 correspond bijectively to triples `(g,n,c)`, `g ≥ 0`, `n ≡ g (2)`, `c | n`, with `p + c = n² − g²`
-(`n = b+d`, `g = d−b`, `c = n/f = 4bd−p`). For each, `X = nY−1`, `Y = 2n/c` solves `X² − (p+g²)Y² = 1`, i.e.
+(`n = b+d`, `g = d−b`, `c = n/f = 4bd−p`). For each, `X = nY−1`, `Y = 2n/c` solves `X² − (p+g²)Y² = 1` (conversely `X = nY−1` in that Pell
+equation gives `cY = 2n` with `c = n²−g²−p`; as `n ≡ g (2)` and `p` is odd, `c` is odd, so `Y` is even and `c | n`), i.e.
 `ε = −1 + Y(n+√(p+g²))` is a unit of `ℤ[√(p+g²)]`: II₁(p) ≠ ∅ iff some `p+g²` is a narrow Richaud–Degert number
 `n² − c`, `c | n`, `n ≡ g (2)`.
 
@@ -67,9 +68,12 @@ such an `ℓ` exists automatically ("strict OPC").
 opaque prime is odd because `(2/7) = (2/15) = 1`. This is the classical covering, not a new result; it calibrates OPC.
 
 **What the budget says.** A certificate that knows a divisor `L` of `k` and one bit about each remaining prime needs
-`|R(L)| ≥ φ(m)/2`. But `|R(L)| ≤ ∏(2v_q(L)+1) = L^{o(1)}`, while prescribing `L | k` forces `m ≡ −p (mod 4L)`, hence
-`m ≍ L` unless `p+m` happens to carry a large known divisor for a small `m`. The missing `≈ log₂ φ(m)` class bits at
-an unknown prime factor are B2. The classical identities are the cases where the budget closes: `m = 3` (nothing
+`|R(L)| ≥ φ(m)/2`. But `|R(L)| ≤ ∏(2v_q(L)+1) = L^{o(1)}`, while prescribing `L | k` confines `m` to the single class
+`−p (mod 4L)`. That is not a lower bound `m ≥ L` (the least positive residue can be small, and is small exactly when
+`p+m` carries the divisor `4L` for a small `m`), only the statement that `L` and `m` cannot be chosen independently of
+`p`: for `L` prescribed in advance, a window `m ≤ M` in that class exists only for `p` in at most `M` of the `4L`
+residue classes mod `4L`. In this certificate game the missing class information at the remaining primes is B2
+(Assessment; the theorems are `LONGSHOT_PIGEONHOLE.md` Thm 2.2 and `BUDGET_MULTI.md` Thms B, C, E, not this note). The classical identities are the cases where the budget closes: `m = 3` (nothing
 missing), `m = 7` with `2 | k`, `m = 11` with `16 | k` or `9 | k`, …; all need `(m/p) = −1`, so at a prime with least
 non-residue `n_p` the first usable strict window is `m ≥ n_p`.
 
@@ -100,8 +104,8 @@ Every row ends at the same place for the same reason (§2): one bit is free, the
 | `p ≤ 10⁷` | 20513 | 20471 | 20161 |
 
 The 42 𝔐-primes ≤ 10⁷ without an OPC window (`data/z110/nova/opc_M_1e7.txt`; first 18481, last 9935641) include all four
-PC misses 87481, 944329, 1915201, 5410441 of `SUMPROD_EXPAND` §5 (consistent with OPC being a sub-case of a divisor-box
-certificate); each has a Type II solution at a small window (least window between 11 and 63). So the reciprocity bit
+PC misses 87481, 944329, 1915201, 5410441 of `SUMPROD_EXPAND` §5 (an observation; no implication between the two
+certificates is claimed); each has a Type II solution at a small window (least window between 11 and 63). So the reciprocity bit
 plus *exact* coverage of `ker J_m` is not what makes the small windows succeed at these primes: the hits there use
 ratio sets that miss part of `ker J_m` but contain the one needed class — the lottery.
 All-primes run (`… 10000000 999 all`, `data/z110/nova/opc_all_1e7.txt`): among the 332,180 primes `p ≡ 1 (4)`, `p ≤ 10⁷`,
@@ -133,9 +137,13 @@ with the Remark of §2; 327,418 have a strict one.
 
 * Type I is stated with `m = 4acd−p > 0` (Prop. 1); in the converse, `p` is cancelled only against `4acd−1`, `m`, or
   `k < p`, all prime to `p`.
-* "`(d/p) = −1` necessary" in the first live file referred to the *witness* (a Type II modulus `A` has `(A/p) = −1`;
-  a Type I level `e` has `(e/p) = −1`, GEOM_LATTICE Thm 3), not to the scaling parameter `d` of Prop. 1
-  (counterexample to the misreading: `p = 1009`, `(a,c,d) = (3,1,1)`).
+* "`(d/p) = −1` necessary" in the first live file was wrong as written for Type II and is corrected as follows
+  (`p ≡ 1 (4)`). **Type II:** the witness modulus `A = 4acd−1` has `(A/p) = −1`; the scale `d` of Prop. 1 is
+  unconstrained (`p = 1009`, `(a,c,d) = (3,1,1)`). **Type I:** it is the *scale* `d` of Prop. 1 (the level `e` of
+  GEOM_LATTICE (I.b)) that has `(d/p) = −1`; neither the window `m = 4acd−p` nor the Elsholtz–Tao quantity `(a+b)/c`
+  need be a non-residue (`p = 1009`, `(a,b,c,d) = (1,344,23,11)`: `m = 3`, `(a+b)/c = 15`, both residues;
+  `(11/1009) = −1`). Proof for odd `d` prime to `p`: `bm = c+pa` gives `m | 4a²d+1`, so `(−d/m) = 1`,
+  `(d/m) = (−1/m) = −1`, and `(d/m) = (m/d)(−1)^{(d−1)/2} = (−p/d)(−1/d) = (d/p)` (cf. `Z69_TWIST.md` §2.2).
 * In ideal language the relevant integer is the index (norm) of the ideal, and the genus statement needs `p ≡ 1 (4)`.
 * `[25,14,50]` at `p = 1201` represents only `1 mod 4` among odd values: P2 withdrawn (§3).
 
