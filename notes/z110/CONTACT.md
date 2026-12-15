@@ -3,7 +3,7 @@
 Result: A — At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
 Result B: At the four failures 8/11, 8/17, 8/131, 8/241 one can synchronize every `1+iM` for an unbounded initial range of i to a fixed prime ratio with **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices); extra prime-target variant of §8 at general p≥7 CONDITIONAL.
 Result C–D: At **every prime p≥5**, h=4 or 8, the same precision is possible to any one of a dense set of fixed rational ratios, in **both** pole types simultaneously. With a fixed positive exponent, 17 orders in **either** type chosen separately at each order, even with no target or ratio bounds, suffice for E(h,p). Label: supply PROVED rel. the §6 prime inputs; fixed-rate sufficiency CONDITIONAL on rational truncated Vojta, elementary for equal ratios.
-Result E: A reflected pair in opposite charts at M−1 and M+1, with matching ratio and asymptotically matching multiplier, suffices with dyadic phase only (one orientation has shape and rate conditions). Label: PROVED; power-close variant CONDITIONAL on (V) with full phase.
+Result E: A reflected pair in opposite charts at M−1 and M+1, with matching ratio and asymptotically matching multiplier, suffices with dyadic phase only (only μ=p can use non-ordinary deep pairs; it has shape and rate conditions). Label: PROVED; power-close variant CONDITIONAL on (V) with full phase.
 Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, E's reflected match, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
 Review: cross-model `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; A–E accepted through R5 in `7d7f5761c1251966eeff48084ee601499a3d20ee`).
 Triage: METHOD-CX (A–D supply); E is an equivalent target, not a supply or a proposed STATUS item.
@@ -458,6 +458,8 @@ Both factors on the left of the first identity are positive by their sum. Moreov
     k₀ | R+S,        μ k₀+ν=2(e+ν)=(2u/t²)RS,        h | 2u/t².
 
 This pays the ordinary mark. No primitivity or p-unit check on the new labels is necessary: substituting them in the expressions for u-coordinates of §1 or §10 at `P=p`, then multiplying the three coordinates by p, gives positive integer denominators for `h/p`.
+
+**Which orientation could give new input?** For `μ=1` the positive branch is actually impossible under (20): `dc=1−H<0` makes `(1+d)(1+c)≤0`, contradicting `f²u(e+p)>0`. Thus above the uniform cutoff in the finite form, the equal-multiplier `μ=1` pair already has `k<p`, `hAB<p²` and `hAB|p+k` on the **original labels**. Only `μ=p` leaves room for a different source of deep matches.
 
 ### 11.3 Power contact
 
