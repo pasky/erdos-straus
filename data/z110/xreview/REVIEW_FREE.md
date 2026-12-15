@@ -9,6 +9,7 @@ Scratch (untracked): `.pi/side-agents/campaign-z110/RFREE-scratch/`. Live feedba
 | pin | author SHA | scope reviewed | verdict |
 |---|---|---|---|
 | R1 | `de465d5c6056a4a7fe170186f3ed919593096b3f` | `notes/z110/FREE.md` §§0–6 (full), `scripts/z110_free_profile.py`, `scripts/z110_free_screens.py` | **ACCEPT** as PROVED rel. the stated inputs; no MUST; SHOULD W1–W6 |
+| R1b | `04a4378be15f268a7f4e018a1cbc4e1f4ddcebf4` | docs-only diff vs R1 (`notes/z110/FREE.md`, +10/−8; scripts unchanged) | **ACCEPT**; W1–W6 incorporated, no open item |
 
 Ancestry `8167c131b → de465d5c6` verified (`git merge-base --is-ancestor`); scoped diff is exactly the three files above.
 
@@ -102,4 +103,13 @@ No MUST. SHOULD:
 
 ## 4. Later pins
 
-(none reviewed yet)
+### R1b `04a4378be15f268a7f4e018a1cbc4e1f4ddcebf4` (supersedes R1 as integration pin; documentation only)
+
+Ancestry `de465d5c6 → 04a4378be` verified; `git diff --check` clean; scripts byte-identical to R1, so §3.2 coverage carries
+over. Recheck of fixes: W1 (quantifiers "for each fixed q ≥ 11 and fixed κ < 1/3, infinitely many p"; delta now
+*sharpens* the z79 `A_min` clause and retains z79's prescribed-endpoint result) — done; W2 (automatic `(d,A) = 1`) — done;
+W3 (`D₀ = A` in P, example `A = Q+2`, `B = Q+1`, both `k` and `l` counted) — done and correct (`k = l = 1`);
+W4 (absolute moduli `< T` for P, no free digit at `ℓ ≤ Y`) — done; W5 (Decision paragraph: retire bounded-depth positive
+splicing; silent on signed heights) — done, labelled Assessment; W6 — done. One new mathematical sentence:
+"`√T ≤ J(p) ≤ T`; the least ordinary good denominator is `T` itself by the D exclusions" — correct (D atoms exclude
+every signed `u | m+1` at every `m < T`, both orientations; `a = T` is an interior word). Verdict: **ACCEPT**.
