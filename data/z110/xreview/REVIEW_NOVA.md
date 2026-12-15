@@ -1,10 +1,10 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**ACCEPT at `5938afdeb` for the scoped elementary results, finite OPC census and §9 Remark H panel (NULL/DATA).** Earlier objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
+**ACCEPT at `9cc319bf3` for the scoped elementary results, finite OPC census, §9 Remark H panel and separate 93097 stress input (NULL/DATA).** Earlier objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
-The 12 reviewed SHAs below match both the published pin list and the entire commit range from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5` to the author's updated final `5938afdeb4144099959e854c1d5e88ccaf9d568d` (Dec 15 UTC). Checked ancestry, cumulative diff, scope and `diff --check`. Unpinned working-log ideas and scratch data are outside this verdict.
+The 13 reviewed SHAs below match both the published pin list and the entire commit range from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5` to the author's updated final `9cc319bf367a417e980fee4ab086ba54ab6931ba` (Dec 15 UTC). Checked ancestry, cumulative diff, scope and `diff --check`. Unpinned working-log ideas and scratch data are outside this verdict.
 
 * `84b0eeef5a6025721226cec7d63d7cbc2bf7d8ec` — REVISE. `notes/z110/NOVA.md`, `scripts/z110_nova_{check,opc}.py`, `data/z110/nova/opc_{M_1e6,M_1e7,all_1e7}.txt` only.
 * `044c705acaadd2cdde955835abc8bb0428cd71eb` — REVISE. Note-only delta. Corrects Type I notation and removes the implication `m ≍ L` from a congruence. A single prescribed class `m ≡ −p mod 4L` need not have large least representative. Distinguishes observation from implication about PC misses. Remaining objections were sent during research.
@@ -17,7 +17,8 @@ The 12 reviewed SHAs below match both the published pin list and the entire comm
 * `4c6b154bf782b22412a76389103358d9fd2c216c` — REVISE. New §9 and label, scope and replay references in `notes/z110/NOVA.md`; added `scripts/z110_nova_extra.py`. No other files changed. D and E check with positive factors; qualifications below.
 * `a7a5ec8033f42440e760c40c0c0db081575f6194` — ACCEPT. Rechecked §9, F3, labeling and scope fixes; only script change clarifies the tested ranges in the extra script's docstring.
 * `375e88d632cf96e9d4aab6c559b97c6f93980b1c` — ACCEPT. Final sentence of §9 narrowed to lane experience; no other change. Replayed this exact `scripts/z110_nova_extra.py 600` (same results). This covers the then-current seven-path diff: one note, three scripts, three census files.
-* `5938afdeb4144099959e854c1d5e88ccaf9d568d` — ACCEPT. Supersedes the preliminary completion pin. Reviewed the added §9 Remark H, §0 and replay updates, new `data/z110/nova/ii1_zero_U.txt` and extension of `scripts/z110_nova_extra.py`. Replayed `check.py` at 300 and `extra.py` at 600 from the exact final archive. The OPC engine and all three OPC data files compare byte-identically with the originals. All eight final paths covered.
+* `5938afdeb4144099959e854c1d5e88ccaf9d568d` — ACCEPT. Supersedes the preliminary completion pin. Reviewed the added §9 Remark H, §0 and replay updates, new `data/z110/nova/ii1_zero_U.txt` and extension of `scripts/z110_nova_extra.py`. Replayed `check.py` at 300 and `extra.py` at 600 from this pin's archive. The OPC engine and all three OPC data files compare byte-identically with the originals.
+* `9cc319bf367a417e980fee4ab086ba54ab6931ba` — ACCEPT. Checked the full one-commit delta from `5938afdeb`: stress sentence in `notes/z110/NOVA.md`, S record in `data/z110/nova/ii1_zero_U.txt`, parsing and search in `scripts/z110_nova_extra.py`. Replayed the exact final `extra.py 600` (22 searched, 5 witness-only, 1 stress). Both other scripts and all three OPC data files are byte-identical to the previous pin. All eight final paths covered.
 
 ## Verification
 
@@ -80,4 +81,10 @@ The new proof supersedes the earlier calibration with `m=15` and the finite-only
 
 I independently sieved the 6,628 𝔐 primes below `3·10⁶` and searched **window first** in bounded C++: for each `c≡3 (4)` with `3c≤N+4`, set `k=(N+c)/4`. Enumerate divisor pairs `BD=k` with `B≤D`, `Bc≤2k`; check the sum, difference and gcd conditions, then the Pell and reciprocal identities. This loses nothing since `c≤B+D≤k+1` and `c≤2D`. Exactly 6,606 passed at `U=1`; the other 22 match the supplied inputs and `data/z84/geom_lattice/m1_2_1e8.txt`. For these 22 I scanned the qualifying windows at 3 and, where needed, 5, selecting the lexicographically first `(B,D)` over all successes at the least odd `U`. The resulting six-column records agree **byte for byte**: 20 at 3, only 7681 and 1312921 at 5.
 
-Separately checked all 27 distinct input primes by trial division and all 27 witnesses by exact integer arithmetic, including mixed signs, parity, Pell and cleared-fraction identities. On the five `W` rows I checked `U=3` witnesses only, not II₁-emptiness or minimality; the input list agrees with `notes/z84/GEOM_LATTICE.md` §7.2. No extrapolation beyond the specified panel or conversion of 9 or 25 to a unit numerator is supported.
+Separately checked all 27 distinct input primes by trial division and all 27 witnesses by exact integer arithmetic, including mixed signs, parity, Pell and cleared-fraction identities. On the five `W` rows I checked `U=3` witnesses only, not II₁-emptiness or minimality; the input list agrees with `notes/z84/GEOM_LATTICE.md` §7.2. No extrapolation from this panel or conversion of 9 or 25 to a unit numerator is supported.
+
+## Stress input at 9cc319bf3
+
+**ACCEPT.** The 27 inputs in §0 describe the core panel; H now also makes a separate, verified assertion on the S line. The code relaxes only the Mordell-class requirement for S, retaining primality, `p≡1 (4)`, emptiness, minimality, first-witness and identity checks. The non-W checks remain active for S.
+
+I independently trial-divided `93097` through 305: prime, `697 mod 840`, outside 𝔐. This agrees with `data/z84/geom_lattice/union_1e9.txt`. A separate window-first search using the bounds above scanned 7,758, 69,823, 193,952 and 380,146 windows for `U=1,3,5,7`, respectively. I enumerated sorted factor pairs **before** filtering by the mixed-sign conditions, then required exact divisions for `g=(D′−B)/U` and `t=(p+g²)/c` and checked E. There were respectively 0, 0, 6, 4 raw II₁ representations at `pU²`, but **0, 0, 0, 1** E relations. The sole `U=7` tuple is `(B,D′,c,F,g,t)=(1,1140609,683,1670,162944,38873851)`. Thus the least odd `U` is 7, giving square numerator 49. This refutes a universal 9-or-25 bound for this test among all primes `1 mod 4` with II₁ empty; it says nothing against a bound confined to 𝔐, nor against ES.
