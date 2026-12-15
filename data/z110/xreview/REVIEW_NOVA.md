@@ -1,6 +1,6 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**ACCEPT at `1ef2dfc29` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
+**ACCEPT at `d4dc2af83` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
@@ -11,6 +11,7 @@ All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewe
 * `6815931de49620a45e81bbf033273d80c94c180f` — REVISE. Updated note and check script only. Replayed `check.py` (i.e. `scripts/z110_nova_check.py`) at 300. Correct replacement of the failed condition in Prop. 2 by positive pairs with `u | s+1, s | p+u`. For `4|u` the `a=1` inverse is `u=4d,w=c,v=(b+1)/c`; for `4|w` use `c=1,d=w/4`. Lemma A repaired including dyadic symbol.
 * `dbd536336c12fd38e2ec9062e092bb7faa4511a9` — REVISE. Note and check-script delta; replayed at 300 including 1,214 case instances. Matrix positivity, RD parameters, negative-prime premise, sign vs coverage, narrowed classical cases, reciprocity sign, `R(L)` vs `R(k)`, census cutoff and F2/F4 corrections check. Census script and files unchanged. Two remaining statements require restriction, below.
 * `1ef2dfc29688437fb3ae8b03deb73d185271ddf9` — ACCEPT. Note-only remedies checked against the exact preceding pin. Type II now explicit; the one-letter game requires using the letter exactly once; unrestricted norm claim removed; comparison references and cutoff clarified. No change in checked scripts/data.
+* `d4dc2af83ccb81ee5d6f23d173b73139c2909981` — ACCEPT. Note-only clarifications cover all three reading conventions below (`Y>0`, Jacobi at odd `n` in F1, `m<p` attribution). The scripts and outputs are still exactly those reviewed. No live-only ideas are included in this verdict.
 
 ## Verification
 
