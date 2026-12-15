@@ -1,14 +1,16 @@
 # REVIEW_SECTION — independent hostile audit of `notes/z110/SECTION.md`
 
-Reviewer: Claude (cross-lab; the note is Astra-authored). Time-boxed audit, 22:29–22:40 UTC, 15 Dec 2026.
+Reviewer: Claude (cross-lab; the note is Astra-authored). Time-boxed audit on 15 Dec 2026, actual times UTC:
+first pin 22:29–22:36, §6 pin 22:36–22:39, editorial pin 22:40–22:42.
 Reviewed author pins, both for `notes/z110/SECTION.md` only (no scripts or data), ancestry from `8167c131b` verified:
 
 | pin | content | verdict |
 |---|---|---|
 | `4ccec0d4d69c7825c02da064a635862191b98353` | §§0–5, +110 lines | ACCEPT with minor fixes 1–7 |
 | `8f28f674eaf1b995bcd446775ceb9c78a2be0fcf` | diff from the above: new §6 (+18/−1, §0 Review line) | ACCEPT with minor fixes 8–10 |
+| `6cefd39a1cdeac3009188e543d274cfbb3ec2dec` | editorial diff from the above (14 lines changed) | ACCEPT; fixes 1–10 resolved, two non-blocking remarks |
 
-`8f28f674e` is the final pin covered. ES remains OPEN; nothing here bears on that.
+`6cefd39a1` is the final pin covered (see "Recheck of the editorial pin" at the end). ES remains OPEN; nothing here bears on that.
 
 ## Verdict
 
@@ -16,7 +18,7 @@ Reviewed author pins, both for `notes/z110/SECTION.md` only (no scripts or data)
 *as a statement about a hypothetical all-squares prime P* (vacuous if no such P exists in any U-model; the note says so).
 I re-derived every step of §§2–5 independently from the stated inputs and could not break any of them.
 
-**Coverage limits (read before promoting).** Proof-reading audit only, about 15 minutes in total, no computation (the note has
+**Coverage limits (read before promoting).** Proof-reading audit only, about 12 minutes in total, no computation (the note has
 none). The z110 inputs were *not* re-audited: I read the statements of `UNITS` §1 (`d52e8c9c3`), `BRAUER` §§6–7
 (`03abc1e43`) and the `QUAD` §10 local convention and pole filling (`fb32767b7`) and took them as given. Classical
 citations were checked from memory only (list in "Residual risk"). Given the note's own "high risk" status, I recommend
@@ -158,6 +160,35 @@ Theorem of §1 (matching at all places, including the real one) and QUAD §4 at 
   reference.
 * R3. Classical theorems recalled from memory: Gabber `Br=Br′` (affine), Merkurjev for `Br(k)[2]`, compact-support
   Poitou–Tate functoriality, Herfort–Ribes.
+
+## Recheck of the editorial pin `6cefd39a1cdeac3009188e543d274cfbb3ec2dec`
+
+Diff from `8f28f674e` read in full: 14 lines changed in `notes/z110/SECTION.md`, nothing else. No mathematical statement
+was changed; every edit is a clarification, a reference or §0 metadata. **Verdict: ACCEPT.** No new issue.
+
+| fix | status at `6cefd39a1` |
+|---|---|
+| 1 canonical basis-free Lie map | done (§3), correct |
+| 2 `B_λ` hypotheses, maximals over P | done (§2), correct |
+| 3 exact local lift, N trivial on `M_j` | done (§4). The justification is right: any ordinary local map projects to a `G₀`-conjugate of `π∘φ_w`, and the conjugator lifts to Γ |
+| 4 `D_w` infinite | done for odd places (an integer q>1 has infinite order in `ℤ₂^×`); `m=n′n⁻¹` not written out, cosmetic |
+| 5 stages `V⊂W` | done |
+| 6 references | Gabber (statement quoted correctly, affine case), Merkurjev, Herfort–Ribes, NSW, Ribes–Zalesskii now named; no theorem numbers, acceptable |
+| 7 triage and STATUS delta | now BARRIER-SCOPED, "STATUS delta: none"; see remark (a) |
+| 8 §0 covers §6, QUAD §§3–4 pinned | done; QUAD §15 now pinned at `1a6d2096c`; see remark (b) |
+| 9 `ρ_ℓ` a priori from QUAD §4 | done, correct (one odd-order square root in a cyclic group of even order, Hensel) |
+| 10 sheet swap acts by `t↦−t` | done in both §6 paragraphs, correct |
+
+The new Scope sentence ("the quotient killing the ordinary factor retains a copy of `ℤ₂` but kills every ordinary local
+image") is correct: the quotient of `s(G)*⟨τ⟩` by the normal closure of `s(G)` is `ℤ₂`, and every ordinary local image
+lies in an N-conjugate of `s(G)`.
+
+Non-blocking remarks for the director:
+* (a) §0 says "merge with the all-squares test in FRONTIER §3". `FRONTIER.md` at base `8167c131b` has no all-squares
+  entry in §3, and `AGENTS.md` §3 sends BARRIER-SCOPED items to one line in FRONTIER §6. The destination depends on
+  where the z110 export puts QUAD/FIBRES; decide it there.
+* (b) I confirmed only that `1a6d2096c:notes/z110/QUAD.md` exists, descends from the base and has §§14–15. I did not
+  review that content; SECTION uses it as a comparison, not as an input.
 
 ## Scope and claims
 
