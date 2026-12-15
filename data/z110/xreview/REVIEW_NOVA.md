@@ -1,6 +1,6 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**Interim verdict: REVISE.** The OPC census checks out in full. Several mathematical statements in the note fail; see below. No general ES claim is reviewed or supported.
+**ACCEPT at `1ef2dfc29` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
@@ -10,6 +10,7 @@ All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewe
 * `044c705acaadd2cdde955835abc8bb0428cd71eb` — REVISE. Note-only delta. Corrects Type I notation and removes the implication `m ≍ L` from a congruence. A single prescribed class `m ≡ −p mod 4L` need not have large least representative. Distinguishes observation from implication about PC misses. Remaining objections were sent during research.
 * `6815931de49620a45e81bbf033273d80c94c180f` — REVISE. Updated note and check script only. Replayed `check.py` (i.e. `scripts/z110_nova_check.py`) at 300. Correct replacement of the failed condition in Prop. 2 by positive pairs with `u | s+1, s | p+u`. For `4|u` the `a=1` inverse is `u=4d,w=c,v=(b+1)/c`; for `4|w` use `c=1,d=w/4`. Lemma A repaired including dyadic symbol.
 * `dbd536336c12fd38e2ec9062e092bb7faa4511a9` — REVISE. Note and check-script delta; replayed at 300 including 1,214 case instances. Matrix positivity, RD parameters, negative-prime premise, sign vs coverage, narrowed classical cases, reciprocity sign, `R(L)` vs `R(k)`, census cutoff and F2/F4 corrections check. Census script and files unchanged. Two remaining statements require restriction, below.
+* `1ef2dfc29688437fb3ae8b03deb73d185271ddf9` — ACCEPT. Note-only remedies checked against the exact preceding pin. Type II now explicit; the one-letter game requires using the letter exactly once; unrestricted norm claim removed; comparison references and cutoff clarified. No change in checked scripts/data.
 
 ## Verification
 
@@ -43,3 +44,7 @@ The 42 misses are the same in the last two rows. Their least Type II windows run
 * The sentence after B still says ES at the fixed window needs `−1 ∈ R(k)`. Only **Type II** needs this. At `p=37,m=11,k=12`, `4/37=1/12+1/42+1/1036`, but the divisor residues `{1,2,3,4,6}` of 12 have no opposite pair mod 11.
 * For the budget iff, exclude seeds already hitting or require exactly one use of the arbitrary negative letter. With `m=7,L=13`, `R(L)={±1}` already hits but misses `2,4`; `p=149,k=39,ℓ=3` realizes these parameters.
 * Scope primitive norm claims: for `α=ζ₁₆+ζ₁₆⁻¹` with polynomial `X⁴−4X²+2`, the primitive element in the sense of coprime coefficients `1+α²` has norm `49`, with `7` not `±1 mod 16`. Do not infer the splitting law for unrestricted primitive full-form values. The P5 reference is z69, not z62. Limit OPC non-universality to the tested cutoff.
+
+## Disposition at 1ef2dfc29
+
+The repaired statements survive these objections. In the formal game the marked prime is a separate occurrence: as its allowed class varies, `−ℓ⁻¹` ranges over the entire kernel. This is the exact universal requirement for the specified decoder. It says nothing about necessity on one actual factorization. The `m=15` guarantee now requires `p≡1 (16)`, `p≡1 (3)`, `(p/5)=−1`; hence `4|k` and `2` is positive, leaving powers with exponents `−2,…,2` to cover the four-element kernel. The `m=7` version needs just `2|k`; `m=3` has trivial kernel. The remaining outside-𝔐 result is stated only as a finite census. I read the Pell converse for positive `Y`, the symbol at denominator 2 in F1 as Kronecker, and `DETERMINISTIC_EXISTENCE.md` Prop. 3.4 in its own range `m<p`; the elementary character argument itself does not need that last restriction. F1–F4 and §0 now have appropriate substantive scope.
