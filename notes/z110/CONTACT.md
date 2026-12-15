@@ -4,6 +4,7 @@ Result: A — At every fixed prime p≥7 one can synchronize actual two-pole row
 Result B: At the four failures 8/11, 8/17, 8/131, 8/241 one can synchronize every `1+iM` for an unbounded initial range of i to a fixed prime ratio with **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices); extra prime-target variant of §8 at general p≥7 CONDITIONAL.
 Result C–D: At **every prime p≥5**, h=4 or 8, the same precision is possible to any one of a dense set of fixed rational ratios, in **both** pole types simultaneously. With a fixed positive exponent, 17 orders in **either** type chosen separately at each order, even with no target or ratio bounds, suffice for E(h,p). Label: supply PROVED rel. the §6 prime inputs; fixed-rate sufficiency CONDITIONAL on rational truncated Vojta, elementary for equal ratios.
 Result E: A reflected pair in opposite charts at M−1 and M+1, with matching ratio and asymptotically matching multiplier, suffices with dyadic phase only (only μ=p can use non-ordinary deep pairs; it has shape and rate conditions). Label: PROVED; power-close variant CONDITIONAL on (V) with full phase.
+Result F: Non-ordinary exact pairs in E require `2^{v₂(M)}≪log k=o(M)`; dyadic M alone cannot give new input. Label: PROVED (lower bound elementary with classical Pell theory, upper rel. the number-field Subspace and S-unit theorems).
 Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, E's reflected match, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
 Review: cross-model `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; A–E accepted through R5 in `7d7f5761c1251966eeff48084ee601499a3d20ee`).
 Triage: METHOD-CX (A–D supply); E is an equivalent target, not a supply or a proposed STATUS item.
@@ -470,3 +471,38 @@ For the conditional version apply §10.2 with axis `p^M` and two linear marks. T
 Here the last equality is all the real log comparison gives because **the degrees coincide**. But `N₊/N₋=ρ(1+O(p^{−M+o(M)}))` where `ρ=p² k` for `μ=p` and `ρ=p²/l` for `μ=1`. So `γρ^b=1` exactly by relative contact and small rational height. Since γ is a p-unit and `ord_p ρ=2`, necessarily `b=0`. This gives the required equality.
 
 **Scope.** The controls of §5 apply to E with the same prime and numerator restrictions. At F2 even exact matches with equal multipliers can occur without deep phases: at `h=8,p=241,M=24,A=357,B=11,k=l=23`, (15) holds in I at 25 and II at 23. Replay by `gcd(357,11)=1`, `357+11=16·23`, and reducing `1+23·241^25` and `241^23+23` mod `8·357·11` by repeated squaring; §5 checks the actual failure. The example repeats by adding any period modulo `8AB` to M, not with unbounded dyadic valuation. F1 supplies no prime-base conclusion for squares, F3 no composite-base one, F4 no restricted-line supply. The pair is an existence **target**, not supplied by §§6–10. We do not know how to force simultaneous multiplier and directional contact across such a reflection.
+
+## 12. How tall a new reflection must be
+
+**Theorem F.** In an exact sequence as in E, restrict to pairs where `hAB∤μk+ν` (the plus row does not specialize **on its own labels**). If infinitely many, eventually `μ=p`, `k=l` and
+
+    L=2^{v₂(M)} ≪_{p,h} log k = o(M).                              (21)
+
+In particular the odd part of M must tend to infinity. The screens in §11 apply unchanged. This is a restriction on where to seek a new source, not a way to rule out ordinary solutions or to construct such pairs.
+
+**Freezing even for escaping shapes.** Use §§11.1–2. In the output put `j=tf`, `v=2u/(ht²)` and order `R≤S`. Then
+
+    (hvjR−p)S=pR+j.
+
+Thus `hvjR≤2p+j`, so `v,j,R` are bounded and S is determined. This bounds `k₀,e,t,f,u,H,c,d` as well. Hence we can fix them all on subsequences; no extra compactness assumption on `A/B` is needed. We have `ab|p^M+1` by the first mark and `pk≡1 mod ab`. If `a=b=1` then `1+pk=2uAB` is already paid, so this case is excluded.
+
+**An actual unit, not just a bounded denominator.** Write `P=pd, Q=dc, J=pc`, `Δ=Q²−PJ=H(H−p²)≠0`. The conic identity and its specialization read
+
+    P a²+2Q ab+J b²=P+2Q+J=f²u.
+
+In the quadratic algebra with `z²=Δ` (including the split case), form the norm-one element
+
+    U = (P a+(Q+z)b)/(P+Q+z)
+      = ((P+Q)a+(J+Q)b+(b−a)z)/(f²u).
+
+Its scalar part `b+d(p+c)(a−b)/(f²u)` is integral: `p+c,p+d` are multiples of `fu/t`, as is `b−a` by `p b+d a=fu a'` and `p∤fu`. Now use `t²|u`. Thus U is an algebraic integer unit, by its quadratic equation. Also `f²u(U−1)∈L ℤ[z]` by `a,b≡1 mod L`. Bounded U and conjugate would bound a,b, forcing `a=b=1` eventually. This already excludes the imaginary and split cases (in the split case both coordinates are rational integer units).
+
+In the real quadratic case use the classical unit theorem: on subsequences `U=±ε^n`, with ε a fixed norm-one unit, choosing the embedding with `ε>1`, `n→+∞` (invert the generator or conjugate as necessary). Then `n≫L`: indeed `U²≡1 mod (L/2^w)` in the ring of integers for `w=v₂(f²u)` and large L. Take r the order of `ε²` modulo 4. We have `r|n`; if `ε^{2r}−1` is divisible by exactly `2^s` in that ring, `s≥2`, the exact power for `ε^{2n}−1` is `2^{s+v₂(n/r)}` by binomial expansion, proving the bound. Solving for a,b from U and its conjugate writes each as `λ ε^n+λ' ε^{−n}` with nonzero conjugate coefficients, fixed after selecting the sign (the two linear forms are independent since `P≠0`). Hence `log k≍n` by `pk=2eab+1`, proving the lower bound. Also `n≪M` by `ab|p^M+1`.
+
+**Upper bound.** Here are details to avoid needing any uniform gcd conjecture. If `n≫M` on a subsequence, take `X=ε^n, Y=p^M`, and `W=(Y+1)/a` integral. At the chosen real place expand
+
+    W = (Y+1) Σ_{i=0}^D λ^{−1}(−λ'/λ)^i X^{−1−2i} + O(p^{−3M})
+
+with a sufficiently large **fixed** D, using the coefficients for a. Apply the number-field Subspace Theorem to the vector of W and the distinct monomials displayed after distributing `Y+1`, taking the two real places and places over p. Use coordinate forms except at this real place, where the W form is replaced by the difference above. The vector is S-integral, the monomials S-units, and its log height is `O(M)`. With product-formula normalization the product of all form values in absolute value is `O((p^{−3M}(Y+1))^{1/2})`: the other W factors cost at most `(Y+1)^{1/2}` by integrality. Thus an infinite subsequence lies in a fixed proper linear subspace.
+
+A resulting nonzero linear relation would yield a **nonzero** Laurent polynomial vanishing at these `(X,Y)`, after clearing `λX+λ'/X` if W occurs: that factor does not divide `Y+1`. But by the S-unit theorem an infinite subsequence of such zeros has a fixed ratio between two distinct monomials (take a fixed minimal vanishing subsum and divide by one term). This is impossible: a nonzero Y exponent in the ratio has unbounded valuation at p, and a pure nonconstant X power is unbounded or tends to zero. This proves (21).
