@@ -65,12 +65,12 @@ a prime `ℓ | k` with `(ℓ/m) = −1` exists automatically; the coverage hypot
 `4/p = 1/k + 1/(pkf/a) + 1/(pkf/b)`. If `(m/p) = −1` then `(k/m) = −1` by Lemma A, so some prime of `k` has symbol
 `−1`. ∎
 
-**Remark (calibration on classical classes; PROVED cases only).** OPC holds at `m = 3` if `p ≡ 2 (3)` (strict) or
-`p ≡ 5 (8)` (`ℓ = 2`; `ker J₃ = {1}`); at `m = 7` if `p ≡ 1 (8)`, `(p/7) = −1` (`2 | k`, `(2/7) = 1` so `2 | L`,
-`ker J₇ = {1,2,4}`); at `m = 15` if `p ≡ 1 (16)`, `p ≡ 1 (3)`, `(p/5) = −1` (`4 | k`, `(2/15) = 1`, `ker J₁₅ = ⟨2⟩`).
-For `p ≡ 9 (16)`, `(p/3) = (p/7) = 1`, `(p/5) = −1` no fixed window is proved here (`p = 457`: `k = 118`, OPC fails at
-`m = 15` and holds at `m = 3`). These are residue-class *guarantees*; OPC can of course hold at these windows for
-primes of 𝔐 as well. CERTIFIED only (§4): every prime `p ≡ 1 (4)`, `p ≤ 10⁷`, outside 𝔐 has an OPC window `≤ 999`.
+**Remark (calibration on the classical classes; PROVED).** OPC holds at `m = 3` if `p ≡ 2 (3)` (strict), or `p ≡ 5 (8)`
+(`ℓ = 2`), or `p ≡ 2 (5)` (`ℓ = 5 | k`, `(5/3) = −1`); here `ker J₃ = {1}`. OPC holds at `m = 7` if `p ≡ 1 (8)` (so
+`2 | k`, `(2/7) = 1`, `ker J₇ = {1,2,4} ⊆ R(L)`) and either `(p/7) = −1` (strict) or `p ≡ 3 (5)` (`ℓ = 5 | k`,
+`(5/7) = −1`). Hence every prime `p ≡ 1 (4)` outside 𝔐 has an OPC window in `{3, 7}` (𝔐 is exactly `p ≡ 1 (24)`,
+`(p/5) = (p/7) = 1`). This is the classical covering, not a new result; it calibrates OPC and explains why the census
+misses of §4 all lie in 𝔐. (OPC can of course hold at these windows for primes of 𝔐 as well.)
 
 **What the budget says (Assessment).** Consider the game in which a divisor `L` of `k` is known and one further prime
 `ℓ` is known only through `(ℓ/m) = −1`, with no other promise. A hit *using `ℓ` exactly once* (`a = ℓa′`, `b = b′`, `a′b′ | L`) is
@@ -117,8 +117,8 @@ contain the one needed class without the coverage guarantee.
 The range `m ≤ (p+4)/3` is exhaustive for Type II at window `m`: `m | a+b` gives `m ≤ a+b ≤ ab+1 ≤ k+1 = (p+m)/4+1`.
 The script skips a window when `∏_{q|k}(2v_q(k)+1) < φ(m)/2`, since coverage needs `≥`.
 All-primes run (`… 10000000 999 all`, `data/z110/nova/opc_all_1e7.txt`): among the 332,180 primes `p ≡ 1 (4)`, `p ≤ 10⁷`,
-exactly the same 42 primes have no OPC window `m ≤ 999` (classes 1, 121, 169, 361, 529 mod 840: 17, 8, 6, 8, 3), in line
-with the Remark of §2; 327,418 have a strict one.
+exactly the same 42 primes have no OPC window `m ≤ 999` (classes 1, 121, 169, 361, 529 mod 840: 17, 8, 6, 8, 3), as
+the Remark of §2 requires; 327,418 have a strict one.
 
 ## 5. Falsifier table (F1–F4, `data/z58/screens/`)
 
@@ -168,6 +168,6 @@ the complete brute-force solution sets of each type for primes `5 ≤ p < 300` a
 (1559 solutions) and the divisor / next-multiple forms against existence; Prop. 2 (exchange relations, the `(s,u)`
 correspondence, and the two Type II readings) on all triples `uvw = p+u+v`, `u ≤ v`; Prop. 3 with the Pell identity;
 Lemma A for `p < 4000`, `m < 200` (including `ℓ = 2`); Lemma B at prime `m`; Lemma C for windows `m < 60` with
-`(m/p) = −1` by constructing the solution; the three proved cases of the Remark of §2 for `p < 20000`; F1 and F2.
+`(m/p) = −1` by constructing the solution; the cases of the Remark of §2 and its corollary (OPC at 3 or 7 for every non-Mordell prime) for `p < 20000`; F1 and F2.
 `z110_nova_opc.py` asserts at every OPC hit that `−1` lies in the full ratio set of `k`, and finds the least Type II
 window of every listed prime exhaustively.
