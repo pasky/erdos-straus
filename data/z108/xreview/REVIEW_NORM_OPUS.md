@@ -81,3 +81,50 @@ There is no priority problem for a BARRIER-SCOPED internal note. ScaledFrame's "
 H/CRT "unbounded" construction, but for a different object (unscaled representation length of one triple).
 
 No STOP present at any checkpoint. No provider errors.
+
+---
+
+## Addendum R2 (2026-12-15): final `28d02174b`
+
+**Reviewed:** `git diff c43b877a3 28d02174b`, which covers NORM §0 (the R2 result and scope lines), the revised §6
+"Paired input" paragraph, the new §§8–11, and the new `scripts/z108_norm_moving.py`. The R1 §§1–7 mathematics is
+unchanged apart from §6.
+
+### Verdict
+
+**ACCEPT all R2 amendments and new claims at their stated labels.** I have no MUST fixes. Verdicts by item:
+
+| item | verdict | evidence |
+|---|---|---|
+| §6 Paired-input correction (confinement only, **not** `¬ScaledFrame.At p 3 2`; no unrestricted-b claim at other labels) | **correct and needed.** The narrowing matches what §1 item 3 actually proves (`\|b\|,\|t\|≤K` at arbitrary D, all b,t only with q∈Q dividing D). | read against D/news/ct1 and ct8 |
+| §8 identity (4): payment at ℓ with `W=aA`, `r=a²`, `v=A²`, `0<s<p`, all ≍p (no H) | **PROVED. Verified symbolically.** | `norm_opus_r2_sym.py`: `(eV+t)²−y²=eF(pe+1)`, `4ℓaz=pe+1`, `s=(4ℓa²+1)/e`, `s′=(4ℓz²+1)/e`, `s/p→F/(eℓ)`, `4ℓA²/p→(F+eℓ)²/(Fe²ℓ)` all hold identically |
+| §8 local construction (e, r₀, τ, y-progression) | **verified by hand.** The local inverse is consistent with (4): I checked `y²−t²+H₀=2etV` from `4ℓaz=ep+1`. z≡0 at ℓ needs `e≡−θ⁻¹ mod ℓ²`. At 2, `4\|z`, `v₂(t)=1`. At e, `(−ℓ/e)=(e/ℓ)=+1`. The r₀∥H₀ trick makes `(−H₀/τ)=+1` attainable with τ free at r₀. Varying the next y-digit at τ makes V free mod τ. | — |
+| §9 irreducibility after composition | **verified.** By Capelli, the obstruction is `t²+2eαt−H₀` being a square in ℚ(α). The norm in t is monic and squarefree (shared roots force H₀=0; repeated roots force `α²=−C−F/e`, which is avoided for large e). The "square root polynomial plus O(1/t)" argument rules out rational-square values at large t. The forms `(Y²+H₀)²+ct²` for s, s′, (s+1)/4 hold, with `c=4e²ℓ`, `4F²/ℓ` (up to the overall factor ℓ) and `4e²ℓ(1+e)`. The `z≡±H₀ mod τ²` size argument is valid because H₀ is a unit at τ. H admissibility: total degree ≤2D₀+40 is below the T cutoff 2D₀+100; local parts are removed at T, F, e, τ; outside those, primitivity plus the degree bound give no fixed prime divisor. | `norm_opus_r2_sym.py` (forms); `norm_opus_r2_poly.py` (s, s′, (s+1)/4 are irreducible quartics; a, A irreducible quadratics at three parameter sets) |
+| §10 N at `j=A`: exactly the two divisors s,s′ | **verified.** `p²+4ℓA²=ss′` identically. `a=(y+eFA)/B` and the A formula check. p is nonconstant mod A, so constants and κ≠1 are excluded. | sym and poly replay: N(A) factors as `[4,4]` |
+| §10 at the paid s: unique reflected mark; `s∤X+R`; dual test misses | **verified.** In ℚ[y]/(s), `a²=−1/(4ℓ)`, the minimal polynomial `y²+2ty+(H₀+t²−4eℓta)` has trace −2t, and `Tr(A)=2(Ba+t)/(eF)≠0`, so `A,A²∉ℚ(a)`. | poly replay: among all 27 monomials `ℓ^h a^i A^j`, the only one with s \| 4R+1 is `(1,2,0)`; none satisfies `s\|X+R` |
+| §10 other two rows at `j=a,A` | **verified line by line.** Quadratic divisor `λj−1` ⇒ p constant mod `j−c`. At `j=a` this fails because z is linear in y there. At `j=A` it forces `c=2t/(eB)`, which exceeds `min A=t/(eB)+BH₀/(4e²ℓFt)`, giving real roots: contradiction. The whole-polynomial case at `j=a` gives `κ=e>1`. The quartic pair: the coefficient comparison gives `k=4ℓ/e∉4ℓℤ`. | sym replay confirms `A_min`, `p₄`, `p(0)/p₄` and `k=4ℓ/e`. Poly replay: the only constant-class subproducts are the whole polynomials, exactly the cases the note disposes of (`κ=e`, or the complement is a constant) |
+| §11 density-one moving-prime payment (rel. BV, Mertens, QR) | **verified by hand.** Moduli are `≤LX^.38`, with bounded multiplicity. Equal s with distinct j is incompatible because `j<s`. Equal j with distinct s costs `O(loglog X)`. Chebyshev gives an exceptional proportion `O(1/μ)=O(1/loglog X)`, so density one with no rate. The discards depend only on (s,j) and cost o(1) in μ. The row exclusion holds because u lies in a fixed class, `u≥log⁵X` via `s mod j`, s does not divide the polynomial values (`s\|4ℓj²+1` or `s\|1+64ℓ³j⁶`, both too small), and the total is `o(X/log X)`. The direct-test box count holds: middle variable `≥X^.01` in both cases, `≤2` residues, total `X^{.99+o(1)}`. | not numerically replayed (asymptotic) |
+| `scripts/z108_norm_moving.py` | **green** (and `z108_norm.py` is still green) | `p=1349401`, `a=179`, `A=103`, `s=51811`; at A the N hits are `[51811, 35144735]` |
+
+### SHOULD (R2, optional)
+
+1. **The §10 finite control is outside the §8 regime.** At `(ℓ,F,e)=(19,6650253221,47)` we have `F/(eℓ)≈7.4·10⁶≫1`
+   (the asymptotic `s/p→F/(eℓ)<1` needs `e>F/ℓ`). Also `t≡0 mod 4` (not `2τ`) and `y<0`. Say explicitly that it checks
+   only the decoder identity and the local miss pattern. My `norm_opus_r2_poly.py` gives polynomial-level controls in the
+   regime (`e>F/ℓ`, `t=2τ`).
+2. **§11:** state that `s≡3 mod 4` follows from `s≡−b mod 4ℓ` with `b≡1 mod 4`. This is used for `(−ℓ/s)=(s/ℓ)`.
+3. **§8:** the role of `F>16ℓ` is not stated. Nothing in §§8–10 appears to need more than `F>ℓ` and large e. Either
+   justify it or drop it.
+4. **§0:** triage should read "BARRIER-SCOPED (§§1–7); scoped positive (§§8–11)", as z102 does. The `Review:` line is
+   still "none". Suggested export: a WAVES `+` line for §11 (unconditional density one in a fixed AP, PROVED rel. BV) and
+   a `−` line for §§1–7. STATUS delta none (by analogy with z102 §13, which stayed out of STATUS).
+5. **R1 SHOULD 1, 2 and 4** (wording "every payment **at ℓ**", "large prime of a label", and evidence scope) were not
+   applied in R2. They are still optional.
+
+**Scope check.** Nothing in R2 claims full Type II failure, full scaled-frame failure, all V, all p, or ES. The R2 scope
+lines ("infinite integer subfamily inside each indicated progression", "relative density one in each fixed admissible
+AP") are accurate. No CLAIMED proof.
+
+**Housekeeping.** Trailing whitespace is removed from the reviewer scripts (`git diff --check 89752005d HEAD` is clean).
+Replays: `uv run --offline --no-project --with sympy python data/z108/xreview/norm_opus_r2_{sym,poly}.py` (≈1 min).
+There was no STOP and no provider errors.

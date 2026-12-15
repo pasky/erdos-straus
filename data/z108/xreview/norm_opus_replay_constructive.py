@@ -15,7 +15,7 @@ def red_n(l,theta,n,row,s):
         assert C%s==0
         assert d%l==0, ('character contradiction violated',n,row,s)
         a=vp(n,l); m=l**a; fh=n//m  # n = m f h^2
-        rest=n//m; 
+        rest=n//m;
         # f squarefree part of rest, h
         h=1
         for t in range(1,isqrt(rest)+1):
