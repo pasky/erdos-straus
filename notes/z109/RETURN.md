@@ -1,8 +1,8 @@
 ## §0
 
-Result: Power-close two-pole ratio changes across bounded multiplicative gaps require balanced factors of the second binomial (impossible if both phases tend to 1); separately, the height ceiling can be deleted at fixed algebraic or moving small edge targets.  Label: CONDITIONAL on rational truncated Vojta (V) below; §9 Laurent obstruction elementary; examples elementary (one uses Dirichlet).
-Scope: Rigidity, and hence weaker sufficient conditions for E(h,p), not existence at a prescribed prime. Only the first phase is needed for the factor theorem. §10 removes the height ceiling for nonlacunary returns at precision `p^{−j+o(j)}`, not for general positive rates.
-Review: cross-model hostile, Claude Opus ACCEPT R1 (§§0–7 at `02301bb80`, `ba322727f:data/z109/xreview/REVIEW_RETURN_OPUS.md`), conditional on (V); §6 arithmetic and §5 odd-power checks replayed, no audit of (V) or its Lean specialization. R2 (§§8–10 at `74cf600dc`) independent review pending.
+Result: Power-close two-pole ratio changes across bounded multiplicative gaps require balanced factors of the second binomial (impossible if both phases tend to 1); separately, the height ceiling can be deleted at fixed algebraic or moving small edge targets.  Label: CONDITIONAL on rational truncated Vojta (V) below; §9 Laurent obstruction elementary given (7), which needs (V); §10 square gap elementary without phase or height ceiling; examples elementary (one uses Dirichlet).
+Scope: Rigidity, and hence weaker sufficient conditions for E(h,p), not existence at a prescribed prime. Only the first phase is needed for the factor theorem. §10 removes the height ceiling for fixed delay and nonlacunary returns at precision `p^{−j+o(j)}`, not for general positive rates.
+Review: cross-model hostile, Claude Opus ACCEPT R1 (§§0–7 at `02301bb80`, `ba322727f:data/z109/xreview/REVIEW_RETURN_OPUS.md`), conditional on (V); §6 arithmetic and §5 odd-power checks replayed, no audit of (V) or its Lean specialization. R2 (§§8–10 at `74cf600dc`) ACCEPT at the stated scopes, `b81c28834:data/z109/xreview/REVIEW_RETURN_OPUS2.md`; clarifications applied.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -216,7 +216,7 @@ Thus all five polynomials are p-integral. Reduction of (8) gives `A=B=E=1` and t
 
     (A−cμY^d)(B−cλY^d)=1+c²λμY^{2d}.                          (9)
 
-Both factors have degree d. Here `λμ>0`: in this case U=A and V=B, their leading coefficients have positive product by `AB=hZ`, and the two X's have positive leading coefficients. Therefore `X₁(0)X₂(0)>0`. The coefficient `C=c²λμ` has `ord_p C=2`. The right side of (9) is irreducible over ℚ by the same argument as the odd-power test in §5 applied to `Y^{2d}+C`: the odd part of `2d` divides each factor degree by the p-valuation; the power-of-two part does too by successive square roots. If C is a rational square, `i√C` is not square in `ℚ(i)` since `√C=2r²` would contradict its odd p-order at our odd prime. This is impossible.
+Both factors have degree d. Here `λμ>0`: in this case U=A and V=B, their leading coefficients have positive product by `AB=hZ`, and the two X's have positive leading coefficients. Therefore `X₁(0)X₂(0)>0`. The coefficient `C=c²λμ` has `ord_p C=2`. The right side of (9) is irreducible over ℚ (Capelli’s binomial criterion; positivity matters, see replay 4 in `REVIEW_RETURN_OPUS2.md`) by the same argument as the odd-power test in §5 applied to `Y^{2d}+C`: the odd part of `2d` divides each factor degree by the p-valuation; the power-of-two part does too by successive square roots. If C is a rational square, `i√C` is not square in `ℚ(i)` since `√C=2r²` would contradict its odd p-order at our odd prime. This is impossible.
 
 Thus `b=0`. The polynomial `1+cY^d` is irreducible by `ord_p c=1`. In (8), coprime A and B of equal degree must both be constant. Consequently `v=X₂(0)/X₁(0)` has height `o(H)` and `k₁≤A_row+B_row=P^{o(1)}` in the original row notation. Rational spacing (or the elementary Liouville inequality at the fixed algebraic target) proves the stated equalities. This completes the height-free theorem. The p-adic integrality of polynomial coefficients was **derived**, not inferred from integrality at one value.
 
@@ -237,7 +237,7 @@ If `Δ=bA−aB≠0`, then `1≤|Δ|≤Q P^{−δ+o(1)}`. Since `AB=Q² P^{-o(1)}
     [(a+b)(bU+aV)]² − [(a+b)²P−(b−a)LΔ]²
       = 4ab[(LΔ)²+(a+b)²Ld].                                  (10)
 
-The right side is positive and `≤P^{2−2δ+o(1)}`. But the second bracket on the left has magnitude `≥P/2`, so a positive difference of integer squares here is `≫P`, impossible.
+Since `|Δ|≥1` forces `Q≥P^{δ−o(1)}`, we have `k≥P^{2δ−1−o(1)}` and `Ld≤P^{2−2δ+o(1)}`. The right side is positive and `≤P^{2−2δ+o(1)}`. But the second bracket on the left has magnitude `≥P/2`, so a positive difference of integer squares here is `≫P`, impossible.
 
 **Natural precision.** Suppose `j<s`, `s/j→1`, **only the first order j** tends to 1 profinitely, and `t₁,t₂≥η` in both two-pole rows. Without any height ceiling,
 
@@ -255,7 +255,7 @@ Pass to a subsequence where both `log k_i/H` have limits (they are bounded by §
 
 Indeed replacing the primed shares by unprimed costs `P^{−1+o(1)}` and the ratios are bounded. This polynomial is nonzero by the linear coefficient if `c≠0`, and by `a≠0` otherwise. The theorem of §8 forces `ht(v)=o(H)`. Now apply (10) to the second row with rational target v, since `s/j→1` and `|w−v|≤P^{−1+o(1)}`. Hence `w=v`; (1) gives both k's subpower. In fact `AB|Q k₂−k₁≠0`, so `A+B≪_η Q` since `k_i≤A+B` and `AB≍(A+B)²` (here Q is again `p^{s−j}`). For fixed delay this gives bounded parameters and specialization at p by the first phase. The argument works on a further subsequence of every subsequence.
 
-**Near doubling.** A consequence relevant to the dyadic mechanism of `notes/z109/INVERT.md`: if two two-pole rows with `t₁,t₂≥η` at `j,s` have **equal** ratio `v=A/B`, `s=2j+o(j)` and `j→1` profinitely, then `ht(v)=o(j)` and both k's are subpower, **without any height ceiling**. No second phase is necessary. For if `Q=A+B≥P^ε` along a subsequence, put `c₁=p^{max(2j−s,0)}, c₂=p^{max(s−2j,0)}`. Reducing the two marks modulo AB gives a positive integer
+**Near doubling.** A consequence relevant to the dyadic mechanism of `notes/z109/INVERT.md` (R1 `a5e62a4c6`): if two two-pole rows with `t₁,t₂≥η` at `j,s` have **equal** ratio `v=A/B`, `s=2j+o(j)` and `j→1` profinitely, then `ht(v)=o(j)` and both k's are subpower, **without any height ceiling**. No second phase is necessary. For if `Q=A+B≥P^ε` along a subsequence, put `c₁=p^{max(2j−s,0)}, c₂=p^{max(s−2j,0)}`. Reducing the two marks modulo AB gives a positive integer
 
     L=(c₁k₁²+c₂k₂)/(AB) ≤ P^{o(1)},   since k_i≤Q, AB≍Q².
 
