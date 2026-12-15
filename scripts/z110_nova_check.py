@@ -290,9 +290,12 @@ def main():
         return False
     nMo = 0
     for p in range(5, 20000, 4):
-        if is_prime(p) and p % 840 not in (1, 121, 169, 289, 361, 529):
-            assert any(opc(p, m) for m in (3, 7, 15)), ("Mordell", p); nMo += 1
-    print(f"primes p=1 (4) < 20000 outside the Mordell classes: {nMo}, all with an OPC window in (3,7,15)")
+        if not is_prime(p): continue
+        if p % 3 == 2 or p % 8 == 5: assert opc(p, 3), ("Remark m=3", p); nMo += 1
+        if p % 8 == 1 and jacobi(p, 7) == -1: assert opc(p, 7), ("Remark m=7", p); nMo += 1
+        if p % 16 == 1 and p % 3 == 1 and jacobi(p, 5) == -1: assert opc(p, 15), ("Remark m=15", p); nMo += 1
+    assert not opc(457, 15) and opc(457, 3)
+    print(f"Remark of section 2: {nMo} proved-case instances with p < 20000 verified")
     print(f"F1 windows at odd squares: {nF1} (no symbol -1); F2 windows at 8/11, 8/17, 8/131, 8/241: {nF2} (no OPC)")
     print(f"primes checked: {nprimes} (5 <= p < {PMAX}); with Type I: {nI}; with Type II: {nII}; solutions matched: {nsol}")
     print(f"pentagon triples checked: {npent}; RD/Pell triples checked: {nrd}")
