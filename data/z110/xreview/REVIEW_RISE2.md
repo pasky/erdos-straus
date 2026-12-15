@@ -1,6 +1,6 @@
 # REVIEW_RISE2 — narrow other-lab check of three Astra-originated remarks in `notes/z110/RISE.md`
 
-Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addendum at the end covers the delta of the same three asides, plus one further reviewer-attributed sentence, at `7256ae9ce5727263752688b216aef5eceb119510`.
+Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addenda at the end cover the same three asides and one further reviewer-attributed sentence at `7256ae9ce5727263752688b216aef5eceb119510` and at `6dc9d422cd4e9c059b80499f4f72ef995d23e772`, where the variants of the director's induction (Prop. 2.5, §5) are also covered.
 Scope: **only** these three remarks, which originate with the Astra director or the Astra reviewer and sit in a
 Claude-authored note, so they needed a check from the other lab:
 1. `RISE.md:56`, director's remark: no model of IE₁ has a Euclidean residue field at a prime (shape (E₂)).
@@ -114,3 +114,44 @@ Verdict on (a): all three remain correct.
   well defined; with a real fixed field the sign ambiguity is absorbed because `−1∈D_m`). That is not an audit of
   Prop. 3.2.
 Verdict on (b): correct; W4 recommended.
+
+## Addendum 2 — pin `6dc9d422cd4e9c059b80499f4f72ef995d23e772` (22:26–22:28 UTC, 15 Dec 2026)
+
+Scope: (a) changes since `7256ae9ce5727263752688b216aef5eceb119510` to the attributed asides audited above;
+(b) at the director's request, the places where the director's induction against (E₂) is reused or generalised:
+Prop. 2.5, the "What may be used" bullet of §5 and the §5 Remark. Latest pin in `RISE.ready`; ancestry verified,
+`git diff --check` clean. Everything else in the note (Props 2.3, 2.6, Cors 2.4, 2.7, Prop. 3.2, Lemma 5.1, scripts)
+is the author's and is **not** audited here. No review report was read.
+
+**(a) Attributed asides.**
+* Director's remark (line 57), twist remark (line 58), gluing computation: text identical to `7256ae9ce`.
+* §3.2 sentence (line 110) now reads "… cyclic 2-Sylow subgroup, the subgroup fixing i has index 2 and so equals the
+  subgroup of squares, and P is a square in `D_{4m}` (reviewer's formulation and justification)". The added
+  justification is the argument I verified in the first addendum. Correct. W4 (write `P≡1 (4)` into the sentence) is
+  still open; the hypothesis is supplied by the context.
+* §0 Review line now describes this file's three asides. Accurate.
+
+**(b) The director's induction and its variants.**
+* **Prop. 2.5 (`U⊢M ⇒ U⊢L₃′`). Correct.** Logic: M and `L₃′` are `∀E₁`; if `U⊢M` then `IE₁⊢M`; the argument shows
+  `IE₁+M⊢L₃′`, so `IE₁⊢L₃′`, and conservation returns `L₃′` to U. Only `L₃′` is transferred, as the note says; neither
+  `U+M⊢L₃′` nor the implication is claimed. Inside IE₁: at an odd prime P with −1 a nonsquare, "−a is a square mod P"
+  is bounded existential with parameter P and holds at `a=P−1`, so `LE₁` gives a least `a₀`, and `a₀≥2`. M at
+  `(a₀−1, −1)` returns a root of `a₀−1`, of −1 (excluded) or of `−(a₀−1)` (excluded by minimality, since
+  `1≤a₀−1<a₀`). So `a₀−1≡x²`, `−a₀≡y²`, `x²+y²+1≡0`. `LE₁` is available in IE₁ (IE₁ proves induction for bounded
+  universal formulas by the usual reversal, and that gives least witnesses for `E₁`). Composite n take the divisor
+  exit. The closing consequences (no formally real residue field, no sign-changing twist, four squares) lean on other
+  author results and are not covered.
+* **§5 "What may be used", variant argument. Correct.** Under (E) with −1 a nonsquare, for `0<a<P` "a is a nonsquare"
+  is equivalent to "−a is a square"; the least nonsquare a has `a−1` a square and −a a square, so
+  `−1=(a−1)+(−a)` is a sum of two squares, i.e. the field is of shape (E₁). This is a second IE₁ proof that (E₂) cannot
+  occur, consistent with the director's. The statement that such shape exclusions do not transfer to U by
+  conservation is right for the reason given in W1.
+* **§5 Remark (general form). Correct.** An existential field-language formula over `F_P` lifts to a bounded
+  existential formula on `[0,P)`: witnesses and parameters by reduced representatives, `f=0` as `f=Pq` (after moving
+  negative terms across) with q bounded by a polynomial in P, `g≠0` by a modular inverse. Induction on
+  "`x≥P` or φ(x)" is `E₁` induction with parameters, and gives φ on `[0,P)`. Hence no existentially definable proper
+  unital subring, proper valuation ring or positive cone, and no formally real residue field of finite Pythagoras
+  number (sums of at most s squares are then closed under +1). The limits are stated correctly: IE₁ only; and the
+  property cannot force a nonsquare, because in an algebraically closed field of characteristic 0 a definable set is
+  finite or cofinite, and one containing 0 and closed under +1 has a complement closed under −1, hence empty.
+Verdict on (b): all three correct. No objection.
