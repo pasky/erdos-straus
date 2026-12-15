@@ -1,0 +1,7 @@
+n=1 mod 4 <= 501 {'cert': 1575, 'factor': 13327}
+n=1 mod 4 <= 1001 {'cert': 4292, 'factor': 46222}
+law (1) instances 97686
+weakened modulus 2t, -sign: counterexamples 18070
+(★) identity ok
+Pell path ok h<4000
+primes 1 mod 4 <= 2e5: max least first-side d = 31
