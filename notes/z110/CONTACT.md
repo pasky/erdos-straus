@@ -317,7 +317,7 @@ In particular the contact test is about **relative** distance on a direction lin
 
 ### 10.1 Simultaneous construction
 
-Run §9 twice with the same `r₁,r₂,C,a_i` of §9.1. Use one multiplier prime `ℓ₊` for I and another `ℓ₋` for II. In the choice of `ℓ₋` replace `−1/p` at the two `r_i` by `−p`, and require `ℓ₋≡−p mod h`. Choose both in the same class mod 8, using `ℓ₊p≡3 mod 8` at h=4. Choose `ℓ₋>ℓ₊` not 1 mod `ℓ₊`, by Dirichlet. Both satisfy the same reciprocity sign at `r₁`, since p and its inverse have the same character. Neither `r_i` divides either `ℓ_±−1`. Use separate T, λ, d, s for the two primes.
+Run §9 twice with the same `r₁,r₂,C,a_i` of §9.1. Use one multiplier prime `ℓ₊` for I and another `ℓ₋` for II. In the choice of `ℓ₋` replace `−1/p` at the two `r_i` by `−p`, and require `ℓ₋≡−p mod h`. Choose both in the same class mod 8, using `ℓ₊p≡3 mod 8` at h=4. Choose `ℓ₋>ℓ₊` not 1 mod `ℓ₊`, also imposing `ℓ₋≡ℓ₊ mod 2^{1+v₂(ℓ₊−1)}` by Dirichlet. This extra condition is compatible with their common mod-8 class and ensures the periods `ℓ₊−1,ℓ₋−1` have the same 2-adic valuation even in the class 1 mod 8. Both satisfy the same reciprocity sign at `r₁`, since p and its inverse have the same character. Neither `r_i` divides either `ℓ_±−1`. Use separate T, λ, d, s for the two primes.
 
 For II make (12) read `−H/B₀≡1/p mod ℓ₋^{s+1}` by prescribing `r₁^U≡−1−λ/p mod ℓ₋^{T+s+1}`. This is possible by §9.1. The two sets of U conditions are compatible: each requires the residue `(ℓ−1)/2 mod ℓ−1` and a further condition modulo a power of its own ℓ. The two halves agree modulo the gcd of the periods `ℓ₊−1,ℓ₋−1` because the periods have the same 2-adic valuation. Neither prime divides the other's period. Both V conditions are divisibility requirements. This retains progressions and density in (11). The reverse lifts in II use `λ^z≡−p mod QB₀`, `z≡1 mod C`, by the same argument as (13), now with `v_{r_i}(λ^C−1)=v_{r_i}((−p)^C−1)=a_i`.
 
@@ -371,7 +371,7 @@ Now `z≤hC d_x` gives `C≫B`. But `C d_x d_y≪A/B` by (17) and `xy≫AB`, so 
 
 Thus `A≪B²+A/B`, so `A≍B²` and `d_y,T₁,T₂` are bounded. Fix all of `T₁,T₂,d_x,d_y,D,w`. Then `T₂/T₁=lim z/B=hD d_x/α`. This is impossible since
 
-    0=A(hD d_x T₁−α T₂)=α B T₂+β d_x(hD d_y z−αw)>0
+    0=A(hD d_x T₁−α T₂)=α B T₂+β d_x(hD d_x d_y z−αw)>0
 
 for sufficiently large B. Hence A is bounded without any comparability hypothesis. With the arithmetic data fixed on a subsequence, `M→0` profinitely makes each `P_i≡p mod hAB` eventually. Specialization of (15) at p now gives E(h,p), completing D.
 
