@@ -1,6 +1,6 @@
 # REVIEW_RISE2 — narrow other-lab check of three Astra-originated remarks in `notes/z110/RISE.md`
 
-Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified).
+Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addendum at the end covers the delta of the same three asides, plus one further reviewer-attributed sentence, at `7256ae9ce5727263752688b216aef5eceb119510`.
 Scope: **only** these three remarks, which originate with the Astra director or the Astra reviewer and sit in a
 Claude-authored note, so they needed a check from the other lab:
 1. `RISE.md:56`, director's remark: no model of IE₁ has a Euclidean residue field at a prime (shape (E₂)).
@@ -75,3 +75,42 @@ I recomputed everything from the multiplication table, by hand and then with exa
 Independent: all three remarks by hand; item 3 also by my own exact computation. Used but not re-proved here:
 Theorem 2.1 and Prop. 2.2 of the pin (logic of the cited steps only), QUAD §3 (audited separately), z83 §10.
 Not covered: everything else in RISE.md, its scripts and data, Lean, literature.
+
+## Addendum — delta to `7256ae9ce5727263752688b216aef5eceb119510` (21:53–21:55 UTC, 15 Dec 2026)
+
+Scope: only (a) changes to the three asides reviewed above between `d4ac4691b8ae3317a2511b175201b69fac93c1aa` and
+`7256ae9ce5727263752688b216aef5eceb119510` (latest pin in `RISE.ready`; ancestry verified, `git diff --check` clean),
+and (b) one new sentence attributed to the Astra reviewer in §3.2, checked at the director's request. To locate (b) I
+read the reviewer's short notice `ISSUE-RRISE-2152.archive`, as directed; I read no review report. Proposition 3.2
+itself and everything else new in the note are the author's and are **not** audited here.
+
+**(a) The three asides.**
+* Director's remark (now line 57): reworded to "this argument does not automatically transfer to U". This adopts W1.
+  Still correct.
+* Reviewer's twist remark (now line 58): text identical. Its dependencies, Prop. 2.2 and its proof, are unchanged.
+  The author's new sentence after Prop. 2.2 (two squareclasses ⇒ the twist is a case of (E₂)) is not part of the aside
+  and not reviewed.
+* Reviewer's gluing computation (now line 82): one sentence added, "The lattices have rank 4+2=6". True (O has rank 4,
+  `diag(εP,εP)` rank 2). Lemma 3.1 gained a parenthetical about Azumaya-ness at 2, marked "not used below"; the Gram
+  matrices are unchanged. W3 (state the form `trd(x ȳ)` explicitly) was not adopted and still stands as a suggestion.
+Verdict on (a): all three remain correct.
+
+**(b) New sentence, §3.2 last bullet (line 94): "Under (E) with −1 a nonsquare, `D_{4m}` is finite abelian with cyclic
+2-Sylow subgroup and P is a square in `D_{4m}` (reviewer's formulation)." Correct, given Prop. 3.2 and `P≡1 (4)`.**
+* P is infinite here (an ordinary prime `≡1 (4)` has a root of −1), so `F_P` has characteristic 0 and `D_{4m}` is the
+  Galois group of `F_P(ζ_{4m})/F_P`, a subgroup of `(ℤ/4m)^×`.
+* Cyclic 2-Sylow: quadratic subextensions of `F_P(ζ_{4m})/F_P` correspond to subgroups of `F_P^×/F_P^{×2}`, which has
+  order 2 under (E) with −1 a nonsquare. So `D_{4m}` has exactly one character of order 2, namely the one cutting out
+  `F_P(i)`, and its 2-Sylow subgroup is cyclic and nontrivial.
+* In a finite abelian group with cyclic nontrivial 2-Sylow subgroup the unique subgroup of index 2 is the subgroup of
+  squares. Hence the elements of `D_{4m}` fixing i, which are those `≡1 (4)`, are exactly the squares.
+* Prop. 3.2 (first statement, modulus 4m) puts `P mod 4m` in `D_{4m}`, and `P≡1 (4)` puts it in the subgroup fixing i.
+  So P is a square in `D_{4m}`.
+* **W4 (wording).** The sentence needs `P≡1 (4)`. It is implied by the context (the shapes of §2 are for primes
+  `≡1 (4)`), but for `P≡3 (4)` with two squareclasses the statement is false (P would not fix i), so the hypothesis
+  should be written into the sentence.
+* Dependency: the first statement of Prop. 3.2, an author claim under the main reviewer's audit. I only checked that
+  its proof outline is consistent with QUAD §§2 and 4 as I audited them (the map from the fixed order into `F_P` is
+  well defined; with a real fixed field the sign ambiguity is absorbed because `−1∈D_m`). That is not an audit of
+  Prop. 3.2.
+Verdict on (b): correct; W4 recommended.
