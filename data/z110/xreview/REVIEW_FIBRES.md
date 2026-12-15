@@ -229,3 +229,29 @@ Independent re-derivation of every step of §6 and of the changed sentences. No 
 extensions of `ℚ₂`. Still no ES or nonsquare-existence decision, no contradiction found or claimed, and no new
 mathematics originated by the reviewer (the connectedness remark is a one-line observation about the author's algebra).
 Later changes to FIBRES are not covered.
+
+---
+
+## 8. Addendum — final pin `8ff5c523bab9af8f3c5df5033d1fd472fb37ecbe` (audit 22:03–22:05 UTC)
+
+**Verdict: ACCEPT (proof audit) rel. the same inputs. No MUST-fix, no new SHOULD.** This is the final reviewed pin and
+supersedes §7 as the coverage endpoint. Ancestry `859cf02ea → 8ff5c523b` verified; the diff is four changed lines in
+`notes/z110/FIBRES.md` only; `git diff --check` clean. All four changes were read in a word-level diff:
+
+1. **§0 Result** gains "There is a cyclotomic constraint at every other odd prime, yielding the same conjugacy for abelian
+   images if `q₂≠1` (§6)." Accurate summary of (6) and its corollary as audited in §7.2–7.3; no overstatement.
+2. **§4** moves "Thus P has an m-th root modulo q" back next to the construction of the component. Reorder only; the
+   cosmetic point from §7.1 is resolved.
+3. **§6 malnormality (S8)**: now cites the Herfort–Ribes intersection theorem and states "here we do use `G=H*⟨τ⟩` of
+   QUAD §11". Resolved; the dependency is now explicit.
+4. **§6 divisors of `P^m+1` (S9)**: "possibly disconnected … componentwise" is replaced by connectedness from the dyadic
+   fibre. Correct: each connected factor is finite étale of positive constant rank over the connected base, so it has a
+   nonzero fibre over `ℚ₂`, and the total fibre `ℚ₂[T]/(T^N+1)=ℚ₂(ζ_{2N})` is a field, leaving one factor. The §5
+   kernel/norm argument then applies verbatim. Resolved.
+
+**Open item carried forward (not the author's to fix):** S6. I have not opened `REVIEW_QUAD{,2}.md`, so their coverage of
+QUAD §§10–11 at `fb32767b7` is unverified by me; the orchestrator should confirm it before export.
+
+**Cumulative status at `8ff5c523b`:** FIBRES §§0–6 audited across four pins (`d5ebfc9a0`, `58eb75d79`, `859cf02ea`,
+`8ff5c523b`), each as a diff against the previous one after a full first read. S1–S5 and S7–S9 resolved; S6 as above.
+No ES or nonsquare-existence decision, no contradiction found or claimed. Later changes to FIBRES are not covered.
