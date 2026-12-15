@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 10 | `1b133b62df41ced88c48d2906d737b194e5be339` | cumulative `notes/z110/QUAD.md` §§0–17 (whole diff from base; from pin 9: §0, (F)/(I) now cited from z110 `FIBRES.md` §§1–4 at `58eb75d79`, small clarifications in §14, new §§16–17; no scripts or data) | **ACCEPT the QUAD-internal arguments**; §§14–17 are PROVED only **relative to FIBRES §§1–4 at `58eb75d79`** (read, mechanism of part 1 checked, part 2 depends on BRAUER §3 which I did not read; **not audited here**) and to §§10–11/BRAUER |
 | 9 | `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` | cumulative `notes/z110/QUAD.md` §§0–15 (whole diff from base; from pin 8: §0, clarifications in §§10–13, new §§14–15; no scripts or data) | **ACCEPT**: §14 formula (14) with `f = 1`, the unit corollary and the `m = ±2^j` case of §15 PROVED rel. §§10–11 (hence rel. BRAUER at `03abc1e43`); everything using (F) or (I) is CONDITIONAL on them, as labelled; v1, v2, v4 of pin 8 applied |
 | 8 | `fb32767b72baea24abf4a215f347cb67c0488694` | cumulative `notes/z110/QUAD.md` §§0–13 (whole diff from base; from pin 7: §0, one Scope sentence in §8, new §§10–13; no scripts or data) | **ACCEPT** §§10–13 as PROVED **relative to** z110 `BRAUER.md` §§1–2,6–7 at `03abc1e43` and `HOLZER.md` §3 at `467966872` (read for applicability, **not audited here**) and standard pro-2 / Brauer-group inputs; requests v1–v4 (labelling/scope), none blocking |
 | 7 | `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base; from pin 6: §0 review line, one sentence in §6, §8 prime-input paragraph; no scripts or data) | **ACCEPT** (c1 fixed: padded smooth modulus is the primary Chang citation; no mathematical change; no open requests) |
@@ -17,9 +18,54 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all nine. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all ten. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 10 (`1b133b62d`) — (F), (I) imported from FIBRES; §16 four squareclasses; §17 near powers
+
+**What changed.** (F) and (I) of §14 are no longer hypotheses of the note: they are cited from the director's z110 note
+`FIBRES.md` §§1–4 at `58eb75d797083d50430307665a821af18655bf6d` (Theorem part 2 for (F) at ordinary odd q; part 1,
+"`Pic(B)/2 = 0` on every 2-cover of `Spec A`", for (I)). New §16: for `x ≡ 2 (4)`, `y ≡ 1 (4)`, `x, y > 0`,
+`d = Py²−x² > 0`, the classes `1, −1, 2, −2` are distinct modulo d, and if `(x,y) = 1` then d is not a sum of two squares
+over K; in particular every even coordinate of a three-square representation of P is divisible by 4. New §17: `P = x^k+c`
+(`k = 2^j ≥ 2`, c ordinary nonzero) forces `1−c` to be an ordinary k-th power.
+
+**Circularity.** FIBRES (its own input list) uses QUAD only at `fb32767b7` §§3–4, 10–11; QUAD §§10–11 do not use §§14–17.
+No circularity. ✓
+
+**What I checked in FIBRES (read §§0–4; this is not an audit).** Part 1: `H²_ét(Spec A, 𝔽₂)` is detected at the real
+closure (Kummer + Gabber, Merkurjev at `H_P`, pole filling, BRAUER §7); comparison of continuous cohomology of G with étale
+cohomology is an isomorphism through degree 2 for finite 2-primary coefficients (dévissage with injectivity in degree 3 on
+trivial coefficients, which holds because restriction to the real `C₂` detects `H^{≥2}` of `C₂ * ℤ₂ * ℤ₂`); Shapiro gives
+`H²_ét(Y,𝔽₂) = H²(U′,𝔽₂)`, detected on real points of Y, where the Kummer image of `Pic(B)/2` dies. I find this mechanism
+sound; it also answers my own earlier objection (W1) that an injection `H²(U) ↪ H²_ét` would not suffice — the argument
+proves an isomorphism. Part 2 uses the "functional" of BRAUER §3 and the detected sign; I did not read BRAUER §§3–5 and
+have no opinion beyond the statement. FIBRES' own §0 at this SHA still says "independent audit pending"; QUAD cites a
+review at `43f6a7dfe`, which I have not seen.
+
+**Verification of QUAD §§16–17 given (F), (I).**
+* (I) at `N = 2`: `S₊[Z]/(Z²+P) = S₊[i]` is a 2-cover of `Spec A`, so part 1 applies. ✓
+* §16: a root of `−1` mod d gives a root of `−P` modulo `(α)`, `α = x+yv` (multiply by v; `d = −αᾱ`); §15 with `N = 2`,
+  `f = J = 1` and `(α)` as the moving ideal (its norm is 2-adically an odd unit) gives `odd(b₊) ≡ e₊ (4)`, but
+  `b₊ = x₂+y₂ ≡ 3 (4)` and `e₊ = +1`. ✓ `d ≡ 5 (8)` and the supplements give the other two classes. ✓ Sum of two squares:
+  `dw² = g²(a²+b²)`, `d₀ = d/g²`, `−1` square mod `d₀`; `(α, ᾱ) = 1` for coprime x, y (2 and v are units of `S₊`);
+  `(α) = (α,d₀)(α,g)²` locally; §15 with `J = (α,g)`. ✓ Three squares: `y = 1`. ✓
+* §17: D is the Kurosh factor of the identity double coset in the stabilizer of the root `t = 1`; the character supported
+  on it sees exactly one dyadic point and one real point (the positive root, by `χ_t`), vanishes over P; under (F) only the
+  Frobenius-fixed identity coset contributes at ordinary q; reciprocity gives `odd(x₂−1) = e∏q^{j_q}`, so `x₂ = b` is an
+  ordinary integer with `b^k = 1−c`, `sign(b−1) = e`. ✓
+
+**Reviewer observation on §16 (numerics, scratch `three.py`; ordinary arithmetic only).** Every one of the 556 primes
+`p ≡ 1 (8)` below 20000 has a representation `p = o²+e₁²+e₂²` with `e₁ ≡ e₂ ≡ 2 (4)`. So §16 says that an all-squares
+prime of a U-model violates a statement that is (apparently) true of every ordinary prime `≡ 1 (8)`; the statement "every
+prime `≡ 1 (8)` has such a representation" is `∀E₁`. If it were provable in IE₁, all-squares primes would be excluded in U.
+I know of no such proof (the classical three-squares theorem uses Dirichlet's theorem); the note claims none. This is the
+sharpest test produced so far and should be stated as such; it is not a decision.
+
+**Verdict on pin 10: ACCEPT (relative).** §§16–17 and the unconditional forms of §§14–15 are PROVED relative to FIBRES
+§§1–4 (`58eb75d79`), BRAUER §§1–2,6–7 (`03abc1e43`) and HOLZER §3, none of which I audited. Before any promotion these
+z110 inputs need their own accepted reviews at exactly these SHAs.
 
 ## Pin 9 (`7d2e2585b`) — §§14–15: the two dyadic branches of norm generators over `A[√P]`
 
