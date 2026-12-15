@@ -3,7 +3,7 @@
 ## §0
 Result: Source map with the exact quantifiers of the four family-385 manuscripts at openai/math `d8a83e95f278…`, two independent finite replays, and a static scan of the advertised Lean closure for Beal and FLT. The screen found no ES transfer and no improved z99 ENDPOINT cutoff.            Label: Assessment (audit and screen); CERTIFIED for the two finite replays (single own engines; the exact scope is in §3); PROVED only for the elementary divisibility-monotonicity remark in §4.1.
 Scope: Reading, static inspection and two finite replays. We did not build Lean, did not run Comparator and did not execute any external code. No referee verdict is given on any height inequality. The final scope of the ES side is exactly what follows. (i) Within the stated placements, the family-385 inequalities do not yield any contradiction we could derive for z99 ENDPOINT. (ii) Inside ENDPOINT's present chain, any explicit abc pair (K,δ) with 5000δ<1 gives the cutoff exponent 500/(1−5000δ) (§5.1). (iii) Nothing is claimed about other methods, other covers, optimal local rates, or whether ES failures carry powerful structure. ES is open.
-Review: cross-model hostile review by Astra, `data/z108/xreview/REVIEW_FAMILY_ASTRA.md` (commit 33c3bcd01). Its verdicts were REVISE on 3c766e62a, ACCEPT of the finite results on 169cfd73d, and MUST FIX on the source map and §7. This revision applies every MUST (§6). The earlier exponent and budget arguments (old §7) were removed.
+Review: cross-model hostile review by Astra, `data/z108/xreview/REVIEW_FAMILY_ASTRA.md` (commit 33c3bcd01). Its verdicts were REVISE on 3c766e62a, ACCEPT of the finite results on 169cfd73d, and MUST FIX on the source map and §7. This revision applies every MUST (§6). The earlier exponent and budget arguments (old §7) were removed. Final scoped PASS at 7a790e8b5 in 91aa78eb5; independent finite replays as specified in the report, not independent height proofs.
 Triage: NULL
 STATUS delta: none. No FRONTIER promotion. Suggested WAVES wording: "No ES transfer or improved endpoint cutoff found in this screen (family 385 audit; Beal 2^57 search and EMW low-end table replayed)."
 
@@ -49,7 +49,7 @@ references below (B:, E:, H:, A:) are to the four `build/main.tex` files.
 **(E) "The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions".** Here P(m) is the product of the **simple**
 primes, p‖m.
 * Thm 1.1 (E:238–245): if n>d>0 and n−d, n, n+d are all powerful (1 counts as powerful), then d ≥ 3.
-* Thm 1.2 (E:283–305), with β=1−3/√10 and χ=5/3−√(5/2). (i) For a powerful triple n−d, n, n+d with n>d>0, d > n^β/52.
+* Thm 1.2 (E:257–274), with β=1−3/√10 and χ=5/3−√(5/2). (i) For a powerful triple n−d, n, n+d with n>d>0, d > n^β/52.
   (ii) For every integer N ≥ 2, P(N−1)P(N)P(N+1) > N^χ/1173 and P(N)P(N²−1) > N^χ/2345.
 * Thm A:progression (E:13015–13033). For coprime integers N>D>0 and either frequency interval:
   A log N + A₀ log(W_*(N)/N) < C₂(N,D) + Y log P(N) + (R/2) log P(N²−D²) + (5R/6) log D.
@@ -61,7 +61,7 @@ primes, p‖m.
   and 15 (d=2). For each pair a prime p‖n−d is recorded.
 * Cor A:wieferich (E:14198ff; manuscript claim): for every integer a ≥ 2 and real X ≥ 2, the number of odd non-Wieferich primes to base a
   up to X exceeds 0.119·log X/log a − 11. We make no novelty or priority inference.
-* The first-order lift (E:§1.3) is the arithmetic analogue of the derivative in Mason–Stothers. At unramified places with integral
+* The first-order lift (E:424ff, §1.2) is the arithmetic analogue of the derivative in Mason–Stothers. At unramified places with integral
   orders, an order-≥2 contact retains a positive first-order valuation and a simple one does not (cf. H:316–338). Ramified
   places can give negative contributions.
 
@@ -72,7 +72,7 @@ primes, p‖m.
   may carry more than half the total mass. Conclusion: Σ_v n_v(G_v − w_v h(α_v)) ≤ ∫a h(P) dR + ½(C_P+D_P).
 * Thm 3.3 (H:1580–1595). If every mark is nonrational, the stability condition may be dropped. The weights must still be nonnegative and finitely
   supported, and h(α_v) is replaced by max{h(α_v), −B/2}.
-* Thm 1 (opening; H:300–314), for x ∈ ℚ̄∖ℚ: Σ n_v b₂(c_v,d_v) < 2h₂(x) − 0.8588. Elementary remark (checked here, as the
+* Thm 1.1 (opening; H:300–314), for x ∈ ℚ̄∖ℚ: Σ n_v b₂(c_v,d_v) < 2h₂(x) − 0.8588. Elementary remark (checked here, as the
   review suggested). b₂(c,d) ≤ (2√2−2)c: for d ≤ 2c/3, b₂ = d; otherwise use d(2c−d) ≤ c². Also Σ n_v c_v ≤ 2h₂. So the opening
   bound follows from the product formula once h₂(x) > 0.8588/(6−4√2) ≈ 2.503. This says nothing about the weighted Thm E.
 
@@ -140,7 +140,7 @@ over ES families. It has no C-even, numerator-8 or composite implication. It doe
 ### 4.3 F1–F4 (OPERATIONS numbering)
 | screen | outcome |
 |---|---|
-| F1 odd squares | the 385 statements are unconditional and true at m², so any non-square input would have to come from a step that is not supplied |
+| F1 odd squares | assuming the manuscript statements where their hypotheses hold, the bounds alone do not pick out nonsquare inputs |
 | F2 C-even / numerator-8 sub-line | the 385 statements are numerator-blind; no step names where 4 enters |
 | F3 composites | not tested; the §4.2 sample consists of primes only |
 | F4 known zeros | §4.2 samples the 14 (★) prime zeros, descriptively |
@@ -156,12 +156,11 @@ no ceiling when 5000δ ≥ 1. It is **not** a necessary threshold for any method
 
 ### 5.2 One EMW placement, with its size hypotheses
 In A:progression, A₀ log(W_*(N)/N) ≤ 1.801·A₀ log N, so the left side is ≤ g·log N with g=A+1.801A₀ (0.4810 at b=√3, 0.4896
-at b_*). The right-side terms are nonnegative and C₂>0, so a **violation** requires both of the following:
+at b_*). The right-side terms are nonnegative and C₂>0, so a **hypothetical violation** requires (decimal exponents approximate) both of the following:
 * D < N^{6g/(5R)}, with exponent 0.1428 (√3) or 0.1393 (b_*);
 * P(N+D) ≤ 2P(N²−D²) < 2N^{2g/R}, with exponent 0.2380 or 0.2322. Since gcd(N,D)=1, the neighbours share at most a factor 2.
 
-Applied to an ENDPOINT relation placed with the deep r-power in the centre N, both conditions must be met by the actual data. The box
-conditions neither force nor preclude a small simple part of the auxiliary neighbour. The review's Q1 example shows small values
+For this placement to contradict the claimed inequality with the deep r-power in the centre N, both conditions would have to be met. At finite levels, even the auxiliary neighbour's simple part varies. The review's Q1 example shows small values
 occur: (r,k,p,q,a,b,c,d,e)=(7,3,160,1,3,206,1,29,209) gives centre pma²+q = 167041 = 7³·487, step D=q=1, N−D=167040, and auxiliary
 N+D = 167042 = 2·17⁴, whose simple part is 2. All of this is checked in `scripts/z108_family_budget.py`. We draw **no** inference about large levels.
 

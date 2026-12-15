@@ -3,7 +3,7 @@ Result: Fix any sufficiently large prime ℓ≡7 mod 12. Under Schinzel H, at le
 Scope: Ordinary primes, both primitive roots. The prime ℓ and its limiting digit are chosen **before** the bound. This rules out a bound depending only on ℓ, not the unrestricted signed selection or ES. No assumption of full Type II failure; no counterexample to ES.
 Result (R2): Without the prescribed late offset of §5, a quadratic substitution into the same branch forces an actual moving payment identically. Under H the two factors of W can both be prime, the N row pays at a moving prime j and the other two rows fail at both primes. Label: PROVED (polynomial identities and construction relative to the elementary inputs in §8); CONDITIONAL on Schinzel H (simultaneous prime specializations); finite check EVIDENCE
 Scope (R2): An infinite integer subfamily inside each indicated progression, not the whole progression. Separately §11 forces such a moving-prime hit with the four indicated Type II misses on relative density one in each fixed admissible AP. Label: PROVED relative to Bombieri–Vinogradov, PNT/Mertens in fixed progressions and QR. No claim of full Type II failure or full scaled-frame failure.
-Review: none
+Review: cross-model `data/z108/xreview/REVIEW_NORM_OPUS.md` (3a540d3f5 on c43b877a3, R2 addendum 4a780cb8d on 28d02174b; ACCEPT at the stated labels).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
