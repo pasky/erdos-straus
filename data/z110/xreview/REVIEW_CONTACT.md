@@ -18,6 +18,12 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 | `869c9bdec90e71b7932306f45b8b43a21319dca1` (R5b) | S14 applied: §0 Result E wording and one paragraph in §11.2 (`μ=1` positive branch empty under (20)); diff checked, embedded replays green | ACCEPT; nothing open |
 | `8d25efda8dc7e0b4b062d2a0b74582d946961af4` (R6) | §0 Result F; new §12 Theorem F (pinned 22:57 UTC, ten minutes before the author's deadline) | ACCEPT: lower bound PROVED (elementary + Pell units), upper bound PROVED rel. number-field Subspace and S-unit theorems; no MUST; S15–S16 wording |
 
+**Final coverage.** `CONTACT.done` names `8d25efda8dc7e0b4b062d2a0b74582d946961af4` (R6); it is the tip of
+`side-agent/z110-contact` (checked 23:05 UTC, no later commit), and every line of that version of the note has been read
+in the successive diffs below. Final verdict: **ACCEPT A–F at the stated labels and scopes; no MUST open.** Open wording
+items for the export (non-blocking): S15, S16 (§5 below), and the note's §0 `Review:` pointer, which still cites
+`7d7f5761c` "A–E through R5" — Theorem F and R5a/R5b/R6 are covered by this report, not by that commit.
+
 Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9 → b387ba29b → 869c9bdec → 8d25efda8` verified with `git merge-base --is-ancestor`.
 The full scoped diff `8167c131b..8d25efda8` is the single file `notes/z110/CONTACT.md` (508 lines; no scripts, no data);
 `git diff --check` clean at every pin.
