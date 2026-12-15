@@ -39,7 +39,7 @@ FRONTIER §4.18 and the z83–z84 sub-items; `data/z84/xreview/REVIEW_IE1_ALGO_O
 * **Positivity.**
   * Definite case: the Gram of §3 (`4t>0`, `det B=nd>0`, `[nd]`) and the binary `[[g,z],[z,(1+z²)/g]]` in §4 pass the open
     positivity guard directly.
-  * Indefinite case: `S = PᵀPᵀ`-style diagonal pullback `Pᵀ|D|P` over `Frac R`. It is positive definite in the ordered
+  * Indefinite case: `S = Pᵀ|D|P` is the pullback of the absolute-valued diagonal form, taken over `Frac R`. It is positive definite in the ordered
     field, and Sylvester inertia holds there. Clearing denominators uses one `c∈R⁺`. Lovász and size conditions are
     scale-invariant. `∏b_i = det S = |det A| = 1`.
 * **Bases.**
