@@ -2,7 +2,7 @@
 
 ## 0. Checkpoint
 
-Result: In U the genus certificate at `d` forces `−t` nonsquare at `n`, hence ES at an odd prime supplies a quadratic nonresidue; rank five also forces `t` nonsquare under either of two local norm tests.            Label: PROVED rel. z83–84, z108 and van der Blij as specified below.
+Result: U proves K by rank-four gluing: the genus certificate at `d` forces both `t` and `−t` nonsquare at `n≡1 (4)`, hence ES at an odd prime supplies a quadratic nonresidue.            Label: PROVED rel. z83–84, z108 and van der Blij as specified below.
 Scope: Signed discretely ordered rings satisfying U; no decision of ES in ℕ, its provability in IE₁ or unconditional nonresidue existence in U. No priority claim.
 Review: none
 Triage: TARGET
@@ -30,9 +30,7 @@ Work in an arbitrary signed model R of U. Take positive `n,d,t,u`, n and d odd, 
 Then `(n,t)=1` too. Write `g=(n,d)`, `N=n/g`, `D=d/g`. The following tests have universal bounded-witness syntax (in fact they forbid finite open diagrams):
 
 * **Rank three:** `−t` is not square modulo `n`.
-* **Rank five:** For `n≡1 (4)`, `t` is not square modulo `n` if **any** of `D,−D` is a sum of two squares modulo `N`, or **any** of `N,−N` is a sum of two squares modulo `D`.
-
-In particular the latter is `COMPLEX` §2.1's K under a supplied local binary norm, not full K. Residue equalities here include modulus 1 in the usual vacuous sense. For syntax one can supply the gcd with a Bézout row and divisibility witnesses, all the roots or norm coordinates, and all quotient and parity witnesses as universally quantified purported data. A universal open exclusion needs no existential output.
+* **Rank four (§6, superseding §4):** For `n≡1 (4)`, `t` is not square modulo `n`. No binary norm hypothesis. This is full K of `COMPLEX` §2.1 (the harmless extension to `n=1` says that even (G) is impossible there). Residue equalities here include modulus 1 in the usual vacuous sense. For syntax one can supply the gcd with a Bézout row and divisibility witnesses, all the roots or norm coordinates, and all quotient and parity witnesses as universally quantified purported data. A universal open exclusion needs no existential output.
 
 ## 2. Passing an ordinary signature test through U
 
@@ -78,7 +76,9 @@ Now `(u,0,1)` in the **old** coordinates is characteristic there: the residues o
 
 contradicting signature 3 by §2. This proves the first assertion.
 
-## 4. The positive letter
+## 4. First approach to the positive letter (superseded by §6)
+
+Here impose the extra hypothesis that **any** of `D,−D` is a sum of two squares modulo `N`, or **any** of `N,−N` is a sum of two squares modulo `D`. Only the gcd normalization will be needed for §6.
 
 Assume `n≡1 (4)` and suppose `t` is square modulo n instead. Then `−1` is square modulo g, by dividing the roots of `−t` and `t` there (t is a unit). This forces `g≡1 (4)`: for a root z take the positive unimodular binary Gram `[[g,z],[z,(1+z²)/g]]`. In the ordinary basis of §2 a positive unimodular binary lattice represents 1, by ordinary two-dimensional reduction (for a reduced basis with first square a and second ≥a, determinant ≥3a²/4). A norm-one vector and its perpendicular give an integral orthonormal basis by Bézout and unimodularity. Thus g is a sum of two squares and odd. Normalize by g exactly as in §3, retaining `n≡1 (4)` and `d≡3 (4)`. Choose `ε=+1` for the supplied norm modulo `m=n` and `ε=−1` for one modulo `m=d`; let `l` be the other modulus. Thus `ml=nd`. Choose `δ∈{1,−1}` and a,b such that
 
@@ -114,4 +114,41 @@ By `COMPLEX` §§2–2.1, at an odd `n>1`, `n≡1 (4)`, an ES solution supplies 
 
 A countermodel strategy is therefore to build a U-model with one odd prime having every unit a square. The `COMPLEX` §3 all-squares construction over its weaker base is not such a model. Conversely a U proof of ES would in particular settle existence of a nonsquare at every odd prime in U. One cannot apply that implication to an arbitrary IE₁ consequence by conservation of the no-root search; one uses conservation of **ES itself**.
 
-No computational input. To replay the proof check the pairings in §§3–4 and the two characteristic squares modulo 8; §2 is the only passage from an ordinary lattice theorem.
+## 6. R2: full K, with no supplied norm
+
+**Theorem (PROVED, same inputs).** Assume (G), `n≡1 (4)` and a purported square root of t modulo n. Use the first paragraph of the proof in §4 to cancel `(n,d)` and keep both classes. This normalization used **no** binary norm hypothesis. Reuse lower-case letters, so `(n,d)=1`, `d≡3 (4)` and `n+d=4tu`. By inverting the two roots choose h,k with
+
+```
+                  th² ≡ 1 (n),          tk² ≡ −1 (d).
+```
+
+This works because t is a unit at both moduli. Take the symmetric Gram matrix
+
+```
+                     [ n   0     0    0 ]
+                A =  [ 0  −d     0    0 ]
+                     [ 0   0   −nt   −n ]
+                     [ 0   0    −n  −4u ].
+```
+
+The last block has determinant `n(4tu−n)=nd` and is negative definite. Thus `det A=−(nd)²`, with signature `−2`. The point of this block is that it already absorbs **all** of t, even when t is even. Indeed `e₃` and `v=t e₄−e₃` are perpendicular with respective squares `−nt,−dt`, and `e₄=(e₃+v)/t`. No root or local hypothesis at a prime of t is needed.
+
+Pass to the basis
+
+```
+               X=(e₁+h e₃)/n,   Y=(e₂+k v)/d,   e₃, e₄.
+```
+
+Its change determinant is `1/(nd)`. The first two vectors are orthogonal with integral squares `(1−th²)/n` and `−(1+tk²)/d`. Their pairings with `e₃,e₄` are `(-ht,−h)` and `(0,−k)`, respectively, since `Av=−d e₄`. Thus the new Gram is integral and unimodular. The old lattice is contained in the new one and `nd` times the new is contained in the old.
+
+The vector `w=(1,1,0,t)` in the old coordinates is characteristic: its pairing row `(n,−d,−nt,−4ut)` agrees modulo 2 with the diagonal of A. As in §3 this persists by oddness of `nd`. But
+
+```
+              A[w] = n−d−4ut² ≡ n−d−4ut = −2d ≡ 2 (8)
+```
+
+contradicts signature `−2` by §2. This proves K. The supplied norms in §4 were artifacts of the first gluing, not additional information required for this exclusion.
+
+**Scope.** By §3 and §6 the *same* letter in the cited decoder now has both signs nonsquare when `n≡1 (4)` and there is no factor exit. This is not a claim that the two signs represent distinct squareclasses. The universal exclusion (hence a consequence of U, IE₁⁻ and IE₁) requires neither a sign function nor a two-squareclass axiom. Supplying the bounded genus witnesses already suffices for the nonsquare conclusion, not for ES. We have not proved existence of those witnesses in U. Nor does K by itself eliminate an all-squares prime in a model of U: it says that such a prime would miss even (G).
+
+No computational input. To replay the proof check the pairings and characteristic squares in §§3,6, with the binary normalization in §4; §2 is the only passage from the ordinary signature theorem.
