@@ -83,3 +83,61 @@ Replay: `data/z108/xreview/review_power_opus_scaled_hit.py` (`--search` reruns t
 ## Not covered
 I did not check the QuickII ↔ index `(k+1)/4` identification with cktang88 STATE.md. I did not check the
 `notes/z102/RECORD.md` §2 / z106 determinant-one coordinate conventions beyond the T identity.
+
+---
+
+## Addendum R2 (2026-12-15) — review of final `027b53d74` (diff `679b7b398..027b53d74`, POWER.md + script)
+
+**Overall verdict: ACCEPT.** MUST-1 is fixed correctly. The new §7 theorem is correct as stated, under the label
+"PROVED rel. Dirichlet GRH, the linear sieve, Elsholtz–Tao Prop. 1.7". No MUST items remain. The R1 SHOULDs are still
+open; they are optional.
+
+### MUST-1 correction: VERIFIED
+* The §0 Result and Scope, §1 and item 1 now assume only `Confined3(X)` and `Confined3(K)`. They state explicitly that
+  `¬ScaledFrame.At p 3 2` is not claimed. I checked the Lean line references against the snapshot `PairedNorm.lean`
+  (`D/news/ct7`): `frame` is at 129, `split` at 150–151, `conjecture_iff` at 191–194 and `ScaledFrame.first` at 210.
+  All correct.
+* The new sentence "denominators X and pK at level 3 admit no completion" is correct, because `K=(3p+1)/4=Y_3`. Both
+  budgets have all divisors ≡1 (mod 3).
+* The new claim "the X-test excludes scaled witnesses whose s is a tested level" is correct. An At witness gives the
+  solution `(Aad, Avd, pavd)`, its first denominator is `Aad=(p+s)/4=X_s`, and `s≡3 (4)` is automatic.
+* The script now asserts my witness and the cleared triple. I reran `027b53d74:scripts/z108_power.py` and all checks
+  pass, including `ScaledFrame.At p 3 2: 159 … 17 47 4`.
+
+### §7 R2 theorem: CORRECT. Steps checked
+* **Letters negative at k.** Since k≡3 (4), `(r/k)=(−k/r)=(p/r)=(r/p)=−1` for every r|X. This needs only p≡1 (4).
+* **Cohort.** Under GRH the negative primes in `[Y,2Y]`, `Y=(log p)^6`, have log-weight `Y/2+O((log p)^5)`, far more
+  than `ω(D)=(α/6)log p/log log p`, and `log D=(α+o(1))log p`. For m, the main term in one class mod d is
+  `M'/(48φ(d))`. The twist by `χ_p` is nonprincipal. The level is `p^.30<p^{(1−α)/2}` (α<1/12), and the linear sieve
+  applies with `s=.30/.08>2`. Together these give `≫M'/log²p` primes m. The roughness bound gives `Ω(k)≤12`.
+* **−1 in the subgroup.** The quadratic characters mod odd k are `(·/s)` with s squarefree, `s|rad k`. `s≠k` holds
+  because `(r/k)=−1`. In the nonsquarefree case, `(r/(k/s))=(r/k)(r/s)` is all −1. The density argument is
+  `2·2^{−n}` mod `4D₀` by reciprocity, with partial summation giving `≪2^{−n}log p+D₀p^{−.08}`, and each d leaves
+  `≤2M'/d` values of m. Its total is `o(M'/log²p)`. Odd quotient order then puts `−1∈G`. Correct.
+* **Injective box that misses −1.** `m≡p/(4D)` (mod k) gives the displayed F. F≠1 as a rational unless all digits are 0,
+  since c≠0 changes the 2-adic valuation. An integer `≤p^{O(E)}` has `O(E)` large prime occurrences and k is a product
+  of at most 12 of them, so each trial excludes `E^{O(1)}` values of m. The trial count is
+  `ω(D)·log(4E+1)=(1−2α+o(1))log p`, which gives `p^{1−2α+o(1)}≪p^{1−α−o(1)}`. The box size `p^{1−2α+o(1)}`
+  exceeds `k^{1−ε}`, since `α<ε/2`. Correct.
+* **Sparse h-box exceptions.** Assign digits to occurrences and take the largest group, `W≤p^{1−σ}`. The positive
+  numerator has height `p^{O(h)}`, and `τ_{2h}(W)·τ(N)=p^{o(1)}`, giving a bound of `p^{1−σ+o(1)}`. Remark: if the
+  largest group is the digit-0 group, the substitution is vacuous but the bound still holds. Each Elsholtz–Tao triple
+  fixes at most 9 values of U, which adds `p^{3/5+o(1)}`. Multiplying by `p^ρ` neighbours gives
+  `p^{1−2α+o(1)}+p^{3/5+ρ+o(1)}`. Since σ≤1/3, the second term is `≤p^{1−2α}`, so (7) holds. Correct.
+* **Blocks.** Disjointness and simplicity checks:
+  - D-blocks lie within `D²/10+324≤p^ρ` of X, using `4α<σ`.
+  - m-blocks start on `m(D−j)` with `0<D−j<m`.
+  - The discards cost `≤324(D/(10r)+1)` per `r|D`, and `Σ1/r=o(1)`, `ω(D)=o(D)`.
+  - In the separate version, the starts are spaced `r>648` apart, so each earlier block kills at most one start, and
+    the losses are `o(Y)`.
+  All blocks are within `p^ρ` of X or of a multiple of m in I, so the alignment bullet covers them. Correct.
+
+### SHOULD (optional)
+1. Define "hard prime" in §7 or replace it. The proof uses only "p prime, p≡1 (4), sufficiently large", which is the
+   stronger statement.
+2. In the sparse lemma, note that the omitted largest group may be the digit-0 group, where the substitution is
+   trivial.
+3. The R1 SHOULDs are still open: "J≥2 (mod 3)" should be J≥1 under q≡2 (3); "≫p^{108γ−8}" has an effective threshold
+   of `log p≳7.9·10⁴`; and the reason `−1∈⟨q⟩` is missing.
+
+Coverage: the full diff `679b7b398..027b53d74`. I did not re-check the unchanged §§2–6 beyond my R1 pass.
