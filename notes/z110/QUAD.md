@@ -3,10 +3,10 @@
 ## 0. Checkpoint
 
 Result: At an all-squares odd prime P in U, P−1 has infinite dyadic divisibility and a divisor >1 coprime to any prescribed ordinary integer, and the pro-2 group away from 2 and P is a free pro-2 product with a dihedral quotient (§§10–13); in Smith's dyadic split both factors are infinite, and in IE₁ the odd factor has an infinite prime divisor.
-Label: PROVED rel. z79 `IE1_BASE` §4 Bézout, z84 `IE1_ALGO` §4 LLL in U, z83 `IE1_DECIDER` §10 conservation and the ordinary inputs below. §8 (odd factor, coprime divisor) and the §9 nonstandard prime use also Chang Corollary 11, the latter also Wilmers. No GRH or Leopoldt assumption. §§10–13: PROVED rel. also internal z110 `BRAUER` §§1–2,6–7 at `03abc1e43`, `HOLZER` §3 at `5a54c535f` and the ordinary inputs in §10, separately from §§5–9. §§14–17: PROVED rel. §§10–11 and, where specified, the two properties of internal z110 `FIBRES` at `58eb75d79` (additional inputs listed in §14). §18: PROVED rel. z109 `MODEL` §2 and ordinary Minkowski, independently of the pro-2 results.
-Scope: Signed discretely ordered rings satisfying U; a fixed-order answer to the fourth/eighth-root questions of Smith (1993), not nonresidue existence for arbitrary odd primes, not either ES decision, not a single assertion with variable cyclotomic order. §§10–17 are structure/tests under an all-squares hypothesis not known consistent: even §13's splitting at every ordinary prime is not a contradiction. No priority claim.
+Label: PROVED rel. z79 `IE1_BASE` §4 Bézout, z84 `IE1_ALGO` §4 LLL in U, z83 `IE1_DECIDER` §10 conservation and the ordinary inputs below. §8 (odd factor, coprime divisor) and the §9 nonstandard prime use also Chang Corollary 11, the latter also Wilmers. No GRH or Leopoldt assumption. §§10–13: PROVED rel. also internal z110 `BRAUER` §§1–2,6–7 at `03abc1e43`, `HOLZER` §3 at `5a54c535f` and the ordinary inputs in §10, separately from §§5–9. §§14–17: PROVED rel. §§10–11 and, where specified, the two properties of internal z110 `FIBRES` at `58eb75d79` (additional inputs listed in §14). §18: PROVED rel. z109 `MODEL` §2 and ordinary Minkowski, independently of the pro-2 results. §§19–20: PROVED rel. same inputs as §§14–17 (also Wilmers for the IE₁ application).
+Scope: Signed discretely ordered rings satisfying U; a fixed-order answer to the fourth/eighth-root questions of Smith (1993), not nonresidue existence for arbitrary odd primes, not either ES decision, not a single assertion with variable cyclotomic order. §§10–17 and §§19–20 are structure/tests under an all-squares hypothesis not known consistent: even §13's splitting at every ordinary prime is not a contradiction. No priority claim.
 Review: cross-model reports `data/z110/xreview/REVIEW_QUAD.md`, `data/z110/xreview/REVIEW_QUAD2.md` (coverage per report; both through §9 at `6b4eaf5c7`, through §13 at `fb32767b7`, §§14–15 at `7d2e2585b` relative to explicit (F),(I); not audits of the z110 inputs).
-Triage: RECORD candidate (logic §§2–9); §§10–17 separately BARRIER-SCOPED (tests for the all-squares programme); priority unchecked, no record claim outside the repository.
+Triage: RECORD candidate (logic §§2–9); §§10–20 separately BARRIER-SCOPED (tests for the all-squares programme); priority unchecked, no record claim outside the repository.
 STATUS delta: proposed §2 item 4 — For each fixed m≥3, U proves n|Φ_m(z), (n,m)=1, n>0 ⇒ n≡1 mod m. At a hypothetical odd all-squares prime P, if P−1=ab with a odd and b dyadic then b is infinite; a is infinite too (rel. also ordinary class field theory, Kummer theory and Chang Corollary 11), and in IE₁ has a nonstandard prime divisor (rel. also Wilmers).
 
 Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and the comparison of theories; `notes/z79/IE1_BASE.md` §4 and `notes/z84/IE1_ALGO.md` §§4–4.1 for Bézout, division and LLL. Compare the passage to ordinary integral lattices in `notes/z109/MODEL.md` §2. Here the determinant need **not** be standard. The ordinary algebra used below includes irreducibility of cyclotomic polynomials, Galois correspondence, Smith normal form and lying over for integral extensions. §§5–8 also use ordinary Dedekind ideal theory, ray class field theory, Dirichlet's unit theorem, elementary Kummer theory, the local tame inertia relation and (only to produce ordinary auxiliary primes in §8) Chang's ordinary least-prime bound cited there. The exact prime input sufficing in §8 is: for arbitrarily large ordinary `N=2^r` some prime `ℓ≡−1 mod 2N` satisfies `ℓ≤N^{49/20}`. No nonstandard prime counting. Thanks to the director for independently highlighting norm coherence of the unit corrections and pointing out the Chang substitution. §6 replaces a single-field 2-Leopoldt hypothesis by a direct argument in a tower. No general Leopoldt theorem is claimed or invoked.
@@ -432,5 +432,55 @@ Then `Q̄ v Q/d` is integral by the defining congruence, pure, and of norm P. It
 Modulo d, `U×(v×U)=0`. A Bézout row for U therefore gives `v×U≡rU (d)` for some r (the minors vanish, so contract them with that row). Applying `v×` again gives `r² U≡−P U (d)`. Contract again for the claimed root. The remaining implication is immediate.
 
 **Meaning.** At an all-squares prime the root of `−1` gives a two-square representation by `MODEL` §4 and hence a type-0 triple by padding with zero. But 3 would give a z109 genus certificate with `t=(P+d)/4`, `u=1` and root `r/2` modulo d, impossible by `MODEL` §3. This reproves the three-square exclusion without §§10–17. Conversely both types occur for **every ordinary prime** `1 mod 8`: use two squares and an ordinary positive prime d congruent to 3 modulo 4 and a nonsquare modulo P by CRT and Dirichlet; reciprocity gives `−P` square modulo d. This last supply step is not available here at a nonstandard P. In particular a proof in U of the type-2 assertion for primes `1 mod 8` would rule out the all-squares construction. No equivalence between this particular genus certificate and unrestricted nonsquare existence, or ES, is asserted.
+
+## 19. A signed specialization on a 2-cover
+
+Return to the all-squares hypothesis. Here is a general form of §17, including the class of nonordinary support from §15. Let `B` be any **connected finite étale 2-cover algebra of A** (as in `FIBRES` §1) with a chosen point over the dyadic specialization to `ℚ₂`. Choose base points so D fixes the identity coset, i.e. `D⊆H=π₁(B)(2)⊆G`. There is a matched real point over the chosen real closure of K, the fixed coset for c at the same identity coset. Denote the two evaluations by `δ,σ`. The respective maps of B take values in `ℚ₂` and the real closure; the first need not embed B. The ring B is a normal domain and Prüfer by finite étale base change and integral closure. All norms of ideals here are determinant ideals.
+
+For **each ordinary odd q**, mark one of the places of B over q of residue degree one. The choices can be made so the following holds simultaneously for all `α∈B`, `δα≠0`, and ordinary `N=2^r`, `r≥1`. Write `m_q` for the multiplicity at this marked prime in a finite product f of primes of B over ordinary odd primes, with ordinary nonnegative integer exponents. Suppose
+
+```
+              (α)= f d J^N,         J invertible fractional,
+```
+
+with d invertible integral, becoming the unit ideal over W at 2. Require either that `−1` is an N-th power modulo d or that `−P` is. Then
+
+```
+                odd(δα) ≡ sign(σα) ∏ q^{m_q}   (mod 2N).            (19)
+```
+
+*Proof.* The character on H used in §17 is available verbatim: in the open-subgroup Kurosh decomposition take `a∘cyclotomic` on D for a character a modulo `2N`, zero on the other factors. Its real and dyadic evaluations vanish off the specified points, its pullback at P is zero, and it gives `a(q)` at the marked degree-one point over q and zero at all others. To mark that point take a conjugate of Frobenius lying in D by (F) and use the identity coset; this works for all a simultaneously by the orbit argument of §17. Thus for `d=1` the corestriction calculation of §14 gives (19). To clarify the dyadic localization when α can vanish on **other** dyadic branches: write J over the semilocal algebra above W using a generator j. The adjusted `α/j^N` is a unit there by the ideal equality. On the specified branch j is itself a unit locally (its N-th power is a unit since `δα≠0`), and N-th powers do not affect the invariant. The other summands vanish by the character, without evaluating j in those fields.
+
+For general d adjoin a root of `Z^N+1` or `Z^N+P` to B as appropriate. These finite étale algebras are products of 2-covers: take the compositum of a Galois closure with the 2-power cyclotomic and radical extensions. Apply `FIBRES` §2 componentwise for N-divisibility of their Picard groups. As in §15 the ideal above d from evaluation at its supplied root has norm d, and writing it as principal times an N-th power removes d from the formula by dividing α by a relative norm γ. Again γ may be chosen a unit above W at 2. The real norm is positive and the local norm has odd part 1 modulo `2N` in either case. The computation for `d=1` uses fractional elements as well, as long as they remain units locally at the specified branch. This proves (19).
+
+**Actual landing.** On the multiplicative group of units of `B⊗ℚ` (i.e. after inverting all ordinary nonzero integers), δ takes values in `ℚ×`, with sign given by σ. Indeed δ already extends to that localization, and the ideal of any such unit in B is supported on a finite ordinary product: clear an ordinary denominator on it and its inverse, then reduce modulo an ordinary integer, as in §17. Apply (19) after clearing denominators and use all N. Thus the **ring** generated over ℚ by those units maps to ℚ by this single specialization. If a unit of the localization is also integral over R then its δ-value is an ordinary integer: it is 2-adically integral by the monic equation, and integral in the marked valuations over ordinary odd q by the same reasoning, so the exponents obtained by clearing denominators are nonnegative. In particular every unit of B itself gives a signed ordinary power of 2. This does not make δ an order-preserving embedding of the generated ring: it sends P to 1, for example. It preserves signs on the stated units.
+
+## 20. Disjoint moduli even at high powers
+
+**Theorem.** For any fixed `k=2^s`, `s≥2` ordinary, suppose `x>0`, `x≡21 (32)` and `x^k<P`. At our hypothetical P put
+
+```
+                            d=(P−x^k)/2^{s+2}.
+```
+
+Then d is a positive integer `5 mod 8`, has the four distinct unit classes of §16, and is not a sum of two squares over K. In particular, even though P is a k-th power mod d, `−1` is not square there. These are moving composite-modulus tests as well as tests at any prime instance.
+
+*Proof.* `x²≡57 (64)` and `x⁴≡49 (128)` by the chosen residue, so `x^k≡1+3·2^{s+2} (2^{s+5})` by squaring. Use §4. In the cover `B=A[t]`, `t^k=P`, with dyadic root 1, take `α=x−t` as in §17. Its matched real sign is negative, but `odd(δα)≡1 (4)` since `x≡21 (32)`. Its ideal quotient is `B/(α)≅A/dA` by evaluation. A root of `−1` modulo d would contradict (19) with `N=2`, using the full ideal `(α)` for the supported part and empty f. The two other nonsquares follow by the ordinary supplements as in §16.
+
+For a rational sum of squares write `d=g² d₀` with `−1` square modulo `d₀` by §16. Then
+
+```
+                       (α)=(α,d₀)(α,g)².
+```
+
+Indeed at a maximal containing α, if d is not already a unit, x is a unit since `P=t^k` is. The factor `(x^k−t^k)/(x−t)` (polynomial quotient) reduces to the unit `k t^{k−1}`, so α generates the ideal of d locally. Elsewhere both sides are unit ideals. This gives the same contradiction via (19).
+
+**IE₁ consequence (rel. also to Wilmers).** Let C be a nonstandard PA initial segment as in §9. Then `P>C`: otherwise PA inside C supplies a nonsquare, with roots modulo P reducible to that initial segment. For every infinite `H∈C` one obtains an H-indexed family of pairwise coprime d as above, all avoiding every prime `≤(64H)^k`. Let a be the odd part in C of `((64H)^k)!`, and take
+
+```
+       x_i=a(32i+j),       0≤i<H,      1≤j<32,      aj≡21 (32).
+```
+
+These powers are all in C. The d avoid 2 and are coprime to a. For distinct indices any common prime divisor would divide the nonzero difference of the k-th powers of `32i+j`, of absolute value at most `(64H)^k`, hence divide a or be 2. Use prime divisors in IE₁ to conclude coprimality. Each d has a prime divisor q at which `−1` is nonsquare. Indeed take the greatest divisor b on which it is square by bounded-existential maximization. If `b<d`, take any prime q of `d/b`. If q divides b, lift the root one step to `bq` by adding a multiple of b and using invertibility of twice the root modulo q; else a root modulo q would combine by CRT. Both contradict maximality if q has a root. Thus in particular q is nonstandard, and different indices require different primes. No coding of a list of the primes or counting argument inside U is used. There is no contradiction from the number of these moduli: P is beyond C.
 
 **Replay.** No computational input. Check §2's determinant bounds and lift, §5's relative minor identities, §6's dyadic normalization and first nonzero moment, then §7's inequalities and §8's fixed-degree alternative searches. For §§10–13 check the crossed product lifting, subgroup cups, ideal square root, and cyclic algebra residue separately. For §§14–15 check the signs at both real branches, the dyadic norm subgroup and each use of (F) and (I).
