@@ -3,9 +3,9 @@
 
 (G) at odd n: positive d,t,u,r with d odd, n+d=4tu, gcd(d,t)=1, r^2 = -t (mod d).
 Checks, for every n = 1 (mod 4), 5 <= n < N:
-  (a) n nonsquare  => a (G) witness with d < DMAX is found (first one printed in the data file);
+  (a) n nonsquare  => a (G) witness with d < DMAX is found (only the largest least d is printed);
   (b) n a square   => no (G) witness with d < DMAX (the proof is the Jacobi computation in the note);
-  (c) every witness found has Jacobi symbol (t/n) = -1;
+  (c) the first witness, and every witness with d < min(DMAX,200), has Jacobi symbol (t/n) = -1;
   (d) for prime n the Linnik-type recipe of the note (prime l = 3 (4), (l/n) = -1) yields a witness.
 Exact integer arithmetic only.  Usage: z110_rise_gamma.py [N=4000] [DMAX=4000]
 """
