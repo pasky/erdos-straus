@@ -1,11 +1,32 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `20d55a6db10bf2255ae765f1823499429367b81b` (§§0–9). Verdict: ACCEPT; no mathematical error found; one
-recommended source-applicability fix (R1) and minor items.** Round 2 (below) covers the full delta
-`b7ef80100653fe63ff8df67a9ba9fcbff01671cf..20d55a6db10bf2255ae765f1823499429367b81b` (three commits, only
-`notes/z110/QUAD.md`, `git diff --check` clean, ancestry verified). Round 1 (further below) covered
-`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full and still applies to the unchanged text.
-Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD was read in either round.
+**Current pin: `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` (§§0–9). Verdict: ACCEPT; no mathematical error found; no
+required fixes outstanding.** Coverage of this report is cumulative: round 1 covered
+`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 covered the full delta to
+`20d55a6db10bf2255ae765f1823499429367b81b` (§7 window, Chang input, §9); round 3 covers the delta
+`20d55a6db10bf2255ae765f1823499429367b81b..6b4eaf5c74fc97118429c9f15b13c6cf11269acd`. Each delta touches only
+`notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
+Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD was read in any round.
+
+## Round 3 — clarification pin `6b4eaf5c7` (21:16–21:17 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent hand check of the whole delta from `20d55a6db` (one commit, 3 lines changed: §0 Review
+line, one sentence of the tower-lemma statement, the Chang paragraph of §8). Nothing else in the note changed, so
+rounds 1–2 stand for the rest. **Verdict at `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`: ACCEPT.**
+
+* **R1 resolved.** §8 now takes `q=2N∏_{3≤p≤√log N}p` as the modulus throughout. Checked again on the new text:
+  `2N|q`, so `ℓ≡−1 (q)` gives `ℓ≡−1 (2N)`; `(−1,q)=1`; `log q=log N+O(√log N)`, so `q=N^{1+o(1)}` and
+  `q^{12/5+o(1)}≤N^{49/20}` for large N; `max_{p|q}log p≤max(log 2,½ log log N)=o(log q)`, which is Chang's stated
+  hypothesis; `log rad(q)=θ(√log N)≍√log N` (Chebyshev suffices), so the printed `log log rad(q)` of Theorem 10 is
+  positive and growing; `ℓ≥q−1≥2N−1>M`. The stated reason for padding is accurate. The §0 "exact prime input"
+  sentence and the §9 power-class corollary are unaffected.
+* **R2 resolved** ("author's preprint" stated). **R3 resolved** ("Recall that `Ê(ℚ)={±1}`"). **R4 resolved**, with one
+  caveat: the Review line now says "both through §9 at `20d55a6db`". I can vouch only for this report; I have not read
+  the other one. After this round this report covers `6b4eaf5c7`, and the line may say so.
+* **Residual, all non-blocking and unchanged:** priority and the Smith attribution unchecked; the tower lemma may follow
+  from known weak-Leopoldt results (no priority claimed); STATUS §2 versus §1 placement; §1's ES link unaudited; internal
+  inputs z79 §4, z84 §4, z83 §10 checked at statement level only; the proofs inside Chang's paper, its journal version,
+  Wilmers' original and Lean are not covered.
 
 ## Round 2 — recheck at `20d55a6db` (21:05–21:11 UTC, 15 Dec 2026)
 
