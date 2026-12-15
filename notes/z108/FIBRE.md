@@ -6,7 +6,7 @@ Result: No gap found in Hu 2612.02171v1 §§1–7 (line-by-line, incl. Prop 3.2 
 Label: Assessment (verification) + CONDITIONAL (the R(n) corollary; on OAI26 Thm A with K=Q, r=1, and on Hu §§3–6)
 Scope: upper bounds only. No ES existence statement, no lower bound, no new theorem beyond a 5-line corollary of Hu's
        Thm 2.2 (credit: Hu; Thm A: OpenAI family 383). Internal single-model check; not refereed; no cross-reading of HU lane.
-Review: none (cross-lab hostile review owed: deep/GPT on §§3–6 below)
+Review: cross-lab (Astra) in progress — early MUSTs of D/REVIEW_FIBRE_ASTRA.md.live applied; full review pending
 Triage: RECORD (conditional, cross-review owed) for the R(n) upper side; otherwise DATA
 STATUS delta: append to §1 "Upper side" row: "CONDITIONAL on OAI26 Thm A (Q-points; Lean statement kernel-replayed by
   Sutherland, faithfulness unaudited) and Hu 2612.02171 §§3–6 (internally checked, z108 `notes/z108/FIBRE.md`; cross-review
@@ -35,7 +35,7 @@ Logical chain: Thm 2.1 + Prop 3.2 (psef of K_W+D, pole-only boundary) + §4 (min
 varieties W′ (depending on k, A, B, ε only):
 
 > (TV_ℚ) X/ℚ smooth proper integral, D reduced normal-crossings divisor, A a big line bundle, M a proper model of X over
-> ℤ[1/S₀], ε > 0. There is a proper closed Z ⊋ Supp D (independent of the height choices) with
+> ℤ[1/S₀], ε > 0. There is a proper closed Z ⊇ Supp D (independent of the height choices) with
 > h_{K_X+D}(P) ≤ N^{(1)}_M(D,P) + ε h_A(P) + C  for all P ∈ X(ℚ) \ Z,  where N^{(1)}_M(D,P) = Σ_{p ∉ S₀, P̄_p ∈ closure(D)} log p.
 
 Line-by-line match with the Lean challenge `OAI.NumberTheory.Vojta.truncated_height_inequality`
@@ -128,7 +128,9 @@ establish. The single load-bearing risk is TV_ℚ itself (abc-strength; Lean-rep
 t_i = s₀/s_i is undefined only at q₁=[0:1:0], q₂=[1:0:0], q₃=[1:−1:0] (on L_∞). X̃ := Bl_{q₁,q₂,q₃}P²; then Φ: X̃ → (P¹)³ is a
 morphism, the pole divisor of t_i is the strict transform L̃_i of {s_i = 0} (q_i ∈ L_i only; E_i ↦ P¹ under t_i), and
 D := L̃₁+L̃₂+L̃₃ is SNC (pairwise transverse at [0:0:1],[0:1:1],[1:0:1], away from the q's). Each q_i lies on exactly one L_j, so
-K_{X̃}+D = π*(K_{P²}+L₁+L₂+L₃) = π*(−3H+3H) ~ 0: the pair is log Calabi–Yau, with π*(ds₁/s₁∧ds₂/s₂)-type log form; L̃_∞ (the
+K_{X̃}+D = π*(K_{P²}+L₁+L₂+L₃) = π*(−3H+3H) ~ 0: the pair is log Calabi–Yau: in affine x = s₁/s₀, y = s₂/s₀ the form dx∧dy/(xy(1−x−y)) has simple poles exactly on
+L₁, L₂, L₃ and no zero or pole on L_∞ (the pole order 3 of dx∧dy there is cancelled), and its pullback generates
+K_{X̃}+D (note dlog x∧dlog y would instead have a pole on L_∞); L̃_∞ (the
 zero locus of all t_i) is *not* boundary — this is why numerator primes are invisible.
 
 **Branch d = 2 (no concentration on moving curves) — fully explicit, no Prop 3.2.** W = X̃^r, D_r = Σ_j pr_j*D (SNC),
@@ -158,13 +160,16 @@ bounded by wt(S)).
 
 *Proof.* Map (u,B,C) ↦ t = (4uBC/n, 4BC, 4uC). Then Σ1/t_i = (n+u+B)/(4uBC) = 1. Vanishing subsums need t_i = −t_j:
 u = −n gives B(4nC+1) = 0 and B = −n gives u(4nC+1) = 0 (impossible); B = −u gives n = −4u²C, impossible for n ≢ 0 (4) —
-in particular for the odd n of FRONTIER §2.1; if 4 | n, drop these ≤ τ(n) triples. Poles of t only at p | n. From
+in particular for the odd n of FRONTIER §2.1; if 4 | n these degenerate triples (B = −u, C = −n/(4u²)) number ≤ τ(n) and
+are counted separately. Poles of t only at p | n. From
 4|u||B| ≤ |n+u+B| one gets (4|u|−1)(4|B|−1) ≤ 4n+1, so |u|,|B| ≤ n and |4uBC| = |n+u+B| ≤ 3n; every h(t_i) ≤ log 3n.
-Injective: u = t₁n/t₂, C = t₃/(4u), B = t₂/(4C). So R^±(n) ≤ #A(4n, {p | n}) with k = 3, A = B = 1, and Thm 2.2 applies.
+Injective: u = t₁n/t₂, C = t₃/(4u), B = t₂/(4C). So R^±(n) ≤ #A(4n, {p | n}) + τ(n) (the τ(n) term only if 4 | n), with
+k = 3, A = B = 1, and Thm 2.2 applies.
 For R_M: t = (Mabd/n, Mbd, Mad) ∈ U_3 (positive entries), poles | n, Mabd = n+a+b ≤ 4n (from (Mbd−1)a = n+b etc.);
 t determines a = t₁n/t₂, Md = t₃/a and b = t₂/(Md), so Σ_M R_M(n) ≤ Σ_{t∈A(4n,{p|n})} τ(t₃/a) ≪_ε n^ε. ∎
 
-Equivalently R(n) ≤ f_3(4,n) ≤ F_3(n) (`PARITY_AUDIT.md` Lemma 2.1′) gives the positive case directly from Hu Thm 1.1; the
+Alternatively, for the positive count: the ordered triple (uBC, nBC, nuC) sorts to a tuple counted by f_3(4,n), and an
+ordered injection loses at most the 3! orderings, so R(n) ≤ 6 f_3(4,n) ≤ 6 F_3(n), which follows from Hu Thm 1.1 directly; the
 corollary is Hu's, not ours. Comparison: unconditional record R(n) ≪ n^{6801/21497+ε} (STATUS §1). Replayed check
 (`data/z108/fibre/signedR.txt`): for n ∈ {5,13,101,1009,2521,7561,10009,30031} the map is injective, lands in U_3 (no
 vanishing subsum), poles divide n, max h(t_i)/log 3n ≤ 0.93 (n=30031: 0.929); e.g. n = 30031: R = 16, R^± = 104.
@@ -174,34 +179,34 @@ vanishing subsum), poles divide n, max h(t_i)/log 3n ≤ 0.93 (n=30031: 0.929); 
 Hu's Thm 2.2 is already signed. Moreover signed nondegenerate representations are automatically finite with polynomial
 height, so no height cap is needed: if Σ_{i≤k} 1/x_i = m/N ≠ 0 with no vanishing subsum, the largest |1/x_1| ≥ |m/N|/k, and
 the remainder m/N − 1/x_1 = m′/N′ is nonzero (it is a complementary subsum), N′ ≤ kN·N; inductively all |x_i| ≤ (kN)^{2^k}.
-Hence (CONDITIONAL as above) the signed analogue F_k^±(N) := Σ_{0<|m|≤kN} #{signed nondegenerate reps of m/N} ≪_{k,ε} N^ε,
-and for ES: the number of signed nondegenerate (x,y,z) with 4/n = 1/x+1/y+1/z is ≪ n^ε. Without nondegeneracy it is infinite
-(1/x + 1/(−x) + 1/y). Signed counts bound positive ones; they do **not** produce positive solutions.
+(Σ|1/x_i| ≤ k gives 0 < |m| ≤ kN.) Counting: put a_i = m x_i; then Σ1/a_i = 1/N with no vanishing subsum, so
+t = (a_i/N) ∈ U_k with poles only at p | N and h(t_i) ≤ A(k) log 2N. Given a, the pairs (m, x) are m = ±g with g | gcd(a),
+so each a has ≤ 2τ(gcd a) preimages; some |a_i| ≤ kN, hence gcd a ≤ kN and 2τ(gcd a) ≪_ε N^{ε/2}. Applying Thm 2.2 at ε/2,
+the signed analogue F_k^±(N) := Σ_{0<|m|≤kN} #{signed nondegenerate ordered reps of m/N} ≪_{k,ε} N^ε (CONDITIONAL as above).
+For ES (k = 3, m = 4): the number of signed nondegenerate (x,y,z) with 4/n = 1/x+1/y+1/z is ≪ n^ε. Dropping nondegeneracy
+gives infinitely many solutions (1/x + 1/(−x) + 1/y with 1/y = 4/n) only when 4 | n. Signed counts bound positive ones; they do **not** produce positive solutions.
 
 ## 7. Self-attack and numerical probes
 
-* **Could Thm 2.2 be false?** k = 2: points are t₁ = 1+u, t₂ = 1+1/u with u an S-unit, count = #S-units of height ≤ H^A =
-  Ψ-type count with y ≍ log H, which is H^{o(1)} — consistent, and shows wt(S) ≤ B log H is sharp-ish (wt ≍ (log H)^{1+δ} would
-  give H^{c}). Signed k = 3 families tried (λ = 1/m with m−1 an S-unit; a = N + j, j | N²) all give H^{o(1)}.
-* **Toy check of the repulsion mechanism** on G_m^r (S-units, K+D = 0): the curves (u^{a₁},…,u^{a_r}) through (1,…,1) collide
-  mod every p | 2^m − 1; TV forces only those with Σ|a_i| < (r−2)/ε into Z — consistent, and shows why the ε h_L term (and
-  Hu's choice 2αAk(ℓ+r) < 1) matters.
+* **k = 2 consistency.** Points of U_2 are t₁ = 1+u, t₂ = 1+1/u, and the pole condition makes u an S-unit; heights of t and u
+  agree up to O(1). The number of such u is H^{o(1)} when wt(S) ≤ B log H (a smooth-number count with y ≍ log H). This is a
+  consistency check, not a test of the k ≥ 3 argument.
 * **r = 2 repulsion probe** (`scripts/z108_fibre_pairs2.py`, N ≤ 150, pairs of sorted solutions of 1/a+1/b+1/c = 1/N with
   no shared coordinate and both heights ≥ 6): g* = ∏_{p ∤ N∏a_i a′_i} p^{min v_p(a_i−a′_i)} (a lower bound for e^{h_E}) versus TV's
   prediction log g* ≤ log rad N + δ(h+h′) + C off Z. Largest ρ = (log g* − log rad N)/(h+h′) ≈ 0.19 at heights ≈ 10–18; the raw
-  maxima log g*/log N ≈ 1.15 come from pairs with a fixed point t′ = (3,3,3), (5/2,5/2,5) etc., i.e. from U_3×{pt} ⊂ Z.
+  maxima log g*/log N ≈ 1.15 come from pairs with a fixed point t′ = (3,3,3), (5/2,5/2,5) etc. (pairs in U_3×{pt}; whether these lie in the exceptional
+  set Z is not inferred from the data).
   **No tension, but also no power:** heights are far too small for an asymptotic test (DATA).
 * **ES relevance (FRONTIER §4).** This is an upper-bound mechanism (Vojta forbids points; it never creates them). It passes
   the F-screens vacuously: an upper bound is true at every zero of `data/z58/screens` (14 star-prime zeros, 38 G* zeros, 12 R₈
-  zeros, 285 composite zeros) and at odd squares (R(m²) = 0). An n^ε pointwise bound plus the known mean Σ_{p≤x}R(p) only gives
-  ≥ x^{1−ε} solvable primes — weaker than existing almost-all results. No existence consequence; not CLAIMED anything.
+  zeros, 285 composite zeros) and at odd squares (R(m²) = 0). No existence consequence; nothing is CLAIMED.
 
 | screen | file | status |
 |---|---|---|
-| F1 star-prime zeros (R(p)=0) | `star_prime_zeros.txt` | consistent (0 ≤ n^ε) |
-| F2 G* zeros | `gstar_zeros.txt` | consistent |
-| F3 R₈ zeros | `r8_zeros_1e10.txt` | consistent |
-| F4 composite zeros / odd squares | `composite_zeros_le8e6.txt` | consistent; upper bound only, T1 irrelevant |
+| F1 odd squares (R(m²) = 0) | Lemma A.1(b) of Z57_SYNTH | consistent; upper bound only, T1 not engaged |
+| F2 C-even / numerator-8 sub-line | `r8_zeros_1e10.txt` | consistent (an upper bound holds at zeros) |
+| F3 composites | `composite_zeros_le8e6.txt` | consistent |
+| F4 known zeros | `star_prime_zeros.txt`, `gstar_zeros.txt` | consistent (0 ≤ n^ε) |
 
 ## 8. Open items / what would change the verdict
 

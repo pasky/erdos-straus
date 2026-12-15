@@ -2,7 +2,7 @@
 on X~^2, X~ = Bl_3 P^2 compactifying U_3 (pole boundary only, K+D ~ 0).
 For 1/a+1/b+1/c = 1/N (a<=b<=c) and pairs of distinct solutions with no shared coordinate, compute
 g* = prod_{p not| N*prod(a_i a_i')} p^{min_i v_p(a_i - a_i')}  (lower bound for exp(h_E^{non-S})).
-Theorem A predicts log g* <= log rad(N) + eps*h + O(1) off a fixed proper closed Z (eps>0 arbitrary).
+Theorem A predicts (heuristic reading; DATA only) log g* <= log rad(N) + eps*h + O(1) off a fixed proper closed Z (eps>0 arbitrary).
 Usage: python scripts/z108_fibre_pairs.py NMAX
 """
 import sys, math
