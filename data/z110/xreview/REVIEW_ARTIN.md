@@ -113,3 +113,15 @@ work is claimed (no priority claim — acceptable). F1–F4 table present and ac
 ## Re-check needed
 
 Only if the author changes mathematical content. Wording fixes F1–F5 do not require a new full review.
+
+## Addendum (final pin `8d5b3730b827cd986230aed9b6bfa4dc877e6d1f`, 15 Dec 2026 22:30 UTC)
+
+I verified the 5-line editorial diff `a08e25f50d255958fbdebdac3bf8185ee3357f20..8d5b3730b827cd986230aed9b6bfa4dc877e6d1f`. It has the
+correct ancestry, touches only `notes/z110/ARTIN.md`, and `git diff --check` is clean. F1 is done: Merkurjev's theorem is now in Inputs. F2 is resolved
+by deleting the compressed alternative route, so the P-coordinate argument now rests on the Merkurjev lift that I checked in C4.
+F3 is done: §3 now requires the ray modulus to be divisible by the conductor of `F(√s)/F` and uses the same functional L as `J(t,P)`. F4 is done:
+the §4 heading now says "partial answer … (fixed n)", and "(hence IE₁ proves)" is added. The note does not state that `n=4m²,3m²` are covered,
+which is harmless since the proof covers them. F5 (§0 limitations/next-step lines) was not adopted; this is a format point
+only. No mathematical content changed, so the checks C1–C8 carry over unchanged. **Final verdict: ACCEPT. The note is PROVED
+rel. the stated inputs** (UNITS §1 @`d52e8c9c3`, BRAUER §§1–4 @`03abc1e43`, QUAD §10 @`fb32767b7`, classical CFT, Merkurjev),
+with no ES or IE₁ decision and no priority claim.
