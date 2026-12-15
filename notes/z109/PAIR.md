@@ -1,6 +1,6 @@
 ## §0
 
-Result: For fixed delay with **both** heights allowed to be `P^{1+o(1)}`, power-close two-pole ratios are eventually identical above rate `1/14` (`1/35` for primes `p≥19`); both constants are sharp.  Label: CONDITIONAL on rational-point truncated Vojta as in `notes/z108/GEOM.md` (4) for rigidity; examples PROVED unconditionally.
+Result: With both heights allowed to be `P^{1+o(1)}`, fixed-delay pairs specialize at **any positive rate** for matched multiplier growth; two-pole ratios are eventually identical even without matching above the sharp rates `1/14` (`1/35` for primes `p≥19`).  Label: CONDITIONAL on rational-point truncated Vojta as in `notes/z108/GEOM.md` (4) for rigidity; examples PROVED unconditionally.
 Scope: A fixed prime, h=4 or 8, j→1 profinitely, no assumption on the second phase. The constants are sharp for **ratio equality**, not for specializing to p. No existence theorem for a prescribed insoluble or unknown input.
 Review: none
 Triage: METHOD-CX (sharp fixed-delay repulsion and its exceptions)
@@ -95,7 +95,7 @@ Take `j=1+n!` for n large, `k₁=k₂=1`, `A=B=1`. Both examples work for **each
 * `p=7`, `m=6`, `X=7^{(j−1)/14}`. Take `A'=F(X)`, `B'=F(−X)` where `F=343X⁶+343X⁵+147X⁴+49X³+21X²+7X+1`. Then `N₂=(1+7X²)F(X)F(−X)`. Both values are positive odd, 1 mod 7; their resultant has absolute value `2⁶·7²¹`, so they are coprime. The omitted factor is divisible by 8. The ratio defect is asymptotic to `2/X`, of rate **1/14**.
 * `p=23`, `m=104`, `X=23^{s/105}`. Take `A'=Φ₃₀(X)Φ₁₄(X)`, `B'=Φ₄₂(X)Φ₆(X)`. Their product divides `N₂=1+X^{105}` with `1+X` left over, divisible by 8; both values are positive and 1 mod 23. The resultant is `18225=3⁶·5²`; `B'=X¹⁴−X⁷+1` has no root modulo 5 and modulo 3 can vanish only at `X≡−1`, where `A'` is nonzero modulo 3. Both products are monic of degree 14 and `A'−B'` has leading term `−X¹¹`, giving rate **1/35**.
 
-These are not false positives for `E(h,p)`; both first rows already come from a solution. The two examples show why interpreting a sharp contact theorem as eventual equality at every positive rate would be incorrect.
+These are not false positives for `E(h,p)`; both first rows already come from a solution. The two examples show why interpreting a sharp contact theorem as eventual equality at every positive rate would be incorrect. See §7 for specialization even without equality.
 
 ## 6. Screens, dependencies, replay
 
@@ -107,3 +107,59 @@ These are not false positives for `E(h,p)`; both first rows already come from a 
 | F4 prime zeros | No restriction to (★) or 𝔊* at any `star_prime_zeros` or `gstar_zeros`; only arbitrary full solutions transfer. |
 
 Dependencies: GEOM (4) is a hypothesis, not discharged by any Lean verification here. Classical other inputs in §§2–3: Capelli's binomial criterion, cyclotomic Galois theory and the quadratic conductor formula. No Hu count, Kummer GRH or uniform-in-p input. Replay the two finite polynomial checks in §5 with `ulimit -v 900000; timeout 30 uv run --offline --no-project python scripts/z109_pair.py` (SymPy, one author engine). No census or exceptional-set computation.
+
+## 7. Arbitrarily small rates: matching or separation of heights
+
+Keep the hypotheses of §1, **without** (2). Here is an extension in terms of actual heights. Write `H_i=max(2,(max u_l)/p^i)` at order i. These may a priori grow arbitrarily fast subject to `log H_i=o(i)`. On two-pole rows `H_j≍2+k₁`, `H_s≍2+k₂`, since the integer coordinate is `N/h` and the others are bounded.
+
+**Matched-height theorem.** Under the same Vojta input, if for some `0<ε<δ<1`
+
+    H_j ≫ H_s^{1−δ+ε},         log H_j = O(log H_s),               (7)
+
+then pairs with the stated fixed delay imply `E(h,p)`. In particular comparability of the heights, or `log H_j ∼ log H_s`, suffices. For two poles **both multipliers are eventually bounded** under (7), even though equality of the ratios can fail. The converse with some fixed delay satisfying (7) follows from the same lifts as in §1 (one can always use comparability). This upgrades the absolute constant ceilings of GEOM §8 to a condition on growth relative to each other. No uniformity of implied constants over p or m is asserted. For an alternative with **no** matching rule and any `δ∈(0,1)`, ask for some fixed delay with `m+1` prime different from p: this too is equivalent to `E(h,p)` by §1, since Dirichlet gives such `m` divisible by any required lift period. Neither argument allows m to vary between pairs.
+
+Here are the stronger separation laws behind (7). It suffices to study two-pole pairs; use the one-pole reductions of §1 otherwise. On any subsequence with `max(A+B,k₂)→∞`, (4) and `k₂|A+B` in the equal-ratio case exclude equal ratios eventually, so pass to the fixed patterns of §§2–3. Put
+
+    S=A+B,     g=gcd(k₁,k₂),    D₀=k₁−p^m k₂≠0.
+
+First, **the square** in the following divisibility cannot just be omitted in the argument:
+
+    hAB | (D₀/g)²,      S ≪ |D₀|/g.                             (8)
+
+Indeed `v=w G(1)/F(1)` gives `AB|A'B' F(1)G(1)` after reduction, so `hAB|N₂²` by (3),(5). Also `hAB|N₁`. Use `D₀ P=N₁−N₂` and `g|k₁`, so `gP` is coprime to `hAB`. Comparability of A,B gives the inequality. A prime in A could occur both in `A'` and `G(1)`; merely knowing that `F(1)G(1)|N₂` does not prevent this.
+
+Second, for the actual ratio defect `|w/v−1|=P^{-β+o(1)}`, so `β≥δ`, we have a positive integer L with
+
+    L | k₂,      L | S,       L ≍ k₂^β.                          (9)
+
+The reason is a return at **zero** of exactly the same order as the contact at infinity. Write `k₂=l^e`, `a=l p^{s/e}` as in §3. In the equal-weight case set `U=a`, `b=e`, `l₀=l`. Then F(1),G(1) are values of fixed products of cyclotomic polynomials in U, constant 1. In the unequal-weight case set
+
+    b=2e,    l₀=√(l p/d₀),    U=√(a/d₀)=l₀ p^{(s/e−1)/2}.
+
+Here `l₀` is integral, `l=(d₀/p)l₀²`, and F(1),G(1) are values of fixed integral polynomials in U, constant 1. Indeed these are precisely the rational products from the root orbits in §3 written with `Y=√d₀ U`; they divide `1+(d₀ U²)^e` with constant 1, so are integral by Gauss. The variable `U=P^{1/b+o(1)}`.
+
+In either case write these fixed polynomials `f(U),g₀(U)`. In the first case their roots are on the unit circle; in the second this holds in variable Y. Each is real, with no positive root; conjugation then pairs inverse roots on the circle, and the leading coefficient in the unit-circle variable is 1. Thus the equal-degree polynomials are self-reciprocal in that variable. If their degree is n and `f−g₀` has degree `n−r₀`, the difference has order **exactly** `r₀` at 0 as well, unchanged by the constant rescaling. Hence `β=r₀/b`, `1≤r₀≤b`. Take `L=l₀^{r₀}`. This divides `k₂`, is comparable to `k₂^β` (the possible `d₀|m+1` in the split case are bounded), and divides `f(U)−g₀(U)`. Now `k₂|A'+B'` implies `k₂|A f(U)+B g₀(U)`. Since `f(U)≡g₀(U)≡1 mod l₀`, we obtain `L|A+B`, as required. This uses the order at zero, not just the value there.
+
+**Growing second coefficient.** As `k₁|S`, (8)–(9) give
+
+    L k₁/g ≤ S ≪ (k₁+p^m k₂)/g.
+
+Therefore if `k₂→∞`, then `k₁≪k₂^{1−β}≤k₂^{1−δ}` on this subsequence, contradicting the first part of (7). If `k₂` is bounded then (7) directly bounds `k₁`. These two cases exclude any subsequence with an unbounded multiplier, by passing to one where the maximum tends to infinity and using `k₁|S`. This proves the theorem.
+
+**Growing first coefficient only.** There is another conclusion even without the upper restriction in (7). Suppose only `H_j ≫ H_s^{1−δ+ε}`. On any escaping subsequence of two-pole ratios `S→∞`, necessarily `k₂` stays bounded and `k₁→∞`. By (8) and `S≥k₁`, both
+
+    d=S/k₁,     q=D₀²/(AB)
+
+are bounded positive integers, `h|q`. Pass to constant `d,q,k₂`. Every limit v₀ of these escaping first ratios satisfies
+
+    (1+v₀)² = q d² v₀,     (−q/p)=−1.                           (10)
+
+The first assertion follows from `S²/(AB)=q d²(k₁/D₀)²`. For the second, `p∤q` since `p∤k₁`. Each odd prime `r|AB` has `(-k₁p/r)=1` by (3) and odd j, hence `(r/k₁p)=1` by `k₁p≡−1 mod 4` and reciprocity. For 2 use `k₁p≡−1 mod 8` when `2|AB`. Thus `(AB/p)=(AB/k₁)=(-1/k₁)=−(-1/p)`. Since `qAB=D₀²` this gives (10). Moreover `h²|q` if neither F nor G uses the `u=1` factor of (6), in particular when `p∤m+1`: in the full-weight case `ε₁=0` by parity of the totient balance. All the other factors are odd at evaluation since `Φ_{2u}(1)=1` for odd `u>1`; hence `ord₂ AB=ord₂ A'B'`, so `ord₂ D₀≥ord₂(hAB)`.
+
+The list (10) is finite even with no a priori bound on the implied constants: `q d²≤h²/(η(h−η))` by the share bounds in the limit. A rational root of the monic integral quadratic must be 1, which requires `q d²=4`, `h=4`, `p≡3 mod 4` by (10), already soluble by (3) with `A=B=k₁=1`. Thus under the lower restriction alone, any cluster point outside the finite list of **irrational** quadratic exceptions implies `E(h,p)`. For instance it suffices to have `H_s≪H_j` and a rational or transcendental limit. For a fixed exceptional triple there is an exact Pell constraint: write `q=ab z²` with a,b squarefree coprime, `A=a x², B=b y²` by the square relation and coprimality. Since `D₀>0` eventually,
+
+    a x²+b y²−d ab z x y = d p^m k₂.
+
+This necessary condition is not a construction: the two order-dependent divisibilities in (3) must still hold.
+
+**What remains.** For arbitrary asymmetric subpower growth and arbitrarily small δ this does not settle the implication to `E(h,p)`. A countersequence must survive either the growing-`k₂` bound and exact perfect-power and divisor restrictions, or the bounded-`k₂` Pell alternative. The equal leading coefficients in §2 do not fix v: they fix the scalar of **w/v**. All screens in §6 apply unchanged; no additional numerical input is used.
