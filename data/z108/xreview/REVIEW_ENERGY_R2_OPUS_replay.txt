@@ -1,0 +1,3 @@
+M=9(2|A/18|+3): A in [9,20000) checked: range, 3∤c-1, order-3 residue != 32
+canonical M=4A+1, A<20000: cases with 2^(c-1)≡1 mod M: 15
+5^32 = 2.328e+22, (r-2)log2 = 1.614e+22

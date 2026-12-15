@@ -1,0 +1,22 @@
+split primes p=1 mod 3 <=30000 (brute-force T,V): 1610
+factorial/binomial floors: 50
+gcd(X,s!) dichotomy cells (X<60000 odd, 3 not|X, s<=40): 780000
+Pell clock checks: 3375
+wrong-power (v,w): [(2, 2), (3, 8), (4, 17), (5, 71), (6, 233), (7, 719), (8, 2177), (9, 6551), (10, 19673), (11, 59039), (12, 177137)]
+E: y^2=x^3-2, log H(kP)/k^2 at k=70: 1.34954
+  k=  2 logH=     4.86 logA=   7.15 logA/sqrt(logH)=3.2430
+  k= 12 logH=   194.17 logA=  33.36 logA/sqrt(logH)=2.3943
+  k= 22 logH=   653.16 logA=  60.66 logA/sqrt(logH)=2.3735
+  k= 32 logH=  1381.47 logA=  88.14 logA/sqrt(logH)=2.3713
+  k= 42 logH=  2380.40 logA= 114.43 logA/sqrt(logH)=2.3453
+  k= 52 logH=  3649.25 logA= 141.54 logA/sqrt(logH)=2.3431
+  k= 62 logH=  5187.35 logA= 169.08 logA/sqrt(logH)=2.3476
+  k= 70 logH=  6612.75 logA= 190.45 logA/sqrt(logH)=2.3421
+cutoff m>=1 needs t>=..., log n ~ 1.4e+03
+cutoff m>=2 needs t>=..., log n ~ 6.03e+12
+cutoff m>=5 needs t>=..., log n ~ 2.97e+45
+cutoff m>=11 needs t>=..., log n ~ 2.37e+117
+
+real	0m3.939s
+user	0m3.880s
+sys	0m0.049s
