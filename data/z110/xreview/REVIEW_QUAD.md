@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 11 | `792164de6729ca7f02537a4e8306d6c81f8fef7d` | cumulative `notes/z110/QUAD.md` §§0–18 (whole diff from base; from pin 10: §0 label and new §18; no scripts or data) | **ACCEPT**: §18 PROVED rel. z109 `MODEL` §2 (and §§3–4 for the all-squares remark) and ordinary Minkowski; independent of §§10–17 and of the all-squares hypothesis |
 | 10 | `1b133b62df41ced88c48d2906d737b194e5be339` | cumulative `notes/z110/QUAD.md` §§0–17 (whole diff from base; from pin 9: §0, (F)/(I) now cited from z110 `FIBRES.md` §§1–4 at `58eb75d79`, small clarifications in §14, new §§16–17; no scripts or data) | **ACCEPT the QUAD-internal arguments**; §§14–17 are PROVED only **relative to FIBRES §§1–4 at `58eb75d79`** (read, mechanism of part 1 checked, part 2 depends on BRAUER §3 which I did not read; **not audited here**) and to §§10–11/BRAUER |
 | 9 | `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` | cumulative `notes/z110/QUAD.md` §§0–15 (whole diff from base; from pin 8: §0, clarifications in §§10–13, new §§14–15; no scripts or data) | **ACCEPT**: §14 formula (14) with `f = 1`, the unit corollary and the `m = ±2^j` case of §15 PROVED rel. §§10–11 (hence rel. BRAUER at `03abc1e43`); everything using (F) or (I) is CONDITIONAL on them, as labelled; v1, v2, v4 of pin 8 applied |
 | 8 | `fb32767b72baea24abf4a215f347cb67c0488694` | cumulative `notes/z110/QUAD.md` §§0–13 (whole diff from base; from pin 7: §0, one Scope sentence in §8, new §§10–13; no scripts or data) | **ACCEPT** §§10–13 as PROVED **relative to** z110 `BRAUER.md` §§1–2,6–7 at `03abc1e43` and `HOLZER.md` §3 at `467966872` (read for applicability, **not audited here**) and standard pro-2 / Brauer-group inputs; requests v1–v4 (labelling/scope), none blocking |
@@ -18,9 +19,38 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all ten. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all eleven. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 11 (`792164de6`) — §18: exact parity switch for three-square representations
+
+**Claim (no all-squares hypothesis).** For a prime `P ≡ 1 (8)` of a U-model having at least one representation
+`P = v·v` by three squares, TFAE: (1) both types occur (even coordinates both `0 (4)` / both `2 (4)`); (2) some positive
+`d ≡ 3 (4)` coprime to P has `−P` square mod d; (3) the same with `d < P`.
+
+**Verification (every computation redone).**
+* 2 ⇒ 1: `e = (1+v/r)/2` is an idempotent of left multiplication mod d (`v² = −P ≡ r²`), of trace 2, hence of rank 2 at
+  every maximal ideal over d (ranks 0–4 with trace 2 in odd residue characteristic, including 3); so
+  `L = {Q : vQ ≡ rQ (d)}` has determinant `±d²`. `d | N(Q)` on L (`2P·N(Q) ≡ 0`), and by polarization (d odd) the form
+  `⟨,⟩/d` is integral, positive, unimodular of rank 4; by z109 MODEL §2 it is R-equivalent to an ordinary one, which
+  represents 1 (Minkowski: `2π² > 16`). So `N(Q) = d` for some `Q ∈ L`; `w = Q̄vQ/d` is integral, pure, of norm P. Q has
+  three odd coordinates and one even (`d ≡ 3 (4)`), so the rotation matrix is odd on the diagonal and `≡ 2 (4)` off it; the
+  odd coordinate of v stays odd and each even coordinate changes by 2 mod 4; division by odd d preserves the classes
+  `0, 2 (4)`. ✓
+* 1 ⇒ 3: with odd coordinates in different positions `v·w ≡ 2 (4)`; sign so that `v·w < 0`; `h = P+v·w = ‖v+w‖²/2`,
+  `0 < h < P`, `h ≡ 3 (4)`; `g = cont(v+w)` odd, `U = (v+w)/g`, `d = h/g²`, `U·U = 2d`, `v·U = gd`;
+  `U×(v×U) = (U·U)v − (U·v)U ≡ 0 (d)` gives `v×U ≡ rU` via a Bézout row of the primitive U;
+  `v×(v×U) = (v·U)v − PU ≡ −PU` gives `r² ≡ −P (d)`. `d < P` is coprime to the prime P. ✓
+* "Meaning": at an all-squares prime a type-0 triple exists (two squares, `4 | b`, padded by 0), while (3) would be a z109
+  genus certificate (`P+d = 4t`, `u = 1`, root `r/2` of `−t` mod d, `(d,t) = 1`) contradicting MODEL §3 — so no type-2
+  triple. This is a second derivation of §16's three-square corollary that uses neither BRAUER nor FIBRES; the two
+  derivations agree, which is evidence for the heavier machinery. For ordinary primes both types occur (Dirichlet +
+  reciprocity), in agreement with my numerics under pin 10.
+
+**Verdict on pin 11: ACCEPT.** §18 is PROVED relative to z109 MODEL §2 (reviewed in z109) and ordinary geometry of numbers.
+It sharpens the open question to: does U (equivalently IE₁, the statement being `∀E₁` once a representation is required to
+exist) prove that every prime `≡ 1 (8)` has a three-square representation of type 2? Nothing in the note decides this.
 
 ## Pin 10 (`1b133b62d`) — (F), (I) imported from FIBRES; §16 four squareclasses; §17 near powers
 
