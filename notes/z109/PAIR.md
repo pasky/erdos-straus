@@ -1,8 +1,8 @@
 ## §0
 
-Result: With both heights allowed to be `P^{1+o(1)}`, fixed-delay pairs specialize at **any positive rate** for matched multiplier growth; two-pole ratios are eventually identical even without matching above the sharp rates `1/14` (`1/35` for primes `p≥19`).  Label: CONDITIONAL on rational-point truncated Vojta as in `notes/z108/GEOM.md` (4) for rigidity; examples PROVED unconditionally.
+Result: With both heights allowed to be `P^{1+o(1)}`, fixed-delay pairs specialize at **any positive rate** under §7 (7) (e.g. comparable height multipliers) or when `m+1` is a prime other than p; two-pole ratios are eventually identical even without matching above the sharp rates `1/14` (`1/35` for primes `p≥13`).  Label: CONDITIONAL on rational-point truncated Vojta as in `notes/z108/GEOM.md` (4) for rigidity; examples PROVED unconditionally.
 Scope: A fixed prime, h=4 or 8, j→1 profinitely, no assumption on the second phase. The constants are sharp for **ratio equality**, not for specializing to p. No existence theorem for a prescribed insoluble or unknown input.
-Review: none
+Review: cross-model, `data/z109/xreview/REVIEW_PAIR_OPUS.md` (`a0b36a9bc`, ACCEPT at stated labels on `63c57536d` and `899619655`; finite coverage and incomplete optional enumeration there). Clarifications applied.
 Triage: METHOD-CX (sharp fixed-delay repulsion and its exceptions)
 STATUS delta: none
 
@@ -18,7 +18,7 @@ Use `notes/z108/GEOM.md` §§1–2,8–10 (base `022a2180d8b8184b7e13393b710ad13
 
     δ > max(1/35, 1/(2d_p)),                                       (2)
 
-where `d_p=p` for `p≡3 mod 4` and `d_p=3p` for `p≡1 mod 4`. In particular `δ>1/14` always suffices and `δ>1/35` suffices at `p≥19`. Even **arbitrarily small** positive δ suffices for equality unless a divisor `e|m+1` in §3 allows a signed totient balance or an exceptional quadratic splitting. For instance no exception is possible if `m+1<7` or if `m+1` is a power of an odd prime other than p. At odd m no two-pole second rows are possible eventually.
+where `d_p=p` for `p≡3 mod 4` and `d_p=3p` for `p≡1 mod 4`. In particular `δ>1/14` always suffices and `δ>1/35` suffices at `p≥13` (both 13 and 17 are 1 modulo 4). Even **arbitrarily small** positive δ suffices for equality unless a divisor `e|m+1` in §3 allows a signed totient balance or an exceptional quadratic splitting. For instance no exception is possible if `m+1<7` or if `m+1` is a power of an odd prime other than p. At odd m no two-pole second rows are possible eventually.
 
 Under (2), allowing either pole type, existence of pairs (for some fixed m and some `δ` as in (2)) is equivalent to `E(h,p)`, i.e. `h/p` a sum of three positive integer reciprocals. The old fixed-delay condition asked for `max u_l=O(p^i)`; replacing this by `≤(p^i)^{1+o(1)}` is the point here. The old (stronger height) criterion at **any** positive rate is unchanged. For the new height at small δ we distinguish two questions: does the second ratio have to equal the first (no, §5), and must the first itself be bounded in height? Equality is only a sufficient mechanism.
 
@@ -93,7 +93,7 @@ with absolute value at most 6 (if only q occurs use the preceding single-index t
 Take `j=1+n!` for n large, `k₁=k₂=1`, `A=B=1`. Both examples work for **each** h=4 and 8. We give `A',B'` whose ratio differs from 1 by the claimed order, so the max share distance does too by (3). All heights are even `O(p^i)`.
 
 * `p=7`, `m=6`, `X=7^{(j−1)/14}`. Take `A'=F(X)`, `B'=F(−X)` where `F=343X⁶+343X⁵+147X⁴+49X³+21X²+7X+1`. Then `N₂=(1+7X²)F(X)F(−X)`. Both values are positive odd, 1 mod 7; their resultant has absolute value `2⁶·7²¹`, so they are coprime. The omitted factor is divisible by 8. The ratio defect is asymptotic to `2/X`, of rate **1/14**.
-* `p=23`, `m=104`, `X=23^{s/105}`. Take `A'=Φ₃₀(X)Φ₁₄(X)`, `B'=Φ₄₂(X)Φ₆(X)`. Their product divides `N₂=1+X^{105}` with `1+X` left over, divisible by 8; both values are positive and 1 mod 23. The resultant is `18225=3⁶·5²`; `B'=X¹⁴−X⁷+1` has no root modulo 5 and modulo 3 can vanish only at `X≡−1`, where `A'` is nonzero modulo 3. Both products are monic of degree 14 and `A'−B'` has leading term `−X¹¹`, giving rate **1/35**.
+* `p=23`, `m=104`, `X=23^{s/105}`. Take `A'=Φ₃₀(X)Φ₁₄(X)`, `B'=Φ₄₂(X)Φ₆(X)`. Their product divides `N₂=1+X^{105}` with a cofactor divisible by `1+X`, hence by 8; both values are positive and 1 mod 23. The resultant is `18225=3⁶·5²`; `B'=X¹⁴−X⁷+1` has no root modulo 5 and modulo 3 can vanish only at `X≡−1`, where `A'` is nonzero modulo 3. Both products are monic of degree 14 and `A'−B'` has leading term `−X¹¹`, giving rate **1/35**.
 
 These are not false positives for `E(h,p)`; both first rows already come from a solution. The two examples show why interpreting a sharp contact theorem as eventual equality at every positive rate would be incorrect. See §7 for specialization even without equality.
 
@@ -106,7 +106,7 @@ These are not false positives for `E(h,p)`; both first rows already come from a 
 | F3 composite zeros | No composite base, in particular none of `composite_zeros_le8e6`; one p-valuation is essential. |
 | F4 prime zeros | No restriction to (★) or 𝔊* at any `star_prime_zeros` or `gstar_zeros`; only arbitrary full solutions transfer. |
 
-Dependencies: GEOM (4) is a hypothesis, not discharged by any Lean verification here. Classical other inputs in §§2–3: Capelli's binomial criterion, cyclotomic Galois theory and the quadratic conductor formula. No Hu count, Kummer GRH or uniform-in-p input. Replay the two finite polynomial checks in §5 with `ulimit -v 900000; timeout 30 uv run --offline --no-project python scripts/z109_pair.py` (SymPy, one author engine). No census or exceptional-set computation.
+Dependencies: GEOM (4) is a hypothesis, not discharged by any Lean verification here. Classical other inputs in §§2–3: Capelli's binomial criterion, cyclotomic Galois theory and the quadratic conductor formula. The exceptional splitting is classical Aurifeuillian factorization; no priority claim. No Hu count, Kummer GRH or uniform-in-p input. Replay the two finite polynomial checks in §5 with `ulimit -v 900000; timeout 30 uv run --offline --no-project python scripts/z109_pair.py` (SymPy, one author engine). No census or exceptional-set computation.
 
 ## 7. Arbitrarily small rates: matching or separation of heights
 
@@ -136,7 +136,7 @@ The reason is a return at **zero** of exactly the same order as the contact at i
 
     b=2e,    l₀=√(l p/d₀),    U=√(a/d₀)=l₀ p^{(s/e−1)/2}.
 
-Here `l₀` is integral, `l=(d₀/p)l₀²`, and F(1),G(1) are values of fixed integral polynomials in U, constant 1. Indeed these are precisely the rational products from the root orbits in §3 written with `Y=√d₀ U`; they divide `1+(d₀ U²)^e` with constant 1, so are integral by Gauss. The variable `U=P^{1/b+o(1)}`.
+Here `d₀` is the squarefree part of `lp` because `s/e` is odd, so `l₀` is integral, `l=(d₀/p)l₀²`, and F(1),G(1) are values of fixed integral polynomials in U, constant 1. Indeed these are precisely the rational products from the root orbits in §3 written with `Y=√d₀ U`; they divide `1+(d₀ U²)^e` with constant 1, so are integral by Gauss. The variable `U=P^{1/b+o(1)}`.
 
 In either case write these fixed polynomials `f(U),g₀(U)`. In the first case their roots are on the unit circle; in the second this holds in variable Y. Each is real, with no positive root; conjugation then pairs inverse roots on the circle, and the leading coefficient in the unit-circle variable is 1. Thus the equal-degree polynomials are self-reciprocal in that variable. If their degree is n and `f−g₀` has degree `n−r₀`, the difference has order **exactly** `r₀` at 0 as well, unchanged by the constant rescaling. Hence `β=r₀/b`, `1≤r₀≤b`. Take `L=l₀^{r₀}`. This divides `k₂`, is comparable to `k₂^β` (the possible `d₀|m+1` in the split case are bounded), and divides `f(U)−g₀(U)`. Now `k₂|A'+B'` implies `k₂|A f(U)+B g₀(U)`. Since `f(U)≡g₀(U)≡1 mod l₀`, we obtain `L|A+B`, as required. This uses the order at zero, not just the value there.
 
