@@ -1,0 +1,5 @@
+A: (G) instances n,d<=600: 75390 (with gcd(n,d)>1: 5111); n≡1(4): 29464
+A: violations of §3 (-t square mod n): 0; of §6 (t square mod n, n≡1(4)): 0
+B: closed forms / det / char squares verified on 3000 random parameter sets
+C: integral §6 gluings in Z (n≡3 (4)): 3960, of which gcd(n,d)>1: 137; all unimodular, sig -2, char square ≡ -2 (8)
+D: diag(p,q,-pq) gluings p,q<300 with mutual squares: 3520, all sig 1 and char square ≡ 1 (8); p≡q≡3(4) mutual-square pairs: 0
