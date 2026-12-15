@@ -1,0 +1,17 @@
+U=200
+zero p=409 sqfree_frac=0.610 mean_logpow_ratio=0.1873 nowitness_u<=60=True
+zero p=577 sqfree_frac=0.605 mean_logpow_ratio=0.1827 nowitness_u<=60=True
+zero p=5569 sqfree_frac=0.605 mean_logpow_ratio=0.1404 nowitness_u<=60=True
+zero p=9601 sqfree_frac=0.620 mean_logpow_ratio=0.1344 nowitness_u<=60=True
+zero p=23929 sqfree_frac=0.605 mean_logpow_ratio=0.1266 nowitness_u<=60=True
+zero p=83449 sqfree_frac=0.590 mean_logpow_ratio=0.1183 nowitness_u<=60=True
+zero p=102001 sqfree_frac=0.600 mean_logpow_ratio=0.1123 nowitness_u<=60=True
+zero p=329617 sqfree_frac=0.615 mean_logpow_ratio=0.0943 nowitness_u<=60=True
+zero p=712321 sqfree_frac=0.610 mean_logpow_ratio=0.0963 nowitness_u<=60=True
+zero p=1134241 sqfree_frac=0.615 mean_logpow_ratio=0.0873 nowitness_u<=60=True
+zero p=1724209 sqfree_frac=0.615 mean_logpow_ratio=0.0809 nowitness_u<=60=True
+zero p=1726201 sqfree_frac=0.600 mean_logpow_ratio=0.0866 nowitness_u<=60=True
+zero p=5212561 sqfree_frac=0.610 mean_logpow_ratio=0.0808 nowitness_u<=60=True
+zero p=8813281 sqfree_frac=0.620 mean_logpow_ratio=0.0786 nowitness_u<=60=True
+zeros: mean sqfree frac 0.6086, mean log(powerful part)/log(p+u) 0.1148
+control (280 primes =1 mod 4, same scales): 0.6066, 0.1132
