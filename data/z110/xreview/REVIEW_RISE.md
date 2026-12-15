@@ -1,5 +1,7 @@
 # z110 RISE — independent hostile review (Astra)
 
+**R9: REVISE Lemma 5.1** at `1c6abc3d02292550ee0dc5b6d8a639fa007a7873`: the R6 leastness gap is now used in a labelled result.
+
 **R8: lift congruences check for positive representatives; R6 logic issue pending** at `a076253a02d8b07fbc03c895b0ff32701823d488`.
 
 **R7: finite correction ACCEPT; R6 logic issue pending** at `5fed7dc37c0a1bcf9cba6bf7df1820532832e718`.
@@ -89,3 +91,7 @@ Verified base and R6 ancestry, `diff --check` and all changes (`RISE.md`, `z110_
 ## R8
 
 Checked base and R7 ancestry, whitespace and the only addition (lift test, §2). For positive odd a representing a nonzero nonsquare mod P, `(P,a)=1`; if `Pm′=s′²+a` and `m′≡−P (4a)` then `(s′/P)²≡−1 (a)`, so `a≡1 (4)` by the binary criterion. But `s′²+a≡−P²≡3 (4)` forces s′ even and `a≡3 (4)`. This rejects the specified direct modulus. I requested positivity also for d (`a=−1,s′=1` otherwise gives `m′=0`), and qualification of the claim about *proper* divisors (m′ itself is one): failure of the full-quotient test is not a theorem ruling out other divisor choices. The R6 objections to use of `LU₁` still apply.
+
+## R9
+
+Verified ancestry from base and R8, whitespace and whole change (Lemma 5.1 and §0 label in the note). The claim of a least non-four-square from arbitrary failure in IE₁ is **not justified**; see R6. `LU₁` cannot be used here without an explicit extra assumption or proof of the required instance. Starting with an actual minimum, the Euler-factor argument works for `0≤m<P₀`. For an odd prime q the modular implications check: if the second binary norm is nonzero, its ratio with the first gives −1 as a binary norm by multiplicativity (denominator squared after multiplication). If the second norm vanishes, use either a nonzero pair representing zero or, when both coordinates vanish, the first pair. Nonzero coordinates of absolute value below q stay nonzero. Hurwitz gives the reverse. If `−1=a²+b²+c²` in the residue field and `1+a²≠0`, multiply `b²+c²` by `1+a²` and divide by `(1+a²)²`; if zero, −1 is already a square. Thus the level check is sound **conditional on the minimum**. No iff for IE₁ provability follows here: in addition to the leastness gap, a reduction from the all-odd failure to a prime failure would need proof unless using the factor-escape version.
