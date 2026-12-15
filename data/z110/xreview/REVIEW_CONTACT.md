@@ -9,11 +9,14 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 |---|---|---|
 | `4f7c626de7287ad8648225b1eff4c9cc22198e8f` (R1) | §§0–5, Theorem A | ACCEPT at label CONDITIONAL on Dickson (12 forms); no MUST |
 | `301e53da7fc0c66f819043cab89a3d06634dc7ce` (R2) | §§0,6–8, Theorem B | ACCEPT at labels (PROVED rel. Dirichlet + ternary prime pattern at the four `(8,p)`; CONDITIONAL elsewhere); no MUST |
-| `3df8ac68c178743768a86900ab983492ac9d393d` (R3) | §9 Theorem C; S1–S5 edits | ACCEPT at label PROVED rel. Dirichlet + ternary prime pattern; no MUST; S7–S8 wording open |
+| `3df8ac68c178743768a86900ab983492ac9d393d` (R3) | §9 Theorem C; S1–S5 edits | ACCEPT at label PROVED rel. Dirichlet + ternary prime pattern; no MUST; S7–S8 wording (fixed in R4) |
+| `692b5665a6fc72d245b96f150d4beeaa85d0d261` (R4) | §10 Theorem D; S7–S8, Q4–Q6 edits | one MUST (M1, 2-adic compatibility in §10.1) and typo S10; superseded |
+| `3fc484d1f570e1eee83d1bec07dd854d375edddd` (R4a) | M1 and S10 corrected (two-line diff, checked) | ACCEPT: supply PROVED rel. Dirichlet + ternary prime pattern; fixed-rate test CONDITIONAL on (V), elementary at exact equality |
 
-Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c` verified with `git merge-base --is-ancestor`. The full scoped diff
-`8167c131b..3df8ac68c` is the single file `notes/z110/CONTACT.md` (287 lines; no scripts, no data); `git diff --check` clean.
-Triage METHOD-CX and "STATUS delta: none" are agreed: Theorems A–C are **direct F2 falsifiers** (they hold at
+Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f` verified with `git merge-base --is-ancestor`.
+The full scoped diff `8167c131b..3fc484d1f` is the single file `notes/z110/CONTACT.md` (390 lines; no scripts, no data);
+`git diff --check` clean at every pin.
+Triage METHOD-CX and "STATUS delta: none" are agreed: the supply Theorems A–D are **direct F2 falsifiers** (they hold at
 `8/11, 8/17, 8/131, 8/241`, where E fails), so they limit how far the z108–z109 sufficient tests can be weakened. They
 are not evidence towards `E(4,p)` at any prime.
 
@@ -32,7 +35,14 @@ Rows are `(A,B,k)` with `(A,B)=1`, `p∤ABk(A+B)`, `k|A+B`, `hAB | 1+k p^j` (not
 * **C (same unconditional inputs; every prime `p≥5`, `h∈{4,8}`).** Same conclusion with target `r₁^U : r₂^V` for any two
   primes `r₁,r₂>p+1`, `χ(r₁)=−1`, and all `U,V` in two progressions; such targets are dense on the open edge.
 
-None of A–C reaches a fixed exponent `p^{−δj}`; within one stage of B/C the exponent E is fixed but then `E | j`, so j does
+* **D supply (same inputs as C; `p≥5`, `h∈{4,8}`).** At each `1+iM`, `i≤N`, rows in **both** charts of (15) — I: `hAB|1+kP`
+  (two-pole, edge ratio), II: `hAB|P+k` (one-pole, direction at the vertex) — with `|v/v₀−1|≤P^{−1/b(M)}` to the same
+  `v₀=Q/B₀`, one multiplier prime per chart.
+* **D test (CONDITIONAL on rational truncated Vojta (V); elementary at exact equality).** `E(h,p)` holds iff for
+  infinitely many `M→∞`, `M→0` profinitely, there is one row (15) at each `1+iM`, `1≤i≤17`, chart free at each i,
+  `log k=o(M)`, with `|v_i/v_l−1|≪p^{−δM}` for all pairs; no bound on `v_i`, no height ceiling, no common limit.
+
+None of A–D's constructions reaches a fixed exponent `p^{−δj}`; within one stage of B/C the exponent E is fixed but then `E | j`, so j does
 not tend to 1 profinitely inside a stage. I checked that this is why there is no clash with `GEOM` Thm B, `RETURN` §1 or
 `INVERT` §1 (which need a fixed δ along `j→1`), nor with the elementary `δ>1/2` spacing argument of `GEOM` §2.
 
@@ -73,6 +83,24 @@ The E-th power map is bijective on `(ℤ/QB₀)^×`, so `X≡−1 (QB₀)`. `G(�
 `W≡H+B₀Y (ℓ)`, root `≡−H/B₀` mod `λ^{min(a,b)−1}`; `θ_{TE}`; the two classes of E agree modulo `gcd(R,dℓ^t) | C` (both
 are 1); `gcd(iL,Edℓ^{TE})=dℓ^t`. `h=4`: `1+kp^j≡4 (8)`. Density of `r₁^U/r₂^V` on two progressions: irrational rotation.
 
+**§10 (R4/R4a).** Chart II rows: shares `(hP/(P+k), hAk/((P+k)N), hBk/((P+k)N))`, valuations `(j,0,0)`, `u∈ℤ[1/p]`.
+*§10.1:* `Z^E+λ^E` splits into homogeneous cyclotomic factors; `Z≡−λ (hQB₀)` from `λ^z≡−p`, `E≡z (R)`, `(E,φ)=1` and odd
+exponents at h; coprimality as in §6 because `(Z,λ)=1`; labels mod p are `Qλ^n, B₀λ^n`; Hensel with `Y=p^{−j/E}`,
+`v≡1/p`; `(r₁/ℓ₋)=χ(r₁)` (reciprocity redone for `ℓ₋≡−p (4r₁)`); `h=4`: `P+k≡4p≡4 (8)`. **M1 (found on R4):** the two
+requirements `U≡(ℓ_±−1)/2 (ℓ_±−1)` are compatible iff `v₂(ℓ₊−1)=v₂(ℓ₋−1)`, which "same class mod 8" does not give in the
+class 1 mod 8 (`h=8, p≡7 (8)`; `h=4, p≡3 (8)`). R4a adds `ℓ₋≡ℓ₊ mod 2^{1+v₂(ℓ₊−1)}`; this is compatible with
+`ℓ₋≡−p (h)` since `ℓ₊≡−p (8)`, and closes the gap. *§10.2:* compared line by line with `RETURN` §§2–3,5. Only the
+one-axis rule (K) and the strict-transform support statement are used, with axis `W=p^M` and marks `1+pk_iW^i` or
+`k_i+pW^i` (normalised to `1+cW^i`, the constants kept in the integral z). `RETURN`'s use of `v≍1` is replaced by
+`|b|,|c|≤1` (from `ht v_i≤log N_i`) and the real relation `ib+lc=0`; both normalised marks are irreducible because
+`D|M` gives `gcd(1+iM,iD)=1`; `log gcd(N_i,N_l)=o(M)` from the p-orders of the roots (`i≠l`); then `γ=1` by spacing. I
+found no hidden use of η, of a height ceiling on u, or of a common limit. (V) itself is a hypothesis; not audited.
+*§10.3:* (17) in both charts with `(α,β)=(p,1),(1,p)`; every inequality re-derived: `xy≫AB` (parity of `hBCd_z=β`);
+`A | αBd_z+βd_xd_y`; `z/B→∞` forces B,C bounded, `z=O(√A)` and `hBCT=p`, impossible; hence `x≍A`, `z≍B`, `D,d_x,w`
+bounded; bounded B impossible (constant term); `C≫B`, `d_y≪A/B²`, `A≍B²`, `T₁,T₂` bounded; final identity (with the
+`d_x` restored in R4a; S10) is positive. `a=b` needs nothing extra. Specialisation: chart I is `GEOM` (3); chart II is
+the Type II shell form `m=k | A+B`, `hAB | p+k`.
+
 ## 3. Numerical verification (reviewer-coded, independent of the author's code; bounded scratch, not committed)
 
 | check | coverage | independent? |
@@ -81,13 +109,16 @@ are 1); `gcd(iL,Edℓ^{TE})=dℓ^t`. `h=4`: `1+kp^j≡4 (8)`. Density of `r₁^U
 | Thm A §§2–4 rebuilt from the text | `(p,h)` ∈ {(7,4),(11,8),(13,4),(17,8),(131,8),(241,8),(241,4),(193,4),(2521,4),(3361,4),(409,4),(23,8)} × 2 seeds: 12 forms integral, nonproportional, no fixed prime divisor (all step primes; all other primes <200); on 60 progression values × 3 rows: (2), (3), `k_i|S_i`, `q_F≡−1 (4p)`, exact 2-part, Jacobi `(p/q_F)=(−k_i/q_F)=1`; 0 failures | independent |
 | §2 local triangle | exists for every prime `7≤p<300`; none at `p=5` | independent |
 | Thm B §§6–7, index `i=1` | `p=11, ℓ=5, q=719, (a,b,c)=(7,11,17), E=17017`: j (39,540 bits) solving (10) and `j≡1 (4!(q−1)dℓ)`; `ℓ^E | qF(X)+G(X)` verified mod `ℓ^{E+1}`; control phase `j/E+d` gives `v_ℓ=2`; `v≡−H`; `θ_E≡θ_t≡w`; separate q-side `X≡−1 (8q)` | independent |
+| Thm D §10.3 (17) | all solutions with the divisor conditions, `A≤6000`, both charts (C engine): `(p,h)=(5,4)`: max A 61/11 (I/II); `(7,4)`: 316/23; `(11,8)`: 393/23; `(13,4)`: 197/27; `(17,8)`: 71/71; none in `(400,6000]`; also Python scan `A≤300–500` at `p=29,131,193,241,2521` (inconclusive there: bound not reached) | independent |
+| Thm D Ramsey step | exhaustive over all 2-colourings: least N with a monochromatic `{a,b,a+b,2a+b}` is 17 if `a=b` allowed (16 fails); with `a≠b` no `N≤21` | independent (note's script also replayed: `17 ok`) |
 | Thm C §§9.1–9.2 | `(p,h)` ∈ {(5,4),(7,8),(131,8),(241,8),(17,8),(11,8),(13,4),(193,4),(2521,4)}: ℓ found, `(r₁/ℓ)=−1`, `r_i∤d`, U solved, (12); (13), `gcd(z,R)=1`, (14) with truncated exponents `n_i≤6` | independent |
 
 **Not covered numerically (stated limits).** No actual 12-prime value for Thm A and hence no end-to-end Thm A row from the
 proof's recipe (the two §5 instances are found by search and test only the determinant/order pattern, as the note says).
 For Thm B, indices `i≥2` need `E≈ℓ^{t}` with t of the size of the previous E; for Thm C even `i=1` needs
-`j≡1 (φ(r₁^U r₂^V))` with `U≥10⁹`. These parts rest on the hand verification of §2 above. The first Thm B run completed;
-further seeds were started under a time bound and are reported only if they finished (see `CONTACT.review`).
+`j≡1 (φ(r₁^U r₂^V))` with `U≥10⁹`. Thm D supply (§10.1) is likewise beyond computation. These parts rest on the hand verification of §2 above. The Thm B
+run at `p=11` completed; three further seeds were started under a time bound and are reported only if they finished
+(see `CONTACT.review`). The §10.3 scan is evidence for boundedness at small p only; the proof is the hand check.
 
 ## 4. Screens F1–F4 and scope
 
@@ -101,14 +132,17 @@ further seeds were started under a time bound and are reported only if they fini
 
 No MUST at any pin. SHOULD items S1–S5 (L∈S wording; multiplicities in `(cd/k)`; "weakened test" wording; ternary
 Vinogradov suffices instead of GTZ; "E fixed per stage") were raised on R1/R2 and are **fixed in R3** (diff checked).
-Open SHOULD on R3: **S7** §0 "Result B–C … every prime p≥5" merges Thm C with Thm B (B alone is the four `(8,p)` plus a
-conditional extension); **S8** §9 should say "(7) with q replaced by `Q/B₀`, `k=λ^E`, quantifiers of Thm B".
+S7 (§0 merged B with C) and S8 (Thm C quantifiers) were raised on R3 and are **fixed in R4**. On R4: **M1** (MUST, the
+2-adic compatibility of the two U-classes in §10.1) and **S10** (missing `d_x` in the last display of §10.3) — both
+**fixed in R4a** `3fc484d1f` (diff of two lines, checked). Pre-pin questions Q4 (Ramsey needs `a=b`), Q5 (channel II is
+outside `RETURN`'s stated hypotheses, so the factor step must be re-proved), Q6 (rate in M; phases) are answered in §10.
+Nothing open at R4a.
 Early `.live` exchanges (not in any pin): diagonal `a=B` of the mixed quadric is vacuous at `h=4`, `p≡1 (4)`; a mixed
 contact exists at `8/241` (author's own example, replayed); both were conceded/used by the author before pinning.
 
 ## 6. Reviewer independence
 
 I originated no argument in the note. Reviewer scratch (`RCONTACT-scratch/mixed0.py, r1_check.py, r2_check.py,
-r3_check.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
+r3_check.py, r4_check.py, r4scan.c, ramsey.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
 cited prime-pattern theorem (ternary `p₁+p₂−p₃=1`, or Green–Tao) and Dirichlet are standard; their statements were not
 re-audited. Dickson and Kummer-field GRH are hypotheses.
