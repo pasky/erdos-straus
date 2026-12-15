@@ -1,6 +1,6 @@
 # REVIEW_UNITS — independent hostile audit of `notes/z110/UNITS.md`
 
-Reviewer: RUNITS (Claude; other lab than the author, Astra). Date: 15 Dec 2026, 21:02–21:15 UTC. One scoped audit.
+Reviewer: RUNITS (Claude; other lab than the author, Astra). Date: 15 Dec 2026, 21:02–21:10 UTC. One scoped audit.
 Reviewed pin: `6224c10b2d234250209679dd952ef1d51caf7e55` (`campaign/z110-units`; parent `8167c131b`, one file, +138 lines, no scripts or data).
 Dependencies read at the pins in `UNITS.ready`: `5a54c535f:notes/z110/HOLZER.md` §1, `03abc1e43:notes/z110/BRAUER.md` §7; on main `notes/z83/IE1_DECIDER.md` §10, `notes/z79/IE1_BASE.md` §4, `notes/z84/IE1_ALGO.md` §4, §4.1; archived Smith 1993 §§5–6.
 No other reviewer's report was read.
