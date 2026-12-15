@@ -132,3 +132,27 @@ Inherited without re-proof:
 * `LOGIC_SPLIT_SQUARE_TEST` (all previously reviewed).
 
 No standard counterexample, no CLAIMED event. ES remains open.
+
+## Pinned final check: `e2343dee6` against `dbc4f2829` (§0 header and §9 only)
+
+**Verdict: ACCEPT.** M1–M4 and S1–S3 are resolved.
+* **M1:** triage is now RECORD (§1E row replacement).
+* **M2:** the merged row says "one countable", defines GT inline and marks GT as constructed.
+* **M3:** ADD is credited, and the note says neither proof depends on the other.
+* **M4:** the Result and Review lines are precise.
+* **S1:** `B+F+N+TS+GT ⊬ eventual ES`; whether `B+F+N+TS ⊢ GT` is explicitly not addressed.
+* **S2:** "unit-square class" is defined.
+* **S3:** the reordering step now cites `LOGIC_PID_INTERVAL_AUDIT.md` step 3.
+
+**Erratum to this report (author's correction accepted).** Square-unit marks force `P≡1 (8)`, but **not** `P≡1 (840)`. The class is a unit square modulo 840, for example `121=11²`. Two places above are wrong: check 3's "hence `P≡1 (840)`" and the M2 row text "(so `P≡1 (840)`)". The row's "including 1 mod 840" is correct.
+
+**New since my review: extended clause 3 and the window corollary.** I checked both and they are correct.
+* **Extended clause 3.** It allows ordinary positive primes, for example 2, in the forbidden products. These still map to positive elements of the old ordered field.
+* **The corollary itself.** Take a denominator `x` with `p/4<x<p`. This is a unit mod `p`, and `d=4x−p` is the same level.
+  * With two multiples of `p`, the triple gives `a/b≡−1 (d)` with `a,b|x`.
+  * With one multiple, `dd′=p²+4ck²` gives `p²/(4ck²)≡−1 (d)` with `c,k|x`.
+  * All factors are units mod the prime `d≠p`.
+
+  Both cases are forbidden products, so no ES triple at `p` has the selected `x` as a denominator. Only that denominator is excluded, as stated.
+
+Other changes: only the header and Review lines. §9.1, §9.3 and the theorem's clauses 1–2 are unchanged from `dbc4f2829`. No new MUST fixes.
