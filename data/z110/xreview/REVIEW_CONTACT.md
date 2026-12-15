@@ -15,10 +15,11 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 | `64d967d6dbe42b8e0e93097ff4d1bb61f7342894` (R4b) | §0 `Result:`/`Review:` headers only (diff vs R4a checked; no mathematical change) | ACCEPT carries over |
 | `afafd29b96505f3a017676a1c086e5cbc1378c85` (R5) | §0 Result E; new §11 Theorem E | ACCEPT: elementary test PROVED; power-close variant CONDITIONAL on (V); no MUST; SHOULD S11–S13 |
 | `b387ba29b0e87084a9631ff1561e4542571d1d2f` (R5a) | S11–S13 applied (finite form of E, `H≥2` reason, §0 triage wording); no proof change (diff checked) | ACCEPT; S14 raised |
-| `869c9bdec90e71b7932306f45b8b43a21319dca1` (R5b) | S14 applied: §0 Result E wording and one paragraph in §11.2 (`μ=1` positive branch empty under (20)); diff checked, embedded replays green | **ACCEPT (final reviewed pin); nothing open** |
+| `869c9bdec90e71b7932306f45b8b43a21319dca1` (R5b) | S14 applied: §0 Result E wording and one paragraph in §11.2 (`μ=1` positive branch empty under (20)); diff checked, embedded replays green | ACCEPT; nothing open |
+| `8d25efda8dc7e0b4b062d2a0b74582d946961af4` (R6) | §0 Result F; new §12 Theorem F (pinned 22:57 UTC, ten minutes before the author's deadline) | ACCEPT: lower bound PROVED (elementary + Pell units), upper bound PROVED rel. number-field Subspace and S-unit theorems; no MUST; S15–S16 wording |
 
-Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9 → b387ba29b → 869c9bdec` verified with `git merge-base --is-ancestor`.
-The full scoped diff `8167c131b..869c9bdec` is the single file `notes/z110/CONTACT.md` (472 lines; no scripts, no data);
+Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9 → b387ba29b → 869c9bdec → 8d25efda8` verified with `git merge-base --is-ancestor`.
+The full scoped diff `8167c131b..8d25efda8` is the single file `notes/z110/CONTACT.md` (508 lines; no scripts, no data);
 `git diff --check` clean at every pin.
 Triage and "STATUS delta: none" are agreed. The supply Theorems A–D are **direct F2 falsifiers**: they hold at
 `8/11, 8/17, 8/131, 8/241`, where E(8,p) fails, so they limit how far the z108–z109 sufficient tests can be weakened; they
@@ -53,6 +54,10 @@ Rows are `(A,B,k)` with `(A,B)=1`, `p∤ABk(A+B)`, `k|A+B`, `hAB | 1+k p^j` (not
   hypothesis. In the proof a single pair with `k=l` and `L>16(p+1)(p²+H)` already suffices (note (20)). **Caveat
   (R5b, verified):** for the orientation II at `M+1` (`μ=1`) every such deep pair is already an ordinary Type II row on
   the same labels, so that half of E is the ordinary solution restated; only `μ=p` (with (18)) is a genuinely different target.
+
+* **F (PROVED; upper bound rel. Subspace and S-unit theorems).** In an exact sequence as in E, pairs that do not
+  specialise on their own labels (`hAB∤μk+ν`) eventually have `μ=p`, `k=l` and `2^{v₂(M)} ≪_{p,h} log k = o(M)`; so the
+  odd part of M must also tend to infinity. A restriction on where a new source could be, not a construction.
 
 None of A–D's constructions reaches a fixed exponent `p^{−δj}`; within one stage of B/C the exponent E is fixed but then `E | j`, so j does
 not tend to 1 profinitely inside a stage. I checked that this is why there is no clash with `GEOM` Thm B, `RETURN` §1 or
@@ -127,6 +132,21 @@ linear in `W=p^M` with normalised coefficients of p-order `1` and `−1`; both i
 `gcd(M±1,D)=1`; `b+c=0` from real logs, then `γρ^b=1` with `ord_p ρ=2`, γ a p-unit, forces `b=0`. Converse checked in
 both charts.
 
+**§12 (R6).** *Freezing:* `(hvjR−p)S=pR+j` with `R≤S` gives `(hvR−1)j≤2p`, so `v,j,R,S` and then `k₀,e,t,f,u,H,c,d` are
+bounded; `μ=1` is excluded by S14 and `a=b=1` by the restriction; `ab | p^M+1`. *Unit:* `Δ=H(H−p²)≠0`; the conic is
+`Pa²+2Qab+Jb²=f²u` at `(a,b)` and at `(1,1)`; `N(Pa+(Q+z)b)=P·f²u`, so `N(U)=1`; scalar part
+`b+d(p+c)(a−b)/(f²u)` is an integer because `p+c`, `p+d`, `b−a` are multiples of `fu/t` and `t² | u`; integer trace and
+norm 1 make U a unit; `f²u(U−1)∈Lℤ[z]`. Imaginary and split cases give bounded U, hence `a=b=1`. Real case: `U=±ε^n`,
+`U≡1` mod `L/2^w` (odd part of `f²u` is invertible), `r | n`, exact 2-power `2^{s+v₂(n/r)}` for `ε^{2n}−1`, so
+`n≥rL/2^{w+s}`; `a=λε^n+λ'ε^{−n}` with `λ≠0` gives `log k≍n`. *Upper bound:* if `n≫M`, a fixed D makes the tail
+`O(p^{−3M})`; the Subspace product is `≪(p^{−3M}(Y+1))^{1/2}` (S-unit coordinates contribute 1; W contributes
+`≤(Y+1)^{1/2}` at the other real place and `≤1` over p) against height `p^{O(M)}`; a linear relation gives a nonzero
+Laurent polynomial in `(ε^n,p^M)` since `λX+λ'/X ∤ Y+1`; the S-unit theorem then fixes a ratio of two distinct monomials,
+impossible by p-adic growth in Y and real growth in X. The identities were also verified symbolically (`r6_sym.py`).
+The Subspace and S-unit theorems are standard published results; I checked hypotheses and the exponent count but did not
+consult source statements. Review time for this pin was short (pin 22:57, review 23:01 UTC); every line was nevertheless read
+and re-derived.
+
 ## 3. Numerical verification (reviewer-coded, independent of the author's code; bounded scratch, not committed)
 
 | check | coverage | independent? |
@@ -172,13 +192,15 @@ All three are **fixed in R5a** `b387ba29b`; the finite form was re-checked (nega
 independently): for `μ=1` the positive branch of §11.2 is empty under (20) — the note's argument `dc=1−H<0 ⇒ (1+d)(1+c)≤0`
 is correct; my own check: `R+S=tf(2e+p)` against `RS=(e+p)t²/u≤(e+p)/2` violates `R+S≤RS+1`. So every deep `μ=1` pair
 with `k=l` is already the ordinary Type II row on the original labels (`k<p`, `hAB<p²`, `hAB | p+k`); only `μ=p` can
-carry non-ordinary pairs. **Fixed in R5b** `869c9bdec`. Nothing open at R5b.
+carry non-ordinary pairs. **Fixed in R5b** `869c9bdec`. Nothing open at R5b. On R6: no MUST;
+**S15** say that F inherits E's hypothesis (18) (it is what lets §11.2 run before the freezing step); **S16** say that the
+constant in (21) depends only on `p,h` because the frozen tuples form a finite set. Both are wording only.
 Early `.live` exchanges (not in any pin): diagonal `a=B` of the mixed quadric is vacuous at `h=4`, `p≡1 (4)`; a mixed
 contact exists at `8/241` (author's own example, replayed); both were conceded/used by the author before pinning.
 
 ## 6. Reviewer independence
 
 I originated no argument in the note. Reviewer scratch (`RCONTACT-scratch/mixed0.py, r1_check.py, r2_check.py,
-r3_check.py, r4_check.py, r4scan.c, ramsey.py, r5_pre.py, r5_check.py, r5_desc.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
+r3_check.py, r4_check.py, r4scan.c, ramsey.py, r5_pre.py, r5_check.py, r5_desc.py, r6_sym.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
 cited prime-pattern theorem (ternary `p₁+p₂−p₃=1`, or Green–Tao) and Dirichlet are standard; their statements were not
 re-audited. Dickson and Kummer-field GRH are hypotheses.
