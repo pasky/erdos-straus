@@ -1,0 +1,151 @@
+# REVIEW_FIBRES — independent hostile audit of `notes/z110/FIBRES.md`
+
+Reviewer: Claude (Opus-lab), cross-lab to the author (Astra). Branch `side-agent/z110-rfibres`. 15 Dec 2026, 21:38–21:58 UTC.
+Other reviewers' notes were not read. No new mathematics is originated here; this is a check of the author's proof.
+
+## 0. Verdict
+
+**ACCEPT (proof audit), relative to the stated inputs. No MUST-fix. Seven SHOULD-fix wording/citation items (§5 below).**
+
+| Pin | Covered | Verdict |
+|---|---|---|
+| `d5ebfc9a0a3f244f67b6283eb5ae96f5e84842b2` | §§0–4, full | ACCEPT rel. inputs |
+| `58eb75d797083d50430307665a821af18655bf6d` (cumulative, final reviewed pin) | §0 label/STATUS-delta edits and new §5, full; diff confirmed to leave §§1–4 unchanged | ACCEPT rel. inputs |
+
+Ancestry `8167c131b → d5ebfc9a0 → 58eb75d79` verified. Scoped diff from base: only `notes/z110/FIBRES.md` (one file, no
+scripts, no data). `git diff --check` clean on both commits.
+
+**Scope of what is accepted.** Everything is conditional on a *hypothetical* odd prime P of a signed U-model at which all
+units are squares. Nothing here decides ES, existence of nonsquares, or existence/non-existence of such a P. No
+contradiction is derived and none is claimed; I found none either.
+
+**What "rel. inputs" means for this report** (independent vs. trusted):
+* *Independently re-derived by me, line by line:* all of FIBRES §§2–5; and, of the inputs, the QUAD §10 local convention
+  and pole-filling argument, the QUAD §11 unit/generator calculation, the lifting induction giving the free product from
+  H²-detection, and the "H contains a conjugate of c₀" compactness argument; the definitions of V, L and J in BRAUER §§3–4
+  as used; the hypothesis-matching for BRAUER §7(1),(2) with `L=ℚ, h=2`.
+* *Trusted, not re-audited here:* BRAUER §§1–2 (LLL rigidity, `Br(R)=0`, gluing (A)) and the internals of §7 descent;
+  `z109/MODEL.md` §5 with `z108/COMPLEX.md` §2 (ES answer ⇒ (G)); QUAD §11's torsor argument that a split crossed product
+  kills the pro-2 obstruction (I checked instead the equivalent standard route: inflation `H²(G,𝔽₂)→H²(π₁,𝔽₂)` is
+  injective because the kernel of `π₁→G` has no index-2 open subgroup normalised into a pro-2 quotient, then Kummer).
+* *Classical theorems used as cited, applicability checked (§3):* Gabber `Br=Br′`, Merkurjev, Binz–Neukirch–Wenzel
+  open-subgroup Kurosh theorem for free pro-p products and cohomology of free pro-p products, Witt residue sequence for
+  a complete DVR, local class field theory for `ℚ₂(ζ_{2^n})`.
+
+**Dependency caveat (for the orchestrator).** The QUAD note at input pin `fb32767b7` lists reviews only through §9; FIBRES
+rests on its §§10–11. The PROVED label of FIBRES is no stronger than the review status of QUAD §§10–11 at that exact pin,
+and QUAD is reported as still being edited. Keep the pin, or recheck the used passages if it moves.
+
+## 1. Statement check (quantifiers)
+
+* Part 1: for every open subgroup U′ of `G=π₁(X)(2)`, the corresponding connected cover `Y=Spec B` has `Pic(B)/2=0`. ✔.
+* Part 2: hypotheses are (i) q an odd prime element not associate to P, (ii) exactly two unit squareclasses in `k=R/qR`,
+  (iii) **existence** of one BRAUER §§3–4 expansion J and one a with `J(a,q)=−1`. The proof uses exactly that one
+  expansion. (iii) is correctly said not to follow from existence of a nonsquare. Sufficient conditions listed (q
+  ordinary; `q≢1 (8)`; ES(q)) check out against BRAUER §4 (supplements; ordinary Jacobi recovered) and BRAUER §5 / z109 §5
+  (trusted). Conclusion `D⊆gHg⁻¹`, one g for the whole procyclic D. ✔.
+* Part 3 and §5: fixed ordinary r, uniformly in nonstandard q resp. d. In §5, d is positive, odd, coprime to P, z∈R; no
+  primality or factorisation of d. ✔.
+
+## 2. Proof audit
+
+### §2 (Picard groups; the cohomological comparison) — correct
+1. `H²_et(X,𝔽₂)` is detected at the given real closure. Kummer with `Pic A=0` (A Bézout) and Gabber give `Br(A)[2]`
+   Azumaya. `Br(H_P)[2]=0`: residue field quadratically closed of characteristic 0, so squareclasses of `H_P` are
+   `{1,π}`, `−1` a square, all symbols vanish, Merkurjev (also directly from the Witt sequence). Filling at P is
+   legitimate (2 is a unit of `R_(P)`, so `A→W_P`). Hypothesis of BRAUER §7(1) with `h=2`: a maximal ideal of `R[1/2]`
+   either contains P, hence is `PR` (filled), or has local ring a localization of A — including the non-closed-in-R
+   primes under `2R` such as `J₂∩R`, which I checked separately. The rational algebra is split at each odd ordinary ℓ
+   (comparison via a spread-out model and injectivity over `R[1/2N]`, then `W_ℓ→ℚ_ℓ`), and at ∞ if the real class
+   vanishes; reciprocity kills the invariant at 2. ✔
+2. Degrees 0,1: an M-torsor gives `π₁→M⋊Q` with Q a finite 2-group, which factors through G. ✔
+3. Trivial module, degree 2: both sides inject into `H²(C₂)=𝔽₂` compatibly and `χ_{−1}²` is nonzero on both. ✔
+   Degree 3 injective: `H³(G)→H³(⟨c₀⟩)` is an isomorphism for the free pro-2 product and factors through étale
+   cohomology of X. ✔
+4. Dévissage: with `0→𝔽₂→M→M″→0` the four-lemma on `H¹(M″)→H²(𝔽₂)→H²(M)→H²(M″)→H³(𝔽₂)` needs: epi, iso, (target), iso
+   (induction), mono. Exactly what is available. ✔ No asphericity is used.
+5. Shapiro/pushforward: `f_*𝔽₂` is the sheaf of `𝔽₂[G/U′]`, `f_*` exact, so `H²_et(Y,𝔽₂)=H²(U′,𝔽₂)`. Restriction to the
+   real point corresponds, via Mackey, to restriction to `g⁻¹⟨c₀⟩g∩U′` over `⟨c₀⟩\G/U′`; these represent every
+   U′-class of conjugates of `c₀` in U′, and free orbits contribute 0. Kurosh for open U′: `U′=(*C₂'s)*free`, so `H²(U′)`
+   is detected there. Kummer image of `Pic(B)/2` dies at every field point. ✔
+   Only Gabber on X is needed, not on Y. ✔
+
+### §3 (one prime of a cover) — correct
+* λ=(q,e) is invertible (locally `qB_λ` at λ, unit elsewhere); B is a normal domain. `λ=(β)J²` by part 1. ✔
+* C=cor(ψ,β) extends at every maximal of R other than `qR`: semilocal principalisation off `2,P,q`; over `W₂`, `W_P`
+  the parameter is a unit (q is a unit there), the specialised class vanishes (dyadic: by hypothesis on ψ, factor by
+  factor, corestriction commutes with base change; P: `Br(H_P)[2]=0`), so both poles fill. ✔
+* Real splitting: "ψ splits on every dyadic point" ⇔ ψ vanishes on `U′∩gHg⁻¹` for all g (stabilisers; `Gal(ℚ₂)↠H`);
+  every conjugate of `c₀` in U′ lies in such an intersection because H contains a conjugate of `c₀`. ✔
+* Residue at q: over `D̂_q`, B becomes a product of unramified DVRs indexed by the factors of `B/qB`; the adjusted
+  parameter has valuation 1 on the chosen degree-one factor and 0 elsewhere, so `∂C=ψ(λ)`. With two squareclasses and
+  `ψ(λ)≠0` this is the class of a. `C−(a,q)` has zero residue, comes from `Br(k)[2]`, lifts to `R_(q)` by symbols, and
+  the remainder fills. Hence `[C]=[(a,q)]_{V(q)}` in BRAUER's V; `L=0` on the left (real-split, diagonal), `L=1` on the
+  right. Contradiction. ✔ The argument genuinely needs the *detected* sign: without it the same computation only shows
+  `J(·,q)≡1` in every expansion.
+
+### §4 (single conjugate; part 3) — correct
+Procyclic D from Frattini rank one; the union of conjugates of H is compact; in a finite quotient the index-2 character
+of `⟨ḡ⟩` kills every `⟨ḡ⟩∩γH̄γ⁻¹` (else it would contain ḡ); pull back and apply §3. ✔ `D⊆gHg⁻¹` then moves H-fixed
+cosets to D-fixed cosets. `T^m=P` is finite étale with 2-group closure, has the dyadic point `T=1` because `P↦1` in
+`ℚ₂`; so P is a `2^r`-th power mod q; with `q|P+1`, QUAD §3 gives `q≡1 (2^{r+1})`. ✔
+
+### §5 (all odd divisors; new at `58eb75d79`) — correct
+* `T^N+P` is Eisenstein at the prime element P over the normal GCD domain R; B is a connected 2-cover. ✔
+* `I=(d,T−z)`: `B/I=A/dA`; locally at a maximal above I, `T^N−z^N=(T−z)S` with `S≡Nz^{N−1}` a unit (z is a unit mod d
+  since P is), and `T^N−z^N=−(z^N+P)∈dB`; so `I` is locally `(d)`. Index determinant in the basis `1,T^i−z^i` is d. ✔
+* `Pic(B)/2=0` ⇒ N-divisible, so `I=(β)J^N`; `Norm(β)w^N=du`, `u=±2^aP^b`; `u>0` because `E⊗K^rc` is a product of
+  copies of `K^rc(i)`, N is even and `d>0`. The sign matters and is handled. ✔
+* Over `W=R_(2)[1/2]`: `βγ^N`, `Norm(γ)/w`, d, u are all units, so the identity specialises to `ℚ₂` legitimately.
+  `B⊗ℚ₂=ℚ₂(ζ_{2N})` (`P↦1`). Norm group `2^ℤ×(1+2Nℤ₂)` (`2N≥4`); unit N-th powers are `1 mod 4N`; `u↦2^a`. Hence
+  `d≡1 (2N)`. ✔ `N=2` agrees with the Jacobi computation. `d|P+1`: take `z=1`. ✔
+
+## 3. Applicability of classical inputs (attacked specifically)
+* **Non-Noetherian base.** A is not Noetherian. Gabber's theorem in the de Jong form (quasi-compact separated with an
+  ample invertible sheaf; in particular any affine scheme) has no Noetherian hypothesis; the Galois-category theory of
+  finite étale covers needs only a connected scheme; étale over normal is normal, and a connected normal ring with
+  finitely many minimal primes (here: those of `B⊗K`) is a domain. All fine, but see S4.
+* **Merkurjev** is applied only to fields of characteristic ≠2 (`H_P`; `k=R/qR`, q odd). ✔
+* **Witt residue sequence** is used for 2-torsion over a complete DVR of residue characteristic ≠2. ✔
+* **Kurosh / free-product cohomology** is used only for *open* subgroups and `𝔽₂` coefficients. ✔
+* **Ramification.** ψ and B are étale over A, so the only possible poles of C are `2,P` (filled) and q (computed);
+  β contributes only at λ after the square adjustment. I looked for a missed pole at non-maximal primes and at the
+  primes below `2R`, `PR`: none, since BRAUER's V runs over maximal ideals of R and the punctured rings `W_t` are
+  localizations of A.
+
+## 4. Falsification attempts and consistency checks (all passed)
+* Abelianised shadow of part 2: `χ_P(D)=0`, i.e. P is a square mod q. Independently true under (ii),(iii): `J(P,q)=J(q,P)=1`
+  by reciprocity, and a nonsquare unit would have sign `J(a,q)=−1`.
+* Dihedral quotient of QUAD §13: part 2 predicts ordinary Frobenius is trivial or an *even* reflection; matches QUAD §13
+  (split case trivial; parity is `χ_P`).
+* Quotient `G→ℤ₂` through τ: part 2 says ordinary q are "`2^j`-th powers mod P" in the cover sense — consistent with
+  all-squares at P; no contradiction arises (no Chebotarev in the model), as the note's Limit says.
+* Part 3 / §5 at *ordinary* moduli must be compatible with QUAD §4 (P has odd order mod d). By hand for prime ℓ:
+  `z^N≡−P` solvable ⇔ `2N | ℓ−1`. Machine replay (my own script, scratch `RFIBRES-scratch/consist.py`, plain Python):
+  all odd `d<700`, all residues of odd order, `N∈{2,…,32}`: 4599 solvable cases, 0 violations. A first run to `d<3000`
+  produced no output within its 300 s limit and was not repeated at that size. This is a necessary-consistency test
+  only; it is independent of the author (the note has no computation) but says nothing about nonstandard d.
+* No ordinary odd prime divides `P+1` (order 2) — consistent with §5.
+* Classical analogue: H matches `G_{ℚ,{2,∞}}(2)=C₂*ℤ₂` with surjective dyadic decomposition group.
+
+## 5. Requested fixes (all SHOULD, none blocks the label)
+* **S1.** State `q>0` (J is defined at positive odd moduli) and "not associate to P".
+* **S2.** §5 "By §2 take `I=(β)J^N`": add that `Pic(B)/2=0` gives 2-divisibility, hence N-divisibility.
+* **S3.** Say that the proofs of parts 2–3 use only: H is the closed dyadic image and contains a conjugate of `c₀`. The
+  shape `H=C₂*ℤ₂` (QUAD §11 "Dyadic factor") is needed only for the displayed description. This narrows the dependency.
+* **S4.** Add one clause that Gabber, `π₁` and "connected finite étale over a normal domain is a normal domain" are used
+  for a non-Noetherian ring and hold there.
+* **S5.** §4: the fact `2^r | P−1` is QUAD **§4**; QUAD §3 is the root-of-`−1` implication. Fix the citation.
+* **S6.** Record in §0 that QUAD §§10–11 at `fb32767b7` are an input whose own review pointer is not in the QUAD header at
+  that pin (see dependency caveat above).
+* **S7.** Scope honesty: for *ordinary* q, part 3's power statement is already QUAD §4; say so next to it (the Boundary
+  paragraph does this only for §5). The new content is part 2 in the full group, nonstandard q under (ii),(iii), and §5.
+
+Non-blocking remark on triage: this is a necessary condition on a hypothetical countermodel rather than a no-go for a
+proof class; whether BARRIER-BROAD or a compression into the QUAD line fits is the orchestrator's call. The proposed
+STATUS delta text is accurate as worded, provided "at a hypothetical all-squares odd prime P of a U-model" is kept.
+
+## 6. Coverage statement
+Reviewed: full text of FIBRES at both pins; QUAD `fb32767b7` §§0,3,4,10–13; BRAUER `03abc1e43` §§0–5,7; z109 MODEL §5.
+Not reviewed: any other z110 note, any other reviewer's report, QUAD §§5–9, BRAUER §§6,8–10. No Lean. No further pins
+exist at the time of writing; later changes to FIBRES are not covered.
