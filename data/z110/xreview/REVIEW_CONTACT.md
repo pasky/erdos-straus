@@ -14,10 +14,11 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 | `3fc484d1f570e1eee83d1bec07dd854d375edddd` (R4a) | M1 and S10 corrected (two-line diff, checked) | ACCEPT: supply PROVED rel. Dirichlet + ternary prime pattern; fixed-rate test CONDITIONAL on (V), elementary at exact equality |
 | `64d967d6dbe42b8e0e93097ff4d1bb61f7342894` (R4b) | §0 `Result:`/`Review:` headers only (diff vs R4a checked; no mathematical change) | ACCEPT carries over |
 | `afafd29b96505f3a017676a1c086e5cbc1378c85` (R5) | §0 Result E; new §11 Theorem E | ACCEPT: elementary test PROVED; power-close variant CONDITIONAL on (V); no MUST; SHOULD S11–S13 |
-| `b387ba29b0e87084a9631ff1561e4542571d1d2f` (R5a) | S11–S13 applied (finite form of E, `H≥2` reason, §0 triage wording); no proof change (diff checked) | ACCEPT; nothing open |
+| `b387ba29b0e87084a9631ff1561e4542571d1d2f` (R5a) | S11–S13 applied (finite form of E, `H≥2` reason, §0 triage wording); no proof change (diff checked) | ACCEPT; S14 raised |
+| `869c9bdec90e71b7932306f45b8b43a21319dca1` (R5b) | S14 applied: §0 Result E wording and one paragraph in §11.2 (`μ=1` positive branch empty under (20)); diff checked, embedded replays green | **ACCEPT (final reviewed pin); nothing open** |
 
-Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9 → b387ba29b` verified with `git merge-base --is-ancestor`.
-The full scoped diff `8167c131b..b387ba29b` is the single file `notes/z110/CONTACT.md` (470 lines; no scripts, no data);
+Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9 → b387ba29b → 869c9bdec` verified with `git merge-base --is-ancestor`.
+The full scoped diff `8167c131b..869c9bdec` is the single file `notes/z110/CONTACT.md` (472 lines; no scripts, no data);
 `git diff --check` clean at every pin.
 Triage and "STATUS delta: none" are agreed. The supply Theorems A–D are **direct F2 falsifiers**: they hold at
 `8/11, 8/17, 8/131, 8/241`, where E(8,p) fails, so they limit how far the z108–z109 sufficient tests can be weakened; they
@@ -49,7 +50,9 @@ Rows are `(A,B,k)` with `(A,B)=1`, `p∤ABk(A+B)`, `k|A+B`, `hAB | 1+k p^j` (not
 * **E (PROVED, elementary; power-close variant CONDITIONAL on (V)).** Rows (15) at `M+1` in one chart and at `M−1` in
   the other, equal reduced ratio, multipliers `k/l→1`, `L=2^{v₂(M)}→∞` (plus the shape/rate condition (18) when the chart
   at `M+1` is I) imply `E(h,p)`; conversely an ordinary lift gives such pairs. No height, gap or odd-prime phase
-  hypothesis. In the proof a single pair with `k=l` and `L>16(p+1)(p²+H)` already suffices (note (20)).
+  hypothesis. In the proof a single pair with `k=l` and `L>16(p+1)(p²+H)` already suffices (note (20)). **Caveat
+  (R5b, verified):** for the orientation II at `M+1` (`μ=1`) every such deep pair is already an ordinary Type II row on
+  the same labels, so that half of E is the ordinary solution restated; only `μ=p` (with (18)) is a genuinely different target.
 
 None of A–D's constructions reaches a fixed exponent `p^{−δj}`; within one stage of B/C the exponent E is fixed but then `E | j`, so j does
 not tend to 1 profinitely inside a stage. I checked that this is why there is no clash with `GEOM` Thm B, `RETURN` §1 or
@@ -165,7 +168,11 @@ Nothing open at R4a/R4b. On R5 (pre-pin E1–E4 answered in the text): no MUST; 
 `k=l`, `L>16(p+1)(p²+H)`; for `μ=1`, `L>(p+1)(p⁴+16p²)`) in the statement; **S12** say `H≥2` because `h/2 | u`;
 **S13** mark E in §0 as an equivalent target not proposed for STATUS (the note's Triage METHOD-CX describes A–D).
 All three are **fixed in R5a** `b387ba29b`; the finite form was re-checked (negative case uses `H=0`: `ord<hAB<p²<L`;
-`μ=1`: `16(p+1)(p²+p⁴/16)=(p+1)(p⁴+16p²)`). Nothing open at R5a.
+`μ=1`: `16(p+1)(p²+p⁴/16)=(p+1)(p⁴+16p²)`). **S14** (raised on R5a from the author's `.live` remark, verified
+independently): for `μ=1` the positive branch of §11.2 is empty under (20) — the note's argument `dc=1−H<0 ⇒ (1+d)(1+c)≤0`
+is correct; my own check: `R+S=tf(2e+p)` against `RS=(e+p)t²/u≤(e+p)/2` violates `R+S≤RS+1`. So every deep `μ=1` pair
+with `k=l` is already the ordinary Type II row on the original labels (`k<p`, `hAB<p²`, `hAB | p+k`); only `μ=p` can
+carry non-ordinary pairs. **Fixed in R5b** `869c9bdec`. Nothing open at R5b.
 Early `.live` exchanges (not in any pin): diagonal `a=B` of the mixed quadric is vacuous at `h=4`, `p≡1 (4)`; a mixed
 contact exists at `8/241` (author's own example, replayed); both were conceded/used by the author before pinning.
 
