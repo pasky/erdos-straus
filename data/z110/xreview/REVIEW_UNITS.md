@@ -1,9 +1,45 @@
 # REVIEW_UNITS — independent hostile audit of `notes/z110/UNITS.md`
 
-Reviewer: RUNITS (Claude; other lab than the author, Astra). Date: 15 Dec 2026, 21:02–21:10 UTC. One scoped audit.
-Reviewed pin: `6224c10b2d234250209679dd952ef1d51caf7e55` (`campaign/z110-units`; parent `8167c131b`, one file, +138 lines, no scripts or data).
+Reviewer: RUNITS (Claude; other lab than the author, Astra). Date: 15 Dec 2026 UTC. First audit 21:02–21:10; recheck of the clarification pin 21:11–21:14.
+**Current reviewed pin: `d52e8c9c36cb71f7825476c3a03da20b4f9f1bb8`** (`campaign/z110-units`; one commit on top of the first pin; `notes/z110/UNITS.md` only, +15 −9; total diff from base `8167c131b` is that one file).
+First reviewed pin: `6224c10b2d234250209679dd952ef1d51caf7e55` (parent `8167c131b`, one file, +138 lines, no scripts or data).
 Dependencies read at the pins in `UNITS.ready`: `5a54c535f:notes/z110/HOLZER.md` §1, `03abc1e43:notes/z110/BRAUER.md` §7; on main `notes/z83/IE1_DECIDER.md` §10, `notes/z79/IE1_BASE.md` §4, `notes/z84/IE1_ALGO.md` §4, §4.1; archived Smith 1993 §§5–6.
 No other reviewer's report was read.
+
+## Recheck at `d52e8c9c3` — verdict **ACCEPT** (no MUST; two non-blocking SHOULD remain)
+
+I read the full diff `6224c10b2..d52e8c9c3`. It changes wording only; no statement, constant or proof step of §§1–4 changes, so the first audit below carries over to this pin. `git diff --check` is clean and the file now ends with a newline.
+
+**The new induction predicate (§5) is correct.** I checked it against the rule `IR` of `IE1_DECIDER` §10:
+
+* `Valid(D,T,s₀)` is open: `D≥1`, the ordinary constant bound `T≥(2^(l+1))^d`, polynomial identities and nonzero tests in the fixed ring table, coefficientwise tests for `ε·ε⁻¹=1` and the Bézout row, `|N(z₀)|≤D`, `H(x₀,y₀)≤T`.
+* The predicate `¬Valid ∨ ∃s∈Box(D,T)[W(s) ∧ |N(z)|+j≤D ∧ H(x,y)≤T]` is bounded existential with open matrix; the bound `C(1+D+T)^e` is a term in the parameters and does not depend on `j` or on the model.
+* Base: a valid `s₀` need not lie in the box; normalisation by §1 puts a state and all its certificates in it without changing `|N(z)|` or `H`.
+* Step: stated for every `j` and every box state satisfying `W`, normalised or not, under `Valid` (which supplies the bound on `T` needed for (4)). The new state has `|N(z')|+j+1≤D` and its box depends only on `D,T`. Vacuous for `j>D`.
+* Endpoint: at `j=D` the clause gives `|N(z)|≤0` with `z≠0`, impossible since `E` is a field.
+
+**Status of the first-audit issues.**
+
+| # | Issue | At `d52e8c9c3` |
+|---|---|---|
+| 1 | Say the Smith Q5.5/Q5.6 consequence explicitly; label CLAIMED until second audit and literature check | **Partly.** The STATUS delta now states the affirmative answer to Q5.5 as posed and examples for Q5.6, with "no priority claim". The label is "PROVED rel. the inputs below" and "independent audits pending" was removed. See below. |
+| 2 | Pin HOLZER and BRAUER | **Fixed.** Paths and pins given; the note says they live on the assembly branch. Both pins resolve. |
+| 3 | §3 wording | **Fixed** (a) and (b). (c) "with w a unit modulo λ" remains; superfluous, harmless. |
+| 4 | Write the §5 invariant in full | **Fixed**, verified above. Not stated: that the first case uses no rule application; trivial. |
+| 5 | §1 small gaps | **Partly.** The dependence of the constants is now stated. The two one-line remarks (lower bound in (1) uses `D(xI⁻¹)≥1`; scale a fractional ideal first) were not added; optional. |
+| 6 | Triage class | Unchanged; director's call at export. |
+| 7 | Trailing newline | **Fixed.** |
+
+**Remaining SHOULD (non-blocking, process not mathematics).**
+
+1. The proposed STATUS delta asserts an affirmative answer to a published open question while the note's own Motivation paragraph says later literature was not checked. The delta should carry that caveat ("post-1993 literature unchecked") wherever it is exported, and under `AGENTS.md` §3 the export needs the second cross-lab audit and a priority check first. From my side the label "PROVED rel. the inputs below" is supportable; whether "audits pending" may be dropped depends on the second audit, which I have not seen.
+2. "Kummer's lemma" in the new §2 heading usually names the version with a rational integer mod `l`; the note proves the primary form mod `λ^l` directly, so nothing depends on the name. Optional: say "primary form".
+
+The residual risk stated at the end of this report is unchanged.
+
+---
+
+# First audit at `6224c10b2` (unchanged below)
 
 ## Verdict
 
