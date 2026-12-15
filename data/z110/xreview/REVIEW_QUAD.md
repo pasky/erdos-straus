@@ -7,13 +7,35 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 4 | `bc10ec3a3a75831741cdb50b3dd9b6e0c8cbc7d3` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 3: §0, clarifications t1/t3/t4 in §§6,8, new §9; no scripts or data) | **ACCEPT**: §9 nonstandard-prime corollary PROVED rel. also Wilmers' PA-initial-segment theorem (as reported by D'Aquino 1997) and GRH via §8; §9 power-class version PROVED rel. §§4–7 (no GRH) |
 | 3 | `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 2: §0, new §6 tower lemma, new §8; §§1–5,7 unchanged; no scripts or data) | **ACCEPT**: §§1–8 PROVED rel. stated inputs **including Dirichlet GRH** (used for one ordinary prime in §8); no Leopoldt hypothesis remains. Remarks t1–t4, none blocking |
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all three. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all four. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 4 (`bc10ec3a3`) — §9 and clarifications
+
+* Clarifications t1 (IE₁ needs no conservation), t3 (tower-lemma statement, `r = 0` conventions), t4 (scope of the scheme)
+  are applied as requested; checked.
+* **§9 Nonstandard prime (claimed PROVED rel. also Wilmers).** In a model of **IE₁**, an all-squares odd prime P has a
+  nonstandard prime divisor of `P−1`. Verified: if all prime divisors of `P−1` were ordinary, take H nonstandard in a
+  nonstandard PA initial segment C (Wilmers, JSL 1985, as reported in D'Aquino 1997 — local text
+  `data/z66/ie1/dAquino1997_NDJFL_tennenbaum_fulltext.md` line 286: "any nonstandard model of IE₁ has a nonstandard initial
+  segment which is a model of PA"; original not consulted). `D = gcd(P−1, H!) ≤ H!` lies in C; divisors of elements of C lie
+  in C, so primes of C are primes of the model and conversely for divisors of D; the largest prime divisor of D in C is a
+  prime divisor of `P−1`, hence ordinary; so all prime divisors of `P−1` (each divides D) are below an ordinary bound.
+  With M their product, §8 gives `d > 1`, `d | P−1`, `(d,M) = 1`; its least divisor `> 1` (IE₁ leastness) is a prime divisor
+  of `P−1` outside the set. Contradiction. ✓ Depends on §8, hence on GRH.
+* **§9 Power-class version (claimed PROVED with §§4–7; no progression theorem).** If `P−1 = a_rs_r^{2^r}` with ordinary `a_r`
+  for every ordinary r (no common support), then every prime ℓ in the §7 window for large `N = 2^r` divides `P−1`.
+  Verified: normalization of exponents below N; `s_r` infinite and `2^∞`-divisible; `ρ = s_r/s_{r+1}²` rational with
+  `v_q(ρ) ∈ {0,1}`; irreducibility, balance, norm coherence and the tower lemma as in §8; `ℓ ∤ P−1` ⇒ `ℓ ∤ a_r`, roots
+  distinct, contradiction with §7. ✓ The note correctly says this does not exclude `P ≡ 1` modulo every ordinary h.
+
+**Verdict on pin 4: ACCEPT.** Same scope caveats as pin 3.
 
 ## Pin 3 (`b7ef80100`) — what is new
 
