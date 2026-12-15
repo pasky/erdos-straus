@@ -1,0 +1,3 @@
+n=1 (4), 5<=n<4000: 968 nonsquares all have (G) with d<4000 (largest least d = 27 at n=3705);
+  31 squares have no (G) with d<4000; all witnesses have (t/n)=-1;
+  269 primes: recipe witness verified (largest least l = 31 at p=1453).
