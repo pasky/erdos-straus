@@ -1,5 +1,5 @@
 ## §0
-Result: Over the stated open-induction base the eventual conjectures separate both ways; in ℕ neither summand of p+1 can be an ES denominator at almost all hard primes even allowing the marked cofactor, and fixed rational oracle reductions have obstructions both ways.   Label: PROVED (relative to the inputs specified in §§1–8); CONDITIONAL on the stated additive supplies or Hu where invoked; EVIDENCE (§9 checks)
+Result: Over the stated open-induction base the eventual conjectures separate both ways; in ℕ neither summand of p+1 can be an ES denominator at almost all hard primes even allowing the marked cofactor, and fixed rational oracle reductions have obstructions both ways.   Label: PROVED (relative to the inputs specified in §§1–8,10, including Dirichlet GRH for §10's lower bounds); CONDITIONAL on the stated additive supplies or Hu where invoked; EVIDENCE (§9 checks)
 Scope: Weak-base separations, including an unconditional two-way separation of **eventual** statements. Ordinary-integer restrictions on witness reductions, not an independence result in PA, an ordinary counterexample or a proof of either conjecture.
 Review: none
 Triage: BARRIER-SCOPED
@@ -31,7 +31,7 @@ The sets are external; the properties at any individual marked input refer to th
 
 **Tuple property.** For any standard finite list of distinct linear forms `h_i(Y)=a_i+b_i Y` in the ring with nonzero slopes, primitive coefficient pairs and no fixed prime divisor of the product, consider any interval with ring endpoints of infinite length throughout whose interior all values are positive. If no pair `h_i+h_j` is identically a member of H then at some integral Y inside, **all** the values are prime. This includes `Y,N−Y` at every even infinite `N∉H`: modulo 2 one unit choice remains and at each larger prime at most two residues are excluded. It also includes all true local tests for arbitrary positive-slope tuple sizes one at a time. Any single such progression has primes beyond any threshold, and the interval property with one form gives Bertrand at infinite n. For standard n use ordinary Bertrand. One can in particular impose `r≡a mod d` on the first Goldbach summand in intervals of length infinite relative to d, provided `(a,d)=(N−a,d)=1`: use `a+dY,N−a−dY`, rounding inwards first. Here `(a,d)` denotes gcd up to units. For definiteness interval assertions use ring endpoints; positivity on the interval can be checked in the ordered field, or one may shrink each end by one if only positivity on interior ring points is given.
 
-There are two distinct constraints. Giving a member of H *no* representations requires controlling **all** primes, not just the extra primes inserted for these tuples. Giving a prime a triple cannot rely on its unnormalized residue. The device of steering that residue by one extra place was also found independently by the z108 COMPLEX lane. We prove it here with the additional forbidden-additions, tuple and square-mark constraints; no complexity result is used.
+There are two distinct constraints. Giving a member of H *no* representations requires controlling **all** primes, not just the extra primes inserted for these tuples. Giving a prime a triple cannot rely on its unnormalized residue. The device of steering that residue by one extra place was also found independently by the z108 COMPLEX lane (`4cfd75957:notes/z108/COMPLEX.md` §4, especially the non-line operation on its branching QR tower). We prove it here with the additional forbidden-additions, tuple and square-mark constraints; no complexity result is used.
 
 ## 3. Tower with only finitely many columns settled at a time
 
@@ -216,3 +216,73 @@ Falsifier screens considered before developing the reductions; finite checks bel
 The script tests completion of a specified x independently of the ET split via `(dy−px)(dz−px)=(px)²` for `d=4x−p>0`. The stronger guess “no marked hits” already fails at `97+1=13+5·17`, `K=1, α₁=.15` (not a claim about the paper's large-K threshold). There is an actual triple `(85,34,16490)`; this positive example was found forward, using only the two-prime factorization of 85. For the interval check note `4<log 98<5` and `5^.15<1.5<log 5<2`.
 
 **Decision.** Existing supply is real but not targeted. For the most direct additive reading, even selecting among all the new marked-prime answers and factoring arbitrarily to finish is typically insufficient. B2 remains open if the target denominator is *constructed* rather than read off: §7 rules out dense success, not finding a special tuple. The asymmetry in §8 is that an ES oracle need not reveal any new prime on a whole subprogression. A genuine escape would be a different forced arithmetic extraction with large fibres, or a method selecting rare additive answers other than the two anchors themselves. No implication between ES and binary Goldbach in ordinary stronger mathematics is claimed.
+
+## 10. Building a denominator by rounding across the short rows (R2)
+
+**Question.** Can we turn the large prime summand r into a denominator x by changing it a little, possibly using *all* pairs on nearby even rows at once? The answer for the near-p range has a sharp size exponent. There is also a region in which **no** additive supply can do this. This section does not depend on the three new preprints.
+
+**Theorem E.** Let `H=X^θ`, `0<θ<1` fixed. Let `X<p≤2X` run over primes in Mordell's six hard classes. Count p having *any* ES triple with *any* denominator in `[p−H,p+H]`.
+
+* The count is `≤H X^{o(1)}`. Even pointwise the distance of such a denominator from p is at least `(√(57/92)−o(1))√p`. PROVED rel. ET and the small modular check below. Thus changing a summand by `O(H)` in **any number** of rows `p+O(H)=r+s, 0<s≪H` cannot reach more than `X^{θ+o(1)}` inputs. No limit on the arithmetic used or on the other denominators.
+* For `3/4<θ<1` there are `≥H X^{−o(1)}` such p even in `1 mod 840`, with a **specific rounding decoder** from pairs in the nearby even rows: `s≍H`, `|r+s−p|≪D`, `|r−x|≤D`, with `D=X^γ` for **any** `1/2<γ<2θ−1`. At each such p there are `≫D²/log² X` working prime pairs. For `8/9<θ<1, (3+θ)/5<γ<2θ−1` we can instead insist on the **single** row `p+1=r+s`, with `≫D/log² X` working pairs per p. For the entire range `3/4<θ<1, (3+θ)/5<γ<θ`, that single-row result holds with a search of `O(1+DX/H²)` nearest integers instead of just one. PROVED relative to Dirichlet GRH (unrefereed Lean-check status as in STATUS §1B; these deductions not formalized), standard Dirichlet explicit formula/zero counting, the GRH ψ estimate for characters, van der Corput's second derivative estimate and elementary Fourier facts below. This matches the upper bound in the exponent even though `D=o(H)`; it is not every p.
+
+### 10.1 No small change near p
+
+The denominator p itself is impossible since `3/p` cannot be a sum of two unit fractions: `(3y−p)(3z−p)=p²` would need a divisor `−p mod 3`. For x near p with `x≠p` it follows that p does not divide x. In Type II `e=4x−p≤a+b≤x+1` by §6, impossible. Write x as `acd` in Type I. Then
+
+    t=3b−a,   ce=a+b,   4abd=pe+1,
+    x−p=(1−ad t)/e,     e | d t²+4,    e≡3 mod 4.                     (10.1)
+
+The divisibility follows from `t≡4b mod e`, `4b²d≡−1 mod e`. Also `t≠0` since the odd e cannot then divide 4. We have `x/p=(1+1/(pe))(a+b)/(4b)`, so `a/b=3+o(1)`, `a/e∼3c/4` and `cd|t|≪H`. Sum over the `O(H log²(2H))` choices of c,d,t; each gives `X^{o(1)}` possibilities for e by the divisor bound and fixes `b=(ce+t)/4`, a and p. This uses the same weighted-line variables as `notes/z104/COMPLEMENT.md` §21 at slope 1:9 but with **fixed** slope, either side of the endpoint and a distance cutoff, not its wide-line hypothesis.
+
+For the explicit gap, `adt` grows in absolute value: if a,d were bounded, so would b,e,p be. Consequently with `n=dt²` we have
+
+    (x−p)²/p ∼ 3n/(4e).
+
+If `e<n+4`, then `n/e≥2n/(n+4)`; for `n=1,2` the only possible proper divisor `e≡3 mod 4` is 3 at n=2, which would give `n/e=2/3`. But n=2 gives d=2, `|t|=1`, `4abd=pe+1` impossible at `p≡1 mod 8,e=3`. For n≥3 the proper-divisor lower bound is ≥6/7. If `e=n+4`, the only options with `n<19` are `n=d=3,7,11,15`, `t=±1`. In these cases
+
+    4p=3c²de+2cdt−1,    4 | ce+t,
+
+and checking c modulo 3360 excludes all six hard classes. This gives `n/e≥19/23`, as claimed. The edge `d=19,e=23,t=1,c=85` gives the hard prime `2368801`, x=`2367590`. Taking `c=85+3360j` keeps the congruence and gives the limiting constant on the integer family, **not** known here on infinitely many primes. In that family ET's equations produce an actual triple without needing primality.
+
+### 10.2 A high-multiplicity decoder
+
+Given p and a prime pair r,s, take the nearest integer
+
+    b = round((3p+1)/(6s−4)),   a=3b−2,   d=(3p+1)/(4ab),   c=(4b−2)/3.
+
+Keep positive integral parameters. Set `s₀=(3p+1)/(6b)+2/3`. The output is
+
+    x = r + (p+1−r−s) + (s−s₀),     y=bcd,     z=pabd.               (10.2)
+
+Indeed `p+1−s₀=acd`, and `e=3` gives both ET equations. This is a fixed small rational operation with **rounding**, not the polynomial decoder excluded by §7. Here the exact correction on `p+1` is the rounding error in the original s-coordinate. The mechanism behind its large fibres is that the true parameter b is coarser than the supplied s, and not that primality enforces the final integer division. In fact (10.2) also works for suitable composite summands.
+
+**Force the rounding and the division simultaneously on many p.** Choose `X/H≤b≤2X/H`, b odd, `b≡2 mod 3`, `b≡1 mod 35`. Then `(ab,210)=1`. Require
+
+    p≡1 mod 840,     3p≡−1 mod 4ab.
+
+These agree modulo 4 and specify one reduced class modulo `≍b²`. Relative to GRH it contains `≫X/(b² log X)` primes in the dyad since `b²≪X^{2−2θ}` with `2−2θ<1/2`; the ψ error is `O(√X log² X)`. Summing and bounding repetition by `τ(3p+1)` yields `≥H X^{−o(1)}` distinct p. At each such p, `s₀` is integral and in `[H/4,H+2/3]`, `0<p−x=s₀−1≤H`. For every `|s−s₀|≤D` the rounding is correct for large X, since `XD/H²=o(1)`. Independently pick primes within D of each of x and s₀; the same GRH estimate gives the nearby-row assertion. The exact-row version needs more care: an unquantified almost-all result would lose the entire family.
+
+### 10.3 Force the exact row inside the thin family
+
+Fix `(3+θ)/5<γ<θ`, set `D=X^γ` and choose `Q=X^κ` with `2−2γ<κ<min(1/2,3γ−1−θ)` (possible since γ>3/4 and `5γ>3+θ`). Take **any one** block `[T,T+D]` inside `[H/8,2H]`. Except at `≪D X^{−η}` even N for some η>0 in `[X,2X+1]` there are `≫D/log² X` prime pairs summing to N with s in this block. Here is a proof to specify the rate and the translation uniformity.
+
+Use nonnegative smooth bumps `w(t/X)` and `v((t−T)/D)` with w supported in `(1/2,3)` and 1 on `[.8,2.2]`, v nonzero supported in `(0,1)`. Write S and B for the Λ-weighted exponential sums on the long and block scales with these weights and positive phase `e(αn)`. Use I and J for the respective unweighted Fourier **integrals** at frequency β. On the disjoint arcs `α=a/q+β`, `(a,q)=1`, `q≤Q`, `|β|≤2Q/(qX)` on the circle, put `S₀=μ(q)I(β)/φ(q)`, `B₀=μ(q)J(β)/φ(q)`; use zero elsewhere. Relative to GRH, for `q≤X` on any such rational approximation, the errors from the displayed main expressions satisfy
+
+    S : ≪ X^{o(1)}√(qX)√(1+X|β|),      B : ≪ X^{o(1)}√(qH)(1+D|β|).
+
+Expand the phase on units in Dirichlet characters: the sum of absolute normalized Gauss coefficients is at most `√φ(q)` by Parseval, and the principal coefficient is `μ(q)/φ(q)`. For B apply `ψ(u,χ)=1_{principal}u+O(√u log²(2qu))` at the endpoints and by partial summation, charging the variation over the **width** of the bump. Prime powers at primes dividing q cost `O(log² X)`.
+
+For S we use the stated estimate for `U=1+X|β|≤1+2Q`. Pass to the inducing primitive character (same prime-power cost). Use the classical truncated von Mangoldt explicit formula, at a good height in `[X^4,X^4+1]`, on `X/2≤u≤3X`. Under GRH it gives `ψ(u,χ)=1_{principal}u−Σ u^ρ/ρ+O(log² X)` over nontrivial zeros up to this height in absolute ordinate; the usual nearest-prime-power error is `O(log X)` even at a jump and a possible real zero on the critical line is included. This is the standard truncated Dirichlet explicit formula with the zeta case for conductor one; GRH bounds low-zero contributions to the constant term. Partial summation costs `O(U log² X)` from the remainder. By GRH the zero of ordinate t costs at most √X times the absolute integral of `w(v)v^{−1/2} exp(i(t log v+2πβXv))` over v. Up to `|t|≤100U` this integral is `≪(1+|t|)^{−1/2}` by the second derivative test; farther out it is `≪|t|^{−2}` by integrating twice. With `O(log(q(2+|t|)))` zeros per unit interval this gives `≪√(XU) log² X` per character, sufficient.
+
+Off the arcs Dirichlet approximation with denominator ≤`⌊X/Q⌋` gives `q>Q, |β|≤2Q/(qX)`; the long main term there is `≪X^{1+o(1)}/Q`. Hence globally `‖S−S₀‖∞≪X^{1+o(1)}/√Q` (on major arcs `qU≤3Q`, on minor arcs `qU≪X/Q`). Parseval gives
+
+    ∫ |SB−S₀B₀|² ≪ X^{2+o(1)} D/Q + X^{1+o(1)} H Q.
+
+For the second term, integrate `|S₀|²|B−B₀|²` using `|I(β)|≪X(1+X|β|)^{−3}`; at each q the contribution is `≪X^{1+o(1)}H q/φ(q)` after summing arcs. Both bounds are power smaller than `D³` by the strict inequalities on κ.
+
+The N-th coefficient of `S₀B₀` is `D(∫v) Σ_{q≥1} μ(q)² c_q(N)/φ(q)² + o(D)` with Ramanujan sum c_q. Indeed on a completed arc Fourier inversion gives the weight convolution, exactly `D∫v` on this N-range. The total tail costs `≪D X^{o(1)}/Q`, by `|J|≪D`, the I bound and `|c_q(N)|≤(q,N)`; explicitly sum `q^{−2+o(1)}(q,N) min(1,(q/Q)²)` by divisors of N. The convergent singular series is bounded below by the positive twin-prime product at even N. Proper prime powers in either slot contribute `O(X^{1/2+o(1)})` uniformly. Parseval now proves the block claim.
+
+Use a grid of blocks of length D in `[H/8,2H]` containing every possible s₀ in their union. The union of bad N has size `≪H X^{−η}`, power smaller than H. Thus after discarding all bad inputs `N=p+1` the count of p from §10.2 is still `≥H X^{−o(1)}`. In the block containing s₀ apply (10.2), including all integers within `O(DX/H²)` of the rounding center when that error is not o(1). Since `(3+θ)/5<2θ−1` for `θ>8/9`, the stated single-nearest regime follows. This proves E. ∎
+
+**Replay and boundary.** `ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z108_add_round.py` (one exact trial-division engine, no independent recheck). E.g. at `236881+1=226129+10753` the decoder recovers `b=11,a=31,d=521`, changes the larger summand by `−15`, and outputs `(226114,80234,42084515341)`. F1–4: strict Type I, e=3 fixed, numerator 4 and the six hard classes used explicitly; no square, numerator-8, composite exhaustion or restricted zero inference. The prime-pair theorem is applied on a family whose size beats its loss, not at an arbitrary p. The shift rule pays the division on that family **only**. The first natural escape from the upper bound is to give up the near-p anchor entirely, for example use the position of two separated blocks to make the ratio x/p vary on an interval, not within `o(1)` of 1.
