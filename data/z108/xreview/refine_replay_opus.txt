@@ -1,0 +1,12 @@
+[S2] packets=11523 (H,packet) checks=322181 integrality<=>L|H failures=0
+[S1] 3361 example: 1/z = D/Z with D = 3 gcd(D,4x,4y) = 3 -> L = 1
+[S1] m=4 packets with odd D>1 prime to n (n<13 odd, y<300): 3177, violations=0, linked squarefree=5
+[S2 sharp] family packets verified: 659
+[S2 sharp] p=13 (=1 mod 12, not 1 mod 24) also works: family needs only p=1 (12)
+[S3] HJ identity failures (n<150): 0
+[S3] #{t,u,v>=2: tuv-u-v=n} == #L3(n) for n<120: mismatches=0
+[S3] regular-CF row checks (n<80) failures: 0
+
+real	0m0.884s
+user	0m0.828s
+sys	0m0.060s
