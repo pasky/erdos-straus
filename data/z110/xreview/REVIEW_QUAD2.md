@@ -1,13 +1,74 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
+**Current pin: `20d55a6db10bf2255ae765f1823499429367b81b` (§§0–9). Verdict: ACCEPT; no mathematical error found; one
+recommended source-applicability fix (R1) and minor items.** Round 2 (below) covers the full delta
+`b7ef80100653fe63ff8df67a9ba9fcbff01671cf..20d55a6db10bf2255ae765f1823499429367b81b` (three commits, only
+`notes/z110/QUAD.md`, `git diff --check` clean, ancestry verified). Round 1 (further below) covered
+`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full and still applies to the unchanged text.
+Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD was read in either round.
+
+## Round 2 — recheck at `20d55a6db` (21:05–21:11 UTC, 15 Dec 2026)
+
+**What changed and what I checked**
+* **§7 widened window** (`ℓ≡−1 (2N)`, `ℓ≤N^{49/20}`, no lower bound). Correct.
+  * `M<N/3`: f is a genuine degree-2 rational function when `v²≠1` (numerator and denominator coprime since `1−v²≠0`),
+    so fibres have size ≤2 and N inputs cannot land in ≤M values. Correct.
+  * `M≥N/3`: with the unchanged `D=A=⌊√N⌋`, `B=⌊D/5⌋`, `C=⌊DN/(10M)⌋` and `M≤2N^{29/20}` I re-derived `C≫N^{1/20}`,
+    `ABC>2D²` once `C≥11`, `AB≤N/5<M`, `A+BN<ℓ` (as `ℓ≥N²/3−1`), `A+BN+2CM≤A+2DN/5<DN`. The rest of the Stepanov
+    argument does not depend on the window. The onset is now very large (`N^{1/20}≳220`); nothing effective is claimed.
+  * Numerics (own script, `RQUAD2-scratch/s7b.py`): for `N=2,…,128`, **all** 188 primes `ℓ≡−1 (2N)`, `ℓ≤N^{49/20}`,
+    all `w`: no exception. Below the lemma's range, so suggestive only.
+* **§8 prime input: Chang Corollary 11 replaces GRH.** I read the archived source directly (lines 118–164, 3140–3340).
+  * Statement as printed: "Assume q satisfies that log p = o(log q) for any p|q. If (a,q)=1, then there is a prime
+    P≡a (mod q) such that P<q^{12/5+o(1)}." For `q=2N=2^{r+1}`, `a=−1` the hypothesis holds literally, and
+    `(2N)^{12/5+o(1)}≤N^{49/20}` for large N. No squarefreeness is assumed; a possible Siegel zero is handled inside the
+    proof (Heath-Brown case split), so there is no exceptional-zero caveat. `ℓ≥2N−1>M`. The deduction in §8 is correct.
+  * **R1 (recommended fix, not blocking).** The corollary is derived from Theorem 10, whose printed region contains the
+    factor `log log q′` with `q′=rad(q)`. At `q′=2` this is negative, so Theorem 10 *as printed* is vacuous for pure
+    powers of 2. This looks like a misprint for `log log q` (Theorem 5 (0.3), Corollary 9 (8.2) and (8.5) all have
+    `log log q`), and with (8.5) the proof does go through at `P=2`, but only with the borderline saving
+    `x^{−cη}=(log q)^{−c}`. The note's fallback modulus `q̃=2N·∏_{3≤p≤√log N}p` avoids both points: `rad(q̃)→∞`,
+    `log P≍log log q̃`, and Theorem 10 then gives `θ log q̃≥(log q̃)^{c}`. I checked the fallback: `(−1,q̃)=1`,
+    `q̃=N^{1+o(1)}`, `ℓ≡−1 (q̃)` implies `ℓ≡−1 (2N)`, `ℓ<N^{12/5+o(1)}≤N^{49/20}`, `ℓ≥q̃−1>M`. **Make the padded modulus
+    the primary route and say why** (one sentence); keep the direct `q=2N` reading as the remark.
+  * R2 (minor). The archived file is the author's preprint PDF. Cite the journal version as well (J. Anal. Math., 2014,
+    from my memory; not verifiable offline) or say "preprint". The internal audit cited in §8 was written for a different
+    application (moduli with `log P≍log log q`); it supports the padded route, not the pure power of 2.
+* **§9 nonstandard prime in IE₁.** Correct. `D=gcd(P−1,H!)≤H!` lies in the PA cut C; every ordinary prime divides `H!`
+  in C; the largest prime divisor of D in C is prime in the model and divides `P−1`, so is ordinary; hence all prime
+  divisors of `P−1` are bounded by it; §8 with M their product gives a divisor whose least divisor >1 (by `LE₁`) is a
+  prime outside the set. The prime divides a because it is odd and prime in a Bézout domain. Wilmers' theorem is used as
+  reported by D'Aquino 1997 (local OCR line 286: "any nonstandard model of IE₁ has a nonstandard initial segment which
+  is a model of PA"); the original was not seen, and the note says "as reported". Fine.
+* **§9 power-class version.** Correct. With exponents reduced below N the valuation argument still gives
+  `v_q(s_r/s_{r+1}²)∈{0,1}`, so the tower relations, irreducibility, balance, dyadic triviality and §§6–7 apply to any
+  window prime not dividing `P−1`.
+* **§0 and scope edits.** Round-1 C1 is resolved (GRH removed; "b infinite" and "a infinite" now carry separate
+  dependencies). Round-1 C2 is resolved (z79 §4, z84 §4, z83 §10 named in the label; "in IE₁ the transfer is
+  unnecessary" added). The new §8 scope sentence (a U-consequence for each fixed M by completeness, not claimed `∀E₁`)
+  is accurate. The tower-lemma hypothesis is now stated precisely; "In particular `Ê(ℚ)={±1}`" is a remark, not a
+  consequence (R3, wording).
+* R4. §0 "second review through §8" can now read "through §9 at `20d55a6db`".
+
+**Still open from round 1 (unchanged, non-blocking):** priority and the Smith attribution unchecked (C3); the tower
+lemma may follow from known weak-Leopoldt results, no priority claimed (C4); STATUS §2 versus §1 placement (C5); §1's
+ES link unaudited (C6). My round-1 side remark on a wider Stepanov range is superseded by the author's own widening.
+
+**Coverage, round 2.** Independent: the whole delta by hand; Chang's statement and its derivation chain read in the
+archived source; Wilmers as reported in the local D'Aquino OCR; §7 numerics by my own script. Not covered: the proofs
+inside Chang's paper, the published version of Chang, Wilmers' original, Lean, literature for priority.
+
+---
+
+# Round 1 — audit at `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` (§§0–8)
+
 Reviewed pin: `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` (`notes/z110/QUAD.md`, 235 lines, §§0–8; the only path changed
 since base `8167c131b`; ancestry verified; `git diff --check` clean; no scripts or data in the diff).
-Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. Audit window 20:51–21:02 UTC, 15 Dec 2026.
-Independence: no other review, `.review` file, or author scratch was read. Inputs opened: the pinned note; statements of
+Audit window 20:51–21:02 UTC, 15 Dec 2026. Inputs opened: the pinned note; statements of
 `notes/z83/IE1_DECIDER.md` §10, `notes/z84/IE1_ALGO.md` §4, `notes/z79/IE1_BASE.md` §4; the Smith OCR lines 260–268, 560;
 `STATUS.md` grep for the GRH label convention.
 
-## Verdict
+## Verdict (round 1)
 **ACCEPT, with two required scoping fixes (C1, C2) and no mathematical error found.** Every step of §§2–8 was
 re-derived by hand from the statement, not just read; where the note is terse I reconstructed the missing lines and they
 close (list in "Filled-in steps"). This is not a proof of ES and the note does not say it is. It is one reviewer's
@@ -73,7 +134,7 @@ harmless. *Numerical falsification attempt* (independent code, scratch only, `RQ
 Cross-check with Smith p. 429: he records `3|a` and `a≡0,3 (5)`; §4 gives `P≡1 (5)`, i.e. `5|a`, which is stronger and
 consistent. The §2 "sign variant" is unused; I only checked it for plausibility.
 
-## Required fixes
+## Required fixes (round 1; both resolved at `20d55a6db`)
 * **C1 (label and STATUS-delta scoping).** Only §8 (the coprime divisor; `a` infinite) depends on GRH. §§2–7, the
   fixed-order theorem, and "b infinite" do not. The §0 label and the STATUS delta currently attach GRH to "both are
   infinite". Split them, and use the campaign's wording from `STATUS.md` ("rel. Lean-checked Dirichlet GRH, unrefereed;
