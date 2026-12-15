@@ -1,0 +1,3 @@
+identity (1.3) k=2,3 and f_2 formula for N<=40: OK
+G_m curve (2,2+4u,2+1/u) identity: OK
+max f_3(1,N) for N<=40 at N=40: 604
