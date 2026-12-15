@@ -1,9 +1,9 @@
 ## §0
-Result: An actual incoming step and outgoing label on a nonpaying cycle give a Type I exit at 51769; in contrast, arbitrarily many consecutive fresh maxima can feed one long simple cycle with opposite signs at every step, uniformly small nonzero two-step errors and no payments anywhere in the budget. Label: PROVED (finite example elementary; family relative to §3 inputs).
+Result: An unsigned incoming step and outgoing label on a nonpaying cycle give a Type I exit at 51769; in contrast, arbitrarily many consecutive fresh maxima can feed one long simple cycle with opposite signs at every step, uniformly small nonzero two-step errors and no payments anywhere in the budget. Label: PROVED (finite example elementary; family relative to §3 inputs).
 Scope: Every charge and lift through a growing initial budget; Type II exclusions bound both reduced endpoints. Also excludes §2's specified complementary exits without a budget bound. Not a full-path obstruction, not ES at arbitrary primes.
-Result (R2): On a variant of the long traps, many simultaneous exits are forced by products of other visited prime labels, and every such exit at each specified pivot needs logarithmically many distinct funded labels even allowing arbitrary prime-factor splitting. Label: PROVED (relative to §3 inputs plus the classical multiplicative large sieve and elementary concentration).
+Result (R2): On a variant of the long traps, many simultaneous exits are forced by products of other visited prime labels, and every such exit at each specified pivot needs logarithmically many distinct funded labels even allowing arbitrary prime-factor splitting. Label: PROVED (relative to §3 inputs including Heath-Brown's quadratic large sieve, plus the classical multiplicative large sieve and elementary concentration).
 Scope (R2): §§7–10, multiplier support from cycle labels in (2), deliberately supplied second-level inverse coincidences, no product prescribed and no supply claim at arbitrary p.
-Review: none
+Review: cross-model Opus, `data/z109/xreview/REVIEW_PATH_OPUS.md` (`78177fb4d` on `212ecf9b6`, including independent 51769 check), `REVIEW_PATH_OPUS2.md` (`1a22108f7` on `0d29441cc` §§7–10, small subset-product checks). Both accept; scope clarifications applied.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -50,7 +50,7 @@ On `v→x→y` with `m=1,l=0`, **v divides `px+1`** by the incoming step. Put `e
 
 Then `u=(px+1)/k, d=(p+k)/(4x)` give `4dxu−p(x+u)=1`, hence a genuine triple `(dx,du,pdxu)`. This can jump outside the visited vertices and the original budget. For `t=e` the second check is just `v e²≡1 mod 4x`. No assertion that the first check follows from the second.
 
-At `p=51769` the least continuation from 1 runs `1,2,5,6,17,38,73,6,…`. The simple cycle has outgoing labels `23,55,111,79`, errors `8,14,−8,−14`; two edges have opposite signs, none pays by return. But at **`73→6→17`**, `t=e=23` divides `(6p+1)/73=4255`, and `k=1679≡−p mod 24` gives `u=185,d=2227`. This is a different solution from the only paid fresh maximum through budget 185, `(89,169,222,6)` in `(x,y,d,n)` order, which uses label 43 with `m=6` and is missed by least continuation at either end. Neither the cycle nor its exit needs a repeated unpaid fresh label. The complete fresh path on this input was checked in `notes/z108/RECORD.md` §§5,8; not needed here.
+At `p=51769` the least continuation from 1 runs `1,2,5,6,17,38,73,6,…`. The simple cycle has outgoing labels `23,55,111,79`, errors `8,14,−8,−14`; two edges have opposite signs, none pays by return. But at **`73→6→17`**, `t=e=23` divides `(6p+1)/73=4255`, and `k=1679≡−p mod 24` gives `u=185,d=2227`. Both edges here have **same** signs at their ends, unlike the alternating family below. Test (2) is the classical charge-one Type I test at x restricted to `v|k`, not a new identity: without this restriction even `k=23` works at 6 (`data/z109/xreview/rev_path_51769.py`). The cycle exit is a different solution from the only paid fresh maximum through budget 185, `(89,169,222,6)` in `(x,y,d,n)` order, which uses label 43 with `m=6` and is missed by least continuation at either end. Neither the cycle nor its exit needs a repeated unpaid fresh label. The complete fresh path on this input was checked in `notes/z108/RECORD.md` §§5,8; not needed here.
 
 Replay (one elementary Python engine, no packages):
 
@@ -85,7 +85,7 @@ The prescribed **least** labels are
 
 Indeed the first two are 3 mod 4 (`S/4=2r−a≡1 mod 4`), the last is 7 mod 8 and smaller than `4r_i`; all have the required residues. Each label exceeds Y, and adding four times its endpoint exceeds `2Y`. Thus (1) through Y forces `m=1,l=0` here. At b, `b+S/4>Y`, and at r, `r+a_j>Y`. At a and 2r the only steps are `a_i→2r_i→a_j`. No two-step return occurs in a cycle of length greater than two. In particular any primitive payment using a selected prime is impossible: its endpoint must be one of a,b,r,2r, and both directions with the same label would have to be available. If neither endpoint uses a selected prime, the polynomial-triple contradiction through π in z99 §3 applies (`4xy|4M²`). This proves the Type I exclusion.
 
-The actual rows `(a,b,d,4)` have `d=(p S/4+1)/(ab)≡2 mod 4`, a positive p-unit below p. Their signs are opposite since `χ(ab)=(−4/a)(−4/b)(b/a)(a/b)=−1`. For the fresh assertion, up to the largest selected b consider any maximizing fresh row with `x/n≥min_i a_i/4`. It must have `n≤4`; by z102 §1 and nonpayment it has `n=4`. Its coprime endpoints are odd with sum divisible by 4, both in `[.649Y,.681Y]`. A selected prime in an endpoint must be a or b itself, and forces its exact partner by `p(x+y)≡−4` there and the interval length. Otherwise at least one endpoint avoids 73, and p acts as 1 modulo it. At x this forces `x|y+4`, impossible; at y it forces `y=x+4`, contradicting the sum modulo 4. Thus only the selected rows can cross this threshold or increase above it. Their strict order in a,b proves that they really are consecutive fresh maxima.
+The actual rows `(a,b,d,4)` have `d=(p S/4+1)/(ab)≡2 mod 4`, a positive p-unit below p. Their signs are opposite since `χ(ab)=(−4/a)(−4/b)(b/a)(a/b)=−1`. For the fresh assertion, up to the largest selected b consider any maximizing fresh row with `x/n≥min_i a_i/4`. It must have `n≤4` since `4·.681/.649<5`; by z102 §1 and nonpayment it has `n=4`. Its coprime endpoints are odd with sum divisible by 4, both in `[.649Y,.681Y]`. A selected prime in an endpoint must be a or b itself, and forces its exact partner by `p(x+y)≡−4` there and the interval length. Otherwise at least one endpoint avoids 73, and p acts as 1 modulo it. At x this forces `x|y+4`, impossible; at y it forces `y=x+4`, contradicting the sum modulo 4. Thus only the selected rows can cross this threshold or increase above it. Their strict order in a,b proves that they really are consecutive fresh maxima.
 
 To alternate signs on the cycle, note
 
@@ -117,7 +117,7 @@ triples with no such conflicts. All deletions remain valid after further thinnin
 
 ## 6. Closing the cycle without creating an exit
 
-Use directed edges `i→j, i≠j`, whenever `(r_i/a_j)=σ`. Every two subsets of indices each of size `≫N` have edge density `1/2+o(1)` between them, even if they overlap. Indeed Heath-Brown's inequality bounds the bilinear symbol sum by `≪ Y^{1/2+o(1)} N` after Cauchy–Schwarz, since both prime lists have distinct entries `≤Y`. Loops cost `O(N)`.
+Use directed edges `i→j, i≠j`, whenever `(r_i/a_j)=σ`. Every two subsets of indices each of size `≫N` have edge density `1/2+o(1)` between them, even if they overlap. Indeed for either subset I of sources, Heath-Brown gives `Σ_j |Σ_{i∈I}(r_i/a_j)|² ≪ Y^{1+o(1)}|I|`. This bounds the bilinear symbol sum by `≪ Y^{1/2+o(1)} N` after Cauchy–Schwarz, since both prime lists have distinct entries `≤Y`. Loops cost `O(N)`.
 
 Make the following deletions costing `o(N²)` edges in total:
 
@@ -145,7 +145,7 @@ Use (2) at `v→x→y`. Call a visited prime label L **funded** at x if `L|(px+1
 
 Indeed `3L+x≡3 mod 4`, so this is equivalent to `px≡−1 mod L`. At 51769 the outgoing prime label 23 is funded this way (`Z_23=75`). We now use **other** positions of the orbit.
 
-**Pointwise criterion.** Suppose `x=2r` with r an odd prime, `v≡1 mod 8`, `p≡1 mod 8`, `r∤pv`. Suppose K distinct funded primes L, all `7 mod 8` and prime to r, satisfy
+**Pointwise criterion (standard Fourier subset-product estimate).** Suppose `x=2r` with r an odd prime, `v≡1 mod 8`, `p≡1 mod 8`, `r∤pv`. Suppose K distinct funded primes L, all `7 mod 8` and prime to r, satisfy
 
     |Σ_L χ′(L)| ≤ K/2     for every nonprincipal character χ′ modulo r,
     2(r−1)(3/4)^{K/2} ≤ 1/2.                                      (6)
@@ -188,7 +188,7 @@ Indeed use coefficients counting ordered pairs with product `L_s L_t`; their squ
 
 Take `m=⌊Y^{1/20}⌋` independently and uniformly sampled ordered indices from the N, cyclically. In consecutive disjoint blocks of `K+1` samples, designate the first as pivot and the next K as its bank; leave any final incomplete block unassigned. With probability `1−o(1)`:
 
-1. The indices are all distinct, every pivot passes the `N/4` bound, and every successive pair has `≥N/10` connectors. This uses `m²/N=o(1)`, `m Y²/N³=o(1)` and `m Y^{.65+o(1)}/N=o(1)`.
+1. The indices are all distinct, every pivot passes the `N/4` bound, and every successive pair has `≥N/10` connectors. This uses `m²/N=o(1)`, `m Y²/N³=o(1)` and `m Y^{.65+o(1)}/N=Y^{−.025+o(1)}`.
 2. Every bank satisfies (6). Conditional on its pivot alone passing the bound, each nonprincipal character has sample mean with expectation of magnitude `≤1/4`. The probability of absolute sample mean above `1/2` is `≤4 exp(−K/64)` by Hoeffding on the two coordinates in `[−1,1]`, using deviation `1/(4√2)`. Union over at most `mY` tests suffices; the other inequality in (6) holds by choice of K. Here one fixes the pivot index with the stated bound and estimates over its K other independent draws, before conditioning on distinctness or good connectors.
 
 Insert between each successive pair one independent uniformly chosen connector from its available set (expose all samples first; abort if the connector counts fail). This gives a directed cycle once collisions and forbidden tuples are avoided. Indeed the probability of prescribed values at any d distinct positions in the interleaved list and proceeding past the connector counts is at most `(10/N)^d`: sample positions are independent uniforms and, conditional on them, each connector costs at most `10/N`. Thus the chance of any collision, any forbidden triple or any forbidden quadruple of §6 is
@@ -201,7 +201,7 @@ Here `.35=1−β`. Reverse edges are not used in a simple cycle of this length. 
 
     ≤ τ(x+1) Σ_{j≤.01 log Y} binom(K,j) ≤ Y^{.14+o(1)}
 
-by the divisor bound and `binom(K,j)≤(exp(1)K/j)^j`. It is independent of c; this overcount even allows any divisor of `x+1` regardless of support. The probability of any short hit at any designated pivot is at most `10m Y^{.14+o(1)}/N=o(1)`. Keep a realization passing all tests, finish the CRT as in §8, and apply §7 to each bank. This proves the theorem, including simultaneous length and growth: `log(vt)=Θ(log²Y)=o(log p)` by (8) and the short-hit exclusion, and `u=(px+1)/(vt)`. In particular `x<u<p` and `d=(p+vt)/(4x)<p` eventually. These solutions are distinct even up to permutation: the ratio of the two p-free slots recovers the reduced pair `x,u`, hence the pivot and its multiplier. ∎
+by the divisor bound and `binom(K,j)≤(exp(1)K/j)^j`. The list is independent of c: it uses the assigned bank and allows every divisor of `x+1` regardless of support. In particular the outgoing label `2r_i+a_c` can change with c, but the prime assignments above Y were fixed before c was chosen and §8 already accounts for all its possible contributions. The probability of any short hit at any designated pivot is at most `10m Y^{.14+o(1)}/N=o(1)`. Keep a realization passing all tests, finish the CRT as in §8, and apply §7 to each bank. This proves the theorem, including simultaneous length and growth: `log(vt)=Θ(log²Y)=o(log p)` by (8) and the short-hit exclusion, and `u=(px+1)/(vt)`. In particular `x<u<p` and `d=(p+vt)/(4x)<p` eventually. These solutions are distinct even up to permutation: the ratio of the two p-free slots recovers the reduced pair `x,u`, hence the pivot and its multiplier. ∎
 
 ## 10. Comparison and limit
 
