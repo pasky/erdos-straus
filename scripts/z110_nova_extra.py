@@ -6,8 +6,8 @@ Exits non-zero on any mismatch; about 1 minute at the default.
   (D)  every solution x<=y<=z of 4/n, n odd, 3 <= n < NMAX: 2-adic valuations (a,b,b), a<b, v2(y'+z') = b-a
   (D') every solution of 4/131 has its least-valuation denominator odd  (so 8/131 = 2/x+1/y+1/z has near-hits)
   (G)  greedy near-hit 4/p = 1/x+1/y+2/(pxy), x=(p+3)/4, y=(p^2+3p+8)/12 odd, for primes p = 1 (24), p < 20000
-  (E)  forward: all (c,t,g,F,U) with ct=p+g^2, cF^2-tU^2=1, cF=gU (2) found by search (p<2000, g<40, U<400)
-       converse: all factorisations 1+4f^2p = A*A' (p<300, f<60) with f=FU, U odd>=1, gcd(F,U)=1,
+  (E)  forward: all (c,t,g,F,U) with ct=p+g^2, cF^2-tU^2=1, cF=gU (2) found by search (primes p = 1 (4), p<2000, g<40, U<400)
+       converse: all positive factorisations 1+4f^2p = A*A' (primes p = 1 (4), p<300, f<60) with f=FU, U odd>=1, gcd(F,U)=1,
                  A=A'=-1 (4F), A=A'=1 (U) come from such data
 """
 import sys

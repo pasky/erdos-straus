@@ -1,4 +1,4 @@
-Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–E, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
+Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–E, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6, 9)
 Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; Lemmas D–E of §9 as stated; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `m < p`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
 Review: cross-model — data/z110/xreview/REVIEW_NOVA.md (coverage per report); live reviewer notes addressed in §7
 Triage: NULL (mechanism) / DATA (§4 OPC census)
@@ -126,7 +126,7 @@ the Remark of §2 requires; 327,418 have a strict one.
 |---|---|
 | F1 odd squares | Lemma A at `n = N²` (gcd(m,N) = 1) gives `(ℓ/m) = (ℓ/n) = +1` (Jacobi symbol with the odd square `n` as modulus) for every prime `ℓ | k`, so OPC (strict or not) never fires and `(m/n) = +1` always; replayed for odd `N ≤ 301`, `m ≤ 199` (§8). The step that is false at squares is "some prime of `k` has `(ℓ/m) = −1`". |
 | F2 numerator 8 | For numerator `M` the window is `m = Mk−p`. The implication of Lemma C (given `ℓ` with `(ℓ/m) = −1` and `m ≡ 3 (4)`) does not use `M`; Lemma A and the automatic sign in the strict case are stated for `M = 4` only and are not claimed for `M = 8`. No positivity is claimed, so nothing false is transported: at `8/17`, `8/241` no window `m ≡ 3 (4)` satisfies the hypothesis of Lemma C (replayed, §8); at `8/11`, `8/131` every window is `≡ 1 (4)` and the check is vacuous. Nothing here distinguishes 4 from 8. |
-| F3 composites | all statements are for primes; none is transported to composite `n` (4545, Z₇ not engaged). |
+| F3 composites | all statements are for primes, except Lemma D (§9), which is proved for every odd `n`; nothing is transported to composite `n` (4545, Z₇ not engaged). |
 | F4 hard primes | §4 is run on 𝔐 and on all `p ≡ 1 (4)`. OPC is a full Type II certificate, not the `c = 1` line: none of the 14 (★)-zero primes, nor 193, 2521, 3361, 66529, is an OPC miss (1724209 has OPC windows, least 7, but no strict one `≤ 999`). OPC fails at 42 𝔐-primes ≤ 10⁷, all soluble. |
 | FRONTIER §4 | 1: F1 above. 2–3: F2. 4: **not broken** — the modulus `m` is tied to `k`. 5: `p` fixed throughout; no averages. 6–7: no asymptotic claimed. 8: OPC is a factorisation-shape test at growing windows; no forcing. 9: exactly one quadratic bit is used, as item 9 predicts. 10–19: not engaged. |
 
@@ -182,16 +182,18 @@ side is `2a` (three odd terms). If `b < c` it is `a+b` (unique least term, or `x
 impossible, so `a < b = c`; then `x(y+z)` has valuation `a+b+t`, `t = v₂(y′+z′) ≥ 1`, `yz` has `2b`, and the total
 `2+a+2b > 2b` forces `a+b+t = 2b`. ∎
 Consequences. (i) For `p ≡ 1 (24)` the greedy expansion `4/p = 1/x+1/y+2/(pxy)`, `x = (p+3)/4`, `y = (p²+3p+8)/12`
-(both odd), is a near-hit missing this profile by one power of 2; it comes from `p²+8 = 3·(p²+8)/3`,
+(both odd), is a near-hit: read with the rational third denominator `pxy/2` its valuations are `(−1,0,0)`, so the two
+high valuations agree and only integrality fails, by one power of 2. It comes from `p²+8 = 3·(p²+8)/3`,
 and a 2-adic repair inside `(4x−p)(4y−p) = p²+8` would need a divisor `≡ 7 (8)` of `p²+8 = N(p+2√−2)`, which never
 exists. (ii) F2 screen: every solution of `4/131` has an odd least-valuation denominator (else `8/131` would be
-soluble), so `8/131 = 2/x+1/y′+1/z′` has numerator-2 near-hits although `8/131` has no solution: no numerator-uniform
+soluble), so `8/131 = 2/x+1/(y/2)+1/(z/2)` (with `x` odd and `y, z` the two even denominators) gives numerator-2 near-hits
+although `8/131` has no solution: no numerator-uniform
 step can repair the dyadic defect.
 
 **Lemma E (mixed-sign Pell factorisations).** Let `p` be an odd prime and `c,t,F,U ≥ 1`, `g ≥ 0` integers with
 `ct = p+g²`, `cF² − tU² = 1`, `cF ≡ gU (2)`. Put `B = (cF−gU)/2`, `D′ = (cF+gU)/2`, `A = 4FB−1`, `A′ = 4FD′−1`. Then
 `B ≥ 1`, `4BD′ = c+pU²`, `AA′ = 1+4(FU)²p`, `A ≡ A′ ≡ −1 (mod 4F)`, `A ≡ A′ ≡ +1 (mod U)`, and
-`4/p = U²/(BD′) + 1/(pFD′) + 1/(pFB)`. Conversely, if `U` is odd, `gcd(F,U) = 1` and `1+4(FU)²p = AA′` with
+`4/p = U²/(BD′) + 1/(pFD′) + 1/(pFB)`. Conversely, if `U` is odd, `gcd(F,U) = 1` and `1+4(FU)²p = AA′` with `A, A′ > 0`,
 `A ≡ A′ ≡ −1 (4F)`, `A ≡ A′ ≡ 1 (U)`, then `(c,t,g)` as above exist. For `U = 1` this is criterion (II.d) at `e = 1`.
 *Proof.* `c²F² − g²U² = c(cF²−tU²) + pU² = c+pU² > 0`, so `B ≥ 1`, `4BD′ = c+pU²`, `B+D′ = cF`, and
 `AA′ = 16F²BD′ − 4F(B+D′) + 1 = 1+4F²U²p`. Modulo `U`: `4FB = 2F(cF−gU) ≡ 2cF² = 2+2tU² ≡ 2`, so `A ≡ 1`; same for
@@ -202,14 +204,14 @@ So every Pell-type relation on a form `[c,2g,t]` of discriminant `−4p` yields 
 sign on the `F`-part and the opposite sign on the `U`-part; hits are `U = 1`. (Example: at `p = 3361`, where II₁ is empty,
 `(c,t,g,F,U) = (31, 8270, 503, 49, 3)` gives `4/3361 = 9/(5·1514) + 1/(3361·49·1514) + 1/(3361·49·5)`.)
 
-**Candidates tried and where they stop (Assessment; not barrier theorems).** (1) Subgroup/parity forcing ("`N` in a
-non-kernel class has a prime factor outside the kernel") cannot exclude the trivial factorisation, so it forces the class
-`−1` only when the ES integer itself is `≡ −1`; in (II.b), (II.d), (I.b), (I.d) that is the classical `p ≡ −1 (4eb)`.
-(2) Legendre–Holzer exactness (also with preselected orientations) needs a diagonal form with known coefficients; here the
-coefficient is the integer `p+s = 4bd` (or `1+4ef²p`) whose factorisation is the unknown. (3) Pell orbits with a common
-squarefree core `L` (`p = Lh²−g²`): in the language of Lemma E a hit at `g` needs the conductor `h` to be `U_jτ` with
-`τ | F_j` for an odd power of the Legendre pair of `ℚ(√L)` (elementary, not written out here) — a coincidence between two
-recurrences; nothing found that forces it. (4) Extremal principles on literal
-reciprocals (best approximations, minimal defect `m/gcd(m,b+d)`, minimal wrap on the modular hyperbola, the
-Hirzebruch–Jung chain of `p/n_p`, whose intermediate continuants are all non-residues) produce near-hits of Lemma D/E type but no
-exact hit. Every exact mechanism met here is a reciprocity-type transport law anchored by the product formula.
+**Candidates tried and where they stop (Assessment; not barrier theorems).** (1) Subgroup/parity forcing. An argument
+that sees only the residue of the total `N` modulo the modulus must allow `N` to be prime, so it yields a divisor in the
+target class only when the total itself is in the target class: (II.b) total `≡ p`, target `−1`: `p ≡ −1 (4eb)`;
+(II.d) total `≡ 1`, target `−1`: never; (I.b) total `≡ 1`, target `−p`: `p ≡ −1 (4eb)`; (I.d) total `≡ p²`, target `−p`:
+`p ≡ −1 (4ej)`. (2) Legendre–Holzer exactness (also with preselected orientations) needs a diagonal form with known
+coefficients; here the coefficient is the integer `p+s = 4bd` (or `1+4ef²p`) whose factorisation is the unknown.
+(3) Pell orbits with a common squarefree core (`p ≡ 1 (4)`, `p = Lh²−g²`, `L > 1` squarefree, `h > 0`): I looked for a
+congruence among the powers of the totally positive generator of `ℤ[√L]^×` that would force the pattern `U = 1` of Lemma E
+at some member of the orbit, and found none. (4) Extremal principles on literal reciprocals (best approximations,
+minimal defect `m/gcd(m,b+d)`, minimal wrap on the modular hyperbola, the Hirzebruch–Jung chain of `p/n_p`) produced
+near-hits of Lemma D/E type but no guaranteed hit. Every exact mechanism met here is a reciprocity-type transport law anchored by the product formula.
