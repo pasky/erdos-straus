@@ -1,6 +1,6 @@
 # REVIEW_RISE2 — narrow other-lab check of three Astra-originated remarks in `notes/z110/RISE.md`
 
-Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addenda at the end cover the same three asides and one further reviewer-attributed sentence at `7256ae9ce5727263752688b216aef5eceb119510` and at `6dc9d422cd4e9c059b80499f4f72ef995d23e772` and `a20e7a7cf1cd2bd5f50707e573e319aeb1cb4778`, where the variants of the director's induction (Prop. 2.5, §5) are also covered.
+Pin: `d4ac4691b8ae3317a2511b175201b69fac93c1aa` (ancestry from `8167c131b` verified). Addenda at the end cover the same three asides and one further reviewer-attributed sentence at `7256ae9ce5727263752688b216aef5eceb119510` and at `6dc9d422cd4e9c059b80499f4f72ef995d23e772`, `a20e7a7cf1cd2bd5f50707e573e319aeb1cb4778` and the pre-final `2dcbb2f014e1e5d08a5ff01d7f861ef2de967e07`, where the variants of the director's induction (Prop. 2.5, §5) are also covered.
 Scope: **only** these three remarks, which originate with the Astra director or the Astra reviewer and sit in a
 Claude-authored note, so they needed a check from the other lab:
 1. `RISE.md:56`, director's remark: no model of IE₁ has a Euclidean residue field at a prime (shape (E₂)).
@@ -177,3 +177,29 @@ passages covered in Addendum 2. Latest pin in `RISE.ready`; ancestry verified, `
 * **Not covered:** the new Prop. 2.8 (`S₄ ⇔` two squares) and the label edit are the author's; Prop. 2.8 uses `LE₁` as
   Prop. 2.6 does and is not a variant of the director's induction.
 Verdict: no change to any earlier verdict; the added sentence is correct. No objection.
+
+## Addendum 4 — pre-final pin `2dcbb2f014e1e5d08a5ff01d7f861ef2de967e07` (22:41–22:42 UTC, 15 Dec 2026)
+
+Scope: changes since `a20e7a7cf1cd2bd5f50707e573e319aeb1cb4778` to the attributed asides only. Latest pin in
+`RISE.ready`; ancestry verified, `git diff --check` clean; two commits, 6 lines changed. No review report was read.
+
+* **Director's remark (line 57):** identical. Correct as before.
+* **Twist remark (line 58), reworded with a new guard.** Now: "In general, for ordinary `m≥3` coprime to P, it says
+  that `Φ_m` has a root modulo P only if `P≡1 (m)`; in every twist below (with or without two squareclasses) …". The
+  guard "coprime to P" is exactly the hypothesis `(n,m)=1` of QUAD §3 and is needed for the general sentence. In the
+  twist it is automatic (Q and P are infinite). "In general" and "with or without two squareclasses" adopt W2.
+  **Correct.** Prop. 2.2 and its proof are unchanged.
+* **Gluing computation (line 101).** Now names the form: "`trd(x ȳ)` (Gram blocks `[[2,1],[1,(1−P)/2]]` twice,
+  determinant `P²`; not the form `trd(xy)` of Lemma 3.1)". This is the form and Gram matrix I computed; adopts W3.
+  **Correct.** Lemma 3.1 is unchanged.
+* **`D_{4m}` sentence.** Now carries "and `P≡1 (4)`"; adopts W4. **Correct.**
+* **One further attributed sentence (Reading bullet, line 114): "a compatible system of such square roots over all m
+  exists by compactness (director's remark, 22:20)". Correct.** The groups `D_{4m}` form an inverse system with
+  surjective restriction maps; the sets of square roots of `P mod 4m` in `D_{4m}` are finite, nonempty by the previous
+  sentence, and mapped to one another by restriction; an inverse limit of nonempty finite sets is nonempty. The bullet
+  is labelled Assessment and rightly does not claim a root `≡3 (4)`.
+* Unchanged and still correct: Prop. 2.5 with its proof, the "What may be used" bullet, the §5 Remark including the
+  ultraproduct sentence. Not covered: the author's other edits in this delta ("positive" divisors in `T₂`, `N>0`).
+
+**Final state of this file's verdicts at `2dcbb2f014e1e5d08a5ff01d7f861ef2de967e07`:** every attributed aside is correct
+as stated; W1–W4 are all adopted; no objection and no open item.
