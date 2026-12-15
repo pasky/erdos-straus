@@ -1,24 +1,6 @@
-b=sqrt3: Y=0.8453 R=4.0415 A=0.1717 A0=0.1717 | centre deep-power gain/log=0.4810 | neighbour simple-part cost R/2=2.0207 | step cost 5R/6=3.3679 | deficit ratios: (R/2)/gain=4.20, (5R/6)/gain=7.00
-b=b*: Y=0.8830 R=4.2164 A=0.1803 A0=0.1717 | centre deep-power gain/log=0.4896 | neighbour simple-part cost R/2=2.1082 | step cost 5R/6=3.5136 | deficit ratios: (R/2)/gain=4.31, (5R/6)/gain=7.18
-Beal cover D: single high-power term rate T0/2=0.146745 < height cost 1/6=0.166667; shortfall 0.019922; order-<=2 'exceptional' primes cost 0.235/log, order-3 in C gains only G1(3)=0.04202
-kappa=1: Q3 gives f <= F^0.0000*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 2.0000 (=2.0000 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=1.0002: Q3 gives f <= F^0.0008*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 2.0004 (=2.0006 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=1.1: Q3 gives f <= F^0.3077*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 2.2000 (=2.3000 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=1.3333: Q3 gives f <= F^0.6667*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 2.6667 (=3.0000 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=2: Q3 gives f <= F^1.0000*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 4.0000 (=5.0000 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=4.023: Q3 gives f <= F^1.2009*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 8.0460 (=11.0690 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-kappa=7.46: Q3 gives f <= F^1.2679*(...) [trivial f<=F+2; informative iff <1]; P1 RHS U-exponent >= 14.9200 (=21.3800 when a~1) vs LHS 2 [U-powers cancel only at kappa=1]
-ENDPOINT cutoff exponent with explicit (K,delta): 500/(1-5000*delta) = 526.3 at delta=1e-05
-ENDPOINT cutoff exponent with explicit (K,delta): 500/(1-5000*delta) = 1000.0 at delta=0.0001
-ENDPOINT cutoff exponent with explicit (K,delta): 500/(1-5000*delta) = 10000.0 at delta=0.00019
-cover X: T_X=0.1162675, G(4)=0.10729, 1/12=0.083333; margin T_X-1/12=0.032934; deep share needed rho>(1/12)/T_X=0.7167; deep <= cofactor^2.530 (zero losses)
-  P1 alpha=0.0: rho=0.6667, zero-loss margin per log U = -0.0175; simple-prime volume ~1.0 log U -> break-even loss rate 0.0000 (D proxy 0.235)
-  P1 alpha=0.21: rho=0.7168, zero-loss margin per log U = +0.0000; simple-prime volume ~1.0 log U -> break-even loss rate 0.0000 (D proxy 0.235)
-  P1 alpha=0.3: rho=0.7407, zero-loss margin per log U = +0.0075; simple-prime volume ~1.0 log U -> break-even loss rate 0.0075 (D proxy 0.235)
-  P1 alpha=0.5: rho=0.8000, zero-loss margin per log U = +0.0242; simple-prime volume ~1.0 log U -> break-even loss rate 0.0242 (D proxy 0.235)
-  P1 alpha=1.0: rho=1.0000, zero-loss margin per log U = +0.0659; simple-prime volume ~1.0 log U -> break-even loss rate 0.0659 (D proxy 0.235)
-  Q1: zero-loss margin per log m = +0.0329 vs simple primes of m at proxy 0.235 -> net -0.2021
-  Q3 f=F^0.0: rho=0.5000 (<= 0.7167)
-  Q3 f=F^0.5: rho=0.6667 (<= 0.7167)
-  Q3 f=F^0.605: rho=0.7168 (> 0.7167)
-  Q3 f=F^0.8: rho=0.8333 (> 0.7167)
+b=sqrt3: Y=0.8453 R=4.0415 A=0.1717 A0=0.1717 g=A+1.801A0=0.4810; violation needs D < N^0.1428 and P(N+D) < 2N^0.2380
+b=b*: Y=0.8830 R=4.2164 A=0.1803 A0=0.1717 g=A+1.801A0=0.4896; violation needs D < N^0.1393 and P(N+D) < 2N^0.2322
+Q1 example: centre 167041 = 343*487, step D=q=1, N-D=167040, aux N+D=167042 = 2*83521 (= 2*17^4: True)
+ENDPOINT cutoff exponent 500/(1-5000*delta) = 526.3 at delta=1e-05
+ENDPOINT cutoff exponent 500/(1-5000*delta) = 1000.0 at delta=0.0001
+H opening bound automatic once h2 > 0.8588/(6-4*sqrt2) = 2.5027

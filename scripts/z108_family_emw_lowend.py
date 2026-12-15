@@ -26,6 +26,7 @@ publow = sorted(n for n, _ in pub if n <= X)
 print("powerful <= X:", len(pw), " X =", X)
 print("mine pairs (4|n):", len(mine), " published rows <= X:", len(publow), " agree:", mine == publow)
 bad = [(n, p) for n, p in pub if not ((n - 1) % p == 0 and ((n - 1)//p) % p != 0)]
-print("published witness p || n-1 failures:", bad)
-print("all published n even/4|n and n,n+1 powerful (sympy):",
+print("published rows failing p | n-1 and p^2 !| n-1 (divisibility only; primality of p NOT tested):", bad)
+big = sum(1 for n, _ in pub if n >= 10**30)
+print(f"published rows < 10^30 (skipping {big} of {len(pub)} rows >= 10^30): 4|n and n, n+1 powerful (sympy):",
       all(n % 4 == 0 and min(factorint(n).values()) >= 2 and min(factorint(n+1).values()) >= 2 for n, _ in pub if n < 10**30))
