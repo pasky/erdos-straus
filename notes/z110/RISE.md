@@ -1,95 +1,95 @@
-# RISE — the genus search Γ′: the weakest consequence of ES over U, and where construction stops
+# RISE — constructive lane: ES over U needs the *existence* half of reciprocity
 
 ## 0. Checkpoint
 
 ```
-Result: No constructive proof of ES and no decision. The note isolates one true ∀E₁ sentence Γ′ ("every n≡1 (4), n>1, has a proper factor or a genus certificate (G)") with U⊢ES ⇒ U⊢Γ′, shows that U⊬Γ′ is equivalent to a U-model with a prime ≡1 (4) missing (G), enlarges the all-squares target to every residue field with F^×=F²∪−F² (including formally real ones and an automorphism-twist shape), and records a bit-length PLS witnessing bound for all ∀E₁ theorems of U+DC.
-Label: §1 PROVED (rel. Linnik's theorem and quadratic reciprocity in ℕ; flat exits in IOpen). §2 PROVED rel. z108 COMPLEX §§2–2.1 as quoted in z109 MODEL §5, z109 MODEL §§3,4,6 (K), z83 IE1_DECIDER §10, first-order completeness. §3 PROVED rel. z105 CLOSURE §§19–22. §4 Assessment with one CERTIFIED null (parity census, one engine). §5 Assessment.
-Scope: Signed models of U. No U-model with the stated properties is constructed, no U-proof of Γ′ is given, and no complexity lower bound is claimed. §2 is a reformulation and enlargement of the existing nonsquare target, not a new barrier; §3 is a necessary condition only. Nothing about ES in ℕ.
+Result: No constructive proof of ES and no decision. Every constructive route tried stops at one missing principle: U has the exclusion half of quadratic reciprocity (K) but no way to produce a nonresidue, a root of −1, or a class with prescribed local invariants. Positive content: (i) the first-side search Γ′ of z108 COMPLEX §2.1–2.2 is unprovable in U iff some U-model has a prime ≡1 (4) missing the genus data (G), and this follows from any prime ≡1 (4) whose residue field F has F^×=(F^×)²∪−(F^×)²; besides all-squares this allows Euclidean residue fields and an automorphism-twist shape; (ii) for a prime P≡1 (4), "−1 is a nonsquare mod P" is exactly single ramification of the indefinite quaternion algebra (−1,P) with an explicit R-order of reduced discriminant P, so a U-proof that single ramification is impossible would prove the first supplement in U and kill the two new shapes, and conversely.
+Label: §1 PROVED (ℕ part rel. z108 COMPLEX §2.2 and Pollack Thm 1 as cited there; flat exits in IOpen). §2 PROVED rel. z108 COMPLEX §§2–2.1 as quoted in z109 MODEL §5, z109 MODEL §§3,4,6 (K), z83 IE1_DECIDER §10, completeness. §3 Lemma PROVED rel. Euclidean division in R[i] over U (z79 IE1_BASE §4 pattern); the ℕ identification is a sketch (Assessment). §4 Assessment with one CERTIFIED null (parity census; one engine plus the reviewer's independent recount). §5 Assessment.
+Scope: Signed models of U. No U-model with the stated properties is constructed; no U-proof of Γ′ or of the supplement is given; no complexity lower bound. §2 enlarges an existing target and is partly a reformulation of z108/z109; §3 is an interface statement, not a theorem that single ramification occurs or is excluded. Nothing about ES in ℕ.
 Review: cross-model, data/z110/xreview/REVIEW_RISE.md (coverage per report).
-Triage: TARGET (proposed refinement of the logic target, §2); §3 BARRIER-SCOPED; §4 NULL.
-STATUS delta: §2 item 4, replace "a U-model with every unit square at one odd prime would refute IE₁ provability of ES" by "a U-model with a prime P≡1 (4) missing (G) would refute it; equivalently U⊬Γ′ (`notes/z110/RISE.md` §2). All-squares, or any residue field with F^×=F²∪−F², suffices." No other change.
+Triage: TARGET (proposed refinement of the logic target, §§2–3); §4 NULL / METHOD-CX.
+STATUS delta: §2 item 4, after "a U-model with every unit square at one odd prime would refute IE₁ provability of ES" add: "more generally any U-model with a prime P≡1 (4) missing (G), e.g. residue field F with F^×=(F^×)²∪−(F^×)² (`notes/z110/RISE.md` §2); the case −1∉(F^×)² is single ramification of (−1,P) (§3)". No other change.
 ```
 
-Inputs at main `8167c131b`: `notes/z109/MODEL.md` §§1,3–6 (the data (G), the exclusion K, the decoder statement); `notes/z108/COMPLEX.md` §§2–2.1 (decoder computations, used only through MODEL §5); `notes/z105/CLOSURE.md` §§19–22 (flattening, (Sink), the `U+DC` remark); `notes/z83/IE1_DECIDER.md` §10 (U, conservation). Ordinary inputs: Linnik's theorem on the least prime in a progression, Dirichlet's theorem, Jacobi reciprocity with both supplements. No priority claim; §3 is the standard `T¹₂`/PLS pattern (compare the precedents listed in CLOSURE §19) read off the z105 normal form.
+Inputs at main `8167c131b`: `notes/z108/COMPLEX.md` §§1–2.2, 7, 9 (decoder with `t≤3n/4`, `d≤2n`; the first-side search and its truth at ordinary primes; the bit-PLS remark); `notes/z109/MODEL.md` §§1,3–6; `notes/z105/CLOSURE.md` §§19–24; `notes/z83/IE1_DECIDER.md` §10. z110 pins quoted for orientation only, not audited by me: QUAD `b237acdd2`, BRAUER `0ca00ac35`, HOLZER `467966872`. No priority claim anywhere; the search Γ′, its truth, its polynomial-time solvability under GRH and the bit-PLS consequence of a U-proof are all in COMPLEX §§2.2,7.
 
 | Screen (`data/z58/screens`) | Application |
 |---|---|
-| F1 odd squares | Γ′ has a factor exit; Prop. 1.1(b) proves that a perfect square has **no** (G), so on squares only that exit is available. Nothing here derives a solution or a certificate from a square-blind step. |
-| F2 numerator 8 | No solution of any numerator is produced; (G) uses the actual window `n+d=4tu`. No statement at 131, 241 or on the C-even line. |
+| F1 odd squares | Γ′ has a factor exit, and a perfect square has no (G) (COMPLEX §2.1: `J(t,n)=−1`). Nothing here derives a solution or a certificate from a square-blind step; §4 route R records that every root available without search belongs to a residue. |
+| F2 numerator 8 | No solution of any numerator is produced. (G) uses the window `n+d=4tu`. Nothing at 131, 241 or on the C-even line. |
 | F3 composites | Γ′ exits on any proper factorization; no `(★)` claim at the listed composites. |
-| F4 restricted primes | No restricted count is used. (G) holds at every nonsquare `n≡1 (4)` in ℕ, in particular at the 14 `(★)` zeros; that is not an ES statement. |
+| F4 restricted primes | No restricted count is used. (G) holds at every ordinary nonsquare `n≡1 (4)`, including the 14 `(★)` zeros; that is not an ES statement (z108 §9: (GT) without eventual ES). |
 
-`FRONTIER` §4 preflight: items 1–3 as above; 4,8–10 a genus certificate is explicitly **not** a tied divisor (z108 PID: (G) without ES); 5–7,16 no averages; 18 this is the logic screen. Replay:
+`FRONTIER` §4 preflight: 1–3 as above; 4,8–10 a genus certificate is not a tied divisor; 5–7,16 no averages; 18 this is the logic screen. Replay (sanity only; the proofs are not computational):
 
 ```
 ulimit -v 3000000; timeout 900 uv run --offline --no-project python scripts/z110_rise_gamma.py 4000 4000    # data/z110/rise/gamma_lt4000.txt
 ulimit -v 3000000; timeout 900 uv run --offline --no-project python scripts/z110_rise_parity.py 3000        # data/z110/rise/parity_lt3000.txt
 ```
 
-## 1. The genus search
+## 1. The search
 
-**(G) at n** (z109 MODEL §1): positive `d,t,u` and `r`, with `n,d` odd, `n+d=4tu`, `(d,t)=1` (a Bézout row), `r²≡−t (d)` (a quotient). All four are bounded by `n^C` for a fixed ordinary C in what follows (C≥ the exponent produced by the ES bound `2(n+1)^4` through the decoder, and ≥ the exponent in Prop. 1.1); the bounded statement is written `(G)_C`.
+**(G) at n** (MODEL §1): positive `d,t,u` and `r`, with `n,d` odd, `n+d=4tu`, `(d,t)=1` (Bézout row), `r²≡−t (d)` (quotient). **(G)_b** adds the cutoffs `d≤2n`, `0≤r<d` (then `t,u≤3n/4`); these are the cutoffs the decoder meets (COMPLEX §2.1).
 
-**Γ′:** for every `n>1`, `n≡1 (4)`: either `n=ab` with `1<a,b<n`, or `(G)_C` holds at n. This is a `∀E₁` sentence.
+**Γ′** (the first-side search of COMPLEX §2.1–2.2 as one sentence): for every `n>1`, `n≡1 (4)`, either `n=ab` with `1<a,b<n` or `(G)_b` holds at n. It is `∀E₁`.
 
-**Proposition 1.1 (ℕ).** (a) If `n≡1 (4)` and (G) holds at n then the Jacobi symbol `(t/n)=−1`. (b) Hence no perfect square has (G). (c) Every prime `p≡1 (4)` has `(G)_C`; so Γ′ is true.
+**Facts (ℕ; COMPLEX §§1–2.2, restated).** If `n≡1 (4)` and (G) holds then the Jacobi symbol `(t/n)=−1`; so a square has no (G). Every ordinary prime `p≡1 (4)` has `(G)_b` with `d<p` (Pollack Thm 1 and reciprocity, COMPLEX §9 "Genus"). Hence Γ′ is true. The script checks the first two statements for `n<4000` (`d≤27` always suffices there) and verifies an independent recipe at the 269 primes: a prime `ℓ≡3 (4)` with `(ℓ/p)=−1`, `ρ²≡−p (ℓ)`, `r≡ρ/2`, `ℓ=4s−1`, `d=(p+4r²)/ℓ`, `t=ds−r²`, `u=1`.
 
-*Proof.* (a) `d≡−n≡3 (4)`. Write `t=2^a t'`, `t'` odd. Since `t'∣n+d`, `(t'/d)=(d/t')(−1/t')=(−d/t')=(n/t')=(t'/n)`. If `a≥1` then `8∣n+d` and `(2/d)=(2/n)`. So `1=(−t/d)=−(2/n)^a(t'/n)=−(t/n)`; note `(n,t)=1` because a common divisor divides d. (b) follows. (c) Take a class `a mod 4p` with `a≡3 (4)` and a nonresidue mod p; by Linnik there is a prime `ℓ≡a`, `ℓ≪p^L`. Then `(−p/ℓ)=−(ℓ/p)=1`; let `ρ²≡−p (ℓ)`, `r≡ρ/2 (ℓ)`, `0<r<ℓ`, and replace r by `ℓ−r` if `p∣r`. Put `ℓ=4s−1`, `d=(p+4r²)/ℓ`, `t=ds−r²`, `u=1`. Then `4t=d(ℓ+1)−4r²=p+d`, d is odd, `(d,t)=(d,r²)=1` since a common prime would divide p, and `r²≡−t (d)`. ∎
+**Proposition 1.1 (flat exits; IOpen).** For each ordinary odd prime ℓ, IOpen proves Γ′ on `{n≡1 (4) : n is a nonresidue mod ℓ}` and on `n≡5 (8)`.
+First split off the finitely many cases in which an ordinary prime `q≤ℓ` divides n (factor exit, or n is the numeral q). Otherwise, for `ℓ≡3 (4)` use the recipe with this ℓ: `0<r<ℓ` depends only on `n mod ℓ`, `d=(n+4r²)/ℓ≤2n`, and `(d,r)=1` because a common prime would be an ordinary prime `<ℓ` dividing n; the Bézout row for `(d,t)=(d,r²)` comes from `d mod r²`. For `ℓ≡1 (4)` take `t=ℓ` and an ordinary prime `d₀≡−n (4ℓ)` chosen by the class of n; `(−ℓ/d₀)=−(d₀/ℓ)=−(n/ℓ)=1`, so `(d₀,ℓ,(n+d₀)/4ℓ,r₀)` is `(G)_b`. For `n≡5 (8)`: `(3,2,(n+3)/8,1)`. Only divisions by ordinary numbers occur.
+So Γ′ has content only at **infinite pseudosquares**: `n≡1 (8)` that are nonzero squares modulo every ordinary odd prime. There t is a Jacobi nonresidue of n, so no component of a certificate can be an ordinary function of n.
 
-Replay: all 968 nonsquares `n≡1 (4)` below 4000 have (G) with `d≤27`; the 31 squares have none with `d<4000`; every witness found has `(t/n)=−1`; the recipe of (c) verifies at the 269 primes.
+## 2. Which models would decide it
 
-**Proposition 1.2 (flat exits; IOpen).** For each ordinary odd prime ℓ, IOpen proves Γ′ on `{n≡1 (4) : n is a nonresidue mod ℓ}`, and on `n≡5 (8)`.
-First split off the finitely many cases in which an ordinary prime `q≤ℓ` divides n (factor exit, or n is the numeral q). Otherwise, for `ℓ≡3 (4)` use the construction of (c) with this ℓ: `0<r<ℓ` depends only on `n mod ℓ`, and `(d,r)=1` because a common prime would be an ordinary prime `<ℓ` dividing n; the Bézout row for `(d,t)=(d,r²)` is obtained from `d mod r²`. For `ℓ≡1 (4)` take `t=ℓ` and an ordinary prime `d₀≡−n (4ℓ)` chosen by the class of n; then `(−ℓ/d₀)=−(d₀/ℓ)=−(n/ℓ)=1`, so `(d₀,ℓ,(n+d₀)/4ℓ,r₀)` is (G). For `n≡5 (8)`: `(d,t,u,r)=(3,2,(n+3)/8,1)`. Only divisions by ordinary numbers occur.
-So the inputs on which Γ′ has content are the **infinite pseudosquares**: `n≡1 (8)` that are nonzero squares modulo every ordinary odd prime (if an ordinary prime divides `n>ℓ` the factor exit applies). There every component of a certificate is forced to carry nonstandard information: by (a) t is a Jacobi nonresidue of n.
+**Theorem 2.1.** (a) `U⊢ES ⇒ U⊢Γ′`, and `IE₁`, `IE₁⁻`, U agree on Γ′. (b) `U⊬Γ′` iff some signed model of U has a prime `P≡1 (4)` at which `(G)_b` fails. (c) This holds in particular if some signed model R of U has a prime `P≡1 (4)` whose residue field `F=R/PR` satisfies
 
-## 2. Γ′ is the pivot of the nonsquare programme
+```
+                 F^× = (F^×)² ∪ −(F^×)².                                   (E)
+```
 
-**Theorem 2.1.** `U⊢ES ⇒ U⊢Γ′`, and `IE₁⊢Γ′ ⇔ IE₁⁻⊢Γ′ ⇔ U⊢Γ′`.
-*Proof.* MODEL §5: in U, at odd `n>1`, `n≡1 (4)`, an ES answer yields a proper factor of n or (G) with `t∣x`, `d=4x−n`, by gcd exits and ring identities; the outputs are polynomially bounded in the ES bound. Γ′ is `∀E₁`, so z83 §10 applies. ∎
+Each of (b), (c) gives `IE₁⊬ES`.
+*Proof.* (a) MODEL §5 (COMPLEX §2.1): in U an ES answer at odd `n>1`, `n≡1 (4)` yields a proper factor or `(G)_b`; Γ′ is `∀E₁`; z83 §10. (b) Completeness; an element without proper factorization is prime by Bézout. (c) K (MODEL §§3,6): (G) at P makes `t` and `−t` both nonsquares modulo P, for the same unit t; under (E) there is no (G) of any size. ∎
 
-**Theorem 2.2.** The following are equivalent.
-1. `U⊬Γ′`.
-2. Some signed model of U has a prime `P≡1 (4)` at which `(G)_C` fails.
+`¬(G)_b` at P is a universal condition, and all-squares (COMPLEX §3, MODEL §5) is the case `−1∈(F^×)²` of (E). The case `−1∉(F^×)²` splits into exactly two subcases (if every `a²+b²`, `(a,b)≠0`, is a nonzero square then sums of squares are squares and F is Euclidean; otherwise some `a²+b²=−c²≠0`); I did not find it in the repository.
 
-They follow from
+* **(E₁) F not formally real** (like `𝔽_q`, `q≡3 (4)`: two squareclasses, `−1` a sum of two squares). Then P is a sum of four squares by the Hurwitz descent, not of two.
+* **(E₂) F Euclidean** (formally real, every element or its negative a square; e.g. real closed). Then no nontrivial sum of squares is divisible by P and Lagrange fails at P. What would force `−1` into a sum of two squares modulo P is exactly `L₃(P)`: `P∣x²+y²+1`; in ℕ this is pigeonhole or Chevalley–Warning, and I know no proof from Bézout, LLL, exact Minkowski or Legendre–Holzer, all of which need a root modulo P as input.
+* In both subcases the z110 QUAD cyclotomic exclusion is silent at P when F is formally real (no homomorphism from an order of a totally imaginary field), and for (E₁) it only says that `Φ_m` has no root unless `P≡1 (m)`.
 
-3. some signed model R of U has a prime `P≡1 (4)` such that the field `F=R/PR` satisfies `F^×=F^{×2}∪−F^{×2}`,
+**Proposition 2.2 (twist; PROVED rel. MODEL §§4,6).** Let `(R,≤)⊨U`, σ a ring automorphism of R, `Q>0` a prime with `Q≡3 (4)`, and suppose `P:=−σ(Q)>0`. Then P is a prime, `P≡1 (4)`, and `−1` is a nonsquare modulo P. If `R/QR` has exactly two squareclasses, (E) holds at P and `ES(P)` fails in `(R,≤)`.
+*Proof.* σ fixes ℤ, so `P−1=−4σ((Q+1)/4)`; `PR=σ(QR)` and `R/PR≅R/QR`. U proves that `−1` is a nonsquare modulo a positive `Q≡3 (4)` (MODEL §4, binary step); this is a statement about the ring `R/QR`. ∎
+Such an R has an order that is not ring-definable; in particular not every positive element is a sum of four squares. **No such R is constructed.**
 
-and each of 1–3 implies `IE₁⊬ES`.
-*Proof.* `1⇔2`: completeness; an element without proper factorization is irreducible, hence prime by Bézout (z80 `IE1_SPLIT` §7), and conversely. `3⇒2`: K (MODEL §§3,6) says that (G) at `n=P` makes both `t` and `−t` nonsquares modulo P, and t is a unit there; so under 3 there is no (G) at all, bounded or not. Last claim: Theorem 2.1. ∎
+## 3. The missing half, in one algebra
 
-**What is gained.** `¬(G)_C` at P is a **universal** condition on P, so a countermodel has no `∀∃` obligation at P beyond U itself; all-squares is the special case `−1∈F²` of 3. The other case `−1∉F²` is not excluded by anything in the repository that I could find, and it behaves differently:
+**Lemma 3.1 (U).** Let `R⊨U`, F its fraction field, `P≡1 (4)` a positive prime, and `A=(−1,P)_F` with `i²=−1`, `j²=P`, `ij=−ji`. Put `β=(1+j)/2`. Then `O=R⊕Ri⊕Rβ⊕Riβ` is an R-order (`β²=β+(P−1)/4`, `βi=i−iβ`, `(iβ)²=(P−1)/4`), its reduced-trace Gram matrix is block diagonal with blocks `[[2,1],[1,(P+1)/2]]` and `[[−2,−1],[−1,(P−1)/2]]` of determinants `P` and `−P`, so O is Azumaya over `R[1/P]`; A splits over the real closure of F since `P>0`; and
 
-* If F is a Euclidean field (formally real with every element or its negative a square, for example real closed), then 3 holds, `P≡1` modulo every ordinary m is not excluded, and the z110 QUAD cyclotomic exclusion (`b237acdd2`, §§1–4) is vacuous at P: a formally real field receives no homomorphism from an order of a totally imaginary number field. Such a P is not a sum of two squares, and no nontrivial sum of four squares is divisible by P.
-* **Twist (PROVED rel. MODEL §§4,6).** Let `(R,≤)⊨U`, σ a ring automorphism of R, `Q>0` a prime with `Q≡3 (4)` and `P:=−σ(Q)>0`. Then P is a prime, `P≡1 (4)`, and `−1` is a nonsquare modulo P. If moreover `R/QR` has exactly two squareclasses, then `ES(P)` fails in `(R,≤)`. Indeed σ fixes ℤ, so `P−1=−4σ((Q+1)/4)`; `PR=σ(QR)` and `R/PR≅R/QR`; U proves that `−1` is a nonsquare modulo a positive `Q≡3 (4)` (MODEL §4, binary step), a ring-theoretic statement about `R/QR`; with two squareclasses 3 holds. Such a model cannot satisfy Lagrange's four-square theorem (the order would be ring-definable and σ monotone). **No such R is constructed**; the statement only says which symmetry would suffice and which U-theorem (`every positive element is a sum of boundedly many squares`) would kill it.
+```
+   A is a division algebra  ⇔  P is prime in R[i]  ⇔  −1 is a nonsquare modulo P.
+```
 
-So the three candidate shapes for the nonsquare route are: all-squares; Euclidean residue field; a prime `≡3 (4)` seen through an order-reversing automorphism. All are instances of 2, and Γ′ is exactly the sentence a constructive lane has to prove to close all of them at once.
+*Proof.* The identities are direct. `R[i]` is norm-Euclidean by rounding with integer division, so it is Bézout by the same descent as for R. If `−1` is a nonsquare, `R[i]/P` is a field. An isotropic vector of the norm form is `N(α)=P·N(γ)` with `α,γ∈R[i]` not both zero and, by Bézout, coprime; then `P∣αᾱ` gives `P∣α`, hence `P∣N(γ)`, `P∣γ`, a contradiction. If `s²≡−1 (P)`, let `π=gcd(P,s+i)` in `R[i]`. Then `N(π)` divides `P²`, so it is `1`, `P` or `P²` (P is prime in R). `N(π)=P²` would give `P∣s+i`; `N(π)=1` would give `1=aP+b(s+i)`, hence `s−i∈(P,s²+1)=(P)`. Both are false, so `N(π)=P·N(1)` is an isotropic vector. ∎
 
-## 3. A necessary condition in bit length
+So for a prime `P≡1 (4)` of a U-model: **`−1∉(F^×)²` iff the indefinite algebra `(−1,P)` is ramified at P and nowhere else.** Consequences.
 
-**Theorem 3.1.** Let `W(n,y)` be open with its polynomial bounds. If `U+DC⊢∀n∃y W(n,y)` (DC = all true universal sentences; in particular if `IE₁⊢∀n∃y W`), then the search problem "given n in binary, find y with `W(n,y)`" is in **PLS with respect to the bit length of n**. More precisely it reduces, by the identity on instances and a coordinate projection on solutions, to a fixed-dimensional (Sink) problem of CLOSURE §21.
-*Proof.* CLOSURE §19 `(1)⇒(3)`, run over `DOR+DC` as in §22: there are an ordinary dimension k, a polynomial L, an update F and a cost c, piecewise affine in the registers with integer-polynomial coefficients in n, tests by signs of affine expressions and equalities `z_i z_j=z_k`, and a projection π, such that over ℤ every z in the box `|z_j|≤L(n)` with `c(n,F(n,z))≥c(n,z)` has `W(n,π(z))`. A state has `O(k log n)` bits; F and c are computed with a fixed number of arithmetic operations on such numbers; the cost is a nonnegative integer that F strictly decreases off the sinks. That is a PLS instance with neighbourhood `{F(z)}`, and its local optima are the sinks. ∎
+* If U proves that an indefinite quaternion algebra with an order of prime reduced discriminant splits (no single ramification), then U proves the first supplement `S₄`: every prime `≡1 (4)` divides some `x²+1`. Then (E₁), (E₂) and the twist are impossible, and only all-squares remains among the shapes of §2. Conversely each of (E₁), (E₂), twist is a single-ramification model.
+* The same reading of Γ′ in ℕ (sketch): (G) at p with `φ=[d,2r',e]` of determinant `up`, `d≡−p (4u)`, makes the positive ternary form `⟨p⟩⊥φ` anisotropic at p (this is K) and, by the product formula, at no other finite prime, i.e. it presents the definite algebra ramified at `{p,∞}`; conversely such a presentation needs a nonresidue. Thus Γ′ is the statement "the class with invariants at `{P,∞}` exists", `S₄` is "the class with invariant at `{P}` alone does not". U has the exclusions K and `Br(R)=0` (BRAUER); both displayed statements are the other half of the reciprocity sequence, which in ℕ comes from Dirichlet's theorem, from `|Cl/Cl²|=|Cl[2]|`, or from the value `−P` of the Gauss sum of the anisotropic plane.
+* Why unimodular rigidity does not see it (checked on the obvious candidates only): gluing the norm lattice of O with `⟨P,P⟩` or `⟨−P,−P⟩` along `F²` uses no property of `x²+y²` modulo P, exists for every P, and gives `I_{4,2}` or `I_{2,2}`; the hypothesis `−1∉(F^×)²` never enters a characteristic-vector computation. A contradiction would have to manufacture an object of **ordinary** discriminant from inertness of P in `R[i]`; I found none.
 
-**Corollary 3.2.** `IE₁⊢ES` would put the search for Erdős–Straus triples in PLS (binary input); `IE₁⊢Γ′` would put "a proper factor or a genus certificate", hence at primes `p≡1 (4)` a certified quadratic nonresidue, in PLS by a deterministic reduction.
+## 4. Constructive routes tried, and the step where each stops
 
-**Limits.** No lower bound follows. Certified nonresidues are found in deterministic polynomial time under GRH (Prop. 1.1(c) with `ℓ≪log²p`), so 3.2 for Γ′ contradicts nothing believed. The magnitudes in U remain polynomial in n; 3.1 says only that the *verification structure* is polylogarithmic. I could not strengthen PLS to FP: an integer unit-neighbour minimum of a fixed-degree polynomial can be found in polynomial time in dimension ≤2 by the standard separator recursion with exact univariate minimization on rows (not written out here, not used), and I have neither an algorithm nor a hardness argument from dimension 3 on.
-
-## 4. Constructive routes tried, and the exact step where each stops
-
-A U-proof of ES or of Γ′ is a polynomial landscape `P_n(z)` (CLOSURE §24) every one of whose coordinate-unit local minima reads a witness. Global minima are free (the squared defect of the equation has them iff the statement is true); the whole content is the absence of spurious local minima. (Reviewer's correction to my first live note: the description of local minima as the tube `|∂_iP|≤½∂_i²P` is exact only at interior coordinates of separately quadratic energies; in general use the forward and backward differences.)
+A U-proof is a landscape (CLOSURE §24) all of whose unit-neighbour local minima read witnesses; global minima are free, the content is the absence of spurious local minima. (Reviewer's correction to my first live note: the tube `|∂_iP|≤½∂_i²P` describes local minima only at interior coordinates of separately quadratic energies.)
 
 | route | test | where it stops |
 |---|---|---|
-| P. Parity/involution (Zagier type): find a finite set with an odd count whose second involution fixes ES solutions | exact census of unordered solutions `f=f_I+f_II` at the 46 primes `p≡1 (24)`, `p<3000` | all four parity patterns of `(f_I,f_II)` occur (14, 8, 14, 10 primes); no solution has two equal denominators, so the `S₃` action gives no fixed point; `R(p)` is even. CERTIFIED null (one engine). No odd invariant was found to anchor an involution. |
-| R. Reduction with free roots (Legendre–Holzer, Minkowski in U as announced in z110 HOLZER `467966872`, not audited by me) | which moduli come with a root of `−n` or of a prescribed unit without a search | From `n=k²+j` the free roots modulo n are those of integers `a²−bn`; by K every divisor A of `n+B²` that comes with a square root modulo n is `≡1 (4)`. A conic `nx²+uy²=cz²` through a supplied point has the roots Legendre needs, but in the cases I worked out (ordinary u, base point with `z=1`) its z-values are values of ambiguous forms `[u₁,0,nu₂]` of discriminant `−4nu`, and at a pseudosquare n the required congruence `z≡−n (4u)` fails at a place of `2u` (product formula for the positive form `⟨u₁,u₂,1⟩`). Sketch only, not a theorem about all constructions: every one I tried needs a nonresidue as **input**. |
-| S. Scan for the nonresidue t (or the window k) with a certified exit | — | "t is a square mod n" is certified by a root, "t is a nonresidue" by (G), but the last state of a scan certifies nothing false, so it is a valid stuck state. The dichotomy "root or (G)" for a given t is not known in U (it is two squareclasses plus the second genus). |
-| D. Descent on n from a least failing prime (IE₁ has `LU₁`) | — | ES below P gives uncontrolled triples for other denominators; I found no implication from `ES(m)`, `m<P`, to (G) or ES at P. |
-
-**Why Γ′ looks unprovable (Assessment).** In ℕ the second genus of discriminant `−4p`, `p≡1 (8)`, exists because `|Cl/Cl²|=|Cl[2]|` or by Dirichlet; `−1` is a square modulo p by Wilson, by counting, or by the Legendre–Zagier end-of-path argument on the principal cycle of reduced forms of discriminant p. The first two are counting principles; in the third, a walker started on the cycle of a non-principal class (class number `>1`, e.g. `p=229`) never meets a symmetric form, and the invariants available to an open validity predicate (`±Q` square mod p) are genus invariants, which do not separate the classes when there is one genus. This is the PPA/PPP-versus-PLS pattern. It is not a proof: the relativized separations do not apply to an interpreted ring.
+| P. Parity/involution: a finite set of odd size whose second involution fixes ES solutions | exact census of unordered solutions `f=f_I+f_II` at the 46 primes `p≡1 (24)`, `p<3000` (reviewer's independent enumeration agrees) | all four parities of `(f_I,f_II)` occur (14, 8, 14, 10 primes); no solution has two equal denominators; `R(p)` is even. This kills the naive counts only; no odd invariant was found. |
+| R. Reduction with free roots (Bézout, LLL, Minkowski, Legendre–Holzer) | which moduli come with a root without a search | From `n=k²+j` the free roots modulo n are those of integers `a²−bn`; by K every divisor of `n+B²` that comes with a square root modulo n is `≡1 (4)`. Conics `nx²+uy²=cz²` through a supplied point reach, in the cases worked out (ordinary u, base point `z=1`), only ambiguous forms `[u₁,0,nu₂]`, where `z≡−n (4u)` fails at a place of `2u` for a pseudosquare n. Positive ternary complements `a^⊥⊂I_{3,1}`, `Q(a)=−p`, have determinant p for free but are anisotropic at 2, not at p. Sketches, not a theorem about all constructions. |
+| S. Scan for t, or for the window, with certified exit | — | a root certifies "square", (G) certifies "nonsquare", the last scan state certifies nothing false and is a valid stuck state; "root or (G)" for a given t is not known in U. |
+| C. Midpoint of the continued fraction of `√P` (gives `P=a²+b²` with numbers `<2√P`) | — | END-OF-LINE on the principal cycle of reduced forms: other classes are cycles without a symmetric point (class number >1, e.g. 229), and the open invariants `±Q∈(F^×)²` are genus invariants. No bounded potential found; the regulator distance is not polynomially bounded. Legendre's Pell descent works only from a supplied unit (already in `IE₁⁻`, STATUS §2 item 4). |
+| D. Descent on n from a least failing prime (`LU₁` in IE₁) | — | ES below P gives uncontrolled triples for other denominators; no implication to (G) or ES at P found. |
 
 ## 5. Assessment and next step
 
-* The constructive lane did not produce ES, Γ′, or even `−1∈F²` at primes `≡1 (4)` in U. I do not see a route that does not first construct a nonresidue, and every mechanism now available in U (Bézout, fixed-rank LLL, exact fixed-dimensional Minkowski, Legendre–Holzer) consumes roots without producing one at a new prime.
-* The decision therefore sits on Theorem 2.2(2). Proposed order for a model lane: (i) decide whether U proves a bounded Pythagoras number (if yes, the twist is dead and the order is ring-definable; if no, the proof of failure is likely to exhibit the symmetry); (ii) decide whether a prime of a U-model can have a formally real residue field; (iii) all-squares as now.
-* Retirement of routes P, R, S, D as constructive strategies is recommended unless a root-producing principle is proved in U. Feedback for QUAD: constraints derived from roots of unity do not touch case `−1∉F²` of 2.2(3).
+* The constructive lane failed, and the failure is localized: ES ⇒ Γ′ ⇒ a certified nonresidue, and already Γ′ and `S₄` ask U for an existence statement of PPP/PPA shape (non-surjectivity of squaring; the second end of a path), while every tool now known in U is a descent that consumes roots. This is an Assessment, not an independence proof; relativized PLS-versus-PPA separations do not apply to an interpreted ring.
+* Decision points, in order of leverage. (1) Single ramification in U (§3): a proof excludes (E₁), (E₂), twist and gives `S₄`; a model gives `IE₁⊬ES` as soon as it has two squareclasses at P. (2) `L₃`/Lagrange in U: decides (E₂) versus (E₁) and whether the order is ring-definable. (3) All-squares as pursued by QUAD; constraints from roots of unity do not touch `−1∉(F^×)²`.
+* Routes P, R, S, C, D should be retired as constructive strategies unless a root-producing principle is proved in U.

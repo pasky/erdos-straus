@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""z110 RISE: sanity replay for the genus search Gamma' (notes/z110/RISE.md section 1).
+"""z110 RISE: sanity replay for the genus search Gamma' (notes/z110/RISE.md section 1; the note cites z108 COMPLEX for the proofs).
 
 (G) at odd n: positive d,t,u,r with d odd, n+d=4tu, gcd(d,t)=1, r^2 = -t (mod d).
 Checks, for every n = 1 (mod 4), 5 <= n < N:
