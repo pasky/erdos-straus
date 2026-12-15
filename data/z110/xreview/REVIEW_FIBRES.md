@@ -232,7 +232,7 @@ Later changes to FIBRES are not covered.
 
 ---
 
-## 8. Addendum — final pin `8ff5c523bab9af8f3c5df5033d1fd472fb37ecbe` (audit 22:03–22:05 UTC)
+## 8. Addendum — final pin `8ff5c523bab9af8f3c5df5033d1fd472fb37ecbe` (audit 22:03 UTC)
 
 **Verdict: ACCEPT (proof audit) rel. the same inputs. No MUST-fix, no new SHOULD.** This is the final reviewed pin and
 supersedes §7 as the coverage endpoint. Ancestry `859cf02ea → 8ff5c523b` verified; the diff is four changed lines in
