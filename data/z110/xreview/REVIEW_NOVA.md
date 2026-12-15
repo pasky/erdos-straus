@@ -1,6 +1,6 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**ACCEPT at `a18e12761` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
+**REVISE the new §9 at `4c6b154bf`; ACCEPT through `a18e12761` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections to §§1–8 below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
@@ -14,6 +14,7 @@ All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewe
 * `d4dc2af83ccb81ee5d6f23d173b73139c2909981` — ACCEPT. Note-only clarifications cover all three reading conventions below (`Y>0`, Jacobi at odd `n` in F1, `m<p` attribution). The scripts and outputs are still exactly those reviewed. No live-only ideas are included in this verdict.
 * `59c8d5f70b9d94c5e426d4bb0d7262d4c9890d5c` — ACCEPT. Only the §0 review line changed. The note, both scripts and three data files are otherwise identical to the accepted previous pin; cumulative changed paths and the first seven author commits checked.
 * `a18e127617a26c907caaaa0fc0d45dd3f90039cd` — ACCEPT. Checked the full eighth delta: §2 classical-covering corollary, §§4 and 8 wording and `scripts/z110_nova_check.py`. Replayed the latter at 300, including 1,281 proved-case instances and the non-𝔐 disjunction at primes `p≡1 (4)` below 20,000. `scripts/z110_nova_opc.py` and all data files unchanged.
+* `4c6b154bf782b22412a76389103358d9fd2c216c` — REVISE. New §9 and label, scope and replay references in `notes/z110/NOVA.md`; added `scripts/z110_nova_extra.py`. No other files changed. D and E check with positive factors; qualifications below.
 
 ## Verification
 
@@ -55,3 +56,13 @@ The repaired statements survive these objections. In the formal game the marked 
 ## Classical covering at a18e12761
 
 The new proof supersedes the earlier calibration with `m=15` and the finite-only outside-𝔐 conclusion. At `m=3`, the kernel is trivial. `p≡2 (3)` forces a negative factor, `p≡5 (8)` supplies 2 and `p≡2 (5)` supplies 5, each negative mod 3. At `m=7` require `p≡1 (8)` so that `k` is even. A negative prime is supplied by `(p/7)=−1` or by `5|k` at `p≡3 (5)`. It cannot be 2, so the stripped part still has ratios `1,2,2⁻¹` covering the kernel. Independently enumerating the 96 units `p≡1 (4)` modulo 840, the conditions on `(p+3)/4` and `(p+7)/4` leave exactly `1,121,169,289,361,529`. The only nonunit prime in scope, 5, passes at 3. Hence the implication for **all** non-Mordell primes in scope is valid, not an extrapolation of the census; there is no converse or general ES inference.
+
+## §9 audit at 4c6b154bf
+
+**D.** Correct for positive integral denominators. A unique minimal pair product or three equal valuations contradict the equality; for `a<b=c` cancellation forces exactly `v₂(y′+z′)=b−a`. The greedy near-hit for `p≡1 (24)` fails integrality by one power of 2 (rational denominator valuations `−1,0,0`). A repair of the indicated defect within the same product would need an even denominator, thus a factor `7 mod 8`; every prime divisor of `p²+8` is odd with `−2` square and hence `1` or `3 mod 8`, excluding this. In the 131 example the two even denominators must be **halved**, not necessarily stripped to odd parts. The counterexample rules out unconditional numerator-uniform repair, not all restricted repairs.
+
+**E.** Correct for **positive** factors. Forward, `c²F²−g²U²=c+pU²` implies strict positivity; `U` is automatically odd since otherwise `cF` is odd contrary to the parity hypothesis. `gcd(F,U)=1` follows from the difference 1. Expanding verifies the product and reciprocal identity. Conversely sort the factors, put `n=B+D′=cF` and `D′−B=gU`; this gives the needed parity as well. Since `cF²≡1 mod U`, one may cancel `c` to deduce `U²|cF²−1`. This gives `t>0` and `ct=p+g²`. The displayed 3361 tuple checks (`B=5,D′=1514`); for `U>1`, `2FB≡2FD′≡1 mod U`, so the numerator does not cancel into a unit fraction. Positivity in the converse matters: signed factors `−1,−53` at `p=13,F=U=1` satisfy the congruences but there is no corresponding positive pair.
+
+**Replays.** Ran the pinned extra script at 600. Independently counted sorted triples via divisors of `(nx)²` for each first denominator, verifying the dyadic assertions on all 49,788 solutions for odd `3≤n<600`, 32 for `4/131` and zero for `8/131`. Rebuilt greedy steps by floor division and checked exclusion of `7 mod 8` divisors at all 267 primes in the stated range. For E enumerated `n²` in `[DU²+1,D(U²+1)]`, `D=p+g²`, with `c=n²−DU²` dividing `D` and `n`; conversely iterated divisors of `1+4f²p`, recovering `U=gcd(odd_part(f),A−1)` since all odd powers in `F` must divide `A+1`. The independent C++ counts agree: 1,135 forward (`p<2000, g<40, U<400`) and 199 converse (`p<300, f<60`, unordered factor pairs) for `p≡1 (4)`. Separately the other odd primes, including 3, give 2,092 and 238. The original script tests only `p≡1 (4)` here.
+
+**Requested qualifications.** Update F3 for D on composite odds; clarify E positivity and the script range. In the four-criterion assessment the target is `−p`, not `−1`, in I.b and I.d, with totals `1` and `p²`; II.d has total `1`. A trivial-factorization objection applies to a model using only total class, not arbitrary forcing. Restrict any common-core necessity to `p≡1 (4)`, nonsquare radicand and specified Pell order; e.g. `p=7,g=1,b=1,d=2` uses an even power in `ℤ[√2]`. No global no-go follows.
