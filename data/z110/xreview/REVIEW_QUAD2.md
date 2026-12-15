@@ -1,12 +1,118 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` (§§0–9). Verdict: ACCEPT; no mathematical error found; no
-required fixes outstanding.** Coverage of this report is cumulative: round 1 covered
-`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 covered the full delta to
-`20d55a6db10bf2255ae765f1823499429367b81b` (§7 window, Chang input, §9); round 3 covers the delta
-`20d55a6db10bf2255ae765f1823499429367b81b..6b4eaf5c74fc97118429c9f15b13c6cf11269acd`. Each delta touches only
-`notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
-Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD was read in any round.
+**Current pin: `fb32767b72baea24abf4a215f347cb67c0488694` (§§0–13). Verdict: §§0–9 ACCEPT (unchanged); §§10–13 ACCEPT
+relative to the z110 inputs BRAUER §§1,2,6,7 and HOLZER §3, whose statements fit exactly but whose proofs I did not
+audit (D1). No mathematical error found.** Coverage of this report is cumulative: round 1 covered
+`b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
+`20d55a6db10bf2255ae765f1823499429367b81b` (§7 window, Chang input, §9); round 3 the delta to
+`6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 the delta
+`6b4eaf5c74fc97118429c9f15b13c6cf11269acd..fb32767b72baea24abf4a215f347cb67c0488694` (new §§10–13, §0, one §8 scope
+sentence). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check` clean at every pin.
+Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No other review of QUAD, BRAUER or HOLZER was read
+in any round.
+
+## Round 4 — moving-prime sections §§10–13 at `fb32767b7` (21:38–21:44 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent hand check of every step of §§10–13 and of the §0/§8 edits (one commit, +74/−4 lines).
+Inputs read at their cited pins, statement and proof text of the sections used, for applicability only:
+`BRAUER.md` §§1,2,6,7 at `03abc1e43df295e0784077a54b35f2c8a7876013`, `HOLZER.md` §3 at
+`46796687222ae0fb2a22b7617baceadf140a883f`. No computation is possible or claimed here.
+**Verdict at `fb32767b72baea24abf4a215f347cb67c0488694`: ACCEPT rel. those inputs.** Before the director uses §§10–13
+as input, D1 must be settled; D2–D4 are editorial.
+
+### What I checked
+
+**§10, local convention and pole filling.** Correct.
+* V=R_(p) is a valuation ring with principal maximal ideal; J is prime, D=V/J a DVR, W=V[1/p] is V localised at J, V is
+  the preimage of D. For ordinary p the completion is ℤ_p.
+* At P: the residue field k is quadratically closed of characteristic 0, so it has no 2-extensions and contains all
+  2-power roots of unity; hence the maximal pro-2 quotient of the Galois group of H_P is the tame inertia ℤ₂.
+* Pole filling: the approximated matrix units span M_n over the completed DVR (Nakayama), so their structure constants
+  lie in `Frac D ∩ D^ = D`; lifting the basis to W gives constants in V and a unit Azumaya determinant. So the *same*
+  algebra has a V-order; this is extension of the class, as claimed.
+* At P the criterion always holds for algebras split by a 2-group torsor: the local splitting field is
+  `H_P(π^{1/m})`, `−π` is a norm and every unit is an m-th power (Hensel plus the residue hypothesis), so the relative
+  Brauer group vanishes.
+
+**§11, generators, relation, presentation, dyadic image.** Correct.
+* `A^×={±2^iP^j}` (2 and P are prime in the Bézout ring R), `Pic A=0`, so the Frattini quotient has rank 3 with dual
+  basis `−1,2,P`; the value matrix on `c₀,x,τ` is the identity (uses `P≡1 (8)` from §4 and "units are squares in H_P").
+* Central obstruction. The crossed product for a sign cocycle on a finite quotient Q splits over the real closure when
+  the cocycle dies on `⟨c₀⟩`; it extends at (P) by §10 and at every other local ring of `R[1/2]` because that ring
+  contains A. This includes the non-closed primes lying only under (2), whose local rings are localisations of
+  `R_(2)[1/2]⊇A` (needed for BRAUER §7(1) with `h=2`, unsaid in the note but true). BRAUER §7(2) with `L=ℚ` gives a
+  rational algebra; it is split at every odd ℓ (the `R[1/2]`-order specialises to ℤ_ℓ; comparison through injectivity
+  over `R[1/(2N)]` is valid) and at ∞, hence at 2 by reciprocity. Injectivity `Br(A)→Br(K)` (BRAUER §1, valid for
+  localisations) returns the splitting to A.
+* From Azumaya splitting to vanishing of the class in `H²(G,𝔽₂)`: the explicit double-cover torsor argument is right;
+  it is also the standard fact that `H²(π₁,μ₂)→Br` has kernel `Pic/2=0` together with injectivity of inflation from the
+  maximal pro-2 quotient.
+* Presentation: the lifting property for all finite 2-groups (induction over a central `C₂`, obstruction killed by
+  the previous step, correction by a quadratic character) does give `G≅C₂*ℤ₂*ℤ₂`, by the universal property of the free
+  pro-2 product. I wrote out that last implication; the note leaves it implicit.
+* Dyadic factor: detection of `H²(U′,𝔽₂)` on conjugate involutions for open U′ (open-subgroup Kurosh, `H²` additive on
+  free products), hence `χ₂∪ψ=0` on H; rank 3 would force `(2,5)₂=1`; `(−1,−1)₂=−1` forces a conjugate of `c₀` in every
+  open `HN`, hence in H by compactness; Frattini gives `H=⟨c,x⟩`; inertia surjects because `ℚ₂(i),ℚ₂(√2),ℚ₂(√−2)` are
+  ramified. No circularity: detection uses the presentation with `c₀`, proved before.
+* Sanity against the ordinary case: for an ordinary `p≡1 (8)` the group for `{2,p,∞}` has three generators and two
+  relations, `c²=1` and the local relation `τ^{p−1}[τ,σ]=1` at p. Under all-squares the Frobenius σ is trivial in the
+  pro-2 world (k has no 2-extensions) and `P−1` is divisible by every `2^r` (§4), so the second relation disappears.
+  One relation and `H²(G,𝔽₂)=𝔽₂` is what one should expect; the theorem is consistent with the classical count.
+
+**§12, squaring is onto `Pic S` (and `Pic B`).** Correct rel. HOLZER §3.
+* Normality of `B=R[√−P]` at P and at 2 (uses `P≡1 (4)` and `R/4R=ℤ/4`), étale elsewhere; so B, S are Prüfer.
+* Representative I prime to 2P (one maximal of B over each of 2 and P), content removed, basis `(n,0),(z,1)`,
+  `B/I≅R/n`, `z²≡−P (n)`, `(n,2P)=1`.
+* **HOLZER §3 applicability, exact:** `(a,b,c)=(1,P,n)`, pairwise coprime and positive; required roots
+  `r_b²≡ac=n (P)` (all-squares at P) and `r_c²≡−ab=−P (n)` (from z); `r_a` is vacuous. Output `X²+PY²=nZ²`, `Z≠0`.
+* Hilbert-90 step: `L=α⁻¹I`, `LL̄=B`, `J=B+L`, `LJ̄=J`, `JJ̄` principal, so `[I]=[J]²`. Correct.
+* Sanity against ordinary genus theory: for an ordinary `p≡1 (4)` the class group of `ℤ[√−p]` is *not* 2-divisible,
+  and the obstruction is exactly the genus character `n↦(n/p)`, which the all-squares hypothesis kills. The result is
+  consistent with the classical picture, and the class of `(2,1+w)` then has to be infinitely 2-divisible; that is the
+  source of the tower in §13.
+
+**§13, dihedral quotient and ordinary invisibility.** Correct rel. BRAUER §7.
+* The map to `ℤ₂⋊{±1}` is well defined and onto; its sign is `χ_{−P}`; first layer over S is `S(i)`; images of H and of
+  `⟨τ⟩` are reflection subgroups of order 2, so the tower splits completely over E at 2 and at P.
+* Split q: `λ=(β)J^m` from §12 (2-divisible ⇒ `2^j`-divisible); `C=cores(χ,β)` extends at every maximal other than
+  (2),(P),(q) (β·γ^m a unit, étale character); the poles at P and 2 are filled by §10 because χ is trivial on the
+  completed fibres; C splits at ∞; at q the residue is `χ_λ` (valuations 1 and 0 on the two factors, χ unramified).
+* Ordinary q: **BRAUER §7 applicability, exact:** `L=ℚ`, `h=q`; the hypothesis "extends at every maximal of `R[1/q]`"
+  is verified including the primes lying only under (q), which the note handles explicitly. The rational algebra is
+  split at all `ℓ≠q` (now including 2) and at ∞, so at q; hence `χ_λ=0` for every m. Inert ordinary q: Frobenius is a
+  reflection over K, so its square is trivial over E.
+* The claim is exactly: complete splitting over S at 2, at P, and at every ordinary prime. Nothing is claimed at inert
+  or split nonstandard q beyond the single-place residue statement, and the Limitation paragraph says so.
+
+**§0 and §8 edits.** The Result and Label additions match what §§10–13 prove; the label correctly separates §§10–13
+from §§5–9 (they use neither the tower lemma nor Chang, which I confirm). The STATUS delta does not mention §§10–13,
+which is appropriate before review. The §8 scope sentence "fields used in §§2–8 … are ordinary" is now accurate, since
+E in §12 is not an ordinary field.
+
+### Concerns
+* **D1 (dependency status; settle before use as input).** §§10–13 are only as good as BRAUER §§1,2,6,7 and HOLZER §3.
+  These are same-wave internal notes. QUAD calls both pins "reviewed"; I have deliberately not read those reviews, and
+  HOLZER's own §0 at the cited pin still reads "pending independent audit". The director should confirm the review
+  verdicts at exactly `03abc1e43` and `467966872`, and the §0 label should name the two notes with pins and say
+  "internal, z110" (at present it says "the z110 … inputs specified in §10"). What I can certify is that every use
+  matches the stated hypotheses: BRAUER §1 injectivity for localisations (used for A, `R[1/(2N)]`, `R[1/(qN)]`,
+  `R_(q)[1/q]`); BRAUER §7(1),(2) with `L=ℚ`, `h∈{2,q}` ordinary; HOLZER §3 as above. BRAUER §§2 and 6 enter only
+  through §7.
+* **D2 (external theorems to cite by name).** The open-subgroup Kurosh theorem for free pro-p products
+  (Binz–Neukirch–Wenzel) and additivity of `H²` on free pro-p products; the residue formula for cyclic algebras over a
+  complete DVR with unramified character; integral closure of a Prüfer domain is Prüfer; corestriction preserves
+  Azumaya along finite étale maps and commutes with base change. All standard and correctly applied; the note lists
+  them generically in §10.
+* **D3 (steps I had to supply; no error).** (a) `G_k(2)=1` and roots of unity in k, behind "local group ℤ₂";
+  (b) `−π` is the norm of `π^{1/m}`; (c) the primes under (2) in §11's use of §7(1); (d) lifting property ⇒ free
+  product; (e) `I∩R` is principal and only one maximal of B lies over each of 2, P; (f) corestriction commutes with the
+  specialisations used in §13.
+* **D4 (reading of the result).** §§10–13 are consequences of a hypothesis not known to be consistent with U. They
+  neither construct nor refute an all-squares prime, and the tower being split at all ordinary primes is not a
+  contradiction over R (Pic B is not a finite group). The note says this; any STATUS wording should keep it.
+* D5. §0 Review line: this report now covers §§10–13 at `fb32767b7`.
+
+**Not covered in round 4:** the proofs of BRAUER §§1,2,6,7 and HOLZER §3; their reviews; Lean; literature for priority.
 
 ## Round 3 — clarification pin `6b4eaf5c7` (21:16–21:17 UTC, 15 Dec 2026)
 
