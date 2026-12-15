@@ -1,5 +1,5 @@
-Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have no OPC window `m ≤ 999`). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–C, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
-Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, Lemmas A–B are `DETERMINISTIC_EXISTENCE.md` Prop 3.4 (Jacobi forcing; T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3, Prop. 3 is a Richaud–Degert reading already met in `MARKOFF_ES.md`. The blind phase used no repository file; overlaps were found only afterwards.
+Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–C, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6)
+Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
 Review: cross-model pending — data/z110/xreview/REVIEW_NOVA.md (coverage per that report); live reviewer notes of 20:18/20:19 UTC addressed in §7
 Triage: NULL (mechanism) / DATA (§4 OPC census)
 STATUS delta: none
@@ -27,10 +27,9 @@ the two equations solved for `b`. ∎
 **Prop. 2 (pentagon).** If `u,v,w ≥ 1`, `uvw = p+u+v` and `t = (v+p)/u`, `s = (u+p)/v`, then `t,s ∈ ℤ` and
 `(z₁,…,z₅) = (u,v,t,w,s)` satisfy `z₁z₃ = z₂+p`, `z₂z₄ = z₃+1`, `z₃z₅ = pz₄+1`, `z₄z₁ = z₅+1`, `z₅z₂ = z₁+p`: the
 exchange relations of the `A₂` cluster pentagon with one frozen coefficient `p`. Equivalently `(t p; w s) ∈ SL₂(ℤ)` with positive entries
-and `t ≡ s ≡ −1 (mod w)`; and the triples correspond to the pairs `(s,u)` with `u | s+1`, `s | p+u` (then `v = (p+u)/s`, `w = (s+1)/u`). The triples
+and `t ≡ s ≡ −1 (mod w)`; and the triples correspond to the pairs of positive integers `(s,u)` with `u | s+1`, `s | p+u` (then `v = (p+u)/s`, `w = (s+1)/u`). The triples
 with `4 | w` are the Type II solutions with `c = 1` in Prop. 1 (`(a,b,d) = (u,v,w/4)`); those with `4 | u` are the
-Type II solutions with `a = 1` (`(b,c,d) = (vw−1, w, u/4)`). (This is the forest `F_n` of FRONTIER §3; the matrix form
-is the Hecke set of `Z60_TRACE.md`. No Type I reading is claimed here.)
+Type II solutions with `a = 1` (`(b,c,d) = (vw−1, w, u/4)`). (This is the forest `F_n` of FRONTIER §3; `Z60_TRACE.md` has the matrix form of the `4 | w` slice. No Type I reading is claimed.)
 
 **Prop. 3 (Pell / Richaud–Degert form of II₁).** Type II solutions of square-normalised level (`pf+b+d = 4fbd`)
 correspond bijectively (taking `b ≤ d`) to triples `(g,n,c)`, `g ≥ 0`, `n > 0`, `c > 0`, `n ≡ g (2)`, `c | n`, with `p + c = n² − g²`
@@ -51,8 +50,9 @@ prime `ℓ | k` (necessarily `ℓ ∤ pm`): `(ℓ/m) = (ℓ/p)`. If `2 | k` then
 generated by the primes dividing `k`. Then `−1 ∈ G` iff some prime `ℓ | k` has `(ℓ/m) = −1` (iff `(ℓ/p) = −1` by
 Lemma A). *Proof.* `(ℤ/m)^×` is cyclic of order `2·odd`, so a subgroup contains `−1` iff it has even order iff it is not
 inside the squares. ∎
-So at a prime window membership of `−1` in the *unbounded* generated group is decided by one symbol; ES at that window
-needs the stronger event `−1 ∈ {a/b : a,b coprime, ab | k}` (exponents bounded by `v_ℓ(k)`). Lemma B is not a statement
+So at a prime window membership of `−1` in the *unbounded* generated group is decided by one symbol; a **Type II**
+solution with least denominator `k` needs the stronger event `−1 ∈ R(k) = {a/b : a,b coprime, ab | k}` (a Type I
+solution at the same `k` is a different event: `p = 37`, `m = 11`, `k = 12`, `4/37 = 1/12+1/42+1/1036`). Lemma B is not a statement
 about the capped relaxation of STATUS §1B and gives no necessary condition for ES at `p` beyond the fixed window.
 
 **Lemma C (one opaque prime, OPC).** Let `p ≡ 1 (4)`, `m ≡ 3 (4)`, `k = (p+m)/4 < p`. Suppose a prime `ℓ | k` has
@@ -73,8 +73,10 @@ For `p ≡ 9 (16)`, `(p/3) = (p/7) = 1`, `(p/5) = −1` no fixed window is prove
 primes of 𝔐 as well. CERTIFIED only (§4): every prime `p ≡ 1 (4)`, `p ≤ 10⁷`, outside 𝔐 has an OPC window `≤ 999`.
 
 **What the budget says (Assessment).** Consider the game in which a divisor `L` of `k` is known and one further prime
-`ℓ` is known only through `(ℓ/m) = −1`, with no other promise. A hit is guaranteed for every admissible class of `ℓ`
-iff `R(L) ⊇ ker J_m`, which needs `∏_q (2v_q(L)+1) ≥ φ(m)/2`. Prescribing `L | k` confines `m` to the single class
+`ℓ` is known only through `(ℓ/m) = −1`, with no other promise. A hit *using `ℓ` exactly once* (`a = ℓa′`, `b = b′`, `a′b′ | L`) is
+guaranteed for every class of `ℓ` with symbol `−1` iff `R(L) ⊇ ker J_m`, which needs `∏_q (2v_q(L)+1) ≥ φ(m)/2`
+(if `R(L)` already contains `−1` there is a hit without `ℓ`, e.g. `m = 7`, `L = 13`; the formal games with a
+non-hitting seed are those of `BUDGET_MULTI.md`). Prescribing `L | k` confines `m` to the single class
 `−p (mod 4L)`; this is not a lower bound `m ≥ L`, only the statement that `L` and `m` cannot be chosen independently of
 `p` (for `L` prescribed in advance, a window `m ≤ M` in that class exists only for `p` in at most `M` of the `4L` residue
 classes mod `4L`). The theorems about such games are `LONGSHOT_PIGEONHOLE.md` Thm 2.2 and `notes/z84/BUDGET_MULTI.md`
@@ -87,11 +89,11 @@ The strict versions need `(m/p) = −1`, so at a prime with least non-residue `n
 
 | blind idea | outcome here | closest existing entry |
 |---|---|---|
-| P1 parity / Zagier involution on `{uvw = p+u+v}` (the `u ↔ v` reflection has the single fixed point `(1,1,p+2)`, so the unrestricted count is odd) | no second involution found | FRONTIER §3 M5 row; `Z62_PARITY.md` Lemma P0 and the z62 digest in FRONTIER §7 ("odd parity of T_p") |
+| P1 parity / Zagier involution on `{uvw = p+u+v}` (the `u ↔ v` reflection has the single fixed point `(1,1,p+2)`, so the unrestricted count is odd) | no second involution found | FRONTIER §3 M5 row; `Z62_PARITY.md` Lemma P0; odd parity of `T_p` is recorded in the FRONTIER §7 digests (Lemma P5 as quoted there) |
 | P2 explicit ideal classes as carriers (`[A,2s,2A]`, `p = 2A²−s²`, order 4) | withdrawn | the class is in the non-principal genus only if `A ≡ 3 (4)` (fails at 1201 = 2·25²−7², reviewer note); "`B | A+1` is a property of a basis, not of a class", GEOM_LATTICE K6, FRONTIER §4 item 9 |
 | P3 descent "not covered by the full `p`-free Type I/II progression table ⟹ square" | no descent found; nothing proved against one | finite sub-tables cannot cover (STATUS §1D); the composite zeros of FRONTIER §4 item 14 are zeros of restricted lines, not of the full table |
 | P4 Pell orbits making `p+4b²d` a square (`p = X²−dZ²`); Prop. 3 | no forcing found | `GAUSSIAN_PELL_MENU.md` (Gaussian and negative-Pell menus only); heuristically one orbit has `Σ τ(X_n²)/X_n < ∞` expected hits |
-| splitting laws as class forcing (primitive values of norm forms of `ℚ(ζ_n)^+`; primitive prime divisors `ℓ ∤ n` of Lucas–Lehmer terms: `ℓ ≡ ±1 (mod n)`) | not applicable to a general `p` as far as I can see | they confine prime factors to a subgroup and are consistent with the trivial factorisation; FRONTIER §4 items 9, 16 |
+| splitting laws as class forcing (e.g. primitive prime divisors `ℓ ∤ n` of Lucas terms `U_n`: `ℓ ≡ ±1 (mod n)`) | not applicable to a general `p` as far as I can see | they confine prime factors to a subgroup and are consistent with the trivial factorisation; FRONTIER §4 items 9, 16 |
 | windows with `m = m₁m₂`, `m₁ ≡ c² (mod k)` (`k = (c²m₂+p)/(4+tm₂)`, `m₁ = (4c²−tp)/(4+tm₂)`): then `(ℓ/m₁) = (−1)^{(ℓ−1)(m₁−1)/4}` for odd primes `ℓ | k` (no statement at `ℓ = 2`) | no gain | it only selects windows in which one more quadratic symbol is determined; FRONTIER §4 item 9 |
 | induction on `p` through the dual window `4x = p+m` | the transported class is `+e` (wrong sign) | FRONTIER §4 item 11 |
 | relaxing `a/b ≡ −1` to `−a/b ≡ □` | a square-numerator relaxation without transport | FRONTIER §4 item 12 (not checked to coincide with ES^□) |
@@ -113,7 +115,7 @@ certificates is claimed); each has a Type II solution at a small window (least w
 of `ker J_m` (the full `R(k)` may still be everything, e.g. `p = 65521`, `m = 11`, `k = 3·43·127`); the hits there
 contain the one needed class without the coverage guarantee.
 The range `m ≤ (p+4)/3` is exhaustive for Type II at window `m`: `m | a+b` gives `m ≤ a+b ≤ ab+1 ≤ k+1 = (p+m)/4+1`.
-The script skips a window when `∏_{q|k}(2v_q(k)+1) < φ(m)/2` (a necessary condition for coverage).
+The script skips a window when `∏_{q|k}(2v_q(k)+1) < φ(m)/2`, since coverage needs `≥`.
 All-primes run (`… 10000000 999 all`, `data/z110/nova/opc_all_1e7.txt`): among the 332,180 primes `p ≡ 1 (4)`, `p ≤ 10⁷`,
 exactly the same 42 primes have no OPC window `m ≤ 999` (classes 1, 121, 169, 361, 529 mod 840: 17, 8, 6, 8, 3), in line
 with the Remark of §2; 327,418 have a strict one.
