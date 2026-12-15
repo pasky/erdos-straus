@@ -1,0 +1,5 @@
+A: rank3 hypotheses met 17586, violations 0; rank5 hypotheses met 6561, violations 0
+A: n=3,d=t=u=1 control: -1 sq mod 1: True  t=1 sq mod 3: True  D=1 sos2 mod 3: True  -t sq mod 3: False
+B3 (rank three, d<0 relaxations): instances 575, all checks pass 575; failures sample []
+B5 (rank five, sign-relaxed): instances 772, all checks pass 772; failures sample []
+C: ES triples at primes p=1(4)<700: 1262; decoder gives (G) and -t nonsquare mod p in 1262
