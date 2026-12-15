@@ -1,0 +1,18 @@
+B 71 log10: M 26.0 t 27.7 s 55.4 h 55.4 T 272.5 b 328.0 c 300.7
+log10 Q 1503.9
+found p after 95 steps; log10 p 1505.8
+least nonresidue 73 log p 3467 ratio 0.0211
+deltas: log t/log p 0.0184  log h/log p 0.0368  log(s/t)/log p 0.0184  log L/log p 0.0358 log(M/5)/logp 0.0168
+row1 target s/t : no rational solution
+row1 inverse: no rational solution
+row1 target ps : no rational solution
+row1 inverse: no rational solution
+row1 target pt : no rational solution
+row1 inverse: no rational solution
+row2 target s/t : no rational solution
+row2 inverse: no rational solution
+row2 target ps : no rational solution
+row2 inverse: no rational solution
+row2 target pt : no rational solution
+row2 inverse: no rational solution
+DONE
