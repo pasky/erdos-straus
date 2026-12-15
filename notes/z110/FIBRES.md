@@ -2,15 +2,15 @@
 
 ## 0. Result
 
-Result: At a hypothetical all-squares prime P of a U-model, every finite étale 2-cover off 2P has 2-divisible Picard group. At every other odd prime q with two unit squareclasses and a detected negative sign, the **whole** decomposition image is conjugate into the dyadic image. Label: PROVED rel. the inputs below, independent audit pending.
+Result: At a hypothetical all-squares prime P of a U-model, every finite étale 2-cover off 2P has 2-divisible Picard group. At every other odd prime q with two unit squareclasses and a detected negative sign, the **whole** decomposition image is conjugate into the dyadic image. Even without any hypothesis on the other residue fields, all odd positive divisors of `P+1` are `1 mod 2^j` for every ordinary j. Label: PROVED rel. the inputs below, independent audit pending.
 Scope: External structure of arbitrary such models; includes every ordinary odd prime, and in particular any other odd prime with two unit squareclasses and ES(q). No countermodel, no unconditional assertion about all nonstandard prime spectra, no ES decision.
 Review: cross-model, `data/z110/xreview/REVIEW_FIBRES.md` (coverage there).
 Triage: BARRIER-BROAD (logic, extends the moving-prime test of QUAD)
-STATUS delta: Logic §2 item 4, compressed with QUAD: the all-squares route would make P a `2^r`-th power at every other odd prime with two unit squareclasses and an ES answer, for every ordinary r.
+STATUS delta: Logic §2 item 4, compressed with QUAD: the all-squares route would make P a `2^r`-th power at every other odd prime with two unit squareclasses and an ES answer, for every ordinary r; all odd positive divisors of `P+1` are `1 mod 2^j` for every ordinary j.
 
 **Inputs and conventions.** Use `notes/z110/QUAD.md` at `fb32767b7` §§3–4,10–11 (all-squares hypothesis, local convention and pole filling, free pro-2 Galois group and dyadic image) and `notes/z110/BRAUER.md` at `03abc1e43` §§1–5,7 (division corner, finite-pole descent, coherent sign). In particular we use their U-inputs, including z79 Bézout and (Sep) and z84 Gram LLL. No dependence on QUAD's analytic prime supply. The motivation is its §§12–13 proof for one quadratic order and one dihedral quotient. We need neither the explicit ideal square root there nor an a priori local–global principle for any of the new number fields.
 
-Classical external inputs: étale fundamental groups, Kummer and finite étale descent, Gabber's theorem `Br=Br′` for affine schemes (torsion cohomological Brauer group), Merkurjev's generation of 2-torsion in the Brauer group of a field of characteristic different from 2 by quaternion symbols, ordinary real and local field theory, continuous cohomology and the open subgroup theorem for pro-2 free products. All cohomology comparisons are external; we give the specific comparison argument. No priority claim or computation.
+Classical external inputs: étale fundamental groups, Kummer and finite étale descent, Gabber's theorem `Br=Br′` for affine schemes (torsion cohomological Brauer group), Merkurjev's generation of 2-torsion in the Brauer group of a field of characteristic different from 2 by quaternion symbols, ordinary real and local field theory (including cyclotomic local reciprocity in §5), continuous cohomology and the open subgroup theorem for pro-2 free products. All cohomology comparisons are external; we give the specific comparison argument. No priority claim or computation.
 
 | Screen (`FRONTIER.md` §4, `data/z58/screens/`) | Check |
 |---|---|
@@ -80,3 +80,33 @@ By Kummer and the two squareclasses, the absolute Galois group of k has procycli
 A dyadic point is a fixed coset for H, giving a fixed coset for D, hence a k-point. For `m=2^r` the equation `T^m=P` gives a finite étale cover of X whose Galois closure has 2-power degree (adjoin m-th roots of unity and then an m-th root). Take the component containing the dyadic point `T=1`, which exists because `P≡1` at every ordinary dyadic precision by QUAD §3 applied to the roots of unity supplied at P. Thus P has an m-th root modulo q. If `q|P+1` this is an m-th root of `−1`, so QUAD §3 with `2m` gives the last assertion (or the parity assertion for `m=1`).
 
 **Limit.** This forces all the indicated decomposition images into the same *kind* of subgroup, not density of ordinary Frobenius, and not that all residue fields are finite or have two squareclasses. It does not show that the unused free factor from P is impossible. A contradiction would follow from a suitable generation or detection result using precisely these fibres and a quotient killing H but not that factor. No such result is assumed.
+
+## 5. Divisors with no residue-field assumption
+
+**Theorem.** Under the same all-squares hypothesis on P, take any ordinary `N=2^r`, `r≥1`. For any positive odd element d of R coprime to P,
+
+```
+              z^N ≡ −P (d)    ⇒    d ≡ 1 (2N).
+```
+
+In particular every positive odd divisor of `P+1` is 1 at **all** ordinary dyadic precisions. No assumption on primes over d, or existence of a factorization. The `N=2` case follows already from Jacobi; here we retain the higher powers.
+
+Use `B=A[T]/(T^N+P)`, finite étale over A. It is connected by Eisenstein: the polynomial is irreducible over K by the usual monic factor argument over the normal domain R at the prime element P. Its Galois closure has 2-power degree as in §4. The ideal `I=(d,T−z)` is invertible. Indeed `B/I=A/dA`, and locally over a maximal containing I the identity for the difference of N-th powers shows `T−z` belongs to the ideal generated by d, since `N z^(N−1)` is a unit modulo that maximal. Its ideal norm to A is dA, also seen by taking the determinant of the kernel of evaluation modulo d in the power basis (one diagonal d, the rest 1). Ideal norms here are determinants relative to B, multiplicative by localizing at each maximal of A and using principality of a line over a semilocal ring.
+
+By §2 take `I=(β)J^N` for β in the fraction field of B and an invertible fractional B-ideal J. Write the norm of J as wA by Bézout. Then
+
+```
+                      Norm(β) w^N = d u
+```
+
+for an A-unit `u=±2^a P^b` with **ordinary** integer exponents (QUAD §11). The sign is positive since `T^N+P` has no real roots in the chosen ordering and N is even.
+
+Do **not** specialize a fraction of arbitrary denominator to `ℚ₂`. Work over the punctured valuation ring `W=R_(2)[1/2]`. Over its semilocal algebra above choose a generator γ of J. Then `βγ^N` and `Norm(γ)/w` are units there and in W respectively, since d is odd. Hence the identity
+
+```
+              Norm(βγ^N) = d u (Norm(γ)/w)^N
+```
+
+can be specialized along `W→ℚ₂`. The algebra specializes to `ℚ₂(ζ_{2N})` since P specializes to 1 and `T^N+1` is the cyclotomic polynomial. The odd unit part of any norm to `ℚ₂` from this field is `1 mod 2N` by ordinary cyclotomic local reciprocity (2 itself is the norm of `1−ζ_{2N}`). The odd unit part of an N-th power in `ℚ₂` is also `1 mod 2N`, by successive squaring. And u specializes to a power of 2. Thus d has the required ordinary residue.
+
+**Boundary.** Taking d to be the entire odd part of `P+1` only recovers a known congruence of P. The point is the restriction on *every* divisor, with no transfer of ordinary finite-field counting to those divisors. No contradiction with the all-ordinary-congruences profile `P≡1` is asserted.
