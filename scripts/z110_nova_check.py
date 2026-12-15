@@ -196,6 +196,14 @@ def main():
                     t, s = (v + p) // u, (u + p) // v
                     assert u * t == v + p and v * s == u + p
                     assert v * w == t + 1 and t * s == p * w + 1 and w * u == s + 1
+                    assert (s + 1) % u == 0 and (p + u) % s == 0 and w == (s + 1) // u   # u | s+1, s | p+u
+                    for (uu, vv) in ((u, v), (v, u)):
+                        if w % 4 == 0:      # Type II, c=1: (a,b,d)=(u,v,w/4)
+                            d = w // 4
+                            assert tuple(sorted((d * uu * vv, p * d * vv, p * d * uu))) in SII
+                        if uu % 4 == 0:     # Type II, a=1: (b,c,d)=(vw-1,w,u/4)
+                            d = uu // 4; b = vv * w - 1
+                            assert tuple(sorted((d * b, p * d * b * w, p * d * w))) in SII
                     npent += 1
     # (A),(B),(C)
     nA = nB = nC = 0
@@ -207,7 +215,7 @@ def main():
             pf = prime_factors(k)
             for l in set(pf):
                 if l == 2:
-                    if p % 8 == 1: assert jacobi(2, m) == 1   # k even forces m=7 mod 8
+                    assert jacobi(2, m) == jacobi(2, p), ("A2", p, m)   # m = -p mod 8 when k is even
                     continue
                 if m % l == 0: continue
                 assert jacobi(l, m) == jacobi(l, p), ("A", p, m, l); nA += 1
