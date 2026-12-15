@@ -1,6 +1,6 @@
 # REVIEW_FIBRES — independent hostile audit of `notes/z110/FIBRES.md`
 
-Reviewer: Claude (Opus-lab), cross-lab to the author (Astra). Branch `side-agent/z110-rfibres`. 15 Dec 2026, 21:38–21:58 UTC.
+Reviewer: Claude (Opus-lab), cross-lab to the author (Astra). Branch `side-agent/z110-rfibres`. 15 Dec 2026, 21:38–21:53 UTC.
 Other reviewers' notes were not read. No new mathematics is originated here; this is a check of the author's proof.
 
 ## 0. Verdict
@@ -27,7 +27,7 @@ contradiction is derived and none is claimed; I found none either.
 * *Trusted, not re-audited here:* BRAUER §§1–2 (LLL rigidity, `Br(R)=0`, gluing (A)) and the internals of §7 descent;
   `z109/MODEL.md` §5 with `z108/COMPLEX.md` §2 (ES answer ⇒ (G)); QUAD §11's torsor argument that a split crossed product
   kills the pro-2 obstruction (I checked instead the equivalent standard route: inflation `H²(G,𝔽₂)→H²(π₁,𝔽₂)` is
-  injective because the kernel of `π₁→G` has no index-2 open subgroup normalised into a pro-2 quotient, then Kummer).
+  injective because the kernel N of `π₁→G` has `Hom(N,𝔽₂)=0`, then Kummer and `Pic A=0`).
 * *Classical theorems used as cited, applicability checked (§3):* Gabber `Br=Br′`, Merkurjev, Binz–Neukirch–Wenzel
   open-subgroup Kurosh theorem for free pro-p products and cohomology of free pro-p products, Witt residue sequence for
   a complete DVR, local class field theory for `ℚ₂(ζ_{2^n})`.
