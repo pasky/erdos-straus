@@ -4,10 +4,12 @@
 
 ## Pins and scope
 
-Both pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewed cumulative diff, ancestry, scope and `diff --check`.
+All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewed cumulative diff, ancestry, scope and `diff --check`.
 
 * `84b0eeef5a6025721226cec7d63d7cbc2bf7d8ec` — REVISE. `notes/z110/NOVA.md`, `scripts/z110_nova_{check,opc}.py`, `data/z110/nova/opc_{M_1e6,M_1e7,all_1e7}.txt` only.
 * `044c705acaadd2cdde955835abc8bb0428cd71eb` — REVISE. Note-only delta. Corrects Type I notation and removes the implication `m ≍ L` from a congruence. A single prescribed class `m ≡ −p mod 4L` need not have large least representative. Distinguishes observation from implication about PC misses. Remaining objections were sent during research.
+* `6815931de49620a45e81bbf033273d80c94c180f` — REVISE. Updated note and check script only. Replayed `check.py` (i.e. `scripts/z110_nova_check.py`) at 300. Correct replacement of the failed condition in Prop. 2 by positive pairs with `u | s+1, s | p+u`. For `4|u` the `a=1` inverse is `u=4d,w=c,v=(b+1)/c`; for `4|w` use `c=1,d=w/4`. Lemma A repaired including dyadic symbol.
+* `dbd536336c12fd38e2ec9062e092bb7faa4511a9` — REVISE. Note and check-script delta; replayed at 300 including 1,214 case instances. Matrix positivity, RD parameters, negative-prime premise, sign vs coverage, narrowed classical cases, reciprocity sign, `R(L)` vs `R(k)`, census cutoff and F2/F4 corrections check. Census script and files unchanged. Two remaining statements require restriction, below.
 
 ## Verification
 
@@ -35,3 +37,9 @@ The 42 misses are the same in the last two rows. Their least Type II windows run
 * **Covering examples fail.** At `p=457` the prescribed `m=15` has `k=118=2·59` with `4∤k`; the only negative prime is 59 and `R(2)={1,2,8}` misses `4∈ker J₁₅`. This prime passes `m=3`: the script's disjunction does not test the proposed allocation. At `m=11,p=373`, `k=96=2⁵·3` has `16|k` and `(11/p)=−1` but only 2 negative, and `|R(3)|=3<5`. Non-strict OPC need not have negative `(m/p)` (`p=13,m=3`).
 * **§3.** The second-bit row drops a reciprocity sign: `p=29,m=15,k=11,m₁=3,m₂=5,c=5,t=2` has `m₁ ≡ c² mod k`, yet `(11/3)=−1`. At `p=53,m=35,k=22,m₁=5,m₂=7,c=7,t=2`, `(2/5)=−1` as well. Limit method assessments to the tested constructions. `Z62_PARITY.md` Lemma P0 is not a general impossibility result. `MARKOFF_ES.md` discusses a different RD condition (`n|λ`); a Pell menu result is not an all-orbit theorem. A composite star zero is not an ES failure. No priority claim warranted.
 * **§§4–5.** Specify the stripped set `R(L)` rather than `R(k)` in the explanation of misses: `p=65521,m=11,k=16383=3·43·127` gives `R(k)` all units. F1 uses coprimality; F2 at 11 and 131 is vacuous (`m=8k−p ≡ 1 mod 4`); distinguish the numerator-uniform decoder from sign forcing. F3 makes no composite claim. F4: `1724209` has **both** windows 7 and 15, not only 7. The file prints the least. Triage NULL/DATA and no STATUS change are appropriate pending corrections.
+
+## Follow-up objections at dbd536336
+
+* The sentence after B still says ES at the fixed window needs `−1 ∈ R(k)`. Only **Type II** needs this. At `p=37,m=11,k=12`, `4/37=1/12+1/42+1/1036`, but the divisor residues `{1,2,3,4,6}` of 12 have no opposite pair mod 11.
+* For the budget iff, exclude seeds already hitting or require exactly one use of the arbitrary negative letter. With `m=7,L=13`, `R(L)={±1}` already hits but misses `2,4`; `p=149,k=39,ℓ=3` realizes these parameters.
+* Scope primitive norm claims: for `α=ζ₁₆+ζ₁₆⁻¹` with polynomial `X⁴−4X²+2`, the primitive element in the sense of coprime coefficients `1+α²` has norm `49`, with `7` not `±1 mod 16`. Do not infer the splitting law for unrestricted primitive full-form values. The P5 reference is z69, not z62. Limit OPC non-universality to the tested cutoff.
