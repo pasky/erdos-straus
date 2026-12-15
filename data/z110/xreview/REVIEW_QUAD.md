@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 8 | `fb32767b72baea24abf4a215f347cb67c0488694` | cumulative `notes/z110/QUAD.md` §§0–13 (whole diff from base; from pin 7: §0, one Scope sentence in §8, new §§10–13; no scripts or data) | **ACCEPT** §§10–13 as PROVED **relative to** z110 `BRAUER.md` §§1–2,6–7 at `03abc1e43` and `HOLZER.md` §3 at `467966872` (read for applicability, **not audited here**) and standard pro-2 / Brauer-group inputs; requests v1–v4 (labelling/scope), none blocking |
 | 7 | `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base; from pin 6: §0 review line, one sentence in §6, §8 prime-input paragraph; no scripts or data) | **ACCEPT** (c1 fixed: padded smooth modulus is the primary Chang citation; no mathematical change; no open requests) |
 | 6 | `20d55a6db10bf2255ae765f1823499429367b81b` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 5: §0, §7 widened to every `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{49/20}`, §8 prime input from Chang Cor. 11 instead of GRH; no scripts or data) | **ACCEPT-WITH-ONE-FIX (c1, citation hygiene)**: §§1–9 PROVED rel. z79/z84/z83 inputs, ordinary ANT/CFT and Chang Cor. 11 (+ Wilmers for the §9 prime); no GRH, no Leopoldt |
 | 5 | `53a3179a4979548e45bbed27cc0f891eb7c0fcba` | §0-only relabel over pin 4 (Result/Label split, second report pointer, exact prime input) | **ACCEPT** (no mathematical change; statements accurate) |
@@ -15,9 +16,54 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all seven. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all eight. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 8 (`fb32767b7`) — §§10–13: the pro-2 group away from 2 and P under the all-squares hypothesis
+
+**Claims.** For an all-squares odd prime P of R ⊨ U, `A = R[1/(2P)]`: (§§10–11) the maximal pro-2 quotient G of the étale
+fundamental group of `Spec A` is the free pro-2 product `⟨c⟩ * ⟨x⟩ * ⟨τ⟩ ≅ C₂ * ℤ₂ * ℤ₂`; the image of `G_{ℚ₂}` is
+`⟨c,x⟩` and equals the image of dyadic inertia. (§12) Squaring is surjective on `Pic R[√−P]`. (§13) The induced
+`ℤ₂`-tower over `A[√−P]` splits completely at 2, at P and at every ordinary prime; at a nonstandard split prime q a
+non-split fibre yields a Brauer class of K ramified at q alone. No contradiction and no decision is claimed.
+
+**Dependencies outside this note.** z110 `BRAUER.md` §§1–2 (Br of Bézout localizations injects into Br(K); local-to-global
+gluing), §6 (idempotent separation), §7 (classes extending over all local rings of `R[1/h]`, h ordinary, extend globally and
+descend to ℚ), at `03abc1e43`; z110 `HOLZER.md` §3 (Legendre's ternary criterion in U with supplied roots) at `467966872`.
+I read these sections and checked that the statements are used within their hypotheses (L = ℚ, h ∈ {2, q}; pairwise
+coprime positive `1, P, n` with the three roots supplied). I did **not** audit their proofs; they have their own review
+files. For HOLZER §3 I did check the core mechanism (the congruence lattice gives an integral symmetric ternary form of
+determinant −1, which is isotropic after the z109 reduction to an ordinary unimodular form).
+
+**Verification of the new arguments.**
+* §10: `V = R_{(p)}` is a valuation ring with principal maximal ideal; `J = ⋂ p^jV` is prime, `D = V/J` a DVR,
+  `W = V[1/p]` local with residue field `Frac D`, V the preimage of D. `H_p = ℚ_p` for ordinary p; `H_P ≅ k((t))` with k
+  quadratically closed of characteristic 0, so its maximal pro-2 Galois group is `ℤ₂`, all inertia. "Filling a pole"
+  (approximate matrix units over `Frac D`, lift a basis to W, structure constants and the Azumaya determinant lie in V):
+  correct. `Br(M/H_P) = 0` for cyclic 2-power M. ✓
+* §11: `H¹(G,𝔽₂) = A^×/A^{×2} = ⟨−1, 2, P⟩` (units of A are `±2^iP^j`; checked independently before the pin);
+  `c₀, x, τ` form the dual basis (`P ≡ 1 (8)`; `−1, 2` squares in `H_P`). Detection of `H²(G,𝔽₂)` on `⟨c₀⟩`: the crossed
+  product is Azumaya over A, splits over the real closure, fills at P, hence by BRAUER §7 (h = 2) is rational with all odd
+  and the real invariant zero, hence zero; a split crossed product solves the central `μ₂` embedding problem (Pic A = 0).
+  Induction over central extensions gives the universal property of `C₂ * ℤ₂ * ℤ₂`. ✓ Dyadic image: Kurosh for open
+  subgroups; `χ₂ ∪ ψ = 0` on H; `(2,5)₂ = −1` bounds the rank by 2; `(−1,−1)₂ = −1` and compactness give a conjugate of
+  `c₀` in H; inertia is onto. ✓
+* §12: normality of `R[√−P]` at 2 (uses `P ≡ 1 (4)`) and at P; reduction of a class to an ideal with basis
+  `(n,0), (z,1)`, `(n,2P) = 1`, `z² ≡ −P (n)`; HOLZER §3 gives `n = N(α)`; `L = I/(α)`, `J = B+L`, `LJ̄ = J`, so
+  `[I] = [J]²`. ✓ (Consistency: this forces such n to be `≡ 1 (4)`, in agreement with §4 at ordinary primes.)
+* §13: the sign is `χ_{−P}`; the 2-adic and P-adic decomposition images are single reflections; for split q the class
+  `cores_{E/K}(χ,β)` with `λ = (β)J^m` extends off `{2, P, q}`, fills at 2 and P, splits at infinity, and has residue χ on
+  the λ-fibre at q; for ordinary split q, BRAUER §7 over `R[1/q]` and reciprocity kill it; ordinary inert q gives a
+  reflection. ✓
+
+**Requests.** v1: in §0 name the BRAUER/HOLZER SHAs and their review reports instead of the bare word "reviewed" (the
+director's own 20:28/20:38 notes called them "under review"); v2: mention §§10–13 in §0 Scope ("structural consequences of
+the all-squares hypothesis; no nonstandard prime is controlled; no decision"); v3: optional corollary; v4: triage §§10–13
+separately from the §§2–9 RECORD candidate (a consequence of a hypothesis that may be inconsistent is not a record by
+itself).
+
+**Verdict on pin 8: ACCEPT (relative labels as stated above).**
 
 ## Pin 7 (`6b4eaf5c7`) — citation fix
 
