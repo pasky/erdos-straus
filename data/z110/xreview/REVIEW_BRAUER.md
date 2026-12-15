@@ -7,10 +7,11 @@ author's reasoning, only to pinned commits and the shared `.ready` file. ES is O
 
 | round | reviewed author SHA | scope | verdict |
 |---|---|---|---|
-| R1 (20:16–20:26 UTC, 15 Dec) | `0ca00ac3554f909f85a2ffd3b5ecb52e867fcb78` | `notes/z110/BRAUER.md` §§0–5, whole file (111 lines; the only path in `8167c131b..0ca00ac35`) | **ACCEPT** (mathematics correct rel. stated inputs; no MUST; S1–S6 wording/scope) |
+| R1 (20:16–20:26 UTC, 15 Dec) | `0ca00ac3554f909f85a2ffd3b5ecb52e867fcb78` (superseded by the R2 pin; nothing retracted) | `notes/z110/BRAUER.md` §§0–5, whole file (111 lines; the only path in `8167c131b..0ca00ac35`) | **ACCEPT** (mathematics correct rel. stated inputs; no MUST; S1–S6 wording/scope) |
+| R2 (20:33–20:42 UTC) | `03abc1e43df295e0784077a54b35f2c8a7876013` | whole file (207 lines): §0 and §5 edits, new §§6–10; §§1–4 byte-identical to R1 | **ACCEPT** (no MUST; R1 S1–S4 applied; T1–T5 wording/scope) |
 
-Ancestry: `8167c131b` is an ancestor of the pin; the scoped diff is that single note; `git diff --check` clean; no scripts or
-data in the pin (the note is proof-only and says so). No earlier or superseded pins of this note exist at R1.
+Ancestry: `8167c131b` → `0ca00ac35` → `03abc1e43`, linear; at each pin the scoped diff from `8167c131b` is that single note;
+`git diff --check` clean; no scripts or data in either pin (the note is proof-only plus four hand-checkable table rows, and says so).
 
 **What "ACCEPT" covers.** A line-by-line re-derivation of every step of §§1–4 (below), and a reading of §§0,5 against
 `notes/z108/COMPLEX.md` §§1–2.1 and `notes/z109/MODEL.md` §§0–2. **Inherited, not re-proved by me:** (i) `notes/z84/IE1_ALGO.md`
@@ -219,4 +220,109 @@ print(c1,c2,c5)   # 4872 14892 9955
 R1, pin `0ca00ac3554f909f85a2ffd3b5ecb52e867fcb78`: **ACCEPT.** `Br(R)=0`, statement (A) and the simultaneous sign expansion are
 correct relative to the inputs listed in the note's §0, with the scope stated there. Label "PROVED rel. inputs" is appropriate
 after this review (one cross-lab review; the z84 Gram-LLL input is inherited). Apply S1–S6 at the author's discretion; none
-affects correctness. Later pins are covered only if listed in the table in §0.
+affects correctness. Later pins are covered only if listed in the table in §0. (R2 verdict: §5 below.)
+
+## 5. Round 2 — pin `03abc1e43df295e0784077a54b35f2c8a7876013` (new §§6–10)
+
+Changes to §0 and §5 implement R1's S1–S4 correctly: conservativity is now stated ("every ring-language consequence of U together
+with these sign laws … is already a consequence of U"), K is presented as re-derived, external choice is named, "primes" became
+"coprime positive moduli". S5 stands. S6 (triage) was left as BARRIER-BROAD; that remains the director's decision.
+
+Inherited in R2 in addition to §0's list: the classical theorem that the integral closure of a Prüfer domain in an algebraic
+extension of its fraction field is Prüfer; local invariants and the reciprocity law for number fields; `Br(O_v)=0`; ordinary
+quartic reciprocity for primary (not necessarily prime) Gaussian integers.
+
+### 5.1 Verification
+
+**§6 (the use of U).** Algebra: `I'=xI²+hB⊆I`; modulo y, `x≡1` and `I²+yB=B`, so `I'+yB=B`; `hB⊆I` gives `det|h^d`; a strict
+inclusion multiplies `|det|` by a nonunit; at `I'=I` the image J in `C=B/hB` has `J=xJ²⊆J²⊆J`, the determinant trick gives an
+idempotent generator `e∈xJ`, and from `1=j+yc`, `j∈J=eC`, `1−e=(1−e)yc∈yC`. With `x∈M₁`, `y∈M₂`, `x+y=1`, this separates.
+Logic: I checked that the level-j state is bounded existential with an open matrix: triangular basis with entries `≤h`; `hB⊆I`,
+ideal closure and coordinates of members by Cramer with polynomial bounds; in `1=n+yb` the element b can be reduced modulo h
+because `hB⊆I`; finished data live in `[0,h)^d`. Guards (table identities, `h>0`, `x+y=1`) are open. Base and step are theorems
+of IOpen + Bézout (fixed finite Bézout triangularisation; equality detected by equal determinants). The cap `j=h^d+1` is a term.
+This is one application of the rule of `IE1_DECIDER` §10 on theorems; the resulting sentence is `∀E₁`, so it also holds in `IE₁⁻`
+and `IE₁`. For `d=1` it reproves the z79 §8 idempotent separation without (Sep), which is a small independent cross-check of §2.
+Correct.
+
+**§7 (order projectivity).**
+* ℚ is algebraically closed in F (normality of R, root bound, discreteness), so `E=F⊗L` is a field. Integral elements have
+  coordinates in `δ⁻¹R`. The note's congruence argument is right (`j≤[L:ℚ]`); more simply `b/δ−b⁰/δ=δ^{n−1}c∈B`, so `b⁰/δ∈L` is
+  integral over R, its minimal polynomial over F is the one over ℚ, and its coefficients lie in `R∩ℚ=ℤ`. Hence B is the integral
+  closure and is Prüfer; localisations at maximals are valuation rings; f.g. torsion-free modules are projective.
+* Corner over `B[1/h]`: `A/I` is f.g. torsion-free, so I is a summand; averaging as in §1; `eA` has constant positive rank on the
+  domain, so it is nonzero on every fibre; fullness by Nakayama. Correct.
+* Patching: `N(g)∈gB∩R` (Cayley–Hamilton; cofactor integral). Distinct maximals of `B[1/h]` contract to incomparable primes, which
+  cannot lie under one maximal M since primes of the valuation ring `B_M` form a chain. For the idempotent e modulo `|N(g)|` with
+  `e∈M₁∖M₂`: `e(1−e)∈𝔭_i`, and `1−e∉M₁⊇𝔭₁` forces `e∈𝔭₁`, likewise `1−e∈𝔭₂`. So it separates the two maximals of
+  `B[1/h]/g`, and §2's partition and gluing go through verbatim (local orders are free over valuation rings). Correct.
+* Descent: A is f.g. projective over `B[1/h]`, hence over the Bézout domain `R[1/h]`, hence free there. Locally on `R[1/h]` the
+  algebra `B⊗R_𝔭` is semilocal, A is free over it, and the Gram determinant of `Tr∘Trd` is `N(det(Trd-Gram))·disc^r=unit·δ^r`.
+  Units of `R[1/h]` are ordinary (numerator divides a power of h). Scaling the basis by a power of h gives an R-lattice Λ closed
+  under multiplication with ordinary rational determinant. Over K: factors `M_d(K)`, `M_{d/2}(ℍ_K)`, `M_d(K(i))`; the adjoint is a
+  K-linear involution on each, so `det G=|det T|`; each factor norm is submultiplicative and so is the product metric;
+  `‖x‖≥1` on `Λ∖0` from `det λ_x∈R∖0` and Hadamard. So the reduced basis has ordinary structure constants; ordinary multiples of 1
+  and of the `ω_i` have bounded norm, hence ordinary coordinates; the ℚ-span `D₀` is a unital algebra with central L and
+  `D₀⊗_L E=D`, so `D₀` is central simple (division) over L. Correct.
+
+**§8 (local/global).** `B/ℓB=O/ℓO`, so the maximals over ℓ are the `vB`. `R→ℤ_ℓ` by remainders gives `B_M→O_v` local and
+`B_M[1/ℓ]→L_v` (its kernel may be a nonzero prime; no discreteness assumed). `ι_v` is well defined on the image of
+`Br(B_M[1/ℓ])` modulo `Br(B_M)`: the source injects into `Br(E)` (valuation ring, corner), and `Br(O_v)=0`. For a diagonal class
+C in the direct sum S of finite-pole parts, the note's two cases show C extends at every prime of `B[1/h]`, so `C=C₀⊗_L E` by
+§7. **The point I tested hardest:** `C₀` is not known to be unique (I see no proof here that `Br(L)→Br(E)` is injective), and
+it need not be. Because `L⊆B_M[1/ℓ]` for *every* ordinary v, `C₀⊗_L B_M[1/ℓ]` is an Azumaya extension of C there and is therefore
+*the* preimage; its specialisation is `C₀⊗L_v`. So `ι_v(C)=inv_v(C₀)` at every ordinary v, zero off the support, and the sum over
+the support equals the full sum of invariants of `C₀`, which is zero since L has no real places. Hence I is well defined on
+`S+Diag` and extends by injectivity of ℚ/ℤ. Correct.
+
+**§9.** m-torsion makes `m·I` an exponent mod m. Unit–unit symbols away from m are Azumaya; Steinberg gives `{w,n}=−{w,−c}` for
+c a unit, and the factorisation handles nonunit c (`n∈M`). Second-slot multiplicativity as in §4. For ordinary n,
+`B/nB=O/nO`, `V(n)` is ordinary, and all coordinates are finite-pole, so the symbol is `∏_v(a/v)_m^{±v(n)}`: the local
+invariant `(χ_a,π)` equals `±v(π)χ_a(Frob)`, linear in the Frobenius exponent, so the result is the ordinary symbol or its
+inverse uniformly. (D) follows from `I(Diag)=0` and the support `V(a)⊔V(n)⊔V(m)`; at `v|m` both entries are units of `B_M` and the
+algebra is Azumaya over `B_M[1/ℓ]`. The variant for ordinary a supported over m uses `a∈L^×⊆B_M[1/ℓ]^×`. The quartic example:
+the dyadic correction depends only on the images modulo 32 and equals `−1` by the ordinary law for primary elements of norms
+`5 mod 8`. Correct.
+
+**§10 (precision).** In `ℤ₂[i]` with `π=1+i`, Hensel for `X⁴−u` at 1 needs `v_π(u−1)>2v_π(4)=8`; `v_π(32)=10`. So modulo 32
+suffices and modulo 16 would not; the note uses 32 throughout. `inv{2,a}=0` for `a∈ℤ₂^×` (ordinary odd `a₀`: conjugate split
+primes cancel; inert `q≡3 (4)` has `(q−1)|(q²−1)/4`; the symbol ignores units of the modulus since `{2,unit}` is unit–unit away
+from 2). `t=b/a≡4 (8)` and `(1+it)/(1+it₀)≡1 (32)`. The table reduces to four ordinary symbols, each `i²=−1`. A fourth root of 2
+modulo `a²+b²` gives one modulo `a+bi`, contradiction. The all-squares consequence (`8|b`) follows since squares of squares are
+fourth powers and `P≡1 (8)`. Correct. The statement is a universal ring sentence, so it is a theorem of U.
+
+### 5.2 Independent replay for R2 (EVIDENCE, ℤ and ℤ[i] only; own code, kept in the reviewer scratch `sanity2.py`, not tracked)
+
+* The four table rows recomputed (`q` prime, product `1+t₀²`, `i≡−1/t₀`, `2^{(q−1)/4}`, discrete log): all eight tuples agree
+  with the note; exponent sums are 2, 2, 2, 6.
+* Corollary by brute force over all residues: every odd `a<120`, `b≡4 (8)`, `b<200` (1500 moduli, composite and non-primitive
+  included): no fourth root of 2. Control: among odd `a<60`, `b≡0 (8)`, `b<120`, 144 moduli do have one.
+* §9 example: 138 coprime pairs of primary Gaussian integers with norms `≡5 (8)`, norm `<90`, composites included: never both
+  fourth powers modulo each other (brute force).
+* §6 loop: 400 random rank-two tables `w²=p+qw` over ℤ, `h≤14`, random x: the chain `I↦xI²+hB` always stabilises (at most three
+  strict steps) at an ideal generated by an idempotent e with `e∈xC`, `1−e∈yC`, and the invariant `I+yB=B` holds at every step.
+Total runtime about one minute, `ulimit -v 2000000`. None of this tests nonstandard models.
+
+### 5.3 Findings for R2
+
+No MUST. SHOULD:
+
+* **T1.** §0 "Scope" still describes §§1–5 only. Add that §§6–10 are external expansions as well, require `ζ_m∈L` with L totally
+  imaginary, and yield exclusions only.
+* **T2.** Credit: the ordinary case of the §10 corollary is the classical criterion that 2 is a biquadratic residue of p exactly
+  when `p=x²+64y²` (Gauss); §9 uses classical quartic reciprocity. What is new is the exclusion half as a theorem of U for
+  arbitrary `a²+b²`. The blanket "no priority claim" covers this, but a reader of §10 alone could think otherwise.
+* **T3.** §9, normalisation: say "the ordinary symbol or its inverse, uniformly; nothing below depends on which".
+* **T4.** The STATUS delta is a description, not replacement text. §§6–10 propose no delta; say so explicitly (WAVES line only).
+  The §6 lemma and the §10 corollary are `∀E₁`/universal, hence theorems of `IE₁⁻` and `IE₁` too.
+* **T5.** §7: on Λ the form has entries in `R[1/h]` and an ordinary rational determinant different from 1; "§1 applies unchanged"
+  holds because H is an F-approximation in any case. One clause.
+
+Assessment (mine, not proved). §§8–10 give information only at ordinary places. At a nonstandard prime the functional is still
+an arbitrary extension. An all-squares prime whose representation data are trivial in `Ẑ` passes every finite-pole test for every
+fixed `(L,m)`, so iterating this construction over fields does not by itself exclude such a prime; the note's last sentence says
+the same. Extending §7 to a nonstandard h loses the ordinary unit group of `R[1/h]`, hence the determinant bound behind rigidity.
+
+**R2 verdict: ACCEPT** for `03abc1e43df295e0784077a54b35f2c8a7876013`, whole file. §§6–10 are correct relative to the inputs listed
+in the note's §0; label "PROVED rel. inputs" is appropriate with this one cross-lab review. ES remains open; nothing here is a
+step towards a decision in U beyond the exclusions stated.
