@@ -13,11 +13,12 @@ ES is OPEN. Nothing reviewed here proves or claims ES, ES for large primes, or a
 | `692b5665a6fc72d245b96f150d4beeaa85d0d261` (R4) | §10 Theorem D; S7–S8, Q4–Q6 edits | one MUST (M1, 2-adic compatibility in §10.1) and typo S10; superseded |
 | `3fc484d1f570e1eee83d1bec07dd854d375edddd` (R4a) | M1 and S10 corrected (two-line diff, checked) | ACCEPT: supply PROVED rel. Dirichlet + ternary prime pattern; fixed-rate test CONDITIONAL on (V), elementary at exact equality |
 | `64d967d6dbe42b8e0e93097ff4d1bb61f7342894` (R4b) | §0 `Result:`/`Review:` headers only (diff vs R4a checked; no mathematical change) | ACCEPT carries over |
+| `afafd29b96505f3a017676a1c086e5cbc1378c85` (R5) | §0 Result E; new §11 Theorem E | ACCEPT: elementary test PROVED; power-close variant CONDITIONAL on (V); no MUST; SHOULD S11–S13 |
 
-Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d` verified with `git merge-base --is-ancestor`.
-The full scoped diff `8167c131b..64d967d6d` is the single file `notes/z110/CONTACT.md` (390 lines; no scripts, no data);
+Ancestry `8167c131b → 4f7c626de → 301e53da7 → 3df8ac68c → 692b5665a → 3fc484d1f → 64d967d6d → afafd29b9` verified with `git merge-base --is-ancestor`.
+The full scoped diff `8167c131b..afafd29b9` is the single file `notes/z110/CONTACT.md` (468 lines; no scripts, no data);
 `git diff --check` clean at every pin.
-Triage METHOD-CX and "STATUS delta: none" are agreed: the supply Theorems A–D are **direct F2 falsifiers** (they hold at
+Triage METHOD-CX and "STATUS delta: none" are agreed: the supply Theorems A–D are **direct F2 falsifiers**; the tests in D and E are equivalences with `E(h,p)` for both h (no supply) (they hold at
 `8/11, 8/17, 8/131, 8/241`, where E fails), so they limit how far the z108–z109 sufficient tests can be weakened. They
 are not evidence towards `E(4,p)` at any prime.
 
@@ -42,6 +43,11 @@ Rows are `(A,B,k)` with `(A,B)=1`, `p∤ABk(A+B)`, `k|A+B`, `hAB | 1+k p^j` (not
 * **D test (CONDITIONAL on rational truncated Vojta (V); elementary at exact equality).** `E(h,p)` holds iff for
   infinitely many `M→∞`, `M→0` profinitely, there is one row (15) at each `1+iM`, `1≤i≤17`, chart free at each i,
   `log k=o(M)`, with `|v_i/v_l−1|≪p^{−δM}` for all pairs; no bound on `v_i`, no height ceiling, no common limit.
+
+* **E (PROVED, elementary; power-close variant CONDITIONAL on (V)).** Rows (15) at `M+1` in one chart and at `M−1` in
+  the other, equal reduced ratio, multipliers `k/l→1`, `L=2^{v₂(M)}→∞` (plus the shape/rate condition (18) when the chart
+  at `M+1` is I) imply `E(h,p)`; conversely an ordinary lift gives such pairs. No height, gap or odd-prime phase
+  hypothesis. In the proof a single pair with `k=l` and `L>16(p+1)(p²+H)` already suffices (note (20)).
 
 None of A–D's constructions reaches a fixed exponent `p^{−δj}`; within one stage of B/C the exponent E is fixed but then `E | j`, so j does
 not tend to 1 profinitely inside a stage. I checked that this is why there is no clash with `GEOM` Thm B, `RETURN` §1 or
@@ -102,6 +108,20 @@ bounded; bounded B impossible (constant term); `C≫B`, `d_y≪A/B²`, `A≍B²`
 `d_x` restored in R4a; S10) is positive. `a=b` needs nothing extra. Specialisation: chart I is `GEOM` (3); chart II is
 the Type II shell form `m=k | A+B`, `hAB | p+k`.
 
+**§11 (R5).** *§11.1:* `μk≡−νp^{σM}`, `μl≡−νp^{−σM}` in both orientations; integer equality impossible (p-units); the
+negative case forces `hAB<p²`, order `<L`, `p^M≡1` and the ordinary mark. (19). `μ=p`: `H≤p²N²/(4AB)=o(L)` and
+`|g−f|=f|k/l−1|→0`. `μ=1` Vieta descent: the other root is `<B` (the quadratic is negative at `A=B`), the sum changes
+sign modulo f and g, the gcd stays 1, a zero entry is impossible, and at the first sign change
+`(s−r)²+4Efg·rs=p²fg`, `s≠r`, so `f,g≤rs≤p²/(4E)` and `H≤p⁴/16`. *§11.2:* X odd, Y even, coprime; splitting
+`A=aa'`, `B=bb'`; a prime `q | ab` has `p^{σM}≡−1`, so `2L | q−1`; `Y≡e+ν (L)` gives `v₂(Y)<v₂(L)`; the 2-adic first
+mark gives `v₂(hAB)≤v₂(2Y)`, i.e. `h/2 | u` (hence `H≥2`); `fua'=μb+da`, `fub'=μa+cb`, `dc=μ²−H≠0`;
+`Φ(a,b)=0` and `Φ(1,1)=2dc+μ(c+d)−νf²u≡0 (L)` with `|Φ(1,1)|≤(2μ+2)|dc|+νH<L`, so `Φ(1,1)=0`; the two displayed
+identities; `k₀` integral (`p∤H`); common odd reduced denominator t with `t² | u`; `k₀ | R+S`, `hRS | μk₀+ν`; the
+u-coordinate identities of §1/§10 hold without coprimality, giving a genuine decomposition of `h/p`. *§11.3:* marks
+linear in `W=p^M` with normalised coefficients of p-order `1` and `−1`; both irreducible after the cover since
+`gcd(M±1,D)=1`; `b+c=0` from real logs, then `γρ^b=1` with `ord_p ρ=2`, γ a p-unit, forces `b=0`. Converse checked in
+both charts.
+
 ## 3. Numerical verification (reviewer-coded, independent of the author's code; bounded scratch, not committed)
 
 | check | coverage | independent? |
@@ -112,6 +132,7 @@ the Type II shell form `m=k | A+B`, `hAB | p+k`.
 | Thm B §§6–7, index `i=1` | `p=11, ℓ=5, q=719, (a,b,c)=(7,11,17), E=17017`: j (39,540 bits) solving (10) and `j≡1 (4!(q−1)dℓ)`; `ℓ^E | qF(X)+G(X)` verified mod `ℓ^{E+1}`; control phase `j/E+d` gives `v_ℓ=2`; `v≡−H`; `θ_E≡θ_t≡w`; separate q-side `X≡−1 (8q)` | independent |
 | Thm D §10.3 (17) | all solutions with the divisor conditions, `A≤6000`, both charts (C engine): `(p,h)=(5,4)`: max A 61/11 (I/II); `(7,4)`: 316/23; `(11,8)`: 393/23; `(13,4)`: 197/27; `(17,8)`: 71/71; none in `(400,6000]`; also Python scan `A≤300–500` at `p=29,131,193,241,2521` (inconclusive there: bound not reached) | independent |
 | Thm D Ramsey step | exhaustive over all 2-colourings: least N with a monochromatic `{a,b,a+b,2a+b}` is 17 if `a=b` allowed (16 fails); with `a≠b` no `N≤21` | independent (note's script also replayed: `17 ok`) |
+| Thm E §11 | note's F2 example `8/241, M=24, (357,11,23)` (I at 25, II at 23) by modular exponentiation; on **all** real reflected pairs with `k=l`, both orientations, `A≤300–700`, 11 `(p,h)` pairs: splitting, `a,b≡1 (L)` with the exact `L=2^{v₂(M)}` forced by the involution of `⟨p⟩`, `d,c∈ℤ`, `dc=μ²−H`, `Φ(a,b)=0`, `Φ(1,1)≡0 (L)`; when `p^M≡1` the recipe's `(R,S,k₀)` is an exact (Fraction) decomposition; at `8/11,17,131,241` no `p^M≡1` pair and `L≤8`. Descent bound: all `(A,B,k,l)`, `μ=1`, `A≤300–600`, 8 `(p,h)`: `4E·max(f,g)≤p²`, `H≤p⁴/16` | independent |
 | Thm C §§9.1–9.2 | `(p,h)` ∈ {(5,4),(7,8),(131,8),(241,8),(17,8),(11,8),(13,4),(193,4),(2521,4)}: ℓ found, `(r₁/ℓ)=−1`, `r_i∤d`, U solved, (12); (13), `gcd(z,R)=1`, (14) with truncated exponents `n_i≤6` | independent |
 
 **Not covered numerically (stated limits).** No actual 12-prime value for Thm A and hence no end-to-end Thm A row from the
@@ -119,7 +140,8 @@ proof's recipe (the two §5 instances are found by search and test only the dete
 For Thm B, indices `i≥2` need `E≈ℓ^{t}` with t of the size of the previous E; for Thm C even `i=1` needs
 `j≡1 (φ(r₁^U r₂^V))` with `U≥10⁹`. Thm D supply (§10.1) is likewise beyond computation. These parts rest on the hand verification of §2 above. The Thm B
 run at `p=11` completed; three further seeds (`p=131,241,17`, larger E) did **not** finish within the 900 s bound and
-are not counted as coverage. The §10.3 scan is evidence for boundedness at small p only; the proof is the hand check.
+are not counted as coverage. The §10.3 scan is evidence for boundedness at small p only; the proof is the hand check. For Thm E the decisive regime
+(a pair with `p^M≢1` and L above (20)) needs prime factors `≡1 mod 2L>2p⁵` and was not reached; it rests on the proof.
 
 ## 4. Screens F1–F4 and scope
 
@@ -137,13 +159,15 @@ S7 (§0 merged B with C) and S8 (Thm C quantifiers) were raised on R3 and are **
 2-adic compatibility of the two U-classes in §10.1) and **S10** (missing `d_x` in the last display of §10.3) — both
 **fixed in R4a** `3fc484d1f` (diff of two lines, checked). Pre-pin questions Q4 (Ramsey needs `a=b`), Q5 (channel II is
 outside `RETURN`'s stated hypotheses, so the factor step must be re-proved), Q6 (rate in M; phases) are answered in §10.
-Nothing open at R4a.
+Nothing open at R4a/R4b. On R5 (pre-pin E1–E4 answered in the text): no MUST; **S11** put the finite form of E (single pair,
+`k=l`, `L>16(p+1)(p²+H)`; for `μ=1`, `L>(p+1)(p⁴+16p²)`) in the statement; **S12** say `H≥2` because `h/2 | u`;
+**S13** mark E in §0 as an equivalent target not proposed for STATUS (the note's Triage METHOD-CX describes A–D).
 Early `.live` exchanges (not in any pin): diagonal `a=B` of the mixed quadric is vacuous at `h=4`, `p≡1 (4)`; a mixed
 contact exists at `8/241` (author's own example, replayed); both were conceded/used by the author before pinning.
 
 ## 6. Reviewer independence
 
 I originated no argument in the note. Reviewer scratch (`RCONTACT-scratch/mixed0.py, r1_check.py, r2_check.py,
-r3_check.py, r4_check.py, r4scan.c, ramsey.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
+r3_check.py, r4_check.py, r4scan.c, ramsey.py, r5_pre.py, r5_check.py, r5_desc.py`) only re-implements the note's constructions from its text. No Lean. No external sources consulted; the
 cited prime-pattern theorem (ternary `p₁+p₂−p₃=1`, or Green–Tao) and Dirichlet are standard; their statements were not
 re-audited. Dickson and Kummer-field GRH are hypotheses.
