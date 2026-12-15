@@ -64,6 +64,14 @@ def main():
     Y, Z = p*((W+R)//7), p*((W+W*W//R)//7)
     assert 4*W*Y*Z == p*(W*Y + W*Z + Y*Z)
     print('Type II at k = 7:', W, Y, Z)
+    # REVIEW_POWER_OPUS: confinement of K does not imply failure of ScaledFrame.At.
+    s, a, b, d, A = 159, 3767104423807045491457551063830, 17, 47, 4
+    assert p+s == 4*A*a*d and b*b+4*d == 3*s and gcd(s, 2) == 1
+    assert ((2*a*b)**2-4) % s == (4*a*a*d+1) % s == (A+p*a) % s == 0
+    v = (A+p*a)//s
+    W, Y, Z = A*a*d, A*v*d, p*a*v*d
+    assert 4*W*Y*Z == p*(W*Y + W*Z + Y*Z)
+    print('ScaledFrame.At p 3 2:', s, a, b, d, A)
 
 
 if __name__ == '__main__':
