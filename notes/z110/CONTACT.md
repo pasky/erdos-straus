@@ -1,9 +1,10 @@
 ## §0
 
 Result A: At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
-Result B–C: At **every prime p≥5**, h=4 or 8, including all four failures 8/11, 8/17, 8/131, 8/241, one can synchronize every `1+iM` for an unbounded initial range of i at **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`, to any one of a dense set of rational open-edge points. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices). The extra prime-target variant of §8 at general p≥7 is CONDITIONAL.
-Scope: A and B are separate constructions. Not the fixed exponential rate of `notes/z109/INVERT.md` §1, not existence of equal ratios and not ES.
-Review: cross-model report `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; pending).
+Result B: At the four failures 8/11, 8/17, 8/131, 8/241 one can synchronize every `1+iM` for an unbounded initial range of i to a fixed prime ratio with **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`. Label: PROVED rel. Dirichlet and the three-prime pattern in §6 (Green–Tao–Ziegler suffices); extra prime-target variant of §8 at general p≥7 CONDITIONAL.
+Result C–D: At **every prime p≥5**, h=4 or 8, the same precision is possible to any one of a dense set of fixed rational ratios, in **both** pole types simultaneously. With a fixed positive exponent, 17 orders in **either** type chosen separately at each order, even with no target or ratio bounds, suffice for E(h,p). Label: supply PROVED rel. the §6 prime inputs; fixed-rate sufficiency CONDITIONAL on rational truncated Vojta, elementary for equal ratios.
+Scope: A and B–D are separate constructions. Neither supplies a fixed exponential rate, equal ratios, or ES. The simultaneous construction concerns the two different boundary directions of §10, not contact between an edge and a vertex in the real simplex.
+Review: cross-model report `data/z110/xreview/REVIEW_CONTACT.md` (A–C accepted in `09f4384755e9349b80c1989acf19261e018bd8db`, coverage per report; D pending).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -233,7 +234,7 @@ This gives (8)'s second condition with `w=1`. **Conditional on Dickson** applied
 
 ## 9. Two-way lifting: dense rational targets at every prime
 
-**Theorem C (PROVED rel. the classical prime inputs of §6).** Fix a prime `p≥5`, `h∈{4,8}`. Choose **any** two distinct primes `r₁,r₂>p+1` with `χ(r₁)=−1`. There is a prime ℓ and there are two progressions of positive integers U,V, each of positive step, such that (7) holds with target
+**Theorem C (PROVED rel. the classical prime inputs of §6).** Fix a prime `p≥5`, `h∈{4,8}`. Choose **any** two distinct primes `r₁,r₂>p+1` with `χ(r₁)=−1`. There is a prime ℓ and there are two progressions of positive integers U,V, each of positive step, such that (7) holds with the M,N and loss quantifiers of B, `q` replaced by `Q/B₀`, `k=λ^E`, with target
 
     h(Q,B₀,0)/(Q+B₀),          Q=r₁^U,    B₀=r₂^V,                (11)
 
@@ -285,3 +286,105 @@ In §§6–7 replace `qF,G` by `QF,B₀G`, `ℓ` as the base of X and k by λ, a
 Use the polynomial `W(Y)=(Q F(λY)+B₀ G(λY))/λ`. It is `H+B₀Y mod ℓ`; its unique ℓ-adic root is `−H/B₀ mod λ^{min(a,b)−1}` by (9). Take the prime indices large enough for (12) to give `v≡p mod ℓ^{s+1}`. Hence all `θ_t` in §7 exist with `w=1`. In (10) use `θ_{TE}` and modulus `E dℓ^{TE}`, so `λ^E|Q F(X)+B₀G(X)`. At a step of the induction with `t=v_ℓ(iL)`, require `E>t` as before. The two conditions determining the extra prime factor of E are compatible by (14): modulo the overlap the required E is 1 on each side, since `M₀≡0 mod d`, `θ_t≡1 mod d`, `z≡1 mod C`. The overlap with `iL` in (10) is still exactly `dℓ^t`. This completes the construction; in the last choice of M allow `b(M)≥λ^E` for every row. At h=4 the chosen lift gives `k p^j≡3 mod 8` as T,E,j are odd. No varying-field GRH or Dickson input enters C.
 
 **Scope.** The F1–F4 tests of §8 apply with (12)'s character sign at p in place of `(p/q)=−1`. The fixed input p is never averaged, and the targets can be generated without any initial ES solution. Even a nonresidue choice at an arbitrarily prescribed large first target prime and an exactly sharp dyadic valuation at four have not supplied a fixed exponential rate. Indeed simply requiring the multiplier `λ^E` itself to divide `Q+B₀` instead of using the low-order terms of the two cyclotomic products would lose the construction: `v_ℓ(Q+B₀)=T`. There is no claim of ES at any previously unresolved input.
+
+## 10. Changing the boundary: the two vanishing shares
+
+At a two-pole row we measured the ratio of the two shares bounded away from zero in §6. What if we measure the **direction at a vertex** instead, and even allow switches between the two measurements? Put `j=1+iM`, `P=p^j`, with `i,M` positive integers. The following two charts use positive integers with
+
+    (A,B)=1,   p∤ABk(A+B),   k|A+B,   v=A/B,
+    I:   hAB|1+kP,              II:   hAB|P+k.                    (15)
+
+Chart I gives the two-pole rows of §1, with `v=t₁/t₂`. In chart II put `e=(P+k)/(hAB)`, `f=(A+B)/k`, and take
+
+    u=(eAB/P,efB,efA),     t₂/t₃=v,    t₂+t₃=hk/(P+k).
+
+These are one-pole rows with valuations `j,0,0` of the shares. At subpower k the first share tends to h, so v is the direction of approach to that vertex, not the limiting share itself. No relation between the two sets of u's at a common order is required.
+
+**Theorem D.** Take `p≥5` prime and `h=4 or 8`.
+
+* **Supply.** In C one can simultaneously demand rows from **both** charts at **each** order `1+iM` for `1≤i≤N`. For the same fixed target `v₀=Q/B₀` chosen from a dense set of the form (11),
+
+      |v/v₀−1|≤P^{-1/b(M)},     k≤b(M),     max u_l ≤ P^{1+o(1)}
+
+  in both charts, with B's order of quantifiers (§6). One fixed multiplier prime per chart suffices. For h=4 neither mark `1+kP` or `P+k` need be divisible by 8. This still works at the four failures with h=8.
+* **Fixed-rate test (conditional on (V) below).** It suffices for E(h,p) that for infinitely many `M→∞` tending to 0 profinitely there be **one** row (15) at each `1+iM`, `1≤i≤17`, with either chart chosen separately at each i, `log k=o(M)`, and for some fixed `δ>0`
+
+      |v_i/v_l−1| ≪ p^{−δM}           (1≤i,l≤17).                 (16)
+
+  The phase holds for each of the 17 orders since M tends to 0 profinitely. A fixed power rate in M is equivalent here to some fixed power rate in each j because `1≤i≤17`. No bound on `v_i` or `1/v_i`, no common limit and no height assumption on u. With **exact equality** instead of (16), no Vojta input is needed. Conversely E(h,p) gives even exact equality by a single ordinary lift, as in `notes/z108/GEOM.md` §2: a prime solution yields (15) at `P=p` in one of the charts, so take `M` divisible by the period of p mod `hAB` and tending to zero profinitely.
+
+In particular the contact test is about **relative** distance on a direction line. Merely requiring exponentially small distances in the share simplex among the one-pole rows would lose the test: D's supplied rows in II are all at distance `P^{−1+o(1)}` from the very same vertex. This pair of results extends the sector of `notes/z109/INVERT.md` §1; we do not claim a reduction in its required number of interior observations.
+
+### 10.1 Simultaneous construction
+
+Run §9 twice with the same `r₁,r₂,C,a_i` of §9.1. Use one multiplier prime `ℓ₊` for I and another `ℓ₋` for II. In the choice of `ℓ₋` replace `−1/p` at the two `r_i` by `−p`, and require `ℓ₋≡−p mod h`. Choose both in the same class mod 8, using `ℓ₊p≡3 mod 8` at h=4. Choose `ℓ₋>ℓ₊` not 1 mod `ℓ₊`, by Dirichlet. Both satisfy the same reciprocity sign at `r₁`, since p and its inverse have the same character. Neither `r_i` divides either `ℓ_±−1`. Use separate T, λ, d, s for the two primes.
+
+For II make (12) read `−H/B₀≡1/p mod ℓ₋^{s+1}` by prescribing `r₁^U≡−1−λ/p mod ℓ₋^{T+s+1}`. This is possible by §9.1. The two sets of U conditions are compatible: each requires the residue `(ℓ−1)/2 mod ℓ−1` and a further condition modulo a power of its own ℓ. The two halves agree modulo the gcd of the periods `ℓ₊−1,ℓ₋−1` because the periods have the same 2-adic valuation. Neither prime divides the other's period. Both V conditions are divisibility requirements. This retains progressions and density in (11). The reverse lifts in II use `λ^z≡−p mod QB₀`, `z≡1 mod C`, by the same argument as (13), now with `v_{r_i}(λ^C−1)=v_{r_i}((−p)^C−1)=a_i`.
+
+Apply the progression induction of §7 to all **2N** requirements, including both `dℓ` periods in the initial modulus, the common `φ(QB₀)` and `N!`. For II form `k=λ^E`, `Z=p^{j/E}`, so `P+k=Z^E+λ^E`. Use the integer labels
+
+    A=Q Z^n F(λ/Z),      B=B₀ Z^n G(λ/Z),       n=deg F=deg G.
+
+The exponent conditions give `Z≡−λ mod hQB₀` (use Euler at the odd target and odd exponents at h). Hence the factor `Z+λ` pays for `hQB₀`; the homogeneous factors in A and B divide the remaining product. The coprimality check of §6 works since `Z,λ` are coprime and both homogeneous factors are prime to `Zλ`. Mod p the labels are `Qλ^n,B₀λ^n`. Hensel at `ℓ₋` uses `Y=p^{−j/E}` in §9.3, a unit there: lift the powers of `1/p` instead of p to get `θ_t≡1 mod dℓ₋`. Equation (10) with the §9.3 changes now makes `λ^E|A+B`; `Z^n` is a unit at that prime. The CRT with the current progression works just as before: at the new prime ℓ of either chart, (14) and `θ_t≡1 mod d` are all that was used about the overlap with R. The variable i can occur twice with different E.
+
+In II, `F(λ/Z)/G(λ/Z)=1−λ/Z+O(1/Z²)` as M grows after all these choices. Hence the final choice of M works for both charts. The u bounds in II follow from `v→v₀` and `t₂+t₃=hk/(P+k)`; in I they are as before. For h=4 the sharp bit follows in II from `P+k≡p+ℓ₋≡4 mod 8`. This proves the supply assertion.
+
+### 10.2 Separation on a single axis
+
+Use (V) of `notes/z109/RETURN.md` §2, exactly `GEOM` §3 (4): on smooth projective geometrically integral varieties over ℚ with a reduced SNC divisor D and a big bundle H, off a proper closed subset, `h_{K+D}≤N^{(1)}(D)+ε h_H+O(1)` for every rational ε>0. We use `RETURN` §§2–3's **one-axis** argument, including the classical geometric dependencies there, not the two-axis or Laurent extensions. We spell out the specialization because the directions in (16) can escape every compact subinterval.
+
+For two distinct indices i,l let `W=p^M`, and let `N_i` be the mark `1+p k_i W^i` or `k_i+p W^i` in (15), and similarly at l. Pass to any subsequence with the two charts fixed. The coefficients have log height `o(M)`. At every prime the absolute order of `v_i/v_l` is bounded by the order of `N_i N_l`. Thus the one-axis proof of `RETURN` §3 applies with `W` as axis and `v_i/v_l` as R. Indeed divide each mark by its constant term to put it in `1+cW^i` form, retaining the product of those constants as the base scalar in the integral z of that proof. This does not change horizontal zeros. The absolute heights of the ratios are `O(M)` by divisibility. The blowup at `(W=∞,R=1)` gains `≫M` by (16); no bound on either individual direction in the real embedding is needed.
+
+On an infinite subsequence that proof gives the one-axis cover `W=αT^D` with fixed positive D and `α` of log height `o(M)`. R has divisor supported on the two marks and `T=0,∞` up to scalar on the generic curve. As in `RETURN` §5, normalize the factors to constant 1 and substitute the actual T times a variable X. The normalized marks then read
+
+    1+p^{1+iM} k_i^{±1} X^{iD},           1+p^{1+lM} k_l^{±1} X^{lD}.
+
+Each is irreducible over ℚ eventually: `D|M`, so `1+iM≡1 mod iD` and similarly for l, and the k's are p-units. The p-valuation of any root thus has reduced denominator the full degree. A possible monomial power of T is absent because `ord_p T=M/D+o(M)` but R and the marks are p-units. Absorbing the small scalars, this gives
+
+    v_i/v_l = γ N_i^b N_l^c,     ht(γ)=o(M),
+
+with fixed integers b,c on a further subsequence and absolute log height ht. Also `log gcd(N_i,N_l)=o(M)`: the two polynomials in W have no common root since the two normalized coefficients have p-order 1 but the degrees differ, and their nonzero integral resultant has log size `o(M)`.
+
+It follows that `ht(v_i/N_i^b), ht(v_l N_l^c)=o(M)`. For instance at each prime the absolute order of the first quotient is bounded both by `(1+|b|)ord N_i` and by `|ord γ|+(1+|c|)ord N_l`; sum the minima with logarithmic weights. Since `ht(v_i)≤log N_i`, etc., `|b|,|c|≤1`. Taking real logs gives `ib+lc=0`, hence both exponents vanish because the indices are distinct. A rational of height `o(M)` that close to 1 must equal 1. Applying the argument to any subsequence of unequal pairs proves eventual equality throughout the fixed finite list.
+
+### 10.3 Arithmetic without comparability
+
+Every two-colouring of `1,…,17` has `a,b,a+b,2a+b` in one colour (allow `a=b`). A complete small check is given below. Colour by chart and pass to fixed indices and colour. Orient the common reduced ratio as `A/B`, `A≥B`, write `N=A+B`, and let `x,y,z,w` be the multipliers k at these four indices. All divide N. With `(α,β)=(p,1)` for I and `(1,p)` for II, (15) gives positive integers C,D with
+
+    hAB C=αxy+βz,          hAB D=αxz+βw.                         (17)
+
+For I this follows by multiplying the marks' congruences at a,b and using `P_a P_b=p P_{a+b}` and similarly for a,a+b; for II substitute `P_a≡−x` etc. The next bounds depend only on p,h. We use `(AB,N)=1`. They also apply when `a=b` and `x=y`: no distinctness of these inputs enters (17) or the descent.
+
+**Size observation.** For any relation `hAB C=αxy+βz` with these divisor conditions and `A→∞`, we have `xy≫AB`, `z≪B`. In fact if `xy=o(AB)` on a subsequence, then `z≤N` forces bounded B and C, and `d_z=N/z` bounded as well. On fixing these integers and dividing by A we would get `hBC d_z=β`, impossible by parity. Thus `xy≫AB` by the subsequence criterion.
+
+Write `d_x=N/x`, etc. Reducing the relation after clearing these denominators gives
+
+    A | α B d_z+β d_x d_y,       d_x d_y ≪ A/B.
+
+Indeed multiply by `d_x d_y d_z` and cancel N modulo A. Suppose `z/B→∞`; the first summand is `o(A)`, so `d_x d_y≫A`. Thus B is bounded, `xy≍A`, C bounded. Since `(x,z)` divides `hC` by (17), `z≤hC d_x`; similarly `z≤hC d_y`. Hence `z=O(√A)`. Fix B,C and the bounded positive integer `T=(α B d_z+β d_x d_y)/A`. We have `d_x d_y/A→T/β` as well as `d_x d_y/A→α/(hBC)` from (17). But `hBCT=αβ=p` is impossible. This proves the observation.
+
+Suppose A is unbounded, passing to a subsequence with `A→∞`. Applying the observation twice gives `xz≫AB`, `z≍B`, `x≍A`; thus `d_x` and D are bounded. Also `w≤hD d_x` by `(x,w)|hD`. If B is bounded, fix all of `B,z,w,d_x,D`. The identity `hAB D d_x=α(A+B)z+β d_x w` cannot persist since its constant term on the right is positive. We may therefore take `B→∞`.
+
+Now `z≤hC d_x` gives `C≫B`. But `C d_x d_y≪A/B` by (17) and `xy≫AB`, so `d_y≪A/B²`. Reducing the first identity times `d_x d_y` and the second times `d_x` modulo A gives positive integers
+
+    T₁=(α B²+β z d_x d_y)/A,       T₂=(α B z+β d_x w)/A=hB D d_x−αz.
+
+Thus `A≪B²+A/B`, so `A≍B²` and `d_y,T₁,T₂` are bounded. Fix all of `T₁,T₂,d_x,d_y,D,w`. Then `T₂/T₁=lim z/B=hD d_x/α`. This is impossible since
+
+    0=A(hD d_x T₁−α T₂)=α B T₂+β d_x(hD d_y z−αw)>0
+
+for sufficiently large B. Hence A is bounded without any comparability hypothesis. With the arithmetic data fixed on a subsequence, `M→0` profinitely makes each `P_i≡p mod hAB` eventually. Specialization of (15) at p now gives E(h,p), completing D.
+
+The elementary finite check extends every avoiding binary string by both bits, discarding the newly completed patterns (fix the first bit by colour symmetry):
+
+```
+ulimit -v 900000; timeout 12 uv run --offline --no-project python - <<'PY'
+L=['0']
+for n in range(2,18):
+ L=[x+c for x in L for c in '01' if not any((x+c)[a-1]==(x+c)[n-2*a-1]==(x+c)[n-a-1]==c for a in range(1,(n+1)//2))]
+assert not L
+print('17 ok')
+PY
+```
+
+**Decision and screens.** The F1–F4 table of §5 still applies to D. F2 is now a simultaneous test of **both** orientations, at identical times and towards the same rational direction. None of A–D is evidence for E(4,p). Switching from an edge to a vertex has not bought a nonzero fixed rate in (16); the construction lets the exponents E in (10) diverge. For a route to existence it would be enough to supply even one direction per index in (16), or to make the two successive additive relations in (17) hold on common labels without an assumed approximation. There is no such supply here.
