@@ -1,17 +1,100 @@
 # REVIEW_QUAD2 — second independent hostile audit of `notes/z110/QUAD.md`
 
-**Current pin: `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (§§0–15). Verdict: §§0–9 ACCEPT (unchanged); §§10–13 ACCEPT
-relative to internal BRAUER §§1,2,6,7 and HOLZER §3; §§14–15 ACCEPT as CONDITIONAL on the fibre properties (F) and (I)
-exactly as labelled. No mathematical error found.** The inputs BRAUER, HOLZER and FIBRES were checked for
-applicability of their statements, not audited. Coverage of this report is cumulative: round 1 covered
+**Current pin: `1a6d2096ccce46cefd5075b795373befc98944b9` (§§0–20). Verdict: ACCEPT throughout; no mathematical
+error found.** §§0–9 as before. §§10–13 relative to internal BRAUER §§1,2,6,7 and HOLZER §3. §§14–17 and §§19–20
+relative to §§10–11, BRAUER §7 and, where used, FIBRES Theorem parts 1 and 2. §18 is a U-theorem relative to z109
+MODEL §2 and does not use the all-squares hypothesis. The inputs BRAUER, HOLZER, FIBRES and MODEL were checked for
+applicability of their statements, not audited by me. Coverage of this report is cumulative: round 1 covered
 `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` §§0–8 in full; round 2 the delta to
-`20d55a6db10bf2255ae765f1823499429367b81b`; round 3 the delta to `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4
-the delta to `fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5 the delta
-`fb32767b72baea24abf4a215f347cb67c0488694..7d2e2585bfeb7131b71b27b440a01ef2e35292eb` (new §§14–15, §0 and label,
-clarifications in §§10–13). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and `git diff --check`
-clean at every pin.
+`20d55a6db10bf2255ae765f1823499429367b81b`; round 3 to `6b4eaf5c74fc97118429c9f15b13c6cf11269acd`; round 4 to
+`fb32767b72baea24abf4a215f347cb67c0488694` (§§10–13); round 5 to `7d2e2585bfeb7131b71b27b440a01ef2e35292eb`
+(§§14–15); round 6 the delta `7d2e2585bfeb7131b71b27b440a01ef2e35292eb..1a6d2096ccce46cefd5075b795373befc98944b9`
+(new §§16–20, §0, edits in §14). Each delta touches only `notes/z110/QUAD.md`; ancestry verified and
+`git diff --check` clean at every pin.
 Reviewer: Claude (Opus-family), cross-lab to the Astra investigator. No review of QUAD, BRAUER, HOLZER or FIBRES by
 anyone else was read in any round.
+
+## Round 6 — §§16–20 at `1a6d2096c` (22:22–22:27 UTC, 15 Dec 2026)
+
+**Coverage line.** Independent hand check of the whole delta (three commits, +124/−8 lines): §§16–20 line by line, the
+§14 edits and §0. `FIBRES.md` §1 was read at `8ff5c523b` and diffed against `58eb75d79`; `notes/z109/MODEL.md` §2 was
+read for its lemma. **Verdict at `1a6d2096ccce46cefd5075b795373befc98944b9`: ACCEPT** relative to the stated inputs.
+
+### Applicability of the inputs
+* **FIBRES Theorem, part 1** (`Pic(B)/2=0` on every 2-cover of `Spec A`) and **part 2** (every ordinary odd Frobenius
+  lies in a conjugate of the dyadic image). The text of both parts in §1 is the same at `58eb75d79` and at
+  `8ff5c523b` (only "positive odd prime element" was added in the preamble, irrelevant for ordinary q). QUAD cites
+  `58eb75d79`; the director reports acceptance through `8ff5c523b`. **G1: update the pin in §0 and §14.** The change of
+  label from CONDITIONAL to "PROVED rel. internal FIBRES" is justified only by that acceptance, which I take from the
+  director and have not verified.
+* Where each part is used: §16 and §20 use part 1 only, at `N=2`, for `S₊[Z]/(Z²+P)` resp. the components of
+  `B[Z]/(Z²+1)`; §17 uses part 2 only; §19 uses part 2 for the primes of f and part 1 for the components of
+  `B[Z]/(Z^N+1)` or `B[Z]/(Z^N+P)`, which are 2-covers in FIBRES's sense, so the generality asked is exactly the
+  generality stated. §18 uses neither.
+* **MODEL §2** (fixed rank, symmetric integral, determinant ±1 over R ⇒ congruent to an ordinary integral matrix): this
+  is exactly what §18 needs for the rank-4 positive unimodular lattice.
+* BRAUER §7 is used as in §14 (descent after inverting 2 and finitely many ordinary q).
+
+### What I checked
+**§16.** Correct. With `α=x+yv`: a root of −1 modulo d gives a root of −P modulo `(α)`; §15 at `N=2` with `(α)` as the
+moving ideal gives `odd(b₊)≡e₊ (4)`, but `b₊≡3 (4)` and `e₊=+1`. `d≡5 (8)` because `P≡1 (8)`, so `d≠1` and the
+supplements give 2, −2 nonsquare (these also follow from QUAD §2 applied to `ℤ[√2]`, `ℤ[√−2]`). Four classes follow.
+The two-squares part: `g²|d`, −1 a square modulo `d₀`, comaximality of the conjugate ideals for `(x,y)=1`, and
+`(α)=(α,d₀)(α,g)²` checked locally; §15 with `J=(α,g)`. Three-square corollary: `y=1`, `x=|a|`. Cross-check with §15
+consequence 1 at `d=5`: both exclude `y≡1 (4)`.
+
+**§17.** Correct. The stabiliser of the root `t` contains D, D is the identity Kurosh factor, the character is zero on
+every other factor; only the identity coset contributes at 2, at the matched real place (positive root, by the Kummer
+character of t) and at each ordinary odd q. The marked prime over q is well defined because a nontrivial element of D
+cannot be conjugated back into D by an element outside D (free factors are malnormal; equivalently the note's
+orbit argument). Result `odd(x₂−1)=e∏q^{j_q}`, hence `x₂=b` ordinary, `b^k=1−c`, `sign(b−1)=e`; the case analysis
+(`c<0 ⇒ b>1`; `c>0 ⇒ c=1,b=0`) is right and agrees with §15 at `k=2`.
+
+**§18.** Correct, and independent of the all-squares hypothesis.
+* 2 ⇒ 1: `(v/r)²≡1 (d)`, idempotent of trace 2, so L has determinant `±d²`; `d|N(Q)` on L; `(L,⟨,⟩/d)` is positive
+  unimodular of rank 4; MODEL §2 and ordinary Minkowski give `N(Q)=d`; `Q̄vQ/d` is integral, pure, of norm P. Parity:
+  `d≡3 (4)` forces three odd coordinates in Q, the rotation matrix is odd on the diagonal and `2 mod 4` off it, so the
+  type toggles. I recomputed the toggle.
+* 1 ⇒ 3: `h=P+v·w≡3 (4)`, `0<h<P`, `U·U=2d`, `v·U=gd`; `U×(v×U)≡0`, a Bézout row gives `v×U≡rU`, and `v×` again gives
+  `r²≡−P (d)`. All identities verified.
+* "Meaning": at an all-squares prime a type-0 triple exists and (3) would give a genus certificate `t=(P+d)/4`, `u=1`,
+  root `r/2`, excluded by K. So only type 0 occurs. **This agrees with §16's three-square statement, obtained by an
+  entirely different route**; it is the strongest internal cross-check of the §§14–16 machinery so far.
+
+**§19, including the signed landing.** Correct.
+* (19) for `d=1`: same corestriction as §17 with a general ideal. The delicate point, α vanishing on other dyadic
+  branches, is handled correctly: `α/j^N` is a unit over the semilocal algebra above W, j is a unit in the local ring of
+  the marked branch because `δα≠0` and the ring is normal, and the character is zero on the other branches.
+* General d: adjoin a root of `Z^N+1` or `Z^N+P`; the norm γ of β is positive at σ (no real roots in either case) and
+  its δ-value is a norm from `ℚ₂(ζ_{2N})` in either case because `P₂=1`; `α/γ` falls under the `d=1` case.
+* **Signed landing, confirmed.** For a unit u of `B⊗ℚ`, clearing ordinary denominators on u and `u⁻¹` shows the ideal
+  of `mu` divides an ordinary integer, hence is a product of primes over ordinary odd q with ordinary exponents; (19)
+  for all N gives `δ(u)∈ℚ^×` with the sign of `σ(u)`. So the ring generated over ℚ by these units maps to ℚ under δ.
+  If u is integral over R then `u∈B` (normality), exponents are nonnegative and `δ(u)∈ℤ`; units of B give `±2^e`. The
+  caveat that δ is not order-preserving (`P↦1`) is stated and right.
+
+**§20.** Correct. `x≡21 (32)` gives `x²≡57 (64)`, `x⁴≡49 (128)`, and by squaring `x^k≡1+3·2^{s+2} (2^{s+5})` for
+`s≥2`; so `d≡5 (8)`. `σα<0`, `odd(δα)≡5 (8)`, α is a unit above W at 2 (its norm is `−2^{s+2}d`), and (19) at `N=2`
+gives the contradiction `1≡−1 (4)`. The factorisation `(α)=(α,d₀)(α,g)²` uses that `(x^k−t^k)/(x−t)≡kt^{k−1}` is a unit.
+IE₁ paragraph: `P>C`; the `x_i` are `≡21 (32)`; each `d_i` is odd and coprime to a; a common prime of `d_i,d_{i′}` would
+divide a nonzero integer of size `≤(64H)^k`; the greatest divisor of d on which −1 is a square is proper, and a prime
+of the cofactor has −1 a nonsquare and is nonstandard. Correct (the sentence "both contradict maximality if q has a
+root" is loose: the case `q|b` contradicts maximality outright).
+
+**§14 edits and §0.** Round-5 E1 (FIBRES pin and extra inputs named), E2 ("needs only §§10–11 and BRAUER §7"), E3
+(D fixed as the dyadic image, H reserved), E4 (primes under the inverted ones; product-formula check) are addressed.
+Scope and triage lines are accurate. The Review line describes this report's coverage correctly up to round 5.
+
+### Concerns (none blocking)
+* **G1** FIBRES pin, as above.
+* **G2** The Result line and the STATUS delta do not mention §§14–20; that is appropriate. If they are ever promoted,
+  the wording must keep "under an all-squares hypothesis not known consistent", and for §18 "U-theorem, no hypothesis".
+* **G3** §18 deserves its own label line: it is the only new unconditional statement about arbitrary primes `≡1 (8)`
+  of U-models, and it rests on MODEL §2, an internal z109 input I checked at statement level only.
+* **G4** The Replay paragraph lists nothing for §§16–20.
+* G5 The Review line can now cite this report for §§16–20 at `1a6d2096c`.
+
+**Not covered in round 6:** proofs in FIBRES, BRAUER, HOLZER, MODEL; their reviews; Lean; priority literature.
 
 ## Round 5 — §§14–15 and label fixes at `7d2e2585b` (21:49–21:55 UTC, 15 Dec 2026)
 
