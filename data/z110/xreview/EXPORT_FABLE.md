@@ -60,3 +60,26 @@ Assembly-side remark (not a master issue): CONTACT §0 `Review:` still says "A�
 * The two new OPERATIONS user-policy bullets (model preference; retry rule) are attributed to the user; I cannot verify them from the repository.
 * I am from the same lab as the authors of RISE and NOVA; the master text for those two was drafted by the other lab, and their proof reviews are Astra's.
 * Time-boxed (about 8 minutes of reading). Sections of FRONTIER outside the changed hunks were not reread.
+
+## 5. Addendum — revised digest (23:12–23:14 UTC)
+
+* Revised master diff: `export.diff`, **SHA256 `f58113690150942f7f27cb027790baff702d028ac9f660f8795615ff817c644d`**, recomputed identically from the
+  `es-z110-masters` working tree against `8167c131b` (same four files, `git diff --check` clean). The first digest `94ce10a0…5e548` is preserved as `export1.diff` (hash rechecked).
+* Math assembly unchanged: `0454be3051423a8dc30c3a22ed48b39bfd2a6587`, clean tree. §1's note/report checks therefore stand.
+
+**Verdict at the revised digest: ACCEPT for export. No MUST-fix, no SHOULD-fix open.**
+
+Coverage: line-level comparison of every added/removed line of `export1.diff` against `export.diff`. Exactly seven places differ, all intended:
+
+| item | change found | status |
+|---|---|---|
+| S1 | FRONTIER §3 all-squares entry: "In that group" → "In the pro-2 fundamental group off 2P" | fixed |
+| S2 | STATUS §1D heading: "(PROVED rel. inputs below, z78–79, z110)" | fixed |
+| S3 | the three-line U-tools paragraph is removed from STATUS §1E and reappears verbatim in §2 item 4, retitled "Tests any `U`-model must pass (z110, PROVED rel. inputs in the cited notes; priority unchecked)"; OPERATIONS Owed adds "No literature priority check of the results relating to Smith’s 1993 Q5.3–5.6; no external priority claim." | fixed; the §1 gate question no longer arises (item 4 already carries PROVED z84/z109 paragraphs, so the placement has precedent) |
+| S4 | STATUS §2 item 4 countermodel-target sentence: "no priority claim, precedents in MODEL §0" restored | fixed |
+| S5 | WAVES RISE line: "PROVED rel. §0 inputs incl. BRAUER" | fixed |
+| S6 | STATUS §0: "at each prime `p≥5`"; cross-reference "(§1E, §2 item 4)" → "(§2 item 4)", consistent with the move | fixed (the closing Assessment sentence is still unlabelled; cosmetic, not required) |
+
+No collateral change: all other added and removed lines are byte-identical between the two diffs; the three moved lines differ only in indentation and the new title.
+STATUS is still 242 lines, §2 still has 6 items, the WAVES z110 entry is still 11 lines, the 16-report count is unchanged, and no remaining pointer sends the z110 tools to §1E.
+ES and IE₁ provability are still stated open in all three masters. Limits as in §4.
