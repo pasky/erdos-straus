@@ -1,20 +1,23 @@
-# z108 FIBRE — hostile verification of Hu, arXiv/Hexagon 2612.02171v1, and the k = 3 / R(n) transfer
+# z108 FIBRE — hostile verification of Hu, hexagon:2612.02171v1, and the k = 3 / R(n) transfer
 
 ```
-Result: No gap found in Hu 2612.02171v1 §§1–7 (line-by-line, incl. Prop 3.2 and the moving-exceptional-locus device §§4–6);
+Result: No gap found in Hu hexagon:2612.02171v1 §§1–7 (line-by-line, incl. Prop 3.2 and the moving-exceptional-locus device §§4–6);
         hence, CONDITIONAL on OAI26 Thm A (rational points) and Hu §§3–6: R(n), Σ_M R_M(n), signed R±(n) ≪_ε n^ε.
 Label: Assessment (verification) + CONDITIONAL (the R(n) corollary; on OAI26 Thm A with K=Q, r=1, and on Hu §§3–6)
 Scope: upper bounds only. No ES existence statement, no lower bound, no new theorem beyond a 5-line corollary of Hu's
-       Thm 2.2 (credit: Hu; Thm A: OpenAI family 383). Internal single-model check; not refereed; no cross-reading of HU lane.
-Review: cross-lab (Astra) in progress — early MUSTs of D/REVIEW_FIBRE_ASTRA.md.live applied; full review pending
-Triage: RECORD (conditional, cross-review owed) for the R(n) upper side; otherwise DATA
+       Thm 2.2 (credit: Hu; Thm A: OpenAI family 383). Opus check + one Astra review; not externally refereed; no cross-reading of HU lane.
+       Same external Hu result and overlapping signed extension as `notes/z108/HU.md` (per the review): one record, not two.
+Review: cross-lab Astra, `data/z108/xreview/REVIEW_FIBRE_ASTRA.md` (main 261dee506): PASS for the conditional conclusions;
+        all MUSTs applied here. Kernel replay of Thm A is Sutherland's report, not a local replay.
+Triage: RECORD (conditional; Astra-reviewed, shared with HU.md) for the R(n) upper side; otherwise DATA
 STATUS delta: append to §1 "Upper side" row: "CONDITIONAL on OAI26 Thm A (Q-points; Lean statement kernel-replayed by
-  Sutherland, faithfulness unaudited) and Hu 2612.02171 §§3–6 (internally checked, z108 `notes/z108/FIBRE.md`; cross-review
-  owed): R(n), Σ_{M≥1} R_M(n) and the signed count R±(n) are ≪_ε n^ε. Upper side only."
+  Sutherland, faithfulness unaudited) and Hu hexagon:2612.02171v1 §§3–6 (checked in z108 `notes/z108/FIBRE.md`, Astra review
+  `data/z108/xreview/REVIEW_FIBRE_ASTRA.md`): R(n), Σ_{M≥1} R_M(n) and the signed count R±(n) are ≪_ε n^ε. Upper side only."
 ```
 
 Sources: `D/news/h2171.{pdf,txt}` (Hu, *Counting Egyptian fractions over all numerators via a truncated Vojta inequality*,
-hexagon:2612.02171v1); `D/news/mitvojta` (Sutherland's verification page for family 383, updated 2026-12-12 21:39 UTC);
+hexagon:2612.02171v1, fetched from https://hexagonmath.org/pdf/2612.02171v1 per `D/news/url-batch`, sha256 bdcfd4de…;
+an arXiv listing is not established); `D/news/mitvojta` (Sutherland's verification page for family 383, updated 2026-12-12 21:39 UTC);
 `/tmp/eslit99/TruncatedVojta.lean` (OpenAI challenge statement). D = `.pi/side-agents/campaign-z108` in the main checkout.
 
 ## 1. What Hu claims, and the dependency graph
@@ -31,8 +34,10 @@ Logical chain: Thm 2.1 + Prop 3.2 (psef of K_W+D, pole-only boundary) + §4 (min
 
 ## 2. The external input pinned (what exactly suffices)
 
-**Exactly what is used:** Thm A of OAI26 for K = ℚ, degree bound r = 1, i.e. the following for finitely many *fixed*
-varieties W′ (depending on k, A, B, ε only):
+**Exactly what is used:** Thm A of OAI26 for K = ℚ, degree bound r = 1, i.e. the following, needed for *arbitrary*
+smooth projective W′ that can arise from a fixed constructible family (not a preassigned list depending only on k, A, B, ε).
+In the proof, finitely many W′ are fixed only **after** the contradiction sequence, the minimal family, the subsequence and r
+are chosen; they are then independent of the subsequent scales H:
 
 > (TV_ℚ) X/ℚ smooth proper integral, D reduced normal-crossings divisor, A a big line bundle, M a proper model of X over
 > ℤ[1/S₀], ε > 0. There is a proper closed Z ⊇ Supp D (independent of the height choices) with
@@ -144,9 +149,11 @@ G = t₁t₂t₃(t₁+t₂)(t₁+t₃)(t₂+t₃) invertible; it is smooth on U_
 > that for all S, all r rows t^{(1..r)} ∈ U_3(ℚ) with poles only in S and all primes p ∉ S, p ∤ M₀, with G(t^{(j)}) ≢ 0 and all
 > rows congruent mod p, and (t^{(j)}) ∉ Z_r: (2r−3) log p ≤ wt(S) + δ Σ_j h(t^{(j)}) + C.
 
-Together with Lemma 4.1 for (d,e) = (2,0) and §6 this proves Thm 2.2 for k = 3 *under the extra hypothesis* H₁: "no fixed
-constructible family of curves over marked rows carries ≥ H^η points of A_H on a fibre". **Branch d = 1 (moving curves)
-cannot be made explicit:** W is a compactified fibre power, over an unknown base B₀ ⊂ U_3^ℓ, of an unknown curve family, and
+Together with Lemma 4.1 for (d,e) = (2,0) and §6 this proves Thm 2.2 for k = 3 *under the extra hypothesis* H₁: "for every η > 0, every infinite subsequence of
+scales and every fixed constructible family T ⊂ B₀ × U_3 (B₀ ⊂ U_3^ℓ) with fibres of dimension ≤ 1, there are no actual marked
+rows b_H ∈ B₀(ℚ) ∩ A_H^ℓ with #(A_H ∩ T_{b_H}) ≥ H^η along that subsequence". Hu's full argument does not assume H₁.
+**Branch d = 1 (moving curves) is not made explicit in this presentation** (a limitation of this write-up, not an
+impossibility statement): W is a compactified fibre power, over an unknown base B₀ ⊂ U_3^ℓ, of an unknown curve family, and
 psef of K_W + D there is exactly Prop 3.2 (the base B₀ contributes, so curve-level Lemma 3.1 alone does not suffice). So the
 "simpler standalone transfer" for k = 3 removes Prop 3.2 only in the generic branch; the moving-curve branch needs Hu's §3–§4
 in full. I see no shortcut via R(n)'s extra integrality (t₂, t₃ ∈ ℤ only removes boundary contributions, which were already
@@ -165,8 +172,10 @@ are counted separately. Poles of t only at p | n. From
 4|u||B| ≤ |n+u+B| one gets (4|u|−1)(4|B|−1) ≤ 4n+1, so |u|,|B| ≤ n and |4uBC| = |n+u+B| ≤ 3n; every h(t_i) ≤ log 3n.
 Injective: u = t₁n/t₂, C = t₃/(4u), B = t₂/(4C). So R^±(n) ≤ #A(4n, {p | n}) + τ(n) (the τ(n) term only if 4 | n), with
 k = 3, A = B = 1, and Thm 2.2 applies.
-For R_M: t = (Mabd/n, Mbd, Mad) ∈ U_3 (positive entries), poles | n, Mabd = n+a+b ≤ 4n (from (Mbd−1)a = n+b etc.);
-t determines a = t₁n/t₂, Md = t₃/a and b = t₂/(Md), so Σ_M R_M(n) ≤ Σ_{t∈A(4n,{p|n})} τ(t₃/a) ≪_ε n^ε. ∎
+For R_M: put T = Md. Since Tab − a − b is nondecreasing in a, b ≥ 1, n = Tab − a − b ≥ T − 2, so T ≤ n + 2. The ordered
+triple (Tab, nTb, nTa) represents 1/n (sum = (n+a+b)/(nTab) = 1/n) and recovers a = n·Tab/(nTb), b = n·Tab/(nTa), then T;
+sorting loses ≤ 6 orderings, and (M, d) with Md = T has ≤ τ(T) choices. Hence
+Σ_{M≥1} R_M(n) ≤ 6 f_3(1,n) · max_{T≤n+2} τ(T) ≪_ε n^{ε/2}·n^{ε/2} (Hu Thm 1.1, f_3(1,n) ≤ F_3(n), at ε/2). ∎
 
 Alternatively, for the positive count: the ordered triple (uBC, nBC, nuC) sorts to a tuple counted by f_3(4,n), and an
 ordered injection loses at most the 3! orderings, so R(n) ≤ 6 f_3(4,n) ≤ 6 F_3(n), which follows from Hu Thm 1.1 directly; the
@@ -192,10 +201,14 @@ gives infinitely many solutions (1/x + 1/(−x) + 1/y with 1/y = 4/n) only when 
   agree up to O(1). The number of such u is H^{o(1)} when wt(S) ≤ B log H (a smooth-number count with y ≍ log H). This is a
   consistency check, not a test of the k ≥ 3 argument.
 * **r = 2 repulsion probe** (`scripts/z108_fibre_pairs2.py`, N ≤ 150, pairs of sorted solutions of 1/a+1/b+1/c = 1/N with
-  no shared coordinate and both heights ≥ 6): g* = ∏_{p ∤ N∏a_i a′_i} p^{min v_p(a_i−a′_i)} (a lower bound for e^{h_E}) versus TV's
-  prediction log g* ≤ log rad N + δ(h+h′) + C off Z. Largest ρ = (log g* − log rad N)/(h+h′) ≈ 0.19 at heights ≈ 10–18; the raw
-  maxima log g*/log N ≈ 1.15 come from pairs with a fixed point t′ = (3,3,3), (5/2,5/2,5) etc. (pairs in U_3×{pt}; whether these lie in the exceptional
-  set Z is not inferred from the data).
+  a_i ≠ a′_i in each corresponding slot i and both row heights ≥ 6): g* = ∏_{p ∤ N∏a_i a′_i} p^{min_i v_p(a_i−a′_i)}. On the
+  finite unit chart (all t_i, t′_i p-units, using the diagonal ideal there, not only G invertible — pair sums may vanish mod p)
+  the blow-up is ordinary and the local contact at p is min_i v_p(a_i−a′_i); the fixed bad places cost a bounded comparison on
+  the compact unit locus, so log g* ≤ h_E(P′) + O(1). Compared with TV's prediction log g* ≤ log rad N + δ(h+h′) + C off Z.
+  Filtered peak (`pairs2.py 150 6`): ρ = (log g* − log rad N)/(h+h′) = 0.1924467080 at N = 64 and N = 128, with row heights
+  10.6 and 7.6. Raw peak (`pairs.py 150`, no height filter): log g*/log N = 1.46497352 at N = 3, pair (4,14,84), (9,9,9),
+  g* = 5; for larger N the raw maxima ≈ 1.08–1.15 also involve a fixed point t′ = (3,3,3), (5/2,5/2,5) etc. (pairs in
+  U_3×{pt}; whether these lie in the exceptional set Z is not inferred from the data).
   **No tension, but also no power:** heights are far too small for an asymptotic test (DATA).
 * **ES relevance (FRONTIER §4).** This is an upper-bound mechanism (Vojta forbids points; it never creates them). It passes
   the F-screens vacuously: an upper bound is true at every zero of `data/z58/screens` (14 star-prime zeros, 38 G* zeros, 12 R₈
@@ -221,4 +234,7 @@ uv run --offline --no-project --with sympy python scripts/z108_fibre_pairs.py 15
 uv run --offline --no-project --with sympy python scripts/z108_fibre_pairs2.py 150 6   # -> data/z108/fibre/pairs_r2_N150.txt
 uv run --offline --no-project python scripts/z108_fibre_signedR.py 5 13 101 1009 2521 7561 10009 30031  # -> signedR.txt
 ```
-Dependencies: Python 3 + sympy (factorint only). Runtime a few minutes, < 200 MB.
+Dependencies: Python 3 + sympy (factorint only). Runtime a few minutes each. Memory: the committed `pairs2.py` keeps only a
+top-25 heap: rerun output byte-identical to `data/z108/fibre/pairs_r2_N150.txt`, 34 s, peak RSS 53,028 KiB
+(GNU time) (the version at `4bed76743` stored all 2,100,477 records, measured peak 585,784 KiB by the Astra review); run
+under `ulimit -v 6000000`. Review: `data/z108/xreview/REVIEW_FIBRE_ASTRA.md` at main `261dee506`.

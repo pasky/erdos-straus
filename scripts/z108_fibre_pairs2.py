@@ -1,7 +1,7 @@
 """z108 FIBRE: hostile numeric probe of the r=2 diagonal-repulsion consequence of truncated Vojta (Theorem A)
 on X~^2, X~ = Bl_3 P^2 compactifying U_3 (pole boundary only, K+D ~ 0).
 For 1/a+1/b+1/c = 1/N (a<=b<=c) and pairs of distinct solutions with no shared coordinate, compute
-g* = prod_{p not| N*prod(a_i a_i')} p^{min_i v_p(a_i - a_i')}  (lower bound for exp(h_E^{non-S})).
+g* = prod_{p not| N*prod(a_i a_i')} p^{min_i v_p(a_i - a_i')}  (on the finite unit chart: log g* <= h_E(P') + O(1)).
 Theorem A predicts log g* <= log rad(N) + eps*h + O(1) off a fixed proper closed Z (eps>0 arbitrary).
 Variant of z108_fibre_pairs.py: keeps only pairs with both row heights h(t) >= HMIN and prints the top 25 by
 rho = (log g* - log rad N)/(h+h').  EVIDENCE/DATA only; says nothing about which pairs lie in Z.
@@ -45,7 +45,8 @@ def ht(t, N):
         g = gcd(a, N); tot += math.log(max(a//g, N//g))
     return tot
 NMAX = int(sys.argv[1]); HMIN = float(sys.argv[2])
-best = []
+import heapq
+best = []   # bounded min-heap of the 25 largest tuples (memory-bounded; same output as a full sort)
 for N in range(2, NMAX+1):
     S = sols(N); lr = math.log(rad(N))
     H = [ht(s, N) for s in S]
@@ -56,6 +57,8 @@ for N in range(2, NMAX+1):
             g = gstar(S[i], S[j], N)
             if not g or g == 1: continue
             rho = (math.log(g) - lr)/(H[i]+H[j])
-            best.append((rho, N, math.log(g)/math.log(N), S[i], S[j], round(H[i],1), round(H[j],1)))
+            rec = (rho, N, math.log(g)/math.log(N), S[i], S[j], round(H[i],1), round(H[j],1))
+            if len(best) < 25: heapq.heappush(best, rec)
+            elif rec > best[0]: heapq.heapreplace(best, rec)
 best.sort(reverse=True)
 for b in best[:25]: print(b)
