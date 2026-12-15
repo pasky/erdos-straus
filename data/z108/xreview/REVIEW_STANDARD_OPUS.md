@@ -98,3 +98,94 @@ Files read at ba24cfb8d: STANDARD.md (all of §§0–5), the whole of z108_stand
    prime support (plus any fixed positive letters) is achievable at actual primes, and infinitely often under BH. So a
    support-restricted exhaustion gives no route to a disproof; outside exits remain (`notes/z108/STANDARD.md`)." No STATUS
    change.
+
+---
+
+## Addendum R2 (Dec 15, Opus): final ac7cf598f, §0 R2 lines and §§6–11
+
+**Verdict: ACCEPT §§6–11 as PROVED.**
+* Scope: relative to Mertens, Brun–Titchmarsh, Siegel–Walfisz and Selberg's 3/16 theorem, plus the reviewed repository
+  inputs: the z80 `EXTREME` §1 sparse-set transfer (from the ET moment) and the z104 `COMPLEMENT` §14.1–14.2 orbit and
+  imbalance machinery.
+* No MUST fixes. Nothing CLAIMED: this is an almost-all, upper-count statement and gives no ES at any p.
+* This addendum is one cross-lab hostile review, which the STATUS gate requires for a non-published-record RECORD item.
+* §§1–5 are unchanged since my first pass apart from §0. None of my optional first-pass edits were applied; they were
+  optional, so nothing remains to verify there.
+
+### What I checked
+1. **Completeness of the reduction (§7).**
+   * By z84 Thm 1, every solution with least denominator x = sR (R prime, R > s, so R ∤ s) is x = FUV with the shell
+     test of (2). This holds for every prime p ≥ 5; the sign clause is not needed and is correctly dropped.
+   * Each of the five placements of R is covered:
+     * I with R in F, and II with R in U or V: the linear case (3).
+     * I with R in U: the quadratic case (4).
+     * I with R in V, and II with R in F: the fixed-j branch.
+   * Algebra re-derived:
+     * aR = jh − c and N(p) = ap + 4sc = j(4sh − a).
+     * p ≡ 4sR (mod j), so 4Fu²R² ≡ −1 gives j | p² + 4FV².
+     * τ₃(s) = L^{o(1)} assignments.
+2. **Exponents.**
+   * The high side gives L^{−I(β)}, with I = 1 − β + β log β, by the usual binomial expansion with Brun–Titchmarsh.
+   * The low side has weight t = β/2. It gives (X/s)L^{−3+2t}, and dividing by t^{βλ} gives L^{−1−J(β)}.
+   * Numerically: I = J = .0860713… at β = 1/log 2, equal to 1 − (1+log log 2)/log 2. At β = 3/2, I − .05 = .0582 and
+     J = .0685, so δ > .05 as §10 needs.
+   * The bound γ < 2 log 2 − 1 = I(2) is right. This is the Erdős–Ford multiplication-table constant.
+   * Plausibility check against the naive count: for fixed small (e,b) the number of (p, R) pairs is about
+     (X/L)·λ²/s per prime. These pairs are carried by p with ω(N(p)) ≈ λ/log 2. That is exactly the β = 1/log 2
+     imbalance, so the theorem does not contradict the mean.
+3. **Linear sieve (§8).**
+   * The three long-variable roots for w = j are c/j, c/j + a/(4s) and a/(4s). For w = h they are c/h,
+     4sc/(4sh − a) and 0. These are correct.
+   * The roots are distinct away from the excluded primes. The excluded set is primes dividing 2sac, j(4sc − aj) resp.
+     h(4sh − a); 4sc − aj ≠ 0 because c ≤ s and j > 4s².
+   * For t < 1, t^{ω(short)}·t^{ω(long∖short)} = t^Z. Dropping tests or using Y_W < Y only enlarges the weight, which is
+     the correct direction.
+   * Small W gives (X/s)L^{−2}, which is below (5) because t > 1/2. For W < 2^{λ²} the short sieve is empty and the
+     (log W)^{−(1−t)} factor is absorbed in L^{o(1)}.
+   * The dyadic sum Σ(log W)^{t−1} ≍ L^t is right.
+4. **Quadratic branch (§9).**
+   * Small j: gcd(j, 4s) = 1 is forced. Every prime of D divides 2s, so ρ(ℓ^r) = 1 + χ(ℓ). The coincidences in the p
+     coordinate are only at ℓ | D(j² + D). Σρ(j)t^{ω₀(j)}/j ≤ L^{t+o(1)} (Rankin, plus λ² above Y).
+   * Large j:
+     * H = [j p; p (p²+D)/j] has det D.
+     * The count of reduced forms is ≪ √D·L^{o(1)}, via Σ_{a≪√D} 2^{ω(a)}√gcd(a,D).
+     * After T = diag(√(X/K), √(K/X)) the trace is ≪ X.
+     * The overlaps at Ti: γ = T M T⁻¹ forces c = 0 and |b| ≪ X/K ≤ X^η. So the stated O(X^{4η}) overlaps and
+       O(X^{2η}) L² norm are generous.
+     * The 1/(4s) level-4s proportion via g ↦ g[1 n; 0 1] is exact when A' is a unit.
+   * Local counts:
+     * The single SL₂ orbit has ℓ(ℓ+χ) elements.
+     * B' = 0 and A' + B' = 0 give disjoint sets of ℓ − 1 elements each.
+     * The norm set has (1+χ)(2ℓ−1) elements and meets A' + B' = 0 in ≤ 2 points (C' = 0). Meets B' = 0 in none.
+     * Hence the mean 1 − [2 + 2(1−t)(1+χ)]/ℓ, giving L^{−2−2(1−t)} per band. O(L) bands give (5).
+   * Bonferroni with weights in [0,1] is valid: realize the weights as independent Bernoulli deletions and take
+     expectations. The truncation order and the X^{o(1)} modulus counts are right.
+5. **§10.**
+   * Failure of part 2 forces x = sR with s ∈ 𝒟 and R prime or 1.
+   * Σ_{s∈𝒟} s^{θ−1} = L^{o(1)} for θ < 1/max(B,2): the squarefull tail needs θ < 1/2, and the S-product is
+     exp(O(λ^{Bθ})).
+   * Three ranges:
+     * s ≤ L^{.05}: part 1.
+     * L^{.05} < s ≤ L^A: the crude bound times L^{−.05θ}.
+     * s > L^A: the z80 §1 transfer (X·|E|)^{1/2} log^{C/2}. I re-read its proof statement: it holds for any fixed set
+       of x over the whole dyadic range, which is how it is used here.
+   * Part 3: the R-weight α at the zero residue costs L^{α} in the local means. Dividing by α^{αλ} gives L^{h(α)}.
+     The high side is untouched. I re-checked the quantifier "every allocation satisfying the divisibility": the
+     negated event is the existence of one allocation, which is what is counted.
+6. **Exceptional characters.** Σχ(ℓ)/ℓ = o(λ) needs Siegel–Walfisz/Siegel (q ≤ L^{O(1)}), so the constants are
+   ineffective. The note's "PROVED rel." covers this; it may be worth one word ("ineffective").
+
+### Coverage limits
+I checked the T-conjugated spectral majorant (§9.2) and the Bonferroni/CRT error bookkeeping at the level of the z104
+§14.1 argument they extend (that argument already has an Opus review). I did not write out a full proof. There is no
+numerical check, since the statement is asymptotic. I did not search the external literature for priority. The
+conceptual source of the exponent is Erdős–Ford: Ford, *Annals* 2008, H(x,y,2y). I recommend citing it.
+
+### Recommended edits (SHOULD, not MUST)
+1. §0 Review line: replace "none (cross-review owed)" with this report:
+   * §§1–5: Opus `e16867c08`;
+   * §§6–11: this addendum.
+2. STATUS delta: add the rate and the dependencies, for example: "outside ≪X/(log X)^{1+c_B} primes,
+   c_B = .05/max(B,2) − o(1); PROVED rel. Selberg 3/16, Siegel–Walfisz (ineffective), Brun–Titchmarsh, z80 §1 transfer,
+   z104 §14.1". Keep the x/P⁺(x) > (log p)^γ clause with "almost all, γ < 2 log 2 − 1".
+3. Optionally relabel the §§1–5 finite pair as CERTIFIED (two engines), as in my first pass.
