@@ -1,6 +1,6 @@
 # z110 NOVA — independent hostile review (Astra)
 
-**REVISE the new §9 at `4c6b154bf`; ACCEPT through `a18e12761` for the scoped elementary results and finite OPC census (NULL/DATA).** Initial objections to §§1–8 below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
+**ACCEPT at `375e88d63` for the scoped elementary results (including §9) and finite OPC census (NULL/DATA).** Earlier objections below are historical and repaired. This is not a new pointwise ES theorem, a claim of priority, or a proof that the screened approaches cannot work.
 
 ## Pins and scope
 
@@ -15,6 +15,8 @@ All listed pins descend from `8167c131bedec33dc57edb4fbf51cd66a8fa12a5`; reviewe
 * `59c8d5f70b9d94c5e426d4bb0d7262d4c9890d5c` — ACCEPT. Only the §0 review line changed. The note, both scripts and three data files are otherwise identical to the accepted previous pin; cumulative changed paths and the first seven author commits checked.
 * `a18e127617a26c907caaaa0fc0d45dd3f90039cd` — ACCEPT. Checked the full eighth delta: §2 classical-covering corollary, §§4 and 8 wording and `scripts/z110_nova_check.py`. Replayed the latter at 300, including 1,281 proved-case instances and the non-𝔐 disjunction at primes `p≡1 (4)` below 20,000. `scripts/z110_nova_opc.py` and all data files unchanged.
 * `4c6b154bf782b22412a76389103358d9fd2c216c` — REVISE. New §9 and label, scope and replay references in `notes/z110/NOVA.md`; added `scripts/z110_nova_extra.py`. No other files changed. D and E check with positive factors; qualifications below.
+* `a7a5ec8033f42440e760c40c0c0db081575f6194` — ACCEPT. Rechecked §9, F3, labeling and scope fixes; only script change clarifies the tested ranges in the extra script's docstring.
+* `375e88d632cf96e9d4aab6c559b97c6f93980b1c` — ACCEPT. Final sentence of §9 narrowed to lane experience; no other change. Replayed this exact `scripts/z110_nova_extra.py 600` (same results). This covers the complete seven-path diff: one note, three scripts, three census files.
 
 ## Verification
 
@@ -66,3 +68,5 @@ The new proof supersedes the earlier calibration with `m=15` and the finite-only
 **Replays.** Ran the pinned extra script at 600. Independently counted sorted triples via divisors of `(nx)²` for each first denominator, verifying the dyadic assertions on all 49,788 solutions for odd `3≤n<600`, 32 for `4/131` and zero for `8/131`. Rebuilt greedy steps by floor division and checked exclusion of `7 mod 8` divisors at all 267 primes in the stated range. For E enumerated `n²` in `[DU²+1,D(U²+1)]`, `D=p+g²`, with `c=n²−DU²` dividing `D` and `n`; conversely iterated divisors of `1+4f²p`, recovering `U=gcd(odd_part(f),A−1)` since all odd powers in `F` must divide `A+1`. The independent C++ counts agree: 1,135 forward (`p<2000, g<40, U<400`) and 199 converse (`p<300, f<60`, unordered factor pairs) for `p≡1 (4)`. Separately the other odd primes, including 3, give 2,092 and 238. The original script tests only `p≡1 (4)` here.
 
 **Requested qualifications.** Update F3 for D on composite odds; clarify E positivity and the script range. In the four-criterion assessment the target is `−p`, not `−1`, in I.b and I.d, with totals `1` and `p²`; II.d has total `1`. A trivial-factorization objection applies to a model using only total class, not arbitrary forcing. Restrict any common-core necessity to `p≡1 (4)`, nonsquare radicand and specified Pell order; e.g. `p=7,g=1,b=1,d=2` uses an even power in `ℤ[√2]`. No global no-go follows.
+
+**Resolution at a7a5ec803 and 375e88d63.** Positive factors, halving, integrality, F3 and test scopes corrected. The four totals/targets now match `GEOM_LATTICE.md` Thm 1; I read the assessment as a formal total-residue argument for admissible unit classes, not an assertion that the actual integer can be prime. The common-core and extremal claims are now limited to attempted searches. Lemmas D and E give no operation that converts the relaxed identities to ordinary ES.
