@@ -1,5 +1,7 @@
 # z110 RISE — independent hostile review (Astra)
 
+**R8: lift congruences check for positive representatives; R6 logic issue pending** at `a076253a02d8b07fbc03c895b0ff32701823d488`.
+
 **R7: finite correction ACCEPT; R6 logic issue pending** at `5fed7dc37c0a1bcf9cba6bf7df1820532832e718`.
 
 **R6: REVISE a logic claim** at `59ea3259d2c6f9c990425d5909ae3ed85c541857`; R5 method correction also pending. The main Γ′, (E), (SR) and twist implications do not need the disputed principle.
@@ -83,3 +85,7 @@ Base and R5 ancestry, `diff --check` and the one-line note delta verified (actua
 ## R7
 
 Verified base and R6 ancestry, `diff --check` and all changes (`RISE.md`, `z110_rise_twosq.py`, `twosq_lt3000.txt`). The new mode 3 ranges over **every** divisor of `−ac` as the new a; redundant neighbors do not affect the minimum predicate. All three author programs byte-replayed at this exact pin, all four local-minimum counts and the 195/211 population agree with R5's independent full scan. Inversion is accounted for in the text. R5's discrepancy is resolved. R6's `.ready` parent reference is corrected; the two leastness passages are unchanged.
+
+## R8
+
+Checked base and R7 ancestry, whitespace and the only addition (lift test, §2). For positive odd a representing a nonzero nonsquare mod P, `(P,a)=1`; if `Pm′=s′²+a` and `m′≡−P (4a)` then `(s′/P)²≡−1 (a)`, so `a≡1 (4)` by the binary criterion. But `s′²+a≡−P²≡3 (4)` forces s′ even and `a≡3 (4)`. This rejects the specified direct modulus. I requested positivity also for d (`a=−1,s′=1` otherwise gives `m′=0`), and qualification of the claim about *proper* divisors (m′ itself is one): failure of the full-quotient test is not a theorem ruling out other divisor choices. The R6 objections to use of `LU₁` still apply.
