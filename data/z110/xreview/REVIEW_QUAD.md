@@ -7,14 +7,51 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 6 | `20d55a6db10bf2255ae765f1823499429367b81b` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 5: §0, §7 widened to every `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{49/20}`, §8 prime input from Chang Cor. 11 instead of GRH; no scripts or data) | **ACCEPT-WITH-ONE-FIX (c1, citation hygiene)**: §§1–9 PROVED rel. z79/z84/z83 inputs, ordinary ANT/CFT and Chang Cor. 11 (+ Wilmers for the §9 prime); no GRH, no Leopoldt |
+| 5 | `53a3179a4979548e45bbed27cc0f891eb7c0fcba` | §0-only relabel over pin 4 (Result/Label split, second report pointer, exact prime input) | **ACCEPT** (no mathematical change; statements accurate) |
 | 4 | `bc10ec3a3a75831741cdb50b3dd9b6e0c8cbc7d3` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 3: §0, clarifications t1/t3/t4 in §§6,8, new §9; no scripts or data) | **ACCEPT**: §9 nonstandard-prime corollary PROVED rel. also Wilmers' PA-initial-segment theorem (as reported by D'Aquino 1997) and GRH via §8; §9 power-class version PROVED rel. §§4–7 (no GRH) |
 | 3 | `b7ef80100653fe63ff8df67a9ba9fcbff01671cf` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 2: §0, new §6 tower lemma, new §8; §§1–5,7 unchanged; no scripts or data) | **ACCEPT**: §§1–8 PROVED rel. stated inputs **including Dirichlet GRH** (used for one ordinary prime in §8); no Leopoldt hypothesis remains. Remarks t1–t4, none blocking |
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all four. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all six. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pins 5–6 (`53a3179a4`, `20d55a6db`) — relabel, wider Stepanov range, GRH removed
+
+* **Pin 5** changes §0 only. Checked: the split "§§2–7 and the §9 window implication need no prime-distribution input; §8
+  and the §9 nonstandard prime do" is accurate; second report pointer added (I have not read `REVIEW_QUAD2.md`; my verdicts
+  on pins 1–6 were formed independently of it).
+* **Pin 6, §7 (restated).** For all large `N = 2^r` and **every** prime `ℓ ≡ −1 (2N)` with `ℓ ≤ N^{49/20}`: for every
+  `w ∈ 𝔽_ℓ^×` some root x of `X^N = w` has `1−x` zero or of even order. Re-derived every inequality for the new range with
+  `M = (ℓ+1)/N`:
+  * `M < N/3`: `f(u) ∈ μ_M` for N distinct u, while each fibre of `f(X) = (X−v)/(X(1−vX))` has at most two points
+    (`cvX² + (1−c)X − v` is not identically zero as `v ≠ 0`); so `N ≤ 2M < 2N/3`, impossible. ✓
+  * `N/3 ≤ M ≤ 2N^{29/20}`: with `A = D = ⌊√N⌋`, `B = ⌊D/5⌋`, `C = ⌊DN/(10M)⌋ ≫ N^{1/20}`: `ABC > D(A+D)` (needs
+    `BC > 2D`, true once `C ≥ 11`); `AB ≤ N/5 < N/3 ≤ M`; `A < N`; `A+BN ≤ √N + N^{3/2}/5 < N²/3 − 1 ≤ ℓ`; `D < ℓ`;
+    degree `≤ A + BN + 2CM ≤ A + 2DN/5 < DN`. The rest of the Stepanov argument is unchanged from pin 2 (checked there). ✓
+    ("Sufficiently large" is roughly `N ≳ 2^{160}`; no effective onset is claimed or needed.)
+* **Pin 6, §8 prime input.** Local source `sources/lit2026/chang-short-character-sums-composite-moduli.txt` read at the cited
+  lines: Corollary 11 states "Assume q satisfies that log p = o(log q) for any p|q. If (a,q)=1, then there is a prime
+  P ≡ a (mod q) such that P < q^{12/5+o(1)}" — quoted accurately; the earlier internal audit
+  (`reviews/pointwise-size-step1-review.md` §C) confirms Siegel zeros are handled inside the corollary. With `a ≡ −1` this
+  gives `ℓ ≡ −1 (2N)`, `ℓ < N^{12/5+o(1)} ≤ N^{49/20}`; `ℓ ≥ 2N−1 > M` (the fixed support bound) for large N. ✓
+  **c1 (SHOULD-FIX, citation hygiene).** For the bare modulus `q = 2N = 2^{r+1}` the radical is `q' = 2` and the middle
+  term of Chang's Theorem 10, `log log q' / (log q' · log 2K)`, is **negative**, so the corollary's own proof (which goes
+  through Theorem 10) is degenerate exactly there, although the corollary's literal hypothesis is satisfied. The note's
+  "padded alternative" — modulus `2N·∏_{3≤p≤√log N} p = N^{1+o(1)}`, residue `≡ −1` — has `log q' ≍ √log N → ∞`,
+  `θ log q ≫ (log N)^{1/10}`, and sits well inside the regime the earlier audit called safe. Make the **padded modulus
+  the primary citation** and demote `q = 2N` to a remark (or cite the classical prime-power-modulus results for it, marked
+  as recalled/unverified offline). This affects wording only: with the padded modulus the input is exactly a quoted theorem.
+* §9 is unchanged in text; its "window of §7" is now the wider range, and its nonstandard-prime corollary inherits Chang
+  instead of GRH. Checked that both statements remain correct under the new §7.
+
+**Verdict on pins 5–6: ACCEPT** (c1 to be folded into the next pin). Labels: §§2–7 and the §9 power-class test PROVED rel.
+z79 Bézout, z84 LLL and ordinary algebraic number theory / class field theory; §8 and the §9 nonstandard prime PROVED rel.
+additionally z83 §10 (U only; not needed in IE₁), Chang Cor. 11 and (for the prime) Wilmers as reported by D'Aquino. No
+GRH, no Leopoldt. Scope caveats as in pin 3: nothing here decides ES, `IE₁ ⊢ ES`, or the existence of nonresidues at every
+odd prime; priority unchecked.
 
 ## Pin 4 (`bc10ec3a3`) — §9 and clarifications
 
