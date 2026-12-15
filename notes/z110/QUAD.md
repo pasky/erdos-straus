@@ -3,13 +3,13 @@
 ## 0. Checkpoint
 
 Result: At an all-squares odd prime P in U, P−1 has infinite dyadic divisibility and a divisor >1 coprime to any prescribed ordinary integer; in Smith's dyadic split both factors are infinite, and in IE₁ the odd factor has an infinite prime divisor.
-Label: PROVED rel. z79 `IE1_BASE` §4 Bézout, z84 `IE1_ALGO` §4 LLL in U, z83 `IE1_DECIDER` §10 conservation and the ordinary inputs below. §§2–7 (including dyadic infinitude) and §9's window implication need no GRH. §8 (odd factor, coprime divisor) and the §9 nonstandard prime use also Lean-checked Dirichlet GRH (unrefereed), the latter also Wilmers. No Leopoldt assumption.
+Label: PROVED rel. z79 `IE1_BASE` §4 Bézout, z84 `IE1_ALGO` §4 LLL in U, z83 `IE1_DECIDER` §10 conservation and the ordinary inputs below. §8 (odd factor, coprime divisor) and the §9 nonstandard prime use also Chang Corollary 11, the latter also Wilmers. No GRH or Leopoldt assumption.
 Scope: Signed discretely ordered rings satisfying U; a fixed-order answer to the fourth/eighth-root questions of Smith (1993), not nonresidue existence for arbitrary odd primes, not either ES decision, not a single assertion with variable cyclotomic order. No priority claim.
 Review: cross-model reports `data/z110/xreview/REVIEW_QUAD.md`, `data/z110/xreview/REVIEW_QUAD2.md` (coverage per report; second review through §8).
 Triage: RECORD candidate (logic); priority unchecked, no record claim outside the repository.
-STATUS delta: proposed §2 item 4 — For each fixed m≥3, U proves n|Φ_m(z), (n,m)=1, n>0 ⇒ n≡1 mod m. At a hypothetical odd all-squares prime P, if P−1=ab with a odd and b dyadic then b is infinite (no GRH); a is infinite too (rel. also ordinary class field theory, Kummer theory and Lean-checked Dirichlet GRH, unrefereed), and in IE₁ has a nonstandard prime divisor (rel. also Wilmers).
+STATUS delta: proposed §2 item 4 — For each fixed m≥3, U proves n|Φ_m(z), (n,m)=1, n>0 ⇒ n≡1 mod m. At a hypothetical odd all-squares prime P, if P−1=ab with a odd and b dyadic then b is infinite; a is infinite too (rel. also ordinary class field theory, Kummer theory and Chang Corollary 11), and in IE₁ has a nonstandard prime divisor (rel. also Wilmers).
 
-Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and the comparison of theories; `notes/z79/IE1_BASE.md` §4 and `notes/z84/IE1_ALGO.md` §§4–4.1 for Bézout, division and LLL. Compare the passage to ordinary integral lattices in `notes/z109/MODEL.md` §2. Here the determinant need **not** be standard. The ordinary algebra used below includes irreducibility of cyclotomic polynomials, Galois correspondence, Smith normal form and lying over for integral extensions. §§5–8 also use ordinary Dedekind ideal theory, ray class field theory, Dirichlet's unit theorem, elementary Kummer theory, the local tame inertia relation and (only to produce ordinary auxiliary primes in §8) the classical prime number theorem in progressions under Dirichlet GRH (external unrefereed Lean check as reported in `notes/z84/LIT_SCOUT.md` §2). The exact prime input sufficing in §8 is: for arbitrarily large ordinary `N=2^r` some prime `ℓ≡−1 mod 2N` belongs to `[N^{9/4},2N^{9/4}]`. No nonstandard prime counting. Thanks to the director for independently highlighting norm coherence of the unit corrections. §6 replaces a single-field 2-Leopoldt hypothesis by a direct argument in a tower. No general Leopoldt theorem is claimed or invoked.
+Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and the comparison of theories; `notes/z79/IE1_BASE.md` §4 and `notes/z84/IE1_ALGO.md` §§4–4.1 for Bézout, division and LLL. Compare the passage to ordinary integral lattices in `notes/z109/MODEL.md` §2. Here the determinant need **not** be standard. The ordinary algebra used below includes irreducibility of cyclotomic polynomials, Galois correspondence, Smith normal form and lying over for integral extensions. §§5–8 also use ordinary Dedekind ideal theory, ray class field theory, Dirichlet's unit theorem, elementary Kummer theory, the local tame inertia relation and (only to produce ordinary auxiliary primes in §8) Chang's ordinary least-prime bound cited there. The exact prime input sufficing in §8 is: for arbitrarily large ordinary `N=2^r` some prime `ℓ≡−1 mod 2N` satisfies `ℓ≤N^{49/20}`. No nonstandard prime counting. Thanks to the director for independently highlighting norm coherence of the unit corrections and pointing out the Chang substitution. §6 replaces a single-field 2-Leopoldt hypothesis by a direct argument in a tower. No general Leopoldt theorem is claimed or invoked.
 
 **Screen (`FRONTIER.md` §4, `data/z58/screens/`).** This is a §4.18 attack via *necessary* conditions at one prime. Neither a positivity proof by reciprocity (§4.9) nor an ordinary-input adversary is being used.
 
@@ -172,7 +172,7 @@ The image of `g↦(c_m(g),χ(g)^{m+1})` in the affine group `ℤ₂⋊ℤ₂×` 
 **Lemma.** For all sufficiently large ordinary `N=2^r`, let ℓ be a prime with
 
 ```
-               ℓ≡−1 (2N),     N^{9/4} ≤ ℓ ≤ 2N^{9/4}.
+               ℓ≡−1 (2N),     ℓ ≤ N^{49/20}.
 ```
 
 For **every** `w∈𝔽_ℓ×`, some root x of `X^N=w` in `𝔽_{ℓ²}` has `1−x` zero or of even multiplicative order.
@@ -183,15 +183,15 @@ For **every** `w∈𝔽_ℓ×`, some root x of `X^N=w` in `𝔽_{ℓ²}` has `1�
       f(u)=(1−vu)^{ℓ−1}=(u−v)/(u(1−vu)),     f(u)^M=1,   M=(ℓ+1)/N.
 ```
 
-Indeed `u^ℓ=u⁻¹` and the odd part of `ℓ+1` divides M. None of the u are poles or zeros of f. If `v=±1`, the function simplifies to `±1/u`; the values cannot all have odd order since ratios include an element of order N. So assume `v²≠1`.
+Indeed `u^ℓ=u⁻¹` and the odd part of `ℓ+1` divides M. None of the u are poles or zeros of f. If `v=±1`, the function simplifies to `±1/u`; the values cannot all have odd order since ratios include an element of order N. So assume `v²≠1`. If `M<N/3`, the N inputs u must map to at most M values; each fibre has size at most two by the nonconstant quadratic rational formula (clear the denominator). This is already impossible.
 
-Here are the Stepanov details. Use ordinary integer parameters
+Here are the Stepanov details for `M≥N/3`. Use ordinary integer parameters
 
 ```
           D=A=⌊√N⌋,       B=⌊D/5⌋,       C=⌊DN/(10M)⌋.
 ```
 
-Since `M≍N^{5/4}`, for large N we have `ABC>D(A+D)`, `AB≤M`, `A<N`, `A+BN<ℓ`, `D<ℓ` and `A+BN+2CM<DN`. Over `𝔽_{ℓ²}` seek
+Here `N/3≤M≤2N^{29/20}`, so `C≫N^{1/20}` and `ℓ=MN−1≫N²`. Thus for large N we have `ABC>D(A+D)`, `AB≤N/5<M`, `A<N`, `A+BN<ℓ`, `D<ℓ` and `A+BN+2CM≤A+2DN/5<DN`. Over `𝔽_{ℓ²}` seek
 
 ```
              Q(X) = Σ_{i<A,j<B,k<C} c_{ijk} X^{i+jN} f(X)^{kM}
@@ -229,7 +229,7 @@ For each `r≥1` the ordinary polynomial `X^N+a_r` must be irreducible over ℚ.
 
 These are balanced since all conjugates of `A_r` have the same ordinary nonzero absolute value. They are 1 at every ordinary dyadic precision. Relative norms to the preceding fields take `α_{r+1}` to `α_r` by multiplying the two signs. Thus §6 applies.
 
-Now for sufficiently large ordinary `N=2^r` choose ℓ as in §7, `ℓ>M`. This uses the classical Dirichlet GRH bound `ψ(X;2N,−1)=X/φ(2N)+O(√X log²(2NX))` at the two endpoints, subtracting also `O(√X log² X)` for prime powers. Only ordinary inputs occur. Then `ℓ∤P−1` by the supposed failure. Every root y of `X^N=−a_r` in the algebraic closure of `𝔽_ℓ` is the image of `A_r` under a map from `O_{F_r}` (start on `ℤ[A_r]`, then use lying over). These N roots are distinct since `ℓ∤N a_r`. By §6 **all** `1−y s_r` have odd order. But `y s_r` ranges over the roots of `X^N=1−P` modulo ℓ, a nonzero right side. This contradicts §7.
+Now take sufficiently large ordinary `N=2^r`. Chang, *Short character sums for composite moduli*, Corollary 11 (`sources/lit2026/chang-short-character-sums-composite-moduli.txt:162–164,3258ff`; internal source audit `reviews/pointwise-size-step1-review.md:442–477`) gives a prime `ℓ≡−1 mod 2N` with `ℓ<(2N)^{12/5+o(1)}≤N^{49/20}`. Indeed `−1` is a unit and the only prime factor of `2N` is 2, with `log 2=o(log(2N))`; the corollary imposes no squarefreeness or exceptional-zero exclusion. This cites the corollary, not a reconstruction from the individual zero-free regions. The same application can use modulus `2N` times the odd primes up to `√log N`, still `N^{1+o(1)}` with growing radical and the same smoothness condition. No effective onset is claimed. Thus §7 applies, and `ℓ≥2N−1>M` for large N (here M is the **fixed support bound** of §8, not §7's quotient), so `ℓ∤P−1` by the supposed failure. Every root y of `X^N=−a_r` in the algebraic closure of `𝔽_ℓ` is the image of `A_r` under a map from `O_{F_r}` (start on `ℤ[A_r]`, then use lying over). These N roots are distinct since `ℓ∤N a_r`. By §6 **all** `1−y s_r` have odd order. But `y s_r` ranges over the roots of `X^N=1−P` modulo ℓ, a nonzero right side. This contradicts §7.
 
 **Scope.** The divisor theorem gives a U consequence for each fixed ordinary M by completeness, with the all-squares hypothesis retained, not an assertion that the resulting sentence is `∀E₁`. It does not supply a nonstandard prime divisor in U, exclude two infinite factors, or show existence of a dyadic split in every U-model. The fields and ranks are ordinary at each invocation of LLL. Norm coherence, the inverse limit and the moment argument are **external**, not encoded sequences in the arithmetic. Neither ES nor unrestricted nonsquare existence has been deduced.
 
