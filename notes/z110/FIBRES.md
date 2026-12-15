@@ -1,0 +1,82 @@
+# What all the other primes can see
+
+## 0. Result
+
+Result: At a hypothetical all-squares prime P of a U-model, every finite étale 2-cover off 2P has 2-divisible Picard group. At every other odd prime q with two unit squareclasses and a detected negative sign, the **whole** decomposition image is conjugate into the dyadic image. Label: PROVED rel. the inputs below, independent audit pending.
+Scope: External structure of arbitrary such models; includes every ordinary odd prime, and in particular any other odd prime with two unit squareclasses and ES(q). No countermodel, no unconditional assertion about all nonstandard prime spectra, no ES decision.
+Review: cross-model, `data/z110/xreview/REVIEW_FIBRES.md` (coverage there).
+Triage: BARRIER-BROAD (logic, extends the moving-prime test of QUAD)
+STATUS delta: Logic §2 item 4, compressed with QUAD: the all-squares route would make P a `2^r`-th power at every other odd prime with two unit squareclasses and an ES answer, for every ordinary r.
+
+**Inputs and conventions.** Use `notes/z110/QUAD.md` at `fb32767b7` §§3–4,10–11 (all-squares hypothesis, local convention and pole filling, free pro-2 Galois group and dyadic image) and `notes/z110/BRAUER.md` at `03abc1e43` §§1–5,7 (division corner, finite-pole descent, coherent sign). In particular we use their U-inputs, including z79 Bézout and (Sep) and z84 Gram LLL. No dependence on QUAD's analytic prime supply. The motivation is its §§12–13 proof for one quadratic order and one dihedral quotient. We need neither the explicit ideal square root there nor an a priori local–global principle for any of the new number fields.
+
+Classical external inputs: étale fundamental groups, Kummer and finite étale descent, Gabber's theorem `Br=Br′` for affine schemes (torsion cohomological Brauer group), Merkurjev's generation of 2-torsion in the Brauer group of a field of characteristic different from 2 by quaternion symbols, ordinary real and local field theory, continuous cohomology and the open subgroup theorem for pro-2 free products. All cohomology comparisons are external; we give the specific comparison argument. No priority claim or computation.
+
+| Screen (`FRONTIER.md` §4, `data/z58/screens/`) | Check |
+|---|---|
+| F1 odd squares | P is a prime element, not merely a parameter admitting positive Jacobi signs. |
+| F2 numerator 8 | No solution law or C-even claim. No implication for 131 and 241 with numerator 8. |
+| F3 composites | The test at q needs a prime element as well; no deployment at composite zeros. |
+| F4 restricted zeros | ES(q) is a sufficient **input** at another prime, not a conclusion or a restricted-line assertion. |
+
+This targets the model test §4.18. Even complete invisibility of a tower on ordinary fibres is not a contradiction in this setting.
+
+## 1. Statement
+
+Fix a signed U-model R and an odd positive prime P in it at which every unit is a square. Let `K=Frac R`, `A=R[1/(2P)]`, `X=Spec A`. From QUAD, with the indicated base points up to conjugacy,
+
+```
+    G=π₁(X)(2) = C₂ * ℤ₂ * ℤ₂,       H=im(Gal(ℚ₂bar/ℚ₂)) = C₂ * ℤ₂
+```
+
+where `(2)` on the fundamental group denotes maximal pro-2 quotient, H consists of the first two factors, and the first factor is conjugate to the one from the given ordering. The last generator comes from P-inertia. A **2-cover** here means a connected finite étale cover corresponding to an open subgroup of G, i.e. with a Galois closure of 2-power degree; it need not itself be Galois.
+
+For an odd prime element `q≠P` write `k=R/qR`. Its decomposition image D is the image in G from `Spec k→X`. Say q has a **detected negative sign** if in an expansion constructed in BRAUER §§3–4 there is an a with `J(a,q)=−1`. This holds for every ordinary odd prime. It holds if `q≢1 (8)` by supplements, and also whenever ES(q) holds by z109 MODEL §5 and BRAUER §5 (at `q≡3 (4)` use `−1`). This is **not** automatic from having a nonsquare.
+
+**Theorem.**
+
+1. On every 2-cover `Y=Spec B` of X, `Pic(B)/2=0`.
+2. If `|k^×/k^{×2}|=2` and q has a detected negative sign, then `D⊆gHg⁻¹` for some g in G. In particular every ordinary odd Frobenius lies in a conjugate of H, simultaneously as a statement in the full group, not just in any one finite quotient.
+3. Thus any 2-cover having a point on the `ℚ₂` specialization has a k-point over q as in 2. In particular, P is a `2^r`-th power modulo q for **every** ordinary r. If additionally `q|P+1`, then `q≡1 (2^r)` for every ordinary r.
+
+## 2. Étale cohomology on the whole tower
+
+First, `H²_et(X,𝔽₂)` is detected by the given real closure. Indeed by Kummer this is `Br(A)[2]` since `Pic A=0` (Bézout) and by Gabber, with 2 invertible on X. There is one extra point compared to the group-cohomology argument in QUAD §11: a priori an arbitrary Azumaya algebra need not have been split by a 2-cover. But its specialization at `H_P` in the convention of QUAD §10 has zero Brauer class. In this complete DVR field the square classes are generated by the uniformizer, and `−1` is a square, by Hensel and the residue hypothesis. Thus **every** quaternion symbol is zero there, and Merkurjev gives the assertion for all 2-torsion. Fill P by QUAD §10. As in §11 there, the class then extends over `R[1/2]` by the local patching of BRAUER §7, and comes from a rational algebra, unramified at every odd ordinary prime. If the real class vanishes then the rational class is zero by ordinary reciprocity. Generic injectivity finishes the argument.
+
+For each finite G-module M over `𝔽₂`, the natural comparison (continuous group cohomology to étale cohomology with the associated locally constant sheaf) is an isomorphism through degree two. In degrees zero and one this follows from invariants and torsors: an affine M-action with linear part through a finite 2-group again factors through a finite 2-group, since the translation kernel is a 2-group. For trivial `M=𝔽₂` the degree-two map is an isomorphism: on each side restriction to the real closure is injective by QUAD §11 and the previous paragraph, and the square of the character of `−1` gives the nonzero class on both sides. Moreover the degree-three comparison on this trivial module is **injective**. Indeed restriction to the first `C₂` detects group cohomology in degrees ≥2 by the cohomology of a free pro-2 product (the two free pro-2 factors have cohomological dimension one); this same restriction factors through the comparison by naturality.
+
+Now any nonzero M has a trivial one-dimensional submodule, by the finite 2-group action. Apply the two long exact sequences to that submodule and its quotient. In the five successive terms starting with degree one of the quotient and ending with degree three of the trivial submodule, induction on dimension and the preceding facts give the degree-two isomorphism for M. This uses only the trivial-coefficient degree-three injection, not any assertion of asphericity in general.
+
+Apply this comparison to the permutation module of a 2-cover Y with open subgroup U′. By finite étale pushforward (exact) and Shapiro,
+
+```
+                  H²_et(Y,𝔽₂) = H²(U′,𝔽₂).
+```
+
+The latter is detected on the conjugates of the real `C₂` contained in U′ by the open-subgroup pro-2 Kurosh theorem as in QUAD §11. Each is realized by a lift of the real point to Y: a fixed coset is exactly such a lift, and restriction agrees with evaluation there by the naturality of Shapiro (equivalently, take the component at the fixed point in the permutation module). But the Kummer injection of `Pic(B)/2` restricts to zero on every such field. This proves part 1, including for X itself. In particular no class group finiteness or Dedekind-domain factorization is being assumed for B.
+
+## 3. Isolating one prime of a cover
+
+Assume the hypotheses on q in part 2. Consider a 2-cover Y with a **k-rational point** over q and a quadratic étale character ψ on Y coming from a character of the corresponding open subgroup U′ of G. Suppose it splits at every point of the `ℚ₂` specialization (over the corresponding finite extensions of `ℚ₂`). We claim that ψ must vanish at the specified k-point.
+
+Let λ be the corresponding maximal ideal in B. It is an invertible ideal: the fibre algebra mod q is finite étale over k, hence a product of fields; lift the idempotent zero at the specified factor and one at all others, and use it together with q to generate λ. Locally at λ this ideal is generated by q, and elsewhere it is the unit ideal. The algebra B is normal and a domain by finite étale base change from a normal domain and connectedness. By part 1 write `λ=(β)J²` for a nonzero generic element β and an invertible fractional ideal J. Corestrict the cyclic algebra `(ψ,β)` to K to form a class C of order dividing 2.
+
+Here are the local checks. At any maximal of A, J becomes principal over the semilocal algebra above the localization. Multiplying β by the square of a generator of J makes it a local generator of λ without changing the cyclic algebra. Away from q the parameter is therefore a unit and the class extends to the local ring by finite étale corestriction of the Azumaya algebra. This works also after pullback to the punctured valuation rings `W=R_(t)[1/t]` at `t=2,P` of QUAD §10 (the other inverted prime and q are units). At 2 the specialized class vanishes by the hypothesis on ψ; at P it vanishes by the squareclass argument of §2. Thus both poles fill. At the real closure every factor is complex or is a lift of the given real embedding. On a real lift the character vanishes: the corresponding conjugate of the first `C₂` is contained in the corresponding conjugate of H, and splitting on the dyadic fibre kills the restrictions to the intersections with **all** conjugates of H. Indeed over `ℚ₂` the orbits of H on cosets label the field factors; the local subgroup of the absolute dyadic group maps onto the stabilizer in H. This proves the claimed vanishing at every real lift and hence real splitting of C.
+
+At q the same local generator calculation over `R_(q)` specializes to the completed DVR field `H_q`. The chosen factor has degree one (its residue field is k); the other factors are unramified field extensions. The parameter has valuation 1 on the chosen one and 0 on all others. Consequently if ψ is nontrivial at that k-point, the residue of C is the unique nontrivial quadratic character of k, by the usual residue formula for unramified cyclic algebras and compatibility of corestriction with unramified classes. This specialization is taken on an extension of C to the punctured ring as in QUAD §13.
+
+Take a with `J(a,q)=−1`, using the relevant expansion. Then a is a unit nonsquare at q. Subtract the quaternion `(a,q)` from C locally. The difference has zero residue at `H_q`, so its specialization is unramified, coming from `Br(k)[2]` by the complete DVR residue theorem (residue characteristic not 2). Any such class lifts to `R_(q)`: write the residue class as a finite sum of quaternion symbols by Merkurjev and lift the unit entries. The lift has the prescribed unramified specialization. After subtracting it the local class splits on `H_q`, so it extends across q by the pole-filling argument. In the quotient of BRAUER §3 this proves
+
+```
+                  [C] = [(a,q)]_{V(q)}.
+```
+
+Indeed `V(q)` consists of that one maximal and C extends at all the others, by the local extensions just exhibited. The left side has functional value 0 by real splitting, while the right side has value 1 by the detected sign. This contradiction proves the claim. It is essential not to replace the detected sign by a mere nonsquare or to identify the original local ring with a DVR.
+
+## 4. A single conjugate, not one per test
+
+By Kummer and the two squareclasses, the absolute Galois group of k has procyclic maximal pro-2 quotient (Frattini rank one). Write `D=⟨g⟩` topologically. If g does not belong to the union of the conjugates of H, this compact union misses g already in some finite 2-quotient Q of G. In Q take the cyclic subgroup generated by the image of g. Its unique character nonzero on that generator kills its intersections with every conjugate of the image of H: an odd power would generate the entire cyclic subgroup. Pull back the cyclic subgroup and the character to U′ and ψ. Thus the corresponding 2-cover has a k-point at the identity coset because D is contained in U′. Its character splits over the dyadic specialization at all points, by the stabilizer description of §3, but takes value 1 on g at the chosen k-point. This contradicts §3. Hence D is contained in one conjugate of H.
+
+A dyadic point is a fixed coset for H, giving a fixed coset for D, hence a k-point. For `m=2^r` the equation `T^m=P` gives a finite étale cover of X whose Galois closure has 2-power degree (adjoin m-th roots of unity and then an m-th root). Take the component containing the dyadic point `T=1`, which exists because `P≡1` at every ordinary dyadic precision by QUAD §3 applied to the roots of unity supplied at P. Thus P has an m-th root modulo q. If `q|P+1` this is an m-th root of `−1`, so QUAD §3 with `2m` gives the last assertion (or the parity assertion for `m=1`).
+
+**Limit.** This forces all the indicated decomposition images into the same *kind* of subgroup, not density of ordinary Frobenius, and not that all residue fields are finite or have two squareclasses. It does not show that the unused free factor from P is impossible. A contradiction would follow from a suitable generation or detection result using precisely these fibres and a quotient killing H but not that factor. No such result is assumed.
