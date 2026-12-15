@@ -19,6 +19,7 @@ def split3(k):
 
 def audit(p, exe):
     rows = []
+    miss_labels = []
     W = 0
     for line in subprocess.check_output([exe, str(p)]).splitlines():
         x, y, d, n = map(int, line.split())
@@ -47,7 +48,10 @@ def audit(p, exe):
         else:
             assert min(a, b, H, K, D) > 0 and h <= (n+2)//3
             assert 4*x*y*D >= n*p*H and min(A, B) < n*t
+            miss_labels.extend((r, s))
         rows.append((y, w, paid, max(A, B), Fraction(min(A, B), t), T, n, d))
+    if p == 51769:
+        assert len(set(miss_labels)) == len(miss_labels)
     overlap = []
     for i, (_, _, _, Y, w2, _, _, _) in enumerate(rows, 1):
         if max(z[1] for z in rows if z[0] <= Y) == w2:
@@ -60,6 +64,38 @@ def audit(p, exe):
         print('charges before first payment:', [z[6] for z in rows[:paid[0]-1]])
 
 
+def triangle():
+    p = 1790209
+    assert p % 840 in (1, 121, 169, 289, 361, 529)
+    assert all(p % i for i in range(2, 1340))
+    W, charges = 0, []
+    for y in range(2, 27):
+        rows = []
+        for x in range(1, y):
+            if pow(x*y, (p-1)//2, p) != p-1:
+                continue
+            d = p*(x+y)//(4*x*y)+1
+            n = 4*d*x*y-p*(x+y)
+            rows.append((Fraction(x, n), x, d, n))
+        if not rows or max(rows)[0] <= W:
+            continue
+        W, x, d, n = max(rows)
+        a, b = (-d*x*pow(p, -1, n)) % n, (-d*y*pow(p, -1, n)) % n
+        B, A = (d*x+a*p)//n, (d*y+b*p)//n
+        r, s = (4*x*A-1)//p, (4*y*B-1)//p
+        K = d*r*s-A*s-B*r
+        T = 4*((x*s+y*r+r*s-1)//(r*s))*K-2-4*(a+b)
+        print('triangle', p, x, y, d, n, r, s, K, T)
+        if y <= 20 and K % 3 == 0:
+            assert d % 3 == 0 and T == -2
+            assert (A*s+B*r) % 3 == 0 and gcd(3, A*B*r*s) == 1
+            charges.append(Fraction(A*s, B*r))
+    q, u, v = charges
+    assert u*v/q == Fraction(20, 13)
+    assert (31*p+1) % (4*5*26) == 0
+
+
 if __name__ == '__main__':
+    triangle()
     for prime in (1129, 1801, 2521, 3361, 9601, 29761, 51769, 67369, 695689, 28743961):
         audit(prime, sys.argv[1])

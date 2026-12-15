@@ -1,7 +1,8 @@
 ## §0
-Result: At a fixed large hard prime, a small-charge unpaid fresh maximum has its reciprocal dual strictly beaten before the dual budget, with a power margin; this uses a two-window lower bound on the actual fresh path and an exact quadratic law for the two defects. Label: PROVED (path bound relative to Burgess; terminal corollary also relative to Dirichlet GRH); EVIDENCE (finite tests).
-Scope: Unwrapped reciprocal dual defined in §1. Neither a proof that a dual is supported nor a universal exit. Not ES or a bound on first payment.
-Review: none
+Result: At a fixed large hard prime, a small-charge unpaid fresh maximum has its reciprocal dual strictly beaten before the dual budget, with a power margin; this uses a two-window lower bound on the actual fresh path and an exact quadratic law for the two defects. Label: PROVED (path bound relative to Burgess; full terminal corollary also relative to Dirichlet GRH); CERTIFIED (§5, ten inputs, two independent engines).
+Result (R2): Jointly multiplying reciprocal charges at a common unit level forces exact inverse-label balance in the §7 budgets; three actual fresh misses can balance, fail at the common level, but force a paid fresh row by refactoring at a repeated label. Label: PROVED (balance rel. integer abc as in §7; family rel. Dirichlet); EVIDENCE (triangle replay, author only).
+Scope: Unwrapped reciprocal dual defined in §1; §§6–8 concern whole ratios unless explicitly split, not all donor moves. Neither a proof that a dual is supported nor a universal exit. Not ES or a bound on first payment.
+Review: cross-model §§1–5 at `a3be1fc8a` by Opus, `data/z108/xreview/REVIEW_RECORD_OPUS.md` (`c0bb0a3a0`): accepts, independent all ten paths, charges, split and support; z102 inputs as scoped there. §§6–8 none.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -47,7 +48,7 @@ At payment K=H=D=0. In particular with `n²≤K p^(1/4−ε)` an unpaid dual can
 
     x/r+y/s ≤ n[x/(y+5x)+y/(x+5y)] ≤ n/3
 
-by `(x−y)²≥0`. H≥0 by rounding. If H=0 then `r|x s` and `s|y r`, hence `r=s` since r,x and s,y are coprime. Now `h r=x+y`, and `xy|(pr+1)/4` by primitivity. So lift `h(pr+1)/(4xy)` has positive charge h<n (use n≥4 from z102 §1), contradicting minimality. It is an integer above the threshold, so this contradiction does not need a p-unit assumption on that lift.
+by `(x−y)²≥0`. H≥0 by rounding. If H=0 then `r|x s` and `s|y r`, hence `r=s` since r,x and s,y are coprime. Now `h r=x+y`, and `xy|(pr+1)/4` by primitivity. So lift `h(pr+1)/(4xy)` has positive charge h<n (an unpaid row has n≥2), contradicting minimality. It is an integer above the threshold, so this contradiction does not need a p-unit assumption on that lift.
 
 The definition of D gives an integer by `16xyAB≡1 mod p`. Expansion gives
 
@@ -97,13 +98,13 @@ Indeed `K<4n` by (1), so `n<4p^(1/4−ε)` and h<p. Put `θ=min(1,Y′/p)`. For 
 
     W(Y′−1)/w′ ≫ p^(1/4−δ) θ²/n ≫ p^(1/4−δ) K/n².
 
-This proves the claim. In particular, relative also to the GRH least-nonresidue bound `q≪(log p)²` (Dirichlet GRH status in `STATUS.md` §1B), this beats **every** unpaid dual on the whole terminal portion of z102 §10: there `dn<4q`. The loss is not just that testing the last label fails somewhere. Even using both inverse factors and the dual lifted charge throughout that portion cannot give a competing extremum from a miss.
+This proves the claim. In particular, when the least quadratic nonresidue satisfies `4q≤p^(1/8−ε)` for fixed `0<ε<1/8`, this beats **every** unpaid dual on the whole terminal portion of z102 §10: there `dn<4q`. This condition holds eventually relative to the GRH least-nonresidue bound `q≪(log p)²` (Dirichlet GRH status in `STATUS.md` §1B). The loss is not just that testing the last label fails somewhere. Even using both inverse factors and the dual lifted charge throughout that portion cannot give a competing extremum from a miss.
 
 The converse is deliberately absent. A proof that a supported dual occurs somewhere with `n≤p^(1/8−ε)` would force payment for those large p, not by an average over p. (Use this absolute cutoff, not (3), which is false at payment.) However an unqualified matching principle already fails (§5). At payment, support requires an actual plateau `W((d/n)y)=W(y)`; in particular trying to force **strict** freshness on both sides would exclude the desired exit itself.
 
 ## 5. Adverse inputs and decision
 
-**EVIDENCE, single engine.** I tested whether an unwrapped dual reaches the envelope somewhere, allowing ties and **all** charges. In the table `split` means every prime factor of both `(p+3)/4,(3p+1)/4` is 1 mod 3. These are the paired-norm hypotheses from cktang88 [`PairedNorm.md`](https://github.com/cktang88/erdos-strauss-conjecture/blob/0b5819dc/research/PairedNorm.md), not absence of all Type II. This filters for actual inputs where the two norm representations and their determinant-two matrix are available; it does not assert using every matrix entry, mixed sign or scaled construction.
+**CERTIFIED, these ten inputs.** I tested whether an unwrapped dual reaches the envelope somewhere, allowing ties and **all** charges. In the table `split` means every prime factor of both `(p+3)/4,(3p+1)/4` is 1 mod 3. These are the paired-norm hypotheses from cktang88 [`PairedNorm.md`](https://github.com/cktang88/erdos-strauss-conjecture/blob/0b5819dc/research/PairedNorm.md), not absence of all Type II. This filters for actual inputs where the two norm representations and their determinant-two matrix are available; it does not assert using every matrix entry, mixed sign or scaled construction.
 
 |p|split|fresh count|paid indices|supported dual indices|
 |---:|:---:|---:|:---|:---|
@@ -120,7 +121,7 @@ The converse is deliberately absent. A proof that a supported dual occurs somewh
 
 In particular the paired-norm assumption does not rescue the matching proposal at 67369 or 695689: actual fresh payments exist but their reciprocal copies are all strictly beaten. At 28743961 the 16 fresh charges before the first payment are `29,72,30,4,16,25,4,8,11,9,13,14,10,4,14,4`; the corresponding traces are `58,278,62,−2,38,−2,2,2,22,−2,−2,−2,−2,−2,−2,−2`. So even seven consecutive negative parabolic traces, at changing charges, need not yet give an exit. Conversely the long n=4 run of z102 §§11,14 has `m=l=9`, `K=5`, `h=1`, **T=2** throughout, so that sign alone can persist arbitrarily long even with the reduced-endpoint exclusions there (relative to the inputs in that note).
 
-Replay: existing C++ all-height enumeration of z102 §9 with its bounds, then exact Python rational comparisons, trial division for the split and direct checks of (1). No completeness claim beyond these individual inputs or second-engine check here.
+Replay: existing C++ all-height enumeration of z102 §9 with its bounds, then exact Python rational comparisons, trial division for the split and direct checks of (1). Opus independently reimplemented the full paths and dual calculations on all ten inputs (`REVIEW_RECORD_OPUS.md` §2). No completeness claim beyond these individual inputs.
 
 ```
 (ulimit -v 900000; set -e
@@ -138,3 +139,61 @@ B1–6 / `FRONTIER.md` §§2–4: p stays fixed, no two-sided counting estimate,
 |F2 numerator|The inverse is for 4, the digit step is 4, and the dyadic roots use p≡1 mod 8. No payment inference at 8/131 or 8/241 or for the C-even line.|
 |F3 composite zeros|Prime modulus in the progression sign change; no inference at 4545.|
 |F4 line zeros|This is Type I, not (★). The (★) zero 9601 has actual fresh payments, but no matching dual in the table.|
+
+## 6. R2: pool the shared places, including overspending
+
+For odd `k≡3 mod 4` try the two inventories `C=(pk+1)/4` (I) or `C=(p+k)/4` (II). A positive reduced ratio U/V pays if `UV|C` and `k|U+V`, as in z102 §15: put `e=(U+V)/k`, then I uses `x=U,y=V,d=eC/(UV),n=e` in the identity of §1, and II uses `C, pCe/U, pCe/V`. These identities do not require freshness.
+
+From an unpaid row take the **whole** dual charge
+
+    Q=A s/(B r),    k | gcd(d,K),    gcd(k,ABrs)=1.                    (4)
+
+It is −1 modulo k by the definition of K. No price bound on individual Q's. As in `notes/z108/DONOR.md` §1, seek a product with arbitrary signed integral exponents whose sum is odd, paying only after joint cancellation. Here the available sources and destination are different. On parabolic rows this really pools the common factors of the two digits. Write `k₀=∏ ℓ^ceil(v_ℓ(k)/2)` over its prime divisors. By §2, `k₀|r−s` at T=−2 and `k₀|r+s` at T=2. At T=−2, `K|4a²,4b²` by `K|a+b,4ab`; hence `k₀|a,b`. Since `k|d` and B is a unit we have `k₀|n` as well. At T=2, `K|(2a+1)²,(2b+1)²`, so `2a,2b≡−1 mod k₀`, and `gcd(n,k)=1` by `nB=dx+ap` (p coprime to k here since d<p). These are different kinds of overspend.
+
+## 7. A price obstruction for an arbitrary number of whole charges
+
+**Theorem (relative to integer abc).** Use §1 of `notes/z99/ENDPOINT.md`, constant `C₀≥1` in its (1), `δ=1/100000` (reported Lean checks; no new external proof audit). Set `R_j=pj+1`. For any pool (4),
+
+    Q_i = (y_i s_i)/(x_i r_i) · R_{r_i}/R_{s_i}.
+
+Multiply the charges with exponents `e_i∈ℤ`, optionally times any positive rational F. Put `B₀` equal to the radical of the product of all `x_i y_i r_i s_i` and the numerator and denominator of F. Let `b_j=Σ_{r_i=j} e_i−Σ_{s_i=j} e_i`, and Z the product of the **distinct** labels with nonzero b. If the reduced price divides either C and some b is nonzero, necessarily
+
+    p ≤ C₀ (4 B₀ k² Z³)^(1+δ).                                  (5)
+
+For dense pools, suppose all coordinates `x_i,y_i,r_i,s_i` and all primes of F are ≤L, `k≤L²`. For all sufficiently large p, `L≤0.999 log p` and the same reduced price divisibility force **all** `b_j=0`, regardless of multiplicities or pool size. In particular this covers the whole fresh prefix `y≤0.199 log p`: `r<y/n+4x≤5y, s<4y`, and `k≤K<4n≤16y²`. These are obstructions to net transfer of inverse labels, not to payment.
+
+**Proof.** Since `Σ b_j=0`, there are two smallest active labels `r<s` if any are active. Every prime of `R_r R_s` either divides B₀, meets the target inventory, or occurs in two distinct active labels: otherwise its nonzero valuation cannot disappear from the final price. Common primes with the target divide `Δ_j=|j−k|` in I and `Δ_j=jk+1` in II, for j equal to r or s. The former difference is nonzero by (4). A prime common to `R_i,R_j` divides `i−j`. Apply abc after dividing
+
+    r R_s+(s−r)=s R_r
+
+by the common gcd g. Primes from the mutual overlap `R_r,R_s` divide `s−r`; to account for them **even if g removes them from the difference**, use that the two large terms differ by `s−r`: after dividing, a residual such prime can still divide a large term. We give the bound keeping the full difference:
+
+    p r s/g ≤ C₀ [ r s (s−r) B₀ Δ_r Δ_s ∏_{active j>s}(j−r)(j−s) ]^(1+δ).
+
+Here `g|s−r` so the left side exceeds p, `Δ_r Δ_s≤4r s k²`, `s−r≤rs`, and each later pair of differences is at most j². This gives (5).
+
+For dense pools one need not multiply the differences at all. The whole primitive radical divides `Δ_r Δ_s ∏_{ℓ≤L} ℓ` (prime ℓ), so PNT gives `p≤C₀ [4L⁶ exp((1+o(1))L)]^(1+δ)`, impossible. ∎
+
+**What survives.** At balance `∏ Q_i^e_i=∏ (y_i/x_i)^e_i` since every label cancels. With F=1 this is **exactly** the menu of integral circulations on the graph `r_i→s_i`, not arbitrary primal products: decompose nonzero multiplicities into directed cycles (reverse edges of negative sign). Each cycle contributes the product of the arriving y's divided by the departing x's at its vertices, swapping x,y on reversed edges. Thus an odd exponent sum needs an odd cycle, and at least one vertex must use two different endpoints for the total value not to be 1. In a parabolic pool, every closed walk uses an even number of T=2 edges since they alone negate the unit residue of a vertex modulo `k₀`. So an odd cycle needs a T=−2 edge with `k₀|gcd(n,d)`. In particular if all such gcd's are powers of two, this parabolic menu cannot pay in the dense range. This uses both the local carries and the price obstruction, not just a parity rule.
+
+**Arbitrary factor splitting is different.** Permit independent use of any prime factor of any A or B, keeping the levels (4), no longer requiring a product of the Q's. At a fixed inventory C this adds exactly the primes of `gcd(C,R_j)` over the labels j to the available primes of the small coordinates and 2, ignoring multiplicity (arbitrary powers). Indeed `R_j=4xA` or `4yB`, and every surviving prime must divide C. Thus outside the old bank only primes of `Δ_j` can survive. This elementary compression is not the circulation theorem: individual factors can avoid paying for a private large prime, and the final residues of the selected factors still matter.
+
+**Hu comparison.** The positive packet from a fresh row has last reciprocal `n/(pdxy)` in addition to the two integral slots `dx,dy`. Its reduced numerator is `N=n/gcd(n,d)` by primitivity. In `notes/z108/REFINE.md` §1 notation the overflow is `N/gcd(N,4d)`. Thus conditional on Hu Thm 1.1 at length four, at most `p^o(1)` fresh rows have overflow dividing any one integer `≤p^O(1)` (REFINE §2; the first two slots recover d by gcd). This does **not** preclude a long path with many different overflows and does not imply the local balance used above. No Hu input to (5).
+
+## 8. A real circulation and a different exit
+
+**Pointwise implication.** Suppose a hard prime p has the following three unpaid fresh rows, listed by their data in §§1–2:
+
+|x|y|n|r|s|K|T|
+|---:|---:|---:|---:|---:|---:|---:|
+|11|13|192|7|31|72|−2|
+|11|19|42|7|55|18|−2|
+|19|20|9|55|31|9|−2|
+
+They force a paid fresh maximum by budget 26 **whether or not** payment has already occurred. Indeed at the repeated vertex 31 both 13 and 20 divide `R₃₁/4`; they are coprime. The factor 2 can be redistributed and one copy discarded, giving `5·26|R₃₁/4` and `5+26=31`. This is a charge-one payment with `d=(31p+1)/(4·5·26)`, a p-unit, and χ(5·26)=−1 by z99 §1. It attains slope 5. Take the first crossing of 5; a fresh row there has `x′≥5n′`, `x′<y′≤26`. If unpaid, z102 §1 gives `4≤n′≤5`. At 5 the only possible x′ is 25, not coprime to n′. At 4 both coordinates must be odd with sum divisible by 4, leaving `(21,23)` or `(23,25)`. The first forces `p≡5 mod 7` and the second `p≡2 mod 5`, impossible at a hard prime. The forced fresh payment need not be the exhibited factorization.
+
+This implication only needs the two incidences at 31 for its first step. The point of the third row is that all three can really participate in a cancellation which **does not** pay at the proposed common level `k=3`. In the table order take the second and third Q divided by the first. The cycle `7→55→31→7` gives exactly `20/13`. Its price is even, whereas both inventories at 3 are odd. There are no other odd circulations of these three edges except odd powers or their inverses, with the same obstruction.
+
+**Occurrence (relative to Dirichlet).** At `p=1790209` all three are present and satisfy (4) at 3. Direct least-lift enumeration up to 26 (EVIDENCE, single Python engine, `triangle()` in the §5 replay) gives exactly the three listed fresh rows, one intervening unpaid row `(x,y,d,n)=(13,15,64264,68)` between the first two, then `(5,26,106724,1)`. Infinitely many primes give this pattern: take the progression of 1790209 modulo `4 lcm(1,…,26)²`. It is reduced and preserves the hard classes, the characters by reciprocity and every least charge for these budgets by reduction modulo `4xy`. The unwrapped labels are also unchanged: `s` is the least positive inverse of `−p mod 4y` and r the first positive inverse of `−p mod 4x` with `n r≥x+y`. At the three rows `3|d` persists since `12xy` divides the modulus; A and B modulo 3 persist since the modulus is divisible by `12x,12y`. Thus all data required above persist, not the numerical values of the lifts d. In particular for all sufficiently large primes of this progression, §7 with F=1 rules out **every** paying monomial of these three dual charges at 3, not just the single attempted walk. This last assertion uses integer abc, not a prime-count heuristic. It is not a failure of the full inventories at 3.
+
+**Decision and screens.** The fixed-p obstruction concerns joint multiplication, including unlimited exponents, but not late labels outside its budgets. A genuine way past the price obstruction is to refactor at a repeated vertex instead of insisting on the common target. Whether any such vertex or other payment is forced over a whole path remains open; even the path at 51769 has no repeated labels among its unpaid rows (direct check as in §5, EVIDENCE). The F1–4 distinctions in §5 apply: T and the analytic obstruction alone do not claim positivity; the fresh exit uses the prime signs at 5 and 7, `4xy` and the charge-through-3 fact specific to 4, not a (★) inference or a transfer at composites. B2 remains at the individual inventory. No master change proposed.
