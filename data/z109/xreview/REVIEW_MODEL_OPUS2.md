@@ -2,8 +2,10 @@
 
 Target: `notes/z109/MODEL.md` at `4b5acd88ef1a45029f0c8ee90c80eddb537764de`. Range `main..4b5acd88e` = `26b31ec59` (R1)
 + `4b5acd88e` (R2); only that file changes (154 lines, no scripts/data). Base `022a2180d`. Read via `git show`; no
-checkout. Reviewer: Claude Opus (same lab as the author, so this is **not** the cross-lab review required by the
-STATUS gate; it is the requested independent second audit). Replay: `rev_model2_replay.py` → `rev_model2_replay.txt`
+checkout. Author: OpenAI Codex GPT-6.3 Astra (xhigh), per the orchestrator's check of the session model. Reviewer: Claude
+Opus, so this **is a cross-lab review**. It is the second independent Opus review: the separate R1 review covers
+`26b31ec59` (§§1–5), and this one covers R2 (`4b5acd88e`, §6 and its dependencies). (Correction: the first version of this report
+wrongly named the author as Claude and the review as same-lab.) Replay: `rev_model2_replay.py` → `rev_model2_replay.txt`
 (this directory; plain Python, <1 s, <100 MB).
 
 ## 0. Verdict
@@ -71,7 +73,7 @@ Replay (`rev_model2_replay.txt`):
   (G) there."* Add a FRONTIER §4.18 screen line, and add a pointer at `COMPLEX` §2.1/FRONTIER L1568, where K is presented as an added
   axiom. Note that K is not promoted to a reciprocity theorem there. STATUS item 4's "open: whether IE₁ proves … the QR supplements" should
   say that only the **existence** directions remain open. The universal no-root directions follow by this method (see S4;
-  `−1` was already known, z79 §4/Smith 1993). Per the AGENTS gate this still needs a cross-lab (Astra) review before promotion.
+  `−1` was already known, z79 §4/Smith 1993). For the AGENTS gate, this report and the separate R1 Opus review are both cross-lab reviews of an Astra author.
 * **M2 (priority/overlap, repo-local).** Cite:
   (a) `BRAINSTORM/bsA_wu_rokhlin_sign.md` (O174). The ES sign is the characteristic (Wu) square mod 8 of a positive
   rank-3 lattice of determinant p, with genus `G⁻(p)={w·w≡p+6 (8)}`. This is the same mechanism as §3 in ℕ.
