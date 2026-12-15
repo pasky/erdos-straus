@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 12 | `1a6d2096ccce46cefd5075b795373befc98944b9` | cumulative `notes/z110/QUAD.md` §§0–20 (whole diff from base; from pin 11: §0 and new §§19–20; no scripts or data) | **ACCEPT (relative)**: §§19–20 PROVED rel. the same inputs as §§14–17 (FIBRES §§1–4 at `58eb75d79`, BRAUER at `03abc1e43`; not audited here) and Wilmers for the IE₁ family |
 | 11 | `792164de6729ca7f02537a4e8306d6c81f8fef7d` | cumulative `notes/z110/QUAD.md` §§0–18 (whole diff from base; from pin 10: §0 label and new §18; no scripts or data) | **ACCEPT**: §18 PROVED rel. z109 `MODEL` §2 (and §§3–4 for the all-squares remark) and ordinary Minkowski; independent of §§10–17 and of the all-squares hypothesis |
 | 10 | `1b133b62df41ced88c48d2906d737b194e5be339` | cumulative `notes/z110/QUAD.md` §§0–17 (whole diff from base; from pin 9: §0, (F)/(I) now cited from z110 `FIBRES.md` §§1–4 at `58eb75d79`, small clarifications in §14, new §§16–17; no scripts or data) | **ACCEPT the QUAD-internal arguments**; §§14–17 are PROVED only **relative to FIBRES §§1–4 at `58eb75d79`** (read, mechanism of part 1 checked, part 2 depends on BRAUER §3 which I did not read; **not audited here**) and to §§10–11/BRAUER |
 | 9 | `7d2e2585bfeb7131b71b27b440a01ef2e35292eb` | cumulative `notes/z110/QUAD.md` §§0–15 (whole diff from base; from pin 8: §0, clarifications in §§10–13, new §§14–15; no scripts or data) | **ACCEPT**: §14 formula (14) with `f = 1`, the unit corollary and the `m = ±2^j` case of §15 PROVED rel. §§10–11 (hence rel. BRAUER at `03abc1e43`); everything using (F) or (I) is CONDITIONAL on them, as labelled; v1, v2, v4 of pin 8 applied |
@@ -19,9 +20,35 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all eleven. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6 → 1a6d2096c`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all twelve. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 12 (`1a6d2096c`) — §19 signed specialization on any 2-cover; §20 high-power moving moduli
+
+* **§19.** For a connected finite étale 2-cover B of A with a `ℚ₂`-point δ (so `D ⊆ π₁(B)^{(2)}`) and its matched real
+  point σ: if `(α) = f·d·J^N` with f supported at marked degree-one places over ordinary odd q, d invertible integral, a
+  unit ideal over W at 2, and `−1` or `−P` an N-th power mod d, then `odd(δα) ≡ sign(σα)∏q^{m_q} (mod 2N)` (19).
+  Checked: the character is the one of §17 (Kurosh factor of the identity double coset); the 2-adic invariant is computed
+  with `α/j^N` (a unit over the semilocal algebra above W), j a unit at the δ-branch since `δα ≠ 0`, the other branches
+  contribute 0 because the character vanishes there; for general d adjoin a root of `Z^N+1` or `Z^N+P` (both specialize to
+  `ℚ₂(ζ_{2N})` at δ because `P₂ = 1`; no real points), use FIBRES part 1 componentwise, divide by the relative norm γ
+  (positive at σ, odd part `≡ 1 (2N)` at δ). ✓ "Landing": units of `B⊗ℚ` go to `ℚ^×` with the σ-sign; integral ones to ℤ;
+  units of B to signed powers of 2. ✓
+* **§20.** `x ≡ 21 (32)` ⇒ `x² ≡ 57 (64)`, `x⁴ ≡ 49 (128)`, and by induction `x^k ≡ 1 + 3·2^{s+2} (2^{s+5})` (the
+  squaring step needs `s ≥ 2`); with `P ≡ 1 (2^{s+5})`, `d = (P−x^k)/2^{s+2} ≡ 5 (8)`. In `B = A[t]`, `t^k = P`,
+  `α = x−t`: `σα < 0`, `δα = x₂−1 ≡ 20 (32)` so `odd(δα) ≡ 1 (4)`, `B/(α) ≅ A/dA`; a root of `−1` mod d contradicts (19)
+  at `N = 2` with empty f. Supplements give 2, −2. Two squares: `(α) = (α,d₀)(α,g)²` since locally
+  `x^k−t^k = (x−t)·(k t^{k−1} + …)` with the second factor a unit. ✓
+* **IE₁ family (rel. Wilmers).** `P > C` for a PA cut C (else C supplies a nonresidue with a witness-free refutation);
+  `x_i = a(32i+j)`, a the odd part of `((64H)^k)!` in C: the `d_i` are odd, coprime to a and pairwise coprime (a common
+  prime would divide a difference of k-th powers below `(64H)^k`); the greatest divisor b of `d_i` modulo which `−1` is a
+  square exists by E₁-maximization; a prime q of `d_i/b` cannot divide b (one-step Hensel lift would enlarge b) and cannot
+  have `−1` as a residue (CRT); so each `d_i` has a nonstandard prime divisor with `−1` a nonresidue, distinct for
+  distinct i. ✓
+
+**Verdict on pin 12: ACCEPT (relative to FIBRES/BRAUER as before, not audited here).** Still no contradiction with the
+all-squares hypothesis and no bearing on ES.
 
 ## Pin 11 (`792164de6`) — §18: exact parity switch for three-square representations
 
