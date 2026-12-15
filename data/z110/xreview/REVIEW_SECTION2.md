@@ -7,6 +7,7 @@ Reviewer: Claude Opus (cross-lab to the Astra author), side agent `z110-rsection
 |---|---|---|
 | `4ccec0d4d69c7825c02da064a635862191b98353` | §§0–5 (theorem and proof) | **ACCEPT**, no MUST (§§1–7 below) |
 | `8f28f674eaf1b995bcd446775ceb9c78a2be0fcf` | diff over the above: §0 review pointer, new §6 (signed Pell branch at every ordinary place) | **ACCEPT**, no MUST (§8 below) |
+| `6cefd39a1cdeac3009188e543d274cfbb3ec2dec` | final editorial diff over `8f28f674e` (14 lines) | **ACCEPT**, no MUST (§9 below) — final pin |
 
 Reviewed author pin: **`4ccec0d4d69c7825c02da064a635862191b98353`** (`notes/z110/SECTION.md`, 110 lines; the only
 path changed relative to base `8167c131b`, which is an ancestor — checked with `git merge-base --is-ancestor`). No
