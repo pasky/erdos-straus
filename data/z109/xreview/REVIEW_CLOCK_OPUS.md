@@ -37,7 +37,9 @@ Primality of `nR` is untouched: `L` is a unit mod `n`, and `R[1/L]` is the same 
 
 **Necessity of the bypass (replayed).** For canonical `M=4A+1` with `9≤A<20000` there are **15** cases with `2^H≡1 (M)`, matching R2. In these cases every honest `B`-Pell point `(c+√D)^r` with `r≡5 (H)` evaluates to `32` (checked for `w≤3`). So no common old point with the CRT residues exists. Even so, the CRT residues pass all checks there.
 
-The CRT, Pell-mod-`L`, congruence and specialization-integrality checks pass for all 19995 canonical `A` and for 1958 noncanonical allowed `(M,c)` with `A≤M≤4A+1`.
+The CRT, Pell-mod-`L`, congruence and specialization-integrality checks pass for all 19991 canonical `A` (`9≤A<20000`). They also pass for 1958 distinct noncanonical allowed `(M,c)` with odd `A≤M<4A+1`, sampled for `A<400`.
+
+*Correction (R1.1).* The first version printed 19995 canonical cases. Four of those were canonical `M=4A+1` repeated through the noncanonical sample list. The replay now excludes canonical `M` from the second list explicitly, leaving the other samples unchanged, and asserts admissibility (`M` odd, `A≤M≤4A+1`) for every sample. On rerun it reports 19991 canonical, 15 obstructed and 1958 noncanonical, all `ok`. The noncanonical count was already distinct before, and the author's mathematics is unaffected.
 
 Consequence for export: the special §7 modulus `M=9(2⌊A/18⌋+3)` is no longer needed. ENERGY §0's caveat "for canonical `M=2bA+1` the §9 residue step is not proved" and the FRONTIER l.1565 wording "with the special §7 modulus at `b=2`" become upgradable once this is cross-reviewed. That is an upgrade, so it waits for the export.
 
@@ -92,3 +94,16 @@ The "residue caveat" example (`z²+3=Xu` forces `𝔽_{q²}`) is correct.
 **S4 (SHOULD, export).** In §1, note that when `2^H≡1 (M)` no `B`-Pell point carries the CRT residues. `R` then violates a true `∀`-statement of `B` about Pell powers, which is harmless since `R` is only a DOR. This forestalls a hostile reader's "this contradicts arithmetic" objection.
 
 **Proposed export.** Upgrade z108 FRONTIER l.1565 to "…linked clocks with any allowed `b=2` modulus, canonical included (z109 `CLOCK` §1)…". Add a FRONTIER §3 entry for the §§2–3 transfer as BARRIER-BROAD/equivalence: a naked growing small-factor promise over DORs is equivalent to `IE₁` prime-tail ES provability. STATUS delta: none (agree).
+
+## 5. Fix verification at `f4870d350` (§§0–3 only)
+
+I diffed `8763514ce` against `f4870d350` over §§0–3, lines 1–120. The only changes there are §0 (the Result, Label and Review lines and the preflight), one added paragraph in §1, and two passages in §3. The proofs in §§1–3 are otherwise byte-identical.
+
+* **M1 done.** The Label now names the external inputs per section. The list is compactness; z105 §§19–25 incl. §22 and §24; z83 `IE1_DECIDER` §10; z79 §4 and z80 §7 Bézout; for §2 the classical normalization, PIT, R1, smooth-locus, Jacobson and nonarchimedean IFT inputs; and Dirichlet for §1.
+* **S1 done.** The §3 proof now says that (L5) holds in every `U`-model, with `U⊆IE₁`.
+* **S2 done.** It cites z105 §§22,25 for 2⇔3 and states that the new content is 1⇒2.
+* **S3 done.** It now says `IE₁⊢ES` ⇒ 3 and asserts no converse.
+* **S4 done, and correct.** For nonnegative `B`-Pell points, the index `≡5 (H)` gives evaluation `32≠−1` since `M>33`. The extension is a DOR extension, not an elementary one.
+* The Review line accurately limits this review to `8763514ce` §§1–3 and marks §§4–5 as pending.
+
+The new §§4–5 (`b2ab70414`, the R2 IOpen/Chebotarev material) and the broadened Result/Label wording for §§4–5 are **not** covered by this review.

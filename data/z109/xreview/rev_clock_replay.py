@@ -6,7 +6,8 @@ def pell_pow(c,D,r,mod):
     return x,y
 obstr=0; n=0; gen=0
 for A in range(9,20000):
-    for M in ([4*A+1] + ([m for m in range(A|1,4*A+2,2)][::max(1,A//3)] if A<400 else [])):
+    for M in ([4*A+1] + ([m for m in [m for m in range(A|1,4*A+2,2)][::max(1,A//3)] if m!=4*A+1] if A<400 else [])):
+        assert M%2==1 and A<=M<=4*A+1
         c=M+((5*pow(4,-1,M))%M); assert M<=c<2*M and (4*c-5)%M==0
         H=c-1; D=c*c-1; L=M*H
         assert gcd(M,H)==1 and H>5
