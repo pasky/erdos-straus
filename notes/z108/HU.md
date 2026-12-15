@@ -15,18 +15,27 @@ Label: CONDITIONAL on OAI26 Thm A (K=Q, r=1), whose Lean statement is kernel-rep
        representation count), unconditionally and only as scoped there.
 Scope: Upper bounds on counts only. Nothing about existence, so nothing about ES or ES for large primes. The constant is
        ineffective (the proof argues by contradiction along a sequence of scales).
-Review: none yet. This note is the author-side audit (Claude). An independent audit by another author is arranged by the
-        orchestrator; a cross-lab (GPT) review is owed before any STATUS change.
-Triage: RECORD (conditional; external result, no campaign credit), "cross-review owed"; §7 BARRIER-SCOPED
+Review: cross-model Astra, `88593a89a:data/z108/xreview/REVIEW_HU_ASTRA.md`, on `00a666a86`.
+        PASS: Theorem HU and Extension S, both conditional on Hu Thm 2.1.
+        * Hu Thm 2.1 is a special case (K=Q, r=1, rational points) of OAI26 Thm A, not all of effective Thm A.
+        * Theorem HU is external (Hu's).
+        * Extension S is our elementary extension of Hu's Thm 2.2. Its priority is not cleared.
+        * No existence inference, and no change to the unconditional record.
+        §7: the original generalization is REJECTED. The revised scoped §7.1–7.3 pass after the review's fixes (§7.2
+        representation bound, wording), all applied here.
+Decisions: STATUS change only as the conditional clause below, via export.
+           §7 at most as the scoped FRONTIER §6 line in §7.
+           Hu Thm 2.1 / OAI26 is not locally replayed and its proof is not audited (see §3).
+Triage: RECORD (conditional; external Theorem HU, no campaign credit; Extension S ours, priority not cleared); §7 BARRIER-SCOPED
 STATUS delta: proposed, for the §1B "Upper side" item, one added clause: "CONDITIONAL on OAI26 truncated Vojta Thm A
   (K=Q, r=1; Lean statement kernel-replayed, unrefereed): f_3(4,n) ≪_ε n^ε, hence R(n) ≪_ε n^ε (Hu hexagon:2612.02171v1,
-  external; audit notes/z108/HU.md, cross-review owed). The unconditional exponent 6801/21497 is unchanged." This is
+  external; audit notes/z108/HU.md, Astra-reviewed). The unconditional exponent 6801/21497 is unchanged." This is
   a separate conditional statement, not an improvement of the unconditional bound. §7 proposes a FRONTIER §6 line.
 ```
 
 Sources (read-only): `D/news/h2171.{pdf,txt}` (D = main `.pi/side-agents/campaign-z108`); Sutherland's verification page
-`D/news/mitvojta` (TruncatedVojta: 8 of 9 checks pass; `lake comparator` mismatch only on an auxiliary instance-proof
-constant); challenge statement `/tmp/eslit99/TruncatedVojta.lean` (lines 281–291); OAI26 text
+`D/news/mitvojta` (TruncatedVojta: 8 of 9 checks pass. `lake comparator` fails, and its first reported mismatch is an
+auxiliary instance-proof constant; the comparator stops at the first discrepancy); challenge statement `/tmp/eslit99/TruncatedVojta.lean` (lines 281–291); OAI26 text
 `/tmp/eslit99/Vojtas-conjecture-and-strong-Bombieri-Lang.txt` §1.1 Theorem A.
 Replay:
 * `uv run --offline --no-project python scripts/z108_hu_check.py 40` gives `data/z108/hu/check_40.txt`.
@@ -93,7 +102,8 @@ Replayed by direct enumeration for k=2,3 and N≤40, together with f_2(1,N) = (�
 * (5.2): over V, the blow-up of a smooth centre of codimension c away from D gives coefficient c−1. Off V, the log-smooth
   computation (π*ω has at most a simple pole, and only along divisors over D) is correct.
 * (5.3): D′ = ∪(Φ_i∘π)^{-1}(∞) as sets over Z[1/M₀], so contact means a pole of some row. Truncation counts each p ∈ S
-  once, so N^{(1)} ≤ wt(S_H)+O(1), independently of r. This is the only place where the truncated (abc-strength) form is
+  once, so N^{(1)} ≤ wt(S_H)+O(1). The coefficient 1 of wt(S_H) is independent of r. The O(1) depends on the fixed
+  models, hence on r, which is harmless in Hu's order of choices. This is the only place where the truncated (abc-strength) form is
   needed. A change of model costs only primes dividing a fixed M, hence O(1).
 * The bound h_{K+D} ≥ −αh_L − O(1) off a proper closed set holds because psef + αL is big over C and has a section over Q.
 * The chain to (5.4) is correct, with α fixed so that 2αAk(ℓ+r) < 1.
@@ -131,9 +141,11 @@ We inspected the definitions for vacuity:
 * `logCanonicalBundle` is det Ω ⊗ O(D), chosen by ε among isomorphic choices, so heights change only by O(1).
 * `FieldOfDefinition` gives F = Q and discriminant term 0 for rational points.
 
-The specialization K=Q, r=1 is exactly Hu's Thm 2.1, and it matches OAI26 §1.1 Theorem A. The comparator mismatch
-concerns a proof term of `∀ F field, IsLocalRing F`, which is irrelevant by proof irrelevance (statements agree under
-con-leche/con-ron).
+Hu's Thm 2.1 is the special case K=Q, r=1 (rational points) of this statement and of OAI26 §1.1 Theorem A. It is not
+all of effective Theorem A. The first reported comparator mismatch (`IsOrder._proof_3`) is a proof term of
+`∀ F field, IsLocalRing F`, which is irrelevant by proof irrelevance (statements agree under con-leche/con-ron). The
+comparator stops at its first discrepancy. All of this is Sutherland's report; there was no local Lean replay and no
+formal equivalence check.
 
 Not checked by us or by Sutherland: the mathematics of OAI26 itself. That is the entire analytic depth, since it implies
 abc. Also not checked: any formalization of Hu's deduction (no formalization seen).
@@ -195,7 +207,7 @@ Then F^±_k(n) ≪_{k,ε} n^ε. In particular, signed 3-term representations of 
 |---|---|---|
 | F1 odd squares | Thm 1.1 and Extension S hold for every n, including odd squares (where R(m²) = 0). No existence is claimed. | consistent |
 | F2 C-even / numerator-8 sub-line | the Σ_m in Thm 1.1 includes m = 8, so f_3(8,n) ≪ n^ε (conditional). It is an upper bound only. | consistent |
-| F3 composites | every N is covered. The 285 composite R-zeros ≤ 8·10⁶ are consistent with an upper bound. | consistent |
+| F3 composites | every N is covered. The 285 listed nonsquare composites n ≡ 1 mod 4 through 7,999,801 with R(n) = 0 (`data/z58/screens/README.md`) are consistent with an upper bound. | consistent |
 | F4 known zeros | the (★), 𝔊* and R₈ zero lists cannot falsify an upper bound | consistent (vacuous) |
 
 ## 6. What would change this verdict
@@ -223,21 +235,25 @@ statements below are claimed. Constructions they do not cover are untouched.
 ineffective bound valid for all p. Then it proves that 𝒮 holds for only finitely many p. So it cannot succeed for any 𝒮
 that holds for infinitely many primes. Finite controls alone cannot decide this.
 
-**7.2 (fixed positive-definite norm data give p^{o(1)} points; PROVED rel. the classical representation count).**
+**7.2 (fixed positive-definite norm data give p^{o(1)} points; PROVED, elementary algebraic number theory).**
 Fix the following:
 * J;
 * positive-definite integral binary quadratic forms Q_1,…,Q_J;
 * A, and a bound B.
 
 Suppose a construction:
-* takes positive integers N_j ≤ p^A;
+* takes one prescribed tuple of positive integer targets (N_j) ≤ p^A per p (not a union over all such tuples);
 * chooses one representation of each N_j by Q_j;
 * emits at most B outputs per tuple of choices.
 
-Then it has at most B·Π_j r_{Q_j}(N_j) ≪_{Q,A,B,J,ε} p^ε outputs. The input fact is r_Q(N) ≪_{Q,ε} N^ε for positive
-definite Q of discriminant Δ: proper representations by the forms of discriminant Δ number w·#{b mod 2n : b² ≡ Δ mod 4n},
-and one sums this over n = N/g².
-* The PairedNorm data of `D/news/ct1` is an instance. X = x²+3y² and K = u²+3v² give at most r(X)·r(K) choices.
+Then it has at most B·Π_j r_{Q_j}(N_j) ≪_{Q,A,B,J,ε} p^ε outputs.
+
+The input fact is r_Q(N) ≤ 6τ(4aN) ≪_{Q,ε} N^ε for Q = ax²+βxy+γy² positive definite, with Δ = β²−4aγ < 0:
+* Since 4a·Q(x,y) = (2ax+βy)² − Δy², the map (x,y) ↦ (2ax+βy) + y√Δ sends representations of N injectively to elements
+  of norm 4aN in the maximal order of ℚ(√Δ).
+* At most Σ_{d|4aN} χ(d) ≤ τ(4aN) ideals have that norm.
+* Each principal ideal has at most six generators.
+* The PairedNorm data of `D/news/ct1` is an instance, with one prescribed target tuple per p. X = x²+3y² and K = u²+3v² give at most r(X)·r(K) choices.
 * Its splits satisfy c² + 3(2i−M)² = p + 3M², because c² = p + 12ij with i+j = M. So there are at most r_{x²+3y²}(p+3M²)
   of them.
 
@@ -253,10 +269,11 @@ So no construction of this type can supply p^η points for fixed η > 0.
 
 *Marking h as a coordinate gives power-many points without any failure.*
 * On Σ_M with c = 2, h = (b²−1)/4 − 2M, which is an integer for every odd b.
-* This gives the polynomial curve C : b ↦ ((b²−1)/4 − 2M, b, 2). It carries ≫ H^{1/2} integral points with coordinates
-  of height ≤ H (and h ≥ 1 once b is large), with S = ∅. No failure is assumed.
-* All coordinates on C are polynomials in b, so the only pole is at b = ∞. On C ≅ P¹, the pole-only boundary therefore
-  has deg(K+D) = −2+1 = −1. So Σ_M is not (Ψ), and no Hu-type ≪ H^ε bound holds on Σ_M.
+* This gives the polynomial curve C : b ↦ ((b²−1)/4 − 2M, b, 2). Its integral points (S = ∅, h ≥ 1 once b is large)
+  exist with no failure assumed.
+* All coordinates on C are polynomials in b. So C ≅ A¹, its smooth projective completion is P¹, and the only pole is at
+  b = ∞. The pole-only boundary therefore has deg(K+D) = −2+1 = −1.
+* For fixed M, as H → ∞, the odd b give ≫ √H integral points of height ≤ H. So Σ_M is not (Ψ), and no Hu-type ≪ H^ε bound holds on Σ_M.
 * Scope: Σ_M is taken unrestricted. We impose no primality of 4h−1 and no ES conditions at h ≥ 2, and we make no claim
   about witnesses for h ≥ 2 or about other markings.
 
