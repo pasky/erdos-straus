@@ -1,12 +1,13 @@
 ## §0
 
 Result: At every fixed prime p≥7 one can synchronize actual two-pole rows at 1+M, 1+2M, 1+4M, with bounded height multipliers and all three ratio determinants of absolute value **one**, including at 8/131 and 8/241.  Label: CONDITIONAL on Dickson's conjecture for twelve affine forms in one variable; the finite examples in §5 are elementary.
-Scope: Exact synchronization of orders, minimum **nonzero** area in the ratio lattice. Not the exponential real contact of `notes/z109/INVERT.md` §1, not existence of equal ratios and not ES.
+Result B: At all four failures 8/11, 8/17, 8/131, 8/241 even synchronization at every `1+iM` for an unbounded initial range of i is possible at **any** prescribed loss `p^{−(1+iM)/b(M)}`, `b(M)→∞`, to one fixed rational open-edge point. Label: PROVED rel. Dirichlet and Green–Tao–Ziegler on linear forms in primes; extension to arbitrary p≥7 CONDITIONAL on §8 prime supply (Dickson for two forms, or the specified Kummer GRH route).
+Scope: A and B are separate constructions. Not the fixed exponential rate of `notes/z109/INVERT.md` §1, not existence of equal ratios and not ES.
 Review: cross-model report `data/z110/xreview/REVIEW_CONTACT.md` (coverage per report; pending).
 Triage: METHOD-CX
 STATUS delta: none
 
-# CONTACT — three prescribed orders, a Farey triangle, and the missing zero
+# CONTACT — a Farey triangle and synchronized nearly exponential returns
 
 ## 1. Statement
 
@@ -127,3 +128,105 @@ In these two examples it is the first vector that is the sum of the other two. T
 | F4 prime line zeros | No restriction to (★) or `gstar`; the theorem includes primes ≥7 from both panels, with no claim on the restricted lines. |
 
 **Decision at this checkpoint.** Neither a congruence menu for p nor an average over p is used. The input supplies six new primes on a growing pencil at one fixed p. To synchronize even the ratio would require **reusing** the same factors: when the determinant vanishes the twelve-form argument loses nonproportionality and, more importantly, the CRT moduli for the powers are no longer independent. At exact equality `INVERT` §2 gives bounded labels, so the unbounded pencil cannot reach it. No proof of ES or priority claim.
+
+## 6. A different construction: any diverging loss, with exact timing
+
+**Theorem B.** Fix `(h,p)=(8,11),(8,17),(8,131)` or `(8,241)`. There is a fixed prime q as in §8 such that for **any** function `b(M)→∞` there are arbitrarily large positive M, tending to zero profinitely along the chosen sequence, with the following simultaneous returns. At **all** orders
+
+    j=1+iM,      i=1,…,N,      N→∞
+
+there are rows (1) with
+
+    k≤b(M),       ‖t−h(q,1,0)/(q+1)‖∞ ≤ p^{−j/b(M)},        max u_i ≤ p^{j+o(j)}.      (7)
+
+The `o(j)` bound is uniform within each configuration. The same holds for any `p≥7`, `h∈{4,8}` with the fixed seed in §8 (general prime supply conditional there). The proof uses the classical Dirichlet theorem and the Green–Tao–Ziegler linear forms in primes theorem, **no conjecture at the four failures**. N can be specified before M at each stage; there is no claimed lower bound on N in terms of M. One can also demand any fixed finite configuration of positive indices by including the intervening ones.
+
+In particular no choice of a diverging loss, however slow, recovers sufficiency from such returns even on the exact dyadic triple. In contrast with `GEOM` §11 the limit here is rational, the timing is anchored at 1, and the rate is just short of a fixed power. In contrast with A, the height multipliers can grow, the ratios have much larger height, and we no longer have Farey adjacency. All the k's can be powers of the **same fixed prime**. They are not claimed to be comparable. The construction uses the balanced-factor possibility from `notes/z109/RETURN.md` §§5–6 and `PAIR.md` §7, but with all factors of the common exponent escaping to infinity, and uses the order at zero to engineer the divisibility by k, not just to bound it.
+
+### Fixed seed
+
+Take distinct odd primes `ℓ,q`, different from p, with `ℓp≡−1 mod h`, `ℓ|q+1`, `p∤q+1`. Let
+
+    d=ord_ℓ(p),    s=v_ℓ(p^d−1),      H=(q+1)/ℓ,       R=ord_q(ℓ).
+
+Require `(R,2dℓ)=1` and
+
+    ℓ^z p≡−1 mod q    for some (z,R)=1,
+    p^w≡−H mod ℓ^{s+1}    for some (w,dℓ)=1.                    (8)
+
+The first congruence controls an actual factor q; the second controls the sum of the legs at the prime in the multiplier.
+
+### One choice of factors
+
+Choose arbitrarily large distinct odd primes `a,b,c` with `c=a+b−1`. This uses the linear forms in primes theorem for `x,y,x+y−1` in `[Y,2Y]²`: the linear parts are pairwise independent, `(1,1)` avoids every prime locally, and equalities cost `O(Y)` pairs. Here b as a prime is unrelated to the loss function. Put
+
+    F(X)=Φ_{2a}(X) Φ_{2b}(X),       G(X)=Φ_{2c}(X),
+    F/G=(1+X^a)(1+X^b)/((1+X)(1+X^c)).                          (9)
+
+These have equal degree. Let E be `abc` times a further large prime, and set
+
+    E|j,     X=ℓ p^{j/E},     k=ℓ^E,      A=q F(X),    B=G(X).
+
+We will arrange `j≡1 mod q−1`, `(E,q−1)=1`, `E≡z mod R`. Then `X^E≡−1 mod q`, so `X≡−1 mod q` by the invertible power. Also `X≡−1 mod h` since `j/E` is odd and `p²≡1 mod h`. Hence `hq|1+X`. The distinct cyclotomic factors `(1+X) F G` divide `1+X^E=1+k p^j` as polynomials. Thus `hAB|1+k p^j`. For two distinct primes among a,b,c the corresponding factors at X are coprime: a common prime forces `−X≡1` there and then divides both prime indices. Likewise q does not divide G as `c>q`. Mod p the entries A,B are q,1; `p∤ABk(A+B)` follows. It remains to enforce `k|qF+G`.
+
+## 7. A single prime synchronizes the multipliers
+
+Consider the integral polynomial
+
+    W(V)=(q F(ℓV)+G(ℓV))/ℓ.
+
+Modulo ℓ it is `H+V`, since `q≡−1 mod ℓ`. Thus there is a unique `v∈ℤ_ℓ` with `W(v)=0`. In fact
+
+    v≡−H mod ℓ^{min(a,b)−1}:
+
+multiply by `(1+ℓV)²` and use (9) at zero, where after division by ℓ the terms beyond `H+V` are divisible by `ℓ^{min(a,b)−1}`. Choose a,b larger than `s+2`. For every integer `t≥1` there is a class `θ_t mod dℓ^t` such that
+
+    p^{θ_t}≡v mod ℓ^{s+t},     θ_t≡w mod dℓ.
+
+Indeed `ord_{ℓ^{s+t}}(p)=dℓ^t` by the odd-prime binomial lifting formula; starting with (8), the ℓ lifts at each stage fill the ℓ lifts of the target. These classes are compatible and units modulo `dℓ^t`. In particular
+
+    j≡ E θ_E mod E dℓ^E                                         (10)
+
+makes `ℓ^E|q F(X)+G(X)`.
+
+**Order of choices matters.** Fix `N≥4`. Start with `M≡0 mod L₀` where `L₀=N! (q−1)dℓ`. For indices i from 1 through N keep one progression `M≡M₀ mod L` contained in this initial class and satisfying all earlier requirements. Choose a,b,c **now** above `max(L,q,s+2)` and `i`, so that their product avoids every prime of `iL`. Let `t=v_ℓ(iL)≥1`. Choose the extra prime factor of E larger than all the preceding data if necessary, by Dirichlet, so that
+
+    E θ_t ≡ 1+i M₀ mod dℓ^t,       E≡z mod R.
+
+The classes required of that prime are reduced because `1+iM₀≡1 mod dℓ` and `abc` is coprime to both moduli (`R|q−1`); the moduli are coprime. Take `E>t`, `(E,iL)=1`. Now `gcd(iL, E dℓ^E)=dℓ^t`. Consequently (10) with `j=1+iM` holds on a subprogression of the current one. This is the whole compatibility problem, including the shared ℓ-adic conditions. In particular later E's can be much larger than the **full period** used for earlier ones. No common discrete logarithm of independently chosen powers is assumed.
+
+After the finite configuration is built, choose an arbitrarily large M on the final progression. For fixed data (9) gives `F/G=1−1/X+O(1/X²)` at infinity. The first two shares have sum `h−h/(1+k p^j)` and ratio `q F/G`. Thus the error in (7) is `Θ_{p,h,q,ℓ}(p^{−j/E})` as M grows. Take M so large that `b(M)` exceeds every `2E` and `ℓ^E`, (7) holds, and `log k ≤ j/N` throughout. The height bound follows from (1) and the interior target. Taking N to infinity proves B. Each E tends to infinity, hence this does not secretly give any fixed positive power rate. The labels are also unbounded: the fixed q in the target is **not** a fixed leg of the actual rows.
+
+## 8. Seed supply and checks
+
+The four seeds below suffice without a prime conjecture. The columns give `p,ℓ,q,d,s,w`, for `h=8`. In each case `r=(q−1)/2` is prime and exceeds ℓ, `q≡−1 mod ℓ`, `q≡3 mod 4`, `(p/q)=−1`. Thus `(ℓ/q)=1`, ℓ generates the squares, and `−1/p` is a nonidentity square mod q, giving (8) with `R=r`.
+
+```
+ulimit -v 900000; timeout 12 uv run --offline --no-project python - <<'PY'
+from math import gcd,isqrt
+prime=lambda n:n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+for p,l,q,d,s,w in [(11,5,719,1,1,3),(17,7,503,6,1,41),(131,5,719,1,1,1),(241,7,503,6,1,29)]:
+ r=(q-1)//2
+ assert all(map(prime,(p,l,q,r))) and q%4==3 and r>l and q>p+1
+ assert (l*p+1)%8==0 and (q+1)%l==0 and (q+1)%p
+ assert pow(p,r,q)==q-1 and pow(l,r,q)==1 and gcd(r,2*d*l)==1
+ assert next(a for a in range(1,l) if pow(p,a,l)==1)==d
+ assert s==1 and pow(p,d,l*l)!=1 and gcd(w,d*l)==1
+ assert (pow(p,w,l**(s+1))+(q+1)//l)%l**(s+1)==0
+ print(p,'seed ok')
+PY
+```
+
+This checks the small inputs, not the astronomically large M's or a general prime census. The failures themselves are in `GEOM` §7, also §5 here for the two larger ones.
+
+**General p≥7.** Choose an odd prime `ℓ>3`, `ℓ≠p`, `ℓp≡−1 mod h`. One can impose `ℓp≢−1 mod 2h`, by choosing the appropriate lift, though at h=8 this alone need not control higher 2-adic valuations after powering. Require q to satisfy
+
+* `q≡−1 mod 4`, `q≡−1−ℓp mod ℓ^{s+2}`;
+* `q mod p` nonzero, different from `±1`, with `(p/q)=−1` by reciprocity. For `p≥7` the required character class has at least three members before exclusions;
+* `q≡−1 mod 3`.
+
+This gives (8)'s second condition with `w=1`. **Conditional on Dickson** applied just to q and `(q−1)/2` in this progression, these can both be arbitrarily large primes (step divisible by 4, every step prime checked, two forbidden classes elsewhere). The safe-prime argument with `q>p+1` then gives the first condition.
+
+**Alternative, relative to Kummer-field GRH** as in `GEOM` §11 (hypothesis here; also using the Chebotarev, GRH prime ideal theorem, Brun–Titchmarsh and Mertens inputs there). It suffices that p be primitive at q and ℓ generate the squares there, with `(q−1)/2` prime to `dℓ`. In the preceding progression further exclude `q≡1 mod r` for every odd prime `r≤T`, with T fixed large including all prime factors of `pℓd`. This is a union of classes of positive density. At 2 the indices of p and ℓ have exactly the required 2-parts by reciprocity and `q≡3 mod 4`. For each odd prime `r>T` and `b=p,ℓ` the prohibited index divisibility is complete splitting in `ℚ(ζ_r,b^{1/r})`. As in `GEOM` §11 its degree is `r(r−1)` and its maximal abelian subfield cyclotomic of conductor r, disjoint from the fixed progression field. For `T<r≤U` Chebotarev therefore costs a relative fraction at most `∑_{r>T}2/(r(r−1))<1/2` for large T. For `r>U` use exactly the §11 tail bound separately for p and ℓ: upper density `O_{p,ℓ}(1/U)` among **all** primes under the stated GRH. Send U to infinity with T fixed. The resulting `R=(q−1)/2` is coprime to `2dℓ`, and `−1/p` generates the squares as p is primitive and R odd. This proves seed supply with no uniformity in varying progressions required.
+
+**Screens and decision for B.** F1 still uses a prime base and the q-nonresidue; the prime-power phase tends to 1. F2 is a direct falsifier even with the whole synchronized initial interval and the fixed rational target. In the h=4 general construction one can use `ℓp≢−1 mod 8`, giving `8∤1+k p^j` since j and E are odd. F3 and F4 have the same scope as in §5. This is a genuine prescribed-prime construction at a weakened rate, but the timing is obtained by letting the least prime of E escape. Keeping a bounded E>1 dividing j is incompatible with the profinite phase. No fixed-rate construction at arbitrary p follows.
