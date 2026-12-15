@@ -1,0 +1,2 @@
+primes p=1 mod 4 <= 300000 : Pollack-route (GT) ok and -1 in <t> mod d for all 12980
+least negative prime t, least prime d=-p mod 4t, p>1000: max log max(t,d)/log p = 0.5801 (1129, 11, 59)
