@@ -181,3 +181,32 @@ with odd-order reduction, ρ₂=1).
 
 Verdict for `8f28f674eaf1b995bcd446775ceb9c78a2be0fcf`: **ACCEPT** (§6 PROVED rel. §§1–5 and QUAD §§3–4), no MUST.
 Scope remains a constraint on a hypothetical all-squares model; no ES decision, no CLAIMED condition.
+
+## 9. Addendum: final editorial pin `6cefd39a1cdeac3009188e543d274cfbb3ec2dec` (diff from `8f28f674e`)
+
+Ancestry checked (`8f28f674e` is an ancestor); only `notes/z110/SECTION.md` changes, 14 lines replaced. Every hunk checked:
+
+* §0: Result sentence mentions §6; **Triage downgraded to BARRIER-SCOPED, STATUS delta none** (merge into FRONTIER §3
+  all-squares test). Acceptable and more conservative.
+* Inputs: QUAD §§3–4 now pinned at `fb32767b7` (they are there: §3 cyclotomic congruence, §4 odd-order residues, `2^r|P−1`).
+  Gabber stated in the quasi-compact separated + ample line bundle form, no Noetherian hypothesis — this is the
+  Gabber/de Jong theorem and covers affine Spec B₁ (S1 resolved; citing de Jong's "A result of Gabber" would pin it
+  exactly). Merkurjev, Herfort–Ribes, NSW, Ribes–Zalesskii named (S4 resolved at book level; no theorem numbers — minor).
+* §2: "if its global étale obstruction class vanishes" — clearer; still the torsor-sequence phrasing (S2 optional, fine).
+  New sentence "maximals of B₀ over P are exactly the λ; B_λ valuation ring, maximal ideal P, residue k" — correct (§2
+  of this report), resolves S3.
+* §3: canonical restricted-Lie map basis-independent and Π-equivariant — correct (gr N generated in degree 1). "stages
+  V⊂W" — harmless strengthening.
+* §4: paths chosen so the projected actual lift equals the ordinary local map exactly — possible (conjugate by a lift in Γ
+  of the G₀-conjugator, Γ→G₀ onto). "N acts trivially on M_j" by `[N,N_j]⊆N_{j+1}` — correct. Uniqueness: an ordinary
+  integer q>1 has infinite order in ℤ₂^× (torsion is ±1) — correct; dyadic places covered by ramified cyclotomic growth.
+* §6: a priori existence/uniqueness of ρ_ℓ (unique odd-order square root in a cyclic group of even order, Hensel) —
+  correct. QUAD §15 now pinned at `1a6d2096c` as "compare": I checked that §15 consequence 1 there is the signed dyadic
+  landing (under its hypothesis (F)), so the pointer is accurate; SECTION §6 does not use it (S10 resolved). Sheet-swap
+  and single-conjugator handling made explicit; `t↦−t` exchange statement correct (S11 resolved).
+* Scope: replaced unclear sentence by "the quotient killing the ordinary factor retains ℤ₂ but kills every ordinary local
+  image" — correct: `Π/⟨⟨s(G)⟩⟩≅ℤ₂` from the free product, and every ordinary local image (all finite places and ∞) is
+  N-conjugate into s(G) by §5 (S7 resolved).
+
+No new issues; nothing outstanding beyond optional S2, S5, S9, S12 and theorem-number precision for book citations.
+Verdict for `6cefd39a1cdeac3009188e543d274cfbb3ec2dec`: **ACCEPT**, no MUST. Final reviewed pin of SECTION.
