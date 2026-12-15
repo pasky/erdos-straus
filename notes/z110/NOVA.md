@@ -214,4 +214,5 @@ coefficients; here the coefficient is the integer `p+s = 4bd` (or `1+4ef²p`) wh
 congruence among the powers of the totally positive generator of `ℤ[√L]^×` that would force the pattern `U = 1` of Lemma E
 at some member of the orbit, and found none. (4) Extremal principles on literal reciprocals (best approximations,
 minimal defect `m/gcd(m,b+d)`, minimal wrap on the modular hyperbola, the Hirzebruch–Jung chain of `p/n_p`) produced
-near-hits of Lemma D/E type but no guaranteed hit. Every exact mechanism met here is a reciprocity-type transport law anchored by the product formula.
+near-hits of Lemma D/E type but no guaranteed hit. The exact mechanisms tried in this lane were all reciprocity-type
+transport laws anchored by the product formula; no claim is made about mechanisms not tried.
