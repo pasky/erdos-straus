@@ -1,0 +1,5 @@
+|S|=23299 |T|=546773 pairs=271433350 sum_hits=167 diff_hits=258 primitive=0/0
+
+real	0m18.710s
+user	0m18.705s
+sys	0m0.001s
