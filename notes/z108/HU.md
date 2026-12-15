@@ -6,12 +6,13 @@
 Result: No gap found in Hu's §§2–7 as a deduction from the rational-point truncated Vojta inequality (OAI26 Theorem A with
         K=Q, r=1, = Hu Thm 2.1). The ES consequence is a count upper bound: f_3(4,n) ≪_ε n^ε and R(n) ≤ 6 f_3(4,n) ≪_ε n^ε.
         Our extension (§4 S, conditional) also covers signed representations with no height cap, via an elementary
-        sorted size lemma. Linked task (§7): height repulsion gives no path to pointwise ES from the failure data the
-        campaign has (scoped barrier).
+        sorted size lemma. Linked task (§7): two scoped obstructions to height repulsion toward pointwise ES. Fixed
+        positive-definite norm data (PairedNorm included) give only p^{o(1)} points. The unrestricted index-marked
+        Mordell witness surface Σ_M has power-many integral points, so no Hu-type bound holds on it.
 Label: CONDITIONAL on OAI26 Thm A (K=Q, r=1), whose Lean statement is kernel-replayed (Sutherland, 2026-12-12) but
        unrefereed. The deduction is Hu's (external) and informal; we saw no formalization of it. This note is one
-       internal Claude audit of it. §4 Step 1 and §7.1–7.3 are PROVED (elementary or rel. the divisor bound); the §7
-       verdict is an Assessment.
+       internal Claude audit of it. §4 Step 1 and §7.1–7.3 are PROVED (elementary, or rel. the classical
+       representation count), unconditionally and only as scoped there.
 Scope: Upper bounds on counts only. Nothing about existence, so nothing about ES or ES for large primes. The constant is
        ineffective (the proof argues by contradiction along a sequence of scales).
 Review: none yet. This note is the author-side audit (Claude). An independent audit by another author is arranged by the
@@ -61,7 +62,7 @@ Replayed by direct enumeration for k=2,3 and N≤40, together with f_2(1,N) = (�
   by general complete-intersection curves on smooth modifications, and these meet the preimage of W₀.
 * *Spreading out.* Degrees stay constant over the connected Spec R.
 * *Deformation.* Absolute Q-Frobenius over F_Q fixes the F_Q-point z. The dimension of Hom(C,W; z↦f(z)) is at least χ,
-  in any characteristic (Kollár II.1.7). Fixing f'*D = J costs at most deg J equations on the rank-deg J bundle
+  in any characteristic (Hu's citation [Sch20, Thm 8.14]; the standard bound of Kollár, *Rational Curves*, Ch. II §1). Fixing f'*D = J costs at most deg J equations on the rank-deg J bundle
   p_{2*}L. Constancy of degree on a connected H turns J ⊆ f'*D into equality. The local dimension is then at least
   −Q^a deg f*(K+D) − gw > 0.
 * *Contradiction.* Each coordinate Φ_i∘f' lies in H⁰(O(MJ)), has fixed value at z ∉ MJ and satisfies the row equations.
@@ -69,13 +70,13 @@ Replayed by direct enumeration for k=2,3 and N≤40, together with f_2(1,N) = (�
 * *Minor expository gap (m1).* The spreading-out must also keep the U_k-nondegeneracy, so that c = Φ(f(z_s)) ∈ U_k(F̄_Q).
   This holds because the subsum functions are units on W₀ and stay units after inverting one element of R. Hu leaves it
   implicit.
-* *Sanity examples (ours).*
-  * The conic u₂² = λu₁u₃ in U_3 meets the pole lines only at two vertices. It is a G_m with K+D = 0, explicitly
-    (2, 2+4u, 2+1/u) up to reparametrisation (`check_40.txt`).
-  * Every linear section of P^{k−1} meets at least m+1 independent pole hyperplanes.
-  * For U_k itself, all lc places of (P^{k−1}, Σ{u_i=0}) are poles, so K_W+D_W ≥ π*(K+D) = 0.
-
-  None of these contradicts the proposition. The proposition fails, as it should, for the G_m ⊂ P¹ with pole only at ∞.
+* *One sanity example (ours, checked in `check_40.txt`).* Take t(u) = (2, 2+4u, 2+1/u).
+  * Then Σ1/t_i = 1 identically. In reciprocal coordinates this curve is the line u₁ = 1/t₁ = 1/2.
+  * It meets U_3 for u ∉ {0, −1/2, −1, −1/4}. At u = −1/2 we have t₂ = t₃ = 0, and at u = −1, −1/4 a two-term
+    subsum vanishes.
+  * Its only poles are at u = 0 (t₃) and u = ∞ (t₂). On the normalisation P¹, the pole-only boundary therefore
+    has deg(K+D) = −2+2 = 0.
+  * This is consistent with the proposition (q = 1, applied to the closure of this curve). It is not a G_m inside U_3.
 
 **§4 (minimal self-marked family; Lemma 4.1).** Correct.
 * The lexicographic minimum exists. d ≥ 1 because 0-dimensional fibres have uniformly bounded size (Bézout).
@@ -141,7 +142,7 @@ abc. Also not checked: any formalization of Hu's deduction (no formalization see
 
 **Theorem HU (CONDITIONAL on Thm 2.1 = OAI26 Thm A, K=Q, r=1; the deduction is Hu's §§2–6, audited here).** For fixed
 k ≥ 1 and ε > 0, `Σ_{m≤kN} f_k(m,N) ≪_{k,ε} N^ε`. In particular, ES witness counts satisfy f_3(4,n) ≪_ε n^ε, and by
-FRONTIER §2.1 (injective (★) ↦ solution map, ordered) R(n) ≤ 6 f_3(4,n) ≪_ε n^ε. The constants are ineffective.
+FRONTIER §2.1 (the (★) ↦ solution map is injective into ordered solutions) R(n) ≤ 6 f_3(4,n) ≪_ε n^ε for odd n ≥ 3. The constants are ineffective.
 
 **Extension S: signed representations, with no height cap.** This is our deduction from Hu's Thm 2.2; it is not in Hu.
 It is CONDITIONAL on the same Thm 2.1.
@@ -181,10 +182,12 @@ Then F^±_k(n) ≪_{k,ε} n^ε. In particular, signed 3-term representations of 
 * The mechanism is p-adic repulsion: Vojta on a fibre power blown up along the diagonal, with the pole-only boundary
   counted once.
 * The unconditional bound R(n) ≪ n^{6801/21497+ε} (STATUS §1B) is unchanged. Theorem HU and Extension S are separate
-  CONDITIONAL statements. Nothing unconditional improves, and the unconditional target in STATUS §2 / FRONTIER §7
-  ("R(n) past 6/19") stands as before.
-* Screening: every lower-tail and zero falsifier is vacuous for an upper bound. The figures are consistent with
-  f(n) ≥ (log n)^{log 6+o(1)} and with Elsholtz–Planitzer's expected exp(O(log n/log log n)).
+  CONDITIONAL statements. Nothing unconditional improves, and the unconditional target in STATUS §2 item 6 /
+  FRONTIER §7 ("R(n) past 6/19") stands as before.
+* Screening: every lower-tail and zero falsifier is vacuous for an upper bound. The conditional bound is consistent with
+  the almost-all lower bound f(n) ≥ (log n)^{log 6+o(1)} (FRONTIER §1, Elsholtz–Planitzer). It is also weaker than
+  the divisor-scale upper bound exp(O(log n/log log n)) conjectured in Elsholtz–Planitzer [EP21, Conj. 1], as cited by
+  Hu.
 
 ## 5. F1–F4 screens (`data/z58/screens`)
 
@@ -197,9 +200,7 @@ Then F^±_k(n) ≪_{k,ε} n^ε. In particular, signed 3-term representations of 
 
 ## 6. What would change this verdict
 
-* A counterexample to Prop 3.2. This needs a subvariety of U_k^q whose pole-only K+D is not psef. Such a subvariety would
-  be covered by curves with deg f*(K+D) < 0 through general points. The likeliest place to look is a surface that is
-  covered by G_m-curves (two pole points each) and has negative K_W·C.
+* A counterexample to Prop 3.2, i.e. a subvariety of U_k^q whose pole-only K+D is not psef.
 * A failure of model compatibility in (5.3) or §6(3).
 * A defect in OAI26 Thm A itself.
 
@@ -208,61 +209,67 @@ Our attempts found none of these.
 ## 7. Linked task: can height repulsion give a path to pointwise ES?
 
 The question is whether Hu-type repulsion can rule out too many relations induced by a hypothetical Type II failure at
-one prime. The user-side upper bound for locally clearable packets is not duplicated here.
+one prime. The user-side upper bound for locally clearable packets is not duplicated here. Only the two scoped
+statements below are claimed. Constructions they do not cover are untouched.
 
-**Template.** A repulsion route needs two things:
-* A fixed variety V with property (Ψ): every subvariety of every V^q has pole-only K+D psef. Hu's §§4–6 use only this
-  property and the shape of A(H,S). Assessment: the argument transfers verbatim, but we did not re-audit it for general V.
-  Under Thm 2.1, V then has ≪ p^ε points of height ≤ p^A with poles in S, wt(S) = O(log p).
-* A construction that turns failure at p into ≥ p^η such points, for a fixed η > 0.
+**Template (definition only).**
+* Call a fixed variety V *(Ψ)* if every subvariety of every V^q has pole-only K+D psef. This is the property Hu's
+  Prop 3.2 proves for U_k.
+* A repulsion route would combine a Hu-type bound on V with a construction that turns failure at p into ≥ p^η points of
+  V of height ≤ p^{O(1)}, with poles in some S of weight O(log p).
+* Whether Hu's counting argument extends to other (Ψ)-varieties is **not** checked here.
 
-Below are three obstructions. They are scoped to the failure consequences the campaign actually has: Mordell/subgroup
-structure, norm representations, PairedNorm, and index sweeps.
+**7.1 (logic; PROVED, trivial).** Suppose a route uses only some consequence 𝒮(p) of failure, together with an
+ineffective bound valid for all p. Then it proves that 𝒮 holds for only finitely many p. So it cannot succeed for any 𝒮
+that holds for infinitely many primes. Finite controls alone cannot decide this.
 
-**7.1 (logic; PROVED, trivial).** Suppose the construction uses only a consequence 𝒮(p) of failure. Then, under
-Thm 2.1, it proves that 𝒮 holds for only finitely many p (ineffectively). So 𝒮 must itself be a statement with finitely
-many exceptions.
-* Finite controls cannot refute such a route, because of ineffectivity.
-* Infinitude of 𝒮 does refute it. Example: PairedNorm hypotheses (`D/news/ct1`) hold at 67369 and 695689, where Type II
-  succeeds. Infinitely many such primes are expected (a Dickson-type prime triple family, per the NORM lane; not
-  re-verified here). Any 𝒮 of that strength is dead for this purpose.
+**7.2 (fixed positive-definite norm data give p^{o(1)} points; PROVED rel. the classical representation count).**
+Fix the following:
+* J;
+* positive-definite integral binary quadratic forms Q_1,…,Q_J;
+* A, and a bound B.
 
-**7.2 (fixed-index size gap; PROVED rel. the divisor bound).** Suppose a construction reads off representations of J
-integers N_j ≤ p^{O(1)} by fixed binary forms (fixed J), and computes its outputs polynomially from them. Then it has at
-most Π_j r_{Q_j}(N_j) ≪_J p^{o(1)} outputs.
-* PairedNorm is an instance. The choices of (x,y,u,v) are at most r(X)r(K). The splits (i,j,c) lie on the ellipse
-  c² + 12(i−M/2)² = p + 3M², so there are ≪ p^{o(1)} of them.
-* Hence no fixed-index norm deformation reaches p^η points. Hu's escape lemma (Lemma 4.1) never engages, since it needs
-  power-many points to start.
-* Power size requires sweeping ≥ p^η indices.
+Suppose a construction:
+* takes positive integers N_j ≤ p^A;
+* chooses one representation of each N_j by Q_j;
+* emits at most B outputs per tuple of choices.
 
-**7.3 (index marking destroys (Ψ); PROVED, elementary).** At index h the witness has the shape N_h | b² + q_h with
-N_h = M+h and q_h = 4h−1. For h = 1 this is the exact Mordell consequence that every divisor of M+1 is ≡ 1 mod 3.
-Putting the index h in as a coordinate gives
-`Σ : b² + 4h − 1 = 4c(M+h)`, equivalently `4(c−1)(M+h) = b² − p` (p = 4M+1).
-* Σ is linear in h. For fixed c ≠ 1 and M, h = (b² − 1 − 4cM)/(4(c−1)) is a polynomial in b.
-* At c = 2 and odd b, h = (b²−1)/4 − 2M is an integer. This gives ≫ H^{1/2} integral points of height ≤ H on the fibre
-  Σ_M, with S = ∅ and no failure assumed.
-* So no Hu-type ≪ H^ε bound holds on Σ_M, and (Ψ) fails. These are A¹-curves with a single pole point.
-* The same happens for any witness F(h,w) = c·(M+h) that is linear in h with a nonconstant h-coefficient: solve for h.
-* The paired and scaled variants behave the same way. Take N_a = aM + b_a with q fixed, which are norms from ℚ(√−3) as
-  in the scaled frames, and mark the coefficients a, a′. The result is conic bundles over the (a, a′)-plane, which are
-  rational. The PairedNorm quadric 3(x²+3y²) − (u²+3v²) = 2 itself has K+D = −2H with the pole boundary at infinity.
-* Failure-forced points therefore sit inside sets that are already large without failure. Under failure, all h ≤ H
-  qualify. Typically about H(log p)^{−1/2} do (Assessment, heuristic). That ratio is only polylogarithmic.
+Then it has at most B·Π_j r_{Q_j}(N_j) ≪_{Q,A,B,J,ε} p^ε outputs. The input fact is r_Q(N) ≪_{Q,ε} N^ε for positive
+definite Q of discriminant Δ: proper representations by the forms of discriminant Δ number w·#{b mod 2n : b² ≡ Δ mod 4n},
+and one sums this over n = N/g².
+* The PairedNorm data of `D/news/ct1` is an instance. X = x²+3y² and K = u²+3v² give at most r(X)·r(K) choices.
+* Its splits satisfy c² + 3(2i−M)² = p + 3M², because c² = p + 12ij with i+j = M. So there are at most r_{x²+3y²}(p+3M²)
+  of them.
 
-**Verdict (BARRIER-SCOPED, Assessment beyond 7.1–7.3).** Height repulsion at fixed dimension can only contradict
-configurations that are rare by a power of p. The failure consequences the campaign has are of two kinds:
-* fixed-index ones, which are rare only up to polylog factors and have p^{o(1)} multiplicity (7.1, 7.2);
-* index sweeps, which become linear, hence rational, when the index is marked (7.3).
+So no construction of this type can supply p^η points for fixed η > 0.
 
-A viable route would need a failure-forced relation, jointly over ≥ p^η indices, that is nonlinear in the index and has
-no polynomial witness families. That is a genuine joint supply relation; the nearest attempt (z107 `POTENTIAL` §§6–13)
-is obstructed.
+**7.3 (the unrestricted index-marked Mordell witness surface; PROVED, elementary).**
 
-Letting the dimension grow with log p (J ≍ log p/log log p, where joint failure becomes power-rare) is outside Hu's
-fixed-k theorem: the constants C_k are uncontrolled (Hu §7).
+*The h = 1 witness.* Let p = 4M+1 and suppose the first denominator (p+3)/4 = M+1 fails. Then every divisor of M+1 is
+≡ 1 mod 3, as in `ct1`. So −3 is a square modulo the odd number M+1, and by CRT there is an odd b with
+4(M+1) | b²+3. That is, (h,b,c) = (1, b, (b²+3)/(4(M+1))) is an integral point of
 
-Proposed FRONTIER §6 line: "Vojta/Hu height repulsion for pointwise ES (z108 `HU.md` §7): fixed-index failure data give
-p^{o(1)} points; index-marked witness varieties are linear in the index, so (Ψ) fails; this needs a nonlinear joint
-relation over p^η indices."
+`Σ_M : b² + 4h − 1 = 4c(M+h)`   (equivalently 4(c−1)(M+h) = b² − p).
+
+*Marking h as a coordinate gives power-many points without any failure.*
+* On Σ_M with c = 2, h = (b²−1)/4 − 2M, which is an integer for every odd b.
+* This gives the polynomial curve C : b ↦ ((b²−1)/4 − 2M, b, 2). It carries ≫ H^{1/2} integral points with coordinates
+  of height ≤ H (and h ≥ 1 once b is large), with S = ∅. No failure is assumed.
+* All coordinates on C are polynomials in b, so the only pole is at b = ∞. On C ≅ P¹, the pole-only boundary therefore
+  has deg(K+D) = −2+1 = −1. So Σ_M is not (Ψ), and no Hu-type ≪ H^ε bound holds on Σ_M.
+* Scope: Σ_M is taken unrestricted. We impose no primality of 4h−1 and no ES conditions at h ≥ 2, and we make no claim
+  about witnesses for h ≥ 2 or about other markings.
+
+**Verdict (BARRIER-SCOPED).** Height repulsion cannot be fed by either of the following:
+* (a) fixed positive-definite norm constructions as in 7.2, which include the PairedNorm data;
+* (b) index marking through the displayed unrestricted Σ_M.
+
+Nothing is claimed about other constructions.
+
+Hu's Theorem 1.1 is for fixed k, and its constants are uncontrolled as k grows (Hu §7). So it gives no bound at growing
+dimension.
+
+Proposed FRONTIER §6 line: "Vojta/Hu height repulsion toward pointwise ES (z108 `HU.md` §7): fixed positive-definite
+norm data (PairedNorm included) give only p^{o(1)} points (7.2). The unrestricted index-marked Mordell witness surface
+Σ_M : b²+4h−1 = 4c(M+h) has the polynomial curve c = 2, with ≫ H^{1/2} integral points and pole-only K+D of degree −1,
+so there is no Hu-type bound there (7.3). Other constructions are not covered."
