@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 7 | `6b4eaf5c74fc97118429c9f15b13c6cf11269acd` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base; from pin 6: §0 review line, one sentence in §6, §8 prime-input paragraph; no scripts or data) | **ACCEPT** (c1 fixed: padded smooth modulus is the primary Chang citation; no mathematical change; no open requests) |
 | 6 | `20d55a6db10bf2255ae765f1823499429367b81b` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 5: §0, §7 widened to every `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{49/20}`, §8 prime input from Chang Cor. 11 instead of GRH; no scripts or data) | **ACCEPT-WITH-ONE-FIX (c1, citation hygiene)**: §§1–9 PROVED rel. z79/z84/z83 inputs, ordinary ANT/CFT and Chang Cor. 11 (+ Wilmers for the §9 prime); no GRH, no Leopoldt |
 | 5 | `53a3179a4979548e45bbed27cc0f891eb7c0fcba` | §0-only relabel over pin 4 (Result/Label split, second report pointer, exact prime input) | **ACCEPT** (no mathematical change; statements accurate) |
 | 4 | `bc10ec3a3a75831741cdb50b3dd9b6e0c8cbc7d3` | cumulative `notes/z110/QUAD.md` §§0–9 (whole diff from base and from pin 3: §0, clarifications t1/t3/t4 in §§6,8, new §9; no scripts or data) | **ACCEPT**: §9 nonstandard-prime corollary PROVED rel. also Wilmers' PA-initial-segment theorem (as reported by D'Aquino 1997) and GRH via §8; §9 power-class version PROVED rel. §§4–7 (no GRH) |
@@ -14,9 +15,21 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all six. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all seven. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 7 (`6b4eaf5c7`) — citation fix
+
+Diff from pin 6: §0 review line (both reports through §9 at `20d55a6db`), "Recall that `Ê(ℚ) = {±1}`" in §6, and the §8
+prime input now takes `q = 2N·∏_{3≤p≤√log N} p` as the modulus in Chang's Corollary 11, with the bare power of two no
+longer used. Checked: `ℓ ≡ −1 (q)` ⇒ `ℓ ≡ −1 (2N)`; `q = N^{1+o(1)}`; `max_{p|q} log p = o(log q)`;
+`log rad(q) ≍ √log N` so Theorem 10's printed `log log rad(q)` is positive and large; `ℓ < q^{12/5+o(1)} ≤ N^{49/20}` for
+large N; `ℓ ≥ 2N−1` exceeds the fixed support bound. c1 is resolved. Extra reviewer numerics for the widened §7
+(scratch `stepanov2.py`, exhaustive over w): all primes `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{2.45}`, for N = 8, 16, 32, 64
+(4, 8, 17, 43 primes) have no admissible w — consistent, far below the proved threshold.
+
+**Verdict on pin 7: ACCEPT, no open requests.** Final labels as under pins 5–6.
 
 ## Pins 5–6 (`53a3179a4`, `20d55a6db`) — relabel, wider Stepanov range, GRH removed
 
