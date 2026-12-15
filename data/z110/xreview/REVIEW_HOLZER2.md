@@ -6,6 +6,11 @@ other reviewer's notes or reports on HOLZER and no author scratch.
 **Reviewed pin:** `46796687222ae0fb2a22b7617baceadf140a883f` (campaign/z110-holzer), descendant of base `8167c131b` (checked);
 diff from base = `notes/z110/HOLZER.md` only (+101 lines, no scripts or data); `git diff --check` clean.
 
+**Final pin rechecked (2026-12-15 ~20:50 UTC):** `5a54c535f925eae14dbca0563b3d649017c68f97`, descendant of `467966872` (checked);
+diff = `notes/z110/HOLZER.md` only (12 lines changed, no scripts or data); `git diff --check` clean. **Verdict at this pin:
+ACCEPT, no MUST.** See "Recheck of the final pin" at the end; the body below is the audit of `467966872` and still applies,
+since no statement, bound or proof step changed.
+
 **Scope audited:** §§0–4 in full, as mathematics. Inputs read: `notes/z83/IE1_DECIDER.md` §10 (U, IR), `notes/z84/IE1_ALGO.md`
 §§4–4.1 (Gram LLL in U), `notes/z79/IE1_BASE.md` §4 (Bézout, division). Comparison checked only against the archived local
 text `legendre.txt` (pdftotext of the Bovenzi–D'Aquino PDF, sha256 `bb19719d7167f374…`) and `data/z64/equiv/sources/precedent_nt.md` §3.
@@ -104,3 +109,49 @@ rows (z101, z109). If that input falls, all of §§1–4 fall with it; z79 Bézo
 
 Full proof audit of the single pin above, by hand, plus the independent integer tests listed. Not covered: line-by-line
 re-audit of z84 §4.1 / z79 §4 / z83 §10 (D1); any literature search beyond the two local files; any later pin.
+
+## Recheck of the final pin `5a54c535f925eae14dbca0563b3d649017c68f97` (diff against `467966872`, every hunk read)
+
+No bound, hypothesis or proof step changed. Hunk by hunk:
+
+* **§0 Label:** "pending independent audit" dropped. Consistent with this report (ACCEPT at this exact pin). I vouch only for
+  my own audit; I have not read `REVIEW_HOLZER.md`, so "two independent audits" is the author's/orchestrator's statement.
+* **§0 Review pointer:** now names `REVIEW_HOLZER2.md` (N1 fixed).
+* **§0 Comparison:** Cochrane–Mitchell, JNT 70 (1998), 62–66 named for the in-lattice bound, matching `precedent_nt.md` §3
+  (S2 fixed). "No claim about priority or the intervening literature" retained. S1 stands as an export caveat.
+* **§0 Inputs, new quantifier paragraph (S4, S6): correct.** Checked each sentence.
+  * Sufficiency as one `∀E₁` sentence: with roots, their congruence quotients and Bézout rows quantified universally, the
+    matrix is the open conjunction of the equation, (L), nonvanishing and the three orientation congruences, whose quotients
+    satisfy e.g. `|bY−r_aZ|/a ≤ b|Y|+|r_a||Z|`, a polynomial bound in the universally quantified data. OK.
+  * Necessity as "nonunit square divisor of a coefficient **or** reduced roots": the §3 argument proves exactly this
+    disjunction. With `j=(g,Z)`, `g'=g/j` it gives `g'²|g|a`, so a nonunit `g'` is a certificate; otherwise `g|Z`, then `g²|a`, so a
+    nonunit g is a certificate; otherwise Y is invertible mod a and the root exists. Same for the other two coefficients.
+    Certificates bounded by the coefficients. This form avoids an unbounded universal squarefreeness hypothesis. OK.
+  * "Completeness for the ring sentences and inclusion of U in the stronger theories, not conservation": correct and the right
+    thing to say; `U ⊆ IE₁⁻ ⊆ IE₁ ⊆ IΔ₀` is all that the Scope line needs.
+  * §1 over K and §2 flagged as external tools: correct.
+* **§0 Triage: HEADLINE → BARRIER-BROAD ("necessary tools in every U-countermodel, not an ES theorem").** Mathematically
+  accurate as a description: every model of U, hence any hypothetical U-countermodel to ES, satisfies (L) and (C). **R1
+  (non-blocking, for the orchestrator):** this is a constraint on countermodel constructions, i.e. on nonprovability
+  proofs; it is not a barrier against any proof of ES and must not be worded as one in FRONTIER. Under `AGENTS.md` §3 a
+  BARRIER-BROAD item goes to FRONTIER §3/§4 (here the natural place is checklist line 18), while the unchanged STATUS delta
+  asks for an edit of the STATUS §2 item-4 list of U theorems. The two are compatible with the z109 precedent but the routing
+  is the orchestrator's call, not something this audit certifies.
+* **§1:** "determinant monotonicity on positive forms" (`0<H<2G ⇒ det H≤2^d det G`) and "C depending only on d" — both correct
+  (bounds on `h_i²` are `2^{-i}` below and `2^d·∏_{j≠i}2^j` above).
+* **§2:** intrinsic hypothesis `A=Pᵀ diag(1,1,−1)P`, `S=PᵀP` added (S3 fixed); `y²≤xy≤1/2` (S5 fixed).
+* **§3:** "Z cannot vanish at a nonzero vector on the null cone" — correct (`aX²+bY²=0`, `a,b>0`).
+* **§4:** "double a form with odd cross coefficients first" — correct and harmless: zeros are unchanged and M is by definition
+  that of the symmetric matrix actually used, so (C) is then a bound in the doubled M. `H≥2` since `M≥1`; `x'≠0` by
+  primitivity (else the gcd is `H≥2`); `j≥0`; "classical Cassels reflection" credit. All correct (S5 fixed).
+
+**N3 (nit, new).** "`∀E₁` refers to signed coding as in `IE1_DECIDER` §10": §10 itself works in the ordinary `+,·,<,0,1` language
+and does not spell out a signed coding; the signed conventions are in that note's §§1–3 and `IE1_BASE` §4 (sign splitting).
+Pointer imprecision only.
+
+**Status of earlier items:** S2, S3, S4, S5, S6, N1 addressed. S1 (export wording, intervening-literature check before any
+external statement) and D1 (z84 §4.1 Gram LLL and z79 §4 not re-audited here) stand; neither is a defect of the note.
+No new numerical run was needed: nothing computational or quantitative changed. The earlier tests apply unchanged.
+
+**Final coverage:** exact pin `5a54c535f925eae14dbca0563b3d649017c68f97`, whole note, by hand. Not covered: D1 inputs line by
+line, literature beyond the two local files, the other reviewer's report, any later pin.
