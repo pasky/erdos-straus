@@ -1,7 +1,8 @@
 # REVIEW_UNITS2 — independent hostile audit of `notes/z110/UNITS.md` (z110, second reviewer)
 
 Reviewer: Claude (other lab than the author, Astra). One scoped audit, 15 Dec 2026, 21:02–21:11 UTC.
-Reviewed pin: `6224c10b2d234250209679dd952ef1d51caf7e55` (campaign/z110-units), `notes/z110/UNITS.md` §§0–5, 137 lines.
+**Final reviewed pin: `d52e8c9c36cb71f7825476c3a03da20b4f9f1bb8`** (campaign/z110-units; recheck 21:11–21:12 UTC, see the last section).
+First reviewed pin: `6224c10b2d234250209679dd952ef1d51caf7e55`, `notes/z110/UNITS.md` §§0–5, 137 lines; the sections up to "Coverage summary" were written against it.
 Ancestry from `8167c131b`: OK; scoped diff = that one file only (no scripts, no data); `git diff --check` clean.
 Direct inputs audited for applicability at their pins: `5a54c535f:notes/z110/HOLZER.md` §1, `03abc1e43:notes/z110/BRAUER.md` §7
 (both pins are ancestors of campaign/z110 and the two files there are byte-identical to the pins; they are **not** in the tree
@@ -10,7 +11,7 @@ Independence: I read no other reviewer's report or review file for UNITS, HOLZER
 
 ## Verdict
 
-**ACCEPT — the proof is correct relative to its stated inputs; label "PROVED rel. the inputs" stands. No MUST fix.**
+**ACCEPT at the final pin `d52e8c9c3` — the proof is correct relative to its stated inputs; label "PROVED rel. the inputs" stands. No MUST fix; all five SHOULD items resolved (one residual wording note for export).**
 Five SHOULD items (exposition and export wording) below. ES is untouched; nothing here is an ES result.
 
 Exact statements I confirm (R any signed model of U, F its fraction field, K the ordered real closure; L a **fixed ordinary**
@@ -107,3 +108,27 @@ SHOULD
 Independent: full proof §§1–5; BRAUER §7 closure paragraph; HOLZER §1 argument and its applicability; numeric identity checks.
 Read for statement match only: `IE1_DECIDER` §10, `IE1_BASE` §4, `IE1_ALGO` §4–4.1. Not covered: literature after 1993;
 a fully syntactic E₁ write-out of V; Lean; the classical theorems listed above. No ES claim reviewed or made.
+
+## Recheck of the final pin `d52e8c9c36cb71f7825476c3a03da20b4f9f1bb8` (21:11–21:12 UTC)
+
+Ancestry `6224c10b2 → d52e8c9c3`: one commit, OK. Full diff from `6224c10b2` read: `notes/z110/UNITS.md` only, +15/−9 (144 lines);
+cumulative diff from `8167c131b` is still that single file; `git diff --check` clean. No mathematical statement, bound or proof
+step outside the passages below changed.
+
+| change | check | result |
+|---|---|---|
+| §5 explicit predicate `¬Valid(D,T,s₀) ∨ ∃s∈Box(D,T)[W(s) ∧ |N(z)|+j≤D ∧ H(x,y)≤T]`, box `C(1+D+T)^e` with C,e depending only on l | `Valid` and `W` are open (polynomial identities/inequalities on basis coordinates, supplied inverse, Bézout row, λ-quotients, residue in 1..l−1 — ordinary by discreteness); disjunction of open with bounded-existential is E₁ after sign splitting; parameters are the tuple (D,T,s₀), s₀ itself unbounded as a parameter. Base: normalisation of s₀ lands in the box. Step, all j: `|N(z′)|≤|N(z)|/l≤|N(z)|−1` gives `+j+1≤D`; `H′≤T` uses `T≥(2^{l+1})^d` from `Valid`; rebalancing keeps the state in the same box. At j=D: `N(z)=0` contradicts `z≠0` in W. One IR application on theorems. | correct; SHOULD 2 resolved |
+| §1 constants "uniform in the model and in all varying data" | matches my derivation (constants from HOLZER §1, the embedding matrix and the finite ideal list only) | correct |
+| §2 heading names Kummer's lemma | — | SHOULD 4 resolved |
+| §3: product `(−z)^l`; conjugation trivial on `B/λB`; final contradiction rewritten as `0≡3x mod l`, `l≥5`, `x≢0` | all three statements correct | SHOULD 3 resolved |
+| Inputs: pins `5a54c535f` (HOLZER §1), `03abc1e43` (BRAUER §7); "replay is by the proof"; dependencies live on the assembly branch | pins equal the ones I audited; both are ancestors of campaign/z110 with identical files | SHOULD 5 resolved |
+| §0 Label: dropped "independent audits pending" | consistent with this ACCEPT; I have not read `REVIEW_UNITS.md` and do not vouch for its verdict | acceptable |
+| §0 STATUS delta: "affirmative answer to Smith's 1993 Question 5.5 as posed (and examples for 5.6); no priority claim" | Archived Smith text: IE₁ is Wilmers' bounded existential induction (so U ⊆ IE₁ applies); Q5.5 asks for exponent 3 in IE₁, Q5.6 for other odd exponents in IE₂; Smith proves exponent 3 only in IE₂. "As posed" and "examples" (all regular odd primes, a schema) are accurate. | accurate; SHOULD 1 resolved, residual note below |
+
+Residual (non-blocking, for the export): the STATUS-delta sentence itself should carry "later literature unchecked" (it is only in
+the Motivation paragraph), and the master line should keep "for each fixed regular l". AGENTS §3 priority gating is the
+orchestrator's call.
+
+**Verdict at `d52e8c9c36cb71f7825476c3a03da20b4f9f1bb8`: ACCEPT. No MUST, no open SHOULD.** Coverage is the union of the first-pin
+audit above and this full-diff recheck; no part of the final note is unreviewed by me. Not covered remains as listed in the
+coverage summary (the syntactic write-out item is now covered at the level of the displayed predicate).
