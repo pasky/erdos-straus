@@ -1,5 +1,5 @@
-Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–E, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution) + Assessment (§§3, 5–6, 9)
-Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; Lemmas D–E of §9 as stated; the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `m < p`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
+Result: A blind (unprimed) reconstruction of the ES reduction converges, in every formulation tried, on the tied-modulus divisor event B2; its first-principles reading is a **bit budget**: at a window `m ≡ 3 (4)`, `k = (p+m)/4`, quadratic reciprocity supplies the class bit `(ℓ/m) = (ℓ/p)` about each prime `ℓ | k` (the only information used here; no claim that nothing else can be known about a given factorisation), and, given a prime `ℓ | k` with `(ℓ/m) = −1`, a solution is forced as soon as ratios of divisors of the `ℓ`-free part of `k` cover `ker(Jacobi_m)` (Lemma C, certificate OPC); OPC with windows `m ≤ 999` is not universal (42 of the 20,513 𝔐-primes ≤ 10⁷ have none). No proof or disproof of ES; nothing CLAIMED.            Label: PROVED (Lemmas A–E, Props 1–3, elementary) + CERTIFIED (§4 census, one Python engine, each hit re-verified as a solution; §9 Remark H panel) + Assessment (§§3, 5–6, 9)
+Scope: Claimed: the equivalences of Prop. 1–3 for primes `p ≥ 5`; Lemmas A–C for primes `p ≡ 1 (4)` and windows `m ≡ 3 (4)`; Lemmas D–E of §9 as stated; Remark H of §9 on its 27 listed inputs only (22 searched, 5 witness-only); the finite census of §4 with the stated engine and range. Not claimed: ES(p) for any new p; eventual positivity or failure of OPC; any barrier theorem (§3 is an Assessment that points to existing barrier theorems); novelty — Prop. 1 is Elsholtz–Tao's parametrisation and coincides with `notes/z84/GEOM_LATTICE.md` Thm 1, the prime-`m`, `m < p`, `(p/m) = −1` case of Lemmas A–B is `DETERMINISTIC_EXISTENCE.md` Prop 3.4 and the general symbol identity is in `LONGSHOT_PIGEONHOLE.md` §1.2 (T1/Lemma CT), Lemma C/OPC is the symmetric-seed budget-one case of `LONGSHOT_PIGEONHOLE.md` §§1.1–1.2 and `notes/z84/BUDGET_MULTI.md` §2 Thm B(2) and a relative of PC/FC in `notes/z84/SUMPROD_EXPAND.md`, Prop. 2 is the five-slice forest of FRONTIER §3 (`Z60_TRACE.md` treats the `4 | w` slice in matrix form), Prop. 3 is a Richaud–Degert reading (`MARKOFF_ES.md` has an analogous but different RD subfamily). The blind phase used no repository file; overlaps were found only afterwards.
 Review: cross-model — data/z110/xreview/REVIEW_NOVA.md (coverage per report); live reviewer notes addressed in §7
 Triage: NULL (mechanism) / DATA (§4 OPC census)
 STATUS delta: none
@@ -159,7 +159,7 @@ the Remark of §2 requires; 327,418 have a strict one.
 
 ```
 uv run --offline --no-project python scripts/z110_nova_check.py 300      # < 5 s
-uv run --offline --no-project python scripts/z110_nova_extra.py 600      # §9: Lemmas D, E (both directions), F2 at 131; < 10 s
+uv run --offline --no-project python scripts/z110_nova_extra.py 600      # §9: Lemmas D, E (both directions), F2 at 131, Remark H panel; < 10 s
 uv run --offline --no-project python scripts/z110_nova_opc.py 1000000 999 M    > /tmp/a.txt   # = data/z110/nova/opc_M_1e6.txt
 uv run --offline --no-project python scripts/z110_nova_opc.py 10000000 999 M   > /tmp/b.txt   # = data/z110/nova/opc_M_1e7.txt
 uv run --offline --no-project python scripts/z110_nova_opc.py 10000000 999 all > /tmp/c.txt   # = data/z110/nova/opc_all_1e7.txt
@@ -203,6 +203,18 @@ then `4BD′ − (B+D′)/F = U²p`, so `c := (B+D′)/F ∈ ℤ`; `A ≡ A′ �
 So every Pell-type relation on a form `[c,2g,t]` of discriminant `−4p` yields a square-numerator near-hit with the Type II
 sign on the `F`-part and the opposite sign on the `U`-part; hits are `U = 1`. (Example: at `p = 3361`, where II₁ is empty,
 `(c,t,g,F,U) = (31, 8270, 503, 49, 3)` gives `4/3361 = 9/(5·1514) + 1/(3361·49·1514) + 1/(3361·49·5)`.)
+
+**Remark H (a 27-input panel; CERTIFIED on these inputs only, not a census).** For odd prime `U = 3`: a Lemma E relation
+with `U = 3` is the same thing as a II₁ solution `9p+c = 4bd`, `c | b+d`, of `9p` at a window `c ≡ 1 (3)` (then
+`bd ≡ c ≡ 1`, so `b ≡ d ≢ 0 (3)`, `g = (d−b)/3`, `F = (b+d)/c`, `t = (cF²−1)/9`; conversely `cF² ≡ 1 (3)` and `3 ∤ bd`
+give `c ≡ bd ≡ 1`). At the 22 primes of 𝔐 below `3·10⁶` listed in `data/z110/nova/ii1_zero_U.txt` — each has no II₁
+solution, i.e. no relation with `U = 1` — the least odd `U > 1` with a relation (`c ≡ 3 (4)`, `gcd(U, bdc) = 1`) is 3 at
+20 of them and 5 at 7681 and 1312921 (replayed by search in `z110_nova_extra.py`; the list agrees with
+`data/z84/geom_lattice/m1_2_1e8.txt` per the reviewer). For five further II₁-zero inputs of `notes/z84/GEOM_LATTICE.md`
+§7.2 (3622081, 3888889, 6193441, 18133369, 11119687681) a `U = 3` witness is recorded and replayed as a relation only
+(supplied by the director; emptiness of II₁ and minimality are not re-searched here). So on this panel the square
+numerator of `4/p = U²/(BD′)+1/(pFD′)+1/(pFB)` is 9 or 25. No statement is made outside the panel; I have no arithmetic
+explanation beyond "the II₁ line of `9p` at windows `c ≡ 1 (3)` is the next family of tickets", and no step from `U = 3` to `U = 1`.
 
 **Candidates tried and where they stop (Assessment; not barrier theorems).** (1) Subgroup/parity forcing. An argument
 that sees only the residue of the total `N` modulo the modulus must allow `N` to be prime, so it yields a divisor in the

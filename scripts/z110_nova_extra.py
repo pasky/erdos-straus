@@ -6,6 +6,8 @@ Exits non-zero on any mismatch; about 1 minute at the default.
   (D)  every solution x<=y<=z of 4/n, n odd, 3 <= n < NMAX: 2-adic valuations (a,b,b), a<b, v2(y'+z') = b-a
   (D') every solution of 4/131 has its least-valuation denominator odd  (so 8/131 = 2/x+1/y+1/z has near-hits)
   (G)  greedy near-hit 4/p = 1/x+1/y+2/(pxy), x=(p+3)/4, y=(p^2+3p+8)/12 odd, for primes p = 1 (24), p < 20000
+  (H)  the 22 supplied inputs of data/z110/nova/ii1_zero_U.txt: II_1(p) empty, least odd U>1 and first witness as listed;
+       5 further W-lines: the relation only (no search)
   (E)  forward: all (c,t,g,F,U) with ct=p+g^2, cF^2-tU^2=1, cF=gU (2) found by search (primes p = 1 (4), p<2000, g<40, U<400)
        converse: all positive factorisations 1+4f^2p = A*A' (primes p = 1 (4), p<300, f<60) with f=FU, U odd>=1, gcd(F,U)=1,
                  A=A'=-1 (4F), A=A'=1 (U) come from such data
@@ -98,6 +100,43 @@ def main():
                     assert c * t == p + g * g, ("converse", p, f, A)
                     if g < 40 and U < 400: assert (p, F, U, A) in seen, ("converse not found by the forward search", p, F, U, A)
                     nC += 1
+    # (H) the 22 supplied II_1-zero inputs of data/z110/nova/ii1_zero_U.txt (a check of these inputs only, not a census)
+    def first_relation(n, U):
+        B = 1
+        while 4 * B * B - 2 * B <= n:
+            D = max(B, n // (4 * B) + 1)
+            D += (B - D) % U
+            Dhi = (n + B) // (4 * B - 1)
+            while D <= Dhi:
+                cc = 4 * B * D - n
+                if cc > 0 and (B + D) % cc == 0 and gcd(U, B * D * cc) == 1 and cc % 4 == 3: return (B, D, cc, (B + D) // cc)
+                D += U
+            B += 1
+        return None
+    nH = nW = 0
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'z110', 'nova', 'ii1_zero_U.txt')
+    for line in open(path):
+        if line.startswith('#') or not line.strip(): continue
+        if line.startswith('W'):       # witness-only line: replay the relation, no search
+            p, U, B, D, cc, F = map(int, line.split()[1:])
+            assert p % 840 in (1, 121, 169, 289, 361, 529) and p * U * U + cc == 4 * B * D and cc % 4 == 3
+            assert (B + D) == cc * F and (D - B) % U == 0 and gcd(U, B * D * cc) == 1
+            g = (D - B) // U; t = (cc * F * F - 1) // (U * U)
+            assert (cc * F * F - 1) % (U * U) == 0 and cc * t == p + g * g and cc * F * F - t * U * U == 1 and cc % 3 == 1
+            assert Fr(4, p) == Fr(U * U, B * D) + Fr(1, p * F * D) + Fr(1, p * F * B)
+            nW += 1; continue
+        p, U, B, D, cc, F = map(int, line.split())
+        assert is_prime(p) and p % 840 in (1, 121, 169, 289, 361, 529)
+        assert first_relation(p, 1) is None, ("II_1 not empty", p)
+        for U2 in range(3, U, 2): assert first_relation(p * U2 * U2, U2) is None, ("smaller U", p, U2)
+        assert first_relation(p * U * U, U) == (B, D, cc, F), ("witness", p)
+        g = (D - B) // U; t = (cc * F * F - 1) // (U * U)
+        assert (D - B) % U == 0 and (cc * F * F - 1) % (U * U) == 0 and cc * t == p + g * g and cc * F * F - t * U * U == 1
+        assert Fr(4, p) == Fr(U * U, B * D) + Fr(1, p * F * D) + Fr(1, p * F * B)
+        if U == 3: assert cc % 3 == 1
+        nH += 1
+    print(f"(H) {nH} supplied II_1-zero inputs: II_1 empty, least odd U and first witness as listed; {nW} further witness-only lines replayed")
     print(f"Lemma D on {nD} solutions (odd n < {NMAX}); 4/131: {n131} solutions, pivot always odd; greedy near-hits: {nG}")
     print(f"Lemma E forward instances: {nE}; converse factorisations: {nC}")
     print("ALL CHECKS PASSED")
