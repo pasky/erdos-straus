@@ -7,6 +7,7 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 
 | # | author pin (full SHA) | scope reviewed | verdict |
 |---|---|---|---|
+| 15 | `ca46fa01205107b74d88d5b1df00de20ea951024` | cumulative `notes/z110/QUAD.md` §§0–21, final delta (whole diff from base; from pin 14: exactly one added paragraph, "Shorter bound" in §18; no scripts or data) | **ACCEPT**: the added paragraph is correct (PROVED rel. z83 §10 for the transfer to U); all earlier verdicts carry over |
 | 14 | `0b7ae4e55a84ca0f959cde1d6db32f261bf43b76` | cumulative `notes/z110/QUAD.md` §§0–21, "stable pre-final" (whole diff from base; from pin 13: 16 changed lines — §0 Label/Review, FIBRES pointer moved to `8ff5c523b`, one optional unused GRH paragraph in §8, wording in §21, a closing Assessment; no scripts or data) | **ACCEPT** as wording-only: no theorem changed; verdicts of pins 1–13 carry over unchanged (§§2–9 ACCEPT; §§10–20 ACCEPT relative to z110 BRAUER/HOLZER/FIBRES, not audited here; §18 ACCEPT; §21 light) |
 | 13 | `8a6eb648dccb8010e6d57c781c7022ee1c5d9a76` | cumulative `notes/z110/QUAD.md` §§0–21 (whole diff from base; from pin 12: §0, one label line in §18, new §21; no scripts or data) | §0/§18 edits **ACCEPT**; §21 **LIGHT REVIEW ONLY** — logical skeleton checked, steps 2–4 (finite-precision local certificates) not line-checked; label CONDITIONAL (on an all-squares U-model embedded in a true-arithmetic host keeping P prime) is appropriate |
 | 12 | `1a6d2096ccce46cefd5075b795373befc98944b9` | cumulative `notes/z110/QUAD.md` §§0–20 (whole diff from base; from pin 11: §0 and new §§19–20; no scripts or data) | **ACCEPT (relative)**: §§19–20 PROVED rel. the same inputs as §§14–17 (FIBRES §§1–4 at `58eb75d79`, BRAUER at `03abc1e43`; not audited here) and Wilmers for the IE₁ family |
@@ -22,9 +23,44 @@ Base: `8167c131b`. Report updated at each meaningful pin; newest coverage first.
 | 2 | `f49d22ee5c95e9f6dd058183836a0fe13458a0ac` | cumulative `notes/z110/QUAD.md` §§0–8 (whole diff from base and from pin 1; no scripts or data) | **ACCEPT**: §§1–5,7 as PROVED rel. stated inputs; §§6,8 as CONDITIONAL on (L₂) and rel. Dirichlet GRH. Suggestions s1–s4, none blocking |
 | 1 | `b237acdd2933ad49fb4c5a09360f1e2a79fa0bc8` | `notes/z110/QUAD.md` §§0–4 (whole diff; no scripts or data) | **ACCEPT-WITH-MINOR-FIXES** (m1–m5 below; none affects correctness); all five fixed in pin 2 |
 
-Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6 → 1a6d2096c → 8a6eb648d → 0b7ae4e55`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
-for all fourteen. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
+Ancestry `8167c131b → b237acdd2 → f49d22ee5 → b7ef80100 → bc10ec3a3 → 53a3179a4 → 20d55a6db → 6b4eaf5c7 → fb32767b7 → 7d2e2585b → 1b133b62d → 792164de6 → 1a6d2096c → 8a6eb648d → 0b7ae4e55 → ca46fa012`: verified; all diffs touch only `notes/z110/QUAD.md`; `git diff --check` clean
+for all fifteen. Ancestry of pin 1 from `8167c131b`: verified (`git merge-base --is-ancestor`). Diff `8167c131b..b237acdd2` touches only
 `notes/z110/QUAD.md` (+86 lines). `git diff --check`: clean.
+
+## Pin 15 (`ca46fa012`) — final delta: §18 "Shorter bound"
+
+Diff from pin 14: two added lines (one paragraph). Claim: in condition 3 of §18 one may require `d² < P`. Checked: among
+root certificates `(m, w)` with `m ≡ 3 (4)`, `1 ≤ m ≤ d`, `n + w² ≡ 0 (m)` (n ≡ 1 (8)), take m least (E₁ least-number
+principle in IE₁). If `m² > n`, let r be the odd one of `w, m−w` (`r = m` if `w = 0`); then `n + r² ≡ 2 (8)` is divisible
+by `2m`, `t = (n+r²)/(2m)` is a positive integer with `mt ≡ 1 (4)`, so `t ≡ 3 (4)`, and `t < (m²+m²)/(2m) = m`; r reduced
+mod t is a root of `−n`, contradicting minimality. Hence `m² ≤ n`, strict for prime n, and `m < P` is coprime to P. The
+statement with the open guard (`n = 8a+1`, `d = 4b+3`, `n + z² = hd`) and bounded output is `∀E₁`, so it transfers to U by
+z83 §10; no primality is needed in the guard. ✓
+
+**Verdict on pin 15: ACCEPT.**
+
+## Final summary (pin `ca46fa012`)
+
+| sections | content | verdict | relative to |
+|---|---|---|---|
+| §§2–4 | transfer lemma for ordinary orders; `n | Φ_m(z)`, `(n,m)=1` ⇒ `n ≡ 1 (m)` in U; odd order at every ordinary modulus | ACCEPT, PROVED | z79 Bézout, z84 LLL (both re-read), ordinary algebra |
+| §§5–7 | ray lemma; tower lemma (no Leopoldt); Stepanov lemma for all `ℓ ≡ −1 (2N)`, `ℓ ≤ N^{49/20}` | ACCEPT, PROVED | the above + ordinary CFT/Kummer theory |
+| §§8–9 | finite-support exclusion for `P−1`; Smith's dyadic split has both factors infinite; nonstandard prime divisor in IE₁; power-class test | ACCEPT, PROVED | + z83 §10 (U only), Chang Cor. 11 (padded modulus), Wilmers (as reported by D'Aquino) |
+| §§10–13 | `π₁(R[1/2P])^{(2)} ≅ C₂*ℤ₂*ℤ₂`; `Pic R[√−P]` 2-divisible; dihedral tower split at ordinary primes | ACCEPT, PROVED-relative | z110 BRAUER §§1–2,6–7 @`03abc1e43`, HOLZER §3 @`5a54c535f` — **not audited here** |
+| §§14–17, 19–20 | signed 2-adic specializations; four squareclasses mod `Py²−x²`; near powers; moving families | ACCEPT, PROVED-relative | §§10–11 + z110 FIBRES §§1–4 @`8ff5c523b` — **not audited here** (+ Wilmers in §20) |
+| §18 | parity switch for three-square representations, with `d² < P` | ACCEPT, PROVED | z109 MODEL §2 (§§3–4 for the remark), z83 §10, ordinary Minkowski |
+| §21 | host-prime inverse-Galois screen | CONDITIONAL; **light review only** | as stated in the note |
+
+Independent work by the reviewer: blind reconstruction of §3 and of the tower lemma before reading the pins; line-by-line
+checks of every section above except §21 steps 2–4; exact-arithmetic numerics for §2 (LLL balance), §7 (exhaustive over
+w for N ≤ 64 over the whole widened window) and ordinary shadows of §§8, 16, 18 (scratch only, not committed).
+Not done: audit of z110 BRAUER / HOLZER / FIBRES; re-derivation of z83 §10; any literature or priority check (offline);
+the original PDFs of Smith 1993, Wilmers 1985, Chang.
+
+Nothing in the note decides ES, the provability of ES in IE₁, or whether every odd prime has a quadratic nonresidue in
+U / IE₁. The residual target isolated by §§16, 18 is the `∀E₁` statement "every prime `≡ 1 (8)` with a three-square
+representation has one of type 2" (true for all 556 ordinary primes tested); if IE₁ proves it together with the existence
+of a representation, all-squares primes are excluded. Neither is known.
 
 ## Pin 14 (`0b7ae4e55`) — stable pre-final (wording only)
 
