@@ -1,9 +1,9 @@
 ## §0
 
-Result: At a fixed odd prime p≥5, ES(p) is equivalent to positive-rate real boundary approximation on one log Calabi–Yau surface by positive ℤ[1/p]-points in a specified p-adic sector, along a prescribed sequence of pole orders; the converse rigidifies even slowly moving targets.  Label: CONDITIONAL on rational-point truncated Vojta as specified in §3 (elementary in the fixed rational, exponent >1/2 version).
+Result: At a fixed prime p≥5, ES(p) is equivalent both to real edge approximation by positive ℤ[1/p]-points in a specified sector and to recurrent power-close pairs at fixed delay with no prescribed real target; allowing any diverging delay budget gives such pairs even at 8/131 and 8/241.  Label: CONDITIONAL on rational-point truncated Vojta in §3 for rigidity (elementary in the rational, exponent >1/2 version); §11 supply relative to Kummer-field GRH.
 Scope: A bidirectional reduction and gap theorem, not an existence proof for the approximants. Also works as a test for 8/p, including its failures. No general strong approximation claim.
 Review: none
-Triage: TARGET
+Triage: METHOD-CX (even interior, profinite block returns under arbitrarily slow delay growth); equivalent targets not proposed for STATUS
 STATUS delta: none
 
 # GEOM — approximation to the open edges, not to the vertices
@@ -167,3 +167,110 @@ links a p-power, a square and a small error. Here `|V|/U≤P^{-δ+o(1)}` and `ab
 **Finite check (one Python integer engine; no independent replay of the lift tests).** `ulimit -v 900000; timeout 30 uv run --offline --no-project python scripts/z108_geom.py`. The script searches for a first sorted solution at each prime by factoring the square in the two-term remainder identity, not by (2),(3); on each success it tests the transfer polynomials at three arguments including p and the sector's unit conditions. No evaluation of factorial-sized powers is required. On the 76 primes `5≤p<400`, first witnesses by type `(I,II)` are `(53,23)` for h=4 and `(58,14)` for h=8 with the four misses in F2. For `star,gstar,r8,extra` respectively the counts are `(8,6),(26,12),(9,3),(4,1)` with no misses. This checks algebra, not (4) or the eventual assertions.
 
 **Next attack (Assessment).** Compared to elementary spacing and the ordinary abc test, the gain from the geometric converse in A is the two-pole sector at rate at most 1/3. To exploit it one would need a short ratio approximation along the prescribed high orders. The one-pole channel already specializes by elementary arithmetic; §5 shows why substituting plentiful unsynchronized returns is invalid. No recognized general conjecture of strong approximation or rational density is shown to imply this shrinking-target lower bound.
+
+## 8. R2: recurrence without a prescribed target
+
+The contact can instead be between **two actual high rows**. This changes the quantifiers: no target is specified, algebraic or otherwise, and in the first version there need not even be a common real limit. Write `P_j=p^j`, and let `t(j)` denote shares of a point with the §1 sector at j. Require `t₁,t₂≥η` with some fixed `η>0`. In this section assume (4).
+
+**Pair theorem.** Each of the following is equivalent to E(h,p), for h and p as in §1.
+
+* **Fixed delay.** There exist `δ,η,C>0`, an integer `m≥1` and a sequence of positive integers `j→∞`, `j→1` in `ℤ̂`, with a pair of rows at `j,j+m` satisfying `max u_i≤C P_s` at each order `s=j,j+m` and `‖t(j)−t(j+m)‖∞≤P_j^{-δ}`. Pairs can be unrelated; the second orders need not tend to 1 profinitely.
+* **Nonlacunary returns.** There are `δ,η>0`, a strictly increasing sequence `j_n→∞`, `j_n→1` in `ℤ̂`, `j_{n+1}/j_n→1`, and rows satisfying `max u_i≤P_s^{1+o(1)}` at `s=j_n` and `‖t(j_n)−t(j_{n+1})‖∞≤P_{j_n}^{-δ}`. In particular this applies if a single **arbitrary real** interior edge point is approached at a positive power rate on this sequence.
+
+Here and below the same coordinates are used throughout. The forward implications are elementary from §2: choose m a period of the lift, or take e.g. `j_n=1+M_n⌊n²/M_n⌋` with `M_n` the largest factorial ≤n. Consecutive orders then differ by `O(n)` and increase strictly, and all required fixed periods divide `j_n−1` eventually. Reorder a lift to put the two nonvanishing shares first.
+
+For the reverse direction, one-pole first rows on an infinite subsequence suffice by §2: since the second and first shares stay bounded below and there is only one pole, at least one of the first two is a fixed integer reciprocal on a subsequence. The pole must be in the first two eventually: otherwise both of those integer reciprocals are bounded away from zero and hence fixed on a subsequence, forcing the pole coordinate itself to be fixed, impossible since its reduced denominator is `P_j`. Thus (2) specializes. If only the **second** row has one pole, its other finite integer reciprocal among the first two is bounded away from zero as well. If the third share were also bounded away from zero along that subsequence, both integer reciprocals would be fixed on a subsequence, forcing the reduced denominator of the pole coordinate to be fixed, impossible. In fact (2), with bounded a and `D|a²`, makes the third share `O(P_s^{-1})`. Thus the first row approaches a **fixed rational** open-edge point at a power rate along a subsequence, handled by B. In the nonlacunary version one may just use any infinite subsequence of one-pole rows directly.
+
+In the remaining two-pole case the order-zero share must be third, since `P_s | h u_i−1` for that integer coordinate. Each row has ratio of shares `v=t₁/t₂=A/B` with `(A,B)=1`,
+
+    AB | h u₃ = 1+kP_s,    p∤k,    k≥1,    v≍1.                 (8)
+
+In fixed delay k is bounded. In the second version `log k=o(log P_s)`. The paired ratios differ by `O(P_j^{-δ})`. We show more than needed:
+
+**Repulsion lemma.** For the two-pole pairs above, under fixed delay the first ratios belong to a finite set eventually. Under the gap and sector hypotheses of the nonlacunary version (even just for individual pairs, with **both** orders tending to 1 profinitely), the two ratios are eventually **equal**.
+
+Consequently for fixed delay there is a constant first ratio on a subsequence; for the nonlacunary chain the ratio is constant from some point on. In either case §2 specializes it to p. This uses the genuine ratio of a single first row, not a limit ratio from a different fibre.
+
+## 9. Proof of repulsion: a logarithmic differential on the ratio
+
+On a subsequence write `s>j` for the second order, `x=p^j`, `H₀=log x`, and
+
+    c₁=k₁,   c₂=k₂ p^{s−j},    N_i=1+c_i x,
+    v=A/B,   w=A'/B',         r=v/w.
+
+The `c_i` are distinct positive integers by `p∤k₁k₂`; their logarithmic heights are `o(H₀)`. In fixed delay pass to constant coefficients. We have `|r−1|≪exp(−δH₀)`, and for each prime ℓ
+
+    |ord_ℓ r| ≤ ord_ℓ N₁ + ord_ℓ N₂.                           (9)
+
+Consider the sequence of tuples `(c₁,c₂,x,r)` on a minimal irreducible locus containing an infinite subsequence as in §4. Write B₀ for a smooth projective model of its parameter image `(c₁,c₂)`, a point in fixed delay. Work off proper subloci, shrinking the subsequence as necessary. A projective smooth resolution W admits maps to B₀ and all models used below. The base heights are `o(H₀)` by rational formulas, heights on W are `≍H₀` since `h(r)=O(H₀)` and `h(x)=H₀`. Here and in taking further lifts one works over the isomorphism locus of the chosen birational model. The relative dimension is 1 or 2: x cannot be algebraic over the parameter field, since a fixed polynomial equation with coefficients of height `o(H₀)` would bound `h(x)=o(H₀)` by the ordinary root height bound.
+
+For the boundary take the reduced inverse image of the following divisors:
+
+1. `x=0,∞` on the x-line;
+2. the **strict transforms** of `r=0,∞` on `Bl_{(0,0),(0,∞)}(ℙ¹_z×ℙ¹_r)` for `z=(1+c₁x)(1+c₂x)`.
+
+Resolve so this reduced divisor D on W is SNC. These are all the boundary components needed. At each finite prime, the second lift avoids both strict transforms by (9): when r reduces to 0, `ord_ℓ r≤ord_ℓ z` places the lift in the chart with `z/r` integral, and similarly using `1/r` at infinity. Thus (4) costs `O(1)` for the count, as p is fixed. Also require W to map to `Bl_{(∞,1)}(ℙ¹_x×ℙ¹_r)`, and denote the pullback of its exceptional divisor by F. The real local height gives
+
+    h_F ≥ min(1,δ) H₀ − O(1)                                  (10)
+
+using local generators `1/x,r−1`, including when `r=1`. All the inverse-image constructions are on proper varieties, spread out outside a fixed bad set.
+
+Suppose the relative dimension is 2. The relative top form `ω=dlog x ∧ dlog r` is nonzero. Wedge it with a nonzero rational top differential on B₀ to obtain a rational canonical form Ω on W. At every **horizontal** prime divisor, i.e. one dominating the base, we have
+
+    div Ω + D ≥ F.                                             (11)
+
+To check this, work over the generic point of B₀. A wedge of logarithmic differentials has at worst a simple pole along a divisor (in a uniformizer all singular terms are multiples of its logarithmic differential). Where x has a zero or pole we included D. If r has a zero or pole away from D then z vanishes by the second model and `1+c_i x` vanishes for one i. In the wedge one can replace `dlog x` by `(1+c_i x)/(c_i x) · dlog(1+c_i x)` because the differential of the base coefficient wedges to zero. This cancels the possible simple pole. Elsewhere away from D both entries are units. Finally over `x=∞, r=1` use `dlog r=((r−1)/r)dlog(r−1)`; the gain is at least `ord(r−1)`, hence at least the multiplicity `min(ord(1/x),ord(r−1))` of F there. This proves (11), including on further resolutions.
+
+Any vertical deficit can be cleared by adding the pullback of a fixed effective divisor on B₀ (take hypersurfaces containing its finitely many proper images with sufficient multiplicities). Its height on this subsequence is `o(H₀)` in absolute value. Thus off a proper locus `h_{K_W+D}≥h_F−o(H₀)−O(1)`, contradicting (4) and (10). This excludes relative dimension 2 without assuming any prior relation between the two edge ratios.
+
+## 10. Proof of repulsion: two marked factors cannot cancel cheaply
+
+For relative dimension 1 pass to the Stein base, smooth model and generic curve over its function field as in §4 (if the base is a surface, resolve and work over its dense open; the generically finite algebraic extension of the parameter field still gives base heights `o(H₀)` by root heights). Resolve the maps and boundary again. Inequality (5) holds by exactly the same generic-fibre Riemann–Roch argument, clearing vertical poles as in §9. Since x is nonconstant, its zeros and poles supply at least two distinct boundary points. Consequently the generic curve is ℙ¹ with one rational zero and one rational pole of x, and these are its only boundary points. With a coordinate T as there,
+
+    x=α T^d,    d≥1,
+    supp(div r) ⊂ {0,∞} ∪ {1+c₁αT^d=0} ∪ {1+c₂αT^d=0}.        (12)
+
+Indeed any further zero or pole of r must lie over `z=0` by the strict-transform condition. In (12) one has rational functions over the Stein base; hence the specializations at the sequence have rational coefficients of height `o(H₀)` (bounded constants for fixed delay). The support inclusion persists by divisibility of the numerator and denominator into a fixed power of the displayed factors and T, after shrinking the base. Since the specialized `T_i` are rational and `ord_p(c₁ x)=j`, the first binomial `N₁(T)=1+c₁α T^d` is irreducible over ℚ for all large indices by `j≡1 mod d` and the valuation argument of §4. For nonlacunary pairs, `ord_p(c₂ x)=s≡1 mod d` gives the same for `N₂(T)`.
+
+**Nonlacunary pairs.** Write at each specialization
+
+    r=γ T_i^a N₁^b N₂^c,
+
+with bounded integer exponents and `h(γ)=o(H₀)`, using (12) and polynomial identities (the binomials have constant term 1). Since `ord_p T_i=(j−ord_p α)/d`, both N's are p-units and `ord_p r=0`, we have `a=0` eventually. Put `G=gcd(N₁,N₂)`, so `G|c₁−c₂`, `log G=o(H₀)`. Then
+
+    h(v/N₁^b) ≤ h(γ) + O(log G).                              (13)
+
+For clarity, at each prime write `n_i=ord_ℓ N_i`, `u=ord_ℓ v`, `u'=ord_ℓ w`. If `n₁≤n₂` bound `|u−b n₁|≤(1+|b|)n₁`; otherwise use `u−b n₁=ord_ℓ γ+u'+c n₂`, `|u'|≤n₂`. Sum with `log ℓ` (the sum of absolute valuations of a rational weighted by `log ℓ` is at most twice its height, so a factor 2 on `h(γ)` would also suffice; for the displayed bound sum positive and negative parts separately and take the maximum). The analogous estimate for w follows by symmetry. Since `v,w≍1`, `log N_i∼H₀`, both `b,c` must be zero. Thus `h(r)=o(H₀)`. The power closeness forces `r=1` by rational spacing.
+
+**Fixed delay.** Here all coefficients in (12) are fixed, `G` bounded. We do **not** assume irreducibility of the second binomial: `s≡1+m mod d`, not necessarily a unit. Instead write
+
+    r=γ T_i^a N₁^b Q(T_i),
+
+with fixed rational function Q both of whose numerator and denominator divide a fixed power of the second binomial, up to scalar. Again `a=0` by the p-valuation: Q has nonzero finite constant value and `ord_p T_i→∞`. At primes `ℓ≠p`, `ord_ℓ T_i=−ord_ℓ α/d` is fixed. Thus `|ord_ℓ Q(T_i)|≤C n₂+O_ℓ(1)` by evaluating the two polynomial divisibilities, with the constants supported on finitely many primes. At p the valuation stays bounded. The proof of (13) therefore gives `h(v/N₁^b)=O(1)`; hence `b=0` by the real bound, and v takes only finitely many values. If an infinite sequence escaped all finite bounds, we could have started on a subsequence with `h(v)→∞`. This proves the repulsion lemma and the pair theorem.
+
+## 11. Actual power-rate contacts, even in the interior, but sparse
+
+**Sharpness theorem (relative to Dedekind GRH for the Kummer fields below, Chebotarev, Brun–Titchmarsh and Mertens).** Fix **any** delay budget `b(j)→∞`, however slowly. There is a dense `G_δ` subset of `(0,1)` consisting of Liouville numbers ξ such that, for **every** `p≥5` prime and `h∈{4,8}`, there are two-pole rows at orders `j→∞`, `j→1` profinitely, with `max u_i=O(P_j)` and
+
+    t(j) = h(ξ,1−ξ,0) + O(P_j^{-1}).                           (14)
+
+In fact for each `n≥2` there are arbitrarily large J and a progression `j=J,J+m,…≤2J` with **all** these contacts, `j≡1 mod n!`, and `n! | m`, `m≤min(J^{1/n},inf_{j≥J} b(j))`. This gives at least `J^{1−1/n}` returns in the block. The progressions can depend on p,h,ξ. These power-close pairs even have a **fixed interior target**, unlike §5, and reach rate `1/3` and faster. Thus allowing any diverging delay budget instead of a fixed delay in §8 destroys sufficiency at the actual failures of 8/p, even if both orders must tend to 1 profinitely. Under (4) a sequence through infinitely many such blocks with increasing n cannot be nonlacunary: §8 would make its limiting ratio rational. Dense here is topological; the Liouville set has Hausdorff dimension zero by the usual rational-interval covering.
+
+Here is the arithmetic supply. Choose a fixed positive odd k with `kp≡−1 mod h`, `p∤k`. Given any fixed modulus M, seek arbitrarily large orders `j≡1 mod M`. Use three distinct auxiliary primes `ℓ_i` satisfying
+
+* `ℓ_i≡−1 mod 4k`, `ℓ_i≡r₀ mod p` for a fixed `r₀≠0,±1` giving `(p/ℓ_i)=−1`; such a choice exists by quadratic reciprocity (for 5 take 2, for 7 take 2).
+* p is a primitive root at each; the odd integers `(ℓ_i−1)/2` are pairwise coprime and coprime to M.
+
+The primes can be chosen in arbitrarily prescribed fixed relative intervals of sizes `Y,Y,Y²` respectively as `Y→∞` (justification below). Put `A=ℓ₁ℓ₂`, `B=ℓ₃`. Then `k|A+B`, `p∤AB(A+B)` since `r₀(r₀+1)≠0 mod p`. At each prime `(-k/ℓ_i)=−1` by reciprocity and the `−1 mod 4k` condition. Thus `p^j≡−1/k mod ℓ_i` prescribes an **odd** residue for j mod `ℓ_i−1`. These three conditions and `j≡1 mod lcm(M,2)` are compatible by the coprimalities. For arbitrarily large such j one has `hAB|kP_j+1`, since `p^j≡p mod h`. Formula (3) at that order gives a valid row: `e=(kP_j+1)/(hAB)`, `d=(A+B)/k` are positive p-units. Its first two shares are proportional to `A:B` and its third is `h/(kP_j+1)`.
+
+The centres `A/(A+B)` are dense in `(0,1)` by the interval choices. Fix p,h,n and a lower cutoff R. Take `M=n!` and the common CRT period `m=lcm(M,2,ℓ₁−1,ℓ₂−1,ℓ₃−1)`. **After** selecting the primes with `A+B>n`, choose `J>R` arbitrarily large in the admissible class with `P_J>(A+B)^n` and `m≤min(J^{1/n},inf_{j≥J} b(j))`. All `J+im≤2J`, `i≥0`, still work. Take the union of open intervals of radius `1/P_{2J}` about these centres. This is open dense for each p,h,n,R. Intersect over n,R,p,h. Baire's theorem gives the claimed dense set, and the coprime centres give unbounded reduced denominators and approximations of unlimited exponent, excluding rational ξ and proving the Liouville assertion. For each order j in the block the distance from ξ to the centre is at most `1/P_j`; the third share is at most `h/P_j`, so (14) holds with absolute implied constant. Since the first two shares then stay away from zero and `u₃=(kP_j+1)/h`, the real height is as asserted. Selecting disjoint blocks with n tending to infinity gives the profinite limit, including for the second member of each pair. The target is chosen by Baire category, not prescribed as algebraic.
+
+**Prime supply details.** For fixed large T include all odd primes dividing `kMp` in `[3,T]`. Take primes ℓ obeying the first displayed congruences and `ℓ≠1 mod q` for every odd prime `q≤T`. This is a union of classes modulo a fixed D including `4kp` and those q, whose density among primes is `≫_{k,p}1/log T` by CRT and Mertens (leave **all** allowed classes at the extra q). Primitive-root primes still have relative lower density `≫_{k,p}1/log T` in each fixed relative interval, where density is relative to all primes there. Here are details to specify the GRH input rather than assume an unverified uniform Artin statement.
+
+The index at ℓ is odd by the nonresidue condition. A prime `q>T` divides that index only for primes splitting completely in `K_q=ℚ(ζ_q,p^{1/q})`. For each such fixed q this has degree `q(q−1)` by Eisenstein at a place above p over the cyclotomic field. Its abelianization is cyclotomic (the Galois group is the full affine group over `𝔽_q`), so `K_q∩ℚ(ζ_D)=ℚ`. Chebotarev thus loses a fraction `1/(q(q−1))` of the union for this q. A union bound up to any fixed higher cutoff loses a fraction `O(1/T)`.
+
+For completeness the tail above a fixed cutoff U has upper density `O(1/U)` as `X→∞` among primes of size X. Use the standard GRH prime ideal theorem `π_K(X)≤Li(X)+O(√X(log |disc K|+[K:ℚ] log X))` for these fields, with absolute constant (even an extra `log X` is harmless). Divide by the degree to bound rational split primes; `log |disc K_q|/[K_q:ℚ]≪log(pq)` by the power basis relative discriminant and the cyclotomic discriminant. Summing to `√X/log⁵ X` gives the claimed main-term tail and `o(X/log X)` error. Up to `√X log² X` use Brun–Titchmarsh on `ℓ≡1 mod q` and the `o(1)` reciprocal sum of the primes q in that range by Mertens. Still larger q force order `≪√X/log² X`; all such primes divide the product of `p^a−1` up to that order, of log size `O_p(X/log⁴ X)`. This is the usual Hooley argument; see also `FROBENIUS_FIRING.md` §4 and `notes/z99/LIT_UPDATE.md` §1 on the unrefereed Dedekind GRH input. First send X to infinity with T,U fixed, then U to infinity. No moving-progression version is used.
+
+Finally choose the three primes independently from their intervals, counting relative to all prime triples there. Their individual restrictions leave proportion `≫_{p,k}(log T)^{-3}` for sufficiently large Y. For a common odd prime divisor `q>T` of two shifted orders, up to `√Y` Brun–Titchmarsh bounds the pair proportion by `O(1/q²)`, with interval-dependent constants. Above `√Y` use trivial counting of integers in the classes, giving `O((log Y)²/q²)` up to the smaller interval's upper endpoint; no larger q can occur. The union costs `O(1/T)+o(1)` and coincidences of primes are negligible. Take T sufficiently large for the fixed intervals. This proves the joint supply.
+
+**Decision and screens.** The extra obstruction in this experiment is recurrence, not merely a real-interior condition, a power rate, or the profinite phase on isolated rows. At `8/131,8/241` (F2), the construction reaches all those latter requirements at once, while both pair criteria fail. F1, F3 and F4 have the same scope as §7: no even-depth or composite-base statement, and no demand on a sterile designated fibre or (★). The missing input is a **4-specific** mechanism producing pairs with bounded delay or a nonlacunary chain. Artin/CRT supplies long blocks but cannot by itself control the gaps between blocks, and its individual delays m may grow. The new arguments are analytic/geometric, not numerical; no additional computation is used.
