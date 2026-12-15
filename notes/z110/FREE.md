@@ -2,7 +2,8 @@
 
 Result: At **each fixed** prime least quadratic nonresidue q≥11 there are soluble primes at which even the least **positive rational height** of a negative HJ word of length ≤3 exceeds exp((log p)^κ), for each κ<1/3. Label: PROVED rel. the §1 inputs (including the small-q integer check in §2).
 Scope: Lower bound infinitely often, not an obstruction to ES or even to existence of a short negative word at those primes. Also applies to simultaneous record splices as specified in §6.
-Review: cross-model R1 ACCEPT at `de465d5c6`, `data/z110/xreview/REVIEW_FREE.md` for coverage; W1–W6 clarifications incorporated afterwards.
+Review: cross-model R1 and R1b ACCEPT through §6 at `04a4378be`; `data/z110/xreview/REVIEW_FREE.md` for coverage. R2 pending.
+R2 result: For the §7 cubic shots, s≤(1/11+o(1))p⁴ at hard primes; the leading constant is attained for unrestricted odd carriers and, conditionally, prime carriers. Label: PROVED (elementary bound, Dirichlet sharpness for unrestricted carriers); CONDITIONAL on Schinzel H for prime sharpness. Scope: the shot parameters, not arbitrary cap-one packets, and not ES. §8 is a sign test and method counterexample.
 Triage: RECORD (repository comparison); BARRIER-SCOPED for splices.
 STATUS delta: §1D witness sizes: sharpen the z79 A_min infinitely-often clause to “For each fixed prime least nonresidue q≥11 and fixed κ<1/3, infinitely many primes p≡1 (840) have least max(U,V) of a positive rational slope U/V mod p giving a negative HJ word of length ≤3 finite and >exp((log p)^κ) (z110 FREE §§1–5, same transfer inputs as z79 WILD_ES §9, computer-assisted).” Retain z79's prescribed-endpoint result. No external priority claim.
 
@@ -157,3 +158,71 @@ For the proposed greedy version at p=2521 the negative slope 22 has records (1,2
 |F4 restricted primes|14/14 (★) and 38/38 restricted zeros have a negative short word, including cases requiring other slots. Both 2521 and 3361 have one at a=29.|
 
 **Decision (Assessment).** Retire bounded-depth positive splicing from the indicated pool. The invariant is silent on signed heights, e.g. −q can have a very long chain with very large positive coordinates. Testing all signed seeds for reachability alone would still require showing where the short negative word comes from.
+
+## 7. A cubic route to integral denominators
+
+Independently of §§1–6, take n≡1 (4), n>1. A cubic shot here is an odd positive carrier s, m>0 with
+
+    m | s³+1,    x=(n+m)/s ∈4ℕ,    (m,n)=1.                    (7)
+
+Then with K=xs/4, b=(s³+1)/m and Y=nKb one has `4/n = 1/K + 1/Y + s³/Y`. The last denominator may be nonintegral. It is integral iff s²|x, by (s,nb)=1. In particular with s prime, s∤x this is an actual linked cap-one packet of reduced root s (`notes/z85/CAP.md` §0); with unrestricted s there is **no** squarefree claim. If m|s+1 instead, simply replace s³ by s in the split, including in the definition of b: since s|K this gives ES. The purpose of allowing cubes is to seek this linear payment via other decompositions of the *same* arithmetic data.
+
+The unit condition matters on composites (n=21, s=11, m=111 violates it). At primes n=p it follows from the other conditions. Indeed (s,p)=1 and `(s/p)=(−m/s)=−1` by reciprocity: m≡3 mod4 and `(s/m)=(s³/m)=(−1/m)=−1`. Thus p cannot divide s³+1. The same negative Jacobi sign, with n replacing p, excludes odd squares. This sign does not put s itself in a prescribed divisor class.
+
+### 7.1 Dual chart (PROVED)
+
+There is a bijection from (7) to pairs of positive integers y,d with
+
+    y odd,    (n,y)=1,    d | n³+y³,     d≡−n² mod 4y.            (8)
+
+The formulas are symmetric in two pairs of letters:
+
+    c=(nb+1)/s,    x=(s²+c)/b,    y=(c²+s)/b,    m'=(c³+1)/b,
+    d=xy−n²=(m+m'+3n)/b,
+    x=(n²+d)/y,   s=(x²+ny)/d,   c=(y²+nx)/d,
+    md=x³+n³,     m'd=y³+n³,     sy=nc+x,   cx=ns+y.
+
+Indeed mb≡1 mod s and m≡−n mod s give c. Then c≡1/s mod b gives b|c³+1 and b|c²+s. The formula for x follows by multiplication by b. The remaining identities follow by substitution (use sc=nb+1), giving positivity of d. As b is even and c odd, y is odd by sy=nc+x; x is a unit mod n by (7), hence y is as well. Conversely d is a unit mod n and coprime to y. Compute x by (8). Mod d, xy≡n² and y³≡−n³ give integrality of s,c in the display. They are positive odd, and modulo n they are x/y and y/x, respectively. Thus b=(sc−1)/n is integral and m=xs−n=(x³+n³)/d positive and coprime to n. Direct multiplication gives mb=s³+1, so b>0 and the two constructions invert each other. In particular only the **linear** factor in one of (7), (8) need be small to derive additional constraints, but integrality in one chart alone does not force that factor.
+
+### 7.2 Height and sharpness
+
+**Theorem (PROVED).** For (7), s≪n⁴. At primes p in the six hard classes, s≤p⁴/11+O(p³). With prime s and p≡1 (840) this improves to p⁴/19+O(p³). This sharpens the cubic height cutoff s≪p⁶ in `notes/z81/CAP_ZERO.md` §6 **with the actual 4-divisibility imposed**; that note's cutoff also treats shots without it.
+
+Indeed if x≥y, then y≤4n. Otherwise s≤(x/y+1/4)·16/15, c≤(1+1/4)·16/15 by d=xy−n², so c=1; then b≤2 by b|c³+1 and y=(1+s)/b=n+2/b≤n+2, impossible. Thus d≤n³+y³≤65n³ and
+
+    s=n⁴/(d y²) + 2n²/y² + d/y² + n y/d.                         (9)
+
+The remainder is O(n³). For x<y one gets x≤4n by symmetry (the proof only used the displayed relations), and s=x²/d+n(n²+d)/(xd)≪n³. At hard p the leading term for y≥3 has d y²≥27. When y=1, d≡3 (4) divides p³+1, divisible by neither 3 nor 7 since p is a unit square at both. Thus d≥11, and below 19 only 11 remains. At p≡1 (840), d=11 forces 5|s via (9), excluding large prime s.
+
+**Sharpness.** For d=11 take p≡169 mod840 and p≡10 mod121. For d=19 take p≡1 mod840 and p≡8 mod361. In both cases y=1 works, by cubing the given residues. Hence for unrestricted carriers the respective leading terms are attained on prime progressions (Dirichlet). For prime carriers this conclusion is **CONDITIONAL on Schinzel H**. On the chosen progression require primes P and
+
+    S=((P²+d)²+P)/d.
+
+These are integer-coefficient polynomials in the progression variable. The quartic is irreducible over ℚ: before the affine substitution and division the monic polynomial reduces to `X⁴+X+1` mod 2, with no linear factor and not divisible by `X²+X+1`. At primes dividing 840d the prescribed values of P,S are units by substitution (use the residue mod d² for S mod d); elsewhere the polynomial product has degree five with nonzero leading coefficient and the prime exceeds five. This proves admissibility. For these prime S, S>x=P²+d eventually. These are large *existing* linked cap-one packets, not lower bounds on the **minimum** cap or height. For instance the d=11 progression already has an ordinary short certificate from 11|P+1.
+
+## 8. The linear branch in the dual chart
+
+The exchange (8) suggests replacing m|s+1 by d|n+y, i.e. using the other linear factor. Here is what one gets. With a=(n+y)/d and t=(n+x)/d one has the pentagon
+
+    d a t = n(a+t)+1,     y=d a−n,   x=d t−n,
+    xy=n²+d,     y t=n a+1,     x a=n t+1.                       (10)
+
+Indeed xy≡n² and y≡−n mod d give x≡−n mod d since (d,n)=1. Conversely take any a,t,d positive satisfying the first equation in (10), **without** assuming (8). Then all five labels are positive and units mod n by the identities. The branch from §7 has 4|x. The equations differ from the ordinary HJ pentagon (`FRIEZE_ES.md` §1): here the product across x,y has the n² term.
+
+**Five-slot law (PROVED).** For n≡1 mod4, `(d/n)=−1` iff at least one of a,t,x,y is divisible by 4 or 4|d. This holds for composite n as well, using Jacobi symbols.
+
+*Proof.* Write d=2^δ d₀ and y=2^ν y₀ with odd parts, and let D,U be the bits for d₀,y₀ being 3 mod4. Since n≡−y mod d and d≡−n² mod y, reciprocity gives
+
+    (d/n) = (−1)^(D+U+DU) (2/d₀)^ν [(2/n)(2/y₀)]^δ.
+
+If d and y are odd, the sign is positive only for d≡y≡1 mod4; in this case x,a≡2 and t≡3. At d≡3 we have 4|x, and at d≡1, y≡3 we have 4|a. This also handles odd d with x odd by symmetry. For odd d and x,y both even, d≡3 (4) and a,t≡1 (4); at d≡3 (8) both x,y are exactly twice odd numbers and the sign is positive, whereas at d≡7 (8) a multiple of four occurs and the sign is negative. For 4|d one has y≡3 (4); the last factor is 1, using y≡−n mod8 when δ≥3. Finally if d≡2 (4), xy≡3 (4); take y≡3, x≡1 after exchange. Then t is odd and the sign is negative iff y≡−n mod8, precisely 4|a. ∎
+
+**Only one slot pays by the displayed identity.** At d=4D it gives the known c=1 Type I slice, denominators `Da, Dt, nDat` (compare `BRAINSTORM/z52b_free_fable.md` item 300). This is not the López b=1 line of `B1_LINE.md`. At a=4A it gives `Da,Dt,nDat` with D=d/4 **rational**; the term with t can still cost a factor four. At x=4X, xa=nt+1 gives the pair budget `Xa=(nt+1)/4`, but t|na+1 does not hand over two divisors of Xa opposite mod t. There is no analogue of the five *paying* slots of `DEDEKIND_ES.md` Thm 4.5 in this argument. At p=2521 even allowing every positive pentagon (10) fails to give 4|d, despite 13 negative ones. So no descent living within (10) can turn mere negativity into that payment at every hard p.
+
+**Checks and scope** (exact Python engine, finite; independent coverage per §0). Enumerate a≤t in (10) via 1≤y≤n+1 since da=n+(na+1)/t≤2n+1. Require (y,n)=1, d|n+y, y|n²+d, x≥y. These reconstruct a,t as above; omitting the unit check admits spurious rows. Independently enumerate (7) and (8) for s,y≤120.
+
+```
+(ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z110_free_cube.py)
+```
+
+There are 36 matching shots across n=5,9,…,149; across n=5,9,…,1997 the 27,953 pentagons include 15,800 negative and 3,675 with 4|d. Counts (all, negative, paid) at 2521: (67,13,0); at 3361: (78,23,8). F1: the sign law forbids a zero mod4 slot at odd squares. F2: at 17 and 241 there are respectively 2 and 4 payments with **4**, not 8; the 12 R₈ zeros in §6 are not claims about (10). F3: 4545 has 4 payments, not Type II. F4: 2521 and 3361 distinguish the slices; the definitions of the restricted zeros in §6 do not involve (10). B2 remains in d|n³+y³ with d≡−n² mod4y or, on the linear branch, in the two divisibilities in (10). Retire the proposed universal slot-to-d descent; a strategy using the full cubic exchange must both force (8) and remove the cube debt or produce a different payment.
