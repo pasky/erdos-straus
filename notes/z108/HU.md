@@ -16,6 +16,7 @@ Label: CONDITIONAL on OAI26 Thm A (K=Q, r=1), whose Lean statement is kernel-rep
 Scope: Upper bounds on counts only. Nothing about existence, so nothing about ES or ES for large primes. The constant is
        ineffective (the proof argues by contradiction along a sequence of scales).
 Review: cross-model Astra, `88593a89a:data/z108/xreview/REVIEW_HU_ASTRA.md`, on `00a666a86`.
+        Final amendments at 74845224b checked in `261dee506:data/z108/xreview/REVIEW_FIBRE_ASTRA.md`.
         PASS: Theorem HU and Extension S, both conditional on Hu Thm 2.1.
         * Hu Thm 2.1 is a special case (K=Q, r=1, rational points) of OAI26 Thm A, not all of effective Thm A.
         * Theorem HU is external (Hu's).

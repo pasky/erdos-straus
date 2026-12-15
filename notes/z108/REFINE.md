@@ -1,15 +1,15 @@
 ## §0
 Result: A positive packet with a rational last denominator splits injectively at the precise cost of its uncleared factors; Hu's proposed bound would make even the whole locally clearable bank subpower. Label: PROVED (elementary split and lower construction; PNT for its size), CONDITIONAL (counts, on Hu's stated estimates).
 Scope: One prescribed n, *all* positive numerators simultaneously; also short continued fractions. Upper bounds, not existence, cap zero, or a method to reach the integral subset.
-Review: none
-Triage: HEADLINE (conditional bound for the relaxation); no priority claim
-STATUS delta: If including Hu's conditional upper bound, include the overflow-one corollary; retain the unconditional record separately.
+Review: cross-model `data/z108/xreview/REVIEW_REFINE_OPUS.md` (0fcd9e79d on 2fdf63b92, deductions accepted; scope, triage and pointers updated). Not a review of Hu itself.
+Triage: RECORD (conditional count for the relaxation only); no priority claim
+STATUS delta: none separately; at most an overflow-one clause under Hu. The counts are ineffective, conditional on Hu Thms 1.1/2.2, whose unrefereed deduction uses rational truncated Vojta (OpenAI Thm A over ℚ, degree 1, unrefereed); Hu discloses partial understanding, not full author verification.
 
 # Splitting the last coordinate without paying for its full denominator
 
 ## 1. The input and the question
 
-Xiyu Hu, [Hexagon 2612.02171v1](https://hexagonmath.org/abs/2612.02171v1), Theorem 1.1, asserts for each fixed j, ε>0 that the number of ordered positive integer expansions of **all** `m/N`, `m≥1`, into j unit fractions, including repetitions, is `≪_{j,ε} N^ε`. Here and below passing from sorted to ordered costs at most `j!`. See `HU.md` and `FIBRE.md` on the truncated Vojta input and audit status. The corollaries here assume the stated estimates, not any claimed ES theorem. Their application to `4/n` itself is immediate. The point here is to treat *variable debt without paying for its size*, including packets whose last coordinate could have denominator of order `n⁴` (`notes/z82/CAP_TO_ES.md` §3, Theorem D; see there for the precise progression and hypotheses).
+Xiyu Hu, [Hexagon 2612.02171v1](https://hexagonmath.org/abs/2612.02171v1), Theorem 1.1, asserts for each fixed j, ε>0 that the number of ordered positive integer expansions of **all** `m/N`, `m≥1`, into j unit fractions, including repetitions, is `≪_{j,ε} N^ε`. Here and below passing from sorted to ordered costs at most `j!`. See `notes/z108/HU.md` and `notes/z108/FIBRE.md` on the truncated Vojta input and audit status. The corollaries here assume the stated estimates, not any claimed ES theorem. Their application to `4/n` itself is immediate. The point here is to treat *variable debt without paying for its size*, including packets whose last coordinate could have denominator of order `n⁴` (`notes/z82/CAP_TO_ES.md` §3, Theorem D; see there for the precise progression and hypotheses).
 
 Fix `k≥1`, `n≥2`. Take positive integers `m,x₁,…,x_k,D,Z`, `(D,Z)=1`, with
 
@@ -37,7 +37,7 @@ At k=2, [`scripts/z108_refine.lean`](../../scripts/z108_refine.lean) checks posi
 
     y=(px+d)/3,        Z=pxy,       D=d.
 
-Then `gcd(d,Z)=1` and `4xy−p(x+y)=3y−px=d`, proving the assertion since `L=d`. The PNT in the fixed progression gives the count after removing at most `O_δ(1)` primes. These examples are *unlinked*. In particular many small overflows with unrelated supports at the same prime would not by themselves mean any are 1, let alone that `D=1`.
+Then `gcd(d,Z)=1` and `4xy−p(x+y)=3y−px=d`, proving the assertion since `L=d`. The PNT in the fixed progression gives the count after removing at most `O_δ(1)` primes. These examples are *unlinked* (compare `notes/z82/CAP_TO_ES.md` §6); `p≡1 (12)` already suffices. In particular many small overflows with unrelated supports at the same prime would not by themselves mean any are 1, let alone that `D=1`.
 
 ## 3. Short paths at prescribed n (CONDITIONAL)
 
