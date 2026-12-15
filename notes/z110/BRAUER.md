@@ -2,13 +2,13 @@
 
 ## 0. Result
 
-Result: Every signed model R of U has trivial Azumaya Brauer group and admits a simultaneous expansion by all the Jacobi laws of z108 COMPLEX §1, including its extra modulus law. Label: PROVED rel. the inputs below; independent audit pending.
+Result: Every signed model R of U has trivial Azumaya Brauer group and admits a simultaneous expansion by all the Jacobi laws of z108 COMPLEX §1, including its extra modulus law. Over each fixed totally imaginary number field one can even impose higher reciprocity on variable elements (§§6–10). Label: PROVED rel. the inputs below.
 Scope: External expansion in the original ring structure; no induction in the expansion, definability, uniqueness, detection of all nonsquares, general nonsquare existence, or ES decision.
 Review: cross-model, `data/z110/xreview/REVIEW_BRAUER.md` (coverage and verdict there).
 Triage: BARRIER-BROAD
-STATUS delta: Logic, §2 item 4: a U-countermodel must even admit a coherent Jacobi calculus on all odd moduli. No nontriviality assertion at a general odd prime.
+STATUS delta: Logic, §2 item 4: replace the z109 K consequence with the stronger conservative external Jacobi expansion; no nontriviality assertion at a general odd prime.
 
-Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and conservation; `notes/z79/IE1_BASE.md` §§4,8 for Bézout and (Sep) (bounded row and divisor certificates; hence in U); `notes/z84/IE1_ALGO.md` §4.1 for fixed-rank positive Gram LLL in U. IOpen supplies the integer part of the ordered real closure by Shepherdson's criterion. Classical algebra is used externally: Artin–Wedderburn, the real closed classification of central simple algebras, basic Azumaya algebra and module theory, and `Br(ℤ)=0` (Brauer–Hasse–Noether, unramified at every finite place). No global class field theory for the nonstandard field is assumed. The rank-bounding idea builds on `notes/z109/MODEL.md` §2, which handles unimodular forms, not multiplication. The target sign laws are **those specified** in `notes/z108/COMPLEX.md` §1. No literature priority claim.
+Inputs: `notes/z83/IE1_DECIDER.md` §10 for U and conservation; `notes/z79/IE1_BASE.md` §§4,8 for Bézout and (Sep) (bounded row and divisor certificates; hence in U); `notes/z84/IE1_ALGO.md` §4.1 for fixed-rank positive Gram LLL in U. IOpen supplies the integer part of the ordered real closure by Shepherdson's criterion. Classical algebra is used externally: Artin–Wedderburn, the real closed classification of central simple algebras, basic Azumaya algebra and module theory, and `Br(ℤ)=0` (Brauer–Hasse–Noether, unramified at every finite place). No global class field theory for the nonstandard field is assumed. The rank-bounding idea builds on `notes/z109/MODEL.md` §2, which handles unimodular forms, not multiplication. The target sign laws are **those specified** in `notes/z108/COMPLEX.md` §1. No literature priority claim. Arguments about models use ordinary external choice (maximal ideals, basis or homomorphism extension). For §§6–10 also use the classical Prüfer integral closure theorem, ordinary local Brauer invariants and Brauer–Hasse–Noether for number fields, symbol algebra identities and, for the two-variable quartic comparison only, ordinary quartic reciprocity.
 
 | Screen (`FRONTIER.md` §4, `data/z58/screens/`) | Check |
 |---|---|
@@ -106,6 +106,102 @@ This proves the stated expansion. One can use the coherent signs in external arg
 
 ## 5. What this buys and what it does not
 
-`notes/z108/COMPLEX.md` §§1–2 now applies with the full simultaneous sign laws to *every* such ring, not only to the specially constructed expansions. For example at `p≡1 (4)` prime every ES answer forces the indicated unit to be negative in **every** expansion obeying the laws. Thus one gets the nonsquare exclusion of `notes/z109/MODEL.md` with coherent signs rather than just the separate exclusion. At two positive primes both `3 mod 4`, a root of one modulo the other forces no root in the reverse direction, even when both are nonstandard. More generally any finite inconsistent diagram of supplied roots, factorizations and residue tests under these sign laws is impossible. These assertions are not the converse to Smith's standard-prime theorem: a positive sign at a nonstandard prime need not have been shown to imply a square root.
+`notes/z108/COMPLEX.md` §§1–2 now applies with the full simultaneous sign laws to *every* such ring, not only to the specially constructed expansions. For example at `p≡1 (4)` prime every ES answer forces the indicated unit to be negative in **every** expansion obeying the laws. Thus one gets the nonsquare exclusion of `notes/z109/MODEL.md` with coherent signs rather than just the separate exclusion. Explicitly in z109 (G), `J(−t,d)=1`, `J(t,d)=−1` when `n≡1 (4)`, and `J(t,n)=J(t,d)` by the modulus law. This re-derives K with a different classical input. At two coprime positive moduli both `3 mod 4`, a root of one modulo the other forces no root in the reverse direction, even when both are nonstandard. Every ring-language consequence of U together with these sign laws (without extended induction) is already a consequence of U. More generally any finite inconsistent diagram of supplied roots, factorizations and residue tests under these sign laws is impossible. These assertions are not the converse to Smith's standard-prime theorem: a positive sign at a nonstandard prime need not have been shown to imply a square root.
 
 A putative all-squares prime P must have `J(t,P)=1` for every unit t. Since then `P≡1 (4)`, reciprocity gives `J(P,n)=1` at every odd positive n coprime to P in the model. This does **not** by itself yield a contradiction. Indeed the weaker-base examples of `COMPLEX` §3 already accommodate a simultaneous calculus and an all-squares prime. We need information beyond sign coherence, for instance on **which** local classes can be supported at a single nonstandard prime by a global algebra. No computational evidence is used. To replay, the essential checks are the division-corner reduction, the bounded structure constants, the patching over `V(g)`, and the symbol calculation at 2 in §3.
+
+## 6. Beyond signs: separation over finite free algebras
+
+Here is a version that works after passage to the integers of **any fixed ordinary number field**. The first step also applies to variable multiplication tables.
+
+**Lemma.** For any commutative unital R-algebra B free of fixed finite positive rank d over R, any `h>0` in R, the idempotents of `B/hB` separate its distinct maximal ideals.
+
+Take `x+y=1` in B. We construct an idempotent on which x is invertible and on whose complement y is invertible, in `C=B/hB`. This suffices by choosing x and y in the two respective maximals. Begin with the ideal `I=B`; maintain `hB ⊆ I ⊆ B` and `I+yB=B`. Replace I by
+
+```
+                           I' = x I² + hB.
+```
+
+This lies in I and still sums with yB to B by reduction modulo y. Use only ideals given by R-bases of d elements. For a strict decrease the positive absolute determinant of a basis increases by at least 1: the change matrix has entries in R with nonzero nonunit determinant. Each determinant divides `h^d` by the lower inclusion. At equality the image J of I in C is finitely generated and `J=xJ²`, so `J=J²`. It is generated by an idempotent e: write a finite generator column v as `Mv` with entries of M in J, then `1−e=det(1−M)` annihilates J and `e∈J`. We have `e∈xJ` and `1−e ∈ yC` as desired.
+
+Here termination means a **theorem-rule** argument, not actual convergence of an externally run loop. Details:
+
+* A lattice generated by any fixed number of columns including `h` times the standard basis admits a triangular basis with positive diagonal ≤h and entries bounded by h. Project to the first coordinate, use successive two-column Bézout changes to obtain the positive gcd and zeros (there is a nonzero entry), then do the same on the remaining rows of the kernel columns. At each stage the remaining lattice contains the corresponding h-multiples. Reduce subdiagonal entries by the later columns using division in increasing row order. This is a fixed finite argument. For `I'` use the products of pairs of the given basis elements multiplied by x, and the h-multiples: they span over R by bilinearity.
+* At level j the bounded existential state is either a finished idempotent with the two divisibility witnesses in C, or a basis as above defining I with `|det|≥j`. Certify inclusion of `hB`, closure under the d basis elements of B and `I+yB=B` by congruences or rows. In detail the preimages of the h-multiples under the nonsingular basis matrix are bounded by cofactors times h, and after this test membership of other elements only needs coordinates modulo h. All residue representatives for membership, inverses on components and the idempotent use coordinates in `[0,h)`; exact congruence quotients are bounded by the polynomial expressions being divided in absolute-value majorants. Thus all bounds are fixed polynomials in the absolute input magnitudes, including the ring table and identity. Invalid table, h or `x+y=1` data are open guards. The base and successor are consequences of division and Bézout without the desired assertion: for `j` below the determinant keep the basis, otherwise take the step above, using the old basis as well if testing equality by equal determinants. At equality the determinant trick gives the finished data, which persist. At `j=h^d+1` only finished data are possible. This is exactly the bounded-existential induction on theorems of U with all parameters, as in `IE1_DECIDER` §10.
+
+We use this lemma only for separation, not an assertion that individual prime supports are open.
+
+## 7. Descent with bounded ramification
+
+Let L be an ordinary number field, O its integers. Put `B=R⊗_ℤ O`, `E=F⊗_ℚ L`, and let h be a **positive ordinary integer**. Then:
+
+1. `B` is a Prüfer domain with fraction field E. A class in `Br(E)` extending over the local rings at every maximal of `B[1/h]` extends to `B[1/h]` itself.
+2. Every such class comes from a central simple algebra over L. In fact its division representative is obtained by scalar extension from L.
+
+**Integral closure.** F has no new algebraic numbers over ℚ: scale to an algebraic integer, use normality of the Bézout domain R, and the ordinary root bound. A monic irreducible polynomial over ℚ remains irreducible over F since the coefficients of a monic factor would be algebraic. Thus E is a field. In the integral basis of O, the coordinates of an element integral over R have denominators dividing `δ=|disc O|`, by trace duality and normality. Write it as `b/δ`, `b∈B`. Replace the coordinates of b by ordinary integers congruent modulo `δ^[L:ℚ]` (meaning δ to the power `[L:ℚ]`). The characteristic polynomial coefficients of the resulting element with denominator δ are still integral over R in the sense that they belong to R: the j-th has denominator `δ^j` and the numerator is an integral polynomial in those coordinates. They are rational, hence ordinary integers. Thus the replacement lies in O. So `b/δ` belongs to B too. This proves that B is the integral closure of R and hence Prüfer (the integral closure of a Prüfer domain in an algebraic extension is Prüfer). In particular finitely generated torsion-free modules are projective, also after localization. This suffices for §1's corner argument, with constant positive rank on a domain replacing freeness.
+
+**Patching.** A nonzero g of `B[1/h]` can be multiplied by a power of h to belong to B. Its norm to R is nonzero and belongs to gB for this integral representative. Distinct maximal ideals of `B[1/h]` containing g contract to primes in B which lie under **distinct** maximals: primes under a common maximal are comparable by the valuation property, so the two localized maximals would agree. Apply §6 at the absolute norm to separate the two by an idempotent, then reduce modulo g and localize. Thus §2's finite partition and gluing work over `B[1/h]`. In spreading a division corner one uses a basis at each local ring, where finite projectives are free. This proves 1.
+
+**Descent.** Take the Azumaya division corner A over `B[1/h]`, of rank `r=d²` there. It is free over `R[1/h]`. In an `R[1/h]`-basis the determinant of
+
+```
+           (x,y) ↦ Tr_{E/F} Trd(xy)
+```
+
+is `δ^r` times a unit of `R[1/h]`, by the perfect reduced trace pairing and the ordinary trace discriminant. Indeed one can check the determinant ideal locally on `R[1/h]`, where the finite algebra above the local ring is semilocal and A has a free basis of constant rank over it. Every such unit is ordinary rational since its numerator divides an ordinary power of h. Multiply the original basis vectors by one sufficiently large ordinary power of h so their R-span Λ is closed under multiplication, by clearing structure-coefficient denominators. The determinant in this basis is still nonzero ordinary rational. The lattice need not contain 1, but it contains an ordinary multiple of 1 and of each chosen ordinary integral basis element of O in the centre.
+
+Pass to K as in §1. The real factors have the same adjoints as there; on the complex matrix factors use conjugate transpose, with norm squared twice the sum of squared entry moduli (field trace). The product metric, summing squares of factor norms, is submultiplicative. Its determinant is the absolute trace determinant just computed since the adjoint is an involution. Left multiplication by any nonzero lattice vector has nonzero determinant in R on Λ. Thus §1 applies unchanged with ordinary determinant bounds. All multiplication constants are ordinary in the resulting R-basis. The specified ordinary multiples of central basis elements also have bounded norm (their coordinates at all embeddings are ordinary algebraic), hence ordinary coordinates. In the rational span of the ordinary multiplication table we therefore have a unit and a central copy of L. This L-algebra becomes the original division algebra on scalar extension to E, hence is central simple by field descent. This proves 2. In particular at `h=1` the same basis without scaling also descends the integral order, although only the generic assertion will be needed.
+
+## 8. A single functional imposing the ordinary local invariants
+
+Assume from now on that L is totally imaginary. For every maximal M of B take the quotient `W_M=Br(E)/im Br(B_M)` and put `W=∏ W_M`. Use bracket notation as in §3. There exists a homomorphism
+
+```
+                       I : W → ℚ/ℤ
+```
+
+vanishing on all diagonal classes and realizing the usual local invariant at each ordinary finite place **on the finite-pole part specified below**. No assertion identifying all of `W_M` with a local Brauer group is needed.
+
+Indeed every ordinary finite place v above a rational prime ℓ gives a maximal `M=v B` (writing v also for its ordinary prime ideal). These exhaust the maximals over ℓ by `B/ℓB=O/ℓO`. Ordinary remainders give `R→ℤ_ℓ`, hence a local homomorphism `B_M→O_v` to the completed ordinary integers, and `B_M[1/ℓ]→L_v`. This is not a map on all of E. On the subgroup of `W_M` coming from `Br(B_M[1/ℓ])`, specialization to `Br(L_v)` followed by `inv_v` is well-defined: generic restriction is injective on the source Brauer group by the division corner, and `Br(O_v)=0`. This is the finite-pole part. The ordinary invariant sum on the direct sum of these subgroups agrees with zero on its intersection with the diagonal:
+
+* For a diagonal class C in this direct sum, take h the product of the finitely many ℓ in the support (empty product 1). The class extends at every prime of `B[1/h]`: contract to B and choose an overlying maximal M. If M is outside the support, localize the extension from `B_M`; otherwise localize the extension from `B_M[1/ℓ]`. The contracted prime avoids h.
+* By §7, C comes from an ordinary class over L. Its ordinary local invariants are exactly the specializations just described, **including zero off that support**: `B_M[1/ℓ]` contains L since all other ordinary primes are units already, and generic restriction is injective. The sum is zero by ordinary global reciprocity (there are no real places).
+
+Define I on the sum of the two subgroups accordingly, then extend to W by injectivity of the divisible group `ℚ/ℤ`. This constructs a simultaneous functional, not a series over a possibly infinite support.
+
+## 9. Higher reciprocity at variable elements
+
+Fix `m≥2` with a primitive m-th root ζ in L. Write `{a,b}` for the degree-m symbol algebra over E with `X^m=a`, `Y^m=b`, `YX=ζ XY`. Use the usual additive identities (bilinearity, skew symmetry and Steinberg), and the convention for ordinary local invariants in which unramified arithmetic Frobenius with a uniformizer gives `1/m`. For `0≠n∈B` coprime to m and a coprime to n, put
+
+```
+             [a/n]_m = ζ^(m I([{a,n}]_{V(n)})).
+```
+
+Here `m I` means the exponent modulo m obtained from an m-torsion element of `ℚ/ℤ` by multiplying a representative by m. For unit denominator use 1, also at `a=0`. Coprimality here and below means generating the unit ideal. Then:
+
+* The symbol is multiplicative in both entries and depends on a only modulo n. In particular it is 1 on m-th powers modulo n. Indeed on a localization at M away from m the symbol algebra on two units is Azumaya (étale splitting by adjoining a root of a unit). For `n∈M` and `w=1+nc` one has `{w,n}=−{w,−c}` if c is a unit, by Steinberg. For c a nonunit factor w as `(1+n)(1+n(c−1)/(1+n))`. Thus `{w,n}` vanishes locally in either case. Now use §4's support arguments.
+* At ordinary n this gives the ordinary power residue symbol. Reduce a modulo n to an ordinary element (n divides an ordinary nonzero rational integer). The only M in `V(n)` are ordinary, and at these places the unramified Kummer calculation gives the usual Frobenius exponents with the multiplicities of n. Explicitly at v of residue size Q, a unit a and a uniformizer in the second entry, the Frobenius multiplier on the root reduces to `a^((Q−1)/m)`; multiplying the second-entry valuation multiplies this exponent. This also fixes the normalization if using the opposite sign convention for cyclic algebras.
+* For nonzero pairwise coprime a,n,m, the ratio `[a/n]_m / [n/a]_m` is the **ordinary** reciprocity correction at the primes above m, computed on the images of a,n in the completions:
+
+```
+             ζ^(−m Σ_{v|m} inv_v {a,n}).                    (D)
+```
+
+Indeed the full diagonal vanishes under I; away from `V(m)` its only contributions come from the two disjoint supports. At `v|m` the entries are units in `B_M`, so the algebra extends after inverting ℓ and §8 applies. Similarly if a is supported only at the primes over m (e.g. `a=2, m=4`), coprime to n, the same correction gives `[a/n]_m` itself for ordinary nonzero a of that kind. This latter assertion uses the finite-pole condition, not any extension of the specialization through arbitrary denominators.
+
+For example in `R[i]`, coprime odd primary elements α and β (`1 mod (1+i)^3`) of norms both `5 mod 8` cannot both be fourth powers modulo each other. In (D) for `m=4` the correction is `−1`: approximate the two dyadic units by ordinary primary Gaussian integers modulo 32, keeping them mutually coprime by CRT (choose the first nonzero, then the second a unit at its odd factors). The correction is unchanged since ratios congruent to 1 modulo 32 are fourth powers over `ℚ₂(i)` by Hensel at 1. Apply ordinary quartic reciprocity to those two elements. Neither variable element has to be prime. This is only an exclusion, not an assertion that an arbitrary positive symbol supplies a root.
+
+## 10. An all-squares test beyond the rational modulus class
+
+**Corollary.** In U, if `a` is odd and `b≡4 (8)` then **2 has no fourth root modulo `a²+b²`**. Thus at an all-squares odd prime P, in every representation `P=a²+b²` with a odd one has `8|b` (already `4|b` from `P≡1 (8)`; existence follows from the root of `−1` and `MODEL` §4). The congruence on P alone does not distinguish `b≡0,4 (8)` modulo 8: e.g. 17 has the latter, 73 the former.
+
+Take `n=a+bi` in §9, `m=4`, `ζ=i`. A purported root would give `[2/n]_4=1`. At the dyadic place write `n=a(1+it)` with `t=b/a≡4 mod 8`. The factor a contributes trivially in the correction: approximate it by an ordinary odd rational integer modulo 32. The ordinary symbol of 2 at a rational odd denominator is 1 by cancellation of conjugate split primes, and at an inert prime q one has `q−1 | (q²−1)/4`. Thus by §9 it suffices to compute `[2/(1+it₀)]_4` at the ordinary residues `t₀=4,12,20,28` modulo 32. Again Hensel justifies this precision. All four values are `−1`. Here is the full small calculation; for each prime q of the norm, `i≡−1/t₀ mod q`, and e is the discrete log of `2^((q−1)/4)` to this i:
+
+| t₀ | `(q, i mod q, 2^((q−1)/4) mod q, e)` |
+|---|---|
+| 4 | `(17,4,16,2)` |
+| 12 | `(5,2,2,1), (29,12,12,1)` |
+| 20 | `(401,20,400,2)` |
+| 28 | `(5,3,2,3), (157,28,129,3)` |
+
+The listed primes multiply to `1+t₀²` in each row; trial division through 20 suffices. The sum of the exponents is always 2 modulo 4. This proves the exclusion. No claim that a general P must have a representation failing this test: even an arbitrarily large **fixed** dyadic precision does not replace a nonsquare construction.
