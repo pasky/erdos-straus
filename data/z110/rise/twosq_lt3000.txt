@@ -1,3 +1,4 @@
-mode 0: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0; first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
-mode 1: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0; first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
-mode 2: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0; first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
+mode 0: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0 (4640 such minima); first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
+mode 1: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0 (3484 such minima); first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
+mode 2: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0 (3484 such minima); first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)
+mode 3: 211 primes P=1 (4) below 3000; 195 have a local minimum with a+c != 0 (3228 such minima); first: P=41: (2, -3, -4); P=61: (3, -7, -1); P=73: (3, -7, -2); P=89: (1, 9, -2)

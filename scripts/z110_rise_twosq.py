@@ -4,7 +4,8 @@
 States: integer forms (a,b,c) with b^2 - 4ac = P, a > 0 > c (a finite set S(P), all classes of discriminant P).
 Potential: |a + c|  (zero exactly at P = b^2 + 4a^2).
 Moves:  mode 0: the four elementary SL2 substitutions that stay in S(P), and b -> -b;
-        mode 1: also (a,c) -> (a/k, ck), (ak, c/k) for primes k;   mode 2: the same for every divisor k.
+        mode 1: also (a,c) -> (a/k, ck), (ak, c/k) for primes k;   mode 2: the same for every divisor k
+        (a single transfer in one direction);   mode 3: every refactorization (a',c') with a'c' = ac.
 Reports, for the primes P = 1 (4) below N, how many have a local minimum of the potential with a + c != 0.
 Exact integers.  Usage: z110_rise_twosq.py [N=3000]
 """
@@ -50,6 +51,9 @@ def nbrs(s, S, mode):
             if mode == 1 and not is_prime(k): continue
             if a % k == 0: out.append((a // k, b, c * k))
             if (-c) % k == 0: out.append((a * k, b, c // k))
+    if mode >= 3:
+        N = -a * c
+        out.extend((k, b, -(N // k)) for k in divisors(N))
     return out
 
 def spurious(P, mode):
@@ -61,10 +65,11 @@ def spurious(P, mode):
 def main():
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
     primes = [P for P in range(5, N, 4) if is_prime(P)]
-    for mode in (0, 1, 2):
+    for mode in (0, 1, 2, 3):
         bad = [(P, spurious(P, mode)) for P in primes]
+        nmin = sum(len(b) for P, b in bad)
         bad = [(P, b) for P, b in bad if b]
-        print(f"mode {mode}: {len(primes)} primes P=1 (4) below {N}; {len(bad)} have a local minimum with a+c != 0;"
+        print(f"mode {mode}: {len(primes)} primes P=1 (4) below {N}; {len(bad)} have a local minimum with a+c != 0 ({nmin} such minima);"
               f" first: " + "; ".join(f"P={P}: {b[0]}" for P, b in bad[:4]))
 
 if __name__ == "__main__":
