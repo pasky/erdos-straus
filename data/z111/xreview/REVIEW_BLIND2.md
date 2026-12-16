@@ -4,6 +4,7 @@
 
 * Reviewed pin: `31f243ccbd4d602aabe1e1205df9f5bf7da25f15:notes/z111/BLIND.md` §§0–3 (the only file changed since
   `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`; 104 lines). Announced in `D/BLIND.ready` 01:13:29 UTC.
+* **Final author SHA reviewed: `36f75635c11ec5f2074292146217e1d72e41628b` — ACCEPT (see §6).** R2 was corrected in rev 3 (§3, §5).
 * Reviewer: BLIND2, single audit, 01:14–01:27 UTC 2026-12-16. I did not read `D/BLIND.review`, `REVIEW_BLIND.md`, or any
   other review; no private sessions or scratch of others.
 * **Verdict: ACCEPT (mathematics of Theorem A and of Consequence 1), with four REVISE-level scope/label items R1–R4
@@ -154,3 +155,40 @@ note's own Consequence 3 was right and my first R2 understated the refutation. R
 profinite form and in the prime form with p free at fixed y. Not refuted, still open: height-locked forms
 (y=(log p)^A, A>1). Not claimed: any prime or integer outside all ET classes; anything about ES. R1, R3, R4 and the
 §0 Scope wording of R2 remain owed before master-file promotion.
+
+## 6. Final scope review of the director revision (rev 4, 01:31 UTC)
+
+**FINAL author SHA `36f75635c11ec5f2074292146217e1d72e41628b`** (branch `campaign/z111-blind`; one commit on top of the
+audited `31f243ccbd4d602aabe1e1205df9f5bf7da25f15`). **Verdict: ACCEPT**, no outstanding items from this review.
+
+Checked: full `git diff 31f243cc 36f75635c` (10 files, +35/−20; `git diff --check` clean). I read no other review.
+
+* **Mathematics unchanged.** `notes/z111/BLIND.md` §§2–3 differ only by `≪X⁴ → ≪X³` and an added ET Prop 1.6
+  pointer. Theorem A's display now reads `1 − 2/D_q, D_q = max(8,(log 3q)^β)`, which is exactly what §3 proves
+  (w ≤ 1/D_q plus Markov 1/D_q) and implies the earlier form. My audit of §§1–3 in §§1–2 above carries over verbatim.
+* **R1 (master/errata inventory): done.** Every quote in my inventory is relabelled: `FRONTIER.md` §7 (z68 entry, now
+  "PC(F,η) REFUTED for all F,η … implications are vacuous"; the "not a no-go for dense many-prime (PC)" Assessment is
+  gone), the z76 and z84 entries; `WAVES.md` z76 line 341 and z68 lines 412–413; `OPERATIONS.md` line 95; new
+  one-line `STATUS.md` §4 entry (STATUS is 243 lines ≤ 250). Marked `> **Erratum (z111):**` blocks added to
+  `Z68_PC2.md`, `notes/z76/ALPO_TRANSFER.md`, `notes/z78/MASULLO_GRH_SKIM.md`, `notes/z78/MASULLO_GRH_TRANSFER.md`,
+  `notes/z84/LIT_SCOUT.md` (errata only, as AGENTS §2 allows). `git grep` at the final SHA finds no remaining
+  "unproved PC" / "PC is unproved" / "requires both PC" wording in README, STATUS, WAVES, FRONTIER, paper/README,
+  OPERATIONS. §0 STATUS delta is no longer "none".
+* **R2 (scope, as corrected in §3 above): done.** §0 Scope, Consequence 3, the FRONTIER z68 entry and all errata state
+  both halves: PC(F,η) fails on profiles and, at fixed y with finite F(y), on prime-induced profiles with p
+  unrestricted (CRT + Dirichlet, p > max(y,F(y)), size of p uncontrolled); the height-locked test y=(log p)^A, A>1, is
+  untouched. The new Consequence 3 argument (match the path to level one at odd ℓ≤y and modulo every period ≤F(y)) is
+  correct and is the one I re-derived. Nothing asserts a prime outside all periods.
+* **R3 (Result line): done.** "For each sufficiently large B a suitable all-square prefix through B …"; Scope says no
+  bound on the threshold and "no conclusion at B=7"; Consequence 2 now says that through B only the signs of p are
+  matched (the misleading "any fixed finite precision" sentence is removed).
+* **R4 (barrier scope): done.** New "Barrier scope" paragraph in §1, FRONTIER §3 entry (under B1) and §4 checklist
+  item 8 sentence, all with the exact hypothesis (adaptive local sets of measure >2/D_q resp. >2/(log 3q)^β past a
+  large all-square prefix; all seven families, every period) and the exclusion "no assertion for the residues of one
+  size-constrained prime". The added pointer `Z55_HCF.md` C3.3 exists and is an apt smaller-menu precedent.
+* **Labels.** PROVED rel. ET class description + square exclusion, Mertens, z78 §6.2 moment (re-proved), Dirichlet for
+  the finite prime realizations; no GRH. "Not ES, no failing integer" is stated in §0, STATUS §4 and every erratum.
+* Non-blocking observations: no z111 `WAVES.md` entry yet (belongs to the wave export, not to a §5 correction); the
+  FRONTIER z68 entry no longer carries the "1/2<c<1 would give X^{c+o(1)}" remark (moot, since the hypothesis is false).
+
+Coverage and limitations are as in §4; this final pass was a diff/scope review only (no new computation).
