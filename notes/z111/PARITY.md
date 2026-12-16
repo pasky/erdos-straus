@@ -2,12 +2,12 @@
 
 ## 0. Checkpoint
 
-Result: A supplied nontrivial norm point forces the parity-2 type in **four** squares (§1 guards), both types when `n≡1 (3)`; at an infinite prime one point forces simultaneous real and profinite weak approximation on the quaternion shell.
+Result: A supplied nontrivial norm point forces the parity-2 type in **four** squares (§1 guards), both types when `n≡1 (3)`; at an infinite prime **from any given point** one gets simultaneous real and profinite weak approximation on the quaternion shell by moves of norm `≤P^ε` for each fixed `ε>0`.
 Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §1 (internal; no priority claim).
 Scope: Signed models of U. Not an assertion of a zero coordinate, a nonsquare, Lagrange, or of any decision on ES.
 Review: cross-model report `data/z111/xreview/REVIEW_PARITY.md`, coverage per report.
 Triage: BARRIER-BROAD (necessary existence principle for U-models).
-STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern (§§1–6); no ternary conclusion.
+STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern, even via norm `≤P^ε` left/right intertwiners for each fixed `ε>0` (§§1–7); no ternary conclusion.
 
 | Screen (`FRONTIER.md` §4 and `data/z58/screens/`) | Application |
 |---|---|
@@ -44,11 +44,13 @@ Suppose `3∤n` and we have a point Q of norm n **not** proportional over the fr
               Q' = B Q (D⁻¹ B̄ D)/3,        Q' D̄ = B W B̄/3.
 ```
 
-The first numerator is integral and divisible by 3 (multiply by D̄ and use its invertibility modulo 3). The second identity shows that Q' is in the same projective direction modulo 3, since `9|g` and the scalar part is unchanged. This contradicts minimality. Only the finite positive escape conclusion transfers; nonproportionality of the supplied point is open, by minors. To specify the transfer literally, for either search quantify universally over `n≥1` and Q with integer coordinates; use these open guards (after the finite residue splits, or supplying quotient witnesses):
+The first numerator is integral and divisible by 3 (multiply by D̄ and use its invertibility modulo 3). The second identity shows that Q' is in the same projective direction modulo 3, since `9|g` and the scalar part is unchanged. This contradicts minimality. Only the finite positive escape conclusion transfers; nonproportionality of the supplied point is open, by minors. To specify the transfer literally, for each search quantify universally over `n≥1` and Q with integer coordinates; use these open guards (after the finite residue splits, or supplying quotient witnesses):
 
 ```
     NQ=n,  3∤n,  n≡1 (8),  at least two coordinates of Q nonzero
        ⇒  ∃ |Q'_i|≤n : NQ'=n and two Q'_i ≡2 (4);
+    NQ=n,  n≡1 (24),  at least two coordinates of Q nonzero
+       ⇒  ∃ four norm-n points with odd entry first and all four patterns on the other entries (bounds n);
     NQ=n,  3∤n,  for every D in the fixed list some 2×2 minor of (Q,D) nonzero
        ⇒  ∃ |Q'_i|≤n : NQ'=n and Q' mod 9 outside all unit multiples of the list.
 ```
@@ -155,3 +157,49 @@ using graph embeddings at 3 and infinity. If its projection had the finite-orbit
 Consequently the orbit union is dense. By the open quotient maps this means `Λ q Λ` over the indicated points is dense in the determinant-`P₃` fibre times K: on two representatives take the inverse of the first times the second, then multiply by f. In particular choose B,C in Λ and such a Q with `B B₀ Q₃ C` **integral** in the desired 3-adic neighborhood and with real direction in the desired cap. By §3.1 the rational move `B B₀ Q C` lands in `O(R)`; it satisfies the prescribed residues at every prime of m as well. This proves §2.
 
 **Replay.** No numerical computation. Check the two content descents and the mod-3 kernel exchange in §1, the three rational-move facts in §3, the triangular and quadratic shears in §4 and the order of the two compactness arguments (§5 uses all ordinary odd primes before §6 fixes a congruence subgroup). None asserts that R has an internal sequence of moves. The orbit argument involves only ordinary rational denominators. The remaining difficulty for `QUAD` §18 is an exact ternary slice, not an ordinary local condition.
+
+## 7. A moving-height theorem: small intertwiners from **every** starting point
+
+**Theorem.** Under §2's hypotheses fix any norm-P point `Q₀`. For each fixed ordinary `ε>0`, density in (1) still holds if we restrict to Q with an intertwining
+
+```
+              B Q₀ = Q C,        NB=NC=m,      1≤m≤P^ε,             (7)
+```
+
+for integral B,C. Use a smaller positive rational exponent if necessary to read the bound in the real closure. This is not a claim that one witness works for all ε, nor a bound for unbounded local precisions. Unlike qualitative density, (7) links the output to the supplied point. If `Q₀=a+b i`, for instance, **all four** coordinates of `m Q` are linear combinations of a,b with coefficients bounded in absolute value by m, by `m Q=B Q₀ C̄` and multiplicativity of the norm.
+
+**A local-or-global alternative from §§3–6.** Let T be any nonempty family of points closed under §3.1's moves, at all odd ordinary primes. Then it is dense as in §2, or **each** Q in T has some `D∈𝒟` (depending on Q but not on the prime) such that `Q_r` is projectively D at **all** odd ordinary r. Indeed if the 3-adic double cosets are not contained in a finite union of projectively rational ones, §6 works unchanged within T. Otherwise §5 up to its last contradiction gives the claimed alternative. The escape at 9 alone would not dispose of a restricted family: minimizing a gcd over all points need not stay in T.
+
+For this proof take T to consist of the points (7) with `m/P^ε` infinitesimal, i.e. smaller than every ordinary positive rational. It contains `Q₀`. It is closed under the required moves: for rational norm-one elements U,V with denominators supported at the prime in §3.1, clear denominators by one ordinary f; use `f U B, f V⁻¹ C` for `U Q V`, with norm `f²m` (here the prime in §3.1 is always ordinary). Suppose T satisfies the exceptional alternative. Fix D for `Q₀` and put
+
+```
+                W₀=Q₀ D̄ = t + v,         g=content(v)>0.
+```
+
+The positivity follows by the nonproportionality guard in §1, and `g²≤4P`. At every odd ordinary prime r the r-adic image of W₀ is scalar. Hence `t_r²=N(D)P_r`.
+
+Now consider points Q of T for which `Re(Q D̄)=t`. For each such point the vector part of `Q D̄` is zero in **every odd ordinary completion**: its squared length there is `N(D)P_r−t_r²=0`, and it is a scalar times the vector part of an **ordinary rational quaternion** by the exceptional alternative. That rational vector has vanishing rational sum of squares; no anisotropy over `ℚ_r` is being assumed.
+
+**Peeling lemma (in U).** Let ℓ be any odd ordinary prime, `H,M≥1` in R with `ℓ∤M`. With initial `Q₀,D,t,g` as above (only `g>0` required) there are `m,B,Q` and a positive g' such that
+
+```
+   NB=m,  1≤m<ℓH,  (m,M)=1,   g=m g',
+   B Q₀ = Q (D⁻¹ B D),   Re(Q D̄)=t,   content(Im(Q D̄))=g',
+   either m≥H or ℓ∤g'.                                           (8)
+```
+
+This is a new bounded-existential search; in particular `m` is **not** required to be a pure ℓ-power. For implementation one may supply the initial gcd row and all initial data with open guards, take the fixed conjugation `D⁻¹ B D` as a signed permutation, and bound `|B_i|≤ℓH`, `|Q_i|≤NQ₀`, `g'≤g`. Content and coprimality are certified as in §1. The equality of norms of Q and `Q₀` follows by cancellation.
+
+To prove (8) in IE₁ minimize the positive g' in the first two lines; the identity move starts the search. If `m<H` and `ℓ|g'`, let `w=Im(Q D̄)/g'`, primitive. There exists an ordinary quaternion A of norm ℓ with `A w Ā` nonzero modulo ℓ. Indeed in `M₂(𝔽_ℓ)` the nonzero traceless matrix w is nonscalar, so has a non-invariant line. A norm-ℓ matrix quaternion with that kernel exists: the ordinary inverse image lattice of the equations annihilating the line has index `ℓ²`, and all its norms are divisible by ℓ. Apply ordinary Minkowski with squared radius `2ℓ`, getting norm ℓ. Now `im Ā=ker A` proves nonvanishing. The content of `A w Ā` is 1, since it divides `ℓ²` by multiplying back.
+
+Replace `B,m` by `A B,ℓm` and Q by `A Q (D⁻¹ Ā D)/ℓ`. This last quaternion is integral by the mod-ℓ scalarity of `Q D̄` and invertibility of D there. Its product on the right by D̄ is `A (Q D̄) Ā/ℓ`, preserving the scalar part and reducing content to `g'/ℓ`. All other conditions persist, contradicting minimality. Only (8) transfers to U, by §1's comparison. In particular we did not assume externally that the minimizing B is a product of an ordinary finite sequence of steps.
+
+**Simultaneous use.** Pick an ordinary positive integer k with `1/k<ε` and put `H=⌊P^{1/k}⌋`. Choose `k+1` distinct odd ordinary primes `ℓ_i`. Apply (8) in turn, always to the original point, with
+
+```
+                 M_i = ∏_{j<i} m_j · ∏_{j>i} ℓ_j .
+```
+
+This is prime to `ℓ_i` because all earlier searches protected the future primes. All resulting Q are in T by `m_i<ℓ_i H`. By the scalar-part observation all resulting vector contents are divisible by `ℓ_i`, so every `m_i≥H`. The `m_i` are pairwise coprime divisors of g. Thus `g≥H^{k+1}` contradicts `g²≤4P` at an infinite P. This rules out the exceptional alternative and proves (7).
+
+**Why the extra guard matters.** External iteration by a fixed prime cannot strip an infinitely divisible component, and (8) by itself does not give a pure prime power near an arbitrary H. Coprimality with earlier outputs and later primes replaces that unavailable specification. The argument uses a fixed finite number of instances of (8), not induction on the infinitesimal condition defining T.
