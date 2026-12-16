@@ -2,12 +2,12 @@
 
 ## 0. Checkpoint
 
-Result: From a supplied triple at an infinite prime with the ordinary splitting in §8 (in particular under all-squares), small conjugations force **Zariski-dense real directions of integral triples**, within the original type; four squares admit the stronger §§1–7 approximation.
-Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §§1,8 (internal; no priority claim).
+Result: Under ordinary splitting as in §9 (in particular at an all-squares prime), from one three-square point small conjugations force simultaneous real and profinite weak approximation **within the same parity type**; §8 gives Zariski density under weaker splitting, §§1–7 handle four squares.
+Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §§1,8,9 (internal; no priority claim).
 Scope: Signed models of U. No ternary type switch, nonsquare, Lagrange, or decision on ES.
 Review: cross-model report `data/z111/xreview/REVIEW_PARITY.md`, coverage per report.
 Triage: BARRIER-BROAD (necessary existence principle for U-models).
-STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern, even via norm `≤P^ε` left/right intertwiners for each fixed `ε>0` (§§1–7); from a triple under the splitting in §8 (e.g. all-squares), same-type triples have Zariski-dense real directions, not an opposite type.
+STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern, even via norm `≤P^ε` left/right intertwiners for each fixed `ε>0` (§§1–7); under §9 splitting (e.g. all-squares) the same holds from a triple by short conjugations for every compatible patch **of its type and odd position**, not an opposite type.
 
 | Screen (`FRONTIER.md` §4 and `data/z58/screens/`) | Application |
 |---|---|
@@ -276,3 +276,130 @@ Take any other indicated q and either q-ray from this point. For a fixed n all t
 Apply §8.2 to w, reserving ℓ. The new point still has local direction u at ℓ and the same nondegenerate real angle. Its cumulative norm satisfies the bound of the preceding paragraph since `1/(3k)+1/(4k)<2/(3k)`. Propagation says its directions at **all** the other indicated primes are parallel to u. This contradicts the escape. The contradiction proves §8.
 
 **Replay.** Check (10) and the bounded-direction test first. In (11) the power h is fixed for each q and u before applying the bounded search. In the circle argument the one fixed real axis comes from an exact recurrent component; no assertion that a dense set has an actual prescribed angle is made. Only one ordinary-place limit needs an elementary extension, with its cumulative bound checked before transfer.
+
+## 9. Full weak approximation within the ternary type
+
+**Theorem.** Take §8's hypotheses with `P≡1 (8)` and strengthen the supply of ordinary split primes to
+
+```
+    𝒮={q ordinary prime : q≡1 (4), −P square mod q},
+    # {q∈𝒮 : q≤M} ≥ M^δ      for all sufficiently large ordinary M          (12)
+```
+
+for some fixed `δ>0`. In particular this holds under all-squares, by §8 and ordinary PNT in the progression `1 mod 4`. Then for each fixed ordinary `ε>0` the points in (9) are dense in
+
+```
+   S² × ∏_r { w∈ℤ_r³ : w·w=P_r },                                         (13)
+```
+
+where **at 2** require also the same odd coordinate position and the same type as `v₀`. Here r runs over the ordinary primes. Again compatibility is with actual local points. At an all-squares prime there is consequently **no finer obstruction by fixed real caps and fixed congruences** among the integral triples of type 0 (permute the initial triple for the odd position). The opposite type remains excluded under that hypothesis. This strengthens §8 there, but not for arbitrary infinite sets 𝒮.
+
+The proof uses §8.2, not the algebraic-curve argument. Additional ordinary external inputs are elementary local matrix theory, ordinary measure and entropy theory (regular conditional probability on compact metric spaces, martingale convergence, Birkhoff, Lusin, Shannon entropy rules, the variational principle and affinity of dynamical entropy on invariant measures). All the entropy is on **ordinary compact spaces** obtained after taking shadows, with no counting hypothesis in R. The method is related to low-entropy/unipotent shearing arguments in homogeneous dynamics; we give the needed rigidity step directly rather than invoking a measure classification theorem. Here the large supply of distinct auxiliary prime moves at each scale replaces a recurrence-rate hypothesis.
+
+### 9.1. The compact shadow and an irrational direction
+
+Fix ε. Take the closure Y of the joint shadows of points (9) with `m≤P^η` for **some** ordinary `η<ε`. A fixed ordinary extra multiplier is harmless. This set is closed under the following move at any `q∈𝒮`: take an ordinary integral quaternion B of norm q, conjugate at every place including the real one, provided the q-component stays integral. Indeed the condition is clopen, tested modulo q, and on actual triples it suffices for integrality in R. The same applies to fixed ordinary prime-power denominators with norm a power of q. We use both orientations of these moves.
+
+For **some** `ℓ∈𝒮` there is a point in Y with ℓ-direction not proportional to a rational vector. To see it, start with `v₀`. If its direction at a split prime r is rational, say u primitive integral, then `v₀,r` is a unit multiple of u there: the scalar is integral by primitivity and its squared norm is a unit. In particular `r∤d=u·u` and `−d` splits at r. As in §8.2 there is an ordinary quaternion `D=s+t u` primitive at r, of norm `r^h`, acting by a rotation of infinite order (the two local eigenvalues have different absolute values). If necessary apply §8.2 once, reserving r, so there is another split ℓ where the resulting vector is not parallel to u. More precisely, if one is already available take it without peeling; otherwise all other split directions are parallel to u and the peeling applies, with `1/(4k)<ε`. Now the ordinary powers of D all act integrally since r remains aligned. At ℓ their orbit on this nonparallel direction has uncountable closure. Indeed the rotation powers have infinite compact group closure there, and a rotation fixing both u and the given nonparallel vector is trivial: in the local splitting over an algebraic closure, rotations about the nonisotropic u scale the two off-axis coordinates by reciprocal characters, faithfully as rotations. An infinite compact metrizable group is uncountable by Baire. This gives the desired point of the closed Y. If the starting direction was already irrational the first assertion needed no argument.
+
+### 9.2. Frames and commuting maps
+
+Fix this ℓ and put `G=PGL₂(ℚ_ℓ)`, `K₀=PGL₂(ℤ_ℓ)`. The ℓ-direction is a traceless matrix of determinant `P_ℓ`, conjugate under `K₀` to a fixed diagonal `H=diag(s,−s)` with `s²=−P_ℓ`. Use **all** frames g in `K₀` with direction `g H g⁻¹`. Denote by Z the product of all other direction spaces, including the real sphere and initially the unrestricted norm shell at 2. Let Γ be the projective image of `O(ℤ[1/ℓ])×`, acting by conjugation on Z, hence isometrically for the product of the usual real and local metrics (the local units act integrally with integral inverse). Work on
+
+```
+                   X = Γ \ (G × Z),             γ(g,z)=(γg,γz).
+```
+
+Each point has a representative in `K₀×Z`, unique up to the projective coordinate units V. In fact to bring g into `K₀`, clear the elementary divisors of its lattice: after projective scaling that lattice has local basis `E diag(ℓ^n,1)`, E integral invertible; take a norm `ℓⁿ` quaternion killing the second column modulo `ℓⁿ` as in (10). The stabilizer of the standard vertex in Γ is V: scale by a power of ℓ to be primitive integral at ℓ, then determinant a unit forces norm 1. This also shows discreteness, and X is compact metrizable. The frames of Y thus give a closed subset `𝒴⊂X`, independent of the V ambiguity.
+
+Right G acts on frames. Write `a=diag(ℓ,1)` and `U(t)=[[1,t],[0,1]]`. The map `T:x↦x a` preserves 𝒴 in both directions. Indeed in an integral frame g the re-normalization for `g a` takes a quaternion of norm ℓ killing the second column of g modulo ℓ; this eigenline condition gives precisely a legal move on Y. Likewise for the inverse with the other column.
+
+For each `q∈𝒮∖{ℓ}` choose one of the two eigenvalues at q once and for all. There is a homeomorphism `T_q` of X given by left multiplication on g and simultaneous rotation of Z by an ordinary integral quaternion B of norm q killing the corresponding eigenline of the q-component modulo q. Such B exists by (10), is unique up to left multiplication by a unit (`B' B̄/q` is integral), and acts integrally on this component. The opposite eigenline move is inverse, as follows by writing (10) at q and using B̄. These maps preserve 𝒴, commute with right G and commute with one another. Here are the consistency checks. With a change of representative by γ, the new B' satisfies `B' γ B⁻¹∈Γ` projectively: at q the line is carried by γ to the specified one, so division by q cancels, and away from q and ℓ the factors are units. Its norm is that of γ. Similarly two distinct primes give products in either order with the same kernels at the two primes, so their ratio is a coordinate unit. The rule is continuous by clopen choice of B, and independent of g before normalization, proving the commutation claims.
+
+### 9.3. Positive entropy without counting triples
+
+Use the finite clopen partition `𝒫` by the integral frame modulo `ℓ^b`, up to V, for a fixed `b≥2`. Choose canonical representatives by fixing the left-V ambiguity already modulo ℓ, where V acts freely. If two frames have the same names at times `−n,…,n`, their directions at time zero are congruent modulo `ℓ^{n+b}` in these representatives. In fact the relative matrix h on the right, initially identity modulo `ℓ^b`, changes to `a⁻¹ h a` under the map, and to `a h a⁻¹` under the inverse. The new relative matrix is still identity modulo ℓ, so no different V normalization intervenes. The names force both off-diagonals of h to vanish modulo `ℓ^{n+b}`. The diagonal part commutes with H, giving the assertion.
+
+Suppose the number of these names on 𝒴 grew subexponentially. At a fixed irrational ℓ-direction from §9.1 apply `T_q` with `q≤ℓ^{n/5}` as in (12), omitting ℓ. For every sufficiently large n there are two distinct q giving identical names. Absorb the canonical V adjustments into their multipliers `B_1,B_2`. Thus the ordinary quaternion `D_n=B̄_2 B_1`, of norm `q_1 q_2`, commutes with the initial ℓ-direction modulo `ℓ^{n+b}`. Its vector part is nonzero (norm not a square) and every entry is at most `ℓ^{n/5}` in absolute value. The local centralizer modulo `ℓ^{n+b}` is diagonal in the given eigenbasis, since the eigenvalue difference is a unit. Thus `D_n,D_{n+1}` commute modulo `ℓ^{n+b}`, hence exactly for large n by the size bound on the products. Their nonzero rational vector parts are proportional. A single rational axis therefore works for every large n. Even dividing out the content of each vector part loses at most `n/5` digits by the same height bound. Hence that fixed axis commutes exactly with the initial ℓ-direction, making it rational, a contradiction. Subadditivity of log name counts and the variational principle now give an invariant probability of positive T-entropy on 𝒴.
+
+We detail two entropy facts to handle the compact fibres and the direction of conditioning. Use `U_j={U(t):|t|_ℓ≤ℓ^j}` for every integer j; `T` expands this right action by one index. On X the unipotent action is free: a nonidentity unipotent stabilizing a point would be conjugate to a projective rational Hamilton quaternion with repeated eigenvalue, necessarily scalar by the sum of squares. Let `ℬ` be the sigma-algebra of the quotient by `U_{−b}`. Use all probabilities as probabilities on X, supported on 𝒴, **not** assuming 𝒴 invariant under U. For every T-invariant probability μ,
+
+```
+     h_μ(T) = h_μ(T,𝒫),        h_μ(T,𝒫) ≤ H_μ(𝒫₁ | ℬ),                  (14)
+```
+
+where `𝒫_i` observes time i. In canonical frames, normalize a unit entry in column one to 1, with pivot chosen modulo ℓ. Then ℬ is specified by the current label, Z, and the full first column and determinant of this normalized matrix. Indeed the remaining freedom is addition of a multiple of the first column with coefficient in `ℓ^b ℤ_ℓ` to the second. Within such a fibre the next label separates exactly the `U_{−b−1}` cosets by the relative-matrix computation.
+
+To verify (14), on a given label the re-normalizing norm-ℓ multiplier B for T can be fixed: `B g a/ℓ` has reduction modulo ℓ determined by the label, so even the V adjustment is fixed. The new first column is B times the old first column, rescaled by a unit pivot, and the determinant is changed by the corresponding square of a unit. Thus finite digits of these two data propagate from the same precision and the label, and Z is rotated isometrically according to the label. For the first equality, refine the frame label to arbitrarily high precision and observe any fixed finite partition of Z with null boundaries for the projected measure. On a block of length n the extra frame digits are determined by the coarse name and the finer frame digits at the two endpoints: conjugation of h scales one off-diagonal up and the other down, so agreement to the finer precision at both ends suffices. For Z, an arbitrarily fine initial net label of finite entropy predicts every observation given the preceding frame labels, with uniformly small error by isometry, invariance and null boundaries. The entropy cost per symbol of an error of probability e in an alphabet of size L is at most the binary entropy of e plus `e log L`. Thus conditional on the block name, the refinement costs `O(1)+o_e(1)n` bits. These refinements can generate the Borel sets, proving the equality.
+
+For the inequality approximate ℬ by a finite observation R of the indicated data (finite digits and a null-boundary partition on Z), including `𝒫`. Encode the n labels by the chain rule, paying also for a fixed finite initial observation of first column, determinant and sufficiently precise Z. From this and the labels through time i one can predict `R_i` with arbitrarily small error as above. Thus each subsequent label costs at most `H_μ(𝒫₁ | R)` plus the arbitrarily small entropy cost of the error in `R_i`. Divide by n, take limits and refine R to ℬ. This proves (14).
+
+In particular entropy is upper semicontinuous on the T-invariant probabilities here (infimum of normalized block entropies for a finite clopen partition). Average the positive-entropy probability over finite boxes in the commuting `T_q`, increasing the side lengths and exhausting the primes. Each pushforward has the same T-entropy, so the finite averages do too by affinity. A weak limit along a subsequence is then a T-invariant probability μ on 𝒴 of positive T-entropy, invariant under every `T_q`.
+
+### 9.4. Conditional balls and good radii
+
+For each j let `ν_{x,j}` be the probability on `|t|_ℓ≤ℓ^j` given by the conditional distribution of μ on the `U_j` orbit through x, in coordinates `t↦x U(t)`. The quotients are compact metric, so regular conditional distributions suffice. Use versions assigning the same orbit probability at all points of a good orbit before translating to these coordinates. For μ-almost every x they are supported on points of 𝒴. We use:
+
+* `ν_{T_q x,j}=ν_{x,j}` almost surely, by commutation and invariance. T pushes the probability at j to that at `j+1` by `t↦t/ℓ`.
+* For `j≥0` the conditional probability on each smaller `U₀` suborbit of positive mass is the normalized restriction, translated to the new origin. This holds for almost every parent orbit by disintegration (the refinement has finite index). Similarly for consecutive indices.
+
+All almost-everywhere requirements used for countably many indices and prime moves may be imposed simultaneously. Let `p_j(x)=ν_{x,j}(|t|_ℓ≤ℓ^{j−1})`, the probability of the child's coset at x. It is positive almost surely. By (14) and the next-label separation,
+
+```
+                     ∫ −log p_{−b}(x) dμ(x) = H_μ(𝒫₁ | ℬ)>0.
+```
+
+Consequently for a set of positive μ-measure the averages of `−log p_j(x)` for j increasing to infinity tend to a positive number (apply Birkhoff for `T⁻¹`). On this set one can make the proportion of k with
+
+```
+                 ν_{x,k}(|t|_ℓ≤ℓ^{k−L}) > 1/4                         (15)
+```
+
+arbitrarily small by choosing a sufficiently large **fixed** L, up to shrinking to a positive-measure subset. Indeed the left side is a product of the last L child probabilities. For each L apply Birkhoff to the indicator of the bad block; its limiting frequency is its conditional expectation on the invariant sigma-algebra. Those conditional expectations decrease to zero on the positive-average set by Birkhoff for the log in the other time direction and monotone convergence.
+
+Here is the simultaneous version we need. For any sufficiently small prescribed `ρ>0` choose L, a compact set K of measure arbitrarily close to one where `x↦ν_{x,0}` is weakly continuous (Lusin, within good orbits), a set E of positive measure and an ordinary threshold J such that for every x in E:
+
+1. For `N≥J`, at most `ρ N` of `1≤k≤N` satisfy (15).
+2. For `k≥J`, `ν_{x,k}{t : x U(t)∈K}>9/10`.
+
+For 1 use the preceding limits and choose a uniform threshold on a positive-measure subset. For 2, the displayed probabilities are conditional expectations of `1_K` along the decreasing sigma-algebras of the compact orbit quotients. The reverse martingale theorem gives a limit of integral `μ(K)`. Taking K sufficiently large after 1, one may retain positive measure and increase J. Impose also the full-measure consistency requirements above.
+
+### 9.5. Shearing with many auxiliaries
+
+We show that 𝒴 contains a nontrivial open piece of a unipotent orbit. Fix a small closeness threshold on X, requiring in particular agreement of canonical frames modulo at least `ℓ²`. By invariance, for each sufficiently large N there exists x with at least `μ(E) #𝒬_N` of the points `T_q x` in E, where `𝒬_N={q∈𝒮∖{ℓ}: q≤ℓ^N}`. Choose x in the full-measure set where all these conditional probabilities are carried correctly. Select a cluster of such images close to each other at the prescribed threshold, losing at most a fixed finite cover factor. In particular all their probabilities `ν_{·,k}` are identical at each k. For arbitrarily large N the cluster size is `≥ℓ^{δ N/2}` by (12).
+
+For two distinct primes in the cluster let their frames be g and `g h` with relative matrix, projectively normalized,
+
+```
+       h = [[1,b'],[c,d]],     r = min(v_ℓ(d−1), ⌊v_ℓ(c)/2⌋).
+```
+
+The relative matrix is locally conjugate, up to a unit scalar, to `B̄_1 B_2` with `NB_i=q_i`, again absorbing the V adjustments, since the initial frame was the same. Its discriminant `(d−1)²+4b'c` therefore has valuation at most `2N+log_ℓ 4`: before local unit scaling this is a nonzero ordinary integer of absolute value at most `4q_1 q_2` (a scalar product quaternion would have square norm). Thus `r≤N+2`. There are **linearly many distinct r** among pairs, not just one large r. Inside the projective kernel modulo ℓ the conditions
+
+```
+                 d≡1 mod ℓ^j,       c≡0 mod ℓ^{2j}             (j≥1)
+```
+
+specify nested subgroups with successive indices at most `ℓ³`. Closure follows by multiplication and renormalization; the index follows by counting the two new digits of c and one of d in any sufficiently deep finite quotient (the free upper right entry is unchanged in the count). The cluster starts together at level 1. At level `N+3` its frames are separated. A level can branch into at most `ℓ³` parts per coset, and any branching at j realizes depth `r=j`. Thus at least `δ N/6` depths occur.
+
+Take `ρ<δ/100`. Discard bounded small r. There is a remaining depth r with **both** `k=r` and `k=r−L−2` avoiding (15), since all the cluster probabilities agree. Choose a pair y,y' at this depth. One of the corresponding disjoint shells `ℓ^{k−L}<|t|_ℓ≤ℓ^k` avoids equality of magnitudes of the two terms in
+
+```
+                      (1−d)t−c t².
+```
+
+On it the absolute value of this expression is at most 1 and at least `ℓ^{−(4L+6)}`, by the definition of r and ultrametric domination. The shell has conditional mass at least `3/4` and by property 2 both translated points `y U(t), y' U(t)` lie in K simultaneously for some t in it. We may choose t with identical `ν_{·,0}` at these two translated points: use the common parent probability at k and its normalized restrictions to translates of the unit ball, for almost every t. These choices do not use invariance under U.
+
+Repeat with threshold tending to zero, N sufficiently large at each stage and r tending to infinity. In the relative matrix `U(−t) h U(t)` the upper right entry is `b'+(1−d)t−ct²`, while the lower left and both diagonal errors tend to zero. Pass to a subsequence with the matrix tending to `U(s)` for `0<|s|_ℓ≤1`. Thus the two translated points have limits `z,z U(s)` in K along a subsequence. Indeed the auxiliary coordinates were close and remain so under the same left Γ re-normalization (isometries), and the relative frame after that re-normalization is exactly the displayed matrix. Their unit-ball conditional probabilities coincide by continuity on K. On this **same** compact orbit the two probabilities in their own coordinates differ by translation by s. Hence the probability is invariant under `s ℤ_ℓ` by density of integer multiples, and its nonempty support gives the promised open unipotent piece in 𝒴.
+
+### 9.6. From a piece to the whole patch
+
+Expand this piece by positive powers of T, taking an accumulation point of its centers. Closedness gives a point whose **entire** right unipotent orbit belongs to 𝒴. Project away all auxiliary places except the real place and any fixed finite congruences away from ℓ. In this statement one may retain finite residue sets even at 2. We spell out the needed minimality.
+
+Fix an integral frame g at the center and auxiliary coordinates z. Act first by any ordinary norm-one quaternion γ with denominators supported at ℓ on these representatives, giving `(γg,γz)`. In the projected space the unipotent orbit closure contains **all** triples of data consisting of a frame `h g` with `h∈SL₂(ℚ_ℓ)` projectively, any real direction, and the finite residues of `γ z`. Indeed use the graph lattice of §4 for a torsion-free congruence subgroup of the norm-one group trivial at the retained finite levels. Its quotient with the real compact group maps to this projected space by sending `(h,k)` to the frame `h g`, real direction rotated by k from a fixed basepoint, and those constant finite residues (use left lattice quotient, by inversion). This is equivariant for the right unipotent action after conjugating the unipotent by g; the conjugated group is also a full unipotent subgroup, conjugate by an element of `SL₂(ℚ_ℓ)`. The point with frame `γg` and real direction of `γz` lies in the image. Now apply the one-factor minimality of §4 with ℓ replacing 3 (take an auxiliary congruence prime `≥5` different from ℓ for torsion-freeness).
+
+At ℓ the integral frames in this conclusion give every desired direction: rescale a column of an eigenbasis by a unit so the relative determinant is one. At the other finitely many places use strong approximation as in §3 to choose γ. At an odd prime the integral norm-one rotations are transitive on the local shell: the characteristic polynomial has unit discriminant, and one can choose a cyclic basis modulo the prime and lift it, giving integral conjugacy. Correct the determinant by a centralizer unit, since the split or unramified quadratic algebra has surjective norm on local units.
+
+At 2 any two local vectors v,w of the specified parity pattern differ modulo 4 at most by signs. Use coordinate-unit conjugation (changing two signs) to match the odd coordinate, so `v≡w mod 4`. Then `v·w≡P₂ mod 8` by the norm of the difference. The integral quaternion `(P₂−w v)/(2P₂)` intertwines v with w and has unit norm `m=(P₂+v·w)/(2P₂)≡1 mod 4`. The centralizer of v represents m as `t²+P₂ s²`: take `s=0` or 2 to make `m−P₂ s²≡1 mod 8`. Right division by this centralizer element gives norm one. The odd position and type are fixed throughout by §8. Thus every requested finite congruence and real cap is attained in the projection of 𝒴, proving (13) for the actual triples by the defining closure.
+
+**Replay.** In §9.3 use both positive and negative frame times but only forward time for the conditioning estimate. In §9.5 the q shifts are applied to a common point, not to independent draws; the depth count uses the nonzero discriminant of a rational quaternion with nonsquare norm. Conditional probabilities here live on ordinary compact orbits; none are being assigned to a nonstandard set of triples in the arithmetic.
