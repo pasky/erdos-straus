@@ -3,7 +3,7 @@
 ## 0. Result
 
 Result: In a signed U-model, at **every nonzero prime ideal** whose residual fraction field has no new square roots of rational constants, reduction is injective on the positive norm-one Pell group of each fixed squarefree `d>1`. For `d=2`, at an ideal not contained in `(2)` it suffices to exclude `√−1,√2,√−2`.
-Label: PROVED rel. z75 Pell windows and z83 conservation; geometric application also uses ordinary algebraic geometry as stated.
+Label: PROVED rel. z75 Pell windows and z83 conservation; the geometric application is conditional on the listed chart properties in §3, using ordinary algebraic geometry.
 Scope: This bars a class of generic-torus approaches even with no rational anchor; it does not bar a field with missing genus data or decide ES or IE₁. The prime ideal need not be principal or maximal. In the general assertion require characteristic zero; (1) is an unconditional odd-modulus statement.
 Review: cross-model, `data/z111/xreview/REVIEW_AXIS.md` (coverage there).
 Triage: BARRIER-SCOPED (logic: preserving geometric identity branches)
@@ -27,9 +27,9 @@ Write R for the ring. Suppose `X,Y>0`, `X²−2Y²=1`. For **any** positive odd 
       −1 square mod a,     2 square mod b,     −2 square mod c.           (1)
 ```
 
-This is the actual full-modulus statement: each of the three roots is a ring element with a congruence witness, including for nonstandard moduli. The test at 1 is empty.
+This is the actual full-modulus statement: each of the three roots is a ring element with a congruence witness, including for nonstandard moduli. The test at 1 is empty. Over ℤ this conclusion holds for *all* positive odd m by the cyclic group of the prime field units, lifting and CRT. The point here is its proof in weak arithmetic for this family.
 
-First prove in IE₁. Use `LE₁` with parameters to minimize B among positive solutions `A²−2B²=1`, `A≤X, B≤Y`, for which
+First prove in IE₁. Use `LE₁` with parameters (Wilmers' least-number principle for the bounded existential class as in z83 `IE1_DECIDER.md` §4) to minimize B among positive solutions `A²−2B²=1`, `A≤X, B≤Y`, for which
 
 ```
           m=e c,     (e,c)=1,      e|B,      −2 square mod c.           (2)
@@ -45,7 +45,7 @@ At the minimum `B≡2 (4)` (always B even). The positive integers `(A−1)/2` an
 
 Here the coprime factors of `(B/2)²` are squares by Bézout: localize at each maximal and use the gcd of either factor with `B/2` as its square root up to a unit, then positivity fixes the global unit. Split `e=ab`, `a|v`, `b|u` as before. Since `u²=2v²−1`, we have `u²≡−1 mod a` and `(2v)²≡2 mod b`. This proves (1). Its universal closure with the open input guard (including a witness for `m|Y`) and polynomial witness bounds is `∀E₁`, so transfers to U. Nothing requires induction with a prime predicate or a root-nonexistence test.
 
-**From odd divisors to ideals.** Let J be a prime ideal not contained in `(2)`. If `Y∈J`, take positive odd `q∈J` and apply (Sep) to Y with switches 2 and q. The factor prime to q is outside J, so the odd factor m belongs to J. Then (1) gives a root of one of `−1,2,−2` in `Frac(R/J)`. We make **no** such inference from (1) at a prime properly below `(2)`. In particular a map to `ℤ₂` itself need not detect the Pell group in this way.
+**From odd divisors to ideals.** Let J be a prime ideal not contained in `(2)`. If `Y∈J`, take positive odd `q∈J` and apply (Sep) to Y with switches `p=2` and q. The factor prime to q is outside J, so the odd factor m belongs to J. Then (1) gives a root of one of `−1,2,−2` in `Frac(R/J)`. We make **no** such inference from (1) at a prime properly below `(2)`. In particular a map to `ℤ₂` itself need not detect the Pell group in this way.
 
 ## 2. Other real quadratic orders
 
@@ -78,4 +78,4 @@ More explicitly one can test the following setting (the constant `d=2` norm toru
 
 The obstruction persists if the other transitions are open restrictions retaining the generic point of the chosen divisor, or are smooth with nonempty geometrically integral fibres over its generic point (including independent products with tori or torsors under connected linear groups in characteristic zero). For such a pullback take the closure of the generic fibre over the divisor; it is a geometrically integral divisor, by smoothness at the generic point, the dimension formula and geometric integrality at the two steps. The inverse images of identity at earlier power levels may have other components: keep the identity component at the new level, **not** the whole inverse image. The test applies when all levels of this one tower are included before doing the other operations over it, by taking a diagonal cofinal system with the independent smooth operations pulled back along the tower. Row maps omitting loci of codimension at least two keep the generic point. Geometrically integral charts and chosen divisors also persist under enlargement of K. On this diagonal the primes contract compatibly by dominance; their union is prime and its residue is regular over the scalar union since each algebraic equation with its coefficients and candidate root occurs at a finite level. Hence merely repairing the adelic angles for the missing scalar Pell windows while keeping this geometry **cannot** give U. This is a separate obstruction from a failed window.
 
-In the cited architecture the ingredients for this application are the geometric products and flat changes in §§24–27, with `d=2` supplied at the initial torus completion, and the true-arithmetic scalar field `K=Frac B` (ordinary rational nonsquares remain nonsquare by transfer). The conclusion about that architecture needs only the indicated chart properties, not its other asserted model properties. A repair must destroy this compatible regular branch, e.g. by introducing constants in the fibre or removing the divisor. It would still have to meet all other U-tests.
+In the cited architecture the ingredients for this application are the products in §§24–27 (with `d=2` supplied at the initial torus completion), row maps retaining the generic point and connected-group torsors, including (10) with a separate copy of the torus at each power level, and the true-arithmetic scalar field `K=Frac B` (ordinary rational nonsquares remain nonsquare by transfer). Flatness alone would not ensure the required geometric integrality. In fact if the stated `(Sep)` and full cofactor lift DL⁺ hold in this construction, then **(1) itself fails**: the containment `J⊆(2)` is excluded by DL⁺ as in §2, so (Sep) provides an odd divisor of Y in J, and a certificate (1) there would give a forbidden root. The conclusion about that architecture needs only the indicated chart properties, not its other asserted model properties. A repair must destroy this compatible regular branch, e.g. by introducing constants in the fibre or removing the divisor. It would still have to meet all other U-tests.
