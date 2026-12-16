@@ -13,7 +13,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 02:06 | `3320c4dcd570407965ef8dab6131e072f8275190` | R2a, same theorems §§0–14 | ACCEPT (PROVED rel. inputs); coverage limitation on §§9–10.2, 12 bookkeeping; superseded |
 | 02:12 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | R3: §15 Π⁺/DL⁺, §§16–17 third model (algebraic local marks) | ACCEPT (PROVED rel. inputs + Hensel); same coverage limitation; superseded |
 | 02:18 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | R4: §§18–22 fourth model (abelian height windows), PW failure | model 3 ACCEPT unchanged; model 4 ACCEPT at spot-check depth (lower coverage); §22 ACCEPT; superseded |
-| 02:46 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | R5: §§23–29 fifth model (end extension of true arithmetic, partial PW) | models 1–4 unchanged; model 5 ACCEPT at design level (PROVED rel. inputs, cross-review partial) |
+| 02:46 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | R5: §§23–29 fifth model (end extension of true arithmetic, partial PW) | models 1–4 unchanged; model 5 ACCEPT at design level (PROVED rel. inputs, cross-review partial); superseded |
+| 02:50 | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | R5a: clarifications only (GHOST2/3/4 requests), models 4a/4b split | verdicts unchanged; all GHOST2 requests resolved |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -58,6 +59,9 @@ Model 4 adds, for every fixed ordinary abelian variety A (selective version: A(�
 
 ## R5 `2d5ce1b0e…` — fifth model (end extension of a nonstandard true-arithmetic B)
 Claim: IOpen+Bézout+(Sep)+DL⁺+all fixed-rank Gram LLL, end-extending B, plus PW for all nonscalar radicands and scalar `d₀c²` with `c|L₀`, with no (G)/ES at P; PW fails at `d=2q²` (q>L₀) and the elliptic window fails, so not U. Checked at design level: the (G) obstruction now via injective generic adelic marks at **all internal primes** and transferred reciprocity for a fixed-dimension K-algebra representing `C₀` (with (9) `H²(W̄,ℤ/2)=0`); (8) suffices for Lemma 1.2's lower bound; strengthened (1) by the joint-orbit isomorphism; §25.1 twisting at temporary K-points; `C∈SL_r(K)` harmless since K is relative finite; §25.3 ε-slack argument; §26 Pell-tower finiteness (σ-pairing); §27 PW bracketing; §28 d=2q² failure. Read-through only: §§23.1–23.2 many-sorted elementarity and generic adelic lifting.
+
+## R5a `a395c3d3b…`
+Clarification pin, same theorems. All GHOST2 requests from R4/R5 resolved (w(λ)>0 effectivity; 4a/4b not STATUS rows; R∩K=B and independence from ES in ℕ; fixed dimension n² for C₀; σ-pairing; C∈SL_r(K) relative-finite cost). Added §10.2/§13 bookkeeping detail read, no new issue.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
