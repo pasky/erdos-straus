@@ -16,6 +16,7 @@ only their use is checked. §13.1–13.2 and §15 were read for shared inputs on
 | R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | no blocking defect; text repairs C1–C10 requested |
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§8–17 byte-identical to R4 (only §0 `Review:` line); verdict carried |
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | C1–C7, C9, C10 closed, new text checked; **ACCEPT** for the assigned passages |
+| main | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | §§8–12 and §§16–17 byte-identical to R5a; **ACCEPT** carried |
 
 Earlier pins (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately; §§8–12 and
 §§16–17 were read in their R4 form and then by delta.
@@ -184,3 +185,9 @@ Checked every hunk in my range (old lines 5–15, 268, 280, 337, 353, 377, 413, 
 
 **Status at R5a for §§8–12, §§16–17: ACCEPT (assigned passages), no open request from me.** Unverified list N1–N6
 unchanged. Model 4 under "§18's changed invariant" and model 5 are explicitly outside this verdict.
+
+## 03:06 UTC — stable main pin 579f2e656eb8349e4399ba7ae8554b6cc10cc8fe (delta a395c3d3b..579f2e656)
+Hunks: §0 label line, §7 (G10 lead), §15 (sanity replay sentence), §23, §29. Byte comparison of the section ranges:
+**§§8–12 identical to R5a; §§16–17 identical to R5a.** Verdict for the assigned passages unchanged:
+**ACCEPT at 579f2e656 (§§8–12, §§16–17), no open request.** The new §29 "Comparison of the tests" paragraph (Farey /
+`Th(n)` for all five constructions) and the §15 replay line are outside my coverage and not checked.
