@@ -1,13 +1,15 @@
 # REVIEW_SECANT — independent hostile cross-lab audit of `notes/z111/SECANT.md`
 
-Reviewer: RSECANT (Claude lane; author lane is Astra). Single audit, Dec 16 2026, 03:36–03:46 UTC.
-Reviewed pin: **`eae52ad69497e9a39a80efb100ee5ae6c3accdcb`** (branch `campaign/z111-secant`, `notes/z111/SECANT.md`, 125 lines, one file in the commit).
+Reviewer: RSECANT (Claude lane; author lane is Astra). Single audit, Dec 16 2026, 03:36–03:44 UTC; final-revision diff 03:44–03:48 UTC.
+Reviewed pins (branch `campaign/z111-secant`, `notes/z111/SECANT.md`, 125 lines, one file per commit):
+* `eae52ad69497e9a39a80efb100ee5ae6c3accdcb` — full audit below. Verdict ACCEPT.
+* **`1d88adbce98d017108baedf3ed4e76fbe5bb98f4` (final)** — full diff since `eae52ad6…` audited (7 lines changed, §"Final revision" below). Verdict **ACCEPT**; supersedes the first pin.
 Added inputs, used but **not re-audited**: `CHAB.md` §§1–3 at `a13ad8822fb5305e77537680db23fb71020cde0b`; `FREY.md` §§1–3 at `b4520216e5f79cd004305206146b650d58518a49`; z83 `IE1_DECIDER.md` §§4,10 (U, `LE₁` in IE₁, `∀E₁` conservation) as quoted by those notes.
 Not read: `JETS.md`, other reviews, suspended work. No scripts exist or were needed; this is a paper audit by direct re-derivation.
 
 ## Verdict
 
-**ACCEPT** the pin as *PROVED rel. the stated ordinary hypotheses and rel. CHAB §§1–3 / FREY §§1–3 / z83 §10, internal*. No must-fix error found. Six non-blocking clarity items (C1–C6 below); none changes a statement.
+**ACCEPT** the final pin `1d88adbce98d017108baedf3ed4e76fbe5bb98f4` as *PROVED rel. the stated ordinary hypotheses and rel. CHAB §§1–3 / FREY §§1–3 / z83 §10, internal*. No must-fix error found at either pin. Six non-blocking clarity items (C1–C6 below) were raised on the first pin; C1, C2, C4, C5, C6 are resolved in the final pin and C3 is withdrawn (see "Final revision"). No statement changed between the pins.
 
 This is a relative fixed-curve finiteness statement in U-models. **ES remains OPEN; nothing here bears on ES or on IE₁ ⊢ ES.** The F1–F4 table is correct (no ES input enters). Triage BARRIER-SCOPED and "STATUS delta: none" are appropriate; I do not recommend any promotion beyond the FRONTIER §6 merge the note itself proposes.
 
@@ -53,13 +55,30 @@ Not claimed and not proved: `X(K)=X(ℚ)`; the hypotheses for any particular cur
 * FREY §2: only via CHAB. FREY §3: only inequality (2) with `T=0`, `q=p`, which is proved there for any fixed abelian variety and embedding and does not use rank zero. FREY's modularity/FLT part and rank-zero theorem are **not** used. Upper height bounds for `[c]` and for `U+Z` (Segre (2,2) forms, primitive product row, R-units ±1) are proved in the note itself and are correct.
 * Everything inherits CHAB/FREY/z83 §10 as inputs; a defect there would propagate. That dependence is declared in the Label.
 
-## Non-blocking items for the author
+## Non-blocking items raised on `eae52ad6…` (status at the final pin in "Final revision")
 * **C1.** §3: say once that ℚ⊂O, so all geometric local statements are made over ℚ in Noetherian local rings at the image point and base-changed; and that Taylor in `𝒪_{X_O,x₀}` uses only `ker P_i^*=(u−u_i)`, a nonzerodivisor, and `∂_u`. As written ("Nakayama on the diagonal ideal") the reader must reconstruct this.
 * **C2.** (4) uses (3) for `P_j−P_i`; state that (3) holds for both orders (same ideal, (1) applies to either).
 * **C3.** §0 `Review:` cites `REVIEW_SECANT2.md`; only this single audit exists. Cite only `REVIEW_SECANT.md`.
 * **C4.** §1.2 first search: add `hV/phV≅𝔽_p`, so the minimiser's pivots generate hV.
 * **C5.** §2: the `d=0` branch is vacuous (the difference point itself has `T=hV`); harmless.
 * **C6.** §0 "good prime … as below": list the standing conditions on p explicitly (good reduction, `p>(4g)^g`, CHAB §1 coordinates as a choice, L injective, `dim W=r<g`).
+
+## Final revision `1d88adbce98d017108baedf3ed4e76fbe5bb98f4` (diff since `eae52ad69497e9a39a80efb100ee5ae6c3accdcb`)
+
+One commit, `notes/z111/SECANT.md` only, 7 lines replaced, `git diff --check` clean. Every changed sentence was checked; nothing else in the note moved. No change of Result, Label, Scope, Triage, STATUS delta, hypotheses, or of (1)–(5).
+
+| change | check | item |
+|---|---|---|
+| §0 Result: conditions on p spelled out (good reduction of the Jacobian, abelian model, symmetric normally generated embedding and parameters as in CHAB §1, `p>(4g)^g`) | Same hypotheses as audited; purely explicit. | C6 resolved |
+| §1.2: "since `hV/phV≅𝔽_p` and `pV` is the maximal ideal" | Correct: `V/pV=𝔽_p`, so no ideal lies strictly between `phV` and `hV`. | C4 resolved |
+| §2 finiteness: on a small ball `log(Ω)` is a closed additive subgroup, hence a `ℤ_p`-module, contained in its tangent space W | Correct: a closed subgroup of `p^kℤ_p^g` is a `ℤ_p`-submodule M, and its tangent space is `ℚ_pM⊇M`. Strengthens a step I had accepted. | new detail, verified |
+| §2: "`d≥1` whenever there is such a pair, by the difference point itself" replaces the `d=0` branch | Correct: `t(Z)/h` is nonzero mod p for the pivot h of Z. | C5 resolved |
+| §2: (3) for each **ordered** pair; b may replace each deep pivot (unit ratios in V); minor `=det[v₁,…,v_d,F(Z)/h]=λF(Z)/h`, `λ∈V^g` | Correct: rescaling columns by V-units preserves membership in `h^nV`; inversion preserves the parameter ideal, so (1) applies to Z in either order. This is what (4) needs. | C2 resolved |
+| §3: diagonal statements checked by Nakayama at the image point on the product over ℚ and base-changed, as `ℚ⊂O`; no Noetherian hypothesis on O | Correct, and is the reduction I used. | C1 resolved |
+| §3: section ideal via the open section of the étale fibre at `u_i`; `u−u_i` nonzerodivisor; Taylor by subtracting the value along the section and dividing successively, coefficients via the u-derivation (the "finite infinitesimal neighbourhood" alternative is dropped) | Correct, and matches my derivation in `𝒪_{X_O,x₀}`. | C1 resolved |
+
+* **C3 withdrawn.** The `Review:` line cites `REVIEW_SECANT2.md`. The director states this is a genuine second, simultaneous independent review on its own branch, merged at export. I have not read it and do not vouch for its content or verdict; the citation is acceptable provided that file exists at export.
+* **One residual advisory (non-blocking, unchanged text).** In §3, "the logarithmic differential is invariant through the required order" silently uses that `η−d(λF)` has coefficients in `(t)^{n+1}` of the local ring of J at 0. This is the same Krull step as §1's jet identity, made over ℚ (or `ℤ_(p)`) and then extended O-linearly; it is true and I verified it, but one clause would close it.
 
 ## Coverage and limitations
 * Independent: every displayed claim (1)–(5), both least searches, the gcd device, the height arithmetic, λ, the diagonal/section ideals, change of centre and the final order count were re-derived by hand from the stated inputs. No must-fix found.
