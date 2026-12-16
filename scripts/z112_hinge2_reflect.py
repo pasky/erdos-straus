@@ -77,6 +77,27 @@ def small_classes():
     print('small classes OK')
 
 
+def projection():
+    p, k, M = 154462197709681, 19, (1 << 473)*3325705343880285
+    assert prime(p) and p % 840 == 1 and (M & -M) > p**10
+    R, T = 83*103, 83*11
+    A, C = R**3*T, R*T**3
+    assert A == 570448876045037 and C == 6506203600853
+    assert gcd(p, k*A*C*(A+1)*(C+1)) == 1
+    assert (A+1) % k == (C+1) % k == 0
+    assert (1+k*pow(p, M+1, 4*A)) % (4*A) == 0
+    assert (pow(p, M-1, 4*C)+k) % (4*C) == 0
+    assert (gcd(A, C)+1) % k == 9
+    assert all(n % (4*a) for a in (A, C) for n in (p+k, 1+p*k))
+    assert pow(p, M, 4*R*T) == 1
+    assert (R+1) % k == (T-1) % k == (1+p*k) % (4*R) == 0
+    assert (1+p*k) % (8*R)
+    f, v = (R+1)//k, (1+p*k)//(4*R)
+    assert sum(Fraction(1, n) for n in (p*v*R, v*f, v*f*R)) == Fraction(4, p)
+    print('cubic projection OK:', A, C, R, T)
+
+
 if __name__ == '__main__':
     replay()
     small_classes()
+    projection()

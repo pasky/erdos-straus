@@ -4,7 +4,9 @@ Result: On actual equal-multiplier reflections in the `μ=1, k>p` branch, a unit
 Result B: At every fixed prime `p≡1 (8)` both opposite marks with *the same prime multiplier* can be forced globally on separate rows sharing the entire negative anchor `(p^{2^w}+1)/2` and a comparable positive anchor, for unbounded dyadic depth w. Even matching their shapes and scales to arbitrary precision and stripping arbitrarily high perfect powers need not transfer. Label: PROVED rel. Dirichlet and fixed-AP PNT, Bombieri–Vinogradov, the lower linear sieve, quadratic reciprocity.
 Result B′: The corresponding labels in B can have **identical prime supports**, with arbitrarily high common valuations and differences of valuations divisible by m. Label: PROVED rel. B's inputs.
 Result C: At each Mordell-class prime, on two actual opposite rows one can attain equality in the determinant threshold (7), with the exact same **sum** as multiplier and overlap `k^{1−o(1)}`. Label: CONDITIONAL on Dickson's conjecture for eight affine forms, plus elementary arithmetic and QR.
-Scope: A is a sufficient subcase of the reflected criterion, not existence of such pairs at arbitrary primes. B, B′ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and B′ are separate constructions. No proof of ES. No priority claim.
+Result D: A cubic factorization transfers two different fully marked rows with common prime multiplier at deep dyadic phase, with no shape restriction in the nondegenerate case; it can succeed when taking the coordinatewise gcd fails. Label: PROVED (elementary; compact-ratio variant rel. CONTACT §11, infinite example family rel. Dirichlet).
+Result B″: At every fixed prime `p≡1 (8)` both marks can be forced globally with all D's valuation congruences, all the same supports, and just two primes failing the valuation inequalities. Label: PROVED rel. B's inputs.
+Scope: A and D are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
 STATUS delta: none
@@ -14,7 +16,7 @@ STATUS delta: none
 | Screen (`data/z58/screens`) | Scope |
 |---|---|
 | F1 odd squares | We use a nontrivial negative character at the fixed prime. The negative Jacobi condition is impossible on units at an odd square, not an exclusion of scaled solutions. |
-| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B and B′ work even at `8/241`. C also includes `8/241` by its local hypotheses. No assertion on the C-even line. |
+| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B, B′ and B″ work even at `8/241`. C also includes `8/241` by its local hypotheses. No assertion on the C-even line. |
 | F3 composite zeros | No composite base, in particular neither 4545 nor any of the 285 composite zeros. |
 | F4 prime line zeros | No claim that any one line succeeds at all primes. The test can succeed at 193, a zero of the `b=1` line. |
 
@@ -214,3 +216,82 @@ They are pairwise nonproportional. The roots in U for the b,d forms are `1/t,(p+
 For each of the four primes q, p is a nontrivial square of prime order `(q−1)/2` by QR and size. We have checked that `−pk` is a square there as well. Choose M by CRT, imposing `p^M≡−1/(pk)` at a,b and `p^M≡−pk` at `c/2,d`, and requiring M divisible by `2J` and the order of p modulo `4hUV`. This is possible since the four distinct prime periods exceed `U,V,2J,4h`, hence do not divide the latter order. On the common factors `W≡1`, and the single extra factor 2 in c is paid by `v₂(E)=v₂(2h)`. At twice the requested numerator that bit is missing in the second row. This proves (6) on the full products, not just at the safe primes.
 
 Finally let J run through factorials. Take x so large at each step that `log E=o(log x)` along the sequence. Then `UV=(pk+1)/E=k^{1−o(1)}`, and the ratios tend to z since they are asymptotic to `(n+p)/t` and `n/(t+p)`. This proves (9). The mark on the anchors alone does not work with this k: `U+V<k`. The transfer missing in C is therefore not a choice between two primitive representatives of one direction, but an actual change of direction.
+
+## 7. A cubic transfer without equality of labels or a shape bound
+
+A solution of the additive test after stripping can be hidden even from the **largest** common anchors. Here is a different test, in terms of just valuations and the common multiplier, not their discrete logarithms. Keep (6). In particular `p≡1 (8)` is prime, `h=4 or 8`, and both actual marks are required.
+
+**Theorem D.** Require that k be a prime (also allowed: a power of an odd prime `3 mod 4`). Suppose
+
+    A=R³T,   C=RT³,      B=S³Z,    D=SZ³                          (11)
+
+in **positive integers**. If neither pair `(R,S),(T,Z)` is `(1,1)` then
+
+    k < p⁴,                      hRSTZ < p^10.                    (12)
+
+If in addition `2^{v₂(M)}>p^10`, or simply `W≡1 mod hRSTZ`, then `h/p` has three positive integer unit denominators. In particular no rate of approximation, restriction on the ratios, or bound on k has to be imposed. The two rows need not have the same direction. If one pair is `(1,1)`, the two rows just differ by coordinatewise cubing; the proof still gives a projected common pair but not (12).
+
+The integer condition is elementary. For each prime separately put `x=v(A), y=v(C)`, and do the same for B,D. Require
+
+    y≡3x mod 8,          y≤3x,    x≤3y.                           (13)
+
+Indeed the valuations on the right in (11) are `(3x−y)/8,(3y−x)/8`. The two nonnegativity tests will matter below.
+
+**Proof.** Modulo k the two ratios `r=R/S, t=T/Z` satisfy
+
+    r³t=rt³=−1.
+
+All entries are units since k divides both sums of coprime labels. For k prime, `k≡3 mod 4` by (6). For either allowed k the order of its unit group has dyadic part 2. Thus `r²=t²` gives `r=±t` (the only square roots of unity modulo an odd prime power are `±1`). The plus case would give `r⁴=−1`. Hence `r=−t`, `r⁴=1` and the ratios are opposite signs. Interchange the two pairs **for the projection** if needed so that r is negative. In particular
+
+    k|R+S,        k|T−Z,          k|RT+SZ.
+
+Crucially `RSTZ` divides **both** `AB,CD`. So the projected pair `R,S` already has both marks, and so does `RT,SZ`. The pairs are primitive by (11) and `gcd(A,B)=1`. Neither sum is divisible by p, by the Jacobi calculation of §4. In terms of the two ratios the first projection before any interchange takes the positive eighth root of `(A/B)^3/(C/D)`, and the other possible negative-sign projection uses the reversed quotient. In particular, even in the cubing case, along a sequence with both input ratios in a compact subinterval of `(0,∞)` and `2^{v₂(M)}→∞`, CONTACT §11 suffices on the selected projection.
+
+For the uniform bound use the congruence `p²k²≡1 mod hRSTZ` from the joint marks. Write
+
+    K=(p²k²−1)/(RSTZ),           h|K.
+
+For this bound only, order `R≥S,T≥Z` independently. This preserves the product and each ratio sign mod k; there is no assertion that it preserves the original rows. Then `R≥k/2`, and `T>Z` by nondegeneracy and primitivity, so `T>k`. It follows that
+
+    KSZ < 2p²,       k | KS²Z²−1,       KS²Z² < 4p⁴/K ≤ p⁴.
+
+The middle divisibility uses `R≡−S,T≡Z mod k` in `K RSTZ≡−1`. The multiple is positive. This proves (12), using `hRSTZ≤p²k²−1` for the second bound. The order of p modulo `hRSTZ` divides `2M` and is below `p^10`; under the cutoff it divides M. Consequently `W≡1` on this modulus. Thus `hRS|1+pk` on the negative-sign pair, giving the ordinary denominators `pvRS,vfR,vfS` with `f=(R+S)/k, v=(1+pk)/(hRS)`. This last step also works for the positive W test alone, without the bound. ∎
+
+**An actual family.** Let `q=83,r=103,s=11,k=19`, and set
+
+    R=qr,     T=qs,      S=Z=1,       h=4.
+
+Then `R≡−1,T≡1 mod k`. There are primes `p≡1 mod 840` with `q⁴|1+pk` and at both `ℓ=r,s` the valuations of `1+pk` and `p^{ℓ−1}−1` exactly one. Indeed prescribe `p≡−1/k` at q to precision four and at each ℓ to precision one, then avoid at most two values of the next digit by the nonzero derivatives. Use CRT and Dirichlet. Take M arbitrarily dyadically divisible, with `p^M≡1 mod 8q⁴rs` and
+
+    p^M≡−1/(pk) mod r³,          p^M≡−pk mod s³.
+
+To see compatibility start with a multiple of `2^j·82·83³·102·10` for large j. This step is prime to r,s and the powers at both places fill the principal units by the exact valuations, so choose the multiple by CRT. This gives (6) on the **full** (11). The original products contain `r³` and `s³` respectively, so neither ordinary Type I mark holds there. Also neither Type II mark holds there since neither r nor s divides `k²−1`. Further `gcd(A,C)=q⁴rs≡−q² mod k`, so the sum with 1 on the gcd labels is **not** divisible by k. The projected ordinary mark does hold, and is not divisible by `8RS` since `pk≡3 mod 8`.
+
+A finite replay at `p=154462197709681`, `M=3325705343880285·2^473`, is `projection()` in the §3 command. It includes trial-division primality, the full two modular powers, failed ordinary tests on the original labels and the projected unit fractions. The family illustrates the transfer, not a way of forcing the desired residues of an arbitrary input p.
+
+## 8. The valuation congruences with two exceptions to nonnegativity
+
+**Theorem B″ (separate construction, same inputs as B).** At any fixed prime `p≡1 (8)` and either h, for any J and all sufficiently large w we can have simultaneously:
+
+* (6) with prime k, `J|M`, `v₂(M)=w`, and (if desired) `2^w>p^10`. Both marks fail with `2h` in place of h.
+* `rad A=rad C, rad B=rad D`, every nonzero valuation at least any preassigned odd integer b. The congruence of (13) holds **everywhere**, and all inequalities of (13) hold except at exactly two primes, one violation in each direction.
+* In the **rational** factorization (11) the ratio `R/S` has negative sign modulo k and can approach any prescribed positive real number, with k fixed. There is no claim of simultaneous real control of both input directions here.
+
+The assertion is about two exceptions to the inequalities, not two exceptions to either global mark. The violations can be arbitrarily large. This is still insufficient even at `8/241`.
+
+**Proof.** Here b denotes the preassigned odd lower bound, not a private label of §4. Use a prime Q greater than `p+1` such that `χ(Q)=−1` and `Q≡1+2^{w+1} mod 2^{w+2}`. This is Dirichlet, and p has order of dyadic part `2^{w+1}` at Q by reciprocity. Take 33 further distinct large primes `3 mod 4` of character +1 modulo p, all greater than `p+1`, distinct from Q. Fix one as V; the other 32 are candidates for two active primes. As in §5 choose L divisible by J with exact dyadic part `2^w`, containing all odd parts of the orders at these primes and Q, and also the b-th powers of all 34 primes and `Q^{3b}V^{3b}`. Then `p^L≡−1 mod Q` and `p^L≡1` at V and the candidates. At every such prime r put `s_r=v_r(p^{2L}−1)>b`, so the same signs hold through precision `s_r`.
+
+Use a prime `k≡(h−1)/p mod 2h`, `pk≡1 mod Q^{s_Q}`, `pk≡−1 mod V^{s_V}`, and `pk≡−1+r^{s_r} mod r^{s_r+1}` at the candidates. As in (8) the progression is reduced with no odd modulus prime dividing `k−1`. We have `(Q/k)=−1` and all the other primes are squares modulo k. Apply §5.2 simultaneously to **every eight-element subset** of the 32 candidates, a fixed finite union. Each such subset generates the whole square group, and the order of that group has at most four distinct prime factors since each exceeds `k^{1/5}`. In a cyclic group an element failing to generate lies in a subgroup of prime index. Each of the at most four maximal proper subgroups thus contains at most seven candidates. Choose two of the remaining individual generators, q and r.
+
+Take positive i,j and set
+
+    A=Q^{3b} q^{3b+8i} r^b,         B=V^{3b},
+    C=Q^b q^b r^{3b+8j},            D=V^b.
+
+By construction `s_Q,s_V≥3b`. Each sum can be made 0 modulo k by choosing i or j, since Q is nonsquare, b is odd, k is 3 modulo 4 and the eighth powers of q and r still generate the squares. The products have negative character modulo p, so the sums are p-units. The rational factorization reads
+
+    R=Q^b q^{b+3i}/r^j,      T=r^{b+3j}/q^i,      S=V^b,    Z=1.
+
+Thus `R/S` is the negative sign by the same calculation as D, using `(Q/k)=−1`. The two exceptional primes and all congruences in (13) are explicit. Increase i,j independently in their classes modulo `k−1`; the irrationality of `log q/log r` allows `R/S` to approach any positive real by taking differences of the two progressions in logs, both indices tending to infinity.
+
+Finally require `M=L y` with y odd. On Q and V the needed signs are already valid to full precision. At q solve for `W=−1/(pk)` through the high exponent on A, and at r for `W=−pk` through the high exponent on C. Both are principal-unit lifts as in §5.3; at either place the other row needs only precision b, already satisfied. This proves the claimed simultaneous marks. These rows have rational eighth roots in the projection calculation, but it does not follow that the **reduced** root labels inherit the marks: the valuations in their denominators at q or r can exceed the common budget. In fact k is arbitrarily large at fixed p, unlike (12). The inputs do not establish an integral (11) at an arbitrary prime.
