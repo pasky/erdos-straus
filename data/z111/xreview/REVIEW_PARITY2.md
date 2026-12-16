@@ -12,6 +12,7 @@ Live feedback: `campaign-z111/PARITY2.review` (timestamped).
 |---|---|---|---|
 | 5 | `bde8c75be9aa918edfec1c52e2c3af86d42d27a5` | new §9 | REVISE (minor; no fatal gap found) |
 | 6 | `e0b0374402ea9ef101f3176e6700619084074972` | §9 edits, new §10 | REVISE (minor; scope of §10) |
+| 7 | `46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b` | §§0,9,10 precision; external Proposition | ACCEPT (internal PROVED, stated scope) |
 
 (Updated through later pins below.)
 
@@ -63,7 +64,7 @@ minimality, strong approximation and local transitivity (odd r; dyadic intertwin
 * 10 — the ultraproduct transfer is correct (Łoś with a rational cap test Ω′⊂Ω; (12) on [M₀,M₁], M₁→∞; constant
   pattern on a 𝒰-large set; RCF elimination for caps).
 
-## Outstanding issues (pin 6)
+## Issues raised at pin 6 (all resolved at pin 7 unless noted)
 
 * P2 (§9.5) stale sentence "The cluster starts together at level 1" contradicts the corrected "level tending to infinity";
   state M>4L+6 and the order of choices ρ,L,K,E,J → threshold M → N.
@@ -77,6 +78,15 @@ minimality, strong approximation and local transitivity (odd r; dyadic intertwin
   before any STATUS export as number theory. Label at most PROVED (internal).
 * S2 "infinite prime missing (G)_b that has a triple" needs P≡1 (4) (then ≡1 (8) by the RISE n≡5 (8) exit).
 * S3 the count in 1 mod 4 needs only Chebyshev-type bounds.
+
+## Pin 7 check
+
+P2 (level ⌊M/2⌋, M>4L+6, order of choices, δN/6−2ρ(N+2)>M+J+L+2), P3 (unit normalizer; disc = −4‖Im B̄₁B₂‖²),
+P5 (1−μ(K)<a/20), P6 (external Proposition before §9.2, arbitrary local units, no nonstandard input), P7 (inputs), S1
+(§0 Scope now states the ordinary ineffective §10 consequence and that an outside check is owed), S2 (P≡1 (4), RISE 5 mod 8
+exit), S3: all fixed. Adversarial test of the Proposition: P_r≡1 for r≠ℓ, every non-ℓ component e₁, irrational
+ℓ-direction; the orbit stays in the locus where all non-ℓ components equal one u′∈ℤ[1/ℓ]³∩S², whose closure is the whole
+type-restricted product by strong approximation, so no conflict.
 
 ## Independent replay (reviewer scratch, outside repo)
 
