@@ -1,0 +1,124 @@
+# REVIEW_GHOST5 — focused cross-lab hostile audit of GHOST model 5 (§§23–29)
+
+Result: Model 5 of `notes/z111/GHOST.md` (PA initial segment, internal generic adelic marks, relative GIT, rank-one growth)
+audited step by step; no blocking error found; six text gaps (M1–M6), one of which (M1) is a hypothesis the proof needs
+and the note did not state.           Label: Assessment (review report)
+Scope: §§23–29 ONLY. Model-1 lemmas (§§1–7) and the quoted group/cohomology inputs of §§8, 11 are assumed; only their
+relativisation is checked. No verdict on models 2–4. Partial review: one reviewer, one focused session.
+Review: this file is the cross-model report (author Astra/GPT lab; reviewer Claude lab). Other GHOST reports not read.
+Triage: DATA (review)
+STATUS delta: none
+
+Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`
+(sentence-level diff of §§23–29 between the two checked). Live feedback file: `D/GHOST5.review` (same content, timestamped).
+
+## 03:05 UTC — FIRST PASS on R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (R5 2d5ce1b0e + sentence-level diff checked)
+
+**Headline.** No blocking error and no counterexample found in ~40 min of tracing. Every step listed under "TRACED" below I
+re-derived independently. Classification so far: **PARTIAL REVIEW, REVISE-minor** (items M1–M6 are text gaps I could close
+myself, so they are requests for written proofs, not refutations). Not yet "safe to promote" — see the end.
+
+### TRACED and found correct (my own derivations, not deference)
+T1 §23.1 scalar/auxiliary pair. K dense in rc(K) (transfer inside the internal reals); completion of a countable RCF is RCF,
+   so fresh algebraically independent τ in prescribed K-intervals exist with K still dense; residue field of rc(L(P)) for
+   the convex hull of K is L, value group ℚ·v(P). (8) and chart injectivity are a first-order SCHEMA in the pair (K⊂L)
+   with L-parameters (one sentence per chart and per degree: ∀c∈K^N ∀k∈K[eventually |Σc_μ a^μ|≤k → ∃q∈K eventually =q]),
+   so they pass to elementary extensions of the pair; L-only enlargement trivially keeps them. (8) ⇒ no relative
+   infinitesimals in D, D^×=K^×, R∩K=B, B initial, R discretely ordered.
+T2 §23.2 lifting fact in the ordinary structure: I re-proved it (generic fibre geometrically integral ⇒ Zariski-dense ℚ_l
+   ball of lifts; ℚ[Y]↪ℚ_l⊗ℚ(X)[Y_η] so countably many proper closed exclusions, Baire; unit condition by spreading the
+   good open U⊂X, genericity of the base point puts x_l mod l in U for almost all l, uniform Lang–Weil on the fibres,
+   Hensel for the smooth map; staircase thresholds for the increasing list). It is one sentence about coded data, so
+   transfers with INTERNAL genericity. Tower by compactness is necessary and correct: successive upward choice is
+   impossible (no ℚ_l-divisible points), top-level-then-project is finitely satisfiable, dominance pulls back the
+   internal nonzero tests; old internal conditions persist over the new K.
+T3 §24 arithmetic: strong approximation/CRT transferred gives D=KR, translation into R, remainders mod every scalar,
+   Bézout descent D→R (internal min-valuation profile has internally finite support because both evaluations are nonzero
+   and units a.e.), local-unimodular + D-row ⇒ R-row (I checked the explicit correction k≡V/f mod ℤ_l), C∈SL_r(K).
+T4 §24.1 floor (leading coefficient in K^×, next coefficient gives a relative finite approximation) and the rank-one row
+   U=hτ, V=1/h−gτ: minimal-degree representative, top τ-coefficient F_k(h,−g)∈(g,h)^k nonzero by the Gauss/normality
+   lowering argument; relative finite ⇒ it lies in K^× ⇒ (g,h)=D, contradiction. Injectivity of the row chart follows
+   from the same induction (not stated — see M6).
+T5 §24.2 (Sep): flat transitions ⇒ distinct prime divisors never acquire a common component (preimage of codim ≥2 is
+   codim ≥2); no marked zeros; the redistribution scalar exists by internal finite support; three local tests hold.
+   DL⁺(4): h=s·e·c, s|b^k in R because s is a unit at every mark, c₁ = full b-primary part of c is internal, mod c₁ solve
+   in B by transferred Hensel (rad(c₁)|b̄), CRT. Correct, including nonstandard exponents. Sanity test: h=P−1, b=2 now
+   gives d=2^m with m=v₂(P(x₂)−1) a finite internal exponent — the Π⁺ failure of models 1–2 does not recur.
+T6 §25.1 relative closed-orbit lemma (Kempf step contradicts (8) through a relatively infinitesimal nonzero f(v)∈D);
+   existence of a K-point of the orbit via a temporary point; strengthened (1) via O′→O bijective+separable+normal target;
+   component torsor constant because π₁(D)→Gal(K) is an isomorphism under (A) (the whole torsor STRUCTURE descends since
+   FEt(K)→FEt(D) is an equivalence); obstruction subtraction δ_c(τ_c⁻¹x)=δ(x)−δ(c) for a central kernel (Serre I.5.7);
+   H¹(K,T)→H¹(D,T) surjective from Pic D̄=0, H90 and unique divisibility of D̄^×/K̄^×. (10) follows.
+T7 §25.2 real step (residue of gw lies on O(L), L≺F gives an L-transporter, section gives a relatively infinitesimal
+   correction; component representatives over rc(K)); supply of later temporary points (image of B_S(rcK) clopen,
+   transferred Hasse/KBT for the K-form, S(rcK) connected, unirationality, finite-index subgroup of T(K) dense).
+T8 §25.3 perturbation: Gram–Schmidt lengths and ‖π_i b_{i+1}‖² are minima over affine cosets so change by 1±O(ε); the μ
+   bound ε/(1−ε)·‖f‖₀/‖e‖₀ in the 2-dimensional quotient is right; strict K-comparison lifts to F because the residue
+   comparison has leading minors that are positive elements of L (never relatively infinitesimal). 7/8→3/4 slack is ample.
+T9 §26.1 (8) for the Pell tower: Laurent expansion in θ=η^{1/N} over F_old, largest-coefficient test, f_i f_{−i}∈K^×,
+   anti-invariant unit class ⇒ copy of χ_{d₀}; scheduling argument (relative algebraic closedness of K in K′ and unique
+   squarefree representatives) is correct.
+T10 §27 genus obstruction. I re-derived it and it is CLEANER than §13: marks and the order are generic points, so
+   evaluation is base change of the symbol along K(W)↪ℚ_l^*, K(W)↪F; (9)+(A)+connected P-divisor give
+   H¹(W̄,μ₂)=⟨P⟩ and C=C₀+(a,P); (a,P) dies at every internal l (P unit square) and over F (P>0); local symbols vanish
+   at every internal prime (2: P≡1 mod 8); C₀ is a standard-dimension algebra over K so transferred reciprocity applies;
+   C₀⊗rc(K) split vs. left symbol nonsplit over F. Correct. (9) maintenance checked for line, row (purity, codim ≥2),
+   s.c. torsor, torus towers, scalar extension.
+T11 §27 PW: nonscalar a (first ordinary power ≥2n exists by rank one; u<wn+1≤(2a+1)(n+1); v≤u); scalar d=d₀c², c|L₀,
+   scalar a, nonscalar n (tower unit at each positive rational magnitude with ordinate/c arithmetic; bracketing by
+   B-indexed scalar powers via K-density, finitely many comparisons). Statement matches `notes/z75/IE1_PUSH2.md` §1.
+T12 §28 failure at d=2q²: quotient V/w₁ relative finite both ways ⇒ in B ⇒ ±ε^k; residue contradiction. Chebotarev
+   transfer and finite-prefix consistency (N prime to m) fine. The claim is correctly "can make".
+T13 No conflict with z84 `IE1_ALGO` §9: there the digit step needs a power cut; here R/lR=B/lB for every scalar prime and
+   nonscalars lie above B, so four-square rigidity is vacuous and the quaternion-line test is met by scalars.
+
+### M — please fix/clarify (none refutes; each is an unverified-in-text hypothesis)
+M1 (§25.1/§25.2/§26.1, most important). (8) forces D^×=K^×, hence the constant torus T in (10) must have NO nontrivial
+   K-rational character on H; otherwise the lifted cover carries a unit z with z^m∈D[Y]^× and (8) on the cover is false.
+   The note never says why. I believe it is true and follows from minimality of H: for a K-character ξ, the pushout
+   line bundle is trivial (Pic D=0), giving φ∈D[Y]^× with φ(T′h)=ξ(h)φ(T′); at T=g⁻¹Z₀h, φ(T)=c·ξ(h), c∈F_old^×, and one of
+   c^{±1} is relative finite, so the lift of φ^{±1} is a bounded tensor not constant on Y, contradicting (1). Please add
+   this lemma (it is also what makes "geometric units … generated by the characters of the constant tori" compatible with
+   (8), and what makes the §28 quotient argument see only B-units). Mark it as needed for (8) on (10).
+M2 (§23.1). Write the transferred schema explicitly (as in T1) and say that the temporary-point density and the
+   component relation are sentences in the same pair language with the chart's L-parameters; say explicitly that the
+   compactness type for adelic towers is over the M-reduct only, hence consistent with the elementary diagram of (M,L₁).
+M3 (§25.2 order of operations). State the order: (i) archimedean generic frame and whole cover tower over the OLD K with
+   (8) proved by the bounded-tensor argument over old K; (ii) then the elementary extension for the adelic tower, (8)
+   transferred by M2. Otherwise a reader must worry about new K′-bounded tensors not fixed by H (they are K′-combinations
+   of finitely many old bounded tensors per degree, by the same transfer — worth one sentence).
+M4 (§23.2 refinements). The norm-torus refinement (integral at EVERY prime for the model x²−d₀y²=1, ordinate ≡0 mod L₀,
+   one extra open condition at q) is a strengthened lifting statement. Say that it is proved in the ordinary structure
+   for all (d₀, modulus) uniformly and then transferred (bad primes 2d₀L₀ are internally, not externally, finite).
+M5 (§27). The identification of the mark evaluation with base change along a field embedding (generic point) should be
+   stated; then no purity-at-a-point or "both entries nonzero at marks" discussion is needed. Also state
+   H⁰(K,H²(W̄,μ₂))=0 is (9) AT THE FINAL UNION over the final K̄ (continuity + invariance under alg. closed extension).
+M6 (§24.1). Add the one-line injectivity of the row chart under U=hτ (same degree-lowering induction), and note that
+   size reduction in §25.3 uses floors of relatively finite elements of Frac R, which lie in B.
+
+### NOT VERIFIED by me (exact places)
+N1 §§1.1–1.2, 2.1, 4.3 themselves (Kempf perturbation step, equivariant splitting, cover-finiteness via characteristic
+   polynomials): assumed as permitted; I only checked that each use of "finite" relativises to K-bounded with residue
+   field L and that genericity is taken over all of old L(i) ⊇ K̄.
+N2 §11.2-type geometric inputs reused in §§24–26: geometric factoriality of s.c. torsors over a factorial base, H¹/H² of
+   s.c. torsors, killing torus cohomology in power towers, unit inventory. Standard; not re-derived.
+N3 Semialgebraic path lifting / local triviality over the non-archimedean real closed F (used for the real-orbit and
+   cover-lifting steps) — accepted by transfer, not traced.
+N4 The decoder ES ⇒ factor or (G)_b at a prime (MODEL §5 / COMPLEX §2.1) in this ring: assumed.
+N5 §28 last sentence (elliptic window fails; "argument of §14 over K"): NOT traced. It only supports "not U"; if the
+   optional q of §28 is not installed, "not U" rests on this untraced sentence. Harmless for the positive theorem.
+N6 Uniform Lang–Weil with the internal exceptional set, and the internal/external agreement of smoothness and geometric
+   integrality for standard-size presentations with nonstandard coefficients: standard, accepted.
+
+### Scope/label remarks
+S1 Positive theorem of §23 is stated with correct scope (not U; PW only for nonscalar d and c|L₀). Keep "PW for all
+   radicands in a nonstandard initial range" tied to L₀=N!.
+S2 "No unital map to ℚ": the parenthetical argument is loose (an injective B→ℚ is excluded because B would be a subring
+   ℤ[1/S] of ℚ with units ±1, hence ℤ); result true, wording optional.
+S3 The model shows every scalar nonsquare stays a nonsquare mod P while P is a unit square at every scalar prime; this is
+   worth one sentence in §27 since it is what the transferred reciprocity contradiction is really using.
+
+**Interim verdict (R5a, model 5 only): REVISE-minor; PARTIAL REVIEW.** Architecture and all traced steps hold; M1 is the
+only item where the text presently omits a hypothesis that the proof needs. Promotion advice at this point: record as
+"model 5, PROVED rel. inputs, sketch-level; one focused cross-lab pass, partial" — do NOT promote to a STATUS row on this
+report alone. I will re-check every delta to §§23–29 through .done.
