@@ -219,10 +219,34 @@ promotion is appropriate. Clarifications C1–C8 requested (text only).** Delta 
 * **Why not ES.** Density is inside the supplied type and odd position. At an all-squares prime the other type is
   excluded by `QUAD` §18 with K, so no contradiction arises; no certificate `(G)`, nonresidue or ES statement.
 
+## Round 6 — pin 6 `e0b0374402ea9ef101f3176e6700619084074972` (02:18–02:25 UTC)
+
+**Verdict: ACCEPT (delta), with the standing §9 limitation of round 5.** Delta `bde8c75be..e0b037440`: one file,
++20/−12 (clarifications in §§8–9, new §10); `git diff --check` clean on the scoped range since base.
+
+* W1–W3 and C1–C8 are resolved in the text. The reworded count in §9.3 is correct: if `N(n)<⌊ℓ^{n/5}⌋^δ−1` for
+  all large n, collisions occur at every large n and the rational-axis contradiction follows; hence the bound holds
+  for unbounded n and subadditivity gives positive topological entropy of the name shift.
+* **§10 Corollary (finite form).** For fixed ordinary `ε,δ,M₀,Ω,m` there are ordinary `M₁,p₀` such that in every
+  U-model (including ℕ), at every prime `p>p₀`, `p≡1 (8)`, with the lower bound of (12) for `M₀≤M≤M₁`, every triple
+  reaches every compatible same-type pattern mod m inside Ω by a conjugation of norm `≤p^ε`, `≡1 (4)`. Ultraproduct
+  proof checked: P infinite prime, (12) for all ordinary `M≥M₀`, local point for the constant pattern by
+  compactness, §9 with a smaller rational exponent and a rational patch with closure in Ω, Łoś. Correct rel. §9.
+* **§10 Disjunction in U.** Failure of the finite split test (δ=1/2, `M₀` from PNT in `1 mod 4`) gives an ordinary
+  `q≤M₁`, `q≡1 (4)`, with P a nonresidue mod q, hence `(G)_b` by `notes/z110/RISE.md` Prop. 1.1 (statement read
+  and applicable above an ordinary bound). Otherwise the §9 conclusion from a supplied triple. Correct rel. §9.
+* **[R] Adversarial ordinary test** (not a proof): triples `(a,Q^k b′,Q^k c′)` with Q the product of small split
+  primes make all small-prime moves rotations about one axis; blocking every such prime up to norm `p^ε` requires
+  `Σ_{q|Q} log q ≤ log 5/(2ε)`, so only boundedly many primes can be blocked — consistent with the corollary and
+  with the coprime-peeling count in §8.2.
+* **Edits requested in §0.** Z1 Result/Label omit §10 and its inputs (RISE §1, PNT in progressions); Z2 Review
+  line should name the second report commissioned by the director; Z3 STATUS delta must not read as covering the
+  opposite type or as an ordinary bound on m.
+
 ## Coverage and limitations
-* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–9 (§9 by derivation only; no numerical content).
+* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–10 (§§9–10 by derivation only; no numerical content).
   The note has no computational claims, so there is no same-engine replay.
 * Checked for applicability only, not re-audited: `notes/z83/IE1_DECIDER.md` §10 (conservation),
-  `notes/z79/IE1_BASE.md` §4 (Bézout in U), `notes/z110/QUAD.md` §4 (odd order of P mod m at an all-squares prime),
+  `notes/z79/IE1_BASE.md` §4 (Bézout in U), `notes/z110/QUAD.md` §4 (odd order of P mod m at an all-squares prime), `notes/z110/RISE.md` Prop. 1.1 (flat exits),
   Kneser–Platonov strong approximation, Minkowski, Skolem–Noether, finiteness of class groups of quadratic orders.
 * Not checked: priority/novelty (none is claimed).
