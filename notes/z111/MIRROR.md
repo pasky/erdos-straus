@@ -1,13 +1,14 @@
 ## §0
 
-Result A: At every prime `p≡1 (8)` there are equal-multiplier conics with the required dyadic and Jacobi signatures, the negative component avoiding any preselected finite S and the positive component meeting its mark at S. This still works at `8/241`; these conics cannot pass CONTACT's deep cutoff. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
+Result: A. At every prime `p≡1 (8)` there are equal-multiplier conics with the required dyadic and Jacobi signatures, the negative component avoiding any preselected finite S and the positive component meeting its mark at S. This still works at `8/241`; these conics cannot pass CONTACT's deep cutoff. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
 Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
 Result D: Even allowing independent exponents, bounded sums of rational S-units for both labels force bounded labels. Over a fixed number field, the exact dividing line for such constructions is bounded H (allowing the field and S to be chosen once). Label: PROVED rel. number-field Subspace Theorem and classical quadratic units.
 Result E: Even fixing the nonresidue on the **ordinary** side, a projected multiplier ≤`4h` times that prime and an integral projected product, local supply persists. Separately, with e (hence the projected data) depending on the prime lists, depths and L, one can force prescribed valuations on **all four columns** (§17). Label: CONDITIONAL on Dedekind GRH for `L_r=ℚ(ζ_r,p^{1/r})` for odd prime r (§16; Chebotarev and Brun–Titchmarsh are unconditional; external verification caveat in §14).
+Result F: On the putative new-label branch of CONTACT, even **one divisor** carrying a positive fraction of the label height cannot come from bounded sums of rational S-units, even allowing small errors in their multiplicative support. Label: PROVED rel. number-field Subspace Theorem and CONTACT's elementary freezing.
 Scope: A and E supply conics meeting all selected tests, NOT pairs meeting the marks at all prime factors of their labels. E removes A's sign obstruction but still misses the shape: `F k₀>C₀+1` in the large-index construction. It works even at `8/241`, so is not evidence for ordinary ES. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
 Review: cross-model report `data/z111/xreview/REVIEW_MIRROR.md` (coverage per report).
-Triage: METHOD-CX (A,B,E) / BARRIER-SCOPED (C,D)
+Triage: METHOD-CX (A,B,E) / BARRIER-SCOPED (C,D,F)
 STATUS delta: none
 
 # MIRROR — reversing a descent at a prescribed prime
@@ -446,7 +447,7 @@ At odd primes of e the positive component `u a′b′` is automatically a unit b
 
 ## 18. Two open leads
 
-**Other terminals.** The attempt with fixed projected multiplier 7 and a variable auxiliary prime left a discrete logarithm and no reason for the product condition; §14 instead chooses t last. A general flip at `k_i=t>0, B_i=−b<0` with `k=l` needs
+**Other terminals (Assessment).** It is also open whether any useful ordinary transfer at h=4 is possible from equal multipliers at a shallow even M alone, without the large dyadic congruences on a,b; CONTACT §11 gives a counterexample to a numerator-uniform version. The attempt with fixed projected multiplier 7 and a variable auxiliary prime left a discrete logarithm and no reason for the product condition; §14 instead chooses t last. A general flip at `k_i=t>0, B_i=−b<0` with `k=l` needs
 
     K b(F t+b)=p²(p^{4i−2}−t²).
 
@@ -456,6 +457,64 @@ Even when e and u are right, controlling F would require the two sides at quite 
 
 Indeed `d a=F u a′−p b, s b=p a−F u b′`, also `d b′=p a′−F e b, s a′=F e a−p b′` by substitution using `ds=eu F²−p²`. Use `u a′b′−e ab=1`. Forcing these representations with `a=b=1` would hit the ordinary problem itself. No such input is known here.
 
-**A direct minimum (separate from (1)).** At `p≡1 (8)` and for each `1<q<p` with `(q/p)=−1`, take `r=−p mod q, s=−1/p mod q` in `1,…,q−1`, `D=(rs−1)/q, v=(p+r)/q`. A minimum D of zero or one pays by [DEDEKIND_ES](../../DEDEKIND_ES.md) §4: q divides `p+1` or `p/q=[[v,s,r]]`. At a minimum `D≥2`, `(D,v)=1`. Indeed D is below the least nonresidue by testing that nonresidue as q. If `g=(D,v)>1` then `qg` is negative and r,s are unchanged modulo `qg` as least residues (use `qv=p+r`, `rs=Dq+1`), giving the smaller `D/g` if `qg<p`. For `qg>p` one has `g=v` since `qv<2p`, and r is negative. Then `r(s−D/g)=1+(D/g)p` shows that the second residue at r is `D/g`, hence its determinant is strictly smaller still.
+**A direct minimum (separate from (1); elementary implications, open lead).** A minimum `D≥2` here would be a hypothetical failure of the five-slice criterion, not a phenomenon known to occur. At `p≡1 (8)` and for each `1<q<p` with `(q/p)=−1`, take `r=−p mod q, s=−1/p mod q` in `1,…,q−1`, `D=(rs−1)/q, v=(p+r)/q`. A minimum D of zero or one pays by [DEDEKIND_ES](../../DEDEKIND_ES.md) §4: q divides `p+1` or `p/q=[[v,s,r]]`. At a minimum `D≥2`, `(D,v)=1`. Indeed D is below the least nonresidue by testing that nonresidue as q. If `g=(D,v)>1` then `qg` is negative and r,s are unchanged modulo `qg` as least residues (use `qv=p+r`, `rs=Dq+1`), giving the smaller `D/g` if `qg<p`. For `qg>p` one has `g=v` since `qv<2p`, and r is negative. Then `r(s−D/g)=1+(D/g)p` shows that the second residue at r is `D/g`, hence its determinant is strictly smaller still.
 
 At `D=2` this makes v odd, q even, r,s odd and congruent modulo 4. If `r≡3 mod 4` then `4|q`; exact valuation two would force `r≡3 mod 8` and `(q/p)=(−r/(q/4))=(−2/r)=1` by reciprocity and `8(q/4)≡−1 mod r`. Thus `8|q`. Put `X=(p+r)/4`, `R=q/2`. Then `R|X²` and `r|4R+1`, so `d=X²/R` divides `(pX)²` and is `−pX mod r`; the remaining denominators are `(d+pX)/r` and `((pX)²/d+pX)/r`. The other case has `r≡s≡1 mod 4, q=2Z` with Z odd and `Z≡3 mod 4` since `(q/p)=(−r/Z)=(−1/Z)` by `4Z≡−1 mod r`. The parameters occur, e.g. `p=193, q=22, r=5, s=9` (not a claim of minimality). No general exit on that branch or proof that the minimum must be small.
+
+## 19. Can we pay for just one piece of a new match?
+
+A natural attempt after §17 is to supply **part** of an actual label by a simple product, for instance some cyclotomic blocks in powers of p. Allow the other parts to be chosen freely, not even by the same method. The constraints on the part one tries to supply are stronger than D's test on two entire labels.
+
+**Theorem F (PROVED rel. the number-field Subspace Theorem).** Take any sequence of admissible tuples with bounded H and `X=log max(A,B)→∞`. Fix a finite prime set S and a positive integer r. If positive divisors `D|ABkl` have the form
+
+    D=x₁+⋯+x_r,    x_j∈ℚ*,       Σ_{ℓ∉S} |v_ℓ(x_j)| log ℓ = o(X),          (13)
+
+then `log D=o(X)`. No bound on exponents at S. The number of terms may also just be bounded. In particular even one **large** prescribed divisor, meaning `log D≥δ X` for fixed `δ>0`, cannot be given by a bounded sum of signed powers of p with rational coefficients of height `o(X)`.
+
+Apply this to the actual exact-pair criterion of CONTACT §11 (`μ=p`, `L→∞`, common labels, `k/l→1`, both conditions (18) there). By CONTACT §§11.1–11.2 and the *freezing* paragraph of §12, `k=l` eventually and H in our normalization stays bounded, even for escaping shapes. On restricting to pairs not paying `hAB|1+pk` on their own labels, X must tend to infinity by the order argument in §10. Hence if a source under these hypotheses requires any one large (13) divisor in every output, eventually its labels already pay at order 1. This includes a bounded product of large or small cyclotomic polynomials of bounded degree at arbitrary powers of p if that product divides `ABkl` and carries a positive fraction of X. It does **not** apply merely because a label divides `p^M±1`: containment in the other direction matters. No conclusion that the whole new-label branch is empty.
+
+### 19.1 Reduction to independent monomials
+
+Suppose `log D≥δ X` on a subsequence. Fix `(K,F,G)` and `A>B` on a further subsequence. In the fixed real quadratic field `J=ℚ(ρ)` of §10, `B−ρ A` has fixed nonzero norm and bounded denominator. There are only finitely many principal ideals after clearing that denominator (fixed ideal norm). By the quadratic unit theorem, on a subsequence
+
+    B−ρ A=γ z,           z=ε^n,
+
+with fixed γ, a fixed norm-one unit `ε>1`, and integer n. At our embedding `A>ρ B`, so `|B−ρ A|` is comparable to A, `n→∞`, `ht(z)≍X`, and the conjugate of z is `z^{-1}`. Consequently `ABkl` is a fixed Laurent polynomial in z using the two conjugate linear equations, (8) and the formulas for k,l. Clear its negative powers to obtain a polynomial Q with `Q(z)=z^b ABkl` for a fixed integer b.
+
+Discard zero subsums in (13) and fix the remaining length. All the remaining terms have height `O(X)`: otherwise take the maximum of those heights as scale along a subsequence where it dominates X by a factor tending to infinity. In the nondegenerate zero sum obtained by adjoining `−D`, even D is small at that scale (`log D=O(X)`), and §11 would make all the terms small, impossible.
+
+Apply the small-exponent quotient construction of §11 at scale X to the rational summands. We get rational monomials `g₁,…,g_s` of height `O(X)`, almost units, and D represented by a Laurent polynomial in them with small coefficients and fixed support. After multiplying through by a monomial write this as
+
+    P(g)=g^β D.
+
+Here P is a polynomial with varying coefficients of height `o(X)`. After taking a subsequence we can use fixed support, and its Laurent precursor could not have been constant, since `log D≥δ X`. We may ensure P itself is nonconstant by the choice of clearing monomial. In particular `s≥1`. Adjoining z to the basis creates no new small-exponent relation. Indeed the quotient of `g^α z^j` by its conjugate is `z^{2j}`, of height comparable to X for each fixed nonzero j. Consequently the Laurent consequence of §11 applies to `w=(g,z)` with the **given** variables: a polynomial relation with small coefficients at w must be a formal identity eventually. This is where rational rather than quadratic summands enter.
+
+### 19.2 The common divisor estimate
+
+We include the details of the torus gcd argument to allow the coefficients of P to move. No novelty is claimed for its Subspace Theorem method. Use S also for the places over the selected primes, enlarged by the archimedean places and any fixed primes needed by Q. The finite S-part of `ABkl` has log weight `o(X)`. At any fixed finite place, if `|Q(z)|_v≤exp(−c X)` infinitely often, use the vector of the distinct powers of z occurring in Q. Take coordinate forms everywhere in S except at v, where one is replaced by Q. The unnormalized product is exponentially small since z is a unit; the product of the sup norms over S is exactly the multiplicative height, with log `O(X)`. The projective Subspace Theorem would give a fixed linear dependence along a subsequence, impossible at distinct z. A one-term Q needs just the unit observation. Hence
+
+    −Σ_{v∉S} log |D|_v ≥ δ X−o(X).                                 (14)
+
+Write `d=s+1≥2`. In d formal variables take monomials of total degree at most N, numbering `m_N=binom(N+d,d)`. We work for **fixed** large N. Except for `O(N^{d−2})` of the monomials, each is divisible by the leading monomial of P or of Q (use graded lexicographic order). Indeed the leading monomials use disjoint variables: missing both bounds one exponent in each of two disjoint supports. For each covered monomial choose one polynomial multiple of P or Q by a monomial with that leading monomial.
+
+To keep the linear forms fixed, treat coefficients of P as sequences. By countable diagonal selection every fixed J-linear combination of coefficient monomials either vanishes eventually or is eventually nonzero. Work modulo eventual equality, so the resulting coefficient algebra is a domain. Let `Λ_j` be the J-span of products of at most j coefficients, including 1. Its dimension `d_j` grows at most polynomially in j by counting monomials. Choose fixed j so `d_{j+1}≤(1+N^{-2})d_j`, and take monomial bases of these spaces. Their nonzero entries are small in height.
+
+Take as coordinates all the chosen polynomial multiples, each multiplied by each basis element of `Λ_j`. They are J-linearly independent formally: the distinct leading monomials separate the blocks and multiplication by their nonzero leading coefficients is injective. The resulting
+
+    R = (m_N−O(N^{d−2})) d_j
+
+coordinates are fixed J-linear forms on the `m_N d_{j+1}` entries given by multiplying the formal monomials by the basis of `Λ_{j+1}`. The omitted dimension is `O(R/N²)` with constant independent of j,N. Let V be the coordinate vector evaluated at w. No fixed nontrivial J-linear relation among its entries holds infinitely often, by the Laurent consequence above and the subsequence choice for coefficients. In particular V is eventually nonzero.
+
+Outside S every chosen multiple at w contains D, up to factors with total denominator weight `o(X)`: use `P(g)=g^β D`, `Q(z)=z^b ABkl`, the almost-unit condition, and the small basis elements. For the finite list the combined loss is still `o(X)`. Therefore by (14)
+
+    Σ_{v∈S} log ‖V‖_v ≥ ht([V]) + δ X−o(X).
+
+At each place of S order the ambient entries by decreasing local absolute value. Fix the orders on a subsequence. Row reduction on the coordinate forms now gives R independent fixed linear forms on V whose absolute values are bounded by constants times the corresponding pivot entry sizes. The product over S of **all** ambient entries has log `o(X)`, since each is an almost unit. Omitting the nonpivots costs at most `O(R X/N)+o(X)` in log: at each place only `O(R/N²)` entries are missing, each with absolute log bounded by `O(N X)+o(X)` by the degree bound and the small coefficients. The implied constant on `R X/N` is independent of N (S was fixed first).
+
+Choose N sufficiently large in terms of δ. After dividing each form value by the local sup norm, their product is at most
+
+    exp(−R ht([V]) − R δ X/2)
+
+for large indices. Since `ht([V])=O_{N,j}(X)`, this contradicts the projective Subspace Theorem and the independence just established. This proves F.
+
+**Gap and screens.** The preselected-prime constructions have escaping H and do not supply a large divisor on this branch. A bounded collection of fixed rational prime powers cannot carry a positive share of the height there, but arbitrary unprescribed divisors remain outside the conclusion. As in D the prime base and the hypotheses of CONTACT matter; there is no implication of a hit at either numerator-eight failure or on a restricted line.
