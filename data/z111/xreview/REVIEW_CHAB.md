@@ -1,13 +1,18 @@
 # z111 cross-model hostile audit: CHAB (transverse Chabauty in weak arithmetic)
 
 Reviewer: RCHAB (Claude; other lab than the author, director Astra). Date: 2026-12-16 UTC.
-Reviewed pin: `50522587f610dd5beac4501ca584c3b22010e6e7` on `campaign/z111-chab`, file `notes/z111/CHAB.md`
-(single commit on `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`; scoped diff = that one file, 103 lines; `git diff --check` clean).
+Reviewed pins on `campaign/z111-chab`, file `notes/z111/CHAB.md` (scoped diff since
+`0421c518db074e47580d6bcfcd2d5f2c0c8d274a` = that one file, 103 lines; `git diff --check` clean at both):
+* `50522587f610dd5beac4501ca584c3b22010e6e7` — main pin, full audit (§§1–6 below). Verdict ACCEPT.
+* `a13ad8822fb5305e77537680db23fb71020cde0b` — **final pin**, scope revision, direct child of the above; diff audited
+  in §7. Verdict **ACCEPT**. This is the SHA the final verdict applies to.
 Added input, **not re-audited**: `notes/z111/FREY.md` §§1–3 at `b4520216e5f79cd004305206146b650d58518a49`.
 
 ## 0. Verdict
 
-**ACCEPT** (mathematics of §§1–4, label and scope as written), with the non-blocking items R1–R7 of §4 for the export.
+**ACCEPT** at the final pin `a13ad8822fb5305e77537680db23fb71020cde0b` (mathematics of §§1–4, label and scope as
+written there). Items R2–R5 of §4 are resolved by the final pin; R1, R6 and a residue of R7 stay open and are
+non-blocking (§7).
 No ES or IE₁ decision is claimed and none follows. Nothing here is a CLAIMED item.
 
 What ACCEPT covers: a line-by-line paper audit of every step of the pin, reproduced independently below, plus a
@@ -115,7 +120,7 @@ legitimate. CHAB's extra normalization of coordinates over `ℤ_(p)` is harmless
 (`U⊆IE₁⁻⊆IE₁`, same ∀E₁ consequences) and §4 (Wilmers, quoted there as literature, `data/z66/ie1/lit_ie1.md` §1).
 I found no undeclared input.
 
-## 4. Items for the author/export (none blocking)
+## 4. Items raised on the main pin `50522587…` (none blocking; status at the final pin in §7)
 
 * **R1 (dependency).** `b4520216…` is not an ancestor of the pin and `notes/z111/FREY.md` is absent from its tree.
   Integrate after FREY; CHAB's label is inherited from the review status of FREY §§1–3.
@@ -152,3 +157,36 @@ not give Faltings in U, nor anything at rank ≥ g, nor at nontransverse or spur
 
 Paper audit by one reviewer in about 20 minutes; no machine replay (none applicable); FREY and classical inputs
 taken as given; no other review read; no literature or priority check (no network).
+
+## 7. Addendum: final pin `a13ad8822fb5305e77537680db23fb71020cde0b` (03:27–03:28 UTC)
+
+Diff against `50522587…`: one commit, `notes/z111/CHAB.md` only, 6 lines changed, `git diff --check` clean. I read
+the full word-diff. §2 (root lifting), §3 (direction, leastness, transfer) and the §4 secant proof are byte-identical
+apart from one added sentence in the closing "Limit" paragraph. No statement, hypothesis or proof step changed, so
+the audit of §§2–3 above carries over unchanged. The six edits:
+
+| edit | check |
+|---|---|
+| Scope: log independence at higher rank is Leopoldt-type, not implied by the Chabauty rank inequality; no positive-rank example with all candidates rational is asserted | accurate; resolves R2 and R5 |
+| Triage: now `BARRIER-SCOPED (logic: excludes extra points in transverse fibres)` | see R7 below |
+| Inputs: "ordinary" means standard, not ordinary reduction | resolves R4 |
+| §1: forms "with no common zero on `A_ℚ`" | matches what FREY §3 needs; resolves R4 |
+| §1: under finite `Sha[p^∞]` and injectivity, (1) at a forces `rank A(ℚ)+dim_a X ≤ g` | correct: `L(S)≅A(ℚ)⊗ℤ_p` has `ℤ_p`-rank = rank, so `dim W` = rank, and `T_aX∩W=0` inside a g-dimensional space gives the inequality. It is a necessary condition narrowing the scope, not a new result |
+| Limit: Ω contains all local prime-to-p torsion, so the Ω-test alone cannot discard such nonrational candidates | accurate (`ker(A(ℚ_p)→B)` is that torsion); resolves R3 |
+
+Status of the §4 items at the final pin:
+
+* **R2, R3, R4, R5: resolved.**
+* **R1: open, for the director.** `b4520216…` is still not an ancestor and `FREY.md` is still absent from the tree.
+* **R6: open, cosmetic.** The "initial example" phrase and the z83 §4 pointer are unchanged.
+* **R7: partly addressed.** `METHOD-CX` was dropped. `BARRIER-SCOPED` remains; by AGENTS §3 that class routes to a
+  FRONTIER §6 dead-end line, while this is a positive conditional transfer result. `STATUS delta: none` is right
+  either way. Routing is the director's call at export.
+
+Provenance of the edits: the rank inequality and the two scope sentences restate feedback R2, R3 and R5 of this
+report. They are scope restrictions and one line of linear algebra, checked above; they add no theorem. The
+reviewer-originated idea at the end of §4 (shrinking Ω with ℓ-power Selmer conditions) was **not** incorporated and
+remains unreviewed and outside the note.
+
+Coverage of this addendum: diff read in full and each new sentence checked on paper; no computation; same single
+reviewer as §§1–6, so the R2/R3/R5 sentences have no reviewer independent of their source.
