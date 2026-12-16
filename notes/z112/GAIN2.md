@@ -1,7 +1,7 @@
 ## §0
 Result: Two sufficient tests force actual opposite divisors at a fixed window, one by two-band Frobenius comparison even from unpaid powers (§§4–6), one by cyclotomic norms of coordinate grids (§§13–14); also mixed-order D/X, simultaneous one-layer and moving-flag bounds, and a profinite ET-avoiding law matching tensor comparisons up to interval deformation and `o(λd)`.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary. §11 PROVED for the isolated functional, §12 CONDITIONAL on the cited H rules and relative to Brun–Titchmarsh and Mertens. §§13–16 PROVED relative to elementary Kummer ramification for the interpretation only, the divisor bound for the size restriction, Dirichlet for realizing a progression and Linnik for §15's example; §14 example CERTIFIED (Python and independent same-model checks, including CRT norm reconstruction, per review).
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary. §11 PROVED for the isolated functional, §12 CONDITIONAL on the cited H rules and relative to Brun–Titchmarsh and Mertens. §15.1 CONDITIONAL as in §5. Remaining §§13–16 PROVED relative to elementary Kummer ramification for the interpretation only, the divisor bound for the size restriction, Dirichlet for realizing a progression and Linnik for §15's example; §14 example CERTIFIED (Python and independent same-model checks, including CRT norm reconstruction, per review).
 
 Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. §§11–12 use fixed choices of profile type, flag menu and metric. §§13–15 need actual factor packets, with no universal supply. No proof of ordinary ES.
 
@@ -586,6 +586,27 @@ In the unit-step case a specific trial I tried is `D₀=D|x`, `D₁=D₂=1`, `D�
     t(x/D)+u=h k,       (4Dh−t)(x/D)=p h+u.
 
 In particular `4Dh−t` is positive and divides the specific integer `ph+u`. Taking `h=t=1` and `u|D` is already the (★) test with modulus `4D−1`. This is a cost for this attempt; not a claim that the variance test is equivalent to that special case. Near-axis concentration, not the sign or the raw number of simple primes, is what remains to be supplied for (30).
+
+### 15.1 Actual height pressure on a smooth reserve
+
+There is a second test on this escape from the cardinality threshold. It uses H on the **opposite** side, to control heights needed even to try a concentrated slope. Suppose `m→∞` is below the least nonresidue at p, `p≡1 (8)`. Suppose `x` is divisible by every prime `≤m`. Write `k=4x−p` as in §1; primality of k is not needed. For **any** positive integers a,b with `pa+b≡0 mod k`, one has, conditionally as in (8),
+
+    log(4b(a+(pa+b)/k)) ≥ (1−o(1))√m.                             (31)
+
+In particular at `log(p/k)≤o(√m)` neither a paid nor an unpaid such pair can have both members `≤exp((1/2−ε)√m)` for fixed `ε>0`. This is not a bound for ratios represented with the other sign. These are populated windows: for example at **each** hard prime along which the least nonresidue tends to infinity, take m the smaller of one less than that nonresidue and `⌊(log p)/3⌋`. Even `D=lcm(1,…,m)≤p^{1/3+o(1)}` by PNT, so there is a multiple of D in `(p/3,p/2]`.
+
+Indeed with `h=(pa+b)/k`, `p(a+h)+b=4xh`. Put `W=b(a+h)`; every odd prime `ℓ≤m` not dividing W satisfies `(−W/ℓ)=(p/ℓ)=1`. We record the uniform deduction: any positive integer W with these signs has `log(4W)≥(1−o(1))√m`. For the nonprincipal character of discriminant `−4W` (the Kronecker character modulo `4W`, possibly imprimitive), `4W→∞` by Dirichlet: any fixed such character takes value −1 at some prime. If the asserted lower bound on `log(4W)` failed, on a subsequence one could take a fixed `c>1` such that `Y=c² log²(4W)≤m`. At that cutoff the weighted real prime sum of §5 is `Y+o(Y)`: the primes dividing `4W` cost at most `log(4W) log Y`. This contradicts (8). This proves (31).
+
+**Actual packet version.** Now take the stronger reserve `D=lcm(1,…,m)|x` and `A=B={0,…,m}`, and suppose a negative ratio q on `px/D` gives a collision as in (29), for example by (30). Every integer through m has positive sign at k by §1, so the two differences must have the same ordinary sign and `t q≡−u mod k` with `1≤t,u≤m`. Use a reduced representation of q as the ratio of two divisors of `px/D`; the product of the coprime numerator and denominator divides `px/D`.
+
+* Without a p factor one has `k≤2mx/D`. Thus at `log(p/k)≤o(√m)` this option is impossible by PNT.
+* Otherwise invert the ratio and interchange the two differences if necessary, so `q=pR/S` with `RS|x/D`. Put `h=(ptR+uS)/k`. Then `p(tR+h)+uS=4xh`, so `S|tR+h` since `p∤S`. With `w=(tR+h)/S`, the identity `pw+u=4(x/S)h` has right side divisible by D. The sign deduction for W now applies with `W=uw`, and
+
+      w=(tR/S)(1+p/k)+u/k.
+
+  Thus at `log(p/k)≤o(√m)` one must actually have `R/S ≥ exp((1−o(1))√m)` after the indicated orientation. This is stronger than just excluding two small coefficients: S cannot mask the size by making both coefficients large and comparable.
+
+The input to this argument is a particular orbit of smooth denominators, not an assertion that all x are smooth. In particular the programmed example of §15 with `q=r` belongs to the first option, which allows `k≥p^δ` without `k` being near-linear in the stated sense. No inference to arbitrary noninterval grids is made.
 
 ## 16. Orientation inventory and remaining gap
 
