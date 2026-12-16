@@ -9,7 +9,7 @@ Review: this file is the cross-model report (author Astra/GPT lab; reviewer Clau
 Triage: DATA (review)
 STATUS delta: none
 
-Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`
+Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`, `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`, `fa0f5710d5d817259ff666ce82740f4f50361bcd`
 (sentence-level diff of §§23–29 between the two checked). Live feedback file: `D/GHOST5.review` (same content, timestamped).
 
 ## 03:05 UTC — FIRST PASS on R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (R5 2d5ce1b0e + sentence-level diff checked)
@@ -122,3 +122,24 @@ S3 The model shows every scalar nonsquare stays a nonsquare mod P while P is a u
 only item where the text presently omits a hypothesis that the proof needs. Promotion advice at this point: record as
 "model 5, PROVED rel. inputs, sketch-level; one focused cross-lab pass, partial" — do NOT promote to a STATUS row on this
 report alone. I will re-check every delta to §§23–29 through .done.
+## 03:10 UTC — pins 579f2e656eb8349e4399ba7ae8554b6cc10cc8fe and fa0f5710d5d817259ff666ce82740f4f50361bcd (§§23–29 deltas, sentence-level diff from a395c3d3b)
+* M1 RESOLVED (§25.2 "Character check for (8)"): the argument is the one I had in mind, is non-circular (uses only the
+  old-chart (8) through strengthened (1)), and the descent of a multiple of a T-character through the central kernel is
+  right. M2 RESOLVED (schema displayed; adelic type lives in the scalar reduct, finite parts realised in the current
+  pair). M3 RESOLVED (order of operations fixed in text). M4 RESOLVED (uniform in d₀, L₀, then transfer; internal bad
+  set). M5 RESOLVED (field base change; (9) at the final union). M6 RESOLVED. S2, S3 taken.
+* New §29 "Comparison of the tests" (579f2e656), model-5 part checked: rank-two Gram LLL on (S²x−by)²+y² gives
+  A·(A/2)≤det=S⁴, so A²≤2S⁴, A<4S² for S≥2, y≠0, |y|,|S²x−by|<2S, |x−ty|<4/S≤32/Q — the hypotheses of the
+  `notes/z82/FAREY_IE1.md` §2 local lemma (K=32) over signed IOpen+Bézout. Correct. The BCM remark is correct: a nonzero
+  m∈R divisible by every scalar has nonunit evaluation at every scalar prime, contradicting internally finite support.
+  (I do not review this sentence for models 1–4.)
+* N5 upgraded: elliptic failure traced at sketch level — generic fibres are rational over K̄(old), so field points of
+  y²=x³−2 lie in E(K); primitive scalar pairs stay primitive in R, R^×=±1, so every point has scalar height and a window
+  at an input above B is empty. I did not re-read the exact z78 §7 window statement.
+* N3 downgraded to harmless: the real-orbit conclusion needs only that G(F)-orbits on O(F) are definable and open, hence
+  clopen, and the point of Q over the order uses only clopenness of the real image of a torsor (§11.1); no path lifting
+  over the non-archimedean field is needed for those two uses.
+No open blocking or must-fix item at fa0f5710d from my side. Remaining unverified: N1, N2, N4, N6 (assumed inputs).
+**Verdict at fa0f5710d (model 5, §§23–29): ACCEPT at sketch level within the traced scope T1–T13; PARTIAL REVIEW.**
+Promotion advice unchanged: fine as a labelled model-5 theorem in the note ("PROVED rel. inputs, sketch-level, one
+focused cross-lab pass"); NOT sufficient by itself for a STATUS §1 row. Continuing hostile checks until .done.
