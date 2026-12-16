@@ -43,6 +43,16 @@ B, filter (1) of AXIS fails, scalar BCM fails. No IE₁ decision, nothing about 
 §§28–29 of the final pin. The G10 addendum was checked line by line as a lead (no error found; it concerns hypothetical
 U end extensions, is labelled unpromoted, and needs its own review before any use). No missed result.
 
+**Reviewer-originated material (flagged for independent eyes).** The "Character check for (8)" paragraph of §25.2
+(no nontrivial K-character on the stabilizer H, hence none on the central torus of (10)) was written by the author in
+response to my M1 and follows the argument I sketched there. I therefore cannot count my own approval of that paragraph
+as independent. Its logical role: it is a CONSEQUENCE of the note's own chain (relativised §2.1 on the transporter, §4.3
+on covers), not an extra premise — if it were false, (8) on the lifted cover would be false and the chain would have an
+error elsewhere. So the theorem does not rest on my sketch, but the paragraph is the consistency check that the chain
+is not proving something false, and a second reader should confirm it (5 lines: Pic D=0 ⇒ semi-invariant unit φ on Y;
+φ(g⁻¹Z₀h)=c·ξ(h); c or c⁻¹ relatively finite ⇒ bounded lift non-constant on Y, contradicting strengthened (1)).
+Nothing else in §§23–29 originates from this reviewer. Director notified via `D/ISSUE-RGHOST5`.
+
 The timestamped log below is the feedback as delivered to the author in `D/GHOST5.review`.
 
 ## 03:05 UTC — FIRST PASS on R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (R5 2d5ce1b0e + sentence-level diff checked)
