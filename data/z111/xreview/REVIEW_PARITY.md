@@ -127,9 +127,54 @@ search in §1, new §7); `git diff --check` clean on the scoped range since base
   single witness for all ε; no exact zero coordinate. [R] remark: §7 applied to T = all points gives §2 without
   the escape at 9 (not needed for the verdict).
 
+## Round 4 — pin 4 `c8293a745c1fc808d3fe0de41506a8081e78a907` (01:51–02:01 UTC)
+
+**Verdict: ACCEPT.** Delta `c910a6af1..c8293a745`: one file, +78/−5 (§0 Result/Label/Scope/STATUS-delta wording, one
+sentence at the end of §7, new §8); `git diff --check` clean on the scoped range since base. §§1–6 unchanged.
+
+* **New claim (§8).** P an infinite prime of a U-model with a supplied triple `v₀·v₀=P`, and `−P` a square modulo
+  infinitely many ordinary primes `ℓ≡1 (4)` (true at a hypothetical all-squares prime by `notes/z110/QUAD.md` §4,
+  whose statement I read). Then for each fixed ordinary `ε>0` the real directions of the integral triples
+  `B v₀ B̄/m`, `m=NB≡1 (4)`, `m≤P^ε`, are Zariski dense in the sphere. For `P≡1 (8)` all of them have the type of
+  `v₀` (one odd coordinate of B ⇒ rotation ≡ diagonal ±1 mod 4): no second type is produced.
+* **Check, by subsection.**
+  *Bookkeeping.* "Some (9)-point with `m≤P^{1/k}` has `v/√P` in a rational ball whose closure misses Z" is a
+  first-order sentence with parameters, false in R, hence false in every elementary extension. All points used
+  later have norm `≡1 (4)` and cumulative norm ≤ ordinary·`P^{2/(3k)}`.
+  *8.1.* (10) from `B_nE=[ℓⁿa,b]`; `v_n=E_n diag(λ,−λ)E_n⁻¹` integral; segments `E_j diag(ℓ^{j−i},1)E_i⁻¹`; the
+  bounded-direction test is vanishing of one matrix entry; bounded rational images are finite; a repeated real
+  value lies on a rational axis; hence an infinite real ray meets each real point finitely often.
+  *8.2.* `g=content(u×v)>0` by primality, `g²≤dP`; `−d` is a square mod q because `v_q∝u`; `A=s+tu` of norm
+  `q^h` from a principal power of a prime above q in `ℤ[√−d]` (`q∤2d`); if `q^h|g` both `Ad(A)v`, `Ad(Ā)v` are
+  integral and one of them lowers the content by exactly `q^h` (in u's eigenbasis w is off-diagonal with a unit
+  entry, A is `diag(unit, valuation h)`). (11) by LE₁ as for (8), `∀E₁`, transferred. With `8k+1` primes and
+  `H=⌊P^{1/(8k)}⌋` not all `m_i≥H`; an output with `m<H` has `q^h∤content(u×v′)`, i.e. `v′_q` not parallel to u.
+  *8.3.* All rays finite ⇒ rational axis u for the real point and `v₀,ℓ∝u` at every split ℓ ⇒ one peeling gives an
+  infinite ray. Tail of an infinite ray maps whole components to whole components; a recurrent component has
+  infinitely many rational stabilisers, hence one of small angle and infinite order (rational trace of a finite-
+  order rotation is an integer), hence is a circle with rational axis u; return rotations send u to ±u; a return
+  `D=B_jB_i⁻¹` fixing u has eigenvalue valuations `(j−i,0)` on the two eigenlines of u; `Ad(D^r)v_i` stays
+  integral (geometric-sum identity) and converges ℓ-adically to a multiple of u; the ultrapower point w has
+  `w_ℓ∝u`, intertwiner norm `≤P^{1/(3k)}`, real point on the circle.
+  *8.4.* `D^r≡1 (qⁿ)` keeps the n-th q-move legal, so Z contains the image of the whole circle; Z has finitely
+  many circles of positive radius, so `±Ad(B_n)u` is finite on both q-rays and `w_q∝u` for every split q. A second
+  peeling (reserving ℓ) produces a point of the same kind with some `w′_q` not parallel to u: contradiction.
+* **[R] Replay.** Rays for `(p,v,ℓ)=(1009,(28,15,0),5)`, `n≤3`, and `(1013,(22,23,0),13)`, `n≤2`: every Lipschitz
+  B of norm `ℓⁿ` with `B(v+λ)≡0 (ℓⁿ)` gives an integral triple, consecutive steps are integral of norm ℓ. The
+  A/Ā alternative is exhaustive for six axes u and all split `q≤41`.
+* **[R] Scope control.** In the ℤ-ring `ℤ+tℚ[t]`, `P=t²+1`, every triple of norm P is `e+t·w` with e a signed
+  coordinate vector and `w∈ℚ³` a unit vector orthogonal to e; all real directions lie on `xyz=0` although `−P` is
+  a square modulo every `ℓ≡1 (4)`. So §8 needs U, and the only step unavailable there is (11).
+* **Wording requests (no verdict impact).** W1 exceptional set in 8.3 should name same-component non-preserving
+  steps and preimages of point components; W2 state `q∤2d` and the definition of h in 8.2; W3 say the density is
+  inside the `m≡1 (4)` subfamily and the "same type" remark is for `P≡1 (8)`.
+* **Why not ES.** Same-type ternary directions only; the missing type of `QUAD` §18 (equivalently a certificate
+  `d≡3 (4)` with `−P` square mod d) is not produced, so an all-squares prime in a U-model is not excluded.
+
 ## Coverage and limitations
-* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–7.
+* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–8.
   The note has no computational claims, so there is no same-engine replay.
 * Checked for applicability only, not re-audited: `notes/z83/IE1_DECIDER.md` §10 (conservation),
-  `notes/z79/IE1_BASE.md` §4 (Bézout in U), Kneser strong approximation, Minkowski, Skolem–Noether.
+  `notes/z79/IE1_BASE.md` §4 (Bézout in U), `notes/z110/QUAD.md` §4 (odd order of P mod m at an all-squares prime),
+  Kneser–Platonov strong approximation, Minkowski, Skolem–Noether, finiteness of class groups of quadratic orders.
 * Not checked: priority/novelty (none is claimed).
