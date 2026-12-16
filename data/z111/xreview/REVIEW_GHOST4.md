@@ -15,6 +15,7 @@ height windows, the two variants, the Pell/PW separation) and its compatibility 
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | **ACCEPT at the label stated in the note** (A1–A4 all applied and checked); coverage partial (C2, C4); not a STATUS row; model 5 not audited here |
 | main | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | §§18–22 byte-identical to R5a (diff touches §§0,7,15,23,29 only): **ACCEPT at the stated label**, coverage partial; model 5 not audited here |
 | main′ | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | §§18–22 hash-identical to R5a and `579f2e656` (diff touches §0 Label and §§23–27 only): **ACCEPT at the stated label**, coverage partial; model 5 not audited here |
+| leads | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | §§18–22 hash-identical (diff = one §7 lead paragraph, G10/AXIS, **not verified here**): **ACCEPT at the stated label**, coverage partial |
 
 ## Verdict at R5a (02:52 UTC)
 
