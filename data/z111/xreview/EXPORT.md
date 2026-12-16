@@ -97,3 +97,23 @@ No contradiction on ES or IE₁ anywhere: STATUS §0 unchanged (“ES is open”
 ## 6. Limits of this audit
 
 One reviewer, about nine minutes for the first pass. Consistency of master text with note statements and review verdicts only; a correct transcription of a wrong theorem would not be detected here. Theorem statements were read at the cited sections, proofs were not. For the long GHOST, PARITY and MIRROR notes I read §0, the cited theorem statements and the passages named above, not every section. Available to confirm a revised diff; any revision changes the SHA256 above and needs an addendum.
+
+## 7. Addendum — final revised diff (16 Dec 2026, 03:54–03:55 UTC): **FINAL VERDICT ACCEPT**
+
+| object | value |
+|---|---|
+| **final reviewed master diff, SHA256** | `263d5683ddb8580e8b88b68438bf46aea288cfad764d79915ab7867640d2eb55` |
+| how obtained | `sha256sum D/export.diff`, `D/export.sha`, the 03:54 UTC line of `D/export.ready`, and the live `git -C /home/pasky/projects/math/es-z111-masters diff --no-color --no-prefix --full-index 36f75635c11ec5f2074292146217e1d72e41628b -- FRONTIER.md OPERATIONS.md STATUS.md WAVES.md \| sha256sum` all agree |
+| superseded first-pass diff | `9a3591923a18334268b94d287714c987c0e3195e42f60e202a9900def078d25c` (= `sha256sum D/export.pre`, re-verified) |
+| mathematics assembly (unchanged) | `dfe2e8cb7c7d96f7eb08c266639a233ece59c282` (HEAD of `campaign/z111` re-read; tree clean) |
+| diff base (unchanged) | `36f75635c11ec5f2074292146217e1d72e41628b` (still HEAD of the masters tree; only the four masters dirty) |
+
+**Delta `export.pre` → `export.diff`** (`diff` of the two files, read in full): four lines differ — the FRONTIER blob id in the `index` line (`bdb2a41b…` → `b3c82fd58518728c25ab96ee3513db08bf388083`) and exactly three added FRONTIER lines, one per SHOULD:
+
+* **S1 applied** (§3 “Pell and field images”): “Already in a nonstandard model of `IOpen`, the fixed window and the §1 filtered halving search preclude any unital ring map to ℚ or a finitely generated field of characteristic zero, even a noninjective map.” Agrees with PELL §2 (“Under `IOpen+IW₂+H` in any nonstandard R”) and §3; the literal-ℤ reading is gone.
+* **S2 applied** (§3 “Horizontal specialization”): “For every nonzero prime ideal J of a `U`-model R with `Frac(R/J)` regular over ℚ …”. Agrees with AXIS §0 and FIBRE §0.
+* **S3 applied** (§4 item 18): “(`notes/z111/GHOST.md` §§1–17, model 3)”. Full pointer; still model 3 only.
+
+No other character of the diff changed: the STATUS, WAVES and OPERATIONS hunks and their blob ids are identical to the first pass, as are all other FRONTIER lines. Diff stat is unchanged (42 insertions, 19 deletions); `git diff --check` clean; STATUS 243 lines; WAVES z111 entry 12 lines.
+
+**Coverage.** Everything in §§2–4 and §6 carries over unchanged to the final digest: the three edits alter no label, scope, hypothesis, pointer target or review gate; the GHOST model-3 gate and the models 4–5 treatment (§3) and the `REVIEW_GHOST2.md` line-34 erratum (§3.1) stand as written. §5 now reads: MUST none; S1–S3 resolved; observations O1–O4 remain informational. No open request from this reviewer. ES and its IE₁ provability remain OPEN; nothing CLAIMED.
