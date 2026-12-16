@@ -3,13 +3,14 @@
 Reviewer: z111-rghost (other lab than the author). Charter: `campaign-z111/REVIEW.md`. Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scripts or data in the lane). This report is the only file I commit.
 
-**Current verdict (R1 pin `d775e5227da7b0539a083ae62b946707cd9add74`): ACCEPT the theorem as scoped, at the coverage stated in §2; REVISE wording (items a–f in §4).** Not an IE₁ decision, not a U-model, nothing about ES in ℕ.
+**Current verdict (R1a pin `268587f9b8e6bbb74105e754e2e3daca9a1d5178`, superseding R1 `d775e5227da7b0539a083ae62b946707cd9add74`): ACCEPT the theorem as scoped, at the coverage stated in §2.** The R1 wording items a–f are resolved in R1a. Not an IE₁ decision, not a U-model, nothing about ES in ℕ.
 
 ## 1. Pins
 
 | Round | Author SHA | Outcome |
 |---|---|---|
 | R1 | `d775e5227da7b0539a083ae62b946707cd9add74` | Theorem accepted as scoped (IOpen + Bézout + Gram LLL at every fixed rank, prime `P` with no (G), no ES answer; `(Sep)` fails). No mathematical error found. Wording items a–f. `git diff --check` clean, one file changed. |
+| R1a | `268587f9b8e6bbb74105e754e2e3daca9a1d5178` | Full diff since R1 read (34 changed lines, same theorem). Items a–f resolved: triage RECORD and a one-row STATUS delta with label and inputs; decoder sentence; real-orbit hypothesis made explicit (definite forms of equal determinant); injectivity of `D[Q]→L′`; `H=H°` recorded; `GL_r(R)` and persistence; restoration of Bézout/simple connectivity; floors for the final real closure; four squareclasses `1,−1,2,−2` at P. New §7 preserves leads G1, G1b (affine lemma), G2, G3, G4. ACCEPT. `git diff --check` clean. Note for the orchestrator: the delta says "replacement of the simple IOpen + Bézout clause"; the separate collection/PD/TS model in that STATUS row must be kept. |
 
 ## 2. What was checked, and how
 
@@ -36,7 +37,7 @@ File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scrip
 * K and the ES→(G) decoder are theorems of the theory realized (MODEL §§5–6 use only division, Bézout, Gram LLL and van der Blij), so the model shows that this theory does not prove Γ′; `ES(P)` fails directly by positivity. `IOpen+Bézout ⊬ Γ′` was already implicit in `LOGIC_BEZOUT.md` by the same positivity argument (the author says so in §6).
 * Open: a U-model with a prime missing `(G)_b`; whether any Gram-LLL consequence yields an instance of `(Sep)` (none known; would contradict the model).
 
-## 4. Outstanding items for the author (R1)
+## 4. Items raised at R1 (all resolved in R1a)
 
 a. Triage `RECORD` (logic relaxation; same STATUS gate) and a STATUS delta of at most 6 lines naming the theory once, "PROVED (internal; rel. Kempf, Matsushima, étale `π₁` inputs)", the failures of M, `S₄`, `Q₂,₃` at P and of `(Sep)`.
 b. One sentence each: K and the decoder hold in the realized theory; `IOpen+Bézout ⊬ Γ′` already followed from z73.
@@ -47,6 +48,6 @@ f. §6: say that each transporter stage destroys Bézout and simple connectivity
 
 ## 5. Leads inventory (public `.leads`), to be completed at the final pin
 
-G1 (residue place/sink diagonal): open, not in the note beyond §0.1 — should be kept. G1a (positivity excludes (G)): in the note §6. G1b (finite-rank coefficient modules): verified by me, not in the note at R1 — ask to include. G2 (split host / U+DC form): not in the note at R1 — ask to include as a lead. G3, G4: reserve/retired. G5: the pin. G6: in progress.
+At R1a: G1 (residue place/sink diagonal) — note §7, open. G1a (positivity excludes (G)) — note §6, proved. G1b (finite-rank coefficient modules) — note §7 with proof; I verified the argument (`sN ≤ r(c+(N−1)(k+1)+1)`, `N→∞`). G2 (split host `n=qr`, and the single-prime PA-host variant; U+DC reading; necessary `q≡r (8)`, pseudosquare) — note §7, open. G3 (real quadratic order under (E), −1 nonsquare) — note §7, marked unverified. G4 (one-pole curve tower) — note §7, retired with reason. G5 — the pin. G5a (positivity applies to z73 model) — note §6. G6/G6a (anchor plus p-adic marks, Brauer class `(−t,−Pd)`, target LLL + (Sep)) — in progress, not pinned.
 
 Limitations: one reviewer, about three hours, no formalization. No unqualified promotion is proposed; a second independent audit of §§3–5 is advisable before a STATUS headline.
