@@ -1,11 +1,20 @@
 # z111 hostile cross-lab audit: FIBRE
 
 Reviewer: Claude (Opus), lane RFIBRE, branch `side-agent/z111-rfibre`. Author: Astra (director pin).
-Reviewed: `f5af19b6b56b1881d416acb2847787ea78e63aa8:notes/z111/FIBRE.md` (only pin in `FIBRE.ready`; no `.done` existed at report time; the only diff since `0421c518d` is this note).
+Reviewed: `f5af19b6b56b1881d416acb2847787ea78e63aa8:notes/z111/FIBRE.md` (first pin), and **final author SHA `6e327479effd38df2fe55727957fc493409459a5`** (diff checked on paper; no further scripts at the director's request). The only diff since `0421c518d` is this note.
+
+## Final verdict (6e327479e): ACCEPT
+
+The diff `f5af19b6..6e327479` (3 lines, `notes/z111/FIBRE.md` only) closes all three minor items below, and adds no other mathematics:
+* (a) The §0 scope now restricts the finite-menu test to `J+(h)=R` (§4). §4 adds the correct alternative: in characteristic 0, a collision requires either a root of f or `√(1+4ℓ²)` for some ordinary `ℓ|h`. If `J+(h)≠R`, then J lies in some `ℓR` with `ℓ|h`, and the retained-cofactor lemma applies.
+* (b) The inputs now state that Bézout and (Sep) transfer from IE₁⁻ to U by z83 §10, as ∀E₁ row versions.
+* (c) The scope defines regular as characteristic 0 with ℚ algebraically closed in F.
+
+The main theorem and filter (1) are unchanged from the first pin and remain ACCEPT. Label: PROVED rel. FREY §§1–3 at `b4520216e` (promotion contingent on that pin's own review), z79 Bézout/(Sep), and z83 §10. Triage BARRIER-SCOPED; STATUS delta none. Reviewer remark R-1 below (possible vacuity) stays a limitation, not a defect; the note disclaims existence of J.
+
+## Verdict on the first pin f5af19b6 (history)
 Explicit added input, not re-audited: `b4520216e5f79cd004305206146b650d58518a49:notes/z111/FREY.md` §§1–3.
 Not read: other reviews, suspended work, the author's scratch.
-
-## Verdict
 
 * **Main theorem: ACCEPT.** For fixed ordinary A/ℚ, signed U-model R, nonzero prime J with `F=Frac(R/J)` regular over ℚ, the map `A(K)→A(F)` is injective. The same holds for curves of positive genus with a rational point, via Abel–Jacobi. Label: PROVED rel. FREY §§1–2 (descent) and §3 (height inequality (2) only), z79 Bézout/(Sep), and z83 §10 conservation.
 * **Filter (1) in U: ACCEPT.**
