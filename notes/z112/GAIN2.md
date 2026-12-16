@@ -1,9 +1,9 @@
 ## §0
-Result: An explicit mixed-order calculation on both Beal covers, and a simultaneous bound on the leading slope available from **all** primitive rational targets for a one-layer profile.
+Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer target bounds.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H; local calculations elementary relative to their pivot and tame-lift rules.
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules.
 
-Scope: Lower bounds on gains and an exact isolated optimization in specified cases. Not an exclusion of other flags, higher orders or joint tests. No proof of ordinary ES.
+Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. No proof of ordinary ES.
 
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_GAIN2.md`, same model, cross-lab review owed.
 
@@ -96,3 +96,117 @@ For (4) use the comparison itself with fixed profile and metric, not a conjectur
 For the six B targets in their metric, `K≥1/u₁` gives total coefficient `3((u₀+u₁)K−2)/(K²−1)`. Its maximum is strictly less than 1: the quadratic `K²−3(u₀+u₁)K+5` has negative discriminant. For `1<K<1/u₁` the analogous quadratic `K²−3u₀K+2` is also strictly positive. On D, for `ℓ>3`, the two measured terms thus have combined rate strictly below `1/6` per log of height (contact half the order, three flags over each); on X, the measured rate is strictly below `1/12` (one quarter per flag type). **Both are positive even on simple primes** for large enough K, with zero unmeasured loss. This uses the isolated gains only and the capped charge. In particular replacing the targets or optimizing the metric asks one to reckon with (4), not merely to add putative spare contacts. Equation (4) by itself does not control additive constants, coefficients tending to equality, or contributions from genuine joint pivots.
 
 All calculations in §§1–3 are analytic; replay by the displayed formulas. The general simultaneous comparison for placed tensors (A:187–240) supplies a common law, not permission to maximize the laws separately at different primes or scales. The local freedoms used here are those of H itself.
+
+## 4. Paying by characters without paying the supplied powers
+
+This time use genuinely joint orders, not a radical bound. First a miss test, then a quantitative input from H (§5). At one x, let `t₁,…,t_J≥2` be packets with `∏ t_j | L`. The index j records multiplicity; primality and pairwise coprimality are unnecessary. Set `G=(ℤ/k)×`, `g=|G|`, `b=log k`. Work at `k→∞`. Fix `c>1`, `Y=c²b²`, and put
+
+    W_r=log r · log(Y/r)        (r prime, r≤Y).
+
+Choose **any** subset Q of these primes coprime to k. Suppose there is an integer matrix M (rows Q, columns the J packets) with
+
+    r ≡ ∏_j t_j^{M_rj} (mod k),    ρ=‖Mᵀ diag(W_r) M‖op,        (5)
+
+where the norm is the largest eigenvalue. In particular there is **no** demand that these exponents can be spent in a solution, even individually. They may also use a packet in multiple rows. This distinguishes (5) from covering the whole group with disjoint subboxes.
+
+**Theorem (conditional on H:V and its local volume rules, plus PNT).** A miss at x implies
+
+    2 Σ_{r∈Q} W_r ≤ Y + √Y b + 2ρ log(g/2) + o_c(Y).                (6)
+
+The error is uniform in the integer p, the window at that modulus, Q and M. In particular if the left exceeds the displayed terms (without the error) by `εY`, for any fixed `ε>0`, there is a hit at every sufficiently large such k. In fact there are opposite products of **subsets of the packets**, with each packet used at most once on each side. This latter version holds for any `k≥3` tending to infinity and units `t_j`, with no L or p in the hypothesis.
+
+**Proof.** Give each subproduct weight `2^{-J}` with repetitions. Its Fourier moduli squared are `Z_χ=∏_j |(1+χ(t_j))/2|²`. If there is no opposite pair, the correlation at `−1` is zero, so the sums of `Z_χ` over even and odd characters are equal. The principal character alone gives 1. Hence some **odd** character has `Z_χ≥2/g` and
+
+    Σ_j θ_j² ≤ 4 log(g/2),      θ_j=Arg χ(t_j) ∈ (−π,π],         (7)
+
+by `−2 log cos(θ/2) ≥ θ²/4` on the open interval (differentiate). This is a finite subproduct argument, related to `notes/z103/FOURIER.md` §1 (indicator rather than subproduct weights) and `notes/z84/WORD_SIGN.md` §4. Now `1−Re χ(r)≤(Mθ)_r²/2` for r in Q. Thus Q contributes at least `Σ_Q W_r − 2ρ log(g/2)` to the weighted real prime sum. The other primes cost at most `Y−Σ_Q W_r+o(Y)` by PNT. Apply (8) below. ∎
+
+### 4.1 Nonvacuity, including long witnesses
+
+Take arbitrarily large prime `k≡−1 (60)`, `c=4`, and all primes `Y/32<r≤Y`. Choose `a_r=3` or 5 in any pattern. Since `g=k−1` is prime to 15, one may take distinct rational primes `t_r>k` with `t_r^{a_r}≡r mod k`, by Dirichlet. Realize them at an actual window: choose p prime, `p≡1 (840)` and `p≡−k (4∏t_r)` by CRT and Dirichlet, p sufficiently large. Then `x=(p+k)/4` and `∏t_r | x`. The matrix in (5) is diagonal, `ρ≤25 log Y log 32=o(b)`. By PNT the Q share tends to `1−(1+log 32)/32>0.85`. This beats (6), and yields an actual ES completion. Yet the supplied powers are unavailable in the **selected** packet list. Further, any paid signed product of s packets equal to `−1 mod k`, raised to the 15th power, gives k dividing a strictly positive sum at most `2Y^{5s}`. Hence `s≥log(k/2)/(5 log Y)`. This is not a lower bound for solutions outside those packets or at other windows. In particular selecting the progression is not a prescription for an arbitrary p.
+
+### 4.2 Cost of the proposed arithmetic input
+
+A necessary condition to beat (6) by a positive fixed share is `log L ≫ b²`, in particular `k≤exp(O(√log p))`. This restricts **these certificates**, not all hits. To see it, `Σ_Q W_r>Y/2`, and `ρ≪Y/b` since `log φ(k)∼log k` (also immediate from the Euler product and `ω(k)=o(log k)`). The primes below `Y/16` have total weight `((1+log 16)/16+o(1))Y<Y/4`. Of the remaining Q mass, if at least `Y/8` has `r|L`, use `W_r≤(log 16)log r`. Otherwise mass at least `Y/8` has `r∤L`. For each such r write its representation as `N/D` by taking the positive and negative exponents separately, without cancelling. Then `N−rD` is a nonzero multiple of k. Hence
+
+    Σ_j M_rj² log t_j ≥ log(ND) ≥ b−log Y.
+
+Weight and sum, bounding each diagonal of `Mᵀ diag(W) M` by ρ, to get `ρ log L≥(Y/8)(b−log Y)`. This argument still applies if packets include p itself. The simpler trace check `ρJ≥Σ_Q W_r` (r is not 1 mod k) already requires `J≫log k`. Neither many late simple primes nor a large generated subgroup buys (5) at low norm. The sign constraints in `notes/z108/POWER.md` §7 at late x have no chance of giving a violation there.
+
+## 5. How the H comparison sees the small primes
+
+Here is the analytic input used in (6). It is essentially a smoothed least-character-deviation estimate. No priority claim is intended; one can expect related estimates from classical explicit formulae under Dirichlet GRH. We derive it directly from the independent orders of H:16138–16291. This will also indicate where the loss for large prime factors enters.
+
+**Two-band estimate.** As `k→∞`, for **all** nonprincipal characters χ mod k (extended by zero at nonunits), `Y=c² log² k` with any fixed `c>0`,
+
+    |Σ_{r≤Y prime} W_r Re χ(r)| ≤ √Y log k + o_c(Y).             (8)
+
+In particular there is no average in the integer being tested. We give details also for composite k.
+
+**Signed orders.** Take `E=ℚ(ζ_k)`; a Galois element h acts by its residue `h∈G`. This is a CM field. Write `R(f)=∫ f(z)dz/z²` for a single frequency profile, summing over h on vector profiles. Use a compactly supported real step function f on `(0,∞)`. For real numbers `v_h` of sum zero put `d_h(z)=v_h f(z)`. Take the order `|d_h|` at h, using the two coordinate marks according to sign (first assume integral values), the identity metric, zero weights. Each line receives half the total mass; the line before applying h is the same coordinate line. The envelope is the order itself. Use a class per sign in each pair `{h,−h}`: valid since each side contains a single automorphism (H:15602–15653). The corrected archimedean expression is exactly `A_Γ(d)` with signs, since pairs across the two signs reverse their coefficient. Locally the two independent columns give volume `C_v(d₊)+C_v(d₋)` by H:7699–7722, with `C_v` the quadratic scalar contact (H:7550–7565). Subtracting `C_v(|d|)/2` leaves `C_v(d)/2`; the different term is **not** zero. After multiplying H:V by `2g` the inequality is
+
+    C(d) ≤ A_Γ(d) + D_E R(d²)/2,
+
+with `C=Σ n_v C_v`, `D_E=log|disc E|/g`. Approximation by rationals maintaining `Σv_h=0`, scaling all orders by a common denominator and using homogeneity proves it also for real data. Only finitely many local terms occur for any fixed frequency support and k. Take `v_h=Re χ(h)` and `Im χ(h)` in turn, add the two inequalities and divide by g. The resulting label correlation for `h′=a h` is `Re χ(a)`.
+
+**Finite terms.** We spell out the accounting using H:6174–6204, 14738–14842 (the latter's cyclotomic example has prime conductor). Write
+
+    K_f(n) = ∫ f(z/n) f(z) dz/z².
+
+For frequencies with ratio `n=r^j>1` (r prime), the common-component condition is `h′h⁻¹∈Frob_r^j I_r`, high frequency first, where `I_r` is inertia. It follows by restricting to the same local factor and comparing the two inverse Frobenius shifts on the residue field. The contact is `(log r) r^{-s}/|I_r|` with high slot s; `r^{-s}` changes the base measure to `dz/z²` at the high frequency. Thus the contribution is `log r · K_f(n)` times the mean of `Re χ` on the coset. This mean is `Re χ(n)` at `r∤k`, and has modulus at most one otherwise.
+
+At equal frequencies, for `r^a∥k`, a pair differing by a nonidentity `σ∈I_r` has weight `ν(π−σπ)` after change of measure, with π a local uniformizer. These weights sum over σ to the log valuation of the different by the derivative formula over the maximal unramified subfield. Pairing unordered pairs divides by two. Thus after moving these terms to the right, the net cost at r is
+
+    (R(f²)/2) Σ_{σ≠1 in I_r} ν(π−σπ)(1−Re χ(σ)).
+
+Take `π=1−ζ_{r^a}` (the prime-to-r roots are unramified and the r-power cyclotomic part is totally ramified). Identify inertia with the units mod `r^a`. For `u≠1` in inertia, the weight is `log r / φ(r^{a−v_r(u−1)})` by the cyclotomic uniformizer formula. Equivalently it is `log r · Σ_{j=0}^{a−1} 1_{u∈I_j}/|I_j|`, `I_j={u≡1 mod r^j}` inside inertia. This follows by telescoping using `|I_0|=φ(r^a)`, `|I_j|=r^{a−j}` for `j≥1`, also at 2. Hence the sum costs at most `a log r`, since each subgroup average of `1−Re χ` is zero or one and the omitted identity contributes zero. The total net cost is at most `(log k)R(f²)/2`.
+
+**Two pulses.** Fix `C>1`, `0<η<1`. For `Y>C²` take
+
+    f(z) = 1 on [1,C],    ± z/√Y on [Y/C,Y],    zero elsewhere,
+
+approximating the second pulse by a step function with relative error ≤η on a fixed finite partition in `z/Y`. Use both choices of sign in separate comparisons. Then `R(f²)=2(1−1/C)+O(η)` and the archimedean term after the label average is `O_{C,η}(1)` independently of k. Indeed H:3253–3276,12077–12097 has diagonal interval terms proportional to reciprocal length at fixed endpoint ratio. Within one pulse the homogeneous kernels in reciprocal frequency also scale as length, cancelling the squared amplitude scale Y of the upper pulse; across pulses the kernels are bounded for large Y and the integrals with amplitudes are `O_{C,η}(1/√Y)`. Each label interacts only with itself and its conjugate, with correlation of modulus at most one.
+
+Same-pulse frequency ratios cost `O_{C,η}(1)` in total as they are ≤C. For ratios `n>1`, the cross-pulse part of `K_f(n)` before the step approximation is
+
+    ± Y^{-1/2} ( log(min(Y,Cn)/max(Y/C,n)) )₊ .
+
+Indeed integrate `dz/(√Y z)` on the intersection. Its unsigned value bounds the approximation error after multiplication by η. Ratios supported here lie in `[Y/C²,Y]`. Ramified prime powers thus cost `O_C((log k)/√Y)` since each prime has `O_C(1)` powers in the interval. Higher powers of unramified primes cost `O_C(1)` by `Σ_{r^j≤Y,j≥2} log r=O(√Y)`. The unramified prime weights, multiplied by `√Y`, agree with `W_r` on `Y/C≤r≤Y`, are no larger in modulus below, and have total approximation error `O(ηY)` by PNT. The omitted or changed low tail costs at most `((1+log C)/C+o_C(1))Y` by PNT and partial summation. Thus take `k→∞` with fixed C and mesh, then `η→0`, `C→∞`. The cost `(log k) R(f²)/2` yields (8). No null-profile truncation or assumption on shared measures across different k was used. ∎
+
+The raw `K_f(r)` cannot by itself charge a large simple r at constant strength. Cauchy gives `|K_f(r)|≤R(f²)/√r`, independently of the shape, and likewise for any real vector of profiles with a permutation of labels on the lower slots. The exponent in (5) is used instead to bring an entire set of tests to small frequencies. This attenuation is **not** an estimate for general non-coordinate marks or ramified equal-frequency terms.
+
+## 6. The least-nonresidue windows at log-squared scale
+
+Here the same comparison can be used without representing **both** Jacobi signs. This gives a sufficient factor condition at one p, compare `notes/z84/WORD_SIGN.md` §§1,4, which tests the scale `(log q)^5`. We use no hypothesis about the distribution of factors of `p+q` or `p+4q` to verify the **implication**. The supply is a separate matter.
+
+**Corollary (conditional as in §5).** Given `ε>0` there is `C_ε` such that the following holds for all sufficiently large least nonresidues q at primes `p≡1 (24)`. Set `Y=C_ε log² q`. Either of the applicable conditions suffices for ES at that p:
+
+* `q≡3 (4)`: more than `(1/6+ε)π(Y)` distinct odd primes `≤Y` divide `p+q`;
+* `q≡1 (4)`: more than `(1/4+ε)π(Y)` distinct odd primes `≤Y` divide `p+4q`.
+
+There is also a version with integer representations as in (5) instead of literal divisibility, specified below.
+
+**From the two bands to a count.** For any `δ>0`, by choosing `C_ε` sufficiently large in terms of δ, every nonprincipal character mod `u=q` or `4q` has
+
+    |Σ_{r≤Y prime} Re χ(r)| ≤ δ π(Y).
+
+Indeed difference the two log-weighted sums (8) at Y and `(1+h)Y`, divide by `log(1+h)` for fixed `0<h<1`, and allow the intervening primes at cost `(h+o(1))Y` in log weights by PNT. This bounds `|Σ_{r≤Y} (log r) Re χ(r)|/Y` by `O(1/(h√C_ε))+h+o(1)`. For `u=4q` use (8) with `Y/(log u)²→C_ε` instead of equality: the proof is unchanged, since it uses only the limiting ratio and estimates bounded on compact subintervals of positive ratios. Replacing `log r` by `log Y` costs `o(Y)` by PNT. Take h small first, then `C_ε` large.
+
+For row one let `u=q` and let E be the squares in `(ℤ/q)×`; for row two let `u=4q` and let E be the kernel of `(·/q)(−1/·)` on `(ℤ/4q)×`. In both cases E has index two. Every selected odd prime r lies in E: `r<q`, `(r/p)=1`, and reciprocity at `p≡1 (4)` gives `(p/r)=(−q/r)=1` in the first case and `(p/r)=(−4q/r)=1` in the second. In the first row E has odd order, and in the second it is isomorphic by reduction to `(ℤ/q)×`.
+
+Put `j=3,2` respectively. For any nonprincipal character λ of E the powers `λ^i`, `1≤i<j`, are nonprincipal. Extend each to the whole unit group and project onto E with its quadratic projector. Both characters in each projection are nonprincipal. Expanding the square therefore gives
+
+    Σ_{r≤Y prime, r mod u ∈ E} |1+λ(r)+⋯+λ(r)^{j−1}|²
+      ≤ (j/2 + O(δ) + o(1)) π(Y),                                (9)
+
+using the projector also to count E-primes; the implied constant is absolute.
+
+**Actual subproducts.** More generally choose any packets `t_i` in E whose product divides `(p+q)/4` or `p+4q` respectively. Suppose the selected primes Q counted in the condition, instead of themselves having to divide the shift, lie in E and have representations (5) modulo u on those packets, with
+
+    ‖Mᵀ M‖op ≤ η_ε π(Y)/log q
+
+for sufficiently small `η_ε>0`. For actual distinct odd prime factors use those very packets and the identity matrix (eventually admissible). Then the subproducts of packets attain every element of E. Otherwise Fourier inversion of the random subproduct distribution at a missing element gives a nonprincipal λ with Fourier modulus at least `1/(|E|−1)`. As in (7), the packet arguments have sum of squares `≤8 log |E|`. The deficit in (9) from the maximum `j²` at each prime in Q therefore totals `O(η_ε π(Y))`: use `1−cos z≤z²/2` for every cosine in the expansion, with arguments given by the rows of M times the packet arguments. Thus `j² |Q|≤(j/2+O(δ+η_ε)+o(1))π(Y)`, impossible by taking δ and `η_ε` small depending on ε. This use of Fourier inversion proves occurrence, not merely generation.
+
+In row one take the subproduct `d≡−p mod q`, possible since `(p/q)=−1`. At `x=(p+q)/4` the divisors d and p of L are opposite. For row two use the same target `−p mod 4q`, in E because `−p≡3 (4)` and `(−p/q)=−1`. Write `p+4q=d a`; then `a≡−1 mod 4q`, so `a=4qm−1`, `m≥1`. With `x=(p+d)/4=q(md−1)` we have `k=d` and `md−1 | x` is opposite to 1 mod d. This gives positive denominators by §1 even without imposing a smallest-denominator ordering on this x. In both rows `4∤k`; replacing 4 by 8 would change the payment.
+
+**Supply test.** For each sufficiently large fixed prime q, and ε below the difference between the applicable threshold without ε and `1/2`, these counts can be realized. At all eligible odd primes `7<r≤Y` impose `p≡−q` or `−4q mod r` respectively, a nonzero square by the definition of E. Use `p≡1` at the other primes below q (impose `1 (840)` too), and choose a nonsquare class mod q. CRT and Dirichlet give infinitely many p; the E count from the projector above suffices. But at **the same q** taking `p≡1` below q leaves at most `O(log q)` distinct small primes in the respective shift (they divide `1+q` or `1+4q`). This is below the required counts. It need not defeat the matrix variant, much less all other windows. Near-squares and late private primes are not ruled out as sources of other certificates. This test passes F1 via `(p/q)=−1`, F2 via the actual 4-windows (not necessarily valid for 8), F3 by the prime assumption and F4 without claiming any particular restricted solution. No averaging over p enters §§4–6.
