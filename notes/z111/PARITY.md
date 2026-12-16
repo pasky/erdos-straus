@@ -2,12 +2,12 @@
 
 ## 0. Checkpoint
 
-Result: A supplied nontrivial norm point forces the parity-2 type in **four** squares (§1 guards), both types when `n≡1 (3)`; at an infinite prime **from any given point** one gets simultaneous real and profinite weak approximation on the quaternion shell by moves of norm `≤P^ε` for each fixed `ε>0`.
-Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §1 (internal; no priority claim).
-Scope: Signed models of U. Not an assertion of a zero coordinate, a nonsquare, Lagrange, or of any decision on ES.
+Result: From a supplied triple at an infinite prime with the ordinary splitting in §8 (in particular under all-squares), small conjugations force **Zariski-dense real directions of integral triples**, within the original type; four squares admit the stronger §§1–7 approximation.
+Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §§1,8 (internal; no priority claim).
+Scope: Signed models of U. No ternary type switch, nonsquare, Lagrange, or decision on ES.
 Review: cross-model report `data/z111/xreview/REVIEW_PARITY.md`, coverage per report.
 Triage: BARRIER-BROAD (necessary existence principle for U-models).
-STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern, even via norm `≤P^ε` left/right intertwiners for each fixed `ε>0` (§§1–7); no ternary conclusion.
+STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern, even via norm `≤P^ε` left/right intertwiners for each fixed `ε>0` (§§1–7); from a triple under the splitting in §8 (e.g. all-squares), same-type triples have Zariski-dense real directions, not an opposite type.
 
 | Screen (`FRONTIER.md` §4 and `data/z58/screens/`) | Application |
 |---|---|
@@ -202,4 +202,77 @@ Replace `B,m` by `A B,ℓm` and Q by `A Q (D⁻¹ Ā D)/ℓ`. This last quatern
 
 This is prime to `ℓ_i` because all earlier searches protected the future primes. All resulting Q are in T by `m_i<ℓ_i H`. By the scalar-part observation all resulting vector contents are divisible by `ℓ_i`, so every `m_i≥H`. The `m_i` are pairwise coprime divisors of g. Thus `g≥H^{k+1}` contradicts `g²≤4P` at an infinite P. This rules out the exceptional alternative and proves (7).
 
-**Why the extra guard matters.** External iteration by a fixed prime cannot strip an infinitely divisible component, and (8) by itself does not give a pure prime power near an arbitrary H. Coprimality with earlier outputs and later primes replaces that unavailable specification. The argument uses a fixed finite number of instances of (8), not induction on the infinitesimal condition defining T.
+**Why the extra guard matters.** External iteration by a fixed prime cannot strip an infinitely divisible component, and (8) by itself does not give a pure prime power near an arbitrary H. Coprimality with earlier outputs and later primes replaces that unavailable specification. The argument uses a fixed finite number of instances of (8), not induction on the infinitesimal condition defining T. The m in (7) can be nonstandard. The argument also reproves §2 without using the special escape at 9.
+
+## 8. Actual triples: short conjugations escape every algebraic curve
+
+**Theorem.** Let P be a positive infinite prime of R with a supplied integral triple `v₀·v₀=P`. Assume there are infinitely many **ordinary** primes `ℓ≡1 (4)` where `−P` is square modulo ℓ. For every fixed ordinary `ε>0` consider the integral triples v obtained by
+
+```
+              v = Ad(B) v₀ := B v₀ B̄ / m,        B∈O(R),
+              m=NB ≡1 (4),        1≤m≤P^ε .                         (9)
+```
+
+Identify triples with pure quaternions. Then `st(v/√P)` for these triples is **Zariski dense** in the ordinary real unit sphere. Equivalently for any real polynomial not identically zero there, there is a triple as in (9) whose real shadow avoids its zero set. We may choose the exponent positive rational below the specified ε. At `P≡1 (8)` all these triples have the original type: one odd coordinate of B gives a rotation matrix with odd diagonals and zero off-diagonals modulo 4. In particular at a hypothetical all-squares prime the root of −1 supplies `v₀`, and the ordinary-prime hypothesis follows by `notes/z110/QUAD.md` §4 and ordinary Dirichlet (or the elementary infinitude of primes `1 mod 4`). Thus even there the triples cannot all stay in one finite collection of cones cut out by polynomial equalities, e.g. coordinate planes. This is **not** ordinary topological density or even a second type.
+
+Ordinary inputs here beyond the elementary ones of §1: ordinary finiteness of the invertible ideal class group of an imaginary quadratic order, basic algebraic geometry of curves over ℂ (finitely many irreducible components, proper closed subsets of an irreducible curve finite), and ordinary compactness/elementary extension. There is no spectral gap, quantitative mixing, internal counting, or theorem on Hecke orbit closures assumed. The proof does not need §§4–6.
+
+**Bookkeeping.** Suppose a nonzero restriction of a real polynomial to the sphere vanishes on all the directions in (9); write Z for its zero set on the sphere. Fix an ordinary integer `k≥2` with `1/k<ε`. In every elementary extension with the old inputs, any point reached with `m≤P^{1/k}` still has shadow in Z: a shadow outside would belong to a smaller ordinary rational open ball with closure disjoint from Z. Membership for the scaled vector in that smaller ball is first-order (clear radicals or use ordered real closed field elimination), as are the identities and bounds. Transfer back to R. We will use at most two nonordinary moves, each of norm `≤P^{1/(4k)}`, and externally finite products of ordinary moves. In one limiting operation the resulting **cumulative** bound is checked separately. Products compose the conjugations and multiply norms.
+
+### 8.1. Rays and the bounded-direction test
+
+Fix one of the indicated ℓ and a current v. In the usual local splitting at ℓ the traceless `v_ℓ` has two distinct eigenvalues `±√(−P_ℓ)` with unit difference (ordinary Hensel), so choose an eigenbasis matrix `E∈GL₂(ℤ_ℓ)` in either order. For each ordinary n≥0 take an ordinary integral quaternion `B_n` of norm `ℓⁿ` killing the first eigenvector modulo `ℓⁿ`, starting with `B₀=1`. For existence take the inverse image lattice as in §7: its index is `ℓ^{2n}` since the vector is primitive; its determinants are divisible by `ℓⁿ`, and ordinary Minkowski gives the required norm. Equivalently,
+
+```
+      B_n = E_n diag(ℓⁿ,1) E⁻¹,            E_n∈GL₂(ℤ_ℓ).             (10)
+```
+
+The `v_n=Ad(B_n)v` are integral: denominators can occur only at ℓ and the local expression with `E_n` is integral. This is just an ordinary residue check in R. The steps `B_{n+1} B_n⁻¹` are likewise ordinary integral quaternions of norm ℓ, and in general the segment `B_j B_i⁻¹` for `j>i` has (10) with `E_i,E_j,j−i` in place of `E,E_n,n`. It is primitive at ℓ; in particular its real rotation is not the identity. Call the sequence a ray. Its first eigenline at stage i is the first column line of `E_i`.
+
+For an ordinary rational vector u, if `Ad(B_n)u` stays ℓ-adically bounded on any unbounded subsequence then u, as a traceless matrix, preserves the first eigenline. Indeed in (10) the lower left entry in the E basis is multiplied by `ℓ^{−n}`. Conversely preservation gives boundedness on the entire ray. In this case the ordinary rational images of u form a **finite set**, since denominators outside ℓ remain bounded and real lengths are constant. If boundedness holds on both rays (one for each eigenline), u is diagonal in the E basis and, for nonzero u, `v_ℓ` is proportional to u. All these statements also apply starting at an intermediate stage.
+
+**A real consequence.** Put `x=st(v/√P)` and `x_n=Ad(B_n)x`. If a value occurs twice, the intervening nonidentity rational rotation fixes that value, so it and hence x lie on rational axes (a rational matrix with one-dimensional 1-eigenspace has a rational eigenvector). If any value occurs infinitely often, write x as a real multiple of a rational u. The rational images of u then repeat infinitely often, so by the test they form a finite set along the whole ray. Thus an infinite real ray (infinitely many distinct points) visits every given real point only finitely often.
+
+### 8.2. Peeling off an axis
+
+Let u be an ordinary primitive integer vector, `d=u·u>0`. Suppose `v_q` is proportional to u at every q in an infinite subset of our split primes. One may reserve any finite list of ordinary primes, excluding them from this subset. Then there is a conjugation fixing u, with norm `1 mod 4`, at most `P^{1/(4k)}`, coprime to the reserved primes, making the new `v'_q` **not** proportional to u at some q in the subset. Proportionality at a reserved prime where it held is retained.
+
+To see this put `g=content(u×v)`. It is positive: otherwise v is an integral multiple of u by a Bézout row and `P=d t²`, impossible. Also `g²≤d P`. Take an indicated `q∤d`, so `−d` is square modulo q. There is an ordinary quaternion `A=s+t u`, `s,t∈ℤ`, of norm `q^h` for some ordinary positive h, primitive at q. Indeed in the quadratic order `ℤ[√−d]` take a principal positive power of one of the two coprime invertible ideals above q. Its generator has norm `q^h` and is not divisible by q. Both A and Ā commute with u.
+
+If `q^h|g`, one of `Ad(A), Ad(Ā)` acts integrally on v and cuts g to `g/q^h`. First, v is scalar times u modulo `q^h` by the minors and a Bézout row, so both results are integral. For `w=(u×v)/g` choose a local basis diagonalizing u. This is possible with unit difference of eigenvalues. The matrix w has zero diagonal since it anticommutes with u, and at least one off-diagonal entry is a unit. The diagonal entries of A have valuations 0 and h in some order by primitivity and norm. Consequently for one of the choices `A w Ā` is nonzero modulo q and hence primitive by multiplying back (content divides `q^{2h}`). Rotations preserve the cross product and fix u, proving the claim.
+
+With parameters `H,M≥1`, `q∤M`, this gives a version of (8) in U:
+
+```
+     NB=m≡1 (4),    1≤m<q^h H,   (m,M)=1,   B u=u B,
+     v'=Ad(B)v integral,      g=m g',   g'=content(u×v')>0,
+     either m≥H or q^h∤g'.                                           (11)
+```
+
+Again minimize g' in the first two lines in IE₁; composition on the left by the indicated A or Ā gives the step, and `q≡1 (4)`. Transfer (11) only. The guard just supplies a nonzero cross product and its gcd data, with `H,M` as stated. All coordinates are polynomially bounded as in (8), since `v'·v'=v·v` and `q^h` is ordinary. The local calculation can equivalently be made modulo `q^h` and q inside that argument; no infinite split hypothesis is used in the transfer.
+
+Take `H=⌊P^{1/(8k)}⌋`, use `8k+1` such primes, and use §7's coprimality guards including the reserved primes in every M. As there, not all m can reach H. Any smaller output gives the required escape since the cross product remains nonzero modulo `q^h`. This is a genuine change of ordinary local direction by one possibly nonordinary move. At the reserved primes the inverse of B is integral and B commutes with u, as required.
+
+### 8.3. An infinite ray produces a circle
+
+If every real ray from `v₀` is finite, §8.1 first gives a rational axis u for its real shadow, then by the test on both rays `v₀,ℓ` is proportional to u at every indicated ℓ. Take u primitive. Apply §8.2 once. The new real direction is unchanged, and at the escaped prime one of the two real rays must be infinite by the same test. Thus, with or without this first peeling, we have an infinite real ray contained in Z.
+
+Complexify the sphere equation and the equation defining Z. Since the affine quadric is irreducible and our restriction is nonzero, we have only finitely many curve and point components. The finite set of ordinary rotations of norm ℓ used for the steps gives only finitely many exceptional intersections: for each component curve and each step, the points landing in a given other component form a finite set unless the whole curve is mapped onto that component. Include intersections of distinct components and the point components. By §8.1 the infinite ray eventually avoids these exceptional points. Thus along its tail whole curves are mapped to whole curves.
+
+Some curve is visited infinitely often, and infinitely many distinct rational rotations preserve it (products from one such visit to the others; images of the real point take infinitely many values). It is a circle on the real sphere with a rational axis. Indeed the stabilizer contains nonidentity rational rotations arbitrarily close to the identity by compactness, taking quotients. Such a sufficiently close rotation has infinite order, since for finite order its rational trace is an algebraic integer and hence an integer. The powers are dense in the circle group about its rational axis. A real point of the curve off the axis sweeps out a circle of positive radius, and its complex plane section is an irreducible curve, necessarily our component. Write u for a primitive integral vector along this axis.
+
+The return segments send u to `±u`. Choose a visit i with infinitely many later returns j for which the intervening rotation fixes u (split by the sign relative to a fixed visit). By §8.1, u preserves the first eigenline at i. Choose one such j and put `D=B_j B_i⁻¹`. It commutes with u; the two eigenlines of u over `ℚ_ℓ` are distinct because `u²=−d≠0` and one eigenline is rational over `ℚ_ℓ`. D preserves that first line and acts on it by a scalar of valuation `j−i` by (10), since it sends a primitive generator to `ℓ^{j−i}` times a primitive generator. On the other eigenline its eigenvalue is a unit.
+
+In this eigenbasis of u the matrix of `v_{i,ℓ}` is upper triangular. Conjugation by D multiplies its upper right entry by a scalar λ of absolute value less than 1. Thus the powers converge locally to a scalar multiple of u. They also stay integral in the **original** lattice: the difference of the r-th iterate from `v_{i,ℓ}` equals the difference of the first iterate from it times `1+λ+⋯+λ^{r−1}∈ℤ_ℓ`. The first iterate was integral, and no other denominators occur. The real rotation has infinite order by the unequal local eigenvalue valuations (no positive power is scalar). It fixes u, and the real angle with u stays nondegenerate.
+
+Pass to an elementary extension realizing this limit at ℓ, for example the ultrapower along positive ordinary powers of D with a nonprincipal ultrafilter. Each point comes with its cumulative intertwiner of norm at most `P^{1/(3k)}`: for every ordinary exponent the extra factor is ordinary and the possible first peeling used at most `P^{1/(4k)}`. Thus the same bound holds in the extension. We have reached a triple w in that extension with `w_ℓ` proportional to u, real shadow off its axis, and rotations by D available.
+
+### 8.4. Propagation and contradiction
+
+At **any** such point, with cumulative norm `≤P^{2/(3k)}`, the ordinary powers of D act integrally since its ℓ-adic direction is u. They fill a dense subset of the real circle around u through its real shadow. This remains true using only powers congruent to 1 modulo any fixed ordinary integer prime to ℓ: a positive power is the identity modulo that integer, and a positive power of an infinite-order rotation still has infinite order.
+
+Take any other indicated q and either q-ray from this point. For a fixed n all the rotations by D just described with `D^r≡1 mod qⁿ` preserve the legality of the n-th q-ray move, since its norm is `qⁿ` and integrality tests only this modulus. Thus Z contains the image of the **whole circle** by that move, by closedness and §8's bookkeeping. There are only finitely many circles of positive radius in Z by the component argument. The rational images of u must therefore form a finite set along both rays (length fixed, axes determined up to sign). By §8.1 the local vector at q is proportional to u. This holds for every such q.
+
+Apply §8.2 to w, reserving ℓ. The new point still has local direction u at ℓ and the same nondegenerate real angle. Its cumulative norm satisfies the bound of the preceding paragraph since `1/(3k)+1/(4k)<2/(3k)`. Propagation says its directions at **all** the other indicated primes are parallel to u. This contradicts the escape. The contradiction proves §8.
+
+**Replay.** Check (10) and the bounded-direction test first. In (11) the power h is fixed for each q and u before applying the bounded search. In the circle argument the one fixed real axis comes from an exact recurrent component; no assertion that a dense set has an actual prescribed angle is made. Only one ordinary-place limit needs an elementary extension, with its cumulative bound checked before transfer.
