@@ -4,8 +4,8 @@ Result A: At every prime `p≡1 (8)` there are equal-multiplier conics with the 
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
 Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
 Result D: Even allowing independent exponents, bounded sums of rational S-units for both labels force bounded labels. Over a fixed number field, the exact dividing line for such constructions is bounded H (allowing the field and S to be chosen once). Label: PROVED rel. number-field Subspace Theorem and classical quadratic units.
-Result E: Even fixing the nonresidue on the **ordinary** side, a projected multiplier ≤`4h` times that prime and an integral projected product, local supply persists, including at `8/241`. Separately one can force **prescribed prime factors on both signs** with their actual marks (§17). Label: CONDITIONAL on the tail in §16, PROVED rel. Chebotarev, Brun–Titchmarsh and Dedekind ERH for the fields `L_r` there.
-Scope: A and E supply conics meeting all selected tests, NOT pairs meeting the marks at all prime factors of their labels. E does not control the projected **sum**. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
+Result E: Even fixing the nonresidue on the **ordinary** side, a projected multiplier ≤`4h` times that prime and an integral projected product, local supply persists. Separately, with e (hence the projected data) depending on the prime lists, depths and L, one can force prescribed valuations on **all four columns** (§17). Label: CONDITIONAL on Dedekind GRH for `L_r=ℚ(ζ_r,p^{1/r})` for odd prime r (§16; Chebotarev and Brun–Titchmarsh are unconditional; external verification caveat in §14).
+Scope: A and E supply conics meeting all selected tests, NOT pairs meeting the marks at all prime factors of their labels. E removes A's sign obstruction but still misses the shape: `F k₀>C₀+1` in the large-index construction. It works even at `8/241`, so is not evidence for ordinary ES. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
 Review: cross-model report `data/z111/xreview/REVIEW_MIRROR.md` (coverage per report).
 Triage: METHOD-CX (A,B,E) / BARRIER-SCOPED (C,D)
 STATUS delta: none
@@ -421,14 +421,41 @@ Forcing primes **into** ab is different from avoiding them. Here is a variant of
 
     R₋:    v₂(ord_ℓ p)=m+1;             R₊:    v₂(ord_ℓ p)≤m.
 
-One may require **every** prime in `R₋` to divide b, and **every** prime in `R₊` to divide `b′`. The marks (1) hold at all their powers in `hAB` for a common M with exact dyadic part L, in addition to the marks at `2eu`. The conclusions (11) and the two integral projection conditions persist, but allow e to depend on these sets and on L; we no longer assert `k₀≤4h q`. The negative side need not be empty: for instance a prime divisor of `p^L+1` other than 2 has the required order, and its odd part is greater than 1. This still does not select all prime factors of b, let alone all the labels.
+Assign **each** prime of `R₋` to either a or b, each prime of `R₊` to either `a′` or `b′`, and each assigned prime any positive integer valuation. All these valuations can be realized exactly. The primes occur on just their assigned columns, and the marks (1) hold at all their powers in `hAB` for a common M of exact dyadic part L, in addition to the marks at `2eu`. The conclusions (11) and the two integral projection conditions persist, but allow e to depend on these sets, valuations and L; we no longer assert `k₀≤4h q`. The negative side need not be empty: the odd part of `p^L+1` is greater than 1, and its prime divisors have the required order. This does not select all prime factors of any of the four labels.
 
-**Proof.** In §14.2 first solve the dyadic conditions. Retain the resulting e only modulo a sufficiently large power of two and modulo `p q`. In choosing `n₀` also impose `3|n₀`, compatible with its dyadic class. For each of the additional primes impose, with `P=p^{4n₀+1}`,
+**Proof.** In §14.2 first solve the dyadic conditions. Retain the resulting e only modulo a sufficiently large power of two and modulo `p q`. At each additional prime ℓ with desired valuation r, choose `n₀` in the dyadic class, imposing independently
 
-    4eu≡p²P² mod ℓ,      t≡−P mod ℓ for R₋,      t≡P mod ℓ for R₊.
+    v_ℓ(2n₀+1)=r   for a or a′,       v_ℓ(n₀)=r   for b or b′.
 
-The first congruences fix e modulo the distinct new primes by CRT; take a positive representative. Then impose the t classes at primes of eu by §15; no re-selection of `n₀` is needed. The progression modulus D there may be enlarged to include 3. At each additional prime `w₀=1/4` and `J²+J+I=0` for the two determinant-one matrices in §15. Hence `J^{n₀}=I`, including in characteristic three. Equations (6)–(7) show `b=0` on the negative list and `b′=0` on the positive list modulo the respective primes, using `X=0` or `Y=0`. The two sides are coprime by (11). The prime step of §16 still applies; in particular `q∥K`, e is still 3 mod 4 with the required character, and the extra t classes are at primes not dividing `pK`.
+These are CRT choices modulo `ℓ^{r+1}`. Only **after** this step put `P=p^{4n₀+1}` at the needed precisions. Impose modulo `ℓ^{r+1}`
+
+    eu≡p²P²,       t≡P for a or b′,       t≡−P for b or a′.
+
+The first congruences fix e at the distinct new prime powers by CRT; take a positive representative. Then choose the t classes at primes of eu by §15. Keep n congruent to `n₀` modulo a D as there, also including each `ℓ^{r+1}` and the periods of p at those powers. There is no need to change `n₀`.
+
+Here `w₀=1` at the selected precision, so `J^n=I+n(J−I)` for both matrices of §15. The four values from (6)–(7), in order `p^{2n+1} a, p^{2n} b, p^{2n+1} a′, p^{2n} b′`, are
+
+    t=P:     −2n−1,  P/e,         −1,      2e n/(P p²);
+    t=−P:     1,     2u n/(P p²),  2n+1,   P/u.
+
+In particular the selected column has the required valuation and the others have valuation zero. The prime step of §16 still applies: `q∥K`, e is still 3 mod 4 with the required character, and the extra t classes are at primes not dividing `pK`.
 
 At odd primes of e the positive component `u a′b′` is automatically a unit by (11), and §15 avoids the negative component. At q, §15 avoids the negative component and the order assumption suffices. For each marked odd prime, passage to higher prime powers changes the order by an odd factor only. Take M of exact dyadic part L divisible by all the odd parts of the orders at the required powers. It gives the negative sign at every marked power on the negative list, since the unique element of order 2 there is −1. It gives the positive sign on the other list and at q, and the dyadic check is unchanged. This proves the assertion.
 
-**Local check before prime selection.** At `p=17, h=4, q=3, L=4`, use `n₀=3,e=168359` and a representative `t₀=23610323897` of the tested residue classes. The dyadic bits and the forced signs at `41∈R₋,5∈R₊` are checked by the §6 script. This is a local calculation only, not a prime assertion about this representative.
+**Local checks before prime selection.** For `p=17, h=4, q=3, L=4`, the §6 script independently iterates the matrices by modular powering for each of the four column choices, using `41∈R₋,5∈R₊` and testing valuations 1 and 3. It also retains a simpler version for just b and b′: take `3|n₀` and `4eu≡p²P² mod ℓ` instead; then `J²+J+I=0`, so `J^{n₀}=I` and `t=−P,+P` force respectively `b=0,b′=0` modulo ℓ. The latter test uses `n₀=3,e=168359,t₀=23610323897`. These are local calculations only, not prime assertions about the representatives.
+
+## 18. Two open leads
+
+**Other terminals.** The attempt with fixed projected multiplier 7 and a variable auxiliary prime left a discrete logarithm and no reason for the product condition; §14 instead chooses t last. A general flip at `k_i=t>0, B_i=−b<0` with `k=l` needs
+
+    K b(F t+b)=p²(p^{4i−2}−t²).
+
+Even when e and u are right, controlling F would require the two sides at quite different scales than in §§14–17. In the equal split (2) with general e,u and `H=4eu F²>4p²`, use CONTACT §11.2 with constants `d>0, c=−s<0` after a swap. Then
+
+    p=e d a²−u s a′²=u d b′²−e s b²,      F=d a b′−s a′ b.
+
+Indeed `d a=F u a′−p b, s b=p a−F u b′`, also `d b′=p a′−F e b, s a′=F e a−p b′` by substitution using `ds=eu F²−p²`. Use `u a′b′−e ab=1`. Forcing these representations with `a=b=1` would hit the ordinary problem itself. No such input is known here.
+
+**A direct minimum (separate from (1)).** At `p≡1 (8)` and for each `1<q<p` with `(q/p)=−1`, take `r=−p mod q, s=−1/p mod q` in `1,…,q−1`, `D=(rs−1)/q, v=(p+r)/q`. A minimum D of zero or one pays by [DEDEKIND_ES](../../DEDEKIND_ES.md) §4: q divides `p+1` or `p/q=[[v,s,r]]`. At a minimum `D≥2`, `(D,v)=1`. Indeed D is below the least nonresidue by testing that nonresidue as q. If `g=(D,v)>1` then `qg` is negative and r,s are unchanged modulo `qg` as least residues (use `qv=p+r`, `rs=Dq+1`), giving the smaller `D/g` if `qg<p`. For `qg>p` one has `g=v` since `qv<2p`, and r is negative. Then `r(s−D/g)=1+(D/g)p` shows that the second residue at r is `D/g`, hence its determinant is strictly smaller still.
+
+At `D=2` this makes v odd, q even, r,s odd and congruent modulo 4. If `r≡3 mod 4` then `4|q`; exact valuation two would force `r≡3 mod 8` and `(q/p)=(−r/(q/4))=(−2/r)=1` by reciprocity and `8(q/4)≡−1 mod r`. Thus `8|q`. Put `X=(p+r)/4`, `R=q/2`. Then `R|X²` and `r|4R+1`, so `d=X²/R` divides `(pX)²` and is `−pX mod r`; the remaining denominators are `(d+pX)/r` and `((pX)²/d+pX)/r`. The other case has `r≡s≡1 mod 4, q=2Z` with Z odd and `Z≡3 mod 4` since `(q/p)=(−r/Z)=(−1/Z)` by `4Z≡−1 mod r`. The parameters occur, e.g. `p=193, q=22, r=5, s=9` (not a claim of minimality). No general exit on that branch or proof that the minimum must be small.

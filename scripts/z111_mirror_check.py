@@ -158,4 +158,22 @@ assert terminal_mod(p, e, u, t, n, 16)[:2] == (1, 1)
 assert terminal_mod(p, e, u, t, n, 41)[1] == 0
 assert terminal_mod(p, e, u, t, n, 5)[3] == 0
 assert pow(p, 20, 41) == 40 and pow(p, 20, 5) == 1
+# §17 unipotent rule: check all four columns with distinct exact valuations.
+def extend(x, modulus, residue, prime_power):
+    return x + modulus * ((residue - x) * pow(modulus, -1, prime_power) % prime_power)
+
+
+for column, ell in enumerate((41, 41, 5, 5)):  # a, b, a′, b′
+    for r in (1, 3):
+        modulus = ell ** (r + 1)
+        n = extend(3, 256, (ell**r - 1) // 2 if column % 2 == 0 else ell**r, modulus)
+        P = pow(p, 4*n + 1, modulus)
+        e = extend(263, 256*3*p, p*p*P*P*pow(u, -1, modulus), modulus)
+        t = extend(25, 256, pow(p, 4*n + 1, 3), 3)
+        t = extend(t, 256*3, -pow(p, 4*n + 1, e), e)
+        t = extend(t, 256*3*e, P if column in (0, 3) else -P, modulus)
+        values = terminal_mod(p, e, u, t, n, modulus)
+        for j, value in enumerate(values[:4]):
+            assert gcd(value, modulus) == (ell**r if j == column else 1)
+        assert terminal_mod(p, e, u, t, n, 16)[:2] == (1, 1)
 print('MIRROR projected and terminal controls OK')
