@@ -243,6 +243,27 @@ promotion is appropriate. Clarifications C1–C8 requested (text only).** Delta 
   line should name the second report commissioned by the director; Z3 STATUS delta must not read as covering the
   opposite type or as an ordinary bound on m.
 
+## Round 7 — pin 7 `46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b` (02:29–02:37 UTC)
+
+**Verdict: ACCEPT (delta), with the standing §9 limitation of round 5.** Delta `e0b037440..46b34f7cc`: one file,
++14/−12 (§0 Label/Scope/Review, precision edits in §§9–10); `git diff --check` clean on the scoped range since base.
+
+* Z1–Z3 resolved. The new "Ordinary dynamics proposition" (arbitrary local units `P_r`, a closed set Y of one
+  type invariant under all legal norm-q moves, one irrational ℓ-direction ⇒ Y is the whole type-restricted
+  product) is exactly what §§9.2–9.6 prove; it contains no nonstandard hypothesis. V-invariance of Y follows from
+  legality of all unit multiples of a move and both orientations.
+* Checked constants: Markov bound for the Lusin set; order of choices `ρ→(L,K,E,J)→M>4L+6→N`; `|b′|≤ℓ^{−M}` below
+  the shear lower bound `ℓ^{−(4L+6)}`; `δN/6−2ρ(N+2)>M+J+L+2`; unit scalar for the normalisation;
+  discriminant `−4‖Im(B̄₁B₂)‖²`; `P≡1 (8)` in §10 from the `5 mod 8` exit of RISE Prop. 1.1.
+* **[R] Literature-class cross-check (plausibility only).** For `S={ℓ,q}` the space is a compact S-arithmetic
+  quotient of the definite quaternion group by an irreducible lattice with two commuting rank-one tori; "invariant
+  measure of positive entropy ⇒ unipotent invariance" is the conclusion of the Einsiedler–Lindenstrauss low-entropy
+  method for products of rank-one groups. §9 is a shortened argument that uses many primes q for positive entropy
+  and for good shear scales. I did not verify §9 by citing that theorem; I verified the argument as written.
+* **Leads inventory at this pin** (public `PARITY.leads`, L1–L16): in the note — L3, L4, L11, L13, L14. Not in the
+  note — L1, L2, L5, L6, L7, L8, L9, L10, L12, L15, L16 (negative or open). I asked for a closing section recording
+  them before the final pin.
+
 ## Coverage and limitations
 * Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–10 (§§9–10 by derivation only; no numerical content).
   The note has no computational claims, so there is no same-engine replay.
