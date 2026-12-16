@@ -78,3 +78,31 @@ Model 4 is a model of a *relaxation* (IOpen + Bézout + (Sep) + DL⁺ + fixed-ra
 of U: the unrestricted variant violates the U-theorem FLT3 (`notes/z110/UNITS.md`) and both variants (with the initial
 free line) violate supplied-unit PW at `d=P²−1`. No decision of `IE₁ ⊢ ES`. Remaining obstruction named by the author:
 relative (moving) norm tori.
+
+## Final (03:30 UTC) — author `.done` at `fb0006bbcb3179caeffc7ea1675966a129fcbb49`
+
+Final author SHA `fb0006bbcb3179caeffc7ea1675966a129fcbb49` (`notes/z111/GHOST.md` only, from
+`0421c518db074e47580d6bcfcd2d5f2c0c8d274a`; `git diff --check` clean). §§18–22 are hash-identical in `a395c3d3b`,
+`579f2e656`, `fa0f5710d` and `fb0006bbc`, so the R5a verdict is the final one.
+
+**Verdict for §§18–22 (models 4a/4b): ACCEPT at the label the note states** — PROVED rel. the model-3 proof re-read under
+§18's changed invariant (`Pic Dbar=0` at unions instead of finite-level geometric factoriality) plus the §18 abelian
+inputs; internal; sketch-level; partial cross-review; **not** a STATUS row and not a model of U.
+
+* *Promotion question.* Acceptable to record as a theorem relative to model 3 **only in that conditional sense**. It
+  does not inherit the model-3 audits automatically: nobody has re-audited all of §§8–17 under the changed invariant
+  (I checked the factoriality uses listed in A2 and re-read §§10.2–10.3, 11, 12.3, 13, 17 for further ones; none found).
+  Coverage is therefore partial, and the note's own label says so.
+* *What I verified myself* (B1–B11): lattice tower and divisibility; old geometric units; `Pic=0`, (A) and the punctured
+  `H¹,H²` at the new union; affineness; separated pullbacks, jets and order bound for the new operation; formula (7);
+  the archimedean finite-elements estimate including the Galois-norm step; the exact `Ell_E` window; the Fermat-cubic
+  point (4a); no new points on B with finite `B(ℚ)` (4b); the Pell/PW failure at `d=P²−1` with the initial free line and
+  PW∈U via IR with closed parameters.
+* *What I did not verify*: C2 (the alternative cocycle route in §20.2), C4 (all of §§1–17, including the unit inventory
+  used by §22 and the Brauer/Hasse steps the genus exclusion rests on), model 5 (§§23–29) and the §7 G10/AXIS lead.
+* *Reviewer-originated mathematics*: none beyond checks; the remark that the denominator root `g` of an inserted
+  elliptic point acquires unboundedly many pairwise coprime non-unit factors is a consequence of the author's tower,
+  recorded in `GHOST4.review` as an observation, not a result.
+* *Leads inventory (public `GHOST.leads`)*: G7 (02:05, 02:14) is fully in §§18–22 (with the algebraic marks of G8a);
+  G9a is in §§28–29; G1/G1a/G1b/G2/G3/G4 appear in §7 with status; G5, G6, G8/G8a, G9b are models 1, 2, 3, 5; G10 is the
+  §7 addendum, explicitly an unreviewed lead. I found no omitted lead in my coverage and no missed result.
