@@ -143,3 +143,46 @@ valuation. Generic fibre of the pullback is the actual torsion because `s≠0` i
 No divisor at a moving modulus, no numerator-uniform statement, nothing at restricted zeros (F1–F4 table in the note
 is accurate). The result constrains U-models (finite étale covers, Selmer classes, rank-zero rigidity, FLT_n); ES and
 `IE₁ ⊢ ES` remain open.
+
+## Addendum: final pin `b4520216e5f79cd004305206146b650d58518a49`
+
+Rechecked Dec 16 2026, ~00:52 UTC. Diff against the first pin `3a4fa3af34ed28b934b7342df6e07e5da0252025` read in full
+(word diff; one file, 167 → 169 lines; `git diff --check` clean; scoped diff since `0421c518d` is still only
+`notes/z111/FREY.md`). Everything not listed here is unchanged, so the body of this report applies verbatim.
+
+**Verdict for `b4520216e…`: ACCEPT, relative to the inputs now listed in the note's §0. No blocking issue.**
+Same promotion caveat as above: short timeboxed cross-lab review; scope "each fixed ordinary n>2 separately"; no ES
+or IE₁-provability-of-ES consequence; inherited z84 Gram LLL, z79 Bézout, z83 §10 rule and z110 UNITS (l ≤ 13) not
+hostile-replayed here; external theorems used as known, sources not consulted.
+
+Changes and their check:
+
+* **New mathematical paragraph (§6, Mazur–Kenku alternative). Correct.** Once `t=−B/A∈ℚ` (t≠0,1 since `B≠0`,
+  `A+B=−c^l≠0`), E is the quadratic twist by A of the ordinary Legendre curve `E_t/ℚ`, so `E[l]≅E_t[l]⊗χ_A` over K
+  and the stable line is stable in `E_t[l]`. `G_K` acts on `E_t[l](ℚ̄)` through `G_K↠G_ℚ` (regularity), hence the line
+  is `G_ℚ`-stable. `E_t` has full rational 2-torsion; a rational point of order 2 plus the order-l subgroup is a
+  rational cyclic subgroup of order `2l≥34`. Mazur–Kenku: rational cyclic N-isogenies exist only for
+  `N≤10, 12, 13, 16, 18, 25, 11, 14, 15, 17, 19, 21, 27, 37, 43, 67, 163`; the note's "at most 19 or in
+  {21,25,27,37,43,67,163}" is a superset of this list, which is all the argument needs, and no even `2l≥34` lies in
+  it. This removes ordinary FLT from the reducible case as an alternative; the chain up to "t rational" (§§1–4, (3))
+  is unchanged and still needed. It does not remove the Serre-modularity input of the irreducible case.
+* **§0 Result wording (R2):** "`π₁(Spec R[1/h])→π₁(Spec ℤ[1/h])` is an isomorphism for fixed ordinary h>0" — correct
+  restatement of §1 (`Spec R[1/h]` is connected; equivalence of finite étale categories). Resolved.
+* **Label/Inputs/STATUS delta (R1, R5):** now name strong Serre modularity (Khare–Wintenberger, Kisin, level/weight
+  results), the rank-zero package (Gross–Zagier, Kolyvagin–Logachev, Bump–Friedberg–Hoffstein or Murty–Murty, Shimura),
+  ordinary FLT or Mazur–Kenku, Zariski–Nagata purity, the modular interpretation of `X₀(l)`, z84 LLL and z110 UNITS;
+  and state "a transfer to U, not a new proof of ordinary FLT". Resolved.
+* **Triage (R3):** changed to RECORD with "no external priority check, no ES record". Acceptable; note AGENTS §3
+  asks two independent reviews for a claimed improvement of a *published* record — the note makes no such claim, the
+  comparison is repository-internal. Director's call.
+* **§3 (R4):** added that the line-bundle identities hold over ℚ (a line bundle on a proper geometrically integral
+  variety that is trivial over ℚ̄ is trivial: a nonzero rational section of the one-dimensional `H⁰` is nowhere
+  vanishing) and that the Nullstellensatz identity is modulo the homogeneous ideal of D. Both correct. The
+  "valid ⇔ nonordinary; vacuous in ℤ" one-liner was not added; it is immediate from the text and **not blocking**.
+* **§6 (R6):** added "the other two are v-adic units by the specialized Bézout rows", "the kernel need not be
+  maximal", and the explicit warning that the twist by `A≡−1 (4)` is not unramified at 2. Correct. Resolved.
+* **R7:** the Review line points to this report; coverage is as stated here.
+
+Outstanding (non-blocking): the R4 one-liner; residual risks exactly as in "Limitations" above. Both reviewed author
+SHAs: `3a4fa3af34ed28b934b7342df6e07e5da0252025` (ACCEPT with minor revisions) and
+`b4520216e5f79cd004305206146b650d58518a49` (ACCEPT).
