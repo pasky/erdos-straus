@@ -13,6 +13,8 @@ STATUS delta: none
 
 # z78 — Masullo GRH announcement: transfer skim
 
+> **Erratum (z111):** The profinite covering hypothesis PC(F,η) of `Z68_PC2.md` §1 is false for every F,η (`notes/z111/BLIND.md` §§1–3, PROVED rel. ET and Mertens). This refutes the hypothesis, not the implication or ES; a version restricted by `y=(log p)^A`, A>1, is untouched.
+
 ## 1. Source, bibliographic facts, and status
 
 - Blog: [“Hurried Announcement: Alessandro Masullo GRH”](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/), published 2026-11-20. The author says Masullo has a *proposed proof* of GRH; Brian Conrad has been looking closely for months and extensive feedback is being incorporated; “so far looking good”; draft released ahead of the hoped-for year of polishing and wider checking, with a request for others to check/formalize/fill gaps. This is an announcement, emphatically not an established theorem.

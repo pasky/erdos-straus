@@ -212,6 +212,7 @@ purpose.
 
 ## 4. Refuted or corrected claims (do not rely on the old versions)
 * **Refuted, or refuted in the checked range:**
+  * **z68 dense profile covering PC(F,η)** (not z84 PC): REFUTED for all F,η, even without bounding periods on profiles (z111, `notes/z111/BLIND.md` §1, PROVED rel. ET and Mertens). This invalidates a proposed sufficient hypothesis, not ES or the bridge implication.
   * Conjecture H₂ (polylog forest witnesses): `H4_NOT_POLYLOG.md`.
   * The (H⁻_𝔉) inequality fails at the checked primes with R_𝔉 = 0 < M_𝔉. M_𝔉 > 0 was replayed through the 10¹²-range
     scans, and zeros were found up to 10¹⁵. So any true version needs a large p₀, but the eventual statement is **not**
