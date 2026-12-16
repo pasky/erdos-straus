@@ -3,8 +3,8 @@
 ## §0
 
 Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
-Result (payment): In the real quadratic orders of §11, a pair of additively indecomposable mixed factors of `1+pλ` with the stated scalar condition forces a Type II solution; even a single sufficiently small mixed divisor suffices.
-Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–12 elementary); CONDITIONAL illustration in §13 on the unverified EMW inputs to DRIFT §9; Assessment on the missing descent.
+Result (payment): A positive window with `k=4x−p | u+v`, coprime u,v and `uv|x²` descends to an ordinary Type II solution if `x·gcd(uv,x)/(uv)>p/4` (§14). The launch need not itself be paid or bounded. Real-order payment criteria in §§11–12.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–12,14 elementary); CONDITIONAL illustration in §13 on the unverified EMW inputs to DRIFT §9; Assessment on the missing descent.
 Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
@@ -457,3 +457,56 @@ Thus to force an ordinary solution it would suffice to find *one* mixed divisor 
 Consequently whenever `n→∞` with `log(emC)=o(log n)`, simple prime factors of n contribute at least `((5−√10)/9−o(1))log n`. They can be taken private to that coordinate of the triple `(h,b,f)`: h is coprime to b and f, and `gcd(b,f)|m`. In a primitive label from §9 one even has `gcd(h,t)|(p−1)` by `Ct=pf+b`; hence if also `log p=o(log h)` then the simple primes of h outside `petbf` still have that lower bound. In particular these excursions cannot supply radical linkage to `Y=eft` away from the parameters.
 
 This implication does not select a paid minimum. On the `1129` orbit of §10, on **both** parities, all three coordinates tend to infinity on either tail (use the recurrence for h and `h²<4ebf, b+f=mh`), while `e,m,C` on each are fixed. Thus even the simultaneous conditional bounds apply arbitrarily far out on walks with neither parity paying. Likewise translating by λ does not vary D in §12. In the opposite direction the reduced height satisfies `h²≤em² C/R` by (10), so the small-coefficient hypothesis just used on h is unavailable at an unbounded sequence of minima. No assertion about other payments at the same prime, or failure of stronger conditional arguments, is intended.
+
+## 14. Descent from a doubled exponent budget
+
+Here is a direct way to use the scalar idea with **no** parity restriction on the excess factors. It gives a price test before reducing, even for arbitrarily large launches. Use the positive Type II signed multiplier `u/v` of [z81 CAP_ZERO §1](../z81/CAP_ZERO.md) with `δ_p=0`. The ordinary test is `uv|x` and `k|u+v` with k as in §1. We now allow **twice the available valuation at each prime of x**. This is not a fixed additive cap.
+
+**Theorem.** Let `p≡1 mod 4` be prime and take positive integers `x,u,v` with
+
+```
+   k=4x−p>0,     gcd(u,v)=1,     k|u+v,     uv|x².
+   ρ=uv/gcd(uv,x),          H=x/ρ.
+```
+
+If `H>p/4` there is an ordinary Type II solution **at H**. More precisely write
+
+```
+   q=u/gcd(u,x),    r=v/gcd(v,x),    a=u/q²,    c=v/r²,
+   J=H/(ac),        F=(u+v)/k.
+```
+
+Then all these numbers are positive integers and `4H−p=(a+c)/F` under that hypothesis. Thus the solution is `(H,pJFa,pJFc)`. Conversely every paid label supplies such a launch; also, for this descent `H>p/4` is necessary for any point of its orbit to pay by `uv|x`.
+
+**Proof.** At `ℓ|u` let `s=v_ℓ(u), t=v_ℓ(x)`. Then `s≤2t` and `v_ℓ(q)=max(0,s−t)`. Hence `q²|u` and `aq|x` with equality in valuation if `ℓ|q`. Likewise on the disjoint support of v. Thus `ρ=qr`, `x=acJqr`, `gcd(aq,cr)=gcd(J,qr)=1`. We have
+
+```
+    pF=4acJF q r−a q²−c r².                                          (16)
+```
+
+With all other parameters fixed use either reflection
+
+```
+    q ↦ 4cJF r−q,       r ↦ 4aJF q−r.
+```
+
+These preserve (16) and positivity, by the root products `(pF+c r²)/a` and `(pF+a q²)/c`. The two coprimalities remain true by reduction modulo `cr` and J, or `aq` and J. So at each step `x=Hqr, u=a q², v=c r²` still give a launch with the same H: for example `gcd(u,x)=a q gcd(q,cJr)=a q`. Payment by `uv|x` is now exactly `qr=1`. This already proves necessity within the orbit.
+
+Decrease the positive integer `qr` as long as possible. At a stop, writing `s=q/r`, we have
+
+```
+   1/(2aJF) ≤ s ≤ 2cJF,
+   p/(Hqr) = 4−s/(cJF)−1/(aJF s) ≥ 2−1/(2HJF²).
+```
+
+The concave expression has equal values at the endpoints. Hence `qr≥2` would give `4H≤p+1/(JF²)≤p+1`, impossible since `4H≥p+3`. This proves the claimed identity and integrality with no need to run the reflections. Conversely a paid label gives `uv|x` on dividing its b,t by their gcd, which is coprime to k since `p∤x` at payment. ∎
+
+**Rational form.** For `p∤x` it suffices to find positive integers y,z such that
+
+```
+    (4x−p)/x² = 1/y + 1/z,            gcd(x,y,z) > p/4.               (17)
+```
+
+Indeed write `(y,z)=s(u,v)` with u,v coprime. Then `k s u v=x²(u+v)`, so `uv|x²` and `k|u+v` since `gcd(k,x)=1`. As `s=x²F/(uv)` and `gcd(F,uv)=1`, `gcd(x,y,z)=gcd(x,s)=H` by the same valuation calculation. Conversely the launch gives the indicated y,z by that formula. This moves the demand for exact integrality to a common divisor, not a continuity argument near rational triples.
+
+**Checks and scope.** At `3361`, a reverse reflection from a known hit gives `x=84150, u=5, v=333234, k=333239`. Then `ρ=99, H=850`, and `(a,c,J,F)=(5,34,5,1)` gives `(850,25p,170p)`. In contrast `p=97,x=30,u=1,v=45` gives `k=23,ρ=3,H=10`; no ordinary payment by this orbit test, although ES holds at 97. The examples replay by substitution. F1–F4: the launch itself requires a nonresidue by the sign argument of §1 for p-unit x; the coefficient four in (16) is used literally, and the theorem neither predicts launches at composite zeros nor fixes a support, star or level. Even a launch of unlimited height that meets the price forces the small exact identity at H. I do not have a way to force such a launch at a prescribed prime.
