@@ -169,3 +169,59 @@ Replay: `chk.py` in `D/FREY2-scratch/` (sympy, under 1 s) checks:
 
 The note has no computational component of its own, so there is nothing same-engine to compare. The note was not
 formalized in Lean, and the dependent z84/z110 lemmas were not re-audited.
+
+## Addendum — final pin `b4520216e5f79cd004305206146b650d58518a49` (00:55 UTC Dec 16)
+
+I rechecked the full diff `3a4fa3af…..b4520216…` (one commit, one file, +12/−10 lines in `notes/z111/FREY.md`). Nothing
+outside the hunks below changed.
+
+**Final verdict: ACCEPT** (scope as in the main verdict: each fixed ordinary n>2, every signed U-model, hence U, IE₁⁻ and
+IE₁ prove FLT_n; PROVED rel. the now fully listed ordinary inputs and the reviewed z84/z110 U-lemmas; a transfer, not a
+new proof of FLT; no ES content).
+
+**How each revision was addressed:**
+* **R1 resolved.** The §0 Label now reads "PROVED rel. … strong Serre modularity, modular rank-zero finiteness and
+  ordinary FLT (or Mazur–Kenku). This is a transfer to U, **not** a claim of a new proof of ordinary FLT". The Inputs
+  paragraph now names:
+  * Khare–Wintenberger, Kisin, and Ribet/Edixhoven/Diamond;
+  * Gross–Zagier, Kolyvagin–Logachev, BFH or Murty–Murty, and Shimura algebraicity;
+  * Wiles and Taylor–Wiles;
+  * Zariski–Nagata purity and the modular interpretation of X₀(l).
+
+  The STATUS delta carries the same inputs.
+* **R2 resolved.** The STATUS delta cites z84 LLL and z110 UNITS. The Inputs paragraph already cited BRAUER §1.
+* **R3.** Triage is now "RECORD (repository comparison in logic only; no external priority check)". This is acceptable.
+  The director decides placement. The priority check is still owed before any external use, and the note says so.
+* **R4 resolved.**
+  * The §0 π₁ wording is now an isomorphism statement.
+  * §3 states that the Nullstellensatz difference lies in the homogeneous ideal of D.
+  * §6 says the 2-adic computation is done on the actual twisted curve, because A≡−1 (4).
+  * The optional l=11 remark was not adopted. That is harmless.
+
+**The new mathematics, checked:**
+1. **§3, rationality of the line-bundle identities.** If L is trivial over a field extension, then H⁰(L) commutes with
+   flat base change, so a nowhere-vanishing section exists over ℚ. ✓
+2. **§6, opening.** If one entry specializes to 0 in ℤ_v, the specialized Bézout rows make the other two v-adic units.
+   The kernel of R→ℤ_v (∩v^kR) is prime but need not be maximal. Both statements are correct, and neither changes the
+   argument. ✓
+3. **§6, the Mazur–Kenku exit.**
+   * Once t=−B/A∈ℚ (from (3)), the substitution X=Ax shows that E is the quadratic twist by A∈K of the Legendre curve
+     E_t/ℚ. Here t≠0,1 because B≠0 and A+B≠0.
+   * Twisting multiplies the Galois action by ±1, so the invariant line in E[l] is an invariant line in E_t[l] over K.
+   * E_t[l](K̄)=E_t[l](ℚ̄), and G_K→G_ℚ is surjective, so the line is G_ℚ-stable. This gives a rational l-isogeny.
+   * E_t has full rational 2-torsion. Combined with the l-isogeny this gives a rational cyclic 2l-isogeny, since l is
+     odd.
+   * For l≥17, 2l≥34 is even and lies in neither Kenku's list {≤19, 21, 25, 27, 37, 43, 67, 163} nor any other.
+     Contradiction. ✓
+
+   This exit avoids FLT over ℚ in the reducible branch. It still uses (3), and strong Serre in the irreducible branch.
+   Both exits are correctly marked as alternatives.
+
+**Remaining issues (none blocking):**
+* The literature priority check is still owed, as the note states.
+* The z84/z110 U-lemmas were not re-audited here; I relied on their earlier reviews.
+* I checked the classical inputs against my knowledge of their published statements only, without consulting the
+  literature.
+* There is no Lean formalization.
+
+My earlier step-by-step audit of the unchanged §§1–2, §4, §5 and §7 carries over verbatim.
