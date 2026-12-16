@@ -3,7 +3,8 @@
 ## §0
 
 Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
-Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–10 elementary); Assessment on the missing descent.
+Result (payment): In the real quadratic orders of §11, a pair of additively indecomposable mixed factors of `1+pλ` with the stated scalar condition forces a Type II solution; even a single sufficiently small mixed divisor suffices.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–11 elementary); Assessment on the missing descent.
 Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
@@ -337,3 +338,66 @@ Here `C=50444, C*=1159, g=1`; the complementary level satisfies (11). The last s
 Neither integrality of m nor even the first congruence in (11) suffices on this orbit test. The reviewer's input `p=1129, e=m=3, (b,f,h,t)=(11,4,5,9)` has `C=503≡−1 mod 12, g=3`; the adjacent normalized tuple `(3,9,4,33)` has `C*=308`. Both heights meet the first inequality of (10), hence are the two minima by the neighbor formulas; neither pays. This is not a failure of ES at 1129.
 
 The missing step is to force an orbit satisfying a paid minimum criterion, not merely a large input for the affine recurrence. In particular `m` integral on a primitive launch is equivalent to `h|k+1` (use `k f=b+t h²`, `(k,h)=1` by `(b,h)=1`). Thus the launch itself still ties a root of `−b/t mod k` to a divisor of `k+1` when t is a unit. The inverse levels and both parity minima depend on this same launch. No inference from local solvability of a Pell equation is made. The checks are by the displayed integer substitutions; F1–F4 are as in §4 with the same Type II target.
+
+## 11. Forcing a payment by additive indecomposability
+
+The aim here is to lose the vertical size of the Pell labels altogether. Two **additive** atoms in the right multiplicative factorization suffice, even when **neither** can be made into a root-one factor by the period shifts. The integer p is still prescribed. No prime ideal theorem in the varying order is assumed.
+
+Take `e≥1, m≥2` and work in the order `O=ℤ[ω]`, not necessarily maximal, where
+
+```
+  ω²−4emω+4e=0,    λ=mω−1,    T=4em²−2,    λ²−Tλ+1=0.
+```
+
+Indeed `(em−1)² < e(em²−1) < (em)²`. Write `ω₋<ω₊` for the two real roots; `0<ω₋<1` and `4em−1<ω₊<4em`. The open mixed cone consists of elements positive at the small embedding and negative at the large one. Its integral elements are `h−bω` with `h>0` and `1/ω₊ < b/h < 1/ω₋`, so `b,f=mh−b` are positive (`1/ω₋+1/ω₊=m`). A cone element is an **atom** here if it is not a sum of two integral cone elements. This says nothing a priori about irreducibility as a ring element. The totally positive unit λ and its inverse preserve the cone and its atoms.
+
+**Theorem.** Either of these hypotheses suffices for Type II at p:
+
+1. `1+pλ` has a mixed divisor in O of absolute norm `<8em−4e−4`.
+2. `1+pλ=gηξ`, where `η,ξ` are atoms, g is a positive integer and `4g|m²`.
+
+The second hypothesis allows an arbitrary power of λ absorbed into either atom. Here **nonbasic** means not of the form `λ^i(1−bω)`, `i∈ℤ, 1≤b<m`; no claim that λ generates all units is needed. In the case in which both atoms are nonbasic, existence over the parameters in 2 is equivalent to existence of a paid label (1) with level E whose squarefree part (kernel, not radical) divides `P=(p−1)/4`. Thus this case has an additional price; the theorem does **not** show that arbitrary primes satisfy either hypothesis.
+
+**Factorization and period.** A mixed divisor and the complementary quotient are both in the mixed cone. The factorization
+
+```
+  1+pλ=(h−bω)(z−tω)
+```
+
+is equivalent to a label with `b+f=mh` and `z=(k+1)/h` integral. Indeed compare the two coordinates to get `h z=1−p+4ebt` and `b z+h t=m(hz−1)`. Then `fz=m+ht` gives `kf=b+t h²`; conversely substitute (1). The factors have negative norms `−C` and `−(4emt z−z²−4et²)` as in (8)–(9). For the converse, negative norm and positive constant coefficient put both in the required cone (use `w=4em t−z` and `C|Δ` for a primitive label, or directly multiply the norms). If the first factor has nontrivial content, divide by it and put it into the second factor to normalize. In particular with primitive first factor in §9, `g=gcd(z,t)` divides m by `fz=m+ht`. Multiplication of the first factor by λ gives exactly (12) in the `(h,b)` coordinates.
+
+**All the atoms.** Up to powers of λ they are
+
+```
+  1−bω    (1≤b<m),        a−ω    (2≤a≤4em−2).                       (13)
+```
+
+All are in the cone and are atoms because one positive integral coefficient is 1. To prove exhaustion choose the representative with smallest h in its unit-power orbit. As in (12), multiplying by λ or its inverse gives constant coefficient `4em b−h` or `4em f−h`, so `h≤2em min(b,f)`. If `h≥2` and `b,f≥h`, split b as a sum of h integers in `[1,m−1]`, giving a decomposition. If `2≤b<h`, split h as a sum of b integers in `[1,4em−1]`, also a decomposition. For `2≤f<h` use the additive cone involution `η↦−λ conjugate(η)` interchanging b,f at fixed h. In the remaining cases `b=1` gives the second type or `f=1` gives it after multiplication by `λ⁻¹` (constant coefficient `4em−h`). This proves (13).
+
+The lists are disjoint up to powers of λ: the constant coefficient changes only by a sign modulo `4em`, by (12). The least possible absolute norm of an atom is `4e(m−1)−1`, attained at the end of the first list. On the second list the absolute norm `a(4em−a)−4e` is at least `8em−4e−4`. Every cone element splits into atoms by descent on its positive constant coefficient, and a sum of two has square root of absolute norm at least the sum of those two square roots by the two embeddings and AM–GM. Hence every nonatom has absolute norm at least `4(4e(m−1)−1)≥8em−4e−4`. A divisor under hypothesis 1 must therefore be of the first type up to a unit power. This pays by the factorization identity: the constant coefficient 1 is the desired `h=1`. This argument also handles either basic atom in hypothesis 2 with no scalar restriction.
+
+**Crossing from two nonbasic atoms.** Suppose then that
+
+```
+  1+pλ = g λ^i (a−ω)(b−ω),      2≤a,b≤4em−2.
+```
+
+The scalar divides m and `p−1` by coefficient comparison and `p∤g` (g divides `1−p` and `mp`). Set `L=m/g`. In the rational basis `1,λ`, the coefficients of `g(a−ω)(b−ω)` are
+
+```
+   (mab−a−b)/L,          (4em−a−b)/L.
+```
+
+The first exceeds 1, the second is greater than `−4eg`. This forces `i=1`: for `i≤0` the constant coefficient of `λ^(−i)(1+pλ)` is at most 1; for `i≥2` its λ-coefficient is at most `−T−p < −4eg`. Both bounds follow by `λ²=Tλ−1`: the λ-coefficients of positive powers begin 1,T and strictly increase by the recurrence, the constant coefficients are the negatives of the previous λ-coefficients, and conjugation negates the λ-coefficient.
+
+Thus the displayed pair is `p+T,−1`. Put `u=4em−a, v=4em−b, Q=4eg−1`. Substitution gives
+
+```
+   u+v=LQ,             p+Q=g u v.                                   (14)
+```
+
+If `4|g`, take `(E,B,D,F)=(g/4,u,v,L)` in the paid equation `4E B D F=pF+B+D`. Otherwise `4g|m²` implies L even. The product `g u v` is divisible by 4 and `u+v` is even, so u,v are both even. Now take `(E,B,D,F)=(g,u/2,v/2,L/2)`. This gives the ordinary Type II triple `(EBD,pEDF,pEBF)` in both cases. This last step is specific to four; one cannot infer an all-even triple or payment at eight.
+
+**Converse on this branch.** In both cases the squarefree part of E divides `P=EBD−eg`. Conversely let a paid tuple have `E=g d²`, g squarefree dividing P. Put `Q=4EBD−p=(B+D)/F`, `e=(Q+1)/(4g)`, `m=2dgF`, `u=2dB, v=2dD`. Then e is integral, `4g|m²`, and (14) holds. Reversing the calculation with `a=v+L,b=u+L` gives the two nonbasic atoms; their parameters are in the required range since `u,v≥2`. Thus the nonbasic exit has exactly the asserted scope. At `3361` take `e=2,m=10,g=5,a=70,b=12`; the two coefficients are `4159,−1` with `T=798`, giving `Q=39, (u,v)=(10,68)` and `(850,170p,25p)`. Requiring `4|m` instead of `4g|m²` would unnecessarily exclude this representation. The pairing does not contradict the fixed `e=1` failures; its output level can differ from its input e.
+
+**Unresolved supply.** A norm divisor of `Δ=Norm(1+pλ)` is not itself a mixed divisor in O, much less an additive atom. The ordinary signs, primitivity, order and heights matter. In particular the real-order step does not turn quadratic splitting of some prime into a prescribed factorization. The examples and coefficient checks above are exact substitutions, not a census.
