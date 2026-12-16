@@ -19,6 +19,26 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 03:06 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | stable pin: model-5 character check, transfer order | verdicts unchanged; superseded |
 | 03:17 | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | §7 only: AXIS pointer, G10 addendum as lead | verdicts unchanged; G10 addendum Assessment-level (quick check consistent) |
 
+## Final verdict on the final author SHA `fb0006bbcb3179caeffc7ea1675966a129fcbb49` (GHOST.done 03:28 UTC)
+
+Diff `0421c518d..fb0006bbc` touches only `notes/z111/GHOST.md` (+902); `git diff --check` clean (re-run by me). Every pin above was read; the final note's model text equals `fa0f5710d` (only §7 changed afterwards).
+
+| model | content (scope per note §0) | GHOST2 verdict | depth of my coverage |
+|---|---|---|---|
+| 1 (§§1–6) | signed IOpen + Bézout + positive Gram LLL in every fixed rank; prime P≡1 at every ordinary modulus, no (G) of any size, no ES, no root of a fixed rational nonsquare; fails (Sep) | **ACCEPT** (PROVED rel. inputs) | full: §§1–2 and §6 re-derived independently, §§3–5 read in full with spot re-derivations |
+| 2 (§§8–14) | adds (Sep) and DL via rational marks `e_p`, `e_*`; (G) killed by a Brauer–Manin-type argument; fails Π⁺ and the elliptic window | **ACCEPT** (superseded in STATUS by model 3) | §§8.1, 10.3, 11.1, 12.2–12.3, 13, 14 re-derived; §§9–10.2, 12 protection spot-checked |
+| 3 (§§15–17) | IOpen + Bézout + (Sep) + DL⁺ + all fixed-rank Gram LLL via algebraic local marks; same failures at P; fails the elliptic window (not U); also Farey/Th(n)/binary reduction via z82 §2 | **ACCEPT** (PROVED rel. inputs incl. Kneser–Bruhat–Tits, Hensel, Hilbert reciprocity); this is the only STATUS candidate | §15 independently re-derived; §§16–17 checked; bookkeeping (§§9–12,16.1) spot-checked only |
+| 4a/4b (§§18–22) | model 3 plus fixed abelian height windows (4a even a Fermat-cubic point; 4b only A with A(ℚ) dense); both fail moving PW at d=P²−1 | ACCEPT at spot-check depth; **not for STATUS** | (A)/π₁, cohomology, units, §20 archimedean bound, §22 checked; changed-invariant re-reading of §§8–17 not replayed |
+| 5 (§§23–29) | end extension of a nonstandard true-arithmetic B; model-3 tests plus PW for all nonscalar radicands and scalar `d₀c²`, `c|L₀`; fails at `d=2q²` and the elliptic window | ACCEPT at design level; **not for STATUS** | obstruction (§27), (8)/Lemma 1.2 transfer, twisting, LLL slack, Pell towers, §28 checked; §§23.1–23.2 many-sorted and adelic-genericity machinery read only |
+
+**Why this is not ES, IE₁ or U.** Every model fails a U-theorem (models 1: (Sep); 1–2: Π⁺ of §15; 2–5: elliptic window of `IE1_UNITS` §7; 2–4: supplied-unit PW (§22); 5: PW at `d=2q²`). The failures at P concern one nonstandard prime in a weak-theory model; nothing about ES in ℕ. At P, `−1, 2, −2` are nonsquares, so (E) fails: the obstruction to (G) is positivity (model 1) or one global Brauer class (models 2–5), not RISE Thm 2.1(c).
+
+**STATUS placement (for the export).** One row only, replacing the simple "IOpen + Bézout does not prove ES" clause of STATUS §1E (`LOGIC_BEZOUT.md`), stating model 3, and keeping `LOGIC_BEZOUT_NORM_COLLECTION.md` separate. Say explicitly that `T_Π` (`IE1_DECIDER` §§6–8) already has IOpen+Bézout+(Sep)+DL(+Lag, Dirichlet, PW, Farey) ⊬ ES but fails rank-four LLL (z84 §9), so the new content is that **fixed-rank Gram LLL in every rank is compatible with (Sep)+DL⁺ and ¬Γ′**. It sits next to the z84 row "Rank-four LLL excludes three power cuts". Label: PROVED rel. inputs, internal cross-review only (GHOST, GHOST2, focused GHOST3 on §§8–12/16–17); "cross-review owed" on the full invariant-maintenance bookkeeping if the export wants a two-review standard for a RECORD.
+
+**Outstanding (non-blocking).** No open GHOST2 request. Limitations: (i) the marked-point bookkeeping of §§9–12,16.1 was spot-checked, not replayed line by line by me; (ii) models 4–5 at spot/design level only; (iii) the §7 G10 addendum is an Assessment-level lead (my quick sketch check consistent), not reviewed to PROVED.
+
+**Leads inventory (GHOST.leads vs final §7 and later sections).** G1 → §7 residual-place diagonal; G1a → §6 positivity; G1b → §7 affine iterations (lemma re-derived, OK); G2 → §7 true-arithmetic host; G3 → §7 real quadratic order (unverified); G4 → §7 retired; G5–G9b → §7 construction leads and §§1–29; G10 and its addendum → §7. Nothing in the public leads is missing from the note.
+
 ## R1 `d775e5227…` — what was checked
 
 **Claim.** A countable signed `IOpen` Bézout DOR `R=e⁻¹ℤ ⊂ D` with Gram LLL (δ=3/4, size-reduced) for every positive definite integral Gram in every fixed rank, and an infinite prime P, `P≡1` mod every ordinary m, with no (G) of any size and no ES triple. Not U ((Sep) fails at `P−1`), no `IE₁` decision. Label PROVED rel. standard inputs.
@@ -31,7 +51,7 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 5. §6 positivity: the sector `d,t,u>0` is clopen in the `P>0` component (`4tu=P+d>0`; `d=0 ⇒ r²+t=0`); at e: `d=4tu−1≡3 (4)`, `(t/d)=1` by reciprocity, `(−t/d)=−1`. Replayed by brute force for `t,u<120` (14161 coprime cases, no −t square mod d; `RGHOST2-scratch/g1.py`). ES: each `x>P/4` in the positive sector, so positivity propagates; `4/1` is not a sum of three unit fractions. (Sep) failure at `h=P−1`, `(p,q)=(2,3)`: one of `e(a),e(b)` is 0, contradicting a row. No root of 2, −1, −2 mod P by geometric integrality of the P-fibre. Correct.
 6. §§3–5 (stabilization, saturation, row/floor/deformation/frame, return to Bézout): read in full; deformation multiplicity `min(ord_e b_k+k)`, Mittag-Leffler choice of tangent vectors, content-ideal argument of §4.2, frame order via `a^j b^i ∉ ℚ` (torsion Pic trivial on saturated base). No gap found at the level of detail given; exposition is very compressed (see open items).
 
-## Open items (R1)
+## Open items (R1) — all resolved in R1a
 * **G2-1 (must, exposition/logic).** §2.1's justification that `gw ∈ G(L)·w₀` is a non sequitur (geometric orbit ≠ real orbit; e.g. a det-5 binary form with `e(S)` negative definite). The correct argument is the Geometry/path argument of §4.3; it must be stated as a hypothesis-explicit lemma in §2.1.
 * **G2-2 (should).** `H` is forced connected under the hypotheses (lift of `1_Q` is bounded, stabilizer `ZH°Z⁻¹`); the disconnected-H machinery is vacuous; add as remark.
 * **G2-3 (should).** Fix weight/QR conventions; cite Levi-semistability of the leading component (Kempf/Hesselink/Kirwan/Ness); note `⟨λ,ker χ⟩=0` and the split one-dimensional torus `M/(ker χ)°`.
@@ -73,4 +93,4 @@ New mathematics checked: (i) all five models satisfy full Farey/Th(n)/proper bin
 Two §7 bullets; model text unchanged. G10 addendum (in a U end extension of true B, for nonscalar Pell γ of d=2 some `γ²ε^{−2r}` is infinitely divisible in G) re-derived in sketch: PW at `d=2H²`, `H=Y_{l!}` gives `θ²≡ε^{2r(θ)} (mod H)`; with `γ=ε^{a_n}β_n^n`, strong divisibility of ordinates forces `n|2(r−a_n)`. Consistent; Assessment-level only, correctly marked not for promotion.
 
 ## Independent vs same-engine coverage
-All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
+All checks are by hand from the note text and standard theorems, independently of the author's reasoning and of the other reviews (none read). Computations: (1) my own brute-force replay of the n=1 Jacobi exclusion (`t,u<120`, 14161 coprime cases, none with −t a square mod `4tu−1`; script in the campaign scratch `RGHOST2-scratch/g1.py`, not committed); (2) re-run of the author's pointer `scripts/z83_ie1_mixed.py` (same engine as the author; it checks z83's ordinary DL instance, not a GHOST model). The constructions are noncomputational; no Lean, no numerical certificate of any model.
