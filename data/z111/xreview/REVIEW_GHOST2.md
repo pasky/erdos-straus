@@ -9,6 +9,7 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 |---|---|---|---|
 | 01:29 | `d775e5227da7b0539a083ae62b946707cd9add74` | §§0–6 (first pin) | REVISE (minor/exposition); superseded |
 | 01:48 | `268587f9b8e6bbb74105e754e2e3daca9a1d5178` | §§0–7 (R1a, same theorem) | **ACCEPT** §§0–6 (PROVED rel. inputs); §7 leads Assessment |
+| 01:56 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | §§8–14 second model (+(Sep), DL) | REVISE (scope G2-6; proof-detail G2-7, G2-8); no fatal gap found |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -31,6 +32,13 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 
 ## R1a `268587f9b…`
 Full diff vs `d775e5227` checked. G2-1 (real orbit now via Geometry path, explicit hypothesis), G2-2 (H=H°), G2-3(a,b), G2-4 ((E) fails, M fails, STATUS delta replaces the §1E IOpen+Bézout clause, triage RECORD), G2-5 (§7 leads) resolved. Residual nits: the redundant old sentence "g w is in the orbit over L" in §2.1; G2-3(c) implicit. §7 affine lemma re-derived (OK; the degree offset depends on the fixed independent list, not on N).
+
+## R2 `dc0ddc1c1…` — second model (§§8–14)
+**Claim.** Marks `e_p` (each ordinary p) and `e_*`, `R={a: e_p(a)∈ℤ_(p) ∀p}`; adds global (Sep) and all DL to model 1's lattice closure; (G) excluded by a Brauer–Manin-type argument: the (G) quaternion `C=(−t,−Pd)` is unramified on `W=X[1/P]`, all μ₂-classes on W have the same evaluation at all marks (§13.1, from (A): `π₁(D̄)=1, H²(D̄,ℤ/m)=0`, and generation of `H²(W̄,ℤ/2)` by deformation cups `(P,t)`), C is split at every finite p (evaluated at `e_p`, p-integral witnesses) and nonsplit at ∞ (at `e_*`, positivity) — contradicting Hilbert reciprocity. Not U: elliptic window of z78 IE1_UNITS §7 fails (field points constant).
+
+**Re-derived independently:** §8.1 (DOR, R/mR=ℤ/m, Bézout transfer with CRT rational patch, floor correction, `C∈SL_r(ℚ)` fix of `e_p(T)`); §13.2 local Hilbert symbols at odd p, at 2 and at ∞; §13.1 HS/Gysin computation incl. Steinberg `(P,t)=(P,−c)`; §10.3 Gysin/Künneth/residue argument for (3); §11.1 central-lift obstruction via (2) and Hasse + Kneser–Bruhat–Tits at every mark; §12.3 escape by an ordinary prime p (correct and neat); §14 constancy of E-points and primitive rows. Read but only spot-checked: §§9–10.2 jets/uniform order bounds, §12 protection and the two-step detachment.
+
+**Open (R2):** G2-6 (must, scope: `T_Π` of `IE1_DECIDER` §§6–8 already has IOpen+Bézout+(Sep)+DL+… ⊬ ES; new content is simultaneous Gram LLL); G2-7 (inventory lemma for geometric units behind the zero-winding condition); G2-8 (state the DVR-at-marks lemma with hypotheses; protection only in the next completion after §11). Plus one-sentence note that Brauer evaluation is independent of the μ₂-lift.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
