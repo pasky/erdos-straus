@@ -1,13 +1,50 @@
 # REVIEW_JETS2 — independent hostile audit of z111 `JETS.md` (rank-one Chabauty without transversality)
 
-Reviewer: JETS2 (Claude, cross-lab to the Astra author). Date: 2026-12-16, 03:26–03:45 UTC.
-Reviewed pin: **`a2fd6c3d920c3c0688024e760f65ba1867ce69a9`** (`notes/z111/JETS.md`, campaign/z111-jets). The only change from
+Reviewer: JETS2 (Claude, cross-lab to the Astra author). Date: 2026-12-16, 03:26–03:35 UTC first pass; 03:41–03:45 UTC final re-check.
+Final reviewed pin: **`47dead0d35baa577568cc9a76b15b8f91693bc8a`**; first-pass pin: **`a2fd6c3d920c3c0688024e760f65ba1867ce69a9`** (`notes/z111/JETS.md`, campaign/z111-jets). The only change from
 `eada4cc901e17d79ecf44db89f000864f2f032cd` is the Review pointer line, so the verdict covers both pins.
 Explicit added inputs, used but not re-audited: `CHAB.md` §§1–3 at `50522587f610dd5beac4501ca584c3b22010e6e7` and `FREY.md` §§1–3
 at `b4520216e5f79cd004305206146b650d58518a49`; z83 `IE1_DECIDER.md` §§4 and 10 (Wilmers' `LE₁` and the `∀E₁` conservation) as
 quoted there. I did not read other reviews or suspended work.
 
-## Verdict
+## Final revision (03:41–03:45 UTC): `47dead0d35baa577568cc9a76b15b8f91693bc8a`
+
+**Final verdict: ACCEPT** for the final author SHA **`47dead0d35baa577568cc9a76b15b8f91693bc8a`**. The scope is unchanged from the
+first-pass verdict below: PROVED rel. CHAB §§1–3, FREY §§1–3 and z83 §§4,10, internal only, with no ES/IE₁ claim and no claim
+that `X(K)=X(ℚ)`. This was a paper-only re-check: I read the full diff `a2fd6c3d9..47dead0d3`, a single commit touching only
+`notes/z111/JETS.md` (8 lines changed). It contains no new mathematics and leaves no blocking issue.
+
+How each recommended edit was handled:
+* **R1, done.** The transverse remark now reads "Separately, at transverse candidates CHAB §4 gives at most one". It is
+  explicitly outside the theorem, which still depends only on CHAB §§1–3.
+* **R2, done.** The Label line now reads "`FREY.md` §§1–3, `CHAB.md` §§1–3 (pin below)".
+* **R3, done.** §0 now states rank exactly one, a prime of good reduction for the Jacobian satisfying CHAB §1's embedding
+  conditions, and finite p-primary Sha.
+* **R4, done.** The note now gives `dV⊆pV ⇒ p|d` (via `pV∩R=pR`) and states that `d/p` is a positive divisor of m. Correct.
+* **R5, done.** The graded argument now works with `gr_J=O[U₁,U₂]` for the section `(P,P)`. If the quotient were outside `J³`,
+  its lowest nonzero homogeneous piece (degree ≤2), multiplied by `U₁−U₂`, would stay nonzero in degree ≤3. That contradicts the
+  error lying in `J⁴`. This holds because `O[U₁,U₂]` is a domain, and it needs no completion. Correct.
+* **R6, done.** The note now says the linear scalar need not be a p-unit and that §1 uses only additivity. The transfer now
+  names "the signed coding there".
+
+**CHAB scope update `50522587…` → `a13ad8822fb5305e77537680db23fb71020cde0b`.** The CHAB diff is scope and wording only (6 lines):
+* It adds a Leopoldt-type caveat for higher rank. This does not affect rank one, where a single nonzero logarithm is
+  automatic.
+* The integral forms for `[p]` are now required to have "no common zero on `A_ℚ`". This is exactly what JETS's FREY §3 height
+  use needs.
+* It adds the remark that `rank+dim_a X≤g` under (1).
+* It adds a Limit noting that Ω contains local prime-to-p torsion. This agrees with JETS's own disclaimer that the finite set is
+  not identified with `X(ℚ)`.
+* The Triage changed.
+
+None of this alters CHAB (2), (3), the §3 direction claim, or §4 as used by JETS, so JETS's citation of both CHAB pins is
+accurate. CHAB.md is not in the JETS tree at `47dead0d3`; it is referenced by pin only, which is fine for export provided both
+reviewed pins travel together.
+
+What remains outstanding is not a defect: CHAB §§1–3 and FREY §§1–3 were not re-audited here, as instructed, and there is no
+Lean formalisation or priority check.
+
+## Verdict (first pass, on `a2fd6c3d…`)
 
 **ACCEPT** at the stated scope, PROVED rel. CHAB §§1–3, FREY §§1–3 (the height bound (2) with `T=0`, and Selmer through CHAB),
 z83 §§4,10 and classical geometry. This is internal review only, not a referee. Recommended edits R1–R6 below are non-blocking:
