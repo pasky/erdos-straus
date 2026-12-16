@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: From a split starting label, moves retaining one integral coordinate at a time reach a common prime window for any finite list of eligible factor pairs, but with uncontrolled roots.
-Label: PROVED (relative to primes in ray classes, §2); Assessment on the missing descent.
-Scope: Ordinary primes p ≡ 1 mod 4, unrestricted-height auxiliary labels for Type II at numerator four. The required root is 1, not established here. No proof or disproof of ordinary ES.
+Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap); Assessment on the missing descent.
+Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
 STATUS delta: none
@@ -98,3 +98,80 @@ These six substitutions in (1), and the sequence `Y,x,ray,x,ray` of retained dat
 |F4 restricted zeros|No assertion of payment at `e=1`, `f=1` (the star line), `b=1`, or even middle letter. Thus neither the 14 star zeros nor 193,2521,66529 nor the R₈ zeros in `data/z58/screens/` or `FRONTIER.md` §4 contradict the statements. The 3361 example tests a real failure of the fixed field.|
 
 Inputs: [z84 GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§2,4,7,12 for comparison; [LATTICE_MEETING](../../LATTICE_MEETING.md) §§1.1–1.4 for the fixed-field obstruction; [FRONTIER](../../FRONTIER.md) §§2–4,7 for the screens and the distinction from a fixed-level hit. The ray-class prime input is the classical Dirichlet theorem for ray classes in its prime-counting form (equivalently Chebotarev in the ray class field). The proof does not average p, pool factors between unrelated shifts, use a signed ES solution, or infer a point from Brauer nonemptiness. The missing step is the exact moving class at the permitted height (B2), not the quadratic sign or the ability to specify many local conditions (B1/B4). No novelty claim.
+
+## 5. One component — statement and split case
+
+**Theorem.** For a fixed prime `p≡1 mod 4` any two labels (1) with `p∤ebt` are connected by a finite sequence of positive labels in which each step retains x or Y, not necessarily both. No ray moves needed. Internal vertices need not have `p∤ebt`. In particular from a single split launch one can reach every paid label at p, *if there are any*. Theorem and proof are about the unrestricted label graph, not the original integral solution graph, a fixed cap, or a bounded search.
+
+The proof is in two parts: join split labels (even without the p-unit condition); then starting at a general p-unit label, keep x, change h, and resplit at the new Y to a split label. The second part is not an ordinary class-group walk. It changes the quadratic field even if both initial Type II end slices are nonsplit, as can happen at 3361.
+
+**Joining split labels.** Continue §2 in `K=ℚ(√−p)`. For ideals prime to 2 use the ray group `G=Cl₂(K)` modulo `2O`. Two such ideals whose norms agree modulo 4 are in the same class in `G/G²`. Here are details to avoid an extra genus assumption at 2.
+
+Conjugation acts by inversion, since an odd rational norm is 1 mod 2. A 2-torsion class represented by I therefore has `I/Ī=(η)`, with `η≡1 mod 2O` locally. Its norm is 1, so `η=γ/γ̄` by Hilbert 90. The valuation of γ at the prime above 2 is even: `π=1+√−p` has valuation one and
+
+```
+  π/π̄ = ((1−p)/2 + √−p)/((1+p)/2) ≡ √−p ≠ 1 mod 2O,
+```
+
+whereas conjugation is the identity modulo 2 on local units. Divide γ by a rational power of 2 to make it a unit there. The fractional ideal `I/(γ)` is invariant under conjugation and prime to 2; thus it is principal, by pairing conjugate primes and using that the only odd ramified prime ideal is `(√−p)`. So `G[2]` maps to the identity in the ordinary class group. The kernel has order at most two because `(O/2O)×` has order two (ray class exact sequence). Hence `|G/G²|=|G[2]|≤2`. The norm modulo 4 is trivial on ray principal ideals, since elements congruent to 1 mod 2 have norm 1 mod 4. It is nontrivial, e.g. on either ideal of §2 of norm `k≡3 mod 4`. This proves the assertion.
+
+For the two split labels let `c_i=[I_i]⁻¹` with `I_i` as in §2. Choose `r,s∈G` with `rs=c₁, r/s=c₂` (take `s²=c₁/c₂`). Take degree-one prime ideals R,S in these classes over distinct odd rational primes different from p. Then `RS` and `R S̄` have the prescribed classes and the **same squarefree norm** n. For each i, multiplying the corresponding ideal by `I_i` yields a principal ideal with generator congruent to 1 mod 2. Relative to the §2 basis the first column has parity `(1,0)`, Q-value n, and is primitive by squarefreeness. The shears of §2 now reach a common first diagonal n from either label. Resplitting at this common x joins them. This use of two primes matters: a single prime need not be represented by both classes.
+
+## 6. Changing to the split level
+
+Take a label with `p∤ebt`, and put `D=et²`. Then `(k,2etp)=1`. At fixed x replace h by `|r|` with `r≡h mod k`, giving
+
+```
+  f′=(b+t r²)/k,    Y′=etf′,    A′=4Y′−1=(p+4D r²)/k.                (3)
+```
+
+It suffices that e be square modulo A′. Indeed `−p/4 ≡ D r² mod A′`, so we can take a positive root H of `H²≡−p/4 mod A′`. Then `e₀=t₀=1, f₀=Y′, b₀=(pY′+H²)/A′` give a split label retaining Y′. If e is a square this works immediately. Otherwise we force (3) by the **primitive** norm equation
+
+```
+   F(X,Z,r) = k X² − ek Z² + 4D r² = −p,    r ≡ h mod k,             (4)
+   p∤r,     gcd(X,Z)=1.
+```
+
+For then `X²−eZ²=−A′`, Z is a unit modulo A′ and `e≡(X/Z)²`. We use no sign condition on X,Z or r in (4); (3) itself is positive. We prove that (4) has infinitely many solutions. This is a fixed-p auxiliary construction; taking `|r|` large is emphatically not an archimedean descent.
+
+### 6.1 Local points
+
+At each finite prime ℓ require an integral point, X,Z not both zero modulo ℓ, and the indicated conditions at primes of kp. For `ℓ∤2ektp` take `r=0`; at p take `r=1`. In each case `−(p+4D r²)/k` is a unit and is represented by `X²−eZ²` by the nonsingular finite-field norm argument and lifting. At `ℓ|k` use `r=h+k n`; then `A′=A+8D h n+4D k n²`. Since h is a unit there, choose n making `−A′≡1 mod ℓ` and take `Z=0`. At odd `ℓ|et` take `r=h, Z=0`, since `−A≡1 mod ℓ`. At 2 take `r=h`; use `Z=0` when `−A≡1 mod 8`, and `Z=2` when `−A≡5 mod 8` (then e is odd). In either case `−A+e Z²` is a 2-adic unit square. There are real points on either sheet.
+
+### 6.2 Integral approximation with any finite set of these conditions
+
+Here are the global inputs and spinor check in detail. Use Hasse–Minkowski, Witt extension, the classical spinor norm and even Clifford algebra of a ternary space, the reduced norm theorem for quaternion algebras and strong approximation for the simply connected spin group off the real place. Hasse–Minkowski gives a rational vector v of norm `−p` (if the ternary form is isotropic it already represents every rational). For any finite set of required local approximations, choose local rotations `g_ℓ∈SO(F,ℚ_ℓ)` sending v to the target points; take `g_ℓ=1` elsewhere except at any denominators of v where we also choose integral targets. Witt extension suffices, correcting the determinant by a reflection in the perpendicular space.
+
+The stabilizer of v has spinor norm the local norm group from K, modulo squares. In fact the determinant of the binary complement is `det(F)/(−p)=(2ekt)²/p` modulo squares, hence the binary form is a scalar times the norm form of K; products of two reflections give precisely that norm subgroup. Choose a rational scalar ρ matching the spinor norms of all `g_ℓ` **modulo these norm subgroups at every finite place**. At unramified inert primes the condition is valuation parity: multiply together the finitely many requiring odd valuation. Split primes do not matter. At p, if a switch is needed, multiply by a prime `q≡3 mod 4` with `(q/p)=−1`; it is split in K and is not a local norm at p. Finally at 2 one may switch by `−1`: this is a norm at p but not at 2, by the local Hilbert symbols `(-1,-p)_p=1, (-1,-p)_2=−1`. This uses the freedom of real sheet; no norm prescription is imposed at infinity.
+
+There is a rational rotation g of spinor norm ρ modulo squares. Indeed `SO(F)` is the projective multiplicative group of the even Clifford quaternion algebra and the spinor norm is reduced norm modulo squares. The algebra is split over ℝ since F has signature `(2,1)`, so every nonzero rational is a reduced norm (Hasse–Schilling–Maass). Right-multiply each `g_ℓ` by a stabilizer element to arrange that `g_ℓ g⁻¹` lifts to Spin at each required place. Approximation of these lifts acting on `gv` yields an integral point approximating the given points. More explicitly include all primes of denominators of `gv`, or of the bad integral group model, among the finitely many places for this last step; where the old `g_ℓ` was identity its target v is already integral. Elsewhere require the spin elements to preserve the integral lattice. This is strong approximation: Spin is absolutely almost simple simply connected and noncompact over ℝ. Thus we can arrange the local conditions in §6.1 at any finite list including all primes dividing `2ektp`. Global coprimality is still to be proved.
+
+## 7. Removing every common prime in (4)
+
+We give the sieve argument rather than assume purity for an unspecified open surface. The auxiliary lattice and all implied constants can depend on p and the input label. Compare the congruence-orbit argument of [z98 SEVENTEEN §3](../z98/SEVENTEEN.md); here the *prime input stays fixed*, the stabilizer at infinity is compact, and the tail involves a quadratic polynomial rather than a free norm variable.
+
+**Orbit.** Apply §6.2 with all primes dividing `2ektp`, all primes ≤100 and, if necessary, the fixed other bad primes of a spin model. Denote the resulting integral point by w. Take Γ to be the image on its real sheet of the rational spin elements integral in a compact open at the finite places. Use full integral spin groups outside that list, and small enough congruence subgroups on the list to preserve the conditions imposed at w. We can and do take Γ torsion free by a further principal congruence condition on the list. By the arithmetic lattice theorem (Borel–Harish-Chandra) this is a finite-covolume congruence lattice on the hyperbolic plane `F=−p` (one sheet with the metric rescaled to curvature −1). At each remaining ℓ, reduction is onto the finite spin image, by smooth lifting and strong approximation. That image is transitive on vectors of norm `−p` mod ℓ: SO is transitive by Witt, and the binary stabilizer realizes both spinor norm classes by the finite-field norm map. This orbit has size at least `ℓ(ℓ−1)` (a nonsingular ternary form over an odd finite field is a hyperbolic plane plus a line; count the hyperbolic product for each last coordinate). Bad reduction `X=Z=0` occurs at at most two vectors. Thus its proportion is at most `2/(ℓ(ℓ−1))`.
+
+**Uniformity for the small primes.** Count `γw` at hyperbolic distance at most R from w, `T=exp R`. Distinct γ give distinct points because the stabilizer is compact and Γ is torsion free. For Γ or any single coset of the principal kernel `Γ(ℓ)` in Γ, the count is between
+
+```
+  area B(R±2η) / covolume(kernel)  ± O(T^(7/8)),                     (5)
+```
+
+with lower signs for the lower bound (kernel Γ for the full count). Here η is a fixed sufficiently small positive number ≤1/10. Use the standard hyperbolic radial spectral theorem and the `λ≥3/16` gap for nonconstant spectrum of congruence lattices from rational indefinite quaternion algebras (Selberg, with Jacquet–Langlands transfer in the division case). The gap applies since at each level the group contains the image of a principal congruence subgroup of the norm-one group of a maximal order; one can lift functions to that cover. These are the only spectral inputs.
+
+Indeed, smooth the two centers on the kernel quotient by nonnegative mass-one bumps of radius η at w and a Γ-translate of w. The L² norms for unnormalized area stay bounded: take η inside the injectivity radius on the original quotient. Integrating the periodized ball kernel at radii `R±2η` against these bumps bounds the sharp count by unfolding and triangle inequality. Constants give the main term in (5). The other spectrum has ball transform `O((1+R)exp(3R/4))`: the spherical average of `(cosh u−sinh u cos θ)^(−s)` is `O((1+u)exp(−u/4))` for `1/2≤Re s≤3/4` by comparison with `(exp(−u)+exp(u)θ²)^(−Re s)` on `|θ|≤π`; integrate against `2π sinh u`. This proves (5) uniformly in ℓ.
+
+Summing the upper bounds for bad cosets up to `ℓ≤T^(1/64)` costs error `O(T^(7/8+4/64))=o(T)` since the index is `O(ℓ³)` (the spin group has order `ℓ(ℓ²−1)` at these primes). The sum of the main terms is at most `2/100` times `area B(R+2η)/covolume(Γ)`. The lower bound for all points therefore leaves `≫T` after these removals, since the ratio of enlarged to shrunken areas tends to `exp(4η)`.
+
+**Large primes.** The coordinates in this ball are `O(T)` by the hyperboloid model. For any one r there are `O_ε(T^ε)` pairs X,Z: `X+Z√e` has fixed nonzero norm `−A′=O(T²)` in the real quadratic field (e nonsquare), its principal ideal divides `(A′)`, and each ideal gives `O(log(2T))` possibilities by unit spacing with both conjugates bounded. Here and below use the elementary divisor bound.
+
+A common prime ℓ forces `ℓ²|p+4D r²`. For `T^(1/64)<ℓ≤T^(2/3)` there are at most two root classes mod `ℓ²`, so altogether `O(T^(1−1/64)+T^(2/3))` possible r. Above `T^(2/3)` write `p+4D r²=mℓ²`, `m≪T^(2/3)`. Then
+
+```
+  (2D r)² − Dm ℓ² = −Dp.
+```
+
+For square Dm factor the fixed nonzero right side over ℤ. Otherwise the element `2D r+ℓ√(Dm)` has both conjugates `O(T)` and fixed norm. There are at most `τ(Dp)²` possible ideals in the maximal order uniformly in m, and `O(log(2T))` generators each, since a growing real quadratic unit has absolute value at least the golden ratio. Thus there are `O(T^(2/3)log(2T))` possibilities for r from this range too. Taking ε small in the bound at fixed r, all remaining bad points cost `o(T)`. This proves (4), with arbitrarily large `|r|`, and completes the theorem. ∎
+
+**How far this takes the descent.** From any one launch there is no obstruction of component, sign of a root representative, or fixed level to reaching an *existing* Type II payment. For a direct numerical check at 3361, start at `(e,b,t,f,h)=(5,34,5,1,1)` with `x=850,k=39`. Use `(X,Z,r)=(91,76,40)` in (4): `A′=20599`, `Y′=5150`, `f′=206`. At the same Y′ take `(e₀,b₀,t₀,f₀,H)=(1,1281,1,5150,3013)` by substitution. The *reverse* path pays at a prime without a fixed `e=1` hit. What is missing is to force the component minimum of h to equal 1. In (4) the small-prime estimate and the large-prime tail force a primitive norm representation, not a prescribed representative for `t r X/Z mod A′`. A split resplit with `H=1` would even require `A′|p+4`, impossible along the large excursions. Neither the count on this high-multiplicity auxiliary graph nor its connectivity is a lower bound for integral solutions. The four screens in §4 remain unchanged.
