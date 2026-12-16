@@ -13,6 +13,7 @@ Role: independent audit only; no co-authored mathematics. Reviewer replay code l
 | 2 | `8628bb2b826353ea58dd45e10574ff230a49e7eb` | + C §§7–9 (conic saturation, no polynomial family, curve sources specialize) | **ACCEPT** (PROVED; C.2 rel. z110 `CONTACT.md` §11.2) |
 | 3 | `57cffa01a6619d9a41df898d6bacc04d92b898e0` | + D §§10–13 (two-scale S-unit rigidity) | **ACCEPT** as PROVED rel. number-field Subspace Theorem + quadratic units; presentation requests (a)–(e) in §4 |
 | 4 | `f59f879cafa1676811d7c788e97b2639feedbfe0` | A/C/D wording fixes per reviewer R3–R5; + E §§14–17 (sign moved to the ordinary side; prescribed prime factors with signed marks) | A–D **ACCEPT** (all requested fixes applied, verified in diff). E **ACCEPT as CONDITIONAL** on GRH for the Kummer fields `ℚ(ζ_r,p^{1/r})`; **REVISE** the hybrid §0 label and three scope sentences (§4b) |
+| 5 | `bbb72d10ba0ca062fcaa6b1afcbbc83bf1addb53` | §0 label/scope of E fixed per R6; §17 strengthened to exact valuations on any of the four split columns; §18 two open leads | A–D **ACCEPT**; E, §17 **ACCEPT as CONDITIONAL** (label now correct); §18 **Assessment/leads** with one requested sentence (hypothesis `min D≥2` has no known instance) and lead #3 still to be recorded |
 
 Triage agreed: METHOD-CX / BARRIER-SCOPED; `STATUS delta: none` is correct. No STATUS or FRONTIER §3 promotion is supported.
 
@@ -72,17 +73,25 @@ Hand audit of §16: `(e/t)=(t/e)=(−P/e)=−1` and `(u/t)=(P/q)=−1` (Jacobi r
 3. §17 is not simultaneous with the frozen `e,u,k₀` of Theorem E (e depends on `R₋,R₊,L`); and it targets `b`, `b′` only.
 4. E holds at 8/241, so it is no evidence for h=4 (already stated; keep in Scope).
 
+## 4c. Pin 5 — §17 (four columns), §18 (leads), label fixes
+
+* §0: E is now labelled "CONDITIONAL on Dedekind GRH for `L_r=ℚ(ζ_r,p^{1/r})`", with the shape obstruction and the 8/241 remark in Scope. Items 1, 2, 4 of §4b are resolved; item 3 is resolved by the new §0 sentence that e depends on the lists, depths and L.
+* §17. Hand check: with `eu≡p²P² (ℓ^{r+1})` both matrices have trace 2 and determinant 1, so `(J−I)²=0` modulo `ℓ^{r+1}` by Cayley–Hamilton and `J^n=I+n(J−I)`; the b-entries `P/e` and `2un/(Pp²)` were recomputed. Independent computation: **216** instances (4 `(p,h,q)` × ℓ∈{5,7,13,41,43} × r∈{1,2,3} × four columns, random e and t in the prescribed classes modulo `ℓ^{r+1}`, n with the prescribed valuation of n or 2n+1): the assigned column has valuation exactly r and the other three are ℓ-units. All pass. This is a local statement; the existence of the prime t still rests on §16.
+* §18, first lead. `ds=euF²−p²`, the four linear relations, `p=eda²−usa′²=udb′²−esb²`, `F=dab′−sa′b`, `ua′b′−eab=1`: verified on four exact big-integer conics from the pin-1 engine (after the swap making `d,s>0`). Identities only; no claim attached.
+* §18, second lead ("direct minimum"). The proof that `(D,v)=1` at a minimum `D≥2` was re-derived (case `qg<p`: r,s persist and D drops to `D/g`; case `qg>p`: `g=v`, and `q′=r` has second residue `D/g`, so a smaller determinant). The `D=2` claims were tested on **all 412** pairs `(p,q)` with `p≡1 (8)`, `p<6000`, `D=2`, v odd: q even, `r≡s` odd mod 4; `r≡3 (4)` ⇒ `8 | q` and the displayed Type I denominators give an exact `4/p=1/X+1/y+1/z` every time; otherwise `q=2Z`, `Z≡3 (4)`. All pass.
+  **Scope finding:** for every prime `p≡1 (8)` below 6000 the minimum D is 0 (132 primes) or 1 (54 primes), so the branch "minimum `D≥2`" is empty there. By the note's own `DEDEKIND_ES.md` §4 pointer, `min D≤1` is the HJ-length-≤3 (five-slice) criterion; a minimum `D≥2` is a hypothetical failure of that sufficient criterion, none known. The lead constrains a hypothetical object; it is not a route. Requested (R7, 02:41 UTC) that §18 say so and that lead #3 be recorded.
+
 ## 5. Screens, labels, why not ES
 * F1–F4 table: accurate. F2 is exercised for real (A at 8/241, B at 8/131): everything in A–D that holds at h=4 also holds at numerator-8 failures, so none of it can be evidence for E(4,p). The note says so.
 * Why not ES: A gives conics that provably are not deep pairs; B is a counterexample to a weakening; C and D are rigidity theorems whose positive conclusion (E(h,p)) requires an actual deep sequence, which nobody supplies. p is fixed throughout; no averaging; tied modulus (FRONTIER §4 item 4) is untouched: the missing input is exactly the phase at the unknown prime factors of `ab`.
 * Labels: E — CONDITIONAL (§4b), not PROVED. A "PROVED rel. Dirichlet + QR" — agreed. B "PROVED (finite examples)" — agreed. C "PROVED (using CONTACT §11)" — agreed. D "PROVED rel. number-field Subspace Theorem and quadratic units" — agreed, internal review only, novelty not claimed and not checked.
 
-## 6. Leads inventory (`MIRROR.leads` as of 02:16 UTC; 12 entries)
+## 6. Leads inventory (`MIRROR.leads` as of 02:37 UTC; 13 entries)
 1 mixed-sign Pell phase/Jacobi (in note §1); 2 unequal multipliers + recurrence (B, §7; identities hand-checked); 3 shallow equal-k (open, not in note); 4–5 reverse construction (A); 6 terminal generalization, Artin/Lenstra variant (RETIRED by author; not in note at pin 3); 7 growth obstruction (C §7.1); 8 interior-determinant minimum / fold with example q=22,r=5,s=9,p=193 (**not in note; unreviewed**); 9 two reciprocal units (C §8, D §10.1); 10 complementary representations `p=eda²−usa′²=udb′²−esb²` (**not in note; unreviewed**); 11 two-scale S-unit (D); 12 repaired terminal prime t under Dedekind ERH (pinned as E in pin 4, reviewed in §4b).
-Requested 02:22 UTC that 3, 6, 8, 10 be preserved in a short appendix labelled Assessment/unreviewed.
+Requested 02:22 UTC that 3, 6, 8, 10 be preserved. At pin 5: 6, 10 → §18 first lead; 8 → §18 second lead; 13 (four-column valuations, added 02:36) → §17; **3 (equal k at shallow even M) still only in `.leads`** (open question, no result; re-requested 02:41).
 
 ## 7. Outstanding / limitations
 * Result A wording (§2.3). Presentation items (a)–(e).
-* E: label and scope items 1–4 of §4b.
+* E: label and scope items of §4b resolved at pin 5. Open: §18 scope sentence; lead #3 not in the note.
 * Reviewer lost ~70 min (01:05–02:19 UTC) to a runaway replay process; pins 2–3 were therefore reviewed 40–20 min after posting, not live. No pin is unreviewed.
 * A provider error on the solver (`WebSocket closed 1012`, 02:19:00Z) was recorded in `ALERT-z111-mirror` and announced; handled by the director.
