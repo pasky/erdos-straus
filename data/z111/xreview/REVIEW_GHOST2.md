@@ -7,7 +7,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 
 | UTC | author SHA | scope | verdict |
 |---|---|---|---|
-| 01:29 | `d775e5227da7b0539a083ae62b946707cd9add74` | §§0–6 (first pin) | **REVISE (minor/exposition)**; no fatal gap found |
+| 01:29 | `d775e5227da7b0539a083ae62b946707cd9add74` | §§0–6 (first pin) | REVISE (minor/exposition); superseded |
+| 01:48 | `268587f9b8e6bbb74105e754e2e3daca9a1d5178` | §§0–7 (R1a, same theorem) | **ACCEPT** §§0–6 (PROVED rel. inputs); §7 leads Assessment |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -27,6 +28,9 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 * **G2-3 (should).** Fix weight/QR conventions; cite Levi-semistability of the leading component (Kempf/Hesselink/Kirwan/Ness); note `⟨λ,ker χ⟩=0` and the split one-dimensional torus `M/(ker χ)°`.
 * **G2-4 (scope).** State (E) fails at P (−1, 2, −2 nonsquares ⇒ ≥4 squareclasses), M of RISE Cor. 2.4 fails, `⊬S₄`, `⊬(Sep)`; new content vs `LOGIC_BEZOUT.md` is only the LLL closure; STATUS delta should **replace** the §1E row "IOpen + Bézout does not prove ES".
 * **G2-5 (leads).** G1b, G2, G3 from `GHOST.leads` absent from the note.
+
+## R1a `268587f9b…`
+Full diff vs `d775e5227` checked. G2-1 (real orbit now via Geometry path, explicit hypothesis), G2-2 (H=H°), G2-3(a,b), G2-4 ((E) fails, M fails, STATUS delta replaces the §1E IOpen+Bézout clause, triage RECORD), G2-5 (§7 leads) resolved. Residual nits: the redundant old sentence "g w is in the orbit over L" in §2.1; G2-3(c) implicit. §7 affine lemma re-derived (OK; the degree offset depends on the fixed independent list, not on N).
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
