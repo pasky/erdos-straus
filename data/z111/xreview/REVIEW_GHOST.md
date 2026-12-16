@@ -3,7 +3,7 @@
 Reviewer: z111-rghost (other lab than the author). Charter: `campaign-z111/REVIEW.md`. Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scripts or data in the lane). This report is the only file I commit.
 
-**Current verdicts (latest pin `fb0006bbcb3179caeffc7ea1675966a129fcbb49`; identical to the stable main pin `fa0f5710d5d817259ff666ce82740f4f50361bcd` outside §7).**
+**Final verdicts at the final author commit `fb0006bbcb3179caeffc7ea1675966a129fcbb49` (named in `GHOST.done`; identical to the stable main pin `fa0f5710d5d817259ff666ce82740f4f50361bcd` outside §7).**
 
 | Part of `notes/z111/GHOST.md` | Verdict | Coverage |
 |---|---|---|
@@ -30,6 +30,7 @@ No part is an IE₁ decision or a U-model (the author says so; the note exhibits
 | stable | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | Diff since R5a read in full (9 lines; §§0, 7, 15, 23, 29). §0: model-3 STATUS text marked "review partial, not proposed for STATUS". §7: G10 as an unverified lead. §15: sanity replay of the existing `scripts/z83_ie1_mixed.py`; I replayed it (`9564 lifts, 114186 coprime divisor escapes; maximum 6 enlargements`, identical); as the author says, it is not a test of the retained-cofactor form. §29: new comparison sentence "all five constructions include full Farey brackets, `Th(n)` and proper binary reduction" from rank-two Gram LLL; I checked the substitution into z82 `FAREY_IE1` §2 (`A·A/2≤S⁴` gives `A²≤2S⁴`, hence `|S²x−by|,|y|<2S`, `y≠0` for `S≥2`, `|yt−x|<4/S≤32/Q`), so it holds rel. that section for every ring with IOpen + Bézout + rank-two Gram LLL; for models 2–5 it inherits their review status. Verdicts unchanged. `git diff --check` clean; cumulative diff since base is the single file `notes/z111/GHOST.md` (893 lines). |
 | stable 2 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | Diff since `579f2e656` read (28 lines): one phrase of the §0 Label (model 5 "sketch-level, partial review, not proposed for STATUS") and edits inside §§23–27 (model 5, answering another reviewer). §§1–22 are byte-identical apart from that Label line, so all verdicts carry over. Model 5 edits not audited. `git diff --check` clean. |
 | leads | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | Diff since `fa0f5710d` read (§7 only: pointer to the director's `AXIS.md`, and a "G10 addendum" marked "lead, not for promotion"). I checked the addendum's argument as a lead: correct relative to supplied-unit PW being a U-theorem at `d=2` and `d=2H²` (z75 `IE1_PUSH2` §1, not re-audited) and true arithmetic in the initial segment B; the conclusion sharpens to `n | (r−a_n)`. It is a necessary condition on U end extensions of a true-arithmetic B, not a statement about any of the five models. All model text byte-identical; verdicts unchanged. `git diff --check` clean. |
+| final | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | `GHOST.done` names this commit. Ancestry from the base, cumulative `git diff --check` and the scoped diff checked: one file, `notes/z111/GHOST.md`, 902 lines; author worktree clean apart from the harness `.pi/`. §§1–17 as reviewed (the only differences from the texts I read section by section are the edits listed in the rows above). |
 
 ## 2. What was checked, and how (model 1)
 
@@ -121,6 +122,8 @@ f. §6: say that each transporter stage destroys Bézout and simple connectivity
 | G9b PA-scalar architecture; open angle test for scalar multiples | §§23–28, §7 | model 5, unreviewed here; residual problem stated in §28 |
 | G10 horizontal divisors through the identity of the norm torus versus filtered halving; `r²+2=YT` repair idea | §7 | unverified lead, kept as such |
 | G10 addendum: in a U end extension of true-arithmetic B, every nonscalar Pell unit γ of 2 has a scalar r with `γ²ε^{−2r}` divisible by every ordinary n | §7 (also `GHOST.leads` 03:15) | lead; argument checked by me rel. PW∈U; not promoted |
+
+Inventory result: every lead in `GHOST.leads` (G1 through the G10 addendum, 21 entries) is represented in §7 or in a model section of the final note. One item exists only in `GHOST.done`: an ad hoc finite analogue of §28 (six pairs `(m,q)`, 75,072 rotation checks) with no script in the repository; the author states that no proof relies on it, and it is not replayable. Nothing else was found missing.
 
 Reviewer-originated items are confined to §3b of this report (Π⁺) and three remarks sent to the author (automatic connectedness of the minimal stabilizer, the U+DC reading of G2, the consistency check `Br(R)=0`); none is used to accept anything it helped to produce except §15, which was re-derived by the author, the director and (per the director) is being checked by the second reviewer.
 
