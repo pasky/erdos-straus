@@ -1,5 +1,31 @@
 # REVIEW_LANDING — single independent hostile audit (z111)
 
+## FINAL VERDICT: **ACCEPT** — final author pin `9af810d1621acfbd2c4b512925a649b79556087a`
+The scope is exactly that of the note §0: a necessary test at a *hypothetical* all-squares prime P, PROVED relative to z83 U,
+z110 SECTION §§1–6 and QUAD §§3–4, and classical inputs. It does not show that P cannot exist, does not decide IE₁ and says
+nothing about ES. Triage BARRIER-SCOPED and "STATUS delta: none" are appropriate, with no unqualified promotion.
+The initial pin `dbb311b1c351342e52a10c0d407bcb01607f1dbf` got REVISE (minor); see the audit below. The final pin closes every item:
+* **R1 closed.** §3 now derives `a₂+1∈ℤ_{>0}` from SECTION §6 (m=k≠0, second variable 1, sign of `a+√P>0`) and `d²=k+1`
+  from `P₂=1` (QUAD §§3–4). QUAD §15 has been dropped from the inputs, so §3 no longer depends on (F). I checked this derivation.
+* **R2 closed.** The real place is now argued inline: choose a real-algebraic point in the same semialgebraic component. Over ℝ
+  the identity component is divisible, so the Kummer class depends only on the component, and for each fixed level this
+  transfers to the real closure by Tarski, because the components are definable over the real algebraic numbers. This is
+  correct. The Nullstellensatz height bound is now argued inline: c·(coordinate)^N is an integral combination of the two
+  degree-m² forms, so the gcd at primitive inputs divides c, which gives `H(V)^{m²}≤C_m H(·)`. This is correct and valid in an
+  ordered GCD ring. FREY is now only a "compare" pointer with an explicit SHA `b4520216e5f79cd004305206146b650d58518a49`, which
+  exists in the repo. Per the director, FREY was accepted by two other auditors and I did not re-audit it. LANDING no longer
+  needs it as an input.
+* **N1–N3 closed.** §0 now states the hypothesis as "`E(ℚ)` and `Sha(E/ℚ)[2^∞]` finite". The §1 Theorem specifies the real-closure
+  representative at infinity. §4 explains why 821 is a bad prime of the first curve.
+* **Diff check.** The diff from `dbb311b1` to `9af810d1` touches only `notes/z111/LANDING.md`: 7 lines changed, all of them in the
+  passages above. `scripts/z111_landing.py` is byte-identical (`cmp`). The same-engine replay on the final pin exits 0 and
+  prints the same tables. The independent coverage below applies unchanged.
+* **Remaining limitations.** These are unchanged. §§1–3 are pen-and-paper, replayed by hand. I took the z110 U-inputs as
+  reviewed and did not re-audit them.
+
+---
+*Audit of the initial pin (kept for the record):*
+
 Reviewer: Claude (Opus), cross-lab to the Astra author. Report only; no edits to the author note.
 **Reviewed author pin:** `dbb311b1c351342e52a10c0d407bcb01607f1dbf` (branch `campaign/z111-landing`), files
 `notes/z111/LANDING.md`, `scripts/z111_landing.py` (the only files in the pin's diff against `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`).
