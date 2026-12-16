@@ -420,10 +420,28 @@ There are arbitrarily large primes p with
 
 The first two classes agree at 8. At q prescribe the residue of p modulo q and avoid at most two next digits, then use CRT and Dirichlet. Choose `M=8·23·3·r²·y` with y odd. At r the order of p is 16 since `p≡1/8` and 2 has order 48 modulo 97. The step has exactly three factors of 2 and is divisible by `r²`, so `W≡−1 mod r³`. At q it is a multiple of 46 prime to q, so choose y odd by the same lifting as in §5.3 with `W≡−1/(pk) mod q^91`. This also gives `W≡1 mod q`. Finally `W≡1 mod 64` since `p≡1 mod 8`. Thus both marks hold at 4 and the second fails at 8. Take p large enough to avoid the fixed labels and sums. With this k neither original product nor the reduced negative projection `1/(2q^11)` works with either ordinary mark: they fail by the opposite sign at r or the valuation at q for the `1+pk` test, and `q∤p+k` since `q∤k²−1`.
 
-G instead takes `f=q=47`, giving `X=72`. In this example `8D|(f+1)²` as well, so even the stronger reconstruction at eight works; joint marking of the initial rows at eight is a different question. Replay at `p=2021030873401` by `asymmetric()` in the §3 command (trial division, actual exponent lift, both full marks, failed ordinary tests with the original multiplier, and exact unit fractions). **Where G stops.** E fixes a different arrangement of the shared labels and does not guarantee either `D=2^a` or `k=C+D`. In fact G cannot be the whole supply: at the prime `2521≡1 mod 840` the only allowed D under (19) are 4,8,16. The two integers `p+D,pD+1` respectively factor as
+G instead takes `f=q=47`, giving `X=72`. In this example `8D|(f+1)²` as well, so even the stronger reconstruction at eight works; joint marking of the initial rows at eight is a different question. Replay at `p=2021030873401` by `asymmetric()` in the §3 command (trial division, actual exponent lift, both full marks, failed ordinary tests with the original multiplier, and exact unit fractions).
+
+**Where G stops.** E fixes a different arrangement of the shared labels and does not guarantee either `D=2^a` or `k=C+D`. In fact G cannot be the whole supply: at the prime `2521≡1 mod 840` the only allowed D under (19) are 4,8,16. The two integers `p+D,pD+1` respectively factor as
 
     4:    5²·101,      5·2017,
     8:    3²·281,      3⁵·83,
     16:   43·59,       11·19·193.
 
 All displayed bases are prime (trial division). Neither entry on the first line has a divisor `−1 mod 4`, and none on the other lines has a divisor `−1 mod 8`. This is a failure of this particular positive-part mechanism, not of ES.
+
+## 12. Other attempts and the unclosed step
+
+**Different multipliers on one product (exploratory).** Another trial put `AB=CD=P` but used k on the first row and l on the second, retaining the divisibilities by the respective sums. Then `W²≡l/k mod hP`. If `W⁴≡1` and `|k²−l²|<hP`, the multipliers coincide, so *either* label pair carries both marks with its own multiplier. Without that coincidence a common product is quite different from a common direction. At `p=131,h=8`, take `(A,B,C,D)=(142,7,14,71)`, `k=149,l=85`, `M=148 mod 420`. Here `P=994`; `131^420≡1`, `1+149·131^149≡131^147+85≡0`, but `131^{4·148}≡5329 mod 7952` (direct modular powering). The progression allows unbounded dyadic valuation. Even the full products and deep phase have not paid at this numerator-eight failure. For general crossed labels `ac,bd` and `ad,bc`, put `f=(ac+bd)/k,g=(ad+bc)/l,K=(p²kl−1)/(abcd)`. Expanding gives
+
+    p²[ab(c²+d²)+cd(a²+b²)] − Kfg abcd = fg.
+
+No parametric source with the required order and matching was found here. Unlike an arbitrary crossing, C above gives equal multipliers and sums, but drops equality of products.
+
+**Before the prime-support approach (exploratory).** In the same-label `μ=p` descent of MIRROR §18, if its `s=1`, one has `p a=Fu b′+b` and `p=u d b′²−e b²` with `d=euF²−p²`. Substitution gives `p(ea²+u b′²)+1=2euF a b′`. Thus for `X₀=p e a²,X₁=p u b′²` the exchange `X_{i−1} X_{i+1}=(X_i+1)²` preserves `(X_i+X_{i+1}+1)²/(X_i X_{i+1})=4euF²/p²`. Writing `Y_i=p^{2i−3} X_i` would require
+
+    4euF² Y_i Y_{i+1} = (p²Y_i+Y_{i+1}+p^{2i−1})².
+
+For instance with `e=q` an odd prime, `u=2`, taking `Y_i=2,Y_{i+1}=q` at an odd `i≥3` needs `q|p^{2i−3}+2`. Solving such a terminal congruence would not say which primes occur in the large reversed coordinates. We have neither a general integral reversal nor a simultaneous order theorem from this trial.
+
+**Decision (Assessment).** In B, B′ and E the choice of k *after* the common prime powers is what supplies whole marked rows. It is also precisely why one cannot assume those powers suffice for the projected sum. For example in E the common product is fixed before m grows and the extra exponent `mz` needed in R in (16) grows with m. An attempt to apply the nondegenerate transfer at every p would have to select k inside a fixed p-dependent range by (12), not merely find arbitrarily large auxiliary primes. The ordinary four-specific step for a general hard prime remains open.
