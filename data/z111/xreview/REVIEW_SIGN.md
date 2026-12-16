@@ -1,6 +1,6 @@
 # z111 cross-lab hostile audit: SIGN (independent dyadic branches at a moving modulus)
 
-Reviewer: RSIGN (Claude; author lane: director Astra). Single time-boxed audit, 01:39–02:00 UTC Dec 16 2026.
+Reviewer: RSIGN (Claude; author lane: director Astra). Single time-boxed audit, 01:39–01:52 UTC Dec 16 2026.
 Reviewed pin: `9cf3d72ae78dc150f41419d54cadef3667e3ba51` on `campaign/z111-sign`, file `notes/z111/SIGN.md` (159 lines, the
 only file in the commit). Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 
@@ -12,7 +12,7 @@ corollary of the note's own theorem) are listed in §4. Nothing here is CLAIMED 
 ## 1. What was checked and how
 
 Paper replay of every step of §§1–5, read against the sources actually used on main: z110 `QUAD.md` §§10–11, 14–17, 19;
-`FIBRES.md` §§1–6; `BRAUER.md` §§1, 2 (clopen partition), 7; `RISE.md` Cor. 2.4 (definition of M). Those inputs were
+`FIBRES.md` §§1–6; `BRAUER.md` §§1, 2 (clopen partition), 7; `QUAD.md` §§3–4 (`P₂=1`); `RISE.md` Cor. 2.4 (definition of M). Those inputs were
 taken as stated (their own reviews were **not** read or relied on; they are not re-audited here). No prior SIGN review,
 no other worker's notes, no TOWER material was read; the Credit paragraph is therefore **not verified**.
 Numeric sanity script (reviewer scratch `D/RSIGN-scratch/chk.py`, exact integers, <1 s): 799 random norms from
@@ -118,7 +118,8 @@ gate.
 
 Independent coverage: full paper replay of SIGN §§1–5 and the exact-integer sanity script above; consistency tests
 against ordinary primes, QUAD §15(1), QUAD §16 (P−4) and an adversarial non-axis J. Same-engine coverage: none.
-Limitations: single reviewer, ~20 minutes; z110/z79/z83 inputs and classical theorems (open-subgroup Kurosh for pro-2
+Limitations: single reviewer, one pass of about 13 minutes with a short second look at the highest-risk steps (Lemma (1)
+descent, the V↓1 limit, the axis argument); a proof this dense deserves a slower second reading before any promotion; z110/z79/z83 inputs and classical theorems (open-subgroup Kurosh for pro-2
 products, freeness of closed subgroups of free pro-2 groups, local/global reciprocity, étale covering theory, Gabber,
 Merkurjev) taken as stated; (Sep) not re-derived; Credit paragraph not verified; no Lean. The result is internal-review
 only and not externally refereed.
