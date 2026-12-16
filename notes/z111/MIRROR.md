@@ -1,12 +1,13 @@
 ## §0
 
-Result: At every prime `p≡1 (8)` there are equal-multiplier reflected conics with the prescribed deep dyadic signatures and **both actual marks at every preselected finite set of primes**; this still works at `8/241`. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
+Result A: At every prime `p≡1 (8)` there are equal-multiplier conics with the required dyadic and Jacobi signatures, the negative component avoiding any preselected finite S and the positive component meeting its mark at S. This still works at `8/241`; these conics cannot pass CONTACT's deep cutoff. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
 Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
 Result D: Even allowing independent exponents, bounded sums of rational S-units for both labels force bounded labels. Over a fixed number field, the exact dividing line for such constructions is bounded H (allowing the field and S to be chosen once). Label: PROVED rel. number-field Subspace Theorem and classical quadratic units.
-Scope: A supplies one conic simultaneously meeting all selected tests, NOT a pair meeting the marks at all prime factors of its labels. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
+Result E: Even fixing the nonresidue on the **ordinary** side, a projected multiplier ≤`4h` times that prime and an integral projected product, local supply persists, including at `8/241`. Separately one can force **prescribed prime factors on both signs** with their actual marks (§17). Label: CONDITIONAL on the tail in §16, PROVED rel. Chebotarev, Brun–Titchmarsh and Dedekind ERH for the fields `L_r` there.
+Scope: A and E supply conics meeting all selected tests, NOT pairs meeting the marks at all prime factors of their labels. E does not control the projected **sum**. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
 Review: cross-model report `data/z111/xreview/REVIEW_MIRROR.md` (coverage per report).
-Triage: METHOD-CX
+Triage: METHOD-CX (A,B,E) / BARRIER-SCOPED (C,D)
 STATUS delta: none
 
 # MIRROR — reversing a descent at a prescribed prime
@@ -41,7 +42,7 @@ The congruences and two signs for a,b are necessary tests for the respective neg
 
     p^M≡−1 mod ab,             p^M≡1 mod h a′ b′.                 (3)
 
-Indeed `h a′ b′=pk+1`, `ab|(pk−1)`, `(ab,h a′ b′)=1`. At an odd prime ℓ of ab the first congruence requires `2^{v₂(ord_ℓ p)}=2L`, hence `ℓ≡1 mod 2L`. Then `(ℓ/p)=(p/ℓ)=(−1)^((ℓ−1)/(2L))`. This last rule multiplies on integers `1 mod 2L`; the two signatures in (2) realize **opposite** signs, not just the right product. The untested factors must still meet (3) prime by prime. In fact (2) **cannot** specialize by CONTACT's deep bound: that argument would imply `p|2q+1` (CONTACT §11.2 with `e=q`), impossible since `−1/2` is a square mod p.
+Indeed `h a′ b′=pk+1`, `ab|(pk−1)`, `(ab,h a′ b′)=1`. At an odd prime ℓ of ab the first congruence requires `2^{v₂(ord_ℓ p)}=2L`, hence `ℓ≡1 mod 2L`. Then `(ℓ/p)=(p/ℓ)=(−1)^((ℓ−1)/(2L))`. This last rule multiplies on integers `1 mod 2L`; the two signatures in (2) realize **opposite** signs, not just the right product. The untested factors must still meet (3) prime by prime. In fact (2) **cannot** specialize by CONTACT's deep bound: that argument would imply `p|2q+1` (CONTACT §11.2 with `e=q`), impossible since `−1/2` is a square mod p. Thus the finite tests cannot detect this obstruction; the construction does not deliver a sequence even meeting the shape condition (for each L one may take F as large as desired).
 
 ## 2. Reverse through the p-powers
 
@@ -128,7 +129,7 @@ All these congruences persist on arithmetic progressions of power-of-two step by
 
 ## 5. All preselected primes on the same pair
 
-It remains to show that q can be a large prime of the indicated character and (4) and the finite prime conditions can hold simultaneously. Remove 2,p from S. At each `ℓ∈S` require `4n+1` divisible by the odd part of `ℓ(ℓ²−1)`, so `n≡−1/4 mod ℓ`. Then P modulo ℓ has 2-power order and is determined by the dyadic class of n after increasing its precision if necessary. Choose q modulo ℓ as follows:
+It remains to show that q can be a large prime of the indicated character and (4) and the finite prime conditions can hold simultaneously. Remove 2,p from S. At each `ℓ∈S` require `4n+1` divisible by the odd part of `ℓ(ℓ−1)`, so `n≡−1/4 mod ℓ`. Then P modulo ℓ has 2-power order and is determined by the dyadic class of n after increasing its precision if necessary. Choose q modulo ℓ as follows:
 
 * If `P≠±1 mod ℓ`, take `4u q≡p²(P²−1) mod ℓ`, so `F≡0`. Both matrices in (7) are scalar modulo ℓ and X,Y are nonzero. All four entries `a,b,a′,b′` are nonzero by (6)–(7).
 * If `P=±1 mod ℓ`, take `u q≡p² mod ℓ`, so `F≡−1`. Now `p²R` and `p²R′` are unipotent of trace 2 and determinant 1; take their nth powers by `I+n(U−I)`. Substitution in (6)–(7) gives respectively
@@ -244,7 +245,7 @@ Even finitely many unrelated powers can fill a set of high algebraic dimension. 
 * A,B can both be written as bounded sums of S-units for **some fixed number field** J and fixed S if and only if H is bounded. In the reverse direction two terms per label suffice, over a compositum of real quadratic fields.
 * The forward implications are stable under small coefficient errors, as follows. In the rational assertion no sequence with `X=log max(A,B)→∞` can have both representations even when each summand is multiplied by a varying nonzero rational of height `o(X)`. In the field assertion no sequence with `Y=log H→∞` can have both representations even with individual varying nonzero coefficients in J of height `o(Y)`.
 
-Thus on a sequence of actual reflected pairs as in C.2, but replacing the algebraic-curve assumption by bounded sums as in D, `E(h,p)` follows. Over ℚ the marks must eventually specialize at p **on the very same labels**: k,l are bounded and hence eventually equal, `p^{2M}≡1 mod hAB` by (1), and the dyadic part of each of the finitely many possible orders of p is eventually at most L. Hence `p^M≡1` on that modulus. This applies, for instance, to any fixed bound on the number of terms in signed expansions in powers of p. Over a number field we get bounded H and §9, not necessarily specialization on the large labels. As in C, this use of D needs no prior shape estimate. The two results concern the labels themselves, **not just their ratio** or divisors of sparse numbers.
+Thus on a sequence of actual reflected pairs as in C.2, but replacing the algebraic-curve assumption by bounded sums as in D, `E(h,p)` follows. Over ℚ, with `k/l→1` and `L→∞`, the marks must eventually specialize at p **on the very same labels**: k,l are bounded and hence eventually equal, `p^{2M}≡1 mod hAB` by (1), and the dyadic part of each of the finitely many possible orders of p is eventually at most L. Hence `p^M≡1` on that modulus. This applies, for instance, to any fixed bound on the number of terms in signed expansions in powers of p. Over a number field we get bounded H and §9, not necessarily specialization on the large labels. As in C, this use of D needs no prior shape estimate. The two results concern the labels themselves, **not just their ratio** or divisors of sparse numbers. The converse in D provides S-unit expressions for labels, not marks.
 
 ### 10.1 Two units and the exclusion of rational splitting
 
@@ -270,7 +271,7 @@ We give the argument since the two height scales are different and the field is 
 
 **Lemma.** In a nondegenerate zero sum of a fixed number r of almost units all pairwise ratios are small. Nondegenerate means no nonempty proper zero subsum at each index.
 
-**Proof.** Induct from `r=2`. If the result fails, pass to a subsequence where the projective log height h of the terms is `≫Z`, since h bounds the height of every ratio. Use the first `r−1` terms as vector and the r linear forms given by the coordinate forms and minus their sum. At each place of S omit a form of maximal absolute value; fix the choices on a subsequence. The remaining forms at each place are independent. The product of their absolute values over S is at most
+**Proof.** This is an almost S-unit argument in the spirit of Evertse; no novelty claimed for the lemma. Use the projective form of the Subspace Theorem, which does not require the coordinates to be S-integral. Induct from `r=2`. If the result fails, pass to a subsequence where the projective log height h of the terms is `≫Z`, since h bounds the height of every ratio. Use the first `r−1` terms as vector and the r linear forms given by the coordinate forms and minus their sum. At each place of S omit a form of maximal absolute value; fix the choices on a subsequence. The remaining forms at each place are independent. The product of their absolute values over S is at most
 
     exp(−h+o(Z)).
 
@@ -292,11 +293,11 @@ Suppose either forbidden sequence of D exists, again with `A>B`. By §7.1, `Y=o(
 
 The two factors must be monomials times scalars, with opposite exponent vectors. If `ρ∉J`, conjugation fixing J exchanges the factors but keeps every exponent unchanged. Both exponents would be zero, impossible. Thus `ρ∈J` eventually. This already contradicts §10.1 for `J=ℚ`.
 
-**Second, at scale Y.** In the remaining case ρ and U now lie in the same fixed field J. Enlarge S by the places over `2p`. Both are S-units. By (10), `ht(ρ)≍Y` and `ht(U)≍X`, using `kl=N²/T` and `Y=o(X)`. Repeat the Laurent construction at the smaller scale Y including ρ and U in the list. We do **not** assume H or T small at this scale. The exponent vectors for ρ and U are linearly independent: a nonzero U exponent dominates any fixed power of ρ in height, and no nonzero fixed power of ρ is small. We have the formal identity
+**Second, at scale Y.** In the remaining case ρ and U now lie in the same fixed field J. Enlarge S by the places over `2p`. Both are S-units. By (10), `ht(ρ)≍Y` and `ht(U)≍X`, using `kl=N²/T` and `Y=o(X)`. Repeat the Laurent construction at the smaller scale Y including ρ and U in the list. Both passes use the same summands: the coefficient heights are `o(Y)`, hence also `o(X)`. We do **not** assume H or T small at this scale. The exponent vectors for ρ and U are linearly independent: a nonzero U exponent dominates any fixed power of ρ in height, and no nonzero fixed power of ρ is small. We have the formal identity
 
     (U−ρ) A=(ρ U−1) B.
 
-In particular `ρ−1` divides `A−B` in the Laurent ring. To see it, change the integer basis so that ρ is a small nonzero scalar times `Z₁^a` with `a≥1`. On each root of `ρ=1` the monomial U still depends on another variable, so `(U−1)(A−B)=0` there forces `A−B=0`. The roots are distinct. The quotient has bounded support and small coefficients: clear the fixed negative powers of `Z₁` and use univariate division, with fixed degree and small leading coefficient and inverse, then restore the powers. Thus upon evaluation
+In particular `ρ−1` divides `A−B` in the Laurent ring. To see it, change the integer basis so that ρ is a small nonzero scalar times `Z₁^a` with `a≥1`. On each root of `ρ=1` the monomial U still depends on another variable, so `(U−1)(A−B)=0` there forces `A−B=0`. The roots are distinct. The exponent supports are fixed on a subsequence before division. The quotient has bounded support and small coefficients: clear the fixed negative powers of `Z₁` and use univariate division, with fixed degree and small leading coefficient and inverse, then restore the powers. Thus upon evaluation
 
     A−B=(ρ−1)W,
 
@@ -313,3 +314,121 @@ The unbounded algebraic-unit case on a fixed fibre is not vacuous. From **any** 
 Multiply `B−ρ A` by arbitrarily large positive powers of that unit, and read the new B,A in this lattice basis. The chosen value tends to `−∞` and its conjugate to zero from below, as `A>ρ B`. Hence both new coordinates are positive and tend to infinity. The action has integral determinant one and preserves the congruences, so primitivity, p-units, divisibilities by F,G and the norm (8) persist. This gives infinitely many admissible points, even keeping `k,l` modulo the prescribed modulus. For example `p=17,h=4,A=6,B=1,k=l=7,K=2360,F=G=1` starts such an orbit. This does **not** preserve marks at the new prime powers of the labels.
 
 **Screens and gap.** F1–F4 as for C. At `8/131` B still evades agreement of the multipliers. At `8/241`, A with q fixed and F growing cannot have both labels produced by bounded sums of units in any fixed number field, despite satisfying the selected local tests. D rules out a short additive recipe for such conics, not arbitrary integer divisors, variable fields or arbitrary ratios of sparse sums. It supplies no all-factor match.
+
+## 14. Moving the nonresidue to the side needed at order 1
+
+There is an obstruction in A before any large-factor or shape question: its `e=q` is a nonresidue, whereas a specialization requires `e≡−1/2 mod p`. We now force the correct side, **keeping e and u fixed as the tests expand**. We use a prime at the sign change, not the unit input `k_i=1` in §2. The prime must solve a discrete logarithm and control both split-label recurrences without circular choices. The prime input is detailed in §16; the reported external Lean checks of Dedekind ERH are as in [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1, unrefereed and not replayed here.
+
+**Theorem E.** Take `h=4,p≡1 (8)` or `h=8,p≡1 (16)`, p prime. Choose **any** odd prime q with `(q/p)=−1`. There are fixed integers
+
+    u=(h/2)q,       e≡3 mod 4,       k₀=(2e+1)/p ∈ [1,4h q],
+    C₀=(e+1)/u ∈ ℕ,      (e/p)=1,      (u/p)=−1.
+
+For every finite prime set S, and every sufficiently large dyadic `L=2^m` (depending on S), we can have simultaneously
+
+    A=aa′, B=bb′,   k | A+B,    (A,B)=1,    p∤ABk(A+B),
+    (pk−1)/2=e ab,        (pk+1)/2=u a′b′,
+    a≡b≡1 mod 4L,         (a/p)=(b/p)=1,                        (11)
+
+and (1) at all prime powers of `hAB` supported on `S∪{ℓ: ℓ|2eu}`, with one M of exact dyadic part L. `F=(A+B)/k` can be arbitrarily large. We can in addition demand `p^M≡−1` at every tested prime power of ab and `p^M≡1` at every tested prime power of `h a′b′` (in fact we avoid tested primes in ab).
+
+Unlike A, the required ordinary tangency already has integral data `p k₀+1=2u C₀`. But §9 would need positive labels with **product** `C₀` and **sum** `F k₀`; their common reduced denominator must be 1 since it is odd with square dividing u. Hence the sum is impossible once `F k₀>C₀+1`. The large index construction still misses the required shape. This problem is not just that S fails to include the final prime support.
+
+### 14.1 Terminal algebra
+
+Let `K=4eu, i=2n+1` with n positive odd, `P=p^{4n+1}`. Seek an auxiliary positive prime t other than p with
+
+    t≡−P mod 2e,   t≡P mod 2u,     p^{8n+4}≡K mod t,              (12)
+    t≡1+2^{δ+2} mod 2^{δ+3},       δ=v₂(u),     (t/p)=−1.
+
+Take `n→∞` in a progression **after fixing t**. Replace (4) and the initial data in §§2–3 by
+
+    X=(P+t)/(2e),    Y=(P−t)/(2u),    F=(p² X Y−1)/t,
+    k_i=t,       k_{i+1}=−w,          w=(p^{4i}−K)/t.
+
+All are integers by (12), with F odd and `F≡−1/t mod p`. In particular `p² t−w=−K F` and `p^{4i}=K+t w`. The sign change and split-label arguments in §§2–3 use just these equations, `(K/p)=−1`, the p-units and `F,X,Y` sufficiently large. Explicitly `B_i=−1`, `A_i=F t+1=p² X Y`, `b_i=−1,b′_i=1,b_{i−1}=X,b′_{i−1}=Y`; in (5)–(7) the old q is replaced by **e**, the old u by **u**. The first split products are `p(t−P)/2, p(t+P)/2`. With `F≡−1/t mod p`, the forward congruence for b in §3 now gives `(b/p)=1`: both F and u have negative character, i and n are odd. The sign of a follows from that of e.
+
+### 14.2 The two dyadic variables
+
+First fix e. Work with the rational formulas in the dyadic integers, initially `n=1, t=1+2^{δ+2}`. X is odd, Y even. The base checks in §4 give `a≡1 mod 4·2^δ, b≡1 mod 4` for every `e≡3 mod 4`. Choose the bits of e so `b≡1 mod 4·2^δ` as well. This works exactly as the q increment in §4: `X∝1/e` is odd and `F+1/t∝1/e` is even, so changing e by `2^j`, `j≥2`, toggles the bit of b there. By CRT also require `e≡−1 mod q` and `e≡−1/2 mod p`. These conditions are compatible since `(q,2p)=1`. As `4·2^δ=2h` and `δ≤2`, the least positive choice modulo `2h q p` gives the asserted bounds and `u|e+1`. This e no longer varies.
+
+To lift, keep t in its displayed dyadic class. For each `d≥δ+2`, changing n by `2^{d−1−δ}` toggles the bit of a at `2^d` while changing b by a multiple of `2^d`, as in §4. Indeed the changes of P have the same valuations, hence the changes of X,Y,F have the same lower bounds, and the matrices use only the valuations of u and the oddness of F,e.
+
+Now change t by `2^{d+1}`. This toggles b at `2^d` without changing a modulo `2^{d+1}`. Here `ΔX` has exact valuation d, `ΔY,ΔF` have valuation at least `d−δ`. In R in §4 the top row changes by multiples of `2^{d+1}`, the bottom left by a multiple of `2^{d−δ+1}` and the bottom right is unchanged. The top right always has valuation at least `1+δ`; for R′ interchange the two off-diagonal valuation bounds. Thus under the iteration in (7) the first coordinate in the unprimed copy changes by `2^d` times a unit (top left odd), and the second by a multiple of `2^{d−δ+1}`. In the primed copy the changes are multiples of `2^{d−δ},2^{d+1}` respectively. These assertions follow inductively by multiplying one more matrix; (6) gives the claim for a. This sets both residues in (11). The extra n increment from the end of §4 again permits `v₂(pk+1)≤m+3`. Keep the resulting power-of-two progressions of n,t.
+
+## 15. Avoidance even at arbitrary new primes with e,u frozen
+
+Take one representative `n₀` of its dyadic class. At each odd `ℓ≠p` of S or dividing eu, we prescribe t modulo `ℓ^{1+v_ℓ(eu)}`. Interpret P at `n=n₀` and (7) over the residue field. Afterwards keep n in its class modulo a fixed D sufficiently divisible that P at all required precisions and the matrix powers modulo ℓ are unchanged: include the dyadic progression, the orders of p at those prime powers, and `|GL₂(𝔽_ℓ)|` for each ℓ. The matrices are invertible since their determinants are `p^{−4}`. In this section the symbol n in local formulas can thus be read as `n₀`.
+
+If `ℓ|e`, set `t≡−P mod ℓ^{v_ℓ(e)}` and choose one more digit freely, i.e. choose `X mod ℓ`. Then `Y=P/u`, `F=1/P−p²X/u`, and the triangular matrices give
+
+    (−p²)^n b=(1+2n)X−2u n/(p²P),     p(−p²)^n a=2(n+1)F P−1.
+
+Neither is identically zero as a polynomial of degree at most one in X. Avoid the at most two zeros, possible even at 3. If `ℓ|u`, take `t≡P mod ℓ^{v_ℓ(u)}`. Then `X=P/e` and the two triangular matrices give `(−p²)^n b=X, p(−p²)^n a=−1` for any extra digit.
+
+At `ℓ∤2peu` one of **just two** choices `t≡±P mod ℓ` always avoids ab. In each case `F=∓1/P`. Put `w₀=eu/(p² P²)`. For either matrix `J=p²R,p²R′` write
+
+    J^n=c J−d I,    c=c_n, d=c_{n−1},
+    c₀=0, c₁=1, c_{r+1}=(4w₀−2)c_r−c_{r−1}.
+
+Indeed the trace is `4w₀−2` and the determinant is one. Equations (6)–(7) give
+
+    t=P:   p^{2n} b=(P/e)((2w₀−1)c−d),     p^{2n+1} a=(1−4w₀)c+d;
+    t=−P:  p^{2n} b=2u c/(P p²),           p^{2n+1} a=(4w₀−3)c−d.
+
+If `c=0`, then `d≠0` so take the first. Otherwise failure of the second requires `d=(4w₀−3)c`; then in the first the a expression is `−2c`, and b can vanish only for `w₀=1`. But there `c=n,d=n−1`, impossible. These tests require no avoidance of the class 1 for t.
+
+Together with the dyadic conditions these choices give the first two congruences of (12). Prescribe also any nonsquare class of t modulo p. Once §16 realizes the prime t and the remaining power congruence along the n progression, (11) follows. For sufficiently large L the dyadic parts of the orders at the tested odd primes (other than p) are at most L; as previously this handles all their powers. The prime 2 is handled by §14.2. Choose M of exact dyadic part L divisible by all the required orders, proving E subject to the prime step.
+
+## 16. The prime step and its analytic input
+
+**Claim.** With the classes above, we can choose a prime t in the prescribed classes having p as a primitive root and `K≡p^{8n+4} mod t` for n in an infinite subprogression of `n≡n₀ mod D`.
+
+Let M here be an auxiliary modulus, a common multiple of the t moduli, `8D` and `4pK`. Choose any reduced lift `t₀ mod M` of the prescribed classes. Put
+
+    g=(8D,t₀−1),       a₀=K/p^{8n₀+4},      C=ℚ(ζ_M),
+    α=a₀^{1/g}>0,      J=C(α).
+
+Here g is even. For any primitive-root prime t in this class not dividing `pKM`, it suffices to have `a₀` a g-th power modulo t: in the cyclic group this says exactly `a₀∈⟨p^{8D}⟩`. The cyclotomic automorphism given by `t₀` fixes `√a₀`. Indeed at primes t in that class, by reciprocity and `t≡1 mod 8`,
+
+    (e/t)=(t/e)=(−P/e)=−1,      (u/t)=(t/q)=(P/q)=−1.
+
+We use `P=p^{4n₀+1}`, the two odd-part classes even for composite e, and the square root lies in C by the quadratic conductor criterion.
+
+Over C the polynomial `X^{g/2}−√a₀` is irreducible, even over `B=ℚ^{ab}`. Indeed `v_q(a₀)=1`. For any odd prime `r|g/2`, an r-th root of `√a₀` in B would put the positive r-th root of `a₀` in B. For `2|g/2` a square root of `√a₀` would put the fourth root there. Neither is possible: the corresponding rational binomials are irreducible by the valuation at q and the real-root fields are not normal. This suffices by Kummer theory (with all needed roots of unity present, a proper subgroup of the cyclic root multipliers fixes a proper lower power of a root). Thus `J∩B=C` and the cyclotomic automorphism lifts to a `σ∈Gal(J/ℚ)` fixing α. The field J is Galois as `g|M`. Every conjugate of σ fixes a root, giving the g-th power test at unramified primes away from `pKM`.
+
+Here are details on retaining p primitive; compare the Lenstra input to [UNIT_ORBIT_ES](../../UNIT_ORBIT_ES.md) §5. For odd primes r set `L_r=ℚ(ζ_r,p^{1/r})`. The degree of `BJ(p^{1/r})` over BJ is r. Otherwise, since `p^{1/r}∉B` and `BJ/B` is cyclic of degree `g/2`, necessarily `r|g/2` and `B(p^{1/r})=B(a₀^{1/r})`. This contradicts Kummer independence: no `p^i a₀^j` with i,j not both multiples of r is an r-th power in B, by the valuation at q (or p for `r|j`) and the same nonnormality argument. These prime degrees are relatively prime, giving simultaneous independence over BJ, and hence over J with any finite additional roots of unity.
+
+For a finite set of odd primes r, condition on restriction to J being σ in the finite Galois compositum with the `L_r`. Over the cyclotomic part the r-fold choices are independent by the preceding paragraph. For `r∤M`, action on `ζ_r` is independently uniform by `J∩B=C`; for `r|M` it is prescribed. Thus the proportion avoiding identity on every `L_r` is at least
+
+    ∏_{r|M, r odd}(1−1/r) · ∏_{r∤M, r odd}(1−1/(r(r−1))) > 0,
+
+independently of the size of the finite test. The 2-test already holds by `(p/t)=−1`. Passing to the conjugacy-stable set allowing all conjugates of σ, Chebotarev gives a positive lower bound on prime density independent of the test cutoff (including the fixed cost of the restriction to J).
+
+The only infinite-test input needed is the standard Hooley tail: as `y→∞` the upper relative density of primes splitting completely in some `L_r` with `r>y` tends to zero. For clarity, under Dedekind ERH the prime ideal theorem with GRH error gives for each such r a count up to x of
+
+    ≪ x/(r(r−1) log x) + √x log²(2prx).
+
+Indeed each split prime contributes `[L_r:ℚ]=r(r−1)` degree-one ideals; the log discriminant divided by the degree is `O(log(pr))` by the cyclotomic and binomial discriminants in the tower. Sum up to `√x/log⁴x`. Up to `√x log x` next, Brun–Titchmarsh for `t≡1 mod r` costs `O(x log log x/log² x)` by partial summation over the primes in that band. Above it, t divides `p^j−1` for some `j≤√x/log x`; the product has log `O_p(x/log² x)`. This proves the tail. Splitting is exactly the bad test at odd `r|t−1`, so the claim follows.
+
+**Control.** At `h=8,p=241,q=7`, the dyadic initial choice `n=1,t=17` gives the required initial bits for `e=23015` by (6)–(7) in the dyadic integers. Thus `k₀=191,C₀=822`. The positive factor-pair sums for 822 are 823,413,277,143; none is divisible by 191. Even forgetting F, the projected multiplier and product cannot pay. The ambient failure is independently checked in §6. This is a fixed-prime test, not a conclusion for any of the restricted lines or composites. F1 uses p prime and negative q. No unproved implication from ordinary congruence control to a moving divisor is used.
+
+**Actual prime step, small control (EVIDENCE).** With `p=17,h=4,q=3,e=263,u=6`, take `t=8877593, n=3461552387`. Here t is prime, p primitive, (12) holds, and `a,b,a′,b′,F` are `1,1,7,4,5` modulo 16. Thus `L=4` works at 2; no odd prime through 1199 divides ab, and the only ones there dividing `a′b′` are 3,5,13,43, all with `8∤ℓ−1`. This gives the local marks through 1199 at a common M, not all the marks. Replay both controls by the §6 command; the terminal calculation uses modular powering of the two matrices (no long integers).
+
+## 17. Non-vacuous negative and positive marks
+
+Forcing primes **into** ab is different from avoiding them. Here is a variant of E with the same prime inputs. Fix `L=2^m≥h` with `2^{v₂(ord_q p)}≤L`. Take any two finite sets of odd primes distinct from p,q:
+
+    R₋:    v₂(ord_ℓ p)=m+1;             R₊:    v₂(ord_ℓ p)≤m.
+
+One may require **every** prime in `R₋` to divide b, and **every** prime in `R₊` to divide `b′`. The marks (1) hold at all their powers in `hAB` for a common M with exact dyadic part L, in addition to the marks at `2eu`. The conclusions (11) and the two integral projection conditions persist, but allow e to depend on these sets and on L; we no longer assert `k₀≤4h q`. The negative side need not be empty: for instance a prime divisor of `p^L+1` other than 2 has the required order, and its odd part is greater than 1. This still does not select all prime factors of b, let alone all the labels.
+
+**Proof.** In §14.2 first solve the dyadic conditions. Retain the resulting e only modulo a sufficiently large power of two and modulo `p q`. In choosing `n₀` also impose `3|n₀`, compatible with its dyadic class. For each of the additional primes impose, with `P=p^{4n₀+1}`,
+
+    4eu≡p²P² mod ℓ,      t≡−P mod ℓ for R₋,      t≡P mod ℓ for R₊.
+
+The first congruences fix e modulo the distinct new primes by CRT; take a positive representative. Then impose the t classes at primes of eu by §15; no re-selection of `n₀` is needed. The progression modulus D there may be enlarged to include 3. At each additional prime `w₀=1/4` and `J²+J+I=0` for the two determinant-one matrices in §15. Hence `J^{n₀}=I`, including in characteristic three. Equations (6)–(7) show `b=0` on the negative list and `b′=0` on the positive list modulo the respective primes, using `X=0` or `Y=0`. The two sides are coprime by (11). The prime step of §16 still applies; in particular `q∥K`, e is still 3 mod 4 with the required character, and the extra t classes are at primes not dividing `pK`.
+
+At odd primes of e the positive component `u a′b′` is automatically a unit by (11), and §15 avoids the negative component. At q, §15 avoids the negative component and the order assumption suffices. For each marked odd prime, passage to higher prime powers changes the order by an odd factor only. Take M of exact dyadic part L divisible by all the odd parts of the orders at the required powers. It gives the negative sign at every marked power on the negative list, since the unique element of order 2 there is −1. It gives the positive sign on the other list and at q, and the dyadic check is unchanged. This proves the assertion.
+
+**Local check before prime selection.** At `p=17, h=4, q=3, L=4`, use `n₀=3,e=168359` and a representative `t₀=23610323897` of the tested residue classes. The dyadic bits and the forced signs at `41∈R₋,5∈R₊` are checked by the §6 script. This is a local calculation only, not a prime assertion about this representative.
