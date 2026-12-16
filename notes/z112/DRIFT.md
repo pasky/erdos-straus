@@ -4,7 +4,7 @@
 
 Result: For directionally close rows with a large shared part, the Beal dihedral comparison forces identical labels from simultaneous near-fullness of the shared and private parts, linking **two** constructions from `HINGE2.md` §§5–6 (separate supplies, §6 conditional on Dickson, no joint one). Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson. Under (V), two-place power contact suffices on compact reflected pairs with identical multipliers **without a multiplier ceiling**.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6,13 (also relative to RETURN and CONTACT there), on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2), on the unverified Beal dihedral comparison and local rules in §12; CERTIFIED (Python trial division, replay below) for §8's two rows.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6,13–14 (also relative to RETURN and CONTACT there), on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2), on the unverified Beal dihedral comparison and local rules in §12; CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -646,3 +646,50 @@ Indeed each side before cancellation contains the same `dlog` of that residue, n
 The first identity requires λ rational, and the two identities are incompatible for λ positive. This finishes the theorem.
 
 **Screens.** F1 uses the two primitive charts with odd pole orders. F2: arbitrarily small unquantified errors at separate real and finite targets do not imply (22) and the extra p-adic rate, in particular not at 241 for h=8. F3–4 as in §11. The unresolved real-only alternative is a positive rational growth slope with k having almost full radical on the log scale. No lower bound on solution counts, nor supply of either contact, is asserted.
+
+## 14. Two further restrictions on the real-only alternative
+
+Under the conditions of §13 with (22) alone, still conditional on (V), any positive limit slope satisfies
+
+```
+                              0 < λ < 1/2.                          (25)
+```
+
+Moreover, on such a subsequence each of
+
+```
+                   N₁=(1+x)(A+B),     N₂=(P/p+k)(C+D)
+```
+
+has `log(N_i/rad(N_i))=o(H)`. In particular failure of this full-radical property at positive scale in even one of the two integers along a subsequence is enough for `E(h,p)` (extract a limit slope and use §13 if it is zero). Here both results use the **same prescribed p**, not typical behaviour as p varies.
+
+### 14.1 Whole-row test
+
+In the construction of §13.1 the projections `(x,R)` and `(y,S)` are dominant even over the small base, hence over ℚ. Apply (V) directly on `ℙ¹×ℙ¹` with `0,−1,∞` in each coordinate as the six boundary components, giving log canonical bundle `𝒪(1,1)`. For the first projection the truncated count is at most `log rad(N₁)+O(1)`: every prime outside p at which x hits the boundary divides `k(1+x)` and for R it divides `AB(A+B)`. But `AB|1+x` and `k|A+B`. A prime at the intersection still costs **one** log. Also `ht(x)+ht(R)=log N₁+O(1)`. For the second projection use `y=k/(P/p)` and `CD|P/p+k`. The identical argument gives the other bound. The exceptional closed subsets of (V) do not interfere by minimality and dominance, and we may start on any countersequence.
+
+### 14.2 Why the largest possible slope cannot occur
+
+Suppose `λ=1/2` and take the surface with (24). Then
+
+```
+          E=(P+pk)(S+1)²/(k² S) = ((P+pk)/(CD)) · ((C+D)/k)²
+```
+
+is a positive integer and `log E=o(H)` by compactness, so belongs to the small base K. Consequently in the function field
+
+```
+              k=p(1+y)(S+1)²/(E y S),
+              x=(p⁴/E²) (1+y)²/y³ · (1+S)^4/S² .                 (26)
+```
+
+In particular x **itself** now belongs to the rational function field `K(y,S)`. Take the trace of (24) down to it. With F the norm of R and m the field degree, separability gives
+
+```
+             dlog x ∧ dlog F = m c · dlog y ∧ dlog S .             (27)
+```
+
+The right side is a nowhere vanishing form on the two-dimensional torus. Yet x is a regular unit at `Q=(−3,1)` with differential zero there, by differentiating (26). We check that a zero or pole of F cannot account for this.
+
+Work over an algebraic closure of K. Every prime divisor through Q with nonzero order of F is vertical over `x=x(Q)`. Indeed the residue of the left side in (27) gives the order times the log differential of x on this divisor up to sign, and the right side is regular. Now the fibre of x through Q is **irreducible and generically reduced** near Q in the algebraic surface. On the open torus with `y,S≠−1` it is the fibre product over the line of two rational maps in y and S of degrees 3 and 4: equate `(1+y)²/y³` with a nonzero constant times `S²/(1+S)^4`. The degrees are coprime, so the two extensions of the rational function field of the line are linearly disjoint (the compositum degree is a multiple of both). The maps are separable. There is no additional component over a point since both maps have finite fibres, and the hypersurface is generically reduced by separability. This concerns the algebraic local ring, not irreducibility after completion.
+
+Dividing F by the appropriate integral power of `x−x(Q)` therefore makes F a unit in the regular local ring at Q, by factoriality, and preserves (27). Evaluation gives the desired contradiction. This proves (25). It does not dispose of the interior rational slopes: there the level E has positive log height and the trace to the two displayed rational coordinates does not give (27).
