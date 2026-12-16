@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound.
+Result: An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists.
 
-Label: PROVED (elementary shortening and §3 relative to z111 `MIRROR.md`); CONDITIONAL on rational truncated Vojta (V) for §§4–6.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -174,3 +174,43 @@ Suppose (1) holds, `X→∞`, `log p=o(X)`. Then under (V)
 Indeed if `M log p=O(X)` on a subsequence, take `x=p^M`. The marks give `k x²≡l mod hAB`, since `pkx≡−1` and `x≡−pl`. Multiply by G, use `lG=kF`, and cancel k (a unit modulo `hAB`). Hence `hAB|G x²−F`. This is a nonzero integer for large indices: `p∤F`. The common factor contradicts (7), since `log(AB)∼2X` and `log rad(x)=log p=o(X)`. This works without `k/l→1`, without (18) of CONTACT and without a fixed conic. It is not a bound for unmarked tuples.
 
 In particular at fixed p even a proposed **partial** construction prescribing a factor of `ABkl` of positive log share via a divisor of a nonzero bounded sum of signed powers of p of log size `O(X)` per term cannot work under (V). This includes a cyclotomic factor `Φ_m(p^a)|ABkl` of positive log share when `am=O(X)`, by using `p^{am}−1`, even for unbounded index. This does not address factors obtained from arbitrarily high exponents. No use of (V), the square obstruction or the new height statements gives the missing supply at one prescribed prime.
+
+## 7. Direct descent: taking both residues on both shifts
+
+Here we return to p itself. This is separate from the height statements. It follows up the direct minimum proposed in MIRROR §18 by coupling that determinant to `notes/z93/CRITICAL.md` §§6–7 and the inverse-pair height of `notes/z98/INDEX.md` §1. It is important to lower all three thresholds together, rather than charge a result on one shift to a different integer.
+
+Let `p≡1 (8)` be prime, χ the quadratic character modulo p and Q its least positive nonresidue. For `1≤t<p`, take **both** integers
+
+```
+                           N=p+t, pt+1.
+```
+
+Call N marked if it has a negative divisor, i.e. `q|N`, `χ(q)=−1`. This is equivalent to having a negative prime factor. Test the following three positive charges for every negative divisor (including composites), brackets meaning least **positive** residue:
+
+```
+                 [−q]_t,          [−1/q]_t,          t/(t,q+1).      (9)
+```
+
+All charges at t=1 are one. Write B for their global minimum. It exists and `B<Q`, since `Q|p+t` at `t=[−p]_Q<Q`. In particular it is defined by a supply independent of any ES witness. In the determinant construction of MIRROR §18, at `r=[−p]_q>1`, `s=[−1/p]_q`, we have `D=(rs−1)/q=[−1/q]_r` since `D<r`; also `D=[−1/q]_s` if `s>1`. For the last charge, if `q w=pt+1` and `q,w<p`, it is exactly the height of that inverse pair in INDEX. The present test does not require either size bound. The proof of CRITICAL §6 also gives its charge at most `[−q]_t` for marked `p+t` when the latter residue is below Q.
+
+**Payment.** `B=1` implies ordinary ES at p. Indeed any charge one gives `q≡−1 mod t`. At `p+t=q w`, with `q=t a−1`, we have `p=t a w−t−w`, and `χ(aw−1)=χ(q)` since `(ta−1)(aw−1)=ap+1`. At `pt+1=q w` we have `w=t b−1` as well, hence `p=t a b−a−b`. These are negative length-three words in `DEDEKIND_ES.md` §4, with letter one allowed by its boundary argument. Explicitly for `p=T R G−R−G` and `χ(TR−1)=χ(TG−1)=−1`, if T=1 then `TR−1|p+1`; if R=1 then `TR−1|p+1` by `p+1=(T−1)G`, and similarly for G. A negative divisor of `p+1` gives the length-two boundary.
+
+**Theorem.** Assume `B≥2` (or use any trial lower bound `2≤B<Q` valid in (9)). On either row, a mark below `2B` in the index t requires
+
+* `t=B+j` odd, `0<j<B`;
+* with S the entire part of N supported on primes strictly below `min(Q,t/j)`, for **every** negative divisor q of `N/S` there are positive integers c,b and odd `n≥1` with
+
+```
+       c=[q]_t,      b=[1/(S q)]_t,     c,b ≤ j/S,
+       S c b = 1+n t,                 j² ≥ S(1+n t).              (10)
+```
+
+If `t≡3 mod 4`, n cannot be square. In particular S includes the entire 2-part, so a mark requires `j²≥2(1+t)` when `t≡1 mod 4` and `j²≥4(1+3t)` when `t≡3 mod 4`. The two strips are simultaneous at **each** p; the conclusion concerns absence of negative primes, not just absence of one orientation of an ES solution.
+
+**Proof.** No mark with `t≤B` is possible by the first charge. If t is even then N odd and the third charge at most `t/2`, ruling this case out. Otherwise a mark supplies a negative prime outside S, and S is even. For each q as in (10), multiply by the primes of S one at a time, keeping a negative divisor of N. The first two charges require the ordinary residue and the inverse residue of every intermediate divisor to be at most j. The forward residue cannot wrap under any multiplication since every prime used is `<t/j`. In reverse order the same holds for the inverse residue. This proves `S c,S b≤j`. Now `S c b≡1 mod t` and S is even, giving all of (10).
+
+For `t≡3 mod 4` the chosen q is odd. On **both** rows, `χ(q)=(p/q)=(−t/q)=(q/t)=(c/t)` by quadratic reciprocity, using Jacobi symbols. If n were square, every odd prime ℓ of c would have `(ℓ/t)=(−t/ℓ)=(n/ℓ)=1` by (10). At `t≡7 mod 8` the factor 2 also has positive symbol. At `t≡3 mod 8`, `1+n t≡4 mod 8` while `4|S`, leaving c odd. This contradicts `χ(q)=−1`. ∎
+
+**Constructive use.** Given a trial B, any violation gives a strictly lower charge at that very integer: use an odd negative prime of the row and its successive multiples through S, stopping on failure of the three tests (for even t use the third test immediately). No divisibility by a fictitious cofactor is required. In contrast with the one-direction bound `S≤j` near a factorial threshold in CRITICAL, here even `S=2` requires a gap of order `√t`, and the third test rules out even indices all the way to `2B`. This compares *different minima*, not a strengthening at an unchanged value of CRITICAL's minimum.
+
+**Gap and screens.** A strictly lower charge need not be the index of a new marked integer. In particular unmarked neighbouring rows are possible: see `notes/z92/COVER.md` §1 at 908041. The minimum need not come from MIRROR's determinant, and this result has not resolved even its remaining `D=2` transfer in §18. F1 uses nontrivial χ, F2 uses the five-slice payment for four only, F3–4 as in §0 with no assertion of a restricted hit. These are deterministic implications at the given prime, not an estimate by averaging shifts.
