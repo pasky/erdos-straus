@@ -16,7 +16,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 02:46 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | R5: §§23–29 fifth model (end extension of true arithmetic, partial PW) | models 1–4 unchanged; model 5 ACCEPT at design level (PROVED rel. inputs, cross-review partial); superseded |
 | 02:50 | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | R5a: clarifications only (GHOST2/3/4 requests), models 4a/4b split | verdicts unchanged; all GHOST2 requests resolved; superseded |
 | 03:05 | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | stable pin: G10 lead, Farey/BCM comparisons | verdicts unchanged; superseded |
-| 03:06 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | stable pin: model-5 character check, transfer order | verdicts unchanged |
+| 03:06 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | stable pin: model-5 character check, transfer order | verdicts unchanged; superseded |
+| 03:17 | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | §7 only: AXIS pointer, G10 addendum as lead | verdicts unchanged; G10 addendum Assessment-level (quick check consistent) |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -67,6 +68,9 @@ Clarification pin, same theorems. All GHOST2 requests from R4/R5 resolved (w(λ)
 
 ## Stable pins `579f2e656…`, `fa0f5710d…`
 New mathematics checked: (i) all five models satisfy full Farey/Th(n)/proper binary reduction via rank-two Gram LLL: `|b₁|⁴≤2S⁴` for `(S²x−by)²+y²` (weaker than z82 §2's `3A²≤4S⁴` but its proof only needs coordinates `<2S` and `y≠0`); (ii) model-5 character check: a nontrivial K-character of H would yield, via `Pic D=0`, a bounded equivariant tensor non-constant on Y; (iii) transfer order for (8) via the Ev-schema. Re-ran `scripts/z83_ie1_mixed.py` (9564 lifts, 114186 escapes, max 6 enlargements; matches; an ordinary z83 check, not a GHOST model).
+
+## `fb0006bbc…` (§7 only)
+Two §7 bullets; model text unchanged. G10 addendum (in a U end extension of true B, for nonscalar Pell γ of d=2 some `γ²ε^{−2r}` is infinitely divisible in G) re-derived in sketch: PW at `d=2H²`, `H=Y_{l!}` gives `θ²≡ε^{2r(θ)} (mod H)`; with `γ=ε^{a_n}β_n^n`, strong divisibility of ordinates forces `n|2(r−a_n)`. Consistent; Assessment-level only, correctly marked not for promotion.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
