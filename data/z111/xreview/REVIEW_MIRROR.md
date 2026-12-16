@@ -12,6 +12,7 @@ Role: independent audit only; no co-authored mathematics. Reviewer replay code l
 | 1 | `0f4bf4267adef94f81eb974a4213de456f7ef494` | A §§1–5 (reverse recurrence, local/dyadic supply), B §6 (unequal-multiplier deep pairs) | **ACCEPT** math; **REVISE wording** of Result A (vacuous negative marks, see §2.3) |
 | 2 | `8628bb2b826353ea58dd45e10574ff230a49e7eb` | + C §§7–9 (conic saturation, no polynomial family, curve sources specialize) | **ACCEPT** (PROVED; C.2 rel. z110 `CONTACT.md` §11.2) |
 | 3 | `57cffa01a6619d9a41df898d6bacc04d92b898e0` | + D §§10–13 (two-scale S-unit rigidity) | **ACCEPT** as PROVED rel. number-field Subspace Theorem + quadratic units; presentation requests (a)–(e) in §4 |
+| 4 | `f59f879cafa1676811d7c788e97b2639feedbfe0` | A/C/D wording fixes per reviewer R3–R5; + E §§14–17 (sign moved to the ordinary side; prescribed prime factors with signed marks) | A–D **ACCEPT** (all requested fixes applied, verified in diff). E **ACCEPT as CONDITIONAL** on GRH for the Kummer fields `ℚ(ζ_r,p^{1/r})`; **REVISE** the hybrid §0 label and three scope sentences (§4b) |
 
 Triage agreed: METHOD-CX / BARRIER-SCOPED; `STATUS delta: none` is correct. No STATUS or FRONTIER §3 promotion is supported.
 
@@ -51,17 +52,37 @@ Hand-verified: §10.1 (`(B−ρA)(ρB−A)=ρT/p²`, `(U−1)²/U=(H−4p²)kl`;
 No error found. Limits of this audit: the Subspace Theorem is used as a black box in its standard projective S-form (no S-integrality needed — the note should say so); the "sequence/subsequence" bookkeeping was checked for logical order, not rewritten; no computation can test D.
 Requests sent 02:22 UTC (presentation/scope, not gaps): (a) disclaim novelty of the Lemma (Evertse-type almost-S-unit statement); (b) state that the coefficient heights are `o(Y)` hence `o(X)` and that supports are fixed before the univariate division; (c) put `k/l→1`, `L→∞` in the sentence "over ℚ the marks specialize on the very same labels" (B's 131 row shows it fails otherwise); (d) keep "does not preserve marks" adjacent to D's converse; (e) say in §0 that E(h,p) is an output of C, no new source.
 
+## 4b. Pin 4 — audit of E (§§14–17) and of the revisions
+
+Revisions: Result A now reads as avoidance of S by the negative component plus the positive mark at S; `ℓ(ℓ−1)`; Evertse-type disclaimer and projective Subspace form; `o(Y)⊂o(X)`; fixed supports; `k/l→1`, `L→∞` in the ℚ-specialization sentence; "S-unit expressions, not marks". All verified in the pin-3→pin-4 diff. `git diff --check` clean on `0421c518..f59f879c`. Author script replayed (same-engine; passes).
+
+**Theorem E as audited.** `u=(h/2)q`, `(q/p)=−1`; fixed `e≡3 (4)`, `e≡−1 (q)`, `e≡−1/2 (p)` (so `k₀=(2e+1)/p≤4hq`, `C₀=(e+1)/u∈ℕ`, `(e/p)=1`, `(K/p)=−1` for `K=4eu`); terminal prime t with (12); then for each finite S and all large dyadic L, split conic labels with `(pk−1)/2=eab`, `(pk+1)/2=ua′b′`, `a≡b≡1 (4L)`, `(a/p)=(b/p)=1`, `ab` prime to `S∪{ℓ | 2eu}`, marks on the tested part. §17: with e allowed to depend on the data, prescribed primes `R₋ | b` (order condition `v₂(ord_ℓ p)=m+1`) and `R₊ | b′` with their signed marks.
+
+Independent computation (reviewer's own ℓ-adic engine with tracked precision and asserted exact divisions; not the author's script):
+* **§14.1, exact big integers**, general integer `t | p^{8n+4}−K`, `t≡−P (2e)`, `t≡P (2u)`, p∈{17,41,73}, n∈{1,3}, `e<90`, `u<60`, `t<3·10⁵`: with `(K/p)=−1` all **68** instances give integral positive split labels with every identity of §§2–3 (`B_i=−1`, `KAB=p²k²−1`, `A=aa′`, `B=bb′`, both factorizations, coprimality, p-units). With `(K/p)=+1`, 14 of 182 instances have p dividing a label: the hypothesis is used and is what the proof says it is.
+* **§14.2**: 250 random 2-adic `(e,t,n)` for each of 9 `(p,h,q)` incl. (241,8,7): parities of `X,Y,F,a′,b′`; `a≡1 (4·2^δ)`, `b≡1 (4)`; the e-, n- and t-toggles with their exact valuations, incl. `v₂(Δb′)=d−δ`. All pass.
+* **§15**: both displayed formulas at `ℓ | e` and at `ℓ | u`: 1104 random instances, exact agreement. Generic `ℓ∤2peu`: in 9031 random instances at least one of `t≡±P (ℓ)` avoids `ab`.
+* **§16 control** (`p=17,h=4,q=3,e=263,u=6,t=8877593,n=3461552387`): t prime (Miller–Rabin), 17 a primitive root (full factorization of t−1), all of (12), residues `(a,b,a′,b′,F)≡(1,1,7,4,5) (16)`, no odd prime below 1200 dividing `ab`, exactly 3,5,13,43 dividing `a′b′`: reproduced exactly. **§17 control** (`e=168359,n₀=3,t₀=23610323897`): `41 | b` (order 40), `5 | b′` (order 4), `a≡b≡1 (16)`: reproduced.
+
+Hand audit of §16: `(e/t)=(t/e)=(−P/e)=−1` and `(u/t)=(P/q)=−1` (Jacobi reciprocity with `t≡1 (8)`, `e≡3 (4)`, `(e/p)=1`), so the cyclotomic class fixes `√a₀`; `X^{g/2}−√a₀` irreducible over `ℚ^{ab}` from `v_q(a₀)=1` and non-normality of the real radical fields; `J∩ℚ^{ab}=ℚ(ζ_M)`; Kummer independence of p from `a₀` modulo r-th powers (valuations at q and p); finite-level density bounded below by `∏_{r|M}(1−1/r)∏_{r∤M}(1−1/(r(r−1)))`; three-range Hooley tail (GRH range up to `√x/log⁴x`, Brun–Titchmarsh band, `p^j−1` product). This is the classical Hooley–Lenstra argument with a Frobenius side condition; no error found. I did not re-derive the discriminant bound `log d_{L_r}/[L_r:ℚ]=O(log pr)` (standard).
+
+**Issues (REVISE, wording/labels only; sent 02:31 UTC as R6).**
+1. §0 label "CONDITIONAL on the tail in §16, PROVED rel. … Dedekind ERH" is a hybrid; it should be **CONDITIONAL on GRH for the Dedekind zeta functions of `ℚ(ζ_r,p^{1/r})`** (with the repository's standing remark that an external Lean check of Dedekind ERH is reported, unrefereed, not replayed; `notes/z99/LIT_UPDATE.md` §1).
+2. Result E must carry in §0 that its conics still cannot be deep exact pairs: the §9 specialization would need positive integers with product `C₀` and sum `Fk₀>C₀+1`. E removes the **sign** obstruction of A, not the **shape** obstruction.
+3. §17 is not simultaneous with the frozen `e,u,k₀` of Theorem E (e depends on `R₋,R₊,L`); and it targets `b`, `b′` only.
+4. E holds at 8/241, so it is no evidence for h=4 (already stated; keep in Scope).
+
 ## 5. Screens, labels, why not ES
 * F1–F4 table: accurate. F2 is exercised for real (A at 8/241, B at 8/131): everything in A–D that holds at h=4 also holds at numerator-8 failures, so none of it can be evidence for E(4,p). The note says so.
 * Why not ES: A gives conics that provably are not deep pairs; B is a counterexample to a weakening; C and D are rigidity theorems whose positive conclusion (E(h,p)) requires an actual deep sequence, which nobody supplies. p is fixed throughout; no averaging; tied modulus (FRONTIER §4 item 4) is untouched: the missing input is exactly the phase at the unknown prime factors of `ab`.
-* Labels: A "PROVED rel. Dirichlet + QR" — agreed. B "PROVED (finite examples)" — agreed. C "PROVED (using CONTACT §11)" — agreed. D "PROVED rel. number-field Subspace Theorem and quadratic units" — agreed, internal review only, novelty not claimed and not checked.
+* Labels: E — CONDITIONAL (§4b), not PROVED. A "PROVED rel. Dirichlet + QR" — agreed. B "PROVED (finite examples)" — agreed. C "PROVED (using CONTACT §11)" — agreed. D "PROVED rel. number-field Subspace Theorem and quadratic units" — agreed, internal review only, novelty not claimed and not checked.
 
 ## 6. Leads inventory (`MIRROR.leads` as of 02:16 UTC; 12 entries)
-1 mixed-sign Pell phase/Jacobi (in note §1); 2 unequal multipliers + recurrence (B, §7; identities hand-checked); 3 shallow equal-k (open, not in note); 4–5 reverse construction (A); 6 terminal generalization, Artin/Lenstra variant (RETIRED by author; not in note at pin 3); 7 growth obstruction (C §7.1); 8 interior-determinant minimum / fold with example q=22,r=5,s=9,p=193 (**not in note; unreviewed**); 9 two reciprocal units (C §8, D §10.1); 10 complementary representations `p=eda²−usa′²=udb′²−esb²` (**not in note; unreviewed**); 11 two-scale S-unit (D); 12 repaired terminal prime t under Dedekind ERH (in progress, unpinned at time of writing).
+1 mixed-sign Pell phase/Jacobi (in note §1); 2 unequal multipliers + recurrence (B, §7; identities hand-checked); 3 shallow equal-k (open, not in note); 4–5 reverse construction (A); 6 terminal generalization, Artin/Lenstra variant (RETIRED by author; not in note at pin 3); 7 growth obstruction (C §7.1); 8 interior-determinant minimum / fold with example q=22,r=5,s=9,p=193 (**not in note; unreviewed**); 9 two reciprocal units (C §8, D §10.1); 10 complementary representations `p=eda²−usa′²=udb′²−esb²` (**not in note; unreviewed**); 11 two-scale S-unit (D); 12 repaired terminal prime t under Dedekind ERH (pinned as E in pin 4, reviewed in §4b).
 Requested 02:22 UTC that 3, 6, 8, 10 be preserved in a short appendix labelled Assessment/unreviewed.
 
 ## 7. Outstanding / limitations
 * Result A wording (§2.3). Presentation items (a)–(e).
-* Lead 12 / Theorem E (ERH-conditional) not yet pinned; unreviewed.
+* E: label and scope items 1–4 of §4b.
 * Reviewer lost ~70 min (01:05–02:19 UTC) to a runaway replay process; pins 2–3 were therefore reviewed 40–20 min after posting, not live. No pin is unreviewed.
 * A provider error on the solver (`WebSocket closed 1012`, 02:19:00Z) was recorded in `ALERT-z111-mirror` and announced; handled by the director.
