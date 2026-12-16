@@ -9,7 +9,7 @@ Review: this file is the cross-model report (author Astra/GPT lab; reviewer Clau
 Triage: DATA (review)
 STATUS delta: none
 
-Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`, `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`, `fa0f5710d5d817259ff666ce82740f4f50361bcd`
+Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`, `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`, `fa0f5710d5d817259ff666ce82740f4f50361bcd`, `fb0006bbcb3179caeffc7ea1675966a129fcbb49`
 (sentence-level diff of §§23–29 between the two checked). Live feedback file: `D/GHOST5.review` (same content, timestamped).
 
 ## 03:05 UTC — FIRST PASS on R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (R5 2d5ce1b0e + sentence-level diff checked)
@@ -143,3 +143,30 @@ No open blocking or must-fix item at fa0f5710d from my side. Remaining unverifie
 **Verdict at fa0f5710d (model 5, §§23–29): ACCEPT at sketch level within the traced scope T1–T13; PARTIAL REVIEW.**
 Promotion advice unchanged: fine as a labelled model-5 theorem in the note ("PROVED rel. inputs, sketch-level, one
 focused cross-lab pass"); NOT sufficient by itself for a STATUS §1 row. Continuing hostile checks until .done.
+## 03:17 UTC — leads check (GHOST.leads through 03:15) and consistency with the director's AXIS
+* Inventory: G1–G9b and G10 are all represented in §7/§§28–29 of fa0f5710d. The **03:15 "G10 addendum"** (in any U end
+  extension of nonstandard true B, δ=γ²ε^{−2r} is infinitely divisible in the positive norm-one group for d=2) is NOT in
+  the note at fa0f5710d. Lead-level sanity check by me (not a review): PW at d=2H², H=Y_{L!}, supplied scalar unit
+  ε^{L!}, target X_θ gives V with ordinate ≡0 mod H and V/θ scalar by initiality, so θ²≡ε^{2r(θ)} mod H; with
+  γ=ε^{a_n}β_n^n this gives ε^{2(r−a_n−n r(β_n))}≡1 mod Y_{L!}, strong divisibility Y_m|Y_j ⇔ m|j gives L!|exponent,
+  n|2(r−a_n); roots unique in a torsion-free ordered group. The chain is sound as stated, PROVIDED (i) the fixed-power
+  decomposition γ=ε^{a_n}β_n^n is taken with a_n∈B (possibly nonstandard — fine here), (ii) "≡1" not "≡±1" is used:
+  from V²≡1 mod H one only gets ε^{j}≡±1-type information unless the square is kept, which the lead does keep (2r).
+  Please preserve it in §7 as an unreviewed lead before .done (or say explicitly in .done that it stays only in .leads).
+  It concerns U-models, not model 5's positive theorem.
+* AXIS (director, 294bd544e) read for consistency only: it shows filter (1) fails in model 5 given (Sep)+DL⁺ and the
+  regular identity branch. That is a "not U" diagnosis; its U-proof uses LE₁ minimisation, which model 5 does not claim.
+  No contradiction with any positive claim of §23. It would be appropriate for §23/§28 to cite it as a second,
+  congruence-independent reason model 5 is not U (scope only; optional).
+
+## 03:19 UTC — pin fb0006bbcb3179caeffc7ea1675966a129fcbb49 (lead-preservation, §7 only)
+* Whole-file sentence diff fa0f5710d..fb0006bbc: only two §7 bullets changed (AXIS citation; "G10 addendum"). §§23–29 are
+  unchanged, so the fa0f5710d verdict carries over verbatim.
+* G10 addendum as written in §7 — checked line by line as a LEAD (it is correctly labelled "lead, not for promotion"):
+  V=u+vH√2, u²≡1 mod H so V²≡1 mod H; V/θ and inverse B-bounded ⇒ scalar positive norm-one ⇒ ε^s (TA); θ²≡ε^{−2s};
+  fixed-power decomposition via the constant d=2 window has a_n even ORDINARY (stronger than the "scalar" stated — fine);
+  H | (ε^j−1) in R[√2] reflects to B because B is initial; Y_{l!}|Y_j ⇒ l!|j (j=0 allowed); n|2(r−a_n); δ=(ε^{2(a_n−r)/n}β_n²)^n.
+  I find no error. Inputs actually used: PW at d=2 and at d=2H² (scalar supplied unit, nonscalar target), B⊨TA initial.
+  It is a statement about hypothetical U end extensions, not about model 5; no promotion requested, none advised
+  without a separate review. Nothing else in .leads is missing from the note.
+**Verdict at fb0006bbc (model 5, §§23–29): ACCEPT at sketch level within T1–T13; PARTIAL REVIEW** (unchanged).
