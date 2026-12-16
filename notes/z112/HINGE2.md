@@ -7,8 +7,9 @@ Result C: At each Mordell-class prime, on two actual opposite rows one can attai
 Result D: A cubic factorization transfers two different fully marked rows with common prime multiplier at deep dyadic phase, with no shape restriction in the nondegenerate case; it can succeed when taking the coordinatewise gcd fails. Label: PROVED (elementary; compact-ratio variant rel. CONTACT §11, infinite example family rel. Dirichlet).
 Result B″: At every fixed prime `p≡1 (8)` both marks can be forced globally with all D's valuation congruences, all the same supports, and just two primes failing the valuation inequalities. Label: PROVED rel. B's inputs.
 Result E: With the exponent 3 in D replaced by an admissible odd m the same nondegenerate transfer is uniform, and one can force integral input labels, both full marks, and exactly **one** failure of integrality among the four factors of the projection. Label: PROVED rel. B's inputs for supply; transfer elementary. Here m may follow k, not necessarily m=3.
-Result F: Comparable label valuations (factor at most three) with a single nonidentity odd scaling mod a power of two suffice at deep dyadic phase, without a shape bound (exact cubing excluded). A two-vector test also works for arbitrary k. Label: PROVED (elementary).
-Scope: A, D, E's transfer and F are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
+Result F: For k as in D, comparable label valuations (matching orientations, factor at most three) with a single nonidentity odd scaling mod `2^j`, `j≥3`, suffice at deep dyadic phase without a shape bound (exact cubing excluded). A two-vector test also works for arbitrary k. Label: PROVED (elementary).
+Result G: At a shared odd label C with `k=C+2^a` and the dyadic hypotheses of §11, the positive-sign part of C gives an ordinary Type II solution for four. This can extract from an actual one-defect cubic pair. Label: PROVED (elementary; infinite example family rel. Dirichlet).
+Scope: A, D, E's transfer, F and G are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
 STATUS delta: none
@@ -376,4 +377,45 @@ Exclude `x=3y` and `y=3x`. Then `2^{v₂(M)}>H₀` suffices for `h/p`. In partic
 * `t≡3 mod 8`: this is exactly (13) on corresponding labels, as 3 is self-inverse modulo 8. The exclusions rule out the two cubing cases of D, which applies directly.
 * `t≡−1 mod 8`: the nonzero sign `(x+y)/8` has absolute values at most `c_r/2`, again giving (17) by repetition. For the negative sign use `(x−y)/2`, congruent to y modulo 2 and of absolute values at most `c_r`. It need not fit together with the first sign in one copy of the box.
 
-This proves F. More generally, the last negative-sign calculation alone works for `x≡−y mod 4` and the same factor-three bounds, giving a common pair; with compact input ratios and dyadic depth tending to infinity, CONTACT §11 suffices on this projection. Neither argument forces (18) or the factor-three bounds at a prescribed prime.
+This proves F. More generally, the last negative-sign calculation alone works for `x≡−y mod 4` with k as in D, the same orientations and the same factor-three bounds, giving a common pair; with compact input ratios and dyadic depth tending to infinity, CONTACT §11 suffices on this projection. Neither argument forces (18) or the factor-three bounds at a prescribed prime.
+
+## 11. Paying past one denominator by using the positive part of one label
+
+The reciprocal power in E can make the negative-sign projection too expensive even after the right sign has been determined. Here is a transfer which does not use this projection at all. It uses one additive identity at order `M−1` and only the part of the other mark shared with a single label. This also makes explicit a numerator-four input.
+
+**Theorem G.** In (6) suppose `k=C+D`, `C|AB`, `D=2^a`, `a≥2`. Write `t=⌈(a+2)/2⌉` and require
+
+    v₂(p−1) ≥ t,      v₂(M) ≥ t−1.                               (19)
+
+Then ES holds at p. This includes `D=4,8,16` and `4|M` at every prime in our domain `p≡1 (8)`. There is no primality condition on k. The input may be marked at h=4 or 8; the guaranteed output is **four**.
+
+**Proof.** C is odd. On C the shared marks say `W≡−pD` and `W²≡1`. Write `C=C₊ C₋` by splitting the prime powers where W is +1 and −1 respectively. Then
+
+    C₊ | pD+1,          C₋ ≡ 1 mod 2^t.
+
+Indeed every prime of `C₋` has order of p with dyadic part `2^{1+v₂(M)}`. On D the second mark gives `C≡−p^{M−1}≡−1 mod 2^t` since `a≥t`. Thus `f=C₊≡−1 mod 2^t`. In particular `f≥3` and `4D|(f+1)²`.
+
+This pays an Elsholtz–Tao II2 period (cf. [WILD_ES](../z78/WILD_ES.md) §6). More generally just `4|D`, `f|pD+1` and `4D|(f+1)²` suffice. Set
+
+    F=(f+1)/4,         X=(f+1)²/(4D).
+
+These are integers, `F²/X=D/4` is integral, and `p≡−4X mod f`. Write `X=i²d` with d squarefree, so `i d|F` and `F=i c d` with c integral. Set `e=(p+4X)/f`, `b=c e−i`; then b is positive since `4i c d e>4i²d`. Now `p=4i b d−e`, `i+b=c e`, giving denominators `i b d,p i c d,p b c d`. This proves G. Both integrality checks on X matter. An analogous payment for eight via the same reconstruction would ask for `8|D` and `8D|(f+1)²`; (19) is not designed to guarantee these in general.
+
+**A genuine one-defect example.** Put
+
+    q=47, r=97, k=4567, C=qr, D=8, B=2, A=C³ q^88.
+
+Then `k=C+D` is prime and `2 q^11≡−1 mod k`. Hence `A≡−2 mod k`, and in the rational cubic factorization (11)
+
+    R=C q^33,        S=1,       T=q^{−11},       Z=2.
+
+Indeed `R/S≡1`, `T/Z≡−1 mod k`: the negative projection itself has the denominator defect. At q the valuation pair is `(91,1)`. All the cubic congruences hold, and this is the only violation of either inequality, at fixed exponent **three**.
+
+There are arbitrarily large primes p with
+
+    p≡1 mod 840,     pk≡31 mod 64,     pk≡1 mod r³,
+    v_q(pk+1)=v_q(p^46−1)=1.
+
+The first two classes agree at 8. At q prescribe the residue of p modulo q and avoid at most two next digits, then use CRT and Dirichlet. Choose `M=8·23·3·r²·y` with y odd. At r the order of p is 16 since `p≡1/8` and 2 has order 48 modulo 97. The step has exactly three factors of 2 and is divisible by `r²`, so `W≡−1 mod r³`. At q it is a multiple of 46 prime to q, so choose y odd by the same lifting as in §5.3 with `W≡−1/(pk) mod q^91`. This also gives `W≡1 mod q`. Finally `W≡1 mod 64` since `p≡1 mod 8`. Thus both marks hold at 4 and the second fails at 8. Take p large enough to avoid the fixed labels and sums. With this k neither original product nor the reduced negative projection `1/(2q^11)` works with either ordinary mark: they fail by the opposite sign at r or the valuation at q for the `1+pk` test, and `q∤p+k` since `q∤k²−1`.
+
+G instead takes `f=q=47`, giving `X=72`. In this example `8D|(f+1)²` as well, so even the stronger reconstruction at eight works; joint marking of the initial rows at eight is a different question. Replay at `p=2021030873401` by `asymmetric()` in the §3 command (trial division, actual exponent lift, both full marks, failed ordinary tests with the original multiplier, and exact unit fractions). No source at arbitrary p follows. In particular E fixes a different arrangement of the shared labels and does not guarantee either `D=2^a` or `k=C+D`.

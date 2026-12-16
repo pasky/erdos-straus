@@ -97,7 +97,39 @@ def projection():
     print('cubic projection OK:', A, C, R, T)
 
 
+def asymmetric():
+    p, q, r, k = 2021030873401, 47, 97, 4567
+    assert prime(p) and p % 840 == 1 and prime(k)
+    C, D = q*r, 8
+    A, B = C**3 * q**88, 2
+    assert (p*k+1) % 64 == 32 and (p*k-1) % r**3 == 0
+    assert (p*k+1) % q == 0 and (p*k+1) % q**2 != 0
+    assert pow(p, 46, q**2) != 1 and (2*pow(q, 11, k)+1) % k == 0
+    assert gcd(p, k*A*B*C*D*(A+B)*(C+D)) == 1
+    assert (A+B) % k == 0 and C+D == k
+    # Lift odd y one digit at a time; the step includes 8, not 16.
+    L, y, step = 8*23*3*r**2, 1, 2
+    for n in range(2, 92):
+        modulus = q**n
+        candidates = (y+i*step for i in range(q))
+        y = next(z for z in candidates if (k*pow(p, L*z+1, modulus)+1) % modulus == 0)
+        step *= q
+    M = L*y
+    assert M & -M == 8
+    assert pow(p, M, r**3) == r**3-1 and pow(p, M, q) == 1
+    assert (1+k*pow(p, M+1, 4*A*B)) % (4*A*B) == 0
+    assert (pow(p, M-1, 8*C*D)+k) % (8*C*D) == 4*C*D
+    for n in (p+k, 1+p*k):
+        assert all(n % (4*a) for a in (A*B, C*D, 2*q**11))
+    t, rem = divmod(p+288, q)
+    assert rem == 0 and t > 6
+    b = t-6
+    assert sum(Fraction(1, n) for n in (12*b, 12*p, 2*p*b)) == Fraction(4, p)
+    print('asymmetric projection OK: M =', M)
+
+
 if __name__ == '__main__':
     replay()
     small_classes()
     projection()
+    asymmetric()
