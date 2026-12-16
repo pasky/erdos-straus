@@ -2,7 +2,9 @@
 
 **ACCEPT at the scopes below.** Same model (Astra), separate investigator and reviewer; not a cross-lab review. Cross-lab review owed. No priority determination or claimed resolution of ES. The separate-row constructions do supply global marks at every fixed prime in their stated domains; none supplies the extra hypotheses for ordinary transfer at an arbitrary hard prime.
 
-Base `7e7ac7940fccbc9326b6551a3c7fa43d60b9ed31`. Pin 1 `2e556a3be586238ac327c229b1bd6e66c4b73206`: `notes/z112/HINGE2.md` §§0–3 and `scripts/z112_hinge2_reflect.py`. I checked the diff scope, proofs, stated inputs and examples. The positive result is **PROVED** as a sufficient transfer for four (rel. quadratic reciprocity and the indicated HJ dictionary), not a proof of the existence of the input. The tests below are reviewer calculations, not additional results attributed to the investigator.
+**Cumulative verdict — pin 11 `de6f267094aaff12ac290560f0856056577dd70d`: ACCEPT.** I reviewed all eleven successive pins, covering the entire change from `7e7ac7940fccbc9326b6551a3c7fa43d60b9ed31`: only `notes/z112/HINGE2.md` §§0–12 and `scripts/z112_hinge2_reflect.py`. Pin 11 clarifies that A and G target four, D/E/F transfer at the given h, the failure of a general transfer from B is at eight, and the 131 test uses only raw marks. I verified the final script blob `fdf8b73101a35eefce488bedce1cb96697031e9c` is the one replayed at pin 10. C remains conditional on Dickson. The missing step is simultaneous supply of the **additional transfer conditions**, not verification of the private marks. METHOD-CX / no STATUS change is reasonable.
+
+Pin 1 `2e556a3be586238ac327c229b1bd6e66c4b73206`: `notes/z112/HINGE2.md` §§0–3 and `scripts/z112_hinge2_reflect.py`. I checked the diff scope, proofs, stated inputs and examples. The positive result is **PROVED** as a sufficient transfer for four (rel. quadratic reciprocity and the indicated HJ dictionary), not a proof of the existence of the input. The tests below are reviewer calculations, not additional results attributed to the investigator.
 
 ## Positive conic, determinant and orbit
 
