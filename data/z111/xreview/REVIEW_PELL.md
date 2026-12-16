@@ -3,7 +3,8 @@
 Reviewer: Claude (Opus), independent of the author lab (Astra). Single audit, no other reviewer files, GHOST or other worktrees read.
 Reviewed pins (both on `campaign/z111-pell`, only `notes/z111/PELL.md` changed since base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`):
 * `7cfd8589d30bae1cb69d4344f3cb4ee4e91b6260` (§§0–4): **ACCEPT** (§§1–4 of this report).
-* `a47d5eb944a8741984c55d287fc7d03ac592e31e` (descendant; adds §5 only, 16 lines, §§0–4 byte-identical): **ACCEPT** (§5 of this report). This is the current verdict for the note.
+* `a47d5eb944a8741984c55d287fc7d03ac592e31e` (descendant; adds §5 only, 16 lines, §§0–4 byte-identical): **ACCEPT** (§5 of this report).
+* `2915cb1c1805d3ed501eee495e580218bd383df1` (descendant of a47d5eb9; **FINAL**; four wording lines in §§0–1, §5 byte-identical to a47d5eb9): **ACCEPT** (§6 of this report). This is the final verdict for the note.
 Sources checked on main: `notes/z75/IE1_ES.md` §2 (the window `W₂`), `notes/z83/IE1_DECIDER.md` §10 (U, IR, the `∀E₁` conservation), `notes/z110/UNITS.md` §0–1 (the signed-U convention), `FRONTIER.md` §3 item 18.
 
 **Verdict on §§0–4: ACCEPT** (mathematics correct as stated; four minor, non-blocking clarifications and one export correction below). Label PROVED is justified **relative to** z75 §2, z83 §10 (Kaye conservation, which is itself credited with the original unseen), Shepherdson's criterion, classical Pell, Amoroso–Dvornicich and Schinzel. No ES and no IE₁/IE₁⁻ provability decision is claimed, and none follows.
@@ -60,3 +61,14 @@ G3 (optional) the valued-marks paragraph could add "valuations nontrivial on ℚ
 * No nonzero L-values: from m=1, `t₁=ε^{a_n}t_n^n` in L^× gives `ψ(t₁)≡2a_n (n)`, so λ(γ)∈ℤ, contradiction. Correct, and it is the same §3 mechanism.
 * *Reviewer-originated remark (director only, not the author's claim):* hence the only L-rational places of `M=⋃L(T_k)` send α to 0 or ∞, whereas the untwisted Kummer tower `⋃L(S^{1/k})` also has `S↦1`; so M is not L-isomorphic to the untwisted tower. This sharpens "twisted" but is not needed for the note.
 * Limitation (accurate in the note): this is a necessary structure inside F′, not an exclusion of any F. In particular it is compatible with large fields (e.g. ones containing all compatible roots of a transcendental), and F with algebraic numbers beyond ℚ is outside its hypothesis (there α may be algebraic, handled only by §4).
+
+## 6. Final pin `2915cb1c1805d3ed501eee495e580218bd383df1`: F1–F4 fixes
+
+**Verdict: ACCEPT (final).** Diff against `a47d5eb944a8741984c55d287fc7d03ac592e31e` is four changed lines; §§2–5 unchanged (§5 verified byte-identical).
+* **F1 resolved.** The window is now proved directly with the note's bounds: base `X=3,Y=2` at n=1; step keeps X if `X>n+1`, else `X=n+1` and `X'=3X+4Y` satisfies `n+1<X'≤7(n+1)` because `0≤Y<X` (`3X<X'<7X`), with `Y'=2X+3Y≥0`. Checked; open algebra only, so IOpen proves base and step and U proves IW₂ without conservation.
+* **F2 resolved.** LE₁ in IE₁ is now justified (IE₁≡IU₁ by reversing a bounded interval; LE₁ from IU₁), pointing to z110 `RISE.md` §2, which uses the same step (line 73 there). Nit, non-blocking: the attribution "Wilmers' least-number result" is not verified by me (RISE §2 does not name Wilmers for LE₁; it cites Wilmers only for the *open* `IE₁⊢LU₁`); the self-contained reason in the parenthesis suffices.
+* **F3 resolved.** Label now "PROVED via the z75 window argument and, for U and IE₁⁻, z83 conservation; absolute for IE₁ subject to the ordinary inputs". Correct.
+* **F4 resolved.** STATUS delta now "none; FRONTIER logic screen." Correct per AGENTS §3.
+* **G1–G3 (from §5) remain open, non-blocking:** §0 does not mention §5's valued-marks result and its valuation-theory inputs (the exporter should add the valued-marks clause to any FRONTIER line only with that scope); the closing sentence of §5 is an assessment about a subfield of F′, not a further exclusion; p-adic and non-⋂kΓ=0 valuations are not covered.
+
+**Coverage summary.** Independent: every step of §§1–5 replayed on paper by the reviewer; finite ℤ sanity replays (IW₂ for n<10⁵, H and `4|Y`⇔square along `ε^i`, i<40, unit-group exponents for m∈{4,5,7,8,9,25,125}) in reviewer scratch, outside the repo. No same-engine replay exists (the note has no scripts). Relative inputs not re-derived: z83 §10 conservation (Kaye, original unseen), Shepherdson, Amoroso–Dvornicich, Schinzel, standard valuation theory. No literature/priority check (no network). Reviewer-originated remarks (extension of §3 to F finite over ℚ(T); the twisted tower has only the two L-rational places 0, ∞) are flagged for the director and are not part of the author's claims.
