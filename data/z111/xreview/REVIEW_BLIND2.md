@@ -4,7 +4,7 @@
 
 * Reviewed pin: `31f243ccbd4d602aabe1e1205df9f5bf7da25f15:notes/z111/BLIND.md` §§0–3 (the only file changed since
   `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`; 104 lines). Announced in `D/BLIND.ready` 01:13:29 UTC.
-* Reviewer: BLIND2, single audit, 01:14–01:30 UTC 2026-12-16. I did not read `D/BLIND.review`, `REVIEW_BLIND.md`, or any
+* Reviewer: BLIND2, single audit, 01:14–01:27 UTC 2026-12-16. I did not read `D/BLIND.review`, `REVIEW_BLIND.md`, or any
   other review; no private sessions or scratch of others.
 * **Verdict: ACCEPT (mathematics of Theorem A and of Consequence 1), with four REVISE-level scope/label items R1–R4
   that are owed before any master-file promotion.** No error found in the proof. Label supported:
@@ -72,10 +72,20 @@ gcd(k,q−1)≤k) can be prescribed. Consequences 2 and 3 are stated with correc
 solutions; 9601 prime, 4·13·185=9601+19, (−52)⁻¹≡4 mod 19, pow(13,4800,9601)=9600, pow(601,4800,9601)=1. These are
 scope controls only, as the note says.
 
-**(f) Toy falsifier at small B (reviewer-originated, DATA only, not a proof input).** `D/RBLIND2-scratch/toy.py 1200
-43 400000000`: of the 273 integers n≡1 mod 840, n<4·10⁸, that are nonresidues at every prime 11…43, **all 273 lie in
-an ET atom of period ≤1200**. This does not contradict Theorem A (B must be large, prefix must be a good square
-prefix) but shows the "sufficiently large B" is essential and that the theorem says nothing at small B.
+**(f) Toy falsifiers at small scale (reviewer-originated, DATA only, not proof inputs; truncated catalogues).**
+* `D/RBLIND2-scratch/toy2.py 1200 B P X` (integers n≡1 mod 8, QR at odd primes ≤B, fixed sign at every prime in
+  (B,P], tested against all atoms of period ≤1200): B=7, P=43, n<2·10⁸: NR tail 754 candidates, **0 uncovered**;
+  QR tail 2353 candidates, 1974 uncovered = exactly the number of squares s² with (s, 43#)=1 (so every non-square
+  candidate is caught). B=23, P=53, n<4·10⁸: NR tail 386 candidates, **0 uncovered**; QR tail 2796, 2674 uncovered.
+  So at B=7 and B=23 an all-NR tail is fully caught already by periods ≤1200. This does not contradict Theorem A
+  (B≥B₀ ineffective, good prefix required) but shows that "sufficiently large B" is essential, that the onset is far
+  beyond any range where integers can be inspected, and that the theorem says nothing about small B.
+* `D/RBLIND2-scratch/wq.py 60 q…` (the mechanism of §3 at one prime: all atoms of period q·u, u≤240, random
+  all-square prefix s² below q, 40 samples): truncated w_q (with multiplicity) has mean 2.09, 1.12, 0.79, 0.144,
+  0.126, 0.068, 0.036, 0.021 at q=103, 251, 503, 1009, 2003, 4001, 8009, 16001, i.e. q·w ≈ 150–400, roughly flat:
+  the largest-prime gain q^{−1+o(1)} is visible, with a large constant (truncated w_q first drops below 1/8 near
+  q≈2000; the untruncated sum is larger). In all 320 samples every live excluded residue is a nonresidue at q
+  (assert), as square exclusion demands. Truncation means this is a lower bound on w_q and only a direction check.
 
 ## 3. Required revisions (R) and remarks before promotion
 
@@ -83,9 +93,10 @@ prefix) but shows the "sufficiently large B" is essential and that the theorem s
   list the master/historic quotes that need a label change if accepted. My inventory (`git grep 'PC(F\|(PC)'`):
   - `FRONTIER.md` §7 lines 2698–2701: "**PC(F,η) and log F(y) ≤ c_η√y** … imply ES", "PC is unproved", "not a no-go
     for dense many-prime (PC)" → PC(F,η) (profinite form) is **REFUTED for all F,η**; the two bridges are true but
-    vacuous; the parenthesis "not a no-go" must go.
-  - `WAVES.md` z68 lines 412–413 "(PC) with log F(y) ≤ y^{1/2−ε} gives eventual ES" and the z76 line 341 if it quotes
-    the bridge → mark hypothesis false (z111).
+    vacuous; the parenthesis "not a no-go" must go. Also line 2775 ("still CONDITIONAL on unproved `PC(F,η)`") and
+    line 2833 ("the `(PC)` bridge still requires **both** `PC(F,η)` … and …").
+  - `WAVES.md` z68 lines 412–413 "(PC) with log F(y) ≤ y^{1/2−ε} gives eventual ES" and z76 line 341 "still
+    CONDITIONAL on unproved `PC(F,η)`" → mark hypothesis false (z111).
   - `OPERATIONS.md` line 95 "`PC(F,η)` AND eventual `log F(y)≤c_η√y` … imply eventual ES" → same.
   - `STATUS.md`: no quote of PC found (lines 68, 224 cite ALPO_TRANSFER Thm G/§7 only); whether a §4 line is owed is
     the director's call under the "would a reader be misled" test — I think one short §4 line is warranted because
@@ -117,7 +128,7 @@ prefix) but shows the "sufficiently large B" is essential and that the theorem s
   enumeration to period 1200 (catalogue shape, multiplicity bounds, square exclusion); definition/quantifier check
   against `Z68_PC2.md` §1, §4, §6 and `ALPO_TRANSFER.md` §6; master-quote inventory.
 * Same-engine: only the scope controls in §2(e).
-* Limitations: one reviewer, ~20 minutes; the moment bounds are asymptotic with unspecified constants and were
+* Limitations: one reviewer, one short pass (~13 minutes); the moment bounds are asymptotic with unspecified constants and were
   checked by argument, not numerically; no Lean; I did not re-prove ET Prop 1.6 or the completeness of Prop 1.9
   (taken as the definition of U); the "≥1−B^{−1+o(1)}" proportion and the role of β were checked only as stated.
   This is a statement about the profinite set U, **not about ES, not about any integer or prime**.
