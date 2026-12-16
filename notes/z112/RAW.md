@@ -4,7 +4,7 @@
 
 Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
 Result (payment): A positive window with `k=4x−p | u+v`, coprime u,v and `uv|x²` descends to an ordinary Type II solution if `x·gcd(uv,x)/(uv)>p/4` (§14). The launch need not itself be paid or bounded. Real-order payment criteria in §§11–12.
-Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–12,14 elementary); CONDITIONAL illustration in §13 on the unverified EMW inputs to DRIFT §9; Assessment on the missing descent.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–12 and §14 descent elementary); CONDITIONAL illustrations in §§13–14 on the unverified EMW inputs to DRIFT §9; Assessment on the missing descent.
 Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
@@ -460,7 +460,7 @@ This implication does not select a paid minimum. On the `1129` orbit of §10, on
 
 ## 14. Descent from a doubled exponent budget
 
-Here is a direct way to use the scalar idea with **no** parity restriction on the excess factors. It gives a price test before reducing, even for arbitrarily large launches. Use the positive Type II signed multiplier `u/v` of [z81 CAP_ZERO §1](../z81/CAP_ZERO.md) with `δ_p=0`. The ordinary test is `uv|x` and `k|u+v` with k as in §1. We now allow **twice the available valuation at each prime of x**. This is not a fixed additive cap.
+Here is a direct way to use the scalar idea with **no** parity restriction on the excess factors. It gives a price test before reducing, even for arbitrarily large launches. Use the positive Type II signed multiplier `u/v` of [z81 CAP_ZERO §2](../z81/CAP_ZERO.md) with `δ_p=0`. The ordinary test is `uv|x` and `k|u+v` with k as in §1. We now allow **twice the available valuation at each prime of x**. This is not a fixed additive cap.
 
 **Theorem.** Let `p≡1 mod 4` be prime and take positive integers `x,u,v` with
 
@@ -507,6 +507,17 @@ The concave expression has equal values at the endpoints. Hence `qr≥2` would g
     (4x−p)/x² = 1/y + 1/z,            gcd(x,y,z) > p/4.               (17)
 ```
 
-Indeed write `(y,z)=s(u,v)` with u,v coprime. Then `k s u v=x²(u+v)`, so `uv|x²` and `k|u+v` since `gcd(k,x)=1`. As `s=x²F/(uv)` and `gcd(F,uv)=1`, `gcd(x,y,z)=gcd(x,s)=H` by the same valuation calculation. Conversely the launch gives the indicated y,z by that formula. This moves the demand for exact integrality to a common divisor, not a continuity argument near rational triples.
+Indeed write `(y,z)=s(u,v)` with u,v coprime. Then `k s u v=x²(u+v)`, so `uv|x²` and `k|u+v` since `gcd(k,x)=1`. As `s=x²F/(uv)` and `gcd(F,uv)=1`, `gcd(x,y,z)=gcd(x,s)=H` by the same valuation calculation. Conversely the launch gives the indicated y,z by that formula. This moves the demand for exact integrality to a common divisor, not a continuity argument near rational triples. The p-unit qualification matters here. Without it, `p=17, (x,y,z)=(306,81,1836)` gives (17) with gcd 9, but even an arbitrary payment at first denominator 9 is impossible: the residual `19/153` would require a divisor of `153²=3⁴·17²` congruent to `−153≡−1 mod 19`, and the fifteen residues `3^i 17^j` (`0≤i≤4,0≤j≤2`) miss −1.
 
-**Checks and scope.** At `3361`, a reverse reflection from a known hit gives `x=84150, u=5, v=333234, k=333239`. Then `ρ=99, H=850`, and `(a,c,J,F)=(5,34,5,1)` gives `(850,25p,170p)`. In contrast `p=97,x=30,u=1,v=45` gives `k=23,ρ=3,H=10`; no ordinary payment by this orbit test, although ES holds at 97. The examples replay by substitution. F1–F4: the launch itself requires a nonresidue by the sign argument of §1 for p-unit x; the coefficient four in (16) is used literally, and the theorem neither predicts launches at composite zeros nor fixes a support, star or level. Even a launch of unlimited height that meets the price forces the small exact identity at H. I do not have a way to force such a launch at a prescribed prime.
+**Checks and scope.** At `3361`, a reverse reflection from a known hit gives `x=84150, u=5, v=333234, k=333239`. Then `ρ=99, H=850`, and `(a,c,J,F)=(5,34,5,1)` gives `(850,25p,170p)`. In contrast `p=97,x=30,u=1,v=45` gives `k=23,ρ=3,H=10`; no ordinary payment by this orbit test, although ES holds at 97. The examples replay by substitution.
+
+**A conditional check on trying to grow the launch.** Even without `H>p/4`, the stopping inequality gives `H≤x_stop≤2p/3`. Also `F≤u_stop+v_stop≤x_stop²+1`, so `a,c,J,F` are bounded polynomially in p, independently of the starting x. In particular any family of launches with `log p=o(log x)` and `x→∞` has `log q,log r∼(log x)/2`: use `qr=x/H` and `q<4cJF r, r<4aJF q`. Completing the square gives
+
+```
+  (4H²F²−ac)r²−a pF = (a q−2HF r)²,
+  (4H²F²−ac)q²−c pF = (c r−2HF q)².
+```
+
+Thus **conditional on the §13 input**, even with the parameters moving arbitrarily in this regime, primes occurring exactly once in ρ and outside `pH` contribute at least `((5−√10)/9−o(1))log x` to its logarithm: add the two bounds using `gcd(q,r)=1`, then discard the primes in `pH`. Each such prime occurs exactly once in x and twice in uv. The estimate forces many excess factors in logarithmic weight but gives no lower bound for H; indeed iterating alternating outward reflections from the `97` example leaves `H=10` fixed while x tends to infinity (at each step reflect the smaller of q,r to at least three times the larger). This distinguishes the payment threshold from a claim about simple primes.
+
+F1–F4: for p-unit x the launch requires `(uv/p)=−1` by the sign argument of §1 prime by prime, since `rad(uv)|x` (if even, `8|4x`) and `−uv≡v² mod k`. The reflection argument can adapt to higher numerators and so cannot be its own supply mechanism at four. The theorem neither predicts launches at composite zeros nor fixes a support, star or level. Even a launch of unlimited height that meets the price forces the small exact identity at H. I do not have a way to force such a launch at a prescribed prime.
