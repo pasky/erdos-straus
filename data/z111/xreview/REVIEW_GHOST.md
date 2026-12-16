@@ -3,7 +3,7 @@
 Reviewer: z111-rghost (other lab than the author). Charter: `campaign-z111/REVIEW.md`. Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scripts or data in the lane). This report is the only file I commit.
 
-**Current verdicts (stable main pin `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`).**
+**Current verdicts (stable main pin `fa0f5710d5d817259ff666ce82740f4f50361bcd`).**
 
 | Part of `notes/z111/GHOST.md` | Verdict | Coverage |
 |---|---|---|
@@ -28,6 +28,7 @@ No part is an IE₁ decision or a U-model (the author says so; the note exhibits
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§1–22 unchanged except one §0 line; new §§23–29 (model 5) not audited. `git diff --check` clean. |
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | Diff since R5 read in full for §§0–17: §0 rewritten per model with review pointers and "none is a model of U"; §7 leads extended (G5–G9b, pointers to the director's `PELL.md`, `ORDER.md`); bookkeeping clarifications in §§9–13, 16–17 (jets over `ℚbar`, Gauss content, order-stabilization level `j₀`, no rational character of the frame group, side assignment at primes dividing a nonzero value, diagonal levels, linear systems for tangent lifts over `k_p`). No theorem changed; no objection. Changes to §§18–29 not audited. `git diff --check` clean. |
 | stable | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | Diff since R5a read in full (9 lines; §§0, 7, 15, 23, 29). §0: model-3 STATUS text marked "review partial, not proposed for STATUS". §7: G10 as an unverified lead. §15: sanity replay of the existing `scripts/z83_ie1_mixed.py`; I replayed it (`9564 lifts, 114186 coprime divisor escapes; maximum 6 enlargements`, identical); as the author says, it is not a test of the retained-cofactor form. §29: new comparison sentence "all five constructions include full Farey brackets, `Th(n)` and proper binary reduction" from rank-two Gram LLL; I checked the substitution into z82 `FAREY_IE1` §2 (`A·A/2≤S⁴` gives `A²≤2S⁴`, hence `|S²x−by|,|y|<2S`, `y≠0` for `S≥2`, `|yt−x|<4/S≤32/Q`), so it holds rel. that section for every ring with IOpen + Bézout + rank-two Gram LLL; for models 2–5 it inherits their review status. Verdicts unchanged. `git diff --check` clean; cumulative diff since base is the single file `notes/z111/GHOST.md` (893 lines). |
+| stable 2 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | Diff since `579f2e656` read (28 lines): one phrase of the §0 Label (model 5 "sketch-level, partial review, not proposed for STATUS") and edits inside §§23–27 (model 5, answering another reviewer). §§1–22 are byte-identical apart from that Label line, so all verdicts carry over. Model 5 edits not audited. `git diff --check` clean. |
 
 ## 2. What was checked, and how (model 1)
 
