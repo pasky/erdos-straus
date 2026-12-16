@@ -1,9 +1,9 @@
 ## §0
-Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and near-product-formula laws on profinite ET avoiders.
+Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and a law on profinite ET avoiders matching arbitrary polynomial tensor comparisons up to interval deformation and `o(λd)`.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules. §7.2 (14), §8 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17) only Dirichlet GRH; (18) elementary.
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary.
 
-Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–8 concern one-parameter tensor loss and profinite laws only; no archimedean or global tensor comparison for such fictitious inputs. No proof of ordinary ES.
+Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. No proof of ordinary ES.
 
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_GAIN2.md`, same model, cross-lab review owed.
 
@@ -267,7 +267,7 @@ Explicitly expand the square: incompatible earlier assignments contribute zero, 
 
 For an event at r, before conditioning on S the mass of its surviving occurrences is at most its `H_r(·|V_r)` probability times `𝔼(I_r(1+8w))`: on continuing, the density inflation is at most `1/(1−4w)≤1+8w`. Divide by `Pr(S)`. Now `𝔼 I_r−Pr(S)≤r^{−1+o(1)}` by (15) starting just before r, with a harmless absolute constant at the boundary, and `𝔼(I_r w)≤r^{−1/2+o(1)}` by Cauchy. This proves (14). ∎
 
-For the resulting law, the **total excess of the mean drops** on any set of late primes over the corresponding prescribed Haar means is at most `O(dλ)` for a degree-d tensor: apply (11), (14), and `Σ_r r^{−1/2+o(1)} log r/r<∞`. This is a one-sided upper bound. In fact one may use different local functionals and tensors at each prime if degrees and scales are bounded by d and λ. The same law works for every such test. With `V_r` the full units and including the bounded early cost, this gives
+For the resulting law, the **total excess of the mean drops** on any set of late primes over the corresponding prescribed Haar means is at most `O(dλ)` for a degree-d tensor: apply (11), (14), and `Σ_r r^{−1/2+o(1)} log r/r<∞`. This bounds even the sum of the positive parts of the individual mean differences, not a difference of two infinite sums. In fact one may use different local functionals and tensors at each prime if degrees and scales are bounded by d and λ. The same law works for every such test. With `V_r` the full units and including the bounded early cost, this gives
 
     Σ_{r≤Y} 𝔼 D_{T,r}(z_r) ≤ d λ (log Y + O(1))                    (16)
 
@@ -303,3 +303,87 @@ For instance with `F(X)=∏_{i=1}^d(X−a_i)`, `a_i≠p`, `|a_i|≤p^A` for fixe
 where p is prime and r runs over primes. In fact for each prime power `m=r^j≠1` with `r≠p`, the count of h in the summation congruent to `z_r−p mod m` is at least `2⌊H/m⌋` (one floor from each sign). If `m/2≤H<m` and this residue is nonzero it is at least one greater. The floors sum with the indicated log weights to `2 log(H!)`. This proves (18) and the analogous detection at every power in `(H,2H]`. Thus exact upper bounds with no error for the individual shifts through H would force concentration at the true digits for every `r^j≤2H`, `r≠p`, by using all shorter intervals too. Under the law constructed for (17), `z_r≠p mod r` for every late `r≠p`. Hence for `H→∞`, `H<p`, the mean excess per shift in (18) is at least `1/2−o(1)` by PNT. This obstruction is about the artificial law, not about ES: the true tuple `z_r=p` has zero excess. A successful comparison still needs to leverage actual size or higher interactions at the precision where the two laws part company. There is no contradiction from inserting the artificial tuple into A3, whose tensor must be the same global tensor at every place.
 
 **Screens for §§7–8.** F1: a square prefix is built into the auxiliary law, not a prime-square discrimination argument. F2: the displayed forbidden classes use numerator 4; neither local degree nor the scalar product formula supplies a class for 8. F3/F4: no recovery of the prime-line (★) test is inferred from density losses; real solutions at composites and at restricted zeros may use other classes. `FRONTIER.md` B1/B6: the restrictions on what can be forced by *every* profinite avoider do not transfer these results to an ordinary size-bounded input.
+
+## 9. Simultaneous adelic comparison on an avoiding law
+
+The degree test (16) ignores the generic losses, the cost of representing T at infinity, and the rank of the tensor. We now keep them. The issue is whether an auxiliary tensor can force an ET hit by showing that *every* profinite avoider incurs more loss than a height budget computed near the input p. Here the references for A's law, Gauss extension and height with cuts are A:187–240,1045–1218,1222–1272,1322–1415.
+
+### 9.1 The test
+
+Let `η,ζ>0`, `η+ζ<1`, and let `p→∞` be positive integers, for instance the prescribed hard primes. Put `Y=p^η`, `Z=ζ log p`. Through B as in §7.2 start with square units, then at each prime `B<r≤Z` allow **any prescribed measurable set** of unit probability at least `1/4` under `H_r`. For example one can match all quadratic signs of p through Z if p is square through B. After Z there is no prescription other than ET avoidance. Pick `η<η′<1−ζ`, and put
+
+    M=lcm(1,…,⌊Z⌋),   N=⌈p^{η′}⌉,   I=[p,p+MN),   t=λ log N.
+
+Thus `MN=p^{ζ+η′+o(1)}=o(p)` by PNT. Consider the following tests:
+
+* Any nonzero placed polynomial tensor `T(X,U)` with algebraic-integer coefficients and degree ≤d in X. U is any finite list of additional formal variables with arbitrary Gauss weights w, or empty. The scale λ is any positive real number. Use the same placements and test data at all places. The tensor and all these quantities can depend on p.
+* Put `C=H_{0,w}(T)` (geometric value), and for ordinary r-adic `z_r` use `Π_{λ,r;w}(T(z_r,U))` for the specialization of a realization of A's local functional in the sense of (10), retaining U. Explicitly it is the local Gauss value at `(0,w)` less the digit loss. Take the local expectation of A independently of the test input law.
+* One archimedean cost `ℳ` is the maximum over integers `n∈I` of the mean over complex embeddings of
+
+      log sup_{|V|=|U₁|=⋯=1} ‖T(n+V,U)‖_F .
+
+  Alternatively, at each such n use **any** valid right side in A:1403–1415 divided by λ, with polynomial `T(n+V,U)` and weights `(t,w)`, taking precisely the infinite places for the places of deformation. Take the maximum of these costs. In particular any proposed archimedean improvement must respect the hypotheses of A's cuts at the shifted tests used, not just at p.
+
+**Theorem (conditional on A as above and relative to the inputs of (14)).** One law with the stated prescriptions on U's **avoiding profiles** (in this paragraph U for the set in §7.2, not the formal variables) gives for **every** test
+
+    Σ_{r≤Y} 𝔼 [ C − Π_{λ,r;w}(T(z_r,U)) ] ≤ λ ℳ + o(λd).           (19)
+
+The `o(1)` multiplier depends only on the fixed cutoff parameters and the bounds of §7.2, not on the tensor data or prescribed sets. For `d=0` the error is zero. When there are no extra variables and coefficients are nonnegative rational integers, one may take `ℳ=log ‖T(p)‖_F` in (19): by positivity the circle supremum exceeds that norm by a factor at most `(1+(MN+1)/p)^d`. Also `H(T(p))≤C`; that replacement on the left is allowed for nonzero `T(p)`.
+
+This is a scoped barrier. For example, on a nonnegative test, a lower bound for the displayed left-side costs **at every avoiding profile** greater than `λ log ‖T(p)‖_F + ελd` with fixed `ε>0` and `d>0` is impossible for large p. A positive linear combination with external nonnegative weights likewise pays at most the sum of the errors in expectation. This does **not** preclude a proof requiring only the actual p-specific tuples, additional sign data at larger primes, lack of stability under archimedean displacement, a smaller strict margin, or nonlinearly combining the losses. The law is on profinite data, not a supply of integers of bounded size. In particular the geometric value at a hypothetical global tensor is not asserted to exist on a varying tuple.
+
+### 9.2 Proof
+
+The proof uses the law (14) with all-unit prescriptions after Z. We give details of both the passage to extra formal parameters and the comparison of small and large primes.
+
+First, (12) and (13) still apply to the variable X alone with U retained throughout. For clarity write `Π` for either a local functional or H. For `A_j(U)=[X^j]T^{⊗m}`, the weighted coefficient estimate is
+
+    m Π_{s,w}(T) = max_j {Π_w(A_j) − sj} + O_T(log(m+1)).
+
+The upper bound follows by the ordinary sum inequality and the restriction of the joint Gauss extension to U (unchanged by (12)'s coefficient formula, A:1209–1218). For the reverse bound apply A:1091–1118 to each `A_j` with exponent one: its weighted value is bounded by the maximum over its U coefficients plus `O_T(log(m+1))`, as its degree is `O_T(m)`. Apply the joint coefficient estimate to T at power m. Thus §7.1 works for `Π_w` also. The constants here need not be uniform: they disappear at fixed data as m tends to infinity, leaving an **exact** degree rule. For H, use the same proof at trivial valuation, so any finite list of distinct rational centers has distinct residues and admits integral Hermite interpolation.
+
+Draw the prefix of z modulo M. Given this prefix, choose n uniformly among the N integers in I congruent to it modulo M. These are only auxiliary sampling centers, not extensions of the profile at all primes. Write `T_n=T(n+V,U)`, `C_n=H_{t,w}(T_n)` and `B_r=Π_{λ,r;0,w}(T)` for an individual local realization. For each fixed prefix, by (13) for H and convexity,
+
+    0 ≤ 𝔼_n(C−C_n) ≤ td/N.
+
+Indeed the N centers have sum of outgoing slopes at most d and translation does not change `H_{0,w}`. For the finite terms compare the two nonnegative drops from `B_r`: the full specialization drop of z and `B_r−Π_{λ,r;t,w}(T_n)`. The latter contains at least the first `⌊log N/log r⌋` levels of n's ordinary digit path by monotonicity in t.
+
+For `r≤Z` the first `j_r=⌊log Z/log r⌋` levels agree exactly by construction. The remaining mean loss at z is at most
+
+    O_B(d λ log r / (r^{j_r}(r−1)))
+
+by (10) and the bounded **marginal** densities from §7.2. The sum is `o(dλ)`: split at `√Z`, using `r^{j_r}>Z/r` below and `j_r≥1` above. There is no need to identify the two local functionals on different inputs: use the **same** realization in these comparisons, and only then average.
+
+At `Z<r≤Y`, (14) with unrestricted units compares z to full additive Haar on the ordinary r-adic integers up to density `≤1+O(r^{−1/2+o(1)})`. By (11) this costs `o(λd)` summed over all such r. For each fixed prefix the N centers form a progression with step M prime to r. At each of the first `j=⌊log N/log r⌋` levels, each residue has probability differing from Haar by at most `1/N`. The weights on that level sum to at most d. Including the Haar tail beyond j, the excess over the sampled drop at r is therefore at most
+
+    d λ log r · ( j/N + 1/(r^j(r−1)) ) ≤ (d λ/N)(log N+2 log r).
+
+Its sum is `o(λd)`. We used no bound for the density of `z_r` *conditional* on the sampled prefix: we compare the full z marginal to Haar, then Haar to the centers for any prefix.
+
+Finally for each n apply A's Newton-cut inequality (or its unit-circle case) to `T_n`, **including the generic losses** `C_n−Π_{λ,r;t,w}(T_n)`. These are nonnegative on the support by A's polynomial domination (A:1260–1272), so take just `r≤Y`. Their sum of expectations is at most `λℳ`. Replacing `C_n` by C after averaging costs `≤π(Y)td/N=o(λd)`. The two finite-place comparisons replace the local term by the specialization at z, with the errors proved above. This gives (19). ∎
+
+## 10. A direction where the interval deformation really matters
+
+The proposed escape from (19) was to invert a small shift without paying for the large coefficients of the numerator and denominator separately. First test the linear forms `F_a(X)=1+a(X−p)`. For any law on ordinary r-adic integers and `1≤A<p`,
+
+    (1/A) Σ_{1≤a≤A} 𝔼 Σ_{r≤A} v_r(F_a(z_r)) log r
+      ≥ (1/A) Σ_{r≤A} ⌊A/r⌋ log r · Pr(z_r≠p mod r).              (20)
+
+Indeed at a displacement the equation `F_a(z_r)=0 mod r` picks one unit residue of a. Yet `F_a(p)=1`. With the law of §8 the right hand side is `log A−O_B(1)` by Mertens and the prime number theorem. The same holds for the unrestricted late primes under (14), since `Pr(z_r=p mod r)≪1/r` there. Thus for rational-slope tests the near-product error of (17) cannot generally omit the slope cost: no `o(log A)` uniform error at the actual norm 1 is possible for these laws. Each coefficient vector has a large cancellation at p, not controlled by the unit-circle example after (19).
+
+**Complementary bound at the actual norm (relative to the signed inputs of (17)).** Still matching all the signs there, one law on ET avoiders gives simultaneously for coprime integers `a>0,b`, `h=|ap−b|>0`,
+
+    𝔼 Σ_{r≠p} v_r(a z_r−b) log r ≤ log h + log a
+                                  + O(1+log log(3pah)).            (21)
+
+To see this, enlarge the omissions of (17) at `r>B`, `r≠p`. With `L=r/log³r` remove all `b/a mod r` with `r∤a` and `a|ap−b|≤L` (here juxtaposition means multiplication). There are `O(L log(2L))` such choices by summing the number of signed differences over a. For the exceptional squareclass also remove `p(s/t)²` for coprime positive s,t with `r∤t`, `s≠t`, `t|s−t|/g≤L`, where `g=(p,t²)` is 1 or p. Again the bars mean absolute value. Count by the positive integers `t/g` and `|s−t|`: at most two t and two signs per pair. This still costs `O(1/log² r)` of the unit mass, uniformly in p. As in §8 increase B if necessary.
+
+At a prime dividing a or b there is no agreement; `b=0` is trivial. Otherwise use the argument of (17) with character `(pab/r)` through `R(ah)` with `R(u)=C u log³(3u)`. This suffices since `|b|≤ap+h` and the nonprincipal character costs `O(1+log log(3pah))`. If `pab` is a square then `b/a=p(s/t)²`, with `a=t²/g` and `h=p|t²−s²|/g`. The second omission cuts off at `R(t|s−t|/g)`. Twice the Mertens log has the claimed size since `(t|s−t|/g)²≤ah`. ∎
+
+**Attempt to spend the displacement.** For an actual prime r and `u|(r+1)/4`, absence of the corresponding hit makes `p+u` a unit at r. Thus evaluating `F_a` at the forbidden center `−u` gives compulsory losses, exactly one residue a mod r. But this changes the global argument. In the normalized product
+
+    ∏_{a=1}^A (a−1/(p+u)) / A!
+
+at every `r∤p+u` one gets nonnegative valuation by counting one residue mod each prime power, *whether or not r is a target*. At every `r|p+u` the exact valuation is `−A v_r(p+u)−v_r(A!)`. Thus normalizing to save at infinity brings the whole pole back at finite places. To share the cost across reciprocal shifts I tried `X_u=p+u, Y_t=4pt+1, D=4ut−1`. Since `4tX_u=Y_t+D`, `gcd(X_u,Y_t)=gcd(X_u,D)`. Only equality to D pays this (★) test. A proper common divisor m can correlate two losses without giving the payment: it can have `D/m≥3`. I did not force equality by the simultaneous comparison.
+
+These distinctions are at the given p; no averaging in p is invoked. The screens of §8 still apply. In particular (20) cannot show displacement at the actual input, for which the right hand side vanishes. The signed law in (21) is a separate choice from the law of (19).
