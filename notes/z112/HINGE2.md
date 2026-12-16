@@ -8,7 +8,7 @@ Result D: A cubic factorization transfers two different fully marked rows with c
 Result B″: At every fixed prime `p≡1 (8)` both marks can be forced globally with all D's valuation congruences, all the same supports, and just two primes failing the valuation inequalities. Label: PROVED rel. B's inputs.
 Result E: With the exponent 3 in D replaced by an admissible odd m the same nondegenerate transfer is uniform, and one can force integral input labels, both full marks, and exactly **one** failure of integrality among the four factors of the projection. Label: PROVED rel. B's inputs for supply; transfer elementary. Here m may follow k, not necessarily m=3.
 Result F: For k as in D, comparable label valuations (matching orientations, factor at most three) with a single nonidentity odd scaling mod `2^j`, `j≥3`, suffice at deep dyadic phase without a shape bound (exact cubing excluded). A two-vector test also works for arbitrary k. Label: PROVED (elementary).
-Result G: At a shared odd label C with `k=C+2^a` and the dyadic hypotheses of §11, the positive-sign part of C gives an ordinary Type II solution for four. This can extract from an actual one-defect cubic pair. Label: PROVED (elementary; infinite example family rel. Dirichlet).
+Result G: With `k=C+2^a` and the overlap and dyadic hypotheses of §11, the positive-sign part of the shared factor of C gives an ordinary Type II solution for four, in either orientation. This can extract from an actual one-defect cubic pair. Label: PROVED (elementary; infinite example family rel. Dirichlet).
 Scope: A, D, E's transfer, F and G are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
@@ -383,23 +383,25 @@ This proves F. More generally, the last negative-sign calculation alone works fo
 
 The reciprocal power in E can make the negative-sign projection too expensive even after the right sign has been determined. Here is a transfer which does not use this projection at all. It uses one additive identity at order `M−1` and only the part of the other mark shared with a single label. This also makes explicit a numerator-four input.
 
-**Theorem G.** In (6) suppose `k=C+D`, `C|AB`, `D=2^a`, `a≥2`. Write `t=⌈(a+2)/2⌉` and require
+**Theorem G.** In (6) suppose `k=C+D`, `D=2^a`, `a≥2`. Write `t=⌈(a+2)/2⌉`, `G=gcd(C,AB)` and require
 
-    v₂(p−1) ≥ t,      v₂(M) ≥ t−1.                               (19)
+    v₂(p−1) ≥ t,      v₂(M) ≥ t−1,      C/G≡1 mod 2^t.             (19)
 
-Then ES holds at p. This includes `D=4,8,16` and `4|M` at every prime in our domain `p≡1 (8)`. There is no primality condition on k. The input may be marked at h=4 or 8; the guaranteed output is **four**.
+In particular the last condition holds for `C|AB`. Alternatively use the reverse orientation throughout: replace the marks of (6) by `hAB|p^{M+1}+k`, `hCD|1+k p^{M−1}`.
 
-**Proof.** C is odd. On C the shared marks say `W≡−pD` and `W²≡1`. Write `C=C₊ C₋` by splitting the prime powers where W is +1 and −1 respectively. Then
+Then ES holds at p. For `D=4,8,16` and `4|M` at every prime in our domain `p≡1 (8)`, the first two conditions in (19) are automatic. There is no primality condition on k. The input may be marked at h=4 or 8; the guaranteed output is **four**.
 
-    C₊ | pD+1,          C₋ ≡ 1 mod 2^t.
+**Proof.** C is odd. On G the shared marks say `W≡−pD` (respectively `pW≡−D`) and `W²≡1`. Write `G=G₊ G₋` by splitting the prime powers where W is +1 and −1 respectively. Then
 
-Indeed every prime of `C₋` has order of p with dyadic part `2^{1+v₂(M)}`. On D the second mark gives `C≡−p^{M−1}≡−1 mod 2^t` since `a≥t`. Thus `f=C₊≡−1 mod 2^t`. In particular `f≥3` and `4D|(f+1)²`.
+    G₊ | pD+1  (respectively p+D),          G₋ ≡ 1 mod 2^t.
 
-This pays an Elsholtz–Tao II2 period (cf. [WILD_ES](../z78/WILD_ES.md) §6). More generally just `4|D`, `f|pD+1` and `4D|(f+1)²` suffice. Set
+Indeed every prime of `G₋` has order of p with dyadic part `2^{1+v₂(M)}`. On D the second mark gives `C≡−p^{M−1}` (respectively `−p^{1−M}`), hence `C≡−1 mod 2^t` since `a≥t`. By the overlap condition `f=G₊≡−1 mod 2^t`. In particular `f≥3` and `4D|(f+1)²`.
 
-    F=(f+1)/4,         X=(f+1)²/(4D).
+This pays an Elsholtz–Tao II2 period (cf. [WILD_ES](../z78/WILD_ES.md) §6). More generally just `4|D`, `f|pD+1` or `f|p+D`, and `4D|(f+1)²` suffice. Set
 
-These are integers, `F²/X=D/4` is integral, and `p≡−4X mod f`. Write `X=i²d` with d squarefree, so `i d|F` and `F=i c d` with c integral. Set `e=(p+4X)/f`, `b=c e−i`; then b is positive since `4i c d e>4i²d`. Now `p=4i b d−e`, `i+b=c e`, giving denominators `i b d,p i c d,p b c d`. This proves G. Both integrality checks on X matter. An analogous payment for eight via the same reconstruction would ask for `8|D` and `8D|(f+1)²`; (19) is not designed to guarantee these in general.
+    F=(f+1)/4,         X=(f+1)²/(4D)  (respectively D/4).
+
+These are integers, `F²/X=D/4` (respectively `(f+1)²/(4D)`) is integral, and `p≡−4X mod f`. Write `X=i²d` with d squarefree, so `i d|F` and `F=i c d` with c integral. Set `e=(p+4X)/f`, `b=c e−i`; then b is positive since `4i c d e>4i²d`. Now `p=4i b d−e`, `i+b=c e`, giving denominators `i b d,p i c d,p b c d`. This proves G. Both integrality checks on X matter. An analogous payment for eight via the same reconstruction would ask for `8|D` and `8D|(f+1)²`; (19) is not designed to guarantee these in general.
 
 **A genuine one-defect example.** Put
 
@@ -418,4 +420,10 @@ There are arbitrarily large primes p with
 
 The first two classes agree at 8. At q prescribe the residue of p modulo q and avoid at most two next digits, then use CRT and Dirichlet. Choose `M=8·23·3·r²·y` with y odd. At r the order of p is 16 since `p≡1/8` and 2 has order 48 modulo 97. The step has exactly three factors of 2 and is divisible by `r²`, so `W≡−1 mod r³`. At q it is a multiple of 46 prime to q, so choose y odd by the same lifting as in §5.3 with `W≡−1/(pk) mod q^91`. This also gives `W≡1 mod q`. Finally `W≡1 mod 64` since `p≡1 mod 8`. Thus both marks hold at 4 and the second fails at 8. Take p large enough to avoid the fixed labels and sums. With this k neither original product nor the reduced negative projection `1/(2q^11)` works with either ordinary mark: they fail by the opposite sign at r or the valuation at q for the `1+pk` test, and `q∤p+k` since `q∤k²−1`.
 
-G instead takes `f=q=47`, giving `X=72`. In this example `8D|(f+1)²` as well, so even the stronger reconstruction at eight works; joint marking of the initial rows at eight is a different question. Replay at `p=2021030873401` by `asymmetric()` in the §3 command (trial division, actual exponent lift, both full marks, failed ordinary tests with the original multiplier, and exact unit fractions). No source at arbitrary p follows. In particular E fixes a different arrangement of the shared labels and does not guarantee either `D=2^a` or `k=C+D`.
+G instead takes `f=q=47`, giving `X=72`. In this example `8D|(f+1)²` as well, so even the stronger reconstruction at eight works; joint marking of the initial rows at eight is a different question. Replay at `p=2021030873401` by `asymmetric()` in the §3 command (trial division, actual exponent lift, both full marks, failed ordinary tests with the original multiplier, and exact unit fractions). **Where G stops.** E fixes a different arrangement of the shared labels and does not guarantee either `D=2^a` or `k=C+D`. In fact G cannot be the whole supply: at the prime `2521≡1 mod 840` the only allowed D under (19) are 4,8,16. The two integers `p+D,pD+1` respectively factor as
+
+    4:    5²·101,      5·2017,
+    8:    3²·281,      3⁵·83,
+    16:   43·59,       11·19·193.
+
+All displayed bases are prime (trial division). Neither entry on the first line has a divisor `−1 mod 4`, and none on the other lines has a divisor `−1 mod 8`. This is a failure of this particular positive-part mechanism, not of ES.
