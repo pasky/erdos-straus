@@ -9,7 +9,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 |---|---|---|---|
 | 01:29 | `d775e5227da7b0539a083ae62b946707cd9add74` | §§0–6 (first pin) | REVISE (minor/exposition); superseded |
 | 01:48 | `268587f9b8e6bbb74105e754e2e3daca9a1d5178` | §§0–7 (R1a, same theorem) | **ACCEPT** §§0–6 (PROVED rel. inputs); §7 leads Assessment |
-| 01:56 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | §§8–14 second model (+(Sep), DL) | REVISE (scope G2-6; proof-detail G2-7, G2-8); no fatal gap found |
+| 01:56 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | §§8–14 second model (+(Sep), DL) | REVISE (scope G2-6; proof-detail G2-7, G2-8); superseded |
+| 02:06 | `3320c4dcd570407965ef8dab6131e072f8275190` | R2a, same theorems §§0–14 | **ACCEPT** (PROVED rel. inputs); coverage limitation on §§9–10.2, 12 bookkeeping |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -39,6 +40,9 @@ Full diff vs `d775e5227` checked. G2-1 (real orbit now via Geometry path, explic
 **Re-derived independently:** §8.1 (DOR, R/mR=ℤ/m, Bézout transfer with CRT rational patch, floor correction, `C∈SL_r(ℚ)` fix of `e_p(T)`); §13.2 local Hilbert symbols at odd p, at 2 and at ∞; §13.1 HS/Gysin computation incl. Steinberg `(P,t)=(P,−c)`; §10.3 Gysin/Künneth/residue argument for (3); §11.1 central-lift obstruction via (2) and Hasse + Kneser–Bruhat–Tits at every mark; §12.3 escape by an ordinary prime p (correct and neat); §14 constancy of E-points and primitive rows. Read but only spot-checked: §§9–10.2 jets/uniform order bounds, §12 protection and the two-step detachment.
 
 **Open (R2):** G2-6 (must, scope: `T_Π` of `IE1_DECIDER` §§6–8 already has IOpen+Bézout+(Sep)+DL+… ⊬ ES; new content is simultaneous Gram LLL); G2-7 (inventory lemma for geometric units behind the zero-winding condition); G2-8 (state the DVR-at-marks lemma with hypotheses; protection only in the next completion after §11). Plus one-sentence note that Brauer evaluation is independent of the μ₂-lift.
+
+## R2a `3320c4dcd…`
+Diff vs `dc0ddc1c1` checked: G2-6 (T_Π comparison, novelty = simultaneous LLL), G2-7 (geometric unit inventory: polynomial lines none; rows descend by normality; (3) exponents vanish by exceptional orders; semisimple torsor scalar units only; torus monomials with their root tower), G2-8 (Marked DVR lemma; frame coordinates protected only in the next completion) and the Pic(W)/2 remark resolved. Spot checks of §12.2's two-step detachment at a common point: `E_U∩E_V=∅` (t_U=1 on E_V), h₀ of order 0 on both exceptionals, a and b constant nonzero on the respective exceptionals, so the three rows are installable. **Limitation:** §§9–10.2 (jets, uniform order bounds when centres split) and §12 no-mixing were read and spot-checked, not replayed line by line.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
