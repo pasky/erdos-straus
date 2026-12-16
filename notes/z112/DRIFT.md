@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists.
+Result: An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8; CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -14,7 +14,7 @@ Triage: BARRIER-SCOPED / METHOD-CX (reflection and candidate sources)
 
 STATUS delta: none
 
-Inputs and motivation: z110 `CONTACT.md` §§10–12 and z111 `MIRROR.md` §§7–10,19. We want an ordinary hit, not a local prescription at selected primes. CONTACT §11 uses deep **dyadic** phase to remove the negative sign. Here the odd-prime mechanism shortens **both** signs, even when the dyadic depth is fixed. For constructing new pairs, a problem with the previous log-height restrictions is that the Pell field can vary. We address that issue separately. Paper proof; no code or coefficient uniformity in conjectural height inequalities required.
+Inputs and motivation: z110 `CONTACT.md` §§10–12 and z111 `MIRROR.md` §§7–10,19. We want an ordinary hit, not a local prescription at selected primes. CONTACT §11 uses deep **dyadic** phase to remove the negative sign. Here the odd-prime mechanism shortens **both** signs, even when the dyadic depth is fixed. For constructing new pairs, a problem with the previous log-height restrictions is that the Pell field can vary. We address that issue separately. Paper proofs; no coefficient uniformity in conjectural height inequalities required. One separate finite control in §8.
 
 | Screen (`FRONTIER.md` §§2–4,7) | Application |
 |---|---|
@@ -185,7 +185,7 @@ Let `p≡1 (8)` be prime, χ the quadratic character modulo p and Q its least po
                            N=p+t, pt+1.
 ```
 
-Call N marked if it has a negative divisor, i.e. `q|N`, `χ(q)=−1`. This is equivalent to having a negative prime factor. Test the following three positive charges for every negative divisor (including composites), brackets meaning least **positive** residue:
+Call N marked if it has a negative divisor, i.e. `q>0`, `q|N`, `χ(q)=−1`. This is equivalent to having a negative prime factor. Test the following three positive charges for every negative divisor (including composites), brackets meaning least **positive** residue:
 
 ```
                  [−q]_t,          [−1/q]_t,          t/(t,q+1).      (9)
@@ -211,6 +211,61 @@ If `t≡3 mod 4`, n cannot be square. In particular S includes the entire 2-part
 
 For `t≡3 mod 4` the chosen q is odd. On **both** rows, `χ(q)=(p/q)=(−t/q)=(q/t)=(c/t)` by quadratic reciprocity, using Jacobi symbols. If n were square, every odd prime ℓ of c would have `(ℓ/t)=(−t/ℓ)=(n/ℓ)=1` by (10). At `t≡7 mod 8` the factor 2 also has positive symbol. At `t≡3 mod 8`, `1+n t≡4 mod 8` while `4|S`, leaving c odd. This contradicts `χ(q)=−1`. ∎
 
-**Constructive use.** Given a trial B, any violation gives a strictly lower charge at that very integer: use an odd negative prime of the row and its successive multiples through S, stopping on failure of the three tests (for even t use the third test immediately). No divisibility by a fictitious cofactor is required. In contrast with the one-direction bound `S≤j` near a factorial threshold in CRITICAL, here even `S=2` requires a gap of order `√t`, and the third test rules out even indices all the way to `2B`. This compares *different minima*, not a strengthening at an unchanged value of CRITICAL's minimum.
+**Constructive use.** Given a trial B, any violation gives a strictly lower charge at that very integer: for a violation at a specific q use that negative **divisor** and its successive multiples through S, stopping on failure of the three tests. For a violation of the uniform numerical strip, any negative prime works to start this procedure (for even t use the third test immediately; for `t≤B` use the first). No divisibility by a fictitious cofactor is required. In contrast with the one-direction bound `S≤j` near a factorial threshold in CRITICAL, here even `S=2` requires a gap of order `√t`, and the third test rules out even indices all the way to `2B`. This compares *different minima*, not a strengthening at an unchanged value of CRITICAL's minimum.
 
 **Gap and screens.** A strictly lower charge need not be the index of a new marked integer. In particular unmarked neighbouring rows are possible: see `notes/z92/COVER.md` §1 at 908041. The minimum need not come from MIRROR's determinant, and this result has not resolved even its remaining `D=2` transfer in §18. F1 uses nontrivial χ, F2 uses the five-slice payment for four only, F3–4 as in §0 with no assertion of a restricted hit. These are deterministic implications at the given prime, not an estimate by averaging shifts.
+
+## 8. Simultaneous equality and isolation
+
+**Finite check.** At the hard prime `p=31398620306089≡169 mod 840`, the two integers at `t=49` are
+
+```
+              p+49=2·103·152420486923,
+             49p+1=2·691·1113265119391.
+```
+
+The four odd factors are negative primes congruent to 103 modulo 196. Hence each negative divisor in either row is 5 or 10 modulo 49, two mutual inverses, with `gcd(q+1,49)=1`. For the **local** minimum over these two rows, `B=39<Q=41`, `j=10`, `S=2` and `j²=2(t+1)` exactly. The argument giving (10) is local at t when the three lower bounds there hold. This is not a value of the global minimum. Exact replay:
+
+```
+ulimit -v 410000; timeout 12 uv run --offline --no-project python -B - <<'PY'
+from math import isqrt
+p=31398620306089
+U=[103,152420486923,691,1113265119391]
+assert p+49==2*U[0]*U[1] and 49*p+1==2*U[2]*U[3]
+for x in [p]+U:
+    assert x>1 and all(x%k for k in range(2,isqrt(x)+1))
+assert p%840==169 and next(q for q in range(2,104) if pow(q,(p-1)//2,p)==p-1)==41
+assert all(pow(q,(p-1)//2,p)==p-1 and q%196==103 for q in U)
+PY
+```
+
+**Sharpness theorem (conditional on Dickson for linear polynomials).** Fix any `d≥5`, `d≡5 mod 12`, take `t=2d²−1`, and let `L≥t` be **any** integer. There are arbitrarily large hard primes p with `Q>L` such that:
+
+1. Both integers at t are marked, with the three charges there all at least `B=t−2d`, and the minimum over them is B. Thus `t<2B`, `S=2` and `j²=2(t+1)`.
+2. At every other index `1≤x≤L` **both** integers are unmarked.
+
+One may also require ordinary ES by a separate later hit. Thus a change of integer in the descent cannot be supplied just by a bound, however large, in terms of this first marked index. Compare the different pressure test in COVER §2.
+
+**Proof.** Choose distinct fixed primes `u,v>max(2L+3,Lt+1)` by Dirichlet, both congruent to d modulo t and to `−d` modulo 4. We shall impose
+
+```
+ p≡1 mod t,       p≡1 mod 8,          u|p+t,            v|pt+1,
+ W=(p+t)/(2u) prime,                   Z=(pt+1)/(2v) prime.
+```
+
+At each odd prime ℓ through `2L+3`, in addition to the stated restrictions, require p to be a nonzero square modulo ℓ with `p+t,pt+1` units there. This is possible: at primes of t both are units at p=1; at 3 we have `t≡1` and p=1 works; at `ℓ≥7` at most two of at least three squares are removed. At 5 the two excluded classes could remove both squares only if `t` and `1/t` were distinct squares modulo 5, impossible. These choices give `Q>2L+3` by reciprocity and the hard residue condition modulo 840. For the later hit, a fixed small shift would interfere with item 2. Instead choose an integer `H>L`, then by Dirichlet a prime `f≡−1 mod 4H` with `f>max(u,v,HL+1)` and require `p≡−H mod f`. This gives `p=4H m w−H−w` with `m=(f+1)/(4H), w=(p+H)/f`; it supplies an ordinary solution, and no integer on the strip vanishes mod f.
+
+For each of the other rows `p+x, px+1`, `x≠t`, remove the entire part supported through `2L+3`, after pinning the valuations by taking sufficiently deep congruences at those primes. This is possible: choose any positive integer representative of the simultaneous small-prime conditions and preserve one extra digit beyond all its valuations in these rows. W and Z need no such removal: both odd since `t≡1 mod 8`, both units at the specified odd small primes. By CRT take p on the resulting progression including u,v,f, using exponent one there. Ask for simultaneous primality of p, W, Z and every remaining cofactor after removal. These are positive-slope integral affine polynomials; suppress the duplicate at x=1. They have distinct roots as functions of p. They are locally admissible:
+
+* Through `2L+3` all values are units. At f all are units too. At u the other rows are units since `x−t` and `1−xt` do not vanish there, and `pt+1` is a unit. Only W has one forbidden class in the progression variable since u occurs once in the modulus. Likewise at v only Z excludes a class.
+* At every other prime there are fewer linear forms than residue classes and each leading coefficient is a unit.
+
+Dickson now gives arbitrarily large p; ensure the new primes exceed all fixed parameters. For `x≠t`, each removed prime is positive in χ and both entire rows have positive sign, since `x<Q`. Thus the single remaining prime in each is positive too. At t, `W,Z≡d mod t` by `2d²≡1` and both are `−d mod 4` by `t≡1 mod 8`. For each of the four primes q at this pair of rows, reciprocity gives
+
+```
+    χ(q)=(−t/q)=(−1/q)(d/t)=(−1/q)(t/d)=(−1/q)(−1/d)=−1.
+```
+
+Consequently the negative divisors have residues d and `2d` modulo t. These are inverses, and `d+1,2d+1` are both coprime to `2d²−1` by substitution (for the second use twice the latter polynomial). Since `B=t−2d` this proves both assertions.
+
+**Scope.** The finite control needs no conjecture. The infinite construction isolates the equality in (10), not a globally minimal positive gap on a prime failing ES. It gives no upper bound for p in terms of L. F1–4 as in §7; an actual ordinary hit can be placed deliberately outside the two strips.
