@@ -1,16 +1,49 @@
 # REVIEW_GHOST5 — focused cross-lab hostile audit of GHOST model 5 (§§23–29)
 
-Result: Model 5 of `notes/z111/GHOST.md` (PA initial segment, internal generic adelic marks, relative GIT, rank-one growth)
-audited step by step; no blocking error found; six text gaps (M1–M6), one of which (M1) is a hypothesis the proof needs
-and the note did not state.           Label: Assessment (review report)
-Scope: §§23–29 ONLY. Model-1 lemmas (§§1–7) and the quoted group/cohomology inputs of §§8, 11 are assumed; only their
-relativisation is checked. No verdict on models 2–4. Partial review: one reviewer, one focused session.
-Review: this file is the cross-model report (author Astra/GPT lab; reviewer Claude lab). Other GHOST reports not read.
+Result: Model 5 of `notes/z111/GHOST.md` (PA initial segment, internal generic adelic marks, relative GIT, rank-one
+growth, Pell towers) was traced step by step at the final author pin; no blocking error or counterexample found; six text
+gaps M1–M6 raised at first pass (M1 a hypothesis the proof needs) were all fixed by the author and re-checked.
+Label: Assessment (review report; verdict ACCEPT at sketch level, PARTIAL REVIEW)
+Scope: §§23–29 ONLY, plus the §7 "G10 addendum" lead and the model-5 part of the §29 comparison paragraph. Model-1 lemmas
+(§§1–7) and the group/cohomology inputs quoted from §§8, 11 are ASSUMED; only their relativisation is checked. No verdict
+on models 1–4 or on the proposed STATUS delta (which is model 3).
+Review: this file is the cross-model report (author: Astra/GPT lab; reviewer: Claude lab). No other GHOST review read.
 Triage: DATA (review)
 STATUS delta: none
 
-Reviewed pins: R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`, R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`, `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`, `fa0f5710d5d817259ff666ce82740f4f50361bcd`, `fb0006bbcb3179caeffc7ea1675966a129fcbb49`
-(sentence-level diff of §§23–29 between the two checked). Live feedback file: `D/GHOST5.review` (same content, timestamped).
+## Final summary
+
+| item | value |
+|---|---|
+| final author SHA reviewed | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` |
+| earlier pins reviewed | R5 `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea`; R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`; `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`; `fa0f5710d5d817259ff666ce82740f4f50361bcd`; `fb0006bbcb3179caeffc7ea1675966a129fcbb49` |
+| verdict (model 5, §§23–29) | **ACCEPT at sketch level within the traced scope T1–T13; PARTIAL REVIEW** |
+| blocking findings | none |
+| must-fix raised | M1–M6 (first pass, 03:05 UTC) — all resolved at `fa0f5710d` and re-checked |
+| outstanding | none from this reviewer; assumed inputs N1, N2, N4, N6 remain unverified by me |
+| safe to promote? | **No STATUS promotion on this report alone.** Safe to keep in the note with its present label ("PROVED rel. inputs; sketch-level, partial review, not proposed for STATUS") — the note's §0 already says exactly this |
+
+**Method and limits.** Paper audit only: every step under T1–T13 was re-derived independently from the stated
+hypotheses (not same-engine replay — there is no computation in §§23–29; the §29 `rg` pointers were run and resolve).
+One reviewer, one ~50-minute focused session (02:44–03:30 UTC); proofs in the note are sketch-level at several load-bearing transfers, so
+this is a coherence-and-gap audit, not a line-by-line formal verification. No Lean. `git diff --check` on the author
+range `0421c518d..final` for `notes/z111/GHOST.md` is clean. Hostile consistency probes that found nothing: z84
+`IE1_ALGO` §9 quaternion-line barrier (T13); Π⁺/DL⁺ at h=P−1 (T5); the "every nonzero prime of D is maximal"
+consequence of DL⁺ (holds by the row construction); lattice tests at d₀q² with q∤L₀ (LLL is met by scalar vectors and
+does not force the missing PW windows); the SL₂ example with basis (P,0),(Pτ−k,1) (frame adjoins √P·h_ij, consistent
+with (8)); director's AXIS (294bd544e) — a "not U" diagnosis using LE₁, no conflict with any positive claim.
+
+**What model 5 does and does not give (as audited).** A countable signed IOpen Bézout domain R end-extending B⊨TA
+(nonstandard), with (Sep), DL⁺, Gram LLL in every fixed rank, PW for every nonscalar d and for scalar d=d₀c² with c|L₀,
+and an infinite prime P≡1 (every ordinary modulus; indeed a unit square at every scalar prime) with no (G), no ES, and
+every scalar nonsquare a nonsquare mod P. NOT U: PW can be made to fail at d=2q² (q>L₀), the elliptic window fails above
+B, filter (1) of AXIS fails, scalar BCM fails. No IE₁ decision, nothing about ES in ℕ.
+
+**Leads inventory (GHOST.leads through 03:15 UTC).** G1–G9b, G10 and the 03:15 G10 addendum are all represented in §7 /
+§§28–29 of the final pin. The G10 addendum was checked line by line as a lead (no error found; it concerns hypothetical
+U end extensions, is labelled unpromoted, and needs its own review before any use). No missed result.
+
+The timestamped log below is the feedback as delivered to the author in `D/GHOST5.review`.
 
 ## 03:05 UTC — FIRST PASS on R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (R5 2d5ce1b0e + sentence-level diff checked)
 
@@ -122,7 +155,8 @@ S3 The model shows every scalar nonsquare stays a nonsquare mod P while P is a u
 only item where the text presently omits a hypothesis that the proof needs. Promotion advice at this point: record as
 "model 5, PROVED rel. inputs, sketch-level; one focused cross-lab pass, partial" — do NOT promote to a STATUS row on this
 report alone. I will re-check every delta to §§23–29 through .done.
-## 03:10 UTC — pins 579f2e656eb8349e4399ba7ae8554b6cc10cc8fe and fa0f5710d5d817259ff666ce82740f4f50361bcd (§§23–29 deltas, sentence-level diff from a395c3d3b)
+
+## 03:08 UTC — pins 579f2e656eb8349e4399ba7ae8554b6cc10cc8fe and fa0f5710d5d817259ff666ce82740f4f50361bcd (§§23–29 deltas, sentence-level diff from a395c3d3b)
 * M1 RESOLVED (§25.2 "Character check for (8)"): the argument is the one I had in mind, is non-circular (uses only the
   old-chart (8) through strengthened (1)), and the descent of a multiple of a T-character through the central kernel is
   right. M2 RESOLVED (schema displayed; adelic type lives in the scalar reduct, finite parts realised in the current
@@ -143,7 +177,8 @@ No open blocking or must-fix item at fa0f5710d from my side. Remaining unverifie
 **Verdict at fa0f5710d (model 5, §§23–29): ACCEPT at sketch level within the traced scope T1–T13; PARTIAL REVIEW.**
 Promotion advice unchanged: fine as a labelled model-5 theorem in the note ("PROVED rel. inputs, sketch-level, one
 focused cross-lab pass"); NOT sufficient by itself for a STATUS §1 row. Continuing hostile checks until .done.
-## 03:17 UTC — leads check (GHOST.leads through 03:15) and consistency with the director's AXIS
+
+## 03:15 UTC — leads check (GHOST.leads through 03:15) and consistency with the director's AXIS
 * Inventory: G1–G9b and G10 are all represented in §7/§§28–29 of fa0f5710d. The **03:15 "G10 addendum"** (in any U end
   extension of nonstandard true B, δ=γ²ε^{−2r} is infinitely divisible in the positive norm-one group for d=2) is NOT in
   the note at fa0f5710d. Lead-level sanity check by me (not a review): PW at d=2H², H=Y_{L!}, supplied scalar unit
@@ -159,7 +194,7 @@ focused cross-lab pass"); NOT sufficient by itself for a STATUS §1 row. Continu
   No contradiction with any positive claim of §23. It would be appropriate for §23/§28 to cite it as a second,
   congruence-independent reason model 5 is not U (scope only; optional).
 
-## 03:19 UTC — pin fb0006bbcb3179caeffc7ea1675966a129fcbb49 (lead-preservation, §7 only)
+## 03:17 UTC — pin fb0006bbcb3179caeffc7ea1675966a129fcbb49 (lead-preservation, §7 only)
 * Whole-file sentence diff fa0f5710d..fb0006bbc: only two §7 bullets changed (AXIS citation; "G10 addendum"). §§23–29 are
   unchanged, so the fa0f5710d verdict carries over verbatim.
 * G10 addendum as written in §7 — checked line by line as a LEAD (it is correctly labelled "lead, not for promotion"):
@@ -170,3 +205,22 @@ focused cross-lab pass"); NOT sufficient by itself for a STATUS §1 row. Continu
   It is a statement about hypothetical U end extensions, not about model 5; no promotion requested, none advised
   without a separate review. Nothing else in .leads is missing from the note.
 **Verdict at fb0006bbc (model 5, §§23–29): ACCEPT at sketch level within T1–T13; PARTIAL REVIEW** (unchanged).
+
+## 03:29 UTC — FINAL on GHOST.done, final author SHA fb0006bbcb3179caeffc7ea1675966a129fcbb49
+* Verified: solver worktree HEAD = fb0006bbc…, clean apart from the harness `.pi/active.lock`; `git diff --check
+  0421c518d..fb0006bbc` clean; only `notes/z111/GHOST.md` changed. §§23–29 are byte-identical between fa0f5710d and
+  fb0006bbc (sha256 of the extracted sections equal), and I re-read the final §§23.1–24.2 text in full once more.
+* GHOST.done's description of this review ("accepts §§23–29 at sketch level, partial (T1–T13, assumptions N per
+  report)") and of model 5 ("separate sketch-level PA end extension … Not proposed for STATUS") is accurate. The
+  optional ad hoc §28 finite analogue mentioned in .done was not replayed by me and nothing relies on it.
+* Late hostile probes (03:20–03:28), all negative: (i) DL⁺+(Sep) force every nonzero prime J of R with J∩B=0 to be
+  maximal and R/J local — true in the construction (D is one-dimensional because rows make divisor-disjoint pairs
+  comaximal; contractions are maximal after dividing out scalar contents; primes meeting B reduce to B/(J∩B));
+  (ii) (9) and H¹(W̄,μ₂)=⟨P⟩ re-derived via Gysin/Künneth for every operation incl. Pell towers; (iii) the relativised
+  §2.1/§4.3 chain re-traced end to end (finite at T ⇒ finite coefficients in the g⁻¹Z₀ trivialisation ⇒ bounded lift ⇒
+  constant by strengthened (1); covers via all sheets and the characteristic polynomial).
+**FINAL VERDICT (model 5, §§23–29, at fb0006bbc): ACCEPT at sketch level within T1–T13 — PARTIAL REVIEW ONLY.**
+No blocking or open must-fix item. Unverified by me: N1 (§§1–2, 4.3 as model-1 lemmas), N2 (standard geometric inputs),
+N4 (decoder), N6 (uniform Lang–Weil / internal–external agreement). NOT safe to promote to STATUS on this report alone;
+the note's own label for model 5 ("sketch-level, partial review, not proposed for STATUS") is the correct one.
+Leads inventory complete (G1–G10 + addendum in §7/§§28–29); no missed result.
