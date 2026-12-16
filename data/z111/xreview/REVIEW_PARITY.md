@@ -81,6 +81,26 @@ The theorem gives fixed real caps and fixed ordinary congruences for four-square
 vanishing coordinate, hence no ternary point of the missing type (`notes/z110/QUAD.md` §18), no certificate `(G)`,
 no quadratic nonresidue and no ES statement. It does not exclude an all-squares prime in a U-model.
 
+## Round 2 — pin 2 `15c542041def206e1d0464f1c3737901be9cde35` (01:14–01:25 UTC)
+
+**Verdict: ACCEPT.** Delta `3fef16062..15c542041` is one file, +6/−4 lines; `git diff --check` clean on the scoped
+range since base. E1–E4 of round 1 are resolved (Result wording; compatibility = actual local point; LE₁ source and
+"external theorem" header; Kneser–Platonov with the real place in the target). §§4–6 are byte-identical to pin 1.
+
+* **New claim (§1, "two-way move when n≡1 (3)").** For `n≡1 (24)` and a supplied point with ≥2 nonzero
+  coordinates, points of both mod-4 types (all four position patterns, odd coordinate first) exist.
+* **Check.** (i) For `n≡1 (3)` a point has 1 or 4 coordinates prime to 3. If every point had exactly one, the
+  vector gcd of the other three is positive (nontriviality) and divisible by 3 at its LE₁-minimum; the basic tool
+  lowers it: contradiction. (ii) With all four coordinates prime to 3, fix one coordinate and choose signs
+  `b_i v_i≡1 (3)` on the other three; `v↦2(b·v)b/3−v` is an integral reflection. (iii) If the fixed coordinate is
+  even, `(b·v)/3` is odd and exactly the two moving even coordinates toggle `0↔2 (4)`; if it is the odd one, nothing
+  changes mod 4. The three even-fixing moves are all applied to the same base point (the image can lose the
+  all-nonzero property), which is enough to reach both types from either. Correct; `∀E₁` form as before.
+* **[R] Ordinary replay.** All 1999 integers `n≡1 (3)`, `n<6000`, with a nontrivial point have an all-nonzero-mod-3
+  point; for those with `n≡1 (8)` the three moves from it give both types.
+* **Residue (optional).** The literal list of transferred guards in §1 still displays two sentences, not the third.
+  E5 (generalisation off primes) and E6 (triage wording) are left to the author/director.
+
 ## Coverage and limitations
 * Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–6.
   The note has no computational claims, so there is no same-engine replay.
