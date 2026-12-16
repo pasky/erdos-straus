@@ -1,13 +1,13 @@
 # REVIEW_SECANT2: independent hostile audit of z111 SECANT
 
 Reviewer: Claude (Opus), cross-lab to the Astra author. Single audit, paper only.
-Reviewed author pin: `eae52ad69497e9a39a80efb100ee5ae6c3accdcb` (`notes/z111/SECANT.md`, 125 lines, the only file in that commit).
+Reviewed author pins: `eae52ad69497e9a39a80efb100ee5ae6c3accdcb` (`notes/z111/SECANT.md`, 125 lines, full audit) and **final** `1d88adbce98d017108baedf3ed4e76fbe5bb98f4` (7-line clarification, full diff since eae52ad69 audited; §Final revision below).
 Explicit added inputs, checked for **use and scope only** (not re-audited): `CHAB.md` §§1–3 at `a13ad8822fb5305e77537680db23fb71020cde0b`; `FREY.md` §§1–3 at `b4520216e5f79cd004305206146b650d58518a49`; z83 `IE1_DECIDER.md` §§4,10 (Wilmers LE₁ with parameters; `U ⊆ IE₁⁻ ⊆ IE₁`, same `∀E₁` consequences).
 Not read: JETS, numeric scripts, other reviews, suspended work.
 
 ## Verdict
 
-**ACCEPT** as `PROVED rel.` the stated ordinary inputs plus CHAB §§1–3 / FREY §§2–3, internal, with optional editorial points E1–E6 below. No must-fix issue found. No ES or IE₁ consequence; scope line in §0 is accurate. Not a CLAIMED ES result.
+**ACCEPT** (final pin `1d88adbce98d017108baedf3ed4e76fbe5bb98f4`; also held for `eae52ad6`) as `PROVED rel.` the stated ordinary inputs plus CHAB §§1–3 / FREY §§2–3, internal, with optional editorial points E1–E6 below. No must-fix issue found. No ES or IE₁ consequence; scope line in §0 is accurate. Not a CLAIMED ES result.
 
 ## What was checked directly (re-derived, not plausibility)
 
@@ -41,6 +41,19 @@ Not read: JETS, numeric scripts, other reviews, suspended work.
 * **E4.** `d(h)≥1` whenever h is a pivot of some point, so `d=0` never occurs in §2 and r colours suffice; harmless.
 * **E5.** (2) holds modulo `h^{m+n+1}`; the weaker stated version suffices.
 * **E6.** Triage BARRIER-SCOPED for a positive relative theorem follows CHAB's convention; director's call. STATUS delta "none; merge with constant abelian descent" is consistent with scope.
+
+## Final revision 1d88adbc (diff since eae52ad69, one file, 7+/7−)
+
+No statement, hypothesis or label change. Each changed sentence checked:
+* §0: p now explicitly a prime of good reduction with abelian model, symmetric normally generated embedding and parameters as in CHAB §1. Closes E1.
+* §1.2 step 1: "pivots generate hV since `hV/phV≅𝔽_p` and pV is maximal". Correct (V local, `V/pV=𝔽_p`).
+* §2 finiteness: on a small ball `log(Ω∩ball)` is a closed subgroup of the Lie lattice, hence a ℤ_p-module whose ℚ_p-span is the tangent space W. Local containment near an accumulation point x* suffices (apply to `ι(P)−ι(x*)∈Ω`). Closes E3.
+* §2: `d≥1` via the difference point itself replaces the `d=0` clause. Closes E4.
+* (3): ordered pairs; deep pivots replaced by b (unit ratios); explicit `det[v₁,…,v_d,F(Z)/h]=λF(Z)/h`, `λ∈V^g`. Matches my derivation. Closes E2.
+* §3 diagonal: ideal equalities `I_Δ=(u⊗1−1⊗u)=(t∘δ)` hold as ideal sheaves on a ℚ-open of `X×X` containing the image of `(x̄,x̄)` (ι monomorphism; u étale) and survive base change to O. Correct; no Noetherian input needed.
+* §3 jets: section ideal `(u−u_i)` because the fibre of the étale coordinate is étale over O and the section is open in it; `u−u_i≠0` is a nonzerodivisor in the local ring (smooth over the normal domain O, so the local ring is a domain). Successive subtraction/division with u-derivation coefficients is correct.
+
+E5 and E6 remain optional/director's call.
 
 ## Coverage and limitations
 
