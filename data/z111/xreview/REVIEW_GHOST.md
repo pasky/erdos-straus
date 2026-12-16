@@ -135,4 +135,4 @@ Reviewer-originated items are confined to §3b of this report (Π⁺) and three 
 4. The proposed STATUS replacement must keep the separate collection/PD/TS clause of the existing §1E row (the note now says so) and should state "DL⁺" only for model 3; for model 2 "DL through its coprime-divisor escape".
 5. Label: the note's single "PROVED rel. the named inputs" covers five constructions of very different review depth; master files should carry a label per model.
 
-Limitations: one reviewer, about three hours for 880 lines of dense geometric argument, no formalization, no engine. For model 1 a second independent audit of the stabilization bookkeeping in §§3–5 is advisable; for models 2–5 it is required before any promotion.
+Limitations: one reviewer, about three hours for 902 lines of dense geometric argument, no formalization, no engine. For model 1 a second independent audit of the stabilization bookkeeping in §§3–5 is advisable; for models 2–5 it is required before any promotion.
