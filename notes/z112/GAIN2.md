@@ -1,9 +1,9 @@
 ## §0
-Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and a law on profinite ET avoiders matching arbitrary polynomial tensor comparisons up to interval deformation and `o(λd)`, and an all-bandwidth bound on a specified moving cyclotomic cover.
+Result: Two sufficient tests force actual opposite divisors at a fixed window, one by two-band Frobenius comparison even from unpaid powers (§§4–6), one by cyclotomic norms of coordinate grids (§§13–14); also mixed-order D/X, simultaneous one-layer and moving-flag bounds, and a profinite ET-avoiding law matching tensor comparisons up to interval deformation and `o(λd)`.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary. §11 PROVED for the isolated functional, §12 CONDITIONAL on the cited H rules and relative to Brun–Titchmarsh and Mertens.
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary. §11 PROVED for the isolated functional, §12 CONDITIONAL on the cited H rules and relative to Brun–Titchmarsh and Mertens. §§13–14 PROVED relative to elementary Kummer ramification for the interpretation only, the divisor bound for the size restriction and Dirichlet for realizing a progression; §14 example CERTIFIED (single Python engine).
 
-Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. §§11–12 use fixed choices of profile type, flag menu and metric. No proof of ordinary ES.
+Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. §§11–12 use fixed choices of profile type, flag menu and metric. §§13–14 need actual factor packets, with no universal supply. No proof of ordinary ES.
 
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_GAIN2.md`, same model, cross-lab review owed.
 
@@ -468,7 +468,7 @@ In the same model let `J` use the actual `G_v^F` of H:16313–16386 in place of 
 
     J ≤ J_iso^max + O(log(2kD log(3p))),                             (28)
 
-where `J_iso^max` can be replaced simply by the right side of (23). This uses the pivot and contact rules of H and Brun–Titchmarsh; there is no restriction on the bandwidth T. In particular, if `k→∞`, `k log log p=o(log p)`, then **even this joint score** is at most `(.96+o(1))D log p/k` for arbitrary exponents. The H:V-relative archimedean correction divided by R is bounded below by an absolute negative constant: for each h the mark is constant on one interval, `C_{P_h}/R≥−(γ+log(2π))/2` and the indicated reflection term is nonnegative. Thus in this range the test stays strictly below the height comparison, even if one attempts to route the marked directions using the miss. This is not a statement at all k.
+where `J_iso^max` denotes the supremum of the isolated score over flags and finite weights **without** imposing stability. It can be replaced simply by the right side of (23). This uses the pivot and contact rules of H and Brun–Titchmarsh; there is no restriction on the bandwidth T. In particular, if `k→∞`, `k log log p=o(log p)`, then **even this joint score** is at most `(.96+o(1))D log p/k` for arbitrary exponents. The H:V-relative archimedean correction divided by R is bounded below by an absolute negative constant: for each h the mark is constant on one interval, `C_{P_h}/R≥−(γ+log(2π))/2` and the indicated reflection term is nonnegative. Thus in this range the test stays strictly below the height comparison, even if one attempts to route the marked directions using the miss. This is not a statement at all k.
 
 **General bound.** For any slot read its better isolated column multiplied by the product of the generators `ξ_τ` at all earlier slots. The column is admissible and kills the earlier readings. The added cost summed over pivots is at most the scalar pair contact `C_v^F` by H:6174–6204,7550–7565,16313–16386. This is the single-column upper argument of H:1523–1578, here taking the minimum separately for each slot. In the common-order profile, counting the equal-frequency contacts gives `N R δ_v/2` for the different of the completion of F (as in §5); the others give `N C_r^0` by the Frobenius coset sum. The scalar subtraction and different in `G_v^F` therefore leave at most the following addition to the isolated bound at r after normalization:
 
@@ -478,7 +478,7 @@ Used indiscriminately this would grow with T.
 
 **Pair improvement.** Exclude `r|pk`, `r≡1 (k)` and primes for which `s=−p/k mod r` satisfies `s^b=1` for any nonzero b among the `e_h` or their pairwise differences. At a remaining prime there is **no** contact with a weighted flag. For each unramified component (H:16483–16494), consider the first two slots when they occur, at frequencies `u,ru` for `1≤u<min(r,T/r)`. Their evaluated marks are `P_h,P_{rh}`. If the second reduction is not the r-th power of the first, the sum of their weighted pivots against `du/u²` is at most zero, **for every flag weight**.
 
-Indeed in the common component the flag is a fixed integral basis whose evaluations on the residue field change by Frobenius. Write the two rows in that basis as `(A_i,B_i)` with `B_i` units by absence of contact. Put `x=u w_v/2` in log units. The first pivot is `−x`. For the next use in the unshifted input coordinates the column `(1,−T_{2x} L)` with `L` an integral lift under `θ₀` of `A₀/B₀` and `T_{2x}` the ratio of the two shift brackets. It kills the first reading. Under `θ₁` the reduction of L is the r-th power of its earlier reduction. Thus the remaining difference of ratios is a unit, giving output valuation `rx`, hence weighted cost x. Use value-group shifts first, then continuity. This saves the whole scalar contact for that pair over the general upper bound. Process these slots first on each component; later slots can still use the general bound.
+Indeed in the common component the flag is a fixed integral basis whose evaluations on the residue field change by Frobenius. Write the two rows in that basis as `(A_i,B_i)` with `B_i` units by absence of contact. Put `x=u w_v/2` in log units. The first pivot is `−x`. For the next use in the unshifted input coordinates the column `(1,−T_{2x} L)` with `L` an integral lift under `θ₀` of `A₀/B₀` and `T_{2x}` the ratio of the two shift brackets. It kills the first reading. Under `θ₁` the reduction of L is the r-th power of its earlier reduction. Thus the remaining difference of ratios is a unit, giving output valuation `rx`, hence weighted cost x. Use value-group shifts first, then continuity. Compare at this prime to the general upper bound with **isolated weights reset to zero**, not to the isolated terms at the original positive weight (their pair sum would be `−2x`). Every isolated pivot here is nonpositive, and so is the signed flag charge. Process these slots first on each component and bound the remaining slots by their nonpositive isolated terms plus the usual earlier-slot contacts. Thus we save the pair contact over the zero-weight upper bound. The reset is just in the majorant `J_iso^max`, where stability is not required.
 
 Raising an alignment of the two reductions to the k-th power shows it is impossible if `e_{rh}≠e_h` at this prime. In the equal case, varying the place by `U↦ω^j U` changes the quotient of the compared reductions by `ω^{j(1−r)e_h}`. This ranges over all k phases because `r≠1 (k)`. Thus alignment has weighted probability at most `1/k`, also if some places repeat under this action. The saving over the general bound at a remaining prime is at least
 
@@ -491,3 +491,76 @@ Raising an alignment of the two reductions to the k-th power shows it is impossi
 using Mertens and `Σ_{r<T} log r=O(T)`. The excluded primes other than the progression divide a nonzero integer of log size `O(k²D log(3p))`: take pk and the products `|(−p)^{|b|}−k^{|b|}|` for the listed exponents b. Splitting at this log-size bound as in §11.3 costs `O(log(2kD log(3p)))`. For the progression use Mertens up to `k²`; above that, Brun–Titchmarsh gives `π(z;k,1)≤4z/((k−1)log z)`. Partial summation costs at most `4(1+log T)/(k−1)` above `k²`. The log T coefficient is negative for large k, proving (28). ∎
 
 For (23) and (28) there is no assertion of a sign-specific transfer for `k=3` or any other fixed modulus. These are local calculations on the proposed cover, not proofs that the global ES failure would be possible. They leave open changing the profile or the metric, and, in (28), making k large compared with `log p / log log p`.
+
+## 13. A different interaction: turn the prime label into an inertia direction
+
+Here is the part of the Kummer approach that survives independently of the height conjectures. Work first with prime k as in §11. Isolate a squarefree product of odd primes r of L (using the selected occurrences only); suppose there are at least two distinct residues among them modulo k. Form
+
+    A₀=∏ r,    B₀=∏ r^{c_r},   c_r≡r mod k,   1≤c_r<k.
+
+Over `F=ℚ(ω)` adjoin k-th roots of both. The two classes are independent modulo k-th powers, by looking at valuations over the two distinct slopes. Thus the group over F is `𝔽_k²` in the coordinates multiplying the roots by powers of ω. At r the inertia group is **the line generated by `(1,c_r)`**. Indeed the first radical has valuation `1/k`; the second divided by the `c_r`-th power of the first is a k-th root of a unit, unramified by simple-root lifting. This uses `r≠k` and unramifiedness of F at r. The line can encode a large simple r without the frequency attenuation after (8).
+
+One scalar use of this was to try to collect all the resulting equal-frequency contacts. On functions of the two radical indices, inertia averaging projects onto the additive characters indexed by `(i,j)` with `i+rj=0 in 𝔽_k`. On the mean-zero space the images for distinct slopes are orthogonal. In particular for the line projections `P_r`,
+
+    Σ_r log r · ‖P_r f‖² ≤ max_c (Σ_{r≡c (k)} log r) · ‖f‖²
+
+for every mean-zero f. This follows by Parseval. In H's scalar contact rule the equal-frequency part at each such tame prime indeed involves an average over inertia: all nonidentity weights are `log r/(k−1)` when the ramification index is k, using a local uniformizer of order `1/k` on which the generator acts by ω. The different minus the contact makes a penalty for the part *outside* that invariant space as in §5. This observation is not an application of the CM envelope simplification to the generally non-CM radical extension. Nor is the upper bound a lower bound for any overlap.
+
+Instead use the **exact coincidence** of the restrictions of two additive characters to one inertia line. If the character indices are `(i,j)` and `(i′,j′)`, this asks for
+
+    i−i′ + r(j−j′) = 0 mod k.                                    (29)
+
+There is a sign problem even with short vectors: a collision can mean equality rather than opposition of two paid ratios. A common reserve and a negative slope fix the orientation. The next test also works for a single slope or for a signed product q in place of r; the latter is just a linear projection, not an assertion that the product itself defines an inertia group.
+
+## 14. Forcing a simultaneous coincidence by a cyclotomic norm
+
+Return to `p≡1 (4)` prime and `k=4x−p` in §1. Allow **composite** k too (`k≡3 (4)`). Write `χ=(·/k)`; “positive” means `χ=1`. For an integer `D|L`, a ratio on D means `u/v mod k` for actual divisors `u,v|D`. It need not use distinct prime factors on the two sides. Take
+
+    D₀ D₁ D₂ D₃ | L.
+
+Let `Q` be any nonempty set of **distinct negative residues** that are ratios on `D₃`. Let `A,B ⊂ ℤ/k`, `a=|A|≥2, b=|B|≥2`. Impose these two conditions:
+
+* Every difference of distinct elements of A is, up to sign, a positive unit of the form `d₁ t₁`, with `d₁|D₀` and `t₁` a ratio on `D₁`.
+* Likewise for B with `d₂|D₀` and `t₂` a ratio on `D₂`.
+
+The two occurrences of `D₀` are the **same reserve**. It is not assumed that `D₀²|L`. Put `ω=exp(2πi/k)`, `P_A(X)=Σ_{i∈A}X^i` with least nonnegative exponents, and
+
+    N(A)=|∏_{h=1}^{k−1} P_A(ω^h)|^{2/(k−1)}.
+
+At prime k this uses one cyclotomic norm; otherwise keep all the orders, including the imprimitive ones.
+
+**Grid theorem.** Each of the following suffices for a full ES completion at x:
+
+1. `ab≥k`;
+2. `ab<k` and `N(A)N(B)> ab(k−ab)/(k−1)`;
+3. k prime, `ab<k` and `2|Q|>k−ab+min(a,b)−1`.
+
+**Proof.** Any collision in `A+qB` for `q∈Q` is (29), and both differences are nonzero. Taking their positive lifts gives `d₁t₁/(d₂t₂)=±q`. The left side is positive, `χ(q)=χ(−1)=−1`, so it is **`−q`**. Divide by the actual ratio q and use the four disjoint costs: `d₁/d₂` is one ratio on `D₀`. Thus we have paid `−1` on L. Changing q to `−q` in the projection also works by reversing the two B indices. The `2|Q|` tested slopes are distinct. Neither positivity of the support size alone nor membership in a generated subgroup is being used.
+
+If `ab>k` use pigeonhole. Equality is impossible here: because all differences in each set are units, its size is at most the smallest prime divisor of k. For prime k neither a nor b is 1, and for composite k that prime squared is strictly less than k since `k≡3 (4)` is not a square.
+
+If `ab<k` and there is no collision, let C be the complement of `A+qB`. At every nonidentity k-th root one has `P_A(ω^h)P_B(ω^{qh})=−P_C(ω^h)`. Multiplication by q permutes the nonzero indices, so `N(A)N(B)=N(C)`. Parseval and AM–GM give
+
+    N(C) ≤ (k|C|−|C|²)/(k−1)=ab(k−ab)/(k−1).
+
+This proves 2. In particular the norm can be used without knowing which negative slope in the reserve will be used.
+
+For 3 use the Rédei direction argument, included here to make the price exact. Exchange A,B if necessary to have `a≤b` (invert the nonzero tested slopes). In `𝔽_k[X,Y]` divide `X^k−X` by `R=∏_{i∈A,j∈B}(X−i−Yj)` in X, and let F be R times the quotient. It is monic of degree k in X and total degree at most k by long division. At each injective slope Y one has `F=X^k−X`. But `F(X,0)` has each element of A as a root of multiplicity at least b. Its derivative in X is not zero, since a monic degree k polynomial of derivative zero over `𝔽_k` has only one distinct root. The derivative has degree at least `a(b−1)`. Hence some coefficient of `X^l` in F with `a(b−1)+1≤l<k` is a nonzero polynomial in Y of degree at most `k−ab+a−1`. It must vanish at every injective slope. This proves 3. ∎
+
+**Arithmetic check, including the common reserve.** At `p=679415689`, `k=67`, `D₀=19·83·37·71=4142779`, `x=41D₀`, take `D₁=D₂=1`, `D₃=p`, `Q={p mod k}`. Its single element is negative; all four prime letters of `D₀` are positive. Take
+
+    A=B={0,1,2,3,4,34,35,36}.
+
+The positive lifts required for either difference set are `1,4,33,35,36,37,64,65`, all among the 16 actual divisor classes of `D₀`. Even `2·16<33` in the group of squares, so there is no half-group pigeonhole there. Here `ab=64<67` and test 3 does not apply. The integer norm product before the fractional power is `67840874791`; its square times `66^33` exceeds `(64·3)^33`. Thus 2 applies. Direct replay after the test uses `1,5893p` opposite. The same norm inference works for every `p≡1 (840)` with `p≡−67 (4D₀)` and `χ(p)=−1`, infinitely many primes by CRT and Dirichlet. This is a programmed example, not a new unconditional prime range and not a claim that the full signed ratio set at the window fails to cover. One exact Python engine (trial division, fraction-free integer determinant of the circulant with first column the indicator of A, divide absolute value by a for the trivial eigenvalue, then check one cleared solution):
+
+```
+(ulimit -v 450000; timeout 12 uv run --offline --no-project python -B scripts/z112_gain2_grid.py)
+```
+
+**Supply pressure.** All three tests need `k=p^{o(1)}` along any unbounded sequence of successful primes. Indeed put `m=max(a,b)`. By fixing one vertex we have `m≤1+2τ(L²)` and `|Q|≤τ(L²)` (each ratio on L is a divisor of `L²` divided by L). This suffices for 1,3. For 2 let h be uniform on `1,…,k−1` and `V=|P_A(ω^h)|²`. If `a²≤k/8`, then
+
+    𝔼 V=a(k−a)/(k−1)≤a,     𝔼 V² ≥ (k(2a²−a)−a⁴)/(k−1).
+
+The second inequality counts even just the diagonal and transposed additive pairs. Thus `Var(V)≥3a²/8`. For a positive variable bounded by `a²`, `log 𝔼 V−𝔼 log V≥Var(V)/(2a² 𝔼 V)` by `z−1−log z≥(z−1)²/(2 max(1,z))`. A zero value makes test 2 impossible. So `N(A)≤a exp(−3/(16a))`, and `N(B)≤b`. Test 2 forces `ab/k≫1/a`. Otherwise `a²>k/8` already suffices for `k≪m³`. Apply the ordinary divisor bound with `L≤p²`. This pressure tests the **actual** price of using the grid, not a size bound on the solution set. Short integer differences with just one opaque cofactor also risk the transparent-cover barrier `FRONTIER.md` §3 B4; the theorem allows arbitrary large prime factors of the stated packets.
+
+**Screens.** F1: without proper factors of a square input the negative ratio is unavailable in the coprime two-layer test (§1). F2: the orientation argument is abstract; the placement `k=4x−p` is not invariant under replacing 4 by 8. F3/F4: no claim about the composite or restricted zeros; both sides of the actual price use L, not a restricted (★) line. The proof does not get the packet hypotheses from sign supply alone.
