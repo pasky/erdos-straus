@@ -2,14 +2,14 @@
 
 ## 0. Result
 
-Result: At a hypothetical all-squares prime P of a U-model, abelian points on certain 2-covers have simultaneous ordinary Selmer specializations. For an explicit quartic family this forces a coordinate to vanish at **every ordinary dyadic precision** under a rank-zero hypothesis. On full-2-torsion elliptic twists with the indicated Selmer condition there are at most `256D` points up to x-height `P^D` for every ordinary positive integer D.
+Result: At a hypothetical all-squares prime P of a U-model, abelian points on certain 2-covers have simultaneous ordinary Selmer specializations. For an explicit quartic family this forces a coordinate to vanish at **every ordinary dyadic precision** when `E(ℚ)` and `Sha(E/ℚ)[2^∞]` are finite. On full-2-torsion elliptic twists with the indicated Selmer condition there are at most `256D` points up to x-height `P^D` for every ordinary positive integer D.
 Label: PROVED rel. the inputs below; §4 includes a finite obstruction table (Python, independent coverage per report).
 Scope: A necessary test, **not** a contradiction. No assertion that P exists, no decision on ES or on nonsquare existence. Bounds on external cardinality of specified sets, not a rank theorem over an arbitrary nonstandard fraction field.
 Review: cross-model, `data/z111/xreview/REVIEW_LANDING.md` (coverage there).
 Triage: BARRIER-SCOPED (all-squares strategy)
 STATUS delta: none; merge with the existing all-squares screen.
 
-**Inputs.** U as in z83 `IE1_DECIDER.md` §10; z110 `QUAD.md` §§3–4,15 and `SECTION.md` §§1–6, with the hypotheses and classical inputs there. Ordinary Kummer theory, classical local structure of abelian varieties (including the formal group over a local field), properness and étale covering theory, ordinary 2-isogeny descent over ℚ and the multiplication formula on elliptic curves are external inputs. Compare z111 `FREY.md` §§1–3 for the untwisted case: we give the Selmer argument needed here. No priority claim.
+**Inputs.** U as in z83 `IE1_DECIDER.md` §10; z110 `QUAD.md` §§3–4 and `SECTION.md` §§1–6, with the hypotheses and classical inputs there. Ordinary Kummer theory, classical local structure of abelian varieties (including the formal group over a local field), properness and étale covering theory, ordinary 2-isogeny descent over ℚ and the multiplication formula on elliptic curves are external inputs. Compare z111 `FREY.md` §§1–3 (reviewed pin `b4520216e5f79cd004305206146b650d58518a49`) for the untwisted case: we give the Selmer argument needed here. No priority claim.
 
 | Screen (`FRONTIER.md` §4 and `data/z58/screens/`) | Application |
 |---|---|
@@ -28,7 +28,7 @@ Let R be the signed ring, K its fraction field, P the hypothetical odd all-squar
 
 In particular the actual local maps are matched up to conjugation by the kernel of projection to G, at **all** ordinary places, including infinity. Use any connected finite étale 2-cover Y of X with a sheet fixed by s(G), meaning that the cover corresponds to an open subgroup of the displayed pro-2 group and the stabilizer of the chosen sheet contains `s(G)`. The quadratic cover `t²=P` has this property with either sheet, by SECTION §6. There the matching with the positive real sheet has `t₂=1` and uses at each odd ordinary prime the square root with odd-order reduction.
 
-**Theorem.** For `Q∈A(K(Y))` there is a compatible family of ordinary classes `ξ_r∈Sel_{2^r}(A/ℚ)`; at each ordinary place v their localizations are the Kummer classes of the corresponding specialization `Q_v` on the chosen sheet. If the ordinary `Sha(A/ℚ)[2^∞]` is finite these classes come from the pro-2 completion of `A(ℚ)`. If in addition `A(ℚ)` is finite, there is **one** `T∈A(ℚ)` such that
+**Theorem.** For `Q∈A(K(Y))` there is a compatible family of ordinary classes `ξ_r∈Sel_{2^r}(A/ℚ)`; at each ordinary place v their localizations are the Kummer classes of the corresponding specialization `Q_v` on the chosen sheet (at infinity take an ordinary representative of the component over the chosen real closure of K, as detailed below). If the ordinary `Sha(A/ℚ)[2^∞]` is finite these classes come from the pro-2 completion of `A(ℚ)`. If in addition `A(ℚ)` is finite, there is **one** `T∈A(ℚ)` such that
 
 ```
                       Q_v−T ∈ ⋂_{r≥1} 2^r A(ℚ_v)  for all v.
@@ -36,7 +36,7 @@ In particular the actual local maps are matched up to conjugation by the kernel 
 
 In particular `Q₂` is torsion: the intersection there is the odd-order torsion group, since the compact group has an open subgroup isomorphic to `ℤ₂^{dim A}` by the local formal logarithm. At a good odd prime the difference has odd-order reduction.
 
-*Proof.* The coordinate ring of Y is a Prüfer domain by finite étale base change from a Prüfer domain; extend Q over it by properness at the valuation rings and gluing. The multiplication torsors for `2^r` are finite étale and their actions on geometric fibres are through 2-groups: the linear part is as above and the translation kernel is a 2-group. Thus the Kummer classes live on the open stabilizer group (taking a core over X preserves 2-power Galois closure). Pull back by s and inflate to the ordinary absolute group. For every v choose a matching conjugator for the entire local map and transport the fixed sheet to the corresponding rational point of the local fibre. This same choice works for all r. The conjugator is in the projection kernel, so acts trivially on the coefficient module `A[2^r]`, which comes from the ordinary base and factors through G. Consequently one gets exactly the Kummer classes of those local points. At infinity use the real-closure test as in FREY §2: equality to a fixed real Kummer class is the existence of the point together with a torsor isomorphism, and real closed field elimination applies (the specialization is understood up to component). This proves the Selmer assertion. The multiplication transitions on the Sha terms in the Kummer diagrams kill each fixed level on coming from sufficiently high levels, proving the remaining assertions. ∎
+*Proof.* The coordinate ring of Y is a Prüfer domain by finite étale base change from a Prüfer domain; extend Q over it by properness at the valuation rings and gluing. The multiplication torsors for `2^r` are finite étale and their actions on geometric fibres are through 2-groups: the linear part is as above and the translation kernel is a 2-group. Thus the Kummer classes live on the open stabilizer group (taking a core over X preserves 2-power Galois closure). Pull back by s and inflate to the ordinary absolute group. For every v choose a matching conjugator for the entire local map and transport the fixed sheet to the corresponding rational point of the local fibre. This same choice works for all r. The conjugator is in the projection kernel, so acts trivially on the coefficient module `A[2^r]`, which comes from the ordinary base and factors through G. Consequently one gets exactly the Kummer classes of those local points. At infinity the specialization initially lies over the chosen real closure of K, not necessarily ℝ. By real closed field elimination choose a real algebraic point in its semialgebraically connected component. This gives the same Kummer class at every level: over ℝ the identity component is divisible and the assertion for a fixed level transfers by Tarski, as the finitely many components are definable over the real algebraic numbers. This proves the Selmer assertion. The multiplication transitions on the Sha terms in the Kummer diagrams kill each fixed level on coming from sufficiently high levels, proving the remaining assertions. ∎
 
 ## 2. Bounded height on the actual quadratic twist
 
@@ -62,7 +62,7 @@ For integrality, square the denominator of the reduced fraction `b²y`: it must 
 
 These follow by addition, extending by homogeneity: the only possible common zeros at finite inputs have `u=v`, `u²=b` and `2u+a=0`, impossible. At infinity the homogenized triple is also nonzero. After evaluating at primitive inputs the coefficients are bounded by `O(B^4)`. Each finite root of the corresponding quadratic has primitive height `O(B^4)` by divisibility of numerator and denominator into the nonzero outside coefficients after removing any zero and infinite roots, using Bézout. Translation back costs an ordinary constant. This proves the asserted exponent 4.
 
-If `Q₁−Q₂=mV+T₀` is not in T, then `V∉T`; the x-map for `[m]` has degree `m²` and translation by a fixed `T₀∈T` is projective linear on the x-line. These maps do not depend on P, since the twist preserves x. The height estimate from the homogeneous Nullstellensatz as in FREY §3 gives `H(V)^{m²}≤C_m H(Q₁−Q₂)`. With `B=P^D`, the preceding inequalities contradict infinitude of P if `m²>16D`. Choose the least such power of two m, so `m²≤64D`. Each coset can now contribute at most four points, proving (2).
+If `Q₁−Q₂=mV+T₀` is not in T, then `V∉T`; the x-map for `[m]` has degree `m²` and translation by a fixed `T₀∈T` is projective linear on the x-line. These maps do not depend on P, since the twist preserves x. The homogeneous Nullstellensatz gives `H(V)^{m²}≤C_m H(Q₁−Q₂)`: for two representing integral forms of degree `m²`, express a fixed ordinary integer times each coordinate to a sufficiently large power N as their integral combination with forms of degree `N−m²`. At primitive inputs their gcd thus divides that integer, and taking absolute values on the larger coordinate gives the estimate. With `B=P^D`, the preceding inequalities contradict infinitude of P if `m²>16D`. Choose the least such power of two m, so `m²≤64D`. Each coset can now contribute at most four points, proving (2).
 
 ## 3. A quartic exclusion beyond taking one square root
 
@@ -80,7 +80,7 @@ Assume `E(ℚ)` and `Sha(E/ℚ)[2^∞]` are finite. At the hypothetical P, if fo
 
 then **`x₂=0`, `b≤0` and `k=b²−1`**. Thus even a genuinely moving square shift of this form forces the constant term of the quartic to be 1. This is a fixed-family obstruction, not a way of forcing such a representation of P.
 
-To see it, `a=x²−b` is positive infinite. By QUAD §15 applied to a and its signed-landing formula, `a₂=d` is an ordinary nonnegative integer with `d²=k+1`. Indeed `a₂+1` is an ordinary positive integer since `a+√P>0`. Thus `x₂²=α=b+d` is an ordinary integer, but x₂ need not a priori be rational.
+To see it, `a=x²−b` is positive infinite. Apply SECTION §6 to `a²−P=k` (second variable 1): `a₂+1` is an ordinary positive integer since `a+√P>0`. Thus `a₂=d` is an ordinary nonnegative integer; `d²=k+1` since `P₂=1` by QUAD §§3–4. Thus `x₂²=α=b+d` is an ordinary integer, but x₂ need not a priori be rational.
 
 On the cover `t²=P` take the point of E
 
@@ -116,7 +116,7 @@ respectively, scaling the usual isogenous model by a square. Each corresponding 
 
 is locally soluble everywhere with `(u,v)≠(0,0)`. This is the standard two-isogeny Kummer sequence (map to the classes in `ℚ^×/ℚ^{×2}` that are in the local images everywhere). The displayed test follows by writing `X=c(u/v)²`; classes outside the stated support are excluded locally by even valuation of X away from B when its valuation is nonzero. The two special points also satisfy the test.
 
-The first B is `2^6·5`, the second `2^4·821·5059`. After excluding negative classes by the sign of the right side when all coefficients are negative, exclusion modulo 256 and modulo 821 leaves just `{1,5}` and `{1,821·5059}` respectively. A local solution can be scaled to primitive coordinates and we may divide by the unit coordinate, so both unit charts suffice. Replay the entire finite table (one elementary Python engine):
+The first B is `2^6·5`, the second `2^4·821·5059`. After excluding negative classes by the sign of the right side when all coefficients are negative, exclusion modulo 256 and modulo 821 leaves just `{1,5}` and `{1,821·5059}` respectively. In particular 821 divides `16(b²−k)`, the residual quadratic discriminant of the **first** curve, so it too has bad reduction on this model there. A local solution can be scaled to primitive coordinates and we may divide by the unit coordinate, so both unit charts suffice. Replay the entire finite table (one elementary Python engine):
 
 ```
 (ulimit -v 450000; timeout 12 uv run --offline --no-project python -B scripts/z111_landing.py)
