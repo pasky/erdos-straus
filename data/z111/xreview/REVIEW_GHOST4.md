@@ -11,6 +11,7 @@ height windows, the two variants, the Pell/PW separation) and its compatibility 
 | pin | author SHA | verdict for §§18–22 |
 |---|---|---|
 | R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | REVISE (wording/scope A1–A4; no mathematical error found); coverage partial |
+| R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§18–22 byte-identical to R4 (diff = §0 Review line + appended §§23–29): same verdict, A1–A4 open. Model 5 (§§23–29) is outside this report's scope and **not audited here** |
 
 ## Verdict at R4 (first pass, 02:33 UTC)
 
@@ -46,10 +47,13 @@ B11 §22 (relative units are characters fixed by the quadratic involution; norm 
 given the unit inventory of the earlier operations as input.
 
 ### C. Not verified (exact places)
-C1 §§10.2–10.3, 13, 16.2–16.3, 17 were not re-read line by line under the relaxed invariant. C2 §20.2: the compactness
+C1 §§10.2–10.3, 11, 12.3, 13, 17 were re-read (02:46 UTC) for uses of finite-level factoriality or of anything the
+A-operation changes; none found beyond the A2 list (the genus argument needs only (A), `H¹(Wbar)=⟨P⟩`, the `(P,T)`
+description of `H²(Wbar)` and `P=1` at marks, all unchanged by B4). §16.2 and the correctness of those sections
+themselves remain unaudited inputs. C2 §20.2: the compactness
 and real-component mechanism was checked, the alternative "small-logarithm cocycle" route was not. C3 §20.1:
 comparability of local norms under the universal rigidified isomorphisms accepted from projectivity of the parameter
-spaces, not written out for `[m]`-pullback with moving dual parameter. C4 all of §§1–17 is input.
+spaces (for `[m]`-pullback: an isomorphism of line bundles on `A×A^∨` over `ψ(ξ)=mξ+const`); the note does not write it out. C4 all of §§1–17 is input.
 
 ### Engines
 Pure proof reading and independent derivation; no computation (none is relevant: the note itself states no numerical
