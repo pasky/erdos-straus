@@ -3,11 +3,11 @@
 ## 0. Result
 
 Result: No nonstandard signed U-model has a unital ring map to ℚ, or even to any finitely generated field of characteristic zero. In fact its positive norm-one Pell group for 2 has **no nonzero homomorphism to ℤ**.
-Label: PROVED rel. the z75 Pell window and z83 conservation; further algebraic-field exclusions rel. ordinary height results as indicated in §4.
+Label: PROVED via the z75 Pell window argument and, for U and IE₁⁻, z83 conservation; absolute for IE₁ subject to the ordinary inputs; further algebraic-field exclusions rel. ordinary height results as indicated in §4.
 Scope: A necessary test for U and thus for IE₁⁻ and IE₁. Applies also to a map with nonzero kernel and rational, not necessarily integral, values. Not a construction of a U-model, not a solution of ES or of its provability question.
 Review: cross-model, `data/z111/xreview/REVIEW_PELL.md` (coverage there).
 Triage: BARRIER-BROAD (logic: rational or small-field marks)
-STATUS delta: Logic screen, no new positive ES row. Any proposed nonstandard U-model admitting a unital map to ℚ fails the constant Pell window or the single filtered halving search of §1.
+STATUS delta: none; FRONTIER logic screen. Any proposed nonstandard U-model admitting a unital map to ℚ fails the constant Pell window or the single filtered halving search of §1.
 
 **Inputs and motivation.** Use signed rings, as in z83 `IE1_DECIDER.md` §10 (U, the equivalence on `∀E₁` sentences, and bounded ring certificates). The group quotient calculation below can use z110 `UNITS.md` §1, but we need only z75 `IE1_ES.md` §2, the one fixed Pell window; compare `IE1_PUSH2.md` and z77 `IE1_NONPID.md` for the group of growth scales. A prompt for the test was the rational anchor in the method of z111 `GHOST.md` and its distinction between the marks: a rational anchor need not map to the ordinary integers even at one fixed prime, so the elementary coprime-cofactor obstruction at an integral mark does not directly apply to it. We do not use the validity of any proposed model. No priority claim. All arguments replay on paper.
 
@@ -39,7 +39,7 @@ We need just:
 
 The second is a genuine bounded existential search with an open guard. `A≤X`, `B,C≤Y` suffice (with ordinary quotient witnesses for remainders). It is not the existence of an internally coded path of halvings.
 
-**U proves both.** The first is z75, by multiplying by ε when a current solution becomes too small (start at `X=3` for `n=1`). Here is a proof of H. In a model with the window, any `γ∈G` and ordinary `k≥1` admit a decomposition
+**U proves both.** For the first, run the z75 induction with these bounds directly. Start at `X=3,Y=2` for `n=1`, retain a solution with `X>n+1` and otherwise multiply by ε when `X=n+1`: `n+1<3X+4Y≤7(n+1)` since `0≤Y<X`. Here is a proof of H. In a model with the window, any `γ∈G` and ordinary `k≥1` admit a decomposition
 
 ```
                      γ = ε^a β^k,     a∈ℤ,   β∈G.                    (2)
@@ -49,7 +49,7 @@ Indeed invert γ if necessary to put `γ≥1` in the positive embedding. Take an
 
 For `k=2` the second coordinate of a square is `2XY`, divisible by 4, since Y is even by squares mod 4. Multiplication by ε toggles this second-coordinate test between 0 and 2 modulo 4 since X is odd. Thus a pair with `4|Y` is a square in G. For `Y>0`, its positive square root `A+B√2` has `0<B<Y`, `Y=2AB`; `5∤A` since `−2` is nonsquare modulo 5. This is the key retained information in division by two.
 
-Now in **IE₁** take the least positive B such that `A²−2B²=1`, `Y=B C`, `5∤C`, with the bounds above (without the last test `4∤B`). This is `LE₁` with parameters, available there; the initial pair works. If `4|B` the preceding square root decreases B, multiplying C only by a number prime to 5. This contradiction proves H. Transfer only H, a `∀E₁` sentence, by z83 §10. In particular no induction in an expanded sign or exponent language is needed.
+Now in **IE₁** take the least positive B such that `A²−2B²=1`, `Y=B C`, `5∤C`, with the bounds above (without the last test `4∤B`). This is `LE₁` with parameters, available there (Wilmers' least-number result, as used in z110 RISE §2; `IE₁` and `IU₁` are equivalent by reversing a bounded interval); the initial pair works. If `4|B` the preceding square root decreases B, multiplying C only by a number prime to 5. This contradiction proves H. Transfer only H, a `∀E₁` sentence, by z83 §10. In particular no induction in an expanded sign or exponent language is needed.
 
 ## 2. A nonordinary exponent is forced
 
