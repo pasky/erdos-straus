@@ -12,7 +12,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 01:56 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | §§8–14 second model (+(Sep), DL) | REVISE (scope G2-6; proof-detail G2-7, G2-8); superseded |
 | 02:06 | `3320c4dcd570407965ef8dab6131e072f8275190` | R2a, same theorems §§0–14 | ACCEPT (PROVED rel. inputs); coverage limitation on §§9–10.2, 12 bookkeeping; superseded |
 | 02:12 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | R3: §15 Π⁺/DL⁺, §§16–17 third model (algebraic local marks) | ACCEPT (PROVED rel. inputs + Hensel); same coverage limitation; superseded |
-| 02:18 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | R4: §§18–22 fourth model (abelian height windows), PW failure | model 3 **ACCEPT** unchanged; model 4 ACCEPT at spot-check depth (lower coverage); §22 ACCEPT |
+| 02:18 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | R4: §§18–22 fourth model (abelian height windows), PW failure | model 3 ACCEPT unchanged; model 4 ACCEPT at spot-check depth (lower coverage); §22 ACCEPT; superseded |
+| 02:46 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | R5: §§23–29 fifth model (end extension of true arithmetic, partial PW) | models 1–4 unchanged; model 5 ACCEPT at design level (PROVED rel. inputs, cross-review partial) |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -54,6 +55,9 @@ Non-blocking requests: no positivity at `e_p` used in model 3 (state it); §0 he
 
 ## R4 `3ba5e7d5f…` — fourth model and the moving-norm separation
 Model 4 adds, for every fixed ordinary abelian variety A (selective version: A(ℚ) Zariski dense), points of height in `[n,n³]` at every infinite n via relative rigidified-Picard frame towers with `[m]` transitions. Spot-checked: (A)/π₁ at the union (fibre-torus images killed by i!-divisible character inclusions; `π₁(X_i)×π₁(A)` killed by old (A) and `[m]`); H¹,H² of A die under `[m]^*`, so §13.1 and the Brauer obstruction persist; no new geometric units; weights `w(λ)/N_i²` transition-invariant; §20.3 finiteness via (7), an ordinary section of `L₀^l` nonzero at b and the Galois norm `∏σ(a c_j^l)∈D∖0`; selective version adds no points on ordinary B with B(ℚ) finite. §22: Pell `x²−(P²−1)y²=1` has only `ℚ[P]` solutions in models 2–4 (characters carry trivial √d-involution), so the supplied-unit PW window fails — a further not-U witness. Requests (non-blocking): effectivity remark for w(λ)>0, model-4 label kept separate from the STATUS row, explicit FLT3 reference.
+
+## R5 `2d5ce1b0e…` — fifth model (end extension of a nonstandard true-arithmetic B)
+Claim: IOpen+Bézout+(Sep)+DL⁺+all fixed-rank Gram LLL, end-extending B, plus PW for all nonscalar radicands and scalar `d₀c²` with `c|L₀`, with no (G)/ES at P; PW fails at `d=2q²` (q>L₀) and the elliptic window fails, so not U. Checked at design level: the (G) obstruction now via injective generic adelic marks at **all internal primes** and transferred reciprocity for a fixed-dimension K-algebra representing `C₀` (with (9) `H²(W̄,ℤ/2)=0`); (8) suffices for Lemma 1.2's lower bound; strengthened (1) by the joint-orbit isomorphism; §25.1 twisting at temporary K-points; `C∈SL_r(K)` harmless since K is relative finite; §25.3 ε-slack argument; §26 Pell-tower finiteness (σ-pairing); §27 PW bracketing; §28 d=2q² failure. Read-through only: §§23.1–23.2 many-sorted elementarity and generic adelic lifting.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
