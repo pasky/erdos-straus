@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
+Result: For directionally close rows with a large shared part, the Beal dihedral comparison forces identical labels from simultaneous near-fullness of the shared and private parts, linking **two** constructions from `HINGE2.md` §§5–6 (separate supplies, no joint one). Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2); CERTIFIED (Python trial division, replay below) for §8's two rows.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2), on the unverified Beal dihedral comparison and local rules in §12; CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -417,7 +417,7 @@ take `P=p^j→∞` with both 0 and j among the valuations of the shares t, no ot
        1≤a,b≤L coprime,       δ≥0.48.                              (18)
 ```
 
-Then eventually all these rows are elementary lifts from ordinary solutions at p. Existence of infinitely many such rows at `δ=0.48` is equivalent to `E(h,p)`. One may also take a fixed positive rational target ratio `a:b` and just `j→1` profinitely. No claim about fixed irrational ratios.
+Then eventually all these rows are elementary lifts from ordinary solutions at p. Existence of infinitely many such rows at `δ=0.48` is equivalent to `E(h,p)`. The reverse transfer also holds at any fixed positive rational target ratio `a:b` with just `j→1` profinitely. The corresponding converse gives **some** fixed ratio, not a prescribed one, and again uses `δ=0.48`. No claim about fixed irrational ratios.
 
 The elementary spacing argument in GEOM needs `δ>1/2`; its abc argument reaches `δ>1/3` and its (V) argument goes below that. The point here is obtaining an implication below the spacing cutoff from the family-385 comparison alone **without any fullness assumption on the lag triple**. The supply direction remains entirely open without knowing an ordinary solution.
 
@@ -453,3 +453,72 @@ Summing gives
 This is impossible. The right minus left decreases with g and at zero requires `γ≥(6J_∞/R−1)/17>0.04` by §9.1. This eliminates the lag and proves the test.
 
 **Limits.** The proof charges the full bad-prime support, not just primes of order three. The two-pole lag exclusion itself needs no order condition; the passage back to p does. Wrong phases and uncontrolled targets are real obstructions even at `8/131,8/241` (GEOM §5). F1: the sector and phase are essential, j eventually odd. F2: no asserted supply in (18), in particular not at the numerator-eight failures. F3–4: prime base and unrestricted output, no composite or slice conclusion.
+
+## 12. Can the two reflected constructions be combined?
+
+Here use B: for the Beal manuscript at the same pin as §9, TeX blob `45b9668f2eb9f6341586a3dc16d1b65d7ddaf8f5`. Assume its **dihedral** comparison `eq:master` (B:1274–1310), pivot and rate estimates in B:1815–2250,2555ff and the local lift rules cited in §9, not (V), Dickson or an abc conjecture. This is a different transfer from §11. Simple primes in the **unmeasured gap** can be arbitrary, but their cost has to come out of the determinant. The statements are conditional on the specified unverified inputs.
+
+### 12.1 A common sum up to small factors
+
+Consider two primitive labelled pairs
+
+```
+    A=U a, B=V b, C=U c, D=V d,   U=gcd(A,C), V=gcd(B,D),
+    gcd(A,B)=gcd(C,D)=1,          F/G=(A+B)/(C+D) in lowest terms.
+```
+
+All entries are positive integers; the labels are **not** assumed equal, even in prime support. Say an integer is essentially r-full at scale X if the sum of `v_ℓ log ℓ` over its prime orders `1≤v_ℓ<r` is `o(X)`.
+
+**Coincidence theorem.** Along a sequence with `X=log max(A,B,C,D)→∞`, assume
+
+1. `A/B,C/D` stay in a compact subinterval of `(0,∞)` and their difference tends to zero, at **any** rate;
+2. `log(FG)=o(X)` and `log(UV)≥(0.99−o(1))X`;
+3. the two anchors U,V are essentially 3-full and a,b,c,d are essentially 4-full at scale X.
+
+Then eventually `A=C, B=D`.
+
+**Application.** For `p≡1 (8)` prime, `h=4 or 8`, take actual pairs as in `HINGE2.md` (6), i.e. `k|A+B,C+D`, both sums and all labels and k prime to p, and at one even M
+
+```
+                 hAB | 1+k p^{M+1},      hCD | p^{M−1}+k.          (19)
+```
+
+If `2^{v₂(M)}→∞` and condition 1 holds, requiring 2–3 only along subsequences with `X→∞` suffices for `E(h,p)`. Indeed bounded primitive labels become identical too by condition 1. Apply CONTACT §11 with identical multipliers and bounded shape, obtaining a solution at p. Conversely any ordinary solution supplies the analogous test **allowing the opposite orientation** as well, by CONTACT §11 with bounded labels (the orientation in (19) is the lift from a Type I solution). The coincidence theorem itself is independent of orientation.
+
+In fact if we insist on (19), infinite escape of the labels under 1–3 is excluded under the joint inputs of §§9,12. After coincidence, (1) holds and `A,B` are the anchors. At fixed p and bounded shape, we are in §3. The lower bound (13) for each of A and B in §10 contradicts 3-fullness up to `o(X)`. Thus in this version the hypotheses force **ordinary size**, not just a successful extraction at some other point of a conic.
+
+### 12.2 Proof
+
+Write `L=gcd(A+B,C+D)`. Then `log L=X+o(X)` and all four labels have this same logarithmic size. There is an **integer** n such that
+
+```
+       G a−F c=V n,      F d−G b=U n,       ad−bc=L n.              (20)
+```
+
+Indeed `U(G a−F c)=V(F d−G b)` and `gcd(U,V)=1`. Multiply the first identity by d, the second by c and use `C+D=G L` to obtain the third. Suppose `n≠0` infinitely often. Since `ad,bc≤exp(2X)/(UV)`, we have `log |n|≤(0.01+o(1))X`. Exchanging left and right labels in **both** rows, we may suppose `V≥U`. Thus `log V≥(0.495−o(1))X`.
+
+Set `w=gcd(G a,F c)`, which divides FG by `(a,c)=1`. Form the primitive sum
+
+```
+      T₀=T₁+T₂,         T₀=V n/w,   T₁=G a/w,   T₂=−F c/w.
+```
+
+Here `|T₁/T₂|→1` by condition 1, using the shares `A/(A+B), C/(C+D)`. Thus `|T₀|` is smallest and `Y₀=log max |T_i|≥(0.495−o(1))X`, with both measured terms of log size `Y₀+o(1)`. Orders 1–3 in either measured term have total log mass `o(X)`: outside primes of FG use condition 3, inside use at most `3 log rad(FG)`. Likewise primes with orders 1 or 2 in `T₀` outside n have log sum `o(X)` by 3-fullness up to small errors and `w|FG`.
+
+For clarity the estimate needed on the dihedral cover is
+
+```
+     (.12199+.05112)Y₀ ≤ Y₀/6 + (10/39) log rad(n) + o(X).           (21)
+```
+
+Use the six marks at `r²=−T₁/T₂`, cube coordinate `Z³=(1+r)/(1−r)`, with B's D-profile of two layers on `[1,2)` and one on `[2,5)`. The real remainder in `eq:master` is bounded above by monotonicity (B:1056ff). Here is the full log-order accounting for this use; in particular this is **not** an application of the printed 3-full-triple theorem to a triple with exceptional primes.
+
+* At `ℓ>3`, a measured term of order `m≥4` gives mean gain at least `.12199m` for `T₁`, `.05112m` for `T₂`, by B:`lem:F4good` and `T_j/2>G_j(4)` there. Orders 1–3 cost at most an absolute constant per log prime, by the zero-weight rule and the tame bound in B:1980–2090, or `GAIN2.md` §2 for the low orders. A prime of no term costs zero.
+* For `T₀` at `ℓ>3`, order `m≥3` has nonnegative gain. At `m=1,2`, either Z or its reciprocal has valuation `m/3`. Its derivative bound is `m/3−1`, preserved in an integral chart by the unit determinant at these primes. Thus zero weight gives gain at least `−(5/13)(1−m/3)≥−10/39`, counting the two-layer slots only (B:`lem:F4off`; also `GAIN2.md` §2). This is where the price of an unrestricted n comes from.
+* At 2,3 positive orders at least three, and the all-unit case at 3, have the same required lower bounds up to `O(1)` **including** the finite height correction by B:`lem:Dtwo,lem:Dthree`. For order one or two the required rates are bounded. Even for a placement not tabulated there, take zero weight and an integral coordinate (choose a unit coordinate after local normalization). The first coefficient is bounded below by minus the different valuation by the integral argument of §11 over the local base `ℚ_ℓ`. This is `O(1)` in absolute cost: the fields of the marks have bounded degree. B:`lem:F4off` gives bounded loss, and the finite height saving is nonnegative. This handles low orders of the unmeasured term too.
+
+This proves (21). But `(.17311−1/6)·.495 > (10/39)·.01`. Contradiction. Thus n vanishes eventually, and the determinant and primitivity give identical labelled pairs.
+
+### 12.3 What the two supplies miss
+
+In HINGE2 (commit `01c10424e8627ce4bb5a6fc5a08589fb4fde4218`) §5 the matching of high powers can include a common part of high minimum valuation at every prime, but the ratio F/G of the two sums is not controlled in height and the multiplier can be chosen after the anchors. In §6 the determinant attains the first nonzero value, with equal sums and on the log scale a large overlap. The private factors there are deliberately **not** powerful. Demanding the combined properties would cross (21). Neither construction supplies those properties together. F1: (20) alone has no negative character, (19) is still required. F2: the two separate constructions can coexist as different tests at 241; no joint test for eight follows. F3–4 as in §11. No pointwise construction is asserted.
