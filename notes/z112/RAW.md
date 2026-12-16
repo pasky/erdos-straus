@@ -4,7 +4,7 @@
 
 Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
 Result (payment): In the real quadratic orders of §11, a pair of additively indecomposable mixed factors of `1+pλ` with the stated scalar condition forces a Type II solution; even a single sufficiently small mixed divisor suffices.
-Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–11 elementary); Assessment on the missing descent.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–12 elementary); CONDITIONAL illustration in §13 on the unverified EMW inputs to DRIFT §9; Assessment on the missing descent.
 Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
@@ -401,3 +401,47 @@ If `4|g`, take `(E,B,D,F)=(g/4,u,v,L)` in the paid equation `4E B D F=pF+B+D`. O
 **Converse on this branch.** In both cases the squarefree part of E divides `P=EBD−eg`. Conversely let a paid tuple have `E=g d²`, g squarefree dividing P. Put `Q=4EBD−p=(B+D)/F`, `e=(Q+1)/(4g)`, `m=2dgF`, `u=2dB, v=2dD`. Then e is integral, `4g|m²`, and (14) holds. Reversing the calculation with `a=v+L,b=u+L` gives the two nonbasic atoms; their parameters are in the required range since `u,v≥2`. Thus the nonbasic exit has exactly the asserted scope. At `3361` take `e=2,m=10,g=5,a=70,b=12`; the two coefficients are `4159,−1` with `T=798`, giving `Q=39, (u,v)=(10,68)` and `(850,170p,25p)`. Requiring `4|m` instead of `4g|m²` would unnecessarily exclude this representation. The pairing does not contradict the fixed `e=1` failures; its output level can differ from its input e.
 
 **Unresolved supply.** A norm divisor of `Δ=Norm(1+pλ)` is not itself a mixed divisor in O, much less an additive atom. The ordinary signs, primitivity, order and heights matter. In particular the real-order step does not turn quadratic splitting of some prime into a prescribed factorization. The examples and coefficient checks above are exact substitutions, not a census.
+
+## 12. A gap that suffices with no additive test
+
+In the same order, change the target from `1+pλ` to `p(1+λ)`. Now a primitive mixed factor of **either** additive type, or even a sum, can be used. The required size is on its *norm*, not its coefficients or its position under the unit action.
+
+**Scalar criterion.** Suppose `γ=h−bω` is a primitive mixed divisor of `pmω` in O, i.e. `gcd(h,b)=1` and `pmω/γ∈O`. Put
+
+```
+  C=−Norm(γ),    d=gcd(h,4e),   V=4e/d,   D=C/d,   R=em²−1.
+```
+
+If `m<D<6R/m` and D is even, Type II pays. Conversely every paid label supplies such a divisor over varying `e,m`. For odd D one sufficient replacement is `m<D<4R/m` with `4D|pm`. The prime p is prescribed throughout.
+
+**Proof.** Write `f=mh−b`. Since `C=4ebf−h²`, `gcd(C,h)=d`. The quotient is integral exactly for `D|pm`, by `ω conjugate(γ)=hω−4eb` and `gcd(h,4eb)=d`. Thus for `D>m` we have `D=pL` with `L|m`, using primality. Write `J=m/L`.
+
+Replace γ by a power-of-λ translate with smallest positive constant coefficient h. This preserves C, d (the constant coefficient changes sign modulo `4e`), primitivity, and divisibility. Put `q=h/d`, `r=min(b,f)`, `A=qr`. From `2r/m≤h≤2em r` as in §11 we get, by the concavity calculation of (10) with no label needed,
+
+```
+  2R A/m ≤ D = 4em A−V r²−d q²,       p + (V r²+d q²)/L = 4eJ A.    (15)
+```
+
+If D is even then d and V are both even. Indeed `D=Vbf−dq²` and `gcd(q,V)=1`: odd d would make V even and q odd, while odd V would make d even, hence h even and b,f odd. Thus q,r are odd. Under the even cutoff `A<3`, so `A=1`. More generally **any** `A|J` pays here: put
+
+```
+  E=J/A,    B=V r²/2,    T′=d q²/2,    F=L/2.
+```
+
+Then `E B T′=eJA` and `4E B T′−p=(B+T′)/F`, giving a paid label. Under the odd cutoff we have `A<2` and `4|J`, so use `E=J/4, B=V r², T′=d q², F=L` instead.
+
+Conversely suppose `4E B T′ F=pF+B+T′`. Take `e=B T′, m=2EF, γ=2B−ω`; this lies in the cone by the root bounds of §11. Here `d=2B`, `D=4em−2(B+T′)=2pF`, so `D|pm` and D is even. We have `D>m` since `E≤E B T′<p` by §1 (`4E B T′≤p+B+T′≤p+E B T′+1`). Also `D<4em<6R/m` since `em²≥4`. ∎
+
+Thus to force an ordinary solution it would suffice to find *one* mixed divisor in the even gap; a divisor of the integer norm without an element in the indicated order is not enough. For example the converse at `p=3361` with `(E,B,T′,F)=(5,5,34,1)` gives `e=170,m=10,d=10,D=6722`. Unlike simply insisting on the input level `e=1`, the criterion can handle that prime. It does not remove the need for a supply theorem. F1–F4: as in §4; specifically the step `D>m ⇒ D=pL` would be invalid for arbitrary composites, and both halvings in (15) use four.
+
+## 13. Does simple-prime mass force this descent?
+
+**Conditional only.** Use (13) of [DRIFT §9](DRIFT.md) as communicated at commit `d057a171b`, conditional on its unverified EMW spectral and local inputs. This is not an input to §§1–12. For a primitive mixed element as above, put `n=h,b,f` in turn. We have
+
+```
+   R h²−C = e(f−b)²,     4eR b²−C = (h−2em b)²,     4eR f²−C = (h−2em f)².
+```
+
+Consequently whenever `n→∞` with `log(emC)=o(log n)`, simple prime factors of n contribute at least `((5−√10)/9−o(1))log n`. They can be taken private to that coordinate of the triple `(h,b,f)`: h is coprime to b and f, and `gcd(b,f)|m`. In a primitive label from §9 one even has `gcd(h,t)|(p−1)` by `Ct=pf+b`; hence if also `log p=o(log h)` then the simple primes of h outside `petbf` still have that lower bound. In particular these excursions cannot supply radical linkage to `Y=eft` away from the parameters.
+
+This implication does not select a paid minimum. On the `1129` orbit of §10, on **both** parities, all three coordinates tend to infinity on either tail (use the recurrence for h and `h²<4ebf, b+f=mh`), while `e,m,C` on each are fixed. Thus even the simultaneous conditional bounds apply arbitrarily far out on walks with neither parity paying. Likewise translating by λ does not vary D in §12. In the opposite direction the reduced height satisfies `h²≤em² C/R` by (10), so the small-coefficient hypothesis just used on h is unavailable at an unbounded sequence of minima. No assertion about other payments at the same prime, or failure of stronger conditional arguments, is intended.
