@@ -1,0 +1,123 @@
+# REVIEW_GHOST3 — focused cross-lab hostile audit of `notes/z111/GHOST.md` §§8–12, §§16–17
+
+Reviewer: GHOST3 (Claude). Author lane: GHOST (Astra). Internal review only; not externally refereed.
+ES remains OPEN; nothing here is a statement about ES in ℕ or a decision of `IE₁ ⊢ ES`.
+
+Assigned scope: geometric invariant maintenance of models 2 and 3 — uniform jets, coalescing/conjugate marks
+(§16.1–16.2), separated pullbacks / protection / no-mixing (§12), the Galois-orbit version, the §11 frame/cover
+transition and the dovetailing that feeds §§9.1 and 11. The lemmas of §§1–7 (model 1) are **assumed**; only their use
+is checked. Model 4 (§§18–22) is **not** covered beyond shared inputs. No other review was read.
+
+## Pins reviewed
+
+| pin | author SHA | verdict on assigned passages |
+|---|---|---|
+| R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | ACCEPT with text repairs C1–C9 (no blocking defect found) |
+
+Earlier pins R1–R3 (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately;
+§§8–12 and §§16–17 were read in their R4 form.
+
+## First pass (02:41 UTC) on R4
+
+**Blocking findings: none found.** I re-derived every step listed under "Verified" below; none failed. The requests C1–C9
+are text repairs (places where the note asserts a step whose proof needs one more sentence); I checked that each of them
+*can* be closed with the inputs already in the note. None changes a statement.
+
+**Promotion (assigned passages only):** §§8–12 and §§16–17 do not block promoting model 3 as "PROVED rel. the named
+inputs, internal review". This is conditional on (i) the §§1–5 lemmas (§1.2, §2.1, §4.3) as stated, (ii) §13.1–13.2 and
+the §15 U-status, which I only read for shared inputs, (iii) C5 (name the extra ordinary inputs). Not verified items are
+N1–N6 at the end; please do not quote this report as covering them.
+
+### Verified (independently re-derived, not taken from the text)
+* §8.1 with rational marks and with `k_p`-marks (§16.1): `R∩ℚ=ℤ`, `D=ℚR`, residues, Bézout transfer, the R-row test
+  (shift by `λ(g,−f)`, `λ∈ℚ` approximating finitely many local targets), lattice correction `C` (local lattices
+  `e_p(T)⁻¹ℤ_p^r`, equal to `ℤ_p^r` for almost all p, local determinant 1).
+* §8.2: `Pic D=0` (H¹ of the uniquely divisible `Dbar^×/ℚbar^×` vanishes, Hilbert 90), normalized roots of units have
+  value 1 at all marks (the root is itself a geometric unit of a finite level, so the mark condition applies to it
+  directly; in model 3 this is the "identical values" condition), (2) via Hochschild–Serre and the section `e_*`.
+* §9 consequences: "separated pullbacks for the product ⇒ gcd pulls back as gcd" (each later component lies in exactly one
+  `π*C_k`). §9.1 DVR lemma incl. the uniformity argument (the `e_*`-expansion is a ring identity at a finite level with
+  denominator nonzero at `e_*`, hence valid for every index sharing that level's mark, even if it separates later); the
+  geometric version of §16.1 (localization of the Prüfer `Dbar`; orders of `ℚbar`-functions bounded by those of the norm).
+* §9.2: jets and order bound for a pulled-back bundle (the divisibility `c | a₀` in the completed local ring, and that the
+  completed transition map carries it to every later mark); separated pullbacks in polynomial/Laurent charts and on the
+  §11 torsor (see C3, C4 for the two sentences missing).
+* §10.1: (3) is well defined under separation (`∩𝔪_b=∏𝔪_b`), disjoint principal exceptionals, smooth, Nagata ⇒
+  geometrically factorial, units old, π₁ old, finite elements (terms with a negative exponent have a coefficient vanishing
+  at a centre, hence zero or infinite by old finiteness; scales negligible), marks and paths.
+* §10.2: uniform stable tangent images (N=1 jets factor the tangent map through `ℚ^r` with surjection from every later
+  mark); new jets at unselected and selected lifts (error `𝔪_b^{N+2}/t_b ⊂ t_b^{N+1}C`; independence of
+  `dt_c`, `dσ′_l−σ′_l(v)·Σdt_{c′}`, `Σ_{c′|b′}dt_{c′}` at every later lift); exceptional multiplicity
+  `min(ord b_ν+ν_a)` with split variables (distinct tangent degrees for different `ν_a`, distinct Laurent monomials in the
+  disjoint products for equal `ν_a`); the order bound independent of the number of split variables; separated pullbacks
+  on exceptionals from `ord_{E_c}h=ord_{E_b}h` (this forces every strict component to have zero coefficient on `E_c`).
+* §10.2/§10.3 cohomology: (A) under (3) (residue of the pure torus part along `E_a` is a nonzero combination of the
+  independent characters on `E_a`; old and mixed parts have zero residue and die on advancing; Gysin with principal
+  `E_a`); `H²(Wbar)` generation by `(P,t)`; `(P,t)` extends and is trivial at marks.
+* §11.1–11.2: vanishing of the `H²(D,M)` obstruction, pointing over `e_*`, descent datum of V in split coordinates and
+  that `z=1` is a rational (model 3: `k_p`-) point at every mark, the `n`-th root tower as a ℚ-form, real path
+  `z=exp(A/2)`, lifting on B by connectedness of `S(ℝ)`, factoriality and unit inventory, jets/order through the torus
+  power maps, recovery of (A) and of the punctured condition, applicability of §4.3 to `B×V_n→Q` (geometric generic
+  fibre is the connected cover `S×T→J` composed with `[n]`, defined over `ℚbar`).
+* §12: protection (order frozen ⇔ the local equation stays smooth), no-mixing at (3) (a smooth germ is the only
+  component of a protected h through a centre), §12.1, §12.2 incl. the side assignment and the cofinite side (see C9),
+  the three divisorial coprimalities on a tail, valuation redistribution; §12.3 both exits.
+* §13 diagonal, as needed for §9.1/§11 input: with the rule in C2 the induction closes.
+* §16.2: `k_p`-rationality of the selected mark (equivariance under `Gal(ℚbar/k_p)`), `k_p`-stable tangent images,
+  Galois-invariance of every product used for division; the order on the descended (3) (largest-coefficient test inside
+  one Z-degree, distinct magnitudes across Z-degrees, norm argument for the terms); injectivity by genericity.
+* §16.3: permutation-module description (independence at the union uses `P≠0` in `H¹(Wbar_j)` at every level), orbit
+  products `(P,T_O)`, evaluation as restriction of one rational class; `k_p`-points of B from `H¹(ℚ_p,S)=1`.
+* §17: S/J/E partition (J finite, the class of `*` is S or E), X-line with algebraic marks, `F(X)−a∈T·D`,
+  `F′(X)` a unit mod T, Newton lift to `T^{k_max}`, arithmetic quotient via `Y+zδ` (the second-order term dies at J
+  because `e_p(z)=0`), `s|b^{k+1}`, `c₁|b^l`, the four local unimodularity checks, CRT. Sanity case
+  `h=P−1,b=2,G=X²,a=2` is consistent (J={2}, root in `ℚ(√17)⊂k_2`, conjugate centre carries no index).
+
+### Requested text repairs (non-blocking; each closable with inputs already present)
+* **C1 (§10.2 "Induct", §16.2 "To extend to the next level").** State the base level `j₀` of the upward induction: it must
+  be ≥ the level and the order-stabilization level of every function whose initial form is avoided (operation list +
+  protected list). Avoidance is then imposed **once** at `j₀`; at `j>j₀` it follows from `in_j(f)(v_j)=in_{j₀}(f)(dπ v_j)`
+  (stable order). Also say that `v_j(p)` is a function of the index through the partition by marks at the level `j′(j)≥j`
+  of the N=1 jet test (not through the level-`j` mark); this is what makes the stable image "fixed on the part".
+* **C2 (§13, "advance far enough for the finite protected list, including its separated pullbacks").** Say in which
+  presentation: the transit level `n_{k+1}` must exceed the separated-pullback threshold of each currently protected h in
+  **both** `𝒫_k` and `𝒫_{k+1}` (both towers exist before the diagonal level is chosen). Then
+  `L_k→(𝒫_k,n_{k+1})→(𝒫_{k+1},n_{k+1})=L_{k+1}` is a level change above threshold followed by one operation at a fixed
+  level, and disjointness of component sets propagates by induction on k. Without the second threshold the step
+  "(𝒫_{k+1},n′)→(𝒫_{k+1},n_{k+1})" is not covered.
+* **C3 (§9.2, "Thereafter no residual polynomial acquires a vertical divisor").** Factors that become visible only after a
+  later field extension have new coefficients not covered by "the old condition on the product of the coefficients". Add:
+  content is multiplicative on the geometrically factorial level (Gauss), so a factor of a primitive polynomial that stays
+  primitive stays primitive.
+* **C4 (§9.2 torsor paragraph, §11.2).** "After division by this content the list does not vanish identically on any
+  fibre" controls h, not yet its individual horizontal components; use factoriality of the geometric level of `B×V`
+  (each component is cut out by a prime factor of the normalized h, which then also does not vanish on a fibre). The
+  §4.2 non-factorial version does not give this; say that models 2–3 use only the factorial one.
+* **C5 (inputs).** Used in §§10–11,16 but not in the §0/§8/§15 lists: Künneth with finite coefficients for
+  `Xbar×𝔾_m^k` and 𝔸¹-invariance (both by comparison), semi-purity `H^i_Z=0, i<2·codim`, Nagata's criterion/Gauss lemma,
+  Rosenlicht's unit lemma, density of `k_p`-points in `ℚ_p`-points of a smooth `k_p`-variety, local constancy of Brauer
+  evaluation on `ℚ_p`-points (§16.3; or finish the direct symbol computation, which at `t=0` needs `u≠0` or one more
+  Steinberg step). Model 3 no longer uses the global Hasse principle at p-adic marks — only `H¹(ℚ_p,S)=1`; the STATUS
+  delta wording "Hasse inputs" should say "Kneser–Bruhat–Tits local triviality" for model 3.
+* **C6 (§16.2 order).** Define `Z_O:=∏_{O′|O} Z_{O′}^{n(O′,O)}`, `n(O′,O)=#{b∈O′ over a}` (independent of `a∈O` by
+  transitivity), and say that complex conjugation of `L(i)/L` acts on the centres through the fixed `ℚbar⊂L(i)`.
+* **C7 (§17).** Say explicitly `e_q(z₀)=1` for `q∉J` (all J-variables are 1 there), and that `T^{k_max}/z₀∈D` is taken
+  before the rational rescaling.
+* **C8 (§12.3).** The auxiliary free variable is not needed: (3) is a deformation to the normal cone, so `Γ×𝔾_m^k` is
+  always a nonempty strict part. Harmless; remove or keep.
+* **C9 (§12.2).** The finitely many p that agree with `e_*` on `h,a,b` but at which `e_*(a)` is a non-unit must go to V;
+  U stays cofinite and contains `*`. True, but only implicit in "putting it on U only when…".
+
+### Not verified by me (do not cite this report for these)
+* **N1** proofs of §1.2 (Kempf), §2.1, §4.3 — assumed. Their hypotheses at the §11 call site (Bézout D, finite=ℚ,
+  retraction `e_*`, `π₁(Dbar)=1`, `e_*` in the order component, adapted R-basis by §8.1) are all present.
+* **N2** §13.1–13.2 beyond the generation statement and the local symbols; the decoder ES ⇒ (G); §15's U-theorem status.
+* **N3** that **every** request class is actually scheduled in the ω²-dovetail (I checked the mechanism, not a list).
+* **N4** real-closed transfer of the semialgebraic path/trivialization statements (taken as standard).
+* **N5** §14/§17 "elliptic window still fails" for model 3 (needed for the "not U" scope sentence, not for the theorem).
+* **N6** model 4 (§§18–22) entirely.
+
+**02:41 replay (shared input of §13.2/§16.3, reviewer scratch `RGHOST3-scratch/hilb.py`, exhaustive-random, not a proof):**
+987 884 integer instances of `P+d=4tu, gcd(d,t)=1, d odd, d | r²+t`, **arbitrary signs** (no positivity), P a p-adic unit
+square (`P≡1 mod 8` at 2), `p∈{2,…,13}`: `(−t,−Pd)_p=+1` in all. Consistent with the local claim of §16.3 that the
+p-adic marks need integrality only, not positivity.
