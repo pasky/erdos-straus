@@ -5,7 +5,7 @@
 Result: In every U-model, for a fixed smooth projective curve of genus `g≥2` with a rational base point, if its ordinary Jacobian has rank one and finite p-primary Sha for a fixed good prime as below, each p-adic specialization fibre has **at most three** fraction-field points. In particular there are only finitely many fraction-field points, in the external sense. No assumption that the local intersection is transverse or that its points are rational.
 Label: PROVED rel. z111 `FREY.md`, `CHAB.md` §§1–3 and the ordinary inputs below, internal; no priority claim.
 Scope: A relative statement under explicit ordinary hypotheses. Neither all curves nor even equality with the set of rational points is claimed. No decision on ES or on IE₁ provability of ES.
-Review: cross-model, `data/z111/xreview/REVIEW_JETS.md` (coverage there).
+Review: cross-model, `data/z111/xreview/REVIEW_JETS.md` and `data/z111/xreview/REVIEW_JETS2.md` (coverage per report).
 Triage: METHOD-CX / BARRIER-SCOPED (logic: fixed-curve tests)
 STATUS delta: none; merge with constant abelian descent.
 
