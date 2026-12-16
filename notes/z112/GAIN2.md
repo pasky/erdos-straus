@@ -1,13 +1,13 @@
 ## §0
-Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer target bounds.
+Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and near-product-formula laws on profinite ET avoiders.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules.
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules. §7.2 (14), §8 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17) only Dirichlet GRH; (18) elementary.
 
-Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. No proof of ordinary ES.
+Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–8 concern one-parameter tensor loss and profinite laws only; no archimedean or global tensor comparison for such fictitious inputs. No proof of ordinary ES.
 
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_GAIN2.md`, same model, cross-lab review owed.
 
-Triage: NULL
+Triage: BARRIER-SCOPED
 
 STATUS delta: none
 
@@ -210,3 +210,96 @@ for sufficiently small `η_ε>0`. For actual distinct odd prime factors use thos
 In row one take the subproduct `d≡−p mod q`, possible since `(p/q)=−1`. At `x=(p+q)/4` the divisors d and p of L are opposite. For row two use the same target `−p mod 4q`, in E because `−p≡3 (4)` and `(−p/q)=−1`. Write `p+4q=d a`; then `a≡−1 mod 4q`, so `a=4qm−1`, `m≥1`. With `x=(p+d)/4=q(md−1)` we have `k=d` and `md−1 | x` is opposite to 1 mod d. This gives positive denominators by §1 even without imposing a smallest-denominator ordering on this x. In both rows `4∤k`; replacing 4 by 8 would change the payment.
 
 **Supply test.** For each sufficiently large fixed prime q, and ε below the difference between the applicable threshold without ε and `1/2`, these counts can be realized. At all eligible odd primes `7<r≤Y` impose `p≡−q` or `−4q mod r` respectively, a nonzero square by the definition of E. Use `p≡1` at the other primes below q (impose `1 (840)` too), and choose a nonsquare class mod q. CRT and Dirichlet give infinitely many p; the E count from the projector above suffices. But at **the same q** taking `p≡1` below q leaves at most `O(log q)` distinct small primes in the respective shift (they divide `1+q` or `1+4q`). This is below the required counts. It need not defeat the matrix variant, much less all other windows. Near-squares and late private primes are not ruled out as sources of other certificates. This test passes F1 via `(p/q)=−1`, F2 via the actual 4-windows (not necessarily valid for 8), F3 by the prime assumption and F4 without claiming any particular restricted solution. No averaging over p enters §§4–6.
+
+## 7. A different spending rule: placed tensors on the *allowed* residue classes
+
+For a prime `r≡3 (4)`, a hypothetical failure at p requires `p≠−u mod r` for **every** `u|(r+1)/4`. Otherwise `C=(r+1)/(4u)` and `B=(p+u)/r` give `4uBC−u−B=p`, hence (★). This is only one part of the forbidden list. A possible use of A:187–240 is to make the value of one polynomial tensor `T(X)` drop at a finite place whenever its input satisfies all the *allowed* conditions there. If `T(p)` is nonzero and integral, the total expected drop from geometric value is bounded by the scale λ times the mean archimedean log Frobenius norm. One would like many independent drops per prime, paid for by a single copy of the input height. Which drops can one force this way? This section is about **one polynomial parameter**, with arbitrary tensor formats, placements, and local scales. The true residue of p is not replaced by a random one in any ES inference.
+
+### 7.1 Local degree theorem
+
+Use A's tensor functional axioms (A:121–186), ordinary sum inequality (A:295–311) and Gauss extension (A:1045–1218). A nonzero placed polynomial tensor T of degree at most d has coefficients over the algebraic closure of the rationals. Work at a fixed place over a prime r with any local tensor functional Π of scale λ, so the scalar valuation of r is `l=λ log r`. Write `Π_t(U)` for the value with variable of Gauss weight t. In particular **`Π₀(T)` is the local Gauss value, not the geometric value**.
+
+There is a nonnegative function `D_T` on the ordinary r-adic integers, with possible infinite values on a Haar null set, such that at every ordinary integer z
+
+    D_T(z) = Π₀(T) − Π(T(z)).
+
+It has a fractional scalar-divisor description. Assign a nonnegative number `m_I` to each non-root ball I of the ordinary digit tree (a residue class modulo `r^j`, `j≥1`). Then
+
+    D_T(z) = l Σ_{I∋z} m_I,    Σ_{children J of I} m_J ≤ m_I,      (10)
+
+where the whole root ball has budget d and is not included in the sum. In particular the mean drop on any set of Haar probability μ, with normalized conditional measure, is at most
+
+    d λ log r / (μ(r−1)).                                          (11)
+
+The formula with μ=1 is sharp by `X^d`. For a set consisting of m first digits, even the conditional mean bound is sharp if at least one of the selected digits supports that scalar root (translate the root if necessary). No independent charge of this size is available for each prime-label test applied to the **same** parameter. A constant tensor has zero drop.
+
+**Proof.** By A's Gauss formula,
+
+    n Π_t(T) = max_j ( Π([X^j]T^{⊗n}) − jt ) + O(W log(nd+1)),     (12)
+
+where W is the fixed placement width and both error directions hold. This gives convexity and slopes in `[−d,0]`. The value at weight 0 is unchanged by integral translation: expand the translated power by binomial coefficients and use the ordinary sum inequality, which costs at most `W log(nd+1)` in the value of the power. Translate back for equality. More generally the value at weight t is invariant under translation by an element of valuation at least t, by the same coefficient argument with the weights. Substituting `rX` adds l to t.
+
+Here is the key branching estimate for the Gauss values `B(t)=Π_t(T)`, `B_a(t)=Π_t(T(a+X))` for `0≤a<r`:
+
+    Σ_a (−B_a′(0+)) ≤ −B′(0−).                                    (13)
+
+Indeed if the sum on the left were larger, choose `D>−B′(0−)` and `0≤d_a≤−B_a′(0+)`, strictly smaller when the latter bound is positive, with `Σ d_a>D`. If necessary take `D<d`; if `−B′(0−)=d`, take `D>d`. For fixed sufficiently small positive t, (12) at `−t` makes every coefficient above `nD` in `T^{⊗n}` have value `≤n(B(0)−δ)` for some fixed `δ>0` and large n. Likewise (12) at `+t` on the translated powers gives that upper bound for every initial coefficient of index `<nd_a` at a. These are Hasse coefficients: no factorial denominator. Subtract the high terms (cost `O(log n)` in value) and interpolate the remaining polynomial of degree `≤⌊nD⌋` using `⌊nD⌋+1` such initial coefficients, taking prefixes at the nodes. The inverse interpolation matrix is integral: the mod-r evaluation on jets is injective by divisibility by the product of the distinct linear factors to the prescribed multiplicities, and dimensions agree. Thus every coefficient has value `≤n(B(0)−δ)+O(log n)`. This contradicts (12) at zero. The reasoning also works for tensors: the linear combinations are ordinary sums of scalar multiples of tensors in a fixed placement set, with at most polynomially many summands.
+
+At a ball `c+r^h ℤ_r`, use the polynomial `T(c+r^h X)`. The Gauss-value drop from this ball to its child a is `B_a(0)−B_a(l)` in that polynomial's notation. Divide by l to define `m_child`. Convexity puts it between `−B_a′(l−)` and `−B_a′(0+)`. Thus (13) gives the claimed branching at every node. The series in (10) is measurable and its Haar mean is at most `l d Σ_{j≥1} r^{−j}`. This proves (11). At a fixed integer z, the Gauss value down its branch is `Π_{hl}(T(z+X))` at depth h. By (12) at each fixed n, first letting h grow and then n grow, it tends to `Π(T(z))` (to `−∞` if the constant tensor is zero). The series itself defines the extension to general r-adic z; no tensor functional on transcendental inputs is assumed. ∎
+
+At an integer argument on the support of A's comparison law, `H(T(p))≤H₀(T)` by the geometric version of (12) at zero and the ordinary sum inequality. Thus the loss in A3 is at most `H₀(T)−Π₀(T)+D_T(p)`. The first difference does not depend on the input. The following test concerns the second part only. It also applies after averaging over the local laws by nonnegativity and measurability in (12).
+
+### 7.2 Almost unchanged single-prime marginals on simultaneous avoiders
+
+Let U be the set of unit profiles avoiding **all** the ET atoms of `notes/z111/BLIND.md` §1 (not an assertion that any ordinary prime avoids them). Write `H_r` for normalized Haar on the r-adic units. Fix B sufficiently large. At each prime `r>B` prescribe in advance any measurable subset `V_r` of unit mass `H_r(V_r)≥1/4`. There is a probability law supported in U in the sense of full measure, taking square units through B and lying in the prescribed sets thereafter, whose marginal at every `r>B` is dominated by
+
+    (1+O(r^{−1/2+o(1)})) H_r(· | V_r).                            (14)
+
+The early marginals have bounded density relative to Haar units. This is domination for the **marginal**, not for all conditioned histories. It improves the density factor for averaging nonnegative losses compared with directly conditioning on the surviving sets of the BLIND tree. It does not improve the worst-history branching bound there.
+
+**Proof (relative to the ET atom bounds in BLIND §§1–3).** Draw the initial coordinates independently from square units. No atom ending at these primes can hold. At r let w be the sum of the unit probabilities `1/φ(r^a)` over atoms ending at r with r-part `r^a` whose earlier prescriptions hold. If `w>1/8` kill this history. Otherwise draw uniformly in `V_r` minus all these current exclusions. Each step, including the early ones, has density at most 8 relative to unit Haar. In particular the subprobability of being alive just before r and matching any fixed earlier class modulo m is at most `8^{ω(m)}/φ(m)`, counting only primes dividing m; no factor for skipped coordinates is needed.
+
+Put `I_r=1` if alive just before r and 0 otherwise, with w set to zero on dead paths. The old-prescriptions pair estimate of BLIND §3 gives
+
+    Σ_{r>Z} 𝔼(I_r w²) ≤ Z^{−1+o(1)}        (Z≥B).                 (15)
+
+Explicitly expand the square: incompatible earlier assignments contribute zero, and for compatible ones the old modulus is the lcm m of the two old parts. Use the preceding `8^{ω(m)}/φ(m)` bound and the two new-part factors. This is termwise bounded by the empty-history tail in BLIND (2), where every `D_ℓ≥8` and the extra new-prime multiplier `D_r²` is unnecessary here. Tests are measurable by countable summation. The killing probability after Z is therefore `≤64 Z^{−1+o(1)}`. Let S be the event of eternal survival, of probability at least `1/2` for B sufficiently large. Every path in S avoids all the atoms, since each ends at a finite step.
+
+For an event at r, before conditioning on S the mass of its surviving occurrences is at most its `H_r(·|V_r)` probability times `𝔼(I_r(1+8w))`: on continuing, the density inflation is at most `1/(1−4w)≤1+8w`. Divide by `Pr(S)`. Now `𝔼 I_r−Pr(S)≤r^{−1+o(1)}` by (15) starting just before r, with a harmless absolute constant at the boundary, and `𝔼(I_r w)≤r^{−1/2+o(1)}` by Cauchy. This proves (14). ∎
+
+For the resulting law, the **total excess of the mean drops** on any set of late primes over the corresponding prescribed Haar means is at most `O(dλ)` for a degree-d tensor: apply (11), (14), and `Σ_r r^{−1/2+o(1)} log r/r<∞`. This is a one-sided upper bound. In fact one may use different local functionals and tensors at each prime if degrees and scales are bounded by d and λ. The same law works for every such test. With `V_r` the full units and including the bounded early cost, this gives
+
+    Σ_{r≤Y} 𝔼 D_{T,r}(z_r) ≤ d λ (log Y + O(1))                    (16)
+
+by Mertens. Thus a bound claimed for **every** local avoider cannot manufacture `≫dλ log²Y` sensitivity to one input by multiplying the number of skipped classes at each prime into the gain. If instead prescribing one quadratic sign, (14) compares with that restricted Haar measure, not with unrestricted Haar; the leading upper bound from (11) then doubles. No control of the realized `D_T(p)` at an arbitrary prime follows from (16).
+
+## 8. Comparison with the actual archimedean size, and exact rigidity
+
+How far is an allowed profile from satisfying the product formula at p, not just per-prime density constraints? We can force an upper bound close to the right scale for **every** shifted linear factor simultaneously, even keeping the actual quadratic signs. The following bound is on expectations under a common law. It does not say that one profile satisfies every inequality pointwise.
+
+**Simultaneous estimate.** Suppose `p>B` is prime, `p≡1 (8)` and a square modulo all odd primes through the fixed B of §7.2. There is a law on U matching `(p/r)` at every odd prime `r≠p` such that, for every integer `a≠p`,
+
+    𝔼 Σ_{r≠p} v_r(z_r−a) log r ≤ log |p−a| + O(log log(3p|p−a|)). (17)
+
+Here `v_r(r)=1`. We use the Dirichlet GRH prime estimate as in `STATUS.md` §1B (reported Lean verification, unrefereed; no local replay). Without requiring any signs beyond the initial square prefix, one can take **any** integer p and replace the error by `O(1+log log(3|p−a|))`, also summing at p when p is prime, without GRH. Constants may depend on fixed B.
+
+**Proof.** For `r>B`, `r≠p` use the prescribed sign and additionally omit the residues
+
+    p+j  (|j|≤r/log² r),    p s²  (1≤s≤r/log² r).
+
+At p take all units. The omissions cost `O(1/log² r)`; take B large enough that the remaining mass is at least `1/4`. Use (14). At primes through B the expected log loss is `O_B(1)` in total from bounded densities. If `a=0` the left side vanishes. Otherwise put `h=|p−a|`. A late prime contributing satisfies `r/log² r<h`, hence `r≤R(h)=C h log²(3h)` for an absolute C. For such a prime r not dividing a, the probability of agreement modulo `r^j` is at most
+
+    (1+O(1/log² r)) (1+(pa/r)) / φ(r^j),
+
+by the prescribed sign and (14). At nonunits agreement is impossible. After summing on j and multiplying by `log r`, replacing `r/(r−1)²` by `1/r` and dropping the density error costs `O(1)` summed over r. Thus the ordinary part is at most `log h + O(1+log log(3h))` by Mertens. If `pa` is not a square, the remaining character sum is bounded above by `O(1+log log(3|pa|))`. Indeed up to `log⁶(3|pa|)` use Mertens; beyond this use partial summation of the GRH log-weighted prime bound `O(√t log²(4|pa|t))` for the nonprincipal Kronecker character on odd primes. One may use the inducing primitive character and allow `O(log(4|pa|))` in the prime sum for omitted Euler factors. This proves (17) in that case. If `pa` is a square then `a=p s²` with positive integer `s≥2`. Now the second omission gives `r≤R(s)` and even twice the Mertens bound is at most `2 log s+O(1+log log(3s))`, as needed. For the unsigned version take just the first omission at **every** late prime with the remaining units as prescribed set; the character term is absent. ∎
+
+For instance with `F(X)=∏_{i=1}^d(X−a_i)`, `a_i≠p`, `|a_i|≤p^A` for fixed A, the left side of (17) for F is at most `log|F(p)|+O_A(d log log(3p))`. This comparison uses the value at p even for roots very close to p. A scalar is a tensor in A3. This is not a bound of that precision for arbitrary placed tensors.
+
+**Sharp boundary of this relaxation.** Dropping the additive allowance altogether on all linear factors forces exact digits. Let `z_r` have any joint probability law on ordinary r-adic integers (units not required). For integer p and `1≤H<p` one always has
+
+    Σ_{1≤|h|≤H} (𝔼 Σ_{r≠p} v_r(z_r−p−h) log r − log |h|)
+       ≥ Σ_{H<r≤2H, r≠p} (log r) Pr(z_r≠p mod r),                (18)
+
+where p is prime and r runs over primes. In fact for each prime power `m=r^j≠1` with `r≠p`, the count of h in the summation congruent to `z_r−p mod m` is at least `2⌊H/m⌋` (one floor from each sign). If `m/2≤H<m` and this residue is nonzero it is at least one greater. The floors sum with the indicated log weights to `2 log(H!)`. This proves (18) and the analogous detection at every power in `(H,2H]`. Thus exact upper bounds with no error for the individual shifts through H would force concentration at the true digits for every `r^j≤2H`, `r≠p`, by using all shorter intervals too. Under the law constructed for (17), `z_r≠p mod r` for every late `r≠p`. Hence for `H→∞`, `H<p`, the mean excess per shift in (18) is at least `1/2−o(1)` by PNT. This obstruction is about the artificial law, not about ES: the true tuple `z_r=p` has zero excess. A successful comparison still needs to leverage actual size or higher interactions at the precision where the two laws part company. There is no contradiction from inserting the artificial tuple into A3, whose tensor must be the same global tensor at every place.
+
+**Screens for §§7–8.** F1: a square prefix is built into the auxiliary law, not a prime-square discrimination argument. F2: the displayed forbidden classes use numerator 4; neither local degree nor the scalar product formula supplies a class for 8. F3/F4: no recovery of the prime-line (★) test is inferred from density losses; real solutions at composites and at restricted zeros may use other classes. `FRONTIER.md` B1/B6: the restrictions on what can be forced by *every* profinite avoider do not transfer these results to an ordinary size-bounded input.
