@@ -171,8 +171,56 @@ sentence at the end of §7, new §8); `git diff --check` clean on the scoped ran
 * **Why not ES.** Same-type ternary directions only; the missing type of `QUAD` §18 (equivalently a certificate
   `d≡3 (4)` with `−P` square mod d) is not produced, so an all-squares prime in a U-model is not excluded.
 
+## Round 5 — pin 5 `bde8c75be9aa918edfec1c52e2c3af86d42d27a5` (02:04–02:15 UTC)
+
+**Verdict: ACCEPT on one full hostile pass (no gap found), with the explicit limitation that §9 is a long
+self-contained entropy/shearing argument which I verified once; a second independent audit of §§9.3–9.5 before any
+promotion is appropriate. Clarifications C1–C8 requested (text only).** Delta `c8293a745..bde8c75be`: one file,
++130/−3 (§0 wording, new §9); `git diff --check` clean on the scoped range since base. §§1–8 unchanged.
+
+* **New claim (§9).** `P≡1 (8)` infinite prime of a U-model, a supplied triple `v₀`, and a set 𝒮 of ordinary primes
+  `q≡1 (4)` with `−P` a square mod q and `#{q∈𝒮: q≤M}≥M^δ` for all large ordinary M (true at an all-squares prime).
+  Then for each fixed ordinary `ε>0` the triples `B v₀ B̄/m`, `m=NB≡1 (4)`, `m≤P^ε`, are dense in
+  `S² × ∏_r {w∈ℤ_r³: w·w=P_r}`, with the type and odd position of `v₀` at 2.
+* **Check, by subsection.**
+  *9.1.* The closed shadow set Y is stable under ordinary norm-q moves; if a split direction is rational, one
+  peeling (§8.2) and the infinite compact closure of `Ad(D^n)` (acting freely on a non-parallel vector) give
+  uncountably many ℓ-directions, hence an irrational one.
+  *9.2.* `X=Γ\(G×Z)≅V\(K₀×Z)` is compact; T (right multiplication by `diag(ℓ,1)`) and the `T_q` are well-defined
+  homeomorphisms preserving the frame set 𝒴, commuting with right G and with each other.
+  *9.3.* Equal two-sided names force the relative matrix to be diagonal mod `ℓ^{n+b}`; a collision among the
+  `≥ℓ^{δn/5}` images `T_q y₀` gives an ordinary quaternion `D_n` of norm `q₁q₂` and height `≤ℓ^{n/5}` commuting with
+  the direction mod `ℓ^{n+b}`; consecutive `D_n` commute exactly, share a rational axis, and that axis is then
+  parallel to the direction: contradiction with irrationality. Hence positive topological entropy of the name
+  shift and an invariant measure with `h(T,𝒫)>0`. Inequality (14) (`h≤H(𝒫₁|ℬ)`, ℬ = `U_{−b}`-orbits) by the chain
+  rule, since first column, determinant and Z at time i are functions of the initial ones and earlier labels.
+  Averaging over the commuting `T_q` and upper semicontinuity give μ with positive entropy, invariant under all `T_q`.
+  *9.4.* Leafwise conditionals `ν_{x,j}` satisfy `ν_{T_q x,j}=ν_{x,j}`; `∫−log p_{−b}dμ=H(𝒫₁|ℬ)>0`; the frequency
+  of scales with inner-ball mass `>1/4` tends to 0 as `L→∞` on a set of positive measure; Lusin set K with
+  reverse-martingale control.
+  *9.5.* Among `≥ℓ^{δN/2}` mutually close images `T_q x∈E`, the relative matrices are conjugate to non-scalar
+  ordinary quaternions of norm `q₁q₂`, so their depth is `≤N+2`; the subgroups `{d≡1 (ℓ^j), c≡0 (ℓ^{2j})}` have
+  successive index `≤ℓ³`, so `≥δN/6` depths occur and one has two good scales; on one shell
+  `ℓ^{−(4L+6)}≤|(1−d)t−ct²|≤1` while the rest of `U(−t)hU(t)` tends to the identity; equal parent measures give
+  equal unit-ball conditionals at the two sheared points; in the limit `ν_{z,0}` is invariant under `sℤ_ℓ`,
+  `s≠0`: an open unipotent piece in 𝒴.
+  *9.6.* Expansion by T gives a full unipotent orbit; §4 one-factor minimality on `Λ\(SL₂(ℚ_ℓ)×SU(2))`, strong
+  approximation and local transitivity (odd primes: cyclic basis; 2: the intertwiner `(P−wv)/(2P)` of norm
+  `≡1 (4)` corrected by `t+sv`) give every patch.
+  All displayed inequalities and each implication were verified; the structure matches the low-entropy method
+  (equal leafwise measures along commuting measure-preserving maps; exceptional returns excluded by the
+  discriminant bound).
+* **Clarifications requested.** C1 `T_q` is not an isometry of Z (not used, but say so); C2 K inside the good set
+  for conditional measures; C3 depths `≥j₀→∞` and `b′→0` as the threshold shrinks; C4 two-sided name count and
+  symbolic variational step; C5 Y as closure of the union over `η<ε`; C6 (12) concerns ordinary M only, and the
+  theorem has a finitary ordinary corollary ("from every triple, by conjugations of norm `≤p^ε`, every fixed patch"
+  for large primes with enough small split primes) which I cannot match to a published statement — no novelty
+  claim, natural target for the second audit; C7 PGL₂ vs SL₂ in 9.6; C8 list the entropy inputs in the Label.
+* **Why not ES.** Density is inside the supplied type and odd position. At an all-squares prime the other type is
+  excluded by `QUAD` §18 with K, so no contradiction arises; no certificate `(G)`, nonresidue or ES statement.
+
 ## Coverage and limitations
-* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–8.
+* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–9 (§9 by derivation only; no numerical content).
   The note has no computational claims, so there is no same-engine replay.
 * Checked for applicability only, not re-audited: `notes/z83/IE1_DECIDER.md` §10 (conservation),
   `notes/z79/IE1_BASE.md` §4 (Bézout in U), `notes/z110/QUAD.md` §4 (odd order of P mod m at an all-squares prime),
