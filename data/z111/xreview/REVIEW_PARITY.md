@@ -81,7 +81,7 @@ The theorem gives fixed real caps and fixed ordinary congruences for four-square
 vanishing coordinate, hence no ternary point of the missing type (`notes/z110/QUAD.md` §18), no certificate `(G)`,
 no quadratic nonresidue and no ES statement. It does not exclude an all-squares prime in a U-model.
 
-## Round 2 — pin 2 `15c542041def206e1d0464f1c3737901be9cde35` (01:14–01:25 UTC)
+## Round 2 — pin 2 `15c542041def206e1d0464f1c3737901be9cde35` (01:14–01:21 UTC)
 
 **Verdict: ACCEPT.** Delta `3fef16062..15c542041` is one file, +6/−4 lines; `git diff --check` clean on the scoped
 range since base. E1–E4 of round 1 are resolved (Result wording; compatibility = actual local point; LE₁ source and
