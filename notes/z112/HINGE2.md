@@ -6,7 +6,8 @@ Result B′: The corresponding labels in B can have **identical prime supports**
 Result C: At each Mordell-class prime, on two actual opposite rows one can attain equality in the determinant threshold (7), with the exact same **sum** as multiplier and overlap `k^{1−o(1)}`. Label: CONDITIONAL on Dickson's conjecture for eight affine forms, plus elementary arithmetic and QR.
 Result D: A cubic factorization transfers two different fully marked rows with common prime multiplier at deep dyadic phase, with no shape restriction in the nondegenerate case; it can succeed when taking the coordinatewise gcd fails. Label: PROVED (elementary; compact-ratio variant rel. CONTACT §11, infinite example family rel. Dirichlet).
 Result B″: At every fixed prime `p≡1 (8)` both marks can be forced globally with all D's valuation congruences, all the same supports, and just two primes failing the valuation inequalities. Label: PROVED rel. B's inputs.
-Scope: A and D are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
+Result E: With the exponent 3 in D replaced by an admissible odd m the same nondegenerate transfer is uniform, and one can force integral input labels, both full marks, and exactly **one** failure of integrality among the four factors of the projection. Label: PROVED rel. B's inputs for supply; transfer elementary. Here m may follow k, not necessarily m=3.
+Scope: A, D and E's transfer are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
 STATUS delta: none
@@ -16,7 +17,7 @@ STATUS delta: none
 | Screen (`data/z58/screens`) | Scope |
 |---|---|
 | F1 odd squares | We use a nontrivial negative character at the fixed prime. The negative Jacobi condition is impossible on units at an odd square, not an exclusion of scaled solutions. |
-| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B, B′ and B″ work even at `8/241`. C also includes `8/241` by its local hypotheses. No assertion on the C-even line. |
+| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B, B′, B″ and the one-defect supply work even at `8/241`. C also includes `8/241` by its local hypotheses. No assertion on the C-even line. |
 | F3 composite zeros | No composite base, in particular neither 4545 nor any of the 285 composite zeros. |
 | F4 prime line zeros | No claim that any one line succeeds at all primes. The test can succeed at 193, a zero of the `b=1` line. |
 
@@ -261,7 +262,7 @@ The middle divisibility uses `R≡−S,T≡Z mod k` in `K RSTZ≡−1`. The mult
 
     R=qr,     T=qs,      S=Z=1,       h=4.
 
-Then `R≡−1,T≡1 mod k`. There are primes `p≡1 mod 840` with `q⁴|1+pk` and at both `ℓ=r,s` the valuations of `1+pk` and `p^{ℓ−1}−1` exactly one. Indeed prescribe `p≡−1/k` at q to precision four and at each ℓ to precision one, then avoid at most two values of the next digit by the nonzero derivatives. Use CRT and Dirichlet. Take M arbitrarily dyadically divisible, with `p^M≡1 mod 8q⁴rs` and
+Then `R≡−1,T≡1 mod k`. There are arbitrarily large primes `p≡1 mod 840` (take p larger than the fixed labels and sums) with `q⁴|1+pk` and at both `ℓ=r,s` the valuations of `1+pk` and `p^{ℓ−1}−1` exactly one. Indeed prescribe `p≡−1/k` at q to precision four and at each ℓ to precision one, then avoid at most two values of the next digit by the nonzero derivatives. Use CRT and Dirichlet. Take M arbitrarily dyadically divisible, with `p^M≡1 mod 8q⁴rs` and
 
     p^M≡−1/(pk) mod r³,          p^M≡−pk mod s³.
 
@@ -295,3 +296,48 @@ By construction `s_Q,s_V≥3b`. Each sum can be made 0 modulo k by choosing i or
 Thus `R/S` is the negative sign by the same calculation as D, using `(Q/k)=−1`. The two exceptional primes and all congruences in (13) are explicit. Increase i,j independently in their classes modulo `k−1`; the irrationality of `log q/log r` allows `R/S` to approach any positive real by taking differences of the two progressions in logs, both indices tending to infinity.
 
 Finally require `M=L y` with y odd. On Q and V the needed signs are already valid to full precision. At q solve for `W=−1/(pk)` through the high exponent on A, and at r for `W=−pk` through the high exponent on C. Both are principal-unit lifts as in §5.3; at either place the other row needs only precision b, already satisfied. This proves the claimed simultaneous marks. These rows have rational eighth roots in the projection calculation, but it does not follow that the **reduced** root labels inherit the marks: the valuations in their denominators at q or r can exceed the common budget. In fact k is arbitrarily large at fixed p, unlike (12). The inputs do not establish an integral (11) at an arbitrary prime.
+
+## 9. A movable exponent leaves just one denominator
+
+**Theorem E.** Keep (6), require k prime, put `N=(k−1)/2`, and take an odd `m≥3` with `gcd(m²−1,N)=1`. Consider the exact factorization
+
+    A=R^m T,    C=R T^m,    B=S^m Z,    D=S Z^m.                  (14)
+
+1. If all four factors are positive integers and neither `(R,S)` nor `(T,Z)` is `(1,1)`, then **the very same** (12) and transfer of §7 hold, regardless of m. In particular no condition like `m=o(2^{v₂(M)})` is needed.
+2. At every fixed prime `p≡1 (8)` for either h, any positive J, any odd `s≥1` and all sufficiently large w, we can force (6) with `J|M`, `v₂(M)=w`, arbitrarily large prime k, and (14) with all factors positive rational and neither pair `(1,1)`. Three factors are integers. The fourth is the reciprocal of a power of **one prime** q. The corresponding labels in the two rows have identical prime supports, all nonzero valuations at least s. Each mark is exact at h in the sense of failing at `2h`. The exponent m is chosen **after** k, and can be arbitrarily large and `3 mod J`. In fact m can also be taken congruent to 3 modulo `⌊k^{1/5}⌋!`. The valuation congruences `y≡3x mod 8` hold too (take `8|m−3`), but not the ratio bounds of the **fixed** cubic problem. No real matching is asserted here.
+
+This uses the freedom in m twice: to make the large exponents at the good primes land on the prescribed side, and to meet the sum condition at k. In valuation language, at each coordinate pair `x,y` as in (13) the requirements for (14) are that
+
+    (mx−y)/(m²−1),       (my−x)/(m²−1)                            (15)
+
+be nonnegative integers. In part 2 they are integers everywhere. Only one entry at one prime is negative. The global marks in (6) are not weakened at this prime.
+
+**Proof of transfer.** As in D, write `r=R/S,t=T/Z` modulo k. Then `r^m t=rt^m=−1`, so `r^{m²−1}=t^{m²−1}=1`. Since the unit group has order `2N`, both are signs and they are opposite. The proof of (12) and the extraction use only these opposite signs and the divisibility of both products by `RSTZ`, which (14) supplies. This proves part 1.
+
+**Proof of supply.** Use Q as in §8 (nonresidue with the specified order depth), and a pool of 32 large primes of character +1 and `3 mod 4` as there. Use the same L, taking it divisible by the `(s+8)`-th powers of Q and all pool primes. Write `s_r=v_r(p^{2L}−1)>s+8` for each of them. As there, choose the prime k with
+
+    pk≡−1+h mod 2h,     pk≡1 mod Q^{s_Q},
+    pk≡−1+r^{s_r} mod r^{s_r+1}     (each pool prime r).
+
+Choose k large compared to the pool, J and s. Sections 5.2 and 8 give two distinct pool primes q and v which are each generators of the square group of order N. Every prime factor of N is above `k^{1/5}` and there are at most four. The character of Q modulo k is negative and that of `−Q^s` positive. In that square group choose
+
+    z≡−log_q(v^s) mod N,    z>0;       c≡log_q(−Q^s) mod N.
+
+These are discrete logarithms to base q, not natural logs. The key is that z is a **unit** mod N since `v^s` is a generator (s fixed before k). We will take
+
+    R=q^{b+mz},      S=Q^s,      T=q^{−z},      Z=v^s,             (16)
+
+so `T/Z≡1` and we want `R/S≡−1`. This requires
+
+    m≡(c−b)/z mod N.
+
+For each prime of N there are at most two excluded values modulo that prime for b, those giving `m≡±1`. By roughness these exclusions remove at most eight values from the **nine** integers `s,…,s+8`. Choose b among the survivors and m in the resulting progression, with all the further congruences of the theorem by CRT. This gives the two sum conditions. Explicitly (14) is
+
+    A=q^{mb+(m²−1)z},      B=Q^{ms} v^s,
+    C=q^b,                  D=Q^s v^{ms}.
+
+The labels are integral and primitive in each row. Neither sum vanishes at p by the negative character of each product and `χ(−1)=1`.
+
+To lift, take `M=L y` with y odd. At q solve for `W=−1/(pk)` at the high first exponent. At Q solve for `W=−1/(pk)` to precision `ms` by prescribing `(-p^L)^y≡1/(pk)` there, using oddness of y. At v solve for `W=−pk` to precision `ms`. Each is the principal-unit lift of §5.3 since `v_r(p^L−1)=s_r` at the positive places and `v_Q(−p^L−1)=s_Q`. The opposite targets at the low powers are automatic because `b,s≤s_r` and both targets reduce to the same sign at that precision. Thus the lifts are simultaneous by CRT without paying for m at the initial choice of k. The dyadic assertion follows from the first class for k and `p^M≡1 mod 2h`. This proves part 2.
+
+**What is missing.** The negative valuation `−z` in T need not be small. Even though the negative-sign pair `R,S` is integral, it needs `b+mz` copies of q in R, whereas the two rows share only b. With the prescribed precision in the progression for k, `v_q(p²k²−1)=s_q` is fixed and is eventually smaller than `b+mz`. So it would be incorrect to infer transfer merely because the negative-sign pair has integral entries. This is a genuine missing common factor at the exact support; it has not been paid for.
