@@ -19,7 +19,7 @@ Inputs and motivation: z110 `CONTACT.md` §§10–12 and z111 `MIRROR.md` §§7�
 | Screen (`FRONTIER.md` §§2–4,7) | Application |
 |---|---|
 | F1 odd squares | The shortening assumes actual marks, not just their conic. At an odd square base with the required coprimalities even the chart-II mark at an odd order is impossible by the square test (see §2). Primality is used in §3. |
-| F2 numerator eight | The shallow transfer is for four only; the step on the even part in §2 only recovers two bits including the explicit factor 2. At `8/131,8/241` no solution for eight follows. |
+| F2 numerator eight | The shortening also works for eight (extension suggested by the reviewer). At `8/131,8/241` this rules out the qualifying `M=2r` inputs; a construction must distinguish four. |
 | F3 composite zeros | No claim of supply for composites or of a Type II hit at 4545. |
 | F4 restricted zeros | Full Type II output of the `2r` test, not a prescribed slice. An actual source must meet an additional order restriction; not promised even at soluble primes. |
 
@@ -48,13 +48,13 @@ The conic parameter H here is **four times** that of CONTACT §11. An admissible
 
 ## 2. Removing a large odd prime from the delay
 
-Suppose `p≡1 mod 4, h=4, k=l, M=m r` where m is a positive even integer and r an odd prime not dividing `p(p^{2m}−1)`. Write `D=p^{2m}−1`. As in CONTACT §11.2, split
+Suppose `k=l, M=m r` where m is a positive even integer and r an odd prime not dividing `p(p^{2m}−1)`. Write `D=p^{2m}−1`. As in CONTACT §11.2, split
 
 ```
     A=a a′,    B=b b′,    (pk−1)/2=e ab,    (pk+1)/2=u a′b′.
 ```
 
-Indeed `pk≡−1 mod 4` by (1), and the two halves on the left are consecutive integers, the first odd. Assign each prime power of AB to its side, possible since `4AB|p²k²−1`. For any label or component z let `z₀=gcd(z,D)`.
+Indeed `pk≡−1 mod h` by (1) (m even), and the two halves on the left are consecutive integers, the first odd. Assign each prime power of AB to its side, possible since `hAB|p²k²−1`. We have `h/4|u` since e is odd. For any label or component z let `z₀=gcd(z,D)`.
 
 **Shortening.** Suppose
 
@@ -62,9 +62,9 @@ Indeed `pk≡−1 mod 4` by (1), and the two halves on the left are consecutive 
                   r > (2D+1) F max(e,u) + p(D+1).                 (3)
 ```
 
-Then `k₀=(A₀+B₀)/F` is an integer and the two marks hold with `h=4, A₀,B₀,k₀,k₀` and delay m. The shortened tuple still satisfies the coprimalities of §1.
+Then `k₀=(A₀+B₀)/F` is an integer and the two marks hold with the same h, `A₀,B₀,k₀,k₀` and delay m. The shortened tuple still satisfies the coprimalities of §1.
 
-**Proof.** By (1), `4AB|p^{2M}−1`. At each prime of D its valuation in `p^{2M}−1` is unchanged from D, by the geometric sum modulo that prime and the hypothesis on r. Consequently the subscript-zero operation on the displayed factors of AB extracts the entire D-supported part and is multiplicative there. In particular `4A₀B₀|D`. At each other prime of AB the order of p divides `2mr` but not `2m`, so the prime is `1 mod r`. Therefore each component is congruent to its subscript-zero part modulo r, regardless of multiplicities or the number of large primes. Put `N₀=A₀+B₀`. The two identities
+**Proof.** By (1), `hAB|p^{2M}−1`. At each prime of D its valuation in `p^{2M}−1` is unchanged from D, by the geometric sum modulo that prime and the hypothesis on r. Consequently the subscript-zero operation on the displayed factors of AB extracts the entire D-supported part and is multiplicative there. In particular `hA₀B₀|D`. At each other prime of AB the order of p divides `2mr` but not `2m`, so the prime is `1 mod r`. Therefore each component is congruent to its subscript-zero part modulo r, regardless of multiplicities or the number of large primes. Put `N₀=A₀+B₀`. The two identities
 
 ```
                 pN₀ = F(2e a₀b₀+1) = F(2u a′₀b′₀−1)             (4)
@@ -72,17 +72,17 @@ Then `k₀=(A₀+B₀)/F` is an integer and the two marks hold with `h=4, A₀,B
 
 hold first modulo r and hence exactly by (3), since `N₀≤A₀B₀+1≤D+1`. In particular `F|N₀` since `p∤F`.
 
-Now `p^M≡p^m mod 4A₀B₀` by `r` odd. At the odd primes of `A₀B₀`, (4) gives the same sign of `pk₀` as `pk` at the full powers. At 2 we have `pk−pk₀=2u a′₀b′₀(a′b′/(a′₀b′₀)−1)` with the parenthesis even. Since all the 2-part of AB lies in `a′₀b′₀`, this suffices modulo the 2-part of `4A₀B₀`. Thus the marks descend. Also `p²k₀²−1=4eu A₀B₀`, but this alone would not ensure a p-unit multiplier. If `p|N₀` then `A₀≡−B₀ mod p`; this possibility can be excluded for `p≡1 mod 4` by the sign calculation just below. ∎
+Now `p^M≡p^m mod hA₀B₀` by `r` odd. At the odd primes of `A₀B₀`, (4) gives the same sign of `pk₀` as `pk` at the full powers. At 2 we have `pk−pk₀=2u a′₀b′₀(a′b′/(a′₀b′₀)−1)` with the parenthesis even. Since all the 2-part of AB lies in `a′₀b′₀` and `h/4|u`, this suffices modulo the 2-part of `hA₀B₀`. Thus the marks descend. Also `p²k₀²−1=4eu A₀B₀`, but this alone would not ensure a p-unit multiplier. If `p|N₀` then `A₀≡−B₀ mod p`; this is excluded by the sign calculation just below. ∎
 
-**Sign detail.** For `p≡1 mod 4`, the second mark at m says `4A₀B₀|p^{m−1}+k₀`, so `k₀≡3 mod 4`. For any odd prime `q|A₀B₀`, reciprocity gives `(q/k₀)=(−k₀/q)=(p/q)=(q/p)`, since m is even. For 2 dividing the product, `k₀≡−p mod 8` gives the same conclusion. But `A₀≡−B₀ mod k₀` implies `(A₀B₀/k₀)=−1`. Thus `(A₀B₀/p)=−1`, impossible if `p|N₀`. With a square in place of p and the input coprimality, the same computation on the original labels makes each divisor symbol positive, which is the square obstruction.
+**Sign detail.** The second mark at m says `hA₀B₀|p^{m−1}+k₀`, so `k₀≡−p mod 4`. For any odd prime `q|A₀B₀`, reciprocity gives `(q/k₀)=(q/p)`: indeed `(k₀/q)=(−1/q)(p/q)` since m is even, and k₀ and p have opposite classes modulo four. For 2 dividing the product, `k₀≡−p mod 8` gives the same conclusion. But `A₀≡−B₀ mod k₀` implies `(A₀B₀/k₀)=(−1/k₀)`. Thus `(A₀B₀/p)=−(−1/p)`, impossible if `p|N₀`. With a square in place of p and the input coprimality, the same computation on the original labels makes each divisor symbol positive, which is the square obstruction.
 
-**Ordinary case.** For `m=2` we get `4A₀B₀|p+k₀` outright. With `v=(p+k₀)/(4A₀B₀)` the denominators are
+**Ordinary case.** For `m=2` we get `hA₀B₀|p+k₀` outright. With `v=(p+k₀)/(hA₀B₀)` the denominators are
 
 ```
                   v A₀ B₀,      p v F A₀,      p v F B₀.
 ```
 
-The test is one-sided: the output has `4A₀B₀|p⁴−1`, not required of an ordinary solution. At a fixed p, `M=2r` has constant dyadic depth. The bound `F max(e,u)=o(r)` suffices along a sequence as `r→∞`; in particular `H=o(r)` suffices. Large F enters the former bound only to the first power. This argument does not force the original labels to pay or require either sign component to have only new primes. It uses no height bound on the labels themselves.
+The test is one-sided: the output has `hA₀B₀|p⁴−1`, not required of an ordinary solution. At a fixed p, `M=2r` has constant dyadic depth. The bound `F max(e,u)=o(r)` suffices along a sequence as `r→∞`; in particular `H=o(r)` suffices. Large F enters the former bound only to the first power. This argument does not force the original labels to pay or require either sign component to have only new primes. It uses no height bound on the labels themselves.
 
 ## 3. The moving conic
 
@@ -135,13 +135,13 @@ Choose y among the x's, maximal algebraically independent over K, say `y₁,…,
 
 now as functions after adjoining `√Δ` to the field. Thus the relative differential `ω=dlog Z/√Δ` descends over K: conjugation inverts Z up to a base factor. The conic is nonsingular and Z gives a multiplicative coordinate after this scalar extension. Its only zeros and poles are the two branches at infinity. We claim that the conic point is transcendental over `K(y)`.
 
-Otherwise L is finite over `K(y)`. The case `b=0` is impossible by height. Take D to be the reduced inverse image of the axis boundaries (all the x's at zero and infinity) and the conic infinity (projective coordinate `[A:B:1]`), on a resolution making all the maps morphisms and D normal crossings. Its truncated count is `o(X)`: outside fixed bad primes by the given small radical, while the integral conic coordinates do not meet infinity. This remains true on the resolution by pullback. Wedge the independent `dlog y_i` with a nonzero rational top form from the base to give Ω. Then J as in §4.1 is horizontally effective since a logarithmic wedge has at worst a simple pole. Write
+Otherwise L is finite over `K(y)`. The case `b=0` is impossible by height. Take D to be the reduced inverse image of the axis boundaries (all the x's at zero and infinity) and the conic infinity (projective coordinate `[A:B:1]`), on a resolution making all the maps morphisms and D normal crossings. Do not include exceptional divisors not lying over the stated boundary. Its truncated count is `o(X)`: outside fixed bad primes by the given small radical, while the integral conic coordinates do not meet infinity. This remains true on the resolution by pullback. Wedge the independent `dlog y_i` with a nonzero rational top form from the base to give Ω. Then J as in §4.1 is horizontally effective since a logarithmic wedge has at worst a simple pole. Write
 
 ```
                            ω=Σ b_i dlog y_i
 ```
 
-in relative differentials. At any horizontal prime with J-order zero, the `dlog y_i` form a basis of relative differentials there, logarithmic along D when on D: their determinant generates by the zero-order condition. The differential ω is likewise regular in this sheaf, since the divisor of Z is supported on the boundary on the generic fibre, as seen after constant quadratic extension. Hence each `b_i` has horizontal poles supported on J. By §4.1 all `b_i∈K`.
+in relative differentials. At any horizontal prime with J-order zero, the `dlog y_i` form a basis of relative differentials there, logarithmic along D when on D: their determinant generates by the zero-order condition. The differential ω is likewise regular in this sheaf, since the divisor of Z is supported on the boundary on the generic fibre, as seen after the constant quadratic extension, finite étale on the smooth generic fibre where all these horizontal orders are tested. Hence each `b_i` has horizontal poles supported on J. By §4.1 all `b_i∈K`.
 
 Over `K′=K(√Δ)` take the norm of Z from `L K′` to `K′(y)`. Its logarithmic derivative is
 
