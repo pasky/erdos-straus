@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: The EMW spectral inequality would put over 20% simple log mass on **each** large label and on **each** of the four sign columns separately in the equal-multiplier case, without (V). An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
+Result: Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–10; CERTIFIED (Python trial division, replay below) for §8's two rows.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2); CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -305,7 +305,7 @@ Then, with `j=v_ℓ(n)` in the summation,
 
 ```
       Σ_{j≥2} j J_j log ℓ ≤ (R/6+o(1)) log n,
-      log P(n) ≥ (1−R/(6Y)−o(1)) log n,       1−R/(6Y) > 0.204.     (13)
+      log P(n) ≥ (1−R/(6Y)−o(1)) log n,       1−R/(6Y) = (5−√10)/9 > 0.204.     (13)
 ```
 
 Indeed reduce `U/V=−a n²/b₀`. Cancellation changes the logarithm of the numerator by at most `log |b₀|`; the squarefree parts in (11) are supported on `a b₀ c`. We have `Z∼log n` and the weighted sum changes by `o(log n)` since `Σ|m_ℓ−j| log ℓ=o(log n)` and `m J_m` has bounded derivative above 2 (crossings of 2 on the half-integer grid also cost a bounded multiple of the change in m). Use `J_j≥Y` for the second inequality. One can even allow `log |b₀ c|` to be large if `|a n²/b₀|→∞`, `log |a|+log gcd(n²,|b₀|)+log rad(b₀ c)=o(log n)`. The same verification works.
@@ -399,3 +399,57 @@ For actual equal-multiplier pairs with even M, every odd prime in the first two 
 and in the last two it has `v₂(ord_ℓ(p))≤v₂(M)`, by (1) with the two signs of pk. All four columns are pairwise coprime. Thus the large simple-prime parts are **private** to their respective columns, not just simple factors somewhere in `k(kp−1)(kp+1)`. In each column their product exceeds `exp(0.102 X)` eventually, even after deleting the primes of any prescribed integer of log size `o(X)`. This includes the primes of 2 and of the conic parameters. In particular these are primes at which the full sign mark, not merely a local test, is necessary; no assertion of simple order in `p^{2M}−1` is intended.
 
 **What this tests.** In a proposed construction one cannot supply any one column entirely from high powers, or even gather the required simple mass repeatedly from a common small pool. A progression theorem on the rational centre pk would give only a joint condition, and in the two square identities at the start of §10 the centre needed for the individual assertion would typically not be rational. This is the reason for the transfer through `A:spectral` rather than the printed progression corollary. The spectral hypothesis differs from (V), which in §5 gives a stronger radical statement for its f. Neither hypothesis supplies the missing prime factors in the required classes or proves ES. F1–4: the spectral assertion itself has no nonsquare-base test and so cannot certify a solution; it is necessary also on the indicated admissible tuples without either mark. In particular (15)–(17) do not turn favourable signatures at numerator eight into solutions at its failures.
+
+## 11. An ordinary specialization test without (V) or an abc hypothesis
+
+Apply the same twelve flags to the **nonzero lag** of `notes/z108/GEOM.md` §6. The centre of the comparison is now the term carrying the power of p, and we have to charge the other two terms. In particular we cannot assume (11) for this use.
+
+**Theorem (conditional on the §9 manuscript inputs, relative to GEOM §2).** Fix `p≥5` prime and `h=4 or 8`. On the surface
+
+```
+              u_i ∈ ℤ[1/p] positive,    t_i=1/u_i,    Σ t_i=h,
+```
+
+take `P=p^j→∞` with both 0 and j among the valuations of the shares t, no other valuation, and the sum of those of valuation j of **exact** valuation j. Require `max u_i≤P^{1+o(1)}`. Let `L→∞` with `lcm(1,…,hL)|j−1`. Suppose up to permutation one has
+
+```
+       max_i |t_i−q_i| ≤ P^{−δ},  q=(ha/(a+b),hb/(a+b),0),
+       1≤a,b≤L coprime,       δ≥0.48.                              (18)
+```
+
+Then eventually all these rows are elementary lifts from ordinary solutions at p. Existence of infinitely many such rows at `δ=0.48` is equivalent to `E(h,p)`. One may also take a fixed positive rational target ratio `a:b` and just `j→1` profinitely. No claim about fixed irrational ratios.
+
+The elementary spacing argument in GEOM needs `δ>1/2`; its abc argument reaches `δ>1/3` and its (V) argument goes below that. The point here is obtaining an implication below the spacing cutoff from the family-385 comparison alone **without any fullness assumption on the lag triple**. The supply direction remains entirely open without knowing an ordinary solution.
+
+**Proof.** Reduce δ to 0.48. We have `L=P^{o(1)}` (already `hL≤j−1` suffices). Use GEOM §2, including its noncancellation proof for the forward lifts. A one-pole row specializes by integer spacing of the second reciprocal, and a two-pole row specializes once the reduced ratio of the first two shares equals `a:b`. Indeed in the latter case the chart at P has `hab|kP+1`, `k|a+b`, and `p∤ab`. The order of p modulo `hab=lcm(ha,hb)` divides `j−1` eventually by the stated phase, giving `hab|kp+1`. The elementary lifts of each ordinary solution have error `Θ(P^{-1})` and eventually meet (18), proving the converse (e.g. use `j=1+(hL)!`).
+
+Suppose a two-pole row with unequal ratios persists along a sequence. Write `a′:b′` for the actual reduced ratio. As in GEOM §§2,6 we have `h e a′b′=1+kP`, with positive integers e,k, `k=P^{o(1)}` by the height ceiling. Put `H₀=h/4`, `I₊=ab′+ba′`, `I₋=ab′−ba′≠0`. Then
+
+```
+     S=H₀ e I₊²=R₀+C,    R₀=ab kP,      C=ab+H₀ e I₋².
+```
+
+The ratio `|I₋|/I₊` is at most `P^{−δ+o(1)}` using (18), since the two nonzero target coordinates are `≫1/L`. Thus `S=P^{1+o(1)}`, `C,e≤P^{γ+o(1)}`, `γ=1−2δ=0.04`. In particular e is small by **nonzero** lag. Take `G=gcd(R₀,C)`, `U=R₀/G`, `V=−C/G` in §9, and pass to `log G/log P→g∈[0,γ]`. We have
+
+```
+  2Z = (1−g+o(1))log P,      |U/V|→∞,    log rad(U G)=o(log P),
+  log rad(V) ≤ (γ−g+o(1))log P,      log sf(U−V) ≤ (γ+o(1))log P.
+```
+
+The last inequality uses `U−V=S/G`, whose odd exponents are supported on `H₀ e G`.
+
+Activate **only** the places above the fixed p. There `m_p=½ v_p(U)` satisfies `m_p log p=Z+o(log P)` since the other primes of U occur only in `ab k`. Use the high-m bad-place rule of §9.3 even if p was good. The score is `J_∞ Z+o(log P)`, the total contact `Z+o(log P)`. Thus stability holds and the frame gives total score at most `(R/6)Z+o(log P)` exactly as before. The inactive primes over `6U` cost `o(log P)` by the bounded different. For the other inactive primes we need the following more precise losses, in units of `log ℓ`:
+
+* For an integral s the first coefficient is bounded below by **minus the different valuation**, with no extra uniformizer charge. Indeed over the completion `E_v` the scalar and bracket are integral lifts with the same θ, so their difference is divisible by `ξ_{E_v}` integrally by `L:prism`. Transfer back as in §9.3. We can therefore take inactive `d_v` equal to minus that valuation; the score loss is at most R times it.
+* At `ℓ>3` dividing V the absolute ramification index is at most 12 and tame. In fact over the maximal unramified extension the two square roots x and η need at most a single quadratic extension (all units are squares there); adjoining a sixth root costs at most six more. This contains all conjugates, since conjugation changes `ix+η` to one of `±(ix+η)^{±1}` and the twelfth roots of unity are already unramified. Thus the loss is at most `11R/12`.
+* Away from `6UV` the only possible ramification is in the square root η at primes dividing `sf(U−V)`, and its index is two there: the other square root and the sixth roots of units are unramified over the successive fields. Thus the loss is at most `R/2` there, zero elsewhere.
+
+Summing gives
+
+```
+   (J_∞/2−R/12)(1−g) ≤ R(11(γ−g)/12 + γ/2).
+```
+
+This is impossible. The right minus left decreases with g and at zero requires `γ≥(6J_∞/R−1)/17>0.04` by §9.1. This eliminates the lag and proves the test.
+
+**Limits.** The proof charges the full bad-prime support, not just primes of order three. The two-pole lag exclusion itself needs no order condition; the passage back to p does. Wrong phases and uncontrolled targets are real obstructions even at `8/131,8/241` (GEOM §5). F1: the sector and phase are essential, j eventually odd. F2: no asserted supply in (18), in particular not at the numerator-eight failures. F3–4: prime base and unrestricted output, no composite or slice conclusion.
