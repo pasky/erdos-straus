@@ -12,6 +12,16 @@ height windows, the two variants, the Pell/PW separation) and its compatibility 
 |---|---|---|
 | R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | REVISE (wording/scope A1–A4; no mathematical error found); coverage partial |
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§18–22 byte-identical to R4 (diff = §0 Review line + appended §§23–29): same verdict, A1–A4 open. Model 5 (§§23–29) is outside this report's scope and **not audited here** |
+| R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | **ACCEPT at the label stated in the note** (A1–A4 all applied and checked); coverage partial (C2, C4); not a STATUS row; model 5 not audited here |
+
+## Verdict at R5a (02:52 UTC)
+
+All four required revisions A1–A4 below were applied in `a395c3d3b` and re-checked against the diff
+`2d5ce1b0e..a395c3d3b` (§0, end of §9.2, §§18, 19.1, 19.2, 20.3, 21, 22). §§18–22 are **ACCEPTED at the label the note now
+states**: PROVED rel. the model-3 proof re-read under §18's changed invariant plus the §18 abelian inputs; internal;
+sketch-level; partial cross-review; explicitly not an additional STATUS row. Theorem 4a (unrestricted) and 4b (selective)
+are now separate; both are claimed to fail PW only with the initial free line of §22. The history of the first pass is
+kept below.
 
 ## Verdict at R4 (first pass, 02:33 UTC)
 
