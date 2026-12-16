@@ -1,9 +1,9 @@
 ## §0
-Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and a law on profinite ET avoiders matching arbitrary polynomial tensor comparisons up to interval deformation and `o(λd)`.
+Result: The two-band cyclotomic comparison forces an actual ES pair from low-norm representations of small primes, even by powers outside the paid ranges, and gives a log-squared-scale version of the z84 least-nonresidue count test; also mixed-order D/X and simultaneous one-layer bounds, a univariate tensor degree rule and a law on profinite ET avoiders matching arbitrary polynomial tensor comparisons up to interval deformation and `o(λd)`, and an all-bandwidth bound on a specified moving cyclotomic cover.
 
-Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary.
+Label: CONDITIONAL on the cited comparisons in the unverified manuscripts B/H (only H in §§3–6); also using classical PNT, Dirichlet, cyclotomic ramification and finite Fourier analysis. Local calculations elementary relative to their pivot and tame-lift rules. §7.1 and tensor applications CONDITIONAL on A's Gauss extension and functional rules, §9 also on A's comparison with Newton cuts and the inputs for (14). §7.2 (14), §§8,10 PROVED relative to z111 `BLIND` §§1–3, Mertens, PNT and for signed (17),(21) only Dirichlet GRH; (18) elementary. §11 PROVED for the isolated functional, §12 CONDITIONAL on the cited H rules and relative to Brun–Titchmarsh and Mertens.
 
-Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. No proof of ordinary ES.
+Scope: Sufficient conditions on the factors of a prescribed integer, with asymptotic thresholds. No universal supply. The optimization in §2 is confined to the indicated profiles, targets and orders. §§7–10 concern one-parameter tensor loss and laws on profinite avoiders only. Expected inequalities, not realization at any prescribed integer or all tests pointwise on a single profile. §§11–12 use fixed choices of profile type, flag menu and metric. No proof of ordinary ES.
 
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_GAIN2.md`, same model, cross-lab review owed.
 
@@ -380,10 +380,114 @@ To see this, enlarge the omissions of (17) at `r>B`, `r≠p`. With `L=r/log³r` 
 
 At a prime dividing a or b there is no agreement; `b=0` is trivial. Otherwise use the argument of (17) with character `(pab/r)` through `R(ah)` with `R(u)=C u log³(3u)`. This suffices since `|b|≤ap+h` and the nonprincipal character costs `O(1+log log(3pah))`. If `pab` is a square then `b/a=p(s/t)²`, with `a=t²/g` and `h=p|t²−s²|/g`. The second omission cuts off at `R(t|s−t|/g)`. Twice the Mertens log has the claimed size since `(t|s−t|/g)²≤ah`. ∎
 
-**Attempt to spend the displacement.** For an actual prime r and `u|(r+1)/4`, absence of the corresponding hit makes `p+u` a unit at r. Thus evaluating `F_a` at the forbidden center `−u` gives compulsory losses, exactly one residue a mod r. But this changes the global argument. In the normalized product
+**Attempt to spend the displacement.** For an actual prime `r≡3 (4)` and `u|(r+1)/4`, absence of the corresponding hit makes `p+u` a unit at r. Thus evaluating `F_a` at the forbidden center `−u` gives compulsory losses, exactly one residue a mod r. But this changes the global argument. In the normalized product
 
     ∏_{a=1}^A (a−1/(p+u)) / A!
 
 at every `r∤p+u` one gets nonnegative valuation by counting one residue mod each prime power, *whether or not r is a target*. At every `r|p+u` the exact valuation is `−A v_r(p+u)−v_r(A!)`. Thus normalizing to save at infinity brings the whole pole back at finite places. To share the cost across reciprocal shifts I tried `X_u=p+u, Y_t=4pt+1, D=4ut−1`. Since `4tX_u=Y_t+D`, `gcd(X_u,Y_t)=gcd(X_u,D)`. Only equality to D pays this (★) test. A proper common divisor m can correlate two losses without giving the payment: it can have `D/m≥3`. I did not force equality by the simultaneous comparison.
 
 These distinctions are at the given p; no averaging in p is invoked. The screens of §8 still apply. In particular (20) cannot show displacement at the actual input, for which the right hand side vanishes. The signed law in (21) is a separate choice from the law of (19).
+
+## 11. Moving flags on a high-degree cover of the actual window
+
+A direct way to try to recover the class, with **no** `1/√r` factor on a large simple prime r, is to weight a moving algebraic flag, not just correlate two rational lines. At `k=4x−p` take the k-th root of `−p/k`. At every prime of x it reduces to a k-th root of unity. A different flag can be chosen for each place. The catch is that all embeddings of the flag field have to use that choice together; rotating the marks to agree with the flag at many embeddings spends height. Here is a quantitative tradeoff, including the other rational primes at which taking powers can produce agreement, then a joint test in §12. In particular these estimates allow the flag choices to be designed **after** reading the actual divisors and the set of occupied classes.
+
+### 11.1 Model
+
+Restrict to prime `k≥3` in §1. Thus `k≠p`, `k≤2p`. Put `N=k−1`, `F=ℚ(ω)` for a primitive k-th root ω, `U^k=−p/k`. The splitting field `E=F(U)` has degree k over F by the valuation at p. At each embedding `h∈𝔽_k^×` of F, `ω↦ω^h`, take evaluated mark
+
+    P_h=[1:ω^{j_h} U^{e_h}],   e_h,j_h∈ℤ,   k∤e_h,   D=N⁻¹ Σ_h |e_h|.
+
+Take the identity metric, common order one on `[1,T)`, `T>1`, and among the flags over F use `[1:ω^a]` with **any** `a∈𝔽_k` and any nonnegative weight, possibly different at every finite place v of E, finitely supported. Use H:16313–16386,16483–16494,16862–16926 (`V-relative`, common factors one). In the h evaluation, the flag is `[1:ω^{ha}]`, not `[1:ω^a]`. Its global charge is `S=log√2`. For H's actual conclusion impose its stability as well. In bounding what can be gained we allow all these weights even without stability. Divide by `R=1−1/T`. The mean height on the right is at least
+
+    D log(max(k,p))/k,                                             (22)
+
+by the ordinary sup height and the power rule. This is a lower bound before the archimedean comparison term.
+
+Let `J_iso` denote the sum of the **isolated** first-layer gains: at `v|r` write the weight as `w log r`, `c_h` the contact of the evaluated mark with the evaluated flag, in units `v(r)=1` after primitive normalization. The summand, with local weight `n_v`, is
+
+    (log r)/R · ( N⁻¹ Σ_h ∫₁ᵀ min(wz/2, c_h−wz/2) dz/z² − S w ).
+
+Here and in §12, `n_v` is the normalized local degree. This formula includes the flag charge but **not** the scalar contact subtraction, the different or the change from isolated to joint pivots.
+
+**Power-height bound (elementary in this model).** Uniformly in T, the exponents and the choices at finite places,
+
+    J_iso ≤ (D/k) [ .16 (4k/N+2) log(3p) + O(log log(3p)) ].        (23)
+
+In particular the leading ratio to (22) is at most `.96+o(1)` when `p,k→∞`. This is not a bound for unrestricted covers, metrics, profiles, or for all joint gains.
+
+### 11.2 What has to match
+
+At p and k every mark has zero contact with these flags, by the valuation of U. Elsewhere let t be the multiplicative order of `−p/k` modulo r. Match is impossible if `k|t`: the reduction of `U^{e_h}` must have k-th power one. Otherwise, at each place write the reduction of U as `ω^d V`, where V has order t. This is unique since `k∤t` and the k-th power has order t. In the average over v above r, d is uniform in `𝔽_k`: applying the group `U↦ω^b U` over F permutes the places with their weights and translates the label. For any intercept a, a match at h requires exactly
+
+    t | e_h,     f_h(d)=a,     f_h(d)=(j_h+e_h d)/h   in 𝔽_k.     (24)
+
+In that case `c_h=m_r+v_r(e_h)`, with `m_r=v_r((−p/k)^t−1)`. Raise the quotient of the two second coordinates to the k-th power (k is a unit) and use ordinary lifting of the exponent, also for negative powers. At 2, `t=1` and `−p/k≡1 mod 4` by the window identity; the same formula holds. Denote by `n_q(d)` the **largest fraction** of the N labels satisfying `q|e_h` and `f_h(d)=a` over all a, and put `y_q(d)=(2 n_q(d)−1)₊`. For upper bounds the intercept may even be reoptimized at each q.
+
+First count only the contact `m_r` at matched slots. Reserve `S₀=.34` of S for this part. If the matching fraction is n, the optimized isolated gain divided by `m_r` and in units of `log r` is
+
+    F(n) = n (T exp(−(B/2+S₀)/n)−1)₊ / (T−1),   B=log T,
+
+with `F(0)=0`. Indeed differentiate in w, using the threshold `m_r/w` as in §3. For `y=(2n−1)₊`,
+
+    F(n) ≤ .16 y².                                                 (25)
+
+If `y=0` the gain vanishes. Otherwise use `exp(αs)−1≤α(exp(s)−1)`, `α=2y/(1+y)`, `s=B/2−S₀/y`. This gives the bound `y (√T exp(−S₀/y)−1)₊/(T−1)`. Its maximum over T is `y(1−√(1−exp(−2S₀/y)))/2`, by differentiation. Rationalize and use `exp(−2S₀/y)/y ≤1/(2 exp(1) S₀)`. The coefficient of `y²` is at most `1/(4 exp(1) S₀ (1+√(1−exp(−2S₀))))<.16` (already `exp(1)>2.718`, `exp(.68)>1.973`).
+
+For the remaining contacts use `ε=S−S₀>0` and
+
+    g(s)=R⁻¹ ∫_{1≤z<T, wz≥s} dz/z²,    ∫₀^∞ g(s)² ds ≤ 2w/R,
+
+by `g(s)≤min(1,w/(Rs))`. Since the minimum in the isolated gain is `min(wz,c_h)−wz/2`, the increment above the base term is bounded, after its remaining charge, by
+
+    Σ_{j≥1} n_{tr^j}(d) ∫_{m_r+j−1}^{m_r+j} g(s) ds − ε w/R
+      ≤ (2ε)⁻¹ Σ_{j≥1} n_{tr^j}(d)².                              (26)
+
+Use Cauchy and complete the square. Crucially this is `n²`, **not** the squared positive majority y². Even a minority can relieve a negative tail. The same-model reviewer caught that error in an uncommitted proposal: at `p=337,k=3,x=85,r=5`, take `e₁=1,e₂=5,j_h=0,a=d`, giving contacts 1 and 2, `n₅=1/2`.
+
+### 11.3 Price the simultaneous choices
+
+Sort the signed integers `e_h` nondecreasingly, retaining the affine functions of the corresponding slots. Give adjacent positions `i,i+1` weight `w_i=min(i,N−i)`. A subset of m positions with `m>N/2` has at least `2m−N−1` internal adjacent edges, since each missing position can destroy at most two. The smallest `2m−N−1` weights sum to `(m−N/2)²`. Thus
+
+    Σ_{q≥1} φ(q) Σ_{d∈𝔽_k} y_q(d)² ≤ (4k/N+2) D.                 (27)
+
+In detail, for each q and d take the subset attaining `n_q(d)` in (24). Bound `N² y_q(d)²/4` by the internal edge weight. For each adjacent pair i the q-sum costs at most `gcd(|e_i|,|e_{i+1}|)` by `Σ_{q|g} φ(q)=g`. For unequal neighbors this is at most the gap, and there are at most k labels d. The weighted gaps sum to at most `Σ|e_i|` by telescoping the two halves. For equal neighbors the two affine slopes differ since the indices h differ and `k∤e_h`, so at most one d works. Use `w_i≤N/2` and sum `|e_i|` there. Dividing by `N²/4` gives (27).
+
+For each t, `Σ_{ord=t} m_r log r≤φ(t) log(3p)`. Indeed the powers at these primes divide the absolute value of the homogeneous cyclotomic polynomial `Φ_t(−p,k)`, since no proper divisor of t gives this order. Each complex factor has modulus at most `p+k`. Equations (25),(27) and uniformity in d give the leading term of (23).
+
+For (26) put `q=tr^j`, `j≥1`. The prime r is the largest prime divisor of q since `t|r−1`, so this representation is unique when it occurs. For a pair of labels h,h′ the sum of `log r` over all these q dividing both exponents is at most `log gcd(|e_h|,|e_{h′}|)`: each r occurs at most its valuation in that gcd. Bound `N² n_q(d)²` by the number of ordered pairs with `q|e_h,e_{h′}` whose affine functions agree at d. Different functions agree at most once. Their normalized contribution before dividing by k is at most `N⁻¹Σ log|e_h|≤D`. Within a group of identical functions the signed exponents are distinct. Charge an ordered pair to the larger magnitude `m=|e_h|`, allowing both orientations. For `m≤p²`, the sum of the gcd logs against all smaller or equal distinct signed exponents is at most
+
+    2 Σ_{j=1}^m log gcd(m,j) ≤ 2m Σ_{r|m prime} log r/(r−1)
+                             ≪ m log log(3p).
+
+For the final bound split at `log(3p)` and use Mertens below, `Σ_{r|m} log r≤log m` above. For `m>p²`, `N log m≪m` suffices. There are k possible agreements for identical functions. With the `N⁻²` normalization and `k/N≤3/2` this costs `O(D log log(3p))` in total before division by k. This proves (23). ∎
+
+## 12. Keeping the genuine joint pivots
+
+In the same model let `J` use the actual `G_v^F` of H:16313–16386 in place of the isolated readings, still subtracting the flag charge and dividing by R. Then, for sufficiently large k,
+
+    J ≤ J_iso^max + O(log(2kD log(3p))),                             (28)
+
+where `J_iso^max` can be replaced simply by the right side of (23). This uses the pivot and contact rules of H and Brun–Titchmarsh; there is no restriction on the bandwidth T. In particular, if `k→∞`, `k log log p=o(log p)`, then **even this joint score** is at most `(.96+o(1))D log p/k` for arbitrary exponents. The H:V-relative archimedean correction divided by R is bounded below by an absolute negative constant: for each h the mark is constant on one interval, `C_{P_h}/R≥−(γ+log(2π))/2` and the indicated reflection term is nonnegative. Thus in this range the test stays strictly below the height comparison, even if one attempts to route the marked directions using the miss. This is not a statement at all k.
+
+**General bound.** For any slot read its better isolated column multiplied by the product of the generators `ξ_τ` at all earlier slots. The column is admissible and kills the earlier readings. The added cost summed over pivots is at most the scalar pair contact `C_v^F` by H:6174–6204,7550–7565,16313–16386. This is the single-column upper argument of H:1523–1578, here taking the minimum separately for each slot. In the common-order profile, counting the equal-frequency contacts gives `N R δ_v/2` for the different of the completion of F (as in §5); the others give `N C_r^0` by the Frobenius coset sum. The scalar subtraction and different in `G_v^F` therefore leave at most the following addition to the isolated bound at r after normalization:
+
+    C_r^0/(2R) = (log r)/(2R) Σ_{j≥1} (r^{−j}−1/T)₊.
+
+Used indiscriminately this would grow with T.
+
+**Pair improvement.** Exclude `r|pk`, `r≡1 (k)` and primes for which `s=−p/k mod r` satisfies `s^b=1` for any nonzero b among the `e_h` or their pairwise differences. At a remaining prime there is **no** contact with a weighted flag. For each unramified component (H:16483–16494), consider the first two slots when they occur, at frequencies `u,ru` for `1≤u<min(r,T/r)`. Their evaluated marks are `P_h,P_{rh}`. If the second reduction is not the r-th power of the first, the sum of their weighted pivots against `du/u²` is at most zero, **for every flag weight**.
+
+Indeed in the common component the flag is a fixed integral basis whose evaluations on the residue field change by Frobenius. Write the two rows in that basis as `(A_i,B_i)` with `B_i` units by absence of contact. Put `x=u w_v/2` in log units. The first pivot is `−x`. For the next use in the unshifted input coordinates the column `(1,−T_{2x} L)` with `L` an integral lift under `θ₀` of `A₀/B₀` and `T_{2x}` the ratio of the two shift brackets. It kills the first reading. Under `θ₁` the reduction of L is the r-th power of its earlier reduction. Thus the remaining difference of ratios is a unit, giving output valuation `rx`, hence weighted cost x. Use value-group shifts first, then continuity. This saves the whole scalar contact for that pair over the general upper bound. Process these slots first on each component; later slots can still use the general bound.
+
+Raising an alignment of the two reductions to the k-th power shows it is impossible if `e_{rh}≠e_h` at this prime. In the equal case, varying the place by `U↦ω^j U` changes the quotient of the compared reductions by `ω^{j(1−r)e_h}`. This ranges over all k phases because `r≠1 (k)`. Thus alignment has weighted probability at most `1/k`, also if some places repeat under this action. The saving over the general bound at a remaining prime is at least
+
+    (1−1/k)(log r)/(rR) · (1−1/min(r,T/r))₊ .
+
+**Summation.** For `T<2` there are no pairs. Otherwise `R≥1/2`. Terms of order `O((log r)/r²)` cost `O(1)` in total, so the net addition is at most
+
+    R⁻¹ [ −(1/2−1/k) log T + Σ_{excluded r<T} (log r)/r ] + O(1),
+
+using Mertens and `Σ_{r<T} log r=O(T)`. The excluded primes other than the progression divide a nonzero integer of log size `O(k²D log(3p))`: take pk and the products `|(−p)^{|b|}−k^{|b|}|` for the listed exponents b. Splitting at this log-size bound as in §11.3 costs `O(log(2kD log(3p)))`. For the progression use Mertens up to `k²`; above that, Brun–Titchmarsh gives `π(z;k,1)≤4z/((k−1)log z)`. Partial summation costs at most `4(1+log T)/(k−1)` above `k²`. The log T coefficient is negative for large k, proving (28). ∎
+
+For (23) and (28) there is no assertion of a sign-specific transfer for `k=3` or any other fixed modulus. These are local calculations on the proposed cover, not proofs that the global ES failure would be possible. They leave open changing the profile or the metric, and, in (28), making k large compared with `log p / log log p`.
