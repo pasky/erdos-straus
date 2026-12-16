@@ -14,7 +14,9 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 02:12 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | R3: §15 Π⁺/DL⁺, §§16–17 third model (algebraic local marks) | ACCEPT (PROVED rel. inputs + Hensel); same coverage limitation; superseded |
 | 02:18 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | R4: §§18–22 fourth model (abelian height windows), PW failure | model 3 ACCEPT unchanged; model 4 ACCEPT at spot-check depth (lower coverage); §22 ACCEPT; superseded |
 | 02:46 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | R5: §§23–29 fifth model (end extension of true arithmetic, partial PW) | models 1–4 unchanged; model 5 ACCEPT at design level (PROVED rel. inputs, cross-review partial); superseded |
-| 02:50 | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | R5a: clarifications only (GHOST2/3/4 requests), models 4a/4b split | verdicts unchanged; all GHOST2 requests resolved |
+| 02:50 | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | R5a: clarifications only (GHOST2/3/4 requests), models 4a/4b split | verdicts unchanged; all GHOST2 requests resolved; superseded |
+| 03:05 | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | stable pin: G10 lead, Farey/BCM comparisons | verdicts unchanged; superseded |
+| 03:06 | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | stable pin: model-5 character check, transfer order | verdicts unchanged |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -62,6 +64,9 @@ Claim: IOpen+Bézout+(Sep)+DL⁺+all fixed-rank Gram LLL, end-extending B, plus 
 
 ## R5a `a395c3d3b…`
 Clarification pin, same theorems. All GHOST2 requests from R4/R5 resolved (w(λ)>0 effectivity; 4a/4b not STATUS rows; R∩K=B and independence from ES in ℕ; fixed dimension n² for C₀; σ-pairing; C∈SL_r(K) relative-finite cost). Added §10.2/§13 bookkeeping detail read, no new issue.
+
+## Stable pins `579f2e656…`, `fa0f5710d…`
+New mathematics checked: (i) all five models satisfy full Farey/Th(n)/proper binary reduction via rank-two Gram LLL: `|b₁|⁴≤2S⁴` for `(S²x−by)²+y²` (weaker than z82 §2's `3A²≤4S⁴` but its proof only needs coordinates `<2S` and `y≠0`); (ii) model-5 character check: a nontrivial K-character of H would yield, via `Pic D=0`, a bounded equivariant tensor non-constant on Y; (iii) transfer order for (8) via the Ev-schema. Re-ran `scripts/z83_ie1_mixed.py` (9564 lifts, 114186 escapes, max 6 enlargements; matches; an ordinary z83 check, not a GHOST model).
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
