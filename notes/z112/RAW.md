@@ -404,7 +404,7 @@ If `4|g`, take `(E,B,D,F)=(g/4,u,v,L)` in the paid equation `4E B D F=pF+B+D`. O
 
 ## 12. A gap that suffices with no additive test
 
-In the same order, change the target from `1+pλ` to `p(1+λ)`. Now a primitive mixed factor of **either** additive type, or even a sum, can be used. The required size is on its *norm*, not its coefficients or its position under the unit action.
+In the same order, change the target from `1+pλ` to `p(1+λ)`. No additive test is needed: the gaps below force an atom automatically. The size restriction is on its *norm*, not its coefficients or its position under the unit action. A separate exit outside the even gap can use nonatoms.
 
 **Scalar criterion.** Suppose `γ=h−bω` is a primitive mixed divisor of `pmω` in O, i.e. `gcd(h,b)=1` and `pmω/γ∈O`. Put
 
@@ -432,11 +432,23 @@ Then `E B T′=eJA` and `4E B T′−p=(B+T′)/F`, giving a paid label. Under t
 
 Conversely suppose `4E B T′ F=pF+B+T′`. Take `e=B T′, m=2EF, γ=2B−ω`; this lies in the cone by the root bounds of §11. Here `d=2B`, `D=4em−2(B+T′)=2pF`, so `D|pm` and D is even. We have `D>m` since `E≤E B T′<p` by §1 (`4E B T′≤p+B+T′≤p+E B T′+1`). Also `D<4em<6R/m` since `em²≥4`. ∎
 
+**Which factors can enter?** In both gaps `A=1` gives `r=1`, hence an atom by §11 (apply the involution if `f=1`). In the even gap `h=d` is even and `d≤2e` since V is even; thus it is nonbasic. In contrast the reviewer's `p=53,e=2,m=6,γ=2−3ω=(1−ω)+(1−2ω)` is a sum. Here `C=212,D=106>6R/m=71`, `L=2`, and `h=2` is minimal by the two neighboring heights and convexity. The general even test `A=3=J` gives `(E,B,T′,F)=(1,18,1,1)`.
+
+**Splitting and exact price on the even branch.** For any even D above m, not imposing the upper cutoff, put `a=d/2, c=V/2, F=L/2`, so `ac=e` and `x=eJA`. Then `k=4x−p=(c r²+a q²)/F>0`. From (15) we get `x≤p em²/(2R)≤2p/3`. Thus `p∤x`, and `k≡−p mod 4x` is coprime to x. In particular `−e≡(cr/q)² mod k`, so `(e/p)=−1` by the sign calculation of §1. Also
+
+```
+   4e q²r² R ≡ (c r²−a q²)² mod p
+```
+
+by squaring `4e J F q r≡c r²+a q²`. The difference is nonzero modulo p, since its vanishing would make `e=ac` a square. Thus `(R/p)=−1` too: p splits in the real field but in neither constituent quadratic field. This rules out using ramification at p to supply the even divisor.
+
+At this x the remaining denominators in the indicated split are `pJF·a q/r` and `pJF·c r/q`, by direct substitution. We have `gcd(r,aq)=gcd(q,cr)=1` by primitivity and `gcd(q,V)=1`. Also `F|c r²+a q²` implies `gcd(F,A)=1`. Since `p∤A`, both denominators are integral **iff** `A|J`, not just if. This necessity need not hold for different splits at x.
+
 Thus to force an ordinary solution it would suffice to find *one* mixed divisor in the even gap; a divisor of the integer norm without an element in the indicated order is not enough. For example the converse at `p=3361` with `(E,B,T′,F)=(5,5,34,1)` gives `e=170,m=10,d=10,D=6722`. Unlike simply insisting on the input level `e=1`, the criterion can handle that prime. It does not remove the need for a supply theorem. F1–F4: as in §4; specifically the step `D>m ⇒ D=pL` would be invalid for arbitrary composites, and both halvings in (15) use four.
 
 ## 13. Does simple-prime mass force this descent?
 
-**Conditional only.** Use (13) of [DRIFT §9](DRIFT.md) as communicated at commit `d057a171b`, conditional on its unverified EMW spectral and local inputs. This is not an input to §§1–12. For a primitive mixed element as above, put `n=h,b,f` in turn. We have
+**Conditional only.** Use the following implication of (13) of [DRIFT §9](DRIFT.md) as communicated at commit `d057a171b`, conditional on its unverified EMW spectral and local inputs: for moving integers `n,W,a,b₀,c` with `n→+∞`, `a b₀ c≠0`, `a n²+b₀=c W²` and `log|a b₀ c|=o(log n)`, one has `Σ_{ℓ∥n} log ℓ ≥ ((5−√10)/9−o(1))log n` over primes ℓ. In particular negative `b₀` and `c=1` are allowed. This is not an input to §§1–12. For a primitive mixed element as above, put `n=h,b,f` in turn. We have
 
 ```
    R h²−C = e(f−b)²,     4eR b²−C = (h−2em b)²,     4eR f²−C = (h−2em f)².
