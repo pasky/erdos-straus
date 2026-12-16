@@ -105,11 +105,21 @@ scope controls only, as the note says.
     `notes/z76/ALPO_TRANSFER.md` §6 (+ §0 Scope "strengthened conditional (PC) implication"),
     `notes/z78/MASULLO_GRH_SKIM.md` lines 49, 60 ("PC(F,η) remains unproved and required"), `notes/z84/LIT_SCOUT.md`
     where it restates the bridge. `Z66_UCOVER.md` Theorem T is strengthened, not contradicted.
-* **R2 (scope of what is refuted).** Say explicitly that only the **profinite-universal** PC(F,η) is refuted.
-  `Z68_PC2` Thm B(i) and ALPO §6 apply PC only to the profiles induced by a prime p (π_q=p, q≠p). The restriction
-  "PC for prime-induced profiles" is **not** refuted by Theorem A (a refutation would need actual primes outside all
-  small-modulus classes) and is essentially MF/ES-strength. The note's Consequence 3 says this in spirit; it should be
-  in §0 Scope so that nobody reads "the GRH bridge is dead" as "ES under GRH is harder".
+* **R2 (scope of what is refuted; CORRECTED 01:27 UTC — my first version of this item was wrong).** I originally
+  wrote that the restriction of PC to prime-induced profiles is not refuted. **That is false.** For a fixed y and any
+  finite bound F(y), the test "NR count at ℓ≤y ≥ (½−η)π(y) and in no class of modulus ≤F(y)" depends only on π modulo
+  M = lcm(8·∏_{ℓ≤y}ℓ, all m≤F(y)), i.e. it is clopen. Theorem A's all-NR path π satisfies it for every large y; π mod M
+  is a unit; by CRT + Dirichlet there are primes p ≡ π (mod M) with p > max(y, F(y)). Such p has the same signs at
+  all odd ℓ≤y (p≠ℓ) and, since p∤m, its induced profile (π_q=p for q≠p) is in a class r mod m, m≤F(y), iff p≡r (mod m),
+  which fails. So **PC(F,η) fails also on prime-induced profiles whenever p is free at fixed y**, for every finite F
+  and every η∈(0,½) — exactly the note's Consequence 3 ("given a path and finitely many classes, infinitely many
+  primes avoid them"), which I under-read. Checked by me on paper; relative to Theorem A and Dirichlet.
+  What is **not** refuted is only the **height-locked** condition, where y is tied to p, e.g. y=(log p)^A with A>1 and
+  moduli ≤F(y)<p (resp. ≤p^{2−δ} in ALPO §6): there M≈e^{y} is far larger than p and Dirichlet/CRT cannot place p.
+  This is the MF-type form that the proofs of `Z68_PC2` Thm B(ii)–(iii) and ALPO §6 actually consume. Nothing here
+  asserts that any prime avoids **all** periods (that would be an ES counterexample; none is claimed or implied).
+  Requested note edit: §0 Scope should state both halves — (a) PC(F,η) is false profinitely **and** for primes at
+  fixed y with any finite F; (b) the height-locked y=y(p) statement is untouched and remains open, ES/MF-strength.
 * **R3 (Result line precision).** "Every pattern of quadratic signs beyond a fixed initial interval" should read:
   for every B≥B₀(β), with a suitable (almost every) **all-square** prefix through B. B₀ is ineffective; add that the
   result does not address small B (e.g. the `Z66_UCOVER` K-question, B=7; cf. §2(f)).
@@ -131,5 +141,16 @@ scope controls only, as the note says.
 * Limitations: one reviewer, one short pass (~13 minutes); the moment bounds are asymptotic with unspecified constants and were
   checked by argument, not numerically; no Lean; I did not re-prove ET Prop 1.6 or the completeness of Prop 1.9
   (taken as the definition of U); the "≥1−B^{−1+o(1)}" proportion and the role of β were checked only as stated.
-  This is a statement about the profinite set U, **not about ES, not about any integer or prime**.
+  This is a statement about the profinite set U and, via Dirichlet, about primes avoiding any **finite** set of
+  classes; it is **not about ES** and exhibits no integer or prime outside all classes.
 * Outstanding: R1–R4. Not blocking the mathematics; blocking unqualified promotion.
+
+## 5. Explicit verdict on the pin (rev 3, 01:27 UTC)
+
+**Pin `31f243ccbd4d602aabe1e1205df9f5bf7da25f15` (`notes/z111/BLIND.md` §§0–3): ACCEPT.** Theorem A and Consequences
+1–3 stand as audited in §§1–2; label PROVED rel. ET Prop 1.9, square exclusion, Mertens (Dirichlet for Consequences
+2–3 and for the prime form in R2). The R2 correction above changes **my** scope remark, not the audit of the pin: the
+note's own Consequence 3 was right and my first R2 understated the refutation. Refuted: PC(F,η) for all F, η, in the
+profinite form and in the prime form with p free at fixed y. Not refuted, still open: height-locked forms
+(y=(log p)^A, A>1). Not claimed: any prime or integer outside all ET classes; anything about ES. R1, R3, R4 and the
+§0 Scope wording of R2 remain owed before master-file promotion.
