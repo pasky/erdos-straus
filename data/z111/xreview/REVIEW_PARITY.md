@@ -101,8 +101,34 @@ range since base. E1–E4 of round 1 are resolved (Result wording; compatibility
 * **Residue (optional).** The literal list of transferred guards in §1 still displays two sentences, not the third.
   E5 (generalisation off primes) and E6 (triage wording) are left to the author/director.
 
+## Round 3 — pin 3 `c910a6af1d67d62698c73cf5d6a1e0ca50cac6ef` (01:36–01:47 UTC)
+
+**Verdict: ACCEPT.** Delta `15c542041..c910a6af1`: one file, +51/−3 (Result/STATUS-delta wording, third displayed
+search in §1, new §7); `git diff --check` clean on the scoped range since base. §§2–6 unchanged.
+
+* **New claim (§7).** For every norm-P point `Q₀` and each fixed ordinary `ε>0`, density in (1) holds among points
+  Q with `B Q₀ = Q C`, B, C integral, `NB=NC=m≤P^ε`.
+* **Check.**
+  (a) *Alternative for a move-closed family T.* §5 and §6 use only the moves of §3.1 at odd ordinary primes, so
+  both run inside T: either T is dense, or every `Q∈T` is projectively one `D∈𝒟` at all odd ordinary primes.
+  (b) `T={Q : (7) with m/P^ε infinitesimal}` contains `Q₀` and is closed (`fUB`, `fV̄C`, norm `f²m`).
+  (c) For `Q∈T` with `Re(QD̄)=t`, `Im(Q_rD̄)` is a scalar times a rational vector of length² `N(D)P_r−t_r²=0`,
+  hence zero at every odd ordinary r. Correct; no anisotropy over `ℚ_r` is used.
+  (d) *Peeling (8).* `QD̄=B W₀ B̄/m`, so the scalar part is automatic; the search is `E₁` with bounded witnesses.
+  At the LE₁-minimal `g′` with `m<H` and `ℓ|g′` an ordinary A of norm ℓ with `AwĀ≢0 (ℓ)` exists (kernel lattice
+  of index `ℓ²`, Minkowski with radius² `2ℓ`), `AQ(D⁻¹ĀD)/ℓ` is integral, `m′=ℓm<ℓH`, `(m′,M)=1`, content
+  `g′/ℓ`: contradiction. `∀E₁`, transferred as in §1.
+  (e) *Simultaneous use.* `M_i` is prime to `ℓ_i`; all outputs lie in T; by (c) `ℓ_i|g′_i`, so `m_i≥H`; the `m_i`
+  are pairwise coprime divisors of g, so `H^{k+1}≤g≤2√P`, impossible for `H=⌊P^{1/k}⌋`, P infinite. Only `k+1`
+  instances of one scheme are used; no induction over the external family T.
+* **[R] Replay.** For `ℓ∈{3,5,7,11,13}` every nonzero pure residue w has a Lipschitz A of norm ℓ with
+  `AwĀ≢0 (ℓ)` (exhaustive). (8) holds on 103 random ordinary instances by exhaustive search over B.
+* **Scope.** The intertwiner norm is bounded by `P^ε` for each fixed ordinary ε, not by an ordinary integer; no
+  single witness for all ε; no exact zero coordinate. [R] remark: §7 applied to T = all points gives §2 without
+  the escape at 9 (not needed for the verdict).
+
 ## Coverage and limitations
-* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–6.
+* Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–7.
   The note has no computational claims, so there is no same-engine replay.
 * Checked for applicability only, not re-audited: `notes/z83/IE1_DECIDER.md` §10 (conservation),
   `notes/z79/IE1_BASE.md` §4 (Bézout in U), Kneser strong approximation, Minkowski, Skolem–Noether.
