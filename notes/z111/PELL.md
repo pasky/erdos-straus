@@ -80,3 +80,19 @@ Take `γ∈G` with nonintegral profinite exponent and write α for its image. If
 Otherwise `α^A ε^B=1` for ordinary integers `A≠0,B`, after killing torsion. Then `A λ(γ)+B` is nonzero in `Ẑ` by the intersection argument of §3. Choose a prime ℓ where the component has finite valuation v. Take `k=ℓ^n`, `n>v`; (2) implies `ε^{Aa+B}` has a k-th root in `F'`. Since `(Aa+B,k)=ℓ^v`, ordinary Bézout gives a k-th root there also for `ε^{ℓ^v}`. These are non-torsion with heights tending to zero. ∎
 
 This argument asserts no height bound on a variable element **of R** and no failure of any specific field without a height gap. It is an obstruction on a putative ordinary algebraic *target*.
+
+## 5. What a replacement for the rational mark would require
+
+**Valued marks.** Suppose `F` has a valuation trivial on ℚ with residue field a finitely generated extension of ℚ, or an algebraic extension of ℚ having the height gap of §4 after adjoining √2. If the value group Γ satisfies `⋂_{k≥1} kΓ=0` (ordinary k), then **there is no** unital map `R→F` for the nonstandard rings of §2. There is no assumption that the image consists of integral elements at this valuation. For example iterated Laurent series in finitely many variables over ℚ cannot replace the rational mark.
+
+Indeed extend the valuation to `F'=F(√2)`; its value group still has trivial intersection (the old group has finite index, so multiply a hypothetical infinitely divisible value by that index). The chosen square root is a unit. The residual extension is either trivial or obtained by adjoining √2: if the residual polynomial is split, its roots are simple, so each extension embeds locally into the henselization, an immediate extension; if not, use the degree bound. Every Pell unit of §3 now has value in `kΓ'` for all k by (2), since ε and its inverse are integral over ℚ. Thus **on G** there is a reduction homomorphism to the multiplicative group of the residue field, preserving ε and all of (2). The arguments in §3 or §4 apply to this homomorphism alone, giving a contradiction.
+
+**A forced tower.** In particular suppose instead that a map into a field F of characteristic zero does exist and ℚ is relatively algebraically closed in F. Choose γ as in §4 and write `a_k∈{0,…,k−1}` for its exponent modulo k. Then its image α in `F'=F(√2)` is transcendental over `L=ℚ(√2)`. In fact L is relatively algebraically closed in F′ by regularity in characteristic zero. If α were algebraic, (2) would put α and all the corresponding roots β in L. The exponent argument of §3 would already be contradictory just for this γ (apply the unit projection there to its identities for all k).
+
+Consequently F′ contains a copy over L of the tower
+
+```
+    L(T_k),          T_m = ε^{(a_n−a_m)/m} T_n^{n/m}        (m | n),
+```
+
+where `T₁=α` and `T_k` is the image of the unique β in (2) for the representative `a_k`. The uniqueness follows from positivity, and it gives the displayed compatibility before taking images. These are rational function fields and each indicated extension has degree `n/m`. The exponent profile is **not** an ordinary integer, so these compatibilities do not admit a simultaneous choice of nonzero L-values (again §3). Thus simple transcendence of the new mark is not the whole requirement. A rational function field itself, even in arbitrarily many indeterminates, is different from this direct limit of rational function fields.
