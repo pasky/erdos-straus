@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For directionally close rows with a large shared part, the Beal dihedral comparison forces identical labels from simultaneous near-fullness of the shared and private parts, linking **two** constructions from `HINGE2.md` §§5–6 (separate supplies, §6 conditional on Dickson, no joint one). Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
+Result: For directionally close rows with a large shared part, the Beal dihedral comparison forces identical labels from simultaneous near-fullness of the shared and private parts, linking **two** constructions from `HINGE2.md` §§5–6 (separate supplies, §6 conditional on Dickson, no joint one). Without (V), the EMW spectral inequality would give ordinary specialization in GEOM's moving rational net for every `δ≥0.48`; in the regime of §3 it would put over 20% simple log mass on **each** large label and (when `k=l, pk≡−1 mod 4`) on **each** of the four sign columns separately. An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson. Under (V), two-place power contact suffices on compact reflected pairs with identical multipliers **without a multiplier ceiling**.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2), on the unverified Beal dihedral comparison and local rules in §12; CERTIFIED (Python trial division, replay below) for §8's two rows.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6,13 (also relative to RETURN and CONTACT there), on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–11 (also the elementary lift calculation of GEOM §2), on the unverified Beal dihedral comparison and local rules in §12; CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -522,3 +522,127 @@ This proves (21). But `(.17311−1/6)·.495 > (10/39)·.01`. Contradiction. Thus
 ### 12.3 What the two supplies miss
 
 In HINGE2 (commit `01c10424e8627ce4bb5a6fc5a08589fb4fde4218`) §5 the matching of high powers can include a common part of high minimum valuation at every prime, but the ratio F/G of the two sums is not controlled in height and the multiplier can be chosen after the anchors. In §6 **conditional on Dickson for eight affine forms**, the determinant attains the first nonzero value, with equal sums and on the log scale a large overlap. The private factors there are deliberately **not** powerful. Demanding the combined properties would cross (21). Neither construction supplies those properties together. F1: (20) alone has no negative character, (19) is still required. F2: at 241 the two separate constructions can coexist as different tests **subject to Dickson for the second**; no joint test for eight follows. F3–4 as in §11. No pointwise construction is asserted.
+
+## 13. Two places instead of a multiplier ceiling
+
+Here we return to (V) alone, as in §4. Use the same common multiplier k in (19), fixed `p≥5` prime, `h=4 or 8`. Require primitive pairs and all the p-unit conditions stated there. Write
+
+```
+ P=p^M,   H=log P,    x=pkP,     y=pk/P,    R=A/B,    S=C/D,
+             hAB | 1+x,                    hCD | P(1+y).
+```
+
+Assume `M→∞` and `M→0` profinitely. Keep the ratios in a compact subinterval of `(0,∞)` and impose **real contact**
+
+```
+                         |R−S|≤exp(−δ H),       δ>0 fixed.          (22)
+```
+
+There is **no** assumed bound on k. Automatically `k≤C+D≪√(P+pk)` and so `k≪√P`. All logarithmic heights are `O(H)`.
+
+**Theorem (conditional on (V), relative also to RETURN §§2–4,8–9 and CONTACT §§10–11).**
+
+* Always `log(k/rad(k))=o(H)`. Every positive limit point of `(log k)/H` is rational. More precisely on any subsequence converging to `λ>0`, there is a further subsequence with the proportionality of forms (24) below.
+* If in addition `|R−S|_p≤exp(−δ′ H)` for any fixed `δ′>0`, then `log k=o(H)` and `E(h,p)` follows. The same conclusion holds under (22) alone if k has a negligible radical on this scale, or if `(log k)/H` has no positive rational limit point.
+
+Thus sufficiently strong simultaneous real and p-adic contact avoids a separate height hypothesis, even if the labels of the two marks are unrelated. Neither condition is a statement just about a finite signature. In the case `log k=o(H)`, the last step is precisely CONTACT §11.3 in orientation `μ=p`: it gives eventual equal ratios, hence identical primitive pairs. The dyadic depth and compact shape then suffice by CONTACT §11. This is a sufficient criterion; (19) uses a specified orientation, not a necessity statement for all solutions.
+
+### 13.1 Boundary and small coordinates
+
+It suffices to work on a subsequence with `log k/H→λ∈(0,1/2]`. Use the minimal small base of §4.1 at scale H for the rational coordinates `P,k,R,S`; take relative differentials over its field K. Wherever we use a relative top form, wedge it with a base top form as in that section. The height rules there apply also to any projection we use: take the indicated subfield of the total function field containing K, with K relatively algebraically closed, and resolve again. In particular any rational function found to have height `o(H)` belongs to K.
+
+**Independence of each chart.** No nonzero polynomial over K in one variable can have value at R of real modulus `≤exp(−ηH)` along an infinite subsequence, for fixed `η>0`. Indeed the first row is a two-pole row of `notes/z109/RETURN.md` §8 by the explicit lift of CONTACT §1, with pole order `M+1`, ratio R and compact shape. The height-free theorem there, conditional on (V), applies to the specialized small coefficients and forces `log k=o(H)`, a contradiction. By (22) the same exclusion holds for S. Thus `x,R` are algebraically independent over K: in a polynomial relation take the leading coefficient in x and use `log x≥H` and compactness to get just such a small value. Likewise `y,S` are independent, now using the lowest power since `log y≤−H/2+O(1)`. This is the use of RETURN's height-free result; no analogue at the order `M−1` needs to be assumed.
+
+**One-row boundary.** Use the following boundary for the coordinates `(x,R)`:
+
+1. include `x=∞`;
+2. blow up `x=0,R=−1` and include the strict transform of `x=0`;
+3. blow up `x=−1,R=0` and `x=−1,R=∞`, including the strict transforms of `R=0,∞`.
+
+Take the reduced pullback of these boundary components, not of all exceptional curves, on any resolution used. Use the analogous boundary for `(y,S)`. These counts are `O(1)` off fixed bad primes: at a prime of k away from p, `ord(R+1),ord(S+1)≥ord k`; at any zero or pole of R or S the absolute order is bounded by the order of its respective mark, at that prime. This is the integral chart check of RETURN §3. Also include `P=0,∞` and `k=∞` when those coordinates are present; counts remain `O(1)`. Whenever we use `Z=R/S` we may include the corresponding strict transforms of `Z=0,∞` over the zero of `z=(1+x)(1+y)`, as in RETURN §3. Outside p, z is integral and `|ord Z|≤ord z`. At `k=0` we may include the strict transform after blowing up `k=0,Z=1` as `ord(Z−1)≥ord k` there. As usual we resolve all maps and take reduced supports; every new model retains the count bound by pullback. Count statements here mean estimates on the given points; the corresponding horizontal implications off the boundary are statements of divisibility in the discrete valuation rings of the blowup charts.
+
+For example on the two-dimensional projection `(x,R)` the form `dlog x∧dlog R` has at most logarithmic poles on its stated boundary and no others. At each removed pole, one factor has its logarithmic pole compensated by the other coordinate approaching a nonzero constant. Moreover we can **restore** the whole `x=0` to the boundary at additional cost at most `log rad(k)+O(1)`. With this enlarged boundary the horizontal log canonical divisor of this form dominates the exceptional divisor over `x=0,R=−1`: this is the blowup at a smooth point on a single boundary component, or follows directly by writing `dlog R=((R+1)/R)dlog(R+1)`. Its height is at least `log k−O(1)` from all the primes of k by the same divisibility. By (V) this proves the asserted radical estimate. In particular it uses an actual numerator sum divisibility, not a small-radical hypothesis disguised as a bound for the count.
+
+### 13.2 Eliminating a free ratio
+
+We prove that the relative dimension of the full locus is **two**. The first step is to eliminate independence of the relative ratio `Z=R/S` over `K(P,k)`.
+
+Suppose first P,k are dependent. Their field has transcendence degree one; x and y are both nonconstant. With R and S independent over that field use the top form `dlog P∧dlog R∧dlog S`. It has no poles off the §13.1 boundary. Indeed off it, at any prime where R or S has order different from zero, its mark vanishes. The map to the smooth curve of `K(P,k)` then lies over a point of that curve, away from zeros and poles of P. Thus `dlog P` is an integral multiple of `dt` for a local parameter t vanishing there. In a wedge of logarithmic forms this compensates even for coincident logarithmic poles, since one can take out a factor t. In the boundary use the ordinary logarithmic bound. Replacing `dlog S` in the wedge by `−dlog Z`, and blowing up `(P=∞,Z=1)`, gives a horizontal log canonical divisor dominating its exceptional divisor: over this centre one takes out `Z−1` in the logarithmic wedge. Its height is `≫H` by (22), impossible by (V). If Z is identically 1 there is no independence to exclude. Thus this case has dimension two.
+
+Now let P,k be independent. If Z is transcendental over their field, use the three-dimensional projection with top form
+
+```
+                         dlog P ∧ dlog k ∧ dlog Z.                 (23)
+```
+
+Use the §13.1 boundaries involving P,k,Z and the product z, without requiring individual R,S. Off the boundary, at `k=0` we have `Z=1` to at least that order, so this log pole is compensated. Else P,k are units, and any zero or pole of Z requires a mark to vanish. Replace the first two factors by a constant times `dlog x∧dlog y`. The vanishing mark then removes the last pole, by extracting `1+x` or `1+y` as in RETURN §3. Thus again (22) gives the same contradiction on blowing up. Consequently Z is algebraic over `K(P,k)`.
+
+Suppose R remains independent. Then on the full locus of dimension three use (23) **with R instead of Z**, with all the §13.1 boundaries. It works for exactly the same reasons, now with `R+1` in place of `Z−1` at `k=0`. Write J for the horizontal log canonical divisor from this form, effective with height `o(H)`. Consider **any** smooth model Y of `K(P,k,Z)` over the small base, resolving x,y and the map to the blown-up product for `z,Z`. Take on Y the entire axis boundary for x,y and the stated strict transforms for Z. Denote by Jᵧ the horizontal log canonical divisor of `dlog x∧dlog y` with this boundary. It is effective. We claim `ht(Jᵧ)=o(H)` **even though the whole axis boundary now includes the possibly expensive k-zeros**.
+
+Indeed resolve the full model further to map to Y and repeat the J calculation there, still not including the entire k-zero boundary upstairs. The pullback of Jᵧ is bounded horizontally by J. After factoring out Jᵧ, the base two-form is a local generator of logarithmic top forms relative to K. Its pullback wedged with `dlog R` has at worst a log pole. At a prime outside the upstairs boundary over the Y boundary, the only possibility is `k=0` with P a unit and R reducing to −1, so a factor `R+1` removes the pole. Outside both boundaries the two-form after factoring is regular; if R has a zero or pole, `1+x` vanishes. Thus the image of this prime has relative dimension at most one. The reduction of the regular two-form on the prime is zero, so it wedges integrally with `dlog R` by the conormal sequence. These statements can be checked at the generic horizontal primes, with all boundary resolutions taken smooth and SNC over K. This proves the claimed height bound.
+
+### 13.3 Separating the marks in dimension three
+
+Now apply the mixed derivative argument of RETURN §4 on Y, with Z as the function and x,y the axes. We detail why the change in the axes is valid. Write `δ_x,δ_y` for the logarithmic derivations over K, extended by separability. The horizontal poles of `δ_y(δ_x Z/Z)` are supported on Jᵧ. Indeed where the Jᵧ-order is zero on the boundary, the two axis log differentials are a log basis and their dual fields preserve the local ring and the boundary ideal. Off the boundary they give an ordinary basis. At a zero or pole of Z there, exactly one mark vanishes and it is a uniformizer (independence in differentials, as in RETURN). Its singular logarithmic derivative is killed by the transverse derivative.
+
+The mixed derivative therefore belongs to K by the small height of Jᵧ. Taking the trace down to `K(x,y)` and the constant Laurent coefficient at `y=0` gives zero. Thus `g=δ_x Z/Z` is algebraic over `K(x)`, `l=δ_y Z/Z` over `K(y)`, as a nonzero derivation cannot kill a transcendence basis. The one-axis rule applies to the two projections to `K(x,g)` and `K(y,l)` **without** assuming small truncated counts there: for instance the horizontal divisor of `dlog x` plus its reduced zero/pole-axis boundary on the first curve pulls back to at most Jᵧ by wedging with `dlog y`. It therefore has height `o(H)`. It cannot have positive degree by the relative ample-height argument in RETURN §2, since the height of x is `≫H`. Its degree is nonnegative, so the curve has genus zero and just two punctures, the unique zero and pole of x, both K-rational. Likewise for y (height `≫H` already at p). Thus
+
+```
+              x=α T^d,    y=β U^e,    g∈K(T),   l∈K(U),
+              α,β∈K*,     d,e positive integers.
+```
+
+As in RETURN §4 the norm of Z to `K(T,U)` has logarithmic derivatives `m g,m l`, m the field degree. Consequently it is a product of one function in T and one in U (a mixed irreducible factor would give a mixed pole in a logarithmic derivative). It agrees with `Z^m` up to a constant in K. Outside the zero and pole of T, its T-factors can only occur at `1+αT^d=0`: otherwise the full horizontal pullback of a forbidden point is supported on Jᵧ. Indeed there x restricts to a finite nonzero constant over the algebraic closure of K. If y has a zero or pole there the log wedge has zero residue; if y is a unit the wedge could have order zero in Jᵧ only off the boundary with y nonconstant on the divisor. Then U is nonconstant and the T-factor forces nonzero order of Z with neither mark vanishing, impossible. The forbidden pullback would have height `o(H)`, whereas its positive degree on the T-line gives height `≫H`. Apply the same argument to U, resolving the projections as needed. This is the support argument of RETURN without any estimate for the radical of k.
+
+After specialization and replacing T by its value times a variable, `1+αT^d` becomes `1+pkP·X^d`. Since `d|M` eventually, each root has p-valuation of reduced denominator d, so this polynomial is irreducible over ℚ. Likewise `1+(pk/P)·X^e` has root valuation of reduced denominator e. Therefore each mark polynomial was irreducible on its respective line over K: a nontrivial factorization with nonzero extreme coefficients would specialize as well. Hence, after specialization,
+
+```
+           Z^m = γ T^i U^j (1+x)^a (1+y)^b,       ht(γ)=o(H),
+```
+
+with fixed integral exponents. Away from the primes of `pk` the monomial `T^i U^j` contributes total absolute log valuation `o(H)` by the two power formulas.
+
+Finally `log gcd(1+pkP,P+pk)=o(H)`: resolve Y also over the blowup of the ordinary axis point `x=y=−1`. Its exceptional pullback is bounded horizontally by Jᵧ since the ordinary two-form in the axes acquires a zero there. Outside p, primes common to the marks are away from k, so their log gcd is charged to that height. At primes of `pk` both R and `1+x` have valuation zero. Elsewhere `|ord R|≤ord(1+x)` and `|ord S|≤ord(1+y)`. Consequently
+
+```
+                   ht(R^m /(1+x)^a) = o(H):
+```
+
+at each such prime the absolute order is bounded by `(m+|a|) ord(1+x)` and also by `(m+|b|) ord(1+y)` plus the stated small errors, and for a rational number the sum of absolute finite log valuations bounds its height. Compactness of R now forces `a=0`, hence `ht(R)=o(H)`. But `k|A+B` contradicts this at positive λ. This eliminates the last case of dimension three.
+
+### 13.4 A ratio of forms read at two different places
+
+On the remaining surface the two **nonzero** relative top forms satisfy
+
+```
+             dlog x ∧ dlog R = c · dlog y ∧ dlog S,     c∈K*.     (24)
+```
+
+Indeed use the union of the boundaries of §13.1 on a common resolution. Both forms have at worst the allowed log poles: the one-row check applies to each, and a logarithmic form pulls back logarithmically. The two horizontal log canonical divisors have height `o(H)` by (V). Hence the ratio has height `o(H)`, giving (24) by minimality of the base. This argument also applies when P,k are dependent. We may assume `Z≠1`: otherwise the two primitive pairs coincide and `hAB|p²k²−1`. With compact shape, equal multipliers and deep phase, CONTACT §12 gives `log k=o(M)` off the original-label solutions, and original-label solutions have bounded k by `hAB|pk+1, k|A+B`.
+
+We explain the local reading of (24) carefully. Resolve all coordinate maps to projective lines, including Z. At the real place use the two blowups of ideals
+
+```
+             (1/x,(Z−1)^N),        (y,(Z−1)^N)
+```
+
+near the respective pairs of target points; at p, if p-adic contact is assumed, also use `(x,(Z−1)^N)` and `(1/y,(Z−1)^N)`. These are pullbacks of ideals on products of projective lines, supported at the indicated centres. Choose N fixed with `Nδ>3` and in the second case `Nδ′>3`. Use the same reduced boundary pulled back, not all exceptional divisors. Both log canonical divisors remain of height `o(H)` by the same reasoning.
+
+For each of these fixed places pass to limits of local heights of the finitely many relevant prime divisors divided by H. Use standard nonnegative local heights up to bounded errors for effective divisors on a projective variety. All of these limits are bounded, since ample heights are `O(H)`; vertical components cost `o(H)`. The real contributions from `x=∞` and `y=0` are respectively `1+λ,1−λ` after normalization; for p the contributions from `x=0,y=∞` are both 1. In each case the corresponding ideal has **the same** normalized local height by the minimum formula and the contact. Thus every prime divisor with positive limiting weight contributing to one of these axis orders has `Z=1` generically: the ideal pullback is bounded above by the axis divisor and has order zero where Z does not reduce to 1. No opposite order contributes, since the resolved coordinates are morphisms to projective lines and have disjoint zero and pole fibres. Nor do any zeros or poles of R,S contribute (bounded positive real ratios and p-unit values). These local-height arguments only use fixed resolved models and finitely many fixed places.
+
+On such a divisor E₀ the log orders of both top forms are zero in their respective log canonical divisors, by their `o(H)` heights. The divisor is in the boundary: at infinity an x pole or y zero here lies over a pole of P or k or a zero of k; the k-zero possibility contributes nothing since k grows. At p, k is a unit and the axis contribution lies over P=0. As R,S are units with the **same residue** there, taking log residues in (24) gives
+
+```
+                      ord_{E₀} x = c · ord_{E₀} y.
+```
+
+Indeed each side before cancellation contains the same `dlog` of that residue, nonzero since the log residue of the top form is nonzero (work over the generic base). In particular c is a **rational constant**, obtained already at one such divisor. Summing with the normalized limiting local weights gives
+
+```
+          c=−(1+λ)/(1−λ)      at infinity,
+          c=−1                at p if p-adic contact is imposed.
+```
+
+The first identity requires λ rational, and the two identities are incompatible for λ positive. This finishes the theorem.
+
+**Screens.** F1 uses the two primitive charts with odd pole orders. F2: arbitrarily small unquantified errors at separate real and finite targets do not imply (22) and the extra p-adic rate, in particular not at 241 for h=8. F3–4 as in §11. The unresolved real-only alternative is a positive rational growth slope with k having almost full radical on the log scale. No lower bound on solution counts, nor supply of either contact, is asserted.
