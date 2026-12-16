@@ -3,7 +3,7 @@
 Reviewer: z111-rghost (other lab than the author). Charter: `campaign-z111/REVIEW.md`. Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scripts or data in the lane). This report is the only file I commit.
 
-**Current verdicts (latest pin R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`).**
+**Current verdicts (stable main pin `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe`).**
 
 | Part of `notes/z111/GHOST.md` | Verdict | Coverage |
 |---|---|---|
@@ -27,6 +27,7 @@ No part is an IE₁ decision or a U-model (the author says so; the note exhibits
 | R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | Diff since R3 read in full for §§0–17 (requests of R3 resolved: unit-value mechanism via the unit inventory, reduced divisor of T, honest §0 label, prime-spectrum/henselian check of `R/ker e_p`); accepted. New §§18–22 (model 4) read once, not audited. `git diff --check` clean. |
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§1–22 unchanged except one §0 line; new §§23–29 (model 5) not audited. `git diff --check` clean. |
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | Diff since R5 read in full for §§0–17: §0 rewritten per model with review pointers and "none is a model of U"; §7 leads extended (G5–G9b, pointers to the director's `PELL.md`, `ORDER.md`); bookkeeping clarifications in §§9–13, 16–17 (jets over `ℚbar`, Gauss content, order-stabilization level `j₀`, no rational character of the frame group, side assignment at primes dividing a nonzero value, diagonal levels, linear systems for tangent lifts over `k_p`). No theorem changed; no objection. Changes to §§18–29 not audited. `git diff --check` clean. |
+| stable | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | Diff since R5a read in full (9 lines; §§0, 7, 15, 23, 29). §0: model-3 STATUS text marked "review partial, not proposed for STATUS". §7: G10 as an unverified lead. §15: sanity replay of the existing `scripts/z83_ie1_mixed.py`; I replayed it (`9564 lifts, 114186 coprime divisor escapes; maximum 6 enlargements`, identical); as the author says, it is not a test of the retained-cofactor form. §29: new comparison sentence "all five constructions include full Farey brackets, `Th(n)` and proper binary reduction" from rank-two Gram LLL; I checked the substitution into z82 `FAREY_IE1` §2 (`A·A/2≤S⁴` gives `A²≤2S⁴`, hence `|S²x−by|,|y|<2S`, `y≠0` for `S≥2`, `|yt−x|<4/S≤32/Q`), so it holds rel. that section for every ring with IOpen + Bézout + rank-two Gram LLL; for models 2–5 it inherits their review status. Verdicts unchanged. `git diff --check` clean; cumulative diff since base is the single file `notes/z111/GHOST.md` (893 lines). |
 
 ## 2. What was checked, and how (model 1)
 
@@ -100,7 +101,7 @@ d. Do not rely on a disconnected H (reviewer remark (v); optional to record).
 e. State that the final change is in `GL_r(R)` and that reducedness persists.
 f. §6: say that each transporter stage destroys Bézout and simple connectivity, restored before the next request, and that floors are for the real closure of the final fraction field.
 
-## 5. Leads inventory (public `GHOST.leads` against the note at R5a)
+## 5. Leads inventory (public `GHOST.leads` against the note at the stable pin)
 
 | Lead | Where in the note | Status |
 |---|---|---|
@@ -116,6 +117,7 @@ f. §6: say that each transporter stage destroys Bézout and simple connectivity
 | G8, G8a Π⁺/DL⁺ and algebraic p-adic marks | §§15–17, §7 | §15 accepted; model 3 |
 | G9, G9a bare norm-torus adjunction after LLL | §22, §29, §7 | retired with reason |
 | G9b PA-scalar architecture; open angle test for scalar multiples | §§23–28, §7 | model 5, unreviewed here; residual problem stated in §28 |
+| G10 horizontal divisors through the identity of the norm torus versus filtered halving; `r²+2=YT` repair idea | §7 | unverified lead, kept as such |
 
 Reviewer-originated items are confined to §3b of this report (Π⁺) and three remarks sent to the author (automatic connectedness of the minimal stabilizer, the U+DC reading of G2, the consistency check `Br(R)=0`); none is used to accept anything it helped to produce except §15, which was re-derived by the author, the director and (per the director) is being checked by the second reviewer.
 
