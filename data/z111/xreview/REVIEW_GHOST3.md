@@ -17,6 +17,7 @@ only their use is checked. §13.1–13.2 and §15 were read for shared inputs on
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§8–17 byte-identical to R4 (only §0 `Review:` line); verdict carried |
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | C1–C7, C9, C10 closed, new text checked; **ACCEPT** for the assigned passages |
 | main | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | §§8–12 and §§16–17 byte-identical to R5a; **ACCEPT** carried |
+| main′ | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | §§1–17 byte-identical to 579f2e656 except the §0 label line; **ACCEPT** carried |
 
 Earlier pins (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately; §§8–12 and
 §§16–17 were read in their R4 form and then by delta.
@@ -191,3 +192,7 @@ Hunks: §0 label line, §7 (G10 lead), §15 (sanity replay sentence), §23, §29
 **§§8–12 identical to R5a; §§16–17 identical to R5a.** Verdict for the assigned passages unchanged:
 **ACCEPT at 579f2e656 (§§8–12, §§16–17), no open request.** The new §29 "Comparison of the tests" paragraph (Farey /
 `Th(n)` for all five constructions) and the §15 replay line are outside my coverage and not checked.
+
+## 03:08 UTC — stable pin fa0f5710d5d817259ff666ce82740f4f50361bcd (delta 579f2e656..fa0f5710d)
+Hunks: §0 label line and §§23–27 only. Byte comparison: **§§1–7, §§8–12, §§13–15, §§16–17 identical to 579f2e656.**
+**ACCEPT carried to fa0f5710d for §§8–12, §§16–17; no open request.** (§§23–27 changes not covered.)
