@@ -1,11 +1,21 @@
 # REVIEW_ORDER — independent hostile audit of `notes/z111/ORDER.md`
 
-Reviewer: Claude (Fable), cross-lab to the author (director Astra). Single audit, time-boxed (02:05–02:32 UTC, Dec 16 2026).
-Reviewed pin: `893902daad5cf5342db8c39980d8c3a4be058232` on `campaign/z111-order`
-(`git show 893902daad5cf5342db8c39980d8c3a4be058232:notes/z111/ORDER.md`; scoped diff since
-`0421c518db074e47580d6bcfcd2d5f2c0c8d274a` is exactly this one file, +147 lines, no scripts or data).
+**FINAL VERDICT: ACCEPT** at the stated label and scope, for the final author pin
+`a48f8a20d0df2cffe2b551cd481d04ff038bf415` (`campaign/z111-order`, `notes/z111/ORDER.md`). All of R1–R5 are
+resolved there; nothing is outstanding. Label PROVED rel. the listed inputs; scope: prime `P≡1 (4)`, signed U-models
+(smaller base by inspection, see R2); equivalence of **unbounded** (G) with the lattice and the algebra; `(G)_b` only
+under the short-vector hypothesis with a possibly very small absolute δ. Not an existence theorem, not ES, not IE₁.
 
-## Verdict
+Reviewer: Claude (Fable), cross-lab to the author (director Astra). Single audit, time-boxed (02:05–02:32 UTC, Dec 16 2026).
+Pins reviewed:
+* first pin `893902daad5cf5342db8c39980d8c3a4be058232` — full audit below (§§A–C); verdict then: ACCEPT with minor
+  revisions R1–R5;
+* final pin `a48f8a20d0df2cffe2b551cd481d04ff038bf415` (direct child of the first) — diff audit in the last section.
+
+The scoped diff since `0421c518db074e47580d6bcfcd2d5f2c0c8d274a` is this one file at both pins (+147 lines, no scripts
+or data).
+
+## Verdict on the first pin
 
 **ACCEPT, with minor revisions R1–R5 (none affects a statement).** I found no error in §§1–6. The label
 "PROVED rel. the inputs" is appropriate for signed U-models. The secondary "in fact IOpen + Bézout + (Sep) + Gram LLL
@@ -95,7 +105,7 @@ Scripts in `D/RORDER-scratch/` (outside the repository), run with
   The replay confirms the algebra and the dyadic step; it says nothing about nonstandard models, and it does not
   exercise §3 (3⇒2), patching, filling or BRAUER (A), which are paper-checked only.
 
-## Requested revisions (all minor)
+## Requested revisions on the first pin (all minor; all resolved at the final pin, see below)
 * **R1 (pointer).** §0 cites "`BRAUER.md` §§1–3 (division corner, trivial Brauer group and local patching)". Those
   three items are §1, §1 and §2; §3 is the character on formal pieces and is not used. §3 of ORDER correctly says
   "BRAUER §§1–2". Fix the §0 pointer.
@@ -122,3 +132,32 @@ steps are checked on paper only. No `ORDER.leads`, `.live` or `.done` file exist
 was found. This verdict is not an unqualified promotion: for any master-file use keep the scope "prime P≡1 (4),
 signed U-models, equivalence of unbounded (G) with the lattice/algebra, `(G)_b` only under the short-vector
 hypothesis".
+
+## Diff audit of the final pin `a48f8a20d0df2cffe2b551cd481d04ff038bf415` (02:17 UTC)
+
+`git diff 893902daad5cf5342db8c39980d8c3a4be058232 a48f8a20d0df2cffe2b551cd481d04ff038bf415`: one file, 4 lines
+changed (numstat 4/4: the §0 input paragraph, items 2 and 3 of §1, and the paragraph after item 4);
+`git diff --check` clean; parent of the final pin is the first pin. No mathematical statement, proof, bound or label
+changed, so §§A–C above apply to the final pin unchanged.
+
+| item | change at the final pin | status |
+|---|---|---|
+| R1 | pointer now "`BRAUER.md` §§1–2 (division corner, triviality for quaternion classes and local patching)" | resolved |
+| R2 | "By inspection … (the z110 statements were for U)"; LLL hypothesis stated as size coefficients ≤1/2 and successive Gram–Schmidt squares at least half the preceding ones, in ranks 2 (box), 3 (§5), 4 (quaternion division order) | resolved |
+| R3 | items 2 and 3 now read "There is a … that …"; new sentence: primality enters 3⇒2 and 2⇒1 only | resolved |
+| R4 | "an absolute `δ>0`, possibly very small" | resolved |
+| R5 | "no author script. For independent numerical checks see the review report §C" | resolved |
+
+Checks on the new text itself:
+* **Ranks.** Rank 2 is the only use of HOLZER §1 (in §4); rank 3 is (7); rank 4 is the reduced-trace Gram form on
+  a quaternion order in BRAUER §1's rigidity lemma, which is also what (A) of BRAUER §2 reduces to for a quaternion
+  class. The division corner, the gluing, QUAD §10's filling and z79 §12 use no LLL. In HOLZER §1 and BRAUER §1 the
+  LLL is applied to a rational approximant after clearing denominators, i.e. to a positive integral Gram matrix of
+  the same rank, so the stated hypothesis covers it. The two output conditions named are exactly the ones those
+  proofs and (7) use. Restricting "trivial Brauer group" to "triviality for quaternion classes" is the correct
+  weakening to go with rank 4. Agreed.
+* **Primality sentence.** 1⇒2 is a determinant identity; 2⇒3 needs the form unimodular off 2P and the patch at
+  `q=2` over `R[1/P]`, where 2 stays prime because P is odd. 3⇒2 uses the prime element P (valuation ring `R_(P)`,
+  the 0,1,1 argument) and 2⇒1 uses it for the content of the row of w, `gcd(d,t)|P` and the radical line. Correct.
+  The note's theorem is still stated only for prime P; this sentence is a remark and creates no composite claim (F3).
+* The Review line of the note points to this report; the reference to "§C" matches the section above.
