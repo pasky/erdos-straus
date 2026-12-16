@@ -3,11 +3,17 @@
 Reviewer: z111-rghost (other lab than the author). Charter: `campaign-z111/REVIEW.md`. Base `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`.
 File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scripts or data in the lane). This report is the only file I commit.
 
-**Current verdicts (latest pin R3 `c4d752e26cfd125ac7dcd21abbe521c787275570`).**
-* **Model 1 (§§1–6; IOpen + Bézout + Gram LLL at every fixed rank, prime P without (G) or ES answer; `(Sep)` fails): ACCEPT as scoped**, at the coverage of §2.
-* **§15 (DL⁺ is a theorem of U; it fails in models 1 and 2): ACCEPT**, fully re-derived (§3b).
-* **Model 2 (§§8–14; adds `(Sep)` and escape-form DL) and model 3 (§§16–17; algebraic p-adic marks, adds DL⁺): NO ERROR FOUND.** The new arguments specific to each model were re-derived (§2b, §2c); the maintenance of the geometric invariants (§§9–11 and their Galois-orbit versions in §16.1–16.2) was read with spot checks only. **Cross-review of those passages is PARTIAL; I do not certify them line by line.** A STATUS row for models 2–3 should wait for a full audit of those passages; model 1 does not depend on them.
-* Not an IE₁ decision, not a U-model (the elliptic window of z78 §7 fails in all three), nothing about ES in ℕ.
+**Current verdicts (latest pin R5a `a395c3d3be3560f693f7a9859b15c28fe668b8df`).**
+
+| Part of `notes/z111/GHOST.md` | Verdict | Coverage |
+|---|---|---|
+| Model 1, §§1–6: IOpen + Bézout + Gram LLL at every fixed rank; infinite prime P, 1 modulo every ordinary m, with no (G) of any size and no ES answer; `(Sep)` fails | **ACCEPT as scoped** | §§1, 1.2, 2, 2.2, 6 re-derived line by line; §§3–5 read with targeted re-derivations (§2 below) |
+| §15: DL⁺ (retained coprime cofactor) is a theorem of U and fails in models 1, 2 | **ACCEPT** | fully re-derived; originated in this review (§3b) |
+| Model 2, §§8–14 (adds `(Sep)` and escape-form DL) and model 3, §§16–17 (marks in `ℚ_p∩ℚbar`, adds DL⁺) | **NO ERROR FOUND; not certified in full** | arguments specific to each model re-derived (§2b, §2c); maintenance of the geometric invariants (§§9–11, §13 bookkeeping, §16.1–16.2) read with spot checks only |
+| Model 4, §§18–22 (fixed abelian height windows; fails moving PW) | **NOT REVIEWED to acceptance standard** | read once; four elementary points checked (§2d) |
+| Model 5, §§23–29 (true-arithmetic initial segment, adelic marks, PW for nonscalar radicands) | **NOT REVIEWED** | statement, scope and the genus-obstruction paragraph of §27 read (§2d) |
+
+No part is an IE₁ decision or a U-model (the author says so; the note exhibits a failing U-theorem for each model). Nothing concerns ES in ℕ. No unqualified promotion is proposed: a STATUS row can rest on this report only for model 1 and §15.
 
 ## 1. Pins
 
@@ -18,6 +24,9 @@ File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scrip
 | R2 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | New §§8–14 (second model). Full diff read. No error found; coverage in §2b; requests 1–5 (labels per model, DVR statement, sign use in §13.2, exact citation for the U-failure, G7 obstacle). `git diff --check` clean. |
 | R2a | `3320c4dcd570407965ef8dab6131e072f8275190` | Full diff since R2 read (20 lines): models labelled, STATUS delta keeps the collection/PD/TS clause and compares with z83 `T_Π` (which already has IOpen + Bézout + `(Sep)` + DL but fails rank-four LLL), marked DVR lemma with `D↪ℚ[[P−1]]`, geometric unit inventory, `Pic(W)/2` ambiguity, sign use, normality for z78 §7 Thm D. Requests 1–4 resolved. My R6 (Π⁺) not yet reflected. `git diff --check` clean. |
 | R3 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | Full diff since R2a read (79 lines): §15 (Π⁺/DL⁺ with credit to this review's R6 and the director; U-proof and failure in models 1–2), §§16–17 (third model with marks in `ℚ_p∩ℚbar`, full DL⁺). §15 ACCEPT. §§16–17: no error found, partial coverage (§2c). Requests: unit-value mechanism without real paths, reason for `F′(X)` invertible modulo T, honest label for models 2–3, prime-ideal picture, leads G7/G8 into §7. `git diff --check` clean. |
+| R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | Diff since R3 read in full for §§0–17 (requests of R3 resolved: unit-value mechanism via the unit inventory, reduced divisor of T, honest §0 label, prime-spectrum/henselian check of `R/ker e_p`); accepted. New §§18–22 (model 4) read once, not audited. `git diff --check` clean. |
+| R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§1–22 unchanged except one §0 line; new §§23–29 (model 5) not audited. `git diff --check` clean. |
+| R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | Diff since R5 read in full for §§0–17: §0 rewritten per model with review pointers and "none is a model of U"; §7 leads extended (G5–G9b, pointers to the director's `PELL.md`, `ORDER.md`); bookkeeping clarifications in §§9–13, 16–17 (jets over `ℚbar`, Gauss content, order-stabilization level `j₀`, no rational character of the frame group, side assignment at primes dividing a nonzero value, diagonal levels, linear systems for tangent lifts over `k_p`). No theorem changed; no objection. Changes to §§18–29 not audited. `git diff --check` clean. |
 
 ## 2. What was checked, and how (model 1)
 
@@ -59,11 +68,18 @@ File reviewed: `notes/z111/GHOST.md` on branch `side-agent/z111-ghost` (no scrip
 
 **Not re-derived.** The assertion that the jet, order-bound, separated-pullback and protection arguments of §§9, 12 "are geometric" and carry over to Galois orbits of algebraic centres with growing fields of definition (§16.1–16.2), and everything listed as not re-derived in §2b.
 
+## 2d. Models 4 and 5 (not reviewed to acceptance standard)
+
+Model 4 (§§18–22). Checked only: all marks sit at `z=O` with frames 1, so the H-coordinates at every mark are the rational coordinates of O and one rational normalization makes the tuple integral and primitive at every p-adic mark; the H-frame has magnitude `M^{w(H)}=n²`; the final inequality of §20.3 (`M^{l w[F:ℚ]/N²}·|∏σ(a c_j^l)|` bounded, with the product a nonzero element of the old D) does give a contradiction once the preceding comparisons are granted; Pell solutions in `ℚ[P]` for `d=P²−1` are `T_k(P)` of ordinary degree, so a free line above all powers of P refutes the PW window; the Fermat-cubic variant contradicts a U-theorem by design. Not checked: `Pic(B)=Pic_{A/ℚ}(Dbar)` and its exhaustion by free Galois-stable lattices under `[m]^*`; (A) at the limit of the frame/isogeny tower; independence of the ordinary local norms from the moving class; (7); compatibility with jets, separation and marks under §18's changed invariant.
+
+Model 5 (§§23–29). Read: §23 statement, §29 scope, and the genus paragraph of §27. The obstruction there no longer needs a landing: `(−t,−Pd)=C₀+(a,P)` with `C₀∈Br(K)[2]`, K the fraction field of the true-arithmetic scalars; every internal finite invariant of `C₀` vanishes (local computation as in §13.2 with P a unit square, which I re-checked), the real one does not, and reciprocity for algebras of a fixed dimension transfers. This is coherent, and "no unital map R→ℚ" agrees with the necessary condition of §3b. Everything else (many-sorted elementary extensions, generic adelic lifts, relative transporter without a permanent rational point, norm tori, the PW arguments) is unaudited by me.
+
 ## 3. Why this is not ES, not IE₁, and what remains
 
-* The ring fails `(Sep)`, a theorem of U. Any ring homomorphism to ℤ with `e(P)=1` and divisible kernel refutes the 2–3 split at `P−1`, so the single-landing architecture cannot reach U.
-* K and the ES→(G) decoder are theorems of the theory realized (MODEL §§5–6 use only division, Bézout, Gram LLL and van der Blij), so the model shows that this theory does not prove Γ′; `ES(P)` fails directly by positivity. `IOpen+Bézout ⊬ Γ′` was already implicit in `LOGIC_BEZOUT.md` by the same positivity argument (the author says so in §6).
-* Open: a U-model with a prime missing `(G)_b`; whether any Gram-LLL consequence yields an instance of `(Sep)` (none known; would contradict the model).
+* Each model fails a named theorem of U, so none decides `IE₁ ⊢ ES`: model 1 fails `(Sep)` (2–3 split of `P−1`) and DL⁺; model 2 fails DL⁺ (Π⁺ at `h=P−1`, `a=2`); model 3 fails the elliptic height window of z78 `IE1_UNITS` §7 (no new field point on `y²=x³−2`; base and step of that window hold in every normal IOpen ring, and R is Bézout); model 4 (as claimed) fails supplied-unit PW at `d=P²−1`; model 5 (as claimed) fails PW at one scalar `d=2q²` and the elliptic window.
+* What the accepted part shows: K and the ES→(G) decoder are theorems of IOpen + Bézout + Gram LLL (z109 MODEL §§5–6 use only division, Bézout, Gram LLL and van der Blij), so model 1 shows that this theory proves neither Γ′ nor ES. `IOpen+Bézout ⊬ Γ′` was already implicit in `LOGIC_BEZOUT.md` by the same positivity argument (the author says so in §6); z83 `T_Π` already has IOpen + Bézout + `(Sep)` + DL with `¬ES(P)` but fails rank-four LLL (the author says so in §8). The new content is the closure under all fixed-rank Gram LLL (model 1) and its combination with `(Sep)`, DL⁺ (models 2–3, not certified in full here).
+* Necessary conditions extracted on the way (§3b and the director's generalization): in a U-model no ring homomorphism to ℚ, or to any ring that is not henselian at a prime b, can kill a positive element while keeping b a nonunit; so rational landings and rational marks are excluded for U.
+* Open: a U-model with a prime missing `(G)_b`, or a U-proof of Γ′. Nothing here bears on B2 or on ES in ℕ.
 
 ## 3b. Reviewer-originated observation (marked as such; director notified in `ISSUE-RGHOST`; needs independent check)
 
@@ -84,8 +100,31 @@ d. Do not rely on a disconnected H (reviewer remark (v); optional to record).
 e. State that the final change is in `GL_r(R)` and that reducedness persists.
 f. §6: say that each transporter stage destroys Bézout and simple connectivity, restored before the next request, and that floors are for the real closure of the final fraction field.
 
-## 5. Leads inventory (public `.leads`), to be completed at the final pin
+## 5. Leads inventory (public `GHOST.leads` against the note at R5a)
 
-At R1a: G1 (residue place/sink diagonal) — note §7, open. G1a (positivity excludes (G)) — note §6, proved. G1b (finite-rank coefficient modules) — note §7 with proof; I verified the argument (`sN ≤ r(c+(N−1)(k+1)+1)`, `N→∞`). G2 (split host `n=qr`, and the single-prime PA-host variant; U+DC reading; necessary `q≡r (8)`, pseudosquare) — note §7, open. G3 (real quadratic order under (E), −1 nonsquare) — note §7, marked unverified. G4 (one-pole curve tower) — note §7, retired with reason. G5 — the pin. G5a (positivity applies to z73 model) — note §6. G6/G6a (anchor plus p-adic marks, Brauer class `(−t,−Pd)`, target LLL + (Sep)) — in progress, not pinned.
+| Lead | Where in the note | Status |
+|---|---|---|
+| G1 residue-place / sink diagonal | §0.1, §7 | open, kept |
+| G1a connected positivity excludes (G) | §6 | proved (used) |
+| G1b finite-rank coefficient modules | §7 with proof | verified by me; insufficient alone |
+| G2 split host `n=qr`, PA-host variant, U+DC reading | §7 | open, kept |
+| G3 real quadratic order under (E) | §7 | unverified lead |
+| G4 one-pole curve tower | §7 | retired with reason |
+| G5, G5a bounded tensors; positivity for z73 model | §§1–2, §6, §7 | model 1 |
+| G6, G6a several marks; `H²` off P rather than `H¹` on the P-fibre | §§8–14, §7 | model 2 |
+| G7 geometric Picard frames for abelian windows | §§18–22, §7 | model 4, unreviewed here |
+| G8, G8a Π⁺/DL⁺ and algebraic p-adic marks | §§15–17, §7 | §15 accepted; model 3 |
+| G9, G9a bare norm-torus adjunction after LLL | §22, §29, §7 | retired with reason |
+| G9b PA-scalar architecture; open angle test for scalar multiples | §§23–28, §7 | model 5, unreviewed here; residual problem stated in §28 |
 
-Limitations: one reviewer, about three hours, no formalization. No unqualified promotion is proposed; a second independent audit of §§3–5 is advisable before a STATUS headline.
+Reviewer-originated items are confined to §3b of this report (Π⁺) and three remarks sent to the author (automatic connectedness of the minimal stabilizer, the U+DC reading of G2, the consistency check `Br(R)=0`); none is used to accept anything it helped to produce except §15, which was re-derived by the author, the director and (per the director) is being checked by the second reviewer.
+
+## 6. Outstanding issues
+
+1. Models 2–3: the invariant maintenance (§§9–11, §13 first paragraphs, §16.1–16.2) needs a full independent audit; my partial reading found no gap. Until then the STATUS delta proposed in §0 of the note (which is model 3) is not supported by this report alone.
+2. Model 1, §§3–5: the stabilization bookkeeping (§3.1 third bullet, §3.3 deformation, §4.2) was followed, not stress-tested.
+3. Models 4–5: unreviewed by this report.
+4. The proposed STATUS replacement must keep the separate collection/PD/TS clause of the existing §1E row (the note now says so) and should state "DL⁺" only for model 3; for model 2 "DL through its coprime-divisor escape".
+5. Label: the note's single "PROVED rel. the named inputs" covers five constructions of very different review depth; master files should carry a label per model.
+
+Limitations: one reviewer, about three hours for 880 lines of dense geometric argument, no formalization, no engine. For model 1 a second independent audit of the stabilization bookkeeping in §§3–5 is advisable; for models 2–5 it is required before any promotion.
