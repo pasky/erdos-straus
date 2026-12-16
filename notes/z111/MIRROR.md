@@ -2,7 +2,8 @@
 
 Result: At every prime `p≡1 (8)` there are equal-multiplier reflected conics with the prescribed deep dyadic signatures and **both actual marks at every preselected finite set of primes**; this still works at `8/241`. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
-Scope: A supplies one conic simultaneously meeting all selected tests, NOT a pair meeting the marks at all prime factors of its labels. B is not an equal-multiplier construction. No proof or disproof of ordinary ES.
+Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
+Scope: A supplies one conic simultaneously meeting all selected tests, NOT a pair meeting the marks at all prime factors of its labels. B is not an equal-multiplier construction. C is a restriction on exact constructions, not a supply of them. No proof or disproof of ordinary ES.
 Review: cross-model report `data/z111/xreview/REVIEW_MIRROR.md` (coverage per report).
 Triage: METHOD-CX
 STATUS delta: none
@@ -162,3 +163,72 @@ Powering checks each row. Each progression contains arbitrarily dyadically divis
 ```
 ulimit -v 600000; timeout 12 uv run --offline --no-project python -B scripts/z111_mirror_check.py
 ```
+
+## 7. The cost of changing the shape: saturation by entire conics
+
+Here p is any fixed prime `≥5`, `h=4 or 8`. Allow **unequal** multipliers `k,l` throughout. Use equal labels, i.e. (1) with l in the second mark. Put
+
+    N=A+B,      F=N/k,    G=N/l,   T=FG,
+    K=(p²kl−1)/(AB),              H=KT.
+
+Call positive integral tuples `(A,B,k,l,K,F,G)` satisfying these identities, `h|K, (A,B)=1, p∤ABklN` **admissible**. Thus `p∤H`. The marks imply admissibility given the label and multiplier conditions, since `−pk,−pl` are inverse modulo `hAB`. Admissibility does **not** require the marks. At fixed `(K,F,G)` the fibre of the identities is the affine conic
+
+    p²(A+B)²−HAB=T,        k=(A+B)/F,   l=(A+B)/G.               (8)
+
+Its projective closure is nonsingular (`H≠0,4p²`). Here H is **four times** CONTACT's H of §11 when `k=l`.
+
+**Theorem C.**
+
+1. Let Z be any fixed algebraic set in the seven coordinates. With at most finitely many exceptions, **each admissible point of Z lies on an entire fibre (8) contained in Z**. In particular any fixed algebraic curve, apart from finitely many admissible points, contributes only finitely many constant-parameter conics. No map to these identities by polynomials in any number of variables can be nonconstant and pass through even **one** admissible point.
+2. Suppose a sequence of actual pairs has `L=2^{v₂(M)}→∞` and `k/l→1`. If its labels and multipliers `(A,B,k,l)` lie on a fixed algebraic curve (or a finite union of such), then `E(h,p)` follows, **without** either estimate of CONTACT (18). More generally one needs only that the fixed algebraic restrictions in part 1 contain whole fibres for at most finitely many admissible parameter triples. If infinitely many distinct pairs of labels occur, at least one of the resulting conics contains the ordinary rational specialization described in §9.
+
+Thus an escape using varying parameters requires more than large coordinates on a fixed curve. For instance, for A's construction with `q` fixed and `F→∞`, no algebraic relation can couple F to k: such a polynomial would have to vanish identically in k for infinitely many F. This does not exclude using a recurrence with unbounded index, as §2 does.
+
+### 7.1 A descent that works also when the two multipliers differ
+
+We prove that on admissible tuples with `H→∞`, the larger label eventually exceeds `H^d` for **each** fixed d. The case `A=B` gives only `A=B=1` and bounded k,l, so take `A>B`. Then `H>4p²`: otherwise
+
+    p²(A−B)²=T−(4p²−H)AB≤T=H/K≤p²,
+
+with strict inequality since `p∤H`. Write `C=H−2p²` and `ρ>1` for the larger root of `X+1/X=C/p²`. Start at `(A₀,B₀)=(A,B)` and iterate
+
+    A_{j+1}=p² B_j,       B_{j+1}=C B_j−p² A_j,      N_j=A_j+B_j.
+
+Direct substitution gives
+
+    p²N_j²−H A_j B_j=p^{4j} T,          N_{j+1}=H B_j−p²N_j.    (9)
+
+All `B_j,N_j` remain p-units by reduction modulo p. Moreover both F and G divide every `N_j`. For the real descent put `x_{−1}=A, x_j=B_j/p^{2j}`. Then `x_{j+1}=(ρ+1/ρ)x_j−x_{j−1}`. Since `(A−ρB)(A−B/ρ)>0`, `x_0/x_{−1}<1/ρ`. The solution `x_j=c ρ^j+d′ρ^{−j}` has `c<0`, and `x_j−x_{j−1}/ρ<0` for all j. Hence there is a first `i≥1` with `B_i<0`, and
+
+    B≥(ρ/p²)^{i−1},       p^{4i} T=p²N_i²+H A_i |B_i|.
+
+At that flip, `1≤A_i |B_i|≤p^{4i}/K`, hence `F,G≤|N_i|≤p^{4i}/K` and `H≤p^{8i}/K`. Thus `i→∞` when `H→∞`, while `ρ` grows proportionally to H at fixed p. This proves the claimed growth. No contact, sign-distribution or phase assumption entered.
+
+### 7.2 Why an isolated algebraic condition cannot follow the labels
+
+It suffices to work with rational-coefficient equations for Z: in each defining polynomial expand its coefficients in a basis of their finite-dimensional rational span. At a rational point every component equation must vanish, and vanishing of the components along the conic suffices also for the original polynomial. Use finitely many equations by Noetherianity.
+
+Substitute the two linear expressions in (8) and clear denominators in a fixed component equation. The resulting integer polynomial in A,B has bounded degree and coefficients `O((1+H)^c)` for some fixed c, since `K,F,G≤H`. If it does not vanish identically on (8), its resultant in B with (8) is nonzero by irreducibility. The determinant formula gives coefficients polynomially bounded in H again. A common point gives a root A, so `|A|` is bounded by a fixed power of `1+H` by the elementary polynomial root bound. Likewise for B. This contradicts §7.1 at unbounded H. At bounded H there are only finitely many parameter triples, and isolated intersections on their conics give finitely many exceptions. This proves saturation. A curve contains only finitely many distinct whole conics. For a curve given only in `(A,B,k,l)`, take its graph with the three rational functions on `ABkl≠0`, then the Zariski closure; its dimension is at most one.
+
+## 8. Why even a single specialization rules out a polynomial family
+
+In fact replace the affine line by a smooth irreducible affine curve over ℂ with just **one geometric point missing** from its smooth projective completion. Suppose the seven coordinates are regular functions satisfying the identities and their values at one point are admissible. Use degree = pole order at the missing point, nonnegative for each nonzero regular function; degree zero forces a constant. All functions below are nonzero where required: the specialization and (9) ensure `A_j,B_j,N_j` are nonzero as functions for **every** j. In (9), F and G divide `N_j` as regular functions, so `T|N_j²`.
+
+Suppose `d=deg H>0`, put `a_j=deg A_j,b_j=deg B_j`. By (9), `d+a_j+b_j≤2 max(a_j,b_j)`. Orient the initial pair with `a₀>b₀`. Whenever `a_j>b_j`, one has `a_j≥b_j+d`, and
+
+    A_j B_{j+1}=p² B_j²−p^{4j} T,
+    b_{j+1}≤max(2 b_j,deg T)−a_j ≤ max(b_j−d,−b_j),
+
+since `deg T≤d`. Thus for `b_j>0` we have `b_{j+1}<b_j=a_{j+1}`; at `b_j=0` the next degrees are both zero, impossible by the first inequality. This strict descent is a contradiction. So H, hence K,F,G, are constant. The left hand quadratic of (8) factors over ℂ into two independent linear forms with nonzero constant product; both must be constant, finishing the proof. A polynomial parametrization in several variables restricts to each line through the admissible specialization, so it too is constant.
+
+This is about the identities holding on the parameter space, **not** only along an unknown sparse subset. Nor can one simply use this proof with two missing points. On a punctured line with parameter Z one may replace A by `ZA` and K by `K/Z`, recomputing F,G with fixed k,l. This passes through any given point and need not have constant H, though the K denominator precludes an infinite integral output from positive integer Z.
+
+## 9. Return to ordinary height on the same fibre
+
+In part 2 of C we have bounded H by part 1, including the case of only finitely many different labelled tuples. Thus `k/l=G/F→1` gives `F=G` eventually. On an infinite constant-parameter subsequence of actual pairs apply CONTACT §11.2 with `μ=p,ν=1`, multiplier k and its parameter `H/4`. Its explicit cutoff (20) is eventually met. That argument produces `K=4eu`, `k₀=(2e+1)/p` integral and positive rational labels `R/t,S/t` of common reduced denominator t, with
+
+    (R+S)/t=F k₀,      (R/t)(S/t)=(e+1)/u,     h | 2u/t².
+
+Consequently `K(R/t)(S/t)=p² k₀²−1`. This is a point of the **same conic** (8). With infinitely many distinct labels one can select the subsequence on a whole fibre contained in the algebraic restrictions. The extraction can also be tested just from that fibre: enumerate `e|K/4`, require `p|2e+1`, solve the rational sum-product quadratic above, and check the denominator condition. With `v=2u/(ht²)` and `j=tF` the integer denominators are `v j S,v j R,p v R S` by `h v R S=p k₀+1`. This proves C. No conclusion that the large labels themselves pay.
+
+**Screens.** F1, F3, F4 as in §0: prime normalization, no composite or restricted-line assertion. F2 is particularly relevant to part 2. B at 131 is even a constant source but lacks convergence of the multipliers; A at 241 need not have all the marks, and for fixed q and increasing F it cannot stay on any one curve. These results do not convert the construction of A into ordinary ES.

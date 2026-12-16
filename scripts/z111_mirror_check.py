@@ -79,4 +79,11 @@ for r in range(2, 212):
 assert support == [2, 43, 151] and M & -M == L
 assert marks(p, k, k, M, modulus)
 assert prime(227) and a * b % 227 == 0 and 227 % 4 == 3
+# Propagate the large integer pair back to its specified terminal data by §7.
+x, y = A, B
+H = 4 * u * q * F**2
+for j in range(i):
+    assert x > y > 0
+    x, y = p * p * y, (H - 2 * p * p) * y - p * p * x
+assert (x, y) == (F + 1, -1)
 print('MIRROR controls OK; bits of A,B,k:', *(x.bit_length() for x in (A, B, k)))
