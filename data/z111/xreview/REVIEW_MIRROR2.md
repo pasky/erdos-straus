@@ -5,7 +5,8 @@ Scope requested: MIRROR §19 Theorem F, including the §11 small-quotient lemma 
 moving-coefficient torus gcd argument of §19.2, the precise application to z110 CONTACT, and the §0 wording of F.
 **Not reviewed:** Results A–E, §§1–9, §§12–18 (except the single §18 sentence citing §19), the §6 script.
 
-Author pins covered: `3aac1f276099faad44d965419d4145e8487a92cd` (stable pin 7). Final coverage: see §5.
+Author pins covered: `3aac1f276099faad44d965419d4145e8487a92cd` (stable pin 7) and `17d090cbc5a937eafaf7ffedbe016fe9939ed092`
+(final pin 8, full diff vs pin 7 read). Final coverage: see §5.
 
 ## 1. Verdict (at 3aac1f27)
 
@@ -13,6 +14,14 @@ Author pins covered: `3aac1f276099faad44d965419d4145e8487a92cd` (stable pin 7). 
 No mathematical error found. Label "PROVED rel. number-field Subspace Theorem" is appropriate once the classical
 real-quadratic unit theorem and the exact CONTACT hypotheses are named (R2-a). Triage BARRIER-SCOPED is correct: F
 restricts one kind of source on one branch; it supplies nothing and says nothing about ordinary ES.
+
+**Update at pin 8 `17d090cb…`: ACCEPT.** R2-a…R2-d all addressed: §0 F now lists `μ=p, L→∞`, equal ratios, `k/l→1`,
+both (18), `hAB∤1+pk`, "divisor of `ABkl`", and the classical quadratic unit theorem; §19 states unbounded-index `Φ_m(p^a)`
+is not covered in general; the replaced coordinate in (14) has nonzero Q-coefficient; Review line cites this report.
+New sentence "sparse exceptions such as powers of two for m still work" checked: `Φ_{2^s}(p^a)=p^{a2^{s−1}}+1` is a
+two-term sum, so a bounded product of such is of form (13). New §18 "Unpromoted lead for §19" (sparse multiple
+`p^{am}−1` for `m/φ(m)` bounded) is correctly labelled as a lead with no claim; it is **not** covered by F or this
+review. No theorem change; `git diff --check 0421c518..17d090cb` clean.
 
 ## 2. What was checked (independent re-derivation, not deference)
 
@@ -88,3 +97,5 @@ author script used.
 ## 5. Coverage log
 
 * 03:16 UTC first feedback in `D/MIRROR2.review` on pin 7 `3aac1f27…`.
+* 03:18 UTC report `3f4df255…` (pin 7: ACCEPT math, R2-a…d requested).
+* 03:28 UTC pin 8 `17d090cb…` covered (diff vs pin 7): R2-a…d resolved, ACCEPT.
