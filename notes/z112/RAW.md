@@ -3,7 +3,7 @@
 ## §0
 
 Result: At each prime p ≡ 1 mod 4, all p-unit Type II root labels (1) lie in one component under positive moves retaining x or Y; in particular a single split launch suffices to reach *any existing* paid label.
-Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap); Assessment on the missing descent.
+Label: PROVED (relative to the classical inputs in §§2,5–7, including spin strong approximation and the congruence spectral gap; §§8–10 elementary); Assessment on the missing descent.
 Scope: Ordinary primes, unrestricted-height auxiliary labels for Type II at numerator four. Here p-unit means p∤x; intermediates need not be p-unit. No existence of a paid label (`h=1`) follows from connectedness. No proof or disproof of ordinary ES.
 Review: internal hostile Astra, data/z112/xreview/REVIEW_RAW.md, same model, cross-lab review owed.
 Triage: NULL
@@ -230,3 +230,110 @@ The reviewer's adversarial return `p=33049, (a,b,α,β)=(5,7,4,15)` has `d=1658,
 There is an alternative return: even allowing larger a,b than the ceilings, `s=p` is exactly `abj=ad+bn`, giving `(ad,bn,pdn)` directly. At fixed d,n this asks for a positive `aj−n|dn`, since the complementary divisor is automatically `−d mod j`. **At the ceilings it cannot supply a hard-prime hit** (reviewer's observation): `k,ℓ<3p` and if `a≥2` then `k<4d≤p/(a−1)`; likewise for b. Hence `kℓ=p²+4ab` requires one of a,b to be 1, say b, and `a≤3`. Now `k|p²+4a` forces `(−a/k)=1`, contrary to `k≡−p mod 4a` and `(a/p)=1`. At larger lifts the exact divisor is not forced.
 
 **Gap.** Neither a return with a paid normalized entry nor the unrestricted alternative is established at a prescribed prime. All of §8 is elementary. The parity `4dn=pj+1` and `4W−1` test do not demand divisibility by eight (F2), the inverse system is prime-only (F3), and neither the star nor a single level or split is predicted universally (F4). The finite examples test formulas, not densities.
+
+## 9. Two complementary Pell descents
+
+I now look for an unbounded auxiliary label that **forces** payment somewhere on its orbit. Mere reachability under §5 is not sufficient. There is a subgraph on which one can settle this question exactly from two bounded minima, with a sufficient test depending only on the levels. No general supply of a successful orbit is known.
+
+Use a label (1), with `p∤e`. Impose
+
+```
+  m=(b+f)/h ∈ ℕ,       N=e m²>1,        R=N−1,      Δ=(p−1)²+4Np.
+```
+
+This m uses `b+f`, **not** `b+pf`; compare the root-linked exchange of [z84 CAP_TO_ZERO §1](../z84/CAP_TO_ZERO.md) with its different pair of integral coordinates. All paid labels satisfy the integral m test, and at payment `m≥2`. A general root label need not pass it. Unnormalize to the `t=1` data
+
+```
+   B=bt,  F=ft,  H=ht,        B+F=mH,       4eBF=pF+B+H².              (7)
+```
+
+Normalize by taking `t=gcd(B,H)=gcd(F,H)`; then `gcd(h,bf)=1`. We test the entire orbit of the two reflections
+
+```
+  at B:   H′=m k−H,    F′=mH′−B,       k=4eB−p;
+  at F:   H′=m A−H,    B′=mH′−F,       A=4eF−1.
+```
+
+These are x- and Y-moves in the graph. The products `H H′` are respectively `B(k+1)` and `F(A+p)` by (7), so the new roots are positive. The changed coordinate is positive by `kF′=B+H′²` or `AB′=pF+H′²`; the identities follow by the quadratic root exchange. The sum of both neighboring H-values is `(4N−2)H−m(p+1)`. It would be wrong to test only the minimum of this **unnormalized** affine recurrence. At a vertex the third denominator is
+
+```
+   peBF/H² = pebf/h²,
+```
+
+integral iff `h²|e` by primitivity and `p∤e`. In that case replace `(e,t,h)` by `(e/h²,t h²,1)` to pay. This is a test of these particular rational triples, not of all other resplittings at their x or Y.
+
+**Paired theorem.** On the bi-infinite walk alternating the reflections, normalize at every vertex. Each parity separately has a constant positive integer
+
+```
+   C=4ebf−h²=R h²−e(f−b)²,       C t=pf+b.                           (8)
+```
+
+Write C for the starting parity, C* for the other. The primitive heights of each parity satisfy the homogeneous recurrence with neighboring sum `(4N−2)h`. At the starting label let
+
+```
+   z=(k+1)/h,     g=gcd(t,z);        C C* g²=Δ.                       (9)
+```
+
+Here z is integral. Both parities have global positive minima, denoted by `h₀,h*₀` without requiring uniqueness. At a minimizing vertex on the first parity,
+
+```
+   h₀ ≤ 2em min(b,f),    h₀² ≤ N C/R,    2 R h₀ min(b,f) ≤ m C.       (10)
+```
+
+Likewise for the other parity, and `g h₀ h*₀` is the minimum over the whole walk of the two numbers `k+1, A+p`. A payment of the indicated triples somewhere on the walk is equivalent to `h₀²|e` or `(h*₀)²|e`. In particular for an odd prime e the following condition on **either** D=C or D=C* suffices for an actual integral solution, from a launch of arbitrary height:
+
+```
+   D ≡ −1 mod 4e,              N D < R (2e−1)².                       (11)
+```
+
+**Proof.** From (1) and `b+f=m h` we have `h|k+1` by `kf=b+t h²` and primitivity, and similarly `h|A+p`. Put `w=(A+p)/h`. Direct substitution in (8) gives
+
+```
+    C z=4em b+(p−1)h,   C w=4em p f−(p−1)h,
+    z+w=4em t,          z w−4e t²=Δ/C.
+```
+
+For the last identity expand the product after multiplying by C² and subtract `4e(pf+b)²`; use `b+f=m h` and `4ebf−h²=C`. Thus C divides Δ. The first step retaining B gives `H′=b z, F′=b(mz−t)`; normalizing gives the starred data
+
+```
+    b*=t/g,   f*=(m z−t)/g,   h*=z/g,   t*=b g.
+```
+
+Consequently `g² C*=4et(m z−t)−z²=z w−4et²`, proving (9).
+
+Follow with the step retaining F′. Its normalized data are
+
+```
+   h₊=4em b−h,     f₊=b,     b₊=m h₊−b,     t₊=m z−t.                (12)
+```
+
+Indeed `h t₊=m+b z` by `f z=m+t h`, so the second H-value is `m(4eF′−1)−b z=h₊ t₊`; normalization follows from `(b,h₊)=1`. Substitution preserves `4ebf−h²`. Backwards the other two-step height is `h₋=4em f−h` (invert (12)). This proves the recurrence and constancy on each parity, with the time direction reversed when starting at a starred vertex. Index the starting parity by i so (12) advances i by one. Then
+
+```
+   z_i+z_{i−1}=4em t_i,       t_i+t_{i+1}=m z_i,
+   C z_i=p h_i+h_{i+1}.
+```
+
+For example `z_{i−1}=w_i` by the displayed formulas for Cz and Cw. Thus g is constant, and the starred heights between i and `i+1` are `z_i/g`.
+
+The positive integer sequences are strictly convex by their recurrence, so downhill steps reach a global minimum (a pair of equal adjacent minima is allowed). If `h_i=h₀`, the minimum of `p h_j+h_{j+1}` over j is at `i−1` or i by monotonicity on either side. Since `k_i+1=h_i z_i, A_i+p=h_i z_{i−1}`, and each intermediate vertex shares one of these two numbers with each neighbor, this proves the product assertion. The first inequality of (10) is the local minimum test from (12); it gives `|f−b|≤R h₀/(em)` and hence the second by (8). For the third put `r=min(b,f)`. Then `2r/m≤h₀≤2em r`, and the concave function `4em r−4e r²/h−h=C/h` at these fixed r,m,e has the value `2Rr/m` at both endpoints.
+
+Each step within a parity negates the primitive height modulo `4em`. A positive height with square dividing e is at most `√e<2em`, so no smaller positive height in its signed residue classes is possible. Thus a paying height is necessarily the parity minimum. Finally (11) forces the corresponding minimum to be odd and equal to ±1 modulo e, and strictly below `2e−1`, hence 1. ∎
+
+## 10. Actual exit and failed forcing
+
+For an explicit check, at `p=3361` take `e=29,m=11` and the unnormalized launch in the first row. The subsequent rows are reflections from (7), with the primitive h and the factor t of (8) on the right.
+
+```
+       B            F            H       h       t
+   210360   2951785544    268363264   19136   14024
+   210360           15        19125    1275      15
+       29           15            4       4       1
+       29          290           29       1      29
+```
+
+Here `C=50444, C*=1159, g=1`; the complementary level satisfies (11). The last step **increases** H from 4 to 29 and pays at `(841,8410p,290p)`. This path was constructed in reverse from a known hit; it checks the paired descent, not its supply. In particular e need not be a square, and neither first-row slot could itself be an integral Type II slot in this orientation: `x≤p/2` and `Y≤x+x²` at a paid label by the two residual denominators and the divisor split.
+
+Neither integrality of m nor even the first congruence in (11) suffices on this orbit test. The reviewer's input `p=1129, e=m=3, (b,f,h,t)=(11,4,5,9)` has `C=503≡−1 mod 12, g=3`; the adjacent normalized tuple `(3,9,4,33)` has `C*=308`. Both heights meet the first inequality of (10), hence are the two minima by the neighbor formulas; neither pays. This is not a failure of ES at 1129.
+
+The missing step is to force an orbit satisfying a paid minimum criterion, not merely a large input for the affine recurrence. In particular `m` integral on a primitive launch is equivalent to `h|k+1` (use `k f=b+t h²`, `(k,h)=1` by `(b,h)=1`). Thus the launch itself still ties a root of `−b/t mod k` to a divisor of `k+1` when t is a unit. The inverse levels and both parity minima depend on this same launch. No inference from local solvability of a Pell equation is made. The checks are by the displayed integer substitutions; F1–F4 are as in §4 with the same Type II target.
