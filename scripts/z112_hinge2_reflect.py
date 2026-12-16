@@ -1,0 +1,60 @@
+"""Exact replay of the finite reflections in notes/z112/HINGE2.md."""
+
+from fractions import Fraction
+from math import gcd, isqrt
+
+
+def prime(p):
+    return p >= 2 and all(p % d for d in range(2, isqrt(p) + 1))
+
+
+def check(p, h, M, F, e, u, s, b, bp):
+    assert prime(p) and p % 8 == 1 and M >= 2 and M % 2 == 0
+    H = e * u * F**2
+    d, rem = divmod(H - 1, s)
+    assert not rem and u * d * bp**2 - e * s * b**2 == p
+    a, ap = F * u * bp + s * b, d * bp + F * e * b
+    A, B = a * ap, b * bp
+    k = e * a * b + u * ap * bp
+    assert A > B and gcd(A, B) == gcd(p, A * B * k * (A+B)) == 1
+    assert k > p and F*k == A + B
+    n = h * A * B
+    assert (pow(p, M+1, n) + k) % n == (k * pow(p, M-1, n) + 1) % n == 0
+    assert (p+k) % n and (p*k+1) % n
+    assert pow(p, M, a*b) == (-1) % (a*b)
+    assert pow(H-1, (p-1)//2, p) == p-1
+    print('p,k,a,ap,b,bp,D:', p, k, a, ap, b, bp, H-1)
+    return k, n
+
+
+def replay():
+    # One step out from (x,1); the whole support is tested by modular powers.
+    p, e, u, F, x = 381975699289, 311, 99, 3, 118
+    M = 139715914766827651363887161532896100
+    H = e*u*F**2
+    d = H-1
+    bp, b = (2*H-1)*x + 2*F*e, 2*F*u*d*x + 2*H-1
+    assert b > 1 and b*b % d == 1
+    k, n = check(p, 4, M, F, e, u, 1, b, bp)
+    assert p % 840 == 289 and M % 8 == 4
+    assert (pow(p, M+1, 2*n) + k) % (2*n) or (k * pow(p, M-1, 2*n) + 1) % (2*n)
+    g, T = u*x*x, u*F**2
+    assert p == d*g-e and g % 8 == 4
+    den = (d*g//4, p*T*g//4, p*T*d*g//4)
+    assert sum(Fraction(1, z) for z in den) == Fraction(4, p)
+    print('4/p denominators:', *den)
+    # Small h=4 example and numerator-eight control.
+    check(193, 4, 14, 2, 13, 2, 1, 1, 1)
+    check(241, 8, 66, 2, 31, 4, 5, 1, 1)
+    assert all(496 % r or (241+r) % 495 for r in range(1, 497))
+    # Direct failures: order denominators X <= Y <= Z and solve for Z.
+    for p in (131, 241):
+        for X in range(p//8 + 1, 3*p//8 + 1):
+            v = 8*X - p
+            for Y in range(max(X, p*X//v + 1), 2*p*X//v + 1):
+                assert p*X*Y % (v*Y - p*X)
+    print('controls OK')
+
+
+if __name__ == '__main__':
+    replay()
