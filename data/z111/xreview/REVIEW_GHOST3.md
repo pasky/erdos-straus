@@ -18,10 +18,16 @@ only their use is checked. §13.1–13.2 and §15 were read for shared inputs on
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | C1–C7, C9, C10 closed, new text checked; **ACCEPT** for the assigned passages |
 | main | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | §§8–12 and §§16–17 byte-identical to R5a; **ACCEPT** carried |
 | main′ | `fa0f5710d5d817259ff666ce82740f4f50361bcd` | §§1–17 byte-identical to 579f2e656 except the §0 label line; **ACCEPT** carried |
-| lead pin | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | only §7 changed (G10 lead, AXIS pointer); §§8–17 byte-identical; **ACCEPT** carried |
+| **final** (`GHOST.done`) | `fb0006bbcb3179caeffc7ea1675966a129fcbb49` | only §7 changed vs fa0f5710d (G10 lead, AXIS pointer); §§8–12, §§16–17 byte-identical to R5a; **ACCEPT**, no open request |
 
 Earlier pins (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately; §§8–12 and
 §§16–17 were read in their R4 form and then by delta.
+
+**Final verdict (author SHA `fb0006bbcb3179caeffc7ea1675966a129fcbb49`): ACCEPT for §§8–12 and §§16–17.** As far as
+these passages go it is safe to promote model 3 with the label "PROVED rel. named inputs, internal review"; promotion
+also needs §§1–5 (lemma proofs), §13 and §15 from the reports that cover them. Outstanding issues from this report:
+none. Not covered: models 4–5, §29's Farey paragraph, the §7 G10 addendum, and items N1, N2, N4–N6 below. Details and
+limitations are in the final entry of the log.
 
 Coverage type: independent re-derivation by hand of each listed step (no shared engine; the proof is noncomputational).
 One numerical replay of a shared input (local Hilbert symbols, below) — a sanity test, not a proof.
@@ -217,3 +223,27 @@ because `n | l!`; r does not depend on n. What I did **not** check and what the 
 supplied-unit PW used at `d=2H²` (window ratio = the supplied unit, integrality of the returned pair) and that it is
 available in "a U end extension" for an infinite scalar H; (ii) the constant-window step for the n-th root at `d=2`;
 (iii) transfer of strong divisibility of the scalar ordinates to negative/signed indices. No effect on models 1–5.
+
+## 03:29 UTC — FINAL (after GHOST.done), final author SHA fb0006bbcb3179caeffc7ea1675966a129fcbb49
+`GHOST.done` names fb0006bbc; solver worktree HEAD is the same commit, clean. Scoped diff since 0421c518 is
+`notes/z111/GHOST.md` only; `git diff --check` clean. Direct byte comparison fb0006bbc vs R5a: §§8–12 identical,
+§§16–17 identical (the text I accepted at 02:51).
+
+**Final verdict, assigned passages (§§8–12, §§16–17; models 2 and 3 invariant maintenance): ACCEPT. No open request.**
+* *Is it safe to promote model 3 as far as these passages go?* **Yes** — I found no gap in the uniform jets, the
+  separated-pullback/protection/no-mixing bookkeeping, the Galois-orbit (3), the `k_p`-marks, the §11 frame/cover
+  transition or the §13 diagonal as it feeds §§9.1/11, and the §17 DL⁺ construction, using only the named ordinary inputs
+  and the statements of §§1–7. The label must stay "PROVED rel. named inputs, internal review".
+* *What this does not cover* (promotion of model 3 also needs these from the reports that own them): proofs of §1.2,
+  §2.1, §4.3 (I assumed them; I did re-trace §2.1's finiteness argument and (1) while checking their use, and found no
+  problem, but did not audit §1.2's Kempf step); §13.1–13.2 beyond the `H²(Wbar)` generation statement and the local
+  symbols; the decoder ES ⇒ (G); §15's U-theorem status of DL⁺; §14/§17 "elliptic window fails" (the "not U" sentence);
+  real-closed transfer of the semialgebraic path statements (N1–N6, with N3 now checked: the dovetailed request classes —
+  pairs, floors, (Sep), (3a), (4), protection, Gram — match the clauses of the theorem).
+* Models 4 and 5, the §29 Farey/`Th(n)` paragraph and the §7 G10 addendum: **not reviewed** (light read of G10 only).
+* Coverage type: hand re-derivation, single reviewer, ~70 minutes on a dense text; one numerical sanity replay
+  (`RGHOST3-scratch/hilb.py`, not in the repo, not a proof). No same-engine dependence. Residual risk is that of any
+  unrefereed long argument; nothing here is external review.
+* Leads inventory (`GHOST.leads` G1–G10 incl. the 03:15 addendum): all present in §6/§7 or §§15–29 of the final note;
+  I found no lead relevant to §§8–12,16–17 that is missing, and no missed result in my scope.
+* `GHOST.done` describes this report correctly ("accepts assigned §§8–12 and §§16–17; model 1 assumed; §§13,15 outside").
