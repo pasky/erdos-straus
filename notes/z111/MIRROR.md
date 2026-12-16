@@ -3,7 +3,8 @@
 Result: At every prime `p≡1 (8)` there are equal-multiplier reflected conics with the prescribed deep dyadic signatures and **both actual marks at every preselected finite set of primes**; this still works at `8/241`. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
 Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
-Scope: A supplies one conic simultaneously meeting all selected tests, NOT a pair meeting the marks at all prime factors of its labels. B is not an equal-multiplier construction. C is a restriction on exact constructions, not a supply of them. No proof or disproof of ordinary ES.
+Result D: Even allowing independent exponents, bounded sums of rational S-units for both labels force bounded labels. Over a fixed number field, the exact dividing line for such constructions is bounded H (allowing the field and S to be chosen once). Label: PROVED rel. number-field Subspace Theorem and classical quadratic units.
+Scope: A supplies one conic simultaneously meeting all selected tests, NOT a pair meeting the marks at all prime factors of its labels. B is not an equal-multiplier construction. C and D restrict exact constructions; they do not supply them. No proof or disproof of ordinary ES.
 Review: cross-model report `data/z111/xreview/REVIEW_MIRROR.md` (coverage per report).
 Triage: METHOD-CX
 STATUS delta: none
@@ -232,3 +233,83 @@ In part 2 of C we have bounded H by part 1, including the case of only finitely 
 Consequently `K(R/t)(S/t)=p² k₀²−1`. This is a point of the **same conic** (8). With infinitely many distinct labels one can select the subsequence on a whole fibre contained in the algebraic restrictions. The extraction can also be tested just from that fibre: enumerate `e|K/4`, require `p|2e+1`, solve the rational sum-product quadratic above, and check the denominator condition. With `v=2u/(ht²)` and `j=tF` the integer denominators are `v j S,v j R,p v R S` by `h v R S=p k₀+1`. This proves C. No conclusion that the large labels themselves pay.
 
 **Screens.** F1, F3, F4 as in §0: prime normalization, no composite or restricted-line assertion. F2 is particularly relevant to part 2. B at 131 is even a constant source but lacks convergence of the multipliers; A at 241 need not have all the marks, and for fixed q and increasing F it cannot stay on any one curve. These results do not convert the construction of A into ordinary ES.
+
+## 10. Independent exponents: a two-scale rigidity theorem
+
+Even finitely many unrelated powers can fill a set of high algebraic dimension. So Theorem C alone need not apply to a source using them. Here is what happens on such a source. The height is absolute logarithmic Weil height, with absolute values normalized for the product formula. In §§10–13 write S for a fixed finite set of places of a number field J, containing the archimedean places; an S-unit has absolute value one outside S. The number of terms in a bounded sum is bounded, **not** their exponents or heights. Fix p as before.
+
+**Theorem D.** Take any family of admissible tuples of §7.
+
+* A,B can both be written as bounded sums of **rational** S-units for some fixed S if and only if the labels are bounded.
+* A,B can both be written as bounded sums of S-units for **some fixed number field** J and fixed S if and only if H is bounded. In the reverse direction two terms per label suffice, over a compositum of real quadratic fields.
+* The forward implications are stable under small coefficient errors, as follows. In the rational assertion no sequence with `X=log max(A,B)→∞` can have both representations even when each summand is multiplied by a varying nonzero rational of height `o(X)`. In the field assertion no sequence with `Y=log H→∞` can have both representations even with individual varying nonzero coefficients in J of height `o(Y)`.
+
+Thus on a sequence of actual reflected pairs as in C.2, but replacing the algebraic-curve assumption by bounded sums as in D, `E(h,p)` follows. Over ℚ the marks must eventually specialize at p **on the very same labels**: k,l are bounded and hence eventually equal, `p^{2M}≡1 mod hAB` by (1), and the dyadic part of each of the finitely many possible orders of p is eventually at most L. Hence `p^M≡1` on that modulus. This applies, for instance, to any fixed bound on the number of terms in signed expansions in powers of p. Over a number field we get bounded H and §9, not necessarily specialization on the large labels. As in C, this use of D needs no prior shape estimate. The two results concern the labels themselves, **not just their ratio** or divisors of sparse numbers.
+
+### 10.1 Two units and the exclusion of rational splitting
+
+Assume `A>B` by ordering. With ρ as in §7.1, let
+
+    U=(B−ρ A)/(ρ B−A).
+
+We have
+
+    ρ+1/ρ=H/p²−2,            U+1/U=2+(H−4p²)kl.                   (10)
+
+Indeed `(B−ρ A)(ρ B−A)=ρ T/p²`, and `(U−1)²/U` gives the second identity. Thus ρ is a unit away from p and U is an algebraic integer unit. Here ρ is irrational. Otherwise `H(H−4p²)` would be square. Write `H=z a², H−4p²=z b²` with the same squarefree z. Since `p∤H`, `z|4`; and `4|H` makes both a and b even. Then `z((a/2)²−(b/2)²)=p²` gives `z=1, H=(p²+1)²`. But (8) becomes
+
+    (p² A−B)(A−p² B)=T≤(p²+1)²/4.
+
+Positivity forces `A≥p² B+1`, making the first factor alone too large.
+
+When H is bounded there are finitely many choices of ρ and T. Outside a fixed S the factors of `(B−ρ A)(B−A/ρ)=T/p²` are integral with unit product. They are therefore S-units. Solving these two linear expressions gives A,B as sums of two S-units after enlarging S by the fixed coefficients' primes. Include also the bounded case `A=B`. This proves the nontrivial reverse implication.
+
+## 11. Passing from small-coefficient sums to identities
+
+We give the argument since the two height scales are different and the field is fixed. For nonzero `x∈J` write `e_S(x)=Σ_{v∉S}|log |x|_v|`. On a sequence of scales `Z→∞` call x small if `ht(x)=o(Z)`, and almost a unit if `e_S(x)=o(Z)`. Products, quotients and fixed powers preserve each property. A bounded sum of almost units need not be almost a unit, but its **denominator** outside S has weight `o(Z)`, by the ultrametric inequality. A small coefficient times an S-unit is almost a unit.
+
+**Lemma.** In a nondegenerate zero sum of a fixed number r of almost units all pairwise ratios are small. Nondegenerate means no nonempty proper zero subsum at each index.
+
+**Proof.** Induct from `r=2`. If the result fails, pass to a subsequence where the projective log height h of the terms is `≫Z`, since h bounds the height of every ratio. Use the first `r−1` terms as vector and the r linear forms given by the coordinate forms and minus their sum. At each place of S omit a form of maximal absolute value; fix the choices on a subsequence. The remaining forms at each place are independent. The product of their absolute values over S is at most
+
+    exp(−h+o(Z)).
+
+Indeed for each term its product over S is `exp(o(Z))` by the product formula. The product of the omitted maxima is `exp(h+o(Z))` by the outside-S bound. Also the log height of the vector is `h+O(1)` and its product of local sup norms over S has log `h+o(Z)`, since the last term is minus the sum of the others. After dividing each form value by the local sup norm, this is the number-field Subspace Theorem inequality with exponent `r−1+1/2` for all large indices. Thus there is a fixed additional linear relation on the first `r−1` terms along an infinite subsequence.
+
+Take a fixed minimal vanishing subsum of this relation on a further subsequence. Induction, absorbing its fixed coefficients, gives two original terms with small ratio. Replace them by their nonzero sum, which is an almost unit since it is one term times one plus a small ratio. The shorter original relation is still nondegenerate. A second use of induction makes all original ratios small, contradicting `h≫Z`. This proves the lemma.
+
+**Laurent consequence.** Given a fixed list of almost units on this sequence, pass to a subsequence so that the height divided by Z of every integer-exponent monomial has a limit in `[0,∞]` (countable diagonal selection). The exponent vectors yielding small monomials form a saturated subgroup of the free abelian exponent lattice by the height rules, in particular `ht(x^n)=|n|ht(x)`. In its free quotient choose a basis and lift the basis by monomials `g₁,…,g_d`. Each original entry is then a small scalar times a fixed Laurent monomial in the g's. Use the corresponding formal variables instead, keeping the small scalars at their actual values.
+
+Any fixed Laurent relation with small coefficients true on the sequence is now an identity in the formal variables for all sufficiently late indices. Indeed, otherwise collect by exponent and choose an infinite subsequence with the same nonempty support of nonzero coefficients. These coefficients are still small by the usual sum bound on height. A minimal zero subsum at evaluation, with fixed indices on a further subsequence, would make two different exponent monomials have small ratio by the lemma. This contradicts the choice of quotient and limits. This argument needs neither uniform Subspace Theorem constants nor an upper bound on the heights of the g's.
+
+## 12. The two scales force different things
+
+Suppose either forbidden sequence of D exists, again with `A>B`. By §7.1, `Y=o(X)` whether H stays bounded or tends to infinity (one can pass to one of these alternatives). In the field assertion `Y→∞` is assumed. The numbers H and T are small at scale X. Fix the two sum lengths on a subsequence.
+
+**First, at scale X.** Use the Laurent consequence on all summands of A,B. In the formal variables (8) holds identically, with scalar H,T. At least one of the Laurent polynomials for A,B is nonconstant at all sufficiently late indices, since any constant coefficients have height `o(X)`. Factor (8) over `J(ρ)`:
+
+    (B−ρ A)(B−A/ρ)=T/p².
+
+The two factors must be monomials times scalars, with opposite exponent vectors. If `ρ∉J`, conjugation fixing J exchanges the factors but keeps every exponent unchanged. Both exponents would be zero, impossible. Thus `ρ∈J` eventually. This already contradicts §10.1 for `J=ℚ`.
+
+**Second, at scale Y.** In the remaining case ρ and U now lie in the same fixed field J. Enlarge S by the places over `2p`. Both are S-units. By (10), `ht(ρ)≍Y` and `ht(U)≍X`, using `kl=N²/T` and `Y=o(X)`. Repeat the Laurent construction at the smaller scale Y including ρ and U in the list. We do **not** assume H or T small at this scale. The exponent vectors for ρ and U are linearly independent: a nonzero U exponent dominates any fixed power of ρ in height, and no nonzero fixed power of ρ is small. We have the formal identity
+
+    (U−ρ) A=(ρ U−1) B.
+
+In particular `ρ−1` divides `A−B` in the Laurent ring. To see it, change the integer basis so that ρ is a small nonzero scalar times `Z₁^a` with `a≥1`. On each root of `ρ=1` the monomial U still depends on another variable, so `(U−1)(A−B)=0` there forces `A−B=0`. The roots are distinct. The quotient has bounded support and small coefficients: clear the fixed negative powers of `Z₁` and use univariate division, with fixed degree and small leading coefficient and inverse, then restore the powers. Thus upon evaluation
+
+    A−B=(ρ−1)W,
+
+where W is a bounded sum of almost units at scale Y. Now use
+
+    T = p²(A−B)²−(H−4p²)AB = p²(ρ−1)²(W²−AB/ρ).
+
+At every place outside S where `ρ−1` has positive order, `H=p²(ρ+1)²/ρ` is a unit and hence so is T since `T|H`. The positive log valuation weight there of `ρ−1` is therefore at most half the denominator weight of the last parenthesis, which is `o(Y)`. Outside S there is no denominator of `ρ−1`. Thus `ρ−1` is an almost unit at scale Y. The nondegenerate relation `1+(ρ−1)−ρ=0` contradicts the lemma since `ht(ρ)≍Y`. This proves D.
+
+## 13. Why the distinction between fields matters
+
+The unbounded algebraic-unit case on a fixed fibre is not vacuous. From **any** admissible point with `A>B`, keep its K,F,G and any fixed integer modulus. The real quadratic unit theorem gives a norm-one unit ε greater than one at the embedding where `ρ>1`. After a positive power, multiplication preserves the lattice `ℤ+ρℤ` in both directions and acts trivially on it modulo the chosen modulus times `pFG`. Indeed the lattice is commensurable with the ring of integers; take the unit equal to 1 modulo a sufficiently divisible ordinary integer there, using the finite unit group of the quotient.
+
+Multiply `B−ρ A` by arbitrarily large positive powers of that unit, and read the new B,A in this lattice basis. The chosen value tends to `−∞` and its conjugate to zero from below, as `A>ρ B`. Hence both new coordinates are positive and tend to infinity. The action has integral determinant one and preserves the congruences, so primitivity, p-units, divisibilities by F,G and the norm (8) persist. This gives infinitely many admissible points, even keeping `k,l` modulo the prescribed modulus. For example `p=17,h=4,A=6,B=1,k=l=7,K=2360,F=G=1` starts such an orbit. This does **not** preserve marks at the new prime powers of the labels.
+
+**Screens and gap.** F1–F4 as for C. At `8/131` B still evades agreement of the multipliers. At `8/241`, A with q fixed and F growing cannot have both labels produced by bounded sums of units in any fixed number field, despite satisfying the selected local tests. D rules out a short additive recipe for such conics, not arbitrary integer divisors, variable fields or arbitrary ratios of sparse sums. It supplies no all-factor match.
