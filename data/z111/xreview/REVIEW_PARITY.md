@@ -101,7 +101,7 @@ range since base. E1–E4 of round 1 are resolved (Result wording; compatibility
 * **Residue (optional).** The literal list of transferred guards in §1 still displays two sentences, not the third.
   E5 (generalisation off primes) and E6 (triage wording) are left to the author/director.
 
-## Round 3 — pin 3 `c910a6af1d67d62698c73cf5d6a1e0ca50cac6ef` (01:36–01:47 UTC)
+## Round 3 — pin 3 `c910a6af1d67d62698c73cf5d6a1e0ca50cac6ef` (01:36–01:40 UTC)
 
 **Verdict: ACCEPT.** Delta `15c542041..c910a6af1`: one file, +51/−3 (Result/STATUS-delta wording, third displayed
 search in §1, new §7); `git diff --check` clean on the scoped range since base. §§2–6 unchanged.
