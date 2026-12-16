@@ -1,10 +1,10 @@
-# Reflection with a large odd prime in the delay, and moving quadratic fields
+# Reflected pairs: individual simple primes via spectral jets, moving fields and direct descent
 
 ## §0
 
-Result: An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
+Result: The EMW spectral inequality would put over 20% simple log mass on **each** large label and on **each** of the four sign columns separately in the equal-multiplier case, without (V). An actual equal-multiplier pair can be shortened across an odd prime factor of the delay under a split-cofactor bound, giving an ordinary solution at delay `2r` in the range of §2. Separately, even for escaping shapes and unequal multipliers, a large common factor with a bounded polynomial in rational numbers of small radical is excluded under (V). Thus the logarithmic label height is sublinear in the delay at fixed p, with **no** shape or multiplier matching in that size bound. A separate direct descent combines the three charge tests on the same pair of ordinary shifts, forcing simultaneous intervals without negative primes unless a lower charge exists. Its first cutoff is jointly sharp even in arbitrarily long prescribed strips, conditionally on Dickson.
 
-Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8; CERTIFIED (Python trial division, replay below) for §8's two rows.
+Label: PROVED (elementary shortening, §3 relative to z111 `MIRROR.md`, and §7 relative to quadratic reciprocity and the five-slice theorem); CONDITIONAL on rational truncated Vojta (V) for §§4–6, on Dickson (also Dirichlet) for the infinite family in §8, on the unverified EMW spectral comparison and local rules for §§9–10; CERTIFIED (Python trial division, replay below) for §8's two rows.
 
 Scope: Ordinary primes. No supply at the sufficient cutoff, no decision on ES. The conditional part concerns actual integer factors, not equidistribution. No priority claim.
 
@@ -213,7 +213,7 @@ For `t≡3 mod 4` the chosen q is odd. On **both** rows, `χ(q)=(p/q)=(−t/q)=(
 
 **Constructive use.** Given a trial B, any violation gives a strictly lower charge at that very integer: for a violation at a specific q use that negative **divisor** and its successive multiples through S, stopping on failure of the three tests. For a violation of the uniform numerical strip, any negative prime works to start this procedure (for even t use the third test immediately; for `t≤B` use the first). No divisibility by a fictitious cofactor is required. In contrast with the one-direction bound `S≤j` near a factorial threshold in CRITICAL, here even `S=2` requires a gap of order `√t`, and the third test rules out even indices all the way to `2B`. This compares *different minima*, not a strengthening at an unchanged value of CRITICAL's minimum.
 
-**Gap and screens.** A strictly lower charge need not be the index of a new marked integer. In particular unmarked neighbouring rows are possible: see `notes/z92/COVER.md` §1 at 908041. The minimum need not come from MIRROR's determinant, and this result has not resolved even its remaining `D=2` transfer in §18. F1 uses nontrivial χ, F2 uses the five-slice payment for four only, F3–4 as in §0 with no assertion of a restricted hit. These are deterministic implications at the given prime, not an estimate by averaging shifts.
+**Gap and screens.** A strictly lower charge need not be the index of a new marked integer. In particular unmarked neighbouring rows are possible: see `notes/z92/COVER.md` §1 at 908041. It is not known here that an unpaid minimum can be taken from MIRROR's determinant, and this result has not resolved even its remaining `D=2` transfer in §18. F1 uses nontrivial χ, F2 uses the five-slice payment for four only, F3–4 as in §0 with no assertion of a restricted hit. These are deterministic implications at the given prime, not an estimate by averaging shifts.
 
 ## 8. Simultaneous equality and isolation
 
@@ -244,7 +244,7 @@ PY
 1. Both integers at t are marked, with the three charges there all at least `B=t−2d`, and the minimum over them is B. Thus `t<2B`, `S=2` and `j²=2(t+1)`.
 2. At every other index `1≤x≤L` **both** integers are unmarked.
 
-One may also require ordinary ES by a separate later hit. Thus a change of integer in the descent cannot be supplied just by a bound, however large, in terms of this first marked index. Compare the different pressure test in COVER §2.
+One may also require ordinary ES by a separate later hit. Thus a change of index to another marked row in the descent cannot be supplied just by a bound, however large, in terms of this first marked index. Compare the different pressure test in COVER §2.
 
 **Proof.** Choose distinct fixed primes `u,v>max(2L+3,Lt+1)` by Dirichlet, both congruent to d modulo t and to `−d` modulo 4. We shall impose
 
@@ -269,3 +269,133 @@ Dickson now gives arbitrarily large p; ensure the new primes exceed all fixed pa
 Consequently the negative divisors have residues d and `2d` modulo t. These are inverses, and `d+1,2d+1` are both coprime to `2d²−1` by substitution (for the second use twice the latter polynomial). Since `B=t−2d` this proves both assertions.
 
 **Scope.** The finite control needs no conjecture. The infinite construction isolates the equality in (10), not a globally minimal positive gap on a prime failing ES. It gives no upper bound for p in terms of L. F1–4 as in §7; an actual ordinary hit can be placed deliberately outside the two strips.
+
+## 9. A moving quadratic target in the spectral comparison
+
+We now use the actual first-order local gains underlying the family-385 results. This part is independent of (V), Dickson and the direct-minimum argument. Write E: for lines of the **unverified** public Erdős–Mollin–Walsh (EMW) manuscript at `openai/math` pin `d8a83e95f2784780115951f4e26343f0de305676`, TeX blob `0c61c5d1d951daec7e452352a0f42b4109a1d6a0`, as in `notes/z108/FAMILY.md` §1. We assume its `A:spectral` (E:1396), `A:wedge`, `A:frame`, `A:optimal` (E:13222–13464), and the underlying local lift rules `L:prism`, `A:transfer` (E:925–957,13465–13540). Also use standard local fields including the different bound. No assumption of the manuscript's progression theorem for nonrational centres: it is **not** stated that way.
+
+### 9.1 Statement
+
+For an integer n write `P(n)=∏_{ℓ∥n} ℓ` (simple primes only), `sf(n)` for the positive squarefree part of `|n|`. Take
+
+```
+ b=1+√(5/8),  I=[3/(8b),b],  R=8b/3−1/b,  s*=2/√3,
+ J_m=2s*√(1−m^{−2})−2/b   (2≤m≤∞),   Y=J₂=2−2/b.
+```
+
+**Spectral bound (conditional as above).** Let U,V be coprime nonzero integers with `|U/V|→∞`, `Z=½ log |U|`. Put
+
+```
+    log rad(V) + log sf(U) + log sf(U−V) = o(Z).                     (11)
+```
+
+Here rad also ignores sign. For `m_ℓ=½ v_ℓ(U)` (possibly half-integral), one has
+
+```
+                 Σ_{m_ℓ≥2} m_ℓ J_{m_ℓ} log ℓ ≤ (R/6) Z + o(Z).     (12)
+```
+
+In particular consider moving integers n, W and nonzero integer coefficients a,b₀,c with
+
+```
+     a n²+b₀=c W²,     n→∞,    log |a b₀ c|=o(log n).
+```
+
+Then, with `j=v_ℓ(n)` in the summation,
+
+```
+      Σ_{j≥2} j J_j log ℓ ≤ (R/6+o(1)) log n,
+      log P(n) ≥ (1−R/(6Y)−o(1)) log n,       1−R/(6Y) > 0.204.     (13)
+```
+
+Indeed reduce `U/V=−a n²/b₀`. Cancellation changes the logarithm of the numerator by at most `log |b₀|`; the squarefree parts in (11) are supported on `a b₀ c`. We have `Z∼log n` and the weighted sum changes by `o(log n)` since `Σ|m_ℓ−j| log ℓ=o(log n)` and `m J_m` has bounded derivative above 2 (crossings of 2 on the half-integer grid also cost a bounded multiple of the change in m). Use `J_j≥Y` for the second inequality. One can even allow `log |b₀ c|` to be large if `|a n²/b₀|→∞`, `log |a|+log gcd(n²,|b₀|)+log rad(b₀ c)=o(log n)`. The same verification works.
+
+### 9.2 The point and its height
+
+Choose `x²=U/V`, `η²=1−x²` and
+
+```
+           z⁶=ix+η,       z⁶−z^{−6}=2ix.
+```
+
+Use the EMW split lines `L(t)=(t,1)P₀` with rows of `P₀` equal to `(1,ζ)` and `(1,ζ^{-1})`, `ζ=exp(πi/6)`, over `F=ℚ(√3)` as base. Take the Galois closure E of `F(i,x,η,z)` over ℚ; it is totally imaginary and of bounded degree, since all generating degrees are bounded. The point is `[L(z)]`. In using E:13222ff, conjugate directions may be repeated. We require neither the special field degree in E:`A:descent` nor full rotation of the conjugate set.
+
+At every archimedean embedding the split ratio has modulus `M` or `1/M` with `log M=(log |x|+O(1))/6→∞`. Indeed for x real of large absolute value the two sizes of `ix+η` are `|x|+√(x²−1)` and its reciprocal; for x purely imaginary use `|x|+√(1+|x|²)` and its reciprocal. A direction defined over F would have split ratio of modulus 1 at each embedding. Hence there are at least two directions conjugate over F and rank two for any representative.
+
+The split height is
+
+```
+      h_sp = Z/12 + O(1).                                           (14)
+```
+
+Subtract half `log|z|_v` at each place by the product formula. At infinity this leaves `½ log M+O(1)` by the split Euclidean norm. At finite places the matrix has unit determinant up to sign and a root of unity, so the sup-norm calculation leaves `½ |log|z|_v|`. As `6|v_ℓ(z)|=max(0,−v_ℓ(2x))` for the normalized extension of prime exponents, the finite sum is `(log|V|)/24+O(1)`. This gives (14) even when V is large in height, and controls each flag concentration by `h_sp+½ log 2` in units of contact by the wedge lemma. The twelve target directions `[L(t)]`, `t¹²=1`, are over F by conjugation and have primitive flag bases as in E:13080–13109,13222–13238.
+
+### 9.3 Local gains, including bad prime powers
+
+Write `v` for a finite place over ℓ; use valuations normalized by `v(ℓ)=1`, multiplying by `log ℓ` for EMW's `c_v,d_v`. Local weights in global sums are `n_v=[E_v:ℚ_ℓ]/[E:ℚ]`. A prime is bad if it divides `6 V sf(U) sf(U−V)`; by (11) their logs sum to `o(Z)`. **Their powers may still carry a positive share of Z.**
+
+At good primes E is unramified: `x,η` lie in unramified extensions by parity of the valuations, `ix+η` is a unit since `η−ix` is integral and their product is 1, and sixth roots of units are unramified. The same holds for all conjugates. At `m=m_ℓ≥2`, (E:13063ff)
+
+```
+                     ∏_{t¹²=1}(z−t)=2ixz⁶
+```
+
+gives a unique t with valuation m for `z−t`. Use that flag. In the local description `λ=r(α_v+s β_v)` the coordinate s has this same valuation: use the determinant with the primitive row `α_v`, the finite unimodularity of `P₀` and a unit coefficient along `α_v` after local normalization of the point. Thus take `(c_v,d_v)=(m,m−1)log ℓ` by `A:transfer`. At all inactive good places take both zero, using a standard basis in an order giving integral s, whose first-order coefficient is integral by defect zero.
+
+At **any** place an integral s has first-order coefficient in `A:jet` with valuation at least `v(s)−C` for a single absolute constant C. In fact apply the map of `L:prism` from the completion `F₀` to `E_v` to the bracket expansion. Over `E_v` the canonical lift of s is scalar in its integral ring when s is integral. With local uniformizer `π′`, Gauss valuation of its difference from the bracket is at least `v(s)`; division by `ξ_{E_v}` loses `v(π′)` (as in `A:transfer`). On comparing the coefficients the factor multiplying the original one has valuation that of the relative different by `L:different`. Thus `C` may dominate `v(π′)+v(𝔇_{E_v/F₀})`, bounded in bounded degree by the usual local different bound `v(𝔇_{E_v/ℚ_ℓ})≤1+v_ℓ(e_v)` for absolute ramification index `e_v`. This works for every embedding over the place, using compatible brackets as in `L:prism`.
+
+At a bad prime with high m, z is still a unit, and a nearest t in the twelve targets has `v(z−t)≥m−2`. For each other `t′` one has `v(z−t′)≤v(t−t′)`; the latter sum to `v(12)` by differentiation. Choose `C′≥max(C,2)`. For `m≥3C′` take contact `c_v=(m−2)log ℓ` and `d_v=(m−2−C′)log ℓ`, using the corresponding flag as before. On all remaining bad places take `c_v=0`, `d_v=−C′ log ℓ`, with an integral coordinate as at inactive good places.
+
+### 9.4 Stability and summation
+
+On the active places choose `w_v=s*√(q(2−q)) c_v`, `q=d_v/c_v∈[1/2,1]`, zero elsewhere. The score `Ψ_v−w_v log 2` of `A:optimal` is `m J_m log ℓ` on good active places. On bad active places it is
+
+```
+           (m−2) J_{(m−2)/C′} log ℓ = (m J_m + O(1)) log ℓ,
+```
+
+by the explicit formula for J. On bad inactive places the loss is `R C′ log ℓ` and any omitted `m J_m` is bounded. Thus the sum of scores with local weights equals the left side of (12) up to `o(Z)`.
+
+If (12) failed by a positive share along a subsequence, the total weighted contact `Σ n_v c_v` would be at least `(R/(6J_∞)−o(1)) Z > 0.58 Z`. As `c_v≤w_v≤s* c_v`, `A:wedge` and (14) then give a stability margin of at least `0.29 Z−s*(Z/12+O(1))>R/2`. This verifies `A:data` for **every** integral representative; the coordinates and weights are independent of its scale. Apply `A:spectral` and `A:frame` with `ε=2/M` and any fixed permitted Θ. The base discriminant and interval are fixed, `log [E:F]=O(1)` and `Σ n_v w_v=O(Z)`. The upper score bound in E:`A:index` is therefore `2R h_sp+o(Z)=(R/6) Z+o(Z)`, a contradiction. This proves (12) under the specified inputs.
+
+## 10. Individual prime mass in the two marks
+
+**Corollary (conditional only as in §9, also using §3).** For the admissible tuples in §3, (13) applies **separately** to each of
+
+```
+                       A, B, A+B, |A−B|, k, l.                    (15)
+```
+
+Indeed with C₀=`H−2p²` one has
+
+```
+     Δ A²+4p²T = (2p²B−C₀ A)²,
+     (H−4p²)(A+B)²+4T = H(A−B)².
+```
+
+Use the first also with A,B exchanged, and the second in both directions. The difference has log size `X+o(X)` by that identity and (5). For k,l substitute `A+B=F k=G l` in the same equation.
+
+Now assume `k=l`. Form the four columns as in §2, here **without** its cutoff, taking `pk≡−1 mod 4` (true on actual pairs with M even). Then all of
+
+```
+                         a, b, a′, b′                              (16)
+```
+
+have log size `X/2+o(X)` and **each** satisfies (13). To see this use the sign algebra of CONTACT §11.2, MIRROR §18. There are integers d,s with
+
+```
+      F u a′=p b+d a,    F u b′=p a−s b,    d s=e u F²−p²>0,
+      p=e d a²−u s a′²=u d b′²−e s b².                           (17)
+```
+
+For instance reduce `p(aa′+bb′)=F(eab+u a′b′)` modulo a,b and cancel to get the first two equations; multiply the differences to get the third. For the last line substitute the differences and use `u a′b′−e ab=1`. Swap the two labels so d,s are positive. As `H=4eu F²`, all coefficients in (17) are of log size `o(X)`. In each pair of squares the two logs are `X+o(X)`: their product is the label squared and their weighted difference is p. This proves the size assertion and (13) applies again.
+
+For actual equal-multiplier pairs with even M, every odd prime in the first two columns of (16) has
+
+```
+ v₂(ord_ℓ(p)) = v₂(M)+1,
+```
+
+and in the last two it has `v₂(ord_ℓ(p))≤v₂(M)`, by (1) with the two signs of pk. All four columns are pairwise coprime. Thus the large simple-prime parts are **private** to their respective columns, not just simple factors somewhere in `k(kp−1)(kp+1)`. In each column their product exceeds `exp(0.102 X)` eventually, even after deleting the primes of any prescribed integer of log size `o(X)`. This includes the primes of 2 and of the conic parameters. In particular these are primes at which the full sign mark, not merely a local test, is necessary; no assertion of simple order in `p^{2M}−1` is intended.
+
+**What this tests.** In a proposed construction one cannot supply any one column entirely from high powers, or even gather the required simple mass repeatedly from a common small pool. A progression theorem on the rational centre pk would give only a joint condition, and in the two square identities at the start of §10 the centre needed for the individual assertion would typically not be rational. This is the reason for the transfer through `A:spectral` rather than the printed progression corollary. The spectral hypothesis differs from (V), which in §5 gives a stronger radical statement for its f. Neither hypothesis supplies the missing prime factors in the required classes or proves ES. F1–4: the spectral assertion itself has no nonsquare-base test and so cannot certify a solution; it is necessary also on the indicated admissible tuples without either mark. In particular (15)–(17) do not turn favourable signatures at numerator eight into solutions at its failures.
