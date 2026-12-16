@@ -1,0 +1,155 @@
+# PARITY — forcing local patterns without counting in the arithmetic
+
+## 0. Checkpoint
+
+Result: A supplied nontrivial norm point forces both parities in **four** squares; at an infinite prime, one point forces simultaneous real and profinite weak approximation on the quaternion shell.
+Label: PROVED rel. z83 conservation, Bézout in U and the ordinary inputs in §1 (internal; no priority claim).
+Scope: Signed models of U. Not an assertion of a zero coordinate, a nonsquare, Lagrange, or of any decision on ES.
+Review: cross-model report `data/z111/xreview/REVIEW_PARITY.md`, coverage per report.
+Triage: BARRIER-BROAD (necessary existence principle for U-models).
+STATUS delta: Logic, if promoted: in U one four-square point at an infinite prime forces norm points in every compatible fixed real cap and ordinary residue pattern (§§1–6); no ternary conclusion.
+
+| Screen (`FRONTIER.md` §4 and `data/z58/screens/`) | Application |
+|---|---|
+| F1 odd squares | The rank-four parity can hold at squares, e.g. `25=1+4+4+16`. It is **not** negative Jacobi data. §1 requires a nontrivial point; §2 uses the prime to ensure one. |
+| F2 numerator 8 | No numerator conclusion, in particular none at 11, 17, 131 or 241. No C-even inference at the `r8_zeros_1e10` primes. |
+| F3 composite zeros | No `(★)` or ES restriction is derived from these representations, at the 285 listed composites or elsewhere. |
+| F4 restricted primes | Compatible with every `star_prime_zeros` and `gstar_zeros` miss; e.g. even a ternary switch at 409 would not be a tied divisor. |
+
+This targets §4.18, not a bypass of §4.4 or §4.9. Compare `notes/z110/QUAD.md` §18: at a prime `P≡1 (8)` given one triple, the missing type is equivalent to an odd `d≡3 (4)` with `−P` square modulo d, even with `d²<P`. At an all-squares prime the root of `−1` supplies the first triple (`notes/z109/MODEL.md` §4) and the other type is excluded there by K (§§3,6). Unlike negative proofs of inclusion or exclusion, here we need an **existence** argument. None of the counts of points, lines, ideal classes or neighbors in a nonstandard model is available. See also `notes/z110/RISE.md` §§2,4–5 on the quantifiers and `notes/z105/CLOSURE.md` §§19–25 on bounded descents.
+
+## 1. Two finite descent statements
+
+Use the signed presentation of U of `notes/z83/IE1_DECIDER.md` §10. Use integer division, Bézout (`notes/z79/IE1_BASE.md` §4), and the z83 comparison with IE₁ on universally closed bounded-existential searches. We may minimize a bounded-existentially specified positive gcd in IE₁ (`LE₁`), transferring only the **positive search with supplied inputs**. A gcd of a nonzero vector is witnessed by common divisibility and a Bézout row; reduced two-entry rows and fixed-length iteration give polynomial bounds. All new coordinates of a fixed norm n are bounded by n for `n≥1`. Ordinary inputs for §§2–6: strong approximation for the simply connected group `SL₁` of the rational Hamilton algebra off a split prime; splitting of Hamilton at odd primes with Lipschitz order locally maximal there; ordinary Minkowski's first theorem; Skolem–Noether; elementary compact dynamics (the orbit-closure step is proved below). All topological groups in the proof are **ordinary external groups**.
+
+Write `O` for the Lipschitz quaternions, with coefficients in the indicated ring; `NQ=Q Q̄` is the sum of four squares. For a quaternion W with nonzero vector part write g for the positive gcd of those three entries. A basic tool: if `3|g`, some pure B of norm 3 makes `B W B̄/3` integral with the same scalar part and vector gcd exactly `g/3`. Indeed for `v=Im(W)/g` choose a signed triple `b=(±1,±1,±1)` with `b·v` nonzero modulo 3 (span modulo 3). The vector part of `B v B̄` is `2(b·v)b−3v`, nonzero modulo 3, and its content divides 9 by multiplying back. Thus it is primitive.
+
+**Four-square parity.** Suppose `n≡1 (8)`, `3∤n`, and n is supplied as a sum of four squares with at least two nonzero terms. Then there is a representation with two coordinates `2 mod 4`. In any representation the odd coordinate is unique by reduction modulo 4 and the even coordinates are all `0 mod 4` or two are `2 mod 4` by reduction modulo 8.
+
+Put the odd coordinate first. If every such Q were scalar `±1 mod 4`, then for every pure B as above one could write
+
+```
+                     B Q = Q' B',   NQ'=n,    NB'=3,
+```
+
+with Q' also normalized odd-first. Here are details of the small factor exchange. Modulo 3 the algebra is `M₂(𝔽₃)`, BQ has rank one, and one needs a B' with the same kernel line, so `BQ B̄'≡0`. The four pure sign triples up to overall sign have distinct kernel lines: the product of one with the conjugate of another is nonzero modulo 3 (already its scalar part is `±1` for distinct lines of triples). These exhaust the four lines. Now divide `BQ B̄'` by 3. Multiplying Q' on the right by a coordinate unit and B' on the left by its inverse normalizes Q'. Reduction modulo 4 forces `B'≡±B`, hence `B'=±B` since the coordinates have absolute value at most 1. Thus `B Q B̄/3` is integral for **every** b. The formula above forces `3|g` for every such Q of nonzero vector part. Minimize g, then shrink it, a contradiction. This proves the guarded assertion in IE₁ and hence in U.
+
+**Escape at 9.** Let `𝒟` consist, up to overall sign, of all ordinary quaternions with exactly one, two or four nonzero coordinates, each `±1`. They have norms 1, 2 or 4. Their projective directions modulo 3 are distinct and exhaust the nonisotropic ones (just count nonzero coordinates modulo 3). Each D normalizes the Lipschitz order by conjugation: coordinate units do so; conjugation by `1+i` rotates the other axes by a quarter-turn; by `(1+i+j+k)/2` it cycles the axes. Permutations and signs in these descriptions follow also from the signed permutation matrices of their conjugations by the quaternion formula.
+
+Suppose `3∤n` and we have a point Q of norm n **not** proportional over the fraction field to any D. Then there is a point of norm n whose reduction modulo 9 is not proportional to any D (i.e. not a unit multiple modulo 9). Otherwise fix D picked by the supplied direction modulo 3. Minimize the positive vector gcd of `W=Q D̄` for norm-n points in that direction with nonzero vector part of W. Each W is scalar modulo 9. Apply the basic tool to W and put
+
+```
+              Q' = B Q (D⁻¹ B̄ D)/3,        Q' D̄ = B W B̄/3.
+```
+
+The first numerator is integral and divisible by 3 (multiply by D̄ and use its invertibility modulo 3). The second identity shows that Q' is in the same projective direction modulo 3, since `9|g` and the scalar part is unchanged. This contradicts minimality. Only the finite positive escape conclusion transfers; nonproportionality of the supplied point is open, by minors. To specify the transfer literally, for either search quantify universally over `n≥1` and Q with integer coordinates; use these open guards (after the finite residue splits, or supplying quotient witnesses):
+
+```
+    NQ=n,  3∤n,  n≡1 (8),  at least two coordinates of Q nonzero
+       ⇒  ∃ |Q'_i|≤n : NQ'=n and two Q'_i ≡2 (4);
+    NQ=n,  3∤n,  for every D in the fixed list some 2×2 minor of (Q,D) nonzero
+       ⇒  ∃ |Q'_i|≤n : NQ'=n and Q' mod 9 outside all unit multiples of the list.
+```
+
+Residue tests in the outputs use quotients bounded by `n+1`. Neither guard holds at `n=1`; neither says a square or twice a square must have a qualifying input. The output need not be reachable by an externally finite iteration from the supplied point. In particular at an infinite prime P any norm-P point qualifies for the second guard: proportionality to D would give `P=N(D) t²` with t integral, impossible.
+
+## 2. Weak approximation statement
+
+Let R be any signed model of U, P a positive infinite prime and suppose `NQ=P` has a point in `O(R)`. Write `P_ℓ∈ℤ_ℓ` for the compatible ordinary remainders for each ordinary rational prime ℓ; all are units by primality and Bézout. For Q use `Q_ℓ` likewise and put `Q_∞=st(Q/√P)` coordinatewise, taking standard parts in the ordered real closure (bounded elements give real numbers via rational cuts). Consider the compact space
+
+```
+   S³ × ∏_ℓ { q ∈ O(ℤ_ℓ) : Nq=P_ℓ } .                         (1)
+```
+
+**Theorem.** The images of all the norm-P points in R are dense in (1). Thus all nonempty ordinary open caps and simultaneously all compatible **fixed** ordinary congruences are attained. No equidistribution, uniformity in a growing modulus or radius, or exact slicing is asserted. For example an all-squares model cannot hide P by making the four-square points all scalar at a fixed ordinary prime, or by omitting even one fixed patch on the ordinary sphere. If the zero slice has the requisite local points, a pattern can include a zero modulo any one fixed ordinary modulus together with an arbitrarily small fixed cap around a point of its real zero slice.
+
+The infinite prime assumption is used only for the unit remainders and to supply §1's nonproportionality guard. The escape at 9 is essential: as a comparison suggested by the reviewer, `ℤ+tℚ[t]`, t positive infinite, has `P=t²+1` prime (evaluation at i has image `ℚ(i)` and kernel `(P)`, since a polynomial quotient by P retains integral constant term). The point `1+t i` qualifies but every norm-P point specializes at `t=0` to a coordinate unit, and this specialization gives all its ordinary remainders. There is no escape at 9. This comparison ring is **not** a model of U.
+
+The issue is not finding an orbit in one elementary extension of the ordinary integers. We have no point-count or transfer theorem from such an extension to R. The method is instead to saturate the **external** set of shadows by all rational left and right moves that land integrally. A finite union of exceptional arithmetic orbits at 3 would have to remain finite even when moves at every other odd prime are allowed. The escape at 9 rules this out.
+
+## 3. Rational moves
+
+For odd ordinary ℓ let `Γ_ℓ=O(ℤ[1/ℓ])¹`, superscript 1 denoting reduced norm one. At ℓ use a splitting identifying `O(ℤ_ℓ)` with `M₂(ℤ_ℓ)`, and thus the norm-one group over `ℚ_ℓ` with `SL₂(ℚ_ℓ)`. The real norm-one group is `K=SU(2)`. We use three facts:
+
+1. If B,C are in `Γ_ℓ` and `B Q_ℓ C` is integral, then `B Q C` is in `O(R)` with norm P. Indeed clearing denominators requires only ordinary powers of ℓ, tested by those remainders. The actions on all shadows are multiplication by the same B,C.
+2. For any local g of ℓ-adic unit norm (i.e. its norm lies in `ℤ_ℓ×`) there exists `C∈Γ_ℓ` with `gC` integral. Take the ordinary lattice of elements of `O(ℤ[1/ℓ])` lying in `g⁻¹ O(ℤ_ℓ)` at ℓ. It has covolume 1: the only changed local lattice has multiplier determinant `Ng⁻²` of absolute value 1 (equivalently compare indices modulo a sufficiently high ordinary power of ℓ after scaling). Norms on this lattice are integral, by integrality away from ℓ and the local unit norm. Ordinary Minkowski gives norm 1 since the real open ball of radius `√2` has volume `2π²>16`. In particular `Γ_ℓ` is cocompact in `SL₂(ℚ_ℓ)` by taking g of norm one, and discrete since ℓ-adic boundedness in `Γ_ℓ` bounds denominators while the real coordinates are bounded.
+3. By ordinary strong approximation, `Γ_ℓ` is dense in `K × ∏_{r≠ℓ} O(ℤ_r)¹`. Indeed `SL₁` is an absolutely almost simple simply connected group split at ℓ, and the indicated integral subgroups are compact open even at 2. At 3 we may also pass to any finite-index congruence subgroup Λ; its real projection is dense by connectedness of K. We use subgroups contained in the kernel modulo 5 so they are torsion-free (the ordinary 5-adic principal matrix subgroup has no torsion, by the binomial expansion).
+
+Below we need no effective constants in any of these facts.
+
+## 4. An ordinary double-orbit lemma
+
+Here are details to avoid needing an orbit theorem with unspecified treatment of compact factors. Set `F=ℚ₃`, `G=SL₂(F)`, `L=G×K`. Take discrete subgroups `Λ_i⊂L` whose projections to G are injective, torsion-free cocompact lattices and whose projections to K are dense. Put `X_i=L/Λ_i`, and let `X_i⁰` be the quotients with the K factor forgotten. These spaces are compact metrizable. In `X₁×X₂` let Y be closed and invariant under diagonal G. Then:
+
+* either Y is the whole product;
+* or its projection in `X₁⁰×X₂⁰` is a finite union of compact diagonal G-orbits, on each of which the two stabilizers in G are commensurable.
+
+**One factor.** Write `U(s)=[[1,s],[0,1]]`, `D(t)=diag(t,1/t)`; these act in the G factor only. The upper unipotent group acts minimally on each X (every orbit is dense). To see this take a nonempty compact minimal unipotent set M, and `z∈M`. Returns to any relative neighborhood of z are syndetic in F: finitely many translates of the neighborhood cover M by minimality and compactness. In particular for `|s_j|₃→∞` we can arrange
+
+```
+              U(s_j)z=(g_j,k_j)z,            (g_j,k_j)→1.
+```
+
+The lower left entries `c_j` of `g_j` are nonzero eventually. Otherwise `g_j⁻¹ U(s_j)` is in a conjugate of the projected lattice and is upper triangular with unit diagonals in `ℤ₃×`. Its powers are bounded by the ultrametric inequality, so it has finite order by discreteness and is trivial, impossible. For each `t∈F×` choose `a_j,b_j` by row and column addition so
+
+```
+             U(a_j) g_j U(−b_j) = [[t,0],[c_j,1/t]].
+```
+
+Take an accumulation point of `U(b_j)z` in M. Its translate by `D(t)` belongs to M by the identity and `k_j→1`. Since the diagonal normalizes the unipotents, minimality gives `D(t)M=M`. Thus M is invariant under the upper triangular group.
+
+That group acts minimally on X: equivalently the projected lattice acts minimally on `ℙ¹(F)×K` with its accompanying K rotations (invert representatives to interchange left and right). For clarity, write Γ for the projection in G, and `ρ:Γ→K` for those rotations. Given a target boundary point `g∞`, decompose `g D(t_j)=γ_j h_j`, `γ_j∈Γ`, `|t_j|₃→∞`, with `h_j` precompact by cocompactness. Pass to limits `h_j→h`, `ρ(γ_j)→k`. For any initial x and any `γ∈Γ` such that `γ x≠h0`, one has `γ_j γ x→g∞` by the diagonal action. Such `ρ(γ)` are dense in K: the forbidden set, if nonempty, is a coset of a solvable subgroup, whose closure in K is still solvable and hence has empty interior (K connected and nonsolvable). This also permits arbitrary approximation of the K target. This proves minimality, since compact minimal sets exist inside each nonempty closed invariant subset.
+
+**Two factors.** Call a point of Y isolated transversally if, in a product chart centered at it, all nearby points of Y have the same G displacement in both factors (no condition on the compact displacements). This is an open property in Y, invariant under diagonal G. If every point has it, finitely many such neighborhoods cover Y. The projected set is a finite union of diagonal orbits, with finite fibres over either coordinate: one can take the charts small with displacements injective at the projected basepoints. Each orbit is compact: over the identity coset of one coordinate its fibre is a finite orbit of the lattice stabilizer, so the common stabilizer has finite index in that lattice. This also proves commensurability.
+
+Otherwise take a point `z=(z₁,z₂)` in a compact minimal diagonal-unipotent set among the nonisolated points. By normalizing the first G displacement using diagonal G, there are points of Y
+
+```
+          ((1,k_j)z₁,(δ_j,l_j)z₂),      k_j,l_j→1,     1≠δ_j→1.
+```
+
+We can arrange that `δ_j` is not upper unipotent. If not, throughout a sufficiently small chart at z every pair of G displacements `(g,h)` satisfies `g⁻¹h` upper unipotent. Take a large simultaneous return `U(s)z` in this chart, with displacements g,h so close to 1 that g cannot be upper triangular, by the bounded-powers argument for the first factor. Now apply this same `U(s)` to the displayed nearby points. They are still in the chart for large j; because the `δ_j` commute with `U(s)`, the displacements are `g, δ_j h`. Hence `g⁻¹δ_j g` is upper unipotent. The unique fixed point of a nonidentity upper unipotent on `ℙ¹` is ∞, forcing g upper triangular after all.
+
+Write `δ_j=[[a,b],[c,d]]`, suppressing j. At least one of c and `d−a` is nonzero for large j, since a triangular determinant-one matrix near 1 with equal diagonals is unipotent. Choose powers `λ_j` of 3 with absolute values tending to infinity so `λ_j(d−a),−λ_j² c` are bounded with maximum absolute value bounded below (take the largest scale with maximum at most 1). Pass to limits `α,β`, not both zero. For any `t∈F` choose returns `s_j` with `s_j/λ_j→t` and `U(s_j)z→z`, by syndetic returns in that minimal set. Indeed for any fixed neighborhood the required correction to `λ_j t` is bounded; shrink neighborhoods sufficiently slowly. Conjugation gives
+
+```
+              U(s_j) δ_j U(−s_j) → U(αt+βt²).
+```
+
+The off-diagonal entry is `b+(d−a)s_j−cs_j²` and `cs_j→0`. Compact displacements commute with G. We conclude that Y contains `(z₁, U(αt+βt²)z₂)` for every t. The polynomial image contains balls of arbitrarily large additive radius: immediate for a linear map, and for a quadratic complete the square and use `1+3ℤ₃ ⊂ (F×)²`. By minimality and syndetic visits in the second individual factor, Y contains `{z₁}×X₂`. Diagonal invariance and first-factor minimality give the whole product.
+
+## 5. Ruling out the exceptional orbits
+
+Identify norm-`P₃` local quaternions with matrices of determinant `P₃`. First consider the union of double cosets
+
+```
+                  Γ₃ Q₃ Γ₃
+```
+
+over all norm-P points in R. The union is taken in the **field** group, without imposing integrality yet. We claim it cannot be contained in finitely many such double cosets of projectively rational quaternions. Here projectively rational means a scalar times a nonzero rational Hamilton quaternion.
+
+Suppose otherwise and fix a point with `Q₃` projectively represented by rational A, chosen primitive integral. For an odd ordinary `ℓ≠3` and **any** `B∈Γ_ℓ`, choose `C∈Γ_ℓ` with `B Q_ℓ C` integral by §3. Then `B Q C` is a point, so `B A C` is projectively in one of finitely many `Γ₃` double cosets over `ℚ₃`. This projective equality between rational quaternions is already over ℚ (compare one nonzero entry), hence holds over `ℚ_ℓ`. In particular `B A C` stays bounded at ℓ: `Γ₃` consists of integral units there, and the scalar is bounded by taking norms since `N(B A C)=NA` is fixed. The inverse of `B Q_ℓ C` is integral since `P_ℓ` is a unit. Thus
+
+```
+            B (A Q_ℓ⁻¹) B⁻¹ = (B A C)(B Q_ℓ C)⁻¹
+```
+
+stays bounded for every such B. By cocompactness it stays bounded for the full local norm-one group (write a group element as a compact multiplier on the left times B). Conjugating by upper and lower unipotents shows `A Q_ℓ⁻¹` scalar. Therefore at every odd ℓ, **including** 3, A is projectively `Q_ℓ`, and has unit norm there by primitivity and `P_ℓ∈ℤ_ℓ×`.
+
+It follows that NA is a power of 2. Since a sum of four integer squares divisible by 8 has all coordinates even, A is one of `±𝒟`. Thus **every** Q has one of the forbidden directions at 9, contradicting §1. This is the point of using the other ordinary primes as well as 3: a rational commensurator at 3 alone could have other poles.
+
+## 6. Prescribing all ordinary places
+
+Fix a desired basic open set in (1). Choose an ordinary modulus m prime to 3, divisible by 5, capturing all requested finite precisions away from 3. Use `Λ=Γ₃(m)` (identity modulo m). There are finitely many residue classes of Q modulo m. By §5 one such class has its `Q₃` not contained in any finite union of projectively rational `Γ₃` double cosets. Fix `B₀∈Γ₃` such that left multiplication by `B₀` puts this class in the requested residues modulo m. This uses §3.3: multiply a desired local point by the inverse of the original local point, of the same unit norm. This preliminary multiplier is not yet required to land integrally at 3.
+
+For this class put `q=(B₀ Q₃,B₀ Q_∞)` and fix `f=(f₃,1)` with `det f₃=P₃`. Thus `x=q f⁻¹∈L`. Apply §4 to the closure of the union of diagonal **L** orbits of
+
+```
+             (Λ, x (fΛf⁻¹))     in    (L/Λ) × (L/(fΛf⁻¹)),
+```
+
+using graph embeddings at 3 and infinity. If its projection had the finite-orbit description, every `B₀ Q₃` would commensurate the projected Λ and these matrices would lie in finitely many projected Λ double cosets (compare fibres with first coset fixed). Such a commensurator is projectively rational. Indeed it conjugates a finite-index subgroup of Λ into the rational quaternion algebra. That subgroup generates the algebra over ℚ: its real projection is dense by connectedness, so its real linear span is the whole quaternion space. Thus conjugation is a rational algebra automorphism, inner by Skolem–Noether; after removing a rational quaternion it is scalar at 3. This contradicts the choice of class.
+
+Consequently the orbit union is dense. By the open quotient maps this means `Λ q Λ` over the indicated points is dense in the determinant-`P₃` fibre times K: on two representatives take the inverse of the first times the second, then multiply by f. In particular choose B,C in Λ and such a Q with `B B₀ Q₃ C` **integral** in the desired 3-adic neighborhood and with real direction in the desired cap. By §3.1 the rational move `B B₀ Q C` lands in `O(R)`; it satisfies the prescribed residues at every prime of m as well. This proves §2.
+
+**Replay.** No numerical computation. Check the two content descents and the mod-3 kernel exchange in §1, the three rational-move facts in §3, the triangular and quadratic shears in §4 and the order of the two compactness arguments (§5 uses all ordinary odd primes before §6 fixes a congruence subgroup). None asserts that R has an internal sequence of moves. The orbit argument involves only ordinary rational denominators. The remaining difficulty for `QUAD` §18 is an exact ternary slice, not an ordinary local condition.
