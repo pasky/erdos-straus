@@ -7,7 +7,8 @@ Result C: At each Mordell-class prime, on two actual opposite rows one can attai
 Result D: A cubic factorization transfers two different fully marked rows with common prime multiplier at deep dyadic phase, with no shape restriction in the nondegenerate case; it can succeed when taking the coordinatewise gcd fails. Label: PROVED (elementary; compact-ratio variant rel. CONTACT §11, infinite example family rel. Dirichlet).
 Result B″: At every fixed prime `p≡1 (8)` both marks can be forced globally with all D's valuation congruences, all the same supports, and just two primes failing the valuation inequalities. Label: PROVED rel. B's inputs.
 Result E: With the exponent 3 in D replaced by an admissible odd m the same nondegenerate transfer is uniform, and one can force integral input labels, both full marks, and exactly **one** failure of integrality among the four factors of the projection. Label: PROVED rel. B's inputs for supply; transfer elementary. Here m may follow k, not necessarily m=3.
-Scope: A, D and E's transfer are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
+Result F: Comparable label valuations (factor at most three) with a single nonidentity odd scaling mod a power of two suffice at deep dyadic phase, without a shape bound (exact cubing excluded). A two-vector test also works for arbitrary k. Label: PROVED (elementary).
+Scope: A, D, E's transfer and F are sufficient subcases, not existence of qualifying pairs at arbitrary primes. B, B′, B″ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and the B variants are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
 STATUS delta: none
@@ -341,3 +342,38 @@ The labels are integral and primitive in each row. Neither sum vanishes at p by 
 To lift, take `M=L y` with y odd. At q solve for `W=−1/(pk)` at the high first exponent. At Q solve for `W=−1/(pk)` to precision `ms` by prescribing `(-p^L)^y≡1/(pk)` there, using oddness of y. At v solve for `W=−pk` to precision `ms`. Each is the principal-unit lift of §5.3 since `v_r(p^L−1)=s_r` at the positive places and `v_Q(−p^L−1)=s_Q`. The opposite targets at the low powers are automatic because `b,s≤s_r` and both targets reduce to the same sign at that precision. Thus the lifts are simultaneous by CRT without paying for m at the initial choice of k. The dyadic assertion follows from the first class for k and `p^M≡1 mod 2h`. This proves part 2.
 
 **What is missing.** The negative valuation `−z` in T need not be small. Even though the negative-sign pair `R,S` is integral, it needs `b+mz` copies of q in R, whereas the two rows share only b. With the prescribed precision in the progression for k, `v_q(p²k²−1)=s_q` is fixed and is eventually smaller than `b+mz`. So it would be incorrect to infer transfer merely because the negative-sign pair has integral entries. This is a genuine missing common factor at the exact support; it has not been paid for.
+
+## 10. A nonidentity scaling of the valuation vectors
+
+The exact matrix in (11) is not essential. In (6) put
+
+    x_r=v_r(A/B),     y_r=v_r(C/D),     c_r=min(|x_r|,|y_r|),
+    P=∏ r^{c_r}=gcd(AB,CD),              H₀=p²(4p⁴+1)²,
+
+where r ranges over primes and the vectors have finite support. For an integer vector z write `Q(z)=∏ r^{z_r}`. A vector in the common box `|z_r|≤c_r` gives a reduced ratio whose numerator times denominator divides P. All labels are k-units.
+
+**Two-vector lemma.** Call a vector a sign if its ratio is `1` or `−1 mod k`. For any k in (6), if there are two nonzero signs v,w, not necessarily different, satisfying
+
+    |v_r|+|w_r| ≤ c_r  at every r,                               (17)
+
+then `k≤4p⁴+1`. If also `2^{v₂(M)}>H₀` and there is a **negative** sign in the common box, `h/p` has three positive integer unit denominators. In particular with (17) the last sign is automatic if x or y lies in the real linear span of v,w.
+
+**Proof.** Write the two reduced ratios as `R/S,T/Z`, inverting as necessary so `R>S,T>Z`. Neither ratio is 1 as a rational number by nonvanishing. By (17), `RSTZ|P`. Since `hP|p²k²−1` from (6), define `K=(p²k²−1)/(RSTZ)≥4`. Both R and T are at least `k/2`. Hence `KSZ<4p²` and `k|KS²Z²±1` for one sign. In either case the multiple is nonzero and `KS²Z²<4p⁴`. Now `hP≤H₀`; as in D, `W≡1 mod hP` under the cutoff. Every negative sign in the box thus gives an ordinary mark by (6). For the span case, if `x/2=αv+βw` take nearest integers i,j to α,β. Then `x−2iv−2jw` lies in the box by (17), and its ratio is `−1 mod k` since `Q(x)≡−1` and both squared signs are 1. The proof with y is identical. ∎
+
+**Theorem F.** In (6) take k prime or a prime power as in D. Require the same supports coordinate by coordinate (`rad A=rad C, rad B=rad D`) and, at every prime,
+
+    |x_r| ≤ 3|y_r|,     |y_r| ≤ 3|x_r|.
+
+Suppose for some `j≥3` and **one** odd t not 1 modulo `2^j`,
+
+    x ≡ t y mod 2^j.                                              (18)
+
+Exclude `x=3y` and `y=3x`. Then `2^{v₂(M)}>H₀` suffices for `h/p`. In particular no equality or convergence in the real directions, or bounds on them, are assumed. In B′ the exponent agreement from taking a highly even m has **identity** scaling instead. The condition in F is a scaling of valuations, not a power congruence of the labels.
+
+**Proof.** A dyadic rational linear combination of x,y which is an integer vector is a sign: raising its ratio to the clearing power of 2 gives a sign, and the dyadic part of the order of the unit group is 2. Such a vector congruent to y modulo 2 has negative sign because its ratio differs from `Q(y)` by a square, and `−1` is nonsquare modulo k. The following cases exhaust (18).
+
+* `t≡1 mod 4`: put `i=v₂(t−1)<j`. Then `(x−y)/2^i` is integral and congruent to y modulo 2, hence negative. Its absolute values are at most `c_r/2`, since the orientations coincide and `i≥2`. Use it twice in (17).
+* `t≡3 mod 8`: this is exactly (13) on corresponding labels, as 3 is self-inverse modulo 8. The exclusions rule out the two cubing cases of D, which applies directly.
+* `t≡−1 mod 8`: the nonzero sign `(x+y)/8` has absolute values at most `c_r/2`, again giving (17) by repetition. For the negative sign use `(x−y)/2`, congruent to y modulo 2 and of absolute values at most `c_r`. It need not fit together with the first sign in one copy of the box.
+
+This proves F. More generally, the last negative-sign calculation alone works for `x≡−y mod 4` and the same factor-three bounds, giving a common pair; with compact input ratios and dyadic depth tending to infinity, CONTACT §11 suffices on this projection. Neither argument forces (18) or the factor-three bounds at a prescribed prime.
