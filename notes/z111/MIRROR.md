@@ -451,7 +451,7 @@ At odd primes of e the positive component `u a′b′` is automatically a unit b
 
     K b(F t+b)=p²(p^{4i−2}−t²).
 
-Even when e and u are right, controlling F would require the two sides at quite different scales than in §§14–17. In the equal split (2) with general e,u and `H=4eu F²>4p²`, use CONTACT §11.2 with constants `d>0, c=−s<0` after a swap. Then
+Even when e and u are right, controlling F would require the two sides at quite different scales than in §§14–17. For example, splitting the two factors gives the trial `P=e w b+u v a, t=u v a−e w b, F t=p² w v−a b` with `P=p^{2i−1}` (local letters). At fixed e,u,F, keeping a,w fixed only fixes `v/b=(a−F e w)/(p² w−F u a)` and hence `P/t`, impossible at unbounded i with t a p-unit. The numerator and denominator cannot vanish together since `p∤euF`. Nor can concentrating multiplicity on finitely many selected primes carry a positive fraction of the label height on a bounded-H orbit, by §19; no separate radical conjecture is needed for that case. In the equal split (2) with general e,u and `H=4eu F²>4p²`, use CONTACT §11.2 with constants `d>0, c=−s<0` after a swap. Then
 
     p=e d a²−u s a′²=u d b′²−e s b²,      F=d a b′−s a′ b.
 
@@ -465,7 +465,7 @@ At `D=2` this makes v odd, q even, r,s odd and congruent modulo 4. If `r≡3 mod
 
 A natural attempt after §17 is to supply **part** of an actual label by a simple product, for instance some cyclotomic blocks in powers of p. Allow the other parts to be chosen freely, not even by the same method. The constraints on the part one tries to supply are stronger than D's test on two entire labels.
 
-**Theorem F (PROVED rel. the number-field Subspace Theorem).** Take any sequence of admissible tuples with bounded H and `X=log max(A,B)→∞`. Fix a finite prime set S and a positive integer r. If positive divisors `D|ABkl` have the form
+**Theorem F of this note (PROVED rel. the number-field Subspace Theorem).** Take any sequence of admissible tuples with bounded H and `X=log max(A,B)→∞`. Fix a finite prime set S and a positive integer r. If positive divisors `D|ABkl` have the form
 
     D=x₁+⋯+x_r,    x_j∈ℚ*,       Σ_{ℓ∉S} |v_ℓ(x_j)| log ℓ = o(X),          (13)
 
@@ -481,7 +481,7 @@ Suppose `log D≥δ X` on a subsequence. Fix `(K,F,G)` and `A>B` on a further su
 
 with fixed γ, a fixed norm-one unit `ε>1`, and integer n. At our embedding `A>ρ B`, so `|B−ρ A|` is comparable to A, `n→∞`, `ht(z)≍X`, and the conjugate of z is `z^{-1}`. Consequently `ABkl` is a fixed Laurent polynomial in z using the two conjugate linear equations, (8) and the formulas for k,l. Clear its negative powers to obtain a polynomial Q with `Q(z)=z^b ABkl` for a fixed integer b.
 
-Discard zero subsums in (13) and fix the remaining length. All the remaining terms have height `O(X)`: otherwise take the maximum of those heights as scale along a subsequence where it dominates X by a factor tending to infinity. In the nondegenerate zero sum obtained by adjoining `−D`, even D is small at that scale (`log D=O(X)`), and §11 would make all the terms small, impossible.
+Choose a minimal subfamily of the summands in (13) still summing to D, and fix its length on a subsequence. Thus adjoining `−D` gives a nondegenerate zero sum. All the remaining terms have height `O(X)`: otherwise take the maximum of those heights as scale along a subsequence where it dominates X by a factor tending to infinity. In the nondegenerate zero sum obtained by adjoining `−D`, even D is small at that scale (`log D=O(X)`), and §11 would make all the terms small, impossible.
 
 Apply the small-exponent quotient construction of §11 at scale X to the rational summands. We get rational monomials `g₁,…,g_s` of height `O(X)`, almost units, and D represented by a Laurent polynomial in them with small coefficients and fixed support. After multiplying through by a monomial write this as
 
@@ -491,7 +491,7 @@ Here P is a polynomial with varying coefficients of height `o(X)`. After taking 
 
 ### 19.2 The common divisor estimate
 
-We include the details of the torus gcd argument to allow the coefficients of P to move. No novelty is claimed for its Subspace Theorem method. Use S also for the places over the selected primes, enlarged by the archimedean places and any fixed primes needed by Q. The finite S-part of `ABkl` has log weight `o(X)`. At any fixed finite place, if `|Q(z)|_v≤exp(−c X)` infinitely often, use the vector of the distinct powers of z occurring in Q. Take coordinate forms everywhere in S except at v, where one is replaced by Q. The unnormalized product is exponentially small since z is a unit; the product of the sup norms over S is exactly the multiplicative height, with log `O(X)`. The projective Subspace Theorem would give a fixed linear dependence along a subsequence, impossible at distinct z. A one-term Q needs just the unit observation. Hence
+We include the details of the torus gcd argument to allow the coefficients of P to move. No novelty is claimed for the toric gcd statement or its Subspace Theorem method. Use S also for the places over the selected primes, enlarged by the archimedean places and any fixed primes needed by Q. The finite S-part of `ABkl` has log weight `o(X)`. At any fixed finite place, if `|Q(z)|_v≤exp(−c X)` infinitely often, use the vector of the distinct powers of z occurring in Q. Take coordinate forms everywhere in S except at v, where one is replaced by Q. The unnormalized product is exponentially small since z is a unit; the product of the sup norms over S is exactly the multiplicative height, with log `O(X)`. The projective Subspace Theorem would give a fixed linear dependence along a subsequence, impossible at distinct z. A one-term Q needs just the unit observation. Hence
 
     −Σ_{v∉S} log |D|_v ≥ δ X−o(X).                                 (14)
 
@@ -509,7 +509,7 @@ Outside S every chosen multiple at w contains D, up to factors with total denomi
 
     Σ_{v∈S} log ‖V‖_v ≥ ht([V]) + δ X−o(X).
 
-At each place of S order the ambient entries by decreasing local absolute value. Fix the orders on a subsequence. Row reduction on the coordinate forms now gives R independent fixed linear forms on V whose absolute values are bounded by constants times the corresponding pivot entry sizes. The product over S of **all** ambient entries has log `o(X)`, since each is an almost unit. Omitting the nonpivots costs at most `O(R X/N)+o(X)` in log: at each place only `O(R/N²)` entries are missing, each with absolute log bounded by `O(N X)+o(X)` by the degree bound and the small coefficients. The implied constant on `R X/N` is independent of N (S was fixed first).
+At each place of S order the ambient entries by decreasing local absolute value. Fix the orders on a subsequence. Row reduction on the coordinate forms now gives R independent fixed linear forms on V whose absolute values are bounded by constants times the corresponding pivot entry sizes. The product over S of **all** ambient entries has log `o(X)`, since each is an almost unit. Omitting the nonpivots costs at most `O(R X/N)+o(X)` in log: at each place only `O(R/N²)` entries are missing, each with absolute log bounded by `O(N X)+o(X)` by the degree bound and the small coefficients. The implied constant on `R X/N` is independent of N,j: only S, the fixed supports and the `O(X)` bounds for g,z enter. N is chosen before j.
 
 Choose N sufficiently large in terms of δ. After dividing each form value by the local sup norm, their product is at most
 
