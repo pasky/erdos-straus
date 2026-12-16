@@ -3,14 +3,20 @@
 Reviewer: RSTEER (Claude lab; author is director Astra, GPT lab — cross-lab as required by AGENTS §3).
 Reviewed pin: `3ed4395c008929d1e37bd6974e51df4197e9b282` on `campaign/z111-steer`, file `notes/z111/STEER.md`
 (scoped diff since `0421c518db074e47580d6bcfcd2d5f2c0c8d274a`: that one file, +146 lines, `git diff --check` clean).
-Audit window: 16 Dec 2026, 01:25–01:50 UTC. Single audit of this pin only; no other review or suspended work was read.
+Audit window: 16 Dec 2026, 01:25–01:54 UTC. Single audit of this pin only; no other review or suspended work was read.
 
 ## 0. Verdict
 
 **ACCEPT** as `PROVED rel.` the inputs listed in §2 below, with scope exactly as in STEER §0–§1.
 **Promotion is gated**: the result stands or falls with BLIND Theorem A (pin
-`31f243ccbd4d602aabe1e1205df9f5bf7da25f15`, §§1–3, used at branching exponent 1/2), which is under a separate audit
-that I did not perform and did not read. Until that audit returns, any master-file mention is "cross-review owed (BLIND)".
+`31f243ccbd4d602aabe1e1205df9f5bf7da25f15`, §§1–3, used at branching exponent 1/2), which has a separate audit
+that I did not perform and did not read. STEER inherits whatever verdict and scope that audit gives Theorem A; without
+an ACCEPT there, any master-file mention is "cross-review owed (BLIND)".
+
+The public `BLIND.ready` (01:29 UTC) names a final director revision `36f75635c11ec5f2074292146217e1d72e41628b`
+superseding `31f243cc…`. I diffed `notes/z111/BLIND.md` between the two: §3 is unchanged, and Theorem A changes only by
+writing the allowed measure as `1−2/D_q`, `D_q=max(8,(log 3q)^β)` (already the definition in §2 of the initial pin) and
+by stating that no initial threshold is asserted. STEER's use is unaffected; it should cite the final pin.
 
 No mathematical error found. Six non-blocking revision requests (§4). This is **not** ES, not a new exponent
 (`κ<1/4` is unchanged, as is the z78 method ceiling) and not an upper bound on anything.
@@ -59,7 +65,7 @@ coverage to report and no asymptotic statement was tested numerically.
 
 ## 4. Revision requests (none blocking)
 
-1. **Label.** Name BLIND Thm A with its pin and exponent 1/2 and mark it "audit pending"; re-pin if BLIND is superseded.
+1. **Label.** Name BLIND Thm A with its pin and exponent 1/2 and its audit status; re-pin to `36f75635…` (see §0).
    Add the classical zero-free region, fixed-modulus PNT and Bertrand; say that only (28.63) of Thm 28.14 is used.
 2. **Use the statement of BLIND Thm A, not its proof.** §2 quotes "good histories … potential at most 1". Both facts
    needed (good proportion `≥1−b^{−1+o(1)}`; atoms ending by `Y` are false) follow from the statement; say so.
@@ -84,7 +90,7 @@ coordinates at arbitrarily large periods; any `κ≥1/4` (blocked for this metho
 
 ## 6. Limitations of this audit
 
-One reviewer, about 25 minutes, one pin. I did not re-derive the z78 moment bounds (2), the full z79 §9.2 energy
+One reviewer, about 30 minutes, one pin. I did not re-derive the z78 moment bounds (2), the full z79 §9.2 energy
 inequality or Gallagher (G) from their sources; I read them and checked that STEER meets their hypotheses. I did not
 audit BLIND. I did not verify the proof of Thm 28.14 in the draft, whose text is visibly unpolished. No reviewer-originated
 mathematics is added beyond the remark in the first table row, which only removes a hypothesis the author did not need.
