@@ -1,0 +1,32 @@
+# REVIEW_GHOST2 — second independent cross-lab hostile audit of `notes/z111/GHOST.md`
+
+Reviewer: Claude (Opus), dedicated second reviewer; author lane GHOST (Astra/GPT). Independent of any other GHOST review (none read).
+Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; public `GHOST.live/.leads/.ready/.done`. Live critiques were posted in `campaign-z111/GHOST2.review`.
+
+## Pins reviewed
+
+| UTC | author SHA | scope | verdict |
+|---|---|---|---|
+| 01:29 | `d775e5227da7b0539a083ae62b946707cd9add74` | §§0–6 (first pin) | **REVISE (minor/exposition)**; no fatal gap found |
+
+## R1 `d775e5227…` — what was checked
+
+**Claim.** A countable signed `IOpen` Bézout DOR `R=e⁻¹ℤ ⊂ D` with Gram LLL (δ=3/4, size-reduced) for every positive definite integral Gram in every fixed rank, and an infinite prime P, `P≡1` mod every ordinary m, with no (G) of any size and no ES triple. Not U ((Sep) fails at `P−1`), no `IE₁` decision. Label PROVED rel. standard inputs.
+
+**Verified independently (my reading, no reliance on the author):**
+1. §1: `R` Bézout from `D` Bézout (the γ, Δ identity recomputed); HN/stable-block existence over a non-complete ordered value group (the span-of-stable-small-slope argument: `h(S+B)−h(S) ≤ Δdim·μ(B) < Δdim·μ(V)` so the span is proper; minimum then exists by induction). Correct.
+2. §1.2 Lemma (bounded ⇒ closed orbit of `e(w)`): Kempf rational optimal class over perfect K; re-splitting by an adapted D-basis is P(λ)-conjugation (optimality kept); QR `g=klu` with highest weights first; `(luw)_m=lv` finite; `log χ(l)=Σ_drops (a_j−a_{j+1}) log(prefix normalized volume)` is positive infinite by stability; `f(lv)=χ(l)^b f(v)`, `f(v)∈D∖0` bounded below. Second half: invariants rational ⇒ same quotient fibre; equivariant ideal map gives a bounded nonzero unstable vector otherwise. Correct.
+3. §2 equation (1) and §2.1 bare finiteness: the lift `F̃=Z·s(φ_Z)` (Z=g⁻¹Z₀) is frame-independent by equivariance; `gF̃=Z₀s(φ_Z)` finite by the largest-coefficient test at a residue-generic h; then (1) gives `f(T)=e(F̃)(1)∈ℚ`. Correct, **given** that `gw` is in the real orbit of `w₀` (G2-1 below).
+4. §2.2: within a stable block the normalized Gram `(Z₀h)ᵀ(Z₀h)` is finite with det 1; 7/8 ordinary LLL of its standard part, lift, exact nearest-integer size reduction (right-to-left): the adjacent μ is rounded first, its square has unchanged standard part, strict 7/8 vs 3/4 slack. Across strictly increasing slopes the b* ratio is infinite in the right direction. Equal slopes: grouped block finite after cross size reduction. Correct.
+5. §6 positivity: the sector `d,t,u>0` is clopen in the `P>0` component (`4tu=P+d>0`; `d=0 ⇒ r²+t=0`); at e: `d=4tu−1≡3 (4)`, `(t/d)=1` by reciprocity, `(−t/d)=−1`. Replayed by brute force for `t,u<120` (14161 coprime cases, no −t square mod d; `RGHOST2-scratch/g1.py`). ES: each `x>P/4` in the positive sector, so positivity propagates; `4/1` is not a sum of three unit fractions. (Sep) failure at `h=P−1`, `(p,q)=(2,3)`: one of `e(a),e(b)` is 0, contradicting a row. No root of 2, −1, −2 mod P by geometric integrality of the P-fibre. Correct.
+6. §§3–5 (stabilization, saturation, row/floor/deformation/frame, return to Bézout): read in full; deformation multiplicity `min(ord_e b_k+k)`, Mittag-Leffler choice of tangent vectors, content-ideal argument of §4.2, frame order via `a^j b^i ∉ ℚ` (torsion Pic trivial on saturated base). No gap found at the level of detail given; exposition is very compressed (see open items).
+
+## Open items (R1)
+* **G2-1 (must, exposition/logic).** §2.1's justification that `gw ∈ G(L)·w₀` is a non sequitur (geometric orbit ≠ real orbit; e.g. a det-5 binary form with `e(S)` negative definite). The correct argument is the Geometry/path argument of §4.3; it must be stated as a hypothesis-explicit lemma in §2.1.
+* **G2-2 (should).** `H` is forced connected under the hypotheses (lift of `1_Q` is bounded, stabilizer `ZH°Z⁻¹`); the disconnected-H machinery is vacuous; add as remark.
+* **G2-3 (should).** Fix weight/QR conventions; cite Levi-semistability of the leading component (Kempf/Hesselink/Kirwan/Ness); note `⟨λ,ker χ⟩=0` and the split one-dimensional torus `M/(ker χ)°`.
+* **G2-4 (scope).** State (E) fails at P (−1, 2, −2 nonsquares ⇒ ≥4 squareclasses), M of RISE Cor. 2.4 fails, `⊬S₄`, `⊬(Sep)`; new content vs `LOGIC_BEZOUT.md` is only the LLL closure; STATUS delta should **replace** the §1E row "IOpen + Bézout does not prove ES".
+* **G2-5 (leads).** G1b, G2, G3 from `GHOST.leads` absent from the note.
+
+## Independent vs same-engine coverage
+All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
