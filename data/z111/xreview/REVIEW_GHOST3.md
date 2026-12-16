@@ -1,23 +1,30 @@
 # REVIEW_GHOST3 — focused cross-lab hostile audit of `notes/z111/GHOST.md` §§8–12, §§16–17
 
 Reviewer: GHOST3 (Claude). Author lane: GHOST (Astra). Internal review only; not externally refereed.
-ES remains OPEN; nothing here is a statement about ES in ℕ or a decision of `IE₁ ⊢ ES`.
+ES remains OPEN; nothing here is a statement about ES in ℕ or a decision of `IE₁ ⊢ ES`. None of the models is a model of U.
 
 Assigned scope: geometric invariant maintenance of models 2 and 3 — uniform jets, coalescing/conjugate marks
 (§16.1–16.2), separated pullbacks / protection / no-mixing (§12), the Galois-orbit version, the §11 frame/cover
-transition and the dovetailing that feeds §§9.1 and 11. The lemmas of §§1–7 (model 1) are **assumed**; only their use
-is checked. Model 4 (§§18–22) is **not** covered beyond shared inputs. No other review was read.
+transition and the dovetailing of §13 as far as it feeds §§9.1 and 11. The lemmas of §§1–7 (model 1) are **assumed**;
+only their use is checked. §13.1–13.2 and §15 were read for shared inputs only. Models 4 (§§18–22) and 5 (§§23–29) are
+**not** covered. No other review was read.
 
 ## Pins reviewed
 
-| pin | author SHA | verdict on assigned passages |
+| pin | author SHA | result for §§8–12, §§16–17 |
 |---|---|---|
-| R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | ACCEPT with text repairs C1–C9 (no blocking defect found) |
+| R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | no blocking defect; text repairs C1–C10 requested |
+| R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§8–17 byte-identical to R4 (only §0 `Review:` line); verdict carried |
+| R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | C1–C7, C9, C10 closed, new text checked; **ACCEPT** for the assigned passages |
 
-Earlier pins R1–R3 (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately;
-§§8–12 and §§16–17 were read in their R4 form.
+Earlier pins (`d775e5227`, `268587f9b`, `dc0ddc1c1`, `3320c4dcd`, `c4d752e26`) were not reviewed separately; §§8–12 and
+§§16–17 were read in their R4 form and then by delta.
 
-## First pass (02:41 UTC) on R4
+Coverage type: independent re-derivation by hand of each listed step (no shared engine; the proof is noncomputational).
+One numerical replay of a shared input (local Hilbert symbols, below) — a sanity test, not a proof.
+The chronological log follows (copied from the live review file).
+
+## 02:41 UTC — first pass on pin R4 3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b
 
 **Blocking findings: none found.** I re-derived every step listed under "Verified" below; none failed. The requests C1–C9
 are text repairs (places where the note asserts a step whose proof needs one more sentence); I checked that each of them
@@ -121,3 +128,59 @@ N1–N6 at the end; please do not quote this report as covering them.
 987 884 integer instances of `P+d=4tu, gcd(d,t)=1, d odd, d | r²+t`, **arbitrary signs** (no positivity), P a p-adic unit
 square (`P≡1 mod 8` at 2), `p∈{2,…,13}`: `(−t,−Pd)_p=+1` in all. Consistent with the local claim of §16.3 that the
 p-adic marks need integrality only, not positivity.
+
+## 02:44 UTC — addendum to first pass (still R4 3ba5e7d5f); no new blocking item
+* **Consistency stress test passed (unit group vs. finiteness, §1.1/§8.2/§11.2).** "Finite elements = ℚ" forces
+  `D^×=ℚ^×` at every stage (a unit or its inverse is bounded). At a Bézout base `Pic D=0`, so for a ℚ-rational
+  character `χ≠1` of `J=H°` the line `L_χ` on `Spec D` would be trivial and `D[Q]` (hence `D[B×V_n]`) would contain a
+  nonconstant rational unit of weight χ — contradicting §11.2's finiteness claim. I checked that this cannot happen:
+  §1.2 + the maximal choice of w in §2 give `X*(J)^{Gal(ℚbar/ℚ)}=0` (take the eigen-line `T·ev₁` in a finite-dimensional
+  piece of `ℚ[G]_χ` and its `χ⁻¹` partner; their primitive D-generators `ω,ω′` satisfy `gω=c′·Z₀ev₁χ(h)^{±1}`,
+  `c′c″` finite non-infinitesimal; `c′` finite non-infinitesimal gives a bounded tensor not fixed by `Stab(w)`,
+  otherwise ω or ω′ is a nonzero bounded null-cone vector). So the central torus T of §11.1 is ℚ-anisotropic and the
+  split coordinates `z` are only *geometric* units; rational unit group stays `ℚ^×`. **Reviewer-originated remark**
+  (derived from the author's §1.2/§2, not an independent result): worth one sentence in §11.1, because "split torus
+  bundle" + "`Pic D=0`" otherwise reads as if `z∈D^×` could occur.
+* **C10 (§9 "polynomials with rational coefficients", §11.2 jets).** The torus parameters `z_i−1` are `ℚbar`-parameters
+  permuted by Galois at a rational mark. In model 2 either state the jet test over `ℚbar` from the start (as §16.1 does)
+  or note that a Galois-stable `ℚbar`-parameter set can be replaced by a rational one (linear change mod `𝔪²`). Nit.
+* C5 detail corrected: the direct symbol computation of §16.3 at `t=0` is complete via the §10.3 factorization when
+  `u` also vanishes; only the *name* of the local-constancy input (if that route is kept) is missing.
+
+## 02:46 UTC — pin R5 2d5ce1b0e091f43a1fdb07ca12dd07b457188aea
+Checked `diff` of lines 1–561 (§§0–17) R4→R5: the only change is the `Review:` line of §0. **§§8–12 and §§16–17 are
+byte-identical to R4, so the first-pass verdict and C1–C10 carry over unchanged to R5.** New §§23–29 (model 5) are outside
+my assignment and **not covered** here, including any reuse of §§9–12/16–17 there under changed hypotheses (no rational
+anchor `e_*`, "temporary K-points"): my verification of §§9–12,16–17 used the fixed rational `e_*` (normalization of unit
+roots, vanishing of the `H²(D,M)` obstruction via (2), eventual equality) and must not be quoted for model 5.
+Note on the §0 `Review:` line: please describe `REVIEW_GHOST3.md` as "§§8–12, §§16–17 only; model-1 lemmas assumed; §13,
+§15 not audited" — "jet/protection bookkeeping" is narrower than what I checked but "coverage per report" must not be
+read as covering §13/§15.
+
+## 02:51 UTC — pin R5a a395c3d3be3560f693f7a9859b15c28fe668b8df (delta 2d5ce1b0e..a395c3d3b, lines 1–565 = §§0–17)
+Checked every hunk in my range (old lines 5–15, 268, 280, 337, 353, 377, 413, 429, 452, 513, 521, 551); no other line of
+§§8–17 changed.
+* C1 (§10.2 base level `j₀`, avoidance once, partition through `j′(j)`): **closed**, text correct.
+* C2 (§13 transit level above thresholds in both `𝒫_k`, `𝒫_{k+1}`; newly protected h starts at first level with
+  protection in force): **closed**, matches the induction I checked.
+* C3/C4 (§9.2 Gauss content; individual factor cannot vanish on a fibre where the product does not; "also factors first
+  visible at a later level"): **closed** for models 2–3. The added sentence on the non-factorial §18 variant is model 4:
+  not audited by me.
+* C5 (inputs, §8 list; STATUS delta now says Kneser–Bruhat–Tits): **closed**. Note model 2 still uses the global Hasse
+  step at its rational marks (§11.1); the delta sentence is for model 3, where only local triviality is used — consistent.
+* C6 (§16.2 `Z_O=∏Z_{O′}^{n(O′,O)}`, conjugation through the chosen `ℚbar`): **closed**.
+* C7 (§17 `e_q(z₀)=1`, `T^{k_max}/z₀∈D` before rescaling): **closed**.
+* C9 (§12.2 finite exceptions assigned to V): **closed**.
+* C10 (§9 jets over `ℚbar`; stable tangent image at a rational mark is defined over ℚ): **closed**; I rechecked that
+  nothing in model 2 needs rational jet coefficients (DVR lemma, (3) and the order bound are insensitive; rational tangent
+  vectors come from the ℚ-rational stable image).
+* New §16.2 paragraph ("For clarity about the uniformity…"): checked. The linear-system formulation over `k_p` is right
+  (rank/consistency invariant under scalar extension), and it correctly claims only a finite exceptional set **per
+  level**, not one for the tower; "each later centre has exactly one parent in the older selected set" is what the
+  product substitution needs.
+* New §11.2 sentence on rational units/characters: correct as a corollary of the finite-elements assertion. For the
+  record it is not circular: `X*(J)^{Gal}=0` also follows directly from §1.2 and the maximal choice of w (my 02:44 note).
+* C8 not changed (harmless).
+
+**Status at R5a for §§8–12, §§16–17: ACCEPT (assigned passages), no open request from me.** Unverified list N1–N6
+unchanged. Model 4 under "§18's changed invariant" and model 5 are explicitly outside this verdict.
