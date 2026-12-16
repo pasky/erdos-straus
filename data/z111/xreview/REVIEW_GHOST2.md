@@ -11,7 +11,8 @@ Inputs: pins in the solver worktree via `git show <sha>:notes/z111/GHOST.md`; pu
 | 01:48 | `268587f9b8e6bbb74105e754e2e3daca9a1d5178` | §§0–7 (R1a, same theorem) | **ACCEPT** §§0–6 (PROVED rel. inputs); §7 leads Assessment |
 | 01:56 | `dc0ddc1c143cac984dfeaf96015bcee808c76498` | §§8–14 second model (+(Sep), DL) | REVISE (scope G2-6; proof-detail G2-7, G2-8); superseded |
 | 02:06 | `3320c4dcd570407965ef8dab6131e072f8275190` | R2a, same theorems §§0–14 | ACCEPT (PROVED rel. inputs); coverage limitation on §§9–10.2, 12 bookkeeping; superseded |
-| 02:12 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | R3: §15 Π⁺/DL⁺, §§16–17 third model (algebraic local marks) | **ACCEPT** (PROVED rel. inputs + Hensel); same coverage limitation |
+| 02:12 | `c4d752e26cfd125ac7dcd21abbe521c787275570` | R3: §15 Π⁺/DL⁺, §§16–17 third model (algebraic local marks) | ACCEPT (PROVED rel. inputs + Hensel); same coverage limitation; superseded |
+| 02:18 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | R4: §§18–22 fourth model (abelian height windows), PW failure | model 3 **ACCEPT** unchanged; model 4 ACCEPT at spot-check depth (lower coverage); §22 ACCEPT |
 
 ## R1 `d775e5227…` — what was checked
 
@@ -50,6 +51,9 @@ Diff vs `dc0ddc1c1` checked: G2-6 (T_Π comparison, novelty = simultaneous LLL),
 **§16.** Marks `e_p:D→ℤ_p∩ℚbar`, `e_*` rational and alone in the real component. Checked: DOR/residues/Bézout/LLL-lattice transfer; finiteness under conjugate-orbit deformation variables (Galois-norm argument); H²(W̄,ℤ/2) as a filtered union of permutation modules, invariants = orbit sums `(P,T_O)` vanishing at marks; evaluation at algebraic marks is the restriction of one rational class; local constancy on `W(ℚ_p)` covers vanishing t or d at `e_p`.
 **§17.** `h=s z e c` with J-part z solved by Newton along the exceptional product T (F′ a nonzero constant on each exceptional over a J-mark), quotient fixed by a rational shift `zδ`; S-part and `c₁` by iteration; `(ec₂,b)=1`. Checked.
 Non-blocking requests: no positivity at `e_p` used in model 3 (state it); §0 headline = model 3; name the induction rule in §15.
+
+## R4 `3ba5e7d5f…` — fourth model and the moving-norm separation
+Model 4 adds, for every fixed ordinary abelian variety A (selective version: A(ℚ) Zariski dense), points of height in `[n,n³]` at every infinite n via relative rigidified-Picard frame towers with `[m]` transitions. Spot-checked: (A)/π₁ at the union (fibre-torus images killed by i!-divisible character inclusions; `π₁(X_i)×π₁(A)` killed by old (A) and `[m]`); H¹,H² of A die under `[m]^*`, so §13.1 and the Brauer obstruction persist; no new geometric units; weights `w(λ)/N_i²` transition-invariant; §20.3 finiteness via (7), an ordinary section of `L₀^l` nonzero at b and the Galois norm `∏σ(a c_j^l)∈D∖0`; selective version adds no points on ordinary B with B(ℚ) finite. §22: Pell `x²−(P²−1)y²=1` has only `ℚ[P]` solutions in models 2–4 (characters carry trivial √d-involution), so the supplied-unit PW window fails — a further not-U witness. Requests (non-blocking): effectivity remark for w(λ)>0, model-4 label kept separate from the STATUS row, explicit FLT3 reference.
 
 ## Independent vs same-engine coverage
 All checks are by hand/reasoning from the note text and standard theorems; the only computation is the elementary Jacobi replay. The proof is noncomputational; no Lean.
