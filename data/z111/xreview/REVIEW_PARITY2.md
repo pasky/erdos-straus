@@ -14,7 +14,12 @@ Live feedback: `campaign-z111/PARITY2.review` (timestamped).
 | 6 | `e0b0374402ea9ef101f3176e6700619084074972` | §9 edits, new §10 | REVISE (minor; scope of §10) |
 | 7 | `46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b` | §§0,9,10 precision; external Proposition | ACCEPT (internal PROVED, stated scope) |
 
-(Updated through later pins below.)
+Final author SHA (director closure 02:38 UTC, `PARITY.done`): **`46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b`** (pin 7); no
+later commits, solver worktree clean apart from `.pi/`.
+
+**Final verdict on §§9–10 at 46b34f7c: ACCEPT as internal PROVED, with the scope written in its §0** (same type and odd
+position only; no opposite type, nonsquare or ES; ordinary §10 consequence ineffective, outside check owed). Not an
+unqualified promotion: see Outstanding issues.
 
 ## What §9 claims (my restatement)
 
@@ -93,6 +98,25 @@ type-restricted product by strong approximation, so no conflict.
 `RPARITY2-scratch/chk1.py` (sympy, uv offline): shear and discriminant formulas; 2-adic intertwiner integrality,
 intertwining and norm ≡1 (4) for all 32256 same-type pairs at 12 primes P≡1 (8) below 300; type/odd-position preservation
 under all 14784 integral conjugations with NB≡1 (4), |B_i|≤3. These are sanity checks only; §9 is not numerical.
+
+## Outstanding issues at the final SHA
+
+* O1 (promotion gate). The rigidity step (§9.3–9.5) is a self-contained, compressed Lindenstrauss-type argument
+  (positive entropy + commuting Hecke homeomorphisms T_q ⇒ invariant unipotent piece). I re-derived every step and found no
+  gap, but it carries an ordinary-integer consequence (§10: for every ε, cap and modulus, every triple of every large prime
+  p≡1 (8) passing a finite split test reaches every compatible same-type patch by one conjugation of norm ≤p^ε). Before
+  any export of §10 as number theory (or as a headline), an outside dynamics/number-theory check and a literature/priority
+  comparison (Linnik, Ellenberg–Michel–Venkatesh, Einsiedler–Lindenstrauss–Michel–Venkatesh, Lindenstrauss AQUE, Khayutin)
+  are owed; §0 now says so. For the U statement (§9, triage BARRIER-BROAD) internal PROVED with two cross-lab reviews is
+  the appropriate label.
+* O2 (not re-audited here). §§1–8 except §3, §4 one-factor minimality and §8.2 as used; the z83 transfer machinery behind
+  §8.2's bounded search; `RISE` §1 recipe in the §10 disjunction (read only for the P≡1 (4)/5 mod 8 exit).
+* O3 (leads inventory, public `PARITY.leads`, archived). Promoted into the note: L3/L4 (§§1–6), L11 (§7), L13 (§8), L14
+  (§9). Not in the note and not claimed anywhere: open ideas L1 (anomalous determinant lattice), L2 (variable conductor /
+  2-torsion), L6 (vertical class groups), L7 (spinor constraints over real √P), L9 (effectivity of the moving weak
+  approximation), L15 (dyadic roots of Hecke classes); retired assessments L5, L8, L10, L12 (with an unpinned scratch
+  check mod 2^k, k=2,3,4), L16 (q²P lift toggles parity back). None is a result; L12/L16 are unreviewed scoped
+  no-go assertions and must not be quoted as proved. No missed result found in `.leads` or `.live`.
 
 ## Coverage and limitations
 
