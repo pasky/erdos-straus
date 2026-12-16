@@ -175,3 +175,58 @@ A common prime ℓ forces `ℓ²|p+4D r²`. For `T^(1/64)<ℓ≤T^(2/3)` there a
 For square Dm factor the fixed nonzero right side over ℤ. Otherwise the element `2D r+ℓ√(Dm)` has both conjugates `O(T)` and fixed norm. There are at most `τ(Dp)²` possible ideals in the maximal order uniformly in m, and `O(log(2T))` generators each, since a growing real quadratic unit has absolute value at least the golden ratio. Thus there are `O(T^(2/3)log(2T))` possibilities for r from this range too. Taking ε small in the bound at fixed r, all remaining bad points cost `o(T)`. This proves (4), with arbitrarily large `|r|`, and completes the theorem. ∎
 
 **How far this takes the descent.** From any one launch there is no obstruction of component, sign of a root representative, or fixed level to reaching an *existing* Type II payment. For a direct numerical check at 3361, start at `(e,b,t,f,h)=(5,34,5,1,1)` with `x=850,k=39`. Use `(X,Z,r)=(91,76,40)` in (4): `A′=20599`, `Y′=5150`, `f′=206`. At the same Y′ take `(e₀,b₀,t₀,f₀,H)=(1,1281,1,5150,3013)` by substitution. The *reverse* path pays at a prime without a fixed `e=1` hit. What is missing is to force the component minimum of h to equal 1. In (4) the small-prime estimate and the large-prime tail force a primitive norm representation, not a prescribed representative for `t r X/Z mod A′`. A split resplit with `H=1` would even require `A′|p+4`, impossible along the large excursions. Neither the count on this high-multiplicity auxiliary graph nor its connectivity is a lower bound for integral solutions. The four screens in §4 remain unchanged.
+
+## 8. Looking for the paid root from both directions
+
+At x in (1), `k | 4eb²+p h²`. Thus `h²≡1 mod k` allows root 1, and `p h²≡1 mod k` pays **Type I** via `k | 4eb²+1` ([GEOM_LATTICE §2](../z84/GEOM_LATTICE.md)). The latter is not a necessary test: it would require p square modulo k. I therefore released the root and tried to force either type by simultaneous inverse steps.
+
+Fix `P=(p−1)/4`. A sufficient test at `X=P+W, k=4W−1` with `p∤X` is any `D|X²` with `4D≡−1 mod k` (I) or `D≡−X mod k` (II). Indeed the residual `k/(pX)` splits with factors `T,p²X²/T` of `(pX)²` congruent to `−pX mod k`: take `T=p²D` in I and `T=pD` in II, using `4X≡p mod k` (require `p∤X`). The denominators are `(pX+T)/k,(pX+p²X²/T)/k`. This is the ordinary divisor test; for one direction of the inverse step below compare [z106 BINOMIAL §1](../z106/BINOMIAL.md).
+
+**A four-way exit.** Seek positive W,Z such that
+
+```
+  L=4WZ−W−Z,    M=L−P>0,    M|WZ.                                   (6)
+```
+
+Normalize the rank-one rectangle, uniquely:
+
+```
+   [ M    Z   ]    =   G [ u ] [w  z],      gcd(u,v)=gcd(w,z)=1.
+   [ W   WZ/M ]          [ v ]
+```
+
+Here G is the gcd of the four entries; divide the first column by its gcd to get `(u,v)`, then both columns are integral multiples of that primitive vector. We obtain
+
+```
+     P = G(4Guvwz − uw − uz − vw).
+```
+
+If **any one** of `u,v,w,z` divides P, there is an ordinary solution at p. The two entries u,w pay II and v,z pay I, in the following precise sense.
+
+* `u|P` iff `u|Gw` iff `M|W²`. This is reduction of the displayed formula modulo u and cancellation of v, followed by the rectangle factorization. Likewise `w|P` iff `M|Z²`. For the latter, `X=P+W=kZ−M` makes `M|X²` and `M≡−X mod k`; exchange W,Z for the other. The windows are p-units: `P≥3WZ−W−Z≥2W−1,2Z−1`.
+* Write `W=bα, Z=aβ, ab=M` (for instance `a=Gu, b=w, α=Gv, β=z`). Put `j=4αβ−1, d=bj−β, n=aj−α`. Then `P+W=ad, P+Z=bn`, `kj=4dα+1`, and symmetrically `ℓj=4nβ+1` for `ℓ=4Z−1`. Thus `D=dα` pays I at X precisely when `α|da²`, equivalently `α|aP` since `α|W`. This is `v|P` by primitive normalization: indeed `(a,α)` and `(b,β)` are positive multiples of `(u,v)` and `(w,z)` respectively. The other test `β|bP` is `z|P`.
+
+In particular at the hard primes `6|P`, any normalized entry ≤3 suffices. For a hand check outside this strip take `p=246241, G=1, (u,v,w,z)=(8,11,16,11)`; only u divides P, and `M=128|176²` pays. These four tests are not necessary for ES.
+
+### Why this particular rectangle
+
+Start with any `1≤d<p` of character `−1`, take `1≤n<p` with `4dn≡1 mod p`, and put
+
+```
+  j=(4dn−1)/p,  a=ceil(p/(4d)), b=ceil(p/(4n)),
+  k=4ad−p, ℓ=4bn−p,  α=aj−n, β=bj−d,  s=(4αβ−1)/j.
+```
+
+Then `j≡3 mod 4`; `a=ceil(n/j)` and `b=ceil(d/j)` since `p/(4d)=n/j−1/(4dj)` and `(j,dn)=1`. Thus `0<α,β<j` and `s` is a positive integer `≡1 mod 4`. Multiplication gives
+
+```
+  k j=4dα+1,  ℓ j=4nβ+1,  k=4bα−s, ℓ=4aβ−s,  kℓ=p s+4ab.
+```
+
+A return `s=1` gives exactly (6) at `W=bα, Z=aβ`; it includes `α=1` or `β=1` since then `s<4`. Conversely for (6) use any displayed factorization and the d,n above; `4dn=pj+1` by expansion, `d,n>0` and `d,n<p` from the window bounds. Also `d=bj−β≥bα` and `n=aj−α≥aβ` (use `4αβ−1≥α+β`), hence `k<4d, ℓ<4n` as required for the ceilings. Finally `(d/p)=(d/j)=−1`: at odd primes dividing d use `pj≡−1` and reciprocity, and if `2|d` use `j≡−p mod 8`. For the last sign use `d≡−β mod j` and `(β/j)=1` by `j=4αβ−1`, again including the supplement at 2. This also locates the square obstruction for unit data. Equivalently `p=K(2a,2β,2α,2b)` for the minus continuant K by expansion. This identity does not force such a short word.
+
+The reviewer's adversarial return `p=33049, (a,b,α,β)=(5,7,4,15)` has `d=1658,n=1191,j=239,W=28,Z=75,M=35`, none of the four normalized entries dividing P. Even testing *all* divisors of X² at `X=P+28,P+75` misses both types: replay by listing divisors of `8290²,8337²` and using the first two congruences of §8. Thus increasing the number of resplittings **at those windows** does not give a universal transfer from a single return. In contrast at 3361 the return from `d=29,n=1130,j=39` has `α=1,b=1`.
+
+There is an alternative return: even allowing larger a,b than the ceilings, `s=p` is exactly `abj=ad+bn`, giving `(ad,bn,pdn)` directly. At fixed d,n this asks for a positive `aj−n|dn`, since the complementary divisor is automatically `−d mod j`. **At the ceilings it cannot supply a hard-prime hit** (reviewer's observation): `k,ℓ<3p` and if `a≥2` then `k<4d≤p/(a−1)`; likewise for b. Hence `kℓ=p²+4ab` requires one of a,b to be 1, say b, and `a≤3`. Now `k|p²+4a` forces `(−a/k)=1`, contrary to `k≡−p mod 4a` and `(a/p)=1`. At larger lifts the exact divisor is not forced.
+
+**Gap.** Neither a return with a paid normalized entry nor the unrestricted alternative is established at a prescribed prime. All of §8 is elementary. The parity `4dn=pj+1` and `4W−1` test do not demand divisibility by eight (F2), the inverse system is prime-only (F3), and neither the star nor a single level or split is predicted universally (F4). The finite examples test formulas, not densities.
