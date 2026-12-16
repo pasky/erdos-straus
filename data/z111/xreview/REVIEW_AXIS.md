@@ -101,3 +101,30 @@ in R5 independently of GHOST §28's `d=2q²` window. Consistent with GHOST's "no
 
 Triage BARRIER-SCOPED is right; STATUS delta none; merge into the FRONTIER §6 Pell-screen line. No novelty
 claim checked against literature (none made). Not ES, not IE₁, not U.
+
+## Addendum — final pin 294bd544ede8cdaf601f93ff84812c3319124e4f (03:04 UTC)
+
+Diffed against the accepted pin 87ffcb01…: one commit, `notes/z111/AXIS.md` only, 5 lines changed, `git diff
+--check` clean. No change to the §§1–2 proofs.
+
+* E1 done: §0 label now makes the geometric application conditional on the §3 chart properties.
+* E2 done: §3 lists row maps retaining the generic point and connected-group torsors, including (10) with a
+  separate torus copy at each power level, and states that flatness alone is insufficient.
+* E3 done: (1) is noted as true over ℤ for every odd m (cyclic unit group, lifting, CRT). Correct, since the three
+  quadratic characters multiply to 1.
+* E4 done: Wilmers LE₁ cited via z83 §4.
+* E5 partial: "(Sep) … `p=2`" fixed; "lies under no ordinary prime (ℓ)" (§2) left as is. Cosmetic only, not blocking.
+* **New conditional failure (author's proof; audited separately here).** Claim: if GHOST R5 has its stated (Sep) and
+  full DL⁺ together with the §3 regular identity branch, then (1) itself fails there. Check: DL⁺ (GHOST §15 (4)) with
+  `b=2`, `G=X²`, `a=2`, `h∈J` positive gives `h=de`, e odd, `2x²+x≡2 mod d`. If `J⊆2R` then `e∉J`, so `d∈J`, and
+  `(4x+1)²=17` in `κ(P)`. That is impossible: κ(P) is regular over K and 17 is a nonsquare in `K=Frac B` (B ⊨ TA).
+  This is exactly the §2 lemma at ℓ=2. So `J⊄2R`. (Sep) with `p=2` and an odd `q∈J` puts the odd part m of `y₁` in
+  J. A certificate (1) for `(x₁,y₁,m)` would then put a root of −1, 2 or −2 into `Frac(R/J)⊆κ(P)`, which is
+  forbidden. **Verified.** It is conditional on R5's stated (Sep)/DL⁺ and the chart properties, as the note says.
+  This replaces my reviewer remark (scalar 2-adic valuation of y₁) with an argument that uses only stated ring
+  properties, so the remark no longer needs separate director review.
+
+**Final verdict on 294bd544ede8cdaf601f93ff84812c3319124e4f: ACCEPT** (§§1–2 PROVED rel. z83 §10 conservation,
+Wilmers LE₁, z79 (Sep), z75 W_d; §3 BARRIER-SCOPED, conditional on the listed chart properties). Coverage: full
+paper audit of both pins, plus the independent ordinary replay (472 cases, 0 failures) as above, which is unaffected
+by the diff. STATUS delta none. Merge into the FRONTIER §6 Pell-screen line. Not ES, IE₁ or U.
