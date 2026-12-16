@@ -128,8 +128,36 @@ def asymmetric():
     print('asymmetric projection OK: M =', M)
 
 
+def single_defect_8():
+    p, k, L = 241, 47, 11716
+    A, B, C, D = 59**171, 809**3*3, 59, 809*3**3
+    assert prime(k) and all(prime(r) for r in (3, 59, 809))
+    assert gcd(A, B) == gcd(C, D) == gcd(p, k*A*B*C*D*(A+B)*(C+D)) == 1
+    assert (A+B) % k == (C+D) % k == 0
+    assert (59**64 + 809) % k == (3*59**21 - 1) % k == 0
+    # Lift y odd. At each step p^(L*step) = 1 + slope*q^(n-1) mod q^n.
+    y, step = 1, 2
+    for q, e, first in [(809, 3, True), (3, 3, False), (59, 171, True)]:
+        for n in range(2, e+1):
+            place = q**(n-1)
+            W = pow(p, L*y, q*place)
+            error = (1+p*k*W if first else p*k+W) % (q*place)
+            assert error % place == 0
+            slope, rem = divmod(pow(p, L*step, q*place) - 1, place)
+            assert rem == 0
+            coeff = slope * (p*k*W if first else W)
+            y += (-(error//place) * pow(coeff, -1, q) % q) * step
+            step *= q
+    M = L*y
+    assert M % 8 == 4
+    assert (1+k*pow(p, M+1, 8*A*B)) % (8*A*B) == 0
+    assert (pow(p, M-1, 8*C*D)+k) % (8*C*D) == 0
+    print('fixed cubic one-defect control OK: 8/241')
+
+
 if __name__ == '__main__':
     replay()
     small_classes()
     projection()
     asymmetric()
+    single_defect_8()

@@ -344,6 +344,13 @@ To lift, take `M=L y` with y odd. At q solve for `W=−1/(pk)` at the high first
 
 **What is missing.** The negative valuation `−z` in T need not be small. Even though the negative-sign pair `R,S` is integral, it needs `b+mz` copies of q in R, whereas the two rows share only b. With the prescribed precision in the progression for k, `v_q(p²k²−1)=s_q` is fixed and is eventually smaller than `b+mz`. So it would be incorrect to infer transfer merely because the negative-sign pair has integral entries. This is a genuine missing common factor at the exact support; it has not been paid for.
 
+**Fixed-cubic control (finite, separate from the supply theorem).** There is an actual one-defect pair even at `8/241` with `m=3`. Take `k=47` and
+
+    A=59^171, B=809³·3, C=59, D=809·3³,
+    R=59^64, S=809, T=59^{−21}, Z=3.
+
+These satisfy (14), with `R/S≡−1`, `T/Z≡1 mod k`. Both marks in (6) hold at a common `M=11716 y` for a positive odd y. Replay by `single_defect_8()` in the §3 command: starting with y odd, lift for the first mark through `809³`, the second through `3³`, and the first through `59^171`, then check the full moduli directly. The direct denominator check for `8/241` is in the same command. This rules out simply dropping the single inequality at **shallow** depth, even for the fixed cubic, in a numerator-uniform transfer. It is not a test of D's deep cutoff or of a four-specific repair. Here `v₂(M)=2`.
+
 ## 10. A nonidentity scaling of the valuation vectors
 
 The exact matrix in (11) is not essential. In (6) put
