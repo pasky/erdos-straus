@@ -11,7 +11,7 @@ expert-level deep reference is `FRONTIER.md`. Citations of "STATUS.md §…" wri
 * **The Erdős–Straus conjecture (ES) is open.** Nothing here proves it, conditionally on any standard conjecture or
   otherwise. Nothing here disproves it either.
 * All proofs are reviewed internally only: hostile reviews by other model instances, usually including one cross-lab
-  review (GPT “Astra” for Claude work, and Claude Opus or Fable for Astra work). **Nothing is externally refereed.** No campaign theorem has been posted or submitted. The only
+  review (Astra for Claude work, Opus for Astra work; some past reviews used Fable, z112 used Astra only). **Nothing is externally refereed.** No campaign theorem has been posted or submitted. The only
   external contribution is an audit of other people's claimed proofs, plasma-ai/erdos#65, merged 2026-11-10.
 * **Where everything ends (Assessment; FRONTIER one-paragraph summary, §2–3).** About 280 tasks up to 2026-10-19 and about
   30 waves since, across every phase, several advisory boards and three labs' models, all reduce to one statement, called
