@@ -8,6 +8,17 @@ falsification tests and one comparison ring; it is not part of the audited proof
 
 ES remains OPEN. Nothing reviewed here claims ES, ES for large primes, a nonresidue theorem, or an `IE₁` decision.
 
+**Final author pin: `46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b` (pin 7; director closure in `PARITY.done`, 02:38 UTC,
+after a provider interruption of the solver). Final verdict: ACCEPT for §§1–8 and §10 rel. §9 as PROVED rel. the
+stated inputs; ACCEPT for §9 on one full hostile pass with no gap found, subject to the limitation stated in
+round 5 (long self-contained entropy/shearing proof; second independent audit and outside expert/literature check
+owed before promotion). No REVISE or REJECT item is outstanding on the mathematics. Outstanding: (i) triage wording
+(positive necessary tests for U-models rather than BARRIER-BROAD) is the director's call; (ii) unused leads exist
+only in the control files and in "Leads inventory" below, since the solver could not add them to the note.**
+Coverage is cumulative: round 1 audited pin 1 in full; rounds 2–7 audited each delta in full; the seven commits are
+linear, each touches only `notes/z111/PARITY.md` (+415 lines in total), and `git diff --check` is clean on
+`0421c518d..46b34f7cc`.
+
 ## Round 1 — pin 1 `3fef16062191fa85a6b05983570686cd06e97b4c` (§§0–6; 00:52–01:05 UTC, 16 Dec 2026)
 
 **Verdict: ACCEPT (mathematics, as PROVED rel. the stated inputs); REVISE (wording items E1–E6 below, none
@@ -263,6 +274,66 @@ promotion is appropriate. Clarifications C1–C8 requested (text only).** Delta 
 * **Leads inventory at this pin** (public `PARITY.leads`, L1–L16): in the note — L3, L4, L11, L13, L14. Not in the
   note — L1, L2, L5, L6, L7, L8, L9, L10, L12, L15, L16 (negative or open). I asked for a closing section recording
   them before the final pin.
+
+## Final coverage at `46b34f7ccd39fdb3fa87d82660fe10a8f7bf8f6b`
+
+| Section | Claim (scope) | Label as audited | Verdict |
+|---|---|---|---|
+| §1 | three `∀E₁` searches in U: parity-2 point (`n≡1 (8)`, `3∤n`, nontrivial point); both types (`n≡1 (24)`); escape at 9 | PROVED rel. z83 §10 conservation, Bézout | ACCEPT |
+| §§2–6 | infinite prime P with one four-square point: shadows dense in `S³×∏_ℓ` local shells | PROVED rel. §1, strong approximation, Minkowski, Skolem–Noether; §4 self-contained | ACCEPT |
+| §7 | same density from any `Q₀` by intertwiners of norm `≤P^ε` | PROVED rel. §§3–6 and search (8) | ACCEPT |
+| §8 | triples: Zariski-dense real directions by conjugations of norm `≡1 (4)`, `≤P^ε`, under infinitely many split `ℓ≡1 (4)`; same type | PROVED rel. search (11), class-group finiteness, an ultrapower | ACCEPT |
+| §9 | triples, `P≡1 (8)`, split supply (12): density in every compatible patch of the supplied type and odd position | PROVED rel. §§3.3, 4, 8.2 and ordinary entropy theory | ACCEPT on one pass; second audit and expert check owed |
+| §10 | finite uniform form (also an ordinary statement in ℕ); in U either `(G)_b` or the §9 conclusion | PROVED rel. §9, RISE Prop. 1.1, PNT in progressions | ACCEPT rel. §9 |
+
+* **Independent vs same-engine.** The note has no computational input. Everything above was re-derived by me;
+  the finite sub-claims were replayed with my own exact-integer scripts (rounds 1–4). No same-engine replay exists
+  or was needed. Inputs read for applicability only are listed under "Coverage and limitations".
+* **Hypotheses actually used.** U enters only through the bounded searches of §1, (8) and (11) (LE₁ in `IE₁`, then
+  `∀E₁` conservation) and division by ordinary integers; primality of P only through "prime to every ordinary
+  prime" and non-proportionality to a rational axis (`P≠d t²`); the all-squares hypothesis only to supply a triple
+  and the split primes.
+* **Why this is not ES, and what remains.** All conclusions concern fixed real caps and fixed ordinary
+  congruences. For triples they stay inside the supplied mod-4 type. The missing type at a prime `≡1 (8)`
+  (`notes/z110/QUAD.md` §18: equivalently `d≡3 (4)` with `−P` a square mod d) is not produced, so no certificate
+  `(G)`, no nonresidue, no exclusion of an all-squares prime in a U-model, and no statement about ES or its
+  provability in `IE₁`. The ordinary corollary of §10 is an unrefereed internal statement with no priority claim.
+* **No promotion without:** the second audit of §9 agreeing, and the outside literature comparison the note
+  itself says is owed.
+
+## Leads inventory (public `PARITY.leads`, L1–L16)
+
+In the final note: L3 (§1), L4 (§§2–6), L11 (§7), L13 (§8), L14 (§§9–10). L1, L2, L6, L7, L8, L10 are recorded in
+`PARITY.leads` (archived by the director under `incident-PARITY2/`) as stalled or retired, with their gaps.
+At the director's request the substance of five unused leads is recorded here. **They are the solver's
+unreviewed, unfinished suggestions, not theorems; I did not verify any of them.**
+
+* **L5 (retired as standalone).** View a norm-P quaternion through its left and right projective lines over
+  `k=R/P`; equality of the two lines means trace zero (by size), i.e. a triple. On a generic line with no ordinary
+  stabiliser two distinct rational-Hecke orbits can be exchanged freely, so the ordinary action alone forces no
+  fixed point. The rank-four patches of §§2–7 are also compatible with squares `P=m²` and with finitely many
+  conditions `[P/d]_{2^r}=1` when m is a high power; an extra descent using primality or a growing datum is needed.
+* **L9 (open).** Moving weak approximation: §5 excludes rational directions via one prime plus support at all
+  other odd primes, so each fixed patch is forced by a finite covering of the compact adelic shell; for a PA
+  initial segment C of R this should give C-relative finite certificates. Open: push effectivity beyond the cut,
+  ideally to scale `√P` for one coordinate (which is what an exactly vanishing coordinate would need).
+* **L12 (retired).** Abelianisation of the quaternion unit groups modulo `2^k` (`K₁` of Lipschitz units together
+  with ordinary units) kills the parity class; a finite check for `k=2,3,4` was reported from scratch only, with
+  norm compatibility needed modulo `2^{k+1}`. Congruence-level `K₁` of the non-maximal order already admits strong
+  approximation by stabilised ordinary units, so no parity obstruction or forcing comes from this side.
+* **L15 (open).** Fractional Hecke powers: under all-squares the class `λ_q` of a split prime in
+  `Pic(R[√−P])` has arbitrary dyadic roots, while `λ_q` acts on embeddings by the q-rays (entropy `log q` on the
+  framed shift). A continuous root on the same shift would meet dimension/periodic-point restrictions, but the
+  arithmetic root acts through a nonstandard ideal of size `≳√P` and need not be continuous or single-valued on
+  shadows; the suggestion is to look for an algebraic joining instead.
+* **L16 (retired as direct route).** Lifting to `q²P` with `q≡3 (4)` non-split gives primitive triples of type 2;
+  the local condition "q divides all coordinates" would descend to P, but crossing the q-tree to the imprimitive
+  locus costs an odd q-valuation and toggles the type back. Ordinary weak approximation from these moves cannot
+  repair this.
+
+No result that reached pin quality was left out of the note. The solver's last `.live` (02:28 UTC: quartic roots at
+a moving modulus from a binary frame of determinant P with square off-diagonal) was an unstarted direction, not a
+result; per the director it is not reconstructed here.
 
 ## Coverage and limitations
 * Independent (own derivations and own exact-integer scripts in `RPARITY-scratch/`, not committed): all of §§1–10 (§§9–10 by derivation only; no numerical content).
