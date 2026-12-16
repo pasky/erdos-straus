@@ -13,6 +13,7 @@ height windows, the two variants, the Pell/PW separation) and its compatibility 
 | R4 | `3ba5e7d5f8d5009eec80530c9e873c6ff5b4a52b` | REVISE (wording/scope A1–A4; no mathematical error found); coverage partial |
 | R5 | `2d5ce1b0e091f43a1fdb07ca12dd07b457188aea` | §§18–22 byte-identical to R4 (diff = §0 Review line + appended §§23–29): same verdict, A1–A4 open. Model 5 (§§23–29) is outside this report's scope and **not audited here** |
 | R5a | `a395c3d3be3560f693f7a9859b15c28fe668b8df` | **ACCEPT at the label stated in the note** (A1–A4 all applied and checked); coverage partial (C2, C4); not a STATUS row; model 5 not audited here |
+| main | `579f2e656eb8349e4399ba7ae8554b6cc10cc8fe` | §§18–22 byte-identical to R5a (diff touches §§0,7,15,23,29 only): **ACCEPT at the stated label**, coverage partial; model 5 not audited here |
 
 ## Verdict at R5a (02:52 UTC)
 
@@ -66,8 +67,9 @@ comparability of local norms under the universal rigidified isomorphisms accepte
 spaces (for `[m]`-pullback: an isomorphism of line bundles on `A×A^∨` over `ψ(ξ)=mξ+const`); the note does not write it out. C4 all of §§1–17 is input.
 
 ### Engines
-Pure proof reading and independent derivation; no computation (none is relevant: the note itself states no numerical
-experiment certifies §§18–22). Same-engine coverage: none. Independent coverage: B1–B11 above.
+Pure proof reading and independent derivation. A trivial sanity script (theorem-of-the-square coefficients and lattice
+divisibility, `Ell_E` bounds under doubling on `y²=x³−2`, `T_k(P)` Pell units; scratch only, not committed) passes; it
+certifies nothing about the construction (the note itself states no numerical experiment certifies §§18–22). Same-engine coverage: none. Independent coverage: B1–B11 above.
 
 ### Why this is not ES / what remains
 Model 4 is a model of a *relaxation* (IOpen + Bézout + (Sep) + DL⁺ + fixed-rank Gram LLL + fixed abelian windows), not
