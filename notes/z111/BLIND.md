@@ -1,8 +1,9 @@
-Result: Every pattern of quadratic signs beyond a fixed initial interval occurs on an uncovered profinite unit; in particular dense profile covering PC(F,η) is false for every F.  Label: PROVED (relative to the Elsholtz–Tao class description and square exclusion, and classical Mertens; no GRH)
-Scope: All seven congruence families simultaneously, with no bound on their periods. This refutes a proposed sufficient hypothesis for ES, **not ES**, and gives no failing integer.
-Review: cross-model report `data/z111/xreview/REVIEW_BLIND.md`, coverage per report.
-Triage: REFUTATION (hypothesis in `FRONTIER.md` §7, z68, not the conditional implication) / BARRIER-BROAD
-STATUS delta: none
+Result: For each sufficiently large B a suitable all-square prefix through B extends to an uncovered profinite unit with **any** later quadratic signs; dense profile covering PC(F,η) fails for every F.
+Label: PROVED rel. Elsholtz–Tao class description and square exclusion, classical Mertens and the z78 `WILD_ES` §6.2 moment (reproved); Dirichlet for finite prime realizations. No GRH.
+Scope: All seven families and all periods simultaneously on profiles. No bound asserted on the initial threshold; in particular no conclusion at B=7. A finite-period test at fixed y also fails for unrestricted primes; no refutation with y tied to prime size as `(log p)^A`, A>1. **Not ES**, no failing integer.
+Review: cross-model reports `data/z111/xreview/REVIEW_BLIND.md`, `REVIEW_BLIND2.md`, coverage per report. Director revision of scope, references and consequences from the original committed theorem.
+Triage: REFUTATION (hypothesis in `FRONTIER.md` §7, z68, not the conditional implication) / BARRIER-BROAD (profile tests, §1)
+STATUS delta: §4 refute z68 PC(F,η) for all F,η, not z84 PC. Update FRONTIER §§3,4,7 (z68, z76, z84), WAVES z68/z76 and OPERATIONS z76 accordingly.
 
 # BLIND — can the global character force a class?
 
@@ -21,11 +22,11 @@ During the blind phase I tried to use a least quadratic nonresidue and the follo
 
 ## 1. Statement
 
-Use `Z66_UCOVER.md` §1 notation: a profile is a point of `∏_q ℤ_q^×` over primes q, and U is the set in **none** of the seven Elsholtz–Tao (ET) Prop. 1.9 family classes. A class r mod m means the usual cylinder; r must be a unit mod m to matter. Use the actual periods, not necessarily minimal ones. This U is not a set of primes. Write μ_q for normalized Haar measure on the q-adic units.
+Use `Z66_UCOVER.md` §1 notation: a profile is a point of `∏_q ℤ_q^×` over primes q, and U is the set in **none** of the seven Elsholtz–Tao (ET) Prop. 1.9 family classes. A class r mod m means the usual cylinder; r must be a unit mod m to matter. Use the actual periods, not necessarily minimal ones. These are exactly the seven rows in `notes/z78/WILD_ES.md` §6 defining the menu for `Z68_PC2.md` §1 (split I3 into its unit roots and discard all non-unit residues). This U is not a set of primes. Write μ_q for normalized Haar measure on the q-adic units.
 
 **Theorem A (branching).** Fix `0<β<1`. For every sufficiently large B there is an assignment of square units at all primes through B with the following property. At each next prime q, in increasing order and given all earlier choices on the tree, there is a set of allowed q-adic units of measure at least
 
-    1 − 2 / (log(3q))^β.
+    1 − 2 / D_q,    D_q=max(8,(log(3q))^β).
 
 Every path following these choices lies in U. In fact the proportion of initial assignments with this property, in product Haar measure on the square subgroups, is at least `1−B^(−1+o(1))`.
 
@@ -33,9 +34,11 @@ In particular one can impose *any* sets of measure strictly greater than `2/(log
 
 **Consequences.**
 
-1. `Z68_PC2.md` §1, **PC(F,η) is false** for every F and every `0<η<1/2`. Take all nonsquares past B. One profile outside every ET class satisfies the nonresidue count for every sufficiently large y. This answers the dense-support question in that note §6 O2, without requiring the other coordinates to be 1. It is not a statement about `PC` in the sense of `notes/z84/SUMPROD_EXPAND.md`. The conditional transfer in `notes/z76/ALPO_TRANSFER.md` §6 remains correct but its hypothesis fails even with no height limit.
-2. More to the point, take **any** prime `p≡1 mod 8` square modulo all odd primes through B, with p>B. The signs at *all* odd q other than p may be prescribed as `(p/q)=(q/p)`, not merely chosen to have large counts in selected intervals. At p choose a unit: no local zero is being matched. One may even match the coset of p modulo the `k(q)`-th powers of the q-adic units for every q>B other than p if `1≤k(q)<(log(3q))^β/2`: for large B the index is `gcd(k(q),q−1)` by cyclicity mod q and lifting. Examples of arbitrarily large such p follow by Dirichlet with the finitely many square prescriptions. One can match the good initial assignment to *any fixed finite precision* first, then take p in that progression and prescribe the tail data. Thus even quadratic statistics with the exact correlations of an actual prime character cannot prove a covering statement for **all profiles** with those data.
-3. The quantifiers matter. Given a path and **finitely** many family classes, infinitely many primes avoid them, by Dirichlet and CRT, and can match any finite list of the path's local congruences. There is no single prime conclusion for infinitely many classes. In particular, a proof using exact residues of the *same small integer* rather than cosets in these local unit groups does not fall to this argument.
+1. `Z68_PC2.md` §1, **PC(F,η) is false** for every F and every `0<η<1/2`. Take all nonsquares past B. One profile outside every ET class satisfies the nonresidue count for every sufficiently large y. This answers the dense-support question in that note §6 O2, superseding Cor K’s sparse obstruction without requiring the other coordinates to be 1. Compare `Z55_HCF.md` C3.3 for a smaller menu. It is not a statement about `PC` in the sense of `notes/z84/SUMPROD_EXPAND.md`. The conditional transfer in `notes/z76/ALPO_TRANSFER.md` §6 remains correct but its hypothesis fails even with no height limit.
+2. More to the point, take **any** prime `p≡1 mod 8` square modulo all odd primes through B, with p>B. The signs at *all* odd q other than p may be prescribed as `(p/q)=(q/p)`, not merely chosen to have large counts in selected intervals. At p choose a unit: no local zero is being matched. One may even match the coset of p modulo the `k(q)`-th powers of the q-adic units for every q>B other than p if `1≤k(q)<(log(3q))^β/2`: for large B the index is `gcd(k(q),q−1)` by cyclicity mod q and lifting. Examples of arbitrarily large such p follow by Dirichlet with the finitely many square prescriptions. Through B only the signs of p are being matched; the profile starts with a good square assignment, not necessarily the actual q-adic values of p. Thus even quadratic statistics with the exact correlations of an actual prime character cannot prove a covering statement for **all profiles** with those data.
+3. The quantifiers matter. Given a path and **finitely** many family classes, infinitely many primes avoid them, by Dirichlet and CRT, and can match any finite list of the path's local congruences. There is no single prime conclusion for infinitely many classes. In particular, for each sufficiently large fixed y and finite F(y), impose the path of item 1 at all odd primes through y to level one, and modulo every period ≤F(y). Some prime `p>max(y,F(y))` in that progression has the required nonresidue count but its induced profile (`π_q=p` off p, `π_p=1`) misses every such period. The size of p here is uncontrolled; the test with `y=(log p)^A`, `A>1`, is untouched.
+
+**Barrier scope.** Even infinitely many adaptive local tests leaving measure `>2/D_q` at every successive prime beyond a sufficiently large square prefix cannot guarantee an ET hit over all profiles. Unlike finite-menu and sparse-survival tests, this admits densely prescribed nonresidues against the *entire* menu. A proof using exact residues of the same size-constrained integer rather than these local sets does not fall to this argument.
 
 ## 2. Analytic input
 
@@ -50,9 +53,9 @@ For clarity, the second is the elementary high-moment input already used for the
 * I-4, II-1: `Σ_{ab=h} τ(a+b)` each;
 * I-2, II-3: `τ₃(h)` each, and I-3: `τ₃(h) 2^ω(h)` (unit square roots at an odd divisor).
 
-II-2 has `m=4h−1`, count at most `τ₃(h)`. No other m enter. Square exclusion is as in `EXPONENT_COVERING.md` Theorem 1.2 (ET and the primitive square-class obstruction).
+II-2 has `m=4h−1`, count at most `τ₃(h)`. No other m enter. Square exclusion is as in ET Prop. 1.6 and `EXPONENT_COVERING.md` Theorem 1.2 (ET and the primitive square-class obstruction).
 
-All fixed powers of divisor functions have polylogarithmic harmonic sums by Euler products. For the two divisor sums apply `(Σ_i z_i)^j ≤ (#i)^{j−1} Σ_i z_i^j` and Cauchy–Schwarz in the pair of factors with weight reciprocal to their product, peeling off the powers of τ(h). For the polynomial divisor weight, take dyadic boxes and fix the smaller-scale variable. In the larger variable x of scale X the polynomial is linear or quadratic, positive, `≪X⁴`, with at most two roots mod each prime power (for the quadratic `4dx²+1` there are none at 2 or primes dividing d). For any fixed k,
+All fixed powers of divisor functions have polylogarithmic harmonic sums by Euler products. For the two divisor sums apply `(Σ_i z_i)^j ≤ (#i)^{j−1} Σ_i z_i^j` and Cauchy–Schwarz in the pair of factors with weight reciprocal to their product, peeling off the powers of τ(h). For the polynomial divisor weight, take dyadic boxes and fix the smaller-scale variable. In the larger variable x of scale X the polynomial is linear or quadratic, positive, `≪X³`, with at most two roots mod each prime power (for the quadratic `4dx²+1` there are none at 2 or primes dividing d). For any fixed k,
 
     τ(P(x))^k ≪_k Σ_{b|P(x), b≤X} τ(b)^{O_k(1)}.
 

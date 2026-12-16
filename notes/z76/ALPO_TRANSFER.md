@@ -6,6 +6,8 @@ STATUS delta: Add to the existing genus row: CONDITIONAL on GRH (Dirichlet), M_g
 
 # Transfer audit: path signs, positive periods and the quadratic GRH bridge
 
+> **Erratum (z111):** The profinite covering hypothesis PC(F,η) of `Z68_PC2.md` §1 is false for every F,η (`notes/z111/BLIND.md` §§1–3, PROVED rel. ET and Mertens). This refutes the hypothesis, not the implication or ES; a version restricted by `y=(log p)^A`, A>1, is untouched.
+
 Secondary triage for export: §§2–3 METHOD-CX, §4 BARRIER-SCOPED, §6 bridge upgrade for the existing z68 frontier entry (not a STATUS claim of eventual ES).
 
 ## 1. What is actually in the source

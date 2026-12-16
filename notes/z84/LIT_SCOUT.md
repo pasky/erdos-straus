@@ -6,6 +6,8 @@ STATUS delta: proposal, row by row in §2.2. Do not relabel whole rows; relabel 
 
 # z84 LIT_SCOUT — literature catch-up and indirect-inspiration scout, 2026-11-20 … 2026-12-04 (Round 1)
 
+> **Erratum (z111):** The profinite covering hypothesis PC(F,η) of `Z68_PC2.md` §1 is false for every F,η (`notes/z111/BLIND.md` §§1–3, PROVED rel. ET and Mertens). This refutes the hypothesis, not the implication or ES; a version restricted by `y=(log p)^A`, A>1, is untouched.
+
 ES is OPEN.
 
 **Conventions.**

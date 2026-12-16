@@ -6,6 +6,8 @@ STATUS delta: none
 
 # z78 — Masullo's announced GRH manuscript: what, if anything, transfers to ES
 
+> **Erratum (z111):** The profinite covering hypothesis PC(F,η) of `Z68_PC2.md` §1 is false for every F,η (`notes/z111/BLIND.md` §§1–3, PROVED rel. ET and Mertens). This refutes the hypothesis, not the implication or ES; a version restricted by `y=(log p)^A`, A>1, is untouched.
+
 **Bottom line.** Even granting the claim in full (GRH for every unitary Hecke character of every number field), the
 campaign gains no mechanism. The (★)/B2 count expands only into Dirichlet characters, so Hecke GRH adds nothing beyond
 the Dirichlet GRH the campaign already assumes. This was already priced in by `CONDITIONAL_ES.md` §5, table row "GRH
