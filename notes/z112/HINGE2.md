@@ -2,7 +2,9 @@
 
 Result: On actual equal-multiplier reflections in the `μ=1, k>p` branch, a unit-orbit test at *any* even delay extracts an ordinary solution for four; the test can be replaced by a single divisibility when `s=1`. A hard-prime example uses both full marks, with neither specializing on its own labels.  Label: PROVED (elementary, relative to the HJ dictionary in `DEDEKIND_ES.md` §4 and quadratic reciprocity).
 Result B: At every fixed prime `p≡1 (8)` both opposite marks with *the same prime multiplier* can be forced globally on separate rows sharing the entire negative anchor `(p^{2^w}+1)/2` and a comparable positive anchor, for unbounded dyadic depth w. Even matching their shapes and scales to arbitrary precision and stripping arbitrarily high perfect powers need not transfer. Label: PROVED rel. Dirichlet and fixed-AP PNT, Bombieri–Vinogradov, the lower linear sieve, quadratic reciprocity.
-Scope: A is a sufficient subcase of the reflected criterion, not existence of such pairs at arbitrary primes. B uses **different** labels on the two rows, not a common direction as in CONTACT §11. No proof of ES. No priority claim.
+Result B′: The corresponding labels in B can have **identical prime supports**, with arbitrarily high common valuations and differences of valuations divisible by m. Label: PROVED rel. B's inputs.
+Result C: At each Mordell-class prime, on two actual opposite rows one can attain equality in the determinant threshold (7), with the exact same **sum** as multiplier and overlap `k^{1−o(1)}`. Label: CONDITIONAL on Dickson's conjecture for eight affine forms, plus elementary arithmetic and QR.
+Scope: A is a sufficient subcase of the reflected criterion, not existence of such pairs at arbitrary primes. B, B′ and C use **different** labels on the two rows, not a common direction as in CONTACT §11. C and B′ are separate constructions. No proof of ES. No priority claim.
 Review: internal hostile Astra, `data/z112/xreview/REVIEW_HINGE2.md`, same model, cross-lab review owed.
 Triage: METHOD-CX (global marked rows without the final common-label condition)
 STATUS delta: none
@@ -12,7 +14,7 @@ STATUS delta: none
 | Screen (`data/z58/screens`) | Scope |
 |---|---|
 | F1 odd squares | We use a nontrivial negative character at the fixed prime. The negative Jacobi condition is impossible on units at an odd square, not an exclusion of scaled solutions. |
-| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B works even at `8/241`. No assertion on the C-even line. |
+| F2 numerator 8 | Even an exact pair at `8/241` can miss the transfer test. The output uses 4, not 8. The §3 example is not jointly marked at 8 and its displayed ordinary word uses a factor 4 insufficient for 8. B and B′ work even at `8/241`. C also includes `8/241` by its local hypotheses. No assertion on the C-even line. |
 | F3 composite zeros | No composite base, in particular neither 4545 nor any of the 285 composite zeros. |
 | F4 prime line zeros | No claim that any one line succeeds at all primes. The test can succeed at 193, a zero of the `b=1` line. |
 
@@ -141,3 +143,74 @@ Finally set `M=L y` with y odd. It suffices to impose, at the full powers of the
 Both targets are 1 modulo `q^{s_q}` at their assigned q. Powers of `p^L` fill this group at every higher q-power by odd-prime binomial lifting: each further q-th powering increases the valuation of the difference from 1 by exactly one. Thus only a class modulo a power of q is prescribed on y. All the classes and oddness are simultaneous by CRT. Since `v₂(M)=w`, we have the negative sign on the **whole** U, not just at its radical; V and the dyadic sign were settled by L. Substitution of (8) gives (6) and exact failure at `2h` in both marks. This proves B. No averaging over the input p occurred; the auxiliary-prime sieve preceded the choice of the private exponents.
 
 **Outstanding.** Even completely specifying the nonresidue on the shared part and keeping all private factors in the residue class `1 mod pJ` did not force the additive test after stripping. For this example some prime factor of `(k−1)/2` above the smooth range must still occur in the order of `−V/U` modulo k. The construction also works at `8/241`, so some arithmetic input not retained there is needed for an ordinary proof.
+
+### 5.4 Same supports, even with arbitrarily high minima
+
+**Theorem B′.** Fix also a positive odd integer S before w. We can replace U,V in B by comparable coprime anchors `U*,V*` containing the old U,V respectively so that
+
+    rad A = rad C = rad U*,      rad B = rad D = rad V*,
+    gcd(A,C)=U*,                 gcd(B,D)=V*.
+
+All valuations on the common supports are at least S and **each difference of valuations is divisible by m**. The private multipliers of the anchors are still powers with the disjoint alphabets of B. The sign of W on `U^S` is negative and it is positive on the remaining common factors (so not constant on `U*`). We can also require the labels themselves to be S-th powers (S odd) by taking m divisible by S. The pure supports are matched before the private powers begin, without leaving any new prime factor to check.
+
+**Proof.** Denote the two sets of eight numerator and denominator primes across the two rows by `Q₁,Q₂`. Use
+
+    U* = (U ∏_{q∈Q₁} q)^S,          V* = (V ∏_{q∈Q₂} q)^S.
+
+Take V in `(U,(1+ε)U)` and all q in the same interval `(R,(1+ε)R)` far above V and J, by fixed-progression PNT. For `(1+ε)^{9S}<2` these anchors are within a factor two. In L also include `U^{S−1}`, the order at `V^S` and all `q^S`; the dyadic part is unchanged. Then `s_q>S`, so the negative and positive congruences in (8) can be required modulo `U^S,V^S` respectively while keeping the q congruences as stated. As before `−V*/U*` is square modulo k, by oddness of S and the individual square characters. Use this new target in §5.3, and use the new anchors also in the real approximation. Choose k beyond `U*+V*` and as large as needed for any fixed prime factors of S. At each q solve for y at the **full** assigned exponent including the common S; at the other row the opposite target is automatic at precision S since both targets are 1 there. On `U^S`, raising `p^{2^w}` to any odd multiple of `U^{S−1}` gives −1 by the binomial theorem prime by prime. This proves all assertions. The unbounded extra exponents still occur on different sides of each prime. Their divisibility by large m gives no sign cancellation at a prime of the multiplier.
+
+## 6. Exactly one step from identical labels
+
+B gives no good upper bound for the determinant in (7). Next we hit its **first possible positive value**. This changes the mechanism: here the common part is large even on the log scale of each label, and the sums match exactly, rather than only having a common divisor. We no longer match all supports or have unconditional prime inputs.
+
+**Theorem C (conditional).** Take any fixed prime `p>30`, `p≡1 (24)`, `p≡1 or 4 (5)` and `p≢−1 (7)`. This includes the six Mordell classes and also 241. For `h=4 or 8`, choose any positive real z. Subject to Dickson's conjecture for eight affine forms there are (6) with `M→0` profinitely and `k→∞`, satisfying
+
+    A+B=C+D=k,          ad−bc=k,           A−C=D−B=UV,
+    A/B,C/D → z,        gcd(AB,CD)=UV=k^{1−o(1)},
+    W≡1 mod 4hUV,       χ(UV)=−1.                                (9)
+
+The second mark fails with h replaced by `2h`. At any fixed precision `p^j`, `j≥1`, U and V can have **any** prescribed unit residues `u,v` with `χ(uv)=−1`. Thus even the entire sign at p can be carried on the common part. Compare the three non-reflected rows in CONTACT §§1–4, where different multiplier primes and different large primes per label were used.
+
+In particular `|A/k−C/k|=UV/k`. With the two sums equal to k, (7) alone gives either identical rows or `|A/k−C/k|≥UV/k` by subtracting the sums. The equality here describes actual marks with different directions, not an implication from sufficient precision.
+
+### 6.1 A common sum and the two private sign tests
+
+Fix an integer `L>2p`, `L≡1 mod 840` with `Lu+1≡v mod p^j` by CRT. In this section L is a slope, not a period. Use positive integers n,t large compared to `Lp` and put
+
+    U=x,     V=Lx+1,          E=p+n+t,
+    p b=tU−1,                 p c=nV+L,
+    d=b+U,                    a=c+V,
+    A=Ua,    B=Vb,            C=Uc,    D=Vd.
+
+For `k=Ua+Vb=Uc+Vd` we have `pk+1=EUV` and `ad−bc=k`. Arrange `v₂(E)=v₂(2h)`. The four values
+
+    q = a, b, c/2, d
+
+will be primes `3 mod 4`, all squares modulo p, with each `(q−1)/2` also prime. We will take them so large that these four half-periods are distinct and larger than `U,V` and any preassigned divisibility requirement J on M. We require in addition
+
+    (−P/a)=1,      (−Q/(c/2))=1,
+    P=tL+(n+p)(t+L),     Q=(t+p)L+n(t+p+L).                     (10)
+
+Indeed, modulo a substitute `V≡−L/(n+p)` in `pk≡p V b`; this gives `−pk≡−P/(n+p)²`. Modulo `c/2` substituting `V≡−L/n` in `pk≡p V d` gives `−pk≡−Q/n²`. Take x large after n,t so these computations involve only units where needed.
+
+One private sign in each row suffices. The two labels in each row are coprime: for example `p b=tU−1`, `p a=(n+p)V+L` and `(V,L)=1`; the private primes are distinct, larger than V, and d is odd. The products have character −1 modulo p. Thus k is a p-unit and is odd, `k≡−1 mod 4`. For each odd prime r of the label product `(−pk/r)=(r/k)(r/p)`. The right side at 2 is 1 since `k≡−1 mod 8`. Multiplying with multiplicities over either label product Z gives `χ(Z)(Z/k)=1`, because the labels sum to k. The odd primes of UV already have positive sign by `pk+1=EUV`. So both b and d also have the required signs. In particular (10) is **not** four independent prescriptions at two primes of auxiliary moduli. When using reciprocity one must retain the primes of P and Q that divide p: `p|P,Q` follows from `tu≡1,nv≡−L` and `v≡Lu+1` modulo p.
+
+### 6.2 Local preparation of the eight affine forms
+
+Choose x modulo `p^{max(2,j)}` lifting u. We can prescribe `b,c mod p` independently via t,n modulo `p²` since U,V are units there. Choose b so that `b,b+u` are nonzero squares neither equal to 1; choose c so `c,c+v` are nonzero squares, `c≠2,c+v≠1`. These choices exist: for any nonzero shift the number of simultaneous nonzero squares is at least `(p−5)/4` by the quadratic character correlation `∑χ(y(y+u))=−1` (substitute `1+u/y` off 0). The factor 2 is square. This ensures integrality of all four q at p and nonvanishing of the eight forms there.
+
+At 2 take `x≡0 mod 8, n≡5 mod 8, t≡2 mod 8`, lifting t to arrange the stated valuation of E. Then `b,d≡7 mod 8`, `c≡6 mod 8`, `a≡7 mod 8`; the half-periods are all odd. At 3 take `x=n=t=0` modulo 3. At 5 take the same for `p≡1`, and `x=1,n=t=4` for `p≡4`. At 7 take `x=t=0` with `n=0` except `n=1` if `p≡4`. Direct substitution using `L≡1` gives `q≠0,1` at each of these odd primes (also replayed by `small_classes()` in the §3 command).
+
+At primes `r>7` other than p dividing `L(p+1)(L−p)(L−2p)` prescribe t not 0 or `−p`, and n not `0,−p,2p` modulo r. These conditions suffice so that, at **every** `r>7` other than p, any q constant as a function of x is neither 0 nor 1 modulo r. In detail the b,d constants are `−1/p`; for `r∤L` the a and `c/2` constants would be `L/p,L/(2p)`; for `r|L` they are `(n+p)/p,n/(2p)`.
+
+Use two more distinct primes `R,S` sufficiently large in terms of p,L. At R set `t=1,n=−p−L/(1+L)` modulo R, giving `P=0,Q≠0` since `P−Q=p(t−n)`. Lift n to get `R∥P`. At S interchange n and t to give `S∥Q,S∤P`. These congruences are reduced where needed: the slope of a at R and of `c/2` at S is nonzero. All the n,t prescriptions are CRT choices. Choose n,t in the progressions tending to infinity with `n/t→z`. For each pair so chosen we now fix the progression of x before applying Dickson.
+
+At every remaining odd prime dividing PQ except R,S, fix a class of x avoiding all eight zeros; the small primes and p have already been handled, and elsewhere there are at most eight exclusions. At R choose x satisfying the same avoidances and giving the first sign in (10). Indeed the sign for prime a is determined by the fixed dyadic class and the classes at the odd primes of P by QR, and the one factor `(a/R)` is still free, with `(R−1)/2>8` choices of x for either sign since a is nonconstant there. Likewise S gives the other sign independently. Retain the progression at 2 and p with sufficient precision as above. The eight functions of the progression variable are integral affine forms, each of positive slope. No prime is a fixed divisor of their product: at primes of the step by construction, otherwise by the same root bound including the constant checks.
+
+They are pairwise nonproportional. The roots in U for the b,d forms are `1/t,(p+1)/t` and the same two with denominator `t+p`; the roots in V for the `c/2,a` forms are `−L/n,(2p−L)/n` and `−L/(n+p),(p−L)/(n+p)`. The first four tend to `U=0`, the second four to `U=−1/L`; each group is distinct for sufficiently large n,t by comparing the indicated fractions. This verifies all hypotheses for the asserted Dickson input. Take x arbitrarily large on its progression with the eight primes. The half-period size and distinctness requirements follow from the slopes for n,t sufficiently large.
+
+### 6.3 Simultaneous global marks
+
+For each of the four primes q, p is a nontrivial square of prime order `(q−1)/2` by QR and size. We have checked that `−pk` is a square there as well. Choose M by CRT, imposing `p^M≡−1/(pk)` at a,b and `p^M≡−pk` at `c/2,d`, and requiring M divisible by `2J` and the order of p modulo `4hUV`. This is possible since the four distinct prime periods exceed `U,V,2J,4h`, hence do not divide the latter order. On the common factors `W≡1`, and the single extra factor 2 in c is paid by `v₂(E)=v₂(2h)`. At twice the requested numerator that bit is missing in the second row. This proves (6) on the full products, not just at the safe primes.
+
+Finally let J run through factorials. Take x so large at each step that `log E=o(log x)` along the sequence. Then `UV=(pk+1)/E=k^{1−o(1)}`, and the ratios tend to z since they are asymptotic to `(n+p)/t` and `n/(t+p)`. This proves (9). The mark on the anchors alone does not work with this k: `U+V<k`. The transfer missing in C is therefore not a choice between two primitive representatives of one direction, but an actual change of direction.

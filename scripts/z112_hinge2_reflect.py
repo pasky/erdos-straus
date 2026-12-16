@@ -56,5 +56,27 @@ def replay():
     print('controls OK')
 
 
+def small_classes():
+    # Section 6: q = a,b,c/2,d and L = 1 at each tested precision.
+    for r, residues in [(8, (1,)), (3, (1,)), (5, (1, 4)), (7, range(1, 6))]:
+        for p in residues:
+            x = n = t = 0
+            if r == 8:
+                n, t = 5, 2
+            if r == 5 and p == 4:
+                x, n, t = 1, 4, 4
+            if r == 7 and p == 4:
+                n = 1
+            b = (t*x - 1) * pow(p, -1, r) % r
+            c = (n*(x+1) + 1) * pow(p, -1, r) % r
+            a, d = (c+x+1) % r, (b+x) % r
+            if r == 8:
+                assert (a, b, c, d) == (7, 7, 6, 7)
+            else:
+                assert all(q not in (0, 1) for q in (a, b, c*pow(2, -1, r) % r, d))
+    print('small classes OK')
+
+
 if __name__ == '__main__':
     replay()
+    small_classes()
