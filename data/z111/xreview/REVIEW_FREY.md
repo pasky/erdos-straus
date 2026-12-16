@@ -2,7 +2,8 @@
 
 Reviewed pin: `3a4fa3af34ed28b934b7342df6e07e5da0252025` (`git show <sha>:notes/z111/FREY.md`, 167 lines; scoped
 diff since `0421c518db074e47580d6bcfcd2d5f2c0c8d274a` is this one file).
-Reviewer: Claude (cross-lab to the Astra author). Single timeboxed audit, Dec 16 2026, 00:42–01:05 UTC. Proof reading
+Reviewer: Claude (cross-lab to the Astra author). Single timeboxed audit, Dec 16 2026, started 00:42 UTC: one full
+pass and a second pass on the fragile points (listed at the end); short wall-clock time. Proof reading
 from first principles only; no computation (the note has no computational component), no network, no subagents, no
 other review read.
 
@@ -12,7 +13,7 @@ other review read.
 I tried to break §§1–7 and found **no gap**. Scope accepted: *for each fixed ordinary n>2 separately*, every signed
 model of U has no positive solution of `x^n+y^n=z^n`, hence `U ⊢ FLT_n` by completeness and so do IE₁⁻, IE₁. This is
 **not** a single varying-exponent theorem, **not** a statement about ES, and decides nothing about ES or IE₁-provability
-of ES. A 25-minute audit of a claim this strong is not sufficient for unqualified promotion: keep
+of ES. One short timeboxed audit of a claim this strong is not sufficient for unqualified promotion: keep
 "PROVED rel. inputs; one timeboxed cross-lab review" until the second review and a slower replay of the items in
 "Limitations" exist.
 
@@ -28,8 +29,12 @@ field so N(x)≠0); K dense in L because R is an integer part of L (IOpen), so t
 no purity over R is used. Specialization bullet: `R/vR≅ℤ/v`, `R→ℤ_v` by remainders is a ring map with nonzero kernel
 `𝔭=∩v^kR`; `R_(v)[1/v]→ℚ_v` is well defined and the composite `Spec ℚ_v→Spec A→Spec A₀` is the standard point, so
 descended objects restrict to the ordinary local objects.
-*Inherited, not re-audited:* fixed-rank **Gram LLL as a ∀E₁ theorem of U** (z84 `IE1_ALGO.md` §4.1 "Gram version",
-quoted in STATUS) and Bézout in U (z79). §1 stands or falls with these.
+*Inherited:* fixed-rank **Gram LLL as a ∀E₁ theorem of U** (z84 `IE1_ALGO.md` §4.1 "Gram version", quoted in STATUS)
+and Bézout in U (z79). §1 stands or falls with these. I read the z84 statement and proof sketch (one IR loop on the
+positive integer potential `∏D_i`, which drops by ≥1 per swap; open terminal tests; polynomial state bounds; the Gram
+version bounds coordinates by `|v_i|²≤(S⁻¹)_{ii}vᵀSv`, `det S≥1`). It supplies exactly what §1 uses — a unimodular
+change over R making an integral positive definite Gram matrix size-reduced and `3/4`-Lovász — and I see no problem,
+but this was a reading, not a hostile replay of z84.
 
 **§2 (D(K)/m ↪ Sel_m(D/ℚ)). Correct.** K-points extend over A (primitive coordinates; A a domain). `P^*[m]` is a
 finite étale `D[m]`-torsor over A when `m|h`; torsor structure descends by full faithfulness. Local condition at every
@@ -122,7 +127,14 @@ valuation. Generic fibre of the pullback is the actual torsion because `s≠0` i
 * External theorems are used as I know them, without consulting sources (no external actions). Residual risk is
   concentrated in: (i) exact hypotheses of Kolyvagin–Logachev for higher-dimensional `A_f`; (ii) the z84 LLL theorem.
   A failure of (i) would affect only l≥17 via §4, not §§1–3.
-* Timeboxed single pass (~25 min). No literature/priority check. Not a Lean formalisation.
+* Timeboxed and short. No literature/priority check. Not a Lean formalisation.
+* Second-pass targets, all re-confirmed: (a) `2l` invertible in `R_(v)[1/v]` and uniqueness of finite étale
+  extensions over that normal ring, so `𝒢_E` there is `E[l]` (nonzero case) or the universal pullback (zero case);
+  (b) the root bound for algebraic elements holds in any ordered field, so regularity of K/ℚ is sound; (c) the IR
+  predicate's box contains the successor state (coordinates `<B`, row polynomial in `1+H(Q)`); (d) inertia at the
+  generic point of `s=0` is computed for the `ℚ(s)`-algebra of `E[l]`, which is what purity needs; (e) hypotheses of
+  the Heegner/Kolyvagin–Logachev package at prime level l (auxiliary field with l split exists; conjugates covered);
+  (f) `S₂(Γ₀(1))=S₂(Γ₀(2))=0`.
 * Reviewer-originated remark (unverified, for the director, not part of the accepted proof): Mazur's Eisenstein
   quotient (1977) may give §4's rank-zero quotient with a finite primary part of Sha without Kolyvagin–Logachev.
 
