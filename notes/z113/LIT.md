@@ -157,7 +157,7 @@ Everything below is as stated by the authors: unrefereed, not audited unless mar
   * **every prime p<10¹⁹ has a Type II solution** (p | y,z, p∤x). Two machines agree to 10¹⁸, with a 10% stratified sample above. The author says "previously published bound 10¹³".
   * The author also points to an anonymous Aug-2026 GPU check to 1.8446744065·10¹⁹ (`Attitude-Adjuster/erdos-strauss`).
   * **Flag (FRONTIER §1 l.49–50):** the verification line "ES holds for n ≤ 10¹⁷ (Salez); Mihnea–Bogdan report 10¹⁸" should add "Bushko (Zenodo 25268224, unrefereed) reports 10¹⁹ and Type II at every prime <10¹⁹".
-  * Relevance: (MS-II) (FRONTIER l.290, N_II(p)≥1 at 𝔐-primes >10¹⁷) would be *externally reported* through 10¹⁹ if their "Type II" equals our N_II. Our internal f_II census is only ≤10⁸. Definitions not audited.
+  * Relevance: their Type II is exactly Elsholtz–Tao's (FRONTIER l.55: n | y,z, n coprime to x). At primes, existence is the same as N_II(p)≥1 via ET's parametrization (FRONTIER l.59, 287–288). So (MS-II) (FRONTIER l.290, primes >10¹⁷ in 𝔐) and CONV-II at primes are *externally reported* through 10¹⁹. Our internal f_II census is only ≤10⁸ (FRONTIER l.50). The computation itself was not audited.
   * No conflict with STATUS §1F: our censuses concern sub-families (II₁, PC/FC windows, (★)), for which zeros exist.
 * **Zenodo 25137343** (Dec 16): E(X) ≪ X exp(−c(log X)^{2/3}(log log X)^{1/3}) via BV plus the large sieve, citing Dahan's 5/7. This is **weaker** than our 3/4 (STATUS §1A), so no priority issue.
 * **Zenodo 25431389** (taşarsu, Dec 19), AI-assisted: the conjecture D(p) ≤ (ln p)² for the least parameter of a family at p≡1 (24). This is a conjecture only. It is consistent in spirit with our log²p main term M₀(p) and HC(p) targets (FRONTIER Conj. 3.4). No priority conflict, since the campaign's statements are older (FRONTIER l.1828).
@@ -208,9 +208,15 @@ Comparisons found:
     * §10 is a CM-sphere analogue for a **single point**, multipliers of norm ≤p^ε, and a growing supply of split primes (12). It is ineffective.
     * With only two generators, a single orbit {aˢbᵗx : aˢbᵗ≤N^ε} has O((log N)²) points. So BLMV cannot contain the single-point form, and the §10 strength genuinely rests on (12).
   * Venkatesh, *Sparse equidistribution problems…*, Annals 172 (2010), Thm 7.2 (read in arXiv math/0506224v2 p.48): equidistribution of sparse **subgroup cosets** of Heegner points of index m_i, under a supply of split primes of norm ≈N(d)^{δ₁}. This is a different sparse set (subgroups, effective, a whole coset family), but its split-prime supply hypothesis is the closest precedent for (12).
+* **Closest statement found: Ellenberg–Michel–Venkatesh**, *Linnik's ergodic method and the distribution of integer points on spheres* (2013; IAS preprint `gg.pdf` read, §§2, 4, 9).
+  * Linnik's method follows the *trajectory* of a point under the class [𝔭]^ℤ of one fixed split prime (5 in their normalization). That is a chain of legal norm-5 conjugations.
+  * It proves, via the basic lemma (Prop. 2.11: ≪ d^ε pairs with prescribed dot product), Prop. 2.12 and expander large deviations (§9), that trajectories of length ℓ ≍ log d (total norm d^{c}) from **most** starting points visit fixed-scale sets with the correct frequency. This yields Thm 1.4 (most points of H_d(q) lift correctly, q ≤ d^{1/4−ν}).
+  * So EMV gives an *almost-every-start, one split prime, norm d^{c}* short-orbit statement, effective and with some fixed c.
+  * PARITY §10 gives an *every-start, arbitrary ε, many split primes (12)* statement, ineffective, via rigidity.
+  * EMV themselves call the "all solutions" analogue of Thm 1.4 "very difficult". That concerns lifting every residue point, which is a different uniformity, but it shows that "every point" statements are not routine there.
 * **Method-level precedents.**
   * Linnik's ergodic method;
-  * Ellenberg–Michel–Venkatesh (2013), with entropy and one split prime, for *all* points;
+  * Ellenberg–Michel–Venkatesh (2013), with entropy and one split prime, for *all* points jointly or *most* trajectories;
   * Einsiedler–Lindenstrauss–Michel–Venkatesh, Annals 173 (2011);
   * Khayutin, Annals 189 (2019), with two split primes, joint;
   * Aka–Einsiedler–Shapira (2016);
