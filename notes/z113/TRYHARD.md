@@ -8,8 +8,10 @@ Result: No proof and no new mechanism.  Eleven first-principles routes to "4/p a
         One lemma is kept (W⁺, §3 K11): on the word set xyz − x − y = n a point with f = xz − 1 odd lies on one of
         three explicit ES lines iff the Jacobi symbol (n/f) is −1.  For f ≡ 3 (mod 4) this is a REDISCOVERY of
         `Z60_LOPEZ.md` Lemma L (Jacobi form of U_II); the half f ≡ 1 (mod 4) (Type I, b = 1 line) extends it.
-        It forces nothing (B2 with modulus x).
-Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W⁺); EVIDENCE (statistics, K1, K11).
+        Also kept (§3 K8): r − 2 nonresidue prime factors of n + r (r ≡ 3 mod 4 prime) force a divisor ≡ −1 (mod r) (EGZ).
+        Neither forces a point at a prescribed n (B2 with modulus x resp. r).
+Label:  Assessment (the kills); PROVED elementary (+ CERTIFIED finite checks) for NF1–NF3, Lemma W⁺/J⁺, and the EGZ
+        statement (rel. Erdős–Ginzburg–Ziv); CERTIFIED census (one engine); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
 Review: none (public-math reviewer lane, if assigned, follows D/TRYHARD.live).
@@ -21,7 +23,7 @@ Proposed WAVES line (orchestrator's call; within the 12-line cap): *TRYHARD (NUL
 eleven first-principles mechanisms killed, all at B2 (`notes/z113/TRYHARD.md` §3).  Kept, PROVED elementary, same-model
 check only: J⁺ — the Jacobi form of `Z60_LOPEZ.md` Lemma L holds for every odd f (the f ≡ 1 (4) half lands on the Type I
 b = 1 line; three-line union on n ≡ 1 (4): single zero 105 to 10⁹, one C engine); EGZ forcing — r − 2 nonresidue prime
-factors of n + r force a divisor ≡ −1 (mod r), sharp.  Neither forces a point at a prescribed prime.*
+factors of n + r force a divisor ≡ −1 (mod r) (sharp at r = 7, 11).  Neither forces a point at a prescribed prime.*
 Proposed FRONTIER edits: none required (every kill is an instance of an existing §6 line or §4 item 9).
 
 **ES is open.  Nothing below changes that.**  This was a deliberately lightly primed lane (AGENTS.md, STATUS §0,
