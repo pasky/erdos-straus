@@ -6,7 +6,7 @@ Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a 
 
 Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2.
 
-Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
+Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase, but this entire unit-label criterion already misses 2521. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
 
 Result 5: At a fixed p, sufficiently large k admits **at most one** unordered common pair, conditionally on rational truncated Vojta. Thus even composite k cannot give an unbounded nondegenerate two-exponent bridge under that hypothesis. Unconditionally two pairs at unbounded k require a power-scale separation in the *height of the ratio* of their conic parameters.
 
@@ -14,7 +14,7 @@ Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab live review on §§1–19 including all `8/241` witnesses, the mark-gcd and external-prime refinements; explicit p-dependence in Lemma 16 not yet reviewed.
+Review: RCOMMON cross-lab live review on §§1–19 including all `8/241` witnesses, the mark-gcd and external-prime refinements; explicit p-dependence in Lemma 16 and the §12 control at 2521 not yet reviewed.
 
 Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
@@ -27,7 +27,7 @@ STATUS delta: none
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
 | F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
-| F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. |
+| F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. |
 
 ## 1. Comparison with one missing column
 
@@ -345,6 +345,12 @@ Both parentheses are divisible by `k/d`. A zero gives `AD=BC` or `AC=BD`, hence 
 **What this pays.** In the coincidence case either alignment gives both marks on the same pair. Under the phase and shape conditions of CONTACT §11 this suffices at the given h; in particular compact ratios and unbounded dyadic depth suffice. Coincidence **alone** does not remove a shallow phase. At fixed p, if one label is 1, no shape assumption is needed at unbounded dyadic depth: in the coincidence case (3) bounds the labels, so eventually the order of p modulo `hAB` divides M since it divides `2M`. This already yields the ordinary mark.
 
 With **one label 1**, for prime-power k the non-strict `FG≤Q+1` also suffices at unbounded dyadic depth, now for **four**. Indeed in the unequal case (18) forces `{ab,uv}={1,Q}`, so `P=Q`. Once `v₂(M)≥v₂(Q−1)`, W must be positive at Q (its order there as a residue is at most two, and the order of p divides `2M`). Say `B=1`; the other cases just swap rows or coordinates. Then Q divides A, so `kF≡1 mod Q`. The marks give `Q|p+F` in orientation `μ=p` or `Q|pF+1` in the reverse orientation. But `F|Q+1` and `χ(Q)=−1`, giving the same HJ exit as in §10. In fact at this boundary one only needs that the label opposite the Q-divisible label in one row be 1 **modulo Q**, using that row's sum quotient. The proof does not give a numerator-eight exit on the boundary (see §13 for the failure without the extra label condition).
+
+**A prescribed-prime failure of this sufficient input.** At `p=2521`, also the control for HINGE2 G, there are **no** rows with one label 1, prime-power k, `ABCD` square and `FG≤Q+1`, even at shallow phase. Here `Q=11`. In the unequal case `W≡1 mod 11` already at any even delay since `W²≡1` and `4∤10`. The quotient on the row with the unit label would have to divide 12 and be `−p` or `−1/p` modulo 11, i.e. 9 or 5, impossible. In the coincident case put `B=1`; then `A=kF−1`, `F≤3`, `χ(A)=−1` and `A|μ²−ν²F²` by (1). The small factorizations below are by trial division.
+
+* For `F=1`, `(F,μ)=(2,1)` or `(3,p)`, respectively, the possible prime factors of A lie in `{2,3,5,7,13,97}`, `{3,41,71}` or `{2,631,1259}`. All are residues by reciprocity.
+* For `(3,1)`, even A requires `k≡7 mod 8`, hence `A≡4 mod 8`. The odd primes of `9p²−1` are `19,31,61,199`, all `1 mod 3`, contradicting `A≡−1 mod 3`.
+* For `(2,p)` the divisors of `p²−4=3·11·29²·229` with negative character and `A≡5 mod 8` are `29,229,192589` (only 3 among the primes is a residue). Then `k=15,115,96295` respectively, all divisible by 5 exactly once and larger than 5. In fact `A=29,k=15` gives an ordinary mark `4A|pk+1`; the failure concerns the proposed input, not ES.
 
 **Scope.** The product in (18) is `FG`, not the product of numerator and denominator of the reduced ratio F/G. Even `F=G` need not give a small product. For aligned anchors and even private powers, `u=v=1` and (18) costs at least `P+1`. Theorem 5 has this square-class agreement but pays enormous quotients; HINGE2 C has `F=G=1` but not square-class agreement, and k there need not be a prime power. The barrier to combining the two inputs has not been overcome.
 
