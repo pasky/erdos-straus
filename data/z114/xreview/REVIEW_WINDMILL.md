@@ -11,6 +11,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 | 420b986c4faccd4b7b220a1af3a54dcae56564c3 | §7 Prop 5 anchor (one kept a=b diagonal) + path-built J; §8 Thm 6 seven-step transport rel. Lean-checked GRH; Props 5–6 of f509e5a superseded | ACCEPT-WITH-FIXES (math OK; Result line misleading — J is built from a known exit; Thm 6 is reachability) |
 | d7b1ec83ebd469f02eddcbbc8c6943157d41ba24 | R11/R12 fixes (F1 lemma, sign chamber remark, tautological-J relabel); §9 Prop 7 local root involutions; Thm 8 convex escape | ACCEPT-WITH-FIXES (Thm 8 PROVED, BARRIER-SCOPED) |
 | befbaf2003b60b842bf1752730591cf99ddf7902 | Corollary 9: S-fixed sources can pay only immediately ((★)) or at the first K turn (López b=1 line) | ACCEPT (hand-checked; 3001 control verified) |
+| d32e4e15ded82a933584af943fc5c7eb9715a805, f957c306b1994c48657bf0b2a2056a39db79fec0 | §9.3 Theorem 10 (forest, one root per component, all exits at root K vertex); G≥2 infinitely many roots per class; G=1 roots = h(−4p)/2 | ACCEPT-WITH-FIXES (minor; CLASSIFICATION/NULL) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -112,3 +113,14 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   presentations verified algebraically; 3001 control (G,A,B,c)=(3,252,1,11) verified.
 * Reading: exits from S-fixed odd sources form a sub-family of (★) ∪ (López b=1 line) (PROVED); that sub-family is
   empty at all 8 panel primes (author EVIDENCE) — S-fixed sources fail as forcing sources there.
+
+## 9. Pins d32e4e15ded8 / f957c306b199 — §9.3
+* Replays diff-clean at f957c306b.
+* Theorem 10 (PROVED, agree; hand-checked in WINDMILL.review R17): forest structure, unique root per component, all Type II
+  exits incident at the root K vertex; 409 examples verified.
+* G≥2: explicit unipotent I+nuv^T gives infinitely many root components per proper class (checked) — no finite count.
+* G=1: ordered roots = h(−4p)/2 (PROVED rel. Gauss reduction + genus theory; hand-checked). Independent replay
+  `RWINDMILL-scratch/g1count.py`: equality at all 89 primes p≡1 (24) < 6000, and all G=1 exits on root K labels.
+* Prior art: forms [x,4GW,Gk] of disc −4Gp are WINDMILL_REDUCTION §2 Lemma 2.4 ES-forms (cited by author). §9.3 is a
+  sharpening (exits confined to roots), not forcing; root-count parity is a Rédei-type question ((J)93) and cannot see
+  exits (193: one root, no exit).
