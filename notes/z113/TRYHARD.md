@@ -232,6 +232,9 @@ the odd part of n + r has at least r − 2 prime factors that are nonresidues mo
 ≲ ½ log log n, and the number of prime factors of the single integer n + r is not forced (N may be prime); forcing
 them by congruences (e.g. 27 ∣ n + 7, since 3³ ≡ −1 mod 7) returns to covering classes (B1).  Related campaign entries
 by title: `BRAINSTORM/z33_target_davenport.md`, `z31_zero_sum.md` (not read).
+In the pivot form (ratios a/b, exponents in {−1, 0, 1}) the forcing threshold cannot drop below (r − 1)/2 either: s − 1
+copies of one nonresidue of order 2s give no ratio ≡ −1.  So any zero-sum forcing needs a number of nonresidue prime
+factors linear in the modulus, against ½ log log n available.
 
 ### K9. Induction on size.  RESTATEMENT of B1.
 The only map found from solutions at n < p to solutions at p is the classical one: a Type II solution (a,b,c,d) of n
