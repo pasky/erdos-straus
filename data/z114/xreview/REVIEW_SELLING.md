@@ -15,12 +15,16 @@ marked **[R, unverified]**.
 | `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10; fixes applied in `8644b776c` |
 | `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) — §0 fixed in `604ba9b31` |
 | `89dd7cb87` | §9a: for ≥ 5% of p ≡ 1 (840), p ≡ 2 or 6 (11), explicit price-3 lattices (plane det 11) need index product > p^{1/2−ε} to reach price ≤ 2; computer-assisted mass bound < 0.945 | ACCEPT |
+| `7caedb70b` (final) | coverage/label wording for the two-engine §9a check | **ACCEPT** (final) |
 | `36e561ad9` | §9a: all three price-3 patterns (adds isolated unit ⟨1⟩⊕[[11,−3],[−3,(p+9)/11]]); contrast: from any det-11-plane class price ≤ 3 is reachable at index ≤ 3 | ACCEPT (R18) |
 | `e639da95e` | wording: transverse move as subfamily identity | ACCEPT |
 | `a74f94807` | §1 transverse path move (explicit lift when S \| w²q+1, index ≤ mn√S); consecutive-triangle family; 10/53 census hits | ACCEPT (wording: subfamily identity, not forcing) |
 | `604ba9b31` | §§10–12 made GRH-free: 3-neighbour balancing potential λ₁·A, clean plane avoiding Montgomery-sparse bad conductors, binary-genus (Siegel) fallback | ACCEPT-WITH-FIXES at proof-sketch level (R14: ineffective, doubly-astronomical onset from 2^{ω(q)} vs Z^{10^{−7}}; genus-membership sentence in fallback) |
 
-(Updated as further pins arrive.)
+Final author SHA: `7caedb70b033e36c356b31d790805364791a0822` (`.done` 21:43 UTC). The full replay block of the note was
+rerun at that SHA from `git archive` in reviewer scratch: mass, census, screen, planes, lifts, transverse — all six diffs
+empty. No master files touched by the author (`git diff --stat 063c7bff1 7caedb70b`: only notes/z114/SELLING.md,
+scripts/z114_selling_*, data/z114/selling/).
 
 ## 1. Independent engine and replays
 
@@ -156,7 +160,7 @@ inverse mod 11 and −j is not self-inverse for j = 2, 6, so B(w) ≤ ⌊τ(N+1)
 2^{ω(n)} ≤ 4.87 n^{1/4} (local maxima recomputed); Σ a_d/d ≈ 21.2 < 22; tail 594/√W; transfer by PNT on a fixed segment
 plus BT with O_ε(1)·(tail → 0); price-one classes exist for density-one p. Total mass < 0.945 ⇒ ≥ 5%.
 
-## 3. Verdict (running; final after `.done`)
+## 3. Final verdict (at `7caedb70b`): ACCEPT, with the scope and labels below
 
 **No ES claim was made; none is warranted.** The lane's decisive question — can a lattice-dependent move force price
 3 → ≤ 2 — is answered negatively within everything tried: every proposed exit either is an explicit identity on a
@@ -176,9 +180,34 @@ shuffle null). The note's honest positive content:
 | §9a ≥ 5% of p ≡ 1 (840), p ≡ 2, 6 (11): explicit **price-3** lattices need index > p^{1/2−ε} to reach price ≤ 2 (a price-1 class exists) | PROVED rel. BT, SW, PNT in APs + computer-assisted finite mass bound (two independent engines) | **BARRIER-SCOPED — headline of the lane** |
 | §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH (`8644b776c`, checked); GRH-free version (`604ba9b31`, rel. Siegel, Montgomery density, SW; ineffective) checked at proof-sketch level only | NULL-grade relaxation |
 
+All requested fixes (R1.3, R3.3–3.4, R7.2, R9.1, R10 ½ and dualization, R12.1, R14, R15 wording) are incorporated in the
+final note. Residual caveats: the tilted counts of §§7–8 and the GRH-free §§10–12 were checked at proof-sketch-plus
+level, not line by line; all asymptotic statements have ineffective (Siegel / Siegel–Walfisz) and, for §§10–12,
+astronomically large onsets; the "none" rows of the transverse search (43/53, incl. the four z113 traps) are
+single-engine. My `tail.c` cross-check of the §9a range 10⁴ < w ≤ 10⁷ uses long double, not exact rounding (agreement
+to 5·10⁻⁶); the rigorous upward rounding is the author's.
+
 Proposed FRONTIER §6 line (orchestrator's call; merge with the z113 astra-1 sink line): "Selling-price descent on the
 det-p ternary genus (z114 SELLING): explicit price-3 subfamily exits only; unbounded lattice-dependent moves
 (re-gluing, common-plane-det z-neighbours) drop at the random-label rate (102001 shuffle null); from polylog-plane
 starts — and from explicit price-3 lattices (plane det 11; ≥ 5% of p ≡ 1 (840) in classes 2, 6 mod 11) — any chain to
 price ≤ 2 needs index product p^{1/2−ε} (= unrestricted-reachability scale)."
 STATUS delta: none.
+
+## 4. Leads inventory (from `D/SELLING.leads`, checked against the note)
+
+| lead | status | reviewer comment |
+|---|---|---|
+| plane rebuilding §3 (sublog price) | kept as result; no continuation | capped well above price 2 (R3.5); NULL-grade |
+| short signed re-gluing in canonical G/adj basis | retired as a universal price step | correct: best prices 4 and 12 at the singletons |
+| §4 common-plane move | kept (tool) | correct; existence of the target is the issue |
+| broad q < p forward rule (§5) | retired as forcing evidence | shuffle null (R6) |
+| square charge / h = 1 fixed-q root move | retired | circular: d invariant (R4) |
+| aligned path saturation at degree d² | retired | target already in the plane (same invariant type as R4) |
+| §§10–12 macro-step | kept as partial result | exponent-level (1/1500), NULL-grade |
+| §1 transverse test | kept as subfamily exit; retired as a universal rule | an identity, not forcing (R15) |
+| z111 D = 2 residual (r,s) = (5,9),(9,5) → explicit price-3 starts at 11 | kept; source of §9a | §9a is the lane's headline barrier |
+| direct payment via q = 11 divisors on the classes 2, 6 mod 11 | retired | −p mod 11 ∈ {9,5} is not a divisor of 12, correct |
+
+No unpinned near-result was found in `.leads` or `.live` beyond what is in the final note. **No CLAIMED event; no ES
+consequence.**
