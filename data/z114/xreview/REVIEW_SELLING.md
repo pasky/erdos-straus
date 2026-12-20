@@ -20,11 +20,13 @@ marked **[R, unverified]**.
 from the coset-minimal vectors of L/2L (Voronoi first-kind lemma) and over the deleted vertex; isometry key = lexmin Gram
 over all greedy successive-minimum bases; |Aut| = number of such bases realising the key; Kneser ℓ-neighbours via HNF of
 ℓL_v + ℤv. Genus completeness check by mass: the BFS under ℓ = 3 gives **Σ 1/|Aut| = (p−1)/32 exactly** at 409, 2521, 3361
-(Aut including −1), so the BFS genus is complete there.
+(Aut including −1), and also at 66529 (4208 classes, mass 2079) and 102001 (6449 classes, mass 6375/2), so the BFS genus is
+complete there.
 
 | check | result |
 |---|---|
 | classes / price histogram at 2521, 3361 | 166 / {2:2,3:15,4:17,5:21,6:20,7:4,…}; 221 / {2:4,3:10,4:19,5:18,6:23,7:11,…} — identical to the author's census and to fable's z113 table |
+| 66529, 102001: full price histograms (all prices up to 107 resp. 161) | identical to the author's `census.txt` |
 | 409 | 31 classes, 5 of price 2 (fable: five) |
 | 102001 singleton `[[2,0,−1],[0,37,−2],[−1,−2,1379]]` | menu {3,…,13,17,19,23,37,43,47,53,83,157,197,353} (= astra R2), 1084 neighbours, price ≤ 3 only self at 37, 83, 83; **0 down-edges** |
 | 712321 singleton `[[38,−1,−2],[−1,56,0],[−2,0,335]]` | 21-prime menu, 1726 neighbours, only self at 19; **0 down-edges** |
