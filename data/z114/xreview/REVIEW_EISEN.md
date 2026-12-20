@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:58 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
