@@ -7,6 +7,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 | pin (full SHA) | content | verdict |
 |---|---|---|
 | 52a8a80896df946eb4d8a1accafe3c600892394b | note §§1–4: Euclid-cut paths (Lemma 1), positive diagonals ↔ disc-4p forms injective (Lemma 2), q-star (Prop 3), GF(2) marking nulls (§4) | ACCEPT-WITH-FIXES (localisation, NULL; no forcing) |
+| f509e5ac2f655819cfaebb4877d94d908a00a1c5 | R3 fixes; §5 Lemma 4 polarized Type II reflection; §6 reduction-cycle transport, 409 bridge; §7 Props 5–6 rel. Lean-checked GRH (negative) | ACCEPT-WITH-FIXES (NULL + METHOD-CX; demote Props 5–6 or justify) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -53,3 +54,15 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   components; deg(k) ≡ #{w=0 flags at k} (mod 2) and handshake is tautological. GRH bounded-radius connectivity is a
   reachability statement ((J)82 pattern) and cannot force w=0 without an independent degree-parity evaluation (B2).
   Any write-up of the linkage must be labelled rel. Lean-checked, unrefereed GRH.
+
+## 5. Pin f509e5ac2f65 — detailed audit
+* Replays: `z114_windmill_pencils.py` and `z114_windmill_cuts.py` diff-clean.
+* R3 fixes (a)–(d) all incorporated (det remark, Lemma 1 count proof expanded, Z58_WITNESS/(J)106 cited with containment vs
+  selection distinction, cap flags outside S).
+* Lemma 4 (PROVED rel. Z62_PARITYF Prop 1.2/Cor 1.4): independent replay `t2par.py` gives the same Type II counts at all 10
+  panel primes (2,3,2,4,6,7,3,2,10,6). At composite 105 the raw count (11) differs from the normalised one (2): state it.
+* (2), Q_K/Q_D discriminants, central sign χ(kD)=−1, R-invariance, 409 bridge (exact rational check of the endpoint): hand-checked.
+* Prop 5 (rel. Lean-checked GRH, unrefereed): key congruences, shear identities, height bound, w≠0 and sign compatibility
+  hand-checked; GRH prime-count input standard. Prop 6: outline only.
+* Main objection: Props 5–6 prove only NEGATIVE method statements; a certified single instance would refute the same
+  implication unconditionally. Recommend demotion (LANE: no safe-lemma sprawl).
