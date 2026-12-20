@@ -2,10 +2,10 @@
 
 ## 0. Status
 
-Result: The even period bound is attained exactly for Type II or a four-even-digit continuant; no finite list of rational formulas extracts ES denominators from every such continuant, even at prime values.
+Result: Four-switch portal meetings are precisely the anchored or double-divisor events (§5); even attainment alone allows a four-even-digit continuant, from which no finite list of rational formulas always extracts ES if the word is adversarially supplied.
 Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified); EVIDENCE (finite tests).
 Scope: One supplied word, not a search across representations or use of unbounded factor data. No proof of Type II, ES or eventual ES.
-Review: none yet.
+Review: cross-model RMINWIND #3 read §§1–3 (2d5e601b2) and replayed the finite payments; §5 pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -16,7 +16,7 @@ Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** 
 | F1 odd squares | The winding character is trivial, hence no winding one. K4 also misses every odd square by §2. |
 | F2 8/131, 8/241 | Even `d` is an additional condition for 8-Type-II; neither control has one. The portal geometry uses `p≡1 (4)` (only 241 of the two); the §2 splittings use `4`, not `8`. |
 | F3 4545 | K4 holds, Type II fails; §2 gives an actual Type I-shaped solution. This does **not** refute K4 ⇒ ES. No prime-level flow picture at 4545 is assumed. |
-| F4 restricted | All 14 `data/z58/screens/star_prime_zeros.txt` primes have K4 with `t=1`, paying Type II via §2. This does not hold for every prime: `t=1` forces the `a=1` or `b=1` line, which misses e.g. 193. |
+| F4 restricted | All 14 `data/z58/screens/star_prime_zeros.txt` primes have K4 with `t=1`, paying Type II via §2. This does not hold for every prime: `t=1` forces the `a=1` or `b=1` line, which misses e.g. 193 (`B1_LINE.md`; `STATUS.md` §1F). |
 
 ## 1. What even attainment buys (PROVED rel. EISEN §§5–6,8,10,13)
 
@@ -24,7 +24,7 @@ This completes the z114 EISEN author's post-pin lead of 21:46 UTC. For `p≡1 (4
 
     M⁺ = m/(2 min(r,s₀)) − 1,      s₀ ∈ ℕ,      s₀=1 iff K4.
 
-Thus the even attainment part of (13) is **Type II OR K4**, not the strict mixed bound.
+Thus the even attainment part of (13) is **Type II OR K4**, not the strict mixed bound. The distinction is important: at `p≡5 (8)` K4 is automatic via `((p+3)/8,1,1,1)`. RMINWIND #3 also reports K4 with `v=1` throughout the primes `1 mod 4` to `10⁸` (reviewer-only sieve, EVIDENCE here). Thus in that tested range only the rank condition remains in (13). Neither observation proves even attainment universally.
 
 Indeed, switch counts add at visits to the portals (the incoming and outgoing letters on each tape are forced); the cyclic count is `4ν`. Every circuit's winding is at least `min(r,s₀)` times its total visits to O,E: split at visits and use `W₄` symmetry and nonnegativity away from them. Sharpness follows either by a minimizing return to O (when `r≤s₀`) or by following a minimizing O→E path by its `W₄` translate. Thus `Ω−k(α+β)` is carried for nonnegative real `k` exactly up to `min(r,s₀)` by the shortest-path proof of EISEN Proposition 10.1. In the separation proof of (12) one may average any separating functional over `W₄`, since both the vector and cone are invariant. The normalized even functional evaluates to `m−2k(1+I(α))` on this vector, giving the formula.
 
@@ -95,6 +95,69 @@ Combine the fresh-prime conditions by CRT with all variables zero mod M (so `P�
 ```
 ulimit -v 900000
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_k4.py | diff -u data/z115/minwind/k4.txt -
+timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_splice.py | diff -u data/z115/minwind/splice.txt -
 ```
 
-The script tests `ab|N` by direct divisor pairs and reconstructs solutions in rational arithmetic. The unordered II census at small controls uses `k=(a+b)/c≤ab+1≤abd+1`, hence `3k≤p+4`. Only one K4 representation per (★) zero is needed.
+The first script tests `ab|N` by direct divisor pairs and reconstructs solutions in rational arithmetic. The unordered II census at small controls uses `k=(a+b)/c≤ab+1≤abd+1`, hence `3k≤p+4`. Only one K4 representation per (★) zero is needed. The splice replay checks integer matrices for six anchored examples and one wrapped one, not a reconstruction of the tessellations.
+
+## 5. All meetings between minimal-cost cross legs (PROVED rel. EISEN §§5–6,8,10,13)
+
+**Meeting theorem.** For a prime `p≡1 (4)`, some four-switch directed leg O→E and some four-switch leg E→O have a dual vertex in common other than the portals **iff** one of the following holds:
+
+* **Anchor:** some Type II tuple `4abcd=a+b+pc` has `a | (p−1)/4` (either outer letter may be chosen as a).
+* **Double divisor:** for some `q=4n−1`, `H=(p+q)/4`, there are `u,T | n` with `H≡−uT mod q`, and H has divisors in **both** classes `u,−u mod q`.
+
+All variables are positive integers. The result includes meetings not detected by strict unwrapped interval interlacing. In either case the legs can be chosen to meet inside a region where the two translated imaginary axes cross. No assumption of transverse intersection of the original paths is needed. I do not have a proof that a meeting always exists.
+
+**Arithmetic.** A contact `u,T|n`, `H≡−uT mod q` already gives Type II: put `a=gcd(u,T)`, `d=uT/a²`, `c=n/(ad)`, `b=(pc+a)/q`. Indeed `ad=lcm(u,T)`, `4acd=q+1`, and `p≡−4uT` gives `pc≡−a mod q`. Conversely take `u=ad,T=a,q=4acd−1` from any tuple. If `T|H` (or `u|H`), then `a|(p−1)/4=H−n`; conversely the anchor ensures `T|H`. With `T|H` write `H/T=wq−u`, so `p=K(2u,2v,2w,2T)` where `v=n/u`. This is a K4 word with last digit parameter dividing the product of the first two. Conversely (1) shows every such K4 gives that contact. Reversing, the anchor is equivalent to K4 with `u|wt`.
+
+For the double divisor choose `U|H` congruent to u and `B|H` congruent to −u modulo q. Thus `t=H/B≡T`, `C=H/U≡−T` mod q. Equivalently there are **two** K4 words
+
+    P₁=(u,v,w,t),      P₂=(U,V,W,T),      4uv−1=q=4WT−1,     U≡u mod q.       (3)
+
+Indeed use `v=n/u, W=n/T, w=(B+u)/q, V=(C+T)/q` and (1) in both directions. This gives another payment: `U/g,B/g` with `g=gcd(U,B)` have product dividing H and sum divisible by q, hence `(H,q)` pays II by §2. Thus the same q occurs as `4acd−1` of a contact and as `(a+b)/c` of a possibly different tuple. At 1889 take `(3,1,2,25),(25,2,1,3)` in (3); `q=11`, `H=475`, `U=25,B=19`. The tuples `(3,172,1,1)` and `(25,19,4,1)` realize the two roles. Here `U>q`, `t>q`; it is not being asserted that no other contact anchors at 1889.
+
+**Cuts.** Use letters F,G as in §1. Denote the two complete tapes of the first leg by `X,Y` and those of the second by `X′,Y′`. Their starting chart matrices are now denoted `Δ=diag(p,1)` and `Δ′=diag(1,p)` to free the letter D. At a meeting let `x,y` and `x′,y′` be the prefix matrices. Then
+
+    M=y⁻¹ Δ x = (y′)⁻¹ Δ′ x′,      Δ′ x′ x⁻¹ Δ⁻¹ = y′ y⁻¹.                 (4)
+
+Indeed if a quadrangle of each tessellation contains an interior point, its relative matrix (mapping the standard f chart to the standard g chart) is invariant under the simultaneous deck identification by Θ. There is no sign ambiguity as all diagonal entries are 1 mod 4. Conversely equal relative matrices with overlapping standard quadrangles specify the same dual vertex: the two f chart matrices differ on the left by an element of `Γ(2)` whose Δ-conjugate is the corresponding g chart change, thus integral. For sufficiency below the overlap follows from M taking some point of the imaginary axis to that axis: for `M=[[a,b],[c,d]]`, solve `ac y₀²+bd=0`, `y₀>0`. Each leg can then be realized in the dual graph through this vertex by generic geodesic segments to and from it. Indeed on each projection the prefix and remaining suffix are the reduced itineraries as in §1; using interior points in the indicated quadrangles guarantees those itineraries, hence directedness.
+
+Splice at this vertex, first prefix with second suffix and vice versa. The returns to O and E are nonempty. They each have winding one, since the total is two by additivity on cycles and each has positive integral winding. The visits cannot be intermediate visits to a portal, by the four-switch lower bound per leg. Thus **each spliced tape has exactly three runs** with forced beginning and ending letters. This also follows from EISEN §6 and symmetry. It is the restriction on allowed cuts used below.
+
+We can take the first leg to have short f tape. To exchange f and g take the inverse chart change (projectively `p M⁻¹`), conjugated by `[[0,1],[1,0]]`: this exchanges `F,G` with `G⁻¹,F⁻¹` respectively and fixes both portal matrices, preserving (4) and the three-run condition. We may also reverse both legs, exchanging their roles, reversing all words without changing signs (invert and conjugate by `diag(−1,1)`, reflecting the picture). This exchanges first and last runs. In (1) applied to the second word write `Q,H₂,S,C,D` for `q,h,s,A,B` respectively. The first leg is
+
+    X=F^A G^B,       Y=G⁻ᵘ F⁻ᵛ G⁻ʷ F⁻ᵗ.
+
+The second goes in the opposite direction and uses exchanged letters by `W₄`.
+
+**Mixed case (opposite short tapes).** Write
+
+    X′=G^U F^V G^W F^T,        Y′=F^(−C) G^(−D).
+
+On f we can assume `x=F^i`, `x′=G^U F^j` with `0≤i≤A, 0≤j≤V`. To see this, if the cut is before the first switch of X, the remaining X′ suffix joined to it must leave exactly one G-run surrounded by F's, and the other splice must give GFG: the cut in X′ is in the second run, endpoints allowed. When exactly at the switch it can also be in the third run. The latter case and cuts after that switch reduce by reversal (exchanging the portal names by `W₄` after reversing if needed so the short f tape is first). On g the same run check allows an early cut pair `y=G⁻ᵘ F^(−l), y′=F^(−J)` or a late one `y=G⁻ᵘ F⁻ᵛ G^(−l), y′=F^(−C) G^(−J)`.
+
+* Early: the upper row of `y′ y⁻¹` is `(1,−2u)`. In (4) the left matrix has rows `((1+4U(i−j))/p,−2U)`, `(−2(i−j),p)`. Thus `U=u` and `p=1+4u(i−j)` imply `u|wt` by (1).
+* Late: put `k=J−l`. Now `y′ y⁻¹=F^(−C) G^(−k) F^v G^u`, with top row `(1+4vk,−2(u+kq))`. Hence `U=u+kq` and the bottom-right equality is `p=4CU−q`, giving `q=S`. This is (3); U may exceed q.
+
+Conversely for `u|wt` take the same digits on both legs, `r=(p−1)/(4u)=A−wt/u` and
+
+    (x,y)=(F^r,G⁻ᵘ),      (x′,y′)=(G^u,F^(−r)),      M=[[1,−2u],[2r,1]].
+
+Here `0<r<A`, (4) holds, and M gives the axis crossing above. In (3), `U=u+kq` with `k≥0` since `1≤u<q`. If k vanishes then `u|H` gives the anchor. Otherwise take `L=1+4vk, r=LC−v` and
+
+    (x,y)=(F^r,G⁻ᵘ F⁻ᵛ),   (x′,y′)=(G^U,F^(−C) G^(−k)),   M=[[1−4kC,−2u],[2C,−q]].
+
+Indeed `4Ur=Lp−1`, `0<r<A` as `C≥q−T>v` and `A−r=t(w+k)/U`. Also `0<k<D` since `D≥U`. This too satisfies (4) and gives an interior axis crossing. Both displayed M differ from the portal matrices.
+
+**Same short tape.** Now `X′=G^C F^D`, `Y′=F^(−U) G^(−V) F^(−W) G^(−T)`. The three-run condition forces both f cuts strictly inside their first runs or both strictly inside their last; reverse to the first, `x=F^i,x′=G^j` with `0<i<A,0<j<C`. The two four-run g tapes have six switches together, the splices only four. Both cuts must be at switches, with equal index 1, 2 or 3 (otherwise the two new run counts differ). The left side of (4) is `[[ (1+4ij)/p,−2j],[−2i,p]]`.
+
+1. First switches: the bottom-right entry on the right is `1+4uU`, giving the anchor as before.
+2. Second switches: multiplication gives `p=qQ+4uU`, `i=U+vQ`, `j=u+Vq`. Hence `A−i=(s−Q)/(4u)=(t+U)/q=U(V+w)/B` and symmetrically `C−j=u(v+W)/D`. Both are positive integers, so
+
+       B D ≤ uU(V+w)(v+W) ≤ 4uU vV wW ≤ B D.
+
+   The last inequality uses `B=4uvw−u−w≥2uvw` and similarly D. Equality forces all of `u,v,w,U,V,W` to equal 1, hence `p=13`, which has an anchor.
+3. Third switches: `p=4BD+qQ`, `i=hD+vQ`, `j=H₂ B+Vq`. Thus `A−i=(Q+1)/(4B)=UV/B` by `h q−4vB=1`, and `C−j=uv/D`. Their product is less than one, impossible.
+
+This exhausts the cuts. The theorem does not show that either arithmetic event must occur. The anchor contains the full Type A line, not merely one of its congruence classes. It rescues the three exceptional primes of that line via `u|wt` at `(2,1,1,10)`, `(2,4,1,22)`, `(14,1,1,406)` respectively (`splice.txt`). I have no forcing argument from the factorization of `p−1`: both events require the tied residue `H≡−uT mod q` with divisors of `(q+1)/4`. No such event holds at 4545.
