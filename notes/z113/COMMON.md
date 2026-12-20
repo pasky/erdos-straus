@@ -1,12 +1,14 @@
 ## §0
 
-Result: The HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made, even changing all powers, the partition into labels, the common multiplier, the orientation and the even delay.
+Result: At **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and the HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; supply relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5.
+Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix.
 
-Scope: Same positive integer multiplier on both marks, no primality or size requirement on it. No impossibility for a new prime supply or for ES.
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9.
 
-Review: none yet.
+Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No impossibility for a new prime supply or for ES.
+
+Review: RCOMMON cross-lab on §§1–5 (live review; §0 scope and wording clarified afterwards); none yet on §§6–9.
 
 Triage: BARRIER-SCOPED
 
@@ -17,7 +19,7 @@ STATUS delta: none
 | Screen | Scope |
 |---|---|
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
-| F2 numerator eight | The obstruction and the supplies coexist at `8/241`. Neither the common multiplier in HINGE2 nor the absence of a common pair over its primes decides ES. No argument for positivity from these data. |
+| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Neither the common multiplier in HINGE2 nor even the shared-product size in §6 decides ES. The obstruction is uniform; any use for positivity must still distinguish four. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
 | F4 restricted zeros | No line-positivity claim. The restrictions below hold at the fourteen (★) zeros, the 38 restricted zeros and the twelve C-even controls in `data/z58/screens/` whenever in the prime domain. |
 
@@ -37,7 +39,7 @@ The half-factors are coprime, the first odd, and their product is a multiple of 
 
     max(a,b,a′,b′) < 4 p⁷ T³.                                  (3)
 
-In particular if one sign has at most one distinct prime in its support (count 2 on the positive side), **each** prime on the labels is below `4p⁷`. This last conclusion includes the small branch `μk<ν`. Neither depth nor compact shape is needed. This is a restriction on the sets of primes, not just on the size of the particular multiplier used to construct the two rows.
+In particular if one sign has at most one distinct prime in its support (counting the prime 2 on the positive side if present), **each** prime on the labels is below `4p⁷`. This last conclusion includes the small branch `μk<ν`. Neither depth nor compact shape is needed. This is a restriction on the sets of primes, not just on the size of the particular multiplier used to construct the two rows.
 
 **Character and split equations.** One has `χ(AB)=−1`. Indeed at odd `q|AB` the element `−pk` is square by (1), so `(q/k)=(q/p)` by reciprocity, also for composite k. At 2 if needed `k≡7 mod 8` and the same holds. Now `AB≡−B² mod k`, with B a unit. Thus `A≠B`, and writing `F=(A+B)/k, H=eu F²`, (2) also gives `χ(H)=−1` since `4euAB≡−1 or k² mod p`. In particular `H>1`. For `μ=p` in fact `H>p²`: otherwise
 
@@ -91,7 +93,7 @@ The equation to use is **not** the conic on A,B. Substituting the first two equa
 
     μ d a²−2ds ab−μ s b²=n F² u.                              (7)
 
-For S-unit a,b alone, a minimal zero subsum containing the right hand side is impossible by the almost-unit lemma of MIRROR §11 at scale `log k`: it would make some monomial of size `k^{1+o(1)}` have small height. For the sums version use that section's Laurent consequence on the fixed list of rational summands. On a subsequence a,b are Laurent polynomials in the resulting independent variables with rational coefficients of height `o(log k)`, and (7) holds identically for all sufficiently late indices. One quarter of the discriminant of the left hand quadratic is `H(H−μ²)`, nonsquare because `gcd(H,μ)=1` and `χ(H)=−1`. Thus the two linear factors are conjugate over a quadratic extension. Since their product is a nonzero constant each is a scalar times a Laurent monomial, and conjugation fixes the exponents. The exponents must therefore both vanish, making a,b constant polynomials. Their evaluations then have height `o(log k)`, a contradiction. This is a finiteness proof, not an effective cutoff. ∎
+For S-unit a,b alone, a minimal zero subsum containing the right hand side is impossible by the almost-unit lemma of MIRROR §11 at scale `log k`: it would make some monomial of size `k^{1+o(1)}` have small height. For the sums version use that section's Laurent consequence on the fixed list of rational summands. On a subsequence a,b are Laurent polynomials in the resulting independent variables with rational coefficients of height `o(log k)`, and (7) holds identically for all sufficiently late indices. One quarter of the discriminant of the left hand quadratic is `H(H−μ²)`, nonsquare because `gcd(H,μ)=1` and `χ(H)=−1`. Thus the two linear factors are conjugate over a quadratic extension. Since their product is a nonzero constant each is a scalar times a Laurent monomial. Conjugation exchanges them without changing exponents because the polynomials for a,b have **rational** coefficients. The exponents must therefore both vanish, making a,b constant polynomials. Their evaluations then have height `o(log k)`, a contradiction. This is a finiteness proof, not an effective cutoff. ∎
 
 ## 4. Consequences for the actual supplies
 
@@ -129,3 +131,122 @@ Require `U/g≡3 mod 4`. This works with the prescribed residues at p and the or
 This proves admissibility for Dickson. Take x large enough that all six primes on the labels other than primes of g exceed `4p⁷`. The marks, determinant and limits follow unchanged: `pk+1=EUV`, and the four private half-periods still exceed U,V and the fixed divisibility requirements on the original delay.
 
 Now the primes of g are positive in χ since `p≡1 (24)` and `p≡±1 (5)`. The only possible negative sign at an even delay is at V: all the other odd primes except possibly 5 are `3 mod 4`, and `ord₅ p≤2`. Thus on reuse a large prime is mandatory by χ and impossible by (3). For eight forms keep the same local tests, additionally avoiding zeros of `U/g,V` modulo **all** primes through `4p⁷` (the same exclusion count for primes above 7). Do not require these two forms to be prime. Again every prime of negative character is large. Every prime of `UV` has order with dyadic part dividing the original delay since `W≡1 mod 4hUV`. Thus none can have negative sign at any replacement delay of at least the same dyadic valuation. The private primes cannot either. This proves both versions. ∎
+
+## 6. Choosing the multiplier **below** the shared product
+
+The lead at the end of the z112 HINGE2 inventory asks to keep the residual factors the same at different exponents. The supply in HINGE2 §9 chose k large **after** the residuals. Instead we will use a divisor of `pk−1` and **all** of `(pk+1)/h`. There are two separate problems: the primes of this last integer are not chosen by us, and some factors have to support much higher powers on just one row. We solve these two problems simultaneously. This does not resolve the exponent constraint.
+
+**Theorem 5.** Fix a prime `p≡1 (8)`, `h=4 or 8`, and `0<ε<1/10`. There is a sequence of primes `k→∞` and positive even delays `M→0` profinitely with the following properties. Put `W=p^M`. There are positive integers U,V, distinct odd primes q,v dividing U, positive z and odd `m≥3` with
+
+    (U,V)=1,      P=UV,      k^{3/2−ε}<P<k^{3/2},
+    A=U v^{m−1},       C=U q^{z(m−1)},       B=D=V,
+    k | A+B, C+D,             p∤ABCDk(A+B)(C+D),
+    hAB | 1+pkW,             hCD | W+pk,                              (8)
+    gcd(m²−1,k−1)=2.
+
+The second divisibility is exactly `hCD|p^{M−1}+k`. Both fail with `2h`. Here `gcd(AB,CD)=P`; the supports match and there are only **two** primes with unequal valuations. With only one unequal valuation one row product would divide the other, yielding a common pair on the smaller row immediately. In (8) both U and V have a factor `>k^{ε/10}` of **each** sign of W, with W equal to that sign on the full power in the anchor. In fact
+
+    P=Y (pk+1)/h,     Y | pk−1,     W≡−1 mod Y,    W≡1 mod pk+1.
+
+The exponent m can be chosen arbitrarily large in a progression, even `3 mod ⌊k^{ε/100}⌋!`. The private primes q,v are only of order `log log k`.
+
+**Which one-defect equation?** Use the matrix with rows `(1,m),(1,1)` instead of `(m,1),(1,m)` in HINGE2 (14):
+
+    A=R T^m, C=R T, B=S Z^m, D=S Z,
+    R=R₀ Q^m,  T=T₀/Q,        R₀=U/v,  S=V,  T₀=v,  Z=1,   Q=q^z.
+
+The sole nonintegral factor T has one denominator prime; `T/Z≡1` and `R/S≡−1 mod k`. In general with this matrix, prime k and `gcd(m−1,k−1)=2`, the two sum conditions alone imply that the two ratios are opposite signs, by division (all factors assumed k-units). The new matrix still gives
+
+    R₀ T₀^m ≡ −S Z^m mod k.                                         (9)
+
+For **any** two instances of these factorizations with positive integral residuals `R₀,S,T₀,Z` and positive integral defect denominators Q, the same residuals and prime k, odd exponents m,n with `gcd(m−n,k−1)=2` force `T₀/Z=±1 mod k`. Then `k|R₀T₀+SZ`. These labels divide the respective labels of both rows, so have both marks. The p-unit sum follows by §1's character test. If both pairs `(R₀,S),(T₀,Z)` are nontrivial, their two signs on a product dividing both row products give `k≤4p⁴+1` already by HINGE2 §10. In particular one cannot have such a nondegenerate bridge with k unbounded at a fixed p. Our construction instead makes `v` generate the group of squares mod k, so m is fixed modulo `(k−1)/2`. It puts k below the shared product, **not** in the two-exponent regime.
+
+In fact even seeking another common pair anywhere in the box of P at this k would fail for large k. By MIRROR §7.1 as used in §3, a common pair in orientation `μ=p` at unbounded k needs product `k^{2+o(1)}`, not just a product larger than k. In orientation `μ=1`, CONTACT §11.2 bounds k at sufficiently deep phase. No such restriction on arbitrary **separate** marks was used to obtain (8).
+
+## 7. A weighted prime choice at fixed p
+
+All logarithms in the construction are natural. Put `δ=ε/40`, take X large, `λ=log log X` and `λ²≤2^w<2λ²`. The number n of auxiliary primes will be a sufficiently large constant depending on δ only (§9). Take H a sufficiently large constant depending on n,p,δ; the choices below work for all sufficiently large X depending also on H. These letters start afresh. Choose n distinct primes `q_i` in `(Hλ,2Hλ)`, all `3 mod 4` and positive in χ, by fixed-progression PNT. Define
+
+    s_i=v_{q_i}(p^{q_i−1}−1),   D₀=∏ q_i^{s_i},   D=2h D₀∏ q_i.
+
+Crucially `D≤(log X)^{O_{H,n,p}(1)}` since `q_i^{s_i}<p^{q_i}`. We impose
+
+    pk+1 ≡ h D₀ mod D,         Z₀=(pk+1)/(h D₀) ≡1 mod 2∏ q_i.         (10)
+
+Here Z₀ is a cofactor, not Z of (9). The class of k is reduced, `k≡3 mod 4`, and `q_i∤k−1` since `q_i>p+1`.
+
+Use ordered tuples of distinct primes `Y₁,Y₂,Y₃,ℓ`. For the four primes respectively take ranges `X^a<r≤X^{a+δ}` with
+
+    a=1/4−10δ,     1/8−5δ,     1/8−5δ,     5δ.
+
+Require `χ(Y_j)=−1`, `Y_j≡1+2^{w+1} mod 2^{w+2}`, and `ℓ≡3 mod 4`. Require `q_i∤r−1` for every tuple prime r and every i. Write `Y=Y₁Y₂Y₃`, `L=Yℓ`. Then `L≤X^{1/2−11δ}`. Siegel–Walfisz and partial summation give
+
+    ∑_{tuples} 1/L ≍_{p,δ,n} 2^{−3w}.                            (11)
+
+Indeed each prime interval has harmonic weight asymptotic to `log((a+δ)/a)` before restrictions. The classes are reduced with relative proportion `≍2^{−w}` for each Y-prime and `≍1` for ℓ, since deleting the classes 1 at the `q_i` costs a factor `∏(1−1/(q_i−1))→1`. All progression moduli are polylogarithmic; the possible diagonal costs a power saving. The constants in (11) can be taken independent of H.
+
+Count tuples together with primes `X<k≤2X` satisfying (10),
+
+    pk≡1 mod Y,      pk≡−1 mod ℓ,     (k−1)/2 free of primes ≤X^δ.   (12)
+
+The count is
+
+    ≫_{p,δ,n}  X 2^{−3w} / (D log² X).                             (13)
+
+For each tuple the primes k are in one reduced class modulo DL; no odd prime in DL divides `k−1`. Use the lower linear sieve on `k−1` with those primes and 2 omitted, level `X^{4δ}`. The density at each remaining odd r is `1/(r−1)`, giving the dimension-one product and a lower constant uniform in the tuples (deleting factors only increases the sieve product and decreases the inverse interval products). The s-parameter is 4. Thus the main lower bound per tuple is `≫X/(φ(DL)log² X)` with the usual sum of absolute remainders subtracted. These remainders together are `≪_A X/log^A X` for any fixed A by Bombieri–Vinogradov: all moduli `DLd` are below `X^{1/2−6δ}` eventually, and the tuple primes exceed `X^{4δ}`, giving bounded multiplicity since D is fixed within the sum. Take A large after H is fixed and apply (11). The implied lower constant is independent of H. This is averaging over auxiliary primes at the given p, not over p.
+
+## 8. Keeping **every** prime of the unchosen cofactor
+
+We can retain a positive fraction of (13) with `ℓ∥Z₀` and
+
+    r prime dividing Z₀  ⇒   q_i∤r−1 for all i,   2^{w+1}∤r−1.     (14)
+
+The condition `ℓ²|Z₀` costs `O(X/(DLℓ))` per tuple even without sieving since `DLℓ<X`; ℓ itself satisfies (14). We bound the other losses **per tuple** relative to `X/(DL log² X)`, with constants uniform in H. In particular we need not give up a large factor of `pk+1` if it is outside the distribution range in (13).
+
+Here are the upper-sieve conventions. On a progression of length `N≫X^{9δ}` for k, we sieve two or three linear expressions up to `X^{δ/2}`. If there are j distinct roots for their product at each prime outside the divisors of `6p(p+1)DLt`, `j=2 or 3`, the upper bound we use is
+
+    ≪_{p,δ,n} N (t/φ(t))^j / log^j X.                              (15)
+
+Indeed ignore the exceptional primes; the dimension-j upper sieve with level `X^{4δ}` and Mertens gives that product bound since `DL/φ(DL)` is bounded uniformly. The remainder on squarefree d is at most `j^{ω(d)}` by counting classes, negligible in total by the divisor bound. For `k−1` ignore the prime 2. All conditions used below do pass this sieve.
+
+**Primes `r≤√X`.** For a bad r other than ℓ, `(r,DLp)=1` by (10),(12), and `r>p+1` eventually. Requiring `r|Z₀` restricts k to a progression of step `DLr`. Apply (15) to `k,k−1` with `t=r`, costing relative `O(1/r)`. For `b=q_i` or `2^{w+1}`, Brun–Titchmarsh and partial summation give
+
+    ∑_{r≤√X prime, r≡1 (b)} 1/r ≪ λ/φ(b)
+
+(use the trivial count up to `2b`). Hence the cost is `O(n/H+1/λ)`.
+
+**Primes `r>√X`.** Switch to `t=Z₀/(ℓ r)`, at most `O_p(√X/ℓ)` and coprime to `2pDL` since `ℓ∥Z₀`. For each such t the step of k is `DLt`. If `r≡1 mod q_i` we require `t≡1/ℓ mod q_i` by (10); if `r≡1 mod 2^{w+1}` we instead increase the step by `2^w`, since `r=(pk+1)/(h D₀ ℓ t)` is odd and its increment has dyadic valuation one. The resulting progressions have length `≫X^{9δ}` in either case. Apply (15) to `k,k−1,r` with this t: outside the stated exceptional primes, k is a nonconstant affine function and the three roots in k are `0,1,−1/p`. The additional sieve factor `1/log X` pays for summing the switched variable. Indeed
+
+    ∑_{t≤O_p(√X), t≡b (q_i)} (t/φ(t))³/t ≪_p 1+(log X)/q_i
+
+for any unit b, and without the restriction the bound is `O_p(log X)`. Expand `(t/φ(t))³=∑_{d|t} β(d)` with β multiplicative, supported on squarefrees, `0≤β(r)≪1/r` at primes. Sum `1/j` on the single allowed class of `j=t/d` for `q_i∤d`, and use `∑β(d)/d<∞`. This proves the estimates. The relative loss for large r is therefore `O(n/log X+∑1/q_i+2^{−w})`.
+
+Taking H large and then X large proves the assertion by (11)–(13). No assumption on non-Wieferich primes was made; both the actual initial lifting depths and all possible cross-divisibilities of orders at the cofactor matter.
+
+## 9. Two generators and two lifts
+
+The group of squares modulo k has odd order `N=(k−1)/2`, with at most `R=⌈2/δ⌉` distinct prime factors. Every `q_i` belongs to this group by (10), reciprocity and `χ(q_i)=1`. We may assume **every** subset of `d=⌈4/δ⌉` pool primes generates the whole group. Indeed the collision argument of HINGE2 §5.2 works here with the moving pool: if its subgroup is proper it has size `≤X^{1−δ/2}` by (12). Monomials up to exponent `⌈X^{(1−δ/2)/d}⌉` in each generator collide mod k. Taking exponent differences gives `O_d(X^{1−δ/2})` nonzero integers of log size `O_d(X^{(1−δ/2)/d} log(2Hλ))` whose prime divisors include all such k. Their number of prime divisors is power-saving against (13), even summing over the fixed number of subsets. Each k occurs with bounded multiplicity in (13) since tuple primes divide `p²k²−1` and exceed `X^{5δ}`. Thus the deletion is harmless. Each maximal proper subgroup contains at most `d−1` pool primes, so at most `R(d−1)` pool primes fail to be individual generators.
+
+Set `P=h^{−1}(pk+1)Y=D₀ Z₀ Y`. Start with
+
+    U=D₀ (Z₀/ℓ) Y₁,         V=ℓ Y₂ Y₃.
+
+These are coprime by (10),(12) and `ℓ∥Z₀`. The size bounds in §6 follow from the ranges in §7. The ratio `g=−V/U mod k` is square: `P≡Y/h mod k`, `χ(Y)=−1`, `(Y/k)=χ(Y)` by `pk≡1 mod Y`, `Y_j≡1 mod 4` and reciprocity. Also `(h/k)=1` (for eight use `k≡7 mod 8`). Each of U,V can change by moving entire powers `q_i^{s_i}` from U to V. This does not change the large factors of either sign.
+
+Keep two individual generators q,v in U. By choosing n sufficiently large in advance we can move an arbitrary subset of b further individual generators, with b any sufficiently large constant in terms of R. Make the choices independently with probability `1/2`. Each move multiplies g by `q_i^{2s_i}`, still a generator since `s_i=O_p(Hλ)<X^δ`. At each prime `r|N`, the probability of landing in any given class modulo the index-r subgroup is at most
+
+    (1/r)∑_{j=0}^{r−1} |cos(πj/r)|^b ≪ 1/r+1/√b.
+
+Indeed use Fourier inversion in the cyclic quotient and Hölder: each generator permutes the frequencies, and the absolute transform for one choice is the absolute cosine. The bound follows by symmetry and a Gaussian majorant on `[0,π/2]`. Avoid the classes of 1 and `v^{−2}` at all r by the union bound. This fixes a partition with g a generator and permits
+
+    v^{m−1}≡g,       q^z≡v mod k,       gcd(m²−1,N)=1.
+
+Choose z positive and m large with the extra congruence in §6 by CRT using (12); the latter makes m odd. Thus both sums in (8) vanish mod k. Their products have character −1 modulo p since `χ(P)=−1` and the extra primes have positive character. Hence the sums are p-units.
+
+Finally fix any divisibility requirement J on M, taking X sufficiently large after J. Choose a step B₀ with `v₂(B₀)=w`, divisible by J, by the orders of p at `2h,Z₀` and all `q_i`, and by the odd parts of the orders at the three Y-primes. This is possible by (14); moreover no `q_i` divides the step if we take just the lcm with `2^w`: use (14), the tuple restrictions and the common factor-two interval of the odd pool primes. Thus `v_{q_i}(p^{B₀}−1)=s_i` by lifting. Each Y-prime has order with dyadic part `2^{w+1}` by its negative character. For `M=B₀ j` with j odd we therefore have `W=−1 mod Y, W=1 mod pk+1`.
+
+It remains to prescribe
+
+    W≡−1/(pk) mod v^{s_v+m−1},        W≡−pk mod q^{s_q+z(m−1)},
+
+using subscripts for the corresponding pool valuations. Both targets are 1 to the initial precision by (10). Powers of `p^{B₀}` fill each such principal-unit group at any higher precision by odd-prime binomial lifting. This imposes just one congruence on j modulo a power of v and one modulo a power of q, compatible with oddness. The low powers on the other row are already covered. The two full marks now follow from the signs on P, using `pk≡1 mod Y`; the dyadic precision is exact by (10) and `W≡1 mod 2h`. Letting J run through factorials proves Theorem 5. ∎
