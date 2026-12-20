@@ -391,15 +391,18 @@ Prior campaign form of the parity question: (J)2, `notes/z84/EGYPT_DESCENT.md`.
 
 A fresh derivation reaches the campaign's B2 from every side, and the reason can be put in three lines.  A solution is a
 triple (a, c, Q) with Q ∣ pc + a and Q ≡ −1 or −p (mod 4ac).  The classical sources of *forced* divisors of an integer
-attached to a prescribed prime that were found here are three:
+attached to a prescribed prime that were found here are four:
 
 1. **reciprocity** — forces a prime factor in a coset of index two; the class only when φ(modulus) = 2 (K1);
 2. **cyclotomy** (Lucas/Lehmer/Zsigmondy) — forces the class ±1 (mod n), but of a number of degree φ(n)/2 in p (K2);
 3. **norm forms** (p = x² + 840y², p c + x² = ny², …) — force factors of size ≤ √N whose residue modulo the tied modulus
    4ac is free; for the fields in which a prime of 𝔐 splits they are moreover of residue type or of the wrong sign
-   (K4, K7).
+   (K4, K7);
+4. **zero-sum combinatorics** (Erdős–Ginzburg–Ziv) — upgrades the coset of (1) to the class once the integer has r − 2
+   prime factors in the coset modulo r, sharp; the number of prime factors of the one integer n + r is not forced (K8).
 
-(1) and (2) meet only at n ∈ {3,4,6} (Mordell's mod-24 argument); (2) and (3) meet only in thin polynomial families.
+(1) and (2) meet only at n ∈ {3,4,6} (Mordell's mod-24 argument); (2) and (3) meet only in thin polynomial families;
+(1) and (4) meet only for r ≲ ½ log log n and then only for typical n.
 What ES needs is a forced factorisation of a *degree-one* number pc + a in which one factor exceeds 4ac and has a
 prescribed residue; no source above supplies this, and the profinite counterexamples (K5) show that residues alone never
 will.  Nothing in this paragraph is a theorem about all proofs.
