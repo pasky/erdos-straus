@@ -155,6 +155,30 @@ finite 8/241 witnesses elementary).
   agreement, c=9 row coordinatewise. Brute force over **all** coprime pairs with product dividing 14 or 56, every
   multiplier dividing the sum, both orientations, even delay: no common pair. Pinned script passes.
 
+### Pin 9 — `5b724aa00f340434b4955535eb81c4297a70df47` (§§15–16, Thms 11–12): ACCEPT
+
+Pin-8 wording fixes adopted (aligned case: the nonresidue-carrying even factor is `≥2Q`; crossed case: `u` is an
+even square, so J is even and both factors odd — this settles the reviewer's "i even" point exactly). Theorem 11
+CONDITIONAL on rational truncated Vojta (V) (DRIFT §4 form) on two **fixed** varieties over ℚ (`ℙ¹×ℙ¹` with six
+coordinate sections; `ℙ¹` with four fixed points); Theorem 12 PROVED rel. Siegel's theorem on integral points,
+CONTACT §11.1, MIRROR §7.1 (self-contained Padé lemma).
+
+* **§15.** `rt^m≡rt^n≡−1`, `gcd(m−n,λ(k))=2` ⇒ `t²≡1`, `rt≡r/t≡−1`: two common pairs `(R₀T₀,SZ)`,
+  `(R₀Z,ST₀)`, distinct unless r or t is rationally 1. Correct.
+* **Thm 11.** (20) from (4); distinct pairs/orientations give distinct `c=−ν²/(H−μ²)` (cross-orientation equality
+  forces `H₁≡1 (p)`, contradicting `χ(H)=−1`). `x_i=k²/c_i` has height `(2+o(1))log k`; the primes meeting 0,1,∞
+  in either coordinate have weight `≤(3+o(1))log k` (k, `A_i−B_i`, small fixed data) against `h_{K+D}=(4+o(1))log k`.
+  Escape from proper closed sets checked (a fixed curve contains finitely many lines `x₂=bx₁`). Correct under (V).
+* **Thm 12.** Siegel step (quartic with four simple roots) and the bounded-N case fine. Padé lemma checked on paper
+  (residue structure, integrality denominators, contour inside the branch point, determinant
+  `c·t^{3n−3}(1−a₁t)(1−a₂t)` via residue-sum orders `3n−1−j` and the `t=0` minor). **Reviewer replay**
+  (`RCOMMON-scratch/pade.py`, exact sympy series): at `(n,r,s,N,p)=(2,5,3,10³,17),(3,5,3,10³,17),(4,7,2,5·10³,17),
+  (5,11,4,3·10³,17)` the scaled matrix `[4N(r−s)²]^n U` is integral, `det U≠0`, `max|u|≤(Nr⁴s)^n C^n` with `C≈3`;
+  at `N=10⁸`, `n=2..6` the unscaled residue sums are `≤t^{3n−3}`. Application: the γ-window is nonempty iff `w>7`;
+  `|A_i−B_i|/(kF_i)` is within `O(k^{−2})` of `α_i`. Correct.
+* **Scope.** BARRIER-SCOPED (uniqueness/separation of common pairs at fixed p); no supply. Theorem 11 is the only
+  (V)-conditional item and must stay out of unconditional summary lines.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
@@ -163,17 +187,19 @@ finite 8/241 witnesses elementary).
   four sign factors of any common pair, so one empty sign column forces all label primes `<4p⁷`); Theorem 2
   (Subspace finiteness with one sign side on a fixed S); Proposition 6 (the HINGE2 two-exponent bridge produces a
   common pair at the same k, hence `k≤4p⁴+1` or residual product `k^{2+o(1)}`: **retires the HINGE2 17:36 lead**);
-  Theorem 8 (square-class Gram coincidence `FG≥ab+uv≥max(2√P,Q+1)`).
+  Theorem 8 (square-class Gram coincidence `FG≥ab+uv≥max(2√P,Q+1)`); Theorem 10 (exact-sum cofactor bounds
+  `√(Q+1)`, `(Q+3)/2`, `Q+2`, sharp); Theorem 11 (uniqueness of the common pair at large k, CONDITIONAL on (V));
+  Theorem 12 (unconditional power separation `r>H₁^{1/(8+η)}` of two common pairs, via Padé + Siegel).
 * **Scoped no-gos / constructions (METHOD-CX):** Theorems 3–4 (the HINGE2 supplies' conclusions do not imply a
   recyclable alphabet; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
   provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
   output is itself an HJ certificate) with the 8/241 controls; Theorem 9 and the 8/241 boundary witness (sharpness;
-  no numerator-uniform transfer at the non-strict boundary).
+  no numerator-uniform transfer at the non-strict boundary); the §14 exact-sum witnesses at 8/241.
 * **Screens.** F2 respected throughout: every supply runs at 8/241 and is labelled supply-only; the only payments
   (Thms 7, 8-boundary) go through the numerator-four HJ/Thm 4.5 step and are shown not to pay eight at 241.
   Quantifier order explicit (k after factors in HINGE2; p last in Thm 9). No almost-all-p leakage (Thm 5 averages
-  only auxiliary k at fixed p). No conditional input silently unconditional: Dickson (Thm 4, §11 family) labelled;
-  no truncated Vojta, Kummer ERH or openai family-385 used.
+  only auxiliary k at fixed p). No conditional input silently unconditional: Dickson (Thm 4, §11 family) and (V)
+  (Thm 11 only) labelled; no Kummer/Dedekind ERH, EMW or openai family-385 used.
 * **Proposed export:** one FRONTIER §6 line (merge with the z112 HINGE2 METHOD-CX line: "common label at a prescribed
   prime: HINGE2 supplies cannot be recycled; bridge retired; Thm 1 comparability; FG≥Q+1 coincidence, sharp at
   8/241"), WAVES line; STATUS delta none.
