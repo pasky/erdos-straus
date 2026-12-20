@@ -8,6 +8,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 |---|---|---|
 | 52a8a80896df946eb4d8a1accafe3c600892394b | note §§1–4: Euclid-cut paths (Lemma 1), positive diagonals ↔ disc-4p forms injective (Lemma 2), q-star (Prop 3), GF(2) marking nulls (§4) | ACCEPT-WITH-FIXES (localisation, NULL; no forcing) |
 | f509e5ac2f655819cfaebb4877d94d908a00a1c5 | R3 fixes; §5 Lemma 4 polarized Type II reflection; §6 reduction-cycle transport, 409 bridge; §7 Props 5–6 rel. Lean-checked GRH (negative) | ACCEPT-WITH-FIXES (NULL + METHOD-CX; demote Props 5–6 or justify) |
+| 420b986c4faccd4b7b220a1af3a54dcae56564c3 | §7 Prop 5 anchor (one kept a=b diagonal) + path-built J; §8 Thm 6 seven-step transport rel. Lean-checked GRH; Props 5–6 of f509e5a superseded | ACCEPT-WITH-FIXES (math OK; Result line misleading — J is built from a known exit; Thm 6 is reachability) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -76,3 +77,18 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 * **R10.** The H/V moves of live 20:42 are relations, not involutions; "all small states within ≤7 moves of the anchor"
   (rel. GRH) is reachability (retired by the author at 20:33; R6/R8). Requested decisive test: degree parities in the
   H∪V multigraph (handshake form of Z62 P0(b)).
+
+## 6. Pin 420b986c4fac — detailed audit
+* Replays `z114_windmill_{anchor,pencils,cuts}.py`: all diff-clean.
+* Prop 5 (PROVED, agree): anchor exists (w₀²≡M₃ mod 9, M₃≡1 (3)); S has exactly one fixed point; |X| odd by construction.
+  The constructive half (J) presupposes a path to a centre — tautological; the converse half (odd anchor component ⇒
+  a J with only central fixed points forces a centre there) is correct and trivial.
+* Thm 6 (PROVED rel. Lean-checked GRH, unrefereed; reviewer outline-check): steps 1–3 hand-checked (congruences, CRT
+  sizes kmd ≤ k⁴p^{4η}=o(√p), refactor admissibility m≡k (4L), step-3 divisibility a | G′). No error found.
+* Author's own data: anchor has even degree in the shear/swap key graph, other odd non-centres 5/8/14/21 at
+  73/193/241/409 — handshake dead.
+* F1 sharpening (reviewer, PROVED-elementary): at odd squares n≡1 (24) the anchor exists, |X(n)| odd, X(n) has no
+  centre (T1) ⇒ no involution with only central fixed points exists on X(n). Any uniform J must use primality in its
+  definition; transport theorems whose algebra is n-uniform cannot be completed into forcing.
+* Fixes: (a) remove "certificate-fixed second involutions on the panel" from the Result line / relabel as tautological;
+  (b) say |X| odd is by construction; (c) state the F1 lemma above; (d) Thm 6 = reachability, Triage NULL/METHOD-CX.
