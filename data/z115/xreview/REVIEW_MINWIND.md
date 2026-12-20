@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 23:40 UTC).
+**Status: LIVE** (last update 23:51 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -19,12 +19,15 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
 |---|---|---|---|
-| 23:35 | `2d5e601b2fffa2b97103a82dcfd5e8150f36cd26` | §1 M⁺=m/(2min(r,s₀))−1, s₀=1⟺K4; §2 three ET payment tests at a K4 word; §3 no finite rational extraction from a supplied K4 | **ACCEPT-WITH-FIXES** (§3.1) |
+| 23:35 | `2d5e601b2fffa2b97103a82dcfd5e8150f36cd26` | §1 M⁺=m/(2min(r,s₀))−1, s₀=1⟺K4; §2 three ET payment tests at a K4 word; §3 no finite rational extraction from a supplied K4 | **ACCEPT-WITH-FIXES** (§3.1); fixes 1,3 applied in cb47a0b98 |
+| 23:46 | `cb47a0b98b617a8a9fa75509e7f9d00f103b2924` | §5 meeting theorem: four-switch O→E / E→O legs meet ⟺ anchor (Type II, outer letter | (p−1)/4) or double divisor; explicit splices incl. wrapped 1889 | **ACCEPT-WITH-FIXES** (§3.2) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
 * #2 23:32 — correction of my #1.2 (K4 v=1/w=1 pays Type I; identity replayed); v=1 ⟺ p+x=t(xk−1), x,k≡3 (4).
 * #3 23:39 — pin-1 review; K4 provably at p≡5 (8), certified (one engine) at all p≡1 (4) ≤10⁸ with v=1 ⇒ even attainment vacuous.
+* #4 23:49 — pin-2 review; §5 replayed; it is a re-encoding into a Type II subfamily (anchor ⊇ López Type A), meetings exist at all
+  p≡1 (4) ≤2·10¹¹ rel. B1_LINE; 4545 warning for the planned 'no ν=1 ⟹ coherent strip' argument.
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
@@ -37,6 +40,14 @@ Hence s₀=1 and M⁺=m/2−1 everywhere tested: the even-attainment clause of (
 (2) §3 is about one adversarial word; extractor choosing among words is not covered — put in Result line.
 (3) cite B1_LINE for the t=1/193 claim.
 
+### 3.2 `cb47a0b98`
+Author replays `z115_minwind_k4.py`, `z115_minwind_splice.py` reproduce committed outputs. Independently (`splice1889.py`, `words.py`):
+both 1889 legs satisfy ΔXΔ′⁻¹=Y, Δ′X′Δ⁻¹=Y′; the wrapped splice gives W_f=F¹⁷²GF³, W_g=G⁻³F⁻¹G⁻¹⁷², in the cone with ν=1 and
+tuple (3,172,1,1). Contact ⟺ Type II checked algebraically both ways; same-short-tape inequalities and the impossibility of
+third-switch cuts checked; axis-crossing for both displayed M; rescues at 193, 2521, 66529 replayed.
+Fixes: (1) both meeting events are Type II subfamilies (anchor ⊇ López Type A) — say "exact dictionary/re-encoding", NULL triage for §5;
+note meetings exist at all p≡1 (4) ≤2·10¹¹ rel. B1_LINE + the three rescues **[RMINWIND inference]**. (2) §0 Triage split.
+
 ## 4. Independent replays
 | claim | script | result |
 |---|---|---|
@@ -44,4 +55,5 @@ Hence s₀=1 and M⁺=m/2−1 everywhere tested: the even-attainment clause of (
 | K4 existence | `k4.py`, `k4v1.py`, `k4v1.c` | all p≡1 (4) ≤10⁸ (v=1 branch); 4545: 4 reps |
 | v=1 Type I identity 4/P=1/(PAB)+1/(tAB)+1/(tB) | `k4v1.py` | 1000 random words |
 | §2 tests, 87721 miss | `k4pay.py` | matches k4.txt |
+| 1889 wrapped splice; ν=1 decode | `splice1889.py` | ν=1, tuple (3,172,1,1) |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
