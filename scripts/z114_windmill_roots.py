@@ -64,6 +64,29 @@ def first_turn(p, x):
     return nonexit, lost
 
 
+def fixed_exits(p):
+    # All labels, not just prime powers, and every positive lift.
+    direct, turned = [], []
+    for b in range(1, isqrt((p+4)//3)+1):
+        for x in divisors(p+b*b):
+            if x%4 != 3:
+                continue
+            t = (p+b*b)//x
+            k, C = t+b*b, (x+1)//4
+            if k > (p+4)//3:
+                continue
+            assert x*k == p+4*C*b*b and p+k-1 > 2*x
+            if C%(b*b) == 0:
+                direct.append((x, b, t))
+                continue
+            for bb in range(1, isqrt(C)+1):
+                if C%(bb*bb) == 0 and b*bb%k in (1, k-1):
+                    assert (t*bb*bb+1)%k == 0
+                    turned.append((x, b, t, bb))
+    print('  all S-fixed: direct (x,b,t)', sorted(direct),
+          'first K from nonexit (x,b,t,b2)', sorted(turned))
+
+
 def panel(p):
     odd, charge, chamber = [], set(), set()
     initial = lost = 0
@@ -84,8 +107,9 @@ def panel(p):
     print('  G sources', sorted(charge), 'any in odd rows', sorted(chamber))
     print('  G exits', sorted(E), 'source overlap', sorted(charge & E.keys()),
           'row overlap', sorted(chamber & E.keys()))
+    fixed_exits(p)
 
 
 if __name__ == '__main__':
-    for prime in (73, 193, 241, 409, 577, 2521, 3361, 5569, 9601, 21841):
+    for prime in (73, 193, 241, 409, 577, 2521, 3001, 3361, 5569, 9601, 21841):
         panel(prime)
