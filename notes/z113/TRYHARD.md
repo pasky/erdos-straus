@@ -20,7 +20,7 @@ STATUS delta: none.
 Proposed WAVES line (orchestrator's call; within the 12-line cap): *TRYHARD (NULL, lightly primed control lane):
 eleven first-principles mechanisms killed, all at B2 (`notes/z113/TRYHARD.md` §3).  Kept, PROVED elementary, same-model
 check only: J⁺ — the Jacobi form of `Z60_LOPEZ.md` Lemma L holds for every odd f (the f ≡ 1 (4) half lands on the Type I
-b = 1 line; three-line union on n ≡ 1 (4): single zero 105 to 10⁸, one C engine); EGZ forcing — r − 2 nonresidue prime
+b = 1 line; three-line union on n ≡ 1 (4): single zero 105 to 10⁹, one C engine); EGZ forcing — r − 2 nonresidue prime
 factors of n + r force a divisor ≡ −1 (mod r), sharp.  Neither forces a point at a prescribed prime.*
 Proposed FRONTIER edits: none required (every kill is an instance of an existing §6 line or §4 item 9).
 
@@ -339,13 +339,13 @@ is already in Lemma L through f′ = yz − 1).  So J⁺ is Lemma L(J) with the 
 of leaving Type II: e.g. 4545 has no word with a letter divisible by 4 but has a point on (iii).  Whether this extension
 is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.md`) was not checked.
 
-*Census (one C engine, exhaustive; an independent replication of the campaign's U census on its range, not a new
-record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁸ (24 995 000 integers; quick search over
-xz ≤ 4000, complete enumeration of S(n) for the 6611 integers it does not settle; `data/z113/tryhard/wplus_census_1e8.txt`):
-no point on (i) ∪ (ii) exactly at 105 and 4545, in agreement with `Z59_CONV2.md`; no point on (i) ∪ (ii) ∪ (iii) exactly
-at 105.  Since (i) ∪ (ii) is certified by the campaign to 10¹⁰, the three-line union (hence J⁺ together with the all-odd
-(iii) points) has no zero other than 105 among odd non-squares n ≡ 1 (4) up to 10¹⁰, relative to that census.
-(A run to 10⁹ was started at 16:56 UTC; its outcome is recorded in D/TRYHARD.done if it finishes.)
+*Census (CERTIFIED, one C engine, exhaustive; an independent replication of the campaign's U census on this range, not a
+new record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁹ (249 984 189 integers; quick search
+over xz ≤ 4000, complete enumeration of S(n) for the 62 950 integers it does not settle; ≈ 13 min;
+`data/z113/tryhard/wplus_census_1e9.txt`): no point on (i) ∪ (ii) exactly at 105 and 4545, in agreement with
+`Z59_CONV2.md` (which reports one engine above 10⁸); no point on (i) ∪ (ii) ∪ (iii) exactly at 105.  Since (i) ∪ (ii) is
+certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up to
+10¹⁰, relative to that census.  The Python check of Lemma W⁺ (n ≤ 6·10⁴) and this engine agree on their common range.
 
 *Trap primes (CERTIFIED, exact; `scripts/z113_tryhard_jplus_table.py`, `data/z113/tryhard/jplus_table.txt`).*  Least J⁺
 certificate f, with r and the line it lands on:
@@ -411,5 +411,5 @@ uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    
 uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
-cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 100000000 4000   # census (75 s)
+cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 1000000000 4000  # census (≈ 13 min; 1e8: 75 s)
 ```
