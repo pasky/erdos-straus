@@ -4,7 +4,9 @@ Reviewer: RWINDMILL (Claude Opus 5.5). Author: WINDMILL (GPT Astra), branch `sid
 Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/WINDMILL.review`.
 
 ## 0. Pins reviewed
-(none yet)
+| pin (full SHA) | content | verdict |
+|---|---|---|
+| 52a8a80896df946eb4d8a1accafe3c600892394b | note §§1–4: Euclid-cut paths (Lemma 1), positive diagonals ↔ disc-4p forms injective (Lemma 2), q-star (Prop 3), GF(2) marking nulls (§4) | ACCEPT-WITH-FIXES (localisation, NULL; no forcing) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -23,3 +25,16 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   Every QNR word of HJ length ≤3 has min(A,A*) ≤ p/q (q least QNR), except at most one explicit word (t,u₀,q), u₀=(−p mod q),
   existing iff u₀ | p+q. PROVED (elementary). Scope: localisation only; λ(p)≤3 restated; least-nonresidue rooting is a known
   dead selector family (FRONTIER §6 z58, (J)106).
+
+## 3. Pin 52a8a80896df — detailed audit
+* Replay `scripts/z114_windmill_cuts.py | diff -u data/z114/windmill/cuts.txt -`: identical (5.9 s).
+* Lemma 1 (PROVED, agree): independent replay `RWINDMILL-scratch/lem12.py`, p≡1 (8) < 4000, every A: L=ℓ(A)−1, R=ℓ(p−A)−1, 0 failures.
+  Proof of the move counts is a sketch — fix (b).
+* Lemma 2 (PROVED, agree; hand-checked): x−u, y−v strictly increase along paths; transfer matrices are products of
+  [[1,0],[1,1]], [[1,1],[0,1]], with M^T acting on (u,v); b≥1 ⇒ v > b x′ ≥ b²y; b=0 ⇒ (det 1) a=d=1 ⇒ x′=x, sign clash.
+  Replay: 11 477 positive diagonals, 0 orbit collisions. Fix (a): make "det ⇒ a=d=1" explicit.
+* Prop 3 (PROVED, agree; hand-checked, R2.1 independent proof): exceptional word has A=(p+u₀)/q=T+1, covered by the cap.
+* §3 parity problem: correctly labelled open and correctly noted equivalent to the target under arbitrary selection.
+* §4: EVIDENCE nulls, one engine; adequately scoped.
+* Fixes requested: (a) det remark; (b) expand Lemma 1 counts; (c) cite least-nonresidue-rooted dead selectors (FRONTIER §6
+  z58, (J)106) and distinguish containment from selection; (d) say cap flags are outside S.
