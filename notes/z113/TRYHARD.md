@@ -16,7 +16,7 @@ Label:  Assessment (the kills); PROVED elementary (+ CERTIFIED finite checks) fo
         10⁹); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
-Review: cross-lab public-math review RTRYHARD (D/TRYHARD.review, 17:30–17:38 UTC): REVISE; all listed corrections
+Review: cross-lab public-math review RTRYHARD (D/TRYHARD.review, 17:30–17:42 UTC, pins 1–8): REVISE; all listed corrections
         and prior-art credits applied in this version (§6); its later audit items, if any, are not yet seen.
 Triage: NULL  (fresh-eyes control lane: a lightly primed investigator re-derives B2 from every side tried).
 STATUS delta: none.
