@@ -1,6 +1,6 @@
 # z113 HSUPPLY — live cross-lab hostile review (RHSUPPLY, Claude Opus)
 
-Status: IN PROGRESS (live); last author pin reviewed `f17218288`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
+Status: IN PROGRESS (live); last author pin reviewed `7f1815619`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
 Reviewer scratch (scripts, replays): `.pi/side-agents/campaign-z113/RHSUPPLY-scratch/` in the main checkout.
 Labels below: "reviewer" marks RHSUPPLY-originated math or computation (unverified by the author unless stated).
 
@@ -18,6 +18,7 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
 | `dc073158b6ea0403433cc11e3310bf5a7ca5d6af` | §§0–5: (i) a paid orbit is the only launch orbit of its period N, at **every** p≡1 (4); (ii) outside `O_ε(X^{3/4+ε})` primes it is alone in its real field `ℚ(√(N(N−1)))`; (iii) slot-sharing between distinct orbits only at `x ≤ exp(O(log³p loglog p))` (rel. Baker–Wüstholz), slot-ratio sharing only at `x≤p^{O(1)}` | **ACCEPT-WITH-MINOR-FIXES**, PROVED (elementary; §5 rel. Baker–Wüstholz), triage BARRIER-SCOPED (fixes applied in `ca454dfe8`) |
 | `ca454dfe88235f46eae818bc05a047d178ed358b` | scope fixes requested at dc073158b applied; new §6: at `p=66529` the whole component of 1 in the doubled-rectangle graph (`L=P+s+t`, `M=4st−L>0`, `M|L²`) — 17 of 159 Pell walks — contains no slot of any ES solution, no x/integral y/x of any doubled launch, no §11 atom period; unrestricted rays escape | **ACCEPT**, CERTIFIED (single prime; author engine + independent reviewer replay of component and item 1), triage METHOD-CX |
 | `f172182886c5e6521f851f730cbc3af112a08337` | §7: for p≡1 (4), 4∣m, p∤m, the full share-pivot orbit of an integral m/p triple meets ℤ[1/p]³ only in its permutations; §8: p-weighted doubled tests (`mX−p∣U+pV`, `mX−1∣U+pV`) have above-threshold witnesses `H=CJ>p/m` at every p≡1 (4) (rel. Dirichlet) and at 8/131, 8/241, none payable by pivots | **ACCEPT-WITH-MINOR-FIXES**; §7 PROVED elementary (at-p refinement of z82 CAP_TO_ES §1 squareclass invariance), §8 PROVED rel. Dirichlet; BARRIER-SCOPED + F2 information |
+| `7f1815619ee1ab5a338e9ffdba684e157a2eae1b` | §9: on the §8 orbit (m=4, prime q, `p^i>20B²`) the only points with a denominator variable of height ≤B are the seed (slot J) and its C-pivot (slot pJ/q); all pair ratios have height ≥C/2. Hence a final free resplit pays iff ES has a solution containing `J=(p+q)/4` — the original Type II test at window q; fails at 3361, q=31 | **ACCEPT**, PROVED elementary, METHOD-CX |
 
 ### dc073158b — hostile derivation
 * **§1 (D-formulation, p-unit).** `D=x²F²/(uv)=HJF²`, `yz=Dx²`, `y+z=D(4x−p)`, `H=gcd(x,D)`: checked. `p|x` with D integral
@@ -88,6 +89,14 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
   triples with non-p denominators (s,t), excluded via §7 applied to the seed — fine, but should be said.
 * Fixes requested: cite z82 §1 squareclass invariance/normal form as the parent; state ℤ[1/p]-points vs rational points
   in §8; note that only the one-zero case (no mod-4 input) is used at 131≡3 (4).
+
+### 7f1815619 — §9
+* Hand-checked line by line (ratio bound via C-divisibility of the complementary pair sum; `q(p^U R²+p^V S²)=(p^i+1)D`;
+  equal exponents excluded by size; the `j<i` gap uses `q²R²S²≤16B²`; `R=S=1`, `D=qp^δ`; cases in z; the two vectors).
+* Reviewer exact BFS of the full pivot orbit from the seed (`s9.py`): (17,7,3) 766 nodes, (17,7,9) 382, (29,11,5) 382,
+  (3361,31,15) 190 — the only small slots are J and pJ/q (6, 102/7; 10, 290/11; 848, 2850128/31); ratio bound holds at
+  every node. `4/3361−1/848=31/2850128` has no unit-fraction splitting (all divisors of `2850128²`).
+* Reading: §8 supply + any pivots + one free resplit = the Type II test at window `k=q`; no gain over choosing q directly.
 
 ## Lead inventory (tracked from `.leads`)
 * 15:18 KEEP D-formulation/Baker: became §§1,5 (accepted).
