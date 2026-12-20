@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:58 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -14,7 +14,8 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 | 19:24 | `c78efb3b7a8298b018b798e6e34fdcb0736671ea` | §§1–4: q-Burau/positive-word selector, H-cost dictionary, Raney transducer + Farey split, global tests (degree, first-return pressure, descents) | **ACCEPT-WITH-FIXES** (§6.1); fixes 1–3 applied in pin 2 |
 | 19:49 | `a6279bd327030a1247eb03acbffea8b15a553c95` | §§5–7: theta-quotient winding ν on Θ=Γ(2)∩Γ₀(p) (primitive, (−1)^ν=χ), Type II ⟺ ν=1 on paired positive cone, signed three-run sign forcing, nilpotent-quotient positivity at ν=1 (true even at 4545) | **ACCEPT-WITH-FIXES** (§6.2); fixes 1, 3 applied in pin 3, fix 2 partly (narrowed scope accepted) |
 | 20:06 | `ca3cb6c871ae405c2890870ee06118e87ec43423` | §§8–9: acyclic Farey overlay ⇒ paired-positive based loops with ν-semigroup of gcd 1 at every prime p≡1 (4), odd ν ≪ p log²p; depth/contact dictionary; 4545 min odd ν = 3 | **ACCEPT-WITH-FIXES** (§6.3); fixes 1–3 applied in pin 4 |
-| 20:41 | `6369f44b96bd01ef3f6e506fc9d43a480e7a5d3c` | §§10–11: flow dual (min ν(C) = max k with Ω−kα nonnegatively carried); odd ν ≪ p^{2/5}log³p via directed switch distance, circulation (9), bad-slit count, Cantor anchors, congruence expansion | **ACCEPT-WITH-FIXES** (§6.4) |
+| 20:41 | `6369f44b96bd01ef3f6e506fc9d43a480e7a5d3c` | §§10–11: flow dual (min ν(C) = max k with Ω−kα nonnegatively carried); odd ν ≪ p^{2/5}log³p via directed switch distance, circulation (9), bad-slit count, Cantor anchors, congruence expansion | **ACCEPT-WITH-FIXES** (§6.4); fixes 1, 3 applied in pin 5 (floor sentence added; citation pending) |
+| 20:52 | `f9779866754d41d31e7795658d2949c46fdd62b5` | §12: cap improved to odd ν ≪_ε p^{3/10+ε} by longest-path heights on marked segments, transition table, band argument, divisor-bound exceptions | **ACCEPT-WITH-FIXES** (§6.5) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -238,3 +239,22 @@ Type II ⟺ Ω−2α not carried. Thm 11.1 (PROVED rel. Selberg 3/16 / property 
    (Thm 4.3.2) for Schreier-graph expansion from the 3/16 bound; Bourgain–Gamburd is not needed for a congruence group.
 **Verdict pin 4: ACCEPT-WITH-FIXES** (proof read; Step 3 numerics replayed; no error found; Step 2 counting lemma accepted
 on reading only).
+
+### 6.5 Pin 5 — `f97798667` (notes §12; no new data)
+**Claim.** Thm 12.1: L ≪_ε p^{3/10+ε}, i.e. an odd ν on C with ν ≪ p^{3/10+ε}. Same scope as §11 (cap; no Type II).
+**Audit.**
+* *Transition table* (the six rows for f/g travel with shared s′, t′, none / s, t, none): **replayed independently** with my
+  exact crossing enumerator (`table.py`, built on `potential.py`) at p=17: f travel 954 + 195 transitions, g travel 2452
+  transitions — every transition matches its table row; ad+bc=p at every crossing. ✓
+* *Height redesign:* longest-path count of marked segments, sources 0, all sinks set to the common maximum M ≪ T log p, then
+  normalised — nondecreasing, total weight 1 per slit, constant on each boundary circle, so μ is again a nonnegative
+  circulation and (9) holds; marked segments get μ ≥ 1/M ≫ 1/(T log p) ✓.
+* *Exceptional count* Σ_{r≤Cp/T²} τ(r)τ(p±r) ≪ p^{1+ε}/T² ✓; with T = p^{1/10+ε} discards are o(p^{4/5}) and Step 4 gives
+  L ≪ p^{1/5}·T·log p ✓ arithmetic.
+* *Band argument* ("O(T log p) marked segments on any directed path"; no marked g segment and ≤2 marked f segments per band of
+  log P of width <1/T): read; the case analysis is consistent with the replayed table rows, but the geometric inputs
+  (geodesic equation y² = (x+a/c)(b/d−x) for the compact-visit bound, the reversed-band case) are **accepted on reading only**.
+**Findings / fixes.** (1) Pure cap improvement (B3 regime); it does not change the lane's ES verdict and should not be exported
+beyond a parenthesis in the FRONTIER §6 line. (2) Still owed from pin 4: congruence-expansion citation (Selberg + Lubotzky). (3)
+Label the band lemma as "PROVED (author), cross-lab read, table replayed; geometric case analysis not independently replayed".
+**Verdict pin 5: ACCEPT-WITH-FIXES.**
