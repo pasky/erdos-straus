@@ -10,7 +10,8 @@ marked **[R, unverified]**.
 
 | pin | content | verdict |
 |---|---|---|
-| `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) |
+| `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) — fixes applied in `767b924b1` |
+| `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) |
 
 (Updated as further pins arrive.)
 
@@ -78,6 +79,15 @@ L only through PD(L) and, by the author's HOLZER-type lemma, is a z-neighbour wi
 max least q 21717"; with prices randomly permuted over the classes (5 shuffles) all 6434 still drop, median least q
 1184 (real 1196), max 14208–21567; price-3 median 6383 real vs 6252–9403 shuffled. No gradient: random reachability.
 (iv) Any proof of a drop from price 3 at general p has to exhibit a price-≤2 lattice, i.e. the certificate itself.
+
+**§4 theorem (pin `767b924b1`) — checked by hand, no gap.** TᵀUT = Z²U′ from KᵀUK = adj U, ⟨t,Jt⟩_U = 0,
+U[Jt] = qU[t]; the off-diagonal block becomes TᵀUT·adj(U′)f′/(qZ²) = f′; the corner is forced by det. On the index-aq
+sublattice: at q, t ≡ −(a/h)ZKf + κ with Uκ ≡ 0 gives tᵀUt′ ≡ (a²/h²)ZZ′·(−p) ≡ aZZ′ (h² ≡ −ap); at ℓ | a the eigenline of
+J − kI (det ab, trace −2k) has U[t] = det[t,Jt] ≡ 0. Quotient form det −1, majorant det 1, so (H) gives 2Z²/q ≤ 2.
+Local elementary divisors {−e,0,e} give cyclicity. Sharing q forces the same p-adic class (χ(q) is the pairing).
+Replay `checklifts.py`: all 53 rows of `lifts.txt` verified (integral Gram after /z², det p, negative, isometric to dst,
+prices, strict drop, Smith form of the numerator matrix (1,z,z²), z² ≤ q). Seed price = u exactly (w ≥ q): 190 seeds,
+4 primes (`seedprice.py`).
 
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
