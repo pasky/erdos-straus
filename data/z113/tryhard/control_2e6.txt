@@ -1,0 +1,4 @@
+hard primes in (1000,2000000): 4519
+q-lines (q,1) [forced], (1,q) [not forced]: hit at 3333 (73.8%)
+  primes where a single nonresidue prime factor of N is itself in the class: 542 (12.0% of all primes)
+control lines (s,1),(1,s), s least residue prime > q: hit at 1218 (27.0%)

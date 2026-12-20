@@ -1,0 +1,21 @@
+hard primes in (100,300000): 765
+first rows (p, unordered counts):
+   1009 {'O': 6, 'A': 2, 'B': 1, 'C': 7, 'D': 6, 'D3': 0}
+   1129 {'O': 7, 'A': 2, 'B': 2, 'C': 7, 'D': 8, 'D3': 3}
+   1201 {'O': 3, 'A': 2, 'B': 1, 'C': 5, 'D': 7, 'D3': 2}
+   1801 {'O': 7, 'A': 5, 'B': 1, 'C': 7, 'D': 5, 'D3': 0}
+   2521 {'O': 5, 'A': 0, 'B': 1, 'C': 7, 'D': 6, 'D3': 1}
+   2689 {'O': 4, 'A': 2, 'B': 4, 'C': 10, 'D': 13, 'D3': 4}
+   3049 {'O': 7, 'A': 4, 'B': 1, 'C': 12, 'D': 12, 'D3': 1}
+   3361 {'O': 6, 'A': 1, 'B': 1, 'C': 9, 'D': 7, 'D3': 0}
+   3529 {'O': 6, 'A': 3, 'B': 1, 'C': 10, 'D': 9, 'D3': 1}
+   3889 {'O': 6, 'A': 3, 'B': 2, 'C': 6, 'D': 8, 'D3': 1}
+   4201 {'O': 4, 'A': 5, 'B': 2, 'C': 4, 'D': 6, 'D3': 1}
+   4561 {'O': 2, 'A': 6, 'B': 2, 'C': 5, 'D': 9, 'D3': 2}
+primes with A = B = 0 (no letter divisible by 4): []
+primes with no point having 4 | z ((★) fails): [5569, 9601, 83449, 102001]
+primes with A = 0 (a=1 line fails): [2521, 66529]
+sign identities (n/w) = -1 on A,B; +1 on C; chi_{-4}(z) on D verified on every point with an even letter
+totals over all primes: {'O': 8732, 'A': 8925, 'B': 3585, 'C': 8660, 'D': 10572, 'D3': 2371}
+odd squares m^2, 11 <= m < 400: points of type A, B or D3: 0
+universal congruences sum e_k*count_k = r (mod M), keys OABCD, M in {2,3,4}: []

@@ -1,0 +1,17 @@
+p=193 q=5 p mod q=3  (q,1):(True, False) (1,q):(False, True)  first q-line hit (W<=60): (1, 5, 'I')
+p=409 q=7 p mod q=3  (q,1):(False, False) (1,q):(False, True)  first q-line hit (W<=60): (1, 7, 'I')
+p=577 q=5 p mod q=2  (q,1):(False, True) (1,q):(True, True)  first q-line hit (W<=60): (1, 5, 'III')
+p=2521 q=11 p mod q=2  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (11, 2, 'I')
+p=3361 q=11 p mod q=6  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (1, 110, 'I')
+p=5569 q=13 p mod q=5  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (1, 26, 'I')
+p=9601 q=13 p mod q=7  (q,1):(False, True) (1,q):(False, False)  first q-line hit (W<=60): (13, 1, 'I')
+p=23929 q=7 p mod q=3  (q,1):(False, True) (1,q):(False, False)  first q-line hit (W<=60): (7, 1, 'I')
+p=66529 q=13 p mod q=8  (q,1):(False, True) (1,q):(False, False)  first q-line hit (W<=60): (13, 1, 'I')
+p=83449 q=13 p mod q=2  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (26, 1, 'I')
+p=87481 q=29 p mod q=17  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (203, 1, 'II')
+p=102001 q=23 p mod q=19  (q,1):(False, False) (1,q):(False, False)  first q-line hit (W<=60): (1, 115, 'II')
+M=4 W=1: 4519 primes tested, 1186 with no hit on any q-line; first: [1201, 2521, 3361, 5569, 5881, 12601, 12721, 15241, 16921, 18481, 19681, 21841] last: [1992769, 1993441, 1996129]
+M=4 W=2: 4519 primes tested, 400 with no hit on any q-line; first: [1201, 3361, 5881, 12601, 15241, 16921, 19681, 21841, 24481, 26041, 28921, 29761] last: [1991641, 1991761, 1992769]
+M=4 W=6: 4519 primes tested, 78 with no hit on any q-line; first: [3361, 12601, 16921, 19681, 48049, 51769, 53881, 59929, 70249, 87481, 92401, 131041] last: [1848289, 1915201, 1989241]
+M=4 W=12: 4519 primes tested, 30 with no hit on any q-line; first: [16921, 51769, 59929, 141241, 190129, 196561, 213481, 231001, 238921, 351289, 393121, 694201] last: [1671289, 1672609, 1683049]
+M=4 W=30: 4519 primes tested, 10 with no hit on any q-line; first: [51769, 59929, 393121, 765241, 878641, 990361, 1083289, 1373761, 1672609, 1683049] last: [1373761, 1672609, 1683049]

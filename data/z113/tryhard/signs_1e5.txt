@@ -1,0 +1,3 @@
+primes n == 1 (4) in [100000,130000] with n != 1 (mod 24): 967 primes, (+) points 17232, (-) points 33908, ratio -/+ = 1.968
+primes n == 1 (4) in [100000,130000] with n == 1 (mod 24): 305 primes, (+) points 6307, (-) points 7935, ratio -/+ = 1.258
+primes with no (-) point: []

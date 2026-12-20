@@ -1,0 +1,2 @@
+non-square n == 1 (4), n <= 300000 with no J+ certificate (f <= 2n+3): [105]
+largest least certificate (n, f*): (98709, 3671)

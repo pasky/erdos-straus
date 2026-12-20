@@ -1,0 +1,4 @@
+no point on (i),(ii): 105
+NO POINT on (i),(ii),(iii): 105
+no point on (i),(ii): 4545
+tested 249984189 non-squares n == 1 (mod 4), n <= 1000000000; 62950 needed the complete enumeration
