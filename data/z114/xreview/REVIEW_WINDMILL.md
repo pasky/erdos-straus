@@ -9,6 +9,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 | 52a8a80896df946eb4d8a1accafe3c600892394b | note §§1–4: Euclid-cut paths (Lemma 1), positive diagonals ↔ disc-4p forms injective (Lemma 2), q-star (Prop 3), GF(2) marking nulls (§4) | ACCEPT-WITH-FIXES (localisation, NULL; no forcing) |
 | f509e5ac2f655819cfaebb4877d94d908a00a1c5 | R3 fixes; §5 Lemma 4 polarized Type II reflection; §6 reduction-cycle transport, 409 bridge; §7 Props 5–6 rel. Lean-checked GRH (negative) | ACCEPT-WITH-FIXES (NULL + METHOD-CX; demote Props 5–6 or justify) |
 | 420b986c4faccd4b7b220a1af3a54dcae56564c3 | §7 Prop 5 anchor (one kept a=b diagonal) + path-built J; §8 Thm 6 seven-step transport rel. Lean-checked GRH; Props 5–6 of f509e5a superseded | ACCEPT-WITH-FIXES (math OK; Result line misleading — J is built from a known exit; Thm 6 is reachability) |
+| d7b1ec83ebd469f02eddcbbc8c6943157d41ba24 | R11/R12 fixes (F1 lemma, sign chamber remark, tautological-J relabel); §9 Prop 7 local root involutions; Thm 8 convex escape | ACCEPT-WITH-FIXES (Thm 8 PROVED, BARRIER-SCOPED) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -92,3 +93,15 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   definition; transport theorems whose algebra is n-uniform cannot be completed into forcing.
 * Fixes: (a) remove "certificate-fixed second involutions on the panel" from the Result line / relabel as tautological;
   (b) say |X| odd is by construction; (c) state the F1 lemma above; (d) Thm 6 = reachability, Triage NULL/METHOD-CX.
+
+## 7. Pin d7b1ec83ebd4 — detailed audit
+* Replays roots/anchor/pencils/cuts: diff-clean.
+* R11 fixes: Result line no longer advertises the panel J; panel construction relabelled tautological; F1 lemma stated
+  (odd squares ≡1 (24): odd |X|, no centre ⇒ no exit involution); sign-chamber remark (empty at squares by Jacobi);
+  Thm 6 relabelled as permissive reachability. R12: χ-chamber GRH transport dropped.
+* Prop 7 (PROVED, agree): (4) is an involution on root classes, K side free (b²≡−1 mod k≡3 (4) impossible), X side odd
+  iff x is a prime power with χ(x)=−1.
+* Thm 8 (PROVED elementary, agree; full hand check in WINDMILL.review R14). Independent replay `thm8.py`:
+  8 210 400 first K-turn lifts from all non-exit edges with x≤√p, p≡1 (24) <1500: 0 exits; (7) never violated
+  (min ratio 1.0000068). Scope: only starting edges with x₀≤√p; only alternating (4)-turns.
+* Fixes (minor): explicit induction step; scope note for x₀>√p; FRONTIER §6 merged one-liner.
