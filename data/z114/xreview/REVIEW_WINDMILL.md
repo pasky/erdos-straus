@@ -38,3 +38,13 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 * §4: EVIDENCE nulls, one engine; adequately scoped.
 * Fixes requested: (a) det remark; (b) expand Lemma 1 counts; (c) cite least-nonresidue-rooted dead selectors (FRONTIER §6
   z58, (J)106) and distinguish containment from selection; (d) say cap flags are outside S.
+
+## 4. Live findings after the pin (reviewer)
+* **R4 (reviewer EVIDENCE, `RWINDMILL-scratch/classes.py`).** Positive Lemma-2 diagonals grouped by class of disc 4p
+  (p≡1 (8) < 3000, 101 primes): principal-class count odd at 48/101, no fixed odd-class pattern. Assessment: at h⁺(p)=1
+  primes "h⁺ odd" carries no information, so gemini-3's h⁺ anchor cannot be the operative parity input; the parity must
+  come from an explicit fixed-point count. Author concurred (live 19:34; "paired proper cycles don't cancel at 577").
+* **R5 (reviewer replay, `RWINDMILL-scratch/t2par.py`, exact).** Unordered Type II solution count of 4/p is odd at only
+  48/101 primes p≡1 (8) < 3000. Hence the polarized reflection w→−w (Fix = exactly Type II) cannot be half of a
+  two-involution argument with a known odd fixed-point count on any X whose w=0 slice is all of Type II (bijective
+  normalization); only a reflection-stable odd sub-selection could, which is Z62 P0 again.
