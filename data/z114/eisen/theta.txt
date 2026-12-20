@@ -1,0 +1,34 @@
+IFS lower bound 1010576549 / 1000000000
+level : ordered 4-II, 8-II tuples and positive pairs ; winding gcd, max, ±1 seen on basis
+11 : 5 0 6 ;
+17 : 4 0 4 ; 1 4 True
+41 : 8 2 10 ; 1 12 True
+73 : 6 2 8 ; 1 20 True
+105 : 3 0 4 ;
+131 : 21 0 30 ;
+193 : 4 2 8 ; 1 48 True
+241 : 8 0 12 ; 1 60 True
+409 : 14 4 20 ; 1 108 True
+577 : 14 4 24 ; 1 152 True
+625 : 0 0 0 ;
+1201 : 8 4 14 ; 1 336 True
+2521 : 6 2 10 ; 1 720 True
+3361 : 4 0 8 ; 1 840 True
+4545 : 0 0 0 ;
+5569 : 20 12 50 ; 1 1563 True
+9601 : 14 4 30 ; 1 3006 True
+contact 4545 11 6 10 period 3 matrix -24791 -6 -45450 -11
+contact 409 7 4 2 period 1 matrix -935 -4 -1636 -7
+contact 577 7 4 2 period 1 matrix -1319 -4 -2308 -7
+contact 5569 39 10 2 period 1 matrix -28559 -10 -111380 -39
+contact 9601 23 4 6 period 1 matrix -6679 -4 -38404 -23
+contact 23929 7 4 2 period 1 matrix -54695 -4 -95716 -7
+contact 83449 59 10 6 period 1 matrix -141439 -10 -834490 -59
+contact 102001 23 12 2 period 1 matrix -638615 -12 -1224012 -23
+contact 329617 15 4 2 period 1 matrix -703183 -4 -2636936 -15
+contact 712321 23 4 2 period 1 matrix -1486583 -4 -8547852 -23
+contact 1134241 7 4 2 period 1 matrix -2592551 -4 -4536964 -7
+contact 1724209 39 4 2 period 1 matrix -3536839 -4 -34484180 -39
+contact 1726201 239 10 4 period 1 matrix -4333559 -10 -103572060 -239
+contact 5212561 87 4 2 period 1 matrix -10544951 -4 -229352684 -87
+contact 8813281 111 28 2 period 1 matrix -124497519 -28 -493543736 -111
