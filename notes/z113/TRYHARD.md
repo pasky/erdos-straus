@@ -25,8 +25,8 @@ STATUS delta: none.
 Proposed WAVES line (orchestrator's call; within the 12-line cap): *TRYHARD (NULL, lightly primed control lane):
 eleven first-principles mechanisms killed, all at B2 (`notes/z113/TRYHARD.md` §3); its normal forms and its Jacobi
 criterion on length-three words are rediscoveries (DEDEKIND_ES Thm 4.5, FRIEZE_ES Thm 1.2); the U-line census
-{105, 4545} is replicated to 10⁹ by two further engines; an exact EGZ threshold (r − 2 nonresidue factors of n + r force
-the class −1 mod r) is recorded.  Nothing forces a point at a prescribed prime.*
+{105, 4545} is replicated to 10⁹ by two further engines; an exact EGZ threshold (for a prime r ≡ 3 (mod 4), r − 2 nonresidue
+prime factors of n + r force a divisor ≡ −1 mod r) is recorded.  Nothing forces a point at a prescribed prime.*
 Proposed FRONTIER edits: none required (every kill is an instance of an existing §6 line or §4 item 9).
 
 **ES is open.  Nothing below changes that.**  This was a deliberately lightly primed lane (AGENTS.md, STATUS §0,
@@ -83,9 +83,10 @@ k = g, 4 ∣ g.)
 write r + 1 = ga′, r′ + 1 = gb′ (gcd(a′,b′) = 1); then g(ga′b′ − a′ − b′) = kp.  If p ∣ g then 4k ∣ g² fails by size
 (it reads 4(ga′b′ − a′ − b′) ∣ pg: if p ∤ a′ + b′ the left side is prime to p and would divide g, impossible by size; if
 p ∣ a′ + b′ then a′b′ ≥ p − 1 and the left side exceeds pg), so p ∤ g, g ∣ k, c := k/g ≥ 1, and 4k ∣ g² is
-4c ∣ g; with d := g/4c, pc + a′ + b′ = 4a′b′cd.  ∎  Equivalently: for coprime a, b let g be the least positive residue of
+4c ∣ g; with d := g/4c, pc + a′ + b′ = 4a′b′cd.  ∎  Equivalently: for coprime a, b ≥ 1 prime to p let g be the least
+positive residue of
 a⁻¹ + b⁻¹ mod p and
-c = (gab − a − b)/p; ES-II(p) ⟺ 4c ∣ g for some (a, b) (allowing the lifts g + jp).  The units r thus index a
+c = (gab − a − b)/p; ES-II(p) ⟺ c ≥ 1 and 4c ∣ g for some (a, b) (allowing the lifts g + jp).  The units r thus index a
 "numerator-free universe" pc + a + b = g·ab, in which g/c, when integral, is the numerator
 solved.  (The involution r ↔ r′ has the fixed points r = r′ ≡ ±1, e.g. r = r′ = p + 1, g = p + 2, c = a = b = 1; an
 earlier draft wrongly said it has none.)
@@ -138,9 +139,9 @@ defeats every argument that sees only residues of prime factors up to the charac
   two q-lines hit at 3333 (73.8 %), the two lines (s,1), (1,s) with s the least residue prime > q at 1218 (27.0 %);
   542 primes (12.0 % of the 4519) have a single nonresidue prime factor of N already in the class.  This contrast is
   **not** a measurement of Jacobi forcing (an earlier draft said so): the unforced line (1,q) hits as often as the
-  forced line (q,1).  The reason the q-lines do well is that for ac = q the Type I target −p lies in the *kernel* of
-  χ_{−q} (because (q/p) = −1), so most hits need no nonresidue factor at all; on the forced line the forcing shows only
-  in the Type II count (1654 against 756).
+  forced line (q,1).  A heuristic reason why the q-lines do well: for ac = q the Type I target −p lies in the *kernel* of
+  χ_{−q} (because (q/p) = −1), so a Type I hit does not *require* a nonresidue factor (this does not say such factors are absent); the
+  Type II counts are 1654 on the forced line against 756 on its mirror.
 * Typical failures of a forced line: N has few prime factors, or all odd prime factors of N lie in a second index-two
   subgroup (e.g. are ≡ 1 mod 4).  Stacking further real characters does not help: reciprocity sees only (ℤ/4ac)^× modulo
   squares, and only through the residue of N itself.
@@ -180,17 +181,20 @@ By-product (Assessment): this is a clean reason why Mordell's exponent-two argum
 ℚ(ζ_n)⁺ needs [ℚ(ζ_n)⁺ : ℚ] = 1.
 
 ### K3. Norm of a two-term expansion.  RESTATEMENT.
-If p = ππ̄ in an imaginary quadratic field and 2/π = 1/α + 1/β with Nα, Nβ and NαNβ/Tr(αβ̄) positive integers, then
-4/p = 1/Nα + 1/Nβ + Tr(αβ̄)/(NαNβ) is an ES triple.  Solving (2α − π)(2β − π) = π² gives α = (π + δ)/2, β = πα/δ, and the
-identity collapses to 4x − p = Nδ + Tr(πδ̄) with both summands dividing px: the pivot identity m = d₁ + d₂.  No constraint
-is gained from the field.
+Let p = ππ̄ with π an algebraic integer of an imaginary quadratic field, and let α, β be algebraic integers with
+2/π = 1/α + 1/β.  Then 4/p = 1/Nα + 1/Nβ + Tr(αβ̄)/(NαNβ), an ES triple when the last term is a positive unit fraction.
+Solving (2α − π)(2β − π) = π² gives α = (π + δ)/2, β = πα/δ with δ = 2α − π integral, and the identity becomes
+4x − p = Nδ + Tr(πδ̄) with x = Nα: the pivot identity m = d₁ + d₂ (d₁ = Nδ = px/Nβ, d₂ = px/z).  Without the integrality
+assumptions Nδ is only rational (reviewer's examples, e.g. p = 5, π = (11 + √−199)/8).  No constraint is gained from the
+field.
 
 ### K4. Forced factorisations from the idoneal form.  DEAD (tied modulus too large).
 840 is idoneal, so the primes of 𝔐 are exactly the primes of the form x² + 840y² (the form also represents squares,
 e.g. 29² = 1 + 840, so this is not a T1 filter).  Then p² + 420x²y² = (x² + 1680y²)(x² + 420y²) is a *forced*
 factorisation of a Type I number p² + 4c²d (c = xy, d = 105); more generally
 p² + 840(r−1)²r^{−1}x²y² = (x² + 840ry²)(x² + 840r^{−1}y²).  Type I needs a factor ≡ −p (mod 4cd = 420xy), i.e.
-420xy ∣ 2x² + 1260y² for the first forced factor, which forces y ∣ 2, x ∣ 1260 (similarly for the second).  Only the two
+420xy ∣ 2x² + 1260y² for the factor x² + 420y², which forces y ∣ 2, x ∣ 1260 (similarly 420xy ∣ 2x² + 2520y² for
+x² + 1680y²).  Only the two
 *forced* factors are excluded; other divisors of the product are the usual lottery, and no statement about all
 polynomial identities is made (`Z58_MORDELL.md` Prop C1 treats (★) only; cf. (J)84).  The forced facts from positive
 definite forms in which p splits are *negative* shifts (p − ny² = x²) and give signed solutions only; for indefinite
@@ -198,7 +202,9 @@ forms see K7.
 
 ### K5. Profinite avoiders for the full Type I/II class menu.  NOT DECIDED HERE; finite data only.
 For odd primes p, ES(p) ⟺ p lies in some class −m or −1/m (mod 4ab) with gcd(a,b) = 1, m ∣ a + b, 4ab prime to p (NF3
-with e = 1 or m = 1).  If the set 𝒞 ⊂ Ẑ^× of units in no such class were the set of squares, ES would follow.  The
+with e = 1 or m = 1).  A prime is not a unit of Ẑ, so one works off its own component: let 𝒞 be the set of units of ∏_{ℓ ≠
+p} ℤ_ℓ in no such
+class with 4ab prime to p; if 𝒞 contained only squares, ES(p) would follow.  The
 campaign proves non-square points of 𝒞-type sets for *restricted* menus (`Z55_HCF.md` Thm 3.1; `Z60_MS105T.md` Thm 3.2,
 Cor 3.3 for the (★) classes); for the full menu above nothing is proved here.  Finite data for the point
 u = (r at 11, 1 at every other prime): a class contains u iff 11^f ∥ ab (f ≥ 1), 4ab/11^f ∣ m + 1 and r ≡ −m or −1/m
@@ -220,8 +226,10 @@ Finite coverage data of this kind does not show that residues can never suffice.
 proved statement about congruence-only procedures.
 
 ### K6. Smith/Zagier parity on length-three HJ words.  DEAD.
-For p prime, S(p) = {(x,y,z) ∈ ℕ³ : xyz − x − y = p} has odd cardinality: x ↔ y is an involution whose only fixed
-point is (1, 1, p+2) (x²z − 2x = p forces x ∣ p; for composite n there are more, e.g. (3,3,3) at n = 21).  (★) is the
+For a prime p ≥ 5, S(p) = {(x,y,z) ∈ ℕ³ : xyz − x − y = p} has odd cardinality: x ↔ y is an involution whose only fixed
+point is (1, 1, p+2) (x²z − 2x = p forces x ∣ p, and x = p needs pz = 3; so p = 3 has the extra word (3,3,1), and composite
+n have more, e.g.
+(3,3,3) at n = 21).  (★) is the
 existence of a point with 4 ∣ z.  But x ↔ y preserves z, so parity is decided level by level:
 t_z = #{d ∣ zp + 1 : d ≡ −1 (z)} is even for z ≠ p + 2, and no involution moving z is available — the equation is
 linear in each variable, so there is no Vieta move (cf. `Z55_CROSSU.md` §4.1), and reversal/duality of HJ words fixes the
@@ -290,7 +298,7 @@ p ≡ 1 (4), p < 400).  So **p = q·e·c² − T** with e, T the norms of comple
 a = 4, b = 2019, c = 17, e = 119 ≠ x² + 13y²).  When the factors are principal, generated by λ, τ ∈ ℤ[√−q] (N λ = e,
 N τ = T, τλ = 1 + (a−b)√−q), this reads: there is
 γ = [[t₁, qt₂],[l₂, l₁]] ∈ Γ⁰(q) with q c²(l₁² + q l₂²) − (t₁² + q t₂²) = p, i.e. the orbit point w = γ(i√q) lies on the
-hypercycle |w|² + p√q·Im w = q²c² (in general λ, τ are in the maximal order and may be half-integral; not pursued).
+hypercycle |w|² + p√q·Im w = q²c² (only in the principal case; not pursued).
 One orbit against countably many curves of measure zero with polylogarithmically many expected incidences: a
 Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidistribution").  Reading only, Assessment.
 
@@ -330,8 +338,7 @@ zn + 1, f ≡ −1 mod x and mod z).  Then **the point lies on one of the three 
 | f ≡ 1 (4), type D | x ≡ 2 (4), z odd (then y ≡ 3) | χ₋₄(z) | (iii) iff z ≡ 3 (4); for z ≡ 1: 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
 | f ≡ 1 (4), x odd | z ≡ 2 (4) (then y ≡ 3 − x mod 4) | χ₋₄(x) | (ii) via 4 ∣ y iff x ≡ 3 (4); for x ≡ 1 it is type C seen from y |
 
-(c) At an odd square no point of S(n) lies on (i)–(iii).  (This concerns these three slots only; squares of course have
-ordinary, imprimitive ES solutions.)
+(c) At an odd square no point of S(n) lies on (i)–(iii).  (This concerns these three slots only.)
 
 *Proof of (b).*  n ≡ −x (mod f), so (n/f) = (−x/f) = (−1/f)(2/f)^{v₂(x)}(x′/f) with x′ the odd part of x, and
 f ≡ −1 (mod x′) gives (x′/f) = (−1/x′)(−1)^{(x′−1)(f−1)/4}.  If 4 ∣ x or 4 ∣ z then f ≡ 3 (4), (x′/f) = +1, and f ≡ 7 (8)
@@ -434,7 +441,8 @@ points per prime); no prime in the range has no (−) point (`scripts/z113_tryha
 `data/z113/tryhard/signs_1e5.txt`).  At a non-square the sign is unobstructed and −1 is the majority value; at a square
 it is identically +1.  These are averages; they say nothing pointwise (105 is a non-square with no (−) point).
 
-*Parity search.*  |S(n)| is odd (K6).  With unordered type counts (O = all letters odd, A, B, C, D) over the 765 primes
+*Parity search.*  |S(p)| is odd for primes p ≥ 5 (K6).  With unordered type counts (O = all letters odd, A, B, C, D) over
+the 765 primes
 of 𝔐 in (100, 3·10⁵) there is no universal congruence Σ e_k·count_k ≡ r (mod M), M ∈ {2,3,4}, with coefficients
 0 ≤ e_k < M not all zero (`scripts/z113_tryhard_words.py 300000`, `data/z113/tryhard/words_3e5.txt`; EVIDENCE for that
 menu only).  Totals: O 8732, A 8925, B 3585, C 8660, D 10572 of which D₃ 2371.  On this range (★) fails at 5569, 9601,
@@ -501,7 +509,8 @@ Applied in this version, item by item:
 * **NF2.**  k ≥ 1 stated; the case p ∣ g argued in both sub-cases; the false "no fixed point" claim removed.
 * **NF1.**  Consequence (ii) restricted to Type II (already at pin 5).
 * **K1.**  (N/p) = (a/p): only (q,1) is forced, (1,q) is not; per-line counts 2453 / 2496 added (replayed); the control
-  contrast is no longer read as a measure of forcing, and its true cause is stated; 12.0 % is of the 4519 primes; the
+  contrast is no longer read as a measure of forcing (a heuristic reason is given, not a causal claim); 12.0 % is of the
+  4519 primes; the
   pivot-7 count is stated conditionally (18 215 of 28 571); the φ = 2 sentence no longer equates with all mod-24 results;
   the pivot targets are called sufficient.
 * **K2–K4.**  ℓ ∤ 2nuv kept; "fixed parameters, norm ≠ 0" added; K3 states hypotheses and drops the converse; K4 notes that
@@ -523,3 +532,8 @@ Applied in this version, item by item:
 Not done: the reviewer's sketch that the exact point r = 2 at 11 is never covered (K5) was not verified; the 32 892
 random f-form spot checks mentioned in D/TRYHARD.live are not in the repository and should be disregarded.  Independent
 replays by the reviewer agree with every tabulated count (W⁺ to 5·10⁵; census to 10⁹; K1; pivot 7).
+* **Second round (17:48 UTC, pin 5d7e4e12e: "main fixes accepted", last items).**  Removed the blanket remark about ES at
+  squares; "|S(p)| odd" restricted to primes p ≥ 5 (p = 3 has the word (3,3,1)); K3 now assumes π, α, β integral; the K1
+  script header says (qs,t) is forced only if (s/p) = +1, and the explanation of the control is called heuristic; K10
+  "principal case only"; NF2 alternate formula with c ≥ 1 and a, b prime to p; K5 off-component formulation; K4 factor
+  labels; the WAVES line names r ≡ 3 (mod 4) prime.

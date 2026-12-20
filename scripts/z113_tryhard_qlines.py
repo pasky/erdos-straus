@@ -2,8 +2,8 @@
 """z113 TRYHARD attempt K1: 'forced-QNR lines'.
 
 For a hard prime p with least quadratic nonresidue q, the numbers N = p*c + a with (a/p) = -1 have a
-Jacobi-forced prime factor l with (l/p) = -1 (odd multiplicity): (N/p) = (a/p).  So the lines (q*s, t) are forced,
-their mirrors (s, q*t) are NOT (corrected after review).  Test: is there a divisor == -1 (Type II) or == -p (Type I) mod 4ac ?
+Jacobi-forced prime factor l with (l/p) = -1 (odd multiplicity): (N/p) = (a/p).  So a line (q*s, t) is forced exactly when (s/p) = +1
+(e.g. s = q is not), and the mirrors (s, q*t) with (s/p) = +1 are NOT forced (corrected after review).  Test: is there a divisor == -1 (Type II) or == -p (Type I) mod 4ac ?
 
 Lines tested per prime (W = max multiplier):  (a,c) = (q*s, t), (s, q*t) with s*t <= W, gcd(a,c)=1.
 Reports, for each W, the hard primes <= PMAX on which every tested q-line fails.
