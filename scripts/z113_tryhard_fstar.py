@@ -2,7 +2,7 @@
 """z113 TRYHARD K11: least J+ certificate  f*(p) = min{ odd f >= 3 : Jacobi (p/f) = -1, r | f+1, r == -p (mod f), 1 <= r <= f+1 }
 over the primes p in the Mordell classes, p <= PMAX.  Prints the successive records of f* and the distribution tail.
 (J+ : such an f gives an explicit ES triple; note §3 K11.  The scan is exhaustive in f up to the first hit.)
-usage: z113_tryhard_fstar.py PMAX
+usage: z113_tryhard_fstar.py PMAX   |   z113_tryhard_fstar.py --all NMAX   (all non-squares n == 1 mod 4)
 """
 import sys
 sys.path.insert(0, 'scripts')
@@ -23,7 +23,26 @@ def fstar(n, fmax=10**7):
     return None
 
 
+def all_nonsquares(NMAX):
+    """every non-square n == 1 (mod 4), n <= NMAX: list those with no J+ certificate f <= 2n+3 (exhaustive in f)."""
+    from math import isqrt
+    zeros, mx = [], (0, 0)
+    for n in range(5, NMAX + 1, 4):
+        if isqrt(n) ** 2 == n:
+            continue
+        f = fstar(n, fmax=2 * n + 3)
+        if f is None:
+            zeros.append(n)
+        elif f > mx[1]:
+            mx = (n, f)
+    print('non-square n == 1 (4), n <= %d with no J+ certificate (f <= 2n+3): %s' % (NMAX, zeros))
+    print('largest least certificate (n, f*):', mx)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == '--all':
+        all_nonsquares(int(sys.argv[2]))
+        sys.exit(0)
     PMAX = int(sys.argv[1])
     rec, cnt, big = 0, 0, []
     hist = {}

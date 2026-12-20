@@ -350,6 +350,8 @@ over xz ≤ 4000, complete enumeration of S(n) for the 62 950 integers it does n
 `Z59_CONV2.md` (which reports one engine above 10⁸); no point on (i) ∪ (ii) ∪ (iii) exactly at 105.  Since (i) ∪ (ii) is
 certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up to
 10¹⁰, relative to that census.  The Python check of Lemma W⁺ (n ≤ 6·10⁴) and this engine agree on their common range.
+J⁺ alone (odd f only, without the all-odd points on (iii)) also has the single zero 105 among the non-squares n ≡ 1 (4),
+n ≤ 3·10⁵ (`scripts/z113_tryhard_fstar.py --all 300000`, exhaustive in f ≤ 2n + 3).
 
 *Trap primes (CERTIFIED, exact; `scripts/z113_tryhard_jplus_table.py`, `data/z113/tryhard/jplus_table.txt`).*  Least J⁺
 certificate f, with r and the line it lands on:
@@ -428,5 +430,6 @@ uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
 uv run --offline --no-project python -B scripts/z113_tryhard_fstar.py 30000000  # least certificate f*(p), hard primes (≈ 1 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_fstar.py --all 300000  # J⁺ zeros among all non-squares (seconds)
 cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 1000000000 4000  # census (≈ 13 min; 1e8: 75 s)
 ```
