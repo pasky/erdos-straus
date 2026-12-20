@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC; final math pin `7a7ead662` reviewed 21:22 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -18,6 +18,7 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 | 20:52 | `f9779866754d41d31e7795658d2949c46fdd62b5` | §12: cap improved to odd ν ≪_ε p^{3/10+ε} by longest-path heights on marked segments, transition table, band argument, divisor-bound exceptions | **ACCEPT-WITH-FIXES** (§6.5); label fix applied in pin 6 |
 | 21:12 | `85896bfacbb3efca67eb1a0f980909beb403ff3b` | §13: holomorphic-period LP M = m/r − 1; second portal β and W₄; X₀(p)-pullbacks (W₄-even) give ≤ m/2−1, so cannot certify Type II | **ACCEPT-WITH-FIXES** (§6.6); fixes 1–2 applied in a7dbd3e88 |
 | 21:15 | `a7dbd3e88e3926d88229821c9b8dd6d1ddd762a8` | stable candidate: §0 rescoped (Triage BARRIER-SCOPED for §13), normalised real relative cap, mixed-sign perturbation criterion (13) | **ACCEPT** (§6.7) |
+| 21:20 | `7a7ead6626bc03955822ea6cd09943a7e6ebc355` | final math pin: §13 single sign period (S₃ deck sign projection; α−β primitive nonseparating hexagon cycle) | **ACCEPT** (§6.8) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -306,3 +307,13 @@ means pullback of relative real cohomology of (X₀(p), cusps). (3) Keep M ≫ p
 * Replays on a7dbd3e88: theta and raney outputs byte-identical; tree clean apart from untracked `.pi/`.
 **Verdict: ACCEPT** (as scoped: PROVED internal results with cross-lab proof-read and the independent replays listed in §§3, 6.1–6.6;
 no ES/Type II claim; Triage BARRIER-SCOPED for §13, NULL otherwise).
+
+### 6.8 Final math pin — `7a7ead662` (§13 addition, 8 lines)
+* Deck group Γ₀(p)/Θ ≅ SL₂(𝔽₂) ≅ S₃ ✓; α−β = signed hexagon of the six common edges e_{ij} (F-type i → G-type j, i≠j) is an
+  absolute cycle in the sign isotypic part, so only the sign projection of ω affects I(α)−I(β) — strengthens "W₄-even" to "zero
+  sign projection" ✓ (read).
+* Nonseparating: the coset of U contains the elliptic [[a,−(a²+1)/p],[p,−a]] (a even, a²≡−1 mod p) — checked at p=13,17,29,41,409:
+  det 1, trace 0, ≡ S mod 2 ✓; so the induced transposition has a fixed point in the open surface, off the hexagon; an
+  orientation-preserving map reversing a separating cycle would swap the two sides — contradiction ✓. Primitive ✓.
+* theta replay byte-identical on 7a7ead662.
+**Verdict: ACCEPT.**
