@@ -166,6 +166,21 @@ Everything below is as stated by the authors: unrefereed, not audited unless mar
   * **Flag (FRONTIER §1 l.49–50):** the verification line "ES holds for n ≤ 10¹⁷ (Salez); Mihnea–Bogdan report 10¹⁸" should add "Bushko (Zenodo 25268224, unrefereed) reports 10¹⁹ and Type II at every prime <10¹⁹".
   * Relevance: their Type II is exactly Elsholtz–Tao's (FRONTIER l.55: n | y,z, n coprime to x). At primes, existence is the same as N_II(p)≥1 via ET's parametrization (FRONTIER l.59, 287–288). So (MS-II) (FRONTIER l.290, primes >10¹⁷ in 𝔐) and CONV-II at primes are *externally reported* through 10¹⁹. Our internal f_II census is only ≤10⁸ (FRONTIER l.50). The computation itself was not audited.
   * No conflict with STATUS §1F: our censuses concern sub-families (II₁, PC/FC windows, (★)), for which zeros exist.
+* **`Attitude-Adjuster/erdos-strauss`** (anonymous; created 2026-08-08, last push 2026-08-29; README at `22dc4b3c2`). Bushko cites it; it is not in z108 or in FRONTIER. It has two products.
+  * (i) A **verification sieve** for all primes in [255,255, 1.8446744065·10¹⁹], built from:
+    * a certified wheel of 2,308 classes mod 2,042,040;
+    * 3,745 covering-identity filters `m=4acd−1`;
+    * deterministic Miller–Rabin;
+    * a rung search;
+    * a fallback.
+  * (ii) A **classified census of all hard-class primes <10¹⁵** (932,642,160,749 primes). For each failed "rung" r, i.e. A=(p+r)/4, so r is our slice parameter k=e=4x−p, it records the finest local certificate:
+    * J: a Jacobi symbol blocks −pA mod r among the divisors of (pA)² (99.18%);
+    * RC: some other real character blocks it (386,596 cases);
+    * S: −pA lies outside the support subgroup (43,257 cases, all at rung 51, provably confined to r∈{51,119,123,…} because 4∈H);
+    * R: residual, no local certificate (0.82%).
+    * Maximum first-success depth: **155**, at p=172,538,390,619,841.
+  * **Priority/novelty flag.** This predates and overlaps conceptually with our z84 PC/FC census (`notes/z84/SUMPROD_EXPAND.md` §5: divisor-residue support S modulo k=4x−p, |S|>φ(k)/2 and S·S=(ℤ/k)^×, to 10¹¹/10¹²) and with our character and subgroup screens.
+  * Our STATUS §1F items are different tests (PC/FC windows, (★), II₁), so there is no conflict of results. But any external wording claiming novelty for "character/subgroup classification of failed slices" or for census depth must cite it. Not audited.
 * **Zenodo 25137343** (Dec 16): E(X) ≪ X exp(−c(log X)^{2/3}(log log X)^{1/3}) via BV plus the large sieve, citing Dahan's 5/7. This is **weaker** than our 3/4 (STATUS §1A), so no priority issue.
 * **Zenodo 25431389** (taşarsu, Dec 19), AI-assisted: the conjecture D(p) ≤ (ln p)² for the least parameter of a family at p≡1 (24). This is a conjecture only. It is consistent in spirit with our log²p main term M₀(p) and HC(p) targets (FRONTIER Conj. 3.4). No priority conflict, since the campaign's statements are older (FRONTIER l.1828).
 * **Zenodo 25270345** (Mohamed, Dec 16, Lean): a gap inequality A+B−kp ≥ 4kCD+3(C+k) in the parametrization A+B=CQ, 4ABD=pQ+1. Elementary; comparable to our window-size bounds (`notes/z100/UNFOLD.md` §window bounds). Not audited.
