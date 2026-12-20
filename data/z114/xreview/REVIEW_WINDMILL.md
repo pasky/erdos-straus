@@ -1,7 +1,14 @@
 # REVIEW_WINDMILL — cross-lab live hostile review of WINDMILL (z114)
 
 Reviewer: RWINDMILL (Claude Opus 5.5). Author: WINDMILL (GPT Astra), branch `side-agent/z114-windmill`.
-Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/WINDMILL.review`.
+Status: FINAL (author .done 21:49 UTC). Critiques R0–R18 appended live to `.pi/side-agents/campaign-z114/WINDMILL.review`.
+
+**Final verdict at author SHA `e2d876b2b93232f89d501a2bf142d3e5236d74e3`: ACCEPT-WITH-FIXES** (minor, listed in §11).
+No ES proof, disproof or CLAIM; none warranted. Labels in the note are correct after the live fixes: §§1–8 NULL
+(localisation/transport; §8 Thm 6 PROVED rel. Lean-checked unrefereed Dirichlet GRH, reviewer outline-check only of the
+GRH prime input), §§9.1–9.2 BARRIER-SCOPED (Prop 7, Thm 8, Cor 9 PROVED elementary, hand-checked + independent replays),
+§9.3 classification NULL (Thm 10 PROVED; G=1 root count h(−4p)/2 independently replayed on 89 primes), §9.4 finite
+examples NULL (independently re-implemented). STATUS delta: none.
 
 ## 0. Pins reviewed
 | pin (full SHA) | content | verdict |
@@ -12,6 +19,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 | d7b1ec83ebd469f02eddcbbc8c6943157d41ba24 | R11/R12 fixes (F1 lemma, sign chamber remark, tautological-J relabel); §9 Prop 7 local root involutions; Thm 8 convex escape | ACCEPT-WITH-FIXES (Thm 8 PROVED, BARRIER-SCOPED) |
 | befbaf2003b60b842bf1752730591cf99ddf7902 | Corollary 9: S-fixed sources can pay only immediately ((★)) or at the first K turn (López b=1 line) | ACCEPT (hand-checked; 3001 control verified) |
 | d32e4e15ded82a933584af943fc5c7eb9715a805, f957c306b1994c48657bf0b2a2056a39db79fec0 | §9.3 Theorem 10 (forest, one root per component, all exits at root K vertex); G≥2 infinitely many roots per class; G=1 roots = h(−4p)/2 | ACCEPT-WITH-FIXES (minor; CLASSIFICATION/NULL) |
+| f96b68c57c39e83ed4b47b572f901e677591f6f0, d7dbaaae98b0c57ff1ad4459a1ee736bfce906c4, e2d876b2b93232f89d501a2bf142d3e5236d74e3 (FINAL) | R17 fixes; §9.4 mixed-sign CRT involutions, 3-state windmills at 73, 2521, even barren orbit at 241; exact scope of K fixed points (prime-power k, companions in one interval) | ACCEPT-WITH-FIXES (one sentence owed, §11) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -124,3 +132,39 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 * Prior art: forms [x,4GW,Gk] of disc −4Gp are WINDMILL_REDUCTION §2 Lemma 2.4 ES-forms (cited by author). §9.3 is a
   sharpening (exits confined to roots), not forcing; root-count parity is a Rédei-type question ((J)93) and cannot see
   exits (193: one root, no exit).
+
+## 10. Final pins f96b68c57 → e2d876b2b (FINAL)
+* Replays at e2d876b2b: roots/anchor/pencils/cuts all diff-clean; `git diff --check 063c7bff1..e2d876b2b` clean; only lane
+  files touched (notes/z114/WINDMILL.md, scripts/z114_windmill_*.py, data/z114/windmill/*). No master-file edits.
+* R17 fixes incorporated (W>√p remark with 937 (67,79,33); Result line covers §9.3; Triage split).
+* §9.4 (PROVED by substitution): independently re-implemented from the note's text (`RWINDMILL-scratch/crt94.py`, own
+  CRT + half-bit code, back-step involution assertions): 73/G=2 and 2521/G=11 three-state orbits end in K-fixed exits
+  ((G,a,b,c)=(2,5,2,1) at 73); 241/G=2 two-state orbit ends X-fixed non-exit. "Exact scope of the new fixed points"
+  (K-fixed ⇔ exit with k a prime power and W,V in one interval (hk,(h+1)k)) hand-checked: W′=V, k|W+V, W unit mod k,
+  a one-factor flip equals −r mod k only if that factor is all of k.
+* Hostile reading (R18): X fixes every state whose x is a prime power, so Fix(X) contains a large non-certificate set
+  of uncontrolled parity; forcing would need the same unevaluated source count as Prop 7.
+
+## 11. Outstanding fixes (minor; none blocks export)
+1. §9.4: add the R18 sentence (X fixes all prime-power-x states; their count is the unevaluated parity).
+2. Review line: §9.4 now reviewed (R18, this report).
+3. §8 Thm 6: keep "outline-checked GRH input" in any export wording.
+
+## 12. Leads inventory (from WINDMILL.leads at 21:48 UTC; reviewer assessment)
+* KEEP (author): local root arithmetic imbalance (Prop 7 odd X sources vs free K) — genuine but local; any use needs a
+  finite truncation where residue classes lift with controlled parity (R13.2) — that is the B3/B2 core.
+* KEEP (author): mixed-sign CRT transfer of §9.4 (not its stopping rule) — escapes sterile trees but preserves sf(G);
+  no global finiteness/oddness.
+* KEEP (author): χ-chamber source (F1 repaired by construction, set empty at squares) — no second involution.
+* RETIRED (author, reviewer agrees): q-star selection/descents (2521/9601/21841 failures); GF(2) marking dictionaries
+  (3361); h⁺-only hook on diagonals (R4); reflection w↦−w on full Type II (R5); k–D incidence connectivity (R6);
+  directed arcs (R8, CRT split of B2); anchored transport Thm 6 as forcing (R10/R11); exact complementary-divisor
+  lifts (Thm 8/Cor 9); square-factor toggles inside a component (Thm 10); §9.4 stopping rule (zero K fixed points at
+  577, 3361, 5569, 9601, 21841).
+* Root cause of every death (Assessment, author and reviewer agree): the simultaneous mark kL | M_k+D (B2); parity
+  sources available here are either by construction (selected anchor) or local (residue classes), never a global
+  odd count tied to exits.
+* Suggested FRONTIER §6 merge (into the windmill/parity line): "z114 `notes/z114/WINDMILL.md`: Heilbronn/Euclid-cut
+  and polarized Type II windmills localise targets (q-star, PROVED) and classify exits (one K root vertex per
+  reduction tree, PROVED; G=1 trees = h(−4p)/4), complementary-divisor root involutions escape convexly (PROVED), but no
+  uniform exit involution: every forcing reduces to kL | M_k+D (B2); gemini-3's h⁺ anchor is vacuous at h=1."
