@@ -112,5 +112,12 @@ Fix R9.1 [R, sketch]: non-vacuity without GRH — the arithmetic large sieve ove
 L ≫ Q²/log²Q from m = q, qq′) leaves only O(P log²Q/Q²) = o(P/log P) primes without a negative prime q ≡ 3 (4) in
 [Q,3Q], so binary-seed starts exist on the positive-proportion set.
 
+**Live "price > Cp^{.33267} ⇒ two-step drop, index ≤ p^{.49}" (SELLING.live 20:37, called "BREAKTHROUGH partial") [R].**
+Calibration: p^{1/3} is the *typical* price — mass-complete census medians are 24 at 66529 (p^{1/3} = 40.5) and 28 at
+102001 (46.7), with only 7.3% / 8.5% of classes above p^{1/3}. The baseline "any two classes are cyclic neighbours of
+index < 2√p" plus existence of one class of price ≪ p^{1/3−η} already gives the statement with exponent 1/2; the
+random-reachability heuristic (≍ Z² classes within index Z) predicts p^{O(η)}, and for the log²p price-≤2 targets
+≈ √p/log p, consistent with §§6–9. No bearing on price 2 (critique R11).
+
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
