@@ -70,3 +70,9 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   (hand-proved, agree; 149713 4-cycle hand-checked). Each arc is one CRT half of the Type II divisibility plus a QR
   condition; digraph structure forces cycles, not 2-cycles; pigeonhole needs per-pair arc density > 1, available only for
   L=1 (the k | p+4 family, which fails i.o.). Reformulation of B2, not a forcing.
+* **R9 (reviewer replay `RWINDMILL-scratch/aeqb.py`).** a=b states of the shifted set (w>0) are odd at only 127/267 primes
+  p≡1 (24) < 2·10⁴; k=3 a=b states not unique (241, 433). Swap a↔b has no known-odd fixed set; the k=3 least-w₀ anchor is
+  a selection, and the deleted diagonals must be accounted for by the second structure.
+* **R10.** The H/V moves of live 20:42 are relations, not involutions; "all small states within ≤7 moves of the anchor"
+  (rel. GRH) is reachability (retired by the author at 20:33; R6/R8). Requested decisive test: degree parities in the
+  H∪V multigraph (handshake form of Z62 P0(b)).
