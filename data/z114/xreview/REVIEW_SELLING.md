@@ -61,5 +61,12 @@ perfect equidistribution needs X⁶ ≳ q, i.e. price ≳ q^{1/3}; q ≥ least n
 The route cannot reach bounded price; the distance from (log p)^{39/40} to 2 is the B2 lower tail (price ≤ 2 ⟺ ES₅ ∪ López,
 count ≍ log²p).
 
+**Live idea "square charge r" (SELLING.live 19:32; not in a pin yet) — circular [R, replayed].** In the step
+G = [[a,k,r],[k,b,v],[r,v,c]] the entry c and the prime q are unchanged, so d = qc − p is invariant and the move is
+(a, r) → (b, r − d). `charge.py` at 102001 (q < 200 negative, 2 ≤ r < 40; 172 H = 1 states): every step has det p,
+qD = bp + s² with |s| = 1, the new state again satisfies q(bc − v²) = bp + 1, and d′ = d; r = 1 is reached iff r ≡ 1 (mod d)
+(0 mismatches). As qr² ≡ −1 (mod d), reaching r = 1 implies d | q + 1: the certificate p = a′dc − c − d is fixed by the
+starting invariants (q, c, d). The descent pays only when the start already contains the certificate (critique R4).
+
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
