@@ -1,4 +1,4 @@
-n == 1 (mod 4), 5 <= n <= 60000: 641896 points of S(n) (x<=y), 485978 with an even letter; all identities exact
+n == 1 (mod 4), 5 <= n <= 60000: 641896 points of S(n) (x<=y), 732589 (point, letter) pairs with odd f = xz-1; all identities exact
 points on line (i) 4|z: 104887 ; (ii) 4|x or 4|y: 176562 ; (iii) 4|xz-1 or 4|yz-1: 174760
 non-squares with no point on (i),(ii): [105, 4545]
 non-squares with no point on (i),(ii),(iii): [105]

@@ -5,9 +5,9 @@
 ```
 Result: No proof and no new mechanism.  Eleven first-principles routes to "4/p at a prescribed hard prime" were tried
         and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated (NF1, NF2 machine-checked).
-        One lemma is kept (W⁺, §3 K11): on the word set xyz − x − y = n a point with an even letter x lies on one of
-        three explicit ES lines iff the Jacobi symbol (n/(xz−1)) is −1.  For xz ≡ 0 (mod 4) this is a REDISCOVERY of
-        `Z60_LOPEZ.md` Lemma L (Jacobi form of U_II); the half xz ≡ 2 (mod 4) (Type I, b = 1 line) extends it.
+        One lemma is kept (W⁺, §3 K11): on the word set xyz − x − y = n a point with f = xz − 1 odd lies on one of
+        three explicit ES lines iff the Jacobi symbol (n/f) is −1.  For f ≡ 3 (mod 4) this is a REDISCOVERY of
+        `Z60_LOPEZ.md` Lemma L (Jacobi form of U_II); the half f ≡ 1 (mod 4) (Type I, b = 1 line) extends it.
         It forces nothing (B2 with modulus x).
 Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W⁺); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
@@ -39,7 +39,7 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
 | K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
-| K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺ = `Z60_LOPEZ` Lemma L + its f ≡ 1 (4) half); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/w) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
+| K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺ = `Z60_LOPEZ` Lemma L + its f ≡ 1 (4) half); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/f) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
 
 Only K11 names where 4 enters (as a quadratic sign on a numerator-free point set), and it forces nothing.  All routes
 end at "one divisor of one integer in a class whose modulus is part of the solution" (B2), as STATUS §0 says.
@@ -234,8 +234,8 @@ Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ wor
 factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
 "numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and has ≍ log²n points.
 
-**Lemma W⁺ (PROVED, elementary; exact check on all 641 896 points of S(n) for every n ≡ 1 (4), 5 ≤ n ≤ 60 000,
-`scripts/z113_tryhard_wplus.py`).**
+**Lemma W⁺ (PROVED, elementary; exact check on all 641 896 points of S(n) and all 732 589 (point, letter) pairs with odd
+f, for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_wplus.py`).**
 
 (a) *Three lines.*  A point (x,y,z) ∈ S(n) gives an explicit solution of 4/n = 1/X + 1/Y + 1/Z when
   * (i) 4 ∣ z: (X,Y,Z) = (xyd, xdn, ydn), d = z/4  [Type II, c = 1: (★)];
@@ -244,39 +244,42 @@ factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w �
 
   (Proofs: (n+x+y)/(xydn) = z/(dn); (zn+b+1)/(bzdn) = (n+y)/(bdn) = x/(dn); (n(1+a)+x)/(nxad) = (nz+1)/(nad) = 4/n.)
 
-(b) *Jacobi criterion.*  Let x be even and w = xz − 1 (an odd divisor of n + x).  Then
+(b) *Jacobi criterion.*  Let (x,y,z) ∈ S(n) with f := xz − 1 odd (x even or z even; f is a divisor of n + x and of
+zn + 1, f ≡ −1 mod x and mod z).  Then **the point lies on one of the three lines ⟺ (n/f) = −1**, namely
 
-| type | condition | (n/w) | lines |
+| case | condition | (n/f) | lines |
 |---|---|---|---|
-| A, B | 4 ∣ x or 4 ∣ z | −1 | (ii) resp. (i) |
-| D₃ | x ≡ 2 (4), z ≡ 3 (4) (then y ≡ 3) | −1 | (iii) |
-| C | x ≡ z ≡ 2 (4) (then y ≡ 1) | +1 | none; 4/n = 1/(x′yz′) + 2/(nyz′) + 1/(nx′z′), x = 2x′, z = 2z′ |
-| D₁ | x ≡ 2 (4), z ≡ 1 (4) (then y ≡ 3) | +1 | none; 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
-
-  so **the point lies on one of the three lines ⟺ (n/w) = −1.**
+| f ≡ 3 (4), types A, B | 4 ∣ x or 4 ∣ z | −1 | (ii) resp. (i) |
+| f ≡ 3 (4), type C | x ≡ z ≡ 2 (4) (then y ≡ 1) | +1 | none; 4/n = 1/(x′yz′) + 2/(nyz′) + 1/(nx′z′), x = 2x′, z = 2z′ |
+| f ≡ 1 (4), type D | x ≡ 2 (4), z odd (then y ≡ 3) | χ₋₄(z) | (iii) iff z ≡ 3 (4); for z ≡ 1: 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
+| f ≡ 1 (4), x odd | z ≡ 2 (4) (then y ≡ 3 − x mod 4) | χ₋₄(x) | (ii) via 4 ∣ y iff x ≡ 3 (4); for x ≡ 1 it is type C seen from y |
 
 (c) At an odd square no point of S(n) lies on (i)–(iii).
 
-*Proof of (b).*  n ≡ −x (mod w), so (n/w) = (−x/w) = (−1/w)(2/w)^{v₂(x)}(x′/w) with x′ the odd part of x, and
-w ≡ −1 (mod x′) gives (x′/w) = (−1/x′)(−1)^{(x′−1)(w−1)/4}.  If 4 ∣ x or 4 ∣ z then w ≡ 3 (4), and w ≡ 7 (8) whenever
-v₂(x) is odd: the symbol is −1.  If x ≡ z ≡ 2 (4) then w ≡ 3 (8): (−1)(−1)(+1) = +1.  If x ≡ 2 (4) and z is odd then
-w ≡ 1 (4), (2/w) = (−1/x′z), (x′/w) = (−1/x′): the symbol is (−1/z); the congruence xyz − x − y ≡ 1 (4) forces y ≡ 3 (4),
-so 4 ∣ yz − 1 exactly when z ≡ 3 (4).  ∎
+*Proof of (b).*  n ≡ −x (mod f), so (n/f) = (−x/f) = (−1/f)(2/f)^{v₂(x)}(x′/f) with x′ the odd part of x, and
+f ≡ −1 (mod x′) gives (x′/f) = (−1/x′)(−1)^{(x′−1)(f−1)/4}.  If 4 ∣ xz then f ≡ 3 (4), (x′/f) = +1, and f ≡ 7 (8) whenever
+v₂(x) is odd: the symbol is −1 (for x odd this is the case 4 ∣ z).  If x ≡ z ≡ 2 (4) then f ≡ 3 (8): (−1)(−1)(+1) = +1.
+If x ≡ 2 (4) and z is odd then f ≡ 1 (4), (2/f) = (−1/x′z), (x′/f) = (−1/x′): the symbol is (−1/z); the congruence
+xyz − x − y ≡ 1 (4) forces y ≡ 3 (4), so 4 ∣ yz − 1 exactly when z ≡ 3 (4).  If x is odd and z ≡ 2 (4) then f ≡ 1 (4) and
+the symbol is (x/f) = (−1/x); the congruence gives y(2x − 1) ≡ x + 1 (4), i.e. 4 ∣ y exactly when x ≡ 3 (4), and for
+x ≡ 1 (4) one has y ≡ z ≡ 2 (4), on no line.  ∎
 
-*Proof of (c).*  Let n = m².  For a point with an even letter x, w is prime to m (a common prime would divide x, but
-w ≡ −1 mod x), so (n/w) = +1 and (b) applies.  For an all-odd point, zn + 1 = (xz − 1)(yz − 1) ≡ 0 (4) forces z ≡ 3 (4).
+*Proof of (c).*  Let n = m².  For a point with xz even, f = xz − 1 is prime to m (a common prime would divide x, but
+f ≡ −1 mod x), so (n/f) = +1 and (b) applies; likewise with y in place of x.  For an all-odd point, zn + 1 = (xz − 1)(yz −
+1) ≡ 0 (4) forces z ≡ 3 (4).
 Suppose 4 ∣ yz − 1 and write xz − 1 = 2^s a′, yz − 1 = 2^{s′} d′ with a′, d′ odd, s ≥ 1, s′ ≥ 2.  Every odd prime ℓ of
 a′d′ has zm² ≡ −1 (mod ℓ), so (−z/a′) = (−z/d′) = 1.  For odd u with 2^t u ≡ −1 (mod z) and z ≡ 3 (4) reciprocity gives
 (−z/u) = (u/z) = −(2/z)^t.  If a′ > 1 or d′ > 1 this forces z ≡ 3 (8) and the corresponding exponent odd, hence
 s + s′ ≥ 3, while v₂(zm² + 1) = 2 for z ≡ 3 (8): contradiction.  If a′ = d′ = 1 then −1 is a power of 2 modulo z, which
 is impossible for z ≡ 7 (8) (Jacobi symbols −1 and +1), and for z ≡ 3 (8) again v₂(zm² + 1) = 2 < s + s′.  ∎
 
-**Corollary (sufficient criterion with the 4 removed).**  If for some even x the integer n + x has a divisor w with
-w ≡ −1 (mod x) and Jacobi symbol (n/w) = −1, then ES(n), explicitly.  For x ≡ 2 (4) the four lifts of the fibre class
-−1 (mod x) to modulus 4x form a coset of a Klein four-group, separated by the quadratic characters χ_n and χ₋₄; two of
-the four lifts are ES.  So on S(n) the class condition modulo 4x of NF1 is: *the numerator-free class −1 modulo x, plus
-one quadratic sign*.  This is the precise place where 4 enters (F2): the points of S(n) are common to all numerators,
-and numerator 4 is the sign (n/w) = −1; for numerator 8 the lift is from modulus x to 8x, whose kernel is ℤ/4 × ℤ/2
+**Corollary (Jacobi form J⁺; the 4 removed).**  *If some odd f ≥ 3 has (n/f) = −1 and r ∣ f + 1, where r ≡ −n (mod f),
+1 ≤ r ≤ f + 1, then ES(n), explicitly* (take x = r, z = (f+1)/r, y = (n + r)/f).  Equivalently: if for some x the integer
+n + x has an odd divisor f ≡ −1 (mod x) with (n/f) = −1.  For x ≡ 2 (4) the four lifts of the fibre class −1 (mod x) to
+modulus 4x form a coset of a Klein four-group, separated by the quadratic characters χ_n and χ₋₄; two of the four are
+ES.  So on S(n) the class condition modulo 4x of NF1 is: *the numerator-free class −1 modulo x, plus one quadratic
+sign*.  This is the precise place where 4 enters (F2): the points of S(n) are common to all numerators,
+and numerator 4 is the sign (n/f) = −1; for numerator 8 the lift is from modulus x to 8x, whose kernel is ℤ/4 × ℤ/2
 for x ≡ 2 (4) (already (ℤ/16)^× for x = 2), not of exponent two, so the line 8 ∣ z is not cut out by quadratic symbols.
 It is also where T1 lives: at a square the sign is always +1.
 
@@ -286,10 +289,10 @@ classes of (ρ mod 4 ∈ {0, 2}, t mod 4) six are good; the trivial pairs (ρ,t)
 an odd divisor of n + 1, sit in the two bad ones, and at a square *every* pair does (Lemma W⁺(c)).  Equivalently, in
 terms of one odd modulus w: ρ is the least positive residue of −n modulo w (or ρ = w + 1 when w ∣ n + 1, the case
 t = 1), and the hypothesis is "ρ is even, ρ ∣ w + 1 and (−ρ/w) = −1" — compare NF1(iii), where the 4 sits in "ρ ∣ (w+1)/4".
-The three-line statement "(i) ∪ (ii) ∪ (iii)
-is non-empty" is thus: *the character χ_n is not identically +1 on the sparse set W(n) = {odd w : ρ_w(n) even, ρ_w(n) ∣ w + 1}*
-(≍ log²n elements, no multiplicative structure) — a least-nonresidue problem on a set far too thin for Burgess-type
-tools (Assessment).
+By J⁺ the three-line statement "(i) ∪ (ii) ∪ (iii) is non-empty" follows from: *the character χ_n is not identically
++1 on the sparse set W(n) = {odd f ≥ 3 : r_f(n) ∣ f + 1}*, r_f(n) the residue of −n in [1, f + 1] (and it is equivalent
+to it up to the all-odd points on (iii)).  W(n) has ≍ log²n elements and no multiplicative structure: a
+least-nonresidue problem on a set far too thin for Burgess-type tools (Assessment).
 
 *What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
 integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it) must still lie in the class
@@ -299,12 +302,12 @@ B2 survives with modulus x in place of 4x.
 *Prior art (found by `git grep` after the fact).*  `Z60_LOPEZ.md` Lemma L already has the "Jacobi form" of the line
 U = (i) ∪ (ii) (there U_II; `Z59_CONV2.md` Lemma 1(iii)): U(n) ≥ 1 ⟺ some f ≡ 3 (mod 4) with (n/f) = −1 has
 (−n mod f) ∣ f + 1, together with the dichotomy "(n/f) = −1 if a letter is divisible by 4, +1 if both are ≡ 2 (mod 4)"
-(their words are xyz − x − z with middle letter y; f is my w).  So rows A, B, C of the table are a rediscovery, credited
-to that note (and to DK Thm 4.5 / HJ_DEEP Prop 2.1 cited there).  What is added here is the other half f = w ≡ 1 (mod 4)
-(rows D₁, D₃): the same symbol decides, and its value −1 is realised by the Type I line (iii).  In f-form:
-*ES(n) holds if some odd f with (n/f) = −1 has r := (−n mod f) dividing f + 1 and (f ≡ 3 (mod 4) or r even).*
-(For f ≡ 1 (4) and r odd the symbol can be −1 on a non-ES point: r ≡ 3 (4), z ≡ 2 (4), y ≡ 2 (4) is type C seen from y.)
-Whether this extension is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.md`) was not checked.
+(their words are xyz − x − z with middle letter y).  So the rows with f ≡ 3 (mod 4) are a rediscovery, credited
+to that note (and to DK Thm 4.5 / HJ_DEEP Prop 2.1 cited there).  What is added here is the half f ≡ 1 (mod 4): the same
+symbol decides there too, its value −1 being realised by the Type I line (iii) (x even) or by 4 ∣ y (x odd; such a point
+is already in Lemma L through f′ = yz − 1).  So J⁺ is Lemma L(J) with the hypothesis f ≡ 3 (mod 4) dropped, at the cost
+of leaving Type II: e.g. 4545 has no word with a letter divisible by 4 but has a point on (iii).  Whether this extension
+is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.md`) was not checked.
 
 *Census (engine validation, not a new record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁷
 (2 498 419 integers; quick search over w ≤ 599, complete enumeration for the rest): no point on (i) ∪ (ii) exactly at
@@ -343,8 +346,8 @@ prescribed residue; no source above supplies this, and the profinite counterexam
 will.  Nothing in this paragraph is a theorem about all proofs.
 
 One positive by-product sharpens the statement of the gap (K11, Lemma W⁺): on the numerator-free word set
-S(n) = {xyz − x − y = n} the numerator 4 costs exactly one Jacobi symbol — a divisor w of n + x (x even) in the class
-−1 modulo x lies on one of three explicit ES lines iff (n/w) = −1.  So an event that would suffice is "a divisor of
+S(n) = {xyz − x − y = n} the numerator 4 costs exactly one Jacobi symbol — an odd divisor f of n + x in the class
+−1 modulo x lies on one of three explicit ES lines iff (n/f) = −1.  So an event that would suffice is "a divisor of
 n + x in the class −1 modulo x with odd character against n": reciprocity can supply the character (when (x/n) = −1) or
 the class (when φ(x) ≤ 2), but not both for a prime of 𝔐, where (x/n) = −1 puts a prime ≥ 11 into x.
 

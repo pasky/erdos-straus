@@ -3,7 +3,7 @@
   (i)   4 | z                         -> Type II c=1  ((★)):   (xy d, x d n, y d n),              d = z/4
   (ii)  4 | x  (or 4 | y, swap)       -> Type II a=1:          (b d, z d n, b z d n),             d = x/4, b = yz - 1
   (iii) 4 | yz - 1 (or 4 | xz - 1)    -> Type I  b=1, e=z:     (x a d, x d, n a d),               a = xz - 1, d = (yz-1)/4
-and, for x even and w = xz - 1:   (i) or (ii) or (iii)  <=>  Jacobi symbol (n/w) = -1.
+and, whenever f = xz - 1 is odd (x even or z even):   (i) or (ii) or (iii)  <=>  Jacobi symbol (n/f) = -1.
 Checks every point exactly (Fractions) and lists the n with no ES point in S(n).
 usage: z113_tryhard_wplus.py NMAX
 """
@@ -48,17 +48,17 @@ if __name__ == '__main__':
             any_es |= bool(tags)
             any_u |= bool(tags & {'i', 'ii'})
             for (u, v) in ((x, y), (y, x)):
-                if u % 2 == 0:
+                if (u * z) % 2 == 0:                                          # f = uz - 1 odd (u even or z even)
                     neven += 1
                     w = u * z - 1
-                    assert (jacobi(n, w) == -1) == bool(tags), (n, x, y, z)   # Lemma W+ (2)
+                    assert (jacobi(n, w) == -1) == bool(tags), (n, x, y, z)   # Lemma W+ (b), all odd f
             if sq:
                 assert not tags, (n, x, y, z)                                 # T1
         if not sq and not any_es:
             zeros.append(n)
         if not sq and not any_u:
             zeros_U.append(n)
-    print('n == 1 (mod 4), 5 <= n <= %d: %d points of S(n) (x<=y), %d with an even letter; all identities exact' % (
+    print('n == 1 (mod 4), 5 <= n <= %d: %d points of S(n) (x<=y), %d (point, letter) pairs with odd f = xz-1; all identities exact' % (
         NMAX, npts, neven))
     print('points on line (i) 4|z: %d ; (ii) 4|x or 4|y: %d ; (iii) 4|xz-1 or 4|yz-1: %d' % (
         lines['i'], lines['ii'], lines['iii']))
