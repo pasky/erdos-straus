@@ -1,6 +1,6 @@
 ## §0
 
-Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and infinitely many HINGE2 B, B′, B″ and one-defect E supplies can use **one joint set of primes** from which no common pair can be made, even using their multiplier primes. C's labels can join this set under Dickson in its prime domain. The key bound is at most `C_p^{|S|+1}` common pairs supported on a prescribed set S on **one sign side only**, independently of the sizes of those primes (§§17–18).
+Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and infinitely many HINGE2 B, B′, B″, one-defect E and **Theorem 5 below** supplies can use **one joint set of primes** from which no common pair can be made, even using their multiplier primes. C's labels can join this set under Dickson in its prime domain. The key bound is at most `C_p^{|S|+1}` common pairs supported on a prescribed set S on **one sign side only**, independently of the sizes of those primes (§§17–19).
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
@@ -10,13 +10,13 @@ Result 4: For an odd prime-power multiplier, equal product square classes and `F
 
 Result 5: At a fixed p, sufficiently large k admits **at most one** unordered common pair, conditionally on rational truncated Vojta. Thus even composite k cannot give an unbounded nondegenerate two-exponent bridge under that hypothesis. Unconditionally two pairs at unbounded k require a power-scale separation in the *height of the ratio* of their conic parameters.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; §§17–18 also relative to Evertse's quantitative Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §§5,18. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness). Result 5: §15 CONDITIONAL on (V) as specified there; §16 PROVED relative to Siegel on integral points, both also relative to CONTACT §11 and MIRROR §7.1.
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; §§17–19 also relative to Evertse's quantitative Subspace Theorem and, in §19, the inputs of Result 2; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §§5,18. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness). Result 5: §15 CONDITIONAL on (V) as specified there; §16 PROVED relative to Siegel on integral points, both also relative to CONTACT §11 and MIRROR §7.1.
 
-Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers of B/B′/B″/E in §18. No other primes, in particular no automatic use of the factors of C's composite multiplier. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
+Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers of B/B′/B″/E and Theorem 5 in §§18–19. No other primes, in particular no automatic use of the factors of C's composite multiplier. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab live review on §§1–16 including the `8/241` witnesses (clarified the parity argument); none yet on §§17–18.
+Review: RCOMMON cross-lab live review on §§1–18 including the `8/241` witnesses (clarified the parity argument and quantitative input); none yet on §19.
 
-Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–14 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
+Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
 STATUS delta: none
 
@@ -536,7 +536,11 @@ Throughout this proof bounded initial k depending on p may be discarded; by (1) 
 
 A projective X determines the triple with `A>B`. Indeed `−μ² X₂²/(4 X₁ X₃)=ds` fixes H, and `X₂/Σ X_i=−2ds e ab/(nH)` fixes `eab`, hence k. Equation (4) fixes `AB/(A+B)²`, hence the ordered primitive pair.
 
-We use the rational fixed-form specialization of Evertse's quantitative Subspace Theorem (*An improvement of the quantitative subspace theorem*, Compositio Math. 101 (1996)): in fixed dimension with fixed positive saving, a finite set of places including infinity and a choice at each of a unimodular system from a **fixed finite list** of rational integral forms, primitive integer vectors of sufficiently large height for which the product of the absolute values of all those forms over those places is below `height^{−saving}` lie in at most `C^{number of places}` proper rational subspaces. Here the height threshold can be fixed independently of the places (bounded heights and degrees of the forms; equivalently use the normalized inequality with exponent minus the dimension minus the saving). We only use dimension three and saving `1/2`.
+We use the rational fixed-form specialization of Evertse's quantitative Subspace Theorem (*An improvement of the quantitative subspace theorem*, Compositio Math. 101 (1996), Theorem 3, large solutions). Here is the full input needed. At each place v of `T=S∪{∞}` use a unimodular triple of integral forms `L_{iv}` from a **fixed finite list**. For primitive `x∈ℤ³` let `H(x)` be its multiplicative height. The solutions of
+
+    ∏_{v∈T} ∏_{i=1}³ (|L_{iv}(x)|_v / ‖x‖_v) < H(x)^{−3−1/2},      H(x) ≥ H₀,
+
+lie in at most `C^{|T|}` proper rational subspaces. Both C and the large-height threshold `H₀` are independent of T: the form heights and degrees are bounded and the dimension and saving are fixed. The determinant factors are 1. One may use the Euclidean norm at infinity in both the inequality and the height, and the maximum norm at finite places.
 
 Take `X₁,X₂,Σ X_i` at infinity and the three coordinates at the primes of S. At infinity the product is `k^{2+o(1)}`. At S the product is at most `(ab)^{-3}=k^{-3+o(1)}` by support. Dividing by the common gcd does not increase the combined product, by the product formula. That gcd divides `n F²u`, so the primitive height is `k^{1+o(1)}`. This gives the asserted cover by planes, enlarging any smaller subspace.
 
@@ -565,3 +569,47 @@ For each choice being served choose the auxiliary q's as in §4, in one depth bl
 **C, conditionally.** Use the ten forms in §5 with one alteration. After choosing L choose a new prime `l≡3 mod 4` larger than all previous exclusions and than `10pL`. Use the form `V/l` instead of V, prescribing `V=Lx+1≡l mod l²`. At l the forms `a,c/2` are automatically different from 0 and 1 modulo l by their constants `L/p,L/(2p)`. For `b,d` avoid those two values each by the choice of t modulo l, possible since x is a unit. The forms `U/g,V/l` are units. Take R,S of the sign choice different from l. At every other prime the zero exclusions are unchanged (at R and S the same sign choices are available). The new form has the same root as V and is integral on the progression. The rest of the Dickson and period argument in §5 and HINGE2 §6 is unchanged, with the half-periods still larger than **V**. Now `V/l≡3 mod 4` because `V≡1 mod 4`. Hence all new primes on the labels, including l, are `3 mod 4` and can be taken above the old threshold together. The choice at l does not alter either prescribed p-adic residue.
 
 Finally use countably many finite stages, alternating all desired integer parameters, both h, and the requests for further multipliers. Each selected finite V block requires only finitely many new preparations per fixed request. Real targets in B, B′ are retained by varying powers; in C one may approximate all positive targets along subsequences by scheduling rational targets and successively smaller errors. A pair over the union would use finitely many primes and would already have occurred at a finite stage. This proves Theorem 14. ∎
+
+## 19. Including the unchosen factors of the large overlap
+
+**Theorem 15.** The **same** alphabet in Theorem 14 can also contain all the label primes **and multiplier primes** from sequences in Theorem 5, for both h and every permitted ε. In particular this includes all primes of `(pk+1)/h` on those sequences, not merely a preselected subset. The exclusion of common pairs still holds after arbitrary mixing, repartitioning, taking new powers and changing k and the even delay.
+
+This is not a consequence of the shortfall in Proposition 6: the new multiplier need have no size relation to any of the old ones. Nor can we decide one prime block at a time as in §18, since the unchosen cofactor can carry many depths.
+
+**Proof.** We show how to add one arbitrarily large Theorem 5 instance to the current finite alphabet S without permitting any common pair. If `p≡1 mod 3`, put 3 into the **initial** alphabet before starting any construction: this is safe since `χ(3)=1`. Assume all previously required primes have already been included. The parameters `δ,n` in §§7–9 are fixed, as are S and a divisibility requirement J. The constants in Theorem 13 are independent of the primes chosen in the following argument.
+
+**Sieve preparations.** Fix a large cutoff R, then the constant H of §7, then take X sufficiently large. Enlarge the progression modulus D in the counting argument to
+
+    D′=D ∏_{3≤r≤R, r prime} r.
+
+Use `k≡2 mod 3` and avoid `k≡0,1` and `pk≡−1` at each other new prime (at p the last is automatic). These classes exist, the new primes are disjoint from D for large X, and no new odd divisor of the progression modulus divides `k−1`. Thus every prime of `Z₀` through R belongs to S: only 3 is possible and then only if `p≡1 mod 3`. The formulas for `D₀,Z₀` themselves do not change.
+
+As before choose the pool `q_i`. Adding the entire pool to S is safe once X is large by the one-block rule in §18. In (11) also require that adding all four tuple primes to this enlarged alphabet is safe. For the three Y-primes first, the new primes have the same depth. Hence the other sign side in any offending triple is supported on S and the pool. There are `O_{p,S,n}(1)` such triples by Theorem 13, including the small branch. Only those with at most three primes outside the old set and pool could occur; discard their outside primes from the Y choices. After fixing the Y's do the same for ℓ, with at most one outside prime. These deletions change (11) by a power-saving error in X since each tuple prime exceeds `X^{5δ}` and the other harmonic interval sums are bounded. Write `S₁` for this safe finite set, of size at most `|S|+n+4`.
+
+The lower bound (13) still holds with `D′` for D and an implied constant independent of R,H. Indeed the only changes are the safe tuple selection, the lower bound `1/φ(D′L)≥1/(D′L)` and deletion of further local factors in the lower sieve. The extra fixed multiplier keeps the same level bound and bounded multiplicity. The upper bounds of §8 now cost at most an additional factor `O((log R)^3)` by Mertens since `D′L/φ(D′L)≪log R`; the other constants are independent of R,H. The losses for bad order primes are still small by taking H sufficiently large **after** R. In particular such bad primes exceed R and are coprime to the added progression factor. Keep (14) and `ℓ∥Z₀` throughout.
+
+**All the remaining factors of `Z₀`.** First exclude offenders not using the new k as a label prime. Any such offender needs primes of `Z₀/ℓ` outside `S₁`. Write m and b for the two squarefree products of these outside primes actually used on the two sign sides, smaller first, allowing the empty product. The small branch cannot use such a prime for `R>p²`. Put `t=mb`. Then
+
+    t | Z₀/ℓ,       (t,p D′L)=1,         b≥max(m,R),       m≪_p √X.
+
+For **each** m the number of possible offending triples, hence also the number of candidate b's, is at most
+
+    C_p^{1+|S|+n+4+ω(m)}
+
+by Theorem 13 with support `S₁∪{r:r|m}` on one side. This list can be taken independently of k once the tuple is fixed. Here and below a candidate in the list imposes `pk≡−1 mod t` on the **construction** multiplier k; its own attempted common multiplier is arbitrary.
+
+Measure the loss for a fixed tuple relative to `X/(D′L log² X)`. When `t≤X^δ` apply (15) to `k,k−1` on the progression with step `D′L t`; its length is more than sufficient there. The loss per candidate is
+
+    ≪ (log R)² (t/φ(t))² / t ≪ (log R)² R^{−1/4} m^{−3/2},
+
+using `(t/φ(t))²≪t^{1/8}`, `t≥m max(m,R)`. Since `∑ C_p^{ω(m)} m^{−3/2}` converges by its Euler product, these losses are as small as needed after choosing R in terms of `p,S,n,δ`.
+
+When `t>X^δ`, count all integers in that progression, at relative cost `O((log X)²(1/t+D′L/X))`. Here `1/t≤X^{−δ/4}m^{−3/2}`. For the endpoint, `∑_{m≪√X} C_p^{ω(m)}≤X^{1/2+o(1)}` by the divisor bound, and `D′L≤X^{1/2−10δ}`. Thus the remaining cost tends to zero. Summing over the tuples uses just (11), so a fixed fraction of (13) survives.
+
+**Even the construction multiplier.** The previous count would have an endpoint problem if we simply put k into `S₁` while counting k. Instead, suppose an offender now uses k. The prime k must be its **largest label prime**: the tuple and pool primes are smaller and `Z₀/ℓ≪_p X^{1−5δ}`. The small branch is impossible and k has positive sign since `k≡3 mod 4`. Outside S all negative primes have a single depth at least two. The pool primes and ℓ are therefore excluded, and either all such primes divide Y or all divide `Z₀/ℓ`, because (14) separates the depths. In either case their radical m is at most `X^{1−4δ}`. Count over m **before fixing any tuple**. By Theorem 13 there are at most
+
+    ∑_{m≤X^{1−4δ}} C_p^{1+|S|+ω(m)} ≤ X^{1−4δ+o(1)}
+
+possible offending triples, each determining the construction k by its largest prime. This is negligible in (13) even counting tuple multiplicities by §9. All remaining choices of §9 work as before. In particular a prime from the pool may move between U and V without invalidating the exclusion.
+
+This permits each extension in the scheduling of §18. Let J tend through factorials and ε decrease to zero on suitable subsequences. No inclusion of all the primes of `pk−1` is asserted, just the selected part Y. This proves Theorem 15. ∎
