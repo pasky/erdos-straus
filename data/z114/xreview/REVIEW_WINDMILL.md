@@ -10,6 +10,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 | f509e5ac2f655819cfaebb4877d94d908a00a1c5 | R3 fixes; §5 Lemma 4 polarized Type II reflection; §6 reduction-cycle transport, 409 bridge; §7 Props 5–6 rel. Lean-checked GRH (negative) | ACCEPT-WITH-FIXES (NULL + METHOD-CX; demote Props 5–6 or justify) |
 | 420b986c4faccd4b7b220a1af3a54dcae56564c3 | §7 Prop 5 anchor (one kept a=b diagonal) + path-built J; §8 Thm 6 seven-step transport rel. Lean-checked GRH; Props 5–6 of f509e5a superseded | ACCEPT-WITH-FIXES (math OK; Result line misleading — J is built from a known exit; Thm 6 is reachability) |
 | d7b1ec83ebd469f02eddcbbc8c6943157d41ba24 | R11/R12 fixes (F1 lemma, sign chamber remark, tautological-J relabel); §9 Prop 7 local root involutions; Thm 8 convex escape | ACCEPT-WITH-FIXES (Thm 8 PROVED, BARRIER-SCOPED) |
+| befbaf2003b60b842bf1752730591cf99ddf7902 | Corollary 9: S-fixed sources can pay only immediately ((★)) or at the first K turn (López b=1 line) | ACCEPT (hand-checked; 3001 control verified) |
 
 ## 1. Prior-art screens applied (reviewer)
 * Z62_PARITY Lemma P0/P1 (any windmill ⇒ weighted certificate identity; (★)-supported ⇒ must vanish at 14 (★) prime zeros).
@@ -105,3 +106,9 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   8 210 400 first K-turn lifts from all non-exit edges with x≤√p, p≡1 (24) <1500: 0 exits; (7) never violated
   (min ratio 1.0000068). Scope: only starting edges with x₀≤√p; only alternating (4)-turns.
 * Fixes (minor): explicit induction step; scope note for x₀>√p; FRONTIER §6 merged one-liner.
+
+## 8. Pin befbaf2003b6 — Corollary 9
+* Hand-checked in full (WINDMILL.review R15): t≥2, k=t+b², M=tC, p+k−1>2x, (7)+(8) induction; both exit
+  presentations verified algebraically; 3001 control (G,A,B,c)=(3,252,1,11) verified.
+* Reading: S-fixed odd sources reduce to the two classical one-parameter lines ((★), López b=1), both with prime zeros
+  — the odd source is dead for forcing, unconditionally.
