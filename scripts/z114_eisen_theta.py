@@ -1,6 +1,7 @@
 """EISEN §5ff: exact free-group theta winding and positive balanced tests."""
 from collections import Counter
 from math import gcd, isqrt
+from pathlib import Path
 from z114_eisen_raney import jacobi
 
 I = 1, 0, 0, 1
@@ -123,6 +124,30 @@ def balanced(n):
     return totals[4], totals[8], len(words)
 
 
+def contact(p, q, a, b):
+    assert (p*a+b) % (2*q) == 0
+    k = pow(b, -1, q)
+    t = (1+p*a*k)//q
+    sign = 1 if q % 4 == 1 else -1
+    x = tuple(sign*i for i in (t, a, p*k, q))
+    n, u, v = winding(x, p)
+    assert u[0][0] == u[-1][0] == 'a' and v[0][0] == v[-1][0] == 'b'
+    assert all(c > 0 for _, c in u) and all(c < 0 for _, c in v)
+    assert len(u)+len(v)-2 == 4*n
+    print('contact', p, q, a, b, 'period', n, 'matrix', *x)
+    return n
+
+
+def first_small(p):
+    for i in range(1, 100):
+        q = 4*i-1
+        for t in range(1, i+1):
+            r = -p*t % q
+            if i % t == 0 and r and i % r == 0:
+                return q, 2*t, 2*r
+    raise ValueError('no small witness')
+
+
 def main():
     print('level : ordered 4-II, 8-II tuples and positive pairs ; winding gcd, max, ±1 seen on basis')
     for p in (11, 17, 41, 73, 105, 131, 193, 241, 409, 577, 625, 1201, 2521, 3361, 4545, 5569, 9601):
@@ -130,6 +155,11 @@ def main():
         if p % 4 == 1 and all(p % i for i in range(2, isqrt(p)+1)):
             extra = schreier(p)
         print(p, ':', *balanced(p), ';', *extra)
+    assert contact(4545, 11, 6, 10) == 3
+    for line in Path('data/z58/screens/star_prime_zeros.txt').read_text().splitlines():
+        if line and line[0].isdigit():
+            n = int(line)
+            assert contact(n, *first_small(n)) == 1
 
 
 if __name__ == '__main__':
