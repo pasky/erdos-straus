@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: Outside `O_ε(X^{4/5+ε})` primes `p≤X, p≡1 (4)`, **each** paying doubled-budget orbit is alone among *all* doubled-budget orbits in its real quadratic field, even allowing changes of order and level.
+Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
 Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz); Assessment on supply.
 Scope: A barrier to turning a failed doubled launch or a failed scalar mixed divisor (§2) into a paid orbit *in that field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES.
@@ -91,7 +91,7 @@ This gives `C=4apF>0` and a primitive mixed element. Now `d=2a` for q odd, `4a` 
 
 ## 3. Field-isolation theorem
 
-**Theorem.** For `X≥3`, the number of primes `p≡1 (4), p≤X` with a paid orbit and a *different* launch orbit in its field `K_N` is `O_ε(X^{4/5+ε})` for every `ε>0`. The other orbit need not pay. In particular, at a relative-density-one set of primes in **each** hard class mod 840 (using PNT in fixed progressions), no failed scalar or doubled orbit can be repaired **in its field** to a paid doubled orbit. The conclusion says nothing about whether there is a paid orbit to begin with. For scalar data, failure here means no associated paid doubled orbit by §2, not merely missing a sufficient cutoff.
+**Theorem.** At every prime `p≡1 (4)`, if a launch of period N pays after reflection then **every** launch of period N belongs to that same orbit. For `X≥3`, the number of primes `p≡1 (4), p≤X` with a paid orbit and a *different* launch orbit in its field `K_N` is `O_ε(X^{3/4+ε})` for every `ε>0`. The other orbit need not pay. In particular, at a relative-density-one set of primes in **each** hard class mod 840 (using PNT in fixed progressions), no failed scalar or doubled orbit can be repaired **in its field** to a paid doubled orbit. The conclusion says nothing about whether there is a paid orbit to begin with. For scalar data, failure here means no associated paid doubled orbit by §2, not merely missing a sufficient cutoff.
 
 **Period comparison.** Fix the squarefree radicand R of the field. The positive units `s+t√R` of norm one with s odd integral and t even integral form a cyclic group: closure and inversion are immediate and the logs form a discrete subgroup, since bounded logs bound both coordinates. It contains `λ_N>1`. Write the least member above one as `λ_M` (`M=(s+1)/2`, since `t²R=4M(M−1)`). If `λ_N=λ_M^j` then
 
@@ -149,25 +149,43 @@ Indeed expand the two p-equations:
 
 Here `G P Q=(n/G) R S=n w W` and `(P+Q)(R+S)=w(u′+v′)+W(a+c)`. Since `p∤n` and `P≡Q`, p divides both last factors. Also `R/Q=l b/(h d)<2Gt` by `a<2nt w` at payment, and `S/Q=g j/(h i)≤2Gt` by `v′≤2nt W` from (1). This proves positivity and (5).
 
-In particular `F>4n w′J′ M C`, `F′>4n w J M C`. But `F′` divides the positive remainder `G M²+(n/G) C²≤2n (M C)²`, since `F′|t`. Thus
+**Rigidity.** Put `U=wJ, V=w′J′`, so `t=UF=VF′`. The determinant M cannot be too large:
 
 ```
- 2wJ < M C < w²/(2w′J′),          J < w/(4w′J′).
+ M < m b j/p ≤ 2b/(3 l h g V i),
 ```
 
-Consequently `k≪w²`, and `k′≤2n W²/F′≪w²` by (4) and `F′>8n w² J²`. They cannot agree: at fixed x,D the launch is unique. Hence `n≪w²` by (4), and **`p≪w⁵`**. This uses primality at the *specified* p in deriving (5), not just an ambiguity or genus test.
+since `n i j V=x′≤2p/3`. Thus `M<U` and `i<U`. Write `E=F−4n V M C`, positive by (5). Then
+
+```
+    G M²+(n/G) C²=F′E>4n U M C E,
+```
+
+so `C>3G U M E`, using `G M²<n U M C E`. Now eliminate j in `pM=P−Q`, `pC=4Gt Q−R−S`:
+
+```
+    F i=m b C+g d M,     (m b−4n V M i) C=i E−g d M.
+```
+
+Both `i E` and `g d M` are strictly below C since `i<U` and `g d≤G U`. Thus both sides of the second identity vanish. So `b=4 l h g V M i`, `i E=g d M`. The factor `h g` divides b and c, forcing `h=g=1` by `(a,c)=1`. Also `i|M` since `i|b` and `(b,d)=1`. Consequently
+
+```
+      F > 4n V M C > 12n l U V M² E = 3n w² J (M/i)²,
+```
+
+contrary to `F≤n w²+1`. This proves the **pointwise** part, with no restriction on the size of p, the order, or the height of the second launch.
 
 ### 3.2. Paying at a proper power
 
 We bound all p with payment at `λ_N=λ_M^j`, `j≥3`, whether or not a second orbit exists. We have `N=4HJ F²≪X³` by (1)–(2), `H=acJ`, `F≤ac+1`. Each N permits `O_ε(X^ε)` factorizations into `4ac(JF)²`, each prescribing p. Exponents `j≥5` thus cost `O_ε(X^{3/5+ε})` inputs since `M≪X^{3/5}`, `j≪log X`.
 
-For cubes write `M=n s²`. Then `2w J F=s(4M−3)`. Take `a≤c`. We have `1≤a≤2n w²/F≪w³ J/s³`. Since `F|a²+n w²`, multiplication by `4s³` gives
+For cubes write `M=n s²`. Then `2w J F=s(4M−3)`. Take `a≤c`. We have `1≤a≤2n w²/F≪w³ J/s³`. Since `F|a²+n w²`,
 
 ```
-   F | s(4s²a²+3w²).
+       4M−3 | 2wJ(4s²a²+3w²).
 ```
 
-Therefore `M≪wJ(s²a²+w²)≪w⁷ J³/s⁴`, using `s³≪w³J` and `J≥1`. With `w²J≤X s²/M`, this yields `M≪X^{7/9}s^{2/3}`. The number of choices of n summed over s is `≪X^{7/9} Σ s^{−4/3}≪X^{7/9}`. Including factorizations costs `O_ε(X^{7/9+ε})` inputs in all.
+Indeed `4M−3|2wJ(a²+n w²)` and one multiplies by `4s²`. If `w²J≥s X^{1/3}`, then `n≤X^{2/3}/s`, giving `O(X^{2/3} log X)` possibilities for n,s and hence M. Otherwise sum the number of choices for a over `J≤s X^{1/3}/w²`: this is `≪X^{2/3}/(s w)` at fixed s,w. Each choice gives only divisor-many M by the display. Since all variables are polynomially bounded, summation and factorization cost `O_ε(X^{2/3+ε})` inputs in all.
 
 ### 3.3. Paying at the generator, second orbit higher
 
@@ -177,20 +195,32 @@ The remaining case has `N′≫N³` and therefore `t′≫n t³`. By (4),
          k′ ≤ 2n W² w′J′/t′ ≪ w/(J F³ w′J′).                      (6)
 ```
 
-For fixed w there are `O(w log(2w))` possible triples `J,F,k′` by summing `J k′≪w/F³`. For each such choice there are `O_ε(w² X^ε)` possibilities for n:
+For fixed w there are `O(w log(2w))` possible triples `J,F,k′` by summing `J k′≪w/F³`. For each such choice there are `O_ε(w X^ε)` possibilities for n:
 
 * If `k≤k′`, then `2√n w≤a+c=kF≪w`, giving `n≪1`.
-* Otherwise `k≥4n` by (4), so the smaller a of the paid pair satisfies `a≤2n w²/(kF)≤w²/(2F)`. We have `n | a(a−F k′)`, since `a(a+c)=a²+n w²`. This multiple is nonzero: `a=F k′` forces `F=1` by `(a,F)=1`, and then `4n|c=k−k′`; coprimality forces a to be a square, impossible for `k′≡3 (4)`. Thus for each a there are only divisor-many choices for n, as `|a(a−Fk′)|≪w⁴`.
+* Otherwise put `s=(k−k′)/(4n)≥1` by (4), and take `a≤c`. Then `a s≤w²/(2F)` from `a+c=kF`. Also
+
+  ```
+        n(4F s a−w²)=a(a−F k′).
+  ```
+
+  Neither a nor c equals `F k′`: if e.g. `a=F k′`, then `F=1` by `(a,F)=1`, and `4n|c=k−k′`; coprimality forces a to be a square, impossible for `k′≡3 (4)`. Thus when `a≤w` there are only divisor-many n per a. Otherwise `s≤w` and
+
+  ```
+        4F s a−w² | w²(w²−4F²s k′)
+  ```
+
+  by multiplying the previous identity by `(4Fs)²`. The right side cannot vanish: `w²=4F²s k′` gives `a=4nFs` by cancellation and hence `c=F k′`. So each such s leaves only divisor-many a, each fixing n.
 
 Once these letters are fixed, `ac=n w²` leaves only `O_ε(X^ε)` choices and p follows from (2).
 
-**Finish.** Work in `(X/2,X]`. In §3.1, w is at least a constant times `X^{1/5}`. In any case all paid tuples with `w≫X^{1/5}` cost
+**Finish.** All paid tuples with `w>X^{1/4}` cost
 
 ```
-    ≪_ε X^ε Σ_{w≫X^{1/5}} Σ_{n≤X/w²} X/(n w²)  ≪_ε X^{4/5+2ε},
+    ≪_ε X^ε Σ_{w>X^{1/4}} Σ_{n≤X/w²} X/(n w²)  ≪_ε X^{3/4+2ε},
 ```
 
-using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by `J≤X/(n w²)`. For `w≤X^{1/5}` the bound in §3.3 summed over w is `O_ε(X^{4/5+3ε})`; §3.2 is smaller. Adjust ε and sum dyadic intervals. This proves the theorem.
+using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by `J≤X/(n w²)`. For `w≤X^{1/4}` the bound in §3.3 summed over w is `O_ε(X^{3/4+3ε})`; §3.2 is smaller. Adjust ε. This proves the theorem.
 
 ## 4. Checks, screens and scope
 
