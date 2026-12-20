@@ -4,7 +4,7 @@ Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign f
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
-Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2. Separately, a shallow common pair can pay via RAW §14 while missing HINGE2 A's divisor test (end of §10).
+Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2. Separately, a shallow common pair can pay on (★) via RAW §14 while missing HINGE2 A's divisor test (end of §10).
 
 Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase, but this entire unit-label criterion already misses 2521. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
 
@@ -29,7 +29,7 @@ STATUS delta: none
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
 | F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The additional RAW example has marks at eight but `p+e+u=4eu`. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
-| F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. |
+| F4 restricted zeros | The §10 RAW output lies on (★), so its hypotheses cannot hold at the listed (★) zeros in the prime domain, e.g. 5569 (`FRONTIER.md` §§2.1,4). The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. No universal restricted-line claim. |
 
 ## 1. Comparison with one missing column
 
@@ -297,7 +297,7 @@ Indeed `b=a−Fu b′` and `p=u(H−1)b′²−e b²` give a doubled-budget laun
 
     x=eu(F/2)a b′,    U=e a²,    V=u b′²,     4x−p=U+V,    UV|x².
 
-The half-factors in (2) give `(U,V)=1`. Also `(ab′,F)=1` by primitivity, so `UV/gcd(UV,x)=ab′`. Thus the price in RAW is `euF/2>p/4`; its quotient `(U+V)/(4x−p)` is one and its stripped labels are e,u. RAW gives `2euF=p+e+u`, paying with denominators `euF/2, peF/2, puF/2`.
+The half-factors in (2) give `(U,V)=1`. Also `(ab′,F)=1` by primitivity, so `UV/gcd(UV,x)=ab′`. Thus the price in RAW is `euF/2>p/4`; its quotient `(U+V)/(4x−p)` is one and its stripped labels are e,u. RAW gives `2euF=p+e+u`, paying with denominators `euF/2, peF/2, puF/2`. This is exactly a (★) certificate with parameters `e,u,F/2`, so this test cannot work on the known zeros of that line.
 
 For a control at `p=4328641≡121 mod 840`, use
 
