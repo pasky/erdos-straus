@@ -51,12 +51,20 @@ def exits(p):
             x, rem = divmod(p+4*G*r*r, k)
             assert not rem and (x+1)%(4*G) == 0 and 0 < 2*r < min(x, k)
             by_root[G, k, r].add(w)
+    fixed = []
     for (G, k, r), lifts in by_root.items():
         N = (p+k)//(4*G)
+        prime_power = sum(len(divisors(j)) == 2 for j in divisors(k)) == 1
         for w in lifts:
             assert N%w == 0 and N//w in lifts and w*w != N
+            edge = ((p+4*G*w*w)//k, k, w)
+            mark = crt_turn(p, G, edge, 1) == edge
+            assert mark == (prime_power and w//k == (N//w)//k)
+            if mark and w*w < N:
+                fixed.append((k, G, w, N//w))
         if k*k > p:
             assert len(lifts) == 2 and r in lifts
+    print('  CRT K-fixed pairs (k,G,W,V)', sorted(fixed))
     return charges
 
 
@@ -174,9 +182,9 @@ def panel(p):
             odd.append((t, size))
             charge.add(sf((t+1)//4))
             chamber |= sf_row
+    print('p', p, 'odd rows (x,size)', odd)
     E = exits(p)
     assert E == Counter(x[3] for x in states(p) if x[0] == 0 for _ in range(2))
-    print('p', p, 'odd rows (x,size)', odd)
     print('  nonexit centred lifts', initial, 'outside after K', lost)
     print('  G sources', sorted(charge), 'any in odd rows', sorted(chamber))
     print('  G exits', sorted(E), 'source overlap', sorted(charge & E.keys()),
