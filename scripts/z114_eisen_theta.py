@@ -148,7 +148,27 @@ def first_small(p):
     raise ValueError('no small witness')
 
 
+def separation():
+    # Floor lower bound for scale * N^(-8/5), exact integer fifth powers.
+    scale = 10**9
+    s = 0
+    for k in range(2, 401):
+        for j in range(1, 401):
+            v = scale**5 // (j*(2*k-1)+1)**8
+            a, b = 0, scale
+            while b-a > 1:
+                t = (a+b)//2
+                if t**5 <= v:
+                    a = t
+                else:
+                    b = t
+            s += a
+    print('IFS lower bound', s, '/', scale)
+    assert s > scale
+
+
 def main():
+    separation()
     print('level : ordered 4-II, 8-II tuples and positive pairs ; winding gcd, max, ±1 seen on basis')
     for p in (11, 17, 41, 73, 105, 131, 193, 241, 409, 577, 625, 1201, 2521, 3361, 4545, 5569, 9601):
         extra = ()

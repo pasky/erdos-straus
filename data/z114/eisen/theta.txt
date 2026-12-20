@@ -1,3 +1,4 @@
+IFS lower bound 1010576549 / 1000000000
 level : ordered 4-II, 8-II tuples and positive pairs ; winding gcd, max, ±1 seen on basis
 11 : 5 0 6 ;
 17 : 4 0 4 ; 1 4 True
