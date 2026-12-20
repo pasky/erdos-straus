@@ -52,6 +52,14 @@ if __name__ == '__main__':
                     neven += 1
                     w = u * z - 1
                     assert (jacobi(n, w) == -1) == bool(tags), (n, x, y, z)   # Lemma W+ (b), all odd f
+                    # shift form of J+: r = u, f = w | n + r, f == -1 (mod r)
+                    if u % 4 in (0, 3):
+                        rule = True
+                    elif u % 4 == 1:
+                        rule = (w % 4 == 3)
+                    else:
+                        rule = (w % (4 * u)) in ((4 * u - 1) % (4 * u), (3 * u - 1) % (4 * u))
+                    assert rule == bool(tags), (n, x, y, z, u)
             if sq:
                 assert not tags, (n, x, y, z)                                 # T1
         if not sq and not any_es:

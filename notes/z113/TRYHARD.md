@@ -283,6 +283,13 @@ and numerator 4 is the sign (n/f) = −1; for numerator 8 the lift is from modul
 for x ≡ 2 (4) (already (ℤ/16)^× for x = 2), not of exponent two, so the line 8 ∣ z is not cut out by quadratic symbols.
 It is also where T1 lives: at a square the sign is always +1.
 
+*Shift form of J⁺* (asserted on the same 732 589 pairs by `scripts/z113_tryhard_wplus.py`): ES(n) holds if for some
+r ≥ 1 the integer n + r has an odd
+divisor f ≡ −1 (mod r) such that: nothing more if r ≡ 0 or 3 (mod 4); f ≡ 3 (mod 4) if r ≡ 1 (mod 4); f ≡ −1 or 3r − 1
+(mod 4r) if r ≡ 2 (mod 4).  Compared with the profile L_r of `Z59_CONV2.md` Lemma 1(iv) (modulus r if 4 ∣ r, else 4r)
+this doubles the admissible classes for r ≡ 2, 3 (mod 4); the new class for r ≡ 2 (4) is the Type I one.  Examples:
+n + 3 has an odd divisor ≡ 2 (mod 3); n + 7 has an odd divisor ≡ 6 (mod 7); n + 2 has a divisor ≡ 5 or 7 (mod 8).
+
 **Corollary 2 (the same criterion without symbols).**  Put ρ = x and t = z, so w = ρt − 1.  Then: *if there are an
 even ρ ≥ 2 and t ≥ 1 with (ρt − 1) ∣ (n + ρ), and not (ρ ≡ 2 (mod 4) and t ≡ 1 or 2 (mod 4)), then ES(n).*  Of the eight
 classes of (ρ mod 4 ∈ {0, 2}, t mod 4) six are good; the trivial pairs (ρ,t) = (2,1) (w = 1) and (u+1, 1), u ≡ 1 (4)
