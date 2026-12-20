@@ -40,8 +40,8 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
 | K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/w) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
 
-Only K11 names where 4 enters (as a quadratic sign on a numerator-free point set), and it forces nothing; all end at "one divisor of one integer in a class whose modulus is part of the
-solution" (B2), as STATUS §0 says.
+Only K11 names where 4 enters (as a quadratic sign on a numerator-free point set), and it forces nothing.  All routes
+end at "one divisor of one integer in a class whose modulus is part of the solution" (B2), as STATUS §0 says.
 
 ## 2. Normal forms used (PROVED, elementary; CERTIFIED finite check)
 
@@ -57,17 +57,18 @@ pc + a + b = 4abcd, and gcd(a,c) = 1 forces pairwise coprimality (gcd(a,b) ∣ p
 p(a+b) + c = 4abcd, b(4acd − p) = pa + c; rename a ↔ c.  ∎  Each solution gives exactly two triples (a,c,Q) (swap a ↔ b);
 for Type I the mirrored triple can have c ≈ p²/4.
 
-Consequences (all classical in substance): (i) for p ≡ 1 (mod 4ac) the two classes coincide; (ii) every Q in NF1 has
-(p/Q) = −1 (Lemma CT), because (−ac/Q) = −1 for Q ≡ −1 (4ac); (iii) (★) (c = 1) reads: *for some Q ≡ 3 (mod 4), the least
-positive residue of −p mod Q divides (Q+1)/4*.
+Consequences (all classical in substance): (i) for p ≡ 1 (mod 4ac) the two classes coincide; (ii) every Type II
+divisor Q in NF1 has (p/Q) = −1 (cf. Lemma CT), because (p/Q) = (−ac/Q) = −1 for Q ≡ −1 (4ac); (iii) (★) (c = 1) reads:
+*for some Q ≡ 3 (mod 4), the least positive residue of −p mod Q divides (Q+1)/4*.
 
 **NF2 (inverse-pair form).**  ES-II(p) ⟺ there are integers r, r′ > 0 with r r′ = 1 + kp such that, with
 g = gcd(r+1, r′+1), one has 4k ∣ g².  ((★) is the case k = g, 4 ∣ g.)
 
 *Proof.*  (4acd − 1)(4bcd − 1) = 4c²d·p + 1; put r = 4acd − 1, r′ = 4bcd − 1: g = 4cd, k = 4c²d = g²/(4d).  Conversely
 write r + 1 = ga′, r′ + 1 = gb′ (gcd(a′,b′) = 1); then g(ga′b′ − a′ − b′) = kp.  If p ∣ g then 4k ∣ g² fails by size
-(it reads 4(ga′b′ − a′ − b′) ∣ pg, impossible whether or not p ∣ a′ + b′), so p ∤ g, g ∣ k, c := k/g ≥ 1, and 4k ∣ g² is 4c ∣ g; with d := g/4c,
-pc + a′ + b′ = 4a′b′cd.  ∎  Equivalently: for coprime a, b let g be the least positive residue of a⁻¹ + b⁻¹ mod p and
+(it reads 4(ga′b′ − a′ − b′) ∣ pg, impossible whether or not p ∣ a′ + b′), so p ∤ g, g ∣ k, c := k/g ≥ 1, and 4k ∣ g² is
+4c ∣ g; with d := g/4c, pc + a′ + b′ = 4a′b′cd.  ∎  Equivalently: for coprime a, b let g be the least positive residue of
+a⁻¹ + b⁻¹ mod p and
 c = (gab − a − b)/p; ES-II(p) ⟺ 4c ∣ g for some (a, b) (allowing the lifts g + jp).  The p − 1 units r thus index a
 "numerator-free universe" pc + a + b = g·ab, in which g/c, when integral, is the numerator solved; r ↔ r̄ has no fixed
 point there, so no parity information (cf. K6).
@@ -129,7 +130,8 @@ has ℓ ≡ (uv/ℓ) (mod n) (rank of apparition of the Lehmer pair √u ± √v
 1469 prime factors, n ≤ 20, u, v ≤ 13, in `scripts/z113_tryhard_checks.py`).  With (u,v) = (A², pB²) the primes
 ℓ ∣ Λ_n with (ℓ/p) = −1 are ≡ −1 (mod n): exactly the kind of prime ES needs, with the modulus n at our disposal.
 Moreover Λ_r(A², pB²) ≡ (p/r) (mod r) for an odd prime r ∤ B, so for r = q there *is* a forced prime ℓ ≡ −1 (mod q),
-(ℓ/p) = −1 (e.g. ℓ = 4987 for p = 87481, q = 29, A = B = 1; Λ_q(1,p) ≡ −1 (mod q) checked at 2521, 3361, 66529, 87481).
+(ℓ/p) = −1 (the 2-part of Λ_q(1,p) is 2^{q−1} ≡ 1 mod q; e.g. ℓ = 4987 for p = 87481, q = 29, A = B = 1; Λ_q(1,p) ≡ −1
+(mod q) checked at 2521, 3361, 66529, 87481).
 
 *Kill.*  (i) Degree: Λ_n has degree φ(n)/2 in (u,v); the ES numbers are Λ₄(a, pc)/2 = pc + a (degree 1) and, for
 Type I, p² + 4c²d (degree 2).  Degree 1 occurs only for n ∈ {3,4,6} (3u+v, u+v, u+3v), where the statement is the
@@ -145,7 +147,7 @@ By-product (Assessment): this is a clean reason why Mordell's exponent-two argum
 If 2t/π′ = 1/α + 1/β in an imaginary quadratic field with N(π′) = pt², then 4/p = 1/Nα + 1/Nβ + Tr(αβ̄)/(NαNβ), a
 three-term ES solution when Tr(αβ̄) ∣ NαNβ.  Solving (2α − π)(2β − π) = π² gives α = (π + δ)/2, β = πα/δ and the identity
 collapses to 4x − p = Nδ + Tr(πδ̄) with both summands dividing px: the pivot identity m = d₁ + d₂.  No constraint is
-gained from the field (any solution arises in ℚ(√(t² − 4pn))).
+gained from the field (every pair (d₁, d₂) arises this way in a suitable quadratic field).
 
 ### K4. Forced factorisations from the idoneal form.  DEAD (tied modulus too large).
 840 is idoneal, so the primes of 𝔐 are exactly the primes p = x² + 840y².  Then
@@ -157,8 +159,9 @@ product are the usual lottery.  The forced facts from positive definite forms in
 (p − ny² = x²) and give signed solutions only; for indefinite forms see K7.
 
 ### K5. Profinite avoiders.  DEAD.  Rediscovery (FRONTIER §3 B1, "profinite point x_q = r").
-ES ⟺ no prime lies in the closed set 𝒞 ⊂ Ẑ^× of units in no class −m, −1/m (mod 4ab), m ∣ a + b.  If 𝒞 were the set of
-squares, ES would follow.  It is not.  Take u = (r at 11, 1 at every other prime).  A class contains u iff 11^f ∥ ab
+ES ⟺ no prime lies (away from its own component) in the closed set 𝒞 ⊂ Ẑ^× of units in no class −m, −1/m (mod 4ab),
+gcd(a,b) = 1, m ∣ a + b (NF3).  If 𝒞 were the set of squares, ES would follow.  It is not.  Take u = (r at 11, 1 at every
+other prime).  A class contains u iff 11^f ∥ ab
 (f ≥ 1), 4ab/11^f ∣ m + 1 and r ≡ −m or −1/m (mod 11^f); writing a = 11^f a′, m = 4a′bj − 1, mt = 11^f a′ + b this is
 the finite problem a′(4bjt − 11^f) = b + t.  Exhaustive enumeration (`scripts/z113_tryhard_profinite.py 11 4`,
 `data/z113/tryhard/profinite_levels.txt`; CERTIFIED, one engine, levels f ≤ 4 only):
@@ -190,8 +193,8 @@ to p, x² − ny² = −pc is soluble: pc + x² = n y².  This is a forced facto
 (a = x² > 0, gcd(x, c) = 1), and for the "vertex" solutions |x| < √(p/4n) the size condition Q ≥ 4ac − 1 is compatible
 with Q ∣ ny² (heuristically ≫ √C such triples with c ≤ C).  But Q ∣ n y² with Q ≡ −1 (mod 4x²c) is again a divisor of
 one integer in a tied class: since gcd(Q, 4c) = 1 and 4c·ny² = 4c²p + 4cx² ≡ 4c²p + 1 (mod 4x²c − 1), for d = 1 it is
-exactly "4x²c − 1 divides 4c²p + 1", the Type II equation with a = x² (not machine-checked; two-line algebra).  The square structure of N contributes nothing:
-the forced factors y, n have size ≤ √N and their residues modulo 4x²c are free.
+exactly "4x²c − 1 divides 4c²p + 1", the Type II equation with a = x² (not machine-checked; two-line algebra).  The
+square structure of N contributes nothing: the forced factors y, n have size ≤ √N and their residues modulo 4x²c are free.
 
 ### K8. Pigeonhole on divisor ratios at a smooth pivot.  DEAD.
 Choose the pivot x = B·⌈p/4B⌉ with B smooth; then m = 4x − p < 4B and the ratio set of divisors of B has at most
@@ -280,8 +283,9 @@ It is also where T1 lives: at a square the sign is always +1.
 even ρ ≥ 2 and t ≥ 1 with (ρt − 1) ∣ (n + ρ), and not (ρ ≡ 2 (mod 4) and t ≡ 1 or 2 (mod 4)), then ES(n).*  Of the eight
 classes of (ρ mod 4 ∈ {0, 2}, t mod 4) six are good; the trivial pairs (ρ,t) = (2,1) (w = 1) and (u+1, 1), u ≡ 1 (4)
 an odd divisor of n + 1, sit in the two bad ones, and at a square *every* pair does (Lemma W⁺(c)).  Equivalently, in
-terms of one odd modulus w: ρ is the least positive residue of −n modulo w, and the hypothesis is "ρ is even, ρ ∣ w + 1
-and (−ρ/w) = −1" — compare NF1(iii), where the 4 sits in "ρ ∣ (w+1)/4".  The three-line statement "(i) ∪ (ii) ∪ (iii)
+terms of one odd modulus w: ρ is the least positive residue of −n modulo w (or ρ = w + 1 when w ∣ n + 1, the case
+t = 1), and the hypothesis is "ρ is even, ρ ∣ w + 1 and (−ρ/w) = −1" — compare NF1(iii), where the 4 sits in "ρ ∣ (w+1)/4".
+The three-line statement "(i) ∪ (ii) ∪ (iii)
 is non-empty" is thus: *the character χ_n is not identically +1 on the sparse set W(n) = {odd w : ρ_w(n) even, ρ_w(n) ∣ w + 1}*
 (≍ log²n elements, no multiplicative structure) — a least-nonresidue problem on a set far too thin for Burgess-type
 tools (Assessment).
@@ -310,13 +314,13 @@ Prior campaign form of the parity question: (J)2, `notes/z84/EGYPT_DESCENT.md`.
 ## 4. What the attempts say, read together (Assessment)
 
 A fresh derivation reaches the campaign's B2 from every side, and the reason can be put in three lines.  A solution is a
-triple (a, c, Q) with Q ∣ pc + a and Q ≡ −1 or −p (mod 4ac).  There are exactly three classical sources of *forced*
-divisors of an integer attached to a prescribed prime:
+triple (a, c, Q) with Q ∣ pc + a and Q ≡ −1 or −p (mod 4ac).  The classical sources of *forced* divisors of an integer
+attached to a prescribed prime that were found here are three:
 
 1. **reciprocity** — forces a prime factor in a coset of index two; the class only when φ(modulus) = 2 (K1);
 2. **cyclotomy** (Lucas/Lehmer/Zsigmondy) — forces the class ±1 (mod n), but of a number of degree φ(n)/2 in p (K2);
 3. **norm forms** (p = x² + 840y², p c + x² = ny², …) — force factors of size ≤ √N whose residue modulo the tied modulus
-   4ac ≳ √N is free; for the fields in which a prime of 𝔐 splits they are moreover of residue type or of the wrong sign
+   4ac is free; for the fields in which a prime of 𝔐 splits they are moreover of residue type or of the wrong sign
    (K4, K7).
 
 (1) and (2) meet only at n ∈ {3,4,6} (Mordell's mod-24 argument); (2) and (3) meet only in thin polynomial families.
@@ -326,9 +330,9 @@ will.  Nothing in this paragraph is a theorem about all proofs.
 
 One positive by-product sharpens the statement of the gap (K11, Lemma W⁺): on the numerator-free word set
 S(n) = {xyz − x − y = n} the numerator 4 costs exactly one Jacobi symbol — a divisor w of n + x (x even) in the class
-−1 modulo x is an ES point iff (n/w) = −1.  So the event to be forced is "a divisor of n + x in the class −1 modulo x
-with odd character against n": reciprocity can supply the character (when (x/n) = −1) or the class (when φ(x) ≤ 2), and
-the two requirements are incompatible for the primes of 𝔐, whose nonresidues are ≥ 11.
+−1 modulo x lies on one of three explicit ES lines iff (n/w) = −1.  So an event that would suffice is "a divisor of
+n + x in the class −1 modulo x with odd character against n": reciprocity can supply the character (when (x/n) = −1) or
+the class (when φ(x) ≤ 2), but not both for a prime of 𝔐, where (x/n) = −1 puts a prime ≥ 11 into x.
 
 ## 5. Replay
 
