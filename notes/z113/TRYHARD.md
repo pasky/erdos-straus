@@ -4,10 +4,11 @@
 
 ```
 Result: No proof and no new mechanism.  Eleven first-principles routes to "4/p at a prescribed hard prime" were tried
-        and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated (NF1, NF2 machine-checked)
-        and one elementary lemma (W⁺, §3 K11): on the word set xyz − x − y = n a point with an even letter x lies on
-        one of three explicit ES lines iff the Jacobi symbol (n/(xz−1)) is −1; the tied class mod 4x is 'class −1 mod x
-        plus one sign'.  This forces nothing (B2 with modulus x).
+        and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated (NF1, NF2 machine-checked).
+        One lemma is kept (W⁺, §3 K11): on the word set xyz − x − y = n a point with an even letter x lies on one of
+        three explicit ES lines iff the Jacobi symbol (n/(xz−1)) is −1.  For xz ≡ 0 (mod 4) this is a REDISCOVERY of
+        `Z60_LOPEZ.md` Lemma L (Jacobi form of U_II); the half xz ≡ 2 (mod 4) (Type I, b = 1 line) extends it.
+        It forces nothing (B2 with modulus x).
 Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W⁺); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
@@ -38,7 +39,7 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
 | K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
-| K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/w) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
+| K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺ = `Z60_LOPEZ` Lemma L + its f ≡ 1 (4) half); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/w) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
 
 Only K11 names where 4 enters (as a quadratic sign on a numerator-free point set), and it forces nothing.  All routes
 end at "one divisor of one integer in a class whose modulus is part of the solution" (B2), as STATUS §0 says.
@@ -228,7 +229,7 @@ hypercycle |w|² + p√q·Im w = q²c² (in general λ, τ are in the maximal or
 One orbit against countably many curves of measure zero with polylogarithmically many expected incidences: a
 Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidistribution").  Reading only, Assessment.
 
-### K11. The word set S(n): the numerator 4 is one Jacobi symbol (Lemma W⁺); parity-law search.  NO FORCING; lemma kept.
+### K11. The word set S(n): the numerator 4 is one Jacobi symbol (Lemma W⁺); parity-law search.  NO FORCING; partly a rediscovery.
 Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ words [x, z, y] of continuant n; equivalently
 factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
 "numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and has ≍ log²n points.
@@ -293,10 +294,17 @@ tools (Assessment).
 *What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
 integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it) must still lie in the class
 −1 modulo x, and (x/n) = −1 forces a nonresidue prime q ≥ 11 into x, so the group (ℤ/x)^× is not of exponent two.
-B2 survives with modulus x in place of 4x.  The three lines are known individually to the campaign ((★); a = 1;
-Type I b = 1); the line (i) ∪ (ii) is `Z59_CONV2.md`'s U, with zeros 105 and 4545 among odd non-squares.  Whether the
-Jacobi formulation (b) is recorded elsewhere was not checked (titles only: `BRAINSTORM/y5_even_middle.md`,
-`y4_oneodd_slices.md`); no novelty is claimed.
+B2 survives with modulus x in place of 4x.
+
+*Prior art (found by `git grep` after the fact).*  `Z60_LOPEZ.md` Lemma L already has the "Jacobi form" of the line
+U = (i) ∪ (ii) (there U_II; `Z59_CONV2.md` Lemma 1(iii)): U(n) ≥ 1 ⟺ some f ≡ 3 (mod 4) with (n/f) = −1 has
+(−n mod f) ∣ f + 1, together with the dichotomy "(n/f) = −1 if a letter is divisible by 4, +1 if both are ≡ 2 (mod 4)"
+(their words are xyz − x − z with middle letter y; f is my w).  So rows A, B, C of the table are a rediscovery, credited
+to that note (and to DK Thm 4.5 / HJ_DEEP Prop 2.1 cited there).  What is added here is the other half f = w ≡ 1 (mod 4)
+(rows D₁, D₃): the same symbol decides, and its value −1 is realised by the Type I line (iii).  In f-form:
+*ES(n) holds if some odd f with (n/f) = −1 has r := (−n mod f) dividing f + 1 and (f ≡ 3 (mod 4) or r even).*
+(For f ≡ 1 (4) and r odd the symbol can be −1 on a non-ES point: r ≡ 3 (4), z ≡ 2 (4), y ≡ 2 (4) is type C seen from y.)
+Whether this extension is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.md`) was not checked.
 
 *Census (engine validation, not a new record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁷
 (2 498 419 integers; quick search over w ≤ 599, complete enumeration for the rest): no point on (i) ∪ (ii) exactly at
