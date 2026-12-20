@@ -1,11 +1,11 @@
-"""Finite 8/241 control for COMMON §§10–11. Run from repository root with -B."""
+"""Exact 8/241 controls for COMMON §§10–13. Run from repository root with -B."""
 
 from math import gcd
 
 from z112_hinge2_reflect import prime
 
 
-def main():
+def quotient_test():
     p, h, M = 241, 8, 266490678087616840073216
     r, s, k = 1341839, 3189743, 10581359
     A, C = 345 * s, 276 * r
@@ -28,5 +28,27 @@ def main():
     print('both marks, first determinant at h=8; 4/241:', x, y, z)
 
 
+def norm_boundary():
+    p, h, Q = 241, 8, 7
+    x, y = 5549, 24868
+    M = 18531955304778599634567433296159668273984569344
+    k = Q * x**2 + y**2
+    A, B = Q * x**2, y**2
+    C, D = Q * (x - y)**2, (Q * x + y)**2
+    assert k == 833957231 and prime(k)
+    assert next(t for t in range(2, p) if pow(t, 120, p) == p-1) == Q
+    assert (M & -M) == 2**56
+    assert gcd(A, B) == gcd(C, D) == 1 and gcd(A * B, C * D) == Q
+    assert gcd(p, A * B * C * D * k * (A+B) * (C+D)) == 1
+    assert A + B == k and C + D == (Q+1) * k
+    assert B % Q == D % Q == 2
+    assert (1 + k * pow(p, M + 1, h * A * B)) % (h * A * B) == 0
+    assert (pow(p, M - 1, h * C * D) + k) % (h * C * D) == 0
+    assert 8 * A * B == 2**7 * 7 * (31 * 179 * 6217)**2
+    assert 8 * C * D == 8 * 7 * 3**4 * (19319 * 7079)**2
+    print('norm boundary at h=8: k, A, B, C, D =', k, A, B, C, D)
+
+
 if __name__ == '__main__':
-    main()
+    quotient_test()
+    norm_boundary()

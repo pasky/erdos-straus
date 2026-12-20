@@ -6,13 +6,13 @@ Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a 
 
 Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2.
 
-Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q. A unit label permits payment for four even on the first boundary at deep phase.
+Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase.
 
 Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness).
 
-Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No impossibility for a new prime supply or for ES.
+Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab on §§1–11 (live review; scope and bridge wording clarified afterwards); none yet on §§12–13.
+Review: RCOMMON cross-lab on §§1–13 (live review; scope and bridge wording clarified afterwards), except the final fixed-prime example.
 
 Triage: BARRIER-SCOPED
 
@@ -342,7 +342,7 @@ Both parentheses are divisible by `k/d`. A zero gives `AD=BC` or `AC=BD`, hence 
 
 **What this pays.** In the coincidence case either alignment gives both marks on the same pair. Under the phase and shape conditions of CONTACT §11 this suffices at the given h; in particular compact ratios and unbounded dyadic depth suffice. Coincidence **alone** does not remove a shallow phase. At fixed p, if one label is 1, no shape assumption is needed at unbounded dyadic depth: in the coincidence case (3) bounds the labels, so eventually the order of p modulo `hAB` divides M since it divides `2M`. This already yields the ordinary mark.
 
-With **one label 1**, for prime-power k the non-strict `FG≤Q+1` also suffices at unbounded dyadic depth, now for **four**. Indeed in the unequal case (18) forces `{ab,uv}={1,Q}`, so `P=Q`. Once `v₂(M)≥v₂(Q−1)`, W must be positive at Q (its order there as a residue is at most two, and the order of p divides `2M`). Say `B=1`; the other cases just swap rows or coordinates. Then Q divides A, so `kF≡1 mod Q`. The marks give `Q|p+F` in orientation `μ=p` or `Q|pF+1` in the reverse orientation. But `F|Q+1` and `χ(Q)=−1`, giving the same HJ exit as in §10. In fact at this boundary one only needs that the label opposite the Q-divisible label in one row be 1 **modulo Q**, using that row's sum quotient. The proof does not give a numerator-eight exit on the boundary.
+With **one label 1**, for prime-power k the non-strict `FG≤Q+1` also suffices at unbounded dyadic depth, now for **four**. Indeed in the unequal case (18) forces `{ab,uv}={1,Q}`, so `P=Q`. Once `v₂(M)≥v₂(Q−1)`, W must be positive at Q (its order there as a residue is at most two, and the order of p divides `2M`). Say `B=1`; the other cases just swap rows or coordinates. Then Q divides A, so `kF≡1 mod Q`. The marks give `Q|p+F` in orientation `μ=p` or `Q|pF+1` in the reverse orientation. But `F|Q+1` and `χ(Q)=−1`, giving the same HJ exit as in §10. In fact at this boundary one only needs that the label opposite the Q-divisible label in one row be 1 **modulo Q**, using that row's sum quotient. The proof does not give a numerator-eight exit on the boundary (see §13 for the failure without the extra label condition).
 
 **Scope.** The product in (18) is `FG`, not the product of numerator and denominator of the reduced ratio F/G. Even `F=G` need not give a small product. For aligned anchors and even private powers, `u=v=1` and (18) costs at least `P+1`. Theorem 5 has this square-class agreement but pays enormous quotients; HINGE2 C has `F=G=1` but not square-class agreement, and k there need not be a prime power. The barrier to combining the two inputs has not been overcome.
 
@@ -378,3 +378,14 @@ The sums in (19) are `k,(Q+1)k`. We have `(x,y)=1`, `Q∤y` and `(x−y,Qx+y)=1`
 Raising to either power is an automorphism on the respective unit group. On the overlap `8Q` both require `p≡−1/k` since `M≡0 mod φ(Q)` and M is even. This gives `p≡1 mod 8`. Require also `p≡1` at all odd primes `r<Q`, compatible by `k≡−1` there. Dirichlet gives arbitrarily large primes p in the resulting progression, which we take above the labels and sums. Then `(Q/p)=(p/Q)=(−1/Q)=−1` since `k≡y² mod Q`; all smaller primes are residues. We may increase the dyadic depth of M at fixed p by adding multiples of J, since M was already divisible by its whole dyadic part.
 
 At `l₁` on the first row and `l₂` on the second, `p≡−1/k mod l`, so `p+k` cannot vanish there. If `pk+1` vanished mod `l²` the corresponding mark would force `p^M≡1 mod l²`, impossible since `k^{l−1}≢1 mod l²` and `l∤M`. Thus no original pair pays at k. Finally a common pair over a product dividing Q cannot have product 1 by the character test. At Q, `v₂(ord_Q p)≤1`, so at an even delay a common pair there would require a multiplier dividing `Q+1` congruent to `−p` or `−1/p` modulo Q, excluded by the choice of y. This proves the theorem. ∎
+
+**Sharpness at a prescribed prime (finite witness and elementary period extension).** At `p=241,h=8`, take (19) with
+
+    Q=7, x=5549, y=24868, k=833957231,
+    M=18531955304778599634567433296159668273984569344.
+
+This k is prime and Q is the least nonresidue. Both full marks hold, `F=1,G=8`, and `gcd(AB,CD)=7`. The rows do not coincide. The labels B,D are both 2 modulo Q, not 1. No common pair can use a product dividing 7 since the positive divisors of 8 are not `3 mod 4` and product 1 is excluded. In particular failure is not confined to large Q chosen before the input prime. Here
+
+    8AB=2⁷·7·(31·179·6217)²,      8CD=8·7·3⁴·(19319·7079)².
+
+Every prime-power order of p in these products has dyadic part at most `2^15`, whereas `v₂(M)=56`. We may add multiples of a common period to reach arbitrarily large dyadic depth with p **fixed**. The second test in `scripts/z113_common_transfer.py` (§11 commands, trial division and direct modular powers) checks the finite witness; the powers and labels suffice, not completeness of a search. Thus dropping strictness without another input, even keeping fixed positive ratios, cannot give a transfer uniform in the numerator.
