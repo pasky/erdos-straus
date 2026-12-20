@@ -16,7 +16,8 @@ Label:  Assessment (the kills); PROVED elementary (+ CERTIFIED finite checks) fo
         10⁹); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
-Review: cross-lab public-math review RTRYHARD (D/TRYHARD.review, 17:30–17:42 UTC, pins 1–8): REVISE; all listed corrections
+Review: cross-lab public-math review RTRYHARD (D/TRYHARD.review, 17:30–17:52 UTC): REVISE at pins 1–8, then "substantive
+        fixes pass … no remaining objections to the main statements" at fd5517e8c; all listed corrections
         and prior-art credits applied in this version (§6); its later audit items, if any, are not yet seen.
 Triage: NULL  (fresh-eyes control lane: a lightly primed investigator re-derives B2 from every side tried).
 STATUS delta: none.
@@ -171,9 +172,10 @@ Moreover Λ_r(A², pB²) ≡ (p/r) (mod r) for an odd prime r ∤ B, so for r = 
 
 *Kill.*  (i) Degree: Λ_n has degree φ(n)/2 in (u,v); the ES numbers are Λ₄(a, pc)/2 = pc + a (degree 1) and, for
 Type I, p² + 4c²d (degree 2).  Degree 1 occurs only for n ∈ {3,4,6} (3u+v, u+v, u+3v), where the statement is the
-trivial one.  (ii) For a prime ℓ ∣ Λ_n(A², pB²) the residue of p is −(A/B)² tan²(πk/n) mod a degree-one prime of
-ℚ(ζ_n)⁺; ES needs p ≡ −a/c with 4ac ∣ ℓ + 1, so ℓ must divide the *p-free* integer N(cA²τ_k − aB²): a p-independent
-finite set of primes (for fixed parameters with that norm ≠ 0) — the lottery again.  (iii) When all prime factors of N are ≡
+trivial one.  (ii) For a prime ℓ ∤ 2nuv dividing Λ_n(A², pB²) the residue of p is −(A/B)² tan²(πk/n) mod a degree-one prime
+of ℚ(ζ_n)⁺; ES needs p ≡ −a/c with 4ac ∣ ℓ + 1, so ℓ must divide the numerator of the *p-free* rational norm
+N(cA²τ_k − aB²), τ_k = tan²(πk/n): a p-independent finite set of primes (for fixed parameters with that norm ≠ 0) — the
+lottery again.  (iii) When all prime factors of N are ≡
 ±1 (mod M) and N ≡ +1, the number of
 (−1)-factors is even and may be 0; when N ≡ −1 the divisor is N itself (b = 1).  So the device never forces a new divisor.
 
@@ -228,7 +230,7 @@ proved statement about congruence-only procedures.
 ### K6. Smith/Zagier parity on length-three HJ words.  DEAD.
 For a prime p ≥ 5, S(p) = {(x,y,z) ∈ ℕ³ : xyz − x − y = p} has odd cardinality: x ↔ y is an involution whose only fixed
 point is (1, 1, p+2) (x²z − 2x = p forces x ∣ p, and x = p needs pz = 3; so p = 3 has the extra word (3,3,1), and composite
-n have more, e.g.
+n can have more, e.g.
 (3,3,3) at n = 21).  (★) is the
 existence of a point with 4 ∣ z.  But x ↔ y preserves z, so parity is decided level by level:
 t_z = #{d ∣ zp + 1 : d ≡ −1 (z)} is even for z ≠ p + 2, and no involution moving z is available — the equation is
@@ -269,7 +271,8 @@ route).
 s = (r − 1)/2 (odd).  If an integer N has at least r − 2 prime factors, counted with multiplicity, that are quadratic
 nonresidues mod r, then N has a divisor ≡ −1 (mod r): by EGZ, among 2s − 1 elements of the odd-order group of squares
 (ℤ/r)^{×2} ≅ ℤ/s some s have product 1, and the product of the corresponding s nonresidues is (−1)^s = −1.  The bound
-r − 2 is sharp for r = 7, 11 (exhaustive check in `scripts/z113_tryhard_checks.py`: (3,3,5,5) mod 7 and (2,2,2,2,6,6,6,6)
+r − 2 is sharp for r = 7, 11 (checked at these two moduli only; this is a remark, not a claimed new theorem) (exhaustive
+check in `scripts/z113_tryhard_checks.py`: (3,3,5,5) mod 7 and (2,2,2,2,6,6,6,6)
 mod 11 have no sub-product −1).
 Combined with the shift form of the Jacobi criterion in K11 (for r ≡ 3 (4) no condition modulo 4 is needed): *if
 n ≡ 1 (mod 4) and for some prime r ≡ 3 (4) the odd part of n + r has at least r − 2 prime factors that are nonresidues
@@ -388,10 +391,10 @@ By J⁺ the three-line statement "(i) ∪ (ii) ∪ (iii) is non-empty" follows f
 to it up to the all-odd points on (iii)).  W(n) typically has on the order of log²n elements and no multiplicative structure: a
 least-nonresidue problem on a set far too thin for Burgess-type tools (Assessment).
 
-*What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
-integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it) must still lie in the class
-−1 modulo x, and for n ∈ 𝔐 the condition (x/n) = −1 forces a nonresidue prime q ≥ 11 into x, so the group (ℤ/x)^× is
-not of exponent two.
+*What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point.  Let n ∈ 𝔐 and x be
+even: when (x/n) = −1 the odd integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it)
+must still lie in the class −1 modulo x, and (x/n) = −1 forces a nonresidue prime q ≥ 11 into x, so the group
+(ℤ/x)^× is not of exponent two.
 B2 survives with modulus x in place of 4x.
 
 *History of this section.*  I first found only `Z60_LOPEZ.md` Lemma L (f ≡ 3 mod 4, Type II lines) by `git grep` and
@@ -537,3 +540,6 @@ replays by the reviewer agree with every tabulated count (W⁺ to 5·10⁵; cens
   script header says (qs,t) is forced only if (s/p) = +1, and the explanation of the control is called heuristic; K10
   "principal case only"; NF2 alternate formula with c ≥ 1 and a, b prime to p; K5 off-component formulation; K4 factor
   labels; the WAVES line names r ≡ 3 (mod 4) prime.
+* **Third round (17:52 UTC, pin fd5517e8c: "substantive fixes pass … no remaining objections to the main statements").**
+  Wording caveats applied: "composite n can have more"; the K11 forcing sentence restricted to n ∈ 𝔐 and even x; K2 keeps
+  ℓ ∤ 2nuv and speaks of the numerator of a rational norm; the EGZ sharpness is labelled as checked at r = 7, 11 only.
