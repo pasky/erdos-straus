@@ -213,6 +213,18 @@ r − 1 ∣ E for every prime r ∣ M and r^{j−1} ∣ E for r^j ∥ M, so M �
 N = pc + a, while a forced zero-sum needs a sequence at least as long as the exponent (elementary; Assessment for the
 route).
 
+*What zero-sum theory does force (PROVED, elementary; rel. Erdős–Ginzburg–Ziv).*  Let r ≡ 3 (mod 4) be prime and
+s = (r − 1)/2 (odd).  If an integer N has at least r − 2 prime factors, counted with multiplicity, that are quadratic
+nonresidues mod r, then N has a divisor ≡ −1 (mod r): by EGZ, among 2s − 1 elements of the odd-order group of squares
+(ℤ/r)^{×2} ≅ ℤ/s some s have product 1, and the product of the corresponding s nonresidues is (−1)^s = −1.  The bound
+r − 2 is sharp for r = 7, 11 (exhaustive check in `scripts/z113_tryhard_checks.py`: (3,3,5,5) mod 7 and (2,2,2,2,6,6,6,6) mod 11 have no sub-product −1).
+Combined with the shift form of J⁺ in K11 (for r ≡ 3 (4) no condition modulo 4 is needed): *if for some prime r ≡ 3 (4)
+the odd part of n + r has at least r − 2 prime factors that are nonresidues mod r, then ES(n).*  This is a genuine
+"coset ⟹ class" upgrade, but it does not reach a prescribed n: n + r has about ½ log log n such factors, so r must be
+≲ ½ log log n, and the number of prime factors of the single integer n + r is not forced (N may be prime); forcing
+them by congruences (e.g. 27 ∣ n + 7, since 3³ ≡ −1 mod 7) returns to covering classes (B1).  Related campaign entries
+by title: `BRAINSTORM/z33_target_davenport.md`, `z31_zero_sum.md` (not read).
+
 ### K9. Induction on size.  RESTATEMENT of B1.
 The only map found from solutions at n < p to solutions at p is the classical one: a Type II solution (a,b,c,d) of n
 gives one of p iff p ≡ n (mod 4ab).  Scaled solutions of composite n do not transport (the coefficient of c changes).
@@ -316,11 +328,13 @@ is already in Lemma L through f′ = yz − 1).  So J⁺ is Lemma L(J) with the 
 of leaving Type II: e.g. 4545 has no word with a letter divisible by 4 but has a point on (iii).  Whether this extension
 is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.md`) was not checked.
 
-*Census (engine validation, not a new record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁷
-(2 498 419 integers; quick search over w ≤ 599, complete enumeration for the rest): no point on (i) ∪ (ii) exactly at
-105, 4545 (agreeing with the campaign's U census); no point on (i) ∪ (ii) ∪ (iii) exactly at 105.  Since (i) ∪ (ii) is
-certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up
-to 10¹⁰ (rel. that census).
+*Census (one C engine, exhaustive; an independent replication of the campaign's U census on its range, not a new
+record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁸ (24 995 000 integers; quick search over
+xz ≤ 4000, complete enumeration of S(n) for the 6611 integers it does not settle; `data/z113/tryhard/wplus_census_1e8.txt`):
+no point on (i) ∪ (ii) exactly at 105 and 4545, in agreement with `Z59_CONV2.md`; no point on (i) ∪ (ii) ∪ (iii) exactly
+at 105.  Since (i) ∪ (ii) is certified by the campaign to 10¹⁰, the three-line union (hence J⁺ together with the all-odd
+(iii) points) has no zero other than 105 among odd non-squares n ≡ 1 (4) up to 10¹⁰, relative to that census.
+(A run to 10⁹ was started at 16:56 UTC; its outcome is recorded in D/TRYHARD.done if it finishes.)
 
 *Trap primes (CERTIFIED, exact; `scripts/z113_tryhard_jplus_table.py`, `data/z113/tryhard/jplus_table.txt`).*  Least J⁺
 certificate f, with r and the line it lands on:
@@ -386,5 +400,5 @@ uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    
 uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
-cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 10000000   # census (2 s)
+cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 100000000 4000   # census (75 s)
 ```

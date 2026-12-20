@@ -3,7 +3,7 @@
  * Prints every non-square n <= NMAX with no point on (i),(ii)  [expected: 105, 4545 = zeros of the campaign's U line]
  * and every n with no point on (i),(ii),(iii).  Exhaustive: quick search over small w = xz-1, then for the survivors a
  * complete enumeration of S(n) (x <= y, all divisors of n+x by trial division).
- * build: cc -O2 -o wplus_census scripts/z113_tryhard_wplus_census.c -lm ;  run: ./wplus_census NMAX
+ * build: cc -O2 -o wplus_census scripts/z113_tryhard_wplus_census.c -lm ;  run: ./wplus_census NMAX [B=600]
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,7 +37,7 @@ static int full(ll n) {                         /* complete enumeration, returns
 
 int main(int argc, char **argv) {
     ll NMAX = argc > 1 ? atoll(argv[1]) : 1000000;
-    const ll B = 600;
+    const ll B = argc > 2 ? atoll(argv[2]) : 600;      /* quick-search bound on x*z */
     ll tested = 0, slow = 0;
     for (ll n = 5; n <= NMAX; n += 4) {
         ll r = (ll)floor(sqrt((double)n));

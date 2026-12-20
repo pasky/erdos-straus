@@ -100,6 +100,26 @@ def check_k2():
     return tested
 
 
+def check_egz(r):
+    """EGZ forcing (note K8): every multiset of r-2 quadratic nonresidues mod a prime r == 3 (4) has a sub-multiset
+    with product -1; returns (ok, a multiset of r-3 nonresidues without such a sub-product or None)."""
+    from itertools import combinations_with_replacement, combinations
+
+    def has(ms):
+        for k in range(1, len(ms) + 1):
+            for sub in set(combinations(ms, k)):
+                p = 1
+                for a in sub:
+                    p = p * a % r
+                if p == r - 1:
+                    return True
+        return False
+    qnr = [a for a in range(1, r) if pow(a, (r - 1) // 2, r) == r - 1]
+    ok = all(has(ms) for ms in combinations_with_replacement(qnr, r - 2))
+    bad = next((ms for ms in combinations_with_replacement(qnr, r - 3) if not has(ms)), None) if r > 3 else None
+    return ok, bad
+
+
 if __name__ == '__main__':
     print('K10 identities verified on', check_k10(int(sys.argv[1]) if len(sys.argv) > 1 else 400), 'Type I solutions')
     print('K2 congruence l == (uv/l) mod n verified on', check_k2(), 'prime factors')
@@ -112,3 +132,7 @@ if __name__ == '__main__':
                 small.append((l, legendre(l, p)))
         print('p=%d q=%d: Lambda_q(1,p) mod q = %d (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: %s' % (
             p, q, L % q, small))
+    for r in (3, 7, 11):
+        ok, bad = check_egz(r)
+        print('EGZ forcing mod %d: every multiset of %d nonresidues has a sub-product -1: %s ; sharpness witness of size %d: %s' % (
+            r, r - 2, ok, r - 3, bad))

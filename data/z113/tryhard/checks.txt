@@ -4,3 +4,6 @@ p=2521 q=11: Lambda_q(1,p) mod q = 10 (q-1 means -1); prime factors l == -1 (mod
 p=3361 q=11: Lambda_q(1,p) mod q = 10 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: []
 p=66529 q=13: Lambda_q(1,p) mod q = 12 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: []
 p=87481 q=29: Lambda_q(1,p) mod q = 28 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: [(4987, -1)]
+EGZ forcing mod 3: every multiset of 1 nonresidues has a sub-product -1: True ; sharpness witness of size 0: None
+EGZ forcing mod 7: every multiset of 5 nonresidues has a sub-product -1: True ; sharpness witness of size 4: (3, 3, 5, 5)
+EGZ forcing mod 11: every multiset of 9 nonresidues has a sub-product -1: True ; sharpness witness of size 8: (2, 2, 2, 2, 6, 6, 6, 6)
