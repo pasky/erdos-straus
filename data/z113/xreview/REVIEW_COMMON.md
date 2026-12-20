@@ -179,6 +179,26 @@ CONTACT §11.1, MIRROR §7.1 (self-contained Padé lemma).
 * **Scope.** BARRIER-SCOPED (uniqueness/separation of common pairs at fixed p); no supply. Theorem 11 is the only
   (V)-conditional item and must stay out of unconditional summary lines.
 
+### Pin 10 — `de78a3eccd8d08491e700a6e849636dca6569c1d` (§§17–18, Thms 13–14): ACCEPT-WITH-FIXES (citation precision)
+
+Theorem 13 PROVED rel. Evertse's quantitative Subspace Theorem (Compositio 101, 1996) and the §3 estimates;
+Theorem 14 PROVED rel. Thms 2, 13 and the HINGE2 §5 prime inputs; its C part CONDITIONAL on Dickson (ten forms).
+
+* **Thm 13.** Projective `X=(μda²,−2ds ab,−μsb²)` determines the triple (`ds`, then `eab`, k, then the pair by (4)).
+  Archimedean product of `X₁,X₂,ΣX` is `k^{2+o(1)}`, S-product `≤(ab)^{−3}`, gcd divides `ΣX=nF²u`, so the
+  normalised product is `H(X)^{−4+o(1)}`, saving 1/2 with room. Within a plane: normal of height `≤k₂^{2+o(1)}` forces
+  `k≤k₂^{6+o(1)}`; band covered by `C^{|S|}` cells of ℓ¹-diameter `Z/100`; two solutions in one cell give an integer
+  quadratic in `(a,b)` with coefficients `exp(4Z/100+o(Z))`, impossible unless identical. The `k^{o(1)}` estimates
+  depend only on p (MIRROR §7.1), so uniform in S. Correct.
+* **Thm 14.** One-depth blocks are safe above a Theorem-2 threshold fixed before the primes; in the U∪V block U must
+  be negative, so the negative side is supported on U and Theorem 13 gives `≤C_p^{1+ω(U)}=U^{O(1/w)}` offending
+  triples, each killed by deleting one V; `U^{1−o(1)}` eligible V remain in `(U,(1+ε)U)`. Later blocks (q's; Q; pool
+  primes; k) and the countable union are fine. C modification (`V≡l mod l²`, `l>10pL`, `V/l≡3 (4)`) checked.
+* **Fixes.** (i) Cite the exact Evertse theorem/number used and state that the subspace count is exponential in the
+  number of places while the height threshold depends only on `(n,δ,H(L))` — the reviewer relied on this at
+  statement level and did not re-derive it. (ii) Theorems 3, 4, 14 are one barrier family ("no recycling of the
+  supplied alphabets"); export as one FRONTIER §6 line with Theorem 13 as the reusable statement.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
@@ -189,7 +209,8 @@ CONTACT §11.1, MIRROR §7.1 (self-contained Padé lemma).
   common pair at the same k, hence `k≤4p⁴+1` or residual product `k^{2+o(1)}`: **retires the HINGE2 17:36 lead**);
   Theorem 8 (square-class Gram coincidence `FG≥ab+uv≥max(2√P,Q+1)`); Theorem 10 (exact-sum cofactor bounds
   `√(Q+1)`, `(Q+3)/2`, `Q+2`, sharp); Theorem 11 (uniqueness of the common pair at large k, CONDITIONAL on (V));
-  Theorem 12 (unconditional power separation `r>H₁^{1/(8+η)}` of two common pairs, via Padé + Siegel).
+  Theorem 12 (unconditional power separation `r>H₁^{1/(8+η)}` of two common pairs, via Padé + Siegel); Theorem 13
+  (at most `C_p^{|S|+1}` common pairs with one sign side on S, rel. Evertse's quantitative Subspace Theorem).
 * **Scoped no-gos / constructions (METHOD-CX):** Theorems 3–4 (the HINGE2 supplies' conclusions do not imply a
   recyclable alphabet; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
   provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
