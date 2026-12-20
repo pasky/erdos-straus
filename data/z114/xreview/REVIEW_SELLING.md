@@ -34,6 +34,7 @@ complete there.
 | 102001 singleton `[[2,0,−1],[0,37,−2],[−1,−2,1379]]` | menu {3,…,13,17,19,23,37,43,47,53,83,157,197,353} (= astra R2), 1084 neighbours, price ≤ 3 only self at 37, 83, 83; **0 down-edges** |
 | 712321 singleton `[[38,−1,−2],[−1,56,0],[−2,0,335]]` | 21-prime menu, 1726 neighbours, only self at 19; **0 down-edges** |
 | author's replay block at `2a982b8da` (UBSan C++) | `census.txt` reproduced bit-for-bit |
+| author's full replay block at `8644b776c` (git archive into scratch; UBSan C++, uv Python) | census, screen (exact rational 4/p triples), planes, lifts: all four diffs empty |
 | §2 glue example at 3361 | own re-glue on adj G (v = e₂, D = 917 = 7·131, r = 132), back by adj/p: `[[3,0,−2],[0,29,−88],[−2,−88,307]]`, det 3361, negative, price 2, isometric to `2:3,29,39;1,1,0` ✓ |
 | §3 construction algebra | `constr.py`: 19/19 instances at 5 primes (incl. 102001, 712321, 8813281) have det p, negative pairing, price ≤ k+u+v |
 
