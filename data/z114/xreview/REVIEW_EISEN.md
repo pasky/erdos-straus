@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:16 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -193,9 +193,11 @@ dictionary; at 4545 the minimal odd positive period is exactly 3.
   `data/z114/xreview/REVIEW_EISEN.md`) Non-abelian/theta-winding route at level p. PROVED (rel. classical θ/η/λ identities):
   on Θ=Γ(2)∩Γ₀(p) the winding ν of (θ₃(z)/θ₃(pz))² is onto ℤ with (−1)^ν=χ_p; full Type II ⟺ ν=1 on the cone of loops whose
   f- and inverse-D-conjugate words are letter-positive (signed three-run words already force positivity); at every prime
-  p≡1 (4) such paired-positive based loops exist with ν-semigroup of gcd 1 (acyclic Farey overlay). Not forcing: bounded-
-  class unipotent positivity at ν=1 and actual odd positive ν (=3) both hold at 4545, which has no Type II; the missing
-  step is the minimum ν=1 (B2). Positive-word gradings (q-Burau/MGO, Raney transducer) select five-slice words exactly but
+  p≡1 (4) such paired-positive based loops exist with ν-semigroup of gcd 1 (acyclic Farey overlay) and odd ν ≪ p^{3/10+ε}
+  (cap). Exact LP: Type II ⟺ some holomorphic relative period functional exceeds m/2−1; every real functional pulled back from
+  (X₀(p), cusps) is W₄-even and capped at m/2−1, so level-p real periods/modular symbols cannot certify Type II there. Not
+  forcing: bounded-class unipotent positivity at ν=1 and actual odd positive ν (=3) both hold at 4545, which has no Type II;
+  the missing step is the minimum ν=1 (B2). Not covered: ℓ-adic Eisenstein-ideal or nonlinear functionals. Positive-word gradings (q-Burau/MGO, Raney transducer) select five-slice words exactly but
   degree (64, 162 ≫ 3), critical first-return means (>4 at 409, 5569) and three descents (sinks 938@5569, 84@409) fail."
 * **FRONTIER §4 checklist addition (optional, one clause) [REISEN]:** "for non-abelian/iterated-integral routes, test the
   composite control 4545 (χ≠1, no Type II) and the abelianisation principle: group relations inform an F₂-character only
