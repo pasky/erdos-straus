@@ -34,7 +34,7 @@ ineffective, for B/B′).
   `k≡3 (4)` gives `(q/k)=(q/p)`; at 2, `8|hAB` forces `k≡7 (8)`. `AB≡−B² (k)` gives `χ(AB)=−1`; `4euAB=μ²k²−ν²`
   gives `χ(H)=−1`. For μ=p, `H≤p²` would force `p²≤p²(A−B)²≤F²≤H≤p²`, i.e. `F=p`: excluded.
 * **(5).** `(Fua′−μb)(Fub′−μa)=F²u(Y−μk)+μ²ab=(μ²−H)ab`, independent of the choice n=±ν; reverse signs give
-  `μAA′<…`, i.e. `A<B`. Checked.
+  `μaa′<Fua′b′<μbb′`, i.e. `A<B`. Checked.
 * **§2.** Reviewer re-derivation: `D=(ν²F²−μ²B²)/A=μ²(A+2B)−4HB` (from (4)); `D<ν²F²/A<p²(A+B)²/(4A²B)≤p²/B`
   using `μ²k²>4AB` and `μν=p`; `D−μ²B=F(μ²k−4euFB)≠0` (odd); hence `F≤|D−μ²B|<max(p²/B,p²B)`. Identities
   `ra=μB−nF`, `ua′r=μeb²−nd`, `nμd=ebc+ur²`, the two lines of (6), (7) verified **identically** by sympy on the
@@ -68,6 +68,33 @@ script `RCOMMON-scratch/cells7.py`, all pass); ten exclusions at r≥11, `(R−1
 `0,−1/L` are limits of the old roots, not values. Only V can be negative (5 has `ord₅p≤2` as p≡±1 (5)); `χ(UV)=−1`,
 `χ(g)=1` force a large χ=−1 prime, impossible by (3). Eight-form variant: `W≡1 mod 4hUV` bounds `v₂(ord)` on UV.
 Same existence-form caveat as pin 1 (i).
+
+### Pin 3 — `13a938a6620c2b74883c061af99d1a48075af06b` (§§6–9, Thm 5): ACCEPT-WITH-FIXES (framing)
+
+Theorem 5 PROVED rel. Siegel–Walfisz, BV, Brun–Titchmarsh, QR, linear lower and dimension-2/3 upper sieves (as
+labelled); p fixed throughout, averaging only over auxiliary k and tuple primes (no almost-all-p leakage). Also
+§0/§1/§3 wording fixes from pin 1 adopted (existence-form caveat, "counting the prime 2", rational coefficients).
+
+* **Marks.** On `pk+1=hD₀Z₀` (incl. `q_i^{s_i}`): `W≡1`; on Y: `pk≡1`, `W≡−1` (exact dyadic order `2^{w+1}` from
+  `χ(Y_j)=−1`, `v₂(Y_j−1)=w+1`, `v₂(M)=w`); extra `v^{m−1}` (row 1) and `q^{z(m−1)}` (row 2) by principal-unit lifting
+  from targets that are 1 at precision `s`; the other row needs only precision `s`. Exact failure at `2h`:
+  `1+pkW≡W+pk≡h mod 2h`.
+* **Sums/characters.** `g=−V/U=−V²/P`, `P≡Y/h (k)`, `(Y_j/k)=χ(Y_j)=−1`, `(h/k)=1` (k≡7 (8) at h=8) ⇒ g square;
+  `(q_i/k)=1`; `χ(P)=−1` (`χ(Z₀)=χ(h)χ(D₀)=1`) ⇒ p-unit sums. `v^{m−1}≡g`, `q^z≡v` with g,v,q generators;
+  `gcd(m²−1,k−1)=2` from avoiding the classes of 1 and `v^{−2}` at every `r|N`.
+* **Delay.** `B₀` avoids every `q_i`: `q_j∤q_i−1` inside `(Hλ,2Hλ)`; (14) on `Z₀`; tuple restriction on Y; `J<q_i`.
+  Hence `v_{q_i}(p^{B₀}−1)=s_i` and the lifts at v,q are compatible with odd j.
+* **Analytic.** Lower linear sieve s=4 on `k−1`; BV moduli `DLd≤X^{1/2−7δ+o(1)}` with bounded multiplicity;
+  collision deletion `X^{1−δ/4+o(1)}` against `X/(log X)^{O(1)}`; (14) losses `O(n/H+1/λ)` (r≤√X, BT) and
+  `O(n/log X+∑q_i^{−1}+2^{−w})` (r>√X via `t=Z₀/(ℓr)`; the k-increment of r is `2p∏q_i Y`, `v₂=1`); progression
+  lengths `≥X^{17δ−o(1)}`; Fourier/Hölder cosine bound for the random partition. No gap found.
+* **Fixes (framing):** (i) P is provably too small to contain any common pair at this k: in μ=p, `AB=(p²k²−1)/(4eu)`
+  with `eu=k^{o(1)}`; in μ=1, `H≤p⁴/16` gives `AB≥4(k²−p²)/p⁴` at **any** phase (the note's "μ=1 … deep phase"
+  understates this). So "one identical label + two prime changes" is not proximity to a common pair (≥`k^{1/2−o(1)}`
+  of label mass must come from outside P). Triage METHOD-CX. (ii) Make the bridge paragraph a numbered proposition
+  and retire the HINGE2 17:36 lead: one instance plus the second-exponent congruence gives the common pair
+  `(R₀T₀,SZ)` at the same k; nondegenerate ⇒ `k≤4p⁴+1` (HINGE2 §10, phase-free); degenerate ⇒ a residual pair is
+  itself a common pair (product `k^{2−o(1)}`). (iii) F2: Theorem 5 runs verbatim at `h=8,p=241` (supply only).
 
 **Reviewer assessment after pins 1–2.** Sound, scoped no-go: the HINGE2 supplies' conclusions do not yield a common
 label over their own alphabets. Nothing here supplies a common label; the programme's decisive step (new primes or
