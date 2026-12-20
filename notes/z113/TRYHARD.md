@@ -61,7 +61,12 @@ positive residue of −p mod Q divides (Q+1)/4*.
 g = gcd(r+1, r′+1), one has 4k ∣ g².  ((★) is the case k = g, 4 ∣ g.)
 
 *Proof.*  (4acd − 1)(4bcd − 1) = 4c²d·p + 1; put r = 4acd − 1, r′ = 4bcd − 1: g = 4cd, k = 4c²d = g²/(4d).  Conversely
-write r + 1 = ga′, r′ + 1 = gb′; then g(ga′b′ − a′ − b′) = kp gives g ∣ k, c := k/g, and 4k ∣ g² is 4c ∣ g.  ∎
+write r + 1 = ga′, r′ + 1 = gb′ (gcd(a′,b′) = 1); then g(ga′b′ − a′ − b′) = kp.  If p ∣ g then 4k ∣ g² fails by size
+(it reads 4(ga′b′ − a′ − b′) ∣ pg, impossible whether or not p ∣ a′ + b′), so p ∤ g, g ∣ k, c := k/g ≥ 1, and 4k ∣ g² is 4c ∣ g; with d := g/4c,
+pc + a′ + b′ = 4a′b′cd.  ∎  Equivalently: for coprime a, b let g be the least positive residue of a⁻¹ + b⁻¹ mod p and
+c = (gab − a − b)/p; ES-II(p) ⟺ 4c ∣ g for some (a, b) (allowing the lifts g + jp).  The p − 1 units r thus index a
+"numerator-free universe" pc + a + b = g·ab, in which g/c, when integral, is the numerator solved; r ↔ r̄ has no fixed
+point there, so no parity information (cf. K6).
 
 **NF3 (four-term family).**  For coprime a, b and integers d, e, m ≥ 1 with 4abd = pe + m, e ∣ a + b, m ∣ a + b:
 4/p = e/(abd) + m/(p·abd) is a sum of four unit fractions, and it is an ES triple iff min(e, m) = 1 (e = 1: Type II,
@@ -88,8 +93,9 @@ Output `data/z113/tryhard/nf_check_700.txt` (0 mismatches).  CERTIFIED for that 
 (ℓ/p) = −1, and such ℓ satisfy χ_{−ac}(ℓ) = −1 — the coset of (ℤ/4ac)^× that contains −1.  Does the forced factor reach
 the class?  Same question at a pivot x = (p+m)/4 with (m/p) = −1, modulus m.
 
-*Kill.*  The coset has φ(4ac)/2 classes.  Coset = class iff φ(modulus) = 2, i.e. modulus ∈ {3, 4, 6}; these give only
-p ≢ 1 (mod 12).  For any larger modulus the test "N is ℓ times a square-free product of primes in ker χ that do not
+*Kill.*  The coset has φ(4ac)/2 classes.  Coset = class iff φ(modulus) = 2, i.e. modulus 4 in NF1 or pivot modulus 3;
+these give exactly Mordell's first step p ≢ 1 (mod 24) (p ≡ 3 (4), p ≡ 5 (8), p ≡ 2 (3)), and there the "forcing" is a
+congruence on N itself.  For any larger modulus the test "N is ℓ times a square-free product of primes in ker χ that do not
 generate −ℓ^{−1}" (in particular N = ℓ prime) defeats every argument that sees only residues of prime factors up to
 the character.  *The forced statement can only be "the forced factor is itself ≡ −1", which is an exhibition of the
 divisor (B2).*  Numerics (`scripts/z113_tryhard_qlines.py 2000000`, `data/z113/tryhard/qlines_2e6.txt`, EVIDENCE):
@@ -98,6 +104,13 @@ divisor (B2).*  Numerics (`scripts/z113_tryhard_qlines.py 2000000`, `data/z113/t
   1186 of the 4519 hard primes in (10³, 2·10⁶);
 * all lines (qs, t), (s, qt) with st ≤ W: 400 misses (W = 2), 78 (W = 6), 30 (W = 12), 10 (W = 30; the last is 1 683 049).
   Misses do not thin out at small height only: this is a lottery with favourable odds, not a forcing.
+* Control (`scripts/z113_tryhard_control.py 2000000`, `data/z113/tryhard/control_2e6.txt`): on the same 4519 primes the
+  two forced lines hit at 3333 (73.8 %), the two unforced lines (s,1), (1,s) with s the least residue prime > q at 1218
+  (27.0 %); only 542 (12.0 %) of the forced hits are "the forced prime itself lies in the class".  So the Jacobi forcing
+  is worth a large constant factor (it removes the event "no nonresidue factor at all") and nothing more.
+* Typical failures of a forced line: N has few prime factors, or all odd prime factors of N lie in a second index-two
+  subgroup (e.g. are ≡ 1 mod 4).  Stacking further real characters does not help: reciprocity sees only (ℤ/4ac)^× modulo
+  squares, and only through the residue of N itself.
 * F2: the argument never uses the numerator; with 8 in place of 4 it "proves" 8/131 and 8/241.
 
 Prior campaign form: FRONTIER §4 item 9 ("class, not parity"), `CLASS_FORCING`, (J)106 (least-nonresidue roots).
@@ -181,6 +194,16 @@ Choose the pivot x = B·⌈p/4B⌉ with B smooth; then m = 4x − p < 4B and the
 τ(B²) = B^{o(1)} elements in (ℤ/m)^×, against φ(m) ≈ B.  A hit needs m ≪ τ(B²), i.e. p ≡ −m (mod 4B) for a small m: a
 congruence family (B1).  Also every prime ℓ < q of B is a residue of p, hence of m, so the ratios stay in the kernel of the
 Jacobi symbol and cannot reach −1 without a nonresidue factor (T1).
+
+*Zero-sum variant.*  With exponents in {−1, 0, 1} a pivot with k known prime factors has at most 3^k ratios, so a
+guaranteed hit needs k ≥ log₃ φ(m); for small pivots m ≤ (log p)^c the smooth parts of the consecutive integers
+(p+m)/4 are known from p modulo the primes ≤ m, and one can force about log m / log log m of them — short by the factor
+log log m, and in any case a statement about p modulo lcm(1..m), i.e. a covering system (B1, `Z55_HCF.md`).  Davenport-
+constant forcing for moduli M = 4ac with small Carmichael exponent λ(M) fails for the same reason: λ(M) ∣ E forces
+r − 1 ∣ E for every prime r ∣ M and r^{j−1} ∣ E for r^j ∥ M, so M ≤ E·(E+1)^{τ(E)}; hence M ≥ p^θ needs
+τ(E)·log(E+1) ≫ log p, i.e. E ≥ (log p)^{c log log log p}, far above the maximal number log₂ N of prime factors of
+N = pc + a, while a forced zero-sum needs a sequence at least as long as the exponent (elementary; Assessment for the
+route).
 
 ### K9. Induction on size.  RESTATEMENT of B1.
 The only map found from solutions at n < p to solutions at p is the classical one: a Type II solution (a,b,c,d) of n
