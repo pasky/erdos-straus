@@ -96,6 +96,15 @@ labelled); p fixed throughout, averaging only over auxiliary k and tuple primes 
   `(R₀T₀,SZ)` at the same k; nondegenerate ⇒ `k≤4p⁴+1` (HINGE2 §10, phase-free); degenerate ⇒ a residual pair is
   itself a common pair (product `k^{2−o(1)}`). (iii) F2: Theorem 5 runs verbatim at `h=8,p=241` (supply only).
 
+### Pin 4 — `00968b934c895c349232b9eba018f670f11709e4` (§0, §6 Proposition 6): ACCEPT
+
+Framing fixes of pin 3 adopted (§0 Result 2 now states P is provably too small; F2 row "numerator-blind supply
+only"). Proposition 6 (PROVED rel. HINGE2 §10, MIRROR §7.1, CONTACT §11.1): one instance plus a second congruence (9)
+with `gcd(m−n,k−1)=2` gives `T₀/Z≡±1`, opposite sign on `R₀/S`, hence the common pair `(R₀T₀,SZ)` (primitive as
+divisors of coprime A,B; marks by divisibility); nontrivial ⇒ `k≤4p⁴+1` (phase-free); trivial ⇒ the other residual
+pair is the common pair; at `k→∞` the common pair needs product `k^{2+o(1)}` in either orientation, phase-free. This
+**retires the HINGE2 17:36 two-exponent bridge** for k chosen after fixed residuals (Assessment: correct).
+
 **Reviewer assessment after pins 1–2.** Sound, scoped no-go: the HINGE2 supplies' conclusions do not yield a common
 label over their own alphabets. Nothing here supplies a common label; the programme's decisive step (new primes or
 smaller k) is untouched. Proposed triage BARRIER-SCOPED (one FRONTIER §6 line), Theorem 1 as the reusable lemma.
