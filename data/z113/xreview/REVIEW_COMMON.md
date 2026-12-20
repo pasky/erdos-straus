@@ -137,6 +137,24 @@ true but loose). No common pair over 7 (multiplier would divide 8 and be ≡3 (4
 conclusion — the non-strict boundary `FG=Q+1` admits no numerator-uniform transfer without an extra input (e.g. the
 unit-label-mod-Q condition), even at a fixed prime and deep phase — is correct (finite witness + period extension).
 
+### Pin 8 — `afe03d29c5fa6bcbc51857ff4fba69cec8d1a3f4` (§14, Thm 10; §0 framing): ACCEPT-WITH-FIXES (wording)
+
+§0 now states the domain, a split triage line and a contentful F4 row (reviewer 17:01 pass adopted). Theorem 10
+PROVED (elementary lower bounds; sharpness rel. prime ideal theorem in ray classes and Dirichlet, p chosen last;
+finite 8/241 witnesses elementary).
+
+* **Lower bounds.** `d|c` by putting L in the `k/d` part; `d²=ab i²+uv j²` gives `c≥√(Q+1)`. Coordinatewise agreement
+  makes u,v squares, `χ(ab)=−1`, `(d−J)(d+J)=ab i²`. Aligned parity: both factors even; the one divisible by the odd
+  nonresidue prime `q≥Q` is `≥2q`, so `d≥Q+2` (fix: the note's "sum ≥2Q+2" needs this sentence). Crossed parity:
+  `a≡b≡3 (4)`, `ab≥3Q`; odd factors give `d≥(Q+3)/2`, and even factors (i even) give `d≥Q+1` (fix: the note only
+  treats odd factors).
+* **Constructions.** Sum identities `(Q+2)(b²+2Qm²)` and `((Q+3)/2)((b²+3Qm²)/2)` verified; dyadic valuations and
+  `k≡7 (8)` from `b≡m≡1 (8)`; `(−k/Q)=−1` in both columns; `ℤ[√−3Q]` maximal with 2 ramified, `(α)/𝔭` device fine.
+* **Replay.** Both 8/241 rows independently (`RCOMMON-scratch/ex241d.py, ex241e.py`): L prime, exact sums, primitive,
+  `P=14` resp. `56`, both marks, `v₂(M)=58` resp. `56`, no own ordinary mark; c=3 row has only product-square
+  agreement, c=9 row coordinatewise. Brute force over **all** coprime pairs with product dividing 14 or 56, every
+  multiplier dividing the sum, both orientations, even delay: no common pair. Pinned script passes.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
