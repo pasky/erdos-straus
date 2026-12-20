@@ -137,6 +137,25 @@ true but loose). No common pair over 7 (multiplier would divide 8 and be ≡3 (4
 conclusion — the non-strict boundary `FG=Q+1` admits no numerator-uniform transfer without an extra input (e.g. the
 unit-label-mod-Q condition), even at a fixed prime and deep phase — is correct (finite witness + period extension).
 
-**Reviewer assessment after pins 1–2.** Sound, scoped no-go: the HINGE2 supplies' conclusions do not yield a common
-label over their own alphabets. Nothing here supplies a common label; the programme's decisive step (new primes or
-smaller k) is untouched. Proposed triage BARRIER-SCOPED (one FRONTIER §6 line), Theorem 1 as the reusable lemma.
+## Overall assessment (draft, to be finalised at the author's final SHA)
+
+* **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
+  decisive step is untouched. The note says so in §0 and in each section.
+* **What is new and reusable (BARRIER-SCOPED):** Theorem 1 (phase-free polynomial comparability `max<4p⁷min³` of the
+  four sign factors of any common pair, so one empty sign column forces all label primes `<4p⁷`); Theorem 2
+  (Subspace finiteness with one sign side on a fixed S); Proposition 6 (the HINGE2 two-exponent bridge produces a
+  common pair at the same k, hence `k≤4p⁴+1` or residual product `k^{2+o(1)}`: **retires the HINGE2 17:36 lead**);
+  Theorem 8 (square-class Gram coincidence `FG≥ab+uv≥max(2√P,Q+1)`).
+* **Scoped no-gos / constructions (METHOD-CX):** Theorems 3–4 (the HINGE2 supplies' conclusions do not imply a
+  recyclable alphabet; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
+  provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
+  output is itself an HJ certificate) with the 8/241 controls; Theorem 9 and the 8/241 boundary witness (sharpness;
+  no numerator-uniform transfer at the non-strict boundary).
+* **Screens.** F2 respected throughout: every supply runs at 8/241 and is labelled supply-only; the only payments
+  (Thms 7, 8-boundary) go through the numerator-four HJ/Thm 4.5 step and are shown not to pay eight at 241.
+  Quantifier order explicit (k after factors in HINGE2; p last in Thm 9). No almost-all-p leakage (Thm 5 averages
+  only auxiliary k at fixed p). No conditional input silently unconditional: Dickson (Thm 4, §11 family) labelled;
+  no truncated Vojta, Kummer ERH or openai family-385 used.
+* **Proposed export:** one FRONTIER §6 line (merge with the z112 HINGE2 METHOD-CX line: "common label at a prescribed
+  prime: HINGE2 supplies cannot be recycled; bridge retired; Thm 1 comparability; FG≥Q+1 coincidence, sharp at
+  8/241"), WAVES line; STATUS delta none.
