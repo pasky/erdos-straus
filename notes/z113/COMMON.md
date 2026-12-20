@@ -2,7 +2,7 @@
 
 Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and infinitely many HINGE2 B, B′, B″, one-defect E and **Theorem 5 below** supplies can use **one joint set of primes** from which no common pair can be made, even using their multiplier primes and **all** primes common to the two mark integers. Even with unrestricted new primes the selected k have no common pair at k or at moderately sized near-multiples (§19, last corollary). C's labels can join the set under Dickson in its prime domain. There are at most `C_p^{|S|+1}` common pairs supported on a prescribed set S on **one sign side only**, independently of the sizes of those primes (Theorem 13). Through multiplier Z there are at most `exp(O_p(√log(2Z)))` triples even without fixing any prime support or phase (Lemma 16, retaining the nondegenerate conic).
 
-Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
+Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6). The nondegenerate prime-k two-exponent bridge fails outright at deep phase at 241 and 5569.
 
 Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2. Separately, a shallow common pair can pay on (★) via RAW §14 while missing HINGE2 A's divisor test (end of §10).
 
@@ -14,7 +14,7 @@ Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The same script and an independent reviewer replay check the additional RAW example at 4328641. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
+Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The same script and an independent reviewer replay check the additional RAW example at 4328641. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. The deep-bridge misses in §6 are CERTIFIED by `deep_bridge()` (Python trial division and exhaustive bounded search). No search-completeness claim beyond the stated cases.
 
 Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16, the RAW transfer and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`).
 
@@ -29,7 +29,7 @@ STATUS delta: none
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
 | F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The additional RAW example has marks at eight but `p+e+u=4eu`. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
-| F4 restricted zeros | The §10 RAW output lies on (★), so its hypotheses cannot hold at the listed (★) zeros in the prime domain, e.g. 5569 (`FRONTIER.md` §§2.1,4). The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. No universal restricted-line claim. |
+| F4 restricted zeros | The §10 RAW output lies on (★), so its hypotheses cannot hold at the listed (★) zeros in the prime domain, e.g. 5569 (`FRONTIER.md` §§2.1,4). The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. The deep prime-k bridge with both residual pairs nontrivial fails at 5569 even allowing new primes. No universal restricted-line claim. |
 
 ## 1. Comparison with one missing column
 
@@ -171,7 +171,17 @@ The sole nonintegral factor T has one denominator prime; `T/Z≡1` and `R/S≡�
 
 Indeed division forces `T₀/Z=±1 mod k` and `R₀/S` has the opposite sign. Thus `k|R₀T₀+SZ`; both marks descend by divisibility and the p-unit sum follows by §1's character test. The two nontrivial signs give the asserted bound by HINGE2 §10. If one pair is trivial, the other is already the common pair. At **any** phase a common pair in orientation `μ=p` at unbounded k has product `k^{2+o(1)}` by MIRROR §7.1 as used in §3. Even in the other orientation the product is at least `4(k²−p²)/p⁴` by CONTACT §11.1 and (2).
 
-Thus the same-k bridge cannot be used with the fixed residuals of the HINGE2 §9 supply and k taken arbitrarily large afterwards. In Theorem 5, `v` generates the group of squares mod k, so m is fixed modulo `(k−1)/2`. Even disregarding this and looking for *any* common pair on a product dividing P at this k cannot succeed: P is short by a factor at least `k^{1/2−o(1)}`. This retires the bridge for both supplies, not for bounded k.
+Thus the same-k bridge cannot be used with the fixed residuals of the HINGE2 §9 supply and k taken arbitrarily large afterwards. In Theorem 5, `v` generates the group of squares mod k, so m is fixed modulo `(k−1)/2`. Even disregarding this and looking for *any* common pair on a product dividing P at this k cannot succeed: P is short by a factor at least `k^{1/2−o(1)}`. This retires the bridge for both supplies, but this size comparison alone does not address bounded k.
+
+**Even bounded k at two prescribed primes.** In the nondegenerate prime-k case of Proposition 6, assume `W≡1 mod hR₀ST₀Z`, automatic if `2^{v₂(M)}>p²(4p⁴+1)²` since the order divides `2M` and the modulus is smaller by the k bound. Following up the z112 HINGE2 lead inventory, rename and invert the two ratios as necessary to write `R>S, T>Z` with
+
+    k|R+S,   k|T−Z,    RSTZ | N=(pk+1)/4.
+
+In particular `RS≥k−1`, `TZ≥k+1`, so `k²−1≤N` and `k≤p/4+5/(4k)`, hence `k≤⌊p/4⌋` since `p≡1 mod 4` and `k≥3`. At 241 and 5569 there is **no** such split. For `p=241` the only `(k,T,Z,N/(TZ))` with k prime `3 mod 4`, coprime `T>Z`, `k|T−Z`, `TZ|N` and `TZ≤N/(k−1)` is `(47,48,1,59)`. For `p=5569` the list is
+
+    (7,22,1,443),   (7,443,2,11),   (191,192,1,1385),   (271,275,4,343).
+
+None of the last entries has two factors `R>S` with product dividing it and sum a multiple of k. Replay by `deep_bridge()` in the §11 script: loop `k≤⌊p/4⌋`, `Z≤√(N/(k−1))`, `T=Z+k,Z+2k,…≤N/((k−1)Z)`, then all `RS≤N/(TZ)`. This excludes even differently supplied prime-k bridges under those hypotheses, not a degenerate projection, an arbitrary shallow phase or ordinary ES.
 
 ## 7. A weighted prime choice at fixed p
 

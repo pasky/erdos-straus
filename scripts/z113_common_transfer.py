@@ -1,8 +1,29 @@
-"""Exact reflected controls for COMMON §§10–14. Run from repository root with -B."""
+"""Exact reflected controls for COMMON §§6,10–14. Run from repository root with -B."""
 
-from math import gcd
+from math import gcd, isqrt
 
 from z112_hinge2_reflect import prime
+
+
+def deep_bridge(p):
+    """Necessary positive-sign pair T>Z, then test the other sign at the remaining budget."""
+    assert prime(p) and p % 8 == 1
+    candidates = []
+    for k in range(3, p // 4 + 1, 4):
+        if not prime(k):
+            continue
+        N = (p * k + 1) // 4
+        limit = N // (k - 1)
+        for Z in range(1, isqrt(limit) + 1):
+            for T in range(Z + k, limit // Z + 1, k):
+                if N % (T * Z) or gcd(T, Z) != 1:
+                    continue
+                Q = N // (T * Z)
+                candidates.append((k, T, Z, Q))
+                for S in range(1, isqrt(Q) + 1):
+                    for R in range(S + 1, Q // S + 1):
+                        assert Q % (R * S) or (R + S) % k
+    print('deep bridge misses at', p, 'positive candidates (k,T,Z,cofactor):', candidates)
 
 
 def raw_exit():
@@ -92,6 +113,8 @@ def exact_sums(d, ell, A, B, C, D, P, M):
 
 
 if __name__ == '__main__':
+    deep_bridge(241)
+    deep_bridge(5569)
     raw_exit()
     quotient_test()
     norm_boundary()
