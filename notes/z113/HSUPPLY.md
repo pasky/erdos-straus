@@ -5,8 +5,8 @@
 Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
 Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz); Assessment on supply.
-Scope: A barrier to turning a failed doubled launch or a failed scalar mixed divisor (§2) into a paid orbit *in that field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES.
-Review: none
+Scope: Method-internal: this lane's proposed repair of a failed doubled launch or a failed scalar mixed divisor (§2) *inside its real reflection field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
+Review: cross-model live review RHSUPPLY through `dc073158b`, minor scope/size clarifications applied; §6 single engine, review pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -177,7 +177,7 @@ contrary to `F≤n w²+1`. This proves the **pointwise** part, with no restricti
 
 ### 3.2. Paying at a proper power
 
-We bound all p with payment at `λ_N=λ_M^j`, `j≥3`, whether or not a second orbit exists. We have `N=4HJ F²≪X³` by (1)–(2), `H=acJ`, `F≤ac+1`. Each N permits `O_ε(X^ε)` factorizations into `4ac(JF)²`, each prescribing p. Exponents `j≥5` thus cost `O_ε(X^{3/5+ε})` inputs since `M≪X^{3/5}`, `j≪log X`.
+We bound all p with payment at `λ_N=λ_M^j`, `j≥3`, whether or not a second orbit exists. We have `N=4HJ F²≤16H² ac≪X³` by (1)–(2), `H=acJ`, `F≤ac+1`. Each N permits `O_ε(X^ε)` factorizations into `4ac(JF)²`, each prescribing p. Exponents `j≥5` thus cost `O_ε(X^{3/5+ε})` inputs since `M≪X^{3/5}`, `j≪log X`.
 
 For cubes write `M=n s²`. Then `2w J F=s(4M−3)`. Take `a≤c`. We have `1≤a≤2n w²/F≪w³ J/s³`. Since `F|a²+n w²`,
 
@@ -226,6 +226,8 @@ using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by 
 
 **Replay by substitution.** Same-period coincidence *does* occur among failed launches. At `p=181`, take the pairs `(x;u,v)=(50;625,2),(58;1,1682)`. Both have `H=2,J=1,F=33,D=2178`, both are strict minima (`u,v<2xF`). They are distinct orbits: at a strict minimum the neighboring sum in §1 forces `x>Dp/(4D−1)` and then the recurrence increases strictly outwards on both sides. To check the polarization (5) independently of the size bound at payment, use `A=A′=1,B=B′=2,(b,d,i,j)=(25,1,1,29)` and `t=33`. With `bd` in place of w in the first p-equation, the algebra gives `P=725,Q=1,R=25,S=58,G=2,M=4,C=1`, `1089=1056+32+1`. The crucial estimate `F≤n w²+1` with **normalized** `w=1` fails here because the first pair is not paid. No enumeration or numerical threshold enters the theorem.
 
+**The field exception is real inside 𝔐.** Here n is a free parameter, not assumed squarefree. For example let `n=38` and `p=64n²−13n−1=91921≡361 (840)` (trial division through 303 suffices). Take `a=1,c=n,J=F=1,q=4n+1,r=5`. This is a launch by `p=4n q r−q²−n r²` and `(q,5n)=1`, and its price n fails. It has a paid companion with `a=1,c=n,J=16n−3,F=1`, whose period is the cube of the first unit by §3. These formulas work whenever the indicated p is prime, `n≡38 (840)` positive. **CONDITIONAL on Bunyakovsky**, this already gives infinitely many exceptions: the progression polynomial has nonsquare discriminant up to a square factor (`425`), and no fixed prime divisor by its prime value at 38 and nonzero linear variation modulo 91921. The paid formula itself is a direct identity on this thin family, not a way to force a companion elsewhere.
+
 |Screen|Check|
 |---|---|
 |F1 odd squares|At a unit window the reciprocity calculation of §1 requires a negative Jacobi sign, impossible at an odd square. This is not a statement about scaled ES solutions.|
@@ -245,7 +247,7 @@ using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by 
 
 in §2, or use (3) directly in §1. Use unordered y,z, and call points on one reflection walk one orbit. At every fixed prime of §1:
 
-* Two distinct orbits sharing **any one** of the slots `x,y,z`, even in different roles, have both x-coordinates at most `exp(O((log p)³ log log p))` (effective, relative to Baker–Wüstholz).
+* For two distinct orbits sharing **any one** of the slots `x,y,z`, even in different roles, the two vertices carrying the shared slot have x-coordinates at most `exp(O((log p)³ log log p))` (effective, relative to Baker–Wüstholz).
 * Two distinct orbits sharing **any ratio of two different slots**, even in different roles, have both x-coordinates at most `p^{O(1)}` (elementary).
 
 In particular, arbitrarily high excursions on a failed scalar or doubled walk cannot switch to a paying doubled walk by either operation. The theorem does not prohibit returning to the indicated bounded region and switching there. The slots are the ones in (3), **not** unrestricted labels of RAW §1, and equality of a slot or ratio is exact, not modular.
@@ -294,3 +296,39 @@ Use the classical Baker–Wüstholz linear form bound (*Logarithmic forms and gr
 For instance `y/z+z/y=D(4−p/x)²−2`. All are irreducible since `D(4D−1)=N(N−1)/4` is nonsquare. The constant term separates the three roles (`D>1`) and the coefficients determine D. With the same role and D, R determines x by `y/x+z/x=D(4−p/x)` and `yz/x²=D`, hence the same point. Otherwise at least one of the two x values is polynomially bounded: the two polynomials are coprime, and a Bézout identity with rational polynomials of degree at most one has coefficients of polynomial height by the four-by-four linear system. Evaluate at R. The bounded point gives R of polynomial height by the slot bounds and denominators dividing four. At the other point its polynomial value is nonzero rational of polynomial height, proving the second bound too.
 
 **Actual switch.** At `p=929, x=7440` use `(u,v)=(1,28830),(31,28800)`; both have `F=1`, but `(D,H)=(1920,240),(62,62)`. Thus the first pays at 240, not the second. This is a genuine shared x *outside* the reduced range. It was found from known reduced launches; it gives no rule to reach the first orbit from supplied data. Replay by substitution or factor `7440=2⁴·3·5·31`. As for F2 in §4, the rigidity mechanism by itself is not a four-specific forcing input.
+
+## 6. A supplied component across fields — and an exact cut at 66529
+
+Try the **other** target of RAW, `1+pλ` (§11), allowing *all* changes of field. Write `P=(p−1)/4`. Use a graph on positive integers with an undirected edge s,t if
+
+```
+     L=P+s+t,       M=4st−L>0,      M | L²,       N=L²/M.             (7)
+```
+
+This weakens the rectangle test `M|st` of RAW §8 to `M|(4st)²`. It allows every RAW §11 factorization: for a label there put `x=P+s`, `Y=t`. Then `M=(4x−p)Y−x` and `N=(x+Y)²/M=e m²`. No integral representation of the factorization is required to use our graph. A move retaining x or Y stays in a component, and one may even reverse the two *shifted* roles at will. These are not the unrestricted root moves of RAW §§1–7, where m need not be integral. Even a rational equality on the ray `x:Y` does **not** by itself give an edge between two vertices here.
+
+**Actual supply and payment.** Every prime `p≡1 (4)` has the edge `(1,P+1)` (`M=2(P+1)`), and the walk `N=2` through `(P+1,2P+3)` joins it. If `M|t²`, then `M|x²` since `x=(4s−1)t−M`. Also `x<p` in the following direct construction when `p∤x` and the Type II split exists: it is the ordinary divisor test `M≡−x mod 4s−1` (RAW §8). Concretely, `Y=t=(x+M)/(4s−1)` and `Z=(x+x²/M)/(4s−1)` are positive integers for `p∤x` (the complementary divisor has the same residue), giving `(x,pY,pZ)`, so `x≤p/2`. Conversely a Type II solution gives such an edge by taking `M=(4x−p)Y−x` (then `M|x²` and `M|t²` since `p∤x`). The flipped test `M|s²` works with `p∤(P+t)`. The supply therefore has a concrete use **if** one can force such an edge in the supplied component. Merely adjoining a second, known paid edge somewhere in the graph would be circular.
+
+**Method counterexample (CERTIFIED, exact integers, engine below).** At `p=66529≡169 (840)`, even using the *entire* component of 1 in (7), with no height cutoff:
+
+1. No occupied s gives **any** ordinary ES denominator `P+s` or `p s` (either type).
+2. No such s gives a doubled launch of §1 at `x=P+s` or with `y/x=s` or `z/x=s` in (3). Thus there is not even an unpaid doubled orbit reachable by keeping either denominator of the formal triple `(x,p y/x,p z/x)` in the corresponding role.
+3. All occupied periods are `2 mod 4`. None admits **either** RAW §11 atom exit at that same N, even in a different factorization or order. The nonbasic pair would require `4g|m²`. The basic exit would give a paid tuple with `N=J(a+F)²` or `J(c+F)²` in (2), and the lists are disjoint. Indeed, the unnormalized letters on the paid label have the form `a d,c d,F d` with `e d²=J` by cancelling the common d, so `e m²` gives exactly the displayed N. The small-norm test in RAW §11 also reduces to a basic atom.
+
+**Why the finite certificate covers infinite walks.** Always `N≥2` since `L²≥4st>M`. Vieta at fixed t replaces s by the positive integer `s′=(4N−2)t−N−2P−s` (the product of the roots is `(P+t)(P+t+N)`). Thus every edge lies on a two-sided integral walk, with the successive slots obeying this recurrence. At its least slot s orient so the smaller neighbor is t. Evaluating the monic quadratic at t=s, below or at both roots, gives
+
+```
+    (2s+P)² ≥ N(4s²−2s−P),       2s ≤ P+1+√(2(P+1)²−1).
+```
+
+The second follows using `N≥2` if the bracket is positive and is automatic otherwise. For each such s it suffices to try `M|(4s(P+s))²`, since `M|(4st)²` and `(4s−1)t=P+s+M`. Check (7) again, `t≥s` and `2t≤(4N−2)s−N−2P`. This gives **159** representatives. Overlapping their actual slot sets up to p joins 17 to the source. For each of the `17·142` crossing pairs, some modulus from 2 through 820 has **disjoint slot sets** on the two walks: iterate the invertible recurrence on ordered pairs until the initial pair returns (at most the modulus squared steps). Thus these 17 are the entire component, not a search heuristic. All slots on them are odd by the two starting parities and recurrence. In particular M, even, cannot divide either slot squared.
+
+For item 2 enumerate the doubled walks by (1), testing `uv|x²` and `k|u+v`. There are 126 representatives. Compare `x−P` by the recurrence of §1, shifting its constant accordingly. All `17·126` pairs separate by the same method through modulus 287. For integral `y/x=JFa q/r`, coprimality forces `r=1`, so `q<4cJF` by reflection positivity, giving `x<4H cJF≤4D²`. Likewise for z. Directly test the adjacent sums in §5 to this bound; there are 206 distinct integral residual slots. For item 1 enumerate **all** sorted triples with smallest denominator `p/4<x≤3p/4` by `(ky−px)(kz−px)=(px)²` and `k=4x−p`; 38 triples with 96 distinct denominators. To compare either finite list with the 17 walks, iterate from their minima on both sides until first exceeding the largest relevant slot. This is exhaustive: for `z′+z_prev=Tz−C`, `T>2`, a minimum has `(T−2)z≥C`, and thereafter successive differences are nondecreasing outwards (no constant walks here).
+
+Replay (single author Python engine, no statistical input):
+
+```
+(ulimit -v 800000; timeout 60 uv run --offline --no-project python -B scripts/z113_hsupply_slots.py)
+```
+
+**Sharp distinction for rays.** Vieta reaches `(s,t)=(9P+15,2P+3)` on the universal `N=2` walk, so `x:t=5:1`. At 66529 the ray does pay: `39|p+5`, `39≡−1 mod 20`, giving `(a,c,J,F)=(5,1706,2,1)`. It pays also via `2559|p+5` with `(5,26,128,1)`. These are old fixed-ray tests, not proofs of universal transport. They do show why it is essential not to extend the cut to unrestricted ray changes. The example is at a b=1-line zero, not an ES failure. The no-go uses no numerator-uniform supply of payment: even the starting edge exists formally at `p=1`. For that formal input the minimum bound forces `s=1,N=2`, so every edge there belongs to the single walk through `(1,1)`.
