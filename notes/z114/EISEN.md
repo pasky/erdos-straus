@@ -5,7 +5,7 @@
 Result: At each prime p≡1 (4) actual paired-positive loops have cofinite theta windings and one odd winding ≪_ε p^{3/10+ε}; Type II is exactly winding 1, and level-p pullbacks miss the strict period test for it.
 Label: PROVED (rel. §5 classical modular identities; §§11–12 also congruence expansion and the short integer check in §11; §13 classical surface duality); EVIDENCE (finite tests).
 Scope: No proof of Type II, ES or eventual ES. Winding 1 with fixed-class positivity (§7) and actual odd positive winding (§8) coexist at the Type II zero 4545. The obstruction in §13 concerns real relative-period functionals in that flow duality, not arbitrary ℓ-adic, nonlinear, third-kind or non-LP arguments.
-Review: cross-model REISEN on c78efb3b7, a6279bd32, ca3cb6c87, 6369f44b9, f97798667 and 85896bfac (§§1–13; §12 table independently checked at 17, band argument by reading; final clarifications and perturbation criterion below).
+Review: cross-model REISEN on c78efb3b7, a6279bd32, ca3cb6c87, 6369f44b9, f97798667, 85896bfac, a7dbd3e88 and 7a7ead662 (§§1–13; §12 table independently checked at 17, band argument by reading; ACCEPT on perturbation and sign-hexagon pins).
 Triage: BARRIER-SCOPED (§13 only; the positive cap is on a new relaxation)
 STATUS delta: none
 
@@ -14,9 +14,9 @@ STATUS delta: none
 | screen | check |
 |---|---|
 | F1 odd squares | The Jacobi character on Γ₀(n) is identically + there. In §5 notation ν takes only even values; the positive odd-period target fails. |
-| F2 8/131, 8/241 | Cost does not see the numerator. The step from a negative short word to ES uses **all five** slots, not a divisibility-by-8 condition. At 241 the negative 241/7 = [[35,2,4]] has a slot 4, not 8. At 131 the 1 mod 8 decoder is out of scope. Neither test for numerator 8 is implied. |
-| F3 composites | Nontriviality alone is insufficient even for negative short returns: 105 has none. Prime level enters the p-state construction, not the elementary cost identity. The 285 composite (★) zeros have such returns except 105; 4545 has one, not necessarily Type II. |
-| F4 restricted | All 14 (★), 38 restricted-genus and 12 R₈ zeros in `data/z58/screens/` have a negative short return; no single slot is required. |
+| F2 8/131, 8/241 | Cost does not see the numerator. The step from a negative short word to ES uses **all five** slots, not a divisibility-by-8 condition. At 241 the negative 241/7 = [[35,2,4]] has a slot 4, not 8. At 131 the 1 mod 8 decoder is out of scope. For the θ target, even D₀ in §6 would give 8-Type-II. That subfamily is empty at 11,17,131,241 (two enumerations: `theta.txt` and REISEN's `f2bal.py`). |
+| F3 composites | Nontriviality alone is insufficient even for negative short returns: 105 has none. Prime level enters the p-state construction, not the elementary cost identity. The 285 composite (★) zeros have such returns except 105; 4545 has one but no Type II tuple: in the paired cone its minimum odd period is 3 (§9). |
+| F4 restricted | All 14 (★), 38 restricted-genus and 12 R₈ zeros in `data/z58/screens/` have a negative short return; no single slot is required. All 14 (★) zeros also have paired winding-one contacts (§9). |
 
 Finite checks here and below: `scripts/z114_eisen_raney.py`, `data/z114/eisen/raney.txt` (one engine, EVIDENCE). In the screen search for an A, put u = −n mod A. For (A,n)=1, h ≤ 2 at A>1 iff u=1 or u divides A+1 by one HJ step. Search stops at first witness; no-witness outputs require a full scan.
 
@@ -241,7 +241,7 @@ With no negative directed circuit, shortest weight from the base is a finite int
 
 ## 11. A sublinear odd period at a prescribed prime (PROVED, inputs below)
 
-**Theorem 11.1.** For primes p≡1 mod 4 there exists γ∈C with
+**Theorem 11.1 (bound superseded in §12, proof used there).** For primes p≡1 mod 4 there exists γ∈C with
 
     ν(γ) odd,       ν(γ) ≪ p^{2/5}(log p)³.
 
