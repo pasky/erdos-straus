@@ -8,13 +8,15 @@ Result 3: A quotient test on a **partial** overlap pays numerator four only; it 
 
 Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness).
+Result 5: At a fixed p, sufficiently large k admits **at most one** unordered common pair, conditionally on rational truncated Vojta. Thus even composite k cannot give an unbounded nondegenerate two-exponent bridge under that hypothesis. Unconditionally two pairs at unbounded k require a power-scale separation in the *height of the ratio* of their conic parameters.
+
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness). Result 5: §15 CONDITIONAL on (V) as specified there; §16 PROVED relative to Siegel on integral points, both also relative to CONTACT §11 and MIRROR §7.1.
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab live review on §§1–13 including both `8/241` witnesses; none yet on §14.
+Review: RCOMMON cross-lab live review on §§1–14 including the `8/241` witnesses (clarified the parity argument); none yet on §§15–16.
 
-Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
+Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–12 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
 STATUS delta: none
 
@@ -403,9 +405,9 @@ This controls the loss for a composite k **without** bounding the sizes of the i
 
     (d−J)(d+J)=ab i²,          J=√(uv) |j|.
 
-At least one of the factors contains a prime nonresidue and is at least Q. If `A≡C mod 2` the two even labels align, so `2|ab`. Both factors are even; their sum is at least `2Q+2`. Since d is odd this gives `d≥Q+2`.
+At least one of the factors contains a prime nonresidue and is at least Q. If `A≡C mod 2` the two even labels align, so `2|ab`. Both factors are even. The one containing a prime nonresidue is therefore at least `2Q` and the other at least two. Since d is odd this gives `d≥Q+2`.
 
-Otherwise, up to simultaneous interchange, A,D are even and B,C odd. Here `a,b` are odd, `A=a X²`, `B=b Y²`, `C=a Z²`, `D=b T²` with Y,Z odd and X,T even. Thus `a≡b≡3 mod 4` by the sums modulo four. In particular `ab≥3Q`. If the smaller factor is 1 the sum is at least `3Q+1`; otherwise each factor is at least 3 and one at least Q. This proves `d≥(Q+3)/2`.
+Otherwise, up to simultaneous interchange, A,D are even and B,C odd. Here `a,b` are odd, `A=a X²`, `B=b Y²`, `C=a Z²`, `D=b T²` with Y,Z odd and X,T even. Thus `a≡b≡3 mod 4` by the sums modulo four. In particular `ab≥3Q`. Since u is an even square, J is even, so the two factors are odd. If the smaller factor is 1 the sum is at least `3Q+1`; otherwise each factor is at least 3 and one at least Q. This proves `d≥(Q+3)/2`.
 
 **Sharpness constructions.** In both cases use
 
@@ -448,3 +450,72 @@ Use respectively
     M=52813015563586066401995824745001019866239308136448.
 
 The first has product-square agreement only; the second has coordinatewise agreement and aligned parity. In both, `v₂(M)≥56`, more than enough to add common periods for arbitrarily large depth since each prime power on either modulus is at most eight times the largest label. Neither example even admits a common pair over a product dividing 56: the product must contain 7, so the multiplier must be 2 or 4 modulo 7. Product 7 allows no `3 mod 4` multiplier. For even product the multiplier must be `7 mod 8` and divide one of `9,15,11,29,15,57` (the sums for products `14,28,56`); none works. For finite replay use `scripts/z113_common_transfer.py` as in §11. Hence a small composite multiplier cofactor can defeat coincidence **even with both exact sums** at a fixed bad input; this is not just a failure for the unbounded sum quotients in the earlier supplies. ∎
+
+## 15. The other composite-k issue: can a projection have **two** answers?
+
+Return to the bridge of Proposition 6. This time k can be arbitrarily composite; the residual factors can be as large as desired. A second exponent with `gcd(m−n,λ(k))=2`, where λ is the exponent of the unit group, now gives a square root of unity, not necessarily a sign modulo k. But it gives **two** negative ratios:
+
+    r=R₀/S, t=T₀/Z,      t²≡1,     rt≡r/t≡−1 mod k.
+
+Consequently **both** `(R₀ T₀,S Z)` and `(R₀ Z,S T₀)` after reduction are common pairs (1). Indeed k is prime to every factor, both reduced products divide `R₀ S T₀ Z`, and the character argument of §1 gives the p-unit sums. And unless r or t equals 1 as a rational number these two unordered pairs differ. The same issue arises for the integral matrix (14) of HINGE2 when its exponent test implies `t²≡1` at composite k. A cutoff in k here would be qualitatively different from bounding the shared product in a particular supply.
+
+**Theorem 11 (conditional on (V)).** Fix p as in §1. For all sufficiently large k there is at most one unordered pair of primitive labels giving (1), **even ranging over both orientations, both h and arbitrary even delays**. In fact there can be only one orientation as well. In particular the nondegenerate two-exponent bridge just described has bounded k depending only on p. Equivalently for the uniqueness assertion on a given overlap, all negative vectors in the common box of HINGE2 §10, if present, must coincide up to negation. There is no effective bound here.
+
+**Proof.** Write `F,H,μ,ν` as in §1. For each pair along `k→∞`,
+
+    H>μ²,   χ(H)=−1,   log H=o(log k),
+    H (A−B)²/F²=(H−μ²) k²+ν².                                  (20)
+
+These are (4) and the estimates in §§1,3; in particular `F≤√H` and `A,B≤Fk`. Write `c=−ν²/(H−μ²)`. Distinct pairs or orientations give distinct c. At equal orientation equality of H fixes `AB/(A+B)²` by (4), hence the unordered primitive pair. Across orientations equality would require `H_{μ=1}≡1 mod p`, impossible by χ.
+
+Suppose we have two answers on an unbounded sequence, using indices 1,2. Take `x_i=k²/c_i`. Their log heights are `(2+o(1))log k`. The **union** of the primes meeting `0,1,∞` in either coordinate has log weight at most `(3+o(1))log k`: outside primes of the small integers `H_i,F_i,H_i−μ_i²,p`, the zero primes divide k in both coordinates, there are no poles, and the one primes divide `A_i−B_i` respectively by (20).
+
+Use the rational truncated Vojta conjecture (V) of [DRIFT](../z112/DRIFT.md) §4, only on the following two kinds of varieties. For a reduced simple normal crossings divisor D and ample L it gives `h_{K+D}≤N^{(1)}(D)+ε h_L+O(1)` off a proper closed subset, for each positive rational ε.
+
+* If `x₂/x₁` takes infinitely many values, pass to distinct ones. These points avoid any fixed proper closed subset of `ℙ¹×ℙ¹` eventually. Indeed, substitute `x₂=(x₂/x₁)x₁` in a nonzero polynomial. Its coefficients have log height `o(log k)` and not all vanish eventually, giving a contradiction by the root height bound at any remaining zero. Take D the six coordinate sections at `0,1,∞`. Then `K+D=𝒪(1,1)`, of height `(4+o(1))log k`.
+* Otherwise fix `b=x₂/x₁≠1` on a subsequence and use `ℙ¹` with `D={0,1,∞,1/b}` in the first coordinate, so `K+D` has degree two and again height `(4+o(1))log k`. The same prime union suffices up to the fixed primes of b. The exceptional set is finite.
+
+In each case use `L=K+D, ε=1/8`. At a prime hitting both components the truncated count pays just once, so the weight bound contradicts (V). This proves the theorem. No assertion for varying p or for two separate rows lacking the common marks. ∎
+
+## 16. Unconditional separation by simultaneous approximation
+
+**Theorem 12.** At fixed p suppose there are two answers as in the proof of Theorem 11 on a sequence `k→∞`. Order `H₁≥H₂` and put
+
+    N=gcd(H₁,H₂),     r=H₁/N,    s=H₂/N.
+
+Then `r→∞` and for every fixed `η>0` eventually `N<r^{7+η}`. In particular `r>H₁^{1/(8+η)}`. This does **not** assert large `H₁/H₂` in the real metric. For the two reduced residual pairings in §15 when neither needs cancellation the ratio of their H's is the **square** of the ratio of their sum quotients. Thus, for example, fixing the ratio of the two quotients already prohibits unbounded k without (V), even allowing the common product and both quotients to grow.
+
+**Bounded parameters.** If `H₁` stays bounded on a subsequence, fix both H's and the orientations. By (20),
+
+    H₁H₂ ∏_{i=1,2} ((H_i−μ_i²)k²+ν_i²)
+
+is an integer square. This quartic has four simple roots since the c's differ. The resulting smooth affine curve of genus one has only finitely many integral points by Siegel. Thus `H₁→∞`. Since `μ=1` has bounded H by CONTACT §11.1, we need only consider `μ₁=μ₂=p` if `N→∞`. In this case `r>s` by (20).
+
+**Approximation lemma (proof included).** Set `t=p²/N`, assume `0<t<1/2`, and write `a₀=0,a₁=1/r,a₂=1/s`, `α_i=√(1−a_i t)`. For each integer `n≥2` there are three linearly independent triples of integers u such that for each triple
+
+    max |u_i| ≤ (C N r⁴ s)^n,
+    |Σ u_i α_i| ≤ N³ (C_p (r−s)²/N²)^n,                          (21)
+
+where C is absolute and `C_p` depends only on p.
+
+For `j=0,1,2` take the residues at the three nodes of
+
+    z^j (1−tz)^{n+1/2} / P(z)^n,       P(z)=∏(z−a_i),
+
+using the branch positive on the nodes. Write each residue as `U_{ji}(t) α_i`. These U's are polynomials of degree at most n: take the coefficient of order `n−1` at `a_i` after removing its pole. A term differentiating the fractional power l times (Taylor coefficient convention) gives `binom(n+1/2,l)(−t)^l (1−a_i t)^{n−l}` after removing `α_i`. The binomial denominator divides `4^l` by multiplying the series for an integer power and a square root (for `l≥1`, `4^l binom(1/2,l)` is a signed twice-Catalan number).
+
+Multiply the matrix by `[4N(r−s)²]^n`. The entries become integers. Indeed, after clearing `4^n N^n`, at zero all other inverse node differences are integers. At `1/r` they contribute powers `r^{n+m}(rs/(s−r))^{n+o}` where `m,o` count the Taylor orders used at the two other factors, `m+o≤n−1`. This clears even the denominator `r^{n+2}` potentially contributed by the two numerator factors, and `(r−s)^{2n}` suffices for the remaining denominator. Likewise at `1/s`.
+
+The coefficients before clearing have absolute values at most `[C r⁴ s/(r−s)²]^n`. All binomials and term counts cost at most an absolute exponential. For the inverse differences at `1/r`, writing `D=r−s`, use
+
+    r (rs/D) max(r,rs/D) ≤ r⁴ s/D²;
+
+at `1/s` use `s (rs/D) max(s,rs/D)≤r⁴ s/D²`, and at zero `r²s≤r⁴s/D²`. This yields the first bound of (21). To bound the sums of residues integrate on `|z|=3/(4t)`: each distance to a node is at least `1/(4t)`. The unscaled sums are therefore at most `C^n t^{3n−3}`. This gives the second bound after scaling.
+
+For independence, regard t temporarily as a variable. The determinant of U has degree at most `3n−1` since the column at zero has degree at most `n−1`. It contains the factors `1−a_i t` for `i=1,2` by the displayed Taylor coefficients. Replace the first column by the sums of residues, leaving the determinant unchanged since `α₀=1`. At zero in t the j-th sum has order exactly `3n−1−j`: in the expansion the rational function `z^{j+l}/P(z)^n` has sum of finite residues zero for `j+l<3n−1` and one at equality, and the binomial coefficient there does not vanish. The first two rows restricted to the last two columns have nonzero minor at zero. Otherwise a nonzero linear combination `(a+bz)/P(z)^n` has zero residues at all three nodes (the sum is zero), hence is a derivative of a proper fraction `V(z)/P(z)^{n−1}` by partial fractions. Its numerator after differentiation over `P^n` would have degree `deg V+2≥2` by properness, impossible. Thus the determinant has order exactly `3n−3` at zero and is a nonzero constant times `t^{3n−3}(1−a₁t)(1−a₂t)`. This proves (21).
+
+**Application.** Suppose `N≥r^{7+η}` on a subsequence, so `N→∞` as `Nr→∞`. Put `w=7+η` and choose
+
+    1/(2−2/w) < γ < 1/(1+5/w),          n=⌊γ log k / log N⌋.
+
+Here `log N=o(log k)` by (20), so `n→∞`. As `s≤r≤N^{1/w}`, (21) gives `max|u_i|≤k^{1−δ}`, `|Σu_iα_i|≤k^{−1−δ}` for some fixed positive δ eventually; the constants to the n-th power and the rounding cost `k^{o(1)}`. But `α_i` for i=1,2 differ by `O(k^{-2})` from `|A_i−B_i|/(k F_i)` by (20), since their squares differ by `1/(H_i k²)`. Use these two rationals and 1 in the three forms. Each value now has size `O(k^{−1−δ})` with denominator dividing `k F₁F₂=k^{1+o(1)}`. All must vanish, contradicting independence. This proves the power bound and hence `r→∞`. ∎
