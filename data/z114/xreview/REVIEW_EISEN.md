@@ -6,12 +6,13 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:58 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
 |---|---|---|---|
-| 19:24 | `c78efb3b7a8298b018b798e6e34fdcb0736671ea` | §§1–4: q-Burau/positive-word selector, H-cost dictionary, Raney transducer + Farey split, global tests (degree, first-return pressure, descents) | **ACCEPT-WITH-FIXES** (§6.1) |
+| 19:24 | `c78efb3b7a8298b018b798e6e34fdcb0736671ea` | §§1–4: q-Burau/positive-word selector, H-cost dictionary, Raney transducer + Farey split, global tests (degree, first-return pressure, descents) | **ACCEPT-WITH-FIXES** (§6.1); fixes 1–3 applied in pin 2 |
+| 19:49 | `a6279bd327030a1247eb03acbffea8b15a553c95` | §§5–7: theta-quotient winding ν on Θ=Γ(2)∩Γ₀(p) (primitive, (−1)^ν=χ), Type II ⟺ ν=1 on paired positive cone, signed three-run sign forcing, nilpotent-quotient positivity at ν=1 (true even at 4545) | **ACCEPT-WITH-FIXES** (§6.2) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -76,3 +77,48 @@ based returns; neither a degree-≤3 numerator nor a first-return mean at critic
 5. *H-cost dictionary statement*: say "∃ negative X with H≤3 ⟺ ∃ negative A with h≤2", as written — correct; and note the
    count identity [z³]F = 2·#… replayed independently (above).
 **Verdict pin 1: ACCEPT-WITH-FIXES** (fixes 1–3 textual; no mathematical error found).
+
+### 6.2 Pin 2 — `a6279bd32` (notes §§5–7, scripts/z114_eisen_theta.py, data/z114/eisen/theta.txt)
+**Claims and labels.** Thm 5.1 (PROVED rel. classical theta/η/λ identities): J=(θ₃(z)/θ₃(pz))² is a modular unit on
+Θ=Γ(2)∩Γ₀(p); its period ν:Θ→ℤ is onto, (−1)^ν=χ, 12ν=Φ∘f−Φ∘g+2(e∘f−e∘g). Thm 6.1 (PROVED): Type II tuple ⟺ γ in the
+paired positive cone C with ν=1 ⟺ ν=1 with signed three-run words on both sides (signs then forced positive).
+Thm 7.1 (PROVED): for each fixed class c some ν=1 element has positive-form images in N_c×N_c; true also at n=4545 where
+Type II is empty. Triage NULL, STATUS delta none.
+
+**Replays.**
+* Author replays (§4, both scripts) byte-identical on a6279bd32.
+* **Independent numerical winding** (mine, `wind.py`, `wind2.py`: direct θ₃ q-series, path z₀ → γz₀ via a vertical–
+  horizontal–vertical path at height max Im+0.5, 12 000–18 000 steps, phase-increment tracking, endpoint invariance
+  checked): p=17: 12 random words in Θ (all ν=0 numerically and by (5)); both Type II elements ν=1.000000; their product
+  ν=2, ratio ν=0; the proof's χ-nontrivial element [[5,6],[34,41]] ν=−1. p=41: five Type II elements ν=1, product 2,
+  ratio 0, proof element [[13,16],[82,101]] ν=−1. Formula (5) (my own Dedekind-sum Φ and Euclid exponent sum e) and the
+  parity (−1)^ν=(d/p) agree in every case.
+* Three-run law Φ(A^uB^vA^w)+2(u+v+w)=3(sgn u+sgn v+sgn w): 400 random signed (u,v,w), |·|≤9, 0 failures (`phichk.py`).
+* Type II tuple counts by my exhaustive balanced-family enumerator (`f2bal.py`, 4|M): 105:3, 409:14, 3361:4, 4545:0,
+  625:0 — equal to theta.txt. 8|M: 0 at 11, 17, 131, 241 (equals theta.txt "8-II" column where listed).
+* Primitivity proof read line by line: G=J^{1/r} single-valued iff ν(Θ)⊂rℤ; G∈ℚ(λ,j(pz)) by rational linear algebra on
+  q-expansions; λ, j(pz) ∈ ℤ((q)) so G∈Frac ℤ_ℓ[[q]]; integral over the integrally closed ℤ_ℓ[[q]] (root of X^r−J) ⇒
+  ℤ-coefficients ⇒ r|4; χ≠1 ⇒ ν takes odd values ⇒ r odd ⇒ r=1. **Correct.** (Not replayed: the cusp-order/divisor claim
+  "(p−1)/2 at the two cusps over 1"; it is not used by the primitivity argument. The 4545 extension of Thm 5.1/7.1 is
+  asserted with a sketch only.)
+
+**Hostile findings / fixes required.**
+1. *Wording of Result line.* "the primitive period is forced" invites misreading as forcing progress. ν onto ℤ only says
+   ν=1 elements exist — they form an entire coset of ker ν, almost none in C. Suggested: "ν is onto ℤ (PROVED); Type II ⟺
+   ν=1 inside the paired positive cone (PROVED); bounded-class unipotent positivity at ν=1 holds at every level incl.
+   4545, so it forces nothing."
+2. *Where the gap now sits [REISEN, unverified by author].* C∩{ν=1} is finite (= Type II tuples, a polylog count) inside
+   an infinite coset. Positivity is invisible to every finite quotient (any coset of a finite-index normal subgroup has
+   positive representatives) and, by Thm 7.1, to every fixed nilpotent quotient of the pair (f,g). Hence any argument
+   whose inputs factor through finite or bounded-class unipotent quotients of Θ under (f,g) — Massey products, bounded-
+   depth iterated (Shimura) integrals, LCS quotients, ℓ-adic Eisenstein completions — proves the same conclusion at
+   4545, where it is false. This is the sharpest scoped closure of the board gap available in this lane and should be
+   stated in §0 as BARRIER-SCOPED (proposed FRONTIER §6 line), not left implicit in "Remaining gap".
+   *Correction accepted (author 19:52):* my R9.2 "bounded-depth iterated integrals are syllable-blind" holds on
+   unrestricted words of Θ; on **positive** words the class-3 Magnus variance is an exact single-block test (§7). The
+   non-nilpotent ingredient is positivity itself.
+3. *(5)'s two analytic inputs* (θ multiplier on Γ₀(4), η transformation) are classical; cite a source (e.g. Shimura 1973 /
+   Knopp, *Modular Functions in Analytic Number Theory*, ch. 4) at the theorem.
+4. *F-screens.* F1 (χ trivial at m², and 625 has 0 tuples) and F3 (4545: 0 Type II, χ≠1) are used correctly — Thm 7.1 is
+   explicitly self-falsified as a forcing step at 4545. F2: 8|M family empty at 11,17,131,241 (both engines). Good.
+**Verdict pin 2: ACCEPT-WITH-FIXES** (no mathematical error found; fix 1 wording, fix 2 promote the scoped barrier, fix 3 cite).
