@@ -121,7 +121,12 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
 * Fix: the hypothesis set is infinite but of relative density 0; it is exactly the complement of the classical
   `(p+1)`-family — state it so, not "each p≡1 (4)".
 
-## Lead inventory (tracked from `.leads`)
-* 15:18 KEEP D-formulation/Baker: became §§1,5 (accepted).
-* 15:18 KEEP §12↔§14 fusion: became §2 (accepted as a dictionary only; reviewer flagged re-encoding risk).
-* 15:43 RETIRE 2/p trivial donors (k=3, k=1); RETIRE Δ-square factorization of `1+pλ` — not yet audited by reviewer.
+## Lead inventory (tracked from `.leads`, reviewer status)
+* 15:18 KEEP D-formulation/Baker → §§1,5 (accepted). 15:18 KEEP §12↔§14 fusion → §2 (accepted as dictionary only).
+* 15:43 RETIRE 2/p trivial donors (k=3, k=1) and the Δ-square factorization of `1+pλ`: reviewer spot-check of the 1013
+  example (`(2,127,1,43)`, `N=2025`, `Δ=3038²`) only; retirements accepted, not separately audited.
+* 16:16 KEEP §6 cut at 66529 (accepted); RETIRE N=2 Pell rays (reviewer falsifier: 189 primes <10⁵) and neutral slides.
+* 16:32 RETIRE simple-ray 1:B grid test (fails at 2521, 3529, …; not replayed by reviewer).
+* 16:57 KEEP p-graded pair (§8, accepted); RETIRE genus seeding (no cost control) — agreed.
+* 17:17 KEEP §10 (accepted); RETIRE pivot repair and the single-final-resplit route (§9, accepted).
+* No unpinned positive near-result seen in `.leads` or `.live` through 17:30 UTC.
