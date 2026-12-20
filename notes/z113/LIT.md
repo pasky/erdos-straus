@@ -278,7 +278,7 @@ Comparisons found:
 
 * **STATUS §0:** add the "Verification event 2" bullet (§0 above).
 * **STATUS l.191:** change "priority unchecked" as in §6.2.
-* **FRONTIER l.49–50:** add Bushko's 10¹⁹ / Type II report (§5).
+* **FRONTIER l.49–50:** add Bushko's 10¹⁹ / Type II report and the anonymous Aug-2026 sieve to 1.8446744065·10¹⁹ (§5; both unrefereed).
 * **FRONTIER l.903:** apply row 2.
 * **FRONTIER l.1581:** apply rows 7–8 (GEOM §11, MIRROR §16), choosing one convention for Lean-checked ERH.
 * **FRONTIER l.2514:** optionally add the row 6′ parenthesis.
