@@ -91,7 +91,7 @@ The October paper *Exact BSD Formula from Low Selmer Corank* (family 002) claims
 * **Weak BSD.** The statement is: ∃ L meromorphic on ℂ, equal to Mathlib's `WeierstrassCurve.LSeries` on Re s>3/2, with `meromorphicOrderAt L 1 = Module.finrank ℤ E(ℚ)`.
   * Mathlib's L-series is the Euler product over a **minimal model** with the standard bad factors. The statement matches Formal Conjectures' `Millennium/BSD.lean` word for word (Sutherland compared the sources).
   * `meromorphicOrderAt` is the order of the meromorphic **germ**. It is therefore independent of the representative and equals the order of the usual holomorphic continuation (modularity plus uniqueness). Statements about the *value* L(E,1) refer to that continuation, not to an arbitrary representative.
-  * `finrank` caveat: `Module.finrank` is 0 by convention when the rank is **infinite** (Mathlib `Finrank.lean`:55–63). It is not 0 for every module that fails to be finitely generated: ℚ over ℤ has rank 1. Classical Mordell–Weil makes the rank finite, so the statement is faithful.
+  * `finrank` caveat: `Module.finrank` is 0 by convention when the rank is **infinite**, as well as for actual rank 0 (Mathlib `Finrank.lean`:55–63). It is not 0 for every module that fails to be finitely generated: ℚ over ℤ has rank 1. Classical Mordell–Weil makes the rank finite, so the statement is faithful.
 * **Elliptic RH** (`HW.EllipticRH`). Every zero of every Λ with `IsCompletion E L Λ` has Re s=1.
   * `IsCompletion` requires L entire and equal to the Euler product on Re s>3/2, and Λ **entire**.
   * The identity Λ(s)=N^{s/2}(2π)^{−s}Γ(s)L(s) is imposed only on Re s>0, so it is not evaluated at gamma poles. In addition Λ(2−s)=±Λ(s) for some N>0.
@@ -154,8 +154,8 @@ The October paper *Exact BSD Formula from Low Selmer Corank* (family 002) claims
 | 3 | `notes/z111/JETS.md` §§0,2; WAVES l.30 | "rank exactly one **and finite p-primary Sha** …" | Drop the Sha clause. What remains: a curve of genus ≥2 with a rational basepoint, Jacobian of rank exactly one, and a prime/embedding as in CHAB §1. The conclusion is ≤3 points per p-adic specialization fibre, not equality with the rational points. PROVED rel. CHAB/FREY inputs and 386. |
 | 4 | `notes/z111/SECANT.md` §§0–2; FRONTIER l.902–904 | localization injective with image of dimension r<g; finite Sha plus log independence suffice | Keep p>(4g)^g, the same geometric data and r<g. Finite Sha is now PROVED (386). For 2≤r<g, log independence is retained as a hypothesis. Rank ≤1 removes only the localization issue. |
 | 5 | `notes/z111/LANDING.md` §§0–1,3 | "when E(ℚ) **and Sha(E/ℚ)[2^∞]** are finite" | Drop Sha[2^∞] finiteness, also from the compatible landing statement under §1's Galois/sheet hypotheses. Keep k(b²−k)≠0, finite E(ℚ) in §3, and the all-squares context. §2's #Sel₂=4 is **not** automatic. For each fixed ordinary E, "E(ℚ) finite" is now effectively decidable (and equals L(E,1)≠0), but this is **not** a uniform statement about moving twists. |
-| 6 | `Z60_SIGNED.md` §6.3, §7.3 F4 row; `Z59_WALDS.md` W4(a),(d); frozen `Z60_SUMMARY.md` l.216 (no edit) | nonvanishing at certified rank-0 twists "on numerical / BSD-dependent evidence" | **Six central L-values** become PROVED: L(G⊗χ,1)≠0 for χ₂₁ at p=102001, 1724209, 8813281 and χ₁₀₅ at p=712321, 5212561, 8813281. Inputs: pari `ellrank` upper bound 0 (`data/z60/signed/zeros_rank_420.txt` l.7–18; RLIT reproduced all 18 intervals independently with PARI 2.17.2/cypari2, upper bound 0 at effort 0) and Lean-checked **weak BSD** (rank 0 ⟹ ord 0; the input is not finite Sha). This upgrades only the L-values. A nonzero coefficient of a specified eigencomponent additionally needs (W4(a)) a nonzero coefficient at a squarefree anchor in the same local square class. The identification of that component with the computed survivor line remains **EVIDENCE** (Z59_WALDS). So "neither L=420 line is prime-valid" stays EVIDENCE, now without BSD dependence. The `[0,2]` entries (χ₁₀₅ at 1724209, 1726201) are decidable in principle but unresolved. Old note: the orchestrator should add an erratum line. |
-| 6′ | `Z60_SIGNED.md` §5 item 3 (l.319–333); FRONTIER l.797, 2514–2515 | (𝒟_N): ∀p∈𝒞₁(2N), p>P₀, ∃ exceptional φ with L(½,G_φ⊗χ_p)≠0 | Term by term, for **rational** weight-two newforms of trivial character and the indicated quadratic twists (via the modular elliptic curve; unitary ½ = classical 1), weak BSD gives L≠0 ⟺ MW rank 0. The whole disjunction may be rephrased as "∃ φ: rank 0" **only if every alternative φ is rational**; otherwise restrict it explicitly. Keep the quantifiers and the dictionary/full-span/W=0 hypotheses that relate (𝒟_N) to the proxy. This is a reformulation, not progress (§4.4). |
+| 6 | `Z60_SIGNED.md` §6.3, §7.3 F4 row; `Z59_WALDS.md` W4(a),(d); frozen `Z60_SUMMARY.md` l.216 (no edit) | nonvanishing at certified rank-0 twists "on numerical / BSD-dependent evidence" | **Six central L-values** become PROVED: L(G_φ⊗χ_p,1)≠0 in classical normalization. Explicitly, the twists are E₂₁₀⊗χ_{−84p} (χ₂₁ line) at p=102001, 1724209, 8813281 and E₁₀₅⊗χ_{−420p} (χ₁₀₅ line) at p=712321, 5212561, 8813281. Inputs: pari `ellrank` upper bound 0 (`data/z60/signed/zeros_rank_420.txt` l.7–18; RLIT reproduced all 18 intervals independently with PARI 2.17.2/cypari2, upper bound 0 at effort 0) and Lean-checked **weak BSD** (rank 0 ⟹ ord 0; the input is not finite Sha). This upgrades only the L-values. A nonzero coefficient of a specified eigencomponent additionally needs (W4(a)) a nonzero coefficient at a squarefree anchor in the same local square class. The identification of that component with the computed survivor line remains **EVIDENCE** (Z59_WALDS). So "neither L=420 line is prime-valid" stays EVIDENCE, now without BSD dependence. The `[0,2]` entries (χ₁₀₅ at 1724209, 1726201) are decidable in principle but unresolved. Old note: the orchestrator should add an erratum line. |
+| 6′ | `Z60_SIGNED.md` §5 item 3 (l.319–333); FRONTIER l.797, 2514–2515 | (𝒟_N): ∀p∈𝒞₁(2N), p>P₀, ∃ exceptional φ with L(½,G_φ⊗χ_p)≠0 | Term by term, for **rational** weight-two newforms of trivial character and the indicated quadratic twists (via the modular elliptic curve; unitary ½ = classical 1), weak BSD gives L≠0 ⟺ MW rank 0. The whole disjunction may be rephrased as "∃ φ: rank 0" **only if every alternative φ is rational**; otherwise restrict it explicitly. Keep the quantifiers and the dictionary/full-span/W=0 hypotheses that relate (𝒟_N) to the proxy. This is a reformulation, not progress (§4 item 6). |
 | 7 | `notes/z108/GEOM.md` §0, §11 (l.255, 270–274); FRONTIER l.1581; WAVES l.71 | "§11 supply … CONDITIONAL on Dedekind GRH for the Kummer fields" | Upgrade **only the diverging-delay supply** to PROVED rel. Lean-checked Dedekind ERH (384; z99 §1; unrefereed), classical continuation, Chebotarev, BT and Mertens. Not the truncated-Vojta fixed-delay assertion. Justification (RLIT-checked): the GRH prime ideal theorem with uniform error, each split prime contributing [K:ℚ] ideals, and normalized log discriminant ≪ log(br) for K=ℚ(ζ_r,b^{1/r}). The repository already uses this convention at FRONTIER l.484, 596, 605, 1269, 1361. |
 | 8 | `notes/z111/MIRROR.md` Result E, §§14–17 (esp. l.409–413); FRONTIER l.1581; **WAVES l.36** | CONDITIONAL on Dedekind GRH for L_r | As row 7: only the complete-splitting tail needs ERH. Keep the two local conclusions separate. |
 | 9 | `notes/z110/CONTACT.md` l.233 (alternative seed proof) | "relative to Kummer-field GRH as in GEOM §11" | As row 7, applied separately to both bases p and ℓ. This does not remove Dickson or Vojta elsewhere. |
@@ -207,7 +207,7 @@ A dated z113 update line can separate the old wave dependencies from the current
 
 **4. Elliptic RH.**
 * By itself it gives explicit-formula control of the **first** trace sum Σ a_ℓ(E) and analytic-rank bounds (≪ log N/log log N).
-* It does **not** by itself give effective Sato–Tate, which needs RH for Sym^m. That is claimed only in the 386 paper and is not formalized.
+* By itself it does **not** give the higher moments or RH for the higher symmetric-power lifts. RH for Sym^m, m≥2, is claimed only in the 386 paper and is not formalized. (Effective non-CM Sato–Tate already exists **unconditionally** via symmetric-power automorphy: Thorner, arXiv:2002.10450, Thm 1.1. It is independent of 386.)
 * Nor does it give Murty–Murty–Saradha-type Lang–Trotter bounds. Those use Chebotarev in division fields, available rel. Dedekind ERH (384), not from elliptic RH.
 * All of these are statements over many primes ℓ for a fixed E. B2 concerns the divisors of one integer.
 * Function-field BSD/Tate gives no lift from finite characteristic to an integral positive point.
@@ -320,8 +320,8 @@ Everything below is as stated by the authors: unrefereed, and not audited unless
 **6.1 PARITY §§9–10 (short-orbit consequence).**
 
 *Statement (corrected per RLIT; `z111/PARITY`:282–296, 369–407, 411–415).*
-* Fix ε, δ, M₀, a real cap Ω and a modulus m. Then there exist M₁ and p₀ such that the following holds for every prime p>p₀, p≡1 (8), satisfying the split-prime lower bound (12) **only in the finite range M₀≤M≤M₁** (counting split q≡1 (4)).
-* From each triple v₀ of norm p, an integral quaternion B of norm ≤p^ε with NB≡1 (4) conjugates v₀ into every compatible fixed cap and residue pattern of the **same type and odd position**, with compatible local points.
+* Fix ε, δ, M₀, a real cap Ω and a modulus m **first**. Then there exist M₁ and p₀ such that the following holds for every prime p>p₀, p≡1 (8), satisfying the split-prime lower bound (12) **only in the finite range M₀≤M≤M₁** (counting split q≡1 (4)).
+* The quantifiers run in this order: for each triple v₀ of norm p, and **for every** compatible residue pattern mod m of the **same type and odd position** (with compatible local points), **there exists** an integral quaternion B of norm ≤p^ε with NB≡1 (4) that conjugates v₀ into that pattern with v/√p∈Ω.
 * The supply need not grow with p in this finite consequence.
 * In the proof (§9.5), shearing yields an open unipotent orbit piece, and then (§9.6) a full orbit inside a closed set. It is not a claim that the measure or the whole set is unipotent-invariant at that step. The result is ineffective.
 
@@ -330,8 +330,9 @@ Everything below is as stated by the authors: unrefereed, and not audited unless
 *Comparisons:*
 * **Bourgain–Lindenstrauss–Michel–Venkatesh**, *Some effective results for ×a×b*, ETDS 29 (2009), doi:10.1017/S0143385708000898 (EPFL preprint read; RLIT checked the published pp.1706–07).
   * Thm 1.4 is a **one-sided** entropy bound for a test function after a multiplier is chosen.
-  * Cor. 1.6: for any S ⊂ N⁻¹ℤ/ℤ with |S|>N^ρ, invariance not needed, and **for each interval J** there is some m=aˢbᵗ<N with |mS∩J|/|S| ≥ ρ|J| − O(log log log N/log log N). The **union** {ms} is dense. This is not equidistribution under one multiplier.
-  * **Thm 1.10 already treats every single rational start** u/N, (u,N)=(ab,N)=1, with 0<k,l<3 log N for aᵏbˡ, giving density. This is the closest statement-level predecessor and should be cited.
+  * Hypotheses throughout: a,b>1 multiplicatively independent integers, (N,ab)=1, N≥N₀(a,b).
+  * Cor. 1.6: for any S ⊂ N⁻¹ℤ/ℤ with |S|>N^ρ (invariance not needed), **for each interval J** there is some m=aˢbᵗ<N with |mS∩J|/|S| ≥ ρ|J| − O(log log log N/log log N). The **union** {ms} is quantitatively (log N)^{−κ₂ρ/100}-dense, i.e. δ(N)-dense with δ(N)→0. A finite set cannot be dense in the topological sense. This is not equidistribution under one multiplier.
+  * **Thm 1.10 already treats every single rational start** u/N, (u,N)=(ab,N)=1, with 0<k,l<3 log N for aᵏbˡ (same hypotheses on a,b,N), giving quantitative δ(N)-density. This is the closest statement-level predecessor and should be cited.
   * Differences from PARITY §10:
     * the multiplier budget is a fixed power of N, not an arbitrary ε. The start 1/N stays near 0 under multipliers ≤N^ε with ε<1;
     * the setting is the circle with two generators, versus integral sphere points with many split primes.
@@ -412,7 +413,7 @@ No refutation or downgrade of a campaign certificate was found. The §1D externa
 
 Every required fix in `REVIEW_LIT.md`, D/LIT.review and D/ISSUE-RLIT is applied.
 * §0: corrected the check inventory and narrowed the F1/F2 wording. Added the §1D priority flag and its STATUS delta.
-* §1: versions; check inventory (6×8, extracted RH on the BSD export); meromorphic germ; `finrank` = 0 only for infinite rank; Λ entire with the product formula on Re s>0; Sha coefficients and the Milne ADT I Rem. 3.10(a)(ii) comparison; the corank claim is not a comparator target; Tate projective, ℓ ≠ char; "summary, not verbatim".
+* §1: versions; check inventory (6×8, extracted RH on the BSD export); meromorphic germ; `finrank` = 0 for infinite rank (as well as for actual rank 0), not for every non-finitely-generated module; Λ entire with the product formula on Re s>0; Sha coefficients and the Milne ADT I Rem. 3.10(a)(ii) comparison; the corank claim is not a comparator target; Tate projective, ℓ ≠ char; "summary, not verbatim".
 * §2: family 376 (forced Navier–Stokes) exists, and my earlier claim was wrong; `-E` regex; family 025 for 1≤a<b; 385 scope is Beal/FLT only.
 * §3: exact per-row scopes:
   * CHAB transversality and log independence retained;
@@ -428,3 +429,11 @@ Every required fix in `REVIEW_LIT.md`, D/LIT.review and D/ISSUE-RLIT is applied.
 * §6: PARITY §10 restated (finite supply range, type and odd position, NB≡1 (4), orbit piece). EMV: not a torsor, Thm 1.4 about residues, not effective. BLMV: Cor. 1.6 corrected, **Thm 1.10 (single rational start) cited**, my orbit-size claim withdrawn. Venkatesh: subgroup Haar measures. Smith: OCR caveat, per-question scope, corrected OpenAlex counts (Wilmers 25, not 11), Borrego-Díaz and Jumelet facts.
 
 **Disagreements.** None of substance.
+
+**Second RLIT pass (ACCEPT-WITH-FIXES at `ababf60f3`, report `600f4bfc8` §7).**
+* Row 6 twist notation.
+* Row 6′ cross-reference.
+* Elliptic-RH wording, citing Thorner's unconditional effective Sato–Tate.
+* finrank wording.
+* PARITY quantifier order.
+* BLMV hypotheses and quantitative density.
