@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: FINAL (pending author .done)** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC; final math pin `7a7ead662` reviewed 21:22 UTC).
+**Status: FINAL** — author .done 21:46 UTC, final author SHA `0f5723c385938cbabd0b9bfc804d6c8468d9b334` audited 21:47 UTC (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC; final math pin `7a7ead662` reviewed 21:22 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -19,6 +19,7 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 | 21:12 | `85896bfacbb3efca67eb1a0f980909beb403ff3b` | §13: holomorphic-period LP M = m/r − 1; second portal β and W₄; X₀(p)-pullbacks (W₄-even) give ≤ m/2−1, so cannot certify Type II | **ACCEPT-WITH-FIXES** (§6.6); fixes 1–2 applied in a7dbd3e88 |
 | 21:15 | `a7dbd3e88e3926d88229821c9b8dd6d1ddd762a8` | stable candidate: §0 rescoped (Triage BARRIER-SCOPED for §13), normalised real relative cap, mixed-sign perturbation criterion (13) | **ACCEPT** (§6.7) |
 | 21:20 | `7a7ead6626bc03955822ea6cd09943a7e6ebc355` | final math pin: §13 single sign period (S₃ deck sign projection; α−β primitive nonseparating hexagon cycle) | **ACCEPT** (§6.8) |
+| 21:24 | `0f5723c385938cbabd0b9bfc804d6c8468d9b334` | FINAL: text-only (Review line, F2–F4 rows incl. 8-Type-II empty at 11,17,131,241 and 4545 min odd 3, "superseded" at Thm 11.1) | **ACCEPT** (§6.9) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -209,6 +210,16 @@ dictionary; at 4545 the minimal odd positive period is exactly 3.
    characterisation here; not applicable since nothing is forced. Add one line saying so.
 4. Proposed triage: keep NULL for ES; the exportable item is one FRONTIER §6 BARRIER-SCOPED line (see §7 below).
 **Verdict pin 3: ACCEPT-WITH-FIXES** (proof checked; no error found; fixes are statements of dependence and scope).
+
+### 6.9 Final SHA audit — `0f5723c38`
+* `git diff --stat 063c7bff1 0f5723c38`: exactly the five assigned files (note, two scripts, two data files; 891 insertions);
+  `git diff --check` clean; tracked tree clean (only untracked `.pi/`).
+* §4 replays on the final SHA (ulimit −v 900000; uv offline): raney.txt and theta.txt byte-identical.
+* Text diff vs 7a7ead662 applied my nits (a)–(c); no mathematical change.
+* Post-pin lead lines 21:28–21:46 in D/EISEN.leads (odd θ-product differential saturating the odd cap; K₄(2u,2v,2w,2t)=p legs;
+  "even attainment in (13) is Type II or K₄"; strict-interlacing retirement) are **NOT reviewed** and are not in the note —
+  treat as unaudited leads only.
+**Final verdict: ACCEPT** (scope as in §5).
 
 ## 7. Reviewer's proposed export (for the director; the author's note §0 is authoritative for its own delta)
 * **STATUS:** no change (no forcing, no ES progress). Agree with author's Triage NULL.
