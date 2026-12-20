@@ -315,6 +315,20 @@ is recorded elsewhere in the campaign (e.g. the López-union notes `Z60_LOPEZT.m
 certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up
 to 10¹⁰ (rel. that census).
 
+*Trap primes (CERTIFIED, exact; `scripts/z113_tryhard_jplus_table.py`, `data/z113/tryhard/jplus_table.txt`).*  Least J⁺
+certificate f, with r and the line it lands on:
+
+| n | least nonresidue | # J⁺ certificates | least f | r | word (x,y,z) | line | triple |
+|---|---|---|---|---|---|---|---|
+| 193 | 5 | 7 | 5 | 2 | (2, 39, 3) | (iii) | 1/58 + 1/290 + 1/27985 |
+| 2521 | 11 | 3 | 29 | 2 | (2, 87, 15) | (iii) | 1/652 + 1/18908 + 1/23833534 |
+| 3361 | 11 | 4 | 29 | 3 | (3, 116, 10) | (ii) | 1/841 + 1/974690 + 1/28266010 |
+| 66529 | 13 | 11 | 39 | 5 | (5, 1706, 8) | (i) | 1/17060 + 1/665290 + 1/226996948 |
+| 87481 | 29 | 20 | 31 | 1 | (1, 2822, 32) | (i) | 1/22576 + 1/699848 + 1/1974971056 |
+
+Each of the fourteen (★)-zero primes ≤ 10¹⁰ has a J⁺ certificate; the least f is ≤ 111 except at 1 726 201 (f = 593,
+line (iii)).  The counts are small at the classical traps (3 at 2521, 4 at 3361): nothing is forced.
+
 *Sign statistics (EVIDENCE).*  For the 1272 primes n ≡ 1 (4) in [10⁵, 1.3·10⁵] the even-letter points of S(n) carry the
 sign −1 at 41 843 points and +1 at 23 539; restricted to the 305 primes n ≡ 1 (24): 7935 against 6307 (about 26 ES
 points per prime); no prime in the range has no (−) point (`scripts/z113_tryhard_signs.py 100000 130000`,
@@ -364,5 +378,6 @@ uv run --offline --no-project python -B scripts/z113_tryhard_control.py 2000000 
 uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, parity search (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
 cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 10000000   # census (2 s)
 ```
