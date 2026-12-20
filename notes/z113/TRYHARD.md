@@ -3,9 +3,10 @@
 ## 0. Result block
 
 ```
-Result: No proof and no new mechanism.  Ten first-principles routes to "4/p at a prescribed hard prime" were tried
-        and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated; NF1, NF2 machine-checked.
-Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, §2); EVIDENCE (line statistics, §3 K1).
+Result: No proof and no new mechanism.  Eleven first-principles routes to "4/p at a prescribed hard prime" were tried
+        and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated (NF1, NF2 machine-checked)
+        and one elementary lemma (W, §3 K11: the 2-adic/Jacobi anatomy of the word set xyz − x − y = n).
+Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
 Review: none (public-math reviewer lane, if assigned, follows D/TRYHARD.live).
@@ -35,6 +36,7 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
 | K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
+| K11 | parity law on the 2-adic types of S(n) = {xyz − x − y = n} | passes (types A, B, D₃ empty at squares) | blind | reproduces zeros 105, 4545; (★)-zeros 5569, 9601, 83449, 102001 | dead (no congruence found); Lemma W kept |
 
 None passes F2 by naming where 4 enters; all end at "one divisor of one integer in a class whose modulus is part of the
 solution" (B2), as STATUS §0 says.
@@ -221,6 +223,41 @@ hypercycle |w|² + p√q·Im w = q²c² (in general λ, τ are in the maximal or
 One orbit against countably many curves of measure zero with polylogarithmically many expected incidences: a
 Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidistribution").  Reading only, Assessment.
 
+### K11. Two-adic anatomy of the word set S(n) and a search for a parity law.  DEAD (no law); one lemma kept.
+Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ words [x, z, y] of continuant n; the x-fibre is
+{w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  A point is an ES triple as soon as one letter is divisible by 4
+(4 ∣ z: (★); 4 ∣ x or 4 ∣ y: the a = 1 line, since then nz + 1 + b = 4bzd with b = yz − 1, x = 4d).  This is the campaign's
+U_II line; the check below reproduces its two zeros 105, 4545 among odd non-squares n ≡ 1 (4), n ≤ 20001 (`Z59_CONV2.md`).
+
+**Lemma W (PROVED, elementary; verified on every point with an even letter for the 765 primes of 𝔐 below 3·10⁵ and
+for the odd squares m², 11 ≤ m < 400).**  Let (x,y,z) ∈ S(n) with x even and w = xz − 1 (an odd divisor of n + x). Then
+
+| type | condition | Jacobi symbol (n/w) | what the point gives |
+|---|---|---|---|
+| A, B | 4 ∣ x or 4 ∣ z | −1 | an ES triple |
+| C | x ≡ z ≡ 2 (mod 4) (then y ≡ 1) | +1 | 4/n = 1/(x′yz′) + 2/(nyz′) + 1/(nx′z′), x = 2x′, z = 2z′ |
+| D | x ≡ 2 (mod 4), z odd (then y ≡ 3) | χ₋₄(z) | 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
+
+*Proof.*  n ≡ −x (mod w), so (n/w) = (−x/w) = (−1/w)(2/w)^{v₂(x)}(x′/w) with x′ the odd part of x, and w ≡ −1 (mod x′)
+gives (x′/w) = (−1/x′)(−1)^{(x′−1)(w−1)/4}.  If 4 ∣ x or 4 ∣ z then w ≡ 3 (4), and w ≡ 7 (8) whenever v₂(x) is odd: the
+symbol is −1.  If x ≡ z ≡ 2 (4) then w ≡ 3 (8): (−1)(−1)(+1) = +1.  If x ≡ 2 (4), z odd then w ≡ 1 (4),
+(2/w) = (−1/x′z), (x′/w) = (−1/x′): the symbol is (−1/z).  ∎
+
+So for x ≡ 2 (4) the four lifts of the fibre class −1 (mod x) to modulus 4x form a coset of a Klein four-group and are
+separated by the two *quadratic* characters χ_n and χ₋₄: B = (−,−), C = (+,−), D₁ = (+,+), D₃ = (−,+).  Consequences:
+(i) at a square only C and D₁ occur (0 points of type A, B, D₃ at the 195 squares tested): T1 is carried by three
+strata, and D₃ — "a nonresidue divisor in the wrong class" — is not ES; (ii) the non-quadratic part of the class
+condition is exactly membership in S(n).  ES on this line is the statement that the ≍ log²n integral points of the
+affine cubic surface xyz − x − y = n reach a prescribed 2-adic region; reciprocity decides the signs of a *given* point
+but does not produce points.
+
+*Parity search.*  |S(n)| is odd (K6).  With unordered type counts (O = all letters odd, A, B, C, D) over the 765 primes
+of 𝔐 in (100, 3·10⁵) there is no universal congruence Σ e_k·count_k ≡ r (mod M), M ∈ {2,3,4}, with coefficients
+0 ≤ e_k < M not all zero (`scripts/z113_tryhard_words.py 300000`, `data/z113/tryhard/words_3e5.txt`; EVIDENCE for that
+menu only).  Totals: O 8732, A 8925, B 3585, C 8660, D 10572 of which D₃ 2371.  On this range (★) fails at 5569, 9601,
+83449, 102001 and the a = 1 line at 2521, 66529, as certified earlier by the campaign; no prime has A = B = ∅.
+Prior campaign form of the parity question: (J)2, `notes/z84/EGYPT_DESCENT.md`.
+
 ## 4. What the attempts say, read together (Assessment)
 
 A fresh derivation reaches the campaign's B2 from every side, and the reason can be put in three lines.  A solution is a
@@ -247,4 +284,6 @@ uv run --offline --no-project python -B scripts/z113_tryhard_nf.py 700          
 uv run --offline --no-project python -B scripts/z113_tryhard_qlines.py 2000000  # K1 lines (≈ 3 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_profinite.py 11 4  # K5 level enumeration (seconds)
 uv run --offline --no-project python -B scripts/z113_tryhard_checks.py 400      # K2 congruence, K10 identities (seconds)
+uv run --offline --no-project python -B scripts/z113_tryhard_control.py 2000000 # K1 control lines (≈ 1 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, Lemma W check (≈ 1 min)
 ```
