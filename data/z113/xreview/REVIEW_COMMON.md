@@ -3,7 +3,7 @@
 Investigator: COMMON (GPT Astra), branch `side-agent/z113-common`. Reviewer branch `side-agent/z113-rcommon`, base
 `8d6d77ed1ccdd18a012cda43347bdfb4eca50356`. Cross-lab (Opus reviewing Astra). Not externally refereed.
 
-**Status:** in progress; pins 1–16 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
+**Status:** in progress; pins 1–18 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
 (Report-history note: commits `7742f94f3` and `b5f9760a1` of this file were accidentally empty/truncated by a
 reviewer tooling race — an edit and a commit ran concurrently; content restored from `dc7c66cd0` and the lost pin 6,
 12, 13 sections rewritten from the live `COMMON.review` entries, which are the primary record.)
@@ -284,6 +284,18 @@ ordinary certificate itself and the control is reverse-built from it (stated); t
 is plain Vieta jumping, re-checked here, so the pending cross-lab review of RAW does not create a hidden dependency.
 METHOD-CX alongside Theorem 7.
 
+### Pin 17 — `ead8f13d69dcb693dca457b30a6352eb0d81ed55` (labels only): ACCEPT
+
+Review/Triage/F2 lines match the reviewed content. Off-note lead (s>1 control at p=28097) replayed
+(`RCOMMON-scratch/lead28097.py`): both μ=1 marks mod `4AB` with `v₂(M)=1`, `ps=2euF−e−u`, `s|Fe−1,Fu−1`, and
+`x=7031`, `4x−p=27` has no pair of divisors summing to 0 mod 27 — retirement correctly scoped.
+
+### Pin 18 — `23b756862798a5da50d54744b7442b1c1771ef76` (F4 correction): ACCEPT
+
+`2euF=p+e+u` is `4uBC−u−B=p` with `(u,B,C)=(e,u,F/2)`, a (★) solution (FRONTIER §2.1); hence the §10 RAW exit
+cannot occur at any (★) prime zero in the domain, e.g. 5569 (`data/z58/screens/star_prime_zeros.txt`). The author's
+self-correction of the F4 row is right; the reviewer had accepted pin 16 without flagging this F4 consequence.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
@@ -303,7 +315,7 @@ METHOD-CX alongside Theorem 7.
   whole unchosen cofactor; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
   provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
   output is itself an HJ certificate) with the 8/241 controls; the §10 RAW exit for shallow μ=1 common pairs
-  (output again the ordinary certificate; control at 4328641); Theorem 9 and the 8/241 boundary witness (sharpness;
+  (output is a (★) certificate, so impossible at the (★) zeros such as 5569; control at 4328641); Theorem 9 and the 8/241 boundary witness (sharpness;
   no numerator-uniform transfer at the non-strict boundary); the §14 exact-sum witnesses at 8/241.
 * **Screens.** F2 respected throughout: every supply runs at 8/241 and is labelled supply-only; the only payments
   (Thms 7, 8-boundary) go through the numerator-four HJ/Thm 4.5 step and are shown not to pay eight at 241.
