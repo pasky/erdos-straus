@@ -1,8 +1,37 @@
-"""Exact 8/241 controls for COMMON §§10–14. Run from repository root with -B."""
+"""Exact reflected controls for COMMON §§10–14. Run from repository root with -B."""
 
 from math import gcd
 
 from z112_hinge2_reflect import prime
+
+
+def raw_exit():
+    p, e, u, F = 4328641, 92099, 12, 2
+    M = 165338519152219247890341920846940
+    H = e * u * F**2
+    assert prime(p) and p % 840 == 121 and 2 * e * u * F == p + e + u
+    # Reverse the three root exchanges starting from the payment.
+    a0 = 2 * F * u - 1
+    bp = 2 * F * e * a0 - 1
+    a = 2 * F * u * bp - a0
+    b = a - F * u * bp
+    ap = (H - 1) * bp + F * e * b
+    A, B, k = a * ap, b * bp, 2 * e * a * b + p
+    assert (a, b, ap, bp) == (831101281, 415550617, 153087176443027, 17314611)
+    assert k == 63615477820785023691287 and A > B and gcd(A, B) == 1
+    assert A + B == k * F and k + p == 2 * u * ap * bp
+    assert gcd(p, A * B * k * F) == 1 and (M & -M) == 4
+    mod = 16 * A * B
+    assert (k + pow(p, M + 1, mod)) % mod == mod // 2
+    assert (1 + k * pow(p, M - 1, mod)) % mod == mod // 2
+    assert (p + k) % (4 * A * B) != 0
+    assert 0 < H - 1 - p == 92110 and H % 92110 and 2 * (H - 1) - p > H
+    X, U, V = e * u * (F // 2) * a * bp, e * a**2, u * bp**2
+    assert 4 * X - p == U + V and gcd(U, V) == 1 and X**2 % (U * V) == 0
+    assert U * V // gcd(X, U * V) == a * bp
+    x, y, z = e * u, p * e, p * u
+    assert 4 * x * y * z == p * (x * y + x * z + y * z)
+    print('RAW exit at h=8; 4/4328641:', x, y, z)
 
 
 def quotient_test():
@@ -63,6 +92,7 @@ def exact_sums(d, ell, A, B, C, D, P, M):
 
 
 if __name__ == '__main__':
+    raw_exit()
     quotient_test()
     norm_boundary()
     exact_sums(3, 39517733, 7 * 1391**2, 2 * 7246**2, 14 * 2879**2, 1585**2,

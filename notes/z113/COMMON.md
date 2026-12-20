@@ -4,19 +4,19 @@ Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign f
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
-Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2.
+Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2. Separately, a shallow common pair can pay via RAW §14 while missing HINGE2 A's divisor test (end of §10).
 
 Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase, but this entire unit-label criterion already misses 2521. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
 
 Result 5: At a fixed p, sufficiently large k admits **at most one** unordered common pair, conditionally on rational truncated Vojta. Thus even composite k cannot give an unbounded nondegenerate two-exponent bridge under that hypothesis. Unconditionally two pairs at unbounded k require a power-scale separation in the *height of the ratio* of their conic parameters.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; §§17–19 also relative to Evertse's quantitative Subspace Theorem and, in §19, the inputs of Result 2; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §§5,18. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness). Result 5: §15 CONDITIONAL on (V) as specified there; §16 PROVED relative to Siegel on integral points, both also relative to CONTACT §11 and MIRROR §7.1.
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; §§17–19 also relative to Evertse's quantitative Subspace Theorem and, in §19, the inputs of Result 2; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §§5,18. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4, HINGE2 §11 and RAW §14, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness). Result 5: §15 CONDITIONAL on (V) as specified there; §16 PROVED relative to Siegel on integral points, both also relative to CONTACT §11 and MIRROR §7.1.
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
+Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The same script checks the additional RAW example at 4328641. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
 
-Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16 and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`).
+Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16 and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`); late RAW example and transfer not yet reviewed.
 
 Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
@@ -287,7 +287,25 @@ In test 1, `χ(f)=−1` and `F|f+1` by (16). In the first orientation write `f=F
 
 **Size of the target.** Test 1 requires `F≤p+2` (not a bound on k). In the first orientation either `f=F−1` and `f|p+1`, or `f≥2F−1` and `f≤p+F`. In reverse both factors of `pF+1` are `≥F−1`. Test 2 requires `F≤(p+2)²`. In the first orientation let `g=(p+F)/f`; then `4F|(p+g)²` by `p+g=g(f+1)−F`. If `√F>p`, then `g≤(p+F)/(2√F−1)<√F`, impossible. In reverse `F′=(f+1)²/F` is a multiple of four with `f|p+F′` and `4F′|(f+1)²`, so `F′≤p²`. Thus `√F≤√F′+(p+1)/√F′≤p+2` by the endpoints on `[2,p]`.
 
-So the quotient has to be chosen on a scale depending on p even when k is freely moving. For a new source the key missing condition is the divisibility on n, **including** the private factors. The resulting f in test 1 is itself an HJ certificate, not a way around B2. Neither HINGE2 B/E nor Theorem 5 supplies the test: they leave a nonunit D, and even moving all of the P of (8) into C with `D=1` would make F unbounded as k grows. Conversely a **full** overlap `C|AB` here would give a common pair on `(C,1)` with one empty column, bounded by §1. The next example has genuine partial overlap and can have k unbounded.
+So the quotient has to be chosen on a scale depending on p even when k is freely moving. For a new source the key missing condition is the divisibility on n, **including** the private factors. The resulting f in test 1 is itself an HJ certificate, not a way around B2. Neither HINGE2 B/E nor Theorem 5 supplies the test: they leave a nonunit D, and even moving all of the P of (8) into C with `D=1` would make F unbounded as k grows. Conversely a **full** overlap `C|AB` here would give a common pair on `(C,1)` with one empty column, bounded by §1. The example in §11 has genuine partial overlap and can have k unbounded.
+
+### Once common labels are supplied: a different four-only exit
+
+For an actual common pair on the **other** orientation `μ=1,k>p`, use (2),(5) with `n=p`. Suppose `s=1`, F even and `2euF>p`. Then there is a Type II solution at four, with no phase cutoff and **without** asking for the HINGE2 §2 test `H−1|p+r` at a divisor r of H.
+
+Indeed `b=a−Fu b′` and `p=u(H−1)b′²−e b²` give a doubled-budget launch in the sense of [RAW](../z112/RAW.md) §14:
+
+    x=eu(F/2)a b′,    U=e a²,    V=u b′²,     4x−p=U+V,    UV|x².
+
+The half-factors in (2) give `(U,V)=1`. Also `(ab′,F)=1` by primitivity, so `UV/gcd(UV,x)=ab′`. Thus the price in RAW is `euF/2>p/4`; its quotient `(U+V)/(4x−p)` is one and its stripped labels are e,u. RAW gives `2euF=p+e+u`, paying with denominators `euF/2, peF/2, puF/2`.
+
+For a control at `p=4328641≡121 mod 840`, use
+
+    F=2, e=92099, u=12, k=63615477820785023691287,
+    (a,b,a′,b′)=(831101281,415550617,153087176443027,17314611),
+    M=165338519152219247890341920846940.
+
+Both marks hold at **eight** and fail at sixteen, with `v₂(M)=2`; neither specializes at four on the original labels. But `p+e+u=4eu` pays four, not eight by this identity. The HINGE2 test misses: `H=4420752` and the only possible r is `H−1−p=92110`, not a divisor. The control was built **from** the payment by three root exchanges starting at `(a,b′)=(1,1)` (see `raw_exit()` in the §11 replay); no way of forcing this price at an arbitrary prime is claimed.
 
 ## 11. First determinant at a numerator-eight failure
 
