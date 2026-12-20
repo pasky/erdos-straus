@@ -199,6 +199,23 @@ Theorem 14 PROVED rel. Thms 2, 13 and the HINGE2 §5 prime inputs; its C part CO
   statement level and did not re-derive it. (ii) Theorems 3, 4, 14 are one barrier family ("no recycling of the
   supplied alphabets"); export as one FRONTIER §6 line with Theorem 13 as the reusable statement.
 
+### Pin 11 — `a34ffed4805ad0b4ded03ecd924fdbe536dd5bbd` (§19, Thm 15; Evertse citation): ACCEPT
+
+Pin-10 citation fix adopted (Evertse 1996, Thm 3, large solutions; C and `H₀` independent of the place set). Theorem
+15 PROVED rel. Theorem 13 and the inputs of Theorem 5 (paper-level review; intricate, no gap found).
+
+* Sieve re-preparation `D′=D∏_{3≤r≤R}r`, `k≡2 (3)`, `k≢0,1,−1/p (r)`: all primes `≤R` of `Z₀` lie in S (only 3,
+  pre-seeded when `p≡1 (3)`, `χ(3)=1`). Pool, Y-block (single depth `w+1`) and ℓ added by the one-block rule with
+  `O_{p,S,n}(1)` deletions via Theorem 13.
+* Offenders avoiding k: outside primes from `Z₀/ℓ` only; per squarefree m at most `C_p^{O(1)+ω(m)}` candidates;
+  loss `(log R)²(t/φ(t))²/t ≤ (log R)²R^{−1/4}m^{−3/2}` (reviewer checked both regimes `m≥R`, `m<R`), summable;
+  large-t regime and endpoint `X^{1/2+o(1)}·D′L/X→0`.
+* Offenders using k: k is the largest alphabet prime and positive; negative outside-S primes share one depth ≥2 and
+  (14) separates Y (depth `w+1`) from `Z₀` (depth `≤w`), so their radical is `≤X^{1−4δ}`; at most `X^{1−4δ+o(1)}` bad k.
+* Order `R→H→X` explicit; lower constant of (13) independent of R,H; upper losses gain `(log R)³`, absorbed by H.
+* **Framing.** Theorems 3/4/14/15 form one "no recycling of supplied alphabets" ladder (BARRIER-SCOPED); it does not
+  touch supply of a common label by new primes.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
@@ -211,8 +228,9 @@ Theorem 14 PROVED rel. Thms 2, 13 and the HINGE2 §5 prime inputs; its C part CO
   `√(Q+1)`, `(Q+3)/2`, `Q+2`, sharp); Theorem 11 (uniqueness of the common pair at large k, CONDITIONAL on (V));
   Theorem 12 (unconditional power separation `r>H₁^{1/(8+η)}` of two common pairs, via Padé + Siegel); Theorem 13
   (at most `C_p^{|S|+1}` common pairs with one sign side on S, rel. Evertse's quantitative Subspace Theorem).
-* **Scoped no-gos / constructions (METHOD-CX):** Theorems 3–4 (the HINGE2 supplies' conclusions do not imply a
-  recyclable alphabet; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
+* **Scoped no-gos / constructions (METHOD-CX):** Theorems 3–4, 14–15 (the HINGE2 and Theorem 5 supplies' conclusions
+  do not imply a recyclable alphabet, even jointly over infinitely many supplies incl. multiplier primes and the
+  whole unchosen cofactor; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
   provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
   output is itself an HJ certificate) with the 8/241 controls; Theorem 9 and the 8/241 boundary witness (sharpness;
   no numerator-uniform transfer at the non-strict boundary); the §14 exact-sum witnesses at 8/241.
