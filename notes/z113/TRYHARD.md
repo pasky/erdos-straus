@@ -338,7 +338,8 @@ U = (i) ∪ (ii) (there U_II; `Z59_CONV2.md` Lemma 1(iii)): U(n) ≥ 1 ⟺ some 
 to that note (and to DK Thm 4.5 / HJ_DEEP Prop 2.1 cited there).  What is added here is the half f ≡ 1 (mod 4): the same
 symbol decides there too, its value −1 being realised by the Type I line (iii) (x even) or by 4 ∣ y (x odd; such a point
 is already in Lemma L through f′ = yz − 1).  So J⁺ is Lemma L(J) with the hypothesis f ≡ 3 (mod 4) dropped, at the cost
-of leaving Type II: e.g. 4545 has no word with a letter divisible by 4 but has a point on (iii).  A `git grep` of `Z60_LOPEZ.md` and `Z60_LOPEZT.md` did not show this extension (their witnesses are f ≡ 3 mod 4 and the
+of leaving Type II: e.g. 4545 has no word with a letter divisible by 4 but has a point on (iii).  A `git grep` of
+`Z60_LOPEZ.md` and `Z60_LOPEZT.md` did not show this extension (their witnesses are f ≡ 3 mod 4 and the
 lines Type II); the rest of the campaign was not searched, so no novelty is claimed.  The sign-free part of J⁺
 (r ≡ 0, 3 mod 4) is exactly the a = 1 line.
 
