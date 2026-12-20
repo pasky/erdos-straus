@@ -183,3 +183,17 @@ dictionary; at 4545 the minimal odd positive period is exactly 3.
    characterisation here; not applicable since nothing is forced. Add one line saying so.
 4. Proposed triage: keep NULL for ES; the exportable item is one FRONTIER §6 BARRIER-SCOPED line (see §7 below).
 **Verdict pin 3: ACCEPT-WITH-FIXES** (proof checked; no error found; fixes are statements of dependence and scope).
+
+## 7. Reviewer's proposed export (for the director; the author's note §0 is authoritative for its own delta)
+* **STATUS:** no change (no forcing, no ES progress). Agree with author's Triage NULL.
+* **FRONTIER §6, one line (BARRIER-SCOPED / METHOD-CX), draft [REISEN]:** "(z114 `notes/z114/EISEN.md`, cross-lab reviewed
+  `data/z114/xreview/REVIEW_EISEN.md`) Non-abelian/theta-winding route at level p. PROVED (rel. classical θ/η/λ identities):
+  on Θ=Γ(2)∩Γ₀(p) the winding ν of (θ₃(z)/θ₃(pz))² is onto ℤ with (−1)^ν=χ_p; full Type II ⟺ ν=1 on the cone of loops whose
+  f- and inverse-D-conjugate words are letter-positive (signed three-run words already force positivity); at every prime
+  p≡1 (4) such paired-positive based loops exist with ν-semigroup of gcd 1 (acyclic Farey overlay). Not forcing: bounded-
+  class unipotent positivity at ν=1 and actual odd positive ν (=3) both hold at 4545, which has no Type II; the missing
+  step is the minimum ν=1 (B2). Positive-word gradings (q-Burau/MGO, Raney transducer) select five-slice words exactly but
+  degree (64, 162 ≫ 3), critical first-return means (>4 at 409, 5569) and three descents (sinks 938@5569, 84@409) fail."
+* **FRONTIER §4 checklist addition (optional, one clause) [REISEN]:** "for non-abelian/iterated-integral routes, test the
+  composite control 4545 (χ≠1, no Type II) and the abelianisation principle: group relations inform an F₂-character only
+  through their mod-2 abelianisation."
