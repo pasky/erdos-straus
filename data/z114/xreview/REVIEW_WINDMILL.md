@@ -66,3 +66,7 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   hand-checked; GRH prime-count input standard. Prop 6: outline only.
 * Main objection: Props 5–6 prove only NEGATIVE method statements; a certified single instance would refute the same
   implication unconditionally. Recommend demotion (LANE: no safe-lemma sprawl).
+* **R8 (reviewer, on live 20:19).** Directed arcs k→D (k|w), D→k (L|w): opposite arcs at a pair ⇔ kL | M_k+D ⇔ Type II
+  (hand-proved, agree; 149713 4-cycle hand-checked). Each arc is one CRT half of the Type II divisibility plus a QR
+  condition; digraph structure forces cycles, not 2-cycles; pigeonhole needs per-pair arc density > 1, available only for
+  L=1 (the k | p+4 family, which fails i.o.). Reformulation of B2, not a forcing.
