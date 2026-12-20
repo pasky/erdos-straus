@@ -2,13 +2,13 @@
 
 Result: At **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and the HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made.
 
-Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix.
+Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
 Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9.
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab on §§1–5 (live review; §0 scope and wording clarified afterwards); none yet on §§6–9.
+Review: RCOMMON cross-lab on §§1–9 (live review; scope and bridge wording clarified afterwards).
 
 Triage: BARRIER-SCOPED
 
@@ -19,7 +19,7 @@ STATUS delta: none
 | Screen | Scope |
 |---|---|
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
-| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Neither the common multiplier in HINGE2 nor even the shared-product size in §6 decides ES. The obstruction is uniform; any use for positivity must still distinguish four. |
+| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Neither the common multiplier in HINGE2 nor even the shared-product size in §6 decides ES. The obstruction is uniform; any use for positivity must still distinguish four. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
 | F4 restricted zeros | No line-positivity claim. The restrictions below hold at the fourteen (★) zeros, the 38 restricted zeros and the twelve C-even controls in `data/z58/screens/` whenever in the prime domain. |
 
@@ -159,9 +159,11 @@ The sole nonintegral factor T has one denominator prime; `T/Z≡1` and `R/S≡�
 
     R₀ T₀^m ≡ −S Z^m mod k.                                         (9)
 
-For **any** two instances of these factorizations with positive integral residuals `R₀,S,T₀,Z` and positive integral defect denominators Q, the same residuals and prime k, odd exponents m,n with `gcd(m−n,k−1)=2` force `T₀/Z=±1 mod k`. Then `k|R₀T₀+SZ`. These labels divide the respective labels of both rows, so have both marks. The p-unit sum follows by §1's character test. If both pairs `(R₀,S),(T₀,Z)` are nontrivial, their two signs on a product dividing both row products give `k≤4p⁴+1` already by HINGE2 §10. In particular one cannot have such a nondegenerate bridge with k unbounded at a fixed p. Our construction instead makes `v` generate the group of squares mod k, so m is fixed modulo `(k−1)/2`. It puts k below the shared product, **not** in the two-exponent regime.
+**Proposition 6 (the two-exponent bridge, relative to HINGE2 §10, MIRROR §7.1 and CONTACT §11.1).** Suppose both full marks in (8) hold on primitive, p-unit rows with k prime dividing both sums, and (9) holds with positive integral residuals and odd m. Suppose `R₀T₀` divides both A,C and `SZ` divides both B,D, as here or in the one-defect model of HINGE2 (14) with `R=R₀ Q^m,T=T₀/Q`, Q integral. Just a **second congruence** (9) with the same residuals and odd n, `gcd(m−n,k−1)=2`, gives a common pair on `R₀T₀,SZ`. If both `(R₀,S),(T₀,Z)` are nontrivial then `k≤4p⁴+1`. In either case, at fixed p and `k→∞`, the required residual product is `k^{2+o(1)}`.
 
-In fact even seeking another common pair anywhere in the box of P at this k would fail for large k. By MIRROR §7.1 as used in §3, a common pair in orientation `μ=p` at unbounded k needs product `k^{2+o(1)}`, not just a product larger than k. In orientation `μ=1`, CONTACT §11.2 bounds k at sufficiently deep phase. No such restriction on arbitrary **separate** marks was used to obtain (8).
+Indeed division forces `T₀/Z=±1 mod k` and `R₀/S` has the opposite sign. Thus `k|R₀T₀+SZ`; both marks descend by divisibility and the p-unit sum follows by §1's character test. The two nontrivial signs give the asserted bound by HINGE2 §10. If one pair is trivial, the other is already the common pair. At **any** phase a common pair in orientation `μ=p` at unbounded k has product `k^{2+o(1)}` by MIRROR §7.1 as used in §3. Even in the other orientation the product is at least `4(k²−p²)/p⁴` by CONTACT §11.1 and (2).
+
+Thus the same-k bridge cannot be used with the fixed residuals of the HINGE2 §9 supply and k taken arbitrarily large afterwards. In Theorem 5, `v` generates the group of squares mod k, so m is fixed modulo `(k−1)/2`. Even disregarding this and looking for *any* common pair on a product dividing P at this k cannot succeed: P is short by a factor at least `k^{1/2−o(1)}`. This retires the bridge for both supplies, not for bounded k.
 
 ## 7. A weighted prime choice at fixed p
 
