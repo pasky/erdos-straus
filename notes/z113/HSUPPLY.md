@@ -9,7 +9,7 @@ Result (price): §10 decides payment of **any** positive rational triple of `4/p
 Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet; density readings use fixed-AP PNT and reciprocal sum divergence); CONDITIONAL (§4 infinitude illustration on Bunyakovsky); CERTIFIED (§6, §11 example, §§12–13, coverage below); Assessment on the missing unweighted supply.
 Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–13). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
 Review: cross-model live review RHSUPPLY through `936cd8318` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–11 proof review, sample replays and independent §10 implementations; §11 author enumeration replay and reviewer shallow BFS; §12 independent ES enumeration). §13 author Python engine, additional author C++ center list check. For subsequent review of §13 and §10's height guard see the separate RHSUPPLY report.
-Triage: BARRIER-SCOPED
+Triage: BARRIER-SCOPED + METHOD-CX
 STATUS delta: none
 
 ## 1. What needs supplying
