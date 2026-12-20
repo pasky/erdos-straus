@@ -276,6 +276,16 @@ and numerator 4 is the sign (n/w) = −1; for numerator 8 the lift is from modul
 for x ≡ 2 (4) (already (ℤ/16)^× for x = 2), not of exponent two, so the line 8 ∣ z is not cut out by quadratic symbols.
 It is also where T1 lives: at a square the sign is always +1.
 
+**Corollary 2 (the same criterion without symbols).**  Put ρ = x and t = z, so w = ρt − 1.  Then: *if there are an
+even ρ ≥ 2 and t ≥ 1 with (ρt − 1) ∣ (n + ρ), and not (ρ ≡ 2 (mod 4) and t ≡ 1 or 2 (mod 4)), then ES(n).*  Of the eight
+classes of (ρ mod 4 ∈ {0, 2}, t mod 4) six are good; the trivial pairs (ρ,t) = (2,1) (w = 1) and (u+1, 1), u ≡ 1 (4)
+an odd divisor of n + 1, sit in the two bad ones, and at a square *every* pair does (Lemma W⁺(c)).  Equivalently, in
+terms of one odd modulus w: ρ is the least positive residue of −n modulo w, and the hypothesis is "ρ is even, ρ ∣ w + 1
+and (−ρ/w) = −1" — compare NF1(iii), where the 4 sits in "ρ ∣ (w+1)/4".  The three-line statement "(i) ∪ (ii) ∪ (iii)
+is non-empty" is thus: *the character χ_n is not identically +1 on the sparse set W(n) = {odd w : ρ_w(n) even, ρ_w(n) ∣ w + 1}*
+(≍ log²n elements, no multiplicative structure) — a least-nonresidue problem on a set far too thin for Burgess-type
+tools (Assessment).
+
 *What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
 integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it) must still lie in the class
 −1 modulo x, and (x/n) = −1 forces a nonresidue prime q ≥ 11 into x, so the group (ℤ/x)^× is not of exponent two.
