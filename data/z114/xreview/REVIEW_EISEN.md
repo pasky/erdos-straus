@@ -41,6 +41,13 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 * #10 19:55 — pin-2 review summary; reflection kill of the |J| contour confirmed.
 * #11 19:57 — Cantor/Newhouse route: real-parameter test (works for real p, 625, 4545 ⇒ cannot give Type II); depth is the
   whole problem; Hall/Astels literature.
+* #12 20:03 — odd-ν existence is not ν=1; 4545 control requested → author's witness ν=3 at 4545 replayed independently.
+* #13 20:25 — flow dual is LP duality (controls 4545, squares); **correction**: J ≡ H_m(λ) mod p (Hasse polynomial, not its
+  inverse), replayed at 5, 13, 17; Mazur transfer must be sourced.
+* #14 20:35 — sublinear odd ν is a cap (B3 regime); citations; consolidate.
+* #15 20:58 — tail-swap of ν=2 returns correct but 4545 has ≥118 ν=2 contacts and no ν=1 (replayed): primality must enter at
+  the meeting step; #16 21:03/21:08 — intersection-rank needs 4545 control; holomorphic LP is re-encoding unless an explicit
+  extremal differential is exhibited (author then proved the W₄/S₃ cap, §13).
 
 ## 3. Independent replays
 | claim | script | result |
@@ -49,6 +56,20 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 | U_p, G_p have no telescoping closed form | `usum2.py 5 13 17` | denominators = product of all distinct c_A |
 | split identity h_A = 1+h_b(t)+h_d(s), inequalities, χ(A)=χ(bs) | `split.py 409 577 1201 2521` | 4700/4700, 0 failures |
 | at h_A=2 exactly one of s=1, t=1 | `split3.py 409 577 2521 15121` | confirmed (8+8, 14+14, 7+7, 21+21) |
+| negative-loop counts by HJ length (scale table) | `rdist.py` | 409, 5569, 26881, 102001 (see #5) |
+| H≤3 dictionary (brute enumeration) | `hcost.py 409 160` | labels = negative L₃(409) |
+| (2,2) balanced loops: sign vs 4∣mn | `bal22*.py` | 4∣mn ⇒ χ=−1 always; converse fails |
+| 8∣M family empty at E₈ primes; Type II counts | `f2bal.py` | 0 at 11,17,131,241; 105:3, 409:14, 3361:4, 4545:0, 625:0 |
+| all-odd ⟺ Type II (labels, matrices) | `allodd.py`, `allodd2.py` | 17, 241, 409, 2521: exact |
+| winding formula (5), ν=1 on Type II, ν=−1 proof element | `wind.py`, `wind2.py` | p=17, 41: all agree (numerical path integration) |
+| three-run Φ law | `phichk.py` | 400/400 |
+| 4545 ν=3 witness; 15 contact lines | `w4545.py`, `chkcontacts.py` | all verified |
+| potential (8) monotone; no common slit crossed | `potential.py` | p=13, 17: 2115 crossings, 0 failures |
+| cusp peripheral ν | `cusps.py` | 0,0,±(p−1)/2,0,0,∓ at 13,17,29,41 |
+| J ≡ H_m(λ) mod p | `hasse.py` | 5, 13, 17 |
+| ν=2 contacts at 4545 | `nu2.py` | 118 (q≤1500), no ν=1 |
+| §12 transition table | `table.py` | p=17: 1149 f + 2452 g transitions, 0 mismatches |
+| IFS pressure, U/W₄, elliptic coset rep | inline mpmath / python | 1.0106563 > 1; checked at 13…5569 |
 
 ## 4. Reviewer lemmas [REISEN, unverified by author]
 * **Abelianisation principle.** χ_p is an F₂-character of Γ₀(p)/±1; any group relation among loops informs χ only
