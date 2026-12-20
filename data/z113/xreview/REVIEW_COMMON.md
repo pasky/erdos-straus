@@ -3,7 +3,8 @@
 Investigator: COMMON (GPT Astra), branch `side-agent/z113-common`. Reviewer branch `side-agent/z113-rcommon`, base
 `8d6d77ed1ccdd18a012cda43347bdfb4eca50356`. Cross-lab (Opus reviewing Astra). Not externally refereed.
 
-**Status:** in progress; pins 1–18 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
+**Status:** FINAL. Author `.done` at `9f8e7101158c64462cc8153bbdb4a1b5280e1d90`; all 19 pins reviewed; verdict
+**ACCEPT** at the scopes below.
 (Report-history note: commits `7742f94f3` and `b5f9760a1` of this file were accidentally empty/truncated by a
 reviewer tooling race — an edit and a commit ran concurrently; content restored from `dc7c66cd0` and the lost pin 6,
 12, 13 sections rewritten from the live `COMMON.review` entries, which are the primary record.)
@@ -296,7 +297,27 @@ Review/Triage/F2 lines match the reviewed content. Off-note lead (s>1 control at
 cannot occur at any (★) prime zero in the domain, e.g. 5569 (`data/z58/screens/star_prime_zeros.txt`). The author's
 self-correction of the F4 row is right; the reviewer had accepted pin 16 without flagging this F4 consequence.
 
-## Overall assessment (draft, to be finalised at the author's final SHA)
+### Pin 19 (FINAL) — `9f8e7101158c64462cc8153bbdb4a1b5280e1d90` (§6 deep-bridge finite check, `deep_bridge()`): ACCEPT
+
+Under the stated cutoff the order of p on the residual product is below `2^{v₂(M)}`, so `W≡1` and
+`RSTZ|(pk+1)/h|N=(pk+1)/4`; `R+S≥k` gives `RS≥k−1`, `T≥Z+k` gives `TZ≥k+1`, so `k²−1≤N` and `k≤⌊p/4⌋`.
+Independent exhaustive replay without the `TZ≤N/(k−1)` pruning (`RCOMMON-scratch/bridge.py`, all divisor splits of N
+for prime `k≡3 (4)`, `k≤p/4`): no `(R,S,T,Z)` at 241 or 5569; the reviewer's unpruned candidate lists contain the
+note's. Pinned script passes. Scope (nondegenerate prime k, deep phase; not degenerate projections, shallow phase or
+ES) is stated. (Reviewer side observation, unverified beyond the run: also no hits at 17, 41, 73, 89, 97, 113.)
+
+## Final verdict at `9f8e7101158c64462cc8153bbdb4a1b5280e1d90`
+
+**ACCEPT** (cumulative; all 19 pins reviewed; every ACCEPT-WITH-FIXES item was fixed in a later pin). Coverage: the
+whole diff `8d6d77ed1..9f8e71011` — `notes/z113/COMMON.md` §§0–19 and `scripts/z113_common_transfer.py`; no other
+files changed; final script replayed (passes). Cross-lab (Opus on Astra), live, not externally refereed.
+Labels as in the note's §0 are correct: PROVED rel. named inputs (QR, Dirichlet/PNT/SW/BV/BT, linear and upper
+sieves, number-field and Evertse quantitative Subspace, Siegel, CONTACT §11, MIRROR §§7,11, HINGE2 §§5,10,11,
+DEDEKIND_ES §4, RAW §14); CONDITIONAL on Dickson for Theorem 4, the §18 C part and the §11 family; CONDITIONAL on
+rational truncated Vojta for Theorem 11 only; CERTIFIED finite controls (8/241 ×4, 4328641, 2521, §6 bridge at
+241/5569), all independently replayed by the reviewer.
+
+## Overall assessment
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
   decisive step is untouched. The note says so in §0 and in each section.
@@ -322,6 +343,19 @@ self-correction of the F4 row is right; the reviewer had accepted pin 16 without
   Quantifier order explicit (k after factors in HINGE2; p last in Thm 9). No almost-all-p leakage (Thm 5 averages
   only auxiliary k at fixed p). No conditional input silently unconditional: Dickson (Thm 4, §11 family) and (V)
   (Thm 11 only) labelled; no Kummer/Dedekind ERH, EMW or openai family-385 used.
-* **Proposed export:** one FRONTIER §6 line (merge with the z112 HINGE2 METHOD-CX line: "common label at a prescribed
-  prime: HINGE2 supplies cannot be recycled; bridge retired; Thm 1 comparability; FG≥Q+1 coincidence, sharp at
-  8/241"), WAVES line; STATUS delta none.
+* **Proposed export:** one FRONTIER §6 line merged into the existing CONTACT/HINGE2 entry (the author's `.done`
+  text is acceptable; reviewer would add "Theorem 1 comparability; Lemma 16 sparsity of common multipliers;
+  HINGE2 two-exponent bridge retired (Prop 6; §6 finite check at 241/5569)"), plus a WAVES line; STATUS delta none.
+  Keep Theorem 11 (the only (V)-conditional item) out of unconditional summary text.
+* **Process note (reviewer).** The reviewer missed the (★)/F4 consequence of the pin-16 RAW exit; the author caught it
+  at pin 18. Two intermediate commits of this report were truncated by a reviewer tooling race and restored (see
+  Status); the live `COMMON.review` file is the primary timestamped record.
+
+## Leads inventory (author `.leads`, checked)
+
+All retired or recorded with exact scope: direct recycling of HINGE2 alphabets (superseded by Thms 3/4/14/15);
+composite-k/Kummer-ERH construction (15:50, unpinned, no consumer; would be CONDITIONAL on Kummer ERH); shallow μ=1
+`s=b=1` signed word (retired, signed five-slice positivity); MIRROR §18 D=2 branch (retired); §10 partial quotient
+test (kept only with a new small-F supply); §12 unit-label route (fails at 2521); §§15–16 composite bridge (open
+only in the escape regime `gcd(H₁,H₂)<max(H₁,H₂)^{7/8+o(1)}`); §§17–19 extension to all of `pk−1` (retired, no
+consumer); RAW s>1 scaling (28097 control replayed by the reviewer; retired). No unpinned near-result is lost.
