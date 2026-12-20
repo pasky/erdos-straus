@@ -68,5 +68,16 @@ qD = bp + s² with |s| = 1, the new state again satisfies q(bc − v²) = bp + 1
 (0 mismatches). As qr² ≡ −1 (mod d), reaching r = 1 implies d | q + 1: the certificate p = a′dc − c − d is fixed by the
 starting invariants (q, c, d). The descent pays only when the start already contains the certificate (critique R4).
 
+**Live idea "z-neighbour onto the §3 frame" / "common plane determinant" (SELLING.live 19:48–19:52) [R].**
+(i) L has a primitive plane of det q ⟺ adj L primitively represents q; the perpendicular projection then has norm p/q for
+*every* lattice, so "all binary shapes of det q + all glue" is the set of all classes with a plane of det q. The move uses
+L only through PD(L) and, by the author's HOLZER-type lemma, is a z-neighbour with z ≤ √q: unbounded index.
+(ii) Thinness for small q: 574/6449 classes at 102001 have a plane of det some negative prime q ≡ 3 (4), q ≤ 1000
+(`adjmin.py`); heuristically O(Q^{3/2}) classes for q ≤ Q, independent of p.
+(iii) **Null model** (`planes.py`, 102001, planes up to 25000): reproduces the author's "all 6434 nonterminal classes drop,
+max least q 21717"; with prices randomly permuted over the classes (5 shuffles) all 6434 still drop, median least q
+1184 (real 1196), max 14208–21567; price-3 median 6383 real vs 6252–9403 shuffled. No gradient: random reachability.
+(iv) Any proof of a drop from price 3 at general p has to exhibit a price-≤2 lattice, i.e. the certificate itself.
+
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
