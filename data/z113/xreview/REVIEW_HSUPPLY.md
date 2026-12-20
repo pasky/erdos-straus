@@ -1,6 +1,6 @@
 # z113 HSUPPLY — live cross-lab hostile review (RHSUPPLY, Claude Opus)
 
-Status: IN PROGRESS (live); last author pin reviewed `687090b22`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
+Status: IN PROGRESS (live); last author pin reviewed `5f53a2e56`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
 Reviewer scratch (scripts, replays): `.pi/side-agents/campaign-z113/RHSUPPLY-scratch/` in the main checkout.
 Labels below: "reviewer" marks RHSUPPLY-originated math or computation (unverified by the author unless stated).
 
@@ -20,6 +20,7 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
 | `f172182886c5e6521f851f730cbc3af112a08337` | §7: for p≡1 (4), 4∣m, p∤m, the full share-pivot orbit of an integral m/p triple meets ℤ[1/p]³ only in its permutations; §8: p-weighted doubled tests (`mX−p∣U+pV`, `mX−1∣U+pV`) have above-threshold witnesses `H=CJ>p/m` at every p≡1 (4) (rel. Dirichlet) and at 8/131, 8/241, none payable by pivots | **ACCEPT-WITH-MINOR-FIXES**; §7 PROVED elementary (at-p refinement of z82 CAP_TO_ES §1 squareclass invariance), §8 PROVED rel. Dirichlet; BARRIER-SCOPED + F2 information |
 | `7f1815619ee1ab5a338e9ffdba684e157a2eae1b` | §9: on the §8 orbit (m=4, prime q, `p^i>20B²`) the only points with a denominator variable of height ≤B are the seed (slot J) and its C-pivot (slot pJ/q); all pair ratios have height ≥C/2. Hence a final free resplit pays iff ES has a solution containing `J=(p+q)/4` — the original Type II test at window q; fails at 3361, q=31 | **ACCEPT**, PROVED elementary, METHOD-CX |
 | `687090b22cd48644709b0bc2803b8055efe3e3cc` | fixes to §§7–9 applied; §10: for any positive rational triple of 4/p (p≡1 (4)), its full pivot orbit contains an integral triple iff (1) `T²/(16u₁u₂u₃)∈ℤ[1/p]`, (2) the p-adic share valuations centre to (0,0,1) by unit pivots, (3) the centre (10) has `d=4H−pt>0` and (`t=1` or `d=1`); also no nonintegral ℤ[1/p]³ orbit contains even a failed unweighted launch | **ACCEPT**, PROVED elementary; METHOD-CX (exhaustive negative for the pivot route) |
+| `5f53a2e56234d1a88ca3933dfb78205202dffc5a` | §11: for p≡1 (4) with every prime factor of (p+1)/2 ≡1 (4) (else ES by the classical (p+1)-family), Dirichlet-chosen q and unbounded odd i such that the §8 supply orbit shares no slot and no ray with any paid orbit, even allowing one free slot/ray resplit between arbitrary pivot words; explicit 2521, q=199, i≡99 mod 198 | **ACCEPT-WITH-MINOR-FIXES** (state the thin hypothesis set precisely), PROVED rel. Dirichlet, METHOD-CX |
 
 ### dc073158b — hostile derivation
 * **§1 (D-formulation, p-unit).** `D=x²F²/(uv)=HJF²`, `yz=Dx²`, `y+z=D(4x−p)`, `H=gcd(x,D)`: checked. `p|x` with D integral
@@ -109,6 +110,16 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
   pivots each), p≤53: 4000/4000 agree, 1988 positive (`proc10.py`); 598/598 random centres agree with (11) (`crit2.py`).
 * Reading: pivot orbits are classified by their p-adic centre, and a centre pays iff it is an RAW §14 launch with
   `H>p/4` (`t=1`) or its Type I mate (`d=1`). Pivot-based supply = supply of such a centre = B2.
+
+### 5f53a2e56 — §11
+* Hand-checked: `v₂(X_i)=v₂(a_ja_kJ)` constant; exact p-free label matching at rays; paid labels ≤`p⁴`; Dirichlet class for q
+  (reduced, plus `(q/p)=−1`); `v₂(C)=1`; prime `z|(p^ℓ+1)/(p+1)` has `ord_z p=2ℓ`, `z>B`, odd `v_z(C)` by LTE; the
+  coefficient-1 ray forces paid labels 1, odd p-valuation of the ratio, hence a payment `(x,px,y)` and a divisor ≡3 (4) of
+  `p+1` — excluded by hypothesis.
+* 2521 instance: author replay (9 triples, 7 label sets, max 2-power 4); reviewer: `2521^99≡−1 (199)`, `J=680`, `C/2≡3 (8)`,
+  `(p+1)/2=13·97`; sanity BFS depth 4 (46 supply vs 414 paid nodes): no common slot or ray (`s11.py`).
+* Fix: the hypothesis set is infinite but of relative density 0; it is exactly the complement of the classical
+  `(p+1)`-family — state it so, not "each p≡1 (4)".
 
 ## Lead inventory (tracked from `.leads`)
 * 15:18 KEEP D-formulation/Baker: became §§1,5 (accepted).
