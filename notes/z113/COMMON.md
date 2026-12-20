@@ -4,11 +4,13 @@ Result: At **any** even delay the four sign factors of a common pair on the posi
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9.
+Result 3: A quotient test on a **partial** overlap pays four; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson.
+
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms.
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab on §§1–9 (live review; scope and bridge wording clarified afterwards).
+Review: RCOMMON cross-lab on §§1–9 (live review; scope and bridge wording clarified afterwards); none yet on §§10–11.
 
 Triage: BARRIER-SCOPED
 
@@ -19,7 +21,7 @@ STATUS delta: none
 | Screen | Scope |
 |---|---|
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
-| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Neither the common multiplier in HINGE2 nor even the shared-product size in §6 decides ES. The obstruction is uniform; any use for positivity must still distinguish four. |
+| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The obstruction is uniform; any use for positivity must still distinguish four. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
 | F4 restricted zeros | No line-positivity claim. The restrictions below hold at the fourteen (★) zeros, the 38 restricted zeros and the twelve C-even controls in `data/z58/screens/` whenever in the prime domain. |
 
@@ -252,3 +254,60 @@ It remains to prescribe
     W≡−1/(pk) mod v^{s_v+m−1},        W≡−pk mod q^{s_q+z(m−1)},
 
 using subscripts for the corresponding pool valuations. Both targets are 1 to the initial precision by (10). Powers of `p^{B₀}` fill each such principal-unit group at any higher precision by odd-prime binomial lifting. This imposes just one congruence on j modulo a power of v and one modulo a power of q, compatible with oddness. The low powers on the other row are already covered. The two full marks now follow from the signs on P, using `pk≡1 mod Y`; the dyadic precision is exact by (10) and `W≡1 mod 2h`. Letting J run through factorials proves Theorem 5. ∎
+
+## 10. A four-only exit at a partial overlap
+
+Keep the two full marks in (8) and the primitivity, p-unit and sum conditions, but discard its factorization and size requirements. Take `D=1` on the second row, with arbitrary `B` on the first. The reverse orientation `hAB | pW+k, hC | 1+k p^{M−1}` is allowed throughout. Neither k prime nor large phase is required. HINGE2 G used the **sum** `k=C+D` and an even dyadic label D. Instead consider the **quotient**
+
+    F=(C+1)/k,    f | gcd(C,AB),    W≡1 mod f,     n=C/f.
+
+In particular we may use the entire positive part of the overlap, or any of its divisors. The integer n includes **all the private part** of C; no sign condition on W there is assumed. The marks imply
+
+    f | p+F      (reverse: f | pF+1),      f n≡−1 mod F.            (16)
+
+**Theorem 7.** Either of these tests suffices for ES at p:
+
+1. `F|n−1` and `χ(n)=1`. Given this divisibility the sign test costs only the dyadic data: for `F=2^a F₀,n=2^b n₀` with odd parts `F₀,n₀`,
+
+       χ(n)=(−1/n₀)^{(F₀+1)/2} (2/n₀)^a (2/F₀)^b.                (17)
+
+2. `4|F` and `4F|(n−1)²`.
+
+There is a test of the first divisibility just on the two quotients and the determinant when `B=1`. Put `G=(A+1)/k, j=(A−C)/(f k)`, an integer since `gcd(k,f)=1`. When `(F,j)=1`, `F|n−1` is equivalent to `F|G+j`. In particular at the first positive determinant `A/f−C/f=k`, the test is `F|G+1`. The quotients need not coincide.
+
+**Proof.** The marks give (16) by reducing modulo f and multiplying by F. For odd `r|C` prime, `p^{M−1}≡−1/F` there (reverse: `−F`), so `χ(r)=(−F/r)`. Also `χ(C)=−1` by the Jacobi calculation of §1 using just the second mark: `−pk` is square at each such prime, `C≡−1 mod k`, and even C requires `k≡7 mod 8`. Thus `χ(n)=(−F/n₀)`. Reciprocity and `2^b n₀≡1 mod F₀` give (17).
+
+In test 1, `χ(f)=−1` and `F|f+1` by (16). In the first orientation write `f=F t−1, p+F=f g`; this is the word `p=F t g−F−g`. In reverse write `pF+1=f g` with `f=Ft−1,g=Fs−1`, giving `p=F t s−t−s`. In either case apply the negative-character five-slice theorem of [DEDEKIND_ES](../../DEDEKIND_ES.md) §4 (including its boundary case, as in DRIFT §7). For the determinant version use `G=F+f j` and (16). In test 2, `f+1≡(n−1)/n mod F` implies `4F|(f+1)²`: changing by a multiple of F preserves the required divisibilities at each prime since `4|F`. Apply the elementary payment in HINGE2 §11 with D there replaced by F. These are payments for **four**, not a claim that the original k or the stripped label f yields an ordinary mark at eight. ∎
+
+**Size of the target.** Test 1 requires `F≤p+2` (not a bound on k). In the first orientation either `f=F−1` and `f|p+1`, or `f≥2F−1` and `f≤p+F`. In reverse both factors of `pF+1` are `≥F−1`. Test 2 requires `F≤(p+2)²`. In the first orientation let `g=(p+F)/f`; then `4F|(p+g)²` by `p+g=g(f+1)−F`. If `√F>p`, then `g≤(p+F)/(2√F−1)<√F`, impossible. In reverse `F′=(f+1)²/F` is a multiple of four with `f|p+F′` and `4F′|(f+1)²`, so `F′≤p²`. Thus `√F≤√F′+(p+1)/√F′≤p+2` by the endpoints on `[2,p]`.
+
+So the quotient has to be chosen on a scale depending on p even when k is freely moving. For a new source the key missing condition is the divisibility on n, **including** the private factors. The resulting f in test 1 is itself an HJ certificate, not a way around B2. Neither HINGE2 B/E nor Theorem 5 supplies the test: they leave a nonunit D, and even moving all of the P of (8) into C with `D=1` would make F unbounded as k grows. Conversely a **full** overlap `C|AB` here would give a common pair on `(C,1)` with one empty column, bounded by §1. The next example has genuine partial overlap and can have k unbounded.
+
+## 11. First determinant at a numerator-eight failure
+
+At `p=241,h=8` take
+
+    B=D=1,     A=1100461335,     C=370347564,     k=10581359,
+    M=266490678087616840073216,    v₂(M)=36.
+
+Both full marks hold at least at eight (no sharp valuation asserted), with `f=gcd(A,C)=69` and `W≡1 mod f`. Here `F=35,G=104`, `j=1`. In particular `F|G+1`, while `C/f` is even with dyadic valuation two, giving `χ(C/f)=1` by (17). The output uses `p+35=4·69`, giving denominators `69,482,33258`. There is no solution for `8/241`. Also the shared product 69 is too small to give any label sum divisible by this k. The output changes k, the labels and the numerator. The F in this example is odd; test 2 and HINGE2 G do not apply on these rows.
+
+Finite replay (one Python engine, trial division and direct modular powers; the second command reuses HINGE2 §3 for the independent question of nonexistence of an eight-triple):
+
+```
+ulimit -v 600000
+timeout 12 uv run --offline --no-project python -B scripts/z113_common_transfer.py
+timeout 12 uv run --offline --no-project python -B scripts/z112_hinge2_reflect.py
+```
+
+**Unbounded example, conditional on Dickson for five affine forms.** Keep p,h,f,F,G and the first determinant. Write
+
+    r₀=1341839,   r=r₀+L x,    L=8·175·3·5·7·13·23·241,
+    s=(416r+1)/175,     k=(276r+1)/35,
+    C=276r,             A=345s.
+
+Ask for simultaneous primality of `r,s,(r−1)/2,(s−1)/2,k`. The five forms of x are integral of positive slope, with distinct roots viewed in r (`0,−1/416,1,174/416,−1/276`). At primes dividing L all five are constant modulo the prime and units by the checked instance: the step remains a multiple of each prime after division by `2·175`. Outside the step all slopes are units (the only prime factors in the numerators of slopes in r are 2,3,13,23), giving at most five exclusions at primes `>5`. This proves admissibility.
+
+For arbitrarily large solutions, `r,s≡7 mod 8` and `k≡15 mod 32` (the increment of k contains `4·8`), and the residues of `r,s,k` mod p are `192,108,13`, respectively. The first two are squares different from 1. We have `C+1=35k,A+1=104k, A−C=69k`, and `gcd(A,C)=69` since the large primes r,s are distinct. The orders of p at r,s are the distinct odd primes `(r−1)/2,(s−1)/2`. At r require `W=−pk`, at s require `W=−1/(pk)`. Both targets are squares: `k≡1/35 mod r` and `k≡1/104 mod s`, and `(-35/r)=(-104/s)=1`. Indeed `4r≡1 mod 35`, so `(-35/r)=(r/35)=1`; also `s≡11 mod 13` by the affine formula, and `(-104/s)=(-2/s)(s/13)=1` since s is `7 mod 8` and 11 is nonsquare mod 13. Thus both conditions are attainable independently.
+
+At `3,23,5` require `W=1`; `pk≡−1` there by the sum identities and `p+35=276, p+104=345`. At 2 take `W≡1 mod 32`; `pk≡−1 mod 32`. Choose M by CRT, imposing any preassigned divisibility and these small periods, taking r,s so large that their prime periods are coprime to this requirement. This pays at every prime power of `8A,8C`. The labels, sums and multiplier are p-units by their fixed residues. Taking the divisibility through factorials yields the claimed family. This demonstrates that the partial-overlap test need not be confined to small rows. It is built **from** the known payment at 241, not a way to force the test at an arbitrary prime.
