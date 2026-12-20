@@ -455,11 +455,11 @@ attached to a prescribed prime that were found here are four:
 4. **zero-sum combinatorics** (Erdős–Ginzburg–Ziv) — upgrades the coset of (1) to the class once the integer has r − 2
    prime factors in the coset modulo r, sharp; the number of prime factors of the one integer n + r is not forced (K8).
 
-(1) and (2) meet only at n ∈ {3,4,6} (Mordell's mod-24 argument); (2) and (3) meet only in thin polynomial families;
+(1) and (2) meet only at n ∈ {3,4,6} (congruence-level statements); (2) and (3) meet only in thin polynomial families;
 (1) and (4) meet only for r ≲ ½ log log n and then only for typical n.
 What ES needs is a forced factorisation of a *degree-one* number pc + a in which one factor is ≡ −1 or −p modulo 4ac
-(so it is at least 4ac − 1, resp. 4acd − p); no source above supplies this, and the campaign's B1 (FRONTIER §3) already shows that
-congruence-only procedures cannot.  Nothing in this paragraph is a theorem about all proofs.
+(so it is at least 4ac − 1, resp. 4acd − p); no source above supplies this; for congruence-only
+procedures see the campaign's B1 (FRONTIER §3, with its stated hypotheses).  Nothing in this paragraph is a theorem about all proofs.
 
 A convenient way to state the gap (K11; known to the campaign as DK Thm 4.5 / FRIEZE Thm 1.2): on the numerator-free
 word set S(n) = {xyz − x − y = n} the numerator 4 costs exactly one Jacobi symbol — an odd divisor f of n + x in the
