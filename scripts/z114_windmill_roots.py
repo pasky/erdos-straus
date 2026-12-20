@@ -87,6 +87,26 @@ def fixed_exits(p):
           'first K from nonexit (x,b,t,b2)', sorted(turned))
 
 
+def class_check(p):
+    # G=1: ordinary Gauss reduction in parallel with doubly short roots.
+    forms = 0
+    for a in range(1, isqrt(4*p//3)+1):
+        for d in range(a//2+1):
+            c, rem = divmod(p+d*d, a)
+            if rem == 0 and a <= c:
+                forms += 1 if d == 0 or 2*d == a or a == c else 2
+    unordered = []
+    for w in range(1, (p-1)//4+1):
+        n = p+4*w*w
+        for x in range(2*w+1 if w%2 else 2*w+3, isqrt(n)+1, 4):
+            k, rem = divmod(n, x)
+            if rem == 0:
+                assert k%4 == 3 and k > x
+                unordered.append((x, k, w))
+    assert forms == 4*len(unordered)
+    print('  G=1 h', forms, 'unordered roots', unordered)
+
+
 def panel(p):
     odd, charge, chamber = [], set(), set()
     initial = lost = 0
@@ -108,6 +128,8 @@ def panel(p):
     print('  G exits', sorted(E), 'source overlap', sorted(charge & E.keys()),
           'row overlap', sorted(chamber & E.keys()))
     fixed_exits(p)
+    if p <= 577:
+        class_check(p)
 
 
 if __name__ == '__main__':
