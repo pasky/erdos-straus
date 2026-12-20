@@ -431,4 +431,52 @@ The first numerator is divisible by p by reduction at `A s` a p-unit; the second
 
 At `j=1` and `j=0` take `X=C J s t`, `U=A s²`, `V=B t²`. The displayed equalities give the two charts; `gcd(U,X)=A s`, `gcd(V,X)=B t`, so `H=CJ>p/m` in both. The integer root pair 1,1 in this construction is supplied **at high grade**, not at either required grade. A naïve attempt to reflect t at fixed grade would use `m A J s/p−t`, not integral here. The exact lowering step above does not implement that operation. For replay at `i=3`, the two eight-controls have `(C,J,s₁,t₁)=(1999646,31,2057727,2117495)` and `(107052,19,124213,144125)` respectively (subscript 1 denotes grade). At `p=17,m=4,q=7`, `i=3` gives `(702,6,991,1399)`.
 
-**Screens.** The choice of q requires a negative sign at a prime `p≡1 (4)`, unavailable at odd squares by quadratic reciprocity with `p` replaced by the square (F1). For F2 the false generalization is precisely the weighted price assertion, not a refutation of an eventual bound. Neither prime reduction nor this construction supplies unweighted or paid points at 4545 or at any of the restricted zeros (F3–4). Starting at an unrelated p-local triple and searching for payment with the pivots alone cannot work by §7. Here “p-local” refers only to the explicitly defined `ℤ[1/p]³` condition. Other resplittings, especially ones changing the p-free coefficients in (8), are not excluded.
+**Screens.** The choice of q requires a negative sign at a prime `p≡1 (4)`, unavailable at odd squares by quadratic reciprocity with `p` replaced by the square (F1). For F2 the false generalization is precisely the weighted price assertion, not a refutation of an eventual bound. Neither prime reduction nor this construction supplies unweighted or paid points at 4545 or at any of the restricted zeros (F3–4). Starting at an unrelated p-local triple and searching for payment with the pivots alone cannot work by §7. Here “p-local” refers only to the explicitly defined `ℤ[1/p]³` condition. The next section tests a final free resplitting, which need not preserve (8).
+
+## 9. Can the supplied launch at least move the window?
+
+A pivot word might produce an integral denominator that can be retained in an entirely **different** splitting, or the ratio of two such denominators. For the unbounded supply the following cut is exact. Use §8 with `m=4`, prime q, and write `ht(r/s)=max(r,s)` in positive lowest terms.
+
+**Theorem.** In the full pivot and permutation orbit, if `B≥1` and `p^i>20 B²`, the only points with *any one* of their three denominator variables of height `≤B` are, up to permutation, among the following:
+
+* the original seed `1,p^i,Cp`, with the slot J;
+* its pivot at `Cp`, with the slot `pJ/q`.
+
+Only the indicated slots can be of that height. Moreover every pair ratio in the orbit has height at least `C/2` regardless of B.
+
+In particular, at each fixed p,q, **for all sufficiently large i in §8**, these are the precise prices of one final arbitrary move after any pivots:
+
+1. Retaining a pair ratio cannot pay.
+2. Retaining one denominator can pay **iff** ordinary ES has a solution containing `J=(p+q)/4`. This is exactly the original divisor test `D| (pJ)²`, `D≡−pJ mod q`, with no gain from the excursion. Indeed `pJ/q` is not integral, and J is available to begin with. Take `B=p⁴`: every integral denominator is at most B by splitting after the smallest `x≤3p/4`, giving upper bound `px+(px)²`; so are the heights of the ratios. For instance `p=3361,q=31,i=15` has `C>2B` and passes the height cutoff, but the original J fails. Check `J=848=2⁴·53` and the residues of `2^a 53^b p^c mod 31` with `|a|≤4, |b|,|c|≤1`: they omit `−1`. This is equivalent to the divisor test by dividing D by `pJ`.
+
+**Proof.** Write (8) as
+
+```
+    p^u R²,   p^v S²,   p^w C T²,       sum = p^h · 4 C J R S T
+```
+
+(using T for the last root here). These shares give the pair ratios up to reciprocation. The ratios involving C retain the whole p-free factor C on one side by coprimality. For the remaining ratio remove the common power of p in the first two entries. There is no further common factor, and their sum after division is still a multiple of C. This proves the ratio bound.
+
+At either of the first two slots the numerator in lowest terms retains `CJ=(1+pC+p^i)/4>B`. Thus suppose the third variable
+
+```
+       X=p^z JRS/T,     z=h+1−w
+```
+
+has height at most B. Then `JRS,T≤B`. Set `D=T²(4X−p)>0`, `D₀=D/p^δ` with `δ=v_p(D)`. This is a p-free positive integer `≤4 B²`: for `z≥0` bound D by `4T·(p^z JRS)`, for `z<0` first clear `p^{−z}` and bound by `4T·JRS`. The sum equation gives
+
+```
+      q(p^U R²+p^V S²)=(p^i+1)D,     U=u−w+1,  V=v−w+1.
+```
+
+Now `qR²,qS²≤4B²` and `q²R²S²≤16B²` since `q<4J`. Equal exponents are impossible, since they would imply `p^i+1 | q(R²+S²)`. Orient `U<V`; then `U=δ`. Write `j=V−U`, so
+
+```
+          qR²−D₀ = p^i D₀ − qS² p^j.
+```
+
+The left side has magnitude below `p^i`. If `j<i`, then `p^j>max(qR²,D₀)`: indeed `qS² p^j=(p^i+1)D₀−qR²>16B²D₀≥q S² max(qR²,D₀)`. Thus in either case divisibility by `p^{min(i,j)}` forces zero. It follows that `j=i`, `R=S=1` by p-freeness and coprimality, and `D=q p^δ`.
+
+Consequently `T((p+q)p^z−pT)=q p^δ`, so `T|q` by p-freeness. If `z≤0`, then `δ=z`, giving `T(p+q−p^{1−z}T)=q`; the only choice is `T=1,z=0`. If `z≥2`, then `δ=1` and `T((p+q)p^{z−1}−T)>q`, impossible. At `z=1,T=1` the number `p+q−1` is strictly between q and pq, impossible. At `z=1,T=q` one gets `δ=2`. Finally `U=δ,V=δ+i` and primitivity give exactly the two vectors `1,p^i,Cp` and `p,p^{i+1},Cq²`. The second is a direct pivot at Cp. ∎
+
+**Scope.** The proof does not prohibit interleaving arbitrary resplittings with pivots, changing p, or choosing a good q by other means. It identifies exactly the missing input for the path that starts with the unconditional §8 supply and ends with one ordinary slot or ray test. It is not a new exclusion of all adaptive window methods.
