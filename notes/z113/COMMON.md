@@ -1,20 +1,20 @@
 ## §0
 
-Result: At **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and the HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made.
+Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and the HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made.
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
 Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2.
 
-Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase.
+Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q (p chosen last) and also at the fixed failure `8/241`. A unit label permits payment for four even on the first boundary at deep phase. For exact sums and coordinatewise square-class agreement, unequal pairs require a cofactor of at least `(Q+3)/2`, or `Q+2` with parity alignment, off the largest prime power. Both cutoffs are sharp.
 
 Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness).
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab on §§1–13 (live review; scope and bridge wording clarified afterwards), except the final fixed-prime example.
+Review: RCOMMON cross-lab live review on §§1–13 including both `8/241` witnesses; none yet on §14.
 
-Triage: BARRIER-SCOPED
+Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
 STATUS delta: none
 
@@ -25,7 +25,7 @@ STATUS delta: none
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
 | F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The obstruction is uniform; any use for positivity must still distinguish four. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
-| F4 restricted zeros | No line-positivity claim. The restrictions below hold at the fourteen (★) zeros, the 38 restricted zeros and the twelve C-even controls in `data/z58/screens/` whenever in the prime domain. |
+| F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. |
 
 ## 1. Comparison with one missing column
 
@@ -389,3 +389,62 @@ This k is prime and Q is the least nonresidue. Both full marks hold, `F=1,G=8`, 
     8AB=2⁷·7·(31·179·6217)²,      8CD=8·7·3⁴·(19319·7079)².
 
 Every prime-power order of p in these products has dyadic part at most `2^15`, whereas `v₂(M)=56`. We may add multiples of a common period to reach arbitrarily large dyadic depth with p **fixed**. The second test in `scripts/z113_common_transfer.py` (§11 commands, trial division and direct modular powers) checks the finite witness; the powers and labels suffice, not completeness of a search. Thus dropping strictness without another input, even keeping fixed positive ratios, cannot give a transfer uniform in the numerator.
+
+## 14. How composite can k be with exact sums?
+
+**Theorem 10.** Retain the setting of Theorem 8 with `F=G=1`. Write `k=L c` where L is the largest prime power dividing k. If the unordered labels differ then:
+
+* For product-square agreement `ABCD` square, `c≥√(Q+1)`. Even `c=3` can occur at `8/241`.
+* For **coordinatewise** square-class agreement (`A/C` and `B/D` rational squares), `c≥(Q+3)/2`. If in addition `A≡C mod 2` then `c≥Q+2`. Both bounds are sharp with arbitrarily large Q (p chosen last, relative to the same theorems as §13); the parity-aligned bound also at `8/241`.
+
+This controls the loss for a composite k **without** bounding the sizes of the individual labels beyond the exact sums. As in §12, coincidence and transfer are separate steps.
+
+**Lower bounds.** In (18), `d≤c` since one of the two CRT parts contains L, and `d²=ab i²+uv j²`. This proves the first assertion. In the coordinatewise case `u/v` is a rational square; hence u,v are squares, and `χ(ab)=−1`. Thus
+
+    (d−J)(d+J)=ab i²,          J=√(uv) |j|.
+
+At least one of the factors contains a prime nonresidue and is at least Q. If `A≡C mod 2` the two even labels align, so `2|ab`. Both factors are even; their sum is at least `2Q+2`. Since d is odd this gives `d≥Q+2`.
+
+Otherwise, up to simultaneous interchange, A,D are even and B,C odd. Here `a,b` are odd, `A=a X²`, `B=b Y²`, `C=a Z²`, `D=b T²` with Y,Z odd and X,T even. Thus `a≡b≡3 mod 4` by the sums modulo four. In particular `ab≥3Q`. If the smaller factor is 1 the sum is at least `3Q+1`; otherwise each factor is at least 3 and one at least Q. This proves `d≥(Q+3)/2`.
+
+**Sharpness constructions.** In both cases use
+
+    A=Q x²,   B=s y²,   C=Q z²,   D=s t²,   k=c L.
+
+Choose Q prime and L arbitrarily large prime, with the following parameters b,m (unrelated to the gcd notation):
+
+| case | parity aligned | parity crossed |
+|---|---|---|
+| Q | `7 mod 8` | `11 mod 24` |
+| s | 2 | 3 |
+| c | `Q+2` | `(Q+3)/2` |
+| L | `b²+2Qm²` | `(b²+3Qm²)/2` |
+| `x,z` | `b±2m` | `(b±3m)/2` |
+| `y,t` | `b∓Qm` | `(b∓Qm)/2` |
+| `P` | `8Q` | `12Q` |
+
+Use `b≡m≡1 mod 8` in both columns. The sums are both k, `k≡7 mod 8`; in the first column x,z are odd and `v₂(gcd(y,t))=1`, in the second x,t have dyadic valuation one and y,z are odd. Use `m≡0,b≡1` at every odd prime `r≤Q+3` other than Q. At Q take b a unit with `k≡s b²` or `s b²/4` respectively, to be specified below. This gives `(−k/Q)=−1` in each column; in the second use `(−3/Q)=(Q/3)`. Also `k≡−1 mod 3` in the second column.
+
+These congruences give the stated P and primitive rows once L is prime: no odd prime divides both b,m since its square would divide L; the pairwise determinants of the four linear forms before division have prime divisors only among those at most `Q+3` (they divide `2sQ(Q+s)(Q−s)`). All the corresponding odd primes except Q were avoided in all four bases, and at Q both y,t are units. In particular `gcd(A,C)=Q` since x,z cannot both vanish mod Q. The labels are nonzero and the two pairs are distinct for large L.
+
+As in §13, choose private primes `l₁,l₂>Q+3` within a factor two, the first exactly dividing x and the second exactly dividing z, with `k≠0,±1 mod l_i` and `k^{l_i−1}≢1 mod l_i²`. Indeed prescribe `b±sm=l_i mod l_i²` respectively. Then k reduces modulo that prime to a nonzero constant times `m²`, so the same next-digit argument works.
+
+To realize L, use §13's ray class argument in `ℚ(√(−sQ))`, with `α=b+m√(−sQ)`. For `s=2` the norm is coprime to the combined congruence modulus: in particular `b²+2Qm²` is odd. For `s=3` the norm has just one factor 2 and is prime to the odd part of the modulus. The ring of integers here is `ℤ[√(−3Q)]`, and 2 ramifies, say `(2)=𝔭²`. Take prime ideals of degree one in the ray class of the integral ideal `(α)/𝔭` instead. For each such prime ideal `𝔩`, the ideal `𝔭𝔩` then has generator `β=α γ` with γ congruent to 1 locally at the ray modulus. Thus β has norm `2L` and retains both coordinate classes (integrality and local congruences imply the required global congruence). This proves existence with L arbitrarily large in both cases.
+
+Now choose M and p as in §13 with the lcm J there. On `gcd(8AB,8CD)=8P` the two prescriptions for p both reduce to `p≡−1/k` since M is divisible by the exponent of the units there (the only prime factors of `8P` are among `2,3,Q`). In particular `p≡1 mod 8`. At odd primes below Q all label bases are units; the additional label factor 3 in the second column is consistent with `p≡1 mod 3`. Thus Dirichlet with `p≡1` at the smaller primes again gives least nonresidue Q, unbounded dyadic valuation of M at fixed p, and both marks. The two private primes again obstruct either ordinary mark on each original pair at k.
+
+One may also forbid all common pairs with product dividing P. Such a product must contain Q by the character and the smaller primes; at Q a common pair needs a multiplier `≡−p` or `−1/p` because `Q≡3 mod 4`. These residues are k and `1/k`. At the choice of b modulo Q avoid all divisors of all possible sums of two labels whose product divides P. There are boundedly many such sums `O(Q)`, hence only `O(√Q)` excluded residues and their inverses. This works for sufficiently large Q.
+
+**Exact sums at the fixed eight-failure.** Both lines in the following table satisfy the opposite full marks (8) at `p=241,h=8` with `F=G=1`, `Q=7`, `k=c L`.
+
+| c | L prime | A | B | C | D | P |
+|---|---|---|---|---|---|---|
+| 3 | 39517733 | `7·1391²` | `2·7246²` | `14·2879²` | `1585²` | 14 |
+| 9 | 3649437751 | `7·2891²` | `2·128036²` | `7·58511²` | `2·66634²` | 56 |
+
+Use respectively
+
+    M=3607556125585759907441809496989683941376,
+    M=52813015563586066401995824745001019866239308136448.
+
+The first has product-square agreement only; the second has coordinatewise agreement and aligned parity. In both, `v₂(M)≥56`, more than enough to add common periods for arbitrarily large depth since each prime power on either modulus is at most eight times the largest label. Neither example even admits a common pair over a product dividing 56: the product must contain 7, so the multiplier must be 2 or 4 modulo 7. Product 7 allows no `3 mod 4` multiplier. For even product the multiplier must be `7 mod 8` and divide one of `9,15,11,29,15,57` (the sums for products `14,28,56`); none works. For finite replay use `scripts/z113_common_transfer.py` as in §11. Hence a small composite multiplier cofactor can defeat coincidence **even with both exact sums** at a fixed bad input; this is not just a failure for the unbounded sum quotients in the earlier supplies. ∎

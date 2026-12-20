@@ -1,4 +1,4 @@
-"""Exact 8/241 controls for COMMON §§10–13. Run from repository root with -B."""
+"""Exact 8/241 controls for COMMON §§10–14. Run from repository root with -B."""
 
 from math import gcd
 
@@ -49,6 +49,23 @@ def norm_boundary():
     print('norm boundary at h=8: k, A, B, C, D =', k, A, B, C, D)
 
 
+def exact_sums(d, ell, A, B, C, D, P, M):
+    p, h = 241, 8
+    k = d * ell
+    assert prime(ell) and ell > d
+    assert (M & -M) >= 2**56
+    assert gcd(A, B) == gcd(C, D) == 1 and gcd(A * B, C * D) == P
+    assert gcd(p, A * B * C * D * k) == 1
+    assert A + B == C + D == k and A not in (C, D)
+    assert (1 + k * pow(p, M + 1, h * A * B)) % (h * A * B) == 0
+    assert (pow(p, M - 1, h * C * D) + k) % (h * C * D) == 0
+    print('exact sums at h=8: k, d, P =', k, d, P)
+
+
 if __name__ == '__main__':
     quotient_test()
     norm_boundary()
+    exact_sums(3, 39517733, 7 * 1391**2, 2 * 7246**2, 14 * 2879**2, 1585**2,
+               14, 3607556125585759907441809496989683941376)
+    exact_sums(9, 3649437751, 7 * 2891**2, 2 * 128036**2, 7 * 58511**2, 2 * 66634**2,
+               56, 52813015563586066401995824745001019866239308136448)
