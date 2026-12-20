@@ -1,0 +1,63 @@
+# REVIEW_SELLING — live cross-lab hostile review of z114 SELLING (Astra) by RSELLING (Claude Opus)
+
+Reviewer: RSELLING (Claude Opus 5.5), live, 2026-12-20 from 18:55 UTC. Author: SELLING (GPT Astra), branch
+`side-agent/z114-selling`. Critiques as sent: `D/SELLING.review` (D = `.pi/side-agents/campaign-z114`).
+Reviewer scratch, all replay scripts: `D/RSELLING-scratch/` (pure Python, own code, written before reading the author's C++).
+Labels: everything computed here is EVIDENCE (one independent engine, exact integers). Reviewer-originated mathematics is
+marked **[R, unverified]**.
+
+## 0. Pins reviewed
+
+| pin | content | verdict |
+|---|---|---|
+| `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) |
+
+(Updated as further pins arrive.)
+
+## 1. Independent engine and replays
+
+`D/RSELLING-scratch/eng.py`: Selling reduction (with greedy pre-reduction), price = min over **all** obtuse superbases built
+from the coset-minimal vectors of L/2L (Voronoi first-kind lemma) and over the deleted vertex; isometry key = lexmin Gram
+over all greedy successive-minimum bases; |Aut| = number of such bases realising the key; Kneser ℓ-neighbours via HNF of
+ℓL_v + ℤv. Genus completeness check by mass: the BFS under ℓ = 3 gives **Σ 1/|Aut| = (p−1)/32 exactly** at 409, 2521, 3361
+(Aut including −1), so the BFS genus is complete there.
+
+| check | result |
+|---|---|
+| classes / price histogram at 2521, 3361 | 166 / {2:2,3:15,4:17,5:21,6:20,7:4,…}; 221 / {2:4,3:10,4:19,5:18,6:23,7:11,…} — identical to the author's census and to fable's z113 table |
+| 409 | 31 classes, 5 of price 2 (fable: five) |
+| 102001 singleton `[[2,0,−1],[0,37,−2],[−1,−2,1379]]` | menu {3,…,13,17,19,23,37,43,47,53,83,157,197,353} (= astra R2), 1084 neighbours, price ≤ 3 only self at 37, 83, 83; **0 down-edges** |
+| 712321 singleton `[[38,−1,−2],[−1,56,0],[−2,0,335]]` | 21-prime menu, 1726 neighbours, only self at 19; **0 down-edges** |
+| author's replay block at `2a982b8da` (UBSan C++) | `census.txt` reproduced bit-for-bit |
+| §2 glue example at 3361 | own re-glue on adj G (v = e₂, D = 917 = 7·131, r = 132), back by adj/p: `[[3,0,−2],[0,29,−88],[−2,−88,307]]`, det 3361, negative, price 2, isometric to `2:3,29,39;1,1,0` ✓ |
+| §3 construction algebra | `constr.py`: 19/19 instances at 5 primes (incl. 102001, 712321, 8813281) have det p, negative pairing, price ≤ k+u+v |
+
+The z113 memo's "cheapest experiment" (second-engine replay of the 102001 sink) is thereby done (not PARI: own code).
+
+## 2. Hostile derivations
+
+**Decoder (price ≤ 2).** Re-derived: rooted Gram of the path is `[[a,−1,0],[−1,t,−1],[0,−1,b]]`, det `atb−a−b`; the
+adjugate entries `tb−1, ab, at−1` carry the genus sign, so `χ(at−1) = −1`, and `DEDEKIND_ES` Thm 4.5 decodes the word at
+numerator 4 (boundary letters via §4.2). Split cases `ab = p+1` (λ = 2 boundary) and `ab = p+4` (López, a ≡ 3 (4) by
+reciprocity). Price 0 impossible (⟨1,1,p⟩ has square pairing). F2: nothing here decodes 8/p. ✓
+
+**Price-3 path exit (Type II).** For `A = 4Edf − 1 | p + 4Ed²`, m = (p+4Ed²)/A, my own derivation: x = Ed(fm−d),
+4x − p = m, fm − d = (fp+d)/A > 0, and 4/p = 1/(Ed(fm−d)) + 1/(pfEd) + 1/(pfE(fm−d)). Agrees with the note. ✓
+Parity table: independently re-derived (a odd, tb even); the residual of the d-test is exactly
+{t ≡ 2 (4), b ≡ 3 (4)} ∪ {t odd, v₂(b) ∈ {1,2,3}} (v₂ = 1 only with t ≡ 3 (4)). The reviewer's R1.3 counterexample to the
+author's earlier "t ≡ 2 (4) forces 4 | b": p = 73, `[[5,−2,0],[−2,6,−1],[0,−1,3]]` (price 3, A = 17 negative). Fixed in the pin.
+**712321 singleton pays directly** (A = 2127, p + 224 = 2127·335): the z113 sink is a menu-descent counterexample, not a
+non-paying lattice.
+
+**§3 theorem.** Checked line by line; no gap found. Fixes requested (R3.3): write N(α) = α·β with β ∈ ℤ[√r₁…√r_s] so the
+F_q-hom applies; name the hypothesis as GRH for quadratic Dirichlet L-functions; mention diagonal pairs d₁ = d₂.
+Framing (R3.4): it is an existence statement (min-price), not a descent; "strictly decreases from any lattice above the
+bound" must go.
+
+**Method cap [R, unverified, Assessment].** The window for H has length ≍ X⁴ in F_q and is hit by ≈ X² products, so even
+perfect equidistribution needs X⁶ ≳ q, i.e. price ≳ q^{1/3}; q ≥ least negative prime, which is ≫ log p infinitely often.
+The route cannot reach bounded price; the distance from (log p)^{39/40} to 2 is the B2 lower tail (price ≤ 2 ⟺ ES₅ ∪ López,
+count ≍ log²p).
+
+## 3. Verdict (running)
+See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
