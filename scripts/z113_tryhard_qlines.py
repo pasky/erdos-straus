@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """z113 TRYHARD attempt K1: 'forced-QNR lines'.
 
-For a hard prime p with least quadratic nonresidue q, the numbers N = p*c + a with (ac/p) = -1 have a
-Jacobi-forced prime factor l with (l/p) = -1 (odd multiplicity).  Test whether the forced parity upgrades
-to the class: is there a divisor == -1 (Type II) or == -p (Type I) mod 4ac ?
+For a hard prime p with least quadratic nonresidue q, the numbers N = p*c + a with (a/p) = -1 have a
+Jacobi-forced prime factor l with (l/p) = -1 (odd multiplicity): (N/p) = (a/p).  So the lines (q*s, t) are forced,
+their mirrors (s, q*t) are NOT (corrected after review).  Test: is there a divisor == -1 (Type II) or == -p (Type I) mod 4ac ?
 
 Lines tested per prime (W = max multiplier):  (a,c) = (q*s, t), (s, q*t) with s*t <= W, gcd(a,c)=1.
 Reports, for each W, the hard primes <= PMAX on which every tested q-line fails.

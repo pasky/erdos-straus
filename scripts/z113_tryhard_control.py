@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""z113 TRYHARD K1 control: hit rates of the Jacobi-forced lines (a,c)=(q,1),(1,q) (q = least nonresidue of p)
-against unforced control lines (a,c)=(s,1),(1,s) with s the least prime > q that is a quadratic RESIDUE of p.
+"""z113 TRYHARD K1 control: hit rates of the q-lines (a,c)=(q,1) [Jacobi-forced] and (1,q) [not forced]
+(q = least nonresidue of p) against control lines (a,c)=(s,1),(1,s) with s the least prime > q that is a quadratic RESIDUE of p.
 'hit' = N=pc+a has a divisor == -1 or == -p mod 4ac (NF1).  Also the forced line restricted to 'the forced
 factor alone': some prime l | N with (l/p) = -1 is itself == -1 or -p mod 4ac.
 usage: z113_tryhard_control.py PMAX
@@ -37,6 +37,6 @@ if __name__ == '__main__':
                     ok = True
         f_prime += ok
     print('hard primes in (1000,%d): %d' % (PMAX, n))
-    print('forced lines (q,1),(1,q): hit at %d (%.1f%%)' % (f_hit, 100.0 * f_hit / n))
-    print('  of which by a single nonresidue prime factor in the class: %d (%.1f%%)' % (f_prime, 100.0 * f_prime / n))
+    print('q-lines (q,1) [forced], (1,q) [not forced]: hit at %d (%.1f%%)' % (f_hit, 100.0 * f_hit / n))
+    print('  primes where a single nonresidue prime factor of N is itself in the class: %d (%.1f%% of all primes)' % (f_prime, 100.0 * f_prime / n))
     print('control lines (s,1),(1,s), s least residue prime > q: hit at %d (%.1f%%)' % (c_hit, 100.0 * c_hit / n))
