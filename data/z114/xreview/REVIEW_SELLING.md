@@ -14,6 +14,8 @@ marked **[R, unverified]**.
 | `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) — applied in `c9ac0f66d` §0 |
 | `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10; fixes applied in `8644b776c` |
 | `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) — §0 fixed in `604ba9b31` |
+| `89dd7cb87` | §9a: for ≥ 5% of p ≡ 1 (840), p ≡ 2 or 6 (11), explicit price-3 lattices (plane det 11) need index product > p^{1/2−ε} to reach price ≤ 2; computer-assisted mass bound < 0.945 | ACCEPT |
+| `e639da95e` | wording: transverse move as subfamily identity | ACCEPT |
 | `a74f94807` | §1 transverse path move (explicit lift when S \| w²q+1, index ≤ mn√S); consecutive-triangle family; 10/53 census hits | ACCEPT (wording: subfamily identity, not forcing) |
 | `604ba9b31` | §§10–12 made GRH-free: 3-neighbour balancing potential λ₁·A, clean plane avoiding Montgomery-sparse bad conductors, binary-genus (Siegel) fallback | ACCEPT-WITH-FIXES at proof-sketch level (R14: ineffective, doubly-astronomical onset from 2^{ω(q)} vs Z^{10^{−7}}; genus-membership sentence in fallback) |
 
@@ -36,6 +38,8 @@ complete there.
 | 102001 singleton `[[2,0,−1],[0,37,−2],[−1,−2,1379]]` | menu {3,…,13,17,19,23,37,43,47,53,83,157,197,353} (= astra R2), 1084 neighbours, price ≤ 3 only self at 37, 83, 83; **0 down-edges** |
 | 712321 singleton `[[38,−1,−2],[−1,56,0],[−2,0,335]]` | 21-prime menu, 1726 neighbours, only self at 19; **0 down-edges** |
 | author's replay block at `2a982b8da` (UBSan C++) | `census.txt` reproduced bit-for-bit |
+| §9a mass bound (`89dd7cb87`) | author's `mass.cpp` (UBSan) reproduces `mass.txt`; own `mass.c` gives 0.710156 / 0.677907 for w ≤ 10⁴ (author 0.710155758 / 0.677906561, rounded up); w ≤ 10⁵ exact 0.710777 / 0.678502 |
+| §9a starts | triangle (3,4,(p+9)/11), path (a=(p+16)/11, 3, 4): det p, negative, price exactly 3 at 60 primes p ≡ 1 (840) (`p3start.py`) |
 | author's full replay block at `a74f94807` | census, screen, planes, lifts, transverse: all five diffs empty; own `checktrans.py` verifies all 10 transverse hits (path Gram, det, sign, price ≤ 2, Smith (1,z,z²)) |
 | author's full replay block at `8644b776c` (git archive into scratch; UBSan C++, uv Python) | census, screen (exact rational 4/p triples), planes, lifts: all four diffs empty |
 | §2 glue example at 3361 | own re-glue on adj G (v = e₂, D = 917 = 7·131, r = 132), back by adj/p: `[[3,0,−2],[0,29,−88],[−2,−88,307]]`, det 3361, negative, price 2, isometric to `2:3,29,39;1,1,0` ✓ |
@@ -146,6 +150,11 @@ Fallback by binary genus theory (Siegel) with margin 3.4·10^{−5} in the expon
 The consecutive-triangle family is the words (2a+3, 2a−1, C) with cofactor 4(a²+a−1): a Type I slice. Subfamily
 identity, like §1.
 
+**§9a (pin `89dd7cb87`) — checked.** Split shifts {1,4} are incompatible mod 11; complementary divisors of N+1 are
+inverse mod 11 and −j is not self-inverse for j = 2, 6, so B(w) ≤ ⌊τ(N+1)/2⌋ + 2^{ω(w)}; τ(n) ≤ 8.45 n^{1/4} and
+2^{ω(n)} ≤ 4.87 n^{1/4} (local maxima recomputed); Σ a_d/d ≈ 21.2 < 22; tail 594/√W; transfer by PNT on a fixed segment
+plus BT with O_ε(1)·(tail → 0); price-one classes exist for density-one p. Total mass < 0.945 ⇒ ≥ 5%.
+
 ## 3. Verdict (running; final after `.done`)
 
 **No ES claim was made; none is warranted.** The lane's decisive question — can a lattice-dependent move force price
@@ -163,10 +172,12 @@ shuffle null). The note's honest positive content:
 | §4 shared plane det q < p ⇒ cyclic z-neighbours, z ≤ √q | PROVED (rel. z110 HOLZER (H), ordinary) | METHOD tool |
 | §5 forward rule drops everywhere | EVIDENCE of reachability only (random-label null) | METHOD-CX |
 | §§6–9 positive proportion of p: from prime-plane starts in [Q,3Q], index product > p^{1/2−ε} to reach price ≤ 2; matching 2√p comparison | PROVED rel. BT, Siegel–Walfisz (ineffective P₀); comparison classical sketch, checked | BARRIER-SCOPED |
+| §9a ≥ 5% of p ≡ 1 (840), p ≡ 2, 6 (11): explicit **price-3** lattices need index > p^{1/2−ε} to reach price ≤ 2 (a price-1 class exists) | PROVED rel. BT, SW, PNT in APs + computer-assisted finite mass bound (author engine; reviewer replay of the w ≤ 10⁵ part) | **BARRIER-SCOPED — headline of the lane** |
 | §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH (`8644b776c`, checked); GRH-free version (`604ba9b31`, rel. Siegel, Montgomery density, SW; ineffective) checked at proof-sketch level only | NULL-grade relaxation |
 
 Proposed FRONTIER §6 line (orchestrator's call; merge with the z113 astra-1 sink line): "Selling-price descent on the
 det-p ternary genus (z114 SELLING): explicit price-3 subfamily exits only; unbounded lattice-dependent moves
 (re-gluing, common-plane-det z-neighbours) drop at the random-label rate (102001 shuffle null); from polylog-plane
-starts any chain to price ≤ 2 needs index p^{1/2−ε} on a positive proportion of p (= unrestricted-reachability scale)."
+starts — and from explicit price-3 lattices (plane det 11; ≥ 5% of p ≡ 1 (840) in classes 2, 6 mod 11) — any chain to
+price ≤ 2 needs index product p^{1/2−ε} (= unrestricted-reachability scale)."
 STATUS delta: none.
