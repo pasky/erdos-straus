@@ -67,7 +67,11 @@ The October paper *Exact BSD Formula from Low Selmer Corank* (family 002) claims
   * The statement would be vacuous if no completion existed. Existence follows from modularity (BCDT) and is also proved in the export (`XL.Modularity.completion`), but not as a challenge.
   * Normalization: the centre is s=1, so "Re s=1" is the classical critical line.
 * **Sha.** The ShaFiniteness statement is a Galois-cohomological H¹ kernel over all real and finite places, with ℤ-valued continuous cohomology of the discrete geometric points. This is standard Sha(E/ℚ).
-  * I have not audited `ShaAV.lean`'s abelian-variety API, which is Mathlib-external (namespace `SAV`). Sutherland's comparator checks only that the solution proves *that* statement.
+  * `ShaAV.lean`'s abelian variety (namespace `SAV`, Mathlib-external but defined in the challenge file from Mathlib notions) is a proper, geometrically integral group object over Spec k. In characteristic 0 this is exactly an abelian variety.
+  * Subtle point (mine): both Sha challenges impose the local condition in H¹(G_{K_v}, A(K̄)), with coefficients the *algebraic* points, not A(K̄_v). The Lean group is therefore a priori a subgroup of the textbook Sha.
+    * The two agree because H¹(K^h, A) ≅ H¹(K_v, A) for the henselization K^h = K̄∩K_v and smooth commutative A (standard, cf. Milne, *Arithmetic Duality Theorems* I; real places by real-closed elimination).
+    * So for the repository's uses, the Lean statement is the textbook statement *relative to that classical comparison*.
+    * Sutherland does not discuss this point. Every §3 upgrade uses this reading.
 
 **Refereeing.** None. These are preprints plus kernel-checked Lean, with no peer review. Statement-to-paper correspondence is not settled by the checks. Sutherland says so for 385, and the same applies here.
 
@@ -197,7 +201,12 @@ In CM language, the points of norm p are a torsor under the class group of ℤ[�
 
 Comparisons found:
 * **Statement-level analogues.**
-  * Furstenberg's ×2×3 topological theorem and its effective "short orbit" version for ℝ/ℤ: Bourgain–Lindenstrauss–Michel–Venkatesh, *Some effective results for ×a×b*, ETDS 29 (2009), doi:10.1017/S0143385708000898. The abstract was checked: it gives explicit density rates for {aⁿbᵏx}. I recall that it also treats rationals x=c/q with exponents bounded by a power of log q, but that was **not re-verified in the PDF**. §10 is the CM-sphere analogue, with multiplication replaced by legal small-norm conjugations and q by p.
+  * Furstenberg's ×2×3 topological theorem and its effective versions on ℝ/ℤ: Bourgain–Lindenstrauss–Michel–Venkatesh, *Some effective results for ×a×b*, ETDS 29 (2009), doi:10.1017/S0143385708000898 (EPFL preprint PDF read).
+    * Their Thm 1.4 is an effective Rudolph–Johnson theorem (entropy ⟹ the measure is close to Lebesgue).
+    * Their Cor. 1.6: for (N,ab)=1 and a ×a,×b-invariant set S⊂N⁻¹ℤ/ℤ with |S|>N^ρ, some m=aˢbᵗ<N makes m·S equidistribute up to (log log log N/log log N), and {m·s} is (log N)^{−κρ}-dense.
+    * This is the same entropy-to-equidistribution template, but for **invariant sets of polynomial size** and multipliers up to N with two fixed generators.
+    * §10 is a CM-sphere analogue for a **single point**, multipliers of norm ≤p^ε, and a growing supply of split primes (12). It is ineffective.
+    * With only two generators, a single orbit {aˢbᵗx : aˢbᵗ≤N^ε} has O((log N)²) points. So BLMV cannot contain the single-point form, and the §10 strength genuinely rests on (12).
   * Venkatesh, *Sparse equidistribution problems…*, Annals 172 (2010), Thm 7.2 (read in arXiv math/0506224v2 p.48): equidistribution of sparse **subgroup cosets** of Heegner points of index m_i, under a supply of split primes of norm ≈N(d)^{δ₁}. This is a different sparse set (subgroups, effective, a whole coset family), but its split-prime supply hypothesis is the closest precedent for (12).
 * **Method-level precedents.**
   * Linnik's ergodic method;
