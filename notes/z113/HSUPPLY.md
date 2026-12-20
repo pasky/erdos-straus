@@ -3,7 +3,8 @@
 ## §0
 
 Result: Outside `O_ε(X^{4/5+ε})` primes `p≤X, p≡1 (4)`, **each** paying doubled-budget orbit is alone among *all* doubled-budget orbits in its real quadratic field, even allowing changes of order and level.
-Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound); Assessment on supply.
+Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
+Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz); Assessment on supply.
 Scope: A barrier to turning a failed doubled launch or a failed scalar mixed divisor (§2) into a paid orbit *in that field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES.
 Review: none
 Triage: BARRIER-SCOPED
@@ -202,4 +203,64 @@ using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by 
 |F3 composites|Primality is used in §1 (division by p), §2 (`C/d=pL`) and (5). No assertion of a launch at 4545 or at the composite zeros in `data/z58/screens/`.|
 |F4 restricted zeros|No required hit with fixed F, J, a, even level or any period. The two paid orbits at 3361 have `(a,c,J,F)=(5,34,5,1),(1,29,29,10)` and distinct n, respectively 170 and 29. Neither the 14 star zeros nor the b=1 zeros nor any `R₈` zero in `data/z58/screens/` tests an asserted universal supply here.|
 
-**Assessment.** This rules out a specific proposed escape: start with a failed doubled launch (or a failed scalar divisor above m) and repair it by *any* other integral representation, even changing the order, as long as the quadratic field is retained. The exceptional set bounds a property of that method, not failures of ES. It gives no presumption of a collision or its absence at an individual large prime. It does not apply to the graph of unrestricted root labels in RAW §§1–7, or yet say what happens across fields. No external priority claim.
+**Assessment.** This rules out a specific proposed escape: start with a failed doubled launch (or a failed scalar divisor above m) and repair it by *any* other integral representation, even changing the order, as long as the quadratic field is retained. The exceptional set bounds a property of that method, not failures of ES. It gives no presumption of a collision or its absence at an individual large prime. It does not apply to the graph of unrestricted root labels in RAW §§1–7, or forbid changes of field. No external priority claim.
+
+## 5. Where can one change field?
+
+**Theorem.** Project doubled launches and the scalar data of §2 (including `4∤N`) to
+
+```
+     (x,y,z;D),   y=Y/4,  z=Z/4,  D=N/4
+```
+
+in §2, or use (3) directly in §1. Use unordered y,z, and call points on one reflection walk one orbit. At every fixed prime of §1:
+
+* Two distinct orbits sharing **any one** of the slots `x,y,z`, even in different roles, have both x-coordinates at most `exp(O((log p)³ log log p))` (effective, relative to Baker–Wüstholz).
+* Two distinct orbits sharing **any ratio of two different slots**, even in different roles, have both x-coordinates at most `p^{O(1)}` (elementary).
+
+In particular, arbitrarily high excursions on a failed scalar or doubled walk cannot switch to a paying doubled walk by either operation. The theorem does not prohibit returning to the indicated bounded region and switching there. The slots are the ones in (3), **not** unrestricted labels of RAW §1, and equality of a slot or ratio is exact, not modular.
+
+**Reduction.** In both cases `N≥5` is nonsquare, and the reflections change x to `4y−x` or `4z−x`. Indeed for scalar data the first is the cone involution, and composition with the unit gives the second (§2). Thus all iterates are positive. Take a vertex minimizing x, which by (1) or the reduction in §2 has `x≤2p/3`. For a doubled orbit `uv=x²/(HJ)` implies `F≤2x²/(HJ)`, so `D≤4x⁴`. For a scalar orbit `U V₁=4x²/(eI²)` gives `L≤8x²/(eI²)` and `N=eI² L²≤64x⁴`. Thus `D≤16p⁴`. There are `O(p⁵)` projected orbits, since the minimum x and integer N determine the projected point. The bounds used below are uniform per pair of orbits. Always
+
+```
+               x/4 < y,z < 4Dx
+```
+
+by (3). In particular all three slots have polynomial height at a minimum.
+
+**Slot coincidences.** On an alternating walk indexed by the integers with the minimum at index 0, `x_{i+1}+x_{i−1}=(16D−2)x_i−4Dp`. The other slots are `(x_i+x_{i±1})/4`. Reading outwards on either side, all three sequences have the form
+
+```
+      c + A λ_N^j + A* λ_N^{−j},    j≥0,
+      c = Dp/(4D−1) at x,     c = Dp/(2(4D−1)) at y,z.
+```
+
+Indeed this is the solution of the recurrence, then the indicated adjacent sums. Here A and A* are conjugate quadratic numbers, strictly positive by positivity in both directions: the x sequence is not constant since otherwise `y=z=x/2`, giving `D=1/4`. They have absolute logarithmic heights `O(log p)` by solving the two linear equations for x at indices 0 and ±1 (values `O(p⁵)`; the determinant `λ_N−λ_N^{-1}` is nonzero), then taking the adjacent sums. Thus `A,A*` and their inverses are `p^{O(1)}` in size.
+
+Suppose slots agree at value S on different orbits. The offsets c and c′ are distinct: the two roles have disjoint ranges, and within a role each offset determines D. At the same D a common x forces the same pair; a common y or z forces either the same pair at x or the other root `4y−x` as in §1, even for rational D. As the offsets are rational of polynomial height, `|c−c′|≥p^{−O(1)}`.
+
+Let the outward indices be j and i, and use B in place of A for the second walk. For S larger than a sufficiently large absolute power of p,
+
+```
+ A λ_N^j = S−c+O(p^{O(1)}/S),      B λ_{N′}^i = S−c′+O(p^{O(1)}/S).
+```
+
+This follows first by bounding the decaying term by `p^{O(1)}`, then by `A A*/(A λ_N^j)`. In particular `i+j≪log S`, and the two growing terms are not equal by the offset gap. Hence
+
+```
+ 0 < |log(A/B)+j log λ_N−i log λ_{N′}| ≤ p^{O(1)}/S.
+```
+
+Use the classical Baker–Wüstholz linear form bound (*Logarithmic forms and group varieties*, 1993): for at most three positive algebraic numbers of absolute logarithmic heights at most H, `H≥1`, in a field of degree at most four, the absolute value of a **nonzero** integral linear form in their real logs, with coefficients bounded by `B₀≥2`, is `≥exp(−C H³ log B₀)` with effective absolute C. Indeed the real logs are `O(H)` in bounded degree; omit arguments 1. No independence is needed, including when both units lie in the same quadratic field. Alternatively in that case combine the unit terms using the period comparison of §3: each unit is a power with exponent `O(log p)` since the generator exceeds 2. Thus `log S≪(log p)³ log(2+log S)`, giving the asserted height by monotonicity of `s/log(2+s)` and slot comparability.
+
+**Ratio coincidences.** Orient y,z as necessary. At a ratio R, one of the following monic polynomials takes value `O(p^{O(1)}/x)` by (3), using `R≤16D`:
+
+```
+ y/x :    T²−4D T+D,
+ x/y :    T²−4 T+1/D,
+ y/z :    T²−(16D−2) T+1.
+```
+
+For instance `y/z+z/y=D(4−p/x)²−2`. All are irreducible since `D(4D−1)=N(N−1)/4` is nonsquare. The constant term separates the three roles (`D>1`) and the coefficients determine D. With the same role and D, R determines x by `y/x+z/x=D(4−p/x)` and `yz/x²=D`, hence the same point. Otherwise at least one of the two x values is polynomially bounded: the two polynomials are coprime, and a Bézout identity with rational polynomials of degree at most one has coefficients of polynomial height by the four-by-four linear system. Evaluate at R. The bounded point gives R of polynomial height by the slot bounds and denominators dividing four. At the other point its polynomial value is nonzero rational of polynomial height, proving the second bound too.
+
+**Actual switch.** At `p=929, x=7440` use `(u,v)=(1,28830),(31,28800)`; both have `F=1`, but `(D,H)=(1920,240),(62,62)`. Thus the first pays at 240, not the second. This is a genuine shared x *outside* the reduced range. It was found from known reduced launches; it gives no rule to reach the first orbit from supplied data. Replay by substitution or factor `7440=2⁴·3·5·31`. As for F2 in §4, the rigidity mechanism by itself is not a four-specific forcing input.
