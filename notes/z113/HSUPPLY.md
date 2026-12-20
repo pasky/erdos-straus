@@ -1,0 +1,205 @@
+# HSUPPLY — can a second launch pay in the same field?
+
+## §0
+
+Result: Outside `O_ε(X^{4/5+ε})` primes `p≤X, p≡1 (4)`, **each** paying doubled-budget orbit is alone among *all* doubled-budget orbits in its real quadratic field, even allowing changes of order and level.
+Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound); Assessment on supply.
+Scope: A barrier to turning a failed doubled launch or a failed scalar mixed divisor (§2) into a paid orbit *in that field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES.
+Review: none
+Triage: BARRIER-SCOPED
+STATUS delta: none
+
+## 1. What needs supplying
+
+Fix a prime `p≡1 (4)`. Use [RAW](../z112/RAW.md) §14. A **launch** consists of positive integers `x,u,v` with
+
+```
+ k=4x−p>0,     (u,v)=1,      k | u+v,      uv | x².
+```
+
+Identify the interchange of u,v. Write
+
+```
+ F=(u+v)/k,   q=u/gcd(u,x),  r=v/gcd(v,x),   a=u/q²,  c=v/r²,
+ H=x/(qr),    J=H/(ac),       D=HJ F²,         N=4D.
+```
+
+Thus `pF=4acJF qr−a q²−c r²`, with all letters positive integral, `(aq,cr)=(qr,J)=1` by the valuation calculation in RAW. Its reflections `q↦4cJF r−q` and `r↦4aJF q−r` preserve `a,c,J,F`. On each orbit take a vertex minimizing x. There
+
+```
+ p/4 < x ≤ 2p/3,     u,v ≤ 2xF,     F ≤ x²+1.                     (1)
+```
+
+Indeed the middle inequalities are exactly non-decrease under either reflection, the x-bound is the stopping inequality of RAW §14, and `u+v≤uv+1`. **A paid orbit** means `H>p/4`, equivalently that some vertex has `uv|x`. Then at the minimum `q=r=1`, and
+
+```
+ x=H=acJ,       k=(a+c)/F,       4/p=1/H+1/(pJFa)+1/(pJFc).      (2)
+```
+
+This is already an equivalence with Type II, not a relaxation of the existence problem: RAW includes the converse. More precisely (2) gives one orbit per ordinary Type II solution up to interchange, since `(a,c)=1` normalizes the ratio of the two p-multiples. See [GEOM_LATTICE §2](../z84/GEOM_LATTICE.md). At fixed J,F the price includes exactly
+
+```
+ (4JFa−1)(4JFc−1)=1+4JF²p,
+```
+
+so existence at that level (before requiring coprimality) asks for a divisor `−1 mod 4JF`, the tied modulus B2. Equivalently a solution at any level normalizes to some (2). Searching an entire reflection orbit cannot change the price.
+
+The possible new lever would be to use a *different* integral representation in the same real field. This need not even have the same invariants `a,c,J,F` or the same unit. We test this lever below.
+
+**Slots.** Put `y=HJ F u, z=HJ F v`. Then
+
+```
+      yz=D x²,      y+z=D(4x−p),       H=gcd(x,D)=gcd(x,y,z).        (3)
+```
+
+The gcd identities use `(qr,JF)=1`. Conversely every positive integral solution of the first two equations, **including integrality of D**, gives a launch. Indeed if `p|x`, then `p|y,z` by their product and sum. Dividing x,y,z by p gives the same equations with input 1. At input 1 or at p with `p∤x`, write `y=s u,z=s v` in lowest ratio: `k s uv=x²(u+v)` yields both divisibilities since `(k,x)=1`. Here `−uv≡v² mod k` is a unit square, so with `k≡3 (4)` the Jacobi symbol `(uv/k)=−1`. At each odd prime `ℓ|uv` reciprocity gives `(ℓ/k)=(p/ℓ)` (use input 1 in place of p as appropriate), and at 2 use `k≡−p mod 8` when `2|x`. This rules out input 1 and gives `(uv/p)=−1` at p. The equations force `s=x²F/(uv)` and recover D. In particular every launch is p-unit also directly: if `p|x` its slots would give the impossible case just excluded. Also `p∤F`, since `p|u+v` contradicts `(uv/p)=−1`.
+
+At fixed D a retained x determines the launch, and a retained y allows at most the reflection `x↦4y−x`: solve `x²−4yx+py+y²/D=0`, or substitute the reflection of r. Likewise for z. The neighboring x values on the alternating walk sum to `4(y+z)−2x=(16D−2)x−4Dp`. Thus the relevant positive unit for the slot recurrence has trace `16D−2=4N−2`; the field is
+
+```
+             K_N=ℚ(√(N(N−1))),      λ_N=2N−1+2√(N(N−1)).
+```
+
+Here N itself is a nonsquare by the sign of uv; `N(N−1)` is nonsquare by consecutive squares. This is a real field of the *reflection*, not the imaginary field of a paid label.
+
+## 2. Scope for the scalar mixed divisors
+
+We include [RAW §12](../z112/RAW.md), even **without** its upper cutoff. Take a primitive mixed divisor `h−bω` of `pmω` there, `ω²−4emω+4e=0`, `m≥2`, with
+
+```
+ d=(h,4e),   V=4e/d,   q=h/d,   C=−Norm(h−bω),   C/d>m.
+```
+
+By RAW, `C/d=pL, m=I L`. Use `N=e m²`. The order has field `K_N` and unit `mω−1` (the two embeddings give `λ_N` and its inverse). Set
+
+```
+ x=eI q b,    U=dq²,    V₁=Vb²,     Y=eIm U,   Z=eIm V₁.
+```
+
+Expanding C gives `L(4x−p)=U+V₁`, `YZ=4N x²`, `Y+Z=N(4x−p)`. Necessarily N is nonsquare. Indeed take a translate with minimal h and if needed apply the cone involution interchanging `b,mh−b`. Then `x≤2p/3` by RAW (15), with no parity assumption. So `k=4x−p` is coprime to `4x`, and `UV₁=4e(qb)²` is a unit modulo k. Square e would make `−1` square modulo k, impossible.
+
+If `4|N` this gives exactly (3) at `D=N/4`, `y=Y/4,z=Z/4`. To check integrality: `eIm=N/L` is divisible by 4 if L is odd. If L is even, both d and V are even by RAW §12 and `2|m`. Translation and the cone involution stay in the launch orbit: `b↦mh−b` changes x to `Y−x` and retains Y; multiplication by `mω−1` sends `(h,b)` to `(4em b−h,m(4em b−h)−b)`, the other reflection followed by that involution. Here d is preserved since the changed h is `−h mod 4e`.
+
+Conversely take any launch, orient r odd, and set
+
+```
+      e=ac,     m=2JF,    h=2a q,    b=r.
+```
+
+This gives `C=4apF>0` and a primitive mixed element. Now `d=2a` for q odd, `4a` for q even. In either case `C/d | pm`, hence divisibility in the indicated order by RAW §12; `C/d>m` since `2J<p` by (1) and `ac≥2`. Substitution recovers (3). Thus there is no freedom from unbounded translates here. Below, even a scalar launch at `4∤N` cannot share the field of a paying doubled launch. This argument concerns the **scalar** target `pmω`, not all factorizations of `1+pλ` in RAW §11.
+
+## 3. Field-isolation theorem
+
+**Theorem.** For `X≥3`, the number of primes `p≡1 (4), p≤X` with a paid orbit and a *different* launch orbit in its field `K_N` is `O_ε(X^{4/5+ε})` for every `ε>0`. The other orbit need not pay. In particular, at a relative-density-one set of primes in **each** hard class mod 840 (using PNT in fixed progressions), no failed scalar or doubled orbit can be repaired **in its field** to a paid doubled orbit. The conclusion says nothing about whether there is a paid orbit to begin with. For scalar data, failure here means no associated paid doubled orbit by §2, not merely missing a sufficient cutoff.
+
+**Period comparison.** Fix the squarefree radicand R of the field. The positive units `s+t√R` of norm one with s odd integral and t even integral form a cyclic group: closure and inversion are immediate and the logs form a discrete subgroup, since bounded logs bound both coordinates. It contains `λ_N>1`. Write the least member above one as `λ_M` (`M=(s+1)/2`, since `t²R=4M(M−1)`). If `λ_N=λ_M^j` then
+
+```
+         2√N = (√M+√(M−1))^j + (√M−√(M−1))^j.
+```
+
+Even powers force N square; odd powers give N equal to M times an **odd** square (expand; mod 2 only the end term with even bases to power zero survives, with odd coefficient). So nonsquare periods in one field share squarefree part and 2-adic valuation. This proves the `4∤N` assertion. For `j=3`, `N=M(4M−3)²`; for `j≥5`, `N≥M^j/4`.
+
+**Parameters.** At a paid minimum write
+
+```
+    ac=n w²,  n squarefree,     t=w J F,      N=4n t²,
+    x=n w² J,    k=(a+c)/F,    F≤n w²+1.
+```
+
+Use primes on letters for the other orbit, always at a reduced vertex, using the same n by period comparison. Write `W=w′ q′r′`. Thus
+
+```
+    x′=n W w′ J′,     k′F′=u′+v′≤n W²+1,
+    W≤3 w² J/(w′J′),           4n | k−k′.                           (4)
+```
+
+The bound uses `x′≤2p/3`, `p<4n w² J`. We split into three cases. All estimates below count possible bad inputs from *actual* launches; we never use an average to infer payment at p.
+
+### 3.1. Same period: a determinant gap
+
+Suppose `N′=N`, hence `t′=t`. Write
+
+```
+ a=A b²,  c=B d²,   u′=A′ i²,    v′=B′ j²,
+ A B=A′B′=n,        b d=w,        i j=W,
+ pF=4n t w−a−c,               pF′=4n t W−u′−v′.
+```
+
+These factorizations are possible since each pair is coprime. Modulo p, `A b/d` and `B d/b` are the two roots, with multiplicity, of `T²−4n t T+n`. So too `A′i/j,B′j/i`. Orient the pairs so that `A b/d≡A′i/j mod p`. Equality as rationals would give `a/c=u′/v′` by squaring and dividing by n, hence identical pairs, then identical F and x by `xF=√(Duv)` and `pF=4xF−u−v`. Thus we have strict inequality, and by reversing both if needed assume `A b/d>A′i/j`.
+
+Write `A=l m, B=h g, A′=l h, B′=m g` with `l=gcd(A,A′)` and put
+
+```
+ G=l g,   P=m b j,    Q=h d i,   R=l b i,   S=g d j.
+```
+
+Now `P−Q=p M` for some positive integer M. There is also a **positive integer** C such that
+
+```
+    4Gt Q−R−S=p C,        FF′=4nt M C + G M² + (n/G) C².             (5)
+```
+
+Indeed expand the two p-equations:
+
+```
+    p²FF′=G(P−Q)²+(n/G)(4Gt P−R−S)(4Gt Q−R−S).
+```
+
+Here `G P Q=(n/G) R S=n w W` and `(P+Q)(R+S)=w(u′+v′)+W(a+c)`. Since `p∤n` and `P≡Q`, p divides both last factors. Also `R/Q=l b/(h d)<2Gt` by `a<2nt w` at payment, and `S/Q=g j/(h i)≤2Gt` by `v′≤2nt W` from (1). This proves positivity and (5).
+
+In particular `F>4n w′J′ M C`, `F′>4n w J M C`. But `F′` divides the positive remainder `G M²+(n/G) C²≤2n (M C)²`, since `F′|t`. Thus
+
+```
+ 2wJ < M C < w²/(2w′J′),          J < w/(4w′J′).
+```
+
+Consequently `k≪w²`, and `k′≤2n W²/F′≪w²` by (4) and `F′>8n w² J²`. They cannot agree: at fixed x,D the launch is unique. Hence `n≪w²` by (4), and **`p≪w⁵`**. This uses primality at the *specified* p in deriving (5), not just an ambiguity or genus test.
+
+### 3.2. Paying at a proper power
+
+We bound all p with payment at `λ_N=λ_M^j`, `j≥3`, whether or not a second orbit exists. We have `N=4HJ F²≪X³` by (1)–(2), `H=acJ`, `F≤ac+1`. Each N permits `O_ε(X^ε)` factorizations into `4ac(JF)²`, each prescribing p. Exponents `j≥5` thus cost `O_ε(X^{3/5+ε})` inputs since `M≪X^{3/5}`, `j≪log X`.
+
+For cubes write `M=n s²`. Then `2w J F=s(4M−3)`. Take `a≤c`. We have `1≤a≤2n w²/F≪w³ J/s³`. Since `F|a²+n w²`, multiplication by `4s³` gives
+
+```
+   F | s(4s²a²+3w²).
+```
+
+Therefore `M≪wJ(s²a²+w²)≪w⁷ J³/s⁴`, using `s³≪w³J` and `J≥1`. With `w²J≤X s²/M`, this yields `M≪X^{7/9}s^{2/3}`. The number of choices of n summed over s is `≪X^{7/9} Σ s^{−4/3}≪X^{7/9}`. Including factorizations costs `O_ε(X^{7/9+ε})` inputs in all.
+
+### 3.3. Paying at the generator, second orbit higher
+
+The remaining case has `N′≫N³` and therefore `t′≫n t³`. By (4),
+
+```
+         k′ ≤ 2n W² w′J′/t′ ≪ w/(J F³ w′J′).                      (6)
+```
+
+For fixed w there are `O(w log(2w))` possible triples `J,F,k′` by summing `J k′≪w/F³`. For each such choice there are `O_ε(w² X^ε)` possibilities for n:
+
+* If `k≤k′`, then `2√n w≤a+c=kF≪w`, giving `n≪1`.
+* Otherwise `k≥4n` by (4), so the smaller a of the paid pair satisfies `a≤2n w²/(kF)≤w²/(2F)`. We have `n | a(a−F k′)`, since `a(a+c)=a²+n w²`. This multiple is nonzero: `a=F k′` forces `F=1` by `(a,F)=1`, and then `4n|c=k−k′`; coprimality forces a to be a square, impossible for `k′≡3 (4)`. Thus for each a there are only divisor-many choices for n, as `|a(a−Fk′)|≪w⁴`.
+
+Once these letters are fixed, `ac=n w²` leaves only `O_ε(X^ε)` choices and p follows from (2).
+
+**Finish.** Work in `(X/2,X]`. In §3.1, w is at least a constant times `X^{1/5}`. In any case all paid tuples with `w≫X^{1/5}` cost
+
+```
+    ≪_ε X^ε Σ_{w≫X^{1/5}} Σ_{n≤X/w²} X/(n w²)  ≪_ε X^{4/5+2ε},
+```
+
+using divisor bounds on splitting `ac` and selecting `F|a+c`, and counting J by `J≤X/(n w²)`. For `w≤X^{1/5}` the bound in §3.3 summed over w is `O_ε(X^{4/5+3ε})`; §3.2 is smaller. Adjust ε and sum dyadic intervals. This proves the theorem.
+
+## 4. Checks, screens and scope
+
+**Replay by substitution.** Same-period coincidence *does* occur among failed launches. At `p=181`, take the pairs `(x;u,v)=(50;625,2),(58;1,1682)`. Both have `H=2,J=1,F=33,D=2178`, both are strict minima (`u,v<2xF`). They are distinct orbits: at a strict minimum the neighboring sum in §1 forces `x>Dp/(4D−1)` and then the recurrence increases strictly outwards on both sides. To check the polarization (5) independently of the size bound at payment, use `A=A′=1,B=B′=2,(b,d,i,j)=(25,1,1,29)` and `t=33`. With `bd` in place of w in the first p-equation, the algebra gives `P=725,Q=1,R=25,S=58,G=2,M=4,C=1`, `1089=1056+32+1`. The crucial estimate `F≤n w²+1` with **normalized** `w=1` fails here because the first pair is not paid. No enumeration or numerical threshold enters the theorem.
+
+|Screen|Check|
+|---|---|
+|F1 odd squares|At a unit window the reciprocity calculation of §1 requires a negative Jacobi sign, impossible at an odd square. This is not a statement about scaled ES solutions.|
+|F2 `8/131,8/241`|No numerator-uniform **supply** is inferred. At four, `(a,c,J,F)=(1,44,1,1),(1,69,1,2)` respectively work in (2), neither with the even J needed to halve all denominators. The field theorem assumes `p≡1 (4)`; the obstruction alone need not separate numerators.|
+|F3 composites|Primality is used in §1 (division by p), §2 (`C/d=pL`) and (5). No assertion of a launch at 4545 or at the composite zeros in `data/z58/screens/`.|
+|F4 restricted zeros|No required hit with fixed F, J, a, even level or any period. The two paid orbits at 3361 have `(a,c,J,F)=(5,34,5,1),(1,29,29,10)` and distinct n, respectively 170 and 29. Neither the 14 star zeros nor the b=1 zeros nor any `R₈` zero in `data/z58/screens/` tests an asserted universal supply here.|
+
+**Assessment.** This rules out a specific proposed escape: start with a failed doubled launch (or a failed scalar divisor above m) and repair it by *any* other integral representation, even changing the order, as long as the quadratic field is retained. The exceptional set bounds a property of that method, not failures of ES. It gives no presumption of a collision or its absence at an individual large prime. It does not apply to the graph of unrestricted root labels in RAW §§1–7, or yet say what happens across fields. No external priority claim.
