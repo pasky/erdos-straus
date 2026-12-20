@@ -5,10 +5,10 @@
 Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
 Result (supply): The p-weighted versions of the doubled budget, **not** RAW §14 itself, have unbounded above-threshold witnesses at every prime `p≡1 (4)`. Even all pivots plus one final free slot/ray resplit at high grades buy exactly the old divisor test at the chosen launch window (§§7–9).
-Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch. §11 constructs weighted sources blocked even with one arbitrary slot/ray resplit **interleaved**.
-Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet); CERTIFIED (§6, coverage below); Assessment on the missing unweighted supply.
-Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–11). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
-Review: cross-model live review RHSUPPLY through `687090b22` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–10 proof review and sample replays including independent §10 implementations); §11 pending.
+Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch. §11 constructs selected weighted sources blocked even with one arbitrary slot/ray resplit **interleaved**, for primes outside the elementary `(p+1)`-divisor family (a thin set). The same obstruction occurs at 57241 with linked carriers 3 and 5, the smallest possible odd failed pair (§12).
+Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet); CERTIFIED (§§6,11 example,12, coverage below); Assessment on the missing unweighted supply.
+Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–12). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
+Review: cross-model live review RHSUPPLY through `5f53a2e56` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–11 proof review, sample replays and independent §10 implementations; §11 author enumeration replay and reviewer shallow BFS); §12 single author engine, review pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -515,7 +515,7 @@ It remains to check that **all** payments are accessible from centers. By §7 an
               t=(4acJ−1)/p=(a+c)/F.
 ```
 
-This is integral since `p∤F`. The unit pivot gives `a,c,p F t²`. We need `p∤t` to reach a center. Suppose on the contrary `t=p s`. Then `s≡3 (4)` by `p≡1 (4)`. Let `k=4aFJ−p`, so `k t=4a²J+1`, and let `D=4F²J`. We have
+This is integral since `p∤F`. The unit pivot gives `a,c,p F t²`. We need `p∤t` to reach a center; this fact is already in [z82 §6 G](../z82/CAP_TO_ES.md) via the z81 sign. Here is an alternative elementary proof. Suppose on the contrary `t=p s`. Then `s≡3 (4)` by `p≡1 (4)`. Let `k=4aFJ−p`, so `k t=4a²J+1`, and let `D=4F²J`. We have
 
 ```
              p²+k²+D=(D s−2)p k.
@@ -572,7 +572,7 @@ The criterion is specific to the stated prime inputs and numerator, not a local-
 
 This version of the escape is stronger than §9: the resplit need not go to an integral point, only to the **orbit** of one. Use the actual §8 supply with `m=4`. A slot is now any of the three positive rational denominator variables of `4/p`, a ray is the ratio of any two. The resplit may keep any slot or ray, even in different positions, and change everything else.
 
-**Theorem (relative to Dirichlet).** At **each** prime `p≡1 (4)` such that `(p+1)/2` has no divisor `≡3 (4)`, one can choose q and arbitrarily large grades i in §8 so that neither supplied doubled point can pay even with any pivots and permutations, **one** free slot or ray resplit, then again any pivots and permutations. The excluded family is elementary: for `k|p+1`, `k≡3 (4)`, `z=(p+k)/4` and `x=(p+1)z/k` give the integral triple `z,x,px`. The theorem is about **chosen** auxiliary launches, not about all q. It rules out a blanket assertion that this enlarged transport always succeeds on the abundant witnesses. At 2521 there is a small explicit choice below.
+**Theorem (relative to Dirichlet).** At **each** prime `p≡1 (4)` such that `(p+1)/2` has no divisor `≡3 (4)`, one can choose q and arbitrarily large grades i in §8 so that neither supplied doubled point can pay even with any pivots and permutations, **one** free slot or ray resplit, then again any pivots and permutations. The excluded family is elementary: for `k|p+1`, `k≡3 (4)`, `z=(p+k)/4` and `x=(p+1)z/k` give the integral triple `z,x,px`. Hence the theorem concerns the thin set of primes still left after this easy family. Its relative density is zero: sieving out `p≡−1 mod ℓ` at any finite list of primes `ℓ≡3 (4)` costs the factor `∏(1−1/(ℓ−1))` by fixed-AP PNT, tending to zero by reciprocal sum divergence in that progression. The theorem is about **chosen** auxiliary launches, not about all q. It rules out a blanket assertion that this enlarged transport always succeeds on the abundant witnesses. At 2521 there is a small explicit choice below.
 
 **Invariants for comparing two orbits.** On each side (8) holds throughout. All roots `R_i` are odd, initially by construction at either the seed or a payment, then by the pivot formula. Thus each `v₂(X_i)` is constant (also z82 §1 I). The reduced p-free numerator and denominator of the ratio of two shares, after ignoring any power of p, are exactly
 
@@ -620,3 +620,74 @@ PY
 ```
 
 **Limit.** Two unrestricted slot resplits trivially reach any target: take a share `<1/2` in each of the two triples and use both together in the intermediate triple, filling in the positive remainder. This is not a construction of the target. For restrictions such as requiring the intermediate point to satisfy §10 step 1, the argument for two resplits need not apply. Neither free switches nor our obstructions supply (11) at a prescribed unsolved input.
+
+## 12. Sharp failure even with the two smallest odd debts
+
+The §8 sources have enormous invariants. Perhaps we could instead ask for a center with `d>0` and a small price loss. At such a center, reducing as in §10 gives
+
+```
+              q=r=1,   a+c=F t d,   4acJ=p t+d.
+```
+
+This is a linked-carrier test, not just a rational approximation: at the center and at the first exit the triples are respectively
+
+```
+     (p aFJ t,p cFJ t,H/t),         (aFJ d,cFJ d,pH/d),   H=acJ.
+```
+
+Both t and d are coprime to H and p, since `gcd(t,H)=1` by (8), and `d=4H−p t`. When odd they give actual reduced denominators dividing the other two integral coordinates (compare [z82 §6 F–G](../z82/CAP_TO_ES.md)). They are relatively prime, so `3,5` in some order are the smallest possible odd failed pair. These identities also identify the limitation of trying to buy the Type I branch merely by a strict centered height inequality.
+
+**METHOD-CX (elementary and CERTIFIED finite check).** At `p=57241≡121 (840)`, take
+
+```
+         (a,c,J,F,t,d)=(2,43,832,3,5,3),    H=71552>p t/4.
+```
+
+Thus `a+c=45`, `4H=5p+3`. This is a genuine §10 center `(2,43,p·3·5²)` and its first exit is the triple
+
+```
+          X=(14976,321984,4095708032/3).
+```
+
+Not only does the price fail: **no** free resplit retaining one slot or ray, with arbitrary positive share pivots and permutations before and after it, can pay. This is a test of a proposed near-price repair, not an ES failure or a prohibition of changing the splitting twice. Note that `3|F` is allowed: the third root must be coprime to J, not to its own coefficient.
+
+**Finite input.** There are 66 sorted integral triples here. Of these, 44 have no p-free primitive label of §7 in any of the rational squareclasses `2,3,43`, 11 have just one in class 2, and 11 just one in class 3. Thus there is no ray switch by §11. The only integral triple with any denominator divisible by 64 is
+
+```
+          Y=(14528,954762,1748849012544).
+```
+
+**Unbounded argument.** The dyadic valuations on X and Y are `7,6,7` and `6,1,6`. Thus by §11 only slot 2 from X could match, against slot 1 or 3 from Y. Keep the labels of each position when moving on its orbit. In X order, the p-free coefficients are `43,2,3` and `J=832`; in Y order they are `2103,32,1` and `J=454`. Off p the reduced numerator of slot i is
+
+```
+                      J a_j a_k R_j R_k,
+```
+
+by (8). At X slot 2 it is always divisible by 3. At Y slot 1 it never is: `3|2103`, hence both complementary roots are units there. At Y slot 3 it is always divisible by 701 since `2103=3·701`.
+
+At X slot 2 the numerator can **never** contain 701. Otherwise the prime 701 would divide some `R_j` with `j=1,3`. Then both T and `u_j` vanish modulo 701, so the other two `u_i` are units summing to zero by (8). Their negative ratio must be a square modulo 701. But every pivot multiplies ratios by squares, and at X the relevant negative ratios have squareclasses `−2·43` and `−2·3·p`, both nonsquares modulo 701. This proves the claimed separation for all heights.
+
+**Replay.** From `scripts/`, use §6's complete sorted splitting; the pivot calculation and the 701 exclusion are independent of any word-length cutoff.
+
+```
+(ulimit -v 800000; timeout 30 uv run --offline --no-project python -B - <<'PY'
+import z113_hsupply_slots as S
+from math import gcd,isqrt
+from collections import Counter
+S.p = p = 57241
+S.P = (p-1)//4
+for n in (p,701): assert S.factor(n)=={n:1}
+sol = list(S.solutions())
+counts = Counter()
+for x,y,z in sol:
+    w = y*z, x*z, x*y
+    a = [v//gcd(*w) for v in w]
+    a = [v//gcd(v,p) for v in a]
+    counts[tuple(s for s in (2,3,43) for v in a if isqrt(s*v)**2==s*v)] += 1
+    if any(v%64==0 for v in (x,y,z)): print((x,y,z),a)
+print(len(sol),counts,[pow(v,350,701) for v in (-86,-6*p)])
+PY
+)
+```
+
+The final two residues are both 700. Nothing here predicts even this near-price supply at arbitrary primes or that it would always fail when present.
