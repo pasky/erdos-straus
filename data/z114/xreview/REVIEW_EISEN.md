@@ -6,14 +6,15 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:47 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
 |---|---|---|---|
 | 19:24 | `c78efb3b7a8298b018b798e6e34fdcb0736671ea` | §§1–4: q-Burau/positive-word selector, H-cost dictionary, Raney transducer + Farey split, global tests (degree, first-return pressure, descents) | **ACCEPT-WITH-FIXES** (§6.1); fixes 1–3 applied in pin 2 |
 | 19:49 | `a6279bd327030a1247eb03acbffea8b15a553c95` | §§5–7: theta-quotient winding ν on Θ=Γ(2)∩Γ₀(p) (primitive, (−1)^ν=χ), Type II ⟺ ν=1 on paired positive cone, signed three-run sign forcing, nilpotent-quotient positivity at ν=1 (true even at 4545) | **ACCEPT-WITH-FIXES** (§6.2); fixes 1, 3 applied in pin 3, fix 2 partly (narrowed scope accepted) |
-| 20:06 | `ca3cb6c871ae405c2890870ee06118e87ec43423` | §§8–9: acyclic Farey overlay ⇒ paired-positive based loops with ν-semigroup of gcd 1 at every prime p≡1 (4), odd ν ≪ p log²p; depth/contact dictionary; 4545 min odd ν = 3 | **ACCEPT-WITH-FIXES** (§6.3) |
+| 20:06 | `ca3cb6c871ae405c2890870ee06118e87ec43423` | §§8–9: acyclic Farey overlay ⇒ paired-positive based loops with ν-semigroup of gcd 1 at every prime p≡1 (4), odd ν ≪ p log²p; depth/contact dictionary; 4545 min odd ν = 3 | **ACCEPT-WITH-FIXES** (§6.3); fixes 1–3 applied in pin 4 |
+| 20:41 | `6369f44b96bd01ef3f6e506fc9d43a480e7a5d3c` | §§10–11: flow dual (min ν(C) = max k with Ω−kα nonnegatively carried); odd ν ≪ p^{2/5}log³p via directed switch distance, circulation (9), bad-slit count, Cantor anchors, congruence expansion | **ACCEPT-WITH-FIXES** (§6.4) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -197,3 +198,43 @@ dictionary; at 4545 the minimal odd positive period is exactly 3.
 * **FRONTIER §4 checklist addition (optional, one clause) [REISEN]:** "for non-abelian/iterated-integral routes, test the
   composite control 4545 (χ≠1, no Type II) and the abelianisation principle: group relations inform an F₂-character only
   through their mod-2 abelianisation."
+
+### 6.4 Pin 4 — `6369f44b9` (notes §§10–11; theta script adds the IFS floor)
+**Claims.** Prop 10.1 (PROVED): min ν(C) = max{k : Ω−kα carried by a nonnegative integral flow on the primal digraph};
+Type II ⟺ Ω−2α not carried. Thm 11.1 (PROVED rel. Selberg 3/16 / property τ, or Bourgain–Gamburd): an odd ν on C with
+ν ≪ p^{2/5}(log p)³ at every prime p≡1 (4). Both explicitly scoped: no ν=1, no Type II count.
+
+**Audit.**
+* *Prop 10.1* is shortest-path/LP duality on a finite digraph with the extra input that directed circuits have ν ≥ 0
+  (homogenised Φ of a cyclic positive word = 6n−2e; consistent with (6)). Correct; content-free until the flow side gets a
+  structural obstruction (author agrees, §10 Scope). Required controls for any such obstruction: 4545 and odd squares (#13).
+* *Thm 11.1, Step 1:* L = d(O₋) = 4·min odd ν ✓ (switches 2n+2n′=4ν, forced first/last letters). Heights h=1/2+log P/(4 log p)
+  ∈[1/4,3/4] from ad₀+bc=p ✓. μ is a circulation (telescoping around regions, constant heights on boundary circles) ⇒
+  Σμ Δd = 0 ⇒ Σμ|Δd| = 2Σμ(Δd)₊ ≤ 2Σμ = 2·#private slits = O(p), using Δd ≤ 1 on directed edges ✓ — the key trick is sound.
+* *Step 2:* small log-P jump ⇒ bd₀ ≤ 2p/T or ac ≤ p/T via the mediant rules of §8 ✓ (re-derived); count of bad slits
+  O(p log p/T) via "row line mod p determines the slit up to Θ" — accepted on reading, not replayed. Discarded adjacencies
+  O(1+p log²p/T) via O(log p) chart compacts per g slit (length 2 log p+O(1) between horoballs) ✓. (11) ✓ — note it does not
+  need a per-compact bound on the number of crossing g slits (some compacts near G-type cusps are crossed ~p times); only
+  goodness of every crossed segment and O(1) reuse are used. Correct as written.
+* *Step 3:* IFS pressure replayed independently with mpmath: Σ_{1≤j,k≤400,k≥2}[j(2k−1)+1]^{−1.6} = 1.0106563 > 1 (author's floored
+  bound 1.010576549 consistent); min-derivative formula checked against the matrix product for j,k<30 (0 mismatches).
+  Blocks avoid the parabolic point of φ₁ (k≥2 first), so uniform contraction/bounded distortion hold ✓. Upward/horizontal
+  travel at height >2p in w crosses only f-letters A and no non-vertical g slit (g slits in the w/p chart have radius ≤1/2) ✓;
+  descent reads A^{−k₁}B^{−k₂}… on the g tape with O(log p) switches by exponential growth of convergent denominators ✓.
+  High-d anchors: reflection reverses all crossing directions, so reversed paths are directed paths anchor→base, lifted to
+  end at O₋; then d(anchor) ≥ L−C log p by the directed triangle inequality ✓ (orientation question in the .ready: OK).
+* *Step 4:* Γ(2) surjects onto SL₂(𝔽_p) (level 2 coprime to p); uniform expansion of the Schreier graphs from Selberg 3/16
+  for Γ(2p) (property τ w.r.t. congruence subgroups) ✓. Cut integration gives L ≪ pT log p / p^{4/5} with T ≍ p^{1/5}log²p ✓.
+* Author replays (theta incl. IFS floor, raney) byte-identical on 6369f44b9.
+
+**Hostile findings / fixes.**
+1. *Intrinsic floor:* the anchor depth C log p is built into the method (both anchor families need O(log p) switches), so the
+   argument can never give L < 12 (= ν=1 via the parity gap) — not even in principle with optimal expansion. State this as
+   the method's floor (the note says only "nothing here gives L<12").
+2. *Scope/label:* Thm 11.1 is a CAP on min odd ν (B3 regime: expansion = equidistribution at scale), much weaker in kind
+   than ν=1 and not comparable with λ(p) caps (different object: both projections positive) — the note says so; keep it out
+   of STATUS; at most half a clause in the FRONTIER §6 line.
+3. *Citations:* for Step 4 cite Selberg (1965) + Lubotzky, *Discrete Groups, Expanding Graphs and Invariant Measures*
+   (Thm 4.3.2) for Schreier-graph expansion from the 3/16 bound; Bourgain–Gamburd is not needed for a congruence group.
+**Verdict pin 4: ACCEPT-WITH-FIXES** (proof read; Step 3 numerics replayed; no error found; Step 2 counting lemma accepted
+on reading only).
