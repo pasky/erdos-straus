@@ -1,8 +1,8 @@
 ## §0
 
-Result: The HINGE2 B, B′, B″ and one-defect E supplies can each use a set of primes from which **no** common pair can be made, even changing all powers, the partition into labels, the common multiplier, the orientation and the even delay.
+Result: The HINGE2 B, B′, B″, C and one-defect E supplies can each use a set of primes from which **no** common pair can be made, even changing all powers, the partition into labels, the common multiplier, the orientation and the even delay.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; supply relative to the prime inputs of HINGE2 §5).
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; supply relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5.
 
 Scope: Same positive integer multiplier on both marks, no primality or size requirement on it. No impossibility for a new prime supply or for ES.
 
@@ -106,3 +106,26 @@ Here the **alphabet** is the union of the primes dividing the four labels of the
 These are supply statements relative to the inputs in HINGE2 (quadratic reciprocity, Dirichlet, fixed-progression PNT, Bombieri–Vinogradov, linear sieve). Only the choice of sufficiently large q in B and B′ used the ineffective Theorem 2. At the original delay on divisors of the shared product, the threshold can instead be explicit: in B the negative part divides U, in B′ it divides `U^S` with the odd S there. By (3) it suffices to choose every q above `4p⁷ U^{3S}` (use `S=1` for B); the rest of the exclusion is the same. In this shared-product case even **unequal** multipliers cannot help: `W²≡1 mod hAB` from the supplied rows at their h, so the two new multipliers must agree modulo `hAB`, and both are at most `A+B≤AB+1`.
 
 Theorem 3 is about the indicated supplies, **not** about all pairs with the abstract properties of B, B′, B″ or E. In particular it does not exclude adding new primes from outside both rows or using a genuinely different construction at a smaller k. Sections 1–4 are paper proofs; no computational or manuscript hypothesis is used.
+
+## 5. Even the first positive determinant
+
+**Theorem 4 (conditional on Dickson).** The no-reuse conclusion of Theorem 3 can also accompany HINGE2 C, including the exact common sum, first positive determinant, limiting shape, overlap `k^{1−o(1)}` and prescribed `p^j` residues of **both** anchors. Here the prime domain is that of C (`p>30`, `p≡1 (24)`, `p≡1 or 4 (5)`, `p≢−1 (7)`), including 241. This uses Dickson for **ten** affine forms. With C's original **eight** forms the same conclusion is possible if the replacing even delay has at least the dyadic valuation of the original one.
+
+**Proof.** Use HINGE2 §§6.1–6.3, retaining its notation. Recall
+
+    U=x, V=Lx+1,  L≡1 mod 840,   E=p+n+t,
+    pb=tU−1,    pc=nV+L,    d=b+U,    a=c+V.
+
+The alphabet of the two supplied pairs `(Ua,Vb)` and `(Uc,Vd)` is supported on `2UV` and the four private primes `q=a,b,c/2,d`, which are all `3 mod 4` and positive in χ. The eight forms there are the q and `(q−1)/2`. We add
+
+    U/g, V,      g=24 if p≡4 (5),    g=120 if p≡1 (5).
+
+Require `U/g≡3 mod 4`. This works with the prescribed residues at p and the original local preparation, as follows.
+
+* At 2 retain `x≡0 mod 8`, fixing `x≡3g mod 32`. At 3 impose `x≡3 mod 9`. When `p≡1 (5)` impose `x≡5 mod 25`; otherwise `x≡1 mod 5` was used already. Thus `U/g,V` are units at all three places. The restrictions on n,t at these places need no change.
+* At 7 put `x=1` and for `p=1,2,3,4,5 mod 7` respectively use `(n,t)=(0,3),(0,0),(1,0),(2,0),(0,0)` modulo 7. Both new forms are units. The eight old forms are units by comparing `2(n+p)+1,t−1,(2n+1)/2,t+p−1` to `0,p` modulo 7. These are all the cases in the stated domain.
+* At p, U,V are prescribed units. At any remaining prime the extra forms remove at most two classes of x (the constant V is 1 if that prime divides L). The old constant checks stand and `10<11`; at the two primes R,S setting the signs in HINGE2 (10) take `(R−1)/2,(S−1)/2>10`. Thus the sign choices still work. The extra roots `0,−1/L` are distinct from the original eight roots for large n,t: each of the latter tends to one of the new roots without attaining it, by the list in HINGE2 §6.2. The progression step is sufficiently divisible at 2,3,5 to give integral affine forms and keep the units just imposed.
+
+This proves admissibility for Dickson. Take x large enough that all six primes on the labels other than primes of g exceed `4p⁷`. The marks, determinant and limits follow unchanged: `pk+1=EUV`, and the four private half-periods still exceed U,V and the fixed divisibility requirements on the original delay.
+
+Now the primes of g are positive in χ since `p≡1 (24)` and `p≡±1 (5)`. The only possible negative sign at an even delay is at V: all the other odd primes except possibly 5 are `3 mod 4`, and `ord₅ p≤2`. Thus on reuse a large prime is mandatory by χ and impossible by (3). For eight forms keep the same local tests, additionally avoiding zeros of `U/g,V` modulo **all** primes through `4p⁷` (the same exclusion count for primes above 7). Do not require these two forms to be prime. Again every prime of negative character is large. Every prime of `UV` has order with dyadic part dividing the original delay since `W≡1 mod 4hUV`. Thus none can have negative sign at any replacement delay of at least the same dyadic valuation. The private primes cannot either. This proves both versions. ∎
