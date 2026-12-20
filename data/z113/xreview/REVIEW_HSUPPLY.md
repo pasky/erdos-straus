@@ -1,6 +1,6 @@
 # z113 HSUPPLY — live cross-lab hostile review (RHSUPPLY, Claude Opus)
 
-Status: IN PROGRESS (live). Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
+Status: IN PROGRESS (live); last author pin reviewed `ca454dfe8`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
 Reviewer scratch (scripts, replays): `.pi/side-agents/campaign-z113/RHSUPPLY-scratch/` in the main checkout.
 Labels below: "reviewer" marks RHSUPPLY-originated math or computation (unverified by the author unless stated).
 
@@ -15,7 +15,8 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
 |---|---|---|
 | `887f1d6f2` | §§1–4, field isolation outside `O(X^{4/5+ε})` | superseded by `dc073158b` |
 | `7b6dc977f` | §5 slot / slot-ratio switches | superseded (text unchanged in `dc073158b`) |
-| `dc073158b6ea0403433cc11e3310bf5a7ca5d6af` | §§0–5: (i) a paid orbit is the only launch orbit of its period N, at **every** p≡1 (4); (ii) outside `O_ε(X^{3/4+ε})` primes it is alone in its real field `ℚ(√(N(N−1)))`; (iii) slot-sharing between distinct orbits only at `x ≤ exp(O(log³p loglog p))` (rel. Baker–Wüstholz), slot-ratio sharing only at `x≤p^{O(1)}` | **ACCEPT-WITH-MINOR-FIXES**, PROVED (elementary; §5 rel. Baker–Wüstholz), triage BARRIER-SCOPED |
+| `dc073158b6ea0403433cc11e3310bf5a7ca5d6af` | §§0–5: (i) a paid orbit is the only launch orbit of its period N, at **every** p≡1 (4); (ii) outside `O_ε(X^{3/4+ε})` primes it is alone in its real field `ℚ(√(N(N−1)))`; (iii) slot-sharing between distinct orbits only at `x ≤ exp(O(log³p loglog p))` (rel. Baker–Wüstholz), slot-ratio sharing only at `x≤p^{O(1)}` | **ACCEPT-WITH-MINOR-FIXES**, PROVED (elementary; §5 rel. Baker–Wüstholz), triage BARRIER-SCOPED (fixes applied in `ca454dfe8`) |
+| `ca454dfe88235f46eae818bc05a047d178ed358b` | scope fixes requested at dc073158b applied; new §6: at `p=66529` the whole component of 1 in the doubled-rectangle graph (`L=P+s+t`, `M=4st−L>0`, `M|L²`) — 17 of 159 Pell walks — contains no slot of any ES solution, no x/integral y/x of any doubled launch, no §11 atom period; unrestricted rays escape | **ACCEPT**, CERTIFIED (single prime; author engine + independent reviewer replay of component and item 1), triage METHOD-CX |
 
 ### dc073158b — hostile derivation
 * **§1 (D-formulation, p-unit).** `D=x²F²/(uv)=HJF²`, `yz=Dx²`, `y+z=D(4x−p)`, `H=gcd(x,D)`: checked. `p|x` with D integral
@@ -56,6 +57,21 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
   conjecturally): one sentence. (4) Write the `N≪X³` line in §3.2.
 * **Scope verdict.** Correct, elementary, honestly labelled. It says nothing about the existence of a paid orbit at a
   prescribed p; it is not progress on B2.
+
+### ca454dfe8 — §6 hostile derivation and replay
+* Edges `(s,t)`: `L=P+s+t`, `M=4st−L>0`, `M|L²`, `N=L²/M≥2`; Vieta `s′=(4N−2)t−N−2P−s` (root product `(P+t)(P+t+N)`)
+  preserves N and positivity, so every edge lies on one two-sided walk. Minimum bound `(2s+P)²≥N(4s²−2s−P)` ⇒
+  `2s≤P+1+√(2(P+1)²−1)` checked by evaluating the monic quadratic at `X=s`. Converse: a Type II solution `(x,pY,pZ)` gives
+  `M=(4x−p)Y−x` with `M|x²`, `M|Y²`, hence an edge — checked; so the graph contains every Type II solution as an edge.
+* Author engine `scripts/z113_hsupply_slots.py` replays (3.5 s). **Independent reviewer replay** (`indep66529.py`: sympy
+  divisors, own walk-to-minimum, own residue orbits): 159 walks; component of 1 = 17 walks with identical N list; all slots
+  odd; 38 sorted ES triples / 96 denominators; no ES denominator d with `d−P` or `d/p` a component slot (slots to 10²⁵, above
+  every ES denominator); 17×142 modular cut closes (last useful modulus 820). Items 2–3 (doubled-launch x and integral
+  y/x, §11 basic periods `N=J(c+F)²`) checked by hand logic and author engine only.
+* The ray escape at 66529 (`39|p+5`, `2559|p+5`) is the classical fixed-ray test. **Reviewer falsifier for the ray route:**
+  the N=2 walk through `(P+1,2P+1)` exists at every p≡1 (4); its usable primitive rays are p-independent
+  (`1:1, 5:1, 29:5, 169:29, …`, the √2 Pell sequence) and both orientations fail at **189 of 4783** primes p≡1 (4) <10⁵,
+  incl. hard-class 1129, 2521, 2689, 4561, … (`univ.py`, list `n2walk_ray_fails_1e5.txt`). Author accepted (`.live` 16:13).
 
 ## Lead inventory (tracked from `.leads`)
 * 15:18 KEEP D-formulation/Baker: became §§1,5 (accepted).
