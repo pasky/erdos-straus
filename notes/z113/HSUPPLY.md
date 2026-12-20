@@ -5,10 +5,10 @@
 Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
 Result (supply): The p-weighted versions of the doubled budget, **not** RAW §14 itself, have unbounded above-threshold witnesses at every prime `p≡1 (4)`. Even all pivots plus one final free slot/ray resplit at high grades buy exactly the old divisor test at the chosen launch window (§§7–9).
-Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch. §11 constructs selected weighted sources blocked even with one arbitrary slot/ray resplit **interleaved**, for primes outside the elementary `(p+1)`-divisor family (a thin set). The same obstruction occurs at 57241 with linked carriers 3 and 5, the smallest possible odd failed pair (§12).
-Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet); CERTIFIED (§§6,11 example,12, coverage below); Assessment on the missing unweighted supply.
-Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–12). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
-Review: cross-model live review RHSUPPLY through `5f53a2e56` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–11 proof review, sample replays and independent §10 implementations; §11 author enumeration replay and reviewer shallow BFS); §12 single author engine, review pending.
+Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch. §11 constructs selected weighted sources blocked even with one arbitrary slot/ray resplit **interleaved**, for primes outside the elementary `(p+1)`-divisor family (a thin set). The same obstruction occurs at 57241 with linked carriers 3 and 5, the smallest possible odd failed pair (§12). At 101641, one orbit is isolated under **any number** of such moves among all dyadically integral orbits passing the centered height inequality (§13).
+Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet); CERTIFIED (§§6,11 example,12–13, coverage below); Assessment on the missing unweighted supply.
+Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–13). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
+Review: cross-model live review RHSUPPLY through `5f53a2e56` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–11 proof review, sample replays and independent §10 implementations; §11 author enumeration replay and reviewer shallow BFS); §§12–13 author Python engines, §13 additional author C++ center list check; review pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -691,3 +691,37 @@ PY
 ```
 
 The final two residues are both 700. Nothing here predicts even this near-price supply at arbitrary primes or that it would always fail when present.
+
+## 13. Chaining through all odd centers with positive d
+
+Allow **any number** of the resplits of §11 interleaved with pivots, on the union of **all** pivot orbits of triples that pass steps 1–2 of §10, are integral at 2 in all three denominator variables, and pass the strict height test `H>p t/4` at the center. This retains the proposed relaxation after each transition but does **not** require a reduced representative at either end of a resplit. In particular every paying orbit is included. This is a restriction on the intermediates, essential in view of the last paragraph of §11.
+
+At 57241 this really **does** more than §12's one switch. At the exit X there, retain the slot `pH/3` and change to the exit of `(a,c,J,F,t,d)=(1,5504,13,367,5,3)` with the same H. Now retain its slot `14313` in the integral triple `(14313,74480952,1564654651649544)`. Both transitions are by direct substitution, not a way of forcing the last completion.
+
+**METHOD-CX (CERTIFIED, exact finite check and elementary unbounded argument).** At the prime `p=101641≡1 (840)`, the orbit given by
+
+```
+                (a,c,J,F,t,d)=(16,335,128,1,27,13)
+```
+
+is **isolated** in this union: not a single slot or ray of any of its points occurs anywhere on any other orbit in the union. In particular it cannot pay by the enlarged rules. Its exit is `(26624,557440,69733857280/13)` and `H=686080`. The input p itself has many integral solutions.
+
+**Completeness.** By §10 the centers of one orbit lie on a single reflection walk and all have the same a,c,J,F,t up to orientation. For `d>0` the walk contains the point `q=r=1`, determined by these labels. At this point t is odd precisely when the three denominator variables are integral at 2: for even t the last slot `H/t` is not, since `(t,H)=1`. Throughout its orbit the parity of each root in (8) persists and the third slot still has negative valuation for even t, as `a,c,J` are then odd. For odd t all roots are odd. Thus the union is enumerated without repetitions by the §12 identities, with `a≤c`, `(a,c)=(J,t)=1`, `p∤acJFt`, and odd t. Conversely every such positive tuple gives a center by (10), since `a+c=F t d` also ensures `(ac,F t)=1`.
+
+At the exit put `b=a F J d`. We have `b>p/4` by positivity, and
+
+```
+      4/p ≤ 2/b + d/(pH),       d/H=(1/a+1/c)/(JF t) ≤ 2.
+```
+
+Hence `b≤p`, strictly since b is a p-unit. Enumerate `p/4<b<p` and all factorizations `b=a F J d`, d odd. Compute t from `(4b−p)t=4a²J+d`, then `c=F t d−a` and apply the stated tests. This gives 140 orbits, of which 66 pay by (11).
+
+**Cut.** For the specified orbit, the slot valuations at 2 are `11,7,11` by §11. Across the other 139 orbits they are all at most 5. For rays, index a coefficient by its valuation at 2 and the squarefree kernel of its odd part. Odd roots and the reduced ratio identity of §11 require a match of **two** indices, including multiplicity. For the indicated orbit all three indices are distinct: `(4,1),(0,335),(0,1)`. Of the other orbits, 37 have no index in this list, 102 just one distinct index. This exhausts the possibilities. The cut is independent of every path length and height.
+
+Replay the full check:
+
+```
+(ulimit -v 800000; timeout 60 uv run --offline --no-project python -B scripts/z113_hsupply_isolation.py)
+```
+
+This does not test intermediate orbits with nonpositive d, with an even debt, or failing the centering or integrality conditions. It is not a no-go for arbitrary linked-carrier algorithms or for a different source. **What is still missing:** a pointwise construction of a center satisfying (11), equivalently a paid Type II label or its Type I counterpart. The unbounded positive auxiliary supply of §8 and even the near-price condition here are not such constructions.
