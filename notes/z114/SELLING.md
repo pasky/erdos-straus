@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: At every sufficiently large prime `p≡1 (8)` there is a positive integral ternary Gram matrix of determinant p with nonsquare adjugate pairing and Selling price `≪(log p)^(39/40)` (§3).
-Label: PROVED rel. Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2) and the standard explicit formula, PNT and elementary Fourier inputs in §3. Algebra below elementary unless stated. Computations EVIDENCE, coverage §2.
-Scope: This gives a strict decrease **from above that bound**, by rebuilding a plane, not a local neighbour theorem. It improves on the immediate binary seed's `O(log²p)` bound under the same hypothesis. This is a new relaxation in this lane, not a bound for an existing STATUS quantity, and does **not** reach the sufficient price 2 or prove ES. No priority claim.
-Review: none on the written note yet; live cross-lab feedback acknowledged in §2.
+Result: With any primitive plane determinant `q<p` supplied by the lattice, **every** replacement of the same plane determinant and ternary determinant p is possible in one cyclic neighbour step of index `≤√q` (§4); this gives a forward price rule (§5), and for many auxiliary q one can force price `≪(log p)^(39/40)` at every sufficiently large `p≡1 (8)` (§3).
+Label: PROVED for the move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §3 PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2) and the standard explicit formula, PNT and elementary Fourier inputs. Computations EVIDENCE, coverage §§2,5.
+Scope: The move controls heights but does **not** guarantee universal descent. The rule finds a strict drop from every nonterminal class at four tested primes and the four named z113 traps. §3 improves on the immediate binary seed's `O(log²p)` bound under the same hypothesis; not a bound for an existing STATUS quantity. No proof of price ≤2 in general or of ES. No priority claim.
+Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3; fixes incorporated).
 Triage: NULL
 STATUS delta: none
 
@@ -38,7 +38,7 @@ Use an obtuse superbase `e₀+e₁+e₂+e₃=0` (any three form a basis, pairing
 
   This is [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §2, Type II. This last exit may pay directly rather than lower the price to two.
 
-  Here are the exact outstanding parity branches of the d test. We have `a` odd, `tb` even. If `t≡2 (4)` then `4∣b` pays and `b≡2 (4)` is impossible: `A≡3 (8)` and for `b=2B` with B odd the Jacobi symbol `(−b/A)=+1` by `A≡−1 (B)`. For b odd, `A≡1 (4)` gives `(−b/A)=(−1/b)`; hence `b≡3 (4)` is left over. For t odd, `16∣b` pays and `b≡2 (4)` requires `t≡3 (4)` by `(−b/A)=(2/A)(−1/(b/2))=(−1/t)`. At valuations 2 and 3 of b the sign is automatically negative by `A≡3,7 (8)` respectively. Necessity of the stated powers of two for **this d test** follows by valuations. The sign computed is χ(A) by reciprocity. The outstanding cases do occur, for instance the 102001 singleton below has `t=1379,b=2` and the 712321 singleton has `t=38,b=56` (the latter **pays directly** with `d=2` even though it has no board down-edge).
+  Here are the exact outstanding parity branches of the d test. We have `a` odd, `tb` even. If `t≡2 (4)` then `4∣b` pays and `b≡2 (4)` is impossible: `A≡3 (8)` and for `b=2B` with B odd the Jacobi symbol `(−b/A)=+1` by `A≡−1 (B)`. For b odd, `A≡1 (4)` gives `(−b/A)=(−1/b)`; hence `b≡3 (4)` is left over. For t odd, `16∣b` pays and `b≡2 (4)` requires `t≡3 (4)` by `(−b/A)=(2/A)(−1/(b/2))=(−1/t)`. At valuations 2 and 3 of b the sign is automatically negative by `A≡3,7 (8)` respectively. Necessity of the stated powers of two for **this d test** follows by valuations. The sign computed is χ(A) by reciprocity. Thus among admissible inputs the residual is exactly `t≡2 (4), b≡3 (4)` or `t` odd, `v₂(b)∈{1,2,3}`. The 102001 singleton below has `t=1379,b=2`. In contrast the 712321 singleton has `t=38,b=56` and **pays directly** with `d=2` even though it has no board down-edge.
 
 ## 2. Adaptive re-gluing and finite tests
 
@@ -65,11 +65,11 @@ The `board` lines take 3,5,7,11,13 and all odd primes dividing a nonzero `d±1`,
 
 The `glue` test takes all `v∈{0,±1}³−{0}` in the canonical basis on G and separately on `adj G`, `p∤D`, all r as in the lemma (one of each ± pair by reflection). Among distinct nonself outputs at those same singletons, counts 27 and 35, best prices are 4 and 12 respectively. In contrast `3:3,4,307;0,2,1` at 3361 uses the second adjugate vector `D=917,r=132` and reaches `2:3,29,39;1,1,0`. This scope does **not** include arbitrary directions or allowing the price to increase before a net drop.
 
-## 3. Rebuild the short plane — strict decrease down to a sublogarithmic bound
+## 3. Rebuild the short plane — sublogarithmic minimum price
 
-**Theorem (inputs in §0).** There is an absolute C such that every sufficiently large prime `p≡1 (8)` has a negative determinant-p ternary lattice of price `≤C (log p)^(39/40)`. More precisely we can use **any** of `≫Q/log Q` auxiliary negative primes q at scale `Q=C₀ log²p`, for an absolute large C₀, as the determinant of the new plane. Thus the price strictly decreases from any lattice above the bound. There is no necessity to find a connecting walk; this step constructs the result explicitly. The direct seed `⟨1⟩⊕[[q,−u],[−u,(p+u²)/q]]`, `u²≡−p (q), 0≤u≤q/2`, only gives `O(Q)` for those q. Compare [GLUE](../z93/GLUE.md) §§9–11: HJ **length** can be made much smaller; a length-r word gives a rank-r lattice, not a price-r ternary construction.
+**Theorem (inputs in §0).** There is an absolute C such that every sufficiently large prime `p≡1 (8)` has a negative determinant-p ternary lattice of price `≤C (log p)^(39/40)`. More precisely we can use **any** of `≫Q/log Q` auxiliary negative primes q at scale `Q=C₀ log²p`, for an absolute large C₀, as the determinant of the new plane. The output is constructed without a connecting walk or the input of another lattice. The direct seed `⟨1⟩⊕[[q,−u],[−u,(p+u²)/q]]`, `u²≡−p (q), 0≤u≤q/2`, only gives `O(Q)` for those q. Compare [GLUE](../z93/GLUE.md) §§9–11: HJ **length** can be made much smaller; a length-r word gives a rank-r lattice, not a price-r ternary construction.
 
-**Plane and target.** Put `δ=39/160`, `X=Q^δ`. Use primes `q∈[Q,2Q]`, `q≡3 (4)`, `χ(q)=−1`. For such q we will find odd primes `d₁,d₂∈[X,2X]`, both squares mod q, and write `a=d₁d₂`. The only target needed is
+**Plane and target.** Put `δ=39/160`, `X=Q^δ`. Use primes `q∈[Q,2Q]`, `q≡3 (4)`, `χ(q)=−1`. For such q we will find odd primes `d₁,d₂∈[X,2X]`, both squares mod q (diagonal pairs allowed throughout), and write `a=d₁d₂`. The only target needed is
 
     5X⁴ ≤ H ≤ 6X⁴,          H²≡−pa (q).                         (1)
 
@@ -87,7 +87,7 @@ has leading minors `a,q,p`, and the one of value q gives the required negative c
 
 **Prime supplies.** For each p the required q number `≫Q/log Q`. Use a fixed nonnegative smooth weight supported in `(1,2)` with positive integral and the sign projector `(1−χ)(1−χ₋₄)/4` on primes. Each nonconstant term in the log-weighted sum costs `O(√Q log(4pQ))` by Dirichlet GRH and the classical smoothed explicit formula, as in [ALPO_TRANSFER](../z76/ALPO_TRANSFER.md) §6 (endpoint bridge): the Mellin transform decays faster than any power, the zero count per unit interval at height j is `O(log(4p(2+|j|)))`, prime powers cost `O(√Q log² Q)` which here is absorbed. The principal contribution is asymptotic to `Q∫w/4` by PNT. Choose C₀ large enough that the errors are smaller than half the main term. For each q the **same input** at `X` and conductor q gives `≫X/log X` eligible d, since `√X log²(2q)=o(X)`. No use of Burgess below its range.
 
-**Root energy at the auxiliary primes.** In `F_q` choose one square root per eligible d, with arbitrary orientation, and call the set S. Its size N is `Q^(δ+o(1))`. Let `E₄(S)` count the tuples of eight elements whose first four sum to the same value as the last four. For all but `o(Q/log Q)` primes q we have `E₄(S)≪X⁴`, **uniformly** in S of this kind. Indeed tuples with every d occurring an even number of times number `O(X⁴)`. For any other eight primes from the interval, let `r₁,…,r_s` be the distinct primes. The ordinary algebraic integer `α=√d₁+…+√d₄−√d₅−…−√d₈` is nonzero: the prime squareclasses are independent so the multiquadratic field admits independent changes of signs, and some coefficient is odd. Its nonzero integer norm has size at most `(8√(2X))^256`. For every q admitting such a tuple, the homomorphism `ℤ[√r₁,…,√r_s]→F_q` sending each generator to the chosen root kills α. It exists since the squarefree monomials form a rational basis and multiplication uses just the square relations. Hence q divides that norm. Each tuple costs `O(1)` primes at this scale. Summing the non-even part over q costs `O(X⁸)`; at most `O(X⁴)=o(Q/log Q)` exceed X⁴. This averaging is over free q, never over p. For comparison with averaged modular-root energies see [LITERATURE_AUTOMORPHIC](../../LITERATURE_AUTOMORPHIC.md), Kerr–Shkredov–Shparlinski–Zaharescu; only the elementary prime-tuple argument above is needed.
+**Root energy at the auxiliary primes.** In `F_q` choose one square root per eligible d, with arbitrary orientation, and call the set S. Its size N is `Q^(δ+o(1))`. Let `E₄(S)` count the tuples of eight elements whose first four sum to the same value as the last four. For all but `o(Q/log Q)` primes q we have `E₄(S)≪X⁴`, **uniformly** in S of this kind. Indeed tuples with every d occurring an even number of times number `O(X⁴)`. For any other eight primes from the interval, let `r₁,…,r_s` be the distinct primes. The ordinary algebraic integer `α=√d₁+…+√d₄−√d₅−…−√d₈` is nonzero: the prime squareclasses are independent so the multiquadratic field admits independent changes of signs, and some coefficient is odd. Its nonzero integer norm has size at most `(8√(2X))^256`. For every q admitting such a tuple, the homomorphism `ℤ[√r₁,…,√r_s]→F_q` sending each generator to the chosen root kills α. It exists since the squarefree monomials form a rational basis and multiplication uses just the square relations. All the conjugates are in this same ring by the sign changes, so the homomorphism kills their product. Hence q divides that norm. Each tuple costs `O(1)` primes at this scale. Summing the non-even part over q costs `O(X⁸)`; at most `O(X⁴)=o(Q/log Q)` exceed X⁴. This averaging is over free q, never over p. For comparison with averaged modular-root energies see [LITERATURE_AUTOMORPHIC](../../LITERATURE_AUTOMORPHIC.md), Kerr–Shkredov–Shparlinski–Zaharescu; only the elementary prime-tuple argument above is needed.
 
 **Fourier step.** For any `t≠0 mod q` put `U=E_{x,y∈S} e_q(txy)` (uniform average). Write μ for the distribution on the field of `x₁+x₂−x₃−x₄` for four independent samples. Jensen gives
 
@@ -99,7 +99,80 @@ Taking fourth powers, applying Jensen to the last average over z and expanding o
 
 The middle inequality is Cauchy and finite Fourier Parseval, with no factor of q missing. Thus `|U|≤Q^((1−8δ)/32+o(1))=Q^(−19/640+o(1))`. Take a root R of `−p mod q`, possible by the two signs at q. The fractions `[Rxy]_q/q` consequently have discrepancy `≪Q^(−19/640+o(1))` by Erdős–Turán with cutoff, say, `⌊√Q⌋`, since every tested frequency times R is nonzero. The **same** interval works for all pairs: `(5X⁴/q,6X⁴/q)` has length `≫Q^(−1/40)`, larger than this discrepancy. This proves (1) at every good q. Finally `X²=Q^(39/80)≪(log p)^(39/40)`. ∎
 
-**Gap.** The lower bound forces three controlled off-diagonal entries jointly, not three prescribed entries. For example setting `k=u=1,v=0` would need `a∣q+1` and `q∣pa+1`; it cannot be obtained by the discrepancy estimate. The two large diagonal entries are free in the construction and need not themselves confer any extra divisibilities. Small price here is not a payment test. There is no fixed-level theta, signed transport, average over p, or use of a power-size main term for ES solutions (`FRONTIER.md` §§2–4, B1–B6).
+**Gap.** The lower bound forces three controlled off-diagonal entries jointly, not three prescribed entries. For example setting `k=u=1,v=0` would need `a∣q+1` and `q∣pa+1`; it cannot be obtained by the discrepancy estimate. Even for a *single* auxiliary q, a uniform-in-the-phase hit by this size argument costs `X⁶≫q`: there are `O(X²)` pairs and `O(X⁴)` integers H in this range, each tuple fixing the phase `−p mod q`. This counting observation about all square phases does not bound what can be done **across** q for one p. The two large diagonal entries are free in the construction and need not themselves confer any extra divisibilities. Small price here is not a payment test. There is no fixed-level theta, signed transport, average over p, or use of a power-size main term for ES solutions (`FRONTIER.md` §§2–4, B1–B6).
+
+## 4. A single cyclic move for an entire plane determinant
+
+Here the choice of q comes **from the input lattice**. Let `n∈ℤ³` be primitive in dual coordinates. The plane `ker n` has Gram determinant `q=nᵀ(adj G)n`, by completing a basis of the kernel with a column of n-value 1. Its perpendicular projection of that column has squared norm `p/q`. A *cyclic z-neighbour* means a lattice in the same rational space for which both quotients by the intersection are cyclic of order z. Composite z, including even z, is allowed.
+
+**Theorem.** Suppose `q<p`. Given **any** other integral positive ternary lattice of determinant p with a specified primitive plane of the same determinant q, identify the two rational planes and the perpendicular directions by an isometry so that the lattices are cyclic z-neighbours for some `z≤√q`. The choice of the image of the projection of the last column (the sign in the perpendicular direction) may be fixed. In particular at the negative primes of §3, **any** input with such a plane can move to the thin output by one step of this size. The input need not be the binary seed; conversely a general lattice need not represent those small q by its adjugate.
+
+**Proof.** Complete the marked planes to bases. Write the Gram matrices in blocks
+
+    [ U    f ]      [ U′    f′ ]         [ a  −k ]
+    [ fᵀ   c ] ,    [ f′ᵀ   c′ ] ,  U′ = [−k   b ].
+
+Thus `adj(U)[f]=q c−p` and similarly on the right, with square brackets denoting the quadratic evaluation. In particular both planes have primitive Gram entries, since a common prime would divide q and p. We can arrange `(a,q)=1`, with a odd if U′ is odd and `2∥a` otherwise. Indeed at each odd prime dividing q the reduction of U′ has rank one, with a vector representing a unit. At 2 if the plane is even then q is odd and one of the two basis vectors or their sum has norm 2 mod 4 (the pairing is odd); otherwise take an odd norm. Combine by CRT and lift to a primitive vector: keep one coordinate fixed nonzero, adjust the other by multiples of the modulus to avoid all additional primes of the fixed coordinate. Complete by Bézout. Put
+
+    K = [ 0 −1 ],    J=K U,    h=k f′₁+a f′₂.
+        [ 1  0 ]
+
+We have `h²+q f′₁² = a adj(U′)[f′]`, so `h²≡−ap (q)` and h is a unit modulo q.
+
+Seek an integral column t of length two and integer Z with
+
+    U[t]=a Z²,     J t≡k t (a),      U(h t+a Z K f)≡0 (q).            (2)
+
+The congruences, with a line choice at 2 below, cut out a sublattice of index `a q` on which the **pairing** of `U ⊥ ⟨−a⟩` vanishes modulo `a q`:
+
+1. At each prime power dividing a, `J−k I` has determinant `q+k²=ab` and has a unit entry since its trace is `−2k` and k is a unit there, except possibly at 2. Thus its kernel there is a primitive line. If the matrix is zero mod 2 we have U even and can take any one line mod 2 since `2∥a`. On each line `det[t,J t]=U[t]` vanishes, and hence so do all the pairings on that cyclic module. The index is a in total.
+2. At q the last congruence says `t≡−(a/h) Z K f` modulo the kernel of U on `(ℤ/q)²`. This condition has index q by Smith form `(1,q)` of U. Since `U[K f]=adj(U)[f]≡−p (q)`, with `h²≡−ap` the pairing vanishes here as well.
+
+On this sublattice divide the form by `a q`: it is integral unimodular of signature `(2,1)`. The majorant obtained by replacing `−a` with `+a` before division is of determinant one. Apply the **ordinary** small-null-vector lemma (H) of [HOLZER](../z110/HOLZER.md) §2, which gives a nonzero null vector of majorant norm ≤2. Its majorant is `2Z²/q`, proving `0<Z≤√q` up to overall sign. We do not divide the vector by its content, which could lose the congruences.
+
+Now set
+
+    T = [ t , (Jt−kt)/a ],          F = (T adj(U′) f′ − Z adj(U) f)/q.
+
+T is integral, `Tᵀ U T=Z² U′` (J scales norms by q and turns orthogonally), and `det T=Z²`. For F use `T adj(U′) f′ ≡ (h/a) Jt ≡ Z adj(U) f (q)` by (2) and `K U K=−adj(U)`. Consequently
+
+    [ T/Z    F/Z ]
+    [  0      1  ]
+
+is a rational basis change of determinant one with all denominators dividing Z; the last column keeps its perpendicular projection and changes its in-plane projection to `(T/Z) U′⁻¹ f′`. Its Gram matrix is exactly the target. At each prime dividing Z, both lattices are unimodular because `Z<p`; by duality the relative elementary-divisor exponents are stable under negation, so are `−e,0,e`. This proves cyclicity, with index z dividing Z, not necessarily equal to Z. No assumption on how 2 splits in the plane entered. ∎
+
+This controls the **entire** plane replacement, whereas §2's scalar sign flip keeps the rational plane basis itself up to the corresponding dual operation. The move is explicit: enumerate `1≤Z≤√q`, solving the binary norm equation in (2) and checking the congruences. No search in an unbounded neighbour graph. **Forced strict step from the binary seeds.** In fact at `≫Q/log Q` of the §3 primes, this is a price drop by a factor tending to infinity. In the seed with `u≤q/2` and `w=(p+u²)/q` the weights are `1,q−u,w−u,0,0,u` in masks 1 through 6, with the extra zero at 7. Every surviving triangle of dual masks sums to zero over `F₂`, so must meet `{2,4,6}` (the other four are odd); these three weights are ≥u since `w≥q` here. Thus its price is **exactly u**. At most `O(Q^(79/160) log p/log Q)=o(Q/log Q)` primes in this range have `u≤Q^(79/160)`: count prime divisors ≥Q of each `p+u²`. At every remaining good q the seed has the plane `⟨1,q⟩`, so a single cyclic move of index `≤√q` goes from price `>Q^(79/160)` to price `≤10 Q^(78/160)`. This concerns a chosen family of inputs, not a generic class and not continuation to price 2.
+
+## 5. Forward rule and four sinks
+
+Given a nonterminal lattice take all primitive n with `q=nᵀ(adj G)n<p`, in increasing q, one per q. Use the first q for which a replacement from §4 lowers the price. This is a proposed rule, not a theorem that it always succeeds. It tests a finite set of planes and determines the **entire** target shape before the index is needed:
+
+* `n_i²≤q G_ii/p` by Cauchy. For each q reduce the new plane by Gauss, `0≤2k≤a≤b`, `ab−k²=q`, so `3a²≤4q`. The orientation is immaterial here.
+* The cyclic group `ℤ²/U′ℤ²` has order q. Its generator can be chosen as `(1,j)` with `b+2kj+a j²` a unit mod q: avoid at most two roots at each odd prime (the Gram entries are primitive), and at 2 use that at least one of a,b is odd if q even. A unit adjugate norm proves order q. Hence enumerate `f′=t(1,j)` modulo `U′ℤ²` with `t²(b+2kj+a j²)≡−p mod q`. Each gives `c′=(p+adj(U′)[f′])/q`. Selling reduction and §2 canonicalization now give the actual price. Cache by q, not by input class.
+* For a chosen frame, solve the two-plane lift in §4. In the numerical examples the given reduced bases themselves work without the Bézout adjustment for a. `scripts/z114_selling_lift.py` lets either orientation through and tests the actual matrix identity and Smith divisors, independently of the neighbour routine. A vertex at price ≤2 terminates before this rule.
+
+**EVIDENCE, exact integer runs.** C++ `scripts/z114_selling_plane.h` included in `z114_selling_graph.cpp`, all classes of §2 except terminals. The last row is one additional class only.
+
+|p|strict drops / tested|max first q|distinct q inspected|
+|---:|---:|---:|---:|
+|2521|164 / 164|1559|261|
+|3361|217 / 217|1304|210|
+|66529|4199 / 4199|15439|1756|
+|102001|6434 / 6434|21717|1942|
+|712321|1 / 1|53039|34|
+
+**Explicit upgrades of the board traps.** Rows from `data/z114/selling/planes.txt` and `lifts.txt`. Each lift in the latter lists the three numerator columns in the src basis, divided by z. Their target is the **marked** Gram `(a,b,k,f′₁,f′₂,c′)` of the first file; `dst` is its reduced key. These files supply an explicit forward move for all three price-3 patterns on the census (53 lifts including the additional class), not just an index bound.
+
+|p|source|n|q|z|reduced target|
+|---:|---|---|---:|---:|---|
+|2521|`3:6,15,29;0,2,1`|`1,−2,0`|999|18|`2:2,29,44;1,1,0`|
+|3361|`3:2,27,64;1,1,1`|`0,1,−3`|586|17|`2:5,20,34;1,0,1`|
+|102001|`3:2,37,1379;2,1,0`|`0,1,−1`|2823|22|`2:3,38,903;0,1,1`|
+|712321|`3:38,56,335;0,2,1`|`0,2,1`|53039|130|`2:19,54,695;0,1,1`|
+
+The restriction `q<p` does not permit an arbitrary target: e.g. at 66529, `39:9,84,104;35,3,1` and `2:3,55,406;0,1,1` have disjoint primitive plane supports below p (433 and 459 values, full box in the Python replay). Still, many different q are available: a successful finite rule may just be finding existing price-2 classes by a broad search. This census is evidence of **reachability only**. In a separate live null check at 102001, RSELLING reported that all five random reassignments of the price labels also gave a drop from every nonterminal class. A proof must supply the **drop**, not merely justify the index bound. In particular if a plane is to become the first two nodes of a path, its `q=at−1` must divide `pa+1`: this is the moving class test, not a local genus fact.
+
+**Another attempted contraction (elementary).** I also tried to preserve an adjugate edge 1 and lower a root. Write `a d=q r²+1, q c=p+d`, with q negative. Then `q(ac−r²)=ap+1`; `r=1` pays. Choose `k r=1+a v` with `0≤v<r`, and `b=(q+k²)/a`. The Gram with diagonal `a,b,c` and upper entries `k,r,v` has determinant p, with `q(bc−v²)=bp+((d+v)/r)²`. If `d<r` this gives `v=r−d` by reduction modulo r. But it fixes q and c, hence d: the purported descent just reduces r modulo d. Reaching 1 by that rule already requires `d∣q+1` in the input, exactly the boundary condition that pays by the path with letters `d,(q+1)/d,c` (RSELLING also flagged the invariance). A real move needs to change the plane data; §4 does allow that but §5 has no universal supply theorem.
 
 ## Replay
 
@@ -110,5 +183,7 @@ In the repository root, putting `tmp` at a scratch directory:
   timeout 60 g++ -std=c++17 -O3 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all scripts/z114_selling_graph.cpp -o "$tmp/graph"
   timeout 60 "$tmp/graph" | diff -u data/z114/selling/census.txt -
   timeout 60 uv run --offline --no-project python -B scripts/z114_selling_screen.py | diff -u data/z114/selling/screen.txt -
+  timeout 60 "$tmp/graph" all | diff -u data/z114/selling/planes.txt -
+  timeout 60 uv run --offline --no-project python -B scripts/z114_selling_lift.py | diff -u data/z114/selling/lifts.txt -
 )
 ```

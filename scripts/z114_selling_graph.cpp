@@ -288,15 +288,20 @@ void show_cut(Key k,I p,const set<Key>& keys){
     }
     cout<<"\n";
 }
-int main(){
+#include "z114_selling_plane.h"
+int main(int argc,char** argv){
+    bool planes=argc==2,all=planes && string(argv[1])=="all";
+    assert(argc==1 || all || (planes && string(argv[1])=="three"));
     for(int p:{2521,3361,66529,102001}){
         auto keys=census(p); map<I,int> sizes;
+        if(planes){run_planes(p,keys,all); continue;}
         for(auto k:keys) sizes[k[0]]++;
         cout<<"p="<<p<<" classes="<<keys.size()<<" price:";
         for(auto [h,n]:sizes) cout<<" "<<h<<":"<<n;
         cout<<endl;
         for(auto k:keys) if(k[0]==2) cout<<k<<"\n"; else if(k[0]==3) show_cut(k,p,keys);
     }
+    if(planes){run_planes(712321,{Key{3,38,56,335,0,2,1}},false); return 0;}
     board_check(Key{3,6,15,29,0,2,1},2521);
     board_check(Key{3,2,27,64,1,1,1},3361);
     board_check(Key{3,2,37,1379,2,1,0},102001);
