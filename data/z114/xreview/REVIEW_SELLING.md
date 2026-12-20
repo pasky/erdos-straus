@@ -130,5 +130,27 @@ multiplicity; exponent q^{−0.043} ⇒ |U| ≤ q^{−0.0027} against window q^{
 N(α); uniform fallback price ≤ W′ − p/q = O(√q). Calibration (R11/R12.1): threshold p^{1/3−1/1500} sits above the census
 median at all computable p; exponent-level relaxation, NULL-grade.
 
-## 3. Verdict (running)
-See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
+## 3. Verdict (running; final after `.done`)
+
+**No ES claim was made; none is warranted.** The lane's decisive question — can a lattice-dependent move force price
+3 → ≤ 2 — is answered negatively within everything tried: every proposed exit either is an explicit identity on a
+congruence subfamily (§1, correct), preserves the invariants that already decide payment (square charge: d invariant;
+aligned saturation: target already in the plane), or finds lower price at the random-label rate (common-plane moves,
+shuffle null). The note's honest positive content:
+
+| item | label (after review) | triage |
+|---|---|---|
+| §1 price ≤ 2 decoder; price-3 Type II exit p+4Ed² with explicit triple; exact parity residual | PROVED, elementary (re-derived) | NULL (supporting) |
+| §2/§5 census at 2521, 3361, 66529, 102001 (+ 712321 singleton) | CERTIFIED-grade: two independent engines agree on full price histograms; mass (p−1)/32 completeness | DATA |
+| z113 sinks 102001, 712321 | replayed independently (0 down-edges); 712321 singleton pays directly | DATA (regression case) |
+| §3 min-price ≪ (log p)^{39/40} | PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed) | NULL-grade relaxation |
+| §4 shared plane det q < p ⇒ cyclic z-neighbours, z ≤ √q | PROVED (rel. z110 HOLZER (H), ordinary) | METHOD tool |
+| §5 forward rule drops everywhere | EVIDENCE of reachability only (random-label null) | METHOD-CX |
+| §§6–9 positive proportion of p: from prime-plane starts in [Q,3Q], index product > p^{1/2−ε} to reach price ≤ 2; matching 2√p comparison | PROVED rel. BT, Siegel–Walfisz (ineffective P₀); comparison classical sketch, checked | BARRIER-SCOPED |
+| §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH; exponent-level | NULL-grade relaxation |
+
+Proposed FRONTIER §6 line (orchestrator's call; merge with the z113 astra-1 sink line): "Selling-price descent on the
+det-p ternary genus (z114 SELLING): explicit price-3 subfamily exits only; unbounded lattice-dependent moves
+(re-gluing, common-plane-det z-neighbours) drop at the random-label rate (102001 shuffle null); from polylog-plane
+starts any chain to price ≤ 2 needs index p^{1/2−ε} on a positive proportion of p (= unrestricted-reachability scale)."
+STATUS delta: none.
