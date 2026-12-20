@@ -5,10 +5,10 @@
 Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
 Result (supply): The p-weighted versions of the doubled budget, **not** RAW §14 itself, have unbounded above-threshold witnesses at every prime `p≡1 (4)`. Even all pivots plus one final free slot/ray resplit at high grades buy exactly the old divisor test at the chosen launch window (§§7–9).
-Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch.
-Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §8 supply relative to Dirichlet); CERTIFIED (§6, coverage below); Assessment on the missing unweighted supply.
-Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or inside a positive share-pivot orbit (§§7–10). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
-Review: cross-model live review RHSUPPLY through `7f1815619` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–9 proof review and sample replays); §10 pending.
+Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch. §11 constructs weighted sources blocked even with one arbitrary slot/ray resplit **interleaved**.
+Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §§8,11 supply relative to Dirichlet); CERTIFIED (§6, coverage below); Assessment on the missing unweighted supply.
+Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or by share pivots with the specified allowances for resplitting (§§7–11). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
+Review: cross-model live review RHSUPPLY through `687090b22` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–10 proof review and sample replays including independent §10 implementations); §11 pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -567,3 +567,56 @@ This proves the exclusion independently of the size of the original grade.
 ```
 
 The criterion is specific to the stated prime inputs and numerator, not a local-global implication. It prescribes neither a restricted line nor a way to force an acceptable center. The screens of §§4 and 8 still apply.
+
+## 11. One free slot or ray resplit between two unrestricted pivot words
+
+This version of the escape is stronger than §9: the resplit need not go to an integral point, only to the **orbit** of one. Use the actual §8 supply with `m=4`. A slot is now any of the three positive rational denominator variables of `4/p`, a ray is the ratio of any two. The resplit may keep any slot or ray, even in different positions, and change everything else.
+
+**Theorem (relative to Dirichlet).** At **each** prime `p≡1 (4)` such that `(p+1)/2` has no divisor `≡3 (4)`, one can choose q and arbitrarily large grades i in §8 so that neither supplied doubled point can pay even with any pivots and permutations, **one** free slot or ray resplit, then again any pivots and permutations. The excluded family is elementary: for `k|p+1`, `k≡3 (4)`, `z=(p+k)/4` and `x=(p+1)z/k` give the integral triple `z,x,px`. The theorem is about **chosen** auxiliary launches, not about all q. It rules out a blanket assertion that this enlarged transport always succeeds on the abundant witnesses. At 2521 there is a small explicit choice below.
+
+**Invariants for comparing two orbits.** On each side (8) holds throughout. All roots `R_i` are odd, initially by construction at either the seed or a payment, then by the pivot formula. Thus each `v₂(X_i)` is constant (also z82 §1 I). The reduced p-free numerator and denominator of the ratio of two shares, after ignoring any power of p, are exactly
+
+```
+                a_i R_i²   and   a_j R_j²,
+```
+
+by coprimality. These are also the data for the inverse ratio of their denominator variables. In particular at a ray intersection the two matching **individual** p-free labels on opposite walks must each agree up to a square. The actual p-free integers displayed must be equal, not just of the same squareclass. These tests are valid at unbounded height on both sides.
+
+**Choosing the source.** Each integral ES denominator is at most `B=p⁴` by §9. Each of the coefficients at an integral triple is at most B as well: there `X_i=p^{1−e_i}J a_j a_k` by §§7,10. Choose a large prime q as in §8 with J divisible by **all** primes `≤B` other than p and with `2^{v₂(J)}>B`. This uses Dirichlet with `q≡−p` modulo 4 times a multiple of that primorial omitting p (increase its power of 2 sufficiently), and a nonsquare class modulo p. This residue class is reduced. Then all three supplied slots have dyadic valuations too high for any payment orbit, since their valuations are `v₂(J)` or `v₂(J)+1` (`v₂(C)=1`).
+
+Choose i so C has a prime `z>B` to odd exponent. For example take a prime `ℓ>max(B,q)` and any prime z dividing `(p^ℓ+1)/(p+1)`. It cannot divide `p+1`, since the quotient reduces to ℓ there. Hence the order of p modulo z is `2ℓ` (the quotient is odd), so `z>B` and `z≠q`. Start i at the odd multiple `ℓ(q−1)/2`; if necessary multiply by z to change the parity of the valuation, by the binomial theorem. Further odd multiples prime to z preserve it. This gives unbounded grades. No ray involving C can match a paid orbit because z occurs to odd exponent in one displayed p-free integer and is too large to divide any paid coefficient.
+
+It remains to consider the two coefficient-1 slots. Their p-free ratio integers are squares **coprime to J**. So the matched paid coefficients must both equal 1 by the choice of J. Their original paid denominators have ratio either 1 or p up to inversion. It must be p: the p-valuation of this ratio stays odd under all pivots on the supplied side since i is odd, and on either side each pivot multiplies every ratio by a rational square. Thus there would be a payment `x,px,y`. Then
+
+```
+                       (4y−p)x=(p+1)y.
+```
+
+If `p∤y` we have `4y−p|p+1`; if `y=p u` we have `4u−1|p+1`. Either gives the forbidden divisor. This proves the theorem. ∎
+
+**Explicit check at 2521.** Take `q=199`, `J=680`, i any odd multiple of 99 (`p^99≡−1 mod 199`), so `C/2≡3 (8)` by reduction modulo 16. The nine integral triples at 2521 have no denominator divisible by 8. Their distinct unordered p-free coefficient triples are
+
+```
+       (3,4,329)  (2,7,159)  (2,11,163)  (1,2,29)
+       (3,4,161)  (4,17,91)  (2,27,43).
+```
+
+Thus there is no slot contact since `8|J`. For a ray, at least one matched paid coefficient must be an **odd** square. This leaves only `(1,2,29)`; neither remaining entry is a square or C times a rational square (`v₂(C)=1` and `C/2≡3 (8)`). Replay the small enumeration by the §6 split, or from `scripts/`:
+
+```
+(ulimit -v 800000; timeout 30 uv run --offline --no-project python -B - <<'PY'
+import z113_hsupply_slots as S
+from math import gcd
+S.p, S.P = 2521, 630
+sol = list(S.solutions())
+labels = set()
+for x,y,z in sol:
+    w = y*z, x*z, x*y
+    a = [v//gcd(*w) for v in w]
+    labels.add(tuple(sorted(v//gcd(v,S.p) for v in a)))
+print(len(sol), max((v&-v) for t in sol for v in t), sorted(labels))
+PY
+)
+```
+
+**Limit.** Two unrestricted slot resplits trivially reach any target: take a share `<1/2` in each of the two triples and use both together in the intermediate triple, filling in the positive remainder. This is not a construction of the target. For restrictions such as requiring the intermediate point to satisfy §10 step 1, the argument for two resplits need not apply. Neither free switches nor our obstructions supply (11) at a prescribed unsolved input.
