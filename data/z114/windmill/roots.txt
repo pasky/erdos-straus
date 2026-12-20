@@ -1,0 +1,40 @@
+p 73 odd rows (x,size) [(7, 3)]
+  nonexit centred lifts 2 outside after K 2
+  G sources [2] any in odd rows [1, 2]
+  G exits [1, 2] source overlap [2] row overlap [1, 2]
+p 193 odd rows (x,size) [(11, 3)]
+  nonexit centred lifts 3 outside after K 3
+  G sources [3] any in odd rows [1, 3]
+  G exits [2, 5] source overlap [] row overlap []
+p 241 odd rows (x,size) [(7, 3), (11, 3)]
+  nonexit centred lifts 4 outside after K 4
+  G sources [2, 3] any in odd rows [1, 2, 3]
+  G exits [1, 3] source overlap [3] row overlap [1, 3]
+p 409 odd rows (x,size) [(7, 3), (11, 3), (19, 3)]
+  nonexit centred lifts 8 outside after K 8
+  G sources [2, 3, 5] any in odd rows [1, 2, 3, 5]
+  G exits [1, 2, 5] source overlap [2, 5] row overlap [1, 2, 5]
+p 577 odd rows (x,size) [(7, 3)]
+  nonexit centred lifts 5 outside after K 5
+  G sources [2] any in odd rows [1, 2]
+  G exits [1, 2, 5, 7, 29] source overlap [2] row overlap [1, 2]
+p 2521 odd rows (x,size) [(11, 3), (19, 3), (23, 9), (43, 3), (47, 15)]
+  nonexit centred lifts 30 outside after K 30
+  G sources [3, 5, 6, 11] any in odd rows [1, 2, 3, 5, 6, 11]
+  G exits [1, 2, 11] source overlap [11] row overlap [1, 2, 11]
+p 3361 odd rows (x,size) [(11, 3), (31, 7), (43, 3)]
+  nonexit centred lifts 31 outside after K 31
+  G sources [2, 3, 11] any in odd rows [1, 2, 3, 11]
+  G exits [5, 29] source overlap [] row overlap []
+p 5569 odd rows (x,size) [(19, 3), (43, 3), (47, 15), (59, 9), (67, 3), (71, 15)]
+  nonexit centred lifts 49 outside after K 49
+  G sources [2, 3, 5, 11, 15, 17] any in odd rows [1, 2, 3, 5, 6, 11, 15, 17]
+  G exits [1, 2, 6, 10, 34, 41] source overlap [2] row overlap [1, 2, 6]
+p 9601 odd rows (x,size) [(23, 9), (31, 7), (43, 3), (47, 15), (59, 9), (67, 3), (83, 9)]
+  nonexit centred lifts 69 outside after K 69
+  G sources [2, 3, 6, 11, 15, 17, 21] any in odd rows [1, 2, 3, 5, 6, 7, 11, 15, 17, 21]
+  G exits [1, 7, 14, 65] source overlap [] row overlap [1, 7]
+p 21841 odd rows (x,size) [(11, 3), (19, 3), (23, 9), (31, 7), (47, 15), (59, 9), (67, 3), (71, 15), (79, 15), (103, 9), (131, 9), (139, 9)]
+  nonexit centred lifts 170 outside after K 170
+  G sources [2, 3, 5, 6, 15, 17, 26, 33, 35] any in odd rows [1, 2, 3, 5, 6, 7, 10, 11, 13, 15, 17, 26, 33, 35]
+  G exits [1, 2, 3, 17, 41] source overlap [2, 3, 17] row overlap [1, 2, 3, 17]

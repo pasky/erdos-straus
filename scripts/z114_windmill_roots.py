@@ -1,0 +1,91 @@
+"""Exact local root involutions and the square-class screen (no GRH input)."""
+from collections import Counter
+from math import gcd, isqrt
+
+from z114_windmill_anchor import divisors
+from z114_windmill_pencils import states
+
+
+def sf(n):
+    return n // max(i*i for i in divisors(n) if n%(i*i) == 0)
+
+
+def roots(p, t, left):
+    C = (t + (1 if left else p))//4
+    assert gcd(C*p, t) == 1
+    S = {}
+    for g in divisors(C*C):
+        other = C*C//g
+        for b in range(1, (t+1)//2):
+            if (p+4*g*b*b)%t:
+                continue
+            r = g*b*pow(C, -1, t)%t
+            S[g, b] = other, min(r, t-r)
+            u = (p+4*g*b*b)//t
+            Y = (u + (p if left else 1))//4
+            assert u%4 == 3 and Y*Y%g == 0
+            assert (C*C%(g*b*b) == 0) == (Y*Y%(g*b*b) == 0)
+    assert all(S[w] == v and sf(v[0]) == sf(w[0]) for v, w in S.items())
+    fixed = [v for v in S if v == S[v]]
+    if left:
+        prime_power = len({d for d in divisors(t) if len(divisors(d)) == 2}) == 1
+        assert len(fixed)%2 == (prime_power and pow(t, p//2, p) == p-1)
+    else:
+        assert not fixed
+    return len(S), {sf(g) for g, _ in S}, len(fixed)%2
+
+
+def exits(p):
+    # Ordered D flags by M=(p+k)/4; D | M² and k | M+D.
+    return Counter(sf(D) for M in range(p//4+1, (p+1)//3+1)
+                   for D in divisors(M*M) if (M+D)%(4*M-p) == 0)
+
+
+def first_turn(p, x):
+    # Least nonzero representative on each side. Check EVERY x-root,
+    # not only the fixed ones. Return counts of nonexits and lost lifts.
+    C = (x+1)//4
+    nonexit = lost = 0
+    for g in divisors(C*C):
+        for b in range(1, (x+1)//2):
+            if (p+4*g*b*b)%x or C*C%(g*b*b) == 0:
+                continue
+            nonexit += 1
+            k = (p+4*g*b*b)//x
+            M = (p+k)//4
+            assert k%p and M*M%g == 0
+            gg = M*M//g
+            r = pow(b, -1, k)
+            bb = min(r, k-r)
+            assert (4*gg*bb*bb+p)%k == 0
+            xx = (4*gg*bb*bb+p)//k
+            assert M*M%(gg*bb*bb) and x*xx >= (p+k-1)**2
+            lost += xx > isqrt(p)
+    return nonexit, lost
+
+
+def panel(p):
+    odd, charge, chamber = [], set(), set()
+    initial = lost = 0
+    for t in range(3, isqrt(p)+1, 4):
+        roots(p, t, False)
+        n, m = first_turn(p, t)
+        initial += n
+        lost += m
+        size, sf_row, mark = roots(p, t, True)
+        if mark:
+            odd.append((t, size))
+            charge.add(sf((t+1)//4))
+            chamber |= sf_row
+    E = exits(p)
+    assert E == Counter(x[3] for x in states(p) if x[0] == 0 for _ in range(2))
+    print('p', p, 'odd rows (x,size)', odd)
+    print('  nonexit centred lifts', initial, 'outside after K', lost)
+    print('  G sources', sorted(charge), 'any in odd rows', sorted(chamber))
+    print('  G exits', sorted(E), 'source overlap', sorted(charge & E.keys()),
+          'row overlap', sorted(chamber & E.keys()))
+
+
+if __name__ == '__main__':
+    for prime in (73, 193, 241, 409, 577, 2521, 3361, 5569, 9601, 21841):
+        panel(prime)

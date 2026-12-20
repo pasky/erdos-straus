@@ -1,7 +1,7 @@
-Result: A Type II windmill with one explicit diagonal anchor admits at most seven transfers from that anchor to every mark in the range of Theorem 6, and has certificate-fixed second involutions on the finite test panel.            Label: PROVED (Theorem 6 rel. Lean-checked Dirichlet GRH, unrefereed); finite panel EVIDENCE
-Scope: Transport, not forcing. No proof that the reachable range contains a centre, of a short negative path for arbitrary p, or of ES.
-Review: live cross-model RWINDMILL (Claude Opus) R3 on §§1–4 at `52a8a8089`, R7 on §§4–6 at `f509e5ac2` ACCEPT-WITH-FIXES, replays and independent checks noted below; fixes incorporated. New §§7ff under review.
-Triage: NULL
+Result: Two local root involutions give odd sources and a free opposite side, but every alternating integral lift from a nonexit at x≤√p escapes strictly in height and can never deliver a Type II exit (§9).            Label: PROVED (elementary)
+Scope: This precise pair of involutions, for arbitrary choices of representatives; not a no-go for parity proofs. §§1–8: localisation and transport only (short-path decoder rel. `DEDEKIND_ES.md` §4; §8 rel. Lean-checked Dirichlet GRH, unrefereed). No proof of ES.
+Review: live cross-model RWINDMILL (Claude Opus) R3 on §§1–4 at `52a8a8089`, R7 on §§4–6 at `f509e5ac2`, R11 on §§7–8 at `420b986c4` ACCEPT-WITH-FIXES (outline only for the GRH input); replays and independent checks noted below. Fixes incorporated. R13 checked Proposition 7; Theorem 8 pending.
+Triage: BARRIER-SCOPED (§9); NULL (§§1–8)
 STATUS delta: none
 
 # WINDMILL — crossed cuts at one prime
@@ -91,7 +91,7 @@ Indeed $M_k+D-w^2=kLc$ and this determines $c\ge1$; $b=ck-a>0$ since $Gab=M_k-w^
 $$Q_K=[a,2w,-Gb],\qquad Q_D=[k,4w,-f]$$
 of discriminants $4M_k$ and $4(p+4D)$. Reflection reverses both middle coefficients. A third pencil at $H=Gc^2$ comes from
 $$f(4Gcb-1)+16Hw^2=1+4Hp.$$
-At a central flag ($w=0$), $\chi(f)=-1$ by `notes/z84/GEOM_LATTICE.md` Thm 3(a), or directly since $p\equiv-4Ga^2\bmod f$ and $(G/f)=1$ by reciprocity. Therefore $\chi(k D)=-1$ by $kf\equiv4D\bmod p$ (none of $G,a,b,c$ is divisible by p). This necessary sign will be imposed in §7.
+At a central flag ($w=0$), $\chi(f)=-1$ by `notes/z84/GEOM_LATTICE.md` Thm 3(a), or directly since $p\equiv-4Ga^2\bmod f$ and $(G/f)=1$ by reciprocity. Therefore $\chi(k D)=-1$ by $kf\equiv4D\bmod p$ (none of $G,a,b,c$ is divisible by p). In §7 we distinguish the sign-restricted variant from the full state space.
 
 The full signed set is nonempty for a trivial reason: if $w$ is odd and $p-4w^2\ge5$, start with $a=1,b=2,k=3,c=1,G=(p-4w^2+3)/8$, then normalise. The question is whether such points can lead to a centre. Reflection on the *bipartite graph* of (2) fixes every vertex and interchanges parallel edges at $\pm w$. Hence the degree of each vertex modulo two is precisely its central incidence modulo two. **Connectivity by itself says nothing about this parity** (compare the reachability distinction at (J)82). In §7 we change both the set and the first involution.
 
@@ -109,7 +109,7 @@ The successive transfers are $R^2$ on $Q_K$, $R^{12}$ on $Q_D$ with $D=2$, and $
 
 |Screen for the shifted construction|Check|
 |---|---|
-|F1|At odd squares no $w=0$ by Type II T1 (`Z62_PARITYF.md` Prop. 2.4); at $73^2$ there are nevertheless 350 absolute-$w$ states. The sign and field hypotheses of §7 do not transfer.|
+|F1|At odd squares no $w=0$ by Type II T1 (`Z62_PARITYF.md` Prop. 2.4); at $73^2$ there are nevertheless 350 absolute-$w$ states. The sign restriction discussed in §7 does not transfer.|
 |F2|At 8/131 and 8/241 there are 2 and 6 absolute-$w$ states respectively but no centre. Also $kf+8w^2=p+8D$ has no integral middle slot $2\sqrt8 w$ for the unscaled $Q_D$ at $w\ne0$. Graph reachability is not a 4-specific positivity mechanism.|
 |F3|4545 has 476 absolute-$w$ states and no centre. The prime bijection does not apply to composites: at 105 there are two centres in (1), not the raw count of decompositions with two denominators divisible by 105.|
 |F4|The target is full Type II, not (★); the panel has centres including 6 at 409 and 2 at 3361. No threshold or large-zero inference from this panel.|
@@ -135,14 +135,18 @@ Contract the $S$-pairs, retaining the single anchor. On these vertices permit th
 
 Let $v_0,\ldots,v_r$ be a simple path from the anchor to a centre. Label the two copies of each $v_i$ for $i>0$ by 0 (increasing order) and 1 (decreasing); the anchor has just copy 0. Pair the anchor with $(v_1,0)$ and each $(v_i,1)$ for $1\le i<r$ with $(v_{i+1},0)$. Fix $(v_r,1)$ and use $S$ everywhere else. This is an involution $J$ with **exactly one** fixed point and it is Type II. Conversely any involution supported on transfers or $S$-pairs, with fixed points only at centres, needs a centre in the anchor component: that component has odd size before contraction. ∎
 
-**Actual finite construction (EVIDENCE).** `scripts/z114_windmill_anchor.py` builds $S,J$ on the requested primes and 5569, 9601, 21841. It uses breadth-first search, limiting optional H moves to $H\le250$, checks both involution laws and the fixed sets on **all** retained ordered points, and checks each exit in rational arithmetic. The paths in `data/z114/windmill/anchor.txt` need two or three transfers. This finds paths, not a local rule guaranteeing any exit. At 409 the exit is $(117,818,95706)$, at 3361 it is $(841,974690,28266010)$. One engine. The unselected transfer graph itself does **not** give a handshake proof. Counting one edge per common $(k,x,w\bmod x)$ shear key and per refactor key $(D,w,\{k,m\})$ between distinct contracted vertices, the other odd-degree noncentres at 409, 577, 2521, 3361 number 21, 31, 119, 161 respectively. A path chooses only some edges; it has to find a centre, not just traverse this graph.
+**Construction from a found exit (tautological, not evidence for a rule).** `scripts/z114_windmill_anchor.py` builds $S,J$ on the requested primes and 5569, 9601, 21841. It uses breadth-first search, limiting optional H moves to $H\le250$, checks both involution laws and the fixed sets on **all** retained ordered points, and checks each exit in rational arithmetic. The paths in `data/z114/windmill/anchor.txt` need two or three transfers. This first finds a centre and **then** constructs $J$. There is no rule here guaranteeing an exit. At 409 the exit is $(117,818,95706)$, at 3361 it is $(841,974690,28266010)$. One engine. The unselected transfer graph itself does **not** give a handshake proof. Counting one edge per common $(k,x,w\bmod x)$ shear key and per refactor key $(D,w,\{k,m\})$ between distinct contracted vertices, the other odd-degree noncentres at 409, 577, 2521, 3361 number 21, 31, 119, 161 respectively. A path chooses only some edges; it has to find a centre, not just traverse this graph.
 
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z114_windmill_anchor.py | diff -u data/z114/windmill/anchor.txt -
 ```
 
-**Screens.** The anchor alone is not prime-specific and cannot be the whole forcing argument. At odd squares $1\bmod24$ the same selection can leave a singleton source with no possible exit. At composites including 4545 use the §6 scope, not the prime bijection. The numerator-8 analogue would need $k\equiv-p\bmod8$, so the $k=3$ source does not apply at 131 or 241. The exit rule permits full Type II including the (★)-zero and restricted-zero cases.
+**F1 lemma (PROVED).** For every odd square $n\ge73$ with $n=1\bmod24$, $\mathcal X(n)$ has odd size and **no** involution with all fixed points at centres. The construction of the single diagonal uses only $M_3>16$ and $M_3=1\bmod3$, hence applies verbatim; by `Z62_PARITYF.md` Prop. 2.4(iii) there are no centres. Thus a forcing rule here, or the proof of its validity, must use a further prime-specific input. ∎
+
+**Sign refinement (PROVED as a construction only).** One can exclude squares already at the source without losing a single Type II centre. Replace $w^2$ by $B w^2$ throughout (1) including the bound. Admit $B=(u+3)/4$ for $0<u\le p-72$, $u=p\bmod72$, $\chi(u)=-1$. Keep only marks with $\chi(kG)=-1$, which all centres satisfy by §5; identify centres across the charts. Use as sole diagonal the least-$u$ chart with $w=1,k=3,a=b=3,c=2,G=(p-u)/36$ before normalisation. Its sign is correct since $\chi(-3)=1$. This chart exists for $p>72^2$: take $u=p-72q$ by §3. The involution $S$ still has just this one fixed point, whereas the sign-restricted space is empty at odd squares by Jacobi. No second involution follows. Theorem 6 below concerns the original **unrestricted** space only.
+
+**Other screens.** At 4545 there is not even this $k=3$ diagonal ($M_3=1137=3\bmod9$ is not a square modulo 9); see §6 for composite scope. The numerator-8 analogue would need $k\equiv-p\bmod8$, so the $k=3$ source does not apply at 131 or 241. The exit rule permits full Type II including the (★)-zero and restricted-zero cases.
 
 ## 8. Uniform transport from the anchor
 
@@ -154,7 +158,7 @@ by at most seven shear or refactor steps, without touching $w=0$ at any intermed
 $$\ge c\rho X-O(\sqrt{\varphi(Q)\rho X}\log^2 p)$$
 for a fixed smooth nonnegative nonzero bump. Indeed use the usual Dirichlet explicit formula under GRH (as in `notes/z86/WILD.md` §2.2, with general characters: nonprincipal sums $O(\sqrt X\log^2 p)$ by the rapidly decreasing Mellin transform and the standard zero count, removing prime powers and conductor primes; the principal term is the integral times $X$). On the common unit group the supported density is $\ge\rho/8$ by the coset hypothesis. The sum of absolute Fourier coefficients is at most $\sqrt{\varphi(Q)\rho}$ by Parseval and Cauchy, since multiplying by each quadratic sign indicator costs at most one. This argument also allows imprimitive or redundant signs.
 
-*Proof of Theorem 6.* At fixed $k$ all vertices admitting $a=1$ are one shear apart: take $x=1$. Below, such a vertex will always admit $b>1$ and so is retained. The prime input will be used with $\eta=\epsilon/4$ at scales $X$ for which $\rho X/(\varphi(Q)\log^4 p)\to\infty$. In all uses the number of primes supplied dominates $\log p$, so we may avoid prime factors of a bounded number of positive integers $\le p^{O(1)}$.
+*Proof of Theorem 6.* The shear relation is intentionally permissive: at fixed $k$ all vertices admitting $a=1$ are one shear apart, by $x=1$. Below, such a vertex will always admit $b>1$ and so is retained. The prime input will be used with $\eta=\epsilon/4$ at scales $X$ for which $\rho X/(\varphi(Q)\log^4 p)\to\infty$. In all uses the number of primes supplied dominates $\log p$, so we may avoid prime factors of a bounded number of positive integers $\le p^{O(1)}$.
 
 1. **Enter row 3.** Choose $v=1$ or 5 with $v=w_0\bmod3$. Then $6\mid M_3-v^2$ since $M_3=1\bmod6$. The usual $a=1,b=2$ state at $v$ admits $x=3$ via $e=3\mid (M_3-v^2)/2$. One shear from the anchor ($a=3,e=1$ before normalisation) gets there.
 2. **Bridge from row 3 to the requested row k.** Choose an odd prime $d\in(X/2,X)$ at $X=k p^\eta$ such that $d\nmid k(p+8)$, $(M_k/d)=1$, and $M_k+d$ is square modulo $k$. Indeed take $Q=k$. At primes $l\ge5$ of $k$ require $M_k+d$ a nonzero square mod $l$, omitting $d=0$; this permits at least $(l-3)/2$ classes and roots lift. At $3^e\parallel k$ prescribe $d=9-M_k\bmod 3^{\min(e,3)}$; it lifts since the quotient after removing 9 is $1\bmod3$ when $e>2$. Thus $\rho\ge p^{-o(1)}$ by the elementary bound $\omega(k)=o(\log p)$. The quadratic sign is feasible in each class since $(4M_k,k)=1$.
@@ -168,4 +172,60 @@ for a fixed smooth nonnegative nonzero bump. Indeed use the usual Dirichlet expl
 
 Delete any repetitions to obtain a simple path. No intermediate state requires a central flag, or another diagonal. This proves the theorem. ∎
 
-**Remaining gap.** The parity source is now independent of the target, and the transfers act within the selected set. But (3) has not been shown to contain **any** centre. Even simultaneous integral midpoints of both marked orbits do not pay: at $p=409$, $(k,D,w)=(3,47,3)$ has $a=1,b=2,c=1$, $Q_K=[1,0,-103]\circ T^3$, $Q_D=[3,0,-199]\circ T^2$; at zero (2) would require $141\mid150$. This example has $\chi(3\cdot47)=-1$ by reciprocity ($409=33\bmod47$ and $(33/47)=-1$). The issue is the simultaneous **mark**, not the existence of individual symmetry axes.
+**Remaining gap.** Odd size comes cheaply from selecting one diagonal. No uniform exit involution is known, and (3) has not been shown to contain **any** centre. Even simultaneous integral midpoints of both marked orbits do not pay: at $p=409$, $(k,D,w)=(3,47,3)$ has $a=1,b=2,c=1$, $Q_K=[1,0,-103]\circ T^3$, $Q_D=[3,0,-199]\circ T^2$; at zero (2) would require $141\mid150$. This example has $\chi(3\cdot47)=-1$ by reciprocity ($409=33\bmod47$ and $(33/47)=-1$). The issue is the simultaneous **mark**, not the existence of individual symmetry axes.
+
+## 9. Two local involutions with a genuine parity imbalance
+
+Here we start afresh at the **unshifted** factorisation of §5. We will not select an arbitrary single diagonal. At each row take *all* divisors of a square and *all* pairs of modular roots. There are natural inverse maps on opposite sides. The obstruction to making this a Zagier proof is not just that one does not know how far a lift may travel: a convexity inequality forces every alternating lift from the indicated nonexits to leave every finite box if continued.
+
+### 9.1 The odd and even rows
+
+Let $p=1\bmod24$ be prime. Use labels $t\equiv3\bmod4$ prime to $p$, $t>0$. There are two copies:
+
+|side|label|$N$|
+|---|---|---|
+|X|$x$|$C=(x+1)/4$|
+|K|$k$|$M=(p+k)/4$|
+
+**Proposition 7 (PROVED).** On each row take
+$$\mathcal R_t=\{(g,[b]):g\mid N^2,\quad 4g b^2=-p\bmod t\},\qquad [b]=\{\pm b\}\bmod t.$$
+Apply
+$$ (g,[b])\longmapsto (N^2/g,[(g/N)b]). \tag{4}$$
+On K this involution $T$ is free. On X the involution $S$ gives an odd total precisely for a prime power $x$ with $\chi(x)=-1$. In particular such an X row always exists (e.g. by Dirichlet in an appropriate unit class mod $4p$); no uniform parity of an initial interval of rows is asserted.
+
+*Proof.* $N$ and the roots are units modulo $t$, and (4) preserves $g b^2\bmod t$ and squares to the identity. Fixed points occur precisely at $g=N$. On K they require $b^2=-1\bmod k$, impossible since some prime factor is $3\bmod4$. On X they require $b^2=-p\bmod x$. The number of root pairs is zero or $2^{\omega(x)-1}$ by lifting and CRT, and at a prime power $x=l^e\equiv3\bmod4$ the test is $(-p/l)=-\chi(l)=-\chi(x)$ by reciprocity. ∎
+
+### 9.2 Lifts, exits and the convexity obstruction
+
+A lift is an actual edge between X and K with positive integers $g,b$ such that
+$$xk=p+4g b^2,\qquad g\mid C^2 \quad(\Leftrightarrow g\mid M^2).\tag{5}$$
+Indeed $M=k C-g b^2$, and $k$ is coprime to $g b$ by the row hypotheses. A **turn** uses (4) at one end and takes **any** positive representative $b'$ of its new root pair giving another edge (5) there. Either side can have repetitions of a root pair among many lifts. Local parity alone is not a count of the edges.
+
+**Exit criterion (PROVED).** Write $D=g b^2$. The exit condition is
+$$D\mid C^2\quad\Leftrightarrow\quad D\mid M^2.\tag{6}$$
+It gives exactly the ordered central flags of §5 after forgetting the split of $D$ (here $x=f$). Indeed $L\mid M$ iff $D\mid M^2$, and $k\mid M+D$ since $M+D=k C$. As $(k,M)=1$, this is precisely (2) at zero. Conversely any such centre provides the lift $g=D,b=1$, and $p\nmid xk$ by §5. Every exit satisfies $k\le (p+4)/3$: in the variables of (1), $k\le a+b\le ab+1\le M+1$. In (5) **every** $b=1$ is an exit; we allow (6) even for $b>1$.
+
+**Theorem 8 (PROVED).** Start with *any nonexit edge* (5) at $x_0\le\sqrt p$. Alternate K and X turns beginning with K. Whatever representatives are taken, no subsequent edge can be an exit. The successive heights
+$$ x_0,\quad p+k_0-1,\quad x_1,\quad p+k_1-1,\quad x_2,\ldots$$
+are strictly increasing. Thus a finite set of lifts containing such a starting edge cannot support these alternating reflections on every nonexit with interruptions only at exits. This includes a single S-fixed source at such an X row unless it starts at an exit.
+
+*Proof.* At a K turn between $(x,k,g,b)$ and $(x',k,g',b')$, we have $g g'=M^2$, $b b'=\pm1\bmod k$. If the incoming edge is a nonexit then $b>1$, so $b b'\ge k-1$. Hence
+$$\sqrt{x x'}\ \ge\ \frac{p+(p+k)b b'}{k}\ \ge\ p+k-1.\tag{7}$$
+The first inequality is $(p+u)(p+v)\ge (p+\sqrt{uv})^2$. Likewise at an X turn we have $g g'=C^2$, $b b'=\pm p\bmod x$ by (4). A lift has $p\nmid b$, so $b b'\ne p$. Thus $b b'\ge x-p$ (automatic if $x\le p$), giving
+$$\sqrt{k k'}\ \ge\ \frac{p+(x+1)b b'}x\ \ge\ x+1-p.\tag{8}$$
+In particular the heights are convex by AM–GM, so a strict increase persists as long as these estimates apply.
+
+At the **first** K turn, the outgoing edge cannot be an exit: $g'b'^2\mid M^2$ would give $b'^2\mid g$, whence
+$$ k_0-1\le b b'\le\sqrt g\, b\le k_0/4$$
+by $x_0 k_0=p+4g b^2\ge4\sqrt{pg}\,b$. This is impossible. By (7), $x_1\ge (p+k_0-1)^2/x_0>p^{3/2}$. The first X turn, if taken, has $p+k_1-1>x_1$, so $k_1>(p+4)/3$. This and convexity inductively exclude all later exits: at a K turn the label $k$ is unchanged and at each X turn it increases. This proves both assertions even for a path stopping for lack of lifts. ∎
+
+**What breaks.** Residue classes at X have a genuine arithmetic odd source; those at K really are paired. But the turns cannot be put together even with unlimited choice of representatives, starting as in Theorem 8. This does not exclude taking other sources, using different lifts not related by (4), or allowing breaks unrelated to (6). The two turns also preserve the squarefree part $G$ of $g$. Any attempted repair that still preserves $G$ needs a source whose $G$ occurs at a centre. For instance at 193 the only odd X row up to $\sqrt p$ is $x=11$, with *all* $g\mid9$ giving $G\in\{1,3\}$, but the only exit classes are $G\in\{2,5\}$.
+
+**Screens / finite verification (EVIDENCE).** For square inputs the prime-power X rows cannot supply this oddness by Jacobi. The local identities and convexity can also be used for composite inputs if both labels are required to be units, but have no forcing implication there either; the prime solution bijection does not transfer (§6). The factor 4 sets both residues $x,k=3\bmod4$; the analogous 8 construction requires $x=-1,k=-p\bmod8$. Thus at 131 the K obstruction to roots of $-1$ is no longer automatic, and at 241 the imbalance can still occur without forcing an exit (cf. §6). There is no restriction to (★) or the other restricted-zero slices. `scripts/z114_windmill_roots.py` checks (4) on all rows through $\sqrt p$ in the panel. Taking the least positive representatives first on X, then on K, all 8, 5, 30, 31 nonexits respectively at 409, 577, 2521, 3361 leave that box on the first turn. Directly enumerating $D\mid M^2$, $k\mid M+D$ at $M\le(p+1)/3$ checks the full ordered exit counts by $G$ against twice the unordered §6 counts. One implementation with two enumerations.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z114_windmill_roots.py | diff -u data/z114/windmill/roots.txt -
+```
+
+**Overall assessment.** No ES claim. The first path construction still needs an independent even-incidence rule on every long path. The second needs an actual simultaneous zero class $kL\mid M_k+D$; a bounded transfer to a hypothetical exit does not supply one. The final root construction recovers arithmetic parity but loses it on passing from both residue systems to a single finite set of lifts. A successful parity argument must address the simultaneous mark rather than just supply local symmetries.
