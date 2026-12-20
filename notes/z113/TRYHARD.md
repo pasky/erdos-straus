@@ -230,8 +230,8 @@ Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ wor
 factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
 "numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and has ≍ log²n points.
 
-**Lemma W⁺ (PROVED, elementary, except the all-odd case of (c), which is CERTIFIED only; exact check on all 641 896
-points of S(n) for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_wplus.py`).**
+**Lemma W⁺ (PROVED, elementary; exact check on all 641 896 points of S(n) for every n ≡ 1 (4), 5 ≤ n ≤ 60 000,
+`scripts/z113_tryhard_wplus.py`).**
 
 (a) *Three lines.*  A point (x,y,z) ∈ S(n) gives an explicit solution of 4/n = 1/X + 1/Y + 1/Z when
   * (i) 4 ∣ z: (X,Y,Z) = (xyd, xdn, ydn), d = z/4  [Type II, c = 1: (★)];
@@ -251,14 +251,21 @@ points of S(n) for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_
 
   so **the point lies on one of the three lines ⟺ (n/w) = −1.**
 
-(c) At an odd square no point of S(n) lies on (i)–(iii) (for points with an even letter by (b); for all-odd points
-checked only, n ≤ 60 000).
+(c) At an odd square no point of S(n) lies on (i)–(iii).
 
 *Proof of (b).*  n ≡ −x (mod w), so (n/w) = (−x/w) = (−1/w)(2/w)^{v₂(x)}(x′/w) with x′ the odd part of x, and
 w ≡ −1 (mod x′) gives (x′/w) = (−1/x′)(−1)^{(x′−1)(w−1)/4}.  If 4 ∣ x or 4 ∣ z then w ≡ 3 (4), and w ≡ 7 (8) whenever
 v₂(x) is odd: the symbol is −1.  If x ≡ z ≡ 2 (4) then w ≡ 3 (8): (−1)(−1)(+1) = +1.  If x ≡ 2 (4) and z is odd then
 w ≡ 1 (4), (2/w) = (−1/x′z), (x′/w) = (−1/x′): the symbol is (−1/z); the congruence xyz − x − y ≡ 1 (4) forces y ≡ 3 (4),
 so 4 ∣ yz − 1 exactly when z ≡ 3 (4).  ∎
+
+*Proof of (c).*  Let n = m².  For a point with an even letter x, w is prime to m (a common prime would divide x, but
+w ≡ −1 mod x), so (n/w) = +1 and (b) applies.  For an all-odd point, zn + 1 = (xz − 1)(yz − 1) ≡ 0 (4) forces z ≡ 3 (4).
+Suppose 4 ∣ yz − 1 and write xz − 1 = 2^s a′, yz − 1 = 2^{s′} d′ with a′, d′ odd, s ≥ 1, s′ ≥ 2.  Every odd prime ℓ of
+a′d′ has zm² ≡ −1 (mod ℓ), so (−z/a′) = (−z/d′) = 1.  For odd u with 2^t u ≡ −1 (mod z) and z ≡ 3 (4) reciprocity gives
+(−z/u) = (u/z) = −(2/z)^t.  If a′ > 1 or d′ > 1 this forces z ≡ 3 (8) and the corresponding exponent odd, hence
+s + s′ ≥ 3, while v₂(zm² + 1) = 2 for z ≡ 3 (8): contradiction.  If a′ = d′ = 1 then −1 is a power of 2 modulo z, which
+is impossible for z ≡ 7 (8) (Jacobi symbols −1 and +1), and for z ≡ 3 (8) again v₂(zm² + 1) = 2 < s + s′.  ∎
 
 **Corollary (sufficient criterion with the 4 removed).**  If for some even x the integer n + x has a divisor w with
 w ≡ −1 (mod x) and Jacobi symbol (n/w) = −1, then ES(n), explicitly.  For x ≡ 2 (4) the four lifts of the fibre class
