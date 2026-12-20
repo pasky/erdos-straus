@@ -13,7 +13,8 @@ marked **[R, unverified]**.
 | `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) — fixes applied in `767b924b1` |
 | `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) — applied in `c9ac0f66d` §0 |
 | `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10; fixes applied in `8644b776c` |
-| `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) |
+| `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) — §0 fixed in `604ba9b31` |
+| `604ba9b31` | §§10–12 made GRH-free: 3-neighbour balancing potential λ₁·A, clean plane avoiding Montgomery-sparse bad conductors, binary-genus (Siegel) fallback | ACCEPT-WITH-FIXES at proof-sketch level (R14: ineffective, doubly-astronomical onset from 2^{ω(q)} vs Z^{10^{−7}}; genus-membership sentence in fallback) |
 
 (Updated as further pins arrive.)
 
@@ -130,6 +131,14 @@ multiplicity; exponent q^{−0.043} ⇒ |U| ≤ q^{−0.0027} against window q^{
 N(α); uniform fallback price ≤ W′ − p/q = O(√q). Calibration (R11/R12.1): threshold p^{1/3−1/1500} sits above the census
 median at all computable p; exponent-level relaxation, NULL-grade.
 
+**GRH-free §§10–12 (pin `604ba9b31`) — proof-sketch level, no gap found (critique R14).** Balancing: potential λ₁A ≤ p,
+start > p^{1−0.0021}; in the case λ₂ > 100λ₁ a 3-neighbour non-perpendicular to the shortest x gives M′ ∩ ℚx = ℤ·3x and keeps
+areas; in the case λ₃ > 100λ₂ a line off the short plane Π triples Π's area. Clean selection: Montgomery density gives
+≪ R^{2·10^{−6}} bad conductors per dyad; P(m | q) ≪ 1/m on the box; the large-m split. Distinctness via
+qdsd′s′ < p/2. Supply p^{0.308} against failures p^{0.3041}. Prime supply: SW for small conductors, clean zero strip
+otherwise — valid only once 2^{ω(q)} = o(q^{2·10^{−8}}) (log log q ≳ 10⁷): doubly-astronomical, ineffective onset.
+Fallback by binary genus theory (Siegel) with margin 3.4·10^{−5} in the exponent.
+
 ## 3. Verdict (running; final after `.done`)
 
 **No ES claim was made; none is warranted.** The lane's decisive question — can a lattice-dependent move force price
@@ -147,7 +156,7 @@ shuffle null). The note's honest positive content:
 | §4 shared plane det q < p ⇒ cyclic z-neighbours, z ≤ √q | PROVED (rel. z110 HOLZER (H), ordinary) | METHOD tool |
 | §5 forward rule drops everywhere | EVIDENCE of reachability only (random-label null) | METHOD-CX |
 | §§6–9 positive proportion of p: from prime-plane starts in [Q,3Q], index product > p^{1/2−ε} to reach price ≤ 2; matching 2√p comparison | PROVED rel. BT, Siegel–Walfisz (ineffective P₀); comparison classical sketch, checked | BARRIER-SCOPED |
-| §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH; exponent-level | NULL-grade relaxation |
+| §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH (`8644b776c`, checked); GRH-free version (`604ba9b31`, rel. Siegel, Montgomery density, SW; ineffective) checked at proof-sketch level only | NULL-grade relaxation |
 
 Proposed FRONTIER §6 line (orchestrator's call; merge with the z113 astra-1 sink line): "Selling-price descent on the
 det-p ternary genus (z114 SELLING): explicit price-3 subfamily exits only; unbounded lattice-dependent moves
