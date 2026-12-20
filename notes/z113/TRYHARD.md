@@ -244,7 +244,7 @@ Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidis
 ### K11. The word set S(n): the numerator 4 is one Jacobi symbol (Lemma W⁺); parity-law search.  NO FORCING; partly a rediscovery.
 Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ words [x, z, y] of continuant n; equivalently
 factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
-"numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and has ≍ log²n points.
+"numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and typically has on the order of log²n points.
 
 **Lemma W⁺ (PROVED, elementary; exact check on all 641 896 points of S(n) and all 732 589 (point, letter) pairs with odd
 f, for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_wplus.py`).**
@@ -310,7 +310,7 @@ terms of one odd modulus w: ρ is the least positive residue of −n modulo w (o
 t = 1), and the hypothesis is "ρ is even, ρ ∣ w + 1 and (−ρ/w) = −1" — compare NF1(iii), where the 4 sits in "ρ ∣ (w+1)/4".
 By J⁺ the three-line statement "(i) ∪ (ii) ∪ (iii) is non-empty" follows from: *the character χ_n is not identically
 +1 on the sparse set W(n) = {odd f ≥ 3 : r_f(n) ∣ f + 1}*, r_f(n) the residue of −n in [1, f + 1] (and it is equivalent
-to it up to the all-odd points on (iii)).  W(n) has ≍ log²n elements and no multiplicative structure: a
+to it up to the all-odd points on (iii)).  W(n) typically has on the order of log²n elements and no multiplicative structure: a
 least-nonresidue problem on a set far too thin for Burgess-type tools (Assessment).
 
 *What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
