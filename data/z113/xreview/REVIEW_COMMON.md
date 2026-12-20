@@ -127,6 +127,16 @@ elementary; infinite family CONDITIONAL on Dickson for five forms.
   Result 3 = nonvacuous four-only extraction, **no supply**: METHOD-CX. Minor: put "numerator four only; the test
   is itself an HJ certificate" into §0 Result 3.
 
+### Pin 7 — `eec7296cd1e779ef5739be487b12e7af6ca05d74` (§13 fixed-prime boundary witness at 8/241): ACCEPT
+
+Independent replay (`RCOMMON-scratch/ex241b.py`, sympy `isprime/factorint/n_order`): `k=833957231` prime; `A+B=k`,
+`C+D=8k`; primitive rows; `gcd(AB,CD)=7`; `ABCD` square; least nonresidue of 241 is 7; both marks hold at h=8 with
+`v₂(M)=56` (row 1 exact at 8; row 2 also modulo `16CD`); all p-units; neither row pays `1+pk` or `p+k` on its own
+labels; the maximal dyadic part of the order of 241 over all prime powers of `8AB·8CD` is `2³` (the note's "≤`2^15`" is
+true but loose). No common pair over 7 (multiplier would divide 8 and be ≡3 (4)). Pinned script passes. The scoped
+conclusion — the non-strict boundary `FG=Q+1` admits no numerator-uniform transfer without an extra input (e.g. the
+unit-label-mod-Q condition), even at a fixed prime and deep phase — is correct (finite witness + period extension).
+
 **Reviewer assessment after pins 1–2.** Sound, scoped no-go: the HINGE2 supplies' conclusions do not yield a common
 label over their own alphabets. Nothing here supplies a common label; the programme's decisive step (new primes or
 smaller k) is untouched. Proposed triage BARRIER-SCOPED (one FRONTIER §6 line), Theorem 1 as the reusable lemma.
