@@ -14,7 +14,9 @@ Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab live review on §§1–19 including all `8/241` witnesses, the mark-gcd and external-prime refinements; explicit p-dependence in Lemma 16 and the §12 control at 2521 not yet reviewed.
+Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
+
+Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16 and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`).
 
 Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
@@ -632,6 +634,8 @@ For `r>√X` put `t=T/r≪_p X^{20δ}`. Then `(t,D′L)|3`: T is odd, avoids all
 
 Now an odd prime power in the gcd divides `pk−1` or `pk+1`. In the first case W must be negative there, impossible on T. Thus the odd part divides `Y(pk+1)`, and the dyadic precision is exactly h. Conversely `hP` divides the gcd by (8). This proves (22) and finishes Theorem 15. In fact at this k for any even delay of dyadic valuation **at least** w the gcd still divides `hP`, since the obstruction on T persists and the dyadic mark precision is unchanged. We do not include arbitrary primes of `pk−1` in the alphabet. ∎
 
+### Trying new primes
+
 **Lemma 16 (phase-free sparsity).** For prime `p≡1 mod 8` the number of triples `(A,B,k)` in (1) with `k≤Z`, `Z≥1`, is at most
 
     C p^{10} log(2Z) exp(√(32(log p)²+8 log p log Z))              (23)
@@ -656,3 +660,5 @@ The last inequality also holds for `H≤p⁸`. Now fix **only** `H,μ` and restr
 with j,b integers. Here **all** label primes are allowed, and either orientation, either h and any even delay. In particular lifting the modulus by an arbitrary polynomially bounded integer factor, or perturbing it at a fixed power saving, need not repair the missing common label even with new primes.
 
 For `X<k≤2X` apply (23) with `Z=exp(c log²(2X))`. Each pair `k′,b` with `|b|≤(2X)^α` and `k′>b` excludes only `O(log X)` primes k, by divisibility into `k′−b`. Choosing c small enough thus costs `O_{p,α}(X^{(1+α)/2})` primes k. This power saving is negligible in both the fixed-progression HINGE2 sieve and (13) with the modifications above. ∎
+
+**Remaining gap (Assessment).** It is the selection of k, not just the precision of the two marks, that must change in these supplies. The sparse set in (23) is an upper bound, not a way to find an admissible multiplier and impose all its orders. A new construction could instead use primes outside the joint alphabet and multipliers outside the corollary, or try to pay four without coincidence. The partial transfer in §10 still needs a divisibility on private factors, and the unit-label route in §12 does not even have the required input at 2521. No general four-specific supply follows.
