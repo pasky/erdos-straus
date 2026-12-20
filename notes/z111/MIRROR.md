@@ -1,5 +1,7 @@
 ## §0
 
+> **Erratum (z113):** Result E’s §16 complete-splitting tail is now PROVED rel. Lean-checked Dedekind ERH (openai/math 384, unrefereed) and the original classical inputs. The two local supplies remain separate, not full marks (`notes/z113/LIT.md` §3 row 8).
+
 Result: A. At every prime `p≡1 (8)` there are equal-multiplier conics with the required dyadic and Jacobi signatures, the negative component avoiding any preselected finite S and the positive component meeting its mark at S. This still works at `8/241`; these conics cannot pass CONTACT's deep cutoff. Label: PROVED rel. Dirichlet in reduced progressions and quadratic reciprocity.
 Result B: Actual opposite-chart pairs with **unequal** multipliers can have fixed common labels and unbounded dyadic depth even at `8/131`. Label: PROVED (finite examples).
 Result C: With ratios equal, dyadic depth tending to infinity and multipliers asymptotically equal, **any fixed algebraic curve source** suffices without the shape or weighted agreement restrictions. It must use a constant-parameter conic with an ordinary rational specialization. No nonconstant polynomial family through even one admissible point. Label: PROVED (using CONTACT §11 for specialization).
