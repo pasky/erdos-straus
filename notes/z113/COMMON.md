@@ -1,6 +1,6 @@
 ## §0
 
-Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and infinitely many HINGE2 B, B′, B″, one-defect E and **Theorem 5 below** supplies can use **one joint set of primes** from which no common pair can be made, even using their multiplier primes and **all** primes common to the two mark integers. Even with unrestricted new primes the selected k have no common pair at k or at moderately sized near-multiples (§19, last corollary). C's labels can join the set under Dickson in its prime domain. The key bound is at most `C_p^{|S|+1}` common pairs supported on a prescribed set S on **one sign side only**, independently of the sizes of those primes (§§17–19).
+Result: At prime `p≡1 (8)`, `h∈{4,8}`, at **any** even delay the four sign factors of a common pair on the positive branch satisfy `max < 4p⁷ min³`, and infinitely many HINGE2 B, B′, B″, one-defect E and **Theorem 5 below** supplies can use **one joint set of primes** from which no common pair can be made, even using their multiplier primes and **all** primes common to the two mark integers. Even with unrestricted new primes the selected k have no common pair at k or at moderately sized near-multiples (§19, last corollary). C's labels can join the set under Dickson in its prime domain. There are at most `C_p^{|S|+1}` common pairs supported on a prescribed set S on **one sign side only**, independently of the sizes of those primes (Theorem 13). Through multiplier Z there are at most `exp(O_p(√log(2Z)))` triples even without fixing any prime support or phase (Lemma 16, retaining the nondegenerate conic).
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
@@ -14,9 +14,9 @@ Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab live review on §§1–19 including the `8/241` witnesses (clarified the parity argument and quantitative input); mark-gcd and external-prime refinements not yet reviewed.
+Review: RCOMMON cross-lab live review on §§1–19 including all `8/241` witnesses, the mark-gcd and external-prime refinements; explicit p-dependence in Lemma 16 not yet reviewed.
 
-Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15 and Proposition 6) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
+Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
 
 STATUS delta: none
 
@@ -25,7 +25,7 @@ STATUS delta: none
 | Screen | Scope |
 |---|---|
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
-| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The obstruction is uniform; any use for positivity must still distinguish four. |
+| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
 | F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. |
 
@@ -576,7 +576,7 @@ Finally use countably many finite stages, alternating all desired integer parame
 
 ## 19. Including the unchosen factors of the large overlap
 
-**Theorem 15.** The **same** alphabet in Theorem 14 can also contain all the label primes **and multiplier primes** from sequences in Theorem 5, for both h and every permitted ε. In particular this includes all primes of `(pk+1)/h` on those sequences, not merely a preselected subset. The exclusion of common pairs still holds after arbitrary mixing, repartitioning, taking new powers and changing k and the even delay.
+**Theorem 15.** The **same** alphabet in Theorem 14 can also contain all the label primes, multiplier primes and primes of the mark gcd from sequences in Theorem 5, for both h and every permitted ε. In particular this includes all primes of `(pk+1)/h` on those sequences, not merely a preselected subset. The exclusion of common pairs still holds after arbitrary mixing, repartitioning, taking new powers and changing k and the even delay.
 
 This is not a consequence of the shortfall in Proposition 6: the new multiplier need have no size relation to any of the old ones. Nor can we decide one prime block at a time as in §18, since the unchosen cofactor can carry many depths.
 
@@ -626,16 +626,27 @@ For `r>√X` put `t=T/r≪_p X^{20δ}`. Then `(t,D′L)|3`: T is odd, avoids all
 
 Now an odd prime power in the gcd divides `pk−1` or `pk+1`. In the first case W must be negative there, impossible on T. Thus the odd part divides `Y(pk+1)`, and the dyadic precision is exactly h. Conversely `hP` divides the gcd by (8). This proves (22) and finishes Theorem 15. In fact at this k for any even delay of dyadic valuation **at least** w the gcd still divides `hP`, since the obstruction on T persists and the dyadic mark precision is unchanged. We do not include arbitrary primes of `pk−1` in the alphabet. ∎
 
+**Lemma 16 (phase-free sparsity).** For prime `p≡1 mod 8` the number of triples `(A,B,k)` in (1) with `k≤Z`, `Z≥1`, is at most
+
+    C p^{10} log(2Z) exp(√(32(log p)²+8 log p log Z))              (23)
+
+with an absolute constant C. This counts both h and both orientations, not delays. It is enough to keep the coprimality, sum and p-unit requirements, `4AB|μ²k²−ν²`, and on the positive branch `H>μ²`, where `H=(μ²k²−ν²)F²/(4AB)`, `F=(A+B)/k`. The last condition cannot just be dropped from this unmarked version: for `μ=1` take `A=(k+p)/2,B=(k−p)/2` at any odd p-unit `k>p`, giving `H=1`.
+
+**Proof.** The small branch costs `O(p⁵)` even by trivial counting. Otherwise order `A>B`. We have `H≤p⁴/16` if `μ=1` by the descent in CONTACT §11.1. For `μ=p` the descent in MIRROR §7.1 gives
+
+    4H≤p^{8i},     B≥(ρ/p²)^{i−1},      ρ+1/ρ=4H/p²−2,    ρ>1
+
+with integer flip index i and conic parameter `4H` there. These descents need only the unmarked conditions stated. Thus `ρ≥H/p²`. For `H>p⁸` write `z=log H, L=log p`. As `B≤√H k`,
+
+    (z/(8L)−1)(z−4L) ≤ log B ≤ z/2+log k,
+    z ≤ 8L+√(32L²+8L log k).
+
+The last inequality also holds for `H≤p⁸`. Now fix **only** `H,μ` and restrict `k∈[Y,2Y]`. By (20) the rationals `|A−B|/(F k)` are distinct for distinct k and lie in an interval of length at most `ν²/(2√(H(H−μ²)) Y²)` by the difference of square roots. Their spacing is at least `1/(4HY²)` since `F≤√H`. Thus at most `1+2ν²√(H/(H−μ²))=O(p²)` values occur. At each k there is at most one unordered primitive pair by (4). Summing over H and dyads gives (23). ∎
+
 **Corollary (external primes, unrestricted size of labels).** For any fixed `0<α<1` there is `c=c(p,α)>0` such that the selected prime multipliers k in B/B′/B″/E and Theorem 5 can simultaneously be required to have **no** common pair (1) at any
 
     k′=jk+b,      j≥1,     |b|≤k^α,      log k′≤c (log k)²,
 
 with j,b integers. Here **all** label primes are allowed, and either orientation, either h and any even delay. In particular lifting the modulus by an arbitrary polynomially bounded integer factor, or perturbing it at a fixed power saving, need not repair the missing common label even with new primes.
 
-Indeed the number of possible common multipliers through Z at fixed p is at most `exp(O_p(√log(2Z)))`. To check the rate, the descent in MIRROR §7.1 gives for `μ=p` and large H
-
-    4H≤p^{8i},     B≥(ρ/p²)^{i−1},      ρ ≍_p H
-
-with the smaller label B, integer flip index i and conic parameter `4H` there. Since `B≤√H k′`, this gives `(log H)²≪_p log(2k′)`; the other orientation already has bounded H on the positive branch. Fix `H,F,μ` and restrict `k′∈[Y,2Y]`. By (20) the rationals `|A−B|/(F k′)` are distinct for distinct multipliers and lie in an interval of length `O_p(1/Y²)` since `H>μ²`. Their spacing is at least `1/(4F²Y²)`, giving `O_p(F²)` choices. Summing over the parameters, dyads and the finite small branch proves the count.
-
-For `X<k≤2X` apply it with `Z=exp(c log²(2X))`. Each pair `k′,b` with `|b|≤(2X)^α` and `k′>b` excludes only `O(log X)` primes k, by divisibility into `k′−b`. Choosing c small enough thus costs `O_{p,α}(X^{(1+α)/2})` primes k. This power saving is negligible in both the fixed-progression HINGE2 sieve and (13) with the modifications above. ∎
+For `X<k≤2X` apply (23) with `Z=exp(c log²(2X))`. Each pair `k′,b` with `|b|≤(2X)^α` and `k′>b` excludes only `O(log X)` primes k, by divisibility into `k′−b`. Choosing c small enough thus costs `O_{p,α}(X^{(1+α)/2})` primes k. This power saving is negligible in both the fixed-progression HINGE2 sieve and (13) with the modifications above. ∎
