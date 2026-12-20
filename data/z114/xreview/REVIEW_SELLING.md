@@ -89,5 +89,12 @@ Replay `checklifts.py`: all 53 rows of `lifts.txt` verified (integral Gram after
 prices, strict drop, Smith form of the numerator matrix (1,z,z²), z² ≤ q). Seed price = u exactly (w ≥ q): 190 seeds,
 4 primes (`seedprice.py`).
 
+**Live "total-index barrier" (SELLING.live 20:08–20:13; not yet pinned) [R].** Heuristic agreement: #certificates
+≍ log²p, adjugate mean r(N) ≍ √N/p, so hits of q·u² (q ∈ [Q,3Q], u ≤ U) number ≍ Q^{3/2}U²·polylog/p — vanishing for
+U ≤ p^{1/2−ε} except the O(1)-mass principal-cofactor events, whence "positive proportion of p". Numerics
+(`certplanes.py`): least u with q·u² a primitive plane det of a price-≤2 class, q negative prime in [log²p, 3log²p]:
+u = 3 at 102001 and 66529, 2 at 3361, 1 at 2521 — the statement is asymptotic only (p^{1/6} ≳ (log p)⁵, ≈ 10⁷⁰ before
+constants), ineffective via Siegel–Walfisz. Scope: only starts with a polylog prime plane determinant (thin set).
+
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
