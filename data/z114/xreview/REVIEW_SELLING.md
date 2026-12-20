@@ -12,7 +12,7 @@ marked **[R, unverified]**.
 |---|---|---|
 | `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) — fixes applied in `767b924b1` |
 | `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) — applied in `c9ac0f66d` §0 |
-| `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; R9.2 label the 2√p comparison as unreviewed sketch); two technical lemmas not checked line by line |
+| `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10 |
 
 (Updated as further pins arrive.)
 
@@ -102,12 +102,15 @@ injection into L/(L∩L′); det q·w² with w ∈ ℤ dividing the index produc
 split j = 1, 2), condition 1 via 11 | p+1, the two-coordinate identity N = a(cy²+bz²−2tyz) − (sy−rz)² and count
 √(PR)+R, the exponent bookkeeping of §7 and §8 (sum of (4) is RH/α₃ + R), the §8 set-up (U₁₂ and U₂₂ mod g² free of a₃),
 the §9 cofactor classes, the mass bound (Titchmarsh-divisor via Brun–Titchmarsh), independence across q after
-conditioning, odd Bonferroni with Siegel–Walfisz, and the BT tail. Not checked line by line: the box/collision lemma
-behind (3) and the progression count for the quadratic congruence in §8 (standard in shape; a second reader advised).
+conditioning, odd Bonferroni with Siegel–Walfisz, and the BT tail. On the author's request I then checked (critique R10) the box/collision lemma behind (3) (index of
+⟨r_ir_iᵀ⟩ in Sym₂(ℤ) is M; V₁₁U = uuᵀ + qvvᵀ; orthogonality + Cauchy + Parseval; evaluation on r_l^⊥, r_m^⊥ gives an
+invertible bilinear congruence mod M/gcd(M,j); primitive-vector bound by disjoint triangles; slip: a missing ½ in
+uuᵀ − u′u′ᵀ = ½(xyᵀ+yxᵀ), harmless), the §8 congruence (F = qV[h₀]/j²; root progressions; (5) via projective lines mod e),
+and the quaternion comparison (C₀(L) = ℤ ⊥ adj G; Skolem–Noether; Hermite γ₄ = √2 gives m ≤ √2·√p; m·xΛx⁻¹ ⊂ Λ′;
+dualizing gives mL′ ⊆ φ(L), symmetric elementary divisors). All OK at proof-sketch-plus level.
 Fix R9.1 [R, sketch]: non-vacuity without GRH — the arithmetic large sieve over primes of [Q,3Q] (ω(q) = (q−1)/2,
 L ≫ Q²/log²Q from m = q, qq′) leaves only O(P log²Q/Q²) = o(P/log P) primes without a negative prime q ≡ 3 (4) in
-[Q,3Q], so binary-seed starts exist on the positive-proportion set. R9.2: the matching "any two classes are cyclic
-neighbours of index < 2√p" comparison is an unreviewed sketch.
+[Q,3Q], so binary-seed starts exist on the positive-proportion set.
 
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
