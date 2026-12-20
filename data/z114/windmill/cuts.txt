@@ -1,0 +1,30 @@
+105: q 11 lambda 4 first nonunit cut (9, 10, 5, 6)
+p=73 q=5 vertices=9 flags=33 diagonal=9 components=1 barren=[]
+  short: [5, 7, 11, 15] outside q star: []
+p=193 q=5 vertices=24 flags=138 diagonal=20 components=1 barren=[]
+  short: [5, 13, 15, 20, 39] outside q star: []
+p=241 q=7 vertices=30 flags=142 diagonal=24 components=3 barren=[[51], [55]]
+  short: [7, 11, 21, 35] outside q star: []
+p=409 q=7 vertices=51 flags=322 diagonal=38 components=2 barren=[[95, 97, 99]]
+  short: [7, 13, 21, 59] outside q star: []
+p=577 q=5 vertices=72 flags=755 diagonal=43 components=1 barren=[]
+  short: [5, 7, 15, 20, 21, 29, 39, 83, 116] outside q star: []
+p=2521 q=11 vertices=315 flags=3001 diagonal=139 components=1 barren=[]
+  short: [29, 87] outside q star: []
+order inconsistent at p=2521 row=230 after 264 equations (27 cells, rank 27)
+mod4 inconsistent at p=2521 row=230 after 264 equations (151 cells, rank 143)
+rank+order inconsistent at p=2521 row=230 after 264 equations (180 cells, rank 171)
+order+mod4 inconsistent at p=2521 row=916 after 458 equations (435 cells, rank 410)
+boundary inconsistent at p=2521 row=0 after 479 equations (69 cells, rank 62)
+order+boundary inconsistent at p=2521 row=0 after 479 equations (145 cells, rank 134)
+edge+order inconsistent at p=2521 row=0 after 479 equations (177 cells, rank 174)
+rank+edge inconsistent at p=2521 row=0 after 479 equations (270 cells, rank 261)
+p=3361 q=11 vertices=420 flags=4774 diagonal=182 components=1 barren=[]
+  short: [29, 34, 99, 116] outside q star: []
+runs inconsistent at p=3361 row=0 after 896 equations (297 cells, rank 272)
+p=5569 q=13 vertices=696 flags=7971 diagonal=277 components=1 barren=[]
+  short: [34, 39, 41, 47, 79, 119, 143, 328] outside q star: []
+p=9601 q=13 vertices=1200 flags=15532 diagonal=378 components=1 barren=[]
+  short: [37, 62, 111, 506] outside q star: []
+rank+runs inconsistent at p=16249 row=11 after 44096 equations (4404 cells, rank 4111)
+surviving labels: []
