@@ -1,13 +1,14 @@
-# HSUPPLY — can a second launch pay in the same field?
+# HSUPPLY — can a second launch pay in the same field or pivot orbit?
 
 ## §0
 
 Result: At each prime `p≡1 (4)` a paying doubled-budget orbit is the **only** launch orbit of its period; outside `O_ε(X^{3/4+ε})` such primes `p≤X` it is alone even in its entire real quadratic field.
 Result (across fields): At every such p, retaining any slot or slot ratio between the projected scalar or doubled walks of §§1–2 cannot change orbit above the height in §5.
-Result (supply): The p-weighted versions of the doubled budget, **not** RAW §14 itself, have unbounded above-threshold witnesses at every prime `p≡1 (4)`, but even the full positive share-pivot group cannot turn the supplied points into integral triples (§§7–8).
+Result (supply): The p-weighted versions of the doubled budget, **not** RAW §14 itself, have unbounded above-threshold witnesses at every prime `p≡1 (4)`. Even all pivots plus one final free slot/ray resplit at high grades buy exactly the old divisor test at the chosen launch window (§§7–9).
+Result (price): §10 decides payment of **any** positive rational triple of `4/p` under all share pivots by a p-adic centering and an explicit integer price, without enumerating ES triples. No nonintegral `ℤ[1/p]³` source even reaches an unpaid unweighted launch.
 Label: PROVED (elementary, using the reduction in [RAW §14](../z112/RAW.md) and the standard divisor bound; §5 slot height relative also to Baker–Wüstholz; §8 supply relative to Dirichlet); CERTIFIED (§6, coverage below); Assessment on the missing unweighted supply.
-Scope: Method-internal: this lane's proposed repair of a failed doubled launch or a failed scalar mixed divisor (§2) *inside its real reflection field*. No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
-Review: cross-model live review RHSUPPLY through `ca454dfe8` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3); §§7–8 pending.
+Scope: Method-internal: repair inside the real reflection field (§§1–4), across fields retaining specified slots (§§5–6), or inside a positive share-pivot orbit (§§7–10). No lower bound on the number of fields paying, no restriction on arbitrary changes of field, no proof or disproof of ordinary ES. The §3 bound at `dc073158b` supersedes the first `4/5` version at `887f1d6f2`.
+Review: cross-model live review RHSUPPLY through `7f1815619` (scope/size clarifications applied; §6 independent component and item 1 enumeration, author engine replay and hand checks for 2–3; §§7–9 proof review and sample replays); §10 pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -336,7 +337,7 @@ Replay (single author Python engine, no statistical input):
 
 ## 7. A global obstruction at the input prime
 
-Next try to supply payment from the *other* two charts, where the residual ratio contains p. They will have many above-threshold auxiliary witnesses (§8). To test whether they can descend, allow all the positive share pivots of [z82 CAP_TO_ES §1](../z82/CAP_TO_ES.md), not just alternating reflections. That note gives, among other results, the obstruction at a prime **away** from the numerator and denominator, the Vieta model and the real normal form. We need the following different obstruction **at p itself**. All denominators below are values of the variables in a unit fraction, not denominators of the shares.
+Next try to supply payment from the *other* two charts, where the residual ratio contains p. They will have many above-threshold auxiliary witnesses (§8). To test whether they can descend, allow all the positive share pivots of [z82 CAP_TO_ES §1](../z82/CAP_TO_ES.md), not just alternating reflections. That note gives, among other results, the obstruction at a prime **away** from the numerator and denominator, the Vieta model `(ΣA_i)²=∏A_i` with invariant squareclasses and a **complete** real orbit invariant (Markoff normal form). Formula (8) below refines those squareclasses; we need the following different obstruction **at p itself**. All denominators below are values of the variables in a unit fraction, not denominators of the shares.
 
 **Theorem.** Let p be prime, `p≡1 (4)`, and `4|m`, `p∤m`. On positive rational triples for `m/p=1/X₁+1/X₂+1/X₃`, the orbit of **any integral triple** under all share pivots and permutations meets `ℤ[1/p]³` only in permutations of that triple. Here `ℤ[1/p]` allows arbitrary p-powers as the reduced denominators of the `X_i`. Intermediate triples can be arbitrary positive rationals. No assertion for larger move groups, e.g. free changes of splitting on a fixed ray.
 
@@ -412,7 +413,7 @@ Require positive moduli. With `UV|X` these split the residual after `1/X` or `1/
  C=(p^i+1)/q,    J=(p+q)/m,     1+p C+p^i=m C J.
 ```
 
-Start with primitive shares proportional to `1,p C,p^i`. These give a nonintegral point in `ℤ[1/p]³`. For the two eight-controls the one-zero proof of (9)'s violation works unchanged: `r=1,s=i,w=C+p^{i−1}≥2`. Thus **no pivot word pays**, also in those controls. The claim that the controls have no solutions at all uses the known F2 screen (or enumerate the smallest denominator as in §6 with m replacing 4).
+Start with primitive shares proportional to `1,p C,p^i`. These give a nonintegral point in `ℤ[1/p]³`. For the two eight-controls use only the one-zero proof of (9)'s violation, which works also at `131≡3 (4)`: `r=1,s=i,w=C+p^{i−1}≥2`. Thus **no pivot word pays**, also in those controls. The claim that the controls have no solutions at all uses the known F2 screen (or enumerate the smallest denominator as in §6 with m replacing 4).
 
 From `j=i` down to 0 maintain
 
@@ -429,9 +430,9 @@ For `j≥1`, set
 
 The first numerator is divisible by p by reduction at `A s` a p-unit; the second expression shows positivity. The new r is a p-unit when `j>1`, and at `j=1` use `B=C` because i is odd, and `(-C/p)=(-q/p)=−1`. Reducing `p r=m B J t−s` preserves both gcd conditions. This step is the pivot at `A s²`: the Vieta replacement gives `A p² r²`, then divide the three integers by p and reorder. Thus j drops by one. In particular the inverse is an upward step, not a second same-grade reflection.
 
-At `j=1` and `j=0` take `X=C J s t`, `U=A s²`, `V=B t²`. The displayed equalities give the two charts; `gcd(U,X)=A s`, `gcd(V,X)=B t`, so `H=CJ>p/m` in both. The integer root pair 1,1 in this construction is supplied **at high grade**, not at either required grade. A naïve attempt to reflect t at fixed grade would use `m A J s/p−t`, not integral here. The exact lowering step above does not implement that operation. For replay at `i=3`, the two eight-controls have `(C,J,s₁,t₁)=(1999646,31,2057727,2117495)` and `(107052,19,124213,144125)` respectively (subscript 1 denotes grade). At `p=17,m=4,q=7`, `i=3` gives `(702,6,991,1399)`.
+At `j=1` and `j=0` take `X=C J s t`, `U=A s²`, `V=B t²`. The displayed equalities give the two charts; `gcd(U,X)=A s`, `gcd(V,X)=B t`, so `H=CJ>p/m` in both. Only the **seed** needs to lie in `ℤ[1/p]³` to use §7. At grades 1 and 0, the non-first slots are `p B J t/s` and `A J s/t`, with reduced denominators s and t. The integer root pair 1,1 in this construction is supplied **at high grade**, not at either required grade. A naïve attempt to reflect t at fixed grade would use `m A J s/p−t`, not integral here. The exact lowering step above does not implement that operation. For replay at `i=3`, the two eight-controls have `(C,J,s₁,t₁)=(1999646,31,2057727,2117495)` and `(107052,19,124213,144125)` respectively (subscript 1 denotes grade). At `p=17,m=4,q=7`, `i=3` gives `(702,6,991,1399)`.
 
-**Screens.** The choice of q requires a negative sign at a prime `p≡1 (4)`, unavailable at odd squares by quadratic reciprocity with `p` replaced by the square (F1). For F2 the false generalization is precisely the weighted price assertion, not a refutation of an eventual bound. Neither prime reduction nor this construction supplies unweighted or paid points at 4545 or at any of the restricted zeros (F3–4). Starting at an unrelated p-local triple and searching for payment with the pivots alone cannot work by §7. Here “p-local” refers only to the explicitly defined `ℤ[1/p]³` condition. The next section tests a final free resplitting, which need not preserve (8).
+**Screens.** The choice of q requires a negative sign at a prime `p≡1 (4)`, unavailable at odd squares by quadratic reciprocity with `p` replaced by the square (F1). For F2 the false generalization is precisely the weighted price assertion, not a refutation of an eventual bound. Neither prime reduction nor this construction supplies unweighted or paid points at 4545 or at any of the restricted zeros (F3–4). Starting at an unrelated p-local triple and searching for payment with the pivots alone cannot work by §7. Here “p-local” refers only to the explicitly defined `ℤ[1/p]³` condition, not to the valuation ring at p. The next section tests a final free resplitting, which need not preserve (8).
 
 ## 9. Can the supplied launch at least move the window?
 
@@ -447,7 +448,7 @@ Only the indicated slots can be of that height. Moreover every pair ratio in the
 In particular, at each fixed p,q, **for all sufficiently large i in §8**, these are the precise prices of one final arbitrary move after any pivots:
 
 1. Retaining a pair ratio cannot pay.
-2. Retaining one denominator can pay **iff** ordinary ES has a solution containing `J=(p+q)/4`. This is exactly the original divisor test `D| (pJ)²`, `D≡−pJ mod q`, with no gain from the excursion. Indeed `pJ/q` is not integral, and J is available to begin with. Take `B=p⁴`: every integral denominator is at most B by splitting after the smallest `x≤3p/4`, giving upper bound `px+(px)²`; so are the heights of the ratios. For instance `p=3361,q=31,i=15` has `C>2B` and passes the height cutoff, but the original J fails. Check `J=848=2⁴·53` and the residues of `2^a 53^b p^c mod 31` with `|a|≤4, |b|,|c|≤1`: they omit `−1`. This is equivalent to the divisor test by dividing D by `pJ`.
+2. Retaining one denominator can pay **iff** ordinary ES has a solution containing `J=(p+q)/4`. This is exactly the original divisor test `D| (pJ)²`, `D≡−pJ mod q`, with no gain from the excursion (both Type I and Type II are allowed). Indeed `pJ/q` is not integral, and J is available to begin with. Take `B=p⁴`: every integral denominator is at most B by splitting after the smallest `x≤3p/4`, giving upper bound `px+(px)²`; so are the heights of the ratios. For instance `p=3361,q=31,i=15` has `C>2B` and passes the height cutoff, but the original J fails. Check `J=848=2⁴·53` and the residues of `2^a 53^b p^c mod 31` with `|a|≤4, |b|,|c|≤1`: they omit `−1`. This is equivalent to the divisor test by dividing D by `pJ`.
 
 **Proof.** Write (8) as
 
@@ -475,8 +476,94 @@ Now `qR²,qS²≤4B²` and `q²R²S²≤16B²` since `q<4J`. Equal exponents are
           qR²−D₀ = p^i D₀ − qS² p^j.
 ```
 
-The left side has magnitude below `p^i`. If `j<i`, then `p^j>max(qR²,D₀)`: indeed `qS² p^j=(p^i+1)D₀−qR²>16B²D₀≥q S² max(qR²,D₀)`. Thus in either case divisibility by `p^{min(i,j)}` forces zero. It follows that `j=i`, `R=S=1` by p-freeness and coprimality, and `D=q p^δ`.
+The left side has magnitude below `p^i`. If `j<i`, then `p^j>max(qR²,D₀)`: indeed `qS² p^j=(p^i+1)D₀−qR²>16B²D₀≥q S² max(qR²,D₀)` by `D₀≥1` and the product bound above. Thus in either case divisibility by `p^{min(i,j)}` forces zero. It follows that `j=i`, `R=S=1` by p-freeness and coprimality, and `D=q p^δ`.
 
 Consequently `T((p+q)p^z−pT)=q p^δ`, so `T|q` by p-freeness. If `z≤0`, then `δ=z`, giving `T(p+q−p^{1−z}T)=q`; the only choice is `T=1,z=0`. If `z≥2`, then `δ=1` and `T((p+q)p^{z−1}−T)>q`, impossible. At `z=1,T=1` the number `p+q−1` is strictly between q and pq, impossible. At `z=1,T=q` one gets `δ=2`. Finally `U=δ,V=δ+i` and primitivity give exactly the two vectors `1,p^i,Cp` and `p,p^{i+1},Cq²`. The second is a direct pivot at Cp. ∎
 
 **Scope.** The proof does not prohibit interleaving arbitrary resplittings with pivots, changing p, or choosing a good q by other means. It identifies exactly the missing input for the path that starts with the unconditional §8 supply and ends with one ordinary slot or ray test. It is not a new exclusion of all adaptive window methods.
+
+## 10. Exact orbit price, starting at an arbitrary rational triple
+
+Here is a test of the full pivot escape which does not presuppose a `ℤ[1/p]³` source or an enumeration of integral triples. It also gives the correct replacement for the failed weighted threshold of §8. Use `m=4`, prime `p≡1 (4)`, primitive share numerators `u_i`, `T=Σu_i` as in §7.
+
+**Theorem (elementary).** On input **any** positive rational triple for `4/p`, the following test is necessary and sufficient for its orbit under pivots and permutations to contain a positive integral triple.
+
+1. Require `T²/(16u₁u₂u₃) ∈ ℤ[1/p]`.
+2. Center the *share* valuations at p. The target is `0,0,1` up to order. Otherwise require `0,i,j` with positive coprime i,j, and pivot on the unit share (valuation 0). Repeat, including the requirement. A failed requirement rejects the input.
+3. At the center write, in that order,
+
+   ```
+       u₁=a q²,   u₂=c r²,   u₃=p F t²,
+       T=4acJF q r t,           H=acJ,       d=4H−p t.                (10)
+   ```
+
+   To get the roots `q,r,t`, for `w=u₁,u₂,u₃/p` respectively take `w/gcd(w,T/4)`. The other letters are now determined. Accept precisely when
+
+   ```
+                       d>0   and   (t=1 or d=1).                      (11)
+   ```
+
+   At `t=1` the payment is `(H,p aFJ,p cFJ)` (Type II); at `d=1` it is `(pH,aFJ,cFJ)` (Type I). The two cases are disjoint. H in (10) is the **centered** H, not necessarily the H measured in §8.
+
+**Proof: the integral labels.** Write `w_i` for the p-free part of `u_i`. Step 1 is equivalent to `4|T` and `w₁w₂w₃|(T/4)²`. Each `w_i` has all prime factors dividing T, hence they are pairwise coprime by primitivity. Taking `R_i=w_i/gcd(w_i,T/4)` gives exactly (8): at a prime of `w_i` of exponent e, with f its exponent in `T/4`, the first exponent is `v(R_i)=max(0,e−f)≤e/2`. Thus `a_i=w_i/R_i²` is integral, `a_i R_i|T/4`, and the quotient after removing all `a_i R_i` and p-powers is an integer J coprime to every `R_i`. Conversely (8) implies step 1 and recovers precisely these labels. In particular step 1 is invariant in both directions by the proof of (8), and required at any payment by §7.
+
+**Proof: which valuations suffice?** From a center, either of the first two pivots retains the center, while pivoting the third gives `0,1,1` up to order. A reduced continuation thereafter always gives `0,i,j` with positive coprime i,j by §7. Conversely pivoting the unit in such a state when `i<j` gives `0,i,j−i` up to order. When `i=j=1` it gives `−h,−h,1+h`, where `1+h` is the valuation of the sum of the two nonunit shares. Thus step 2 terminates. From any state reached from a center the procedure must return to a center: it reverses the uniquely determined last pivot outside it.
+
+It remains to check that **all** payments are accessible from centers. By §7 an integral triple has share valuations `0,0,1` or `0,1,1` and all roots in (8) are one. In the latter case write the numerators as `p a,p c,F` with `4acJF=p(a+c)+F`. Put
+
+```
+              t=(4acJ−1)/p=(a+c)/F.
+```
+
+This is integral since `p∤F`. The unit pivot gives `a,c,p F t²`. We need `p∤t` to reach a center. Suppose on the contrary `t=p s`. Then `s≡3 (4)` by `p≡1 (4)`. Let `k=4aFJ−p`, so `k t=4a²J+1`, and let `D=4F²J`. We have
+
+```
+             p²+k²+D=(D s−2)p k.
+```
+
+This equation in two positive integers with `D≥4, s≥3` is impossible: take a solution minimizing their sum, order as `y≤z`, and regard z as one root of the monic quadratic. Its mate `z′=(y²+D)/z` is integral and positive, hence `y≤z≤z′`. Evaluating at y gives `(D s−4)y²≤D`, a contradiction. This proves accessibility. In particular a state `−h,−h,1+h` with `h>0` cannot lead to payment.
+
+**Proof: the price.** At the center, pivoting either of the first two entries reflects
+
+```
+           q ↦ 4cJF t r−q,             r ↦ 4aJF t q−r.
+```
+
+These transformations preserve (10) including its coefficients and t, by (8) and the valuations. For a third pivot the primitive vector becomes
+
+```
+                  p a q²,  p c r²,  F l²,       l=4H q r−p t>0.
+```
+
+Indeed `l` is a p-unit and the formula follows by substitution or §7. A reduced word from the center can only pay while centered or at this **first** exit, since the next and every subsequent state has a valuation at least 2. At the center payment requires `q=r=t=1`; at exit it requires `q=r=l=1`. In each case this follows by (8) since all roots must be 1. This proves necessity of (11).
+
+Conversely suppose `d>0`. Decrease `qr` as in [RAW §14](../z112/RAW.md) with `p t` in place of p and `F t` in place of F. The stopping estimate uses no primality: at the stop `1/(2aJF t)≤q/r≤2cJF t`, so
+
+```
+        p t/(H q r) ≥ 2−1/(2HJ(F t)²).
+```
+
+If `qr≥2` then `0<d≤1/(J(F t)²)`, forcing `J=F=t=d=1`, impossible since `4H−p≡3 (4)`. Thus `q=r=1`, and `l=d`. Either choice of (11) now gives the indicated payment. This proves sufficiency and the formula. ∎
+
+**Application to the three doubled tests.** In §1 take `u,v,pF` as share numerators; here `t=1` in (10), and the *entire* center is just the original alternating walk, with no different unweighted launches anywhere else in the full orbit. No Type I escape is available. For §8 write `U=A s²,V=B n²,X=ABJsn`, by the same valuation rule as §1, and G for the quotient of `U+pV` by the displayed modulus. G is prime to `pUV`. In both tests `T=4XG`, step 1 holds and the share numerators are primitive:
+
+* At `4X−1` use `(U,G,pV)`, already centered. Then `H=A G J, t=n` in (10).
+* At `4X−p` use `(U,pV,pG)`. The first pivot gives `(V,G,p A t²)` with `t=(4B J G n−s)/p=(B n²+G)/(A s)`, integral by the two expressions. If `p|t` reject as above; otherwise `H=B G J` in (10).
+
+Consequently the weighted price can be tested directly, with no search over pivot words. The missing supply is a **center** passing (11), not positivity or growth of either original weighted H.
+
+**Stronger obstruction for §8.** No pivot orbit through a nonintegral `ℤ[1/p]³` triple can contain **even a failed** unweighted launch. Indeed, with two zero exponents in §7 such a triple cannot be reached from a center by the valuation argument. With one zero the exponent s there is at least 2. By (8) the common p-free part of `T²/(u₁u₂u₃)` is then `4 K J>4p²`. But at an unweighted launch it is `16acJ²F`. At the minimum (1) use `k≥3`, `kF≤ac(qr)²+1`, and `ac≥2` to obtain
+
+```
+           16acJ²F ≤ 16(x²+acJ²)/3 ≤ 8x² ≤ 32p²/9.
+```
+
+This proves the exclusion independently of the size of the original grade.
+
+**Check (supporting only).** Compare the price with the complete real normal form of z82 §1 against *all* integral triples at each of `5,13,17,29,37,97,193,241,2521,3361`. Use all three doubled tests at `X<p`, their indicated one- and two-pivot images in the script, and for `p≤37` all sorted primitive share triples with largest numerator `≤74`. No disagreement; e.g. 1813 comparisons including 154 positive at 3361, counting repetitions. Replay:
+
+```
+(ulimit -v 800000; timeout 60 uv run --offline --no-project python -B scripts/z113_hsupply_pivots.py)
+```
+
+The criterion is specific to the stated prime inputs and numerator, not a local-global implication. It prescribes neither a restricted line nor a way to force an acceptable center. The screens of §§4 and 8 still apply.
