@@ -1,6 +1,6 @@
 # z113 HSUPPLY — live cross-lab hostile review (RHSUPPLY, Claude Opus)
 
-Status: IN PROGRESS (live); last author pin reviewed `5f53a2e56`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
+Status: IN PROGRESS (live); last author pin reviewed `936cd8318`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
 Reviewer scratch (scripts, replays): `.pi/side-agents/campaign-z113/RHSUPPLY-scratch/` in the main checkout.
 Labels below: "reviewer" marks RHSUPPLY-originated math or computation (unverified by the author unless stated).
 
@@ -21,6 +21,7 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
 | `7f1815619ee1ab5a338e9ffdba684e157a2eae1b` | §9: on the §8 orbit (m=4, prime q, `p^i>20B²`) the only points with a denominator variable of height ≤B are the seed (slot J) and its C-pivot (slot pJ/q); all pair ratios have height ≥C/2. Hence a final free resplit pays iff ES has a solution containing `J=(p+q)/4` — the original Type II test at window q; fails at 3361, q=31 | **ACCEPT**, PROVED elementary, METHOD-CX |
 | `687090b22cd48644709b0bc2803b8055efe3e3cc` | fixes to §§7–9 applied; §10: for any positive rational triple of 4/p (p≡1 (4)), its full pivot orbit contains an integral triple iff (1) `T²/(16u₁u₂u₃)∈ℤ[1/p]`, (2) the p-adic share valuations centre to (0,0,1) by unit pivots, (3) the centre (10) has `d=4H−pt>0` and (`t=1` or `d=1`); also no nonintegral ℤ[1/p]³ orbit contains even a failed unweighted launch | **ACCEPT**, PROVED elementary; METHOD-CX (exhaustive negative for the pivot route) |
 | `5f53a2e56234d1a88ca3933dfb78205202dffc5a` | §11: for p≡1 (4) with every prime factor of (p+1)/2 ≡1 (4) (else ES by the classical (p+1)-family), Dirichlet-chosen q and unbounded odd i such that the §8 supply orbit shares no slot and no ray with any paid orbit, even allowing one free slot/ray resplit between arbitrary pivot words; explicit 2521, q=199, i≡99 mod 198 | **ACCEPT-WITH-MINOR-FIXES** (state the thin hypothesis set precisely), PROVED rel. Dirichlet, METHOD-CX |
+| `936cd8318718c119582306b8883d15f0a51ede55` | §11 thin-set fix applied; §12: at p=57241≡121 (840), a §10 centre with the smallest odd failed pair (t,d)=(5,3), `(a,c,J,F)=(2,43,832,3)`, cannot reach a paid orbit with one free slot/ray resplit between arbitrary pivot words | **ACCEPT**, METHOD-CX (elementary + CERTIFIED finite input, independently re-enumerated) |
 
 ### dc073158b — hostile derivation
 * **§1 (D-formulation, p-unit).** `D=x²F²/(uv)=HJF²`, `yz=Dx²`, `y+z=D(4x−p)`, `H=gcd(x,D)`: checked. `p|x` with D integral
@@ -120,6 +121,13 @@ ordinary Type II solutions `(a,c,J,F)`, `4acJ−p=(a+c)/F`, at `x=H`; the invari
   `(p+1)/2=13·97`; sanity BFS depth 4 (46 supply vs 414 paid nodes): no common slot or ray (`s11.py`).
 * Fix: the hypothesis set is infinite but of relative density 0; it is exactly the complement of the classical
   `(p+1)`-family — state it so, not "each p≡1 (4)".
+
+### 936cd8318 — §12
+* Hand-checked the centre/exit identities, the 3-adic and 701-adic slot separations (the latter directly from (8): with
+  `701|R_j` the other two shares are ≡ negatives mod 701, but their ratio has the invariant squareclass
+  `p^{Δe}a_i/a_k`, and `−86`, `−6p` are nonresidues mod 701) and the label-squareclass ray exclusion.
+* Author snippet replays; independent reviewer enumeration (`s12b.py`): 66 sorted triples, exit triple and its v₂ (6,7,7),
+  the unique triple with v₂≥6 is `Y=(14528,954762,1748849012544)` with v₂ (6,1,6).
 
 ## Lead inventory (tracked from `.leads`, reviewer status)
 * 15:18 KEEP D-formulation/Baker → §§1,5 (accepted). 15:18 KEEP §12↔§14 fusion → §2 (accepted as dictionary only).
