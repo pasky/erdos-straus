@@ -6,13 +6,14 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:16 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
 |---|---|---|---|
 | 19:24 | `c78efb3b7a8298b018b798e6e34fdcb0736671ea` | §§1–4: q-Burau/positive-word selector, H-cost dictionary, Raney transducer + Farey split, global tests (degree, first-return pressure, descents) | **ACCEPT-WITH-FIXES** (§6.1); fixes 1–3 applied in pin 2 |
-| 19:49 | `a6279bd327030a1247eb03acbffea8b15a553c95` | §§5–7: theta-quotient winding ν on Θ=Γ(2)∩Γ₀(p) (primitive, (−1)^ν=χ), Type II ⟺ ν=1 on paired positive cone, signed three-run sign forcing, nilpotent-quotient positivity at ν=1 (true even at 4545) | **ACCEPT-WITH-FIXES** (§6.2) |
+| 19:49 | `a6279bd327030a1247eb03acbffea8b15a553c95` | §§5–7: theta-quotient winding ν on Θ=Γ(2)∩Γ₀(p) (primitive, (−1)^ν=χ), Type II ⟺ ν=1 on paired positive cone, signed three-run sign forcing, nilpotent-quotient positivity at ν=1 (true even at 4545) | **ACCEPT-WITH-FIXES** (§6.2); fixes 1, 3 applied in pin 3, fix 2 partly (narrowed scope accepted) |
+| 20:06 | `ca3cb6c871ae405c2890870ee06118e87ec43423` | §§8–9: acyclic Farey overlay ⇒ paired-positive based loops with ν-semigroup of gcd 1 at every prime p≡1 (4), odd ν ≪ p log²p; depth/contact dictionary; 4545 min odd ν = 3 | **ACCEPT-WITH-FIXES** (§6.3) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -137,3 +138,48 @@ Type II is empty. Triage NULL, STATUS delta none.
 4. *F-screens.* F1 (χ trivial at m², and 625 has 0 tuples) and F3 (4545: 0 Type II, χ≠1) are used correctly — Thm 7.1 is
    explicitly self-falsified as a forcing step at 4545. F2: 8|M family empty at 11,17,131,241 (both engines). Good.
 **Verdict pin 2: ACCEPT-WITH-FIXES** (no mathematical error found; fix 1 wording, fix 2 promote the scoped barrier, fix 3 cite).
+
+### 6.3 Pin 3 — `ca3cb6c87` (notes §§8–9; theta script/data extended)
+**Claim.** Thm 8.1 (PROVED, internal): at every prime p≡1 (4) the based paired-positive returns (actual free-group
+positivity of f and of (g)⁻¹, not a quotient) have ν-values generating a numerical semigroup of gcd 1, with an odd value
+≪ p log²p. Type II ⟺ 1 ∈ ν(C) (Thm 6.1), i.e. ⟺ the numerical semigroup ν(C) is all of ℕ≥1. §9: even-digit contact
+dictionary; at 4545 the minimal odd positive period is exactly 3.
+
+**Proof audit (read step by step; my own re-derivations marked).**
+* *Potential (8) monotonicity.* Re-derived [REISEN]: with v = γx+δy (γδ<0), w = αx+βy (α,β>0), replacing x by x+y gives
+  |det(v,x+y)| = |det(v,x)|+|det(v,y)| and |det(w,x+y)| = ||det(w,x)|−|det(w,y)||. The colour bookkeeping is the crux and
+  it checks: between consecutive slits, if exactly one endpoint changes, the changed one is the colour-0/∞ endpoint
+  (replacing the colour-1 endpoint produces a non-slit 0–∞ edge). For f-slits that endpoint is the SOURCE (numerator of P
+  increases); for the REVERSED g-slits it is the TARGET (denominator decreases). So both travels increase P — this is
+  exactly why the g orientation must be reversed. The both-change case is as stated. Primitive-column scaling
+  det(s,(r,ps₀)) = det(Ds,(r,s₀)) ✓.
+  *Independent numerical check* (`potential.py`, exact Fractions, Farey edges to denominator 30, geodesic crossings ordered
+  by real part): p=13: 200 private f-slits (836 crossings) + 200 private g-slits (54 crossings); p=17: 250 + 250 (1156 + 69
+  crossings): P strictly increasing in every case; no common slit is ever crossed by a private one.
+* *Acyclic ⇒ dual strongly connected.* The sink-union argument is correct: ∂∂U=0 forces zero net frontier endpoints on
+  each boundary circle; all private arrows at circle 1 are outgoing and at circle 2 incoming, so the frontier avoids both
+  circles, is a consistently oriented interior cycle balanced at crossings, hence contains a directed primal cycle. ✓
+* *Generation and ν(π₁Z)=ℤ.* Directed returns of a strongly connected digraph generate π₁ of its underlying graph ✓;
+  dual graph surjects on π₁(Z) (regions are convex disks) ✓. ν(Θ) = ν(π₁Z) + Σ ℤ·ν(peripherals in the two trees); this
+  needs the peripheral values, which **now carry weight** (they were unused in pin 2). Replayed [REISEN] by formula (5)
+  (validated numerically in §6.2) on the Θ-stabilisers of the six cusps F0, F∞, F1, G0, G∞, G1 at p=13, 17, 29, 41:
+  ν = 0, 0, +(p−1)/2, 0, 0, −(p−1)/2 (widths 2p,2p,2p,2,2,2) (`cusps.py`). So each boundary circle carries ∓(p−1)/2 ∈ ν(π₁Z)
+  and ν(π₁Z)=ℤ ✓.
+* *Returns lie in C.* First/last letters forced because both base B-slits ([1,∞],[∞,−1]) are common (D-images [p,∞],
+  [−p,∞] are Farey slits) ✓; pure powers impossible: f=A^k needs p|k and then g=A^{k/p}, not an inverse-letter word ✓.
+* *Size bound.* Σ_{j<p} τ(j)τ(p−j) ≪ p log²p (Ingham) ✓; reduction of crossing orbits to ad+bc=p accepted on reading.
+* *Contacts.* All 15 `contact` lines (the 14 (★)-zero primes with ν=1 and 4545 with ν=3) re-verified with my own fast
+  Dedekind-sum Φ and Euclid exponent sum (`chkcontacts.py`): det 1, Θ-membership, ν as claimed, Jacobi −1. Author replay
+  byte-identical.
+
+**Hostile findings / fixes.**
+1. State in Thm 8.1's proof that it uses Thm 5.1's cusp orders (0 over 0,∞; ±(p−1)/2 over 1) — now load-bearing.
+2. Make the reformulation explicit: Type II ⟺ the numerical semigroup ν(C) equals ℕ≥1; Thm 8.1 gives only "gcd 1 and
+   finite Frobenius number". 4545 (min odd 3) shows the semigroup statement is level-agnostic in kind; what is missing is
+   the **minimum**, a shortest-path/B2 statement. Theorem 8.1 is a genuine structural lemma (positivity is realised, not
+   just in quotients) but does not move B2.
+3. F-screens for Thm 8.1: F1 — at odd squares χ≡1 so ν(Θ)⊂2ℤ and the gcd-1 conclusion FAILS (good: T1-sensitive through
+   primitivity). F3 — at 4545 ν(C) ∋ 3; whether its gcd is 1 is not stated; harmless. F2 — the 8/p family has no ν-
+   characterisation here; not applicable since nothing is forced. Add one line saying so.
+4. Proposed triage: keep NULL for ES; the exportable item is one FRONTIER §6 BARRIER-SCOPED line (see §7 below).
+**Verdict pin 3: ACCEPT-WITH-FIXES** (proof checked; no error found; fixes are statements of dependence and scope).
