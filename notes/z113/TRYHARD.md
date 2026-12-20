@@ -126,6 +126,11 @@ divisor (B2).*  Numerics (`scripts/z113_tryhard_qlines.py 2000000`, `data/z113/t
 * Typical failures of a forced line: N has few prime factors, or all odd prime factors of N lie in a second index-two
   subgroup (e.g. are ≡ 1 mod 4).  Stacking further real characters does not help: reciprocity sees only (ℤ/4ac)^× modulo
   squares, and only through the residue of N itself.
+* One more "coset = class" case (elementary; inline check for all n ≡ 1 (4), n ≡ 2, 4 (7), n < 4·10⁵, 18 215 cases).  At a
+  pivot x = (n + m)/4 the admissible ratios of coprime divisors of x are −1 (Type II), −n and −1/n (Type I).  For m = 7
+  and n ≡ 2, 4 (mod 7) these three exhaust the nonresidues {3, 5, 6}: any prime factor of (n + 7)/4 that is a nonresidue
+  mod 7 gives ES(n).  It is not forced: (n + 7)/4 ≡ 2n is a residue mod 7; and at a pivot where a nonresidue factor *is*
+  forced ((m/n) = −1, m prime) the targets −n, −1/n are residues mod m, leaving the single target −1.
 * F2: the argument never uses the numerator; with 8 in place of 4 it "proves" 8/131 and 8/241.
 
 Prior campaign form: FRONTIER §4 item 9 ("class, not parity"), `CLASS_FORCING`, (J)106 (least-nonresidue roots).
