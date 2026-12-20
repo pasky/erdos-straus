@@ -361,7 +361,9 @@ certificate f, with r and the line it lands on:
 | 87481 | 29 | 20 | 31 | 1 | (1, 2822, 32) | (i) | 1/22576 + 1/699848 + 1/1974971056 |
 
 Each of the fourteen (★)-zero primes ≤ 10¹⁰ has a J⁺ certificate; the least f is ≤ 111 except at 1 726 201 (f = 593,
-line (iii)).  The counts are small at the classical traps (3 at 2521, 4 at 3361): nothing is forced.
+line (iii)).  The counts are small at the classical traps (3 at 2521, 4 at 3361): nothing is forced.  The three lines carry
+only part of the solution set: 5 of the 6 solutions of 4/193, 2 of the 9 of 4/2521, 4 of the 15 of 4/3361 (inline check
+against the brute-force list; at primes the triples from (i), (ii) are Type II and those from (iii) Type I).
 
 *Sign statistics (EVIDENCE).*  For the 1272 primes n ≡ 1 (4) in [10⁵, 1.3·10⁵] the even-letter points of S(n) carry the
 sign −1 at 41 843 points and +1 at 23 539; restricted to the 305 primes n ≡ 1 (24): 7935 against 6307 (about 26 ES
