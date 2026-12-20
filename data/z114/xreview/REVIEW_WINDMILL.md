@@ -48,3 +48,8 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
   48/101 primes p≡1 (8) < 3000. Hence the polarized reflection w→−w (Fix = exactly Type II) cannot be half of a
   two-involution argument with a known odd fixed-point count on any X whose w=0 slice is all of Type II (bijective
   normalization); only a reflection-stable odd sub-selection could, which is Z62 P0 again.
+* **R6 (reviewer, PROVED-elementary objection).** Lateral pencil p+4D=kf+4w² (D=Ga², f=4Lc−1) checked. In the k–D
+  incidence graph, w↦−w maps each edge to a parallel edge between the same vertices, so it acts trivially on vertices and
+  components; deg(k) ≡ #{w=0 flags at k} (mod 2) and handshake is tautological. GRH bounded-radius connectivity is a
+  reachability statement ((J)82 pattern) and cannot force w=0 without an independent degree-parity evaluation (B2).
+  Any write-up of the linkage must be labelled rel. Lean-checked, unrefereed GRH.
