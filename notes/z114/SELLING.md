@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: With any primitive plane determinant `q<p` supplied by the lattice, **every** replacement of the same plane determinant and ternary determinant p is possible in one cyclic neighbour step of index `≤√q` (§4); this gives a forward price rule (§5), and for many auxiliary q one can force price `≪(log p)^(39/40)` at every sufficiently large `p≡1 (8)` (§3).
-Label: PROVED for the move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §3 PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2) and the standard explicit formula, PNT and elementary Fourier inputs. Computations EVIDENCE, coverage §§2,5.
-Scope: The move controls heights but does **not** guarantee universal descent. The rule finds a strict drop from every nonterminal class at four tested primes and the four named z113 traps. §3 improves on the immediate binary seed's `O(log²p)` bound under the same hypothesis; not a bound for an existing STATUS quantity. No proof of price ≤2 in general or of ES. No priority claim.
-Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3; fixes incorporated).
-Triage: NULL
+Result: Any two lattices of the genus **sharing** a primitive plane determinant `q<p` are cyclic neighbours of index `≤√q` under a suitable identification. From designated binary seeds this forces a strict drop to price `≪(log p)^(39/40)` at every sufficiently large `p≡1 (8)`; but reaching price ≤2 from the polylogarithmic prime-plane starts of §6 can require total index `p^(1/2−o(1))`, the exponent of unrestricted reachability.
+Label: PROVED for the plane move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §§3–4 seed result PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2), the standard explicit formula, PNT and elementary Fourier inputs. §§6–9 PROVED rel. classical lattice inputs (§6), Brun–Titchmarsh and Siegel–Walfisz (§9). Computations EVIDENCE, coverage §§2,5.
+Scope: Not universal descent; the strict-step theorem uses a chosen family of inputs. §5 drops from every nonterminal class at four tested primes and the four named z113 traps, but shuffled labels also dropped at 102001: reachability evidence only. §6 lower bound: positive proportion of primes, **only** starts with a prime plane in a prescribed dyadic-scale interval, product of indices, no restriction on intermediates. No proof of price ≤2 in general or of ES. No priority claim.
+Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3 and `767b924b1` §§4–5; fixes incorporated); §§6–9 not reviewed yet.
+Triage: BARRIER-SCOPED
 STATUS delta: none
 
 Throughout `p≡1 (8)` is prime, `χ=(·/p)`. A lattice has positive definite **integral Gram** matrix G, `det G=p`, and χ is −1 on the nonzero diagonal entries of `adj G` modulo p. This is well-defined: the adjugate has rank one mod p and the nonzero diagonal values all differ by square factors. Call such a value negative. The lattice condition is the variable determinant, negative genus of [CONSTRUCTIVE_ES](../../CONSTRUCTIVE_ES.md), not a fixed theta proxy. For odd primes away from p the lattices are unimodular with the same determinant; at p the nonsingular binary part has nonsquare determinant; the dyadic type follows by reciprocity and classification of odd unimodular 2-adic forms (equivalently the isotropic type in [ORDER](../z111/ORDER.md) §2). No genus-to-class transfer theorem will be used.
@@ -161,7 +161,7 @@ Given a nonterminal lattice take all primitive n with `q=nᵀ(adj G)n<p`, in inc
 |102001|6434 / 6434|21717|1942|
 |712321|1 / 1|53039|34|
 
-**Explicit upgrades of the board traps.** Rows from `data/z114/selling/planes.txt` and `lifts.txt`. Each lift in the latter lists the three numerator columns in the src basis, divided by z. Their target is the **marked** Gram `(a,b,k,f′₁,f′₂,c′)` of the first file; `dst` is its reduced key. These files supply an explicit forward move for all three price-3 patterns on the census (53 lifts including the additional class), not just an index bound.
+**Explicit upgrades of the board traps.** Rows from `data/z114/selling/planes.txt` and `lifts.txt`. Each lift in the latter lists the three numerator columns in the src basis, divided by z. Their target is the **marked** Gram `(a,b,k,f′₁,f′₂,c′)` of the first file; `dst` is its reduced key. These files supply an explicit forward move for all three price-3 patterns on the census (53 lifts including the additional class), not just an index bound. RSELLING independently checked all 53 for Gram, determinant, sign, canonical target, strict drop, Smith form `(1,z,z²)` and `z²≤q`.
 
 |p|source|n|q|z|reduced target|
 |---:|---|---|---:|---:|---|
@@ -173,6 +173,113 @@ Given a nonterminal lattice take all primitive n with `q=nᵀ(adj G)n<p`, in inc
 The restriction `q<p` does not permit an arbitrary target: e.g. at 66529, `39:9,84,104;35,3,1` and `2:3,55,406;0,1,1` have disjoint primitive plane supports below p (433 and 459 values, full box in the Python replay). Still, many different q are available: a successful finite rule may just be finding existing price-2 classes by a broad search. This census is evidence of **reachability only**. In a separate live null check at 102001, RSELLING reported that all five random reassignments of the price labels also gave a drop from every nonterminal class. A proof must supply the **drop**, not merely justify the index bound. In particular if a plane is to become the first two nodes of a path, its `q=at−1` must divide `pa+1`: this is the moving class test, not a local genus fact.
 
 **Another attempted contraction (elementary).** I also tried to preserve an adjugate edge 1 and lower a root. Write `a d=q r²+1, q c=p+d`, with q negative. Then `q(ac−r²)=ap+1`; `r=1` pays. Choose `k r=1+a v` with `0≤v<r`, and `b=(q+k²)/a`. The Gram with diagonal `a,b,c` and upper entries `k,r,v` has determinant p, with `q(bc−v²)=bp+((d+v)/r)²`. If `d<r` this gives `v=r−d` by reduction modulo r. But it fixes q and c, hence d: the purported descent just reduces r modulo d. Reaching 1 by that rule already requires `d∣q+1` in the input, exactly the boundary condition that pays by the path with letters `d,(q+1)/d,c` (RSELLING also flagged the invariance). A real move needs to change the plane data; §4 does allow that but §5 has no universal supply theorem.
+
+## 6. What index would suffice? The square-root scale
+
+The aim here is to choose how far to jump **after** §4. The answer for the designated starts is that in the worst case the index must be as large in exponent as for arbitrary reachability. This is not inferred from a random model.
+
+**Theorem.** Fix `C₀>0`, `0<ε<1/2`. For all sufficiently large P set `Q=C₀ log²P`. There are `≫P/log P` primes `P<p≤2P`, `p≡1 (840)`, with both properties:
+
+1. A negative lattice of price ≤2 exists (we can require `p≡−1 (11)`).
+2. From **every** lattice having a primitive plane of **prime** determinant `q∈[Q,3Q]`, every chain to **any** price ≤2 in this genus has product of indices `>p^(1/2−ε)`. For a step use the index of the common intersection in either lattice after any rational isometric identification. The assertion includes composite indices, plateaus, increasing steps and ℓ-neighbour chains.
+
+At large C₀ the interval includes the §3–4 primes for this p, with plenty of starts relative to those inputs; the lower bound itself needs no GRH. There is no finite onset here (Siegel–Walfisz); small examples in §5 are not tests of the asymptotic. No obstruction is asserted for general starts, for price-unrelated exits, or for longer chains.
+
+**Upper comparison (classical).** Any two specified classes in the genus can be placed as cyclic neighbours of index `<2√p`. Here are details so the comparison concerns exactly the cost above. By Hasse–Minkowski use a common rational quadratic space. Take their even Clifford orders Λ and Λ′ in its quaternion algebra. The reduced norm Gram on Λ is `⟨1⟩⊕adj G`: use the scalar and the three cyclic blades `e_i e_j−(e_i,e_j)` (see [CONSTRUCTIVE_ES](../../CONSTRUCTIVE_ES.md) §2). The orders are conjugate locally: an integral isometry induces an algebra automorphism, inner by Skolem–Noether. Write `Λ′_ℓ=h_ℓ Λ_ℓ h_ℓ⁻¹` with `h_ℓ=1` almost everywhere. On the full lattice with localizations `h_ℓ Λ_ℓ` (ordinary lattice patching), use reduced norm divided by the positive rational d having the valuations of the local reduced norms of `h_ℓ`. Locally this is a unit multiple of the original Gram, hence integral of determinant p² globally. Minkowski's four-dimensional ball gives a nonzero x with normalized norm `m<2√p` (the ball at equality has volume `2π²p>16p`). Then `m x Λ x⁻¹⊂Λ′`: write x locally as `h_ℓ y` with y in the order and `m/nrd(y)` a local unit, and use closure under quaternion conjugation. Restrict to trace zero, then dualize and scale the metric by p to return to the original lattices. The resulting inclusion in one direction after multiplying by m implies cyclic index dividing m by the elementary-divisor symmetry of §4 away from p, and at p the lattices agree since `m<p` and determinants agree. This comparison does **not** construct a terminal if it is not already supplied.
+
+**Reduction for the lower bound.** Carry the starting rational plane through the identifications, taking its primitive section in each lattice. At a step of index z the intersection indices for these sections both divide z, by injection into the corresponding quotients. Thus after any number of steps its determinant has the form `q w²`, with w a positive rational whose numerator in lowest terms divides the product of indices. Integrality and squarefreeness of q force w integral. So, writing
+
+    R = P^(1−ε),
+
+a chain of cost at most `p^(1/2−ε)` would make the adjugate of a terminal primitively represent `N=q w²≤R`, for large P. We will exclude this for all q in the interval simultaneously. For primal G use one of the price ≤2 bases of §1, i.e. a path or a split binary frame. In either case `G` has bounded off-diagonal entries and the product of the three diagonals is `≍P`: in the path case the ratio of p to that product is `1−1/(at)−1/(bt)≥1/4` by positivity and `t≥2`. Consequently G is uniformly comparable with its diagonal as quadratic forms (normalize the diagonal and use the determinant and trace).
+
+## 7. Counting tilted terminal planes
+
+**Lemma.** For fixed prime `q∈[Q,3Q]`, among the primes in §6, those where `adj G` of some terminal primitively represents such N by a vector with **at least two nonzero coordinates** number at most
+
+    P^o(1) (√(P R) + R).
+
+Here and through §8, count frames as an upper bound for primes; `P^o(1)` may absorb logs, powers of q and divisor bounds on polynomial-size integers. Separate the bounded choices of off-diagonals and use dyadic ranges `a_i≍α_i²` for the three diagonal entries, `α₁α₂α₃≍√P` and `α_i≥1`. Write `η=√(R/P)`. The primitive vector n satisfies `|n_i|≪α_i η` by Cauchy. We are counting possible **obstructions to a small-index lower bound** on a population of primes; this is not an average used to infer ES at a prescribed prime.
+
+**Two coordinates.** Set `n=(0,y,z)` after permutation and write `a,b,c` for the diagonal, `r,s,t` for entries 12,13,23. Then
+
+    N = a(c y²+b z²−2t y z) − (s y−r z)².
+
+For fixed `y,z,w` this leaves only divisor-many a and then `≪1+min(α₂²/y²,α₃²/z²)` pairs b,c by coprimality. Bound the minimum by `α₂ α₃/|yz|`, sum, and use `w≤√R` to get `≪P^o(1) √(P R)`.
+
+**Three coordinates.** Put `M=|n₁ n₂ n₃|>0`. Take an integral basis matrix B of `ker n`, with two columns, and write its three rows as vectors `r_iᵀ`. Thus the signed minors are `±n_i`. Gauss-reduce the columns in the diagonal metric `diag(α_i²)`; write X,Y for their lengths in increasing order. Then
+
+    1 ≤ X ≤ Y,    XY ≍ (α₁α₂α₃) (Σ n_i²/α_i²)^(1/2) ≪ √R.
+
+This follows from the area formula and the lower bound on the reduced angle. Let `U=Bᵀ G B`, of determinant N. Its entries are primitive: if a prime divided all of them, completing B to a basis would show that prime divides p, impossible since `N<p`. Thus its discriminant group is cyclic of order `q w²` and the subgroup of order w is isotropic for the bilinear pairing modulo 1 (a multiple `q w` of a generator has integral pairing with itself). Adjoining it gives an integral binary overlattice V of determinant q. Use any Gauss-reduced basis of V. There are `q^O(1)` such Gram matrices, with entries `O(q)` and least eigenvalue bounded below. Hence
+
+    U=Tᵀ V T
+
+for an integral two-by-two T with column lengths `O(X), O(Y)` in ordinary coordinates. In counting T we recover the diagonal of G uniquely, since its variable part in U is
+
+    Σ a_i r_i r_iᵀ,
+
+and the three symmetric matrices are independent (evaluate on perpendiculars to each pair of rows). We claim the following first bound on the count per n:
+
+    ≪ P^o(1) (Y² + R/M).                                         (3)
+
+**Collision proof of (3).** Let Λ now denote the sublattice of integral symmetric matrices generated by the three `r_i r_iᵀ`. U belongs to a fixed translate of Λ. Completing the square in V gives
+
+    V₁₁ U = u uᵀ + q v vᵀ,
+
+where `uᵀ=V₁₁ T₁*+V₁₂ T₂*`, `vᵀ=T₂*` in row notation. Relax to two arbitrary integral vectors in a box of sides `O(qX),O(qY)`, keeping only membership of this sum in the resulting translate of Λ. Character orthogonality on the finite quotient followed by Cauchy bounds the count by the geometric mean of the collision counts
+
+    #{u,u′ : j(uuᵀ−u′u′ᵀ)∈Λ},             j=1,q.
+
+For `x=u+u′, y=u−u′` any collision has `j(xyᵀ+yxᵀ)∈Λ`. At each prime power exactly dividing M choose i with `n_i` a unit by primitivity, and denote the other indices by l,m. Evaluate on `r_l^⊥,r_m^⊥`: every element of Λ gives a multiple of `n_l n_m` and the two perpendiculars form a local basis since their determinant is `±n_i`. The resulting bilinear constraint has invertible matrix before multiplication by j (the middle matrix exchanges the two axes). Combining gives
+
+    xᵀ C y ≡ 0 mod D,         D=M/gcd(M,j),    C invertible mod D.
+
+In a symmetric integer box of radii `U₀≤V₀`, both ≥1, area scale `S=U₀ V₀`, the number of such pairs is `≪P^o(1)(V₀²+S²/D)`. To see this, recall that primitive vectors in a convex symmetric planar box or disk and in a lattice of covolume m number `O(1+area/m)` if primitive also in this lattice: consecutive rays give disjoint triangles of area ≥m/2, with at most two vectors in a collinear set. This applies also to plane sections in higher space. If neither vector lies on an axis, extract contents `d,e≤U₀`, say `d≤e`. There are `O(S/e²)` choices for the second primitive part. The first is cut by a linear congruence of index `D/gcd(D,de)` since the second part is primitive. Its count is `O(1+S gcd(D,de)/(D d²))`. Sum using `gcd(D,de)≤gcd(D,d)gcd(D,e)` and `Σ_{d≤V₀}gcd(D,d)/d≪τ(D)log(2V₀)`. If only the second is on an axis, there are `O(1)` choices per `e≤V₀` and the same bound on the first; use `Σ_{e≤V₀}gcd(D,e)≤V₀ τ(D)`. Both on axes or a zero vector costs `O(V₀²)`. This proves the box bound and (3).
+
+**Summing (3).** The `R/M` term costs `≪R log³P`. For `Y²` separate dyads `X≍H`, so `Y²≪R/H²`, and write x for the first, shortest column of B. For fixed primitive x there are
+
+    ≪ 1 + R/(√P H)
+
+possible primitive n: the plane `n·x=0` has lattice covolume the Euclidean length of x. After scaling n-coordinates by `1/(α_i η)`, the covolume is `≍ H/(η²√P)` by the area formula, and the region lies in a bounded disk. If x has three nonzero coordinates there are `O(H³/√P)` choices for it, giving `O(H²)` choices of n in all since `H≪R^(1/4)` and `R≤P`. It cannot have just one since every `n_i≠0`. If it has just two, say the first two, there are `O(H²/(α₁α₂))` choices. The same `O(H²)` conclusion follows for `α₃≤H`. The exceptional aspect ratio `α₃>H` needs a different count.
+
+## 8. The short two-coordinate column
+
+Continue with `x₃=0, α₃>H`. Here the Y² error in (3) could be too large. Put
+
+    g=gcd(n₁,n₂)>0,    x=±(n₂,−n₁,0)/g,     L=α₁α₂/H.
+
+The second basis column has third entry `±g` by the minors. We have `L≫1`, `g≪L η` by the bounds on n and the fact `max(α₁|x₁|,α₂|x₂|)≍H`. We show that for each n the number of frames is
+
+    ≪ P^o(1) (α₁α₂)² (1 + √R/(H² g)).                          (4)
+
+Fix V and the first column h of T. `V[h]=U₁₁≍H²`. This fixes a linear combination of `a₁,a₂` with coprime coefficients `x₁²,x₂²`; hence `O(1+min(α₁²/x₂²,α₂²/x₁²))=O(L²)` choices. Neither `U₁₂` nor `U₂₂ mod g²` then depends on `a₃`. Write `h=d h₀` with primitive `h₀`, `j=gcd` of the entries of `V h₀`, so `j∣q` by the adjugate. For the other column w of T the equation `hᵀ V w=U₁₂` restricts w, if soluble, to an affine line with step `K V h₀/j` (K as in §4). The length of parameter interval allowed by `|w|≪Y` is `≪q^O(1) Y d/H`, since `|h|≫H/√q`. The second condition `V[w]≡U₂₂ mod g²` is quadratic with leading coefficient `F=q V[h₀]/j²`.
+
+In any interval of length J this congruence has
+
+    ≪ P^o(1) (1 + J √gcd(F,g²)/g)
+
+solutions. Indeed work prime power by prime power. Remove the common content of all coefficients and the modulus (at most `gcd(F,g²)`). With unit leading coefficient complete the square: square roots modulo `ℓ^e` occupy at most four progressions of spacing at least `ℓ^(e/2)` by valuations and the unit-root bound, also at 2 using `(2Ft+B)²` modulo the extra factor 4 with the reduced coefficients. With nonunit leading coefficient a unit linear coefficient gives a unique lift, and otherwise a primitive constant gives no root. Combine by CRT.
+
+The needed loss averages away:
+
+    Σ_h d √gcd(F,g²) ≪ P^o(1) H².                              (5)
+
+Here `gcd(F,g²)≤q gcd(V[h₀],g²)`. For fixed d and `e∣g²` the primitive `h₀` of length `≪H/d` with `e∣V[h₀]` number `≪P^o(1)(1+H²/(d² e))`. In fact they lie on `P^o(1)` projective lines mod e, each an index-e congruence to which the primitive planar bound applies. To check the line count, use the two charts of a primitive pair at each prime power. Off `2q` the binary norm has simple projective roots by its determinant. At q the diagonalized form has valuations `0,1`, so no primitive root lifts to `q²`. At 2 if V is odd diagonalize with a unit pivot and use the unit square-root bound; if even divide the polynomial by 2, its middle coefficient is odd, and simple roots in the charts lift with at most one extra binary digit. This proves the claimed bound. Only `e≪q H²/d²` can occur since the norm is positive. Multiplying by `√e`, summing over divisors and then weighting by d and summing `d≪H` proves (5).
+
+Thus the line count summed over h and the `O(L²)` choices for `a₁,a₂` costs at most `P^o(1) L² H² (1+Y/(H g))`, giving (4). Finally there are `O(H²/(α₁α₂))` possible x, `O(√R/(α₁α₂))` possible `n₃`, and each g gives at most two remaining pairs of coordinates. Sum (4) up to `g≪Lη`. Its first term costs `≪P^o(1) R H/α₃`, and the second `≪P^o(1) R`. This completes the lemma for all aspect ratios. ∎
+
+## 9. Avoiding the one-coordinate events
+
+It remains to exclude principal cofactors on a positive proportion of primes. Here n is a signed coordinate vector. If `N=q w²` is one of the principal cofactors, p lies in one of `O(τ(N)+τ(N+1)+1)` classes mod N: in a path either `ab=N`, giving `p≡−a−b`, or `at−1=N`, giving `p≡−a` (or its reversal); in a split frame either `N=p` (impossible) or `p≡−j²` for link `j=1,2`. Only unit classes need be retained since `p>N`.
+
+**Mass.** The sum over primes `q∈[Q,3Q]`, `w≥1`, `N≤R` of this bound divided by `φ(N)` is bounded absolutely, with the part `w>W` tending to zero as W tends to infinity uniformly in the limsup over P. Indeed `φ(qw²)≥(q−1)w φ(w)` and `τ(qw²)≤2τ(w²)`. For `w≤Q^(1/4)` sum `τ(q w²+1)` by divisors up to `√(3Q w²+1)≪Q^(3/4)`: each divisor l gives one reduced progression for q, or none. Brun–Titchmarsh and `Σ_{l≤T}1/φ(l)≪log(2T)` give `O(Q)` in total, uniformly in w. Now `Σ(1+τ(w²))/(w φ(w))` converges. Above `Q^(1/4)` use the elementary bound `N^(−1+1/20)` up to a constant for the entire weight; the sum is `o(1)`.
+
+**Positive avoidance.** Work inside the single progression `p≡1 (840), p≡−1 (11)` of fixed modulus m. First keep `w≤W` for a fixed W. Sample uniform unit residues consistent with this progression, at all required moduli. Condition on the digits modulo `m·lcm(1,…,W)²`. For Q large, the remaining events are independent by q. Their probabilities `e_q`, each for the union at q, are individually `o_W(1)` by the divisor bound divided by `q−1`; their sum is `O_W(1)` for **every** conditioning by the same Brun–Titchmarsh divisor estimate just used. Its average is bounded independently of W by the mass bound times `φ(m)`. Therefore by Jensen the mean conditional probability of avoiding all these events is bounded below by an absolute positive constant independent of W: use `∏(1−e_q)≥exp(−2Σe_q)`.
+
+Transfer this lower bound, up to a factor two, to primes in the progression in `(P,2P]`. Indeed on each conditioning use an odd-order Bonferroni lower bound; the difference from the independent probability is at most `(Σe_q)^(k+1)/(k+1)!` at order k. Take k sufficiently large depending on W. All resulting terms use moduli at most `m·lcm(1,…,W)² (3Q)^k` and there are at most a fixed power of `log P` of individual residue classes to count. Siegel–Walfisz therefore suffices. For `w>W` a union bound by Brun–Titchmarsh on p costs `O_ε(P/log P)` times the tail mass since `N≤P^(1−ε)`; take W sufficiently large first. The nonprincipal cases of §§7–8, even summed over `O(Q)` primes q, cost `o(P/log P)` by the power saving. This gives the claimed positive proportion. Finally `11∣p+1` supplies the price-one binary frame at all those primes. This proves §6. ∎
+
+**Implication for the search.** The local move of §4 has genuine small-index control on the thin inputs but cannot be iterated at small *total* index to settle the price target. The lower bound allows arbitrary individual controls, even a sequence tailored to p and the input lattice. It is not a no-go for a rule reaching a square-root-scale product, for different starts, or for a different decoder. The argument counting obstructions in §§7–9 does not give a new lower tail for ES.
 
 ## Replay
 
