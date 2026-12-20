@@ -4,13 +4,15 @@ Result: At **any** even delay the four sign factors of a common pair on the posi
 
 Result 2: At every fixed prime `p≡1 (8)` a prime multiplier k can accompany a common product `P≥k^{3/2−ε}`, one **identical** label and two prime-power changes to the other, retaining both full marks and the single-defect residual congruence with a changed exponent matrix; even this P is **provably too small** to contain any common pair at the same k (Proposition 6).
 
-Result 3: A quotient test on a **partial** overlap pays four; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson.
+Result 3: A quotient test on a **partial** overlap pays numerator four only; it can work at the first positive determinant even with both input marks at `8/241`, and there with arbitrarily large prime multipliers subject to Dickson. Its first output test is an HJ certificate, not a way around B2.
 
-Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms.
+Result 4: For an odd prime-power multiplier, equal product square classes and `FG<Q+1` force coincident unordered labels, where F,G are the sum quotients and Q is the least nonresidue; the threshold is sharp at arbitrarily large Q. A unit label permits payment for four even on the first boundary at deep phase.
+
+Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 and MIRROR §§7,11 including the number-field Subspace Theorem; old supplies relative to the prime inputs of HINGE2 §5); CONDITIONAL for C on Dickson as in §5. Result 2 PROVED rel. Siegel–Walfisz, quadratic reciprocity, Bombieri–Vinogradov, linear and upper-bound sieves, Brun–Titchmarsh; see §§6–9. Result 3 PROVED rel. quadratic reciprocity, DEDEKIND_ES §4 and HINGE2 §11, with the §11 infinite example CONDITIONAL on Dickson for five forms. Result 4 PROVED (elementary identity; relative to quadratic reciprocity, CONTACT §11 and DEDEKIND_ES §4 for transfer, ray class prime theorem and Dirichlet for sharpness).
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, but only primes of the four supplied labels, not additional primes of the multiplier or elsewhere. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No impossibility for a new prime supply or for ES.
 
-Review: RCOMMON cross-lab on §§1–9 (live review; scope and bridge wording clarified afterwards); none yet on §§10–11.
+Review: RCOMMON cross-lab on §§1–11 (live review; scope and bridge wording clarified afterwards); none yet on §§12–13.
 
 Triage: BARRIER-SCOPED
 
@@ -311,3 +313,68 @@ Ask for simultaneous primality of `r,s,(r−1)/2,(s−1)/2,k`. The five forms of
 For arbitrarily large solutions, `r,s≡7 mod 8` and `k≡15 mod 32` (the increment of k contains `4·8`), and the residues of `r,s,k` mod p are `192,108,13`, respectively. The first two are squares different from 1. We have `C+1=35k,A+1=104k, A−C=69k`, and `gcd(A,C)=69` since the large primes r,s are distinct. The orders of p at r,s are the distinct odd primes `(r−1)/2,(s−1)/2`. At r require `W=−pk`, at s require `W=−1/(pk)`. Both targets are squares: `k≡1/35 mod r` and `k≡1/104 mod s`, and `(-35/r)=(-104/s)=1`. Indeed `4r≡1 mod 35`, so `(-35/r)=(r/35)=1`; also `s≡11 mod 13` by the affine formula, and `(-104/s)=(-2/s)(s/13)=1` since s is `7 mod 8` and 11 is nonsquare mod 13. Thus both conditions are attainable independently.
 
 At `3,23,5` require `W=1`; `pk≡−1` there by the sum identities and `p+35=276, p+104=345`. At 2 take `W≡1 mod 32`; `pk≡−1 mod 32`. Choose M by CRT, imposing any preassigned divisibility and these small periods, taking r,s so large that their prime periods are coprime to this requirement. This pays at every prime power of `8A,8C`. The labels, sums and multiplier are p-units by their fixed residues. Taking the divisibility through factorials yields the claimed family. This demonstrates that the partial-overlap test need not be confined to small rows. It is built **from** the known payment at 241, not a way to force the test at an arbitrary prime.
+
+## 12. Coincidence from a single square class
+
+Here the input retained from HINGE2 B with even powers is **only** that `ABCD` is a square. Neither `A/C` nor `A/D` individually has to be a rational square. The second input is a bound on the two sum quotients; for instance it suffices to have the exact sums in C, if k is a prime power. Compare the conditional dihedral comparison of DRIFT §12: no rate, closeness, powerful anchors or manuscript hypothesis here, but the square class and the multiplier restriction matter.
+
+**Theorem 8.** Use two opposite primitive rows as in (8) (either orientation as in §10), with the sum, unit and full mark requirements only. Write
+
+    F=(A+B)/k,   G=(C+D)/k,   P=gcd(AB,CD),
+    a=gcd(A,C),   b=gcd(B,D),   u=gcd(A,D),   v=gcd(B,C).
+
+Let Q be the least positive quadratic nonresidue mod p. If `ABCD` is square and k is an odd prime power, then either the unordered labels coincide or
+
+    FG = ab i²+uv j²  for some nonzero integers i,j,
+    FG ≥ ab+uv ≥ max(2√P, Q+1).                                  (18)
+
+In particular `FG<Q+1` forces the common pair. At general k, (18) holds for the unequal case with left side `d²FG` for a unitary divisor `d≤√k` (i.e. `(d,k/d)=1`). Thus if k contains a large prime power `l^e`, the factor `d²` costs at most `(k/l^e)²`. No depth or shape hypothesis for (18).
+
+**Proof.** By primitivity the four gcds are pairwise coprime, `P=abuv`. After dividing out the two gcds in each label, each remaining prime occurs in only one of the four remainders: one row used at most one label at this prime and its common exponent with the other row has been removed. Hence all remainders are squares. Write
+
+    A=a u x²,   B=b v y²,   C=a v z²,   D=b u t².
+
+Modulo k the ratio `u x t/(v y z)` has square `AD/(BC)=1`. All entries are units. Moreover multiplying it by `a x z/(b y t)` gives `A/B=−1`. Thus at each prime power exactly dividing k the ratios are opposite signs. Choose `σ=±1` so the product of prime powers giving the first ratio σ is at least `√k`; denote it by `k/d`. In particular `d=1` for prime-power k. We have
+
+    (A+B)(C+D) = ab (u x t−σ v y z)² + uv (a x z+σ b y t)².
+
+Both parentheses are divisible by `k/d`. A zero gives `AD=BC` or `AC=BD`, hence coincident unordered labels by primitivity. Otherwise division by `(k/d)²` gives the asserted representation. Finally `χ(P)=χ(AB)=−1` by the odd-order mark as in §1, so at least one of `ab,uv` is a nonresidue and is at least Q. This proves (18). ∎
+
+**What this pays.** In the coincidence case either alignment gives both marks on the same pair. Under the phase and shape conditions of CONTACT §11 this suffices at the given h; in particular compact ratios and unbounded dyadic depth suffice. Coincidence **alone** does not remove a shallow phase. At fixed p, if one label is 1, no shape assumption is needed at unbounded dyadic depth: in the coincidence case (3) bounds the labels, so eventually the order of p modulo `hAB` divides M since it divides `2M`. This already yields the ordinary mark.
+
+With **one label 1**, for prime-power k the non-strict `FG≤Q+1` also suffices at unbounded dyadic depth, now for **four**. Indeed in the unequal case (18) forces `{ab,uv}={1,Q}`, so `P=Q`. Once `v₂(M)≥v₂(Q−1)`, W must be positive at Q (its order there as a residue is at most two, and the order of p divides `2M`). Say `B=1`; the other cases just swap rows or coordinates. Then Q divides A, so `kF≡1 mod Q`. The marks give `Q|p+F` in orientation `μ=p` or `Q|pF+1` in the reverse orientation. But `F|Q+1` and `χ(Q)=−1`, giving the same HJ exit as in §10. In fact at this boundary one only needs that the label opposite the Q-divisible label in one row be 1 **modulo Q**, using that row's sum quotient. The proof does not give a numerator-eight exit on the boundary.
+
+**Scope.** The product in (18) is `FG`, not the product of numerator and denominator of the reduced ratio F/G. Even `F=G` need not give a small product. For aligned anchors and even private powers, `u=v=1` and (18) costs at least `P+1`. Theorem 5 has this square-class agreement but pays enormous quotients; HINGE2 C has `F=G=1` but not square-class agreement, and k there need not be a prime power. The barrier to combining the two inputs has not been overcome.
+
+## 13. Sharpness with both actual marks
+
+**Theorem 9 (relative to primes in ray classes and Dirichlet).** For every sufficiently large prime `Q≡7 mod 8` there are arbitrarily large primes k and then arbitrarily large primes p with least nonresidue Q, giving actual rows in Theorem 8 at both h, with
+
+    FG=Q+1,      P=Q,       ABCD square,      {A,B}≠{C,D}.
+
+The delay can have arbitrarily large dyadic valuation at each such fixed p. Neither original pair pays the ordinary mark at k in either orientation, and **no** common pair (1) can use a product dividing P, even changing k, the orientation and the even delay. This proves sharpness of the coincidence threshold, not failure of ES at these primes.
+
+**Choosing k.** Seek
+
+    k=Q x²+y²,    A=Q x²,    B=y²,    C=Q(x−y)²,    D=(Qx+y)².     (19)
+
+Impose the following fixed congruences on x,y.
+
+* Take x odd, `4|y`. At every odd prime `r<Q`, impose `Qx²+y²≡−1 mod r`: the sets of possible `Qx²` and `−1−y²` both have `(r+1)/2` members. At Q take y a unit with `y²` and `1/y²` avoiding all the divisors of `Q+1` modulo Q, possible since `2τ(Q+1)<(Q−1)/2` for large Q by the elementary divisor bound.
+* Choose distinct odd primes `l₁,l₂>Q+1` within a factor two of each other. Require `l₁∥x` and `l₂∥Qx+y`, and at each l require
+
+      k≠0,1,−1 mod l,        k^{l−1}≠1 mod l².
+
+  For the first prime set `x=l₁ mod l₁²`, vary y. For the second set `y=−Qx+l₂ mod l₂²`, vary x. Modulo l the norm is a nonzero constant times the square of the free variable. Exclude the indicated residues, then vary the next digit: the derivative of the norm and that of the power map are nonzero. These primes occur on just the indicated labels.
+
+Realize arbitrarily large prime values of the norm in these congruences by the prime ideal theorem in ray classes. Explicitly take the combined modulus m divisible by 4 and representatives with `α=y+x√(−Q)` of norm prime to `2m`. In the field `ℚ(√(−Q))` take degree-one prime ideals in the ray class of `(α)` modulo `2m`. Such primes have unbounded norm: higher residue degrees contribute `O(√X)` prime ideals of norm at most X. A generator β can be chosen with `β≡α mod 2m` in the ring of integers, by the definition of the ray class and integrality of β. Since `2m` times that ring is contained in `m ℤ[√(−Q)]`, the required two coordinate classes are retained. The signs of x,y are immaterial.
+
+The sums in (19) are `k,(Q+1)k`. We have `(x,y)=1`, `Q∤y` and `(x−y,Qx+y)=1`: a common prime in the latter gcd divides `Q+1` and then k, impossible with k sufficiently large. None of the four squared bases vanish for such k. This gives primitive rows, and the two products have gcd exactly Q since `xy` is coprime to `(x−y)(Qx+y)`. In particular the labels are unequal. We also have `k≡7 mod 8`.
+
+**Choosing p and the delay.** Let `J=lcm(φ(8AB),φ(8CD),Q−1,l₁−1,l₂−1)`. Take `M≡2 mod l_i` and divisible by the entire part of J away from those two primes. This is compatible with divisibility by `Q−1,l₁−1,l₂−1` by their sizes and the choice of interval. Then `M±1` are units modulo J. Prescribe p in the unique reduced classes solving
+
+    p^{M+1}≡−1/k mod 8AB,     p^{M−1}≡−k mod 8CD.
+
+Raising to either power is an automorphism on the respective unit group. On the overlap `8Q` both require `p≡−1/k` since `M≡0 mod φ(Q)` and M is even. This gives `p≡1 mod 8`. Require also `p≡1` at all odd primes `r<Q`, compatible by `k≡−1` there. Dirichlet gives arbitrarily large primes p in the resulting progression, which we take above the labels and sums. Then `(Q/p)=(p/Q)=(−1/Q)=−1` since `k≡y² mod Q`; all smaller primes are residues. We may increase the dyadic depth of M at fixed p by adding multiples of J, since M was already divisible by its whole dyadic part.
+
+At `l₁` on the first row and `l₂` on the second, `p≡−1/k mod l`, so `p+k` cannot vanish there. If `pk+1` vanished mod `l²` the corresponding mark would force `p^M≡1 mod l²`, impossible since `k^{l−1}≢1 mod l²` and `l∤M`. Thus no original pair pays at k. Finally a common pair over a product dividing Q cannot have product 1 by the character test. At Q, `v₂(ord_Q p)≤1`, so at an even delay a common pair there would require a multiplier dividing `Q+1` congruent to `−p` or `−1/p` modulo Q, excluded by the choice of y. This proves the theorem. ∎
