@@ -90,6 +90,13 @@ The October paper *Exact BSD Formula from Low Selmer Corank* (family 002) claims
   * Sernau's shorter Lean proofs of the Alpöge–Anonymous–Claude results (`lsernau/abc-lean`, 287 theorems, Dec 18–20).
   * Anthropic's FLT (Sep, checked Dec 14).
 * **No Navier–Stokes, Yang–Mills or Hodge-for-all-varieties** family exists in openai/math (CONTENTS/history grep). VP≠VNP is from Nov 23 and was subsumed Nov 24.
+* **Context only (web search, headlines; nothing ES-relevant):**
+  * OpenAI's Navier–Stokes blow-up (Quanta, 2026-09-08; there is a priority controversy);
+  * OpenAI's Yang–Mills *existence* (Nov 2026; the mass gap is not claimed, per the nLab status note of 2026-11-30);
+  * Alpöge–Claude RH/GRH (Nov 20);
+  * Google DeepMind's `formal-papers` (~28k Lean formalizations, Dec 5);
+  * Science's 2026 Breakthrough of the Year, "AI in mathematics" (Dec 17);
+  * *Scientific American* (2026-12-20): "OpenAI's result doesn't fully prove that formula", attributing the tools to "arithmetic tensor geometry".
 * **No Erdős–Straus manuscript** exists in openai/math at `25d68c071` (`git grep -i 'Erd.s.{0,3}Straus'` over preprints/CONTENTS/overview: empty). The nearest is family 025, *Short Egyptian fractions* (Sep 25): O(log log b) distinct unit fractions for every a/b.
 * **arXiv 2612.28560** (B. Liu, Dec 17–20): "Two alternative proofs of Artin holomorphy and ERH". Its Artin holomorphy part is **not** Lean-checked: family 384's `HeckeArtin.lean` allows poles on the line (z99 §1). Any Artin-holomorphy upgrade would be CONDITIONAL on this unrefereed manuscript.
 
@@ -137,7 +144,7 @@ Method. I ran `git grep -n -i -E '\bSha\b|Ш|Tate.Shaf|BSD|Birch|rank.zero|Selme
 5. **Automorphic route (Z59_WALDS / Z60_SIGNED).** This is the only place where 386 meets an ES-adjacent criterion.
    * Weak BSD turns the analytic disjunction (𝒟_N) into an *algebraic* rank-zero disjunction (§3 row 6′).
    * Hostile reading: even a theorem "for every large p∈𝒞₁ some exceptional twist has rank 0" (e.g. forced by 2-descent in a residue class) would give ES only together with a **validity** identity g_K(n) = Σ(certificates). Z60 §5 item 4 shows no such identity is known and termwise recipes are excluded.
-   * Moreover the computed L=420 lines are *provably invalid* modulo the identification EVIDENCE (row 6). F1 kills such rank-zero statements anyway: in the hard classes 𝔐 the local conditions at 2,3,5,7 are those of p=1, and the table in Z60 §6.3 shows rank 2 at most (★)-zeros.
+   * Moreover the computed L=420 lines are *provably invalid* modulo the identification EVIDENCE (row 6). (F1 is respected by construction: "exceptional" means L vanishes at the t=1 twist, so the lines vanish at squares.) A purely local 2-descent proof of rank 0 across a class in 𝔐 is also implausible. For p∈𝔐, p is a square in ℚ_ℓ for every ℓ|840, so the twist by χ_{−84p} looks locally at ℓ|210 like the fixed twist by χ_{−84}. Local conditions at the small primes therefore cannot shrink Selmer below what that fixed twist allows. The Z60 §6.3 table shows proven rank 2 at 6/9 (χ₂₁) and 4/9 (χ₁₀₅) of the screened in-𝔐 (★)-zero primes (Assessment).
    * So: no transfer.
 6. **What would count?** A 386-type theorem would matter only through an *integral* analogue: e.g. an elliptic or abelian object whose **integral** points (not rational points) over a ring depending on p correspond to ES solutions, together with a rank → integral-point mechanism. Siegel/Baker make integral points on such curves finite and non-generic. No such mechanism is known, and 386 does not provide one.
 
