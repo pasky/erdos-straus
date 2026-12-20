@@ -39,7 +39,7 @@ complete there.
 | 102001 singleton `[[2,0,−1],[0,37,−2],[−1,−2,1379]]` | menu {3,…,13,17,19,23,37,43,47,53,83,157,197,353} (= astra R2), 1084 neighbours, price ≤ 3 only self at 37, 83, 83; **0 down-edges** |
 | 712321 singleton `[[38,−1,−2],[−1,56,0],[−2,0,335]]` | 21-prime menu, 1726 neighbours, only self at 19; **0 down-edges** |
 | author's replay block at `2a982b8da` (UBSan C++) | `census.txt` reproduced bit-for-bit |
-| §9a mass bound (`89dd7cb87`) | author's `mass.cpp` (UBSan) reproduces `mass.txt`; own `mass.c` gives 0.710156 / 0.677907 for w ≤ 10⁴ (author 0.710155758 / 0.677906561, rounded up); w ≤ 10⁵ exact 0.710777 / 0.678502 |
+| §9a mass bound (`89dd7cb87`) | author's `mass.cpp` (UBSan) reproduces `mass.txt`; own `mass.c` gives 0.710156 / 0.677907 for w ≤ 10⁴ (author 0.710155758 / 0.677906561, rounded up); w ≤ 10⁵ exact 0.710777 / 0.678502; own `tail.c` (independent root-class sieve, Tonelli–Shanks, τ spot-checked) gives the 10⁴ < w ≤ 10⁷ upper-bound sum 0.043157925 vs author 0.043162947 — **finite bounds two-engine** |
 | §9a starts | triangle (3,4,(p+9)/11), path (a=(p+16)/11, 3, 4): det p, negative, price exactly 3 at 60 primes p ≡ 1 (840) (`p3start.py`) |
 | author's full replay block at `a74f94807` | census, screen, planes, lifts, transverse: all five diffs empty; own `checktrans.py` verifies all 10 transverse hits (path Gram, det, sign, price ≤ 2, Smith (1,z,z²)) |
 | author's full replay block at `8644b776c` (git archive into scratch; UBSan C++, uv Python) | census, screen (exact rational 4/p triples), planes, lifts: all four diffs empty |
@@ -173,7 +173,7 @@ shuffle null). The note's honest positive content:
 | §4 shared plane det q < p ⇒ cyclic z-neighbours, z ≤ √q | PROVED (rel. z110 HOLZER (H), ordinary) | METHOD tool |
 | §5 forward rule drops everywhere | EVIDENCE of reachability only (random-label null) | METHOD-CX |
 | §§6–9 positive proportion of p: from prime-plane starts in [Q,3Q], index product > p^{1/2−ε} to reach price ≤ 2; matching 2√p comparison | PROVED rel. BT, Siegel–Walfisz (ineffective P₀); comparison classical sketch, checked | BARRIER-SCOPED |
-| §9a ≥ 5% of p ≡ 1 (840), p ≡ 2, 6 (11): explicit **price-3** lattices need index > p^{1/2−ε} to reach price ≤ 2 (a price-1 class exists) | PROVED rel. BT, SW, PNT in APs + computer-assisted finite mass bound (author engine; reviewer replay of the w ≤ 10⁵ part) | **BARRIER-SCOPED — headline of the lane** |
+| §9a ≥ 5% of p ≡ 1 (840), p ≡ 2, 6 (11): explicit **price-3** lattices need index > p^{1/2−ε} to reach price ≤ 2 (a price-1 class exists) | PROVED rel. BT, SW, PNT in APs + computer-assisted finite mass bound (two independent engines) | **BARRIER-SCOPED — headline of the lane** |
 | §§10–12 any input → price ≤ Cp^{1/3−1/1500} with index ≤ p^{0.49} | PROVED rel. quadratic GRH (`8644b776c`, checked); GRH-free version (`604ba9b31`, rel. Siegel, Montgomery density, SW; ineffective) checked at proof-sketch level only | NULL-grade relaxation |
 
 Proposed FRONTIER §6 line (orchestrator's call; merge with the z113 astra-1 sink line): "Selling-price descent on the
