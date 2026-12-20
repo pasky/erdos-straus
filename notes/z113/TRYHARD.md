@@ -45,7 +45,7 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K5 | cover the profinite avoider set | — | — | profinite ES is false; 46/121 of the nonresidue units at 11 uncovered through level 11⁴ | dead — rediscovery (FRONTIER §3 B1) |
 | K6 | Smith/Zagier parity on HJ words [x,z,y] | passes | blind (count is odd for every numerator) | — | dead (no parity on 4 ∣ z) |
 | K7 | real-quadratic norm equations pc + x² = n y² (right sign of shift) | passes | blind | — | dead (forced factors ≤ √N, class free) |
-| K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
+| K8 | pigeonhole / zero-sum on divisor classes (smooth pivots; Davenport; EGZ) | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead at a prescribed n (τ(B²) = B^{o(1)} ≪ φ(m); EGZ needs r − 2 nonresidue factors of n + r); EGZ statement kept |
 | K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
 | K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺ = `Z60_LOPEZ` Lemma L + its f ≡ 1 (4) half); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/f) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
