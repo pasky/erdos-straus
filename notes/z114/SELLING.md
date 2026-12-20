@@ -5,7 +5,7 @@
 Result: Any two lattices of the genus **sharing** a primitive plane determinant `q<p` are cyclic neighbours of index `≤√q` under a suitable identification (§4); reaching price ≤2 from the polylogarithmic prime-plane starts of §6 can require total index `p^(1/2−o(1))`, the exponent of unrestricted reachability.
 Label: PROVED for the transverse move (§1, elementary) and plane move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §§3–4 seed result PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2), the standard explicit formula, PNT and elementary Fourier inputs. §§10–12 general high-price result PROVED rel. classical inputs only (binary genus theory, Siegel class number bound, geometry of numbers, Montgomery zero density, Siegel–Walfisz, smoothed explicit formula, PNT, Erdős–Turán). §§6–9 PROVED rel. classical lattice inputs (§6), Brun–Titchmarsh and Siegel–Walfisz (§9). Computations EVIDENCE, coverage §§1,2,5.
 Scope: At every sufficiently large prime `p≡1 (8)`, one step gives price `≪(log p)^(39/40)` from designated binary seeds (§§3–4). From **every** input above `C p^(1/3−1/1500)`, a macro-step of index `≤p^0.49` gives a strict drop to at most this threshold (§§10–12); an exponent-level result only, not continuation to 2. §5 drops from every nonterminal class at four tested primes and the four named z113 traps, but shuffled labels also dropped at 102001: reachability evidence only. §6 lower bound: positive proportion of primes, **only** starts with a prime plane in a prescribed dyadic-scale interval, product of indices, no restriction on intermediates. No proof of price ≤2 in general or of ES. No priority claim.
-Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3 and `767b924b1` §§4–5; fixes incorporated); §§6–9 live Opus review on `c9ac0f66d` (proof sketch plus; fixes incorporated); §§10–12 live Opus review on GRH version `8644b776c` (accept with fixes; incorporated), removal of GRH `604ba9b31` live Opus review (proof-sketch level, not line by line; fixes incorporated). §1 transverse test pending review.
+Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3 and `767b924b1` §§4–5; fixes incorporated); §§6–9 live Opus review on `c9ac0f66d` (proof sketch plus; fixes incorporated); §§10–12 live Opus review on GRH version `8644b776c` (accept with fixes; incorporated), removal of GRH `604ba9b31` live Opus review (proof-sketch level, not line by line; fixes incorporated). §1 transverse test live Opus review on `a74f94807`, including independent verification of the ten hits.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -13,7 +13,7 @@ Throughout `p≡1 (8)` is prime, `χ=(·/p)`. A lattice has positive definite **
 
 |Screen|Where used|
 |---|---|
-|F1 odd squares|The construction needs `χ(q)=−1` at an actual prime q; the Jacobi analogue never holds at an odd square.|
+|F1 odd squares|A negative cofactor is required; the Jacobi analogue never holds at an odd square. §3 uses `χ(q)=−1` at an actual prime q; §§10–12 need not have prime q.|
 |F2 numerator eight|The growth bound itself is numerator-blind. At termination only the five divisibilities by **4** in §1 are forced, not their versions with 8. At 241 the word `(4,2,35)` yields `(69,482,33258)` with odd first denominator; at 131 (outside our class) the elementary `(33,8646,8646)` likewise pays four only.|
 |F3 composite zeros|Use primality both for the adjugate and the prime-character input. No claim about 4545, 105, or 897961.|
 |F4 restricted zeros|Allow the whole negative word, including its boundary; not just `4∣t`, `8∣t`, or one level. `scripts/z114_selling_screen.py` checks the primality gate at the z58 composite list and odd squares to 199², and decodes exact rational triples at all primes in all three lists in `data/z58/screens/`, including primes `5 (8)` where the interior word decoder also works. Extra inputs include 193,2521,3361,66529,11119687681 and 6955940568721. This is direct word search, **not** a test of asymptotic forcing.|
@@ -42,7 +42,7 @@ Use an obtuse superbase `e₀+e₁+e₂+e₃=0` (any three form a basis, pairing
 
 ### Transverse path move (all three patterns)
 
-There is also a **direct** move using one plane and a transverse line of the input. Take a basis `x,y,z`, with x,y spanning a plane of Gram U, and set
+There is also a **direct subfamily exit** using one plane and a transverse line of the input. Take a basis `x,y,z`, with x,y spanning a plane of Gram U, and set
 
     q=det U,   c=(z,z),   f=−((x,z),(y,z))ᵀ,   S=qc−p=adj(U)[f].
 
@@ -50,7 +50,7 @@ For this move require the first two columns of the output path to span that rati
 
     m²∣c,     n²∣q,     (m,n)=1,      S∣w²q+1,      w=m/n>0.
 
-It reaches `S,(w²q+1)/S,c/w²` at index `≤mn√S`. For a positive integral path with all letters ≥2 the row sums are nonnegative; letters 1 are decoded by §1. The test does not handle arbitrary changes of the two rational subspaces independently of the input basis.
+It reaches `S,(w²q+1)/S,c/w²` at index `≤mn√S`. For a positive integral path with all letters ≥2 the row sums are nonnegative; letters 1 are decoded by §1. This gives an identity on the indicated subfamily, not a way to force the tied divisibility `S∣w²q+1`. The two rational subspaces are tied to the input basis.
 
 **Proof.** Write `W=(f₂,−f₁)ᵀ`, `R=adj(U) f` in the plane basis. Then `W,R` are U-orthogonal, of squared lengths `S,qS`, with `det[W,R]=S`; they pair with z to `0,−S`. If `S=0`, the link to z is impossible. Otherwise, up to simultaneous negation, the last column must be `z/w` for rational `w>0`. The middle column therefore has R-coefficient `w/S`. The first column is a multiple of W, necessarily `±W` by the determinant-one-in-absolute-value condition. The remaining pairing forces the columns
 
@@ -62,7 +62,7 @@ For the index note `RRᵀ+qWWᵀ=S adj(U)` and `WRᵀ−RWᵀ≡0 (S)`. Thus **e
 
 **Examples.** For the triangle use `S=a+b+2`, `q=ab−1`, `w=2` when `4∣c`. Since `4q=S(S−4)−(a−b)²`, it suffices that `S∣(a−b)²−1`. In particular **every triangle with two consecutive diagonals, smaller one even, pays by a 2-neighbour**: order them `a,b=a+1`. Then `q≡1 (2), S≡3 (4)` force `4∣c`. The basis `x−y,x+y,z/2` gives the path directly, e.g. `10,11,936 → 23,19,234` at 102001. For the 2,1 pattern take `q=at−4, c=b, S=a`: `w=2` works for `4∣b, a∣15` even when t is odd. On the parallel pattern with isolated unit and binary block `a,b;−3`, take the plane of the unit and the a-vector and z the b-vector. The earlier criterion with `q=a≡−1 (9)` then costs index at most three.
 
-**All-bases test (EVIDENCE).** `scripts/z114_selling_transverse.py` uses all 53 price-3 inputs of §5. It gets a transverse path at `1/15, 2/10, 1/8, 6/19` of the four censuses respectively, and `0/1` at 712321; **none** of the four board traps. See `data/z114/selling/transverse.txt` for the successful rational lifts. For exhaustion, write the output as `S,T,C`. From `p+ C=(TC−1)S` we have `S≤p+2` (if `T≥2` use `TC−1≥C`; if `T=1` use `(S−1)(C−1)=p+1`). Thus `qc≤2p+2`. Bound q by dividing this by the minimum cut (§2). Enumerate primitive plane normals by the box in §5 and Gauss-reduce each plane. After fixing one completion, z varies by an arbitrary plane vector; its new projection has squared length `S/q≤(p+2)/q`, giving the two coordinate bounds by inverse Gram. For each such pair test all square divisors; the script checks determinant, Gram, Smith divisors and bound on hits. There is no independent check of this small search. This is why the wider plane replacements in §4, which do **not** keep the transverse line, still matter.
+**All-bases test (EVIDENCE).** `scripts/z114_selling_transverse.py` uses all 53 price-3 inputs of §5. It gets a transverse path at `1/15, 2/10, 1/8, 6/19` of the four censuses respectively, and `0/1` at 712321; **none** of the four board traps. See `data/z114/selling/transverse.txt` for the successful rational lifts. For exhaustion, write the output as `S,T,C`. From `p+C=(TC−1)S` we have `S≤p+2` (if `T≥2` use `TC−1≥C`; if `T=1` use `(S−1)(C−1)=p+1`). Thus `qc≤2p+2`. Bound q by dividing this by the minimum cut (§2). Enumerate primitive plane normals by the box in §5 and Gauss-reduce each plane. After fixing one completion, z varies by an arbitrary plane vector; its new projection has squared length `S/q≤(p+2)/q`, giving the two coordinate bounds by inverse Gram. For each such pair test all square divisors; the script checks determinant, Gram, Smith divisors and bound on hits. RSELLING independently checked all ten hits (including negative sign and source price), not the absence of hits on the other 43 inputs. This is why the wider plane replacements in §4, which do **not** keep the transverse line, still matter.
 
 ## 2. Adaptive re-gluing and finite tests
 
