@@ -31,7 +31,11 @@ def classify(u, p):
     d = 16 * prod(u)
     if sum(u)**2 % (d // p**vp(d, p)):
         return None
+    guard = sum(u)**4
     while True:
+        # Stop real growth that cannot lead to a positive-price center.
+        if sum(u)**2 * max(u) > guard * prod(u):
+            return None
         h = vp(sum(u), p)
         (i, a), (j, b), (k, c) = sorted((vp(x, p) - h, x) for x in u)
         if (i, j, k) == (0, 0, 1):

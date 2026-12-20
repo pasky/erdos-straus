@@ -566,6 +566,14 @@ This proves the exclusion independently of the size of the original grade.
 (ulimit -v 800000; timeout 60 uv run --offline --no-project python -B scripts/z113_hsupply_pivots.py)
 ```
 
+**Height guard (PROVED, elementary).** One can decide the criterion in polynomial bit time in an explicit binary share vector and p. Let `T₀` here be the *initial* primitive sum, including p-powers. During step 2 reject if any real normal-form coordinate of z82, `A_i=1/(s_j s_k)` for shares `s_i=u_i/T`, exceeds `T₀⁴`. In fact any path to a center with `d>0` passes this guard. At the start `A_i≤T₀²`. A pivot changes only its own A, by the factor `((1−s_i)/s_i)²`. If it increases A then the pivot becomes the majority share, making its new A largest. Every subsequent pivot in the reduced word then also increases its A and becomes the new majority. The last pivot *into* a center is at its new positive-valuation slot, whose final A is `16ac(JF t)²≤K² t²≤T₀⁴`: `K=4acJF≤T₀` by (8), and `t<4H/p≤K`. This proves safety. At each `0,i,j` stage with the guard still satisfied,
+
+```
+     ΣA = T³/(u₁u₂u₃) = 16acFJ² T / p^{i+j},      p^{i+j} ≤ T₀²
+```
+
+by (8) and subtractive Euclid (here `a,c,F` denote the three invariant coefficients in any order). Hence `T≤3T₀⁶`. Each pivot requires at most quadratic growth of the primitive entries before checking again, and the number of pivots is `O(log T₀)`. Gcd, p-valuation and rational arithmetic thus suffice without factoring or enumerating ES triples. This bound concerns an **explicit** supplied point; it does not make the construction of such a point at p polynomial-time.
+
 The criterion is specific to the stated prime inputs and numerator, not a local-global implication. It prescribes neither a restricted line nor a way to force an acceptable center. The screens of §§4 and 8 still apply.
 
 ## 11. One free slot or ray resplit between two unrestricted pivot words
