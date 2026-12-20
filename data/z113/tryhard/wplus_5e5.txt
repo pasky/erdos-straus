@@ -1,0 +1,4 @@
+n == 1 (mod 4), 5 <= n <= 500000: 7380845 points of S(n) (x<=y), 8497436 (point, letter) pairs with odd f = xz-1; all identities exact
+points on line (i) 4|z: 1252078 ; (ii) 4|x or 4|y: 2168622 ; (iii) 4|xz-1 or 4|yz-1: 2103397
+non-squares with no point on (i),(ii): [105, 4545]
+non-squares with no point on (i),(ii),(iii): [105]

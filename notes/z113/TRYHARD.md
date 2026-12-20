@@ -264,8 +264,8 @@ Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ wor
 factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
 "numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and typically has on the order of log²n points.
 
-**Lemma W⁺ (PROVED, elementary; exact check on all 641 896 points of S(n) and all 732 589 (point, letter) pairs with odd
-f, for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_wplus.py`).**
+**Lemma W⁺ (PROVED, elementary; exact check on all 7 380 845 points of S(n) and all 8 497 436 (point, letter) pairs with
+odd f, for every n ≡ 1 (4), 5 ≤ n ≤ 500 000, `scripts/z113_tryhard_wplus.py`, `data/z113/tryhard/wplus_5e5.txt`).**
 
 (a) *Three lines.*  A point (x,y,z) ∈ S(n) gives an explicit solution of 4/n = 1/X + 1/Y + 1/Z when
   * (i) 4 ∣ z: (X,Y,Z) = (xyd, xdn, ydn), d = z/4  [Type II, c = 1: (★)];
@@ -313,7 +313,7 @@ and numerator 4 is the sign (n/f) = −1; for numerator 8 the lift is from modul
 for x ≡ 2 (4) (already (ℤ/16)^× for x = 2), not of exponent two, so the line 8 ∣ z is not cut out by quadratic symbols.
 It is also where T1 lives: at a square the sign is always +1.
 
-*Shift form of J⁺* (asserted on the same 732 589 pairs by `scripts/z113_tryhard_wplus.py`): ES(n) holds if for some
+*Shift form of J⁺* (asserted on the same 8 497 436 pairs by `scripts/z113_tryhard_wplus.py`): ES(n) holds if for some
 r ≥ 1 the integer n + r has an odd
 divisor f ≡ −1 (mod r) such that: nothing more if r ≡ 0 or 3 (mod 4); f ≡ 3 (mod 4) if r ≡ 1 (mod 4); f ≡ −1 or 3r − 1
 (mod 4r) if r ≡ 2 (mod 4).  Compared with the profile L_r of `Z59_CONV2.md` Lemma 1(iv) (modulus r if 4 ∣ r, else 4r)
@@ -354,7 +354,7 @@ over xz ≤ 4000, complete enumeration of S(n) for the 62 950 integers it does n
 `data/z113/tryhard/wplus_census_1e9.txt`): no point on (i) ∪ (ii) exactly at 105 and 4545, in agreement with
 `Z59_CONV2.md` (which reports one engine above 10⁸); no point on (i) ∪ (ii) ∪ (iii) exactly at 105.  Since (i) ∪ (ii) is
 certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up to
-10¹⁰, relative to that census.  The Python check of Lemma W⁺ (n ≤ 6·10⁴) and this engine agree on their common range.
+10¹⁰, relative to that census.  The Python check of Lemma W⁺ (n ≤ 5·10⁵) and this engine agree on their common range.
 J⁺ alone (odd f only, without the all-odd points on (iii)) also has the single zero 105 among the non-squares n ≡ 1 (4),
 n ≤ 3·10⁵ (`scripts/z113_tryhard_fstar.py --all 300000`, exhaustive in f ≤ 2n + 3).
 
@@ -431,7 +431,7 @@ uv run --offline --no-project python -B scripts/z113_tryhard_profinite.py 11 4  
 uv run --offline --no-project python -B scripts/z113_tryhard_checks.py 400      # K2 congruence, K10 identities (seconds)
 uv run --offline --no-project python -B scripts/z113_tryhard_control.py 2000000 # K1 control lines (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, parity search (≈ 1 min)
-uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 500000    # Lemma W⁺ exact check (≈ 7 min; 150000: 40 s)
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
 uv run --offline --no-project python -B scripts/z113_tryhard_fstar.py 30000000  # least certificate f*(p), hard primes (≈ 1 min)
