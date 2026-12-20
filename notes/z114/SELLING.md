@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Any two lattices of the genus **sharing** a primitive plane determinant `q<p` are cyclic neighbours of index `≤√q` under a suitable identification. From designated binary seeds this forces a strict drop to price `≪(log p)^(39/40)` at every sufficiently large `p≡1 (8)`; but reaching price ≤2 from the polylogarithmic prime-plane starts of §6 can require total index `p^(1/2−o(1))`, the exponent of unrestricted reachability.
-Label: PROVED for the plane move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §§3–4 seed result PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2), the standard explicit formula, PNT and elementary Fourier inputs. §§6–9 PROVED rel. classical lattice inputs (§6), Brun–Titchmarsh and Siegel–Walfisz (§9). Computations EVIDENCE, coverage §§2,5.
-Scope: Not universal descent; the strict-step theorem uses a chosen family of inputs. §5 drops from every nonterminal class at four tested primes and the four named z113 traps, but shuffled labels also dropped at 102001: reachability evidence only. §6 lower bound: positive proportion of primes, **only** starts with a prime plane in a prescribed dyadic-scale interval, product of indices, no restriction on intermediates. No proof of price ≤2 in general or of ES. No priority claim.
-Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3 and `767b924b1` §§4–5; fixes incorporated); §§6–9 not reviewed yet.
+Result: At every sufficiently large prime `p≡1 (8)`, from **every** input of price `>C p^(499/1500)` a lattice-dependent move of index `≤p^0.49` gives price `≤C p^(499/1500)` (§§10–12); from designated binary seeds a single move gives price `≪(log p)^(39/40)` (§§3–4), but reaching price ≤2 from the polylogarithmic prime-plane starts of §6 can require total index `p^(1/2−o(1))`, the exponent of unrestricted reachability.
+Label: PROVED for the plane move (ordinary Holzer lemma as in `../z110/HOLZER.md` §2), §§3–4 seed and §§10–12 general input results PROVED rel. quadratic Dirichlet GRH (Lean-checked, unrefereed; `../z84/LIT_SCOUT.md` §2), the standard explicit formula, PNT and elementary Fourier inputs. §§6–9 PROVED rel. classical lattice inputs (§6), Brun–Titchmarsh and Siegel–Walfisz (§9). Computations EVIDENCE, coverage §§2,5.
+Scope: A strict decrease from **any** input above a growing threshold, not all the way to 2. The much smaller sublogarithmic goal uses a chosen family of inputs. Any two lattices of the genus **sharing** a primitive plane determinant `q<p` are cyclic neighbours of index `≤√q` under a suitable identification. §5 drops from every nonterminal class at four tested primes and the four named z113 traps, but shuffled labels also dropped at 102001: reachability evidence only. §6 lower bound: positive proportion of primes, **only** starts with a prime plane in a prescribed dyadic-scale interval, product of indices, no restriction on intermediates. No proof of price ≤2 in general or of ES. No priority claim.
+Review: live cross-model (Opus RSELLING, accept with fixes on `2a982b8da` §§1–3 and `767b924b1` §§4–5; fixes incorporated); §§6–9 live Opus review on `c9ac0f66d` (proof sketch plus; fixes incorporated); §§10–12 unreviewed yet.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -183,9 +183,9 @@ The aim here is to choose how far to jump **after** §4. The answer for the desi
 1. A negative lattice of price ≤2 exists (we can require `p≡−1 (11)`).
 2. From **every** lattice having a primitive plane of **prime** determinant `q∈[Q,3Q]`, every chain to **any** price ≤2 in this genus has product of indices `>p^(1/2−ε)`. For a step use the index of the common intersection in either lattice after any rational isometric identification. The assertion includes composite indices, plateaus, increasing steps and ℓ-neighbour chains.
 
-At large C₀ the interval includes the §3–4 primes for this p, with plenty of starts relative to those inputs; the lower bound itself needs no GRH. There is no finite onset here (Siegel–Walfisz); small examples in §5 are not tests of the asymptotic. No obstruction is asserted for general starts, for price-unrelated exits, or for longer chains.
+In fact we may simultaneously require `≫Q/log Q` eligible q with the strict §4 seed step, **unconditionally**. Here is why the start condition need not be vacuous even without GRH. For all but `o(Q/log Q)` integers `q≡3 (4)` in `[Q,2Q]`, plenty of primes d in the fixed interval `[X,2X]` of §3 have `(-q/d)=1`: by PNT there are `N≍X/log X` test primes and the sum over all q in the interval of the square of the sum of those N characters is `O(QN+X²N²)` by complete-period cancellation for distinct primes. Use Chebyshev and `X=Q^(39/160)`. Thus at `≫Q/log Q` primes q by fixed-AP PNT the d supply holds (reciprocity) and the §3 energy exception and §4 small-u exclusions cost only `o(Q/log Q)`. For the last exclusion, which depends on p, discard it **after** the next test. On the fixed list before this last exclusion, of size `J≫Q/log Q`, the same second moment over all integers in `(P,2P]` of the character sum over q costs `O(PJ+Q²J²)`. Thus all but `O(P/J+Q²)=o(P/log P)` of the p have at least `J/4` negative q before the small-u exclusion. This suffices without GRH on the §6 population, not pointwise for all p. There is no effective onset here (Siegel–Walfisz); small examples in §5 are not tests of the asymptotic. No obstruction is asserted for general starts, for price-unrelated exits, or for longer chains.
 
-**Upper comparison (classical).** Any two specified classes in the genus can be placed as cyclic neighbours of index `<2√p`. Here are details so the comparison concerns exactly the cost above. By Hasse–Minkowski use a common rational quadratic space. Take their even Clifford orders Λ and Λ′ in its quaternion algebra. The reduced norm Gram on Λ is `⟨1⟩⊕adj G`: use the scalar and the three cyclic blades `e_i e_j−(e_i,e_j)` (see [CONSTRUCTIVE_ES](../../CONSTRUCTIVE_ES.md) §2). The orders are conjugate locally: an integral isometry induces an algebra automorphism, inner by Skolem–Noether. Write `Λ′_ℓ=h_ℓ Λ_ℓ h_ℓ⁻¹` with `h_ℓ=1` almost everywhere. On the full lattice with localizations `h_ℓ Λ_ℓ` (ordinary lattice patching), use reduced norm divided by the positive rational d having the valuations of the local reduced norms of `h_ℓ`. Locally this is a unit multiple of the original Gram, hence integral of determinant p² globally. Minkowski's four-dimensional ball gives a nonzero x with normalized norm `m<2√p` (the ball at equality has volume `2π²p>16p`). Then `m x Λ x⁻¹⊂Λ′`: write x locally as `h_ℓ y` with y in the order and `m/nrd(y)` a local unit, and use closure under quaternion conjugation. Restrict to trace zero, then dualize and scale the metric by p to return to the original lattices. The resulting inclusion in one direction after multiplying by m implies cyclic index dividing m by the elementary-divisor symmetry of §4 away from p, and at p the lattices agree since `m<p` and determinants agree. This comparison does **not** construct a terminal if it is not already supplied.
+**Upper comparison (classical).** Any two specified classes in the genus can be placed as cyclic neighbours of index `<2√p`. Here are details so the comparison concerns exactly the cost above. By Hasse–Minkowski use a common rational quadratic space. Take their even Clifford orders Λ and Λ′ in its quaternion algebra. The reduced norm Gram on Λ is `⟨1⟩⊕adj G`: use the scalar and the three cyclic blades `e_i e_j−(e_i,e_j)` (see [CONSTRUCTIVE_ES](../../CONSTRUCTIVE_ES.md) §2). The orders are conjugate locally: an integral isometry induces an algebra automorphism, inner by Skolem–Noether. Write `Λ′_ℓ=h_ℓ Λ_ℓ h_ℓ⁻¹` with `h_ℓ=1` almost everywhere. On the full lattice with localizations `h_ℓ Λ_ℓ` (ordinary lattice patching), use reduced norm divided by the positive rational d having the valuations of the local reduced norms of `h_ℓ`. Locally this is a unit multiple of the original Gram, hence integral of determinant p² globally. Minkowski's four-dimensional ball gives a nonzero x with normalized norm `m<2√p` (the ball at equality has volume `2π²p>16p`). Then `m x Λ x⁻¹⊂Λ′`: write x locally as `h_ℓ y` with y in the order and `m/nrd(y)` a local unit, and use closure under quaternion conjugation. Restrict to trace zero, then dualize and scale the metric by p to return to the original lattices. Thus `m L′⊂φ(L)`, where φ is the identification induced by conjugation by x, since dualization reverses inclusion. This implies cyclic index dividing m by the elementary-divisor symmetry of §4 away from p, and at p the lattices agree since `m<p` and determinants agree. This comparison does **not** construct a terminal if it is not already supplied.
 
 **Reduction for the lower bound.** Carry the starting rational plane through the identifications, taking its primitive section in each lattice. At a step of index z the intersection indices for these sections both divide z, by injection into the corresponding quotients. Thus after any number of steps its determinant has the form `q w²`, with w a positive rational whose numerator in lowest terms divides the product of indices. Integrality and squarefreeness of q force w integral. So, writing
 
@@ -231,7 +231,7 @@ where `uᵀ=V₁₁ T₁*+V₁₂ T₂*`, `vᵀ=T₂*` in row notation. Relax to
 
     #{u,u′ : j(uuᵀ−u′u′ᵀ)∈Λ},             j=1,q.
 
-For `x=u+u′, y=u−u′` any collision has `j(xyᵀ+yxᵀ)∈Λ`. At each prime power exactly dividing M choose i with `n_i` a unit by primitivity, and denote the other indices by l,m. Evaluate on `r_l^⊥,r_m^⊥`: every element of Λ gives a multiple of `n_l n_m` and the two perpendiculars form a local basis since their determinant is `±n_i`. The resulting bilinear constraint has invertible matrix before multiplication by j (the middle matrix exchanges the two axes). Combining gives
+For `x=u+u′, y=u−u′` we have `uuᵀ−u′u′ᵀ=(xyᵀ+yxᵀ)/2`, so a collision implies `j(xyᵀ+yxᵀ)∈2Λ⊂Λ`. At each prime power exactly dividing M choose i with `n_i` a unit by primitivity, and denote the other indices by l,m. Evaluate on `r_l^⊥,r_m^⊥`: every element of Λ gives a multiple of `n_l n_m` and the two perpendiculars form a local basis since their determinant is `±n_i`. The resulting bilinear constraint has invertible matrix before multiplication by j (the middle matrix exchanges the two axes). Combining gives
 
     xᵀ C y ≡ 0 mod D,         D=M/gcd(M,j),    C invertible mod D.
 
@@ -280,6 +280,84 @@ It remains to exclude principal cofactors on a positive proportion of primes. He
 Transfer this lower bound, up to a factor two, to primes in the progression in `(P,2P]`. Indeed on each conditioning use an odd-order Bonferroni lower bound; the difference from the independent probability is at most `(Σe_q)^(k+1)/(k+1)!` at order k. Take k sufficiently large depending on W. All resulting terms use moduli at most `m·lcm(1,…,W)² (3Q)^k` and there are at most a fixed power of `log P` of individual residue classes to count. Siegel–Walfisz therefore suffices. For `w>W` a union bound by Brun–Titchmarsh on p costs `O_ε(P/log P)` times the tail mass since `N≤P^(1−ε)`; take W sufficiently large first. The nonprincipal cases of §§7–8, even summed over `O(Q)` primes q, cost `o(P/log P)` by the power saving. This gives the claimed positive proportion. Finally `11∣p+1` supplies the price-one binary frame at all those primes. This proves §6. ∎
 
 **Implication for the search.** The local move of §4 has genuine small-index control on the thin inputs but cannot be iterated at small *total* index to settle the price target. The lower bound allows arbitrary individual controls, even a sequence tailored to p and the input lattice. It is not a no-go for a rule reaching a square-root-scale product, for different starts, or for a different decoder. The argument counting obstructions in §§7–9 does not give a new lower tail for ES.
+
+## 10. Below the reachability index, from every high-price input
+
+**Theorem (relative to quadratic Dirichlet GRH as in §3).** For an absolute C and each sufficiently large prime `p≡1 (8)`, from **any** negative determinant-p lattice one can make at most two cyclic neighbour steps of product of indices `≤p^0.49` ending at price `≤C p^(499/1500)`. Equivalently one can take a single cyclic step of at most this index. This is a strict macro-step from any input above that price, not control of the intermediate price. Since `499/1500<1/3` this saves a power even relative to the balanced scale. Neither the index nor the price are claimed optimal. In particular it does not follow by composing the `<2√p` reachability comparison with existence of the §3 lattice.
+
+**Calibration.** At ordinary census sizes the exponent change is tiny, and the index bound is not expected to be near-optimal for this intermediate goal. Asymptotically it is a thin price range: for any fixed `0<η<1/3`, over `p∈(P,2P]`, all classes with price `≤P^(1/3−η)` together number `O(P^(2−3η) log²P)`. Indeed there are `O(P^(1−3η))` choices of the three surviving edges; the product of the three spokes with zeros replaced by ones is ≤2P since the nonzero spokes extend to a positive spanning tree. Sum the ordinary ternary divisor bound. For comparison the total number of classes over these primes `1 mod 8` is `≫P²/log P` by PNT in progressions and the classical supersingular count `p/12+O(1)` with the order correspondence of [CONSTRUCTIVE_ES](../../CONSTRUCTIVE_ES.md) §2 (the quotient there identifies at most four marked edges). This comparison is not used in the theorem.
+
+The strategy is to manufacture many **distinct** small plane determinants from the input by one preliminary step. For each of these we know which binary residue class we need. Unlike §3 we cannot assume the moduli are prime or that we have a positive proportion of the moduli in a dyadic range. An asymmetric root construction below tolerates this loss.
+
+**Producing the moduli.** Call the adjugate lattice M, i.e. the dual with metric multiplied by p. Its determinant p² gives minimum `q₀≪p^(2/3)` by Minkowski. The case `q₀≤p^0.66` is handled directly in §12. Otherwise use every prime `d∈[D,2D]`, `D=p^0.155`. Take all `d+1` d-neighbours of M and choose a shortest vector v in each, of norm `q≪p^(2/3)`. These really are first steps on the original genus: dualize back and rescale; at d the lattices are unimodular and the duals have the same indices, elsewhere unchanged. The projective conic construction in §2 works over any such odd d (a nonsingular ternary has `d+1` projective zeros by splitting a hyperbolic plane over the finite field). Each line gives only one neighbour: the difference of two norm-zero lifts mod `d²` of a fixed line generator is d times a vector of the orthogonal kernel, by polarization. Distinct lines give distinct neighbours by reducing d times the new lattice mod d.
+
+Discard an output if `v∈M`. There are `O(p^0.01)` such possible vectors by packing balls at the old minimum (ratio of squared lengths `≪p^(1/150)`, dimension three). None vanishes mod d. Each is retained at at most two lines, by intersecting the nonsingular conic with its perpendicular line. Thus `≫D²/log D` choices survive by PNT. For each, `n=d v` is primitive in M (nonzero mod d, and primitive away from d by shortestness). **All the q are distinct.** Indeed a repeated q gives vectors n,n′ of norms `q d²,q d′²`. Their inner product is congruent mod p to one of `±q d d′` because the adjugate has rank one mod p. But `q d d′≪p^(2/3+0.31)<p/2`, so by Cauchy equality holds over the integers. Thus the vectors agree up to sign by primitivity, d agrees, and reduction gives the same line. This proves distinctness, including across d.
+
+All these q are negative and primitive plane determinants in the corresponding first-step lattices. We show below that, in each dyadic range `[L,2L]`, only `L^(0.456+o(1))` such integers q can fail our shape construction. The summed loss through `O(p^(2/3))` is at most `p^(0.304+o(1))`, strictly smaller than the supply. Once we have the shape, §4 costs at most `√q≪p^(1/3)`. The product bound follows since `0.155+1/3<0.49`. Composing the identifications gives a single cyclic step of index dividing the product: the one-sided inclusions after multiplication by the indices compose, and the relative elementary divisors are symmetric as in §4.
+
+## 11. Pointwise energy at the larger factor
+
+Here is the input that lets the first step stay short. Use any large positive integer modulus q, any unit j modulo q and `Y=q^0.295`. For each of any selection of odd primes `a∈[Y,2Y]`, `a∤q`, take **one** root x of `x²≡ja (q)`, when available. Write S for the set of selected roots. We claim
+
+    E₂(S) := #{x−y=z−w : x,y,z,w∈S} ≤ Y² q^o(1).                    (6)
+
+All equations between field or ring elements here are modulo q. The point of proving this form is **composite q**, arbitrary twists and orientations. Compare Kerr–Shkredov–Shparlinski–Zaharescu Thm 1.1 at prime q (reference in §3); no extension of their theorem is assumed.
+
+**Proof.** Fix a nonzero difference r with K ordered pairs. For each, `x²≡ja, y²≡jb` with distinct primes a,b. Set `t=r²/j` modulo q, `S₀=a+b, T₀=(a−b)²`. Then
+
+    T₀≡2 t S₀−t² mod q.
+
+The integer points `(S₀,T₀)` are collinear: the doubled triangle area of any three is divisible by q and `O(Y³)<q`. Each gives at most two pairs. For any fixed `κ>0` we need only count `K≥q^κ`, since the lower multiplicities cost `≤q^κ |S|²` in energy. On such a line take the primitive integer direction `(n,m)` with `n>0` (equal S₀ gives equal T₀ by its range), writing `n T₀=m S₀+c`. Take g to be the gcd of q and all differences of the integer line parameters. Then
+
+    n≪Y/(gK),   |m|≪Y²/(gK),    m≡2t n mod q/g,    gcd(n,q/g)=1.
+
+The height bounds follow from the span of at least `K/2` distinct parameters spaced by multiples of g. In particular g is small. If `m=0` then `n=1` and `2t≡0 (q/g)` would give `q/g∣4T₀`, impossible since `4T₀≪Y²` and `q/g≫q/Y`. Also `c≠0`: otherwise `a+b` divides `n(a−b)²` and `gcd(a+b,a−b)=2` implies `a+b≤4n`, impossible for large K.
+
+Put `H=Y⁴/q`. We get
+
+    m²+4nc=h q/g,          0<|h|≪H/(gK²).
+
+Divisibility follows by the last two congruences for m and T₀. The size follows from the line bounds and `|c|≪Y³/(gK)`. Vanishing would give `(m−2nS₀)²=16n²ab`, impossible for distinct primes. Write `D₀=gcd(m,q/g)`. The equation implies
+
+    4n²(a−b)²≡h q/g mod |m|.
+
+Since `(m,n)=1`, the square-root progression bound of §8 (or just valuation counting of square roots after removing a factor of at most 4) and `gcd(m,h q/g)≤D₀ |h|` give at most
+
+    q^o(1) (1 + Y √(D₀ |h|)/|m|)
+
+possible differences `a−b`. Each fixes the pair since `m≠0`. Thus `|m|≤q^o(1) Y √(D₀ H/g)/K²`.
+
+Count r with multiplicity in a dyad `[K,2K)`. For each `g,D₀` (divisors of q), count multiples m of D₀ in that range of heights, then h, then `n∣(h q/g−m²)` (nonzero since `nc≠0`). Finally `2nr²≡jm mod q/g` gives at most `q^o(1) g √D₀` residues r mod q; factors at 2 only cost a constant. The product is
+
+    ≤ q^o(1) · Y √(D₀ H/g)/(K² D₀) · H/(gK²) · g √D₀
+    ≤ q^o(1) · Y H^(3/2)/K⁴.
+
+Here the counted m,h are nonzero, so no additive 1 is needed. Sum over divisors and dyads with weight `O(K²)`. Since `Y H^(3/2)≤Y²` for `Y≤q^0.3`, and κ may be arbitrarily small, this proves (6). ∎
+
+## 12. The second step: enforce the three short links
+
+Take `q≤C₁ p^(2/3)` any large negative primitive plane determinant. We can demand an odd prime e in a dyadic interval of scale `q^δ` for any fixed `δ>0`, in either of the following patterns:
+
+* `e≡1 mod 8`, e a square at each odd prime dividing q;
+* `e≡−p mod 8`, `−p e` a square at each odd prime dividing q.
+
+Use units at each such prime. The supply is `q^(δ+o(1))`: expand the projector in quadratic characters (and the characters mod 8, also quadratic), with conductor dividing `8q`, and use the smooth explicit formula of §3. The loss of density `2^(−ω(q))` is subpower and the sum of absolute coefficients is one. In either pattern `−q` is square mod e. Indeed in the first case this is immediate by reciprocity; in the second `e≡7 (8)` gives `(-q/e)=−(p/q_odd)=−χ(q)=1`, using the full odd part with multiplicity. Hensel lifting and the mod 8 criterion give respectively roots of e and `−p e` modulo q itself.
+
+**Uniform fallback.** With only the second pattern, take `a=e≍√q`, `k²≡−q (a)`, `0≤k<a`, and `H²≡−p a (q)`, `q≤H<2q`. Put `ku≡H (a), 0≤u<a`, and form `b,v,c` as in §3. The same proof gives a positive integral Gram of determinant p, with `a,b,k,u,|v|≪√q` and `c=p/q+O(√q)`, though the frame need not yet be obtuse. Half the sum of the four superbase norms is `p/q+O(√q)` and decreases under Selling. Every superbase has a member outside the marked plane and hence of norm at least `p/q`. Subtracting the maximum vertex degree therefore gives price `O(√q)`. For bounded q use the original plane, Gauss-reduced and with the projection of the last column reduced to its fundamental parallelogram; the same calculation costs `O(1)` beyond `p/q`. This proves the required step in §10 for `q≤p^0.66`, using §4, with no exception set.
+
+**Larger q.** Set `X=q^0.204`, `Y=q^0.295`. Use primes of the first pattern at X and of the second at Y. Choose one root per prime as above and let S,T be the respective sets modulo q. As in §3, except at `L^(0.456+o(1))` integers `q∈[L,2L]`,
+
+    E₄(S)/|S|⁸ ≤ q^(−0.456+o(1)).
+
+Indeed the even-multiplicity tuples contribute `O(X⁴)`, negligible after normalization. For each other tuple the same nonzero integral norm, computed with primes in the combined interval for this dyad, must be **divisible by q**, not necessarily by a prime q. It has `L^o(1)` positive divisors by its polynomial size. Thus the nontrivial contributions summed over all moduli cost `≤L^(8·0.204+o(1))`, giving the exception bound by Markov. Meanwhile (6) gives `E₂(T)/|T|⁴≤q^(−0.590+o(1))` at every q.
+
+For frequencies `1≤j≤q^0.003`, Jensen with powers four then two as in §3, now followed by Parseval modulo an integer, gives
+
+    |E_{x∈S,y∈T} e_q(jxy)|⁸ ≤ [ q gcd(j,q) E₄(S) E₂(T) / (|S|⁸ |T|⁴) ]^(1/2).
+
+Indeed expand the fourth power over x at y fixed, then the second over y at fixed signed four-sum. Each frequency after multiplication by j occurs at most `gcd(j,q)` times. Thus the absolute average is `≤q^(−0.043/16+o(1))`. By Erdős–Turán the discrepancy is `o(q^(−0.002))`. Some pair of primes gives `a` equal to their product and `H²≡−pa (q)` with `5(XY)²≤H≤6(XY)²`, since this interval divided by q has length `q^(−0.002)`. The primes are distinct for large q, so take `k²≡−q mod a` by CRT. The construction of §3 works unchanged with the scale `X²` there replaced by `XY=q^0.499`. The bounds for b and c both dominate `XY`, since `b≫q^0.501`, `p/q≫√q`. The price is `O(q^0.499)=O(p^(499/1500))`, proving §10. ∎
+
+**Gap.** The first move uses only shortest vectors and the supplied lattice. The second uses uniform estimates at the admissible plane determinant before searching for its new pairings. But the angular interval still has many residue classes. For an input already below the threshold no further decrease follows. In particular the §6 inputs already sit far below it; no contradiction with that lower bound arises.
 
 ## Replay
 
