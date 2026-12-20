@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC).
+**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:20 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -16,7 +16,8 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 | 20:06 | `ca3cb6c871ae405c2890870ee06118e87ec43423` | §§8–9: acyclic Farey overlay ⇒ paired-positive based loops with ν-semigroup of gcd 1 at every prime p≡1 (4), odd ν ≪ p log²p; depth/contact dictionary; 4545 min odd ν = 3 | **ACCEPT-WITH-FIXES** (§6.3); fixes 1–3 applied in pin 4 |
 | 20:41 | `6369f44b96bd01ef3f6e506fc9d43a480e7a5d3c` | §§10–11: flow dual (min ν(C) = max k with Ω−kα nonnegatively carried); odd ν ≪ p^{2/5}log³p via directed switch distance, circulation (9), bad-slit count, Cantor anchors, congruence expansion | **ACCEPT-WITH-FIXES** (§6.4); fixes 1, 3 applied in pin 5 (floor sentence added; citation pending) |
 | 20:52 | `f9779866754d41d31e7795658d2949c46fdd62b5` | §12: cap improved to odd ν ≪_ε p^{3/10+ε} by longest-path heights on marked segments, transition table, band argument, divisor-bound exceptions | **ACCEPT-WITH-FIXES** (§6.5); label fix applied in pin 6 |
-| 21:12 | `85896bfacbb3efca67eb1a0f980909beb403ff3b` | §13: holomorphic-period LP M = m/r − 1; second portal β and W₄; X₀(p)-pullbacks (W₄-even) give ≤ m/2−1, so cannot certify Type II | **ACCEPT-WITH-FIXES** (§6.6) |
+| 21:12 | `85896bfacbb3efca67eb1a0f980909beb403ff3b` | §13: holomorphic-period LP M = m/r − 1; second portal β and W₄; X₀(p)-pullbacks (W₄-even) give ≤ m/2−1, so cannot certify Type II | **ACCEPT-WITH-FIXES** (§6.6); fixes 1–2 applied in a7dbd3e88 |
+| 21:15 | `a7dbd3e88e3926d88229821c9b8dd6d1ddd762a8` | stable candidate: §0 rescoped (Triage BARRIER-SCOPED for §13), normalised real relative cap, mixed-sign perturbation criterion (13) | **ACCEPT** (§6.7) |
 
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
@@ -290,3 +291,18 @@ level-p symbols follows" — correct.
 charter question in exact form). (2) State explicitly that the real functional space includes c·flux, so "pullback from X₀(p)"
 means pullback of relative real cohomology of (X₀(p), cusps). (3) Keep M ≫ p^{7/10−ε} as a corollary only.
 **Verdict pin 6: ACCEPT-WITH-FIXES.**
+
+### 6.7 Stable candidate — `a7dbd3e88`
+* §0 now: Result includes "level-p pullbacks miss the strict period test"; Scope names exactly what §13 does not cover (ℓ-adic,
+  nonlinear, third-kind, non-LP); Triage BARRIER-SCOPED (§13 only). Matches my §6.6 fixes 1–2.
+* Normalised statement: any real linear functional on the relative classes factoring through (X₀(p), cusps), nonnegative on all
+  P and equal to m on Ω, has value ≤ m/2 at α (cap m/2−1 after subtracting the flux) — correct restatement of the even bound.
+* Criterion (13) [checked]: (⇒) average an optimiser over W₄ (U permutes directed paths and fixes C_G, C_F since U∈Γ₀(p)), even part
+  attains m/2−1, odd part vanishes on every tight P (both P, W₄P tight) and has value m on α−β. (⇐) P−W₄P and α−β are absolute
+  cycles; the odd projection of a separating functional is realised by an odd holomorphic differential whose relative periods on
+  tight P vanish (odd ⇒ I(P)=½I(P−W₄P)=0) and are positive on α; finite path set ⇒ small perturbation stays admissible. ✓
+* Expansion citation: Bourgain–Gamburd (Ann. Math. 2008) applies (Zariski-dense free ⟨A,B⟩; Θ⁺ ⊇ ker(F→PSL₂(𝔽_p)) since
+  (−1/p)=1) — acceptable; my Lubotzky suggestion withdrawn.
+* Replays on a7dbd3e88: theta and raney outputs byte-identical; tree clean apart from untracked `.pi/`.
+**Verdict: ACCEPT** (as scoped: PROVED internal results with cross-lab proof-read and the independent replays listed in §§3, 6.1–6.6;
+no ES/Type II claim; Triage BARRIER-SCOPED for §13, NULL otherwise).
