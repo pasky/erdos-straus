@@ -6,7 +6,7 @@ Scope of review: EISEN's PUBLIC work only (D/EISEN.live, .leads, .ready, .done, 
 Replays: `D/REISEN-scratch/` (D = `.pi/side-agents/campaign-z114`), pure Python + sympy, single engine (mine),
 independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN, unverified by author]**.
 
-**Status: IN PROGRESS** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC; final math pin `7a7ead662` reviewed 21:22 UTC).
+**Status: FINAL (pending author .done)** (pin 1 `c78efb3b7` reviewed 19:28 UTC; pin 2 `a6279bd32` reviewed 19:55 UTC; pin 3 `ca3cb6c87` reviewed 20:23 UTC; pin 4 `6369f44b9` reviewed 20:43 UTC; pin 5 `f97798667` reviewed 20:55 UTC; pin 6 `85896bfac` reviewed 21:14 UTC; stable candidate `a7dbd3e88` reviewed 21:17 UTC; final math pin `7a7ead662` reviewed 21:22 UTC).
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -57,8 +57,29 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
   vanishing on a known set K needs span(L₃-loops ∪ K) = H₁, i.e. codim span K ≤ |L₃(p)| ≍ log²p inside dimension ≈ p/6.
   (Author's correction accepted: χ-specific arguments escape this, but fall under Z63 Prop E3.)
 
-## 5. Verdict
-Pending.
+## 5. Overall verdict (final text `0f5723c38`; math unchanged since `7a7ead662`)
+**ACCEPT as scoped.** No ES, Type II, eventual-ES or forcing claim is made, and none is supported. No CLAIMED item.
+What the lane established (labels as in the note; my audit status in brackets):
+1. *Dictionaries (PROVED, elementary)* — q-Burau/MGO degree = HJ length − 1; Raney two-sided cost H≤3 ⟺ negative h≤2 (five-slice);
+   Farey-parent split h_A = 1+h_b(t)+h_d(s); all-odd/Γ(2) three-run form of Type II. [all replayed independently]
+2. *θ-winding (PROVED rel. classical θ/η/λ identities)* — ν onto ℤ, (−1)^ν=χ, formula (5); Type II ⟺ ν=1 on the paired-positive
+   cone; signed three-run words with ν=1 are forced positive. [(5) replayed by direct numerical winding at p=17, 41]
+3. *Positivity realised (PROVED)* — ν-semigroup of actual paired-positive based loops has gcd 1 at every prime p≡1 (4) (Thm 8.1);
+   cap odd ν ≪_ε p^{3/10+ε} (Thms 11.1/12.1, rel. congruence expansion). [proof read; potential monotonicity, transition table,
+   cusp periods, IFS pressure replayed; Step-2/band geometric counting accepted on reading only]
+4. *Scoped barriers (PROVED)* — (i) bounded-class unipotent positivity at ν=1 and actual odd positive ν=3 both occur at 4545, which
+   has no Type II (so neither forces); (ii) exact LP duality M = m/r − 1 and **every real relative-period functional factoring
+   through (X₀(p), cusps)** (more sharply: with zero S₃-sign projection) is capped at m/2−1 < m−1, so level-p real periods /
+   modular symbols cannot certify Type II in that duality. [read and checked; W₄ / elliptic representatives verified numerically]
+5. *Kills (EVIDENCE, exact single-engine + my replays where noted)* — reduced numerator degrees 64/162 at 17/41; critical first-return
+   mean >4 at 409, 5569; descents sinks 938@5569, 84@409; P=1 front (min ν 2/3/8 at 17/241/257); |J|-contour reflection kill;
+   (2,2)-balanced sign selection fails (409: [[14,3],[1227,263]]) [replayed].
+**On the board gap** ("nonlinear / non-abelian Eisenstein cocycles at level p"): narrowed, not closed. Closed in scoped form:
+relation-based routes (abelianisation), fixed-class unipotent positivity (4545), real level-p period functionals in the flow
+duality (W₄/S₃ sign). Open: ℓ-adic/mod-ℓ Eisenstein-ideal functionals, genuinely nonlinear functionals, third-kind differentials,
+and any argument outside the LP. Merel's completion, Massey products and analytic iterated Shimura integrals were not computed
+(the note says so). The remaining gap is the minimum ν=1 — B2 in a new costume.
+**Triage agreement:** NULL for ES; BARRIER-SCOPED for §13 (+ the 4545 controls) → one FRONTIER §6 line (draft in §7). STATUS: none.
 
 ## 6. Pin reviews
 
@@ -317,3 +338,15 @@ no ES/Type II claim; Triage BARRIER-SCOPED for §13, NULL otherwise).
   orientation-preserving map reversing a separating cycle would swap the two sides — contradiction ✓. Primitive ✓.
 * theta replay byte-identical on 7a7ead662.
 **Verdict: ACCEPT.**
+
+## 8. Leads inventory (from D/EISEN.leads, reviewer's keep/retire opinion)
+| lead | author | reviewer |
+|---|---|---|
+| q-deformation / Raney cost as exact selectors | keep as selector | agree (selector only; jets/degree/pressure killed) |
+| Farey-parent split + sign recursion | keep for global attempt | retire as forcing (h=2 ⟹ tied divisor; signs = (J)32 dictionary) |
+| descents (triangle/split/transposition/all-cuts), P=1 front, mod-2 path count, |J| contour | retired | agree (explicit sinks / reflection kill) |
+| §§5–10 θ-winding cone, Thm 8.1, flow dual Ω−2α | keep (proof of mechanism, not ES) | keep — the cleanest reformulation of Type II from this lane; needs a structural flow obstruction that fails at 4545 |
+| §§11–12 sublinear odd cap | keep as result, retire as route to ν=1 | agree (log-p anchor floor) |
+| Hasse fibre J ≡ H_m(λ) mod p | retired | agree (identity correct after my correction; no positivity transfer) |
+| ν=2 tail-swap / forward-backward sector overlap | keep (exact gap) | keep with the 4545 control: ≥118 ν=2 contacts there, never meeting in opposite sheets; primality must enter there |
+| §13 mixed differential / rank criterion (13); odd θ-product differential saturating the odd cap | keep (exploratory, scratch numerics unaudited) | keep as the one live analytic target; the 21:28 scratch period numerics are NOT audited and not claimed |
