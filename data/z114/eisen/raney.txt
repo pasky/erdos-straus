@@ -1,0 +1,27 @@
+control 105 None
+control 625 None
+control 131 (2, 1)
+control 241 (7, 2)
+control 4545 (41, 2)
+composite_zeros_le8e6.txt 285 no negative H<=3: 105
+gstar_zeros.txt 38 no negative H<=3:
+r8_zeros_1e10.txt 12 no negative H<=3:
+star_prime_zeros.txt 14 no negative H<=3:
+p 17 states/edges 17 110 negative first H=1..4 [0, 2, 4, 10]
+modular degrees 64 66
+p 41 states/edges 41 364 negative first H=1..4 [0, 4, 4, 28]
+modular degrees 162 166
+p 73 states/edges 73 784 negative first H=1..4 [0, 0, 16, 34]
+p 193 states/edges 193 2762 negative first H=1..4 [0, 0, 20, 72]
+p 241 states/edges 241 3666 negative first H=1..4 [0, 2, 12, 66]
+p 409 states/edges 409 7150 negative first H=1..4 [0, 0, 16, 80]
+pressure test 3 20 86 548279440164 H=5..10 [228, 1104, 4480, 17848, 71964, 288606]
+p 577 states/edges 577 10984 negative first H=1..4 [0, 0, 36, 142]
+p 2521 states/edges 2521 66944 negative first H=1..4 [0, 0, 8, 192]
+p 3361 states/edges 3361 94684 negative first H=1..4 [0, 0, 16, 222]
+p 5569 states/edges 5569 173416 negative first H=1..4 [0, 0, 32, 286]
+pressure test 1 10 108 365119168 H=5..10 [1168, 7638, 46544, 298620, 1802284, 11060828]
+contour 409 84 3 distinct others 7 min 4
+split 5569 938 3 distinct others 22 min 5
+board 15121 [(1375, 2, -1), (602, 19, -1)]
+board 26881 [(114, 2, -1), (21237, 10, -1)]
