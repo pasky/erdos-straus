@@ -14,11 +14,11 @@ Label: PROVED (elementary obstruction §§1–2,4; §3 relative to CONTACT §11 
 
 Scope: Reuse allows changing powers, partition, common multiplier, orientation and even delay, on the primes of the four supplied labels in §§4–5, and their union over the selected supplies including the prime multipliers and mark-gcd primes of B/B′/B″/E and Theorem 5 in §§18–19. No automatic use of the factors of C's multiplier. The external-prime corollary concerns a restricted set of **replacement multipliers**. Counterexamples to an implication from the supply properties, **not** exclusion for every B or B′ instance. No supply meeting the coincidence condition: Theorem 5 has large FG and HINGE2 C lacks the square class. No impossibility for a new prime supply or for ES.
 
-Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The same script checks the additional RAW example at 4328641. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
+Finite controls: CERTIFIED for the four displayed pairs of rows at `8/241` in §§11,13,14 by Python trial division and direct modular powers, independently replayed by RCOMMON. The same script and an independent reviewer replay check the additional RAW example at 4328641. The obstruction at 2521 in §12 uses small factorizations and reciprocity, also independently checked. No search-completeness claim beyond the stated cases.
 
-Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16 and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`); late RAW example and transfer not yet reviewed.
+Review: RCOMMON cross-lab live review on §§1–19, including the mark-gcd and external-prime refinements, Lemma 16, the RAW transfer and the finite controls (`data/z113/xreview/REVIEW_COMMON.md`).
 
-Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9 and the `8/241` witnesses)
+Triage: BARRIER-SCOPED (Theorems 1–4, 8, 10–15, Proposition 6 and Lemma 16) / METHOD-CX (Theorems 5, 7, 9, the §10 RAW test and the finite controls)
 
 STATUS delta: none
 
@@ -27,7 +27,7 @@ STATUS delta: none
 | Screen | Scope |
 |---|---|
 | F1 odd squares | The character identity in §1 fails on units at an odd square. No exclusion of scaled solutions. |
-| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
+| F2 numerator eight | The obstruction and all the supplies coexist at `8/241` (C subject to Dickson). Theorem 5 is numerator-blind supply only. Theorem 7 instead uses the numerator-four five-slice theorem or the factor 4 in the square-divisibility test; §11 separates its conclusion from eight. The additional RAW example has marks at eight but `p+e+u=4eu`. The one-sign count and the sparse-multiplier bound are obstructions uniform in h, not positivity mechanisms. |
 | F3 composite zeros | Prime base only; no supply asserted at 4545 or on the 285 composites in `data/z58/screens/`. |
 | F4 restricted zeros | No restricted-line output. The uniform results for `p≡1 (8)` say nothing about line zeros. The §12 unit-label criterion fails at 2521, also the obstruction to HINGE2 G. |
 
