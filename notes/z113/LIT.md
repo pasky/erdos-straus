@@ -179,6 +179,7 @@ Everything below is as stated by the authors: unrefereed, not audited unless mar
     * S: −pA lies outside the support subgroup (43,257 cases, all at rung 51, provably confined to r∈{51,119,123,…} because 4∈H);
     * R: residual, no local certificate (0.82%).
     * Maximum first-success depth: **155**, at p=172,538,390,619,841.
+    * Spot check (mine): `scripts/z113_lit_rung.py` confirms that p=172,538,390,619,841 (prime) has least rung exactly 155, with A=43,134,597,654,999 and an exact triple checked by `Fraction`. This checks only that one claim, not the maximality below 10¹⁵.
   * **Priority/novelty flag.** This predates and overlaps conceptually with our z84 PC/FC census (`notes/z84/SUMPROD_EXPAND.md` §5: divisor-residue support S modulo k=4x−p, |S|>φ(k)/2 and S·S=(ℤ/k)^×, to 10¹¹/10¹²) and with our character and subgroup screens.
   * Our STATUS §1F items are different tests (PC/FC windows, (★), II₁), so there is no conflict of results. But any external wording claiming novelty for "character/subgroup classification of failed slices" or for census depth must cite it. Not audited.
 * **Zenodo 25137343** (Dec 16): E(X) ≪ X exp(−c(log X)^{2/3}(log log X)^{1/3}) via BV plus the large sieve, citing Dahan's 5/7. This is **weaker** than our 3/4 (STATUS §1A), so no priority issue.
@@ -292,6 +293,7 @@ No refutation or downgrade was found, so there is no D/ISSUE file.
 
 ## 8. Replay and limitations
 
+* `uv run --offline --no-project --with sympy python -B scripts/z113_lit_rung.py 172538390619841` reproduces the §5 spot check, in under a minute.
 * `uv run --offline --no-project python -B scripts/z113_lit_news.py` prints the catalog totals from the committed index. `--grep 'Straus|Egyptian'` reproduces the §5 ES list. `--fetch DIR` refetches with network; the results will differ later because the sources are live.
 * Family 386 facts: `git -C <clone of openai/math> show 25d68c071:lean/docs/386.md`, `…:history.md`, and `lean/ComparatorChallenges/{BSD,ShaFiniteness}.lean`. The Sutherland page is cited by URL (not archived here).
 * Limitations:
