@@ -124,7 +124,7 @@ random-reachability heuristic (≍ Z² classes within index Z) predicts p^{O(η)
 ≤ 2 d-neighbours; n = dv primitive; distinct q via the rank-one adjugate mod p and Cauchy equality (qdd′ < p/2); two
 cyclic steps compose to one; 0.155 + 1/3 < 0.49; failing q ≤ p^{0.304} < supply p^{0.31}. §11 (pointwise E₂, composite q):
 j²T₀ ≡ r²(x+y)² gives the line without inverting r; collinearity by area O(Y³) < q; the m = 0, c = 0, h = 0 exclusions;
-4n²T₀ ≡ hq/g (mod m); count YH^{3/2}/K⁴ ≤ Y²/K⁴·… for Y ≤ q^{0.3}. §12: Hölder–Parseval mod composite q with gcd(j,q)
+4n²T₀ ≡ hq/g (mod m); count ≪ q^{o(1)}·YH^{3/2}/K⁴ with YH^{3/2} ≤ Y² for Y ≤ q^{0.3}. §12: Hölder–Parseval mod composite q with gcd(j,q)
 multiplicity; exponent q^{−0.043} ⇒ |U| ≤ q^{−0.0027} against window q^{−0.002}; E₄ Markov over integers q via divisors of
 N(α); uniform fallback price ≤ W′ − p/q = O(√q). Calibration (R11/R12.1): threshold p^{1/3−1/1500} sits above the census
 median at all computable p; exponent-level relaxation, NULL-grade.
