@@ -304,6 +304,12 @@ Jacobi formulation (b) is recorded elsewhere was not checked (titles only: `BRAI
 certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up
 to 10¹⁰ (rel. that census).
 
+*Sign statistics (EVIDENCE).*  For the 1272 primes n ≡ 1 (4) in [10⁵, 1.3·10⁵] the even-letter points of S(n) carry the
+sign −1 at 41 843 points and +1 at 23 539; restricted to the 305 primes n ≡ 1 (24): 7935 against 6307 (about 26 ES
+points per prime); no prime in the range has no (−) point (`scripts/z113_tryhard_signs.py 100000 130000`,
+`data/z113/tryhard/signs_1e5.txt`).  At a non-square the sign is unobstructed and −1 is the majority value; at a square
+it is identically +1.  Nothing here bounds the number of (−) points from below at a prescribed n.
+
 *Parity search.*  |S(n)| is odd (K6).  With unordered type counts (O = all letters odd, A, B, C, D) over the 765 primes
 of 𝔐 in (100, 3·10⁵) there is no universal congruence Σ e_k·count_k ≡ r (mod M), M ∈ {2,3,4}, with coefficients
 0 ≤ e_k < M not all zero (`scripts/z113_tryhard_words.py 300000`, `data/z113/tryhard/words_3e5.txt`; EVIDENCE for that
@@ -346,5 +352,6 @@ uv run --offline --no-project python -B scripts/z113_tryhard_checks.py 400      
 uv run --offline --no-project python -B scripts/z113_tryhard_control.py 2000000 # K1 control lines (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, parity search (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 10000000   # census (2 s)
 ```
