@@ -370,6 +370,14 @@ It follows that I_ω(α)+I_ω(β)≤m−2 for every admissible ω. Equality of t
 
 In particular, for **any real linear functional** on these relative classes that factors through (X₀(p), cusps), is nonnegative on the P, and is normalized to take value m on Ω, the value at α is ≤m/2, by equality at β. The cap m/2−1 for I_ω is in the normalization **after** subtracting the flux. This is a restriction on using such functionals as dual certificates, not on their ability to distinguish individual matrices.
 
+**A single sign period (PROVED).** More sharply, only the sign projection for the full deck group Γ₀(p)/Θ≅S₃ can contribute to I_ω(α)−I_ω(β). Here the quotient uses projective groups and reduction mod 2 (surjectivity follows e.g. from R and L^p). The six common Farey edges, now **including** the two omitted edges α and β, give one edge e_{ij} from each F-type color i to each *different* G-type color j by the degree argument of §8. They form an embedded hexagon. In the compact surface the absolute cycle
+
+    α−β = −e_{0,1}+e_{0,∞}−e_{1,∞}+e_{∞,1}−e_{∞,0}+e_{1,0}
+
+uses the tree extensions. Its orientation transforms by the sign of the permutation of the colors. Thus evaluation on this cycle is unchanged by replacing ω by the sign-weighted deck average (without claiming the average stays admissible).
+
+The cycle is **nonseparating**, hence primitive in integral homology: the deck transposition U fixes no open edge of it, since it preserves types and fixes only one color. It has a fixed point in the open surface, represented by the elliptic element [[a,−(a²+1)/p],[p,−a]] in the same coset, where a is even and a²≡−1 mod p. This point is off the hexagon; distinct open edges do not meet. If the cycle separated, the orientation-preserving transposition reversing its orientation would exchange the two complementary components, impossible at that fixed point. Primitivity follows by crossing the cycle once and closing through its connected complement. In particular any differential with zero sign projection is subject to the same equal-period cap.
+
 **Equivalent mixed test (PROVED, elementary given the theorem).** Seek an admissible even differential η attaining I_η(α)=m/2−1 such that in real homology
 
     α−β ∉ span {P−W₄P : I_η(P)=−1}.                               (13)
