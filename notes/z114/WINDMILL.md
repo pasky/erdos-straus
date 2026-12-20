@@ -1,6 +1,6 @@
-Result: All short negative paths are one exchange or less from the least-nonresidue path; in a different Type II windmill even simultaneous reflection symmetry of two marked orbits need not give a marked centre.            Label: PROVED (rel. `DEDEKIND_ES.md` §4 for the ES interpretation; §7 rel. Lean-checked Dirichlet GRH, unrefereed)
-Scope: Localisation and transport, not forcing. No proof of a short negative path for arbitrary p, or of ES. The finite searches are EVIDENCE.
-Review: live cross-model RWINDMILL (Claude Opus) R3 on §§1–4 at `52a8a8089` ACCEPT-WITH-FIXES, replay and independent checks of Lemmas 1–2 below; fixes incorporated. Later sections in progress.
+Result: A Type II windmill with one explicit diagonal anchor admits at most seven transfers from that anchor to every mark in the range of Theorem 6, and has certificate-fixed second involutions on the finite test panel.            Label: PROVED (Theorem 6 rel. Lean-checked Dirichlet GRH, unrefereed); finite panel EVIDENCE
+Scope: Transport, not forcing. No proof that the reachable range contains a centre, of a short negative path for arbitrary p, or of ES.
+Review: live cross-model RWINDMILL (Claude Opus) R3 on §§1–4 at `52a8a8089`, R7 on §§4–6 at `f509e5ac2` ACCEPT-WITH-FIXES, replays and independent checks noted below; fixes incorporated. New §§7ff under review.
 Triage: NULL
 STATUS delta: none
 
@@ -79,7 +79,7 @@ RWINDMILL independently checked the move counts at every $A$ for primes $1\bmod8
 
 **Lemma 4 (PROVED).** Take $G,a,b,c,k\ge1$, $G$ squarefree, $w\in\mathbf Z$ and
 $$p=4(Gab+w^2)-k,\qquad a+b=ck,\qquad 4w^2<p.\tag{1}$$
-On unordered $\{a,b\}$ the reflection $w\mapsto-w$ fixes just the unordered Type II solutions. In particular the cardinality of this entire set is **not** of known odd parity: at 193 there are two fixed points (finite check §6, consistent with the older parity tests of `WINDMILL.md` §3). Any parity argument must use a subfamily or different weights.
+At our primes, on unordered $\{a,b\}$ the reflection $w\mapsto-w$ fixes just the unordered Type II solutions in the normalisation of `Z62_PARITYF.md`. In particular the cardinality of this entire set is **not** of known odd parity: at 193 there are two fixed points (finite check §6, consistent with the older parity tests of `WINDMILL.md` §3). Any parity argument must use a subfamily or different weights.
 
 *Proof.* The set is finite since $k\le a+b$ and $4Gab-a-b\ge2Gab$. At $w=0$ multiply by $c$ to get the squarefree-normalised equation $4Gabc=a+b+pc$ of `Z62_PARITYF.md` Prop 1.2/Cor. 1.4. The denominators are $Gab,pGac,pGbc$. For uniqueness in this normalisation, the three p-stripped pair products divided by the remaining p-stripped denominator are $Ga^2,Gb^2,Gc^2$ in some order; $G$ and the three square roots are recovered uniquely, with $c$ singled out by the denominator not divisible by p. A common square in an unnormalised G moves to all three variables. There is no $a=b$ at $w=0$ for these primes (the equal-denominator test in that note, Lemma 1.1). ∎
 
@@ -93,7 +93,7 @@ of discriminants $4M_k$ and $4(p+4D)$. Reflection reverses both middle coefficie
 $$f(4Gcb-1)+16Hw^2=1+4Hp.$$
 At a central flag ($w=0$), $\chi(f)=-1$ by `notes/z84/GEOM_LATTICE.md` Thm 3(a), or directly since $p\equiv-4Ga^2\bmod f$ and $(G/f)=1$ by reciprocity. Therefore $\chi(k D)=-1$ by $kf\equiv4D\bmod p$ (none of $G,a,b,c$ is divisible by p). This necessary sign will be imposed in §7.
 
-The full signed set is nonempty for a trivial reason: if $w$ is odd and $p-4w^2\ge5$, start with $a=1,b=2,k=3,c=1,G=(p-4w^2+3)/8$, then normalise. The question is whether such points can lead to a centre. Reflection on the *bipartite graph* of (2) fixes every vertex and interchanges parallel edges at $\pm w$. Hence the degree of each vertex modulo two is precisely its central incidence modulo two. **Connectivity by itself says nothing about this parity.**
+The full signed set is nonempty for a trivial reason: if $w$ is odd and $p-4w^2\ge5$, start with $a=1,b=2,k=3,c=1,G=(p-4w^2+3)/8$, then normalise. The question is whether such points can lead to a centre. Reflection on the *bipartite graph* of (2) fixes every vertex and interchanges parallel edges at $\pm w$. Hence the degree of each vertex modulo two is precisely its central incidence modulo two. **Connectivity by itself says nothing about this parity** (compare the reachability distinction at (J)82). In §7 we change both the set and the first involution.
 
 ## 6. Transport in actual reduction cycles
 
@@ -111,7 +111,7 @@ The successive transfers are $R^2$ on $Q_K$, $R^{12}$ on $Q_D$ with $D=2$, and $
 |---|---|
 |F1|At odd squares no $w=0$ by Type II T1 (`Z62_PARITYF.md` Prop. 2.4); at $73^2$ there are nevertheless 350 absolute-$w$ states. The sign and field hypotheses of §7 do not transfer.|
 |F2|At 8/131 and 8/241 there are 2 and 6 absolute-$w$ states respectively but no centre. Also $kf+8w^2=p+8D$ has no integral middle slot $2\sqrt8 w$ for the unscaled $Q_D$ at $w\ne0$. Graph reachability is not a 4-specific positivity mechanism.|
-|F3|4545 has 476 absolute-$w$ states and no centre. A signed shifted point at a composite is not a certificate.|
+|F3|4545 has 476 absolute-$w$ states and no centre. The prime bijection does not apply to composites: at 105 there are two centres in (1), not the raw count of decompositions with two denominators divisible by 105.|
 |F4|The target is full Type II, not (★); the panel has centres including 6 at 409 and 2 at 3361. No threshold or large-zero inference from this panel.|
 
 ```sh
@@ -119,28 +119,53 @@ ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z114_windmill_pencils.py | diff -u data/z114/windmill/pencils.txt -
 ```
 
-## 7. Getting both reflections, but not their marked centre
+RWINDMILL replayed §6; independent residual-factorisation counts at all ten primes match the $w=0$ column.
 
-**Proposition 5 (PROVED rel. Dirichlet GRH; Lean-checked, unrefereed per `notes/z84/LIT_SCOUT.md` §2; deduction not formalised).** Fix $0<\epsilon<1/6$ and a sufficiently large prime $p=1\bmod24$. No numerical onset claimed. For **every** $k=3\bmod4$, $1\le k\le p^{1/6-\epsilon}$, there is a prime $d$ and a flag $(k,d,w)$ with $\chi(kd)=-1$, $w\ne0$, for which both forms are carried to their reflections by integral shears through diagonal forms, yet neither diagonal is marked with those labels. More precisely $k\mid w$, and writing $T^j(X,Y)=(X+jY,Y)$,
-$$ Q_K=[1,0,-M_k]\circ T^w,\qquad Q_D=[k,0,-(p+4d)/k]\circ T^{2w/k}.$$
-The unmarked factor $(p+4d)/k$ is $3\bmod4$ and negative under $\chi$. So even the two simultaneous symmetries with this sign and these integral midpoints do not suffice. The shear formulas apply also at square discriminants without asserting closed cycles there.
+## 7. An odd source and two matchings
+
+**Proposition 5 (PROVED).** Let $p\ge73$ be prime, $p=1\bmod24$. Form $\mathcal X$ from (1) with $w\ge0$, **ordered** $a,b$. Keep all states with $a\ne b$ and only the following one with $a=b$. Take $w_0\in\{1,2,4\}$ with $w_0^2\equiv M_3\bmod9$. Use
+$$ k=3,\quad a=b=3,\quad c=2,\quad G=(M_3-w_0^2)/9,\quad w=w_0,$$
+then normalise. The three squares give exactly the three possibilities $1,4,7$ since $M_3=1\bmod3$. Also $M_3>16$. Thus $S:a\leftrightarrow b$ has exactly one fixed point, the **anchor**, and $|\mathcal X|$ is odd. This is a selection of one diagonal, not an assertion that the full set of diagonals has odd size. By Lemma 4 we keep every centre ($w=0$).
+
+Contract the $S$-pairs, retaining the single anchor. On these vertices permit the following **reversible** steps. A presentation may undo normalisation, i.e. divide $a,b,c$ by any common divisor $j$ and multiply $G$ by $j^2$. Renormalisation of a presentation gives the original vertex. Use either order of the endpoints.
+
+* **Shear.** With $e\mid G$ mark $[x,2w,-(G/e)b]$, $x=ea$. At the same $k,x$ join any two vertices with $w'=w\bmod x$. The forms differ by $T^{(w'-w)/x}$, $T^i(X,Y)=(X+iY,Y)$, because both have determinant $-M_k$. This includes reassigning the allocation at an identical form. It is defined even for square $M_k$.
+* **Refactor.** At the same $D,w$ replace $k$ by a divisor $m$ of $f$ with $m=k\bmod4L$. Replace $f$ by $kf/m$, still $-1\bmod4L$ (since $m$ is a unit), and use (2). The reverse step exchanges $m$ for $k$. This is NOT a proper class assertion.
+* **Optional reduction.** Allow common reduction cycles at K, H as in §6, or at D via $[k,4w,-f]$, with either sign of $w$, using only nonsquare invariants. Use normalised presentations for these additional moves. These are not needed in Theorem 6.
+
+Let $v_0,\ldots,v_r$ be a simple path from the anchor to a centre. Label the two copies of each $v_i$ for $i>0$ by 0 (increasing order) and 1 (decreasing); the anchor has just copy 0. Pair the anchor with $(v_1,0)$ and each $(v_i,1)$ for $1\le i<r$ with $(v_{i+1},0)$. Fix $(v_r,1)$ and use $S$ everywhere else. This is an involution $J$ with **exactly one** fixed point and it is Type II. Conversely any involution supported on transfers or $S$-pairs, with fixed points only at centres, needs a centre in the anchor component: that component has odd size before contraction. ∎
+
+**Actual finite construction (EVIDENCE).** `scripts/z114_windmill_anchor.py` builds $S,J$ on the requested primes and 5569, 9601, 21841. It uses breadth-first search, limiting optional H moves to $H\le250$, checks both involution laws and the fixed sets on **all** retained ordered points, and checks each exit in rational arithmetic. The paths in `data/z114/windmill/anchor.txt` need two or three transfers. This finds paths, not a local rule guaranteeing any exit. At 409 the exit is $(117,818,95706)$, at 3361 it is $(841,974690,28266010)$. One engine. The unselected transfer graph itself does **not** give a handshake proof. Counting one edge per common $(k,x,w\bmod x)$ shear key and per refactor key $(D,w,\{k,m\})$ between distinct contracted vertices, the other odd-degree noncentres at 409, 577, 2521, 3361 number 21, 31, 119, 161 respectively. A path chooses only some edges; it has to find a centre, not just traverse this graph.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z114_windmill_anchor.py | diff -u data/z114/windmill/anchor.txt -
+```
+
+**Screens.** The anchor alone is not prime-specific and cannot be the whole forcing argument. At odd squares $1\bmod24$ the same selection can leave a singleton source with no possible exit. At composites including 4545 use the §6 scope, not the prime bijection. The numerator-8 analogue would need $k\equiv-p\bmod8$, so the $k=3$ source does not apply at 131 or 241. The exit rule permits full Type II including the (★)-zero and restricted-zero cases.
+
+## 8. Uniform transport from the anchor
+
+**Theorem 6 (PROVED rel. Dirichlet GRH; Lean-checked, unrefereed per `notes/z84/LIT_SCOUT.md` §2; deduction not formalised).** Fix $0<\epsilon<1/8$. At every sufficiently large prime $p=1\bmod24$ the anchor reaches **every** retained state with
+$$ k\le p^{1/8-\epsilon},\qquad \min(a,b) k^2\le p^{1/2-\epsilon} \tag{3}$$
+by at most seven shear or refactor steps, without touching $w=0$ at any intermediate vertex. Here a,b may be in any permitted presentation. No numerical onset claimed. In particular any Type II solution in (3) supplies a path-supported $J$ of Proposition 5, not just an isolated centre in an unrelated component.
 
 *Prime input.* For use here and below, take a set of unit classes of relative density $\rho$ modulo $Q$, with at most three further prescribed quadratic character signs of moduli $p^{O(1)}$, simultaneously feasible **on each** selected class. At scale $X=p^{O(1)}$, also $Q=p^{O(1)}$, the smoothed log-weighted prime count on $(X/2,X)$ is
 $$\ge c\rho X-O(\sqrt{\varphi(Q)\rho X}\log^2 p)$$
 for a fixed smooth nonnegative nonzero bump. Indeed use the usual Dirichlet explicit formula under GRH (as in `notes/z86/WILD.md` §2.2, with general characters: nonprincipal sums $O(\sqrt X\log^2 p)$ by the rapidly decreasing Mellin transform and the standard zero count, removing prime powers and conductor primes; the principal term is the integral times $X$). On the common unit group the supported density is $\ge\rho/8$ by the coset hypothesis. The sum of absolute Fourier coefficients is at most $\sqrt{\varphi(Q)\rho}$ by Parseval and Cauchy, since multiplying by each quadratic sign indicator costs at most one. This argument also allows imprimitive or redundant signs.
 
-*Proof of Proposition 5.* Use $d=-M_k\bmod k$, $d=-1\bmod8$, $(M_k/d)=1$, $\chi(d)=-\chi(k)$. These are compatible: $M_k$ is coprime to $k p$, and setting $d=-1$ at every odd prime dividing $M_k$ ensures the required sign by reciprocity; the p component is free. The first two congruences give one unit class modulo $8k$. Apply the prime input at $X=k^2 p^\epsilon$. Then $kd<\sqrt p/2$, and $d\nmid M_k$. Take $0<w<kd$ with $w=0\bmod k$, $w^2=M_k\bmod d$. This is (2) with $L=d$, since $M_k+d=0\bmod k$. The formulas now follow by expansion; the two shear paths stay simple since $w^2<M_k$ and $4w^2<p+4d$. At $w=0$ the same labels would require $d\mid M_k$, equivalently the congruence $(p+4d)/k=-1\bmod4d$ given $k\mid p+4d$. It fails. The sign follows from $k((p+4d)/k)\equiv4d\bmod p$. ∎
+*Proof of Theorem 6.* At fixed $k$ all vertices admitting $a=1$ are one shear apart: take $x=1$. Below, such a vertex will always admit $b>1$ and so is retained. The prime input will be used with $\eta=\epsilon/4$ at scales $X$ for which $\rho X/(\varphi(Q)\log^4 p)\to\infty$. In all uses the number of primes supplied dominates $\log p$, so we may avoid prime factors of a bounded number of positive integers $\le p^{O(1)}$.
 
-**Proposition 6 (PROVED rel. the same input).** Fix $0<\epsilon<1/4$. For each sufficiently large prime $p=1\bmod24$, keep **only** edges of (2) with $w\ne0$ and $\chi(kD)=-1$. For each $s=\pm1$, the vertices
-$$ k\le p^{1/4-\epsilon},\ \chi(k)=s,\ k=3\bmod4;\qquad L\le p^{1/4-\epsilon},\ \chi(D)=-s$$
-lie within distance three of a common row $r_s$ ($r_+=3$). The paths are in the full incidence graph on the retained edges, **not** necessarily in the same proper reduction cycles. This is a supply of changes of label at the prescribed prime, entirely off the fixed locus.
+1. **Enter row 3.** Choose $v=1$ or 5 with $v=w_0\bmod3$. Then $6\mid M_3-v^2$ since $M_3=1\bmod6$. The usual $a=1,b=2$ state at $v$ admits $x=3$ via $e=3\mid (M_3-v^2)/2$. One shear from the anchor ($a=3,e=1$ before normalisation) gets there.
+2. **Bridge from row 3 to the requested row k.** Choose an odd prime $d\in(X/2,X)$ at $X=k p^\eta$ such that $d\nmid k(p+8)$, $(M_k/d)=1$, and $M_k+d$ is square modulo $k$. Indeed take $Q=k$. At primes $l\ge5$ of $k$ require $M_k+d$ a nonzero square mod $l$, omitting $d=0$; this permits at least $(l-3)/2$ classes and roots lift. At $3^e\parallel k$ prescribe $d=9-M_k\bmod 3^{\min(e,3)}$; it lifts since the quotient after removing 9 is $1\bmod3$ when $e>2$. Thus $\rho\ge p^{-o(1)}$ by the elementary bound $\omega(k)=o(\log p)$. The quadratic sign is feasible in each class since $(4M_k,k)=1$.
 
-*Proof.* Choose $r_-$ a prime $3\bmod4$ of negative sign $\ll\log^6 p$ by the prime input. For row $k$ seek a common column prime $d$ with $\chi(d)=-s$. For $j=k,r_s$ we want $(M_j/d)=1$ and $M_j+d$ square modulo $j$. For any fixed $\eta>0$ the following gives $d\le k p^\eta$. Take $Q=8\operatorname{lcm}(k,r_s)$, $d=-1\bmod8$. For each $l^e$ exactly dividing its odd part, use $j$ with the larger valuation. The required residues for the other row agree at their common precision. Require
-$$ (d/l)=(-1/l),\qquad d+M_j\text{ square modulo }l^e.$$
-This costs at most a constant factor at each prime. Indeed for $l\ge7$ use $d=t^2-M_j\bmod l$ with $t,d$ nonzero and the indicated sign; $\sum_{t\bmod l}(\frac{t^2-M_j}{l})=-1$ (count a difference of squares equal to the nonzero $M_j$), so there are at least $(l-5)/2$ usable t, two per residue, and unit roots lift. At 3 and 5 if a unit root is unavailable, $d=-M_j$ has the required sign (at 3 use $p=1\bmod3$; at 5 a nonsquare $M_j$ allows a unit root). Prescribe $d\equiv l^2-M_j\bmod l^{\min(e,3)}$, which lifts by removing $l^2$ when $e>2$.
+   Now choose a prime $m\in(X/2,X)$ at $X=d^2 p^\eta$ with
+   $$m=k\bmod4d,\quad m=3\bmod8,\qquad ((p+4d)/m)=((p+8)/m)=1$$
+   (the last two are Legendre symbols). This is one unit class mod $8d$; both signs are simultaneously feasible since both numerators are $1\bmod4$ and coprime to $8d$, so one can take $m=1$ at all their odd prime factors for compatibility. In particular $m>d>k$ for large p.
 
-The resulting density is $p^{-o(1)}$ or larger by the elementary maximal order bound on $\omega(Q)$. All additional signs are feasible on each such class: for primes $l\mid Q$ reciprocity gives $(l/d)=1$; for other odd primes dividing either $M_j$ we may prescribe $d=-1\bmod l$ to show compatibility (not added to $Q$). Again $p$ is free. Use the prime input at $X=k p^\eta$. CRT now gives a nonzero solution of (2) for each row with $0<w<jd$, using the root modulo d and the root modulo j. With $\eta$ small compared with $\epsilon$, these are inside the height bound, even for rows up to $p^{1/4-\epsilon/2}$.
+   Rows $k,m$ admit a **common shift** $0<w_1<kmd$ at $D=d$ ($a=1,G=d$). In (2) the two requirements agree modulo $d$ since $m=k\bmod4d$, and have roots there by $(M_k/d)=1$. Modulo k the square condition was imposed, modulo m it follows from $((p+4d)/m)=1$. Apply CRT; the root mod d is nonzero. Likewise rows $3,m$ have a common $0<w_2<6m$ at $D=2$. Here $M_3+2=3\bmod6$, the two parity requirements agree since $m=3\bmod8$, and the remaining square condition follows from $((p+8)/m)=1$. The shifts obey $4w_i^2<p$ since $kmd\le k^4 p^{4\eta}=o(\sqrt p)$. In each pair the rows are coprime and both divide the same $p+4D-4w_i^2$, so the change of row really is a refactor. Thus after step 1 use: shear to $(3,2,w_2)$, refactor to $(m,2,w_2)$, shear to $(m,d,w_1)$, refactor to $(k,d,w_1)$.
+3. **Enter the desired allocation.** Take the smaller endpoint $a$ of the target state. Choose a prime $s$ at scale $X=k^2p^\eta$ with $s=-1\bmod k$, $(M_k/s)=1$, $s\nmid a$. As in step 2 this is compatible. CRT gives $0<y<as$ with $y=w\bmod a$ and $y^2=M_k\bmod s$. Here $as=o(\sqrt p)$ by (3). The state $a'=1,b'=s,G'=(M_k-y^2)/s,c'=(1+s)/k$ admits $x=a$ because $a\mid M_k-w^2$ implies $a\mid G'$. Reach this state by one shear with $x=1$; now take $x=a$ and shear to the target.
 
-Finally for a given column $D=Ga^2$ choose a row prime $k\le L p^\eta$ of sign $s$, $k\equiv4-p\bmod32$, with $(\frac{p+4D}{k})=1$, and $M_k$ square modulo $L$. For this last condition impose a nonzero square $p+k\bmod l$ at each odd $l\mid L$, avoiding $k=0\bmod l$. This costs a constant factor for $l\ge5$. At 3 if necessary use $k\equiv36-p\bmod27$, so $M_k\equiv9\bmod27$; at 2 the chosen class gives $M_k=1\bmod8$. The modulus is $O(L)$ with density at least $p^{-o(1)}$. The other two signs are compatible: $p+4D$ is odd and coprime to $pL$, and the positive symbol can be imposed even if it is a square (for compatibility take k a square at all its odd prime factors and use $p+4D=1\bmod4$). Use the prime input at $X=L p^\eta$. Again CRT modulo $Lk$ gives (2) with a nonzero root modulo k, $0<w<Lk$, in range. This row is in the extended range just proved, giving the third step. ∎
+Delete any repetitions to obtain a simple path. No intermediate state requires a central flag, or another diagonal. This proves the theorem. ∎
 
-**Gap.** These graph and reflection statements are deliberately proved for pairs away from $w=0$. They give no odd degree. At $w=0$ the needed arithmetic changes from two square conditions to the single *zero* class $kL\mid M_k+D$; even the shears of Proposition 5 pass through unmarked centres. No marked fixed point at an arbitrary prime follows.
+**Remaining gap.** The parity source is now independent of the target, and the transfers act within the selected set. But (3) has not been shown to contain **any** centre. Even simultaneous integral midpoints of both marked orbits do not pay: at $p=409$, $(k,D,w)=(3,47,3)$ has $a=1,b=2,c=1$, $Q_K=[1,0,-103]\circ T^3$, $Q_D=[3,0,-199]\circ T^2$; at zero (2) would require $141\mid150$. This example has $\chi(3\cdot47)=-1$ by reciprocity ($409=33\bmod47$ and $(33/47)=-1$). The issue is the simultaneous **mark**, not the existence of individual symmetry axes.
