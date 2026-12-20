@@ -1,6 +1,14 @@
 # z113 HSUPPLY — live cross-lab hostile review (RHSUPPLY, Claude Opus)
 
-Status: IN PROGRESS (live); last author pin reviewed `7db49c7fd`. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
+Status: **FINAL** (2026-12-20 ~18:30 UTC). Final author SHA `397248bca3caa5faa0dd5193f7351e14c8936f1b` (last math
+`7db49c7fdc8b499a4e771ab6ac8d9556dccb6311`; `397248bca` changes only §0 Label/Review metadata). All pins reviewed.
+
+**Overall verdict: ACCEPT-WITH-MINOR-FIXES.** Correct, honestly scoped, no ES claim. Labels: PROVED (elementary; §5 rel.
+Baker–Wüstholz; §§8,11 rel. Dirichlet), CONDITIONAL only for the §4 Bunyakovsky infinitude illustration, CERTIFIED for
+§6 (66529), §11 example (2521), §§12–13 (57241, 101641). Triage: BARRIER-SCOPED + METHOD-CX (the §0 Triage line says only
+BARRIER-SCOPED — fix at export). STATUS delta none — agreed. Remaining minor fix: Triage line. Nothing here supplies a
+paid label at a prescribed prime; every route tested reduces to B2 (RAW §14 launch with H>p/4 or its Type I mate, §10).
+At the final SHA all three author scripts (`slots`, `pivots`, `isolation`) re-run green from a clean archive. Author branch `side-agent/z113-hsupply` (worktree `…-agent-worktree-0025`); base `8d6d77ed1`.
 Reviewer scratch (scripts, replays): `.pi/side-agents/campaign-z113/RHSUPPLY-scratch/` in the main checkout.
 Labels below: "reviewer" marks RHSUPPLY-originated math or computation (unverified by the author unless stated).
 
