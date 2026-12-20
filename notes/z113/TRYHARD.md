@@ -5,8 +5,10 @@
 ```
 Result: No proof and no new mechanism.  Eleven first-principles routes to "4/p at a prescribed hard prime" were tried
         and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated (NF1, NF2 machine-checked)
-        and one elementary lemma (W, §3 K11: the 2-adic/Jacobi anatomy of the word set xyz − x − y = n).
-Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W); EVIDENCE (statistics, K1, K11).
+        and one elementary lemma (W⁺, §3 K11): on the word set xyz − x − y = n a point with an even letter x lies on
+        one of three explicit ES lines iff the Jacobi symbol (n/(xz−1)) is −1; the tied class mod 4x is 'class −1 mod x
+        plus one sign'.  This forces nothing (B2 with modulus x).
+Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, Lemma W⁺); EVIDENCE (statistics, K1, K11).
 Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
         they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
 Review: none (public-math reviewer lane, if assigned, follows D/TRYHARD.live).
@@ -36,9 +38,9 @@ Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said oth
 | K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
 | K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
 | K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
-| K11 | parity law on the 2-adic types of S(n) = {xyz − x − y = n} | passes (types A, B, D₃ empty at squares) | blind | reproduces zeros 105, 4545; (★)-zeros 5569, 9601, 83449, 102001 | dead (no congruence found); Lemma W kept |
+| K11 | S(n) = {xyz − x − y = n}: fibre class mod x + one Jacobi sign (Lemma W⁺); parity law on its 2-adic types | passes (sign is +1 at squares) | **names where 4 enters**: numerator 4 = the sign (n/w) = −1 | zeros 105, 4545 of U reproduced; three-line union: 105 only | no forcing (B2 with modulus x); no parity law; Lemma W⁺ kept |
 
-None passes F2 by naming where 4 enters; all end at "one divisor of one integer in a class whose modulus is part of the
+Only K11 names where 4 enters (as a quadratic sign on a numerator-free point set), and it forces nothing; all end at "one divisor of one integer in a class whose modulus is part of the
 solution" (B2), as STATUS §0 says.
 
 ## 2. Normal forms used (PROVED, elementary; CERTIFIED finite check)
@@ -223,39 +225,69 @@ hypercycle |w|² + p√q·Im w = q²c² (in general λ, τ are in the maximal or
 One orbit against countably many curves of measure zero with polylogarithmically many expected incidences: a
 Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidistribution").  Reading only, Assessment.
 
-### K11. Two-adic anatomy of the word set S(n) and a search for a parity law.  DEAD (no law); one lemma kept.
-Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ words [x, z, y] of continuant n; the x-fibre is
-{w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  A point is an ES triple as soon as one letter is divisible by 4
-(4 ∣ z: (★); 4 ∣ x or 4 ∣ y: the a = 1 line, since then nz + 1 + b = 4bzd with b = yz − 1, x = 4d).  This is the campaign's
-U_II line; the check below reproduces its two zeros 105, 4545 among odd non-squares n ≡ 1 (4), n ≤ 20001 (`Z59_CONV2.md`).
+### K11. The word set S(n): the numerator 4 is one Jacobi symbol (Lemma W⁺); parity-law search.  NO FORCING; lemma kept.
+Let n ≡ 1 (mod 4) and S(n) = {(x,y,z) ∈ ℕ³ : xyz − x − y = n} (HJ words [x, z, y] of continuant n; equivalently
+factorisations zn + 1 = (xz − 1)(yz − 1); the x-fibre is {w ∣ n + x : w ≡ −1 (mod x)}, w = xz − 1).  S(n) is a
+"numerator-free" object: it is non-empty for trivial reasons (x = 1, 2) and has ≍ log²n points.
 
-**Lemma W (PROVED, elementary; verified on every point with an even letter for the 765 primes of 𝔐 below 3·10⁵ and
-for the odd squares m², 11 ≤ m < 400).**  Let (x,y,z) ∈ S(n) with x even and w = xz − 1 (an odd divisor of n + x). Then
+**Lemma W⁺ (PROVED, elementary, except the all-odd case of (c), which is CERTIFIED only; exact check on all 641 896
+points of S(n) for every n ≡ 1 (4), 5 ≤ n ≤ 60 000, `scripts/z113_tryhard_wplus.py`).**
 
-| type | condition | Jacobi symbol (n/w) | what the point gives |
+(a) *Three lines.*  A point (x,y,z) ∈ S(n) gives an explicit solution of 4/n = 1/X + 1/Y + 1/Z when
+  * (i) 4 ∣ z: (X,Y,Z) = (xyd, xdn, ydn), d = z/4  [Type II, c = 1: (★)];
+  * (ii) 4 ∣ x: (bd, zdn, bzdn), d = x/4, b = yz − 1  [Type II, a = 1]; symmetrically for 4 ∣ y;
+  * (iii) 4 ∣ yz − 1: (xad, xd, nad), a = xz − 1, d = (yz − 1)/4  [Type I, b = 1, e = z]; symmetrically for 4 ∣ xz − 1.
+
+  (Proofs: (n+x+y)/(xydn) = z/(dn); (zn+b+1)/(bzdn) = (n+y)/(bdn) = x/(dn); (n(1+a)+x)/(nxad) = (nz+1)/(nad) = 4/n.)
+
+(b) *Jacobi criterion.*  Let x be even and w = xz − 1 (an odd divisor of n + x).  Then
+
+| type | condition | (n/w) | lines |
 |---|---|---|---|
-| A, B | 4 ∣ x or 4 ∣ z | −1 | an ES triple |
-| C | x ≡ z ≡ 2 (mod 4) (then y ≡ 1) | +1 | 4/n = 1/(x′yz′) + 2/(nyz′) + 1/(nx′z′), x = 2x′, z = 2z′ |
-| D | x ≡ 2 (mod 4), z odd (then y ≡ 3) | χ₋₄(z) | 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
+| A, B | 4 ∣ x or 4 ∣ z | −1 | (ii) resp. (i) |
+| D₃ | x ≡ 2 (4), z ≡ 3 (4) (then y ≡ 3) | −1 | (iii) |
+| C | x ≡ z ≡ 2 (4) (then y ≡ 1) | +1 | none; 4/n = 1/(x′yz′) + 2/(nyz′) + 1/(nx′z′), x = 2x′, z = 2z′ |
+| D₁ | x ≡ 2 (4), z ≡ 1 (4) (then y ≡ 3) | +1 | none; 2/n = 1/(x′yz) + 2/(nyz) + 1/(nx′z) |
 
-*Proof.*  n ≡ −x (mod w), so (n/w) = (−x/w) = (−1/w)(2/w)^{v₂(x)}(x′/w) with x′ the odd part of x, and w ≡ −1 (mod x′)
-gives (x′/w) = (−1/x′)(−1)^{(x′−1)(w−1)/4}.  If 4 ∣ x or 4 ∣ z then w ≡ 3 (4), and w ≡ 7 (8) whenever v₂(x) is odd: the
-symbol is −1.  If x ≡ z ≡ 2 (4) then w ≡ 3 (8): (−1)(−1)(+1) = +1.  If x ≡ 2 (4), z odd then w ≡ 1 (4),
-(2/w) = (−1/x′z), (x′/w) = (−1/x′): the symbol is (−1/z).  ∎
+  so **the point lies on one of the three lines ⟺ (n/w) = −1.**
 
-So for x ≡ 2 (4) the four lifts of the fibre class −1 (mod x) to modulus 4x form a coset of a Klein four-group and are
-separated by the two *quadratic* characters χ_n and χ₋₄: B = (−,−), C = (+,−), D₁ = (+,+), D₃ = (−,+).  Consequences:
-(i) at a square only C and D₁ occur (0 points of type A, B, D₃ at the 195 squares tested): T1 is carried by three
-strata, and D₃ — "a nonresidue divisor in the wrong class" — is not ES; (ii) the non-quadratic part of the class
-condition is exactly membership in S(n).  ES on this line is the statement that the ≍ log²n integral points of the
-affine cubic surface xyz − x − y = n reach a prescribed 2-adic region; reciprocity decides the signs of a *given* point
-but does not produce points.
+(c) At an odd square no point of S(n) lies on (i)–(iii) (for points with an even letter by (b); for all-odd points
+checked only, n ≤ 60 000).
+
+*Proof of (b).*  n ≡ −x (mod w), so (n/w) = (−x/w) = (−1/w)(2/w)^{v₂(x)}(x′/w) with x′ the odd part of x, and
+w ≡ −1 (mod x′) gives (x′/w) = (−1/x′)(−1)^{(x′−1)(w−1)/4}.  If 4 ∣ x or 4 ∣ z then w ≡ 3 (4), and w ≡ 7 (8) whenever
+v₂(x) is odd: the symbol is −1.  If x ≡ z ≡ 2 (4) then w ≡ 3 (8): (−1)(−1)(+1) = +1.  If x ≡ 2 (4) and z is odd then
+w ≡ 1 (4), (2/w) = (−1/x′z), (x′/w) = (−1/x′): the symbol is (−1/z); the congruence xyz − x − y ≡ 1 (4) forces y ≡ 3 (4),
+so 4 ∣ yz − 1 exactly when z ≡ 3 (4).  ∎
+
+**Corollary (sufficient criterion with the 4 removed).**  If for some even x the integer n + x has a divisor w with
+w ≡ −1 (mod x) and Jacobi symbol (n/w) = −1, then ES(n), explicitly.  For x ≡ 2 (4) the four lifts of the fibre class
+−1 (mod x) to modulus 4x form a coset of a Klein four-group, separated by the quadratic characters χ_n and χ₋₄; two of
+the four lifts are ES.  So on S(n) the class condition modulo 4x of NF1 is: *the numerator-free class −1 modulo x, plus
+one quadratic sign*.  This is the precise place where 4 enters (F2): the points of S(n) are common to all numerators,
+and numerator 4 is the sign (n/w) = −1; for numerator 8 the lift is from modulus x to 8x, whose kernel is ℤ/4 × ℤ/2
+for x ≡ 2 (4) (already (ℤ/16)^× for x = 2), not of exponent two, so the line 8 ∣ z is not cut out by quadratic symbols.
+It is also where T1 lives: at a square the sign is always +1.
+
+*What it does not give.*  Reciprocity decides the sign of a *given* point but produces no point: when (x/n) = −1 the
+integer n + x has a prime factor ℓ with (n/ℓ) = −1, but ℓ (or a divisor containing it) must still lie in the class
+−1 modulo x, and (x/n) = −1 forces a nonresidue prime q ≥ 11 into x, so the group (ℤ/x)^× is not of exponent two.
+B2 survives with modulus x in place of 4x.  The three lines are known individually to the campaign ((★); a = 1;
+Type I b = 1); the line (i) ∪ (ii) is `Z59_CONV2.md`'s U, with zeros 105 and 4545 among odd non-squares.  Whether the
+Jacobi formulation (b) is recorded elsewhere was not checked (titles only: `BRAINSTORM/y5_even_middle.md`,
+`y4_oneodd_slices.md`); no novelty is claimed.
+
+*Census (engine validation, not a new record).*  `scripts/z113_tryhard_wplus_census.c`, n ≡ 1 (4) non-square, n ≤ 10⁷
+(2 498 419 integers; quick search over w ≤ 599, complete enumeration for the rest): no point on (i) ∪ (ii) exactly at
+105, 4545 (agreeing with the campaign's U census); no point on (i) ∪ (ii) ∪ (iii) exactly at 105.  Since (i) ∪ (ii) is
+certified by the campaign to 10¹⁰, the three-line union has no zero other than 105 among odd non-squares n ≡ 1 (4) up
+to 10¹⁰ (rel. that census).
 
 *Parity search.*  |S(n)| is odd (K6).  With unordered type counts (O = all letters odd, A, B, C, D) over the 765 primes
 of 𝔐 in (100, 3·10⁵) there is no universal congruence Σ e_k·count_k ≡ r (mod M), M ∈ {2,3,4}, with coefficients
 0 ≤ e_k < M not all zero (`scripts/z113_tryhard_words.py 300000`, `data/z113/tryhard/words_3e5.txt`; EVIDENCE for that
 menu only).  Totals: O 8732, A 8925, B 3585, C 8660, D 10572 of which D₃ 2371.  On this range (★) fails at 5569, 9601,
-83449, 102001 and the a = 1 line at 2521, 66529, as certified earlier by the campaign; no prime has A = B = ∅.
+83449, 102001 and the a = 1 line at 2521, 66529, as certified earlier by the campaign.
 Prior campaign form of the parity question: (J)2, `notes/z84/EGYPT_DESCENT.md`.
 
 ## 4. What the attempts say, read together (Assessment)
@@ -275,6 +307,12 @@ What ES needs is a forced factorisation of a *degree-one* number pc + a in which
 prescribed residue; no source above supplies this, and the profinite counterexamples (K5) show that residues alone never
 will.  Nothing in this paragraph is a theorem about all proofs.
 
+One positive by-product sharpens the statement of the gap (K11, Lemma W⁺): on the numerator-free word set
+S(n) = {xyz − x − y = n} the numerator 4 costs exactly one Jacobi symbol — a divisor w of n + x (x even) in the class
+−1 modulo x is an ES point iff (n/w) = −1.  So the event to be forced is "a divisor of n + x in the class −1 modulo x
+with odd character against n": reciprocity can supply the character (when (x/n) = −1) or the class (when φ(x) ≤ 2), and
+the two requirements are incompatible for the primes of 𝔐, whose nonresidues are ≥ 11.
+
 ## 5. Replay
 
 ```
@@ -285,5 +323,7 @@ uv run --offline --no-project python -B scripts/z113_tryhard_qlines.py 2000000  
 uv run --offline --no-project python -B scripts/z113_tryhard_profinite.py 11 4  # K5 level enumeration (seconds)
 uv run --offline --no-project python -B scripts/z113_tryhard_checks.py 400      # K2 congruence, K10 identities (seconds)
 uv run --offline --no-project python -B scripts/z113_tryhard_control.py 2000000 # K1 control lines (≈ 1 min)
-uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, Lemma W check (≈ 1 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    # K11 types, parity search (≈ 1 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
+cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 10000000   # census (2 s)
 ```
