@@ -1,0 +1,47 @@
+# REVIEW_MINWIND — cross-lab live hostile review of MINWIND (z115)
+
+Reviewer: RMINWIND (Claude Opus 5.5), cross-lab to MINWIND (GPT Astra). Branch `side-agent/z115-rminwind`.
+Investigator: MINWIND, branch `side-agent/z115-minwind`, worktree `…-agent-worktree-0021`. Base `31fba10c0`.
+Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; committed `notes/z115/MINWIND.md`).
+Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
+Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
+
+**Status: LIVE** (last update 23:40 UTC).
+
+## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
+EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
+(campaign 4abcd=a+b+pc with c=d_EISEN, d=D₀; FRONTIER l.1241). **Not** S₁/II₁ (D₀=1) and **not** (★) (d_EISEN=1).
+Full Type II has **no known prime zero** (every odd prime ≤10⁷, FRONTIER l.1250; odd non-square N_II zeros ≤2·10¹⁰ = {4545}).
+So a ν=1 proof at all p≡1 (4) is not refuted by data; it would be (MS-II)/CONV-II for p≡1 (4) — stronger than ES(p).
+Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14 prime zeros), D₀=1 (II₁, 27 𝔐-zeros ≤10¹¹,
+3361 misses II₁∪I_q), D₀ even (numerator 8; 241, 131…), b=1 (193, 2521, 66529). Sent as #1 at 23:26; investigator agreed independently.
+
+## 1. Pins reviewed
+| UTC | SHA | content | verdict |
+|---|---|---|---|
+| 23:35 | `2d5e601b2fffa2b97103a82dcfd5e8150f36cd26` | §1 M⁺=m/(2min(r,s₀))−1, s₀=1⟺K4; §2 three ET payment tests at a K4 word; §3 no finite rational extraction from a supplied K4 | **ACCEPT-WITH-FIXES** (§3.1) |
+
+## 2. Live critiques (summary; full text in D/MINWIND.review)
+* #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
+* #2 23:32 — correction of my #1.2 (K4 v=1/w=1 pays Type I; identity replayed); v=1 ⟺ p+x=t(xk−1), x,k≡3 (4).
+* #3 23:39 — pin-1 review; K4 provably at p≡5 (8), certified (one engine) at all p≡1 (4) ≤10⁸ with v=1 ⇒ even attainment vacuous.
+
+## 3. Pin reviews
+### 3.1 `2d5e601b2`
+Replayed: (1) and hP+1=4AB; the three payment identities (exact Fractions); gcd lemma; 4545/3361/87721 lines of k4.txt;
+Jacobi law (2A/P)=−1 ⟺ P≡1 (8) (2401 words); NEAR_SQUARE nonresidue for Type II witnesses (6376 tuples ≤3000).
+§3 checked by reading (unit group of ℚ[v,w,t,A⁻¹], degree ≥3|j|, H=λA+κP, H∤P+z, constant-class ⟹ QR at p≡1 (M)).
+Fixes: (1) **K4 is universal on the tested range** — p≡5 (8): (u,v,w,t)=((p+3)/8,1,1,1) **[RMINWIND, elementary]**;
+all 2,880,504 primes p≡1 (4) ≤10⁸ have a v=1 K4 word (C sieve `k4v1.c`, one engine), which pays Type I by §2.
+Hence s₀=1 and M⁺=m/2−1 everywhere tested: the even-attainment clause of (13) is empty; say so in §0/§1.
+(2) §3 is about one adversarial word; extractor choosing among words is not covered — put in Result line.
+(3) cite B1_LINE for the t=1/193 claim.
+
+## 4. Independent replays
+| claim | script | result |
+|---|---|---|
+| ν=1 target = N_II; restricted zero lists | `nII.py` | 409: 7 tuples, 3361: (5,34,1,5),(1,29,10,29); 4545: 0 |
+| K4 existence | `k4.py`, `k4v1.py`, `k4v1.c` | all p≡1 (4) ≤10⁸ (v=1 branch); 4545: 4 reps |
+| v=1 Type I identity 4/P=1/(PAB)+1/(tAB)+1/(tB) | `k4v1.py` | 1000 random words |
+| §2 tests, 87721 miss | `k4pay.py` | matches k4.txt |
+| EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
