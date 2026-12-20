@@ -1,9 +1,9 @@
 """Spot-check an external census claim: least rung r (r = 4A - p, A = (p+r)/4) such that
 (pA)^2 has a divisor d == -pA (mod r), i.e. 4/p = 1/A + 1/y + 1/z with y,z integral.
-Usage: z113_lit_rung.py p [p ...]   (prints p, least rung, A, an explicit triple)"""
+Usage: z113_lit_rung.py p [p ...]   (prints p, isprime(p), p mod 840, least rung, A, an explicit triple)"""
 import sys
 from math import gcd
-from sympy import factorint
+from sympy import factorint, isprime
 
 
 def residues_of_divisors(fac, r):
@@ -46,4 +46,4 @@ def least_rung(p, rmax=10**4):
 if __name__ == '__main__':
     for a in sys.argv[1:]:
         p = int(a)
-        print(p, *least_rung(p))
+        print(p, isprime(p), p % 840, *least_rung(p))
