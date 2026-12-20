@@ -17,6 +17,13 @@ Triage: NULL  (fresh-eyes control lane: a lightly primed investigator re-derives
 STATUS delta: none.
 ```
 
+Proposed WAVES line (orchestrator's call; within the 12-line cap): *TRYHARD (NULL, lightly primed control lane):
+eleven first-principles mechanisms killed, all at B2 (`notes/z113/TRYHARD.md` §3).  Kept, PROVED elementary, same-model
+check only: J⁺ — the Jacobi form of `Z60_LOPEZ.md` Lemma L holds for every odd f (the f ≡ 1 (4) half lands on the Type I
+b = 1 line; three-line union on n ≡ 1 (4): single zero 105 to 10⁸, one C engine); EGZ forcing — r − 2 nonresidue prime
+factors of n + r force a divisor ≡ −1 (mod r), sharp.  Neither forces a point at a prescribed prime.*
+Proposed FRONTIER edits: none required (every kill is an instance of an existing §6 line or §4 item 9).
+
 **ES is open.  Nothing below changes that.**  This was a deliberately lightly primed lane (AGENTS.md, STATUS §0,
 FRONTIER §4 and the §6 one-liners only; campaign notes were consulted *after* an idea was formed, by `git grep`, to credit
 rediscoveries).  The brief: find a structural reason why 4/p should always decompose at a prescribed prime, try concrete
@@ -217,7 +224,8 @@ route).
 s = (r − 1)/2 (odd).  If an integer N has at least r − 2 prime factors, counted with multiplicity, that are quadratic
 nonresidues mod r, then N has a divisor ≡ −1 (mod r): by EGZ, among 2s − 1 elements of the odd-order group of squares
 (ℤ/r)^{×2} ≅ ℤ/s some s have product 1, and the product of the corresponding s nonresidues is (−1)^s = −1.  The bound
-r − 2 is sharp for r = 7, 11 (exhaustive check in `scripts/z113_tryhard_checks.py`: (3,3,5,5) mod 7 and (2,2,2,2,6,6,6,6) mod 11 have no sub-product −1).
+r − 2 is sharp for r = 7, 11 (exhaustive check in `scripts/z113_tryhard_checks.py`: (3,3,5,5) mod 7 and (2,2,2,2,6,6,6,6)
+mod 11 have no sub-product −1).
 Combined with the shift form of J⁺ in K11 (for r ≡ 3 (4) no condition modulo 4 is needed): *if for some prime r ≡ 3 (4)
 the odd part of n + r has at least r − 2 prime factors that are nonresidues mod r, then ES(n).*  This is a genuine
 "coset ⟹ class" upgrade, but it does not reach a prescribed n: n + r has about ½ log log n such factors, so r must be
