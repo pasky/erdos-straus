@@ -3,7 +3,7 @@
 Reviewer: RSELLING (Claude Opus 5.5), live, 2026-12-20 from 18:55 UTC. Author: SELLING (GPT Astra), branch
 `side-agent/z114-selling`. Critiques as sent: `D/SELLING.review` (D = `.pi/side-agents/campaign-z114`).
 Reviewer scratch, all replay scripts: `D/RSELLING-scratch/` (pure Python, own code, written before reading the author's C++).
-Labels: everything computed here is EVIDENCE (one independent engine, exact integers). Reviewer-originated mathematics is
+Labels: everything computed here is EVIDENCE (one independent engine, exact integers; only `tail.c` uses long double). Reviewer-originated mathematics is
 marked **[R, unverified]**.
 
 ## 0. Pins reviewed
@@ -14,12 +14,12 @@ marked **[R, unverified]**.
 | `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) — applied in `c9ac0f66d` §0 |
 | `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10; fixes applied in `8644b776c` |
 | `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) — §0 fixed in `604ba9b31` |
-| `89dd7cb87` | §9a: for ≥ 5% of p ≡ 1 (840), p ≡ 2 or 6 (11), explicit price-3 lattices (plane det 11) need index product > p^{1/2−ε} to reach price ≤ 2; computer-assisted mass bound < 0.945 | ACCEPT |
-| `7caedb70b` (final) | coverage/label wording for the two-engine §9a check | **ACCEPT** (final) |
-| `36e561ad9` | §9a: all three price-3 patterns (adds isolated unit ⟨1⟩⊕[[11,−3],[−3,(p+9)/11]]); contrast: from any det-11-plane class price ≤ 3 is reachable at index ≤ 3 | ACCEPT (R18) |
-| `e639da95e` | wording: transverse move as subfamily identity | ACCEPT |
-| `a74f94807` | §1 transverse path move (explicit lift when S \| w²q+1, index ≤ mn√S); consecutive-triangle family; 10/53 census hits | ACCEPT (wording: subfamily identity, not forcing) |
 | `604ba9b31` | §§10–12 made GRH-free: 3-neighbour balancing potential λ₁·A, clean plane avoiding Montgomery-sparse bad conductors, binary-genus (Siegel) fallback | ACCEPT-WITH-FIXES at proof-sketch level (R14: ineffective, doubly-astronomical onset from 2^{ω(q)} vs Z^{10^{−7}}; genus-membership sentence in fallback) |
+| `a74f94807` | §1 transverse path move (explicit lift when S \| w²q+1, index ≤ mn√S); consecutive-triangle family; 10/53 census hits | ACCEPT (wording: subfamily identity, not forcing) |
+| `e639da95e` | wording: transverse move as subfamily identity | ACCEPT |
+| `89dd7cb87` | §9a: for ≥ 5% of p ≡ 1 (840), p ≡ 2 or 6 (11), explicit price-3 lattices (plane det 11) need index product > p^{1/2−ε} to reach price ≤ 2; computer-assisted mass bound < 0.945 | ACCEPT |
+| `36e561ad9` | §9a: all three price-3 patterns (adds isolated unit ⟨1⟩⊕[[11,−3],[−3,(p+9)/11]]); contrast: from any det-11-plane class price ≤ 3 is reachable at index ≤ 3 | ACCEPT (R18) |
+| `7caedb70b` (final) | coverage/label wording for the two-engine §9a check | **ACCEPT** (final) |
 
 Final author SHA: `7caedb70b033e36c356b31d790805364791a0822` (`.done` 21:43 UTC). The full replay block of the note was
 rerun at that SHA from `git archive` in reviewer scratch: mass, census, screen, planes, lifts, transverse — all six diffs
@@ -77,7 +77,7 @@ perfect equidistribution needs X⁶ ≳ q, i.e. price ≳ q^{1/3}; q ≥ least n
 The route cannot reach bounded price; the distance from (log p)^{39/40} to 2 is the B2 lower tail (price ≤ 2 ⟺ ES₅ ∪ López,
 count ≍ log²p).
 
-**Live idea "square charge r" (SELLING.live 19:32; not in a pin yet) — circular [R, replayed].** In the step
+**Live idea "square charge r" (SELLING.live 19:32; recorded as retired in `767b924b1` §5) — circular [R, replayed].** In the step
 G = [[a,k,r],[k,b,v],[r,v,c]] the entry c and the prime q are unchanged, so d = qc − p is invariant and the move is
 (a, r) → (b, r − d). `charge.py` at 102001 (q < 200 negative, 2 ≤ r < 40; 172 H = 1 states): every step has det p,
 qD = bp + s² with |s| = 1, the new state again satisfies q(bc − v²) = bp + 1, and d′ = d; r = 1 is reached iff r ≡ 1 (mod d)
@@ -104,7 +104,7 @@ Replay `checklifts.py`: all 53 rows of `lifts.txt` verified (integral Gram after
 prices, strict drop, Smith form of the numerator matrix (1,z,z²), z² ≤ q). Seed price = u exactly (w ≥ q): 190 seeds,
 4 primes (`seedprice.py`).
 
-**Live "total-index barrier" (SELLING.live 20:08–20:13; not yet pinned) [R].** Heuristic agreement: #certificates
+**Live "total-index barrier" (SELLING.live 20:08–20:13; pinned as §§6–9 in `c9ac0f66d`) [R].** Heuristic agreement: #certificates
 ≍ log²p, adjugate mean r(N) ≍ √N/p, so hits of q·u² (q ∈ [Q,3Q], u ≤ U) number ≍ Q^{3/2}U²·polylog/p — vanishing for
 U ≤ p^{1/2−ε} except the O(1)-mass principal-cofactor events, whence "positive proportion of p". Numerics
 (`certplanes.py`): least u with q·u² a primitive plane det of a price-≤2 class, q negative prime in [log²p, 3log²p]:
@@ -126,7 +126,7 @@ Fix R9.1 [R, sketch]: non-vacuity without GRH — the arithmetic large sieve ove
 L ≫ Q²/log²Q from m = q, qq′) leaves only O(P log²Q/Q²) = o(P/log P) primes without a negative prime q ≡ 3 (4) in
 [Q,3Q], so binary-seed starts exist on the positive-proportion set.
 
-**Live "price > Cp^{.33267} ⇒ two-step drop, index ≤ p^{.49}" (SELLING.live 20:37, called "BREAKTHROUGH partial") [R].**
+**Live "price > Cp^{.33267} ⇒ two-step drop, index ≤ p^{.49}" (SELLING.live 20:37, called "BREAKTHROUGH partial"; pinned as §§10–12 in `8644b776c` without that word) [R].**
 Calibration: p^{1/3} is the *typical* price — mass-complete census medians are 24 at 66529 (p^{1/3} = 40.5) and 28 at
 102001 (46.7), with only 7.3% / 8.5% of classes above p^{1/3}. The baseline "any two classes are cyclic neighbours of
 index < 2√p" plus existence of one class of price ≪ p^{1/3−η} already gives the statement with exponent 1/2; the
