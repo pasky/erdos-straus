@@ -367,6 +367,13 @@ line (iii)).  The counts are small at the classical traps (3 at 2521, 4 at 3361)
 only part of the solution set: 5 of the 6 solutions of 4/193, 2 of the 9 of 4/2521, 4 of the 15 of 4/3361 (inline check
 against the brute-force list; at primes the triples from (i), (ii) are Type II and those from (iii) Type I).
 
+*Least certificate (CERTIFIED finite scan; `scripts/z113_tryhard_fstar.py 30000000`, `data/z113/tryhard/fstar_3e7.txt`).*
+Let f*(p) be the least odd f in J⁺.  Over the 57 739 primes of 𝔐 in (10³, 3·10⁷): f* < 256 for 99.5 % of them, ten primes
+have f* ≥ 1000, and the maximum is f* = 10 487 at p = 9 658 489 (records: 2521 → 29, 3049 → 43, …, 351 289 → 543,
+1 423 321 → 1329, 5 516 281 → 2443, 9 658 489 → 10 487).  The witness modulus is unbounded along primes (PROVED in the
+campaign for U_II, `Z60_LOPEZ.md` Prop D; the same Dirichlet argument applies), and this scan shows no sign of a
+polylogarithmic ceiling being easy to read off.
+
 *Sign statistics (EVIDENCE).*  For the 1272 primes n ≡ 1 (4) in [10⁵, 1.3·10⁵] the even-letter points of S(n) carry the
 sign −1 at 41 843 points and +1 at 23 539; restricted to the 305 primes n ≡ 1 (24): 7935 against 6307 (about 26 ES
 points per prime); no prime in the range has no (−) point (`scripts/z113_tryhard_signs.py 100000 130000`,
@@ -417,5 +424,6 @@ uv run --offline --no-project python -B scripts/z113_tryhard_words.py 300000    
 uv run --offline --no-project python -B scripts/z113_tryhard_wplus.py 60000     # Lemma W⁺ exact check (≈ 2 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_signs.py 100000 130000  # sign statistics (≈ 1 min)
 uv run --offline --no-project python -B scripts/z113_tryhard_jplus_table.py     # least J⁺ certificates at trap primes
+uv run --offline --no-project python -B scripts/z113_tryhard_fstar.py 30000000  # least certificate f*(p), hard primes (≈ 1 min)
 cc -O2 -o /tmp/wplus_census scripts/z113_tryhard_wplus_census.c -lm && /tmp/wplus_census 1000000000 4000  # census (≈ 13 min; 1e8: 75 s)
 ```
