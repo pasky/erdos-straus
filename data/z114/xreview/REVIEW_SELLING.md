@@ -12,7 +12,8 @@ marked **[R, unverified]**.
 |---|---|---|
 | `2a982b8da` | note §§0–3: price decoder, price-3 subfamily exits, re-gluing lemma, census; Thm §3 min-price ≪ (log p)^{39/40} rel. GRH | ACCEPT-WITH-FIXES (R3.3 a–c, R3.4) — fixes applied in `767b924b1` |
 | `767b924b1` | §4 common-plane-det cyclic z-neighbour theorem (z ≤ √q, via z110 HOLZER (H)); forced seed→§3 step; §5 forward rule census + 53 lifts; square-charge retired | ACCEPT-WITH-FIXES (R7.2 wording) — applied in `c9ac0f66d` §0 |
-| `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10 |
+| `c9ac0f66d` | §§6–9: positive proportion of p ≡ 1 (840) where every chain from a prime-plane start (q ∈ [Q,3Q]) to price ≤ 2 has index product > p^{1/2−ε}; BARRIER-SCOPED | ACCEPT-WITH-FIXES (R9.1 non-vacuity unconditionally; ½ in (3); dualization line in the 2√p comparison) — technical lemmas checked in R10; fixes applied in `8644b776c` |
+| `8644b776c` | §§10–12: from any input, ≤ 2 cyclic steps of index product ≤ p^{0.49} reach price ≤ Cp^{499/1500}, rel. quadratic GRH; new pointwise E₂ bound for square roots of primes at composite q | ACCEPT-WITH-FIXES (R12.1: §0 calibration; P₀ astronomically large) |
 
 (Updated as further pins arrive.)
 
@@ -118,6 +119,15 @@ Calibration: p^{1/3} is the *typical* price — mass-complete census medians are
 index < 2√p" plus existence of one class of price ≪ p^{1/3−η} already gives the statement with exponent 1/2; the
 random-reachability heuristic (≍ Z² classes within index Z) predicts p^{O(η)}, and for the log²p price-≤2 targets
 ≈ √p/log p, consistent with §§6–9. No bearing on price 2 (critique R11).
+
+**§§10–12 (pin `8644b776c`) — checked, no gap found.** §10: old vectors of M below Cp^{2/3} number ≪ p^{0.01}, each in
+≤ 2 d-neighbours; n = dv primitive; distinct q via the rank-one adjugate mod p and Cauchy equality (qdd′ < p/2); two
+cyclic steps compose to one; 0.155 + 1/3 < 0.49; failing q ≤ p^{0.304} < supply p^{0.31}. §11 (pointwise E₂, composite q):
+j²T₀ ≡ r²(x+y)² gives the line without inverting r; collinearity by area O(Y³) < q; the m = 0, c = 0, h = 0 exclusions;
+4n²T₀ ≡ hq/g (mod m); count YH^{3/2}/K⁴ ≤ Y²/K⁴·… for Y ≤ q^{0.3}. §12: Hölder–Parseval mod composite q with gcd(j,q)
+multiplicity; exponent q^{−0.043} ⇒ |U| ≤ q^{−0.0027} against window q^{−0.002}; E₄ Markov over integers q via divisors of
+N(α); uniform fallback price ≤ W′ − p/q = O(√q). Calibration (R11/R12.1): threshold p^{1/3−1/1500} sits above the census
+median at all computable p; exponent-level relaxation, NULL-grade.
 
 ## 3. Verdict (running)
 See §0 table. Current proposed triage for the lane: NULL (as the author says); no STATUS delta.
