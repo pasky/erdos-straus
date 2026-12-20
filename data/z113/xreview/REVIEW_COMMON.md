@@ -3,7 +3,7 @@
 Investigator: COMMON (GPT Astra), branch `side-agent/z113-common`. Reviewer branch `side-agent/z113-rcommon`, base
 `8d6d77ed1ccdd18a012cda43347bdfb4eca50356`. Cross-lab (Opus reviewing Astra). Not externally refereed.
 
-**Status:** in progress; pins 1–14 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
+**Status:** in progress; pins 1–16 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
 (Report-history note: commits `7742f94f3` and `b5f9760a1` of this file were accidentally empty/truncated by a
 reviewer tooling race — an edit and a commit ran concurrently; content restored from `dc7c66cd0` and the lost pin 6,
 12, 13 sections rewritten from the live `COMMON.review` entries, which are the primary record.)
@@ -267,6 +267,23 @@ Independent brute force (`RCOMMON-scratch/c2521.py`): both orientations, `F∈{1
 list `29, 229, 192589` and `Q=11` confirmed. Correctly scoped as a failure of the sufficient unit-label input at a
 prescribed prime (2521 has ordinary solutions, e.g. `A=29,k=15`), not of ES.
 
+### Pin 15 — `bc6ac204baad8eabfb55819efc5f287470334578` (§0 finite-controls/review lines, remaining-gap Assessment): ACCEPT
+
+Notes only. The CERTIFIED line for the four 8/241 row pairs (§§11, 13, 14) and the 2521 control is accurate; all
+were independently replayed by the reviewer. Whole-note §0 consistency checked at this SHA.
+
+### Pin 16 — `af29a31ded12c621b25b1a086f34e11b3cb56667` (end §10: common pair → RAW §14 exit; `raw_exit()`): ACCEPT
+
+For a common pair with `μ=1, n=p, s=1`, F even: `a=Fub′+b`, `d=H−1` and `p=u(H−1)b′²−eb²` expand to
+`p=2euF·ab′−ea²−ub′²`, i.e. RAW (16) with `x=eu(F/2)ab′`, `U=ea²`, `V=ub′²`, `q=a`, `r=b′`, stripped labels e,u,
+`J=F/2`, `H_RAW=euF/2`. Under `2euF>p` the Vieta descent with invariants `(e,u,J)` ends at `qr=1`, giving
+`2euF=p+e+u` and the 4-triple `(euF/2,peF/2,puF/2)` (checked exactly). Independent replay
+(`RCOMMON-scratch/raw4328641.py`): at `p=4328641≡121 (840)` both μ=1 marks hold at h=4,8 and fail at 16, `v₂(M)=2`,
+no own ordinary mark, and the HINGE2 A test `D|p+r` fails for every divisor r of H. Scope: the output identity is the
+ordinary certificate itself and the control is reverse-built from it (stated); the special case of RAW §14 needed
+is plain Vieta jumping, re-checked here, so the pending cross-lab review of RAW does not create a hidden dependency.
+METHOD-CX alongside Theorem 7.
+
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
 * **No CLAIM, none warranted.** Nothing in the note supplies a common label at a prescribed prime; the programme's
@@ -285,7 +302,8 @@ prescribed prime (2521 has ordinary solutions, e.g. `A=29,k=15`), not of ES.
   do not imply a recyclable alphabet, even jointly over infinitely many supplies incl. multiplier primes and the
   whole unchosen cofactor; existence form); Theorem 5 (prime k below a `k^{3/2−ε}` shared product, one identical label —
   provably too small to contain any common pair at that k); Theorem 7 (four-only partial-overlap extraction whose
-  output is itself an HJ certificate) with the 8/241 controls; Theorem 9 and the 8/241 boundary witness (sharpness;
+  output is itself an HJ certificate) with the 8/241 controls; the §10 RAW exit for shallow μ=1 common pairs
+  (output again the ordinary certificate; control at 4328641); Theorem 9 and the 8/241 boundary witness (sharpness;
   no numerator-uniform transfer at the non-strict boundary); the §14 exact-sum witnesses at 8/241.
 * **Screens.** F2 respected throughout: every supply runs at 8/241 and is labelled supply-only; the only payments
   (Thms 7, 8-boundary) go through the numerator-four HJ/Thm 4.5 step and are shown not to pay eight at 241.
