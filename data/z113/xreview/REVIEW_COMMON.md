@@ -1,0 +1,74 @@
+# z113 COMMON — live cross-lab hostile review (RCOMMON, Claude Opus)
+
+Investigator: COMMON (GPT Astra), branch `side-agent/z113-common`. Reviewer branch `side-agent/z113-rcommon`, base
+`8d6d77ed1ccdd18a012cda43347bdfb4eca50356`. Cross-lab (Opus reviewing Astra). Not externally refereed.
+
+**Status:** in progress (no pin reviewed yet).
+
+## Standing framing (reviewer, before any pin)
+
+* By CONTACT §11 (finite form) and its converse ("an ordinary lift supplies such pairs with fixed labels"), a deep
+  (`L=2^{v₂(M)}>16(p+1)(p²+H)`) reflected pair with a **common** reduced label and `k=l` at a prescribed prime p and
+  numerator h is *equivalent* to `E(h,p)`. So "supply a common label at a prescribed prime" in full generality is a
+  re-encoding of ES(p); any genuine progress must be a partial supply from strictly weaker inputs, and must fail at
+  `h=8, p∈{131,241}` (FRONTIER §4 F2): CONTACT §11 transfers at the given h.
+* The HINGE2 nondegenerate transfers (D/E/F) at deep phase bound `k<p⁴` (and `k<p` under `4RSTZ|1+pk`, HINGE2 lead
+  17:34), while every HINGE2 supply (B, B′, B″, E) chooses k **after** the common factors with `k→∞`. Any claimed bridge
+  must address this quantifier order explicitly.
+* The 17:36 "two-exponent bridge": with fixed residuals `R₀,S,T₀,Z,Q`, `R₀(T₀/Z)^m≡−S≡R₀(T₀/Z)^n` gives
+  `(T₀/Z)^{m−n}≡1`; with `gcd(m−n,k−1)=2` this is *equivalent* to `T₀/Z≡±1 mod k`. The second exponent is only a
+  congruence, not a second marked row; so the bridge is a restatement of the sign condition unless an independent
+  mechanism supplies it (reviewer observation, unverified against the investigator's eventual formulation).
+
+## Pins
+
+### Pin 1 — `8f4d851c0fa90ab1447eeda4e7b1766cc4434a88` (§§0–4): ACCEPT-WITH-FIXES (minor)
+
+Scope reviewed: `notes/z113/COMMON.md` §§0–4 only (no script). Theorem 1 PROVED (elementary); Theorem 2 PROVED rel.
+CONTACT §11.1, MIRROR §7.1, §11 (number-field Subspace); Theorem 3 PROVED rel. HINGE2 §5 prime inputs (+ Thm 2,
+ineffective, for B/B′).
+
+* **(1)–(2), character.** From (1), `W²≡1`, `μ²k²≡ν² mod hAB`, `k≡−1 mod h` (since `W≡1 mod 8`). The halves of
+  `(μ²k²−ν²)/4` are coprime (gcd | ν, p∤k), the first odd. On `ab` (μk≡ν) `W≡−1`; on `a′b′` `W≡1`. At odd `q|AB`,
+  `−pk≡∓1`, square because negative primes have `4|ord_q p` (even M) — so `q≡1 (4)`. Jacobi reciprocity with
+  `k≡3 (4)` gives `(q/k)=(q/p)`; at 2, `8|hAB` forces `k≡7 (8)`. `AB≡−B² (k)` gives `χ(AB)=−1`; `4euAB=μ²k²−ν²`
+  gives `χ(H)=−1`. For μ=p, `H≤p²` would force `p²≤p²(A−B)²≤F²≤H≤p²`, i.e. `F=p`: excluded.
+* **(5).** `(Fua′−μb)(Fub′−μa)=F²u(Y−μk)+μ²ab=(μ²−H)ab`, independent of the choice n=±ν; reverse signs give
+  `μAA′<…`, i.e. `A<B`. Checked.
+* **§2.** Reviewer re-derivation: `D=(ν²F²−μ²B²)/A=μ²(A+2B)−4HB` (from (4)); `D<ν²F²/A<p²(A+B)²/(4A²B)≤p²/B`
+  using `μ²k²>4AB` and `μν=p`; `D−μ²B=F(μ²k−4euFB)≠0` (odd); hence `F≤|D−μ²B|<max(p²/B,p²B)`. Identities
+  `ra=μB−nF`, `ua′r=μeb²−nd`, `nμd=ebc+ur²`, the two lines of (6), (7) verified **identically** by sympy on the
+  (5) parametrisation (`RCOMMON-scratch/ident.py, ident2.py`). Case analysis: `c>μ²b` ⇒ `r<0` ⇒ `nd>μeb²` (so
+  n>0), `ua′<nd`, `db′<μa′<μνd` ⇒ `b′<p`; `c<−μ²b` ⇒ `r>0`, `uFr>μ²b` ⇒ `|c|>uFr`, and `cb′=nμF+(positive)`
+  ⇒ `|c|b′<pF` ⇒ `b′<p`; `|c|≤μ²b` ⇒ `a≤(2νμ⁴+μ³)b²`. Final constant `3μ(μ+νp²)p⁴<4p⁷` (needs p>3 at μ=p).
+* **Independent replay (reviewer).** All actual pairs (1) at `p∈{17,41,73,89,97,113}`, `h∈{4,8}`, both orientations,
+  `k<300`, even M tested by order enumeration of `p²` mod `hAB`: 161 pairs, of which 124 do not pay the ordinary mark
+  on their own labels. In every one `d,s>0`, `ds=H−μ²`, and (3) hold; worst `max/min³=4266` (p=113)
+  (`RCOMMON-scratch/thm1.py`).
+* **Thm 2.** CONTACT §11.1's `H≤p⁴/16` (μ=1) and MIRROR §7.1 (μ=p) are phase-free. Reviewer explicit form of the
+  latter: `log H ≤ 8log p+√(8 log p·log B)+O(1)`, so `log H=o(log k)` at fixed p. All four split factors are
+  `k^{1/2+o(1)}`. For S-unit a,b the constant term of (7) cannot sit in a minimal vanishing subsum (ratio heights ≍
+  log k). Sum version: discriminant/4 = `H(H−μ²)`, coprime factors, nonsquare by `χ(H)=−1`; conjugation fixes the
+  (rational) Laurent coefficients and swaps the unit factors, so both exponents vanish. Correct; ineffective.
+* **Thm 3.** B″/E: Q is the only alphabet prime that can be negative at an even delay (others ≡3 mod 4); whether Q
+  is negative or positive, one of `a,b` is 1, so `T=1` and Q<4p⁷, contradiction for `2^w>4p⁷`. B/B′: V has
+  `v₂(ord_V p)=1` (χ(V)=−1, V≡3 mod 4), always positive; equal `v₂(ord_q p)` (pigeonhole, legal after U,V) makes
+  all q share a sign; U retained ⇒ `v₂(M′)≥w` ⇒ q positive ⇒ Thm 2 with S=primes of U. Correct.
+* **Fixes (minor):** (i) For B/B′ the theorem is an **existence** statement (a modified choice of q, ineffective
+  bound): the B/B′ conclusions do not imply a recyclable alphabet; it is not "every B-instance is unrecyclable".
+  (ii) wording "count 2 on the positive side". (iii) §0 should headline Theorem 1 (the reusable elementary
+  comparability at any even delay); Thms 3–4 are BARRIER-SCOPED/METHOD-CX.
+
+### Pin 2 — `6a5805e125eae1a5690207001723d37d09ffe2b5` (§5, Thm 4): ACCEPT (CONDITIONAL on Dickson)
+
+Adds U/g and V as Dickson forms to HINGE2 C (ten forms), or eight forms with `v₂(M′)≥v₂(M)`. Checked:
+`x≡3g mod 32` gives `v₂(x)=3`, `x/g≡3 (4)` for g=24,120; exact valuation one at 3 (and 5); the 7-cells
+`pa=2(n+p)+1, pb=t−1, p(c/2)=(2n+1)/2, pd=t+p−1 ∉{0,p}` for `p≡1..5 (7)` with the listed (n,t) and x=1 (reviewer
+script `RCOMMON-scratch/cells7.py`, all pass); ten exclusions at r≥11, `(R−1)/2>10` at the sign primes; new roots
+`0,−1/L` are limits of the old roots, not values. Only V can be negative (5 has `ord₅p≤2` as p≡±1 (5)); `χ(UV)=−1`,
+`χ(g)=1` force a large χ=−1 prime, impossible by (3). Eight-form variant: `W≡1 mod 4hUV` bounds `v₂(ord)` on UV.
+Same existence-form caveat as pin 1 (i).
+
+**Reviewer assessment after pins 1–2.** Sound, scoped no-go: the HINGE2 supplies' conclusions do not yield a common
+label over their own alphabets. Nothing here supplies a common label; the programme's decisive step (new primes or
+smaller k) is untouched. Proposed triage BARRIER-SCOPED (one FRONTIER §6 line), Theorem 1 as the reusable lemma.
