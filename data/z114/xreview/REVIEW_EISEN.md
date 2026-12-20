@@ -17,8 +17,23 @@ independent of EISEN's code. Reviewer-originated mathematics is marked **[REISEN
 ## 2. Live critiques (summary; full text in D/EISEN.review)
 * #1 19:02 — q-Burau degree claim REPLAYED; ∞-jet of Σ_{χ=−1}1/c_A is the graded signed count (tautology);
   no telescope of plain reciprocal sums at p=5,13,17; abelianisation principle; F-screens incl. n=105.
-* #2 19:05 — Farey-parent split REPLAYED (4700/4700); at h=2 the split is the B2 event verbatim; χ_p signs do not
-  recurse to child loops.
+* #2 19:05 — Farey-parent split REPLAYED (4700/4700); at h=2 the split is the B2 event verbatim; (R2.3 "signs do not
+  recurse" was WRONG in letter — conceded in #3.)
+* #3 19:08 — sign recursion via QR is Jacobi-by-Euclid = the (J)32 digit dictionary; "global forcing" must state its object;
+  105 falsifier.
+* #4 19:11 — transducer generating functions: low coefficients = enumeration, poles = asymptotics (B3); only a numerator-
+  degree bound bridges them → author killed it (reduced degrees 64, 162). Base-point vs trace leak.
+* #5 19:14 — scale barrier for "spectral inequality at z≈1/log p" with negative-loop counts by length at 409, 5569, 26881,
+  102001 (author: mean first-return cost >4 at criticality, retired).
+* #6 19:20 — H≤3 dictionary replayed (involution cases c=2p, 15p); Fricke symmetry of χ; descent variants need controls.
+* #7 19:24 — (2,2) balanced loops: χ=−1 does NOT select Type II (explicit 409: [[14,3],[1227,263]]); R7.3 sub-claim
+  corrected by me the same minute.
+* #8 19:32 — F2 falsifier: balanced family with 8|M empty exactly at 11, 17, 131, 241 (exhaustive).
+* #9 19:51 — all-odd/Γ(2) dictionary replayed (labels and matrix level); bounded-depth iterated integrals syllable-blind on
+  unrestricted words (author: but class-3 exact on positive words — accepted).
+* #10 19:55 — pin-2 review summary; reflection kill of the |J| contour confirmed.
+* #11 19:57 — Cantor/Newhouse route: real-parameter test (works for real p, 625, 4545 ⇒ cannot give Type II); depth is the
+  whole problem; Hall/Astels literature.
 
 ## 3. Independent replays
 | claim | script | result |
