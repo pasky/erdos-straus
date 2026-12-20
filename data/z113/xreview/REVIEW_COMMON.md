@@ -3,7 +3,7 @@
 Investigator: COMMON (GPT Astra), branch `side-agent/z113-common`. Reviewer branch `side-agent/z113-rcommon`, base
 `8d6d77ed1ccdd18a012cda43347bdfb4eca50356`. Cross-lab (Opus reviewing Astra). Not externally refereed.
 
-**Status:** in progress; pins 1–13 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
+**Status:** in progress; pins 1–14 reviewed (all ACCEPT or ACCEPT-WITH-FIXES, fixes adopted); awaiting `.done`.
 (Report-history note: commits `7742f94f3` and `b5f9760a1` of this file were accidentally empty/truncated by a
 reviewer tooling race — an edit and a commit ran concurrently; content restored from `dc7c66cd0` and the lost pin 6,
 12, 13 sections rewritten from the live `COMMON.review` entries, which are the primary record.)
@@ -257,6 +257,15 @@ Lemma 16 PROVED rel. CONTACT §11.1 and MIRROR §7.1 (elementary). Re-derived: `
 `≤ν²/(2√(H(H−μ²))Y²)` and are spaced `≥1/(4HY²)`, so at most `1+2ν²√(H/(H−μ²))` multipliers (O(p) for μ=p,
 O(p²) for μ=1); `(H,k)` fixes the pair through (4). The unmarked `H=1` family `A,B=(k±p)/2` (μ=1) is excluded only
 via the marks (`χ(H)=−1`), as the note says. Bound (23) correct.
+
+### Pin 14 — `1e69bad9145dd94e6c2776956dd63d0a496b09cf` (§12 control at 2521; §0/F4): ACCEPT
+
+Unequal case: `ord₁₁(2521)=ord₁₁(2)=10`, so `W≡1 mod 11` at even delay; the single-row marks force
+`F≡−p≡9` or `−1/p≡5 (11)` while `F|12` — impossible. Coincident case: `B=1`, `A=kF−1`, `F≤3`, `A|μ²−ν²F²`.
+Independent brute force (`RCOMMON-scratch/c2521.py`): both orientations, `F∈{1,2,3}`, every divisor A with
+`k=(A+1)/F` an odd prime power, both h, even delays by order enumeration — no common pair `(A,1)`; the `(2,p)` divisor
+list `29, 229, 192589` and `Q=11` confirmed. Correctly scoped as a failure of the sufficient unit-label input at a
+prescribed prime (2521 has ordinary solutions, e.g. `A=29,k=15`), not of ES.
 
 ## Overall assessment (draft, to be finalised at the author's final SHA)
 
