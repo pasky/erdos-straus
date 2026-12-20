@@ -1,5 +1,7 @@
 # Transverse Chabauty in weak arithmetic
 
+> **Erratum (z113):** injective Selmer-limit localization now holds in Mordell–Weil rank ≤1 rel. Lean-checked finite Sha (openai/math 386, unrefereed); transversality (1) and, in higher rank, log independence remain hypotheses (`notes/z113/LIT.md` §3 row 2).
+
 ## 0. Result
 
 Result: Ordinary Selmer descent controls not only the p-adic specialization of an abelian point but the **direction of a nonzero infinitesimal specializing to zero**. A transverse ordinary Chabauty test therefore bounds the number of fraction-field points in every U-model, including at positive rank, under a p-adic injectivity hypothesis.

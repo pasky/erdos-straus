@@ -1,5 +1,7 @@
 ## §0
 
+> **Erratum (z113):** the §11 diverging-delay supply is PROVED rel. Lean-checked Dedekind ERH (openai/math 384, unrefereed) with Chebotarev, BT and Mertens; the truncated-Vojta fixed-delay assertion is unchanged (`notes/z113/LIT.md` §3 row 7).
+
 Result: At a fixed prime p≥5, ES(p) is equivalent both to real edge approximation by positive ℤ[1/p]-points in a specified sector and to recurrent power-close pairs at fixed delay with no prescribed real target; allowing any diverging delay budget gives such pairs even at 8/131 and 8/241.  Label: CONDITIONAL on rational-point truncated Vojta in §3 for rigidity (elementary in the rational, exponent >1/2 version); §11 supply relative to Kummer-field GRH.
 Scope: A bidirectional reduction and gap theorem, not an existence proof for the approximants. Also works as a test for 8/p, including its failures. No general strong approximation claim.
 Review: cross-model hostile, Opus ACCEPT at the stated dependencies (`68bc78d6e:data/z108/xreview/REVIEW_GEOM_OPUS.md`): R1 `9b28fb200` §§0–7 and `scripts/z108_geom.py`; R2 `e53404b08` §0 revision and §§8–11. Independent arithmetic coverage in §7. No Lean-to-(4) audit or §6 family-385 manuscript check; §11 GRH/Hooley inputs checked structurally, not rederived.

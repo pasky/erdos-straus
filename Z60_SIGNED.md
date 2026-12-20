@@ -1,5 +1,7 @@
 # Z60_SIGNED — signed and multi-eigensystem automorphic proxies: in weight 3/2 the signed form of T1 is as strong as the support form (any mixture of quadratic nebentypus; in higher weight for one nebentypus only — mixtures escape, explicit counterexample off 𝔐); exponential objects with a dominant periodic term are square-blind; for multi-eigensystem support proxies cancellation is never the obstruction — what remains is a non-degeneracy of twisted central values plus a validity mechanism, neither supplied. Verdict: narrowed, no HOT LEAD
 
+> **Erratum (z113):** the six central L-values at the certified rank-0 twists (§6.3) are PROVED rel. Lean-checked weak BSD (openai/math 386, unrefereed) and the PARI rank bounds; the line identification remains EVIDENCE (`notes/z113/LIT.md` §3 row 6).
+
 Status: z60 lane SIGNED (brief `z52bbriefs/z60_lanes.md` §SIGNED; common rules `z52bbriefs/z58_lanes.md`,
 `z52bbriefs/z53_depth.md`). Internal; internally reviewed (§10). **ES is OPEN; nothing here proves or disproves ES, (★), (MS),
 (MS⁺) or CONV-II.** Labels: PROVED / CONDITIONAL / CERTIFIED / EVIDENCE / CONJECTURE / Assessment.

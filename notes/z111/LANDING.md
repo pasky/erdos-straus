@@ -1,5 +1,7 @@
 # Abelian specializations and a moving-prime height bound
 
+> **Erratum (z113):** finiteness of Sha(E/ℚ)[2^∞] now holds rel. Lean-checked openai/math 386 (unrefereed); finite E(ℚ) and the other hypotheses remain, and §2's #Sel₂=4 is not automatic (`notes/z113/LIT.md` §3 row 5).
+
 ## 0. Result
 
 Result: At a hypothetical all-squares prime P of a U-model, abelian points on certain 2-covers have simultaneous ordinary Selmer specializations. For an explicit quartic family this forces a coordinate to vanish at **every ordinary dyadic precision** when `E(ℚ)` and `Sha(E/ℚ)[2^∞]` are finite. On full-2-torsion elliptic twists with the indicated Selmer condition there are at most `256D` points up to x-height `P^D` for every ordinary positive integer D.

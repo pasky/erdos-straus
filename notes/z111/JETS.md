@@ -1,5 +1,7 @@
 # Rank-one Chabauty without a transversality assumption
 
+> **Erratum (z113):** the finite p-primary Sha clause now holds rel. Lean-checked openai/math 386 (unrefereed); rank exactly one and the CHAB §1 prime/embedding data remain (`notes/z113/LIT.md` §3 row 3).
+
 ## 0. Result
 
 Result: In every U-model, for a fixed smooth projective curve of genus `g≥2` with a rational base point, if its ordinary Jacobian has rank exactly one and finite p-primary Sha for a fixed prime p of good reduction of the Jacobian satisfying the embedding conditions of CHAB §1, each p-adic specialization fibre has **at most three** fraction-field points. In particular there are only finitely many fraction-field points, in the external sense. No assumption that the local intersection is transverse or that its points are rational.

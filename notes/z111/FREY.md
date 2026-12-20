@@ -1,5 +1,7 @@
 # Constant finite covers, abelian descent and the Frey curve in weak arithmetic
 
+> **Erratum (z113):** the finite-Sha hypothesis in (1) now holds for every fixed ordinary abelian variety D/ℚ and every q, rel. Lean-checked openai/math 386 (unrefereed); rigidity still needs D(ℚ) finite (`notes/z113/LIT.md` §3 rows 1, 1′).
+
 ## 0. Result
 
 Result: For **each fixed ordinary integer n>2**, U proves `x^n+y^n=z^n` impossible in positive integers, hence so do IE₁⁻ and IE₁. More generally `π₁(Spec R[1/h])→π₁(Spec ℤ[1/h])` is an isomorphism for fixed ordinary h>0 (§1); rank-zero abelian varieties with a suitable finite part of Sha have no new fraction-field points (§§2–3).
