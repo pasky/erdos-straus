@@ -110,5 +110,5 @@ Status: in progress. Critiques appended live to `.pi/side-agents/campaign-z114/W
 ## 8. Pin befbaf2003b6 — Corollary 9
 * Hand-checked in full (WINDMILL.review R15): t≥2, k=t+b², M=tC, p+k−1>2x, (7)+(8) induction; both exit
   presentations verified algebraically; 3001 control (G,A,B,c)=(3,252,1,11) verified.
-* Reading: S-fixed odd sources reduce to the two classical one-parameter lines ((★), López b=1), both with prime zeros
-  — the odd source is dead for forcing, unconditionally.
+* Reading: exits from S-fixed odd sources form a sub-family of (★) ∪ (López b=1 line) (PROVED); that sub-family is
+  empty at all 8 panel primes (author EVIDENCE) — S-fixed sources fail as forcing sources there.
