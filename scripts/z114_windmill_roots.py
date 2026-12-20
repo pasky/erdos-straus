@@ -1,5 +1,5 @@
 """Exact local root involutions and the square-class screen (no GRH input)."""
-from collections import Counter
+from collections import Counter, defaultdict
 from math import gcd, isqrt
 
 from z114_windmill_anchor import divisors
@@ -37,8 +37,27 @@ def roots(p, t, left):
 
 def exits(p):
     # Ordered D flags by M=(p+k)/4; D | M² and k | M+D.
-    return Counter(sf(D) for M in range(p//4+1, (p+1)//3+1)
-                   for D in divisors(M*M) if (M+D)%(4*M-p) == 0)
+    charges = Counter()
+    by_root = defaultdict(set)
+    for M in range(p//4+1, (p+1)//3+1):
+        k = 4*M-p
+        for D in divisors(M*M):
+            if (M+D)%k:
+                continue
+            G = sf(D)
+            w = isqrt(D//G)
+            charges[G] += 1
+            r = min(w%k, -w%k)
+            x, rem = divmod(p+4*G*r*r, k)
+            assert not rem and (x+1)%(4*G) == 0 and 0 < 2*r < min(x, k)
+            by_root[G, k, r].add(w)
+    for (G, k, r), lifts in by_root.items():
+        N = (p+k)//(4*G)
+        for w in lifts:
+            assert N%w == 0 and N//w in lifts and w*w != N
+        if k*k > p:
+            assert len(lifts) == 2 and r in lifts
+    return charges
 
 
 def first_turn(p, x):
