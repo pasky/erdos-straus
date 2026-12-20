@@ -192,6 +192,15 @@ Everything below is as stated by the authors: unrefereed, not audited unless mar
 * **arXiv 2612.29402** (Richter–Teräväinen): long geometric progressions in shifted primes.
 * **Hexagon 2612.02595**: a Tunnell-type criterion for y²=x³−16p, p≡23 (36). Its "rank ≥2 if BSD or finite Sha[ℓ^∞]" now holds rel. Lean 386. External; context only.
 * **arXiv 2612.21460v2 / 2612.28560**: Liu's alternative ERH and Artin-holomorphy proofs; see §2.
+* **Hexagon 2612.04742** (Pouly; "no human author claimed"): a *proposed* Bombieri–Vinogradov estimate with **each modulus's worst residue class**, up to level X^{0.5000085}, on a family of moduli of prescribed divisor sizes (>10% of (Y/2,Y]).
+  * This could matter only for **averages**, e.g. the BV inputs of the STATUS §1A almost-all bounds.
+  * B2 is pointwise, so there is no B2 transfer.
+  * CONDITIONAL on an unrefereed AI manuscript if ever imported.
+* **Hexagon 2612.04812** (Pouly): Liouville signs of P(n), plus the quadratic Ford–Qian count #{n≤X : P(n) has a divisor in (X/2,X]} ≍ X/((log X)^δ(log log X)^{3/2}). An average statement.
+* **Hexagon 2612.03773** (Fan): a/b=(p+1)(q+1)/(r+1) with three shifted primes.
+* **Hexagon 2612.03616** (Liu): a written reconstruction of the Alpöge–Anonymous–Claude abc proof with explicit C_ε.
+* **Hexagon 2612.03859**: covering all small divisors in short intervals.
+* None of these four gives a divisor of a *prescribed* integer in a *prescribed* class.
 * **Hexagon 2612.02171** (Hu) and **2612.02249** (Allen) were already in z108 `NEWS.md`.
 
 ## 6. Priority checks owed from z111 (Priority 3)
