@@ -1,0 +1,6 @@
+K10 identities verified on 439 Type I solutions
+K2 congruence l == (uv/l) mod n verified on 1469 prime factors
+p=2521 q=11: Lambda_q(1,p) mod q = 10 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: []
+p=3361 q=11: Lambda_q(1,p) mod q = 10 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: []
+p=66529 q=13: Lambda_q(1,p) mod q = 12 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: []
+p=87481 q=29: Lambda_q(1,p) mod q = 28 (q-1 means -1); prime factors l == -1 (mod q), l < 2e6: [(4987, -1)]

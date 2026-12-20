@@ -1,0 +1,227 @@
+# z113 TRYHARD — first-principles attempts on ES at a prescribed prime
+
+## 0. Result block
+
+```
+Result: No proof and no new mechanism.  Ten first-principles routes to "4/p at a prescribed hard prime" were tried
+        and killed; each kill is a named step (§3).  Elementary normal forms NF1–NF3 are stated; NF1, NF2 machine-checked.
+Label:  Assessment (the kills); PROVED elementary + CERTIFIED finite checks (NF1–NF3, §2); EVIDENCE (line statistics, §3 K1).
+Scope:  Nothing here bounds R(p) or proves ES for any new prime or class.  The kills are of the displayed mechanisms only;
+        they are not no-go theorems.  Several are rediscoveries of existing campaign entries and are credited as such.
+Review: none (public-math reviewer lane, if assigned, follows D/TRYHARD.live).
+Triage: NULL  (fresh-eyes control lane: a lightly primed investigator re-derives B2 from every side tried).
+STATUS delta: none.
+```
+
+**ES is open.  Nothing below changes that.**  This was a deliberately lightly primed lane (AGENTS.md, STATUS §0,
+FRONTIER §4 and the §6 one-liners only; campaign notes were consulted *after* an idea was formed, by `git grep`, to credit
+rediscoveries).  The brief: find a structural reason why 4/p should always decompose at a prescribed prime, try concrete
+mechanisms, test on the trap primes, kill fast.
+
+Notation: p is a prime in 𝔐 = {1,121,169,289,361,529} mod 840 unless said otherwise; q = least quadratic nonresidue of p
+(a prime ≥ 11); (·/·) is the Jacobi symbol.
+
+## 1. Screening table (FRONTIER §4: F1 odd squares, F2 numerator 8, F3 composite zeros, F4 restricted zeros)
+
+| # | mechanism | F1 (must fail at m²) | F2 (must not prove 8/131, 8/241) | F3/F4 (zeros) | verdict |
+|---|---|---|---|---|---|
+| K1 | Jacobi-forced QNR factor of pc+a ⟹ divisor in class −1 mod 4ac | passes (no forced factor at squares) | numerator-blind: same step with 8ac | **fails**: (q,1),(1,q) lines miss 2521, 3361, 5569, 83449, 87481, 102001; 1186/4519 hard primes ≤ 2·10⁶ | dead (coset ≠ class) |
+| K2 | Lucas/Lehmer rank forcing ℓ ≡ (p/ℓ) mod n | passes | numerator-blind | n/a: produces no ES divisor for φ(n) > 2 | dead (degree) — rediscovery |
+| K3 | norm of a 2-term expansion in an imaginary quadratic field | — | blind | — | restatement |
+| K4 | forced factorisations from p = x² + 840y² (idoneal) | passes (needs p of that form) | blind | — | dead (tied modulus ≈ p; B1: polynomial in (x,y)) |
+| K5 | cover the profinite avoider set | — | — | profinite ES is false; 46/121 of the nonresidue units at 11 uncovered through level 11⁴ | dead — rediscovery (FRONTIER §3 B1) |
+| K6 | Smith/Zagier parity on HJ words [x,z,y] | passes | blind (count is odd for every numerator) | — | dead (no parity on 4 ∣ z) |
+| K7 | real-quadratic norm equations pc + x² = n y² (right sign of shift) | passes | blind | — | dead (forced factors ≤ √N, class free) |
+| K8 | pigeonhole on divisor ratios of a smooth pivot | passes (ratios stay in the Jacobi kernel at squares) | blind | — | dead (τ(B²) = B^{o(1)} ≪ φ(m)) |
+| K9 | induction from smaller solved n | — | blind | — | restatement of B1 (same class mod 4ab) |
+| K10 | Type I at d = q as norm identities in ℚ(√−q) / a CM orbit meeting a hypercycle | passes | blind | — | restatement (Heegner-point lottery, B3) |
+
+None passes F2 by naming where 4 enters; all end at "one divisor of one integer in a class whose modulus is part of the
+solution" (B2), as STATUS §0 says.
+
+## 2. Normal forms used (PROVED, elementary; CERTIFIED finite check)
+
+Throughout p ≡ 1 (mod 4) is prime, and Type I/II are the Elsholtz–Tao types (p divides one / two denominators).
+Parametrisations (ET): Type II  pc + a + b = 4abcd, solution (abd, acdp, bcdp); Type I  p(a+b) + c = 4abcd, solution
+(acd, bcd, abdp); a, b, c pairwise coprime.
+
+**NF1 (symmetric shift form).**  ES(p) ⟺ there are coprime a, c ≥ 1 such that N = pc + a has a positive divisor Q with
+Q ≡ −1 (mod 4ac) [Type II]  or  Q ≡ −p (mod 4ac) [Type I].
+
+*Proof.*  Type II: pc + a = b(4acd − 1), so Q = 4acd − 1; conversely b := N/Q and d := (Q+1)/(4ac) give
+pc + a + b = 4abcd, and gcd(a,c) = 1 forces pairwise coprimality (gcd(a,b) ∣ pc, gcd(b,c) ∣ a).  Type I: from
+p(a+b) + c = 4abcd, b(4acd − p) = pa + c; rename a ↔ c.  ∎  Each solution gives exactly two triples (a,c,Q) (swap a ↔ b);
+for Type I the mirrored triple can have c ≈ p²/4.
+
+Consequences (all classical in substance): (i) for p ≡ 1 (mod 4ac) the two classes coincide; (ii) every Q in NF1 has
+(p/Q) = −1 (Lemma CT), because (−ac/Q) = −1 for Q ≡ −1 (4ac); (iii) (★) (c = 1) reads: *for some Q ≡ 3 (mod 4), the least
+positive residue of −p mod Q divides (Q+1)/4*.
+
+**NF2 (inverse-pair form).**  ES-II(p) ⟺ there are integers r, r′ > 0 with r r′ = 1 + kp such that, with
+g = gcd(r+1, r′+1), one has 4k ∣ g².  ((★) is the case k = g, 4 ∣ g.)
+
+*Proof.*  (4acd − 1)(4bcd − 1) = 4c²d·p + 1; put r = 4acd − 1, r′ = 4bcd − 1: g = 4cd, k = 4c²d = g²/(4d).  Conversely
+write r + 1 = ga′, r′ + 1 = gb′; then g(ga′b′ − a′ − b′) = kp gives g ∣ k, c := k/g, and 4k ∣ g² is 4c ∣ g.  ∎
+
+**NF3 (four-term family).**  For coprime a, b and integers d, e, m ≥ 1 with 4abd = pe + m, e ∣ a + b, m ∣ a + b:
+4/p = e/(abd) + m/(p·abd) is a sum of four unit fractions, and it is an ES triple iff min(e, m) = 1 (e = 1: Type II,
+p + m = 4abd; m = 1: Type I, pe + 1 = 4abd).  So for fixed coprime (a,b) the solved classes are
+p ≡ −m/e (mod 4ab) with e, m ∣ a + b, and ES asks for a *pure* divisor or inverse divisor.  The family has no obstruction
+at squares (4 = 1+1+1+1 is the point a = b = d = 1, e = m = 2), so T1 lives exactly on the boundary min(e,m) = 1.
+
+**SL₂ / HJ reading (recorded only; known, cf. `Z60_TRACE.md`, `BRAINSTORM/z30_sl2_double_coset.md`).**  (★) ⟺
+U^a L^{−C} U^b has upper-right entry −p for some a, b ≥ 1 and 4 ∣ C, i.e. p = K⁻(a, C, b) = Cab − a − b.  For C ∈ {1,2,3}
+a representation always exists (C = 3: 3p + 1 is even and ≡ 1 mod 3); 4 ∣ C is ES.
+
+NF3 is an identity check by hand (4/p − e/(abd) = m/(p·abd); e/(ab) = 1/(ka) + 1/(kb) for a + b = ek) and is not
+machine-checked.
+
+**Machine check.**  `scripts/z113_tryhard_nf.py 700`: for all 59 primes p ≡ 1 (4), p < 700, the solution set rebuilt
+from NF1 equals the brute-force set (pivot enumeration over all x ∈ (p/4, 3p/4]), the Type II triple count is exactly
+twice the Type II solution count, and NF2 is sound on the box r < p, r′ < 6p and complete on every NF1 Type II triple.
+Output `data/z113/tryhard/nf_check_700.txt` (0 mismatches).  CERTIFIED for that range, one engine (pure Python).
+
+## 3. Attempts and their killers
+
+### K1. "Parity ⟹ class" from a Jacobi-forced factor.  DEAD.
+*Idea.*  If (a/p) = −1 (e.g. a = q) then (pc + a / p) = −1, so N = pc + a has a prime factor ℓ of odd multiplicity with
+(ℓ/p) = −1, and such ℓ satisfy χ_{−ac}(ℓ) = −1 — the coset of (ℤ/4ac)^× that contains −1.  Does the forced factor reach
+the class?  Same question at a pivot x = (p+m)/4 with (m/p) = −1, modulus m.
+
+*Kill.*  The coset has φ(4ac)/2 classes.  Coset = class iff φ(modulus) = 2, i.e. modulus ∈ {3, 4, 6}; these give only
+p ≢ 1 (mod 12).  For any larger modulus the test "N is ℓ times a square-free product of primes in ker χ that do not
+generate −ℓ^{−1}" (in particular N = ℓ prime) defeats every argument that sees only residues of prime factors up to
+the character.  *The forced statement can only be "the forced factor is itself ≡ −1", which is an exhibition of the
+divisor (B2).*  Numerics (`scripts/z113_tryhard_qlines.py 2000000`, `data/z113/tryhard/qlines_2e6.txt`, EVIDENCE):
+
+* the two basic forced lines (a,c) = (q,1), (1,q), both types: no hit at 2521, 3361, 5569, 83449, 87481, 102001, and at
+  1186 of the 4519 hard primes in (10³, 2·10⁶);
+* all lines (qs, t), (s, qt) with st ≤ W: 400 misses (W = 2), 78 (W = 6), 30 (W = 12), 10 (W = 30; the last is 1 683 049).
+  Misses do not thin out at small height only: this is a lottery with favourable odds, not a forcing.
+* F2: the argument never uses the numerator; with 8 in place of 4 it "proves" 8/131 and 8/241.
+
+Prior campaign form: FRONTIER §4 item 9 ("class, not parity"), `CLASS_FORCING`, (J)106 (least-nonresidue roots).
+
+### K2. Lucas–Lehmer rank of apparition.  DEAD (degree).  Rediscovery of `BRAINSTORM/y3_lucas_dickson_trace.md`.
+*Idea.*  This is the one classical device that forces the *class* −1 and not merely a character: for coprime integers
+u, v ≥ 1 and n ≥ 3, every prime ℓ ∤ 2nuv dividing
+
+  Λ_n(u, v) = ∏_{0<k<n/2, (k,n)=1} 4(u sin²(πk/n) + v cos²(πk/n)) ∈ ℤ
+
+has ℓ ≡ (uv/ℓ) (mod n) (rank of apparition of the Lehmer pair √u ± √v; classical, Carmichael/Lehmer; finite check on
+1469 prime factors, n ≤ 20, u, v ≤ 13, in `scripts/z113_tryhard_checks.py`).  With (u,v) = (A², pB²) the primes
+ℓ ∣ Λ_n with (ℓ/p) = −1 are ≡ −1 (mod n): exactly the kind of prime ES needs, with the modulus n at our disposal.
+Moreover Λ_r(A², pB²) ≡ (p/r) (mod r) for an odd prime r ∤ B, so for r = q there *is* a forced prime ℓ ≡ −1 (mod q),
+(ℓ/p) = −1 (e.g. ℓ = 4987 for p = 87481, q = 29, A = B = 1; Λ_q(1,p) ≡ −1 (mod q) checked at 2521, 3361, 66529, 87481).
+
+*Kill.*  (i) Degree: Λ_n has degree φ(n)/2 in (u,v); the ES numbers are Λ₄(a, pc)/2 = pc + a (degree 1) and, for
+Type I, p² + 4c²d (degree 2).  Degree 1 occurs only for n ∈ {3,4,6} (3u+v, u+v, u+3v), where the statement is the
+trivial one.  (ii) For a prime ℓ ∣ Λ_n(A², pB²) the residue of p is −(A/B)² tan²(πk/n) mod a degree-one prime of
+ℚ(ζ_n)⁺; ES needs p ≡ −a/c with 4ac ∣ ℓ + 1, so ℓ must divide the *p-free* integer N(cA²τ_k − aB²): a p-independent
+finite set of primes — the lottery again.  (iii) When all prime factors of N are ≡ ±1 (mod M) and N ≡ +1, the number of
+(−1)-factors is even and may be 0; when N ≡ −1 the divisor is N itself (b = 1).  So the device never forces a new divisor.
+
+By-product (Assessment): this is a clean reason why Mordell's exponent-two argument stops — forcing by reciprocity in
+ℚ(ζ_n)⁺ needs [ℚ(ζ_n)⁺ : ℚ] = 1.
+
+### K3. Norm of a two-term expansion.  RESTATEMENT.
+If 2t/π′ = 1/α + 1/β in an imaginary quadratic field with N(π′) = pt², then 4/p = 1/Nα + 1/Nβ + Tr(αβ̄)/(NαNβ), a
+three-term ES solution when Tr(αβ̄) ∣ NαNβ.  Solving (2α − π)(2β − π) = π² gives α = (π + δ)/2, β = πα/δ and the identity
+collapses to 4x − p = Nδ + Tr(πδ̄) with both summands dividing px: the pivot identity m = d₁ + d₂.  No constraint is
+gained from the field (any solution arises in ℚ(√(t² − 4pn))).
+
+### K4. Forced factorisations from the idoneal form.  DEAD (tied modulus too large).
+840 is idoneal, so the primes of 𝔐 are exactly the primes p = x² + 840y².  Then
+p² + 420x²y² = (x² + 1680y²)(x² + 420y²) is a *forced* factorisation of a Type I number p² + 4c²d (c = xy, d = 105);
+more generally p² + 840(r−1)²r^{−1}x²y² = (x² + 840ry²)(x² + 840r^{−1}y²).  Type I needs a factor ≡ −p (mod 4cd = 420xy),
+i.e. 420xy ∣ 2x² + 1260y², which forces y ∣ 2, x ∣ 1260.  Any polynomial identity in (x, y) has this fate (this is
+`Z58_MORDELL.md` Prop C1 in substance, and (J)84).  Only the two *forced* factors are excluded; other divisors of the
+product are the usual lottery.  The forced facts from positive definite forms in which p splits are *negative* shifts
+(p − ny² = x²) and give signed solutions only; for indefinite forms see K7.
+
+### K5. Profinite avoiders.  DEAD.  Rediscovery (FRONTIER §3 B1, "profinite point x_q = r").
+ES ⟺ no prime lies in the closed set 𝒞 ⊂ Ẑ^× of units in no class −m, −1/m (mod 4ab), m ∣ a + b.  If 𝒞 were the set of
+squares, ES would follow.  It is not.  Take u = (r at 11, 1 at every other prime).  A class contains u iff 11^f ∥ ab
+(f ≥ 1), 4ab/11^f ∣ m + 1 and r ≡ −m or −1/m (mod 11^f); writing a = 11^f a′, m = 4a′bj − 1, mt = 11^f a′ + b this is
+the finite problem a′(4bjt − 11^f) = b + t.  Exhaustive enumeration (`scripts/z113_tryhard_profinite.py 11 4`,
+`data/z113/tryhard/profinite_levels.txt`; CERTIFIED, one engine, levels f ≤ 4 only):
+
+* level 11: exactly the residues 7, 8, 10 (from (a,b,m) = (11,1,3), (11,4,15), (22,1,23), (44,1,15), (44,3,47) and
+  their Type I mirrors); the nonresidues 2 and 6 are not covered;
+* level 11²: no class; level 11³: 12 new classes mod 1331; level 11⁴: no class (even levels carry no nonresidue
+  character);
+* after level 11⁴ the uncovered share of the nonresidue units of ℤ₁₁ is 46/121 ≈ 0.38.  (Same shape at 13, 17, 19, 23:
+  shares 0.64, 0.49, 0.44, 0.18 after level 3.)
+
+Higher levels add polynomially many classes of measure 11^{−f} (heuristic count), so most of the residues 2, 6 stay
+uncovered; `Z60_MS105T.md` Cor 3.3 proves this for the exact point r = 2.  2521 ≡ 2 and 3361 ≡ 6 (mod 11): the two
+classical trap primes sit on the residues that the modulus 11 cannot reach.  So a proof must use the archimedean
+smallness of p, i.e. exact equations p + m = 4abd, not residues.
+
+### K6. Smith/Zagier parity on length-three HJ words.  DEAD.
+S(p) = {(x,y,z) ∈ ℕ³ : xyz − x − y = p} has odd cardinality: x ↔ y is an involution whose only fixed point is
+(1, 1, p+2).  (★) is the existence of a point with 4 ∣ z.  But x ↔ y preserves z, so parity is decided level by level:
+t_z = #{d ∣ zp + 1 : d ≡ −1 (z)} is even for z ≠ p + 2, and no involution moving z is available — the equation is
+linear in each variable, so there is no Vieta move (cf. `Z55_CROSSU.md` §4.1), and reversal/duality of HJ words fixes the
+length-3 stratum only through x ↔ y.  Smith's proof works because reversal has a fixed point for a parity reason *and*
+every fixed point is a solution; here the only fixed point is the trivial word.  Prior campaign form: (J)2,
+`notes/z84/EGYPT_DESCENT.md`.
+
+### K7. Positive shifts from real quadratic norm equations.  DEAD.
+For n ∈ {2, 5} (class number one, a unit of norm −1, and n is a residue of every p ∈ 𝔐) and c a norm from ℤ[√n] prime
+to p, x² − ny² = −pc is soluble: pc + x² = n y².  This is a forced factorisation of an NF1 number with the *right sign*
+(a = x² > 0, gcd(x, c) = 1), and for the "vertex" solutions |x| < √(p/4n) the size condition Q ≥ 4ac − 1 is compatible
+with Q ∣ ny² (heuristically ≫ √C such triples with c ≤ C).  But Q ∣ n y² with Q ≡ −1 (mod 4x²c) is again a divisor of
+one integer in a tied class: since gcd(Q, 4c) = 1 and 4c·ny² = 4c²p + 4cx² ≡ 4c²p + 1 (mod 4x²c − 1), for d = 1 it is
+exactly "4x²c − 1 divides 4c²p + 1", the Type II equation with a = x² (not machine-checked; two-line algebra).  The square structure of N contributes nothing:
+the forced factors y, n have size ≤ √N and their residues modulo 4x²c are free.
+
+### K8. Pigeonhole on divisor ratios at a smooth pivot.  DEAD.
+Choose the pivot x = B·⌈p/4B⌉ with B smooth; then m = 4x − p < 4B and the ratio set of divisors of B has at most
+τ(B²) = B^{o(1)} elements in (ℤ/m)^×, against φ(m) ≈ B.  A hit needs m ≪ τ(B²), i.e. p ≡ −m (mod 4B) for a small m: a
+congruence family (B1).  Also every prime ℓ < q of B is a residue of p, hence of m, so the ratios stay in the kernel of the
+Jacobi symbol and cannot reach −1 without a nonresidue factor (T1).
+
+### K9. Induction on size.  RESTATEMENT of B1.
+The only map found from solutions at n < p to solutions at p is the classical one: a Type II solution (a,b,c,d) of n
+gives one of p iff p ≡ n (mod 4ab).  Scaled solutions of composite n do not transport (the coefficient of c changes).
+So "least counterexample" has no leverage: it restates membership in the class −m (mod 4ab).
+
+### K10. Type I at d = q as norm identities / a CM-orbit problem.  RESTATEMENT (B3).
+Type I with d = q (ET form pe + 1 = 4abq, a + b = ec) is equivalent to the three exact identities
+Q·e = 1 + q(2a)², Q′·e = 1 + q(2b)², T·e = 1 + q(a − b)² with Q = 4acq − p, Q′ = 4bcq − p, T = qec² − p (PROVED by
+expanding, for every d in place of q; e.g. eT = q(a+b)² − (4abq − 1); checked on all 439 Type I solutions of the primes
+p ≡ 1 (4), p < 400).  So **p = q·e·c² − T** with e, T norms of complementary factors of
+1 + (a−b)√−q.  When the factors λ, τ (N λ = e, N τ = T, τλ = 1 + (a−b)√−q) lie in ℤ[√−q] this reads: there is
+γ = [[t₁, qt₂],[l₂, l₁]] ∈ Γ⁰(q) with q c²(l₁² + q l₂²) − (t₁² + q t₂²) = p, i.e. the orbit point w = γ(i√q) lies on the
+hypercycle |w|² + p√q·Im w = q²c² (in general λ, τ are in the maximal order and may be half-integral; not pursued).
+One orbit against countably many curves of measure zero with polylogarithmically many expected incidences: a
+Heegner-point lottery at scale 1/p (FRONTIER §6 "Heegner/CM small-scale equidistribution").  Reading only, Assessment.
+
+## 4. What the attempts say, read together (Assessment)
+
+A fresh derivation reaches the campaign's B2 from every side, and the reason can be put in three lines.  A solution is a
+triple (a, c, Q) with Q ∣ pc + a and Q ≡ −1 or −p (mod 4ac).  There are exactly three classical sources of *forced*
+divisors of an integer attached to a prescribed prime:
+
+1. **reciprocity** — forces a prime factor in a coset of index two; the class only when φ(modulus) = 2 (K1);
+2. **cyclotomy** (Lucas/Lehmer/Zsigmondy) — forces the class ±1 (mod n), but of a number of degree φ(n)/2 in p (K2);
+3. **norm forms** (p = x² + 840y², p c + x² = ny², …) — force factors of size ≤ √N whose residue modulo the tied modulus
+   4ac ≳ √N is free; for the fields in which a prime of 𝔐 splits they are moreover of residue type or of the wrong sign
+   (K4, K7).
+
+(1) and (2) meet only at n ∈ {3,4,6} (Mordell's mod-24 argument); (2) and (3) meet only in thin polynomial families.
+What ES needs is a forced factorisation of a *degree-one* number pc + a in which one factor exceeds 4ac and has a
+prescribed residue; no source above supplies this, and the profinite counterexamples (K5) show that residues alone never
+will.  Nothing in this paragraph is a theorem about all proofs.
+
+## 5. Replay
+
+```
+uv run --offline --no-project python -B scripts/z113_tryhard_lib.py 2521        # all solutions of 4/2521 (9)
+uv run --offline --no-project python -B scripts/z113_tryhard_lib.py 131 8       # 8/131: none
+uv run --offline --no-project python -B scripts/z113_tryhard_nf.py 700          # NF1/NF2 check (≈ 5 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_qlines.py 2000000  # K1 lines (≈ 3 min)
+uv run --offline --no-project python -B scripts/z113_tryhard_profinite.py 11 4  # K5 level enumeration (seconds)
+uv run --offline --no-project python -B scripts/z113_tryhard_checks.py 400      # K2 congruence, K10 identities (seconds)
+```
