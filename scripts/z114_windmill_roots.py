@@ -126,6 +126,41 @@ def class_check(p):
     print('  G=1 h', forms, 'unordered roots', unordered)
 
 
+def crt_turn(p, G, edge, side):
+    x, k, w = edge
+    t = edge[side]
+    h, r = divmod(w, t)
+    prime = max(d for d in divisors(t) if len(divisors(d)) == 2)
+    other = t
+    while other%prime == 0:
+        other //= prime
+    power = t//other
+    z = (r - 2*r*other*pow(other, -1, power))%t
+    if (2*z > t) ^ (2*r > t) ^ bool(side):
+        z = t-z
+    v = h*t+z
+    if side and 4*G*w*v == p+k and (w+v)%k == 0:
+        assert (x+1)%(4*G*w) == 0
+        return edge
+    j, rem = divmod(p+4*G*v*v, t)
+    assert rem == 0 and j%4 == 3
+    return (j, k, v) if side else (x, j, v)
+
+
+def crt_orbit(p, G, start):
+    path, seen = [start], {start}
+    for e in path:
+        for side in (0, 1):
+            v = crt_turn(p, G, e, side)
+            assert crt_turn(p, G, v, side) == e
+            if v not in seen:
+                assert len(seen) < 3
+                path.append(v)
+                seen.add(v)
+    fixed = [[e for e in path if crt_turn(p, G, e, side) == e] for side in (0, 1)]
+    print('CRT', p, G, path, 'fixed X,K', fixed)
+
+
 def panel(p):
     odd, charge, chamber = [], set(), set()
     initial = lost = 0
@@ -154,3 +189,6 @@ def panel(p):
 if __name__ == '__main__':
     for prime in (73, 193, 241, 409, 577, 2521, 3001, 3361, 5569, 9601, 21841):
         panel(prime)
+    crt_orbit(73, 2, (7, 15, 2))
+    crt_orbit(2521, 11, (43, 75, 4))
+    crt_orbit(241, 2, (7, 39, 2))
