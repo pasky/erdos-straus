@@ -13,6 +13,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `82ec9b0af` | §§0–3 (toric log-tangent decoder; window theorem; screens) | ACCEPT-WITH-SCOPE (fixes 1–4 below) |
 | `7cd859598` | §§0–6 (+ quadratic orbit test, 386 arithmetic-square/mask/code audit, Vojta constructions) | ACCEPT-WITH-SCOPE (fixes 5–9 below) |
 | `16af69462` | §§0–9 (+ §2 rate, BSD extraction audit and (5), T/A audit and translation pairs, replay script) | ACCEPT-WITH-SCOPE (fixes A–C below) |
+| `ceb1ec384` | §0 outcomes, §8 comparison, joint-menu toggles (CONDITIONAL on Dickson) | ACCEPT-WITH-SCOPE (A–C applied) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -136,12 +137,25 @@ h = 8 at 131, 241 → none.
   cannot see −1 is not new; the concrete order-2 pairs and their use against the T/A observables are. C: in §7, say that
   (5) is an elementary character fact about a trace analogue, not a property of B's bundles.
 
+## Pin ceb1ec384 — joint-menu toggles
+
+* Fixes A–C applied (§0 "Additional outcomes"; §8 comparison with FRONTIER B2, z112 `GAIN2.md` §1 and the z69 divisor-lattice
+  translations; the fixed-law sentence in §7).
+* F1 sentence: ℓ | 1+tm² gives (−t/ℓ) = 1, and for 4 | t this is a character mod t with value −1 at −1, so the letters generate a
+  subgroup missing −1. Correct.
+* **Joint-menu construction, CONDITIONAL on Dickson (K = 2^m(H+1) linear forms) and Dirichlet — ACCEPT.** Checked: R_it ≡ 1
+  mod L_t; at marked t ≡ 16 (mod 32) the prime t+1 is neutral, g (3 mod 16, 1 on the odd part) has order 4 with −1 ∉ ⟨g⟩, the
+  fourth letter is forced to be −g, list (g,g,−g,−g) misses −1 and list (g⁻¹,g⁻¹,−g,−g) hits it, c = g²; at unmarked t no divisor
+  of t+1 is ≡ −1 mod L_t (also for U₇). Admissibility at r | M, r | A_it (numerators nonzero and smaller than r) and at large r
+  is correct; primes shared between levels divide u−t and lie in the fixed t+1 contents. Optional: name x in P = P₀+MAx as
+  the Dickson variable.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`: ACCEPT-WITH-SCOPE (fixes 4 and A–C owed at `16af69462`). No ES claim, no B2 transfer.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
