@@ -20,7 +20,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 | UTC | SHA | content | verdict |
 |---|---|---|---|
 | 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1); fixes applied in 8211768c1 |
-| 13:02 | `8211768c17665dee09522b4320937a8f2a5a2928` | §5 Ω=K(a,2i), α=H−J Hardy lifts; §6 based width-one exact-denominator monoid, 4w=Σ(Ω(X)−Ω(Y)), w even at odd squares; §7 two-bridge law H_u+H_r=2−2w, single-II identities (8) | **ACCEPT-WITH-FIXES** (minor wording, §3.2) |
+| 13:02 | `8211768c17665dee09522b4320937a8f2a5a2928` | §5 Ω=K(a,2i), α=H−J Hardy lifts; §6 based width-one exact-denominator monoid, 4w=Σ(Ω(X)−Ω(Y)), w even at odd squares; §7 two-bridge law H_u+H_r=2−2w, single-II identities (8) | **ACCEPT-WITH-FIXES** (minor wording, §3.2); fixes applied in 68ca3f432 |
+| 13:27 | `68ca3f432c886b3aff64670b0d483ba6096ec4f9` | §8 projective six-line extraction (R=4·ES denominator/p, (9), height bounds); §9 p-uniform locality (≤3200 factors); §10 supplied gcd-one submonoid ⟨X₂,X₃,revs⟩ at 3361 and a progression ⊂1 (840) with no extraction | **ACCEPT** (two wording notes, §3.3) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -32,6 +33,10 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 * #5 12:52 — pin review 7f5010881 (below).
 * #6 12:57 — (1,2,1,2)-shape search: at 25, 49 every width-one exact hit has even w; odd-w hits exist but fail width; shape occurs at w=2.
 * #7 13:06 — pin review 8211768c1 (below).
+* #8 ≈13:12 — pre-pin requirements for the extraction barrier (which polygon, which reorderings, target completeness, uniformity, scope).
+* #9 13:22 — 241 finite barrier replayed to length 3 with positive control (ν=1 element gives hits).
+* #10 ≈13:35 — 3361 finite base replayed (all 4-subsets, 84 products, 0 matches).
+* #11 — pin review 68ca3f432 (below).
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -52,3 +57,13 @@ Read: §5 proof, §6 monoid closure (correct basepoint discipline: the junction 
 correction, square parity, (8) matrix identity. Correct.
 Fixes: scope the §0 "odd-square obstruction" to width-one exact-denominator words (odd w occurs at squares without width one, #6); state
 (−1)^w as a product of bridge Jacobi characters; call (7) a necessary condition (241 example), not a supply.
+
+### 3.3 `68ca3f432`
+Replays: author shells/bridge/null diff-clean. Independent: (10) chain set = polygon ray set up to projectivity (8 products, `chain.py`);
+(12) holds with exponents ≈±1 on 30 random products (`t12.py`); base case 0 matches on all 4-subsets of all 84 products of length ≤3
+(`extract3.py`, controls at 241); coprimality: 258,624 raw chord determinants (all products of length ≤4) nonzero mod 3361 at some
+deformed T (`coprime2.py`); merger nonvanishing conditions checked.
+Read: §8 ratio/height bounds, §9 run bound, (11)–(13), factor-height growth, §10 m² bound, transfer, polynomial-template argument,
+Gauss integrality, degree growth. No gap. Notes: mark the §10 threshold ineffective; triage METHOD-CX/BARRIER-SCOPED, §9 is the reusable part.
+Assessment (RWINDSEMI): this barrier only concerns keeping six existing lines; it says nothing about the full cone (which has ν=1 at 3361)
+or about surgeries that create new lines.
