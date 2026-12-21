@@ -14,7 +14,7 @@ Status: IN PROGRESS.
 | a9dca05d647e146c2ca9c9f8ffa648519afa9580 | §3 R11 fixes: numerical gcd via resultants, labels | ACCEPT (Theorem 3 PROVED computer-assisted, one SymPy engine + reviewer BFS corroboration) |
 | a0db00dcd26be60d30cd909c6580093acdcb53a2 | §4 odd 𝒳=P¹(F_p)/(z~q/z) + run pairing F,J on negative inverse pairs; support needs a mark on the [q],[−q] cycles; fails at 380881; 12721 exact j/b labels leave a 6-node unmarked component | ACCEPT (METHOD-CX; independently reproduced: 380881, 12721 6-node, 73 repair) |
 | ec831ed9e4b65c096ea6175f6b7a933483ee355b | §5 h⁺ carrier = principal reduction path; Thm 4 arm exclusion Hp=4Ln²+4Bn+D (II n≤4HEL, I n≤43V³E²L²); Cor 5 (p=4X²+1: X≤4hℓ³ / 43h²ℓ⁵, affine version); sharp powers CONDITIONAL on H; exact cutoff A≥3a−2/3a−4; 14401 barren principal first folds; H-conditional infinite family | ACCEPT-WITH-FIXES (BARRIER-SCOPED; negative-coefficient subcases to be written; all identities/irreducibility independently verified) |
-| 0bea2be9e (§5 fix) | absolute-value step (C≠0 ⇒ n≤|Y|) covering negative leading coefficients | ACCEPT (§5 BARRIER-SCOPED, Thm 4/Cor 5 PROVED elementary) |
+| 0bea2be9e7aaaf0113dfc05a3b9b51af9a23647f | absolute-value step (C≠0 ⇒ n≤|Y|) covering negative leading coefficients | ACCEPT (§5 BARRIER-SCOPED, Thm 4/Cor 5 PROVED elementary) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
