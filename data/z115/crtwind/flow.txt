@@ -1,0 +1,59 @@
+p |Pell| (x,D) negative-vertices-in-path hits-in-odd-component |carrier| orbit target
+  profile 73 components/total rows/no mark 2 7 0 nonempty token counts (tokens,rows,marked) [(1, 5, 5)]
+73 1 (7, 5) 1 5 29 3 Chamber(is_I=False, t=7, G=1, r=1, s=6, d=2)
+  profile 193 components/total rows/no mark 7 14 4 nonempty token counts (tokens,rows,marked) [(1, 5, 2)]
+193 1 (11, 7) 1 2 57 7 Chamber(is_I=False, t=7, G=5, r=2, s=5, d=0)
+  profile 241 components/total rows/no mark 5 14 0 nonempty token counts (tokens,rows,marked) [(5, 4, 2)]
+241 5 (11, 1) 3 2 61 7 Chamber(is_I=False, t=7, G=1, r=1, s=6, d=8)
+  profile 409 components/total rows/no mark 11 25 5 nonempty token counts (tokens,rows,marked) [(7, 10, 6)]
+409 7 (17, 13) 4 6 107 9 Chamber(is_I=False, t=7, G=1, r=1, s=6, d=14)
+  profile 577 components/total rows/no mark 39 60 28 nonempty token counts (tokens,rows,marked) [(3, 4, 2)]
+577 3 (17, 1) 2 2 243 5 Chamber(is_I=False, t=7, G=1, r=1, s=6, d=20)
+  profile 2521 components/total rows/no mark 28 56 23 nonempty token counts (tokens,rows,marked) [(15, 16, 4)]
+2521 15 (41, 29) 8 4 239 19 Chamber(is_I=False, t=55, G=1, r=4, s=51, d=8)
+  profile 3361 components/total rows/no mark 69 110 59 nonempty token counts (tokens,rows,marked) [(3, 10, 5), (8, 10, 0)]
+3361 11 (41, 1) 2 5 451 17 Chamber(is_I=False, t=3, G=29, r=1, s=2, d=9)
+  profile 5569 components/total rows/no mark 101 159 80 nonempty token counts (tokens,rows,marked) [(15, 23, 1)]
+5569 15 (53, 7) 8 1 651 5 Chamber(is_I=False, t=59, G=1, r=3, s=56, d=21)
+  profile 9601 components/total rows/no mark 129 189 113 nonempty token counts (tokens,rows,marked) [(23, 29, 6)]
+9601 23 (89, 79) 12 6 779 23 Chamber(is_I=False, t=23, G=1, r=3, s=20, d=102)
+  profile 21841 components/total rows/no mark 382 506 367 nonempty token counts (tokens,rows,marked) [(59, 77, 12)]
+21841 59 (125, 97) 30 12 2083 21 Chamber(is_I=False, t=11, G=1, r=2, s=9, d=495)
+  profile 2017 components/total rows/no mark 147 199 132 nonempty token counts (tokens,rows,marked) [(5, 8, 4)]
+  audit 2017 Pell 5 (43, 43, 41) path 3 all rows/marked 199 27 odd labels/rows/marked 10 8 4 odd tokens 5
+    token (19, 59, 15) at (107,)
+    token (29, 41, 19) at (47, 107)
+    token (41, 29, 19) at (107, 47)
+    token (43, 43, 41) at (47,)
+    token (59, 19, 15) at (107,)
+    edge (False, 19, 1, 2, 17, 25) (107, 167) []
+    edge (False, 43, 1, 1, 42, 11) (47, 211) [(0, 11)]
+    edge (False, 47, 3, 4, 43, 0) (47, 515) [(0, 0)]
+    edge (True, 7, 10, 2, 5, 49) (407, 47) []
+    edge (True, 7, 353, 2, 5, 0) (47, 9079) [(0, 0)]
+    edge (True, 367, 19, 13, 354, 14) (107, 12879) []
+    edge (True, 527, 43, 12, 515, 0) (47, 25859179) [(0, 0)]
+    edge (True, 4467, 5, 98, 4369, 5) (86519, 47) []
+2017 5 (43, 41) 3 4 801 3 Chamber(is_I=False, t=43, G=1, r=1, s=42, d=11)
+  profile 2377 components/total rows/no mark 196 263 176 nonempty token counts (tokens,rows,marked) [(7, 32, 11)]
+2377 7 (37, 19) 4 11 1059 7 Chamber(is_I=False, t=3, G=35, r=1, s=2, d=5)
+  profile 8761 components/total rows/no mark 125 195 110 nonempty token counts (tokens,rows,marked) [(25, 37, 8)]
+8761 25 (79, 61) 13 8 805 19 Chamber(is_I=False, t=23, G=1, r=9, s=14, d=90)
+  profile 9433 components/total rows/no mark 713 829 684 nonempty token counts (tokens,rows,marked) [(15, 24, 3)]
+9433 15 (73, 35) 8 3 3331 7 Chamber(is_I=False, t=31, G=13, r=2, s=29, d=4)
+  profile 9697 components/total rows/no mark 878 1000 852 nonempty token counts (tokens,rows,marked) [(19, 35, 5)]
+9697 19 (73, 31) 10 5 4019 17 Chamber(is_I=False, t=23, G=1, r=10, s=13, d=100)
+  profile 28921 components/total rows/no mark 609 749 581 nonempty token counts (tokens,rows,marked) [(3, 3, 0), (8, 5, 0), (48, 57, 10)]
+  audit 28921 Pell 59 (121, 121, 19) path 2 all rows/marked 749 44 odd labels/rows/marked 4 3 0 odd tokens 3
+    token (11, 1315, 3) at (2635,)
+    token (121, 121, 19) at (2635, 2635)
+    token (1315, 11, 3) at (2635,)
+    edge (False, 11, 1, 4, 7, 655) (2635, 2647) []
+    edge (True, 71, 11, 11, 60, 648) (2635, 115403) []
+    edge (True, 291, 11, 37, 254, 625) (2647, 4767695) []
+28921 no routing
+  with transposition None
+  profile 51913 components/total rows/no mark 4612 4899 4550 nonempty token counts (tokens,rows,marked) [(29, 31, 0)]
+  audit 51913 Pell 29 (163, 163, 35) path 15 all rows/marked 4899 88 odd labels/rows/marked 42 31 0 odd tokens 29
+51913 no routing
+  with transposition (29, (163, 35), 15, 13, 19811, 21, Chamber(is_I=False, t=7, G=10, r=2, s=5, d=184))

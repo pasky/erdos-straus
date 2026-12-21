@@ -1,8 +1,8 @@
-Result: The least prime 3 (4) nonresidue supplies a compact source and gives 4e*(p)+7 ≤ √(p+32) for the capped relaxation; the same two finite involutions reach ES from this source at 193 and 3361, but the entire projected source component misses at 2017.            Label: PROVED (§5 rel. Dirichlet; §6 paths by substitution, component obstruction by finite enumeration)
-Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform parity or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R3–R5 on source sketches; full §5 cap cross-review owed.
-Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§6); NULL (§§1–3)
-STATUS delta: §1B replace only the explicit estimate by “4e*(p)+7 ≤ √(p+32) at primes p ≡ 1 (8) (notes/z115/CRTWIND.md §5, rel. Dirichlet; cross-review owed).”
+Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; the compact source gives 4e*(p)+7 ≤ √(p+32) for the capped relaxation.            Label: PROVED (§5 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
+Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); §§7–8 pending.
+Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3)
+STATUS delta: §1B replace only the explicit estimate by “4e*(p)+7 ≤ √(p+32) at primes p ≡ 1 (8) (notes/z115/CRTWIND.md §5, rel. Dirichlet; internal cross-review, priority unverified).”
 
 # CRTWIND — changing the type at the K turn
 
@@ -105,7 +105,7 @@ The compact source is
 $$t=q,\quad G=1,\quad r=(q-v)/2,\quad s=q-r,\quad d=(2h-q+1)/4\ge(q+1)/4.$$
 Here $4(rs+qd)=p+q$. It is the only row with those $t,G$ in II by the two roots modulo the prime $q$. ∎
 
-The easiest payment $r=1$ is equivalent to $q\mid p+4$. It fails at 193, 2521, 3361, 5569, 9601 and 21841. Do not equate this with failure of the full row: at 9601 the row $(r,s,d)=(3,20,102)$ has $r\mid d$, at 21841 $(2,9,495)$ has $s\mid d$. Conversely at 193, 2521, 3361, 5569 the row has **no** mark. Nor could just the $C/G=1$ sheet-II slice suffice: there $GW\mid C$ forces $W=1$ and $x\mid p+1$, impossible e.g. at 73 and 409.
+The easiest payment $r=1$ is equivalent to $q\mid p+4$. It fails at 193, 2521, 3361, 5569, 9601 and 21841. Do not equate this with failure of the full row: at 9601 the row $(r,s,d)=(3,20,102)$ has $r\mid d$, at 21841 $(2,9,495)$ has $s\mid d$. Conversely at 193, 2521, 3361, 5569 the row has **no** mark: $(p+q)/4$ has no divisor $r\bmod q$. Nor could just the $C/G=1$ sheet-II slice suffice: there $GW\mid C$ forces $W=1$ and $x\mid p+1$, impossible e.g. at 73 and 409.
 
 **Corollary 5 (PROVED rel. Dirichlet).** For the capped relaxation in `STATUS.md` §1B, at every prime $p\equiv1\pmod8$,
 $$4e^*(p)+7\le\sqrt{p+32}.$$
@@ -113,7 +113,7 @@ This improves the *explicit* $4e^*(p)+3\le\sqrt{4p/3}$ in `notes/z75/ANALYTIC_BR
 
 *Proof.* If $r=1$ then (1) pays and $e^*=0$; $p\ge17$ suffices. Otherwise $v\le q-4$ and $p\ge 2q^2-(q-4)^2=(q+4)^2-32$. Apply the free carrier of `CAP_DOWN.md` Prop. 1.3: for $L=(p+q)/4$ we have $(L/q)=-1$ and there is an odd prime $a\mid L$ with $(a/q)=-1$ and $b=v_a(L)$ odd ($L$ odd for $q\equiv3\bmod8$, while $(2/q)=1$ for $q\equiv7\bmod8$). With $j=\operatorname{ord}_q(a)/2$ odd, $A=L(1+a^j)/q$ is integral and
 $$4/p=1/L+1/(pA)+1/(pA/a^j).$$
-The reduced denominator of the last *argument* $pA/a^j$ is $a^{\max(0,j-b)}$, an odd square, prime to $p$, supported on $pA$. Thus $e^*\le(j-1)/2\le(q-3)/4$, as required. ∎
+Here $a\ne p,q$ since $L<p$ and $q\nmid L$. As $v_a(1+a^j)=0$ we have $v_a(pA)=b$; $j-b$ is even. The reduced denominator of the last *argument* $pA/a^j$ is $a^{\max(0,j-b)}$, an odd square, prime to $p$, supported on $pA$. Thus $e^*\le(j-1)/2\le(q-3)/4$, as required. ∎
 
 ## 6. Projecting the compact chambers
 
@@ -142,4 +142,71 @@ Neither row satisfies (1). This refutes the projection as a universal forcing ru
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_chambers.py | diff -u data/z115/crtwind/chambers.txt -
+```
+
+## 7. A global odd count: one Pell point and one odd component
+
+Unlike the selected source in §6, this one is the sole fixed point of a swap on an arithmetically defined set. Let
+$$
+ \mathcal U=\{(x,z,D):\ 0<D<\min(x,z),\ D\text{ odd},\quad 2xz=p+D^2\}.
+$$
+These are integers, unrelated to the use of $D$ in §1. We have $D^2<p$, $xz<p$ and $x\equiv z\equiv 1$ or $3\bmod4$. Call the two kinds **positive** and **negative** respectively. Take $C_p$ the proper class group of discriminant $-4p$, $h=|C_p|$, $[a]=\{a,a^{-1}\}$ for classes, $L$ the class above 2 and $Q$ either class of a prime above $q$ from Lemma 4.
+
+**Theorem 6 (PROVED rel. Gauss reduction and the ideal/form correspondence).**
+
+1. $|\mathcal U|=h/2-1$ is odd. There are $h/4$ negative tokens and $h/4-1$ positive ones. The swap $x\leftrightarrow z$ has exactly one fixed point, i.e. a unique $p=2x^2-D^2$ in $0<D<x$.
+2. The tokens correspond to the pairs $[a]$ off the two ambiguous classes, with the indicated genus signs. Make a graph on the negative tokens: each positive token $[a]$ is an edge with ends $[aQ]$ and $[aQ^{-1}]$. It consists of cycles and exactly one path (possibly a single vertex), with ends $[Q]$ and $[LQ]$. Only the path has an odd total of vertices plus edges. It contains the Pell fixed point, as either vertex or edge.
+
+*Proof.* As in `notes/z114/WINDMILL.md` §9.3, modulo inversion the reduced forms $[A,2b,B]$, $2|b|\le A\le B$, correspond to sorted triples of nonnegative integers $(|b|,A-|b|,B-|b|)$ with sum of pair products $p$. All are primitive since $-4p$ is fundamental. A zero or tie gives the two ambiguous classes: $(0,1,p)$ and $(1,1,(p-1)/2)$ (equal entries divide $p$). They are the identity and $L$, both positive: the second form $[2,2,(p+1)/2]$ represents $(p+1)/2\equiv1\bmod4$. The genus sign is the class character $(-1/n)$ on represented units mod $4p$, nontrivial since $Q$ is negative. Thus the halves have equal size, with **no** ambiguous negative class. In particular $L$ is the unique element of order two.
+
+The remaining triples have one even entry $W$ and two odd entries $D<E$, all positive. Take $x=D+W$, $z=(D+E)/2$; conversely use $W=x-D$, $E=2z-D$. This is precisely $\mathcal U$. In particular the form can be taken with Gram matrix
+$$
+ \begin{pmatrix}x&W\\ W&y\end{pmatrix},\qquad y=E+W=x+2(z-D)>x.
+$$
+Permuting the three entries of the triple only changes basis up to orientation: they are minus the pairings of $e,-f,f-e$ for the displayed basis $e,f$. This proves the claimed bijection and signs.
+
+The swap is multiplication by $L$. In fact $\langle e-f,e+f\rangle$ is the index-two even-norm sublattice. With inner product divided by 2, its diagonals are $z,z+2(x-D)$ and its off-diagonal is $-(z-D)$, giving the swapped token up to sign. In the ideal realization $I=(x,W+\sqrt{-p})$ with norm divided by $x$, multiplying $I$ by the prime above 2 gives exactly that sublattice (inclusion by even norm and odd $x$, then index), and doubles the normalizing denominator. Thus a fixed token requires $a^2=L$. The order of $Q$ is even, and its half power is $L$, so the order is a multiple of four by the signs. Hence $Q^{\operatorname{ord}(Q)/4}$ is a solution. There are exactly two solutions, inverse to one another, by the order-two kernel of squaring. This proves part 1.
+
+Before omitting the ambiguous positives, a negative vertex $[n]$ has as its two positive neighbours $[nQ]$ and $[nQ^{-1}]$, distinct since neither $n^2$ nor $Q^2$ is trivial. The two missing incidences are exactly at $[Q]$ and $[LQ]$. Remaining positive edges have two distinct ends by the same calculation at a nonambiguous $a$. Thus there is a single path (an isolated vertex if both deficits are there) and all other components are cycles, allowing parallel edges. The alternating odd and even powers of $Q$ up to its half power describe this path, so the quarter power lies on it. ∎
+
+**Explicit CRT edges (PROVED).** For a positive token take the root $D$ of $-p$ modulo $x$ (using $W$ instead only conjugates). If $q\nmid x$, use the two lifts with signs $\pm v\bmod q$ from Lemma 4 and $D\bmod x$, at modulus $t=qx$. If $q\mid x$, use the lift $D+ix$ modulo $qx$ where
+$$2D i\equiv-(p+D^2)/x\pmod q,$$
+and also $D$ reduced modulo $t=x/q$. Indeed the corresponding ideals of norm $x$ are primitive at $q$: multiplication at the supported prime extends its power by one, and at its conjugate cancels one norm-$q$ factor up to a rational scalar. These are exactly the two neighbours. In each case $t\equiv3\bmod4$. Choose the even representative $0<W<t$ modulo overall sign. Set $y=(p+W^2)/t$; if $y<W$, exchange $t,y$ and reduce the root again (now modulo $y$). This is a basis exchange and shear up to orientation. The retained label decreases strictly, remains $3\bmod4$ and cannot divide $p$, so the reduction terminates. Sort the two labels so $W<t<y$; equality of labels would give the excluded tied triple. The negative token is $(t,(t+y)/2-W,t-W)$.
+
+**Screens.** The odd count by itself does **not** solve F1: $\mathcal U(49)$ even has the fixed token $(5,5,1)$. The essential step is the negative prime $q$ used to attach positive tokens; it does not exist at a square. The group proof uses the fundamental discriminant, the unique involution in the class group and the two-genus split at the prime. No assertion about composite zeros. The CRT projection of the chambers below retains the square-4 test of §1, and all marks of §4, not a single-field restriction.
+
+## 8. The parity equation and the missing support
+
+Attach a negative token $(x,z,D)$ to the Type II, $G=1$ chamber
+$$ t=x,\quad r=(x-D)/2,\quad s=(x+D)/2,\quad d=(2z-x+1)/4.$$
+If $2z<x-1$, **swap $x,z$ first**. This gives a nonnegative $d$ and $4(rs+td)=p+t$. This is a map, not a bijection: $(19,7,5)$ at 241 needs the swap. The endpoint $[Q]$ corresponds to $(q,h_0,v)$, $h_0=(p+v^2)/(2q)\ge q$, so it attaches to precisely Lemma 4's source. Indeed $W=q-v$, $y=q+2(h_0-v)>q$ give its norm-$q$ representative.
+
+Use the graph of §6 **with both flags on every chamber**, i.e. one edge per chamber between the two projected $x$ labels. Place each negative token at its chamber's $r$ end. Add an edge for each positive token between the locations of its two negative neighbours in Theorem 6. The token can be placed at **either** end. Loops are harmless. Count each positive token just once. Exactly one component has odd token count, the one containing the $q$ chamber: the mapping and extra edges can only merge components of Theorem 6, and there is only one odd component there. This is a global statement at **every** $p$, without looking at any mark.
+
+**Proposition 7 (PROVED, elementary given Theorem 6).** There is an odd finite carrier with an involution having one known fixed point. On this carrier a second involution of the following incidence type with fixed points only at certificates (supporting *all* chamber marks) exists **iff the odd component contains a marked chamber**.
+
+*Carrier and first involution.* Take $\mathcal U$ and four flags per chamber. Swap $x,z$ on $\mathcal U$; pair flags 0 and 1, and 2 and 3, at each chamber. Thus the only fixed point is the Pell token. Neither the carrier nor this involution requires knowing any solution.
+
+*Allowed second involution.* A chamber's flags 0 and 1 either pair together or are available at the corresponding projected labels $r$ end, $s$ end. Flags 2 and 3 stand at the $r$ end and may be paired together. Available flags and tokens, with one location chosen for each positive token, can be paired at common labels. Only flags 2,3 at a marked chamber may be fixed, carrying its list (1). This support is entirely within components, so necessity follows by parity.
+
+*Construction given support.* In each component, start with tokens at arbitrary allowed ends. In the odd component **use a known marked chamber**: fix its flag 3 and put its flag 2 in the local pairing list. At all other marks fix 2 and 3, at nonmarks pair 2 with 3. Thus there is now even total demand in each component. To toggle parity at both ends of any graph edge, either change the location of that positive token or make both flags 0 and 1 of that chamber available. On a spanning tree work from leaves to root, toggling the parent edge if necessary. This clears every parity, including at the root by even total. Pair each remaining local list in order, and pair unused 0,1 flags together. This gives the second involution with $2\#\{\text{marked chambers}\}-1$ fixed points. In particular the odd source is genuine but the construction of the second involution **presupposes** a mark in a prescribed component. It does not deduce one from connectivity. ∎
+
+**Outcome (finite enumeration; METHOD-CX).** `scripts/z115_crtwind_flow.py` verifies both involutions pointwise at all ten panel primes and 2017, 2377, 8761, 9433 and 9697. At 2017 all five tokens lie in one component containing 8 of 199 chambers, 4 marked: the two positive tokens both connect labels 47 and 107, repairing §6. At 3361 the components with tokens have profiles (tokens, chambers, marked) $(3,10,5)$ and $(8,10,0)$ out of 110 chambers. The eight tokens in the barren component can cancel. There are decisive failures:
+
+* At **28921**, the three tokens $(11,1315,3),(1315,11,3),(121,121,19)$ all land at 2635 (both choices of the last token agree after attachment). Their component consists of just
+
+|chamber|labels|
+|---|---|
+|$(\mathrm{II},11,1,4,7,655)$|2635, 2647|
+|$(\mathrm I,71,11,11,60,648)$|2635, 115403|
+|$(\mathrm I,291,11,37,254,625)$|2647, 4767695|
+
+  None is marked. There are 44 marked chambers among 749 globally. Even adjoining an undirected edge $x\leftrightarrow k$ for every projected state with $G'=1$ (legitimate transposition in §1 on $P=p$) leaves the odd component barren.
+* At **51913**, all 29 tokens already lie in one component; it meets 31 of 4899 chambers and **none** of the 88 marked ones. Even allowing every possible re-linking of the negative-token locations, including changing the prime ideal twist, cannot help if the attachment and chamber projection are kept. Here the transpositions just described do repair the support. Each such additional edge can be given a pair of flags like 0,1, preserving the parity proof.
+
+One exact engine using the §6 enumerator and independent least-denominator check of the marks; per-component profiles, exact incidence lists at 2017 and 28921, and whole-carrier replay:
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_flow.py | diff -u data/z115/crtwind/flow.txt -
 ```
