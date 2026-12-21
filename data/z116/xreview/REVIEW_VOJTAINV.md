@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -19,6 +19,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 14:58 | `47a19d132851b739ec6b258494fa23a91ee7b074` §13 + FIX-13 | full (§9 below) | **ACCEPT** (citation polish) |
 | 15:05 | `3934a7a6ea5af540493df8811f5f664c01552d60` §14 + R8 polish | full (§10 below) | **ACCEPT** |
 | 15:14 | `2e8530b99c3bacb019201571caeb286e42d4adb9` §15 + `scripts/z116_vojtainv_near.py` | full (§11 below) + replay + independent construction | **ACCEPT** |
+| 15:23 | `56aa3f322c27c4a22046716cd9e6ab45c5776f1d` §16 + `scripts/z116_vojtainv_slots.py` | full (§12 below) + independent pivot enumeration | **ACCEPT** (C3, C4) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -318,3 +319,24 @@ of t). Beating it by a fixed margin is not yet a theorem (the Stein/surface step
 matched case is achievable, so any margin-beating supply must be four-specific at a named step.
 
 Verdict ACCEPT. Triage METHOD-CX (sharpness, with F2 rows); FRONTIER §6 candidate; no STATUS delta.
+
+## 12. Pin `56aa3f322` — §16 rigidity of the signed test
+
+Claims: (rel. §14 and Capelli) under all §14 hypotheses with ε=0, D is bounded and `s≤2r`; in the signed h=F=1 case, if p
+has no *sparse* negative pivot (33) (M or M+1 a perfect power), every sequence in the test is eventually an elementary
+lift (`s=r` or `s=2r`) of an ordinary four-slot pentagon; (rel. QR, PNT/BT etc.) a set of soluble primes `p≡1 (8)` of
+positive lower relative density has no sparse negative pivot; at 59929 there are 20 pivots, none sparse.
+
+Hand verification: `s≤2r` from the degree inequality; the norm identity (34) (re-derived: equal moduli of the e
+preimages, Galois-invariant total multiplicity `ae/n`); Capelli's criterion (the `−4w⁴` case gives a square, excluded
+by the negative character); the three pivot identifications and the resulting divisibilities `r|s−r`, `s|r`, `s|2r`;
+the bound `M≤2p+1`; the density argument (QR conditioning, CRT class bound, convergent sparse sum, BT tail, the
+`(q,1)` pivots with density `→1−2^{−1/2}`).
+
+Independent replay (CERTIFIED for the stated primes, `D/RVOJTAINV-scratch/pivots16.py`): 59929 — 20 pivots, none sparse,
+including (59,15) (A=1016, E=4); 3361 — 8 pivots including the sparse (99,5).
+
+Clarifications: C3 (s≥r is forced by (34) with negative a), C4 (state §16 in §0 as a negative for the flip: at a
+positive-density set of soluble primes the signed test is fed only by elementary lifts of ordinary solutions).
+
+Verdict ACCEPT. Triage BARRIER-SCOPED (FRONTIER §6 candidate, merged with §15). No STATUS delta.
