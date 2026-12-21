@@ -31,6 +31,9 @@ Status: IN PROGRESS.
   discipline for the planned polynomial/rank step.
 * #8 — ε-inequality replayed pre-pin; only the phase ε=+ on m≡0,1 (4) works.
 * #9 — pin 2 audit (§6.2).
+* #10 — Hardy-sum separation Z=J_i+J_y−1 replayed (all pairs), f≡(i/p) mod 4; "4iy | f(i)+f(y)>0" hits include non-primitive
+  pairs, primitive projections = coprime Type II pairs (59 primes <700). Covering-congruence shape (J_i depends on p mod 4i)
+  ⇒ B1 for finite pair sets, B2 at a prescribed p.
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -51,6 +54,8 @@ Status: IN PROGRESS.
 | §5 (5): Z≤d−1, equality ⇔ Lh|q, primitive counts | `ztrace.py` | L=4: 8 primes ≤113; L=8: 6 primes; 0 violations/mismatches |
 | §5 Galois form of W | inline | all k at 13,17,29,41 |
 | pinned script pin 2 | `pin2/t.py` | REPLAY-OK (4.9 s) |
+| Z=J_i+J_y−1; f(i)≡(i/p) mod 4 (live 00:20) | `hardy.py` | all pairs at 13,17,29,41 |
+| Hardy criterion ⇔ Type II (primitive projection) | `hardy2.py` | 59 primes p≡1 (4) <700, 0 mismatches |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
