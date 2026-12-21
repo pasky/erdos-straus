@@ -4,8 +4,8 @@
 
 Result: Both ET tests separate into divisibility conditions on Hardy sums (§8); dividing their sum by the target residue d gives 1 on matches, at most 1/5+4/(5d) otherwise (§§9–10).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
-Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. The small threshold in §11 costs an extra divisibility on a witness. §12 removes that restriction by shifting levels, yielding a quadratic detector but no independent lower bound. No proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §11 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847, 3be14e43f; wording fixes applied); §12 pending.
+Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. The small threshold in §11 costs an extra divisibility on a witness. §12 removes that restriction by shifting levels, yielding a weighted count identity. An independent lower bound at 1/2 is equivalent to ES(p) for large primes (B3); sparse additive modes cannot furnish it (§13). No proof of Type II, ES or eventual ES.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §12 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847, 3be14e43f, 93ecb229d; wording fixes applied); §13 pending.
 Triage: NULL
 STATUS delta: none
 
@@ -454,7 +454,7 @@ Then, with absolute implied constants except for ε,
     P(H,L) = 1_{(18)} Σ_{odd t | (u+v)/e} φ(t)/t⁴
              + O_ε(H^{−2+ε} + H log(2L)/L).                            (20)
 
-The main term is read as zero on a miss. Recall e is unique. In particular with H=p⁴ and L the first power of two ≥p¹², the error is O(p⁻³) even **summed** over both types and all coprime unit pairs up to height p² (take ε=1/4). Use the least positive n for Type I; the levels are polynomial-size. These boxes contain all necessary primitive pairs: for II see §8. For I write 4Duv=pe+1 with u≤v and h=(u+v)/e. Then u≤p/2 from 4uv≤2pv+1, and v=(pu+h)/(4Dhu−p)≤p² by splitting h≤p and h>p. Thus a lower bound 1/2 for the summed projector would suffice for large primes. No such bound follows from (20).
+The main term is read as zero on a miss. Recall e is unique. In particular with H=p⁴ and L the first power of two ≥p¹², the error is O(p⁻³) even **summed** over both types and all coprime unit pairs up to height p² (take ε=1/4). Use the least positive n for Type I; the levels are polynomial-size. These boxes contain all necessary primitive pairs: for II see §8. For I write 4Duv=pe+1 with u≤v and h=(u+v)/e. Then u≤p/2 from 4uv≤2pv+1, and v=(pu+h)/(4Dhu−p)≤p² by splitting h≤p and h>p. Thus a lower bound 1/2 for the summed projector is equivalent to ES(p) for large primes by §8 (B3). No such bound follows from (20). In particular (20) at the unit-pair zeros, e.g. 625 for both types, has zero main term, not a positive mean-square contribution.
 
 **Regularization proof.** Write N=N_r, c=(Nh+u+v)/(Mg), d=gh, i=gu, y=gv, V=1−4ci. The numerator in (19) is still the correlation in (14). Here are details about the potentially nonunit indices. Let R=gcd(g,N), i′=i/R, y′=y/R, n′=N/R. Then n′ is prime to i′y′, and n′d+i′+y′=4Rc i′y′, with V unchanged. Also gcd(i′,d)=g/R since gcd(u,h)=1 and R is prime to u. Formula (14) applies for n′≡1 mod 4: the extended box argument works for any d>0 with that divisibility, even beyond one period. The sine sum at (i,N) is the same as at (i′,n′) since R≡1 mod 4 and its summand has full periods of length 4i′ summing to zero. Similarly for y.
 
@@ -480,9 +480,40 @@ Equivalently W_g counts solutions of g z≡D mod t with z a unit mod t. Hence it
 
 Finally W_t(t) equals φ(t) if E exists and t|D, zero otherwise. The former requires t|E, say E=t e, and M|n+e. Conversely such E exists precisely on (18) with t|(u+v)/e. This gives (20). ∎
 
-**Replay (EVIDENCE).** Direct checks include 175 nonunit summands and small exact signed projections; these need not be positive at finite parameters, even though each A_g is. The only lower bound from taking a single selected summand above presupposes a known match. To get ES from this route requires estimating the aggregate before the mode decomposition, not just evaluating the limiting character projection.
+**Replay (EVIDENCE).** Direct checks include 175 nonunit summands and small exact signed projections; these need not be positive at finite parameters (−0.014… at 73 and (1,2), −0.0036… at 625 and (1,8)), even though each A_g is nonnegative. The only lower bound from taking a single selected summand above presupposes a known match. To get ES from this route requires estimating the aggregate before the mode decomposition, not just evaluating the limiting character projection.
 
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_projector.py | diff -u data/z115/ladic/projector.txt -
 ```
+
+## 13. Testing an independent evaluation (PROVED for this expansion)
+
+In the aggregate of §12 (parameters H=p⁴, L≈p¹²), first impose the base congruence nh+s≡0 mod M exactly, s=u+v. Expand **only** the remaining divisibility in (19) as
+
+    (1/g) Σ_{b mod g} exp(2πi b ((nh+s)/M+rh)/g).
+
+Even retaining p^{3−η} arbitrary frequencies per cell (any fixed η>0) gives o(1) total, after taking absolute values of individual frequency contributions. Choices may vary by pair, type, g and even h. In particular neither the zero mode nor a polylogarithmic collection of specially chosen modes gives an independent diagonal main term. This is a limitation of that expansion at those parameters, **not** of a full coherent sum or another normalization.
+
+*Proof.* Write S_r for the sum of the two J° in (19). We have
+
+    Σ_{r<g} S_r² ≪ g² M s τ(g)² log²(2guv).                           (21)
+
+Indeed expand the sine sign for J°_{gu} on the cyclic group of order 4gu. The normalized Fourier coefficients at nonzero frequencies k in the centered interval are O(1/|k|), by bounded variation, and the constant is zero. For harmonic k the squared norm over r of the inner sum over 1≤j<gu is ≤g²u² gcd(kv,g): on expanding the square the r sum requires j≡j′ mod g/gcd(kv,g). Thus by the triangle inequality the norm of J°_{gu} is
+
+    ≪ gu √gcd(v,g) Σ_{1≤k≤2gu} √gcd(k,g)/k
+    ≪ gu √v τ(g) log(2gu).
+
+For the last inequality sum √a over a|k,g and interchange. Use also the swapped estimate to get (21).
+
+The cost per retained frequency and h is at most (21) divided by g³h². We claim that over u≤v≤p² and h≤Mg with the base congruence,
+
+    Σ M s / h² ≪_ε p^{5+ε}.                                            (22)
+
+All variables are polynomial in p (in particular h≪p²⁰), so divisor counts cost O_ε(p^ε). For II, 4uv|ph+s implies u≪√(ph) and v|ph+u. For fixed h sum Ms≪p⁴u over these u and choices of v, giving O_ε(p^{5+ε} h). For I, 4uv|ps+h implies u≪p+√h and v|pu+h. When h>p² the same sum is O_ε(p^{4+ε} h). At h≤p² write 4Duv=ps+h, δ=4Du−p=(pu+h)/v≥1. Then u≪p, v≪p²/δ, and u divides δ+p. Thus summing first over u and then δ gives O_ε(p^{5+ε} Σ δ⁻²) for each h. Dividing by h² and absorbing logarithms proves (22).
+
+Consequently even allowing all those modes the absolute bound for the projected sum is
+
+    ≪_ε p^{3−η+5+ε} Σ_{a≤H} ⌊H/a⌋/(aL) ≪_ε p^{−η+ε}.
+
+This proves the assertion. The large dilution is artificial: the tower was introduced to suppress misses without high powers. Concentrating the surviving signal requires reassembling the frequencies; the orthogonality identity itself only returns (19). This is where the independent-evaluation attempt stops. ∎
