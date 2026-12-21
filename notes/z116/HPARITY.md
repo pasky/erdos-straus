@@ -1,7 +1,7 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
-Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R20 at ec831ed9e on §5 ACCEPT-WITH-FIXES (absolute-value step made explicit).
-Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5)
+Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types (§6, PROVED). No ES proof.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R22 on preliminary §6 (strategy only).
+Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5–6)
 STATUS delta: none
 
 # HPARITY — real quadratic parity versus the two-type chamber
@@ -248,3 +248,88 @@ This is the classical short period in `Z52D_PELLCYCLE.md` Lemma 1.4. The cutoff 
 Indeed take $X$ a multiple of 210 and of every $4ajt$ with $1\le a,j\le K$, $t=4aj-1$. The first $K$ choices of each progression are exactly these $t$. Demand simultaneous primality of the distinct polynomials
 $$4X^2+1,\qquad X^2/(aj)+1,\qquad t X^2/(aj)+1$$
 in the progression variable. They are integral positive quadratics without roots over the rationals, jointly admissible by constant term 1. In either fold the quantity to be divided by $b$ is $j$ times the corresponding prime, which is $1\bmod t$. Every divisor therefore reduces to a divisor of $j$, incompatible with $b\equiv-a\bmod t$ since $a+j<t$. The growing-arm exclusion is unconditional by Corollary 5. This uses the near-square strategy of `Z52D_PELLCYCLE.md` Theorem 1.1 but a different support test. It leaves unrestricted lifts at bounded arms, and arms from other real cycles, untouched. The missing step is still a second involution forcing a mark, not a way of routing to an already known one.
+
+## 6. Direct coupling through the trace: conductor growth
+
+### 6.1 From a cubic to the real form
+
+Instead of matching one coordinate, try to put the **whole** flag on a real form and specialize its hyperbolic matrix to a parabolic one. The proposed fibres are positive integers $X,Y,Z$ with
+$$4XYZ=p(XY+YZ+ZX)+p^3s,\qquad s\in\mathbf Z_{\ge0}.\tag{6.1}$$
+At $s=0$ these are exactly ES triples. At any fixed $s$ the fibre is finite: the least coordinate is at most $(1+s)p$ by division by $XYZ$; at fixed $X$ use
+$$( (4X-p)Y-pX)( (4X-p)Z-pX)=p^2(X^2+p(4X-p)s).$$
+Both factors are positive by (6.1). On the union of the $s=0,1$ fibres swapping $Y,Z$ has the sole fixed point $(p,p,p)$, hence gives odd cardinality. Indeed at zero there are no repeats; at one, $Y=Z$ gives $Y\mid p^3$, $Y>p/4$. For $Y\ge p^2$ we would have $0<X-p/4=(2p^3+p^2Y)/(4Y(2Y-p))<3/4$, impossible. The remaining $Y=p$ gives $X=p$. Even arbitrary common-coordinate moves on these two fibres leave the source barren at 193 (finite check below). We therefore looked for additional fibres supplied by the real quadratic field.
+
+**Matrix dictionary (PROVED).** At least one coordinate is divisible by $p$. Take $X=pC$, and if exactly two are divisible, put the other one at $Y$. Write
+$$x=4C-1,\quad y=4Y/p-1,\quad z=4Z/p-1,\quad S(w)=\begin{pmatrix}w&-1\\1&0\end{pmatrix}.$$
+All three letters are positive. Take $h=p$ if exactly two coordinates are divisible, $h=1$ otherwise, and $L=\operatorname{diag}(h,1)$. Then
+$$M=L S(z)S(x)S(y)L^{-1}=R I+4\begin{pmatrix}W&-e\\d&-W\end{pmatrix},\qquad R=8s+1,\quad W=C+2s,$$
+$$d=(xY-pC)/(ph),\qquad e=h(xZ-pC)/p,\qquad de=C^2+xs=W^2-s(4s+1).\tag{6.2}$$
+Indeed $xyz-x-y-z=2R$ by expansion; matrix multiplication gives the display. The conjugation removes the denominators:
+
+* Type I ($p\nmid YZ$): $xYZ=pC(Y+Z)+p^2s$ forces $x=p t$, so $d=tY-C$, $e=tZ-C$.
+* Type II ($Y=pN$, $Z=B$, $p\nmid B$): $d=(4CN-C-N)/p$, $e=xB-pC$, and $Bd=CN+s$, proving integrality.
+* If all three are multiples of $p$, both entries are integral directly.
+
+Here the names refer only to the divisibility pattern for positive $s$. Both $d,e$ are positive. Cyclic rotations of the word give conjugacy over $\mathbf Z[1/p]$ and need not be integral changes of basis.
+
+**Pell contact** will mean (6.1) with $s>0$ and $s(4s+1)=p j^2$ for a positive integer $j$. This is precisely the trace condition $R^2-16p j^2=1$ for the real field of discriminant $p$. Put
+$$g=\gcd(d,e,W),\qquad f=j/g.$$
+Then $g\mid j$ by (6.2) and squarefreeness of $p$. In particular $f$ is invariant under integral unimodular conjugacy of $M$ by the entry ideal of $(M-RI)/4$. The form $[d/g,2W/g,e/g]$ has discriminant $4pf^2$; its usual content divides 2, so the **primitive order conductor** is $2f$ or $f$. In particular the maximal order requires $f=1$. Below, “conductor parameter” means $f$; the bounds also apply to the primitive conductor. We do not require primitivity before taking $g$.
+
+### 6.2 A height inequality at every prime
+
+**Theorem 6 (PROVED).** Let $i$ count the coordinates not divisible by $p$ ($0\le i\le2$). Every Pell contact satisfies
+$$R+4j\sqrt p\le (2f\sqrt p+1)^{3-i}(2fp\sqrt p+1)^i.\tag{6.3}$$
+Thus if $U$ is the least integer $>1$ with $U^2-pV^2=1$ for some integer $V$, then $729p^7 f^6>U^2$. At **28921 and 51913** this already forces $f>10^{91}$ and $f>10^{102}$ respectively (finite replay below), without assuming any particular power of a Pell unit.
+
+*Proof.* First
+$$g\mid C+2s,\quad g\mid Y+2ps,\quad g\mid Z+2ps;\qquad p\mid Y\ \Longrightarrow\ g\mid Y/p+2s$$
+and likewise for $Z$. In fact $x\equiv-R\pmod g$, $R^2\equiv1\pmod g$, and $xY\equiv xZ\equiv pC\pmod g$ by (6.2). Use $2s(R+1)=4s(4s+1)$. For a multiple $Y=pN$ we have $xN-C=hd$ directly; for $p\mid Z$ in the chosen ordering $h=1$.
+
+Put $\lambda=R+4j\sqrt p$. Expansion and $xyz-x-y-z=\lambda+\lambda^{-1}$ give
+$$\prod_{w=x,y,z}\frac{w+\lambda}{w+\lambda^{-1}}=\lambda^2.$$
+For a letter $w$, $(w+R)/(4j\sqrt p)=m/F$ with $m$ integral and $F=f\sqrt p$ or $fp\sqrt p$ according as its coordinate is divisible by $p$ or not, by the congruences. Here $m>F$. The factor is $(m+F)/(m-F)$, decreasing in $m$; at the least integer above $F$ its square root is at most $2F+1$ since $m^2-F^2\ge1$. Multiply and use $U\le R<\lambda$. ∎
+
+### 6.3 Even small units: exclusion for Type II at full content
+
+**Theorem 7 (PROVED).** For $p>17$ there is no Type II Pell contact with $f=1$. At $p=17$, $(X,Y,Z,s)=(34,170,6,4)$ has $(d,e,g,j)=(4,8,2,2)$.
+
+*Proof.* As $(s,4s+1)=1$, there are two cases.
+
+1. $s=p z_0^2$, $r^2=4p z_0^2+1$, $j=r z_0$. With $X=pC,Y=pN,Z=B$ the congruences above at $g=j$ give $C=z_0 a,N=z_0 b,B=z_0 c$, $c\equiv-2p^2z_0\pmod r$. Put $m=d/z_0$, $q=4z_0c-p$. Then $r\mid m$, $cm=ab+p$, $qm=a+b+4z_0p$ by (6.2). Since $q\equiv p\pmod r$ and $r\ge 2p-1$ (one of $r\pm1$ is a positive even multiple of $p$), $q\ge p$. Hence $q-c\ge p/2$, but $(q-c)m\le4z_0p$ by $a+b\le ab+1$, giving $q-c<2\sqrt p$.
+2. $s=u^2/4$, $u^2+1=pv^2$, $j=uv/2$ with $u$ even. Put $(C,N,B)=(u/2)(a,b,c)$, integral in $a,b,c$ by the same congruences, $m=2d/u$, $q=2uc-p$. Then $v\mid m$, $cm=ab+1$, $qm=a+b+2u$ and $(q-c)m\le2u$. Write $D=v^2c-u/2$. We have $v^2q=2uD-1$, so $D\ge1$, and $v^2\mid4D^2+1$. If $v>1$, the quotient is $1\bmod4$ and greater than 1 (the numerator is not square), so $D\ge v+1$. In that case, or if $v=1,D\ge2$,
+$$v^2(q-c)=(2u-1)D-u/2-1>2uv$$
+since $u\ge4v$, contradicting $m\ge v$. Finally $v=D=1$ gives $q-c=3u/2-2>u$ since $u>4$, forcing $m=1$ and $2u-1=q=a+b+2u$, again impossible. ∎
+
+### 6.4 Small conductors cannot supply a uniform bridge, even allowing Type I
+
+**Theorem 8 (PROVED, elementary with the standard divisor bound).** For any fixed $\epsilon>0$, outside $O_\epsilon(T^{1-\delta})$ primes $p\le T$, $p\equiv1\bmod8$, **every** Pell contact has $f>p^{7/18-\epsilon}$ for some $\delta=\delta(\epsilon)>0$. This is an obstruction to the contact, not a density estimate for ES exceptions.
+
+*Proof.* It suffices to take $0<\epsilon<1/36$. Work on $P<p\le2P$ and assume $f\le F=(2P)^{7/18-\epsilon}$. First discard primes admitting
+$$u^2\pm1=p v^2,\qquad 1\le v\le P^{1-\epsilon},\quad u>0.$$
+There are $O(P^{1-\epsilon+o(1)})$ of them: for each $v$, count $u\ll\sqrt P v$ in the $v^{o(1)}$ roots of $\pm1\bmod v^2$ (CRT, at most four at 2). We show that only one further exceptional set is needed.
+
+**Positive-square branch** $s=p z_0^2$, $r^2=4p z_0^2+1$. By §6.2
+$$ (C,Y,Z)=\frac{z_0}{f}(a,b,c),\qquad a\equiv-2p z_0 f,\quad b\equiv c\equiv-2p^2 z_0 f\pmod r$$
+with $a,b,c$ positive integers. Substitution gives
+$$4z_0abc=f(pa(b+c)+bc)+p^3 f^3.$$
+If $z_0>2pf$, then $z_0abc\le p^3 f^3$. For $b\ne c$, $bc\ge r$. For $b=c$ we have $d=e$, so $W/g\ge p/2$ by factoring $(W/g)^2-(d/g)^2=pf^2$. Hence $a=r W/g-2p z_0 f\ge rp/4$ for large $P$. Thus in either case $abc\ge r$, and $z_0\ll pf+p^{5/4}f^{3/2}$. The coprime consecutive numbers $(r\pm1)/2$ have product $p z_0^2$; writing them as $u^2,pv^2$ in either order gives $z_0=uv$ and $v\ll (z_0/\sqrt p)^{1/2}\ll P^{2/3}$, already discarded.
+
+**Negative-square branch** $s=u^2/4$, $u^2+1=pv^2$. Now $v>P^{1-\epsilon}$, so $u\gg\sqrt p v$ and $u/(pf)\to\infty$. With $(C,Y,Z)=u(a,b,c)/(2f)$ the integers satisfy
+$$a\equiv-uf,\quad b\equiv c\equiv -puf\pmod v,\qquad 2uabc=f(pa(b+c)+bc)+p^2 f^3.$$
+In particular $v\mid a^2+f^2$. If $p\mid Y$, replace $b$ by $b'=b/p$, integral by the strengthened congruence, $b'\equiv-uf\pmod v$. Thus $a,b'\gg\sqrt v$ since $f^2=o(v)$. The equation after division by $p$ gives $ua b' c\le p f^3$, hence $v\ll p^{1/4}f^{3/2}$, impossible. If $b=c$, again $W/g\ge p/2$, so $a=v W/g-uf\ge vp/4$ and $uabc\le p^2 f^3$ gives the same contradiction.
+
+It remains to consider Type I with $b<c$. Now $p\mid4C-1$ gives $2u a\equiv f\pmod p$, so $A=(4a^2+f^2)/p$ is integral. As $c\ge v$, we get
+$$ab\le p^2 f^3/(uv)\ll P^{2/3-\epsilon}=K,\qquad A b\ll K^2/P$$
+using $a\gg\sqrt v\gg f$. Also $b\equiv pa\pmod v$, whence
+$$v\mid 3a^3-Ab$$
+by $v\mid a^2+f^2$. The right side is strictly positive for large $P$ by the displayed size bounds. There are $O(K^3/P)$ possible pairs $(a,Ab)$ and, for each, at most $P^{o(1)}$ choices of $v$ by the divisor bound. For fixed $a,v$ the congruence determines $f^2<v$ uniquely. Now $p\mid4a^2+f^2$ leaves at most $P^{o(1)}$ primes. This costs $O(P^{1-3\epsilon+o(1)})$ in addition to the first discard. Summing dyadically proves the assertion, e.g. with $\delta=\epsilon/2$ in the stated small-$\epsilon$ range. ∎
+
+**Verdict (Assessment).** The odd principal path of §5 does not force an arm; leaving it requires a genuinely different transport. Even replacing the exact-coordinate test by conjugating a whole cubic flag to the real pencil encounters a conductor obstruction. In particular transporting the maximal-order parity directly by (6.2) fails, not just for a few short cycles. This says nothing against allowing arbitrary conductors and does not pair the noncertificate flags. The only ES marks used here are at $s=0$; no application to squares, to composite zeros, to numerator 8 or to one restricted slice is inferred. Replacing 4 by 8 would change the trace to $2+64s$ and remove the $s=1$ all-$p$ anchor. There is no positive forcing claim.
+
+**Replay (one exact engine).** `fibre` checks the factorization above, and the 193 component allows every common slot. `floor` gives $p$, zero-based convergent index, $U$ and the strict integer lower bound from (6.3). The first Pell solution occurs among the ordinary convergents of $\sqrt p$ by Legendre's criterion $|U/V-\sqrt p|<1/(2V^2)$. No search over large slack values or real conductors is required.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z116_hparity_pell.py | diff -u data/z116/hparity/pell.txt -
+```
