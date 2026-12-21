@@ -1,7 +1,7 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
-Scope: Only this seed and two-term flips in §3. Also, no real-form contact at 241 for chamber labels below p (§1); the odd normalized four-term rectangle carrier has a quadratic-character split and all ES marks, but its source can be barren (§2). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R13–14 on proposed §4 negative cycles and independent 380881 check.
-Triage: METHOD-CX (§§1–2); BARRIER-SCOPED (§2 direction-preserving moves, §3)
+Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). No ES proof.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R17–19 on preliminary §5, not the general theorem yet.
+Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5)
 STATUS delta: none
 
 # HPARITY — real quadratic parity versus the two-type chamber
@@ -171,3 +171,78 @@ Attach the pole to $[q]$ (the class of 1 in $\mathcal X$ has negative representa
 ulimit -v 900000; set -o pipefail
 timeout 135 uv run --offline --no-project python -B scripts/z116_hparity_cycles.py | diff -u data/z116/hparity/cycles.txt -
 ```
+
+## 5. Real cycles coupled through an arm: an exclusion around near squares
+
+### 5.1 The candidate
+
+Rather than $x,k$, try a positive **arm** as the real norm. Keep all presentations
+$$a+b=ct,\qquad 4Gab=\begin{cases}p+t&\mathrm{II},\\pt+1&\mathrm{I},\end{cases}\qquad a,b,c,t,G>0\text{ integral}.\tag{5.1}$$
+This is the actual mark test, not the chamber equation with slack. We allow nonsquarefree $G$: replacing $G=g v^2$ by $g$ and multiplying $a,b,c$ by $v$ gives the normalized marks of §1. Either arm may play the role of $a$. By §2, $a$ and $b$ have opposite characters; a positive-character contact here need not contradict §1. A fixed arm $a$ gives positive progressions $t\equiv-p$ (II), $t\equiv-p^{-1}$ (I), modulo $4a$. At each $t$ one asks for a divisor $b\equiv-a\pmod t$ of $(p+t)/(4a)$ or $(pt+1)/(4a)$ respectively. Call the least positive $t$ in each progression the **first fold**. The square, numerator-8, composite and restricted-zero qualifications of §1 apply: in particular the parity below does **not** by itself account for the numerator.
+
+**Real carrier (classical reduction; elementary verification).** Use reduced triples $p=w^2+4aA$, all positive, $|a-A|<w$, equivalently $w+2\min(a,A)>\sqrt p$. Swap $S:a\leftrightarrow A$ has just one fixed point by the sum-of-two-squares theorem. The other turn $T$ holds $a$ and takes the root $-w\bmod 2a$ in the interval $(|\sqrt p-2a|,\sqrt p)$, recovering $A$. This is precisely the reduction window by the equation. For $2a<\sqrt p$ it has length $2a$; otherwise the turn is $w\mapsto2a-w$. Thus $T$ is an involution fixing only the triple at $a=1$ ($a\mid w$ implies $a\mid p$). The union of the two matchings has a unique odd path between those two fixed points; all other components are even. This is the principal reduction path: for example the continued-fraction step for $(w+\sqrt p)/(2a)$ takes the new middle coefficient $2a\lfloor(w+\sqrt p)/(2a)\rfloor-w$, then changes the denominator to twice the new $A$. Compare `Z52D_PELLCYCLE.md` §1 (the W expansion, using cycle data as **forest roots**, not actual arms).
+
+Hence an involution respecting those components and fixing only at marks needs a mark on that path. Even allowing moves between components, marking **all** triples at every successful $a$ gives even parity except when $a=1$ succeeds, since $T$ pairs the other fibres. One needs an asymmetric selection. The issue is worse than just missing a few exact coefficients: at near squares there is a growing forbidden region for (5.1).
+
+### 5.2 A quantitative arm obstruction
+
+**Theorem 4 (PROVED, elementary).** Suppose
+$$H p=4L n^2+4B n+D,\qquad B^2<LD,\qquad a=h n,$$
+where $B$ is integral and $H,L,D,n,h$ are positive integers. Put $E=D h$ and $V=\max(D,H)$. If $a$ is an arm in (5.1), necessarily
+$$n\le 4 H E L\quad(\mathrm{II}),\qquad n\le 43 V^3 E^2 L^2\quad(\mathrm I).\tag{5.2}$$
+No bound on $b,G,c,t$ is imposed. No hypothesis on primality is needed for this implication about (5.1).
+
+*Proof, II.* Write $H t=4n j-D$ with $j$ a positive integer by the equation. Then $H b=Rn-cD$ with $R=4cj-Hh>0$ and
+$$(h G R-L)n=hGcD+B+j.$$
+If $hGR=L$, then $hGcD+j\ge 2\sqrt{hG c jD}>\sqrt{LD}$ since $4cj>R$, impossible. Moreover
+$$hGcD+j\le (hGD+1)(R+Hh)/4\le hGR\cdot HE$$
+since $c,j\le cj$, $R,Hh\ge1$. Suppose $n>4HEL$. Then $|B|<\sqrt{LD}\le HEL$ and $hGR(n-HE)\le Ln+|B|$, giving $hGR<2L$. Now $n\le hGR\cdot HE+|B|<3HEL$, impossible.
+
+*Proof, I.* Set $k=(4G a^2+1)/t$, an integer since $b\equiv-a\bmod t$. Then $p+k=4Gac$. Write
+$$H k=4n d-D,\qquad D t=4n j-H,$$
+with $d,j$ positive integers by these congruences and $p t\equiv-1\bmod 4n$. Expand $kt=4G a^2+1$ and use the sum with $p$:
+$$D j+H d=u n,\qquad D H G h^2=4jd-u,\qquad L n+B+d=H G h c,$$
+with $u$ a positive integer. Thus
+$$R d=E(L n+B)+cu,\qquad R=4c j-E>0,$$
+where $D b=Rn-Hc>0$. Suppose $n>43V^3E^2L^2$, so in particular $n>2|B|$, $n>H(E+1)$ and $n>2D E$.
+
+* If $Hd\ge Dj$, then $d\ge un/(2H)$. With $M=HEL$,
+$$Ru\le3M+2Hcu/n\le 3M+Ru/2,$$
+using $4c\le R+E\le R(E+1)$. Now
+$$(Ru-M)n=RDj+HEB+Hcu.$$
+The coefficient on the left cannot vanish: if $Ru=M$, then $RDj+Hcu\ge 2\sqrt{DH c j M}>HE\sqrt{LD}$ by $4cj>E$. Thus $n\le (R+E)(RD+Hu)/4+HE|B|\le 14 V M^2$, using $R+u\le Ru+1\le7M$, $R+E\le7M$, $|B|\le M$.
+* If $Dj\ge Hd$, then $j\ge un/(2D)$, $R\ge2cj$ and $cu\le cj$. Hence $cdj\le 3ELn/2$, so $cdu\le 3N$ with $N=DEL$. Now
+$$(4cdu-N)n=4cHd^2+DE(B+d)+Dcu.$$
+If $4cdu=N$, then $DEd+Dcu\ge 2D\sqrt{E c d u}=DE\sqrt{DL}$, again excluding equality of the coefficient to zero. Consequently $n\le36HN^2+3N^2+N^2+3N^2\le43 H N^2$, using $d,cu,cd\le3N$ and $|B|\le N$.
+
+Both contradict the assumed size. ∎
+
+**Corollary 5 (PROVED).** Let $p=4X^2+1$. If $a/X=h/\ell$ in lowest terms, then
+$$X\le4 h\ell^3\quad(\mathrm{II}),\qquad X\le43 h^2\ell^5\quad(\mathrm I).$$
+Indeed use $n=(a,X)$, $H=D=1$, $B=0$, $L=\ell^2$. Thus **every** arm has $\max(h,\ell)\ge(X/43)^{1/7}$. Even for a relation $\ell a=r X+s$ with $r,\ell>0$, $s$ signed, all integral, put $Y=\max(r,\ell,|s|)$. Then
+$$X\le (43\cdot5^5+1)Y^{15}.$$
+Use $n=a$, $h=1$, $H=r^2$, $L=\ell^2$, $B=-2s\ell$, $D=r^2+4s^2\le5Y^2$, and $X\le\ell a+|s|$. Thus fixed shifts and fixed rational dilations of the growing principal coefficient are also excluded, with no restriction to first folds. This is not a bound for arbitrary functions of the period data.
+
+**Sharp powers for $h=1$ (CONDITIONAL on Schinzel H).** In the first two bounds of Corollary 5 the powers of $\ell$ cannot be reduced, even at primes $1\bmod840$. Take $\ell$ odd divisible by 105, $j=(\ell^2+3)/4$, and use $X=\ell n$, $a=n$, $t=4jn-1$, $b=t-a$, $c=1$.
+
+* II: $G=1$, $n=(j+1)/2=(\ell^2+7)/8$. Then $b=\ell^2 n+j$, giving (5.1).
+* I: $n=((4j-1)j+1)/2=(\ell^4+5\ell^2+10)/8$, $d=n-j$, $G=4jd-1$. Then $G-d=\ell^2 n$, $(4nd-1)t=4Gn^2+1$ and $p+4nd-1=4Gn$, giving (5.1).
+
+Take $\ell\equiv3\bmod8$ for II, $1\bmod8$ for I, so $n$ is even. Each polynomial $p(\ell)=4X^2+1$ is irreducible: modulo 3, $16p$ is respectively $z^6-z^4+z^2+1$ and $z^{10}+z^8+z^4+z^2+1$ with $z=\ell$. In these two quotients $z^{3^{m/2}}=-z$ for degree $m$, and the gcd with $z^9-z$ is 1 (direct cubing and division). Thus $z^{3^m}=z$ and the gcd tests at both maximal proper degree divisors give irreducibility. The specified progression modulo 840 gives integral polynomials with no fixed prime divisor: $p\equiv1$ at the primes dividing 840, and one can set $\ell\equiv0$ at any other prime. Apply H separately. No optimality claim in the two-variable height or affine bound.
+
+### 5.3 Consequence for the odd component
+
+**Exact cutoff (PROVED).** If $p=4aA+1$, (5.1) requires $A\ge3a-2$ in II and $A\ge3a-4$ in I. Indeed $t=4aj-1$ so in II $A=Gb-j\ge(4aj-1)-a-j\ge3a-2$. In I $k=4ad-1$ gives $j+d=ua$, $G=4jd-u$, $A=cG-d$. Hence $A\ge (4j-1)d-u\ge 3(j+d-1)-u\ge 3a-4$. Both cutoffs are attained as identities for $a\ge2$: take $j=c=1$, $G=1$ in II, $G=4a-5$ in I. No prime-value assertion here.
+
+For $p=4X^2+1$ with $X\ge3$ the path in §5.1 consists precisely of
+$$(a,w,A)=(1,2X-1,X),\quad(X,2X-1,1),\quad(X,1,X).$$
+This is the classical short period in `Z52D_PELLCYCLE.md` Lemma 1.4. The cutoff kills $a=X$ for **every** lift. At the prime $p=14401$ ($X=60$), the $a=1$ first fold also fails: $(p+3)/4=3601=13\cdot277$ and $(3p+1)/4=10801=7\cdot1543$ have no divisor $2\bmod3$ (primes by trial division). Thus the principal component is barren for the first-fold rule.
+
+**CONDITIONAL on Schinzel H.** For any fixed $K$, infinitely many such primes $p\equiv1\bmod840$ have no mark even allowing, simultaneously:
+
+* any actual arm $1\le a\le K$, either progression through its first $K$ choices;
+* every affine arm of Corollary 5 below the stated height threshold, both types, **all** lifts.
+
+Indeed take $X$ a multiple of 210 and of every $4ajt$ with $1\le a,j\le K$, $t=4aj-1$. The first $K$ choices of each progression are exactly these $t$. Demand simultaneous primality of the distinct polynomials
+$$4X^2+1,\qquad X^2/(aj)+1,\qquad t X^2/(aj)+1$$
+in the progression variable. They are integral positive quadratics without roots over the rationals, jointly admissible by constant term 1. In either fold the quantity to be divided by $b$ is $j$ times the corresponding prime, which is $1\bmod t$. Every divisor therefore reduces to a divisor of $j$, incompatible with $b\equiv-a\bmod t$ since $a+j<t$. The growing-arm exclusion is unconditional by Corollary 5. This uses the near-square strategy of `Z52D_PELLCYCLE.md` Theorem 1.1 but a different support test. It leaves unrestricted lifts at bounded arms, and arms from other real cycles, untouched. The missing step is still a second involution forcing a mark, not a way of routing to an already known one.
