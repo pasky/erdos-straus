@@ -83,8 +83,27 @@ Status: IN PROGRESS.
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
 
-## 5. Verdict
-Pending (final). Running: pin 1 ACCEPT-WITH-FIXES; Triage NULL agreed; no CLAIMED item.
+## 5. Verdict (running; final after LADIC.done)
+**ACCEPT-WITH-FIXES as scoped, Triage NULL.** No CLAIMED item; no ES / Type II / eventual-ES claim is made or supported.
+What the lane established (author labels; my audit in brackets):
+1. *ℓ-adic layer (PROVED, elementary).* An explicit group-ring crossed symbol C (Siegel-unit periods) on Γ₀(p); its mod-ℓ
+   Heisenberg layer (L₀, −Ψ/12, Z) has a forced cusp central value R/2=−2M/3, so a cuspidal lift exists iff the Merel sum
+   M≡0 (ℓ) [independent Schreier evaluator; R≡−4M/3 on 291 pairs]. This is a p-invariant at the cusp, **not** a
+   loop-local constraint; additive real shadows on Θ are augmentation only (§13 cap applies).
+2. *Dictionaries (PROVED).* (4): Fricke coefficients = inversion counts, contacts = FREE §1 records; (5): Type II ⟺
+   equality in a pointwise-bounded box sum ("cyclotomic trace"); (7)/(8): Hardy-sum separation Z=J_i+J_y−1 and the
+   integer lifts F_i≡(i/p) (4); §8: ET Lemma 1.2 Type I/II tests at a pair with the cofactor (u+v)/e computed by J_i+J_y
+   (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap. [all replayed independently; composite and
+   L=8 controls behave as F1/F2/F3 require]
+3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
+   (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
+**On the lane's question** (can ℓ-adic / nonlinear Eisenstein functionals force ν=1 at a prescribed p?): no forcing found.
+The ℓ-adic content collapses to a cusp-supported p-invariant (Merel sum); every loop-level object produced is either linear
+on a cover (group-ring cocycle = Γ₁(p) homology) or an exact re-encoding of Type II/ET whose attainment is the B2 atom
+(tied modulus 4iy / records). Proposed FRONTIER §6 line (one, merged): "ℓ-adic/Heisenberg Eisenstein lifts at level p:
+the cuspidal obstruction is the Merel sum (peripheral, p-invariant); the group-ring Siegel-period symbol yields exact
+Type II/ET dictionaries (records, box trace, Hardy-sum pair test with forced cofactor, 1/3 rigidity gap) but no attainment
+— B2 (`notes/z115/LADIC.md`)." STATUS: none.
 
 ## 6. Pin reviews
 ### 6.1 Pin 1 — `4fff055df`
