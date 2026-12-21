@@ -1,6 +1,6 @@
 Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; two integral 5-rotations bound the source and give 4e*(p)+3 ≤ 3√(p/41) for the capped relaxation at p ≥ 41.            Label: PROVED (§§5,9 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
 Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R10–R11 on the two rotation proofs (including the cap corollary).
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R12 on §9 and §7 fixes at d10660927 ACCEPT (including the cap corollary); §10 pending.
 Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3)
 STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; internal cross-review, priority unverified).”
 
@@ -263,3 +263,32 @@ respectively. Use the first if $v\le q/3$, the second otherwise. This gives $41q
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_rotate.py | diff -u data/z115/crtwind/rotate.txt -
 ```
+
+## 10. A repair, and why the test is not a proof
+
+**Construction.** Keep both transpositions and the ranked projection of §8. If $p\equiv\pm1\pmod5$, add the two norm-5 neighbours of each negative class: for a class $F$ above 5 join the locations of $[n]$ and $[nF^{\pm1}]$. These are negative-to-negative edges (use the same CRT recipe as §7, now at 5). Give each new edge a flag pair as for a transposition. This is motivated by the two isotropic directions in §9, not an assertion that the rotation at a given matrix yields both moves. Proposition 7 still applies: adding paired flags and merging components cannot create another odd component.
+
+**Proposition 9 (PROVED rel. §7).** Write $B=\langle Q^2,F\rangle$ in $C_p$, omitting $F$ when unavailable. The odd component contains the attachments of every class in the coset $QB$, modulo inversion. It contains every $G=1$ Type II chamber whose associated class is in this coset. Thus if $B$ is the positive genus, **any** $\mathrm{II}_1$ hit suffices (`notes/z84/GEOM_LATTICE.md` §2, normalised $G=1$). The converse need not hold.
+
+*Proof.* The edges through positive tokens are the steps $[n]\mapsto[nQ^{\pm2}]$, except that a missing ambiguous positive would just return to $[n]$. The 5 steps and these moves give exactly the stated coset before attachment. The class for a $G=1$ Type II row is represented by
+$$\begin{pmatrix}t&2r\\2r&Y\end{pmatrix},\qquad Y=4(r+d)-1,\quad tY=p+4r^2.$$
+We have $2r<\min(t,Y)$, and $t=Y$ is impossible since it would give a negative ambiguous class. If $t<Y$, its negative token is $(t,(t+4d-1)/2,s-r)$ and attaches to that row. If $Y<t$, exchange $Y,t$: the row $t'=Y, r'=r, s'=Y-r, d'=(t+1)/4-r>d$ now applies. Its $r$ flag projects to $t$, connected by transposition to $Y$, an endpoint of the original row. This proves inclusion even in the case where the original row is not a token image. ∎
+
+**Short support test.** For each token in $QB$ take its attachment and the three available labels $X=t,4(r+d)-1,4(s+d)-1$. All lie below $p$: in the post-swap token notation the largest is $x+2z+2D$, and $p-(x+2z+2D)=(x-1)(2z-1)-(D+1)^2>0$. Look for
+$$
+ GW\mid (X+1)/4,\qquad X k=p+4G W^2,\qquad W<k,\qquad G\text{ squarefree}.\tag{4}
+$$
+This is sufficient for a marked Type II chamber at $X$: use $t=k$, sort $W,k-W$, and take $d=(X+1)/(4G)-W$, a multiple of $W$. The search uses the divisors of $((X+1)/4)^2$. It does not interpret failure of this direct test as failure of full support.
+
+**EVIDENCE (one implementation).** `scripts/z115_crtwind_layer.py` runs the coset by the §7 root compositions, stopping on a direct hit or exhaustion. In the latter case the few additional rows in `EXTRA` were found by search. It verifies all their incidences and marks from scratch. This certifies *paths giving support*, not the size of the full graph, nor an independent second check of the underlying chamber formulas.
+
+* At all 4817 primes $p\equiv1\pmod{24}$, $p\equiv\pm1\pmod5$, through $10^6$, the enlarged support suffices. Of these 4812 pass (4); the other five are 3361, 229681, 270001, 610681, 684961. In particular **(4) alone is false**. At 3361 the additional chamber is exactly the mixed Type I one with $G=79$ from §6. The test (4) also passes on all inputs $1\bmod8$ of the three prime screens of `data/z58/screens/` (14, 30 and 11 respectively; the lemmas here only need $1\bmod8$).
+* Among the 27 $\mathfrak M$ zeros of $S_1$ through $10^{11}$ listed in `notes/z84/GEOM_LATTICE.md` §7.2, 26 pass (4), the exception 3361 again. The replay lists the first $(X,G,W,k)$, count of direct labels, negative token count by CRT/Hensel enumeration at $x\le\sqrt p$ plus swaps, and the two layer sizes (before and after adding 5). **At 26 the enlarged layer is the whole negative genus**, the exception 58321 with 11 of 33. At 11,119,687,681 it uses 14932 distinct labels and finds 18 direct hits.
+* Calibration at these 27 selected inputs: for each distinct tested label take a random replacement with the same dyadic range, $0<X<p$, $X\equiv3\pmod4$, $(X/p)=-1$ (uniform, with replacement, eight runs with the stream seeded by $p$). Direct hit totals, counting repetitions in the controls, are **134** for the layer versus **153,133,141,138,174,113,146,144** for the controls. This does not suggest a special advantage for the extra mixed hits; neither this nor the sizes prove anything at an untested prime.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_layer.py | diff -u data/z115/crtwind/layer.txt -
+```
+
+**Remaining gap (Assessment).** It is open here whether the enlarged odd component must meet (1) on the hard primes. The successful cases are checks of that missing condition. Making more labels reachable is cheap compared with proving that a single one has the required divisor. In particular the rotation theorem does not prove (4) or give a rule to produce an `EXTRA` path.

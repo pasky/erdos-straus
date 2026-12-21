@@ -20,14 +20,20 @@ def tokens(p):
 
 def reduce_class(p, x, W):
     # Subtract shears until 0 < W < x < y and W even. Result is the
-    # unique conorm triple up to conjugation in the negative genus.
+    # unique conorm triple up to conjugation. None means ambiguous.
     while True:
         W %= x
         if W%2:
             W = x-W
-        assert 0 < W < x and x%4 == 3
+        if W == 0:
+            assert x in (1, p)
+            return None
+        assert 0 < W < x and x%2
         y, rem = divmod(p+W*W, x)
-        assert rem == 0 and y%4 == 3 and y != x
+        assert rem == 0 and y%4 == x%4
+        if y == x:
+            assert x == (p+1)//2
+            return None
         if y > W:
             break
         x = y
@@ -37,10 +43,10 @@ def reduce_class(p, x, W):
 
 
 def twists(p, q, v, token):
-    # Positive class times the two prime ideals of norm q. D and -D give
+    # Class times the two prime ideals of norm q. D and -D give
     # conjugate classes; always use D here, with no arbitrary sign at q.
     x, _, D = token
-    assert x%4 == 1
+    assert (p+v*v)%q == 0 and (p+D*D)%x == 0
     if x%q:
         for z in (v, -v):
             W = D + x*((z-D)*pow(x, -1, q)%q)
