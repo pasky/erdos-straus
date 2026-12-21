@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§§14–15: even choosing *any divisor of the pooled product* of the levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks; no unconditional infinitude or numerical instance of the $q=227$ templates)
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§§14–16: even choosing *any divisor of the pooled product* of the levels, budgets and lifts leaves infinitely many singleton sinks for every fixed cost allowance; no unconditional infinitude or numerical instance of the H templates)
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations).
-Triage: METHOD-CX (§§2,4,6,10–15; infinite families §§11–15), BARRIER-SCOPED (§§7–9).
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations). §16 review pending.
+Triage: METHOD-CX (§§2,4,6,10–16; infinite families §§11–16), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -729,3 +729,121 @@ The replay `quadratic` finds no such $k>0$ congruent to 3 modulo 4: the positive
 ulimit -v 900000; set -o pipefail
 timeout 135 uv run --offline --no-project python -B scripts/z116_remdesc_pool.py | diff -u data/z116/remdesc/pool.txt -
 ```
+
+## 16. Simultaneous fixed loans and full pooling (CONDITIONAL on Schinzel H)
+
+**Theorem.** Assume Schinzel H for finite lists of degree at most three. For every fixed integer $E\ge1$, there are infinitely many soluble hard primes such that the only state of **any** cost $0\le e\le E$ having a level dividing the §15 launch product $\mathcal B$ is the unique launch itself, of cost one. In particular even arbitrary-depth walks with nonmonotone costs through this ceiling cannot reach a mark by the pooled rule. Here $q$ can be required arbitrarily large. This is separate from the fixed-$q$ result in §15. It gives **no rate** of growth of the admissible ceiling with $p$. No finite search is used in this proof.
+
+### 16.1. Choice of scales and local conditions
+
+Choose successively large primes $r$, then $q$, then $p$; the latter two selections use H. Put $A=(q+1)/4$, also prime. Use
+$$
+ v_0=(p-3q)/(4r),\quad z=(p+4r^2)/q,\quad j_0=(z-3)/(4r),\quad W=((p-3q)^2+4r^2p)/(4r^2 q).
+$$
+As before, our launch will be II, $t=q,G=1,u=r,v=v_0,e=1$ with other labels $z,W$. Write
+$$
+ N_0=3^6\cdot5^4\cdot17,\qquad s=q^i H,\quad H=h A^l,\quad h=h_0 r^b,\quad h_0\mid N_0,\quad i,l,b\in\{0,1\}.
+$$
+These $s$, restricted to $3\bmod4$, will be exactly the constant-in-$p$ pooled candidates. All bounds below can depend on $E$.
+
+**Small places.** At all primes through a sufficiently large **fixed** $Z$, take $r$ close to 1, $q$ close to 3 except close to 1 at 3, and $p$ close to 1. In particular $q\equiv3\pmod{16}$ and $A\equiv1\pmod4$. Take $r>Z$ by Dirichlet. At $r$ itself take $q$ close to $(1+4r)/3$, $p$ close to 1. At $A$ take $p$ close to 4. At $q$ take $p$ close to $-4r^2+\lambda q$, choosing $\lambda$ to keep $z,W$ and their three moving or static budgets, as well as $j_0$, units there: $z\equiv\lambda,W\equiv6-\lambda\pmod q$, so just boundedly many exclusions. These choices give the state equations by substitution, including $4r\mid p-3q$ and $q\mid r+v_0$. The digits at all primes below $q$ are to be squares, so $q$ is indeed the least prime $3\bmod4$ nonresidue.
+
+**Fixed parts.** Use the §14 notation $D$ for fixed valuations in the $p$ selection. We require
+$$
+\begin{array}{c|rrrr}
+T&T&(T+1)/4&(p+T)/4&(pT+1)/4\\\hline
+ q&q&A&1&1\\
+ z&5&6&6&6\\
+ W&17&15&15&15
+\end{array}
+\qquad D(r)=r,\quad D(v_0)=2,\quad D(j_0)=1.\tag{10}
+$$
+At the small places other than 3 just substitute $(r,q,p)=(1,3,1)$, giving $z=5/3,W=17/3,v_0=-2,j_0=-1/3$. At 3 use $(1,1,1)$, giving $z=5,W=2,v_0=-1/2,j_0=1/2$. At $r$ use $v_0=-1$, $W=5/q$, $j_0=(r-1)/q$ at the indicated centres; at $A$ use $q=-1,p=4$ and $A$ arbitrarily large at fixed $r$. All nonconstant entries in (10) are units at $r,A,q$. The remaining places will introduce no new factors. Thus the odd fixed product is $N_0 r q A$ as stated.
+
+Require also for each indicated $s$ that
+$$
+ D((p+s)/4),\ D((ps+1)/4)\mid(s+1)/4.
+$$
+At the small places and $r$ this follows by taking $p$ close enough to 1 **after** $s$ is known. At $A$, $s\equiv0$ or $\pm h$, giving no zero since $h$ is odd and $A$ sufficiently large. At $q$ only $i=0$ needs checking: $s\equiv h/4^l$, and $h/4^l$ is neither $4r^2$ nor $1/(4r^2)$ modulo $q$ for $q$ sufficiently large after $r$. When $i=1$ both fixed parts are bounded by a constant $C$ **independent of $r,q,Z$**: $r\nmid s+1$ since $s\equiv0$ or $h_0/3^{1+l}$ there. At small primes the valuations of $(s+1)/4$ are those of $(3h_0+1)/4$ except at 3 where they are those of $(h_0/2^l+1)/4$. These are finitely many fixed nonzero numbers. For $s=q H$, $g\le C$, $0\le e\le E$ require the fixed prime powers of
+$$
+ p-(4ge-1)s
+$$
+to have bounded product at fixed $r$, independently of $q$. This follows at small places and at $r$ by the same substitutions, with nonzero values: at $r$ the positive rational centre for $s$ exceeds 1. At $A$ the residue is 4 or $4+(4ge-1)h$, nonzero, and at $q$ it is a unit. We require this just for the primary-II tests with $g\mid D((p+s)/4)$.
+
+**Other places and quantifiers.** These conditions together require avoiding a bounded number (depending only on $E,N_0,C$) of zeros in the $p$ digit at every other prime $>Z$. Each nonconstant entry has nonzero reduction as a polynomial there (for the listed source expressions use the explicit formulas; the only exceptional leading primes needed are $2,r,q,A$). Thus one can avoid them on the nonzero squares by taking $Z$ sufficiently large. There is no circular dependence on $Z$: the preceding bound for $C$ uses just the displayed finite centres. Only finitely many such changes from 1 are needed, since after fixing $r,q$ all these polynomials have nonzero value at 1. All required finite precision at small places for $r,q$ is possible before their selection, by continuity at the indicated nonzero centres. Take $Z$ also large enough to include the prime supports of the small-place substitutions for (10).
+
+**Two uses of H.** We spell out the extra requirements before invoking the private-prime argument.
+
+* In the $q$ selection (variable $Q$, $r$ fixed), take $Q,(Q+1)/4$ prime. Require each of $4r^2+Q,\ 3Q-4r^2,\ 9Q+4r^2,\ 4r^2(Q+1)-12Q$ to have a private prime, i.e. to be a fixed integer times a single prime tending to infinity. These lines and $Q,(Q+1)/4$ are pairwise nonproportional, so their private primes are eventually distinct. For each $s=Qh((Q+1)/4)^l$ with $s\equiv3\pmod4$, ensure that every factorization $4G(ju+e)=s+1$ with $0\le e\le E$ has $G,u,j$ from finite rational polynomial lists in $Q$. For this, take the irreducible factors of $(s+1)/4$, then those of $(s+1)/(4G)-e$ for each polynomial divisor $G$ obtained in the first round. Discard zero or eventually nonpositive products. Here the local $Q$ digits may be chosen transcendental, making all valuations finite. Away from the prescribed primes take $Q,(Q+1)/4$ units everywhere and avoid roots of the first list outside a finite set. This fixes the first-round parts; after the last list is formed add the needed primes to the finite set (including all primes through the degree sum), keeping earlier choices. The valuations of the last list need only be frozen on this finite set. The progression and root-count proof of §14.1 then applies. In particular $Q,(Q+1)/4$ have fixed part 1, compatible with the prescribed digits including those at 2, 3 and $r$.
+* In the $p$ selection require private primes for (10)'s nonconstant entries, which are irreducible. For the quadratic and cubic checks see also §16.3: $W$ and $(W+1)/4$ have negative discriminant for large $q$, and the discriminant of $(p+W)/4$ is $(4r^2(q+1)-6q)^2-36q^2$. Its two factors $4r^2(q+1)$ and $4r^2(q+1)-12q$ carry distinct private primes from the $q$ list, making it nonsquare. The remaining quadratic $(pz+1)/4$ has negative discriminant. For the monic numerator of $pW+1$, namely $p^3+(4r^2-6q)p^2+9q^2 p+4r^2 q$, a rational root must be integer; modulo $q$ it is 0 or $-4r^2$. Alternatively as a quadratic in $q$ at a putative negative root $p=-m$, one needs $m\mid4r^2 q$ and $m(3q+m)^2=4r^2(m^2+q)$, impossible for large $q$ since $1\le m\le4r^2 q$ (divide by $m$). Positive roots are impossible by $(p-3q)^2p+4r^2(p^2+q)>0$.
+* Include also the two moving budgets for each constant $s$, and the indicated primary-II shifted tests. For growing labels apply the polynomial menus of §15.1, with $0\le e\le E$. Use the actual fixed parts of irreducibles at the finitely many modified places (perturb to transcendental digits preserving all finite conditions). All first-round entries are nonzero at 1: a growing affine label $S$ can have $S(1)<0$ only from the private part of $v_0$ or $j_0$. The former has absolute value at 1 tending to infinity; the reciprocal absolute value of the latter tends to $4r/3$ at fixed $r$, not integral, so no integer multiplier gives $S(1)=-1$. The last shift can again use $p-1$ with finite valuations frozen last. All degrees are at most three. Take the fresh outside payment of §14.1, with $R$ larger than every previously required prime, and apply H in $p$.
+
+We use these families in nested order. A failure to exclude contacts arbitrarily far out would give arbitrarily large $r$, for each such $r$ arbitrarily large selected $q$, and for each such $q$ arbitrarily large selected $p$ with extra contacts. At fixed $r,q$ the menus turn infinite repetitions into polynomial identities in $p$. The same applies in $q$ to the static budget explicitly treated in the $Q$ selection. In §16.3 we instead use explicit coefficient constraints: a rational-function identity with finitely many patterns independent of $r,q$, holding on such a nested sequence, must hold identically in $q,r$. This is just the univariate root bound applied twice.
+
+### 16.2. Contact at a constant label $s$
+
+A primary with $G$ carrying a private prime is impossible by size: $uv+se\le(s+1)/4<s-1$. Any remaining primary uses fixed $G$, prime to $q$ and a residue at $p$ by the digits. Thus I is excluded and II needs $q\mid s$ as in §15.2. The same signs exclude secondary II when $q\nmid s$. Secondary I needs private $G$ and $C'=(p+s)/(4G)$ dividing $(s+1)/4$; it requires $p u^2\equiv-C'\pmod s$, again impossible unless $q\mid s$. But then $C'\le C$ and $4r^2u^2\equiv C'\pmod q$ is impossible for $u\le C$, first taking $r$ large and then $q$ large.
+
+At primary II, $s=q H$, $G=g\le C$, one arm $u$ divides the fixed part of the shifted budget in §16.1. Thus it is bounded independently of $q$ at fixed $r$. Now $g u^2\equiv r^2\pmod q$ forces equality, hence $g=1,u=r$. Then $H\mid z$, so $H=1$ or 5 since $z/5$ is a private prime. The original equation modulo $r$ gives $3\equiv(4e-1)H\pmod r$. Since $r$ is arbitrarily large, this forces $H=e=1$, the launch.
+
+At secondary II $4G(ju+e)=s+1$ and $s\mid p+4Gu^2$. Take the polynomial lists in $Q$ above. Evaluating at $Q=0$ gives
+$$
+ G(0)u(0)^2=r^2.
+$$
+Indeed $G u^2\equiv r^2\pmod q$ at infinitely many $q$, and the polynomial coefficients are fixed rationals at this $r$.
+
+If $l=0$ then $s=hQ$. For constant $G$, either $j$ is constant, giving $(4Ge-1)^2=16G j^2r^2$ (impossible), or $u$ is constant, forcing $G=1,u=r$. In the latter case $H\mid z$ gives $H=1,5$; $H+3\equiv12e\pmod r$ rules both out. If $G$ is linear then $u,j$ are constant and $u^2=4r^2(ju+e)$. Writing $u=2r w$ gives $w(w-2rj)=e$, impossible for $0<e\le E$. At zero $u=4r^2j$ and $4Gu^2=4r^2(s+1)$, so again $H\mid z$, inconsistent with $r\mid s+1$.
+
+If $l=1$, the prime $A$ imposes also $G(-1)u(-1)^2=-1$ by $p\equiv4\pmod A$. Thus $G$ cannot be constant or proportional to $s+1$, and must be a linear factor. The discriminant requires $h(h-16)$ square. For positive odd $h$ this gives only 25 by factoring the difference of squares with product 64. Now $s+1=(5Q+1)(5Q+4)/4$ and $d=-G(-1)/G(0)$ is 4 or $1/4$. Constant $u$ would give $d=1/r^2$. Otherwise $j$ is constant. With $w=\sqrt{G(0)}>0$ the two evaluations of the budget give
+$$
+ \pm 4 w j r+4w^2e=1,\qquad 4w j/\sqrt d-4w^2e=1/d,
+$$
+since $u(-1)<0$. Addition forces the plus sign; the second implies $4w j\ge1/\sqrt d$, contradicting the first.
+
+### 16.3. Growing labels
+
+Divide the moving entries of (10) by their fixed parts. A possible label up to $2p^2$ is a single affine or quadratic private polynomial or a product of two affine ones, multiplied by $H'=h_0 r^b q^i A^l$ as in §16.1. In this subsection $H'$ includes the optional $q$.
+
+**Affine.** The seven triples for $S=H'(a p+b')/d$ are
+$$
+ (1,q,4),\quad(q,1,4),\quad(1,4r^2,5q),\quad(1,4r^2+q,24q),\quad (A,r^2,6q),\quad (1,-3q,8r),\quad(1,4r^2-3q,4r q).
+$$
+Here $(a,b')=1$, $a$ odd. As in §15.3, a contact requires $b'>0$ and $H'\mid d$. To see this for general costs: I with fixed $G$ is still impossible by the real root, and I primary with growing $G$ needs $a k^2-b' k+c=0$, $c=d/H'$. At either growing-$G$ secondary, putting $C'=ju+e$, one needs
+$$
+ \mathrm I:\quad t=(a+c)/b',\quad b'u^2=a C';\qquad
+ \mathrm{II}:\quad t=(b'+c)/a,\quad a u^2=b'C'.
+$$
+At II primary or secondary with $G$ fixed and $u$ bounded one needs $b'=4Ga u^2$ and $c$ integral (in primary II $Gu$ bounded is automatic on the smaller arm). At secondary II with $G$ fixed, $u$ growing, $j$ must be constant by polynomiality, impossible by the same parity test as §15.3. Thus only the first five triples matter.
+
+* The first two allow only $H'=1$ but give $S\equiv1\pmod4$. For the third, $H'=1,5$, so $c=5q,q$. Primary I fails by negative discriminant. Secondary I needs $4r^2\mid1+c$, impossible modulo $r$. For secondary II with growing $G$ at positive cost, $u^2=4r^2 C'$ is impossible as in §16.2; at zero we need $4r^2\mid p+c$ as in §15.3, equally impossible. II with fixed arm gives only $G=1,u=r$ and then requires the constant $c$ also as a level, already tested in §16.2.
+* The fourth and fifth allow only $H'=3,q$ by modulo 4. In the fifth, $c=2q,6$; the primary-I discriminant is negative, $r^2\nmid A+c$ by reduction modulo $r$, and $A\nmid r^2+c$ by $q=4A-1$ and size. In both triples $4Ga u^2=b'$ is impossible.
+* In the fourth, $c=8q,24$. The discriminant $(q+4r^2)^2-4c$ is nonsquare for large $q$ at fixed $r$: compare to $(q+4r^2-16)^2$ or $(q+4r^2)^2$ respectively, with nonzero fixed difference. Also $q+4r^2\nmid 1+c$. At secondary II, $u^2=b'(ju+e)$ forces at zero $b'\mid p+c$, impossible modulo 7 since $q,r,p$ there are $3,1,1$. At positive cost write $u=gU,b'=gB,(U,B)=1$; then $B\mid g$ and $e=(g/B)U(U-Bj)$, so $b'=(g/B)B^2\le E^3$, impossible.
+
+**Quadratic.** Write $S=(p^2+B p+C')/T$, $T>0$. For individual private quadratics the triples $(B,C',T H')$ are
+$$
+\begin{array}{ccc}
+ 4r^2&q&24q\\
+ 4r^2-6q&9q^2&68r^2 q\\
+ 4r^2-6q&9q^2+4r^2 q&240r^2q\\
+ 4r^2(q+1)-6q&9q^2&240r^2q.
+\end{array}
+$$
+For affine products take $B=\lambda_1+\lambda_2,C'=\lambda_1\lambda_2$, with $\lambda=b'/a$ from distinct affine entries; $T H'$ is the product of their $d/a$. Thus $T$ is a bounded rational constant times powers of $r,q,A$; the exponents of $r,q$ are at most two and that of $A$ is nonpositive. Whenever $T$ is integral it is a constant times a monomial in $r,q$ with nonnegative exponents, since these and $A$ are large distinct primes.
+
+II primary is impossible and II secondary needs $C'=(h' t)^2,\ B+2h't=4Gu^2,\ T=4Gu^2 t$ with $h'=4Ge-1$. Among affine products, the private primes in §16.1 show that the only positive square $C'$ is $q\cdot(1/q)=1$ (the other pure $q$ entry $-3q$ has negative sign); $t\ge3$ rules it out. Among the four individual rows only the second and fourth give squares. Then $h't=3q$ since $-3q$ would require $t=3q\equiv1\pmod4$. Thus $t=q,h'=3$ or $t=3,h'=q$. In the fourth row $T=4r^2(q+1)t$ is impossible by the extra factor $A$. In the second, $Gu^2=r^2$ forces $G=1,u=r,h'=3,t=q$ and only the launch.
+
+Primary I requires $B=2(k-4Ge)$, $C'-B^2/4=4G j^2$ and $T=4G j^2 k$ as before. The discriminant must be negative, leaving only the first three rows. But $T/(C'-B^2/4)$ cannot be integral: even before division by $H'$ these ratios are respectively
+$$
+ 24q/(q-4r^4),\qquad 17q/(3q-r^2),\qquad 60q/(4q-r^2),
+$$
+nonintegral for sufficiently large $q$ at fixed $r$.
+
+Finally secondary I gives $k S=(p-4Ge)^2+4G j^2$, with companion $k$ fixed in $p$. At fixed $G$ the discriminant is again negative. Constant $j$ would give $B=-8Ge$, impossible on the first three rows. Constant $u$ gives $B/2=-4Ge+k/(4Gu^2+1)$ by substituting $4Gju=p+k-4Ge$. But $B/2$ is integral and $4Gu^2+1=k t$ with $t>1$.
+
+At growing $G$ put $4G=(p+k)/n$ with $n=ju+e$ fixed in $p$. Comparison and evaluation at $-k$ give
+$$
+ k/T=(1-e/n)^2,\qquad k(k-B-T)=-C',\qquad B=\frac{j^2 n}{(n-e)^2}-\frac{2ek}{n-e}.
+$$
+For $e>0$ the square $(n/\gcd(n,e))^2$ divides the numerator of $T$, so $n=n_0 r^a q^b$ with $a,b\in\{0,1\}$ and $n_0$ bounded. These equations for $k$ and $C'$ are therefore rational-function identities in $r,q$ on any surviving pattern, as explained in §16.1. If $a+b>0$, set $n=e$ on the positive real locus $r^a q^b=e/n_0$. Then $k=0$ and $C'$ would vanish identically there. None of the listed $C'$ does: even $4r^2-3q$ does not vanish identically on such a locus. Thus $n$ and $j$ are bounded. Now $T$ is again a constant times a monomial in $r,q$ with nonnegative exponents (multiply by the fixed ratio to obtain the integer $k$). But $B$ would be a positive constant minus a positive multiple of this monomial. In the displayed list and the affine sums, each $B$ either has a pole at $q=0$ or $-1$, increases strictly in $r$ at fixed large positive $q$, or is a nonconstant multiple of $q$ without constant term. None qualifies.
+
+For $e=0$, $k=T$ integral gives $C'=T B$. Among the four rows only the first has $C'/B$ monomial, and $q/(4r^2)$ is not integral. For an affine product $1/T=1/\lambda_1+1/\lambda_2$. The terms with $4r^2+q$ or $4r^2-3q$ have uncancellable poles off the coordinate axes. The term $A/r^2$ already contributes two monomials with positive coefficients and no other term cancels one. Among the remaining single monomials the only common powers are from $q,-3q$, yielding $T=3q/2$, not integral. This completes the exclusion. ∎
