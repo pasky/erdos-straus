@@ -12,6 +12,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 |---|---|---|
 | `82ec9b0af` | §§0–3 (toric log-tangent decoder; window theorem; screens) | ACCEPT-WITH-SCOPE (fixes 1–4 below) |
 | `7cd859598` | §§0–6 (+ quadratic orbit test, 386 arithmetic-square/mask/code audit, Vojta constructions) | ACCEPT-WITH-SCOPE (fixes 5–9 below) |
+| `16af69462` | §§0–9 (+ §2 rate, BSD extraction audit and (5), T/A audit and translation pairs, replay script) | ACCEPT-WITH-SCOPE (fixes A–C below) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -109,12 +110,38 @@ h = 8 at 131, 241 → none.
 * §6: the simulation-of-shape (u = 1, v ≡ (n+1)/(t−1) mod ℓ^s, n′ = (t−1)v−1 ≡ n) is correct and trivial; Assessment.
   Fix 9: none beyond keeping the label Assessment.
 
+## Pin 16af69462 — §2 rate, §§7–9
+
+* Fixes 1, 3, 5, 6, 7, 8 applied (rate η with the 3252/8392 sample; Rankin weights and Brun's pure sieve in the Label;
+  compositum ramification; Lean `Often` remark; λ = 1/t; fibrewise lift). Author script `scripts/z117_mach386_checks.py` replays
+  cleanly (950 MB limit, < 15 s).
+* §2 Scale paragraph (J = p, h = 4): verified. v ≥ 2 gives u ≤ (p+2)/7 and d ≤ (4p+1)/6 < (3p−2)/4 ≤ p−j for p > 8; v = 1 iff
+  some b | p+1 with b ≡ 3 (mod 4) has p+(p+1)/b prime.
+* **§7 BSD audit — ACCEPT.** Spot-checked B:1428–1505 (velocity laws; the supersingular P with log P > 20L is chosen via Elkies),
+  B:61391–61424 (`st:15.1`, three hypotheses, Gram ⪰ 200a·diag(R_i)), B:61700–61727 (`st:15.8`, index q^{(q+1)r_q²}, Siegel box),
+  Lean `RankCircuits/Arithmetic.lean:49–72` (`RankBound`: pointRank ≤ analytic order) and `Analytic/HW.lean:33–50`
+  (`arithmetic_of_window` with hypotheses `PNT.Effective`, `EC.Existence`, `Tests`). Φ_q vanishes at every 𝔽_q-pair, so the
+  integral forms carry no residue choice: correct.
+* **(5), PROVED rel. Dirichlet — ACCEPT.** X = Σ w_D χ_D over distinct nontrivial quadratic characters has mean 0 and second moment
+  Σ w_D²; (X−m)(1−X) ≥ 0 gives m ≤ −Σ w_D². The adaptive examples were replayed independently
+  (`D/RMACH386-scratch/pin3_check.py`): at 577, D = 247925, 329, 1477 (squarefree parts 9917, 329, 1477), all QR mod 577,
+  gcd(s,N) = 1, product 347095²; at 4545, D = 418605, 167265, 89397 (squarefree parts 418605, 2065, 9933), product 79116345².
+* **§8 translation pairs, PROVED for relabelling-invariant observables — ACCEPT.** f′(flip_I E) = c·f(E) with c² = 1. The
+  full cyclic-exponent graph codes are isomorphic by coordinatewise negation. Bit boxes differ by input flips and an output
+  translation that adds 2 in a C₄ coordinate without carry, so each digit reading is relabelled. Replayed: t = 116,
+  102001 / 525632881 (both ≡ 361 mod 840, c = 57, −1 hits none / {3·541, 37568339}); t = 16, 31588201 / 126567841 (both
+  ≡ 1 mod 840, letters (13,3,3,13) → (13,11,11,13), c = 9, −1 hits none / four bit patterns).
+* Required fixes. A: the §0 Result sentence should summarise §§4, 7, 8 as well, since export reads §0. B: compare §8 with
+  z112 `GAIN2.md` §1 and FRONTIER l.2744–2745 (divisor-lattice translation symmetry). The general fact that class-blind statistics
+  cannot see −1 is not new; the concrete order-2 pairs and their use against the T/A observables are. C: in §7, say that
+  (5) is an elementary character fact about a trace analogue, not a property of B's bundles.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af` and `7cd859598`: ACCEPT-WITH-SCOPE (fixes 1, 3–8 owed). No ES claim, no B2 transfer.
+At `82ec9b0af`, `7cd859598`, `16af69462`: ACCEPT-WITH-SCOPE (fixes 4 and A–C owed at `16af69462`). No ES claim, no B2 transfer.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
