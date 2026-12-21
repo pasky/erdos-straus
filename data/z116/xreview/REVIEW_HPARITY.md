@@ -10,6 +10,7 @@ Status: IN PROGRESS.
 | 40e89d4fc00620694fd69bfd779474a0f1cf6dff | §1 Prop 1: disc-p/4p form values are χ=+1; II-x labels χ=−1, II-k χ=−χ(G), I has χ(G)=−1; 241 all lifted labels <p negative; raw-K panel 73/241/409 | ACCEPT-WITH-FIXES (METHOD-CX; Result needs "labels < p"; part 3 is panel-only, fails from 577) |
 | 0f10bde2132900955e624a332791098315706801 | §2 normalized rank-one 4-term rectangles: odd set (W_odd source), Thm 2 χ(AB)=−1 ⇔ wing ⇔ some even denominator; marks classified; direction-preserving obstruction; enlarged shared-term components barren at 73,193,1321,2521,14281,51913,102001 | ACCEPT-WITH-FIXES (METHOD-CX/BARRIER-SCOPED; minor proof steps; F2: 8/131 carrier is odd) |
 | 4890d5ee0f00b71a0ec89d3c41587e0e55d13886 | §3 Thm 3: canonical 4-term 2-flip component at large p=8m+1 has ≥20 nodes, =20 ⇔ 2m+1,4m+1,6m+1 prime, then barren (SymPy closure + Bézout/15-trick); infinitude CONDITIONAL on Dickson | ACCEPT-WITH-FIXES (BARRIER-SCOPED; proof hand-checked; reviewer numerics: ⇔ holds for all primes p≡1 (8) <10⁶, barren for all 673 quartet primes ≤4·10⁷; threshold ineffective) |
+| dcd98d5d5b26b8da92c20f3f07accaa72924ac67 | §3 threshold removal (explicit Cauchy-type bounds, quartet sieve to m≤1.4·10⁶, finite substitution) | ACCEPT-WITH-FIXES (implicit numerical gcd(c(m),α(m))=1 needed for the lift congruence; closed by reviewer resultant check: primes ≤47 only) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -31,3 +32,5 @@ Status: IN PROGRESS.
 * R8–R10: 12721 six-node middle family (identities hand-verified; own slot-edge component = 5 nodes, R3 via j,b edges);
   §3 prime-quartet theorem hand-checked (Bézout bound, pigeonhole, constant-d via 15-trick); own 2-flip BFS (`flip.py`,
   `iff.py`, `dick.py`) corroborates: ⇔ exact for all 19,552 primes p≡1 (8) <10⁶; 673/673 quartet primes ≤4·10⁷ barren.
+* R11 (pin dcd98d5d5): replay identical; bound logic checked; implicit gcd(c(m),α(m))=1 step identified and closed by
+  reviewer resultant computation (`resck.py`: all Res(α,ℓ) nonzero ones have primes ≤ 47 < 331 ≤ any quartet line value).
