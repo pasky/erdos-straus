@@ -1,7 +1,7 @@
 Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; two integral 5-rotations bound the source and give 4e*(p)+3 ≤ 3√(p/41) for the capped relaxation at p ≥ 41.            Label: PROVED (§§5,9 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
 Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R12 on §9 and §7 fixes at d10660927 ACCEPT (including the cap corollary); R15 on §10 at 693a2507f ACCEPT; §11 pending.
-Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3,10–11; constructive localization in §11, not a further cap improvement)
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R12 on §9 and §7 fixes at d10660927 ACCEPT (including the cap corollary); R15 on §10 at 693a2507f and R17 on §11 at 64c39317e ACCEPT; §12 pending.
+Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8,12); NULL (§§1–3,10–11; constructive localization in §11, not a further cap improvement)
 STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; internal cross-review, priority unverified).”
 
 # CRTWIND — changing the type at the K turn
@@ -317,3 +317,33 @@ Since $M<p$ initially and $41M^2-9p$ is a positive integer above threshold, this
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_descent.py | diff -u data/z115/crtwind/descent.txt -
 ```
+
+## 12. Four diagonal lifts per negative token
+
+Can we avoid the choice of extra paths in §10 by going from the whole source coset directly to both types? The following test uses **all** the doubly short lifts of the original z114 fixed residues, and **all** the compatible Type I flags on the other side. The two shortness conditions here are on a determinant-$p$ matrix *before* inserting the factor $g$, not those of z114 Theorem 10.
+
+**Proposition 11 (PROVED).** At a z114 §9.1 X-fixed residue write $g=(x+1)/4$. The lifted equation is
+$$xK=p+4g b^2,\qquad t=K-b^2=(p+b^2)/x.$$
+With $0<b<\min(x,t)$, $x\equiv3\pmod4$, these lifts are in four-to-one correspondence with the negative tokens. Namely for $(u,z,D)$ write $y=u+2(z-D)$ and $W=u-D$. The four triples $(x,t,b)$ are
+$$ (u,y,W),\quad(y,u,W),\quad(u,2z,D),\quad(y,2z,2z-D).$$
+
+*Proof.* All four satisfy the equation and inequalities. Both $x,t<p$ since $p=xt-b^2>\max(x,t)(\min(x,t)-b)\ge\max(x,t)$. Thus $p\nmid K$ by $p+K=t(x+1)$. For even $b$, $t$ is odd; sort $x,t$ as $u<y$ (equality would give $u=(p+1)/2$) and recover $D=u-b$, $z=(u+y)/2-b$. For odd $b$, $t=2z$ with $z\equiv3\pmod4$. If $b<z$, take $u=x,D=b$; if $b>z$, take $u=x+2z-2b,D=2z-b$. Equality would give $z\mid p$. These inverse formulas give $0<D<\min(u,z)$, $2uz=p+D^2$. ∎
+
+**One-step test (exact).** Take just the tokens in $QB$ of §10. At each triple let $t=G a^2$, $G$ squarefree. From the X-fixed residue pass through K to all Type I flags with this $G$, relaxing both the sign and lift rankings of §2. Explicitly, take
+$$
+ (2bw)^2\equiv a^2\pmod K,\qquad X=(1+4G w^2)/K,\qquad w<X,\qquad 0<w\le g a^2.
+$$
+Indeed, writing $g=g_0 c^2$ with $g_0$ squarefree, §2 starts at $G_{\rm in}=g_0,W_{\rm in}=bc$, $j=ac$ and ends at $G$. Cancel $c$ (a unit mod $K$) to get precisely this congruence with independent CRT signs. As $b^2\equiv-t\bmod K$, it is also equivalent to integrality of $X$. The two inequalities are exactly those for a Type I chamber at $X$ with flag $w$, the other flag $X-w$, $d=ga^2-w$. In addition, take **every Type II chamber flag** at each X label $x$ of the four triples and of §10's three labels. In both tests allow the full list (1), not just direct marks. This is a new sufficient test, not a subset of the ranked moves; to include these contacts in the carrier one can add a flag pair connecting each token location to the corresponding chamber as in §10.
+
+**Finite outcome (METHOD-CX).** The Type I rule suffices at all five direct misses of §10 through $10^6$, without `EXTRA`. At 3361 the unique marked Type I flag in this test comes from $(43,79,6)$, $K=115,w=2$, precisely §6's mixed sign. At 229681 the unique one needs **both** shifts $(m,n)=(4,2)$ at $K=999,w=7$. At 1952449 it needs $w=516>K=95$. The latter two have no Type II hit in this test either.
+
+But at **13148689**, a prime $169\bmod840$, there are 46 tokens in $QB$, 107 X labels in the test, **1394 Type I contacts and 95 Type II flags, all unmarked**. This only rules out this particular single-step forcing: §10's *full* graph actually works here. The coset token $(4283,1535,11)$ shares label 10123 with $(3391,2155,1211)$ outside the coset. From the latter the three successive 5-neighbours $(5095,1303,359),(1019,6515,359),(4871,1567,1455)$ reach label 1567 and the marked Type II chamber $(8391,2,1,8390,195)$, with $(m,n)=(0,195)$.
+
+**Replay (one exact engine).** Iterate the full integer intervals: in I, $w<X$ iff $4Gw\ge K$; in II take all squarefree $G\mid (x+1)/4$, $w\le (x+1)/(4G)$ and test $k=(p+4Gw^2)/x$ integral $>w$. No cutoff at $w=K$ or $K=p$. For each flag loop $0\le m\le d/s$ and test $(r+mt)\mid d-ms$. At the first Type I hit per input the script also checks the shifts by §4 divisor enumeration.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_contacts.py | diff -u data/z115/crtwind/contacts.txt -
+```
+
+**Assessment.** This joins the z114 arithmetic fixed residues to the odd carrier, but not to a known odd count of *marked* contacts. Even after allowing arbitrary compatible signs and lifts, the positive examples need the divisor in (1). Leaving the original packet can help; the missing step remains to produce a mark somewhere reachable without assuming it.
