@@ -21,10 +21,9 @@ the STATUS gate to `STATUS.md`. FRONTIER edits are made in place, with no top-of
 * **Model preference (user, 2026-12-15):** for original research Astra xhigh ≫ `best` > `smart`.
 * **Review assignments (clarified 2026-12-16):** use Opus (`smart`), not Fable (`best`), to review Astra work; use Astra to review Claude work. Preserve independent cross-lab review, including the export. If a model restriction appears to conflict with this assignment, clarify the scope before launching reviewers. Do not silently switch to same-model review.
 
-## Provider failures (user, 2026-11-08)
-* **Any auth / quota / provider error on a model (e.g. "authentication token has expired", "usage limit reached") must
-  be flagged to the user IMMEDIATELY, in its own message, before working around it.** Do not silently substitute
-  another model and mention it only in the end-of-wave report.
+## Provider failures (user, 2026-11-08; clarified 2026-12-16, 2026-12-21)
+* **Any non-transient auth / quota / unrecoverable provider error on a model (e.g. "authentication token has expired", "usage limit reached", or repeated blocks that stop a lane) must be flagged to the user IMMEDIATELY, in its own message, before working around it.** Do not silently substitute another model and mention it only in the end-of-wave report.
+* **Ignore transient recovered errors (user, 2026-12-21).** Do not halt lanes or interrupt the user for transient connection blips (e.g. `WebSocket closed 1012`) that recover cleanly in-session; simply log them in the wave board if useful and continue.
 * This notification rule is **not** a standing user ban on retrying transient connection errors. Do not copy a particular handoff’s stricter stop conditions into future briefs as user policy. Preserve potentially useful work and distinguish completed, reviewed checkpoints from the interrupted request.
 * **Continuity (z112, user feedback 2026-12-16).** Preserve the affected session, worktree and reviewer. After notification, check for recovery in that same session before considering a fresh start. Where possible checkpoint the public mathematical state, including unfinished leads. Respect provider restrictions; no automated prompt or retry loop. Do not equate an unexplained service failure with a mathematical rejection.
 
