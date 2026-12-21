@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -13,6 +13,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 12:48 | `c90e81515bef0e9b55760987776fc67c3146ee4e` §§2–5 + `scripts/z116_vojtainv_mixed.py` | full (§3 below) + two independent replays | **ACCEPT-WITH-FIXES** |
 | 13:13 | `c830130cd7e6add62962a0ba1498026dba2872d0` §6 + R2 fixes | full (§4 below) + symbolic replay | **ACCEPT** (cosmetic FIX-9/10) |
 | 13:36 | `04c3c44f8` §§7–8 (quadratic-conjugate test, balanced no-go) | full (§5 below) + sympy check | **ACCEPT-WITH-FIXES** (FIX-11 discriminant slip) |
+| 14:01 | `ce3d00ac408277203cfb9b571d1da4b12185ec43` §§9–10 + R4 fixes | full (§6 below) + two replays | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -176,3 +177,29 @@ explicitly. No use of degree-two Vojta or of twisted families; R4-pre points (a)
 F2: §7 is h-blind; the author's controls at 8/131, 8/241 (constant `z=8k²` with bounded sf but non-split; split 9/2
 without sf bound) verified — each half of (12) is separately available at a failure, so the joint supply is the whole
 difficulty. Triage: §7 METHOD (relaxed sufficient criterion, rel. (V)), §8 BARRIER-SCOPED; no STATUS delta.
+
+## 6. Pin `ce3d00ac4` — §9 moving-denominator transfer, §9.3 mixed pentagon, §9.4 control, §10 quadratic test with P=pU
+
+Claims (all rel. (V), degree one, fixed models chosen before the sequence): for positive rational denominators z of h/p
+whose common denominator D is *aligned* (least prime →∞, `log rad D=o(log D)`, root condition (15)), infinitely many
+rows on a fixed proper algebraic set, or power contact with a fixed non-corner point, give E(h,p); §9.3 the h=1 pentagon
+variant pays E(4,p); §9.4 (PROVED, rel. Dirichlet) the aggregate phase without (15) fails at 8/131, 8/241; §10 the §7 test
+with `P=pU`, U aligned, no coprimality of k,W.
+
+Hand verification: the boundary count `≤log rad D+O(1)`; the curve step `2g−2+b≤0` by (V) with moving S (Siegel no
+longer applies — correctly labelled); exactly two rational punctures via `(cz_i−1)(cz_j−1)=1`; the valuation formula (16);
+bounded T-valuations at fixed primes; (15) at both ends gives `T→γ` at every finite place; positivity from `z_i>p/h`.
+§10: shared-factor bookkeeping (II exact cancellation; I net loss `≤b_q/2` in all cases, matched by the `½Σb_q log q`
+saving from `W|Δ`), two rational ends, `T=γY`, end orders forced by `f≥0` and real positivity (`e=d` in II, `e=2d` in I)
+⇒ `a_q=b_q=0` at primes of Y, unitary `Y^d`, J-rescaling invariance. No gap.
+
+Independent replays (CERTIFIED on the stated finite ranges): `D/RVOJTAINV-scratch/pent93.py` — §9.3 identities and
+sign⇔slot on 25134 rows (p∈{17,41,73,89,97}, odd squares L₀,C₀≤361, ε=0,1, A,B<300), 0 mismatches;
+`D/RVOJTAINV-scratch/c94.py` — §9.4 control families exact at four (p,k,q) and a=1,3,5,7.
+
+Reviewer-originated remark (mine, Assessment): inherited families from polynomial `8/Q` identities cannot be aligned,
+because alignment forces `Q→1` profinitely while such identities live in residue classes avoiding 1 (`8/1` has no
+representation); §9 is in effect "specialize to the class of 1", consistent with F2.
+
+Verdict ACCEPT; wording: headline §9 as the main transfer in §0. Triage METHOD/sufficient criterion; no STATUS delta.
+Still no supply; four-specific content is only the §2.2/§9.3 payment.
