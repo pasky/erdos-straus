@@ -49,6 +49,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `36f68cc9232dafe7e0fafa713eec1967e3c16b56` | §22 unconditional cap-E exclusion at all forced levels ℓs ≤ ℓ^{1+γ_E} | ACCEPT at careful-sketch level (BARRIER-SCOPED) |
 | `c7609bebf356447c9f9a76d9b64f0595cfaab334` | §22.4 programmed exact minimum caps C_m on the forced prefix | ACCEPT at careful-sketch level |
 | `31d0a71bb`, `16223c2ce`, `c1cef3d620c04cfd8af1e210edc2a2214626d1e1` | §21.5 odd-index corollary; §22.4 chamber corollary; §0 restructure | ACCEPT (sketch) |
+| `baa0f4a8e2ff51ec0d18088f2ca2e68405516f60` | §22.4 slot dictionary (no mark with a forced level in any slot) | ACCEPT (checked by substitution) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
