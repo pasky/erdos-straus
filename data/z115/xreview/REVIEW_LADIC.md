@@ -40,6 +40,10 @@ Status: IN PROGRESS.
 * #12 — automatic positivity, J reciprocity and the Type I/II divisor-free pair forms replayed (16504 pairs); identified as the
   ET e-slice forms of FRONTIER §2 with e eliminated — B2 moved to the pair search with tied modulus 4iy.
 * #13 — pin 4 audit (§6.4).
+* #14 — deflation: at a fixed pair ET's e is already forced (least positive residue of −n mod M, since e≤u+v<M), so
+  "divisor-free" is no structural gain; the real content is J_i+J_y=(i+y)/e₀ (author agreed 00:44).
+* #15 — square-wave autocorrelation S=Σcos(π⌊Va/d⌋/2) replayed (3864 pairs) and the 1/3 gap (d<400); rigidity of a single
+  pair; any use needs weights concentrated on solutions (B3).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -68,6 +72,8 @@ Status: IN PROGRESS.
 | positivity automatic; J_i(p)=J_i(p⁻¹ mod 4i); pair forms ⇔ ET e-slice (live 00:28–00:30) | `recip.py` | 0 failures (6 primes; 5669; 16504 pairs) |
 | §8 (I),(II), divisor recovery, inversion, mod-4 law; composite n, L=4,8, non-coprime | `sec8.py` | 14496 pair tests, 0 failures |
 | pinned script pin 4 | `pin4/m.py` | REPLAY-OK (2.4 s) |
+| mixed edge at 8/241 (42,53,e=95) (live 00:44) | inline | 336|336, 424|22896 ✓ |
+| S=J_i+J_y square-wave formula; S/d≤1/3 unless V≡1 (4d) (live 00:51) | `sq.py` | 3864 pairs; d<400 max 1/3 at (3,5) |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
