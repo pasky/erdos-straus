@@ -21,7 +21,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 |---|---|---|---|
 | 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1); fixes applied in 8211768c1 |
 | 13:02 | `8211768c17665dee09522b4320937a8f2a5a2928` | §5 Ω=K(a,2i), α=H−J Hardy lifts; §6 based width-one exact-denominator monoid, 4w=Σ(Ω(X)−Ω(Y)), w even at odd squares; §7 two-bridge law H_u+H_r=2−2w, single-II identities (8) | **ACCEPT-WITH-FIXES** (minor wording, §3.2); fixes applied in 68ca3f432 |
-| 13:27 | `68ca3f432c886b3aff64670b0d483ba6096ec4f9` | §8 projective six-line extraction (R=4·ES denominator/p, (9), height bounds); §9 p-uniform locality (≤3200 factors); §10 supplied gcd-one submonoid ⟨X₂,X₃,revs⟩ at 3361 and a progression ⊂1 (840) with no extraction | **ACCEPT** (two wording notes, §3.3) |
+| 13:27 | `68ca3f432c886b3aff64670b0d483ba6096ec4f9` | §8 projective six-line extraction (R=4·ES denominator/p, (9), height bounds); §9 p-uniform locality (≤3200 factors); §10 supplied gcd-one submonoid ⟨X₂,X₃,revs⟩ at 3361 and a progression ⊂1 (840) with no extraction | **ACCEPT** (two wording notes, §3.3); onset wording amended in 87f5ba29f |
+| 14:15 | `87f5ba29f2c63dca72a010021843aa9b6a3d7da1` | §11 T_p and Φ at Type II labels, (14); §12 two-candidate divisor decoder per C; §13 ≤2 primitive Type II triples per inverse class [a/b], one per c parity, common integer entry | **ACCEPT** (§3.4) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -36,7 +37,11 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 * #8 ≈13:12 — pre-pin requirements for the extraction barrier (which polygon, which reorderings, target completeness, uniformity, scope).
 * #9 13:22 — 241 finite barrier replayed to length 3 with positive control (ν=1 element gives hits).
 * #10 ≈13:35 — 3361 finite base replayed (all 4-subsets, 84 products, 0 matches).
-* #11 — pin review 68ca3f432 (below).
+* #11 ≈13:50 — pin review 68ca3f432 (below).
+* #12 ≈14:00 — G−H hits: Type I or J_i+J_y=1 (no third kind, 13 primes); the e-relation needs ± orientation.
+* #13–#16 14:05–14:15 — T(q) identity replayed (868 tuples); "T>0 odd" holds at exactly (p−1)/4 residues (character-level, not selective);
+  ≤2 divisors per class mod 4C−1 replayed; ≤2 Type II per inverse class true only for primitive tuples.
+* #17 — pin review 87f5ba29f (below).
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -67,3 +72,10 @@ Read: §8 ratio/height bounds, §9 run bound, (11)–(13), factor-height growth,
 Gauss integrality, degree growth. No gap. Notes: mark the §10 threshold ineffective; triage METHOD-CX/BARRIER-SCOPED, §9 is the reusable part.
 Assessment (RWINDSEMI): this barrier only concerns keeping six existing lines; it says nothing about the full cone (which has ν=1 at 3361)
 or about surgeries that create new lines.
+
+### 3.4 `87f5ba29f`
+Replays: author labels/shells/bridge/null diff-clean. Independent: (14) both formulas (868 and 1128 primitive tuples); the §12 decoder equals
+the true divisor set on 20,127 (p,C) pairs (primes <1500); ≤2 primitive triples per class, one per c parity (primes <6000); common entry
+on all 103 doubles (primes <1500).
+Read: (14) proofs in full, §12 both readings, §13 reduction and word-overlap argument (intricate; numerically corroborated).
+Assessment: NULL for forcing. §§11–13 bound multiplicity per label and decode a supplied C; choosing C/q is B2.
