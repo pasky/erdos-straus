@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `b12b9edf0` (§§1–17).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `b41e008f0` (§§1–18).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -27,6 +27,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 14:34 | `36b8d019f828af3fdcd5c40dbe5610901e10b0bf` | §14 coupled-period gap UV/(4C³) ≤ 9/16 or =1 (peak ⟺ 2k | q+1), path rule (19), negative-peak exit = Type II lines c=1 or a=1, c≡2 (4) | **ACCEPT** (§3.5); wording fixed in 4a0f7b337 |
 | 15:08 | `4a0f7b3375de930e98526a1892ce92f24ed07dee` | §15 cut/record arithmetic, record-product bound (20), negative cut graph diameter ≤3, simultaneous interior contact theorem (rel. Burgess–Vinogradov), descent screen (EVIDENCE); §14 wording | **ACCEPT** (§3.6) |
 | 16:01 | `b12b9edf0e1f7121261795871fe940ae6f18f412` | §16 two parabolic traces ±2 on a Hardy pair with H/J/L cusp readings (24)–(26); §17 both traces on one pair ⟺ c=1 Type I/II for p≡1 (8), y/i≤969 (Pell exceptions beyond) | **ACCEPT** (§3.7) |
+| 16:15 | `b41e008f0375fef367a4ebe2154294108ac1817a` | §18 one-index quadratic Hardy score R: at p≡1 (8), H_p(y)=−1, J_y>0 ⇒ R=1 (⟺ I/II with outer pair (1,y)) or R<3/4; R≥1/2 ⇒ explicit ES decode | **ACCEPT** (§3.8) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -52,7 +53,9 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #22 14:41 — the §14 exit is López's Conjecture 1 (prior) with the A-branch restricted to even cofactor (applied in 4a0f7b337).
 * #23–#24 14:45–15:04 — redistribution descent: screens to run; least-element logic (one-step descent ⟺ short word exists).
 * #25 ≈15:12 — pin review 4a0f7b337 (below).
-* #28 — pin review b12b9edf0 (below).
+* #28 ≈16:05 — pin review b12b9edf0 (below).
+* #29 ≈16:14 — pre-pin R-score data (4545 R=1 exactly at its two Type I tuples; squares empty).
+* #30 — pin review b41e008f0 (below); a=1 I∪II union has no prime zero ≤3·10⁶.
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -105,17 +108,19 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `b12b9edf0`) and scope
-**ACCEPT** for §§1–17 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+## 4. Overall verdict (at `b41e008f0`) and scope
+**ACCEPT** for §§1–18 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
 N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
 at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
 submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §§11–15 NULL for forcing (exact T/Φ values at Type II labels,
 two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
 restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
-cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions).
+cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
+score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
 Export suggestions (Assessment): no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
-optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture).
+optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
+and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤3·10⁶ (reviewer sieve; extend at export).
 Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
 corroborated by independent replays).
 
@@ -132,3 +137,10 @@ Replays: author labels/peak/cut/parabolic diff-clean. Independent (`par17.py`, `
 lifts, L and (26) on 2,738 lifts, §17 equivalence on 313,554 pairs (315 hits both sides), 0 failures.
 Read: (21)–(26), parabolic classification, §17 Pell argument and 8-adic exclusion, numerical bound 972. Correct.
 Assessment: NULL for forcing; supplied-pair criterion with c=1 I/II exits.
+
+### 3.8 `b41e008f0`
+Replays: author parabolic/score diff-clean. Independent (`score18.py`, primes ≡1 (8) <2500, y<500, 5,126 cases): R=1 ⟺ (1,y) I/II
+payment with 3-syllable core; no R∈[3/4,1); all 188 half cases decode to valid tuples; all n≥5 cores have R<1/2. `a1sieve.py`: the
+union of the a=1 lines of both types has no prime zero ≤3·10⁶ (validated on the II-only zeros 193, 2521, 66529).
+Read: (28)–(29), decode, K4 parity, n=5 certificate, n≥7 bounds (constants not all re-derived).
+Assessment: NULL for forcing; cleanest exit of the lane (one supplied index with R≥1/2).
