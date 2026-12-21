@@ -1,15 +1,15 @@
 ## §0
 
-Result: **Actual near-supply (§15):** for every fixed prime `p≡1 (8)` and every fixed `δ<1` there are growing mixed pentagons with a unique slot divisible by four but not eight, negative sign, and ratio contact `O(Q^(−δ))` at the phases of §14, except that `t=Q−1` does not have small radical. The same relaxed power/phase test for h=8 has rows at **both actual failures** 131,241. No transfer from this supply; **not ES**.
+Result: **Actual near-supply (§15):** for every fixed prime `p≡1 (8)` and every fixed `δ<1` there are growing mixed pentagons with a unique slot divisible by four but not eight, negative sign, and ratio contact `O(Q^(−δ))` at the phases of §14, except that `t=Q−1` does not have small radical. The same relaxed power/phase test for h=8 has rows at **both actual failures** 131,241. No transfer from this supply; **not ES**. In fact §16 rules out repairing its depths just by smoothing the shift: for a positive-density set of soluble primes and at 59929, the signed §14 test allows **only elementary lifts of ordinary pentagons**.
 Result 1: At a prime failure **every** sequence of p-primitive solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in the chart (§3, no Vojta). The same test applies to a numerator-one mixed pentagon using a 4-specific character.
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
 Result 6: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V). For (V) the statement-to-paper match is unaudited here.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13 and R9 on 3934a7a6e §14 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 and R10 on 2e8530b99 §15 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -712,7 +712,7 @@ Here b is a positive construction parameter. These give exactly the B slot for f
 
     log rad t ∼ η H,       log rad Q ∼ H.                                        (30)
 
-**Control.** At both failures `(h,p)=(8,131),(8,241)` there are actual h=8 rows of (26) with the same parameters, phases, costs and rate, now `R−hp∼hp b/D²`. Thus in either problem any prescribed `0<δ<1` in the Q-scale can be reached by choosing r **fixed first**. This is rate `δ/(r+s)` in P, not a rate uniform in growing r. The h=8 examples refute dropping the radical condition in the general §14 transfer, not the four-only slot statement in isolation. Here r and s need not both be even: the sign and slot in (29) are checked directly.
+**Control.** At both failures `(h,p)=(8,131),(8,241)` there are actual h=8 rows of (26) with the same parameters, phases, costs and rate, now `R−hp∼hp b/D²`. Thus in either problem any prescribed `0<δ<1` in the Q-scale can be reached by choosing r **fixed first**. This is rate `δ/(r+s)` in P, not a rate uniform in growing r. **METHOD-CX (PROVED rel. Dirichlet, CRT, Hensel and §5's F2 check, no (V)):** the h=8 examples refute dropping the radical condition in the general §14 transfer, not the four-only slot statement in isolation. Here r and s need not both be even: the sign and slot in (29) are checked directly.
 
 ### 15.1 The parameters
 
@@ -762,4 +762,62 @@ ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z11
 
 Eight finite examples, `p=17,3361` at h=1 and both F2 controls, `s=3,9`, `N=24,120`, `j=3,7`, `105|t`. Checks include the exact fractions and lcm, coprimalities, sign and five residues in the signed case, and (32). Observed `−log(R−hp)/log Q` for s=9 between 0.9437 and 0.9448. The replay does not test (30) or any infinitary theorem. No square/composite input or restricted-family payment is asserted; in particular 3361 is a test of the auxiliary construction, not a new restricted witness.
 
-**Remaining gap.** The contact and the relevant mod-four slot are simultaneous here, unlike the controls in §8. What fails is a different condition: (30) puts the radical of the additive shift itself precisely on the scale of the real gain. A source at genuinely small radical, or a method distinguishing four at this cost, is missing.
+**Remaining gap.** The contact and the relevant mod-four slot are simultaneous here, unlike the controls in §8. What fails is a different condition: (30) puts the radical of the additive shift itself precisely on the scale of the real gain. A method distinguishing four at this cost is missing. In fact §16 shows why just trying to lower the cost at the depths of (31) is misdirected.
+
+## 16. Which signed contacts can survive the radical test?
+
+**Rigidity theorem (PROVED rel. §14, Capelli's binomial criterion).** Use §14 with **all** its hypotheses including (22). For `ε=0`, D is bounded and necessarily `s≤2r` (even for general F). Thus the pattern `s=2r+1` in §15 cannot enter that transfer, **even at a soluble prime**.
+
+Now restrict to the signed case `p≡1 (8), h=F=1` with a four-slot, either orientation. Call a pair of positive integers `(M,T)` an ordinary negative pivot if
+
+    M|p+T,    T|M+1,    (M/p)=−1.                                                (33)
+
+Call it sparse here if M or `M+1` is a perfect power, meaning `a^j` with `a,j≥2`. If p has **no sparse negative pivot**, every sequence in the signed test eventually consists of the following elementary lifts of **ordinary** four-slot pentagons:
+
+* `s=r`: keep the ordinary B,D and calculate A,E from `AD=C+B`, `EB=1+LD`.
+* `s=2r`: keep the ordinary D,E and calculate B,A from the same equations.
+
+Here ordinary means (26) at `P=p,L=p^ε`, and the assertion is necessity, not that every arbitrary choice of constants works. It holds for every fixed choice of r,s and target, with no uniform onset. The restriction on pivots holds at 59929 and on a set of soluble primes of positive lower relative density among primes (§16.3). This concerns the **signed test**, not the existence or form of general h=4 solutions.
+
+### 16.1 Retaining the polynomial description in every case
+
+Apply the proof of §14 on any contrary subsequence. We may use the polynomial leading-order argument of §14.1 also in the two cases settled directly by §11.3:
+
+* On a curve of pairs with `t=c S^e`, the argument is just §13.3 with constant small base. In particular `ord_p t→0` profinitely permits the p-unit normalization of c.
+* In the product case z is Laurent in `γ Q^j` for fixed γ and a positive integer j by §11.3. Hence k and `LR` are rational functions of Q. Extract polynomial labels in Q by the same Bézout and remainder argument (now fixed coefficients up to finitely many choices). Use `Q=1+Y`, i.e. `e=1`, and the actual `Y=t` tending to zero at p. The same constant-term and leading-coefficient arguments apply.
+
+Thus the alternatives of §§14.2–3 hold on a further subsequence. In particular when `ε=0` D is bounded by (28), and `deg B−deg F=(s−r)e`, while `deg B+deg F≤re` by `hEFB=1+D Q^r`. This gives the first assertion. Throughout the signed case use the normalized variable Y of §14.2, `Q=1+Y^e`. The value at zero is an ordinary positive integral pentagon with its four-slot, by the finite-place argument of §14. The fixed-degree descriptions are on subsequences; we do not need a bound on e.
+
+### 16.2 An obstruction from the norm at zero
+
+Use this observation. Let `G(Z)` be one of `1+M Z^n, Z^n+M` for positive integer M and positive n. If it is irreducible over ℚ and a rational function `V(Y)` with algebraic coefficients has its finite zeros and poles among the roots of `G(1+Y^e)`, with root multiplicities coming from a rational function over ℚ in `S=Y/γ^(1/e)` as in §14.2, then the signed multiplicity of the preimages of each root of G is the same. Indeed in S the projection is `Z=1+γ S^e` with rational γ, so use Galois invariance in S. Suppose V has leading term `λ Y^(a e)`, and `V(0),λ` are nonzero rationals. Taking e-th powers of the products of the roots (use absolute values) gives
+
+    |V(0)/λ| = |G(1)/lead(G)|^(a/n).                                            (34)
+
+In fact the common signed multiplicity is `ae/n`, and a root above θ has e-th power `θ−1`. This argument also allows quotients; it does not assert irreducibility after pulling back by `1+γ S^e`.
+
+In each application below M is a nonsquare modulo p. If G is reducible then **M is a perfect power**: by the binomial criterion, either `−M` or `−1/M` as appropriate is an odd prime power in ℚ (i.e. a power with an odd prime exponent), or the exceptional negative-four-times-a-fourth-power case occurs. The latter would make M a rational square; so would any even-power alternative if possible. For the irreducible case `G=1+M Z^n`, the ratio `(1+M)/M` is not a nontrivial rational power since consecutive positive integers cannot both be powers with the same exponent. Thus (34) forces `n|a`. For `G=Z^n+M` it forces `n|a` unless `M+1` is a perfect power.
+
+Here are the applications; use subscript 0 for the ordinary labels at zero. The signs in (33) follow from §2.2 at that ordinary pentagon, not from an unproved sign rule at odd powers of Q.
+
+* `ε=0`: D is constant. Take `(M,T)=(D,B₀)`; `χ(D)=χ(A₀B₀)=−1` by `A₀D=p+B₀`. Apply (34) to B with `G=1+D Z^r`, `a=s−r` and `λ=p/(Dρ)`. In the absence of a sparse pivot, `r|s−r`, and `0≤s−r≤r`. At zero degree B is constant; at degree re the complementary E is constant.
+* `ε=1`, B constant: take `(M,T)=(B,A₀)`, with `χ(B)=−1`. Apply (34) to A with `G=Z^s+B`, `a=r` and `λ=pρ B`. Thus `s|r`; since `AD=Q^s+B`, this gives `s=r` and D constant.
+* `ε=1`, E constant: take `(M,T)=(E,J₀)`. Indeed `D₀J₀=1+E`, `EB₀=1+pD₀` give `E|p+J₀` and `χ(E)=χ(B₀)=−1`. Apply (34) to `J/D`, `G=1+E Z^s`, `a=2r` and `λ=p²ρ`. Thus `s|2r`. Since `deg D≥0` and `deg D+deg J=se`, we get `s=2r` and D constant.
+
+These are precisely the two elementary rules. Each ordinary pentagon ranges over a finite set: in (33), `M≤2p+1` since for `M>p+1` we have `p+T<2M`, hence `M=p+T` and `T|p+1`. The identified pivot determines the rest by the identities. The subsequence argument proves eventual necessity. ∎
+
+### 16.3 A positive-density screen and a finite example
+
+**PROVED rel. QR, PNT in fixed progressions, reciprocal prime sums in fixed progressions, Brun–Titchmarsh and the divisor bound.** There is positive lower relative density of primes `p≡1 (8)` with ordinary four-slot pentagons but no sparse negative pivot.
+
+Condition first on `p≡1 (8)` and p being a nonzero square at every odd prime `q≤Y`, for a large fixed Y. This has positive relative density for each Y. By QR any negative pivot then has `M>Y`. Under this conditioning, for fixed M the upper relative density of any one unit class modulo M is at most
+
+    4 · 2^ω(M) / φ(M),
+
+by CRT, since we lose at most a factor two at each odd coordinate of M and four at 2. A nonunit class contributes at most finitely many primes for fixed M. There are at most `τ(M+1)` classes to check. The resulting sum over sparse `M>Y` tends to zero as Y grows, by the divisor bound and `O(√X)` perfect powers up to X. To justify passage from a finite union, truncate first at an arbitrarily large fixed Z. For `Z<M≤√X` use Brun–Titchmarsh without conditioning, giving a tail bounded in relative density by a constant depending on Y times `∑_{sparse M>Z} τ(M+1)/φ(M)` (the classes from `T|M+1` are units). For `√X<M≤2X+1` use `X/M+1` per class, giving `O(X^(3/4+o(1)))` by dyadic summation. Send Z to infinity for each fixed Y.
+
+Independently of these initial square conditions, the event `p≡−1 mod q` for at least one prime `Y<q≤Y²`, `q≡3 mod 4`, has conditional density `1−∏(1−1/(q−1))` over this finite set by CRT. It tends to `1−2^(−1/2)>0`. Such a q gives (33) with `M=q,T=1` by reciprocity, hence a four-slot pentagon by §2.2 (in the first orientation use `D=M,B=T,A=(p+T)/M,E=(M+1)/T`). Subtracting the small upper density above proves the assertion. This argument makes no assertion about absence of ordinary solutions; it deliberately includes them.
+
+**Finite check (EVIDENCE, Python integers).** `ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_slots.py` enumerates (33) up to the proved bound and checks perfect powers of both neighbours. At 59929 there are 20 pairs and none sparse; one is `(59,15)`, giving `A=1016,E=4` in the first orientation. At 3361 there are eight pairs including a sparse `(99,5)`. This is a separate screen, not a correction of any F4 data.
+
+**Implication for supply (Assessment).** It is not enough to repair (31)'s additive radical while retaining its depth pattern, or to hope for a universal supply through non-elementary signed deformations at other fixed depths. At the screened primes the only surviving signed rows start with an ordinary pivot. Neither the general h=4 test with unrestricted F, nor other choices of auxiliary denominator outside the hypotheses, are excluded.
