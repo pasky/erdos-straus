@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes have an exact two-state sink for all nonincreasing level-sharing moves (§§11–12); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: PROVED (here by a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
-Scope: Actual level graph of §1 at cost one (§§11–12, rel. z79 clean scales, fixed-AP PNT, Mertens and elementary inputs; no abc or BSD there). Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. §§11–12 review pending.
-Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9,11–12).
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: PROVED (trap rel. classical inputs in Scope; algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
+Scope: Actual level graph of §1 (§§11–13, rel. z79 clean scales, fixed-AP PNT, Brun–Titchmarsh, Mertens and elementary inputs; no abc or BSD there). Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. §§11–13 review pending.
+Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9,11–13).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -528,3 +528,44 @@ $$
  k/(16q)=(n-1)^2/n^2,\qquad 9kq/16=k^2/n^2+k j^2/n.
 $$
 The first implies $n^2\mid16q$, $n=2$ or 4, and odd $k$ forces $n=4,k=9q$. The second then fails. This finishes all four levels, proving §11. ∎
+
+## 13. The trap persists under a growing allowance
+
+**Theorem (PROVED rel. §11 inputs and Brun–Titchmarsh; cross-review pending).** In §11 one can arrange that even if one permits **all** costs $0\le e\le E=\lceil(\log(2X))^{1/100}\rceil$, at arbitrary depths, the launch component contains just
+$$
+ \mathrm{II},\qquad t\in\{q,z\},\qquad G=1,\qquad u=2,\quad v=(p-h t)/8,\qquad h=4e-1,\quad 1\le e\le E\text{ odd}.
+$$
+These really are states, since $q,z,h\equiv3\pmod8$ and $p=qz-16$. All contain both $q,z$. The high third labels in the two cases are
+$$
+ W_h=\frac{(p-hq)^2+16p}{16q},\qquad Z_h=\frac{a_h p+h^2}{q},\qquad a_h=(q-h)^2/16=4J_h^2,\quad J_h=(q-h)/8.
+$$
+Thus the entire component has $2\lceil E/2\rceil$ states and no mark. In particular this is a restriction on the size of a necessary temporary increase, **not** on the length of a loan. Here are the changes in the proof of §§11–12.
+
+**Choice of digits.** Require that neither $q+1$ nor $z+1$ be divisible by the square of any odd prime $\ell\le5E$, and that $h^2\nmid q+a_h$ for the above $h$. To choose $q$, require $q\equiv3\pmod8$ and $q\equiv1$ at every odd prime up to a sufficiently large **fixed** $P_0$, except $2\bmod17$. This ensures the required fixed conditions of §11. Avoid $q\equiv-1\pmod{\ell^2}$ and $q\equiv2h-16\pmod{h^2}$ (the latter is exactly the forbidden divisibility since $q\nmid h$). These are already excluded if $\ell$ or any prime of $h$ is at most $P_0$. For the rest, Brun–Titchmarsh in the fixed progression with each further condition costs at most an absolute constant times $\sum_{n>P_0}1/\varphi(n^2)$ of its fixed-AP PNT count, less than a half for $P_0$ large: the interval has length comparable with $q$, and each new modulus is $\le25E^2=q^{.02+o(1)}$. Choose $Q$ as before but avoiding $Q m\equiv\pm2\pmod q$ for $1\le m<q^{.98}$. This deletes at most $2q^{.98}$ candidates in the interval of length $q$, harmless by fixed-AP PNT. For $z+1$, exclude $p\equiv-q-16\pmod{\ell^2}$ when choosing the small digits. At least $\ell-1$ lifts of each allowed first digit survive. Enlarge $F$ accordingly ($\log F$ increases by $O(E)$). Thus the compatibility cost $B(r)$ of §11.2 still applies even when $\ell^2\mid r$, by increasing $C_0$ by an absolute factor.
+
+**Shifted budgets.** For $1\le e\le E$ take $d=qe$ in the primary cases, $d=e$ in secondary I. The latter congruence now reads $uv+e\equiv-pu^2\pmod q$ with $u$ a unit. The same bounded-class assertions hold since $e<q$. The sieve for $G>1$ is unchanged: $d$ has no band prime factor; the extra roots use $Ge$ in place of $G$ and cannot coincide over $\mathbb Q$ with a forbidden root. The high-tail bound is $L^{-I(1.4)+o(1)}$, $I(x)=1-x+x\log x$, $I(1.4)>.07$, and the weighted bound after removing the weight is $L^{-.10+o(1)}$ or smaller. Summing over $E$ remains harmless.
+
+At $G=1$ only primary II needs checking. For $e>1$ repeat the large-$T$ tilt with $G=1$ (the extra root $q(4e-1)$ is distinct). The smaller factor $r$ must be $\pm2\pmod q$; $r=2$ is precisely the stated family and occurs just at odd $e$. For $r>2$ the harmonic bound replacing the restriction on $G$ is
+$$
+ \sum_{2<r\le2\sqrt X,\ r\equiv\pm2\ (q)}\frac{B(r)\lambda^{\omega_0(r)}}r
+ \le q^{-.99} L^{.99\lambda+.01+o(1)}.
+$$
+Indeed if $Q\mid r$ first remove **one** $Q$, paying its factor in $B(r)$ by $1/Q$; $q$ never divides $r$. In either case the remaining argument is $\ge q^{.98}$ in a prescribed class. The harmonic sum in that class with weight $\lambda^{\omega_0}$ alone is $\le q^{-1}L^{\lambda+o(1)}$ as in §4: below $q^3$ use $O(q^{-.98}+q^{-1}\log q)$, above use the band with cutoff $\min(R_0,Y^{1/J^2})$ on the dyadic block of scale $Y$, omitting $Q$. The unrestricted harmonic sum of $C_0^{100\omega((r,F))}$ is $\le L^{1+o(1)}$ by Euler products. Hölder gives the display. The extra cost relative to §11.2 is $L^{.013+o(1)}$, still leaving a saving after summing over $E$. Cost one was already treated using $V$.
+
+**Secondary II at $q$.** For $e>0$ write $Gu^2=4+nq$. If $n=0$, $G=1,u=2$ as required. Otherwise the identity of §11.2 gives $w=u-4nj\ge1$ and
+$$
+ n[4G(e-jw)-1]=G w^2-4.
+$$
+If $e\le jw$, this forces bounded $G,w,n$ and $jw\le e+O(1)$, impossible by $q+1=4G(ju+e)$. Otherwise $jw<e$, $n\le w^2$, hence $ju+e=O(E^2)$, $G\gg q/E^2$. Reducing modulo $G$ forces $n=4$. Thus $w=4d$, $e=d^2+4jd$, $ju+e=(4j+d)^2$, a forbidden odd square factor of $q+1$ ($4j+d\le5E$, necessarily odd).
+
+**Affine levels.** In §12 replace $(a_0,9)$ by $(a_{h_0},h_0^2)$ for any one of the source labels $Z_{h_0}$, keeping $(1,16)$ for $z$. All the small coefficients, including the candidate $e$, cost only $X^{o(1)}$. Primary II still requires $L_u=q$. For secondary II take $h=4Ge-1$ as there; in (9) replace the large-$j$ cutoff $2a$ by $2a(E+1)$. For small $G$ the equality $a h^2=4Gb j^2$ forces $G=1$ since $a,b$ are squares. At $z$ it has no solution by parity. At $Z_{h_0}$ it gives $|h| J_{h_0}=h_0 j$. Since $(h_0,J_{h_0})=1$, $J_{h_0}\mid j$. But $S$ is both $h_0\bmod4J_{h_0}$ and $h\bmod4j$, forcing $h=h_0$, as desired. In the middle-$G$ equation the right side still cannot vanish at positive $e$. At large $G$ we get $a=1$, $u(u-16j)=16e$ as before. For $e>0$ put $u=4d$ to get $ju+e=d^2$, $5\le d\le e$. This contradicts the square exclusion on $z+1$.
+
+In secondary I the equation $Bt=q+a$ is still impossible, now by the choice of $q$ at $e=0$ on $Z_{h_0}$ and by $G\ge q$ at all positive $e$. In the middle range the only change in counting is that $4aG e^2=b j u-e b-a j^2$ at $e>0$. Primary I is unchanged, with $B=b+4aGe$ and the same exclusion $4aG e=1+a q-b$ in the large-$j$ case. Thus all the exceptional counts of §12 are still $O(X^{3/4+o(1)})$ in total.
+
+**Quadratic levels.** In the II coefficient comparison for $W_{h_0}$ the identities now require $h t=h_0 q$ (negative sign impossible by the linear coefficient), $Gu^2=4$, yielding exactly the asserted state. Primary I and small-$G$ secondary I use the same leading terms. At large $G$ in secondary I, we now have $n=ju+e\ll q E$ since $G e\gg p/q$. Comparison gives
+$$
+ k/(16q)=(n-e)^2/n^2,\qquad k h_0^2 q/16=k^2 e^2/n^2+k j^2/n.
+$$
+The reduced denominator of $(n-e)/n$ is 4 by oddness of $k$ and $q$ prime. Its numerator is 1 or 3. Thus $16 k e^2/(qn^2)=9$, whereas $0<16j^2/(qn)\le16n/q=o(1)$ since $n\le4e$ by the same fractions. This contradicts integrality of $h_0^2$, completing the proof. ∎
+
+**Scope.** The forced prime $Q$ gives ES but does not permit a level-sharing walk under this bound. This rules out even a fixed amount of temporary overspending in §1 (and the indicated growing amount), not a rank charging only the row minimum while allowing arbitrary other lifts to define incidence. Neither this nor §10 tests unrestricted changes of all levels.
