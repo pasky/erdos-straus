@@ -6,9 +6,8 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through the last clean author pin `4a0f7b337` (§§1–15).** The author session has been blocked
-by repeated provider errors (`Request blocked`, D/incident-WINDSEMI, 14:21–15:28 UTC); no `.done` yet. An uncommitted §16
-(Hardy/HPARITY parabolic bridge, .live 15:16) exists only in the author worktree and is NOT reviewed beyond #26.
+**Status: LIVE — coverage complete through author pin `b12b9edf0` (§§1–17).** (Author had provider blocks 14:21–15:28 UTC,
+D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
 * `wl.py`: free-word decomposition in Γ(2)=⟨A=L²,B=R⁻²⟩, Rademacher Φ (product law checked on 2000 random pairs), ν via EISEN (5).
@@ -27,6 +26,7 @@ by repeated provider errors (`Request blocked`, D/incident-WINDSEMI, 14:21–15:
 | 14:15 | `87f5ba29f2c63dca72a010021843aa9b6a3d7da1` | §11 T_p and Φ at Type II labels, (14); §12 two-candidate divisor decoder per C; §13 ≤2 primitive Type II triples per inverse class [a/b], one per c parity, common integer entry | **ACCEPT** (§3.4) |
 | 14:34 | `36b8d019f828af3fdcd5c40dbe5610901e10b0bf` | §14 coupled-period gap UV/(4C³) ≤ 9/16 or =1 (peak ⟺ 2k | q+1), path rule (19), negative-peak exit = Type II lines c=1 or a=1, c≡2 (4) | **ACCEPT** (§3.5); wording fixed in 4a0f7b337 |
 | 15:08 | `4a0f7b3375de930e98526a1892ce92f24ed07dee` | §15 cut/record arithmetic, record-product bound (20), negative cut graph diameter ≤3, simultaneous interior contact theorem (rel. Burgess–Vinogradov), descent screen (EVIDENCE); §14 wording | **ACCEPT** (§3.6) |
+| 16:01 | `b12b9edf0e1f7121261795871fe940ae6f18f412` | §16 two parabolic traces ±2 on a Hardy pair with H/J/L cusp readings (24)–(26); §17 both traces on one pair ⟺ c=1 Type I/II for p≡1 (8), y/i≤969 (Pell exceptions beyond) | **ACCEPT** (§3.7) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -52,7 +52,8 @@ by repeated provider errors (`Request blocked`, D/incident-WINDSEMI, 14:21–15:
 * #22 14:41 — the §14 exit is López's Conjecture 1 (prior) with the A-branch restricted to even cofactor (applied in 4a0f7b337).
 * #23–#24 14:45–15:04 — redistribution descent: screens to run; least-element logic (one-step descent ⟺ short word exists).
 * #25 ≈15:12 — pin review 4a0f7b337 (below).
-* #26 ≈15:30 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
+* #28 — pin review b12b9edf0 (below).
+* #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -104,14 +105,15 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `4a0f7b337`) and scope
-**ACCEPT** for §§1–15 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+## 4. Overall verdict (at `b12b9edf0`) and scope
+**ACCEPT** for §§1–17 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
 N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
 at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
 submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §§11–15 NULL for forcing (exact T/Φ values at Type II labels,
 two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
-restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov).
+restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
+cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions).
 Export suggestions (Assessment): no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture).
 Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
@@ -123,4 +125,10 @@ corroborated by independent replays).
 * KEEP (author): §15 redistribution abundance at negative anchors — conditional on short words existing.
 * RETIRED (author): raw Hardy transfer on extracted indices (241 counterexample); optimistic reading of one-step descent data
   (least-element logic, #24); geometric 8/10→6 deletion keeping directions (§§8–10); Fricke-symmetric amplification (forces square D, fails 3361).
-* UNPINNED: §16 parabolic Hardy/HPARITY bridge (N=MB^{−r}, trace 2+4δ, δ=0 ⟺ HPARITY form; cusp readings of H,J,F*). Reviewer replays #26–#27: δ integral, δ=0 decodes to HPARITY form, H/J readings hold for a suitable (non-unique) (T,U); F* and δ=−1 claims unreplayed.
+* PINNED since (b12b9edf0): §16–17 parabolic Hardy/HPARITY bridge (reviewed #28).
+
+### 3.7 `b12b9edf0`
+Replays: author labels/peak/cut/parabolic diff-clean. Independent (`par17.py`, `parL.py`): (24)/(25) H,J readings on all 3,215 parabolic
+lifts, L and (26) on 2,738 lifts, §17 equivalence on 313,554 pairs (315 hits both sides), 0 failures.
+Read: (21)–(26), parabolic classification, §17 Pell argument and 8-adic exclusion, numerical bound 972. Correct.
+Assessment: NULL for forcing; supplied-pair criterion with c=1 I/II exits.
