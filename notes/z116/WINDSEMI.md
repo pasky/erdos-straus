@@ -3,10 +3,10 @@
 ## 0. Status
 
 Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
-Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
+Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
 Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–17; structural results in §§11–17)
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–18; structural results in §§11–18)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -556,4 +556,70 @@ This contradicts `1<y/i≤969`. ∎
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_parabolic.py | diff -u data/z116/windsemi/parabolic.txt -
+```
+
+## 18. A one-index quadratic Hardy exit for either type (PROVED; small coefficient check)
+
+**Theorem.** Let p be prime 1 mod 8. At any positive y prime to p put
+
+    x=(4y)⁻¹ mod p in [1,p),    F=x+pJ_x(p),    E=(4yF−p²−1)/p,
+    j=J_y(p),                  R=j(E+2y−j)/(y+1)².
+
+Require `H_p(y)=−1, j>0`. Then:
+
+1. `R=1` or `R<3/4`. The peak is exactly the union of I and II in (2) with outer pair `1,y`. This includes the López Type A line. It is not the family of §14: (★) fixes c=1 on the II side instead of fixing an outer argument.
+2. **`R≥1/2` suffices for ES**, with the explicit decode below even when the peak is missed.
+
+These are conditions on a supplied index; in particular this is **not** a lower bound on max R. The score arises by using both inverse Hardy values in the parabolic equations: the W of (26) at `(1,y)` is `E+2y` (the E at 1 is 2). At a marked pair `1,y` the two lifts are `j` and `(1+y)²/j`. An analogous separable test at arbitrary i,y has false positives: e.g. at `p=193, (i,y)=(5,18)` the sums H,J are 0,1 and `W=23²+1`, but neither `4iy | p+23` nor `4iy | 23p+1` holds. The proof here uses that the first index is one.
+
+**Core.** Use (5) and §7 to normalize the bridge by
+
+    Z=W_y B^{J_x(p)}=[[p,−2F],[2y,−p−E]],
+    α(Z)=−1−j,        β(Z)=−1,         Ω(Z)=−3.
+
+Remove any outer B powers, leaving a core word that starts and ends with A powers. All of `H_p(y),j,E` are unchanged by `p→p+4y`: the first two by (5), the last since the raw bridge then changes by left and right B powers, whereas the normalized Z has specified β, so changes by B-conjugation. Indeed two integral Γ(2) lifts with identical first column differ by a right B power. The E at 1 follows in the same way directly from the core A and β=1 there.
+
+For clarity, let n denote the odd number of syllables of the core, with exponents `−z₁,…,−z_n`. Its bottom-left entry has absolute value `K(2z₁,…,2z_n)=2y`, where here K denotes the **absolute** negative continuant (diagonal these digits, adjacent entries 1); the absolute values of its two diagonals are the continuants omitting one end each. These assertions follow by multiplying successive shear powers, or the two-term determinant recurrence. All digits have magnitude ≥2, so the absolute continuants grow strictly upon adjoining a digit. In the product law for Ω, when appending `B^b A^a` to any prefix ending at an A power, the sign of the lower left changes by the factor `−sgn(ab)` by the same dominance. The increment is `sgn(a)+sgn(b)`. Thus Ω is the sum of exponent signs of the core and
+
+    Σ sgn(z_l)=3,      j=Σ_{odd l} z_l−1,       v=Σ_{even l} z_l,
+    E=4y(v−1)−tr(core).                                              (28)
+
+The last identity uses that the outer B exponents sum to `v−1`. In particular n≥3.
+
+**Three syllables and decode.** Write `(z₁,z₂,z₃)=(u,v,w)`, all positive. Then
+
+    y=4uvw−u−w,   p=4ty−(4vw−1),   j=u+w−1,
+    1−R=16v²uw(u−1)(w−1)/(y+1)²,                                    (29)
+
+by (28), where the left B exponent is `−t` and t is positive since `p>0`. Thus `R=1` iff u or w is 1. For w=1 take II with `c=u,D=t`; for u=1 take I with `c=w,D=t(4v−1)−v`. Conversely at a solution on `(1,y)`, `e=(1+y)/c≡3 mod 4`; take `v=(e+1)/4`. In II use `(t,u,w)=(D,c,1)`. In I use `(t,u,w)=((D+v)/e,1,c)`, integral since `4Dy=pe+1` and `y≡−1 mod e`. The resulting word `B^(−t) A^(−u) B^(−v) A^(−w)` has first column `(p,2y)`; uniqueness up to a right B power gives this core and both Hardy conditions.
+
+If u,w≥2 then `R<(u+w−1)/(uw)≤3/4` by (29). For `R≥1/2` one of u,w is 2 or both are 3. Either `w|tu` or `u|w(t+v)` holds: when a digit is 2 use `tu+w(t+v)` even, by `p≡1 (8)`. This is the K4 of `MINWIND` §2 in order `(t,u,v,w)`. Explicitly, in the first case take `(N,e,k)=(ty,4vw−1,w)` for II. In the second take `(N,e,k)=(y(4tuv−t−v),4uv−1,u)` for I. Set `g=gcd(y,k)`, `a=y/g,b=k/g,c=(a+b)/e,D=N/(ab)`. Indeed `e|y+k`, `(e,k)=1`, and `k|g²(N/y)` by the indicated divisibility, using `y≡−u mod w` and `y≡−w mod u`. These give (2) by substitution. This is a sufficient extraction in the stated cases, not a transfer from every K4.
+
+**Exclusion of longer cores.** We show `R<1/2` for every n≥5. For n=5 one exponent is positive. For each of its five locations write `|z_l|=1+x_l`. The polynomial
+
+    (y+1)²−2j(E+2y−j)
+
+with entries from (28) has strictly positive coefficients in the x's: minimum coefficients `7,128,87,128,7` respectively. This small integer check uses `small_checks()` below: the degree in each variable is at most two since the matrices are multiaffine, and j and v use disjoint variables. Interpolate on `{0,1,2}` in each coordinate. In evaluating the polynomial use half the actual lower left for y (the leading continuant sign is fixed, positive for all five patterns).
+
+For n≥7, `|tr(core)|<4y` by the continuant bound. Thus it suffices to show `y≥(8v+4)j`. Write `σ_l=sgn z_l`. Let `j₀,v₀` be the values of j,v with all magnitudes one, so `j₀+v₀=2`. For an upper bound on the product discard the excesses of the negative z's (we may suppose `8v+4>0`, and j is positive). This leaves a polynomial with constant `(8v₀+4)j₀`, linear coefficients `8v₀+4` at odd positions, `8j₀` at even positions, and mixed coefficients 8 between opposite parities, only at `σ_l=1`.
+
+The absolute continuant for `2y` has nonnegative coefficients in all excesses. The determinant recurrence after taking absolute values subtracts the preceding shorter term for equal adjacent signs and adds it at a switch. This follows by dominance, the sign being the product of digit signs. For explicit coefficient bounds, a subword of length h at unit magnitudes has absolute continuant at least
+
+    h+1 + 2Σ l(h−l),
+
+summing over sign switches after position l **within** that subword. Indeed at a switch the first difference of successive absolute continuants increases by twice the value two lengths earlier (at least l); otherwise it stays constant. A coefficient of a product of b distinct excesses in `2y` is `2^b` times the product of the absolute continuants in the complementary intervals at zero excess: expand the determinant on these diagonal positions and use the sign rule. Thus the mixed coefficient in y for indices `l<k` is at least `2l(k−l)(n−k+1)≥2(n−1)`, enough. The constant and linear comparisons for n=7,9 are checked directly by `small_checks()` over 21 and 84 sign patterns.
+
+For n≥11 the constant of y is at least `(3n−1)/2` from one sign switch, while `(8v₀+4)j₀≤12`. The linear coefficient at position l is at least `l(n−l+1)` and may be increased by the switch bounds in the two subwords. Use the alternating sum `Σ(−1)^{l−1}σ_l=3−2v₀=2j₀−1`.
+
+* At an even l with `σ_l=1`, if the two subwords are both constant then `2j₀−1≤1` (two odd subwords and a contribution −1). Otherwise one odd subword of length h≥3 has a switch, giving at least a factor `1+2(h−1)/(h+1)≥2` above the basic bound. Thus the coefficient is at least `4(n−1)≥8j₀` in this latter case.
+* At an odd interior l with `σ_l=1`, the basic bound is `3(n−2)` or more. It suffices if `v₀≤2`. Otherwise the remaining alternating sum `2−2v₀` has magnitude ≥4, so some even subword has a switch. This gains a factor at least `5/3`, giving `5(n−2)≥4n≥8v₀+4`.
+* At an endpoint with `σ_l=1`, the remaining subword is not constant since the total sign sum is 3. Its coefficient bound `n+2(n−2)` suffices if `v₀≤2`. Otherwise its alternating sum has magnitude at least four, requiring ≥3 switches, hence the bound `n+6(n−2)≥4n`.
+
+This completes the comparison and the proof. ∎
+
+**Checks and remaining target (EVIDENCE).** Single exact engine compares the peak with all unit classes for `2≤y≤200`, and checks the decoders for every score ≥1/2 in the panel windows in `score.txt` (`y<min(p,650)`, `y<300` at 4545). All hard and (★) controls have a peak, as do the three López Type A zeros 193,2521,66529 (`STATUS.md` §1F) on the I side; 105 and the square controls have none, 4545 has the I hit at 41. E.g. 241 pays 4 with `y=21`; the mod-8 use of the K4 identity above does not supply the extra even multiplier for 8. At 9601 even the subpeak `y=115` pays at `(115,3,2,7)` II. **Open:** force a single score ≥1/2 at the prescribed prime, or extract an exit without attaining this threshold. The gap is pointwise and does not give the needed lower bound.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_score.py | diff -u data/z116/windsemi/score.txt -
 ```
