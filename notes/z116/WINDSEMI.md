@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: Any projective six-ray extraction from a product of based θ returns already occurs in a bounded-length subproduct; on a progression in 1 mod 840 a supplied submonoid with windings 2 and 3 defeats every such extraction, even after reversal and Fricke.
+Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
 Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §10 also finite integer test); EVIDENCE (examples).
-Scope: Extraction means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL (§§1–7)
+Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–13; structural result in §§11–13)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -247,7 +247,7 @@ Indeed expand C,D relative to A,B and use the known images of the first three po
 
 ## 10. A supplied positive submonoid that never extracts (PROVED rel. §§1,8–9, finite test below and Dirichlet)
 
-**Theorem.** There exists a reduced progression contained in `1 mod 840` such that for every sufficiently large prime p in it there are two paired-positive based θ returns of windings **2 and 3** from which **no** product, even adjoining reversal and Fricke, admits a projective six-ray extraction. The winding semigroup of this supplied submonoid consists of every integer ≥2. In particular unbounded trace, arbitrary powers, the entire conductor-one-gap winding law and the option to pay by either ET type do not force a successful extraction of this kind. This is a scoped barrier, not a prime zero: other generators can be available, and in fact we can keep a known solution on the progression by another congruence.
+**Theorem.** There exists a reduced progression contained in `1 mod 840` such that for every sufficiently large prime p in it there are two paired-positive based θ returns of windings **2 and 3** from which **no** product, even adjoining reversal and Fricke, admits a projective six-ray extraction. No onset is evaluated (the finite rational-function argument is in principle effective). The winding semigroup of this supplied submonoid consists of every integer ≥2. In particular unbounded trace, arbitrary powers, the entire conductor-one-gap winding law and the option to pay by either ET type do not force a successful extraction of this kind. This is a scoped barrier, not a prime zero: other generators can be available, and in fact we can keep a known solution on the progression by another congruence.
 
 Take `p₀=3361` and the positive lifts and f words
 
@@ -279,4 +279,108 @@ and each reversal is `L^{Tb/q} [[q,b],[0,1/q]]`. After merging adjacent factors 
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_shells.py | diff -u data/z116/windsemi/shells.txt -
+```
+
+## 11. Two period readings of a Type II label (PROVED)
+
+**A different attempt at forcing.** Following the inverse classes in HPARITY's z116 live work, use `[x]={x,x⁻¹}` in the prime field. The character is only a sign. We now use the actual integer lift of §5 to identify the whole payment at one label, without having to search the divisors of the level, then use a noncommuting word to show that lifting the inverse representative cannot introduce a third payment. No priority claim; compare MINWIND §7's uniqueness for a **different** invariant (the trace sum of denominators divided by p).
+
+Use the primitive representation of (2) II with `gcd(a,b)=1`. Identify `(a,b)` with `(b,a)` when counting triples. This gives exactly one parametrization per unordered Type II triple: the two p-divisible denominators in §1 have ratio a/b, and the remaining denominator `Dab` and either of those denominators then fix D and c. Indeed `a,b<p` by `p≥4ab−a−b`, so `p∤ab`, and `p∤D` by the same size bound (if `D≥p` then `4Dab−a−b>p`). If given a nonprimitive tuple, its gcd g divides c by (2); divide a,b,c by g and multiply D by `g²`, keeping the denominators. The following claims concern the primitive parity of c, **not** that of its multiples.
+
+Put
+
+    e=(a+b)/c,    q=4Dac−1,    r=4Dbc−1,    m=4Da².
+
+Then `p=e q−m`, `q b=p c+a`, `r a=p c+b`, `qr=1+4p D c²`. Thus the label of the triple is `[a/b]=[q]`. We can choose `a<b` (e≥3 excludes equality in the primitive form); then `q<p` since `4Da(b−a)>e` implies `m<p` and `q=(p+m)/e`. Moreover `⌊r/p⌋=⌊c/a⌋` since `b<p`.
+
+For a unit x define the integer lift, with least positive residues,
+
+    4T_p(x) = Σ_{1≤j<p} (−1)^{j+(xj mod p)}.
+
+By K reciprocity in §5 this is `−K(2i,p)=2H_p(i)−2` if `2i≡x`; H is odd. It is invariant under inversion and changes sign under negation. At `p≡1 (8)` its parity detects the quadratic character: T odd iff x is a nonresidue. Thus the mere condition **positive odd T** holds at exactly `(p−1)/4` residues, not at just the Type II labels.
+
+**Theorem.** With the primitive data above, in either orientation, and Φ as in §5,
+
+    4T_p(q)+3 = e + 4D·[c even],
+    9−Φ([[q,4D c²],[p,r]]) = e + 4D.                               (14)
+
+Both formulas also apply to any integer `p≡1 mod 4`, `p>1`, with primitive data of (2) II. In particular T is strictly positive on all Type II labels at primes 1 mod 8: e≥3, and when c is odd, ab even implies `e≡7 (8)`. **Not a Type I rule**: at 73 the I tuple `(2,21,1,10)` has `4T_p(a/b)=−4` by direct summation.
+
+**Proof.** Since q is odd and prime to p, the parity in the sum is that of `⌊q j/p⌋`. Counting thresholds gives
+
+    4T_p(q)=p−1+2Σ_{h=1}^{q−1}(−1)^{h−1}⌊ph/q⌋
+            =e−m−1+2Σ_{h=1}^{q−1}(−1)^h⌊mh/q⌋
+            =e−2−Σ_{k=1}^{m−1}(−1)^{⌊qk/m⌋}.
+
+In the second line use `p=eq−m`, with `(m,q)=1`; in the last, summing from `h=⌊qk/m⌋+1` through the even endpoint `q−1` gives 1 exactly when that floor is odd. Now `q/m=c/a−1/m`. Write `k=ah+j`, `0≤j<a`, `0≤h<4Da`, and `s=cj mod a`. The floor is
+
+    ch+⌊cj/a⌋−[h≥4Ds]
+
+for k positive. Include the term −1 this rule would give at k zero. For odd c each h-sum vanishes, as both the switch and endpoint lengths are even. For even c, a is odd, and `⌊cj/a⌋≡s (2)`. Summing the h-rows gives `Σ_{0≤s<a}(−1)^s(8Ds−4Da)=−4D` by `(a,c)=1`. Remove the spurious −1. This proves the first formula.
+
+For the second, writing `L=[[1,0],[1,1]]`, `R=[[1,1],[0,1]]` (from here R denotes the shear), the matrix is
+
+    L^e Π,       Π = −I + 4D (c,−a)ᵀ (a,c).
+
+Projectively Π is conjugate to `R^(−4D)` by any integral unimodular matrix with first column `(c,−a)ᵀ`. Thus the limit of `Φ(Π^j)/j` is `−4D` by bounded defect. All positive powers of `−Π` have positive lower left, so the Φ product law gives `Φ(Π)=3−4D` (Φ is projective). Since `Φ(L^e)=3−e` and the product correction using Π is +3, this gives (14). ∎
+
+## 12. Two candidates, no divisor search (PROVED)
+
+For `q=4C−1`, `1<q<p`, `(p,q)=1`, write `r₀` for the inverse of q in `[1,p)` and `t₀=(qr₀−1)/p`. Define
+
+    S=4T_p(q)+3,           K₀=9−Φ([[q,t₀],[p,r₀]])−S,
+    U=(qS−p)/4,            V=(t₀+q K₀)/4.                            (15)
+
+Then **all positive divisors** `u|C²` with `4u≡−p mod q` are given by the following two tests:
+
+* Include U if it is positive integral and divides `C²`.
+* Include `C²/V` if V is positive integral and divides `C²`.
+
+These can be evaluated by Euclidean algorithms and two exact divisions. They make no primality or factorization demand on C. They do not say how to choose q.
+
+Indeed write any such divisor uniquely as `u=D a²`, `C=D a c`, `(a,c)=1`, by reducing `u/C=a/c`. Then `b=(pc+a)/q` is integral since `4u c=(q+1)a`. We have `q b=p c+a` and hence a tuple of II shape. At primes `(a,b)=1` by this equation, `(a,c)=1` and `a<p`. Even for composite p the two calculations of (14) only need `(a,c)=1`, as is clear from their proofs. For odd c, (14) gives `U=u`. For even c write `r=r₀+v p`. The matrix in (14) is `[[q,t₀],[p,r₀]]R^v`, whence `K₀=v` and `V=D c²=C²/u`. Conversely U has the correct congruence by definition, and `4pV≡−1 mod q` gives the correct congruence for `C²/V` since `4C≡1`. The q search covers all Type II by §11. Equivalently for the second test one can take the U reading with any level `n>q`, `n≡1 mod 4`, `np≡1 mod q`: the divisor variables exchange and at least one of a,c is odd.
+
+In particular **at most two divisors of C² can occupy any single residue modulo `4C−1`**, one per c parity. A nonunit residue is empty, and for a unit residue choose a positive level p in the required class mod q and 1 mod 4. Both parity readings in (14) are valid for that choice. This also shows precisely when collisions occur. Suppose there are two; use `(D,a,c)` for the odd-c one and E for the multiplier of the other. The odd-c divisor is larger by `qE` by (14). On the odd-c lift `K₀=4D+v`, so `V=D c²+qD` and the smaller divisor is `C²/V`. Thus
+
+    E = D a²/(c²+q),           D a²−4DE a c−E c² = −E.                 (16)
+
+Conversely if (16) holds with c odd and D,E,a,c positive, `(a,c)=1`, then `D a²` and `E c²` are distinct divisors of `C²` congruent mod q: `C²/(E c²)=D(c²+q)`. All such pairs arise from `(a,c)=(0,1)` by iterating
+
+    (a,c) ← (a,c+4Da),    then    (a,c) ← (a+4Ec,c).
+
+That is, from a reduced pair `(x,y)` the predecessor is `c=y+4Dx`, `a=x+4Ec`. In particular start with `c=1, a=4E`. To verify descent put `x=a−4Ec`; then `D a x=E(c²−1)`, so `0≤x<c`, and `y=c−4Dx` satisfies `E c y=D x²+E`, hence `0<y≤c`. The pair `(x,y)` satisfies the same equation, with smaller first coordinate; the zero first coordinate forces y=1. The inverse operations preserve gcd and odd c.
+
+## 13. No third payment from the inverse representative (PROVED)
+
+**Theorem.** At every prime `p≡1 mod 4`, for each inverse class `[x]` there are at most two unordered Type II triples with that label, one per **primitive** c parity. In the case of two, their integer pairs `q,r` of §11 have a common entry and their data at that entry are given by (16). For example at 41 the primitive tuples `(1,11,4,1)` and `(3,4,1,1)` share the actual entry 15. Nonprimitive copies `(ga,gb,gc,D/g²)` for `g²|D` do not give new triples.
+
+It suffices to rule out two triples whose smaller entries `q₁,q₂` are distinct and whose larger entries are both ≥p. Otherwise either they share the same small entry, or one unwrapped pair contains both residues themselves. Since all small entries are <p, the shared entry is then available for §12. In particular a pairwise-sharing family must have a common entry: the pairs join the two residue classes, so cannot form a triangle (a singleton class has just one possible small entry).
+
+Suppose we have two such wrapped triples. Then `r_i=q_{3−i}+v_i p`, `v_i=⌊c_i/a_i⌋` positive multiples of 4. Suppress i and put `s=c−va`, `0≤s<a`. Write `P=[[q,t₀],[p,r₀]]`. The two P words are reversals of one another: reversing a nonnegative unimodular word in L,R interchanges its diagonal entries. Let τ exchange L,R, so transposition is reversal followed by τ.
+
+**Word formula.** For `s>0` let U₀ be the unique nonnegative unimodular word carrying `(1,1)` to `(s,a)` (subtractive Euclid), and put `W=τ(U₀)`. Then
+
+    P = Z W R L^{4D−1} R Wᵀ,       Z = L^{e−1} R L^{v−1}.             (17)
+
+If `s=0`, then `a=1` and `P=L^{e−1} R L^{v−2} R L^{4D−1}`. To see the formulas put `J=diag(1,−1)`, `F=[[0,1],[1,0]]`. For V carrying `(1,1)` to `(c,a)`,
+
+    J Π F = [[4Dc²,4Dac−1],[4Dac+1,4Da²]] = V L R^{4D−1} L Vᵀ
+
+by multiplication (the skew part is preserved by determinant one). Here `V=R^v U₀` if s is positive, `R^{v−1}` otherwise. Now `P=L^e Π R^{−v}`, `L J R^v=R L^{v−1} F` and `F U₀ F=τ(U₀)`, proving (17) and its boundary case.
+
+By (14), `k=e+v+4D=9−Φ(P)` is common to both orientations (use the nonnegative word law `Φ=#R−#L+3`). The length is `k−2` at `s=0` and `k+2|W|` otherwise. Thus the boundary case would occur on both sides, impossible since the first and reversed final L runs have respective lengths 2 and 3 modulo 4. Otherwise `m=|W₁|=|W₂|`.
+
+In the common word `P₁=reverse(P₂)`, its prefix of length m is `τ(W₂)` and likewise with indices exchanged. Thus `W₂` is the length m prefix of `(τ(Z₁) Z₂)^∞` and similarly `W₁` of `(τ(Z₂) Z₁)^∞`, by successive substitution. In particular `Z₁ W₁` begins the periodic word `(Z₁ τ(Z₂))^∞`. Remove the first and last m letters of the common word. What remains satisfies
+
+    A₁ R L^{4D₁−1} R = R L^{4D₂−1} R reverse(A₂),
+
+where `A_i` is the length `|Z_i|` segment starting at offset m (zero-based) of `(Z_i τ(Z_{3−i}))^∞`. The two displayed central blocks cannot overlap. Any overlap of more than one letter is impossible since their only R letters are their ends (and both outside pieces are nonempty). An overlap of one would put the second R of the initial block at position `|Z₁|≡2 mod 4`, whereas it is at `4D₂≡0 mod 4`.
+
+Thus the initial `R L^{4D₂−1} R` occurs inside the first periodic word beginning at m. The three possible nonzero L-run lengths in a period are `e₁−1, v₁−1, 1`; only `v₁−1` is 3 mod 4. So `v₁=4D₂` and m is congruent to `e₁−1` modulo the period. Similarly `v₂=4D₁` and `e₂=e₁=e` by equality of k. We obtain `U₀` of the first word as `(Z₂ τ(Z₁))^j L^{e−1}` for some nonnegative j. Acting on `(1,1)` modulo e the last factor gives `(1,0)`, and `τ(Z₁)` sends that to `(0,1)` while `Z₂` sends it back. Hence `e|a₁`, contradicting `(a₁,b₁)=1` and `e|a₁+b₁`. ∎
+
+**Replay (EVIDENCE).** Single lane engine, all residue classes for `C≤200` (2,542 singletons, 207 doubles), full label comparisons against EISEN's primitive tuples at the indicated small controls, one witness per remaining (★) zero. These results restrict a **supplied** label: no means of selecting a paying one from all x has been proved. A direct obstruction test at the label now has two scalar divisor candidates, not an unrestricted family of lifts. It still needs an exact divisor of `C²` at a moving C (B2).
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_labels.py | diff -u data/z116/windsemi/labels.txt -
 ```
