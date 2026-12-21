@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 00:30 UTC).
+**Status: LIVE** (last update 00:48 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -37,6 +37,10 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #8 00:25 — pin-3 review; rigidity replayed at 67 primes <800 (0 violations), composite violations common; **4545 satisfies rigidity**
   (8 classes, each one reduced packet, all r>1), so rigidity is not the missing prime-only input.
 * #9 00:29 — pin-4 review; claims 1–2 exhaustive at 80 primes <1000, 0 violations; 1209542881 example exact; no supply mechanism.
+* #10 00:32 — [RMINWIND] (6) is representation of p by Q=[−D,4gCD,−4C], disc 16L(N−1): (5) is a class-group condition, Type II is the
+  r=1 (one-variable quadratic value) representative — the B2 shape; §6 uniqueness = ≤2 representation orbits of a prime. Author agreed 00:33.
+* #11 00:40 — 'p→1' polynomial-menu barrier is the classical trap-point shape (merge with FRONTIER lines); even ν=2 exists at 25, 625;
+  reviewer proof that λ_N is the least unit of disc 16L(N−1).
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
