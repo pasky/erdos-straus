@@ -26,7 +26,7 @@ def row(p, h, r, n, j):
     s = 2*r+1
     assert s in (3, 9)
     d0 = next(x for x in range(2, p - 1) if pow(x, (p-1)//2, p) == p-1)
-    E = 2521 if s == 3 else 7561  # 1 mod 840 or a multiple thereof
+    E = 2521 if s == 3 else 7561  # both primes are 1 mod 840
     assert isprime(E) and E % 840 == 1 and E != p
     bp = (E-d0**2) % p
     d2 = 3 if h == 1 else -1
@@ -38,7 +38,7 @@ def row(p, h, r, n, j):
     u = next(z for z in range(u0, u0 + 500*step, step) if z > p and isprime(z))
     assert u < 2**64 and gcd(s, u-1) == 1
     bu = pow(-E**(s-1)*pow(h*p, -1, u), pow(s, -1, u-1), u)
-    # Lift the root of u² t, then deliberately miss the last digit.
+    # Lift the root of E u² t, then deliberately miss the last digit.
     power = 1
     while power < n+1:
         power = min(2*power, n+1)
