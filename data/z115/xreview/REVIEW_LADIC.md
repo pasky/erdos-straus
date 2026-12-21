@@ -97,8 +97,18 @@ Status: IN PROGRESS.
 | §11 necessary g | hD | `ghD.py` | 54/54 transfers |
 | pinned script pin 7 | `pin7/pr.py` | REPLAY-OK |
 
-## 4. Reviewer lemmas [RLADIC, unverified by author]
-(see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
+## 4. Reviewer lemmas [RLADIC, unverified by author unless noted]
+* **Free lifts (R1.1).** Γ₀(p)/±1 is a free product of ℤ/2's, ℤ/3's and ℤ, so H²(Γ₀(p)/±1;𝔽_ℓ)=0 for ℓ≥5: Heisenberg lifts of
+  two characters always exist and are ambiguous by H¹; only the cuspidal lift is obstructed (one class; = §2's Merel sum).
+* **Secretly homological (R1.2, R2.2).** The class-2 coordinate Z is a homomorphism on ker(L₀,Ψ mod ℓ); the group-ring
+  cocycle C is, by Shapiro, a class on ±Γ₁(p). (Author agreed.)
+* **Additive ⇒ augmentation (R2.3).** A real λ∘C additive on Θ must be G-invariant (d:Θ→G onto), hence an X₀(p) pullback,
+  hence under EISEN §13's m/2−1 cap. (Author adopted in §1.)
+* **Nilpotent realisability (R1.3).** Finite class-2 images cannot obstruct ν=1 (EISEN Thm 7.1 pattern).
+* **Sublattice partition (R5.2).** Σ_{L⊃qΛ, [Λ:L]=q} #(L∩Ω) = #(Λ∩Ω)+q#(qΛ∩Ω): the "positive Hecke avatar" is tautological and
+  propagates emptiness downward. (Author adopted in §7.)
+* **Forced e (#14).** In ET Lemma 1.2 at a fixed pair, e≤u+v<M and e≡−n (resp. −n⁻¹) mod M force e; §8's gain is only the
+  formula (u+v)/e=J_i+J_y/g. (Author adopted.)
 
 ## 5. Verdict (running; final after LADIC.done)
 **ACCEPT-WITH-FIXES as scoped, Triage NULL.** No CLAIMED item; no ES / Type II / eventual-ES claim is made or supported.
