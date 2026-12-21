@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied), `8c997e80c` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied), `8c997e80c` (ACCEPT), `d6bc6ad77` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -44,7 +44,8 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 17:04 | `d3d9adb9cdaae7ff2a03e04b5ab656b4a3644770` §22 | §22.1, §22.4 full; §22.2–22.3 structural (§18 below) | **ACCEPT** |
 | 17:08 | `564a290eb71c6da9dc689b5ddbfa63cc96086224` §0 rewrite, reading guide, §22.3 face details, script comments | diff + script re-runs | **ACCEPT** (optional nit) |
 | 17:12 | `6fb41eb44` Result-sentence qualification, Review line | diff | **ACCEPT** (nit applied) |
-| 17:34 | `8c997e80c21e8ab586c9f7bb0b4f10e0c8fc90a6` §23 (final push) | full except §23.2 SNC case list (structural) (§21 below) | **ACCEPT** |
+| 17:34 | `8c997e80c21e8ab586c9f7bb0b4f10e0c8fc90a6` §23 (final push) | full except §23.2 SNC case list (structural) (§20 below) | **ACCEPT** |
+| 17:37 | `d6bc6ad77` §23.5 implicit recipes | structural (§20 below) | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -480,13 +481,17 @@ argument (49), and both small ends; the §23.2 SNC case list was checked structu
 (`Δ=f²((a−b)²−4k)`). A clean negative covering the §21 rows at four and at 8/131; no transfer alleged. Verdict ACCEPT.
 Triage BARRIER-SCOPED.
 
+`d6bc6ad77` adds §23.5: any bounded-degree small-coefficient implicit relation F(f,W)=0 (nontrivial in f at the actual
+W) with `log z=o(H)` reduces to (46). Checked structurally (independent case: strict-transform blowups and the
+full-radical argument forcing m=1; dependent case: `N(T)|L` ⇒ linear). Verdict ACCEPT.
+
 ## 21. Final verdict (pending the author's `.done`)
 
-**Overall verdict on `notes/z116/VOJTAINV.md` at `8c997e80c`: ACCEPT.** All 19 review rounds closed (R1, R2, R4, R7
+**Overall verdict on `notes/z116/VOJTAINV.md` at `d6bc6ad77`: ACCEPT.** All 20 review rounds closed (R1, R2, R4, R7
 ACCEPT-WITH-FIXES, every fix verified in a later pin; the rest ACCEPT). No ES claim, no CLAIMED file, no master-file
 edits, no F1–F4 violation. Two genuine errors were found and fixed (FIX-1 the `q|D` case in §1.2; FIX-11 a wrong
 discriminant in §8 whose conclusion survived). Parts checked only structurally (recorded in the author's §0): the
-§21.2 on-surface rationality step, §§22.2–22.3 (relative torus cover, toric facts 1–3) and the §23.2 SNC case list.
+§21.2 on-surface rationality step, §§22.2–22.3 (relative torus cover, toric facts 1–3) the §23.2 SNC case list and §23.5.
 
 **Labels to carry into any export.** (V) = rational truncated Vojta, "rel. Lean-checked 383 (Sutherland Dec 15),
 unrefereed; statement-to-paper match and the definitions of `count`/`CountingModel` unaudited". §§13–14 additionally
