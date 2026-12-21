@@ -48,3 +48,7 @@ Status: IN PROGRESS.
   (`redtrip.py`: #orbits=(h⁺+1)/2 at 229/401/577; principal size 3 at 8761); prior art Z52D_PELLCYCLE §1, Prop 2.4, §3.5.
   Theorem 4 hand-checked (minor gap: negative leading-coefficient subcases); `near.py` (6474 arms, 0 violations at
   p=4X²+1, X≤150) and `sharp.py` (sharp families, mod-3 irreducibility, 14401) independent.
+* R22: unpinned leads in `.live` 15:11–15:25 (cubic slack s, Pell contacts: "direct Pell contact impossible for p>17" sketch,
+  conductor target) — recorded here so they are not lost; NOT reviewed in detail (sketch only); p=17 contact checked. Advised
+  writing a §6 verdict on the h⁺ carrier instead of an almost-all Pell-contact barrier. Author had provider errors
+  (incident-HPARITY, #1–#2 at ~15:18–15:22 UTC).
