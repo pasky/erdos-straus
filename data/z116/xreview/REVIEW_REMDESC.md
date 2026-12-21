@@ -22,7 +22,8 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
   (§§14–16, CONDITIONAL) with two certified finite singletons 2669916649, 3450375769 (§14.4, independently
   reproduced); §18 (H) and §17 (a search-free partial-payment nonlocal move — the only non-search mechanism, but it
   forces only d|gcd(u,e)).
-* **BARRIER-SCOPED (one line):** marks' modular slopes avoid low-height linear/quadratic algebraic targets (§§3,5–9;
+* **BARRIER-SCOPED:** §22 (unconditional) at every large ℓ, infinitely many p with all forced levels ℓs≤ℓ^{1+γ_E}
+  unpayable at cap ≤E — ACCEPT at careful-sketch level. Also (one line): marks' modular slopes avoid low-height linear/quadratic algebraic targets (§§3,5–9;
   §7 rel. Lean-checked abc + weak BSD + elliptic RH, unrefereed, sketch-level check); the barred transfer classes
   contain no actual §1 or CRTWIND move.
 
@@ -45,6 +46,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `309a1c9f6d828b91c30135aae5a298c2c87f76fe` | §19 K_gen(p) ≪ p^{θ+(53/36)θ²+ε} = p^{0.18548…} (RECORD candidate) | ACCEPT (line-by-line cross-lab review + numerical check of the §19.2 algebra) |
 | `8a1f9889213177e8dbfc0dce4ca3f5e55bde2969` | §20 K_sub(p) ≪ p^{θ+1.5θ²+ε} = p^{0.18612…} (RECORD candidate) | ACCEPT at careful-sketch level (no numerics possible) |
 | `43b7f322696a86668cbba11b0c195566c3e387d3` + `210aed7a3d67e51d6acc1ef0c58a264109428363` | §21 simultaneous window ℓ^{1+3θ+ε} and cap ℓ^{1+2θ+ε} | ACCEPT at careful-sketch level (RECORD for the simultaneous trade only) |
+| `36f68cc9232dafe7e0fafa713eec1967e3c16b56` | §22 unconditional cap-E exclusion at all forced levels ℓs ≤ ℓ^{1+γ_E} | ACCEPT at careful-sketch level (BARRIER-SCOPED) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -211,6 +213,14 @@ rectangle), the exact-parity packet (odd-index H₀, H₀∩G²=H₀², omitted 
 and §21.4 (large prime factor of s, collision loss, Cayley diameter on ⟨t²⟩, translated covering box) giving
 cap ≪ ℓ^{1+2θ+ε} with window ≪ ℓ^{1+3θ+ε} versus z83 T's 1+4θ for both. Verdict ACCEPT at careful-sketch level;
 RECORD for the simultaneous trade only, not cap alone, not ES.
+
+## 3n. §22 forced-level exclusion (pin 36f68cc92)
+
+Checked the small-prime profile (forced levels exactly ℓs below ℓ², integral unit tails, Jacobi +1 of A's primes,
+digit choice killing constant-digit words), the dimension-uniform sieve (Bonferroni blocks, BV with d^{ω(r)}
+weights, upper bound J⁸N/u), and the tail losses (nonsquarefree, T-smooth via six factors, nonconstant words via a
+marked prime confined to ≤2E+2 classes mod ℓ; total ≪ℓ^{−1/2+o(1)} with γ=1/(20(E+6))). Verdict ACCEPT at
+careful-sketch level; BARRIER-SCOPED; not a bound on g.
 
 ## 4. Watch items status
 
