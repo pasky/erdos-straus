@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: Unbased winding one is a square-divisor relaxation with at most one reduced packet per pair of cyclic parameters at a prime (§6); the base-cell test is exact and can fail within a packet even at a prime.
+Result: For prime `p≡1 (4)` the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z`; if it exists, no strict power of its unit `λ_N` even admits unbased winding one (§§6–7).
 Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified); EVIDENCE (finite tests).
 Scope: §3 excludes finite rational extraction only from an adversarially supplied K4, not a search across words or unbounded factor data. §5 meetings are restricted Type II events, not forcing. No proof of Type II, ES or eventual ES.
-Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; §6 pending.
-Triage: BARRIER-SCOPED (§3); NULL (§5); METHOD-CX (§6)
+Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8 read §6 (c5de43869) and checked the packet examples; §7 pending.
+Triage: BARRIER-SCOPED (§§3,7); NULL (§5); METHOD-CX (§6)
 STATUS delta: none
 
 Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** Type II, `4abcd=a+b+pc` with `c=d_EISEN`, `d=D₀`. It does not impose `c=1` ((★)) or `d=1` (`S₁`, `II₁`). At 3361 the tuple `(5,34,1,5)` works although `II₁ ∪ I_q` misses. The target has no known prime zero (`STATUS.md` §1F). I use **negative** continuants throughout. K4 abbreviates a representation `p=K(2u,2v,2w,2t)` in positive integers, not a graph.
@@ -15,7 +15,7 @@ Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** 
 |---|---|
 | F1 odd squares | The winding character is trivial, hence no winding one. K4 also misses every odd square by §2. |
 | F2 8/131, 8/241 | Even `d` is an additional condition for 8-Type-II; neither control has one. The portal geometry uses `p≡1 (4)` (only 241 of the two); the §2 splittings use `4`, not `8`. |
-| F3 4545 | K4 holds, Type II fails; §2 gives an actual Type I-shaped solution. This does **not** refute K4 ⇒ ES. No prime-level flow picture at 4545 is assumed. |
+| F3 4545 | K4 holds, Type II fails; §2 gives an actual Type I-shaped solution. This does **not** refute K4 ⇒ ES. The §6 uniqueness conclusion itself holds at 4545; no prime-level flow picture there is assumed. |
 | F4 restricted | All 14 `data/z58/screens/star_prime_zeros.txt` primes have K4 with `t=1`, paying Type II via §2. This does not hold for every prime: `t=1` forces the `a=1` or `b=1` line, which misses e.g. 193 (`B1_LINE.md`; `STATUS.md` §1F). |
 
 ## 1. What even attainment buys (PROVED rel. EISEN §§5–6,8,10,13)
@@ -96,6 +96,7 @@ Combine the fresh-prime conditions by CRT with all variables zero mod M (so `P�
 ulimit -v 900000
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_k4.py | diff -u data/z115/minwind/k4.txt -
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_splice.py | diff -u data/z115/minwind/splice.txt -
+timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_trace.py | diff -u data/z115/minwind/trace.txt -
 ```
 
 The first script tests `ab|N` by direct divisor pairs and reconstructs solutions in rational arithmetic. The unordered II census at small controls uses `k=(a+b)/c≤ab+1≤abd+1`, hence `3k≤p+4`. Only one K4 representation per (★) zero is needed. The splice replay checks integer matrices for six anchored examples and one wrapped one, not a reconstruction of the tessellations.
@@ -198,7 +199,7 @@ Indeed first remove `gcd(a,A)` and then use the product equality. With M denoted
 
 Here `i≠0` by oddness, `v|s` by integrality and `s/v` is even since h,v are coprime and both off-diagonals even. The determinant forces `xy>0`, hence positivity; it gives (6).
 
-Conversely for any (6) use `j=h=1,m=D,v=C` and those matrices. M belongs projectively to the double coset of Δ by `Γ(2)`: its row lattice has index p, so is the row lattice of `Δγ` for some `γ∈Γ(2)` by transitivity mod p, and the left change of basis is then in `Γ(2)` by reduction mod 2. Thus the equation realizes a loop on the surface, since conjugating X by γ gives an element of Θ. Take the closed geodesic in this class. Its itineraries on the two tapes are the cyclically reduced words up to cyclic shift: the axis projects to a bi-infinite reduced path in each quadrangle tree (a geodesic cannot cross a slit twice), invariant by the corresponding hyperbolic, hence its translation axis in the tree. Resolve simultaneous crossings generically. All crossings are directed and none common, so we obtain an unbased directed circuit of winding one. This argument uses `N≥3` for hyperbolicity.
+Conversely for any (6) use `j=h=1,m=D,v=C` and those matrices. M belongs projectively to the double coset of Δ by `Γ(2)`: its row lattice has index p, so is the row lattice of `Δγ` for some `γ∈Γ(2)` by transitivity mod p, and the left change of basis is then in `Γ(2)` by reduction mod 2. Thus the equation realizes a loop on the surface, since conjugating X by γ gives an element of Θ. Take the closed geodesic in this class. Its itineraries on the two tapes are the cyclically reduced words up to cyclic shift: the axis projects to a bi-infinite reduced path in each quadrangle tree (a geodesic cannot cross a slit twice), invariant by the corresponding hyperbolic, hence its translation axis in the tree. Resolve simultaneous crossings generically. All crossings are directed and none common, so we obtain an unbased directed circuit of winding one. Here `N=g²CD≥3` automatically since `D≡3 (4)`, ensuring hyperbolicity.
 
 **Reduction.** The two moves exchange positive roots (the products are `(p+D r²)/(4C)` and `(p+4C x²)/D`, respectively). Decreasing either coordinate until impossible terminates at a reduced packet. At such a point put `α=√D r`, `β=2√C x` and `μ=√N`. Then `1/μ≤α/β≤μ`, so
 
@@ -212,4 +213,61 @@ Finally multiplication of M on the left by `−Y` gives exactly the r-exchange f
 
 **Reading the base condition.** For a return at O, write `X₀=F^u G^b F^w`, `Y₀=G^(−s) F^(−A) G^(−t)`. Rotating into the above cyclic conventions gives `a=u+w,B=s+t` and relative matrix `G^(−t) Δ F^(−w)` (conjugate the two words by `F^w` and `G^(−t)`, respectively). Its bottom-right entry is 1. Thus `m r=1`. Conversely for `r=1` choose `j=D,m=1,h=1,v=C` in the cyclic formulas. In ET coordinates `(x,y,g,C)` is a Type II tuple; explicitly use `X₀=F^y G^(gC) F^x`, `Y₀=G^(−Cx) F^(−g) G^(−Cy)` by EISEN (7), with cyclic `a=gD,b=gC,A=g,B=gCD`. The minimum r in the orbit cannot increase under decreasing moves, so rigidity gives the claimed iff.
 
-For example at **3361**, `(g,L,D,C,r,x)=(1,155,31,5,3,2)` is reduced. Within that parameter pair there is winding one but no way to base it at O, even allowing both eigenlines and all admissible splittings. At 4545 the numerical (6) has `(1,91,7,13,7,2)` with a primitive M; Type II is absent. The prime uniqueness proof has no composite-level hypothesis hidden in this control.
+For example at **3361**, `(g,L,D,C,r,x)=(1,155,31,5,3,2)` is reduced. Within that parameter pair there is winding one but no way to base it at O, even allowing both eigenlines and all admissible splittings. At 4545 the numerical (6) has `(1,91,7,13,7,2)` with a primitive M; Type II is absent. In fact 4545 **also** has at most one reduced packet per pair `(g,L)`; all eight reduced packets have `r>1` (one engine in `trace.txt` plus RMINWIND #8). Thus the prime-only argument for uniqueness does not separate this control. The finite packet enumeration uses `gCD r x<p` (the same reduction inequality without primality), solving the quadratic in x at fixed `g,C,D,r`.
+
+## 7. Trace rigidity and the direction of the power obstruction (PROVED rel. §6 and ET)
+
+Use the cyclic trace parameter `N=g²CD` of §6 (actual SL₂ trace `2−4N`), and its unit
+
+    λ_N = 2N−1+2√(N(N−1)).
+
+Call N present if it admits unbased winding one, and paid if it admits a return at O. At a prime `p≡1 (4)`:
+
+1. At each N there is **at most one** reduced packet with C and D squarefree. Every present N has one, and is nonsquare. It pays iff `r|g` in that packet. In particular there is at most one unordered Type II solution `(X,pY,pZ)` with given `Y+Z=N`.
+2. If `λ_{N′}=λ_N^j`, `j>1` integral, then presence of N′ implies presence of N but **excludes** payment at N. Thus raising the trace unit to a strict power can never generate a second packet above a paying trace, even without the base mark.
+
+The direction matters. The stronger assertion “one paid trace per real quadratic field” is **false**, even on `p≡1 (840)` (example below). Compare `notes/z92/ADVERSE.md` §9 (sum of **all three** denominators) and `notes/z113/HSUPPLY.md` §§1–3 (related real units but a different period: at a coprime `(x,y)` payment with `r=1`, theirs is `4C²g²xy=N+p C g²`, not N). No priority claim.
+
+**Proof of 1.** At a reduced packet, `(C,D)=1` by (6) and `p>gCD`. Write `C=C₀ i²,D=D₀ j²` with squarefree kernels. Replace
+
+    (g,C,D,r,x,y) → (gij,C₀,D₀,jr,ix,iy).
+
+This preserves (6), reduction and N, and `C₀D₀` is now the squarefree kernel of N. This kernel is greater than 1 because `D₀≡3 (4)`. Now g too is prescribed by N, so apply §6. The three numbers
+
+    X=Cxy,    Y=Cgx/r,    Z=Cgy/r
+
+are invariant under the replacement; `Y+Z=N`. When `r=1` these give exactly the Type II denominators after multiplying Y,Z by p. Conversely any such solution is obtained from an ET tuple in that way (`x,y,g,C` in place of `a,b,c,d`), reduced after sorting x,y. Consequently a paid N requires `r|g` after replacement. And when `r|g` in the canonical packet, replacing `(D,g,r)` by `(Dr²,g/r,1)` gives a payment. This proves uniqueness of the denominators as well as the test. For instance N=155 at 3361 cannot pay **at any splitting**.
+
+**Proof of 2.** Set `t=arcosh √N`, so `λ_N=exp(2t)`. Then `N′=cosh²(jt)` is a square for j even (the double-angle recurrence gives integral `cosh(2it)`), which is excluded by 1. For `j=2h+1` write
+
+    K=cosh(jt)/cosh t,   H=sinh(jt)/sinh t,
+    A_i=cosh(2it),       U_i=sinh(2it)/sinh(2t).
+
+Here `A_i,U_i` are integers by powering `λ_N`, and `K=A_h+2(N−1)U_h`, `H=A_h+2N U_h` are odd. Thus `N′=NK²`, `N′−1=(N−1)H²`. Take the canonical packet at N′ with parameters `C,D,gK,r′,x′,y′`; put `R=Hr′, s=y′−x′`. Completing the square gives
+
+    p = D(N−1)R²−C s².                                               (8)
+
+The same C,D and g give a packet at N with `r=R`, `x=(gDR−s)/2`, `y=(gDR+s)/2`: the parity follows from odd K,H, and `|s|<gDR` from (8). This proves presence. Its reduction has the same C,D,g by (7), so assume toward contradiction that the reduced lower packet `(r,x,y)` has `r|g`.
+
+For any lower packet use the signed real coordinate z defined by
+
+    √(D(N−1)) r=√p cosh z,    √C (y−x)=√p sinh z.
+
+In this coordinate the x-exchange is negation and the r-exchange followed by x-exchange is translation by `−2t`, by substitution in (7). For the reduced packet `0≤z<t`: indeed `r≤2gCx` is `tanh z≤√((N−1)/N)`, with equality impossible since `r=2gCx` would be even. Likewise the reduced upper packet has coordinate in `[0,jt)`, which by (8) is the coordinate of the packet with `r=R` downstairs. It follows that
+
+    R = r_i = √(p/(D(N−1))) cosh(z+2it),      |i|≤h.
+
+For `|i|<h` this is impossible: `r_i≤r λ_N^{h−1} < λ_N^h ≤ H` since `r≤g≤√N<λ_N` and `H=∑_{l=−h}^h λ_N^l`. At the endpoints
+
+    r_h = rH−4gCx U_h,       r_{−h} = rH−4gCy U_h.
+
+But `(H,4gC U_h)=1`: H is odd, `gC|N`, and `A_h²−4N(N−1)U_h²=1`. So `H|R` would force H to divide x or y, both positive and at most `gDr≤g²D≤N<H`. This proves 2.
+
+**Incomparable exponents (EVIDENCE, exact single-engine check and explicit identities).** At `p=1209542881` prime, `p≡1 (840)`, there are two payments:
+
+| `X` | `Y` | `Z` | `N=Y+Z` | `λ_N` |
+|---:|---:|---:|---:|---|
+|302386014|321678|1286897|1608575|`λ₄₇³`|
+|302385732|6434483|55640591724|55647026207|`λ₄₇⁵`|
+
+`trace.txt` uses trial division for primality, direct cross multiplication for `4/p=1/X+1/(pY)+1/(pZ)` and powers the unit as integer pairs. By 2, trace 47 itself is present and unpaid. The power argument is a restriction on transfer, not a way to supply a paying trace.
