@@ -14,6 +14,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `7cd859598` | §§0–6 (+ quadratic orbit test, 386 arithmetic-square/mask/code audit, Vojta constructions) | ACCEPT-WITH-SCOPE (fixes 5–9 below) |
 | `16af69462` | §§0–9 (+ §2 rate, BSD extraction audit and (5), T/A audit and translation pairs, replay script) | ACCEPT-WITH-SCOPE (fixes A–C below) |
 | `ceb1ec384` | §0 outcomes, §8 comparison, joint-menu toggles (CONDITIONAL on Dickson) | ACCEPT-WITH-SCOPE (A–C applied) |
+| `242d3077b` | §7 forced common zeros of the `st:15.8` forms; multiplicity bound (6) | ACCEPT |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -150,12 +151,21 @@ h = 8 at 131, 241 → none.
   is correct; primes shared between levels divide u−t and lie in the fixed t+1 contents. Optional: name x in P = P₀+MAx as
   the Dickson variable.
 
+## Pin 242d3077b — forced zeros of the BSD congruence forms
+
+* **PROVED (elementary; multiplicity part rel. PNT in fixed APs, or rel. Lean-checked Dirichlet GRH, unrefereed, for varying
+  orbits) — ACCEPT.** Re-derived: Φ_q(α+Z,1) has constant term ≡ 0 at each degree-one place over q and a unit Z-coefficient, so the
+  Z^j-coefficient of F(α+Z,1) has w-valuation ≥ (r_q−j)₊. The norm bound gives exactly (6). At j = 0 the square product of the
+  three discriminants makes one split sum ≥ A/3−O(1), contradicting (6) for b > 6. The multiplicity range
+  log N/log Y < γ/b − 4/b² − ε and the GRH partial-summation step are correct. Scope (section-zero condition only) is honest.
+* Correction to my R7 note: the author's slope tMA/((t+1)A_it) in the Dickson step is right.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
