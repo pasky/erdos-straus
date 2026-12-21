@@ -1,9 +1,18 @@
 ## §0
-Result: No implication from a standard open conjecture to ES or ES for all large primes was found (§11); finite-order Darmon, mixed higher-weight genus, inverse-carry and marginal divisor tests have scoped limitations.   Label: PROVED (relative to the inputs specified in §§2–4,7–10); PROVED rel. Bombieri–Pila / CONDITIONAL on class-group 2-torsion (§12); PROVED rel. the automorphic inputs of §13; EVIDENCE (§§5,10); Assessment (§§1,6,10–12)
-Scope: §9 concerns only a fixed number of initial forced windows. §8 uses finite sets of places and allows three moving poles. §7 resolves the mixed higher-weight **genus** cone question of `Z60_SIGNED.md` §4.1, not the pure cusp case. The carry obstruction concerns sparse *termwise* support only, for degree `o(p^{1/4}/log p)` polynomials on fixed cells (including quadratic signs), not global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
-Review: Cross-model internal hostile Opus, `CAT4.review` R4 on §§1–6 at `80dc6fb40` ACCEPT-WITH-FIXES (scope and attribution addressed); R6 on §7 at `7a65e8ead` ACCEPT; R7 on §8 at `4f7d9d2eb` and §9 at `1724acba5` ACCEPT-WITH-SCOPE (clarifications applied; inherited sieve inputs not re-audited); R8 on §§10–11 at `2f33de859` ACCEPT-WITH-FIXES (R9 ACCEPT at `1290db01a`); R10 §12 at `8092a70c3` ACCEPT-WITH-FIXES (scope and literature caveats below); §13 pending.
-Triage: BARRIER-SCOPED
+Result: No implication from a standard open conjecture to ES or ES for all large primes was found (§11).   Label: Assessment; scoped results and inputs below.
+Scope: Limitations of the particular proposed transfers, not logical separations and not a proof or disproof of ES. In particular prime-only validity, unrestricted global cancellation and the half-integral pure-cusp route remain open.
+Review: Cross-model internal hostile Opus, `CAT4.review` R4 on §§1–6 at `80dc6fb40` ACCEPT-WITH-FIXES (scope and attribution addressed); R6 on §7 at `7a65e8ead` ACCEPT; R7 on §8 at `4f7d9d2eb` and §9 at `1724acba5` ACCEPT-WITH-SCOPE (clarifications applied; inherited sieve inputs not re-audited); R8 on §§10–11 at `2f33de859` ACCEPT-WITH-FIXES (R9 ACCEPT at `1290db01a`); R10 §12 at `8092a70c3` ACCEPT-WITH-FIXES (scope and literature caveats addressed); R11 §13 and final screening rows at `9875de2ff` ACCEPT, no required fixes remaining.
+Triage: BARRIER-SCOPED (also METHOD-CX and NULL as below)
 STATUS delta: none
+
+**Scope and proposed export.** `WAVES.md`: Category-4 null (Assessment, §§6,10–11); exact single-engine controls with partial independent checks (EVIDENCE, §§5,10). `FRONTIER.md`: merge by mechanism, not new barriers to ES.
+
+* §§2–4, METHOD-CX (§6): PROVED rel. the stated class-number, Kummer, Weil and ET inputs. Inverse-carry moments do not localize by sparse *termwise* degree `o(p^{1/4}/log p)` polynomial weights on fixed cells (including quadratic signs).
+* §7, BARRIER-SCOPED (§4 item 1 and §7 open question): PROVED rel. Siegel/Dirichlet and the cited automorphic inputs. Mixed quadratic-character higher half-integral **genus** signatures lie in the square cone on a hard progression; a fixed cusp addition cannot save nonzero genus there on a further progression.
+* §8, METHOD-CX (§6): PROVED rel. Chebotarev, prime number theorem in progressions and the cited Brauer calculation. Positive finite-weight Darmon approximation in primitive square-twist packets still works at F2 and at the `II₁` miss 3361; finite sets of places, three movable poles.
+* §9, BARRIER-SCOPED (§4 item 9 / §6): PROVED rel. the cited sieve, Linnik and log-free density inputs. Every proper quotient can have tightly clustered divisor hits while the full ratio misses, simultaneously at the first **fixed J forced** offsets, not all offsets.
+* §12, BARRIER-SCOPED (§6): prime-only rational continuant-matrix decoder fibre size `p^{1/3+o(1)}` PROVED rel. Bombieri–Pila; `p^{o(1)}` CONDITIONAL on fixed-degree class-group 2-torsion, rel. uniform Mordell–Lang and S-unit inputs. Not a bound on arbitrary word decoders.
+* §13, BARRIER-SCOPED (§4 item 1 / §6): PROVED rel. the stated automorphic inputs. Signed T1 excludes eventual hard-prime positivity for finite sums of genuine holomorphic integral-weight forms, not general divisor derivatives or varying levels.
 
 # Can nonvanishing force a positive solution?
 
