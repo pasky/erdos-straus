@@ -1,0 +1,9 @@
+direct shifted tests, total and nonunit 1271 175
+local multiplicity and Mobius 39200
+small examples: n,u,v,H,L, floor(10^8 * projected sum)
+73 1 2 4 4 -1414158
+157 1 8 4 4 102562466
+41 1 11 4 4 100071806
+337 1 17 4 4 102519927
+625 1 8 4 4 -368165
+4545 1 2 4 4 -1414158

@@ -4,8 +4,8 @@
 
 Result: Both ET tests separate into divisibility conditions on Hardy sums (§8); dividing their sum by the target residue d gives 1 on matches, at most 1/5+4/(5d) otherwise (§§9–10).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
-Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §10 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847; wording fixes applied); §11 pending.
+Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. The small threshold in §11 costs an extra divisibility on a witness. §12 removes that restriction by shifting levels, yielding a quadratic detector but no independent lower bound. No proof of Type II, ES or eventual ES.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §11 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847, 3be14e43f; wording fixes applied); §12 pending.
 Triage: NULL
 STATUS delta: none
 
@@ -398,7 +398,7 @@ For a=b=1 this is an ordinary tied divisor pair; for 5,1 it gives divisors of **
 
 ## 11. Transferring a nonidentity correlation (PROVED)
 
-**A different use of the gap.** The 5-mode does not generally pay. But there are nonidentity multipliers at one pair that do force an identity **at another pair**. For this, keep the shared factor g; discarding imprimitive pairs at the outset would miss the transfer.
+**A different use of the gap.** The 5-mode does not generally pay. But there are nonidentity multipliers at one pair that do force an identity **at another pair**. For this, keep the shared factor g; discarding imprimitive pairs at the outset would miss the transfer. Requiring a large specified g is a **stronger** witness condition (g|hD below), not a route to supply by itself.
 
 Take the notation of §§8–9 with i=gu, y=gv, d=g h. Let B(g) be the least positive odd integer not dividing g. Then
 
@@ -425,4 +425,64 @@ Under (16) we must have t odd, t<B(g), so t|g. Hence h|cg. Now Nh+u+v=4cg uv, so
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_projection.py | diff -u data/z115/ladic/projection.txt -
+```
+
+## 12. Removing the dilation restriction by a quadratic average (PROVED as an identity)
+
+**Goal.** Avoid raising the correlation to powers ≫log p to separate the identity. Instead, can a quadratic statistic see just the matches, at polynomial-size levels, with negligible total leakage from misses? Yes, with Möbius subtraction. The estimate below is uniform in the pair. It removes the extra divisibility of §11 by allowing *all lifts* of its level, not by manufacturing extra divisors at p. The result is a detector; positivity after subtraction has **not** been forced.
+
+Fix coprime u,v with uv prime to p, and put M=4uv. For Type II take n=p, for I take n an inverse of p mod M, positive. Thus in either case n≡1 mod 4, and the event of interest at this pair is
+
+    some e|u+v has M|n+e.                                              (18)
+
+For odd N use the regularization
+
+    J°_j(N) = −Σ_{1≤k<j} sgn sin(πNk/(2j)),       sgn(0)=0.
+
+It agrees with §6 on unit pairs. For each g≥1 use levels N_r=n+Mr with 0≤r<g. Sum over 1≤h≤Mg subject to N_r h+u+v≡0 mod Mg:
+
+    A_g = Σ_{r,h} ((J°_{gu}(N_r)+J°_{gv}(N_r))/(gh))².                (19)
+
+The congruence in this sum has **no condition** h|u+v, and the Hardy values in the numerator depend on r, not h. If (18) holds then A_g≥1 for every g, by choosing h=(u+v)/e and N_r+e divisible by Mg. The proof below also explains the use of nonunit levels in this assertion.
+
+**Quadratic projector.** For H≥1 and a power of two L≥1 (L here denotes a dilation, not the numerator), let
+
+    P(H,L) = Σ_{m≤H} Σ_{a|m} μ(m/a) A_{aL}.
+
+Then, with absolute implied constants except for ε,
+
+    P(H,L) = 1_{(18)} Σ_{odd t | (u+v)/e} φ(t)/t⁴
+             + O_ε(H^{−2+ε} + H log(2L)/L).                            (20)
+
+The main term is read as zero on a miss. Recall e is unique. In particular with H=p⁴ and L the first power of two ≥p¹², the error is O(p⁻³) even **summed** over both types and all coprime unit pairs up to height p² (take ε=1/4). Use the least positive n for Type I; the levels are polynomial-size. These boxes contain all necessary primitive pairs: for II see §8. For I write 4Duv=pe+1 with u≤v and h=(u+v)/e. Then u≤p/2 from 4uv≤2pv+1, and v=(pu+h)/(4Dhu−p)≤p² by splitting h≤p and h>p. Thus a lower bound 1/2 for the summed projector would suffice for large primes. No such bound follows from (20).
+
+**Regularization proof.** Write N=N_r, c=(Nh+u+v)/(Mg), d=gh, i=gu, y=gv, V=1−4ci. The numerator in (19) is still the correlation in (14). Here are details about the potentially nonunit indices. Let R=gcd(g,N), i′=i/R, y′=y/R, n′=N/R. Then n′ is prime to i′y′, and n′d+i′+y′=4Rc i′y′, with V unchanged. Also gcd(i′,d)=g/R since gcd(u,h)=1 and R is prime to u. Formula (14) applies for n′≡1 mod 4: the extended box argument works for any d>0 with that divisibility, even beyond one period. The sine sum at (i,N) is the same as at (i′,n′) since R≡1 mod 4 and its summand has full periods of length 4i′ summing to zero. Similarly for y.
+
+If n′≡3 mod 4, R≡3 mod 4 too. Now J°_i(N)=1−J_{i′}(−n′) by completing the last 3i′ terms to a period (reflection changes the sign, and the term at i′ for n′ has sign −1). Use §9 at argument −n′, shifted to a large positive representative mod 4i′y′, and at d′=4k i′y′−d>0. To check the sign, write (13) with **inclusive** endpoints, i.e. S=2−g′+Σ_{0≤t≤d′} f(m), g′=g/R. The sine sum over the full 4k periods of the box is zero since the exponents rotate by quarter turns. The complementary range d′<t<4k i′y′, read backwards, is exactly the range 0<t<d for argument n′, modulo 4 in the exponents. Thus 2−S is g′ plus that interior sum, as needed for (14) at n′. This proves the claimed correlation in all cases. For the lift on (18) above, h|c, hence V≡1 mod 4d and this term is 1.
+
+**Local multiplicity and proof of (20).** As in §11 put t=h/gcd(h,c); (17) approximates each unsquared ratio by [t odd]/t² with error ≤1/(2g). At a given t we must have
+
+    E=(u+v)t/h a positive divisor of u+v,     nt+E≡0 mod M.
+
+Indeed h/t divides c and hence u+v. There is at most one E, since u+v<M. In its absence define W_g(t)=0. Otherwise put D=(nt+E)/M and
+
+    W_g(t)=#{0≤r<g : g|D+rt, gcd(t,(D+rt)/g)=1}.
+
+This counts exactly the summands of order t when h=(u+v)t/E≤Mg, by substituting c=(h/t)(D+rt)/g. In particular W_g(t)≤min(g,t), and the height cutoff is automatic for t≤g. Removing it in the sum of [t odd]/t⁴ costs O(g⁻²). The number of original summands is ≤Σ_r gcd(N_r,g)≤g τ(g), by counting r with N_r divisible by each divisor of g (divisors not prime to M cannot occur). Thus
+
+    A_g = Σ_{t odd} W_g(t)/t⁴ + O((τ(g)+log(2g))/g).
+
+The cross error uses Σ_{t≥1} min(g,t)/t² ≪ log(2g). On Möbius subtraction, the errors sum to O(H log(2L)/L) by τ(aL)≤τ(a)τ(L) and convergence of Σ τ(a)/a².
+
+Equivalently W_g counts solutions of g z≡D mod t with z a unit mod t. Hence it depends on g only via gcd(g,t) (unit multiplication acts transitively on a gcd class). In particular for odd t, W_{aL}(t)=W_a(t), and the Möbius difference at m vanishes unless m|t: if a prime exponent in m exceeds that in t the last two values cancel. Summed over all m|t the differences give W_t(t). Truncation at H costs at most
+
+    Σ_{t>H} τ(t)²/t³ ≪_ε H^{−2+ε}.
+
+Finally W_t(t) equals φ(t) if E exists and t|D, zero otherwise. The former requires t|E, say E=t e, and M|n+e. Conversely such E exists precisely on (18) with t|(u+v)/e. This gives (20). ∎
+
+**Replay (EVIDENCE).** Direct checks include 175 nonunit summands and small exact signed projections; these need not be positive at finite parameters, even though each A_g is. The only lower bound from taking a single selected summand above presupposes a known match. To get ES from this route requires estimating the aggregate before the mode decomposition, not just evaluating the limiting character projection.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_projector.py | diff -u data/z115/ladic/projector.txt -
 ```
