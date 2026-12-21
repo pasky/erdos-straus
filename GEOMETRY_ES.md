@@ -256,7 +256,8 @@ For a primitive `s ∈ ℕ³` the set of n with `s ∈ Y_n(ℕ)` is `m(s)ℤ_{>0
 ### 4.2 S-integral reformulations do not help (PROVED, elementary)
 Over ℚ, `U_n ≅ U₁`; ES(p) ⟺ `U₁(ℚ)` meets `W = U₁(ℝ)⁺ × {v_p(u_i) ≤ −1 ∀i} × ∏_{ℓ≠p} 𝒰₁(ℤ_ℓ)` (BL §1.2).
 
-> **Erratum (z117):** In the displayed condition for `W` above, `v_p(u_i) ≤ −1 ∀i` is a sign typo for `v_p(u_i) ≥ −1 ∀i` (equivalently `p u_i ∈ ℤ_p` locally; e.g. at `p=5`, the `U_5` triple `(2,4,20)` maps to `(2/5,4/5,4)` with `v_5(4)=0`, while `v_5(u_i) ≤ −1 ∀i` makes all reciprocals divisible by `p`, impossible since their sum is `4`). Corrected, `W` is still the intended finite set `p^{−1}U_p(ℕ)`, leaving the rest of §4.2 unchanged (`ISSUE-CAT4`, confirmed by `RCAT4`).
+> **Erratum (z117):** In the displayed condition for `W` above, `v_p(u_i) ≤ −1 ∀i` is a sign typo for `v_p(u_i) ≥ −1 ∀i` (equivalently `p u_i ∈ ℤ_p` locally; e.g. at `p=5`, the `U_5` triple `(2,4,20)` maps to `(2/5,4/5,4)` with valuations `(−1,−1,0)`). For odd `p`, the old inequality makes all reciprocals divisible by `p`, impossible since they sum to `4`. With the correction, `U₁(ℚ) ∩ W = p^{−1}U_p(ℕ)` is finite (`ISSUE-CAT4`, confirmed by `RCAT4` and `REXPORT`).
+
 The set `𝒰₁(ℤ[1/p])⁺` contains `p^{−k}·U_{p^k}(ℕ)` for all k (R126 repair: it is infinite e.g. for p ≡ 3 (4) or
 p ≡ 2 (3) by explicit families, but in general infinitude needs solutions of 4/p^k with some `u_i` prime to p, an
 ES-type statement; it is not needed here), so for `S = {∞, p}` an S-integral strong-approximation statement is
