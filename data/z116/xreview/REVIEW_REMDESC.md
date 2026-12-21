@@ -11,6 +11,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 |---|---|---|
 | `191c5aa2ef83203db4160abf1c76024bb2ee93c9` | §§0–2 gate, census | ACCEPT-WITH-FIXES (wording) |
 | `ccc98f9367a6d3011934dba7fe597cb0d5465775` | §§3–4 slope transfer | §3 ACCEPT; §4 ACCEPT-WITH-FIXES (triage/scope) |
+| `9cfc502a37243dce38e9156ef44bfb27e1d76ab8` | §§5–6 signed slopes; R2 fixes | R2 fixes verified; §5 ACCEPT; §6 ACCEPT-WITH-FIXES (§0 label inputs, count wording) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -23,7 +24,8 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 * **§2 census.** Reviewer engine `bfs.py` over all 4519 primes p∈𝔐, p≤2·10⁶: every (E,depth) count identical to the
   REMDESC C++ engine at limit 2·10⁶; 245 closed, closed-list hash 542981537 identical. 16 first-of-class spot checks
   between 2·10⁶ and 10⁸ (including depth 5 at 74833441, E=17 closed at 91599841, last closed 99978841) agree.
-  `panel` replay diff-clean.
+  `panel` replay diff-clean. The REMDESC C++ engine recompiled from the pin and rerun to 10⁸ reproduces `gate.txt`
+  byte-for-byte (hash 856037573).
 * **Reviewer-originated data (unverified by author):** the full E=∞ label-sharing component of the Lemma-4 source is
   barren at 193 only among all primes p≡1 (8) below 60000; elsewhere it contains marks. The closed primes of §2 are
   artefacts of monotonicity in e, not of connectivity.
@@ -45,6 +47,17 @@ earlier, not re-audited here).
 **Objection (Assessment).** The barred class (4) is not the slope action of any proposed move (label moves, transposition
 multiply the slope by t/L_u of height ~p), and one sign-reversing map of height O(log p) escapes at every constructed
 prime. Proposed: Triage METHOD-CX, and the escape stated in the §0 Result sentence.
+
+## 3a. §§5–6 signed short slopes (pin 9cfc502a3)
+
+§5 algebra checked line by line, and the ET dictionary (u=ga, v=gb, j=gc, d=Gg², e_ET=t, f=L_u) and all seven period
+bounds against z78 WILD_ES §6. Reviewer numerical replay (`slope5.py`, `chain5.py`): all 116067 marks at primes
+p≡1 (8) in [10⁴,6·10⁴], every reduced short slope of u/v (u<v) with A,B≤p^0.3, both signs — zero unmatched Type II
+slopes (all positive and exactly II1/II2/II3), all Type I identities of §§3,5 assert-checked on 9314 short slopes with no
+chain violation. §6 is z79 WILD_ES §8's no-Gallagher seven-period gap (κ<1/4, clean scales) pushed through §5; needs
+the §0 label to list those internal unrefereed inputs and an explicit count (not existence) of fibre primes. Same
+significance objection as §4: the barred class (bounded-height Möbius maps on the slope) is not the action of any
+proposed move. METHOD-CX, not BARRIER-BROAD.
 
 ## 4. Watch items status
 
