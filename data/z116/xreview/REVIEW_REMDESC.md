@@ -21,6 +21,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `d94dd7868c126502dba7b60b9842a21c2f47eece` | §15 pooled-product singletons, CONDITIONAL on H | ACCEPT-WITH-SCOPE (logic sketch-checked; candidate classification single-implementation) |
 | `2fab8fc7ecca596864408fbea2143dc87c5a8ad6` | §16 pooled + any fixed cost E, growing q, CONDITIONAL on H | ACCEPT at proof-sketch level (main branches checked; some secondary-I branches read only) |
 | `dae00d485d50e861441e752c0d95b2ffb9868828` | §17 search-free Type I launch with forced partial payment; §18 (H) | §17 ACCEPT (numerically replayed; minor Bézout wording fix); §18 ACCEPT at sketch level |
+| `309a1c9f6d828b91c30135aae5a298c2c87f76fe` | §19 K_gen(p) ≪ p^{θ+(53/36)θ²+ε} = p^{0.18548…} (RECORD candidate) | ACCEPT (line-by-line cross-lab review + numerical check of the §19.2 algebra) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -157,6 +158,17 @@ the Type I state equation, d|u, d|e, 0≤e<u<dk, v>u. The Bézout step needs a w
 harmless in 15582 B≡0 (4) tests). Assessment: a genuine search-free nonlocal move, but it forces only a partial factor
 d|gcd(u,e); the remaining payment is B2. §18 (H-conditional trapped inputs where this move gives a strict drop) read
 at sketch level.
+
+## 3k. §19 genus threshold record (pin 309a1c9f6)
+
+Checked line by line: existence of the roots, the split-prime count off B^{1−17/72+o(1)} auxiliary primes, the
+radical-norm energy bound (nonzero 256-fold sign product, uniform in γ hence in the target w), the two-Hölder +
+Cauchy bilinear bound with exponent (1−8·17/72)/32=−1/36, the support lift s=(r²+bv²)/D (parity, s≡3 (4), split
+support including shared primes inside D, size B^{53/36+ε}), and §19.2 (symbol of w, −bp square at ℓ and at primes of
+s<ℓ, auxiliary mass and exceptional-b mass, bounded b). Exponent recomputed: θ+(53/36)θ²=0.18548268… versus
+z81's θ+1.5θ²=0.18612136…. Reviewer numerics (`sec19.py`, z81 §1 genus test): for all p≡1 (8)<2·10⁷ with least NR
+ℓ≡1 (8), first three NR b<ℓ, least admissible s<ℓ: k=ℓs breaks the genus in 11632/11632 cases. Verdict ACCEPT;
+PROVED rel. effective Burgess and fixed-AP PNT; RECORD for an internal quantity, external priority unchecked.
 
 ## 4. Watch items status
 
