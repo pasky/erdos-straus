@@ -11,6 +11,8 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 19:53 | (no commit; `.live` 19:48) | Stage-1 slate W1–W7 | protocol OK; W6-H REFUTED; W4b/W7b out of remit; others B2/B3/B6 on their face |
 | 2026-12-21 20:10 | `80dc6fb4047fd6b7a7141af5d4032090dd1e97a9` (pin 1) | `notes/z117/CAT4.md` §§0–6: AAC moment (1)–(3), inverse-carry concentration Thm (4), §4 termwise-localization no-go | **ACCEPT-WITH-FIXES** (BARRIER-SCOPED / METHOD-CX; fixes F1–F5 in §4 below) |
 | 2026-12-21 20:20 | `7a65e8eadc912c5cda7447ce9384ca1198d0b6da` (pin 2) | §7 mixed higher-weight genus cone (answers Z60_SIGNED §4.1 open question) + pin-1 fixes | **ACCEPT** (BARRIER-SCOPED; see §5) |
+| 2026-12-21 20:35 | `4f7d9d2eb7fa7aeea215d1429a2807303f34675f` (pin 3) | §8 finite-order Darmon approximation of primitive square-twist packets (incl. 8/131, 8/241; II₁ obstruction at 3361) | **ACCEPT-WITH-SCOPE** (§6) |
+| 2026-12-21 20:35 | `1724acba5a77739d007a3c33fd27d8b6b19c96a7` (pin 4) | §9 clustered divisors hit every proper quotient but miss −1 in the first J forced windows | **ACCEPT-WITH-SCOPE** (rel. internal z111/z84 inputs; §6) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -66,3 +68,21 @@ F3 move the degree/termwise restriction into §0; F4 triage at most a FRONTIER �
 * Scope: answers the open question "can a mixed-ψ signed proxy in weight ≥ 5/2 be positive at all large 𝔐-primes?"
   negatively for nonzero genus; the cusp-only case stays open. Not a Category-4 step. Triage: BARRIER-SCOPED; FRONTIER
   §4 item 1 (z60 sentence) and the §7 open-item list should be updated at export. No STATUS delta.
+
+## 6. Pins 3–4 audit — `4f7d9d2eb…` (§8) and `1724acba5…` (§9)
+**§8 (ACCEPT-WITH-SCOPE).** Re-derived (6), (9), the Kummer/abelian-intersection lemma, the reciprocity sign (8) for
+k = 4 and k = 8 in all four classes of p mod 8, exact pole orders, primitivity and the A1-node contact order. Independent
+replay (`D/RCAT4-scratch/darmon.py`, V = D = 1, B = 17): exact positive rational solutions with denominators exactly
+(B^m, u^m, t^m) for 8/131 (m = 2, 3) and 8/241 (m = 2, 4), e.g. 8/131 = 289/4736 + 6241/1045400960 + 9/220735.
+Scope fixes: no standard conjecture asserts "Darmon/Campana approximation at all orders ⟹ integral point"; Campana
+heuristics *predict* such points on this boundary (−(K+(1−1/m)D) effective), so §8 confirms expected density rather than
+screening a premise; cite z77 DISPROOF_KUMMER q^{mM} repairs alongside POWER_LADDER_ES; triage METHOD-CX.
+The primitive-integral ⟹ II₁ lemma (x = abC/gcd(C,a+b), gcd(x,y,z) = C/gcd(C,a+b)) re-derived; consistent with the
+known non-primitive 3361 solutions (gcd 25 and gcd 29·… in FRONTIER §4 item 14).
+**§9 (ACCEPT-WITH-SCOPE, relative to z111 STEER §4 and z84 BUDGET_MULTI §1.2).** The algebraic/combinatorial core
+(forced-window identification, S_q ∌ −1, proper-quotient markers, (10), last-factor switch with |e_j − e_t| ≤ 2,
+Brun–Titchmarsh O(1/q) harmonic cost) re-derived; the clean-scale prime transfer is taken from the cited reviewed notes.
+Scope: an extension of FRONTIER §4 item 9 (class, not parity) from quadratic layers to all proper quotients plus maximal
+Δ; propose merging there, not a new barrier.
+**Lane-level critique (posted as R7):** no Category-4 candidate with a pointwise single-integer conclusion has yet been
+produced; §§7–9 are scoped barriers remote from the brief.
