@@ -28,7 +28,7 @@ def check(p, q, A, second):
     return T, labels
 
 
-def rotate(p, q, A, second=False):
+def terminal(p, q, A, second=False):
     u, v = (4, 1) if second else (2, 2)
     trace = check(p, q, A, second)[0]
     norm = trace*trace-(16 if second else 4)*p
@@ -53,7 +53,7 @@ def rotate(p, q, A, second=False):
                 T1, _ = check(p, q, (x, w-x, x+y-2*w), False)
                 assert 3*T == F+2*T1+4*x and T1 >= 6*q
             assert (3*T >= 26*q if second else T >= 6*q)
-            return len(seen), i
+            return A, len(seen), i
         seen.add(A)
         # Bilinear evaluations on columns (1,v), (-u,1), not entry updates.
         cols = ((1, v), (-u, 1))
@@ -69,6 +69,10 @@ def rotate(p, q, A, second=False):
         U, V, Y = A
         r, s = ((4*U-Y, 4*V) if second else (U-Y, 2*V))
         assert (5*r, 5*s) == (-3*a+4*b, -4*a-3*b)
+
+
+def rotate(p, q, A, second=False):
+    return terminal(p, q, A, second)[1:]
 
 
 def panel(N):

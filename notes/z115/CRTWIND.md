@@ -1,7 +1,7 @@
 Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; two integral 5-rotations bound the source and give 4e*(p)+3 ≤ 3√(p/41) for the capped relaxation at p ≥ 41.            Label: PROVED (§§5,9 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
 Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R12 on §9 and §7 fixes at d10660927 ACCEPT (including the cap corollary); §10 pending.
-Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3)
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R12 on §9 and §7 fixes at d10660927 ACCEPT (including the cap corollary); R15 on §10 at 693a2507f ACCEPT; §11 pending.
+Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3,10–11; constructive localization in §11, not a further cap improvement)
 STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; internal cross-review, priority unverified).”
 
 # CRTWIND — changing the type at the K turn
@@ -287,8 +287,33 @@ This is sufficient for a marked Type II chamber at $X$: use $t=k$, sort $W,k-W$,
 * Calibration at these 27 selected inputs: for each distinct tested label take a random replacement with the same dyadic range, $0<X<p$, $X\equiv3\pmod4$, $(X/p)=-1$ (uniform, with replacement, eight runs with the stream seeded by $p$). Direct hit totals, counting repetitions in the controls, are **134** for the layer versus **153,133,141,138,174,113,146,144** for the controls. This does not suggest a special advantage for the extra mixed hits; neither this nor the sizes prove anything at an untested prime.
 
 ```sh
+# From repository root (needs data/z58/screens)
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_layer.py | diff -u data/z115/crtwind/layer.txt -
 ```
 
 **Remaining gap (Assessment).** It is open here whether the enlarged odd component must meet (1) on the hard primes. The successful cases are checks of that missing condition. Making more labels reachable is cheap compared with proving that a single one has the required divisor. In particular the rotation theorem does not prove (4) or give a rule to produce an `EXTRA` path.
+
+## 11. Descent inside a packet, without finding the least prime
+
+**Theorem 10 (PROVED rel. §7).** Suppose $p\equiv1\pmod8$, $p\equiv\pm1\pmod5$. Group the negative classes into packets under $F^{\pm1},L$ and inversion. From **any** negative token one can reach in its packet a token whose attachment has $t\le u=3\sqrt{p/41}$ and $d>s$. This takes $O(\log p)$ descent stages of $O(\log p)$ rotations each, without enumerating classes. In particular the least primitively represented odd norm of **each** packet is at most $u$. This is local to the support of §10 since $L\in\langle Q^2\rangle$.
+
+*Proof.* Take a negative ideal lattice, with squared length given by field norm divided by ideal norm. Its odd norms are $3\bmod4$ by genus (also immediate for $x,y$ odd, $W$ even in §7). An isotropic line mod 5 cuts out the sublattice given by multiplication by a prime above 5: these two distinct index-five sublattices have norms divisible by 5 and exhaust the two lines. Renormalize by dividing lengths squared by 5. Thus each integral rotation of §9 stays in the packet, since the columns span the full preimage of one line. Similarly the even-norm sublattice, dividing by 2, acts by $L$.
+
+In particular, given a primitive vector $e$ and $j\in\{1,2,5,10\}$ dividing its norm, we can use $\|e\|^2/j$ in the same packet. In a completion $e,f$ take the basis $e,jf$ and divide the Gram matrix by $j$: this applies exactly those prime cuts by the lines of $e$ (intersect them at 10). The vector stays primitive, so its new pairing with the second vector supplies a root of $-p$ at the new norm. Both primitivity and the normalization matter here: arbitrary divisors need not preserve the packet.
+
+Start with $M=x$ of the given token. At each step $M$ is an odd primitive norm of the packet. Complete to a basis and shear and reflect to make the off-diagonal the odd $0<v<M$ in its sign pair modulo $M$ (zero would give $M\mid p$, impossible). Put $y=(p+v^2)/M$. If $M>u$, take the following minimum $M'$:
+
+* For $3v\ge M$, run the first rotation on the shear with entries $(M,v-M,M+y-2v)$. At the terminal step take the smaller of the hit label divided by 5 and its companion of the same pair. These are allowed cuts of primitive vectors by the preceding paragraph. By their weighted average, $6M'\le 2M+y-2v\le13M/9+p/M$.
+* Otherwise run the second rotation on $(M,v,y)$. For an axis hit use the two axis labels with the hit divided by 5. For a diagonal hit use the hit label divided by 5, the first axis label, and the candidates from the first rotation after the §9 shear. The identical weighted sums as in (3) give $26M'\le 3(4M+y)\le37M/3+3p/M$.
+
+Consequently
+$$M'\le M-\frac{41M^2-9p}{78M}\le u+\frac{37}{78}(M-u).$$
+Since $M<p$ initially and $41M^2-9p$ is a positive integer above threshold, this contracts down to $M\le u$ in $O(\log p)$ stages. At each stage the trace bounds are $O(p)$, so §9's Gaussian valuation gives $O(\log p)$ rotations. At the end $h=(p+v^2)/(2M)>M$, and $(M,h,v)$ represents the resulting class pair by the shear of §7. It attaches with no swap, and $d>s$ by the final calculation of §9 at $M$ in place of $q$. ∎
+
+**EVIDENCE and limit.** The descent script independently of its path computes the packets by §7 CRT products, checks membership of *every* candidate after reduction, and checks all final tokens and the contraction inequality. Among 57,273 starts at the 1173 primes here up to $10^5$, at most three stages were needed. The least first coordinate in each packet is its minimum odd norm: any smaller primitive norm would be below threshold and already give a token by the last paragraph. Of 1568 packets, 87 have composite minima (e.g. 39 at 13049). Even the lexicographically first token's row is marked in only 1214 packets. At 58321 both packets have barren initial rows, at $(11,2651,1)$ and $(19,1535,3)$. Descent stops at a size condition, **not** a certificate. No implication from a packet minimum to the moving divisor required by (1) was found.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_descent.py | diff -u data/z115/crtwind/descent.txt -
+```
