@@ -1,7 +1,7 @@
-Result: Direct small-label attachment of the real quadratic odd carrier to the two-type compact chambers has no contact at 241, even allowing every real form and arbitrary positive arm lifts.            Label: PROVED (§1, elementary plus finite enumeration)
-Scope: Label matches specified in §1 only, not a barrier to changed squareclasses, large labels or parity proofs generally. No ES proof.
-Review: RHPARITY (Claude Opus) live R0–R1a on proposed §1 and independent checks of the unlifted signs. Committed text not yet reviewed.
-Triage: METHOD-CX (§1)
+Result: The odd set of normalized four-term rectangles has an exact quadratic-character test for its two even-denominator wings, with every ES solution on their boundary; its odd component can be barren even allowing arbitrary common-denominator and common-pair-sum transfers.            Label: PROVED (§§1–2, elementary plus finite enumeration)
+Scope: Also, no real-form contact at 241 for chamber labels below p even with arbitrary lifts (§1). Only the indicated supports are excluded. No ES proof.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc ACCEPT-WITH-FIXES (incorporated); R3–R5 on proposed §2 and independent rectangle counts. Full §2 not yet reviewed.
+Triage: METHOD-CX (§§1–2); BARRIER-SCOPED (§2 direction-preserving moves)
 STATUS delta: none
 
 # HPARITY — real quadratic parity versus the two-type chamber
@@ -35,11 +35,60 @@ For part 2 the table `data/z116/hparity/real.txt` gives all 14 rows as $(I,t,G,r
 $$7,11,19,23,31,35,39,55,63,71,99,115,127,131,139,155,163,179,199,$$
 all negative by modular powering. For part 3 let $M=(p+k)/4$. The input $p$ is square modulo $k$. On either sheet a K state requires $-G$ square modulo $k$ for some $G\mid M$, by the state equation and invertibility of $2w$. The replay tests every divisor and every residue at the respective lists of $k$ in the `no K roots` lines. ∎
 
-**Scope.** Both qualifications in part 2 matter. At 241 the I row $(t,G,r,s,d)=(23,7,3,20,6)$ has label $k_s=487$ of positive character. At 409 even the label $x=23<p$ works: the I row $(23,7,3,20,12)$ is marked ($m=0,n=4$) and $23\mid409-4^2$ with $4<\sqrt{409}$. The middle coefficient itself is not a form value in general; choosing an arbitrary odd $b<\sqrt p$ on the simple set is unrestricted because $A=1$ always works. Neither using such a coefficient nor changing the character in a transfer is covered by the proposition.
+**Scope.** In the single genus of discriminant $p$ all unit values have the one sign. Thus to reach II-$x$ or the positive-$G$ II-$k$ one needs an actual change of quadratic character, not more classes. Part 3 is only a panel fact: already at 577 one can use $k=3$ ($3\mid577-1$), $G=29$, $P=1,w=1,x=39$. Both qualifications in part 2 matter. At 241 the I row $(t,G,r,s,d)=(23,7,3,20,6)$ has label $k_s=487$ of positive character. At 409 even the label $x=23<p$ works: the I row $(23,7,3,20,12)$ is marked ($m=0,n=4$) and $23\mid409-4^2$ with $4<\sqrt{409}$. The middle coefficient itself is not a form value in general; choosing an arbitrary odd $b<\sqrt p$ on the simple set is unrestricted because $A=1$ always works. Neither using such a coefficient nor changing the character in a transfer is covered by the proposition.
 
 **Replay (exact finite checks; one lane engine).** `panel` columns: $p$, number of distinct candidate $k$ of part 3, total rows, total marks (checked against the separate z115 least-denominator implementation), number of distinct unlifted labels $<p$, number positive among them, number of rows with such a candidate from part 3 at **either** unlifted label, and how many of those rows carry marks. For the other inputs `extra` only exhibits a contact: $p,I,t,G,r,s,d,k,w$, checked using the actual mark. No complete graph claim for those inputs.
 
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 120 uv run --offline --no-project python -B scripts/z116_hparity_real.py | diff -u data/z116/hparity/real.txt -
+```
+
+## 2. A two-wing four-term windmill
+
+**Construction.** Keep exactly the nonconstant rank-one rectangles of four unit denominators summing reciprocally to $4/p$. Normalize the directions and put the $p$-divisible direction second. Keep both row orders. In coordinates the set is
+$$
+ \mathcal R_p=\{(A,B,C,D,U,T):\ TCD=A+B,\quad UAB=C+pD,\quad
+  (A,B)=(C,D)=1,\quad 4\mid UT\},\tag{2.1}
+$$
+all entries positive integers, with denominator matrix
+$$h\begin{pmatrix}AC&ApD\\ BC&BpD\end{pmatrix},\qquad h=UT/4.$$
+Row swap $S$ has **exactly one fixed point**: $A=B=C=D=1$, $T=2$, $U=p+1$. Thus this is a finite odd set with an involution independent of solutions. The odd source is the old defect $((p+1)/2,(p+1)/2,p(p+1)/2,p(p+1)/2)$ of `notes/z84/EGYPT_DESCENT.md` §§2.4–5. The restriction to rectangles allows a different analysis of its contacts. Compare also the rank-one refinement for rational packets in `notes/z108/REFINE.md` §2. The $4\mid U$ part is the coprime-$C,D$ version of `notes/z113/TRYHARD.md` NF3 with $(e,m)=(D,C)$, not a new identity for ES.
+
+**Normalization and bounds (PROVED).** Factor any rank-one matrix of positive integers uniquely into a scalar $h$ and two primitive positive vectors by taking out the gcd of all entries and the column gcds. If $p\mid h$, all four denominators are $\ge p$, forcing the constant matrix. Otherwise clearing the reciprocal sum shows that $p$ divides some coordinate of one vector. It cannot divide a coordinate in both, since then the product of the two vector sums is a $p$-unit and the two sides would have different valuations at $p$. After a transpose and/or column exchange the vectors are $(A,B)$, $(C,pD)$, giving
+$$4hABCD=(A+B)(C+pD).$$
+Since $(A+B,AB)=(C+pD,CD)=1$, this is exactly (2.1). Conversely a tuple gives the reciprocal sum by multiplication. To check the $p$-units and finiteness, take $A\le B$, $x=hAC$, $k=4x-p$. Directly,
+$$ kD=U A^2+C,\qquad (k-p)D=2C-UA(B-A).\tag{2.2} $$
+When $B>A$, the right side is at most 2: for $U\ge4$ use $C\le A+B$ and $2(A+B)-4A(B-A)\le2$; for $U<4$ use $2C\le U(A+B)/2$ and the same inequality. When $A=B$ both are 1, $TCD=2$ and $4\mid UT$ leaves just the stated fixed point, also satisfying $k\le p+2$. Thus $0<k\le p+2$, $x\le(p+1)/2$, hence $p\nmid hAC$, and $p\nmid B$ by $UAB=C+pD$. This proves the claimed normalization, and bounds $U,T,A,C$; (2.2) then fixes $D,B$. Notice that $p\nmid D$ was **not** required.
+
+**Theorem 2 (PROVED).** On $\mathcal R_p$ the following three conditions are equivalent:
+
+* $\chi(AB)=-1$;
+* the tuple belongs to at least one of the two wings $4\mid U$, $4\mid T$;
+* at least one denominator is even.
+
+The marks, defined as a pair of entries merging to one unit fraction, are exactly
+$$
+ 4\mid U:\ D=1\text{ or } C=1,\qquad
+ 4\mid T:\ A=1\text{ or } B=1.
+$$
+Modulo $S$, the $U$-marks give every unordered solution once ($D=1$ for II, $C=1$ for I); the $T$-marks give every unordered II solution twice. Count **merging pairs**, not just the rectangles that have one. On both wings $S$ is free and the orientation $\chi(A)=1$ selects exactly one representative.
+
+*Proof.* We have $(AB,CD)=1$ and $(U,CD)=(T,AB)=1$. For $4\mid U$, $C,D$ are odd, $CD\equiv3\bmod4$ and $p\equiv-C/D\bmod4AB$. By reciprocity $(AB/p)=(AB/CD)$: at odd primes of $AB$ use $(p/q)=(-CD/q)=(q/CD)$, and if $AB$ is even use $p\equiv-CD\bmod8$. But $AB\equiv-A^2\bmod CD$ gives sign $-1$. For $4\mid T$, $AB\equiv3\bmod4$ and $AB\equiv-A^2\bmod4CD$, so $(AB/p)=(p/AB)=(-CD/AB)=-1$ since the even character $(CD/\cdot)$ modulo $4CD$ takes value $1$ at $AB$. Off both wings $U,T\equiv2\bmod4$. All four directions are odd, $AB,CD\equiv1\bmod4$, and $(p/AB)=(-CD/AB)=(AB/CD)=1$. Here every denominator is odd. Conversely if all are odd, then $A,B,C,D,h$ are odd, $U,T$ both even and $UT=4h$ forces each to be $2\bmod4$.
+
+A diagonal merge would require $AC+BpD\mid h$ or $BC+ApD\mid h$ by coprimality. Each sum exceeds $p$, but $h\le x<p$. Merging the first column requires $A+B\mid h C$, i.e. $4D\mid U$, equivalent to $D=1,4\mid U$. The second requires $4C\mid pU$, equivalent to $C=1,4\mid U$. The two row merges require respectively $4B\mid T,4A\mid T$. For $U=4G$ and $D=1$ or $C=1$ these are the two usual coprime normalizations in `notes/z84/EGYPT_DESCENT.md` §1. For $T=4t$ orient $A=1$; then $B=4tCD-1$ and $C+pD=UB$, so $4tCUD=C+U+pD$. This is a II tuple with coprime outer pair $C,U$ and parameters $D,t$. Conversely either order of the outer pair recovers the rectangle; these are distinct since a II outer pair is unequal. The merged denominators are $tUC,ptUD,ptCD$. ∎
+
+**Obstruction (PROVED).** On the quotient by row swap, allow arbitrary moves keeping either primitive direction: same unordered $\{A,B\}$ or same $(C,D)$. The entire source component is $C=D=1$. It meets a mark iff $(p+1)/2$ has a prime divisor $3\bmod4$.
+
+Indeed, for $C=D=1$ one has $AB\mid p+1$. In any other tuple with the same $A,B$, we must have $C\equiv D\bmod AB$. If different, $AB+1\le CD\le A+B\le AB+1$, forcing $T=1$, $\{C,D\}=\{1,AB+1\}$. But on the original tuple $AB$ must be odd: otherwise $U=(p+1)/AB$ and $T=A+B$ would both be odd. Hence the new $C+pD$ is odd, incompatible with $4\mid U$. If $C=D$ they are both 1. This proves closure, and the same $(C,D)$ move reaches every stated point. In the component $4\nmid U$, so only $A=1$ or $B=1$ with $4\mid A+B$ can give a mark, exactly the divisor criterion (take one prime). This is the classical family of EGYPT_DESCENT Cor. 7.1, here with necessity for these moves.
+
+**Even adding all shared terms and pair sums fails (finite enumeration; METHOD-CX).** Permit in addition any common denominator or any common sum of two unit fractions from the two rectangles. At $73$ the source component consists of five unordered rectangles, listed in `data/z116/hparity/rect.txt`, none marked. This includes arbitrary paths of such contacts. Passing back to ordered rectangles, that component has $2\cdot5-1=9$ points. Consequently no second involution supported on its components can have only mark fixed points. Other barren inputs include $193,2521,51913,102001$. This is **not** the unrestricted four-term flip graph — the latter can even escape at 73 (EGYPT_DESCENT §3.3).
+
+**Screens.** The odd source alone is present at odd squares. The required change to a negative wing is impossible there: the character proof works with Jacobi symbols on unit tuples with $(AB C,p)=1$. This distinguishes the coprime $4\mid U$ subfamily from the full NF3 square example. At 8 one would need $8\mid UT$; the sole row-fixed source does not survive at $241$. The $131$ input is outside the character hypotheses; the K transfer in §1 also fails there. The prime normalization and two-type converse are not asserted at composites (including $4545$). Neither type nor $G$ is restricted; (★) can vanish while other boundary marks persist. Neither the orientation nor existence of the rank-one array supplies a boundary point. The whole complement of the two wings is odd and both wings are even **on ordered tuples**; one would need a new matching across the character split that breaks the order symmetry at some marks.
+
+**Replay.** For a second enumeration of the U- and T-mark multiplicities the script compares with the z115 least-denominator method. From (2.2), $C\mid x$, $L=4x/C=UAT$, $R=UA^2\mid L^2$, $k\mid R+C$ and $(L,R)=UA$ since $(T,A)=1$; these recover the full tuple. The script tests every pair by rational arithmetic. Columns after the five tuples: $p$, unordered size, sizes of the two wings (may overlap), size off both, marked rectangles, size and marked count for each of the two source components (directions; enlarged). One enumeration engine for the components.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 135 uv run --offline --no-project python -B scripts/z116_hparity_rect.py | diff -u data/z116/hparity/rect.txt -
 ```
