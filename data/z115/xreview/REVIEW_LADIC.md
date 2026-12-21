@@ -19,6 +19,15 @@ Status: IN PROGRESS.
   normalisation of C replayed (twisted triangle/inversion exact at 13,17,29).
 * #4 — pin 1 audit (below); hostile notes on the P_A(t) mod-p trace plan (weighted count, degree ≫ p, linear relations
   cannot localise record zeros).
+* #5 — Siegel-period/Hecke direction: classical linear object; the rectangle "positive avatar" is the q+1-sublattice partition
+  identity (tautological positivity; zeros propagate downward, wrong direction for "few contacts"); level-qp summands leave
+  the prime-level decoder.
+* #6 — N(q) rectangle formula replayed (564 brute-force tests, 0 mismatches); corner r_t=s_t=1 with 4t|q is the standard
+  Type II tuple (a,b,d,D₀)=(i,y,t,q/4t) — re-encoding; heuristic "min q* ≡0 (4)" counterexample 114601 checked (prime, ≡1 (8),
+  χ(87·412)=−1, 87·412·16−87−412=5p, q/t=16/5).
+* #7 — U_iU_y support criterion replayed: exact pairwise bijection with ordered coprime Type II pairs at all 59 primes
+  p≡1 (4) below 700 (828 pairs). Dictionary; support patterns are not finitely many character conditions; demand F2/4545
+  discipline for the planned polynomial/rank step.
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -33,6 +42,9 @@ Status: IN PROGRESS.
 | §3 formula (4) | `coef4.py` | 0 mismatches, all (A,j), p=13,17,29,41 |
 | §4 board pairs (a,b,Z) | `heis.py` | (5,4,1)/(5,4,5) at 15121; (4,4,2)/(4,4,0) at 26881 |
 | pinned script | `pin1/s.py` in repo layout | REPLAY-OK (5.5 s) |
+| rectangle count N(q)=q−1+2Σ(q+1−e_t)₊ (live 00:07) | `rect.py`, `rect2.py` | 357+207 brute-force tests, 0 mismatches |
+| 114601 heuristic counterexample (live 00:07) | inline sympy | confirmed |
+| U_iU_y support ⇔ coprime Type II pair (live 00:11) | `gr4.py`, `gr4c.py` | exact equality of pair sets, 59 primes <700 |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
