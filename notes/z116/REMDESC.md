@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); an independent Type I basis change gives a strict partial drop above its threshold (§17; strict on H traps of §18); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§§14–16: even choosing *any divisor of the pooled product* of the levels, budgets and lifts leaves infinitely many singleton sinks for every fixed cost allowance; no unconditional infinitude or numerical instance of the H templates); §17 PROVED (elementary basis construction, asymptotic consequence rel. genus theory, Siegel and Burgess); §18 CONDITIONAL on H for the isolated inputs
+Result: Effective $K_{\rm gen}(p)\ll p^{0.1855}$ at primes $1\bmod4$ (§19, PROVED rel. effective Burgess and fixed-AP PNT; cross-review owed); not a bound for $K_{\rm sub}$ or $g$. Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); an independent Type I basis change gives a strict partial drop above its threshold (§17; strict on H traps of §18); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§§14–16: even choosing *any divisor of the pooled product* of the levels, budgets and lifts leaves infinitely many singleton sinks for every fixed cost allowance; no unconditional infinitude or numerical instance of the H templates); §17 PROVED (elementary basis construction, asymptotic consequence rel. genus theory, Siegel and Burgess); §18 CONDITIONAL on H for the isolated inputs
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations). R11 on 2fab8fc7e: §16 CONDITIONAL on H, ACCEPT at proof-sketch level (not full verification of the fourth affine and growing-$G$ I cases). §§17–18 review pending.
-Triage: METHOD-CX (§§2,4,6,10–16,18; infinite families §§11–16,18), BARRIER-SCOPED (§§7–9); §17 partial descent only, not a cap record.
-STATUS delta: none
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations). R11 on 2fab8fc7e: §16 CONDITIONAL on H, ACCEPT at proof-sketch level (not full verification of the fourth affine and growing-$G$ I cases). R12 on dae00d485 ACCEPT §17 mechanics (independent basis checks), §18 CONDITIONAL on H, ACCEPT at sketch level. §19 cross-review owed.
+Triage: RECORD (§19, repository comparison only, priority not checked externally); METHOD-CX (§§2,4,6,10–16,18; infinite families §§11–16,18), BARRIER-SCOPED (§§7–9); §17 partial descent only, not a cap record, no iteration to zero.
+STATUS delta: §1D pointwise breaks, replace just $K_{\rm gen}(p)\ll p^{0.187}$ by $K_{\rm gen}(p)\ll p^{0.1855}$ (`notes/z116/REMDESC.md` §19, effective, cross-review owed).
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
 
@@ -865,13 +865,13 @@ $$
  [k,4\ell u,\ell t]\sim F,\qquad k=L_u\ll_\epsilon (d\ell)^{2+\epsilon}/B,\qquad
  d\mid u,\quad d\mid e,\quad 0\le e<u<d k.\tag{11}
 $$
-Here the form notation gives the whole middle coefficient, and equivalence is proper (determinant one). In particular $\ell d^2$ divides both $\ell u^2$ and $((p+k)/4)^2$. The full exit would require $\ell u^2\mid((p+k)/4)^2$. One can keep a prescribed part while reducing the absolute cost: in this class **every** I state above the bound for $d k$ admits a strict drop by a change of basis and a new quotient $j$, with the indicated part paid on arrival. Indeed its Gram matrix has the same determinant and represents $k\equiv-p\pmod{4\ell}$, so the two compatibility tests hold in its reduced basis. The form dictionary is that of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md); (11) concerns the partial state before payment, not a class criterion for a mark.
+Here the form notation gives the whole middle coefficient, and equivalence is proper (determinant one). In particular $\ell d^2$ divides both $\ell u^2$ and $((p+k)/4)^2$. The full exit would require $\ell u^2\mid((p+k)/4)^2$. One can keep a prescribed part while reducing the absolute cost: in this class **every** I state above the bound for $d k$ admits a strict drop by a change of basis and a new quotient $j$, with the indicated part paid on arrival. Indeed its Gram matrix has the same determinant and represents $k\equiv-p\pmod{4\ell}$, so the two compatibility tests hold in its reduced basis. The form dictionary is that of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md). For $d=1$ the balanced-form split-support bound $k\ll\ell^{3/2+o(1)}$ is already [z81 GAP_ES Lemma A](../z81/GAP_ES.md). Here we prescribe the proper class and a paid factor $d$, lifting all the way to a compact state; (11) is not a class criterion for a mark.
 
 **Proof.** $B\le2\sqrt{\ell/3}<\ell$ and $(a,B)=1$ by the determinant. Prescribe $(x_0,y_0)$ modulo $4d$ with $F(x_0,y_0)\equiv-p$. This is the compatibility at 4; at every odd prime dividing $d$ the nonsingular binary form represents every unit, by diagonalizing and intersecting two translates of scaled square sets of size $(l+1)/2$ modulo the prime $l$. A nonzero partial derivative lifts the pair through each prime power. Take
 $$
  0<X\le4d\ell,\qquad X\equiv Bx_0+a y_0\pmod{4d},\qquad X^2\equiv-pB\pmod\ell.
 $$
-Solve $Bx+ay=X$ in the prescribed classes, possible by Bézout. Start with $1\le y\le4d B$ and translate by $(-4da,4d B)$ until $(x,y)=1$. This takes $(d\ell)^{o(1)}$ steps: common primes must divide $X$, none divides $4d$, and each forbids at most one class of the translation parameter. Inclusion–exclusion on $m=\omega(X)$ primes loses at most $2^m$ on an interval and the surviving product is at least $2^{-m}$, so length $2\cdot4^m$ suffices by the divisor bound. Then
+Solve $Bx+ay=X$ in the prescribed classes: set $x=x_0+4d m,y=y_0+4d n$ and use Bézout on $Bm+an=(X-Bx_0-a y_0)/(4d)$, since $(B,a)=1$. No inversion of $B$ modulo $4d$ is needed. Start with $1\le y\le4d B$ and translate by $(-4da,4d B)$ until $(x,y)=1$. This takes $(d\ell)^{o(1)}$ steps: common primes must divide $X$, none divides $4d$, and each forbids at most one class of the translation parameter. Inclusion–exclusion on $m=\omega(X)$ primes loses at most $2^m$ on an interval and the surviving product is at least $2^{-m}$, so length $2\cdot4^m$ suffices by the divisor bound. Then
 $$
  k=F(x,y)=\frac{X^2+\ell y^2}B\equiv-p\pmod{4d\ell},\qquad
  k\ll (d\ell)^{o(1)}(d^2\ell^2/B+d^2\ell B).
@@ -903,3 +903,73 @@ This uses Burgess's least-nonresidue bound $\ell\le p^{\theta+o(1)}$ (as in `HAR
 **Contact checks.** At constant $s$, neither $\ell$ nor $q$ divides a fixed moving budget part, and $\ell\nmid s$. The Jacobi tests are unchanged. At primary II the only possibilities again have $G=1,u=r,H=1,5$; now $h_*=(4e-1)H$ by reduction modulo $r$, forcing $H=1,e=E_0$ by primality. At secondary II with constant arm or with $G$ linear and zero cost for $s=Qh$, the exclusions become $H+h_*\ne4h_*e$ and $H+h_*\ne0$ for $H=1,5$. At $s=Qh(Q+1)/4$, evaluation at $Q=0,-1$ is unchanged. No altered secondary-I test is needed.
 
 For affine growing labels the first five triples in §16.3 are unchanged, the last two still have negative intercepts. For the four individual quadratic rows, replace $6q$ by $2h_*q$ in $B$ and $9q^2$ by $h_*^2q^2$ in $C'$, replacing the fixed multipliers in the denominators by those specified above. The products still have just one square constant $q\cdot(1/q)$: now the two negative affine ratios are $-h_*q$ and $4r^2-h_*q$. At the second and fourth quadratic rows, $h't=h_*q$ requires $t=q$ or $h_*$ as both are primes $3\bmod4$. The fourth row still requires the extra factor $A$. In the second $Gu^2=r^2$ and $t=q$ give just the launch. Indeed with $G=1$, the other possibility $4e-1=q$ is too large. For primary I the second and third ratios are now fixed positive constants times $q/(h_*q-r^2)$ and $q/((h_*+1)q-r^2)$, again nonintegral eventually. The signs and parity in secondary I and the positive-locus argument are unchanged. In its last monomial test the pair $q,-h_*q$ gives $T=h_*q/(h_*-1)$, not integral. This proves the claimed isolation. Apply (11) with $p$ sufficiently large and $B\ge1$ to get the drops; no class-number estimate is needed for them. ∎
+
+## 19. A cheaper nonlocal launch: the genus threshold
+
+**Theorem (PROVED rel. effective Burgess and PNT in fixed progressions; cross-review owed).** At every prime $p\equiv1\pmod4$ write $\ell$ for the least quadratic nonresidue and $\theta=1/(4\sqrt{\mathrm e})$. Effectively, for every $\epsilon>0$,
+$$
+ K_{\rm gen}(p)\ll_\epsilon \ell^{1+(53/36)\theta+\epsilon}
+ \ll_\epsilon p^{\theta+(53/36)\theta^2+\epsilon}.
+$$
+The limiting exponent is $0.18548268\ldots$. This improves $\theta+(3/2)\theta^2=0.18612136\ldots$ in [z81 GAP_ES §§1,10](../z81/GAP_ES.md), **repository comparison only**. The quantity is the first $3\le k<p$, $k\equiv3\pmod4$ for which $-1$ belongs modulo squares to the subgroup generated by prime factors of $M=(p+k)/4$ in the units modulo $k$; equivalently no odd real character there is trivial on all the factors. One can include $p$ since $p\equiv4M\pmod k$.
+
+For every sufficiently large hard $p$ we can actually launch in the compact graph with $e\ll_\epsilon \ell^{1+(53/36)\theta+\epsilon}$, in II if $\ell$ is sufficiently large, by the construction below. No numerical claim of optimality. This is a true lower-cost move from any more expensive state, not a solution to the low-cost problem. In particular it is **not** a new bound on $g(p)$, on $K_{\rm sub}$, or on the capped relaxation.
+
+### 19.1. Split representatives uniformly in the target
+
+The new step is to vary the auxiliary discriminant in the lift of z81 Lemma A. For $B$ large, outside $O_\epsilon(B^{1-c_\epsilon})$ primes $b\in(B,2B]$ with some $c_\epsilon>0$, the following holds for **every** $w\in\mathbb F_b^*$ with $(w/b)=-(-1/b)$. There exists a positive
+$$
+ s\equiv3\pmod4,\qquad s\equiv w\pmod b,\qquad s\ll_\epsilon B^{53/36+\epsilon},\qquad
+ -b\text{ a unit square modulo }s.\tag{12}
+$$
+All constants are effective. The average over $b$ below is **not** an average over the input $p$.
+
+Put $N=\lfloor B^{17/72}\rfloor$ and take $m,n$ prime in the disjoint intervals $(N,2N],(2N,3N]$ with $m\equiv1,n\equiv-b\pmod4$, and both split for $-b$. Outside $O(B^{1-c})$ primes $b$, each set has size $\gg N/\log N$. Indeed for each of the three possible prime lists before imposing splitting, of size $J\asymp N/\log N$, sum the square of $\sum_{l\text{ on list}}(-a/l)$ over integers $B<a\le2B$. The diagonal costs $O(BJ)$, the off-diagonal $O(J^2 N^2)$ by zero mean over a period $\le9N^2$. Chebyshev gives the assertion. This step works equally with either residue of $b\bmod4$.
+
+Take both signs of the roots
+$$
+ X=\{x:x^2=m\},\qquad Y=\{y:y^2=w n/4\}\quad\text{in }\mathbb F_b
+$$
+over these primes. They exist: for $b\equiv1\pmod4$ the split primes satisfy $(l/b)=(-1/l)$, and for $b\equiv3\pmod4$ they satisfy $(l/b)=1$. We will force $xy$ to have a small least positive representative.
+
+**Energy, with the exceptional set independent of $w$.** For a set $U$ write $T_4(U)$ for the number of ordered additive equalities four terms against four, repetitions allowed. For every fixed $\delta>0$, outside $O(B^{1-\delta})$ primes $b$ we have
+$$
+ T_4(U)\le B^\delta N^4
+$$
+simultaneously for all sets of roots of $x^2=\gamma l$, $l$ any primes in $(N,3N]$, $\gamma\in\mathbb F_b^*$ fixed within the set. Here is the elementary radical-norm argument (compare the average modular-root energies of Kerr–Shkredov–Shparlinski–Zaharescu, arXiv:2103.09405, Thm 1.3, cited in `LITERATURE_AUTOMORPHIC.md`; no estimate from that paper is required). Tuples of eight primes in which all multiplicities are even number $O(N^4)$, with at most $2^8$ lifts per tuple. For every other tuple $(l_i)$ the integer
+$$
+ \prod_{\sigma\in\{\pm1\}^8}\Big(\sum_{i=1}^8\sigma_i\sqrt{l_i}\Big)
+$$
+is nonzero by linear independence of square roots of distinct primes (independent sign changes in the multiquadratic field), and of size $O(N^{128})$. It is integral by symmetry in each sign. Every modulus $b$ allowing the additive equality for **any** such $\gamma$ divides it: divide the equality by a square root of $\gamma$ in the algebraic closure, and reduce the sign product polynomial. Thus each tuple costs only $O(1)$ primes. The sum of the maximal energies is $O(B N^4+N^8)=O(B N^4)$, proving the assertion. No union bound over the target class is needed.
+
+**Bilinear step.** For $h\not\equiv0\pmod b$, $S_h=\sum_{X,Y}\exp(2\pi i hxy/b)$ satisfies
+$$
+ \frac{|S_h|}{|X||Y|}\le
+ \left(\frac{b\,T_4(X)T_4(Y)}{(|X||Y|)^8}\right)^{1/32}
+ \le B^{-1/36+\delta/16+o(1)}.
+$$
+Indeed apply Hölder of order four to the outer $x$ sum, expand the fourth power inside with signs $++--$, then apply Hölder of order four to the outer $Y^4$ sum. The result is
+$$
+ |S_h|^{16}\le (|X||Y|)^{12}\sum_{u,v} R_X(u)R_Y(v)\exp(2\pi i huv/b),
+$$
+where $R_X$ counts signed $++--$ sums of four elements, and likewise $R_Y$. The last sum is at most $\sqrt{b T_4(X)T_4(Y)}$ by Cauchy and additive orthogonality. Finally $(1-8\cdot17/72)/32=-1/36$. The normalized Fourier $\ell^1$ norm of an interval indicator is $O(\log b)$ by the geometric series. Taking $\delta$ sufficiently small relative to $\epsilon$, some $xy$ has least representative $1\le r_0\le B^{1-1/36+\epsilon/4}$. Set $r=2r_0$, $D=mn$, so $r^2\equiv wD\pmod b$.
+
+**Primitive support.** Choose $v$ odd positive with $r^2+bv^2\equiv0\pmod D$, possible since $-b$ is a unit square there. In this progression of step $2D$ avoid all odd prime factors of $r$ **outside** $D$, giving $v\le D B^{o(1)}$ by the inclusion–exclusion argument of §17. Shared primes of $r,v$ inside $D$ are harmless: they already split! Thus every prime dividing
+$$
+ s=(r^2+bv^2)/D
+$$
+has $-b$ a unit square modulo it, since away from $D$ one can divide by $v^2$ and $b\nmid r$. Also $s$ is odd, $s\equiv b/D\equiv3\pmod4$, so the square roots lift to the full modulus. Finally $s\equiv w\pmod b$, and both $r^2/D$ and $b v^2/D$ are $O_\epsilon(B^{53/36+\epsilon})$ since $D\asymp B^{17/36}$. This proves (12).
+
+### 19.2. Return to the prescribed prime
+
+Use the effective auxiliary-prime mass argument of z81 §10. In detail, suppose $\ell\equiv1\pmod8$ is sufficiently large, let $y=\ell^{\theta+\eta}$ with fixed small $\eta>0$, and choose $Z=\ell^{1/4+\xi}$ such that $1<\log Z/\log y<\sqrt{\mathrm e}$. At least $(1-\log(\log Z/\log y)+o(1))Z$ integers through $Z$ are $y$-smooth by deleting the multiples of larger primes, whereas only $(1/2+o(1))Z$ have positive character modulo $\ell$ by Burgess. Every negative smooth integer uses a negative prime $b\le y$. Hence
+$$
+ \sum_{b\le y\text{ prime},\ (b/\ell)=-1}1/b\gg_\eta1.
+$$
+The exceptional primes of (12) in dyadic ranges $B\ge B_0$ have total reciprocal mass $O_\epsilon(B_0^{-c_\epsilon})$. Choose $B_0$ large enough and use a nonexceptional $b$, allowing also $b\le2B_0$ handled separately. For any such bounded $b$ there is an effective fixed bound in (12), by taking a prime in the prescribed reduced progression modulo $4b$ (Dirichlet and finite search; $-b$ splits by reciprocity). Here $b$ is odd since $(2/\ell)=1$.
+
+Take $w=-p/\ell\bmod b$, a unit with $(w/b)=-(-1/b)$ since $b<\ell$, so $(p/b)=1$ and $(\ell/b)=-1$. Get $s$ from (12); in particular $s<\ell$ for large $\ell$. Set $k=\ell s$. We have $k\equiv3\pmod4$, $b\mid M$, and $-bp$ is a square at every prime of $k$: at $\ell$ both $b,p$ are nonsquares and $-1$ is a square, while at primes of $s$ use (12) and minimality of $\ell$. Thus $-1$ is in the squareclass span of $b,p$. Moreover $4b u^2\equiv-p\pmod k$ has a root $0<u<k/2$. For the compact II launch take $G=b,t=k$, $j=\lfloor(M/b+u^2)/(ku)\rfloor$, $v=jk-u$ and $e=(M/b-uv)/k$. This gives $0\le e<u<v$ since $p\gg b k^2$ with room to spare by Burgess. This is a direct state construction even when $s$ is composite.
+
+For $\ell\equiv3\pmod4$ use $k=\ell,G=1$; for $\ell\equiv5\pmod8$ use $k=3\ell,G=2$ when $\ell>3$ (then $p\equiv1\pmod3$, $2\mid M$ and $-2p$ is square at both primes). For $\ell=2$ the level 3 already has even $M$. For bounded odd $\ell$ and arbitrarily large $p$ one may instead use §17's elementary compatible class and $d=1$: $k\equiv-p\pmod{4\ell}$ and $-\ell$ is a square modulo $k$ by $kt=1+4\ell u^2$. Any remaining bounded prime inputs are absorbed effectively by the canonical $q$ of CRTWIND Lemma 4 when $p\equiv1\pmod8$. This proves the theorem by taking $\eta$ and the slack of (12) sufficiently small.
+
+**Screens / missing step.** The nonresidues and prime minimality are essential (F1,F3), the construction uses the 4-specific square and parity with no even coefficient imposed in general (F2), and we force only a compact state, not a mark on a restricted line (F4). The rank step still has an unpaid digit: $u\mid M/b$ is not forced. Even full splitting of $-b$ is only used to take one square root; we never infer a funded ratio from a character test. In particular the proper distinction against the §10 subgroup bound of z81 remains.
