@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `f72e205eb` (§§1–19.7).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `b248a06b0` (§§1–20).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -35,6 +35,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 17:03 | `0219f5a1382512c4c3866f997ce7cd6e53dc808e` | Review line; explicit cusp-fan coordinates for the §19.2 grid squares; no estimate changed | **ACCEPT** |
 | 17:10 | `1e053fad7408cf683741e3b17f1cda0aaab88dbe` | §19.7 corollary: ≫p^δ edge-disjoint middles of length ≪p^{1/11} (residual min-cost flow + same cuts), prefix-free g words, ≫p^{8/11} free generators at one odd winding | **ACCEPT** (by reading) |
 | 17:12 | `f72e205eb1dadb2d0821272d003283d0114904c2` | Review line; prefix code read letterwise | **ACCEPT** |
+| 17:41 | `b248a06b09b379dfc86f44b094b2a4433733ac24` | §20 forced top of the signed Hardy spectrum: max of H_p on χ=−1 exactly at (p+q)/2 and partner; ordered layers 2H−2=p/r+O(r log²p) through q²; dual-peak exit at the top; CRT/Dirichlet failure through q^{2−ε} | **ACCEPT** (§3.12) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -72,7 +73,9 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #39 ≈17:05 — pin review fae8c1ca3 (below).
 * #40 ≈17:06 — 0219f5a13 ACCEPT (text); all nine author replays diff-clean at this SHA.
 * #41 ≈17:11 — 1e053fad7 §19.7 ACCEPT (by reading).
-* #42 — f72e205eb ACCEPT (letterwise prefix code).
+* #42 ≈17:13 — f72e205eb ACCEPT (letterwise prefix code).
+* #43 ≈17:40 — maximizer replay (184/186 primes ≡1 (8) <6000).
+* #44 — pin review b248a06b0 (below).
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -157,8 +160,13 @@ Replays: author pressure script diff-clean; own `ifs.py` (mpmath, 30 digits) giv
 endpoint values 1.0326/1.0459 at s=9/11; closed forms for b,c match my conjugated block matrices. Pressure ⇒ finite iterate with
 Σ min-derivative^δ>1 (δ>9/11), blocking preserves EISEN/MINWIND hypotheses; (34) bookkeeping re-derived. ACCEPT.
 
-## 4. Overall verdict (at `f72e205eb`) and scope
-**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
+### 3.12 `b248a06b0` (§20)
+Replays: author scripts diff-clean; maximizers (184/186 primes ≡1 (8) <6000; ties at 17, 73); layer formula (37) with error
+≤0.0075·r log²p at p≈10⁵–10⁶ (`hmax.py`, `layer.py`). Read: transfer (35)/(36), Fourier cot formula, collinearity and box counts,
+layer ordering via Burgess–Vinogradov, top-layer exit, CRT failure construction. ACCEPT; NULL for ES.
+
+## 4. Overall verdict (at `b248a06b0`) and scope
+**ACCEPT** for §§1–20 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
 pressure step §19.6 machine-checked by two engines; §19.7 corollary: ≫p^δ edge-disjoint short middles, ≫p^{8/11} free generators at one
 odd winding ≪p^{1/11}) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
@@ -168,7 +176,8 @@ submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §
 two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
 restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
 cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
-score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
+score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8); §20 forced maximizers of the signed Hardy
+spectrum and a CRT failure of their dual peaks through q^{2−ε} — NULL for ES, scoped barrier).
 Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/11} (§19; ineffective,
 reviewed by reading, relaxation only) (fixes of #36 applied at 6adbb3529); a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
