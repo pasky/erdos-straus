@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -39,6 +39,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 15:54 | `ba2dc7276b495fff245da2e3249130f6af2942f3` §17 | full (§13 below) + exact replay of §17.4 | **ACCEPT** |
 | 16:12 | `48417ee108db4b484719aa665c740c90c1c0c8d3` §18 | full (§14 below) + replay of §18.4 | **ACCEPT** |
 | 16:18 | `ceb845cc98af5a23bb57adc237ff7b3bf0ebf285` §19 | full (§15 below) + screen replay | **ACCEPT** |
+| 16:45 | `2e83a63abb3262fb4a1650bedf9bb7d8eec27dbe` §20 | full (§16 below) + control replays | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -411,3 +412,19 @@ Replay (mine, divisor screen using the necessary `s|pr²+4`, `r≤√(p+1)`): (3
 
 Assessment: a correct sharp refinement; the exception is four-only but sporadic, not a supply. Verdict ACCEPT. Triage
 METHOD/BARRIER-SCOPED. No STATUS delta.
+
+## 16. Pin `2e83a63ab` — §20 radical gap on denominators with a moving simple prime
+
+Claim (rel. (V)): if `log rad P=o(H)` and a prime `q→∞` with `q∥P`, `gcd(kW,P)=1`, then for any fixed algebraic c>0,
+`z≠c` implies `log⁺(1/|z−c|) ≤ log rad(kW)+o(H)` in both charts; consequently (P=pU, U→1 profinitely) contact
+`|z−c|≤P^{−δ}/rad(kW)` to a split c pays E(h,p).
+
+Hand verification: toric count, corner then two one-component blowups (`min(2L,M)`), the curve step with integers
+`U₁,U₂` (`U₁/gcd=P`), forced zero off the poles via the growing q, `P=γT^d` with `d=1`, polynomiality of k,W, `kW=αP+b`,
+abc, and `|z−c|≍1/P`. No gap. Remark: the order of choices for `U=q·l^{i!}` (q first, then i) should be explicit.
+
+Control replays (mine): at 131 the lag is exactly −412 (symbolic); the no-simple-prime family `P=2T⁵` has lag
+`9(5T−12)/4`, and at `T=98·7^n` (n=80,160) contact/H = 0.797, 0.799 against log(kW)/H = 0.599, 0.600, as stated.
+
+Assessment: correct; the criterion is h-blind and the matched scale is attained at a failure, so a strict margin is the
+whole problem. Verdict ACCEPT. Triage METHOD + METHOD-CX. No STATUS delta.
