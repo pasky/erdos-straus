@@ -190,3 +190,8 @@ corroborated by independent replays).
   boundary with a short lattice row is the stated difficulty. EISEN's O(log p) initial allowance blocks any ES deduction anyway.
 * RETIRED (author): global maximizer of jk/(x+y) (6/295 exceptions, #32); uniform linear conductance for arbitrary sublevel sets
   (long cusp grids are the obstruction).
+
+### Addendum to §3: §19.7 `1e053fad7` / `f72e205eb`
+Read in full (#41–#42): residual min-cost-flow cuts (no flow enters S_j; exactly k used arcs leave; unused anchors on the correct
+sides), unused outflow ≥ Q_j/2, residual sink distance O(p^{1/11}), successive shortest paths and decomposition, letterwise prefix
+code from O(1/p) slit intervals around −x, pigeonhole to ≫p^{8/11} free generators at one odd ν₀. ACCEPT (by reading).
