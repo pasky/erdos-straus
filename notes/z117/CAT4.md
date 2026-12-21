@@ -1,7 +1,7 @@
 ## §0
-Result: The Ankeny–Artin–Chowla test is an exact inverse-carry moment, but low-degree polynomial weights in the carry cannot localize termwise even to divisor labels from the full ES fibre.   Label: PROVED (relative to the classical inputs specified in §§2–4); EVIDENCE (§5); Assessment (§§1,6)
-Scope: One large prime at a time; an obstruction to sparse *termwise* support, not to global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
-Review: none (pre-commit Opus discussion of the slate only)
+Result: Mixed higher-weight genus signatures at square-mimicking primes are strict positive mixtures of square signatures; low-degree inverse-carry weights cannot localize termwise even to divisor labels from the full ES fibre.   Label: PROVED (relative to the classical inputs specified in §§2–4,7); EVIDENCE (§5); Assessment (§§1,6)
+Scope: Resolves the mixed higher-weight **genus** cone question of `Z60_SIGNED.md` §4.1, not the pure cusp case. The carry obstruction concerns sparse *termwise* support only, for degree `o(p^{1/4}/log p)` polynomials on fixed cells (including quadratic signs), not global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
+Review: Cross-model internal hostile Opus, `CAT4.review` R4 on §§1–6 at `80dc6fb40` ACCEPT-WITH-FIXES (scope and attribution addressed); §7 pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -23,12 +23,12 @@ implies `λ | s+1`; putting `a=(r+1)/λ, b=(s+1)/λ` gives `p=λab−a−b`, hen
 |---|---|
 | F1 odd `m²` | Full ES may hold by scaling; Type I/II with the required coprimalities cannot. H has only Jacobi `−1` labels at `n≡1 (4)` (`Z60_DYNAMICS.md` Lemma 2). The *imprimitive* character and first-moment sums in §2 survive prime-square lifts; this is not the Jacobi character of the square. |
 | F2 numerator 8 | `8/131,8/241` genuinely fail (`FRONTIER.md` §4.2). At 241 even the quadratic carry test fires while `8 | λ` gives no H analogue (§5). At 131 that moment is zero by odd parity, not a test of the conjecture. Mere nonvanishing does not supply a 4-specific step. |
-| F3 composites | The prime-field steps use primality. The H implication itself also works on unit labels at composites and cannot give a hit at the 285 (★) zeros. In particular 4545 misses all T (`Z58_STRUCT2.md` §4), not all ES. |
+| F3 composites | The prime-field steps use primality. The H implication itself also works on unit labels at composites and cannot give a hit at the 285 (★) zeros. In particular `N_II(4545)=0` (`Z58_STRUCT2.md` §4), so no T; ES holds by the scaled triple `(1515,9090,9090)`. |
 | F4 restricted primes | All 14 (★) zeros have **nonzero** quadratic carry moment AND nonzero nonsquare-half sum (§5); `3361` has H but misses `II₁ ∪ I_q` (`notes/z84/GEOM_LATTICE.md` §12). These disprove threshold-free localizations to the indicated lines, not eventual claims. |
 
 ## 2. Which moment? (PROVED)
 
-Write `q_p(r)=(r^{p−1}−1)/p mod p`, `χ=(·/p)`, `p≥5`, and `S_j=Σ_{r=1}^{p−1}r^j λ(r) mod p`. For even `2≤j≤p−3`,
+The Fermat-quotient congruence and the Ankeny–Artin–Chowla criterion (1952) are classical; they are re-derived here to fix signs in the inverse-carry formulation. Write `q_p(r)=(r^{p−1}−1)/p mod p`, `χ=(·/p)`, `p≥5`, and `S_j=Σ_{r=1}^{p−1}r^j λ(r) mod p`. For even `2≤j≤p−3`,
 
     S_j = B_j/j + B_{p−1−j}/(p−1−j)  in F_p.                   (1)
 
@@ -36,7 +36,7 @@ Here `B_j` are Bernoulli numbers. Indeed `q_p(r)+q_p(s)=q_p(1+pλ)=−λ` modulo
 
     S_χ := Σ χ(r)λ(r) = −4B_h,       Σ_{χ(r)=−1} λ(r) = 2B_h−W_p.  (2)
 
-This is not the vanishing Dedekind-sum twist of `data/z113/board/memo.md`. In particular knowing just `S_χ≠0` does not algebraically remove the Wilson term from the second formula.
+For `p≡3 (4)`, on the other hand, `λ(p−r)=p−r−s+λ(r)` gives `S_χ≡Σχ(r)r≡0` for `p>3` by odd parity and the power sum. This is not the vanishing Dedekind-sum twist of `data/z113/board/memo.md`. In particular knowing just `S_χ≠0` does not algebraically remove the Wilson term from the second formula.
 
 **Link to the standard conjecture (PROVED relative to the real quadratic class number formula and Minkowski's bound).** The prime Ankeny–Artin–Chowla conjecture asks `p∤v` for `p≡1 (4)` prime and `ε=(u+v√p)/2>1` a fundamental unit of `Q(√p)`. For clarity, the equivalence to `S_χ≠0` can be seen as follows. With `ζ=exp(2πi/p)`, `π=ζ−1` and real quadratic class number `H_K`, the ordinary class number formula in cyclotomic units gives
 
@@ -61,7 +61,7 @@ Write `r'=r+in, s'=s+j_i n` with digits `0≤i,j_i<p`. The `j_i` permute the dig
 
     N ≪ p^{5/6}D^{2/3} + D p^{3/4} log p.                       (4)
 
-The coefficients may depend arbitrarily on p. In particular there are `o(p)` zeros for `D=o(p^{1/4}/log p)`. No dimension or multiplicity hypothesis on ES is used in (4).
+No priority claim: the literature on algebraic relations in Fermat quotients was not checked. The coefficients may depend arbitrarily on p. In particular there are `o(p)` zeros for `D=o(p^{1/4}/log p)`. No dimension or multiplicity hypothesis on ES is used in (4).
 
 **Proof.** Remove all vertical factors over the algebraic closure, costing at most D labels. If only a constant remains we are done. Denote the remaining zero set on the graph by E. Take `1≤a,b≤A=⌊(p/D)^{1/3}⌋`, cancel their gcd and again write `a,b` for the reduced pair, `M=max(a,b)`. For `r'≡a r/b` and inverse `s'` we have
 
@@ -96,7 +96,7 @@ This rules out a termwise localization `Σ_r w_p(r)` with nonzero sum and suppor
 
 ## 5. Replay (EVIDENCE — exact one-engine checks)
 
-`data/z117/cat4/carry.txt` gives H, the `8 | λ` analogue, `S_χ`, the nonsquare-half moment and Wilson quotient mod p. The C engine checks primality, each inverse and the constant-transform identity independently via the factorial. It uses `<50 MB` of tables on the listed inputs. The 14 primes come from `data/z58/screens/star_prime_zeros.txt`; the separate rows 131, 241, 3361 are not asserted to be (★) zeros. At 241 one finds `H=0,S_χ=48`; at 3361 `H=2,S_χ=2160`. No second full-range engine here.
+`data/z117/cat4/carry.txt` gives H, the `8 | λ` analogue, `S_χ`, the nonsquare-half moment and Wilson quotient mod p. The C engine checks primality, each inverse and the constant-transform identity independently via the factorial. It uses `<50 MB` of tables on the listed inputs. The 14 primes come from `data/z58/screens/star_prime_zeros.txt`; the separate rows 131, 241, 3361 are not asserted to be (★) zeros. At 241 one finds `H=0,S_χ=48`; at 3361 `H=2,S_χ=2160`. Opus review replayed the C engine, independently checked selected moments and tested (1) at primes below 200 and (3) on small towers, not a second full-range engine.
 
 ```sh
 # Use an existing scratch directory in TMPDIR; run in a subshell.
@@ -118,3 +118,49 @@ Each entry is a proposed route, not a purported logical separation. The exact hi
 * **W7. Hyperbolic and Markoff.** McMullen arithmetic chaos (absolute bound on partial quotients giving infinitely many distinct periodic geodesics in every real quadratic field): in `Q(√p)` use a period matrix M, trace h and `h²−4det M=pf²`. Then `(2M−hI)/f` has determinant `−p`. To use W3 one needs divisibility through the conductor f, and a reversal giving the exact entry constraint. Arbitrarily many words do not imply this; F4 again. For the Markoff strong-approximation question (Vieta moves, permutations and sign changes in pairs transitive on nonzero solutions of `X²+Y²+Z²=3XYZ mod p`), seek a Fricke word lift forcing H. Even granting transitivity there is no control of a bounded positive lift or its middle quotient λ. No reliance on this being open: the large-prime transitivity result of W. Chen was flagged in review and not independently checked here.
 
 **W6.** The AAC first moment is pointwise and does use a nontrivial quadratic character. It passes neither the H-support test on known primes nor the stronger termwise localization requirement of §4. No argument forcing a *global* cancellation onto T is known here. In particular this is not evidence that the conjecture logically fails to imply ES.
+
+## 7. Round 2(a): the mixed higher-weight Euler cone
+
+**Question.** `Z60_SIGNED.md` §4.1 left open whether the mixed quadratic-character **genus** escape at weight `≥5/2` could be positive at all large Mordell-class primes with `g(m²)≤0` at odd squares. Its rank-five example works on `17 mod 24`, *outside* those classes. One could hope for a genus term covering all hard primes, leaving a cusp error for a named analytic conjecture to bound. The answer for the genus escape is **no**, even for a fixed finite menu. The distinction is between positivity on some primes and positivity on all sufficiently large primes, not a correction of the example.
+
+**Theorem (PROVED relative to Siegel's genus formula, Dirichlet and, for the cusp-anchor statement only, the Shimura, Deligne, Rankin–Selberg and Waldspurger inputs of `Z60_SIGNED.md` §§2–4).** Let `k=2h+1`, `h≥2`, and `κ=k/2`. Use the theta class of §4.1 there: real linear combinations of positive integral rank-k lattice theta series plus real holomorphic cusp forms of weight κ, allowing a finite mixture of quadratic nebentypus at a common level. Write `g=E+f` for the genus and cusp parts and `e_ψ=E_ψ(1)` grouped by character. Assume `g(m²)≤0` for all sufficiently large odd m. Then:
+
+1. On a prime progression `p≡1 mod M`, `840 | M`, **every** such genus part with `e≠0` satisfies `E(p)<0`. M can depend only on a fixed finite set of bad primes, not on the rank, coefficients, or lattices with those bad primes. There is an exact positive-mixture formula below.
+2. On a further reduced prime progression, `g(p)<0` for all sufficiently large p if `e≠0`. Any fixed finite menu with nonzero e per member fails simultaneously there. The threshold may depend on the menu.
+3. If `e=0`, the genus part vanishes throughout the local unit-square class, and every good Hecke component of the cusp part has zero anchor at 1 (grouped by newform and ψ). On squarefree indices in that class, only components with zero *base* twisted central value can contribute, in the precise sense of `Z60_SIGNED.md` S3. There is no assertion of a sign change for such a cusp sum at prime indices.
+
+**Proof of 1–2.** Fix a finite bad set S containing `2,3,5,7` and all level and determinant primes. Put `Q=8∏_{ℓ∈S,ℓ odd}ℓ`. Good local determinant signs `ε_ψ(ℓ)=ψ(ℓ)(−1/ℓ)^h` are distinct real characters on `(ℤ/Q)^×` (group by their restrictions to common units). Unramified unit densities are `1+ε_ψ(ℓ)(n/ℓ)ℓ^{−h}`. This follows by the finite-field count for a nonsingular odd-dimensional quadratic form and smooth lifting. At valuation one the density is `1−ℓ^{−2h}` (only nonzero isotropic vectors lift); at `n=ℓ²` add `ℓ^{1−2h}` times the unit density at 1 from vectors divisible by ℓ. At the bad primes a local unit square has the same density as 1 by scaling. Thus on that class Siegel's formula gives
+
+    E(n)/n^{κ−1} = Σ_ψ e_ψ V_ψ(n),
+
+where V is the product over good primes of density ratios to the unit 1. This holds termwise even if a bad density vanishes; no division by a zero genus coefficient is needed. The good products converge absolutely since `h≥2`.
+
+For **each** reduced class c mod Q pick one good prime `q_c≡c (Q)`. For any subset T of these classes let `m_T=∏_{c∈T}q_c`. Up to a common positive scalar independent of ψ, the vectors `V(m_T²)` are
+
+    v_T(ψ) = ∏_{c∈T}(1−ρ_c ε_ψ(c)),    ρ_c=q_c^{−h}/(1+q_c^{1−2h}).
+
+We have `e·v_T≤0` even if `m_T` is below the sign threshold: use `m=m_T l` for a fresh prime l tending to infinity. Its extra density ratio tends to 1 and the cusp contribution divided by `n^{κ−1}` tends to 0. Indeed `f(n)≪_f n^{κ/2}` by boundedness of `y^{κ/2}|f(z)|` and Fourier extraction at `y=1/n`, and `κ>2`. If `e≠0` some inequality is strict: the empty and singleton vectors span, since the distinct characters are linearly independent on the class group of residues.
+
+Choose `Y>12(max_c q_c)²` and `M=Q∏_{ℓ≤Y,ℓ∉S}ℓ`. For `p≡1 mod M`, its own factor is `1−p^{−h}` for all ψ. Other factors equal 1 except at good inert primes `(p/ℓ)=−1`; there they are
+
+    (1−ε_ψ(ℓ)ℓ^{−h})/(1+ε_ψ(ℓ)ℓ^{−h}).
+
+Combining these separately in each class c, up to a common positive scalar the prime vector is exactly
+
+    v_p(ψ)=∏_c(1−z_c ε_ψ(c)),
+    z_c=tanh( Σ_{ℓ≡c (Q), (p/ℓ)=−1} 2 atanh(ℓ^{−h}) ).
+
+Indeed `exp(−ε w)=cosh(w)(1−ε tanh(w))` for `ε=±1`. Every class contains inert primes by Dirichlet on `pQ` and reciprocity (`p≡1 mod4`). And, taking Y integral,
+
+    0 < z_c ≤ 3 Σ_{n>Y} n^{−h} ≤ 3Y^{1−h}/(h−1) < ρ_c/2.
+
+This last bound is uniform for `h≥2`, since `ρ_c≥q_c^{−h}/2`. Choose T by independently including c with probability `z_c/ρ_c`. Then **`v_p=𝔼 v_T` exactly**, with positive weight for every T. This proves part 1 by the strict inequality for at least one subset. For part 2 prescribe one additional fixed prime `ℓ_c>Y` per class to be inert by CRT. For each fixed h all the inclusion probabilities now stay bounded away from 0 and 1. The suppressed common factor `(1−p^{−h})∏cosh(w_c)` is bounded below. Hence `E(p)≤−δ_g p^{κ−1}` for some `δ_g>0` and the cusp estimate proves part 2. Use the same S and extra inert primes for a finite menu.
+
+**Proof of 3.** Genus vanishing follows from the same density formula. Use the good Hecke decomposition of S3, grouping real anchors `c_{φψ}` by weight-`2h` trivial-character newform φ and ψ. For m equal to 1 or a fixed good prime, set `A_{φψ}(1)=1`, `A_{φψ}(m)=a_m(φ)−ε_ψ(m)m^{h−1}` in the prime case. Take a new good prime l tending to infinity in the square inequality at `(ml)²`. The Shimura recurrence, divided by `l^{h−1/2}`, gives
+
+    G(l)=Σ_φ C_φ(m) a_l(φ)/l^{h−1/2} ≤ O_m(l^{−1/2}),
+    C_φ(m)=Σ_ψ c_{φψ} A_{φψ}(m).
+
+The sign argument of `Z60_SIGNED.md` §2 Step 4 applies: with weights `log(l)/l^s`, `s→1+`, the sum of the positive part is bounded by the displayed inequality, the signed sum is bounded by (RS*), so the second moment stays bounded by Deligne. By (RS*) its pole coefficient is `Σ_φ C_φ(m)²`, necessarily zero. First use m=1, then each good prime m: this gives `Σ_ψ c_{φψ} ε_ψ(m)=0` for every φ. Dirichlet and character independence force each anchor zero, including if one ε is trivial. The same Waldspurger square-class comparison as S3 now gives `g_{φψ}(t)² L(1/2,φ⊗ε_ψ)=0` for squarefree t in the local unit-square class. ∎
+
+**Scope and screens.** F1 is the input, not a claim that full ES fails on squares. This sign obstruction also holds for the numerator-8, composite and restricted families whenever the same square test is imposed; it forces no hits at F2–F4. It does not cover integral weights, non-genus Eisenstein series, levels with unrestricted bad-prime sets, or a cusp component whose size is allowed to grow with p. In particular neither a genus-free signed prime-index cancellation nor the validity of any such proxy is supplied.
