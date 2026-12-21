@@ -15,6 +15,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 20:35 | `1724acba5a77739d007a3c33fd27d8b6b19c96a7` (pin 4) | §9 clustered divisors hit every proper quotient but miss −1 in the first J forced windows | **ACCEPT-WITH-SCOPE** (rel. internal z111/z84 inputs; §6) |
 | 2026-12-21 20:45 | `2f33de859ff148009313b565a37fbdaa2f37524c` (pin 5) | §10 Vandiver/Stark full-target attempt, §11 Cat-4 screening table (NULL) | **ACCEPT-WITH-FIXES** (F6–F9, §7) |
 | 2026-12-21 20:50 | `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (pin 6) | R8 fixes; abc/Goldbach/Zaremba/Lonely Runner rows; §11.1 | **ACCEPT** |
+| 2026-12-21 21:05 | `8092a70c33ee61945ec0f5b528335466aaf63fe8` (pin 7) | §12 rational continuant decoders on prime-only inverse labels: ≤p^{1/3+ε} per fibre (rel. Bombieri–Pila), p^{ε} conditional on class-group 2-torsion | **ACCEPT-WITH-FIXES** (F10–F12, §9) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -100,3 +101,10 @@ produced; §§7–9 are scoped barriers remote from the brief.
 
 ## 8. Pin 6 audit — `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (verdict ACCEPT)
 F6–F9 applied. §11.1 Lonely Runner equality case and both one-deletion witnesses re-derived; correctly scoped.
+
+## 9. Pin 7 audit — `8092a70c33ee61945ec0f5b528335466aaf63fe8` (verdict ACCEPT-WITH-FIXES)
+Genus-0 (resultant/S-unit and p-adic ball arguments), Bombieri–Pila d ≥ 3, genus-1 (squareclass + S-unit equation,
+w² determined), genus ≥ 2 (2-descent rank bound + Dimitrov–Gao–Habegger) all re-derived; spreading-out sketch acceptable.
+Fixes: F10 priority — modular hyperbola points on algebraic curves (Chan–Shparlinski; Cilleruelo–Garaev GAFA 2011; reviewer
+memory) not checked, the unconditional bound may be known; F11 the δ-consequence holds for almost all p (ET mean), not at
+every prime (pointwise f(p) ≪ p^{3/5+o(1)} only); F12 name Zaremba/Bourgain–Kontorovich status in the §11 row.
