@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -36,6 +36,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 15:05 | `3934a7a6ea5af540493df8811f5f664c01552d60` §14 + R8 polish | full (§10 below) | **ACCEPT** |
 | 15:14 | `2e8530b99c3bacb019201571caeb286e42d4adb9` §15 + `scripts/z116_vojtainv_near.py` | full (§11 below) + replay + independent construction | **ACCEPT** |
 | 15:23 | `56aa3f322c27c4a22046716cd9e6ab45c5776f1d` §16 + `scripts/z116_vojtainv_slots.py` | full (§12 below) + independent pivot enumeration | **ACCEPT** (C3, C4) |
+| 15:54 | `ba2dc7276b495fff245da2e3249130f6af2942f3` §17 | full (§13 below) + exact replay of §17.4 | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -356,3 +357,20 @@ Clarifications: C3 (s≥r is forced by (34) with negative a), C4 (state §16 in 
 positive-density set of soluble primes the signed test is fed only by elementary lifts of ordinary solutions).
 
 Verdict ACCEPT. Triage BARRIER-SCOPED (FRONTIER §6 candidate, merged with §15). No STATUS delta.
+
+## 13. Pin `ba2dc7276` — §17 finite polynomial menu for the full shifted chart (unrestricted F)
+
+Claim (rel. §§13–14, Capelli, Northcott): for p≡1 (24), h=4,8, either orientation, all late rows of the §14 test are
+in a finite menu of polynomial tuples in `Z=t^{1/L}` (L bounded) that specialize to ordinary solutions at p; finitely
+many possible targets ρ; §17.4 a genuinely varying (non-elementary) family at 59929.
+
+Hand verification: exclusion of a dominant surface (curve reduction), normalization of `t=cS^d`; the Kummer descent over
+`K(μ∞)` (choice of σ in the open image, `gcd(a−1,m)|N`, commutation in the abelian group, `β^N` an m-th power in K,
+bounded m by a height lower bound); the 2-adic variant; Capelli blocks; the exceptional quadratic (only `√−3`,
+`−1/√−3` survive the sine-rule 2-order test) and rational cases, each excluded in all three table entries. No gap.
+
+Independent replay (CERTIFIED for i=3,4; `D/RVOJTAINV-scratch/ex174.py`): exact identities (26), coprimalities, the
+exact `4/P` representation, `ord₂t=25, 289`, `ord_p t=144, 2304`, and `|R−7p/167|=Q^{−0.2446}, Q^{−0.2497}` (→ `Q^{−1/4}`).
+
+Assessment: another negative for the flip — at p≡1 (24) the full shifted chart is fed only by (possibly non-elementary)
+deformations of ordinary solutions. Verdict ACCEPT. Triage BARRIER-SCOPED (merge with §16). No STATUS delta.
