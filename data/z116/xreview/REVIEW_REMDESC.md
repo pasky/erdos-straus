@@ -15,6 +15,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `4220e40de693f353d74c785a3f078fa46f0c1669` + `c6d26d5074d746426ab283c5e5a93446a5334d82` | §§7–9 quadratic slopes; R3 fixes | R3 fixes verified; §7 ACCEPT-WITH-FIXES (sketch level); §8 ACCEPT-WITH-FIXES (citations); §9 ACCEPT |
 | `aee785487dbfae96d6dc9ec98119feeb78c17b5f` + `4d77b60e93acdafed81b4a86171ea0640c818fa2` | §10 budget-factor cuts; R4 fixes | R4 fixes verified (§7 ACCEPT at sketch level after fixes); §10 ACCEPT (METHOD-CX) |
 | `86b37f6f44d1825889b7493be0a2c7896ae42978` | §§11–12 two-state sinks infinitely often | §12 ACCEPT; §11 ACCEPT-WITH-FIXES (sieve at sketch level; explicit deletion convention; §0 label split) |
+| `2d19611bb9fd1c57f263b8dc9da93be0716715ee` + `2e7380246b226798ffd71b39de9130838b7ce5df` | §13 allowance (log p)^{1/100}; R6 fixes | R6 fixes verified; §13 ACCEPT at proof-sketch level |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -96,6 +97,16 @@ are applied only at band primes not dividing Gr. Reviewer numerics (`fam11.py`, 
 family below 3·10⁶ (195 primes, 125 unique launches) 12 exact two-state closures, and extra cost≤1 contacts at the
 large levels z, W, Z occur only at 2017 (which lacks the all-ℓ<q residue digit; the contact has G=5<q); q=43 below
 6·10⁶: no large-level extras. Verdict ACCEPT-WITH-FIXES; triage METHOD-CX (infinite) for monotone-Δ descent.
+
+## 3e. §13 growing allowance (pin 2d19611bb)
+
+Hand-checked: ladder validity (e odd), the secondary-II-at-q square argument ((4j+d)²|q+1 excluded by digits), the
+h²|q+a_h criterion, the Z_{h₀} and z-level parity/square arguments, the W_{h₀} secondary-I contradiction
+h₀²=9+o(1), and the G=1 r≡±2 Hölder bound (final ≈L^{−0.078+o(1)} after summing over e≤E; thin but positive).
+Reviewer numerics (`fam13.py`): among the 12 exact two-state primes of the q=19 family below 3·10⁶, the E=2,3
+closures are the predicted ladder at 6; all 7 non-ladder states at E=2 are primary level-q contacts with e=2 and
+r≡±2 (mod q), r>2 — the event the §13 bound sieves out asymptotically; none at large levels. Since
+(log p)^{1/100}<2 for all practical p, §13 is of theoretical interest only.
 
 ## 4. Watch items status
 
