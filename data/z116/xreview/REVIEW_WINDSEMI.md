@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `1e053fad7` (§§1–19.7).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `f72e205eb` (§§1–19.7).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -34,6 +34,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 17:01 | `fae8c1ca34849de6f36e0729dca57d9f4241dee9` | §19.6 pressure step: the EISEN 400² block system has pressure root >9/11 (tangent sums at t=1/20 after x↦x/(6−x)); (34) ν≪p^{(1−δ)/2}√log p ⇒ ν≪p^{1/11} | **ACCEPT** (§3.11) |
 | 17:03 | `0219f5a1382512c4c3866f997ce7cd6e53dc808e` | Review line; explicit cusp-fan coordinates for the §19.2 grid squares; no estimate changed | **ACCEPT** |
 | 17:10 | `1e053fad7408cf683741e3b17f1cda0aaab88dbe` | §19.7 corollary: ≫p^δ edge-disjoint middles of length ≪p^{1/11} (residual min-cost flow + same cuts), prefix-free g words, ≫p^{8/11} free generators at one odd winding | **ACCEPT** (by reading) |
+| 17:12 | `f72e205eb1dadb2d0821272d003283d0114904c2` | Review line; prefix code read letterwise | **ACCEPT** |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -70,7 +71,8 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #38 ≈17:03 — independent mpmath check of the 9/11 tangent sums; exponent bookkeeping (34).
 * #39 ≈17:05 — pin review fae8c1ca3 (below).
 * #40 ≈17:06 — 0219f5a13 ACCEPT (text); all nine author replays diff-clean at this SHA.
-* #41 — 1e053fad7 §19.7 ACCEPT (by reading).
+* #41 ≈17:11 — 1e053fad7 §19.7 ACCEPT (by reading).
+* #42 — f72e205eb ACCEPT (letterwise prefix code).
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -123,7 +125,7 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `1e053fad7`) and scope
+## 4. Overall verdict (at `f72e205eb`) and scope
 **ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
 pressure step §19.6 machine-checked by two engines; §19.7 corollary: ≫p^δ edge-disjoint short middles, ≫p^{8/11} free generators at one
 odd winding ≪p^{1/11}) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
