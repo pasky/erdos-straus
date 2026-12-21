@@ -23,7 +23,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 | 13:02 | `8211768c17665dee09522b4320937a8f2a5a2928` | §5 Ω=K(a,2i), α=H−J Hardy lifts; §6 based width-one exact-denominator monoid, 4w=Σ(Ω(X)−Ω(Y)), w even at odd squares; §7 two-bridge law H_u+H_r=2−2w, single-II identities (8) | **ACCEPT-WITH-FIXES** (minor wording, §3.2); fixes applied in 68ca3f432 |
 | 13:27 | `68ca3f432c886b3aff64670b0d483ba6096ec4f9` | §8 projective six-line extraction (R=4·ES denominator/p, (9), height bounds); §9 p-uniform locality (≤3200 factors); §10 supplied gcd-one submonoid ⟨X₂,X₃,revs⟩ at 3361 and a progression ⊂1 (840) with no extraction | **ACCEPT** (two wording notes, §3.3); onset wording amended in 87f5ba29f |
 | 14:15 | `87f5ba29f2c63dca72a010021843aa9b6a3d7da1` | §11 T_p and Φ at Type II labels, (14); §12 two-candidate divisor decoder per C; §13 ≤2 primitive Type II triples per inverse class [a/b], one per c parity, common integer entry | **ACCEPT** (§3.4) |
-| 14:34 | `36b8d019f828af3fdcd5c40dbe5610901e10b0bf` | §14 coupled-period gap UV/(4C³) ≤ 9/16 or =1 (peak ⟺ 2k | q+1), path rule (19), negative-peak exit = Type II lines c=1 or a=1, c≡2 (4) | **ACCEPT** (§3.5) |
+| 14:34 | `36b8d019f828af3fdcd5c40dbe5610901e10b0bf` | §14 coupled-period gap UV/(4C³) ≤ 9/16 or =1 (peak ⟺ 2k | q+1), path rule (19), negative-peak exit = Type II lines c=1 or a=1, c≡2 (4) | **ACCEPT** (§3.5); wording fixed in 4a0f7b337 |
+| 15:08 | `4a0f7b3375de930e98526a1892ce92f24ed07dee` | §15 cut/record arithmetic, record-product bound (20), negative cut graph diameter ≤3, simultaneous interior contact theorem (rel. Burgess–Vinogradov), descent screen (EVIDENCE); §14 wording | **ACCEPT** (§3.6) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -45,7 +46,10 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 * #17 ≈14:18 — pin review 87f5ba29f (below).
 * #18–#20 14:22–14:33 — UV gap replayed (primes <2600; all classes C≤100); k=1 peaks are the (★) a=1 line (absent at (★) zeros);
   χ=− peaks decode and exist at all tested zeros.
-* #21 — pin review 36b8d019f (below).
+* #21 ≈14:37 — pin review 36b8d019f (below).
+* #22 14:41 — the §14 exit is López's Conjecture 1 (prior) with the A-branch restricted to even cofactor (applied in 4a0f7b337).
+* #23–#24 14:45–15:04 — redistribution descent: screens to run; least-element logic (one-step descent ⟺ short word exists).
+* #25 — pin review 4a0f7b337 (below).
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -90,3 +94,9 @@ classes C≤60 (`path.py`); exit decode at 11 primes (`peaks2.py`); q≤400k pea
 exceptions, misses 4545, 105 and odd squares (`peakscan.py`).
 Read: threshold count, H splitting rule, K₀=v, m≥4 coefficient bound (one clause on linear coefficients is terse), m=2,3 certificate logic.
 Assessment: the exit is an elementary Type II subfamily passing F1–F4; the gap is a margin, not a supply. NULL for forcing; possible TARGET.
+
+### 3.6 `4a0f7b337`
+Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, all A): HJ record chain = lower records ⊇ all cut
+(u,y); (20) never fails.
+Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
+Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
