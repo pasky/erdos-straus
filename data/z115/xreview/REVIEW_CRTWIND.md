@@ -7,6 +7,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | pin (full SHA) | content | verdict |
 |---|---|---|
 | 5dd1882c30db5c64f19d3137c7070474897ad664 | §§1–3: Lemma 1 (exits ↔ unordered ES solutions, 2:1, both types), Prop 2 (free chart-switching K involution T by CRT rank), finite box closure (tautological), 193/3361 source→exit orbits, 409 barren orbit | ACCEPT-WITH-FIXES (math correct; Result line overstates; Lemma 1 = re-encoding of Z62_PARITYF Rem 1.6; NULL) |
+| 3151b1aed800d5ad2c71f8b693a4ba8ddd0fabf8 | §4 small-flag selection; Prop 3 finite two-type chamber, marks ↔ unordered solutions; §5 Lemma 4 (q+2 ≤ √(p+8)) and Cor 5 (4e*+7 ≤ √(p+32), capped relaxation, RECORD secondary); §6 projected windmill (193, 3361 paths; 2017/2377 component counterexamples) | ACCEPT-WITH-FIXES (minor proof wording in Cor 5; priority of Lemma 4 not established; §6 METHOD-CX correct) |
 
 ## 1. Prior-art screens applied (reviewer)
 * z114 `notes/z114/WINDMILL.md` §9 (Prop 7, Thm 8 convex escape, Cor 9, Thm 10 forest, §9.4 CRT windmills) and its review.
@@ -24,3 +25,17 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   ≤60 turns: escapes beyond 10¹³ at 84/119 (73), 51/64 (193), 54/72 (409), 55/68 (577); doubly exponential log-heights.
 * R2 (23:44 UTC): pin 5dd1882c3 audit — replay identical; Lemma 1 independently confirmed (own solution and exit
   enumerations, 73/97/193/241/409: every unordered solution exactly twice); Prop 2 hand-checked; 409 barren orbit reproduced.
+* R3 (23:59 UTC): small-exit selection (exactly one of each Type II companion pair has 4GW²<p) hand-proved + checked
+  (`small.py`, 73…577). Hostile: the b=1 (G=C) slice only has exits with W=1, i.e. x | p+1, x≡3 (4) — zero at 73, 193, 409,
+  577; it can only be transit.
+* R4 (00:11 UTC): author's lemma q+2 ≤ √(p+8) (q least prime ≡3 (4) nonresidue, p≡1 (8)) hand-checked; C check over all
+  1,439,970 primes p≡1 (8) ≤ 10⁸, 0 violations, equality only at 17. Improves the repository explicit cap bound
+  4e*+3 ≤ √(4p/3) to 4e*+5 ≤ √(p+8) (free carrier). Priority NOT established (Pollack 2018 has only (p+1)/2 / √(4p/3)
+  for p≡1 (4); classical-type argument). The anchor row (G=1, t=q) pays directly iff q | p+4 (r=1).
+* R5 (00:13 UTC): anchor row pays iff (p+q)/4 has a divisor ≡ r (mod q); reviewer computation: pays at 73, 241, 409, 577,
+  9601, 21841; misses at 97, 193, 2017, 2521, 3361, 5569. Symmetric row mark ⇒ fixed flags come in pairs ⇒ even Fix J ⇒
+  S needs non-anchor fixed points: path-following from a selected anchor, not parity, unless one flag per marked row.
+* R6 (00:25 UTC): pin 3151b1aed audit. Replays identical, diff --check clean. Prop 3 independently confirmed
+  (`rows.py`: own rows, marks, Fraction checks; #marks = #unordered solutions, each solution once, at 73, 97, 193, 241,
+  409, 577, 2017). Lemma 4 and Cor 5 re-derived by hand (free carrier details incl. j odd, j−b even, a≠p,q). 2017 and 2377
+  anchor components reproduced with own ranked-T projection (`comp.py`): no marked row.
