@@ -3,11 +3,11 @@
 Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice (rel. (V), Lean-checked 383, unrefereed; statement-to-paper match unaudited here).
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
-Result 4: The reverse test permits varying auxiliary prime powers `P=pQ^m` (least factor of Q tending to infinity, `m→0` profinitely), including arbitrary intermediate pole patterns with the root condition in §9, and **no coprimality hypotheses** on k,W for §10's quadratic test.
+Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions.
 Result 5: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–10 transfers rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–11 transfers rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected).
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -425,3 +425,54 @@ Consequently `Y^d` is a unitary divisor of U. For the remaining product `J=U/Y^d
 The coordinates u,v and z in (13) are unchanged; also `h|N′` and `h|W′`, since J is odd. Now k′,W′ are rational polynomials in Y by the end orders just proved. By (15), `Y→1` at every finite prime, so at 1 these polynomials are ordinary integers retaining the divisibilities. They are positive there since u,v are. The discriminant at 1 is a rational square by f and (13); a zero is harmless for the algebraic-integer argument. Thus the monic equations and denominator check in §7 give a positive integral representation at p. ∎
 
 **Limits.** This does not use a conjecture on primes other than the Dirichlet input for the §9.4 control. The (V) hypotheses in §§9–10 are always those of §4 on fixed rational models; neither p-adic integrality at `Y=0` nor the pure-sector list of §6 is used for moving primes. The F1–F4 domains are unchanged, with the single p at the target, not a claim for mixed points over a square or a Type II assertion for composites. The payment in §9.3 is four-specific; neither the availability of fresh primes nor the relaxation in §10 is. A joint supply is not established. Replay for §§9–10 is by the displayed identities only; there are no numerical inputs.
+
+## 11. Matching a full moving conductor
+
+**Theorem (rel. rational (V)).** Keep the three positive rational denominators z for `h/p` in §9, now allowing the following very different regime:
+
+    Q=a+b→∞,    a,b positive coprime integers,    H=log Q,
+    log rad(ab)=o(H),     log a ≫ H,     a→0, b→1 profinitely,
+    D=lcm of reduced denominators of the z's = Q^m,     m≥1 FIXED.                  (17)
+
+E.g. `Q=1+(n!)^n`. For each row suppose the **nonempty set of indices i with `ord_q z_i<0` is the same at every prime `q|Q`**. There is no prescribed pattern for the magnitudes, beyond the lcm. Then either of these tests suffices for `E(h,p)`:
+
+1. Infinitely many of the rows lie on a fixed curve as in §9.1.
+2. For a fixed admissible centre as in §9.1 the height of its point ideal is at least `H−o(H)` infinitely often. For example, real distance `≤ Q^(−1+o(1))` to a fixed algebraic open-edge point works.
+
+Again along a subsequence the z's converge to the **same positive integer triple** at every finite place. Here `log rad Q=H+o(H)` by (V) on the line for `t=a/b` with boundary `0,−1,∞`: this costs at most `log rad(abQ)+O(1)` and `ht(t)=H+O(1)`. Thus in 2 we can just **match** the natural truncated count; no fixed positive excess is required. This is a fixed finite collection of models argument, not an appeal to (V) with vanishing ε.
+
+### 11.1 Absorb the count over −1
+
+In 2, take X to be the §9.1 surface including the corner blowups and the blowup of the chosen point; B its reduced boundary and E the last exceptional. Thus `K_X+B∼E`. The z's give rational points away from B with heights `O(H)` as in §9.2. We may discard finitely many coincidences with a fixed centre by unbounded height. The boundary count costs at most `log rad Q+O(1)`. Outside fixed primes, whenever a prime meets B it divides Q, so t reduces to `−1` there.
+
+Use `X×ℙ¹_t` with boundary from B and `t=0,∞`. Blow up each component of B over `t=−1`, with reduced inverse image of the boundary, taking successive strict transforms of the centres. Each blowup adds one exceptional to the log canonical class by codimension two and generic boundary multiplicity one. The centres are transverse coordinate strata if we temporarily include the fibre `−1` as an extra divisor for tracking SNC **but not in the count**. The resulting total log canonical height on the lifts is at least
+
+    ht_E(z) + N^(1)(B) − O(1).
+
+Indeed every good prime hitting B is charged at least once by the pulled-back exceptional divisors: the reduction already lies over a centre and is either taken at its first applicable step or hits an earlier centre. The count is at most `N^(1)(B)+o(H)` since the only extra primes divide ab. All lift heights remain `O(H)` by fixed rational formulas. Thus (V) forces containment of `(z,t)` in a fixed proper subset. In both tests we can now work on a locus of dimension ≤2. Take an irreducible locus minimal on an infinite subsequence so that proper closed subsets may be discarded, and pass to smooth projective resolutions resolving all indicated maps and boundaries. It is geometrically integral by density and dominates the t-line.
+
+### 11.2 The missing strict excess from the zero fibre
+
+In dimension two first suppose W, the resolved surface, dominates X via π. This case is only needed in 2. Take as boundary on W the reduced inverse image of B together with the reduced fibres of t at `0,∞`. Let F be the sum of components of the zero fibre **not** contained in the inverse image of B. Then
+
+    K_W + boundary ≥ π* E + F                 up to linear equivalence.            (18)
+
+Indeed π is generically finite, so pullback of a nonzero log volume form is nonzero and logarithmic along the inverse image of B (locally pull back regular differentials and `df/f`). Outside that inverse image it is regular, so adding F is allowed. Equivalently pull back the section of `K_X+B` vanishing along E, using the determinant of log differentials; the remaining boundary components contribute effectively.
+
+The height of F is `≫H` along the sequence. In fact at finite places dividing a, the full zero fibre **with multiplicities** has total proximity `log a+O(1)`. The components contained in the inverse image of B together cost only `O(1)` there: bounded as divisors by a fixed multiple of `π*B`, they contribute nothing at good primes, and at each fixed prime the z's are eventually integral. More explicitly B on X is supported on the poles of the z's and is dominated by the sum of their pole divisors, giving bounded local heights at fixed primes from their integral values. The remaining multiplicities are bounded by a fixed constant of W, proving the assertion. This argument needs no unramifiedness over zero.
+
+Now (18) gives `≥H+Ω(H)` by test 2, versus the count `≤H+o(H)` from Q and ab. Again any fixed ample height is `O(H)` on the dense open by lifting from the original pair. This contradicts (V) on W. The fixed positive fraction furnished by F may depend on the surface; the second use of (V) comes **after** it is fixed.
+
+### 11.3 Image curve and graph curve
+
+If the two-dimensional locus instead maps to a curve in the reciprocal surface, it is birational to `C×ℙ¹_t` with C the smooth projective model of that curve. With the poles of z as boundary on C, perform the blowups of §11.1 over `−1` on this product. They again absorb the pole count, which is supported on Q up to fixed primes. If the punctured C had positive log canonical degree, its height contribution would be `≫H` (the coordinate heights are `O(H)` with at least one `≫H` by D). This is impossible by (V) and density. Thus C has two rational punctures as in §9.2, and the z's are Laurent in a parameter T.
+
+The subsets of coordinates having poles at these two ends are **different**: otherwise one coordinate would have no pole and, with that coordinate constant, the other two have distinct poles by the product identity in §9.2. Thus for all good primes in Q the T-valuations select the same end by the assumed index condition. Fix this end on a subsequence, take it at zero, and let d be the largest pole order there. By (16) and bounded valuations at fixed primes, with γ a fixed positive rational after a further extraction,
+
+    T=γ Q^(m/d).
+
+Here `d|m`, since full radical of Q implies there is a prime occurring just once for all large indices. Thus `T→γ` at every finite place and §9.2 proves the conclusion. This is why the individual prime factors of Q need not satisfy (15).
+
+Finally in dimension one take the smooth model of the curve of pairs. For its boundary use all points above `t=0,∞` and the poles of the z's **except those above `t=−1`**. These other poles add no moving primes: away from fixed primes they could only be met over primes dividing Q, where `t=−1` in reduction; the images of their t-values are disjoint from `−1` after good reduction. The count is `o(H)`. By (V) this is a genus zero curve with just two punctures, the unique points over `0,∞` respectively, both rational. We have `t=c S^d` with rational `c>0`, integer `d>0` and rational parameter S positive on a subsequence. There is no pole of any z at zero: S tends to zero at every fixed prime by (17), and the z's are eventually integral there. Consequently all `z_i(0)` are ordinary integers. There are also no poles on the positive S-axis, since any finite nonzero pole is over `t=−1`. Thus positivity extends down to zero by the reciprocal-sum bound as in §9.2. ∎
+
+**Four-specific entry and limit (PROVED by substitution; Assessment).** In §9.3 we may now take `U=Q^(2s)`, `L₀=Q^(2r)`, `C₀=Q^(2s−2r)` for fixed `s≥1, 0≤r≤s` and Q as in (17), instead of aligned U. Indeed the q-valuations of z divided by `ord_q Q` are `−2s,−2r,0` by coprimality; the finite-place limit recovers all five labels just as there. This includes the negative character test but does not produce a negative row. In particular supplying arbitrary rows with no contact, or contact of height only a small fraction of H, would not suffice by this argument. The same F1–F4 restrictions apply; at the two F2 failures test 2 is excluded for h=8 even at matching height. No numerical inputs in §11.
