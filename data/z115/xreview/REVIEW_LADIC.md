@@ -9,6 +9,7 @@ Status: IN PROGRESS.
 |---|---|---|---|
 | 23:48 | `4fff055df84599ee2cf03fad4e4e38ec3d4d6de1` | notes §§0–4 (affine symbol (1), Heisenberg/Merel compact-lift criterion, Fricke coefficient (4)), `scripts/z115_ladic_symbols.py`, `data/z115/ladic/symbols.txt` | ACCEPT-WITH-FIXES (§6.1) |
 | 00:18 | `7e1209baf04b69405752345bda416f1f0a6594cb` | §5 extremal cyclotomic trace (5), `scripts/z115_ladic_trace.py`, `data/z115/ladic/trace.txt`; §1/§3 wording fixes | ACCEPT-WITH-FIXES (§6.2) |
+| 00:27 | `1e636aba7d3c9fbe3f697dcdb3e050b7607762bc` | §6 Hardy separation (7), Dedekind lift (8); §7 Siegel periods (9), Hecke transfer (10), scale spectrum (11); `scripts/z115_ladic_hecke.py`, `data/z115/ladic/hecke.txt` | ACCEPT-WITH-FIXES (§6.3) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -34,6 +35,7 @@ Status: IN PROGRESS.
 * #10 — Hardy-sum separation Z=J_i+J_y−1 replayed (all pairs), f≡(i/p) mod 4; "4iy | f(i)+f(y)>0" hits include non-primitive
   pairs, primitive projections = coprime Type II pairs (59 primes <700). Covering-congruence shape (J_i depends on p mod 4i)
   ⇒ B1 for finite pair sets, B2 at a prescribed p.
+* #11 — pin 3 audit (§6.3).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -56,6 +58,9 @@ Status: IN PROGRESS.
 | pinned script pin 2 | `pin2/t.py` | REPLAY-OK (4.9 s) |
 | Z=J_i+J_y−1; f(i)≡(i/p) mod 4 (live 00:20) | `hardy.py` | all pairs at 13,17,29,41 |
 | Hardy criterion ⇔ Type II (primitive projection) | `hardy2.py` | 59 primes p≡1 (4) <700, 0 mismatches |
+| §6 separation at L=8; (8) three forms + congruences | `sep8.py` | all pairs at 17,41,73; all i at 13,17,29,41,409 |
+| §7 (9) vs numerical Siegel-unit periods | `siegel.py` (mpmath) | 512 tests, max err 3e−28 |
+| pinned scripts pin 3 (trace, hecke) | `pin3/` | REPLAY-OK; composite controls 625, 4545: 0 matches |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -90,4 +95,19 @@ lifted box points ≡1 (L)" — the B2 atom in a new index set. The trace is an 
 no ℓ-adic/Eisenstein input. Triage NULL agreed (dictionary). Possible next lever (secant-weighted Dedekind reciprocity)
 flagged with its expected collapse.
 **Fixes.** F1 pointwise/B2 wording in §0/§5 and softer title; F2 honest §0 line on the ℓ-adic premise; F3 (advice);
-F4 4545 control run. **Verdict: ACCEPT-WITH-FIXES.**
+F4 4545 control run. **Verdict: ACCEPT-WITH-FIXES.** (F2, F4 applied in pin 3.)
+
+### 6.3 Pin 3 — `1e636aba7`
+**Claims.** (§6, PROVED) Z=J_i+J_y−1 for all pairs; Type II at numerator L ⟺ F_i+F_y a positive multiple of Liy for some
+i,y (primitive projection gives the tuple); for L=4 the Dedekind/half-sum forms (8) and F_i≡χ(i) (4) by Gauss's lemma.
+(§7, PROVED rel. classical θ/η transformations + elementary Euler–Maclaurin) Siegel-unit period formula (9); the §1 symbol
+coefficients are shifted Siegel periods; Hecke transfer (10); scale-spectrum formula (11); EVIDENCE: first-corner table,
+minimum-q rule refuted at 114601 (and 225289).
+**Audit.** All formulae replayed independently (sep8.py, hardy*.py, siegel.py numerically to 3e−28; rect.py for (11)).
+Proofs of §6 read (anti-real kernel argument; threshold count; Gauss lemma parity) ✓. §7 cusp evaluation read in outline,
+covered by the numerical test of (9).
+**Scope findings.** (7) is an exact reformulation of Type II with tied modulus 4iy (FRONTIER §2 normal-form family); each
+fixed pair sees only p mod lcm(Li,Ly) (B1), so attainment at a prescribed p is B2. The lane's ℓ-adic content is confined
+to §2 (peripheral central value ∝ Merel sum; no loop-local constraint). Triage NULL agreed.
+**Fixes.** F1 priority (Hardy↔Dedekind; generalized Dedekind sums for Siegel periods); F2 §0 sentence on tied modulus and
+level-agnosticism. **Verdict: ACCEPT-WITH-FIXES** (minor).
