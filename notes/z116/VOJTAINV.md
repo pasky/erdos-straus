@@ -3,10 +3,11 @@
 Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice (rel. (V), Lean-checked 383, unrefereed; statement-to-paper match unaudited here).
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
-Result 4: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–8 rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Result 4: The reverse test permits varying auxiliary prime powers `P=pQ^m` (least factor of Q tending to infinity, `m→0` profinitely), including arbitrary intermediate pole patterns with the root condition in §9, and **no coprimality hypotheses** on k,W for §10's quadratic test.
+Result 5: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–10 transfers rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied).
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected).
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -250,7 +251,7 @@ Apply (V) on the P-line with divisor `0,∞` and the distinct roots of G, so log
 
 ## 7. A two-integer test with no square requirement
 
-**Theorem (rel. (V) only in degree one, §3 and §6).** Fix a prime `p≡1 (4)`, `h=4,8`. As before `P=p^j`, `H=log P`, `j→∞`, `j→1` profinitely. Choose either pure chart. Use **arbitrary positive integers k,W** subject just to `p∤kW` and `h|W,N`, where
+**Theorem (rel. (V) only in degree one, §3 and §6).** Fix a prime `p≡1 (4)`, `h=4,8`. As before `P=p^j`, `H=log P`, `j→∞`, `j→1` profinitely. Choose either pure chart. Use **arbitrary positive integers k,W** subject to `p∤kW`, `h|W` and `h|N`, with positive discriminant as stipulated below, where
 
     I: N=1+P k,       II: N=P+k.
 
@@ -330,6 +331,97 @@ Each factor has degree `2d` with leading coefficient `2p`, since `Δ=o(P²)`. Al
 
     V=2P+bY^d+2√W,      Δ=4pbY^(3d)+(8p√W+b²)Y^(2d)+4b√W Y^d.
 
-If b is nonzero the quadratic in `Y^d` after division by `Y^d` must have a repeated root (Δ is a polynomial square over ℂ). Its discriminant is `(b²−8p√W)²`, which cannot vanish by the odd p-order. Thus `k W=4P+2√W`. At `T=1` k must be an odd integer by phase and p-integrality. But the even p-unit `√W` now divides `4p`, leaving only 2 or 4; these give respectively `p+1` or `(p+2)/4`, neither an odd integer. ∎
+If b is nonzero the quadratic in `Y^d` after division by `Y^d` must have a repeated root (Δ is a polynomial square over ℂ). Its discriminant is `b⁴−48p√W b²+64p² W`, whose vanishing would require `b²=8p√W(3±2√2)`, impossible since b and `√W` are rational. Thus `k W=4P+2√W`. At `T=1` k must be an odd integer by phase and p-integrality. But the even p-unit `√W` now divides `4p`, leaving only 2 or 4; these give respectively `p+1` or `(p+2)/4`, neither an odd integer. ∎
 
 **Controls and gap (PROVED by substitution, Assessment of supply).** This is a fixed-prime test, not a way of providing a favourable square class. At the actual failures `(h,p)=(8,131),(8,241)` take II with `k=5,7` respectively and `W=8(P+k)`. Then `z=8 k²` is constant, `Δ=8(8k²−4)(P+k)²` has bounded squarefree part, but `z(z−4)` is not square (an integer `c>4` has `c(c−4)` strictly between consecutive squares `(c−3)²,(c−2)²`). Conversely rounding `W` to a nearby multiple of eight prime to p around `9(P+k)/(2k²)` gives a fixed split target `9/2` at rate `O(1/P)` even there, with no small squarefree bound. These two examples do not combine. The criterion has no supplied four-specific step. As in §5 no square or composite base or restricted line is covered by a positivity claim. No new computation is used in §§7–8.
+
+## 9. Moving bad primes and two different ends
+
+Let `p≥5` be fixed prime, `h=4,8` or (for §9.3) 1. Use **positive rational** denominators `z₁,z₂,z₃` for `h/p`, so `u_i=z_i/p` have reciprocal sum h. Write D for the lcm of the three reduced denominators of the z's. The point about moving primes is that one can control just the **denominator primes and their exponents**, not where in the triple they occur. They can be shared.
+
+### 9.1 Hypotheses and result
+
+Call a sequence of positive integers D *aligned* here if `D→∞`, its least prime factor tends to infinity, `log rad D=o(log D)`, and for each fixed pair of positive integers d,M eventually
+
+    q^a ∥ D,    d|a         ⇒         q^(a/d) ≡ 1 mod M        for every such prime q.       (15)
+
+This works in particular for `D=Q^m`, `Q>1` an arbitrary integer with least prime factor tending to infinity, `m→0` profinitely through positive integers. Another option is arbitrary growing multiplicities with **all** q tending to 1 profinitely, uniformly over the support. The height assumption on the radical is separate if multiplicities need not grow. Any unbounded sequence of unitary divisors tending to infinity retains (15) and the least-prime condition, but needs its own radical check.
+
+**Moving denominator theorem (rel. (V) in §4).** Let D be aligned. Each of the following suffices for `E(h,p)`:
+
+1. Infinitely many rows lie in a fixed proper algebraic subset of the reciprocal surface.
+2. There is positive-rate approach to any fixed non-corner point as in §4, now on the model of `notes/z108/GEOM.md` §3: use the share plane with its three base points blown up and boundary the three strict edges. More precisely the height of the point ideal is `≥δ log D` infinitely often for some fixed `δ>0`; this may include **all** places, and may be tested after any fixed list of corner blowups.
+
+In either test a subsequence of the z's converges at **every finite prime** to a *single* positive integral solution (ordinary integers embedded diagonally). No bounded set of bad primes, absolute multiplier ceiling or preassigned p-adic pole order is required. In particular any single algebraic interior-of-edge target for the shares with real error `O(D^(−δ))` works; a vertex alone does not. No uniformity over targets is used.
+
+### 9.2 Proof
+
+For height bounds scale the z's by D: the three integers solve `h/(pD)`, so the §4 sorted bound gives `O(log D)` logarithmic heights, and at least one z has height `≥(log D)/3`. Use the model in 2: `K+boundary∼0`, the pole supports of the three u's are exactly the three boundary components, and positive rows are in the open where shares and denominators are mutual inverses. The count on any of the stated models with **reduced inverse-image boundary** is `≤log rad D+O(1)`; outside fixed bad primes pole contact requires a denominator prime. Thus the blowup proof of §4 gives 1 from 2. All models and heights are fixed first.
+
+Restrict to a geometrically integral curve carrying an infinite subsequence and take its smooth projective model. Include in the reduced boundary precisely the union of the poles of the three z's. It has the same count upper bound: away from fixed primes the morphisms to projective lines extend with the prescribed inverse images of infinity. The curve has ample height `≍log D` along this subsequence by any nonconstant coordinate and the original height bounds. By (V) its genus g and number of geometric punctures b satisfy `2g−2+b≤0`. This step replaces Siegel; **S is not fixed**.
+
+There must be exactly two punctures, both rational. At any puncture at least one z has no pole, by the nonzero reciprocal sum. If there is only one puncture, or the two are conjugate, this coordinate is therefore constant. The remaining two have reciprocal sum c constant and positive. Then `(c z_i−1)(c z_j−1)=1`. A nonconstant such function has a zero and a pole, both punctures, and they cannot be conjugate since the function is rational over ℚ. This excludes both alternatives. There must be a pole since the curve is nonconstant.
+
+The curve is now a rational line with coordinate T taking the values 0 and ∞ at the punctures; all three z's are Laurent polynomials in T over ℚ. Make T positive on a subsequence by changing its sign if needed. Let `b₀,b∞` be the largest pole orders at 0 and ∞. Outside finitely many fixed primes, take Laurent coefficients integral, with extreme nonzero coefficients units. Then
+
+    ord_q D = b₀ ord_q T   if ord_q T>0,     −b∞ ord_q T   if ord_q T<0,
+            = 0            otherwise.                                             (16)
+
+At each of the fixed primes D is eventually a unit. The T-valuations are bounded there since an extreme Laurent term would otherwise dominate at one of the two ends and force a nonintegral z. Fix these finitely many valuations on a subsequence. Thus `T=γ ∏_{q|D} q^(ord_q T)` for a fixed positive rational γ. By (15) with `d=b₀,b∞`, `T→γ` at every finite prime, even if the product takes factors at **both** ends and its number of factors is unbounded. Hence each `z_i(γ)` is integral everywhere finite, thus an ordinary integer. These values are positive: all are finite on the positive T-axis, and the interval of positivity containing any one row cannot end at a first zero since each positive denominator is at least `p/h` there. This proves both the theorem and the simultaneous convergence. ∎
+
+### 9.3 Mixed four-specific version
+
+For a concrete entry not assuming any h=4 or h=8 triple, take `p≡1 (8)`. Put
+
+    P=pU=LC,    L=p^ε L₀,   C=p^(1−ε) C₀,    ε∈{0,1},    U=L₀C₀,
+
+with U aligned, `L₀,C₀` odd squares **each tending to 1 profinitely**. For example take `L₀=Q₁^m,C₀=Q₂^m` with `m→0` profinitely and `Q₁Q₂` as in §9.1 (overlapping prime supports allowed). Take (6) in positive integers, `gcd(A B E,P)=1`, with `χ(AB)=−1` when `ε=0`, `χ(B)=−1` when `ε=1`. Apply §9.1's test to the normalized h=1 row
+
+    (u₁,u₂,u₃)=(EAB/P, EA/L, EB).
+
+**Then `E(4,p)` follows (rel. (V), QR and the five-slice theorem).** Indeed `D` of §9.1 equals U by the coprimality condition (distinct from the label D of (6)). The character calculation of §2.2 is unchanged: in the first case C and P are p times squares, in the second C is square and L is p times a square. All relevant Jacobi denominators are units by (6) and the stated coprimalities: in particular `AD=C+B` and `(A,C)=1` give `(A,B)=1`, `EB=1+LD` gives `(E,L)=1`, and `DJ=EC+1` gives `(J,C)=1`. Thus a four-slot exists. On the subsequence of §9.2 the labels themselves converge at every finite place to positive ordinary integers: recover `A=P u₁/u₃`, `B=C u₁/u₂`, `E=u₃/B`, then `D=(C+B)/A`, `J=(P+A)/B`. The inputs converge to positive rationals, and each limiting rational is integral at every prime by continuity. The slot survives reduction at 2; at `P=p,L=p^ε` it pays by §2.2. This is still a transfer, not production of those signed labels.
+
+### 9.4 Aggregate phase is insufficient (PROVED rel. Dirichlet)
+
+Even one moving prime, a p-free and q-free first denominator after clearing, and `D→1` profinitely do not replace the **roots** in (15). Use the failures `h=8, (p,k)=(131,5),(241,7)`. Let q range over primes tending profinitely to `−1` (successively modulo `n!`, with `q>p+10`), take odd `a→∞`, `T=q^a`, `P=pT²`, `L=T`, `C=pT`. In (2)–(3) take `A=B=1`, `F=(1+T)/k`, `E=(P+k)/8` (use just the polynomial identities, not the p-unit hypothesis on F). The integer denominators for `8/P` are `E,pT E F,P E F`; `gcd(E,pq)=1`. For the z's, `D=T²` and `x=k/P=(k/p)R²` in (3), a fixed curve. Yet (15) fails at `d=2`, and `F` approaches zero at the signed specialization `T=−1`. This is not a positive integral row. Conversely cheap inheritance by scaling `8/U` up to `8/(pU)` makes all three integer denominators multiples of p. With (15) such a family could **not** enter §9.1's tests: the simultaneous limit would have all three z's divisible by p and give a positive representation of `8/1` by three integer unit fractions. The moving theorem does not simply assume away this case.
+
+## 10. Allowing auxiliary factors even inside k and W
+
+**Theorem (rel. rational (V)).** Keep the two-integer test of §7 with `c>4`, replacing `P=p^j` by `P=pU` for **any aligned U**. Remove `p∤kW` and do not demand any coprimality to U either. Keep positivity, `h|W`, `h|N`, `Δ>0` and both parts of (12) with `H=log P`. Then `E(h,p)` follows. Conversely an ordinary solution still gives the test along any such U by the final construction in §7's statement, since `P→p` profinitely. Here we only need payment, not a classification of all polynomial families.
+
+### 10.1 Forcing a curve
+
+Use the same rational surface and fixed blowups as §7.1. The count is bounded by `log rad P+log rad Δ`, up to fixed primes. We verify explicitly that shared factors do not consume the real contact gain. In the following local calculations write `m=ord_q P`, `a_q=ord_q k`, `b_q=ord_q W` for `q|P`.
+
+* In II the first coordinate height is `log(P/gcd(P,k))+O(1)`; any loss cancels since the total proximity to the triple point `(∞,0)` is at most this same height. The other costs are unchanged. Thus the lower bound before the contact blowup is still `B₀−O(1)`.
+* In I the height of v loses `∑ min(2m,b_q) log q` compared to §7.1, and that of u is unchanged. The real cost at `(∞,0)` remains the same. The second blowup over `(0,∞)` has local cost `max(0,m−a_q−b_q) log q`: in coordinates `u,w/u` the orders are `m+a_q,m−a_q−b_q` when the point lifts into that chart of the first blowup, and a nonpositive latter order gives no further proximity. Thus compared with `B₀=H` the net loss per q, in units of log q, is at most
+
+      min(2m,b_q)+max(0,m−a_q−b_q)−m ≤ b_q/2.
+
+  But in the count outside primes of P use `rad(n)²≤|n| sf(n)` just on the P-coprime part of Δ. This saves at least `½∑ b_q log q` since `W|Δ`. The primes of P themselves cost only `o(H)`.
+
+The real power gain is unchanged in either chart, so (V) again forces a fixed proper closed set. Take a curve as in §7.2. With the poles of u,v as boundary its truncated count is `o(H)` since u,v are integral away from P. It has height `≍H` on the sequence by (13) (u in I or v in II), so by (V) there are at most two geometric punctures. There are exactly two rational ones. In I, u blows up and v tends to zero at the real end; v must also have a pole somewhere since it is nonconstant. In II use the reverse. The two poles are unique for their respective functions: v and u cannot have a common pole at the other end, since one of them is an integer on the sequence and the other has **unbounded denominator** (`W=O(P/k), k=O(√P)` in the respective charts I, II). Indeed any pole at a new denominator prime must reduce to the pole of the latter function and cannot reduce to a pole of the integral one: outside fixed bad primes the two maps from the smooth model have their prescribed inverse images of infinity. These primes grow because at p the possible denominator is bounded by `p²`. This distinguishes the ends over ℚ.
+
+### 10.2 Why only whole prime powers must be stripped
+
+Write u,v as Laurent polynomials over ℚ with positive parameter T, using the real end at infinity and passing to a subsequence. In particular `T→+∞` over ℝ. The denominator prime assertion and the unique poles show that the T-valuations at every fixed prime are bounded, by the same root bound as (16). At any other prime outside U they are zero. At new primes in U they are nonnegative (a negative valuation would give a pole of the integral function). We may thus take `T=γ Y` with fixed positive rational γ and positive integers Y supported on U; `log Y≍H` by height comparison. We now use Y as the Laurent parameter, absorbing γ into the coefficients.
+
+The Laurent polynomial `f=v(u²v−4u−4)` is a square in `ℚ[Y,Y⁻¹]`. Indeed its squarefree part off primes of P has log cost `o(H)` by (13) and (12). Apply the §7.2 T-line argument to its nonzero roots of odd multiplicity, if any, now charging the primes of P separately at `o(H)`; powers of Y do not affect those roots. None can remain. The leading exponent is even and leading coefficient a rational square by `f/(uv)²→1−4/c`. In particular `u,v` stay positive on the whole positive Y-axis. Starting from large Y they cannot hit a first zero: while positive, `u²v≥4(1+u)` by f, and there are no poles at finite positive Y.
+
+In II, at zero in Y let u have pole order d and let v have zero order e. There is indeed a zero since at each prime of Y the valuation of v is at least m. At such a large prime, writing `n=ord_q Y`, we have
+
+    d n=m−a_q,     e n=m+b_q.
+
+Hence `e≥d`; but `u²v/(1+u)≥4` down to zero forces `e≤d`. Thus `e=d`, `a_q=b_q=0`, `dn=m`. Likewise in I write d for the zero order of u and e for the pole order of v. Then
+
+    d n=m+a_q,     e n=2m−b_q,
+
+so `e≤2d` while positivity forces `e≥2d`. Again `a_q=b_q=0`, `dn=m`. The orders are read at good primes by the extreme Laurent terms; all primes of Y are good eventually. This is where real positivity controls **moving finite places**, not just the signs at specialization.
+
+Consequently `Y^d` is a unitary divisor of U. For the remaining product `J=U/Y^d` the poles are absent: `J|k` in II and `J²|W` in I. Set
+
+    P′=p Y^d,    II: k′=k/J, W′=J W;         I: k′=J k, W′=W/J².
+
+The coordinates u,v and z in (13) are unchanged; also `h|N′` and `h|W′`, since J is odd. Now k′,W′ are rational polynomials in Y by the end orders just proved. By (15), `Y→1` at every finite prime, so at 1 these polynomials are ordinary integers retaining the divisibilities. They are positive there since u,v are. The discriminant at 1 is a rational square by f and (13); a zero is harmless for the algebraic-integer argument. Thus the monic equations and denominator check in §7 give a positive integral representation at p. ∎
+
+**Limits.** This does not use a conjecture on primes other than the Dirichlet input for the §9.4 control. The (V) hypotheses in §§9–10 are always those of §4 on fixed rational models; neither p-adic integrality at `Y=0` nor the pure-sector list of §6 is used for moving primes. The F1–F4 domains are unchanged, with the single p at the target, not a claim for mixed points over a square or a Type II assertion for composites. The payment in §9.3 is four-specific; neither the availability of fresh primes nor the relaxation in §10 is. A joint supply is not established. Replay for §§9–10 is by the displayed identities only; there are no numerical inputs.
