@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: The least-nonresidue chamber can be isolated even among all nonincreasing partial completions retaining any one level, allowing transpose, both types and arbitrary squarefree coefficients.            Label: CERTIFIED (finite examples; §1 identities PROVED)
-Scope: Partial-state remainder, not unrestricted height, other launches or ES. No existence theorem for a mark.
+Result: Infinitely often a unique cost-one source cannot reach any mark of either type by any sequence of transfers preserving the negative rational orientation of its modular slope at total height cost below $p^{1/7-\varepsilon}$.            Label: PROVED (rel. §4 inputs); CERTIFIED (separate finite examples §2)
+Scope: A forbidden class of nonlocal moves from the specified source, not a necessity for ES; no claim that preserving positive rational orientation has the same obstruction. No existence theorem for a mark.
 Review: RREMDESC (Claude Opus), live R1 independent replays of 193, 9769, 19441 and suggestion of unrestricted-slack obstruction at 193; census and text review pending.
-Triage: METHOD-CX
+Triage: BARRIER-SCOPED (§§3–4), METHOD-CX (§2)
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -80,3 +80,83 @@ timeout 60 uv run --offline --no-project python -B scripts/z116_remdesc_gate.py 
 timeout 60 g++ -std=c++20 -O3 -Wall -Wextra -Wshadow scripts/z116_remdesc_gate.cpp -o "$R/gate"
 timeout 1350 "$R/gate" 100000000 | diff -u data/z116/remdesc/gate.txt -
 ```
+
+## 3. A nonlocal transfer and the height of its exits
+
+Here the step can change **all** levels. Work with the modular slope $x=u/v\bmod p$ whenever both lifts are units. In II put $h=4Ge-1$. Then
+$$
+  L_u v=pj-hu,\qquad x=-L_u/h=-4Gu^2/(ht)\pmod p.\tag{2}
+$$
+At a mark $h=-1$ so $x=L_u$. This suggests clearing the charge by dividing by $-h$ **in the field**, then taking *any* lifts of this slope on either sheet. More generally one might follow the slope by inversion, rational rescaling or subtractive Euclid on its two short opposite-sign coordinates, permitting unbounded intermediate chamber heights and slacks. The problem is the orientation in (2). Define
+$$
+ H_-(x)=\min\{\max(A,B): A,B>0,\ p\nmid AB,\ x=-A/B\bmod p\}.
+$$
+Both $x$ and $1/x$ have the same height. A positive missed II state supplies this orientation with height at most $\max(4Gu^2,ht)$. The following lower bounds concern the slope of **every** actual mark, not only direct payments.
+
+**Theorem (PROVED; for the counting step use quadratic ideal factorization and the divisor bound).**
+
+* A Type II mark with $H_-(x)\le H$ requires $p\ll H^3$.
+* Among primes $X<p\le2X$ the number admitting a Type I mark with $H_-(x)\le H$, $5000H^7<X$, is
+$$
+ \ll H^{7/2} X^{1/2+o(1)}.
+$$
+
+All lifts of marks are units by $4Guv=p+t$ with $t<p$ or $4Guv=pt+1$. Order $u<v$ as before; inverting the slope if necessary just interchanges $A,B$. In particular both satisfy $Bu+Av=0\pmod p$.
+
+**Proof, II.** We have $v\ge p/(2H)$, hence $Gu\ll H$ by $4Guv=p+t\le2p$. By (2), $B L_u+A\ge p$, so $t=(p+4Gu^2)/L_u\ll H$ if $p>2H^2$. But $4G B u^2+A t$ is a positive multiple of $p$, proving the first assertion.
+
+**Proof, I.** Put $k=L_u=4Gju-p$, $l=L_v=4Gjv-p$. From §2, $k\le p$, $kl=p^2+4G j^2\le 2p^2$. At this mark $x=4G u^2=k/l\bmod p$. Indeed the first equality uses $4Guv=pt+1$ and the second uses $k v-l u=p(u-v)$ (both levels are units since $kl=p^2+4Gj^2$ and $Gj\le p/2$). We have positive integers
+$$
+ m=(Bk+Al)/p,\quad n=(4G B u^2+A)/p,\quad N=(B k^2+4A G j^2)/p=mk-Ap.
+$$
+In particular $4Gj\mid m+A+B$ since $p(m+A+B)=4Gj(Bu+Av)$. The exact gap and divisibility are
+$$
+ (pn-A)(pN-Bk^2)=AB(p+k)^2,\qquad
+ pR=B k^2 n+A N+2AB k,\quad R=nN-AB>0,
+$$
+$$
+ R+A^2=k(nm-ABt),\tag{3}
+$$
+where the last equality uses $pn=Bkt+A-B$. If $B k^2\le p/2$, then the first equality gives $nN\le16H^2$ (also $A\le p/2$), so $k\le17H^2$ by (3). The middle equality now implies $p<5000H^7$, impossible. Thus $k>\sqrt{p/(2H)}$, and $m\ll H^{3/2}\sqrt{X}$.
+
+There are $O(H^2)$ choices of $A,B$, then at each $m$ only $X^{o(1)}$ choices of $G,j$ by the divisibility above. Fix them. Since $kl>p^2$, $D=m^2-4AB>0$, and
+$$
+ (2A p-m k)^2-D k^2=-16 A^2 G j^2.
+$$
+There are $X^{o(1)}$ possible pairs $p,k$. Indeed both sides and variables have polynomial size. For square $D$ factor directly. Otherwise in the full integers of $\mathbb Q(\sqrt D)$ each solution element divides the nonzero integer on the right, with $X^{o(1)}$ ideal possibilities (at most two primes above each rational prime). Within one principal ideal the generators differ by units and both embeddings are bounded above and below by powers of $X$ by the nonzero norm. There are $O(\log X)$ choices, uniformly: absolute values of units $>1$ in one embedding are separated multiplicatively by at least the golden ratio, by the integral trace and norm $\pm1$. The two coefficients recover $p,k$. This proves the theorem. ∎
+
+## 4. Infinitely many isolated modular slopes
+
+**Theorem (PROVED rel. [z79 WILD_ES §8](../z79/WILD_ES.md) clean scales and (4) there, i.e. classical Dirichlet zero-free region, Landau–Page, Montgomery density and the smoothed explicit formula; also fixed-AP PNT, Brun–Titchmarsh, Mertens and §3).** Fix $0<\varepsilon<1/7$. For infinitely many $p\in\mathfrak M$ the canonical source has $\Delta=1$ and **exactly one** minimizing pair. No mark of either type has the same modular slope, even after any composition of fractional linear operations inducing on that slope a matrix
+$$
+ \begin{pmatrix}a&-b\\-c&d\end{pmatrix},\qquad a,b,c,d\ge0,\qquad
+ \max(a+b,c+d)\le p^{1/7-\varepsilon}.\tag{4}
+$$
+The entries are integers; rows nonzero, denominators units, overall nonzero scalar multiples modulo $p$ harmless. This includes arbitrary paths of such nonnegative-coordinate changes with product of row-sum norms at most the stated bound. There are **no** other path constraints: even the individual edge maps need not preserve orientation if the composite does. This rules out a descent based on these transfers, not an unrestricted modular-slope walk. These primes can all be taken ES-soluble by a **sign-reversing** slope change of height $O(\log p)$. No optimality claim for the orientation-preserving exponent.
+
+*Proof.* Take a clean scale $U$, $X=\exp(C\log U\log\log U)$ as there, and a prime $q\equiv19\pmod{24}$ between $.02\log U$ and $.04\log U$. Write $L=\log X$, so $q=L^{1+o(1)}$. Also choose a prime $Q\equiv3\pmod4$ in $(4q,5q)$ by fixed-AP PNT. Prescribe one reduced prime progression modulo $F=16Q\prod_{3\le\ell\le q}\ell$ (product over primes). Take
+$$
+ p\equiv-16\pmod q,\qquad p\equiv3q+8\pmod{16},\qquad p\equiv-4\pmod Q;
+$$
+at every odd prime $\ell<q$ choose a nonzero square avoiding $-q,3q$. This works at 3 since $q\equiv1\pmod3$, at 5 since the two exclusions have nonsquare ratio, and by counting thereafter. Thus $p\equiv1\pmod8$, $p\in\mathfrak M$ and $q$ is indeed the least $3\bmod4$ prime nonresidue by reciprocity. Also
+$$
+ M=(p+q)/4,\qquad V=(p-3q)/8
+$$
+are integers coprime to $F$. Since $F\le U=X^{o(1)}$, the progression has population $\gg X/(\varphi(F)L)$ on $(X,2X]$ by (4) of the cited note: expand the smooth bump in the residue class by character orthogonality; induced characters have the same prime values as their primitive characters in this interval.
+
+**Two shifted divisor exclusions.** On a proportion $1-o(1)$ of this population **neither** $M$ nor $V$ has any divisor $1<r\le2\sqrt X$ in the classes $\pm1,\pm2\bmod q$. Here are details, adapting the weighted complementary-divisor sieve in [z109 WILD §4](../z109/WILD.md) to a fixed digit. Put $J=\log L$, $Z=X^{1/J^2}$ and let $W$ count distinct primes in $(q,Z]$ other than $Q$ dividing its argument (also omit $Q$ from the band throughout). For $T=M,V$, the proportion with $W(T)\ge1.4J$ tends to zero: the binomial moment of order $b=\lfloor .4J\rfloor$ is $\ll (J+O(1))^b/b!$ by BT modulo $F$ times each squarefree product of $b$ band primes (one reduced class, product $\le Z^b=X^{o(1)}$; use $1/(\ell-1)$ in the reciprocal sum). Divide by $\binom{\lceil1.4J\rceil}{b}$ and use Stirling.
+
+For $z=.7$ and $q<r\le2\sqrt X$ with $(r,F)=1$, the mean of $1_{r\mid T}z^{W(T)}$ over the population is
+$$
+ \ll r^{-1} z^{W(r)} L^{z-1+o(1)}.
+$$
+Indeed work modulo $Fr$ and for each band prime $\ell\nmid r$ delete $p=0$ and weight $T=0$ by $z$ (two distinct residue classes). For an upper bound use even Bonferroni to order $2\lceil50J\rceil$, independently deleting the latter class with probability $1-z$. Relative to the progression length the product is $\prod(1-(2-z)/\ell)\le L^{z-2+o(1)}$ by Mertens, since the band reciprocal sum is $J+o(J)$ and primes of $r$ cost $o(J)$ (split at $L^2$). The tail costs $O(L^{-10})$ by the exponential series at $2J+O(1)$; the absolute rounding loss $(2Z)^{O(J)}=X^{o(1)}$ is absorbed by the length $\ge X^{1/2-o(1)}$. The other primes of the band dividing $r$ are weighted once, giving the displayed estimate after normalization.
+
+For each indicated class $a$ the sum of $z^{W(r)}/r$ over $q<r\le2\sqrt X$, $r\equiv a\pmod q$ is at most $q^{-1}L^{z+o(1)}$. Up to $q^3$ use the trivial $O(\log q)/q$; on dyadic blocks $[Y,2Y]$ above that, weight only primes $q<\ell\le Y^{1/J^2}$. The same even Bonferroni estimate, now with just the weighted zero class, gives a weighted count $\ll(Y/q)(\log Y)^{z-1} L^{o(1)}$ since the reciprocal sum is $\log\log Y+O(\log J)$ even when that range is empty, and $Y^{o(1)}$ rounding is harmless. Sum the dyadic bounds. Undoing weights on $W(T)<1.4J$ thus costs altogether
+$$
+ q^{-1} L^{2z-1-1.4\log z+o(1)}=o(1).
+$$
+
+Now $t=q,r=2,s=q-2$ at the source. Payment would factor $M$ with both residues in $\{2,-2\}$, impossible by the exclusions on the smaller side. Cost one means factoring $M-q=2V$, with the same residues. The smaller side is 2: any larger one, on removing a possible factor 2, would give an excluded divisor of $V$; 1 has the wrong residue. Conversely $(2,V)$ works by $V\equiv-2\pmod q$. Its slope is $-16/(3q)$ by (2). A transformation (4) gives a negative fraction of height $\le3q p^{1/7-\varepsilon}\le H=\lfloor X^{1/7-\varepsilon/2}\rfloor$ for large $X$. By §3 there is no such Type II mark and all primes with any such Type I mark cost $O(X^{1-7\varepsilon/4+o(1)})$ in the whole dyadic interval. The population remaining is $X^{1-o(1)}$ along the clean scales. Yet every such prime has a Type II mark $(Q,1,1,(p+Q)/4,0)$ by the imposed digit at $Q$. Its slope is $4/Q$, reached by multiplication by $-3q/(4Q)$. This explicit escape uses **more** than the small height: the new level really divides $p+4$. ∎
+
+**Screens and gap (Assessment).** The prime progression forces the source and defeats the actual divisor test there, not a consequence of a parity heuristic. The obstruction uses the $4$-specific slope of the compact chamber, not a construction at eight, and excludes neither mixed solutions at squares nor any composite family. Full types, not restricted lines. The proof does **not** make a mark from short positive fractions, from larger coefficients, or from walking through many negative slopes. In particular it supplies no implication from a standard conjecture to ES.
