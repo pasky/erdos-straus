@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Short signed modular slopes at marks reduce to the seven small period searches outside a thin Pell exception set; short **negative** slopes require height $\gg p^{1/3}$ in II and are sparse in I.            Label: PROVED (rel. §§3,5 inputs); CERTIFIED (separate finite examples §2)
-Scope: Nonlocal moves from a unique minimizing source in §4, or from the direct lift on a different sequence in §6 (even changing signs, at lower cost scales). No existence theorem for a mark at an arbitrary prime.
+Result: Infinitely often no mark of either type has modular slope satisfying **any** linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$; the primes can be ES-soluble.            Label: PROVED (rel. §§5–8 inputs incl. Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
+Scope: Low-height algebraic slope transfers (including a modular square root on the direct launch, §9); not all level changes, quadratic roots at other moduli, or ES. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
 Review: RREMDESC (Claude Opus), live R1–2 on 191c5aa2e and ccc98f936: independent checks §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §3, sketch-level check §4; §§5–6 review pending.
-Triage: METHOD-CX (§§2,4,6); scoped slope bounds (§§3,5). A single short sign flip escapes on the §4 primes.
+Triage: METHOD-CX (§§2,4), BARRIER-SCOPED (§§5–9, review pending).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -218,3 +218,122 @@ One may further require $q\le Z=\exp((\log X)^{\kappa/2})$, where $q$ is the sou
 At the direct lift $e=d\bmod r<r$, so (2) gives signed height $O(q^2)$ even if $e=0$. Acting on a rational representative multiplies the maximum coordinate by at most the maximum absolute row sum. Thus all endpoints under the stated budget have signed height $<H$. ∎
 
 **Gap (Assessment).** This nonlocal obstruction is about the *net change of modular slope*, not the number of moves. A single move could change the slope by much more. In particular it would be circular to supply the entries of such a matrix by first finding a successful period. The small-period cases of §5 involve actual divisors as in §1; the Pell count does not furnish a solution on the complementary primes.
+
+## 7. A modular square root can jump in height. Does it suffice?
+
+A rational change of slope of small height leaves a short fraction short. A modular square root need not: for instance a square root of $-1$ at our primes cannot have signed height below $\sqrt{p/2}$. The 4-specific CRT switch in CRTWIND also suggests solving a quadratic before choosing the lift. Here is a test allowing an arbitrary **new quadratic at each prime**. It concerns a quadratic for the slope itself, not a local root modulo a chamber level. A quadratic over $\mathbb Q$ which splits already gives two rational targets; irreducible ones are the new case.
+
+**Theorem (PROVED rel. §8 inputs, in particular integer abc, weak BSD over $\mathbb Q$ and elliptic RH as detailed there).** There exists an absolute $\eta>0$ such that at most $O(X^{1-\eta})$ primes $p\equiv1\pmod8$ in $(X,2X]$ have any mark of either type whose slope $x$ satisfies
+$$
+ F(x,1)=0\pmod p,\qquad F(Y,Z)=aY^2+bYZ+cZ^2\in\mathbb Z[Y,Z]
+$$
+for any irreducible binary quadratic over $\mathbb Q$ of coefficient height $\le X^\eta$. This is an upper bound on the **primes**, even allowing every choice of coefficient, modular root and corresponding mark. There is no assumption of random splitting.
+
+*Proof.* First fix $F$, and take a sufficiently small absolute $\epsilon>0$, then $0<\eta\ll\epsilon$. The per-form saving will be at least $\epsilon/2$. Dyadic ranges cost $X^{o(1)}$. **Divisor test used for counting:** a specified rational reading $R/S$ in §5 of polynomial height allows $O(1)$ primes since $p\mid F(R,S)\ne0$. All the coordinates used here have polynomial size by §2. Reciprocal orientation can just interchange $a,c$.
+
+In II at least one of $G,j,t$ exceeds $X^\epsilon$ since $p<4G(jt)^2$. Fix the coordinates giving respectively the reading $u/v,4Gu^2/t,4Gju-1$. The product of the fixed coordinates ($uv,Gut,Guj$ respectively) is $O(X^{1-\epsilon})$ by $4Guv=p+t$ and $jt\le2v$. Thus the divisor test suffices. In I discard $j>X^\epsilon$ similarly by $Gu\ll X/j$ and the reading $4G u^2$.
+
+Write as before
+$$
+ Q=4Gj,\quad D=Qj,\quad k=Qu-p,\quad l=Qv-p,\qquad kl=p^2+D,\qquad k\le p,
+$$
+$$
+ m=F(k,l)/p,\qquad n=F(u,v)/p.
+$$
+Both are integers since $x=k/l=u/v\bmod p$. Use dyadic scales
+$$
+ G\asymp X^{1-y},\qquad k\asymp X^{1-\beta},\qquad 0\le y,\beta\le1.
+$$
+Here $u\ll X^y/j$, $v\ll X^{y+\beta}/j$, $l\ll X^{1+\beta}$. Apply the divisor test to $k^2/D$ (fix $k,G,j$), $ku/j$ (fix $k,u,j$), and $u/v$. Their counts are bounded respectively by
+$$
+ X^{2-\beta-y+\epsilon+o(1)},\qquad X^{1-\beta+y+o(1)},\qquad X^{2y+\beta+o(1)}.
+$$
+We may therefore suppose
+$$
+ \beta\le \min(y,1-y)+3\epsilon,\qquad 2y+\beta\ge1-2\epsilon,\qquad y\ge1/3-2\epsilon.\tag{5}
+$$
+
+### 7.1. The lattice gain
+
+Fix $G,j$. The integer vectors $(k,p,l,m)$ lie on the smooth projective quadric
+$$
+ S:\quad p m=F(k,l)
+$$
+(in this equation $p$ is a coordinate). An integral change from $(u,p,v,n)$ is
+$$
+ k=Q u-p,\quad l=Q v-p,\quad
+ m=Q^2 n-Q((2a+b)u+(b+2c)v)+(a+b+c)p.
+$$
+Its determinant has absolute value $Q^4$. On the nine degree-two monomials excluding $p m$ (respectively $p n$ in the source), the determinant has absolute value **$Q^{18}$**. Indeed on all ten it is $(Q^4)^5$; the discarded relation $p m-F(k,l)$ pulls back to $Q^2(p n-F(u,v))$. Passing to monomial bases modulo these monic relations has no other cost. Thus a nonzero nine-row determinant on these monomials is at least $Q^{18}$ in absolute value. The extra power from $n$ being integral is important here.
+
+### 7.2. An auxiliary quadric, or plane
+
+Put $z=X^\beta k/p$ in a fixed compact subinterval of $(0,\infty)$ and $w=D/p^2\ll X^{-1-y+2\epsilon}$. Dividing the coordinates by $p$ and then removing powers $X^{-\beta},1,X^\beta,X^{2\beta}$ gives
+$$
+ z,\qquad 1,\qquad (1+w)/z,\qquad
+ a X^{-4\beta}z^2+b X^{-2\beta}(1+w)+c(1+w)^2/z^2.
+$$
+Split $z$ into $O(X^{y-\delta})$ intervals of length $X^{-y+\delta}$, for a small absolute $\delta>0$ and $\epsilon\ll\delta$. On any interval the original determinant of nine quadratic rows, **divided by** $Q^{18}$, is at most
+$$
+ \ll X^{18y+8\beta+18\eta-\sigma},
+$$
+where $\sigma$ is the sum of the nine smallest weights $i(y-\delta)+h(1+y-2\epsilon)$ for distinct pairs $i,h\in\mathbb Z_{\ge0}$. Indeed removing the displayed scales and $p^2$ from each row costs $X^{18+8\beta}$ (omit $p m$). Expand the nine normalized functions in $z-z_0,w$ around the left end and zero; a repeated monomial gives a zero determinant. Derivatives through any fixed order cost $O(X^{2\eta})$; truncation after degree 100 is sufficient since the minimum positive weight exceeds $.3$ and the sum of the first nine is $\le23$ at the limiting weights. This proves the estimate by multilinearity.
+
+At $\delta=\epsilon=0$ the difference $\sigma-18y-8\min(y,1-y)$ is concave on each half of $[1/3,1]$ cut at $1/2$ (minimum of finitely many affine sums before subtracting). At $1/3,1/2,1$ its values are $4/3,1/2,5$. Thus the exponent is strictly negative for sufficiently small constants in the indicated order, uniformly in (5), by continuity. There is a second homogeneous quadric through all the interval points, independent of $S$. Its coefficients may be taken integral of polynomial size, by minors. For $y>.99$ use just the four linear coordinates instead: the cost exponent is $4y+2\beta+4\eta$ after division by $Q^4$ and the limiting lowest four sum to $3y+\min(3y,1+y)$, again strictly larger. Thus in this range even a plane suffices.
+
+### 7.3. Counting the intersections
+
+All points counted have projective height polynomial in $X$. Their integral representatives are primitive and unique with $p>0$, since $p\nmid k$. Besides $S$ and the auxiliary section they satisfy
+$$
+ B_0:=kl-p^2=D=4Gj^2.\tag{6}
+$$
+The quadric $S$ has **no rational line**: a rational line would meet $p=0$ at the vertex $[0:0:0:1]$ since $F$ is irreducible, and through this vertex every line lies in its tangent plane $p=0$, where there are just two conjugate lines. Consequently the components carrying rational points, except for $O(1)$ intersections with conjugate components, are conics or geometrically integral quartics. Indeed the section has degree two or four; a rational cubic component would leave a rational line. We do not count a component contained in $B_0=0$.
+
+Smooth integral quartics (genus one by adjunction) cost $X^{o(1)}$ per interval by §8. The other curves to consider are rational. Each conic with counted points can be parametrized over $\mathbb Q$ by projecting from such a point. A singular geometrically integral quartic has arithmetic genus one, so one double point, rational by uniqueness. Projection from it is birational onto a plane conic: send the point to $[0:0:0:1]$, take a combination of the two quadrics independent of the last coordinate (dependent gradients), and solve the other linearly in that coordinate. The image cannot be a line, as the quartic is not planar. The singular point has polynomial height by elimination of fixed degree; a counted nonsingular point supplies a rational conic point of polynomial height. The plane of a conic component may likewise be chosen by three counted points if needed. These parametrizations and inverses off a bounded set have polynomial-sized coefficients (clear denominators, cancel common binary factors), and the primitive parameter pair has polynomial size. A conic or quartic of this kind thus costs $X^{o(1)}$ if the pullback of $B_0$ has at least two distinct geometric roots, by §8.
+
+It remains to justify the exception when the pullback is supported at a single point. **Only $O(1)$ squarefree $G$ can occur per $F$ in this exception**, independently of the intervals or auxiliary forms; details below. For $y\le.99$ this suffices: for each such $G$ use $Gu\ll X$ and the reading $4G u^2$ for a total of $O(X^{.99})$ primes. For $y>.99$ only plane sections are needed and we give a direct bound there as well.
+
+*Plane sections.* A plane independent of $m$ cuts out a line in $[k:p:l]$. Its intersection with $B_0=0$ has two distinct points unless tangent; a real tangent has $kl-p^2\le0$ throughout, impossible. In the two-point case one can apply the binary bound directly in this plane of triples, using $(k,p,l)=1$. For other planes eliminate $m$ to give the ternary conic
+$$
+ F(k,l)+p(\alpha k+\gamma p+\nu l)=0.
+$$
+Here $p$ denotes the coordinate, not a fixed prime. Its projective projection is birational on $p\ne0$ and one can work with this conic of triples directly. A single intersection with $kl=p^2$ means that the restriction at $(k,p,l)=(s^2,sr,r^2)$ is $a(s+\rho r)^4$ with $\rho\in\mathbb Q^\times$, $a\rho^4=c$. Hence the conic equation is
+$$
+ a(k+2\rho p+\rho^2 l)^2+(b-2a\rho^2)B_0=0.
+$$
+The second coefficient is nonzero. This fixes the squareclass of $D$ and hence $G$ for each of the at most two $\rho$. For a direct count, $Z=k+2\rho p+\rho^2l$ is positive by (6) and fixed for given $G,j$. Moreover $Z\ll X^{O(\eta+\epsilon)}$ because $\rho$ has height $X^{O(\eta)}$, $G$ is the squarefree representative of a rational of height $X^{O(\eta)}$, and $j\le X^\epsilon$. Since $k Z=(k+\rho p)^2+\rho^2 D$, the rational $k+\rho p$ has $O(X^{1/2+O(\eta+\epsilon)})$ possibilities and determines $k,p$. This count is **global** per $G,j,\rho$, not per interval.
+
+*Singular integral quartic sections.* If the additional quadric contains no $m^2,km,lm$, remove $pm$ using $S$ and apply the ternary conic argument just given: any line factor with rational points gives the linear case, and the projected triples suffice. Otherwise restrict this quadric to the boundary curve $S\cap\{B_0=0\}$ parametrized by
+$$
+ [k:p:l:m]=[s^3r:s^2r^2:sr^3:F(s^2,r^2)].
+$$
+This is the whole curve: off $p=0$ this follows by substitution, while both endpoints give the vertex. It is an integral complete intersection (irreducible degree four by the birational parametrization without base points). The restriction is a nonzero binary octic. If the quartic's entire intersection with the boundary is one point, there are only $O(1)$ possibilities for the octic up to scalar: a monomial if supported over the vertex, otherwise a pure eighth power with ratio of extreme coefficients fixed by $a^2/c^2$ (only $m^2$ contributes at the two ends).
+
+For each such restriction the lifts on $S$ form a pencil $Q_0+\lambda B_0$, since the boundary is cut out by $B_0$ there. Only boundedly many members are singular. Indeed Bertini gives smoothness generically away from base points, and at a smooth point of the boundary the nonzero differential of $B_0$ permits at most one singular member. At the vertex, if it is a base point, a $km$ or $lm$ term is present, so the differential is nonzero on $S$ there. The bound is uniform by the fixed degree of the singularity conditions (or the discriminant of the pencil of quadrics with $S$). Thus only $O(1)$ rational singular integral quartics arise in this case per $F$. For any one of them whose boundary pullback on its normalization $\mathbb P^1$ is supported at just one point, that point is rational and the pulled back binary octic is a rational constant times an eighth power. The squareclass in (6) is then fixed, since changing representatives scales $B_0$ by a square. This proves the asserted exception bound.
+
+Summing the ordinary $X^{o(1)}$ costs over $G,j$ and intervals gives $X^{1-\delta+\epsilon+o(1)}$ per dyadic cell; the separate losses above are admissible. Take $\delta$ small, then $\epsilon$ sufficiently small, then $\eta$ sufficiently small. Summing also over $O(X^{3\eta})$ forms proves the theorem. ∎
+
+## 8. Uniformity in the curve bounds for §7
+
+**Binary bound (PROVED; fixed-degree ideal theory).** Suppose rational points are given by a base-point-free integral binary parametrization of bounded degree with polynomial-sized coefficients and primitive integral parameters of polynomial size. The gcd of its coordinate values divides a nonzero integer of polynomial size independent of the parameters: eliminate on the two affine charts to get bounded integral multiples of powers of each parameter in the ideal, then use coprimality. These Bézout identities have polynomial size by fixed-degree linear algebra. If $B_0=D$ on primitive representatives, its binary pullback therefore takes only $X^{o(1)}$ possible nonzero values, each of polynomial size. For one value, a binary form with two distinct geometric roots has only $X^{o(1)}$ such arguments. To see uniformity, move infinity off the roots by a bounded unimodular change. For each root $\alpha$ of the dehomogenized form with leading coefficient $a_0$, the algebraic integer $a_0(s-\alpha r)$ divides the value times a bounded power of $a_0$ in the splitting field. Its conjugates have polynomial size, hence also polynomial reciprocal size. The degree is bounded, so the rational integer has $X^{o(1)}$ ideal divisors. For one ideal the possible generators differ by units whose logarithms lie in a box of side $O(\log X)$ and are uniformly separated modulo torsion: units of bounded degree with all conjugates bounded form a finite set, and only roots of unity have all moduli one. Two independent linear factors recover $s,r$.
+
+**Genus one bound (PROVED rel. classical height and rank results below, and integer abc, weak BSD and elliptic RH rel. Lean-checked openai/math, unrefereed; scope [z99 LIT_UPDATE §1](../z99/LIT_UPDATE.md), [z113 LIT §§1,3](../z113/LIT.md)).** A smooth integral intersection of two quadrics in $\mathbb P^3$ of polynomial coefficient size has $X^{o(1)}$ rational points of height polynomial in $X$, uniformly for fixed polynomial bounds. Here the following standard consequences suffice:
+
+1. For an elliptic curve over $\mathbb Q$ of conductor $N_E$, $r\ll\log(2N_E)/\log\log(3N_E)$ for the Mordell–Weil rank, by the classical Mestre explicit-formula bound for analytic rank under elliptic RH and rank equality. Equivalently use the nonnegative squared-sinc test centered at the central point, with Fourier transform a triangle of support $[-L,L]$ in the log-prime variable, $L=\log\log(3N_E)$: the conductor and gamma terms cost $O((1+\log N_E)/L)$ and the prime sum $O(L e^{L/2})$ by Hasse. Modularity gives the completed functional equation.
+2. The canonical height of each nontorsion rational point is $\gg\log(2N_E)$ by the Hindry–Silverman bounded-Szpiro-ratio theorem (*The canonical height and integral points on elliptic curves*, 1988). Here integer abc gives that bounded ratio. In fact for minimal invariants $c_4,c_6,\Delta$ we have $c_4^3-c_6^2=1728\Delta$ and $\max(|c_4|^3,c_6^2,1728|\Delta|)\le(2N_E)^{O(1)}$. The common gcd in this relation divides a bounded power of $6N_E$, by minimality (if both valuations at a prime are large, the short equation with coefficients $-c_4/48,-c_6/864$ can be scaled down integrally). Divide out this gcd and apply abc with exponent $1+\epsilon'<6/5$; the radical before division is at most $6N_E$ times the maximum to power $5/6$. A zero invariant is immediate by the gcd bound alone. Conversely $\log|\Delta|\gg\log N_E$ by the conductor-discriminant inequality, with bounded curves harmless.
+
+For clarity about uniformity in passage to an elliptic curve, use a counted point as origin if there is one. Projection from it gives a smooth plane cubic with polynomial-sized coefficients: eliminate the last coordinate between the two quadrics linear in that coordinate, after moving the point to the last axis. The two linear coefficients are independent by smoothness, the projection is birational (no line component), and the genus forces a smooth cubic. The origin's image is the tangent direction in the projection, also of polynomial height. The conversion to Weierstrass form uses only bounded-degree operations. Explicitly at a rational point $O$ on this cubic with tangent divisor $2O+P$, divide a line through $P$ by the tangent to get a function of pole order 2; divide a conic vanishing on $O+2P$ by the tangent squared to get pole order 3. Choose exact orders by Riemann–Roch, including the flex case, using linear equations for these vanishing conditions (the complete spaces of line and conic sections on a cubic). The relation among $1,x,y,x^2,xy,x^3,y^2$ is again bounded linear algebra; complete squares and cubes and scale to an integral short model. All heights remain polynomial, including those of the images of counted points, apart from boundedly many excluded denominator zeros. In particular $N_E\le X^{O(1)}$ and the canonical heights are $O(\log X)$, e.g. by iterating the degree-four duplication formula for $x$ with the polynomial upper bound on coefficients.
+
+Pack the Mordell–Weil lattice modulo torsion using 1–2: the count is
+$$
+ \ll (1+C\sqrt{\log X/\log(2N_E)})^r=X^{o(1)}
+$$
+by uniform boundedness of rational torsion (Mazur) and the canonical height pairing. For the last estimate split at $\log N_E=\sqrt{\log X}$, using boundedness of $s\log(1+C/\sqrt{s})$ on bounded positive $s$ in the larger range. This proves the required uniform bound. No uniform assertion of finitely many rational points on genus-one curves is used.
+
+## 9. Combined obstruction and remaining route
+
+**Corollary (PROVED rel. §§5–8).** For fixed $0<\kappa<1/4$, infinitely many ES-soluble primes in $\mathfrak M$ admit no mark with $x=u/v\bmod p$ a root of **any nonzero integral polynomial of degree at most two and coefficient height at most $\exp((\log p)^\kappa)$**. Indeed take the §6 population with the slack $\kappa_1>\kappa$ there and remove also the power-saving exception set of §7. A rational factor gives a fraction of at most the indicated height by the rational root theorem (zero and infinity are not slopes of marks). The small coefficients rule out degeneration to the zero polynomial modulo $p$.
+
+For example, begin at the §6 direct lift $u=r$, make signed integral fractional-linear changes, take **one arbitrary modular square root** if possible, and continue with fractional-linear changes. Even allowing any adaptive choices, a product of maximum absolute row sums $\le\exp((\log p)^\kappa)$ cannot suffice universally. Indeed the lift has height $O(q^2)$ as in §6. The root solves a quadratic at the preceding height, and an invertible subsequent matrix acts on the binary equation by its adjugate, multiplying height by at most a constant times the square of its norm. A singular matrix modulo $p$ gives just a rational slope of small height if defined. Use the corollary at a slightly larger exponent. This permits the root to jump to large rational height in one step. The obstruction is not an assumption that the rational height stays small.
+
+**Screens / assessment.** The quadratic exception estimate is an upper bound on the exact marked tuples after projection, not a local test on squares, composites or numerator eight. The §6 populations use the prime character, both sheets and all levels, and have an actual endpoint outside the avoided range. The result does not constrain the expense of an arbitrary computation with high-height output: even one factorization of a large label or a root taken modulo that label rather than $p$ may evade the hypothesis. In particular nothing here gives a lower bound for the cost of *every* CRTWIND step. A positive argument needs a mechanism for such a genuinely large transfer and a proof of its terminal divisibility, not merely the existence of short polynomial descriptions for some of the data.
