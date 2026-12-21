@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES).
 
 ## 0. Coverage log
 
@@ -10,6 +10,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES).
 |---|---|---|---|
 | 12:24 | `VOJTAINV.live` (Xu gate, first entry) | read | n/a (no pin) |
 | 12:27 | `ed3cc03122af908ddc987c491894fd501c9e60d2` §§0–1 (Xu gate) | full, line by line (§2 below) | **ACCEPT-WITH-FIXES** |
+| 12:48 | `c90e81515bef0e9b55760987776fc67c3146ee4e` §§2–5 + `scripts/z116_vojtainv_mixed.py` | full (§3 below) + two independent replays | **ACCEPT-WITH-FIXES** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -86,3 +87,41 @@ itself contradictory — Xu's contradiction is §5 (Darmon–Merel). Fixes reque
 regime and the missing §5 analogue, which must fail at 8/131, 8/241), FIX-3 (lead §0 with the Day-1 verdict; merge with
 BLIND root cause; at most a FRONTIER §6 line), FIX-4 (cite the cached source, not the live URL).
 F1–F4: no positivity inference, so no screen is triggered.
+
+## 3. Pin `c90e81515` — §§2–5 mixed chart, fixed-curve theorem, repulsion under (V)
+
+Claims and labels as committed: §2.1 completeness (PROVED rel. QR); §2.2 sign criterion (7) for the h=1 pentagon (PROVED
+rel. DEDEKIND_ES §4); §3 fixed-curve theorem (PROVED rel. Siegel, §2); §4 (10) and point repulsion (rel. (V) =
+rational TruncatedVojta, Lean-checked 383, unrefereed); §5 r=3 control at 8/131, 8/241 (PROVED by substitution).
+
+**Independent replays (CERTIFIED for the stated finite ranges; my own code, not the author's):**
+* `D/RVOJTAINV-scratch/decode21.py` — own divisor enumerator of all solutions of `h/p^j` and own decoder: every
+  p-primitive solution decodes into (2) with `ord_p Q=r`, h=4,8 at `5³,7³,11³,13³,17³,5⁵` (4/5⁵: 348 solutions, 242
+  primitive, matching the author's r-populations 18+32+48+52+56+36 and 106 scaled). 0 failures. §5 control rows
+  verified exactly at j=5,7,9,13.
+* `D/RVOJTAINV-scratch/pent7.py` — (6) and (7) on 4644 rows (p∈{17,41,73,89,97,113,137}, j∈{1,3,5}, all r, A,B<400,
+  boundary letters included): 0 mismatches.
+
+**Hand verification.** §2 identities (3),(4); (5) including the 2-adic supplement and `p∤a+b`; §2.1 decoder including
+r=j via (5)'s second alternative with `w=(F+B)/A`. §2.2: at r=0 the pentagon is LENGTH_THREE (P) at N=p with
+`(c,m,s,h,h′)=(B,E,A,D,J)`, at r=1 with `(A,D,J,B,E)`; so at P=p, (7) is DK Cor 1.2 and payment is DK Thm 4.5, whose
+explicit identities hold for formal words (`tv≥2` automatic). §3.1: the three real cases, the Galois argument for two
+rational ends, `T=cp^n` via monic equations at both ends, `j=dn+b`, `b≡1 (d)`, `r=m(j−1)/d+ε`. §3.2: Gauss-norm chain
+(`‖E‖=‖F‖=min(‖A‖,‖B‖)=1`, `‖B‖≤‖A‖`, `‖Q‖≥p^{−ε}` in all three (m,ε) cases, `‖AQ‖≤p^{−ε}`), ℓ-adic continuity at
+`Y₀→1`, first-zero positivity, D and J at Y₀=1. §4: `K+D=H₁+H₂` on the six-line grid; truncated count inside the primes
+of `p(P+k)(A+LB)`; on S `K+Δ∼0` and reductions off p miss Δ (`v_ℓ(x)≤v_ℓ(R+1)`, `v_ℓ(R^{±1})≤v_ℓ(1+x)`); exceptional
+divisor over a one-side centre is met only at p. No gap found.
+
+**Fixes requested** (VOJTAINV.review R2): FIX-5 make `Q≥1` part of (2) and spell out the x→∞ contradiction; FIX-6 put the
+(V) dependence and its Lean/unrefereed caveat on the §0 sufficiency sentence, and label §3 as unconditional; FIX-7 the
+§2.2 "four-specific entry" only re-identifies h=4 rows (no supply); FIX-8 record the abc-type F2 gate below.
+
+**Reviewer-originated screen (mine, Assessment).** Under failure and (V), (10) makes every admissible row radical-full
+up to `o(H)`. Hence any construction of rows with j→1, r→0/1 and a square-full part of `(P+k)(A+LB)` at least `P^c` (or
+power contact with a non-corner point) that also runs at 8/131 or 8/241 contradicts (V) itself. Every supply attempt must
+therefore either be 4-specific at a named step or be wrong.
+
+**Significance (Assessment).** §3 is an unconditional, target-free, ceiling-free extension of GEOM §4's relative-curve
+step to all p-primitive rows including intermediate depth; F2 is respected (the r-phase is essential, §5). It is a
+sufficient criterion, not a supply. Triage: METHOD/sufficient criterion, at most merged into the FRONTIER GEOM/RETURN
+line; no STATUS delta.
