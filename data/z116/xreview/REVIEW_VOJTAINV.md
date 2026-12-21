@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied).
 
 ## S. Running summary (kept current)
 
@@ -43,6 +43,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 16:52 | `5288672fefb0bd4b8c9d01f267db8d29336056d4` §21 | §21.1/§21.3 full, §21.2 partly structural (§17 below) + small replay | **ACCEPT** (scope note) |
 | 17:04 | `d3d9adb9cdaae7ff2a03e04b5ab656b4a3644770` §22 | §22.1, §22.4 full; §22.2–22.3 structural (§18 below) | **ACCEPT** |
 | 17:08 | `564a290eb71c6da9dc689b5ddbfa63cc96086224` §0 rewrite, reading guide, §22.3 face details, script comments | diff + script re-runs | **ACCEPT** (optional nit) |
+| 17:12 | `6fb41eb44` Result-sentence qualification, Review line | diff | **ACCEPT** (nit applied) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
