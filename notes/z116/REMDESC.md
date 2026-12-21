@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: PROVED (trap rel. classical inputs in Scope; algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
-Scope: Actual level graph of §1 (§§11–13, rel. z79 clean scales, fixed-AP PNT, Brun–Titchmarsh, Mertens and elementary inputs; no abc or BSD there). Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. §§11–13 review pending.
-Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9,11–13).
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
+Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); §13 review pending.
+Triage: METHOD-CX (§§2,4,6,10–13; infinite family §§11–13), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -365,7 +365,7 @@ timeout 240 uv run --offline --no-project python -B scripts/z116_remdesc_cuts.py
 
 ## 11. Infinitely many two-state sinks in the actual level graph
 
-**Theorem (PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Mertens, Stirling and the elementary quadratic norm count in §3; cross-review pending).** For infinitely many ES-soluble $p\in\mathfrak M$ the **entire** nonincreasing component of §1 from the canonical launch is exactly two states. On an unbounded sequence of dyadic intervals $(X,2X]$ this holds for $X^{1-o(1)}$ primes. Both states have cost one and are unmarked even after reoptimizing their chambers. This concerns actual level retention in **any** role, including changing both type and coefficient, not just the slope transfers. It does **not** cover taking divisors as new levels (§10), increasing the remainder or going to unbounded auxiliary lifts. It uses neither the density-one bounds in §§5–9 nor a simultaneous primality conjecture.
+**Theorem (PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Mertens, Stirling and the elementary quadratic norm count in §3).** For infinitely many ES-soluble $p\in\mathfrak M$ the **entire** nonincreasing component of §1 from the canonical launch is exactly two states. On an unbounded sequence of dyadic intervals $(X,2X]$ this holds for $X^{1-o(1)}$ primes. Both states have cost one and are unmarked even after reoptimizing their chambers. This concerns actual level retention in **any** role, including changing both type and coefficient, not just the slope transfers. It does **not** cover taking divisors as new levels (§10), increasing the remainder or going to unbounded auxiliary lifts. It uses neither the density-one bounds in §§5–9 nor a simultaneous primality conjecture.
 
 Use the §4 setup, now with $q\equiv1\pmod7$ as well, and put
 $$
@@ -426,7 +426,7 @@ Thus the moment summed over choices of the factorization $N=GT$ costs $L^{o(1)}(
 
 **Small $T$.** Use the same proportion bound for $T\mid N$. Order the factors as $r\le s$ and bound $1/T\le 1/(rs)$. For given $r$, $s\gg\sqrt R$ is restricted to $O(1)$ classes modulo $q$. On each dyadic block of $s$ delete the zero of $rs+d$ and weight the zero of $s$ by $\lambda$ at band primes not dividing $r$; these are distinct. By (8) the harmonic cost after summing blocks is $\le L^{\lambda-1+o(1)}/q$. The factor $\lambda^{\omega_0(r)}$ is charged separately; thus no repeated prime was charged twice. Its harmonic sum is $\le L^{\lambda+o(1)}$ by the Euler product. The total weighted cost is $\le L^{2\lambda-1+o(1)}/q$.
 
-**Large $T$.** Again put $r=\min(u,v)$, $s=\max(u,v)$. For given $r,G$ the condition $G r\mid N-Gd$ fixes a class modulo $G r$ ($q\nmid r$ for primary $C_1$ since $T\not\equiv0\pmod q$). Here $G r\le\sqrt{GN}\le X^{2/3+o(1)}$. In a compatible fixed progression modulo $F$ apply (8) on the combined class with the same four deletions, additionally weighting the zero of $s=(N-Gd)/(Gr)$ by $\lambda$ at primes not dividing $Gr$. This zero is distinct except at primes dividing a nonzero polynomial-sized integer. Indeed the additional root in $p$ is respectively
+**Large $T$.** Again put $r=\min(u,v)$, $s=\max(u,v)$. For given $r,G$ the condition $G r\mid N-Gd$ fixes a class modulo $G r$ ($q\nmid r$ for primary $C_1$ since $T\not\equiv0\pmod q$). Here $G r\le\sqrt{GN}\le X^{2/3+o(1)}$. In a compatible fixed progression modulo $F$ apply (8) on the combined class with the same four deletions, additionally weighting the zero of $s=(N-Gd)/(Gr)$ by $\lambda$. For **all** these operations skip band primes dividing $Gr$, costing at most $L^{o(1)}$ by §11.1. This zero is distinct except at primes dividing a nonzero polynomial-sized integer. Indeed the additional root in $p$ is respectively
 $$
  q(4G-1),\qquad (4Gq-1)/q,\qquad 4G-q
 $$
@@ -501,7 +501,7 @@ $$
 $$
 For each $G,j$ this costs $X^{o(1)}$ pairs by the norm argument of §3, uniformly since the right side is nonzero and all bounds are polynomial. There are $O(X^{.75})$ such $G,j$.
 
-For larger $G j^2$ we have $k\le X^{.25+o(1)},u\ll X^{.625}, j\le X^{.5+o(1)}$. If $j>X^{.01}$, both sides of
+For larger $G j^2$ we have $k\le X^{.25+o(1)},u\le X^{.625+o(1)}$ by $4Gu^2=kS-1$, and $j\le X^{.5+o(1)}$. If $j>X^{.01}$, both sides of
 $$
  S(a k j-q u)=(a k-b-4aG e)u+a j
 $$
