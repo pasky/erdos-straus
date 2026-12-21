@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -38,6 +38,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 15:23 | `56aa3f322c27c4a22046716cd9e6ab45c5776f1d` §16 + `scripts/z116_vojtainv_slots.py` | full (§12 below) + independent pivot enumeration | **ACCEPT** (C3, C4) |
 | 15:54 | `ba2dc7276b495fff245da2e3249130f6af2942f3` §17 | full (§13 below) + exact replay of §17.4 | **ACCEPT** |
 | 16:12 | `48417ee108db4b484719aa665c740c90c1c0c8d3` §18 | full (§14 below) + replay of §18.4 | **ACCEPT** |
+| 16:18 | `ceb845cc98af5a23bb57adc237ff7b3bf0ebf285` §19 | full (§15 below) + screen replay | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -394,3 +395,19 @@ p-unit integers with `8|N`, and `log|z−c|/log P → −1/2` (−0.4989, −0.4
 Assessment: a further rigidity — rounding to a split target cannot save squarefree cost off exact lifts, and strict
 §7.1 excess on a fixed curve occurs at both failures without payment. Verdict ACCEPT. Triage BARRIER-SCOPED. No STATUS
 delta.
+
+## 15. Pin `ceb845cc9` — §19 combined inverse-P split test and the exception (38)
+
+Claim (rel. (V)): for p≡1 (4), a split p-unit target c with `gcd(k,den c)=1`, contact `|z−c|≤P^{−1+o(1)}` and any fixed
+power saving `log sf(Δ)≤(2−ε)H` force exactness in either chart; without the gcd check, chart I has exactly the
+off-exact family (38) `c=(r+s)²/(rs)`, `k=rs`, `W=((r+s)²P+4)/(rs)²`, which separates four from eight at p≡1 (8).
+
+Hand verification: chart II via §18; chart I gain and count; the constant-W and constant-k analyses (discriminant
+`16(f²+c(c−4)W)`, the integral-c exclusion, coincident roots ⇔ exactness, `kf=4` ⇒ `den(c)=k`); the identities of (38);
+the mod-8 separation. No gap.
+
+Replay (mine, divisor screen using the necessary `s|pr²+4`, `r≤√(p+1)`): (38) has no admissible (r,s) at 241, 131, 17,
+41, 73 and exactly (5,19) at 21121 (W=1348, lag `4−c=−196/95`, Δ identity exact).
+
+Assessment: a correct sharp refinement; the exception is four-only but sporadic, not a supply. Verdict ACCEPT. Triage
+METHOD/BARRIER-SCOPED. No STATUS delta.
