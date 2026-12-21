@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES).
 
 ## 0. Coverage log
 
@@ -12,6 +12,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 12:27 | `ed3cc03122af908ddc987c491894fd501c9e60d2` §§0–1 (Xu gate) | full, line by line (§2 below) | **ACCEPT-WITH-FIXES** |
 | 12:48 | `c90e81515bef0e9b55760987776fc67c3146ee4e` §§2–5 + `scripts/z116_vojtainv_mixed.py` | full (§3 below) + two independent replays | **ACCEPT-WITH-FIXES** |
 | 13:13 | `c830130cd7e6add62962a0ba1498026dba2872d0` §6 + R2 fixes | full (§4 below) + symbolic replay | **ACCEPT** (cosmetic FIX-9/10) |
+| 13:36 | `04c3c44f8` §§7–8 (quadratic-conjugate test, balanced no-go) | full (§5 below) + sympy check | **ACCEPT-WITH-FIXES** (FIX-11 discriminant slip) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -152,3 +153,26 @@ pure-sector rows rel. (V)", keeping p≡1 (4) (used via K≡3 (4)).
 
 Assessment: correct and useful as a negative — the squarefull route is closed in pure sectors independently of failure,
 so only genuinely mixed sectors `0<r<j` remain for a radical-deficiency supply. Triage BARRIER-SCOPED; no STATUS delta.
+
+## 5. Pin `04c3c44f8` — §7 two-integer test with conjugate denominators, §8 balanced no-go
+
+Claims: §7 (rel. (V) in degree one, §3, §6): for p≡1 (4), h=4,8, arbitrary k,W with `p∤kW`, `h|W`, `h|N`, `Δ>0`, a power
+approach `|z−c|≪P^{−δ}` to a fixed split ratio `c>4` (c(c−4) a rational square) together with `log sf(Δ)=o(H)` forces
+`z=c`, Δ square, and E(h,p). §8: at `c=4` (12) is impossible (rel. (V)), even at soluble p.
+
+Checked by hand (details in `VOJTAINV.review` R4): reciprocal-sum identities, integrality of `M_i/h`, (13), the boundary
+`u=∞,v=∞,v=0,G` with `K+D=(1,1)`, the two resolutions (ordinary triple point at (∞,0); tangency then triple point at
+(0,∞)) and their log-discrepancy bookkeeping, exceptional proximities per place, `B₀`, the smooth-point extra blowup on
+E1/E3 for c≠4 with power rate, the boundary count `≤log rad(pΔ)` and `rad(n)²≤n·sf(n)`; §7.2 polynomiality, the
+squarefree-part lemma via (V) on the T-line, the square-class/leading-coefficient argument, and the compact-ratio case
+of the §6 menu. §8 Gauss-norm chains in both charts, the parity argument on W, `V²−Δ=4(P²+W)` (sympy), the modulus and
+self-reciprocity argument giving `d|i`, and the `b=0` endgame.
+
+**Error found (FIX-11, computational, conclusion survives):** §8 states the discriminant of
+`4pbX²+(8p√W+b²)X+4b√W` as `(b²−8p√W)²`; it is `b⁴−48p√W b²+64p²W` (`D/RVOJTAINV-scratch/chk8.py`). It vanishes only
+for `b²=8p√W(3±2√2)`, irrational, so a rational `b≠0` is still impossible. FIX-12: state `h|W` and `h|N` and `Δ>0`
+explicitly. No use of degree-two Vojta or of twisted families; R4-pre points (a),(b),(d) are moot by construction.
+
+F2: §7 is h-blind; the author's controls at 8/131, 8/241 (constant `z=8k²` with bounded sf but non-split; split 9/2
+without sf bound) verified — each half of (12) is separately available at a failure, so the joint supply is the whole
+difficulty. Triage: §7 METHOD (relaxed sufficient criterion, rel. (V)), §8 BARRIER-SCOPED; no STATUS delta.
