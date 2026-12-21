@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -40,6 +40,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 16:12 | `48417ee108db4b484719aa665c740c90c1c0c8d3` §18 | full (§14 below) + replay of §18.4 | **ACCEPT** |
 | 16:18 | `ceb845cc98af5a23bb57adc237ff7b3bf0ebf285` §19 | full (§15 below) + screen replay | **ACCEPT** |
 | 16:45 | `2e83a63abb3262fb4a1650bedf9bb7d8eec27dbe` §20 | full (§16 below) + control replays | **ACCEPT** |
+| 16:52 | `5288672fefb0bd4b8c9d01f267db8d29336056d4` §21 | §21.1/§21.3 full, §21.2 partly structural (§17 below) + small replay | **ACCEPT** (scope note) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -428,3 +429,20 @@ Control replays (mine): at 131 the lag is exactly −412 (symbolic); the no-simp
 
 Assessment: correct; the criterion is h-blind and the matched scale is attained at a failure, so a strict margin is the
 whole problem. Verdict ACCEPT. Triage METHOD + METHOD-CX. No STATUS delta.
+
+## 17. Pin `5288672fe` — §21 moving split targets from two low-radical axes
+
+Claims: (rel. (V)) with `P=ab`, a≍b coprime, small radical, a growing simple prime in each, and the moving target
+`c=(a+b)²/P`, the strict-margin contact (41) forces the co-moving square (42) `k|a+b`, `W=((a+b)/k)²`; (rel. PNT in
+progressions) such sequences exist with `P=pU`, `U→1`, for h=4 at every p≡1 (8) and for h=8 at 131, and cannot exist
+for h=8 at 241 (parity).
+
+Verification: §21.1 congruences and the parity distinction; the converse estimate; §21.3 (the reduction to `|c−d/k|`
+small and the ℙ¹×ℙ¹ argument with `K+D=(2,−1)`); in §21.2 the torus gain giving (43) off a fixed surface was checked in
+full, the on-surface rationality and the reduced-conic radical bound only structurally.
+
+Small exact replay (mine, `D/RVOJTAINV-scratch/mv21.py`, i=4): valid rows for h=4 at 17, 41, 241 and h=8 at 131; h=8 at
+241 fails exactly by the stated parity.
+
+Scope note: this is the first supply in the lane separating four from eight on p≡1 (8); it is not a payment, because the
+excess is exactly the co-moving square and the target moves. Verdict ACCEPT. Triage METHOD-CX. No STATUS delta.
