@@ -17,6 +17,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `86b37f6f44d1825889b7493be0a2c7896ae42978` | §§11–12 two-state sinks infinitely often | §12 ACCEPT; §11 ACCEPT-WITH-FIXES (sieve at sketch level; explicit deletion convention; §0 label split) |
 | `2d19611bb9fd1c57f263b8dc9da93be0716715ee` + `2e7380246b226798ffd71b39de9130838b7ce5df` | §13 allowance (log p)^{1/100}; R6 fixes | R6 fixes verified; §13 ACCEPT at proof-sketch level |
 | `167b079dd70457d81626b0cd6704edd84dcd18bd` | §14 singleton sinks with lift cuts, CONDITIONAL on Schinzel H | ACCEPT at sketch level; CONDITIONAL label correct |
+| `86df7df3ee7d57fb554c409acd9fc9d1cec814a9` | §14.4 two certified finite singletons | ACCEPT (independently reproduced) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -119,6 +120,15 @@ filter). Verified symbolically S(ab−mn)=2abh+bn+ah²m. Hand-checked: v₀ 2-ad
 applicability (no fixed prime divisor), the explicit outside mark. Not re-derived: every "subsequence ⇒ polynomial
 identity" reduction at growing labels (followed for the main cases). CONDITIONAL on H (degree ≤3); no finite
 instance claimed.
+
+## 3g. §14.4 finite singletons (pin 86df7df3e)
+
+Reviewer engine `cutsink2.py` (own contacts, rho factoring; cut sources = the four budgets of every visible label and
+divisors of u, v, j of every reached state; launch = all Δ-minimizers): 2669916649 (≡169 mod 840) closed singleton
+(II,43,1,362,1843865,e=1) with 40 cut labels; 3450375769 (≡169 mod 840) closed singleton (II,19,1,7,123227704,e=1)
+with 47 cut labels — identical to the author's counts. 129185809 escapes at depth 1 (to a mark). Controls 14634481,
+16690129, 193 escape through lift cuts 3, 7, 3. Author's verifier replay diff-clean. The two pooled-label marks
+I(35,349,3,22313057) and I(15,9806,1,1319489) verified by substitution. CERTIFIED with two implementations.
 
 ## 4. Watch items status
 
