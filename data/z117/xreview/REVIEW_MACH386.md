@@ -18,6 +18,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `2d9baf906` | §9 Tate/Witt completeness check, (7), Witt index moment (8)–(9), rank test (10) | ACCEPT (citation fixes G1–G2) |
 | `78d9fb0af` | §9 pointwise convex domination; projection to a bounded-degree hypersurface | ACCEPT (G1–G2 still owed) |
 | `a64f65c2a` | §9 sharp two-digit cost (ruled-surface interpolation); G1–G2 applied | ACCEPT |
+| `edfa54cda`, **`27f9c6470` (final)** | §0 verdict table, §3 F1 dyadic wording, §10 Z / SharpHigherABC / BSD reverse / function-field corners | ACCEPT (no required fixes) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -202,12 +203,48 @@ h = 8 at 131, 241 → none.
   (affine curves by Cauchy and (8); S, F and the strict exceptionals directly) with D₀² > 0. ND₀+A is ample. The effective
   NH−A misses the desired lift. Weight and order bookkeeping, product selectors and descent to 𝔽_p were also checked.
 
+## Final pin 27f9c6470 — verdict table and last corners
+
+* Replays at `27f9c6470`: `scripts/z117_mach386_checks.py` (950 MB limit) is green. The §3 inline replay prints [(5,5,34)] and
+  passes the 131/241 h = 8 asserts. `git diff --check 69ca37b9c..27f9c6470` is clean. Only `notes/z117/MACH386.md` and
+  `scripts/z117_mach386_checks.py` changed (no master files).
+* §3 F1, dyadic wording: correct. With (−t/d) = (−1/d)(2/d)^{v₂(t)}∏(r/d), d ≡ 3 (mod 4) gives −1, and (r/d) = 1 for odd r | t. The
+  factor (2/d) = 1 is needed only for odd v₂(t), and then 8 | d+1.
+* **§10 Z torsion-coset test, PROVED — ACCEPT.** xy = N > 1 has defect 1 and every non-torsion point has defect ≥ 1, so the curve is
+  the only optimum. The rounding obstruction (product formula over the menu) is correct under Z's displayed hypothesis; Z is an
+  unverified manuscript claim there.
+* **§10 SharpHigherABC placement, PROVED — ACCEPT.** The tuple (tuv, −u, −v, −p) sums to zero. u and v are units over p. The
+  Lean comparator's radical (`SharpHigherABC.lean:16–63`: primes with unequal coordinate valuations, normalised by [E:ℚ]) is
+  ≥ log p, while the height is ≤ log(2p+3/t); hence slack, and no exclusion.
+* §10 BSD reverse direction: verified statically. `OAI/NumberTheory/BSD.lean:16–33` has independentPoints := RADCOM.independent
+  and main := of_bounds EllipticRank.upper rankLowerBound.
+* The §0 table agrees with R1–R11. Triage METHOD-CX and STATUS delta none: agreed.
+
+## Overall assessment (reviewer)
+
+The lane delivered what its remit asked: a surgical, line-referenced audit of the internal engines of families 386 (S, R, B,
+C) and 383 (V, T, A, plus Z and SharpHigherABC). The TeX/Lean provenance discipline is correct throughout. Intermediate TeX
+lemmas are cited as unverified manuscript claims. Lean intermediate declarations are cited as static call paths, not as
+separately compared results. Only top-level comparator statements are "rel. Lean-checked, unrefereed".
+The mathematical outputs are all METHOD-CX-scale:
+* §1–2: the tied toric decoder and the window theorem. The rate is tiny (η(0) = 0.086), and more than a third of primes up
+  to 2·10^7 are "exceptional".
+* §4: free algebraic orbits whose contraction is blind.
+* §7: the fixed-law trace lemma (5) and the forced common zeros (6).
+* §8: order-2 relabelling pairs, plus a Dickson-conditional joint menu.
+* §9: the degree-uniform Witt index moment (8), the projection version, the rank test (10), and the sharp √p two-digit cost.
+* §10: the Z and SharpHigherABC checks.
+
+(8) and its projection version are the most reusable new lemma. No ES claim, no B2 transfer, no conditional ES. Nothing
+warrants a STATUS change. A one-line FRONTIER §6 entry for the 386/383 internal audit (pointing to §0's table) is the most
+that is justified.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`, `78d9fb0af`, `a64f65c2a`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`, `78d9fb0af`, `a64f65c2a`, `27f9c6470` (final): ACCEPT. No ES claim, no B2 transfer. All named modules (S, R, B, C; V, T, A, Z, SharpHigherABC) audited; no required fixes outstanding.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
