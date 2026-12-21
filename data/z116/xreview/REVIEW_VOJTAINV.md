@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -41,6 +41,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 16:18 | `ceb845cc98af5a23bb57adc237ff7b3bf0ebf285` §19 | full (§15 below) + screen replay | **ACCEPT** |
 | 16:45 | `2e83a63abb3262fb4a1650bedf9bb7d8eec27dbe` §20 | full (§16 below) + control replays | **ACCEPT** |
 | 16:52 | `5288672fefb0bd4b8c9d01f267db8d29336056d4` §21 | §21.1/§21.3 full, §21.2 partly structural (§17 below) + small replay | **ACCEPT** (scope note) |
+| 17:04 | `d3d9adb9cdaae7ff2a03e04b5ab656b4a3644770` §22 | §22.1, §22.4 full; §22.2–22.3 structural (§18 below) | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -446,3 +447,16 @@ Small exact replay (mine, `D/RVOJTAINV-scratch/mv21.py`, i=4): valid rows for h=
 
 Scope note: this is the first supply in the lane separating four from eight on p≡1 (8); it is not a payment, because the
 excess is exactly the co-moving square and the target moves. Verdict ACCEPT. Triage METHOD-CX. No STATUS delta.
+
+## 18. Pin `d3d9adb9c` — §22 dichotomy for compact low-radical split ratios in chart II
+
+Claim (rel. (V) and §12's surface inputs): for P of small radical, subpower k, `(kW,P)=1`, and any moving target
+`C=2+R+1/R` with `R=A/B≍1` of small radical and height O(H), the strict excess `|z−C|≤P^{−δ}/rad(kW)` forces either
+`z=C` (with `ht(R)=o(H)`; pays at p under the stated phase) or `P=AB`, `k²W=(A+B)²` (the §21 co-moving square).
+
+Verified in full: §22.1 (exact rows have small R via abc; independence of the large axes; the gain of the ideal
+`(x²,v−C(1+kx))`) and the endgame §22.4 (weight derivation Θ, `y/J | y−Θy`, width bound, the three cases).
+Checked structurally: the relative torus cover (45) and facts 1–3 (toric subdivision, noncorner point-ideal heights).
+
+Assessment: every strict-excess supply in this regime is exact or a co-moving square; with §§15–21 this completes a
+well-mapped negative for the flip. Verdict ACCEPT. Triage BARRIER-SCOPED. No STATUS delta.
