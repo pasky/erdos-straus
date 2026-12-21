@@ -1,10 +1,10 @@
 ## §0
 
 Result: Fixed curves and specified power-rate contacts over auxiliary denominators force ordinary solutions (§3 unconditional; other transfer tests rel. (V) and the stated inputs), but the explicit signed contacts (§15) miss the radical condition, and the strict excess supplied at four on `p≡1 (8)` (§21) uses precisely the moving target that does not transfer.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–22 rigidity rel. (V), including its abc consequence; §21 supply rel. PNT in fixed progressions. For (V) the statement-to-paper match is unaudited here.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–23 rigidity rel. (V), including its abc consequence and, for §§21–23, the classical surface inputs of §12; §21 supply rel. PNT in fixed progressions. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
 Review: RVOJTAINV (Claude Opus), live cross-model R1–R18 through `564a290eb` (§§1–22 and final replay). ACCEPT or ACCEPT-WITH-FIXES, all fixes applied. Structural rather than line-by-line checks of the §21.2 surface step and §§22.2–3.
-Triage: BARRIER-SCOPED (§§1,6,12,16–17,22) / METHOD-CX (§§5,8,9.4,15,18–21) / sufficient criteria, no promotion
+Triage: BARRIER-SCOPED (§§1,6,12,16–17,22–23) / METHOD-CX (§§5,8,9.4,15,18–21) / sufficient criteria, no promotion
 STATUS delta: none
 
 # VOJTAINV — inverse lines and reverse approximation
@@ -16,6 +16,7 @@ STATUS delta: none
 * **Moving denominators (§§9–14).** Aligned rational triples specialize over a moving set of primes. For `P=p(1+t)^m` the tests in §§13–14 allow any fixed power rate without a multiplier ceiling, subject to (22), including both exponent phases; §13 uses `p≡1 (4)` and even m. The mixed pentagon has a four-specific payment.
 * **Near-supply and obstruction (§§15–17).** At any `p≡1 (8)` prime, for any fixed `0<δ<1`, we supply growing pentagons with a unique slot divisible by four but not eight, negative sign and contact `O(Q^(−δ))` in the Q-scale, with the exponent phases but not small radical of `Q−1`. Both F2 failures admit the corresponding relaxed h=8 rows. Smoothing alone cannot repair those depths. The signed test has only elementary lifts at 59929 and on a set of soluble primes of positive lower relative density. Even with unrestricted F at `p≡1 (24)` a fixed finite menu of deformations of ordinary solutions suffices in §14, independently of target and rate, not of onset. These are **negatives for this flip**; the lifts need not all be elementary.
 * **Conjugate denominators (§§7–8,10,18–19).** A split rational symmetric ratio and subpower squarefree discriminant allow quadratic quasi-rows. The balanced ratio is impossible with those costs. At inverse-P rate, any fixed power saving in that cost suffices with the local checks of §19. Omitting one check gives a real four-only exception on `p≡1 (8)`.
+* **Twisting the square (§23).** Even arbitrary small-height quadratic corrections in the affine quotient `(αa+βb+γ)/k` leave `sf(|Δ|)≥P^(1−o(1))` in II for comparable coprime low-radical a,b. No markers, k-size bound or target approximation needed. The square of §21 attains this lower bound, but cannot supply split denominators this way.
 * **No discriminant test (§§20–22).** At low-radical P with one moving simple prime and `(kW,P)=1`, `z≠c` forces `log⁺(1/|z−c|)≤log rad(kW)+o(log P)` for fixed positive algebraic c. No supply gives the fixed-target margin. The moving-target supply distinguishes four from eight at `241` but also works at `8/131`: it is the square (42) with denominator P. §22 shows this is the only spurious branch for compact low-radical ratios of log height `O(log P)` and subpower k in II.
 
 | Screen | Use |
@@ -1216,3 +1217,73 @@ This follows from the multiplicities of each irreducible factor. Extreme weights
 If `w>0`, fact 1 gives `log |y−C(P+k)|=wH+o(H)`, contradicting the strict excess. If `w=0` the lower part is in K by fact 2. A nonzero difference from `k C` would now have real log size `o(H)` by fact 1, again impossible. Consequently `z=C` (and R cannot be a large axis in this case). With **no** lower term, `y=P C=P(A+B)²/(AB)` implies `AB|P` and `P/(AB)=1` by `(P,y)=1`, the second case of (44). This proves the dichotomy. ∎
 
 **Limits.** This result removes any need for unproved uniformity over a moving centre, but only in the stated regime. It does not construct an exact solution: §21.1 supplies the second branch, not the first. There are no computational inputs to §22; the same F1–F4 restrictions apply as in §21.
+
+## 23. Can the dyadic square be repaired by a twist?
+
+The §21 input has `4∥W` on the hard class. Try using this to make the quadratic denominators split, instead of trying to specialize a moving target by §20. One reason to **change** the square class is that an ordinary row in §7 at four with W square is already very restrictive. Its parameter `W=4e f²` forces e square, which can be absorbed by multiplying both labels and f by `√e`. Thus at `p≡1 (4)` it is on II₁: I₁ is impossible by `notes/z84/GEOM_LATTICE.md` Thms 1–2. In particular this misses 3361 by the census there. This observation concerns preserving a square through to the ordinary row, not every use of a square at an auxiliary denominator.
+
+Here is the obstruction even after allowing small moving twists, translations of the two axes and affine corrections in the quotient. It does **not** require k to be small, or the two simple primes of §21.
+
+**Theorem (PROVED rel. rational (V) and the §12 surface inputs).** Take coprime positive integers `a≍b`, `P=ab→∞`, `H=log P`, `log rad P=o(H)`. Take any six rational numbers `α,β,γ,u,r,s` of logarithmic heights `o(H)`, varying with the row, with `αβu≠0`. Suppose k,W are positive integers and
+
+    L=αa+βb+γ,      f=L/k,      W=u f²+r f+s,
+    Y=k²W,          G=Y−4ab−4k,      Δ=W G.                                      (46)
+
+Then G is eventually nonzero and
+
+    log sf(|Δ|) ≥ H−o(H).                                                        (47)
+
+In particular no choice of the dyadic correction, even changing the square class of W by a moving subpower factor, can supply a split or subpower-discriminant II row this way. For `W=f²` this bound is sharp since `|G|≤P^(1+o(1))`. Even restricting k to a divisor of `a+b` and replacing W by `f²+s` with subpower s cannot yield a fixed fractional saving below H. This is a negative for this construction, **not** an exclusion of general perturbations of a split target.
+
+### 23.1 Small coefficients and the two large axes
+
+Argue on a contrary subsequence, with either G zero or a fixed fractional shortfall in (47), using minimal loci as in §22. The six small coefficients are the base. We may enlarge it by any finitely many rational quantities of height `o(H)` and take Stein factorizations as there. The axes a,b are independent over any such base: every nonconstant monomial has height `≫H` by coprimality, so use §22.1. On their toric plane `[a:b:1]` every finite collection of generic noncorner points has ideal height `o(H)` by §22.3, also over this base. In particular `log |L|=H/2+o(H)` (the only real cancellation at this scale would approach `[β:−α:0]`). The denominator of f has log size `o(H)` by the rational root bound applied to `u f²+r f+s−W=0`, clearing the small coefficients and using W integral. Thus `k≤P^(1/2+o(1))` since `L≠0`. Put `l=log k`; we have
+
+    log W ≤ H−2l+o(H),      log |G| ≤ H+o(H)   if G≠0.                            (48)
+
+We use `log sf(n)≥2 log rad n−log n` for positive integers. If `r²=4us`, W is a square times a small rational and costs only `o(H)` in square class. Otherwise both W and G will normally be charged together. Vertical and resolution costs are handled as in §§22.1–3, on fixed models; in particular avoiding a closed set with ideal height `o(H)` bounds the costs above that set by `o(H)` after resolution.
+
+### 23.2 Independent k: removing the entire k-count
+
+Suppose a,b,k are independent over the small base. Work on the toric three-space `[a:b:k:t]` at `t=1`; homogenize L using t. Add the quadric
+
+    G=Y−4ab−4kt=0,      Y=uL²+r kL+s k²,
+
+and, **only** if `r²≠4us`, the two planes of `Y=0`. Work geometrically with conjugates grouped over the base. G is reduced: a square would express the rank-four form `4ab+4kt` as a difference of forms of ranks at most two and one. No plane `L=λk` divides G, by restriction of that same rank-four form. G contains no coordinate plane (use the pure a² and b² terms). In particular G is nonzero on the generic sequence.
+
+Blow up the line `k=L=0` with exceptional E, and use **strict transforms only**. The toric log canonical class stays zero (one side through the line); G contributes degree two with no subtraction, since the restriction to the line is `−4ab`. The Y planes when used contribute degree two minus `2E`. The height of E is at most `l+o(H)` by the generators k,L: finite costs are bounded above by the valuations of k up to vertical costs, and the real one is `o(H)` by §23.1. The count from the strict k-side is `o(H)`: at good primes contact there requires `ord k>ord L`, paid for by the denominator of f. Thus when counting both Y planes the extra primes from `Y=k²W` over primes of k need care. In the blowup chart with f finite, the strict plane equation is `f=λ`; meeting either plane forces reduction of W to zero. At `f=∞` neither plane occurs off bad primes. The count is therefore at most `log rad |WG|+o(H)`, or `log rad |G|+o(H)` with Y omitted.
+
+Here are the SNC checks justifying that these estimates persist on resolution. We may omit sets of ideal height `o(H)`. In particular omit anything over finitely many affine points of the a,b plane (the origin costs nothing by coprimality), and over finitely many points of its line at infinity: there is no finite-place proximity to that line, and at the real place use comparability and §23.1. Projection is `[a:b:k:t]↦[a:b:t]`; its indeterminacy costs `o(H)` for the same reasons and the bound on k. For sets over those points one can use the pullbacks of their homogeneous ideal generators before projection.
+
+* Over `k=0` omit the intersection with `abG=0`. At infinity the projected directions there are finite. At finite places one may impose L as well, since `ord L≥ord k` up to the small denominator of f; on `k=L=0`, `G=−4ab`. The projections with `ab=0` are finite. This ideal comparison works with multiplicities by taking fixed powers of reduced ideals. The same argument omits `k=L=t=0`. Elsewhere along the blown-up line only the distinct directions of the planes and the k-side occur, now disjoint. Away from the line on `k=0` just coordinate sides remain.
+* On `t=0, k≠0` we may take `ab≠0`. There is no common Y and G zero. The Y planes meet the side transversely. In coordinates `v=αa+βb, w=αa−βb` the term in w of G is just `w²/(αβ)`, so any singularity on restriction to that side needs `w=0`, an omitted direction.
+* On `t=1,k≠0` the G singular locus is empty, a point, or the transverse crossing line of two planes. The last locus has `w=0`, so it misses the a,b sides except over the origin. On `a=0` the restriction of G is smooth: in variables `L=βb+γ,k` it is a homogeneous quadratic minus `4k`, so a critical zero would have k zero by Euler's identity. Similarly on `b=0`. The Y planes have no common point here and are transverse to those sides, where they miss G. Finally on `L=λk`, the restriction of G is `−4(ab+k)`. For λ zero this is smooth on the plane; otherwise its zeros identify with `λab+αa+βb+γ=0`, with at most one singular point. Omit these finitely many projections. This verifies normal crossings, including for reducible G. If conjugate branches require separation, blowing up their transverse strata with reduced inverse boundary has zero log discrepancy.
+
+Consequently with Y omitted, (V) gives `log rad |G|≥H−o(H)`, proving (47) by (48) and the small square class of W. With Y included it gives `log rad |Δ|≥2H−2l−o(H)`, again sufficient by (48).
+
+### 23.3 Dependent k: the intermediate-degree case
+
+Suppose k is algebraic over the axes and small base. Apply §22.2 with a,b in place of P,R. Both k and f are Laurent on the resulting two-dimensional monomial cover: their poles in the torus would add boundary of count `o(H)`, by integrality and the denominator bound. Work over the geometric generic base and embed the Laurent ring in a finite-index enlargement with `a=X^d, b=Z^d`, absorbing base scalars. This is only a factorization argument, **not** an application of (V) to algebraic points. In this ring k and f factor
+
+    αX^d+βZ^d+γ.
+
+Neither carries a monomial prefactor in X or Z. To see the required nonnegativity term by term, use §22.3 fact 2 on the original cover, multiplying f by its small denominator (include this integer in the small base from the start). Each Laurent term has subpower denominator. A fixed power of a term is a base scalar times `a^i b^j`; coprimality forces `i,j≥0`. This remains the assertion on exponents after geometric scalar extension. The pure terms in L now exclude monomial factors in either polynomial.
+
+If `γ≠0`, L is irreducible even here, by Eisenstein in X at any root of `βZ^d+γ`. If `γ=0`, L is a product of distinct linear forms, none a coordinate axis. Thus either k or f is small (in the base), or they are homogeneous of respective degrees j and `d−j`, `0<j<d`, with γ zero. Treat this last case first.
+
+**Key point:** G is reduced and has no common factor with W on the torus. Set `X=zT, Z=T`, write `k=K(z)T^j`, `L=B(z)T^d`. Then
+
+    G/T^j = (uB²−4z^d) T^(2d−j) + r K B T^d + s K² T^j − 4K.                    (49)
+
+This is Eisenstein at **any root of K**: the root is simple, nonzero and a root of B. There is no content in z by the leading and constant terms. Hence G is irreducible up to units there. It cannot divide W by T-degree (`2d−j>2d−2j`). If `r²≠4us`, W is also reduced: the nonzero fibres of a homogeneous polynomial of positive degree are smooth by Euler, and the zero fibre of f is reduced by the linear factorization.
+
+Apply the toric divisor proof of §22.3 fact 3 to G alone in the square-class case, or to GW otherwise. Geometric reducedness on the enlarged torus suffices on the original one since the map is finite étale there. Use two **pure extreme monomials** rather than just the real weight width for the projective height in that proof. For G these are `uα² a², uβ² b²`; their ratio has height `H+o(H)`. For GW the two pure leading monomials have exponents `4d−2j` in X and Z respectively. Their ratio has height `(2−j/d)H+o(H)` by raising to a fixed power to return to a,b. Indeed all pure leading terms are nonzero and distinct, and the actual monomials with coefficients live on the original cover. Also `l=(j/(2d))H+o(H)` by §22.3 fact 1 with equal real weights for a,b. Thus the same two count lower bounds as in §23.2 follow, proving (47).
+
+### 23.4 The two small ends
+
+It remains to consider a small k or f. On the toric a,b plane every reduced quadratic below with pure a² and b² terms contributes `H−o(H)` to the log radical bound by (V); we can likewise sum degrees for coprime reduced quadratics. This is §21.2 over the small base: the corners at infinity are missed, the affine origin costs nothing, and all noncorner point corrections cost `o(H)`. The polynomials are evaluated at integers with small coefficient costs.
+
+* For small f, W is small and `k=λa+μb+ν` with `λμ≠0`. The quadratic `G=Wk²−4ab−4k` is reduced. A double line would first require `Wλμ=1` from its leading form, which would then be `W(λa−μb)²`. The linear term `(2Wν−4)(λa+μb)` would have to vanish. But `ν=2/W` leaves the nonzero constant `−4/W`, impossible. Thus G supplies the bound.
+* For small k the quadratics Y and G have no common factor: their difference is `4(ab+k)`, irreducible and not proportional to Y. They cannot both be double lines, again by this irreducibility over the geometric base. Charge the reduced ones to the count; any double line contributes only a small square class (normalize by its pure a² coefficient). Now (48) and the radical bounds give (47) in all cases. ∎
+
+**Scope and controls (Assessment).** This attempt fails before any numerator or prime-base specialization. It includes the §21 supply at four and at `8/131`; it supplies nothing at `8/241`, nor any conclusion about squares, composites or restricted hits. It uses no numerical inputs beyond the separately cited II₁ control. The twist needed to evade (47) cannot be just a polynomial of degree two in the indicated affine quotient with subpower coefficients. No construction fulfilling a sufficient test is known here.
