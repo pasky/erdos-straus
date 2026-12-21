@@ -15,6 +15,7 @@ Status: IN PROGRESS.
 | 01:18 | `03067b8479595aa4c3ac53ae9b5038917293fff0` | §10 positive cap 5S≤d+4 (15), 1/5 family at n=24k+1, transfer identities; gap script/data extended | ACCEPT-WITH-FIXES (§6.6) |
 | 01:29 | `3be14e43f4165a352ad0d5872d937bbb82d424ba` | §11 common-dilation transfer (16), square-wave residue formula (17); `scripts/z115_ladic_projection.py`, `data/z115/ladic/projection.txt` | ACCEPT-WITH-FIXES (§6.7) |
 | 01:42 | `93ecb229d9e6bc2014f282a2c4d2dc4b0a906ccc` | §12 regularised Hardy sums at shifted levels, A_g, Möbius projector (20); `scripts/z115_ladic_projector.py`, `data/z115/ladic/projector.txt` | ACCEPT-WITH-FIXES (§6.8) |
+| 01:53 | `7e4f7184b5672a4d5ae71b9352059e0af8774b05` | §13 sparse additive-mode leakage bound (21)–(22); R24 fixes in §0/§12 | ACCEPT (§6.9) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -58,6 +59,8 @@ Status: IN PROGRESS.
 * #22 — level-shift tower: a detector of the (already decidable) fixed-pair condition; aggregate over pairs is B3.
 * #23 — bookkeeping of the Möbius projector; screens for any evaluation (625 must give 0; mean-square formulas are square-blind).
 * #24 — pin 8 audit with the requested stress tests (§6.8).
+* #25 — the "coherent high-frequency summation" requirement is B3 in Fourier form.
+* #26 — pin 9 audit (§6.9).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -103,6 +106,7 @@ Status: IN PROGRESS.
 | §12 (14) at shifted levels incl. nonunit | `reg12.py` | 25344 summands (2890 nonunit), 0 failures |
 | §12 A_g vs Σ W_g(t)/t⁴; A_g≥1 on true pairs; W gcd-dependence | `ag12.py` | 512 cases, max scaled err 0.051; 0 violations |
 | pinned script pin 8 | `pin8/` | REPLAY-OK |
+| §13 (21) constant sanity | `b21.py` | 288 cases, ratio ≤0.025 |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author unless noted]
 * **Free lifts (R1.1).** Γ₀(p)/±1 is a free product of ℤ/2's, ℤ/3's and ℤ, so H²(Γ₀(p)/±1;𝔽_ℓ)=0 for ℓ≥5: Heisenberg lifts of
@@ -129,7 +133,8 @@ What the lane established (author labels; my audit in brackets):
    integer lifts F_i≡(i/p) (4); §8: ET Lemma 1.2 Type I/II tests at a pair with the cofactor (u+v)/e computed by J_i+J_y
    (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap; §10: positive cap (d+4)/5 with the square-blind
    1/5 family; §11: common-dilation transfer to the primitive pair, paid for by g|hD on the witness; §12: Möbius-projected
-   quadratic detector = weighted Type I+II pair count at p with O(p⁻³) leakage (no lower bound — B3). [all replayed independently; composite and
+   quadratic detector = weighted Type I+II pair count at p with O(p⁻³) leakage (no lower bound — B3); §13: sparse additive
+   modes (≤p^{3−η} per cell) contribute o(1) — the independent-evaluation attempt ends at B3. [all replayed independently; composite and
    L=8 controls behave as F1/F2/F3 require]
 3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
    (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
@@ -231,4 +236,10 @@ needed pairs (height ≤p²) with H=p⁴, L≈p¹² the leakage is O(p⁻³). No
 Möbius/W_t(t) step read; pinned script replayed.
 **Scope findings.** Exact weighted count of Type I+II pairs at p; "≥1/2" is equivalent to ES(p) and is precisely B3. Finite-
 parameter projections can be negative. NULL agreed. **Fixes.** F1 explicit B3 label; F2 sign only asymptotic; F3 screens.
-**Verdict: ACCEPT-WITH-FIXES** (minor).
+**Verdict: ACCEPT-WITH-FIXES** (minor). (F1, F2 applied in pin 9.)
+
+### 6.9 Pin 9 — `7e4f7184b`
+**Claim (§13, PROVED for this expansion).** Imposing nh≡−s (M) and expanding the remaining mod-g divisibility in additive
+characters, retaining even p^{3−η} arbitrary modes per cell yields o(1) in total at H=p⁴, L≈p¹² (bounds (21), (22)).
+**Audit.** (21) constant sanity-checked (b21.py); (22) and the final exponent read. **Scope.** Limitation of one expansion; the
+B3 wall in Fourier form. **Verdict: ACCEPT.**
