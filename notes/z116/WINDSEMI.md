@@ -2,12 +2,12 @@
 
 ## 0. Status
 
-Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
-Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
-Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–18; structural results in §§11–18)
-STATUS delta: none
+Result: At every prime p≡1 (4) the paired-positive based cone has an odd winding ≪p^(2/15) log²p, via a cut-by-cut argument with trimmed primal heights (§19); §§11–18 concern separate exact Hardy exits.
+Label: PROVED (relative in §19 to EISEN §§5–6,8,10–12 and MINWIND §8, including congruence expansion; elsewhere to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
+Scope: §19 concerns a relaxation, odd winding, NOT winding one. §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; #30 accepted §18. §19 cross-review owed.
+Triage: RECORD (§19, repository comparison, no external priority claim); BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–18; structural results in §§11–18)
+STATUS delta: proposed §1B if promoted: For primes p≡1 (4), minimum odd θ winding in the actual based paired-positive cone ≪p^(2/15) log²p (z116 WINDSEMI §19, rel. EISEN, MINWIND and their inputs including Bourgain–Gamburd; cross-review owed); not winding one. Supersedes the exponent 1/5 in MINWIND §8.
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
 
@@ -623,3 +623,105 @@ This completes the comparison and the proof. ∎
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_score.py | diff -u data/z116/windsemi/score.txt -
 ```
+
+## 19. Directed layer growth after removing long cusp grids
+
+**Theorem (PROVED relative to EISEN §§5–6,8,10–12, MINWIND §8 and their inputs; cross-review owed).** At a prime `p≡1 (4)` there is an actual paired-positive return at O with odd winding
+
+    ν ≪ p^(2/15) log²p.
+
+This supersedes `MINWIND` §8's `p^(1/5)` in the repository. It improves a relaxation, not the winding-one target. We use exactly their `4/5` anchor exponent, not a larger Cantor dimension. The change is to use the balance of a flow **on each distance cut**, not a global budget for all jumps. Retaining enough balance when deleting thin parts of that flow is essential. The two estimates below have different jobs: constant-weight comparisons give a minimum cut capacity from the start, then comparisons with congestion O(T) make the volume grow multiplicatively as we advance through the layers.
+
+### 19.1. Graph and notation
+
+Work on the χ double cover in EISEN §11. We recall the ingredients used as inputs.
+
+* The f and g quadrangle tessellations have sides called slits. Cut at common slits and truncate cusps as in EISEN §8. The private slits, subdivided at crossings, form the primal graph directed from one boundary to the other, the f slits oriented towards color 1, the g slits away from it. The dual goes from left to right across each directed segment. The dual graph is strongly connected. Let `D(V)` be the least total switch count to cell V from O₊, with initial letters as in EISEN §11. **Every directed edge increases D by at most 1**: extend a minimizing path. `L=D(O₋)` is four times the least odd winding sought. No reverse bound on one edge is assumed.
+* At a crossing write `a,b,c,d` for the four absolute determinants of EISEN §12, so `ad+bc=p`. In a chart straightening the f side from 0 to ∞, up to reflection the crossing g slit has endpoints `−a/c,b/d`. The crossing height Y satisfies `Y²=ab/(cd)`. The ratio `P=a/d` strictly increases along each primal path. Each quadruple occurs at most O(1) times by EISEN §8. Furthermore either column `(a,c)` or `(b,d)` specifies the **f side label** up to O(1) choices: the mod-p projective bottom row of its f chart annihilates the corresponding nonzero column, and the mod-2 choices and the two sheets cost bounded factors (EISEN §11 Step 2). Thus side labels at which, say, `ac≤B` occurs number `O(B log(2B))`, without a factor for the number of encounters along one side. Interchange f,g by interchanging b,c. This also applies after reversing both orientations (swap a,d and b,c).
+* Use the following table of consecutive crossings, from EISEN §12. Here s,t denote f source and target; primes on s,t denote their g counterparts. A shared endpoint is one on the **opposite** tessellation. The shared rows are the moves when the indicated subtraction stays strictly positive (e.g. along g, `b>d` means travel across the f corner at t); this follows also from the other sides of the quadrangle as in that proof.
+
+|travel|shared|new `(a,b,c,d)`|
+|---|---|---|
+|f|s′|`a,b+a,c,d−c`|
+|f|t′|`a+2b,b,c−2d,d`|
+|f|none|`a+2b,a+b,2d−c,c−d`|
+|g|s|`a,b,c+2a,d−2b`|
+|g|t|`a+c,b−d,c,d`|
+|g|none|`a+c,d−b,c+2a,2b−d`|
+
+* In either tessellation there are `2(p+1)` quadrangle labels with the usual fixed-degree adjacency graph, a congruence Schreier expander by Bourgain–Gamburd as in EISEN §11. We can ignore O(1) adjacencies at common sides. Only O(1) quadrangles have a vertex of local degree one in their own projection. Discard these in local comparisons: in particular an opposite private slit cannot then end in the closure of the quadrangle at a cusp (it would be of this exceptional type). It cuts the quadrangle by a chord, with endpoints at two side crossings. Statements about quadrangles, chords and cells may be made upstairs, so that incidences count with multiplicity.
+
+Assign heights `a/(a+d)` at crossings, 0 at sources and 1 at sinks. Differences give a positive weight μ on each segment and its dual edge. It is a circulation by telescoping around each dual cell (the boundary intervals contribute zero), and each whole private slit has total weight one. Thus total mass is O(p).
+
+### 19.2. Deletion with small imbalance
+
+Take `10≤T≤√p/10`. We remove edges from the **measure only**, not the distance graph. The shared rows in the table come in two grids. For the pair sharing t or s′ take `h=c, l=h`; for the pair sharing s or t′ take `h=b, l=2h`. In either grid the two moves increase a by l or decrease d by l, keeping h fixed and adjusting the fourth entry from the determinant. Delete such a segment if `max(a,d)>Th` at **either** endpoint. Keep all other segments, including terminal and opposite-side segments. Denote the resulting measure by w. Every deleted segment has μ at most `O(1/T)`.
+
+**Imbalance lemma.** The sum over dual vertices of the absolute divergences of w is `O(p log p/T²)`.
+
+Here are details of the grid cancellation. In coordinates `(a,d)` the square with neighboring coordinates spaced by l exists whenever all four pairs are positive with product less than p and integral fourth entries, starting from an actual grid edge. Indeed the forward and backward shared rows apply on the two sides under exactly these inequalities. In the plane the two slits of each family in this square share their respective fixed cusp, and each joins two consecutive crossings. Equivalently, the shared rows commute by direct substitution for any such square; in a cusp fan the neighboring slit through the same vertex on the specified side is unique. The four sides bound a single cell, since there is no intervening crossing or interior cusp. Thus when all four edges are deleted, the entire divergence of the deleted flow at that dual vertex is zero. This argument only uses individual squares, not injectivity of a whole grid in the quotient.
+
+Write an edge in increasing order of the changed coordinate as `(u,v)→(u+l,v)` where `(u,v)=(a,d)` or `(d,a)`. Its weight and constraints are
+
+    μ = lv/((u+v)(u+v+l)),      uv≡p mod h,      (u+l)v<p.             (30)
+
+In particular u,v are units mod h. Each deleted edge has both incident cells fully deleted squares unless at least one of
+
+    v≤l,       |max(u,v)−Th|≤l,       (u+l)(v+l)≥p                    (31)
+
+holds. Indeed otherwise one can move v by ±l while all corners stay in the grid and above threshold. It suffices to sum (30) over these boundary exceptions with a bounded multiplicity, since any uncanceled incidence belongs to them. The estimates below only use the table, not a heuristic on the number of strips.
+
+1. If `v≤l`, then `u>(T−2)h`, `hv≤2p/T`. With h,v fixed, u is in one class modulo h. Summing `O(hv/u²)` over that progression costs `O(v/(Th))=O(1/T)`.
+2. In the threshold band, suppose u is within l of Th. Then `hv≤2p/T`; for each h,v only O(1) choices of u arise. Similarly interchange u,v. Each costs `O(1/T)`.
+3. For the last exception, if `v>(T−2)h`, then `hu≤2p/T` and v is in an interval of length l for fixed h,u, by (30)–(31). Otherwise `u>(T−2)h`, `hv≤2p/T`. We may assume `v>l`. At fixed h,v the interval for u is `[p/(v+l)−l,p/v−l)`, giving `O(1+p/v²)` choices. Weight per choice is `O(1/T)` and also `O(hv³/p²)` since `u+v≥p/(v+l)`. Thus total `O(1/T+hv/p)=O(1/T)`.
+
+Each two-index range has size `O((p/T)log p)`. This proves the lemma. Bounding instead the mass of **all** deleted edges would not give this estimate.
+
+### 19.3. Two comparison bounds
+
+For a set S of cells denote total w on edges between S and its complement, in both directions together, by B. Write V(S) for total w leaving vertices in S, including edges internal to S. We will use
+
+    B ≫ p^(4/5)                       for S={D≤j}, K log p≤j≤L−K log p,  (32)
+    min(V(S),V(Sᶜ)) ≪ T B + p log p/√T                 for every S.        (33)
+
+**Strong comparisons (32).** Apply MINWIND §8.1–3 with its fixed constants. Its retained f labels have expansion in bounded-length walk comparisons, and include `≫p^(4/5)` anchors on each side of the indicated cut for sufficiently large K by §8.2 (including the fixed terminal switch allowance). Hence `≫p^(4/5)` comparison paths cross, even after the O(1) discards. The comparison paths have bounded multiplicity on any segment and at every crossing endpoint of a segment used the four determinants are **all** between `c₀√p` and `C₀√p` for absolute positive constants by §8.3. By the table an interior segment therefore has μ bounded below, as a increases or d decreases by at least `c₀√p`; terminal segments used have the same weight bound by the endpoint height or total weight one. None are deleted for large T. This establishes (32) with our explicit weights, independently of the choice of weak anchors below.
+
+**Weak comparisons for (33).** Choose one anchor per f and per g quadrangle label within fixed compact parts of their charts, generically off the slits. We can and do choose `≫p` disjoint f,g pairs to have **identical** anchors. Indeed take compact parts covering more than 3/4 of each fundamental domain by hyperbolic area. Their two unions overlap on more than half the surface, and greedy matching of positive-area overlaps works since each selected pair removes at most twice the fixed area of a tile. This argument is before cutting (common sides have measure zero). We may enlarge the compacts and connect any chosen anchor to a middle point on each side by bounded paths in these enlarged compacts, using e.g. the convex hull with a small buffer. Use common middle points on adjacent sides; make all comparisons transverse, avoiding crossings, with the point on a straightened side at height between 1/2 and 2. All constants in compact estimates may depend on these choices.
+
+We show that except at `O(p log p/√T)` tile labels, **every** segment needed for these comparisons is retained and has `μ≫1/T`. This includes the opposite chords crossing the fixed chart compact, not only the particular paths chosen. Since any segment is used in only O(1) comparisons, full Schreier expansion gives, for the number `n_f` of f anchors in S and `N₀=2(p+1)`,
+
+    min(n_f,N₀−n_f) ≪ T B + p log p/√T,
+
+and similarly for `n_g`. The matched anchors imply the same bound on `min(n_f+n_g,2N₀−n_f−n_g)`: if the two majorities disagree, the sum of minority sizes is already `≫p`.
+
+Here is the small-segment verification. It suffices to consider `μ≤C/T` since deleted edges meet this condition. We work in f charts; exchanging b,c gives the g calculation, with the roles of the two fan widths interchanged. Reversing both directions replaces the height by its complement. In either operation the shared steps have width 1 or 2, which only changes absolute constants.
+
+* For a g chord across the f corner at t, `b>d` and `μ=cd/((a+d)(a+c+d))`. If `a≤d`, small μ implies `c/d≪1/T`, so `ac/p≪1/T`. If `d≤a≤c`, it gives `d/a≪1/T`, so `bd/p≪1/T`. If `a≥d,c`, it gives `cd/a²≪1/T`. Write `b′=b−d`. On the chord `Y²=(X+a/c)(b/d−X)` for `0≤X≤1`; visiting the compact therefore implies `b′/d≪c/a`. Hence `b′d/p≪cd/a²≪1/T`, using the second crossing. The source-corner version follows by reversal (strip width 2).
+* A g chord between opposite f sides has `a′=a+c, b′=d−b, d′=d−2b′`. Its μ is `(cd+2ab′)/((a+d)(a′+d′))`. For `a≤d` or `d≤a≤c` the preceding small-product bounds still apply. For `a≥d,c` use `b′/a≪1/T` to obtain `b′d′/p≪1/T`. No compact assumption is necessary here.
+* For the f segment containing the middle point, let its endpoints have ratios `a/d,a′/d′`. By reversal suppose `a≤d`; small μ then implies `a′≤2d′` for large T. At the upper crossing `a′b′≥c′d′/4`, hence `a′c′/p≪a′/d′` (use `p=a′d′+b′c′`), and also `a′c′/p≤c′/d′`. If `a′=a, d′=d−c`, then `a′c′/(dd′)≪1/T`. When `d′≥d/2` take the geometric mean of the two bounds; otherwise `a′/d′≪1/T` directly. If `a′=a+2b,d′=d`, small μ gives `b′/d′=b/d≪1/T`, hence `c′/d′≪1/T` by the middle height. For the opposite move `d−d′=c′`, small μ gives `a′c′/(dd′)≪1/T` again, and the same split at `d′=d/2` applies. For a terminal segment starting at a source use `a′/d′≪1/T` directly; reverse for one ending at a sink. A full slit has weight 1.
+
+In the width-interchanged table the same comparisons use `a′−a` or `d−d′` within a factor two of the displayed change (for opposite moves the latter is one or two times the **new** relevant coordinate). Thus in every case an f side label is specified up to O(1) by a column with product `≪p/√T`. This proves the claimed exception bound by §19.1.
+
+### 19.4. Charging the layer volume
+
+A cell need not meet either compact patch. To get (33), charge an outgoing f segment to the f quadrangle on the tail side. Each such quadrangle has at most four units of f-side mass. Exceptional labels in §19.3 therefore cost `O(p log p/√T)`; the low anchors, those in S, cost `O(n_f)`. In a remaining quadrangle, if the tail belongs to S but the anchor does not, join the tail to the anchor inside the quadrangle, starting very near an interior point of the segment and using a geodesic, with a generic perturbation if needed. Some g chord separating that segment from the anchor crosses the cut. For a chord meeting the comparison compact or running between opposite sides, the full mass charged to it is `≤4≪T w` by §19.3. We must account for the other chords, **including deleted ones**.
+
+Consider a chord cutting off t and not meeting the compact. The anchor is outside the t corner, since we included compact paths to all four side middles. Thus any segments separated by this chord lie in the two subarcs ending at t. Their total μ is at most
+
+    d/(a+d) + d/(a+c+d).
+
+For a retained chord this is at most `(1+2(a+d)/c) μ ≪ T w` by (30) and the deletion rule. If deleted because `d>Tc`, then `ac≤p/T` and we can discard that tile, as in §19.3. Otherwise `a+c>Tc`. Along each subarc past the chord, the f moves sharing s′ keep a,c fixed (use `a+c` instead of a on the second subarc) and decrease d by c until `d≤c`. Thus if `a>Tc` they are all deleted up to the point where remaining μ to the sink is at most `1/T`. If `(T−1)c<a≤Tc` and `d≥c`, then `c²≤p/(T−1)`, and there are only `O(p/T)` possible `(a,c)` pairs in this band, so discard the corresponding tiles too. For `d<c` the remaining mass is already `O(1/T)`. The widths 2 case just uses `2c` in place of the step c and a band of width `2c` (and the reversed picture for a source). **Do not sum** this last `O(1/T)` over all chords: on a given side the affected retained pieces are confined to its last `O(1/T)` of height before the endpoint, so this is paid only once per end. Thus the f part of V(S) is `O(n_f+T B+p log p/√T)`. The g part is symmetric. Apply this also to the complement and use the anchor comparison to obtain (33).
+
+### 19.5. Growth instead of global variation
+
+Take `T=p^(2/15) log p`. For every integer j in the middle interval of (32), put `S_j={D≤j}` and write `B_j` for B. By §19.2, the difference between the two directed cut weights is `O(p log p/T²)=o(p^(4/5))`. Thus each is `≫B_j`. Moreover `p log p/√T≪T p^(4/5)`, so by (32)–(33)
+
+    min(V(S_j),V(S_jᶜ)) ≪ T B_j.
+
+But **outgoing** cut edges have tail at level exactly j, since a directed step raises D by at most one. Consequently, writing `V_j=V(S_j)` and `V_*` for total volume,
+
+    V_j−V_{j−1} ≫ B_j ≫ max(p^(4/5), min(V_j,V_*−V_j)/T).
+
+Until the halfway point this gives growth by a factor `1+Ω(1/T)`, starting with volume `≫p^(4/5)`. Above it the remaining volume decreases by a factor at most `(1+Ω(1/T))⁻¹` at each step and is still `≫p^(4/5)` by the **incoming** cut bound. Since `V_*≪p`, there are `O(T log p)` middle levels in all. Including the two `O(log p)` end allowances proves the theorem. ∎
+
+**Scope and screens.** The argument uses the connected signed cover and prime-level expansion and charts, not just gcd of the period semigroup. At squares the odd-winding premise fails, at 4545 the prime-level comparisons are not asserted and even odd winding 3 does not pay, and nothing controls the additional numerator-8 parity at 241 or covers 131 by these hypotheses. There is no restriction to (★) or any proper family of Type II; nor does this size estimate force winding one, even asymptotically. There is no new computational input to §19.
