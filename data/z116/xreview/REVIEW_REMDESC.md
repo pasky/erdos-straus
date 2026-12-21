@@ -19,6 +19,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `167b079dd70457d81626b0cd6704edd84dcd18bd` | §14 singleton sinks with lift cuts, CONDITIONAL on Schinzel H | ACCEPT at sketch level; CONDITIONAL label correct |
 | `86df7df3ee7d57fb554c409acd9fc9d1cec814a9` | §14.4 two certified finite singletons | ACCEPT (independently reproduced) |
 | `d94dd7868c126502dba7b60b9842a21c2f47eece` | §15 pooled-product singletons, CONDITIONAL on H | ACCEPT-WITH-SCOPE (logic sketch-checked; candidate classification single-implementation) |
+| `2fab8fc7ecca596864408fbea2143dc87c5a8ad6` | §16 pooled + any fixed cost E, growing q, CONDITIONAL on H | ACCEPT at proof-sketch level (main branches checked; some secondary-I branches read only) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -139,6 +140,13 @@ really exists (so the digit change is necessary); the construction order (ℓ-ad
 5, 37, 181, q; p−1 handled last with frozen exact valuations; one application of H to a degree ≤3 list) avoids
 circularity. The 57344 affine, 19761 quadratic and 8192 constant tests were not re-implemented independently. Label
 CONDITIONAL on H, computations single-implementation.
+
+## 3i. §16 (pin 2fab8fc7e)
+
+Hand checks: fixed parts (10) at the stated centres and the odd product 3⁶·5⁴·17·r·q·A; the seven affine triples and
+four quadratic rows; primary-I ratios 24q/(q−4r⁴), 17q/(3q−r²), 60q/(4q−r²) nonintegral for large q; h(h−16) a square
+⇒ h=25; the nested quantifier order. Not re-derived line by line: the growing-G secondary-I locus argument and the
+fourth affine triple. CONDITIONAL on H; no computation.
 
 ## 4. Watch items status
 
