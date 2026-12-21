@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 00:18 UTC).
+**Status: LIVE** (last update 00:27 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -20,7 +20,8 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 | UTC | SHA | content | verdict |
 |---|---|---|---|
 | 23:35 | `2d5e601b2fffa2b97103a82dcfd5e8150f36cd26` | §1 M⁺=m/(2min(r,s₀))−1, s₀=1⟺K4; §2 three ET payment tests at a K4 word; §3 no finite rational extraction from a supplied K4 | **ACCEPT-WITH-FIXES** (§3.1); fixes 1,3 applied in cb47a0b98 |
-| 23:46 | `cb47a0b98b617a8a9fa75509e7f9d00f103b2924` | §5 meeting theorem: four-switch O→E / E→O legs meet ⟺ anchor (Type II, outer letter | (p−1)/4) or double divisor; explicit splices incl. wrapped 1889 | **ACCEPT-WITH-FIXES** (§3.2) |
+| 23:46 | `cb47a0b98b617a8a9fa75509e7f9d00f103b2924` | §5 meeting theorem: four-switch O→E / E→O legs meet ⟺ anchor (Type II, outer letter | (p−1)/4) or double divisor; explicit splices incl. wrapped 1889 | **ACCEPT-WITH-FIXES** (§3.2); fix 1 applied in c5de43869 |
+| 00:21 | `c5de438690b310ea069b80510e9320f4137280f1` | §6 unbased winding one ⟺ p+k=4Cxy, k∣(x+y)²; prime two-eigenline rigidity (≤1 reduced packet per (g,L)); based ⟺ reduced r=1; traps 3361, 285, 4545 | **ACCEPT-WITH-FIXES** (§3.3) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
@@ -32,6 +33,8 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #6 00:09 — thick-core expansion plan is cap sharpening; congruence expansion is level-uniform (Bourgain–Varjú), 4545 has min odd ν=3.
   (Author retired it 00:09.)
 * #7 00:17 — first-column monotone winding confirmed (algebra + 2000 returns at 17); gcd stratum = EISEN §8 cusp type; test p² too.
+* #8 00:25 — pin-3 review; rigidity replayed at 67 primes <800 (0 violations), composite violations common; **4545 satisfies rigidity**
+  (8 classes, each one reduced packet, all r>1), so rigidity is not the missing prime-only input.
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
@@ -52,6 +55,15 @@ third-switch cuts checked; axis-crossing for both displayed M; rescues at 193, 2
 Fixes: (1) both meeting events are Type II subfamilies (anchor ⊇ López Type A) — say "exact dictionary/re-encoding", NULL triage for §5;
 note meetings exist at all p≡1 (4) ≤2·10¹¹ rel. B1_LINE + the three rescues **[RMINWIND inference]**. (2) §0 Triage split.
 
+### 3.3 `c5de43869`
+Replayed: (5)/(6) enumeration (`sqdiv.py`, `unbased.py`): MX=±YM, det M=p for 18 packets at 3361/4545; −YM equals r- then x-exchange
+(52/52, `ymove.py`); rigidity exhaustive at all 67 primes p≡1 (4) <800 incl. non-squarefree D (`rigid2.py`), 0 violations; composite
+violations at 125, 133, 209, 221, 253, 285, …; no common-slit crossing on the 18 closed geodesics; (5) void at 25, 49, 121, 625 (y≤400).
+Proof read: eigenline-of-X kernel, M₂M₁⁻¹∈Γ(2) from equal kernels mod p, cyclic-word conjugacy forces (C,D), centralizer = ⟨Y⟩,
+Vieta-orbit unique reduced member, base condition via G^{−t}ΔF^{−w} bottom-right 1 ⇒ mr=1. Correct as far as checked.
+Fix: 4545 satisfies the rigidity conclusion (8 classes, exhaustive) with all reduced r>1 — the theorem is prime-proved but not prime-
+distinguishing; state this. Minor: N≥3 is automatic (D≡3 (4)).
+
 ## 4. Independent replays
 | claim | script | result |
 |---|---|---|
@@ -62,4 +74,5 @@ note meetings exist at all p≡1 (4) ≤2·10¹¹ rel. B1_LINE + the three rescu
 | 1889 wrapped splice; ν=1 decode | `splice1889.py` | ν=1, tuple (3,172,1,1) |
 | min ν via directed dual graph (relative matrices, exact arc tests, 0-1 BFS) | `overlay.py` | 13,17,29,41,409,3361,105: 1; 4545, 25, 625: 2 |
 | col₁ winding = 2πν | `colwind.py` | p=17: 3/3 four-switch, 1997/1997 eight-switch returns |
+| §6 packets, rigidity, Y-move | `unbased.py`, `rigid.py`, `rigid2.py`, `ymove.py` | 0 prime violations <800; 4545: 8 classes, unique, r>1 |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
