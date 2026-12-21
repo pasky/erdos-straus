@@ -5,8 +5,8 @@
 Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
 Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
 Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–15; structural results in §§11–15)
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–17; structural results in §§11–17)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -466,4 +466,94 @@ common unordered splits with B, **interior on B**, between distinct vertices. Fo
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_cut.py | diff -u data/z116/windsemi/cut.txt -
+```
+
+## 16. The two parabolics on a Hardy pair (PROVED)
+
+Return to Γ(2), not HJ. There are **two** parabolic traces on a paired lift. One gives HPARITY's rectangles; the other is a signed relation and can be coupled to the first to give an ES exit. In particular the two successive traces need not use the same lift. I use the terminology of the concurrent `notes/z116/HPARITY.md` §2, equation (2.1); the correspondence and period calculations below are direct.
+
+Fix `p>1, p≡1 (4)`, coprime positive i,y prime to p. Write `s=i+y, m=4iy`. Take **any** positive lifts (not necessarily least)
+
+    d≡−s/p,    f≡−ps   (mod m),     c=(pd+s)/m,    r=(f+ps)/m.
+
+Use the signed M in (8) of §7, and N as follows:
+
+    M=[[1−4cy,2pc],[2d,1−4ci]],      N=M B^(−r),
+    tr N=2+4δ,            δ=rd−cs=(df−s²)/m.                          (21)
+
+Let `H=H_p(i)+H_p(y), J=J_i(p)+J_y(p)`. For j=i,y take `x_j=(4j)⁻¹ mod p` in `[1,p)`; set
+
+    F*=Σ_{j=i,y} (x_j+p J_{x_j}(p)),     L=(F*−pr−c)/p,
+
+with multiplicities. Section 7 gives the three readings
+
+    Ω(N)=1−2H,         α(N)=J−H,         β(N)=L−H.                    (22)
+
+Indeed the first two are unchanged from M. In (8) the bar negates β, `β(W_j)=H_p(j)−J_{x_j}(p)` and the remaining B exponent is `(x_i+x_y−c)/p−r`.
+
+**Positive trace.** At `δ=0`, write `d=T D², f=T C², (C,D)=1`, uniquely by `df=s²`. Then
+
+    i+y=TCD,       C+pD=Uiy,       4|TU,                             (23)
+
+precisely the rectangle with coprime first direction i,y and primitive second direction C,D. Indeed `4c=TD(C+pD)/(iy)` and `4r=TC(C+pD)/(iy)`, and `(T,iy)=1`. No unit assumption on D modulo p is needed. Conversely substitute (23). The three readings are
+
+    U mod 4       H         J         L
+       0          0         T         0
+       2          T         0         0
+      odd         0         0        T/4.                            (24)
+
+Thus the third coordinate, not just H,J, sees the rows in which U is odd. This uses full positive lifts for d,f; reducing them modulo m can lose the rectangle entirely.
+
+To prove the table, compute
+
+    N=I+(T/2)(−Uy,2D)ᵀ(2D,Uy).
+
+Let g be the gcd of the vector. As `(Uy,D)=1`, g is 1 if U odd (then i,y odd), 2 otherwise (then C,D odd). Dividing the vector by g gives a primitive cusp with positive unipotent exponent `h=Tg²/4` in the convention `I+2h(a,b)ᵀ(b,−a)`. Up to conjugation by Γ(2) the parity classes of the primitive vector give `A^h, B^h, (AB)^(−h)` projectively for even–odd, odd–even and odd–odd respectively. Indeed primitive columns with the same parity can be completed to congruent unimodular matrices by tweaking the second column, then compare the representatives `(0,1),(1,0),(1,1)` by multiplication. Thus the exponent sums are `(h,0),(0,h),(−h,−h)`. For a positive exponent with nonhorizontal cusp `Φ=3−2h` by the same bounded-defect and equal-sign powers argument as in §11. Hence Ω is 1 in the first two cases and `1−2h` in the third. The three parity classes correspond respectively to `4|U`, U odd, and `U≡2 (4)` (in the last case T is even and i,y odd). Now (22) proves (24).
+
+**Negative trace.** At `δ=−1`, take `i<y`; now `df=(y−i)²`. Write `d=T D², f=T C², y−i=TCD` with `(C,D)=1`. Then T,C,D are odd. Indeed if i,y were both odd, `s≡2 mod 4` would make both d,f equal 2 mod 4 and `4|y−i`, impossible; `4|s` would give the opposite contradiction. Directly
+
+    cs=1+rTD²,   rs=p+cTC²,   X=rD+cC,   Y=rD−cC,
+    2ci−1=TDY,      2cy−1=TDX,     2iX=pD+C,     2yY=pD−C,
+    N=−I−2T(X,−D)ᵀ(D,X).
+
+In particular `X,Y>0` and odd, `(X,D)=1` by `cs≡1 mod D` and `(C,D)=1`. Thus N is projectively conjugate in Γ(2) to `(AB)^T`; the exponent is **positive**, with Φ now `2T−3` and Ω `2T−1`. This gives the second parabolic rule
+
+    H=1−T,           J=1,           L=1.                             (25)
+
+The signed relations alone do not mark a rectangle at this pair. In particular an odd square can have negative trace, but not `T=1` there: by (5) at a square H is 2 mod 4. In all formulas the third reading is symmetric in the two lifts after moving the explicit terms to the left:
+
+    W = (m F*−(p²+1)s)/p = d+f+m L.                                  (26)
+
+## 17. Coincidence: a positive exit and its exceptional Pell locus (PROVED)
+
+**Theorem.** Suppose `p≡1 (8)` is prime. For `i<y≤969i` as above, the following are equivalent:
+
+* On the same pair i,y there is a lift of each trace `2,−2` in (21).
+* Equation (2) I or II holds with `(a,b,c)=(i,y,1)` and some positive multiplier.
+
+Without the ratio restriction the second still implies the first; the extra possibilities are described by two solutions of the **same** Pell equation below. The criterion is not that some unmarked parabolic exists; both channels on the same pair are needed. This is a relative-width statement about a supplied pair, not a way to find it.
+
+**Proof.** In II the residue for d is 1; take that lift and `f=s²,(y−i)²` successively. These f have the correct residue; the difference is m. For I interchange d and f. Conversely, if both traces occur, (24) and (25) force `H=0,J=1`, both T equal 1 and `4|U` in (23). Thus the positive pair of lifts is `(D²,C²)` with `CD=s`, and the negative pair is `(b²,a²)` with `ab=y−i`, using local variables a,b. If any of those four roots is 1 then one residue is 1 and we get (2) as claimed.
+
+Assume none is 1. Reflect both pairs if necessary to have `D<C` (they are coprime); the symmetric difference in (26) is unaffected. Then `D²≤s<m`, `b²≡D² mod m`, and equality would give `D²(C²−a²)=m`, impossible by `(D,m)=1`. Thus `b²=D²+j m` with `j≥1`. The crucial unit difference comes from the cusp readings: by (26), `D²+C²=b²+a²+m`. Hence `C²=a²+(j+1)m`, and using `D² C²−a² b²=m` gives
+
+    (j+1)D²−j a² = (j+1)b²−j C² = 1.                              (27)
+
+Conversely take two positive solutions `(D,a),(b,C)` of (27) with `b>D`, and set `i=(DC−ab)/2, y=(DC+ab)/2`, retaining positive integral coprime i,y and the prescribed p-unit conditions. If the plus pair has the two required residues in one of the orientations then the minus pair does too: (27) gives `b²−D²=j m, C²−a²=(j+1)m` by multiplication. This proves the claimed description before the ratio bound.
+
+For clarity, the positive solutions `(u,v)` of `(j+1)u²−jv²=1` are the iterates from `(1,1)` of
+
+    (u,v) ↦ ((2j+1)u+2jv, 2(j+1)u+(2j+1)v).
+
+Indeed for `u>1` put `t=v−u>0`; then `u(u−2jt)=jt²+1`. The inverse step gives `u′=u−2jt` and `v′=t−u′`, both positive since `u≥2jt+1` implies `jt²+1<ut`. This decreases u. In particular the first nontrivial u is `4j+1`. If j is odd then this first u is 5 mod 8. Also all v are ±1 mod 8 in this case: the first two are 1 and `4j+3≡−1`, and the recurrence has trace `4j+2≡−2`. Since `8|m` and `p≡1 mod 8`, the condition `C+pD≡0 mod 8` is symmetric under reflection and excludes D equal to that first u for odd j. Thus D is at least 29 for odd j (the next u at j=1), and at least 9 otherwise. Finally
+
+    (i+y)²/(iy) = D² C²/(iy) > 4(j+1)D² ≥ 972.
+
+This contradicts `1<y/i≤969`. ∎
+
+**Checks and scope (EVIDENCE).** At `p=3406009` the pair `(10,9701)` admits exactly `(C,D)=(1079,9)` on the plus side and `(11,881)` on the minus side, both T=1. Neither residue is 1. This is a failure of the unrestricted *same-pair* converse only. At the hard panel and all 14 (★) zeros the bounded test succeeds, with I necessary on those zeros. The factors 4 and the odd-square obstruction enter (21)–(25); the 241 match need not pay 8, and 131 is outside the criterion. 4545 has the I hit `(13,1906)` in the arithmetic test, no prime classification inferred. `parabolic.txt` also checks the readings directly by free words and sums at all lifts over boxes `1≤i≤y≤96` at the smaller controls (including squares). Single lane engine. No assertion about every prime having a simultaneous pair.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_parabolic.py | diff -u data/z116/windsemi/parabolic.txt -
 ```
