@@ -20,6 +20,7 @@ Status: IN PROGRESS.
 | 4559c6e49813b09e507d1b966bba5799ad2c4736 | §6.5 trace scope (Q(√p) eigenvalue field ⇒ integral Pell slack); Thm 9 contact unit is the least f|V norm-1 unit, M primitive in PSL₂(Z); Cor 10 odd h⁺ of the contact order ⇒ f=1, base unit, Type I only (p>17); every ES solution lifts to contacts of unbounded conductor (p=73, f=33375) | ACCEPT (BARRIER-SCOPED; Cor 10 rel. Dirichlet; all steps hand-checked) |
 | 184d0ada41ba053bee41a2fe9ea5da5477fa063a | §6.5 two-slot consequence: odd-h⁺-order contacts at p>17 force χ(v)=−1 in the surviving Type I case (none at p=4X₀²+1); primes l|(g,4s+1) put all slots ≡p/2 mod l, so no ES triple shares two equal coordinates with such contacts | ACCEPT (BARRIER-SCOPED; wording: 'equal coordinates') |
 | 5297b9f9a00e1cb5dba0c028b23add787c3dea98 | §7 square-slack chamber ph=kab+d(ha+b), d=2w²−D, both types as marks at w=0; Thm 11: no α, β, T, α/β of a nonmark is ≡1 mod Q*·√p^Z·units; single-state words excluded at 241, 2521, 3361, 12721, 28921, 51913 (CERTIFIED) | ACCEPT (BARRIER-SCOPED; identities and decoder independently verified; oddness from the selected k=p−2 diagonal) |
+| 65e243ec3167e179ac202b9be1fe45eb827e95e7 | §7 addendum: explicit unit-trivial words α^(m+1)β^(m+2) at p=(6A+1)²−8, A=(2^m+1)/3 (41, 353, 4481) | ACCEPT (p=41 verified by hand) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
