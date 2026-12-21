@@ -22,6 +22,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `2fab8fc7ecca596864408fbea2143dc87c5a8ad6` | §16 pooled + any fixed cost E, growing q, CONDITIONAL on H | ACCEPT at proof-sketch level (main branches checked; some secondary-I branches read only) |
 | `dae00d485d50e861441e752c0d95b2ffb9868828` | §17 search-free Type I launch with forced partial payment; §18 (H) | §17 ACCEPT (numerically replayed; minor Bézout wording fix); §18 ACCEPT at sketch level |
 | `309a1c9f6d828b91c30135aae5a298c2c87f76fe` | §19 K_gen(p) ≪ p^{θ+(53/36)θ²+ε} = p^{0.18548…} (RECORD candidate) | ACCEPT (line-by-line cross-lab review + numerical check of the §19.2 algebra) |
+| `8a1f9889213177e8dbfc0dce4ca3f5e55bde2969` | §20 K_sub(p) ≪ p^{θ+1.5θ²+ε} = p^{0.18612…} (RECORD candidate) | ACCEPT at careful-sketch level (no numerics possible) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -169,6 +170,16 @@ s<ℓ, auxiliary mass and exceptional-b mass, bounded b). Exponent recomputed: �
 z81's θ+1.5θ²=0.18612136…. Reviewer numerics (`sec19.py`, z81 §1 genus test): for all p≡1 (8)<2·10⁷ with least NR
 ℓ≡1 (8), first three NR b<ℓ, least admissible s<ℓ: k=ℓs breaks the genus in 11632/11632 cases. Verdict ACCEPT;
 PROVED rel. effective Burgess and fixed-AP PNT; RECORD for an internal quantity, external priority unchecked.
+
+## 3l. §20 subgroup threshold record (pin 8a1f98892)
+
+Checked: the split-norm supply (13) (D-prime variance via Pólya–Vinogradov, local solvability, parity, primitivity,
+triple count, per-s multiplicity 2^{ω(s)}·O(D₀/√B), Cauchy with the 4^{ω} moment), the choice of F (14) (PV,
+second moment, random selection) and of the sign pattern and correction prime h (15), the avoidance count in §20.3
+including boundary terms and the Weil rectangle estimate, and the group-theoretic reduction in §20.4 (2-power
+character, a≥2 from the genus step, conductor supported on primes ≡1 (4) of s, contradiction with §20.3).
+Exponent θ+1.5θ²=0.18612136… versus z81's θ+2θ²=0.19761…. No numerics possible at these scales. Verdict ACCEPT
+at careful-sketch level; RECORD for an internal quantity.
 
 ## 4. Watch items status
 
