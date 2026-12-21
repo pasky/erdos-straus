@@ -10,6 +10,7 @@ Status: IN PROGRESS.
 | 23:48 | `4fff055df84599ee2cf03fad4e4e38ec3d4d6de1` | notes §§0–4 (affine symbol (1), Heisenberg/Merel compact-lift criterion, Fricke coefficient (4)), `scripts/z115_ladic_symbols.py`, `data/z115/ladic/symbols.txt` | ACCEPT-WITH-FIXES (§6.1) |
 | 00:18 | `7e1209baf04b69405752345bda416f1f0a6594cb` | §5 extremal cyclotomic trace (5), `scripts/z115_ladic_trace.py`, `data/z115/ladic/trace.txt`; §1/§3 wording fixes | ACCEPT-WITH-FIXES (§6.2) |
 | 00:27 | `1e636aba7d3c9fbe3f697dcdb3e050b7607762bc` | §6 Hardy separation (7), Dedekind lift (8); §7 Siegel periods (9), Hecke transfer (10), scale spectrum (11); `scripts/z115_ladic_hecke.py`, `data/z115/ladic/hecke.txt` | ACCEPT-WITH-FIXES (§6.3) |
+| 00:36 | `960855d7485ee20d5f3909894b698acc378c92ed` | §8 divisor-free Type I/II matches (I),(II) for unit pairs at any n≡1 (L); `scripts/z115_ladic_match.py`, `data/z115/ladic/match.txt` | ACCEPT-WITH-FIXES (§6.4) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -38,6 +39,7 @@ Status: IN PROGRESS.
 * #11 — pin 3 audit (§6.3).
 * #12 — automatic positivity, J reciprocity and the Type I/II divisor-free pair forms replayed (16504 pairs); identified as the
   ET e-slice forms of FRONTIER §2 with e eliminated — B2 moved to the pair search with tied modulus 4iy.
+* #13 — pin 4 audit (§6.4).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -64,6 +66,8 @@ Status: IN PROGRESS.
 | §7 (9) vs numerical Siegel-unit periods | `siegel.py` (mpmath) | 512 tests, max err 3e−28 |
 | pinned scripts pin 3 (trace, hecke) | `pin3/` | REPLAY-OK; composite controls 625, 4545: 0 matches |
 | positivity automatic; J_i(p)=J_i(p⁻¹ mod 4i); pair forms ⇔ ET e-slice (live 00:28–00:30) | `recip.py` | 0 failures (6 primes; 5669; 16504 pairs) |
+| §8 (I),(II), divisor recovery, inversion, mod-4 law; composite n, L=4,8, non-coprime | `sec8.py` | 14496 pair tests, 0 failures |
+| pinned script pin 4 | `pin4/m.py` | REPLAY-OK (2.4 s) |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -113,4 +117,15 @@ covered by the numerical test of (9).
 fixed pair sees only p mod lcm(Li,Ly) (B1), so attainment at a prescribed p is B2. The lane's ℓ-adic content is confined
 to §2 (peripheral central value ∝ Merel sum; no loop-local constraint). Triage NULL agreed.
 **Fixes.** F1 priority (Hardy↔Dedekind; generalized Dedekind sums for Siegel periods); F2 §0 sentence on tied modulus and
-level-agnosticism. **Verdict: ACCEPT-WITH-FIXES** (minor).
+level-agnosticism. **Verdict: ACCEPT-WITH-FIXES** (minor). (F1 applied in pin 4.)
+
+### 6.4 Pin 4 — `960855d74`
+**Claim (§8, PROVED rel. §§5–6 and ET via CONDITIONAL_ES Lemma 1.2).** For L∈{4,8}, n≡1 (L), any positive unit pair (i,y),
+g=gcd, M=Lguv: Liy | F_i+F_y ⟺ ∃e|u+v, M|n+e (Type II form); Liy | G_i+G_y (G_i=ni+J_i) ⟺ ∃e|u+v, M|ne+1 (Type I form);
+a match forces J_i+J_y>0 and e=(i+y)/(J_i+J_y); J_i(n′)=J_i(n) for nn′≡1 (Li). At primes p≡1 (4): ES(p) ⟺ some match.
+**Audit.** sec8.py independent over composite n (incl. 625, 4545, 45, 105, 225, 49), both L, non-coprime and above-n
+indices: 14496 tests, 0 failures. Proof read. Citation checked (CONDITIONAL_ES l.76–82).
+**Scope findings.** Exact dictionary: the ET divisor (e or t) is computed by a Hardy sum at a fixed pair; the pair search
+with tied modulus Liy is untouched (B2). F1/F3 controls behave as they must (625 none; 4545 Type I only). NULL.
+**Fixes.** F1 §0 dictionary/B2 clause; F2 keep L=8 claims tuple-level only; F3 priority "not checked".
+**Verdict: ACCEPT-WITH-FIXES** (minor).
