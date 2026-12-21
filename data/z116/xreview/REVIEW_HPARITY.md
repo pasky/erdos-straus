@@ -57,3 +57,7 @@ Status: IN PROGRESS.
 * R23 (pin f8d30ed26): replay identical; own fibre enumerator + union-find (`slack.py`: 73/193/409/2521 source components
   barren) and own Pell CF (`pellU.py`: f bounds at 28921/51913 reproduced). Thms 6–8 hand-checked; two minor gaps (Thm 7 D≥v+1
   wording; Thm 8 needs (p,v)=1 — fix: p|v ⇒ p|3a² ⇒ p|a,f, impossible).
+* R24–R26: §6 fixes accepted (f11b1e29e). Unpinned leads: {p=qk−ut} odd set (own enumeration `qkut.py`: odd at primes and
+  odd squares, unique swap-fixed point ((p+1)/2,(p+1)/2,(p−1)/2,(p−1)/2) = W_odd again); (I,H) trajectory on [1,2P] — own
+  replay (`ihpath.py`) reproduces the author's falsifier 36793 (path 22, no ES denominator at any H-pair) and shows the usual
+  giant-path abundance elsewhere (2521: 1216/1260, 3361: 1546/1680, 28921: 10978/14460).
