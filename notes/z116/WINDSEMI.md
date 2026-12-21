@@ -3,10 +3,10 @@
 ## 0. Status
 
 Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
-Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §10 also finite integer test); EVIDENCE (examples).
+Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14 also finite integer tests); EVIDENCE (examples).
 Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–13; structural result in §§11–13)
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–14; structural results in §§11–14)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -383,4 +383,44 @@ Thus the initial `R L^{4D₂−1} R` occurs inside the first periodic word begin
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_labels.py | diff -u data/z116/windsemi/labels.txt -
+```
+
+## 14. A rigidity gap for coupled periods (PROVED, includes a small polynomial check)
+
+There is a positive exit requiring **no** exact match of either period in (15). A strict inequality suffices. Here q, p, C are as in §12, allowing any `p≡1 (4)`. Write k for the least positive representative of −p mod q. Then, for `U,V>0`,
+
+    UV/(4C³) ≤ 9/16   or   UV/(4C³) = 1.                            (18)
+
+The latter (a peak) occurs iff `2k | q+1`. The sharp second value is attained at `(q,k)=(7,5)`. Thus **if** at a Jacobi-negative q one gets above 9/16 with both periods positive, one gets Type II. This is a relative gap, not an absolute error of one integer.
+
+**Which family?** At a peak put `h=(q+1)/k`. If `4|h` take `(a,b,c,D)=(k,(p+k)/q,1,h/4)`. Otherwise h is 2 mod 4, k even, and Jacobi `(p/q)=−1` forces `4|k`. Indeed every odd divisor of `q+1` has symbol +1 by reciprocity; if k were 2 mod 4, `q≡3 mod 8` would give `(p/q)=+1`. Take `(a,b,c,D)=(1,(1+ph)/q,h,k/4)`. These solve (2) II. Conversely the two lines `c=1` and `a=1, c≡2 (4)` give negative peaks when `q=4Dac−1<p`, by the same symbols (in the first line k=a, in the second k=4D). The first line can always use the smaller a at primes; q in the second line is automatically <p since `p=e q−4D` and e≥3. This is **not** unrestricted U₇ (`Z60_LOPEZ.md`): on the A-line the allowed c is restricted here.
+
+**Path rule.** Put `w=k⁻¹ mod q` in `[1,q)`, `G=[[k,(kw−1)/q],[q,w]]`. Read its nonnegative L,R word from left to right with counters `u=1,v=2`. At every letter inspect the current bottom row `(i,j)` **before** multiplying:
+
+* L adds one to u if j is even, to v otherwise.
+* R subtracts one from u if i is even, from v otherwise.
+
+Then
+
+    4U=q u+k,             4V=q v+w.                                  (19)
+
+In particular the values are unchanged under `p↦p+4q`. The counters can be updated by whole runs (ordinary Euclid, not time proportional to the run lengths).
+
+To prove this write `p=fq−k`. The threshold count of §11 with m replaced by k gives `S=f+1−H(k,q)` where `H(x,y)=Σ_{j=1}^{x−1}(−1)^⌊yj/x⌋` for x positive (local notation). For two nonnegative determinant-one columns X,Y with X first coordinate positive, `H(X+Y)=H(X)+(−1)^i(1+H(Y))`, where i is the height of X; set `H(0,1)=−1`. This follows by cutting the floor sum at the first coordinate of X: the line to X+Y passes through no other integer height at integral abscissae, and differs from the two joined segments by at most `1/(X₁+Y₁)` (or check Y vertical directly). A primitive column of even height has H zero by pairing. Thus along prefixes one has `u=1−H(X)` if i is odd, `u=−H(Y)` otherwise: when both heights are odd, `H(X)=1+H(Y)` by applying the sum rule to their even-height sum. This proves the first equation. For the second, the matrix of (15) equals `L^f [[0,1],[−1,0]] G`, so `t₀=w` and `Φ=3−f+Φ(G)` by the product law. Thus `K₀=6−Φ(G)−u=3+#L−#R−u=v`.
+
+**Proof of gap.** The word starts and ends with L since k and w are less than q. Let m be its number of L-runs. The normalized quantity in (18) is `(qu+k)(qv+w)/(q+1)³`.
+
+* For m=1, `G=L^q`, `u=1,v=q+2`: a peak with k=1. For `G=L^a R L^b` with a odd one has `k=b+1, w=a+1, q=kw−1`, `u=k,v=w`: again a peak. These account for **every** `2k|q+1`: if `k>1`, then `w=(q+1)/k`.
+* For m≥4 let `x_j≥0` be the excess over one of each L length. Fix the actual parity slots and R costs. Bound `u+1,v+1` by evaluating the affine formulas at all `x_j=0`, replacing any negative constant by zero, then adding each `x_j` in its assigned slot. The product has constant ≤9 (before clipping the constants sum to ≤6), linear coefficients ≤`m+1` (if some L adds to u then a prior R subtracted from v, and the first L adds to v; if none, the linear coefficients are ≤2), and mixed coefficients ≤1. No squares occur. Lower-bound q coefficientwise by replacing R lengths by 1. This gives constant `F_{2m}≥21`, linear coefficients `F_{2j−1}F_{2(m−j)+1}` and mixed coefficients for `j<l` of `F_{2j−1}F_{2(l−j)}F_{2(m−l)+1}`, by multiplying the L,R matrices (`F₁=F₂=1`). The linear coefficients are at least 10 at m=4 and the minimum at least doubles each step (shorten either index by 2); the mixed ones are ≥2. Hence `9q>16(u+1)(v+1)` as u,v are nonnegative here, sufficient for (18).
+* Remaining `m=2,3`: a finite polynomial check with **unbounded** run lengths. Start each length at its parity minimum 1 or 2, except that in the already treated m=2 odd-a odd-R case the remaining R lengths start at 3. Add a separate nonnegative variable to each length; the actual variables are even. Fix the slots from the base word. Discard even q and words where u stays negative (no L in its slot and ≥2 R there). This leaves 4 and 15 bases respectively. Evaluate the matrix exactly with the extended lengths, but upper-bound u,v by **ignoring any extra R costs**. Compute the coefficients of
+
+      9(q+1)³−16(qu+k)(qv+w)
+
+  with those upper bounds. They are all strictly positive except the constant at base `(1,2,2)`, which is zero. This proves the bound, since both factors are positive and can only increase with the overestimate. For a reproducible certificate `coefficients()` uses exact tensor interpolation on `{0,1,2,3}` for each variable (multidegree ≤3 since each L contributes to just one slot and G is multiaffine). The row minima are in `peak.txt`. ∎
+
+**Forcing test (EVIDENCE).** All hard primes, all 14 (★) zeros, all 38 G* and 12 R₈ controls in `data/z58/screens/`, and 3361,21841,76441,2238327841,4367159449 have negative peaks with `q≤400000`, using the second branch necessarily on (★) zeros. At 241 the first gives `q=7,k=4,h=2,D=1`, not an 8/241 solution. The square panel and all eight U₇ composite zeros including 4545 miss for `q<p`. The finite replay compares (15),(19) on all unit classes for `C≤150` as well. **Open:** the path rule gives a gap and a narrow exit but not yet any q above the threshold at a prescribed prime. No lower bound on the maximum follows by itself.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_peak.py | diff -u data/z116/windsemi/peak.txt -
 ```
