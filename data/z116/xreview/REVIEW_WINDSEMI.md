@@ -22,13 +22,13 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 | 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
-* #1 12:40 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
+* #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
   winding results do not transfer; F1 must be run on longer nullwords.
-* #2 12:52 — 8-run positive nullwords at 9. Its claim "no six-run at 9" was **wrong**, retracted in #3.
-* #3 13:02 — retraction; six-run words with gcd(e,n)=1 exist at 9, 25, 49 (4 fractional runs): the six-run target holds at squares;
+* #2 12:33 — 8-run positive nullwords at 9. Its claim "no six-run at 9" was **wrong**, retracted in #3.
+* #3 12:40 — retraction; six-run words with gcd(e,n)=1 exist at 9, 25, 49 (4 fractional runs): the six-run target holds at squares;
   only the I/II decode is prime-only.
-* #4 13:20 — ν=w exactly; width one on the whole Θ-cone (proof sketch); Σ(h−1)<4w on 514 loops, attained at 4w−2; semigroup warning.
-* #5 13:58 — pin review 7f5010881 (below).
+* #4 12:49 — ν=w exactly; width one on the whole Θ-cone (proof sketch); Σ(h−1)<4w on 514 loops, attained at 4w−2; semigroup warning.
+* #5 12:52 — pin review 7f5010881 (below).
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
