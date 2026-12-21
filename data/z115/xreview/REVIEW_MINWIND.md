@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 23:51 UTC).
+**Status: LIVE** (last update 00:18 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -28,6 +28,10 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #3 23:39 — pin-1 review; K4 provably at p≡5 (8), certified (one engine) at all p≡1 (4) ≤10⁸ with v=1 ⇒ even attainment vacuous.
 * #4 23:49 — pin-2 review; §5 replayed; it is a re-encoding into a Type II subfamily (anchor ⊇ López Type A), meetings exist at all
   p≡1 (4) ≤2·10¹¹ rel. B1_LINE; 4545 warning for the planned 'no ν=1 ⟹ coherent strip' argument.
+* #5 00:04 — independent overlay engine (`overlay.py`) reproduces min ν: 1 at primes 13…3361 and 105, 2 at 4545, 25, 625.
+* #6 00:09 — thick-core expansion plan is cap sharpening; congruence expansion is level-uniform (Bourgain–Varjú), 4545 has min odd ν=3.
+  (Author retired it 00:09.)
+* #7 00:17 — first-column monotone winding confirmed (algebra + 2000 returns at 17); gcd stratum = EISEN §8 cusp type; test p² too.
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
@@ -56,4 +60,6 @@ note meetings exist at all p≡1 (4) ≤2·10¹¹ rel. B1_LINE + the three rescu
 | v=1 Type I identity 4/P=1/(PAB)+1/(tAB)+1/(tB) | `k4v1.py` | 1000 random words |
 | §2 tests, 87721 miss | `k4pay.py` | matches k4.txt |
 | 1889 wrapped splice; ν=1 decode | `splice1889.py` | ν=1, tuple (3,172,1,1) |
+| min ν via directed dual graph (relative matrices, exact arc tests, 0-1 BFS) | `overlay.py` | 13,17,29,41,409,3361,105: 1; 4545, 25, 625: 2 |
+| col₁ winding = 2πν | `colwind.py` | p=17: 3/3 four-switch, 1997/1997 eight-switch returns |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
