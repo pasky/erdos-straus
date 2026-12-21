@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -14,6 +14,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 13:13 | `c830130cd7e6add62962a0ba1498026dba2872d0` §6 + R2 fixes | full (§4 below) + symbolic replay | **ACCEPT** (cosmetic FIX-9/10) |
 | 13:36 | `04c3c44f8` §§7–8 (quadratic-conjugate test, balanced no-go) | full (§5 below) + sympy check | **ACCEPT-WITH-FIXES** (FIX-11 discriminant slip) |
 | 14:01 | `ce3d00ac408277203cfb9b571d1da4b12185ec43` §§9–10 + R4 fixes | full (§6 below) + two replays | **ACCEPT** |
+| 14:30 | `d9964fd0b3e5c202fce3053a0573bcb7e129fae3` §11 | full (§7 below) + F2 probe | **ACCEPT** (clarifications C1, C2) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -203,3 +204,26 @@ representation); §9 is in effect "specialize to the class of 1", consistent wit
 
 Verdict ACCEPT; wording: headline §9 as the main transfer in §0. Triage METHOD/sufficient criterion; no STATUS delta.
 Still no supply; four-specific content is only the §2.2/§9.3 payment.
+
+## 7. Pin `d9964fd0b` — §11 full moving conductor `D=(a+b)^m`
+
+Claim (rel. (V)): with `Q=a+b`, `log rad(ab)=o(H)`, `log a≫H`, `a→0`, `b→1` profinitely, `D=Q^m` (m fixed) and a
+uniform pole-index set at the primes of Q, a fixed curve or noncorner point-ideal height `≥H−o(H)` gives E(h,p).
+
+Hand verification: product log canonical class `pr₁*E`; absorption of the Q-count by blowing up `B_i×{−1}` (each centre
+of codimension two on one boundary component, fibre `t=−1` not boundary; at q|Q the lift is `≥log q` from the centre);
+count `≤log rad(abQ)`; (18) by log ramification plus the zero-fibre components; `h_F≫H` from `log a` with the
+`π⁻¹B` components bounded; image-curve case (uniform pole set ⇒ one end, a prime `q∥Q` ⇒ `d|m`, `T=γQ^{m/d}→γ`);
+dimension-one case (poles off `t=−1` never met at moving primes, `t=cS^d`, regularity at `S=0`, positivity). No gap.
+
+Clarifications requested: C1 — the 3-fold step alone already beats (V) for contact `≥cH`, any fixed `c>0`; the `H−o(H)`
+threshold enters only in the surface case dominating X. C2 — "D=Q^m exactly" (no fixed prime in any denominator) is
+essential and should be explicit in (17).
+
+**Reviewer-originated F2 probe (mine, EVIDENCE; `D/RVOJTAINV-scratch/f2_11.py`).** The family `z₃=(gQ+p)/h`,
+`z₁=z₂=2p z₃/(gQ)` satisfies `Σ1/z=h/p` identically and meets test 2's height (real distance `≍Q^{−1}` to the edge
+midpoint, uniform pole set). With `Q≡1 (8)` (forced by `Q→1` profinitely), no `g≤39` removes the fixed part of the
+denominator at (8,131), (8,241) (e.g. g=5 leaves a fixed 5), whereas at the soluble (4,131), (4,139) g=1 works and
+specializes to `4/p=4/(p+1)+4/(p(p+1))`. The theorem survives this direct attack precisely through its hypotheses.
+
+Verdict ACCEPT. Triage METHOD/sufficient criterion; no STATUS delta; no supply.
