@@ -5,7 +5,7 @@
 Result: Both ET tests separate into divisibility conditions on Hardy sums (§8); dividing their sum by the target residue d gives 1 on matches, at most 1/5+4/(5d) otherwise (§§9–10).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
 Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. The small threshold in §11 costs an extra divisibility on a witness. §12 removes that restriction by shifting levels, yielding a weighted count identity. An independent lower bound at 1/2 is equivalent to ES(p) for large primes (B3); sparse additive modes cannot furnish it (§13). No proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §12 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847, 3be14e43f, 93ecb229d; wording fixes applied); §13 pending.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §12 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847, 3be14e43f, 93ecb229d; wording fixes applied); §13 ACCEPT (7e4f7184b).
 Triage: NULL
 STATUS delta: none
 
