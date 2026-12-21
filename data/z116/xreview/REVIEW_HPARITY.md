@@ -8,6 +8,7 @@ Status: IN PROGRESS.
 | pin (full SHA) | content | verdict |
 |---|---|---|
 | 40e89d4fc00620694fd69bfd779474a0f1cf6dff | §1 Prop 1: disc-p/4p form values are χ=+1; II-x labels χ=−1, II-k χ=−χ(G), I has χ(G)=−1; 241 all lifted labels <p negative; raw-K panel 73/241/409 | ACCEPT-WITH-FIXES (METHOD-CX; Result needs "labels < p"; part 3 is panel-only, fails from 577) |
+| 0f10bde2132900955e624a332791098315706801 | §2 normalized rank-one 4-term rectangles: odd set (W_odd source), Thm 2 χ(AB)=−1 ⇔ wing ⇔ some even denominator; marks classified; direction-preserving obstruction; enlarged shared-term components barren at 73,193,1321,2521,14281,51913,102001 | ACCEPT-WITH-FIXES (METHOD-CX/BARRIER-SCOPED; minor proof steps; F2: 8/131 carrier is odd) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -20,3 +21,9 @@ Status: IN PROGRESS.
 * R2 (pin 40e89d4fc): replay identical; independent reproduction of the 241 19-label list and of part 3 at 73/241/409
   (`real1.py`, own chamber enumerator `chamber.py` whose marks match own ES enumeration `es.py` at 73…28921). Control: raw K
   roots exist at 577 and 2017, so part 3 is a panel fact only. Hand-check of Prop 1 part 1: correct.
+* R3–R6: Type I companion-k sign identity x²k_uk_v ≡ 4G(u+v)² (mod p) (reviewer derivation; R3 hostile note withdrawn
+  inside the downset in R3a); NF3 finiteness checked; rectangle odd source = EGYPT_DESCENT W_odd defect; **wings are always
+  even** (A↔B free off the middle) — so any proof must be a χ-reversing middle↔wing pairing.
+* R7 (pin 0f10bde21): replay identical; own enumerator (`rect.py`, brute-force cross-check) and own shared-term union-find
+  (`rectcomp.py`) reproduce all wing splits and source-component (size, marked) pairs at ten inputs up to 102001. Theorem 2 and
+  the obstruction hand-checked. F2 point: the numerator-8 rectangle set is odd at 8/131 (U=132,T=2).
