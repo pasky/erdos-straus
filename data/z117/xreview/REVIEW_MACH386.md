@@ -3,18 +3,119 @@
 Reviewer: RMACH386 (Claude Opus). Author branch `side-agent/z117-mach386` (worktree 0021). Base `69ca37b9c`.
 Sources: `D/sources/openai-math` (openai/math `25d68c071b48`), families 386 and 383. Prefixes: S = Sha-finiteness main.tex,
 R = elliptic/Sym^m RH main.tex, B = BSD main.tex, V = Vojta/strong Bombieri–Lang main.tex, T = arithmetic tensor geometry,
-A = adelic comparison main.tex.
+A = adelic comparison main.tex. `D = .pi/side-agents/campaign-z117` in the main checkout.
 Live critique log: `D/MACH386.review` (timestamped R-items). This file is the committed summary.
+Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the author unless stated.
 
 ## Pins reviewed
 | author SHA | note sections | verdict |
 |---|---|---|
-| (none yet) | | |
+| `82ec9b0af` | §§0–3 (toric log-tangent decoder; window theorem; screens) | ACCEPT-WITH-SCOPE (fixes 1–4 below) |
 
 ## Independent source verifications (reviewer)
-* S:1701–1766 Prop `abseed:requests`: p chosen with log p ~ (log M)^{1/102}, split completely; switch requires period(T) > C_per D^{2g} l^g;
-  each of ιz≡s, ιz≡s+ιτ holds with probability ≥ f = P^{-2/5} over embeddings — not jointly at one ι unless τ reduces to 0. Unverified manuscript claim (TeX); possible Lean trace in `lean/OAI/NumberTheory/ShaAV/Seed/` not yet checked.
+* S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
+  period(T) > C_per D^{2g} l^g; each of ιz≡s, ιz≡s+ιτ holds with probability ≥ f = P^{-2/5} over embeddings, not jointly at one
+  ι unless τ reduces to 0. Unverified manuscript claim.
+* Lean counterpart `lean/OAI/NumberTheory/ShaAV/Seed/Request.lean:21–69`: `Input` allows **any** prime p ∉ S with
+  u.P ≤ log p ≤ 2u.P, p ≤ M, log M ≤ u.P^103, T `Killed M` and `Hard (exp (u.P^101))`, under ∀ᶠ u in largeV, ∀ p M T. The class
+  `Approximation` is instantiated at `ShaAV/Finiteness.lean:39` (`letI := stageTwo`), so it is plausibly in the export cone of
+  the ShaAV comparator theorem (not separately compared). The Lean `Output` differs from the TeX statement (ordinary height
+  ≤ P²/D² vs ≪ P/D²; switch height ≤ u.X^20 vs ≪ 1+P f^{1+1/g}; no "splits completely" in `Input`). Any citation must quote the
+  Lean statement, not the TeX one.
 * R:9917–10042, 16027–16080: band projections e_J (inf J > 0) annihilate the central (frequency-0) cell, hence constants.
+* S:14101–14240 (`a:app:feasibility`) and S:14820–14876 (`2d:prime`, `a:thm:masks`): "simultaneous congruences for products"
+  are momentum-cone/entropy statements for pressure systems; the "prime criterion" admits any unramified prime satisfying an
+  inequality, but its conclusion is an averaged entropy/height inequality, not a congruence on integers.
+
+## Pin 82ec9b0af — §§1–3
+
+**§1 (exact projection), PROVED elementary — ACCEPT.** Checked the toric translation of V Thm `thm:T` (V:5316–5342) against
+V:5226–5262 (Euler vector θ_w via ∂log; Lemma `lem:tan-euler`: residues weighted by contact orders) and V:5405–5416
+(Λ_p = T_p^0 + ℤ_p p^{-1}θ̃_p). For (ℙ¹)^J with boundary {0,∞} in each coordinate, (2) is exactly this with θ_q = (ord_q z_j)_j
+in the log basis. The proof that (3) forces c_q = 0 at a shared prime (contacts form an AP of step q; a and b = a+X are not both
+≡ 0; w_i ≡ a·c_q in both order cases) is correct. The line-parameter set (L/D)ℤ was re-derived case by case (private simple,
+private e ≥ 2 with q∤e or q|e, shared, non-contact). The size check is correct (every q ≤ J/2 with q∤X divides some z_j, j ≤ q).
+Key reading: on this ambient Thm T is **vacuous** (unit log basis, all c_q = 0), so the obstruction concerns the author's own
+tying condition (3), as the note's Scope says.
+
+**§2 (window theorem), PROVED rel. BT, Mertens, PNT in APs, plus Rankin's ω-weights and Brun's pure sieve — ACCEPT, with scope fixes.**
+Reduction (d ≤ 2p+1; all prime factors > J/2; d prime at large p; v ≤ 2p/J+2) and both halves (high ω(p+v) via Rankin weights,
+Markov below √(3X) needing β < 2, Brun–Titchmarsh ⇒ X L^{-1-I(β)}; low ω via the two sieve rows, distinct-root exclusions,
+Bonferroni truncation at k ≍ λ, weight majorization) were checked. Low-part exponent −3+2s−β log s at s = β/2 ✓.
+My earlier live objection (R2.2: that BT alone suffices for larger windows) was **wrong** and is retracted: the hit index j
+ranges over all of [1,J], so u can be ≍ p; only v is small.
+
+**Quantitative scope (reviewer).** The proof gives exceptional primes ≪ π(X)(log X)^{-η(α)+o(1)}, with
+η(α) = max_{1<β<2} min(2−β+β log(β/2), 1−β+β log β − α), attained at β = (1+α)/log 2:
+η(0) = 0.0861, η(0.1) = 0.0459, η(0.2) = 0.0189, η(0.3) = 0.0040, η(0.35) = 0.0007. A heuristic (a hit needs
+2^{ω(p+v)} ≳ L·v, i.e. ω(p+v) ≥ (1+θ)λ/log 2 for v = L^θ) reproduces the same threshold, so the exponent is the natural one.
+Independent replay (exact test of the §2 reduced condition: ∃ j ≤ J with a (★)/h-line hit whose tied factor d has smallest
+prime factor > J/2; C engine with an spf sieve, source in the appendix), fraction of primes in (X,2X] that **do** have a window
+denominator:
+
+| α, C, h | X=1e5 | 1e6 | 1e7 | 5e7 |
+|---|---|---|---|---|
+| 0.3, 1, 4 | 0.690 | 0.684 | 0.679 | — |
+| 0, 1, 4 (J=p) | 0.568 | — | 0.551 | 0.546 |
+| 0, 1, 8 | 0.335 | — | 0.336 | — |
+
+The decay 0.568→0.546 between L ≈ 11.5 and L ≈ 18.4 matches (18.4/11.5)^{-0.086} ≈ 0.96. So "almost all primes" is purely
+asymptotic: the exceptional set is the majority of primes at every computable scale.
+
+**§3 screens — ACCEPT.** F1 (T1 Jacobi argument), F3, and F4/3361 (z_5 = 99·679, 99 not squarefree, 7 | z_5 and
+z_12 = 161329 = 7·23047) re-checked. Brute-force replay of hjuv−u−v = n: 3361 → only (j,d,d′) = (5,99,679); 409 → none;
+h = 8 at 131, 241 → none.
+
+**Required fixes.**
+1. State the rate η(α) and the numerical caveat above in §0/§2.
+2. Triage METHOD-CX (self-built decoder; Thm T vacuous on the ambient), not BARRIER-SCOPED; align the §0 Result sentence.
+3. Label: add Rankin/Hardy–Ramanujan ω-moments and Brun's pure sieve; cite the shared technique of z108 `STANDARD.md` §§6–11
+   (same 2 log 2 − 1 exponent). The statement itself is not a duplicate (it constrains the tied factor, not the least
+   denominator).
+4. Minor: the factor (a+1) in the row-one exclusion is unnecessary; J > 4p+2 is trivially empty.
+
+## Duplication check
+No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
+(headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-Pending.
+At `82ec9b0af`: ACCEPT-WITH-SCOPE. No ES claim, no B2 transfer.
+
+## Appendix: replay source (`D/RMACH386-scratch/window.c`)
+Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
+
+```c
+// For primes p in (X,2X], h in {4,8}, J = floor(p/(C*log(p)^alpha)):
+// does there exist j<=J and a factorization (hju-1)(hjv-1)=1+hjp with d=hju-1 having all prime factors > J/2 ?
+// (MACH386 §2 "candidate"; equivalently a (2)-(3) reduced-denominator hit.)  Enumerate v<=2p/J+2, b|p+v, b≡-1 (mod hv).
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <stdint.h>
+static uint32_t *spf; static uint64_t N;
+static int isprime64(uint64_t n){ if(n<2) return 0; if(n<=N) return spf[n]==n; for(uint64_t q=2;q*q<=n;q++) if(n%q==0) return 0; return 1;}
+static uint64_t spf64(uint64_t n){ if(n<=N) return spf[n]; for(uint64_t q=2;q*q<=n;q++) if(n%q==0) return q; return n;}
+int main(int argc,char**argv){
+  uint64_t X=strtoull(argv[1],0,10); double C=atof(argv[2]), alpha=atof(argv[3]); int h=atoi(argv[4]);
+  N=4*X+100; spf=calloc(N+1,4);
+  for(uint64_t i=2;i<=N;i++) if(!spf[i]){ for(uint64_t k=i;k<=N;k+=i) if(!spf[k]) spf[k]=i; }
+  uint64_t np=0, hit=0;
+  for(uint64_t p=X+1;p<=2*X;p++){ if(spf[p]!=p) continue; np++;
+    double L=log((double)p); uint64_t J=(uint64_t)floor(p/(C*pow(L,alpha))); if(J<1) J=1;
+    uint64_t vmax=2*p/J+2; int found=0;
+    for(uint64_t v=1; v<=vmax && !found; v++){
+      uint64_t m=p+v; // enumerate divisors b of m
+      uint64_t pr[64]; int ex[64]; int k=0; uint64_t t=m;
+      while(t>1){ uint64_t q=spf64(t); int e=0; while(t%q==0){t/=q;e++;} pr[k]=q; ex[k]=e; k++; }
+      int idx[64]={0};
+      while(1){ uint64_t b=1; for(int i=0;i<k;i++) for(int e=0;e<idx[i];e++) b*=pr[i];
+        if((b+1)%(h*v)==0){ uint64_t j=(b+1)/(h*v); if(j>=1 && j<=J){ uint64_t u=m/b; uint64_t d=h*j*u-1;
+            if(d>1 && 2*spf64(d)>J){ found=1; break; } } }
+        int i=0; while(i<k){ idx[i]++; if(idx[i]<=ex[i]) break; idx[i]=0; i++; } if(i==k) break; }
+    }
+    if(found) hit++;
+  }
+  printf("X=%llu C=%g alpha=%g h=%d primes=%llu with_window_denominator=%llu frac=%.4f\n",(unsigned long long)X,C,alpha,h,(unsigned long long)np,(unsigned long long)hit,(double)hit/np);
+  return 0;
+}
+```
