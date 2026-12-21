@@ -4,7 +4,7 @@ Reviewer: RCAT4 (Claude Opus, cross-lab; author lane CAT4 = GPT Astra). Branch `
 Author branch `side-agent/z117-cat4`, worktree `erdos-straus-claude-agent-worktree-0025`. Base `69ca37b9c`.
 Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done}`, commits on the author branch).
 
-## 0. Verdict summary (per pin)
+## 0. Verdict summary (per pin; table times are approximate, ±10 min — exact UTC stamps are in `D/CAT4.review`)
 | time (UTC) | author SHA | object | verdict |
 |---|---|---|---|
 | 2026-12-21 19:32 | 69ca37b9c (base) | no author output yet | — |
