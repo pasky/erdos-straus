@@ -1,15 +1,16 @@
 ## §0
 
-Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice (rel. (V), Lean-checked 383, unrefereed; statement-to-paper match unaudited here).
+Result: **Actual near-supply (§15):** for every fixed prime `p≡1 (8)` and every fixed `δ<1` there are growing mixed pentagons with a unique slot divisible by four but not eight, negative sign, and ratio contact `O(Q^(−δ))` at the phases of §14, except that `t=Q−1` does not have small radical. The same relaxed power/phase test for h=8 has rows at **both actual failures** 131,241. No transfer from this supply; **not ES**.
+Result 1: At a prime failure **every** sequence of p-primitive solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in the chart (§3, no Vojta). The same test applies to a numerator-one mixed pentagon using a 4-specific character.
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
 Result 6: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs.
-Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13 ACCEPT.
-Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V). For (V) the statement-to-paper match is unaudited here.
+Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13 and R9 on 3934a7a6e §14 ACCEPT.
+Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
 # VOJTAINV — inverse lines and reverse approximation
@@ -698,4 +699,67 @@ For `ε=1` we have `hEFB≡1` by `EB hF=1+LD` and the norms just proved. Thus E,
 
 In both cases k also converges by (26); the identities give positive ordinary denominators by (3), and any four-slot survives at the prime 2. ∎
 
-**Controls and gap.** The F1–F4 domains are as in §9; no square or composite specialization, no assertion confined to a restricted line, and h=8 would require the same contact hypothesis at a failure, impossible by this result. This proves payment for negative mixed rows with power contact, not their existence. Replay is by the displayed identities only.
+**Controls and gap.** The F1–F4 domains are as in §9; no square or composite specialization, no assertion confined to a restricted line, and h=8 would require the same contact hypothesis at a failure, impossible by this result. This proves payment for negative mixed rows with power contact, not their existence with (22). Replay is by the displayed identities only.
+
+## 15. Supplying the signed contact — but at a radical cost
+
+**Near-supply theorem (PROVED rel. Dirichlet, CRT, Hensel).** Fix any positive r, set `s=2r+1`, `ε=0`, and write `η=1−1/(2s)`. There are rows of (26), `F=1`, at **every** fixed `p≡1 (8)` prime with `h=1`, such that all five slots tend to infinity,
+
+    (A,B,D,E,J) ≡ (7,4,3,1,6) mod 8,          (AB/p)=−1,
+    R−p ∼ p b/D² = Q^(−η+o(1)),               H=log Q.                            (29)
+
+Here b is a positive construction parameter. These give exactly the B slot for four and none for eight. Both exponent phases and the profinite limit of t in (22) hold, with `ord_p(t) log p∼H/(2s)`. **The one condition not met is `log rad t=o(H)`.** Indeed we show below, rel. (V),
+
+    log rad t ∼ η H,       log rad Q ∼ H.                                        (30)
+
+**Control.** At both failures `(h,p)=(8,131),(8,241)` there are actual h=8 rows of (26) with the same parameters, phases, costs and rate, now `R−hp∼hp b/D²`. Thus in either problem any prescribed `0<δ<1` in the Q-scale can be reached by choosing r **fixed first**. This is rate `δ/(r+s)` in P, not a rate uniform in growing r. The h=8 examples refute dropping the radical condition in the general §14 transfer, not the four-only slot statement in isolation. Here r and s need not both be even: the sign and slot in (29) are checked directly.
+
+### 15.1 The parameters
+
+Choose growing primes E and u and a still larger positive integer b as below. Use
+
+    D=(hp b^s+E^(s−1))/u,     Q=(D²+b)/E,      t=Q−1,
+    B=(1+D Q^r)/(hE),         A=(p Q^s+B)/D,   k=A+Q^r B,     J=hEA−Q^r.          (31)
+
+We impose `E∤D`, `p∤D`. Then the divisibility underlying A comes from the **same** D that controls the leading term: `D|hp E Q^s+1` by reducing `E Q≡b mod D` and using `D|hp b^s+E^(s−1)`. With integral B and `(D,hE)=1` this gives integral A. The identities of (26) follow by multiplication. Moreover
+
+    R = hp (1+b/D²)/(1+1/(D Q^r)) + 1/(D Q^r).                                 (32)
+
+This cancellation is why E can vary while the target remains fixed.
+
+### 15.2 Arranging all fixed phases
+
+Use an outer index i tending to infinity. Take `j=1+i!`, and as an odd modulus M take the part of `i!` prime to `2p`, with i sufficiently large that every odd prime of s other than p is included. Take E a prime beyond `p+s+i`, `E≡1 mod i!`. Specify the following residues for u and b, using `u D=hp b^s+E^(s−1)`:
+
+* Modulo M take `b=0, D=−1`, so `u≡−1`, `Q≡1`.
+* Modulo `2^(j+1)` take D equal to 3 in the signed case, `−1` for h=8; take `b=E(1+2^j)−D²`. This sets u to an odd residue and gives `ord₂ t=j`.
+* Modulo `E²` take `D=−1, b=E−1`. This gives u a unit residue, Q integral with `Q≡1 mod E`, and `E|1+D Q^r`.
+* Modulo p choose D to be a nonsquare `d₀≠0,±1`, and take `u≡E^(s−1)/d₀`. For both controls such a choice exists too. Here `u≢1 mod p` for i large. Set `b≡E−d₀² mod p`, so `Q≡1 mod p` initially.
+
+The prescribed u is a unit class. Choose a sufficiently large prime u in it by Dirichlet, with `log E=o(log u)`. Then `(s,u−1)=1` since s is odd and the primes of s were treated above. Thus choose b modulo u with `hp b^s≡−E^(s−1)`; this forces integral D. To prescribe `ord_p t=N` lift the b residue at p for the polynomial
+
+    G(b)=(hp b^s+E^(s−1))² + (b−E)u² = E u² t.
+
+Its derivative is `u² mod p`. Lift the root modulo `p^(N+1)` then add `p^N`. Take N a multiple of `i!` so large that `log(u E M)+j=o(N)` along the sequence. Use CRT with all prescribed b residues and choose b between the total modulus and twice it. In particular
+
+    log b∼N log p,      log D∼s log b,       H∼2s log b.
+
+This proves the phases and the rate by (32). All uses of o-notation in the choices can for instance be implemented with a factor i of separation.
+
+For coprimality, `(D,E)=1` and `(D,b)=1` imply `(D,Q)=1`. Also `hE B=1+D Q^r` makes B a Q-unit, and E is one by construction. Modulo p, `hE B≡1+d₀`, `A≡B/d₀`, so A,B,k are p-units. Modulo Q, `A D≡B`, hence A and k too are units. Since `(B,pQ)=1`, `AD=pQ^s+B` gives `(A,B)=1`. Divisibility for B by the required h follows from the dyadic choice in the h=8 case. In the signed case compute the residues directly in (31) since Q and E are `1 mod 8`; the sign follows from `A D≡B mod p`. All five slots grow by the displayed sizes and `BJ=P+A`. This completes the unconditional construction. ∎
+
+### 15.3 Why the shift does not have small radical (PROVED rel. (V))
+
+In addition to G take `G₊=G+E u²`, so `G₊(b)=E u² Q`. Over `ℚ(E,u)` these degree-2s polynomials in b have simple disjoint roots. Indeed over `ℚ(E)[b]` each as a polynomial in u is primitive (the constant `hp b^s+E^(s−1)` squared is coprime to b and to `b−E` respectively) and has nonzero discriminant. Thus there are no repeated factors, also when read in b, and the difference separates the roots.
+
+Use the fixed threefold of parameters `(E,u,b)` with boundary the two root divisors and `b=∞`, resolving to SNC. The sequence escapes each fixed proper subset by successive root bounds since `log E=o(log u)` and `log u=o(log b)`. On the generic b-line the log canonical degree is `4s−1`. Thus the log canonical height is at least `(4s−1) log b−o(H)`: the class of this degree on the line is pulled back from `b=∞` up to a principal divisor, and vertical corrections are bounded by pullbacks from the small base `(E,u)` as in §12.1. The count is at most `log rad(tQ)+o(H)` since E and u are small. By (V) we get `log rad(tQ)≥(4s−1) log b−o(H)`. But `ord_p t=N` alone gives `log rad t≤H−N log p+O(1)`. Together with `log rad Q≤H` this proves both asymptotics in (30). ∎
+
+**Replay (EVIDENCE, Python integers + SymPy prime tests).**
+
+```sh
+ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_near.py
+```
+
+Eight finite examples, `p=17,3361` at h=1 and both F2 controls, `s=3,9`, `N=24,120`, `j=3,7`, `105|t`. Checks include the exact fractions and lcm, coprimalities, sign and five residues in the signed case, and (32). Observed `−log(R−hp)/log Q` for s=9 between 0.9437 and 0.9448. The replay does not test (30) or any infinitary theorem. No square/composite input or restricted-family payment is asserted; in particular 3361 is a test of the auxiliary construction, not a new restricted witness.
+
+**Remaining gap.** The contact and the relevant mod-four slot are simultaneous here, unlike the controls in §8. What fails is a different condition: (30) puts the radical of the additive shift itself precisely on the scale of the real gain. A source at genuinely small radical, or a method distinguishing four at this cost, is missing.
