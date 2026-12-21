@@ -4,7 +4,7 @@
 
 Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); §13 review pending.
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level.
 Triage: METHOD-CX (§§2,4,6,10–13; infinite family §§11–13), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
@@ -531,7 +531,7 @@ The first implies $n^2\mid16q$, $n=2$ or 4, and odd $k$ forces $n=4,k=9q$. The s
 
 ## 13. The trap persists under a growing allowance
 
-**Theorem (PROVED rel. §11 inputs and Brun–Titchmarsh; cross-review pending).** In §11 one can arrange that even if one permits **all** costs $0\le e\le E=\lceil(\log(2X))^{1/100}\rceil$, at arbitrary depths, the launch component contains just
+**Theorem (PROVED rel. §11 inputs and Brun–Titchmarsh).** In §11 one can arrange that even if one permits **all** costs $0\le e\le E=\lceil(\log(2X))^{1/100}\rceil$, at arbitrary depths, the launch component contains just
 $$
  \mathrm{II},\qquad t\in\{q,z\},\qquad G=1,\qquad u=2,\quad v=(p-h t)/8,\qquad h=4e-1,\quad 1\le e\le E\text{ odd}.
 $$
@@ -550,7 +550,7 @@ $$
  \sum_{2<r\le2\sqrt X,\ r\equiv\pm2\ (q)}\frac{B(r)\lambda^{\omega_0(r)}}r
  \le q^{-.99} L^{.99\lambda+.01+o(1)}.
 $$
-Indeed if $Q\mid r$ first remove **one** $Q$, paying its factor in $B(r)$ by $1/Q$; $q$ never divides $r$. In either case the remaining argument is $\ge q^{.98}$ in a prescribed class. The harmonic sum in that class with weight $\lambda^{\omega_0}$ alone is $\le q^{-1}L^{\lambda+o(1)}$ as in §4: below $q^3$ use $O(q^{-.98}+q^{-1}\log q)$, above use the band with cutoff $\min(R_0,Y^{1/J^2})$ on the dyadic block of scale $Y$, omitting $Q$. The unrestricted harmonic sum of $C_0^{100\omega((r,F))}$ is $\le L^{1+o(1)}$ by Euler products. Hölder gives the display. The extra cost relative to §11.2 is $L^{.013+o(1)}$, still leaving a saving after summing over $E$. Cost one was already treated using $V$.
+Indeed if $Q\mid r$ first remove **one** $Q$, paying its factor in $B(r)$ by $1/Q$; $q$ never divides $r$. In either case the remaining argument is $\ge q^{.98}$ in a prescribed class. The harmonic sum in that class with weight $\lambda^{\omega_0}$ alone is $\le q^{-1}L^{\lambda+o(1)}$ as in §4: below $q^3$ use $O(q^{-.98}+q^{-1}\log q)$, above use the band with cutoff $\min(R_0,Y^{1/J^2})$ on the dyadic block of scale $Y$, omitting $Q$. The unrestricted harmonic sum of $C_0^{100\omega((r,F))}$ is $\le L^{1+o(1)}$ by Euler products. Hölder gives the display. The extra cost relative to §11.2 is $L^{.013+o(1)}$, still leaving a saving after summing over $E$: the exponent in this low-tail term is $2\lambda-2-1.4\log\lambda+.013+.01+o(1)=-.07765\ldots+o(1)$. Cost one was already treated using $V$.
 
 **Secondary II at $q$.** For $e>0$ write $Gu^2=4+nq$. If $n=0$, $G=1,u=2$ as required. Otherwise the identity of §11.2 gives $w=u-4nj\ge1$ and
 $$
