@@ -2,7 +2,18 @@
 
 Reviewer: RHPARITY (Claude Opus). Author: HPARITY (GPT Astra), branch `side-agent/z116-hparity`
 (worktree `erdos-straus-claude-agent-worktree-0021`). Live critiques: `.pi/side-agents/campaign-z116/HPARITY.review`.
-Status: IN PROGRESS.
+Status: **FINAL** (author `.done` 17:30 UTC). Final author SHA `dc676a666d648b13f10013e1532f7e59ac3e5b0e`; all seven lane replays
+(`scripts/z116_hparity_{real,rect,flips,effective,cycles,pell,words}.py | diff`) re-run by the reviewer at that SHA: identical.
+`git diff --check 99d80fbd4..dc676a666` clean; only lane files touched (notes/z116/HPARITY.md, scripts/z116_hparity_*, data/z116/hparity/).
+
+**Final verdict at `dc676a666`: ACCEPT** (all review fixes R2–R35 incorporated; none outstanding).
+No ES proof, disproof, reduction or CLAIM; none warranted; no `D/CLAIMED-RHPARITY`. Labels and scopes in the note's §0 are
+accurate: PROVED (§3 computer-assisted, one SymPy engine + reviewer BFS corroboration; §5, §6, §7 Thm 11 elementary;
+Cor 10 rel. Dirichlet), CONDITIONAL on Dickson/Schinzel H for the infinitude/sharpness statements, CERTIFIED for the
+six-prime word statement and finite barren examples. Triage METHOD-CX (§§1–2,4) / BARRIER-SCOPED (§§3,5–7); STATUS delta
+none is right. Reviewer suggestion for export: one FRONTIER §6 line merging §3 into the EGYPT_DESCENT flip-descent dead end
+("canonical 2-flip component is the 20-node barren one iff 2m+1,4m+1,6m+1 prime; infinitely many CONDITIONAL on Dickson"),
+and one line recording that the h⁺(p) carrier reduces to the principal reduction path (§5 + R18).
 
 ## 0. Pins reviewed
 | pin (full SHA) | content | verdict |
@@ -23,6 +34,7 @@ Status: IN PROGRESS.
 | 65e243ec3167e179ac202b9be1fe45eb827e95e7 | §7 addendum: explicit unit-trivial words α^(m+1)β^(m+2) at p=(6A+1)²−8, A=(2^m+1)/3 (41, 353, 4481) | ACCEPT (p=41 verified by hand) |
 | 0e3a1ade8ed2769a4a98366e1a1cbafd375a7a15 | editorial: review coverage, Theorem 11 wording (diagonal quotient excluded) | ACCEPT |
 | 33a46f94be430be4b68dc412912e76358b13a788 | §7 mixed-state length bound (4p/3+2)^L > U^e (≥64/68 letters at 28921/51913; 127/136 for norm +1) | ACCEPT (bound and numbers independently recomputed) |
+| dc676a666d648b13f10013e1532f7e59ac3e5b0e (FINAL) | review-coverage line only | ACCEPT (final; all seven replays identical) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -88,3 +100,14 @@ Status: IN PROGRESS.
   infinitude CONDITIONAL on Dickson) — the most quotable output; §2 Thm 2 (χ law on rectangles); §5 Thm 4/Cor 5.
 * R31–R33: square-slack chamber pre-check (per-k sets odd only via trivial point; union over k even at p≡1 (8); selected
   source k=p−2); §7 audit with own identity check (`sq7.py`) and ES→mark decoder check (`sq7m.py`) — ACCEPT.
+
+## 4. Leads inventory (author `.leads`, confirmed against the note)
+* KEEP (pinned): §2 rectangle χ-law; §3 prime-quartet theorem; §5 Thm 4/Cor 5; §6 conductor/primitivity/odd-order results;
+  §7 square-slack chamber + Thm 11 + mixed-state length bound; effective symbolic saturation trick (§3).
+* RETIRED (with falsifiers reproduced by the reviewer): real-label transfer (241, Prop 1); rank-one rotations / direction
+  moves (73 five-node); least-NR run cycles (380881); (I,H) reflected tie matching (36793); principal real cycle arms
+  (8761, 14401; §5); terminal-corner parity (193); crude (A,w)/(A,r)/Δ turns (2521, 3361; scratch, not replayed).
+* Unpinned material recorded here only: the 15:11–16:57 UTC `.live` sketches (cubic slack s∈{0,1} at 193; {p=qk−ut} odd set;
+  real-form signed chamber with H=w²) — superseded by §§6–7 or retired; nothing of value lost.
+* Open (author's own statement, agreed): a second pairing crossing the valuation/level obstruction that forces a 4-specific
+  mark; signed cross-state rational cancellations; non-unit valuation-changing moves; unrestricted conductors/classes.
