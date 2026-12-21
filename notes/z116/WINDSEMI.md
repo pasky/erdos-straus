@@ -3,10 +3,10 @@
 ## 0. Status
 
 Result: At every prime p≡1 (4) the paired-positive based cone has an odd winding ≪p^(1/11), via a cut-by-cut argument with trimmed primal heights and a pressure estimate (§19); §§11–18 concern separate exact Hardy exits.
-Label: PROVED (relative in §19 to EISEN §§5–6,8,10–12 and MINWIND §8, including congruence expansion, and a finite integer check in §19.6; elsewhere to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
+Label: PROVED (relative in §19 to EISEN §§5–6,8,10–12 and MINWIND §8, including congruence expansion, and a finite integer check in §19.6; elsewhere to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §§15,20 use the least nonresidue bound, §20 also §14 and Dirichlet); EVIDENCE (examples).
 Scope: §19 concerns a relaxation, odd winding, NOT winding one. §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; #30 accepted §18. §§19.1–5 cross-lab by reading, RWINDSEMI #34/#36/#37 ACCEPT (fixes applied); no machine check of the geometric argument. §19.6 RWINDSEMI #39 ACCEPT at `fae8c1ca3`, exact replay plus independent numerical tangent check, #40 accepted the §19.2 fan clarification. §19.7 RWINDSEMI #41 ACCEPT by reading at `1e053fad7`.
-Triage: RECORD (§19, repository comparison, no external priority claim); BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–18; structural results in §§11–18)
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; #30 accepted §18. §§19.1–5 cross-lab by reading, RWINDSEMI #34/#36/#37 ACCEPT (fixes applied); no machine check of the geometric argument. §19.6 RWINDSEMI #39 ACCEPT at `fae8c1ca3`, exact replay plus independent numerical tangent check, #40 accepted the §19.2 fan clarification. §19.7 RWINDSEMI #41 ACCEPT by reading at `1e053fad7`. §20 pending.
+Triage: RECORD (§19, repository comparison, no external priority claim); BARRIER-SCOPED (§§8–10); NULL for ES forcing (§§1–7,11–18,20; §20 forces and tests an ordered signed Hardy spectrum, not a payment)
 STATUS delta: proposed §1B if promoted: For primes p≡1 (4), minimum odd θ winding in the actual based paired-positive cone ≪p^(1/11) (z116 WINDSEMI §19, rel. EISEN, MINWIND and their inputs including Bourgain–Gamburd, finite pressure test; ineffective, geometry reviewed by reading, pressure replayed); not winding one. Supersedes the exponent 1/5 in MINWIND §8.
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -760,3 +760,67 @@ On an integer distance cut `{distance≤j}` with `0≤j<distance(sink)`, no used
 **Separating the beginnings.** In EISEN §11 Step 3's coordinate `−1/(pz)` the forward construction follows the vertical towards `−x` for a bounded-digit limit point x down to height at most `2H/p`, for a fixed H from MINWIND §8.2. The ensuing bounded shift crosses no g side. The selected x's have spacing `≫1/p` and are uniformly badly approximable. In the negative g itinerary take a slit incident to a convergent of denominator `Q≍η√p`, `Q≤η√p`, for a sufficiently small fixed η: these slits occur by EISEN §11 and successive denominators have bounded ratios. It separates the starting quadrangle from `−x`. Its other endpoint has denominator `Q′≍Q`: the Farey width `1/(QQ′)` bounds both distances to `−x`, which are at least `c/Q²,c/Q′²` respectively. The slit is crossed at geometric height at least `c/(QQ′)>2H/p` by the semicircle formula and choice of η. Thus each completed path has a g prefix specifying a slit interval of width `O(1/p)` containing `−x`. These are prefixes in the free group, since all g letters have the same sign; read individual letters, not maximal syllables. Comparable prefixes have nested intervals by the quadrangle tree. Thinning by a fixed factor gives pairwise incomparable prefixes, hence prefix-free full g words. Products have no cancellation there, so they freely generate. Pigeonhole among the `O(p^(1/11))` values of the odd winding to obtain the common-winding assertion. ∎
 
 **Scope and screens.** The argument uses the connected signed cover and prime-level expansion and charts, not just gcd of the period semigroup. At squares the odd-winding premise fails, at 4545 the prime-level comparisons are not asserted and even odd winding 3 does not pay, and nothing controls the additional numerator-8 parity at 241 or covers 131 by these hypotheses. There is no restriction to (★) or any proper family of Type II; nor does this size estimate force winding one, even asymptotically. The only new computational input is the two tangent sums in §19.6.
+
+## 20. Forcing the largest signed Hardy values, and testing their dual peaks
+
+**Result (PROVED relative to §14, Burgess–Vinogradov, Dirichlet).** Fix a large prime `p≡1 (8)` and write q for its least quadratic nonresidue. Among `1≤y<p` of negative character, `H_p(y)` attains its maximum **precisely** at `(p+q)/2` and its partner under `y↦(4y)⁻¹ mod p`. At either maximum, a coupled score above 9/16 as specified below suffices for ES. In fact one can force and order whole layers of large values through height `q²`. But for any fixed `0<ε<1` there are arbitrarily large q with infinitely many such primes p at which **all** the negative layers through `q^(2−ε)` miss this score threshold. The failure is for the dual score at the top of the spectrum, not for general ES or all peaks. This section does not depend on §19.
+
+### 20.1. The transfer and the two parities
+
+Use `x=(4y)⁻¹ mod p` in `[1,p)`, `h=(4xy−1)/p`, `H=H_p(y)=H_p(x)`, `j=J_y(p), k=J_x(p)`. Require both factors below positive and test
+
+    4 [h(j+1)−y] [h(k+H+2)−x] / (h+1)³ > 9/16.                       (35)
+
+**Exactly** the following two kinds of peaks pass; the score is then one. Parameters are positive integers.
+
+* Even: `h=4uv−1, y=hw−u, x=ht−v`. This is K4, `p=4ty−4vw+1` in the order `(t,u,v,w)` of §18 and `H=−1`. Payment is not automatic here.
+* Odd: `h=4ab−1, 2y=hm−a, x=ht−2b`, a and m odd. Then
+
+      H=2b−1,  j=(m+a−2)/2,  k=t−1,
+      s=2at−1,      p=s(4bm−1)−2mt,      2mx=p+s,   2sy=ap+m.        (36)
+
+  Thus χ(y) is negative exactly for b even by (5). In that case `2t|b` pays (★) with outer arguments `s,2mt`, multiplier `b/(2t)`; in particular this works for `k=0`. Also `j=0` gives `m=a=1` and `p+1=(4t−2)(2b−1)`, paying (★) on `1,4t−2` with multiplier `b/2`. Even t always gives K4 by halving t, using `(t/2,a,b,m)`; with `m=1` this pays II on `1,2y` with `c=a,D=t/2` by (29).
+
+**Proof.** The two brackets doubled are the two path outputs (19) with modulus h and first label `z=−2y mod h` (least positive); `z′=−2x mod h` is its inverse. This is purely the path calculation, without requiring that the input `2y` be a prime. Put `z=fh−2y, z′=gh−2x` and `G(d)=∑_{i=1}^{d−1}(−1)^⌊hi/d⌋`. Since the reversed bridge `W_y` of §7 has first column `(−h,2y)` and the same α and Ω, (5) gives `J_y(−h)=j`. Thus `G(2y)=2j−1` by reflection, using `h≡3 (4)`. Also `G(z)+G(2y)=f−2`: count the terms separately at each floor `l=0,…,h−1`. Before weighting, the two counts add to f in the interior, `f−1` at each end, by complementarity of the nonintegral cut points. So the first counter `1−G(z)` is `2j+2−f`.
+
+For the second use the path matrix
+
+    [[z,(zz′−1)/h],[h,z′]] = R^f W_yᵀ [[0,1],[−1,0]] R^g.
+
+Here R is the unit upper shear of §13. By (5), `Φ(W_y)=2H−3+2j+2k`, and transpose negates Φ on Γ(2) (it exchanges the letters with sign change; use (5) and §7 for Ω here). The product law gives Φ of the displayed matrix `f+g−Φ(W_y)−3`; the two counters sum to 6 minus this value by §14. This proves the transfer.
+
+By the gap (18), (35) is equivalent to `2z|h+1`. If `z=2u`, write `h+1=4uv`, giving the first case by the two residues; the actual word is `B^(−t) A^(−u) B^(−v) A^(−w)` by multiplication, giving `H=−1` by §18's sign rule (or (5)). Otherwise write `z=a`, `h+1=4ab`; then `2x≡−4b mod h`, giving the second case. The unwrapped peak outputs are `a(h+1),4b(h+1)` by §14, also when a is one. Now `2H=K(2y,h)` by reversal and K reciprocity. As m is odd this is `∑_{i=1}^{h−1}(−1)^⌊ai/h⌋=4b−2`: there are `4b` terms per floor with one deleted from each end. Substitution gives (36). Conversely the displayed shapes give the stated z and hence (35).
+
+### 20.2. Ordered supply
+
+Let `d=2y−p`. In the lattice `R≡dn mod 2p` consider odd pairs `(n,R)` with `|n|,|R|<p`. If any have `|nR|<√p`, all those pairs are on one line: their determinants are multiples of `2p` of magnitude `<2p`. The primitive representative `(N,D)` with N positive still belongs to the lattice, since the common divisor removed is prime to `2p`. Write `r=|ND|`. Uniformly,
+
+    2H−2 = p/(ND) + O(r log²p)             if this line exists,
+         = O(√p log²p)                      otherwise.               (37)
+
+Indeed `2H−2=∑_{i=1}^{p−1}(−1)^⌊di/p⌋` by (5) and K reciprocity. On `ℤ/(2p)` take the sign function equal to +1 on `1,…,p−1`, −1 on their negatives, zero elsewhere. Its unnormalized Fourier transform with negative exponential vanishes at even frequencies and is `−2i cot(πn/(2p))` at odd ones by geometric summation. The sum is half the correlation with its d-dilate, hence
+
+    2H−2 = (1/p) ∑ cot(πn/(2p)) cot(πR/(2p))
+
+on the indicated odd pairs (the omitted boundary frequency contributes zero). On the line, sum over both signs of odd multiples of `(N,D)`. Replacing cotangents by their pole terms costs `O(1)` in total by `cot z=1/z+O(|z|)` on this range: per multiple the cost is `O((N/|D|+|D|/N)/p)` and there are `O(p/max(N,|D|))` of them. Extending the resulting inverse-square sum to infinity costs `O(1)` more, giving `p/(ND)`.
+
+Off the line, `|nR|≥p/r`, since `2p≤N|R|+|D||n|≤2r|nR|`. In a dyadic box of absolute coordinates of scales U,V containing two independent points, the number of points is `O(UV/p)`: choose two independent lattice points in the box and tile by their parallelogram, separately on each coset of the generated sublattice. The tiles at points counted lie in an enlarged box of area `O(UV)`, and their area divided by the number of cosets is `2p`. Thus such a box contributes `O(1)` by the pole bound. In a collinear box off the line, summing over multiples costs `O(r)` since the primitive odd pair also lies off the line (meaning off the distinguished line). With no distinguished line use `√p` instead. This proves (37).
+
+For any fixed `0<η<1/3` put `L=p^(1/3−η)`. Every positive odd `r≤L` supplies all its primitive ordered splits `ND=r` with positive factors via `y=D/(2N) mod p`; there are no collisions by the determinant test. The sign is `χ(r)` since 2 is a square. These are the **top** layers, strictly decreasing between different r (not asserting an internal order at equal r). Indeed adjacent main terms differ by `≫p/L²≫L log²p` up to `2L`. All larger products, negative products and the no-line case are below the last layer by (37), since `√p log²p=o(p/L)`. Taking e.g. `η=1/100` includes `q²` by Burgess–Vinogradov. The first negative r is the prime q; its two values are equal by §7, proving the maximum assertion.
+
+### 20.3. Can the forced top pay?
+
+On these layers (35) can only use (36), since H tends to positive infinity. Moreover **`sm=r`**: (36) gives `p/(sm)=4b−1/m−2t/s=2H−2+O(1)` as `t≤s`. Thus `sm∼r` and `|sm−r|≪r³ log²p/p=o(1)` by (37). In particular at the negative maximum either `s=1` (so `t=1` and the (★) exit applies) or `m=1, s=q`. In the latter case `ap≡−1 mod q` and the odd a divides `q+1`, so `(a/q)=1` by quadratic reciprocity. Hence `q≡3 mod 4` by `χ(q)=−1`. Therefore t is even, giving the II exit of §20.1. No need to assume payment from arbitrary K4.
+
+**Failure even with many further ordered trials.** Fix any sufficiently large odd prime q and `B=⌈q^(1−ε)⌉`. Require p to be 1 mod 8 and 1 at each odd prime up to `qB` except q, with p a nonresidue at q. Every negative height `r≤qB` is then a multiple of q. Exclude (36) for every `sm≤qB` divisible by q. If `q|m` just avoid `p≡−s mod q` for `s≤B`. If `q|s`, write `s=qv`; avoid `ap≡−m mod q` for `m≤B/v` and each `a|qv+1`. This removes at most
+
+    B + ∑_{v≤B} (B/v) τ(qv+1) = O(B q^o(1)) = o(q)
+
+classes by the elementary divisor bound. Thus a nonresidue remains; use CRT and Dirichlet, taking p arbitrarily large for each q. This proves the failure assertion, even though e.g. all odd multiples of q up to this cutoff have negative sign.
+
+**Scope and screens (EVIDENCE for the numerical checks).** The sign requirement already excludes odd squares. Without it (35) is automatic at `y=1` even there (`a=b=m=1`). At 241 the maximizing pair `124,155` misses; at 131 the hypotheses fail. Nothing supplies the extra parity for numerator 8. At 105 the analogous composite prediction even of the maximizers fails; at 4545 it holds but both miss (35). The `s=1` exit alone necessarily misses all 14 (★) zeros; at 3361 there are ten negative peaks but neither maximizer is one. Among primes `p≡1 (8)` below 1000 only 17 and 73 have extra maximizers (single engine; RWINDSEMI #43 independently reports the same exceptions below 6000). The remaining selection problem is to leave the high-H layers or bring in additional information about the moving factorizations. No conclusion that (35) ever passes at a negative maximizer for an arbitrary prime.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_spectrum.py | diff -u data/z116/windsemi/spectrum.txt -
+```
