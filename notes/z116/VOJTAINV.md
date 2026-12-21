@@ -8,10 +8,11 @@ Result 4: **Moving denominators (§9):** positive rational triples for `h/p` wit
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
 Result 6: **Full shifted-chart rigidity (§17; another negative for this flip):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
 Result 7: **Quadratic sharpening (§§18–19):** in either chart at `P^(−1+o(1))` contact with a split target satisfying the local checks of §19, any fixed power saving in the squarefree discriminant cost forces an exact row. II also has a quantitative small-power lag bound. I has a genuine exceptional family if the coprimality check is omitted.
-Result 8: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–19 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
+Result 8: **No discriminant test (§20):** on low-radical denominators P with one new prime to exponent one, `z≠c` forces `log⁺(1/|z−c|)≤log rad(kW)+o(log P)` in both charts, for fixed positive algebraic c. Hence an ordinary test using just `k,W` and one radical; in II a small enough additive lag relative to k alone suffices.
+Result 9: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–20 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 and R13 on 48417ee10 §18 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 R13 on 48417ee10 §18 and R14 on ceb845cc9 §19 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -1019,3 +1020,58 @@ PY
 ```
 
 As elsewhere, no statement here supplies a restricted family or a positive square/composite-base lift. The two F2 controls of §18.4 concern **slower** approach. The main cost in (37) is now the joint inverse-P approximation and power saving, not exact squareness as a premise.
+
+## 20. A gap using only the radical of kW
+
+The cost need not involve the discriminant at all if we can vary the denominator. The key is one new prime, which may be logarithmically negligible.
+
+**Approximation theorem (PROVED rel. rational (V)).** Let P tend to infinity through positive integers with `log rad P=o(H)`, `H=log P`. Suppose there is a prime `q=q(P)→∞` with `q∥P`. Use any positive integers `k,W` with `gcd(kW,P)=1`, and set
+
+    z=k²W/N,      I: N=1+P k,          II: N=P+k.
+
+For **any fixed positive real algebraic c** on every sequence with `z≠c`,
+
+    log⁺(1/|z−c|) ≤ log rad(kW) + o(H).                                         (39)
+
+No primality of a target p, numerator restriction, or splitting condition is used. In particular with z close to c in II,
+
+    |kW−c(P/k+1)| ≥ (kW/rad(kW)) P^(−o(1))    unless z=c.                        (40)
+
+**Ordinary consequence.** Fix `p≡1 (4)` prime, `h=4,8`. Take `P=pU` as above with `U→1` profinitely. Such U exist: take a prime `q→1` profinitely by Dirichlet, then a different larger prime l and set `U=q l^(i!)` with index i increasing. Require `h|W`, `h|N`, fixed rational `c>4` split as in §7 and, at some fixed `δ>0`,
+
+    |z−c| ≤ P^(−δ) / rad(kW).
+
+Then `E(h,p)` follows, in the indicated chart. In II even `|kW−c(P/k+1)|≤P^(−δ)` suffices by (40). Indeed exactness follows eventually, so `k²|num(c)` and the §18 specialization applies also in I. Conversely an ordinary solution gives the test along **any** such P by §7, since all fixed divisibilities hold eventually and all fixed label primes outside p eventually avoid U. No production of these two integers for an unknown prime is assumed. The second II criterion is a nearer-than-usual approximation by a multiple of k, not rounding a generic rational with spacing one.
+
+### 20.1 Proof
+
+Suppose (39) fails by a positive multiple of H. Use coordinates
+
+    I: u=P k, v=k²W,         II: u=P/k, v=kW,         z=v/(1+u).
+
+Since `z≍1`, k is `O(P)` in I and `O(√P)` in II. Thus `L=log u≫H`, `log v=L+O(1)`, and both coordinate heights are `O(H)`. On the product of projective lines take all four toric sides. The log canonical class is trivial and the count is at most
+
+    log rad(P k W) ≤ log rad(k W)+o(H) ≤ L+o(H).
+
+Blow up the corner `(∞,∞)` (no correction with reduced inverse boundary). At its open exceptional use coordinates `1/u,z−c`, with c giving a smooth point of one component, taking conjugates together. As in §18.1 blow up there and once more in the direction `z=c`. With `M=−log |z−c|` the real gain is at least `min(2L,M)−O(1)`, exceeding the count by `≫H`. By (V) we reach a fixed curve.
+
+On the smooth projective model of such a curve take the two **integers**
+
+    I: U₁=u, U₂=v,        II: U₁=uv, U₂=v.
+
+In either case `U₁/gcd(U₁,U₂)=P` by the coprimality hypotheses. Include just the poles of these functions and the zeros of `U₁/U₂` as reduced boundary. The count is `o(H)` by integrality and the displayed numerator identity. At least one zero lies away from the poles: otherwise at every good prime hitting this zero set one of the U's would fail integrality. The growing q rules that out. A pole also exists by unbounded height. As heights on the curve are comparable to H, (V) forces a rational line with one pole point and one other point, both rational, as in §9.2.
+
+Use a rational coordinate T with the latter point zero and the pole at infinity. Now `U₁,U₂` are polynomials in T, and the reduced polynomial numerator of `U₁/U₂` is a constant times `T^d` for fixed `d≥1` (a zero at infinity would make no difference). On the rows the denominator of T is bounded, by the root bound for any nonconstant U with integral values. The polynomial Bézout identity for the reduced fraction then yields `P=γ T^d` with γ fixed rational on a subsequence. Indeed after fixing the denominator of T, the remaining gcd divides a fixed integer. Since `ord_q P=1` at a growing prime, **d is one**.
+
+Consequently k and W are rational functions of P by the coordinate formulas, and polynomials by integral values at unbounded integer arguments. In II the bound on k forces k constant. In both charts `kW=αP+b` with fixed rational `α>0`, by `z→c`. Here `b≠0` by coprimality. Thus `log rad(kW)=H+o(H)` by abc on this linear relation and the small radical of P. But if `z≠c`, `|z−c|≍1/P`: in II substitute the constant k; in I `α=c` and `z−c=(k b−c)/(1+P k)`. This contradicts the assumed strict excess. ∎
+
+### 20.2 Two sharpness checks
+
+* **No strict excess (PROVED; radical cost rel. (V)).** At `h=8, (p,k)=(131,5),(241,7)` respectively, take the indicated `P=pU` and `W=8+9(P−p)/(2k²)`. These are eventually integral with both divisibilities and `(kW,P)=1` by phase (a prime dividing W and P divides `16k²−9p`, and W is a p-unit). With split target `9/2`, the lag is a nonzero constant. The contact height and `log rad(kW)` are both `H+o(H)`, even at these failures. Thus (39)'s scale cannot simply be admitted without a margin.
+* **No moving simple prime (PROVED by substitution, general approximation statement only).** Take `T=98·7^n`, n tending to infinity through multiples of 80, and in II
+
+      P=2T⁵,     k=10T²−10T+15,      W=9(T+2)/100,     c=9/2.
+
+  We have `T≡98 mod 200`, W is an odd integer and `(P,kW)=1` by checking 2,7. Yet `k²W−c(P+k)=9(5T/4−3)` gives contact height `(4/5+o(1))H` versus `log rad(kW)≤(3/5+o(1))H`. There is no growing prime of order one. This shows why the marker cannot simply be deleted from (39); it is **not** a counterexample for h=4 or 8.
+
+**Gap (Assessment).** The new criterion is again h-blind. It removes any need to estimate the discriminant of conjugate denominators in this regime but does not produce a strict-margin contact for four. F1, F3 and F4 are outside the ordinary consequence as in §9. The proof and both controls only require the displayed formulas.
