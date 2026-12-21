@@ -17,6 +17,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 20:50 | `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (pin 6) | R8 fixes; abc/Goldbach/Zaremba/Lonely Runner rows; §11.1 | **ACCEPT** |
 | 2026-12-21 21:05 | `8092a70c33ee61945ec0f5b528335466aaf63fe8` (pin 7) | §12 rational continuant decoders on prime-only inverse labels: ≤p^{1/3+ε} per fibre (rel. Bombieri–Pila), p^{ε} conditional on class-group 2-torsion | **ACCEPT-WITH-FIXES** (F10–F12, §9) |
 | 2026-12-21 21:15 | `9875de2ffc8c790d19807fb026965edda9832a76` (pin 8) | §13 genuine holomorphic integral-weight signed proxies cannot be >0 at all large p≡1 (840); final §11 rows; R10 fixes | **ACCEPT** (§10) |
+| 2026-12-21 21:12 | `4139c8f1db61c884202e2176ca032beeed2d3444` (**FINAL**) | §0 rewrite (Cat-4 NULL first, per-section labels and export triage); review log | **ACCEPT-WITH-SCOPE** (final; §11) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -118,3 +119,40 @@ Final §11 rows correctly formulated. R10 fixes applied.
 **Proposed export triage (reviewer):** WAVES NULL line for the Category-4 hunt; FRONTIER §4 item 1 updated by §7 and §13;
 FRONTIER §7 open-item list updated (mixed-ψ genus cone closed for e ≠ 0; half-integral pure cusp stays open); FRONTIER §6
 one-liners for §§3–4, §8, §9 (merge into item 9), §12 (merge with B3). No STATUS §1 delta.
+
+## 11. Final audit — author FINAL SHA `4139c8f1db61c884202e2176ca032beeed2d3444` (verdict ACCEPT-WITH-SCOPE)
+* Diff 9875de2ff..4139c8f1d: only §0 (Result/Label/Scope/Review/Triage and the per-section export list). The §0 now leads
+  with the Category-4 NULL (Assessment), gives per-section labels and inputs consistent with my pin audits, and proposes
+  FRONTIER merges by mechanism; `STATUS delta: none`. Agreed.
+* Final replays at the final SHA (scripts/data unchanged since pins 1 and 5): `z117_cat4_carry.c` (-Werror) diff vs
+  `data/z117/cat4/carry.txt` PASS; `z117_cat4_units.py` PASS (119/1679/2783 tests; 5569 | B_938). `git diff --check
+  69ca37b9c..4139c8f1d` PASS. Branch adds only `notes/z117/CAT4.md`, `scripts/z117_cat4_{carry.c,units.py}`,
+  `data/z117/cat4/carry.txt`; no master files touched.
+* `D/ISSUE-CAT4` (old-note typo, GEOMETRY_ES.md §4.2: `v_p(u_i) ≤ −1 ∀i` should read `≥ −1`): CONFIRMED by the example
+  4/5 = 1/2+1/4+1/20 ↦ u = (2/5, 4/5, 4) with valuations (−1, −1, 0); a dated `> **Erratum (z117):**` line at export.
+
+**Overall verdict on lane CAT4: ACCEPT-WITH-SCOPE.**
+* **Category-4 outcome: NULL (Assessment).** No implication "standard open conjecture ⟹ ES (or ES for large primes)" was
+  found or claimed. No CLAIMED file was warranted. The screening covered (with explicit formulations and kill reasons)
+  AAC, Vandiver, Stark/Brumer–Stark, Greenberg, class-group torsion, Cohen–Lenstra/Malle, Hooley/Ford Δ, Chowla least
+  prime, Artin, Erdős–Szemerédi, Cramér, Hardy–Littlewood/Bateman–Horn/Schinzel, Liouville-Chowla, GEH, pair correlation,
+  Lehmer, GGP/Waldspurger, Sato–Tate/QUE/subconvexity, Littlewood, McMullen, Furstenberg, Markoff, Hall/Szpiro/abc,
+  Schanuel/log-forms/Lehmer measure, BM/fibration/strong approximation/Campana–Darmon, binary Goldbach, Zaremba/
+  Bourgain–Kontorovich, Lonely Runner, zero-sum (Davenport/Gao/Reiher), PFR/Graham, Erdős–Turán, CHM/Coleman–Oort,
+  Poonen–Rains/Bloch–Kato, Grothendieck periods/DML/Morton–Silverman, plus the excluded-by-remit row.
+* **Scoped results accepted** (labels as in the author's §0): §§2–4 (inverse-carry moments and Theorem (4); METHOD-CX),
+  §7 (mixed-ψ higher-weight genus cone; BARRIER-SCOPED, closes the Z60_SIGNED §4.1 question for e ≠ 0), §8 (finite-order
+  Darmon approximation; METHOD-CX), §9 (marginal-quotient windows; rel. z111/z84 inputs not re-audited), §12 (thin-
+  semigroup decoder fibres; PROVED rel. Bombieri–Pila / CONDITIONAL on 2-torsion), §13 (genuine holomorphic
+  integral-weight signed proxies; BARRIER-SCOPED). Novelty of (4) and §12's unconditional bound unverified against the
+  Fermat-quotient / modular-hyperbola literature (flagged in the note).
+* **Refutation recorded by the reviewer** (CERTIFIED, `hzero.c`): the thin family H has prime zeros (13, 17, 29, 37, 53,
+  97, …, 409, 577, 5569, 9601, 23929, …) at which AAC holds, so no localization of the AAC moment onto H exists; the
+  author adopted this (note §1 F4 row, §6 W6).
+* **Leads inventory (all retired by the author, concurred):** W1 étale-BM (dup. BRAUER_TWISTS), W2 Lehmer/decoders
+  (dup. NORMFORM_CUBIC, ADD §7), W3 Littlewood, W4a–c Chowla/Artin/Liouville, W5 Furstenberg, W6 AAC, W6b Vandiver, Stark,
+  W7 McMullen/Markoff, Lonely Runner, Hensley/Bourgain–Kontorovich, zero-sum/additive, motivic/dynamics. Open residue:
+  half-integral pure-cusp signed proxies; non-termwise (global) cancellation; prime-only validity.
+* **Export triage (reviewer proposal):** WAVES z117 CAT4 NULL line; FRONTIER §4 item 1 (z60 sentence) updated by §7 and
+  §13; FRONTIER §7 open-item list updated; FRONTIER §6 one-liners merged by mechanism for §§3–4, §8, §9 (→ item 9),
+  §12 (→ B3 line); GEOMETRY_ES §4.2 erratum. No STATUS §1 change.
