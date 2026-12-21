@@ -471,7 +471,7 @@ guide, and expanded toric face arguments in §22.3 (consistent with my checks). 
 author scripts re-run clean (mine, `D/RVOJTAINV-scratch/final/`, `ulimit -v 600000`). Optional nit: put "(§3
 unconditional; otherwise rel. (V))" into the Result sentence itself. Verdict ACCEPT.
 
-## 21. Pin `8c997e80c` — §23 twisting the dyadic square (final offensive push)
+## 20. Pin `8c997e80c` — §23 twisting the dyadic square (final offensive push)
 
 Claim (rel. (V) and §12 surface inputs): for comparable coprime low-radical a,b and any small-height quadratic twist
 `W=uf²+rf+s`, `f=(αa+βb+γ)/k`, `αβu≠0`, k,W positive integers, one has `log sf|Δ|≥H−o(H)`. Verified: §23.1, the
@@ -480,13 +480,13 @@ argument (49), and both small ends; the §23.2 SNC case list was checked structu
 (`Δ=f²((a−b)²−4k)`). A clean negative covering the §21 rows at four and at 8/131; no transfer alleged. Verdict ACCEPT.
 Triage BARRIER-SCOPED.
 
-## 20. Final verdict (pending the author's `.done`)
+## 21. Final verdict (pending the author's `.done`)
 
-**Overall verdict on `notes/z116/VOJTAINV.md` at `6fb41eb44`: ACCEPT.** All 18 review rounds closed (R1, R2, R4, R7
+**Overall verdict on `notes/z116/VOJTAINV.md` at `8c997e80c`: ACCEPT.** All 19 review rounds closed (R1, R2, R4, R7
 ACCEPT-WITH-FIXES, every fix verified in a later pin; the rest ACCEPT). No ES claim, no CLAIMED file, no master-file
 edits, no F1–F4 violation. Two genuine errors were found and fixed (FIX-1 the `q|D` case in §1.2; FIX-11 a wrong
 discriminant in §8 whose conclusion survived). Parts checked only structurally (recorded in the author's §0): the
-§21.2 on-surface rationality step and §§22.2–22.3 (relative torus cover, toric facts 1–3).
+§21.2 on-surface rationality step, §§22.2–22.3 (relative torus cover, toric facts 1–3) and the §23.2 SNC case list.
 
 **Labels to carry into any export.** (V) = rational truncated Vojta, "rel. Lean-checked 383 (Sutherland Dec 15),
 unrefereed; statement-to-paper match and the definitions of `count`/`CountingModel` unaudited". §§13–14 additionally
@@ -499,7 +499,7 @@ theorems: any fixed-curve or power-rate contact sequence of rows (pure or mixed 
 moving denominators) pays at p, rel. (V). (c) A well-mapped *negative* for the flipped strategy: every supply found is
 either a deformation of an ordinary solution (§§6, 16, 17), or misses exactly the radical hypothesis with matched cost
 (§15; also at 8/131, 8/241), or is the co-moving square with a moving target (§§21–22; four-only on p≡1 (8), but no
-transfer). The decisive missing object is unchanged: a four-specific supply of fixed-target contact with a strict
+transfer), and it cannot be twisted into split rows (§23). The decisive missing object is unchanged: a four-specific supply of fixed-target contact with a strict
 margin under the small-radical hypotheses.
 
 **Recommended triage for the export.** No STATUS delta. FRONTIER §6: one line for the transfer family (§§3, 9, 13–14,
