@@ -3,10 +3,10 @@
 ## 0. Status
 
 Result: Each inverse class [a/b] supports at most two unordered Type II triples (one per primitive c parity), with a two-candidate period decoder; projective six-ray extraction is local on products and can fail in a supplied winding-2,3 submonoid even with reversal and Fricke.
-Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14 also finite integer tests); EVIDENCE (examples).
+Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §§10,14 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
 Scope: §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); later sections pending.
-Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–14; structural results in §§11–14)
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–15; structural results in §§11–15)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -393,7 +393,7 @@ There is a positive exit requiring **no** exact match of either period in (15). 
 
 The latter (a peak) occurs iff `2k | q+1`. The sharp second value is attained at `(q,k)=(7,5)`. Thus **if** at a Jacobi-negative q one gets above 9/16 with both periods positive, one gets Type II. This is a relative gap, not an absolute error of one integer.
 
-**Which family?** At a peak put `h=(q+1)/k`. If `4|h` take `(a,b,c,D)=(k,(p+k)/q,1,h/4)`. Otherwise h is 2 mod 4, k even, and Jacobi `(p/q)=−1` forces `4|k`. Indeed every odd divisor of `q+1` has symbol +1 by reciprocity; if k were 2 mod 4, `q≡3 mod 8` would give `(p/q)=+1`. Take `(a,b,c,D)=(1,(1+ph)/q,h,k/4)`. These solve (2) II. Conversely the two lines `c=1` and `a=1, c≡2 (4)` give negative peaks when `q=4Dac−1<p`, by the same symbols (in the first line k=a, in the second k=4D). The first line can always use the smaller a at primes; q in the second line is automatically <p since `p=e q−4D` and e≥3. This is **not** unrestricted U₇ (`Z60_LOPEZ.md`): on the A-line the allowed c is restricted here.
+**Which family?** At a peak put `h=(q+1)/k`. If `4|h` take `(a,b,c,D)=(k,(p+k)/q,1,h/4)`. Otherwise h is 2 mod 4, k even, and Jacobi `(p/q)=−1` forces `4|k`. Indeed every odd divisor of `q+1` has symbol +1 by reciprocity; if k were 2 mod 4, `q≡3 mod 8` would give `(p/q)=+1`. Take `(a,b,c,D)=(1,(1+ph)/q,h,k/4)`. These solve (2) II. Conversely the two lines `c=1` and `a=1, c≡2 (4)` give negative peaks when `q=4Dac−1<p`, by the same symbols (in the first line k=a, in the second k=4D). The first line can always use the smaller a at primes; q in the second line is automatically <p since `p=e q−4D` and e≥3. In the terminology of `Z60_LOPEZ.md` Lemma L this is a restriction of the prior López Conjecture 1 (U_II): keep branch B and restrict the additional A witnesses to even h. This is a restriction on witnesses, **not** a separation in the existential problem at primes. It also differs from the sign-free U₇ test `q≡7 mod 8, k|q+1`.
 
 **Path rule.** Put `w=k⁻¹ mod q` in `[1,q)`, `G=[[k,(kw−1)/q],[q,w]]`. Read its nonnegative L,R word from left to right with counters `u=1,v=2`. At every letter inspect the current bottom row `(i,j)` **before** multiplying:
 
@@ -411,7 +411,7 @@ To prove this write `p=fq−k`. The threshold count of §11 with m replaced by k
 **Proof of gap.** The word starts and ends with L since k and w are less than q. Let m be its number of L-runs. The normalized quantity in (18) is `(qu+k)(qv+w)/(q+1)³`.
 
 * For m=1, `G=L^q`, `u=1,v=q+2`: a peak with k=1. For `G=L^a R L^b` with a odd one has `k=b+1, w=a+1, q=kw−1`, `u=k,v=w`: again a peak. These account for **every** `2k|q+1`: if `k>1`, then `w=(q+1)/k`.
-* For m≥4 let `x_j≥0` be the excess over one of each L length. Fix the actual parity slots and R costs. Bound `u+1,v+1` by evaluating the affine formulas at all `x_j=0`, replacing any negative constant by zero, then adding each `x_j` in its assigned slot. The product has constant ≤9 (before clipping the constants sum to ≤6), linear coefficients ≤`m+1` (if some L adds to u then a prior R subtracted from v, and the first L adds to v; if none, the linear coefficients are ≤2), and mixed coefficients ≤1. No squares occur. Lower-bound q coefficientwise by replacing R lengths by 1. This gives constant `F_{2m}≥21`, linear coefficients `F_{2j−1}F_{2(m−j)+1}` and mixed coefficients for `j<l` of `F_{2j−1}F_{2(l−j)}F_{2(m−l)+1}`, by multiplying the L,R matrices (`F₁=F₂=1`). The linear coefficients are at least 10 at m=4 and the minimum at least doubles each step (shorten either index by 2); the mixed ones are ≥2. Hence `9q>16(u+1)(v+1)` as u,v are nonnegative here, sufficient for (18).
+* For m≥4 let `x_j≥0` be the excess over one of each L length. Fix the actual parity slots and R costs. Bound `u+1,v+1` by evaluating the affine formulas at all `x_j=0`, replacing any negative constant by zero, then adding each `x_j` in its assigned slot. The product has constant ≤9 (before clipping the constants sum to ≤6), linear coefficients ≤`m+1`, and mixed coefficients ≤1. Indeed, the constant in `u+1` is at most `2+(m−1)`, since the first L adds to v. The constant in `v+1` is used as a linear coefficient only if some L-run adds to u. Then at most m−1 L-runs add to v and some R subtracted from v (to make the bottom-right entry even), so that constant is ≤`3+(m−1)−1`. No squares occur. Lower-bound q coefficientwise by replacing R lengths by 1. This gives constant `F_{2m}≥21`, linear coefficients `F_{2j−1}F_{2(m−j)+1}` and mixed coefficients for `j<l` of `F_{2j−1}F_{2(l−j)}F_{2(m−l)+1}`, by multiplying the L,R matrices (`F₁=F₂=1`). The linear coefficients are at least 10 at m=4 and the minimum at least doubles each step (shorten either index by 2); the mixed ones are ≥2. Hence `9q>16(u+1)(v+1)` as u,v are nonnegative here, sufficient for (18).
 * Remaining `m=2,3`: a finite polynomial check with **unbounded** run lengths. Start each length at its parity minimum 1 or 2, except that in the already treated m=2 odd-a odd-R case the remaining R lengths start at 3. Add a separate nonnegative variable to each length; the actual variables are even. Fix the slots from the base word. Discard even q and words where u stays negative (no L in its slot and ≥2 R there). This leaves 4 and 15 bases respectively. Evaluate the matrix exactly with the extended lengths, but upper-bound u,v by **ignoring any extra R costs**. Compute the coefficients of
 
       9(q+1)³−16(qu+k)(qv+w)
@@ -423,4 +423,47 @@ To prove this write `p=fq−k`. The threshold count of §11 with m replaced by k
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_peak.py | diff -u data/z116/windsemi/peak.txt -
+```
+
+## 15. Redistributing whole cuts: simultaneous interior contacts (PROVED rel. the stated inputs)
+
+**Attempt.** Go beyond the peaks to a short negative HJ path (`DEDEKIND_ES.md` §4 and `FOREST_CONNECTIVITY.md` §2, so the exit can use either type). Here p is prime, `p≡1 (8)`. This is a change of **whole** paths via two factorizations of a split of p; there is no constraint of keeping run centers, sharing factors with a chosen expansion, or using a bounded-trace difference in the theta group. It is not a descent in θ winding.
+
+Use the path of `notes/z114/WINDMILL.md` §2: a cut is `p=xu+yv` with positive entries, label `A=u/y mod p`, and all cuts of A occur in subtractive Euclid from `(1,1,A,p−A)` to `u=v=1`. Keep negative labels (`χ(A)=−1`) up to sign and inverse; both operations preserve the unordered pairs of summands, by swapping the columns or transposing. A cut is **interior** if all four entries exceed one. Allow a move when two paths have cuts with identical unordered summands; one can require at least one cut interior to remove the automatic contact from the product of two small representatives. Windmill's positive crossings are particular redistributions. The length used below is the lesser of the ceiling or HJ lengths at A and −A, unchanged under inversion. Length ≤3 is called short. For words of §14, `[[q,t₀],[p,r₀]]=L^f [[0,1],[−1,0]]G`, and a peak gives length ≤3 at q: `p=fq−k`, with `k=1` or `q=kh−1`.
+
+**Records and the contact arithmetic.** For the directed label A form its positive records `(a,b)`, starting at `(A,1)` with predecessor `(p,0)` and appending the ceiling quotient times the current pair minus its predecessor, up to but not including the horizontal axis end. Here `a≡Ab`. As in `notes/z110/FREE.md` §1 (coordinates exchanged), these are all lower records of the least positive residue and successive determinants have magnitude p. The cut summands attached to a record are exactly
+
+    K≡0 mod a,       K≡p mod b,      0<K<p;     (x,y,u,v)=(K/a,b,a,(p−K)/b).
+
+Indeed that quadruple works. Conversely in a cut `(u,y)` is a record: for any positive `a′≤u, b′≤y` with `a′≡Ab′`, `x a′+v b′` is divisible by p and at most p, so both inequalities are equalities. Consecutive record determinants imply `(a,b)=1`; the product ab need not be small. To contact a second record `(c,d)`, use either order for c,d and replace a,b in the congruences by `lcm(a,c), lcm(b,d)`. This is an exact one-variable CRT test. To require interior on the first side add `a,b>1, K>a, p−K>b`, similarly on the second.
+
+**Bound on record products.** If the HJ length at A is r then some record has
+
+    ab ≤ p/(p^(1/r)−2)                                               (20)
+
+when the denominator is positive. Write `a₋,a₊` for the preceding and following first coordinates and similarly for b. At the digit H, `p=a₋ b−a b₋=H ab−a₊ b−a b₋`. Use a largest digit: the product of the r digits is at least p by the recurrence. The estimate does not need `ab<p` at every record (indeed `A=p−1` gives the records `(p−b,b)`).
+
+**All negative vertices have diameter ≤3 without the interior restriction.** By pigeonhole use a signed slope `±A` with a positive primitive ratio `a/b` in which `a,b≤⌊√p⌋` (use a smallest circular gap among the first `⌊√p⌋+1` multiples, starting at zero). Since `ab<p` this is a record by the determinant test. It gives a split by CRT. A negative prime divisor of a or b is available, and at that split its path occurs by taking the prime itself for u and 1 for y, after interchanging summands if needed. All such primes see each other through their product. This enlarges the positive-chamber graph, which need not be connected in `WINDMILL`.
+
+**Simultaneous contact theorem.** Let `θ=1/(4√exp(1))`. Fix `3≤m≤6` and `0<β<1/m−θ`. At every sufficiently large p take q the least nonresidue. For a prime `p^β<t<2p^β`, `t≠q`, use the negative path with representative
+
+    B=X/t,      X=q if χ(t)=+1,  X=2 otherwise.
+
+These give distinct orbits. Take **any** family of J negative orbits of length ≤m. All but `O_β(J)` of the indicated primes t work simultaneously for the whole family: each chosen orbit has at least
+
+    p^(1/m−θ−β−o(1))
+
+common unordered splits with B, **interior on B**, between distinct vertices. For example for short paths one can take β=0.18; thus one may prescribe any `J≤p^0.17` of them and still get almost all of the anchors t. No count of short paths is assumed. The estimate is a worst-case lower bound for each contact.
+
+**Proof.** By the classical Burgess–Vinogradov bound `q≤p^(θ+o(1))` (as in `notes/z86/WILD.md` §2). By product size, congruence up to sign or inverse between two anchor ratios is rational equality up to sign or inverse, which forces the same prime. Exclude these coincidences with the J vertices, at most J primes. For each vertex choose a record from (20), excluding also the `O_β(1)` primes t dividing ab. Orient so that `(b,X)=1` (X is prime and `(a,b)=1`). Apply CRT with `c=X,d=t`. The two moduli are coprime, their product at most `abXt≤p^(1−1/m+θ+β+o(1))`. Hence the count follows even after throwing away K=X or `p−K=t` and allowing for ordering. Here `(X,t)` really does give a cut of B at every such split by substitution. Nonemptiness of the t range for the example follows by PNT. ∎
+
+**What one must still force.** For instance at length three the records of `[[f,h,k]]` are `(hk−1,1),(k,f),(1,fh−1)`. Asking for an earlier short neighbor of the least length-four negative therefore asks for the usual negative equation `p=fhk−f−k` (or the length-two boundary), **plus** the displayed CRT compatibility with one of those records. The theorem makes such compatibility abundant from other starting paths **if** a short word exists. It does not choose f,h,k or by itself imply the move from a minimum. Unlike pure graph connectivity it specifies both input and output scales and puts the anchors in the interior, but counting the required short neighbors is still B2.
+
+**Descent screen (EVIDENCE).** Order by length, breaking ties by the least representative up to sign and inverse. In the hard and (★) panel plus 76441, 2238327841 and 4367159449, every length-four negative has an earlier negative neighbor if at least one cut must be interior. Same-length moves are necessary at 2521 (2 starts), 9601 (2), 83449 (1), 1726201 (4). Both-interior fails even for the least start at 409,2521,21841,1726201,5212561,76441. The two large controls have respectively 934 and 978 length-four starts; no ties needed there. `cut.txt` gives both escapes from the EISEN §3 examples (938→328 at 5569 and 84→59 at 409), and composite minima 4 at 105 and 3 at 4545 (I allowed). Squares have no negative unit; see §14 and `WINDMILL` §1 for 8/241 and scope at 131. This is a screen for a **proposed** order, not a proof of descent.
+
+**Replay.** For length four `[[a,b,c,d]]` take the smaller `t=ab−1≤cd−1` by reversal. Then `p+t=d(tc−a)`, and `p=(ab−1)(cd−1)−ad≥t(cd−1)/2` since `a/(ab−1),d/(cd−1)≤2/3`. Thus `t≤2√p`, and each `v=(p+t)/d` recovers a as `−v mod t`. Similarly at length three take the smaller outer digit t, using `p+t=d(bt−1)`. A single exact engine checks against direct HJ scans up to panel level 83449, and against direct path intersections at panel levels <10000.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_cut.py | diff -u data/z116/windsemi/cut.txt -
 ```
