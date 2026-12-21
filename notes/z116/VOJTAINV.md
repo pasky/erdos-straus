@@ -1,11 +1,12 @@
 ## §0
 
 Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice (rel. (V), Lean-checked 383, unrefereed; statement-to-paper match unaudited here).
-Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. The squarefull test (10) is then silent even at soluble primes `p≡1 (4)`.
-Result 3: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
+Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
+Result 4: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–8 rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied).
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied).
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -241,8 +242,94 @@ On each deformation `G=(P+k)(A+LB)=h E F A B k` is a squarefree polynomial in P 
 | A | `(H+1)P+K` | `(H+1)P²+2P K+K²`, `H=h E F²` |
 | F | `P²+K P+h E A²` | `P²+h E A²` |
 
-In the A row the quadratic has negative discriminant. In the F row the first discriminant is nonzero since K is odd, and neither polynomial vanishes at `−K`. In the E row a coincidence of the linear roots or a repeated quadratic root would require `A=FK` or `A=4FK` respectively. But `K B=A+P F` at p would then imply `K|F` since K is a p-unit. This contradicts `(A,F)=1` since `K≡3 mod 4` at `p≡1 mod 4`.
+In the A row the quadratic has negative discriminant. In the F row the first discriminant is nonzero since K is odd, and neither polynomial vanishes at `−K`; the quadratics have no common root since they differ by `KP` and have nonzero constant. In the E row a coincidence of the linear roots or a repeated quadratic root would require `A=FK` or `A=4FK` respectively. But `K B=A+P F` at p would then imply `K|F` since K is a p-unit. This contradicts `(A,F)=1` since `K≡3 mod 4` at `p≡1 mod 4`.
 
 Apply (V) on the P-line with divisor `0,∞` and the distinct roots of G, so log canonical degree `deg G`. The count outside finitely many places costs at most `log rad(G(P))+O(1)` since P is a power of the fixed p. This proves (10) on the menu. Off the menu §6.1–2 give the density property needed in §4 for **every** fixed proper exceptional set. This proves the radical corollary without assuming failure. ∎
 
 **Finite check (EVIDENCE, same-lane Python).** `ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_lifts.py`. Enumerate every ordinary solution at the 51 primes `p≡1 (4), 5≤p<600`. For each base row, test positivity, integrality, distinctness within that row, p-units, exact valuations, coprimality and the equation at one large **polynomial argument in a progression** (not an actual power). Counts for h=4: `664,336` bases I,II, 6328 lifts; h=8: `361,118` bases and 3117 lifts. This does not test (V) or completeness.
+
+## 7. A two-integer test with no square requirement
+
+**Theorem (rel. (V) only in degree one, §3 and §6).** Fix a prime `p≡1 (4)`, `h=4,8`. As before `P=p^j`, `H=log P`, `j→∞`, `j→1` profinitely. Choose either pure chart. Use **arbitrary positive integers k,W** subject just to `p∤kW` and `h|W,N`, where
+
+    I: N=1+P k,       II: N=P+k.
+
+Put
+
+    z=k² W/N,       Δ=W(k² W−4N),         sf(n)=positive squarefree part of |n|.
+
+Require `Δ>0`, and for some fixed rational `c>4` with `c(c−4)` a rational square and fixed `δ>0`,
+
+    |z−c| ≪ P^(−δ),                 log sf(Δ)=o(H).                               (12)
+
+Then **eventually `z=c` and Δ is a square**, and `E(h,p)` follows. Conversely an ordinary solution gives such a sequence in one of the charts, with sf equal to 1. In fact (12) in I forces a Type I solution at p, and similarly for II. The test only needs a small squarefree part, not bounded discriminant, and neither factor of Δ individually has to be powerful. It will not suffice to drop the split test or to set `c=4` (see §8). No production of these two integers satisfying (12) at every p is claimed.
+
+**Reason for the test.** With `M₁,M₂=(kW±√Δ)/2`, both `M_i/h` are algebraic integers by their monic equation. The denominators
+
+    I:   M₁/h, M₂/h, P N/h,               II:    N/h, P M₁/h, P M₂/h
+
+are positive, with reciprocal sum `h/P`. The two conjugate labels have symmetric ratio `(M₁+M₂)²/(M₁M₂)=z`. When Δ is square these are primitive integer solutions of the specified type, since `M₁M₂=WN` is a p-unit. In the converse direction take B,F in (11) as labels in I, A,B in II. Call the two labels a,b, the sum quotient `(a+b)/k` f and the multiplier of `hab` in N e. In I this k is W of (11), not the shift k there. Hold `a,b,k,f` fixed as P increases and take `e=N/(hab)`, integral eventually by phase. Set `W=h e f²`; then `z=(a+b)²/(ab)>4` by non-repetition and the discriminant is square. All required p-units follow from §2.
+
+### 7.1 The rational surface with both discriminant branches
+
+No degree-two Vojta or uniform family of twists is needed. Use **rational** points
+
+    I: (u,v)=(kP,W/P²),          II: (u,v)=(k/P,PW),
+    z=u²v/(1+u),       v(u²v−4u−4) = Δ/P² in I, Δ in II.                           (13)
+
+The following proof works also if `c=4, Δ>0` and the convergence condition in (12) holds. We first prove the points lie on a fixed proper algebraic set eventually. Take `X=ℙ¹_u × ℙ¹_v`, with reduced divisor
+
+    u=∞,    v=∞,    v=0,    G: u²v=4(1+u).
+
+Its log canonical class before resolution is `(1,1)` since G has bidegree `(2,1)`. Let `a=log k`. From `z≍1` we have `k=O(P)`, `W≍P/k` in I, and `k=O(√P)`, `W≍P/k²` in II, by positivity. Define `B₀=H` in I and `B₀=H−a` in II. Resolve as follows with **reduced total** boundary.
+
+* At `(∞,0)` the local branches in coordinates `t=1/u,v` are `t=0, v=0, v=4t(1+t)`. One blowup suffices, subtracting its exceptional divisor from the log canonical class by the ordinary triple point formula. Its height is at most `a+H+O(1)` in I (real) and `H+O(1)` in II (p-adic), using the minimum of the two log proximities.
+* At `(0,∞)` with `w=1/v` the branches are `w=0` and `w=u²/(4(1+u))`. Blow up once (no correction), then blow up the ordinary triple point `u=w/u=0` (subtract its exceptional divisor). The latter height is bounded above by the first exceptional height plus `O(1)` by pullback. This is at most `H+O(1)` in I (p-adic), `H−a+O(1)` in II (real). In both bullets off p there is no contribution at finite places: u,v are integral there. The other intersections are transverse.
+
+These costs leave log canonical height at least `B₀−O(1)`: before resolution the coordinate heights total `3H+a` in I and `3H−2a+O(1)` in II. For `c≠4` there is an extra gain at a **point**, not along an interior curve. In I the real points approach `t=0, v/t=c` on the first exceptional, since `v/t=z(1+t)`. In II they approach `u=0, w/u²=1/c` on the last exceptional since `w/u²=1/(z(1+u))`. These are smooth points of one component, not crossings; the approaches have power rate by (12) and `u≤O(P^(−1/2))` in II, `t≤1/P` in I. Blow up that point and gain `≫H`.
+
+In every case the truncated count on the resolution is at most
+
+    log rad(Δ)+O(1) ≤ ½(log Δ+log sf(Δ))+O(1)
+
+by (13). At `c>4` this is `≤B₀+o(H)` by (12) and `Δ=W N(z−4)`. At `c=4` we do **not** make the extra blowup: the same identity makes the count `≤B₀−δH/2+o(H)`. All ample heights on the fixed models are `O(H)` by rational formulas. Thus (V) forces the asserted proper closed set. Only fixed models were used. This step itself needs only that `log sf(Δ)` be below `2δH` (for `c>4`, with δ reduced if needed to the chart approach rate) or `δH` (for `c=4`) by a positive multiple of H. The next step uses the full `o(H)`.
+
+### 7.2 From the exceptional curve to a square
+
+Pass to a fixed curve carrying infinitely many of the points, as in §3. The functions u,v are S-integral, `S={p,∞}`. In I, u has a pole at the real end and tends to zero at p, v has a pole at p and tends to zero at infinity. In II the roles are reversed. The two-pole proof of §3.1 applies verbatim (the valuation of u at p is `±j`). Thus on a subsequence
+
+    T=p^((j−1)/d),    P=pT^d,    k,W∈ℚ[T].                                     (14)
+
+Indeed u,v are Laurent with precisely the indicated p-end orders `j,−2j` or `−j,j` on the points; after extracting P from (13) no negative powers remain. Both k and W have p-unit constant terms. For any fixed nonzero `D(T)∈ℚ[T]` taking nonzero integer values at these arguments, we have
+
+    log sf(D(T)) ≥ (deg J₀−o(1)) log T,
+
+where `J₀` is the product of the distinct monic irreducible factors other than T occurring with odd multiplicity. Indeed apply (V) to the T-line with boundary zero, infinity and the roots of `J₀`. Off fixed primes the count is bounded by the log radical of an integral scalar multiple of `J₀(T)`, so the latter has full radical up to `o(log T)`. Higher powers cost `o(log T)` in total, and fixed primes also cost only `o(log T)` with multiplicities by the same estimate. Square factors of D do not affect parity. The constant case is immediate.
+
+Consequently Δ is a constant times a power of T times a polynomial square. For `c>4` its degree is even and its leading coefficient a rational square: `Δ/(kW)²→1−4/c`. Thus Δ itself is a square polynomial in `ℚ[T]`. The denominators above are now ordinary integral ones. The coordinates (3) of these rows are rational functions of T (recover them from the three shares), hence on a fixed algebraic set. In §6 a compact ratio of the two p-free slots in I only occurs with both B,F constant; dually in II the ratio of the two p-multiple slots is compact only for A,B constant. Thus z is eventually from a finite set and must be c. The proof applies starting with any countersequence, as required.
+
+## 8. Why not aim for equal conjugates?
+
+**Theorem (rel. (V), as in §7).** With all the preceding hypotheses except that now `c=4` and `Δ>0`, (12) is impossible. In particular a power approach to the diagonal with subpower squarefree cost cannot be supplied even assuming ordinary solubility. At exact equality a rational repeated denominator would be needed. In II this also follows from `k²W=4(P+k)`, odd `k≡3 mod 4` and `p∤k`. In I it follows from `k²W=4(1+kP)` in the same way.
+
+**Proof.** By §§7.1–2, (14) holds and `Δ` is a square polynomial up to scalar and a power of T. On writing `T=Y²`, both roots `M₁,M₂` are polynomials in Y over a fixed real number field. Use the Gauss norm over a completion above p, as in §3. Their constant terms are p-units since their sum is p-integral and their product a unit at zero. Thus both norms are at least 1.
+
+**II.** Put `m_i=‖M_i‖`. Then `m₁ m₂=‖W‖‖k‖` by the product, while `‖W‖‖k‖≤max(m₁,m₂)` by the sum. Also `(M₁−1)(M₂−1)=1+P W`, with both constant terms on the left p-units. Thus `max(m₁,m₂)≤max(1,‖W‖/p)`, forcing all norms to be 1. Reduction of this last product makes both M's constant modulo the maximal ideal, hence also k,W by the sum. Now `k²W∼4P` at infinity, so its leading coefficient has p-order one. Since k has rational coefficients, it must be constant. W has degree d in T and leading coefficient of order one. It has a non-T factor to odd multiplicity: otherwise `W(0)` a unit would imply even valuation of the leading coefficient. Such a factor must divide `P+k` by the square class of Δ, hence must be the whole irreducible binomial (p-order of roots `−1/d`). So W is proportional to `P+k`. Then z is constant 4, impossible.
+
+**I.** Here `m₁m₂≤‖W‖ max(1,‖k‖/p)`, and `‖W‖‖k‖≤max(m₁,m₂)` forces `‖k‖=1` since `min(m₁,m₂)≥1`. Then `min(m₁,m₂)=1`. Neither can be larger: if `m₁>1`,
+
+    (k M₂−1−P k) M₁=(1+P k) M₂
+
+would give `‖k M₂−1−P k‖<1`, whereas its constant coefficient is a unit by this same identity. Thus all norms are 1. Modulo the maximal ideal `(k M₁−1)(k M₂−1)≡1`, making k and the M's constant in reduction, hence W also. As `k W∼4P`, one of k,W is constant. With k constant use the preceding odd-factor argument on W and `1+kP`, irreducible again, to get `z=4` identically.
+
+Finally let W be constant and put `V=k W−2P`, with `P=pY^(2d)`. Consider the real polynomials
+
+    (V+√Δ)(V−√Δ) = 4(P²+W).
+
+Each factor has degree `2d` with leading coefficient `2p`, since `Δ=o(P²)`. All roots have modulus `R=(√W/p)^(1/(2d))` and none is real, so both constants equal `2√W`. In particular `√W` is rational, hence integral as W is an integer. After scaling `Y=R Z` the two polynomials are self-reciprocal (conjugation pairs inverse roots). Thus for the rational coefficients of V at indices i and `2d−i`, if nonzero, the ratio `R^(2d−2i)` is rational. Its exponent at p forces `d|i`. Hence
+
+    V=2P+bY^d+2√W,      Δ=4pbY^(3d)+(8p√W+b²)Y^(2d)+4b√W Y^d.
+
+If b is nonzero the quadratic in `Y^d` after division by `Y^d` must have a repeated root (Δ is a polynomial square over ℂ). Its discriminant is `(b²−8p√W)²`, which cannot vanish by the odd p-order. Thus `k W=4P+2√W`. At `T=1` k must be an odd integer by phase and p-integrality. But the even p-unit `√W` now divides `4p`, leaving only 2 or 4; these give respectively `p+1` or `(p+2)/4`, neither an odd integer. ∎
+
+**Controls and gap (PROVED by substitution, Assessment of supply).** This is a fixed-prime test, not a way of providing a favourable square class. At the actual failures `(h,p)=(8,131),(8,241)` take II with `k=5,7` respectively and `W=8(P+k)`. Then `z=8 k²` is constant, `Δ=8(8k²−4)(P+k)²` has bounded squarefree part, but `z(z−4)` is not square (an integer `c>4` has `c(c−4)` strictly between consecutive squares `(c−3)²,(c−2)²`). Conversely rounding `W` to a nearby multiple of eight prime to p around `9(P+k)/(2k²)` gives a fixed split target `9/2` at rate `O(1/P)` even there, with no small squarefree bound. These two examples do not combine. The criterion has no supplied four-specific step. As in §5 no square or composite base or restricted line is covered by a positivity claim. No new computation is used in §§7–8.
