@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish).
 
 ## S. Running summary (kept current)
 
@@ -42,6 +42,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 16:45 | `2e83a63abb3262fb4a1650bedf9bb7d8eec27dbe` §20 | full (§16 below) + control replays | **ACCEPT** |
 | 16:52 | `5288672fefb0bd4b8c9d01f267db8d29336056d4` §21 | §21.1/§21.3 full, §21.2 partly structural (§17 below) + small replay | **ACCEPT** (scope note) |
 | 17:04 | `d3d9adb9cdaae7ff2a03e04b5ab656b4a3644770` §22 | §22.1, §22.4 full; §22.2–22.3 structural (§18 below) | **ACCEPT** |
+| 17:08 | `564a290eb71c6da9dc689b5ddbfa63cc96086224` §0 rewrite, reading guide, §22.3 face details, script comments | diff + script re-runs | **ACCEPT** (optional nit) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -460,3 +461,10 @@ Checked structurally: the relative torus cover (45) and facts 1–3 (toric subdi
 
 Assessment: every strict-excess supply in this regime is exact or a co-moving square; with §§15–21 this completes a
 well-mapped negative for the flip. Verdict ACCEPT. Triage BARRIER-SCOPED. No STATUS delta.
+
+## 19. Pin `564a290eb` — wrap-up polish
+
+§0 now has a one-sentence Result, an honest Review line (structural checks of §21.2 and §§22.2–3 recorded), a reading
+guide, and expanded toric face arguments in §22.3 (consistent with my checks). Script diff is comments only. All four
+author scripts re-run clean (mine, `D/RVOJTAINV-scratch/final/`, `ulimit -v 600000`). Optional nit: put "(§3
+unconditional; otherwise rel. (V))" into the Result sentence itself. Verdict ACCEPT.
