@@ -423,6 +423,12 @@ $$
 $$
 when the norm is prime to $p$: the denominator removes the rational integer content in the **maximal** order. This handles 2 as well. In particular Theorem 11 also excludes nonzero powers of its elements. Put $X=n(\alpha),Y=n(\beta),Z=n(T)$; a relation requires nonzero proportional vectors for the two arms. Taking absolute values coordinatewise, either $Z=XY$ or $\max(X,Y)=Z\min(X,Y)$. Also $Z$ and $\min(X,Y)$ must be comparable by divisibility. No state passes both tests. This is only an obstruction to a transfer by a word **from one state**. Neither products across different states nor changes of ideal valuations by other moves are excluded.
 
+**Why the prime restriction matters (PROVED).** For any positive odd $m$ put $A=(2^m+1)/3$ and suppose $p=(6A+1)^2-8$ is prime (e.g. $41,353,4481$ for $m=1,3,5$; no infinitude assertion). Take $k=7,h=1,B=3A,w=3A,d=7-6A$; these satisfy (7.1) and $D-w^2=9A^2+6A-7>0$. With $t=(6A+1+\sqrt p)/2$,
+$$
+ \alpha=2A(t-2),\qquad \beta=6A(t-1),\qquad T=6At.
+$$
+The three parenthetical factors $t-2,t-1,t$ have content 1 in the maximal order and norms $-2^{m+2},-2^{m+1},2$. Thus the difference vectors have only one coordinate, above 2; those of the arms have opposite signs since they sum to the vector of $T$. Exactly the multiples of $(m+1,m+2)$ give relations. For instance at 41, $\alpha^2\beta^3=55296(32+5\sqrt{41})$. A formal unit match here does not supply an ES solution.
+
 **Replay (one lane engine).** For each $k,w$, skip $(k,d)>1$ by (7.1). Enumerate the smaller divisor of $(kp+d^2)/4$ in the progression $2hr\equiv d$ or $2s\equiv hd\pmod k$ according to which factor is smaller, and recover $a,b$. Count one orientation. Columns: prime, marks (independently checked against z115 `exits`), all diagonals before selection, off-diagonal nonmarks, those passing the product/ratio test, survivors after divisibility.
 
 ```sh
