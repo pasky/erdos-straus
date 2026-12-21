@@ -15,6 +15,7 @@ Status: IN PROGRESS.
 | a0db00dcd26be60d30cd909c6580093acdcb53a2 | §4 odd 𝒳=P¹(F_p)/(z~q/z) + run pairing F,J on negative inverse pairs; support needs a mark on the [q],[−q] cycles; fails at 380881; 12721 exact j/b labels leave a 6-node unmarked component | ACCEPT (METHOD-CX; independently reproduced: 380881, 12721 6-node, 73 repair) |
 | ec831ed9e4b65c096ea6175f6b7a933483ee355b | §5 h⁺ carrier = principal reduction path; Thm 4 arm exclusion Hp=4Ln²+4Bn+D (II n≤4HEL, I n≤43V³E²L²); Cor 5 (p=4X²+1: X≤4hℓ³ / 43h²ℓ⁵, affine version); sharp powers CONDITIONAL on H; exact cutoff A≥3a−2/3a−4; 14401 barren principal first folds; H-conditional infinite family | ACCEPT-WITH-FIXES (BARRIER-SCOPED; negative-coefficient subcases to be written; all identities/irreducibility independently verified) |
 | 0bea2be9e7aaaf0113dfc05a3b9b51af9a23647f | absolute-value step (C≠0 ⇒ n≤|Y|) covering negative leading coefficients | ACCEPT (§5 BARRIER-SCOPED, Thm 4/Cor 5 PROVED elementary) |
+| f8d30ed26fb4024d125b569f6954a8fe65cac218 | §6 cubic slack 4XYZ=p(ΣXY)+p³s; trace dictionary (de=W²−s(4s+1)); Thm 6 λ ≤ ∏(2F+1) ⇒ 729p⁷f⁶>U² (f>10⁹¹, 10¹⁰² at 28921/51913); Thm 7 no Type II f=1 contact for p>17; Thm 8 f>p^{7/18−ε} outside O(T^{1−δ}) primes | ACCEPT-WITH-FIXES (BARRIER-SCOPED; D≥v+1 step terse; (p,v)=1 needed in Thm 8 Type I — reviewer fix supplied) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -52,3 +53,6 @@ Status: IN PROGRESS.
   conductor target) — recorded here so they are not lost; NOT reviewed in detail (sketch only); p=17 contact checked. Advised
   writing a §6 verdict on the h⁺ carrier instead of an almost-all Pell-contact barrier. Author had provider errors
   (incident-HPARITY, #1–#2 at ~15:18–15:22 UTC).
+* R23 (pin f8d30ed26): replay identical; own fibre enumerator + union-find (`slack.py`: 73/193/409/2521 source components
+  barren) and own Pell CF (`pellU.py`: f bounds at 28921/51913 reproduced). Thms 6–8 hand-checked; two minor gaps (Thm 7 D≥v+1
+  wording; Thm 8 needs (p,v)=1 — fix: p|v ⇒ p|3a² ⇒ p|a,f, impossible).
