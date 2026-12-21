@@ -14,6 +14,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 20:35 | `4f7d9d2eb7fa7aeea215d1429a2807303f34675f` (pin 3) | §8 finite-order Darmon approximation of primitive square-twist packets (incl. 8/131, 8/241; II₁ obstruction at 3361) | **ACCEPT-WITH-SCOPE** (§6) |
 | 2026-12-21 20:35 | `1724acba5a77739d007a3c33fd27d8b6b19c96a7` (pin 4) | §9 clustered divisors hit every proper quotient but miss −1 in the first J forced windows | **ACCEPT-WITH-SCOPE** (rel. internal z111/z84 inputs; §6) |
 | 2026-12-21 20:45 | `2f33de859ff148009313b565a37fbdaa2f37524c` (pin 5) | §10 Vandiver/Stark full-target attempt, §11 Cat-4 screening table (NULL) | **ACCEPT-WITH-FIXES** (F6–F9, §7) |
+| 2026-12-21 20:50 | `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (pin 6) | R8 fixes; abc/Goldbach/Zaremba/Lonely Runner rows; §11.1 | **ACCEPT** |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -96,3 +97,6 @@ produced; §§7–9 are scoped barriers remote from the brief.
 * §11: honest NULL. Fixes: F6 put the Cat-4 null first in §0 Result; F7 classical attribution in §10; F8 add rows for abc,
   Zaremba (pointwise ∀q∃, Bourgain–Kontorovich almost-all), binary Goldbach/HL, and an "excluded by remit" summary row;
   F9 note Artin = GRH theorem (Hooley) and Brumer–Stark proved (Dasgupta–Kakde, reviewer memory).
+
+## 8. Pin 6 audit — `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (verdict ACCEPT)
+F6–F9 applied. §11.1 Lonely Runner equality case and both one-deletion witnesses re-derived; correctly scoped.
