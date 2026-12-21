@@ -1,0 +1,2 @@
+quartets 253 first/last m 165 1398705
+[('finite', 3801), ('lifts', 2632), ('max-H', 1378096), ('pairs', 120), ('polynomial', 199)]
