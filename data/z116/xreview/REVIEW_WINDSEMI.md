@@ -123,4 +123,4 @@ corroborated by independent replays).
 * KEEP (author): §15 redistribution abundance at negative anchors — conditional on short words existing.
 * RETIRED (author): raw Hardy transfer on extracted indices (241 counterexample); optimistic reading of one-step descent data
   (least-element logic, #24); geometric 8/10→6 deletion keeping directions (§§8–10); Fricke-symmetric amplification (forces square D, fails 3361).
-* UNPINNED: §16 parabolic Hardy/HPARITY bridge (N=MB^{−r}, trace 2+4δ, δ=0 ⟺ HPARITY form; cusp readings of H,J,F*). Partial replay #26 only.
+* UNPINNED: §16 parabolic Hardy/HPARITY bridge (N=MB^{−r}, trace 2+4δ, δ=0 ⟺ HPARITY form; cusp readings of H,J,F*). Reviewer replays #26–#27: δ integral, δ=0 decodes to HPARITY form, H/J readings hold for a suitable (non-unique) (T,U); F* and δ=−1 claims unreplayed.
