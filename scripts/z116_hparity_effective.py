@@ -5,7 +5,7 @@ from itertools import combinations
 from math import isqrt, lcm
 import sys
 
-from sympy import invert
+from sympy import factorint, invert
 
 from z116_hparity_flips import (LINES, ONE, P, closure, factors, fraction,
                                integral, key, parts, resplits)
@@ -66,6 +66,7 @@ def enc(f):
 
 def audit(V, quartets, verbose=False):
     totals = Counter()
+    resultants = {i: set() for i in (2, 4, 6, 8)}
     # Different entry polynomials never agree at integers m>=2.
     pool = {f for z in V for f in z}
     for f in pool:
@@ -86,6 +87,9 @@ def audit(V, quartets, verbose=False):
         F = Q = ONE
         for f in factors(beta):
             if f in LINES:
+                v = abs(int(alpha.resultant(f)))
+                assert v and max(factorint(v), default=1) < 2*BASE+1
+                resultants[int(f.LC())].add(v)
                 F *= f
             else:
                 Q *= f
@@ -139,6 +143,8 @@ def audit(V, quartets, verbose=False):
             if verbose:
                 print(t, i, j, 'alpha beta F Q', *map(enc, (alpha, beta, F, Q)), 'delta/target', hits)
             totals['pairs'] += 1
+    for coeff, values in resultants.items():
+        print('resultants for', coeff, sorted(values))
     return totals
 
 
