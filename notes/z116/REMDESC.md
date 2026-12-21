@@ -26,7 +26,7 @@ RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as d
 
 R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations). R11 on 2fab8fc7e: §16 CONDITIONAL on H, ACCEPT at proof-sketch level (not full verification of the fourth affine and growing-$G$ I cases). R12 on dae00d485 ACCEPT §17 mechanics (independent basis checks), §18 CONDITIONAL on H, ACCEPT at sketch level.
 
-R13 on 309a1c9f6 ACCEPT §19 line by line; R14 on 8a1f98892 ACCEPT §20 at careful-sketch level (effective constants beyond the exponents not independently checked). R15 on 43b7f3226 and 210aed7a3 ACCEPT §§21.1–4 at careful-sketch level (not a fresh review of z83–84). R16 on 36f68cc92 ACCEPT §22.1–3 at careful-sketch level. R17 on c7609bebf ACCEPT §22.4 at careful-sketch level. R18 on 31d0a71bb through c1cef3d62 ACCEPT §21.5 at sketch level and the final chamber corollary of §22.4.
+R13 on 309a1c9f6 ACCEPT §19 line by line; R14 on 8a1f98892 ACCEPT §20 at careful-sketch level (effective constants beyond the exponents not independently checked). R15 on 43b7f3226 and 210aed7a3 ACCEPT §§21.1–4 at careful-sketch level (not a fresh review of z83–84). R16 on 36f68cc92 ACCEPT §22.1–3 at careful-sketch level. R17 on c7609bebf ACCEPT §22.4 at careful-sketch level. R18 on 31d0a71bb through c1cef3d62 ACCEPT §21.5 at sketch level and the chamber corollary of §22.4. R19 on baa0f4a8e ACCEPT the three-slot dictionary. §22.5 cross-review owed.
 
 ### Conventions and screens
 
@@ -1272,3 +1272,31 @@ $$
  \mathrm I:\ (pGuv,Gju,Gjv)
 $$
 by substitution. A slot equal to $m\in\mathcal M$ gives respectively a first coordinate $(p+m)/4$ (II primary or I secondary), $p(m+1)/4$ (II secondary), or $p(pm+1)/4$ (I primary), all with reduced residual numerator $m$ since $m<p$. That would be a forbidden cap-zero payment. Other slots outside this list still allow exits; no global trap is inferred.
+
+### 22.5. Also shutting the first unforced additive window
+
+**Corollary (PROVED rel. §22.4 and the classical half-dimensional sieve as in [z108 SEEDS §4](../z108/SEEDS.md); cross-review owed).** One may impose $g(p)=7$ simultaneously in §22.4. This means specifically the **direct** window 3 misses and 7 hits. This is not a new lower bound on $g$ by itself; the point is to retain the growing forced list, cap programming and full generation even when 3 is unavailable. We adapt the two-inert-prime switch there, keeping absolute rather than dimension-dependent losses.
+
+Exclude the single additional digit $c=-3\bmod\ell$ and plant one prime $>H$ congruent to $-1\bmod7$ dividing $(p+7)/4$, outside the other planted primes, by the same CRT (enlarge $W$). This gives a direct integral payment at 7. Now $x_3=(p+3)/4$ is prime to $W$: it is 1 modulo small odd primes other than $\ell$, odd, and no new planted root collides with $-3$. Require $x_3$ to have no inert prime factor ($t\equiv2\pmod3$). Then even unbounded powers of the factors of $p x_3$ cannot give $-1\bmod3$.
+
+Keep §22.2 notation including the §22.4 omissions; in sieve products here all primes dividing $W$ are omitted. Write $L=\log P$ and
+$$
+ I(T)=\prod_{t\le T,\ t\ \mathrm{inert}}(1-1/(t-1)),\qquad
+ D(T)=\prod_{t\le T}(1-1/t),\qquad N_*=N I(P).
+$$
+Take a small **absolute** $\delta>0$ and $a=1/2-\delta$. First sieve the inert primes up to $P^a$. Below $z$ use §22.2's blocks, now also with the inert root for $x_3$; their main-coefficient errors can be made $O(2^{-J})$ by using $h_i=\lceil C_1(J+i)\rceil$. Their product of local probabilities is comparable to $V I(z)$ with absolute constants by $\sum_{t>H}O(d/t^2)=o(1)$. Above $z$ use the semilinear sieve at level $P^{1/2-\delta/2}$ as in z108 §4: the parameter $(1/2-\delta/2)/a$ is between 1 and 2, the lower function is $\gg\sqrt\delta$, the upper $O(1)$ by the displayed functions there. Fixed-AP Mertens supplies the dimension condition since $z\to\infty$ after $W$ is fixed. Combine by lower times upper plus upper times lower minus upper times upper. The product level is $\le P^{1/2-\delta/4}$ for sufficiently large $J$ and the BV errors are absorbed exactly as in §22.2 with this fixed power margin. Thus we get $\gg\sqrt\delta\,N_*$ with absolute constant, before removing the large inert factors.
+
+By $x_3\equiv1\pmod3$ any remaining inert factors are exactly two with multiplicity. Write $x_3=b r t$ where $r,t\ge P^a$ are inert primes and $b\le P^{2\delta}$ has only split prime factors outside $W$. At fixed $b,r$ count integers $t$ in the class modulo $W/4$ determined by $p=4brt-3$, sieving $p,t$ for primality through $P^\nu$ for a small absolute $\nu$, and retaining all $d$ roughness conditions through $z$. Outside $Wbr$ all roots are distinct. This gives at most
+$$
+ \ll \frac{P}{Wbr}\,D(P^\nu)^2 V\prod_{l\mid br,\ l\ \mathrm{prime}}(1+C(d+2)/l)
+$$
+with absolute constants. Indeed, below $z$ use §22.2's upper blocks, above $z$ through $P^\nu$ use the same upper blocks with just two roots and truncations $O(1+i)$, indexing from the top of each segment separately. Combined level $P^{O(J^{-7})+O(\nu)}\le P^{1/5}$ absorbs integer errors since $P/(br)\gg P^a$ for feasible terms. At $l\le z$ the local factor $1-(d+2)/l$ differs from $(1-1/l)^2(1-d/(l-1))$ by $O((d+1)/l^2)$; omission at $l\mid br$ costs the displayed product. This justifies uniformity even for large $d$.
+
+Summing $1/r$ over $P^a\le r\le P^{1-a}$ costs $O(\delta)$ by Mertens. With the correction product the harmonic sum over $b$ costs
+$$
+ \ll \prod_{l\le P^{2\delta},\ l\ \mathrm{split}}(1-1/l)^{-1}
+ \ll \sqrt\delta\, D(P)^{-1} I(P),
+$$
+by the split-prime Mertens product, since all primes of $W$ are below $P^{2\delta}$ eventually, and the extra Euler factors cost $\exp(O(d/H))$. Also $D(P^\nu)\ll_\nu D(P)\asymp W/(\varphi(W)L)$, with $\nu$ fixed independently of $\delta$. The loss is therefore $O(\delta^{3/2}N_*)$, absorbed by choosing $\delta$ small. The bounds are for $P$ sufficiently large after the entire profile; no uniform onset in $W$ is asserted.
+
+Finally for §22.2 bound 2 retain the inert exclusions only to $z$. The same extra root in the integer sieve costs a factor comparable to $I(z)$, so the bound is now $O(J^{12} N_*/u)$ since $I(z)/I(P)\ll J^4$. In §22.3 take **nine** distinct log factors in the smooth-tail argument, giving $O(J^{12-18}N_*)$ per tail. Nonsquarefree losses are still $o(N_*)$. The nonconstant-digit loss relative to $N_*$ has only the extra $J^4$ beyond §22.4, and $(8E+37)/(20(E+6))<1/2$. This proves the claimed simultaneous conclusion. Neither inverse payments at 3 nor a global obstruction are asserted. ∎
