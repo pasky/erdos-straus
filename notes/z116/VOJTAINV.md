@@ -6,11 +6,12 @@ Result 2: In the two pure sectors the only exceptional rows come from **seven** 
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
-Result 6: **Full shifted-chart rigidity (§17):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
-Result 7: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott. For (V) the statement-to-paper match is unaudited here.
+Result 6: **Full shifted-chart rigidity (§17; another negative for this flip):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
+Result 7: **Quadratic sharpening (§18):** in II at subpower additive lag from a split target, any fixed power saving in the squarefree discriminant cost forces an exact row. With nonzero lag k is subpower and the discriminant has almost full squarefree part; there is also a quantitative small-power lag bound.
+Result 8: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §18 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -896,3 +897,74 @@ The unrestricted-F assertion really does allow more than §16's two elementary l
 Indeed `4EFB=(D+1)(1+4S⁴)=1+D Q`; the other identities follow from the formulas. Use `S=(D/2) (i!)^(i!) p^((i!)²)`. Then Q,A,k are integral for large i by the fixed congruences at zero, and (22) holds since `ord₂(4(D+1)/D)=5` and `ord₂ S→−1` profinitely. Coprimality of B,F follows by subtracting the two primitive quadratics (difference `4S`) and `7|S`; the other coprimalities follow from the identities and reduction at zero modulo p. We get `R→7p/D` with error of order `Q^(−1/4)`. Both B and F vary; taking only constant letters or only h=1 signed pentagons would miss it.
 
 **Assessment.** This identifies a rigidity of the shifted approach, not a way to produce a polynomial from an arbitrary prescribed prime. It leaves the adjustable-target problem, other denominator families and the original question of an ordinary solution open. No computation is an input to §17.
+
+## 18. Near-integral lag: any power saving can suffice
+
+Return to the quadratic-denominator approach. The following allows *much larger* squarefree part than §7, for a sharper approach. In particular it applies when testing nearby integer roundings to a split ratio. It will not be enough to round, even to a nearby multiple of h.
+
+**Theorem (PROVED rel. rational (V)).** Use chart II of §7, `P=p^j`, `H=log P`, the same phase on j and positive p-units k,W, `h|W`, `h|N`, `N=P+k`, `Δ=W(k²W−4N)>0`. We may use any fixed prime `p≥5` such that `−p` is not a square modulo `h∈{4,8}`. Fix rational `c>4` with `c(c−4)` a rational square. Put
+
+    A=k²W,    B=A−4N,     G=A−cN.
+
+For **nonzero** lag G with `|G|≤P^(η+o(1))`, `0≤η<1/2`, write `α=limsup log k/H`. Then
+
+    α ≤ a*(η) := (η+√(η²+4η))/2,
+    liminf log sf(Δ)/H ≥ 2−4a*(η)−2η.                                         (36)
+
+The second bound is only interesting when positive. For example `η=1/16` permits `log sf(Δ)≤0.7H` as a sufficient test for eventual exactness (the lower bound for nonzero lag is `>0.74`). For **subpower** lag (`η=0`), `log sf(Δ)≤(2−ε)H` for any fixed positive ε forces `G=0` eventually, hence ordinary solubility. This is measured against `Δ≪P²`. It is not a uniform assertion as the target moves. In fact exactness by itself pays: `k²|num(c)` since `(k,N)=1`. On fixing k, `c` is a p-unit by the equation. Phase gives `W₀=c(p+k)/k²` integral with the required divisibilities at p and away from p, and the discriminant at p is square by the split test, as in §7.
+
+### 18.1 Two successive gains at the real point
+
+Take a subsequence realizing α; we may suppose `α>η`. Positivity and the lag give `k≪√P` and `W≍P/k²`, so `α≤1/2`. Use §7.1's rational surface in II with `u=k/P,v=PW,z=A/N`. The starting height **after resolution** is at least `H−log k−O(1)`. Near the last real exceptional use regular coordinates `u,z−c` since `1/(vu²)=1/(z(1+u))`. Only one boundary component passes there. Blow up the centre as before. On its exceptional blow up once more at the direction `u=0,(z−c)/u=0`, again a smooth point of one boundary component. This is the direction of the strict transform of `z=c`, **not** of the old boundary.
+
+Put `L=H−log k`, `M=−log |z−c|`. The two additional log canonical terms give at least
+
+    min(L,M) + min(L,max(0,M−L)) − O(1) = min(2L,M) − O(1)
+
+from their real proximities, hence `≥(1−η−o(1))H`. Use reduced inverse boundary throughout. Even without any squarefree assumption the count is at most `log Δ+O(1)=2L+O(1)`. The strict excess is `≥(α−η−o(1))H`; (V) therefore forces a fixed curve. This is why a lag small relative to **k**, not only to P, matters.
+
+### 18.2 An elementary lacunary square-divisor bound
+
+By §7.2's two-end argument, before using any squarefree information, take `P=p T^n` and k,W polynomials over ℚ with p-unit constant terms, `T=p^((j−1)/n)`. Write `a=deg k=αn`, `g=deg G≤ηn<a`. Now `deg A=n`, and `k²|A` in the polynomial ring. With `∂=T d/dT`,
+
+    (∂−n)A = c(∂−n)k+(∂−n)G = c(a−n) k.
+
+Indeed the expression is divisible by k, of degree a, with the indicated leading ratio. Thus `k=K T^a+l(T)` with `deg l=g` and `l(0)≠0`, by comparing `(∂−n)G=c(a−∂)k`. Write `n=q a+r`, `0≤r<a`, so `q≥2`.
+
+We must have `(q+1)g≥a`. Otherwise reduce `cp T^n+G` modulo k, where `T^a≡−l/K`. If `r>g`, multiply first by `T^(a−r)` to get
+
+    cp(−l/K)^(q+1)+T^(a−r)G ≡ 0 mod k.
+
+This has degree `<a` and nonzero constant term. If `r≤g`, the direct reduction `cp(−l/K)^q T^r+G` has degree `<a` and must vanish identically. Degrees give `qg+r=g`, forcing `g=r=0`. In that case put `X=T^a`. The linear polynomial `K X+l` divides `cp X^q+c(K X+l)+G` twice. At `X₀=−l/K` the derivative gives `l=p q X₀^q`. This is impossible by p-order, since l is a p-unit but `0<1+ord_p q<q` for `p≥5`. This proves the claimed inequality. Consequently `η≥α/(⌊1/α⌋+1)≥α²/(1+α)`, proving the first bound of (36).
+
+### 18.3 Two errors and the dyadic exception
+
+Both errors
+
+    A−cP=G+ck,        B−(c−4)P=G+(c−4)k
+
+are `≤P^(a*(η)+o(1))` in absolute value. For large j the first cannot vanish because A is a p-unit. The second **cannot vanish either**. Otherwise `cP=k(kW−4)`, so `c∈ℤ[1/p]`. Since c is split, `c=2+x+1/x` with x positive rational. At every prime other than p, x must be a unit, so `x=p^i` for an integer i. Consequently all prime orders of c off p are even. The odd k is coprime to `kW−4`, forcing k square. This contradicts `k≡−p mod h`. Dropping that residue obstruction would invalidate this step.
+
+Apply abc (from (V) on the line) to each displayed nonzero error after clearing fixed denominators. Each of A,B has log radical at least `(1−a*(η)−o(1))H`: the common gcd in a primitive sum costs at most the same log amount as is saved by dividing it out of the error, and the P-term has bounded radical. Also `gcd(A,B)|4N`, and since it divides A its logarithm is at most `log |G|+O_c(1)` by clearing denominators. Thus
+
+    log rad(AB) ≥ (2−2a*(η)−η−o(1)) H.
+
+Use `sf(Δ)=sf(AB)` since `AB=k²Δ`, then `rad(AB)²≤AB·sf(AB)` to get (36). ∎
+
+### 18.4 Sharp caution at the square-root scale (PROVED by substitution, cost rel. (V))
+
+The numerical threshold for the **curve step** is not by itself a payment threshold. At `h=8` take
+
+    (p,d,e,l) = (131,8,2,562031), (241,44,2,3499383).
+
+Here `D=de`, `2D l=p³d+2p+e` and `l+p²≡0 mod 8`. With `P=pT²` as in (14) set
+
+    W=4D,     a=l/p−1/D,     k=a T+1/D,     c=4D a²/p.
+
+Then c is split since `(D a)²−pD=((p³d−e)/(2p))²`, with `c>4`. The k's are eventually positive integers: at p use `T→0` p-adically and elsewhere `T→1`, with `k(1)=l/p`. The two p-unit and h-divisibility tests hold, and
+
+    Δ=16D T ((D a²−p)T+a),       G=(8−c)aT+(4−c)/D.
+
+Thus `|z−c|≍P^(−1/2)` (8 is not split), yet `log sf(Δ)=(1/2+o(1))H` by §7.2 on the linear factor, strictly below twice the log contact rate. No actual square is supplied. Both are failures. This leaves no h-blind inference from a strict excess in §7.1 to ordinary payment. The other screens remain as in §7; no computation beyond the displayed arithmetic is needed in §18.
+
+**Gap (Assessment).** The new threshold allows almost the entire squarefree cost when the lag is subpower, but (36) says a fixed saving there is impossible off exact lifts, even at soluble primes. It does not show how to pick a successful rounding for four.
