@@ -1,0 +1,42 @@
+# REVIEW_WINDSEMI — cross-lab live hostile review of WINDSEMI (z116)
+
+Reviewer: RWINDSEMI (Claude Opus 5.5), cross-lab to WINDSEMI (GPT Astra). Branch `side-agent/z116-rwindsemi`.
+Investigator: WINDSEMI, branch `side-agent/z116-windsemi`, worktree `…-agent-worktree-0030`. Base `99d80fbd4`.
+Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; committed `notes/z116/WINDSEMI.md`).
+Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
+Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
+
+**Status: LIVE.**
+
+## 0. Calibration (independent engine)
+* `wl.py`: free-word decomposition in Γ(2)=⟨A=L²,B=R⁻²⟩, Rademacher Φ (product law checked on 2000 random pairs), ν via EISEN (5).
+  ν=1 and cone membership on every Type II pair at 13, 17, 29, 409, 3361 (EISEN Thm 6.1 replayed).
+* `cone.py`: paired-positive cone via EISEN §9 even-digit endpoints; min ν: 1 at 13, 409, 3361, 105; 2 at 4545, 25, 625;
+  min odd ν at 4545 is 3 (11,6,10) — agrees with EISEN §9 / RMINWIND #5.
+* `nuw.py`: on 514 cone loops (p=13,17,29 and 4545, q≤301) the real shear winding w of the positive nullword f·D⁻¹g⁻¹D equals ν
+  exactly (exact crossing count; float angle sums are unreliable at exponents ~p²).
+
+## 1. Pins reviewed
+| UTC | SHA | content | verdict |
+|---|---|---|---|
+| 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1) |
+
+## 2. Live critiques (summary; full text in D/WINDSEMI.review)
+* #1 12:40 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
+  winding results do not transfer; F1 must be run on longer nullwords.
+* #2 12:52 — 8-run positive nullwords at 9. Its claim "no six-run at 9" was **wrong**, retracted in #3.
+* #3 13:02 — retraction; six-run words with gcd(e,n)=1 exist at 9, 25, 49 (4 fractional runs): the six-run target holds at squares;
+  only the I/II decode is prime-only.
+* #4 13:20 — ν=w exactly; width one on the whole Θ-cone (proof sketch); Σ(h−1)<4w on 514 loops, attained at 4w−2; semigroup warning.
+* #5 13:58 — pin review 7f5010881 (below).
+
+## 3. Pin reviews
+### 3.1 `7f5010881`
+Replays: author `z116_windsemi_null.py` diff-clean. Independent: the 13 and 73 words are null, w=1, width one; the 5 word fails
+width; the 9 word (9,18,9,3,54,3) has denominators 3. A Type I six-run word at 73 was built from (3). At n=9,25,49,121 (box 300) there is
+no six-run solution with all fractional exponents of exact denominator n. An 8-run (1,2,2)-shape search (`s8.py`) finds 0 at 9,25,49 and
+both hits at 13 (EVIDENCE).
+Read line by line: §1 decode, §1 sign rigidity, §2 width/adjacency/h=1⇒p|k, (3) both ways, §3 half-plane lemma, alternate rescaling,
+gap inequality and the three case analyses — all correct.
+Fixes: (1) the F1 row claims square obstruction "restored" but this is proved only for N=6; (2) put the level hypothesis in the theorem;
+(3) expand the proof of (4); (4) §0 should say the 8/10 shapes are undecoded.
