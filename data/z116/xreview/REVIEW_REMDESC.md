@@ -1,0 +1,53 @@
+# REVIEW_REMDESC — cross-lab live hostile review of z116 REMDESC (Claude Opus RREMDESC)
+
+Investigator: REMDESC (GPT Astra), branch `side-agent/z116-remdesc`, note `notes/z116/REMDESC.md`.
+Reviewer scratch (independent engines, not committed): `.pi/side-agents/campaign-z116/RREMDESC-scratch/`
+(`chamber.py`, `sink.py`, `explore.py`, `bfs.py`, `comp.py`, `scan.py`), written from CRTWIND §4 definitions and the
+REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `D/REMDESC.review` (R1, R2, …).
+
+## Pins reviewed
+
+| pin | sections | verdict |
+|---|---|---|
+| `191c5aa2ef83203db4160abf1c76024bb2ee93c9` | §§0–2 gate, census | ACCEPT-WITH-FIXES (wording) |
+| `ccc98f9367a6d3011934dba7fe597cb0d5465775` | §§3–4 slope transfer | §3 ACCEPT; §4 ACCEPT-WITH-FIXES (triage/scope) |
+
+## 1. Independent replays (CERTIFIED-level coverage for §2)
+
+* **Chamber enumerator.** `chamber.py` reproduces CRTWIND row/mark counts exactly at 73, 193, 241, 409, 577, 2521,
+  3361, 2017, 28921 (e.g. 28921: II 61, I 688, marked 44 = CRTWIND `flow.txt` 749/44).
+* **§2 plateaus.** 193 `{(11,2,20),(19,2,17)}`, 9769 `{(19,2,1214),(515,2,1028)}`, 19441 singleton `(43,17,284)`, all
+  II, G=1, e=1: reproduced.
+* **193 unrestricted-slack component** (all lifts, any e, any role, both types, all squarefree G): exactly 3 states,
+  rows `(2,9,3),(2,17,1)`, labels 11,19,47,71,163, no mark. Reproduced by REMDESC independently.
+* **§2 census.** Reviewer engine `bfs.py` over all 4519 primes p∈𝔐, p≤2·10⁶: every (E,depth) count identical to the
+  REMDESC C++ engine at limit 2·10⁶; 245 closed, closed-list hash 542981537 identical. 16 first-of-class spot checks
+  between 2·10⁶ and 10⁸ (including depth 5 at 74833441, E=17 closed at 91599841, last closed 99978841) agree.
+  `panel` replay diff-clean.
+* **Reviewer-originated data (unverified by author):** the full E=∞ label-sharing component of the Lemma-4 source is
+  barren at 193 only among all primes p≡1 (8) below 60000; elsewhere it contains marks. The closed primes of §2 are
+  artefacts of monotonicity in e, not of connectivity.
+
+## 2. §3 theorem (negative-slope height of marks) — ACCEPT
+
+Checked line by line: (2) `L_u v = pj − hu`; identity `L_uL_v=(4Ge−c)²+4GPj²` (sympy, both types); II chain
+`v≥p/(2H)`, `Gu≤H`, `BL_u+A≥p`, `t≪H`, `p≤4GBu²+At≪H³`; I integrality of m,n,N, `4Gj|m+A+B`,
+`(pn−A)(pN−Bk²)=AB(p+k)²`, `pR=Bk²n+AN+2ABk`, (3), the case `Bk²≤p/2 ⇒ nN≤16H² ⇒ k≤17H² ⇒ p≤4674H⁷+O(H⁴)`,
+`D=m²−4AB>0`, `(2Ap−mk)²−Dk²=−16A²Gj²` and the X^{o(1)} count. Minor fixes: state `p>2H²` in II; uniformity of
+X^{o(1)}.
+
+## 3. §4 infinitely many isolated slopes — math ACCEPT at sketch level; triage objection
+
+Checked: congruence system ⇒ p≡1 (8), p∈𝔐, q least 3 mod 4 NR, M,V odd and prime to F, unique e=1 minimizer
+(2,V), slope −16/(3q), Q-mark `(Q,1,1,(p+Q)/4,0)` of slope 4/Q. Sieve exponent `2z−1−1.4log z≈0.899<1` with
+`q=L^{1−o(1)}`; large deviation `P(W≥1.4J)≤L^{−0.07+o(1)}`; rest relies on z79 WILD_ES §8 and z109 WILD §4 (reviewed
+earlier, not re-audited here).
+**Objection (Assessment).** The barred class (4) is not the slope action of any proposed move (label moves, transposition
+multiply the slope by t/L_u of height ~p), and one sign-reversing map of height O(log p) escapes at every constructed
+prime. Proposed: Triage METHOD-CX, and the escape stated in the §0 Result sentence.
+
+## 4. Watch items status
+
+* Hidden B2: REMDESC agrees every move test is a divisor search (§1 "Both are searches").
+* Connectivity-as-descent: not committed; full components are giant except 193.
+* F1–F4: screens table present; no ES implication claimed. No CLAIMED item.
