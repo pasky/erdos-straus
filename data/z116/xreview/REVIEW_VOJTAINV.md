@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -37,6 +37,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 15:14 | `2e8530b99c3bacb019201571caeb286e42d4adb9` §15 + `scripts/z116_vojtainv_near.py` | full (§11 below) + replay + independent construction | **ACCEPT** |
 | 15:23 | `56aa3f322c27c4a22046716cd9e6ab45c5776f1d` §16 + `scripts/z116_vojtainv_slots.py` | full (§12 below) + independent pivot enumeration | **ACCEPT** (C3, C4) |
 | 15:54 | `ba2dc7276b495fff245da2e3249130f6af2942f3` §17 | full (§13 below) + exact replay of §17.4 | **ACCEPT** |
+| 16:12 | `48417ee108db4b484719aa665c740c90c1c0c8d3` §18 | full (§14 below) + replay of §18.4 | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -374,3 +375,22 @@ exact `4/P` representation, `ord₂t=25, 289`, `ord_p t=144, 2304`, and `|R−7p
 
 Assessment: another negative for the flip — at p≡1 (24) the full shifted chart is fed only by (possibly non-elementary)
 deformations of ordinary solutions. Verdict ACCEPT. Triage BARRIER-SCOPED (merge with §16). No STATUS delta.
+
+## 14. Pin `48417ee10` — §18 near-integral lag in chart II
+
+Claim (rel. (V)): in chart II at `P=p^j` with split target c>4, nonzero lag `G=k²W−c(P+k)` of size `P^{η+o(1)}`
+(η<1/2) forces `limsup log k/H ≤ a*(η)=(η+√(η²+4η))/2` and `liminf log sf(Δ)/H ≥ 2−4a*−2η`; for subpower lag any fixed
+power saving in sf(Δ) forces exactness and hence ordinary solubility.
+
+Hand verification: the two successive one-component blowups and `min(2L,M)`; count `≤log Δ=2L`; the Euler-operator
+identity `(∂−n)A=c(a−n)k` and the lacunary shape `k=KT^a+l`; both reduction cases and the double-root p-order endgame;
+non-vanishing of both errors (the dyadic/split argument `c=(p^i+1)²/p^i` ⇒ k square, contradicting `k≡−p (mod h)`);
+abc on the errors, gcd bound, `AB=k²Δ`. No gap.
+
+Replay of §18.4 (mine, `D/RVOJTAINV-scratch/f18.py` and exact rationals): both F2 families satisfy their defining
+identities; Δ and G formulas verified symbolically; c split; at the phase-admissible `T=p^m` the k are positive
+p-unit integers with `8|N`, and `log|z−c|/log P → −1/2` (−0.4989, −0.4995 at 131; −0.4906, −0.4953, −0.4977 at 241).
+
+Assessment: a further rigidity — rounding to a split target cannot save squarefree cost off exact lifts, and strict
+§7.1 excess on a fixed curve occurs at both failures without payment. Verdict ACCEPT. Triage BARRIER-SCOPED. No STATUS
+delta.
