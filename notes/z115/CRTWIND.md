@@ -1,8 +1,8 @@
-Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; the compact source gives 4e*(p)+7 ≤ √(p+32) for the capped relaxation.            Label: PROVED (§5 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
+Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; two integral 5-rotations bound the source and give 4e*(p)+3 ≤ 3√(p/41) for the capped relaxation at p ≥ 41.            Label: PROVED (§§5,9 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
 Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); §§7–8 pending.
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R10 on the first rotation, §9 cross-review owed.
 Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3)
-STATUS delta: §1B replace only the explicit estimate by “4e*(p)+7 ≤ √(p+32) at primes p ≡ 1 (8) (notes/z115/CRTWIND.md §5, rel. Dirichlet; internal cross-review, priority unverified).”
+STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; cross-review owed, priority unverified).”
 
 # CRTWIND — changing the type at the K turn
 
@@ -165,7 +165,14 @@ $$
 $$
 Permuting the three entries of the triple only changes basis up to orientation: they are minus the pairings of $e,-f,f-e$ for the displayed basis $e,f$. This proves the claimed bijection and signs.
 
-The swap is multiplication by $L$. In fact $\langle e-f,e+f\rangle$ is the index-two even-norm sublattice. With inner product divided by 2, its diagonals are $z,z+2(x-D)$ and its off-diagonal is $-(z-D)$, giving the swapped token up to sign. In the ideal realization $I=(x,W+\sqrt{-p})$ with norm divided by $x$, multiplying $I$ by the prime above 2 gives exactly that sublattice (inclusion by even norm and odd $x$, then index), and doubles the normalizing denominator. Thus a fixed token requires $a^2=L$. The order of $Q$ is even, and its half power is $L$, so the order is a multiple of four by the signs. Hence $Q^{\operatorname{ord}(Q)/4}$ is a solution. There are exactly two solutions, inverse to one another, by the order-two kernel of squaring. This proves part 1.
+The swap is multiplication by $L$. In fact $\langle e-f,e+f\rangle$ is the index-two even-norm sublattice. Explicitly,
+$$
+ \frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}
+ \begin{pmatrix}x&W\\W&y\end{pmatrix}
+ \begin{pmatrix}1&1\\-1&1\end{pmatrix}
+ =\begin{pmatrix}z&D-z\\D-z&z+2(x-D)\end{pmatrix},
+$$
+giving the swapped token up to sign. In the ideal realization $I=(x,W+\sqrt{-p})$ with norm divided by $x$, multiplying $I$ by the prime above 2 gives exactly that sublattice (inclusion by even norm and odd $x$, then index), and doubles the normalizing denominator. Thus a fixed token requires $a^2=L$. The order of $Q$ is even, and its half power is $L$, so the order is a multiple of four by the signs. Hence $Q^{\operatorname{ord}(Q)/4}$ is a solution. There are exactly two solutions, inverse to one another, by the order-two kernel of squaring. This proves part 1.
 
 Before omitting the ambiguous positives, a negative vertex $[n]$ has as its two positive neighbours $[nQ]$ and $[nQ^{-1}]$, distinct since neither $n^2$ nor $Q^2$ is trivial. The two missing incidences are exactly at $[Q]$ and $[LQ]$. Remaining positive edges have two distinct ends by the same calculation at a nonambiguous $a$. Thus there is a single path (an isolated vertex if both deficits are there) and all other components are cycles, allowing parallel edges. The alternating odd and even powers of $Q$ up to its half power describe this path, so the quarter power lies on it. ∎
 
@@ -173,7 +180,7 @@ Before omitting the ambiguous positives, a negative vertex $[n]$ has as its two 
 $$2D i\equiv-(p+D^2)/x\pmod q,$$
 and also $D$ reduced modulo $t=x/q$. Indeed the corresponding ideals of norm $x$ are primitive at $q$: multiplication at the supported prime extends its power by one, and at its conjugate cancels one norm-$q$ factor up to a rational scalar. These are exactly the two neighbours. In each case $t\equiv3\bmod4$. Choose the even representative $0<W<t$ modulo overall sign. Set $y=(p+W^2)/t$; if $y<W$, exchange $t,y$ and reduce the root again (now modulo $y$). This is a basis exchange and shear up to orientation. The retained label decreases strictly, remains $3\bmod4$ and cannot divide $p$, so the reduction terminates. Sort the two labels so $W<t<y$; equality of labels would give the excluded tied triple. The negative token is $(t,(t+y)/2-W,t-W)$.
 
-**Screens.** The odd count by itself does **not** solve F1: $\mathcal U(49)$ even has the fixed token $(5,5,1)$. The essential step is the negative prime $q$ used to attach positive tokens; it does not exist at a square. The group proof uses the fundamental discriminant, the unique involution in the class group and the two-genus split at the prime. No assertion about composite zeros. The CRT projection of the chambers below retains the square-4 test of §1, and all marks of §4, not a single-field restriction.
+**Screens.** The oddness here amounts to the classical Rédei 4-rank fact $4\mid h(-4p)$, not new class-group information. `FRONTIER.md` §4 item 9 distinguishes this from the actual divisor class; `Z52D_PARITY.md` Task 2 reports no association of the tested 2-power data with certificate parities. The odd count by itself does **not** solve F1: $\mathcal U(49)$ even has the fixed token $(5,5,1)$. The essential step is the negative prime $q$ used to attach positive tokens; it does not exist at a square. The group proof uses the fundamental discriminant, the unique involution in the class group and the two-genus split at the prime. No assertion about composite zeros. The CRT projection of the chambers below retains the square-4 test of §1, and all marks of §4, not a single-field restriction.
 
 ## 8. The parity equation and the missing support
 
@@ -210,3 +217,40 @@ One exact engine using the §6 enumerator and independent least-denominator chec
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_flow.py | diff -u data/z115/crtwind/flow.txt -
 ```
+
+## 9. Two rotations force a divisor on the Pell carrier
+
+The swap in §7 uses the two diagonals of an index-two sublattice. They let a *fixed* rational rotation force a multiple of 5 on a finite set. This yields a stronger bound on the location of the source; it does not force the moving divisor class (1).
+
+**Theorem 8 (PROVED rel. Dirichlet for existence of $q$).** Let $p\equiv1\pmod8$ be prime, $p\equiv\pm1\pmod5$. With the least prime $q$ of Lemma 4,
+$$41q^2\le9p.$$
+This bound is sharp as stated: $p=41,q=3$. The Type II source of Lemma 4 has $d>s$, so both $r$ and $s$ are strictly within its shift budget. For **all** primes $p\equiv1\pmod8$, $p\ge41$ (including $p\equiv\pm2\pmod5$),
+$$4e^*(p)+3\le 3\sqrt{p/41}.$$
+This supersedes only the explicit estimate, not the asymptotic or computational results in `STATUS.md` §1B. No external priority claim.
+
+*Proof.* Consider positive definite integral Gram matrices of determinant $p$. If $n$ is the norm of a primitive vector, then $-p$ is square modulo $n$: extend it to an integral basis and use the determinant. Thus any divisor $m\equiv3\pmod4$ of such an $n$ is at least $q$, by taking a prime factor $3\bmod4$. If $5\mid m$ it is at least $5q$, by applying the same argument to $m/5$.
+
+**Rotation principle.** For $j=1,2$ set
+$$
+ R_1=\begin{pmatrix}1&-2\\2&1\end{pmatrix},\quad R_2=\begin{pmatrix}1&-4\\1&1\end{pmatrix},\qquad
+ A\longmapsto R_j^T A R_j/5.
+$$
+Each map preserves the determinant. For $R_1$ it preserves the trace; for $R_2$ it preserves $4A_{11}+A_{22}$. Neither can be iterated forever on integral matrices. Indeed on a positive definite slice each of these linear bounds gives a finite set of integral matrices. In the first case $R_1/\sqrt5$ is a rotation; in the second conjugate $R_2/\sqrt5$ by $B=\operatorname{diag}(1,2)$ to obtain exactly $R_1/\sqrt5$, working on $B^{-T}AB^{-1}$. If the rotation angle is $\theta$, $2\cos(2\theta)=-6/5$ is not an algebraic integer, hence $\theta/\pi$ is irrational. A repetition forces the symmetric matrix in the rotating coordinates to commute with a nontrivial rotation other than a half-turn, hence to be scalar. This would make $p$ or $p/4$ a rational square. Crucially, one uses the **same** rotation throughout, never reversing it.
+
+**First slice.** Write $A=\begin{pmatrix}x&w\\w&y\end{pmatrix}$ with $x,y\equiv3\pmod4$ and $w$ even. The labels
+$$x,\ y,\ (x+y\pm2w)/2$$
+are all $3\bmod4$: $xy=p+w^2$ gives $x+y\equiv6$ or $2\bmod8$ according as $w\equiv0$ or $2\bmod4$. Each is a divisor of a primitive norm. Unless 5 divides some label, neither axis and neither slope $\pm1$ is isotropic modulo 5. There are exactly two isotropic lines since $-p$ is a nonzero square there. These must be slopes $\pm2$. Both columns of $R_1$ are on the slope 2 line, so the rotation is integral. It stays in the same slice: the new diagonals are $(x+4w+4y)/5,(4x-4w+y)/5$ and the new off-diagonal $(2y-2x-3w)/5$. By the principle, we must eventually have a label divisible by 5. Pair it with the other label having sum $x+y$. Therefore **every** such matrix satisfies
+$$ x+y\ge6q.\tag{2}$$
+
+**Second slice.** Now take $A=\begin{pmatrix}x&v\\v&y\end{pmatrix}$, $x\equiv3\pmod4$, $v$ odd, $y\equiv6\pmod8$. Use the labels
+$$ x,\ y/2,\ (4x+y\pm4v)/2,$$
+again all $3\bmod4$ and divisors of primitive norms. If none is divisible by 5, slopes $0,\infty,\pm2$ (use vectors $(2,\pm1)$ for the last two) are excluded. Both slopes $\pm1$ are isotropic, and both columns of $R_2$ lie on the slope 1 line. The new entries are $(x+2v+y)/5,(16x-8v+y)/5,(y-4x-3v)/5$ in diagonal, diagonal, off-diagonal order. Thus the same slice persists until some label is a multiple of 5.
+
+Write $T=4x+y$ at that step. If 5 divides $x$ or $y/2$, then $T\ge14q$. Otherwise change the sign of $v$ if necessary **after stopping** so that $F=4x+y+4v\ge10q$. Replace the second basis vector by its difference with the first. This gives a first-slice matrix with off-diagonal $v-x$ and second diagonal $x+y-2v$, so (2) gives $T_1=2x+y-2v\ge6q$. Hence $3T=F+2T_1+4x\ge26q$. This proves on the entire second slice
+$$ 4x+y\ge26q/3.\tag{3}$$
+
+At $x=q$ take the odd root $v$ of Lemma 4 and $y=(p+v^2)/q$. Inequality (3) and (2) for the sheared matrix say
+$$ p\ge (14/3)q^2-v^2,\qquad p\ge 5q^2-(q-v)^2 $$
+respectively. Use the first if $v\le q/3$, the second otherwise. This gives $41q^2\le9p$. In the source $4q(d-s)=p+q+4r^2-4q^2>0$. Corollary 5's free carrier now yields the cap bound. At the two remaining classes modulo 5 one has $e^*=0$ directly: for $p\equiv2,3\pmod5$ take $k=3,7$ respectively, $G=5,W=1,P=1,x=21/k$ in §1. Indeed $20\mid p+k$ and $xk=1+4G$. This uses the same identities as `notes/z84/GEOM_LATTICE.md` Prop. 7 and works here also without the mod-3 restriction. The factorization in Lemma 1 needs only $p\equiv1\pmod4$. ∎
+
+**Limit of this forcing.** The terminal labels yield a smaller nonresidue after removing 5, not a factor of $N$ in the class $r\bmod t$ of (1). Even $d>s$ is not such a factorization: the 28921 anchor has $d=655>s=7$ and is barren. Thus the rotations do not supply the missing fixed points of Proposition 7.
