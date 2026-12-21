@@ -1,0 +1,29 @@
+all unit classes, 1<=C<=200: [(0, 62187), (1, 2542), (2, 207)]
+full 41 labels 3 doubles 1
+full 101 labels 6 doubles 1
+full 73 labels 3 doubles 0
+full 193 labels 2 doubles 0
+full 241 labels 4 doubles 0
+full 409 labels 6 doubles 0
+full 577 labels 7 doubles 0
+full 2521 labels 3 doubles 0
+full 3361 labels 2 doubles 0
+full 5569 labels 10 doubles 0
+full 9601 labels 6 doubles 0
+full 21841 labels 11 doubles 0
+full 23929 labels 28 doubles 0
+full 83449 labels 15 doubles 0
+witness 102001 23 [1]
+witness 329617 15 [2]
+witness 712321 23 [3]
+witness 1134241 7 [1]
+witness 1724209 39 [5]
+witness 1726201 239 [24]
+witness 5212561 87 [11]
+witness 8813281 111 [2]
+full 9 labels 0 doubles 0
+full 25 labels 0 doubles 0
+full 49 labels 0 doubles 0
+full 121 labels 0 doubles 0
+full 625 labels 0 doubles 0
+full 4545 labels 0 doubles 0
