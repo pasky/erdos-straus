@@ -12,6 +12,7 @@ Status: IN PROGRESS.
 | 00:27 | `1e636aba7d3c9fbe3f697dcdb3e050b7607762bc` | §6 Hardy separation (7), Dedekind lift (8); §7 Siegel periods (9), Hecke transfer (10), scale spectrum (11); `scripts/z115_ladic_hecke.py`, `data/z115/ladic/hecke.txt` | ACCEPT-WITH-FIXES (§6.3) |
 | 00:36 | `960855d7485ee20d5f3909894b698acc378c92ed` | §8 divisor-free Type I/II matches (I),(II) for unit pairs at any n≡1 (L); `scripts/z115_ladic_match.py`, `data/z115/ladic/match.txt` | ACCEPT-WITH-FIXES (§6.4) |
 | 00:55 | `04b372b11e47fdd2b122ea6057a083027b346b69` | §9 factor-three gap (12)–(14); `scripts/z115_ladic_gap.py`, `data/z115/ladic/gap.txt`; §8 retitled per #14 | ACCEPT-WITH-FIXES (§6.5) |
+| 01:18 | `03067b8479595aa4c3ac53ae9b5038917293fff0` | §10 positive cap 5S≤d+4 (15), 1/5 family at n=24k+1, transfer identities; gap script/data extended | ACCEPT-WITH-FIXES (§6.6) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -45,7 +46,10 @@ Status: IN PROGRESS.
   "divisor-free" is no structural gain; the real content is J_i+J_y=(i+y)/e₀ (author agreed 00:44).
 * #15 — square-wave autocorrelation S=Σcos(π⌊Va/d⌋/2) replayed (3864 pairs) and the 1/3 gap (d<400); rigidity of a single
   pair; any use needs weights concentrated on solutions (B3).
-* #16 — pin 5 audit (§6.5).
+* #16 — pin 5 audit (§6.5); R16.4 Hecke (10) analytic check.
+* #17 — 1/5 resonance family replayed; higher modes cannot cross the gap; any a/b→1/1 transfer must fail at 8/241, not apply at 4545.
+* #18 — positive cap (d+4)/5 replayed pre-pin.
+* #19 — pin 6 audit (§6.6).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -79,6 +83,11 @@ Status: IN PROGRESS.
 | S=J_i+J_y square-wave formula; S/d≤1/3 unless V≡1 (4d) (live 00:51) | `sq.py` | 3864 pairs; d<400 max 1/3 at (3,5) |
 | §9 dichotomy (12) for d_I, d_II, composite n incl. 625, 4545 | `gap9.py` | 51022 tests, 160 matches (S=d), 0 violations |
 | pinned script pin 5 | `pin5/g.py` | REPLAY-OK |
+| 1/5 family (1,(p+3)/4), p≡1 (24) (live 01:11) | inline | S/d_II→1/5⁻ at 12 primes 73…673 |
+| §10 (15) cap + equality classification | `cap5.py` | all d<300: 0 violations, 117 equality cases exact |
+| §10 "only V∈{5,5⁻¹} above 1/5" for d≥200 | `cap5np.py` (numpy) | d∈[200,700]: 0 exceptions, max other 0.12 |
+| §10 example n=24k+1 incl. squares | inline | 25, 49, 73, 241, 625 exact |
+| pinned script pin 6 | `pin6/g.py` | REPLAY-OK (1.3 s) |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -93,7 +102,8 @@ What the lane established (author labels; my audit in brackets):
 2. *Dictionaries (PROVED).* (4): Fricke coefficients = inversion counts, contacts = FREE §1 records; (5): Type II ⟺
    equality in a pointwise-bounded box sum ("cyclotomic trace"); (7)/(8): Hardy-sum separation Z=J_i+J_y−1 and the
    integer lifts F_i≡(i/p) (4); §8: ET Lemma 1.2 Type I/II tests at a pair with the cofactor (u+v)/e computed by J_i+J_y
-   (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap. [all replayed independently; composite and
+   (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap; §10: positive cap (d+4)/5 with the square-blind
+   1/5 family. [all replayed independently; composite and
    L=8 controls behave as F1/F2/F3 require]
 3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
    (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
@@ -168,3 +178,13 @@ else 3|S|≤d (sharp at n=41,(1,13)); via (13)–(14) S is the square-wave autoc
 near-solutions; it is a rigidity of the single pair, not an enlargement of the target. Forcing via averages is B3
 (#15). NULL agreed.
 **Fixes.** F1 small-d scope sentence; F2 §0 keep the dictionary summary of §§5–8. **Verdict: ACCEPT-WITH-FIXES** (minor).
+(F1, F2 applied in pin 6.)
+
+### 6.6 Pin 6 — `03067b847`
+**Claim (§10, PROVED: lattice argument d≥200 + exhaustive d<200).** Off a match 5S≤d+4, equality iff d≡1 (5) and V∈{5,5⁻¹};
+for d≥200 only V∈{5,5⁻¹} exceed 1/5; uniform near-cap family n=24k+1, (1,6k+1), also at squares; transfer identities
+4Ai=ap+e, 4By=bp+e, 4(A+B)=qe; direct e=3 transfer fails at p=73.
+**Audit.** cap5.py (d<300), cap5np.py (d∈[200,700]) independent; example replayed at 25,49,73,241,625; proof read.
+**Scope findings.** Rigidity only; the near-cap value is square-blind (attained at 625), so the cap can never be the T1-false
+step. NULL agreed. **Fixes.** F1 square-blindness sentence; F2 finite-check range in the theorem line.
+**Verdict: ACCEPT-WITH-FIXES** (minor).
