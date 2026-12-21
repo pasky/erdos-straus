@@ -1139,6 +1139,12 @@ The ceiling costs no extra order since $(R+1)^n\le k$. Choosing $\eta,\delta$ sm
 
 **Screens / gap.** The nonresidue at $\ell$ is indispensable (F1); prime minimality and reciprocity at the input are used (F3). Here $k\equiv3\pmod8$ makes $p+k$ **not** divisible by 8 (F2), and no mark or integral restricted line is forced (F4). The nonlocal move now pays with an explicit positive cap, but neither exponent reduction nor this diameter saving puts the digits within the cap-zero box. This is the remaining unpaid step.
 
+### 21.5. One alphabet gives full squareclass rank at the §20 threshold
+
+**Corollary (PROVED rel. effective Burgess, Pólya–Vinogradov, Weil and fixed-AP PNT; cross-review owed).** At every sufficiently large prime $p\equiv1\pmod4$ one can obtain the §20 bound even requiring the subgroup to have **odd index**. In particular effective Linnik is dispensable for the asymptotic estimate. This need not hold for the *first* subgroup break.
+
+For large $\ell\equiv1\pmod4$ run §§21.1–2 with only $b_1,F_1,a_1$, $B=b_1$, $Q$ built from $8F_1^2$ and the possible extra prime $a_1$. One large $b_1$ suffices by the same mass argument. The rectangle estimate holds with $B$ prime, now just the prime Weil bound. Thus $A_1$ spans the Jacobi-positive hyperplane modulo $k=\ell s$ as in §21.3; adjoining $M$ gives full rank, hence odd index. Also $O\mid b_1 F_1$ with $-pO$ square modulo $k$ gives the §19.2 compact II construction at $G=O$, since $p\gg O k^2$ with room to spare. Here $k\le2\ell b_1^{3/2+\eta}$ as wanted. If $\ell\equiv3\pmod4$ use the prime level $\ell$ and $p$ itself; if $\ell=2$ use 3 and 2. At bounded odd $\ell$ the fixed-progression prime level $k\equiv-p\pmod{4\ell}$ of §20.4 has the nonsquare letter $\ell$. This proves the corollary; the one-alphabet argument does not give the second list of non-omitted letters needed in §21.3. ∎
+
 ## 22. An unconditional growing obstruction to paying at the forced levels
 
 **Theorem (PROVED rel. Bombieri–Vinogradov, Brun–Titchmarsh, Mertens and the classical divisor bound).** For **every** sufficiently large prime $\ell$ and every integer $0\le E\le(\log\ell)^{1/100}$, there are infinitely many primes $p\equiv1\pmod{840}$ of least nonresidue exactly $\ell$ with this property. Put
@@ -1209,7 +1215,7 @@ by the choice of $\gamma$. The remaining primes have none of the asserted paymen
 
 ### 22.4. Programming the exact minimum cap
 
-**Stronger theorem (PROVED rel. §§22.1–3 and Dirichlet's theorem; cross-review owed).** With the same $\ell,E,J$, prescribe **any** integer $0\le C_m\le E+1$ independently for each $m\in\mathcal M$. There are infinitely many such $p$ with exactly the same list of forced levels through $\ell J$, for which the **minimum** cap over all three faces at each $m$ equals $C_m$. The upper endpoint is attained on the direct moving face $K=(p+m)/4$, with integral Type II payment when $C_m=0$. Moreover at **every** such $m=\ell s$, the primes of $K$ generate $(\mathbb Z/m)^*$ and separate reserved prime factors of $K$ pay the entire subgroup
+**Stronger theorem (PROVED rel. §§22.1–3 and Dirichlet's theorem; cross-review owed).** With the same $\ell,E,J$, prescribe **any** integer $0\le C_m\le E+1$ independently for each $m\in\mathcal M$. There are infinitely many such $p$ with exactly the same list of forced levels through $\ell J$, for which the **minimum** cap over all three faces at each $m$ equals $C_m$. The prescribed cap is attained on the direct moving face $K=(p+m)/4$, with integral Type II payment when $C_m=0$. Moreover at **every** such $m=\ell s$, the primes of $K$ generate $(\mathbb Z/m)^*$ and separate reserved prime factors of $K$ pay the entire subgroup
 $$
  \{1\}\times\{u\in(\mathbb Z/s)^*:(u/s)=1\}
 $$
