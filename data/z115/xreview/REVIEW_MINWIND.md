@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 00:48 UTC).
+**Status: LIVE** (last update 00:56 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -23,6 +23,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 | 23:46 | `cb47a0b98b617a8a9fa75509e7f9d00f103b2924` | §5 meeting theorem: four-switch O→E / E→O legs meet ⟺ anchor (Type II, outer letter | (p−1)/4) or double divisor; explicit splices incl. wrapped 1889 | **ACCEPT-WITH-FIXES** (§3.2); fix 1 applied in c5de43869 |
 | 00:21 | `c5de438690b310ea069b80510e9320f4137280f1` | §6 unbased winding one ⟺ p+k=4Cxy, k∣(x+y)²; prime two-eigenline rigidity (≤1 reduced packet per (g,L)); based ⟺ reduced r=1; traps 3361, 285, 4545 | **ACCEPT-WITH-FIXES** (§3.3); fixes applied in 271329a70 |
 | 00:28 | `271329a7021c625f9290b927410c698695a05a2b` | §7 trace rigidity: ≤1 reduced squarefree packet per N=g²CD, ≤1 Type II triple per Y+Z; strict unit-power obstruction (one-way); 1209542881 incomparable powers | **ACCEPT** (§3.4) |
+| 00:51 | `280eaeb417c54d5c71298e410aadfc09dac5677f` | §8 odd winding ≪p^{1/5} at every prime p≡1 (4) (core of the Schreier graph avoiding near-aligned cusp directions, constant marks per directed path) | **ACCEPT-WITH-FIXES** (§3.5; by reading) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
@@ -41,6 +42,8 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
   r=1 (one-variable quadratic value) representative — the B2 shape; §6 uniqueness = ≤2 representation orbits of a prime. Author agreed 00:33.
 * #11 00:40 — 'p→1' polynomial-menu barrier is the classical trap-point shape (merge with FRONTIER lines); even ν=2 exists at 25, 625;
   reviewer proof that λ_N is the least unit of disc 16L(N−1).
+* #12 00:50 — gap list (a)–(d) for the p^{1/5} sketch; author answered in pin 280eaeb41.
+* #13 00:55 — §8 read line by line; ACCEPT-WITH-FIXES (RECORD-on-relaxation needs 'cross-review owed'; ineffective; exponent 1−δ remark).
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
@@ -75,6 +78,15 @@ Author replay reproduces `trace.txt`. Independent (`trace.py`): all 80 primes p�
 no square N, ≤1 Type II triple per Y+Z, paid ⟹ present; 9 power pairs (N,N′) both present with N unpaid, converse presence 9/9.
 1209542881: both triples exact, N=(T_j(93)+1)/2, j=3,5. Proof read except the |i|<h hyperbolic-coordinate bound (checked numerically only).
 Remark: uniqueness/obstruction given a packet; no supply. Priority vs z92 ADVERSE §9 / z113 HSUPPLY not checked by me.
+
+### 3.5 `280eaeb41`
+By reading (no numerical test of the bound is possible). Checked numerically: four-step squared-length product 25−256z+1024z² ≥9
+(200k random rows); negative→regular CF conversion (bounded regular digits from bounded 2-runs). Proof structure: §8.1 retention ≥7/8 per label
+(conditions 1–3, finite three-direction set Φ, ≤2 near-alignments), induced expansion on J⊂S (5/8+1/8), §8.2 anchors avoid Φ and (9) after
+≤2|B_l|+1 F-shifts, §8.3 O(1) marks per directed path via a↑, d↓ and jumps ≥min(b,c)≫√p at marked crossings, then EISEN §11 cut integration.
+No gap found. Fixes: RECORD-type on a relaxation (EISEN 12.1 p^{3/10+ε} → p^{1/5}) — needs 'cross-review owed' until a second audit;
+ineffective constants in Result line; Bourgain–Gamburd citation line; [RMINWIND, unverified] dimension→1 would give p^ε (remark only).
+Level-uniform (4545 min odd ν=3), cannot reach ν=1.
 
 ## 4. Independent replays
 | claim | script | result |
