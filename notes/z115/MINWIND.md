@@ -5,7 +5,7 @@
 Result: Winding one is not forced. At every prime `p≡1 (4)` there is an odd winding `≪p^{1/5}` in the actual based positive cone (§8; constants not evaluated); the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z` (§§6–7). No arithmetic progression forces unbased winding one from a finite menu of large trace parameters (§10).
 Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified; §8 uses congruence expansion and the EISEN §11 finite IFS check; §§9–10 use Chebotarev and class field theory, §9 quantitative clause uses Lean-checked Dedekind ERH; §10 uses classical genus theory, the class number formula and Siegel's L-value theorem, not GRH); EVIDENCE (finite tests).
 Scope: §3 excludes finite rational extraction only from an adversarially supplied K4, not a search across words or unbounded factor data. §5 meetings are restricted Type II events, not forcing. §10 concerns unbased traces only: a based trace has `N>√p` anyway. No proof of Type II, ES or eventual ES.
-Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8–9 read §§6–7 (c5de43869, 271329a70) and checked the packet examples and trace tests; #13 read §8 at 280eaeb41 (minor fixes applied); #15 accepted §9 at 75b688eba; #19 accepted §10 with fixes at a52edd755 (the subsequent elementary two-character argument plus Siegel replaces the GRH input).
+Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8–9 read §§6–7 (c5de43869, 271329a70) and checked the packet examples and trace tests; #13 read §8 at 280eaeb41 (minor fixes applied); #15 accepted §9 at 75b688eba; #19 accepted §10 with fixes at a52edd755; #20 accepted the two-character argument plus Siegel replacing GRH at 456f6277d.
 Triage: RECORD (§8 relaxation, repository only, cross-lab review by reading, no external priority claim); BARRIER-SCOPED (§§3,7,9–10); NULL (§5); METHOD-CX (§6).
 STATUS delta: none
 
@@ -97,9 +97,10 @@ ulimit -v 900000
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_k4.py | diff -u data/z115/minwind/k4.txt -
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_splice.py | diff -u data/z115/minwind/splice.txt -
 timeout 30 uv run --offline --no-project python -B scripts/z115_minwind_trace.py | diff -u data/z115/minwind/trace.txt -
+timeout 30 uv run --offline --no-project python -B scripts/z114_eisen_theta.py | diff -u data/z114/eisen/theta.txt -
 ```
 
-The first script tests `ab|N` by direct divisor pairs and reconstructs solutions in rational arithmetic. The unordered II census at small controls uses `k=(a+b)/c≤ab+1≤abd+1`, hence `3k≤p+4`. Only one K4 representation per (★) zero is needed. The splice replay checks integer matrices for six anchored examples and one wrapped one, not a reconstruction of the tessellations.
+The first script tests `ab|N` by direct divisor pairs and reconstructs solutions in rational arithmetic. The unordered II census at small controls uses `k=(a+b)/c≤ab+1≤abd+1`, hence `3k≤p+4`. Only one K4 representation per (★) zero is needed. The splice replay checks integer matrices for six anchored examples and one wrapped one, not a reconstruction of the tessellations. The trace replay covers the examples of §§6–7. The fourth command replays the prior EISEN computation including the finite IFS check used in §8; it does not test the expansion argument. §§9–10 are proofs by reading.
 
 ## 5. All meetings between minimal-cost cross legs (PROVED rel. EISEN §§5–6,8,10,13)
 
