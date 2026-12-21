@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 01:40 UTC).
+**Status: LIVE** (last update 01:56 UTC; stable author SHA `bd07841e9` audited, awaiting .done).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -27,6 +27,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 | 01:12 | `75b688eba051d8d61805940a92282698fd31e427` | §9 positive-density primes (Chebotarev, ray class fields) where every bounded-trace loop has ν=0; power-list and ERH-quantitative variants | **ACCEPT** (§3.6) |
 | 01:33 | `a52edd755442fee4165cd76bf269302b29b04974` | §10 absolute N₀: in every reduced progression ⊂1 (4), any finite menu of unbased traces N≥N₀ avoided on a positive-density set (coset renormalization over narrow ring class fields) | **ACCEPT-WITH-FIXES** (§3.7; by reading); fixes applied in 456f6277d |
 | 01:37 | `456f6277def69b0efeaef77f46ec74b2dfe9f4f8` | §10 GRH removed: Landau–Page two-character argument isolates ≤1 bad R per log-block, Siegel there (ineffective); triage BARRIER-SCOPED | **ACCEPT** (§3.8) |
+| 01:52 | `bd07841e990d450cc47dd98c2dde99cffb91f1e5` | stable: text only (Review line, theta replay line, replay-scope sentence); proof unchanged since 456f6277d | **ACCEPT** (§5) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
@@ -53,6 +54,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #18 01:31 — based ν=1 has N>√p (p<4D₀ab≤N²), so finite N-menus are irrelevant to Type II at large p; quantifier check.
 * #19 01:34 — §10 ACCEPT-WITH-FIXES: renormalization sound; BARRIER-SCOPED (unbased only); GRH essential (Siegel insufficient).
 * #20 01:37 — §10 GRH-free version ACCEPT.
+* #21 01:47 — Kim–Sarnak log-route: lead only (O(log p) at best, level-uniform); finalize.
 * #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
@@ -129,3 +131,24 @@ terms; bookkeeping consistent. ACCEPT. §10 now PROVED rel. classical inputs, in
 | unbased ν=1 in Z (cyclic 0-1 BFS) | `unbased_engine.py`, `u4545.py` | 4 at 13,17,29; 8 at 25,49; 4 at 4545 on §6 packet geodesics |
 | §9 CFT dichotomy | `cft.py` | 4517 present pairs: no C; 547 small-N pairs with C are absent |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
+
+## 5. Final assessment (at stable `bd07841e9`)
+Replays at `bd07841e9`: `z115_minwind_{k4,splice,trace}.py` and `z114_eisen_theta.py` reproduce their committed outputs; `git diff --check 31fba10c0 bd07841e9` clean.
+**Bottom line: ν=1 (full Type II at p≡1 (4)) is NOT forced. No ES claim, nothing CLAIMED.** My charter first check holds: ν=1 = N_II(p)≥1
+(no known prime zero); no section claims a restricted shape with known zeros.
+Per-section verdicts and recommended triage (the note's §0 now matches except where noted):
+| § | content | label | my verdict | triage |
+|---|---|---|---|---|
+| 1 | even attainment M⁺=m/(2min(r,s₀))−1, s₀=1⟺K4 | PROVED | ACCEPT; K4 holds at all p≡5 (8) (elementary) and at all p≡1 (4) ≤10⁸ (my sieve), so the even clause of EISEN (13) is vacuous on that range | NULL |
+| 2 | three ET payment tests at a K4 word; 87721 miss | PROVED / EVIDENCE | ACCEPT (replayed) | DATA |
+| 3 | no finite rational extraction from an adversarial K4 | PROVED | ACCEPT (read) | METHOD-CX (FRONTIER §6, merge with polynomial-menu lines) |
+| 5 | minimal cross legs meet ⟺ anchor ∨ double divisor (Type II subfamilies, ⊇ López Type A) | PROVED | ACCEPT (1889 splice replayed) | NULL (dictionary) |
+| 6 | unbased ν=1 ⟺ p+k=4Cxy, k∣(x+y)²; ≤1 reduced packet per (g,L) at primes; based ⟺ r=1 | PROVED | ACCEPT (rigidity exhaustive at 67 primes <800); 4545 also satisfies rigidity | METHOD-CX |
+| 7 | ≤1 Type II triple per N=Y+Z; unit-power obstruction | PROVED | ACCEPT (80 primes <1000, 0 violations) | BARRIER-SCOPED (priority vs z92 ADVERSE §9 / z113 HSUPPLY unchecked) |
+| 8 | odd winding ≪p^{1/5} (was p^{3/10+ε}, EISEN Thm 12.1), ineffective | PROVED rel. Bourgain–Gamburd + EISEN | ACCEPT by reading | improvement of a WAVES-only z114 relaxation bound: WAVES/FRONTIER line, not STATUS (the note's "RECORD" is inflated for a quantity not in STATUS) |
+| 9 | positive density of primes where all bounded-trace loops have ν=0; ERH-quantitative variant | PROVED (CFT, Chebotarev; ERH clause rel. Lean-checked Dedekind ERH) | ACCEPT (core dichotomy tested on 4517+547 pairs) | BARRIER-SCOPED |
+| 10 | absolute N₀: every progression, every finite menu of unbased traces ≥N₀ avoidable | PROVED rel. classical inputs (Siegel, ineffective) | ACCEPT by reading | BARRIER-SCOPED (unbased only; based Type II has N>√p) |
+Structural conclusion **[RMINWIND]**: the lane mapped where ν=1 lives — (5) is representation of p by Q=[−D,4gCD,−4C] (form-class condition,
+satisfied at 4545), Type II is the r=1 representative (one-variable quadratic value, the B2 shape). Rigidity, traces, unit powers, menus and
+surgery barriers all leave that gap untouched; every prime-only ingredient found (two eigenlines, gcd strata, two cusp types) is satisfied or
+irrelevant at the 4545 control.
