@@ -11,6 +11,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | 58cedc99276df47d7aff9b2db1b0acbb631af7bc | §§7–8: Theorem 6 (U = {2xz=p+D²}: #U = h(−4p)/2−1 odd, unique Pell fixed point, Q-graph = cycles + one odd path), Prop 7 (second incidence involution exists iff odd component has a mark), refutations at 28921, 51913 | ACCEPT-WITH-FIXES (Thm 6 hand-checked, swap=·L step to be written out; Rédei/§4 item 9/Z52D prior art to cite; falsifiers independently reproduced) |
 | 447ac32f45dd8f7e21da1fcd4b8b0ad8374dc0e8, d10660927598512f4d52d2bc973e2eed534ded45 | §9 Theorem 8 (two 5-rotations: 41q² ≤ 9p for p≡1 (8), ±1 (5); cap 4e*+3 ≤ 3√(p/41), p≥41), Gaussian valuation budget; §7 explicit L-swap matrix, Rédei/item-9 prior art | ACCEPT (RECORD-secondary; LIT priority check owed before STATUS §1B) |
 | 693a2507f0d62ec958c7b75941c9ab5e76012a43 | §10 Hecke-5 + G=1 transposition repair; Prop 9 (odd component ⊇ attachments of coset Q⟨Q²,F⟩; II₁ suffices when that is the whole genus); direct test (4) misses 3361, 229681, 270001, 610681, 684961 ≤10⁶; χ-matched calibration shows no advantage | ACCEPT (EVIDENCE/NULL; replay needs data/z58/screens in cwd) |
+| 64c39317e06cea9ac93abfd9e0338cbcc6fd311d | §11 Theorem 10: constructive descent inside each negative ⟨L,F⟩-packet to a token with t ≤ 3√(p/41), d>s, O(log p) stages × O(log p) rotations; least odd norm of every packet ≤ 3√(p/41); minima barren at 3361, 28921, 58321 | ACCEPT (NULL; contraction inequality hand-checked; orbit bound independently checked, `orbit5.py`) |
 
 ## 1. Prior-art screens applied (reviewer)
 * z114 `notes/z114/WINDMILL.md` §9 (Prop 7, Thm 8 convex escape, Cor 9, Thm 10 forest, §9.4 CRT windmills) and its review.
@@ -59,6 +60,8 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   exit at a label) misses, among ALL primes p≡1 (24) ≤ 3·10⁷ (≈232k primes), exactly 193, 3361, 12433, 73417, 549553.
 * R15 (01:20 UTC): pin 693a2507f audit — replays identical; Prop 9 and (4)-sufficiency hand-checked; superset passes the 26
   S₁ zeros ≤10⁸ except 3361. ACCEPT.
+* R16 (01:35 UTC): orbit-local bound 41m² ≤ 9p checked with own Gauss composition on all 268 primes p≡1 (8), ±1 (5) < 2·10⁴.
+* R17 (01:45 UTC): pin 64c39317e audit — six replays identical; Theorem 10 contraction f(M)=37M/78+3p/(26M) hand-checked. ACCEPT.
 
 ## 3. Independent reviewer replays (all in `.pi/side-agents/campaign-z115/RCRTWIND-scratch/`, reviewer code)
 | script | what it checks | result |
@@ -71,4 +74,5 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | `comp.py`, `comp2.py` | §6/§8 component counterexamples | 2017, 2377, 28921 anchor components; 51913 union of negative-token components: 31 rows, 0/88 marks |
 | `U.py`, `hcheck.py` | Theorem 6: #U = h(−4p)/2−1, unique Pell point; U at odd squares | 796 primes < 3·10⁴; one fixed point < 2·10⁴; #U odd at many squares (F1) |
 | `qbound.c`, `q5.c`, `q41.c`, `rot5.py` | Lemma 4 and Theorem 8 bounds; rotation invariants | 0 violations ≤10⁸; per-step invariants on 2212 primes |
+| `orbit5.py` | orbit-local 41m² ≤ 9p via own class-group composition | 268 primes < 2·10⁴, 0 violations |
 | `crit.c`/`crit2.c`, `crit5.py` | superset of the §10 label criterion | misses only 193, 3361, 12433, 73417, 549553 among p≡1 (24) ≤3·10⁷ |
