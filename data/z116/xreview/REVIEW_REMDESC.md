@@ -20,6 +20,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `86df7df3ee7d57fb554c409acd9fc9d1cec814a9` | §14.4 two certified finite singletons | ACCEPT (independently reproduced) |
 | `d94dd7868c126502dba7b60b9842a21c2f47eece` | §15 pooled-product singletons, CONDITIONAL on H | ACCEPT-WITH-SCOPE (logic sketch-checked; candidate classification single-implementation) |
 | `2fab8fc7ecca596864408fbea2143dc87c5a8ad6` | §16 pooled + any fixed cost E, growing q, CONDITIONAL on H | ACCEPT at proof-sketch level (main branches checked; some secondary-I branches read only) |
+| `dae00d485d50e861441e752c0d95b2ffb9868828` | §17 search-free Type I launch with forced partial payment; §18 (H) | §17 ACCEPT (numerically replayed; minor Bézout wording fix); §18 ACCEPT at sketch level |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -147,6 +148,15 @@ Hand checks: fixed parts (10) at the stated centres and the odd product 3⁶·5�
 four quadratic rows; primary-I ratios 24q/(q−4r⁴), 17q/(3q−r²), 60q/(4q−r²) nonintegral for large q; h(h−16) a square
 ⇒ h=25; the nested quantifier order. Not re-derived line by line: the growing-G secondary-I locus argument and the
 fourth affine triple. CONDITIONAL on H; no computation.
+
+## 3j. §§17–18 (pin dae00d485)
+
+§17 mechanics checked by hand and by a reviewer implementation of the literal construction (`sec17*.py`): 18301 states
+for p≡1 (8) in [10³,3·10⁵], least NR ℓ, all compatible classes, d≤7, under the stated condition p>k+4ℓu — all satisfy
+the Type I state equation, d|u, d|e, 0≤e<u<dk, v>u. The Bézout step needs a wording fix when gcd(B,4d)>1 (numerically
+harmless in 15582 B≡0 (4) tests). Assessment: a genuine search-free nonlocal move, but it forces only a partial factor
+d|gcd(u,e); the remaining payment is B2. §18 (H-conditional trapped inputs where this move gives a strict drop) read
+at sketch level.
 
 ## 4. Watch items status
 
