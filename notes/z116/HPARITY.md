@@ -1,6 +1,6 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
 Scope: Only this seed and two-term flips in §3. Also, no real-form contact at 241 for chamber labels below p (§1); the odd normalized four-term rectangle carrier has a quadratic-character split and all ES marks, but its source can be barren (§2). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated).
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R13–14 on proposed §4 negative cycles and independent 380881 check.
 Triage: METHOD-CX (§§1–2); BARRIER-SCOPED (§2 direction-preserving moves, §3)
 STATUS delta: none
 
@@ -147,4 +147,27 @@ timeout 60 uv run --offline --no-project python -B scripts/z116_hparity_flips.py
 timeout 90 uv run --offline --no-project python -B scripts/z116_hparity_effective.py | diff -u data/z116/hparity/effective.txt -
 # Optional: all 120 pair steps, including symbolic divisors and neighbor IDs
 timeout 90 uv run --offline --no-project python -B scripts/z116_hparity_effective.py --pairs
+```
+
+## 4. A prime-specific odd set outside the flip trap
+
+**Motivation (PROVED by substitution).** Each rectangle in §2 has two rational labels on the row with first entry $x=hAC$:
+$$j=UA^2/C,\qquad b=TC^2/A,\qquad jb=4x,\quad j+1=kD/C,\quad b+p=kB/A.$$
+In particular $xj\mid4x^3$ since $xj=hUA^3$ and $xb=hTC^3$ are integers of product $4x^3$. At $p$, $j\equiv A/B$; so $j$ has negative character on both wings. Exact matching on these rational labels need not cross to either wing: at $12721$, adding every possible common $j$ **or** $b$ (including cross-matches in both row orders) to the enlarged §2 rule leaves just six unordered rectangles in the source component, all off the wings (finite replay below). These labels are reduced by the coprimalities in §2.
+
+Now match **in the field**, without restricting to residues of rectangles. Let $q$ be the least positive nonresidue. Take
+$$\mathcal X=\mathbb P^1(\mathbf F_p)/(z\sim q/z).$$
+This is odd: inversion with product $q$ is free, giving $(p+1)/2$ classes. Negation $S$ has just the pole $\{0,\infty\}$ fixed since $-q$ is nonsquare. Each other class contains a unique negative representative $z$. In particular this source uses a nonresidue from the start; there is no Jacobi analogue with such a $q$ at an odd square.
+
+**Marks.** Use the inverse pair $[z]=\{z,z^{-1}\}$ of a negative representative as a location. Tag $[a/b]$ at every §1 mark $a,b$. This label is negative by the orientation in §2 (the $U$ wing, removing a common factor does not change $a/b$). With $e=(a+b)/t$, in II it equals $4Gea-1$ and in I it equals $4Ga^2$ in $\mathbf F_p$, by $4Gab=p+t$ and $4Gab=pt+1$ respectively. No claim is made that an arbitrary negative label gives a mark. The 4-specific test remains the actual mark, not the finite field arithmetic; nothing forces numerator 8 or gives a prime-only denominator decomposition at composites.
+
+**Run pairing (PROVED).** On negative inverse pairs define $J[z]=[-z]$. Exactly one representative $r$ has $\chi(r+1)=-1$ by $(z+1)(z^{-1}+1)=(z+1)^2/z$. Put $F[z]=[r+1]$. Its inverse uses $-1$ instead of $+1$ by the same sign calculation, so $JFJ=F^{-1}$. Both $J$ and $JF$ are free involutions. Indeed $z^2=-1$ would make $z$ positive since $p\equiv1\bmod8$, and $JF$ fixing a pair would force $r=-1/2$ or $r^2+r+1=0$, both positive. Thus $J$ exchanges distinct $F$-cycles: on an invariant cycle it acts by $i\mapsto c-i$ in cyclic indices, and one of this reflection and $i\mapsto c-i-1$ has a fixed point. In the $r$ representatives the permutation goes along runs of consecutive negative residues and turns by inversion at the end of each run.
+
+Attach the pole to $[q]$ (the class of 1 in $\mathcal X$ has negative representative $q$). Permit any second involution respecting components of the two run pairings $J,JF$, with this extra pole contact. Every component has even cardinality upstairs except that of $[q]$, since every inverse pair has two negative representatives upstairs. Hence a second involution fixing only at marks requires a mark on the two cycles through $[q],[-q]$. Conversely one could fix just one representative at such a known mark and pair off everything else in each component. This is a support test, not a way to find the required mark.
+
+**Outcome (METHOD-CX, finite enumeration).** The two cycles together meet marks throughout the panel. At $28921,51913$ they already hold respectively $6708/7230,11964/12978$ of all locations. But at **380881** ($q=11$) both have length 27 and are barren, with 100 unordered solutions at 98 locations elsewhere. This retires the pairing even with arbitrary rearrangement within these cycles. One engine with the z115 least-denominator enumeration and independent reviewer enumeration at the failure (R14). `cycles` columns: $p,q$, number of cycle pairs, solutions, marked locations, length through $[q]$, marked locations there and in the reversed cycle.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 135 uv run --offline --no-project python -B scripts/z116_hparity_cycles.py | diff -u data/z116/hparity/cycles.txt -
 ```
