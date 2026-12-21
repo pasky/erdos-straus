@@ -1,6 +1,6 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
 Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types (§6, PROVED). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R22 on preliminary §6 (strategy only).
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R23 at f8d30ed26 on §6 ACCEPT-WITH-FIXES (two arithmetic steps expanded).
 Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5–6)
 STATUS delta: none
 
@@ -297,7 +297,7 @@ For a letter $w$, $(w+R)/(4j\sqrt p)=m/F$ with $m$ integral and $F=f\sqrt p$ or 
 *Proof.* As $(s,4s+1)=1$, there are two cases.
 
 1. $s=p z_0^2$, $r^2=4p z_0^2+1$, $j=r z_0$. With $X=pC,Y=pN,Z=B$ the congruences above at $g=j$ give $C=z_0 a,N=z_0 b,B=z_0 c$, $c\equiv-2p^2z_0\pmod r$. Put $m=d/z_0$, $q=4z_0c-p$. Then $r\mid m$, $cm=ab+p$, $qm=a+b+4z_0p$ by (6.2). Since $q\equiv p\pmod r$ and $r\ge 2p-1$ (one of $r\pm1$ is a positive even multiple of $p$), $q\ge p$. Hence $q-c\ge p/2$, but $(q-c)m\le4z_0p$ by $a+b\le ab+1$, giving $q-c<2\sqrt p$.
-2. $s=u^2/4$, $u^2+1=pv^2$, $j=uv/2$ with $u$ even. Put $(C,N,B)=(u/2)(a,b,c)$, integral in $a,b,c$ by the same congruences, $m=2d/u$, $q=2uc-p$. Then $v\mid m$, $cm=ab+1$, $qm=a+b+2u$ and $(q-c)m\le2u$. Write $D=v^2c-u/2$. We have $v^2q=2uD-1$, so $D\ge1$, and $v^2\mid4D^2+1$. If $v>1$, the quotient is $1\bmod4$ and greater than 1 (the numerator is not square), so $D\ge v+1$. In that case, or if $v=1,D\ge2$,
+2. $s=u^2/4$, $u^2+1=pv^2$, $j=uv/2$ with $u$ even. Put $(C,N,B)=(u/2)(a,b,c)$, integral in $a,b,c$ by the same congruences, $m=2d/u$, $q=2uc-p$. Then $v\mid m$, $cm=ab+1$, $qm=a+b+2u$ and $(q-c)m\le2u$. Write $D=v^2c-u/2$. We have $v^2q=2uD-1$, so $D\ge1$, and $v^2\mid4D^2+1$. If $v>1$, the quotient is $1\bmod4$ and greater than 1 (the numerator is not square). Thus $4D^2+1\ge5v^2>4v^2+1$, giving $D\ge v+1$ by integrality. In that case, or if $v=1,D\ge2$,
 $$v^2(q-c)=(2u-1)D-u/2-1>2uv$$
 since $u\ge4v$, contradicting $m\ge v$. Finally $v=D=1$ gives $q-c=3u/2-2>u$ since $u>4$, forcing $m=1$ and $2u-1=q=a+b+2u$, again impossible. ∎
 
@@ -322,12 +322,12 @@ In particular $v\mid a^2+f^2$. If $p\mid Y$, replace $b$ by $b'=b/p$, integral b
 It remains to consider Type I with $b<c$. Now $p\mid4C-1$ gives $2u a\equiv f\pmod p$, so $A=(4a^2+f^2)/p$ is integral. As $c\ge v$, we get
 $$ab\le p^2 f^3/(uv)\ll P^{2/3-\epsilon}=K,\qquad A b\ll K^2/P$$
 using $a\gg\sqrt v\gg f$. Also $b\equiv pa\pmod v$, whence
-$$v\mid 3a^3-Ab$$
-by $v\mid a^2+f^2$. The right side is strictly positive for large $P$ by the displayed size bounds. There are $O(K^3/P)$ possible pairs $(a,Ab)$ and, for each, at most $P^{o(1)}$ choices of $v$ by the divisor bound. For fixed $a,v$ the congruence determines $f^2<v$ uniquely. Now $p\mid4a^2+f^2$ leaves at most $P^{o(1)}$ primes. This costs $O(P^{1-3\epsilon+o(1)})$ in addition to the first discard. Summing dyadically proves the assertion, e.g. with $\delta=\epsilon/2$ in the stated small-$\epsilon$ range. ∎
+$$Ab\equiv (Ap)a=(4a^2+f^2)a\equiv3a^3\pmod v$$
+by $v\mid a^2+f^2$; no division by $p$ modulo $v$ is used. Thus $v\mid3a^3-Ab$, a strictly positive integer for large $P$ by the displayed size bounds. There are $O(K^3/P)$ possible pairs $(a,Ab)$ and, for each, at most $P^{o(1)}$ choices of $v$ by the divisor bound. For fixed $a,v$ the congruence determines $f^2<v$ uniquely. Now $p\mid4a^2+f^2$ leaves at most $P^{o(1)}$ primes. This costs $O(P^{1-3\epsilon+o(1)})$ in addition to the first discard. Summing dyadically proves the assertion, e.g. with $\delta=\epsilon/2$ in the stated small-$\epsilon$ range. ∎
 
 **Verdict (Assessment).** The odd principal path of §5 does not force an arm; leaving it requires a genuinely different transport. Even replacing the exact-coordinate test by conjugating a whole cubic flag to the real pencil encounters a conductor obstruction. In particular transporting the maximal-order parity directly by (6.2) fails, not just for a few short cycles. This says nothing against allowing arbitrary conductors and does not pair the noncertificate flags. The only ES marks used here are at $s=0$; no application to squares, to composite zeros, to numerator 8 or to one restricted slice is inferred. Replacing 4 by 8 would change the trace to $2+64s$ and remove the $s=1$ all-$p$ anchor. There is no positive forcing claim.
 
-**Replay (one exact engine).** `fibre` checks the factorization above, and the 193 component allows every common slot. `floor` gives $p$, zero-based convergent index, $U$ and the strict integer lower bound from (6.3). The first Pell solution occurs among the ordinary convergents of $\sqrt p$ by Legendre's criterion $|U/V-\sqrt p|<1/(2V^2)$. No search over large slack values or real conductors is required.
+**Replay (one lane engine; R23 independent checks at 193 for the component and 28921, 51913 for the conductor floors).** `fibre` checks the factorization above, and the 193 component allows every common slot. `floor` gives $p$, zero-based convergent index, $U$ and the strict integer lower bound from (6.3). The first Pell solution occurs among the ordinary convergents of $\sqrt p$ by Legendre's criterion $|U/V-\sqrt p|<1/(2V^2)$. No search over large slack values or real conductors is required.
 
 ```sh
 ulimit -v 900000; set -o pipefail
