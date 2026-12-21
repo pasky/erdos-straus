@@ -13,6 +13,7 @@ Status: IN PROGRESS.
 | 00:36 | `960855d7485ee20d5f3909894b698acc378c92ed` | §8 divisor-free Type I/II matches (I),(II) for unit pairs at any n≡1 (L); `scripts/z115_ladic_match.py`, `data/z115/ladic/match.txt` | ACCEPT-WITH-FIXES (§6.4) |
 | 00:55 | `04b372b11e47fdd2b122ea6057a083027b346b69` | §9 factor-three gap (12)–(14); `scripts/z115_ladic_gap.py`, `data/z115/ladic/gap.txt`; §8 retitled per #14 | ACCEPT-WITH-FIXES (§6.5) |
 | 01:18 | `03067b8479595aa4c3ac53ae9b5038917293fff0` | §10 positive cap 5S≤d+4 (15), 1/5 family at n=24k+1, transfer identities; gap script/data extended | ACCEPT-WITH-FIXES (§6.6) |
+| 01:29 | `3be14e43f4165a352ad0d5872d937bbb82d424ba` | §11 common-dilation transfer (16), square-wave residue formula (17); `scripts/z115_ladic_projection.py`, `data/z115/ladic/projection.txt` | ACCEPT-WITH-FIXES (§6.7) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -52,6 +53,7 @@ Status: IN PROGRESS.
 * #19 — pin 6 audit (§6.6).
 * #20 — non-primitive t-class transfer replayed (28119 pairs, error bound nearly sharp; t|g ⇒ primitive pays, 32/32);
   never passes at 625/4545; it is a resolution identity for the primitive (u,v) condition, not supply.
+* #21 — pin 7 audit (§6.7).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -91,6 +93,9 @@ Status: IN PROGRESS.
 | §10 example n=24k+1 incl. squares | inline | 25, 49, 73, 241, 625 exact |
 | pinned script pin 6 | `pin6/g.py` | REPLAY-OK (1.3 s) |
 | non-primitive t-class approx. and t|g payoff (live 01:28) | `gtrans.py`, `gtrans625.py` | 28119 tests 0 violations; 32/32 pay; 0 passes at 625, 4545 |
+| §11 (17) + error bound | `f17.py` | 16242 random cases, 0 failures |
+| §11 necessary g | hD | `ghD.py` | 54/54 transfers |
+| pinned script pin 7 | `pin7/pr.py` | REPLAY-OK |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -106,7 +111,7 @@ What the lane established (author labels; my audit in brackets):
    equality in a pointwise-bounded box sum ("cyclotomic trace"); (7)/(8): Hardy-sum separation Z=J_i+J_y−1 and the
    integer lifts F_i≡(i/p) (4); §8: ET Lemma 1.2 Type I/II tests at a pair with the cofactor (u+v)/e computed by J_i+J_y
    (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap; §10: positive cap (d+4)/5 with the square-blind
-   1/5 family. [all replayed independently; composite and
+   1/5 family; §11: common-dilation transfer to the primitive pair, paid for by g|hD on the witness. [all replayed independently; composite and
    L=8 controls behave as F1/F2/F3 require]
 3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
    (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
@@ -190,4 +195,12 @@ for d≥200 only V∈{5,5⁻¹} exceed 1/5; uniform near-cap family n=24k+1, (1,
 **Audit.** cap5.py (d<300), cap5np.py (d∈[200,700]) independent; example replayed at 25,49,73,241,625; proof read.
 **Scope findings.** Rigidity only; the near-cap value is square-blind (attained at 625), so the cap can never be the T1-false
 step. NULL agreed. **Fixes.** F1 square-blindness sentence; F2 finite-check range in the theorem line.
+**Verdict: ACCEPT-WITH-FIXES** (minor). (F1, F2 applied in pin 7.)
+
+### 6.7 Pin 7 — `3be14e43f`
+**Claim (§11, PROVED).** For i=gu, y=gv, d=gh: |J_i+J_y|/d > 1/B(g)²+1/(2g) ⇒ the primitive (u,v) matches (same type), via the
+exact class decomposition (17) and |S/d−[t odd]/t²|≤(t−1)²/(2td); example 337,(15,255)→(1,17); necessary g|hD.
+**Audit.** f17.py, gtrans.py, ghD.py independent; pinned script replayed; proofs read.
+**Scope findings.** The vanishing threshold is bought with the condition g|hD on the primitive witness — strictly stronger
+than a match; no supply. NULL agreed. **Fix.** Put the g|hD cost in §11's opening and §0 Scope.
 **Verdict: ACCEPT-WITH-FIXES** (minor).
