@@ -35,3 +35,7 @@ Status: IN PROGRESS.
   `iff.py`, `dick.py`) corroborates: ⇔ exact for all 19,552 primes p≡1 (8) <10⁶; 673/673 quartet primes ≤4·10⁷ barren.
 * R11 (pin dcd98d5d5): replay identical; bound logic checked; implicit gcd(c(m),α(m))=1 step identified and closed by
   reviewer resultant computation (`resck.py`: all Res(α,ℓ) nonzero ones have primes ≤ 47 < 331 ≤ any quartet line value).
+* R13–R14 (unpinned lead, retired by author): negative inverse-pair map F[x]=[r+1] is a permutation with JFJ=F⁻¹ (hand-checked);
+  own census: J never fixes a cycle (no odd carrier), the least-NR cycle pair is giant (≈92–93% of classes at 28921/51913),
+  so panel "hits" are abundance; independent confirmation of the author's falsifier p=380881 (q-pair 27+27, 0 of 98 mark
+  classes; `qcyc.py` from own ES enumeration).
