@@ -11,6 +11,14 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z115 (2026-12-21 UTC): ℓ-adic Eisenstein lifts, minimum winding, CRT windmills
+`+` PROVED (`notes/z115/LADIC.md`, elementary): the cuspidal Heisenberg lift at level p exists iff the Merel sum ≡0 mod ℓ (peripheral, not loop-local); Siegel-period group-ring symbol ⇒ exact Type II/ET dictionaries, Hardy-sum pair test with forced cofactor, 1/3 rigidity gap.
+`+` PROVED (`notes/z115/MINWIND.md`, rel. z114 EISEN and §0 inputs; by reading): odd paired-positive winding `ν≪p^{1/5}` at every prime `p≡1 (4)`, ineffective (was `p^{3/10+ε}`). ν=1 is full ET Type II; at most one Type II triple per `Y+Z`.
+`+` PROVED (`notes/z115/CRTWIND.md` §§5,9, rel. Dirichlet or Pollack 2018): `4e*(p)+3≤3√(p/41)` at primes `p≡1 (8)`, `p≥41` (z75 had `√(4p/3)`); priority check of the least-nonresidue lemma owed before any STATUS §1B change.
+`−` BARRIER-SCOPED / METHOD-CX (FRONTIER §6 z115 line): Möbius detector lower bound ⟺ ES(p) (B3); even attainment ⟺ Type II ∨ K4 with K4 ubiquitous; unbased rigidity holds at 4545; bounded-trace surgery and finite menus avoidable; CRT windmill second involution iff the odd component meets a mark, barren at 28921, 51913; one CRT flip joins all negative classes.
+`→` ES open. Every route reduces again to forcing one tied mark (B2). Paused.
+`R` Live Opus reviews: LADIC ACCEPT-WITH-FIXES, MINWIND ACCEPT, CRTWIND ACCEPT-WITH-FIXES (`data/z115/xreview/`). Codex "Request blocked" ×7 (LADIC 3, CRTWIND 2, MINWIND 2), user notified each time; same-session recovery except LADIC's third, audited at its last pin (`.pi/side-agents/campaign-z115/incident-*`). Export audit: `data/z115/xreview/EXPORT.md`.
+
 ### z114 (2026-12-20 UTC): the board's three open gaps
 `+` PROVED (`notes/z114/EISEN.md` §§5–8,11–12, rel. classical θ/η/λ identities; bound also rel. Bourgain–Gamburd and §11 integer check): at each prime `p≡1 (4)`, Type II ⟺ winding ν=1 of `(θ₃(z)/θ₃(pz))²` on a paired letter-positive based loop of `Γ(2)∩Γ₀(p)`. The cone's winding semigroup has gcd 1 and contains an odd `ν≪_ε p^{3/10+ε}`.
 `+` PROVED (`notes/z114/SELLING.md`, rel. classical inputs in §0): at each sufficiently large prime `p≡1 (8)`, negative det-p ternary lattices reach price `≪(log p)^{39/40}` from designated binary seeds (§§3–4, rel. also Lean-checked, unrefereed quadratic Dirichlet GRH); from any input they reach price `≤Cp^{1/3−1/1500}` at index `≤p^{.49}` (§§10–12, no GRH).
