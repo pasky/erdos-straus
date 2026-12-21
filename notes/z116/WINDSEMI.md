@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: Both ET exits occur in a based rational shear monoid with an odd-square obstruction at every odd winding; every one-turn word has 6, 8 or 10 runs and all three lengths occur.
-Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified); EVIDENCE (finite tests).
-Scope: Necessary shapes and the six-run decoder; 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 with fixes (applied here); later sections pending.
-Triage: NULL
+Result: Any projective six-ray extraction from a product of based θ returns already occurs in a bounded-length subproduct; on a progression in 1 mod 840 a supplied submonoid with windings 2 and 3 defeats every such extraction, even after reversal and Fricke.
+Label: PROVED (relative to ET, the odd-square obstruction and EISEN as specified; §10 also finite integer test); EVIDENCE (examples).
+Scope: Extraction means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); later sections pending.
+Triage: BARRIER-SCOPED (§§8–10); NULL (§§1–7)
 STATUS delta: none
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
@@ -145,7 +145,7 @@ To see this, for an interpolated path starting at the identity write s for the o
 
 For each gap the path `D_T X(t) D(t)⁻¹` interpolates to Y, with D(t) interpolating diagonally from `D_T` to `D_R` with determinant n. Its s is `Ω(X)` because the positive diagonals preserve every open half-turn interval and fix its ends. The product path of all transformed pieces has winding w: along it the original partial path M(t) becomes `D_B M(t) D(t)⁻¹`, with the same fixed-end property. Replace each gap path by the free word path of Y. Product corrections depend only on endpoints, fractional letters already use integral paths, and the resulting whole integral word has Ω zero since its product is the identity. Subtraction gives (6).
 
-At square level each difference is divisible by 8. Indeed the first columns for X,Y have the same signs; apart from the horizontal case, exactly one of a and `|c|/2` scales by n or `1/n`. In (5) the Jacobi symbol is unchanged. For a scaled index choose a common positive lift of a mod four times the larger index; for scaled a choose corresponding positive lifts in ratio n. They are coprime to the respective indices by unimodularity. Now use that n is an odd square. This proves the claimed parity for arbitrary degree.
+Explicitly let `χ₀(M)=(|c|/2 / a₀)` with positive lift as in (5), using 1 if c=0. Then `(-1)^w=∏ χ₀(X)χ₀(Y)` over the gaps. Indeed first-column signs agree in each pair, so by (5) its difference in (6) is divisible by 4, and divisible by 8 precisely for equal signs of the two symbols. At square level they always agree: apart from the horizontal case, exactly one of a and `|c|/2` scales by n or `1/n`. In (5) the Jacobi symbol is unchanged. For a scaled index choose a common positive lift of a mod four times the larger index; for scaled a choose corresponding positive lifts in ratio n. They are coprime to the respective indices by unimodularity. Now use that n is an odd square. This proves the claimed parity for arbitrary degree.
 
 ## 7. Both tapes pay the same Hardy cost (PROVED, elementary + LADIC §8)
 
@@ -167,7 +167,7 @@ P,Q are the positive integral strings of scaled runs (`B…B` and `A…A` respec
     J_u(n)+J_r(n) = α(P)+α(Q)+2−2w,
     J_v(n)+J_s(n) = β(P)+β(Q)+2−2w.                                 (7)
 
-Indeed a size-1 gap contributes zero in (6) and each size-2 X has Ω=1. Use (5),(6), then take the two free exponent sums. At one turn the two J sums thus give **exactly** the two letter counts. But it is possible for both pairs to miss. For n=241, `P=B A^16 B`, `Q=A²`, `(u,v,s,r)=(61,161,37,57)`, the sums are 18,2. Even allowing **any two divisors** of the entries in the list `1,16,61,161,2,37,57,163,35,3,13` gives no ET match of either kind (script below; `163,35` are d for the two bridges, `3,13` are `4u−n,n−4r`). Thus taking factors of just these data does not always shorten at the supplied word.
+Indeed a size-1 gap contributes zero in (6) and each size-2 X has Ω=1. Use (5),(6), then take the two free exponent sums. At one turn the two J sums thus give **exactly** the two letter counts. This is a consequence, not a way to produce a turn or a payment. Both pairs can miss. For n=241, `P=B A^16 B`, `Q=A²`, `(u,v,s,r)=(61,161,37,57)`, the sums are 18,2. Even allowing **any two divisors** of the entries in the list `1,16,61,161,2,37,57,163,35,3,13` gives no ET match of either kind (script below; `163,35` are d for the two bridges, `3,13` are `4u−n,n−4r`). Thus taking factors of just these data does not always shorten at the supplied word.
 
 **Single II bridge.** For positive `i,y,c,d` prime to n as regards `i,y` only, assume `nd+i+y=4ciy`. Write `V=1−4cy`. Even if the second tape is not positive, there are two identities
 
@@ -189,4 +189,94 @@ In particular the zero H-sum really tests one turn **under positivity**, not on 
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_bridge.py | diff -u data/z116/windsemi/bridge.txt -
+```
+
+## 8. Which nonlocal surgeries? (PROVED)
+
+Return to primes `p≡1 (4)` and EISEN's **original** cone. Use the actual product in Θ. Its two-tape word of §2 on multiplying two elements is `f₁ f₂ h₂ h₁`, with `h=Δ⁻¹(gγ)⁻¹Δ`, not the product of their nullwords. From either tape allow the retention of any six distinct projective lines `[v_i]` of §3, one per selected run. They are the directions **fixed** while each shear acts on the right, with the current prefix acting on the fixed direction. Allow any permutation, arbitrary common real projective transformation (even orientation reversing), and rescaling of each vector individually. Call the extraction successful if these lines become the quiddity lines of **any** positive six-run word of §1 at p. The target allows both ET types. It is not required that the corresponding subwords be contiguous, that their matrices agree in any quotient, or that individual exponents be retained. But intermediate moving columns inside a run are not among these lines.
+
+**Screen for six ordered distinct lines.** Use the signed projective invariant
+
+    R(a,b,c,d) = [ac][bd]/([ab][cd]),        [ac]=det(a,c).
+
+On the quiddity lines of a positive six-run word three consecutive values of R on consecutive quadruples are `4x/p,4y/p,4z/p`, where `(x,y,z)` is an ES solution in some order. Indeed the consecutive determinants are −1, so the ratios are products of neighboring coefficients `2t_i,2t_{i+1}`. In (1) those products are four times the three pair-products times `XY/p²`. The three pair-products times XY, after normalization and by the valuation cases of §1, are exactly p times the ET denominators. Conversely a triple of positive integers `(x,y,z)` with `4/p=1/x+1/y+1/z` determines a sextuple of projective lines up to projectivity and ordering. One convenient list of recurrence coefficients is
+
+    1, 4x/p, y/x, 4zx/(py), y/z, 4z/p.                               (9)
+
+Indeed the first three products are as desired, and three consecutive R values determine all six ordered lines by successive recovery of the fourth point from the previous three. All orderings of the triple are covered by cyclic shifts and reversal. The list closes by the ES identity (also follows from the construction of §1 and alternating rescaling). The coefficients in (9) themselves need **not** be permissible shear steps. For necessity in §10 we need only that the targets include all six-run words.
+
+**Uniform height bounds.** Every target has a model with integral representative vectors of ℓ¹-norm `≤p^60`. In fact for `x≤y≤z`, `x≤3p/4`, `y≤2px/(4x−p)≤2p²` and `z=pxy/(4xy−p(x+y))≤2p⁴`. The numerators and denominators in (9) are ≤`p^12` for `p≥5`. Apply the first four recurrence steps to the two initial unit vectors, clearing the product of all denominators so far; each step grows the bound by at most `2p^12`. Thus every absolute R of a target is `≤p^240`, even on nonconsecutive lines.
+
+**Two nested chains.** Write X for the positive-entry lift of γ and `Y=ΔXΔ⁻¹`, `Δ=diag(p,1)`. Let C be the closed positive projective quadrant, including the axes. Use the nonnegative unimodular factorization into `L=[[1,0],[1,1]], R₀=Lᵀ` (R₀ is not the ratio R). The cone intervals of successive prefixes are nested; each step adds one column to the other. The f lines are exactly the successive distinct **second** columns of X's prefixes. Indeed for an f word with exponents `u₁,…,u_j`, EISEN §6 gives
+
+    X = L^(2u₁−1) R₀ L^(2u₂−2) R₀ ⋯ R₀ L^(2u_j−1).
+
+Starting from `e₂`, the second column after the first `R₀` is `(1,2u₁)`; each remaining update satisfies the recurrence of §3 because the first column just after an update is the difference of the new and old second columns. Similarly the h lines are `Δ⁻¹` applied to the successive distinct **first** columns of Y's prefixes. Read this half backwards from its terminal identity, thus using g rather than its inverse, and exchange coordinates to turn `B⁻¹,A⁻¹` into `A,B`. These chains include the two axes and the two boundary points of `X C`. All the lines lie outside the open interval `int(X C)`, since a boundary of a larger nested interval cannot be inside a smaller one.
+
+Consequently for any product with factors `X₁,…,X_m` the set of lines is the union of
+
+    P_j S(X_{j+1}),   0≤j<m,    P_j=X₁⋯X_j,   S(X)=both chains above.    (10)
+
+This follows from concatenation of the nonnegative words on both sides, or because merging two adjacent runs of the same letter identifies their fixed directions. The j-th set is in `P_j C` but outside `int(P_{j+1} C)`. This is the nesting used below.
+
+## 9. Universal locality (PROVED rel. EISEN §§6,8,10)
+
+**Theorem.** There exists an absolute integer L such that for every p, every list of factors in EISEN's paired-positive based cone and every product of that list, if six lines give a successful extraction, the *same* six lines up to projectivity already occur in a block of at most L consecutive factors. The factors need not be distinct, bounded trace, bounded winding or chosen in advance. The argument does **not** place the six lines in a bounded number of individual runs.
+
+**Bounded partial quotients for the two chains.** All `L,R₀` runs of both X and Y have length ≤`2p` (here X may be the entire product). To see it, realize the paired words by a geodesic as in EISEN §10. In either chart it never crosses a common slit (directions opposite). A standard slit is common after a prefix if one endpoint reduces to the distinguished line mod p: ∞ in the f plane, 0 in the g plane, by the determinant test of EISEN §8. Neither tape can contain p consecutive copies of a letter or p consecutive copies of one alternating pair. Indeed each such block acts on the projective line mod p by a nontrivial parabolic; it fixes one endpoint of the first slit, and its orbit on the remaining lines has length p. For A,B the fixed points are 0,∞; for AB,BA they are 1,−1, incident respectively to the A exit `[0,1]` and B exit `[∞,−1]`. Inverting the blocks uses the incoming slits, incident to the same fixed points. With the preceding prefix applied, one of these slits would have to be common. Thus each exponent `u_i<p`, and any `2p` contiguous unit exponents are excluded. The displayed factorization of §8 and its exchange now give the bound (an `R₀` run of length k requires `k−1` internal unit exponents).
+
+**Separation at a fixed height.** Give each rational line in C its primitive nonnegative integer column v and height `h(v)=‖v‖₁`. Choose a real vector ξ of norm 1 in the positive quadrant by continuing X's `L,R₀` chain indefinitely with alternating letters starting with the opposite of its last letter. The nested intervals shrink to one point since the endpoint heights tend to infinity and consecutive determinants are 1. The heights of the two columns at any stage have ratio at most `2p+1` in either order; before a new run the column about to be increased is the smaller. For every line in (10),
+
+    p^(-4)/h(v) ≤ |[vξ]| ≤ p^4/h(v).                                (11)
+
+For the lower bound (valid for all rational lines in C) stop at the first time both column heights exceed `2h(v)`. The larger is then at most `4(2p+1)h(v)`: immediately before this step the smaller was ≤`2h(v)`. In that basis v has nonzero integer coordinates of opposite signs, since otherwise its height would be too large. The coordinates of ξ are nonnegative and their sum is at least the reciprocal of the larger column height. Take determinants. For the upper bound on the f chain use the stage with v as a column: the other column has height at least `h(v)/(2p+1)`. For the other chain use that Δξ lies in the final Y interval. Pull an enclosing column pair back by `diag(1,p)` representing `Δ⁻¹`, and reduce both to primitive columns. The absolute determinant is now at most p and the height ratio at most `p²(2p+1)`: in fact each original primitive height changes by a factor between `1/p` and p. The resulting bound `p³(2p+1)/h(v)` can be sharpened directly: before either reduction the determinant is p and the height ratio at most `p(2p+1)`; reducing the v column only decreases `h(v)|[vξ]|`. This gives (11).
+
+It follows for distinct lines, `h(v)≤h(u)`, `T=h(u)/h(v)`, that
+
+    p^(-5) T ≤ |[vu]| ≤ p^5 T.                                      (12)
+
+Expand along ξ using the functional `x+y` to see the upper bound and the lower bound `T/p⁴−p⁴/T`. If `T<2p⁴`, use integrality instead.
+
+**Middle four, then the outliers.** Sort the six selected lines by height `h₁≤⋯≤h₆`. By (12) the absolute ratio R on lines 1,2,5,6 in that order is at least `p^(−20)(h₅/h₂)²`, so `h₅/h₂≤p^130` by §8. Hence all determinants among the middle four are `≤p^135`. To bound the others use the projectivity to the target, which in the following computation needs no bounded choice of matrix. Take an outlier u. Let A,B,C,D be the target representatives of `v₂,v₃,v₄,u` respectively. Then u is projectively
+
+    [AC][DB][v₄v₃] v₂ + [CB][AD][v₂v₄] v₃.                         (13)
+
+Indeed expand C,D relative to A,B and use the known images of the first three points. Both coefficients are integers of size at most `p^375`. The displayed integral vector is nonzero and is a multiple of the primitive u. Therefore `|[v₂u]|≤p^510` for either outlier. By (12) this gives `h₆/h₁≤p^1030`.
+
+**Back to factors.** Put `H_j` equal to the smaller column height of `P_j`. Every ray in the j-th set of (10) has height at least `H_j` by unimodularity. Its height is at most `p⁶ H_{j+1}`: for f use the height ratio at the end of the larger prefix and monotonicity of column heights. For g the conjugated prefix `ΔP_{j+1}Δ⁻¹` costs at most p in maximum height, and pulling the line back at most another p. Every three consecutive factors have every entry ≥p by the elementary product (all entries are positive and the middle factor has lower left ≥p). Hence `H_{j+3}≥p H_j`. If the earliest and latest contributing sets have indices j,k, this bounds `⌊(k−j−1)/3⌋≤1036` when `k>j`. Thus for example 3200 consecutive factors suffice. Strip `P_j` by projectivity. ∎
+
+## 10. A supplied positive submonoid that never extracts (PROVED rel. §§1,8–9, finite test below and Dirichlet)
+
+**Theorem.** There exists a reduced progression contained in `1 mod 840` such that for every sufficiently large prime p in it there are two paired-positive based θ returns of windings **2 and 3** from which **no** product, even adjoining reversal and Fricke, admits a projective six-ray extraction. The winding semigroup of this supplied submonoid consists of every integer ≥2. In particular unbounded trace, arbitrary powers, the entire conductor-one-gap winding law and the option to pay by either ET type do not force a successful extraction of this kind. This is a scoped barrier, not a prime zero: other generators can be available, and in fact we can keep a known solution on the progression by another congruence.
+
+Take `p₀=3361` and the positive lifts and f words
+
+    X₂=[[893225,528],[1774608,1049]],    A B^38 A B^2 A^846,
+    X₃=[[896027,514],[1727554,991]],     A B^7 A^5 B A B A^872.
+
+Use the lifts with the displayed positive matrices for projective computations (X₃ has a minus sign in the actual shear word). Both satisfy `ΔXΔ⁻¹=Xᵀ`, so taking the second tape gives the first in reverse order with exchanged letters. Reversing a word interchanges the diagonal entries, and the Fricke operation `X↦(ΔXΔ⁻¹)ᵀ` fixes each of these and their reversals (it reverses the order of factors). These four are the full alphabet used below.
+
+**Exact finite check at 3361.** At this level use a sharper bound on the middle four, sorting the six selected rays by set index in (10). If indices 2 and 5 differ by at least 3, strip the prefix ending just after index 2. The first two rays now have coordinates of opposite signs or a zero coordinate, while rays 5 and 6 are in `B C`, B a product of at least two subsequent factors. If m is the least entry of B and a is a representative of one of those first rays, `|[a,Bx]|≥m‖a‖₁‖x‖₁` for any x in C. Using determinant one on the last pair gives absolute R at least `m²` on these four. Every pair-product entry is ≥1,018,748, whereas the maximum target absolute ratio is 122,449,611,601. Thus rays 2 through 5 all come from at most **three** consecutive factors. A shorter block can be padded by (10).
+
+`scripts/z116_windsemi_shells.py` exhausts the 15 triples at 3361 by the bound in §8 and exact division. It constructs the corresponding lines by (9) and computes all ordered quartet ratios (738 distinct). On all 64 three-factor blocks it tests all 2,480,864 unordered quartets of distinct lines using one order per quartet, since all target orders are allowed. **Zero** ratios match. Thus the middle four do not exist. This check is on products of unbounded length by the preceding argument, not an extrapolation from length three.
+
+**Progression transfer.** In each original matrix with top right b, bottom right q replace the top left by `(1+p b²)/q` and lower left by `pb`. For primes `p≥p₀` congruent to `p₀` modulo `840·1049·991`, this simply appends `A^{b(p−p₀)/(2q)}` on the right. Thus the same positive forms, Fricke invariance and windings persist. For each of the finitely many products of at most 3200 letters the ray representatives can be taken rational functions of p by (10), using the two fixed run lists with affine exterior exponent and the two tapes of §2. Use **distinct slots** in the merged word; these are distinct also at `p₀`, by total turn π in §3. It is immaterial how many templates this gives; no such enumeration is required.
+
+For each choice and order of six slots compute `x(p),y(p),z(p)` as p/4 times the three successive ratios of §8. These rational functions are regular at `p₀`. Enlarge the modulus by every denominator of every coefficient of these functions that are polynomials, retaining the residue of `p₀`. The resulting progression stays reduced by the coprimality check below. If extractions worked infinitely often, §9 and finiteness would give one fixed template paying infinitely often. Each function must be a polynomial: after Euclidean division the polynomial part takes values of bounded denominator, while a nonzero proper fraction tends to zero without vanishing eventually. The ES identity is then an identity of rational functions. At `p₀` the values are positive (the successful cyclic order persists, since the total projective turn is π and the slots stay distinct). They are integral there by the enlarged congruence, so (9) and the three consecutive ratios contradict the finite check. Dirichlet supplies a positive-density set of primes. For instance one can also keep the known II solution class at 3361 with `(a,c,D)=(5,1,5)` by including `4acD−1=99` in the modulus (`99b=p+5`).
+
+**Coprimality check.** Here care is needed: adding even one factor `p₀` to the modulus would invalidate the transfer. With formal parameter T in place of p, we show that every chord determinant can be represented by a polynomial over `ℤ_(p₀)` with **nonzero reduction** in `𝔽_{p₀}[T]`. It suffices to do this with a consistent choice of polynomial columns per line, since rescaling cancels in R. Then every polynomial value-function `T R/4` has coefficients in `ℤ_(p₀)` by Gauss's lemma: the denominator polynomial has content a unit locally.
+
+In (10) assign the inner ends `X e₁,X e₂` to the next shell, appending one dummy letter if needed. The local f lines at an original generator are constant vectors from the recurrence in §3 (its final exponent is not used); those at a reversed generator are the reversed-word centers at `p₀` acted on by `L^{(T−p₀)b/q}`. The g lines come from the other f list by `(u,v)→(v,Tu)`, by transposition and exchange as in §8. All local representatives have degree ≤1 in T. Thus to have a vanishing chord after reduction, two lines from a single list would have to coincide over `𝔽_{p₀}(T)`, or a product of length k≥1 would take a local line from a later shell into an earlier one. The earlier list is the one for the first letter of this product. The common prefix cancels by determinant one. For `k≤6`, including the within-list case, the script tests simultaneous equality after reduction at `T=1,2,3` and finds none. At each evaluation each representative is nonzero, as checked by the script.
+
+For longer products work directly over `𝔽_{p₀}[T]`. Each unreversed matrix is
+
+    [[1/q,b],[0,q]] L^{Tb/q},
+
+and each reversal is `L^{Tb/q} [[q,b],[0,1/q]]`. After merging adjacent factors of like kind, the lower shears have nonzero slope, and each intervening constant upper triangular matrix has nonzero upper right. Indeed mergers have length at most two and the script checks `b/q+c/r ≠ 0` and `qc+br ≠ 0` mod `p₀` for all choices `(b,q),(c,r)`. At length ≥7 at least four lower shears remain. Apply the product from the right to a primitive polynomial vector (divide out its polynomial gcd) of degree ≤1. Once the first coordinate has degree at least the second, a lower shear raises the degree by one and the next constant upper triangular factor restores first-coordinate dominance; all subsequent lower shears raise degree. Otherwise the first is zero or a constant. A zero first coordinate is handled by the next upper factor since the second is nonzero. A constant first coordinate can cancel the linear term in the second coordinate only by leaving a constant pair; if it does not, the next upper factor restores dominance. Thus even allowing one cancellation and one zero first coordinate, four lower steps give degree ≥2, unaffected by a final invertible constant factor. The vector remains primitive by determinant one and hence cannot be projectively equal to a line represented in degree ≤1. This proves the check.
+
+**Replay.**
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_shells.py | diff -u data/z116/windsemi/shells.txt -
 ```
