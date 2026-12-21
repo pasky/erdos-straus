@@ -1,6 +1,6 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
 Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R17–19 on preliminary §5, not the general theorem yet.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R20 at ec831ed9e on §5 ACCEPT-WITH-FIXES (absolute-value step made explicit).
 Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5)
 STATUS delta: none
 
@@ -192,13 +192,15 @@ where $B$ is integral and $H,L,D,n,h$ are positive integers. Put $E=D h$ and $V=
 $$n\le 4 H E L\quad(\mathrm{II}),\qquad n\le 43 V^3 E^2 L^2\quad(\mathrm I).\tag{5.2}$$
 No bound on $b,G,c,t$ is imposed. No hypothesis on primality is needed for this implication about (5.1).
 
-*Proof, II.* Write $H t=4n j-D$ with $j$ a positive integer by the equation. Then $H b=Rn-cD$ with $R=4cj-Hh>0$ and
+*Proof.* Throughout the proof, once the leading coefficient in an integer identity $C n=Y$ is shown to be nonzero, we use $n\le |Y|$ and the triangle inequality. This covers negative as well as positive $C$.
+
+*II.* Write $H t=4n j-D$ with $j$ a positive integer by the equation. Then $H b=Rn-cD$ with $R=4cj-Hh>0$ and
 $$(h G R-L)n=hGcD+B+j.$$
 If $hGR=L$, then $hGcD+j\ge 2\sqrt{hG c jD}>\sqrt{LD}$ since $4cj>R$, impossible. Moreover
 $$hGcD+j\le (hGD+1)(R+Hh)/4\le hGR\cdot HE$$
 since $c,j\le cj$, $R,Hh\ge1$. Suppose $n>4HEL$. Then $|B|<\sqrt{LD}\le HEL$ and $hGR(n-HE)\le Ln+|B|$, giving $hGR<2L$. Now $n\le hGR\cdot HE+|B|<3HEL$, impossible.
 
-*Proof, I.* Set $k=(4G a^2+1)/t$, an integer since $b\equiv-a\bmod t$. Then $p+k=4Gac$. Write
+*I.* Set $k=(4G a^2+1)/t$, an integer since $b\equiv-a\bmod t$. Then $p+k=4Gac$. Write
 $$H k=4n d-D,\qquad D t=4n j-H,$$
 with $d,j$ positive integers by these congruences and $p t\equiv-1\bmod 4n$. Expand $kt=4G a^2+1$ and use the sum with $p$:
 $$D j+H d=u n,\qquad D H G h^2=4jd-u,\qquad L n+B+d=H G h c,$$
