@@ -1,7 +1,7 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
-Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types, even for integral conjugacy; above 17 no contact whose order has odd narrow class number can share two coordinates with ES (§6, PROVED; §6.5 oddness step rel. Dirichlet). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R24 at f11b1e29e on §§6.1–4 ACCEPT. R29 at 4559c6e49 on §6.5 ACCEPT. Two-slot consequence below added subsequently.
-Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5–6)
+Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types, even for integral conjugacy; above 17 no contact whose order has odd narrow class number can agree exactly with ES in two denominator slots (§6, PROVED; §6.5 oddness step rel. Dirichlet). A square-slack odd chamber with both types has no real unit transfer via either arm, product or off-diagonal quotient; six primes exclude all nontrivial single-state words (§7). No ES proof.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R24 at f11b1e29e on §§6.1–4 ACCEPT. R29 at 4559c6e49 on §6.5 ACCEPT. R30 at 184d0ada4 on the two-slot consequence ACCEPT (wording clarified). §7 added subsequently.
+Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5–7)
 STATUS delta: none
 
 # HPARITY — real quadratic parity versus the two-type chamber
@@ -361,7 +361,7 @@ using $p\ge17$ and $u>p\sqrt p-1$. Neither $Y$ nor $Z$ is divisible by $p$, so $
 
 We have $f=1$ and Theorem 9 applies (the integrality argument there excludes half-integral norm-one units). Type II is excluded above 17 by Theorem 7. If all coordinates are multiples of $p$, write $(C,Y/p,Z/p)=(u/2)(a,b',c')$. Then $2u a b' c'=a(b'+c')+b'c'+1\le4a b'c'$, impossible. ∎
 
-**Two-slot consequence (PROVED, with the same inputs).** For $p>17$ a Pell contact with odd narrow class number of its primitive order **cannot share any two coordinates with an ES solution**, even allowing a permutation. If $p=4X_0^2+1>17$, there is no such contact at all.
+**Two-slot consequence (PROVED, with the same inputs).** For $p>17$ a Pell contact with odd narrow class number of its primitive order **cannot have two coordinates equal to two corresponding denominators of an ES solution**, even allowing a permutation. If $p=4X_0^2+1>17$, there is no such contact at all.
 
 First the surviving Type I case requires $\chi(v)=-1$. Indeed $x=pt$, $d=tY-C$ and $de=C^2+x(u/2)^2$. We have $(d/x)=1$: at an odd prime $l\mid d$, either $l\mid C$ so $x\equiv-1\bmod l$, or $-x$ is a nonzero square modulo $l$ by the product equation. In either case $(l/x)=(-x/l)=1$. If $2\mid d$ then $C$ is even since $4\mid u$ by $u^2+1=pv^2$, so $x\equiv7\bmod8$. But $(d/t)=(-C/t)=-1$ since $4C\equiv1\bmod t$ and $t\equiv3\bmod4$. Thus $\chi(d)=-1$. Since $g=j$ and $d/j$ is represented by the integral form of discriminant $4p$, Proposition 1 gives $\chi(j)=-1$. Now $j=uv/2$ and $u^2\equiv-1\bmod p$ gives $\chi(u)=1$, proving the requirement. In particular at $p=4X_0^2+1$ the base unit is $(2X_0+\sqrt p)^2$ by the bound $U\ge2p-1$ in Theorem 9; it has $v=1$, excluded.
 
@@ -376,4 +376,56 @@ More generally, without any class number restriction, if a prime $l\ne p$ divide
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 60 uv run --offline --no-project python -B scripts/z116_hparity_pell.py | diff -u data/z116/hparity/pell.txt -
+```
+
+## 7. A square-slack chamber and real unit transfers
+
+**Construction (PROVED).** Instead of the cubic trace, make the two factors over the real field visible *before* a solution. Take
+$$
+ 0<k<p,\quad k\equiv3\pmod4,\quad M=(p+k)/4,\quad D=(p-k)/2,
+ \quad d=2w^2-D,\qquad 0\le w^2\le D
+$$
+with $w$ a nonnegative integer. Use the ordered pair $a,b/h$, with $a,b$ positive odd integers, $h=1$ or $p$, and $p\nmid b$ if $h=p$. Allow both orders (use the integral arm first in formulas when $h=p$). Impose
+$$
+ ph=kab+d(ha+b). \tag{7.1}
+$$
+Set $A=(a+1)/2$, $B=(b+h)/2$, $\Delta=4AB-hA-B$ and
+$$
+ r=(ka+d)/(2h),\qquad s=(kb+hd)/2,\qquad T=M+w^2+w\sqrt p.
+$$
+These are positive $r,s$ since $(ka+d)(a+b/h)=p+ka^2$ and similarly on the other arm. They are integral: when $h=p$, reduce (7.1) modulo $p$ and use $p\nmid b$. Thus the chamber is finite by the first of the identities
+$$
+ rs=(kp+d^2)/4=N(T),\qquad
+ \alpha=aw+A\sqrt p,\quad \beta=bw+B\sqrt p,\qquad \alpha\beta=\Delta T,
+ \qquad -N(\alpha)=r\Delta,\quad -N(\beta)=s\Delta. \tag{7.2}
+$$
+These follow by expansion using $k\Delta=p(hA+B)-4w^2(hA+B-h)$ from (7.1).
+
+Swap fixes exactly $h=a=b=1$, $d=D=w^2$: indeed $a=b$ on the integral sheet requires $a\mid p$, and even $a,b\ge p$ is impossible since $k+d(1/a+1/b)\ge k-2D/p>1$. Retain all off-diagonals and only the diagonal $w=1$ ($k=p-2$). This gives a finite **odd** set. The obstruction below works even if the other diagonals are allowed as intermediates.
+
+Marks are $w=0$, exactly the ES solutions with the last two slots ordered: use $(M,pA,pB/h)$ by (7.1). To check the converse, at least one but not all denominators are divisible by $p$. With two divisible denominators, the remaining $M$ satisfies $p/4<M<p/2$ by the reciprocal sum. With just one divisible denominator $pA$, write the others $M=gu\le B=gv$, $(u,v)=1$. Then $4A-1=pt$ and $tguv=A(u+v)$, so $A=Guv$ and $tg=G(u+v)$. Equality $u=v=1$ would give $t\mid2$ by $(t,G)=1$, impossible as $t\equiv3\bmod4$. Thus $t(p-2M)=2Gu(v-u)-1>0$, $t(2B-p)=2Gv(v-u)+1>0$. Hence $a=2A-1$, $b=2B-p$ are allowed. This also shows that $M$ is always the least denominator. The signs and integrality here are specific to $4/p$ and primality; e.g. replacing $4$ by $8$ in $M$ breaks the discriminant identity $D^2+kp=4M^2$. No restriction to one CRTWIND type, and no assertion about composite or square inputs.
+
+**Theorem 11 (PROVED).** Work modulo rational rescaling, multiplication by arbitrary powers of $\sqrt p$ and arbitrary real quadratic units, and allow conjugation. At a mark all three factors $\alpha,\beta,T$ are equivalent to 1. At a nonmark **none** is, and neither is $\alpha/\beta$ off the diagonal. Thus a second pairing, even if it handles the interior perfectly, cannot reach a mark by preserving any of these classes, including changing which factor is used.
+
+*Proof.* At $w>0$ the norms in (7.2) are $p$-units. Indeed $d$ is odd, $|d|<p$, so $p\nmid rs$; also $p\nmid ab$ by (7.1) (on the integral sheet either divisibility implies both, already excluded). As in Theorem 9, all units, even of norm $-1$, have integral coefficients in $1,\sqrt p$ by reduction modulo 8. An element equivalent to 1, made primitive by removing the gcd of these two coefficients, must therefore have absolute norm $1$ or $p$: a unit or $\sqrt p$ times a unit already has coprime coefficients. Only $1$ could apply here.
+
+For $\alpha$ the gcd is $g=(A,w)$ since $(a,A)=1$. Then $g\mid r\Delta$, hence $g\mid rB$. But $\Delta>AB$ since $\Delta-AB=(2B-h)A+(A-1)B>0$. Consequently
+$$
+ r\Delta/g^2>(A/g)(rB/g)\ge1.
+$$
+Similarly $g'=(B,w)$ for $\beta$ since $(b,h)=1$, and $g'\mid shA$ implies $g'\mid sA$ since $w<p$. For $T$, $rs\ge3p/4>w^2$. Finally $\alpha\overline\beta$ has $\sqrt p$ coefficient $(B-hA)w$, nonzero off the diagonal, and norm $rs\Delta^2>(B-hA)^2w^2$ since $\Delta>|B-hA|$. This excludes primitive norm 1 throughout. ∎
+
+**All word lengths (CERTIFIED at 241, 2521, 3361, 12721, 28921, 51913; rel. ordinary quadratic ideal factorization).** At each off-diagonal nonmark at these primes, no $\alpha^i\beta^j$ with integers $(i,j)\ne(0,0)$ is equivalent to 1. This includes arbitrary products and quotients using $T$ or conjugates at that same state by (7.2). At a diagonal omit the identically rational relation $i+j=0$.
+
+Indeed, for each split prime take the difference of the two ideal valuations, in a fixed order. The vector is additive; equivalence to 1 requires zero, and conversely zero suffices since the only ramified prime ideal is $(\sqrt p)$ and inert factors are rational. For an integral element $x+y\sqrt p$, the absolute differences are the prime exponents of
+$$
+ n(x+y\sqrt p)=|x^2-py^2|/\gcd(x-y,2y)^2
+$$
+when the norm is prime to $p$: the denominator removes the rational integer content in the **maximal** order. This handles 2 as well. In particular Theorem 11 also excludes nonzero powers of its elements. Put $X=n(\alpha),Y=n(\beta),Z=n(T)$; a relation requires nonzero proportional vectors for the two arms. Taking absolute values coordinatewise, either $Z=XY$ or $\max(X,Y)=Z\min(X,Y)$. Also $Z$ and $\min(X,Y)$ must be comparable by divisibility. No state passes both tests. This is only an obstruction to a transfer by a word **from one state**. Neither products across different states nor changes of ideal valuations by other moves are excluded.
+
+**Replay (one lane engine).** For each $k,w$, skip $(k,d)>1$ by (7.1). Enumerate the smaller divisor of $(kp+d^2)/4$ in the progression $2hr\equiv d$ or $2s\equiv hd\pmod k$ according to which factor is smaller, and recover $a,b$. Count one orientation. Columns: prime, marks (independently checked against z115 `exits`), all diagonals before selection, off-diagonal nonmarks, those passing the product/ratio test, survivors after divisibility.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z116_hparity_words.py | diff -u data/z116/hparity/words.txt -
 ```
