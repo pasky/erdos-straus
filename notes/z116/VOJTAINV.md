@@ -9,11 +9,11 @@ Result 5: **No multiplier restriction** in the pure-chart power-contact test for
 Result 6: **Full shifted-chart rigidity (§17; another negative for this flip):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
 Result 7: **Quadratic sharpening (§§18–19):** in either chart at `P^(−1+o(1))` contact with a split target satisfying the local checks of §19, any fixed power saving in the squarefree discriminant cost forces an exact row. II also has a quantitative small-power lag bound. I has a genuine exceptional family if the coprimality check is omitted.
 Result 8: **No discriminant test (§20):** on low-radical denominators P with one new prime to exponent one, `z≠c` forces `log⁺(1/|z−c|)≤log rad(kW)+o(log P)` in both charts, for fixed positive algebraic c. Hence an ordinary test using just `k,W` and one radical; in II a small enough additive lag relative to k alone suffices.
-Result 9: Even the strict margin of §20 is supplied for **moving** split ratios from two comparable low-radical factors, for four and also at `8/131`. §21 identifies exactly the square causing the excess in this two-axis regime. It excludes eight when `p≡1 (8)` but is not a payment at four.
+Result 9: Even the strict margin of §20 is supplied for **moving** split ratios from two comparable low-radical factors, for four on `p≡1 (8)` (not eight there) and also at `8/131`. It cannot be transferred: this is exactly the co-moving square of §21 with target denominator P. The fixed-target transfer still has no strict-margin supply. §22 extends the dichotomy to low-radical ratios **not assumed to come from P**: apart from exactness, the full complementary factorization is forced.
 Result 10: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–21 rigidity rel. (V), including its abc consequence; §21 supply rel. PNT in fixed progressions. For (V) the statement-to-paper match is unaudited here.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–22 rigidity rel. (V), including its abc consequence; §21 supply rel. PNT in fixed progressions. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 R13 on 48417ee10 §18, R14 on ceb845cc9 §19 and R15 on 2e83a63ab §20 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 R13 on 48417ee10 §18, R14 on ceb845cc9 §19 R15 on 2e83a63ab §20 and R16 on 5288672fe §21 ACCEPT (structural check of §21.2 surface step).
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -1093,7 +1093,7 @@ forces, eventually,
 
     k | a+b,             W=((a+b)/k)².                                            (42)
 
-Conversely (42) gives (41) for every fixed `δ<1/2`. It gives `z≠c`. The target c need not be bounded away from 4 in this statement. The two markers and two axes matter.
+Conversely (42) gives (41) for every fixed `δ<1/2`. It gives `z≠c`. The target c need not be bounded away from 4 in this statement. We give a direct proof with the two markers; §22 removes that restriction.
 
 ### 21.1 Actual supply and falsifier (PROVED rel. PNT in fixed progressions)
 
@@ -1142,4 +1142,78 @@ Put `y=k²W`, `d=y−(a+b)²`. We have `rad y=rad(kW)` and `|d−ck|≪P^(1−δ
 
 This is impossible. Indeed if `d/k` is fixed on a subsequence, apply the non-approximation for `b/a` in §21.2 to the finitely many roots of `(1+u)²/u=d/k`, allowing multiplicities. Otherwise the pairs `(u=b/a,w=d/k)` escape every curve since `ht(u)=H/2+O(1)`, `ht(w)=o(H)` and w varies. On the product of lines use the divisor `u=0,∞` and the graph `w=(1+u)²/u`, which is SNC (the poles are simple). The log canonical bidegree is `(2,−1)`, hence height `H−o(H)`. Yet the count is bounded by the log absolute value of the nonzero integer `k(a+b)²−d ab` plus `o(H)`, at most `(1−δ+o(1))H`. This contradicts (V). Thus `y=(a+b)²` eventually, proving (42). ∎
 
-**Limits.** Only the supplied moving targets have this dichotomy; (41) does not say that all split rational functions of two axes behave this way. The argument does not assert any restricted hit or square/composite-base consequence. No computation in §21.
+**Limits.** The argument does not assert any restricted hit or square/composite-base consequence. No computation in §21.
+
+## 22. Which low-radical ratios can cause strict excess?
+
+**Dichotomy (PROVED rel. rational (V) and the classical inputs of §12).** In II allow arbitrary positive integers P tending to infinity with `log rad P=o(H)`, `H=log P`. No moving simple prime or phase is required. Take positive integers k,W with `(kW,P)=1`, `log k=o(H)`. Use any moving target
+
+    R=A/B≍1,    A,B coprime positive integers,   ht(R)=O(H),    log rad(AB)=o(H),
+    C=2+R+1/R,       z=k²W/(P+k).
+
+If `|z−C| ≤ P^(−δ)/rad(kW)` for some fixed positive δ, then eventually each row satisfies one of
+
+    (i)   z=C;                      here ht(R)=o(H) along these rows;
+    (ii)  P=A B,    k²W=(A+B)²;    here ht(R)=H/2+O(1).                           (44)
+
+In particular the §21 example is the **only** kind of off-exact strict excess at this scale. Interleaving the two cases is allowed. The discriminant, the sign, the numerator h, and all divisibility requirements involving h are absent from this statement. The subpower condition on k is used.
+
+**A sufficient test.** To use (44) for an odd prime p and `h=4,8`, additionally require `h|P+k` and `h|W`, `AB≠P` and `P≡p mod hAB`. In (i), `AB|P+k` and `k|A+B` by coprimality. With `F=(A+B)/k`, `W=((P+k)/(AB))F²`. If AB is odd, or alternatively if AB is even and F therefore odd, in either case `hAB|P+k`. Thus `hAB|p+k`, an ordinary II row. This is a target with an explicit phase at the target labels, not supplied by §21. Conversely an ordinary II solution gives such a sequence using its fixed labels and, for example, P as in §20. There is no claim of payment for arbitrary high split targets merely from the small radicals.
+
+### 22.1 Small base and one extra coordinate
+
+Suppose a contrary sequence; take subsequences freely, including to fix the limit of `ht(R)/H`. Exact rows already have `ht(R)=o(H)`: `AB|P+k` there, and `(P,k)=1` and abc give `log rad(P+k)=H+o(H)`. We may assume `z≠C`. Put `y=k²W`, so `log y=H+O(1)`, `rad y=rad(kW)`. Work on a minimal locus of `(P,R,k,y)`. Use as small base k, and **also R** if `ht(R)=o(H)`. The large axes are P alone in this case and P,R otherwise. No nontrivial monomial of the large axes has small height: use the real place for any nonzero P exponent, then the assumed large height of R if present.
+
+We detail the relative applications of (V). All models are fixed on the chosen locus or on fixed projections, resolving maps and taking Stein factorizations when needed. A projective base of the small coordinates has height `o(H)`, also after Stein factorization (use rational formulas on the dense open and then finiteness). We work horizontally over its function field K. Any fixed vertical losses can be bounded by adding pullbacks of effective divisors on the base, costing `o(H)`. Indeed the images of their supports are proper closed and can be covered with the needed multiplicities. Bad reductions over a fixed proper subset of the base likewise cost `o(H)`. Horizontal log divisor computations give the corresponding bounds on the total space by wedging with a nonzero top differential on the base. All ample heights needed are `O(H)` by the original bounds and rational formulas.
+
+The large axes are independent even over **any** extension of the small base by finitely many rational coordinates of height `o(H)` on this subsequence. Otherwise their projection over this enlarged base would have relative dimension zero or one. Zero contradicts their heights. In dimension one take boundary the zeros and poles of the axes. Their count is `o(H)`; by the relative argument of §12.1 the generic punctured curve has log degree ≤0, hence is rational with the two ends of any nonconstant axis as its only punctures. Both axes are monomials up to base scalars, giving the forbidden small monomial when there are two axes.
+
+Now y is algebraic over the large axes and small base. Otherwise put `x=1/P`, `v=y/P`, using x,v and also R when large as torus coordinates over the base. Their boundary count is at most `log rad y+o(H)`. Use the ideal
+
+    (x², v−C(1+kx))
+
+near `x=0,v=C` where R and v are units and R is away from −1. Resolve its closure with the reduced inverse torus boundary. Its exceptional height at the real place is at least
+
+    min(2H, −log |z−C|) − o(H).
+
+Indeed `v−C(1+kx)=(1+kx)(z−C)`; the generators are on the indicated chart with R,v in a compact positive range, and small coefficient heights cost only `o(H)`. The logarithmic wedge of the torus coordinates has effective log divisor horizontally, dominating this exceptional term over the indicated chart. In the wedge replace `dlog v` by `(J/v)dlog J` for `J=v−C(1+kx)` (the omitted differentials are of x, R or the base). The factor J supplies at least the ideal order over this centre, where the x-boundary is included. Equivalently these are the two successive one-component gains of §18.1. Over the rest of the model log pullback is nonnegative; over special base points use the vertical convention above. This contradicts (V) since `log rad y≤H+O(1)` and the excess is strict.
+
+### 22.2 The relative torus cover
+
+Take Stein factorization over the small base again, incorporating the algebraic base extension into K. There are no further small functions on the resulting generic fibre: an additional nonconstant one would lower the relative dimension of the large axes over the enlarged small base, contrary to §22.1. With reduced inverse axis boundary the count is `o(H)`. Thus, exactly as in §12.1, the space of sections of any positive multiple of the generic log canonical bundle has dimension one: the logarithmic wedge supplies a section, and two would give a nonconstant small ratio. Sections defined on the generic fibre extend after clearing vertical poles. This applies also after adding any reduced horizontal boundary of count `o(H)` and resolving, and dimensions are unchanged by extension of scalars.
+
+In relative dimension one the curve argument gives a coordinate X with `P=γ X^d`. In dimension two we obtain rational coordinates X,Z with
+
+    P=γ X^d,      R=β X^i Z^e,       γ,β∈K*,      d,e>0,     i∈ℤ.                 (45)
+
+Indeed on the geometric generic surface use §12.1's Hodge and residue argument through (20) (embed the finitely generated field in ℂ). It excludes any ramification divisor off the axis boundary mapping onto a curve meeting the torus. The Stein base over P has the two-point description `P=γ X^d` by the relative curve argument with just the P-boundary, since its height along our rows is `≫H` and the count `o(H)`. On its generic fibre R has no ramification off `0,∞`; thus `R=b(X) Z^e` by Riemann–Hurwitz with unique rational ends. At every finite nonzero value of X some component maps onto the corresponding vertical line in the X,R plane. It is unramified at its generic point (the power map from X to P is étale there). Hence the order of b at that value is a multiple of e. Absorb the e-th power into Z. This proves (45), including rationality over K.
+
+In either dimension **y is Laurent** in the displayed coordinates. A pole in the torus would be an extra horizontal boundary of count `o(H)` by integrality. In dimension one this is impossible by degree. In dimension two its image is a curve in the axes by finiteness of the monomial map on the torus. Resolve the closure with its conjugates and add them to the boundary: (20) contradicts uniqueness as in §12.1. This argument may be performed on a common resolution. By (45) the new coordinates have heights `O(H)` and their zeros and poles cost `o(H)` in truncated count. Their nonconstant monomials have height `≫H` by independence in §22.1 (raise to a fixed power to return to the original axes).
+
+### 22.3 Weight and radical on the cover
+
+Give X weight `1/d` and in dimension two Z weight `−i/(de)`, so the weights of P and R are 1 and 0. A term of weight w with nonzero base coefficient has real log absolute value `wH+o(H)`. For any nonzero Laurent polynomial G on the generic fibre write `w₊(G),w₋(G)` for its extreme weights. We use the following facts:
+
+1. `log |G|=w₊(G) H+o(H)` on the rows.
+2. If G has integral values, each term has denominator of log size `o(H)`. In particular each term has nonnegative weight, and a term of weight zero is in K.
+3. For y as above let J be the product of its distinct nonunit irreducible Laurent factors, without repetition. Then `log rad y ≥ (w₊(J)−w₋(J))H−o(H)`.
+
+Here are details. On a smooth toric compactification in the displayed coordinates, the height of any fixed ideal supported horizontally on finitely many **noncorner points** of a surface is `o(H)`. Blow up the reduced points and use the gain of one in (V) with the toric boundary, as in §4; fixed powers and vertical costs are harmless. This remains true on further toric subdivisions, which have zero log discrepancy. In dimension one we only use this assertion for empty horizontal support.
+
+For 1 and 2, take projective coordinates consisting of 1 and the terms of G, including their coefficients. Subdivide the toric model so this monomial map is regular on the generic fibre and each toric corner has a unique dominant exponent among the distinct exponents. In dimension two one can just separate the finitely many rational tie rays by corner blowups and take regular cones. The hyperplane of the initial 1 pulls back to boundary components, while the sum of the **G-terms** can have a common zero with it only away from the corners, at finitely many points. Indeed on a boundary component where the initial 1 vanishes the surviving terms are a nonzero face polynomial in the boundary coordinate, with distinct monomials. Thus the ideal generated by the two hyperplanes has height `o(H)`. The same reasoning works if a term has exponent zero.
+
+At the real place, when `w₊>0` any exponential cancellation in G would give positive-rate proximity to that ideal. For arbitrary `w₊`, first multiply G by a sufficiently large fixed power of P, then subtract its log size. At every finite place where G is integral the two proximities have minimum exactly the log of the maximum of 1 and the absolute values of its terms, in the usual projective normalization. Summing proves 2; a nonconstant monomial cannot have weight zero and subpower denominator since its height is large. These calculations are on projective coordinates with fixed hyperplanes; extending the maps across the base only costs vertical corrections as above.
+
+For 3 use just the terms of J, with no extra 1. The hyperplane of their sum pulls back horizontally to the reduced closure of the zero divisor in the torus: no boundary component occurs by the same face calculation and no corner is met. Its height is at least the difference of the extreme real weights times H up to `o(H)`, by comparing two coordinates. Resolve with the toric boundary. The log canonical divisor is this pullback up to corrections of height `o(H)`: all horizontal surface corrections start above finitely many noncorner points, including singularities in the torus, and in dimension one the reduced divisor already suffices. Outside the cost `o(H)` of the axes and of coefficients, reduction to this divisor forces a prime dividing the integer y by the factorization. Applying (V) proves 3. If J is a unit the bound is trivial.
+
+### 22.4 Euler derivative
+
+The top weight of y is 1, and its weight-one part must equal `P C`, by the real approximation, `log k=o(H)`, and fact 1 applied to the difference. Suppose first that there are lower terms. Let their maximal weight be w, `0≤w<1`, and let Θ multiply each monomial by its weight, a derivation over K. In the Laurent ring
+
+    y/J divides y−Θ y.
+
+This follows from the multiplicities of each irreducible factor. Extreme weights add under multiplication, since the top and bottom homogeneous parts multiply without vanishing. In `y−Θ y` the top weight is w and the bottom weight equals that of y. Comparing widths gives `w₊(J)−w₋(J) ≥ 1−w`. Thus `log rad y ≥ (1−w)H−o(H)`.
+
+If `w>0`, fact 1 gives `log |y−C(P+k)|=wH+o(H)`, contradicting the strict excess. If `w=0` the lower part is in K by fact 2. A nonzero difference from `k C` would now have real log size `o(H)` by fact 1, again impossible. Consequently `z=C` (and R cannot be a large axis in this case). With **no** lower term, `y=P C=P(A+B)²/(AB)` implies `AB|P` and `P/(AB)=1` by `(P,y)=1`, the second case of (44). This proves the dichotomy. ∎
+
+**Limits.** This result removes any need for unproved uniformity over a moving centre, but only in the stated regime. It does not construct an exact solution: §21.1 supplies the second branch, not the first. There are no computational inputs to §22; the same F1–F4 restrictions apply as in §21.
