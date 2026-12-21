@@ -1,0 +1,28 @@
+d, nonidentity count, min, max 2 1 0 0
+d, nonidentity count, min, max 3 1 1 1
+d, nonidentity count, min, max 4 3 0 0
+d, nonidentity count, min, max 5 3 -1 1
+d, nonidentity count, min, max 6 3 0 2
+d, nonidentity count, min, max 7 5 -1 1
+d, nonidentity count, min, max 8 7 -2 2
+d, nonidentity count, min, max 9 5 1 1
+d, nonidentity count, min, max 10 7 -2 2
+d, nonidentity count, min, max 11 9 -3 3
+d, nonidentity count, min, max 12 7 -2 2
+d, nonidentity count, min, max 13 11 -3 3
+d, nonidentity count, min, max 14 11 -4 2
+positive gap checked on d < 200: 15954
+level, height, type, pairs, hits 17 24 II 276 2
+level, height, type, pairs, hits 17 24 I 276 3
+level, height, type, pairs, hits 41 24 II 300 5
+level, height, type, pairs, hits 41 24 I 300 9
+level, height, type, pairs, hits 73 24 II 300 4
+level, height, type, pairs, hits 73 24 I 300 4
+level, height, type, pairs, hits 241 24 II 300 2
+level, height, type, pairs, hits 241 24 I 300 3
+level, height, type, pairs, hits 409 24 II 300 4
+level, height, type, pairs, hits 409 24 I 300 3
+level, height, type, pairs, hits 625 24 II 210 0
+level, height, type, pairs, hits 625 24 I 210 0
+level, height, type, pairs, hits 4545 24 II 91 0
+level, height, type, pairs, hits 4545 24 I 91 1

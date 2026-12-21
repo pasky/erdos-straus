@@ -1,0 +1,8 @@
+square-wave discrepancy checks 9165
+73 15 32 I, II [0, 0] sample nonidentity None
+157 15 32 I, II [0, 1] sample nonidentity (15, 120, 5, 45)
+241 15 32 I, II [0, 0] sample nonidentity None
+337 15 32 I, II [0, 1] sample nonidentity (15, 255, 10, 90)
+409 15 32 I, II [0, 0] sample nonidentity None
+5569 15 32 I, II [0, 0] sample nonidentity None
+114601 15 32 I, II [0, 0] sample nonidentity None

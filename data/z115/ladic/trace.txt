@@ -1,0 +1,20 @@
+p L admissible equal primitive 13 4 18 2 1
+p L admissible equal primitive 17 4 32 2 2
+p L admissible equal primitive 17 8 16 0 0
+p L admissible equal primitive 29 4 98 5 3
+p L admissible equal primitive 41 4 200 5 4
+p L admissible equal primitive 41 8 100 1 1
+p L admissible equal primitive 73 4 648 4 3
+p L admissible equal primitive 73 8 324 1 1
+p L admissible equal primitive 113 4 1568 6 4
+p L admissible equal primitive 113 8 784 0 0
+p L admissible equal primitive 193 4 4608 4 2
+p L admissible equal primitive 193 8 2304 1 1
+p L admissible equal primitive 241 4 7200 6 4
+p L admissible equal primitive 241 8 3600 0 0
+p L admissible equal primitive 281 4 9800 15 7
+p L admissible equal primitive 281 8 4900 6 2
+p L admissible equal primitive 409 4 20808 10 6
+p L admissible equal primitive 409 8 10404 3 1
+composite unit-pair matches 625 0
+composite unit-pair matches 4545 0
