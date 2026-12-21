@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 01:56 UTC; stable author SHA `bd07841e9` audited, awaiting .done).
+**Status: FINAL** — author .done 01:56 UTC, final author SHA `bd07841e990d450cc47dd98c2dde99cffb91f1e5` (proof stable since `456f6277d`) audited 01:58 UTC; all 9 pins reviewed (§1). Overall verdict **ACCEPT-WITH-FIXES → all fixes applied; ACCEPT at final SHA**, scope: ν=1 not forced, no ES/Type II claim.
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -132,7 +132,7 @@ terms; bookkeeping consistent. ACCEPT. §10 now PROVED rel. classical inputs, in
 | §9 CFT dichotomy | `cft.py` | 4517 present pairs: no C; 547 small-N pairs with C are absent |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
 
-## 5. Final assessment (at stable `bd07841e9`)
+## 5. Final assessment (at final `bd07841e9`, = author .done SHA)
 Replays at `bd07841e9`: `z115_minwind_{k4,splice,trace}.py` and `z114_eisen_theta.py` reproduce their committed outputs; `git diff --check 31fba10c0 bd07841e9` clean.
 **Bottom line: ν=1 (full Type II at p≡1 (4)) is NOT forced. No ES claim, nothing CLAIMED.** My charter first check holds: ν=1 = N_II(p)≥1
 (no known prime zero); no section claims a restricted shape with known zeros.
@@ -152,3 +152,14 @@ Structural conclusion **[RMINWIND]**: the lane mapped where ν=1 lives — (5) i
 satisfied at 4545), Type II is the r=1 representative (one-variable quadratic value, the B2 shape). Rigidity, traces, unit powers, menus and
 surgery barriers all leave that gap untouched; every prime-only ingredient found (two eigenlines, gcd strata, two cusp types) is satisfied or
 irrelevant at the 4545 control.
+
+## 6. Leads inventory (D/MINWIND.leads at 01:53 plus reviewer items)
+* KEEP (author): §§6–7 form-representation vs payment dictionary (r|g test at canonical N; 3361 N=155 trap; 4545 obeys uniqueness, never pays).
+* KEEP (author): §8 cap as a relaxation bound; limitation O(p) variation vs sublinear supply; no p^ε by pressure (sup-derivative sum <1).
+* KEEP as UNCHECKED future lead (author): Kim–Sarnak/critical-exponent certificate route to O(log p) odd winding (needs δ>0.8047; author's sample
+  Σ≈0.2–0.35 at R=11, no certificate). Would not force ν=1 (level-uniform; 4545 min odd 3).
+* RETIRED (author): K4 rational extraction; splice as stand-alone; maximal-splitting sweep; volume pigeonhole; compact-core crude plan; bounded
+  local surgery (§9); finite unbased trace menus (§10); strict-power transfer; same-first-denominator conversion (241 example); consecutive-nonresidue shortcut.
+* Reviewer items **[RMINWIND]**: K4 with v=1 (⟺ p+x=t(xk−1), x,k≡3 (4), pays Type I) holds at all 2,880,504 primes p≡1 (4) ≤10⁸ (one C engine,
+  `k4v1.c`) and K4 misses all odd squares ≤4·10⁶ (`k4sq.c`); meetings exist at all p≡1 (4) ≤2·10¹¹ rel. B1_LINE; independent overlay engine
+  (`overlay.py`, `unbased_engine.py`) computing based/unbased min ν from relative matrices — reusable for any future θ-winding claim (4545: based 2, unbased 1).
