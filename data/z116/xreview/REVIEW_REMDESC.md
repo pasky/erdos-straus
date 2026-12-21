@@ -1,12 +1,15 @@
 # REVIEW_REMDESC — cross-lab live hostile review of z116 REMDESC (Claude Opus RREMDESC)
 
 Investigator: REMDESC (GPT Astra), branch `side-agent/z116-remdesc`, note `notes/z116/REMDESC.md`.
+Reviewer: RREMDESC (Claude Opus), branch `side-agent/z116-rremdesc`. Reviews R1–R20, 2026-12-21.
 Reviewer scratch (independent engines, not committed): `.pi/side-agents/campaign-z116/RREMDESC-scratch/`
 (`chamber.py`, `sink.py`, `explore.py`, `bfs.py`, `comp.py`, `scan.py`), written from CRTWIND §4 definitions and the
 REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `D/REMDESC.review` (R1, R2, …).
 
 ## 0. Overall verdict (kept current)
 
+* **Final author SHA `19e97f97ddac23dcbcf9d79d7e4a29f05f819c86`; overall verdict ACCEPT-WITH-SCOPE** (every pin
+  accepted at the level stated in its row; no unresolved fix requests).
 * **No ES claim; no CLAIMED item.** Nothing in REMDESC forces a mark at a prescribed prime; every escape found is a
   searched divisor (B2), as the note says.
 * **RECORD (internal quantities):** §19 `K_gen(p) ≪ p^{θ+(53/36)θ²+ε}=p^{0.18548…}` — ACCEPT after line-by-line
@@ -51,6 +54,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `31d0a71bb`, `16223c2ce`, `c1cef3d620c04cfd8af1e210edc2a2214626d1e1` | §21.5 odd-index corollary; §22.4 chamber corollary; §0 restructure | ACCEPT (sketch) |
 | `baa0f4a8e2ff51ec0d18088f2ca2e68405516f60` | §22.4 slot dictionary (no mark with a forced level in any slot) | ACCEPT (checked by substitution) |
 | `59cdd2012` | §22.5 g(p)=7 simultaneously with the programmed forced list | ACCEPT at sketch level (semilinear sieve constants from z108 not re-derived) |
+| `19e97f97ddac23dcbcf9d79d7e4a29f05f819c86` (FINAL) | review-credit text only (§0 coverage) | ACCEPT — coverage statement matches R1–R20 |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -236,7 +240,8 @@ cap ≤C−1 completion cancels the pair — ACCEPT at careful-sketch level.
 
 ## 5. Final replay
 
-At author SHA `2abe27a6fd025b9d9871c59f2b3c1dd4eed30e5c`: `z116_remdesc_gate.py panel`, `z116_remdesc_cuts.py panel`,
+At author SHA `2abe27a6fd025b9d9871c59f2b3c1dd4eed30e5c` (scripts and data identical at the FINAL SHA
+`19e97f97ddac23dcbcf9d79d7e4a29f05f819c86`; later commits change note text only): `z116_remdesc_gate.py panel`, `z116_remdesc_cuts.py panel`,
 `z116_remdesc_private.py`, `z116_remdesc_singletons.py`, `z116_remdesc_pool.py` all diff-clean against their committed
 outputs (reviewer scratch copy, ulimit 900 MB). `gate.cpp`/`gate.txt` and `cuts.py`/`cuts.txt` unchanged since the
 pins where the full 10⁸ and 3·10⁷ runs were replayed identically (R2, R5).
