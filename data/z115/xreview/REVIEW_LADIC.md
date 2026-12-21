@@ -36,6 +36,8 @@ Status: IN PROGRESS.
   pairs, primitive projections = coprime Type II pairs (59 primes <700). Covering-congruence shape (J_i depends on p mod 4i)
   ⇒ B1 for finite pair sets, B2 at a prescribed p.
 * #11 — pin 3 audit (§6.3).
+* #12 — automatic positivity, J reciprocity and the Type I/II divisor-free pair forms replayed (16504 pairs); identified as the
+  ET e-slice forms of FRONTIER §2 with e eliminated — B2 moved to the pair search with tied modulus 4iy.
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -61,6 +63,7 @@ Status: IN PROGRESS.
 | §6 separation at L=8; (8) three forms + congruences | `sep8.py` | all pairs at 17,41,73; all i at 13,17,29,41,409 |
 | §7 (9) vs numerical Siegel-unit periods | `siegel.py` (mpmath) | 512 tests, max err 3e−28 |
 | pinned scripts pin 3 (trace, hecke) | `pin3/` | REPLAY-OK; composite controls 625, 4545: 0 matches |
+| positivity automatic; J_i(p)=J_i(p⁻¹ mod 4i); pair forms ⇔ ET e-slice (live 00:28–00:30) | `recip.py` | 0 failures (6 primes; 5669; 16504 pairs) |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
