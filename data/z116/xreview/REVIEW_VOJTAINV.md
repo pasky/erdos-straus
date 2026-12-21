@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied), `8c997e80c` (ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -44,6 +44,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 17:04 | `d3d9adb9cdaae7ff2a03e04b5ab656b4a3644770` §22 | §22.1, §22.4 full; §22.2–22.3 structural (§18 below) | **ACCEPT** |
 | 17:08 | `564a290eb71c6da9dc689b5ddbfa63cc96086224` §0 rewrite, reading guide, §22.3 face details, script comments | diff + script re-runs | **ACCEPT** (optional nit) |
 | 17:12 | `6fb41eb44` Result-sentence qualification, Review line | diff | **ACCEPT** (nit applied) |
+| 17:34 | `8c997e80c21e8ab586c9f7bb0b4f10e0c8fc90a6` §23 (final push) | full except §23.2 SNC case list (structural) (§21 below) | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -469,6 +470,15 @@ well-mapped negative for the flip. Verdict ACCEPT. Triage BARRIER-SCOPED. No STA
 guide, and expanded toric face arguments in §22.3 (consistent with my checks). Script diff is comments only. All four
 author scripts re-run clean (mine, `D/RVOJTAINV-scratch/final/`, `ulimit -v 600000`). Optional nit: put "(§3
 unconditional; otherwise rel. (V))" into the Result sentence itself. Verdict ACCEPT.
+
+## 21. Pin `8c997e80c` — §23 twisting the dyadic square (final offensive push)
+
+Claim (rel. (V) and §12 surface inputs): for comparable coprime low-radical a,b and any small-height quadratic twist
+`W=uf²+rf+s`, `f=(αa+βb+γ)/k`, `αβu≠0`, k,W positive integers, one has `log sf|Δ|≥H−o(H)`. Verified: §23.1, the
+log-canonical bookkeeping of §23.2 (line on one side, G restricts to −4ab, Y planes contribute 2−2E), the Eisenstein
+argument (49), and both small ends; the §23.2 SNC case list was checked structurally. Sharp for `W=f²`
+(`Δ=f²((a−b)²−4k)`). A clean negative covering the §21 rows at four and at 8/131; no transfer alleged. Verdict ACCEPT.
+Triage BARRIER-SCOPED.
 
 ## 20. Final verdict (pending the author's `.done`)
 
