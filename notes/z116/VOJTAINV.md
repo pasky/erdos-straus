@@ -1,15 +1,16 @@
 ## §0
 
-Result: **Actual near-supply (§15):** for every fixed prime `p≡1 (8)` and every fixed `δ<1` there are growing mixed pentagons with a unique slot divisible by four but not eight, negative sign, and ratio contact `O(Q^(−δ))` at the phases of §14, except that `t=Q−1` does not have small radical. The same relaxed power/phase test for h=8 has rows at **both actual failures** 131,241. No transfer from this supply; **not ES**. In fact §16 rules out repairing its depths just by smoothing the shift: for a positive-density set of soluble primes and at 59929, the signed §14 test allows **only elementary lifts of ordinary pentagons**.
+Result: **Actual near-supply (§15):** for every fixed prime `p≡1 (8)` and every fixed `δ<1` there are growing mixed pentagons with a unique slot divisible by four but not eight, negative sign, and ratio contact `O(Q^(−δ))` at the phases of §14, except that `t=Q−1` does not have small radical. The same relaxed power/phase test for h=8 has rows at **both actual failures** 131,241. No transfer from this supply; **not ES**. **Negative for this flip (§16):** smoothing the shift alone cannot repair those depths. For a positive-density set of soluble primes and at 59929, the signed §14 test allows **only elementary lifts of ordinary pentagons**; there a working contact already contains an ordinary witness.
 Result 1: At a prime failure **every** sequence of p-primitive solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in the chart (§3, no Vojta). The same test applies to a numerator-one mixed pentagon using a 4-specific character.
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
-Result 6: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. For (V) the statement-to-paper match is unaudited here.
+Result 6: **Full shifted-chart rigidity (§17):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
+Result 7: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 and R10 on 2e8530b99 §15 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -800,7 +801,7 @@ In each application below M is a nonsquare modulo p. If G is reducible then **M 
 
 Here are the applications; use subscript 0 for the ordinary labels at zero. The signs in (33) follow from §2.2 at that ordinary pentagon, not from an unproved sign rule at odd powers of Q.
 
-* `ε=0`: D is constant. Take `(M,T)=(D,B₀)`; `χ(D)=χ(A₀B₀)=−1` by `A₀D=p+B₀`. Apply (34) to B with `G=1+D Z^r`, `a=s−r` and `λ=p/(Dρ)`. In the absence of a sparse pivot, `r|s−r`, and `0≤s−r≤r`. At zero degree B is constant; at degree re the complementary E is constant.
+* `ε=0`: D is constant. Take `(M,T)=(D,B₀)`; `χ(D)=χ(A₀B₀)=−1` by `A₀D=p+B₀`. Apply (34) to B with `G=1+D Z^r`, `a=s−r` and `λ=p/(Dρ)`. In the absence of a sparse pivot, `r|s−r`. This excludes `−r<s−r<0`, so `0≤s−r≤r`. At zero degree B is constant; at degree re the complementary E is constant.
 * `ε=1`, B constant: take `(M,T)=(B,A₀)`, with `χ(B)=−1`. Apply (34) to A with `G=Z^s+B`, `a=r` and `λ=pρ B`. Thus `s|r`; since `AD=Q^s+B`, this gives `s=r` and D constant.
 * `ε=1`, E constant: take `(M,T)=(E,J₀)`. Indeed `D₀J₀=1+E`, `EB₀=1+pD₀` give `E|p+J₀` and `χ(E)=χ(B₀)=−1`. Apply (34) to `J/D`, `G=1+E Z^s`, `a=2r` and `λ=p²ρ`. Thus `s|2r`. Since `deg D≥0` and `deg D+deg J=se`, we get `s=2r` and D constant.
 
@@ -818,6 +819,80 @@ by CRT, since we lose at most a factor two at each odd coordinate of M and four 
 
 Independently of these initial square conditions, the event `p≡−1 mod q` for at least one prime `Y<q≤Y²`, `q≡3 mod 4`, has conditional density `1−∏(1−1/(q−1))` over this finite set by CRT. It tends to `1−2^(−1/2)>0`. Such a q gives (33) with `M=q,T=1` by reciprocity, hence a four-slot pentagon by §2.2 (in the first orientation use `D=M,B=T,A=(p+T)/M,E=(M+1)/T`). Subtracting the small upper density above proves the assertion. This argument makes no assertion about absence of ordinary solutions; it deliberately includes them.
 
-**Finite check (EVIDENCE, Python integers).** `ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_slots.py` enumerates (33) up to the proved bound and checks perfect powers of both neighbours. At 59929 there are 20 pairs and none sparse; one is `(59,15)`, giving `A=1016,E=4` in the first orientation. At 3361 there are eight pairs including a sparse `(99,5)`. This is a separate screen, not a correction of any F4 data.
+**Finite check (CERTIFIED, Python integers; R11 independent Jacobi replay at both inputs).** `ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_slots.py` enumerates (33) up to the proved bound and checks perfect powers of both neighbours. At 59929 there are 20 pairs and none sparse; one is `(59,15)`, giving `A=1016,E=4` in the first orientation. At 3361 there are eight pairs including a sparse `(99,5)`. This is a separate screen, not a correction of any F4 data.
 
-**Implication for supply (Assessment).** It is not enough to repair (31)'s additive radical while retaining its depth pattern, or to hope for a universal supply through non-elementary signed deformations at other fixed depths. At the screened primes the only surviving signed rows start with an ordinary pivot. Neither the general h=4 test with unrestricted F, nor other choices of auxiliary denominator outside the hypotheses, are excluded.
+**Implication for supply (Assessment).** It is not enough to repair (31)'s additive radical while retaining its depth pattern, or to hope for a universal supply through non-elementary signed deformations at other fixed depths. At the screened primes the only surviving signed rows start with an ordinary pivot. This argument about sparse pivots does not treat the general h=4 test with unrestricted F or other choices of auxiliary denominator.
+
+## 17. Full chart with unrestricted F: a finite polynomial menu
+
+**Theorem (PROVED rel. §§13–14, Capelli and Northcott).** Take the §14 test with `h=4,8`, `p≡1 (24)`, either orientation, no restriction on F beyond (26). For fixed `p,h,r,s,ε` there is a **finite set of tuples of real algebraic polynomials** in `Z=t^(1/L)` for bounded positive integers L with these properties:
+
+* Each tuple satisfies (26)'s identities with `Q=1+Z^L` and at zero gives positive integral labels of an ordinary solution at p.
+* For **any** fixed ρ and power rate as in §14, all sufficiently late rows are in this menu. No uniformity of onset in target, rate or p. In particular there are only finitely many possible limits ρ of such sequences. We do not require all candidate tuples to occur.
+
+In the §13 pure charts (`p≡1 (4)`, m even) the simpler list with A,B,k fixed at ordinary values is already exhaustive. This is a restriction on how the reverse test could be fed. It does not show that one must know the ordinary solution before producing the approximants. In contrast with §16, the full-chart menu need not reduce to the elementary endpoint lifts, even at 59929.
+
+### 17.1 Why a surface cannot be needed
+
+In the pure case take any contrary sequence. The fixed-curve cases admit the polynomial argument of §13.3 by §16.1, exactly as does the small-function case. Thus A,B are constant polynomials on the extracted models, of small height on the rows, and hence fixed by spacing at ρ and coprimality. This fixes k up to finitely many choices and gives the asserted list.
+
+In the mixed case we first show that for fixed target and rate the pairs `(t,z)` actually lie on fixed curves. Suppose we reached a minimal surface as in §13.1. If its image in X is a curve, §11.3 gives the z's Laurent in a fixed multiple of a fixed integer power of Q on an infinite subsequence, contradicting minimality. If dominant, apply §§13.2–14.3. In `ε=0`, D is fixed on a subsequence and `B/F` has only finitely many expressions in `Y=t^(1/e)` by (28). This determines the pair on a curve: use the formula for R in §14.2 and
+
+    kD=C+(1+LD) B/F
+
+from (27). The two `ε=1` cases give finite possibilities for the labels themselves as functions of Y by §14.3. Thus again we contradict minimality. This step only uses the conclusions with e fixed on a subsequence, not yet any independence of target and rate.
+
+On an actual curve, as in §11.3 and §16.1, we have `t=c S^d` with **fixed** `c>0` rational, S positive after orientation. By multiplying S by a rational we can require every prime order of c to be in `[0,d−1]`. Thus c is integral, S is integral on the rows, `ord_p c=0`, and `ord₂ c≡1 mod d`. Extract fixed rational polynomials in S for all labels by §13.3 (bounded gcd choices, now fixed). Their values at zero are ordinary integral labels by convergence at every prime, positive by the same real argument, and still satisfy the coprimalities at p and between A,B by continuity. There are finitely many possible constant tuples for fixed p: sorting bounds all three ordinary denominators, and (3) recovers `k,A/B` for known L, then all labels by coprimality and the equations.
+
+The degree argument of §14 gives the following list of polynomial factorizations. In each line the labels held constant are their ordinary values. The listed factors determine the other labels by the equations.
+
+| case | fixed | factors | binomial in `Q=1+c S^d`, up to scalar |
+|---|---|---|---|
+| `ε=0` | D | E,F,B | `Q^r+1/D` |
+| `ε=1`, E constant | E,F | D,J | `Q^s+1/(hE F²)` |
+| `ε=1`, B constant | B,F | A,D | `Q^s+B/F` |
+
+It remains to bound **effective** root extraction. A formal degree d can be increased arbitrarily by precomposition with a power map.
+
+### 17.2 Compressing roots over the cyclotomic field
+
+Fix one of the finitely many binomials `X^n+λ` from the table; `λ>0` rational. A root θ contributes the d roots of
+
+    S^d=(θ−1)/c.                                                               (35)
+
+Suppose some conjugate θ′ of θ gives a quotient `β=(θ−1)/(θ′−1)` not a root of unity. We prove that over a fixed finite normal field K containing all the θ's, extended by **all roots of unity**, the orders of extraction of `(θ−1)/c` are bounded independently of c. Indeed if it is an m-th power there, so is β by Galois conjugation.
+
+Here are the details for β. Put `K∞=K(μ∞)`. Its Galois group over K acts on the roots of unity through an open subgroup of the profinite units (the intersection of K with the cyclotomic field is finite). There is a fixed even N such that the subgroup contains all units congruent to 1 modulo N. Choose σ whose character has component `1+ℓ^(ord_ℓ N)` for `ℓ|N` and 2 elsewhere. Thus for every m its exponent a modulo m satisfies `gcd(a−1,m)|N`. If `α^m=β` in `K∞`, write `σ(α)/α=ζ^b` for a primitive m-th root ζ. For any τ with exponent v and `τ(α)/α=ζ^w`, commutation gives `(a−1)w≡(v−1)b mod m`. Hence `α^(a−1)/ζ^b` belongs to K, and `β^(a−1)` is an m-th power in K. Bézout makes `β^N` an m-th power in K. Northcott bounds m, since these roots have positive logarithmic height `N ht(β)/m`.
+
+Take the largest divisor g of d for which the right side of (35) is a g-th power in `K∞`. The roots of (35) are partitioned over that field into irreducible binomials in `S^(d/g)`: split off g-th roots first and apply Capelli, using all roots of unity (the exceptional fourth-power alternative would already give a square). Thus any factor in the table takes a union of such blocks. The same conclusion with g bounded holds whenever some extension of `ord₂` gives `ord₂(θ−1)≠1`. Use the cyclotomic descent just proved with `(θ−1)/c` itself, not just an order calculation on individual polynomial coefficients. Its N-th power would be an m-th power in K, so for `m|d` we have
+
+    m | N e₂ (ord₂(θ−1)−1),
+
+where `e₂` is the ramification index in K at the chosen place. This nonzero fixed integer bounds g, giving the required blocks over `K∞`.
+
+### 17.3 The exceptions
+
+It remains to treat θ all of whose shifted conjugates have root-of-unity quotients, with `ord₂(θ−1)=1` everywhere above 2. Such θ has degree at most two: its conjugates lie both on the circle about zero of radius `λ^(1/n)` and the circle about 1 of radius `|θ−1|`.
+
+**Nonreal quadratic.** The field is imaginary quadratic and contains both `θ/conj(θ)` and `(θ−1)/conj(θ−1)` as roots of unity. They cannot both equal −1 (the real parts of θ and `θ−1` cannot both vanish). Thus the field is Gaussian or `ℚ(√−3)`. Take the conjugate in the upper half-plane and denote the arguments of θ and `θ−1` by α,β. They are multiples of `π/4` or `π/6`, respectively by field, and `0<α<β<π`. By the sine rule
+
+    Norm(θ−1) = sin² α / sin²(β−α).
+
+Its 2-order must be 2. This excludes the Gaussian values (nonzero sine squares 1 or 1/2), and in the other field requires `α=π/2` and `β−α=π/6` or `π/3`. Thus `θ=√−3` or `−1/√−3`, up to conjugation, and `λ=3^(±n/2)` with `n/2` odd.
+
+The middle table entry has even `hEF²` and is impossible here. The last has `(BF/p)=−1` by (5) at the ordinary `h E F B=1+pD`, `D|F+B`; but 3 is a square at p. The first would require `D=3^(n/2)`. Every odd prime dividing `D+1` is 1 modulo 3 since `n/2` is odd and `−3` is then a square there. Also `D+1≡4 mod 8`. Thus in the ordinary `D+1=hEFB` we must have `h=4` and `B,F≡1 mod 3`, contradicting `D|pF+B` since `p≡1 mod 3`.
+
+**Rational.** Now n is odd and `θ=−a` with a positive rational, `ord₂(1+a)=1`. Thus `a≡1 mod 4` in the dyadic units. This is impossible for the first two entries: `1/D≡3 mod 4` or `1/(hEF²)` is not a unit. In the last entry the other roots are `−aζ` with nontrivial n-th roots of unity ζ. Over `ℚ(ζ)` the prime 2 is unramified and `ord₂(−aζ−1)=0` since reduction preserves odd order. The order of each root of (35) for this other θ has reduced denominator d, so each entire d-block is irreducible there. Because the A label has degree `rd`, its roots among the exceptional rational θ's block of size d must number either zero or d. D receives the complement. This deals even with n equal to one.
+
+Finally let L be the lcm of the bounded divisors g of d from the finitely many blocks, taking 1 for undivided blocks. All the table factors are polynomials in `S^(d/L)` by their root decompositions. After changing to `Z=c^(1/L) S^(d/L)` we have `Q=1+Z^L`. Each factor now divides a fixed polynomial up to scalar and has its fixed nonzero ordinary constant coefficient. This leaves only finitely many polynomials in Z. All other labels are recovered by the identities, with polynomiality preserved (a quotient of polynomials in `S^(d/L)` that is polynomial in S is polynomial in `S^(d/L)`). This proves the claimed finite menu. ∎
+
+### 17.4 A genuinely varying pair (PROVED by substitution)
+
+The unrestricted-F assertion really does allow more than §16's two elementary lifts. At the §16 screen `p=59929` take `h=4`, `ε=0`, `r=s=1`, `D=167`, `E=6`. At zero `B=1,F=7,A=2512,k=359`. For the positive integer argument S use
+
+    Q=1+4(D+1) S⁴/D,      B=1+2S+2S²,      F=7(1−2S+2S²),
+    A=(p Q F+B)/D,         k=(p Q+4 E B²)/D.
+
+Indeed `4EFB=(D+1)(1+4S⁴)=1+D Q`; the other identities follow from the formulas. Use `S=(D/2) (i!)^(i!) p^((i!)²)`. Then Q,A,k are integral for large i by the fixed congruences at zero, and (22) holds since `ord₂(4(D+1)/D)=5` and `ord₂ S→−1` profinitely. Coprimality of B,F follows by subtracting the two primitive quadratics (difference `4S`) and `7|S`; the other coprimalities follow from the identities and reduction at zero modulo p. We get `R→7p/D` with error of order `Q^(−1/4)`. Both B and F vary; taking only constant letters or only h=1 signed pentagons would miss it.
+
+**Assessment.** This identifies a rigidity of the shifted approach, not a way to produce a polynomial from an arbitrary prescribed prime. It leaves the adjustable-target problem, other denominator families and the original question of an ordinary solution open. No computation is an input to §17.
