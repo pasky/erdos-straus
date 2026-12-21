@@ -1,0 +1,6 @@
+21841 tokens (11, 995, 7) (103, 115, 43) least / exhibited n 2431 2431 roots 70 733
+28921 tokens (11, 1315, 3) (1315, 11, 3) least / exhibited n 3575 3575 roots 102 3352
+58321 tokens (11, 2651, 1) (55, 547, 43) least / exhibited n 6611 6611 roots 120 3125
+218401 tokens (11, 9931, 9) (871, 131, 99) least / exhibited n 19855 19855 roots 2 12637
+684961 tokens (11, 31135, 3) (1331, 275, 217) least / exhibited n 63107 63107 roots 96 5833
+5808601 tokens (11, 264031, 9) (1331, 2231, 361) least / exhibited n 528055 528055 roots 2 336037

@@ -1,0 +1,9 @@
+first I = (x,t,b,K,w,G,(m,n))
+3361 tokens/labels 6 15 I flags/hit 9 1 II flags/hit 15 0 first I (43, 79, 6, 115, 2, 79, (1, 0))
+229681 tokens/labels 19 44 I flags/hit 40 1 II flags/hit 39 0 first I (1459, 158, 29, 999, 7, 158, (4, 2))
+270001 tokens/labels 26 60 I flags/hit 664 6 II flags/hit 51 1 first I (2015, 134, 3, 143, 2, 134, (0, 251))
+610681 tokens/labels 32 73 I flags/hit 779 3 II flags/hit 58 2 first I (475, 1294, 63, 5263, 11, 1294, (1, 0))
+684961 tokens/labels 12 28 I flags/hit 1742 4 II flags/hit 22 3 first I (2491, 275, 8, 339, 35, 11, (0, 444))
+1952449 tokens/labels 9 22 I flags/hit 289 1 II flags/hit 23 0 first I (22703, 86, 3, 95, 516, 86, (0, 10))
+13148689 tokens/labels 46 107 I flags/hit 1394 0 II flags/hit 95 0 first I None
+  after collision at 10123 and three 5-steps: ((0, 195), (3289270, 5154286088, 8476919300337880))

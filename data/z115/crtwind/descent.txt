@@ -1,0 +1,11 @@
+41 size 2 least token (3, 7, 1) least row marks 1
+3361 size 6 least token (11, 155, 7) least row marks 0
+13049 size 14 least token (3, 2175, 1) least row marks 2
+13049 size 14 least token (19, 351, 17) least row marks 1
+13049 size 7 least token (39, 171, 17) least row marks 0
+28921 size 30 least token (11, 1315, 3) least row marks 0
+58321 size 11 least token (11, 2651, 1) least row marks 0
+58321 size 22 least token (19, 1535, 3) least row marks 0
+through 100000 primes, packets, composite minima, first row marked 1173 1568 87 1214
+starts 57273 cases [('R1', 17156), ('R2-axis', 16846), ('R2-diag', 9463)]
+((stages, rotations), count) [((0, 0), 16965), ((1, 0), 32578), ((1, 1), 3352), ((1, 2), 924), ((1, 3), 229), ((1, 4), 66), ((1, 5), 25), ((1, 6), 4), ((2, 0), 1709), ((2, 1), 995), ((2, 2), 289), ((2, 3), 71), ((2, 4), 30), ((2, 5), 6), ((2, 6), 1), ((2, 7), 1), ((2, 10), 1), ((3, 1), 12), ((3, 2), 8), ((3, 3), 2), ((3, 4), 3), ((3, 5), 1), ((3, 6), 1)]
