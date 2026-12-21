@@ -19,6 +19,7 @@ Status: IN PROGRESS.
 | f11b1e29ebd47030032383afc745088831a75447 | D>v ⇒ D≥v+1; Ab≡(Ap)a≡3a³ (mod v) without inverting p | ACCEPT (§6 BARRIER-SCOPED) |
 | 4559c6e49813b09e507d1b966bba5799ad2c4736 | §6.5 trace scope (Q(√p) eigenvalue field ⇒ integral Pell slack); Thm 9 contact unit is the least f|V norm-1 unit, M primitive in PSL₂(Z); Cor 10 odd h⁺ of the contact order ⇒ f=1, base unit, Type I only (p>17); every ES solution lifts to contacts of unbounded conductor (p=73, f=33375) | ACCEPT (BARRIER-SCOPED; Cor 10 rel. Dirichlet; all steps hand-checked) |
 | 184d0ada41ba053bee41a2fe9ea5da5477fa063a | §6.5 two-slot consequence: odd-h⁺-order contacts at p>17 force χ(v)=−1 in the surviving Type I case (none at p=4X₀²+1); primes l|(g,4s+1) put all slots ≡p/2 mod l, so no ES triple shares two equal coordinates with such contacts | ACCEPT (BARRIER-SCOPED; wording: 'equal coordinates') |
+| 5297b9f9a00e1cb5dba0c028b23add787c3dea98 | §7 square-slack chamber ph=kab+d(ha+b), d=2w²−D, both types as marks at w=0; Thm 11: no α, β, T, α/β of a nonmark is ≡1 mod Q*·√p^Z·units; single-state words excluded at 241, 2521, 3361, 12721, 28921, 51913 (CERTIFIED) | ACCEPT (BARRIER-SCOPED; identities and decoder independently verified; oddness from the selected k=p−2 diagonal) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -82,3 +83,5 @@ Status: IN PROGRESS.
   short (380881, 36793, 12721, 73/193/1321/… barren components).
 * Durable side results: §3 prime-quartet theorem (EGYPT_DESCENT §6.3 barren canonical components ⇔ 2m+1,4m+1,6m+1 prime;
   infinitude CONDITIONAL on Dickson) — the most quotable output; §2 Thm 2 (χ law on rectangles); §5 Thm 4/Cor 5.
+* R31–R33: square-slack chamber pre-check (per-k sets odd only via trivial point; union over k even at p≡1 (8); selected
+  source k=p−2); §7 audit with own identity check (`sq7.py`) and ES→mark decoder check (`sq7m.py`) — ACCEPT.
