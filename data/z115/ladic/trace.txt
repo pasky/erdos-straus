@@ -16,3 +16,5 @@ p L admissible equal primitive 281 4 9800 15 7
 p L admissible equal primitive 281 8 4900 6 2
 p L admissible equal primitive 409 4 20808 10 6
 p L admissible equal primitive 409 8 10404 3 1
+composite unit-pair matches 625 0
+composite unit-pair matches 4545 0

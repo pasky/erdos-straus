@@ -1,15 +1,15 @@
-# LADIC — Eisenstein periods and an extremal cyclotomic trace
+# LADIC — from Eisenstein periods to a two-term Hardy sum test
 
 ## 0. Status
 
-Result: Type II at p≡1 (4) is equivalent to equality somewhere in a cyclotomic trace inequality (§5); a crossed symbol with Merel cusp obstruction reads the existing five-slice record test (§§1–3).
+Result: At p≡1 (4), Type II is equivalent to a positive divisibility match between two values of a fixed integer lift of χ mod 4 (§6), via a sharp trace inequality (§5).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
-Scope: A selector and a prescribed central value, not yet a value forced **on short loops**. No forcing of equality, hence no proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §4 (4fff055df; wording fixes applied); §5 pending.
+Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §5 (4fff055df, 7e1209baf; wording fixes applied); §§6–7 pending.
 Triage: NULL
 STATUS delta: none
 
-The distinction is important. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder.
+The distinction is important. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder. After the ℓ-adic probe we use untruncated coefficients. The trace argument does not assume ℓ-adic nonvanishing. The cyclotomic factorization separates its two inputs (§6); the remaining equality problem is B2.
 
 | Screen | Check |
 |---|---|
@@ -184,4 +184,88 @@ for 0<k<h. It is integral, so equals 1 as required. For h=1 the assertion is aut
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_trace.py | diff -u data/z115/ladic/trace.txt -
+```
+
+## 6. The trace separates (PROVED)
+
+**Theorem.** For L,p as in §5 and 1≤i<p put
+
+    J_i=−Σ_{1≤r<i} (−1)^floor(pr/((L/2)i)),       F_i=i+pJ_i.
+
+Then for **every** i,y in this interval, Z=J_i+J_y−1 (no q condition needed). Hence Type II at numerator L is equivalent to
+
+    F_i + F_y is a positive multiple of L i y    for some i,y.           (7)
+
+The winning pair need not be primitive; its primitive projection gives the tuple. Unlike in §5, **no auxiliary multiplier d has to be chosen or tested for divisibility**. For L=4, writing χ for Legendre,
+
+    F_i ≡ i mod p,      F_i ≡ χ(i) mod 4,
+    F_i = p − 2p(s(2i,p)−2s(4i,p))
+        = p(1+(p−1)/2) − 2Σ_{1≤k≤(p−1)/2} (4ik mod p).               (8)
+
+So one can put bᵢ=(F_i−χ(i))/4 and seek opposite signs with bᵢ+bᵧ a positive multiple of iy. This leaves a moving modulus. For any **fixed** pair the J's only see p mod lcm(Li,Ly); a fixed menu is not proposed. The input in (8) uses the **individual integer lifts**, not the parity law by itself or an equidistribution estimate.
+
+*Proof.* The kernel K=W(ζ⁻¹)(1−ζ)² is anti-real: the coefficients w(m)−[m=1] at m and 2−m mod p are opposite (check m=0,1,2 separately). For V_a=ζᵃ/(1−ζᵃ), complex conjugation sends V_a to −1−V_a. Thus V_a V_b minus its conjugate is −1−V_a−V_b. Only this difference divided by two contributes against K in the trace. Consequently Z(i,y)=Z(i,1)+Z(1,y)−Z(1,1). The exponents in U_i are 1+⌊rp/i⌋, 0≤r<i, as a set: multiplying by i gives the representatives 1,…,i. U₁=X. Therefore Z(i,1)=J_i−1 by the weight definition (w(p)=w(0)), Z(1,1)=−1.
+
+In (7) the quotient q′=(F_i+F_y)/(iy) is then a multiple of L congruent to i*+y* mod p. It satisfies q′<p since J_i≤i−1 and i+y≤p((i−1)(y−1)+1) (equality cannot give a multiple of L). Thus it is q, and (7) is equality in (5), which proves the criterion. In the reverse direction a tuple first gives a primitive equality pair by §5. In particular a pair passing (7) automatically has Lh|q as in §5.
+
+For L=4 write m=(p−1)/2, even. Counting thresholds in the floor sum gives
+
+    J_i=1−i+2Σ_{k=1}^m (−1)^k ⌊2ik/p⌋.
+
+Indeed the number of r<i with pr/(2i)≥k is i−1−⌊2ik/p⌋, and the alternating constant terms cancel. Thus F_i=p−2Σ (−1)^k (2ik mod p). For even k=2j the arguments are 4ij; for odd k=p−2j they are −4ij. This proves the last equality of (8). Since P(2j)−2P(j) is +1/2 for 1≤j≤m and −1/2 in the other half, the Dedekind-sum identity follows by summing against P(4ij). Finally the least absolute values of 4ik are 1,…,m in some order. The parity of the sum of the positive representatives is the parity of Σ k plus the number of representatives above p/2. Apply Gauss's lemma to 4i, using p(m+1)−m(m+1)≡1 mod 4. ∎
+
+`z115_ladic_trace.py` (§5) checks the separation also on inadmissible pairs, (7) and the half-sum lift in (8). The unit-pair version of (7) finds no hits at 625 or 4545. The proof over primes uses a full unit index set; the (5) coefficient argument (not the displayed prime-field trace) and reduction to (7) still work on unit pairs mod an odd composite 1 mod L. In particular one cannot expect nontriviality of its Jacobi character alone to force a match.
+
+## 7. Hecke normalization and the scale spectrum (PROVED, classical inputs indicated)
+
+This explains the passage from (4) to the additive units of §5 and checks which normalization is actually Eisenstein. No external priority claim for the Siegel-unit or generalized Dedekind-sum identities; the needed comparisons are given here. Write z∈ℍ, Q=exp(2πiz), and
+
+    V_j(z)=2 sin(πj/p) Q^(1/12) ∏_{n≥1}(1−ζʲ Qⁿ)(1−ζ^(−j) Qⁿ),
+    B_j(z)=Q^{p B(j)/2} ∏_{n≥1, n≡±j mod p}(1−Qⁿ).
+
+Use the displayed product logarithms (principal logarithms of each parenthesis, the Q power read in z). In this section 1≤j<p and subscripts reduce mod p. Define
+
+    E_j(g)=−2 Im(log V_j(gz)−log V_{d_g j}(z))/(2π).
+
+These periods are independent of z by the classical Jacobi theta, triple-product and eta transformations. In detail V_j=ϑ₁(j/p,z)/η(z) in the convention with periods 1,z. In the transformation for ϑ₁(u/(cz+d),gz), take u=(cz+d)j/p. The c j/p integral shift by z cancels the z-dependence in exp(πi c u²/(cz+d)); the eta factor cancels the weight. Only a constant multiplier remains. Similarly B_j(Wz)=V_j(z) up to a constant by S, with phase fixed along the imaginary axis. Thus E is crossed with index permutation j↦d_g j. In particular E_j(T)=−1/6 and E_j(WTW⁻¹)=−p B(j).
+
+For g with lower row (c,d), c>0, let I=cj/p, Y=dI mod c, and let N be the count in 0<X<I, 0<Y′<Y, Y′≡dX mod c. Then
+
+    E_j(g)=(3−Φ(g))/6 − (1+N−IY/c).                                  (9)
+
+Here is a direct cusp evaluation. Put g's top left entry equal to a. Take z=−d/c+iT₀, T₀→∞, so gz approaches a/c vertically. Split the product at a/c into progressions mod c. Write P_c(n)={n/c}−1/2 except P_c(0 mod c)=0. The limiting argument in turns is
+
+    a/(12c) − Σ_{n=1}^{c−1} P_c(n)P_c(an+I).
+
+Indeed for phase e^(2πiθ)≠1 apply the elementary first-order Euler–Maclaurin formula to Im log(1−e^(2πiθ) e^(−x)) along each progression: the constant term at shift n/c is (1/2−n/c)πP_c(cθ). The function and its first two derivatives decay at infinity and are bounded at zero. Phases 1 contribute zero; the integral terms cancel in conjugate pairs. The two signs of j give equal sums by n↦c−n; at n=c their constant terms cancel. Subtract the outgoing argument −d/(12c). For the unshifted sum the result after multiplying by −2 is −Φ(g)/6 by Dedekind's formula. The change is 2Σ_{k<I}P_c(dk)+P_c(dI) (positive k), by replacing an by its residue and counting wraps. Pairing k with I−k as in §3 gives (9).
+
+Equivalently the [j] coefficient of (1) is E_j(Wγ(x)T⁻¹W⁻¹). To see this without a second cusp calculation apply (4) and (9): for every A their difference gives
+
+    E_j(γ(A))=pB(j)+C(Wγ(A)W⁻¹)_[j].
+
+In the Schreier word for Wγ(A)W⁻¹ in §3 **before** killing T, the initial T^(−b₁) has one backwards wrap, contributing T⁻¹; the other negative powers do not wrap by xᵢ₋₁*≥bᵢ. Each intermediate S gives γ(σxᵢ)T⁻¹. Alternatively and directly, take the B_j logarithm at x*/p for γ(x). The same progression calculation now gives x* B(j)/2−P(j)P(x*j) turns, while the outgoing argument at −x/p gives −x B(x*j)/2. Subtract the translated T term. This gives (1) coefficientwise. The affine symbol of §1 killed T; it is the **shifted** generators of the Siegel-unit period we have just identified, not an assertion that the whole T-killed normalization is a characteristic-zero Hecke eigenclass.
+
+**Transfer.** Let q be prime, q≠p, r_k=[[1,k],[0,q]] (0≤k<q), r_∞=diag(q,1), and write r_k g=δ_k r_{π(k)} for the usual permutation, δ_k∈Γ. Then exactly
+
+    E_j(δ_∞)+Σ_{k<q} E_{j/q}(δ_k) = E_j(g)+q E_{j/q}(g).                (10)
+
+Indeed sum log V_j(qz) and log V_{j/q}((z+k)/q). The product factors by whether q divides n, giving log V_j(z)+q log V_{j/q}(z) plus a constant with imaginary part independent of j (only the linear Q powers contribute). Apply this identity at gz and z; d_{δ_k}≡d_{r_k}d_g/d_{r_{π(k)}} mod p permutes the terms. For γ(A), the lower-left entries of the lifts are p twice and pq another q−1 times. The two reduced lower-right labels are A/q and qA; the other labels are lifts of A mod p. The cusp correction in (9) respects transfer: Σ Φ(δ_k)=(q+1)Φ(g), since in the multiplication formula each of the q+1 lower-left signs agrees with the original, so the difference is an additive character of PSL₂(ℤ) (the same representatives there), hence zero.
+
+**Positive version and attempted forcing.** For fixed i,y∈[1,p−1], A=y/i mod p, let N(n) count lattice points of Y≡AX mod p in 0<X<ni, 0<Y<ny. When p∤n this is read off from (9) at j=ni mod p for γ(A), by adding
+
+    ((ni−1)(ny−1)−(j−1)(Y₀−1))/p,         Y₀=ny mod p,
+
+to the small rectangle count (split into full periods). The sublattice sum at n=q prime is N(q)+qN(1): partition by the q+1 lines modulo q, counting the common zero q extra times. Two summands rescale to p and q−1 lift to pq. This positivity alone propagates emptiness, not shortness.
+
+For gcd(i,y)=1, use E_t of §5 with (u,v)=(i,y). A more selective consequence of reading the whole scale sequence is
+
+    N(n)=n−1+2Σ_{t>0} (n+1−E_t)₊ .                                   (11)
+
+Indeed the diagonal contributes n−1. For iY−yX=tp>0 write X=R_t+a i and ny−Y=S_t+b y. The only constraint on nonnegative a,b is a+b=n−E_t. Reflection gives the other half. Thus half the second difference at n,n−1,n−2 gives the number of E_t=n for n≥3. And E_t mod p for 1≤t≤iy is exactly the exponent multiset of U_i U_y by (6). At 3iy<p the E_t increase strictly, ending at p+2; when q≠0 is a multiple of 4 as in §5, the special exponent q occurs at t=d. It need not give a match just because it comes early. Even minimizing q among all such pairs with χ(iy)=−1, 3iy<p and gcd(i,y)=1 fails at 114601: the first pair is (87,412) up to exchange, q=16, d=5. This retires the minimum-q rule, not (7).
+
+**Checks (EVIDENCE).** `z115_ladic_hecke.py` tests (10) using (9) on T and all γ(A) for p=13,17,41 and q=2,3,5,7; tests (11) and the primitive tuple comparison on four levels and scans first q by solving (qi−1)y=i mod p. The analytic input in (9) is not tested by this script.
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_hecke.py | diff -u data/z115/ladic/hecke.txt -
 ```

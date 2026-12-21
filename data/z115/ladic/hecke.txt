@@ -1,0 +1,22 @@
+T_q transfer 13 2 156
+T_q transfer 13 3 156
+T_q transfer 13 5 156
+T_q transfer 13 7 156
+T_q transfer 17 2 272
+T_q transfer 17 3 272
+T_q transfer 17 5 272
+T_q transfer 17 7 272
+T_q transfer 41 2 1640
+T_q transfer 41 3 1640
+T_q transfer 41 5 1640
+T_q transfer 41 7 1640
+spectra and vs Type II, p/pairs/primitive hits 73 34 3
+spectra and vs Type II, p/pairs/primitive hits 97 47 3
+spectra and vs Type II, p/pairs/primitive hits 193 106 2
+spectra and vs Type II, p/pairs/primitive hits 241 140 4
+first corners (i,y,q,d) 409 [(1, 117, 8, 2), (7, 15, 8, 2)]
+first corners (i,y,q,d) 2521 [(4, 161, 12, 3)]
+first corners (i,y,q,d) 3361 [(5, 34, 20, 1)]
+first corners (i,y,q,d) 26881 [(3, 2444, 4, 1), (6, 1169, 4, 1), (14, 489, 4, 1), (29, 234, 4, 1), (47, 144, 4, 1), (69, 98, 4, 1)]
+first corners (i,y,q,d) 114601 [(87, 412, 16, 5)]
+first corners (i,y,q,d) 225289 [(2, 36337, 16, 5)]
