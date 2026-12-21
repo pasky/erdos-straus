@@ -4,6 +4,22 @@ Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
 Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT).
 
+## S. Running summary (kept current)
+
+* **No ES claim anywhere; no CLAIMED file needed.** Every result is a transfer (sufficient criterion), a scoped
+  barrier, or a control. All transfers are h-blind; the only four-specific content is the pentagon payment (§2.2/§9.3,
+  DK Thm 4.5). Screens: F2 respected throughout and actively used (controls §5, §8, §9.4, §15 at 8/131, 8/241, replayed).
+* **Labels:** §1 PROVED rel. BLIND; §§2–3 PROVED unconditionally (Siegel); §6 PROVED rel. §3; §§4,6–12 rel. (V) =
+  rational TruncatedVojta (Lean-checked 383 per Sutherland Dec 15, unrefereed, statement-to-paper match and the
+  definitions of `count`/`CountingModel` **unaudited**); §§13–14 additionally rel. Kawamata's log addition (relative
+  dimension one, published 1978); §15 supply PROVED rel. Dirichlet/CRT/Hensel (costs rel. (V)); §16 rel. §14 + Capelli,
+  density clause rel. classical prime inputs.
+* **Errors found and fixed by the author:** FIX-1 (q|D case, §1.2), FIX-11 (wrong discriminant in §8; conclusion
+  survived). No retraction needed.
+* **Decisive gap (unchanged):** a four-specific supply of power-rate contact under the small-radical shift hypothesis;
+  §15 shows the matched-cost supply exists even at 8/131, and §16 shows the signed test at a positive density of soluble
+  primes is fed only by lifts of ordinary solutions.
+
 ## 0. Coverage log
 
 | UTC | author artefact | reviewed | verdict |
