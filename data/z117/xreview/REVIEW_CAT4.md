@@ -8,7 +8,8 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | time (UTC) | author SHA | object | verdict |
 |---|---|---|---|
 | 2026-12-21 19:32 | 69ca37b9c (base) | no author output yet | — |
-| 2026-12-21 20:10 | (no commit; `.live` 19:48) | Stage-1 slate W1–W7 | protocol OK; W6-H REFUTED; W4b/W7b out of remit; others B2/B3/B6 on their face |
+| 2026-12-21 19:53 | (no commit; `.live` 19:48) | Stage-1 slate W1–W7 | protocol OK; W6-H REFUTED; W4b/W7b out of remit; others B2/B3/B6 on their face |
+| 2026-12-21 20:10 | `80dc6fb4047fd6b7a7141af5d4032090dd1e97a9` (pin 1) | `notes/z117/CAT4.md` §§0–6: AAC moment (1)–(3), inverse-carry concentration Thm (4), §4 termwise-localization no-go | **ACCEPT-WITH-FIXES** (BARRIER-SCOPED / METHOD-CX; fixes F1–F5 in §4 below) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -23,7 +24,7 @@ Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational
   Z58_STRUCT(2), Bright–Loughran. Technical demands: π₁ proof, transcendental Br(V), integral model of twists, positive component.
 * **#2 (19:52, W2 lattice-shell decoders):** Lehmer premise has no stated implication; the no-go reduces to Mordell–Schinzel +
   B3; proof gap: F1 kills only Type I/II at m² (ES holds at m²), so the decoder output at m² must be shown Type I/II.
-* **#3 (20:10, Stage-1 slate W1–W7):** see §3.
+* **#3 (19:53, Stage-1 slate W1–W7):** see §3.
 
 ## 3. Reviewer replays on the Stage-1 slate (RCAT4 code: `D/RCAT4-scratch/aac.py`, `hzero.c`)
 * (T), (H) identities: checked by hand (correct).
@@ -34,3 +35,20 @@ Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational
 * **F2 screen for W6:** AAC holds at 241 (S_241 ≡ 48) but 8/241 has no positive solution; any k-uniform localization is refuted.
 * W4b (Artin) is a GRH theorem (Hooley) → inside excluded coordinate; W7b premise proved for large p (Chen 2024, reviewer
   memory); W4a = B2 verbatim; W4c fixed-shift/average sleight; W3/W7a unbounded size vs O(p²) box; W5 B3.
+
+## 4. Pin 1 audit — `80dc6fb4047fd6b7a7141af5d4032090dd1e97a9` (verdict ACCEPT-WITH-FIXES)
+Independent replays (RCAT4 code in `D/RCAT4-scratch/`):
+* Author replay §5 (`scripts/z117_cat4_carry.c`, `-Werror`, diff vs `data/z117/cat4/carry.txt`): PASS. RCAT4 Python values
+  of S_χ agree at 241, 409, 5569, 9601.
+* Eq. (1), S₀ ≡ −2W_p and the QNR-half formula (2): 2110 exact checks (all primes 5 ≤ p < 200, all even j), 0 failures (`eq1.py`).
+* Lift identity (3): 360 checks (p ∈ {5,7,11,13}, e ∈ {1,2}), 0 failures.
+* F2 remark "S_χ = 0 at 131 by parity": confirmed (S_χ = Σχ(r)r = −655 = −131·h(−131)).
+* AAC ⟺ p ∤ B_h consistent with fundamental units for p ≤ 137 (`aac.py`).
+Theorem (4): every step re-derived (cell formula (5) exact incl. the uvp/(ab) term; degree ≤ 2D; ≤ D² exceptional
+cells per ratio since distinct (u,v) give distinct shifts; cell sizes ≤ p/M+1; Weil completion; Cauchy averaging with
+≤ 2A pairs per reduced max; balancing A = (p/D)^{1/3}). No error found. Sanity: max_{c,d}#{λ ≡ cr+d} = 30, 52, 90 at
+p = 1009, 4001, 10007 (`lin.c`).
+Fixes required: F1 attribute AAC ⟺ p∤B_h (Ankeny–Artin–Chowla 1952) and Σr^k q_p(r) ≡ −B_k/k (classical Fermat-quotient
+congruence) as classical; F2 novelty of (4) unverified against the Fermat-quotient literature (λ ≡ −q_p(r) − q_p(r̄));
+F3 move the degree/termwise restriction into §0; F4 triage at most a FRONTIER §6 one-liner, no STATUS delta; F5 the
+4545 row should say "no Type II (hence no T); ES(4545) holds".
