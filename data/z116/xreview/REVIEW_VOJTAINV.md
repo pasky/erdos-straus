@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -18,6 +18,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 14:45 | `c3a2c610513ecb0f1daed964928ea6a848006203` §12 | full (§8 below) | **ACCEPT-WITH-FIXES** (FIX-13 expand §12.3 dependence step) |
 | 14:58 | `47a19d132851b739ec6b258494fa23a91ee7b074` §13 + FIX-13 | full (§9 below) | **ACCEPT** (citation polish) |
 | 15:05 | `3934a7a6ea5af540493df8811f5f664c01552d60` §14 + R8 polish | full (§10 below) | **ACCEPT** |
+| 15:14 | `2e8530b99c3bacb019201571caeb286e42d4adb9` §15 + `scripts/z116_vojtainv_near.py` | full (§11 below) + replay + independent construction | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -292,3 +293,28 @@ the signed even case; slots converge at all places. No error found. §14 does no
 Assessment: §§9–14 are a coherent family of transfer theorems; all are h-blind and the four-specific content is only
 the pentagon payment. The decisive missing object — a supply of power-rate contact that must fail at 8/131, 8/241 —
 is unchanged. Verdict ACCEPT; triage METHOD; no STATUS delta.
+
+## 11. Pin `2e8530b99` — §15 near-supply: signed mixed contact at any Q-rate below 1, at a radical cost
+
+Claims: (PROVED rel. Dirichlet, CRT, Hensel) for each fixed p≡1 (8) and fixed r (s=2r+1) there are growing h=1 mixed
+pentagons with exactly one slot ≡4 (mod 8), negative sign, ratio contact `R−p∼pb/D²=Q^{−η+o(1)}`, η=1−1/(2s), and all
+phases of (22) except `log rad t=o(H)`; the same construction gives h=8 rows at 131 and 241. (rel. (V)) `log rad t∼ηH`,
+`log rad Q∼H`.
+
+Hand verification: (31)⇒(26); the divisibility `D|pQ^s+B`; (32); sizes and rate; every residue prescription (mod M,
+`2^{j+1}`, `E²`, p), Hensel for `G(b)=Eu²t` with `G′≡u²`, Dirichlet for u with `(s,u−1)=1`; coprimalities; the signed
+residues `(7,4,3,1,6) mod 8` and `(AB/p)=(D/p)=−1`; (30) via log-degree `4s−1` on the generic b-line.
+
+Replays: the author's `scripts/z116_vojtainv_near.py` runs clean (rates 0.826 and 0.944 against 5/6 and 17/18).
+Independent (mine, `D/RVOJTAINV-scratch/supply15.py`): the E=1 specialization of (31) yields valid exact `8/P` rows at
+131 (121 rows) and 241 (111 rows) for small parameters.
+
+Logic: the h=8 rows meet every hypothesis of §14 except the small radical of t, while E(8,131) is false. Hence the
+§14 transfer **without** the radical hypothesis is refuted unconditionally (rel. Dirichlet/CRT/Hensel); I asked the
+author to label it so. (30) is exactly what (V)+§14 predict for these rows.
+
+Reviewer-originated remark (Assessment, unverified): the cost is exactly matched (contact exponent η = radical exponent
+of t). Beating it by a fixed margin is not yet a theorem (the Stein/surface steps use `log rad t=o(H)`), and at 8/131 the
+matched case is achievable, so any margin-beating supply must be four-specific at a named step.
+
+Verdict ACCEPT. Triage METHOD-CX (sharpness, with F2 rows); FRONTIER §6 candidate; no STATUS delta.
