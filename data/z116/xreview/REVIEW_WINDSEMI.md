@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `b41e008f0` (§§1–18).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `c0758539b` (§§1–19).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -28,6 +28,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 15:08 | `4a0f7b3375de930e98526a1892ce92f24ed07dee` | §15 cut/record arithmetic, record-product bound (20), negative cut graph diameter ≤3, simultaneous interior contact theorem (rel. Burgess–Vinogradov), descent screen (EVIDENCE); §14 wording | **ACCEPT** (§3.6) |
 | 16:01 | `b12b9edf0e1f7121261795871fe940ae6f18f412` | §16 two parabolic traces ±2 on a Hardy pair with H/J/L cusp readings (24)–(26); §17 both traces on one pair ⟺ c=1 Type I/II for p≡1 (8), y/i≤969 (Pell exceptions beyond) | **ACCEPT** (§3.7) |
 | 16:15 | `b41e008f0375fef367a4ebe2154294108ac1817a` | §18 one-index quadratic Hardy score R: at p≡1 (8), H_p(y)=−1, J_y>0 ⇒ R=1 (⟺ I/II with outer pair (1,y)) or R<3/4; R≥1/2 ⇒ explicit ES decode | **ACCEPT** (§3.8) |
+| 16:42 | `c0758539b6b61def853931f59d4f5f27c4ff29dc` | §19 RECORD candidate: odd paired-positive based winding ≪p^{2/15}log²p at primes ≡1 (4) (trimmed directed coarea; rel. EISEN §§5–12, MINWIND §8) | **ACCEPT-WITH-FIXES** (by reading, §3.9) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -55,7 +56,9 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #25 ≈15:12 — pin review 4a0f7b337 (below).
 * #28 ≈16:05 — pin review b12b9edf0 (below).
 * #29 ≈16:14 — pre-pin R-score data (4545 R=1 exactly at its two Type I tuples; squares empty).
-* #30 — pin review b41e008f0 (below); a=1 I∪II union has no prime zero ≤3·10⁶.
+* #30 ≈16:17 — pin review b41e008f0 (below); a=1 I∪II union has no prime zero ≤3·10⁶.
+* #31–#33 16:19–16:37 — a=1 union zero range via prior census; extremal-maximizer route falsified by 6 exceptions; ground rules for the coarea RECORD.
+* #34 — pin review c0758539b (below).
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -108,8 +111,8 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `b41e008f0`) and scope
-**ACCEPT** for §§1–18 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+## 4. Overall verdict (at `c0758539b`) and scope
+**ACCEPT** for §§1–18; **ACCEPT-WITH-FIXES** for §19 (RECORD candidate, by reading) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
 N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
 at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
@@ -118,7 +121,8 @@ two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9
 restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
 cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
 score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
-Export suggestions (Assessment): no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
+Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{2/15}log²p (§19; ineffective,
+reviewed by reading, relaxation only) once fixes 1–4 of #34 are applied; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
 and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
 I-side hits; reviewer sieve ≤3·10⁶ consistent).
@@ -145,3 +149,12 @@ payment with 3-syllable core; no R∈[3/4,1); all 188 half cases decode to valid
 union of the a=1 lines of both types has no prime zero ≤3·10⁶ (validated on the II-only zeros 193, 2521, 66529).
 Read: (28)–(29), decode, K4 parity, n=5 certificate, n≥7 bounds (constants not all re-derived).
 Assessment: NULL for forcing; cleanest exit of the lane (one supplied index with R≥1/2).
+
+### 3.9 `c0758539b` (§19, RECORD candidate on a relaxation)
+Replays: no new code; earlier scripts diff-clean; grid moves commute and preserve ad+bc (own check).
+Read in full: layer growth from out-edges at level j, imbalance lemma (deletion μ≤2/T, exception sums 1–3), weak comparisons
+(corner/opposite chords, f middle segment, √T loss), area matching of anchors, tail-side charging and deleted-corner subcases,
+strong comparisons from MINWIND §8.3. No gap found. Exponent = (2/3)(1−δ) with MINWIND's δ=4/5.
+Fixes: mark constants ineffective (inherited from MINWIND §8), write w(out) ≥ B/2 − Σ|div|, state uniformity of the O(1) label
+multiplicities, note that a chord in an f tile is a single segment. Verdict ACCEPT-WITH-FIXES; STATUS §1B candidate (replace MINWIND
+§8's p^{1/5}), "reviewed by reading, no machine check", NOT winding one.
