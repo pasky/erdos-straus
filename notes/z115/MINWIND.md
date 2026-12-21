@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: At every prime `p≡1 (4)` there is an odd winding `≪p^{1/5}` in the actual based positive cone (§8; constants not evaluated); the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z` (§§6–7). No forcing of winding one.
-Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified; §8 uses congruence expansion and the EISEN §11 finite IFS check; §9 uses Chebotarev and class field theory, and only its quantitative clause uses Lean-checked Dedekind ERH); EVIDENCE (finite tests).
+Result: Winding one is not forced. At every prime `p≡1 (4)` there is an odd winding `≪p^{1/5}` in the actual based positive cone (§8; constants not evaluated); the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z` (§§6–7). No arithmetic progression forces unbased winding one from a finite menu of large trace parameters (§10).
+Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified; §8 uses congruence expansion and the EISEN §11 finite IFS check; §§9–10 use Chebotarev and class field theory, §9 quantitative clause uses Lean-checked Dedekind ERH; §10 uses classical genus theory, class number formula and Dirichlet GRH as specified); EVIDENCE (finite tests).
 Scope: §3 excludes finite rational extraction only from an adversarially supplied K4, not a search across words or unbounded factor data. §5 meetings are restricted Type II events, not forcing. No proof of Type II, ES or eventual ES.
-Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8–9 read §§6–7 (c5de43869, 271329a70) and checked the packet examples and trace tests; #13 read §8 at 280eaeb41 (minor fixes applied); §9 pending.
-Triage: RECORD (§8 relaxation, repository only, cross-lab review by reading, no external priority claim); BARRIER-SCOPED (§§3,7,9); NULL (§5); METHOD-CX (§6).
+Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8–9 read §§6–7 (c5de43869, 271329a70) and checked the packet examples and trace tests; #13 read §8 at 280eaeb41 (minor fixes applied); #15 accepted §9 at 75b688eba; §10 pending.
+Triage: RECORD (§8 relaxation, repository only, cross-lab review by reading, no external priority claim); BARRIER-SCOPED (§§3,7,9); BARRIER-BROAD candidate (§10); NULL (§5); METHOD-CX (§6).
 STATUS delta: none
 
 Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** Type II, `4abcd=a+b+pc` with `c=d_EISEN`, `d=D₀`. It does not impose `c=1` ((★)) or `d=1` (`S₁`, `II₁`). At 3361 the tuple `(5,34,1,5)` works although `II₁ ∪ I_q` misses. The target has no known prime zero (`STATUS.md` §1F). I use **negative** continuants throughout. K4 abbreviates a representation `p=K(2u,2v,2w,2t)` in positive integers, not a graph.
@@ -369,3 +369,79 @@ The complete splitting condition has positive density by Chebotarev. If desired 
 **Quantitative variant** (PROVED rel. in addition to the preceding inputs, the standard prime ideal theorem under Dedekind ERH, Lean-checked ERH unrefereed as reported in `notes/z99/LIT_UPDATE.md` §1; application not formalized). At arbitrarily large primes `p≡1 (840)` every hyperbolic difference of nonzero winding has absolute trace `≫log p/log log p`. No Type II condition on these primes is used. Thus a change by two costs `≫log log p` letters on each tape along this sequence, measured on the difference loop, since a letter has bounded matrix norm.
 
 Indeed take H growing and replace 840 by `840·2^b` with `H³≤2^b<2H³`. The compositum E has degree `n≤exp(O(H log H))`: each ray field has polynomial degree in H by the ordinary class number bound (Minkowski bound and at most `τ(m)` ideals of norm m in a quadratic field), multiplied by at most `4(2f)²` for the ray conditions. Only primes ≤`H+2` ramify for large H. Thus `log |disc E|≤exp(O(H log H))` by the standard different bound `v_q(disc E)≤n(1+v_q(n))` for a Galois extension. A prime splitting completely occurs by `exp(O(H log H))`: apply the ERH prime ideal theorem with error `O(√X(log |disc E|+n log X))` and take `X=exp(C H log H)` for sufficiently large absolute C. Discard degree ≥2 prime ideals and ramification at cost `O(n√X+n H)`; E is Galois, so an unramified degree-one prime suffices. The cyclotomic condition forces `p>H²+10` and growth, giving the assertion.
+
+## 10. Simultaneous avoidance in *every* progression (PROVED rel. classical inputs and Lean-checked ERH)
+
+**Theorem.** There is an absolute `N₀` such that for **any** reduced progression `a mod m` contained in `1 mod 4` and **any finite list** `N≥N₀` there is a positive-density set of primes in that progression with **none** of those N present in the sense of §7. Neither m nor the size of the list is bounded in terms of `N₀`. Here and throughout this section the list is fixed before sampling the primes. In fact one may prescribe any one Frobenius conjugacy class in a finite Galois extension B/ℚ with `Gal(B/ℚ)′` of exponent dividing a fixed power of two `e=2^b`, containing `ℚ(i)` with the class fixing i, if `N₀` may depend on e alone.
+
+In particular there is an absolute Q divisible by 840 such that in **every** reduced subprogression of `1 mod Q` there are primes with arbitrarily large *least unbased winding-one trace parameter*, counting absence as infinity. This holds even with a **fixed small signed odd-winding hyperbolic loop trace** available throughout a chosen subprogression. Thus neither the reduced class of p in an arbitrarily fine fixed congruence test, nor the minimum signed odd trace, can supply even a finite choice of unbased winding-one traces there. This is a different obstruction from §9, whose complete splitting can kill the signed supply itself. No estimate here forces a growing list to miss at a specified p, or rules out using large trace directly; in particular this is **not** a lower bound for all solutions in terms of p.
+
+**Why the consequence follows.** For `p>N` a winding-one circuit of parameter N has a projected element with trace `2−4N`, triangular mod p up to conjugacy, with a nonsquare eigenvalue z by EISEN (5). Since `(z+1)²/z=4−4N`, also `N−1` is nonsquare mod p. Take `Q=840` times the product of primes up to `N₀`, so this is impossible at `N<N₀`, by quadratic reciprocity. To require a signed odd loop, choose consecutive integers `s−1,s` each divisible exactly once by its own fresh odd prime outside Q (CRT). Prescribe `p≡1 mod Q` and prescribe both `s−1,s` nonsquare mod p by reciprocity and CRT, assigning all other prime factors positive sign. Then `F G^s` has trace `2−4s`, two eigenlines mod p by the discriminant, and nonsquare eigenvalues by the same identity. Conjugate onto the first coordinate line using `Γ(2)` mod p. This gives a loop of odd winding by EISEN (5), without positivity. One may also add `p≡−1 mod q` for another fresh prime `q≡3 (4)` as in §9, ensuring that a paid trace actually exists.
+
+### 10.1. Individual and conditional costs
+
+Take a finite list as in the theorem. Write `N=g²L`, L squarefree, and put
+
+    R=sf(N(N−1)),   Δ=16 L(N−1),   w=ω(N(N−1)),
+
+where sf denotes squarefree kernel and ω counts distinct prime factors. Thus `R>1`. By §§6–7 presence implies representation of p by one of at most `2^w` primitive forms `[−D,4gCD,−4C]`, `CD=L`, of discriminant Δ. Indeed D is odd and `(C,D)=1`. We may discard all primes dividing any of the discriminants. Use the narrow ring class field of the order of discriminant Δ in `K_R=ℚ(√R)`, with class group A. Proper representation of a prime by a given form restricts its Frobenius to at most two elements of A (the class and its inverse, by the classical primitive-form/narrow-ideal correspondence). Allow both even if they agree. Write `E_N` for membership in this union of at most `2^{w+1}` elements; it is conjugacy invariant.
+
+We use the uniform bounds
+
+    |A| ≫ (N/g) / (log N)³,             |A[2]| ≤ 2^{w+O(1)}.             (10)
+
+The second is classical genus theory for primitive forms of arbitrary positive nonsquare discriminant (at most one character per odd prime of Δ and at most two dyadic characters). For the first, the regulator for totally positive units is at most `log λ_N≤log(4N)` since `λ_N=(4N−2+g√Δ)/2` belongs to the order. The real quadratic order class number formula gives `|A|` comparable to `√Δ` times the associated imprimitive quadratic L-value at 1 divided by that regulator. The primitive L-value is `≫1/log N` by the classical GRH bound of Littlewood (Dirichlet GRH rel. Lean-checked, unrefereed ERH as reported in `notes/z99/LIT_UPDATE.md` §1); removing the conductor factors loses at most another `O(log N)` by Mertens. This is the only use of ERH in §10.
+
+Take the compositum of B and all these class fields, with Galois group G. Work with the uniform distribution on the lifts to G of a specified element of the class in `Gal(B/ℚ)`. It suffices to find one lift avoiding the events, by Chebotarev. In each class field the Galois group over ℚ is generalized dihedral with conjugation acting by inversion on A (the ideal times its conjugate has a positive rational generator; cf. `notes/z81/S_U7_FORCE.md` §6). Thus `G′` projects onto `A²` in each such group. The subgroup `J=(G′)^e`, generated by e-th powers, fixes B, is abelian by its embedding into the product of the A's, and projects onto `A^{2e}`. Translation by J preserves our distribution. For `e=1` take B cyclotomic to get the progression assertion.
+
+The power-of-two restriction matters for this argument since (10) controls only the 2-rank. With `e=2^b` it gives `|A/A^{2^j}|≤|A[2]|^j` and consequently
+
+    Pr(E_N) ≤ exp(O_b(w+1)) g (log N)³/N.                            (11)
+
+Here and below exponent constants can be enlarged to absorb all absolute factors.
+
+A stronger conditional estimate is central. For each prime `ℓ|R` choose `τ_ℓ∈G` acting on the square roots of squarefree indices S in the list by `√S↦(−1)^{[ℓ|S]}√S`. This is consistent: take the corresponding automorphism in the larger multiquadratic field generated by square roots of the individual primes and restrict it, then lift. Apply the endomorphisms `x↦τ_ℓ x τ_ℓ⁻¹ x⁻¹` of J successively for all `ℓ|R`. The image subgroup acts trivially on every class field indexed by S with `R∤S`, and projects onto `A^{2^{b+1+ω(R)}}` at each N indexed by R. Indeed each operation is either zero or multiplication by `−2` in the corresponding abelian coordinate. Thus even after conditioning on **any** positive-probability event determined by coordinates with `R∤S`,
+
+    Pr(E_N | condition) ≤ δ_N := exp(O_b((w+1)²)) g (log N)³/N.         (12)
+
+To see this just sample uniformly in each coset of the image subgroup and use (10). No independence of ring class fields, including their 2-parts, has been assumed.
+
+### 10.2. Simultaneous avoidance and its cost
+
+Call N regular if `w≤(log N)^{1/6}`. For regular N we may take `δ_N≤N^{−2/5}` once `N₀` is sufficiently large, by `g≤√N`. Combine all regular N of each index R into one event (their union) with cost `d_R=∑δ_N` over them. This is uniformly less than `1/2` by increasing `N₀`: for fixed R the `λ_N` are distinct powers of a single totally positive unit of norm 1, whose least generator greater than 1 is at least `(3+√5)/2` by integral trace. Thus there are `O(1)` per dyadic interval of N, uniformly. In particular we need not assume any uniqueness of N within a quadratic field.
+
+Avoid the regular events in ascending R, **renormalizing separately on each coset**. For the image subgroup `J_R` in (12), let `u_R(x)` be the fraction of `xJ_R` avoiding the regular event at R. It is at least `1−d_R` pointwise by the same coset count. Multiply the current probability mass at x by
+
+    1_{x avoids the regular event at R} / u_R(x).
+
+This multiplier depends only on the joint coordinates indexed by R, since the averaging subgroup is fixed. Before this step the mass is constant on each `J_R` coset: every preceding multiplier depends only on a smaller index, hence a nonmultiple of R. The update therefore preserves total mass **on each coset**. In particular it leaves every marginal indexed by S with `R∤S` unchanged. The final distribution avoids all regular events and gives each exceptional N with index S probability at most
+
+    Pr(E_N) · ∏_{R|S} (1−d_R)⁻¹.                                    (13)
+
+This is not ordinary conditioning on all the regular avoidances.
+
+The logarithm of the product is at most `2∑_{R|S}d_R`, which is `O_{b,ε}((log(2S))^ε)` for every fixed ε. Here is the accounting. Set `U=log log(10S)` and group regular terms by `M≤log N<M+1` with M integral. For `M≤U²` bound their sum by
+
+    exp(O_b((M+1)^{1/3})) (M+1)^4,
+
+using (12) and `∑_{n≤X}g(n)≤X(1+log X)` from `n=g(n)² sf(n)`. Summed over this range this is `exp(o_b(U))` as S grows. For `M>U²` there are at most `(1+ω(S))^{O((M+1)^{1/6})}` possible indices R, since each has at most `(M+1)^{1/6}` prime divisors. Each has `O(1)` terms by the unit bound. This costs `exp(O((M+1)^{1/6} U))`, beaten by `exp(−2M/5)` for large M in that range. The sum is bounded, proving the estimate.
+
+### 10.3. Exceptional tail
+
+We use the elementary weighted estimate, for every fixed `A≥2`,
+
+    ∑_{X≤n<2X} g(n) A^{ω(n(n−1))} ≪_A X (log X)^{O_A(1)}.             (14)
+
+Indeed write `n=d g²`, drop squarefreeness of d for an upper bound, and use dyadic boxes on d and g meeting this range. Fix the smaller-scale variable z and sum over the larger y, `Y≤y<2Y`, so `Y≫X^{1/3}`. Apart from `A^{ω(z)}` the exponential weight is bounded by `A^{ω(P_z(y))}` with `P_z(y)=y(zy²−1)` or `y(z²y−1)` of size `≪X³` and at most three roots modulo every prime. Restrict each sum to `n≥2`. For `0<|t|≪X³` we have
+
+    A^{ω(t)} ≪_A ∑_{u|t, u≤Y, u squarefree} (A^{12})^{ω(u)}.
+
+Take the product of the smallest `⌊ω(t)/12⌋` distinct prime factors, of size `≤|t|^{1/12}≤Y` for large X. Counting roots modulo u now bounds the y-sum of this factor by `O(Y)∏_{ℓ≤Y}(1+3A^{12}/ℓ)` over primes ℓ. Likewise `∑_{z≤Z}A^{ω(z)}≤Z∏_{ℓ≤Z}(1+A/ℓ)`. The weight g is bounded by twice its dyadic scale; (14) follows by Mertens since the product of the d-scale and the squared g-scale is `O(X)` and there are `O(log² X)` boxes.
+
+Finally for exceptional N the factor `exp(O_b(w+1))` of (11) is at most `O_b(A^w exp(−(log N)^{1/6}))` on choosing A large enough. On a log-block `[M,M+1)` as above, (13) costs `exp(O_b((M+1)^{1/12}))` since `S≤N²`. By (14) the resulting sum of exceptional probabilities is bounded by the tail from `⌊log N₀⌋` of
+
+    ∑_M (M+1)^{O_b(1)} exp(−M^{1/6}+O_b((M+1)^{1/12})).
+
+This converges, so taking `N₀` large in terms only of b makes the sum less than one. There is a lift avoiding every event, proving the theorem.
+
+**Screen.** This is a simultaneous avoidance mechanism for *finite* menus of quadratic representations, not an independence assertion for the class fields. It is compatible with every fixed prime having a Type II solution at some other N. It does not apply to a finite menu of ET *periods*: a fixed period can generate unboundedly many different N as p varies.
