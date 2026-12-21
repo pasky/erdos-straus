@@ -120,7 +120,8 @@ cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type
 score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
 Export suggestions (Assessment): no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
-and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤3·10⁶ (reviewer sieve; extend at export).
+and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
+I-side hits; reviewer sieve ≤3·10⁶ consistent).
 Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
 corroborated by independent replays).
 
