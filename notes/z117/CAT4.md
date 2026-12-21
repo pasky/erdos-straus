@@ -1,0 +1,120 @@
+## §0
+Result: The Ankeny–Artin–Chowla test is an exact inverse-carry moment, but low-degree polynomial weights in the carry cannot localize termwise even to divisor labels from the full ES fibre.   Label: PROVED (relative to the classical inputs specified in §§2–4); EVIDENCE (§5); Assessment (§§1,6)
+Scope: One large prime at a time; an obstruction to sparse *termwise* support, not to global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
+Review: none (pre-commit Opus discussion of the slate only)
+Triage: BARRIER-SCOPED
+STATUS delta: none
+
+# Can nonvanishing force a positive solution?
+
+## 1. Targets and falsifiers
+
+For odd prime `p`, the raw target is `4xyz=p(xy+xz+yz)` in positive integers. A sufficient condition is
+
+    T:  p=4abc−t,    t | a+b,    a,b,c,t > 0.
+
+Indeed the denominators are `abc, pbc(a+b)/t, pac(a+b)/t`. This is Type II (the letter `c` here is ET's `d`); `c=1` is `II₁`. For `1≤r<p` write `s` for the inverse in `[1,p−1]`, and `λ=(rs−1)/p`. The trial
+
+    H:  λ>0, 4 | λ, λ | r+1
+
+implies `λ | s+1`; putting `a=(r+1)/λ, b=(s+1)/λ` gives `p=λab−a−b`, hence T with `c=λ/4, t=a+b`. **PROVED**, directly; H is exactly the *interior* (★) of `Z60_DYNAMICS.md` Lemma 1, not a way around B2. The stage-1 slate was frozen in the lane control file before reading prior campaign work. The initial arithmetic question: can a standard nonvanishing statement force H, or at least T, by cancellation of the other terms?
+
+| Screen | Outcome (Assessment unless cited) |
+|---|---|
+| F1 odd `m²` | Full ES may hold by scaling; Type I/II with the required coprimalities cannot. H has only Jacobi `−1` labels at `n≡1 (4)` (`Z60_DYNAMICS.md` Lemma 2). The *imprimitive* character and first-moment sums in §2 survive prime-square lifts; this is not the Jacobi character of the square. |
+| F2 numerator 8 | `8/131,8/241` genuinely fail (`FRONTIER.md` §4.2). At 241 even the quadratic carry test fires while `8 | λ` gives no H analogue (§5). At 131 that moment is zero by odd parity, not a test of the conjecture. Mere nonvanishing does not supply a 4-specific step. |
+| F3 composites | The prime-field steps use primality. The H implication itself also works on unit labels at composites and cannot give a hit at the 285 (★) zeros. In particular 4545 misses all T (`Z58_STRUCT2.md` §4), not all ES. |
+| F4 restricted primes | All 14 (★) zeros have **nonzero** quadratic carry moment AND nonzero nonsquare-half sum (§5); `3361` has H but misses `II₁ ∪ I_q` (`notes/z84/GEOM_LATTICE.md` §12). These disprove threshold-free localizations to the indicated lines, not eventual claims. |
+
+## 2. Which moment? (PROVED)
+
+Write `q_p(r)=(r^{p−1}−1)/p mod p`, `χ=(·/p)`, `p≥5`, and `S_j=Σ_{r=1}^{p−1}r^j λ(r) mod p`. For even `2≤j≤p−3`,
+
+    S_j = B_j/j + B_{p−1−j}/(p−1−j)  in F_p.                   (1)
+
+Here `B_j` are Bernoulli numbers. Indeed `q_p(r)+q_p(s)=q_p(1+pλ)=−λ` modulo p. Inverting permutes the labels. For even `k` in this range, Faulhaber's formula gives `Σ r^k q_p(r) ≡ B_{k+p−1}−B_k ≡ −B_k/k` by the classical Kummer congruence. In the first step use `Σ r^d≡p B_d mod p²` at `d=k,k+p−1`: the `p²` term contains `B_{d−1}` and all later terms have valuation at least 2 by von Staudt–Clausen (`p∤d+1`). The constant transform is `S_0=−2W_p`, `W_p=((p−1)!+1)/p mod p`, by summing Fermat quotients multiplicatively and using Wilson. Thus at `p≡1 (4)`, `h=(p−1)/2`,
+
+    S_χ := Σ χ(r)λ(r) = −4B_h,       Σ_{χ(r)=−1} λ(r) = 2B_h−W_p.  (2)
+
+This is not the vanishing Dedekind-sum twist of `data/z113/board/memo.md`. In particular knowing just `S_χ≠0` does not algebraically remove the Wilson term from the second formula.
+
+**Link to the standard conjecture (PROVED relative to the real quadratic class number formula and Minkowski's bound).** The prime Ankeny–Artin–Chowla conjecture asks `p∤v` for `p≡1 (4)` prime and `ε=(u+v√p)/2>1` a fundamental unit of `Q(√p)`. For clarity, the equivalence to `S_χ≠0` can be seen as follows. With `ζ=exp(2πi/p)`, `π=ζ−1` and real quadratic class number `H_K`, the ordinary class number formula in cyclotomic units gives
+
+    ∏_{a=1}^{p−1} (1−ζ^a)^{χ(a)} = ε^{−2H_K}.
+
+The product is positive by conjugate pairing. Work modulo `π^{h+1}`; constants reduce modulo p since `v_π(p)=2h`. Divide the left side by `∏ a^{χ(a)}` and take the **truncated formal** logarithm of its constant-1 part (not the full p-adic log of ζ). With `T=log(1+π)` truncated at degree h this is
+
+    Σ_a χ(a) [(a−1)T/2 + Σ_{j=2}^h B_j (a^j−1) T^j/(j j!)]
+      = −B_h T^h/(h h!).
+
+Indeed use `log((exp(aT)−1)/(aT))−log((exp T−1)/T)`; denominators through the needed order are p-units, and `χ(a)=a^h mod p`. On the right `u` is a p-unit by the norm and `v_π(√p)=h`, so the nonconstant term survives precisely when `p∤H_K v`. Minkowski gives `H_K≤Σ_{n≤√p/2}τ(n)<p` (the number of ideals of norm n is at most `τ(n)`), proving the equivalence. **Assessment:** this is a classical independently posed conjecture, not a certified premise here. A naive probability `1/p` heuristic even suggests failures; no current literature-status claim or numerical verification bound is needed.
+
+**Square check (PROVED).** For `n=p^e, e≥1`, put `L_n(r)=λ_n(r)−(r+s)/2` on units using the analogous representatives. For each fixed r,
+
+    Σ_{r' mod pn lifting r} L_{pn}(r') ≡ L_n(r) mod n.           (3)
+
+Write `r'=r+in, s'=s+j_i n` with digits `0≤i,j_i<p`. The `j_i` permute the digits and equal `−sλ_n−s²i mod p`. In summing `(λ_n+i s+j_i r+n i j_i)/p`, the last term contributes zero modulo n because `Σ i j_i=0 mod p` for `p≥5`. Subtracting the half-sum of representatives yields (3). For any even weight lifted from mod p the half-sums disappear after pairing `r, n−r` modulo p. Thus the raw first moments against **every** such weight agree modulo p on all these towers, including squares. This does not identify a primitive quadratic character on the square, nor exclude prime-only information.
+
+## 3. Inverse-carry concentration (PROVED relative to Weil's Kloosterman bound)
+
+**Theorem.** For every nonzero `P(X,Z)∈F_p[X,Z]` of total degree `1≤D<p`, the number N of unit labels with `P(r,λ(r))=0` satisfies
+
+    N ≪ p^{5/6}D^{2/3} + D p^{3/4} log p.                       (4)
+
+The coefficients may depend arbitrarily on p. In particular there are `o(p)` zeros for `D=o(p^{1/4}/log p)`. No dimension or multiplicity hypothesis on ES is used in (4).
+
+**Proof.** Remove all vertical factors over the algebraic closure, costing at most D labels. If only a constant remains we are done. Denote the remaining zero set on the graph by E. Take `1≤a,b≤A=⌊(p/D)^{1/3}⌋`, cancel their gcd and again write `a,b` for the reduced pair, `M=max(a,b)`. For `r'≡a r/b` and inverse `s'` we have
+
+    r'=(ar+up)/b,    s'=(bs+vp)/a,     −a<u<b,   −b<v<a,
+    λ(r') ≡ λ(r)+(v/b)r+(u/a)r^{-1} mod p.                     (5)
+
+Fix the two integers `u,v`. For `r,r'∈E`, the point `(r,λ(r))` lies on both
+
+    P(X,Z)=0,   X^D P(aX/b, Z+vX/b+u/(aX))=0.
+
+The second degree is at most `2D`. By plane Bézout there are `≤2D²` points unless there is a common component. Such a component is nonvertical, so over an algebraic closure of `F_p(X)` a root of `P(aX/b,·)` differs from a root of `P(X,·)` by `vX/b+u/(aX)`. There are at most `D²` differences. Distinct cells have distinct shifts (`2A<p`, or absorb small p). Thus **at most `D²` cells are exceptional**, not `O(M²)`.
+
+For one such cell the conditions on `r,s` separately restrict them to progressions, of steps b and a respectively, each of cardinality `≤p/M+1`. For example `ar+up` is a multiple of b in `(0,bp)` and `0<r<p`, giving this bound by coprimality. On their product `rs≡1 (p)` has
+
+    O(p/M² + √p log² p)
+
+points: complete the two progressions by additive Fourier inversion, using normalized Fourier `ℓ¹` norm `O(log p)` for each and Weil for all nonconstant frequencies. Counting the nonexceptional cells by Bézout and using also the trivial p for the whole intersection gives
+
+    #{r∈E : ar/b∈E} ≪ M²D² + p min(1,D²/M²) + D²√p log² p.
+
+Cauchy applied to `Σ_{a≤A}1_E(a x)` on `F_p^×` bounds `|E|²/p` by the mean of these intersections over the **original** pairs. Each reduced maximum M has at most `2M⌊A/M⌋` original pairs, so the mean of `min(1,D²/M²)` is `O(D/A)`. Now `|E|²/p ≪ A²D²+pD/A+D²√p log²p`, as required. ∎
+
+## 4. What this excludes (PROVED relative to §3, twisted Kloosterman bounds and ET Prop. 1.7)
+
+Consider a mod-p summand on the unit labels, piecewise polynomial in `r,s,λ`, with a different polynomial allowed for each quadratic sign and each cell defined by fixed residue classes of `r,s` and fixed real subintervals of `r/p,s/p`. Require finitely many fixed cuts independent of p (rational endpoints, discard equalities to interior endpoints, impossible for large p). Degrees may vary as `o(p^{1/4}/log p)`. This includes fixed-modulus tests on λ, since `pλ=rs−1`. It also permits polynomials in the corresponding data for finitely many fixed nonzero rational dilations of r or s, by refining the partition: (5) determines `u,v` by fixed inequalities and residues; inversion interchanges the coordinates and negation has `λ(−r)=p−r−s+λ(r)`. Thus regrouping by fixed inversion/sign symmetries is allowed.
+
+Every resulting positive-width rectangle with fixed residues and either sign has `≫p` labels for large p. Indeed the main term is half the product of the progression lengths divided by p, with error `O(√p log² p)` by the same completion as §3 using also the quadratic-twisted Kloosterman bound (including Gauss sums on the axes). On the cell substitute `s=X^{-1}` and clear negative powers, at most doubling the degree. By (4) either this polynomial is identically zero or the summand is nonzero on all but `o(p)` labels there. Thus a nonzero summand has support `≫p` (meaning the function is not identically zero, **not** assuming a nonzero value on every cell).
+
+This rules out a termwise localization `Σ_r w_p(r)` with nonzero sum and support confined even to labels of **all positive ES solutions** obtained by taking a divisor of a denominator, reducing mod p and allowing a fixed finite set of nonzero rational rescalings, signs and inversions (units only). Indeed the number of ordered solutions is `≤p^{3/5+o(1)}` by Elsholtz–Tao Prop. 1.7, and all denominators have polynomial size by bounding successive sorted reciprocals, hence `p^{o(1)}` divisors. H labels themselves are sparse by the injection into ordered (★) triples; alternatively every H label is `r=4ca−1` with `p=(4ca−1)b−a` and the two p-divisible denominators `pbc,pac`, so r is a fixed affine function of a divisor of a denominator. The cardinality argument applies equally to those affine images or **any** family of `o(p)` labels. More generally, if nonzero summands each certify one solution, for primes where the sum is nonzero some one solution has `≥p^{2/5−o(1)}` labels, and `≥p^{1−o(1)}` at almost all primes by the ET mean bound (`CONDITIONAL_ES.md` §2). This last implication uses B3, whereas (4) forces a large support without positing a main term.
+
+**Limit.** A signed identity whose off-target summands cancel only globally need not have sparse termwise support. Nor are high-degree interpolation, equality selectors (e.g. testing a polynomial for *zero*), growing partitions, or a many-to-one decoding of a dense support excluded. Equation (1) is a source of nonvanishing tests, not a theorem that their summands localize.
+
+## 5. Replay (EVIDENCE — exact one-engine checks)
+
+`data/z117/cat4/carry.txt` gives H, the `8 | λ` analogue, `S_χ`, the nonsquare-half moment and Wilson quotient mod p. The C engine checks primality, each inverse and the constant-transform identity independently via the factorial. It uses `<50 MB` of tables on the listed inputs. The 14 primes come from `data/z58/screens/star_prime_zeros.txt`; the separate rows 131, 241, 3361 are not asserted to be (★) zeros. At 241 one finds `H=0,S_χ=48`; at 3361 `H=2,S_χ=2160`. No second full-range engine here.
+
+```sh
+# Use an existing scratch directory in TMPDIR; run in a subshell.
+set -euo pipefail
+ulimit -v 600000
+cc -std=gnu11 -O3 -Wall -Wextra -Werror scripts/z117_cat4_carry.c -o "$TMPDIR/carry"
+timeout 60 "$TMPDIR/carry" <data/z58/screens/star_prime_zeros.txt | diff -u data/z117/cat4/carry.txt -
+```
+
+## 6. Round 1 slate and screening (Assessment except cited results)
+
+Each entry is a proposed route, not a purported logical separation. The exact hit tests T, H are in §1. The conjecture names identify the forms actually tested, not a claim about their current verification status (offline lane).
+
+* **W1. Integral local-global.** Seek an integral point of the smooth locus `X: kxyz=p(xy+xz+yz)` (axes retained, origin removed), in the positive real component, from a positive finite-descent Brauer–Manin packet on the cover `a+b+c=(k/p)abc` via `(ab,bc,ca)`. There is no identified standard conjecture asserting this sufficiency. `BRAUER_TWISTS.md` §§0–2 already computes the geometric cover, full Brauer quotient and positive nonemptiness including both F2 controls; no new result claimed. Strong approximation in this component would ask for far more than finite positive fibres permit.
+* **W2. Lehmer.** `τ(n)≠0` at all positive n for Δ. Try realizing `τ(p)` by a signed shell of det-`p` Hecke matrices, reducing by Manin relations to `[[4ca−1,a],[1,b]]` (so `p=4abc−a−b`), or extracting ES from a high-multiplicity theta shell. The missing identity is the entire support step: (★) fails F4, a fixed-level integral-weight support implication at all odd squares faces `Z58_AUTOMORPH.md` Thm A, and prime-only signed cancellation receives no localization from Lehmer. Power-size shells with small fibres hit B3. Polynomial ET-coordinate rigidity for irreducible leading forms is already in `NORMFORM_CUBIC.md` §§1–3; rational menus with independent additive axes in `notes/z108/ADD.md` §7. No new claim on these decoders here.
+* **W3. Littlewood.** `liminf n‖nα‖‖nβ‖=0` for all real pairs. At `α=√p, β=√(p+1)` this gives nearest numerators `u,v` with `|(u²−pn²)(v²−(p+1)n²)|=o_p(n)` along a subsequence. Conjugate `[[0,p],[1,0]]` by a unimodular basis with first column `(u,n)/gcd(u,n)`, so the lower left entry is the first Pell norm divided by the squared gcd. Seek a reversed-orientation `[[2a,h],[k,2b]]` of determinant p with `a,b,hk>0, hk | a+b`. This would give T with `c=1`. Missing: descent from unbounded approximants to a bounded integral target (B-fin), not just small relative norms. F1 gives trivial approximation with rational α; CF norms are not Jacobi forcings (`JOINT_BUDGET.md` Prop. 4.2); F4 rules out this particular target at 3361.
+* **W4. Three different quantifiers.** (i) Chowla's least-prime conjecture `P(h,m)≪_ε m^{1+ε}` for all reduced classes: take `q≡−p mod 4a` prime, `ab=(p+q)/4`. This does not impose `q | p+4a²`, precisely `q | a+b` (B2). Erdős–Szemerédi `|A+A|+|AA|≫_ε |A|^{2−ε}` for finite integer sets gives cardinalities, not a specified incidence; deterministic class covering by small factors is also subject to B4. (ii) Artin: every fixed nonsquare `g≠−1` is primitive at infinitely many primes. For `g=p` and **if** `q≡3 (4)` this gives roots of `−p mod q`. But not a divisor of `(p+q)/4` congruent to `±√(−p)/2` modulo q, as needed for T with `c=1`; neither a size bound nor the progression is in bare Artin, which also overlaps the Hooley/GRH route. Both (i) and (ii) target `II₁` and meet F4. (iii) Liouville Chowla: `Σ_{n≤X}∏_i λ_L(n+h_i)=o(X)` for fixed distinct integer shifts. Seeking a parity split `n=a+b, n+p=4abc` from shifts `0,p` fails already because `n≤(p+4)/3` by `ab≥n−1`. The fixed-shift asymptotic does not reach that range (B6), much less impose those factors.
+* **W5. Furstenberg.** Every nonatomic ergodic ×2,×3 invariant probability on the circle is Haar. Test H on `r∈⟨2,3⟩ mod p` by taking limits along putative bad primes. At `p≡1 (24)` **every** such r has `χ=+1` and H requires `−1` (`Z60_DYNAMICS.md` Lemma 2). A nonsquare translate avoids that error, not the atomic-limit issue or the height-dependent target (B2–B3; same note §§3–5).
+* **W7. Hyperbolic and Markoff.** McMullen arithmetic chaos (absolute bound on partial quotients giving infinitely many distinct periodic geodesics in every real quadratic field): in `Q(√p)` use a period matrix M, trace h and `h²−4det M=pf²`. Then `(2M−hI)/f` has determinant `−p`. To use W3 one needs divisibility through the conductor f, and a reversal giving the exact entry constraint. Arbitrarily many words do not imply this; F4 again. For the Markoff strong-approximation question (Vieta moves, permutations and sign changes in pairs transitive on nonzero solutions of `X²+Y²+Z²=3XYZ mod p`), seek a Fricke word lift forcing H. Even granting transitivity there is no control of a bounded positive lift or its middle quotient λ. No reliance on this being open: the large-prime transitivity result of W. Chen was flagged in review and not independently checked here.
+
+**W6.** The AAC first moment is pointwise and does use a nontrivial quadratic character. It passes neither the H-support test on known primes nor the stronger termwise localization requirement of §4. No argument forcing a *global* cancellation onto T is known here. In particular this is not evidence that the conjecture logically fails to imply ES.
