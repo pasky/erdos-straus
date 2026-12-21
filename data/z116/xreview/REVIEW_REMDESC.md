@@ -5,6 +5,25 @@ Reviewer scratch (independent engines, not committed): `.pi/side-agents/campaign
 (`chamber.py`, `sink.py`, `explore.py`, `bfs.py`, `comp.py`, `scan.py`), written from CRTWIND §4 definitions and the
 REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `D/REMDESC.review` (R1, R2, …).
 
+## 0. Overall verdict (kept current)
+
+* **No ES claim; no CLAIMED item.** Nothing in REMDESC forces a mark at a prescribed prime; every escape found is a
+  searched divisor (B2), as the note says.
+* **RECORD (internal quantities):** §19 `K_gen(p) ≪ p^{θ+(53/36)θ²+ε}=p^{0.18548…}` — ACCEPT after line-by-line
+  cross-lab review plus numerical check of the §19.2 algebra; §20 `K_sub(p) ≪ p^{θ+1.5θ²+ε}=p^{0.18612…}` — ACCEPT at
+  careful-sketch level. Both effective, repository comparison only (z81 GAP_ES §10), external priority unchecked; not
+  bounds on g, the cap or ES. These satisfy the one-cross-lab-review gate for the §1D row.
+* **METHOD-CX (compress into one FRONTIER §6 line):** monotone unpaid-remainder descent on the CRTWIND §4 chamber
+  (§§1–2: 8413/179468 closed launches ≤10⁸, independently replayed to 2·10⁶ and the engine re-run to 10⁸; 193's full
+  component barren); infinitely many exact two-state sinks (§§11–12, PROVED rel. z79 clean scales) and growing
+  allowance (§13); factor cuts (§10, sinks 14634481, 16690129); lift cuts and pooled products under Schinzel H
+  (§§14–16, CONDITIONAL) with two certified finite singletons 2669916649, 3450375769 (§14.4, independently
+  reproduced); §18 (H) and §17 (a search-free partial-payment nonlocal move — the only non-search mechanism, but it
+  forces only d|gcd(u,e)).
+* **BARRIER-SCOPED (one line):** marks' modular slopes avoid low-height linear/quadratic algebraic targets (§§3,5–9;
+  §7 rel. Lean-checked abc + weak BSD + elliptic RH, unrefereed, sketch-level check); the barred transfer classes
+  contain no actual §1 or CRTWIND move.
+
 ## Pins reviewed
 
 | pin | sections | verdict |
