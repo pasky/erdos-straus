@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: Four-switch portal meetings are precisely the anchored or double-divisor events (§5); even attainment alone allows a four-even-digit continuant, from which no finite list of rational formulas always extracts ES if the word is adversarially supplied.
+Result: Unbased winding one is a square-divisor relaxation with at most one reduced packet per pair of cyclic parameters at a prime (§6); the base-cell test is exact and can fail within a packet even at a prime.
 Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified); EVIDENCE (finite tests).
-Scope: One supplied word, not a search across representations or use of unbounded factor data. No proof of Type II, ES or eventual ES.
-Review: cross-model RMINWIND #3 read §§1–3 (2d5e601b2) and replayed the finite payments; §5 pending.
-Triage: BARRIER-SCOPED
+Scope: §3 excludes finite rational extraction only from an adversarially supplied K4, not a search across words or unbounded factor data. §5 meetings are restricted Type II events, not forcing. No proof of Type II, ES or eventual ES.
+Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; §6 pending.
+Triage: BARRIER-SCOPED (§3); NULL (§5); METHOD-CX (§6)
 STATUS delta: none
 
 Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** Type II, `4abcd=a+b+pc` with `c=d_EISEN`, `d=D₀`. It does not impose `c=1` ((★)) or `d=1` (`S₁`, `II₁`). At 3361 the tuple `(5,34,1,5)` works although `II₁ ∪ I_q` misses. The target has no known prime zero (`STATUS.md` §1F). I use **negative** continuants throughout. K4 abbreviates a representation `p=K(2u,2v,2w,2t)` in positive integers, not a graph.
@@ -160,4 +160,56 @@ Indeed `4Ur=Lp−1`, `0<r<A` as `C≥q−T>v` and `A−r=t(w+k)/U`. Also `0<k<D`
    The last inequality uses `B=4uvw−u−w≥2uvw` and similarly D. Equality forces all of `u,v,w,U,V,W` to equal 1, hence `p=13`, which has an anchor.
 3. Third switches: `p=4BD+qQ`, `i=hD+vQ`, `j=H₂ B+Vq`. Thus `A−i=(Q+1)/(4B)=UV/B` by `h q−4vB=1`, and `C−j=uv/D`. Their product is less than one, impossible.
 
-This exhausts the cuts. The theorem does not show that either arithmetic event must occur. The anchor contains the full Type A line, not merely one of its congruence classes. It rescues the three exceptional primes of that line via `u|wt` at `(2,1,1,10)`, `(2,4,1,22)`, `(14,1,1,406)` respectively (`splice.txt`). I have no forcing argument from the factorization of `p−1`: both events require the tied residue `H≡−uT mod q` with divisors of `(q+1)/4`. No such event holds at 4545.
+This exhausts the cuts. The theorem does not show that either arithmetic event must occur. The anchor contains the full Type A line, not merely one of its congruence classes. It rescues the three exceptional primes of that line via `u|wt` at `(2,1,1,10)`, `(2,4,1,22)`, `(14,1,1,406)` respectively (`splice.txt`). Thus a meeting exists at every prime `1 mod 4` through `2·10¹¹` relative to the Type A census in `STATUS.md` §1F, not by a new census. I have no forcing argument from the factorization of `p−1`: both events require the tied residue `H≡−uT mod q` with divisors of `(q+1)/4`. No such event holds at 4545.
+
+## 6. Removing the base cell: a two-eigenline rigidity theorem (PROVED rel. EISEN §§5–6,8,10)
+
+At prime `p≡1 (4)` a directed dual circuit of winding one **anywhere**, not necessarily visiting O, exists iff
+
+    p+k=4Cxy,       k | (x+y)²                                     (5)
+
+for some positive integers `C,x,y,k`. Type II would require `k | x+y`. The extra square is a real loss, even among representatives of a fixed cyclic shape at a prime. In fact write
+
+    k=D r²,    x+y=gD r,     L=CD,    N=g²L,
+    p=4gCD r x−D r²−4C x².                                         (6)
+
+We do not insist D be squarefree: to pass from (5) take its squarefree kernel, and conversely every (6) gives (5). All variables are positive integers; automatically `r` is odd and `D≡3 (4)`. Call (6) reduced if `x≤y` and `r≤2gCx`.
+
+**Rigidity.** At each fixed pair `(g,L)` there is **at most one** reduced `(D,C,r,x)`. Every packet with these parameters reduces to it by the moves
+
+    x ↦ gD r−x,           r ↦ 4gCx−r.                               (7)
+
+There is a winding-one return at O with these cyclic parameters iff that reduced packet exists and has `r=1`. This is a statement about *existence within the parameter pair*, not that all its circuits hit O. Neither the existence of a reduced packet for some pair nor the occurrence of `r=1` is proved uniformly.
+
+**From cyclic words to (6).** On a directed circuit both images in the two free groups are nonempty (injectivity). A pure power in one would force a parabolic in the other. A mixed alternating cyclic word is parabolic only if all its runs have exponent of absolute value 1, by the nonnegative lift calculation of EISEN §6 (otherwise there are both L and R letters in that calculation). Its fixed cusp then has color 1, not the fixed color of a pure power; the relative matrix is identity mod 2 with odd determinant, preserving colors. Two pure powers cannot have opposite signs of parabolic translation under positive-determinant conjugation. Thus both are mixed. By the cyclic switch formula in EISEN §10, at winding one each has one run of each letter. The parabolic mixed case on both sides is impossible too: the two unit-run products are conjugate to inverse parabolics, not to one another by an orientation-preserving map.
+
+Cyclically conjugate the two words independently, choosing
+
+    X=F^a G^b,       Y=G^(−B) F^(−A),       M X=Y M.
+
+The relative matrix M is integral of determinant p and identity mod 2: it starts as a relative chart at a point of the circuit and is multiplied by integral chart changes on the two sides. After the independent rotations it need **not** describe an overlapping pair of quadrangles. Traces give `ab=AB`. Write
+
+    a=g h j,    A=g h m,    b=g v m,    B=g v j,
+    (j,m)=(h,v)=1,      D=jm,      C=hv.
+
+Indeed first remove `gcd(a,A)` and then use the product equality. With M denoted `[[i,s],[t,l]]`, multiplication gives `a l=−A i`, `t=2A i+(a/B)s`. Thus up to overall sign
+
+    M = [[j r, −2v x],[2h y, −m r]],    y=gD r−x,    r>0.
+
+Here `i≠0` by oddness, `v|s` by integrality and `s/v` is even since h,v are coprime and both off-diagonals even. The determinant forces `xy>0`, hence positivity; it gives (6).
+
+Conversely for any (6) use `j=h=1,m=D,v=C` and those matrices. M belongs projectively to the double coset of Δ by `Γ(2)`: its row lattice has index p, so is the row lattice of `Δγ` for some `γ∈Γ(2)` by transitivity mod p, and the left change of basis is then in `Γ(2)` by reduction mod 2. Thus the equation realizes a loop on the surface, since conjugating X by γ gives an element of Θ. Take the closed geodesic in this class. Its itineraries on the two tapes are the cyclically reduced words up to cyclic shift: the axis projects to a bi-infinite reduced path in each quadrangle tree (a geodesic cannot cross a slit twice), invariant by the corresponding hyperbolic, hence its translation axis in the tree. Resolve simultaneous crossings generically. All crossings are directed and none common, so we obtain an unbased directed circuit of winding one. This argument uses `N≥3` for hyperbolicity.
+
+**Reduction.** The two moves exchange positive roots (the products are `(p+D r²)/(4C)` and `(p+4C x²)/D`, respectively). Decreasing either coordinate until impossible terminates at a reduced packet. At such a point put `α=√D r`, `β=2√C x` and `μ=√N`. Then `1/μ≤α/β≤μ`, so
+
+    p=2μ αβ−α²−β² ≥ (μ−1/μ)αβ = 2gLrx(1−1/N) > gLrx.
+
+In particular `p>gL`, `0<r,x,y<p`. Also `x≠y`, since equality would give `p=D(N−1)r²`, composite. This reduction is analogous to `notes/z84/CAP_TO_ZERO.md` §1, but the cyclic parameters and prime uniqueness below are needed here.
+
+**Where primality acts.** With the converse choice of indices every solution at fixed `(g,L)` intertwines the **same** `X=F^g G^(gL)` with `Y=G^(−gC) F^(−gD)`. The kernel of M mod p is an eigenline of X. A reduced solution and its x-exchange already use both possible lines: their slopes `r/(2Cx), r/(2Cy)` are distinct modulo p by the bounds, and X is nonscalar mod p. Thus two reduced solutions have the same kernel after possibly exchanging x with y in one. Their matrices M₁,M₂ then satisfy `M₂ M₁⁻¹∈Γ(2)` (the adjugate columns are in the common kernel mod p, and use reduction mod 2). In the free group the two cyclic Y words must be conjugate. Hence `C,D` coincide, and the change of basis centralizes Y. Its projective class is a power of Y: in the free-group tree a commuting element translates the same axis, the translation subgroup is cyclic by freeness, and Y cannot be a proper power since it has just one cyclic run of each letter.
+
+Finally multiplication of M on the left by `−Y` gives exactly the r-exchange followed by the x-exchange in (7). Thus the reduced solutions lie in one exchange orbit. That orbit has only one reduced member: from a reduced point neither exchange lowers a coordinate, and after one strict increase the other exchange strictly increases as well (its root sum increases and the coordinate being changed has not changed since its preceding comparison). Repeat along the alternating word, ignoring any initial equality moves. This proves uniqueness. This step genuinely differs at composites: `p=285,g=1,D=3,C=1` has reduced `(r,x)=(7,9),(11,6)`, both with primitive matrices.
+
+**Reading the base condition.** For a return at O, write `X₀=F^u G^b F^w`, `Y₀=G^(−s) F^(−A) G^(−t)`. Rotating into the above cyclic conventions gives `a=u+w,B=s+t` and relative matrix `G^(−t) Δ F^(−w)` (conjugate the two words by `F^w` and `G^(−t)`, respectively). Its bottom-right entry is 1. Thus `m r=1`. Conversely for `r=1` choose `j=D,m=1,h=1,v=C` in the cyclic formulas. In ET coordinates `(x,y,g,C)` is a Type II tuple; explicitly use `X₀=F^y G^(gC) F^x`, `Y₀=G^(−Cx) F^(−g) G^(−Cy)` by EISEN (7), with cyclic `a=gD,b=gC,A=g,B=gCD`. The minimum r in the orbit cannot increase under decreasing moves, so rigidity gives the claimed iff.
+
+For example at **3361**, `(g,L,D,C,r,x)=(1,155,31,5,3,2)` is reduced. Within that parameter pair there is winding one but no way to base it at O, even allowing both eigenlines and all admissible splittings. At 4545 the numerical (6) has `(1,91,7,13,7,2)` with a primitive M; Type II is absent. The prime uniqueness proof has no composite-level hypothesis hidden in this control.
