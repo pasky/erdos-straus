@@ -9,10 +9,11 @@ Result 5: **No multiplier restriction** in the pure-chart power-contact test for
 Result 6: **Full shifted-chart rigidity (§17; another negative for this flip):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
 Result 7: **Quadratic sharpening (§§18–19):** in either chart at `P^(−1+o(1))` contact with a split target satisfying the local checks of §19, any fixed power saving in the squarefree discriminant cost forces an exact row. II also has a quantitative small-power lag bound. I has a genuine exceptional family if the coprimality check is omitted.
 Result 8: **No discriminant test (§20):** on low-radical denominators P with one new prime to exponent one, `z≠c` forces `log⁺(1/|z−c|)≤log rad(kW)+o(log P)` in both charts, for fixed positive algebraic c. Hence an ordinary test using just `k,W` and one radical; in II a small enough additive lag relative to k alone suffices.
-Result 9: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–20 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
+Result 9: Even the strict margin of §20 is supplied for **moving** split ratios from two comparable low-radical factors, for four and also at `8/131`. §21 identifies exactly the square causing the excess in this two-axis regime. It excludes eight when `p≡1 (8)` but is not a payment at four.
+Result 10: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–21 rigidity rel. (V), including its abc consequence; §21 supply rel. PNT in fixed progressions. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 R13 on 48417ee10 §18 and R14 on ceb845cc9 §19 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 R13 on 48417ee10 §18, R14 on ceb845cc9 §19 and R15 on 2e83a63ab §20 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -1037,7 +1038,7 @@ No primality of a target p, numerator restriction, or splitting condition is use
 
     |kW−c(P/k+1)| ≥ (kW/rad(kW)) P^(−o(1))    unless z=c.                        (40)
 
-**Ordinary consequence.** Fix `p≡1 (4)` prime, `h=4,8`. Take `P=pU` as above with `U→1` profinitely. Such U exist: take a prime `q→1` profinitely by Dirichlet, then a different larger prime l and set `U=q l^(i!)` with index i increasing. Require `h|W`, `h|N`, fixed rational `c>4` split as in §7 and, at some fixed `δ>0`,
+**Ordinary consequence.** Fix `p≡1 (4)` prime, `h=4,8`. Take `P=pU` as above with `U→1` profinitely. Such U exist: at index i first take a prime `q>i` congruent to 1 modulo `i!`, then a larger prime l and set `U=q l^(i!)`. In particular `log q≤log l` and the radical condition follows. Require `h|W`, `h|N`, fixed rational `c>4` split as in §7 and, at some fixed `δ>0`,
 
     |z−c| ≤ P^(−δ) / rad(kW).
 
@@ -1075,3 +1076,70 @@ Consequently k and W are rational functions of P by the coordinate formulas, and
   We have `T≡98 mod 200`, W is an odd integer and `(P,kW)=1` by checking 2,7. Yet `k²W−c(P+k)=9(5T/4−3)` gives contact height `(4/5+o(1))H` versus `log rad(kW)≤(3/5+o(1))H`. There is no growing prime of order one. This shows why the marker cannot simply be deleted from (39); it is **not** a counterexample for h=4 or 8.
 
 **Gap (Assessment).** The new criterion is again h-blind. It removes any need to estimate the discriminant of conjugate denominators in this regime but does not produce a strict-margin contact for four. F1, F3 and F4 are outside the ordinary consequence as in §9. The proof and both controls only require the displayed formulas.
+
+## 21. A moving target attaining a strict excess
+
+A natural attempt to feed §20 is to let the split ratio itself use the low-radical axes. This does supply a strict excess, **not** a fixed-target solution.
+
+Let `a,b` be coprime positive integers, `a≍b`, `P=ab→∞`, `H=log P`, `log rad P=o(H)`. Assume each of a and b has a prime tending to infinity occurring to exponent one. Use chart II with
+
+    c=(a+b)²/P,     z=k²W/(P+k),      log k=o(H).
+
+**Theorem (PROVED rel. (V), classical inputs of §12).** With positive integer k,W the condition
+
+    |z−c| ≤ P^(−δ) / rad(kW)    for fixed δ>0                                    (41)
+
+forces, eventually,
+
+    k | a+b,             W=((a+b)/k)².                                            (42)
+
+Conversely (42) gives (41) for every fixed `δ<1/2`. It gives `z≠c`. The target c need not be bounded away from 4 in this statement. The two markers and two axes matter.
+
+### 21.1 Actual supply and falsifier (PROVED rel. PNT in fixed progressions)
+
+Take `p≡1 (8)` prime, `h=4`, or take `p=131,h=8`. In both cases there are sequences satisfying (41) with `P=pU`, `U→1` profinitely, `gcd(kW,P)=1`, `h|W`, `h|P+k`, and `a/b→2`. At every large index i:
+
+1. Take a prime `k>max(p,i)` congruent to `−p mod h`. Choose distinct larger primes u,v congruent to 1 modulo `i!` and respectively `1,−p` modulo k.
+2. Put `m=i!`. Choose distinct still larger primes l,L congruent to 1 modulo k, with `l/L` so close to `(2v/(pu))^(1/m)` that `a=p u l^m`, `b=v L^m` satisfy `|a/b−2|<1/i`. Use arbitrarily large sizes at each fixed stage, by PNT in fixed progressions.
+
+The primes u,v are the markers. All phases and size conditions hold; `k|a+b`, and (42) gives the coprimality since `(a+b,P)=1`. For four the odd factors a,b of P have `a+b≡2 mod 4` and `4∥W`; at 131 they have `4|a+b`, so `16|W`. Here `z,c→9/2` and Δ is eventually positive. Indeed (42) gives `z=c P/(P+k)` and `rad(kW)=rad(a+b)≤a+b`, proving the converse estimate. But 131 fails at eight. At `241,h=8` no such strict excess can occur by the theorem: `a b≡1 mod 4` and odd k imply `4∥W`. This is a genuine distinction between four and eight on the hard `1 mod 8` class, not an ordinary solution: the moving target has reduced denominator P itself. It cannot replace the fixed target in (39).
+
+### 21.2 The square-gap lemma
+
+**Claim (rel. (V)).** For positive integers y distinct from `(a+b)²`,
+
+    log rad y + log |y−(a+b)²| ≥ H−o(H).                                         (43)
+
+Suppose a fixed fractional shortfall. The pairs a,b escape every fixed curve: no nontrivial monomial has height `o(H)` by sizes and coprimality, so use the two-puncture argument starting §12.1. In particular at the real place `b/a` cannot approach any fixed nonzero algebraic number at a power rate. Indeed on the toric plane blow up the corner at infinity and then that point on the resulting open edge; the cost is `o(H)`.
+
+First force algebraic dependence of the three coordinates. Use the torus
+
+    x=1/a,       u=b/a,        v=y/a²
+
+with all three pairs of coordinate boundary components. Its count costs at most `log rad y+o(H)`. On `x=0` blow up the graph `v=(1+u)²` and then the direction `(v−(1+u)²)/x=0` on the new exceptional. These are one-component centres on the open chart where u,v and `1+u` are units. Resolve the closures, keeping just the reduced inverse boundary. The log divisor of `dlog x ∧ dlog u ∧ dlog v` is nonnegative everywhere by log pullback, so no negative global correction is needed at the omitted points of the chart. As in §20 the gain is at least
+
+    min(2 log a, 2 log a−log |y−(a+b)²|)−O(1)
+
+on our compact positive real range for u,v. This contradicts (V) unless we are on a fixed surface, since heights are `O(H)` and y is close to `(a+b)²` by assumption.
+
+Take a minimal such surface W resolved over the a,b axes. In fact y is **rational in a,b**. To verify this step, use the argument of §12.1 through (20) with axis boundary only. It needs no p-heavy assumption there, only small radical and the absence of small monomials. Thus there can be no ramification divisor outside that boundary mapping onto a curve meeting the torus: on its smooth strict transform the log wedge vanishes and (20) contradicts uniqueness of the log bicanonical section. For (20) use whichever axis is nonconstant on the curve.
+
+The Stein base over a has `a=γ T^d` by (V) on the base, and the marker in a gives `d=1`. Riemann–Hurwitz on the generic fibre gives `b=β(a) S^e`, with rational S and `β∈ℚ(a)*` (unique ends as in §12.1). At each finite nonzero value of a, there is a component mapping onto that vertical line, unramified at its generic point. Taking orders there shows `e|ord β` at that value. Thus, absorbing an e-th power, `β=β₀ a^i` with `β₀` a fixed rational. The marker in b forces `e=1`. This proves rationality.
+
+Write `y=f(a,b)/g(a,b)` with coprime integer polynomials up to scalar. The gcd of the evaluations has log size `o(H)`: their simultaneous affine zero set is finite, the origin costs nothing by coprimality, and the heights of the remaining point ideals are `o(H)` by (V) on their blowups in the toric plane. For precision, the ideal of the reduced zero set raised to a fixed power is contained in `(f,g)` over ℚ; use integral coordinates and clear fixed denominators. Thus `log |g(a,b)|=o(H)` by integrality. But every nonconstant polynomial of degree l has log absolute value `(l/2+o(1))H` on the sequence: apply the real non-approximation above to the roots of its leading binary form at `(1,b/a)`; lower terms are smaller by a power. Hence y is a polynomial and
+
+    y=(a+b)²+L(a,b)
+
+with L nonzero of degree at most one by the same estimate.
+
+A reduced quadratic here has `log rad y≥H−o(H)`. Indeed in `ℙ²` with the three toric sides add the homogenized zero divisor of y. It contains no side and contributes degree two to the log canonical class. The SNC resolution costs `o(H)`: the finitely many centres start at noncorner points, except possibly the affine origin which costs `O(1)` since a,b are coprime and large. The other corners are off this quadratic. Higher exceptional costs are bounded by fixed multiples of those initial point-ideal heights. Apply (V), counting outside the toric sides only primes dividing y up to fixed costs. If not reduced, y is the square of a rational affine linear polynomial and its reduced zero divisor similarly gives `log rad y≥H/2−o(H)`. In this case L is nonconstant, supplying the remaining `H/2−o(H)`. This proves (43).
+
+### 21.3 From the gap to (42)
+
+Put `y=k²W`, `d=y−(a+b)²`. We have `rad y=rad(kW)` and `|d−ck|≪P^(1−δ)/rad y`. On any contrary subsequence `d≠0`. By (43) the latter upper bound is `o(|d|)` by a power; hence `|d|=P^o(1)` and
+
+    |c−d/k| ≤ P^(−δ+o(1)).
+
+This is impossible. Indeed if `d/k` is fixed on a subsequence, apply the non-approximation for `b/a` in §21.2 to the finitely many roots of `(1+u)²/u=d/k`, allowing multiplicities. Otherwise the pairs `(u=b/a,w=d/k)` escape every curve since `ht(u)=H/2+O(1)`, `ht(w)=o(H)` and w varies. On the product of lines use the divisor `u=0,∞` and the graph `w=(1+u)²/u`, which is SNC (the poles are simple). The log canonical bidegree is `(2,−1)`, hence height `H−o(H)`. Yet the count is bounded by the log absolute value of the nonzero integer `k(a+b)²−d ab` plus `o(H)`, at most `(1−δ+o(1))H`. This contradicts (V). Thus `y=(a+b)²` eventually, proving (42). ∎
+
+**Limits.** Only the supplied moving targets have this dichotomy; (41) does not say that all split rational functions of two axes behave this way. The argument does not assert any restricted hit or square/composite-base consequence. No computation in §21.
