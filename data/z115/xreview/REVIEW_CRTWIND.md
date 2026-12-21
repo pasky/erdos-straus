@@ -46,3 +46,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 * R9 (00:44 UTC): pin 58cedc992 audit. |U| = h(−4p)/2−1 on all 796 primes p≡1 (8) < 3·10⁴ (own h count); Theorem 6
   hand-checked; 28921 anchor component and 51913 all-negative-token union (31 rows, 0 of 88 marks) reproduced
   independently (`comp.py`, `comp2.py`). Prior art: |U| odd ⇔ Rédei 4 | h(−4p); FRONTIER §4 item 9 and Z52D Task 2 apply.
+* R10 (00:45 UTC): 5-rotation lemma (p≡1 (8), ±1 (5) ⇒ p ≥ 4q²+2q−1) hand-checked incl. the need for a FIXED rotation R;
+  C check over 719,752 primes ≤ 10⁸, 0 violations (equality at 41).
+* R11 (00:51 UTC): second 5-rotation (p ≥ 41q²/9, cap 4e*+3 ≤ 3√(p/41)) hand-checked; C check 0 violations ≤ 10⁸; own
+  iteration replay (`rot5.py`, 2212 primes < 2·10⁵) asserts every per-step invariant.
