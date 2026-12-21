@@ -2,11 +2,11 @@
 
 ## 0. Status
 
-Result: For prime `p≡1 (4)` the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z`; if it exists, no strict power of its unit `λ_N` even admits unbased winding one (§§6–7).
-Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified); EVIDENCE (finite tests).
+Result: At every prime `p≡1 (4)` there is an odd winding `≪p^{1/5}` in the actual based positive cone (§8); the unordered Type II triple `(X,pY,pZ)` is unique given `N=Y+Z` (§§6–7). No forcing of winding one.
+Label: PROVED (rel. `notes/z114/EISEN.md`, ET parametrization, Jacobi lemmas and Dirichlet as specified; §8 uses congruence expansion and the EISEN §11 finite IFS check); EVIDENCE (finite tests).
 Scope: §3 excludes finite rational extraction only from an adversarially supplied K4, not a search across words or unbounded factor data. §5 meetings are restricted Type II events, not forcing. No proof of Type II, ES or eventual ES.
-Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8 read §6 (c5de43869) and checked the packet examples; §7 pending.
-Triage: BARRIER-SCOPED (§§3,7); NULL (§5); METHOD-CX (§6)
+Review: cross-model RMINWIND #3–4 read §§1–3,5 (2d5e601b2, cb47a0b98) and replayed the finite payments and 1889 splice; #8–9 read §§6–7 (c5de43869, 271329a70) and checked the packet examples and trace tests; §8 pending.
+Triage: BARRIER-SCOPED (§§3,7); NULL (§5); METHOD-CX (§6); §8 is a bound on a relaxation, no external priority claim.
 STATUS delta: none
 
 Notation: `EISEN` means `notes/z114/EISEN.md`. Its Theorem 6.1 detects **full** Type II, `4abcd=a+b+pc` with `c=d_EISEN`, `d=D₀`. It does not impose `c=1` ((★)) or `d=1` (`S₁`, `II₁`). At 3361 the tuple `(5,34,1,5)` works although `II₁ ∪ I_q` misses. The target has no known prime zero (`STATUS.md` §1F). I use **negative** continuants throughout. K4 abbreviates a representation `p=K(2u,2v,2w,2t)` in positive integers, not a graph.
@@ -180,7 +180,7 @@ We do not insist D be squarefree: to pass from (5) take its squarefree kernel, a
 
     x ↦ gD r−x,           r ↦ 4gCx−r.                               (7)
 
-There is a winding-one return at O with these cyclic parameters iff that reduced packet exists and has `r=1`. This is a statement about *existence within the parameter pair*, not that all its circuits hit O. Neither the existence of a reduced packet for some pair nor the occurrence of `r=1` is proved uniformly.
+There is a winding-one return at O with these cyclic parameters iff that reduced packet exists and has `r=1`. This is a statement about *existence within the parameter pair*, not that all its circuits hit O. For a fixed split, (6) is representation of p by `[−D,4gCD,−4C]` of discriminant `16L(N−1)` (RMINWIND #10); the two-eigenline argument treats **all** splits `L=CD` at once. Representation need not give the required small r. Neither the existence of a reduced packet for some pair nor the occurrence of `r=1` is proved uniformly.
 
 **From cyclic words to (6).** On a directed circuit both images in the two free groups are nonempty (injectivity). A pure power in one would force a parabolic in the other. A mixed alternating cyclic word is parabolic only if all its runs have exponent of absolute value 1, by the nonnegative lift calculation of EISEN §6 (otherwise there are both L and R letters in that calculation). Its fixed cusp then has color 1, not the fixed color of a pure power; the relative matrix is identity mod 2 with odd determinant, preserving colors. Two pure powers cannot have opposite signs of parabolic translation under positive-determinant conjugation. Thus both are mixed. By the cyclic switch formula in EISEN §10, at winding one each has one run of each letter. The parabolic mixed case on both sides is impossible too: the two unit-run products are conjugate to inverse parabolics, not to one another by an orientation-preserving map.
 
@@ -271,3 +271,83 @@ But `(H,4gC U_h)=1`: H is odd, `gC|N`, and `A_h²−4N(N−1)U_h²=1`. So `H|R` 
 |302385732|6434483|55640591724|55647026207|`λ₄₇⁵`|
 
 `trace.txt` uses trial division for primality, direct cross multiplication for `4/p=1/X+1/(pY)+1/(pZ)` and powers the unit as integer pairs. By 2, trace 47 itself is present and unpaid. The power argument is a restriction on transfer, not a way to supply a paying trace.
+
+## 8. Expansion away from near-coincident cusp directions (PROVED rel. EISEN §§5–6,8,10–12 and their inputs)
+
+**Theorem.** For prime `p≡1 mod 4` there is an actual paired-positive return at O of odd winding `≪p^{1/5}`. More generally the exponent is `1−δ` if one uses a fixed finite separated bounded-digit even HJ construction as in EISEN §11 Step 3 with cylinder exponent δ. Here we just use its verified `δ=4/5`.
+
+The obstacle in EISEN §§11–12 is paying for extremely small changes of height at a comparison edge. Merely requiring both charts to be in compact sets does **not** make the changes uniformly large: an endpoint of one slit may be very close in direction to an endpoint of the other. We restrict the comparison graph away from such alignments, prove it still expands *even on small subsets*, and put many cheap forward and backward anchors in the retained graph. All compact sets, thresholds and walk lengths below are absolute (for the chosen finite construction); the constants are not effective here.
+
+### 8.1. A core in the Schreier graph
+
+Use `Γ=Γ(2)/±`, with the usual diagonal `1 mod 4` lifts, and the χ double cover of EISEN §11. The f quadrangle labels are `Θ⁺\Γ`, with `Θ⁺=ker(χ|Θ)`. To a label attach the unimodular **row** lattice
+
+    Λ(γ) = p^(−1/2) ℤ² Δ γ,          Δ=diag(p,1).
+
+It is well defined since `ΔΘ⁺Δ⁻¹` is integral. Right steps act on lattices by right multiplication. Use a lazy step on `F,F⁻¹,G,G⁻¹` (probability 1/8 each, otherwise idle), and write w for a walk of length l. Use Euclidean lengths. Here are uniform estimates needed to fix l.
+
+* For some `c>0`, a fixed nonzero row v grows by at least `exp(cl)` under w with probability tending uniformly to 1. In fact for a unit row `(x,y)` the product of squared lengths under the four non-idle steps is `25−256z+1024z²≥9`, `z=x²y²`. Thus the conditional log increment has uniformly positive expectation and bounded absolute value (`≤log 3`). The assertion follows by the bounded differences martingale inequality. For complex rows use the larger of the real and imaginary parts, reducing c. The same growth assertion holds for `Z↦w⁻¹ Z w` on real traceless matrices: identify Z with the binary quadratic `det(t,Zt)` for column t. Its transform is the quadratic at wt. Factor into two complex linear forms; each row grows with high probability. Norm of their product is comparable to the product of norms by compactness on the two unit spheres and absence of zero divisors.
+* On rational unoriented row directions take distance to the cycle in the corresponding Schreier graph. Indeed each orbit is a quotient of the free Cayley tree by the cyclic stabilizer of a cusp (primitive integral row line); the quotient is one cycle, possibly a loop, with trees attached. There are three orbits by reduction mod 2. Denote the union of balls of radius l about these cycles by `B_l`. From outside `B_l` the probability of landing inside it after l steps tends uniformly to 0: the distance has increment +1 with probability 3/8, −1 with probability 1/8, 0 otherwise, since one cannot meet the cycle during the walk. The same holds with any larger radius. Directions perpendicular to the four standard quadrangle vertices are in `B_l` for l large.
+* The l-step walk on f labels has norm on mean-zero functions ≤1/8 for l sufficiently large, by uniform congruence expansion as in EISEN §11 Step 4 (Bourgain–Gamburd for the given fixed free Zariski dense generators, passing to the Schreier quotient; laziness removes the negative spectrum).
+
+Fix l sufficiently large for all three statements, with each growth or direction failure probability `≤1/100`. Fix an integer `B` with `Bc>log 3`. We now construct a set S of f labels. First choose η small, `η²3^l<1`. Later we take η small enough to include the anchors in §8.2, and choose a large fixed length R based on η and the compact comparison paths in §8.3. We impose:
+
+1. The shortest nonzero row of Λ has length `≥η`.
+2. Λ avoids small open neighborhoods of a finite invariant set of lattices specified below.
+3. For each primitive row v of Λ of length `≤R` and each direction in `B_l` with unit representative z,
+
+       |det(v,z)| · ‖v‖^B ≥ ε.                                      (9)
+
+Here ε is fixed sufficiently small **after** the neighborhoods in 2. We prove that, from **each** label in S, the endpoint still belongs to S with probability at least `7/8`.
+
+Failure of 1 requires an initial primitive row of length `<3^l η` that shrinks to length `<η`. To ensure uniqueness up to sign of this candidate, take η smaller still at the outset so `(3^l η)²<1`. Then two independent candidates contradict integral covolume. Use the row growth estimate.
+
+For 2 consider the compact space of lattices satisfying 1 (Mahler compactness). Among those, the lattices having at least three distinct directions in `B_{2l}` represented **exactly** by rows of length `≤3^l R` form a finite set and are rational up to scaling. Indeed use bounded unimodular bases with bounded inverses by compactness. The three rows then have bounded integer coordinates, leaving finitely many choices of triples. A projective transformation carrying these directions to the prescribed three rational directions is unique and rational; determinant one fixes the scale up to sign. Each such lattice has finite Γ orbit: after scaling it is an integral lattice of fixed index. Include the whole finite union of these orbits in 2.
+
+At each lattice `Λ₀` in that union use neighborhoods `Λ₀ exp Z`, `‖Z‖<ρ`, for traceless Z. These are local coordinates by discreteness of the stabilizer. Take ρ so small that all neighborhoods pulled back by any l-step word lie in disjoint coordinate patches about the corresponding initial centers (patches disjoint for **distinct** centers). If an allowed initial Λ can land in a neighborhood, there is thus just one possible initial center `Λ₀`, with Λ written `Λ₀ exp Z`, `‖Z‖≥ρ`. On shrinking ρ the endpoint test is exactly `‖w⁻¹ Z w‖<ρ` at `Λ₀ w`: this follows from conjugating the exponential and uniqueness on the fixed patches, since only finitely many words are involved. Use the adjoint growth estimate.
+
+Finally failure of 3 at an endpoint satisfying 1 involves an initial pair `(v,z₀)` with `‖v‖≤3^l R`, `z₀` the line of `z w⁻¹` in `B_{2l}`, and
+
+    |det(v,z₀)| ≤ 3^l ε η^(−B)
+
+using a unit representative. Uniformly on the compact set left by 1,2 there are at most **two** such pairs up to signs for small enough ε. Otherwise pass to a limit using bounded bases and constant integer coordinates: a primitive vector on a fixed line is unique up to sign, and we would have three exact directions, excluded by 2. For each possible pair with `z₀` outside `B_l` use the direction estimate. For `z₀` inside, growth of v implies `‖v‖≤R` if `‖v w‖≤R`, and
+
+    |det(vw,z)| ‖vw‖^B ≥ 3^(−l) exp(Bcl) |det(v,z₀)| ‖v‖^B ≥ ε,
+
+since z is the normalization of `z₀ w`. Thus failure needs a growth exception. The union bound proves the stated retention.
+
+Consequently for any `J⊂S` of size at most half S, the mass of walks **from J to S∖J** is at least `|J|/4`, giving each starting label mass 1. Indeed the mass returning to J is ≤`(1/2+1/8)|J|` by the mean-zero bound, and at most `|J|/8` leaves S. No assumption on equidistribution of small subsets of the lattice labels is used.
+
+### 8.2. The anchors survive
+
+Take the bounded-digit limit points x of EISEN §11 Step 3, in a compact subinterval of `(0,1)` and with the HJ 2-runs uniformly bounded. They are uniformly badly approximable: `|b x−a|≥c₀/|b|` for integers `b≠0,a`. For instance, converting a negative CF with digits `d_i` for `1/x` to a regular one gives `d₁−1,1,d₂−2,1,d₃−2,1,…` by direct substitution, deleting zeros by combining their neighbors. The run bound gives bounded regular digits, so use the elementary continued-fraction best-approximation inequality.
+
+Let `i₀` be nearest to `px/2`. The lattices at `F^{i₀}` consist of rows
+
+    ((p a+2i₀ b)/√p, b/√p),           a,b integral.
+
+They stay in a compact set and **no limiting lattice as p→∞ has a nonzero horizontal row**. Indeed a bounded nonzero row with `b=o(√p)` would have `b≠0` and `|a+b x|≪1/√p`, impossible. This also excludes shortest length tending to zero. The same holds for the reflected labels `F^{−i₀}` and after any bounded shifts by F.
+
+Put `J₀=2|B_l|+1`. For the forward anchors allow shifts `i₀+j`, `0≤j≤J₀`, and for backward ones their negatives. Choose η small enough for all shifts to pass 1 with room to spare. Whatever finite R is subsequently used, ρ may be chosen so that for all large p every such lattice passes 2, by the no-horizontal property (every lattice in the finite union has a horizontal row). And for sufficiently small ε at least **one** shift per anchor passes 3 as well. Otherwise take a converging sequence with `p→∞, ε→0`. The initial limiting lattice has at most two rational directions altogether, since three would make it rational up to scaling. None is horizontal, hence each hits `B_l` under at most `|B_l|` shifts (the F orbit is injective). Yet failure at every shift gives an exact hit at every shift by compactness of the bounded rows, impossible.
+
+Here is why the shifts can actually be made by directed paths. Use `w₀=−1/z` on the upper half-plane as in EISEN §11 Step 3 (g coordinate `w₀/p`). First travel high horizontally to `Re w₀=−p x`, then vertically down, with only `O(log p)` switches by that step. We may stop at some height between H and `2H`, H a sufficiently large **constant**, and travel left a further `2j` horizontally without hitting any g slit. This uses only f letters F. To justify the clearance, in g coordinates the vertical geodesics at real part `−x` and heights `t≤1` stay in a fixed compact subset modulo `Γ(2)` by bad approximation: `t/|c(−x+it)+d|²` is uniformly bounded for primitive integral `(c,d)`. On any segment of log-length `log 2` at heights tending to zero, some point has distance at least a uniform positive constant from all slits. Otherwise take a limiting pointed unit-speed segment in the compact quotient. Its **whole extended geodesic** stays in that compact set, by taking any fixed finite time in both directions before the limit. But the segment would lie on the closed slit set, hence on a single cusp-to-cusp geodesic by local finiteness, impossible. Take H large enough that `2J₀/H` is below this clearance. The resulting points in the f charts are in a fixed compact after recentering. Reflect and reverse for the backward anchors. We can now choose the comparison paths and R in §8.3 before fixing ρ and ε.
+
+Bounded thinning of the `≫p^{4/5}` points separated by `3/p` in EISEN §11 suffices for distinct shifted labels (the F-cycle has length p). The two lists are disjoint by their opposite ranges modulo p. In the χ cover they give that many f anchors in S on each side, one list reachable from `O₊` and the other leading to `O₋` in `O(log p)` switches each.
+
+### 8.3. Constant charge and conclusion
+
+Join anchors at the ends of each retained l-step walk through the successive f quadrangles along bounded compact paths as in EISEN §11 Step 2. For unused labels choose generic compact anchor points. Use a bounded number of geodesic pieces per chart and perturb generically within fixed compacts, so comparisons have bounded multiplicity per segment by the fixed l and bounded degree. Discard `O_l(1)` walks meeting a common side. Indeed only finitely many f adjacencies are common and the paths otherwise stay inside f charts. The intervening labels need not lie in S.
+
+All g charts encountered are compact **at the points of these paths**, in their own normalized quadrangle coordinates. In fact a prefix W has bounded norm and inverse, so `Λ(γ) W` has shortest row bounded below by `η/3^l`. Thus along the compact f path the g point has bounded cusp height: for `z` in the current f chart and primitive integral row b the height is `Im z/|v(z,1)ᵀ|²` with `v=p^(−1/2)b Δ γ W`. A quadrangle point with every such height bounded stays in a truncated compact. In particular for g chart change δ the relative matrix `M=p^(−1/2)δ⁻¹ Δ γ W` has bounded entries since it carries one point of a fixed compact to another (compact stabilizer).
+
+Mark each crossed segment. At either interior endpoint of that segment the two crossing slits are sides of the very same f,g quadrangles containing the marked point in their closures: along an open segment neither chart changes. Thus each normalized crossing determinant of EISEN §11 (`a,b,c,d` divided by `√p`) is
+
+    |det(M s,t)|
+
+for standard primitive vertices s,t of the quadrangle. This uses the private-slit normalization of EISEN (8). It is bounded above. It is also bounded **below** by a positive constant: this is the absolute pairing of `s` with a row `v W` of M where `v` is primitive in the initial lattice (apply the primitive row perpendicular to t). Its length before W is bounded, so choose R larger than this uniform bound. The direction perpendicular to `W s` belongs to `B_l` (row action by `W⁻¹`; enlarge the radius throughout by a fixed constant if needed). Now apply (9). The parameters used to choose R depended on l,η and the compact charts, not ρ,ε.
+
+On any directed primal path the number of marked segments is therefore bounded by a constant. Indeed at any such endpoint with a following crossing, the table of EISEN §12 increases `a` or decreases `d` by at least `min(b,c)≫√p`. Along the entire path `a` never decreases and `d` never increases; at marked endpoints both are `O(√p)`. Charge increments between the first and last such crossings, allowing O(1) endpoints and terminal segments. Use the normalized longest-mark height of EISEN §12, obtaining a nonnegative circulation of total weight `O(p)` giving each mark weight `≫1` (if no marks, the variation bound below is trivial).
+
+Let d now denote the minimum switch distance of EISEN §11 and `L₀=d(O₋)`. Its positive jump is at most one on directed edges, hence the total weighted absolute jump is `O(p)` by circulation. The sum of absolute d-differences between anchor endpoints of the retained walks, weighted by walk probabilities, is consequently `O(p)`. For any cut strictly between `C log p` and `L₀−C log p`, both sides in S have `≫p^{4/5}` labels by §8.2, including the bounded joining-switch allowance. Apply §8.1 to the smaller side; the discarded walks cost only `O_l(1)`. Integration over cuts yields `L₀≤2C log p+O(p^{1/5})` (automatic if the interval is empty). Since `L₀` is four times the minimum odd winding, this proves the theorem.
+
+**Remaining gap.** The bound uses the prime-level charts and the signed cover; in particular the sheet change fails at odd squares. It is not a constant and does not distinguish the minimum 3 at 4545 from 1. Even perfect expansion on the marked core in this argument still pays the `O(log p)` initial switch allowance and uses a sublinear number of anchors. There is no consequent claim about Type II positivity.
