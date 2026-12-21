@@ -106,5 +106,4 @@ F6–F9 applied. §11.1 Lonely Runner equality case and both one-deletion witnes
 Genus-0 (resultant/S-unit and p-adic ball arguments), Bombieri–Pila d ≥ 3, genus-1 (squareclass + S-unit equation,
 w² determined), genus ≥ 2 (2-descent rank bound + Dimitrov–Gao–Habegger) all re-derived; spreading-out sketch acceptable.
 Fixes: F10 priority — modular hyperbola points on algebraic curves (Chan–Shparlinski; Cilleruelo–Garaev GAFA 2011; reviewer
-memory) not checked, the unconditional bound may be known; F11 the δ-consequence holds for almost all p (ET mean), not at
-every prime (pointwise f(p) ≪ p^{3/5+o(1)} only); F12 name Zaremba/Bourgain–Kontorovich status in the §11 row.
+memory) not checked, the unconditional bound may be known; F11 (withdrawn: refuting an every-prime menu needs only failure at almost all primes, which the ET mean gives); F12 name Zaremba/Bourgain–Kontorovich status in the §11 row.
