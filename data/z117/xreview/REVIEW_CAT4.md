@@ -13,6 +13,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 20:20 | `7a65e8eadc912c5cda7447ce9384ca1198d0b6da` (pin 2) | §7 mixed higher-weight genus cone (answers Z60_SIGNED §4.1 open question) + pin-1 fixes | **ACCEPT** (BARRIER-SCOPED; see §5) |
 | 2026-12-21 20:35 | `4f7d9d2eb7fa7aeea215d1429a2807303f34675f` (pin 3) | §8 finite-order Darmon approximation of primitive square-twist packets (incl. 8/131, 8/241; II₁ obstruction at 3361) | **ACCEPT-WITH-SCOPE** (§6) |
 | 2026-12-21 20:35 | `1724acba5a77739d007a3c33fd27d8b6b19c96a7` (pin 4) | §9 clustered divisors hit every proper quotient but miss −1 in the first J forced windows | **ACCEPT-WITH-SCOPE** (rel. internal z111/z84 inputs; §6) |
+| 2026-12-21 20:45 | `2f33de859ff148009313b565a37fbdaa2f37524c` (pin 5) | §10 Vandiver/Stark full-target attempt, §11 Cat-4 screening table (NULL) | **ACCEPT-WITH-FIXES** (F6–F9, §7) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -86,3 +87,12 @@ Scope: an extension of FRONTIER §4 item 9 (class, not parity) from quadratic la
 Δ; propose merging there, not a new barrier.
 **Lane-level critique (posted as R7):** no Category-4 candidate with a pointwise single-integer conclusion has yet been
 produced; §§7–9 are scoped barriers remote from the brief.
+
+## 7. Pin 5 audit — `2f33de859ff148009313b565a37fbdaa2f37524c` (verdict ACCEPT-WITH-FIXES)
+* `scripts/z117_cat4_units.py` replay PASS. Independent Voronoi-congruence check (c = 2, 3) confirms 5569 | B_938 and
+  B_4630 ≢ 0 (mod 5569), consistent with S_938 ≠ 0.
+* §10 criterion direction verified (Vandiver ⟺ circular units independent mod p-th powers); eigenvector argument verified;
+  Stark-trace symmetry computation verified. Classical content; controls are EVIDENCE only.
+* §11: honest NULL. Fixes: F6 put the Cat-4 null first in §0 Result; F7 classical attribution in §10; F8 add rows for abc,
+  Zaremba (pointwise ∀q∃, Bourgain–Kontorovich almost-all), binary Goldbach/HL, and an "excluded by remit" summary row;
+  F9 note Artin = GRH theorem (Hooley) and Brumer–Stark proved (Dasgupta–Kakde, reviewer memory).
