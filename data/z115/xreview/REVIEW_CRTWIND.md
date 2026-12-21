@@ -59,3 +59,16 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   exit at a label) misses, among ALL primes p≡1 (24) ≤ 3·10⁷ (≈232k primes), exactly 193, 3361, 12433, 73417, 549553.
 * R15 (01:20 UTC): pin 693a2507f audit — replays identical; Prop 9 and (4)-sufficiency hand-checked; superset passes the 26
   S₁ zeros ≤10⁸ except 3361. ACCEPT.
+
+## 3. Independent reviewer replays (all in `.pi/side-agents/campaign-z115/RCRTWIND-scratch/`, reviewer code)
+| script | what it checks | result |
+|---|---|---|
+| `crt.py`, `t1.py`, `t2.py` | z114 §9.4 CRT maps from the note text; orbit escapes | reproduces 73/2521/241 orbits; escapes >10⁹ at 409 |
+| `cw.py`, `cw_t1.py`–`cw_t3.py` | CRTWIND ranked chart-switching K/X turns (from .live text) | 193, 3361, 409 orbits exact; per-step involution asserts; doubly exponential escapes (R1) |
+| `lem1.py` | Lemma 1: exits ↔ unordered ES solutions (2:1) | exact at 73, 97, 193, 241, 409 |
+| `small.py` | one small exit per Type II companion pair | 73…577 |
+| `rows.py` | Prop 3: rows, marks ↔ unordered solutions (bijection) | exact at 73, 97, 193, 241, 409, 577, 2017 |
+| `comp.py`, `comp2.py` | §6/§8 component counterexamples | 2017, 2377, 28921 anchor components; 51913 union of negative-token components: 31 rows, 0/88 marks |
+| `U.py`, `hcheck.py` | Theorem 6: |U| = h(−4p)/2−1, unique Pell point; U at odd squares | 796 primes < 3·10⁴; one fixed point < 2·10⁴; odd |U| at many squares (F1) |
+| `qbound.c`, `q5.c`, `q41.c`, `rot5.py` | Lemma 4 and Theorem 8 bounds; rotation invariants | 0 violations ≤10⁸; per-step invariants on 2212 primes |
+| `crit.c`/`crit2.c`, `crit5.py` | superset of the §10 label criterion | misses only 193, 3361, 12433, 73417, 549553 among p≡1 (24) ≤3·10⁷ |
