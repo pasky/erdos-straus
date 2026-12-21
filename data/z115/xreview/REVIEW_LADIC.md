@@ -70,6 +70,7 @@ Status: IN PROGRESS.
 | Hardy criterion ⇔ Type II (primitive projection) | `hardy2.py` | 59 primes p≡1 (4) <700, 0 mismatches |
 | §6 separation at L=8; (8) three forms + congruences | `sep8.py` | all pairs at 17,41,73; all i at 13,17,29,41,409 |
 | §7 (9) vs numerical Siegel-unit periods | `siegel.py` (mpmath) | 512 tests, max err 3e−28 |
+| §7 Hecke transfer (10) with ANALYTIC periods (not via (9)) | `hecke10.py` (mpmath) | p=13,17, q=2,3,5, 336 tests, max err 6e−24 |
 | pinned scripts pin 3 (trace, hecke) | `pin3/` | REPLAY-OK; composite controls 625, 4545: 0 matches |
 | positivity automatic; J_i(p)=J_i(p⁻¹ mod 4i); pair forms ⇔ ET e-slice (live 00:28–00:30) | `recip.py` | 0 failures (6 primes; 5669; 16504 pairs) |
 | §8 (I),(II), divisor recovery, inversion, mod-4 law; composite n, L=4,8, non-coprime | `sec8.py` | 14496 pair tests, 0 failures |
