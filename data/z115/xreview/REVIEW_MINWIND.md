@@ -46,7 +46,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #12 00:50 — gap list (a)–(d) for the p^{1/5} sketch; author answered in pin 280eaeb41.
 * #13 00:55 — §8 read line by line; ACCEPT-WITH-FIXES (RECORD-on-relaxation needs 'cross-review owed'; ineffective; exponent 1−δ remark).
 * #14 01:03 — retracted my own p^ε suggestion (pressure argument wrong); author confirms sup-derivative sum ≤ζ(2)²/4<1.
-* #16 01:27 — engine: unbased min cyclic switches 4 at 13,17,29; 8 at 25,49; 4545 has 4-switch unbased circuits (based min 8).
+* #16 01:23 — engine: unbased min cyclic switches 4 at 13,17,29; 8 at 25,49; 4545 has 4-switch unbased circuits (based min 8).
 * #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
