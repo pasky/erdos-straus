@@ -13,6 +13,8 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
   cross-lab review plus numerical check of the §19.2 algebra; §20 `K_sub(p) ≪ p^{θ+1.5θ²+ε}=p^{0.18612…}` — ACCEPT at
   careful-sketch level. Both effective, repository comparison only (z81 GAP_ES §10), external priority unchecked; not
   bounds on g, the cap or ES. These satisfy the one-cross-lab-review gate for the §1D row.
+* **RECORD (simultaneous capped trade):** §21 window `4x−p ≪ ℓ^{1+3θ+ε}` with cap `≪ ℓ^{1+2θ+ε}` simultaneously,
+  improving z83 CAP_POINTWISE T's 1+4θ for both — ACCEPT at careful-sketch level; not a cap-alone improvement.
 * **METHOD-CX (compress into one FRONTIER §6 line):** monotone unpaid-remainder descent on the CRTWIND §4 chamber
   (§§1–2: 8413/179468 closed launches ≤10⁸, independently replayed to 2·10⁶ and the engine re-run to 10⁸; 193's full
   component barren); infinitely many exact two-state sinks (§§11–12, PROVED rel. z79 clean scales) and growing
@@ -42,6 +44,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `dae00d485d50e861441e752c0d95b2ffb9868828` | §17 search-free Type I launch with forced partial payment; §18 (H) | §17 ACCEPT (numerically replayed; minor Bézout wording fix); §18 ACCEPT at sketch level |
 | `309a1c9f6d828b91c30135aae5a298c2c87f76fe` | §19 K_gen(p) ≪ p^{θ+(53/36)θ²+ε} = p^{0.18548…} (RECORD candidate) | ACCEPT (line-by-line cross-lab review + numerical check of the §19.2 algebra) |
 | `8a1f9889213177e8dbfc0dce4ca3f5e55bde2969` | §20 K_sub(p) ≪ p^{θ+1.5θ²+ε} = p^{0.18612…} (RECORD candidate) | ACCEPT at careful-sketch level (no numerics possible) |
+| `43b7f322696a86668cbba11b0c195566c3e387d3` + `210aed7a3d67e51d6acc1ef0c58a264109428363` | §21 simultaneous window ℓ^{1+3θ+ε} and cap ℓ^{1+2θ+ε} | ACCEPT at careful-sketch level (RECORD for the simultaneous trade only) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -199,6 +202,15 @@ including boundary terms and the Weil rectangle estimate, and the group-theoreti
 character, a≥2 from the genus step, conductor supported on primes ≡1 (4) of s, contradiction with §20.3).
 Exponent θ+1.5θ²=0.18612136… versus z81's θ+2θ²=0.19761…. No numerics possible at these scales. Verdict ACCEPT
 at careful-sketch level; RECORD for an internal quantity.
+
+## 3m. §21 capped packet at a shorter window (pins 43b7f3226, 210aed7a3)
+
+Checked the twisted correction sieve (17) (the one-exception argument via uv≥u+v−1 and PV at fg≤Y<ℓ), the two full
+sign bases on a composite cofactor (reciprocity (l/s)=(l/ℓ), nonsquare d via b_i, composite-modulus Weil
+rectangle), the exact-parity packet (odd-index H₀, H₀∩G²=H₀², omitted letters, square denominator, cap ≤λ(k)/2),
+and §21.4 (large prime factor of s, collision loss, Cayley diameter on ⟨t²⟩, translated covering box) giving
+cap ≪ ℓ^{1+2θ+ε} with window ≪ ℓ^{1+3θ+ε} versus z83 T's 1+4θ for both. Verdict ACCEPT at careful-sketch level;
+RECORD for the simultaneous trade only, not cap alone, not ES.
 
 ## 4. Watch items status
 
