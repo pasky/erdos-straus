@@ -13,6 +13,7 @@ Status: IN PROGRESS.
 | dcd98d5d5b26b8da92c20f3f07accaa72924ac67 | §3 threshold removal (explicit Cauchy-type bounds, quartet sieve to m≤1.4·10⁶, finite substitution) | ACCEPT-WITH-FIXES (implicit numerical gcd(c(m),α(m))=1 needed for the lift congruence; closed by reviewer resultant check: primes ≤47 only) |
 | a9dca05d647e146c2ca9c9f8ffa648519afa9580 | §3 R11 fixes: numerical gcd via resultants, labels | ACCEPT (Theorem 3 PROVED computer-assisted, one SymPy engine + reviewer BFS corroboration) |
 | a0db00dcd26be60d30cd909c6580093acdcb53a2 | §4 odd 𝒳=P¹(F_p)/(z~q/z) + run pairing F,J on negative inverse pairs; support needs a mark on the [q],[−q] cycles; fails at 380881; 12721 exact j/b labels leave a 6-node unmarked component | ACCEPT (METHOD-CX; independently reproduced: 380881, 12721 6-node, 73 repair) |
+| ec831ed9e4b65c096ea6175f6b7a933483ee355b | §5 h⁺ carrier = principal reduction path; Thm 4 arm exclusion Hp=4Ln²+4Bn+D (II n≤4HEL, I n≤43V³E²L²); Cor 5 (p=4X²+1: X≤4hℓ³ / 43h²ℓ⁵, affine version); sharp powers CONDITIONAL on H; exact cutoff A≥3a−2/3a−4; 14401 barren principal first folds; H-conditional infinite family | ACCEPT-WITH-FIXES (BARRIER-SCOPED; negative-coefficient subcases to be written; all identities/irreducibility independently verified) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -41,3 +42,8 @@ Status: IN PROGRESS.
   so panel "hits" are abundance; independent confirmation of the author's falsifier p=380881 (q-pair 27+27, 0 of 98 mark
   classes; `qcyc.py` from own ES enumeration).
 * R15 (pin a0db00dcd): replay identical; §4 hand-checked; own slot+j/b union-find reproduces the 12721 6-node component.
+* R16–R20: terminal-corner identities checked (REMDESC overlap flagged); arm carrier parity trap (per-a fibres even ⇒ only a=1
+  counts); identification of reduced real triples + (S,T) with the h⁺(p) dihedral structure, principal orbit = only odd orbit
+  (`redtrip.py`: #orbits=(h⁺+1)/2 at 229/401/577; principal size 3 at 8761); prior art Z52D_PELLCYCLE §1, Prop 2.4, §3.5.
+  Theorem 4 hand-checked (minor gap: negative leading-coefficient subcases); `near.py` (6474 arms, 0 violations at
+  p=4X²+1, X≤150) and `sharp.py` (sharp families, mod-3 irreducibility, 14401) independent.
