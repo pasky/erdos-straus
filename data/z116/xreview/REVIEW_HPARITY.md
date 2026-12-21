@@ -12,6 +12,7 @@ Status: IN PROGRESS.
 | 4890d5ee0f00b71a0ec89d3c41587e0e55d13886 | §3 Thm 3: canonical 4-term 2-flip component at large p=8m+1 has ≥20 nodes, =20 ⇔ 2m+1,4m+1,6m+1 prime, then barren (SymPy closure + Bézout/15-trick); infinitude CONDITIONAL on Dickson | ACCEPT-WITH-FIXES (BARRIER-SCOPED; proof hand-checked; reviewer numerics: ⇔ holds for all primes p≡1 (8) <10⁶, barren for all 673 quartet primes ≤4·10⁷; threshold ineffective) |
 | dcd98d5d5b26b8da92c20f3f07accaa72924ac67 | §3 threshold removal (explicit Cauchy-type bounds, quartet sieve to m≤1.4·10⁶, finite substitution) | ACCEPT-WITH-FIXES (implicit numerical gcd(c(m),α(m))=1 needed for the lift congruence; closed by reviewer resultant check: primes ≤47 only) |
 | a9dca05d647e146c2ca9c9f8ffa648519afa9580 | §3 R11 fixes: numerical gcd via resultants, labels | ACCEPT (Theorem 3 PROVED computer-assisted, one SymPy engine + reviewer BFS corroboration) |
+| a0db00dcd26be60d30cd909c6580093acdcb53a2 | §4 odd 𝒳=P¹(F_p)/(z~q/z) + run pairing F,J on negative inverse pairs; support needs a mark on the [q],[−q] cycles; fails at 380881; 12721 exact j/b labels leave a 6-node unmarked component | ACCEPT (METHOD-CX; independently reproduced: 380881, 12721 6-node, 73 repair) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -39,3 +40,4 @@ Status: IN PROGRESS.
   own census: J never fixes a cycle (no odd carrier), the least-NR cycle pair is giant (≈92–93% of classes at 28921/51913),
   so panel "hits" are abundance; independent confirmation of the author's falsifier p=380881 (q-pair 27+27, 0 of 98 mark
   classes; `qcyc.py` from own ES enumeration).
+* R15 (pin a0db00dcd): replay identical; §4 hand-checked; own slot+j/b union-find reproduces the 12721 6-node component.
