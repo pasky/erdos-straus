@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied), `8c997e80c` (ACCEPT), `d6bc6ad77` (ACCEPT), `23f889f08` (ACCEPT).
+Status: **FINAL** — author `.done` at `833afe70ac85d040920da5fd2c674b9dd4088f3b`; overall verdict **ACCEPT**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT), `2e8530b99` (ACCEPT), `56aa3f322` (ACCEPT), `ba2dc7276` (ACCEPT), `48417ee10` (ACCEPT), `ceb845cc9` (ACCEPT), `2e83a63ab` (ACCEPT), `5288672fe` (ACCEPT), `d3d9adb9c` (ACCEPT), `564a290eb` (ACCEPT, polish), `6fb41eb44` (ACCEPT; nit applied), `8c997e80c` (ACCEPT), `d6bc6ad77` (ACCEPT), `23f889f08` (ACCEPT), `833afe70a` (final, §0 wording only; ACCEPT).
 
 ## S. Running summary (kept current)
 
@@ -47,6 +47,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 17:34 | `8c997e80c21e8ab586c9f7bb0b4f10e0c8fc90a6` §23 (final push) | full except §23.2 SNC case list (structural) (§20 below) | **ACCEPT** |
 | 17:37 | `d6bc6ad77` §23.5 implicit recipes | structural (§20 below) | **ACCEPT** |
 | 17:40 | `23f889f08` puncture fix, constant-fibre control | full + replay | **ACCEPT** |
+| 17:45 | `833afe70ac85d040920da5fd2c674b9dd4088f3b` (final; §0 Review/reading-guide wording) | diff; `git diff --check 99d80fbd4..` clean; 5 files (note + 4 scripts) | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -488,9 +489,9 @@ full-radical argument forcing m=1; dependent case: `N(T)|L` ⇒ linear). Verdict
 W-pole, by integrality) and adds the control `a=A⁴, b=B⁴, k=X²+1, W=4` with `Δ=16X²` a square (replayed exactly),
 showing the nontriviality of F along the f-line is needed.
 
-## 21. Final verdict (pending the author's `.done`)
+## 21. Final verdict
 
-**Overall verdict on `notes/z116/VOJTAINV.md` at `23f889f08`: ACCEPT.** All 21 review rounds closed (R1, R2, R4, R7
+**Overall verdict on `notes/z116/VOJTAINV.md` at final `833afe70ac85d040920da5fd2c674b9dd4088f3b`: ACCEPT.** All 21 review rounds closed (R1, R2, R4, R7
 ACCEPT-WITH-FIXES, every fix verified in a later pin; the rest ACCEPT). No ES claim, no CLAIMED file, no master-file
 edits, no F1–F4 violation. Two genuine errors were found and fixed (FIX-1 the `q|D` case in §1.2; FIX-11 a wrong
 discriminant in §8 whose conclusion survived). Parts checked only structurally (recorded in the author's §0): the
