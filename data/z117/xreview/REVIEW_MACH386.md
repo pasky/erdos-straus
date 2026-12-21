@@ -15,6 +15,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `16af69462` | §§0–9 (+ §2 rate, BSD extraction audit and (5), T/A audit and translation pairs, replay script) | ACCEPT-WITH-SCOPE (fixes A–C below) |
 | `ceb1ec384` | §0 outcomes, §8 comparison, joint-menu toggles (CONDITIONAL on Dickson) | ACCEPT-WITH-SCOPE (A–C applied) |
 | `242d3077b` | §7 forced common zeros of the `st:15.8` forms; multiplicity bound (6) | ACCEPT |
+| `2d9baf906` | §9 Tate/Witt completeness check, (7), Witt index moment (8)–(9), rank test (10) | ACCEPT (citation fixes G1–G2) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -160,12 +161,31 @@ h = 8 at 131, 241 → none.
   log N/log Y < γ/b − 4/b² − ε and the GRH partial-summation step are correct. Scope (section-zero condition only) is honest.
 * Correction to my R7 note: the author's slope tMA/((t+1)A_it) in the Dickson step is right.
 
+## Pin 2d9baf906 — Tate classes plus Witt jets
+
+* Source checks: C:158–196 (main theorem: smooth proper over finitely generated fields of characteristic p, ℓ ≠ p; integral
+  coefficients only over finite fields) against the Lean `TateDivisorsSurface.lean` scope (projective, dimension ≤ 2, finite
+  field); C:1723ff (`thm:supply` assumes the cycle map is **not** surjective); C:724–800 (rank fractions, simultaneous
+  approximation with η_t ≤ t^{−10}). The note's TeX/Lean split is right.
+* (7) and the fibre statements: correct (u+B ≤ 2uBC; the integer lies strictly between 0 and 2p and is ≡ 0 mod p).
+* **(8) Witt index moment, PROVED (elementary) — ACCEPT.** Re-derived: triangular isobaric translation; D_{ij}^p = D_{i,j+1} from
+  (T_t−1)^p = T_t^p−1 and p·V^j[t] = V^{j+1}[t^p]; a nonzero base-tangent derivative exists for irreducible f; the common shift
+  Y ↦ Y+P preserves the leading coefficient and the resultant; the Sylvester column bound Σ_i(a′−iW)₊ ≥ a′²/(4W) for
+  a′ ≤ 2nW; the norm bookkeeping 1+12+2√72 ≤ 36. The base case is the multiplicity Schwartz–Zippel lemma of
+  Dvir–Kopparty–Saraf–Sudan.
+* **(10) rank test, PROVED — ACCEPT.** Re-derived: column combinations give det index ≥ δkρD. The Witt vectors whose slot i has
+  Δ-order ≥ p^i form an ideal (isobaric addition, bihomogeneous multiplication), which carries the index through B = (p+u)/Q.
+  Also checked: N = Q−[q] has N^s = 0, the inverse formula, the weight bound (2s+1)kD, and (8) with b = 2, R = 4^{s−1}.
+* Fixes. G1: name the DKSS lemma for the base case, and add a no-priority sentence for (8). G2: say that the ideal property
+  above, not merely "each term contains an increment", gives slot-i order ≥ p^i. Triage: the hybrid test is METHOD-CX; (8)
+  is a clean lemma.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
