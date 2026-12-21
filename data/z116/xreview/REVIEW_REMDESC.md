@@ -12,6 +12,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `191c5aa2ef83203db4160abf1c76024bb2ee93c9` | §§0–2 gate, census | ACCEPT-WITH-FIXES (wording) |
 | `ccc98f9367a6d3011934dba7fe597cb0d5465775` | §§3–4 slope transfer | §3 ACCEPT; §4 ACCEPT-WITH-FIXES (triage/scope) |
 | `9cfc502a37243dce38e9156ef44bfb27e1d76ab8` | §§5–6 signed slopes; R2 fixes | R2 fixes verified; §5 ACCEPT; §6 ACCEPT-WITH-FIXES (§0 label inputs, count wording) |
+| `4220e40de693f353d74c785a3f078fa46f0c1669` + `c6d26d5074d746426ab283c5e5a93446a5334d82` | §§7–9 quadratic slopes; R3 fixes | R3 fixes verified; §7 ACCEPT-WITH-FIXES (sketch level); §8 ACCEPT-WITH-FIXES (citations); §9 ACCEPT |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -58,6 +59,21 @@ chain violation. §6 is z79 WILD_ES §8's no-Gallagher seven-period gap (κ<1/4,
 the §0 label to list those internal unrefereed inputs and an explicit count (not existence) of fibre primes. Same
 significance objection as §4: the barred class (bounded-height Möbius maps on the slope) is not the action of any
 proposed move. METHOD-CX, not BARRIER-BROAD.
+
+## 3b. §§7–9 quadratic slope targets (pins 4220e40de, c6d26d507)
+
+Checked with sympy: the pullback of `pm−F(k,l)` is `Q²(pn−F(u,v))`, and the matrix of the nine target monomials
+(excluding pm) in the source basis (excluding pn) modulo `pn=F(u,v)` has determinant exactly `Q¹⁸`; the boundary
+parametrization `[s³r:s²r²:sr³:F(s²,r²)]`; the single-root plane identity `a(k+2ρp+ρ²l)²+(b−2aρ²)B₀` and
+`kZ=(k+ρp)²+ρ²D`. Numerically: `σ(y)−18y−8min(y,1−y)` has minimum 0.5 (at y=1/2) on [1/3,1]; the y>.99 plane margin is
+≈0.98. Reductions (5), the no-rational-line argument and octic extreme coefficients checked by hand. Not certified line
+by line: the Bertini/discriminant step for the singular-quartic pencil (fix requested: state the discriminant is a
+nonzero bounded-degree polynomial) and the uniform genus-one count of §8 (rel. Mestre under elliptic RH, weak BSD for
+rank, Hindry–Silverman with abc-bounded Szpiro ratio, Mazur; Lean-checked abc/BSD/RH unrefereed). Reviewer EVIDENCE:
+the fraction of primes p≡1 (8) with a mark whose slope is a root of an irreducible quadratic of height ≤3 decays as the
+random model predicts (69%, 22%, 9% near 3·10³, 2.5·10⁴, 10⁵). Verdict: §7 ACCEPT-WITH-FIXES at sketch level;
+§9 ACCEPT. Triage: one merged FRONTIER §6 line for §§3–9 ("slope tracking mod p cannot shortcut B2"); the barred
+classes contain no §1 or CRTWIND move.
 
 ## 4. Watch items status
 
