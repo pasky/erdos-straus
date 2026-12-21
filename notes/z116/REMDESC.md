@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2); CONDITIONAL on Schinzel H (§14: even adding divisor cuts on levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks)
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level.
-Triage: METHOD-CX (§§2,4,6,10–13; infinite family §§11–13), BARRIER-SCOPED (§§7–9).
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. §14 review pending.
+Triage: METHOD-CX (§§2,4,6,10–14; infinite families §§11–14), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -569,3 +569,78 @@ $$
 The reduced denominator of $(n-e)/n$ is 4 by oddness of $k$ and $q$ prime. Its numerator is 1 or 3. Thus $16 k e^2/(qn^2)=9$, whereas $0<16j^2/(qn)\le16n/q=o(1)$ since $n\le4e$ by the same fractions. This contradicts integrality of $h_0^2$, completing the proof. ∎
 
 **Scope.** The forced prime $Q$ gives ES but does not permit a level-sharing walk under this bound. This rules out even a fixed amount of temporary overspending in §1 (and the indicated growing amount), not a rank charging only the row minimum while allowing arbitrary other lifts to define incidence. Neither this nor §10 tests unrestricted changes of all levels.
+
+## 14. Even cuts on the lift coordinates (CONDITIONAL on Schinzel H)
+
+**Theorem.** Assume Schinzel's hypothesis H for finite lists of polynomials of degree at most three. For infinitely many ES-soluble primes $p\in\mathfrak M$ with canonical $q=227$, the directed nonincreasing search of §10 has an exact singleton sink, **even** if any divisor of $u,v,j$ can also be the shared level (on the target side, in any of the three roles). The only state reached has $e=1$. No claim for chaining two cuts without an intermediate state, taking a product from several budgets, charging only the chamber minimum, or unrestricted loans. In particular §§13 and 14 concern **different** primes and graphs.
+
+The reason for including the three extra sources is that just these cuts escape the two §10 examples. For the new construction take
+$$
+ q=227,\quad A=(q+1)/4=57,\quad r=34=(3q-1)/20,\quad v_0=(p-3q)/(4r).
+$$
+Prescribe $p$ close to 1 at finitely many primes, *except* close to 4 at 5 and 37, and close to $q-4r^2$ at $q$. Thus $p\equiv143\pmod q$, a nonsquare, and we take square digits at every prime below $q$, with $p\equiv1$ to high precision at 2. In particular $p$ is hard, $v_0$ is integral and $q\mid r+v_0$. Our state is II at $(t,G,u,v,e)=(q,1,r,v_0,1)$, with
+$$
+ z=L_r=(p+4r^2)/q,\qquad W=L_{v_0}=\frac{(p-3q)^2+4r^2p}{4r^2q},\qquad j_0=(z-3)/(4r).
+$$
+We show it is the only contact at cost 0 or 1 at **any** permitted cut, including $q$. This also proves the launch condition. The exceptions at 5 and 37 matter: with the digit 1 at both, $4625=5^3\cdot37$ divides $z$ and the label $z/4625$ permits the II state $t=4625q,u=r,G=e=1$.
+
+### 14.1. The finite polynomial list
+
+For a nonconstant rational polynomial $Y$ below we ask that $Y(p)$ equal a fixed part times a single large prime (its **private prime**). Its fixed part $D(Y)$ uses the valuations at 5 and 37 of $Y(4)$, the valuation at $q$ of $Y(q-4r^2)$, and at every other prime those of $Y(1)$. Here all these evaluations used are nonzero and the indicated valuations are nonnegative; all $q$-valuations are zero. Constants use their ordinary factorization. The lists below and the small arithmetic tests in §§14.2–3 are checked by `scripts/z116_remdesc_private.py` (`private.txt`, exact SymPy integer arithmetic and irreducibility over $\mathbb Q$).
+
+1. Include $p$. For $T=q,z,W$, use $T,(T+1)/4,(p+T)/4,(pT+1)/4$; also use $r,v_0,j_0$. Include all the nonconstant polynomials. Their fixed parts in these four groups, with constants in parentheses, are
+$$
+ (227),(57),57,57;\quad 1,6065,1213,1213;\quad 2525,82,82,82;\quad (34),1,29.
+$$
+Thus the entire cut list consists of the constants $3,19,q$ and $S=Y/d$ for each nonconstant cut source $Y$ in this step and $d\mid D(Y)$ such that $Y(1)/d\equiv3\pmod4$ in the 2-adic sense. Indeed a divisor using the private prime omits exactly such a fixed factor $d$. There are 14 affine, 12 quadratic and two cubic labels. Discard the cubic ones by §2's $2p^2$ bound for actual levels.
+2. For every remaining $S$, including the three constants, include $(p+S)/4$ and $(pS+1)/4$. For each affine $S$ also include $(S+1)/4$.
+3. For each $g\mid A$ include $(p+q)/(4g)-qe$, $e=0,1$; the fixed parts for $g=1,3,19,57$ respectively are $(57,34),(19,208),(3,224),(1,5650)$ in this order of costs.
+
+**Realization.** There are 80 distinct polynomials up to scalar, total degree 132; each has positive leading coefficient and is irreducible. At $q$ the digit used above works for every polynomial (the script reports $\lambda=1$ for $p\to q\lambda-4r^2$). At the other primes integrality also follows directly from the source divisions, then $d\mid D(Y)$ and the cut's mod-4 test. Take a finite set of primes containing every prime through 227, every prime of every fixed part, and all primes of denominators and nonzero leading coefficients. Require $p$ close enough to the indicated digits to realize the valuations, the cut residues mod 4 and all finite congruences used below. On this progression each $Y(p)/D(Y)$ is an integral polynomial in the progression variable and is a unit at every selected prime (increase the modulus as needed). For explicit solubility choose a fixed $L>0$ with $-4L^2$ not a root of any listed polynomial. At a fresh sufficiently large prime $R\equiv-1\pmod{4L}$ by Dirichlet, require $p\equiv-4L^2\pmod R$, avoiding every listed zero. Off the chosen primes all polynomials retain degree and the sum of degrees is less than the prime, so there is no fixed prime divisor of their product. Proportional entries after dividing out the fixed parts coincide, since the finite set includes every prime of their leading coefficients. Now apply H once, after removing duplicates. This gives arbitrarily large prime inputs as required. They have a genuine II mark with $t=(p+4L^2)/R,G=1,u=L,j=(R+1)/(4L),v=jt-u$ by substitution. The construction uses H for private primes, **not** to conjecture a lack of ES solutions.
+
+### 14.2. Small levels and Type I
+
+At $S=3,19$ both moving budgets of step 2 have fixed parts dividing $(S+1)/4$. At $S=q$ both have fixed part $A$. At **every** tested label any constant $G$ dividing one of the step 2 fixed parts is a residue at $p$ by reciprocity and the prescribed square digits (the fixed parts avoid $q$). This rules it out in Type I. In a primary I contact with $G$ carrying the private prime, $uv+Se$ is bounded, impossible for growing $S$ since $uv\ge S-1$, and likewise at each of the constants since $(S+1)/4<S-1$. The same size exclusion works for primary II at the constants if $G$ carries the private prime.
+
+At $S=3,19$ a primary or secondary II contact still needs $Gu^2\equiv-1/4\pmod S$ with $G\mid(S+1)/4$, since $p\equiv1\pmod S$. Impossible: both are primes $3\bmod4$ and the possible factors 1 and (at 19) 5 are squares. At secondary I, put $C=(p+S)/(4G)=uj+e$. This divides $(S+1)/4$ since $G$ must carry the private prime; then $1+4Gu^2\equiv0\pmod S$ implies $u^2\equiv-C\pmod S$, equally impossible.
+
+At $q$, primary II requires $G=g\mid A$ and one factor $u$ of $uv$ dividing the fixed part in step 3. It needs $g u^2\equiv r^2\pmod q$. At secondary II test this same condition with $u\mid A/g-e$ positive. For secondary I write $G=g$ times the private prime of $(p+q)/4$, so $u\mid A/g-e$ and $4r^2u^2\equiv A/g\pmod q$. Exact enumeration (`q_contacts`) leaves just primary II with $g=1,u=r,e=1$.
+
+At growing $S$ the remaining I case is secondary, with $G$ carrying the private prime. Thus $C=uj+e=(p+S)/(4G)$ and $u,j$ are bounded, as is $t$ by
+$$
+ S t C=C+(p+S)u^2.
+$$
+Here and below when arguing against infinitely many contacts, pass to a subsequence fixing bounded data. The equation is therefore a polynomial identity, impossible at quadratic $S$ by the uncancelled linear term. Write each affine $S=(ap+b)/d$ with $a,d>0$, $(a,b)=1$, $a$ odd. Then $t=(a+d)/b$ and $b u^2=a C$. At $e=0$ this gives $u=a m,j=b m$ and $a\mid dp+b$ by $4G C=p+S$. At $e=1$, $(u,C)=1$ gives $a=u^2,b=ju+1$. The affine list has no such entries with integral positive $t$ (`affine` in the replay).
+
+### 14.3. Type II at the large labels
+
+For quadratic $S=(p^2+b p+c)/d$, only a secondary contact on the larger arm is possible. As in §12, on the smaller arm $u$ one has $G u^2 t\ll p^2/S$, bounded. With $h=4Ge-1$ the necessary identity is
+$$
+ 4Gu^2t S=(p-ht)^2+4Gu^2p.
+$$
+Hence $(ht)^2=c$, $4Gu^2=b+2ht$ and $d=4Gu^2t$. Checking both signs and the squarefree and parity conditions (`quadratic`) gives only $W$, with $t=q,G=1,u=r,h=3$, i.e. the launch.
+
+At affine $S=(ap+b)/d$, a primary contact requires $Gu$ bounded on the smaller arm and $S\mid4Ga u^2-b$. Thus $a=1,b=4Gu^2$, which occurs only at $S=z$, $u=r,G=1$ by squarefreeness. It would require $L_u=q\equiv-1$ or $3\pmod{4r}$, false.
+
+At a secondary contact use the arm $u$ bearing $S$ (either size). Again let $h=4Ge-1$. We have
+$$
+ S=4Gju+h,\qquad S t=p+4Gu^2.
+$$
+If $G$ carries the private prime of $(S+1)/4$, $C=ju+e,u,j,t$ are bounded. This time $S t C=p C+(S+1)u^2$, giving $t=(b+d)/a$, $a u^2=b C$. At $e=1$ this gives $b=u^2,a=ju+1$; at zero we have $a u=b j$.
+
+It remains to consider **fixed** $G$. Set
+$$
+ m=(4Ga u^2-b)/S,\qquad n=(4Gb j^2-a h^2)/S.
+$$
+Both are integral, the second by multiplying the numerator of the first by $4G j^2$ modulo $S$. Bounded $u$ gives $m=0$ and again only $S=z,u=r,G=1$, now $t=q$, already checked. Bounded $j$ would give $n=0$, impossible by oddness of $ah$. If both grow, $m,n=o(S)$ and multiplication gives
+$$
+ S(ab-m n)=2ab h+b n+a h^2 m.
+$$
+Thus $mn=ab$ and $mh=-b$ exactly. Also $a u=m j$. For $b>0$ this requires $h=-1$ and $a u=b j$. In **either** proportional case ($G$ fixed or not) we therefore have $e=0,u=b l,j=a l$, so $t=(b+d)/a$ and $b\mid a p+d$ by $S+1=4G a b l^2$. The replay checks that for $b>0$ neither this pair of conditions nor the preceding $e=1$ test at integral $t$ can occur. These finite divisibility checks use only the assigned digits; `residue` evaluates $p$ modulo $a$ or $b$ as needed.
+
+The sole negative intercept is $S=v_0$, $a=1,b=-681,d=136$. It cannot occur in the bounded-$C$ case, and the last identity $m h=681$ with $m>0$ requires $h=3$ or 227, hence $G=1$ or 57. But $S-h=4G m j^2$ then has even 2-adic valuation while $v_0\equiv-5\pmod{16}$ and $h\equiv3\pmod{16}$. This finishes the exclusion. ∎
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_private.py | diff -u data/z116/remdesc/private.txt -
+```
