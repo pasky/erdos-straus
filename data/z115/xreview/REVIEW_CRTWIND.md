@@ -12,6 +12,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | 447ac32f45dd8f7e21da1fcd4b8b0ad8374dc0e8, d10660927598512f4d52d2bc973e2eed534ded45 | §9 Theorem 8 (two 5-rotations: 41q² ≤ 9p for p≡1 (8), ±1 (5); cap 4e*+3 ≤ 3√(p/41), p≥41), Gaussian valuation budget; §7 explicit L-swap matrix, Rédei/item-9 prior art | ACCEPT (RECORD-secondary; LIT priority check owed before STATUS §1B) |
 | 693a2507f0d62ec958c7b75941c9ab5e76012a43 | §10 Hecke-5 + G=1 transposition repair; Prop 9 (odd component ⊇ attachments of coset Q⟨Q²,F⟩; II₁ suffices when that is the whole genus); direct test (4) misses 3361, 229681, 270001, 610681, 684961 ≤10⁶; χ-matched calibration shows no advantage | ACCEPT (EVIDENCE/NULL; replay needs data/z58/screens in cwd) |
 | 64c39317e06cea9ac93abfd9e0338cbcc6fd311d | §11 Theorem 10: constructive descent inside each negative ⟨L,F⟩-packet to a token with t ≤ 3√(p/41), d>s, O(log p) stages × O(log p) rotations; least odd norm of every packet ≤ 3√(p/41); minima barren at 3361, 28921, 58321 | ACCEPT (NULL; contraction inequality hand-checked; orbit bound independently checked, `orbit5.py`) |
+| 71b68b0d77fe93039ef6ef79f36c59a0c06fe998 | §12 Prop 11 (four doubly short z114 §9.1 lifts per negative token); one-step all-sign Type I/II contact test; METHOD-CX at 13148689 (46 QB tokens, 1394 I + 95 II flags unmarked) while the full §10 graph reaches a mark via label 10123 | ACCEPT (Prop 11 hand-checked; 13148689 coset barrenness and the 10123 path independently verified) |
 
 ## 1. Prior-art screens applied (reviewer)
 * z114 `notes/z114/WINDMILL.md` §9 (Prop 7, Thm 8 convex escape, Cor 9, Thm 10 forest, §9.4 CRT windmills) and its review.
@@ -62,6 +63,10 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   S₁ zeros ≤10⁸ except 3361. ACCEPT.
 * R16 (01:35 UTC): orbit-local bound 41m² ≤ 9p checked with own Gauss composition on all 268 primes p≡1 (8), ±1 (5) < 2·10⁴.
 * R17 (01:45 UTC): pin 64c39317e audit — six replays identical; Theorem 10 contraction f(M)=37M/78+3p/(26M) hand-checked. ACCEPT.
+* R18 (01:55 UTC): 13148689 — own class-group code: h(−4p)=1288, ⟨Q²,F⟩ of order 92, 46 of 322 negative tokens in QB, no
+  direct Type II hit in QB, 17 outside (`qb.py`).
+* R19 (01:57 UTC): pin 71b68b0d7 audit — seven replays identical; Prop 11 hand-checked; 10123 collision path and final
+  solution verified exactly. ACCEPT.
 
 ## 3. Independent reviewer replays (all in `.pi/side-agents/campaign-z115/RCRTWIND-scratch/`, reviewer code)
 | script | what it checks | result |
@@ -75,4 +80,5 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | `U.py`, `hcheck.py` | Theorem 6: #U = h(−4p)/2−1, unique Pell point; U at odd squares | 796 primes < 3·10⁴; one fixed point < 2·10⁴; #U odd at many squares (F1) |
 | `qbound.c`, `q5.c`, `q41.c`, `rot5.py` | Lemma 4 and Theorem 8 bounds; rotation invariants | 0 violations ≤10⁸; per-step invariants on 2212 primes |
 | `orbit5.py` | orbit-local 41m² ≤ 9p via own class-group composition | 268 primes < 2·10⁴, 0 violations |
+| `qb.py` | coset Q⟨Q²,F⟩ membership and direct hits at 13148689 | 46/322 in QB, 0 hits in QB, 17 outside |
 | `crit.c`/`crit2.c`, `crit5.py` | superset of the §10 label criterion | misses only 193, 3361, 12433, 73417, 549553 among p≡1 (24) ≤3·10⁷ |
