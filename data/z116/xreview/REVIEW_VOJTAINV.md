@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES).
 
 ## 0. Coverage log
 
@@ -15,6 +15,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 13:36 | `04c3c44f8` §§7–8 (quadratic-conjugate test, balanced no-go) | full (§5 below) + sympy check | **ACCEPT-WITH-FIXES** (FIX-11 discriminant slip) |
 | 14:01 | `ce3d00ac408277203cfb9b571d1da4b12185ec43` §§9–10 + R4 fixes | full (§6 below) + two replays | **ACCEPT** |
 | 14:30 | `d9964fd0b3e5c202fce3053a0573bcb7e129fae3` §11 | full (§7 below) + F2 probe | **ACCEPT** (clarifications C1, C2) |
+| 14:45 | `c3a2c610513ecb0f1daed964928ea6a848006203` §12 | full (§8 below) | **ACCEPT-WITH-FIXES** (FIX-13 expand §12.3 dependence step) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -227,3 +228,27 @@ denominator at (8,131), (8,241) (e.g. g=5 leaves a fixed 5), whereas at the solu
 specializes to `4/p=4/(p+1)+4/(p(p+1))`. The theorem survives this direct attack precisely through its hypotheses.
 
 Verdict ACCEPT. Triage METHOD/sufficient criterion; no STATUS delta; no supply.
+
+## 8. Pin `c3a2c6105` — §12 two independent low-radical axes; multiplier size; any power rate
+
+Claims (rel. (V)): §12.1 with `Q=1+t`, t p-heavy (19), `D|Q^m`, a p-unit "second axis" w of height `≍H` and subpower
+radical algebraic over (t,z) cannot have infinitely many (t,w,z) on a fixed locus of dimension ≤2; §12.2 in both pure
+charts with `P=pQ^m`, `log rad k=o(H)` forces `log k=o(H)` (even at soluble p); §12.3 with an extra phase on `ord_p t`,
+low-radical k and **any** fixed power rate `R→ρ` give E(h,p).
+
+Hand verification of §12.1: monomial heights; reduction to a surface dominating the axis plane; Obs. 1 (relative
+log-degree argument as GEOM §4); Obs. 2 (`h⁰(n(K+B))=1` from Obs. 1 and (V), stable under base change); vanishing of
+regular 1-forms via `h⁰(K+B)=1` and residues; connectedness of B by Hodge index; `H¹(K+B)=0`; (20) via the residue
+sequence; horizontal ramification contained in `div Ω`; RH; exclusion of horizontal poles (point-ideal heights at non-
+corner points of `t=−1`) and of a pole over `w=0` (proximity `log|num w|` against Q-only pole contacts); positivity of
+polynomials ⇒ constancy. §12.2: reciprocal triples, exceptional over `(0,−1)` of height `≥log k`, count bookkeeping,
+absorption over `t=−1`. §12.3: Newton-polygon irreducibility of `N(cT^d)` using the phase `d|ord_p c`, `R=γT^bN^e`,
+`b=e=0`, Liouville, payment at p. No error found.
+
+FIX-13: the step "R independent of t over the small base ⇒ contradiction" in §12.3 — the crux of the any-power-rate
+claim — is a sketch; the log form, the absence of poles over `N=0` (`dN∧dN=0` with `∂N/∂t` a unit), the one-component
+centre `{t=∞,R=ρ}` and the vertical o(H) cost should be written out. Also label §12.2 honestly as an abc-type Diophantine
+statement rel. (V), independent of ES.
+
+F2: h-blind, no supply claimed; consistent at 8/131. Triage: §12.1–12.2 BARRIER-SCOPED (rules out a large powerful
+multiplier route even at soluble primes), §12.3 METHOD. No STATUS delta.
