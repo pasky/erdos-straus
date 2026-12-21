@@ -46,6 +46,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #12 00:50 — gap list (a)–(d) for the p^{1/5} sketch; author answered in pin 280eaeb41.
 * #13 00:55 — §8 read line by line; ACCEPT-WITH-FIXES (RECORD-on-relaxation needs 'cross-review owed'; ineffective; exponent 1−δ remark).
 * #14 01:03 — retracted my own p^ε suggestion (pressure argument wrong); author confirms sup-derivative sum ≤ζ(2)²/4<1.
+* #16 01:27 — engine: unbased min cyclic switches 4 at 13,17,29; 8 at 25,49; 4545 has 4-switch unbased circuits (based min 8).
 * #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
@@ -108,5 +109,6 @@ ERH clause rel. Lean-checked Dedekind ERH (`notes/z99/LIT_UPDATE.md` §1). ACCEP
 | col₁ winding = 2πν | `colwind.py` | p=17: 3/3 four-switch, 1997/1997 eight-switch returns |
 | §6 packets, rigidity, Y-move | `unbased.py`, `rigid.py`, `rigid2.py`, `ymove.py` | 0 prime violations <800; 4545: 8 classes, unique, r>1 |
 | §7 claims 1–2, 1209542881 | `trace.py`, inline | 0 violations at 80 primes <1000; example exact |
+| unbased ν=1 in Z (cyclic 0-1 BFS) | `unbased_engine.py`, `u4545.py` | 4 at 13,17,29; 8 at 25,49; 4 at 4545 on §6 packet geodesics |
 | §9 CFT dichotomy | `cft.py` | 4517 present pairs: no C; 547 small-N pairs with C are absent |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
