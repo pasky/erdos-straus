@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§14: even adding divisor cuts on levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks; no unconditional infinitude or numerical instance of the $q=227$ template)
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§§14–15: even choosing *any divisor of the pooled product* of the levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks; no unconditional infinitude or numerical instance of the $q=227$ templates)
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. §14.4 review pending.
-Triage: METHOD-CX (§§2,4,6,10–14; infinite families §§11–14), BARRIER-SCOPED (§§7–9).
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. §15 review pending.
+Triage: METHOD-CX (§§2,4,6,10–15; infinite families §§11–15), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -647,7 +647,7 @@ timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_private.
 
 ### 14.4. Unconditional examples, and the pooled escape
 
-**CERTIFIED (two same-lane checks: §1's Python `contact` plus the separate integer verifier below).** Both primes are $169\bmod840$. At all divisors $3\bmod4$ through $2p^2$ of the 15 integers in §14.1 step 1 (including $u,v,j$), in all roles and at both $e=0,1$, the **only** contact is the source itself. Both sources are II with $G=e=1$. In particular these are singleton sinks of the enlarged graph; no minimality claim.
+**CERTIFIED (two same-lane checks: §1's Python `contact` plus the separate integer verifier below; RREMDESC independent engine reproduces both singleton closures and label counts and checks both marks).** Both primes are $169\bmod840$. At all divisors $3\bmod4$ through $2p^2$ of the 15 integers in §14.1 step 1 (including $u,v,j$), in all roles and at both $e=0,1$, the **only** contact is the source itself. Both sources are II with $G=e=1$. In particular these are singleton sinks of the enlarged graph; no minimality claim.
 
 |$p$|$(q,u,v)$|distinct cuts|mark using a pooled label (I, listing $t,G,u,v$)|
 |---|---|---:|---|
@@ -659,4 +659,73 @@ timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_private.
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 90 uv run --offline --no-project python -B scripts/z116_remdesc_singletons.py | diff -u data/z116/remdesc/singletons.txt -
+```
+
+## 15. Pooling does not suffice either (CONDITIONAL on Schinzel H)
+
+**Theorem.** Under the same hypothesis H as §14, there are infinitely many soluble hard primes with the §14 launch for which the **entire product**
+$$
+ \mathcal B=u v j\prod_{T\in\{t,L_u,L_v\}} T\,\frac{T+1}4\,\frac{T+p}4\,\frac{pT+1}4
+$$
+has no divisor that is a level of **any other** state of cost 0 or 1. Thus even when a step from any state may take any divisor of its $\mathcal B$ to a target level in any role, at the same or lower cost, the launch stays a singleton. This attacks precisely the pooled escape in §14.4, not a rank allowing loans, arbitrary powers of the factors or the use of donors from unrelated chambers. The theorem concerns the pooled **source**, not the symmetric graph in which two huge product lists only need a common factor. No finite example for this strengthening is claimed.
+
+### 15.1. Polynomial menus with a last shift
+
+Use the §14 digits but change 181 to the digit 4 as at 5 and 37. This does not change $D(Y)$ for any of the 15 source integers. It kills a neutral pooled step at $t'=227\cdot101$ ($101\mid W$): on the old digits the smaller arm $3439=19\cdot181=(3t'-1)/20$ gives a state, since $p\equiv1\pmod{4\cdot3439}$ and $p+4\cdot3439^2\equiv0\pmod{t'}$. It is not enough just to reuse the single-cut exclusion.
+
+Multiplying the fixed parts of §14.1 step 1 gives
+$$
+ N=2^4\,3^3\,5^3\,17\,19^3\,29\,41^3\,101\,227\,1213^3.
+$$
+On imposing the source private primes, every possible cut label is $S=H F(p)$ where $H$ is an odd divisor of $N$ and $F$ is 1, an individual private polynomial $Y/D(Y)$, or a product of two from distinct entries. Retain only $S\equiv3\pmod4$, calculated at the 2-adic digit 1, and degree at most two with quadratic leading coefficient at most 2 by §2. There are 8192 constant, 57344 affine and 19761 quadratic candidates before any further tests. Here $H$ denotes only a multiplier, not the conjecture. The finite computations are in `scripts/z116_remdesc_pool.py`, output `pool.txt`.
+
+We detail the use of the conjecture, since simply presupposing a polynomial description of new divisors would not be justified. At 5, 37, 181 and $q$ take unit digits arbitrarily close to the given integers but transcendental over $\mathbb Q$. Keep 1 off these four places for now. This preserves all finitely many nonzero valuations and residues used for the launch and the constant tests below. For any rational polynomial $Y$ with $Y(1)\ne0$ this defines a positive rational fixed part by the product of prime powers of its local valuations, with finite support. It is an integer for integer budgets here; rational factors of a budget need not be integral separately.
+
+* For constant and affine $S$ take the three budgets $(p+S)/4,(p S+1)/4,(1+S)/4$. Use the rule on all irreducible factors over $\mathbb Q$, with positive leading coefficients, ignoring constant factors. None has a zero at 1, since $S(1)\ne-1$ (checked). For quadratic $S$ of leading coefficient $\alpha$, instead include $(p+k)/4$ for every $k\equiv3\pmod4$ through $2/\alpha$. This too is a **finite** list. Include also $p$ and the original source entries, as in §14.
+* When each factor divided by its fixed part takes a prime value, **all** divisors $G$ of any such budget $B$ come from a fixed finite set of rational polynomials: a divisor of its fixed part times a subproduct of its private factors, with multiplicities. This follows by multiplication of the local parts, with no coprimality assumption between different budgets. For each of these $G$ take the nonzero shifted polynomials $B/G-eS$ for primary contacts, $B/G-e$ for secondary contacts, $e=0,1$. For $(p+k)/4$ use the secondary rule. Discard nonpositive eventual products. Use the private-prime requirement on the irreducible factors of these polynomials too.
+* This is the **last** round. A new irreducible with a zero at 1 is just $p-1$ up to scalar. Take a finite set of primes as in §14.1 for the entire inventory, including all primes through the degree sum, all supports for the other irreducibles, and the primes of every rational constant used in the factorizations. At these places freeze sufficiently many digits, using sufficiently high **finite exact** valuations of $p-1$ where the tentative digit had been 1. Now divide $p-1$ by just its frozen prime powers and ask that the remaining factor be prime if this polynomial occurs. No choice or further shift depending on its divisors is required. The same integrality, unit and degree argument as in §14.1 applies to the whole list after substitution on the progression. One can choose the fresh $L,R$ of §14.1 after forming this list, avoiding the root of $p-1$ also. Degree never exceeds three. Apply H once.
+
+Consequently at affine contacts, passing to an infinite subsequence makes $G$ and both factors of the shifted product actual rational polynomials ($u,v$ in primary tests, $u,j$ in secondary tests). Integer quotients of these data which occur infinitely often are polynomial too: divide formally, since the nonzero proper part would tend to zero against a fixed denominator grid. This also applies at a secondary quadratic contact to the small companion $k$'s budget and its arms. At constant $S$, the more precise first and shifted factorizations are used below.
+
+### 15.2. The constant tests
+
+Write $s$ for a constant label, $P=p\bmod s$, $A_s=(s+1)/4$. For each of $B=(p+s)/4,(ps+1)/4$ write $B=D\Pi$, $D$ fixed, $\Pi$ prime. All the fixed-part computations `part(a,b)` here for $ap+b$ use $|a+b|$ with just the four indicated prime powers replaced, as in §14.1; the script checks nonvanishing. The necessary tests are as follows. In each, $g$ ranges over squarefree divisors of $D$ unless specified.
+
+1. Primary, $G=g\Pi$: check all factors $u<v$ of $uv=D/g-se$ with $u+v\equiv0\pmod s$. Primary, $G=g$: the shifted budget $B/g-se$ is affine with one private prime; hence one arm $u$ divides its fixed part. Test $4g u^2\equiv-P$ for II or $-1$ for I modulo $s$.
+2. II secondary: $g=G$ squarefree dividing $A_s$, $u\mid A_s/g-e$ positive, $4gu^2\equiv-P$. I secondary with $G=g\Pi$ in the first budget: put $C=D/g$, test $u\mid C-e$ positive and $P u^2\equiv-C$. For I secondary with $G=g$, one of $u,j$ divides the fixed part of $B/g-e$ in the first budget. Test $4g u^2\equiv-1$ or $4g j^2\equiv-(P-4ge)^2$, respectively.
+3. Sign shortcuts: $\chi_p(s)$ is negative exactly for $q\mid s$, and similarly on the fixed $g$'s. I always needs negative $G$; primary II needs $\chi_p(G)=-\chi_p(s)$ since $(G/s)=(G/p)$ by $s\equiv-p\pmod{4G}$. Every divisor of $A_s$ has Jacobi symbol $+1$ at $s$ by reciprocity. Hence II secondary needs $q\mid s$; I secondary with private $G$ needs $q\mid s$ if $D\mid A_s$.
+
+All divisibilities in the tests with positive right side use positive divisors only. For efficiency the replay tests a congruence by its roots modulo $s$, checking a complete list via the elementary count: at $l^b\parallel s$ a zero target gives $l^{\lfloor b/2\rfloor}$ roots; at valuation $v<b$ one needs even $v$ and a square unit part, giving $2l^{v/2}$ roots. Factorizations used for enumeration are Lucas-checked as in §14.4. The only surviving case is $s=q,G=1,e=1,u=34$ in primary II. In particular no identically zero at 1 was used in a shifted constant-label test that needed a fixed-part bound.
+
+### 15.3. Growing labels
+
+**Affine.** Write $S=H(ap+b)/d$ as in the log, $a$ odd, $(a,b)=1$, and $c=d/H$ initially rational. A primary II contact still forces $G,u$ bounded and $4Ga u^2=b$, hence $a=1$ and $L_u=c$ integral. For secondary II with constant $G$, $ju$ is affine so either $u$ or $j$ is constant. A constant $j$ is impossible by $S\mid4Gb j^2-a(4Ge-1)^2$ and parity; a constant $u$ again needs $4Ga u^2=b$ and now $t=c$ integral. The only surviving coefficient choice is $S=z$, where §14.3 applies (the $q$ test is unchanged). At secondary II with growing $G$, $G$ is affine and $ju+e$ constant. As in §14.3, $b>0$, $t=(b+c)/a$ (hence $H\mid d$), and one needs $b\mid ap+c$ or $b=u^2,a=ju+1$. The replay excludes both.
+
+At either I contact constant $G$ is impossible: $S\mid 1+4Gu^2$ would give polynomial divisibility despite the real root of $S$. At secondary I with growing $G$ use §14.2 with $d$ replaced by $c$: $b>0$, $t=(a+c)/b$, so again $H\mid d$, and one needs $a\mid cp+b$ or $a=u^2,b=ju+1$. At primary I with growing $G$, $4G(ju+e)=p+k\le2p$ on the smaller arm forces $G$ affine, $u,j$ constant and $k=(1+4Gu^2)/S$ constant. Hence
+$$
+ S=\frac{(p+k)u^2+ju+e}{k(ju+e)},\qquad a k^2-b k+c=0.
+$$
+Again $b>0,H\mid d$. The last quadratic has nonsquare or negative discriminant in every remaining case. These tests are `affine` in the replay.
+
+**Quadratic.** Write $S=H(ap^2+bp+c)/d$. Every quadratic in the log has nonnegative discriminant. Primary II is too large; secondary II needs
+$$
+ (ht)^2=c/a,\quad 4Gu^2=b/a+2ht,\quad 4Gu^2t=d/(aH)
+$$
+with $h=4Ge-1$, by §14.3. Only the original $W$ and launch survive. At primary I, $G k j^2$ is bounded by $k S=1+4G u^2$ and $4Gju\le2p$ on the smaller arm, so
+$$
+ 4G j^2 k S=(p+k-4Ge)^2+4G j^2
+$$
+gives negative discriminant. At secondary I the companion $k$ is bounded by $k S\le2p^2$, hence $k\le2d/(aH)$ eventually. Apply the polynomial menus to $p+k=4G(ju+e)$ on this companion arm. Then
+$$
+ k S=(p-4Ge)^2+4G j^2.
+$$
+If $G$ is constant, either $j$ is constant or it is a positive constant times $p+k-4Ge$; both yield negative discriminant. Otherwise $4G=(p+k)/n$ with $n=ju+e$ fixed. Evaluation at $p=-k$ and comparison of leading terms give
+$$
+ H a k^2-(H b+d)k+H c=0,\qquad k a H/d=(1-e/n)^2.
+$$
+The replay `quadratic` finds no such $k>0$ congruent to 3 modulo 4: the positive reduced square root in the second test must be 1 or have numerator exactly one below its denominator. This completes the proof. ∎
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 135 uv run --offline --no-project python -B scripts/z116_remdesc_pool.py | diff -u data/z116/remdesc/pool.txt -
 ```
