@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2); CONDITIONAL on Schinzel H (§14: even adding divisor cuts on levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks)
+Result: Infinitely many soluble hard primes trap even arbitrarily long level-sharing walks allowed to raise the cost to $(\log p)^{1/100}$ (§§11–13); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: §§11–13 PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Brun–Titchmarsh, Mertens, Bonferroni, Stirling and §3 quadratic norm count (no abc/BSD/GRH); §§7–9 PROVED (algebraic slopes via a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (finite examples §§2,14.4); CONDITIONAL on Schinzel H (§14: even adding divisor cuts on levels, budgets and lifts leaves infinitely many nonincreasing singleton sinks; no unconditional infinitude or numerical instance of the $q=227$ template)
 Scope: Actual level graph of §1 (§§11–13); no restriction on arbitrary nonlocal jumps or a bound on chamber minima alone. Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. §14 review pending.
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. §14.4 review pending.
 Triage: METHOD-CX (§§2,4,6,10–14; infinite families §§11–14), BARRIER-SCOPED (§§7–9).
 STATUS delta: none
 
@@ -572,7 +572,7 @@ The reduced denominator of $(n-e)/n$ is 4 by oddness of $k$ and $q$ prime. Its n
 
 ## 14. Even cuts on the lift coordinates (CONDITIONAL on Schinzel H)
 
-**Theorem.** Assume Schinzel's hypothesis H for finite lists of polynomials of degree at most three. For infinitely many ES-soluble primes $p\in\mathfrak M$ with canonical $q=227$, the directed nonincreasing search of §10 has an exact singleton sink, **even** if any divisor of $u,v,j$ can also be the shared level (on the target side, in any of the three roles). The only state reached has $e=1$. No claim for chaining two cuts without an intermediate state, taking a product from several budgets, charging only the chamber minimum, or unrestricted loans. In particular §§13 and 14 concern **different** primes and graphs.
+**Theorem.** Assume Schinzel's hypothesis H for finite lists of polynomials of degree at most three. For infinitely many ES-soluble primes $p\in\mathfrak M$ with canonical $q=227$, the directed nonincreasing search of §10 has an exact singleton sink, **even** if any divisor of $u,v,j$ can also be the shared level (on the target side, in any of the three roles). The only state reached has $e=1$. No claim for chaining two cuts without an intermediate state, taking a product from several budgets, charging only the chamber minimum, or unrestricted loans. In particular §§13 and 14 concern **different** primes and graphs. Infinitude is conditional; I have no numerical instance of this private-prime template. §14.4 gives two unconditional examples of the graph obstruction at different $q$.
 
 The reason for including the three extra sources is that just these cuts escape the two §10 examples. For the new construction take
 $$
@@ -643,4 +643,20 @@ The sole negative intercept is $S=v_0$, $a=1,b=-681,d=136$. It cannot occur in t
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_private.py | diff -u data/z116/remdesc/private.txt -
+```
+
+### 14.4. Unconditional examples, and the pooled escape
+
+**CERTIFIED (two same-lane checks: §1's Python `contact` plus the separate integer verifier below).** Both primes are $169\bmod840$. At all divisors $3\bmod4$ through $2p^2$ of the 15 integers in §14.1 step 1 (including $u,v,j$), in all roles and at both $e=0,1$, the **only** contact is the source itself. Both sources are II with $G=e=1$. In particular these are singleton sinks of the enlarged graph; no minimality claim.
+
+|$p$|$(q,u,v)$|distinct cuts|mark using a pooled label (I, listing $t,G,u,v$)|
+|---|---|---:|---|
+|2669916649|$(43,362,1843865)$|40|$(35,349,3,22313057)$|
+|3450375769|$(19,7,123227704)$|47|$(15,9806,1,1319489)$|
+
+**Scope.** Both escape at once if an arbitrary divisor of the **product** of the 15 integers is accepted: in the first $5\mid v,7\mid j$, in the second $5\mid(q+1)/4,3\mid(L_u+1)/4$. The new labels are not available individually. Discovering such a mark by trial does not show how the product forces one. To locate candidates I screened out primes with any other contact at the launch level or a cut $\le500$ before verifying all cuts of the displayed sources; no negative conclusion uses this preliminary filter. The replay lists all 15 factorizations per source. It uses SymPy only for candidate factors, with products checked and primality certified recursively: for every prime $l$ dividing $n-1$, a witnessed unit order divides $n-1$ but not $(n-1)/l$, so their lcm is $n-1$ and divides $\varphi(n)$.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 90 uv run --offline --no-project python -B scripts/z116_remdesc_singletons.py | diff -u data/z116/remdesc/singletons.txt -
 ```
