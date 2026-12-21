@@ -231,3 +231,10 @@ cap ≤C−1 completion cancels the pair — ACCEPT at careful-sketch level.
 * Hidden B2: REMDESC agrees every move test is a divisor search (§1 "Both are searches").
 * Connectivity-as-descent: not committed; full components are giant except 193.
 * F1–F4: screens table present; no ES implication claimed. No CLAIMED item.
+
+## 5. Final replay
+
+At author SHA `2abe27a6fd025b9d9871c59f2b3c1dd4eed30e5c`: `z116_remdesc_gate.py panel`, `z116_remdesc_cuts.py panel`,
+`z116_remdesc_private.py`, `z116_remdesc_singletons.py`, `z116_remdesc_pool.py` all diff-clean against their committed
+outputs (reviewer scratch copy, ulimit 900 MB). `gate.cpp`/`gate.txt` and `cuts.py`/`cuts.txt` unchanged since the
+pins where the full 10⁸ and 3·10⁷ runs were replayed identically (R2, R5).
