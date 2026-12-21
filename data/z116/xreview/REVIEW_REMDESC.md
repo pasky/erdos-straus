@@ -14,6 +14,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `9cfc502a37243dce38e9156ef44bfb27e1d76ab8` | §§5–6 signed slopes; R2 fixes | R2 fixes verified; §5 ACCEPT; §6 ACCEPT-WITH-FIXES (§0 label inputs, count wording) |
 | `4220e40de693f353d74c785a3f078fa46f0c1669` + `c6d26d5074d746426ab283c5e5a93446a5334d82` | §§7–9 quadratic slopes; R3 fixes | R3 fixes verified; §7 ACCEPT-WITH-FIXES (sketch level); §8 ACCEPT-WITH-FIXES (citations); §9 ACCEPT |
 | `aee785487dbfae96d6dc9ec98119feeb78c17b5f` + `4d77b60e93acdafed81b4a86171ea0640c818fa2` | §10 budget-factor cuts; R4 fixes | R4 fixes verified (§7 ACCEPT at sketch level after fixes); §10 ACCEPT (METHOD-CX) |
+| `86b37f6f44d1825889b7493be0a2c7896ae42978` | §§11–12 two-state sinks infinitely often | §12 ACCEPT; §11 ACCEPT-WITH-FIXES (sieve at sketch level; explicit deletion convention; §0 label split) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -83,6 +84,18 @@ Author script replay: panel diff-clean, full 3·10⁷ run identical to `cuts.txt
 16690129 closed with identical launch states, used labels and cut counts (17, 15); 1442641 depth 2; all Mordell primes
 1009..2·10⁶ give totals {0:2833, 1:1685, 2:1}, identical to the author engine at that limit. The two exhibited outside
 marks verified by substitution. METHOD-CX: enlarging the move set by more searched factors is connectivity, not descent.
+
+## 3d. §§11–12 infinitely many exact two-state sinks (pin 86b37f6f4)
+
+All §12 algebraic identities verified with sympy (Z, W, uv=(p−3t)/4; three II-secondary, five I-secondary and three
+I-primary identities, modulo the level equations); every case split checked by hand, including G≥q for all Type I
+states (from (G/p)=−1 and the residue digits), 3∤J₀ and 3∤(q+1)(q+9)/16 for q≡19 (24), and the W-level coefficient
+comparisons. §11.2 secondary-II argument checked. Sieve parts (R-rough presieve, upper sieve (8), extra-root
+distinctness, moment discard, final L^{−0.10+o(1)}) checked at sketch level; fix requested to state that deletions
+are applied only at band primes not dividing Gr. Reviewer numerics (`fam11.py`, own state enumeration): in the q=19
+family below 3·10⁶ (195 primes, 125 unique launches) 12 exact two-state closures, and extra cost≤1 contacts at the
+large levels z, W, Z occur only at 2017 (which lacks the all-ℓ<q residue digit; the contact has G=5<q); q=43 below
+6·10⁶: no large-level extras. Verdict ACCEPT-WITH-FIXES; triage METHOD-CX (infinite) for monotone-Δ descent.
 
 ## 4. Watch items status
 
