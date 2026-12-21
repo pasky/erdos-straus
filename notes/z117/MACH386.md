@@ -4,13 +4,13 @@
 
 Result: Under the self-imposed tying (3) on toric log tangents at `1+hjn`, reduced denominators use **only private primes**, with an exact converse. On a near-linear initial segment this misses even the López union at almost all primes, even with no size bound on the variation.
 
-Additional outcomes: At every large prescribed prime the fixed-list quadratic orbits of §4 give the exact products and congruences, minimum height and complete splitting, but contraction gives only whole powers. In the §7 trace model, half the mass reducing to the prime field at every sufficiently large q under **one fixed law** would force a hit; q-adaptive 100% fails at 577 and 4545. The §8 label transformations preserve the indicated cut ranks and entropies but toggle hits at t=116 (from the (★) zero 102001) and 16, and conditionally realize arbitrarily many independent toggles on a joint finite menu.
+Additional outcomes: At every large prescribed prime the fixed-list quadratic orbits of §4 give the exact products and congruences, minimum height and complete splitting, but contraction gives only whole powers. In the §7 trace model, half the mass reducing to the prime field at every sufficiently large q under **one fixed law** would force a hit; q-adaptive 100% fails at 577 and 4545, where even **all** the small congruence forms for one prime set share a false positive at large gain. The §8 label transformations preserve the indicated cut ranks and entropies but toggle hits at t=116 (from the (★) zero 102001) and 16, and conditionally realize arbitrarily many independent toggles on a joint finite menu.
 
-Label: PROVED (§1 elementary and PNT for size; §2 relative to Brun–Titchmarsh, Mertens and PNT in fixed progressions, with Rankin weights and Brun's pure sieve proved there; §4 orbit test relative to Weil, PNT and divisor bound; §5 projection check relative only to the stated projection rules; §7 support test relative to Dirichlet; §8 elementary with finite witnesses checked in §9); CONDITIONAL on Dickson (also Dirichlet) for the joint-menu extension. Assessment for transfers. Source statements below are **unverified manuscript claims** unless explicitly marked otherwise.
+Label: PROVED (§1 elementary and PNT for size; §2 relative to Brun–Titchmarsh, Mertens and PNT in fixed progressions, with Rankin weights and Brun's pure sieve proved there; §4 orbit test relative to Weil, PNT and divisor bound; §5 projection check relative only to the stated projection rules; §7 support test relative to Dirichlet, small-form obstruction elementary, multiplicity relative to fixed-AP PNT or for varying pairs to Dirichlet GRH and the explicit formula as indicated; §8 elementary with finite witnesses checked in §9); CONDITIONAL on Dickson (also Dirichlet) for the joint-menu extension. Assessment for transfers. Source statements below are **unverified manuscript claims** unless explicitly marked otherwise.
 
 Scope: Testing actual internal constructions of families 386 and 383, not their headline theorems. The obstruction applies only to a decoder requiring (3), our extra compatibility, on a whole initial menu of length J. It excludes even small j inside such a menu, **not** tests applied to small j separately. No necessity theorem for ES or theorem against arbitrary uses of log vectors. No ES proof or disproof.
 
-Review: live cross-lab by RMACH386 (Opus), R3–R4 and R6 ACCEPT-WITH-SCOPE on `82ec9b0af`, `7cd859598`, `16af69462`; clarifications applied. Independent checks of (★) at 3361, the §2 window count, the §4 traces and §7–8 witnesses.
+Review: live cross-lab by RMACH386 (Opus), R3–R4 and R6–R7 ACCEPT-WITH-SCOPE on `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`; clarifications applied. Independent checks of (★) at 3361, the §2 window count, the §4 traces and §7–8 witnesses.
 
 Triage: METHOD-CX
 
@@ -234,6 +234,29 @@ Indeed, among reduced residue classes modulo the common conductor, `X=∑w_D χ_
 
 **Sharp failure of adaptive support.** At the (★)-zero prime **577**, take `(t,s)=(4,1994),(12,274),(56,2182)`. They meet even the §4 control requirements including splitting at 577. Their nonsquare D are `247925,329,1477`, product `347095²`. Thus at *every* sufficiently large q at least one pair is good. Allowing q-dependent supports gives 100%, while uniform weights give ≥1/3 and attain (5). No one fixed law on this list gets half for all large q. At **4545** even a single t=4 works this way: `s=2602,1658,1226` gives `D=418605,167265,89397`, product `79116345²`. No numerator-four Type II point follows. In particular the local support can pass at *all further primes*, not merely the designated split prime of §4. For F1, F2 and the other F4 zeros the fixed-law obstruction applies to every such finite list on the failing line; the adaptive examples are not asserted there. All these statements are about a trace analogue of alignment, not an example satisfying B's bundle hypotheses.
 
+### Can the common small section itself enforce alignment?
+
+**No for the following support test (PROVED).** Use exactly the congruence and size requirements of `st:15.8` in point 2 above. Fix an integer b>6. For 577 or 4545, for **every** finite set S of primes with A sufficiently large in terms of b, at least one of the three *nonrational* orbits just exhibited is a common zero of **every** allowed `F(X,1)` for that S. The orbit may depend on S, not on F. Thus even requiring a common zero for the entire small-form supply for one choice of S would not replace the fixed support and local-degree argument.
+
+Indeed, for a quadratic root α of norm N as in the examples, write `S_α` for the primes in S splitting with distinct reductions, excluding primes dividing the defining discriminant. For any j≥0 let `a_j` be the coefficient of `Z^j` in `F(α+Z,1)`. It is an algebraic integer. For each `q∈S_α`, `Φ_q(α,1)` vanishes mod q at both places, so `a_j` is divisible there by `q^{(r_q−j)₊}` by expansion of the two generators of the ideal. If `a_j≠0`, taking the norm and dividing logs by `2h` yields
+
+\[
+ \sum_{q\in S_α}\left(\frac1{bq}-\frac jh\right)_+\log q
+ \le \frac{2A}{b^2}+\frac12\log N+\log 2+\frac{\log(h+1)}h .        \tag{6}
+\]
+
+Here both conjugates are ≥1, and each binomial coefficient is ≤`2^h`. By the square product one of the three split sums `∑_{q∈S_α}(log q)/q` is at least `A/3−O(1)`. At `j=0` this contradicts (6) for b>6 as A grows. ∎
+
+**How much support is forced (PROVED relative to the indicated prime inputs).** For S all primes ≤Y and b fixed, the same computation forces multiplicity `>⌊h Y^{−γ}⌋` at *every* real quadratic algebraic integer of norm N with both conjugates ≥1, `0<γ<1`, provided
+
+\[
+ \log N/\log Y\le \gamma/b-4/b^2-\epsilon
+\]
+
+for a fixed ε>0 and sufficiently large Y. For fixed orbits use just PNT in fixed progressions; the uniform assertion for varying orbits uses Dirichlet GRH (rel. Lean-checked Dirichlet GRH, unrefereed, `../z84/LIT_SCOUT.md` §2) and the standard explicit formula. In particular with b=8 and γ near 1 this includes `N≤Y^c` for any fixed `0<c<1/16` after choosing γ and ε. For fixed labels any b>4 works with suitable γ. The claim is simultaneous by uniformity; there is no union bound over the trace choices.
+
+To see this, keep just `q≤Y^γ` in (6). The subtraction for `j/h≤Y^{−γ}` costs `O(1)` by PNT. The split weighted sum here is `(γ/2+o(1))log Y`. In the varying case the primitive quadratic conductor and the absolute discriminant of the defining monic polynomial are polynomially bounded in Y (`α+α'≤N+1`). The standard GRH bound `∑_{q≤z} χ(q)log q ≪ √z log²(2Dz)` for the nonprincipal primitive character of conductor D, by the explicit formula and removal of prime powers, gives `o(log Y)` after partial summation above `(log Y)^6`. The entire lower range costs `O(log log Y)`; omitted discriminant divisors above the cutoff cost `O(log Y/(log Y)^6)`. Thus the left side is at least `(γ/(2b)+o(1))log Y`, while `A=log Y+o(log Y)` on the right, a contradiction. This tests the **section-zero condition only**, not the semistability or repeated shortening hypotheses; large multiplicity here is not a fixed positive fraction of h.
+
 ## 8. Two errors, quotient measurements and the missing label
 
 **Dec 11 T audit (unverified manuscript claims).**
@@ -284,7 +307,7 @@ The preceding ambiguity need not disappear if the graph pools *all* levels of a 
 
 For each marked t choose g which is 3 mod 16 and 1 mod the odd part of t. It has order four with `−1∉⟨g⟩`. At bit zero prescribe the four prime residues of `R_{it}` to be `g,g,−g,−g`, and at bit one `g^{-1},g^{-1},−g,−g`. Both products are 1. In the first list, to reach −1 the number of negative letters chosen must be one, but then the total exponent of g is 1, 2 or 3. In the second list a mixed pair works. The extra prime `t+1` is neutral. Switching the lists corresponds to the two flips with output translation `g²`, adding 2 in the `C₄` of the mod-16 component.
 
-For each marked `(i,t)` take **three** distinct primes representing the first three residues by Dirichlet; choose all these primes distinct and greater than `10(K+1)(H+1)² M`. Write `A_{it}` for their product (1 for unmarked pairs) and `A=∏ A_{it}`. In addition to `P≡1 mod M` impose `1+t p_i≡0 mod A_{it}`. CRT gives a progression `P=P₀+MAx`. Ask Dickson for simultaneous primality of the K integral linear forms `p_i,R_{it}/A_{it}`. They have positive slopes and distinct roots, as functions of P the roots being `−iM` and `−iM−1/t`. They are admissible:
+For each marked `(i,t)` take **three** distinct primes representing the first three residues by Dirichlet; choose all these primes distinct and greater than `10(K+1)(H+1)² M`. Write `A_{it}` for their product (1 for unmarked pairs) and `A=∏ A_{it}`. In addition to `P≡1 mod M` impose `1+t p_i≡0 mod A_{it}`. CRT gives a progression `P=P₀+MAx`. Ask Dickson in x for simultaneous primality of the K integral linear forms `p_i,R_{it}/A_{it}`. They have positive slopes `MA,tMA/((t+1)A_{it})` and distinct roots, as functions of P the roots being `−iM` and `−iM−1/t`. They are admissible:
 
 * For primes dividing M, `p_i` and `R_{it}` are units by construction, including after division by `A_{it}`.
 * At a prime r of `A_{it}`, `p_j≡−1/t+(j−i)M mod r`. All `p_j` and all `1+u p_j` other than the prescribed one are units: after multiplying by t the nonzero integer numerators are smaller than r in absolute value. The prescribed divided form has slope a unit at r, so just one class to avoid.
