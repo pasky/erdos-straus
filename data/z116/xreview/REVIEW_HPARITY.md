@@ -66,3 +66,19 @@ Status: IN PROGRESS.
 * R27–R29: §6.5 logic check (odd-class-number statement is a conditional usefulness criterion; p=73 f=33375 contact verified
   independently); Thm 9 / Cor 10 hand-checked line by line — ACCEPT.
 * R30 (pin 184d0ada4): two-slot consequence hand-checked (Jacobi bookkeeping incl. l=2 via 4|u; residue obstruction) — ACCEPT.
+
+## 3. Overall assessment (running; reviewer)
+* **No ES proof, disproof or CLAIM** at any point; none warranted; no `D/CLAIMED-RHPARITY` written.
+* The brief's h⁺(p) idea is settled negatively in a clean way: (i) disc-p/4p form values are all χ=+1 while Type II ES labels
+  are χ=−1 (§1, PROVED); (ii) on reduced real triples the ⟨S,T⟩ involution pair has exactly one odd orbit — the principal
+  reduction path (reviewer check `redtrip.py`: #orbits=(h⁺+1)/2) — so any ⟨S,T⟩-compatible windmill needs a mark on the
+  principal path, which fails at 8761/14401 and, by §5 (Thm 4/Cor 5), cannot even come near low-height affine arms at
+  p=4X²+1; crossing orbits is multiplication by a non-principal class (CRTWIND §13 collapse); (iii) §6: even conjugating whole
+  cubic flags onto the real pencil meets a conductor obstruction, and contacts whose order has odd h⁺ cannot share two equal
+  coordinates with any ES solution above 17.
+* All odd carriers built in the lane (rectangles §2, 𝒳=P¹/(z~q/z) §4, {p=qk−ut}, (I,H) on [1,2P]) get their oddness from a
+  trivial universal source ((p+1)/2-splitting / W_odd, or ±1/2, i/2 fixed points) present at odd squares too; every support
+  test reduced to "some class/cycle carries a mark", true by abundance when the relevant path is giant and false when it is
+  short (380881, 36793, 12721, 73/193/1321/… barren components).
+* Durable side results: §3 prime-quartet theorem (EGYPT_DESCENT §6.3 barren canonical components ⇔ 2m+1,4m+1,6m+1 prime;
+  infinitude CONDITIONAL on Dickson) — the most quotable output; §2 Thm 2 (χ law on rectangles); §5 Thm 4/Cor 5.
