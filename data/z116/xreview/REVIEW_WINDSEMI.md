@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `fae8c1ca3` (§§1–19.6).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `0219f5a13` (§§1–19.6).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -32,6 +32,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 16:45 | `ecd23ec6b8d2e619c88aef8a08e1638d728b41c4` | §19 improved: odd winding ≪p^{1/10}√log p (side detours to P=1, deleted mass O(p log p/T), per-cut T=√(p log p/Q_j)) | **ACCEPT-WITH-FIXES** (by reading, §3.10); fixes applied in 6adbb3529 |
 | 16:50 | `6adbb35298421697c14fced865c3befd2e8bc120` | wording fixes for §19 (ineffective, by reading, explicit imbalance inequality, multiplicities) | **ACCEPT** |
 | 17:01 | `fae8c1ca34849de6f36e0729dca57d9f4241dee9` | §19.6 pressure step: the EISEN 400² block system has pressure root >9/11 (tangent sums at t=1/20 after x↦x/(6−x)); (34) ν≪p^{(1−δ)/2}√log p ⇒ ν≪p^{1/11} | **ACCEPT** (§3.11) |
+| 17:03 | `0219f5a1382512c4c3866f997ce7cd6e53dc808e` | Review line; explicit cusp-fan coordinates for the §19.2 grid squares; no estimate changed | **ACCEPT** |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -66,7 +67,8 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #36 ≈16:49 — pin review ecd23ec6b (below); #35 resolved by per-cut T.
 * #37 ≈16:52 — 6adbb3529 applies all §19 fixes; §19 ACCEPT (by reading).
 * #38 ≈17:03 — independent mpmath check of the 9/11 tangent sums; exponent bookkeeping (34).
-* #39 — pin review fae8c1ca3 (below).
+* #39 ≈17:05 — pin review fae8c1ca3 (below).
+* #40 — 0219f5a13 ACCEPT (text); all nine author replays diff-clean at this SHA.
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -119,7 +121,7 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `fae8c1ca3`) and scope
+## 4. Overall verdict (at `0219f5a13`) and scope
 **ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
 pressure step §19.6 machine-checked by two engines) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
