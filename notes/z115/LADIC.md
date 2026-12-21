@@ -5,7 +5,7 @@
 Result: Both ET tests separate into divisibility conditions on Hardy sums (§8); dividing their sum by the target residue d gives 1 on matches, at most 1/5+4/(5d) otherwise (§§9–10).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
 Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §9 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11; wording fixes applied); §10 pending.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §10 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11, 03067b847; wording fixes applied); §11 pending.
 Triage: NULL
 STATUS delta: none
 
@@ -360,7 +360,7 @@ ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_gap.py | diff -u data/z115/ladic/gap.txt -
 ```
 
-## 10. The positive threshold and the forced secondary value (PROVED, elementary + finite check)
+## 10. The positive threshold and the forced secondary value (PROVED: d≥200 by lattice argument, d<200 by 15,954-case enumeration)
 
 **Theorem.** In §9, off a match,
 
@@ -370,7 +370,7 @@ For d≥200 only those two multipliers can have S/d>1/5. For **every** n=24k+1, 
 
     d=10k+2,      V≡5 mod 4d,      S/d=1/5−2/(5d).
 
-Indeed q=4d−4 works with N=n in §9, by multiplication. Thus even when a value tending to the positive cutoff is supplied uniformly there is a specific missing step — excluding the multiplier 5 does not give a different near-maximizer. The example works at 625 too, where no unit pair of either type can pay. This part is not T1-sensitive.
+Indeed q=4d−4 works with N=n in §9, by multiplication. Thus even when a value tending to the positive cutoff is supplied uniformly there is a specific missing step — excluding the multiplier 5 does not give a different near-maximizer. The example works at 625 too, where no unit pair of either type can pay. This part is not T1-sensitive: reaching this scale alone cannot supply the input that must fail at squares.
 
 *Proof.* For 2≤d<200, `z115_ladic_gap.py` in §9 enumerates all 15,954 off-identity cases. For d≥200 let Λ={(a,b): Va≡b mod 4d}. Take a shortest nonzero vector in sup norm M. By pigeonhole on [0,⌊2√d⌋]², M≤2√d. We can take a>0, and b≠0 by invertibility. The vector is primitive **in Λ**, so extend it to a basis. Lines parallel to it through lattice points have successive determinants spaced by 4d. There is therefore a point of one such line at ℓ¹ distance ≤2d/M from (0,2d): adjust the coordinate multiplying a coefficient of absolute value M in the determinant. Rounding along the line gives a lattice point (h,k) at distance ≤2d/M+M. Now ‖Vh‖≥2d−|k−2d|. The Hamming inequality of §9 gives
 
@@ -395,3 +395,34 @@ are integers: use (qi−1)(qy−1)≡1 mod 4d and y(qi−1)=dp+i. They satisfy
     4Ai=ap+e,      4By=bp+e,     4(A+B)=q e.
 
 For a=b=1 this is an ordinary tied divisor pair; for 5,1 it gives divisors of **two different integers**. In the forced example the two inputs are (5p+3)/4 and (p+3)/4, e=3. Extracting a hit in the latter is impossible already at p=73, where it is 19 and has no opposite pair of divisor residues mod 3. This retires direct transfer at that same e, not every possible transfer.
+
+## 11. Transferring a nonidentity correlation (PROVED)
+
+**A different use of the gap.** The 5-mode does not generally pay. But there are nonidentity multipliers at one pair that do force an identity **at another pair**. For this, keep the shared factor g; discarding imprimitive pairs at the outset would miss the transfer.
+
+Take the notation of §§8–9 with i=gu, y=gv, d=g h. Let B(g) be the least positive odd integer not dividing g. Then
+
+    |J_i+J_y|/d > 1/B(g)² + 1/(2g)     ⇒     (u,v) matches.               (16)
+
+The type is the one used to compute d. The threshold tends to zero if g is the lcm of the first k odd integers and k→∞. This is a sufficient test on a restricted set of pairs; the demand on g is real (see below). In particular (16) does **not** make a vanishing-threshold demand on an unrestricted pair.
+
+*Proof.* Write q=4c as in §9, and let t be the denominator of (V−1)/(4d) in lowest terms, V=1−qi. Thus t=h/gcd(h,c) as gcd(u,h)=1. Write 4d=tM and V=1+Mz, where (z,t)=1. In particular 4|M. The square-wave formula (14) has a second evaluation:
+
+    S = [t odd]·d/t² + (2/t) Σ_{1≤j<t/2} ( ((a+M)j mod t) − (aj mod t) ),    (17)
+
+where a is inverse to z mod t (empty sum for t=1).
+
+Indeed, in a residue class x=r mod t, multiplication by V adds the constant Mj mod 4d, j=zr mod t. The idealized contribution to S of that class under uniform continuous translation of the M-point grid is (M/4)(1−4 min(j/t,1−j/t)); summing this triangle wave gives the first term. For 0<j<t/2 the actual count in the first half that moves out of it is the number of grid points (k+r/t)/M in [1/2−j/t,1/2), namely ⌊(Mj+r)/t⌋. Here M is even and Mj+r is not 0 mod t, since it is Vr mod t. The opposite half has the same count. Thus the correction in S is Mj/t−⌊(Mj+r)/t⌋. The class for t−j gives the same correction by reflection; neither wave meets a discontinuity there since V is a unit. The shift at j=0 or j=t/2 needs no correction. This proves (17).
+
+Both multipliers a,a+M are units mod t. The two lists of remainders in (17) are systems of representatives of the nontrivial pairs ±j, omitting 0 and t/2. With k=⌊(t−1)/2⌋ their sums differ by at most k(t−k−1), by taking all the larger or all the smaller representatives. Thus
+
+    | S/d − [t odd]/t² | ≤ (t−1)²/(2td) < t/(2d) ≤ 1/(2g).
+
+Under (16) we must have t odd, t<B(g), so t|g. Hence h|cg. Now Nh+u+v=4cg uv, so h divides u+v and N+(u+v)/h is divisible by 4uv. The choice of N in §9 gives (II) or (I) at the **primitive** pair. ∎
+
+**Example and limits.** At p=337, i=15, y=255, d_II=90 and S=10. Here B(15)=7, t=3 and the ratio 1/9 passes (16). This is not a match at (15,255), but (1,17) pays: 337+3=4·5·17. Conversely, for a successful transfer at n with e=(u+v)/h, write D=(n+e)/(4uv) or D=(ne+1)/(4uv) according to type. Necessarily g|hD, by reducing Nh+u+v=4cg uv back to the original level modulo 4g uv (and multiplying by n in case I). So large g requires a large factor in a particular part of a witness, not just large n. No general supply is proved. `z115_ladic_projection.py` checks (17) directly at 9,165 multipliers and tests (16) on seven prime boxes (EVIDENCE; at g=15 and u,v≤32 only two of those boxes have a hit).
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_projection.py | diff -u data/z115/ladic/projection.txt -
+```
