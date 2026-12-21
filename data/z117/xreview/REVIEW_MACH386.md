@@ -220,6 +220,9 @@ h = 8 at 131, 241 → none.
   and main := of_bounds EllipticRank.upper rankLowerBound.
 * The §0 table agrees with R1–R11. Triage METHOD-CX and STATUS delta none: agreed.
 
+Author `D/MACH386.done` (20:33 UTC) names final SHA `27f9c6470b8fee1ee21db3b7269f757334870442`, which is the pin reviewed
+above; the author worktree is clean apart from the untracked `.pi/`. Full coverage of that SHA: §§0–11 reviewed (R1–R12).
+
 ## Overall assessment (reviewer)
 
 The lane delivered what its remit asked: a surgical, line-referenced audit of the internal engines of families 386 (S, R, B,
