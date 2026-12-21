@@ -4,11 +4,11 @@ Result: At a prime failure **every** sequence of p-primitive three-term solution
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
-Result 5: **No multiplier restriction** in the pure-chart power-contact test for `P=p(1+t)^m` with the two exponent phases of §13. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate. Rel. (V), log addition for relative curves, and the classical inputs there.
+Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
 Result 6: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation).
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -590,7 +590,7 @@ Use on W a reduced SNC boundary B consisting of the fibres of t at `0,∞` and t
 
 Indeed the count off primes of Q is `o(H)` by integrality and (22). At primes of Q a reduction meeting B must lie in the finite intersection of a horizontal pole curve with the fibre `−1`, up to fixed primes. Each such point lies on only one boundary component. Blow up these fixed closed points with reduced total boundary. The log canonical gain absorbs that portion of the count as in §11.1, yielding (24) by (V) and arbitrary fixed ε. This applies on any of the stated models with those separation properties. We may discard all proper closed exceptions by the minimal-locus choice.
 
-Here is the classical log addition input used in this section: for a dominant morphism of smooth complex quasi-projective varieties with connected general fibre of dimension one, log Kodaira dimension of the source is at least the sum for base and general fibre (Kawamata, *Addition formula of logarithmic Kodaira dimensions for morphisms of relative dimension one*). Apply to `W∖B → ℙ¹_T∖{0,∞}`. The base has log Kodaira dimension zero. If the geometric generic fibre with its z-poles removed has **positive log canonical degree**, some `n(K_W+B)` has two independent sections. We use only this implication. It descends by base change of section spaces, so (24) gives a nonconstant rational function f over ℚ of height `o(H)` on the sequence as in §12.1. We handle this case in §13.3. First we exclude the alternative.
+Here is the classical log addition input used in this section: for a dominant morphism of smooth complex quasi-projective varieties with connected general fibre of dimension one, log Kodaira dimension of the source is at least the sum for base and general fibre (Y. Kawamata, *Addition formula of logarithmic Kodaira dimensions for morphisms of relative dimension one*, in *Proceedings of the International Symposium on Algebraic Geometry*, Kyoto Univ., Kyoto, 1977, Kinokuniya, Tokyo, 1978, 207–217). Apply to `W∖B → ℙ¹_T∖{0,∞}`. The base has log Kodaira dimension zero. If the geometric generic fibre with its z-poles removed has **positive log canonical degree**, some `n(K_W+B)` has two independent sections. We use only this implication. It descends by base change of section spaces, so (24) gives a nonconstant rational function f over ℚ of height `o(H)` on the sequence as in §12.1. We handle this case in §13.3. First we exclude the alternative.
 
 ### 13.2 Logarithmic derivative on the generic cylinder
 
@@ -635,3 +635,67 @@ is impossible. Indeed (5) as just extended gives `(AB/p)=−1` on the actual row
 In either chart R now has logarithmic height `o(H)` so (23) forces `R=ρ` by algebraic spacing. Fixing A,B and then a divisor k of their sum, the phase `P→p` pays the ordinary row. This finishes the proof. ∎
 
 **Scope and replay.** No new computations. Log addition here is used as the named classical relative-dimension-one theorem, not an assumption of uniformity in moving models. This takes away the multiplier ceiling in the matched pure charts but still requires a genuine power contact. The reciprocal implication from the ordinary row is not a supply argument. The same F1–F4 restrictions apply; in particular this is a necessary absence of contacts at the F2 failures in its domain, not an existence assertion for h=8.
+
+## 14. Mixed power contact for the full-radical shift
+
+**Theorem (PROVED rel. the inputs of §13).** Let p be an odd prime ≥5. Use (22) and set, for fixed positive integers r,s and `ε=0,1`,
+
+    L=p^ε Q^r,      C=p^(1−ε) Q^s,      P=LC.
+
+Take `h=4,8` or `h=1`. Use positive integers with
+
+    gcd(A,B)=gcd(ABEFk,P)=1,      hEAB=P+k,       Fk=A+LB,
+    D=(hEFB−1)/L   integral and prime to p,      J=hEFA−L.                                      (26)
+
+If `R=A/(L B)` approaches any fixed positive real algebraic ρ at rate `O(Q^(−δ))`, δ fixed positive, then `E(h,p)` follows. There is also the following **payment for four**: take `h=1,F=1` and require `4` to divide some slot among `A,B,D,E,J`, with `p≡1 (8)`. Then `E(4,p)` follows. For even r,s the slot condition is exactly the negative sign of §9.3. In that signed case `p∤D` is automatic: when `ε=0` use `AD=C+B`; when `ε=1` a p-divisible D would give `B≡−1 mod p` since `Q≡1 mod p`, contradicting the sign. We do not need a sign equivalence when either exponent is odd. This mixed test has no ceiling on k, no low-radical condition on k, and **both depths grow**.
+
+### 14.1 Reduction and leading orders
+
+Here D denotes a label, not a denominator lcm. We have
+
+    AD=C F+B,    BJ=P F+A,    DJ=1+hE F² C,    kD=C+hE B².                        (27)
+
+Thus D,J are positive. Take `z/p=(EAB/P,EFA/L,EFB)` as in (3). The denominator lcm is `Q^(r+s)` with common pole set `{1,2}`. Moreover `A≍LB`, `k≤A+LB≪LB` and `hEAB=P+k` imply `B≪√C` and `k/P≪1/√C`. We have the requisite power contact after one corner blowup, as in II of §13.1. In cases settled by §11.3 we get simultaneous finite-place convergence and hence payment, also for the five slots by the recovery in §9.3 when `F=1` (no squares needed for that recovery). The entire dominant-surface argument in §§13.1–2 depends on no other chart data. Thus it remains only to treat §13.3's small function case.
+
+Use the polynomial reduction of §13.3 with `Q=1+γ S^e`, `ord_p γ=0`, `S` of p-order `≫H` and of real absolute value exponential in H. Use `LR` to get A,B in lowest terms, `P x` for k. D as a rational function also becomes polynomial by integrality. The identities hold identically. All coefficients have logarithmic height `o(H)`; those of A,B,E,F,k at zero are p-units by (26). By the same orientation and positivity as before take S positive. The labels A,B,E,F,k stay positive on the positive real line and at zero by (26) at a putative first zero, and similarly D,J by (27). The leading ratio for R is **exactly ρ**, by comparing the leading terms (lower powers cost exponentially little) and algebraic spacing. In particular ρ is rational.
+
+Write `b=deg B`. Hence `deg A=re+b`, `deg k≤re+b`. The identity `hEAB=P+k` gives
+
+    deg E+2b=se,      deg k < (r+s)e.
+
+Indeed if `deg A≥(r+s)e` then `b≥se>0`, so the left side would have degree exceeding either term on the right. The radius-one Gauss norms are all 1 for A,B,E,F,k: as in §3.2 one gets `‖E‖=‖F‖=min(‖A‖,‖B‖)=1`, and `BJ=P F+A` gives `‖B‖≤‖A‖` since `J(0)` is a unit. Thus `‖B‖=1`. Finally `AD=C F+B` gives `‖A‖=‖D‖=1` since `D(0)` too is a p-unit by hypothesis and `ord_p S≫H`.
+
+### 14.2 The prime-to-L orientation
+
+Use `ε=0`. Both D and J are p-integral coefficientwise by (27) and (26) with the norm bounds. They reduce to constants since `DJ≡1`. Also `B≡A D` coefficientwise. The larger degree of A means its leading coefficient vanishes modulo p. But the sum of the p-orders of the leading coefficients of E,A,B is exactly 1 by `hEAB=P+k`, so those of E,B are units. Now `Fk=A+LB` has unit leading coefficient, as does F. In `AD=C F+B` we have `se>b`, so comparison gives unit leading coefficient of D. Its constant reduction implies D is **constant in S**, thus a positive integer of height `o(H)` (not yet bounded).
+
+We have
+
+    hEFB=1+D Q^r,      R=(p Q^(s−r) F/B + Q^(−r))/D.
+
+Normalize to the variable `Y=γ^(1/e) S`, positive on the row, so `Y^e=t, Q=1+Y^e`. In Y the rational function `B/F` has leading coefficient `p/(Dρ)`, exponent `(s−r)e`, and all zeros and poles among the roots of `1+D(1+Y^e)^r`. At every prime q dividing D all these roots have order `−ord_q D/(re)`, strictly negative; the argument Y is integral there. On the other hand the actual B,F are q-units. Thus the leading coefficient and the signed number of roots give
+
+    0=ord_q(p/ρ)−(s/r)ord_q D.                                                  (28)
+
+As `s>0`, D is bounded. This is a finite-prime constraint on the **leading ratio**, not a claim that a bounded-degree polynomial with very small moving coefficients specializes integrally for free.
+
+Fix D on a subsequence. There are now only finitely many possible functions `B/F` in Y, since the roots, multiplicities and leading coefficient are from fixed finite sets. At zero its value is a positive rational `b₀/f₀` in lowest terms (use the original S-polynomials), fixed on a subsequence. The actual ratio converges to it at every finite prime: `Y^e=t→0` there and the chosen algebraic coefficients are fixed. One may extend any fixed embedding of the coefficient field at a prime to each successive argument. Since `(B,F)=1` and `hBF|1+D Q^r`, valuation by valuation we have `h b₀ f₀|1+D`. Also `D|p f₀+b₀` by `AD=C F+B` and the fact B,F are D-units. Take
+
+    A₀=(p f₀+b₀)/D,       E₀=(1+D)/(h b₀ f₀),      k₀=(A₀+b₀)/f₀.
+
+The last is integral since D is prime to `f₀` and `D(A₀+b₀)=p f₀+(D+1)b₀`. These positive integers give the identities at `P=p,L=1`. If `h=F=1` in the input, `f₀=1` and all five slots themselves converge at every finite place by (26)–(27), so the four-slot passes to the limit.
+
+### 14.3 The p-divisible L orientation
+
+For `ε=1` we have `hEFB≡1` by `EB hF=1+LD` and the norms just proved. Thus E,F,B reduce to constants. At least one of E,B has positive degree, and both cannot since the leading p-orders of E,A,B sum to one. Hence A has unit leading coefficient. In `Fk=A+LB` the leading term is a unit too, so F is constant. There are two possibilities.
+
+* **E constant.** Write `U=hE F²`, a positive integer. Then `DJ=1+U Q^s` and
+
+      R=(J+L)/(L(1+LD)).
+
+  Thus `J/D` in Y has leading coefficient `p²ρ` and exponent `2re`: here `deg J=deg A= re+b>re` and L has positive degree. At each prime of U the actual D,J are units. Computing orders of the roots of `1+U(1+Y^e)^s` as in (28) gives `0=ord_q(p²ρ)−(2r/s)ord_q U`, so U and hence E,F are bounded. Fix them. The product and leading ratio of J,D now fix their leading coefficients up to finitely many choices, and the root set is fixed. Their values at zero are positive rationals, and are ordinary integers by simultaneous convergence as in §14.2. The same holds for A,B by `A=(J+L)/(hEF)`, `B=(1+LD)/(hEF)`.
+* **B constant.** Then `AD=F Q^s+B`, and A in Y has leading coefficient `pρ B` and degree re. At any prime of B the argument Y is integral and Q a unit, F is a unit, and so is `F Q^s+B`. Every root in Y is integral there, so all monic root factors at the argument are units. As the actual A is also a unit there, `ord_q(pρ B)=0`. Hence B is bounded. At any prime of F the roots have order `−ord_q F/(se)`. As `(A,F)=1`, we have `0=ord_q(pρ B)−(r/s)ord_q F`, bounding F too. Thus A and D have only finitely many possible polynomials in Y. Convergence to positive integral values at zero follows as before, and extends to E,J by (26)–(27).
+
+In both cases k also converges by (26); the identities give positive ordinary denominators by (3), and any four-slot survives at the prime 2. ∎
+
+**Controls and gap.** The F1–F4 domains are as in §9; no square or composite specialization, no assertion confined to a restricted line, and h=8 would require the same contact hypothesis at a failure, impossible by this result. This proves payment for negative mixed rows with power contact, not their existence. Replay is by the displayed identities only.
