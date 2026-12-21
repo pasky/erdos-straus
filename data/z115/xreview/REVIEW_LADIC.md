@@ -14,6 +14,7 @@ Status: IN PROGRESS.
 | 00:55 | `04b372b11e47fdd2b122ea6057a083027b346b69` | §9 factor-three gap (12)–(14); `scripts/z115_ladic_gap.py`, `data/z115/ladic/gap.txt`; §8 retitled per #14 | ACCEPT-WITH-FIXES (§6.5) |
 | 01:18 | `03067b8479595aa4c3ac53ae9b5038917293fff0` | §10 positive cap 5S≤d+4 (15), 1/5 family at n=24k+1, transfer identities; gap script/data extended | ACCEPT-WITH-FIXES (§6.6) |
 | 01:29 | `3be14e43f4165a352ad0d5872d937bbb82d424ba` | §11 common-dilation transfer (16), square-wave residue formula (17); `scripts/z115_ladic_projection.py`, `data/z115/ladic/projection.txt` | ACCEPT-WITH-FIXES (§6.7) |
+| 01:42 | `93ecb229d9e6bc2014f282a2c4d2dc4b0a906ccc` | §12 regularised Hardy sums at shifted levels, A_g, Möbius projector (20); `scripts/z115_ladic_projector.py`, `data/z115/ladic/projector.txt` | ACCEPT-WITH-FIXES (§6.8) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -54,6 +55,9 @@ Status: IN PROGRESS.
 * #20 — non-primitive t-class transfer replayed (28119 pairs, error bound nearly sharp; t|g ⇒ primitive pays, 32/32);
   never passes at 625/4545; it is a resolution identity for the primitive (u,v) condition, not supply.
 * #21 — pin 7 audit (§6.7).
+* #22 — level-shift tower: a detector of the (already decidable) fixed-pair condition; aggregate over pairs is B3.
+* #23 — bookkeeping of the Möbius projector; screens for any evaluation (625 must give 0; mean-square formulas are square-blind).
+* #24 — pin 8 audit with the requested stress tests (§6.8).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -96,6 +100,9 @@ Status: IN PROGRESS.
 | §11 (17) + error bound | `f17.py` | 16242 random cases, 0 failures |
 | §11 necessary g | hD | `ghD.py` | 54/54 transfers |
 | pinned script pin 7 | `pin7/pr.py` | REPLAY-OK |
+| §12 (14) at shifted levels incl. nonunit | `reg12.py` | 25344 summands (2890 nonunit), 0 failures |
+| §12 A_g vs Σ W_g(t)/t⁴; A_g≥1 on true pairs; W gcd-dependence | `ag12.py` | 512 cases, max scaled err 0.051; 0 violations |
+| pinned script pin 8 | `pin8/` | REPLAY-OK |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author unless noted]
 * **Free lifts (R1.1).** Γ₀(p)/±1 is a free product of ℤ/2's, ℤ/3's and ℤ, so H²(Γ₀(p)/±1;𝔽_ℓ)=0 for ℓ≥5: Heisenberg lifts of
@@ -121,7 +128,8 @@ What the lane established (author labels; my audit in brackets):
    equality in a pointwise-bounded box sum ("cyclotomic trace"); (7)/(8): Hardy-sum separation Z=J_i+J_y−1 and the
    integer lifts F_i≡(i/p) (4); §8: ET Lemma 1.2 Type I/II tests at a pair with the cofactor (u+v)/e computed by J_i+J_y
    (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap; §10: positive cap (d+4)/5 with the square-blind
-   1/5 family; §11: common-dilation transfer to the primitive pair, paid for by g|hD on the witness. [all replayed independently; composite and
+   1/5 family; §11: common-dilation transfer to the primitive pair, paid for by g|hD on the witness; §12: Möbius-projected
+   quadratic detector = weighted Type I+II pair count at p with O(p⁻³) leakage (no lower bound — B3). [all replayed independently; composite and
    L=8 controls behave as F1/F2/F3 require]
 3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
    (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
@@ -213,4 +221,14 @@ exact class decomposition (17) and |S/d−[t odd]/t²|≤(t−1)²/(2td); exampl
 **Audit.** f17.py, gtrans.py, ghD.py independent; pinned script replayed; proofs read.
 **Scope findings.** The vanishing threshold is bought with the condition g|hD on the primitive witness — strictly stronger
 than a match; no supply. NULL agreed. **Fix.** Put the g|hD cost in §11's opening and §0 Scope.
+**Verdict: ACCEPT-WITH-FIXES** (minor). (Fix applied in pin 8.)
+
+### 6.8 Pin 8 — `93ecb229d`
+**Claim (§12, PROVED as an identity).** With regularised J° at shifted levels N_r=n+4uvr, A_g=Σ_{r,h}(S/(gh))² ≥1 on true pairs;
+P(H,L)=Σ_{m≤H}Σ_{a|m}μ(m/a)A_{aL} = 1_match·Σ_{odd t|(u+v)/e}φ(t)/t⁴ + O(H^{−2+ε}+H log L/L), uniform in the pair; summed over all
+needed pairs (height ≤p²) with H=p⁴, L≈p¹² the leakage is O(p⁻³). No lower bound.
+**Audit.** reg12.py (nonunit regularisation, 2890 cases), ag12.py (A_g asymptotics, W gcd-dependence, A_g≥1) independent;
+Möbius/W_t(t) step read; pinned script replayed.
+**Scope findings.** Exact weighted count of Type I+II pairs at p; "≥1/2" is equivalent to ES(p) and is precisely B3. Finite-
+parameter projections can be negative. NULL agreed. **Fixes.** F1 explicit B3 label; F2 sign only asymptotic; F3 screens.
 **Verdict: ACCEPT-WITH-FIXES** (minor).
