@@ -4,10 +4,11 @@ Result: At a prime failure **every** sequence of p-primitive three-term solution
 Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. At `p≡1 (4)`, (10) holds on all pure-sector rows rel. (V), so a squarefull supply cannot distinguish failure there.
 Result 3: In either pure chart, fixed-rate approach to a split rational symmetric ratio transfers even from two **quadratic conjugate** denominators of subpower squarefree discriminant. At the balanced ratio the latter two conditions are incompatible.
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
-Result 5: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Result 5: **No multiplier restriction** in the pure-chart power-contact test for `P=p(1+t)^m` with the two exponent phases of §13. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate. Rel. (V), log addition for relative curves, and the classical inputs there.
+Result 6: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
 Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation).
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -525,7 +526,7 @@ In either pure chart take positive integers A,B,k,
     gcd(A,B)=gcd(k,P)=1,      P=p Q^m,     k|A+B,      hAB|N,
     I: N=1+P k,              II: N=P+k,         h=4 or 8.                         (21)
 
-**Then `log rad k=o(H)` implies `log k=o(H)` (rel. (V)).** Indeed if not, pass to `log k≫H`. Put `E=N/(hAB)`, `F=(A+B)/k`, `R=A/B`, and use
+**ABC-type bound (PROVED rel. (V), independent of ES).** Then `log rad k=o(H)` implies `log k=o(H)`. Indeed if not, pass to `log k≫H`. Put `E=N/(hAB)`, `F=(A+B)/k`, `R=A/B`, and use
 
     I: x=P k,     z/p=(EAB, EFA/P, EFB/P),
     II: x=k/P,    z/p=(EAB/P, EFA, EFB).
@@ -536,7 +537,17 @@ These are reciprocal triples as required, `D|Q^m`, and k is rationally recovered
 
 **Theorem (rel. (V)).** In (21), assume `ord_p t→0` profinitely as an integer exponent as in the example, and `log rad k=o(H)`. If `R=A/B` approaches a fixed positive real algebraic number ρ at rate `O(Q^(−δ))` for **any fixed `δ>0`**, then eventually `R=ρ`, k is bounded and there is a solution at p. The same conclusion holds for either chart separately. No bound `δ≥1` as in §11 is needed.
 
-By §12.2 k has small logarithmic height. Here are details of the one-axis argument (compare `notes/z109/RETURN.md` §§2–3). Take a minimal locus of `(t,k,R)` on a subsequence, passing to smooth models over the small base k, possibly constant, and using Stein factorization. Use boundary the inverse image of the t-ends and the pullbacks of the **strict transforms only** of `R=0,∞` on the blowup of the `(N,R)` product of lines at `(0,0),(0,∞)`, resolving maps and taking reduced support. The count is `o(H)` since at every prime `|ord R|≤ord N` and N is integral. On the generic fibre t is nonconstant. If R were independent of t there, wedge `dlog t ∧ dlog R` with a top differential on the base. Horizontally the poles are at worst logarithmic on the boundary: at any other R zero or pole one must be over `N=0`, and replacing `dt` by `dN/(∂N/∂t)` in the wedge clears that pole since `∂N/∂t` is a unit there (`t=−1` is not a root). After also resolving the ideal `t=∞,R=ρ` the log divisor dominates its exceptional pullback horizontally by the factor `R−ρ` in `dR`; take the closed centre including conjugates. The height gain `≫H` contradicts (V), as vertical losses are `o(H)` by small base height. This proves algebraic dependence over the base.
+By §12.2 k has small logarithmic height. Here are details of the one-axis argument (compare `notes/z109/RETURN.md` §§2–3). Take a minimal locus of `(t,k,R)` on a subsequence, passing to smooth models over the small base k, possibly constant, and using Stein factorization. Use boundary the inverse image of the t-ends and the pullbacks of the **strict transforms only** of `R=0,∞` on the blowup of the `(N,R)` product of lines at `(0,0),(0,∞)`, resolving maps and taking reduced support. The count is `o(H)` since at every prime `|ord R|≤ord N` and N is integral. On the generic fibre t is nonconstant. Suppose R were independent of t there. For a nonzero rational top differential η on the base (1 on a point), take the nonzero form
+
+    ω = dlog t ∧ dlog R ∧ η.
+
+At horizontal divisors it has at most simple poles. An R zero or pole not counted in the boundary must lie over `N=0`, with t finite and nonzero. There
+
+    ω = [N/(t·∂N/∂t)] dlog N ∧ dlog R ∧ η
+
+since base differentials wedge to zero against η. Here `∂N/∂t` is a unit (`t=−1` is not a root). The factor N removes the possible logarithmic pole: writing N and R as units times powers of a common local uniformizer, the wedge of its log differential with itself is zero. This also handles divisors over the two `(N,R)` blowup centres.
+
+Resolve also the pullback of the blowup at `t=∞,R=ρ` in the `(t,R)` product, including all conjugates. The centre lies on just the single `t=∞` boundary component in this chart, so there is an exceptional gain of one. Explicitly at every horizontal prime above the centre use `dlog R=((R−ρ)/R)dlog(R−ρ)` after scalar extension. The prime is in the t-boundary, hence the log divisor of ω dominates the exceptional pullback there, whose order is the minimum of the orders of `1/t` and `R−ρ`. Thus `div ω + boundary` dominates that pullback modulo vertical divisors. All vertical losses, including those from η, can be cleared by adding the pullback of a fixed effective divisor on the base, costing `o(H)` because the base is finite over k of small height. The exceptional height is `≫H` by the real contact, contradicting (V). This proves algebraic dependence over the base.
 
 On the relative curve the same log-degree argument as §12.1 gives just the two t-ends as punctures. Thus `t=c T^d` with T rational on the curve, c on the small base; every other zero or pole of R lies above N=0. Specializing the identity in this polynomial ring is legitimate away from finitely many base points. The mark `N(c T^d)` is irreducible over ℚ on each late specialization: `ord_p c≡ord_p t≡0 mod d`, and each root has p-order `−(1+m ord_p c)/(md)` of reduced denominator `md`, since `1+c T^d` at a root has order `−1/m` in either chart. Here k is a p-unit. Consequently
 
@@ -545,3 +556,82 @@ On the relative curve the same log-degree argument as §12.1 gives just the two 
 with fixed integers b,e after extraction (factor over the base first, use bounded degrees and leading coefficients). As R,N are p-units and `ord_p T≫H`, necessarily `b=0`; real boundedness gives `e=0`. A rational of height `o(H)` at the stated distance from ρ must equal it by the elementary algebraic height lower bound. Thus A,B are fixed, k divides their sum, and `P→p` profinitely pays (21) at p after fixing k on a subsequence. The argument on every contrary subsequence proves eventual equality. ∎
 
 **Scope.** These transfers still do not supply joint contact. The two-axis contradiction in §12.2 applies even to positive instances of ES, so an attempted direct supply via a large powerful multiplier in this regime is ruled out, not supported. The same restrictions as §11 apply to F1–F4; neither a restricted class nor the `h=8` analogue is asserted to supply a row. The arguments in §12 involve no finite computation.
+
+## 13. Arbitrary-rate pure test without a multiplier bound
+
+**Theorem (PROVED rel. (V) and the logarithmic addition theorem for relative curves as specified below).** Fix a prime `p≡1 (4)`, `h=4,8`. Take positive integers t tending to infinity and to zero profinitely, with
+
+    Q=1+t,   H=log Q,   log rad t=o(H),   (ord_p t) log p ≫ H,
+    ord_p t → 0,     ord₂ t → 1        profinitely as exponents.                   (22)
+
+For example take `t=2 (n!)^(n!) p^((n!)²)`. Use (21) with fixed **even** `m≥2` and in I require also `gcd(F,Q)=1`. Assume just that
+
+    A/B = ρ + O(Q^(−δ)),          ρ>0 fixed real algebraic,    δ>0 fixed.          (23)
+
+Then `E(h,p)` follows. There is **no bound on k or its radical**. Conversely any ordinary solution supplies such a sequence: keep the ordinary A,B,k fixed and use the new N in (21). The fixed labels divide as required by phase, including `gcd(kF,Q)=1` eventually. Use (11) for the ordinary charts. In contrast with §9, the cost of the new primes is `H+o(H)`, even if δ is tiny. In contrast with §12.3, the conclusion needed here is payment, not a classification of all rows in the test.
+
+### 13.1 Cutting to a surface and a log-degree dichotomy
+
+Use the z of §12.2. The exact lcm and common index set in §11 hold: `N` is prime to Q, and in I we imposed the condition on F. Use the share model X in §9, with its strict-edge boundary. In I we have an open-edge contact of height `≫H` at the real place: `x=P k` tends to infinity and the last two shares have ratio determined by R. In II, `k≤A+B≪√(P+k)` by comparability, so `x=k/P≪P^(−1/2)`. Blow up the corresponding vertex of X with reduced inverse boundary; R is the direction coordinate, again giving real power contact at a noncorner. In each case blow up the contact point as well (all conjugates) to form X′. The log form on X
+
+    Ω_X = dlog x ∧ dlog R
+
+has divisor minus the boundary (substitute the shares to get up to sign `h ds₂∧ds₃/(s₁s₂s₃)` with `s_i=p/z_i`). Thus on X′ its log divisor is precisely the last exceptional, with real proximity `≫H`.
+
+By §11.1 the pairs `(z,t)` lie on a locus of dimension ≤2. The cases of a curve or a two-dimensional locus with curve image in X are finished by §11.3. We can therefore assume a surface W dominating X with a dense sequence as before. Take the smooth projective resolution mapping to X′ and the t-line. The smooth projective Stein base over t is a rational line with coordinate T such that
+
+    t=c T^d,    c∈ℚ*,    d>0,
+
+by (V) on the base punctured over `0,∞`: those primes cost `o(H)`. Designate the ends in this order. The polynomial `1+c T^d` is irreducible over ℚ because `ord₂ c≡1 mod d` by (22), so the 2-adic order of a root has reduced denominator d.
+
+Use on W a reduced SNC boundary B consisting of the fibres of t at `0,∞` and the poles of z **except vertical components over `t=−1`**. Resolve further so that the horizontal pole curves are pairwise disjoint over `−1` (separate their branches and do not include the new verticals there). Then
+
+    h_{K_W+B} ≤ o(H).                                                         (24)
+
+Indeed the count off primes of Q is `o(H)` by integrality and (22). At primes of Q a reduction meeting B must lie in the finite intersection of a horizontal pole curve with the fibre `−1`, up to fixed primes. Each such point lies on only one boundary component. Blow up these fixed closed points with reduced total boundary. The log canonical gain absorbs that portion of the count as in §11.1, yielding (24) by (V) and arbitrary fixed ε. This applies on any of the stated models with those separation properties. We may discard all proper closed exceptions by the minimal-locus choice.
+
+Here is the classical log addition input used in this section: for a dominant morphism of smooth complex quasi-projective varieties with connected general fibre of dimension one, log Kodaira dimension of the source is at least the sum for base and general fibre (Kawamata, *Addition formula of logarithmic Kodaira dimensions for morphisms of relative dimension one*). Apply to `W∖B → ℙ¹_T∖{0,∞}`. The base has log Kodaira dimension zero. If the geometric generic fibre with its z-poles removed has **positive log canonical degree**, some `n(K_W+B)` has two independent sections. We use only this implication. It descends by base change of section spaces, so (24) gives a nonconstant rational function f over ℚ of height `o(H)` on the sequence as in §12.1. We handle this case in §13.3. First we exclude the alternative.
+
+### 13.2 Logarithmic derivative on the generic cylinder
+
+If the generic log degree is nonpositive, §9.2's two-pole argument works over `ℚ(T)`: z generates a nonconstant curve over this field, and the poles are exactly two rational points. Indeed a constant coordinate leaves a nonzero constant reciprocal sum for the other two by positivity on specialization. Use parameter y on that fibre with ends `0,∞`. On W the form
+
+    Ω₀ = dlog T ∧ dlog y
+
+has effective log divisor `J₀=div Ω₀+B`. Horizontally this is immediate. Vertically away from `0,∞`, `dT=(T−T₀)dlog(T−T₀)` removes any log pole of the wedge over `T=T₀`, even on components omitted at `t=−1`. At the ends the fibres are included. Thus `h_{J₀}=o(H)` by (24).
+
+The ratio `π*Ω_X/Ω₀`, where π denotes the map to X′, has no horizontal poles: `Ω₀` has log order exactly zero horizontally and the horizontal boundary contains the poles of z, hence the horizontal inverse boundary of X′. The ratio is therefore a **nonzero rational function J(T)**. In fact
+
+    J(T) = ± T U′(T)/U(T),      U∈ℚ(T)*.                                      (25)
+
+To see this take residue at `y=0`. Write the first terms of x and R as `x₀(T)y^a` and `R₀(T)y^b`. Expanding the wedge gives the formula with `U=x₀^b/R₀^a`. This uses equality of differentials in the function field, not differentiation of a row.
+
+There can be no pole of J away from `t=−1`. Otherwise above that point the effective log divisor of `π*Ω_X` there would force `J₀` to contain the entire fibre with multiplicities. This is impossible by its small height since `ht(T)≍H`. Include conjugates for a nonrational point. The effectiveness here follows by log pullback, since away from `−1` all inverse boundary components are included. Moreover `J(0)=0`: at primes of t the zero fibre of T has total proximity `≫H`, and its components inside the inverse X′ boundary contribute only bounded costs, as in §11.2. Some remaining component has coefficient zero in `J₀` since its total height is small (pass to a component with proximity `≫H` along a subsequence). Along that component `Ω₀` has a pole and `π*Ω_X` is regular, forcing the zero.
+
+By (25), every finite nonzero zero or pole of U is a pole of J. Irreducibility of `1+c T^d` now gives `U=const·T^a (1+cT^d)^b` with integer exponents. Vanishing at zero makes `a=0`; `b≠0` as J is nonzero. Thus J is a **unit at infinity**. This contradicts the real contact: near the fibre at infinity the log divisor of `π*Ω_X` dominates the pullback of the last exceptional of X′, so its real proximity is `≫H`. Yet it equals `J₀+div J(T)` and hence has real proximity `o(H)` there. For this comparison divisors supported over other fixed finite T-values cost `O(1)` at the real place as `|T|→∞`. This proves the exclusion.
+
+### 13.3 A small function forces polynomial lifts
+
+Suppose f as in §13.1 exists. Resolve the map to its line and take Stein factorization. On this new base all heights are `o(H)`. The function t is nonconstant on the generic fibre by its height. Apply §12.1's relative log-degree argument with **just the t-ends** as boundary. Thus on the new rational generic fibre
+
+    t = γ S^e,      e≥1,     γ on the small base.
+
+Here S is rational on the rows, `ht(γ)=o(H)`. After specialization rescale S by a rational power of p (integer exponent) so `ord_p γ=0`, using `e|ord_p t` eventually by (22). This rescaling has logarithmic height `o(H)`. The actual S has `ord_p S≫H`, denominator of log size `o(H)` since t is integral, and `log |S|≍H` at the real place.
+
+We detail the passage to polynomials since the labels are not assumed to be functions on W. On specializing, R and k are rational functions of S of bounded degrees with coefficient heights `o(H)`. Write R in lowest polynomial terms. After clearing coefficients and the small denominator of S, the gcd at the actual argument has logarithm `o(H)` by the polynomial Bézout identity with resultant of small height (and at most bounded powers of that denominator). Divide both by this signed gcd to realize the **actual** coprime A,B as values of rational polynomials of bounded degree with coefficients of height `o(H)`. Now k, E and F too are polynomials: for each rational function divide out its polynomial part. All coefficients still have small heights. A proper fraction is exponentially small at S while a nonzero difference between an integer and the polynomial part has log size bounded below by `−o(H)`, even with the small denominator of S. Thus the remainder vanishes at S, hence identically by the root bound. Likewise (21)'s identities hold polynomially; a nonzero bounded-degree polynomial of these heights cannot vanish at the actual S. Sign S positive by orientation if necessary. A,B are of equal degree by (23), since a disparity costs an exponential factor.
+
+Work in this specialized polynomial ring with `P=p(1+γ S^e)^m`, `n=me`. All five constant coefficients are p-units by the actual p-units and `ord_p S≫H`. Indeed `p∤EABk` follows from (21); `p∤A+B` follows from the sign (5), still valid for `P=p Q^m` because m is even, Q is odd and `gcd(AB,P)=1`. Thus `p∤F` too. Use the multiplicative p-adic Gauss norm of §3.2 at radius one. In particular `‖P‖=1/p`.
+
+**II.** As in §3.2, `‖E‖‖A‖‖B‖=‖k‖`, `‖F‖‖k‖≤max(‖A‖,‖B‖)` force `‖E‖=‖F‖=min(‖A‖,‖B‖)=1`. Then `A(hEFB−1)=P F+B` and its mate force both norms 1 (the parenthesized constants are units). Reduction of `(hEFA−1)(hEFB−1)=1+hE F² P` makes both factors constant, hence A,B,E,F and k constant in reduction. If A,B both have positive degree b, `deg k≤b` in `hEAB=P+k`, so `deg P≥2b` and the leading coefficient on the right has order one. That on the left has order at least two, impossible.
+
+**I.** Now `‖E‖‖A‖‖B‖≤max(1,‖k‖/p)` with the same bound on `‖F‖‖k‖`, so all norms are 1. Modulo p the product `hEAB≡1` makes these three constant, hence F,k too by the sum. Suppose again b is positive. Write `κ=deg k≤b`. Then `deg E=n+κ−2b≥0`, so `b≤n`. If `b<n`, A,B,E,k all have degree `<n` and all their nonconstant coefficients are divisible by p. Use instead radius `p^(1/n)`: after scaling the argument by an element of this absolute value their reductions are still constant. But P now reduces to a nonzero monomial of degree n. This contradicts `hEAB=1+P k`.
+
+For `b=n`, necessarily `κ=n`, E and F constant. The identity
+
+    (hEF A−P)(hEF B−P) = P² + hE F²
+
+is impossible. Indeed (5) as just extended gives `(AB/p)=−1` on the actual row. Thus `−hE` is a nonsquare unit at p by `hEAB≡1 mod p` and `p≡1 (4)`. A root of the right side generates a p-adic extension containing the unramified quadratic field, and has order `−1/n` since `P=p(1+γ S^e)^m`. Its degree is at least `2n` by residue degree and ramification. The two left factors have degrees at most n, a contradiction.
+
+In either chart R now has logarithmic height `o(H)` so (23) forces `R=ρ` by algebraic spacing. Fixing A,B and then a divisor k of their sum, the phase `P→p` pays the ordinary row. This finishes the proof. ∎
+
+**Scope and replay.** No new computations. Log addition here is used as the named classical relative-dimension-one theorem, not an assumption of uniformity in moving models. This takes away the multiplier ceiling in the matched pure charts but still requires a genuine power contact. The reciprocal implication from the ordinary row is not a supply argument. The same F1–F4 restrictions apply; in particular this is a necessary absence of contacts at the F2 failures in its domain, not an existence assertion for h=8.
