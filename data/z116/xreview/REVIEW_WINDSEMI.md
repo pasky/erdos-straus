@@ -125,34 +125,6 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `f72e205eb`) and scope
-**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
-pressure step §19.6 machine-checked by two engines; §19.7 corollary: ≫p^δ edge-disjoint short middles, ≫p^{8/11} free generators at one
-odd winding ≪p^{1/11}) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
-Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
-N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
-at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
-submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §§11–15 NULL for forcing (exact T/Φ values at Type II labels,
-two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
-restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
-cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
-score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
-Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/11} (§19; ineffective,
-reviewed by reading, relaxation only) (fixes of #36 applied at 6adbb3529); a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
-optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
-and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
-I-side hits; reviewer sieve ≤3·10⁶ consistent).
-Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
-corroborated by independent replays).
-
-## 5. Leads inventory (public .leads / .live)
-* KEEP (author): width-one based monoid with fractional B base (pinned §6).
-* KEEP (author): §14 period-product peak as a 9/16 margin for restricted López U_II — margin only, no averaging threshold known.
-* KEEP (author): §15 redistribution abundance at negative anchors — conditional on short words existing.
-* RETIRED (author): raw Hardy transfer on extracted indices (241 counterexample); optimistic reading of one-step descent data
-  (least-element logic, #24); geometric 8/10→6 deletion keeping directions (§§8–10); Fricke-symmetric amplification (forces square D, fails 3361).
-* PINNED since (b12b9edf0): §16–17 parabolic Hardy/HPARITY bridge (reviewed #28).
-
 ### 3.7 `b12b9edf0`
 Replays: author labels/peak/cut/parabolic diff-clean. Independent (`par17.py`, `parL.py`): (24)/(25) H,J readings on all 3,215 parabolic
 lifts, L and (26) on 2,738 lifts, §17 equivalence on 313,554 pairs (315 hits both sides), 0 failures.
@@ -184,3 +156,37 @@ T=√(p log p/Q_j) and the dyadic level count. No gap found. Same wording fixes 
 Replays: author pressure script diff-clean; own `ifs.py` (mpmath, 30 digits) gives tangent values 1.030166/1.022854 and direct
 endpoint values 1.0326/1.0459 at s=9/11; closed forms for b,c match my conjugated block matrices. Pressure ⇒ finite iterate with
 Σ min-derivative^δ>1 (δ>9/11), blocking preserves EISEN/MINWIND hypotheses; (34) bookkeeping re-derived. ACCEPT.
+
+## 4. Overall verdict (at `f72e205eb`) and scope
+**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
+pressure step §19.6 machine-checked by two engines; §19.7 corollary: ≫p^δ edge-disjoint short middles, ≫p^{8/11} free generators at one
+odd winding ≪p^{1/11}) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
+N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
+at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
+submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §§11–15 NULL for forcing (exact T/Φ values at Type II labels,
+two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
+restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
+cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
+score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
+Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/11} (§19; ineffective,
+reviewed by reading, relaxation only) (fixes of #36 applied at 6adbb3529); a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
+optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
+and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
+I-side hits; reviewer sieve ≤3·10⁶ consistent).
+Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
+corroborated by independent replays).
+
+## 5. Leads inventory (public .leads / .live)
+* KEEP (author): width-one based monoid with fractional B base (pinned §6).
+* KEEP (author): §14 period-product peak as a 9/16 margin for restricted López U_II — margin only, no averaging threshold known.
+* KEEP (author): §15 redistribution abundance at negative anchors — conditional on short words existing.
+* RETIRED (author): raw Hardy transfer on extracted indices (241 counterexample); optimistic reading of one-step descent data
+  (least-element logic, #24); geometric 8/10→6 deletion keeping directions (§§8–10); Fricke-symmetric amplification (forces square D, fails 3361).
+* PINNED since (b12b9edf0): §16–17 parabolic Hardy/HPARITY bridge (reviewed #28).
+* KEEP (author): §18 one-index score R≥1/2 exit; forcing a single such y is the open step.
+* KEEP (author): §19 directed coarea + pressure (record), with (34) ν≪p^{(1−δ)/2}√log p for any available anchor exponent δ.
+* OPEN (author .leads 17:07, not a theorem): polylog route allowing one exact cusp alignment in the retained core; the near-axis
+  boundary with a short lattice row is the stated difficulty. EISEN's O(log p) initial allowance blocks any ES deduction anyway.
+* RETIRED (author): global maximizer of jk/(x+y) (6/295 exceptions, #32); uniform linear conductance for arbitrary sublevel sets
+  (long cusp grids are the obstruction).
