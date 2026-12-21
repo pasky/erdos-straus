@@ -1,6 +1,6 @@
 ## §0
-Result: Mixed higher-weight genus signatures at square-mimicking primes are strict positive mixtures of square signatures; low-degree inverse-carry weights cannot localize termwise even to divisor labels from the full ES fibre.   Label: PROVED (relative to the classical inputs specified in §§2–4,7); EVIDENCE (§5); Assessment (§§1,6)
-Scope: Resolves the mixed higher-weight **genus** cone question of `Z60_SIGNED.md` §4.1, not the pure cusp case. The carry obstruction concerns sparse *termwise* support only, for degree `o(p^{1/4}/log p)` polynomials on fixed cells (including quadratic signs), not global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
+Result: Finite-order Darmon points approximate primitive square-twist integral packets even at the numerator-8 failures; mixed higher-weight genus signatures and low-degree inverse-carry weights have independent obstructions.   Label: PROVED (relative to the classical inputs specified in §§2–4,7–8); EVIDENCE (§5); Assessment (§§1,6)
+Scope: §8 uses finite sets of places and allows three moving poles. §7 resolves the mixed higher-weight **genus** cone question of `Z60_SIGNED.md` §4.1, not the pure cusp case. The carry obstruction concerns sparse *termwise* support only, for degree `o(p^{1/4}/log p)` polynomials on fixed cells (including quadratic signs), not global cancellation, arbitrary high multiplicities or ES itself. No implication from a standard open conjecture obtained.
 Review: Cross-model internal hostile Opus, `CAT4.review` R4 on §§1–6 at `80dc6fb40` ACCEPT-WITH-FIXES (scope and attribution addressed); §7 pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -164,3 +164,62 @@ This last bound is uniform for `h≥2`, since `ρ_c≥q_c^{−h}/2`. Choose T by
 The sign argument of `Z60_SIGNED.md` §2 Step 4 applies: with weights `log(l)/l^s`, `s→1+`, the sum of the positive part is bounded by the displayed inequality, the signed sum is bounded by (RS*), so the second moment stays bounded by Deligne. By (RS*) its pole coefficient is `Σ_φ C_φ(m)²`, necessarily zero. First use m=1, then each good prime m: this gives `Σ_ψ c_{φψ} ε_ψ(m)=0` for every φ. Dirichlet and character independence force each anchor zero, including if one ε is trivial. The same Waldspurger square-class comparison as S3 now gives `g_{φψ}(t)² L(1/2,φ⊗ε_ψ)=0` for squarefree t in the local unit-square class. ∎
 
 **Scope and screens.** F1 is the input, not a claim that full ES fails on squares. This sign obstruction also holds for the numerator-8, composite and restricted families whenever the same square test is imposed; it forces no hits at F2–F4. It does not cover integral weights, non-genus Eisenstein series, levels with unrestricted bad-prime sets, or a cusp component whose size is allowed to grow with p. In particular neither a genus-free signed prime-index cancellation nor the validity of any such proxy is supplied.
+
+## 8. Round 2(d): finite boundary weights, even with a bounded positive real patch
+
+**Question (Assessment).** Could a Campana or Darmon approximation conjecture at *all* finite multiplicities, together with the positive component and finite descent, give an integral point by passage to the limit? On a fixed fibre ordinary strong approximation in the positive component already conflicts with finiteness (`GEOMETRY_ES.md` §3). Integral-point density or an integral Manin asymptotic growing with height is not a suitable input there. A finite-weight approximation result, unlike those inputs, might be true. The following construction shows precisely what can still go wrong. The issue is not merely unbounded **real** coordinates or lack of approximation at p.
+
+Use `k=4` or `8`, p any odd prime, and the smooth locus X of `kxyz=p(xy+xz+yz)` (remove the origin, keep the axes). Compactify by resolving the four nodes of its projective cubic as in `GEOMETRY_ES.md` §2.1–2.2. The boundary consists of the strict transforms of the triangle at infinity, the exceptional curves over its vertices, and the exceptional curve over the origin. Off `2p` use this blow-up model. A strict finite-order Darmon point here means a rational point of X whose intersection multiplicities with **each** boundary component outside `2p` are multiples of `m≥2` (zero allowed). This implies the corresponding Campana lower-multiplicity conditions. At `2,p` we will impose actual integral primitivity instead. We work on `xyz≠0` in the generic fibre, not with the axes deleted from the integral model.
+
+**Theorem (PROVED relative to Chebotarev and the prime number theorem in fixed progressions).** Prescribe any positive real solution and, at any fixed finite set S including `2,p`, any local solutions `(x_l,y_l,z_l)` with nonzero coordinates satisfying
+
+* all three integral, at least one a unit, and `x_l y_l z_l` a local square;
+* `x_p` a unit and `χ_p(−x_p)=−1`.
+
+For **every** m and arbitrarily small neighborhoods of those solutions there is a positive rational solution approximating them simultaneously, integral and primitive at every finite prime except three distinct arbitrarily large primes outside S. The three coordinates in lowest terms have denominators **respectively** `B^m,u^m,t^m` for those primes. These are strict Darmon points as above, and when m is even their product is a rational square. In particular for any finite list of orders one can work in the *same* global square twist by choosing a common even multiple. There is no height uniformity in m or S.
+
+**Local preparation.** Write `R=y/z` and `A_l=k x_l−p`. Avoid `A_l=0` by arbitrarily small perturbations if necessary: vary x with y fixed and solve for z, preserving the open local requirements. Then
+
+    y=p x(1+R)/(kx−p),        z=p x(1+R)/(R(kx−p)).             (6)
+
+Since `x_l/R_l` is a square, take `V_l=√(x_l/R_l)` and `U_l=x_l/V_l`. Both are integral and coprime locally. Indeed if `l≠p` and `v_l(x_l)=a>0`, one of y,z is a unit by primitivity, and the other has valuation a by the reciprocal equation. Thus `v_l(R_l)=±a`. For x a unit away from p, y,z have equal valuation since `1/y+1/z` is integral. At p with x a unit that sum has valuation `−1`; unequal valuations would force `{v_p(y),v_p(z)}={0,1}`, impossible by the square condition. Hence U,V are both p-units.
+
+Let `D=∏_{l∈S} l^{v_l(A_l)}`. This is prime to `2p`; each `l|D` has `(-pk/l)=1`. In fact `R_l+1=A_l y_l/(p x_l)` is then divisible by l, and `x_l≡p/k (l)`, so `x_l/R_l≡−p/k` is a square. Here and below `(-pk/l)` at odd primes denotes the Legendre symbol.
+
+**The prime constraint.** Choose a positive integer V arbitrarily close to all `V_l` by CRT, and write `V=V_S V_0` with `V_S` supported on S and `V_0` prime to S. In particular `p∤V`. Take a prime B outside S, very large and congruent to 1 both to the needed local precisions and modulo `V_0²`. Seek
+
+    A=D a,  a prime,     U=(A+pB^m)/(kV),    x=UV/B^m.
+
+Prescribe `A≈A_l` at each l in S to sufficiently high finite precision, and `A≡kV−p mod V_0²`. These are fixed reduced progressions on a: locally divide out the known valuation of D; the other congruence is a unit condition away from S. The precisions are chosen after V, before B, so the conditions imply that U is integral locally and as close as desired to `U_l` (continuity of division at `V_l≠0`). At primes of `V_0` they give `U≡1 mod V_0`. Thus U is a positive integer coprime to V. Impose also
+
+    −p/(kV²) is an m-th power modulo a.                         (7)
+
+We show that this joint requirement has positive prime density, with a prime number theorem, **for fixed congruences and V,m**.
+
+Let `α^m=−p/(kV²)`, `F=ℚ(α)`. The degree is m by Eisenstein at p. The intersection `F∩ℚ^ab` is ℚ for m odd and `ℚ(√(−pk))` for m even. Here is a proof. Over `ℚ^ab`, adjoining α is cyclic of degree d dividing m since all roots of unity are present. Then `α^d∈ℚ^ab`, so the positive real `(m/d)`-th root of `p/(kV²)` also belongs to `ℚ^ab`. If `m/d>2` it generates a real nonnormal extension (Eisenstein at p and nonreal conjugates), impossible. Since `1,α,…,α^{d−1}` are independent over `ℚ^ab`, expanding the power basis of F in blocks of d shows `F∩ℚ^ab=ℚ(α^d)`. For m even the quadratic subfield is present, proving the assertion.
+
+Enlarge the progression modulus to contain `8p` as a divisor. Its Frobenius fixes the indicated quadratic field: by the split primes of D and quadratic reciprocity,
+
+    (−pk/a)=(−pk/A)=(−k/A)(A/p)=−(−x_p/p)=1.                    (8)
+
+Here the middle denominator A uses the Jacobi symbol; `A≡−p mod k` and `A≡k x_p mod p`. In particular p and A have opposite classes modulo 4, and `(−k/A)=−(−1/p)(k/p)` for both k. Thus the progression automorphism on the cyclotomic field extends to an automorphism fixing F pointwise (restriction to the intersection; the cyclotomic extension is Galois). In a finite normal closure its conjugacy class fixes *some* root of the polynomial in (7) and has the prescribed cyclotomic restriction. Chebotarev gives the assertion after excluding the finitely many bad primes.
+
+Choose a in a fixed positive relative interval about `(k x_∞−p)B^m/D`, with relative width as small as needed. This is possible for all sufficiently large allowed B since `x_∞>p/k`; avoid `a=B` and primes of `2pV`. Now x approximates the real target, and `B∤UV` by the displayed formula for U.
+
+**Two more primes and contact orders.** Choose distinct large primes t,u outside S and prime to `B a U V`, both arbitrarily close to 1 at S, with
+
+    V u^m + U t^m ≡ 0 mod a,     R=(U/V)(t/u)^m ≈ R_∞.
+
+Indeed `−U/V≡−pB^m/(kV²) mod a`, so by (7) impose the needed residue on `u/t`, using `t≡1 mod a`. After B,a are fixed these are fixed progressions: choose t arbitrarily large, then u in a suitable positive proportional interval by the prime number theorem in progressions. At S the chosen R approximates `R_l=U_l/V_l`. With `L=(V u^m+U t^m)/A`, equation (6) gives
+
+    (x,y,z)=(UV/B^m, pU L/u^m, pV L/t^m).                       (9)
+
+Here L is integral: the numerator vanishes mod a and the S-adic approximations make y,z integral at S; equivalently the numerator is divisible by D because `U_l+V_l=V_l(R_l+1)` and (6) imply `v_l(U_l+V_l)≥v_l(A_l)` at `l|D`. It is prime to t,u by construction. Thus the three pole orders are exact, and the product in (9) is `(pUV L)²/(But)^m`. Primitivity away from the poles follows since any prime of U or V is prime to A (by the defining equation, `pB` prime to UV), hence to L as U,V are coprime; at other primes x is a unit.
+
+At a pole, say of z, the projective reduction is the vertex Z. In the chart `Z=1` the three vanishing coordinates are `1/z,x/z,y/z`. The first has valuation m and the others have valuation at least m. On blowing up, the point is in the chart where `1/z` generates the exceptional ideal; the strict transform of the triangle is absent in this chart, and contact with the exceptional curve is exactly m. The other poles are identical after permutation. At every remaining good prime the image is integral and avoids the origin. This proves the theorem. ∎
+
+**Why these places matter (PROVED).** Packets exist simultaneously at every finite place: choose x a unit with `kx−p` a unit and `x≠−1`, taking `χ_p(−x)=−1` at p, and use `R=x` in (6). The sign in (8) is also the precise positive Brauer condition in this primitive square twist. Indeed `BRAUER_TWISTS.md` §2 gives the sole generator `β=(−p/k,1−kx/p)` modulo constants on the cover (p/k is not a rational square). It evaluates trivially away from p and infinity: at odd primes of `kx−p` use the split calculation above, at 2 use `1−kx/p≡1 mod4` for k=4 with the other argument an odd unit up to squares, and `1 mod8` for k=8. At p the symbol is `χ_p(−x)` by the odd local formula and at the positive real point it is `−1`. This computation uses nonzero `kx−p`; the local perturbation handles the excluded locus by continuity.
+
+On the other hand, an **integral** positive primitive square-twist point with x a p-unit requires `II₁` for k=4. In fact y,z are p-multiples by the valuation argument. Write `y/p=aC,z/p=bC,(a,b)=1`. Then `(4x−p)/x=(a+b)/(abC)` is in lowest terms on the left, so `x=abC/gcd(C,a+b)`. Consequently `gcd(x,y,z)=C/gcd(C,a+b)`, and primitivity forces `x=ab`, giving `4ab−p | a+b`. At **3361** this is impossible (F4). At **8/131 and 8/241** even the unrestricted positive integral problem fails (F2).
+
+**Scope (Assessment).** This strengthens a bare one-pole power relaxation (`POWER_LADDER_ES.md` §§2–3) in the approximation direction, using three movable poles instead of one. It is not a one-pole theorem. It also gives Zariski density by real approximation. One can approximate a fixed integral packet on larger and larger finite sets with orders tending to infinity. That is convergence in the product of the local topologies, **not** in the restricted product requiring integrality at every remaining place. Nothing forces the three primes to stay in a fixed finite set. Thus neither existence nor this simultaneous approximation at all finite weights distinguishes the controls; stronger uniform height or fixed-support arguments would be different questions.
