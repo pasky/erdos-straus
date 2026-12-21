@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -16,6 +16,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 14:01 | `ce3d00ac408277203cfb9b571d1da4b12185ec43` §§9–10 + R4 fixes | full (§6 below) + two replays | **ACCEPT** |
 | 14:30 | `d9964fd0b3e5c202fce3053a0573bcb7e129fae3` §11 | full (§7 below) + F2 probe | **ACCEPT** (clarifications C1, C2) |
 | 14:45 | `c3a2c610513ecb0f1daed964928ea6a848006203` §12 | full (§8 below) | **ACCEPT-WITH-FIXES** (FIX-13 expand §12.3 dependence step) |
+| 14:58 | `47a19d132851b739ec6b258494fa23a91ee7b074` §13 + FIX-13 | full (§9 below) | **ACCEPT** (citation polish) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -252,3 +253,26 @@ statement rel. (V), independent of ES.
 
 F2: h-blind, no supply claimed; consistent at 8/131. Triage: §12.1–12.2 BARRIER-SCOPED (rules out a large powerful
 multiplier route even at soluble primes), §12.3 METHOD. No STATUS delta.
+
+## 9. Pin `47a19d132` — §13 arbitrary-rate pure test without a multiplier bound
+
+Claim (rel. (V) and Kawamata's log addition theorem in relative dimension one): for p≡1 (4), h=4,8, rows (21) with
+`P=p(1+t)^m`, m even fixed, t as in (22) (small radical, p-heavy, `ord_p t→0` and `ord₂t→1` profinitely), `gcd(F,Q)=1`
+in chart I, any power-rate ratio contact `A/B=ρ+O(Q^{−δ})` gives E(h,p), with no bound on k.
+
+FIX-13 (§12.3) verified: explicit form `ω`, cancellation over `N=0`, one-component centre, vertical o(H).
+
+Hand verification of §13: exact lcm and uniform pole sets; the two contact geometries (open edge in I; vertex then a
+non-corner direction point in II); Stein base `t=cT^d` and 2-adic irreducibility of `1+cT^d`; (24) by absorption at
+isolated one-component points over `t=−1`; the log-addition dichotomy (used only as "hyperbolic generic fibre ⇒ two
+sections of some n(K+B)"); §13.2 `J=π*Ω_X/Ω₀∈ℚ(T)`, `J=T U′/U` from the `y=0` residue, no poles off `t=−1` (fibre
+height), `J(0)=0` (zero-fibre component with large proximity and coefficient 0 in J₀), `U=c(1+cT^d)^b` ⇒ J a unit at
+∞, contradicting the real contact; §13.3 polynomial passage, (5) for `P=pQ^m` with m even, radius-one and radius-
+`p^{1/n}` Gauss norms, and the `b=n` endgame `(hEFA−P)(hEFB−P)=P²+hEF²` irreducible via the unramified quadratic field
+`ℚ_p(√−hE)` (`(−hE/p)=−1`) and ramification n. No error found.
+
+Polish requested: full Kawamata citation in §13.1 and in the §0 Label; Result 5 should list all hypotheses (pure charts,
+p≡1 (4), m even, both exponent phases).
+
+F2: h-blind; at 8/131 and 8/241 the statement is an absence result, no supply claimed. Triage METHOD/sufficient
+criterion; no STATUS delta. The decisive gap remains a four-specific supply of power-rate ratio contact.
