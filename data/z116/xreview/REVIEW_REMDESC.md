@@ -18,6 +18,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `2d19611bb9fd1c57f263b8dc9da93be0716715ee` + `2e7380246b226798ffd71b39de9130838b7ce5df` | §13 allowance (log p)^{1/100}; R6 fixes | R6 fixes verified; §13 ACCEPT at proof-sketch level |
 | `167b079dd70457d81626b0cd6704edd84dcd18bd` | §14 singleton sinks with lift cuts, CONDITIONAL on Schinzel H | ACCEPT at sketch level; CONDITIONAL label correct |
 | `86df7df3ee7d57fb554c409acd9fc9d1cec814a9` | §14.4 two certified finite singletons | ACCEPT (independently reproduced) |
+| `d94dd7868c126502dba7b60b9842a21c2f47eece` | §15 pooled-product singletons, CONDITIONAL on H | ACCEPT-WITH-SCOPE (logic sketch-checked; candidate classification single-implementation) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -129,6 +130,15 @@ divisors of u, v, j of every reached state; launch = all Δ-minimizers): 2669916
 with 47 cut labels — identical to the author's counts. 129185809 escapes at depth 1 (to a mark). Controls 14634481,
 16690129, 193 escape through lift cuts 3, 7, 3. Author's verifier replay diff-clean. The two pooled-label marks
 I(35,349,3,22313057) and I(15,9806,1,1319489) verified by substitution. CERTIFIED with two implementations.
+
+## 3h. §15 pooled divisors (pin d94dd7868)
+
+Author replay diff-clean. Hand checks: N is the product of the fifteen §14 fixed parts; 8192 constant candidates =
+half of the odd divisors; with the old digit 1 at 181 the pooled neutral state II t'=227·101, G=1, u=3439 at cost one
+really exists (so the digit change is necessary); the construction order (ℓ-adically transcendental digits at
+5, 37, 181, q; p−1 handled last with frozen exact valuations; one application of H to a degree ≤3 list) avoids
+circularity. The 57344 affine, 19761 quadratic and 8192 constant tests were not re-implemented independently. Label
+CONDITIONAL on H, computations single-implementation.
 
 ## 4. Watch items status
 
