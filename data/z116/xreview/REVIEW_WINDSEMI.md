@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `ecd23ec6b` (§§1–19).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `6adbb3529` (§§1–19).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -29,7 +29,8 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 16:01 | `b12b9edf0e1f7121261795871fe940ae6f18f412` | §16 two parabolic traces ±2 on a Hardy pair with H/J/L cusp readings (24)–(26); §17 both traces on one pair ⟺ c=1 Type I/II for p≡1 (8), y/i≤969 (Pell exceptions beyond) | **ACCEPT** (§3.7) |
 | 16:15 | `b41e008f0375fef367a4ebe2154294108ac1817a` | §18 one-index quadratic Hardy score R: at p≡1 (8), H_p(y)=−1, J_y>0 ⇒ R=1 (⟺ I/II with outer pair (1,y)) or R<3/4; R≥1/2 ⇒ explicit ES decode | **ACCEPT** (§3.8) |
 | 16:42 | `c0758539b6b61def853931f59d4f5f27c4ff29dc` | §19 RECORD candidate: odd paired-positive based winding ≪p^{2/15}log²p at primes ≡1 (4) (trimmed directed coarea; rel. EISEN §§5–12, MINWIND §8) | **ACCEPT-WITH-FIXES** (by reading, §3.9); superseded by ecd23ec6b |
-| 16:45 | `ecd23ec6b8d2e619c88aef8a08e1638d728b41c4` | §19 improved: odd winding ≪p^{1/10}√log p (side detours to P=1, deleted mass O(p log p/T), per-cut T=√(p log p/Q_j)) | **ACCEPT-WITH-FIXES** (by reading, §3.10) |
+| 16:45 | `ecd23ec6b8d2e619c88aef8a08e1638d728b41c4` | §19 improved: odd winding ≪p^{1/10}√log p (side detours to P=1, deleted mass O(p log p/T), per-cut T=√(p log p/Q_j)) | **ACCEPT-WITH-FIXES** (by reading, §3.10); fixes applied in 6adbb3529 |
+| 16:50 | `6adbb35298421697c14fced865c3befd2e8bc120` | wording fixes for §19 (ineffective, by reading, explicit imbalance inequality, multiplicities) | **ACCEPT** |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -61,7 +62,8 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #31–#33 16:19–16:37 — a=1 union zero range via prior census; extremal-maximizer route falsified by 6 exceptions; ground rules for the coarea RECORD.
 * #34 ≈16:46 — pin review c0758539b (below).
 * #35 16:48 — parameter warning for the 1/10 attempt (imbalance ≍ cut at T≍p^{1/10}√log p).
-* #36 — pin review ecd23ec6b (below); #35 resolved by per-cut T.
+* #36 ≈16:49 — pin review ecd23ec6b (below); #35 resolved by per-cut T.
+* #37 — 6adbb3529 applies all §19 fixes; §19 ACCEPT (by reading).
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -114,8 +116,8 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `ecd23ec6b`) and scope
-**ACCEPT** for §§1–18; **ACCEPT-WITH-FIXES** for §19 (RECORD candidate odd ν≪p^{1/10}√log p, by reading) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+## 4. Overall verdict (at `6adbb3529`) and scope
+**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/10}√log p, ineffective, by reading, fixes applied) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
 N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
 at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
@@ -125,7 +127,7 @@ restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior
 cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
 score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
 Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/10}√log p (§19; ineffective,
-reviewed by reading, relaxation only) once fixes 1–5 of #36 are applied; a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
+reviewed by reading, relaxation only) (fixes of #36 applied at 6adbb3529); a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
 and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
 I-side hits; reviewer sieve ≤3·10⁶ consistent).
