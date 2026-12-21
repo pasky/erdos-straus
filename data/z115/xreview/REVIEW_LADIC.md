@@ -2,7 +2,8 @@
 
 Reviewer: RLADIC (Claude Opus 5.5). Author: LADIC (GPT Astra), branch `side-agent/z115-ladic`, worktree `…-agent-worktree-0018`.
 Base `31fba10c0`. Critiques in full: `D/LADIC.review` (D = `.pi/side-agents/campaign-z115`). Replays: `D/RLADIC-scratch/`.
-Status: IN PROGRESS.
+Status: FINAL. Final author SHA `470041e1adf25f893ff1952706c871dec246f8c9` (01:59 stable checkpoint; author stopped after a third provider
+"Request blocked" at ~02:13 UTC, no LADIC.done; director designated this SHA as final). Tree clean at that SHA.
 
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
@@ -16,6 +17,7 @@ Status: IN PROGRESS.
 | 01:29 | `3be14e43f4165a352ad0d5872d937bbb82d424ba` | §11 common-dilation transfer (16), square-wave residue formula (17); `scripts/z115_ladic_projection.py`, `data/z115/ladic/projection.txt` | ACCEPT-WITH-FIXES (§6.7) |
 | 01:42 | `93ecb229d9e6bc2014f282a2c4d2dc4b0a906ccc` | §12 regularised Hardy sums at shifted levels, A_g, Möbius projector (20); `scripts/z115_ladic_projector.py`, `data/z115/ladic/projector.txt` | ACCEPT-WITH-FIXES (§6.8) |
 | 01:53 | `7e4f7184b5672a4d5ae71b9352059e0af8774b05` | §13 sparse additive-mode leakage bound (21)–(22); R24 fixes in §0/§12 | ACCEPT (§6.9) |
+| 01:59 | `470041e1adf25f893ff1952706c871dec246f8c9` | Review-line update only (§0); FINAL author SHA | ACCEPT-WITH-FIXES overall (§5); all 7 replays OK |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -126,7 +128,7 @@ Status: IN PROGRESS.
 * **Forced e (#14).** In ET Lemma 1.2 at a fixed pair, e≤u+v<M and e≡−n (resp. −n⁻¹) mod M force e; §8's gain is only the
   formula (u+v)/e=(J_i+J_y)/g. (Author adopted.)
 
-## 5. Verdict (running; final after LADIC.done)
+## 5. Final verdict (at `470041e1a`)
 **ACCEPT-WITH-FIXES as scoped, Triage NULL.** No CLAIMED item; no ES / Type II / eventual-ES claim is made or supported.
 What the lane established (author labels; my audit in brackets):
 1. *ℓ-adic layer (PROVED, elementary).* An explicit group-ring crossed symbol C (Siegel-unit periods) on Γ₀(p); its mod-ℓ
@@ -139,7 +141,14 @@ What the lane established (author labels; my audit in brackets):
    (e was already forced at a fixed pair, #14); §9: factor-three rigidity gap; §10: positive cap (d+4)/5 with the square-blind
    1/5 family; §11: common-dilation transfer to the primitive pair, paid for by g|hD on the witness; §12: Möbius-projected
    quadratic detector = weighted Type I+II pair count at p with O(p⁻³) leakage (no lower bound — B3); §13: sparse additive
-   modes (≤p^{3−η} per cell) contribute o(1) — the independent-evaluation attempt ends at B3. [all replayed independently; composite and
+   modes (≤p^{3−η} per cell) contribute o(1) — the independent-evaluation attempt ends at B3.
+**Labels.** §§1–4, 5, 6, 8, 9, 11, 12 (as identity), 13 (for that expansion): PROVED, elementary/rel. ET Lemma 1.2; §7: PROVED
+rel. classical θ/η transformations (formula (9) and Hecke (10) independently confirmed numerically by me to 1e−24…1e−28);
+§10: PROVED (lattice argument d≥200 + exhaustive d<200; my scans d<300 and [200,700]); board splits, first-corner tables,
+114601/225289 min-q counterexamples, composite controls: EVIDENCE. Merel's rank criterion is cited via Lecouturier
+arXiv:1709.09114 Thm 1.1 (Merel 1996 unopened); the lane's own statement (cuspidal lift ⟺ M≡0) is proved elementarily.
+**Remaining fix (optional, minor):** pin-2 F1 — one sentence after (5) that the bound is pointwise and equality is the B2
+atom (present in the proof, not in the statement). No other open objection. [all replayed independently; composite and
    L=8 controls behave as F1/F2/F3 require]
 3. *Kills / METHOD-CX (EVIDENCE).* Board collision pairs split by Z (selector only); minimum-q corner rule fails at 114601
    (and 225289); mixed Type I/II edges exist at 8/241 (no payoff); P_A(t) trace retired (no evaluation, degree ≫p).
@@ -150,6 +159,24 @@ on a cover (group-ring cocycle = Γ₁(p) homology) or an exact re-encoding of T
 the cuspidal obstruction is the Merel sum (peripheral, p-invariant); the group-ring Siegel-period symbol yields exact
 Type II/ET dictionaries (records, box trace, Hardy-sum pair test with forced cofactor, 1/3 rigidity gap) but no attainment
 — B2 (`notes/z115/LADIC.md`)." STATUS: none.
+
+## 5a. Leads inventory (from D/LADIC.leads, pinned material only; reviewer opinion)
+| lead (author) | author | reviewer |
+|---|---|---|
+| §2 depth-two (Heisenberg) obstruction = Merel sum at the cusp | keep | keep as dictionary/p-invariant; not loop-local, no forcing |
+| §§1,3 affine group-ring selector, (4) contacts | keep | keep as exact dictionary (= FREE §1 records); selector only |
+| low-jet equality / board-panel splits | retire | agree (generic-coordinate splitting) |
+| P′_A(t) trace, Gram form of N | retire raw trace | agree (no evaluation; degree ≫p; linear relations can't localise zeros) |
+| §§6–9 Hardy separation, divisor-free ET forms, 1/3 gap | keep | keep as dictionary + rigidity; attainment is B2 |
+| direct unweighted sum >1/3; uncoloured mixed I/II transfer | retire | agree (B3; mixed edges at 8/241 don't pay) |
+| §10 1/5 secondary mode | keep classification; retire same-e conversion | agree; square-blind (625) |
+| §11 common-dilation transfer | keep, g|hD stronger than B2 | agree (harder than a match) |
+| §12 Möbius quadratic detector | keep as detector only | agree: weighted pair count, lower bound ⟺ ES(p) = B3 |
+| §13 sparse additive evaluation | retire | agree (B3 in Fourier form) |
+**Excluded (unpinned, post-01:59 `.live` only, not audited as results):** the 02:10 "L=4ℓ generalized Hardy first harmonic /
+weighted reflection kernel / linear independent evaluation" attempt. Reviewer notes on it (#28): at the unshifted level an
+L=4ℓ statistic detects only Type II with ℓ|D₀ (false at 24 primes p≡1 (12) <1500 for ℓ=3, 21 primes p≡1 (20) for ℓ=5);
+with shifted levels that objection lapses and the R23.2 screens (625→0, square-blindness, B3) apply. Retain only as an idea.
 
 ## 6. Pin reviews
 ### 6.1 Pin 1 — `4fff055df`
