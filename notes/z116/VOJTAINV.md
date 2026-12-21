@@ -1,10 +1,11 @@
 ## §0
 
-Result: Xu's inverse sieve cannot be fed by seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem).
-Scope: A concentration obstruction, not ES; in particular this does not model all the shifts of one size-constrained prime.
-Review: none
-Triage: BARRIER-SCOPED
+Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice.
+Result 2: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem; §4 rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 ACCEPT-WITH-FIXES (applied).
+Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
 # VOJTAINV — inverse lines and reverse approximation
@@ -20,7 +21,7 @@ STATUS delta: none
 
 ### 1.1 What the input really is (source audit, Assessment)
 
-[Shisong Xu, arXiv:2612.26206v1](https://arxiv.org/html/2612.26206v1), Dec 16, unrefereed, §4 Prop. 4.1. Fix `0<κ≤1, B≥1`. There are effective `δ₀>0,k₁,H₀,Z₀` depending on those two parameters. At `k≥k₁` one needs **one** set `P` of at least `κk` integer pairs `(f,i)` in `[1,k] × [0,k−1]`, at most `B` per f. At **every** prime `q≤k` except a set of total weight `∑(log q)/q ≤ B`, one needs
+Shisong Xu, arXiv:2612.26206v1 (`D/sources/xu_2612.26206.html`, cached Dec 16 2026 version), unrefereed, §4 Prop. 4.1. Fix `0<κ≤1, B≥1`. There are effective `δ₀>0,k₁,H₀,Z₀` depending on those two parameters. At `k≥k₁` one needs **one** set `P` of at least `κk` integer pairs `(f,i)` in `[1,k] × [0,k−1]`, at most `B` per f. At **every** prime `q≤k` except a set of total weight `∑(log q)/q ≤ B`, one needs
 
     i+τ_q = λ f  in F_q,   λ ∈ Λ_q,    1 ≤ m_q = |Λ_q| ≤ B(δ₀+q^(−1/14))q.       (X)
 
@@ -44,7 +45,7 @@ In particular the primes with `m_q≤ηq` have weight at most `(2η+o(1)) log k`
 
 **Proof.** Adapt Xu §4. Put `R=⌊k^s⌋`, `N=(R+1)(R+2)/2`, `S=∑_{j=0}^R j(R−j+1)`. A nonzero N-row evaluation minor of the monomials of total degree ≤R has absolute value ≤`N! k^(2S)`. For each q replace each column `X^i Y^j` by `X^i Y^(j−m_q h) F_q^h`, with `h=⌊j/m_q⌋`, `F_q=∏_{λ∈Λ_q}(Y+τ_q−λX)` lifted integrally. This is unitriangular in Y-degree. Its q-divisibility gives valuation at least `S/m_q−N`, which is `≥(1−o(1)) S/max(m_q,ηq)` uniformly as `m_q≤k^b=o(R)` (use sets without repeats). This proves (1) if the rank is full.
 
-Otherwise P is on a curve of degree ≤R. For an irreducible nonlinear component over ℂ of degree r not fixed under conjugation up to scale, there are ≤r² real points. For a real one, divide the box into squares of side `w=⌈k^(1/4)⌉`; grid intersections and the leftmost point of each component wholly inside a square (`G=G_Y=0`) give `O(rk/w+r²)` occupied squares. Mark one point in each. For each nonzero displacement of sup norm ≤w there are ≤r² pairs by Bézout with the translate: invariance would force a line. Nonlinear components in all thus cost `O(Rk/w+R²w²)=O(k^(1−Ω(1)))`. Vertical lines cost `≤R k^o(1)`. Some nonvertical line therefore contains `n≥k^(1−s−o(1))` points with distinct f. Spacing gives `Di=c+Af` in integers with `0<D≤k^t, |A|≤k^t/2, |c|≤k^(1+t)` for large k (the primitive direction `(D,A)` has sup norm `≤k/(n−1)`). Except on the primes in (NC) for this c,D, each slope gives at most one class of f. Counting ordered pairs of distinct first coordinates coinciding modulo q and charging divisibility to their differences gives
+Otherwise P is on a curve of degree ≤R. For an irreducible nonlinear component over ℂ of degree r not fixed under conjugation up to scale, there are ≤r² real points. For a real one, divide the box into squares of side `w=⌈k^(1/4)⌉`; grid intersections and the leftmost point of each component wholly inside a square (`G=G_Y=0`) give `O(rk/w+r²)` occupied squares. Mark one point in each. For each nonzero displacement of sup norm ≤w there are ≤r² pairs by Bézout with the translate: invariance would force a line. Nonlinear components in all thus cost `O(Rk/w+R²w²)=O(k^(1−Ω(1)))`. Vertical lines cost `≤R k^o(1)`. Some nonvertical line therefore contains `n≥k^(1−s−o(1))` points with distinct f. Spacing gives `Di=c+Af` in integers with `0<D≤k^t, |A|≤k^t/2, |c|≤k^(1+t)` for large k (the primitive direction `(D,A)` has sup norm `≤k/(n−1)`). Except on the primes in (NC) for this c,D, each slope gives at most one class of f: `(Dλ−A)f=c+Dτ_q` has nonzero right side, including when `q|D` (then also `q∤A` by primitivity). Counting ordered pairs of distinct first coordinates coinciding modulo q and charging divisibility to their differences gives
 
     ∑_{q not excepted in Q} (1/m_q−1/n) log q ≤ log k.
 
@@ -64,4 +65,121 @@ by summing over increasing tuples, with no independence assumption. Union bound 
 
 * For an actual prime p, (NC) is automatic, e.g. `τ_q=p` when `k^(1+t)<p≤k^C` for fixed C, by counting primes in the band dividing `0≠c+Dp`. Likewise `τ_q=1/p` using `cp+D`. But this fact **alone cannot exclude a proof by contradiction**: deriving concentration from failure using the actual size and factors would be exactly the missing new input. The adversarial theorem concerns profiles, not that derivation.
 * Conversely concentration at a small scale may not contradict anything. With p replaced by the all-1 profile (a unit square), `i=f−1` gives `λ=1, τ_q=1` for the whole graph. For any fixed k, primes `p≡1 mod lcm(1,…,k)` reproduce this graph and miss all ET periods ≤k. Xu's line is genuine. No assertion concerning larger periods.
+* At **fixed p** with k growing, any fixed rational `F(p)` gives the very intercept `−F(p)` over ℚ, so (NC) fails on a full band. Here even a rich line through that intercept would not be a contradiction. Xu §5 gets divisibility of `Dn+cd≠0` by almost all large primes up to k, then obtains three ℓ-th powers in arithmetic progression and uses Darmon–Merel. A transfer would have to supply **both** the width input and a contradiction from the line (with a step specific to four); none was found.
 * Replay: the proofs use no computations. Source locations are Xu v1 §§2–4 (especially (3.4)–(3.5), (4.1)–(4.5)) and the branching estimate in BLIND §§1,3. Nothing here rules out nonlocal centres chosen using the full factorization, or producing a Frey packet using a new 4-specific constraint.
+
+## 2. A single chart for arbitrary intermediate depths
+
+Fix a prime `p≥5`, write `E(h,p)` for a three-term positive integer unit-fraction representation of `h/p`. At `P=p^j`, j positive odd, take `0≤r≤j`, `L=p^r`, `C=P/L`. Use positive integers
+
+    (A,B)=1,   p∤ABEFk,   hEAB=P+k,   Fk=A+LB,
+    Q=hEFB−1,            ord_p Q=r.                                              (2)
+
+We take `h=4,8`, or separately `h=1,F=1` in §2.2. The two rational coordinates and the denominators are
+
+    x=k/P,    R=A/(LB),          X=EAB,    Y=C E F A,    Z=P E F B.               (3)
+
+Thus `h/P=1/X+1/Y+1/Z`; the shares after multiplying by P are `h/(1+x)` and the remaining `hx/(1+x)` split in ratio `1:R`. In particular `x,R` parametrize a fixed surface even though the depth splitting can change. In the notation of GEOM §1, the three share valuations are `j,r,0`. The earlier sector uses only the endpoints r=0 or j. The identities
+
+    A Q=P F+L B,               B(hEFA−L)=P F+A                                   (4)
+
+will also control p-integrality in §3.
+
+### 2.1 Completeness (PROVED)
+
+For `h=4,8` this accounts for **every** solution at P with at least one denominator prime to p. To see the only possible cancellation obstructions, use this sign calculation for positive coprime a,b:
+
+    w|a+b,   4ab | P+w or 1+Pw      ⇒      (ab/p)=−(−1/p)                       (5)
+
+when `p∤ab`. Indeed w is odd, congruent to `−p mod 4`. At every odd prime `q|ab`, `w≡−P` or `−1/P mod q`; reciprocity gives `(q/w)=(q/p)`, using Jacobi symbols on the left. For 2 if present, `w≡−p mod 8` gives the same. Hence `(ab/p)=(ab/w)=(−1/w)`. In particular `p∤a+b`.
+
+Write X for a p-free denominator. The largest p-exponent in the other two is at least j; if larger it is repeated, say `j+s`, `s>0`. Write the other two as `p^(j+s) g A,p^(j+s) g B`, `(A,B)=1`, `p∤gAB`. With `k=hX−P` we get `p^s k g AB=X(A+B)`. Hence `AB|X`, `k|A+B`, `p|A+B`. This contradicts (5). So the other denominators can be ordered `C g A,P g B`, `(A,B)=1`, `p∤gAB`. Now `k g AB=X(A+L B)` and `gcd(X,k)=1`. Thus `X=EAB`, `g=EF` with F integral. This gives (2) except possibly the last valuation. For `r<j` use (4). For `r=j`, `Q=P(F+B)/A`; `(F,B)=1` by (2). Take `a=F,b=B,w=Q/P` in the second alternative of (5), using `p∤A`. Then `p∤F+B` as required.
+
+### 2.2 A four-specific entry: a mixed pentagon (PROVED)
+
+Take `p≡1 (8)`, `h=1,F=1` in (2). **No divisibility of E by four is required.** Write `D=Q/L`, `J=EA−L`; both are positive integers and
+
+    AD=C+B,    EB=1+L D,    BJ=P+A,    DJ=EC+1.                                  (6)
+
+This is the pentagon of `LENGTH_THREE.md` §1 with the p-power split. The following sign picks out exactly the five slots:
+
+    4 divides one of A,B,D,E,J    ⇔    χ(AB)=−1 for r even, χ(B)=−1 for r odd,   (7)
+
+where `χ=(·/p)`. Call this a negative row. On specialization `P=p`, `r=0` or 1, any of the five slots pays **four**.
+
+Here are the details. For a positive word `n=tuv−u−v≡1 (8)` with unit continuants, `DEDEKIND_ES.md` §4 gives the five-slot equivalence for `(tu−1/n)` (Jacobi symbol of `tu−1` modulo n), also `(tv−1/n)` by reversal. For a boundary letter 1 this is elementary: `n+1` splits into two factors `(u−1)(v−1)` for `t=1` or `(t−1)v` for `u=1` (and symmetrically), of opposite parity with even factor twice an odd integer. The sign of the dividing continuant is negative exactly when the odd factor is `3 mod 4` by QR. In the first split this gives a slot at its successor; in the second, either `4|t` or `v≡3 mod 4, t≡3 mod 4, 4|tv−1`. If the odd factor is `1 mod 4`, the odd part of the even factor is too and none of the five slots works.
+
+* For r even use the word `(u,t,v)=(A,E,B)`, so `n=P+(L−1)B≡1 (8)` and its slots agree modulo 4 with the five in (7). Its sign is `(AB/n)` since `B(EA−1)≡A mod n`; A,B are units by coprimality. On odd parts of A and B reciprocity computes this sign with `n≡−B mod A, n≡−A mod B`. But `C≡−B mod A`, `P≡−A mod B`, C and P are odd powers of p, and their supplements at 2 agree with n. This gives `χ(AB)`.
+* For r odd use `(A,D,J)`, so `n=P+(C−1)J`, `AD−1=B+C−1`, `DJ−1=EC`. Again all slots agree modulo 4. We have `gcd(E,L)=1` and `p∤J` by (6), so `gcd(EC,n)=1` using `n=AEC−J` and `J=EA−L`. Since C is square, the sign is `(E/n)`, equal by reciprocity to `χ(E)` since `n≡L mod E`. This is `χ(B)` by (6).
+
+At `P=p` the appropriate n is exactly p. Thus the five-slice theorem including the boundary gives `E(4,p)`. There is no analogous payment for eight. This step uses the full mod-four slot equivalence, not simply the existence of nonresidues.
+
+## 3. Fixed curve theorem (PROVED rel. Siegel, §2)
+
+Suppose `j→∞`, `j→1` in the profinite integers and `r→ε` there with `ε=0` or 1. Take rows (2) with either `h=4,8` or the negative `h=1` test of §2.2. If infinitely many `(x,R)` in (3) lie in **any fixed proper algebraic subset of the plane**, then `E(h,p)` in the first case, `E(4,p)` in the second. There is no multiplier ceiling, shape restriction, closeness hypothesis or need for two synchronized rows. In particular at a failure every such sequence eventually avoids *each* fixed curve. This is not a statement with uniformity in the choice of curve.
+
+### 3.1 Two ends
+
+By `ord_p x=−j` the points are unbounded in height. On an irreducible curve through infinitely many (geometrically integral by density), take its smooth projective model. The following functions have values in `ℤ[1/p]` by (2):
+
+    x,    (1+x)R,    (1+x)/R,    (1+x)(R+1)/x.                                  (8)
+
+For example the last is `hEAF/L`. They recover the function field. By Siegel the union of their geometric poles has at most two points and, when there are two, the genus is zero. Indeed use the affine image by (8) and omit the finite bad locus of the birational parametrization.
+
+One end is seen at p since `|x|_p=P`. At the real place pass to limits of x,R on the compactified positive half-lines. For `x→0` the last function diverges. For x tending to a finite positive value, R cannot also tend to a finite positive value. Otherwise `A≍LB`, `k≍P`, `A≥cP` and `EAB≪P`, forcing bounded E,B,F and `L≫P`, impossible since `L|Q=hEFB−1>0`. So one of the middle two functions diverges. In either case the second end has x finite. If `x→∞` instead, then
+
+    h E F B=(1+1/x)(1+1/R) ≥ 2,
+
+so R stays bounded at the real end. Here `r→∞` in ordinary size: for bounded r, `h E F≤2(1/B+L/A)` would bound E,F and at least one of A,B. Then (4) and positivity of both parenthesized multipliers give `A,B=O(P)`, impossible. Thus at p we have `|R|_p=L→∞`. In this last case R distinguishes the ends. Compactness on each local projective curve justifies taking the limits; one end, but not the other, is a pole of x or, in the last case, of R. Hence there are **two distinct rational** poles in the union, since this distinction is Galois invariant.
+
+Choose a rational parameter T zero at the p-end and infinite at the real end. All four functions are Laurent polynomials. Outside p both T and its inverse have uniformly bounded finite-place costs: each extreme power at a pole gives a monic polynomial equation for T or its inverse with coefficients linear in the corresponding integral value and fixed rationals. The root bounds are 1 off finitely many denominator primes, fixed otherwise. Thus on a subsequence `T=c p^n`, c fixed nonzero rational, `n→∞`. If x has pole order d at zero then `j=dn+b` eventually for a fixed integer b. As `b≡1 mod d`, rescale by a fixed rational to use
+
+    Y₀=p^((j−1)/d),        P=p Y₀^d,       L=p^ε Y₀^m,       0≤m≤d.                 (9)
+
+Indeed `ord_p R=−r` gives `r=m(j−1)/d+b′` with fixed integral slope m in the parameter exponent, and `b′=ε` by the phase (`(j−1)/d→0` profinitely).
+
+### 3.2 Specializing at one, not at a root of the curve
+
+Use Y₀ as polynomial variable. By the pole order, `k=P x` is polynomial. The rational function `L R` is a ratio of coprime integral polynomials. Their common divisor at integer arguments divides a fixed nonzero integer by the polynomial Bézout identity. Fix it and the signs along a subsequence. Hence the actual A,B are rational polynomials as well. E,F from (2) are now rational functions integer-valued on an unbounded sequence of integers, so are polynomials: the proper-fraction remainder tends to zero while the polynomial part has bounded denominators. The equations (2),(4) hold identically. All of `A,B,E,F,k` have p-unit constant terms, since `Y₀→0` p-adically and their values are p-units.
+
+The p-integrality argument is essential. For the multiplicative p-adic Gauss norm `‖·‖` on these polynomials, each norm is at least 1. As `‖P‖=1/p` and `‖L‖≤1`,
+
+    ‖E‖‖A‖‖B‖=‖k‖,        ‖F‖‖k‖≤max(‖A‖,‖B‖).
+
+Thus `‖E‖=‖F‖=min(‖A‖,‖B‖)=1`. In the second identity of (4), `hEFA−L` has p-unit constant term by the identity itself, whence `‖B‖≤‖A‖` and `‖B‖=1`. Now `‖Q‖≥p^(−ε)`: if `m<d`, compare the coefficient of degree m in `A Q=P F+L B`, whose lower coefficients vanish. For `m=d, ε=0` the same coefficient is a unit. For `m=d, ε=1` we have `r=j` and the coefficient has order one, since `p∤F+B` at the actual points by (2),(4), hence also at zero. Thus `‖A‖‖Q‖≤p^(−ε)` gives `‖A‖=1`, and `‖k‖=1`. This adapts the Gauss idea in `notes/z109/RETURN.md` §9 without requiring equal leading degrees.
+
+At `Y₀=1` all five polynomials therefore have p-integral values. At every other prime they take integral values by continuity, since `Y₀→1` there by phase. All five are positive for large positive real arguments and stay positive down to 1: at a first zero, `hEAB=P+k>0` and `Fk=A+LB>0` in succession preclude any zero. We have obtained (2)'s two polynomial identities in **positive integers** at `P=p, L=p^ε`; these suffice in (3), without coprimality conditions. For §2.2 we also need the five slots: `D=Q/L` is polynomial by (4) and `A(0)≠0`; at 1 its denominator divides `p^ε` by `EB=1+LD`, and it is p-integral too: `Q=hEFB−1` is p-integral coefficientwise, and when `ε=1` the identity `A Q=P F+L B` gives `‖Q‖≤1/p`. Thus dividing by `p Y₀^m` is legitimate. J is also positive integral by `BJ=P+A` and `J=EA−L`. All slots persist modulo four by continuity. The word at order one now pays by §2.2. ∎
+
+## 4. All-sequence repulsion under failure
+
+**Input (Assessment of status).** Andrew Sutherland's Dec 15, 15:13 UTC rerun, cached `D/sources/sutherland_vojta_dec15.html`, reports all checks pass on `TruncatedVojta`, `EffectiveVojta`, `UnboundedVojta` at `d8a83e95f278`; the three solution exports are byte-identical to Dec 12, the comparator change concerned instance priorities in challenge files. I use only `truncated_height_inequality`, degree one over ℚ, in the form of `notes/z108/GEOM.md` §3 (4): for a smooth projective geometrically integral variety and reduced SNC boundary D, big H and any rational `δ>0`, off a proper closed set
+
+    h_{K+D} ≤ N^(1)(D)+δ h_H+O(1).                                                (V)
+
+Here the count charges each prime meeting D just once, off a fixed bad set. Label: **rel. Lean-checked 383, unrefereed**, using the informal specialization in `notes/z108/HU.md` §3; the statement-to-paper match, including counting-model definitions, is not certified by the rerun or independently audited here. Also use the usual height machine and blowup formula. No effectivity or uniformity over ε, varieties or p is inferred.
+
+**Theorem (rel. (V)).** Fix the assumptions of §3 except the algebraic subset condition. Assume failure of `E(h,p)` (of `E(4,p)` in the negative pentagon case). Put `H=log P`. Then every such sequence satisfies
+
+    log rad((P+k)(A+LB)) = log((P+k)(A+LB)) + o(H).                                (10)
+
+Moreover consider `S=Bl(ℙ¹_x × ℙ¹_R)` at `(0,−1),(−1,0),(−1,∞)`, with boundary Δ the **strict transforms only** of the four toric sides. For **any fixed closed point** of S not at a boundary crossing, the height of the exceptional divisor of its blowup on the lifted sequence is `o(H)`. E.g. on the torus the sum over all places of the minimum of the two log proximities to prescribed nonzero rational `x₀,R₀` is `o(H)`, and any power contact at p to a fixed algebraic value of R in the open side `x=∞` suffices for payment. Similar tests are allowed after any fixed sequence of boundary-corner blowups with reduced total boundary. Thus one may measure secondary directions even at the vertices, but not count approach to a crossing alone.
+
+**Proof.** By §3 the points eventually avoid every fixed proper closed subset, including any chosen exceptional set of (V), also after fixed birational lifts isomorphic over a dense open. Heights of any fixed birational coordinates are `O(H)` by (3) and rational formulas: sorting denominators gives the least ≤`3P/h`, the next ≤`2P` times the least, the last ≤P times their product by positivity. For (10) use the six coordinate sections at `0,−1,∞` on the product. The log canonical height is `ht(x)+ht(R)+O(1)=log((P+k)(A+LB))+O(1)` since both fractions in (3) are reduced. Outside p, the support is among the primes of `k(P+k)AB(A+LB)`, hence among the primes of the product in (10). Apply (V) with arbitrarily small fixed δ.
+
+On S we have `K+Δ∼0`, since each centre was on just one side. Off p the reductions miss Δ: a zero of x costs at most the order of `R+1` by (2), and a zero or pole of R at most the order of `1+x`. In the respective blowup charts these inequalities avoid the strict transforms. Hence `N^(1)(Δ)=O(1)`, also after fixed lifts using only reduced inverse images. Corner blowups add no discrepancy with that boundary. Blowing up the stated point adds one exceptional divisor to the log canonical class, whether the point was on exactly one boundary component or off the boundary entirely. The lifted boundary is still SNC. Applying (V) again proves the claim; the local minimum formula is the usual Weil function for the point ideal. ∎
+
+**What this changes (Assessment).** No ceiling on k, no prior requirement of comparable labels, and no demand for the middle valuation to be 0 or j at each finite stage. In contrast with `notes/z112/DRIFT.md` §§13–14 only **one** row is needed, and the conclusion under failure is for the whole population at the indicated phases. This does not resolve that note's two-row real-only question. The test on the negative pentagon is four-specific even though the geometric repulsion is not.
+
+## 5. Controls and missing supply
+
+**The intermediate phase is indispensable (PROVED).** Take `h=8`, `(p,k)=(131,21),(241,7)`, `r=3`, `A=B=1`, `F=(1+p³)/k`, `E=(P+k)/8` at any odd `j>3`. These are primitive (2) by substitution. They give a constant `R=1/p³` even with `j→1` profinitely, at two actual failures. Thus a bound on r, or a phase just on the maximum depth, is not a replacement for §3. Here `X,Y,Z` would use `C=p^(−2)` on naive specialization. For four the analogous blind construction would not establish (7).
+
+**Finite replay (EVIDENCE, one Python integer implementation).**
+
+```sh
+ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_mixed.py
+```
+
+This uses the divisor identity for the two-term remainder and `z108_geom.py`'s square divisors. Every sorted solution at `5³,5⁵,7³,11³,13³,17³` for `h=4,8` was checked for the §2.1 decoder when primitive. E.g. at `4/5⁵` the populations at `r=0,…,5` were `18,32,48,52,56,36` plus 106 scaled; thus the intermediate case is substantive. Also zero triples at `8/p` for `p=11,17,131,241`, the wrong-phase controls, first unrestricted witnesses for all 14 (★) prime zeros and 3361, §2.2 at `P=p` in a bounded box, and (7) for `j=3`, `A≤120` at `p=17,41,73,89` (respectively 206,188,280,368 negative rows across r). No assertion of a restricted hit. Squares have no negative unit character and the proof uses one prime place; no assertion for 4545. No finite computation is an input to §§3–4.
+
+**Gap (Assessment).** Missing is a supply of negative pentagons or full rows with a forbidden concentration, not ordinary local points. In particular a generic power-scale p-adic approach to a boundary **corner** at intermediate depth has zero log discrepancy. A fixed p (not an averaged integer) and an additional matching datum are essential.
