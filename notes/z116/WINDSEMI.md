@@ -2,12 +2,12 @@
 
 ## 0. Status
 
-Result: At every prime p≡1 (4) the paired-positive based cone has an odd winding ≪p^(1/10) √log p, via a cut-by-cut argument with trimmed primal heights (§19); §§11–18 concern separate exact Hardy exits.
-Label: PROVED (relative in §19 to EISEN §§5–6,8,10–12 and MINWIND §8, including congruence expansion; elsewhere to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
+Result: At every prime p≡1 (4) the paired-positive based cone has an odd winding ≪p^(1/11), via a cut-by-cut argument with trimmed primal heights and a pressure estimate (§19); §§11–18 concern separate exact Hardy exits.
+Label: PROVED (relative in §19 to EISEN §§5–6,8,10–12 and MINWIND §8, including congruence expansion, and a finite integer check in §19.6; elsewhere to ET, the odd-square obstruction and EISEN as specified; §§10,14,18 also finite integer tests; §15 uses the least nonresidue bound); EVIDENCE (examples).
 Scope: §19 concerns a relaxation, odd winding, NOT winding one. §§11–13 count actual triples at primes, not all parametrizations, and do not supply a paying label. Extraction (§§8–10) means keeping six run-center directions, even with arbitrary reordering, projective change and individual rescaling. Not changing or adding rays, or choosing a different submonoid. The rational shear extension has odd-square parity at every winding under width one and exact fractional denominators (§6); its one-turn cases of 8 and 10 runs do NOT have an ES decoder here. No proof of Type II, ES or eventual ES.
-Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; #30 accepted §18. §19 cross-lab by reading, RWINDSEMI #34/#36 ACCEPT-WITH-FIXES (applied); no machine check of §19.
+Review: cross-model RWINDSEMI #5 accepted §§1–4 and #7 §§5–7 with fixes (applied here); #11 accepted §§8–10 with independent finite checks at 3361; #17 accepted §§11–13 (independent small-range replays); #21 accepted §14 (path, gap and screens independently tested; wording expanded per #21–22); #25 accepted §15; #28 accepted §§16–17; #30 accepted §18. §§19.1–5 cross-lab by reading, RWINDSEMI #34/#36/#37 ACCEPT (fixes applied); no machine check of the geometric argument. §19.6 cross-review owed.
 Triage: RECORD (§19, repository comparison, no external priority claim); BARRIER-SCOPED (§§8–10); NULL for forcing (§§1–7,11–18; structural results in §§11–18)
-STATUS delta: proposed §1B if promoted: For primes p≡1 (4), minimum odd θ winding in the actual based paired-positive cone ≪p^(1/10) √log p (z116 WINDSEMI §19, rel. EISEN, MINWIND and their inputs including Bourgain–Gamburd; ineffective, cross-reviewed by reading); not winding one. Supersedes the exponent 1/5 in MINWIND §8.
+STATUS delta: proposed §1B if promoted: For primes p≡1 (4), minimum odd θ winding in the actual based paired-positive cone ≪p^(1/11) (z116 WINDSEMI §19, rel. EISEN, MINWIND and their inputs including Bourgain–Gamburd, finite pressure test; ineffective, §19.6 cross-review owed); not winding one. Supersedes the exponent 1/5 in MINWIND §8.
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND`, `LADIC` = `notes/z115/{MINWIND,LADIC}.md`. Unless noted, p is a prime 1 mod 4. We need *one* payment at the given p; there is no averaging here. In particular a higher-degree theta return is not a payment and a primitive group period is not a primitive positive period. The proposal is to allow a move to change not just the word or trace but **which of the two cusps has a fractional exponent**. This changes Type II to I (§2). The group is larger than Θ; its winding is a path invariant, not an assertion about a modular unit on that larger group.
 
@@ -628,9 +628,9 @@ timeout 60 uv run --offline --no-project python -B scripts/z116_windsemi_score.p
 
 **Theorem (PROVED relative to EISEN §§5–6,8,10–12, MINWIND §8 and their inputs; ineffective constants inherited from MINWIND §8's compactness arguments, reviewed by reading).** At a prime `p≡1 (4)` there is an actual paired-positive return at O with odd winding
 
-    ν ≪ p^(1/10) √log p.
+    ν ≪ p^(1/11).
 
-This supersedes `MINWIND` §8's `p^(1/5)` in the repository. It improves a relaxation, not the winding-one target. We use exactly their `4/5` anchor exponent, not a larger Cantor dimension. The change is to use the balance of a flow **on each distance cut**, not a global budget for all jumps. Retaining enough balance when deleting thin parts of that flow is essential. The two estimates below have different jobs: constant-weight comparisons give a minimum cut capacity from the start, then comparisons with congestion O(T) give a quadratic growth bound as we advance through the layers, by choosing T separately at each cut.
+This supersedes `MINWIND` §8's `p^(1/5)` in the repository. It improves a relaxation, not the winding-one target. With exactly their `4/5` anchor exponent we first obtain `ν ≪ p^(1/10) √log p` (§§19.1–5); §19.6 proves the stated version using the same limit set. The change is to use the balance of a flow **on each distance cut**, not a global budget for all jumps. Retaining enough balance when deleting thin parts of that flow is essential. The two estimates below have different jobs: constant-weight comparisons give a minimum cut capacity from the start, then comparisons with congestion O(T) give a quadratic growth bound as we advance through the layers, by choosing T separately at each cut.
 
 ### 19.1. Graph and notation
 
@@ -725,6 +725,28 @@ Take `T=√(p log p/Q_j)`: this lies in the permitted range at large p since `p^
 
     V_j−V_{j−1} ≥ Q_j ≫ max(p^(4/5), m_j²/(p log p)).
 
-Split at `M=p^(9/10)√log p`. The two end bands `m_j≤M` have `O(1+M/p^(4/5))` middle levels. For `Z<m_j≤2Z` with Z running dyadically upwards from M there are `O(1+p log p/Z)` levels by monotonicity of V_j, counting the first jump into either band separately. Summing and including the `O(log p)` initial and terminal allowances proves the theorem. ∎
+Split at `M=p^(9/10)√log p`. The two end bands `m_j≤M` have `O(1+M/p^(4/5))` middle levels. For `Z<m_j≤2Z` with Z running dyadically upwards from M there are `O(1+p log p/Z)` levels by monotonicity of V_j, counting the first jump into either band separately. Summing and including the `O(log p)` initial and terminal allowances gives `ν ≪ p^(1/10) √log p`. More generally, replacing `4/5` by any fixed available anchor exponent `0<δ<1` in (32) gives
 
-**Scope and screens.** The argument uses the connected signed cover and prime-level expansion and charts, not just gcd of the period semigroup. At squares the odd-winding premise fails, at 4545 the prime-level comparisons are not asserted and even odd winding 3 does not pay, and nothing controls the additional numerator-8 parity at 241 or covers 131 by these hypotheses. There is no restriction to (★) or any proper family of Type II; nor does this size estimate force winding one, even asymptotically. There is no new computational input to §19.
+    ν ≪ p^((1−δ)/2) √log p,                                         (34)
+
+using `M=p^((1+δ)/2)√log p` instead. The admissibility of T follows just as before.
+
+### 19.6. A pressure lower bound for the same anchors
+
+Keep the finite maps `φ₁^(j−1)∘φ_k`, `1≤j≤400, 2≤k≤400` of EISEN §11 Step 3, with `φ_k(x)=1/(2k−x)`. We show some **fixed block length** gives a system meeting the minimum derivative criterion there for `δ>9/11`. This is a pressure argument: one need not take the minimum separately at each letter.
+
+Conjugate by `t=h(x)=x/(6−x)` to `[0,1/5]`, and write ψ for a conjugated map. Put `s=9/11`. Direct differentiation gives
+
+    ψ′(t)^s=(6/(b+ct))^(18/11),
+    b=(5j+1)(2k−1)+5,         c=(5j+1)(2k−7)+5.
+
+This function is convex. Sum its tangents at `t=1/20` over the alphabet. The resulting affine function is >1 at **both** endpoints. Specifically put `m=20b+c`; the tangent values are `(120/m)^(18/11)` times `(11m+18c)/(11m)` and `(11m−54c)/(11m)` respectively, with positive multipliers. Rounding the power down in units of `10⁻⁹` by exact eleventh powers, then rounding the products down in the same units, gives lower sums `1.030009177, 1.022712959` (finite integer check).
+
+Consequently `Σ ψ′(t)^s≥1.02` uniformly. By the chain rule the sum over all compositions of length n at any fixed t is at least `1.02^n`. Each summand loses at most a constant factor on taking its own minimum on the interval: log derivatives of the finite maps are uniformly Lipschitz and the maps have a common contraction ratio less than one, so the log distortion of every composition is bounded by the geometric series. Conjugating back costs only another constant since h′ is bounded above and bounded away from zero. For some fixed n, therefore, the sum of the **original** block minimum derivatives to power s exceeds one. By strictness and finiteness this still holds at a fixed `δ>s`. Equal-length blocking preserves separation, the bounded-digit and bounded-2-run conditions and the limit set. Thus the anchor construction in EISEN and `MINWIND` §8 applies with this δ. Equation (34) now gives the theorem, with the strict power saving absorbing `√log p`. ∎
+
+```
+ulimit -v 900000
+timeout 20 uv run --offline --no-project python -B scripts/z116_windsemi_pressure.py | diff -u data/z116/windsemi/pressure.txt -
+```
+
+**Scope and screens.** The argument uses the connected signed cover and prime-level expansion and charts, not just gcd of the period semigroup. At squares the odd-winding premise fails, at 4545 the prime-level comparisons are not asserted and even odd winding 3 does not pay, and nothing controls the additional numerator-8 parity at 241 or covers 131 by these hypotheses. There is no restriction to (★) or any proper family of Type II; nor does this size estimate force winding one, even asymptotically. The only new computational input is the two tangent sums in §19.6.
