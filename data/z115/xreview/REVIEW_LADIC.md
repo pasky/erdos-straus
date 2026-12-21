@@ -11,6 +11,7 @@ Status: IN PROGRESS.
 | 00:18 | `7e1209baf04b69405752345bda416f1f0a6594cb` | §5 extremal cyclotomic trace (5), `scripts/z115_ladic_trace.py`, `data/z115/ladic/trace.txt`; §1/§3 wording fixes | ACCEPT-WITH-FIXES (§6.2) |
 | 00:27 | `1e636aba7d3c9fbe3f697dcdb3e050b7607762bc` | §6 Hardy separation (7), Dedekind lift (8); §7 Siegel periods (9), Hecke transfer (10), scale spectrum (11); `scripts/z115_ladic_hecke.py`, `data/z115/ladic/hecke.txt` | ACCEPT-WITH-FIXES (§6.3) |
 | 00:36 | `960855d7485ee20d5f3909894b698acc378c92ed` | §8 divisor-free Type I/II matches (I),(II) for unit pairs at any n≡1 (L); `scripts/z115_ladic_match.py`, `data/z115/ladic/match.txt` | ACCEPT-WITH-FIXES (§6.4) |
+| 00:55 | `04b372b11e47fdd2b122ea6057a083027b346b69` | §9 factor-three gap (12)–(14); `scripts/z115_ladic_gap.py`, `data/z115/ladic/gap.txt`; §8 retitled per #14 | ACCEPT-WITH-FIXES (§6.5) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -44,6 +45,7 @@ Status: IN PROGRESS.
   "divisor-free" is no structural gain; the real content is J_i+J_y=(i+y)/e₀ (author agreed 00:44).
 * #15 — square-wave autocorrelation S=Σcos(π⌊Va/d⌋/2) replayed (3864 pairs) and the 1/3 gap (d<400); rigidity of a single
   pair; any use needs weights concentrated on solutions (B3).
+* #16 — pin 5 audit (§6.5).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -74,6 +76,8 @@ Status: IN PROGRESS.
 | pinned script pin 4 | `pin4/m.py` | REPLAY-OK (2.4 s) |
 | mixed edge at 8/241 (42,53,e=95) (live 00:44) | inline | 336|336, 424|22896 ✓ |
 | S=J_i+J_y square-wave formula; S/d≤1/3 unless V≡1 (4d) (live 00:51) | `sq.py` | 3864 pairs; d<400 max 1/3 at (3,5) |
+| §9 dichotomy (12) for d_I, d_II, composite n incl. 625, 4545 | `gap9.py` | 51022 tests, 160 matches (S=d), 0 violations |
+| pinned script pin 5 | `pin5/g.py` | REPLAY-OK |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -134,4 +138,13 @@ indices: 14496 tests, 0 failures. Proof read. Citation checked (CONDITIONAL_ES l
 **Scope findings.** Exact dictionary: the ET divisor (e or t) is computed by a Hardy sum at a fixed pair; the pair search
 with tied modulus Liy is untouched (B2). F1/F3 controls behave as they must (625 none; 4545 Type I only). NULL.
 **Fixes.** F1 §0 dictionary/B2 clause; F2 keep L=8 claims tuple-level only; F3 priority "not checked".
-**Verdict: ACCEPT-WITH-FIXES** (minor).
+**Verdict: ACCEPT-WITH-FIXES** (minor). (#14 deflation — e already forced at a fixed pair — applied in pin 5.)
+
+### 6.5 Pin 5 — `04b372b11`
+**Claim (§9, PROVED + finite check d<15).** L=4, any unit pair: S=J_i+J_y equals d∈{d_I,d_II} on a match of that type,
+else 3|S|≤d (sharp at n=41,(1,13)); via (13)–(14) S is the square-wave autocorrelation under V=1−qi on ℤ/4d.
+**Audit.** gap9.py: 51022 independent tests incl. composite n; sq.py: square-wave bound for all d<400. Proof read.
+**Scope findings.** |S|≤i+y−2 makes the dichotomy contentful only for d<3(i+y), i.e. only at pairs that are already ET
+near-solutions; it is a rigidity of the single pair, not an enlargement of the target. Forcing via averages is B3
+(#15). NULL agreed.
+**Fixes.** F1 small-d scope sentence; F2 §0 keep the dictionary summary of §§5–8. **Verdict: ACCEPT-WITH-FIXES** (minor).
