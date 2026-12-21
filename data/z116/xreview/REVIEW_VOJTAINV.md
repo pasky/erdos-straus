@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT), `04c3c44f8` (ACCEPT-WITH-FIXES, fixes verified in `ce3d00ac4`), `ce3d00ac4` (ACCEPT), `d9964fd0b` (ACCEPT), `c3a2c6105` (ACCEPT-WITH-FIXES, FIX-13 verified in `47a19d132`), `47a19d132` (ACCEPT), `3934a7a6e` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -17,6 +17,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 14:30 | `d9964fd0b3e5c202fce3053a0573bcb7e129fae3` §11 | full (§7 below) + F2 probe | **ACCEPT** (clarifications C1, C2) |
 | 14:45 | `c3a2c610513ecb0f1daed964928ea6a848006203` §12 | full (§8 below) | **ACCEPT-WITH-FIXES** (FIX-13 expand §12.3 dependence step) |
 | 14:58 | `47a19d132851b739ec6b258494fa23a91ee7b074` §13 + FIX-13 | full (§9 below) | **ACCEPT** (citation polish) |
+| 15:05 | `3934a7a6ea5af540493df8811f5f664c01552d60` §14 + R8 polish | full (§10 below) | **ACCEPT** |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -276,3 +277,18 @@ p≡1 (4), m even, both exponent phases).
 
 F2: h-blind; at 8/131 and 8/241 the statement is an absence result, no supply claimed. Triage METHOD/sufficient
 criterion; no STATUS delta. The decisive gap remains a four-specific supply of power-rate ratio contact.
+
+## 10. Pin `3934a7a6e` — §14 mixed orientations with both depths growing
+
+Claim (rel. the §13 inputs): with `L=p^εQ^r`, `C=p^{1−ε}Q^s` (r,s>0 fixed), rows (26) with `p∤D` and any power-rate
+contact `A/(LB)→ρ` give E(h,p); for the signed h=1 pentagon (p≡1 (8)) a four-slot pays E(4,p).
+
+Hand verification: (27) from (26); pole data and lcm `Q^{r+s}`; vertex-direction contact; leading ratio = ρ; degree
+bookkeeping; radius-one norms (constant terms via `P(0)=p`, `D(0)` unit by hypothesis). ε=0: D constant, the root-order
+identity (28) bounds D, limit construction `(A₀,E₀,k₀)` satisfies (26) at p (checked). ε=1: F constant; E-constant
+branch bounds `U=hEF²` via the roots of `1+U(1+Y^e)^s`; B-constant branch bounds B and F. Pentagon: `p∤D` automatic in
+the signed even case; slots converge at all places. No error found. §14 does not need p≡1 (4).
+
+Assessment: §§9–14 are a coherent family of transfer theorems; all are h-blind and the four-specific content is only
+the pentagon payment. The decisive missing object — a supply of power-rate contact that must fail at 8/131, 8/241 —
+is unchanged. Verdict ACCEPT; triage METHOD; no STATUS delta.
