@@ -16,6 +16,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `ceb1ec384` | §0 outcomes, §8 comparison, joint-menu toggles (CONDITIONAL on Dickson) | ACCEPT-WITH-SCOPE (A–C applied) |
 | `242d3077b` | §7 forced common zeros of the `st:15.8` forms; multiplicity bound (6) | ACCEPT |
 | `2d9baf906` | §9 Tate/Witt completeness check, (7), Witt index moment (8)–(9), rank test (10) | ACCEPT (citation fixes G1–G2) |
+| `78d9fb0af` | §9 pointwise convex domination; projection to a bounded-degree hypersurface | ACCEPT (G1–G2 still owed) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -180,12 +181,20 @@ h = 8 at 131, 241 → none.
   above, not merely "each term contains an increment", gives slot-i order ≥ p^i. Triage: the hybrid test is METHOD-CX; (8)
   is a clean lemma.
 
+## Pin 78d9fb0af — degree-uniform projection
+
+* **PROVED (elementary) — ACCEPT.** Re-derived the pointwise domination (m_f(z)/(36d))^R ≤ U(a) by a rational convex combination
+  of 1/p, ord_a G/deg G and 0: base case G = f; products by degree-weighted averages and convexity; the Y-dependent step via
+  min(1,x) ≤ √x, d_H ≤ 2d²/W and 1/d ≤ 1/p; coefficients 1+12+2√72 ≤ 36; Jensen at power R. (8) follows by summing over
+  𝔽_p^b. Projection: renormalising away the 1/p term keeps the bound ≥ β since β > 1/p; G = ∏G_i^{Mλ_i/deg G_i}; the Frobenius
+  splitting G^n = Σ X^i H_i^q with G^n ∈ ((X_j−a_j)^q) on the locus forces every H_i to vanish there; deg H_i < b/β + M/q.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`, `78d9fb0af`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
