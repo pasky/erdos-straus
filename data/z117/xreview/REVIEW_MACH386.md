@@ -17,6 +17,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | `242d3077b` | §7 forced common zeros of the `st:15.8` forms; multiplicity bound (6) | ACCEPT |
 | `2d9baf906` | §9 Tate/Witt completeness check, (7), Witt index moment (8)–(9), rank test (10) | ACCEPT (citation fixes G1–G2) |
 | `78d9fb0af` | §9 pointwise convex domination; projection to a bounded-degree hypersurface | ACCEPT (G1–G2 still owed) |
+| `a64f65c2a` | §9 sharp two-digit cost (ruled-surface interpolation); G1–G2 applied | ACCEPT |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -189,12 +190,24 @@ h = 8 at 131, 241 → none.
   𝔽_p^b. Projection: renormalising away the 1/p term keeps the bound ≥ β since β > 1/p; G = ∏G_i^{Mλ_i/deg G_i}; the Frobenius
   splitting G^n = Σ X^i H_i^q with G^n ∈ ((X_j−a_j)^q) on the locus forces every H_i to vanish there; deg H_i < b/β + M/q.
 
+## Pin a64f65c2a — sharp two-digit cost
+
+* G1 and G2 applied.
+* **Lower bound D/m ≫_δ √p, PROVED rel. (8) — ACCEPT.** Restricting to the fixed-C line cannot lower the index. The cleared
+  determinant has u-weight ≤ 5kD and is nonzero at the winning lift; almost all p bases on the line are rejected; (8) with
+  b = 1, R = 2 gives D/m ≥ (δ/180 − o(1))√p.
+* **Interpolation with weight ≤ 2(⌈36√p⌉+1)m, PROVED rel. ruled-surface intersection theory and Nakai–Moishezon — ACCEPT.**
+  Checked on 𝔽_p = ℙ(𝒪⊕𝒪(p)): H = S+pF, H² = p, H·S = 0, H·F = 1, and H⁰(aH) is the polynomials of weight ≤ ap. A chain of
+  p infinitely-near blowups along v = 0 turns the Witt index into the order on the last exceptional. D₀ = aH − ΣE_ij is nef
+  (affine curves by Cauchy and (8); S, F and the strict exceptionals directly) with D₀² > 0. ND₀+A is ample. The effective
+  NH−A misses the desired lift. Weight and order bookkeeping, product selectors and descent to 𝔽_p were also checked.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`, `78d9fb0af`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
+At `82ec9b0af`, `7cd859598`, `16af69462`, `ceb1ec384`: ACCEPT-WITH-SCOPE; `242d3077b`, `2d9baf906`, `78d9fb0af`, `a64f65c2a`: ACCEPT. No ES claim, no B2 transfer. All six named modules (S, R, B; V, T, A) audited.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
