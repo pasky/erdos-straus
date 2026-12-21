@@ -11,6 +11,7 @@ Reviewer-originated mathematics is marked "(reviewer)"; it is unverified by the 
 | author SHA | note sections | verdict |
 |---|---|---|
 | `82ec9b0af` | §§0–3 (toric log-tangent decoder; window theorem; screens) | ACCEPT-WITH-SCOPE (fixes 1–4 below) |
+| `7cd859598` | §§0–6 (+ quadratic orbit test, 386 arithmetic-square/mask/code audit, Vojta constructions) | ACCEPT-WITH-SCOPE (fixes 5–9 below) |
 
 ## Independent source verifications (reviewer)
 * S:1701–1766 Prop `abseed:requests` (TeX): p is chosen with log p ~ (log M)^{1/102}, split completely in F; a switch requires
@@ -49,9 +50,8 @@ ranges over all of [1,J], so u can be ≍ p; only v is small.
 η(α) = max_{1<β<2} min(2−β+β log(β/2), 1−β+β log β − α), attained at β = (1+α)/log 2:
 η(0) = 0.0861, η(0.1) = 0.0459, η(0.2) = 0.0189, η(0.3) = 0.0040, η(0.35) = 0.0007. A heuristic (a hit needs
 2^{ω(p+v)} ≳ L·v, i.e. ω(p+v) ≥ (1+θ)λ/log 2 for v = L^θ) reproduces the same threshold, so the exponent is the natural one.
-Independent replay (exact test of the §2 reduced condition: ∃ j ≤ J with a (★)/h-line hit whose tied factor d has smallest
-prime factor > J/2; C engine with an spf sieve, source in the appendix), fraction of primes in (X,2X] that **do** have a window
-denominator:
+Independent replay of a **necessary** condition (∃ j ≤ J with a (★)/h-line hit whose tied factor d has smallest prime factor
+> J/2; C engine with an spf sieve, source in the appendix), fraction of primes in (X,2X] passing it:
 
 | α, C, h | X=1e5 | 1e6 | 1e7 | 5e7 |
 |---|---|---|---|---|
@@ -59,8 +59,19 @@ denominator:
 | 0, 1, 4 (J=p) | 0.568 | — | 0.551 | 0.546 |
 | 0, 1, 8 | 0.335 | — | 0.336 | — |
 
-The decay 0.568→0.546 between L ≈ 11.5 and L ≈ 18.4 matches (18.4/11.5)^{-0.086} ≈ 0.96. So "almost all primes" is purely
-asymptotic: the exceptional set is the majority of primes at every computable scale.
+Exact decoder test (every prime q | d private, i.e. q > j−1 and j+q > J; d squarefree; ord_q z_j = 1;
+`D/RMACH386-scratch/window_exact.c`, the appendix source plus this privacy check), fraction of primes that **do** have an
+admissible denominator. It reproduces the author's independent count 3252/8392 at X = 1e5 exactly:
+
+| α, C, h | X=1e5 | 1e6 | 1e7 |
+|---|---|---|---|
+| 0, 1, 4 | 0.3875 | 0.3729 | 0.3736 |
+| 0, 1, 8 | — | 0.2115 | — |
+| 0.2, 1, 4 | — | 0.398 | — |
+| 0.3, 1, 4 | — | 0.554 | 0.5505 |
+
+The fractions are flat in X, as predicted by η(0) = 0.086 and η(0.3) = 0.004. So "almost all primes" is purely asymptotic:
+more than a third of primes up to 2·10^7 are in the exceptional set.
 
 **§3 screens — ACCEPT.** F1 (T1 Jacobi argument), F3, and F4/3361 (z_5 = 99·679, 99 not squarefree, 7 | z_5 and
 z_12 = 161329 = 7·23047) re-checked. Brute-force replay of hjuv−u−v = n: 3361 → only (j,d,d′) = (5,99,679); 409 → none;
@@ -74,12 +85,36 @@ h = 8 at 131, 241 → none.
    denominator).
 4. Minor: the factor (a+1) in the row-one exclusion is unnecessary; J > 4p+2 is trivially empty.
 
+## Pin 7cd859598 — §§4–6 and the revised §0
+
+* §0 now has Triage METHOD-CX and the right Scope (fix 2 done). Fixes 1, 3 and 4 were still owed at this pin.
+* §2 example verified: 78121 ≡ 1 (840) is prime; u = 7102 = 2·53·67; d = 85223 is prime; 1+12p = 11d; x = 3u = 21306,
+  P⁺(x) = 67, x/P⁺(x) = 318.
+* **§4 orbit test, PROVED rel. Weil — ACCEPT.** s ≡ −(N+1) (mod t²) makes (x+1)/t integral (trace (s+2)/t, since s+2 ≡ −tp;
+  norm (N+s+1)/t²). gcd(s,N) = 1 gives coprimality. Both conjugates exceed 1, so h = (log N)/2, the minimum. χ_p(s²−4N) =
+  χ_p(s²−4). The incomplete character sum and the ≤ 2 zero residues are handled correctly. Independent replay of all 19
+  screen traces (`D/RMACH386-scratch/orbit_screen.py`; 9, 4545, 131, 241, 3361 and the 14 (★) prime zeros): all conditions hold.
+  This is the algebraic-point analogue of z113 `LIT.md` §4 item 1 ("rational points are free") and should cite it.
+* §4 descent: correct. Fix 5: q | N splits in the level's own quadratic field (Δ ≡ s² mod q); other levels may ramify q in
+  the compositum, which scales valuations uniformly and leaves the contraction (N)^{max(a,b)}. Add this sentence.
+* §4 Lean distinction: verified (`ShaFiniteness/Twist/Defs.lean:41–45` `Hard`; `Twist/Approx.lean:36–40` `Often` = a fraction ≥ r
+  of the embeddings `FinEmb K p`). Fix 6: the Lean `Often` has no "conditional on the embedding of F′" clause, unlike TeX Def
+  `2a:switch`; mention it.
+* §5 source quotes spot-checked against R:9633–9676 (`B:gp`), R:37696–37735 (`wI:band`, `wI:digitthm`: codim ρμ, μ = tℓ;
+  containment for w > t log 2, equality only for w > t log p) and S:44442–44484 (`edge:main`: small pairing difference for
+  some nonzero e, not a prescribed group difference). Fix 7: in `B:gp` the scale is λ = 1/t with t ∈ ℤ≥1, not "each
+  scale λ > 0".
+* §5 projection check: correct. Fix 8: state that the lift W is fibrewise (R:9998–10003), so W(f+c) = W(f) + c·1 and
+  e_J(1) = 0 on bands with inf J > 0. W is not asserted multiplicative.
+* §6: the simulation-of-shape (u = 1, v ≡ (n+1)/(t−1) mod ℓ^s, n′ = (t−1)v−1 ≡ n) is correct and trivial; Assessment.
+  Fix 9: none beyond keeping the label Assessment.
+
 ## Duplication check
 No duplication of z108 `FAMILY.md` (family 385), z112 `GAIN2.md`/`DRIFT.md` (Dec 14 manuscripts B/H/A, EMW), z113 `LIT.md`
 (headline 386 statements and their B2 transfer: §4 there) or z116 `VOJTAINV.md` (Vojta as a black box) found at `82ec9b0af`.
 
 ## Verdict
-At `82ec9b0af`: ACCEPT-WITH-SCOPE. No ES claim, no B2 transfer.
+At `82ec9b0af` and `7cd859598`: ACCEPT-WITH-SCOPE (fixes 1, 3–8 owed). No ES claim, no B2 transfer.
 
 ## Appendix: replay source (`D/RMACH386-scratch/window.c`)
 Usage `./window X C alpha h` (`gcc -O2 -o window window.c -lm`; memory ≈ 16X bytes).
