@@ -78,7 +78,7 @@ Scope fixes: no standard conjecture asserts "Darmon/Campana approximation at all
 heuristics *predict* such points on this boundary (−(K+(1−1/m)D) effective), so §8 confirms expected density rather than
 screening a premise; cite z77 DISPROOF_KUMMER q^{mM} repairs alongside POWER_LADDER_ES; triage METHOD-CX.
 The primitive-integral ⟹ II₁ lemma (x = abC/gcd(C,a+b), gcd(x,y,z) = C/gcd(C,a+b)) re-derived; consistent with the
-known non-primitive 3361 solutions (gcd 25 and gcd 29·… in FRONTIER §4 item 14).
+known non-primitive 3361 solutions (gcd 25 and gcd 29 for the two Type II solutions in FRONTIER §4 item 14).
 **§9 (ACCEPT-WITH-SCOPE, relative to z111 STEER §4 and z84 BUDGET_MULTI §1.2).** The algebraic/combinatorial core
 (forced-window identification, S_q ∌ −1, proper-quotient markers, (10), last-factor switch with |e_j − e_t| ≤ 2,
 Brun–Titchmarsh O(1/q) harmonic cost) re-derived; the clean-scale prime transfer is taken from the cited reviewed notes.
