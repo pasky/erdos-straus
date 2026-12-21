@@ -1,7 +1,17 @@
 # REVIEW_CRTWIND — cross-lab live hostile review of CRTWIND (z115)
 
 Reviewer: RCRTWIND (Claude Opus 5.5). Author: CRTWIND (GPT Astra), branch `side-agent/z115-crtwind`.
-Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.review`.
+Status: FINAL (author .done 02:06 UTC). Critiques R0–R21 appended live to `.pi/side-agents/campaign-z115/CRTWIND.review`.
+
+**Final verdict at author SHA `245b972f5ea745998942837f7e30cce3a6d5d6e0`: ACCEPT-WITH-FIXES** (minor, non-blocking; §5).
+No ES proof, disproof or CLAIM; none warranted (no D/CLAIMED file needed). The lane's target mechanism — a Zagier
+two-involution parity proof on CRT/Pell windmill carriers — is refuted in every form tried (R1 doubly exponential escape
+of ordinal lifts; §6 2017/2377 barren anchor components; §8 28921/51913 barren odd components; §12 13148689 single-step
+contacts; §13 single-flip connectivity of the whole negative genus collapses component parity to "some negative class
+carries a mark"). Positive outputs: a 2:1 encoding of all ES solutions as exits on two sheets (re-encoding of Z62_PARITYF
+Rem 1.6), a finite two-type chamber with marks ↔ unordered solutions (bijection, independently confirmed), the Rédei-odd
+Pell carrier with a unique fixed point (classical content: 4 | h(−4p)), and explicit least-nonresidue/cap bounds
+(41q² ≤ 9p at p≡1 (8), ±1 (5); 4e*(p)+3 ≤ 3√(p/41)) — side results, RECORD-secondary, priority unchecked.
 
 ## 0. Pins reviewed
 | pin (full SHA) | content | verdict |
@@ -13,6 +23,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | 693a2507f0d62ec958c7b75941c9ab5e76012a43 | §10 Hecke-5 + G=1 transposition repair; Prop 9 (odd component ⊇ attachments of coset Q⟨Q²,F⟩; II₁ suffices when that is the whole genus); direct test (4) misses 3361, 229681, 270001, 610681, 684961 ≤10⁶; χ-matched calibration shows no advantage | ACCEPT (EVIDENCE/NULL; replay needs data/z58/screens in cwd) |
 | 64c39317e06cea9ac93abfd9e0338cbcc6fd311d | §11 Theorem 10: constructive descent inside each negative ⟨L,F⟩-packet to a token with t ≤ 3√(p/41), d>s, O(log p) stages × O(log p) rotations; least odd norm of every packet ≤ 3√(p/41); minima barren at 3361, 28921, 58321 | ACCEPT (NULL; contraction inequality hand-checked; orbit bound independently checked, `orbit5.py`) |
 | 71b68b0d77fe93039ef6ef79f36c59a0c06fe998 | §12 Prop 11 (four doubly short z114 §9.1 lifts per negative token); one-step all-sign Type I/II contact test; METHOD-CX at 13148689 (46 QB tokens, 1394 I + 95 II flags unmarked) while the full §10 graph reaches a mark via label 10123 | ACCEPT (Prop 11 hand-checked; 13148689 coset barrenness and the 10123 path independently verified) |
+| 245b972f5ea745998942837f7e30cce3a6d5d6e0 (FINAL) | §13 Theorem 12: any two negative class pairs share an odd primitive p-unit norm n ≤ p^{1+o(1)} (one CRT flip bridges them); sharp: n ≥ p/11 for [Q₀³],[Q₀] when 11 splits, p > 11⁴; BARRIER-SCOPED scope paragraph | ACCEPT (hand-checked; least n independently reproduced at 21841, 28921, 58321) |
 
 ## 1. Prior-art screens applied (reviewer)
 * z114 `notes/z114/WINDMILL.md` §9 (Prop 7, Thm 8 convex escape, Cor 9, Thm 10 forest, §9.4 CRT windmills) and its review.
@@ -67,6 +78,9 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   direct Type II hit in QB, 17 outside (`qb.py`).
 * R19 (01:57 UTC): pin 71b68b0d7 audit — seven replays identical; Prop 11 hand-checked; 10123 collision path and final
   solution verified exactly. ACCEPT.
+* R20 (02:00 UTC): §13 sketch agreed; asked to headline it as the lane's BARRIER-SCOPED negative; `share.py` numerics.
+* R21 (02:09 UTC): FINAL audit — eight replays identical at 245b972f5, diff --check clean, lane files only; Theorem 12
+  hand-checked; `bridge_chk.py` reproduces least bridges 2431, 3575, 6611. ACCEPT.
 
 ## 3. Independent reviewer replays (all in `.pi/side-agents/campaign-z115/RCRTWIND-scratch/`, reviewer code)
 | script | what it checks | result |
@@ -81,4 +95,45 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | `qbound.c`, `q5.c`, `q41.c`, `rot5.py` | Lemma 4 and Theorem 8 bounds; rotation invariants | 0 violations ≤10⁸; per-step invariants on 2212 primes |
 | `orbit5.py` | orbit-local 41m² ≤ 9p via own class-group composition | 268 primes < 2·10⁴, 0 violations |
 | `qb.py` | coset Q⟨Q²,F⟩ membership and direct hits at 13148689 | 46/322 in QB, 0 hits in QB, 17 outside |
+| `share.py`, `bridge_chk.py` | §13 common primitive norms; least bridge for [Q₀³],[Q₀] | all pairs share n ≤ 0.68p (6 primes); 2431/3575/6611 match |
 | `crit.c`/`crit2.c`, `crit5.py` | superset of the §10 label criterion | misses only 193, 3361, 12433, 73417, 549553 among p≡1 (24) ≤3·10⁷ |
+
+## 4. Labels and triage (reviewer's reading of the final note)
+| item | label (agreed) | triage | STATUS/FRONTIER recommendation |
+|---|---|---|---|
+| §1 Lemma 1, §4 Prop 3 (exits/marks ↔ ES solutions) | PROVED elementary (re-encoding of Z62_PARITYF Prop 1.2/Rem 1.6) | NULL | none |
+| §2 ranked chart-switching T, §3 orbits | PROVED by substitution; finite closure tautological; ordinal lifts escape (EVIDENCE R1) | NULL | none |
+| §5 Lemma 4 (q+2 ≤ √(p+8)), §9 Thm 8 (41q² ≤ 9p at p≡1 (8), ±1 (5)), cap 4e*(p)+3 ≤ 3√(p/41), p≡1 (8), p≥41 | PROVED (existence of q rel. Dirichlet or Pollack 2018 Thm 1) | RECORD-secondary | STATUS §1B explicit-estimate replacement only **after** a LIT priority pass on the least-nonresidue lemma; cross-lab review: this report (R4, R6, R10–R12) |
+| §6, §8, §12 (2017/2377, 28921/51913, 13148689) | finite enumeration, independently reproduced | METHOD-CX | one merged FRONTIER §6 line (below) |
+| §7 Thm 6 (U odd, unique Pell point, Q-path), §10 Prop 9, §11 Thm 10 | PROVED rel. Gauss reduction / ideal-form correspondence | NULL (Rédei-classical parity; localisation by norm) | none |
+| §13 Thm 12 | PROVED rel. same | BARRIER-SCOPED | merged into the same FRONTIER §6 line |
+
+Suggested FRONTIER §6 one-liner (merge with the z114 WINDMILL line): "z115 `notes/z115/CRTWIND.md`: chart-switching CRT
+windmills (Type I ↔ II, squareclass-changing) and the Rédei-odd Pell carrier U={2xz=p+D²} (|U|=h(−4p)/2−1, unique fixed
+point) give a certificate-only second involution iff the odd component meets a mark; barren at 28921, 51913 (and coset
+version at 13148689); one CRT sign flip at n ≤ p^{1+o(1)} joins any two negative classes, so component parity only
+restates 'some negative class carries a mark' (B2; §4 item 9)."
+
+## 5. Outstanding fixes (minor; none blocks export)
+1. Review line of the note: "§13 final text reviewed (R21) ACCEPT".
+2. LIT priority check of Lemma 4 / Theorem 8 (least prime q≡3 (4) nonresidue: q ≤ √(p+8)−2 at p≡1 (8); 41q² ≤ 9p at
+   p≡1 (8), ±1 (5)) before any STATUS §1B change; a two-query reviewer web search found only Pollack 2018 (q<p).
+3. Optional: replace "rel. Dirichlet" by Pollack 2018 Thm 1 (elementary existence of q).
+4. Layer replay must run from a tree containing `data/z58/screens` (now noted in the note).
+
+## 6. Leads inventory (from CRTWIND.leads at 02:06 UTC; reviewer assessment)
+* KEEP (author; reviewer agrees as tools, not as forcing): chart-switching CRT turn P=p ↔ 1 with rank-matched mixed signs
+  (§2); finite two-type chamber with the full mark list (§4); Pell carrier U with unique fixed point and one odd Q-path
+  (§§7–8); 5-rotations with Gaussian budget and the orbit-local descent (§§9, 11); four doubly short lifts per negative token
+  (§12); §13 single-flip bridge (sharp exponent).
+* RETIRED (author; reviewer agrees): raw whole-box parity; all-odd-row starts (409); b=1 slice (73, 409); type swap alone;
+  §6 fixed ranked projection (2017); exact projected incidence as forcing (28921, 51913); direct criterion (4) (3361,
+  229681, 270001, 610681, 684961); descent to a marked minimum (58321, 3361); single-step all-sign contacts (13148689);
+  packet-separation parity once single-flip edges are admitted (§13).
+* Reviewer-originated material (unverified beyond the stated numerics, not the author's): R1 escape statistics and the
+  Fibonacci-height heuristic; R14 superset label criterion (all negative tokens, labels t, x_r, x_s, direct Type II exit)
+  missing exactly 193, 3361, 12433, 73417, 549553 among all primes p≡1 (24) ≤ 3·10⁷ — EVIDENCE for a sufficient sub-family
+  of Type II only; its calibration against random labels (author §10) shows no arithmetic advantage, so it is not a TARGET
+  candidate without further structure.
+* Root cause of every death (Assessment, author and reviewer agree): the moving divisor mark (1) — N has a divisor ≡ r mod t
+  — is B2; all parity sources here are class-group/Rédei data (FRONTIER §4 item 9), which cannot see it.
