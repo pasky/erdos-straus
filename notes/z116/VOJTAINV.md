@@ -7,11 +7,11 @@ Result 3: In either pure chart, fixed-rate approach to a split rational symmetri
 Result 4: **Moving denominators (§9):** positive rational triples for `h/p` with aligned denominators on a fixed curve or with power contact specialize to one positive integer triple (rel. (V), moving S); §10 drops all coprimality hypotheses on quadratic k,W. **Full conductor (§11):** for denominators `(a+b)^m` with fixed m and small-radical summands, a noncorner contact matching the conductor up to `o(log(a+b))` already suffices with the stated pole and phase conditions. §12 uses a two-axis obstruction to allow any positive power rate in pure charts with subpower-radical multiplier on a p-heavy shift; in fact those multipliers necessarily have subpower size.
 Result 5: **No multiplier restriction** in the pure-chart power-contact test for `p≡1 (4)`, `P=p(1+t)^m`, m even, with both exponent phases (22). §14 covers the two genuinely mixed orientations too, including a signed numerator-one entry. This covers a full-radical moving shift, even when contact has arbitrarily small fixed positive rate.
 Result 6: **Full shifted-chart rigidity (§17; another negative for this flip):** for `p≡1 (24)` the §14 contacts at `h=4,8` with **unrestricted F** are eventually in a finite polynomial menu in roots of t, lifted from ordinary solutions. The menu can be fixed independently of target and rate (not the onset). Nonconstant balanced deformations actually occur. In §13 the pure contacts just retain the ordinary labels and multiplier.
-Result 7: **Quadratic sharpening (§18):** in II at subpower additive lag from a split target, any fixed power saving in the squarefree discriminant cost forces an exact row. With nonzero lag k is subpower and the discriminant has almost full squarefree part; there is also a quantitative small-power lag bound.
+Result 7: **Quadratic sharpening (§§18–19):** in either chart at `P^(−1+o(1))` contact with a split target satisfying the local checks of §19, any fixed power saving in the squarefree discriminant cost forces an exact row. II also has a quantitative small-power lag bound. I has a genuine exceptional family if the coprimality check is omitted.
 Result 8: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §18 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds and §§7–12 transfers and §12 obstruction rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there); §§13–14 transfers PROVED rel. the same (V) and Kawamata's logarithmic addition theorem in relative dimension one (Kyoto 1977, §13.1), plus the cited classical inputs. §15 supply PROVED rel. Dirichlet, CRT and Hensel; §15 radical costs rel. (V); §16 rigidity rel. §14, binomial criterion, and for the density clause the classical prime-distribution inputs there. §17 rel. §§13–14, elementary Kummer theory, Capelli's criterion and Northcott; §§18–19 rel. (V), including its abc consequence. For (V) the statement-to-paper match is unaudited here.
 Scope: Necessary restrictions and sufficient tests, **not ES**. No joint supply meeting all conditions of a sufficient test at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 ACCEPT.
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied), R3 on c830130cd §6 ACCEPT (cosmetic fixes applied), R4 on 04c3c44f8 §§7–8 ACCEPT-WITH-FIXES (discriminant expansion and wording corrected), R5 on ce3d00ac4 §§9–10 and R6 on d9964fd0b §11 ACCEPT; R7 on c3a2c6105 §12 ACCEPT-WITH-FIXES (expanded the form calculation); R8 on 47a19d132 §13, R9 on 3934a7a6e §14 R10 on 2e8530b99 §15 and R11 on 56aa3f322 §16 and R12 on ba2dc7276 §17 and R13 on 48417ee10 §18 ACCEPT.
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§§5,8,9.4,15) / sufficient criteria, no promotion
 STATUS delta: none
 
@@ -968,3 +968,54 @@ Then c is split since `(D a)²−pD=((p³d−e)/(2p))²`, with `c>4`. The k's ar
 Thus `|z−c|≍P^(−1/2)` (8 is not split), yet `log sf(Δ)=(1/2+o(1))H` by §7.2 on the linear factor, strictly below twice the log contact rate. No actual square is supplied. Both are failures. This leaves no h-blind inference from a strict excess in §7.1 to ordinary payment. The other screens remain as in §7; no computation beyond the displayed arithmetic is needed in §18.
 
 **Gap (Assessment).** The new threshold allows almost the entire squarefree cost when the lag is subpower, but (36) says a fixed saving there is impossible off exact lifts, even at soluble primes. It does not show how to pick a successful rounding for four.
+
+## 19. The other quadratic chart has a real exception
+
+**Combined test (PROVED rel. (V)).** Fix `p≡1 (4)`, h and the pure quadratic data of §7, in either chart. Use a fixed split target `c>4` as there, a **p-unit**, and require `gcd(k,den(c))=1`. Then
+
+    |z−c| ≤ P^(−1+o(1)),       log sf(Δ) ≤ (2−ε) log P                            (37)
+
+for any fixed positive ε suffice: eventually `z=c`, so Δ is square and `E(h,p)` follows. The two local checks are automatic at exactness by `k²W=c N` since `(k,N)=1` and `p∤kWN`. The converse supply from ordinary solutions in §7 still works (with `0<ε<2`). Thus the stronger angular cost buys the relaxation from subpower squarefree part to **any** power saving in either chart. This is a fixed-p sufficiency criterion, not a way of obtaining (37).
+
+**Proof.** II follows from §18. In I, `kW=cP+P^o(1)` in the sense of an absolute error at most `P^o(1)`. The real blowup of §7.1 now gains `≥(1−o(1))H`, since `1/u≤1/P`. Here `log Δ=2H+O(1)` so the count bound there saves at least `εH/2−o(H)` relative to the log canonical height with this gain. Thus on a contrary subsequence use (14) with `P=pT^n`. The polynomial `kW−cP` is a nonzero constant f, a p-unit by the constant terms. Hence `kW=cpT^n+f` is irreducible up to scalar, by root order `−1/n`. Either k or W is constant.
+
+* For constant W,
+
+      Δ=c(c−4)P²+(2c−4)f P+f²−4W.
+
+  Its discriminant as a quadratic in P is `16(f²+c(c−4)W)>0`. The constant term cannot vanish: otherwise f is an integer and `cP=kW−f` integral, forcing c integral by the p-unit condition. No integer `c>4` is split (§8). Therefore `log sf(Δ)∼2H` by §7.2, contradicting (37).
+* For constant k,
+
+      Δ=((cP+f)/k) · (k(c−4)P+kf−4).
+
+  Distinct linear factors with nonzero constant terms are excluded just as above. Coincident roots mean `kf=c`, giving exactness. The remaining case `kf=4` would give `cP=kW−4/k`. Its denominator is exactly k since k is odd. Hence `den(c)=k` by the p-unit assumptions. But `k≡−p mod 4`, so `k>1`, contradicting the coprimality test.
+
+This also proves that the following is the **only possible off-exact family** in I under (37) and the p-unit condition, if that last coprimality test is removed. ∎
+
+**Exception (PROVED by substitution).** Write `c=(r+s)²/(rs)` with positive coprime integers `r<s`; this is the split parametrization. The exceptional formulas are
+
+    k=rs,       W=((r+s)² P+4)/(rs)²,       Δ=W P (r−s)².                          (38)
+
+For fixed p and these fixed parameters, with `p∤rs(r+s)`, (38) works exactly when `h|1+p rs` and `h(rs)²|(r+s)²p+4`, by phase. Then the lag `k²W−cN=4−c` is nonzero and `log sf(Δ)∼H` rel. (V) by §7.2. At `p≡1 (8)` this actually separates four and eight: `h=8` would require `rs≡7 mod 8`, hence `r+s≡0 mod 8`, impossible by the second divisibility. At `p=21121, h=4, r=5, s=19` we have `k=95`, `1+p k≡0 mod 4`, `(r+s)²p+4=4·337·95²`. This is a counterexample to **exactness without the gcd**, not a failure of ordinary ES.
+
+**Limit of this four-specific opportunity (PROVED, small finite screen).** The exception itself is not a universal source. At 241, using `h=4`, (38) requires `r≤√(p+1)` from `4r²s²≤p(r+s)²+4`, and `s|p r²+4`. Here is a complete short replay for this negative and the positive example (trial division including primality):
+
+```sh
+ulimit -v 600000; timeout 15 uv run --offline --no-project python -B - <<'PY'
+from math import gcd, isqrt
+for p in (241,21121):
+    assert all(p%q for q in range(2,isqrt(p)+1))
+    hits = []
+    for r in range(1,isqrt(p+1)+1,2):
+        x = p*r*r+4
+        for d in range(1,isqrt(x)+1):
+            if x%d: continue
+            for s in {d,x//d}:
+                k = r*s
+                if s>r and gcd(r,s)==1 and (1+p*k)%4==0 and (p*(r+s)**2+4)%(4*k*k)==0 and k*(r+s)%p:
+                    hits.append((r,s))
+    print(p, hits)  # 241 []; 21121 [(5, 19)]
+PY
+```
+
+As elsewhere, no statement here supplies a restricted family or a positive square/composite-base lift. The two F2 controls of §18.4 concern **slower** approach. The main cost in (37) is now the joint inverse-P approximation and power saving, not exact squareness as a premise.
