@@ -50,6 +50,8 @@ Status: IN PROGRESS.
 * #17 — 1/5 resonance family replayed; higher modes cannot cross the gap; any a/b→1/1 transfer must fail at 8/241, not apply at 4545.
 * #18 — positive cap (d+4)/5 replayed pre-pin.
 * #19 — pin 6 audit (§6.6).
+* #20 — non-primitive t-class transfer replayed (28119 pairs, error bound nearly sharp; t|g ⇒ primitive pays, 32/32);
+  never passes at 625/4545; it is a resolution identity for the primitive (u,v) condition, not supply.
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -88,6 +90,7 @@ Status: IN PROGRESS.
 | §10 "only V∈{5,5⁻¹} above 1/5" for d≥200 | `cap5np.py` (numpy) | d∈[200,700]: 0 exceptions, max other 0.12 |
 | §10 example n=24k+1 incl. squares | inline | 25, 49, 73, 241, 625 exact |
 | pinned script pin 6 | `pin6/g.py` | REPLAY-OK (1.3 s) |
+| non-primitive t-class approx. and t|g payoff (live 01:28) | `gtrans.py`, `gtrans625.py` | 28119 tests 0 violations; 32/32 pay; 0 passes at 625, 4545 |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
