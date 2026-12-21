@@ -2,7 +2,7 @@
 
 Reviewer: RVOJTAINV (Claude Opus). Investigator branch `side-agent/z116-vojtainv` (worktree `-0025`). Base `99d80fbd4`.
 Control dir `D=.pi/side-agents/campaign-z116` (main checkout). Scratch replays: `D/RVOJTAINV-scratch/`.
-Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES).
+Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81515` (ACCEPT-WITH-FIXES, fixes verified in `c830130cd`), `c830130cd` (ACCEPT).
 
 ## 0. Coverage log
 
@@ -11,6 +11,7 @@ Status: **IN PROGRESS**. Pins reviewed: `ed3cc0312` (ACCEPT-WITH-FIXES), `c90e81
 | 12:24 | `VOJTAINV.live` (Xu gate, first entry) | read | n/a (no pin) |
 | 12:27 | `ed3cc03122af908ddc987c491894fd501c9e60d2` §§0–1 (Xu gate) | full, line by line (§2 below) | **ACCEPT-WITH-FIXES** |
 | 12:48 | `c90e81515bef0e9b55760987776fc67c3146ee4e` §§2–5 + `scripts/z116_vojtainv_mixed.py` | full (§3 below) + two independent replays | **ACCEPT-WITH-FIXES** |
+| 13:13 | `c830130cd7e6add62962a0ba1498026dba2872d0` §6 + R2 fixes | full (§4 below) + symbolic replay | **ACCEPT** (cosmetic FIX-9/10) |
 
 ## 1. Reviewer-originated pre-analysis (Assessment, mine, unverified beyond what is stated)
 
@@ -125,3 +126,29 @@ therefore either be 4-specific at a named step or be wrong.
 step to all p-primitive rows including intermediate depth; F2 is respected (the r-phase is essential, §5). It is a
 sufficient criterion, not a supply. Triage: METHOD/sufficient criterion, at most merged into the FRONTIER GEOM/RETURN
 line; no STATUS delta.
+
+## 4. Pin `c830130cd` — §6 pure-sector menu, radical corollary; R2 fixes
+
+R2 fixes FIX-5…FIX-8 verified in the diff (Q≥1 in (2); x→∞ contradiction; (V) caveat on the §0 sufficiency sentence and
+§§2–3 labelled unconditional; §2.2 "payment, not supply"; squarefull F2 gate in §5).
+
+§6 claims: in the pure sectors r=0 (Type II) and r=j (Type I), p≡1 (4), h=4,8, j→1 profinitely, every row on any fixed
+proper algebraic set is eventually one of exactly `7n_I+5n_II` polynomial deformations of ordinary solutions (PROVED rel.
+§3); on these, `G=hEFABk` is squarefree with `G(0)≠0`, hence (10) on all pure-sector rows rel. (V) **without assuming
+failure**.
+
+Hand verification: II identities `(MA−1)(MB−1)=1+hEF²P`, `hEFAB=PF+A+B`; constant reductions mod p; degree bookkeeping
+`e+a+b=d`, `f≤a`; the valuation-one degree-d coefficient forcing a degree-d factor; Newton-polygon irreducibility of
+`P+hEB²` and `A+PF`. I: `W`, `K`, `KB=A+PF`, `e+a+f=d`, case split on b and f, `Kk=P²+hEA²` (checked by expansion) and its
+irreducibility via the unramified `ℚ(√−hE)` and ramification `≥d`. §6.3 table rows re-derived, discriminants, the
+`A≠FK,4FK` step via `(A,F)=1` and `K≡3 (4)`. (V) on ℙ¹ with `D={0,∞}∪roots(G)`. No gap.
+
+Independent replay (CERTIFIED for the stated range, my sympy code `D/RVOJTAINV-scratch/menu6.py`): h=4,8 at
+p∈{5,13,17,29,37,41,53,61,73,89,97,101,109,113}: all deformations satisfy (2) identically, are positive at P=p, have
+squarefree G with G(0)≠0, and the number of distinct unordered polynomial triples equals `7n_I+5n_II` at all 28 pairs.
+
+Fixes (cosmetic): FIX-9 state that the two F-row quadratics share no root; FIX-10 phrase Result 2 as "(10) holds on all
+pure-sector rows rel. (V)", keeping p≡1 (4) (used via K≡3 (4)).
+
+Assessment: correct and useful as a negative — the squarefull route is closed in pure sectors independently of failure,
+so only genuinely mixed sectors `0<r<j` remain for a radical-deficiency supply. Triage BARRIER-SCOPED; no STATUS delta.
