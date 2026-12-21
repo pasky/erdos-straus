@@ -6,7 +6,7 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE — coverage complete through author pin `6adbb3529` (§§1–19).** (Author had provider blocks 14:21–15:28 UTC,
+**Status: LIVE — coverage complete through author pin `fae8c1ca3` (§§1–19.6).** (Author had provider blocks 14:21–15:28 UTC,
 D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 
 ## 0. Calibration (independent engine)
@@ -31,6 +31,7 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 | 16:42 | `c0758539b6b61def853931f59d4f5f27c4ff29dc` | §19 RECORD candidate: odd paired-positive based winding ≪p^{2/15}log²p at primes ≡1 (4) (trimmed directed coarea; rel. EISEN §§5–12, MINWIND §8) | **ACCEPT-WITH-FIXES** (by reading, §3.9); superseded by ecd23ec6b |
 | 16:45 | `ecd23ec6b8d2e619c88aef8a08e1638d728b41c4` | §19 improved: odd winding ≪p^{1/10}√log p (side detours to P=1, deleted mass O(p log p/T), per-cut T=√(p log p/Q_j)) | **ACCEPT-WITH-FIXES** (by reading, §3.10); fixes applied in 6adbb3529 |
 | 16:50 | `6adbb35298421697c14fced865c3befd2e8bc120` | wording fixes for §19 (ineffective, by reading, explicit imbalance inequality, multiplicities) | **ACCEPT** |
+| 17:01 | `fae8c1ca34849de6f36e0729dca57d9f4241dee9` | §19.6 pressure step: the EISEN 400² block system has pressure root >9/11 (tangent sums at t=1/20 after x↦x/(6−x)); (34) ν≪p^{(1−δ)/2}√log p ⇒ ν≪p^{1/11} | **ACCEPT** (§3.11) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -63,7 +64,9 @@ D/incident-WINDSEMI; recovered and pinned §§16–17 at 16:01.) No `.done` yet.
 * #34 ≈16:46 — pin review c0758539b (below).
 * #35 16:48 — parameter warning for the 1/10 attempt (imbalance ≍ cut at T≍p^{1/10}√log p).
 * #36 ≈16:49 — pin review ecd23ec6b (below); #35 resolved by per-cut T.
-* #37 — 6adbb3529 applies all §19 fixes; §19 ACCEPT (by reading).
+* #37 ≈16:52 — 6adbb3529 applies all §19 fixes; §19 ACCEPT (by reading).
+* #38 ≈17:03 — independent mpmath check of the 9/11 tangent sums; exponent bookkeeping (34).
+* #39 — pin review fae8c1ca3 (below).
 * #26–#27 ≈15:30–15:48 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
@@ -116,8 +119,9 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
 
-## 4. Overall verdict (at `6adbb3529`) and scope
-**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/10}√log p, ineffective, by reading, fixes applied) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+## 4. Overall verdict (at `fae8c1ca3`) and scope
+**ACCEPT** for §§1–19 (§19 = RECORD candidate odd ν≪p^{1/11} at primes ≡1 (4), ineffective; geometry §§19.1–5 by reading,
+pressure step §19.6 machine-checked by two engines) as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
 Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
 N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
 at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
@@ -126,7 +130,7 @@ two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9
 restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov; §§16–17
 cusp readings of the two parabolic traces and the same-pair criterion = c=1 Type I/II with Pell exceptions; §18 one-index
 score R with peak = the a=1 lines of both types and a ≥1/2 sufficient exit at p≡1 (8)).
-Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/10}√log p (§19; ineffective,
+Export suggestions (Assessment): STATUS §1B: replace MINWIND §8's odd-winding bound p^{1/5} by p^{1/11} (§19; ineffective,
 reviewed by reading, relaxation only) (fixes of #36 applied at 6adbb3529); a second (Astra) reader at export is advisable; otherwise no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
 optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture)
 and §18 a 1/2-vs-3/4 one-index margin whose peak locus (a=1 lines of I and II) has no prime zero ≤2·10¹¹ (López Type A census + the three
@@ -168,3 +172,8 @@ multiplicities, note that a chord in an f tile is a single segment. Verdict ACCE
 Read the diff in full: deleted-mass bound O(p log p/T); B ≤ 2Q_j + Σ|div|; (33) with exceptions O(p log p/T) via side detours
 (new bullets re-derived: ac/p ≤ c/d, ac/p ≤ a/d from ab ≥ cd/4, s/t-sharing weights, bracketing f segment); per-cut
 T=√(p log p/Q_j) and the dyadic level count. No gap found. Same wording fixes as 3.9 plus a Review-line note.
+
+### 3.11 `fae8c1ca3` (§19.6)
+Replays: author pressure script diff-clean; own `ifs.py` (mpmath, 30 digits) gives tangent values 1.030166/1.022854 and direct
+endpoint values 1.0326/1.0459 at s=9/11; closed forms for b,c match my conjugated block matrices. Pressure ⇒ finite iterate with
+Σ min-derivative^δ>1 (δ>9/11), blocking preserves EISEN/MINWIND hypotheses; (34) bookkeeping re-derived. ACCEPT.
