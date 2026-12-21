@@ -26,7 +26,7 @@ RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as d
 
 R6 on 86b37f6f4: ACCEPT §12 and secondary II at $q$, ACCEPT at proof-sketch level for the sieve (clarifications incorporated); R7 on 2d19611bb and 2e7380246: R6 fixes verified, §13 ACCEPT at proof-sketch level. R8 on 167b079dd: §14.1–3 ACCEPT at sketch level, independent fixed parts, cut lists, coefficient and $q$ tests, replay of the polynomial script. R9 on 86df7df3e ACCEPT §14.4 with independent enumeration. R10 on d94dd7868: §15 CONDITIONAL on H, logic reviewed at sketch level, computations single-implementation (replayed; Lucas-certified factorizations). R11 on 2fab8fc7e: §16 CONDITIONAL on H, ACCEPT at proof-sketch level (not full verification of the fourth affine and growing-$G$ I cases). R12 on dae00d485 ACCEPT §17 mechanics (independent basis checks), §18 CONDITIONAL on H, ACCEPT at sketch level.
 
-R13 on 309a1c9f6 ACCEPT §19 line by line; R14 on 8a1f98892 ACCEPT §20 at careful-sketch level (effective constants beyond the exponents not independently checked). R15 on 43b7f3226 and 210aed7a3 ACCEPT §21 at careful-sketch level (not a fresh review of z83–84). R16 on 36f68cc92 ACCEPT §22.1–3 at careful-sketch level. R17 on c7609bebf ACCEPT §22.4 at careful-sketch level. §21.5 cross-review owed.
+R13 on 309a1c9f6 ACCEPT §19 line by line; R14 on 8a1f98892 ACCEPT §20 at careful-sketch level (effective constants beyond the exponents not independently checked). R15 on 43b7f3226 and 210aed7a3 ACCEPT §§21.1–4 at careful-sketch level (not a fresh review of z83–84). R16 on 36f68cc92 ACCEPT §22.1–3 at careful-sketch level. R17 on c7609bebf ACCEPT §22.4 at careful-sketch level. §21.5 cross-review owed.
 
 ### Conventions and screens
 
@@ -1163,7 +1163,7 @@ The ceiling costs no extra order since $(R+1)^n\le k$. Choosing $\eta,\delta$ sm
 
 ### 21.5. One alphabet gives full squareclass rank at the §20 threshold
 
-**Corollary (PROVED rel. effective Burgess, Pólya–Vinogradov, Weil and fixed-AP PNT; cross-review owed).** At every sufficiently large prime $p\equiv1\pmod4$ one can obtain the §20 bound even requiring the subgroup to have **odd index**. In particular effective Linnik is dispensable for the asymptotic estimate. This need not hold for the *first* subgroup break.
+**Corollary (PROVED rel. effective Burgess, Pólya–Vinogradov, Weil and fixed-AP PNT; cross-review owed).** At every sufficiently large prime $p\equiv1\pmod4$ one can obtain the §20 bound even requiring the subgroup to have **odd index**. In particular effective Linnik is dispensable for the asymptotic estimate. We do not claim odd index at the *first* subgroup break.
 
 For large $\ell\equiv1\pmod4$ run §§21.1–2 with only $b_1,F_1,a_1$, $B=b_1$, $Q$ built from $8F_1^2$ and the possible extra prime $a_1$. One large $b_1$ suffices by the same mass argument. The rectangle estimate holds with $B$ prime, now just the prime Weil bound. Thus $A_1$ spans the Jacobi-positive hyperplane modulo $k=\ell s$ as in §21.3; adjoining $M$ gives full rank, hence odd index. Also $O\mid b_1 F_1$ with $-pO$ square modulo $k$ gives the §19.2 compact II construction at $G=O$, since $p\gg O k^2$ with room to spare. Here $k\le2\ell b_1^{3/2+\eta}$ as wanted. If $\ell\equiv3\pmod4$ use the prime level $\ell$ and $p$ itself; if $\ell=2$ use 3 and 2. At bounded odd $\ell$ the fixed-progression prime level $k\equiv-p\pmod{4\ell}$ of §20.4 has the nonsquare letter $\ell$. This proves the corollary; the one-alphabet argument does not give the second list of non-omitted letters needed in §21.3. ∎
 
