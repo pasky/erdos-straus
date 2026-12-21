@@ -8,6 +8,7 @@ Status: IN PROGRESS.
 | UTC | SHA | content | verdict |
 |---|---|---|---|
 | 23:48 | `4fff055df84599ee2cf03fad4e4e38ec3d4d6de1` | notes §§0–4 (affine symbol (1), Heisenberg/Merel compact-lift criterion, Fricke coefficient (4)), `scripts/z115_ladic_symbols.py`, `data/z115/ladic/symbols.txt` | ACCEPT-WITH-FIXES (§6.1) |
+| 00:18 | `7e1209baf04b69405752345bda416f1f0a6594cb` | §5 extremal cyclotomic trace (5), `scripts/z115_ladic_trace.py`, `data/z115/ladic/trace.txt`; §1/§3 wording fixes | ACCEPT-WITH-FIXES (§6.2) |
 
 ## 2. Live critiques (summary)
 * #1 23:31 — Heisenberg lift: H²(Γ₀(p)/±;F_ℓ)=0 for ℓ≥5 (free product) ⇒ non-cuspidal lift always exists, ambiguous by H¹;
@@ -28,6 +29,8 @@ Status: IN PROGRESS.
 * #7 — U_iU_y support criterion replayed: exact pairwise bijection with ordered coprime Type II pairs at all 59 primes
   p≡1 (4) below 700 (828 pairs). Dictionary; support patterns are not finitely many character conditions; demand F2/4545
   discipline for the planned polynomial/rank step.
+* #8 — ε-inequality replayed pre-pin; only the phase ε=+ on m≡0,1 (4) works.
+* #9 — pin 2 audit (§6.2).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -45,6 +48,9 @@ Status: IN PROGRESS.
 | rectangle count N(q)=q−1+2Σ(q+1−e_t)₊ (live 00:07) | `rect.py`, `rect2.py` | 357+207 brute-force tests, 0 mismatches |
 | 114601 heuristic counterexample (live 00:07) | inline sympy | confirmed |
 | U_iU_y support ⇔ coprime Type II pair (live 00:11) | `gr4.py`, `gr4c.py` | exact equality of pair sets, 59 primes <700 |
+| §5 (5): Z≤d−1, equality ⇔ Lh|q, primitive counts | `ztrace.py` | L=4: 8 primes ≤113; L=8: 6 primes; 0 violations/mismatches |
+| §5 Galois form of W | inline | all k at 13,17,29,41 |
+| pinned script pin 2 | `pin2/t.py` | REPLAY-OK (4.9 s) |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author]
 (see D/LADIC.review R1.1–R1.3, R2.2–R2.3)
@@ -67,4 +73,16 @@ w.p. ≈1−1/ℓ generically; 22/24 at ℓ=5,7 and 256/339 long/long controls a
 cocycle is linear on the ±Γ₁(p) cover (Shapiro) and its additive real shadows on Θ are only augmentation (author agrees,
 §1). Nothing here forces a short loop; author's Triage NULL is right.
 **Fixes.** F1 dictionary wording; F2 priority caution (Stevens, Sczech, Busuioc/Sharifi, Fukaya–Kato); F3 keep Merel as
-cited-via-Lecouturier; F4 note cover-additivity. **Verdict: ACCEPT-WITH-FIXES.**
+cited-via-Lecouturier; F4 note cover-additivity. **Verdict: ACCEPT-WITH-FIXES.** (F1, F4 applied in pin 2.)
+
+### 6.2 Pin 2 — `7e1209baf`
+**Claim (§5, PROVED).** L∈{4,8}, p≡1 (L) prime: for all 1≤i,y<p with q=i*+y* mod p, 0≠q≡0 (L), Z=Tr(W(ζ⁻¹)U_iU_y)/p
+≤ d−1, Z integral, equality ⟺ Lh|q; some equality ⟺ L-Type II tuple (EISEN §6 for L=4 ⟺ ν=1).
+**Audit.** Independent box enumeration (ztrace.py) at 8 (L=4) / 6 (L=8) primes, all ordered pairs: 0 violations, 0 equality
+mismatches, primitive counts equal to the pinned table; F2: 241 has 4 primitive L=4 equalities and none at L=8 ✓. Proof read.
+**Scope findings.** Pointwise bound: Z=g−1+Σ_{interior}f(m), f≤1 with equality only at m≡1 (L); so equality = "all interior
+lifted box points ≡1 (L)" — the B2 atom in a new index set. The trace is an orthogonality rewrite of a coefficient sum;
+no ℓ-adic/Eisenstein input. Triage NULL agreed (dictionary). Possible next lever (secant-weighted Dedekind reciprocity)
+flagged with its expected collapse.
+**Fixes.** F1 pointwise/B2 wording in §0/§5 and softer title; F2 honest §0 line on the ℓ-adic premise; F3 (advice);
+F4 4545 control run. **Verdict: ACCEPT-WITH-FIXES.**
