@@ -52,7 +52,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #17 01:27 — the 01:24–01:26 avoidance programme is negative scope; consolidate.
 * #18 01:31 — based ν=1 has N>√p (p<4D₀ab≤N²), so finite N-menus are irrelevant to Type II at large p; quantifier check.
 * #19 01:34 — §10 ACCEPT-WITH-FIXES: renormalization sound; BARRIER-SCOPED (unbased only); GRH essential (Siegel insufficient).
-* #20 01:39 — §10 GRH-free version ACCEPT.
+* #20 01:37 — §10 GRH-free version ACCEPT.
 * #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
