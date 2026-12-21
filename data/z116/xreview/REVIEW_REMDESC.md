@@ -48,6 +48,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `43b7f322696a86668cbba11b0c195566c3e387d3` + `210aed7a3d67e51d6acc1ef0c58a264109428363` | §21 simultaneous window ℓ^{1+3θ+ε} and cap ℓ^{1+2θ+ε} | ACCEPT at careful-sketch level (RECORD for the simultaneous trade only) |
 | `36f68cc9232dafe7e0fafa713eec1967e3c16b56` | §22 unconditional cap-E exclusion at all forced levels ℓs ≤ ℓ^{1+γ_E} | ACCEPT at careful-sketch level (BARRIER-SCOPED) |
 | `c7609bebf356447c9f9a76d9b64f0595cfaab334` | §22.4 programmed exact minimum caps C_m on the forced prefix | ACCEPT at careful-sketch level |
+| `31d0a71bb`, `16223c2ce`, `c1cef3d620c04cfd8af1e210edc2a2214626d1e1` | §21.5 odd-index corollary; §22.4 chamber corollary; §0 restructure | ACCEPT (sketch) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
