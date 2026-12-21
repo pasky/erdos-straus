@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 00:56 UTC).
+**Status: LIVE** (last update 01:18 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -23,7 +23,8 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 | 23:46 | `cb47a0b98b617a8a9fa75509e7f9d00f103b2924` | §5 meeting theorem: four-switch O→E / E→O legs meet ⟺ anchor (Type II, outer letter | (p−1)/4) or double divisor; explicit splices incl. wrapped 1889 | **ACCEPT-WITH-FIXES** (§3.2); fix 1 applied in c5de43869 |
 | 00:21 | `c5de438690b310ea069b80510e9320f4137280f1` | §6 unbased winding one ⟺ p+k=4Cxy, k∣(x+y)²; prime two-eigenline rigidity (≤1 reduced packet per (g,L)); based ⟺ reduced r=1; traps 3361, 285, 4545 | **ACCEPT-WITH-FIXES** (§3.3); fixes applied in 271329a70 |
 | 00:28 | `271329a7021c625f9290b927410c698695a05a2b` | §7 trace rigidity: ≤1 reduced squarefree packet per N=g²CD, ≤1 Type II triple per Y+Z; strict unit-power obstruction (one-way); 1209542881 incomparable powers | **ACCEPT** (§3.4) |
-| 00:51 | `280eaeb417c54d5c71298e410aadfc09dac5677f` | §8 odd winding ≪p^{1/5} at every prime p≡1 (4) (core of the Schreier graph avoiding near-aligned cusp directions, constant marks per directed path) | **ACCEPT-WITH-FIXES** (§3.5; by reading) |
+| 00:51 | `280eaeb417c54d5c71298e410aadfc09dac5677f` | §8 odd winding ≪p^{1/5} at every prime p≡1 (4) (core of the Schreier graph avoiding near-aligned cusp directions, constant marks per directed path) | **ACCEPT-WITH-FIXES** (§3.5; by reading); fixes applied in 75b688eba |
+| 01:12 | `75b688eba051d8d61805940a92282698fd31e427` | §9 positive-density primes (Chebotarev, ray class fields) where every bounded-trace loop has ν=0; power-list and ERH-quantitative variants | **ACCEPT** (§3.6) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
@@ -44,6 +45,8 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
   reviewer proof that λ_N is the least unit of disc 16L(N−1).
 * #12 00:50 — gap list (a)–(d) for the p^{1/5} sketch; author answered in pin 280eaeb41.
 * #13 00:55 — §8 read line by line; ACCEPT-WITH-FIXES (RECORD-on-relaxation needs 'cross-review owed'; ineffective; exponent 1−δ remark).
+* #14 01:03 — retracted my own p^ε suggestion (pressure argument wrong); author confirms sup-derivative sum ≤ζ(2)²/4<1.
+* #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
 ### 3.1 `2d5e601b2`
@@ -88,6 +91,11 @@ No gap found. Fixes: RECORD-type on a relaxation (EISEN 12.1 p^{3/10+ε} → p^{
 ineffective constants in Result line; Bourgain–Gamburd citation line; [RMINWIND, unverified] dimension→1 would give p^ε (remark only).
 Level-uniform (4545 min odd ν=3), cannot reach ν=1.
 
+### 3.6 `75b688eba`
+Core lemma tested (`cft.py`): primes p≡1 (4) <3400 — no present trace N admits C∈ℤ[X], det p, C≡I mod 2, totally positive (4517 pairs);
+547 pairs with N≤39 admit such C and are absent. Proof read (ray-class splitting, O_T membership, adjugate, homogenised Φ, Chebotarev);
+ERH clause rel. Lean-checked Dedekind ERH (`notes/z99/LIT_UPDATE.md` §1). ACCEPT; barrier, not a positive prime input; merge on export.
+
 ## 4. Independent replays
 | claim | script | result |
 |---|---|---|
@@ -100,4 +108,5 @@ Level-uniform (4545 min odd ν=3), cannot reach ν=1.
 | col₁ winding = 2πν | `colwind.py` | p=17: 3/3 four-switch, 1997/1997 eight-switch returns |
 | §6 packets, rigidity, Y-move | `unbased.py`, `rigid.py`, `rigid2.py`, `ymove.py` | 0 prime violations <800; 4545: 8 classes, unique, r>1 |
 | §7 claims 1–2, 1209542881 | `trace.py`, inline | 0 violations at 80 primes <1000; example exact |
+| §9 CFT dichotomy | `cft.py` | 4517 present pairs: no C; 547 small-N pairs with C are absent |
 | EISEN §9 ν-census (Γ(2) word decomposer, even-digit contacts) | `words.py`, `contacts.py`, `types.py` | 4545: 118 ν=2 (q≤1500), 0 ν=1; ν=2 types (4,4),(2,6),(6,2) all occur at 4545 |
