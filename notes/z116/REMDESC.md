@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Infinitely often no mark of either type has modular slope satisfying **any** linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$; the primes can be ES-soluble.            Label: PROVED (here by a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
-Scope: Low-height algebraic slope transfers (including a modular square root on the direct launch, §9); not a restriction on §1's level changes, CRTWIND roots at chamber moduli, or ES. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
-Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. §10 review pending.
-Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9).
+Result: Infinitely many soluble hard primes have an exact two-state sink for all nonincreasing level-sharing moves (§§11–12); on a different sequence no mark's slope solves any linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$ (§9).            Label: PROVED (here by a Bombieri–Pila/Heath-Brown style determinant argument in §7, rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
+Scope: Actual level graph of §1 at cost one (§§11–12, rel. z79 clean scales, fixed-AP PNT, Mertens and elementary inputs; no abc or BSD there). Separately, low-height algebraic slope transfers (§9) do not cover §1's level changes or CRTWIND roots at chamber moduli. No ES proof or disproof. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
+Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); R4 on 4220e40de and c6d26d507: ACCEPT-WITH-FIXES §7 at proof-sketch level (not full AG verification; fixes incorporated), ACCEPT §9. R5 checked R4 fixes and accepted §10, coverage there. §§11–12 review pending.
+Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9,11–12).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -348,17 +348,183 @@ $$
 $$
 This is directed. A second cut requires an actual intermediate state. Factor extraction here can change all three levels and is not subject to the slope bound. The hope was to force escape by a chain of new prime factors even when the first two-budget tests do not pay. For instance 193 is now easy: $3\mid(p+11)/4$ and I $(3,5,1,29,0)$ pays. This is different from the factor walks of [z81 B2_DUALITY](../z81/B2_DUALITY.md) on window labels; it allows all three roles but requires a nonincreasing cost.
 
-**Exact finite check (Python/SymPy, single implementation).** Among the 57739 primes of $\mathfrak M$ up to $3\cdot10^7$, the counts by first drop depth $0,1,2,\infty$ are $37587,20143,7,2$. The two infinite-depth sources are **singletons**, even after the extra cuts. Both have unique minimizing lifts, in II, $G=1$.
+**Exact finite check (Python/SymPy, independent coverage below).** Among the 57739 primes of $\mathfrak M$ up to $3\cdot10^7$, the counts by first drop depth $0,1,2,\infty$ are $37587,20143,7,2$. The two infinite-depth sources are **singletons**, even after the extra cuts. Both have unique minimizing lifts, in II, $G=1$.
 
 |$p$|$(t,u,v,e)$|$L_u,L_v$|distinct cut labels|one actual mark outside (II)|
 |---|---|---|---|---|
 |14634481|$(43,57,64185,2)$|340639,383569567|17|$(3,17,1,215213,0)$|
 |16690129|$(59,164,25442,1)$|284707,44167315|15|$(7,73,2,28579,0)$|
 
-At the first, all three budgets at $43$ are prime. At the second, even the available small cuts $3,15$ have no contact at $e\le1$. `cuts-panel.txt` lists all the factors, cuts and resulting states at these two inputs. The scan starts with the divisor test on $(p+q)/4-qe$ for increasing $0\le e<r$ and then uses the exhaustive contacts of §1 at all the indicated divisors, discarding only labels above $2p^2$ by §2. The two displayed payments can be checked by substitution. They illustrate the scope sharply: 3 divides the first $u$, and 7 divides the second $j=434$. Cutting *these* coordinates too already escapes. A lookup at an available cut is still B2, not a way of forcing payment.
+At the first, all three budgets at $43$ are prime. At the second, even the available small cuts $3,15$ have no contact at $e\le1$. `cuts-panel.txt` lists all the factors, cuts and resulting states at these two inputs. The scan starts with the divisor test on $(p+q)/4-qe$ for increasing $0\le e<r$ and then uses the exhaustive contacts of §1 at all the indicated divisors, discarding only labels above $2p^2$ by §2. The two displayed payments can be checked by substitution. RREMDESC R5 replayed the full scan, independently reproduced the two closures and all depth counts through $2\cdot10^6$, and checked the two payments. They illustrate the scope sharply: 3 divides the first $u$, and 7 divides the second $j=434$. Cutting *these* coordinates too already escapes. A lookup at an available cut is still B2, not a way of forcing payment.
 
 ```sh
 ulimit -v 900000; set -o pipefail
 timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_cuts.py panel | diff -u data/z116/remdesc/cuts-panel.txt -
 timeout 240 uv run --offline --no-project python -B scripts/z116_remdesc_cuts.py 30000000 | diff -u data/z116/remdesc/cuts.txt -
 ```
+
+## 11. Infinitely many two-state sinks in the actual level graph
+
+**Theorem (PROVED rel. z79 WILD_ES §8 clean transfer, fixed-AP PNT, Mertens, Stirling and the elementary quadratic norm count in §3; cross-review pending).** For infinitely many ES-soluble $p\in\mathfrak M$ the **entire** nonincreasing component of §1 from the canonical launch is exactly two states. On an unbounded sequence of dyadic intervals $(X,2X]$ this holds for $X^{1-o(1)}$ primes. Both states have cost one and are unmarked even after reoptimizing their chambers. This concerns actual level retention in **any** role, including changing both type and coefficient, not just the slope transfers. It does **not** cover taking divisors as new levels (§10), increasing the remainder or going to unbounded auxiliary lifts. It uses neither the density-one bounds in §§5–9 nor a simultaneous primality conjecture.
+
+Use the §4 setup, now with $q\equiv1\pmod7$ as well, and put
+$$
+ z=(p+16)/q,\quad J_0=(q-3)/8,\quad J_1=(z-3)/8.
+$$
+Indeed $z\equiv3\pmod8$. Both states are II, $G=1$, and the triples $(t,u,v)$ and all their levels are
+$$
+ (q,2,qJ_1-2):\quad q,z,W;\qquad
+ (z,2,zJ_0-2):\quad z,q,Z,
+$$
+$$
+ W=\frac{(p-3q)^2+16p}{16q},\qquad
+ Z=\frac{a_0 p+9}{q},\qquad a_0=\frac{(q-3)^2}{16}=4J_0^2.\tag{7}
+$$
+The first has $v=(p-3q)/8$. These are substitutions, including $4uv=p-3t$. We force these to be the **only** contacts at cost $e=0,1$ at any of $q,z,W,Z$. The small level needs a sieve on both budgets, including their *shifted divisors*. At the three large levels integrality and a Pell bound do most of the work. The imposed digit at $Q$ still gives the genuine solution of §4.
+
+### 11.1. Presieving the budgets
+
+Use the same clean scales as §4 but increase the constant $C$ in $X=\exp(C\log U\log\log U)$ so the absolute error sum in z79 §8 (4) is $O(X(\log X)^{-100})$. This follows from the displayed proof there: take $Cc$ sufficiently large in the zero-density integral, with the same clean-scale zero-free constant $c$. Write $L=\log X,J=\log L$ and
+$$
+ R=\exp(L/J^4),\qquad R_0=\exp(L/J^6).
+$$
+At odd primes $\ell<q$ allow **all** the unit squares excluding $-q,3q,-1/q$. This also makes $C_1=(p q+1)/4$ prime to $F$ of §4. At 3 and 7 use $q\equiv1$ there; at 5 the two excluded values $-q,-1/q$ coincide when they are squares, and $3q$ has the opposite sign. At larger odd primes there are $\gg\ell$ allowed digits. The fixed digits at $2,q,Q$ are unchanged and $Q>4q$. All three budgets
+$$
+ M=(p+q)/4,\qquad C_1=(p q+1)/4,\qquad V=(p-3q)/8
+$$
+are odd and coprime to $F$. Our population $\mathcal P$ also requires all three to be **$R$-rough**, i.e. have all primes $>R$.
+
+For **each** allowed class modulo $F$ the population in $(X,2X]$ is $\gg X L^{-3+o(1)}/(\varphi(F)L)$. Indeed from the primes of this class delete the at most three forbidden unit classes modulo each $q<\ell\le R$, $\ell\ne Q$. The product density among units is $L^{-3+o(1)}$ by Mertens: any coincidences occur only at prime divisors of nonzero integers of size $q^{O(1)}$. Lower Bonferroni to an odd order between $100J$ and $100J+3$ costs $O(L^{-20})$ in this product by the exponential tail at $3J+O(1)$. The moduli are $\le F R^{100J+3}\le U$. Use the clean transfer with the same nonnegative smooth prime weight on this minorant, expanded in characters. The sum over terms of absolute bounds for the coefficient of **any one** primitive character is $\le\varphi(F)^{-1}\prod(1+3/(\ell-1))=L^{3+o(1)}/\varphi(F)$, since each induces at most one character per modulus. Thus the absolute error is negligible. All primes in the interval are units. In particular $|\mathcal P|=X^{1-o(1)}$.
+
+**Upper sieve conventions.** Below the band consists of $q<\ell\le R_0$ excluding $Q$ and $\omega_0$ counts distinct band primes. All band estimates may omit primes dividing any nonzero integer of polynomial size in $X$: they have reciprocal mass $o(J)$ by splitting at $L^2$. The remaining mass is $J+o(J)$. On a progression of length at least $R^{1/4}$, when the band primes used are coprime to the step, deleting $h$ distinct classes per prime and weighting one more distinct class by $\lambda\in(0,1]$ costs a factor at most
+$$
+ L^{-h-1+\lambda+o(1)}.\tag{8}
+$$
+Here $h\le4$, the extra class is unnecessary at $\lambda=1$, and this is an **upper** bound on the weighted count relative to length. Use even Bonferroni through $2\lceil100J\rceil$, with independent thinning of the weighted classes as in §4. The error in the product is $O(L^{-20})$; the total rounding is $R_0^{O(J)}=R^{o(1)}$. In particular the harmonic sum over $R$-rough integers $1\le n\le X^2$ is $L^{o(1)}$ (Euler product or (8) on dyadic blocks above $R$). Restricted to $n>1$ and one class modulo $q$, it is $\le L^{o(1)}/q$ by (8) with $h=1$.
+
+For $N=M,C_1,V$, an $R$-rough $d\le X^{.8}$ divides $N$ on at most a proportion $L^{o(1)}/d$ of $\mathcal P$. Fix the progression modulo $F d$ and apply (8) with $h=4$ to the four zero classes from $p,M,C_1,V$, omitting conflicts, then compare to the population lower bound. This already excludes the following events outside $o(|\mathcal P|)$:
+
+* A divisor $1<r\le2\sqrt X$ of $V$ is $\pm1,\pm2\bmod q$, by the restricted harmonic sum.
+* $N=M,C_1$ has a factorization $N=A B C'$ with $A/B\equiv-1$ or (for $M$) $-1/p\bmod q$. Indeed fix the two factors other than a largest, of product $\le N^{2/3}$. They are not both 1: the target is none of $1,N,1/N$ modulo $q$ by $M\equiv-4,C_1\equiv1/4$, $q$ large. With one fixed, the other is restricted to at most two classes by the ratio equation and the fixed $N\bmod q$. Sum with the class restriction on a factor $>1$. The upper bound is $L^{o(1)}/q$.
+
+### 11.2. The shifted-divisor loss at $q$
+
+At level $q$, primary contacts in either type use $Guv=N$ at cost zero, and $G(uv+q)=N$ at cost one, with $N=M,C_1$ respectively and $u+v\equiv0\pmod q$. Secondary I contacts have $G(uj+e)=M$, $4Gu^2\equiv-1\pmod q$ (here $u$ denotes the arm bearing $q$, not necessarily smaller). At cost zero these give $u/j\equiv-1/p$. Thus §11.1 excluded all three zero-cost tests. At cost one $G=1$ is impossible for both I tests by $q\equiv3\pmod4$. For primary II at $G=1$, $uv=2V$, so the exclusion on $V$ leaves only the first state of (7).
+
+For the remaining cost-one tests write $T=N/G=uv+d$ with $G,T>1$, both $R$-rough. Here $d=q$ in the primary cases, $d=1$ in secondary I where $v$ now denotes $j$. For primary contacts $v\equiv-u\pmod q$ and $T\equiv-u^2$. For secondary I,
+$$
+ uv+1\equiv-pu^2\pmod q.
+$$
+Thus fixing either factor of $uv$ permits $O(1)$ classes for the other; fixing the smaller factor permits $O(1)$ classes for $G$ since $T\equiv N/G$. We show **none** of these contacts occurs on a proportion $1-o(1)$ of $\mathcal P$.
+
+Put $\lambda=.7$. First discard all cases with $\omega_0(T-d)\ge1.4J$. Use the binomial moment of order $b=\lfloor .4J\rfloor$ as in §4, with products $m$ of $b$ distinct band primes, so $m=R^{o(1)}$.
+
+* For $T\le X^{2/3}$ sum the proportion bound $L^{o(1)}/T$ over $R$-rough $T>R$ with $m\mid T-d$. Its sum is $\le L^{o(1)}/m$ by (8) on each dyadic block of $T$, $h=1$, and $O(L)$ blocks.
+* For larger $T$, fix $1<G\le X^{1/3+o(1)}$. The conditions $G\mid N$, $m\mid N/G-d$ cost at most $L^{o(1)}/(Gm)$ by the same four deletions modulo $F G m$ as in §11.1. Sum over rough $G$.
+
+Thus the moment summed over choices of the factorization $N=GT$ costs $L^{o(1)}(J+O(1))^b/b!$. Division by $\binom{\lceil1.4J\rceil}{b}$ gives $o(1)$ by Stirling. It remains to count with weight $\lambda^{\omega_0(uv)}$, then multiply by $\lambda^{-1.4J}$.
+
+**Small $T$.** Use the same proportion bound for $T\mid N$. Order the factors as $r\le s$ and bound $1/T\le 1/(rs)$. For given $r$, $s\gg\sqrt R$ is restricted to $O(1)$ classes modulo $q$. On each dyadic block of $s$ delete the zero of $rs+d$ and weight the zero of $s$ by $\lambda$ at band primes not dividing $r$; these are distinct. By (8) the harmonic cost after summing blocks is $\le L^{\lambda-1+o(1)}/q$. The factor $\lambda^{\omega_0(r)}$ is charged separately; thus no repeated prime was charged twice. Its harmonic sum is $\le L^{\lambda+o(1)}$ by the Euler product. The total weighted cost is $\le L^{2\lambda-1+o(1)}/q$.
+
+**Large $T$.** Again put $r=\min(u,v)$, $s=\max(u,v)$. For given $r,G$ the condition $G r\mid N-Gd$ fixes a class modulo $G r$ ($q\nmid r$ for primary $C_1$ since $T\not\equiv0\pmod q$). Here $G r\le\sqrt{GN}\le X^{2/3+o(1)}$. In a compatible fixed progression modulo $F$ apply (8) on the combined class with the same four deletions, additionally weighting the zero of $s=(N-Gd)/(Gr)$ by $\lambda$ at primes not dividing $Gr$. This zero is distinct except at primes dividing a nonzero polynomial-sized integer. Indeed the additional root in $p$ is respectively
+$$
+ q(4G-1),\qquad (4Gq-1)/q,\qquad 4G-q
+$$
+for primary II, primary I and secondary I; none equals $0,-q,-1/q,3q$ for $G>R$. Averaging over the allowed $F$ classes therefore gives weighted proportion at most
+$$
+ \frac{L^{\lambda-1+o(1)}}{Gr}\,B(r)\lambda^{\omega_0(r)},\qquad
+ B(r)=C_0^{\omega((r,F))}q^{[q\mid r]}Q^{[Q\mid r]}
+$$
+with $C_0$ absolute. Indeed at each odd $\ell<q$ dividing $r$ the length loss $\ell$ from combining the moduli is compensated up to an absolute factor by the $\gg\ell$ allowed digits, of which at most one is compatible. At 2 the loss is bounded, and at $q,Q$ we explicitly pay for it. We have used a uniform lower bound per allowed class, not an independence assumption about the surviving primes.
+
+Sum first over rough $G>1$ in $O(1)$ classes modulo $q$, at harmonic cost $L^{o(1)}/q$. The harmonic sum in $r$ of $B(r)\lambda^{\omega_0(r)}$ is still at most $L^{\lambda+o(1)}$: the primes below $q$ cost $\exp(O(\log\log q))$, the two individual factors $q,Q$ only $O(1)$ each. This gives the same bound as for small $T$. Removing the weight now costs altogether $L^{2\lambda-1-1.4\log\lambda+o(1)}/q=o(1)$ as in §4.
+
+**Secondary II at $q$.** This remaining small-budget case needs no sieve. We have $4G(ju+e)=q+1$, $G u^2=4+h q$ with $h\ge0$, by $p\equiv-16\pmod q$. Thus
+$$
+ G u(u-4hj)=4+h(4Ge-1).
+$$
+At $e=0$, use instead $u(q+1)=4j(4+h q)$: $u\equiv16j\pmod q$, $u<q$, so either $u=16j$ (impossible as $q+1\equiv4\pmod8$), or $j\ge q/16$ and $Gu\le 4(q+1)/q$, forcing $h=0$. At $e=1$, if $h>0$ then $u\ge4hj+1$, so $4Gh+G\le4+(4G-1)h$, hence $G+h\le4$ and $u$ bounded, impossible for large $q$. Thus $G u^2=4$, or $G=1,u=2$, and only $e=1$ works, giving the second state of (7). This completes the level $q$.
+
+## 12. The three large levels in (7)
+
+**PROVED, completing §11.** We need only discard $O(X^{3/4+o(1)})$ further primes, negligible even in the presieved progression. Every fixed power of $q$ is $X^{o(1)}$; all comparisons are for sufficiently large $X$. For the two affine levels use
+$$
+ S=(a p+b)/q,\qquad (a,b)=(1,16)\ \text{or}\ (a_0,9),\qquad a_0=4J_0^2.
+$$
+In particular $S=X^{1+o(1)}$. Every I contact at cost 0 or 1 has $G\ge q$: CRTWIND §4 gives $(G/p)=-1$ by reciprocity already on the chamber, and all primes below $q$ are residues. We always use both possible arms at a secondary label.
+
+**II primary $t=S$.** Order $u<v$. Then $Gu=X^{o(1)}$ by $v\ge S/2$, and $S\mid 4aG u^2-b$. Thus $4aGu^2=b$, forcing $a=1,b=16,G=1,u=2$. Then $L_u=q$ and §11 applies.
+
+**II secondary $L_u=S$.** Write $h=4Ge-1$, so $S=4Gju+h$, $Sv=pj-hu$. In particular
+$$
+ S(qj-av)=bj+a h u,\qquad S\mid a h^2-4Gb j^2.\tag{9}
+$$
+If $Gu\le 2b$ we again have $4aG u^2=b$ by the level equation, already treated. If $Gu>2b$ and $j>2a$, the right side of the first identity has absolute value $<S$ since $|h|\le4G$, $S\ge4Gju-1$. Thus it vanishes. This requires $e=0$ and $b j=a u$, $qj=a v$, giving $a t=q+b$. Only $a=1$ is possible and $u=16j$ contradicts $S=z\equiv3\pmod8$.
+
+Thus take $j\le2a$. For $G<X^{.4}$ the second condition in (9) is equality to zero. At $e=0$ this is impossible ($a=1$ or $a=4J_0^2$ with $3\nmid J_0$). At $e=1$ it forces $G=1$ since $a,b$ are squares, then $a=a_0,j=J_0$, the second row in (7) with the larger arm (the equation for $S$ determines $u$). For $X^{.4}\le G\le X^{.9}$ use $u\le X^{.6+o(1)}$ and
+$$
+ S[j(qj-av)-a e]=b j^2-a e h-a j u.
+$$
+The right side is $o(S)$, so zero, impossible for $e=1$ and giving the same excluded $bj=au$ case for $e=0$. Finally if $G>X^{.9}$ then $u\le X^{.1+o(1)}$, $v=X^{o(1)}$ since $Gju\gg S$, and
+$$
+ 4G[q(ju+e)-a(uv+e t)]=b+q-a t.
+$$
+Both sides vanish by size. Again $a=1$ and $t=q+16$; then $u(u-16j)=16e$, either impossible or the same excluded $u=16j$.
+
+**I secondary $L_u=S$.** Put $B=b+4aG e$. Then
+$$
+ (q+a)S-B=4aG ju,\quad S\mid B^2+4G a^2 j^2,\quad S[(q+a)u-a jt]=B u-a j.
+$$
+The second condition uses $L_uL_v=(p-4Ge)^2+4Gj^2$. The equality $Bt=q+a$ is impossible: at $e=1$ we have $G\ge q$, and at zero $16\nmid q+1$, $9\nmid q+a_0=(q+1)(q+9)/16$. If $G<X^{.1}$ let $V_1=(B^2+4G a^2 j^2)/S$. We have $4G u^2\ge S-1$ and $4G a^2 j^2\ge S-B^2$, hence $t,V_1\le X^{o(1)}$ by the first identity. Now
+$$
+ S[t V_1-(q+a)^2]=t B^2+V_1-2B(q+a),
+$$
+so both sides vanish, forcing $Bt=q+a$.
+
+For $G\ge X^{.1}$, if $j>X^{.01}$ then $B u+a j=o(S)$ by the first identity and $u\ge1$, so the third forces $Bt=q+a$. Otherwise $j\le X^{.01}$, so $S\le B^2+4Ga^2 j^2$ implies $G\gg X^{1/2-o(1)}$ and $u\le X^{1/2+o(1)}$. Use
+$$
+ S[(q+a)ju-a j^2 t-e(q+a)]=b j u-e B-a j^2.
+$$
+If $G\le X^{.9}$ this forces zero on the right. At $e=0$, $b u=a j$ gives $bt=q+a$ by the original third identity. At $e=1$, $4aG=b j u-b-a j^2$ determines $G$ from $j,u$, then $p$ is determined from $(q+a)S-B=4aG ju$ and $S=(ap+b)/q$. This costs at most $X^{.51+o(1)}$ primes. For $G>X^{.9}$, $u\le X^{.1+o(1)}$ and
+$$
+ S[a(ju+e)t-(q+a)u^2]=a(ju+e)-b u^2,
+$$
+again forcing $bt=q+a$.
+
+**I primary $t=S$.** Order $u<v$, $k=4G(ju+e)-p$. Then $kG j^2\le X^{1+o(1)}$ by §2. Put $A=Ga j^2-q$, $B=b+4aGe$. Then
+$$
+ G a(v-u)^2=A S^2+B S-a.
+$$
+Negative $A$ is impossible by $G\ge q$. Zero $A$ fixes $G,j$ up to divisor-many choices, and gives at most $X^{1/2+o(1)}$ possible primes by counting $v-u$ ($B\ne0$ whenever possible). For $G j^2\le X^{.75}$ and $A>0$ use
+$$
+ (2A S+B)^2-4A G a(v-u)^2=B^2+4a A.
+$$
+For each $G,j$ this costs $X^{o(1)}$ pairs by the norm argument of §3, uniformly since the right side is nonzero and all bounds are polynomial. There are $O(X^{.75})$ such $G,j$.
+
+For larger $G j^2$ we have $k\le X^{.25+o(1)},u\ll X^{.625}, j\le X^{.5+o(1)}$. If $j>X^{.01}$, both sides of
+$$
+ S(a k j-q u)=(a k-b-4aG e)u+a j
+$$
+vanish by size ($Gu\ll X/j$), giving $q=k(b+4aGe-a k)$. Thus $k=q$, and $4aG e=1+a q-b$, impossible by $G\ge q$ and $b<q$. For $j\le X^{.01}$, we have $u\le X^{.26+o(1)}$ since $Gju\ll X$. Use
+$$
+ S[a k(ju+e)-q u^2]=a(ju+e)+(a k-b)u^2.
+$$
+The right side is $o(S)$; vanishing gives $q=k(b-a k)$, impossible for large $q$.
+
+**Quadratic level $W$.** A primary II contact is impossible by size. At a secondary II contact write $W=L_v$ with $v$ larger, since $L_u\ll p$ on the smaller arm. From $4Guv\le2p$ and $t W=p+4Gv^2$ we get $G u^2 t\ll p^2/W\ll q$. With $h=4Ge-1$ we must have
+$$
+ 4G u^2 t W=(p-h t)^2+4G u^2p.
+$$
+Compare coefficients in $p$ with (7). Here and below a polynomial identity follows because after clearing denominators the coefficients are integers of size $q^{O(1)}$ and $p$ is larger than their sum of absolute values. We get $4G u^2t=16q$, $4G u^2-2h t=16-6q$, $h^2 t^2=9q^2$. Hence $h t=3q$, $G u^2=4$, giving only the first state in (7).
+
+At a primary I contact with $t=W$, the smaller $k=L_u$ satisfies $kG j^2\ll q$. Now $4G j^2 k W=(p+k-4Ge)^2+4G j^2$, so $4G j^2 k=16q$, impossible since $G\ge q$ and $k\equiv3\pmod4$.
+
+At a secondary I contact the companion $k$ satisfies $k W=(p-4Ge)^2+4G j^2$, $p+k=4G(ju+e)$ and $k\ll q$. If $G<X^{.1}$, substituting $4G j^2=(p+k-4Ge)^2/(4G u^2)$ gives
+$$
+ k=16q+4q/(G u^2)+O(X^{-.9+o(1)}).
+$$
+Since $k\equiv3\pmod4$ and $G\ge q$, this requires $4q/(G u^2)$ within $o(1)$ of 3, hence $Gu^2\ll q$ and exact equality by denominator size. This contradicts $3\nmid4q$. If $G\ge X^{.1}$ then $4G j^2\ll X^{1.9}$; hence $e=1$ and $G\ge X^{1-o(1)}$ since $k\ne16q$. More explicitly $|(1-4Ge/p)^2-1|\gg1/q$ forces $G\gg p/q$. Thus $n=ju+1\ll q$, $4G=(p+k)/n$. Comparing the leading and constant terms gives
+$$
+ k/(16q)=(n-1)^2/n^2,\qquad 9kq/16=k^2/n^2+k j^2/n.
+$$
+The first implies $n^2\mid16q$, $n=2$ or 4, and odd $k$ forces $n=4,k=9q$. The second then fails. This finishes all four levels, proving §11. ∎
