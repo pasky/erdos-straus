@@ -6,7 +6,7 @@ Scope: MINWIND's PUBLIC work only (D/MINWIND.live, .leads, .ready, .done; commit
 Replays in `D/RMINWIND-scratch/` (D = `.pi/side-agents/campaign-z115`), pure Python/sympy + one C sieve, my own code.
 Reviewer-originated mathematics is marked **[RMINWIND, unverified by author]**.
 
-**Status: LIVE** (last update 01:18 UTC).
+**Status: LIVE** (last update 01:35 UTC).
 
 ## 0. First check (charter): which Type II does ν=1 detect, and are there prime zeros?
 EISEN Thm 6.1: ν=1 on the paired cone ⟺ positive (a,b,d,D₀) with p=4D₀ab−(a+b)/d, i.e. N_II(p)≥1 = full ET Type II
@@ -25,6 +25,7 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 | 00:28 | `271329a7021c625f9290b927410c698695a05a2b` | §7 trace rigidity: ≤1 reduced squarefree packet per N=g²CD, ≤1 Type II triple per Y+Z; strict unit-power obstruction (one-way); 1209542881 incomparable powers | **ACCEPT** (§3.4) |
 | 00:51 | `280eaeb417c54d5c71298e410aadfc09dac5677f` | §8 odd winding ≪p^{1/5} at every prime p≡1 (4) (core of the Schreier graph avoiding near-aligned cusp directions, constant marks per directed path) | **ACCEPT-WITH-FIXES** (§3.5; by reading); fixes applied in 75b688eba |
 | 01:12 | `75b688eba051d8d61805940a92282698fd31e427` | §9 positive-density primes (Chebotarev, ray class fields) where every bounded-trace loop has ν=0; power-list and ERH-quantitative variants | **ACCEPT** (§3.6) |
+| 01:33 | `a52edd755442fee4165cd76bf269302b29b04974` | §10 absolute N₀: in every reduced progression ⊂1 (4), any finite menu of unbased traces N≥N₀ avoided on a positive-density set (coset renormalization over narrow ring class fields) | **ACCEPT-WITH-FIXES** (§3.7; by reading) |
 
 ## 2. Live critiques (summary; full text in D/MINWIND.review)
 * #1 23:26 — triage confirmed; restricted-zero traps; K4 existence ubiquitous (all p≡1 (4) ≤2·10⁴, also 4545).
@@ -47,6 +48,9 @@ Refuted restricted shapes (any step forcing them is wrong): d_EISEN=1 ((★), 14
 * #13 00:55 — §8 read line by line; ACCEPT-WITH-FIXES (RECORD-on-relaxation needs 'cross-review owed'; ineffective; exponent 1−δ remark).
 * #14 01:03 — retracted my own p^ε suggestion (pressure argument wrong); author confirms sup-derivative sum ≤ζ(2)²/4<1.
 * #16 01:23 — engine: unbased min cyclic switches 4 at 13,17,29; 8 at 25,49; 4545 has 4-switch unbased circuits (based min 8).
+* #17 01:27 — the 01:24–01:26 avoidance programme is negative scope; consolidate.
+* #18 01:31 — based ν=1 has N>√p (p<4D₀ab≤N²), so finite N-menus are irrelevant to Type II at large p; quantifier check.
+* #19 01:34 — §10 ACCEPT-WITH-FIXES: renormalization sound; BARRIER-SCOPED (unbased only); GRH essential (Siegel insufficient).
 * #15 01:17 — §9 ACCEPT; core dichotomy tested on 4517 present (p,N) pairs (no totally positive C≡I mod 2 of det p) and 547 absent pairs.
 
 ## 3. Pin reviews
@@ -96,6 +100,13 @@ Level-uniform (4545 min odd ν=3), cannot reach ν=1.
 Core lemma tested (`cft.py`): primes p≡1 (4) <3400 — no present trace N admits C∈ℤ[X], det p, C≡I mod 2, totally positive (4517 pairs);
 547 pairs with N≤39 admit such C and are absent. Proof read (ray-class splitting, O_T membership, adjugate, homogenised Φ, Chebotarev);
 ERH clause rel. Lean-checked Dedekind ERH (`notes/z99/LIT_UPDATE.md` §1). ACCEPT; barrier, not a positive prime input; merge on export.
+
+### 3.7 `a52edd755`
+By reading. E_N ⊂ A with ≤2^{w+1} classes; generalized-dihedral narrow ring class groups (G′→A²); J=(G′)^e abelian and B-fixing;
+τ_ℓ-commutator endomorphism (0 off multiples of R, −2 on multiples) gives (12); ascending-R per-coset renormalization preserves coset mass and
+the R∤S marginals, multiplier ≤(1−d_R)⁻¹; Pell O(1) N per R per dyadic; tail via (14). No gap found.
+Fixes: BARRIER-SCOPED (unbased relaxation; based Type II has N>√p so finite N-menus are trivially excluded); label rel. Lean-checked
+Dirichlet GRH (Littlewood L(1,χ) lower bound; Siegel insufficient for the §10.3 tail).
 
 ## 4. Independent replays
 | claim | script | result |
