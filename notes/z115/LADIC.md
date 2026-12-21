@@ -2,10 +2,10 @@
 
 ## 0. Status
 
-Result: For either ET type, the sum of two Hardy values divided by a prescribed residue is 1 on matches, of absolute value ≤1/3 otherwise (§9).
+Result: Both ET tests separate into divisibility conditions on Hardy sums (§8); dividing their sum by the target residue d gives 1 on matches, at most 1/5+4/(5d) otherwise (§§9–10).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
 Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §8 (4fff055df, 7e1209baf, 1e636aba7, 960855d74; wording fixes applied); §9 pending.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §9 (4fff055df, 7e1209baf, 1e636aba7, 960855d74, 04b372b11; wording fixes applied); §10 pending.
 Triage: NULL
 STATUS delta: none
 
@@ -321,7 +321,7 @@ where |S| denotes absolute value. The factor 3 is sharp even with opposite chara
 
     3 |J_i+J_y| > min(d_I,d_II)
 
-somewhere. The source of the gap is an actual multiplicative action on a **different** cyclic group for every pair, not a random spacing estimate. It does not by itself put any value into the gap.
+somewhere. The source of the gap is an actual multiplicative action on a **different** cyclic group for every pair, not a random spacing estimate. It does not by itself put any value into the gap. Since |S|≤i+y−2, a pair with d<3(i+y) is already necessary to pass this threshold; the gap is rigidity, not enlargement of the target set.
 
 *Proof.* Take N large congruent to n (II) or n⁻¹ (I) modulo 4iy, as in §8. Then q=(Nd+i+y)/(iy) is a positive multiple of 4, not necessarily less than N. By §8, S≡d mod 4iy holds iff there is a match. At a match S>0, and |S|≤i+y−2<iy always, so a match means exactly S=d.
 
@@ -359,3 +359,39 @@ For 5≤v≤d choose t nearest to 2d/v. This gives |S|≤v/4+d/v+1/4≤d/3 by co
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_gap.py | diff -u data/z115/ladic/gap.txt -
 ```
+
+## 10. The positive threshold and the forced secondary value (PROVED, elementary + finite check)
+
+**Theorem.** In §9, off a match,
+
+    5S ≤ d+4,      equality iff d≡1 (5) and V≡5 or 5⁻¹ (4d).              (15)
+
+For d≥200 only those two multipliers can have S/d>1/5. For **every** n=24k+1, k≥1, the II pair i=1, y=6k+1 is a nonmatch with
+
+    d=10k+2,      V≡5 mod 4d,      S/d=1/5−2/(5d).
+
+Indeed q=4d−4 works with N=n in §9, by multiplication. Thus even when a value tending to the positive cutoff is supplied uniformly there is a specific missing step — excluding the multiplier 5 does not give a different near-maximizer. The example works at 625 too, where no unit pair of either type can pay. This part is not T1-sensitive.
+
+*Proof.* For 2≤d<200, `z115_ladic_gap.py` in §9 enumerates all 15,954 off-identity cases. For d≥200 let Λ={(a,b): Va≡b mod 4d}. Take a shortest nonzero vector in sup norm M. By pigeonhole on [0,⌊2√d⌋]², M≤2√d. We can take a>0, and b≠0 by invertibility. The vector is primitive **in Λ**, so extend it to a basis. Lines parallel to it through lattice points have successive determinants spaced by 4d. There is therefore a point of one such line at ℓ¹ distance ≤2d/M from (0,2d): adjust the coordinate multiplying a coefficient of absolute value M in the determinant. Rounding along the line gives a lattice point (h,k) at distance ≤2d/M+M. Now ‖Vh‖≥2d−|k−2d|. The Hamming inequality of §9 gives
+
+    |S|≤d/M+M/2.
+
+This is strictly below d/5 for 6≤M≤2√d by convexity. For M≤5 write Va=b+4dt. Then gcd(t,a)=1 by primitivity in Λ. Write B₀(x) for the 1-periodic function +1 on [0,1/2), −1 on [1/2,1). The correlation S/d in §9 is within (7a+4|b|)/(4d) of
+
+    (1/a) Σ_{r=0}^{a−1} ∫₀¹ B₀(x) B₀((b x+tr)/a) dx.
+
+Indeed group the grid indices by residue r mod a. The integrand has at most 2+2|b|/a possible interior discontinuity points, and the count in each resulting open interval differs from its scaled length by at most one. Count the endpoints separately, allowing 0 but not 1. This gives the stated error even for b<0. The integral average is zero for a even, and 1/(ab) for a odd: in the latter case summing the second wave yields B₀(b x) almost everywhere, and b too is odd. The correlation of B₀(x) with B₀(b x) integrates to 1/b by splitting at the half-periods. As a≡b mod 4, ab positive and odd must be 1, 5 or ≥9; 1 gives identity and 1/9+55/(4d)<1/5. Thus only ab=5 remains, precisely V=5 or its inverse. For these two, which give the same correlation by permutation, (14) gives
+
+    S=⌈d/5⌉−⌈3d/5⌉+⌈2d/5⌉+d−⌈4d/5⌉.
+
+This proves (15) and the displayed example. ∎
+
+**Trying to turn the secondary value into payment.** Take d=d_II of §9 and N=p (q=(dp+i+y)/(iy) in §9, possibly >p; V mod 4d is unchanged upon replacing N by a congruent larger level mod 4iy). Let a,b be positive and bV≡a mod 4d. Then
+
+    e=(bi+ay)/d,   A=(a(qy−1)+b)/(4d),   B=(b(qi−1)+a)/(4d)
+
+are integers: use (qi−1)(qy−1)≡1 mod 4d and y(qi−1)=dp+i. They satisfy
+
+    4Ai=ap+e,      4By=bp+e,     4(A+B)=q e.
+
+For a=b=1 this is an ordinary tied divisor pair; for 5,1 it gives divisors of **two different integers**. In the forced example the two inputs are (5p+3)/4 and (p+3)/4, e=3. Extracting a hit in the latter is impossible already at p=73, where it is 19 and has no opposite pair of divisor residues mod 3. This retires direct transfer at that same e, not every possible transfer.

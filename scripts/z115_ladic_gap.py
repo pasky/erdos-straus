@@ -12,10 +12,21 @@ def autocor(d, V):
 
 
 def check_small():
-    for d in range(2,15):
-        vals = [autocor(d,V) for V in range(5,4*d,4) if gcd(V,d)==1]
-        print('d, nonidentity count, min, max',d,len(vals),min(vals),max(vals))
+    count = 0
+    for d in range(2,200):
+        vals = []
+        for V in range(5,4*d,4):
+            if gcd(V,d)>1:
+                continue
+            s = autocor(d,V)
+            count += 1
+            vals.append(s)
+            assert 5*s <= d+4
+            assert (5*s == d+4) == (d%5 == 1 and (V==5 or pow(V,-1,4*d)==5))
+        if d<15:
+            print('d, nonidentity count, min, max',d,len(vals),min(vals),max(vals))
         assert 3*max(map(abs,vals))<=d
+    print('positive gap checked on d < 200:',count)
 
 
 def check_pairs(n, limit):

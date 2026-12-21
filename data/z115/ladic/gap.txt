@@ -11,6 +11,7 @@ d, nonidentity count, min, max 11 9 -3 3
 d, nonidentity count, min, max 12 7 -2 2
 d, nonidentity count, min, max 13 11 -3 3
 d, nonidentity count, min, max 14 11 -4 2
+positive gap checked on d < 200: 15954
 level, height, type, pairs, hits 17 24 II 276 2
 level, height, type, pairs, hits 17 24 I 276 3
 level, height, type, pairs, hits 41 24 II 300 5
