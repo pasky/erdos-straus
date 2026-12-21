@@ -2,14 +2,14 @@
 
 ## 0. Status
 
-Result: At p≡1 (4), Type II is equivalent to a positive divisibility match between two values of a fixed integer lift of χ mod 4 (§6), via a sharp trace inequality (§5).
+Result: At primes p≡1 (4) ES is equivalent to a divisibility match in either of two integer lifts of χ mod 4, built from the same Hardy sum; both positivity and the ET divisor are automatic (§8).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
 Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §5 (4fff055df, 7e1209baf; wording fixes applied); §§6–7 pending.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §7 (4fff055df, 7e1209baf, 1e636aba7; wording fixes applied); §8 pending.
 Triage: NULL
 STATUS delta: none
 
-The distinction is important. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder. After the ℓ-adic probe we use untruncated coefficients. The trace argument does not assume ℓ-adic nonvanishing. The cyclotomic factorization separates its two inputs (§6); the remaining equality problem is B2.
+The distinction is important. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder. After the ℓ-adic probe we use untruncated coefficients. The trace argument does not assume ℓ-adic nonvanishing. The cyclotomic factorization separates its two inputs (§6); the remaining equality problem is B2. Beyond requiring unit pairs, the pairwise identity in §8 does not use primality.
 
 | Screen | Check |
 |---|---|
@@ -188,7 +188,7 @@ timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_trace.py |
 
 ## 6. The trace separates (PROVED)
 
-**Theorem.** For L,p as in §5 and 1≤i<p put
+**Theorem.** No priority claim for the Hardy–Dedekind identities in (8). For L,p as in §5 and 1≤i<p put
 
     J_i=−Σ_{1≤r<i} (−1)^floor(pr/((L/2)i)),       F_i=i+pJ_i.
 
@@ -268,4 +268,40 @@ Indeed the diagonal contributes n−1. For iY−yX=tp>0 write X=R_t+a i and ny�
 ```
 ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_hecke.py | diff -u data/z115/ladic/hecke.txt -
+```
+
+## 8. Both types, no sign condition or divisor search at a pair (PROVED)
+
+Let L=4 or 8, n>1, n≡1 mod L. The indices i,y are **arbitrary positive integers** prime to n. Set J_i=J_i(n) by §6 (p replaced by n), F_i=i+nJ_i, and
+
+    G_i=ni+J_i.
+
+Put g=gcd(i,y), u=i/g, v=y/g, M=L g u v. Then
+
+    L i y | F_i+F_y     ⇔   some e | u+v satisfies M | n+e;                (II)
+    L i y | G_i+G_y     ⇔   some e | u+v satisfies M | ne+1.               (I)
+
+Either match implies J_i+J_y>0 and e=(i+y)/(J_i+J_y). In particular even (II) needs **no positive sign test**. For L=4 both F_i and G_i reduce to (i/n) mod 4. At primes p≡1 mod 4, these tests together are equivalent to ES(p), by the standard Type I and II parameterization (`CONDITIONAL_ES.md` Lemma 1.2, rel. Elsholtz–Tao). In that parameterization one can take g=1: e divides the sum and is coprime to both indices, by the congruence and the unit condition (automatic in Type I, and by the Type II size bound just below). Thus e still divides the sum after removing the gcd. The indices are both prime to p, automatically in Type I, and by p≥4uv−u−v in Type II. This last assertion is about the primitive parameterization. Conversely matches give precisely those tuple conditions at u,v, with an additional factor g absorbed in the multiplier. This is a fixed-pair elimination, **not** a way to choose the pair; the modulus Liy is still tied to the two indices.
+
+**Proof.** The arguments of §§5–6 for the coefficient formula of Z, the bound and trace separation work with any N≡1 mod L in place of p and with i,y units less than N. Here use the box sum for Z, not a prime-field trace. For separation, apply the coefficient argument at every nontrivial N-th root: the denominators are nonzero since the indices are units; use W(1)=0 for the trivial root. The expression for J_i(N) depends only on N mod Li.
+
+Take N arbitrarily large, N≡n mod Liy. Suppose (II) holds on the left. Write ρ=J_i+J_y, so Z=ρ−1 and q₀=(i+y+Nρ)/(iy) is a multiple of L. Then ρ≠0 and |ρ|≤i+y−2<iy. If ρ<0, q₀∈(−N,0), and q′=N+q₀≡1 mod L. Put d′=iy+ρ. In the box (6) use N in place of p. In computing Z with the **unreduced** m, the total correction to Σ w(m) is −(g−1): m=1 at t=0 accounts for g−1 points; all remaining m=1 and m=N+1 points cancel in pairs by (r,s,t)↦(i−r,y−s,iy−t) as in §5. Now on 0≤t≤d′ reflection pairs exponents to q′+2≡3 mod L, so the weights cancel. Only −ρ−g points are left. Therefore Z≥ρ+1, impossible.
+
+Thus ρ>0, 0<q₀<N, and §5 gives g|ρ, L(ρ/g)|q₀. Write h=ρ/g. Then
+
+    N h+u+v=q₀ g u v,
+
+so h|u+v and M|N+(u+v)/h, as required. Conversely let e|u+v, M|n+e. Write h=(u+v)/e and q₀=h(N+e)/(g u v). Since e≡−1 mod L, h≤(u+v)/3<g u v. Hence 0<q₀<N for N sufficiently large, and Lh|q₀. Formula (5) at this pair is an equality, so Z=gh−1 and ρ=gh. This proves both directions, including the asserted divisor recovery.
+
+To pass to (I), the same Hardy sum works under inversion:
+
+    J_i(n′)=J_i(n)    whenever nn′≡1 mod Li.
+
+Indeed partition r=1,…,i−1 by the slab s with nr mod Li in (si,(s+1)i). Reflection r↦i−r preserves the list of sizes while sending s to −s mod L because n≡1 mod L. Inversion also sends s to −s: write nr≡si+r′ with 0<r′<i, so n′r′≡r−si. The summand defining J_i depends only on s. Thus apply (II) at n′≡n⁻¹ mod Liy and multiply by n. The mod-4 assertion follows from the same proof as (8), using the Jacobi version of Gauss's lemma (or take a prime N≡n mod 4i by Dirichlet and use quadratic reciprocity and periodicity). ∎
+
+**Screens (EVIDENCE).** `z115_ladic_match.py` checks (I),(II), divisor recovery and inversion on the indicated boxes, including nonprimitive indices, indices beyond p, 625 and 4545. At L=4 the latter has unit-pair matches for I but none for II. At 241 the L=8 tests both have zero matches; 131 is outside n≡1 mod 8. The inverse argument is not itself specific to 4: a forcing step still needs the sharper 4-weights, the mod-4 law or a threshold.
+
+```
+ulimit -v 900000
+timeout 100 uv run --offline --no-project python -B scripts/z115_ladic_match.py | diff -u data/z115/ladic/match.txt -
 ```
