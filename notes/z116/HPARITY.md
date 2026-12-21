@@ -1,6 +1,6 @@
 Result: At primes p=8m+1 the canonical four-term flip component attains the lower bound of 20 nodes iff 2m+1, 4m+1 and 6m+1 are all prime, and then is barren.            Label: PROVED (elementary and computer-assisted, §3); infinitude CONDITIONAL on Dickson
-Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types (§6, PROVED). No ES proof.
-Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R23 at f8d30ed26 on §6 ACCEPT-WITH-FIXES (two arithmetic steps expanded).
+Scope: Only this seed and two-term flips in §3. Also: no real-form small-label contact at 241 (§1); an odd rectangle carrier with all marks but possibly barren source (§2); a barren negative run pair at 380881 (§4); a quantitative exclusion around real quadratic cycle arms, both types and all lifts (§5, PROVED, sharp powers on a subfamily CONDITIONAL on Schinzel H). Direct Pell coupling through the cubic slack has a conductor obstruction in both types, even for integral conjugacy; odd narrow class number of the contact order leaves only a base-unit case (§6, PROVED; §6.5 oddness step rel. Dirichlet). No ES proof.
+Review: RHPARITY (Claude Opus) R2 on §1 at 40e89d4fc, R7 on §2 at 0f10bde21 ACCEPT-WITH-FIXES (incorporated). R10–11 on §3 at 4890d5ee0 and dcd98d5d5 ACCEPT-WITH-FIXES (including the numerical gcd check below, incorporated); R12 at a9dca05d6 ACCEPT. R15 at a0db00dcd ACCEPT on §4, with independent 380881 check (R14). R21 at 0bea2be9e on §5 ACCEPT. R24 at f11b1e29e on §§6.1–4 ACCEPT. R27–28 on preliminary §6.5.
 Triage: METHOD-CX (§§1–2,4); BARRIER-SCOPED (§2 direction-preserving moves, §§3,5–6)
 STATUS delta: none
 
@@ -324,6 +324,44 @@ $$ab\le p^2 f^3/(uv)\ll P^{2/3-\epsilon}=K,\qquad A b\ll K^2/P$$
 using $a\gg\sqrt v\gg f$. Also $b\equiv pa\pmod v$, whence
 $$Ab\equiv (Ap)a=(4a^2+f^2)a\equiv3a^3\pmod v$$
 by $v\mid a^2+f^2$; no division by $p$ modulo $v$ is used. Thus $v\mid3a^3-Ab$, a strictly positive integer for large $P$ by the displayed size bounds. There are $O(K^3/P)$ possible pairs $(a,Ab)$ and, for each, at most $P^{o(1)}$ choices of $v$ by the divisor bound. For fixed $a,v$ the congruence determines $f^2<v$ uniquely. Now $p\mid4a^2+f^2$ leaves at most $P^{o(1)}$ primes. This costs $O(P^{1-3\epsilon+o(1)})$ in addition to the first discard. Summing dyadically proves the assertion, e.g. with $\delta=\epsilon/2$ in the stated small-$\epsilon$ range. ∎
+
+### 6.5 Which Pell powers can occur?
+
+**Scope of the trace test (PROVED).** In fact start with *any* positive integral triple and compute $s$ from (6.1) as a rational number. If the eigenvalue field of $S(z)S(x)S(y)$ is $\mathbf Q(\sqrt p)$, then $s(4s+1)=pj^2$ for a nonzero rational $j$, by the trace identity. Only $p$ can divide the denominator of $s$; negative $p$-valuation would give **even** valuation on the left versus odd on the right. Thus $s$, and then $j$, are integral. For $s=-n<0$, coprimality in $n(4n-1)=pj^2$ would make $4n-1$ a square or $p$ times one, impossible modulo 4. Hence (up to permuting slots and taking $j>0$) this is a Pell contact in §6.1. The eigenvalue field is unchanged by permuting the letters since the trace is symmetric.
+
+**Theorem 9 (PROVED).** At every Pell contact, $\lambda=R+4j\sqrt p$ is the **least** unit $U+V\sqrt p>1$ of norm 1 with $U,V$ integral and $f\mid V$. In particular $M$ is not a proper power in $\mathrm{PSL}_2(\mathbf Z)$. No class number hypothesis is used.
+
+*Proof.* Let $\lambda_0=U+V\sqrt p$ be the indicated minimum. These units form the part above 1 of a discrete multiplicative group (finitely many in a bounded interval above 1); division by the largest possible power gives $\lambda=\lambda_0^m$. Since $p\equiv1\bmod8$, $V$ is even and $U$ is odd. Also $U\equiv\pm1\bmod p$, so $U\ge2p-1$.
+
+Use the product in Theorem 6. For each letter $w$, let $e_w=0$ if its coordinate is divisible by $p$, $1$ otherwise, and $m_w=p^{e_w}(w+R)/(4g)$, a positive integer by §6.2. Put $D=V/f$. Then
+$$D m_w>p^{e_w} V\sqrt p=p^{e_w}(U-\lambda_0^{-1})>p^{e_w}U-1,$$
+so $D m_w\ge p^{e_w} U$. Consequently
+$$\frac{w+\lambda}{w+\lambda^{-1}}=\frac{D m_w+p^{e_w}V\sqrt p}{D m_w-p^{e_w}V\sqrt p}\le\frac{U+V\sqrt p}{U-V\sqrt p}=\lambda_0^2.$$
+Thus $m\le3$. For $m=3$ equality holds throughout; in particular $x=4jU/V-R=2U$ by cubing, impossible since $x=4C-1$.
+
+For $m=2$, $j=UV/2$ and $D=2g/U$ is even since $U$ is odd. Now $D m_w-p^{e_w}U$ is a **positive** odd integer. Using $4g=2UD$ and $R=2U^2-1$ gives
+$$x=1+2U A,\qquad y=1+2U B/p,\qquad z=1+2U C'/p$$
+for positive integers $A,B,C'$, with $p\mid B$ if $p\mid Y$, and similarly for $C'$. The trace equation becomes
+$$p^2=p A(B+C')+B C'+2U A B C'.$$
+This rules out $p\mid B C'$. Hence we are in Type I and $p\mid x$. Since $U\equiv\pm1\bmod p$, this gives $2A\equiv\pm1\bmod p$, so $2UA\ge (2p-1)(p-1)>p^2$, again impossible.
+
+For the projective assertion, a proper root $N\in\mathrm{SL}_2(\mathbf Z)$ would commute with $M$ and have eigenvalues in the same quadratic field (act on the two eigenlines). Choose its sign for an expanding eigenvalue $U'+V'\sqrt p>1$ on the expanding line. Then $2U'$ is integral and $(2U')^2-p(2V')^2=4$ forces $2V'$ integral by squarefreeness. Odd $2V'$ would give a square $5\bmod8$; hence $U',V'$ are integral. In the common eigenbasis and therefore identically,
+$$N-U'I=\frac{V'}{j}\frac{M-RI}{4}.$$
+This implies $f\mid V'$ by the definition of $g$, contradicting minimality. ∎
+
+**Corollary 10 (PROVED rel. Dirichlet and the usual ideal theory of quadratic orders).** Suppose the **primitive order of this particular contact** has odd narrow class number. Then $f=1$, and the unit is the base positive norm-one unit of $\mathbf Q(\sqrt p)$. For $p>17$ only Type I can remain. This is a necessary condition on a proposed use of odd class parity, **not** an assertion that all contact orders have odd class number.
+
+*Proof.* Write $F$ for the primitive order conductor. If an odd prime $l\ne p$ divides $F$, choose a split prime $r\nmid Fp$ nonsquare modulo $l$, by Dirichlet and CRT (take $r\equiv1\bmod p$). The invertible ideal of norm $r$ in this order would have an odd power generated by a totally positive element, of norm an odd power of $r$. But elements of $\mathbf Z+F\mathcal O_{\mathbf Q(\sqrt p)}$ have norms square modulo $l$. Similarly $4\mid F$ is excluded by taking $r\equiv3\bmod4$. If $f$ is even then $d/g,e/g$ cannot both be even, since $(W/g)^2-(d/g)(e/g)=p f^2$ would force $W/g$ even too. Hence then $F=2f$, impossible. We conclude $f$ is a power of $p$.
+
+In the branch $s=p z_0^2$, $r^2=4pz_0^2+1$, one has $f\mid z_0$ since $f\mid r z_0$ and $p\nmid r$. But $\lambda=(r+2z_0\sqrt p)^2$ contradicts Theorem 9. Thus $s=u^2/4$, $u^2+1=pv^2$, $j=uv/2$, and $f\mid v$. In particular $u/2\mid g$. The §6.2 congruences give
+$$(C,Y,Z)=\tfrac u2(a,b,c),\qquad 2uabc=pa(b+c)+bc+p^2$$
+for positive integers $a,b,c$. If $f>1$, then $v\ge p$ and $u\ge\sqrt{p^3-1}$. Thus
+$$abc\le\frac{p^2}{2u-2p-1}<\frac34\sqrt p$$
+using $p\ge17$ and $u>p\sqrt p-1$. Neither $Y$ nor $Z$ is divisible by $p$, so $p\mid x$ and $2ua\equiv1\bmod p$. Hence $p\mid4a^2+1$, an odd number $<3p$, so $4a^2+1=p$ and the product bound gives $b=c=1$. The equation now requires $a\mid p^2+1$, hence $a\mid2$; even $p=17,a=2$ fails since $4u=4p+p^2+1$ is impossible modulo 4.
+
+We have $f=1$ and Theorem 9 applies (the integrality argument there excludes half-integral norm-one units). Type II is excluded above 17 by Theorem 7. If all coordinates are multiples of $p$, write $(C,Y/p,Z/p)=(u/2)(a,b',c')$. Then $2u a b' c'=a(b'+c')+b'c'+1\le4a b'c'$, impossible. ∎
+
+**Why unrestricted powers are different (PROVED).** At $p=73$, $s=285156$, $j=66750$, $(X,Y,Z)=(146,3066,71310)$ gives $(d,e,g)=(4,499024,2)$, $f=33375$ divisible by 3. More generally **every ES solution gives Pell contacts at unbounded conductor**, without taking matrix powers. Keep $X,Y$ fixed, $D=(4X-p)Y-pX>0$, and take positive powers $R+V\sqrt p$ of a Pell unit congruent to 1 modulo $8D$ (finite unit group modulo $8D$ in $\mathbf Z[\sqrt p]$). Then $s=(R-1)/8$ is a multiple of $D$, $j=V/4$, and replacing $Z$ by $Z+p^3s/D$ gives (6.1). Apply (6.3). So a positive proof from this pencil would need more than one fixed order and more than a supply of hyperbolic units.
 
 **Verdict (Assessment).** The odd principal path of §5 does not force an arm; leaving it requires a genuinely different transport. Even replacing the exact-coordinate test by conjugating a whole cubic flag to the real pencil encounters a conductor obstruction. In particular transporting the maximal-order parity directly by (6.2) fails, not just for a few short cycles. This says nothing against allowing arbitrary conductors and does not pair the noncertificate flags. The only ES marks used here are at $s=0$; no application to squares, to composite zeros, to numerator 8 or to one restricted slice is inferred. Replacing 4 by 8 would change the trace to $2+64s$ and remove the $s=1$ all-$p$ anchor. There is no positive forcing claim.
 
