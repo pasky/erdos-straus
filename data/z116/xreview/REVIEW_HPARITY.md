@@ -17,6 +17,7 @@ Status: IN PROGRESS.
 | 0bea2be9e7aaaf0113dfc05a3b9b51af9a23647f | absolute-value step (C≠0 ⇒ n≤|Y|) covering negative leading coefficients | ACCEPT (§5 BARRIER-SCOPED, Thm 4/Cor 5 PROVED elementary) |
 | f8d30ed26fb4024d125b569f6954a8fe65cac218 | §6 cubic slack 4XYZ=p(ΣXY)+p³s; trace dictionary (de=W²−s(4s+1)); Thm 6 λ ≤ ∏(2F+1) ⇒ 729p⁷f⁶>U² (f>10⁹¹, 10¹⁰² at 28921/51913); Thm 7 no Type II f=1 contact for p>17; Thm 8 f>p^{7/18−ε} outside O(T^{1−δ}) primes | ACCEPT-WITH-FIXES (BARRIER-SCOPED; D≥v+1 step terse; (p,v)=1 needed in Thm 8 Type I — reviewer fix supplied) |
 | f11b1e29ebd47030032383afc745088831a75447 | D>v ⇒ D≥v+1; Ab≡(Ap)a≡3a³ (mod v) without inverting p | ACCEPT (§6 BARRIER-SCOPED) |
+| 4559c6e49813b09e507d1b966bba5799ad2c4736 | §6.5 trace scope (Q(√p) eigenvalue field ⇒ integral Pell slack); Thm 9 contact unit is the least f|V norm-1 unit, M primitive in PSL₂(Z); Cor 10 odd h⁺ of the contact order ⇒ f=1, base unit, Type I only (p>17); every ES solution lifts to contacts of unbounded conductor (p=73, f=33375) | ACCEPT (BARRIER-SCOPED; Cor 10 rel. Dirichlet; all steps hand-checked) |
 
 ## 1. Prior-art screens applied
 * `notes/z115/CRTWIND.md` (§7 Rédei-odd Pell carrier, §8 barren odd components 28921/51913, §13 single-flip collapse),
@@ -61,3 +62,5 @@ Status: IN PROGRESS.
   odd squares, unique swap-fixed point ((p+1)/2,(p+1)/2,(p−1)/2,(p−1)/2) = W_odd again); (I,H) trajectory on [1,2P] — own
   replay (`ihpath.py`) reproduces the author's falsifier 36793 (path 22, no ES denominator at any H-pair) and shows the usual
   giant-path abundance elsewhere (2521: 1216/1260, 3361: 1546/1680, 28921: 10978/14460).
+* R27–R29: §6.5 logic check (odd-class-number statement is a conditional usefulness criterion; p=73 f=33375 contact verified
+  independently); Thm 9 / Cor 10 hand-checked line by line — ACCEPT.
