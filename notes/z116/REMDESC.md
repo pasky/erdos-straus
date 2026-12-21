@@ -5,7 +5,7 @@
 Result: Infinitely often no mark of either type has modular slope satisfying **any** linear or quadratic equation of height $\le\exp((\log p)^\kappa)$, fixed $0<\kappa<1/4$; the primes can be ES-soluble.            Label: PROVED (rel. §§5–8 inputs incl. z78 WILD_ES §6.2 pre-transfer minorant, z79 §8 clean transfer and internal unrefereed O13, OMEGA10, H4 Lemma 7b; Lean-checked openai/math abc, weak BSD and elliptic RH, unrefereed); CERTIFIED (separate finite examples §2)
 Scope: Low-height algebraic slope transfers (including a modular square root on the direct launch, §9); not all level changes, quadratic roots at other moduli, or ES. Different sequence in §4: a unique minimizing source blocks bounded orientation-preserving transfers, but one short sign flip escapes.
 Review: RREMDESC (Claude Opus), live R1–3 on 191c5aa2e, ccc98f936, 9cfc502a3: §2 as detailed there (including suggestion of unrestricted-slack obstruction at 193), ACCEPT §§3,5, sketch-level check §4, ACCEPT-WITH-FIXES §6 (incorporated); §§7–9 review pending.
-Triage: METHOD-CX (§§2,4,6), BARRIER-SCOPED (§§7–9, review pending).
+Triage: METHOD-CX (§§2,4,6,10), BARRIER-SCOPED (§§7–9, review pending).
 STATUS delta: none
 
 Use [z115 CRTWIND §§1–6,8–10](../z115/CRTWIND.md). Positive integers unless specified, prime $p\equiv1\pmod8$, mainly in $\mathfrak M$ (the six hard classes modulo 840). The levels in the following graph are **unprojected**. In particular it is not the graph of §6 there. Nor does [z112 RAW §§1–7](../z112/RAW.md) on unrestricted Type II labels imply connectivity here: compactness and partial payment restrict the lifts.
@@ -339,3 +339,26 @@ For example, begin at the §6 direct lift $u=r$, make signed integral fractional
 **Norm test (same inputs).** For a concrete large input take the Pell token $p=2z^2-D^2$ of CRTWIND §7. Even allowing any such representation, one cannot always supply the slope by a ratio of integral homogeneous forms in $z,D$ of the same degree $d\le(\log p)^\kappa$ and coefficients at most $\exp((\log p)^\kappa)$ in absolute value. Indeed $p\nmid z$, and $D/z$ squares to 2 modulo $p$. Each form after dividing by $z^d$ reduces to a linear expression in $D/z$ of coefficient height $\le(d+1)2^d\exp((\log p)^\kappa)$. Apply the preceding quadratic obstruction, allowing singular matrices as before. Likewise a single representation $p=z^2+D^2$ gives $-1$ in place of 2. This tests *direct homogeneous output*, not a walk started at the token or at a CM class.
 
 **Screens / assessment.** The quadratic exception estimate is an upper bound on the exact marked tuples after projection, not a local test on squares, composites or numerator eight. The §6 populations use the prime character, both sheets and all levels, and have an actual endpoint outside the avoided range. The result does not constrain the expense of an arbitrary computation with high-height output: even one factorization of a large label or a root taken modulo that label rather than $p$ may evade the hypothesis. In particular nothing here gives a lower bound for the cost of *every* CRTWIND step. A positive argument needs a mechanism for such a genuinely large transfer and a proof of its terminal divisibility, not merely the existence of short polynomial descriptions for some of the data.
+
+## 10. Large jumps by budget factors (METHOD-CX)
+
+Return to §1's partial-state plateau. This time explicitly permit factors of either denominator budget to become new levels. At **any** visible $z=t,L_u,L_v$ the next state may contain, in **any** role, any $3\bmod4$ divisor of
+$$
+ z,\qquad (p+z)/4,\qquad(z+1)/4,\qquad(pz+1)/4.
+$$
+This is directed. A second cut requires an actual intermediate state. Factor extraction here can change all three levels and is not subject to the slope bound. The hope was to force escape by a chain of new prime factors even when the first two-budget tests do not pay. For instance 193 is now easy: $3\mid(p+11)/4$ and I $(3,5,1,29,0)$ pays. This is different from the factor walks of [z81 B2_DUALITY](../z81/B2_DUALITY.md) on window labels; it allows all three roles but requires a nonincreasing cost.
+
+**Exact finite check (Python/SymPy, single implementation).** Among the 57739 primes of $\mathfrak M$ up to $3\cdot10^7$, the counts by first drop depth $0,1,2,\infty$ are $37587,20143,7,2$. The two infinite-depth sources are **singletons**, even after the extra cuts. Both have unique minimizing lifts, in II, $G=1$.
+
+|$p$|$(t,u,v,e)$|$L_u,L_v$|distinct cut labels|one actual mark outside (II)|
+|---|---|---|---|---|
+|14634481|$(43,57,64185,2)$|340639,383569567|17|$(3,17,1,215213,0)$|
+|16690129|$(59,164,25442,1)$|284707,44167315|15|$(7,73,2,28579,0)$|
+
+At the first, all three budgets at $43$ are prime. At the second, even the available small cuts $3,15$ have no contact at $e\le1$. `cuts-panel.txt` lists all the factors, cuts and resulting states at these two inputs. The scan starts with the divisor test on $(p+q)/4-qe$ for increasing $0\le e<r$ and then uses the exhaustive contacts of §1 at all the indicated divisors, discarding only labels above $2p^2$ by §2. The two displayed payments can be checked by substitution. They illustrate the scope sharply: 3 divides the first $u$, and 7 divides the second $j=434$. Cutting *these* coordinates too already escapes. A lookup at an available cut is still B2, not a way of forcing payment.
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 30 uv run --offline --no-project python -B scripts/z116_remdesc_cuts.py panel | diff -u data/z116/remdesc/cuts-panel.txt -
+timeout 240 uv run --offline --no-project python -B scripts/z116_remdesc_cuts.py 30000000 | diff -u data/z116/remdesc/cuts.txt -
+```
