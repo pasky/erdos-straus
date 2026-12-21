@@ -1,0 +1,46 @@
+level 25 reduced 0
+repeated parameters []
+level 625 reduced 0
+repeated parameters []
+level 285 reduced 16
+g D C r x y 1 3 1 7 9 12 N 3 content 1
+g D C r x y 1 3 1 11 6 27 N 3 content 1
+g D C r x y 6 3 1 1 6 12 N 108 content 1
+g D C r x y 9 3 1 1 3 24 N 243 content 1
+g D C r x y 1 3 2 7 3 18 N 6 content 1
+g D C r x y 4 3 2 1 6 6 N 96 content 1
+g D C r x y 5 3 2 1 3 12 N 150 content 1
+g D C r x y 3 3 3 3 1 26 N 81 content 1
+g D C r x y 3 3 4 1 3 6 N 108 content 1
+g D C r x y 2 3 8 1 3 3 N 96 content 1
+g D C r x y 2 3 9 1 2 4 N 108 content 1
+g D C r x y 3 3 9 1 1 8 N 243 content 1
+g D C r x y 1 3 36 1 1 2 N 108 content 1
+g D C r x y 1 11 3 3 1 32 N 33 content 1
+g D C r x y 1 27 3 1 1 26 N 81 content 1
+g D C r x y 1 43 1 1 2 41 N 43 content 1
+repeated parameters [(1, 3)]
+level 3361 reduced 10
+g D C r x y 2 3 11 3 7 11 N 132 content 1
+g D C r x y 2 3 17 9 1 53 N 204 content 1
+g D C r x y 10 3 29 1 1 29 N 8700 content 1
+g D C r x y 1 7 26 5 1 34 N 182 content 1
+g D C r x y 2 11 1 5 9 101 N 44 content 1
+g D C r x y 1 31 5 3 2 91 N 155 content 1
+g D C r x y 2 39 2 3 2 232 N 312 content 1
+g D C r x y 1 39 5 1 5 34 N 195 content 1
+g D C r x y 1 39 8 3 1 116 N 312 content 1
+g D C r x y 1 87 2 3 2 259 N 174 content 1
+repeated parameters []
+level 4545 reduced 8
+g D C r x y 2 3 5 15 3 87 N 60 content 3
+g D C r x y 1 7 5 15 3 102 N 35 content 3
+g D C r x y 1 7 13 7 2 47 N 91 content 1
+g D C r x y 4 11 3 3 3 129 N 528 content 3
+g D C r x y 1 15 5 3 6 39 N 75 content 3
+g D C r x y 1 23 1 3 33 36 N 23 content 3
+g D C r x y 1 23 6 3 3 66 N 138 content 3
+g D C r x y 1 47 3 3 3 138 N 141 content 3
+repeated parameters []
+power 3 N 1608575 X Y Z 302386014 321678 1286897
+power 5 N 55647026207 X Y Z 302385732 6434483 55640591724
