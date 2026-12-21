@@ -61,6 +61,9 @@ Status: IN PROGRESS.
 * #24 — pin 8 audit with the requested stress tests (§6.8).
 * #25 — the "coherent high-frequency summation" requirement is B3 in Fourier form.
 * #26 — pin 9 audit (§6.9).
+* #27 — fix ledger at stable 470041e1a (only optional pin-2 F1 sentence outstanding).
+* #28 — L=4ℓ statistic: at the UNSHIFTED level its matches are Type II with ℓ|D₀ (false at 13, 37, … for ℓ=3; 41, 61, … for
+  ℓ=5; computed); with shifted levels (as proposed) this objection does not apply (R28.2 correction).
 
 ## 3. Independent replays (RLADIC engine: pure Python/sympy, `D/RLADIC-scratch/`)
 | claim | script | result |
@@ -107,6 +110,8 @@ Status: IN PROGRESS.
 | §12 A_g vs Σ W_g(t)/t⁴; A_g≥1 on true pairs; W gcd-dependence | `ag12.py` | 512 cases, max scaled err 0.051; 0 violations |
 | pinned script pin 8 | `pin8/` | REPLAY-OK |
 | §13 (21) constant sanity | `b21.py` | 288 cases, ratio ≤0.025 |
+| all 7 pinned replays at stable `470041e1a` | `final/` | symbols, trace, hecke, match, gap, projection, projector: all OK |
+| primes with no Type II tuple having ℓ|D₀ (ℓ=3,5) | inline (`gr4.typeII`) | 24 (p≡1 (12)) and 21 (p≡1 (20)) below 1500 |
 
 ## 4. Reviewer lemmas [RLADIC, unverified by author unless noted]
 * **Free lifts (R1.1).** Γ₀(p)/±1 is a free product of ℤ/2's, ℤ/3's and ℤ, so H²(Γ₀(p)/±1;𝔽_ℓ)=0 for ℓ≥5: Heisenberg lifts of
