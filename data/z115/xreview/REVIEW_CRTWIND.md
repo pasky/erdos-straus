@@ -9,6 +9,7 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
 | 5dd1882c30db5c64f19d3137c7070474897ad664 | §§1–3: Lemma 1 (exits ↔ unordered ES solutions, 2:1, both types), Prop 2 (free chart-switching K involution T by CRT rank), finite box closure (tautological), 193/3361 source→exit orbits, 409 barren orbit | ACCEPT-WITH-FIXES (math correct; Result line overstates; Lemma 1 = re-encoding of Z62_PARITYF Rem 1.6; NULL) |
 | 3151b1aed800d5ad2c71f8b693a4ba8ddd0fabf8 | §4 small-flag selection; Prop 3 finite two-type chamber, marks ↔ unordered solutions; §5 Lemma 4 (q+2 ≤ √(p+8)) and Cor 5 (4e*+7 ≤ √(p+32), capped relaxation, RECORD secondary); §6 projected windmill (193, 3361 paths; 2017/2377 component counterexamples) | ACCEPT-WITH-FIXES (minor proof wording in Cor 5; priority of Lemma 4 not established; §6 METHOD-CX correct) |
 | 58cedc99276df47d7aff9b2db1b0acbb631af7bc | §§7–8: Theorem 6 (U = {2xz=p+D²}: |U| = h(−4p)/2−1 odd, unique Pell fixed point, Q-graph = cycles + one odd path), Prop 7 (second incidence involution exists iff odd component has a mark), refutations at 28921, 51913 | ACCEPT-WITH-FIXES (Thm 6 hand-checked, swap=·L step to be written out; Rédei/§4 item 9/Z52D prior art to cite; falsifiers independently reproduced) |
+| 447ac32f45dd8f7e21da1fcd4b8b0ad8374dc0e8, d10660927598512f4d52d2bc973e2eed534ded45 | §9 Theorem 8 (two 5-rotations: 41q² ≤ 9p for p≡1 (8), ±1 (5); cap 4e*+3 ≤ 3√(p/41), p≥41), Gaussian valuation budget; §7 explicit L-swap matrix, Rédei/item-9 prior art | ACCEPT (RECORD-secondary; LIT priority check owed before STATUS §1B) |
 
 ## 1. Prior-art screens applied (reviewer)
 * z114 `notes/z114/WINDMILL.md` §9 (Prop 7, Thm 8 convex escape, Cor 9, Thm 10 forest, §9.4 CRT windmills) and its review.
@@ -50,3 +51,5 @@ Status: LIVE. Critiques appended to `.pi/side-agents/campaign-z115/CRTWIND.revie
   C check over 719,752 primes ≤ 10⁸, 0 violations (equality at 41).
 * R11 (00:51 UTC): second 5-rotation (p ≥ 41q²/9, cap 4e*+3 ≤ 3√(p/41)) hand-checked; C check 0 violations ≤ 10⁸; own
   iteration replay (`rot5.py`, 2212 primes < 2·10⁵) asserts every per-step invariant.
+* R12 (00:55 UTC): pins 447ac32f4/d10660927 audit — all four replays identical; L-swap matrix and Gaussian multiplier
+  (1−2i)/(1+2i) verified by hand; p≡±2 (5) Type I state (1,21/k,k,5,1) verified. ACCEPT.
