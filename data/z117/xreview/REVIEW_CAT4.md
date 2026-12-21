@@ -16,6 +16,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 20:45 | `2f33de859ff148009313b565a37fbdaa2f37524c` (pin 5) | §10 Vandiver/Stark full-target attempt, §11 Cat-4 screening table (NULL) | **ACCEPT-WITH-FIXES** (F6–F9, §7) |
 | 2026-12-21 20:50 | `1290db01a3a9e29eb9c587c9947b9466aab0d91d` (pin 6) | R8 fixes; abc/Goldbach/Zaremba/Lonely Runner rows; §11.1 | **ACCEPT** |
 | 2026-12-21 21:05 | `8092a70c33ee61945ec0f5b528335466aaf63fe8` (pin 7) | §12 rational continuant decoders on prime-only inverse labels: ≤p^{1/3+ε} per fibre (rel. Bombieri–Pila), p^{ε} conditional on class-group 2-torsion | **ACCEPT-WITH-FIXES** (F10–F12, §9) |
+| 2026-12-21 21:15 | `9875de2ffc8c790d19807fb026965edda9832a76` (pin 8) | §13 genuine holomorphic integral-weight signed proxies cannot be >0 at all large p≡1 (840); final §11 rows; R10 fixes | **ACCEPT** (§10) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -107,3 +108,13 @@ Genus-0 (resultant/S-unit and p-adic ball arguments), Bombieri–Pila d ≥ 3, g
 w² determined), genus ≥ 2 (2-descent rank bound + Dimitrov–Gao–Habegger) all re-derived; spreading-out sketch acceptable.
 Fixes: F10 priority — modular hyperbola points on algebraic curves (Chan–Shparlinski; Cilleruelo–Garaev GAFA 2011; reviewer
 memory) not checked, the unconditional bound may be known; F11 (withdrawn: refuting an every-prime menu needs only failure at almost all primes, which the ET mean gives); F12 name Zaremba/Bourgain–Kontorovich status in the §11 row.
+
+## 10. Pin 8 audit — `9875de2ffc8c790d19807fb026965edda9832a76` (verdict ACCEPT)
+§13 re-derived (twist-averaged Rankin–Selberg sign test ⇒ (11); Eisenstein prime-power coefficients on p ≡ 1 (M);
+Cesàro over g(p₀^{2j}) at one prime with non-repeated Satake parameters (individual Sato–Tate); slope descent; weight-1
+step via Deligne–Serre and Chebotarev giving g(p²) = (3/2)g(p)). Consistent with Z58_AUTOMORPH Props B1–B2, whose
+signed examples use quasimodular D-derivatives / weight-0 Eisenstein s-derivatives outside the theorem's class.
+Final §11 rows correctly formulated. R10 fixes applied.
+**Proposed export triage (reviewer):** WAVES NULL line for the Category-4 hunt; FRONTIER §4 item 1 updated by §7 and §13;
+FRONTIER §7 open-item list updated (mixed-ψ genus cone closed for e ≠ 0; half-integral pure cusp stays open); FRONTIER §6
+one-liners for §§3–4, §8, §9 (merge into item 9), §12 (merge with B3). No STATUS §1 delta.
