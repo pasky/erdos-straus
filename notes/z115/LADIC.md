@@ -2,14 +2,14 @@
 
 ## 0. Status
 
-Result: At primes p≡1 (4) ES is equivalent to a divisibility match in either of two integer lifts of χ mod 4, built from the same Hardy sum; both positivity and the ET divisor are automatic (§8).
+Result: For either ET type, the sum of two Hardy values divided by a prescribed residue is 1 on matches, of absolute value ≤1/3 otherwise (§9).
 Label: PROVED (relative to the elementary modular/continued-fraction inputs below); EVIDENCE for the finite probes.
 Scope: Exact dictionaries. The mod-ℓ calculation forces a peripheral value, not a short loop. No attainment of the trace bound or proof of Type II, ES or eventual ES.
-Review: cross-model RLADIC ACCEPT-WITH-FIXES through §7 (4fff055df, 7e1209baf, 1e636aba7; wording fixes applied); §8 pending.
+Review: cross-model RLADIC ACCEPT-WITH-FIXES through §8 (4fff055df, 7e1209baf, 1e636aba7, 960855d74; wording fixes applied); §9 pending.
 Triage: NULL
 STATUS delta: none
 
-The distinction is important. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder. After the ℓ-adic probe we use untruncated coefficients. The trace argument does not assume ℓ-adic nonvanishing. The cyclotomic factorization separates its two inputs (§6); the remaining equality problem is B2. Beyond requiring unit pairs, the pairwise identity in §8 does not use primality.
+The ET cofactor (u+v)/e at a match is computed by a sum of two **one-index** functions (§8). Choosing the pair is still the B2 atom. No priority claim: the literature on this specific dictionary has not been checked. At a fixed prime level two abelian characters can be lifted *together*. The derivative of the lift need not be a homomorphism, and the ambiguity in that derivative is large. We give an actual formula, not just existence by group cohomology. On the other hand it is linear on a higher cover. Our way out of the real-period cap of `notes/z114/EISEN.md` §13 is **not** to claim a better real LP functional: we work instead on the canonical loops of §§1–2 there, and count equality places of the crossed symbol. We use `DEDEKIND_ES.md` §4 and `notes/z110/FREE.md` §1 (Records) for the existing decoder. After the ℓ-adic probe we use untruncated coefficients. The trace argument does not assume ℓ-adic nonvanishing. The cyclotomic factorization separates its two inputs (§6); the remaining equality problem is B2. Beyond requiring unit pairs, the pairwise identity in §8 does not use primality.
 
 | Screen | Check |
 |---|---|
@@ -270,7 +270,7 @@ ulimit -v 900000
 timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_hecke.py | diff -u data/z115/ladic/hecke.txt -
 ```
 
-## 8. Both types, no sign condition or divisor search at a pair (PROVED)
+## 8. Both types, automatic positivity and a separated cofactor (PROVED)
 
 Let L=4 or 8, n>1, n≡1 mod L. The indices i,y are **arbitrary positive integers** prime to n. Set J_i=J_i(n) by §6 (p replaced by n), F_i=i+nJ_i, and
 
@@ -281,7 +281,7 @@ Put g=gcd(i,y), u=i/g, v=y/g, M=L g u v. Then
     L i y | F_i+F_y     ⇔   some e | u+v satisfies M | n+e;                (II)
     L i y | G_i+G_y     ⇔   some e | u+v satisfies M | ne+1.               (I)
 
-Either match implies J_i+J_y>0 and e=(i+y)/(J_i+J_y). In particular even (II) needs **no positive sign test**. For L=4 both F_i and G_i reduce to (i/n) mod 4. At primes p≡1 mod 4, these tests together are equivalent to ES(p), by the standard Type I and II parameterization (`CONDITIONAL_ES.md` Lemma 1.2, rel. Elsholtz–Tao). In that parameterization one can take g=1: e divides the sum and is coprime to both indices, by the congruence and the unit condition (automatic in Type I, and by the Type II size bound just below). Thus e still divides the sum after removing the gcd. The indices are both prime to p, automatically in Type I, and by p≥4uv−u−v in Type II. This last assertion is about the primitive parameterization. Conversely matches give precisely those tuple conditions at u,v, with an additional factor g absorbed in the multiplier. This is a fixed-pair elimination, **not** a way to choose the pair; the modulus Liy is still tied to the two indices.
+Either match implies J_i+J_y>0 and e=(i+y)/(J_i+J_y). In particular even (II) needs **no positive sign test**. For L=4 both F_i and G_i reduce to (i/n) mod 4. At primes p≡1 mod 4, these tests together are equivalent to ES(p), by the standard Type I and II parameterization (`CONDITIONAL_ES.md` Lemma 1.2, rel. Elsholtz–Tao). In that parameterization one can take g=1: e divides the sum and is coprime to both indices, by the congruence and the unit condition (automatic in Type I, and by the Type II size bound just below). Thus e still divides the sum after removing the gcd. The indices are both prime to p, automatically in Type I, and by p≥4uv−u−v in Type II. This last assertion is about the primitive parameterization. Conversely matches give precisely those tuple conditions at u,v, with an additional factor g absorbed in the multiplier. This is a fixed-pair identity, **not** a way to choose the pair; the modulus Liy is still tied to the two indices. Even originally e was unique since e≤u+v<M and the congruence fixes it (RLADIC #14). The point is not cost at a fixed pair but separation into two Hardy values.
 
 **Proof.** The arguments of §§5–6 for the coefficient formula of Z, the bound and trace separation work with any N≡1 mod L in place of p and with i,y units less than N. Here use the box sum for Z, not a prime-field trace. For separation, apply the coefficient argument at every nontrivial N-th root: the denominators are nonzero since the indices are units; use W(1)=0 for the trivial root. The expression for J_i(N) depends only on N mod Li.
 
@@ -304,4 +304,58 @@ Indeed partition r=1,…,i−1 by the slab s with nr mod Li in (si,(s+1)i). Refl
 ```
 ulimit -v 900000
 timeout 100 uv run --offline --no-project python -B scripts/z115_ladic_match.py | diff -u data/z115/ladic/match.txt -
+```
+
+## 9. A factor-three gap from a half-interval correlation (PROVED, elementary + small finite check)
+
+**Theorem.** In §8 take L=4 and arbitrary positive i,y prime to n. Set S=J_i+J_y, and take either of the following positive representatives modulo 4iy:
+
+    d_I    = −n(i+y) mod 4iy,
+    d_II   = −n⁻¹(i+y) mod 4iy.
+
+For d=d_I or d_II we have the dichotomy
+
+    S = d on a match of that type,        3 |S| ≤ d otherwise,           (12)
+
+where |S| denotes absolute value. The factor 3 is sharp even with opposite characters: n=41, i=1, y=13, d_II=6 and S=2. Thus for a prime p≡1 mod 4 it suffices to force
+
+    3 |J_i+J_y| > min(d_I,d_II)
+
+somewhere. The source of the gap is an actual multiplicative action on a **different** cyclic group for every pair, not a random spacing estimate. It does not by itself put any value into the gap.
+
+*Proof.* Take N large congruent to n (II) or n⁻¹ (I) modulo 4iy, as in §8. Then q=(Nd+i+y)/(iy) is a positive multiple of 4, not necessarily less than N. By §8, S≡d mod 4iy holds iff there is a match. At a match S>0, and |S|≤i+y−2<iy always, so a match means exactly S=d.
+
+Use the box (6) with N. If d≥iy, write d=d₀+k iy with 0≤d₀<iy and q=q₀+kN. If d<iy take k=0 and d₀=d. For 0<t<d use (6) with t **not** reduced mod iy: the exponent m may now exceed N. Put f(m)=sin(πm/2) for integer m. We claim
+
+    S = g + Σ_{0<t<d} f(m),                                             (13)
+
+counting every point of the box at each such t for which m is integral. For d<iy this is §5. In general let ι be the imaginary unit. Split the base box 0≤t<iy into 0≤t≤d₀ and the rest, with phase sums A and B of ι^m respectively. Just as in §8, Z=Σ w(m)−(g−1) in this base box with m unreduced, so S=2−g+Re(A+B)+Im(A+B). Reflection gives A=ι^(2−k)·conj(A) and B=ι^(3−k)·conj(B) since the corresponding sums of exponents are q₀+2 and q₀+2+N. Thus the sum of f(m) on the extended box 0≤t≤d is
+
+    Im( Σ_{j=0}^k ι^j A + Σ_{j=0}^{k−1} ι^j B ) = Re(A+B)+Im(A+B).
+
+Indeed, t→t+iy multiplies the phase by ι, and the geometric sum for A is (A+ι·conj(A))/(1−ι), likewise for B. Removing t=0 and d removes exactly 2(g−1) in sine weight, giving (13).
+
+For a=1,…,d−1 take t=−ia mod d in [0,d), b=(qi−1)a mod d, r=(ia+t)/d and s=(yb+t)/d. The identity (qi−1)(qy−1)=1+qNd shows b is nonzero and s integral. Both r and s are in range, and
+
+    m=(qt+a+b)/d=q⌈ia/d⌉−⌊(qi−1)a/d⌋.
+
+This map is injective into the extended box (a is recovered from r,t). It takes g−1 points to t=0, m=1, and all others to the d−g points at 0<t<d, since gcd(i,d)=g. Hence (13) gives
+
+    S = Σ_{a=0}^{d−1} cos(π⌊Va/d⌋/2),        V=1−qi.                    (14)
+
+Indeed sine of the displayed m equals that cosine for a≠0. V is a unit mod 4d congruent to 1 mod 4. For B the square wave +1 on 0≤x<2d and −1 on 2d≤x<4d, the right side is
+
+    (1/4) Σ_{x mod 4d} B(x) B(Vx).
+
+Group x=a+jd, j=0,1,2,3 to see this. V=1 mod 4d iff d/g divides q/4. At V≡1 the correlation gives S=d. Otherwise the bound below excludes S=d.
+
+**Bound off identity.** At d<15 the finite check `scripts/z115_ladic_gap.py` enumerates all V≡1 mod 4 with 1<V<4d and gcd(V,d)=1 using just the square wave. Assume d≥15, and let v be the least absolute value of V mod 4d. Then v≥3. Translation by t changes B at 2‖t‖ places, where ‖ ‖ denotes least absolute residue mod 4d. Comparing B with whichever of ±B(V·) is closer, the Hamming triangle inequality gives
+
+    ‖Vt‖−‖t‖ ≤ 2(d−|S|).
+
+For 5≤v≤d choose t nearest to 2d/v. This gives |S|≤v/4+d/v+1/4≤d/3 by convexity and the two endpoints. For v≥d use t=1,2: max(v−1,4d−2v−2)≥(4d−4)/3, so |S|≤(d+2)/3. By S≡d mod 2 this suffices except possibly at equality when d≡1 mod 3 and v=(4d−1)/3. Then 3V≡−1 mod 4d and one may replace V by its inverse −3 in the correlation. That leaves only V=−3, also the case v=3. Formula (14) gives S=1−#{a: d/3<a<2d/3}, which suffices since 3∤d. ∎
+
+```
+ulimit -v 900000
+timeout 60 uv run --offline --no-project python -B scripts/z115_ladic_gap.py | diff -u data/z115/ladic/gap.txt -
 ```
