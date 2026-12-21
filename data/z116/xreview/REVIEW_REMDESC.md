@@ -13,6 +13,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `ccc98f9367a6d3011934dba7fe597cb0d5465775` | §§3–4 slope transfer | §3 ACCEPT; §4 ACCEPT-WITH-FIXES (triage/scope) |
 | `9cfc502a37243dce38e9156ef44bfb27e1d76ab8` | §§5–6 signed slopes; R2 fixes | R2 fixes verified; §5 ACCEPT; §6 ACCEPT-WITH-FIXES (§0 label inputs, count wording) |
 | `4220e40de693f353d74c785a3f078fa46f0c1669` + `c6d26d5074d746426ab283c5e5a93446a5334d82` | §§7–9 quadratic slopes; R3 fixes | R3 fixes verified; §7 ACCEPT-WITH-FIXES (sketch level); §8 ACCEPT-WITH-FIXES (citations); §9 ACCEPT |
+| `aee785487dbfae96d6dc9ec98119feeb78c17b5f` + `4d77b60e93acdafed81b4a86171ea0640c818fa2` | §10 budget-factor cuts; R4 fixes | R4 fixes verified (§7 ACCEPT at sketch level after fixes); §10 ACCEPT (METHOD-CX) |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -74,6 +75,14 @@ the fraction of primes p≡1 (8) with a mark whose slope is a root of an irreduc
 random model predicts (69%, 22%, 9% near 3·10³, 2.5·10⁴, 10⁵). Verdict: §7 ACCEPT-WITH-FIXES at sketch level;
 §9 ACCEPT. Triage: one merged FRONTIER §6 line for §§3–9 ("slope tracking mod p cannot shortcut B2"); the barred
 classes contain no §1 or CRTWIND move.
+
+## 3c. §10 budget-factor cuts (pin aee785487)
+
+Author script replay: panel diff-clean, full 3·10⁷ run identical to `cuts.txt`. Independent reviewer engine
+(`cutsink.py`, own state enumeration and factoring): 193, 9769, 19441 escape at depth 1; the two sinks 14634481 and
+16690129 closed with identical launch states, used labels and cut counts (17, 15); 1442641 depth 2; all Mordell primes
+1009..2·10⁶ give totals {0:2833, 1:1685, 2:1}, identical to the author engine at that limit. The two exhibited outside
+marks verified by substitution. METHOD-CX: enlarging the move set by more searched factors is connectivity, not descent.
 
 ## 4. Watch items status
 
