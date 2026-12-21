@@ -1,8 +1,8 @@
 Result: A finite Pell windmill has a unique known fixed point and exactly one odd component for the opposite matching, but that component is barren at 28921 and 51913; two integral 5-rotations bound the source and give 4e*(p)+3 ≤ 3√(p/41) for the capped relaxation at p ≥ 41.            Label: PROVED (§§5,9 rel. Dirichlet; §§7–8 rel. Gauss reduction and the ideal/form correspondence; component examples by finite enumeration)
 Scope: Source and cap at primes p ≡ 1 (8), repository comparison only. Windmills at primes p ≡ 1 (24); all ES solutions represented. No uniform exit involution or ES claim.
-Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R10 on the first rotation, §9 cross-review owed.
+Review: RCRTWIND (Claude Opus), live R2 on §§1–3 at 5dd1882c3, R6 on §§1–6 including §5 at 3151b1aed ACCEPT-WITH-FIXES (incorporated); R9 on §§7–8 at 58cedc992 ACCEPT-WITH-FIXES (incorporated); R10–R11 on the two rotation proofs (including the cap corollary).
 Triage: RECORD (explicit capped bound, secondary; priority not established); METHOD-CX (§§6,8); NULL (§§1–3)
-STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; cross-review owed, priority unverified).”
+STATUS delta: §1B replace only the explicit estimate by “4e*(p)+3 ≤ 3√(p/41) at primes p ≡ 1 (8), p ≥ 41 (notes/z115/CRTWIND.md §§5,9, rel. Dirichlet; internal cross-review, priority unverified).”
 
 # CRTWIND — changing the type at the K turn
 
@@ -237,6 +237,8 @@ $$
 $$
 Each map preserves the determinant. For $R_1$ it preserves the trace; for $R_2$ it preserves $4A_{11}+A_{22}$. Neither can be iterated forever on integral matrices. Indeed on a positive definite slice each of these linear bounds gives a finite set of integral matrices. In the first case $R_1/\sqrt5$ is a rotation; in the second conjugate $R_2/\sqrt5$ by $B=\operatorname{diag}(1,2)$ to obtain exactly $R_1/\sqrt5$, working on $B^{-T}AB^{-1}$. If the rotation angle is $\theta$, $2\cos(2\theta)=-6/5$ is not an algebraic integer, hence $\theta/\pi$ is irrational. A repetition forces the symmetric matrix in the rotating coordinates to commute with a nontrivial rotation other than a half-turn, hence to be scalar. This would make $p$ or $p/4$ a rational square. Crucially, one uses the **same** rotation throughout, never reversing it.
 
+There is even a finite iteration budget. Write $(x,w,y)$ for the two diagonal entries with the off-diagonal in between. In the first case set $Z=x-y+2iw$, in the second $Z=4x-y+4iw$. Their norms are respectively $(x+y)^2-4p$ and $(4x+y)^2-16p$, both nonzero. The rotation multiplies $Z$ by $(-3-4i)/5=(1-2i)/(1+2i)$ by substitution. Since the two Gaussian primes above 5 are distinct, the valuation at $1+2i$ drops by one. Thus at most $v_5(Z\bar Z)$ steps can preserve integrality.
+
 **First slice.** Write $A=\begin{pmatrix}x&w\\w&y\end{pmatrix}$ with $x,y\equiv3\pmod4$ and $w$ even. The labels
 $$x,\ y,\ (x+y\pm2w)/2$$
 are all $3\bmod4$: $xy=p+w^2$ gives $x+y\equiv6$ or $2\bmod8$ according as $w\equiv0$ or $2\bmod4$. Each is a divisor of a primitive norm. Unless 5 divides some label, neither axis and neither slope $\pm1$ is isotropic modulo 5. There are exactly two isotropic lines since $-p$ is a nonzero square there. These must be slopes $\pm2$. Both columns of $R_1$ are on the slope 2 line, so the rotation is integral. It stays in the same slice: the new diagonals are $(x+4w+4y)/5,(4x-4w+y)/5$ and the new off-diagonal $(2y-2x-3w)/5$. By the principle, we must eventually have a label divisible by 5. Pair it with the other label having sum $x+y$. Therefore **every** such matrix satisfies
@@ -254,3 +256,10 @@ $$ p\ge (14/3)q^2-v^2,\qquad p\ge 5q^2-(q-v)^2 $$
 respectively. Use the first if $v\le q/3$, the second otherwise. This gives $41q^2\le9p$. In the source $4q(d-s)=p+q+4r^2-4q^2>0$. Corollary 5's free carrier now yields the cap bound. At the two remaining classes modulo 5 one has $e^*=0$ directly: for $p\equiv2,3\pmod5$ take $k=3,7$ respectively, $G=5,W=1,P=1,x=21/k$ in §1. Indeed $20\mid p+k$ and $xk=1+4G$. This uses the same identities as `notes/z84/GEOM_LATTICE.md` Prop. 7 and works here also without the mod-3 restriction. The factorization in Lemma 1 needs only $p\equiv1\pmod4$. ∎
 
 **Limit of this forcing.** The terminal labels yield a smaller nonresidue after removing 5, not a factor of $N$ in the class $r\bmod t$ of (1). Even $d>s$ is not such a factorization: the 28921 anchor has $d=655>s=7$ and is barren. Thus the rotations do not supply the missing fixed points of Proposition 7.
+
+**Replay (EVIDENCE in addition to the proof).** Check the two actual matrix chains starting at Lemma 4's roots for all 9729 split-at-5 primes in the stated class through $10^6$, including the valuation budget, shape, determinant, terminal inequalities and complex multiplier. The other 9822 primes in the class from 41 use the explicit identities above. RCRTWIND independently checked both chains below $2\cdot10^5$ and the $q$ inequality through $10^8$ (R11).
+
+```sh
+ulimit -v 900000; set -o pipefail
+timeout 60 uv run --offline --no-project python -B scripts/z115_crtwind_rotate.py | diff -u data/z115/crtwind/rotate.txt -
+```
