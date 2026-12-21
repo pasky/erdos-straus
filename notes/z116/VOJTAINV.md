@@ -1,10 +1,11 @@
 ## §0
 
-Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice.
-Result 2: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
-Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem; §4 rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
+Result: At a prime failure **every** sequence of p-primitive three-term solutions over odd powers, with all three p-depths tending to 0 or 1 profinitely, escapes every fixed curve in a two-dimensional chart, including intermediate depths. The same test applies to a numerator-one mixed pentagon using a 4-specific character. Thus fixed-rate contact in §4 would suffice (rel. (V), Lean-checked 383, unrefereed; statement-to-paper match unaudited here).
+Result 2: In the two pure sectors the only exceptional rows come from **seven** polynomial deformations per ordinary Type I solution and **five** per Type II solution. The squarefull test (10) is then silent even at soluble primes `p≡1 (4)`.
+Result 3: Xu needs simultaneous small slope densities; no ES-native source found; indeed these cannot follow from seven-chart profinite avoidance even with arbitrary tail signs: a single avoided profile defeats concentration for **all** arrays of size `k^(1−o(1))` with small vertical fibres, for every fixed nonconstant rational-function centre in the profile.
+Label: PROVED rel. z111 BLIND, Mertens and Bézout (§1, adapting Xu's determinant; no dependence on the new AP theorem); §§2–3 PROVED unconditionally (rel. QR, DEDEKIND_ES §4 and Siegel's integral point theorem, **no Vojta**); §6 classification PROVED rel. §3; §§4,6 radical bounds rel. rational TruncatedVojta (Lean-checked 383, unrefereed; bridge caveat there).
 Scope: Necessary restrictions and sufficient tests, **not ES**. No exceptional-sequence supply at a prescribed prime. §1's avoidance model is not all the shifts of one size-constrained prime.
-Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 ACCEPT-WITH-FIXES (applied).
+Review: RVOJTAINV (Claude Opus) live R1 on ed3cc0312 §§0–1 and R2 on c90e81515 §§2–5 ACCEPT-WITH-FIXES (applied).
 Triage: BARRIER-SCOPED (§1) / METHOD-CX (§5) / sufficient criterion, no promotion
 STATUS delta: none
 
@@ -73,7 +74,7 @@ by summing over increasing tuples, with no independence assumption. Union bound 
 Fix a prime `p≥5`, write `E(h,p)` for a three-term positive integer unit-fraction representation of `h/p`. At `P=p^j`, j positive odd, take `0≤r≤j`, `L=p^r`, `C=P/L`. Use positive integers
 
     (A,B)=1,   p∤ABEFk,   hEAB=P+k,   Fk=A+LB,
-    Q=hEFB−1,            ord_p Q=r.                                              (2)
+    Q=hEFB−1 ≥ 1,        ord_p Q=r.                                              (2)
 
 We take `h=4,8`, or separately `h=1,F=1` in §2.2. The two rational coordinates and the denominators are
 
@@ -112,7 +113,7 @@ Here are the details. For a positive word `n=tuv−u−v≡1 (8)` with unit cont
 * For r even use the word `(u,t,v)=(A,E,B)`, so `n=P+(L−1)B≡1 (8)` and its slots agree modulo 4 with the five in (7). Its sign is `(AB/n)` since `B(EA−1)≡A mod n`; A,B are units by coprimality. On odd parts of A and B reciprocity computes this sign with `n≡−B mod A, n≡−A mod B`. But `C≡−B mod A`, `P≡−A mod B`, C and P are odd powers of p, and their supplements at 2 agree with n. This gives `χ(AB)`.
 * For r odd use `(A,D,J)`, so `n=P+(C−1)J`, `AD−1=B+C−1`, `DJ−1=EC`. Again all slots agree modulo 4. We have `gcd(E,L)=1` and `p∤J` by (6), so `gcd(EC,n)=1` using `n=AEC−J` and `J=EA−L`. Since C is square, the sign is `(E/n)`, equal by reciprocity to `χ(E)` since `n≡L mod E`. This is `χ(B)` by (6).
 
-At `P=p` the appropriate n is exactly p. Thus the five-slice theorem including the boundary gives `E(4,p)`. There is no analogous payment for eight. This step uses the full mod-four slot equivalence, not simply the existence of nonresidues.
+At `P=p` the appropriate n is exactly p. Thus the five-slice theorem including the boundary gives `E(4,p)`. There is no analogous payment for eight. This step uses the full mod-four slot equivalence, not simply the existence of nonresidues. It is the **payment** that is four-specific; (7) re-identifies a sign on available rows and does not produce even one of them.
 
 ## 3. Fixed curve theorem (PROVED rel. Siegel, §2)
 
@@ -130,7 +131,7 @@ One end is seen at p since `|x|_p=P`. At the real place pass to limits of x,R on
 
     h E F B=(1+1/x)(1+1/R) ≥ 2,
 
-so R stays bounded at the real end. Here `r→∞` in ordinary size: for bounded r, `h E F≤2(1/B+L/A)` would bound E,F and at least one of A,B. Then (4) and positivity of both parenthesized multipliers give `A,B=O(P)`, impossible. Thus at p we have `|R|_p=L→∞`. In this last case R distinguishes the ends. Compactness on each local projective curve justifies taking the limits; one end, but not the other, is a pole of x or, in the last case, of R. Hence there are **two distinct rational** poles in the union, since this distinction is Galois invariant.
+so R stays bounded at the real end. Here `r→∞` in ordinary size: for bounded r, `h E F≤2(1/B+L/A)` would bound E,F and at least one of A,B. Then (4) and positivity of both parenthesized multipliers give `A,B=O(P)`, so `k=(A+LB)/F=O(P)` contradicts `x→∞`. Thus at p we have `|R|_p=L→∞`. In this last case R distinguishes the ends. Compactness on each local projective curve justifies taking the limits; one end, but not the other, is a pole of x or, in the last case, of R. Hence there are **two distinct rational** poles in the union, since this distinction is Galois invariant.
 
 Choose a rational parameter T zero at the p-end and infinite at the real end. All four functions are Laurent polynomials. Outside p both T and its inverse have uniformly bounded finite-place costs: each extreme power at a pole gives a monic polynomial equation for T or its inverse with coefficients linear in the corresponding integral value and fixed rationals. The root bounds are 1 off finitely many denominator primes, fixed otherwise. Thus on a subsequence `T=c p^n`, c fixed nonzero rational, `n→∞`. If x has pole order d at zero then `j=dn+b` eventually for a fixed integer b. As `b≡1 mod d`, rescale by a fixed rational to use
 
@@ -182,4 +183,66 @@ ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z11
 
 This uses the divisor identity for the two-term remainder and `z108_geom.py`'s square divisors. Every sorted solution at `5³,5⁵,7³,11³,13³,17³` for `h=4,8` was checked for the §2.1 decoder when primitive. E.g. at `4/5⁵` the populations at `r=0,…,5` were `18,32,48,52,56,36` plus 106 scaled; thus the intermediate case is substantive. Also zero triples at `8/p` for `p=11,17,131,241`, the wrong-phase controls, first unrestricted witnesses for all 14 (★) prime zeros and 3361, §2.2 at `P=p` in a bounded box, and (7) for `j=3`, `A≤120` at `p=17,41,73,89` (respectively 206,188,280,368 negative rows across r). No assertion of a restricted hit. Squares have no negative unit character and the proof uses one prime place; no assertion for 4545. No finite computation is an input to §§3–4.
 
-**Gap (Assessment).** Missing is a supply of negative pentagons or full rows with a forbidden concentration, not ordinary local points. In particular a generic power-scale p-adic approach to a boundary **corner** at intermediate depth has zero log discrepancy. A fixed p (not an averaged integer) and an additional matching datum are essential.
+**Gap (Assessment).** Missing is a supply of negative pentagons or full rows with a forbidden concentration, not ordinary local points. In particular a generic power-scale p-adic approach to a boundary **corner** at intermediate depth has zero log discrepancy. A fixed p (not an averaged integer) and an additional matching datum are essential. In particular any proposed construction with a squarefull part `≥P^c` (`c>0` fixed) of `(P+k)(A+LB)` would contradict (10); if it also worked at `8/131,8/241`, it would contradict (V) there. This is a gate, **not** evidence that squarefull examples exist at soluble primes.
+
+## 6. Pure sectors: exact list at fixed arithmetic phase
+
+**Theorem (PROVED rel. §3 for completeness, no (V)).** Fix `p≡1 mod 4` prime, `h=4,8`. Keep `j→∞, j→1` profinitely. In just the two pure sectors `r=0,j` there is a *single finite menu* of polynomial triples in P with the following properties:
+
+* For **each** fixed proper algebraic set in the `(x,R)` plane, eventually every row in that set comes from this menu. Conversely all menu rows lie on a fixed proper algebraic set. The onset can depend on the set.
+* The number of distinct **unordered** menu rows at each sufficiently late order is exactly `7 n_I+5 n_II`, with `n_I,n_II` the unordered ordinary counts at p (respectively one and two p-divisible denominators). Every ordinary solution contributes. This counts these deformations, **not all solutions at P**.
+* **Radical corollary (rel. (V)).** Throughout both sectors, **without assuming failure**, (10) holds. Thus even a four-specific proposal to feed the flipped theorem using a fixed positive log share in repeated powers of that product would fail here. In contrast non-corner contact can occur on the menu.
+
+### 6.1 Finding the menu
+
+If a fixed algebraic set contained infinitely many rows off the indicated list below, apply §3.1–2 on their curve without any assumption of failure. We obtain polynomials with `P=pY₀^d`, p-integral coefficients and unit constant terms for `E,F,A,B,k`. Write a lower-case letter for polynomial degree just in the degree arguments, with `a,b` for A,B, `e,f` for E,F. Positive leading coefficients allow degree comparisons for sums.
+
+**II (`r=0`).** Swap A,B to have `a≥b`. Put `M=h E F`. From (4),
+
+    (MA−1)(MB−1)=1+h E F² P,       h E F A B=P F+A+B.
+
+Modulo p the first product is one, so E,F,A,B all reduce to nonzero **constants**. We have `k=O(P)` along the sequence by the real estimate of §3.1, so `e+a+b=d` by `hEAB=P+k`, and `f≤a`. At degree d the coefficient of `P F` has valuation one. The second identity therefore requires one of E,F,A,B to have degree at least d: otherwise every product making that degree has two nonconstant coefficients, hence valuation at least two. Thus either `a=b=0` or `a=d,b=e=0`. In the latter case `MB−1` divides `P+h E B²` by `A(MB−1)=PF+B`; the binomial is irreducible by the root valuation of denominator d. Hence F has degree zero or d, and correspondingly k has degree d or zero. The **five deformations**, starting at an ordinary row at p, are:
+
+1. Fix A,B,F (and k), `E=(P+k)/(hAB)`.
+2. In either orientation fix E,B and k, `A=(P+k)/(hEB), F=(A+B)/k`.
+3. In either orientation fix E,B and F, `A=(PF+B)/(hEFB−1), k=(A+B)/F`.
+
+**I (`r=j`).** Here X and Y in (3) are p-free. Interchange them if necessary, i.e. B and F, and put
+
+    W=(B+F)/A=(h E B F−1)/P,     K=h E A F−P,     K B=A+P F.                     (11)
+
+W is polynomial by (4) and `A(0)≠0` (or by polynomial division from integral values). Its Gauss norm is at most 1 by `AW=B+F`. It has unit constant term by the noncancellation of §3.2. Thus `h E B F≡1 mod p` gives constant reductions of E,B,F, and `AW=B+F` gives the same for A,W. Take `b≥f`. Comparing degrees in `h E B F=1+P W` and `A W=B+F` gives `e+a+f=d`.
+
+If `b<d`, the degree-d coefficient of `P W` forces `e=d`, exactly as for II. So `a=f=0` and `K B=A+P F` forces B constant since this binomial is irreducible. If `b≥d`, then `deg K≤d+f−b≤f`. For `f<d` the degree-d coefficient of `h E A F=P+K` is p, so exactly one of E,A,F has degree d, the others zero; in particular `f=0` and K is constant. For `f=d` we have E,A constant and
+
+    K k=P²+h E A²,                k=h E A B−P.
+
+This last binomial is irreducible in `ℚ[Y₀]`: a root generates the imaginary quadratic field `ℚ(√(−hE))` as a subfield by taking its d-th power and rescaling. At the odd p this quadratic field is unramified since `hE` is a p-unit. Its extension by the root has degree at least d by valuation `−1/d`. Thus `deg K≤d` forces K constant. The **seven deformations** are:
+
+1. Fix A,B,F (and W), `E=(1+P W)/(hBF)`.
+2. Choose either p-free slot for Y. Hold its shift K and two of E,A,F fixed. Solve `h E A F=P+K` for the third, then `B=(A+P F)/K`.
+
+### 6.2 Integrality and counting
+
+In the converse direction start with any fixed ordinary solution. These rational polynomials match it at `P=p` by (2),(4),(11); use (3) for the actual triples. All fixed positive denominators in the formulas are p-units by §2.1, including `hEFB−1` in II and K in I. The remaining shift `k=h E A B−P` is polynomial. The equations for the two sectors hold identically, e.g. in I case 2 multiply `K B=A+P F` by `h E A` to get (11)'s product `K k=P²+h E A²` and substitute to get `Fk=A+P B`. Hence the values are integral at P sufficiently close to p modulo a fixed p-unit modulus, which holds eventually by phase. They stay p-units whenever they were p-units at p, since `P≡p mod p`. In I case 2 the identity `A W=B+F` and its nonzero residue persist; in all cases (2)'s valuation follows from (4). To retain `(A,B)=1`, take the progression sufficiently fine at all primes dividing any fixed label A or B, so the unchanged opposite value modulo these primes suffices. In the only case with both A,B moving (I case 2 with A varying), `KB=A+PF` forces a common prime to divide fixed F or p, again excluded by the progressions. Here the ordinary coprimalities include `(A,F)=1` and `(B,F)=1` by (2). All polynomials used for positive quantities are positive at sufficiently large arguments. Conversely §3.2 already gives integrality and positivity at order one. All labels remain p-units there by the constant reductions. Any fixed prime dividing both `A(1),B(1)` divides both values along the sequence eventually by continuity (away from p). This contradicts primitivity. Thus decoding at order one recovers the labels in the formulas.
+
+Each deformation gives a rational parametrization in (3), hence fixed algebraic dependence. Different ordinary solutions cannot give the same unordered polynomial triple by specialization. Nor can different deformations from one solution do so. At p there are no repeated denominators (see `notes/z81/B2_DUALITY.md` §E; doubling converts an eight-solution to a four-solution). Thus identify the slots by their values at p. The labels in (2) are recovered on the infinite sequence by §2.1. In II the alternatives distinguish constant labels, growing A with fixed k or growing A with fixed F, and their swaps. In I case 1 both p-free slots grow linearly; in case 2 only Y does, X growing quadratically by `kK=P²+h E A²`. Then exactly one of E,A,F grows. This proves distinctness as polynomial triples; accidental coincidences are finite. The same list covers every ordering within a sector.
+
+### 6.3 The radical check
+
+On each deformation `G=(P+k)(A+LB)=h E F A B k` is a squarefree polynomial in P up to its nonzero rational scalar and `G(0)≠0`.
+
+* In II the varying factors are either one linear polynomial or two distinct linear polynomials. Indeed with k fixed the two possible roots are `−k` and `−k−hEB²`; with F fixed they are `−B/F` and `−hEB²` (distinct since `hEFB>1`). In I case 1, the roots `−1/W` and `−A/B` are distinct since `AW=B+F`.
+* In I case 2 keep the orientation of (11). The product `E F A B` is the same in both orientations; the extra factor is constant K or the other shift `k=(P²+h E A²)/K`. A common root of k and E,A or B is impossible by `k=h E A B−P` and nonzero constant terms. Use the following table, suppressing nonzero rational factors. The varying one of E,A,F equals a constant times `P+K`.
+
+| varying | B | k |
+|---|---|---|
+| E | `A+P F` | `F P²+A P+A K` |
+| A | `(H+1)P+K` | `(H+1)P²+2P K+K²`, `H=h E F²` |
+| F | `P²+K P+h E A²` | `P²+h E A²` |
+
+In the A row the quadratic has negative discriminant. In the F row the first discriminant is nonzero since K is odd, and neither polynomial vanishes at `−K`. In the E row a coincidence of the linear roots or a repeated quadratic root would require `A=FK` or `A=4FK` respectively. But `K B=A+P F` at p would then imply `K|F` since K is a p-unit. This contradicts `(A,F)=1` since `K≡3 mod 4` at `p≡1 mod 4`.
+
+Apply (V) on the P-line with divisor `0,∞` and the distinct roots of G, so log canonical degree `deg G`. The count outside finitely many places costs at most `log rad(G(P))+O(1)` since P is a power of the fixed p. This proves (10) on the menu. Off the menu §6.1–2 give the density property needed in §4 for **every** fixed proper exceptional set. This proves the radical corollary without assuming failure. ∎
+
+**Finite check (EVIDENCE, same-lane Python).** `ulimit -v 600000; timeout 60 uv run --offline --no-project python -B scripts/z116_vojtainv_lifts.py`. Enumerate every ordinary solution at the 51 primes `p≡1 (4), 5≤p<600`. For each base row, test positivity, integrality, distinctness within that row, p-units, exact valuations, coprimality and the equation at one large **polynomial argument in a progression** (not an actual power). Counts for h=4: `664,336` bases I,II, 6328 lifts; h=8: `361,118` bases and 3117 lifts. This does not test (V) or completeness.
