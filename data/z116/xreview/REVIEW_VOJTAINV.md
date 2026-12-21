@@ -469,3 +469,34 @@ well-mapped negative for the flip. Verdict ACCEPT. Triage BARRIER-SCOPED. No STA
 guide, and expanded toric face arguments in §22.3 (consistent with my checks). Script diff is comments only. All four
 author scripts re-run clean (mine, `D/RVOJTAINV-scratch/final/`, `ulimit -v 600000`). Optional nit: put "(§3
 unconditional; otherwise rel. (V))" into the Result sentence itself. Verdict ACCEPT.
+
+## 20. Final verdict (pending the author's `.done`)
+
+**Overall verdict on `notes/z116/VOJTAINV.md` at `6fb41eb44`: ACCEPT.** All 18 review rounds closed (R1, R2, R4, R7
+ACCEPT-WITH-FIXES, every fix verified in a later pin; the rest ACCEPT). No ES claim, no CLAIMED file, no master-file
+edits, no F1–F4 violation. Two genuine errors were found and fixed (FIX-1 the `q|D` case in §1.2; FIX-11 a wrong
+discriminant in §8 whose conclusion survived). Parts checked only structurally (recorded in the author's §0): the
+§21.2 on-surface rationality step and §§22.2–22.3 (relative torus cover, toric facts 1–3).
+
+**Labels to carry into any export.** (V) = rational truncated Vojta, "rel. Lean-checked 383 (Sutherland Dec 15),
+unrefereed; statement-to-paper match and the definitions of `count`/`CountingModel` unaudited". §§13–14 additionally
+rel. Kawamata's log addition theorem (published). §3 unconditional (Siegel). §15 supply unconditional (Dirichlet, CRT,
+Hensel). §16 density clause rel. classical prime inputs.
+
+**What the lane established (Assessment).** (a) Xu's Prop. 4.1 is a small-density inverse sieve with a Frey-curve
+source; ¬ES local data are the opposite regime; inapplicable as is. (b) A coherent family of h-blind *transfer*
+theorems: any fixed-curve or power-rate contact sequence of rows (pure or mixed depths, p-power or aligned/full-radical
+moving denominators) pays at p, rel. (V). (c) A well-mapped *negative* for the flipped strategy: every supply found is
+either a deformation of an ordinary solution (§§6, 16, 17), or misses exactly the radical hypothesis with matched cost
+(§15; also at 8/131, 8/241), or is the co-moving square with a moving target (§§21–22; four-only on p≡1 (8), but no
+transfer). The decisive missing object is unchanged: a four-specific supply of fixed-target contact with a strict
+margin under the small-radical hypotheses.
+
+**Recommended triage for the export.** No STATUS delta. FRONTIER §6: one line for the transfer family (§§3, 9, 13–14,
+20 — sufficient criteria rel. (V)), one line merging §§15–17, 21–22 as the negative for the flip (with the 8/131,
+8/241 controls of §§5, 9.4, 15, 18.4), and one line for the Xu Day-1 verdict merged with the z111 BLIND root cause.
+
+**Leads inventory (from `VOJTAINV.leads`, reviewer view).** KEEP-but-no-supply: §§3/9/13/14/20 transfers; §22
+dichotomy; energy gap (43). RETIRED (correctly, with controls): Xu from profinite misses; squarefull route in pure
+sectors (§6); aggregate phase without roots (§9.4); dropping the small radical (§15); smoothing §15's depths (§16);
+mirrored Pell conic; lucky quadratic rounding (§18); exception (38) as a supply (§19); fixed→moving target (§21).
