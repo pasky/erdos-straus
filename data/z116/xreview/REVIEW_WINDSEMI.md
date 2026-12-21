@@ -19,7 +19,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 ## 1. Pins reviewed
 | UTC | SHA | content | verdict |
 |---|---|---|---|
-| 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1) |
+| 12:44 | `7f50108816c2193001a6c7f3e9eeedc57d12b27f` | §1 positive six-run nullwords in A^{1/p},B^{1/p} ⟺ ES(p) (decode to I/II by p-valuation); §2 width one, I and II as the two cut types; §3 width-one w=1 ⇒ N∈{6,8,10}, f∈{2,3,4} | **ACCEPT-WITH-FIXES** (§3.1); fixes applied in 8211768c1 |
+| 13:02 | `8211768c17665dee09522b4320937a8f2a5a2928` | §5 Ω=K(a,2i), α=H−J Hardy lifts; §6 based width-one exact-denominator monoid, 4w=Σ(Ω(X)−Ω(Y)), w even at odd squares; §7 two-bridge law H_u+H_r=2−2w, single-II identities (8) | **ACCEPT-WITH-FIXES** (minor wording, §3.2) |
 
 ## 2. Live critiques (summary; full text in D/WINDSEMI.review)
 * #1 12:31 — dictionary replayed; triage NULL; Bass–Serre: Type I is a length-2 tree path, not a Θ-loop, so EISEN/MINWIND
@@ -29,6 +30,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
   only the I/II decode is prime-only.
 * #4 12:49 — ν=w exactly; width one on the whole Θ-cone (proof sketch); Σ(h−1)<4w on 514 loops, attained at 4w−2; semigroup warning.
 * #5 12:52 — pin review 7f5010881 (below).
+* #6 12:57 — (1,2,1,2)-shape search: at 25, 49 every width-one exact hit has even w; odd-w hits exist but fail width; shape occurs at w=2.
+* #7 13:06 — pin review 8211768c1 (below).
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -40,3 +43,12 @@ Read line by line: §1 decode, §1 sign rigidity, §2 width/adjacency/h=1⇒p|k,
 gap inequality and the three case analyses — all correct.
 Fixes: (1) the F1 row claims square obstruction "restored" but this is proved only for N=6; (2) put the level hypothesis in the theorem;
 (3) expand the proof of (4); (4) §0 should say the 8/10 shapes are undecoded.
+
+### 3.2 `8211768c1`
+Replays: author `bridge`/`null` scripts diff-clean. Independent: (5) on 3000 random Γ(2) words (Ω=K, α=±(H−J), H≡Jacobi mod 4),
+0 failures; (6) on all exact-denominator cone loops at 13, 29, 25, 45, 4545, 625 (q≤201; 493 loops) and on the 13/73 one-turn words, two
+25 w=2 words and a 73 Type I word, 0 failures, every bridge Y integral, Σ≡0 mod 8 at squares; (7) table reproduced.
+Read: §5 proof, §6 monoid closure (correct basepoint discipline: the junction bridge is unchanged under based concatenation), angle-lift
+correction, square parity, (8) matrix identity. Correct.
+Fixes: scope the §0 "odd-square obstruction" to width-one exact-denominator words (odd w occurs at squares without width one, #6); state
+(−1)^w as a product of bridge Jacobi characters; call (7) a necessary condition (241 example), not a supply.
