@@ -10,6 +10,7 @@ Scope of this report: CAT4's PUBLIC outputs only (`D/CAT4.{live,leads,ready,done
 | 2026-12-21 19:32 | 69ca37b9c (base) | no author output yet | — |
 | 2026-12-21 19:53 | (no commit; `.live` 19:48) | Stage-1 slate W1–W7 | protocol OK; W6-H REFUTED; W4b/W7b out of remit; others B2/B3/B6 on their face |
 | 2026-12-21 20:10 | `80dc6fb4047fd6b7a7141af5d4032090dd1e97a9` (pin 1) | `notes/z117/CAT4.md` §§0–6: AAC moment (1)–(3), inverse-carry concentration Thm (4), §4 termwise-localization no-go | **ACCEPT-WITH-FIXES** (BARRIER-SCOPED / METHOD-CX; fixes F1–F5 in §4 below) |
+| 2026-12-21 20:20 | `7a65e8eadc912c5cda7447ce9384ca1198d0b6da` (pin 2) | §7 mixed higher-weight genus cone (answers Z60_SIGNED §4.1 open question) + pin-1 fixes | **ACCEPT** (BARRIER-SCOPED; see §5) |
 
 ## 1. Reviewer baseline replays (RCAT4, independent; `D/RCAT4-scratch/egy.py`)
 Exhaustive positive search for k/n = 1/x+1/y+1/z (x ≤ y ≤ z), exact rational arithmetic:
@@ -52,3 +53,16 @@ Fixes required: F1 attribute AAC ⟺ p∤B_h (Ankeny–Artin–Chowla 1952) and 
 congruence) as classical; F2 novelty of (4) unverified against the Fermat-quotient literature (λ ≡ −q_p(r) − q_p(r̄));
 F3 move the degree/termwise restriction into §0; F4 triage at most a FRONTIER §6 one-liner, no STATUS delta; F5 the
 4545 row should say "no Type II (hence no T); ES(4545) holds".
+
+## 5. Pin 2 audit — `7a65e8eadc912c5cda7447ce9384ca1198d0b6da` (verdict ACCEPT)
+* Pin-1 fixes F1–F5 applied. Reviewer R5.2 (a "factor 2") RETRACTED: the author's exact square factor
+  `V_ψ(ℓ²) = 1 − εℓ^{−h} + ℓ^{1−2h} = (1+ℓ^{1−2h})(1 − ρ_ℓ ε)` is correct.
+* Local densities replayed exactly (counts mod ℓ⁴) for x₁²+…+x₅² and x₁²+…+x₄²+2x₅², ℓ = 3, 5: δ(1), δ(ℓ), δ(ℓ²)/δ(1)
+  all match the §7 formulas with ε = 1 resp. (2/ℓ).
+* §7 parts 1–2 re-derived step by step (split primes below Y, ψ-uniform own factor at p ≡ 1 (M), tanh/atanh product
+  identity, z_c < ρ_c/2 uniformly in h ≥ 2 for Y > 12 q_max², exact mixture v_p = E v_T with independent inclusion
+  probabilities z_c/ρ_c, e·v_T ≤ 0 via m_T·l, strictness by independence of distinct characters, uniform negativity with
+  prescribed inert ℓ_c beating the trivial cusp bound for κ > 2). No error found. Part 3 is relative to Z60_SIGNED inputs.
+* Scope: answers the open question "can a mixed-ψ signed proxy in weight ≥ 5/2 be positive at all large 𝔐-primes?"
+  negatively for nonzero genus; the cusp-only case stays open. Not a Category-4 step. Triage: BARRIER-SCOPED; FRONTIER
+  §4 item 1 (z60 sentence) and the §7 open-item list should be updated at export. No STATUS delta.
