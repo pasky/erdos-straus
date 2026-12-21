@@ -16,6 +16,7 @@ REMDESC §1 move set only, without reading REMDESC scripts. Critiques as sent: `
 | `aee785487dbfae96d6dc9ec98119feeb78c17b5f` + `4d77b60e93acdafed81b4a86171ea0640c818fa2` | §10 budget-factor cuts; R4 fixes | R4 fixes verified (§7 ACCEPT at sketch level after fixes); §10 ACCEPT (METHOD-CX) |
 | `86b37f6f44d1825889b7493be0a2c7896ae42978` | §§11–12 two-state sinks infinitely often | §12 ACCEPT; §11 ACCEPT-WITH-FIXES (sieve at sketch level; explicit deletion convention; §0 label split) |
 | `2d19611bb9fd1c57f263b8dc9da93be0716715ee` + `2e7380246b226798ffd71b39de9130838b7ce5df` | §13 allowance (log p)^{1/100}; R6 fixes | R6 fixes verified; §13 ACCEPT at proof-sketch level |
+| `167b079dd70457d81626b0cd6704edd84dcd18bd` | §14 singleton sinks with lift cuts, CONDITIONAL on Schinzel H | ACCEPT at sketch level; CONDITIONAL label correct |
 
 ## 1. Independent replays (CERTIFIED-level coverage for §2)
 
@@ -107,6 +108,17 @@ Reviewer numerics (`fam13.py`): among the 12 exact two-state primes of the q=19 
 closures are the predicted ladder at 6; all 7 non-ladder states at E=2 are primary level-q contacts with e=2 and
 r≡±2 (mod q), r>2 — the event the §13 bound sieves out asymptotically; none at large levels. Since
 (log p)^{1/100}<2 for all practical p, §13 is of theoretical interest only.
+
+## 3f. §14 conditional singleton sinks (pin 167b079dd)
+
+Author replay diff-clean. Independent reviewer recomputation (`priv_mine.py`: own valuation code for the fixed parts
+from the stated digits, own label generation): constant cuts {3,19,227}; 14 affine, 12 quadratic, 2 cubic labels,
+lists identical to the author's; quadratic coefficient test leaves only W at t=227, h=3 (the launch); level-q contact
+enumeration leaves only primary II g=1, e=1, u=34; re-derived affine tests give no hits (even without the t≡3 (4)
+filter). Verified symbolically S(ab−mn)=2abh+bn+ah²m. Hand-checked: v₀ 2-adic exclusion, QR of constant G, H
+applicability (no fixed prime divisor), the explicit outside mark. Not re-derived: every "subsequence ⇒ polynomial
+identity" reduction at growing labels (followed for the main cases). CONDITIONAL on H (degree ≤3); no finite
+instance claimed.
 
 ## 4. Watch items status
 
