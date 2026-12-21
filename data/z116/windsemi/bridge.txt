@@ -1,0 +1,21 @@
+signed matrices tested 4388
+single-bridge lift checks 2277
+9 runs 10 seams 3 turns 2 defect 8
+25 runs 10 seams 4 turns 2 defect 8
+49 runs 10 seams 3 turns 2 defect 8
+121 runs 10 seams 4 turns 2 defect 8
+625 runs 10 seams 4 turns 2 defect 8
+4545 cone turn 3 not all fractions of exact denominator
+4545 runs 6 seams 2 turns 1 defect 4
+  (1, 7954, 82, 97) H sum 0 J sums 14 1148
+73 runs 6 seams 2 turns 1 defect 4
+  (1, 55, 11, 5) H sum 0 J sums 2 22
+13 runs 8 seams 3 turns 1 defect 4
+  (4, 9, 5, 2) H sum 0 J sums 2 2
+241 runs 8 seams 3 turns 1 defect 4
+  (61, 161, 37, 57) H sum 0 J sums 18 2
+73 runs 10 seams 4 turns 1 defect 4
+  (16, 8, 21, 20) H sum 0 J sums 4 3
+25 runs 10 seams 4 turns 2 defect 8
+  (1, 19, 11, 4) H sum -2 J sums 1 8
+241 divisor menu 1 2 3 4 5 7 8 13 16 19 23 35 37 57 61 161 163
