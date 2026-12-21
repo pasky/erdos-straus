@@ -6,7 +6,9 @@ Scope: WINDSEMI's PUBLIC work only (D/WINDSEMI.live, .leads, .ready, .done; comm
 Replays in `D/RWINDSEMI-scratch/` (D = `.pi/side-agents/campaign-z116`), own pure-Python exact (Fraction/integer) code.
 Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 
-**Status: LIVE.**
+**Status: LIVE — coverage complete through the last clean author pin `4a0f7b337` (§§1–15).** The author session has been blocked
+by repeated provider errors (`Request blocked`, D/incident-WINDSEMI, 14:21–15:28 UTC); no `.done` yet. An uncommitted §16
+(Hardy/HPARITY parabolic bridge, .live 15:16) exists only in the author worktree and is NOT reviewed beyond #26.
 
 ## 0. Calibration (independent engine)
 * `wl.py`: free-word decomposition in Γ(2)=⟨A=L²,B=R⁻²⟩, Rademacher Φ (product law checked on 2000 random pairs), ν via EISEN (5).
@@ -49,7 +51,8 @@ Reviewer-originated mathematics is marked **[RWINDSEMI, unverified by author]**.
 * #21 ≈14:37 — pin review 36b8d019f (below).
 * #22 14:41 — the §14 exit is López's Conjecture 1 (prior) with the A-branch restricted to even cofactor (applied in 4a0f7b337).
 * #23–#24 14:45–15:04 — redistribution descent: screens to run; least-element logic (one-step descent ⟺ short word exists).
-* #25 — pin review 4a0f7b337 (below).
+* #25 ≈15:12 — pin review 4a0f7b337 (below).
+* #26 ≈15:30 — pre-pin EVIDENCE for the unpinned §16 idea: δ=(dd′−s²)/m always integral; all 448 δ=0 cases decode in HPARITY form.
 
 ## 3. Pin reviews
 ### 3.1 `7f5010881`
@@ -100,3 +103,24 @@ Replays: author labels/peak/cut diff-clean. Independent (`rec.py`, p=73,89,113, 
 (u,y); (20) never fails.
 Read: cut↔record bijection, (20), diameter ≤3, contact theorem (CRT count, Burgess–Vinogradov θ=1/(4√e), margins positive).
 Assessment: NULL for forcing; qualitative connectivity and contact abundance only.
+
+## 4. Overall verdict (at `4a0f7b337`) and scope
+**ACCEPT** for §§1–15 as labelled (all fixes requested in #5, #7, #11, #21–22 applied). No ES, Type II or eventual-ES claim; no CLAIMED.
+Triage I agree with: §§1–7 NULL (six-run dictionary ES(p) ⟺ positive six-run nullword in A^{1/p},B^{1/p}; width-one shape lemma
+N∈{6,8,10}; Hardy lifts Ω=K, α=H−J; based width-one exact-denominator monoid with (−1)^w a product of bridge Jacobi symbols and even w
+at odd squares). §§8–10 BARRIER-SCOPED/METHOD-CX (p-uniform locality of six-line projective extraction; a supplied gcd-one ⟨ν=2,ν=3⟩
+submonoid with no extraction on a progression ⊂1 (840), ineffective onset). §§11–15 NULL for forcing (exact T/Φ values at Type II labels,
+two-candidate decoder per C, ≤2 primitive Type II triples per inverse class, 9/16 coupled-period gap with exit = López's Conjecture 1
+restricted to even A-cofactor, cut/record arithmetic, diameter ≤3 and interior-contact abundance rel. Burgess–Vinogradov).
+Export suggestions (Assessment): no STATUS change; FRONTIER §6 one line for §§8–10 (extraction locality + supplied-submonoid CX);
+optionally a FRONTIER §7 pointer that the §14 exit gives an analytic 9/16 margin for a restricted López U_II (prior conjecture).
+Not independently re-derived in full: the §13 LR-word overlap argument and the §14 m=2,3 polynomial certificate (both numerically
+corroborated by independent replays).
+
+## 5. Leads inventory (public .leads / .live)
+* KEEP (author): width-one based monoid with fractional B base (pinned §6).
+* KEEP (author): §14 period-product peak as a 9/16 margin for restricted López U_II — margin only, no averaging threshold known.
+* KEEP (author): §15 redistribution abundance at negative anchors — conditional on short words existing.
+* RETIRED (author): raw Hardy transfer on extracted indices (241 counterexample); optimistic reading of one-step descent data
+  (least-element logic, #24); geometric 8/10→6 deletion keeping directions (§§8–10); Fricke-symmetric amplification (forces square D, fails 3361).
+* UNPINNED: §16 parabolic Hardy/HPARITY bridge (N=MB^{−r}, trace 2+4δ, δ=0 ⟺ HPARITY form; cusp readings of H,J,F*). Partial replay #26 only.
