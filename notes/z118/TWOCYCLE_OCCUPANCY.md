@@ -9,7 +9,7 @@ STATUS delta: none
 
 ## 1. Computation
 
-`scripts/z118_twocycle_census.py` (pure Python, this note's data: `data/z118/twocycle_census_1e7.csv`, 664577 rows, 4.2 s).
+`scripts/z118_twocycle_census.py` (pure Python, this note's data: `data/z118/twocycle_census_1e7.csv.gz`, 664577 rows, 4.2 s).
 For each prime 5 ≤ p < 10⁷, U = ⌊p^{1/4}⌋, f(x) = the unique y ∈ (U, 2U] with y ≡ −p (mod x) if it exists; 2-cycles {u, B} with f(u) = B, f(B) = u (the condition uB | p+u+B is automatic at primes and is asserted in the script); k = (p+u+B)/(uB). N₂, N₄ (4 | k), N₅ (five slices) as in Z53_HYP2CYCLE §1.
 Coverage check: internal asserts only (integrality of k; symmetric partner check); no independent re-implementation. Consistency with Prop C's model (below) is a cross-check, not a certification substitute.
 
