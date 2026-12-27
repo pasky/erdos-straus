@@ -4,6 +4,8 @@ Small classes by literal floors (including the inverse lift); Euclidean shear
 checks; selected large labels only; a concrete instance of the decoy grid.
 No test here proves an absence or an asymptotic outside its stated range.
 """
+import json
+from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
@@ -315,6 +317,224 @@ def pressure():
         print('minimum r, p, floor times 10^9:', exponent, row[0], row[i]*10**9//1)
 
 
+def sieve_primes(top):
+    ok = bytearray([1])*(top+1)
+    for a in range(2, isqrt(top)+1):
+        if ok[a]:
+            ok[a*a::a] = bytes((top-a*a)//a+1)
+    return [a for a in range(2,top+1) if ok[a]]
+
+
+def fast_words(p, primes):
+    W = set()
+    H = isqrt(p//4)
+    # z=tu; factor the consecutive values N=(p-1)/4+z in small blocks.
+    a = (p-1)//4
+    for start in range(1, H+1, 8192):
+        length = min(8192,H-start+1)
+        n = a+start
+        remaining = list(range(n,n+length))
+        div = [[1] for _ in range(length)]
+        for l in primes:
+            if l*l >= n+length:
+                break
+            for i in range(-n%l, length,l):
+                d = div[i]
+                old = len(d)
+                while remaining[i]%l == 0:
+                    remaining[i] //= l
+                    d.extend([l*k for k in d[-old:]])
+        for i,d in enumerate(div):
+            z = start+i
+            c = 4*z-1
+            if remaining[i] > 1:
+                d.extend([remaining[i]*k for k in d])
+            for x in d:
+                t = -x%c
+                if not (0 < t <= z) or z%t:
+                    continue
+                u, v, w = z//t, (x+t)//c, (a+z)//x
+                assert (4*t*u-1)*(4*v*w-1)-4*t*w == p
+                W.add((t,u,v,w))
+                W.add((w,v,u,t))
+    return W
+
+
+def term(p, word, primes):
+    t,u,v,w = word
+    x = 4*t*u*v-t-v
+    y = 4*u*v*w-u-w
+    assert p == (4*t*u-1)*(4*v*w-1)-4*t*w
+    R = 1-Fraction(16*v*v*u*w*(u-1)*(w-1), (y+1)**2)
+    S = 1-Fraction(16*u*u*v*t*(v-1)*(t-1), (x+1)**2)
+    m = max(R,S)
+
+    def tv(*items):
+        F = {}
+        for n in items:
+            assert n <= 2*p
+            for l in primes:
+                if l*l > n:
+                    break
+                while n%l == 0:
+                    n //= l
+                    F[l] = F.get(l,0)+1
+            if n>1:
+                F[n] = F.get(n,0)+1
+        return prod(j+1 for j in F.values())
+    A = tv(t*w)*tv(p+4*t*w) + tv(u*v)*tv(x,y) + tv(t*u)*tv(w,x) + tv(v*w)*tv(t,y)
+    return m, A
+
+
+def keys(word):
+    t,u,v,w = word
+    return t*w, u*v, t*u, v*w, Fraction(t,v), Fraction(w,u)
+
+
+def projective(p, readings):
+    # Collapse precisely the simultaneous scaling classes; check the
+    # neighbour count by actual set unions, one class at a time.
+    cells = {}
+    incidence = {}
+    for z in readings:
+        k = keys(z)
+        cells.setdefault(k,set()).add(z)
+        for i,key in enumerate(k):
+            incidence.setdefault((i,key),set()).add(k)
+    result = Fraction()
+    for k,W in cells.items():
+        a,b,c,d,s,r = k
+        assert a*b == c*d and (p-1)//4 == 4*a*b-c-d-a
+        G = gcd(a,b,c,d)
+        T,V,U,F = s.numerator,s.denominator,r.denominator,r.numerator
+        def lift(g):
+            return g*T,G//g*U,g*V,G//g*F
+        assert W == {lift(g) for g in divisors(G)}
+        peak = max(readings[lift(1)],readings[lift(G)])
+        assert peak == max(readings[z] for z in W)
+        pays = any((p-1)%(4*j) == 0 for j in (T,V,U,F))
+        assert pays == any((p-1)%(4*j) == 0 for z in W for j in z)
+        if not pays:
+            assert peak < Fraction(1,2)
+        lines = [incidence[i,key] for i,key in enumerate(k)]
+        L = sum(map(len,lines))-5-(c!=d)
+        assert L == len(set().union(*lines))
+        m = Fraction(1) if pays else peak
+        result += m*m*(2*m-1)/L
+    return result
+
+
+def pairtau(b,f):
+    exps = Counter(dict(factors(b))) + Counter(dict(factors(f)))
+    return prod(a+1 for a in exps.values())
+
+
+def targeted(p, cross=False):
+    pr = sieve_primes(isqrt(2*p)+1)
+    assert p%24 == 1 and all(p%q for q in pr)
+    W = fast_words(p,pr)
+    pos = neg = raw = act4 = act6 = Fraction()
+    buckets = Counter((i,k) for word in W for i,k in enumerate(keys(word)))
+    count = peaks = 0
+    readings = {}
+    for word in sorted(W):
+        m,A = term(p,word,pr)
+        readings[word] = m
+        t,u,v,w = word
+        c,d = 4*t*u-1,4*v*w-1
+        x,y = c*v-t,d*u-w
+        assert (v*p+t,u*p+w) == (d*x,c*y)
+        assert 0 < m <= 1
+        if cross:
+            assert m == max(score(p,y)[4],score(p,x)[4])
+            assert A == (tau(t*w)*tau(p+4*t*w) + tau(u*v)*pairtau(x,y)
+                         + tau(t*u)*pairtau(w,x) + tau(v*w)*pairtau(t,y))
+        sizes = [buckets[i,k] for i,k in enumerate(keys(word))]
+        assert sum(sizes[:4]) <= A
+        num = m*m*(2*m-1)
+        act4 += num/sum(sizes[:4])
+        act6 += num/sum(sizes)
+        raw += (2*m-1)/A
+        peaks += (m == 1)
+        if 2*m >= 1:
+            pos += num/A
+            count += 1
+        else:
+            neg -= num/A
+    if cross:
+        assert W == all_words(p)
+    if p < 100000:
+        assert (len(W),raw,pos-neg) == weighted(p)
+    return len(W),peaks,count,raw,pos-neg,neg/pos,act4,act6,projective(p,readings)
+
+
+def pressure2():
+    print('Targeted K4: family p residue words peaks passes; floors x10^9:')
+    print(' r=0 (19) neg/pos(19) actual4 actual6 projective')
+    rows = [pair for path in sorted(Path('data/z52b/pass2/NC0').glob('leastfam_*.json'))
+            for pair in json.loads(path.read_text())['top']]
+    results = {}
+
+    def check(family,p,cross=False):
+        data = targeted(p,cross=cross)
+        print(family,p,p%840,*data[:3],*(n*10**9//1 for n in data[3:]))
+        results[p] = data
+
+    for residue in (1,121,169,289,361,529):
+        high = sorted(((s,p) for p,s in rows if p%840 == residue),reverse=True)[:5]
+        assert len(high) == 5
+        for i,(_,p) in enumerate(high):
+            check('late',p,cross=(i==0))
+        # Among the first forty eligible prime levels retain the pin of lowest A.
+        first = next(w for w in range(1,211) if (3484*w-219)%840 == residue)
+        pins = []
+        for w in range(first+210*50,first+210*1500,210):
+            p = 3484*w-219
+            if w%11 and prime(p):
+                m,A = term(p,(5,11,4,w),sieve_primes(isqrt(2*p)+1))
+                assert m == Fraction(4621,11881)
+                pins.append((A,p))
+                if len(pins) == 40:
+                    break
+        assert len(pins) == 40
+        check('pin',min(pins)[1])
+    for p in (3361,19441,118801,2031121,8803369,119945383009):
+        check('control',p,cross=(p<1000000))
+    print('Totals, negatives: raw (19) actual4 actual6 projective:',
+          len(results),*(sum(row[i]<0 for row in results.values()) for i in (3,4,6,7,8)))
+    print('Largest neg/pos for (19) at:',max(results,key=lambda p:results[p][5]))
+
+
+def rational_block():
+    # Finite check of the cross-shift identity. No total count for this p.
+    t,v,lead = 17,11,307
+    others = (5237,6733)
+    p,n = 326802093697921,332084
+    Q = lead*prod(others)
+    assert all(map(prime,(t,v,lead,*others,p)))
+    assert v*p+t == Q*n and p%840 == 121 and p%v != 1 and p%t == t-1
+    assert lead%t == 1 and (lead+1)%(4*v) == 0
+    assert all(l%(4*t*v) == 1 for l in others)
+    K = []
+    print('Rational block, p:',p)
+    for e in sorted(divisors(prod(others))):
+        d = lead*e
+        w = (d+1)//(4*v)
+        u = ((Q//d)*n+t+v)//(4*t*v)
+        z = (t,u,v,w)
+        assert d == 4*v*w-1 and p == (4*t*u-1)*d-4*t*w
+        x,y = 4*t*u*v-t-v,d*u-w
+        assert x*d == v*p+t and (4*t*u-1)*y == u*p+w
+        assert all((p-1)%(4*a) for a in z)
+        m = max(score(p,y)[4],score(p,x)[4])
+        assert 0 < m < Fraction(1,3)
+        K.append(keys(z))
+        print(' t,u,v,w, floor 10^9 M:',*z,m*10**9//1)
+    distinct = [len(set(col)) for col in zip(*K)]
+    assert distinct == [4,4,4,4,1,4]
+    print('Distinct shifts in block tw,uv,tu,vw,t/v,w/u:',*distinct)
+
+
 if __name__ == '__main__':
     atlas()
     panel()
@@ -324,3 +544,5 @@ if __name__ == '__main__':
     unbalanced()
     exact_layer()
     pressure()
+    pressure2()
+    rational_block()

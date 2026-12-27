@@ -2,14 +2,16 @@
 
 ## 0. Result
 
-Result: On the negative half, a half-score forces both Hardy gates automatically, but polynomial score minorants of growing degree can have the wrong sum in every cell of a fixed inverse-position partition, and no fixed joint polynomial weight works universally.
-Label: PROVED (§§1–2 relative to LADIC §6 and WINDSEMI §§5,7,18; §§3–6,8–11 additionally relative to the prime and counting inputs specified there); CONDITIONAL on Dickson (§7); EVIDENCE (§12).
+Result: A half-score forces both Hardy gates on the negative half; growing-degree polynomial minorants can have the wrong sum, and even the divisor-discounted K₄ test (19) fails in every hard class via a fifth, rational shift.
+Label: PROVED (§§1–2 relative to LADIC §6 and WINDSEMI §§5,7,18; §§3–6,8–11 additionally relative to the prime and counting inputs specified there; §§13–14 relative to fixed-AP PNT, Bombieri–Vinogradov and Mertens, additionally (3) for the faster version of §13; §15 projective lemma relative to the same word algebra); CONDITIONAL on Dickson (§7); EVIDENCE (§§12,15).
 Scope: Exact decoder and scoped obstruction to picking a paying index, not an obstruction to ES or a proof of existence. The failures are at **soluble primes**; no external priority claim.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
-**Reading order.** A (§2) eliminates the two integer gates from the fixed-p inequality. The main obstruction is D (§9), which puts misses with both signs right strictly *inside* any finite list of open inverse boxes. To check D read A, (3)–(5) and §8; no prime-selection sieve beyond (3) and Linnik is needed for C or D. B (§§3–6) is a separate sequence: in addition to the sign of the least nonresidue we prescribe its actual Hardy word while suppressing all very large threshold readings. The arithmetic reason for the distinction is that the two readings can trade size. E (§10) covers arbitrary **fixed** mixed polynomials by choosing which construction to use, not by assuming the same sequence has all properties. F (§11) still defeats univariate polynomial weights after cutting all the way to K₄. These moment results refer to the displayed weights on G of §3 (or signed extensions nonpositive on the other misses), not all possible uses of reciprocity. The still-live test (19) in §12 discounts each word by multiplicities from the actual factorizations.
+**Reading order.** A (§2) eliminates the two integer gates from the fixed-p inequality. The first pass's main obstruction is D (§9), which puts misses with both signs right strictly *inside* any finite list of open inverse boxes. To check D read A, (3)–(5) and §8; no prime-selection sieve beyond (3) and Linnik is needed for C or D. B (§§3–6) is a separate sequence: in addition to the sign of the least nonresidue we prescribe its actual Hardy word while suppressing all very large threshold readings. The arithmetic reason for the distinction is that the two readings can trade size. E (§10) covers arbitrary **fixed** mixed polynomials by choosing which construction to use, not by assuming the same sequence has all properties. F (§11) still defeats univariate polynomial weights after cutting all the way to K₄. These moment results refer to the displayed weights on G of §3 (or signed extensions nonpositive on the other misses), not all possible uses of reciprocity.
+
+**Second pass:** start with (4)–(5), (19) and §13. Theorem G **refutes** (19) by putting exponentially many different shifts on one rational shift. §14 is independent of that construction and rules out compensating by enough divisor discount, even after including both missing shifts. For (19) itself either proof suffices; §14 alone gives `≫X/log⁵ X` failures per class in every sufficiently large dyadic interval. §15 gives the remaining *actual* six-fibre tests.
 
 `W` = `notes/z116/WINDSEMI.md`, `L` = `notes/z115/LADIC.md`. Isaacson = arXiv:2612.36235v2, Theorem A, Corollary B/Table 1 and Theorem C (unrefereed). Below I derive the specific kernels needed, without assuming the preprint.
 
@@ -481,11 +483,11 @@ by expansion. Its excess cannot be divisible by `D/c₀`, since multiplying the 
 
 Interpolate at the `r+1` values `1/t`, polynomially separated, to get an entire block with `|F(R_x)|≥exp(−O(r log r))` after normalization on `[0,1]`, by the derivative estimate of §8.5. If the polynomial is in R_y take the inverse labels instead. The same `2^J` comparison proves (11). ∎
 
-## 12. Replay, gap and next lead
+## 12. First pass: replay, gap and proposed test
 
 **What is still open.** I cannot force one half-score at a prescribed prime. The variable character reciprocity laws do not by themselves give the sign of a suitable global sum. §§8–11 make a more concrete distinction: a large family of real, signed, two-cusp readings can be concentrated on *one shifted product*, even at m=1 in (18), without comparably many threshold successes. The obstructions do not bound how many of the remaining words pay by a different test, e.g. the divisibility tests of `MINWIND` §2.
 
-**A test beyond these obstructions (Assessment, not a conjectured consequence of a known estimate).** Rather than a sharper polynomial, normalize each word by how many splittings could share the same product. On (4) put `M=max(R_y,R_x)` and
+**First-pass proposal (refuted in §13).** Rather than a sharper polynomial, normalize each word by how many splittings could share the same product. On (4) put `M=max(R_y,R_x)` and
 
     A=τ(tw)τ(p+4tw)+τ(uv)τ(xy)+τ(tu)τ(wx)+τ(vw)τ(ty).
 
@@ -493,7 +495,7 @@ Here τ is the positive divisor count. Test the sign of
 
     Σ_{K₄ words of p} M²(2M−1)/A.                                      (19)
 
-Strict positivity suffices by Theorem A. The sum of **absolute** contributions sharing any one of the four specified shifts, in its given position, is at most one. For `tw` split tw and `p+4tw` in §7's identity, which recovers u,v; for `uv` split uv and `xy=((4uv−1)p+1)/4`, recovering t,w; for `tu` split tu and `wx=(p+4tu−1)/4`, recovering w,v; reverse for `vw`. These are injections, and `0<M≤1`. Thus the exponential family in F at one tw cannot dominate by its multiplicity in this estimate. This bound alone is **two-sided** and supplies no positivity. The next task is to bound the aggregate negative part across **different** shifts relative to actual positive weights, or to construct a counterexample to (19) by programming many different shifts cheaply. The location of B2 is still exact: for fixed tw, the split of `p+4tw` has to be in the two classes `−1 mod 4t, −1 mod 4w`. No uniform estimate at this scale was found.
+Strict positivity suffices by Theorem A. The sum of **absolute** contributions sharing any one of the four specified shifts, in its given position, is at most one. For `tw` split tw and `p+4tw` in §7's identity, which recovers u,v; for `uv` split uv and `xy=((4uv−1)p+1)/4`, recovering t,w; for `tu` split tu and `wx=(p+4tu−1)/4`, recovering w,v; reverse for `vw`. These are injections, and `0<M≤1`. Thus the exponential family in F at one tw cannot dominate by its multiplicity in this estimate. This bound alone is **two-sided** and supplies no positivity. This left open whether the aggregate negative part across **different** shifts could be bounded relative to actual positive weights. The location of B2 is still exact: for fixed tw, the split of `p+4tw` has to be in the two classes `−1 mod 4t, −1 mod 4w`. No uniform estimate at this scale was found.
 
 **EVIDENCE (single engine, exact integers/rationals).** `scripts/z120_reciprocity.py`, `data/z120/RECIPROCITY/checks.txt`:
 
@@ -505,5 +507,225 @@ Strict positivity suffices by Theorem A. The sum of **absolute** contributions s
 . ~/.bashrc
 set -o pipefail
 ulimit -v 600000
-timeout 90 uv run --offline --no-project python -B scripts/z120_reciprocity.py | diff -u data/z120/RECIPROCITY/checks.txt -
+timeout 150 uv run --offline --no-project python -B scripts/z120_reciprocity.py | diff -u data/z120/RECIPROCITY/checks.txt -
 ```
+
+## 13. A fifth shift defeats (19) (second pass)
+
+**The missing relations.** Write `c=4tu−1, d=4vw−1, h=4uv−1`, so `x=cv−t, y=du−w`. Besides §12's four shifted products we have
+
+    vp+t = d x,                  up+w = c y.                             (20)
+
+For fixed coprime T,V and `t/v=T/V`, write `t=gT, v=gV`. Then
+
+    Vp+T = (4gVw−1)(4gTVu−T−V),     g | N=(p−1)/4.                     (21)
+
+The divisibility follows from `N=4tuvw−tu−tw−vw`. Thus one factorization with g specified determines the whole word. In this direction, **all four products of digits in §12 can move at once**. This is not just the large multiplicity already seen at fixed tw in F.
+
+Use the ordered list of keys `tw,uv,tu,vw,t/v,w/u`. For i=4,6 write `Bᵢ` for the **sum of the actual sizes** of the first i fibres of a word: for each key count all ordered K₄ words of the same p with that key equal in that position, including the word itself. Let
+
+    A₆ = A + τ(N) [ τ((vp+t)/gcd(t,v)) + τ((up+w)/gcd(w,u)) ].
+
+Thus `B₄≤A`, `B₆≤A₆` by §12, (21) and reversal. The cap per specified fibre is one with the corresponding reciprocal weight. A degree is counted separately at each key, not deduplicated across keys.
+
+**Theorem G (PROVED relative to the inputs below; no Dickson).** Fix any of the six classes `1,121,169,289,361,529 mod 840`, a constant `0<b≤1`, and an integer `K≥4/b`. Credit *every* word in
+
+    E = {min(t,u,v,w)≤K or at least one of t,u,v,w divides N}.
+
+This is deliberately generous. By W (29) `R_y≤(u+w−1)/(uw)` (also at digits 1), and similarly on reversal. So E contains every `M≥b/2` and in particular the hits at b. The digit-divides-N part is the whole elementary K₄ test of `notes/z120/INVERSE.md` §1.1 at `0fe80f33b` (including all min-digit ≤3 words at `p≡1 (24)`), equivalently the four sufficient divisibilities of `MINWIND` §2. There is **no claim** that all small digits up to K pay, or that words outside E cannot pay by other means.
+
+For each indicated denominator D and **fixed** exponent θ there is an infinite sequence of primes in the chosen class, with an actual peak, such that for some `ε>0`
+
+    Σ_E D^(−θ)  =  o( Σ_{outside E, M≥ε} D^(−θ) ),                      (22)
+
+with the right sum positive. In fact for each fixed choice there are `≫X/(log X)^O(1)` such primes in `(X,2X)` for all sufficiently large X, with a uniform little-oh there (see §§13.4,14). The ranges are:
+
+| denominator | θ | proof |
+|---|---|---|
+| A | `0≤θ<2` | §13 alone, in particular (19) |
+| B₄ | `0≤θ<∞` | §13 alone |
+| A₆ or B₆ | `0≤θ<1` | §13 alone |
+| A or A₆ | `1≤θ<∞` | §14 alone |
+
+Hence for A, A₆, B₄ **no fixed nonnegative power** works. Indeed `Σ M^r (M−b)/D^θ < 0` for every fixed `r≥0` eventually on the relevant sequence, since the credited terms are bounded above by their weights and on the right of (22) the deficit is at least `ε^r b/2`. This also excludes any matching or cross-shift charging inequality with bounded loss comparing these masses. It is not a single sequence asserted against all p-dependent choices. In particular at `b=1/2` this refutes (19), not the Hardy exit. Lowering b to `57/121` as suggested by the long-core cutoff in `RARETAIL` §4 at `5db332284` still fails **on K₄**; its supply outside this support is a different question.
+
+### 13.1. A prime progression with one exceptional ratio
+
+Use (3), `Z=log X`; below, “polylog” means `Z^{O(1)}` with constants allowed to depend on fixed choices. Choose fixed primes `max(11,K)<V<T<2V` and put `s=T/V`. In particular `1<s<2`. A word is called resonant if `t=sv` or `w=su`. Choose small fixed η>0, `Y=X^η`, and
+
+    J=⌊c₁ Z/log Z⌋,     R=∏_{1≤i≤J} l_i,    Q=λ R,
+
+where the `l_i` are distinct primes `≡1 mod 4TV` in `[Z^100,2Z^100]` by fixed-AP PNT. The prime λ in `(Y,2Y)` satisfies `λ≡−1 mod 4V, λ≡1 mod T`. Choose η then c₁ small enough that `R≤Y^(1/4)`, `Q<X^(1/10)` and the modulus in the next display is ≤U. Require p in the chosen class and
+
+    p≡−1 mod 11TV,          Vp+T≡0 mod Q.                                (23)
+
+These are compatible unit conditions. For **each** allowed λ, (3) gives `≫X/(QZ)` primes in `(X,2X)`. Each has the §6 peak at `y=22`. For any `e|R` put
+
+    n=(Vp+T)/Q,    d=λe,    q=R/e,    x=qn,
+    t=T,    v=V,    w=(d+1)/(4V),    u=(x+T+V)/(4TV).                     (24)
+
+Indeed `dx=Vp+T`, so `x≡−T mod 4V` and `x≡−V mod T`. Thus the digits are integral and (20) read backwards gives (4). These words are distinct at **each** of the first four keys as e varies (w strictly increases and u strictly decreases). Uniformly `u,w→∞`, so `R_y→0` and
+
+    R_x → 1−(1−1/T)(1−1/V) > 0
+
+by W (29). We use subsets of size `⌊J/2⌋`, numbering `2^{J+o(J)}`. Two points need proof: that crediting E does not capture a comparable supply, and that the discount has not suppressed the block.
+
+### 13.2. Controlling all other ratios
+
+**Claim.** Over (23), even counting all integer levels in the interval, the total number of nonresonant words is `≪(X/Q)·polylog`. This section uses only `p≡−s mod Q`. The rational shift is important: zeroes of several of the congruence differences below would invalidate the estimate at integral shifts.
+
+Free the largest digit; by (5) its coefficient m is `≪ X^(3/4)` and comparable to the product of the other three. Put `a=gcd(m,Q)`. If compatible there are `O(Xa/(mQ))` possibilities for this digit since `mQ<X`. For fixed `a|Q` we bound the harmonic sum over the other three digits (weight the reciprocal of their product) satisfying compatibility by
+
+    ≪ 2^ω(a) · polylog / a^(1+1/20).                                    (25)
+
+It suffices since `∏_{l|Q}(1+2/l^(1/20))≪1`. Only large a need checking. All fractions in congruences below have denominators prime to Q. A nonzero rational with denominator dividing V, zero modulo a, has absolute value ≥`a/V`. In a specified residue class modulo a the harmonic cost for a digit ≥L is `O(1/L+Z/a)` up to `2X`.
+
+* **t free**, `m=4y`. Then `4vw≡s+1, w≡su mod a`. Any one digit determines the other two residues (all are units). Since `w≠su`, one of w,u is `≫a`. Also `4vw−s−1, 4suv−s−1` are both positive multiples of a in the stated rational sense. Thus a second digit is `≫√a`. Sum the remaining digit harmonically, and use the two residue bounds; this more than proves (25).
+* **u free**, `m=4td`. Write `a=AB`, allocating primes to `A|t, B|d`. Then
+
+      t≡0, 4vw≡s+1 (A);            4vw≡1, 4tw≡s, t≡sv (B).
+
+  Either v or w determines both other residues mod a. Given t, both v,w are determined mod B. Both vw and tw are prescribed mod a and `4w(v+t)−s−1` is positive and zero mod a, so the larger product is `≫a`.
+
+  For the larger product j in its prescribed residue r use
+
+      Σ_{j≡r(a), c₂a≤j≤2X} τ(j)/j ≪ polylog · a^(−1+1/40)
+
+  for fixed `c₂>0`. Up to `a²` use the elementary divisor bound `τ(j)≪a^(1/40)`. On dyadic intervals `[H,2H]` above this, the small divisor sum bounds the unweighted count with multiplicity by `O(H τ(a) log(2H)/a + √H)` (sum `gcd(k,a)/k` up to `√(2H)`), giving the claim. Each splitting prescribes the remaining digit mod a, using w. If that digit is `≥a^(1/10)`, its extra harmonic cost proves (25).
+
+  If instead `j=tw, v<a^(1/10)`, fix v. Both t,w are `≫√a/v`: for t use `A|t` and the nonzero rational `t−sv≡0 mod B` (if B dominates A then `v<a^(1/10)` is negligible compared with B); for w use both nonzero differences in the vw conditions. One is `≫a/v²` since `t+v(4vw−s−1)` is positive and zero mod a. Hence the cost for t,w is `≪polylog · v³/a^(3/2)`. If `j=vw, t<a^(1/10)`, then `B≥a^(9/10)`. Now `v≫B` by `t−sv≠0` and `w≫B/t` by `4tw−s>0`; both in prescribed classes mod B. These two cases again prove (25) on summing the small digit. There are at most `2^ω(a)` allocations.
+
+Reversal covers both remaining free positions. This proves the claim; allowing `2X` as an upper limit for any pair product uses (5).
+
+**Resonant words in E.** At `t/v=s`, g in (21) divides N. Neither t nor v divides N by (23), and both exceed K. For a credited word, either u or w is ≤K or divides N. Specifying g and this digit fixes the other digit, so at most `2τ(N)(K+τ(N))` such words occur. Reverse for the other ratio. Moreover, even for **uncredited** words, in any one of the first four fibres fixing g determines both remaining digits. So if `τ(N)` and the nonresonant population are polylog then `|E|` and **every** `B₄` are polylog. This is how the fifth shift evades even a discount by actual four-fibre sizes.
+
+### 13.3. Paying for the divisor counts
+
+We can choose λ and then p so that the last two conditions hold and a positive fraction of the middle-sized subsets in (24) have
+
+    τ(w), τ(u), τ(c), τ(y), τ(n) ≤ polylog.                              (26)
+
+Here are the averaging details. For each e the average of `τ(λe+1)` over the allowed primes λ is `O(Z²)`: enlarge to all integers in the interval and sum small divisors `≤√(2Ye+1)≪Y^(5/8)`, each giving at most `Y/k+1` possibilities for divisor k, then use fixed-AP PNT. Also `gcd(Q,Vd−T)=1` for all but an `o(1)` fraction of λ, uniformly per e: primes of d cannot intervene, and for each of the other `l_i` just one class of λ is bad. The loss is `O(Z Σ_i(1/l_i+1/Y))=o(1)`. By Markov choose one λ retaining at least half the subsets with this coprimality and `τ(w)≤Z⁴`.
+
+For fixed retained e the other forms are
+
+    4TVu=qn+T+V,    Vc=qn+T,    4TVy=Qn+Vd−T,    4VN=Qn−T−V.
+
+Their coefficients in n are coprime to their constants. Include n itself. On enlarging to all positive n `≪X/Q`, the sum of τ on each form is `O((X/Q)Z)`: the same small-divisor proof works since their size is `O(X)` and `X/Q≫√X`. Thus on the primes (23) the averages are `O(Z²)`. Use Markov for n and N, the average over the retained subsets for u,c,y, and §13.2 for the nonresonant count. With large enough fixed log powers we retain all these conditions for some prime and at least a quarter of the original subsets. No independence of divisors over subsets is assumed.
+
+In A use `p+4tw=cd`, `τ(d)=2^{⌊J/2⌋+1}`, `τ(x)≤2^{⌈J/2⌉} τ(n)`. Crucially **no one summand contains both x and d**. Hence on the retained block, by submultiplicativity,
+
+    A ≤ 2^{J/2}·polylog,     A₆ ≤ 2^J·polylog,     B₄ ≤ polylog.           (27)
+
+For the second bound use (20). After deleting E there are still `2^{J+o(J)}` words with M bounded below. Their mass beats the entire polylog credited population in the stated §13 ranges of (22). In particular at exponent one for A the gain is `≥2^{J/2+o(J)}` even *after* normalizing. This proves the asserted refutation of (19). ∎
+
+### 13.4. A BV-only version of the prime transfer
+
+The larger `J≍Z/log Z` gain above uses (3). For (22) itself one can drop that input entirely, and obtain at least `X/Z^O(1)` distinct primes in every sufficiently large dyadic interval. Here and only here take a sufficiently large **fixed** L and `J=⌈L log Z⌉`. Keep `Y=X^η` with small fixed η, but allow all R formed from J distinct primes
+
+    Z^100 < l ≤ exp(√Z),       l≡1 mod 4TV.
+
+Thus `R=X^o(1)`. The preceding estimates **conditional on having** `≫X/(QZ)` primes on (23) are uniform and all their polylog **exponents** are independent of L. Indeed the only uses of the l range were the lower bound on each prime, `J≤Z` and `R≤Y^(1/4)`. In particular (25) sums with bounded Euler product and all estimates in §13.3 hold unchanged. The central subsets number at least `2^J/(J+1)`. Thus in each stated range we can choose L so that `2^{J(1−θ/2)}` for A, `2^J` for B₄ or `2^{J(1−θ)}` for A₆,B₆ beats the requisite fixed log powers by a power of Z. Only **after** this choice will the power loss in counting distinct primes depend on L.
+
+By fixed-AP PNT and partial summation, the prime pool has harmonic sum `≫_{T,V} log Z`. In forming ordered products the previously used primes remove `≤J/Z^100` at each step. Divide by J! to get `Σ_R 1/R ≥ (c₃ log Z)^J/J! ≥ Z^(−O_L(1))`. Uniformly for each R, all but an `o(1)` fraction of the allowed λ retain at least half the subsets in §13.3, so these λ have harmonic sum `≫1/Z`. The moduli `840·11TV·Q` are distinct because λ is the unique large prime of Q, and they are `≤X^(1/3)`. By Bombieri–Vinogradov with arbitrarily large fixed log saving, the Q for which (23) has fewer than `c₄ X/(QZ)` primes (small fixed `c₄>0`) have total reciprocal mass `O_A(Z^(1−A))` for any fixed A: each costs at least that order `X/(QZ)` in progression discrepancy. Take A large after L. This leaves `Σ_Q 1/Q ≥ Z^(−O_L(1))` good mass.
+
+For each such Q the Markov estimates of §§13.2–3 keep a positive fraction of those primes by taking the log powers sufficiently large. These selections have `τ(n)≤polylog`, so a retained p occurs for at most `τ(Vp+T)≤2^{J+1}τ(n)≤Z^{O_L(1)}` moduli Q. Summing and dividing by this multiplicity proves the count and (22), with no assumption on exceptional zeros. ∎
+
+## 14. Overdiscounting: a single rough word beats all credited words
+
+This independent proof of (22) for A and A₆ with `θ≥1` uses Bombieri–Vinogradov (BV) and Mertens, not (3). It gives `≫X/log⁵ X` such primes in `(X,2X)` in the chosen class for every sufficiently large X, with constants ineffective here. The reason is quantitative: at a word with one small digit, **seven** distinct factors generically pay a divisor penalty, and the saving `7(1−1/√2)>2` just exceeds the two free logarithms. The nongeneric coincidences must also be handled, especially because the pin itself forces one family of coincidences.
+
+### 14.1. The pin and the sieve estimates
+
+Use fixed digits `t₀,u₀,v₀>K` with `v₀=210l` for a large prime l, `t₀>v₀` prime, `u₀>t₀+v₀` prime. Use subscript 0 for their `c,h,x` as well. Vary w in
+
+    p = 4x₀ w − c₀,        x₀=4t₀u₀v₀−t₀−v₀.
+
+We have `gcd(x₀,210)=gcd(x₀,c₀)=1`, and x₀ is prime to `t₀,l,u₀`. Choose w in a fixed progression giving the desired class mod 840 (divide by 4 and solve mod 210), giving p different from 0,1 at the latter three primes, and `w≠0 mod u₀`. Impose also `p≡−1 mod f` at a fresh large prime `f≡3 mod 4` not dividing `x₀`, to give a §6 peak. This gives a reduced progression for p. The pinned word is outside E when w is large: the first three digits cannot divide N and `w|N` would require `w|t₀u₀`. Its M stays bounded below since the reversed score is fixed and strictly positive.
+
+On these primes require all four linear forms
+
+    p+c₀,      v₀p+t₀,      h₀p+1,      p−1                               (28)
+
+to have no prime factors in `(H,X^δ]`, for H large fixed and δ small fixed; first bound their valuations at primes ≤H by a further **fixed** progression. Indeed take H to contain the prime support of the initial modulus, all leading coefficients and pairwise determinants including the form p. At each small prime lift a compatible unit to avoid the finitely many exact roots and fix a finite precision retaining those valuations. At larger primes the four roots are distinct nonzero. We then have `A₆=O(1)` at the pin: these forms are `4x₀w, d x₀, 4x₀y, 4N`, and `u₀p+w=c₀y`. Each form has bounded Ω since it is `O(X)` and its remaining factors exceed `X^δ`.
+
+**Sieve details.** Put `Z=log X`. The population just specified is `≫X/Z⁵`. We will also use this elementary upper bound: in a variable on an interval of length at most L, `2≤L≪X`, take r hard and j soft linear forms with nonzero slopes and distinct rational roots, coefficients `O(X^C)` and `r+j` bounded. Sieve at primes between a large constant and `L^δ`, avoiding the r roots and charging a factor `1/√2` for a prime hitting a soft root. One may ignore primes dividing any specified nonzero integer of size `O(X^C)`, including the slopes and determinants. Then the weighted count is
+
+    ≪ (log Z)^O(1) L / log(2L)^(r+αj),      α=1−1/√2.                    (29)
+
+We may shorten the prime cutoff to `L^δ′` for any smaller fixed positive δ′. The bound extends trivially to `1≤L≤2`.
+
+Here are details of both estimates (cf. the block argument of `notes/z116/REMDESC.md` §22.2). For (29) at each usable prime independently activate each soft root for exclusion with probability α; the average of the resulting survivors is the weight. Use primes above a fixed bound so each local deleted density is <1/2. For the lower count on primes in (28) the local density is `4/(q−1)` at prime q, and for (29) it is the number of activated or hard roots divided by q. For cutoff z split these primes into `(z^(2^(−i−1)),z^(2^(−i))]`, `i≥0`. Each block's local densities sum to at most an absolute constant for the lists used here, by Mertens. Use even Bonferroni through `2⌈C₁(1+i)⌉` and the next odd lower bound. In the independent model the gap is at most the corresponding power of this constant divided by the odd factorial, hence at most `2^(−i−4)` times the survival product for large fixed C₁ (the product in the block is bounded below). The product of even polynomials is an upper; subtract the sum replacing one block at a time by its gap for a lower, by telescoping. Thus the main terms are comparable to the independent products, with moduli ≤`z^O(1)` by summing `(1+i)2^(−i)`. Each squarefree modulus a carries bounded coefficients (the odd degree identifies the gap block), and at most `O(1)^ω(a)` classes.
+
+Choose δ sufficiently small that the levels are ≤`L^(1/3)` and ≤`X^(1/3)` respectively, with room for the fixed progression. For (29) the integer errors are `O(L^(1/3+o(1)))`; averaging the main product gives factors `1−(r+αj)/q`. Omitting the indicated primes costs at most `(log Z)^O(1)` by Mertens through `Z²` and the trivial bound for the larger divisors. This proves (29). For the prime lower bound apply BV to the fixed modulus times a: the total error with the indicated class weights is `o(X/Z⁵)` by Cauchy, BV with arbitrarily large fixed log saving, and the trivial discrepancy `O(X/φ(a))`, since `Σ_{a≤X} C₂^ω(a)/φ(a) ≪ Z^O(1)` for fixed C₂ by Euler products. The main survival product is comparable to `Z^(−4)`, on prime mass `≫X/Z`.
+
+### 14.2. The exceptional root analysis
+
+We will show on that population
+
+    Σ_p Σ_E 1/A = o(X/Z⁵).                                                (30)
+
+First remove words with minimum digit `>Z^20`. A credited digit then divides N. For d one of the four digits (in this paragraph only), this means d divides the product of two other digits or one digit times the sum of two others, by the formula for N. Over **all integer** levels in the interval the count is `≪X Z^5/Z^20`: weight by `X/(tuvw)≥1` from (5), sum `1/d` over the indicated divisors by τ divided by `Z^20`, then use `Σ_{n≤2X} τ(n)/n≪Z²` and `Σ_{a,b≤2X} τ(a+b)/(ab)≪Z³` by grouping a+b. This is negligible.
+
+Fix the smallest digit `a≤Z^20` and denote the others in increasing order by `C≤B≤z`, breaking ties arbitrarily. We sum all possibilities, but still excluding the specific pin and its reverse, which are known not to be credited. For `p∈(X,2X)`, `z≫X^(1/4)`, and its available length and size are `O(X/(aBC))` with this last expression comparable to z by (5). By reversal take z=w or u. In
+
+    A ≥ 2√(τ(tw)τ(cd) τ(uv)τ(xy)) ≥ 2 · 2^(ω(twcd uvxy)/2)              (31)
+
+we may thus charge `1/√2` per **distinct** prime across the eight factors `t,w,c,d,u,v,x,y`. Ignore a. Assign each other factor to the last variable it involves, in the order C,B,z. Sieve z first, then B, then C. At each stage ignore primes dividing the product of all earlier factors as well as that stage's exceptional determinants and slopes. This avoids any double charge, and costs only (29)'s allowed losses. The z stage has five hard forms: p, prime of size >X, and (28). Take its cutoff exponent small enough that the enforced roughness covers it. The soft forms depending on z and the values of **−p** at their roots are
+
+| z | soft forms | −p at the roots, respectively | remaining factors before ignoring a |
+|---|---|---|---|
+| w | `w,d,y` | `c, t/v, 1/h` | `t,u,v,c,x` |
+| u | `u,c,x,y` | `4w(t+v)−1, 4tw, t/v, d` | `t,v,w,d` |
+
+These follow by substitution into (4). The five hard values are `0,c₀,t₀/v₀,1/h₀,−1`. Delete a soft form when it hits a hard root, or all but one when several have the same root.
+
+* **At least one z saving always remains.** For u use the value `4tw`, a positive multiple of four distinct from all hard values. For w the three values are strictly decreasing (use `c>t`, `h>v`). Losing all forces `c=c₀, h=h₀, t/v=t₀/v₀`. Then `tu=t₀u₀, vu=v₀u₀`, so `u|u₀` by coprimality. With u=u₀ this is the excluded pin; with u=1 the required last digit would be the pinned w divided by u₀, impossible by construction.
+* **All z savings remain** except at boundedly many C per a or boundedly many B per a,C. Indeed the only possible soft-soft collision in the u row is `t/v=d`. Each collision equation after clearing denominators is of bounded degree in B, hence either costs boundedly many B or is identical in B. In the latter case one must have a constant hard match: `c` when `B=v`, `1/h` when `B=t`, `t/v` when `B=u` in the w row; `d` when `B=t`, `t/v` when `B=w` in the u row. Each fixes C up to boundedly many choices per a, as the quantity depends nontrivially on the remaining digit C. At such exceptional C there is at most one identical loss. Indeed the listed possibilities have different B positions within a row. In particular `4w(t+v)−1` always varies with B.
+* **The B and C savings.** In the w row the B lists for `B=t,u,v` are respectively `(t,c,x),(u,c,x),(v,x)`, each with distinct roots by `x=cv−t=ht−v`. In the u row for `B=t,v,w` they are `(t),(v,d),(w,d)`. The remaining C forms are C itself and possibly one of c,d, again with distinct roots. Thus in the generic case the counts `j_z,j_B,j_C` sum to seven with `j_z+j_B≥5`. Even at exceptional C, outside the bounded B exceptions one retains `j_z+j_B≥4`.
+
+### 14.3. Summing the savings
+
+Apply (29) at z with `L≍X/(aBC)` for tuples capable of lying in the interval. This gives, up to factors `(log Z)^O(1)`,
+
+    X/(aBC) · Z^(−5−α j_z)
+
+multiplied by the retained B and C penalties. We may drop any subsequent restrictions for an upper bound on the nonnegative majorant. For the bounded B exceptions use just `j_z≥1` and `Σ_C Σ_{B exceptional ≥C} 1/(BC)≪Σ 1/C²`. For exceptional C use `1/C≤1` and sum B harmonically in dyadic intervals, gaining `log(2B)^(−α j_B)` on each by (29). Since `j_B≤3` this costs `O(Z^(1−α j_B))` up to log-log losses. Together the savings here are at least `4α−1>0` beyond the five powers.
+
+For all other C,B apply (29) successively on the dyadic intervals for B,C. The B bound was uniform in fixed a,C and retained all C penalties, since a B-stage omitted-prime list only depends on the earlier digits a,C; likewise the C list only depends on a. These two harmonic sums cost `O(Z^(2−α(j_B+j_C)))` up to log-log losses, since also `j_C≤2`. The net saving is `7α−2>0`. Finally `Σ_{a≤Z^20}1/a≪log Z`. All these log-log losses are absorbed, proving (30). More explicitly one may stratify each of the finitely many assignments by the retained z count before enlarging the B and C sums.
+
+Thus on a positive proportion of the sifted primes the credited mass is o(1), by Markov. For either D=A or A₆ and any fixed `θ≥1` this upper bound remains valid. The single pinned word has weight bounded below, proving (22) in the remaining cases. This mechanism is the opposite of §13: the τ products heavily penalize *potential* splittings of the credited words, without establishing that those splittings ever gave a competing label. ∎
+
+## 15. What remains, and second-pass checks
+
+**A repair still open (Assessment).** Try (19) with denominator `B₆`, not A₆. Compute it by counting only compatible splits, *including g in (21)*, that reconstruct integral positive digits. Each signed summand has modulus at most `1/B₆`. Thus the whole resonant union of §13 contributes at most two in absolute mass, one per ratio position, and F's block costs at most one. Conversely the seven-factor suppression in §14 no longer follows from a supply of divisors. There is also a way to remove *all* multiplicity from simultaneous rescalings, make the six fibres nearly disjoint at each word and give the weight an exact random-packing interpretation.
+
+**Projective lemma (PROVED, W (29), `MINWIND` §2).** At fixed p collapse words with the same six keys to a cell. In this paragraph denote the first four keys by `(a,b,c,d)=(tw,uv,tu,vw)` (not the shifted factors), and the last two by `s=T/V, r=W/U` in lowest terms. Then
+
+    ab=cd,     N=4ab−c−d−a,       s=c/b=a/d,    r=d/b=a/c.
+
+Write `G=gcd(a,b,c,d)`. The cell consists exactly of
+
+    (gT, (G/g)U, gV, (G/g)W),       g | G.
+
+Indeed the reduced ratios require the two independent common multipliers, whose product is G by primitivity. Every splitting preserves the level. In particular every key and both multiplicity denominators Bᵢ are constant across all those splittings.
+
+1. The maximum M in this cell occurs at one of `g=1,G`. In W (29) reversed, `x=g X₀` for constant `X₀>0` and `1−R_x` is a positive constant times `(gT−1)(gV−1)/(g X₀+1)²`. Each of the two ratios with one linear numerator increases in g. Similarly `1−R_y` increases with `G/g`. Also, **some** word in the cell pays by the elementary digit test iff one of `T,V,W,U` divides N: necessity by divisibility and sufficiency at one of the same two endpoints. Thus one paid reduced ratio pays *every* incident cell, whether or not its current splitting passes.
+2. Any two distinct key positions determine the cell, except that `(a,b)` can leave the reversal. Indeed `(a,b)` fixes the sum and product of c,d. Given c,d recover a then b. Given a,c solve linearly for d, coefficient `4c−1`; given b,c solve for d with coefficient `4c−1−c/b>0`; likewise after swapping c,d. One ratio and a product determine one of these unambiguous product pairs. Two ratios give `N=4sr b²−(s+r+sr)b`, with only one positive root. Hence if `q_i` counts cells sharing key i in position i with the given cell, the number L sharing **at least one** key, self included, is exactly
+
+       L = Σ_i q_i − 5 − [c≠d].
+
+   The only other repeated neighbour is the distinct reversal when `c≠d`.
+
+**A precise alternative to (19) (open).** Give each cell score F equal to 1 if the elementary test pays there, and otherwise its endpoint maximum M. Test
+
+    Σ_cells F²(2F−1)/L > 0.                                               (32)
+
+Strict positivity suffices for ES. The sum is the expected total signed score of a six-key packing: draw independent continuous uniform marks on cells, keeping a cell when it is first among all L neighbours. Its chance is exactly `1/L` and kept cells cannot share a key in the same position. In particular (32) enforces the same one-per-shift cap, including (20), without charging possible but unrealized splits. This is a reason for the correction, **not** a sign proof. It still needs a lower bound for successful cells relative to losses from genuinely different fibres. No bounded-step pairing was found. Neither a score above threshold at every prescribed prime nor ES follows here.
+
+**EVIDENCE (same script/log and replay as §12; exact integer and Fraction arithmetic).** No broad second census. Use a stress panel of 42 primes:
+
+* The five largest listed `top` scores per class in `data/z52b/pass2/NC0/leastfam_*.json`, as selection proxies only; six more from the family `(5,11,4,w)`, one per class minimizing A on the first forty prime levels `3484w−219` with `w>10500, 11∤w` (the illustrative pin trials need not avoid E); and six controls in the log, including the gap record `119945383009` from `data/z80/gap/records.txt`.
+* The r=0 variant of (19) was negative on six. At `278893729≡289 (840)` it lies in `(−0.014517,−0.014516)`; (19) itself lies in `(0.011551,0.011552)` there. The maximum negative/positive mass ratio for (19) was `<0.091` there. No negative on this panel for (19), its B₄ or B₆ replacements or (32). Thus the sign changes proved for the first two are **asymptotic**, not inferred from seeing a reversal at moderate size. Check the projective cell formula, both endpoint rules and L against explicit sets for all panel words.
+* Factor consecutive `(p−1)/4+tu` in blocks, use `x|((p−1)/4+tu)`, `t=−x mod (4tu−1)` with `1≤t≤tu`, and include reversals. Compute both scores by W (29). On the top-ranked level per class and the three controls below a million, compare full word sets to §12's t,u,w loop and compare every score maximum and A to the Euclidean method and a separate divisor computation. The first-pass `weighted` also checks the two controls below `10⁵`. Trial primality and the alternate loops are in the same script, not independent review.
+* A finite instance of (20),(24) at prime `326802093697921`: `T=17,V=11, λ=307, R=5237·6733`. All four subsets have `M<1/3`, none of the four digits divides N, and the six distinct-key counts within this block are `4,4,4,4,1,4`. This checks the algebra, not the full sum at that prime; it does not impose all auxiliary conditions of (23).
