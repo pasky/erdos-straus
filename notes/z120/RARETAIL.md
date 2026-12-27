@@ -146,3 +146,52 @@ In particular `b(1−η)=1/32`. Choose ξ,ε sufficiently small that `b(1−η�
     O((1+p^{2η+ε−b(1−η−ξ)}) log²p) = o(p^η).
 
 Markov and (6)–(7) now give (3), with the smaller-η version by the same argument. In the score `y∼p/4`; the additive corrections of bounded size in `E/(4y)` are negligible, as is `j/y`. ∎
+
+## 4. An exit at the **same test** without exact H
+
+**Theorem B (PROVED relative to W §§5,7,18 and the finite integer check below).** For `p≡1 (24)` prime (includes all hard classes), `1≤y<p`, keep x, j and the score of §1. Then
+
+    χ(y)=−1,      j>0,      R≥57/121                ⇒           ES(p).          (9)
+
+In fact the core of W §18 is necessarily three positive digits and `H_p(y)=−1`. The constant `57/121` is the sharp supremum of R over longer cores under the first two conditions, even with p restricted to `1 mod 840`. Thus the polynomially small score in §3 lacks just a **size** condition in (9), not also an exact lattice equality. A sign-free use of the positive tail without a gap argument would not have justified this change. No assertion about extracting by other means from longer cores.
+
+### 4.1. Core calculation
+
+Set `H=H_p(y)`, so `H≡3 mod 4` by W §5. In the normalized matrix Z of W §18 we now have `α=H−j, β=H, Ω=2H−1`, by W §7. Strip the outer B powers as there. Write the core exponents as `−z₁,…,−z_n` with signs `σ_l=sgn z_l`. Then n is odd, the core lower left is `2y`, and the same multiplication and sign rule as in W (28) give
+
+    H=(1−∑σ_l)/2,     j=H+∑_{odd l} z_l,     ν=H+∑_{even l} z_l,
+    E=4yν−tr(core).                                                    (10)
+
+Here ν is a local scalar, **not** the winding. Indeed the outer B exponents sum to ν. The absolute trace is `<4y` by strict growth of the absolute continuants. As in W, with `|z_l|=1+t_l`, t nonnegative, the polynomial y has nonnegative coefficients. For a product of b distinct excesses its coefficient in `2y` is `2^b` times the product of the complementary absolute continuants at unit magnitudes; this follows by diagonal expansion of the tridiagonal determinant. The absolute unit continuant of h letters is at least
+
+    h+1 + 2∑ d(h−d),
+
+the sum over switches after position d inside that string, by the first-difference argument in W §18.
+
+The n=1 case is impossible by H mod 4. For n=3 all signs are positive, with `H=−1`. Write the digits as `u,v,w`. The identity and extraction of W (29) apply unchanged. When `u,w≥2`, `R<(u+w−1)/(uw)`; both ≥4 would give `R<7/16`. Thus one endpoint is 1, 2 or 3. For an endpoint 3, write `p=16tuvw−4(tu+tw+vw)+1`. Since `3|tu+w(t+v)`, either `w=3` and `w|tu`, or `u=3` and `u|w(t+v)`. For 2 use the same test modulo 2 by `p≡1 (8)`. An endpoint 1 is automatic. This gives precisely the two sufficient divisibilities of W §18; their decoding proof does not need `R≥1/2` once one divisibility holds.
+
+### 4.2. Excluding longer cores
+
+If `j>0, R≥57/121`, the strict trace bound implies
+
+    y < C(8ν+12)j,        C=121/114.                                 (11)
+
+In particular the two factors on the right are positive. Dropping the excesses at **negative** positions on that right side only increases it. Write `j₀=(1+∑(-1)^{l−1}σ_l)/2`, the unit value; `ν₀=1−j₀`. The right-side polynomial after dropping has constant `C j₀(20−8j₀)≤12C`. At positive positions it has linear coefficients `C(20−8j₀)` for odd l and `8C j₀` for even l, and mixed coefficients `8C` between opposite parities. The corresponding left mixed coefficients between **any** two positions are at least `2(n−1)` by (10)'s continuant rule. The linear coefficient at l is at least `l(n−l+1)`.
+
+For `n≥13` a switch gives constant ≥`(3n−1)/2`. If there are b switches strictly internal to the two subwords on either side of l, the linear coefficient is at least `l(n−l+1)+2(n−2)b`: a switch in a subword of length h adds at least `2(h−1)(n−h)`. The absolute alternating sum over the two subwords is ≤`b+2`. For `σ_l=1`, therefore, the right linear coefficient is at most `C(20+4b)` on odd l and `C(8+4b)` on even l. This suffices at interior positions (`2(n−1)≥24`) and at either end for `b≥1`. At an end with `b=0` the other subword is constant of even length, `j₀=1`, so `12C<13` suffices. With no switches at all, all negatives give `j≤0`; all positives have `n≡3 mod 8`, `j₀=1`, `y₀=(n+1)/2`. The only possible constant deficit in this range is `n=19`, more than compensated by any one positive excess (linear surplus `≥19−12C`). An all-unit positive string with `n≡3 mod 8` and positive lower left has `p≡−n mod 4y`, `y=(n+1)/2` by multiplication, impossible modulo 8. This handles `n≥13`.
+
+**Short check.** `core_checks()` in `scripts/z120_raretail.py` enumerates exactly `6,28,120,496` sign patterns with `H≡3 mod 4` at `n=5,7,9,11` respectively. At `n=7,9,11` it tests the constant and linear comparisons above (mixed ones already automatic), using exact complementary continuants. The only exceptions are `(+−−−−−−)` and its reverse at 7, and all positives at 11. For those two length-seven patterns and the five length-five patterns with one negative, interpolate
+
+    57(y+1)²−121 j(E+2y−j)
+
+on `{0,1,2}` in each excess, i.e. at most `3⁷` values per pattern. The degree is at most two in each by multiaffinity and disjoint parity supports in (10). All constant coefficients are positive and all coefficients nonnegative: minima `2672,2672` at seven and `0,7520,4000,7520,0` at five in order of negative position. The sixth length-five pattern has `j≤0`.
+
+At eleven all positive, the constant deficit in (11) is `12C−6<7` and each endpoint linear deficit is `12C−11<2`. An interior excess contributes a linear surplus at least `20−12C>7`; coexistence with any endpoint excess is more than paid for by mixed surpluses `≥20−8C>11`. Two endpoint excesses alone also compensate all deficits since their mixed coefficient is ≥20. With just one endpoint excess `t≥1` the exact score is `(t+1)(33+41t)/(7+11t)²`, below the cutoff by `1936t²−176t−1200>0` after clearing denominators. The all-unit case was excluded modulo 8. This proves (9). ∎
+
+**Sharpness (PROVED relative also to Dirichlet).** Use digits `(T,1,1,1,−1)` with `T≡3 mod 210`. Then `y=11T−4`, the top left of the core is `−11`, `j=T−1`, `H=−1`, and
+
+    R = (T−1)(57T−9)/(11T−3)² → 57/121.
+
+Indeed `p≡−11 mod 4y` allows that first column by prepending the required B power; the lift is unique up to a right B power. The congruence is compatible with `p≡1 mod 840` since `(y,210)=1`, and `(11,y)=1`. Take arbitrarily large such primes for each T. These off-peak labels cannot be W §18's `(1,y)` solutions by the equivalence there. This is sharpness for **core selection**, not a negative result on another pair.
+
+**Checks (EVIDENCE for the controls, one engine).** Run `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z120_raretail.py`. In addition to the proof checks, direct floor sums on all unit labels give `(passes,peaks)` at threshold (9) of `(5,4)` at 241, `(7,5)` at 409, `(11,9)` at 577, `(4,3)` at 193, `(3,3)` at 3361. No negative labels at 9,25,49,121,625; `(0,0)` at 105 and `(2,2)` at 4545 (no prime theorem invoked there). The script uses no arrays larger than `O(n)` at level n in the controls, and `3⁷` interpolation cells at most for the proof.
