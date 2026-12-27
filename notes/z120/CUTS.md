@@ -3,11 +3,11 @@
 ## 0. Result
 
 Result: A sharp gap and shrinking-band exponent near half obstruct retention of an outer product on FLOW survivors, but a two-frame fan move releases it and pays both types almost always; for any fixed one-input arithmetic tree there are pairs of eight-run inputs that beat it.
-Label: PROVED (relative to `notes/z116/WINDSEMI.md` §§1–3,6–8, ET and `NEAR_SQUARE.md` §1; §§4–7 also Hilbert irreducibility, Chebotarev, Dirichlet, Bombieri–Vinogradov; §§8–10 also EISEN, MINWIND, PNT, Burgess–Vinogradov and stated winding inputs; §§11–14 also FLOW at `b880ef9ed`, Montgomery density, Siegel–Walfisz, smoothed explicit formula and inherited lower tails as specified); EVIDENCE (examples). No external priority claim.
-Scope: §§11–13 count primes with **any one** ES denominator near a **fixed** rational slope; §14 gives actual integral fan cuts under specified arithmetic conditions, not their supply at every p. No ES proof.
+Label: PROVED (relative to `notes/z116/WINDSEMI.md` §§1–3,6–8, ET and `NEAR_SQUARE.md` §1; §§4–7 also Hilbert irreducibility, Chebotarev, Dirichlet, Bombieri–Vinogradov; §§8–10 also EISEN, MINWIND, PNT, Burgess–Vinogradov and stated winding inputs; §§11–14 also FLOW at `b880ef9ed`, Montgomery density, Siegel–Walfisz, smoothed explicit formula and inherited lower tails as specified; §§16–17 also `Z60_LOPEZ.md` Lemma 7, Siegel–Walfisz, BT, §7 here and its inputs); EVIDENCE (examples). No external priority claim.
+Scope: §§11–13 count primes with **any one** ES denominator near a **fixed** rational slope; §14 gives actual integral fan cuts under specified arithmetic conditions, not their supply at every p. §16.3 separates radii at one denominator, not globally; §17 concerns a prescribed tree with one supplied input. No ES proof.
 Review: none
-Triage: HEADLINE candidate (§§11–13; cross-review owed); BARRIER-SCOPED (§§4–7,10–11); METHOD-CX (§1)
-STATUS delta: proposed §1D if promoted: Among primes p≡1 (4), for any fixed rational α>1/4, outside finitely many explicit ET parameter rays, |x−αp|≤H for any denominator of any triple requires p=O_α(H²), and occurs at most at H^{1+o(1)} primes; dyadic exponent 1−ξ attained up to subpower factors in power bands 0<ξ<1/8 even on 1 mod any fixed M. At α=1/2 no exceptions; (23/22)(|2x−p|+1)²≥p+1 on 𝔐, constant attained.
+Triage: HEADLINE candidate (§§11–13; cross-review owed); BARRIER-SCOPED (§§4–7,10–11,17); METHOD-CX (§§1,16.3)
+STATUS delta: proposed §1D if promoted: Among primes p≡1 (4), for any fixed rational α>1/4, outside finitely many explicit ET parameter rays, |x−αp|≤H for any denominator of any triple requires p=O_α(H²), and occurs at most at H^{1+o(1)} primes; dyadic exponent 1−ξ attained up to subpower factors in power bands 0<ξ<1/6 even on 1 mod any fixed M. At α=1/2 no exceptions; (23/22)(|2x−p|+1)²≥p+1 on 𝔐, constant attained.
 
 | Screen | Outcome |
 |---|---|
@@ -16,7 +16,7 @@ STATUS delta: proposed §1D if promoted: Among primes p≡1 (4), for any fixed r
 | F3 4545 | No inference from mere odd winding to one turn, or from I to II at composites. The excluded valuations and prime character in §§4–6 use primality. |
 | F4 branch tests | §3 switches to I at two of the fourteen (★) zeros. 3361 does not meet the two-input test. §14's j=1 fails at 2521; j=2 pays there. |
 
-**Guide.** Start with §2 for the cut, §§11–13 for the rational-ray theorems (independent of the word arguments), §14 for the positive fan transformation. §§3–7 separate one supplied input from two; §§8–10 distinguish a large supply at a prescribed prime from a useful supply. `EISEN` = `notes/z114/EISEN.md`, `MINWIND` = `notes/z115/MINWIND.md`; the prime ET normalization is as in `CONDITIONAL_ES.md` §1 (c,D ordered as in `WINDSEMI` (2)). Throughout p denotes a prime `1 mod 4` unless explicitly stated otherwise.
+**Guide.** Start with §2 for the cut, §§11–13 for the rational-ray theorems (independent of the word arguments), §14 for the positive fan transformation. §§3–7 separate one supplied input from two; §§8–10 distinguish a large supply at a prescribed prime from a useful supply. §§16–17 give a U₇ involution link, but also witnesses of U₇ and radius two isolated from every other ES triple under prescribed bounded arithmetic. `EISEN` = `notes/z114/EISEN.md`, `MINWIND` = `notes/z115/MINWIND.md`; the prime ET normalization is as in `CONDITIONAL_ES.md` §1 (c,D ordered as in `WINDSEMI` (2)). Throughout p denotes a prime `1 mod 4` unless explicitly stated otherwise.
 
 ## 1. Resolving four crossing cuts
 
@@ -361,13 +361,13 @@ Equality: `D=22,t=1,c=85,e=23` give `a=977,b=978`, `p=506·85²−1=3655849` pri
 
 ## 13. Sharp exponent in shrinking neighborhoods, unconditionally through FLOW's range
 
-**Theorem (PROVED rel. the classical prime inputs below).** Fix a rational `α>1/4`, a positive integer M, real constants `0<c₁<c₂`, an exponent `0<ξ<1/8`, and **one** sign σ in `{−1,+1}`. For all sufficiently large N the number of primes `N<p≤2N`, `p≡1 (lcm(M,4))`, having **some** ES triple outside the affine-parameter families of §11.1 with **some denominator** x satisfying
+**Theorem (PROVED rel. the classical prime inputs below).** Fix a rational `α>1/4`, a positive integer M, real constants `0<c₁<c₂`, an exponent `0<ξ<1/6`, and **one** sign σ in `{−1,+1}`. For all sufficiently large N the number of primes `N<p≤2N`, `p≡1 (lcm(M,4))`, having **some** ES triple outside the affine-parameter families of §11.1 with **some denominator** x satisfying
 
     c₁ p^(1−ξ) < σ(x−αp) < c₂ p^(1−ξ)                               (12)
 
 is `≥ const · N^(1−ξ)/log N` and `≤ N^{1−ξ+o(1)}`. Constants, onsets and the o-term may depend on all fixed parameters. Thus the **power exponent** is sharp on either side separately. There is no matching log factor claimed, no uniformity as α varies, and no assertion about both sides at the same prime. Relative to Dirichlet GRH (`STATUS.md` §1B, unrefereed) the same holds for `0<ξ<1/4`. On the lower side of half these examples have a legitimate **I** output in the seam shape `r=x,i=1` (use V=a below). Taking `c₂<1/2` gives the size restriction in (10), not a realization of such a seam by FLOW survivors.
 
-The upper bound follows from §11.1. For the lower bound enlarge M by `4uv` and `M_α` there, using lcm. Put `E=N^ξ`. Use I with `c=1` and
+The upper bound follows from §11.1 at `H=c₂(2N)^(1−ξ)`. For the lower bound enlarge M by `4uv` and `M_α` there, using lcm. Thus the primes we construct avoid **all** the listed families. Put `E=N^ξ`. Use I with `c=1` and
 
     (a,b)=(um−1,vm)  if σ=−1,   (um,vm−1)  if σ=+1,
     e=(u+v)m−1,      Q_m=4ab,    p≡−1/e (Q_m),    D=(pe+1)/Q_m,
@@ -378,17 +378,17 @@ where m runs through multiples of M in a fixed positive-length interval `[γ₁E
 
     Σ_{p≡−1/e (Q_m)} (log p) g(p/N) = (I+o(1)) N / φ(Q_m).
 
-Under Dirichlet GRH the usual individual AP bound `O(√N log²N)` suffices in the extended range since `Q_m≍E²`. Unconditionally use the ordinary smoothed explicit formula, Siegel–Walfisz, and Montgomery's density bound in the form used in `notes/z79/WILD_ES.md` §§8,9.3 (Montgomery, LNM 227, Thm 12.2 as cited there): over primitive Dirichlet characters of conductors ≤R, zeros with `β≥1−w, |γ|≤T` number `≪(R²T)^{3w} log⁹(2RT)` for `0≤w≤1/2`.
+Under Dirichlet GRH the usual individual AP bound `O(√N log²N)` suffices in the extended range since `Q_m≍E²`. Unconditionally use the ordinary smoothed explicit formula, Siegel–Walfisz, and Montgomery's density bound in the full Ingham form (Montgomery–Vaughan, archived draft `sources/omega9/montgomery-mnt3.pdf`, Theorem 28.6 (28.30), not the weakened exponent in `notes/z79/WILD_ES.md` §9.3): over primitive Dirichlet characters of conductors ≤R, zeros with `β≥1−w, |γ|≤T` number `≪(R²T)^{3w/(1+w)} log⁶(2RT)` for `0≤w≤1/2`.
 
 Choose `η>0` small and `ν<1/2` with
 
-    2ξ+η<ν,       6ξ+3η<1,       (12ξ+3η−1)ν<ξ.
+    2ξ+η<ν,       6ξ+3η<1,       max_{0≤w≤ν} [(12ξ+3η)w/(1+w)−w] < ξ.
 
-This is possible by taking ν just above `2ξ`, since `ξ<1/8`. Let `T=N^η`. Multiply the claim's prime sum by `φ(Q_m)` and expand by characters. The principal character gives `IN+o(N)`. For the others one counts a primitive inducer of conductor r once per `r|Q_m`, with no change at primes in the bump (`p>Q_m`). Conductors `≤log^{60} N` together cost `o(N)` per m by Siegel–Walfisz. By rapid decay of the Mellin transform the zero tail above T costs `O_A(N Q_m T^{1−A} log N)=o(N)` per m for sufficiently large A. The zeros below this height with `β≤1−ν` cost `O(N^{1−ν}Q_m T log N)=o(N)` by ordinary zero counting, and prime powers and explicit-formula lower-order terms cost `O(Q_m√N log² N)`.
+This is possible by continuity at `η=0,ν=2ξ`. Indeed `w(1+w)−ξ(11w−1)>0` for `0≤w≤2ξ<1/3`: when `11w>1` bound below by `(1−3w)(1−2w)/6`, and otherwise it is immediate. Let `T=N^η`. Multiply the claim's prime sum by `φ(Q_m)` and expand by characters. The principal character gives `IN+o(N)`. For the others one counts a primitive inducer of conductor r once per `r|Q_m`, with no change at primes in the bump (`p>Q_m`). Conductors `≤log^{60} N` together cost `o(N)` per m by Siegel–Walfisz. By rapid decay of the Mellin transform the zero tail above T costs `O_A(N Q_m T^{1−A} log N)=o(N)` per m for sufficiently large A. The zeros below this height with `β≤1−ν` cost `O(N^{1−ν}Q_m T log N)=o(N)` by ordinary zero counting, and prime powers and explicit-formula lower-order terms cost `O(Q_m√N log² N)`.
 
 In a dyadic conductor block `R<r≤2R` above `log^{60} N`, each r is used `≪R^{o(1)}(1+E/R)` times: remove the fixed factor `4u` or `4v` from `Q_m` and count roots of `m(Bm−1)` with B fixed, at most two per prime power by coprimality. Thus the average over m of the remaining absolute zero contribution from this block, divided by N, is
 
-    ≪ (1/R+1/E) R^{o(1)} (log N)^10 max_{0≤w≤ν} (R⁶ T³/N)^w.
+    ≪ (1/R+1/E) R^{o(1)} (log N)^10 max_{0≤w≤ν} (R⁶ T³)^{w/(1+w)} N^(−w).
 
 Indeed partially sum `N^{−w}` against the stated density bound. For `R≤E` the maximum is one and the lower cutoff absorbs the logs. For `E<R≪E²` the last strict inequality on ν gives a power saving. The dyadic sum is o(1), proving the claim by Markov. This averaging is used **only for the lower-count family**, not to infer existence at a prescribed prime.
 
@@ -433,7 +433,7 @@ Both implications preserve the type. Indeed for I take `a≤b`, `j=c, r=Da, V=a`
 
 Direct multiplication gives `g=diag(p,1) f diag(p,1)⁻¹`; its winding is m by `EISEN` (6). In the combined rational nullword `n=2m,L=2m−1`, so `h₀=1`. At hard primes even radius `m−1` already covers every ET triple up to orientation. In II use `a≤√((p+1)/3)`; in I the smaller `Dac≤(p−1)/2`, and `D≥3` by the Jacobi constraint (`p≡1 (8)`), so `c≤(p−1)/6`. This full-radius statement is an equivalence, not a way to force a winning cut. The displayed winding is even at hard primes; to require an odd input, multiply on the left by any odd cone return from `EISEN` §8. The terminal runs used here are unaffected.
 
-**At the small radius.** Relative to the two-engine Type A census in `B1_LINE.md` §2 and `notes/z75/DISPROOF_PUSH2.md` §3 (see `STATUS.md` §1F), `j≤2` suffices at every prime `p≡1 (4)` from 13 through `2·10¹¹` in this donor, or in any donor with radius at least two. This is a deduction from an old restricted census plus three explicit rescues, not a new verification range. Indeed Type A is II with `min(a,b)=1`. At the three misses take `(j,r,V,type)=(1,50,5,I)` at 193, `(1,16637,131,I)` at 66529, `(2,318,159,II)` at 2521. The last gives `(636,70588,5611746)`. At 2521 exhaustive `j=1` fails even if the full rectangle of r's is available. The height range of r is not bounded independently of p.
+**At the small radius.** Relative to the reported Type A census in `B1_LINE.md` §2 and `notes/z75/DISPROOF_PUSH2.md` §3 (see `STATUS.md` §1F; two engines explicit in the latter extension), `j≤2` suffices at every prime `p≡1 (4)` from 13 through `2·10¹¹` in this donor, or in any donor with radius at least two. This is a deduction from an old restricted census plus three explicit rescues, not a new verification range. Indeed Type A is II with `min(a,b)=1`. At the three misses take `(j,r,V,type)=(1,50,5,I)` at 193, `(1,16637,131,I)` at 66529, `(2,318,159,II)` at 2521. The last gives `(636,70588,5611746)`. At 2521 exhaustive `j=1` fails even if the full rectangle of r's is available. The height range of r is not bounded independently of p.
 
 **FLOW survivors.** At any return surviving (16) for sufficiently large p, orient the large end of (10) as the **terminal f** run by reflection and tape exchange. The proof at `b880ef9ed` §9.2 forces at least `J₀−O(1)` terminal consecutive unit exponents on g (here `J₀=⌊p^ξ⌋` is FLOW's integer). Even in the all-unit case the divisibility there makes that list long enough. Thus in the combined rational nullword we have the stated block with `n` from (10) and `L≥J₀/2−O(1)`. Since `R₀≤h₀≤p/J₀`, at least radius `⌊J₀/4⌋` is available. The old seam is retained only as part of a transformed **block**, not as a denominator.
 
@@ -464,6 +464,118 @@ Indeed `K B K=−A B`, `H B^(1/p) H=−B^(1/p) A^p`, and each frame negates A po
     ulimit -v 900000
     timeout 60 uv run --offline --no-project python -B scripts/z120_cuts.py
 
-One lane engine, exact integer and Fraction checks (EVIDENCE). At `p=12K−11`, `K≡1 (22)`, `1≤K<200000`, trial-prime p having a split from §3: 865 words, 154 primes missing the window and 479 hitting it. At each hit both six-run splices preserving the seam are verified; the comparison tests all divisor residues of x. The 14 (★) controls have two (1) successes at shift 11, 23929 and 83449, both I; there is no such pair at 3361. The script also checks five values of t in (2), the §12 equality, examples of §13 on both sides, the two frame products in §14 including the full complement, the 2521 miss and the global toggle. It does not certify density statements or repeat the inherited Type A census.
+One lane engine, exact integer and Fraction checks (EVIDENCE), including the §§16.2,16.4 prime examples and their fan cuts. At `p=12K−11`, `K≡1 (22)`, `1≤K<200000`, trial-prime p having a split from §3: 865 words, 154 primes missing the window and 479 hitting it. At each hit both six-run splices preserving the seam are verified; the comparison tests all divisor residues of x. The 14 (★) controls have two (1) successes at shift 11, 23929 and 83449, both I; there is no such pair at 3361. The script also checks five values of t in (2), the §12 equality, examples of §13 on both sides, the two frame products in §14 including the full complement, the 2521 miss and the global toggle. It does not certify density statements or repeat the inherited Type A census.
 
 **Next lead (Assessment).** The affordable fan radius is a real two-type escape from the failed half-product in (10). For instance, for `p≡1 (8)` a radius-two search only needs `j=1,2`; in the extra `j=2` case and V odd the test is `8r−p | V+2` (II) or `8r−p | pV+2` (I), with `V|r`. Even V reduces to a `j=1` arithmetic test after replacing `(r,V)` by `(2r,V/2)` when keeping the product x. Bounds on r must still be checked in a specific donor. The live problem is not finding enough ambient winding: find a single accessible lift through the fan with one of these divisibilities (or allow growing j within the radius), **without** importing an ET hit. The ordinary estimates and the new pointwise supplies here do not force that at every prime.
+
+## 16. Follow-up: an actual U₇ → radius-two transfer at a smaller modulus
+
+Here p is prime `1 mod 8`. At a modulus `F≡7 (8)` distinguish the **outer modulus** F from the **additive window** `S=4x−p`. They are usually different. In `Z60_LOPEZ.md` Lemma 7, U₇ at F means `R=(−p mod F)` in `[1,F−1]` divides `F+1`. Equivalently `p=XYZ−X−Z`, `F=XY−1`, on taking `X=R,Y=(F+1)/R,Z=(p+R)/F`. See also `Z68_U7F.md` Lemma 1.
+
+### 16.1. The dyadic mismatch
+
+The Type II outer-modulus test at `F=4Dac−1` is `p≡−4Da² (F)` with `acD=(F+1)/4`. This follows by solving for `b=(pc+a)/F`; no primitivity needed for sufficiency. At `a=1,2` together the targets are precisely `4d mod F` for `d|(F+1)/2`. Indeed `a=1` gives `d|(F+1)/4`, and `a=2` gives `d=4D` with `D|(F+1)/8`, providing the missing top 2-adic layer. Call this set of least positive residues T. Its exact difference from the U₇ targets, for `F+1=2^k h` with h odd, is
+
+* U₇ only: `d,2d` for `1<d|h`;
+* T only: `2(F+1)/d` for `1<d|h`.
+
+In fact the two unreduced values `F+1, 2(F+1)` in `4d` give the shared residues 1 and 2. For instance the §14.2 rescue at 2521 uses `F=111,R=32=2(F+1)/7`, outside U₇ there, not the known U₇ modulus 87 (`notes/z81/S_U7_FORCE.md` §3). This accounts only for II read at F, not I or II read at other moduli. In particular every U₇ word not already paying the small radius by this test or its reversal may be assumed to be
+
+    (X,Y,Z)=(2u,4D,w),      u,w odd,   u,w>1,
+    p=8Duw−2u−w,          S=2u+w≡7 (8),       x=2Duw.                 (14)
+
+Indeed if either endpoint is divisible by four we have Type A; otherwise use `8|XYZ` and reverse to place the even endpoint first. Then `4|Y` and an endpoint 1 or 2 is already small by the (★) tuple `(X,Z,1,Y/4)`. In (14) the associated (★) tuple is `(2u,w,1,D)`. The reduction to this shape is old; the transfer below does not assume that small radius follows from it.
+
+### 16.2. The same denominator and same multiplier
+
+**Proposition.** Keep x and D from (14), now trying the odd V in §15 with `r=x/2`, `r=D V`. There is a II transfer iff `u²≡1 (S)`, and an I transfer iff `D w⁴≡−1 (S)`. In the II case the new outer modulus is **strictly smaller** than `F=8Du−1`, is T-only at p, and the I transfer also works iff `p≡1 (S)`. We use the explicit donor of §14.2 or any donor of radius at least two: `S<4Duw` gives `p/4<x<p/2`.
+
+Indeed `V=uw≡−2u² (S)` and `pV+2≡2(D w⁴+1) (S)`. Thus in the II case
+
+    c=(V+2)/S=u−2(u²−1)/S,   q=8Dc−1,   p=qS−16D.
+
+Here c is odd, positive and strictly below u. It cannot be one since `uw+2=2u+w` would force `(u−1)(w−2)=0`. Hence `16D<q` and `16D∤q+1` although `16D|2(q+1)`. This is a genuine change of arithmetic level, not a U₇ test at q. The two cuts coexist precisely when `−2p+2≡0 (S)`. Both give full positive triples by §2: their tuples are `(2,V,c,D)` for II and `(V,(pV+2)/S,2,D)` for I. In particular the sufficient condition for the two different exits uses an actual nontrivial square root of one at the **sum**, not a quadratic-character test at F. If S is a prime power this particular II link cannot help: `1<u<S/2`.
+
+**Many simultaneous links.** Fix arbitrary positive integers M,J,L. On some reduced progression inside `1 mod lcm(M,8)`, every sufficiently large prime has at one and the same x **at least J** different links (14), each paying both new branches by the proposition. Yet any `j=1` payment at x must split each D nontrivially: for every such link and every decomposition of its test divisor as `d z` with `d|D, z|2uw`, both d and `D/d` must exceed L. This does not exclude other denominators.
+
+To construct them let A be a product of distinct odd primes ℓ outside M with `2^{ω(A)}−1≥J` and `2Σ_{ℓ|A}1/ℓ<1/(16L)`. Choose S=AB arbitrarily large, B divisible by the odd part of M, `S≡−1 mod 2^k` for `k=max(3,v₂(M))`, and `B≡−(A/ℓ)⁻¹ (ℓ)` at those primes. These are compatible by CRT. For every nonempty subset of the primes take
+
+    u=1+2Σ S/ℓ,       w=S−2u,       V=uw,
+
+summing just over that subset. Then u is −1 at those primes and 1 at the remaining factors of S including B, so the roots are distinct, odd and satisfy `S−1>8u L` for large S. All V are units at S, and distinct since `u(S−2u)=u′(S−2u′)` for distinct arguments would require S even. Impose `8r≡1 (S)` and r divisible by `2^k` times the product of all V. Then `p=8r−S` runs through a reduced progression as claimed: it is 1 modulo S and the required power of two, and a unit at every prime of the product. Apply Dirichlet, or just check the construction at any sufficiently large prime in that progression. Each `D=r/V` now works, with distinct II ratios and distinct I p-multiple denominators.
+
+For the splitting assertion the `j=1` test at x for either type requires `d z≡−1 (S)` since `p≡1 (S)`; any divisor of x splits as stated. Write `h=2uw/z`, so `h≡4d (S)`. If `d≤L`, then `dz≥S−1` implies `h≤2uw d/(S−1)<S`, giving `h=4d` contrary to `4∤2uw`. If `d′=D/d≤L`, `16D≡−1 (S)` gives `z≡16d′ (S)`, impossible at `z≤S`. Thus `h<2u`, but `4d′h≡−1 (S)` is now too small. This proves the assertion. As a finite example, `p=16559929≡169 (840)`, `u=43,w=145,D=332,S=231` has both transfers and **no** `j=1` at `x=4140040` even on splitting D (exact replay).
+
+### 16.3. Infinitely many genuine same-window gains
+
+**Theorem (PROVED rel. Siegel–Walfisz, Brun–Titchmarsh and PNT in a fixed progression).** Fix M and ε>0. For `≫_{M,ε} N/(log N)^{3+ε}` primes `N<p≤2N`, `p≡1 mod lcm(M,8)`, there is an x from (14) with **both** `j=2` transfers but **neither** `j=1` test at x, even allowing **every** divisor. Here `4x−p=(log N)^{1+δ+o(1)}` with any fixed `0<δ<ε/2`. We can require a `j=1` payment elsewhere. This is a separation at the specified denominator, not a prime missing a whole branch.
+
+Take `T=(log N)^((1+δ)/2)` and `k=max(3,v₂(M))`. Fix a positive λ divisible by `2^k` and 1 modulo the odd part of M. Fix a prime `q≡7 (8)` larger than `10λM`. Take all primes `T<A≤2T`, `A≡1 mod 2^k M q`. Specialize the one-root construction of §16.2 to
+
+    B=λA−1,    S=AB,    u=1+2B,    w=S−2u,    V=uw,    L=⌊A/40⌋.
+
+In particular `S≍T², V≍T³`, `S−1>8uL` for large N. Impose
+
+    p≡1 (S),       p≡−S (2^k V),       p≡−1 (q).
+
+These give a reduced class of modulus `Q=2^k VSq≍T⁵` in the required progression: S is a unit at V, and q divides none of `S,u,w` by setting `A=1` modulo q. The q condition gives a radius-one II solution by §16.1. Write `p=8DV−S`. By Siegel–Walfisz we have `≫ N/(φ(Q) log N)` primes per A, uniformly. The two cuts work by §16.2 at `x=2DV`.
+
+A `j=1` hit at x requires `d z≡−1 (S)`, `d|D, z|2V`. Write `m=min(d,D/d)`. By §16.2,
+
+    L<m≤√D≪√N,           m≡−1/z or z/16 (S),
+
+since `16D≡−1 (S)`. For each such m the prime must be `−S mod 8Vm` as well as `1 mod S`. By Brun–Titchmarsh at `8VmS≤N^{1/2+o(1)}`, relative to the preceding lower bound this costs `≪_M (log log N)/m`, using `n/φ(n)≪log log n` (q is fixed with M). The sum of `1/m` in either residue is `O(1/L+(log N)/S)`. Thus the proportion lost is
+
+    ≪_M τ(2V)(log log N)(1/L+(log N)/S)=o(1)
+
+by the divisor bound. This is why merely bounding the *number* of splittings would miss the issue: the forbidden very small divisors are removed arithmetically before applying distribution.
+
+Finally discard for each A the primes with `p≡1 (A′)` for another candidate A′ not dividing Q. Again by Brun–Titchmarsh the lost proportion is `≪Σ 1/A′=o(1)`. A retained p can occur only boundedly often, since all its other indices A′ must divide the first Q and are >T. There are `≫_M T/log T` choices of A by the fixed progression PNT. This gives `≫_{M,δ} N/(T⁴ log T log N)` distinct primes, proving the theorem.
+
+### 16.4. A second word can break the prime-power obstruction
+
+With two words (14) at the same x, write their data as `(u,w)` and `(u′,w′)`, so `2u+w=2u′+w′=S`. The **crossed** choice `V=uw′` works in II iff `uw′|r` and `uu′≡1 (S)`, and in I iff `uw′|r` and `p uu′≡1 (S)`. This is just `uw′≡−2uu′ (S)`; the divisibility is automatic for `gcd(u,w′)=1`. Likewise exchange the two inputs. In contrast with §16.2 this can work at **prime S**, where the diagonal II transfers are impossible.
+
+For example at the prime `p=5620566841≡1 (840)` take `S=479`, `x=1405141830`, `(u,w,D)=(9,461,169335)`, `(u′,w′,D′)=(213,53,62235)`. Here `p≡1 (S)` and `uu′=4S+1`. Neither diagonal works for either branch and `j=1` fails completely at x. Both crossed V's, 477 and 98193, pay both branches with `j=2` (exact replay), the II parameters c being 1 and 205 respectively. This is a sufficient two-input rule, not a necessity or an exclusion of other rules on either of these particular inputs.
+
+## 17. Why no bounded arithmetic link can handle an arbitrary U₇ witness
+
+**Isolation theorem (PROVED rel. §7 and its inputs).** Fix positive integers H,J,M with `8|M` and a finite computation tree as in §7. On some reduced progression inside `1 mod M`, **every sufficiently large prime** has J supplied U₇ words (14) and J supplied odd-V `j=2` II exits giving 2J distinct triples. Give the tree p and **one** of these inputs, even with its complete construction parameters. For each of the 2J choices:
+
+* It cannot output **any other ES triple**, even with no size, type or radius constraint (up to permutation).
+* From any of the J words it cannot produce a fan payment of radius ≤H. From any of the J exits it cannot recover **any U₇ word**. Both predicates can even be made true independently by a radius-one congruence.
+
+Allow the terminal polynomial-root menus of §7 for all three denominators, for the three labels `j,r,V` of §14, or for all three word letters. An ordinary arithmetic tree outputting a U₇ modulus alone can recover the word by division with remainder before its terminal readings. Isolation concerns each supplied input *separately*, not a tree given several of them. Unlike an index lower bound (`Z60_LOPEZ.md` Prop D), here the algorithm already has an actual unbounded witness.
+
+**Two versions of one polynomial.** Use independent positive variables u,v,w and set
+
+    P=XYZ−X−Z,    X=A u,    Y=8v/A,    Z=w,    F=XY−1,    G=YZ−1.
+
+* For the first assertion take `A=2`, u odd; this is (14) with `D=v`. At `P≡1 (8)` w is odd.
+* For the converse take `A=16`, v odd. This is a **half-integral middle letter**, not an integral U₇ witness. At `P≡1 (8)`, `w≡7 (8)` and `V=v w−2`, `r=uV` give `8r−P=w`, `w|V+2`. For sufficiently large u,v,w at prime P these are legal cuts of the explicit donor: `w<P` and `r=(P+w)/8`.
+
+**Realization.** The primes can be chosen by the §7 argument with the following details. Start the variable order at `u,v,w`, P affine in the last variable; no second prime variable is needed. The local pinning hypersurface is **P=1**: take the open chart where `F=8uv−1` is a unit, `w=(1+Au)/F`, imposing the indicated parity at 2. It is nonempty at every prime (at odd primes take u near zero), and the hypersurface is irreducible since `F,1+Au` are coprime polynomials. Thus the same simultaneous avoidance on the chart works by polynomial nonvanishing after clearing F. This allows imposing `P≡1` at every fixed modulus required in the polynomial argument below, after freezing all gcd's. In the Schur step only P need be a unit among the input values; every denominator factor independent of the last variable is coprime to P. The last-variable test and the coefficient-pair construction of §7.4 apply unchanged, omitting the auxiliary prime X. All additional variables added by floor steps are independent polynomial coordinates beside u,v,w. For the three fan labels include also the finitely many rational functions of polynomial roots giving the three denominators (§2, p times the adjacent products), in the denominator tests before choosing the fresh primes. The inputs here mean p and the u,v,w in the displayed construction (thus also their word, exit or triple as applicable), not the auxiliary choices made in trapping a given tree. Thus success requires polynomial identities with integral positive specializations.
+
+To do this simultaneously, take both versions through gcd-freezing and polynomial preparation **before** choosing the Hilbert and Schur primes. Include in both base moduli all primes needed for either version, including the small-prime, constant and content exceptions for the final coprimality steps (§7.4 with `E=C∏H`, where `P=C u_n+D` in the final variable). The latter lists are known before choosing the fresh primes. Choose the fresh primes disjointly for the two versions and away from these base primes. At common base primes choose local representatives **exactly on P=1**, with `C≠0`: C cannot vanish identically on this chart since independent of the last variable. Approximate them to the precision U of §7.4 so each output prime progression is 1 locally modulo its own modulus part supported there. Each version uses the same W-classes for its J copies. Avoid the other version's fresh primes in E, and make the outside primes of E disjoint for all 2J copies as in §7.4, prescribing nonvanishing of E at the finitely many primes to be avoided. Hence CRT is compatible: the base residues are 1, each fresh prime affects only its own version with agreeing residues, and remaining modulus primes occur only once. The earlier variables u,v of the original chart are fixed before the last variable; choose `8uv−1` successively larger in the copies (u,v still admit arbitrary largeness). Finally impose `p≡−1` at another fresh prime `7 mod 8` for both U₇ and a radius-one II solution (residue 1 in §16.1). This remains a reduced progression.
+
+**Polynomial test.** A polynomial triple satisfying the reciprocal identity with positive specialization is independent of the extra variables by §7.3. For a word identity the same holds by taking degree in an extra variable: if the degree of the product is positive it dominates both subtractions unless only one outer letter varies and the product of the other two is identically 1, which cannot give P. Work over `ℚ[X,Y,Z]`; the numerical evaluations still use the displayed scales.
+
+One has `FG=1+YP`, and the quotient modulo P is `ℚ[X,Y,1/F]` by `Z=X/F`. Its units are constant multiples of powers of F. A representative of `λF^j` of degree ≤3 has `|j|≤1`: the leading monomial of `F^j` or `G^(−j)` omits one outer variable whereas a nonzero multiple of P has leading form divisible by XYZ. Consequently a unit of degree ≤3 which must specialize to a quadratic nonresidue mod p is, up to swapping X,Z,
+
+    f=λF+κP,        λ∈ℚ*, κ∈ℚ,                                      (15)
+
+since all fixed nonzero rational constants can be made residues by the prepared congruences. No such f divides `P+z` for constant z, by degree and `P≡−X (F)`. Moreover `f+1` is irreducible unless `f=F`: when `κ≠0` use linearity in Z with coefficients `κF, λF+1−κX` coprime, and otherwise use linearity in Y.
+
+Apply the **polynomial ET reduction** and degree argument of §5, now with 3 replacing 2, ordering `deg a≤deg b`. It uses only irreducibility of P, its degree and the prime input, not integrality of a,b,c,d at specialization. Thus `deg(acd)≤3`, with d in I or `f=4acd−1` in II a unit modulo P specializing to a nonresidue. We classify the triples themselves to avoid any normalization issue.
+
+**I.** Write d as in (15). Then `deg a≤1`, so a is constant as a unit modulo P. For c constant `4acd−P` cannot divide `aP+c` by the same form (15). Otherwise c is linear, `d=λF`, and `f=4acd−P` divides `4a²d+1`, so has degree at most two. Cancellation of the cubic term forces `c=Z/(4aλ)+C₀` for constant C₀, hence `f=4aλC₀F+X`. For `C₀≠0` the divisibility fails by comparing the X term. For `C₀=0` it requires `4a²λ=1`. Then `b=(aP+c)/X=aG` and `Pabd=PFG/4`, nonintegral in both versions: FG is odd or half an odd integer. No Type I survives.
+
+**II.** Write f as in (15). If `f+1` were irreducible, a and c would be nonzero constants modulo f and `fb=a+cP` would contradict the nondivisibility above. Hence `f=F`. Now `4acd=XY` and `c≡aY (F)`. By distributing X and Y between a,c,d and setting `XY=1`, the only options are (i) a constant and `c=aY`, or (ii) c constant and `a=cX`. Indeed Y has exponent −1 in X on this hyperbola and only one of the two monomial factors can contribute to the exponent difference −1. Substitution gives respectively `b=aG` or `b=cZ`, hence the denominator lists
+
+    (XG, PXY, PXYG)/4,         (XYZ, PXY, PYZ)/4.                     (16)
+
+Return to the original orientation. At `A=2`, the first list fails in **either** orientation by its first entry, leaving only the second, the (★) input. At `A=16`, the second list fails by the YZ entry and the first fails when reversed by the ZF entry. The first list as written is exactly the supplied II triple `(a,b,c,d)=(2,vw−2,v,u)`. Within each version the triples from distinct copies differ: the normalized pair `(a,b)` for (★) is `(2u,w)` with `w=(p+2u)/F`, and for the other version `(2,vw−2)`; choose u distinct in the first version and `v/F` distinct in the second (take u sufficiently large). The pairs are coprime by the prime equation in the first case and by parity in the second. They identify the ratios of the two p-multiples. In particular the first version has `min(a,b)>H` for large enough choices, so §14.1 rules out a payment of radius ≤H for this same triple. This proves isolation and the forward obstruction.
+
+Conversely suppose an integral U₇ word is obtained, with polynomial letters `X′,Y′,Z′`. Total product degree is three by the same dominance argument. Its `f=X′Y′−1` is a unit mod P by the word identity, and a nonresidue by `Z60_LOPEZ.md` Lemma 7(ii) and reciprocity. Thus (15) applies. As `f|P+X′`, irreducibility of `f+1` is impossible: X′ would be a nonzero constant modulo f. So `f=F`, and `X′|XY`, `X′≡X (F)` force `X′=X` and `Y′=Y`. In either orientation Y evaluates to a half-odd-integer. This proves the converse.
+
+**Scope and live problem.** A universal transfer must use more than the §7 operations on a *supplied* witness. Selecting a different word or using unbounded divisor information is not ruled out. In particular at a hypothetical radius-one miss, look for a word (14) with `u²∈{1,1/p} mod S` or a pair with `uu′` there and the cross divisibility; §16.4 avoids the prime-power obstruction to the first II test. We do not know how to force such words, or U₇ itself; alternatively one can look directly on the T-only side of §16.1. Neither implication between the unrestricted prime predicates is refuted.

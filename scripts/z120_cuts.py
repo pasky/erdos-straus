@@ -286,6 +286,39 @@ def toggle(p, u, f, w, g):
     return None
 
 
+def u7_bridge():
+    u, w, d = 43, 145, 332
+    S = 2*u+w
+    V = u*w
+    r = d*V
+    p = 8*r-S
+    assert p == 16559929 and p % 840 == 169 and list(factors(p)) == [p]
+    assert u*u % S == p % S == 1 and w**4*d % S == S-1
+    f = 8*d*u-1
+    q = 8*d*((V+2)//S)-1
+    assert f > q and f % 8 == q % 8 == 7
+    assert p == f*w-2*u == q*S-16*d
+    assert (-p)%f == 2*u and (f+1) % (2*u) == 0
+    assert (-p)%q == 16*d and (q+1) % (16*d) and 2*(q+1) % (16*d) == 0
+    assert not any((y+1) % S == 0 for y in divisors(2*r))
+    print('U7 link', p, f, q, S, 'no j=1 at x', 2*r)
+    for kind in ('I', 'II'):
+        print(kind, fan(p, 2, r, V, kind))
+
+    p, S, r = 5620566841, 479, 702570915
+    assert list(factors(p)) == [p] and list(factors(S)) == [S]
+    assert p == 8*r-S and p % 840 == p % S == 1
+    assert not any((y+1) % S == 0 for y in divisors(2*r))
+    for u, w, d in ((9, 461, 169335), (213, 53, 62235)):
+        assert S == 2*u+w and r == d*u*w and (u*w+2) % S
+        f = 8*d*u-1
+        assert (-p)%f == 2*u and (f+1) % (2*u) == 0
+    for V in (9*53, 213*461):
+        assert r % V == (V+2) % S == 0
+        for kind in ('I', 'II'):
+            print('cross', p, V, kind, fan(p, 2, r, V, kind))
+
+
 def main():
     assert check8(241, 1, 16, 1, 57, 37, 2, 161, 61)[1] == []
     assert check8(13, 1, 1, 1, 2, 5, 1, 9, 4)[1] == [0, 3]
@@ -303,6 +336,7 @@ def main():
     panel()
     split()
     ray()
+    u7_bridge()
     for p, j, r, V, kind in ((193, 1, 50, 5, 'I'), (66529, 1, 16637, 131, 'I'),
                               (2521, 2, 318, 159, 'II'), (3361, 1, 841, 29, 'I')):
         print('fan', p, j, r, V, kind, fan(p, j, r, V, kind))
