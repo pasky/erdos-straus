@@ -1,7 +1,7 @@
 """Finite stress controls only; no external inputs. Run from repo root with uv."""
 
 from collections import Counter
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 from pathlib import Path
 
 
@@ -98,6 +98,55 @@ def paid_scan(p):
     print('pre-projection rejects all', p, checked, 'true successful x', successes)
 
 
+def replay_carrier():
+    # Finite check on the three-axis branch of (13), including simultaneous
+    # lift avoidance. Not an instance of the asymptotic prime pool estimates.
+    p, t, donors = 17828335937, 43, (3, 47)
+    Q, b, c = 5, 17, 173
+    s = Q*b*c
+    H = 5*13*17*23
+    assert p % 8 == 1 and all(prime(v) for v in (p, Q, b, c, t, *donors))
+    assert all(pow(p, v//2, v) == v-1 for v in (Q, b, c))
+    assert all(pow(Q, i, t) != 1 for i in range(1, Q+1))
+    assert Q*b % t == t-1 and c % t == 1
+    assert all(pow(s, d//2, d) == d-1 and H % (d//2) == 0 for d in donors)
+    m = t * prod(donors)
+    for i, v in enumerate((Q, b, c, None)):
+        K, rem = divmod(p+m, 4)
+        assert rem == 0 and K % s == 0 and gcd(p, m) == 1
+        assert pow(s, H, m) == m-1
+        if v is not None:
+            assert gcd(K//s, s) == v
+            m *= (s**(5, 13, 17)[i] + 1)//(s+1)
+    assert gcd(K//s, s) == 1
+    power = s**H
+    y, rem = divmod(p*K*(power+1), m)
+    # z = y / power; check the reduced denominator and the cleared identity.
+    assert rem == 0 and gcd(y, power) == s
+    assert 4*K*y == p*(y+K*(1+power))
+    print('three-carrier lift', p, 'first legal adjustment', i, 'cap', H//2)
+
+
+def replay_circuits():
+    # Kernel certificates (not negative pairs) at the no-hiding controls.
+    for p, q, extra, cols, signs in (
+        (193, 7, (2, 5), ((3, 0, 0), (1, 0, -2)), (1, -1)),
+        (2521, 23, (2, 3, 53),
+         ((2, 1, 0, 0), (1, -1, 0, -1), (0, 0, 1, -2), (1, 0, 3, 1)), (1, -1, 1, -1)),
+        (66529, 31, (2, 13, 5),
+         ((1, 0, -1, -1), (0, 0, 0, 3), (1, 2, 1, 0)), (1, 1, 1)),
+    ):
+        letters = (p, *extra)
+        assert prime(q) and q % 4 == 3 and (p+q) % (4*prod(extra)) == 0
+        marks = [int(pow(r, q//2, q) == q-1) for r in letters]
+        assert all(prod(pow(r, v, q) for r, v in zip(letters, col)) % q == 1 for col in cols)
+        assert sum(sum(m*v for m, v in zip(marks, col)) for col in cols) % 4 == 2
+        twice = [sum(e*v for e, v in zip(signs, row)) for row in zip(*cols)]
+        assert all(t in (-2, 0, 2) for t in twice)
+        assert prod(pow(r, t//2, q) for r, t in zip(letters, twice)) % q == q-1
+        print('rounded circuit', p, q, [t//2 for t in twice])
+
+
 def main():
     panel = Path("data/z58/screens/star_prime_zeros.txt").read_text().splitlines()
     assert [p for p, _ in ROWS[4:]] == [int(s) for s in panel if s and not s.startswith("#")]
@@ -122,6 +171,8 @@ def main():
                 assert miss([p, *factors(y)], 8*y - p)
     for p in (193, 2521, 66529):
         paid_scan(p)
+    replay_carrier()
+    replay_circuits()
 
 
 if __name__ == "__main__":
