@@ -8,9 +8,11 @@ Label: PROVED (Theorems P and Q §7, relative to ET Prop. 1.4, BV, BT, PNT, stan
 
 Scope: §7 is about actual positive integral ES solutions, **almost all primes**, not each prescribed p. §§3–6 concern selected windows, not the whole search. No proof or disproof of ES; no verification or refutation of an external manuscript.
 
+**Second pass:** PROVED (§§9–10, elementary except for the prescribed-p row supply as in §2): on separated squarefree reserves of d primes a common `O(d² log k)`-character test of actual residual labels, simultaneously for every reserve partition, has optimal order `1/d` pair margin; the optimal purely odd margin is only of order `2^(−d)`. PROVED (§§11–14 relative to the sieve inputs of §§5–6, Linnik and Siegel–Walfisz): at fixed public data on J selected prime rows one can program the exact required reserve word, or on misses positively annihilate any preselected `c_J q/(3^d log q)` nonprincipal modes even with (32)'s Mellin jets. For relative accuracy at pushed energy `≥1/B`, a nonprincipal quadratic overlap test costs `B q^{o(1)}` modes at fixed precision, sharp in the exponent for the uniform no-hit lower bound of §14.2 at `B=q^b`, `0<b<1`. These are row tests and method counterexamples, **not** existence at some row for each p.
+
 Review: none
 
-Triage: HEADLINE proposed (§7 P,Q, cross-review and priority check owed); METHOD-CX (§§3–6, including a scoped negative answer to `Z52D_FOURIER.md` §3.6).
+Triage: HEADLINE proposed (§7 P,Q, cross-review and priority check owed); METHOD-CX (§§3–6, including a scoped negative answer to `Z52D_FOURIER.md` §3.6, and §§9–14). No additional STATUS delta for the second pass.
 
 STATUS delta: proposed §1D least-denominator entry after review: “For fixed b≥2 at almost all primes, maximizing over solutions, the most distinct primes l with `l^b|x` is `(3/b+o(1))log₂ p/log₃ p` and the largest such l (even largest integer s with `s^b|x`) is `(log p)^{3/(b−1)+o(1)}`, also for Type II alone. Both 3s become 2 restricting to the forced prime-offset band at log-power 64 on `p≡1 (8)`. PROVED rel. ET Prop. 1.4, BV, BT, PNT, standard sieves and elementary moments (`notes/z120/ARTIN.md` §7 P,Q).”
 
@@ -346,4 +348,321 @@ Replay from the repo root:
 (ulimit -v 900000; timeout 80 uv run --offline --no-project python -B scripts/z120_artin.py)
 ```
 
-**Next lead (Assessment).** In (6) use the groups of §7.4 with `d=⌈(1−ε)H₀⌉`, `T=L^64`, fixed `0<ε<1`, not the overspent top value; use only S at `ρ=exp(−.02d)`, and the residual complementary pairs `{a,M/a}` at `M=x/R`. For each pair take the midpoint of the two vectors `(√W(χ)χ(a))_{χ∈S}`, `(√W(χ)χ(M/a))_{χ∈S}`. The common phase at each χ makes these real after rotation. If at **one** row the squared distance of their convex hull from zero is `<(1−ρ)m/τ(M)`, (3) gives a positive integral Type II hit. Consequently, on a global failure every such row has a unit separating direction with every such midpoint's projection at least `√((1−ρ)m/τ(M))` (nearest point in a convex hull). This is an explicit joint separation problem on `≤m exp(−.19d)` modes, not a hypothesis that one mode is exceptional. Try to exploit the dependence of these directions on the **same p** as q varies, with the fresh factors of M kept; individual order bounds and near-null spectral interpolation do not provide it. Theorem Q shows zero distance is usual (use the opposite pair and average with its complement); it gives **no** estimate forcing small distance on even one row at an arbitrary p. This would require new information beyond prime averages or a fixed menu. No signed Egyptian, BM, thin-family, or weak-arithmetic transfer is used.
+**First-pass lead (Assessment; revisited below).** In (6) use the groups of §7.4 with `d=⌈(1−ε)H₀⌉`, `T=L^64`, fixed `0<ε<1`, not the overspent top value; use only S at `ρ=exp(−.02d)`, and the residual complementary pairs `{a,M/a}` at `M=x/R`. For each pair take the midpoint of the two vectors `(√W(χ)χ(a))_{χ∈S}`, `(√W(χ)χ(M/a))_{χ∈S}`. The common phase at each χ makes these real after rotation. If at **one** row the squared distance of their convex hull from zero is `<(1−ρ)m/τ(M)`, (3) gives a positive integral Type II hit. Consequently, on a global failure every such row has a unit separating direction with every such midpoint's projection at least `√((1−ρ)m/τ(M))` (nearest point in a convex hull). This is an explicit joint separation problem on `≤m exp(−.19d)` modes, not a hypothesis that one mode is exceptional. Try to exploit the dependence of these directions on the **same p** as q varies, with the fresh factors of M kept; individual order bounds and near-null spectral interpolation do not provide it. Theorem Q shows zero distance is usual (use the opposite pair and average with its complement); it gives **no** estimate forcing small distance on even one row at an arbitrary p. This would require new information beyond prime averages or a fixed menu. No signed Egyptian, BM, thin-family, or weak-arithmetic transfer is used.
+
+## 9. Second pass: use the **other parity** to pay for a sharper cutoff
+
+### 9.1 A squarefree version of (3) (PROVED)
+
+In §§9–14 reset `R=∏_{i=1}^d l_i | N` (one copy each), `M=N/R`, `W=∏(1+Re χ(l_i))`. Then (3), (5) remain valid: the local coefficients at 0 and ±1 are 1 and 1/2. If `2R²<k`,
+
+    |S|/m ≤ ρ^(−1/2) (2√2/3)^d.                                    (20)
+
+Indeed for `y=cos θ`, `u=y+1/2`,
+
+    √(1+y) ≤ (1+u−2u²/9)/√2.
+
+This is the quadratic interpolant with a double node at −1/2 and a simple node at 1; the third derivative of the square root is positive, so use the Hermite remainder and continuity at −1. Its circle mean is `2√2/3`. Multiply these nonnegative majorants: orthogonality leaves just the product of means since all exponents are at most two in absolute value. Apply Markov to `√W`. In particular `ρ=exp(−.02d)` saves a factor `exp(−.048d)`. At a forced prime q the quadratic term for uniform `M=x/R` still vanishes: either some reserved prime is negative and W vanishes, or M is negative and the complementary average vanishes.
+
+The trouble with (20) isn't just the saving in the exponent. On a residual pair whose ratio becomes −1 only with **every** reserve digit nonzero, a unique such shift in the absence of other coincidences contributes only `−2^(−d)` to the off-diagonal entry in (5). Dropping terms by an absolute bound `ρ` much bigger than this doesn't certify that pair. The next test detects **every** hit at the row, including those corners, with an inverse-linear rather than exponential gap. It uses a positive combination of squared Fourier amplitudes; the even component is essential for the uniform gap in §10.2. Compare the signed-lift versus Boolean-label question in `SYNTHETIC.md` §§5–8 at `e77e2300a`: the correction here is to a kernel on the projected ratios, not a simultaneous choice of legal lifts.
+
+### 9.2 The simultaneous margin theorem (PROVED)
+
+Write `l^v=∏l_i^{v_i}` in G. Suppose `d≥1` and
+
+    |v_i|≤12d,    l^v=±1 in G      ⇒      v=0, sign +.                 (21)
+
+For **every** subset I of the d axes take `R_I=∏_{i∈I} l_i`, `M_I=N/R_I`, and
+
+    C_I = {−l^v : |v_i|≤[i∈I]}.
+
+By splitting two divisors into reserved and residual parts, (1) is equivalent to `a/b∈C_I` for some `a,b|M_I`, for **each** I separately. This holds also when a reserved prime divides M. Set
+
+    h=3d,     b₀=h/(h+1),     λ=(2h+1)/(2h+2),
+    γ=(1−λ)b₀^d/(1+λ) ≍ 1/d.
+
+There is a common list of `O(d² log k)` characters, depending only on the modulus and the axes, and for each I a probability on the list giving a real kernel `K_I(g)=Σ w_{I,χ} Re χ(g)` with
+
+    K_I(1)=1,    K_I(g) ≥ 0 outside C_I,    K_I(g) ≤ −γ/2 on C_I.     (22)
+
+There is also a deterministic formula **before sampling**, with gap γ, below. No alias tests involving residual labels are hypotheses. A signed digit of size 2 or more need **not** be payable, and can even give −1 on the actual residual list: the test guards against this.
+
+Here is the joint convex-hull form. For fixed I put `F(a)=(√w_{I,χ} χ(a))_χ`, with real inner product, on the **divisors** of `M_I`. Write `D=τ(M_I)`. For a miss, simultaneously in I,
+
+    ‖Σ_a μ_a F(a)‖² ≥ Σ_a μ_a²                      (μ_a≥0).         (23)
+
+Indeed one may use the sum of squares **after** pushforward, by (22). For a hit, for every I there is a probability giving a ratio of left to right `≤1−γ/2`: use two opposite-after-reserving labels with equal masses (distinct by (21)). Equivalently on a miss, for every strictly positive unit vector t in `ℝ^D`,
+
+    dist(0, conv{ F(a)/t_a : a|M_I }) ≥ 1.                            (24)
+
+Use Cauchy, then take t tending to `μ/‖μ‖₂` for the converse. More explicitly the infimum of the squared distances is the infimum of the ratios in (23), by writing convex weights proportional to `μ_a t_a`. Thus a hit forces the infimum to be `≤1−γ/2`. The separating directions for (24) must pay **every** allocation t, not just the constant t of §8. Conversely we don't claim a prescribed t will see the deficit. We keep the original divisors: symmetrizing with the complement preserves zero in §8, but can dilute a nonzero deficit here. Nor does an unknown violating t make (24) a single convex program.
+
+### 9.3 Proof: an even majorant only where the extra powers would cheat
+
+Use the nonnegative polynomials on the circle
+
+    A_j(z) = (1+Re z)^j / c_j,     c_j=2^(−j) binom(2j,j),
+    Q(z) = λ A_{2h}(z) + 1−λ.
+
+The Laurent coefficient of `A_j` at `±r` is `a_j(r)=binom(2j,j−r)/binom(2j,j)` for `r≥0`, zero past j. All central coefficients are 1. For a character write `z_i=χ(l_i)` and use
+
+    P = ∏ A_h(z_i),      B_I = ∏_{i∈I} Q(z_i) ∏_{i∉I} A_{2h}(z_i),
+    K_I^0(g) = [Σ_odd P χ(g) + λ Σ_even B_I χ(g)] / [m(1+λ)].        (25)
+
+By (21) the two means are one, also by parity orthogonality for even characters (`[g=1]+[g=−1]`). This is real by conjugation. Distinct signed monomials `±l^v` through `|v_i|≤2h` are distinct labels, by differences. At `g=±l^v` the value is
+
+    [±p_v + λ b_{I,v}]/(1+λ),
+
+where the lower-case letters are the Laurent coefficients of P and `B_I`; elsewhere it is zero. In a reserved coordinate `λ a_{2h}(1)=b₀=a_h(1)`. Thus on legal v both products equal `b₀^{|supp v|}`. On any **illegal** v we have `λ b_{I,v}≥p_v`. To check this when `p_v>0`, the ratio `a_{2h}(r)/a_h(r)` starts at 1 and grows by successive factors
+
+    [(2h−j)/(2h+j+1)] / [(h−j)/(h+j+1)]    (0≤j<h).
+
+The first is `1/λ`; all are at least `1/λ` since each is `1+h(2j+1)/((2h+j+1)(h−j))`. An unreserved nonzero digit earns the first factor. A reserved nonzero digit spends it via Q, but an absolute digit ≥2 earns another. This proves the guard and (22) with γ for (25). Merely taking P on the odd spectrum would reward an unpaid exponent.
+
+**Deterministic compression.** Take `ρ=γ/32`, `B_*=∏ Q(z_i)` and keep only
+
+    odd: P>ρ,        even: λ^(−d) B_*>ρ.                              (26)
+
+This is one list for all I since `B_I≤λ^(−d) B_*`, `λ^(−d)≤exp(1/6)`. At most ρ probability mass is discarded for each I. Adding that much **actual discarded mass** at the trivial character preserves the diagonal, raises all real entries and changes any by at most `2ρ`. The list occupies a fraction
+
+    ≤ ρ^(−1/3) (C d^(−1/3))^d                                      (27)
+
+of the full spectrum for an absolute C. Indeed `A_j^(1/3)` for `j=h,2h` is a Laurent polynomial with circle mean `c_{j/3}/c_j^(1/3) ≪ j^(−1/3)` by Stirling. Use `Q^(1/3)≤λ^(1/3) A_{2h}^(1/3)+(1−λ)^(1/3)`. Product means on either parity are exact for the resulting polynomials by (21). Apply Markov. The principal character is retained, not an invisible pedestal.
+
+**Sharper geometric cutoff.** Write `u_i=(1−Re z_i)/2`, `s=Σ u_i`. In (26) one can also insist on
+
+    s ≤ log(e^(1/6)/ρ)/log 2.                                         (27a)
+
+Indeed `2^s≤∏(1+u_i)`. Under each parity probability of (25) the latter product has expectation `≤(1+1/(2h+2))^d≤e^(1/6)`: coordinate means of `Re z_i` are at least `b₀`, and (21) applies through `2h+1`. The additional loss is at most ρ. On **uniform** characters of either parity the fraction with `s≤Z`, `1≤Z≤d`, is at most
+
+    (C √(Z/d))^d.                                                     (27b)
+
+Take `r=⌊d/Z⌋`. On this region `∏(1−u_i/2)^r ≥ 2^(−rZ)`; its mean is at most `(C/√r)^d` by (21) and the circle integral (use `1−u_i/2≤exp(−c θ_i²)` for principal angles). Thus (27a) alone improves the exponent 1/3 in (27) to `1/2−o(1)`. To use both cuts together run them with ρ/2 instead of ρ.
+
+**Sampling proof of the shorter list.** On the retained list use the reference masses in (25) with full I (i.e. `B_*`), conditioned on retention. The density of the **unnormalized retained restriction** for any I relative to that probability is at most `λ^(−d)<2`. Draw `O(ρ^(−2)(log |G|+d+1))` independently, reweight by these known densities, and average. Hoeffding and a union bound over `2^d |G|` real entries give a choice with errors ≤ρ everywhere, including at the identity. Add `2ρ` at the principal character and divide each kernel by its resulting mass, between 1 and `1+3ρ`. Off the targets the numerator is nonnegative, and on them it is at most `−γ+4ρ`, proving (22). The term d is absorbed by `log k` by (21). This existence proof uses no residual labels. It does not say a modest sample estimates a deficit of order `1/τ(M_I)` to small relative error; **one-sidedness of each off-diagonal** is why the sparse test is sound even on long lists.
+
+## 10. What is available at a prescribed prime? What does the parity gain buy?
+
+### 10.1 Supply and a pointwise deletion (PROVED; supply relative to the §2 inputs)
+
+Take a sufficiently large prime `p≡1 (8)`, `L=log p`, `T=L^64`, fixed `0<t≤2`, `d=⌈t log L/log log L⌉`. Take d primes `3 mod 4` after any fixed initial segment, in order; `R=L^{t+o(1)}`. Outside the §2 elementary exit, there are `≫ T/(R log² T)` rows (6) with this **squarefree** R and (21) at this p. Indeed the proof in §2 only needs R odd of the indicated size and no `l_i|p+1`. For (21) each unwanted relation puts q among the prime factors of a nonzero integer of size at most `2R^{12d}`. This costs at most
+
+    (24d+1)^d O(1+d log R) = L^{t+o(1)}
+
+primes. On these separated rows (27a,b) retain at most a fraction `L^{−t/2+o(1)}`; the sampled common list is only `O((log L)³/(log log L)²)`. In contrast to §7 the number d here is **not** a normal-order assertion for primes occurring once. The repeated-prime statistic gives no such upper bound.
+
+I tried to exploit the dependence of (24) on p via the same factors occurring on many rows. Here is a quantitative limit, keeping the complete list available. Fix any small constant `δ>0` and put `Y=T/(R L^{1+δ})`. On all but `o(T/(R log² T))` prime rows with `R|x` in the band, **every** hitting word with full reserve I requires the following of its residual part. Write `M=x/R=abc` where a,b are the two sides after cancellation on M, c is unused, and keep the p-digit separate if allowed. Then
+
+    min(ab,ac,bc)>Y.                                                 (28)
+
+Indeed if one pair has product ≤Y enumerate that pair and omit the third group as in `notes/z108/POWER.md` §7. Its residue is `p/(4R)` divided by the product of the pair. Insert that in `p^j (a/b) l^v`, with `|j|,|v_i|≤1`. This positive rational depending on p, not q, is never −1 as a rational. Adding one, its numerator is of polynomial height in p. Each choice deletes `O(L/log T)` primes q, and there are `O(3^d Y log(2Y))` choices. This proves (28) for prescribed p without GRH. Each of the **three products** can then divide `(p+q′)/(4R)` for at most `O(L^{1+δ})` rows in this band, by spacing. Individual prime factors could still be reused across many more rows. Nor can we throw away the exceptions in a proof requiring only one hit. This leaves a serious obstacle to using just a few highly shared packets in (24).
+
+### 10.2 Sharp orders for universal pair tests (PROVED)
+
+For full I consider unit vectors attached to all `g∈G`, required to have inner product `≤−η` for ratios in `C_I` and `≥0` for all others. This is a uniform **pair margin**, not a lower bound for arbitrary decision procedures. Under (21):
+
+* With arbitrary real unit vectors the best order of η is `1/d`.
+* With the real kernel of a probability on **odd characters alone** it is `2^(−d)`, even using the entire odd spectrum.
+
+For the first upper bound, set `r=⌊d/3⌋≥1` (smaller d are trivial) and make r blocks of three axes. For words `u,v∈{1,2,3}^r` take one label to be the product selecting u in each block, the other **minus the reciprocal** of that selecting v. Their ratio is in `C_I` iff they differ at every position: any agreement creates exponent 2, by (21). On three letters write `D=(J−Id)/2` with J all ones. Compare the Markov operators `T₀=D^{⊗r}` and `T₁` averaging the replacements of one factor by Id. The corresponding expected cross inner products, starting u uniformly, differ by at least η. They differ by at most `‖T₁−T₀‖` by vector-valued Cauchy, since both fields of vectors have mean squared norm 1. On a tensor with j mean-zero coordinates and all others constant, the difference has eigenvalue `−(3j/r)(−1/2)^j`. Thus `η≤3/(2r)`. This uses a real submatrix of the ratio test, not a dimension bound on the vectors.
+
+For the odd-only assertion write K for the even-in-inversion real part of the transform. Since `K(−g)=−K(g)`, positivity forces **zero** off `±{l^v: |v_i|≤1}`, and `K(l^v)≥η` on the cube. Smooth the distribution of `χ(l_i)` (symmetrized by conjugation) by independent Fejér kernels of order `n=d+1`, coefficients `(1−|j|/n)₊`. This is a nonnegative torus polynomial. By (21) only frequencies in the cube survive. Its average at the `2^d` sign vectors is 1, so its average there times the product of the signs has absolute value at most 1. The latter is exactly
+
+    (1−1/n)^d Σ_{v∈{±1}^d} K(l^v) ≥ (1−1/n)^d 2^d η.
+
+Hence `η≤e·2^(−d)`. The odd product in §9.1 attains `2^(−d)` by orthogonality. Compare §9.3: the even component permits a **positive** value at both antipodes of an illegal word rather than forcing two exact zeros. The argument does not bound tests allowing negative errors at nontargets, or using the private residual factors to design the kernel.
+
+### 10.3 Inverse theorem: a principal pedestal is not the parity gain (PROVED)
+
+In fact if a probability on characters attains uniform pair margin `η≥c/d` for fixed `c>0`, it must give **positive constant mass** to each of two rare sets for large d. In the notation of (27a), for constants `a>0, B<∞` depending only on c these are
+
+    odd:  a≤s≤B,           even:  s≤B and max_i u_i≥a.
+
+Each set has relative size `≤(C_c/√d)^d` on its parity by (27b). So a substantial nonprincipal even part must be near the joint return but have at least one definite displacement. This also explains the shape of Q in (25): occasional free coordinates on top of a very concentrated product.
+
+Here is the proof. Evaluate the kernel at `−l^v`. Consider independently choosing digits 0,1,−1 with probabilities 1/2,1/4,1/4. The averaged phase before the minus sign is `P₀=∏ p_i` with `p_i=1−u_i`. Compare with two new distributions, each replacing **one uniformly random coordinate**. In the first replace its characteristic function by `7/8+cos(2θ_i)/8 = p_i+u_i²`; in the second by `p_i cos θ_i = p_i−2p_i u_i` (add an independent fair ±1 to the digit). Both are positive laws. On a legal v with n zeros their masses relative to the original law are respectively
+
+    7n/(4d),              1−n/(2d).
+
+Both ratios are ≤.95 when `.4d≤n≤.54d`, and bounded absolutely elsewhere. The exceptional original probability is exponentially small by Hoeffding. Outside the cube the kernel is nonnegative, inside it is `≤−η` and everywhere bounded by one. Therefore **each** replacement raises its expectation by `≥.05η−O(exp(−c₁d))` for an absolute `c₁>0`.
+
+The first phase change is `Σ u_i² ∏_{j≠i}p_j /d ≥0`, so only even mass can help. The second is `−2s P₀/d`, so only odd mass can help. Multiplying by d, the absolute changes are bounded by `e^{1−s} s max_i u_i` and `2s e^(−s)`, respectively. These are bounded everywhere and uniformly small off the respective sets for a small and B large. This proves the claim. In particular with only a principal pedestal on top of odd modes the first change contributes nothing positive and even an **exponentially small** upper bound follows. This argument uses only the signed words through absolute exponent two; §11 realizes those ratios on actual lists with common public data.
+
+## 11. Programming the exact reserve charge, not just the hit bit
+
+**Theorem (PROVED relative to the inputs of §§5–6; no GRH).** Fix J and `0<t≤2`. At arbitrarily large common scales P take `L=log P, T=L^64`, d as in §10.1 with this L. There exist J distinct prime rows q in `(T,2T]`, one common squarefree R from §10.1, and fixed digits of p at the q's and modulo `840 R²`, as follows. In each row independently prescribe
+
+    σ∈{+,−},        w∈[−d,d]^d ∩ ℤ^d.
+
+For **every tuple of prescriptions** some prime `P<p<2P`, `p≡1 (840)` with those fixed public digits realizes all of them. The prime may change with the tuple. At all rows:
+
+1. (6), (21) hold, `x mod q` is a primitive root, `x` is squarefree with `R|x`, and `l_i∤p+1`. The Fourier bounds (9) (also after removing any subproduct of R) and the thin-shell and proper-quotient assertions of §4 hold with a common c. No first-window claim.
+2. For `M=x/R` or `px/R`, the **only** coincidences
+
+       (a/b) l^v = ε  in G,    a,b|M,    |v_i|≤12d,    ε=±1           (29)
+
+   have `(v,ε)=(j w, σ^j)` for `j=0,±1,±2`, and all these possibilities occur. For `j=1` one may take b=1 and a the product of two private primes of x (each bigger than `2T`).
+3. Thus there is a hit at this row iff `σ=−` and `‖w‖∞≤1`, and then the reserve digits are necessarily w or −w. In particular every corner is realizable, even with no hit using fewer reserved letters. A minus prescription with `w=2e₁` is a genuine false positive for an unguarded enlargement. With `σ=+,w=0` **all** the kernels (25) on the common residual M give exactly `Σ_g μ(g)²` as their quadratic form for every probability, since only `v=0,ε=+` occurs. For the larger lists `M_I` we claim (23) on a miss, not this equality.
+
+Consequently the pair tests of §10.2 are not forced to handle purely fictitious ratios. Even with the public data fixed, on **misses** both signs of every illegal word through d, and the positive sign of every legal word, occur on actual residual pairs; every legal target ratio occurs on **hits**. This suffices for both upper-bound proofs for translation-invariant tests fixed by these data which require the stated pair margins on the actual lists. No assertion about a kernel that can inspect p in full before choosing its weights. Compare `notes/z84/BUDGET_MULTI.md` Thm A (first forced windows but not this prescribed charge) and `SYNTHETIC.md` §§5–6 (selected late misses at each given p, not varying p to switch a low row).
+
+**Proof: changes to §§5–6.** The exponents in the following count are useful because the set of guard tests is no longer `T^{o(1)}`. Let C be the product of the odd primes up to `2J+7`. Start the primes of R after them and take `B₀=CR`. Use the §5.1 B supply with `q≡−1 mod C²` instead of `−1 mod 105`, and `P⁻((q−1)/2)>T^.10` (still ratio 3 at level `T^.3`). Exclude also every q dividing a nonzero signed difference implementing
+
+    (4B₀)^a u l^{v−jw} = ±1,
+    |a|≤1,    u a signed divisor word on C,    |v_i|≤12d,    |j|≤2,
+
+for any w as above, unless already an equality of rationals. Here `u` has digits 0,±1. The integers after clearing denominators have log size `O_J(d log T)`; the differences `v−jw` have coordinates of size `≤14d`. This costs `≤T^{t/64+o(1)}` primes and guarantees (21). After the bin deletion of §5.1 there remain `≫T/log² T` candidates. Choose J in a **common class modulo R** by pigeonhole. These choices precede all prescriptions.
+
+Use §5.2 with `s=2⌊.285 log q⌋` inverse noise pairs instead of `2⌊.30 log q⌋`. In addition to the markers there, insert a pair of good classes with product `η=σ l^{−w}` and another with product `η⁻¹`, four distinct primes, both products allowed to be 1. Thus `F≡1` remains true. A selection with equal digits within each of the two new pairs contributes `η^j`, `|j|≤2`. All the prescriptions at one row number at most `T^{t/64+o(1)}`. The guard digits v cost another such factor. We may choose the original markers and noise in common across these alternatives and choose the four extra primes separately; the estimates below even union-bound the **single-row** failures over its alternatives, not over the J-fold Cartesian product.
+
+* For (11), test **both** signs with `u l^v` replacing the old u. When the noise has net zero and every marker and new pair has equal digits within that pair, a nonzero old generator digit costs `O(T^{−.10})` as in §5.2. The other choices including the alternatives and v cost `T^{2t/64+o(1)}`; the number of old marker products is bounded. When all old generator digits vanish, the q-deletion makes the test rational. Unique factorization forces `a=0` by the factor 2, `u=1`, `v=jw`, sign `σ^j`. Retain just these forced coincidences.
+* Otherwise the random first class in a pair has nonzero exponent of absolute value 1 or 2 and hence costs `O(1/q)` for either sign. Count net noise digits, and the boundedly many individual marker and new-pair digits. The total exponent before this saving is at most
+
+      κ₀=.57 log 5 + 2t/64 < .981.
+
+  Thus we can avoid all those coincidences. Independently of the pair-avoidance argument, the high-order failure exponent in §5.3 is now `1+.004·64+.57 log(.103)<0`; the low-order one is `.008+.57 log(.612)<0`. This is a **single common** event for the noise, not one cost per alternative. The good-class supply permits distinct primes for any simultaneous choice, even fixing the common factors before assigning the four variable primes. For (13) with `a+e≠0` the same bound `T^{κ₀+o(1)}` counts the exclusions for a common primitive `g_i`. With `a+e=0` use the preceding (11) analysis. Impose also `4g_i+q_j≠0` as before. This fixes the public digits modulo every q.
+* Apply the CRT and sieve of §6 **separately** for each tuple. Include in W also all prime divisors of the nonzero `q_i−q_j`; their product costs `T^{O_J(1)}`. At each `r|C` choose `p≡1+r mod r²`. At each `r|R` choose `p≡−q_i mod r` (common), avoiding all J lifts `−q_i mod r²`, possible since `r>J`. These digits and `p≡1 mod 8` are fixed across all choices; at the reserved primes `p≢−1` by roughness. At remaining small or difference primes outside the planted factors and the q's, choose units avoiding `−q_i` (these primes exceed `2J+7`). The F-primes exceed `2T`. Hence all the `L_i` are units on W (choose all digits at F-primes as in §6), `rad(W)|W/C_i` as before, and the J sieve roots are distinct outside W. The small-prime log cost apart from the neutral and bin primes is `o(log P)`, so the same choices of small parameters work. Unequal L-prime digits lose at most `O_J(M₀ T^{κ₀−1+o(1)})` per row by the last-prime and harmonic bounds of §6. All errors are uniform; the clean-scale input bounds the **sum** of errors over conductors before specifying the progression. We need a prime for each tuple, not one prime for all incompatible tuples.
+
+This leaves exactly the stated possibilities in (29). They are attained using the new two-prime products, their inverses or their ratio, which are paid even for `|j|=2`. The bin proof and shell proof of §§5.3–5.4 work with n increased by two, `τ(B₀)=T^{o(1)}`, and the same central choices using only noise and old markers. This proves all parts. ∎
+
+## 12. The price of a **diffuse** hull test on actual windows
+
+**Theorem (PROVED relative to the §11 inputs).** At the public data of §11 (scale, rows, R, digits modulo `840 R²` and each q), for each row and I fix a probability on at most r characters. Suppose (23) is necessary for misses, for **all** nonnegative inputs on the corresponding actual divisor lists at these public data. It suffices to assume this on primes missing at the J rows, not on all hypothetical label sets. Use either `N=x` or `px`. Then its principal weight satisfies
+
+    w₁ ≥ 1/(2r) − O_J(3^d/q).                                        (30)
+
+There is another prime with the **same public data** at which, in every row, even `A(x/R)=G` and the uniform divisor law on each `M_I` has pushed energy `≤2/(q−1)`. It still has (9) and the thin-shell property. Consequently for `r=o(q/3^d)` at these hits:
+
+* no (24) with `max_a t_a²=o(1/r)` can see a deficit, even if one indexes the **distinct residues** instead of the divisors;
+* the uniform divisor law cannot violate (23) even with the strengthened pushed-energy right side.
+
+Indeed the principal coordinate alone certifies these inequalities. In particular **every partition** can fail the constant allocation test even though every one passes the adaptive deficit criterion in §9. What is required to obstruct a fixed allocation here is exact unscaled soundness (23); this is not a no-go for the slack in (3), a kernel depending on the private factors, or detection on a different row.
+
+**Proof of (30).** For a universal ratio test (22) the Fourier proof below applies immediately, but the same bound holds on the actual misses alone. In this argument a miss means no hit at the selected row even for `N=px`, not failure of ES at p. Keep the public data. Apart from `O_J(3^d)` exceptions, **any** `z∈G` can be a residual divisor on a true miss. In §11 put `η=z` and allow all the private bin classes to be chosen anew. Ask only to exclude −1, with **legal** v. In the analogue of (13) with old marker digits zero, noise net zero, equal digits within the pairs and new digit `j≠0`, exclude z solving
+
+    u l^v 4^a B₀^(−e) g_i^(a+e) z^j = −1,    |j|=1 or 2.
+
+There are at most two roots per equation and `O_J(3^d)` equations. At `j=0` the public digits already avoid the relation by the choice in §11 (including its rational check). With a nonzero old generator digit the conditional cost is `O(T^{−.10})` as before; otherwise a free random class suffices for the remaining exclusions. The same argument for unequal large-prime digits works unchanged. The fixed primitive residue `g_i` need not be reselected: with it already fixed, the old marker and random-class exclusions are now run directly in (13) for **all** a,e. No union bound over z is needed because p may change. The two bin primes realizing z are in every `M_I`. For the other rows use the true-miss option of §11. This proves the assertion, including (9).
+
+Apply (23) to the pair 1 and that divisor. Thus `K(z)≥0` except on `O_J(3^d)` labels. Symmetrize the probability by conjugation so that K is its transform and the support size is at most `2r`. Its largest atom is at most `Σ_g |K(g)|/|G| ≤ w₁+O_J(3^d/q)` since `|K|≤1` and the signed mean is `w₁`. This proves (30).
+
+**Full hit with the same data.** In choosing q's initially we may strengthen the §5.1 bin deletion to an inner-sum bound `(log T)^(−4)`, at cost `O(V log⁴ T)` negligible here. Then the proportion of nongood classes is `O((log T)^(−4))`. Write `m=(q−1)/2`, `n₀=⌈log m/log 2⌉`. There is a primitive root g with `g^{±2^i}` good for `0≤i≤n₀+1`. Indeed `m` is odd with all prime factors above `T^.10`; there are `φ(m)∼m` primitive roots of G, and for `i≥1` the map from those to generators of the order-m subgroup is a bijection. Use a union bound. This g is independent of the prescribed product residue `g_i`.
+
+Keep the common quiet noise of §11; instead of all markers and the two new pairs use inverse pairs in these `n₀+2` classes and their inverses, one prime per occurrence. Each list F still has product 1 modulo its q. We need no exclusions on the unknown large-prime digits now. With `O_J(log T)` bin primes per row the CRT/sieve proof of §6 still works (choose ε sufficiently small from the start). Choosing independently the prime of class `g^{2^i}` in each of the first `n₀+1` such pairs with probability 1/2 gives a consecutive uniform binary interval of exponents of length `2^{n₀+1}≥q−1`. This gives every class; each mass is at most `2/(q−1)` and convolution with the other divisor choices preserves this bound.
+
+The quiet factors giving (9) are unchanged. For the common shell of §5.4 only its central-subset argument needs an adjustment. Take half the even number of noise pairs in full. At `1≤i≤n₀` take one prime of each new pair; the sums `Σ ±2^i` give every even exponent modulo `2m`, being a progression of step 4 and length `2^{n₀}≥m`. At `i=0,n₀+1` take one prime each to add a fixed odd exponent, or omit one pair and take the other entire to add zero. These central subsets attain every class. The bin length, population and coefficient bounds still apply since the new bin count is `O(log q)`. This finishes the proof. ∎
+
+## 13. Returning to positive interpolation: even the whole short nonprincipal list can vanish
+
+### 13.1 Theorem (PROVED relative to §11, Linnik and Siegel–Walfisz)
+
+Use the same public data and scales as §11. **After** these are fixed, at each row specify any list of up to
+
+    c_J q/(3^d log q) = q^{1−o(1)}                                  (31)
+
+nonprincipal characters, for sufficiently small `c_J>0`. There is a prime at those data missing even on `px` at **all J rows** with the following property at each. A probability on the actual divisors of `x/R` annihilates all listed characters simultaneously. Thus it works for every partition. Moreover, in (8) one may demand:
+
+* at zero frequency, annihilation on the list through any **fixed** jet depth;
+* at every nonzero frequency in a prescribed symmetric set Γ, annihilation on **all characters**, including the principal, through specified depths `j_γ=j_{−γ}`.
+
+For fixed `A>0, 0<α<1` allow `0<|γ|≤L^A` with
+
+    Σ_{γ>0} (1+j_γ)(L^α + 1/γ) = o(L).                               (32)
+
+Here L is `log P`. No lower bound on differences of distinct nonzero frequencies is required. At zero on the listed types, and at nonzero frequencies on those types and the principal, even **arbitrary Hermitian jet data** can be interpolated by nonnegative weights without a total mass bound (then leave unlisted types at nonzero frequencies unconstrained). Take conjugate closure of the list, adjusting the absolute constant. No interpolation of the principal value at zero is asserted. The prime can depend on the lists and frequencies; these misses need not have (9). In particular this works on the nonprincipal part of **all of (26)**, by (27), for large d. Dropping the principal from the positive test would not be harmless.
+
+### 13.2 Arithmetic supply of whole progressions on true misses
+
+A power of two `2≤K≤c′_J q/3^d` may be chosen at each row. For at least 9/10 of the primitive roots z there, the labels
+
+    1,z,…,z^{K−1}                                                    (33)
+
+can be realized on `x/R`, on a miss of `px`, with representatives of log size `O_J(log² T)`. This is a separate set of good roots at each row and all combinations work at some prime. We can include additionally `o(L)` **total logarithmic size** in prescribed distinct neutral primes `>2T` at each row, all planted primes distinct across rows outside `B₀`. These are paid with exponent one.
+
+Indeed, in place of the bin, marker and noise primes use inverse pairs of classes `z^{±2^i}`, `0≤i<log K/log 2`. Supply distinct primes `>2T` of size `T^{O(1)}` by Linnik as for the neutrals of §5.2. The product is neutral and the signed support lies among `z^n`, `|n|≤2(K−1)`. To exclude −1 in (13) with common exponents, replace the switch `z^j` of §12 by `z^n`. At `n=0` we again have the public exclusion. At the other n, for each fixed right side, the number of roots summed over n is
+
+    ≤ 2 Σ_{1≤n≤2K} gcd(n,q−1) ≤ 4K τ(q−1) = O(K),
+
+since `(q−1)/2` has boundedly many prime factors with multiplicity by the stronger roughness in §11. The number of right sides is `O_J(3^d)` (only legal v). As `φ(q−1)≍q`, taking `c′_J` small leaves the claimed fraction. The §6 CRT/sieve still applies with the same public digits. For unequal large-prime exponents we need the constant, not just an exponent in T: the loss per row is `O_J(M₀ 3^d K/q)` since there are `O_J(3^d K)` net trials, the number of large primes is bounded, and the restricted-prime harmonic cost there is `O_J(1/q)`. The neutral primes create no extra trials. Choose `c′_J` small against the lower-sieve constant, with the sieve parameters fixed first. This proves (33); no uniform lower bound for primes in an individual growing-modulus progression beyond the clean-scale input is being invoked.
+
+**A consequence for slack.** In §12 replace (23) by the same inequality with its right side multiplied by any fixed `0<β≤1`, required on all actual misses at the public data (not just misses satisfying (9)). Then still `w₁ ≫_β 1/r` if `r=o(q/3^d)`, so the diffuse-test obstruction survives. For random primitive z and any nonprincipal χ write `t_χ∈(0,1/2]` for the distance to an integer of `arg χ(z)/(2π)`. We have `Pr(t_χ≤u)≪u`: `χ(z)` is uniform among primitive roots of its order n, with `φ(n)≍n` by roughness. Discard `t_χ<c/r` for any of the r modes with χ nonprincipal, for a small absolute c. The cost is below 1/10. On the remaining set the contribution of each nonprincipal mode to the mean squared amplitude of the uniform law in (33), averaged over z with the deletion indicator, is `O(r/K²)` by summing `O(1/(K t_χ)²)` on dyadic intervals from `c/r`. Hence for some arithmetically good z the weighted total energy is `≤w₁+O(r/K²)`. The law on those K distinct divisors requires at least `β/K`. Take K the first power of two above a sufficiently large absolute constant times `r/β`. This proves the claim. It applies to normalized kernels satisfying that inequality, not to an arbitrary choice of a smaller threshold depending on the residual factors.
+
+### 13.3 Positive interpolation on the progression
+
+Let r count the listed types after conjugate closure. Choose K maximal in §13.2. From the same distribution of `t_χ` and `t_χ≥1/(q−1)`, its reciprocal has expectation `O(log q)`. Choose an arithmetically good z with `Σ_χ 1/t_χ ≪ r log q` on the listed characters. For each, take `n=⌈1/(4t_χ)⌉` so `Re χ(z^n)≤0`. On indices `0,n,2n` use weights proportional to `1,−2 Re χ(z^n),1`: their transform vanishes at χ. Convolve all these probabilities, then convolve with the uniform law from 0 to `2r+1`. For (31) with a small enough constant all indices are `<K`. We have a null law **positive at the first `2r+2` indices**. The representatives a in (33) use just the positive binary powers.
+
+Write `j₀` for the zero jet depth. First make the moments of `log a` through `j₀` common by adding neutral factors. Take `j₀` distinct neutral primes with logs `L^α+O(1)`; allow products of their first b members, `0≤b≤j₀`. For each a the new log nodes divided by `L^α` are `b+o(1)` uniformly. Solve the ordinary Vandermonde system for the first `j₀+1` moments of the uniform law on `0,…,j₀`. The weights are strictly positive by continuity, including at the empty product. The required zero-frequency nulls now hold, by conditioning on the index.
+
+For each positive γ buy `1+j_γ` independent three-point laws. One such law uses 1 and two distinct neutral primes with γ times their logarithms close modulo `2π` to `2π/3` and `4π/3`, respectively. The three phases surround zero, so strictly positive weights annihilate that frequency and its negative on **every** character. Choose logs in `[U,12U]`, `U=L^α+1/γ`. Each prescribed small arc allows a log interval of length `≫_A L^{−A}` there. Siegel–Walfisz for primes `1 mod q` supplies more than enough primes even on these intervals by subtraction, since `q=L^{O(1)}` and the log scale is at least `L^α`. The cost is allowed by (32). Multiply the previous variable by these independent factors: transforms multiply, so the orders of vanishing are sufficient, and zero-frequency nulls persist. This is a finite positive annihilator on actual divisors, not a signed Egyptian solution.
+
+For arbitrary data, multiply also by independent binary choices 1 or a fresh neutral prime, with positive probabilities. Take `D−1` such primes, where `D=Σ_{γ∈Γ∪{0}} (1+j_γ)` (count zero once). Use logs `L^α+O(1)` avoiding exact phase coincidences among these frequencies; each difference excludes at most one prime. These too fit (32) plus the fixed-depth overhead. On the subset log sums of their logs, the D complex functions `s^j exp(iγs)` have full column rank, also after any common translation. Indeed in a vanishing relation fix a frequency γ. For each other frequency v apply `1+j_v` operations `f(s)↦f(s+h)−exp(ivh) f(s)`, using a different one of the logs h at each operation. Each operation leaves a relation on the remaining subset sums. It lowers the polynomial degree at v and preserves any nonzero leading term at γ. At least `j_γ` logs remain, giving at least `1+j_γ` distinct nodes, impossible for a nonzero polynomial of that degree.
+
+On these nodes with all other optional neutral choices empty and at each of the first `2r+2` indices the law is strictly positive. First interpolate arbitrary signed jets in the time coordinate per index, using the rank just proved. The indices evaluate characters as powers of distinct `χ(z)` (include the principal); their Vandermonde gives the desired data across characters for each jet. Symmetrize by conjugation for real signed weights, assigning zero to any extra tested coordinates as needed. Finally scale up the positive null law to dominate all negative weights. This proves §13.1. ∎
+
+## 14. A way around the pedestal for effective support B, and its limit
+
+This is the positive part of the second pass I would try to use. It *does* pay on the programmed hits in §11 with the **uniform** divisor law and no prior choice of the private pair, using just `q^{.560+o(1)}` nonprincipal modes. The price is a floor on the energy at which it has relative precision. The need for a floor or more modes is already sharp in its **power of q**, on actual arithmetic misses with the same public data. All probabilities in this section are on residual divisors; E is their **pushed** energy.
+
+### 14.1 Uniform overlap sketch (PROVED)
+
+Write `n=|G|`, fix `1≤B≤n` and `0<η≤1`. A single list of
+
+    O(B η^(−2) log⁴(2n))                                            (34)
+
+nonprincipal characters, chosen without M or even R, suffices for the following simultaneous estimates for **every** probability and every `g∈G`. We may use all n−1 if cheaper. Put
+
+    J_g=Σ_z μ(z) μ(gz),     Q_g=E−J_g=½‖μ−gμ‖₂²,
+    Q̂_g=Σ_χ w_χ (1−Re χ(g)) |U(χ)|²,     Ê=1/n + Σ_χ w_χ |U(χ)|².
+
+Here `gμ` means translation and the same weights `w_χ≥0` (sum `1−1/n`) work throughout. With `H=max(E,1/B)`, `Ĥ=max(Ê,1/B)`, we can secure
+
+    |Q̂_g−Q_g|, |Ê−E| ≤ (η/16) H.                                   (35)
+
+The `1/n` is a known scalar for total mass one, **not** a principal term in the positive quadratic test `Q̂_g`. For any partition and any `g∈C_I`,
+
+    Q̂_g < Ê − (η/2) Ĥ      ⇒     actual hit.                          (36)
+
+This succeeds whenever `J_g≥η H` at any such g. Both statements follow from (35) and `|Ĥ−H|≤ηH/16`; evaluating all shifts does not cost additional modes. Alternatively, to detect `Σ_{g∈C_I} J_g≥η H` run (34) with `η/3^d` and average all `Q̂_g` over the legal targets, using the corresponding threshold in (36). The averaged multiplier on `w_χ` includes the sign of the **target**:
+
+    1 − χ(−1) ∏_{i∈I} [(1+2 Re χ(l_i))/3].
+
+Use (21) here to count shifts once. This variant needs at most a factor `9^d` more modes. It is not a reduction in computation over direct divisor testing in every regime. It provides a joint lower-tail target using only weighted positive quadratic energies, and (35) makes its precision explicit even on lists with huge multiplicities.
+
+**Proof of (35).** Here are details of the standard empirical covering argument for Fourier restricted isometry, to specify the uniformity and avoid a loss of another factor B. Take r independent uniform nonprincipal draws and weights `(1−1/n)/r` per draw. On the real set `V={x:‖x‖₂≤1, ‖x‖₁≤√B}` let Z be the supremum of the absolute error between the sampled weighted mean of `|x̂(χ)|²` and its expectation `‖x‖₂²−|Σ x|²/n`. Write `x̂(χ)=Σ_g x_g χ(g)`, `D(x)=max_χ |x̂(χ)|` over all characters. For `0<u≤√B` a D-net in V at radius u has log cardinality
+
+    ≪ B u^(−2) log²(2n).
+
+Indeed x is the expectation of a variable on 0 and the signed coordinate vectors scaled by `√B`. Average `O(B u^(−2) log(2n))` copies and apply Hoeffding to real and imaginary parts on n frequencies, obtaining a choice within `u/2`. Count the possible averages and recenter nonempty balls in V.
+
+By symmetrization `𝔼 Z` is bounded by twice the expected supremum of the absolute signed sampled mean, with independent fair signs (insert an independent copy of the draws, randomly swap each pair, then use the triangle inequality). Conditional on the draws this process has subgaussian increments of scale `≤2√(1+Z) D(x−y)/√r`: square the changes of the squared moduli, use `D(x−y)` on one factor and the sampled second moments on the other. Start at zero and use successive nets at radii `u_j=2^(−j)√B` down to `u_j≤n^(−2)`. For adjacent approximations of the same point the D-distance is `≤3u_j`. Bounding the expected maximum increment by its scale times `O(√log(2·number of pairs))` thus costs `O(√(1+Z) √(B/r) log(2n))` per scale. The terminal error is at most `2√(1+Z) n^(−2)` by Cauchy. Summing and taking expectations gives
+
+    𝔼 Z ≪ √(1+𝔼 Z) (√(B/r) log²(2n) + n^(−2)).
+
+Hence some sample of size (34) gives `Z≤η/32`, using the full spectrum if the required size reaches n. Both `μ/√H` and `(μ−gμ)/(2√H)` lie in V. Their two estimates give (35), since the latter vector has sum zero. ∎
+
+### 14.2 Sharp scale and checks against the actual switches
+
+**Lower bound (PROVED relative to §13).** Even if we only ask one nonnegative quadratic character test of total weight ≤1 with **no** principal term to pay `≥β E` on all actual misses for `E≥1/B`, with fixed `β>0`, at the public data of §11 it needs
+
+    r ≫_{β,J} min(B,q/3^d).
+
+Otherwise take K just above a large constant times `r/β` as in §13.2, with `K≤B` and within (33); the arithmetic progression has `E=1/K` and forces a nonzero principal mass, a contradiction. This is a lower bound for that requirement, not for arbitrary tests of the characters. For example `Q̂_g/2` meets the mass constraint and pays a fixed fraction under (35) on a miss. Thus for `B=q^b`, `0<b<1`, and fixed precision the exponent b in (34) is sharp up to `q^{o(1)}`. A simultaneous nonprincipal null law from §13 can be far below the floor where (36) is sensitive.
+
+**Uniform input at the switches (PROVED relative to §11).** At a programmed hit choose full I and uniform divisors of `x/R`. The two switch primes have product of residue `g∈C_I`. For the law ν without them, μ is the average of four translates of ν, two of which differ by g. Thus `J_g ≥ ‖ν‖₂²/16 ≥ E/16` without any collision hypothesis. Also
+
+    E ≫_J (3/8)^s = q^{−.57 log(8/3)+o(1)},      .57 log(8/3)<.560.
+
+Indeed on a noise pair the net digit probabilities are `1/4,1/2,1/4` and identification of labels can only increase the sum of squares over the independent digit tuples. The neutrals do nothing; the remaining factors have bounded count in terms of J and the fixed sieve parameters. Take `B=q^.560`, `η=1/16` and use the single averaged version. Even with `9^d` this is `q^{.560+o(1)}` modes. It distinguishes **all** the programmed hits from the misses, including every corner and the enlarged-only alternatives. It is not claimed to detect the nearly flat full hit of §12 with this input; (30) and §13 explain the change of regime.
+
+### 14.3 Second-pass controls and open step
+
+**Normalization check (EVIDENCE, same replay as §8, one local engine).** At `q=4283`, `R=3·7`, `x=21s` use the following primes (not asymptotic examples of §11):
+
+|p|s|residue test|`K^0` of (25) on s, full I|averaged `Q_g` of §14.1 on uniform `{1,s}`|
+|---|---|---|---|---|
+|1777441|21211|`3·7s=−1`; Type II|`−4/147`|`4/9`|
+|44241961|526741|`3²·7s=−1`; even px misses|`41/1029`|`1/2`|
+
+Both are forced, `p≡1 (840)`. The unguarded odd high power rewards both, including the illegal one. The script checks (21) by differences, the guard for all ratios on all four partitions with exact fractions, and the two rows by integer divisors. It separately evaluates (25) on these ratios and the identity and the averaged overlap by floating character sums, with (26) retaining 3068 of 4282 modes before the geometric cut. The F1–F4 table of §8 and its limits are unchanged: no use of p's separate factors for an odd square, no general numerator-8 implication (these same q give no integral 8-window), no transfer of the prime supply to composites and no restriction to (★) or G-star. The §7 laws were rechecked as an author pass, not reviewed: in (16) the long passive line pays the prime saving, the pinned variable in (19) costs `φ((f,m))` **only with the compatibility indicator**, and §7.4 needs `J→∞` in the small-reserve same-index term even though the number of prescribed rows J in §11 is fixed. No change of the P,Q statements.
+
+**Open step (Assessment).** A specific remaining statistic at a prescribed p is (36) averaged over the full reserve as in §14.1, with **uniform** residual divisor law, for example `t=1` in §10.1, `B=q^.560`, `η=1/16` before the `3^d` loss. Each input `|U(χ)|²` is then a product of local geometric-sum squares on the actual remaining prime powers. Try first to force the deficit on a row or on a subbox chosen by factor size, allowing losses in the constants or in the exponents of B and η subject to `B η^(−2) 9^d log⁴ q=o(q)`. This does not require the discovery of a negative pair in advance or a prior upper bound on the number of unhelpful equalities. Its falsifiers differ from the original hull's: it handles §11 but must allow for §13's diffuse null laws; (28) restricts paying only from factors shared across many rows. No argument here controls even the sign of that deficit at any row for arbitrary p. A uniform all-p assertion at these particular parameters would be much stronger than the row theorems; no such conjecture is assumed. **ES remains open.**
