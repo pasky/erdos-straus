@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: In the Kummer transfer below the exact target admits signed lifts mimicking arbitrary legal, sign-compatible marginals up to just under half the generating coordinates; a sharp variation test forces **actual** support.
-Label: PROVED (finite results, elementary apart from ordinary Kummer theory, finite-dimensional duality and Markov's polynomial inequality); CERTIFIED (controls §4, one exact engine, no independent replay); Assessment (transfer).
-Scope: A specified localization and support test, not a no-go for synthetic arithmetic cohomology. Neither a proof nor a disproof of ordinary ES.
+Result: At every large prescribed prime p≡1 (24), polynomially many selected forced prime offsets q share a near-full set of primitive letters and miss even in any fixed polylog enlargement; one signed lift can simultaneously attain all those targets with legal marginals through just under half the shared letters, at sharp first-order variation cost for small tests.
+Label: PROVED (finite results, elementary apart from ordinary Kummer theory, finite-dimensional duality and Markov's polynomial inequality; §§5–6 relative also to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, the usual prime number theorem for characters thereunder, Mertens and quadratic reciprocity); CERTIFIED (controls §4, one exact engine, no independent replay); Assessment (transfer).
+Scope: Selected late windows, **not all windows**, and a specified localization and support test, not a no-go for synthetic arithmetic cohomology. Neither a proof nor a disproof of ordinary ES. No priority claim.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -96,3 +96,81 @@ In every displayed numerical control take `q=hx−p` and the full `L=px` unless 
 ```sh
 (ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z120_synthetic.py)
 ```
+
+## 5. Whole prime windows with almost all letters primitive, for each p
+
+**Theorem (PROVED relative to the §0 arithmetic inputs).** For every fixed `A>0` there are constants `c,γ>0` such that at **every sufficiently large prescribed prime** `p≡1 (24)` one can select at least `p^γ` distinct primes `p/3<q<p/2` with the following simultaneous properties. A forced offset here means `(p/q)=−1`.
+
+1. `q≡3 (8)` is forced, `x_q=(p+q)/4` is squarefree, and `p/3<x_q<3p/8`. For `E=⌊(log p)^A⌋`, the signed box on **all** primes of `p x_q` with exponents in `[−E,E]` maps injectively to `𝔽_q^×` and misses `−1`. Thus no such x completes, including via the p digit, even though the generated group is full.
+2. There is a **common list J** of `n=(c+o(1))log p/log log p` distinct primes in `[(log p)^6,2(log p)^6]` dividing every `x_q`. Each is a **primitive root of order q−1 at every selected q**, not merely of large order. Each `p x_q` has only `O_A(1)` further prime factors. The odd integers `(q−1)/2` are pairwise coprime and every prime dividing them exceeds `p^γ`. The list, rows and constants may depend on the fixed enlargement exponent A.
+
+Compare `notes/z108/POWER.md` §7: there the large factor of x is prime, the modulus rough, the enlarged injective box can have size `>k^{1−ε}` and the result controls neighborhoods as well. We do not obtain those conclusions; we instead need the **modulus itself prime**, almost all letters primitive and synchronized, and the odd orders disjoint. The first fixed J forced levels at varying inputs in `notes/z117/CAT4.md` §9 test proper quotient hits; here the prime input stays fixed, q is large and selected, and we will use **full target equalities** rather than proper quotient hits. The construction does not say these q are the first forced offsets.
+
+### 5.1. Supply at one input
+
+All logarithms are natural. Fix sufficiently small absolute `δ>0` as specified by the sieve below, and choose `0<α<min(.01,δ/10)` so small that `α A/6<δ/4`. Put
+
+    Y=(log p)^6,   z=p^δ,   n₀=⌊(α/6)log p/log log p⌋.
+
+Choose any `n₀` distinct primes `r∈[Y,2Y]`, `r∤p+1`, with `(r/p)=−1`, and let D be their product. Indeed the log-weighted count of negative primes there before the deletion is `Y/2+O(√Y log²(pY))`, deleting divisors of `p+1` costs `O(log p)`, and `D=p^{α+o(1)}`. We use throughout only the prime number theorem with Dirichlet characters under **Dirichlet** GRH (`notes/z84/LIT_SCOUT.md` §2: Lean checks reported, unrefereed; deductions here not formalized), in log weight up to X with error `O(√X log²(2Xf))` at modulus f including the prime-power removal. No Dedekind or Artin hypothesis, nor a uniform primitive-root conjecture.
+
+Take `W=72D`. Count primes q in the stated interval, weighted by `log q`, with
+
+    q≡12D−p mod W,   (q/p)=−1,   m=(p+q)/(12D).
+
+The class is a unit, `q≡3 (8)`, `q≡−1 (3)`, `m≡1 (6)`. In particular `x_q=3Dm` and `(p/q)=−1`. We sieve `m(q−1)` against primes `5≤l≤z`. For `l∤W` the forbidden unit residues are 1 and `−p`, possibly coincident: let `g_l` be their number divided by `l−1`. For `l|D`, `q≡−p` is not 1 by the deletion, and `l|m` excludes one lift of the class to `Wl`, so `g_l=1/l`.
+
+For every squarefree d composed of these l, `d≤p^{1/4}`, the weighted count with `d|m(q−1)` is
+
+    X ∏_{l|d}g_l + O(2^{ω(d)}√p log² p),    X=p/(12φ(W)).         (5)
+
+Indeed the conditions select at most `2^{ω(d)}` reduced classes modulo Wd, the fractions multiplying by CRT including at lifts. Orthogonality in each class and the projector `(1−(q/p))/2` give (5): all characters twisted by the p component are nonprincipal since `p∤Wd`. The factor 12 in X is from the interval length `p/6` and the sign. Endpoint rounding is harmless.
+
+Here are details that a fixed positive δ suffices. Use blocks `(z^{2^{−i−1}},z^{2^{−i}}]` intersected with `[5,z]`, `i≥0`, omitting empties. Each block has bounded total local mass by Mertens since `g_l≤2/(l−1)≤1/2`; its independent survival product is bounded below absolutely. Use the even Bonferroni upper truncation `U_i` through `2h_i` with `h_i=⌈C(1+i)⌉`; its difference `R_i` from the next odd lower truncation is the elementary symmetric polynomial of degree `2h_i+1` in the forbidden indicators. In the independent model its mean is at most `(∑g_l)^{2h_i+1}/(2h_i+1)!`, less than `2^{−i−3}` times the survival product for large absolute C. A pointwise minorant for joint survival is
+
+    ∏ U_i − ∑ R_i ∏_{j≠i} U_j,
+
+by telescoping the upper errors. Its independent mean is at least half the survival product, `≫1/log² p` by Mertens. Every term has `d≤z^K`, `K=∑_{i≥0}(2h_i+1)2^{−i}`; choose `δK<1/4`. Coefficients have modulus at most one since a difference block is distinguished by its odd degree. The sum of errors in (5) is `O(p^{3/4}log³ p)` by `2^{ω(d)}≤τ(d)`. Thus there are `≫p/(φ(W)log³ p)` surviving primes q.
+
+Now `(q−1)/2` and m have all their prime factors `>z`, including the checks at 2 and 3. Remove nonsquarefree m: counting integers `m≤p/D` divisible by some square above `z²` costs `O(p/(Dz))`. Thus `p x_q` is squarefree and has `n₀+O_δ(1)` prime factors. Each r of D is a nonsquare at q since
+
+    (r/q)=(−q/r)=(p/r)=(r/p)=−1.
+
+### 5.2. From large order to full generators
+
+Fix `s>4/δ` integral. For all but `o(p/(φ(W)log³ p))` survivors, **every** s-subset of the primes of D generates the full group. Fix one such subset. Write `θ=1−δ/2`, `K₀=⌊p^{θ/s}⌋`. Its products with each exponent in `[0,K₀)` are `T=K₀^s` distinct positive integers. If the generated group has size at most `p^{1−δ}`, Cauchy gives at least
+
+    T²/p^{1−δ}−T ≫ T²/p^{1−δ}
+
+ordered collisions of distinct products modulo q. Each nonzero difference has absolute value at most `(2Y)^{sK₀}`, so has at most `p^{θ/s+o(1)}` prime divisors above `p/3`. The number of q excluded, even on summing over the `p^{o(1)}` subsets, is at most `p^{1−δ+θ/s+o(1)}`, negligible. This averaged variable is the auxiliary q at the **fixed** p.
+
+Since each letter is negative, any proper subgroup containing even one of them has odd index (an even index would put it inside the squares). A nontrivial odd index exceeds z by the sieve, and would contradict the order bound just proved. This proves full generation for each s-subset. Moreover every nonprimitive letter must belong to a maximal subgroup of odd prime index. There are at most `1/δ` such subgroups because the group is cyclic and its odd part is z-rough. Each contains at most `s−1` of these letters. Consequently **at most `(s−1)/δ` letters of D are nonprimitive** at each retained q. This does not claim that any one prescribed letter must be primitive.
+
+### 5.3. Deleting all enlarged payments and coincidences
+
+It suffices to exclude any **nonzero** word with digits in `[−2E,2E]` whose value is `±1`; the zero word is not `−1`. Write `m=u l_*` with `l_*` its largest prime (m tends to infinity). Let b, c′, j denote the digits at p, 3 and `l_*`, respectively. Substitute `l_*≡p/(12Du) mod q`. The entire word becomes the reduction of
+
+    V = p^{b+j} 3^{c′−j} 4^{−j}
+        ∏_{r|D} r^{e_r−j} ∏_{l|u} l^{e_l−j}.
+
+Products here are over prime divisors. This positive rational is independent of `l_*` for fixed u and digits. It is not 1 for a nonzero word: only 4 contributes at 2, forcing `j=0`, then use unique factorization. The reduced numerator of `V−1` or `V+1` is therefore nonzero and of log magnitude `O(E log p)`. Each trial excludes `O(E)` possible q in the interval. There are at most `p/(Dz)` possibilities for u since `l_*>z`, and at most
+
+    (4E+1)^{n₀+O_δ(1)}=p^{α A/6+o(1)}
+
+words per u. This costs `≤p^{1−α−δ+α A/6+o(1)}`, again negligible. There was no independence assumption on the unknown large primes in the budget.
+
+### 5.4. Synchronization
+
+There are `p^{o(1)}` possibilities for the exceptional subset of nonprimitive letters in D, of bounded cardinality. Retain a common choice on `≥p^{1−α−o(1)}` rows. The remaining letters give J with `c=α/6`. Each odd prime dividing `(q−1)/2` exceeds z and divides such a half-order on at most `O(p/z)` rows by progression counting. Thus choosing a row and deleting all rows sharing an odd order factor costs `O_δ(p/z)` per choice. Greedy selection gives `≥p^{δ−α−o(1)}` rows with pairwise coprime odd parts; take `γ=δ/2`. This proves the theorem. ∎
+
+## 6. One lift on all the selected rows (PROVED)
+
+Even if the synthetic calculation keeps **the same unknown** on the shared primes, it need not get a budget. Take the rows in §5 and choose any legal side digits on the primes outside J, fixed consistently if shared. For each q let `t_q` be `−1` divided by its side product modulo q. Choose only signs for which the simultaneous parity requirement on the shared digits is consistent: equivalently all `(t_q/q)` agree, since every shared letter is negative everywhere. This is nonvacuous with *all side digits zero*, when the required parity is odd. Start with **any** probability law on legal sign-compatible shared words `w∈{−1,0,1}^n`.
+
+Write `K=∏_q ((q−1)/2)`, the product of the half-orders. Take **any positive even T prime to K**, e.g. the lcm of all integers through `⌊p^γ⌋`. We can require the lift to keep `e_i≡w_i mod T` on every digit and impose the simultaneous exact equations
+
+    ∏_{i∈J} r_i^{e_i} ≡ t_q mod q   for all the selected q.          (6)
+
+Indeed on each w put `e_i=w_i+Tz_i`, with `z_i∈{0,…,K−1}`. The residual belongs to `∏_q G_q²` by the sign condition. Each coefficient tuple `(r_i^T)_q` has order K and generates this entire product by coprimality of the odd parts. The Fourier and Markov proofs of §2B therefore apply verbatim **to the z coordinates**, with all t's imposed at once, extending the point mass at zero. Map back to actual integer exponents and mix over w. The resulting signed measure on pairs `(w,e)` has its e product a positive rational S-unit satisfying (6). Whenever `2d<n`, it has exactly the original marginals on any d whole integer digits, **even jointly with w and the entire table modulo T**; each such coordinate equals its legal value in the marginal. This last assertion is about signed pushforwards, not pointwise on the support. One could also mix over compatible choices of the frozen side digits. The joint solution itself is neither a sign ambiguity nor a change of origin. For each coefficient order dividing T the Kummer class of the shared product agrees pointwise with that of w. This last property alone does not need signed measures; even a single correction suffices.
+
+Nevertheless there is **no** common legal solution, since not even one of the selected rows admits any payment with any legal side digits. Thus for `d=o(√n)` the minimum variation is exactly `1+(2+o(1))d²/n` to first order, by (2)–(3) applied to these n digits. For `2d≥n` the concatenation test on the joint product rules out even signed lifts with these marginals. A common solution meeting the budget would of course be far stronger than needed for ES. Here the number of selected windows is large but the number of exact lifts is not a count of **any** ES witnesses. Taking T ever larger gives a different lift, not a single small integer in a tower.
