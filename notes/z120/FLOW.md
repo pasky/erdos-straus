@@ -410,3 +410,29 @@ timeout 80 uv run --offline --no-project python -B scripts/z120_flow_masks.py
 ## 12. What is still live (Assessment)
 
 The full graph has **no deleted slits**. A set of minimal odd paths there gives a coherent integer lift by §1, but §§9–11 show that neither large supply elsewhere nor a rich degree semigroup and arbitrary splicing within the supplied transitions force a lower degree. The strongest next test I see is to require use of a *new* slit of (15), not just an arbitrary unused adjacency. At a hypothetical minimum ≥3, take shortest prefix and suffix potentials in the χ cover (use the integer ν cochain, not just switch distance). On each restored orientation of each candidate slit the prefix-plus-crossing-plus-suffix cost is ≥3. To contradict this it would suffice to force a drop below 3 at **one segment** by coupling the two parabolic orders of that slit with the reflected ones. The total cut mass does not see this inequality: it can lose every slit in (15). A rank or order argument would have to see the actual interleaving positions. The underlying arithmetic still includes `p v′=4u v w−u−w` and the matching diagonal divisibilities `v′|vu,vw` in `EISEN` (7), not merely permission for a short label h. No forced drop or Type I escape is proved here.
+
+## 13. After the independent pin: UNWIND pressure transfer
+
+**PROVED relative to §2's analytic inputs and the following integer check.** §§2–8 were pinned at `3b5e0a349`, §§9–11 at `b880ef9ed`, the explicit endpoint and exponent audit at `db97c4220`, all with `WINDSEMI`'s 9/11. After those pins I read the pressure input of the parallel `notes/z120/UNWIND.md` §4 (working version). **It transfers** to this proof: one may replace the exponents 1/22 and 17/22 of (10) by **1/23 and 18/23**, respectively. The same replacement holds in the first bullet of §10.3, shrinking ξ>0 so that δ′>19/23. This is credit to UNWIND for the stronger numerical pressure input, not a second independent claim of that input. No review of UNWIND's geometry is intended.
+
+Indeed `WINDSEMI` §19.6 with its unchanged fractional-linear conjugation gives a derivative to power 19/23 of `(6/(b+ct))^(38/23)`, convex for 0≤t≤1/5. At the UNWIND tangent point t=1/14 its tangent at the two endpoints has multipliers `1+38c/(23m)`, `1−342c/(115m)` on `(84/m)^(38/23)`, m=14b+c. I checked the strict inequalities by a distinct, less precise lower rounding (not a replay of their two numerical last digits). The following bounded loop gives **10026051601, 10030854518**, both >10¹⁰. The floating guess affects no lower-bound inference. Run with `ulimit -v 900000; timeout 110 uv run --offline --no-project python -B` on stdin.
+
+```python
+B=10**10
+L=R=0
+Q=84**38*B**23
+for j in range(1,2801):
+    h=5*j+1
+    for k in range(2,2801):
+        b=h*(2*k-1)+5
+        c=b-6*h
+        m=14*b+c
+        v=max(0,int(B*(84/m)**(38/23))-1)
+        assert (v**23)*(m**38)<=Q and 23*m+38*c>0 and 115*m-342*c>0
+        L+=v*(23*m+38*c)//(23*m)
+        R+=v*(115*m-342*c)//(115*m)
+print(B,L,R)
+assert min(L,R)>B
+```
+
+Thus the derivative sum is uniformly >1. Bounded distortion and blocking as in `WINDSEMI` §19.6 give δ>19/23. Enlarging the fixed digit and run bounds changes only constants in §2 and §10.1; (14) has no dependence of its powers on those bounds. The strict inequalities `(1−δ)/4<1/23`, `δ−1/23>18/23` suffice. The original 1/22 proof is independent of this supplement.
