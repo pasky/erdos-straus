@@ -2,7 +2,7 @@
 
 from array import array
 from fractions import Fraction
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 from pathlib import Path
 
 
@@ -123,6 +123,84 @@ def panel():
               qs if p in (2521, 3361) else '', flush=True)
 
 
+def certify(p, factors):
+    # Full Lucas criterion, trial division on the prime factors of p-1.
+    assert prod(factors) == p - 1
+    for f in set(factors):
+        assert prime(f) and any(pow(a, p - 1, p) == 1 and gcd(pow(a, (p - 1) // f, p) - 1, p) == 1
+                                for a in range(2, 80))
+
+
+def split(n, x, k, v, d):
+    assert 4 * x * v == n * (v + k * x) and v * v % d == 0
+    assert (d + v) % k == (v * v // d + v) % k == 0
+    y, z = (d + v) // k, (v * v // d + v) // k
+    assert 4 * x * y * z == n * (x * y + x * z + y * z)
+    return (x, *sorted((y, z)))
+
+
+def adaptive():
+    # No indication of the second multiplier, its row, the correcting divisor or the winning branch.
+    cases = [
+        (389796898029557209, [2] * 3 + [3, 30962597, 524553461], False, 569, 19),
+        (404957347859569, [2] * 4 + [3, 7, 233, 59447, 87013], False, 173, 2473),
+        (35374027016430601, [2] * 3 + [3, 5, 5, 353777, 166649363], True, 569, 19),
+        (966393649190881, [2] * 5 + [3] * 4 + [5, 74567411203], True, 173, 2473),
+    ]
+    q, s = 3675, 5
+    for p, factors, direct, a, b in cases:
+        certify(p, factors)
+        assert p % 840 in (1, 121, 169, 289, 361, 529)
+        Y = (p + q) // 4 if direct else (p * q + 1) // 4
+        x = Y if direct else p * Y
+        M = p if direct else 1
+        v = M * Y
+        assert Y % (a * b) == 0 and (a - b) % s**2 == (a + b) % (q // s**2) == 0
+        g = Y // (a * b)
+        ds = sorted(z for z in divisors_square(g) if g % z == 0)
+        matches = []
+        for r in ds:
+            delta = r * pow(M, -1, q) % q
+            if delta * delta % q != 1:
+                continue
+            t = isqrt(gcd(q, delta + 1))
+            if t * t != gcd(q, delta + 1) or t == s or not prime(t) or q % (s * t)**2:
+                continue
+            L = q // (s * t)**2
+            for c in ds:
+                if c == 1 or r % c or any((c * c - a * a) % j or
+                                          (c - a) % j and (c + a) % j for j in (L, s * s, t * t)):
+                    continue
+                for d in ds:
+                    if d <= c or r % (c * d) or gcd(c, d) != 1:
+                        continue
+                    if (c - d) % t**2 or (c + d) % (q // t**2):
+                        continue
+                    for u, i, j in ((s, a, b), (t, c, d)):
+                        lift = split(p * u * u, x * u * u, q // u**2, v, v * i // j)
+                        if not direct:
+                            assert gcd(p * u * u, lift[1] * lift[2]) == 1
+                    gamma = g // r
+                    good = []
+                    for i in (a, b):
+                        for j in (c, d):
+                            for kind, div in [('ratio', v * j // i), ('product', M * M * gamma * i * j)]:
+                                assert v * v % div == 0
+                                if (div + v) % q == 0:
+                                    good.append((kind, i, j, split(p, x, q, v, div)))
+                    assert len(good) == 1
+                    matches.append((t, c, d, r, gamma, *good[0]))
+        assert matches
+        # All full completions from a separate scan on the residual numerator and denominator.
+        full = divisors_square(Y)
+        if direct:
+            full = [d * f for d in full for f in (1, p, p * p)]
+        triples = [split(p, x, q, v, d) for d in full if d <= v and (d + v) % q == 0]
+        assert len(triples) == 1 and all(t[-1] == triples[0] for t in matches)
+        print('direct' if direct else 'inverse', p, 'matches', len(matches), matches[0], flush=True)
+
+
 if __name__ == '__main__':
     examples()
+    adaptive()
     panel()

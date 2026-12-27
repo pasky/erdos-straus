@@ -2,12 +2,14 @@
 
 ## §0
 
-Result: Two short clean Type I lifts with coprime square multipliers can interpolate to ES only at a shared normalized prime slot; there is a cross-gcd splice there, but even the clean counts at every nontrivial subproduct can be prescribed independently of descent at that slot.
-Label: PROVED (A, B, B′ and splice elementary; supply observation rel. Linnik; C and its consequences rel. §6 sieve, Linnik and zero-density inputs); EVIDENCE (one-engine examples §7).
-Scope: Convex combinations in reciprocal coordinates, and a joint obstruction at one inverse level. Neither a proof nor a disproof of ES; no general large-prime assertion of solubility.
+Result: Two short coprime clean Type I lifts can interpolate only at a shared prime slot where abundance alone fails; an adaptive overlap splice discharges all eight root patterns and realizes exponentially many ordinary completions in both types even past the seven-chart barrier with logarithmic least nonresidue.
+Label: PROVED (A, B, B′, D and §4 splice elementary; supply observation rel. Linnik; C, E, F and consequences rel. §§6,9–10 sieve, Linnik, internal minorants, zero-density, Pólya–Vinogradov and Siegel–Walfisz inputs); EVIDENCE (one-engine examples §§7,8.1).
+Scope: Convex combinations and a joint obstruction at one inverse level; §§8–10 construct actual completions on selected prime families, not supply at an arbitrary prime. Neither a proof nor a disproof of ES.
 Review: none
-Triage: BARRIER-SCOPED
-STATUS delta: none
+Triage: HEADLINE candidate (§10 joint theorem only, priority unchecked); BARRIER-SCOPED (§§1–7)
+STATUS delta: proposed after review — For each 0<κ<1/4 there are infinitely many hard primes of least nonresidue ≫log p and H_ES > exp((log p)^κ) with ≥exp(c log p/log log p) ordinary completions of EACH type at one and the same direct slot and as many at its inverse (Theorem F and §10.3, cross-review owed).
+
+First pin `2ac13d72f`: §§1–7. The second pass starts at **§8**. In particular §7's suggested positional requirement $A'\mid B$ is dispensable for the new rule.
 
 ## 1. The common prime sees the weights
 
@@ -307,3 +309,234 @@ This is a sieve to construct actual prime examples. Nothing was transferred from
 **Gap (Assessment).** All transfer statements keep the prime fixed. The only averaging over primes constructs examples, not winners at an arbitrary prime. In particular the many genus offsets of Liu II §3.4 are not many usable auxiliary determinants in a single factorization. The new positive step (4) uses **both** congruences and an actual shared factorization; the construction in C shows exactly how much simultaneous clean supply can lack that last condition. No pooling of private primes, lower-tail estimate, or inference from a fixed menu is involved.
 
 **Next test.** Instead of increasing the count of lifts, try to produce a *specific complementary defect* before searching all slots. For two lifts with $Q=\ell s^2 t^2$, $(\ell,st)=1$, (4) requires $-4gA^2\equiv h/g\pmod{s^2}$ and $-4hA'^2\equiv h/g\pmod{t^2}$, by dividing their determinants by $4gAA'$. These force the squares of the two splice congruences locally, not the signs or $A'\mid B$. The remaining common coordinate at $\ell$ also needs the same root. A live question is whether one can choose the second multiplier *after* observing a first actual factorization, use the forced defect digit to select factors there and prove the two signs agree, or force an exit outside that level when they disagree. Theorem C precludes local abundance alone; Theorem A makes a genuinely different operation necessary if using short, nonaligned lifts. No universal selection or descent is established.
+
+## 8. Second pass: extract the second multiplier from the first cofactor
+
+This addresses §7's last question in part. **The wrong root can be discharged, including by the other type.** The extra input will be a matched pair of local squares on *one* actual factorization; the sign of their quotient need not be predicted at all. The overlap in the example and the prime theorem below is deliberate. No assertion that every prescribed prime supplies the pair.
+
+At level $Q\equiv3\pmod4$, $Q<p$, use one line of this table:
+
+|budget $Y$|$M$|slot $x$ at $p$|remainder|
+|---|---|---|---|
+|inverse $(pQ+1)/4$|1|$pY$|$Q/Y$|
+|direct $(p+Q)/4$|$p$|$Y$|$Q/(pY)$|
+
+Thus $4Y\equiv M\pmod Q$. Any $F\mid Y^2$ with $4F=-1$ modulo $Q$ gives the split at $x$ by using factor $M^2 F$ in $(Qy-MY)(Qz-MY)=(MY)^2$. Call this a **product**. A **ratio** $v/u=-1$ of divisors of $Y$ gives the same split with factor $MYv/u$. Direct products give Type I, direct ratios Type II, by reduction at $p$; inverse gives Type I in both cases. This also explains why the divisibility $A'\mid B$ in §4 is not needed for mere payment: $g A A'\mid Z^2$ since $gA,A'\mid Z$. Without that divisibility the gcd formula there need not hold.
+
+**Theorem D (adaptive splice; PROVED, elementary).** All displayed residue calculations in this section are modulo $Q$. Start with $Q=s^2 k$, $s>1$, $(s,k)=1$, and two factors $a,b$ with $ab\mid Y$ and
+$$
+ \alpha=a/b=-1\pmod k,\qquad \alpha=+1\pmod{s^2}.                 \tag{8}
+$$
+This is the wrong sign on the whole omitted multiplier. On the inverse side a clean lift at $ps^2$ need only supply $a,b_0$ with $a+b_0=0\pmod k$; after factoring, one may replace $b_0$ by any $b\mid b_0$ satisfying (8). That extra test is real; §9 shows it can change an initially non-involutory defect to this one. On the direct side (8) gives a lift at $ps^2$ with slot $s^2 x$ and remaining sum $k/(pY)$; **not** a clean lift there.
+
+1. Factor $g=Y/(ab)$. Use any $r\mid g$ with $\delta=r/M$ satisfying $\delta^2=1$. Read $t^2=\gcd(Q,r+M)$; keep it if it is a square with $t>1$, $(t,s)=1$, and write $Q=L s^2 t^2$, $L>1$. Thus $\delta$ is positive on $L,s^2$ and negative on $t^2$, since $Q$ is odd. This chooses the next multiplier from a divisor, not a prime progression on a new input. The repeated-debt case $t=s$ already gives $4(g/r)a^2=-1$ by (8).
+2. Look for $c,d\mid Y$ with $\beta=c/d=-\delta$ and $\rho=c/a$ a sign on each of $L,s^2,t^2$. No choice of those three signs is prescribed. For prime-power blocks the last test is just $c^2=a^2\pmod Q$. In particular **allow $cd\mid r$**, even when both labels occur in $r$ and nowhere else in $Y$. The ratio $c/d$ gives a second partial payment at $pt^2$ by the same reasoning, reducing common factors if necessary.
+3. Set $\gamma=g/r$. Among the four choices $i\in\{a,b\}$, $j\in\{c,d\}$ and the two operations
+$$
+       j/i=-1 \qquad\text{or}\qquad 4\gamma i j=-1,             \tag{9}
+$$
+**exactly one** succeeds. Return the ratio in the first case, the product $F=\gamma i j$ in the second. The multiplication need not preserve either gcd. Even $i,j$ sharing prime factors is harmless: $\gamma i\mid Y$ and $j\mid Y$ already pay the full square budget. By contrast, trying to multiply $d/c$ or $c/d$ by $r$ can overdraw a shared prime in either direction.
+
+**Proof.** In block order $L,s^2,t^2$ the two ratios are $\alpha=(-,+,-)$ and $\beta=(-,-,+)$. They generate the four even-minus signs $H$. The left sides in (9) run through $\rho H$ and $\eta\rho H$ respectively, with
+$$
+ \eta=4\gamma a^2=\alpha/\delta=-\alpha\beta=(-,+,+).
+$$
+Each occurs once in its list; together they exhaust all eight signs. The all-minus sign gives exactly the stated tests. This uses full residues of actual labels, not just Jacobi symbols on unrelated offsets. ∎
+
+**One fewer label.** In step 2 even a single $c\mid Y$ with $c/a$ a block sign, negative at $s^2$, suffices: $1,\alpha,\eta,\eta\alpha$ give the whole face with positive $s$-sign. These are precisely the available corrections in (9) with $j=c$. For $s$ a prime 3 modulo 4 the extra sign, *after* the square test, is just $(ac/s)=-1$. If $c$ has the wrong sign there but is a member of the displayed second pair, $d$ works instead. The stronger two-pair version has no residual sign test. These are tests on actual divisor residues, not a way to replace them by their characters.
+
+**Which part of §7 is this?** On the inverse side take $ab,cd\mid Z$, $g=Z/(ab)$ and $h=Z/(cd)$. With the two donor equations only, the complementary defects in §7 are precisely $c^2=b^2\pmod{s^2}$ and $c^2=a^2\pmod{t^2}$: use $h/g=ab/(cd)$ and respectively $d=-c$ and $b=-a$. With D's wrong-sign digits both become $c^2=a^2$ on the respective blocks. We also ask for this on $L$, with uniform signs inside each block. Then $h/g=\alpha\beta$ and both complementary tests hold. Thus D handles an actual case of that proposal, not arbitrary defect units. For $c/b=-1$ the first operation already pays; otherwise the other three ratios and the four products are available. The auxiliary $r$ supplies the extra parity, not a consequence of the complementary tests.
+
+The second operation can also be seen as $M j/(r\bar i)$, where $\bar i$ is the other label in $\{a,b\}$. This makes explicit the difference between the two sides: on the inverse side it is a different funded ratio; on the direct side the factor $p$ switches type. In fact one may start with any $a,b\mid Y$ and a positive rational $r$ with **both** $r a,r b\mid Y$, using $\gamma=Y/(abr)$ even when rational, and computing the gcd in step 1 with the numerator of $r+M$ in lowest terms. Its denominator is a unit at $Q$, and $\gamma i=Y/(r\bar i)\mid Y$, so the proof is unchanged. The constructions below use the original integral version.
+
+### 8.1 Exact adaptive examples
+
+In `scripts/z120_multiplier.py` function `adaptive`, supply only $p$, the side, $Q=3675$, $s=5$, $a,b$. Factoring $g$ by trial division, loop over $r\mid g$ and apply step 1 with $t$ prime, then both nontrivial coprime labels $c<d$ with $cd\mid r$. All four rows find $t=7$. Each target slot has **exactly one** unordered ordinary completion even without the algorithm's restrictions. These are one-engine checks (EVIDENCE); replay as in §7. Here $Q$ itself has only one possible coprime second prime square; the choice among growing lists is in §§9–10. Primality here uses the full factorization of $p-1$ and the elementary Lucas test (for each prime power in it, some unit has order containing that prime power, so $p-1\mid\varphi(p)$). The final enumeration loops over divisors of $(MY)^2$ and does not assume the selected gcd or type.
+
+|side|$p$|$(a,b)$|$(c,d)$|$\gamma$|winning operation $(i,j)$|
+|---|---:|---|---|---:|---|
+|inverse|389796898029557209|569,19|7919,9781|179|product 19,9781|
+|inverse|404957347859569|173,2473|23,7177|11|ratio 173,7177|
+|direct|35374027016430601|569,19|7919,9781|179|product 19,9781 (I)|
+|direct|966393649190881|173,2473|23,7177|11|ratio 173,7177 (II)|
+
+In the product rows $c/a=+1$ on **every** block. Not only does that root have the wrong sign, none of the four unadjusted crossings works. In both inverse rows the two lifts are clean. The larger checks next are existence proofs, not extrapolations from this table.
+
+## 9. Both orientations at genuinely large search height
+
+**Theorem E (PROVED relative to the prime and minorant inputs below).** Fix $0<\kappa<1/4$, $4\kappa<\lambda<1$, and any fixed positive integer $M_0$. On arbitrarily large scales $P$, there are parameters $Q=ks^2$, $\log Q\asymp(\log P)^\lambda$, with $s$ a prime $1\bmod M_0$, and $J\asymp (\log P)^\lambda/\log\log P$ distinct prime squares exactly dividing $k$ (not necessarily the only ones), with the following property. Take **any nonempty subproduct** of these squares as $t^2$. Independently choose either operation of (9) on **each** of the inverse and direct sides. For $P^{1-o(1)}$ primes $p\in(P,2P)$, $p\equiv1\pmod{840}$, simultaneously:
+
+* $H_{\rm ES}(p)>\exp((\log p)^\kappa)$, for the seven ET searches of [z78 WILD_ES §6](../z78/WILD_ES.md). No fixed menu from those searches covers this family.
+* The start on the inverse side is a clean Type I lift of a **fixed** eligible prime gcd $g_0$, one actual prime short before twisting. It has a companion test of the opposite Jacobi sign at the very same auxiliary prime $w$ (§9.1). Its labels before computing the large cofactor are independent of the chosen $t$ and of the two operations. Its original defect is **not** an involution.
+* Refactoring that cofactor gives (8) and the adaptive choice of $t$ in D, with $c,d$ both dividing $r$ exactly once. There is also such an overlapping pair on the direct side. At **each** of $pZ$ and $X$, $Z=(pQ+1)/4, X=(p+Q)/4$, the ordinary completion is unique up to exchange and comes from the chosen operation. Thus in particular the two inverse donors after refactoring are clean at $ps^2,pt^2$, but the original crossing by ratios may be impossible even though the alternative succeeds. On the direct side one can force either Type II alone or Type I alone at $X$.
+
+This is an existence theorem for subpower-parameter families of actual primes. The populations for uniqueness can be different after the choice; §9.4 realizes many choices on the **same** primes without uniqueness. It does **not** adjust a given prime's digits, give relative density one, or improve the ET period record. It puts the positive splice beyond every fixed seven-chart menu while controlling what actually paid, not just the available projections.
+
+### 9.1 Preserve the small search gap; prepare the soluble and insoluble signs
+
+Use the clean-scale prime transfer of §6.3, $P=U^A$. Use also the pre-transfer construction in [z111 STEER §§1–4](../z111/STEER.md), including its z111 BLIND, z78–79, O13 and ET inputs, without the terminal witness and auxiliary size primes. We specify the interface since the cost matters. Choose $\kappa<\nu<\lambda/4$ and a small $\epsilon>0$ with $(4+\epsilon)\nu<\lambda$. At cutoff $T$ with $\log T\sim(\log P)^\nu$, take two initial digits per odd prime in the preload there. Prescribe a nonsquare at one sufficiently large fixed prime $g_0\equiv1\pmod4$, and $1\bmod840$. This is an allowed constant-density choice. In particular at $g_0$ neither $1$ nor $-1$ occurs. The selected initial digits fix $p\equiv v\pmod{g_0^2}$. The first two bullets of STEER §4 applied after (6), and multiplication by the fixed-fibre indicator, give a real minorant of the simultaneous progression and seven-chart avoidance below $T$ on unit residues, with
+$$
+ \log(1/\mu)+\log D_*\ll(\log T)^{4+\epsilon},
+$$
+where $\mu$ is its whole mean and $D_*$ its level. Its absolute first moment is $\le1.03\mu$ and all cell primes are $\le T$. Multiplication by a reduced progression indicator of modulus $W'$ on disjoint larger primes divides the mean and absolute moment by $\varphi(W')$ and raises the conductor bound to $D_*W'$. The §6.3 transfer therefore gives $\gg P\mu/(\varphi(W')\log P)$ primes whenever $D_*W'\le U$ and all cell primes are below $P$. This is the minorant argument, not an independence assumption inside the primes.
+
+Choose a prime $\ell$ with $\log\ell\sim(\log P)^\lambda$, $\ell\equiv3\pmod4$ and $(\ell/g_0)=-1$, and a prime $a_0\asymp\ell^{1/100}$. Take as $t_i$ all primes $1\bmod{4g_0}$ between $\log\ell$ and $2\log\ell$. Fixed-AP PNT gives the stated $J$, and $\prod_i t_i\le\ell^{O(1)}$. All growing auxiliary labels chosen before the final prime transfer are $\ell^{O(1)}$ individually. Using CRT, size tags as in §6 and Linnik, choose primes $f'>f>\ell$ both in the classes
+$$
+ 7\pmod8,\qquad -v\pmod{g_0^2},\qquad 2\pmod{a_0^2}.
+$$
+All $\ell,t_i,f,f'$ split for $-g_0$ by reciprocity. Take a prime $w>4 f'$ with
+$$
+ a=a_0 w,\qquad 4g_0 a^2+1\equiv0\pmod{\ell f f'\prod_i t_i^2},
+ \qquad (w/f)=-(w/f').                                        \tag{10}
+$$
+Choose the root signs independently at the two primes 3 modulo 4; at $\ell,t_i$ choose lifts so that the valuations are **exactly** 1 and 2 respectively, by the nonzero derivative. This too costs only Linnik. Put
+$$
+ k=(4g_0 a^2+1)/f,\qquad Q=k s^2,
+$$
+where $s>4g_0 a^2+1$ is a prime 2 modulo $w$, 1 modulo $8M_0g_0^2 a_0^2 f f'$ (again Linnik, including a sufficiently large dyadic modulus). Hence $k,Q\equiv3\pmod8$. For later use, $Q\equiv f^{-1}$ modulo $g_0$ and $a_0$, $Q\equiv4/f$ modulo $w$. In particular $Q^2-1$ has none of these three prime factors.
+
+On top of the minorant impose
+$$
+ p\equiv-f+a_0\pmod{a_0^2},\qquad p\equiv-1/Q\pmod w.
+$$
+Then $g_0,a_0$ divide $Z$ exactly once: use $s\equiv1$ at the squares and $f k=4g_0 a^2+1$. We will also have $w\parallel Z$. For both $f_i=f,f'$ we have $4g_0a_0\mid p+f_i$, $a_0\parallel p+f_i$, but $w\nmid p+f_i$ since $p\equiv-f/4\pmod w$ and $w>4f'$. At $f$ the test lifts to $ps^2$:
+$$
+ ps^2+f\equiv0\pmod{4g_0a},\qquad k(ps^2+f)=4Z+4g_0a^2.
+$$
+The quotient by $4g_0 a$ is coprime to $a$ by the exact valuations at $a_0,w$. This gives the clean triple of §1 with first label $a$ and second $b_0=Z/(g_0 a)$. The soluble sign is $(w/f)=(p/w)$ by reciprocity since $-pf$ is a square at $w$; at $f'$ **no** square twist can make $w\mid ps'^2+f'$. Thus we have the two signs at one auxiliary prime with the same paid part and with $a_0^2<f<f'<w$. Compare [z120 LIULIFT §2](LIULIFT.md) at `58fd66e59`: this is the local data (2) there, not a claim that the two indices are in all its dyadic ranges or that its almost-all supply has compatible cofactors. Here $4g_0a^2$ is strictly between 1 and $s-1$, so $a/b_0\equiv4g_0a^2$ is neither sign at $s$.
+
+### 9.2 Plant overlap in both factorizations
+
+Now select $t$ as any nonempty product of the $t_i$ and put $L=k/t^2$; $\ell\mid L$ and $(L,t)=1$. Use the three signs $\alpha,\beta,\eta$ of §8. On each side take $\rho$ to be any element of $H$ to force the product branch, any element of $-H$ to force the ratio branch. Using separate labels on the two sides, require
+$$
+ b\equiv\alpha a,\qquad c\equiv\rho a,\qquad d\equiv\beta\rho a,
+ \qquad \gamma\equiv\eta/(4a^2)\pmod Q.                          \tag{11}
+$$
+On the inverse side keep $a=a_0 w$ as above. On the direct side take $a$ prime, with freely chosen unit $z=a\bmod\ell$ and $a\equiv1\pmod{Q/\ell}$. On both sides $b,c,d,\gamma$ are primes. All nine fresh primes can be chosen distinct, $>2Q^2$ and $\le Q^{O(1)}$, as in §6. Set
+$$
+ E_X=a b c d\gamma\ \text{(direct)},\qquad E_Z=w b c d\gamma\ \text{(inverse)}.
+$$
+Require $p\equiv-Q\pmod{E_X}$, $p\equiv-1/Q\pmod{E_Z}$ and an as-yet free nonsquare $p\equiv y\pmod\ell$. The extra disjoint modulus from §9.1 onwards is $W'=a_0^2\ell E_X E_Z$, the $w$ condition included only once. We thus get $P/(W'\ell^{o(1)})$ or more primes by the minorant, since $\log D_*+\log(1/\mu)=o(\log\ell)$ and $W'=P^{o(1)}$.
+
+On each side $g=Y/(ab)$ is integral, $\gamma\mid g$, $r=g/\gamma$ contains $cd$, and $r/M=\alpha/\eta=\delta$ reads back exactly $t$. In particular inverse $b$ is a divisor of $b_0$ discovered by the first factorization; replacing $b_0$ by $b$ does not change $s$ or $Q$ but raises the gcd to $g$. Both $a+b$ and $c+d$ are $<p$; by (8) and its second analogue the indicated lifts are clean on the inverse side. The denominator $pZ$ normalized from the **original** lift is preserved throughout. Step (9) gives an ordinary integral completion on each side. It remains to justify the valuation at $w$, uniqueness, and that hidden factors cannot supply the discarded orientation.
+
+### 9.3 Exclude rivals without assuming rough tails
+
+Write $X=E_X R$, $Z=g_0 a_0 E_Z R'$ and $W=8g_0^2 W'$. When counting exceptions only, drop all smaller digit requirements except the fixed ones at $2,g_0$. Each tail $N=R,R'$ lies in an interval of length comparable to $Y_0=P/E_X,\ PQ/(g_0a_0 E_Z)$ respectively, in one unit class modulo
+$$
+ m=W/(4E_X),\qquad m'=QW/(4g_0 a_0 E_Z)
+$$
+respectively. These moduli include $\ell$. For the unit assertion use oddness of both sides, the two exact valuations at $g_0,a_0$ for $Z$, and no collisions: $Q^2-1$ is prime to every marker on the other side. Also $(Z,Q)=1$. Thus $Y_0/m$ or $Y_0/m'$ is comparable to $P/W'$. A tail containing a marker from its own $E_X$ or $E_Z$ costs $O(P/(W'\ell)+1)$ per marker by the coprime progressions; remove these primes. In particular $w\parallel Z$ and both $c,d$ divide $r$ exactly once. We **do not** need squarefreeness of either tail.
+
+At level $Q$, test $F\mid Y^2$ for $4F=-1$ (both sides), and $4F=-p$ (direct only, equivalent to $F/Y=-1$). The latter counts each unordered Type II pair twice by complementation; these tests exhaust both types by $(Qy-MY)(Qz-MY)=(MY)^2$ and the three possible $p$-exponents on the direct side. Allocate the tail as $N=N_0 N_1 N_2$, so the tail part of $F$ is $N_1 N_2^2$. Use adjacent digits only on occurrences of any one prime: at valuation $v$ and desired exponent $e$ use $e$ ones and $v-e$ zeros if $e\le v$, and $e-v$ twos and $2v-e$ ones otherwise. Thus $(N_0,N_2)=1$. Let $N_j$ be the largest. Eliminate it modulo $\ell$ by the fixed total residue; the two others enter by
+$$
+ U=\prod_{i\ne j} N_i^{i-j}.
+$$
+If either of those two exceeds $\ell^{1/10}$, mark one that does. Fixing the other and all marker digits, the marked factor lies in at most two classes modulo $\ell$, by the nonzero exponent. For fixed smaller factors the largest lies in one progression by the unit assertion, costing $O((P/W')/\prod_{i\ne j}N_i)$ integers: the largest is $\gg Y_0^{1/3}$ and the modulus is $P^{o(1)}$. Summing the unrestricted factor harmonically costs $O(\log P)$, the restricted one $O(\ell^{-1/10}+\log P/\ell)$ by simple progression counting. Thus these exceptions cost $o(P/(W'\ell^{o(1)}))$ even **without** the small-chart restrictions. There are boundedly many digit assignments on the named markers.
+
+Now both other factors are $\le\ell^{1/10}$; $U$ has odd numerator and denominator at most $\ell^{3/10}$, and $U=1$ over the rationals requires both factors 1 by the adjacent-digit rule. Write $e_i\in\{0,1,2\}$ for exponents on the named markers. On the direct side set $E=e_a+e_b+e_c+e_d$. By (11) a hit requires, up to sign,
+$$
+ 4^{1-e_\gamma} y^{j-\epsilon} z^{E-2j-2e_\gamma} U=\pm1\pmod\ell,
+ \qquad \epsilon=0\ (\mathrm I),\ 1\ (\mathrm{II}).
+$$
+Choose the nonsquare $y$ and unit $z$ in §9.2 to forbid every such equation with a nonzero exponent on $y$ or $z$: there are $O(\ell^{1/5})$ choices of small factors and boundedly many exponents, each test excluding $O(\ell)$ pairs. For zero exponents the equality lifts to the rationals by size, forcing $e_\gamma=1$, $U=1$. Thus $j=\epsilon$ and $E=2+2j$.
+
+On the inverse side put $z'=a\bmod\ell$; $(z')^2=-1/(4g_0)$ by (10), and $\gamma\equiv g_0\pmod\ell$. Put $E=e_w+e_b+e_c+e_d$. The corresponding necessary equation is
+$$
+ 4^{1+j-e_{g_0}-e_\gamma}(z')^{E-2e_{g_0}-2e_\gamma} a_0^{e_{a_0}-e_w} U=\pm1\pmod\ell.
+$$
+Square and substitute for $(z')^2$. Both numerator and denominator are $O_{g_0}(\ell^{6/10+4/100})$, so again equality holds over the rationals. Since the tail is prime to $2g_0a_0$, valuation at $g_0,a_0,2$ in turn forces
+$$
+ E=2e_{g_0}+2e_\gamma,\qquad e_{a_0}=e_w,\qquad e_{g_0}+e_\gamma=1+j,
+ \qquad U=1.
+$$
+In particular $|e_{g_0}-j|\le1$. Reduce now at $s$. By (11), $4Z=1$ there and the just-derived sums, $4F=\pm(4g_0a^2)^{e_{g_0}-j}$ modulo $s$. Since $1<4g_0a^2<s-1$, this forces $e_{g_0}=j$, $e_\gamma=1$. This exclusion is why the extra natural, initially **wrong** determinant can be present without supplying an unintended exit.
+
+**Final list.** On either side $j=0$ gives precisely the candidates $F=\gamma i j'$ with $i,j'\in\{a,b,c,d\}$ allowing repetitions. Diagonals and same-pair products have sign $\eta,\eta\alpha,\eta\beta$, never all minus. At $j=1$ the candidates $F/Y$ are balanced signed words on the four labels, digits $-1,0,1$ of sum zero. Using all four gives sign $\alpha\beta$ since every label appears once and inverses of signs agree. Neither that, the identity, nor a within-pair ratio works. The $j=2$ case is just inverse-side complementation of $j=0$. Hence only (9) remains. Its unique winner proves the assertion. This proves E. ∎
+
+### 9.4 Many different adaptive partners on the *same* prime
+
+**Corollary (PROVED, same inputs).** Keep the same first launch and the seven-chart lower bound. Choose up to
+$$
+ m=\left\lfloor (\log P)^{1-\lambda}/\log\log P\right\rfloor
+$$
+different nonempty subproducts as in E; there are more than $m$ choices for large $P$. Prescribe the winning operation in (9) separately for each and on each side. Then $P^{1-o(1)}$ primes work **simultaneously** with different ordinary completions for the different choices at each slot. Here uniqueness applies only within each eight-test splice, not at the slots. If $1/2<\lambda<1$ all $m$ second multipliers can be distinct primes.
+
+Indeed keep the same $a,b$ per side, as $\alpha$ is fixed (positive on $s^2$, negative on all of $k$). Introduce separate $c,d,\gamma$ per choice and per side by (11), with pairwise distinct tags on the large markers. This costs $\log W'\ll (1+m)\log\ell=o(\log P)$, since $m<Q$ so the primes individually still cost $Q^{O(1)}$. In the definitions of $E_X,E_Z$ include all these fresh factors. Transfer exactly as before. Remove only repetitions at named primes, at cost $O((m+1)(P/(W'\ell)+1))$ as in §9.3. No roughness or rival exclusion is needed. The eligible $r$'s are $g/\gamma$ in the one actual factorization; the extraction of $t^2$ in D recovers the different prescribed squares. All second pairs divide their corresponding $r$, with **both** labels consumed there. In fact for a fixed choice at the inverse budget, multiplying $r$ by either $c/d$ or $d/c$ would put exponent 2 on a prime available only once in the signed ratio box. The two orientations of (9) avoid that error.
+
+For distinct choices the winning ratios use different private primes of the **same integer** in $j/i$, even up to inversion. Products $F=\gamma i j$ are also distinct and $<p$; on the inverse side each complementary factor $Z^2/F$ is $>p$ for large $P$. No inverse ratio can coincide with a product in either orientation, since $Z j/i$ and $Z i/j$ both use the unnamed tail $R'>1$, absent from the products. On the direct side the two types distinguish them. This proves the claimed simultaneous statement.
+
+## 10. Exporting many ordinary solutions from one launch past the seven-chart barrier
+
+**Theorem F (PROVED relative to the inputs of E and Brun–Titchmarsh).** Keep the parameters of E, with the simultaneous choice of up to $m$ different $t$'s and either operation per side and per $t$ as in §9.4. For any sufficiently small fixed $\xi>0$, there are at least $P^{1-2\xi-o(1)}$ primes $p\in(P,2P)$, $p\equiv1\pmod{840}$, with
+$$
+ H_{\rm ES}(p)>\exp((\log p)^\kappa)
+$$
+and the following. From **one** original clean launch $a,b_0$ with the two opposite-sign tests of §9.1, the cofactor choices in D give at least
+$$
+           \exp\left((\xi\log 3-o(1))\frac{\log p}{\log\log p}\right)       \tag{12}
+$$
+**distinct ordinary completions at $pZ$ per $t$**. At the same $p,Q$ they give this many per $t$ at $X$ too. The designated sets per $t$ are disjoint at each slot; the direct ones can thus include this many of **each type** when $m\ge2$. The second pair $c,d$ always has private primes dividing $r$ once, one for each label. No uniqueness at either slot. The pinned initial labels here are $g_0,a_0,w,f,f',s$, not the refactorizations including $b$. This is a joint lower bound, not a record claim for unrestricted counts.
+
+The **order of the logarithm** in (12) is best possible at a single slot of either indicated form with $Q=p^{o(1)}$, regardless of chart avoidance. Indeed the split equation gives at most $3\tau(Y^2)$ choices. Primes $\le z=\log Y/(\log\log Y)^2$ contribute $O(\pi(z)\log\log Y)=o(\log Y/\log\log Y)$ to its logarithm by PNT. For larger primes use $2e+1\le3^e$ at valuation $e$, and $\sum_{q>z}v_q(Y)\le\log Y/\log z$. Thus the upper coefficient in place of $\xi\log3$ is $\log3$, not claimed to be attained.
+
+### 10.1 Paying for the extra small factors
+
+Here the desired extra primes have size comparable to $\log P$, **below** the avoided chart cutoff $T$. Treating their progressions as disjoint from the minorant would be invalid. Instead we vary the *prime square multiplier* on a scale much smaller than the extra product. Only one- and two-atom projection bounds on its law will be needed.
+
+Make $a_0$ a second sufficiently large **fixed** prime $1\bmod4$ different from $g_0$, and prescribe a nonsquare there as at $g_0$ in the random safe path of STEER §2. If its digit is $v_a\bmod a_0^2$, take $f,f'\equiv-v_a+a_0\pmod{a_0^2}$ instead of 2. Carry out §9.1 through (10) and $k$, using only these fixed-prime digits of the path. Conditional on the entire path, draw a prime $s$ uniformly in $[H,2H]$, $1\bmod 8M_0g_0^2 a_0^2$, where $H=(4g_0 a^2+1)^3$. Exclude the boundedly many classes at $w$ with
+$$
+ s^2=1,\quad s^2=f/f',\quad\text{or}\quad s^2=\pm f\pmod w.
+$$
+These exclusions cost $o(1)$ relative mass by counting all integers in those classes and applying fixed-AP PNT. Thus $s>4g_0a^2+1$, $Q=s^2k$, and $p=-1/Q=-f/s^2$ at $w$ will still give $w\nmid(p+f)(p+f')$. Neither $s=1\bmod f f'$ nor $s=2\bmod w$ is necessary. For **any** modulus $D\le T^2$ supported on the two prime intervals below, each unit prescription on $s\bmod D$ has conditional probability $O(1/\varphi(D))$ by Brun–Titchmarsh since $\log T=o(\log H)$. All constants can depend on fixed initial parameters.
+
+Take two disjoint prime intervals $[\log P,2\log P)$ and $[2\log P,3\log P)$, omitting divisors of $k$ (at most $O(\log k)=o(\log P/\log\log P)$). At the first permit replacing the original path coordinate of $p$ by $-Q$, and at the second by $-1/Q$, as units at that prime to **all** precisions. Call these the extra choices. On any subset of these primes of product of powers $D\le T^2$, the extra choices meet a prescribed pattern with conditional probability at most
+$$
+                  O(2^{\omega(D)}/\varphi(D))
+$$
+by the at most two roots per prime power in $s$. This is not a joint independence assertion for the two entire intervals.
+
+Use the notation of STEER §§2–3 locally: $L_*=\log T$, $Y_*=L_*^K$, $B=L_*^{4+\epsilon}$; take $K$ so large that $Y_*>3\log P$, while $B=o(\log P)$. For every atom replace the prefix indicator in $Z_E$ by the indicator that **either available choice** meets that prefix, independently at each coordinate. This envelope covers all mixed paths and projections. Estimates (4) and (5) there still hold, with a larger absolute constant in place of their constant $R_q=8$. Here is the full probability check. For a single prescription modulo $d\le T^2$ supported through $Y_*$, union over the subset on which the extra choice is used. Condition first on the original path; apply the preceding bound on that subset, zero if any required replacement is unavailable. Integrate over the path for the original prescriptions on the complement, using STEER (3). Summation gives $O(10^{\omega(d)}/\varphi(d))$. In the second moment the two prefixes at a prime may use *different* choices and be inconsistent. **Drop the shorter requirement**, keeping one of maximal precision, before applying this bound with $d$ the lcm (at most $T^2$). The two totient weights still cost at most $q^{\min(i,j)}$ after the probability denominator; this is exactly the gcd loss in STEER (5). The remaining harmonic moment and large-prime estimates there use only these bounds. Thus one can fix the path and $s$ with
+$$
+ \sum_E Z_E(1+\log m_{Y_*})\ll L_*^{3+\epsilon/4},\qquad
+ \sum_{E:q\mid m_E} Z_E\le(3/4)\log\beta\quad(q>Y_*),
+$$
+where $m_E$ denotes the atom modulus and $m_{Y_*}$ its $Y_*$-smooth part.
+
+For **every** atom supported through $Y_*$ possible on some mixed path, ban the extra choice at **all** its interval primes. Such an atom has $Z_E\ge1$ by using every full prefix. The number of banned primes is therefore $O(L_*^{3+\epsilon/4})=o(\log P/\log\log P)$ by the log weight. No full atom can now occur on any surviving path: it could only use original digits on its support, where it was excluded to start with. Each interval still supplies
+$$
+ n=\left\lfloor\xi\log P/\log\log P\right\rfloor
+$$
+primes by PNT. Choose $n$ per side, commit to the replacement there, and take original digits elsewhere. Initially fix one digit at these primes in addition to the usual preload through $B$. The same extra-digit charging following STEER (5) now costs $o(\log P)$ on top of the $2n$ new digits. In §9.1's minorant notation the conclusion becomes
+$$
+ \log(1/\mu),\ \log D_*\le(2\xi+o(1))\log P,
+$$
+**each**: the preload costs $\log$ modulus $(2\xi+o(1))\log P$ and the remaining conditional mean loss and extra level are $\exp(o(\log P))$. Choose $2\xi<1/A$, $\xi<1/10$, with $P=U^A$ as in §6.3. We can still append any disjoint $W'=P^{o(1)}$ on larger primes. We have forced products $B_X\mid X$, $B_Z\mid Z$ of $n$ distinct primes each, at the same time as seven-chart avoidance on the minorized fibre.
+
+### 10.2 Converting the factors into distinct splices
+
+Per side and per $t$, use the total residues (11), but choose $\rho=-\alpha$ to elect the ratio $c/b$, or $\rho=+1$ to elect the product $\gamma b d$ (since $\eta\alpha\beta=-1$). The following assignments precede the choice of the large marker primes. Write $B$ for that side's $B_X$ or $B_Z$.
+
+* For a ratio, assign each prime of $B$ to $b$, to $c$, or to neither. Keep a most common ordered pair of residues of the two assigned products modulo $Q$.
+* For a product, assign digits $0,1,2$ on the primes of $B$. Assign every prime with digit $\ge1$ to $\gamma$, and in addition those with digit 2 to $d$. Keep a most common ordered pair of residues of these assigned products as above. This overlap is intentional: $d\mid Y$, but $d$ need not divide $r$ in full.
+
+Each retained list has size $\ge3^n/Q^2$, giving (12) since $\log Q=O((\log P)^\lambda)=o(n)$. Finish each label by **one** large prime marker compensating for its fixed assigned residue in (11), using the same marker for the whole list. Keep $a$ per side as in E; take the markers of $b,c,d,\gamma$ distinct for each side and $t$. Force these markers into the designated $Y$ to valuation one, also $w\parallel Z$, by one extra digit at each (the affine slope there is a unit). The new disjoint modulus including the original large-prime requirements costs $\log W'\ll (1+m)\log\ell=o(\log P)$; the $a_0$ condition is now already in the preload. Thus the §9.1 transfer proves the asserted prime count. No tail exclusions are needed.
+
+For every retained assignment, $ab\gamma\mid Y$, $c,d\mid Y$, the prime markers of $c,d$ divide $r=Y/(ab\gamma)$ once, and (11) reads back exactly $t$. In the inverse launch $b\mid b_0$, and $a+b,c+d<p$ since each label is $\le P^{\xi+o(1)}$. Thus the refactored and second inverse pairs are clean, including when $d$ and $\gamma$ overlap. For ratios the signed valuations of $c/b$ recover every choice, and the large markers distinguish the orientation and $t$. For products the valuations of $\gamma b d$ recover every digit and again a marker distinguishes $t$. Inverse products are $\le P^{2\xi+o(1)}$, while the two ratio factors $Z c/b,Z b/c$ are $\ge P^{1-\xi-o(1)}$, and the complements of products are $\ge P^{2-2\xi-o(1)}$. Hence there is no duplication even modulo exchange (on the direct side use the type, and the unique factor divisible by $p^2$ for a product). This proves F. ∎
+
+### 10.3 Also steering the least nonresidue
+
+**Corollary (PROVED, additionally relative to Pólya–Vinogradov and Siegel–Walfisz).** The prime $g_0$ in F can instead be the **least quadratic nonresidue**, of size $\asymp\log p$, with the same multiplicity (12). More generally one may prescribe any Legendre signs on the primes from a sufficiently large absolute constant through $c\log p$, for a sufficiently small fixed $c>0$, taking the eligible $g_0$ just beyond this range. Here the prime count becomes $\ge P^{1-2\xi-\zeta-o(1)}$ for any small fixed $\zeta>0$ with $2\xi+\zeta<1/A$, using e.g. $c=\zeta/4$.
+
+Take $G=\zeta\log P$ and choose $g_0\equiv1\pmod4$ prime in $[G/2,G]$. We may arrange $\gg y/\log y$ distinct primes $t_i\in[y,2y]$ splitting for $-g_0$, $y=(\log P)^\lambda$. Indeed among the $N\asymp y/\log y$ primes $t\equiv1\pmod4$ there, the sum of $(b/t)$ has second moment summed over **all integers** $G/2\le b\le G$ bounded by $O(GN+N^2 y\log y)$, by the diagonal and Pólya–Vinogradov at the product of two distinct primes. Only $O(G/N+y\log y)=o(G/\log G)$ choices of $b$ have absolute sum $>N/2$; use fixed-AP PNT. Choose $\ell$ as before, now by Siegel–Walfisz in a reduced class modulo $4g_0$, a fixed power of $\log\ell$ at most, prescribing $(\ell/g_0)=-1$. This gives the same number order for the prime-square options, and (10) is unchanged.
+
+In STEER's original path use the desired signs through $G/3$, a nonsquare at $g_0$ and, for the least-nonresidue version, squares at **all** primes below $g_0$. This is allowed directly by the sampling proof of STEER §2: use the half-density choice at any of the successive primes through $Y_*$, not just through $B$. The same original bound (3) with $R_q=8$ holds. Keep $a_0$ fixed and use its actual digit $v_a$ as in F without prescribing a nonsquare there. The exact valuation in $Z$ is unchanged; we no longer exclude rival completions, so $Q^2-1$ need not be prime to $a_0$. In the choice of $s$, use Siegel–Walfisz to count the base progression, of modulus $8M_0g_0^2 a_0^2\le(\log H)^{O(1)}$. The exclusions still cost $o(1)$ by counting integers. For the conditional bound use Brun–Titchmarsh at the **product** of that base modulus with $D$ supported on the two intervals in §10.1; the moduli are coprime and $\log D=o(\log H)$, so the base totient cancels. All sizes remain as in F.
+
+Finally fix first digits through $g_0$ as well as a second digit there before charging extra digits; this costs at most $(\zeta+o(1))\log P$ more in log modulus by PNT. No replacement touches these primes. The estimates, choices and transfer in §10.1–2 follow with the stated changed exponent. For the least-nonresidue version use reciprocity and multiplicativity; taking different operations at two direct partners gives both types at that slot. ∎
+
+## 11. Self-attack and the remaining task (Assessment)
+
+* **What improved.** Starting at an actual inverse lift, choose $b$ from its cofactor, not a second independently promised triple. Look for an involutory divisor of $g$ and take the square part prescribed by step 1 of D. The extra sign correction is paid by $\gamma$; the four initial ratios alone cover only one parity. Both the choice of a second multiplier and the correction can now use overlap rather than require independent budgets. The example at 389796898029557209 needs the alternate operation; E shows this need is not confined to small chart heights.
+* **What did not.** In E the second set of prime progressions fixes factors of the *given* $Z$ and $X$ by selecting $p$. This is a prime construction, not an algorithm to impose these classes on an already prescribed prime. Neither LIULIFT's two signs at the same $w$ nor the clean solution with $b_0$ guarantees the refactorization. In fact for $s>4g_0a^2+1$ the original $b_0$ always fails (8). No assertion that a large fraction of LIULIFT's auxiliary primes close is made. The additional freedom in C without the residue conditions of D still does not suffice. Theorem F varies $s$ to get good projections on moduli up to $T^2$ and then varies $p$ to meet all selected constraints simultaneously. It does **not** make $s$ uniform modulo the final product. In particular at fixed $p$ those interval-prime divisibilities are no longer choices for the path.
+* **Screens.** F1: $g_0$ is a nonresidue and the clean starting input has nonsquare kernel; odd squares cannot launch it. F2: the closing implication itself has an analogue with 8 replacing 4 and changed product residues, so it is **not** an unconditional 4-specific supply step. In E, $Q\equiv3\pmod8$, $X,Z$ odd; the two slot formulas with 8 do not even yield integers. The 131 and 241 controls in §7 remain failures. F3: no inference at 4545; the direct scaled slots in D are explicitly not clean. F4: neither the completed ratio nor product is required to be (★), and the all-size common-slot failures in §7 still exclude relying just on the two clean inverse donors at those primes. E uses a different, unbounded population. No averaging step proves anything at a prescribed prime.
+* **Next lead.** On an inverse row with (8) and $r$ in step 1, the divisors $a,b,ra,rb$ of $Z$ already give all four sign patterns relative to $a$ with positive $s$-sign. Only **one** further divisor whose square equals $a^2$ modulo $Q$ with negative $s$-sign is needed when $L,s^2,t^2$ are prime powers (more generally require block signs). Try to force a change of this sign by varying the *initial* root prime $w$ and keeping track of the actual cofactors, or a box exit at a different slot when the four-class face persists. A prime supporting the signs at two different offsets is not that fifth divisor.
