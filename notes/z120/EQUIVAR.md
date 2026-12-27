@@ -1,16 +1,18 @@
-# z120 EQUIVAR — the marked vector in a regular point lattice
+# z120 EQUIVAR — marked vectors and a quadratic-field leading-term test
 
 ## §0
 
-Result: At a prime window, readings on individual **odd** twists with constant log precision determine integral completability; a totally positive integral change of the marked operator, invisible in every proper quotient, can toggle it even on complete prime windows.
+Result: Individual odd-twist readings determine integral completability where integral images can fail; in a second pass, a noncancelling quadratic-field coefficient test on `REGULATOR.md`'s pencil separates a short rational direction from twist rank, with a sharp exponent 1/2 for the auxiliary near-floor height supply.
 
 Label: PROVED (finite algebra; §2 rel. elliptic heights and Nagell–Lutz; §4 rel. standard elliptic local factors, Hasse, modularity, Kummer theory, Chebotarev, Hoeffding, fixed-AP PNT and Dirichlet; §5 rel. Dirichlet GRH, smooth explicit formula, Mertens and linear sieve; §§6–7 rel. Dirichlet, Linnik, BV, BT, Mertens, linear and higher-dimensional sieves and the `../z111/STEER.md` §4 clean subsequence input). CERTIFIED (finite examples, §8). CONDITIONAL on Dickson only for the indicated infinite complete-window extensions. Assessment for manuscript transfers.
 
 Scope: Tests and obstructions at specified windows, **not ES or positivity at every prime**. The calibrated central statistic is a ratio with and without punctures. Its local evaluation is elementary; for the products of elliptic curves used here continuation is available classically. The common instrument in §4 can be fixed before p is given, but selecting the readings uses the actual factorization; neither the external manuscripts nor the test supplies a successful window.
 
+Second pass (§§9–13, separate from §§1–8): PROVED rel. `REGULATOR.md` at `08b16ed24` §§2–6,10,12–13 (including its sieved k supply only where cited), standard elliptic heights, reduction, Kummer theory, modular quadratic twist sign, divisor bounds and elementary geometry of numbers. The analytic implication is CONDITIONAL on the stated 387 rank, finiteness and leading-coefficient inputs; finite arithmetic §13 CERTIFIED, one engine only. No universal leading-term estimate, no ES proof or disproof.
+
 Review: none
 
-Triage: METHOD-CX
+Triage: METHOD-CX (§§1–8); TARGET variant / scoped lower-tail restriction (§§9–13), not a new unconditional ES target
 
 STATUS delta: none
 
@@ -262,3 +264,232 @@ Finally map `ℤ[G]` to `ℤ[C_m]` by taking the sign as a scalar. The result on
 **What survives (Assessment).** The striking point is that erasing phases need not be fatal, whereas replacing a marked generator by its entire integral equivariant image can be. Even at an arbitrary large fixed p we can calibrate one common source and keep the exact class through bounded log errors. But the right side of (2) is a local ratio: the global leading term, its regulator and the twisted rank all **cancel**. The resulting observable can be built from the true factors, not forced by a positivity theorem for the ambient variety. It would be circular to assert a prescribed pattern of the individual differences for free. Neither the order comparator nor the magnitude statement in VIII yields an ES implication here.
 
 **Next test.** At the levels in §5 try to transport **individual centered scores** between rows using the common B, rather than compare their unmarked energies. In the sparse sample model a miss forces the corrected log vector within RMS `7/64` of the Fourier image of an integer C with `‖C‖₁=2n`, whose uniquely read inverse classes have no odd signed relation. To exploit more than pair cancellation, exclude that set even when `‖C‖₁=2n` (the 227 example). This requires a new comparison on the **large-prime part**: their local punctures are private to the rows except p, and the four-phase average on all other rows removes their first three harmonics. The explicit aggregate substitutions of §§6–7 fail. A transfer would have to constrain how these disjoint parts can vary at one p, or use further global readings that do not cancel. No such inequality is obtained here.
+
+## 9. Second pass: keep the global leading term; separate the two characters integrally
+
+The first pass through §8 was pinned at `3266c58bd`. New notation; no punctures or factorization of a prospective ES window. Use **one** coefficient of `L(E/F,s)=L(E,s)L(E^D,s)` over moving imaginary quadratic fields F, **not** a ratio between L-functions. We will not ask for either individual order as input on the constructed family. Even the alternative “one old rational point, two twist directions” can be excluded by size. The remaining problem is a lower tail of normalized leading values. In §10 the auxiliary direction can be supplied within **additive O(1)** of its ramification floor on every fibre. In §11 a strict coefficient bound would then force the rational hit. In §12 we count the auxiliary supply uniformly over the moving menu, bound the much thinner success set, and raise the allowed coefficient by a factor asymptotic to **4/3** off a sparse exceptional set, without producing an actual passing coefficient.
+
+Use the broad menu (23) of `REGULATOR.md` (pin `08b16ed24`; 'R' below). Briefly, for `m=2p` with p odd prime, `m^.256≤k≤m` odd, put
+
+    Y=(m/k)^(1/3),   K=kY,   A=log K−(log k)/2,   N=m+t,
+    0<t≤δY,   4|t,   1.5Y≤s₀≤2Y,   k|m+s₀,   d₀=s₀−t positive squarefree.
+
+Here δ is sufficiently small fixed and m sufficiently large. On
+
+    E:  y²+(ktx−k²m)y=x(x+k)²,      P=(−k,0),      h=H(P)
+
+use the **absolute** canonical height H for `2[O]`, i.e. the naive x-height limit. Write Δ for this equation's discriminant `−k⁷N²(−16+27km²+18kmt−kt²+k²mt³)`, `|Δ|≪m¹²`. No minimality or coprimality hypotheses. Let Γ impose `E₀(ℓ)+ℤP` on rational points at every finite prime, using nonsingular reduction on this equation. By R §§2–6,10,12, Γ is torsion-free, P primitive, `h=A/2+O(1)`. Let μ be its first nonzero **squared** projected length perpendicular to P, infinite if there is none. For small fixed δ, `μ≥A`: R's real cost is bounded below by a positive constant, and a projected length squared ≤A would have lift height ≤`A+o(1)` by R (10). R Theorem F gives
+
+    μ ≤ (1+c)A  ⇒  p=4kuvw−u−v,  2(u+v)=s₀,  2w=d₀,  u,v,w>0.                 (5)
+
+Use `c=.002` throughout, or `.01` for k with no prime factor below `m^.016`, or `.10` for `k≥m^.9`. This gives the actual ES denominators `uvkw,pvkw,pukw`. It is not a test of a squareclass or of solubility over F.
+
+**Screens before transfer.** F1–F4 are R §0's for (5): no decoded positive word on odd squares, odd `kw` not the numerator-eight adaptation, no such word at 4545 or at the fourteen (★) zeros, the sole 3361 word off the small scaled range. No assertion about a small-m onset. The auxiliary construction below does not distinguish primes from odd composites. In particular it works even on R §13's thin block with its counting obstruction; we do **not** target that block alone. The extra analytic hypothesis must discriminate. No inference from an average over p, over all curves, or even over all twists of one curve.
+
+Let `F=ℚ(√D)` with D negative fundamental, **split at every prime of 6Δ**, generator σ of the Galois group. Define
+
+    M = (log |D|)/4 + (log K)/2,      M ≥ 3A,
+    Λ = {R'∈E(F): (R'₁,R'₂) ∈ E₀(ℓ)² + ℤ(P,P) at each ℓ|Δ}.
+
+The subscripts are the two local embeddings. The **same multiple** at the two places is important. Λ is a stable finite-index subgroup and has rational part Γ. Let `π₋=(1−σ)/2` in the real point space modulo torsion. This is orthogonal projection, **not** multiplication by an integral character sum. Write `W=π₋Λ`, a lattice since its double lies in the point lattice.
+
+**Ramification floor (PROVED).** Λ is torsion-free, `ker(π₋|Λ)=Γ`, and
+
+    0 ≠ v ∈ W  ⇒  H(v) ≥ M−1.                                                (6)
+
+Indeed if `Z=R'−σR'≠O`, then at every ramified prime ℓ, good and odd, Z reduces to the origin by inertia. In the local degree-normalized sum it contributes at least `log ℓ`: a pole has even order ≥2 upstairs and ramification index two. One cannot charge `2 log ℓ` just because `x(Z)` is rational. At every prime of Δ the diagonal condition puts Z in `E₀`, so there are no negative finite costs. The other good places cost nonnegatively. At infinity use R (6) on the scaled equation, now over **ℂ**. The max norm of the limiting duplication pair `(X⁴−2XZ³,4X³Z+Z⁴)` on max-norm-one inputs is ≥1/2. For `Z=1`, if the second term is smaller, `1/2<|X|` and `|X³|<3/8`, giving the bound by the first. For `X=1`, if the first is smaller, `|Z|³>1/4` and use the second. Thus the scaled norm lies in `[1/4,16]` for the small parameters here. The archimedean contribution is `2 log K+log⁺|x(Z)/K²|` with error between `−(log 4)/3` and `(log 16)/3` by telescoping. Hence `H(Z)≥4M−1`. This excludes nonzero torsion differences as well as proving (6); a torsion point of Λ must then belong to Γ. The determinant for the absolute pairing satisfies exactly
+
+    det Λ = det Γ · det W.                                                     (7)
+
+Use a basis of the kernel and lifts of a basis of W. No assumption of splitting of the **integral** point module was used. In particular in the entire field lattice Λ any nonzero projection off P of cost ≤`(1+c)A` already comes from Γ. Taking just the trace of an arbitrary independent point would not give this.
+
+## 10. Supply at the floor, simultaneously with the bad-place conditions
+
+**Theorem (PROVED).** On **each** fibre above, for any real `Z≥m^13` there are
+
+    ≥ K² Z² (KZ)^(−o(1))
+
+**distinct fields** as in §9, `|D| ≍ K⁶ Z⁴`, with an explicit anti-invariant point `U∈Λ`,
+
+    H(U)=M+O(1)=log Z + 2 log K + O(1).                                      (8)
+
+All constants here are uniform. In particular U gives a **primitive projected direction**, not just a twist point. If the anti-rank is one then `Λ=Γ⊕ℤU`. These statements neither require nor imply a second rational point. The power 13 is for a simple moving-coefficient proof, not an optimized field size.
+
+*Proof.* Write
+
+    C(a,b)=4a(a+kb)²+(kt a−k²m b)² b,       D=b C(a,b)/(2¹⁰·3²).
+
+Choose integer pairs in `Z≤b≤2Z, −4K²Z≤a≤−3K²Z`. Thus `−4≤a/(bK²)≤−1.5`. The discriminant in y on the scaled equation at z differs from `4z³+1` by `O(δ)+o(1)` here, hence is negative and separated from zero. In particular `−C≍K⁶ Z³`. Require
+
+    b=2⁸·3² b₀,   b₀≡a≡1 (24).
+
+Then `C/4≡1 (24)`, `D=b₀ C/4≡1 (24)`. At each `ℓ≥5` dividing Δ take b nonzero mod ℓ, and choose `a/b` such that `C(a/b,1)` is a **nonzero** square mod ℓ. Indeed the cubic has a repeated root (complete the square). This root is rational by uniqueness, and after removing the square factor the remaining factor is linear. Exclude the repeated root and the zero of the linear factor; at least `(ℓ−3)/2` choices survive. Since `b C(a,b)=b⁴ C(a/b,1)` this is the desired splitting. By CRT take **all** the resulting progressions, common modulus `J≪m¹²` supported on `6Δ`. The number of pairs per progression is `≍K² Z²/J²`. Write `ρ` for the number of these progressions divided by `J²`. Then `ρ≥m^(−o(1))`: the density at each prime ≥5 is bounded below by an absolute positive constant, and `ω(Δ)=o(log m)`.
+
+Here are details of the moving squarefree sieve; no uniformity extrapolated from a theorem for a fixed form. At a prime `ℓ∤J` discard pairs with `ℓ²|b C(a,b)`. For a primitive pair this requires one of at most four projective roots mod `ℓ²` (the b-line or a simple lifted root of the cubic). Nonprimitive pairs cost another `1/ℓ²`. The total fraction modulo `ℓ²` is at most `5/ℓ²`. Up to `L=m^.2` the box count in each residue within any one progression has relative error `O(J L²/Z)=o(1)` by CRT. The union bound suffices since `5∑_{j≥5, j odd} j⁻²<1`.
+
+Above L, ignoring the progression, pairs divisible in both coordinates cost `O(K² Z²/L)` by summing over multiples (both coordinates nonzero). Each projective root mod `ℓ²` gives a lattice of determinant `ℓ²`. There are `O(1+K² Z²/ℓ²)` **primitive** pairs in the box per root. Indeed rescale the rectangle to bounded size: if the vectors span a line there are at most two primitive vectors; otherwise both successive minima are bounded and the usual planar lattice count is `O(1/determinant)` in the rescaled coordinates (or use a reduced basis). No prime above `O(K³ Z^(3/2))` occurs, since it must square-divide b or C separately on a primitive pair. Thus the remaining tail costs
+
+    O(K² Z²/L + K³ Z^(3/2)) ≪ K² Z² m^(−.2),
+
+negligible against the count over **all** progressions.
+
+This proves the claimed supply of pairs. For each surviving pair D is a negative squarefree fundamental discriminant, split at all the indicated places. Given D, `b₀` divides it, and C at fixed b is cubic in a, so the multiplicity is at most `3 τ_div(|D|)=(KZ)^o(1)`.
+
+In fact there are `≫ρ³ K² Z²/log⁴(KZ)` distinct fields. To control repeated D, sum the divisor counts of `b₀` and `−C/4` **separately** over surviving pairs. The former sum is `≪K² Z² log Z` by the elementary divisor sum over b. For the latter, pair divisors and sum over divisors `r≪K³ Z^(3/2)` only. They are prime to J and squarefree. Each gives at most `3^ω(r)` roots of the cubic in the affine chart (b must be a unit mod r), hence as many lattices of determinant r. The primitive count above gives total `≪ K² Z² log³(KZ)` using `3^ω(r)≤d₃(r)`, the ordered triple divisor count, and `K³ Z^(3/2)≤K² Z²`. At least half the surviving pairs have **both** divisor counts at most a sufficiently large constant times `ρ⁻¹ log Z`, `ρ⁻¹ log³(KZ)`, respectively, by Markov. Their product bounds the divisor count of `|D|`, proving the improvement.
+
+**Dyadic placement.** For any `X≥m^60` we can put the fields in `X≤|D|≤2X`, with count at least `K⁻¹ m^(−o(1)) X^(1/2)/log⁴ X`. Indeed at the box centre `|D|=c_E K⁶ Z⁴` with `c_E` uniformly bounded above and away from zero. Choose Z giving `3X/2` there, so `Z≥m^13` since `K≤m`. Use a fixed sufficiently small concentric subbox throughout (bounded coefficients and derivatives in the scaled variables). All counts above hold up to absolute factors.
+
+Take `x(U)=a/b`, with `2y(U)+kt x(U)−k²m=2⁵·3√D/b²`. Thus `σU=−U`. At 2,3 it is a pole; at the other primes of Δ the y-partial is a unit. Therefore it belongs to Λ. The finite height is exactly `log b` by coprimality and nonsingular reduction, and the complex calculation of §9 gives (8). Since `π₋U=U` in the real space, (6) rules out any proper division there **inside W**. If the rank of W is one, subtracting multiples of U gives the splitting. ∎
+
+**Even the full integral lattice (PROVED).** For the fields of this construction, in anti-rank one in fact
+
+    E(F)=E(ℚ) ⊕ ℤU,        E(F)_tors = E(ℚ)_tors.                                (9)
+
+For arbitrary `R'∈E(F)` run the same inertia argument. In the bad-place bound, the homogeneous resultant of R (6) is a nonzero integer `𝓡` with `|𝓡|≪m⁵⁶` (degree-four pair, coefficients `O(m⁷)`, Sylvester determinant). On primitive local inputs the common valuation of the output is at most the valuation of the resultant: multiply the Sylvester matrix by its adjugate to obtain the resultant times each degree-seven monomial in the ideal. Iterating costs at most `(log|𝓡|)/3` in the absolute sum. Hence every nonzero difference still satisfies
+
+    H(R'−σR')/4 ≥ M−(log|𝓡|)/12−1 ≥ .60 M.
+
+Use `M≥13 log m+O(1)`. There is no torsion difference, and (8) again precludes index ≥2 on projection. This proves (9). In particular one cannot invoke VIII:14271–14372's regular lattice conclusion to insert a missing factor of two. At any good `ℓ≥5` dividing `C/4` the reduction of U is a nonidentity 2-torsion point rational over the residue field, hence there is local rational 2-torsion by lifting. Such primes exist by the size and squarefreeness just proved and ramify in F, contrary to that theorem's local hypothesis. Also a Selmer **line** over ℚ would be inappropriate for the desired rank two.
+
+## 11. One third derivative, no separate rank inputs on the marked family
+
+**Coefficient conventions.** CONDITIONAL throughout the analytic statements here on rank equality over ℚ and F, and finiteness of Sha and the number-field leading-coefficient formula for `E/F` in VII:153–191,436–451 (unrefereed; no claim to a kernel check). The absence of punctures matters. Write
+
+    L_F(s)=L(E/F,s),         J₃=L_F'''(1)/6,
+    C_F=∏_{v finite} c_v(E/F),          Ω_F=Ω_F(E) as in VII.
+
+Thus `Ω_F` includes `|D|^(−1/2)`, the complex measure `2 dx dy` times squared differential modulus, and the local Néron-line adjustments. The **summed**, not absolute, Poincaré pairing for the principal polarization is twice our pairing, up to immaterial sign: the addition pullback of `[O]` minus the two coordinate pullbacks uses height `H/2`, and one sums over a degree-two field (compare R §14). The rank-three regulator in VII is therefore **8 times** the absolute Gram determinant on `E(F)/tors`.
+
+Use the finite group
+
+    G_F = ∏_{ℓ|Δ} E(ℚ_ℓ)² / (E₀(ℓ)² + ℤ(P,P)),
+
+with the quotient taken in each factor. For any multiple b of its exponent, map `Sel_b(E/F)` to `G_F` by local Kummer inversion and projection. Let `g_b` be the size of the image and set
+
+    S_b=|Sel_b(E/F)| / (b³ |E(F)[b]|).
+
+**Test (CONDITIONAL as above).** Use either
+
+* a field with the mark of §10, **without any sign test on E**; or
+* any field as in §9, if the rational root number is +1.
+
+Put `B_D=M−1`, or in the marked case one may use `B_D=H(U)` instead. The sufficient inequality on one fibre, one D, one b is
+
+    0 < g_b² J₃ / (8 S_b Ω_F C_F h A B_D) < 1+c.                               (10)
+
+It forces rank **two over ℚ**, anti-rank **one**, and the word of (5). In the marked case the infimum over b for the `H(U)` test, when the ranks are 2 and 1, is exactly `μ/A`. With `M−1` it is `(μ/A)(1+O(1/M))`. Thus there is no fixed precision loss from the new direction, no assumed Sha order or index, and no hypothesis in (10) about a second rational point. One can test strict inequalities by finite enclosures: `L_F` is the product of two modular elliptic L-functions, so the split Mellin integrals with exponential tails apply as for R (28).
+
+*Proof.* The quadratic factorization and coprime twist root-number formula give sign `χ_D(−N_E)=−1` for `L_F`, since all conductor primes split and D is negative. The old point and the mark give rank at least two in the first case; in the second, the old point and even sign give rational rank at least two. Thus the vanishing order is at least three, and `J₃>0` makes it exactly three. In the second case the rational rank is even, hence two and the anti-rank one. In the first case it remains possible at this stage that the rational rank is one and the anti-rank two.
+
+Let `I_F` be the index of the image of Λ modulo torsion, `T_F=|E(F)_tors|`. The actual localization image has order `I_F T_F` by §9. We have `g_b≥I_F T_F` and `S_b=|Sha(E/F)[b]|`. Both are exact for the full localization and full Sha once `b/exp(G_F)` is divisible by the exponent of Sha, by R §14's descent argument: multiplication by this quotient kills the Sha image upon passage to the lower level, and the point quotients reduce naturally. By VII,
+
+    g_b² J₃ / (8 S_b Ω_F C_F) ≥ det Λ,
+
+with equality at these eventual levels. If the rational rank were one, `Γ=ℤP`, and (6)–(7) and the planar Hermite bound would give
+
+    det Λ ≥ (3/4) h (M−1)² > (1+c) h A B_D.
+
+Use `M≥3A`, `c≤.10` and, for the marked variant, (8). This contradicts (10) and is why a nonzero third derivative on the marked family does not have to come with an individual rational-rank certificate. In the remaining case
+
+    det Λ = h μ H(v₀),
+
+where `v₀` generates W. Here `H(v₀)≥B_D` by (6), and it is `H(U)` exactly on the marked family. Now use (5). ∎
+
+**Less localization on the marked family.** There one may use the **rational** `g_b` of R §14 in (10) instead, requiring b divisible by that rational group's exponent, retaining the field `S_b`. To see this even before excluding the wrong rank split, take the determinant on the full point lattice and project by `π₋`. Its kernel modulo torsion is the rational lattice by the full difference bound of §10. Use `T_F=T_ℚ`, multiply by the square of the rational index, and replace the bound for the anti minimum by `.60 M`. The wrong split would still cost at least `(3/4) h (.60 M)²` (here `M/A≥26−o(1)`), and in the right split (9) gives equality with `h μ H(U)` after the exact index adjustment. Eventual exactness needs finiteness of rational Sha as well in this variant.
+
+## 12. How sparse must a noncancelling comparison be?
+
+**A sharp geometric sparsity law (PROVED).** Fix a fibre as in §9. Among `X≤|D|≤2X` as in §9, the number with a nonzero anti-projection of **any** point of `E(F)` of squared length at most
+
+    (1+η)M + C₀,        η≥0, C₀ fixed,
+
+is `O_{E,η,C₀}(X^((1+η)/2))`. At η=0 the exponent 1/2 is sharp up to `o(1)` for an absolute choice of `C₀`, even for projected points of Λ, in arbitrarily large dyads. The upper bound allows **gluing**, not only rational x-coordinates of anti-points. For the latter the exponent is immediate; for the former simply doubling a projected vector loses the result.
+
+*Proof.* Pick a point R' giving the projection. Its trace is rational. Translating by a rational point preserves the projection; take the trace T in a fixed list of representatives for `E(ℚ)/2E(ℚ)`. This is a finite list by Mordell–Weil. For each T take the degree-two quotient of E by `R'↦T−R'`, over ℚ. Explicitly it is x if `T=O`, otherwise the pencil of lines through `−T` on the cubic, the base point removed. A line through `−T` has residual pair summing to T, including multiplicities. Denote the map by `f_T`. It takes R' to `ℙ¹(ℚ)` because conjugation exchanges that pair. The two points are distinct and determine F, since the projection is nonzero.
+
+Choose once and for all a half S of T over the algebraic closure. Then `f_T` is a fixed fractional-linear transformation of `x(R'−S)`: they are degree-two maps with the same involution. Hence the absolute log height of this **rational** parameter is
+
+    h_naive(f_T(R')) = H(R'−S)+O_{E,T}(1) = H(π₋R')+O_{E,T}(1).
+
+Indeed `2(R'−S)=R'−σR'`. The count of rational parameters of log height ≤B is `O(exp(2B))`, giving the bound. For the lower count use §10's dyadic placement at fixed m. ∎
+
+**Stronger for this pencil: the price of integral gluing (PROVED).** Suppose the rational rank is two. If `Λ≠Γ⊕Λ⁻`, where `Λ⁻` denotes the actual anti-points in Λ, then
+
+    μ ≥ (3/2)A − O(1).
+
+Indeed some point has trace in Γ but not `2Γ`; otherwise subtracting half the trace always gives an anti-point in Λ. Take Q a rounded shortest lift, so `P,Q` is a basis of Γ. The trace is a double in the cyclic component group generated by P at each prime of Δ, by diagonality. This remains true throughout its coset mod `2Γ`. Every nonzero T in that coset therefore satisfies `H(T)≥2 log K−log k−O(1)=2A−O(1)`: only classes 0,2 can occur at primes of k, with correction at most `ord_ℓ k`, only class 0 elsewhere, and use §9 at infinity. It cannot be the coset of P since `h=A/2+O(1)`. It thus contains `Q+iP` with i of a prescribed parity, chosen to have parallel squared length ≤h by rounding in steps of two. This gives `μ+h≥2A−O(1)` as asserted. In particular every successful (10) gives actual splitting of Λ, without assuming the word's local factorization. This is not a claim about the full group at arbitrary F.
+
+**Uniform pure count, even with one-third relative slack (PROVED).** Without any rank assumption, for `0≤η≤1/3` the number of fields of §9 in the dyad with a nonzero **actual anti-point** in Λ of height ≤`(1+η)M+C₀` is
+
+    ≪_{C₀} 2^ω(kN) K⁻¹ X^(1/2) log⁴ X.                                      (11)
+
+This matches the K-dependence in §10 up to subpowers for `X≥m^60`. We give the moving-coefficient proof; no general twist-height priority claim. Write `x=a/b` in lowest terms with `b>0`, rational by anti-invariance. It determines the field uniquely since the point is not torsion. At each split bad place the common component is its own negative. Let g be the whole-prime-power part of k on class 2, and j the whole-prime-power part of N **outside k** on class 1. By R (5), §§3,10,
+
+    g² | a,    j | a+kb,    finite local height sum = log b − log g − (log j)/2.
+
+Indeed the first divisibility is the class-2 congruence. At `ℓ|j` the point has no pole, both P-shifts are in class 0, and the parallelogram formula gives `ord_ℓ(x+k)≥ord_ℓ N`. Primes dividing k and N together have correction at most `ord_ℓ k` on the allowed classes 0,2, exactly as counted in g. With `V=exp(C₀)(2X)^((1+η)/4) K^((1+η)/2)` the archimedean lower bound of §9 now gives
+
+    |a| ≪ V g√j,       b ≪ V g√j/K².
+
+The congruences define a lattice of determinant `L=g²j`, since g and j are coprime. The **primitive** rectangle bound as in §10 already gives `O(1+V²/K²)` for each of the at most `2^ω(kN)` assignments. Thus the congruence index pays for the **entire** possible local height loss in the count. For η positive we still need to save the power from the enlarged rectangle.
+
+**The extra square.** With C as in §10,
+
+    b C(a,b) = D L² q²,          q ∈ ℕ.
+
+Indeed its squareclass is D, which is squarefree; the g-congruence forces a factor `g⁴` in C, and the j-congruence a factor `j²` since `kt a−k²m b=kt(a+kb)−k²N b`. D is prime to L. For fixed g,j,q the pairs in question lie in `O(4^ω(q))` lattices of determinant `≳Lq²`. Here are the details, including primes dividing Δ. Put `F₀(x)=C(x,1)` and `r=ord_ℓ q>0`.
+
+* At `ℓ|g` write `x=k²w` locally. The denominator b is a unit. The residual polynomial `F₀(x)/k⁴=4w(kw+1)²+(ktw−m)²` reduces to `4w+m²`, so w lies in one residue mod `ℓ^(2r)` by simple lifting.
+* At `ℓ|j` write `x=−k+Nw`, b again a unit. Now `F₀(x)/N²=4(Nw−k)w²+(ktw−k²)²`. At odd ℓ the reduced polynomial has degree ≤2 and discriminant `16k⁵≠0` (if linear its slope is nonzero). At 2 it is odd. Thus at most two simple residue choices for w. In both bullets a residue in w multiplies the original congruence modulus in `a/b` by `ℓ^(2r)`.
+* Away from L, at odd ℓ, a pole forces `ℓ^(2r)|b` since `C(a,b)≡4a³`. Otherwise `F₀(x)≡0 mod ℓ^(2r)`, at a **simple** root mod ℓ. Indeed the y-partial vanishes and the point reduces nonsingularly: even at a prime of Δ this is class 0. Completing the square gives the simple-root claim. Thus at most four choices including the pole. At 2 outside L use `C/4` integral, giving the same argument mod `2^(2r−2)`: for a pole `C/4` is odd, and for integral x the derivative of `F₀/4` mod 2 is the x-partial up to sign since `4|t, 2|m`. It is a unit by nonsingular reduction. Losing the factor four here costs only an absolute constant.
+
+All are primitive linear congruences in the two coordinates; combine their prime powers by CRT. This proves the lattice claim.
+
+**Thin angular sectors.** In coordinates `u=a/√L, v=K² b/√L`, the determinant is `≳K²q²` and
+
+    Φ(u,v)=v {4u(u+e v)²+(τu−v)²v} = D K² q²,
+    e=k/K²,   τ=t/Y,    max(|u|,|v|) ≪ V.
+
+The limiting binary quartic `v(4u³+v³)` has only simple projective roots, so on the unit circle the portion with `|Φ|≤ε` lies in boundedly many arcs of length `O(ε)`, uniformly: near each limiting real zero the angular derivative stays bounded away from zero, and off their fixed neighborhoods the function stays separated from zero. Write `T_q=(X K² q²)^(1/4)`. On any radial dyad of size T we need `T≳T_q`, and the sectors lie in boundedly many centred rotated rectangles with sides `O(T)` and `O(T_q⁴/T³)`. Use the same primitive lattice bound after rescaling these rectangles. Summing dyadically, the 1 terms cost `O(log X)` per lattice; the area terms sum geometrically to `O(T_q²/(K²q²))=O(√X/(Kq))`. Here `M≥3A` implies `K≪X^(1/4)`. Thus
+
+    q ≪ V²/(K√X) ≪ K^η X^(η/2) ≪ X^(1/4) ≪ √X/K.
+
+Sum using `4^ω(q)≤d₄(q)`, `∑_{q≤B} d₄(q)≪B log³(2B)` and `∑_{q≤B} d₄(q)/q≪log⁴(2B)` by the harmonic sum. This proves (11). ∎
+
+**At a prescribed p, over all fibres.** Count triples `(k,t,D)` with the above menu; s₀ is then unique. For `X≥m^60` the number supporting a nonzero pure anti-point in Λ of height ≤`M+C₀`, for a sufficiently large absolute `C₀`, satisfies
+
+    m^(−.008−o(1)) √X/log⁴ X  ≤  count  ≤  m^(−.008+o(1)) √X log⁴ X.        (12)
+
+The upper bound still holds for height ≤`(4/3)M+C₀`. For **successes of (10)**, for either normalization and any of the allowed c's, the corresponding upper bound is instead
+
+    m^(−.256+o(1)) √X log⁴ X.                                                (13)
+
+The latter also holds for smaller X with the menu's `M≥3A` condition, counting success for **some** descent level b. The geometric statement (12) is PROVED relative to R §13's k supply for the lower bound. The success bounds are CONDITIONAL only in converting (10) via §11. No lower bound on the number of successes is claimed.
+
+*Proof.* On a dyad `k≍k₀` put `Y₀=(m/k₀)^(1/3), K₀=k₀Y₀`. Only `O(Y₀)` sums s₀ occur, and k divides `m+s₀`, giving `≤Y₀ m^o(1)` choices up to constants. Each allows `O(Y₀)` t. Thus (11) gives the upper in (12), since `Y₀²/K₀≤m^(−.008)` for `k₀≥m^.256`. Conversely, take just the k's of R Theorem G, `≫ m^.248/log m` with `k≍m^.256` and the indicated s₀, but reopen the **full** t-range. There are `≫Y₀` choices per k: `s₀≡−m (16)` fixes `ord₂(s₀−t)=1`, and deleting odd squares costs at most `(δY/4)∑_{i≥3}1/i² + O(√Y)` choices. No requirement on square factors of N. Now apply the dyadic supply of §10. This lower estimate counts pairs of a fibre with a field, **not** fields distinct across fibres.
+
+For (13), a success forces the ranks and μ of §11, and `H(v₀)≤(1+c)(M−1)` in the `M−1` test since `μ≥A`; in the marked test use (8). The no-gluing result makes this a pure count, so apply (11). Also only `m^o(1)` choices of t per k remain: `s₀−t` must actually divide `(m+s₀)/k` by (5). Hence the coefficient of `√X log⁴ X` is at most
+
+    m^o(1) max_{k₀≥m^.256} Y₀/K₀ = m^(−.256+o(1)).
+
+This proves the bounds. For example at `X=m^60` the relative upper fraction from (12)–(13) is `m^(−.248+o(1))` or smaller, even counting **all** successes in the numerator rather than just those in (12). The power gap uses the necessary divisor filter; it is not independent analytic evidence of cancellation. ∎
+
+**A simultaneous one-third improvement of the analytic threshold (CONDITIONAL as in §11).** For `X≥m^60`, outside at most `m^(−.008+o(1)) √X log⁴ X` discriminants in the dyad, on **all** the eligible split fibres of p with rational sign +1, one can take
+
+    B_D = (4/3)M
+
+in (10) and still conclude (5). Indeed discard the union counted by the enlarged (12). The rational sign and nonzero derivative give ranks two and one as in §11. If Λ fails to split, the gluing price and (6) put `det Λ` at least `h((3/2)A−O(1))(M−1)`, strictly larger than the allowed bound since `(4/3)·1.10<3/2`. Otherwise the generator of W is a pure anti-point so has height above the new threshold. This proves the claim. On an individual field one can just require absence of pure anti-points at or below `(4/3)M`, an independently bounded finite exclusion by the rectangle preceding (11) (to avoid any equality issue, exclude up to a slightly larger height). This is a more permissive **sufficient** inequality on those fields, not that any field passes it. Even in this version (13) continues to hold at `X≥m^60`: a success requires pure height at most `(4/3)·1.10 M < (1+.47)M`, and (11)'s proof works through `η=.47` here since `K≤m≤X^(1/60)` still gives `K^η X^(η/2)≪√X/K`.
+
+**What this does not buy.** The product in (10) genuinely retains both first nonzero global terms in the successful rank split. It is not a puncture observable. But in that split (9) and exact descent show why varying even a large supply of near-optimal anti-points alone cannot lower the rational determinant: after normalization with `H(U)` the result is the **same** `μ/A` on every one of them. In particular under R §14's rational BSD inputs as well, a successful marked-field test implies eventual success of R (28), not vice versa unless one also has an appropriate rank-one twist. Nor is the archimedean normalization free: the field period carries `|D|^(−1/2)` and `C_F=(∏ c_ℓ(E/ℚ))²` since bad primes split. Replacing `S_b` by 1 can impose severe extra smallness in D. No inference of (10) from a central order or from a large count of fields is justified.
+
+## 13. Second-pass replay and live question
+
+**CERTIFIED, same command as §8, no independent replay.** `twist_marks()` checks the pinned word and congruence data at
+
+    p=290967906978841 ≡ 1 (840),   k=1001423,  t=4,   (u,v,w)=(331,332,661),
+    a=−3217999284738181905479,     b=2304,
+    D=−32262614806291423858870041340073110529373801738076523849483900951.
+
+It checks `t/Y≤.01`, `M≥3A`, the numerical menu ranges other than the unspecified small-δ cutoff, R (13)'s three coprimalities, the exact ES fractions, the negative scaled x interval of §10, `b C(a,b)=2¹⁰·3² D`, primality of `−D`, and complete splitting over `6Δ` by certified factors and Euler's criterion. This is a small **illustration** of the local setup, not the `Z≥m^13` construction, a numerical onset for (5), or a rank or L-value computation.
+
+**Remaining step (Assessment).** For fixed hard p, try a lower-tail comparison on the broad (23) **restricted to the pure anti-parameters of (11)**, keeping the b-level correction. No trace-shifted pencils are needed in a successful Λ. A first falsifiable intermediate question is whether, on a rank-two fibre, even one of the marked imaginary fields from the two-dimensional boxes in §10 has `J₃≠0` (equivalently analytic order one on the twist under the stated rank inputs). This question is auxiliary, not sufficient for ES: the independent problem is then the smallness in (10) across the fibres of p. Neither VII's coefficient formula nor VIII's rank projector supplies this, and the thin-block and fixed-fibre tests above prevent two simple averaging shortcuts. No all-primes supply or indexed-score transport is claimed.

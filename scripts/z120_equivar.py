@@ -7,8 +7,11 @@ from math import gcd, isqrt, prod
 from pathlib import Path
 
 
-# For n >= 10^10 each row gives distinct small factors of n-1. Strip
-# them with multiplicity; recurse on the remaining prime, if any.
+# For n >= 10^10 each row gives distinct factors of n-1. Strip them
+# with multiplicity; recurse on the remaining prime, if any. Two
+# branching nodes in the last certificate need these side branches.
+BRANCH = {21738728785210049: [[2, 35291, 9624766577]],
+          37341385047497: [[2, 467, 6763, 1477897]]}
 PACKETS = [
     ([16879, 4133, 33211, 9973, 24239, 31253, 6379, 26561,
       41897, 22003, 5167, 2441, 36307, 25579], 363449123,
@@ -30,7 +33,7 @@ def prime(n, cert=()):
     small = cert[0]
     h = n - 1
     for f in small:
-        prime(f)
+        prime(f, BRANCH.get(f, ()))
         assert h % f == 0
         while h % f == 0:
             h //= f
@@ -144,6 +147,44 @@ def calibration():
     print('calibration', p, q, rels)
 
 
+def twist_marks():
+    # Pinned positive word and an imaginary quadratic anti-mark.
+    p, k, t = 290967906978841, 1001423, 4
+    u, v, w = 331, 332, 661
+    m = 2*p
+    N = m+t
+    prime(p, [[2, 3, 5, 7, 13, 83, 321029069]])
+    prime(w)
+    assert p % 840 == 1 and k % 2 and k**125 >= m**32
+    s0 = 2*(u+v)
+    assert 8*k*s0**3 >= 27*m and k*s0**3 <= 8*m and (100*t)**3*k <= m
+    assert s0-t == 2*w and p == 4*k*u*v*w-u-v
+    assert gcd(k, 2*u*v*w) == gcd(2*w, 4*k*u*v-1) == 1
+    assert gcd(v-u, 4*k*v*(w+u)-1) == 1
+    assert sum(Fraction(1, a*k*w) for a in (u*v, p*v, p*u)) == Fraction(4, p)
+    bad = -16 + 27*k*m*m + 18*k*m*t - k*t*t + k*k*m*t**3
+    c = 55832574110239098775421373249407161
+    d = 146731168421
+    prime(c, [[2, 3, 5, 7, 173, 347, 49429], [2, 499, 4733],
+              [2, 5, 11, 83], [2, 3, 7, 49075339]])
+    prime(d, [[2, 5, 7336558421]])
+    assert k == 887*1129 and N == 6*w*d and bad == 4*41*c
+    for f in (887, 1129, 41):
+        prime(f)
+    a, b = -3217999284738181905479, 2304
+    assert a % 24 == 1 and gcd(a, b) == 1
+    assert (3*b)**3*(k*k*m)**2 < (-2*a)**3 < (8*b)**3*(k*k*m)**2
+    D = -32262614806291423858870041340073110529373801738076523849483900951
+    prime(-D, [[2, 5, 11, 21738728785210049], [2, 5, 7, 13, 53, 4257193],
+               [2, 13, 37341385047497], [2, 3, 7, 35593, 154769, 1625167]])
+    x = Fraction(a, b)
+    assert 4*D == b**3*((k*t*x-k*k*m)**2+4*x*(x+k)**2)
+    assert D % 24 == 1 and (-D)**3 >= m**10*k**2  # M >= 3A
+    for ell in (887, 1129, w, d, 41, c):
+        assert pow(D, (ell-1)//2, ell) == 1
+    print('imaginary mark', p, k, D)
+
+
 def controls():
     for p, r, hit in [(128521, 10711, 1), (2521, 211, 0)]:
         prime(p)
@@ -181,4 +222,5 @@ if __name__ == '__main__':
     assert __debug__
     trade()
     calibration()
+    twist_marks()
     controls()
