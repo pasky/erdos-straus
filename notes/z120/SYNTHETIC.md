@@ -6,9 +6,11 @@ Result: For each fixed polylog enlargement, at every sufficiently large prescrib
 Second result: For the honest Boolean-label selector of §7 the least number of homogeneous digit ambiguities one must allow before charging the box, at a prime offset `q≡3 (4)`, is exactly half the minimum digit-group order of an actual hit. It can be `(q−1)/2` at a successful window.
 Label: PROVED (finite results, elementary apart from ordinary Kummer theory, finite-dimensional duality and Markov's polynomial inequality; §§5–6 and §8 family relative also to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, the usual prime number theorem for characters thereunder, Mertens and quadratic reciprocity; formal deductions §7 from the stated label and entropy axioms); CONDITIONAL for application inside the unverified manuscripts; CERTIFIED (controls §§4,8, one exact engine, no independent replay); Assessment (transfer).
 Scope: Selected late windows, **not all windows**, and a specified localization and support test, not a no-go for synthetic arithmetic cohomology. Neither a proof nor a disproof of ordinary ES. No priority claim.
-Review: none
-Triage: BARRIER-SCOPED
-STATUS delta: none
+R2 result (§§10–14): For primes p≡1 (8) and **any prescribed** sufficiently large nonresidue prime Q, a linked square-denominator packet with shift and root radical polynomial in Q, ≤3 root primes including Q, and `log(1+cap) ≪ (log log Q)^C` simultaneously. Full projected gain on this capped budget despite a power-size ambiguity cost before projection. On the literal budget the same construction retains a large exact prime component but only pays the other components up to odd torsion.
+R2 label/scope: PROVED rel. `notes/z85/CAP.md` Lemma S and its inputs, Gallagher (G) as in `H4_NOT_POLYLOG.md`, Linnik, primitive multiplicative large sieve, PNT and quadratic reciprocity. No GRH or manuscript input for the packet. Not bounded cap, not ES; the shift need not be ≤2p. Repository comparison only.
+Review: none; cross-review owed
+Triage: RECORD (proposed, R2 capped relaxation); BARRIER-SCOPED (R1)
+STATUS delta: In §1B z85 B replace the unconditional `log(4x−p) ≪ U²/log U` by `≪ U` at `U=log Q`, now for **any** sufficiently large prescribed prime nonresidue Q, with `rad r=Qb` or `Qbc` polynomial in Q; same polylog log-cap scale (absolute C); z120 SYNTHETIC §§10–14, rel. z85 S, (G), Linnik, primitive large sieve. Keep z85 A and its GRH refinement separate.
 
 ## 1. Localization at full order, not a genus or quotient test
 
@@ -272,3 +274,145 @@ negligible. Each T determines p. Thus only the intended pair remains. Its order 
 The closest box estimates I found are I:36550–36608 and II:17531–17659,18165–18254. The latter uses, for specific projectors at width budget B and `H≥S`, a cost `O(B((S/H)log(2+H/S))^{1/3})` to expand from input side S to output side H. Uniform decay at large side ratio, with compatibility at every modulus and support hypotheses, can yield an integral projective arrow. This is substantial positivity about **representatives**, not just a rank over a field. But for (7) a simple prime gives side **two**, not a side tending to infinity. Already in the elementary bin argument with a binary input, a side-two bin has to drop its last digit to prevent crossing bins for both input values, losing half the available digits on an even modulus larger than two. Splitting to ever larger sides with vanishing cost would change the problem. More fundamentally, even perfect estimates giving (9) *before forgetting any directions* could never certify the three actual successes tested in §8 (one or more good windows at each of the three inputs). After unrestricted projection the sign cost is zero or the whole bit by (7); estimating it then is an arithmetic question and not a consequence of the additive comparison.
 
 **Most concrete remaining lead.** Seek an estimate on **projected** cost that exploits a common family of kernel translations without paying separately for each chosen lift. For instance, for a proposed relation `g:A→W(Z)` and bounded subset E the desired gain is `e(gA:g(E)) < δ(gA)`. A bound obtained just by imposing E on A first is limited by §7.3. To separate the tasks, require a proof effective on windows of §8 with no paid singleton and with the option of quotienting out order `≍q` in the kernel, using only factor data rather than a prechosen opposite pair. A further step would still have to force such gain at **some** window for each p, distinguishing the actual 4-windows from the failures for 8. No such arithmetic lower bound or standard-conjectural ES transfer was found. All costs, projected or not, refer to one and the same finite valuation budget; none of the many misses above is evidence of an ES counterexample.
+
+## 10. R2: a short lift at a prescribed prime, with at most three active letters
+
+**Theorem P (PROVED relative to the R2 inputs in §0).** There are absolute constants C and M with the following property. Let `p≡1 (8)` be prime, and let Q be **any** sufficiently large odd prime with `(Q/p)=−1`. There are odd positive integers s, m, H with
+
+    s = Qb or Qbc,    b,c distinct primes different from p,Q,
+    s,m ≤ Q^M,        H>1 odd,     log H ≪ (log log Q)^C,
+    m≡3 (4),          m | s^H+1,  (m,p)=1,
+    s | K=(p+m)/4,    (s,K/s)=1.                                 (13)
+
+There is even a prime `t|m`, `t≡3 (4)`, `ord_t Q>Q`, with `Qb≡−1 mod t`, `c≡1 mod t` if present. No assumption `Q<p` or `p≤Q^{O(1)}`. Neither H nor the choice of its synchronizing prime pool needs an estimate on any character of conductor Q. The onset is not evaluated.
+
+**Packet.** Put
+
+    x=K,    y=pK(1+s^H)/m,    z=y/s^H,    r=s^((H−1)/2).
+
+Then `1/x+1/y+1/z=4/p`; x,y are positive integers and z is positive of **reduced** denominator `r²` because at each prime of s the valuation of y is exactly one. Also `(r,2p)=1` and `rad r|y`. Thus `log(1+cap) ≪ (log log Q)^C` at the **same** shift `m≤Q^M`, and even `log log r ≪ (log log Q)^C`. The absolute exponent C is not optimized. At the least nonresidue this improves the simultaneous unconditional window in `notes/z85/CAP.md` B, which has `log m ≪ (log Q)²/log log Q` and needs Dirichlet GRH in that argument for `log m ≪ log Q`. It also bounds the support and keeps the specified prime **in the root**, compare the one-prime polynomial-*cap* bound of `notes/z81/CAP_ZERO.md` P. There is no improvement here of z85 A's single-prime rate in terms of `rad n`.
+
+**Idea.** Use Q as a digit of the *root*, not as a component of the offset to be repaired after factoring K. In the single-carrier method of z81 I and z85 A one would need many auxiliary primes d with `(Q/d)=−1` and a suitable product mod Q. There might be no such d in the supply. Use a second carrier B to change the sign cut, and a prime t to translate the prescribed Q digit. We must choose t **before B**, because we will make `QB≡−1 mod t`. The Q fibre we reserve must therefore survive a cut we do not yet know. This is a genuine projection issue: we do not ask any particular representative to survive, nor do we mix the digit at Q. A short-block argument makes an entire fibre robust and then mixes just the other coordinate. Two possible t's suffice to prevent a wrong sign of B at p. The cost of the final common odd power H remains.
+
+## 11. Reserving a fibre before the quadratic cut
+
+Use the following input exactly as in `notes/z85/CAP.md` §3, Lemma S (including its internal dispersion estimate and the qualifications there on Gallagher). For some `0<γ<.01`, at each sufficiently large X there are at least `X^(.5+3γ)` primes `d∈(X,2X]`, `d≡3 (4)`, whose `(d−1)/2` all divide one odd `H₀` with `log H₀≪(log X)^C`. We decreased γ. Put `H=5·13·17·H₀`. Only this supply, not the correction basis of z85 B, is imported.
+
+Here are the sizes, to fix the order of quantifiers. Write `U=log Q`, `ρ=γ/100`, take fixed `A>10⁴/γ`, `X=⌊U^A⌋`, and fix an **even** `J>1000/ρ`. Let E be a sufficiently large absolute Linnik exponent multiplier as in §12, and `D` a fixed constant sufficiently large in terms of all these choices and (G); take in particular `D>1000(J+E+1)/γ`. Set
+
+    V=Q^D,   j=⌊log V/(30 log(2X))⌋,   P=⌊X^(.5+2γ)⌋,   R=X^(1/8).
+
+Discard p from the supply if present. Take `2J` disjoint blocks of P primes each. All block sizes and implied constants below refer to `Q→∞`, uniformly in p. No donor equals Q.
+
+**Fibre lemma (elementary).** In each block T one can choose an integer `j/2≤k_i≤j`, a unit `a_i mod Q`, and a family `𝓕_i` of `k_i`-subsets, all of product `a_i mod Q`, with
+
+    |𝓕_i| ≥ binom(P,k_i)/Q,
+    Pr_{F uniform in 𝓕_i}(W⊆F) ≤ R^(−|W|)   for every W⊆T.          (14)
+
+Indeed start with a largest product class among j-subsets, of density at least `1/Q`. If the probability bound fails at nonempty W, retain the sets containing W and remove W from each of them. The product class changes by the inverse product of W. Measured among subsets of the new size of the **original** block, the density goes up by at least `(P/(jR))^{|W|}`: the ratio of the two binomial coefficients is at least `(P/j)^{|W|}`. Since `P/(jR)≥X^.3` eventually, at most `4U/log X` elements are removed in total. This is less than half of j. Stop when (14) holds. We never require the removed elements to pass a future test. ∎
+
+Choose J blocks whose `k_i` have the same parity, relabel them `T_i`, and put
+
+    k=Σ k_i even,     a=∏ a_i mod Q,     k ≥ JD U/(70 log X).
+
+**Survival estimate.** Suppose `u` varies over the integers in `(V,2V]` in any one progression of modulus `M₀≤Q^{2E+2}` prime to the donors. Assign arbitrary fixed signs `ε_d` to the donors. Retain d if `(u/d)=ε_d`. For each of the chosen blocks, except on a proportion `o(1/log V)` of the progression, at least
+
+    2^(−k_i−1) |𝓕_i|                                               (15)
+
+members of `𝓕_i` survive intact. The bound is uniform in the signs, which may depend on **other**, fixed coordinates.
+
+For a proof let Z be the surviving fraction. Under independent uniform residues at the donors the retention probabilities are `(1−1/d)/2`. Thus `E Z≥2^(−k_i)(1−k_i/X)` and
+
+    E Z² ≤ 2^(−2k_i) E_{F,F′} 2^{|F∩F′|} ≤ 2^(−2k_i) (1+1/R)^{k_i}.
+
+For the last inequality fix F, sum over its subsets W, and use (14) on F′. Each first or second moment term depends on a product of moduli at most `(2X)^{2j}≤V^{1/15}`. Complete periods on the progression give the same moments up to absolute `O(M₀ V^{1/15}/V)` errors, negligible even after multiplication by `2^{2j}`. Chebyshev gives exceptional fraction `O(j/R+j/X)+O(V^{−1/2})=o(1/log V)`. In particular this still works on any subset of the progression of relative size `≫1/log V`, such as the primes used below. It would **not** be justified to take a second moment on the entire product of the J blocks. ∎
+
+## 12. The two translations and the unprescribed characters
+
+Choose two distinct primes `t₁,t₂` with
+
+    Q³<t_i≤Q^E,    t_i≠p,     t_i≡3 (4),     t_i a≡−p mod Q,
+    ord_{t_i} Q > Q.
+
+We can avoid all prime factors of a single exceptional conductor `≤Z₀=Q^{2E+2}` specified below. In fact use a tag prime in `(Q⁴,2Q⁴)` and prescribe each of its nonzero digits separately in addition to the reduced class mod `4Q`. Linnik supplies `≫Q⁴` distinct primes below `Q^E` for a fixed sufficiently large E. The product `∏_{1≤l≤Q}(Q^l−1)` has `O(Q² log Q)` prime divisors, so the exclusions are harmless.
+
+For each i take a prime `b_i∈(V,2V]` from the class
+
+    b_i≡1 (4),   b_i≡−1/Q mod t_i,   b_i≡1 mod t_{3−i}.            (16)
+
+These classes are distinct and reduced mod `M₀=4t₁t₂`. There are `≫V/(M₀ log V)` candidates per class even omitting p. To specify the input: use `H4_NOT_POLYLOG.md` (G0),(G1) with its parameter and provenance qualifications, at `V,2V` with common conductor limit `Z₀`. Remove the prime factors of its possible exceptional conductor when choosing the two t's; a conductor dividing 4 alone cannot be exceptional for large Q. Thus no such main term occurs at `M₀`. As in z85 §3, put `w=log V/log Z₀=D/(2E+2)`, fixed large enough for (G)'s range. In units of the endpoint x, the sum of absolute primitive errors is `≪ exp(−w/κ_G)+(w+1)²/Z₀` in (G0), or `≪(w+1)(exp(−w)+(w+1)/Z₀)` in (G1), since `(1−β)log x≤(w+1)/κ_G`. Make both `<.01`. Inducers for characters mod `M₀` are distinct and deleting primes of `M₀` costs `O(log M₀)` per character. Orthogonality therefore gives log mass `≫V/φ(M₀)` in each class. This avoids applying an individual GRH estimate or assuming a positive lower bound for primes in an exceptional class.
+
+**Mixing requirement.** For every block we can require
+
+    |Σ_{d∈T_i} χ(d)| ≤ P X^(−ρ)                                   (17)
+
+for all characters modulo `Q b₁ b₂` with a nonprincipal component on **either** `b_l`. There is no requirement on pure Q characters. Here and below a character supported on a subproduct is extended to units of the full product.
+
+For details, on one block the number of bad primitive characters of conductor in `[Y,2Y]`, `V/2≤Y≤8QV²`, is `≪Y^{1−γ}`. With `l=⌊2 log Y/log(2X)⌋` apply the primitive multiplicative large sieve to ordered l-fold products of block primes. The length is `≤Y²`, and the squared coefficient sum is `≤l!P^l` by unique factorization. Hence the number is `≪Y²(l X^{2ρ}/P)^l`. Since `log l≤(2/A)log X` eventually and `log X=o(log Y)`, the claimed saving follows. This is the short-product moment of z85 §4. Draw the two primes independently from (16). A bad conductor containing exactly one of them determines that prime up to at most two choices of slot, and is `≤2QV`; one containing both is `≤4QV²` and determines both up to permutation. Summing dyadically, the failure probability over the fixed J blocks is
+
+    ≪_J (QV)^{1−γ} M₀ log V/V + (QV²)^{1−γ} (M₀ log V/V)² = o(1).
+
+There are no imprimitive-prime corrections on the blocks, since all donors are smaller than Q. ∎
+
+**Sign and lift requirements.** For **each** `B∈{b₁,b₂,b₁b₂}` put `s=QB`. Require (15) in every block for the cut `(s/d)=−1`. Also require that no block prime divides any
+
+    F_l(s)=(s^l+1)/(s+1),    l=5,13,17.
+
+These extra tests hold with probability `1−o(1)`. For each B fix all but one of its prime factors; the remaining one ranges as u in §11. The fixed factors and Q give the fixed signs there. For each d the three polynomial exclusions remove `O(1)` digits of u mod d; on the integer progression the union costs `O_J(P/X+P M₀/V)=o(1/log V)`. Transfer both estimates to primes by the lower bound above and average over the fixed factors. No independence of a prime's signs at all donors at once is assumed.
+
+Choose a pair passing all tests. If some `(b_i/p)=+1` use `B=b_i`, `t=t_i`. Otherwise use `B=b₁b₂`, `t=t₁`. In either case
+
+    (B/p)=+1,     (s/p)=−1,     s≡−1 mod t.
+
+Call the factor with residue `−1/Q mod t` b, the other if present c. This is why the construction can keep Q in the root without an assumption about the p-sign of a prime selected at a much smaller scale than p.
+
+## 13. Mixing in the fibre, exact lift and payment
+
+Let `η_B` be the Jacobi character at B (including both prime factors if there are two), `η_Q` the Legendre character at Q. By reciprocity on `d≡3 (4)`, the cut `(s/d)=−1` is one fixed sign of `η_Q(d)η_B(d)`. Thus in each retained block `T_i′` we have `|T_i′|≥.4P` by (17), and every character mod `QB` with B component neither `1` nor `η_B` has relative mean at most `3X^(−ρ)` there: both it and its twist by `η_Qη_B` qualify in (17). In particular we did not assume that signs at two different primes of B were fixed separately.
+
+Independently in each retained block take a uniform `k_i`-subset. Write S for the product of all chosen donors, using each at most once. By (14)–(15), since `binom(|T_i′|,k_i)≤binom(P,k_i)`,
+
+    Pr(S≡a mod Q) ≥ 2^(−k−J) Q^(−J).                              (18)
+
+The Fourier coefficient `Eχ(S)` for any of the characters with the preceding mean bound is at most `X^(−ρ k/2)` in modulus. To see the without-replacement detail, for `n=k_i`, `N=|T_i′|`, expand the ordered distinct sum by inclusion-exclusion on set partitions, equivalently over permutations with one power sum per cycle and the permutation sign. After division by `N^n`, a term moving u positions is bounded by `(3X^(−ρ))^{n−u} N^(−u/2)` and there are at most `n^u` such terms. As `n≤j` and `N≥.4P`, summation and the normalization `N^n/(N)_n=1+o(1)` give `≤X^(−ρ n/2)`. Multiply over blocks.
+
+On the event in (18), put `m₀=t S`. It is `3 mod 4` and `−p mod Q`. Also `(s/m₀)=−1` because t and each of the even number k of donors give `−1`. Thus
+
+    −1 = (−m₀/s) = (p/Q) η_B(−m₀),
+
+so `η_B(−m₀)=+1=(p/B)` by `p≡1 (4)`. Equivalently `η_B(S)=η_B(−p/t)`; this is exactly the unsmoothed B character, not a further condition on the Q fibre. Inverting on `Q×B` units, summing the pure Q twists of the two exceptional B components exactly and bounding all remaining terms absolutely, gives
+
+    Pr(S≡a mod Q, S≡−p/t mod B)
+      = 2 Pr(S≡a mod Q)/φ(B) + O(X^(−ρ k/2)) > 0.                 (19)
+
+Indeed the error is at most `V^(−7)` by the lower bound on k and choice of J. The main term is `≫V^(−2) Q^(−J−o(1))` since `k≪_{D,J} U/log X`. In particular (19) is **not** a heuristic independence estimate at p. The translation by t was fixed from the surviving digit a, before imposing the remaining congruence.
+
+Take any such S. Then `m₀≡−p mod s`, and `m₀|s^H+1` by `s≡−1 mod t`, Euler's criterion and the odd quotients `H/((d−1)/2)`. All factors of `m₀` are distinct. To lift to valuation exactly one, multiply `m₀` by the first i of `F₅,F₁₃,F₁₇` in that order, `0≤i≤3`, calling the result `m_i`. Each F divides `s^H+1`, equals 1 mod 4 (also for `s≡3 (4)` since `l≡1 (4)`), and is `1−s mod s²`. The F's are pairwise coprime: a common prime would give `s≡−1` there by coprimality of the indices, so would divide both indices. They are coprime to S by construction and to t by `t>17`. None contains p, since `(s/p)=−1` at `p≡1 (8)` precludes order dividing `2l` for odd l. This verifies `m_i|s^H+1` and `(m_i,p)=1`, not just the conditions on their radicals.
+
+At each prime `v|s`, `p+m_i≡p+m₀−i m₀ s mod v²`; since `v∥s`, `v>3`, at most one i fails the exact lift there. There are at most three such primes. Take a surviving i and `m=m_i`. This is a common translation for all valuation constraints, extending the single-factor adjustment of z81 I/P. Finally `log S≤k log(2X)≪U` and all other factors have log `O(U)` since the indices are fixed. This proves (13). ∎
+
+**Optional two-prime variant, Q need not participate.** If the requirement `Q|s` is dropped, two prime factors always suffice at the same bounds on H, m and s. Only the case `(b₁/p)=(b₂/p)=−1` needs an alternative. Take `s=b₁` alone and apply z85 A's final step to `T₁`: the pure `b₁` characters satisfy (17). Retain `d` with `(d/b₁)=−1`, delete divisors of `F₅(s)` (only `O(log V)` deletions), and use a uniform **odd** number just above `8 log(2V)/(ρ log X)` of distinct donors. On this pool the same proof with relative mean `≤4X^(−ρ)` gives the product `−p mod b₁` since its quadratic sign is negative; each donor divides `s^H+1`. Use zero or one F factor to get the exact lift. Here there is no assertion about t. The polynomial bound on s is in terms of Q also in this alternative.
+
+## 14. The cost comparison and the literal-budget gap
+
+**Projected gain (PROVED in the finite problem; formal in the §7 label model).** Take just the two or three primes of s as axes. The valuations **actually paid by K** are all one. Write `G=(ℤ/m)^×`. The construction gives two different statements:
+
+1. On the enlarged unsigned box `0,…,H` on those axes there is full gain in (7) for the actual map to G, via `1,s^H`. This enlargement has the exact linked-cap interpretation above, **not** cap zero.
+2. On the literal unsigned box `0,1` the same full gain holds for the map to `G/N` where `N={u∈G:u≡1 mod t, u^H=1}`. Indeed `−s∈N`. Thus the t component is retained **at full order**, and the error on the whole group lies on a single cyclic orbit of order dividing H (one may also use `⟨−s⟩` instead of N). The canonical N does not depend on choosing that orbit. This is a quotient of the **target**, unlike hiding a kernel of the digit map; (2) alone gives no integral completion.
+
+In either problem the image of the bounded subset in the sign bit is all, hence its projected cost is zero, strictly below `δW(Z)` in the §7 axioms. Yet a pre-projection proof by (9) needs to forget at least `Q/(2H)` digit elements on these axes, even after reducing each digit separately. To check this, map further to the full t coordinate. A hidden subgroup maps into the homogeneous kernel there with no increase of size. The reduced digit map to the t digits is well defined since each order there divides the corresponding order upstairs. A test passing (9) would still pass with this composed map and the same E, by the allowed subset clause. But at t every hit with signed digits `|e_i|≤H` obeys
+
+    (−1)^{e_b} Q^{e_Q−e_b}=−1 mod t.
+
+As `ord_t Q>Q>4H` eventually, this forces `e_Q=e_b` odd. The reduced digit-group order is at least `ord_t Q/|e_Q|>Q/H`. Now apply (11) at `t≡3 (4)`. For statement 2 the price is even `>Q/2` by the same reasoning with unit budget. This is a comparison on the **specified axes**, not a claim that other factors of K cannot help. In particular there is a real gain over charging lifts first, even though what we can supply uniformly is still a relaxation.
+
+**Relation to REGULATOR.** The inspiration from `58d61f427:notes/z120/REGULATOR.md` §5 is to choose a lift *after* projection and charge representative changes using the same quantity that gave the gain. Here it is fibre density, not a quadratic height: deleting a concentrated core increases density and its product is absorbed into the digit used to choose t. The spread inequality that stops deletion then bounds the second moment of survival. We only pay for the projected event in (18), not for signs on any predetermined long tuple. This is not a use of the elliptic lemma as a theorem about divisors. Neither the sheaf axioms nor any of the manuscript assertions are used to prove (13).
+
+| Screen | R2 check |
+|---|---|
+| F1 odd squares | The required nonresidue and the sign `−1` at `(p/Q)` cannot occur for a unit square. No assertion about proper factors of a square. |
+| F2 numerator 8 | `131` is outside the congruence. At 241 or the large C-even controls a root with unbounded exponent is not an ES witness, still less an even-C witness. The identities use `4K=p+m`; no implication for eight. |
+| F3 composite 4545 | Not a prime input. No Type II existence claim for composites; even at primes (13) has a rational last denominator. |
+| F4 14 ★ zeros and 3361 | No ★ restriction, no numerical onset. At bounded nonresidue Q use z81 P for a finite Q-dependent cap, not the asymptotic three-axis construction. |
+
+**Self-attack / next step.** The unbounded separation in `notes/z83/CAP_POINTWISE.md` N for bounded sparse cap and the fixed-cap programming of `notes/z116/REMDESC.md` §22 do not contradict (13): H is not bounded or even logarithmic in Q by the proof. Conversely `m≤Q^M` need not place `x≤3p/4`; e.g. Q was allowed to exceed p. When `Q≤p^{1/M}` this height check does hold, in particular eventually at the least nonresidue relative to the Dirichlet GRH bound. The exact formula for z, not a height heuristic, is used throughout. To replace the donor sign cut by `s≡−1 mod d` would shrink its local density from about `1/2` to `1/(d−1)`. In fact in our thin blocks the expected **number** of such donors on the integer progression for the last b prime is `O_J(P/X+P M₀/V)=o(1/log V)`, hence `o(1)` on the prime lists as well. The present typical-lift argument cannot just discard the odd power. The outstanding positive step is to cancel `−s` using spare signed factors of the **same K**, preserving the t digit, or to obtain a different lift with that residual already trivial. No ES proof or disproof follows.
