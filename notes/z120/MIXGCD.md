@@ -2,14 +2,14 @@
 
 ## §0
 
-Result: For each prime $p\equiv1\pmod4$, at one $n=p s^2$ with $s$ a product of two distinct odd primes, a clean I triple reaches a clean II triple in one move and **every candidate least slot** $s^2 X$ in three moves, each move retaining one denominator between integral triples at that same $n$.
-Label: PROVED (rel. Dirichlet and quadratic reciprocity) for the construction below. Assessment on the missing exit.
-Scope: This puts all scaled solutions, **if any**, within four moves. The construction alone does not force the fourth move. No proof or disproof of ordinary ES.
-Review: none
-Triage: NULL for ES
+Result: At $p=2521,3361$, for all large prime $s$ in a phase-one progression, **no clean I solution at $p s^2$ reaches any scaled solution** by retaining one denominator per move, even though a single smallest denominator can support both types at every eligible I gcd through $c\log(p s^2)$.
+Label: PROVED (elementary + finite contact check §§2–4; §1 rel. Dirichlet; §5 rel. Linnik, prime number theorem, multiplicative large sieve and, for the log rather than log/log-log range, Dirichlet GRH as specified there).
+Scope: This obstructs one descent, not arbitrary prime roots, ratio moves or ES. Positive contrast: for every prime $p\equiv1\pmod4$, a single square multiple with semiprime root suffices to reach *all candidate least slots* in three moves, without a solution given (§1); the last move is still missing. No proof or disproof of ordinary ES.
+Review: none (author checks only, no priority claim)
+Triage: BARRIER-SCOPED / METHOD-CX; supply only at multiples
 STATUS delta: none
 
-## 1. What can be forced at the multiple (checkpoint)
+## 1. All candidate least slots at one multiple (PROVED rel. Dirichlet)
 
 Write $S=s^2$, $n=p S$. Vertices are unordered positive integral triples for $4/n$, adjacent if they have an entry in common. No rational intermediate, signed entry, change of input, or known solution at $p$ is needed in the construction. The end test is divisibility throughout by $S$. Clean I (resp. II) means exactly one (resp. two) multiples of $n$, remaining slots coprime to $n$, as in Liu II [Zenodo 25677214](https://doi.org/10.5281/zenodo.25677214) §§2,6 (external, unrefereed). The example at $p=17,g=6$ in §6.6 of that paper concerns **fixed** Type I gcd, not this graph.
 
@@ -31,13 +31,6 @@ $$ (U_r,\ H k L,\ p H L),\qquad (S X,\ X L,\ p H L).$$
 Check the last two triples by $k+p=4X$ and $k L=n+r$; the retained entries are $U_r$, then $pHL$. The final triple is not scaled throughout: $u\nmid XL$. Its full gcd is $Xr$ since $(S,L)=r$. The new gcd can be much larger than the starting one. This construction uses the second prime of $s$ to separate a factor of the offset from the independent choice of $n$ at the auxiliary primes.
 
 At $SX$, a resplit into two further multiples of $S$ asks for two unit fractions summing to $k/(pX)$ after removing $S$. Equivalently a divisor of $(pX)^2$ is $-pX\bmod k$, by factoring $(k y-pX)(k z-pX)=(pX)^2$. This is precisely B2, not given by the path.
-
-|Screen|Test|
-|---|---|
-|F1 odd squares|The two nonsquare choices at $p$ are prime-character inputs. No obstruction to scaled or mixed solutions at squares is asserted.|
-|F2 numerator eight|The resplits do not impose an even gcd. Merely reaching designated slots cannot be used as payment.|
-|F3 composite zeros|The target reduction and signs use primality, not a clean-II claim at 4545.|
-|F4 restricted primes|All $X$ work at once, independently of any restricted hit; this includes 3361 and all fourteen prime zeros of (★).|
 
 ## 2. A prime root changes the answer: a closed first neighborhood
 
@@ -107,3 +100,55 @@ The script checks the triples, including the two different exits. In the first e
 **PROVED, elementary + §2.** On the progression of §2, refining $M$ and the threshold if necessary, the gcds of **all** clean II vertices that can reach a scaled vertex are exactly the gcds of ordinary Type II solutions: $\{1,2,11\}$ at $2521$, $\{5,29\}$ at $3361$. Indeed the first neighborhood contains clean II only with $r=2$, $p\mid X$ and $p\mid E_s$ in (1). The specialized triple has the same $p$-divisibility and full gcd on a sufficiently fine phase. For the gcd, $D_s$ is prime to $s$ and hence the gcd divides $X$; impose the congruence at every prime power of $X$ by clearing the fixed denominators. Conversely start with an ordinary II triple $(X,D,E)$ with $p\mid X,E$. In the two-term factorization choose $d=aD-b$, take (1) at $r=2$, and impose the phase making both polynomials integral and preserving the indicated data. Now $s\nmid D_s$ for large $s$ and this is clean II. It touches a scaled triple at $SX$.
 
 **Ratios are different.** The conclusion for clean I is genuinely about retaining a slot. If retaining a ratio instead is allowed, an ordinary Type I solution $(c A,c B,p Z)$ with $(A,B)=1$ gives a clean I lift attached directly by its ray for every sufficiently phased prime $s$. In fact $4c A B-p(A+B)=d=c A B/Z>0$, with $p\nmid d$ and $Z\in\mathbb N$. Put $c_s=(n(A+B)+d)/(4AB)$; the triple $(c_s A,c_s B,n c_s A B/d)$ has the claimed property by specialization and $p,s\nmid dAB$ for large $s$. Here $d$ is integral by its first expression. This uses a known target in reverse; it does not prove a successful ray from a prescribed Liu launch.
+
+## 5. A single smallest denominator with simultaneous exact gcds
+
+**Theorem.** Fix an auxiliary modulus $M\ge1$. Let $G$ be sufficiently large in terms of $M$, $h=4$ and $p\equiv1\pmod4$ prime. Some prime $s\ne p$, $s\equiv1\pmod M$, and prime offset $f$ give $n=p s^2$, $U=(n+f)/h$ with the following simultaneous properties. Use $\chi=(\cdot/p)$.
+
+* For **every** $1\le g\le G$ with $\chi(g)=-1$ there is a clean I triple of **full gcd $g$** at $n$ with **unique smallest denominator $U$**.
+* At the same $U$, for every $1\le g\le G$ with $\chi(g)=-\chi(f)$ there is a clean II triple with full gcd $g$. If $p\le\exp G$, one may prescribe $\chi(f)=+1$ (or $-1$), in particular getting **both types at every eligible I gcd**. Without such a prescription the sign is an output, not a choice.
+* One may take $\log s\ll G\log G$, $\log f\asymp G$ (PROVED rel. Linnik, PNT, multiplicative large sieve); or $\log s\ll G$, $\log f\asymp G/\log G$ (PROVED rel. the same inputs and Dirichlet GRH; Lean checks reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed; deduction here not formalized). The constants are absolute. For fixed $p$ the latter order $G\gg\log n$ is optimal up to constants: $U<n$ is divisible by every prime $g\le G$ with $\chi(g)=-1$, whose log sum is $\sim G/2$ by fixed-modulus PNT.
+* The theorem also holds with $h=8$ at each of $p=11,17,131,241$. The assertion is at the multiple, not at these actual failures of $8/p$.
+
+So at $2521,3361$ one may have these entire sets at once with **no** scaled vertex in the component of $U$: choose $M$ by §2 and positive sign, with $G$ sufficiently large. Even an arbitrary specified finite list of eligible gcds repeated in **both** types on a single slot does not avoid the cut. In contrast the more sparsely populated successful Type II components of §4 do contain scaled vertices. This is a fixed-input obstruction to a method and a supply theorem on square multiples, not a new almost-all assertion at the original primes. Compare Liu II §§6.2–3 for one gcd at a multiple with a polynomial size bound in that gcd, or many gcds at almost every original prime; his single-gcd size bound is not replaced by this simultaneous one.
+
+### 5.1 The exact test and the cost of the multiplier
+
+Let $L$ be the lcm of all $p$-units up to $G$. Choose a large prime $f$ prime to $p$, $f\equiv-p\pmod8$, so that
+$$p s^2\equiv-f\pmod{hL},\qquad s\equiv1\pmod M             \tag{4}$$
+has a unit solution for $s$. We shall also have $s\ne f$ and $n>f$. This implies $g\mid U$ for the gcds requested. For $g\mid L$, reciprocity gives $(g/f)=\chi(g)$: at odd primes $l\mid L$, $(f/l)=(-p/l)$ by (4), and $p,f$ are opposite modulo four; at 2 use the offset class. Also $(-h/f)=-1$ for every case stated, including $h=8$ at $p\equiv3\pmod8$ where $f\equiv5\pmod8$.
+
+Use a squarefree product $P$ of primes $l>G$, prime to $p f$, satisfying
+$$(-p f/l)=1,\qquad \{A\bmod f:A\mid P\}\text{ covers } (\mathbb Z/f)^*/\{\pm1\}.          \tag{5}$$
+Require $l\parallel U$ for each such $l$ by solving $p s^2=-f\bmod l$ and avoiding the unique lift modulo $l^2$ where the zero persists. These are simultaneous by CRT, disjoint from (4). Then **every** $A\mid P$ gives $(A,U/(g A))=1$. At I choose $A$ by (5) with
+$$h g A^2\equiv-1\pmod f,$$
+possible precisely for $\chi(g)=-1$. Put $C=U/(g A)$, $B=(nA+C)/f$. This last quotient is integral by multiplying the numerator by $h g A$ and using $h U=n+f$. The triple is $(U,g B C,n g A B)$. In fact $h g A B C=n(A+B)+C$, $(C,B)=(A,B)=1$ by $f B=nA+C$ and $(A,C)=(n,U)=1$, and $B$ is a unit at $n$. Thus it is clean with exact gcd. At II choose $A$ with
+$$A^2\equiv-U/g\pmod f,$$
+possible for the stated sign since $(p/f)=\chi(f)$. Put $B=U/(gA)$, $c=(A+B)/f$ integral. The triple $(U,n g A c,n g B c)$ is clean of exact gcd $g$ since $(A,B)=(AB,c)=1$. Both formulas follow by addition; the remaining reciprocal sum $f/(n U)<1/U$ proves unique leastness.
+
+Only $O(\log f)$ primes of size $G^{O(1)}$ will be used in (5). By Linnik applied to the combined unit progression the cost is
+$$\log s\ll \log M +\log(h L) + (\log f)\log G + \log f.$$
+Indeed one may include $s\equiv1\pmod{f^2}$ to ensure $s>f$, and exclude $s=p$ by requiring $s\equiv1\pmod p$ when $p\le e^G$. For larger $p$ one must still avoid equality: whenever $p$ does not divide the combined modulus, take a fresh small odd prime not dividing it (one exists of size $O(\log(2h M L f P))$ by the Chebyshev bounds, enlarging the absolute constant) and choose a unit class different from $p$ there. When $p$ divides the modulus no exclusion is needed. The bound $\log L\ll G$ is elementary from Chebyshev. If $G$ increases, $s>f$ makes the primes unbounded.
+
+### 5.2 Choosing the offset
+
+Write $H=G$ for the first bound, $H=G/\log G$ for the GRH bound. In either case we get at least $\exp(c H)$ distinct candidates for $f$ with $\log f\asymp H$, for absolute constants, **before** imposing (5).
+
+* Without GRH take $f\equiv-p\pmod{8L}$. This makes $s=1$ legal in (4). If $p\le e^G$ pin $f$ also to one unit class of the required sign at $p$. For multiplicity append all unit classes one at a time at a prime in $(e^{3G},2e^{3G}]$ different from $p$. Linnik gives distinct primes with log $O(G)$; discard all below $e^G$.
+* On Dirichlet GRH take $f\equiv-p$ modulo the full $2$-part of $8L$ and the primary parts of $L$ for all odd primes dividing $M$. This auxiliary modulus $D$ has $\log D=O_M(\log G)=o(H)$. For every other odd prime $l\mid L$ impose $(-pf/l)=+1$. The root for $s$ lifts to the full $l$-part since $l$ is odd and the root is a unit; on the $D$-part take $s\equiv1$. Thus (4) is soluble. When $p\le e^G$ impose the one additional Legendre condition at $p$ if requested. Counting primes $f\in(Y,2Y]$, $Y=\exp(C H)$, gives
+$$\frac{\operatorname{Li}(2Y)-\operatorname{Li}(Y)}{\varphi(D)2^j}+O(\sqrt{Y}\log^2(YQ_0)),$$
+where $j\le\pi(G)+1$ counts these independent signs and $Q_0$ is $D$ times the product of their moduli, of log $O(G)$ (no $p$ in $Q_0$ when $p>e^G$). Indeed expansion into Dirichlet characters has coefficient $\ell^1$ norm one, and only the all-principal product is principal. Apply the standard GRH prime number theorem for Dirichlet characters, including imprimitive ones. Omit $f=p$ if necessary. Since $\pi(G)\sim H$, a sufficiently large absolute $C$ gives the assertion.
+
+### 5.3 Paying for all gcds with one set of prime divisors
+
+This adapts the ordered-product large sieve of [z81 CAP_ZERO §1](../z81/CAP_ZERO.md); here the aim is simultaneous unitary divisors at *one* denominator and the primes must split in a field depending on the selected offset.
+
+Let $\log V=C_1 H$ with $C_1$ fixed large enough to dominate all the candidates. There are $\ge V^\delta$ candidates for an absolute $\delta>0$. Use the primes $l\in(Z,2Z]$ except $p$, $Z=G^B$, $B$ a sufficiently large absolute constant chosen **after** $\delta$. Write $N\asymp Z/\log Z$ for their number. With either weights $a_l=1$ or $a_l=\chi(l)$, at most $V^{2/B+o(1)}$ primitive characters $\xi$ of conductor $\le V$ have
+$$\left|\sum_l a_l\xi(l)\right|>N/10.$$
+Indeed take $j=\lfloor 2\log V/\log(2Z)\rfloor$. The coefficients in the $j$-th power are supported up to $V^2$ with sum of squares at most $j! N^j$ by unique factorization. The classical primitive multiplicative large sieve and Markov bound the count by $O(V^2(100 j/N)^j)$, giving the stated exponent since $\log j=(1+o(1))\log G$. We use it for the two fixed lists of weights at this $p$, not by averaging over $p$.
+
+Take $2/B<\delta$ and $B>4$. Choose a candidate prime $f$ outside all bad conductors, also larger than $2Z$. The splitting test is exactly $\chi(l)(l/f)=+1$ by reciprocity. Thus there are $\ge.45 N$ split primes in the list. At any nonprincipal **even** character $\xi\bmod f$, the sum over the split list is
+$$\tfrac12\sum_l \xi(l)+\tfrac12\sum_l\chi(l)\xi(l)(l/f).$$
+Both characters modulo $f$ used here are nonprincipal when $f\equiv3\pmod4$, so the absolute value is $\le.1N$. The only other case is fixed $p=11,131$ in the eight controls with $f\equiv1\pmod4$; when $\xi=(\cdot/f)$ use $\sum_l\chi(l)=o(N)$ by fixed-AP PNT. Thus all these normalized averages have absolute value $<1/4$ for large $G$.
+
+Draw $J=\lceil20\log f\rceil$ primes independently from the split list. For each nontrivial character of the sign quotient the expectation of the absolute value of the Fourier coefficient of the uniform random subset product of this sample is at most $(5/8)^{J/2}$: use $|(1+\xi(l))/2|^2=(1+\Re\xi(l))/2$, Cauchy and independence. Summed over the characters this is $o(1)$. Also the probability of a repetition is $O(J^2/N)=o(1)$. Hence some distinct sample has the sum of absolute nontrivial coefficients $<1$. Fourier inversion gives every sign class, proving (5). Taking actual primes in $U$ to valuation one was crucial: repeated usage in a generated subgroup would not prove the full gcd condition. ∎
