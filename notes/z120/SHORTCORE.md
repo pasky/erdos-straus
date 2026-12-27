@@ -1,22 +1,22 @@
-# SHORTCORE — a sharp 2/5 decoder and the failure of largest-digit selection
+# SHORTCORE — a sharp 5/14 positive decoder, the longer exceptions and a moving payment
 
 ## §0
 
-Result: On a supplied three-syllable positive core at primes 1 mod 24, score 2/5 suffices and is sharp for the three full splittings: even the first (log p)^η largest-digit K4s can all miss with scores approaching 2/5 from below while a later K4 pays (§9); a variant defeats any additional fixed rational menu (§9.5), while a different family has an exact paying extremum despite dual misses through q^(3−ε) (§8).
-Label: PROVED (rel. Dirichlet, quadratic reciprocity, PNT for multiplicity, Linnik for polynomial size; Hardy score reading rel. `notes/z116/WINDSEMI.md` §18; §7 also rel. `notes/z110/FREE.md` §§3–5 and `notes/z79/WILD_ES.md` §§8,9.2–3 including Montgomery density, Landau–Page, Dirichlet zero-free region and smoothed explicit formula, no GRH; §8 uses instead fixed-AP PNT and `WINDSEMI` §20; §8.5 combines these with Siegel–Walfisz; §9 uses `MINWIND` §2, `WINDSEMI` §18, PNT, Mertens, divisor bounds and the same z79 transfer incl. its energy lemma, no Dickson; §9.5 also `MINWIND` §3 incl. ET and Schur). CERTIFIED (§8.6 finite miss, Python, one engine, two maximality checks, no independent review). EVIDENCE for separate small controls.
-Scope: §9 gives a universal decoder **given the stated positive K4 and score**, not a 2/5 threshold for longer cores, nor existence of such a word at every p. §§7–9 construct different soluble families; §8.4 is a global digit extremum within the short grammar. No ES disproof or eventual proof.
+Result: At primes 1 mod 24, a negative inverse pair with scores ≥2/5 and ≥3/11 pays without either Hardy gate (§11); on positive three-syllable cores a fourth cut lowers 2/5 to 5/14, sharp for the three full splittings plus arbitrary fixed rational menus even on a growing list of largest-digit K4s (§12), and a moving discrepancy factor buys a genuine transfer where no same-K repair works (§13).
+Label: PROVED (rel. Dirichlet, quadratic reciprocity, PNT for multiplicity, Linnik for polynomial size; Hardy score reading rel. `notes/z116/WINDSEMI.md` §18; §7 also rel. `notes/z110/FREE.md` §§3–5 and `notes/z79/WILD_ES.md` §§8,9.2–3 including Montgomery density, Landau–Page, Dirichlet zero-free region and smoothed explicit formula, no GRH; §8 uses instead fixed-AP PNT and `WINDSEMI` §20; §8.5 combines these with Siegel–Walfisz; §9 uses `MINWIND` §2, `WINDSEMI` §18, PNT, Mertens, divisor bounds and the same z79 transfer incl. its energy lemma, no Dickson; §9.5 also `MINWIND` §3 incl. ET and Schur; §§11–13 use these inputs, `WINDSEMI` §§5,7 and the integer checks in §11, with the opposite-divisor refinement in §11.2 relative to `notes/z91/HEIGHT.md` §10). CERTIFIED (§§8.6,13.3 finite misses, Python, one engine, two maximality checks per extremum, no independent review). EVIDENCE for separate small controls.
+Scope: §12 gives a universal decoder **given the stated positive K4 and score**, not a 5/14 or 2/5 threshold for longer cores, nor existence of such a word at every p. Sharpness does not include unrestricted extra divisor searches. §§7–9,12–13 construct soluble families; §8.4 is a global digit extremum within the short grammar. No ES disproof or eventual proof.
 Review: none
-Triage: BARRIER-SCOPED (largest-digit selector incl. fixed rational menus, sharp 2/5 split threshold, §9; dual layers §8); METHOD-CX (§8.6); positive separation of actual certificates §7. No priority claim.
+Triage: BARRIER-SCOPED (largest-digit selector, sharp 5/14 rational-menu threshold and longer exceptions, §§11–12; dual layers §8); METHOD-CX (§§8.6,13.3); positive integral decoders §§7,11–13. No priority claim.
 STATUS delta: none
 
 | Screen | Use |
 |---|---|
 | F1 odd squares | The marked cut requires a negative unit. §3 uses `(−4m/q)=−1`, §9 the negative signs on the planted labels; there is no such Jacobi sign at odd squares. |
-| F2 8/131, 8/241 | 131 is outside the geometry. The multiplier in the §3 Type II decode is odd, not the even multiplier needed for 8 in that identity. In §9 divisibility of `(p−1)/4` does not give the extra factor either. |
+| F2 8/131, 8/241 | 131 is outside the geometry. The multiplier in the §3 Type II decode is odd, not the even multiplier needed for 8 in that identity. In §9 divisibility of `(p−1)/4` does not give the extra factor either. In §11 the 17-branch at 241 uses numerator 4; in §13 the purchased modulus is `4ac`, not `8ac`. |
 | F3 4545 | No inference from K4 alone to II. The construction uses primality, and the extra divisibility in §1. At 4545 the I exit in `notes/z115/MINWIND.md` §2 is consistent with II failure. |
 | F4 restricted | No (★) inference or fixed-digit postulate. Even t=1 is unavailable at 193,2521,66529 by `MINWIND` §2 and `STATUS.md` §1F. The §3 triple has neither outer argument 1 nor c=1. |
 
-**Road map.** §§1–6 give the elementary separation. The two extensions are independent: §7 preserves the large gap after multiplying the search range far beyond a CRT prefix, while §8 classifies both orientations at once by counting exceptions in the auxiliary prime q. In particular **§8.4 gives an exact digit extremum that decodes**, and §8.5 explains how to get both extensions at the same prime. §8.6 gives a finite miss. **§9 can be read independently** after §§1 and 8.6 for notation and §8.4 for the digit–product comparison: this is the sharp decoder and the main obstruction to selection. §10 gives the gap at an arbitrary input.
+**Road map.** For the improved result read §1, the opening paragraph of §9 and the start of §12 first. §11 classifies all longer exceptions at 2/5, including the paying wrong-H branch, and §11.3 gives the joint score exit. §12.1–4 proves the two sharpness obstructions, and §13 spends §10's discrepancy. The first-pass pin `328cdcd6a` had only the three-split 2/5 threshold: **its §8.6 and §9.1 misses themselves pay by the added cut**. A new stronger finite miss is at the end of §13.3. §§1–6 give the elementary separation. The two extensions are independent: §7 preserves the large gap after multiplying the search range far beyond a CRT prefix, while §8 classifies both orientations at once by counting exceptions in the auxiliary prime q. In particular **§8.4 gives an exact digit extremum that decodes**, and §8.5 explains how to get both extensions at the same prime. §8.6 gives a finite miss. **§9 can be read independently** after §§1 and 8.6 for notation and §8.4 for the digit–product comparison: this gives sharpness for the original three tests and the common sieve for the stronger obstruction. §10 includes the replay command for both passes.
 
 ## 1. Which cut and why
 
@@ -346,7 +346,7 @@ Indeed if u or w is 1,2,3 then it divides `(p−1)/4=4tuvw−tu−tw−vw`, givi
 
 **Theorem (PROVED rel. fixed-AP PNT, elementary divisor estimates and `notes/z79/WILD_ES.md` §§8,9.2–3 as in §7; no Dickson, GRH or preprint on fixed-denominator statistics).** For some absolute η>0 and infinitely many primes p in the Mordell classes, the first `⌊(log p)^η⌋` positive K4 words, up to reversal and ordered by **decreasing largest digit**, all fail **all three full** `MINWIND` §2 splittings. They have distinct maxima. The same words head the list by largest odd-index ordinary digit. Oriented with their largest letter first, their scores tend **uniformly** to 2/5 from below. Yet a smaller-digit K4 pays at each of these primes. Here and below a splitting miss is not failure of ES, even on a different choice of labels from the same word.
 
-We can simultaneously make these leaders the rescalings of the corresponding leaders among **all** negative HJ words of length ≤4. This does not claim that a general HJ decoder fails. The point is to enforce the order without paying for a square prescription at every prime below the record product, then retain enough freedom to defeat the **full divisor** tests. The last part needs an upper bound *relative to the small surviving prime set*, not a density-zero bound on the ambient interval.
+We can simultaneously make these leaders the rescalings of the corresponding leaders among **all** negative HJ words of length ≤4. This does not claim that a general HJ decoder fails. The point is to enforce the order without paying for a square prescription at every prime below the record product, then retain enough freedom to defeat the **three full divisor** tests. The last part needs an upper bound *relative to the small surviving prime set*, not a density-zero bound on the ambient interval.
 
 ### 9.1. Planting and removing competitors
 
@@ -434,7 +434,7 @@ By (17) the total loss, even over all d leaders, is therefore `≪ δ (X/Q) Y^(�
 
 ### 9.5. Even adding a fixed rational menu (separate construction)
 
-**Theorem (PROVED relative also to the polynomial obstruction in `MINWIND` §3 incl. ET and `NEAR_SQUARE` §§1.1,1.3, and Schur's lemma on prime divisors of polynomial values).** Fix *any finite list* of triples of rational functions over ℚ in the four digit parameters. The growing-list failure of §9 holds simultaneously for the three full splittings and all these additional decoders, **except that we drop the approach to 2/5**. More precisely, for infinitely many such primes no listed triple at **any one** of the leading `⌊(log p)^η⌋` K4s, in either orientation, is a positive integral ES triple. One can prescribe an arbitrarily large constant lower bound for all their digits. It would be false to fix u,w as in §9.1 for this argument, since identities may specialize. This extends the *supplied-word* scope of `MINWIND` §3, not its polynomial unit calculation. It does not exclude using multiple words as joint inputs or using other operations such as arbitrary new factorizations.
+**Theorem (PROVED relative also to the polynomial obstruction in `MINWIND` §3 incl. ET and `NEAR_SQUARE` §§1.1,1.3, and Schur's lemma on prime divisors of polynomial values).** Fix *any finite list* of triples of rational functions over ℚ in the four digit parameters. The growing-list failure of §9 holds simultaneously for the three full splittings and all these additional decoders, **except that we drop the approach to 2/5**. More precisely, for infinitely many such primes no listed triple at **any one** of the leading `⌊(log p)^η⌋` K4s, in either orientation, is a positive integral ES triple. One can prescribe an arbitrarily large constant lower bound for all their digits. It would be false to fix u,w as in §9.1 for this argument, since identities may specialize (indeed §12 rescues that very family). This extends the *supplied-word* scope of `MINWIND` §3, not its polynomial unit calculation. It does not exclude using multiple words as joint inputs or using other operations such as arbitrary new factorizations.
 
 Use the variables of §1, including both orientations in the list. Write `Y₀=4uvw−u−w`, `P₀=4Y₀t−k` for the polynomials, with values y,p. Both are irreducible by primitive linearity (in v and t respectively). As in `MINWIND` §3, every **polynomial** ES identity that could specialize to an integral positive solution at large prime P₀ would require a member of a fixed finite set of nonzero rational constants to be a nonsquare at p. Pin all their prime factors to square residues for p as part of the mandatory pins. This is enough by reciprocity and the supplements, including at the sign −1. Triples with a zero coordinate identically can be ignored.
 
@@ -466,7 +466,7 @@ Neither the size assumptions nor the full pins (3) apply there. In fact `p≡33 
 
 **Gap (Assessment).** The phase distinction is which variable is chosen last. At a *prescribed* p one cannot set its many small digits to (3) or count away other q's. In particular (12) is a scarcity result for rival cuts at selected q's, not a forcing inequality for K4. The actual triple arises on an ET congruence family; what requires the extra work is keeping it while proving that entire competing searches miss. B1–B3 still apply. The large-prime constraints in §7 were paid to forbid competitors, not used to cover a divisor coset. No signed reflection, numerator-independent law, or inference from a p-average to one p.
 
-**Next lead: spend the discrepancy at a moving remainder.** Keep `K=q M=CD−1`, `K|p C+A`, `A|K+1`, and let `r` now be the actual positive residue of p modulo M, not necessarily 1. For `F≡−p mod q` use i,h,v from (11)–(12), assuming q prime and `(q,A M)=1`. Then `M|A+r C`, and substitution gives the still integral
+**First-pass lead: spend the discrepancy at a moving remainder (taken up in §13).** Keep `K=q M=CD−1`, `K|p C+A`, `A|K+1`, and let `r` now be the actual positive residue of p modulo M, not necessarily 1. For `F≡−p mod q` use i,h,v from (11)–(12), assuming q prime and `(q,A M)=1`. Then `M|A+r C`, and substitution gives the still integral
 
     z=(A h−r i)/M=h(A+r C)/M−r A,
     (F h−v z) A=F r i+h z,     h | v z²−F i r²   (h≠0).
@@ -475,3 +475,256 @@ In particular the divisor available in (12) is not lost. Try using an actual fac
 
 * In the planted exit `M=A+C` divides `4dAC−1`, and `M|p−1`. At 3361 the two II tuples `(a,b,c,d)=(1,29,10,29),(5,34,1,5)` (`FRONTIER.md` §4 item 14) give nonzero remainders of `4d a c−1 mod a+c` on both orientations, namely `(4,21)` and `(3,14)`.
 * Even a moving version has limits. For `q>1`, `M=A+r C`, `CE=1+A q`, `D=E+r q`, if `q|p+A E`, `M|p−r`, `(q,M)=1`, and `4A|D`, we have `CD−1=q M` and `q M|p+A D` since `M E=r+A D`; hence §1 pays (`fC>A` follows from `p+f=D(fC−A)`). All parameters positive, and q need not be prime here. This works at 3361 with `(A,q,E,r)=(1,19,2,6)`, but the script finds **none at 241**. It enumerates all `4d a b=p+e`, `e|a+b`, using `a≤b≤(p+a)/(4a−1)` and testing both orientations. For each, the split would require `M|4dAC−1`, `M>A`, `M≡A mod C`, `q=(4dAC−1)/M>1`, and `(q,M)=1`. This is a finite falsifier to that restricted payment rule only.
+
+## 11. Exactly what enters below the automatic gates
+
+**Theorem (PROVED relative to `WINDSEMI` §§5,7,18 and the finite integer certificates below, Python, one engine).** Let p be prime 1 mod 24. Take a negative label `1≤y<p`, with **no** H or J gate. At `R_y≥2/5` one of the following holds, up to reversing the displayed **core**. Letters here are the z's in `RECIPROCITY` at `cd9a542e4` §2 (the shear exponents are **minus** z). In the table `p=4ty+a₀`, where `a₀,d₀` are the two core diagonals; on reversal use `d₀` for `a₀`. Only actual labels are in question, so `p>y` and one must still impose the indicated score.
+
+| family | z | y | `(a₀,d₀)` | `(H,j,l)` |
+|---|---|---|---|---|
+| short | `(u,v,w)` positive | §1 | as in §1 and reversal of the three letters | `(−1,u+w−1,v−1)` |
+| C | `(1,1,1,1,1,1,1,1,1,1,2)` | 17 | `(−31,−11)` | `(−5,2,0)` |
+| A | `(−1,1,1,1,m)`, `m≥5` | `11m−4` | `(8m−3,−11)` | `(−1,m−1,1)` |
+| B | `(−1,1,m,1,1)`, `m≥9` | `15m−8` | `(12m−7,9−20m)` | `(−1,m−1,1)` |
+| N | `(−a,−b,−1,−1,−1)`, `a,b≥2` | `q a−2`, `q=8b−3` | `(q,(3y+a)/2)` | `(3,1−a,2−b)` |
+
+**Short and C both pay.** For C this includes the wrong-H example `p=241,y=17,t=4,R=37/81` in `RECIPROCITY` §12. In particular with **just** `j>0` and `R≥2/5` the only unresolved branches of this decoder are A and B. For `R>97/225` only A remains unresolved with that sign. These are statements about a supplied index, not exclusions of some other exit at its prime. Here and below “unresolved” means not settled in the entire family by the indicated test; there are further soluble subbranches, e.g. §11.2. The A and B scores are
+
+    (m−1)(57m−9)/(11m−3)²,     (m−1)(97m−49)/(15m−7)².
+
+They approach `57/121` and `97/225` strictly from below. N approaches `1/2` as both a,b grow, so dropping even the J sign is a substantive change. See `RARETAIL` at `5db332284` §4 for the sharp `57/121` three-syllable selection bound with positive J and `RECIPROCITY` §2 for automatic gates at half; the point here is to identify **all** families in the extra band and deal with their arithmetic. In particular §12 below rules out fixed rational extraction arbitrarily near each of those two siblings' respective cutoffs (A or N), **not** unrestricted integral decoding.
+
+### 11.1. Proof of the list
+
+Use the core formula (1) of `RECIPROCITY` §2, equivalently (10) of `RARETAIL` §4. Write `σ_i=sgn z_i`, `X_i=|z_i|−1`, and let `n` be the odd length. Then
+
+    ∑σ_i=1−2H≡3 mod 8,      j=H+∑_odd z_i,      l=H+∑_even z_i,
+    R=j((4l+2)y−a₀−d₀−j)/(y+1)²,      |a₀+d₀|<4y.
+
+The first column fixes the core; in particular this works in reverse to prescribe it by a reduced progression `p≡a₀ mod 4y` at sufficiently large p (strip exterior B powers; determinant one and the Γ(2) parities leave just the right B power). For n=3 the congruence forces positivity; n=1 is impossible. By `WINDSEMI` §18, y has nonnegative coefficients in X, the constant term is at least `(n+1)/2`, at least `(3n−1)/2` with a switch, and every pair coefficient is at least `2(n−1)`. A linear coefficient at i is the product of the complementary absolute unit continuants, at least
+
+    i(n−i+1) + 2(n−2)s,
+
+where s counts switches internal to the two complementary intervals: a switch in length h contributes at least `2(h−1)(n−h)`. At unit magnitudes `j₀=(1+Δ)/2`, `l₀=1−j₀`, where `Δ=∑(−1)^(i−1)σ_i`. An alternating sum on either subinterval is bounded in absolute value by the switch count plus its length parity, by splitting at the switches.
+
+For `n≥7, j<0`, passing requires `y<(5−10l)(−j)` by the trace bound. Keep only negative-slot excesses on the right, increasing both positive factors. The constant `5Δ(−j₀)` is nonpositive. The odd-slot linear coefficient `5Δ` and even-slot `−5(1+Δ)` are at most `5s` at the respective negative slots by the alternating bound. The mixed coefficients are at most 10. Thus no pass; `j=0` is immediate.
+
+For `j>0` a pass requires `y<(10l+15)j`. Keep only positive-slot excesses. The constant is `≤15`, and the positive-slot linear coefficients are `25−10j₀≤15+5s` (odd) and `10j₀≤10+5s` (even). Again the mixed coefficients are at most 10. For mixed signs and `n≥13` this suffices, including endpoints: at 13 a positive endpoint with s=0 would have sign sum `2−13`, impossible. In the all-positive case `n≡3 mod 8` the all-unit word has top left `−n`, y even, incompatible with `p≡1 mod 8`. At 27 any excess pays the constant deficit of 1, and above 27 there is no deficit. At 19 the deficit is 5, so only a single endpoint increment by 1 needs checking; then `y=29`, trace `−74`, `j=2,l=0`, which misses.
+
+**Finite certificate.** `long_cores()` in the §10 replay loops over the permitted sign strings. For mixed 7,9,11 the constant and linear comparison for positive j has exceptions, up to reversal, only `------+`, `--+++++`, `-------++`. For each interpolate the slack `2(y+1)²−5j((4l+2)y−a₀−d₀−j)` on `{0,1,2}` per excess. This is exact as each variable has degree at most two by shear multiplication. Every coefficient is positive (minimum 93,48,192 respectively). For all-positive 11 the constant is −67; the single-variable terms are `37X²−62X` at each endpoint (minimum −25 on nonnegative integers), and cost ≥360 for any nonzero interior excess. All mixed coefficients are positive, with the two-endpoint cross coefficient 434. Thus only one endpoint can change, by 1 or 2. At 2 we have `y=28`, diagonals `−11,−51`, impossible mod 8. This leaves C. For length 5, loop over the exact support of X, interpolating in the active `X_i−1` only. All coefficients are strictly positive except on the six supports (including reversals) shown by A,B,N. Direct substitution yields the table, with the two m cutoffs by quadratic comparison. In N the exact inequality is still needed. This is a finite polynomial check, not sampling integer words up to a height.
+
+### 11.2. The C exit and a further integral subbranch
+
+For C we have `p≡3,6 mod 17`. Here is a small explicit cover using ET classes (`POINTWISE_MORDELL.md` §0); no novelty is intended in the modular cover itself. Try the following lists in order:
+
+* `(f,a,c)=(7,1,1),(7,1,2),(7,2,1),(15,1,2),(15,2,1),(119,2,5),(119,5,2)`. If `f|pc+a`, put `b=(pc+a)/f, d=(f+1)/(4ac)`; this gives II as in §1.
+* `(M,a,f)=(340,1,11),(340,1,31),(952,7,31),(952,7,215),(4760,70,439),(4760,70,759)`. If `M|p+f`, put `d=M/(4a), c=(p+f)/M, b=(ap+c)/f`; `f|Ma+1` proves integrality, and `4abcd=p(a+b)+c` gives I as in §9.
+
+By direct reduction the new unit classes covered modulo `840·17` number `8,8,8,6,6,2,2; 2,2,1,1,1,1` of 48 (`exit17()`); p is necessarily a unit. Thus a test rejecting every wrong H throws away a genuine exit here.
+
+For A the orientation determines whether `y V=(11p+1)/4` with `V=11t+2` (I) or `y V=(p+11)/4` with `V=t` (II). In both, `3|y V`, and **if `3|V`, `a=3y,b=1` already pay** since `3y≡−1 mod 11`. More sharply, `notes/z91/HEIGHT.md` §10 Eleven gives the exact remaining obstructions to those full opposite-divisor budgets (include the p slot in II). Indeed `y≡7` is a nonsquare mod 11. Thus on a miss `3∥y`, and after removing primes `1 mod 11` the list of prime occurrences of `y/3` consists of just one `6 mod 11`, that of V at most one `2 mod 11`, necessarily present in I. Conversely these lists do miss these budgets. This is a thin residual case but not empty by formal residue considerations. B has instead `y(5t+1)=(5p+3)/4` or `y(3t−1)=(3p+5)/4`; one cannot erase the extra 3 or 5 (compare `notes/z113/HSUPPLY.md` §12). The next section tests a considerably larger class of exits on all three branches.
+
+### 11.3. A two-score exit with no H or J gate
+
+**Corollary (PROVED relative to §11 and the finite interpolation below).** For `p≡1 mod 24` prime and `x=(4y)⁻¹` in `[1,p)`, **either** of the following suffices for ES at a negative label y:
+
+    R_y ≥ 2/5,      R_x ≥ 3/11;     or     R_y > 97/225,     R_x ≥ 1/5.
+
+Moreover among `R_y≥2/5, R_x≥1/5` the only unresolved case of this decoder is **forward B**, with
+
+    t≡2 mod 3,   V=5t+1,   p=12V m−32t−7,    R_x < (t+1)/V.          (18a)
+
+Thus outside `p≡6 mod 11` the first test can use `3/13` in place of `3/11` (the next possible t is 5). This concerns the *same inverse pair*, not extremal scores attained separately. It supplies genuinely different tests from the automatic half-score and the positive-J test at `57/121`: e.g. at `p=8929, (y,x)=(760,561)` the scores are about `0.4271,0.3581` from `(t,u,v,w)=(3,4,12,4)`. `floor_pairs()` checks both literal H,J readings against the core calculation here and at nine longer examples (including reverse N at t=0); EVIDENCE, same engine.
+
+**Proof.** Write `s=(4xy−1)/p`, `k=J_x(p)`. In the table orientation being used, `s=−d₀+4y·[d₀>0]` by the determinant and range, hence
+
+    x=(sp+1)/(4y),    k=t+l−[d₀>0],    R_x=k((4j+2)x+s−p−k)/(x+1)².
+
+The **minus** sign follows by equating `4ky+s−p=4yl−a₀−d₀`. Short and C pay. In the other families `t≥1` since `p>y`, except reverse N can have `t=0`. There `p=4a(3b−1)−3`; the split of `(p+3)/4` with outer arguments `1,3b−1` pays II immediately.
+
+At `t≥1`, for A in either direction, reverse B and N in either direction one has `R_x<1/5`. For a short certificate interpolate `(x+1)²−5k((4j+2)x+s−p−k)` in increments above `t=1` and `m=5,9` or `a=b=2`. This has degree at most two per variable: x is multiaffine since `(1−a₀d₀)/(4y)` is minus half the upper right shear-matrix entry by determinant one; j and k have disjoint variable supports. `dual_bound()` gives nonnegative coefficients and respective constants `176,11196,27196,4624,13456` in the order just listed.
+
+For forward B, `x=4Vm−9t−2`, `k=t+1`, and
+
+    (t+1)(x+1)² − V k((4j+2)x+s−p−k) = 4t(t+1)(16V m−41t−9)>0.
+
+Reduction of p mod 3 gives (18a). The bound decreases with t, proving the claims by the strict B limit in §11. ∎
+
+**Size of the gap.** With `t=2`, forward B is not an artificial matrix obstruction: **every** sufficiently large prime `p≡1 mod 24, p≡6 mod 11` gives it, by taking `m=(p+71)/132` and `y=15m−8`. The first column fixes its actual core. Thus `R_y→97/225` and `R_x→3/11` from below along an entire progression, with `H=−1,j,k>0`. Lowering the first test's second cutoff by any fixed amount without further conditions would in particular pay this whole progression eventually. This is sharpness of the exclusion of forward B, not a proof of failure of other decoders for that progression. In particular the two-variable menu obstruction for B in §12 cannot simply be specialized to t=2.
+
+## 12. A fourth cut: sharp 5/14 even against fixed rational menus
+
+### The integral gain
+
+For **every** K4 of §1 we have `S=up+w=y(4tu−1)`. Factor S as `E D`. The additional test here is
+
+    4 | p+E,      4 lcm(u,w) | D(p+E).                                (19a)
+
+It gives the positive integral Type I triple
+
+    (pD(p+E)/(4w), (p+E)/4, D(p+E)/(4u)).                            (19b)
+
+Indeed the reciprocal sum is `4(1+S/(pD))/(p+E)=4/p`. The choice `E=y` is already enough to **rescue all** the §9.1 leading words, despite failure of their full three divisor tests, and likewise the finite §8.6 word. This is a form of a classical ET identity; what matters is that a nonconstant-unit case in the bilinear calculation below actually buys the extra band on positive cores. Compare §10: one should not demand the same oriented Type II normalization of every useful split.
+
+**Improved positive decoder (PROVED, elementary).** For prime `p≡1 mod 24` and a supplied positive three-syllable core, `R≥5/14` suffices. In addition to the two §9 divisibilities one only needs `E=y` in (19a) and the elementary mod 5 classes. Indeed, after the cases dealt with in §9, the strict bound `R<(u+w−1)/(uw)` leaves, up to exchange, just `(4,5),(4,6),(5,5)`. At `(5,5)` use `w|tu`; at `(4,6)` use `3|t` and at `(6,4)` use `3|t+v` from `p≡1 mod 3`. For `{4,5}`, primes 2 or 3 mod 5 pay by the two `f=15` classes of §11.2. If `p≡1 mod 5` the endpoint 5 gives the corresponding §9 divisibility. If `p≡1 mod 16`, the endpoint 4 does so. Thus it remains that `p≡4 mod 5, p≡9 mod 16`. Now `y=80v−9` so `80|p+y`, precisely what (19a) needs. In §8.6 `p+y=1036302613040` is a multiple of 80. This positive result does not require the asymptotic constructions below. In §10's 20-box at `R≥5/14`, additionally excluding multiples of 5, `improved()` checks the 62 cases beyond the two old sufficient divisions by cross multiplication: 42 by the mod 5 classes and 20 by (19b) (EVIDENCE).
+
+**Theorem (PROVED relative to the inputs of §§9,9.5,11).**
+
+1. In §9.5 one can **instead take `u=4,w=7` with scores tending uniformly to `5/14` from below** (of course dropping the arbitrarily large constant lower bound on the four digits). Thus no smaller positive-core threshold suffices even adding any fixed finite list of rational formulas to the three full divisor tests, simultaneously on the leading growing list. This includes the new `E=y` formula and the mod 5 exits. It does **not** include arbitrary further divisor searches, e.g. all E in (19a). The old `2/5` is sharp only in §9's more restricted sense.
+2. In **each** of A, B, N and in each orientation separately, for any finite list of triples of rational functions over ℚ in the free letters (including t), there are arbitrarily large prime inputs `p≡1 mod M` for any prescribed multiple M of 840, with scores approaching the respective limits `57/121,97/225,1/2` and **every listed triple failing** to be an integral positive solution. One can insist these primes are soluble. No divisor search is included in this second assertion. Conversely C really does admit a finite rational menu (§11.2).
+
+These are unconditional relative to the stated inputs; no simultaneous-primality hypothesis. The variables include p and the core readings if desired insofar as they are rational in the free letters. In particular a finite branching algorithm selecting from rational triples, even with arbitrary tests, cannot simply lower the automatic exit by appending formulas to treat the exceptions. The polynomial obstruction of `MINWIND` §3 does **not** by itself imply this: specializing to two free letters lowers the unit degree, and some such specializations have automatic exits (e.g. `u=w=4`).
+
+### 12.1. A bilinear calculation
+
+Here use **local notation** `P=(4UV−A)/B`, `S=4UV`, with U,V independent variables and `(A,B)` one of
+
+    (11,1), (1,11), (3,5), (5,3), (7,4).
+
+Use the following specializations; the first four rows are §11. The last row is §9 with w changed to 7.
+
+| A,B | U | V | S |
+|---|---|---|---|
+| 11,1 | `11m−4` | t | `p+11` |
+| 1,11 | `11m−4` | `11t+2` | `11p+1` |
+| 3,5 | `15m−8` | `5t+1` | `5p+3` |
+| 5,3 | `15m−8` | `3t−1` | `3p+5` |
+| 7,4 | `112v−11` | `(16t−1)/4` | `4p+7` |
+
+We will have `(S,AB)=1`, `p≡1 mod AB` for the first four rows, `p≡9 mod 16, p≡2 mod 7` for the last. We show that if a polynomial identity specializes to positive integral denominators at a sufficiently large prime `P=p`, **either** some fixed nonzero rational constant attached to the identity is a nonsquare at p, **or** one of the following positive **integer** divisors must occur (the constant multipliers of the monomials can depend on the identity):
+
+* **D1:** `E|S` odd, a rational constant times U or V, `E≡−1 mod AB` **or** `4AB|p+E` (the latter allows the extra Type I case in the last row).
+* **D2:** only for `AB=11`; `H|S²`, a rational constant times `U^i V^j` with `0≤i,j≤2`, `v₂(H)=2`, `H≡−1 mod 11`. Here we use `v₂(S)=2` in the first two rows, as holds on `p≡1 mod 8`.
+
+**Polynomial preliminaries.** Use the valuation argument of `MINWIND` §3 (Direct polynomial denominators) over `ℚ[U,V]` with irreducible P. Strip one P from one or two denominators, giving respectively I or II with polynomial coordinates `a,b,c,d` nonzero, none divisible by P. Order `deg a≤deg b` in total degree. Put
+
+    X=abd,   Y=acd,   Z=bcd,   r=a/c=X/Z.
+
+All three products specialize to positive integers, not necessarily the individual factors. In II (`4abcd=a+b+cP`), `f=4Y−1` is a nonsquare mod p; in I (`4abcd=P(a+b)+c`), d has nonsquare class by the product of the three stripped values. This uses exactly the prime ET and Jacobi inputs of `MINWIND`, also for rational polynomial factors. In I, `e=(4X−1)/P` is polynomial since `ce=a+b` and `P∤c`, and is integral on specialization (its fixed coefficient denominator is prime to p, and `p e` integral). In II, `f(4Z−1)=1+4c²dP`, and in I, `4abd≡1 mod P`. Thus f in II and d in I are units mod P.
+
+As there, `deg Y≤deg P=2`: in I use `ce=a+b`; in II `c(4X−P)=a+b` bounds `deg c≤deg b`, and `deg X>2` would force `a,c,d` constant and `(4Y−1)b=a+cP` impossible. In `ℚ[U,V]/(P)=ℚ[U,U⁻¹]`, the units are `λ U^i`, `λ∈ℚ*`, with minimum representative degree `|i|` by Laurent substitution. A class with even i would give the fixed nonsquare alternative. Thus, possibly interchanging U and V, our unit (f in II, d in I) is
+
+    λ U + κ P,    λ≠0,   λ,κ∈ℚ.
+
+Products such as `S/H` are used below only when the necessary integrality has been derived. In particular we do not silently take a rational polynomial coordinate to be integral.
+
+**Type II.** We have `fb=a+cP` and
+
+    4X=(f+1)(P+r)/f,     4Z=4X/r.                                  (19)
+
+If `κ≠0,B/A`, `f+1` is irreducible (primitive linear in V). Hence modulo f each of `a,c,d` is a nonzero constant, forcing `f|P+const`, impossible by degree and the U term.
+
+For `κ=0`, put `E=f=λU`, `D=S/E`. Here `r=(A/B)(E+1)^s` for `s=0,1,−1`: the only possible nonconstant factor is `E+1`, and reduce `a+cP` at `U=0`. E specializes to an odd positive integer.
+
+* `s=0`: `4X=(E+1)D/B`, `4Z=(E+1)D/A`, `D=B(4X−P)−A` integral. Thus `E|S` and both A,B divide `E+1`, giving D1.
+* `s=1`: `4X=(E+1)(D+A)/B`, `4Z=1+D/A`. Thus `D` integral, `A|D`, forcing `A=1`. Now `B=11`, `ED≡1 mod 11` and `11|(E+1)(D+1)` imply D1.
+* `s=−1`: `4X=P+D/B`, `4Z=(E+1)B·4X/A`. Thus `D` integral, `B|D`, forcing `B=1`. Now `A=11` divides `(E+1)²D`, again D1.
+
+For `κ=B/A`, put `Q=4V/A+λ`, so `f+1=UQ`. Modulo f we have `Q=1/U`, `P=−λ A U/B`. Distributing the two factors between a,c,d and using `r≡−P` there gives precisely `r=λ A U/B` or `r=λ A/(B Q)` (each exponent in the ratio is −1,0 or 1). In either case `H=λ A U=A·4Y−S` is a positive integer since `U,Q,r>0` on specialization.
+
+* In the first case `4X=(S+H)/B`, `4Z=1+S/H`. Thus `E=S/H=4Z−1` is positive odd, a constant times V. Since `A,B|S+H` we get D1.
+* In the second `4X=S/B`, so `B=1,A=11`; `4Z=S(S+H)/(AH)` gives `H|S²` and `H≡−S≡−1 mod 11`. Since `S+H=A·4Y`, `4|H`. If `v₂(H)>2`, `v₂(S+H)=2` would give `v₂(4Z)<2`, impossible. Thus D2.
+
+**Type I.** Put `f=4Y−P`, `H=4a²d`; then
+
+    fb=aP+c,    fe=H+1,    (4X)(4Y)=H·4Z.                          (20)
+
+In particular f,H are positive integers at the specialization (`Y>p/4`, `H=fe−1=4XY/Z`, using integrality of e).
+
+For `κ≠0`, `a,c` are constants by degree. Since `f|aP+c`, the degree-two part of f must cancel or the U term contradicts divisibility. Thus `E=f=4acλU`, `r=A/B`. Put `D=S/E`; then `4X=D(P+E)/A`, `4Y=P+E`, `4Z=D(P+E)/B`, and `e=(D+B)/A`. Thus D is integral, E is odd, and `D` is a unit modulo AB. Hence `E≡−P mod AB`, giving D1 for the first four rows. In the last row D is odd too and the formulas for `4X,4Z` require `4AB|p+E`. This is the exceptional route which **works** at `{4,5}` in (19a).
+
+For `κ=0`, d is linear, `deg a+deg c≤1`. If a is linear, it is proportional to U or V since a is a unit mod P. Then `deg f=2` would force `deg b=1` by (20), impossible since `abd` is constant mod P and the three linear units each have Laurent exponent ±1. Consequently a is proportional to V, c constant and `f=A/B`. If a is constant, (20) forces `deg f≤1`; comparing degree-two parts in `4acd=P+f` gives `c=V/(aλB)+c₀` so `f=A/B+4aλ c₀ U`. In the nonconstant case, necessarily `e=B/A` by `fe=H+1` at `U=0`.
+
+Thus either `f=A/B` (so `B=1`) or `e=B/A` (so `A=1`). In the first case `(4X,4Y)=((S+PH)/A,S)`, `A=11`; in the second `(4X,4Y)=(S,(S+H)/B)`, `B=11`. In both `H=4a²λU` is a monomial of the indicated degrees. By (20), `H|S²`, `H≡−1 mod 11`, `4|H`, and if `v₂(H)>2` the two entries both have valuation 2, contradicting `4|4Z`. This proves D2.
+
+### 12.2. Defeating D1 and D2 on actual specializations
+
+Use only **finitely many** rational constants from the prospective polynomial triples, including all multipliers in the finite cases of §12.1. At every prime in their supports, and at `2,3,5,7,11`, prescribe p a unit square modulo the prime and `p≡1 mod 8`. This eliminates the fixed nonsquare option by reciprocity. For the first four rows take `p≡1` at all these primes and modulo the desired M, with the following additional choices:
+
+* In the 11 rows take `3∥U`, `3∤V`. Since `S≡12 mod 9` on additionally requiring `p≡1 mod 9`, the second follows from the first. At 2 both are odd. At 11 we have `U≡7`, `V≡2`. Thus in D1 the integer E can only be `W,3W` with `W=U/3` or V. Indeed at all the indicated primes except 2,3 both variables are units (`S≡12` there), and outside those primes the constant has zero valuation. Their residues 6,7 or 2,6 are not −1 mod 11. In D2 the same reasoning gives `H/4=3^k (U/3)^i V^j`, with `i,j,k∈{0,1,2}`. None of `3^k 6^i 2^j` is 8 mod 11 (in base 2 the exponent is `−2k−i+j∈[−6,2]`, never 3 mod 10). But `−1/4≡8`; impossible.
+* In the 15 rows require U odd, so `2∥V` by `p≡1 mod 8`. At all odd indicated primes `S≡8` is a unit. Thus D1 requires E to equal U or `V/2`, which are 7 and 13 mod 15, respectively. Neither is −1.
+
+For the last row use `p≡9 mod 16`, `p≡2 mod 7`, `p≡4 mod 11`, `p≡1` at every other indicated odd prime, so `S=4p+7` is a unit at **all** indicated primes. Thus D1 requires E to equal `U=112v−11` or `4V=16t−1`. The former is 1 mod 4, while the latter is `−p≡5 mod 7` and `p+4V≡8 mod 16`. Both alternatives are impossible. This argument uses the primes of the *constant multipliers*, not any claim of roughness of the remaining factors of S.
+
+### 12.3. The negative family N
+
+For N use the polynomial ring in independent `a,b,t` (rename the ET coordinates below to avoid collision). In the two orientations respectively put
+
+    y=qa−2,   q=8b−3,
+    P=4ty+q,             g=4at+1,          gy=aP−2;
+    2P=T y+a,  T=8t+3,   g=Tq+1,           gy=2qP−2.
+
+P is irreducible by primitive linearity; the quotient ring is `ℚ[a,b,y⁻¹]` by solving for t. Nonconstant units mod P of degree ≤3 are represented by `λL+κP`, `L=y` or g: the least degree of the representative of the j-th power of y is `2|j|`, since the leading term of the relevant power of y or g misses one variable and cannot be cancelled by a multiple of P. Neither L divides `P+const`; modulo y this follows from q or `a/2`, modulo g from `−8t` or `−T`.
+
+In the notation of `MINWIND` §3 denote the ET coordinates here by `α,β,γ,δ` with `deg α≤deg β`. As in §12.1, the II unit `f=4αγδ−1` or I unit δ has degree ≤3 and a nonsquare class; exclude constant classes by pins. In II write `f=λL+κP`. If `κ≠0`, `f+1` is irreducible: for L=y use t-linearity with primitive coefficient y up to constants, and for L=g use q-linearity in `P=qg−8t` or a-linearity in `2P=ag−2T`, again primitive. For `κ=0` the only reducibility exceptions are `f=y/2` or `f=−g`, impossible since y is odd (we impose a odd in both orientations) and g positive on our choices. Thus `f|α+γP` would force `f|P+const` as before, impossible.
+
+In I, `δ=λL+κP` forces α constant and `deg γ≤1` by `deg(αγδ)≤3` and the minimum unit degree. For γ constant, `f=4αγδ−P` cannot divide `αP+γ` by the L term (if the P term cancels, use the nondivisibility by L). For linear γ, necessarily `κ=0`. Now `f·(4αβδ−1)/P=4α²δ+1`; the latter is irreducible, with reducibility exceptions `4α²δ=y/2` or `−g` again impossible since `4α²δ` specializes to a positive integer by (20). Modulo L, f reduces to `−P`, nonconstant, contradicting divisibility of `4α²δ+1` by f. This excludes every polynomial identity on the required pins.
+
+### 12.4. Prime and menu realization
+
+For A,B,N, require `p≡1` to sufficiently high fixed powers at the indicated primes and at every prime of M. These are feasible pins. In the first four rows, at each such prime choose m making U a unit, except for `3∥U` in the 11 rows. At primes dividing the coefficient of m the displayed U already is a unit. Solve `P≡1` for t: the slope is `4U` and the constant is 1 mod 4, and in the exceptional 3 case is 1 mod 3 (use `U=0 mod 3` in `11P+1=4UV` or `P+11=4UV`). In N at 2 take `a=b=1`, giving `P=12t+5` in both orientations; at odd primes take `a=q=1`, giving y a unit, so solve for t as well. Choose positive a,b tending to infinity in the resulting classes.
+
+Handle nonpolynomial coordinates as in §9.5 step 1 with fresh primes, now on the free parameters. For an irreducible denominator factor R other than P, force `R=0` and the numerator and P nonzero modulo the fresh prime. No requirement on y is needed here, since the free parameters themselves take integer progression values. If the denominator is supported on P, substitute the rational root in t into the numerator, obtaining a nonzero rational function of the other parameters; keep it nonzero by a Zariski open condition. Likewise preserve the nonidentity of each polynomial nonidentity in t. To make ES itself explicit, at another fresh prime `r≡5 mod 8` force `P≡−2`, by taking y a unit and solving in t. This gives the §9.1 extra K4 payment. Take the other variables arbitrarily large subject to their congruences and open conditions. For these fixed values the t progression for P is reduced: at pinned primes P is a unit, at other primes of `4y` the constant term is coprime by the displayed formulas (`(y,q)=1` in N and a is odd). Thus Dirichlet supplies arbitrarily large primes. Choose them larger than all the nonzero cleared numerator values at the rational root and avoiding the finitely many exceptional t's. This proves part 2, including N: the latter scores tend to `1/2` by §11, and are below it by the automatic gates, or by substitution. For the supplied labels use the first-column prescription of §11.1 at p larger than y.
+
+For part 1 use the **same growing-list** construction as §9.1–4 with `u=4,w=7`, `y=112v−11`, `k=28v−1=(y+7)/4`, `h=16v−1=(y+4)/7`. Here are details of compatibility; §9.5's variable-u,w argument itself would not suffice.
+
+* Specialize the menus (both orientations) to `u=4,w=7` before taking any polynomial factors. Use §9.5 steps 1–3 now just in t,v with `Y₀=y,P₀=P`; both are primitive linear in the relevant variable over ℚ. In step 1 we still require P a square unit at each fresh prime, by the number-field argument there. Prescriptions on v at those primes preserve a reduced class for y. Steps 2–3 need no choice of u,w since the nonzero substitutions are already made **after** specialization. The same exceptional-count bound for nonidentities holds.
+* Use a fixed progression for v with v odd and `v≡1 mod 3,7,11`, and require `p≡9 mod 16, p≡2 mod 7, p≡4 mod 11`. At each other indicated odd prime ℓ, including 3 and 5, use `p≡1 mod ℓ` and `v,y` units; possible since at 3 the given residue works and at 5 or larger we avoid at most two roots. At `p≡1` both `p+k` and `hp+1` are units there by `28v,16v`. At 7 and 11 substitute `v≡1`: `k=27,h=15` give both units too. At 2 the parity calculation is unchanged: t odd and `x≡2 mod 4` (from `4y x=hp+1`). These choices give a reduced fixed progression of y, including the fresh lifts. They cost only fixed factors in the expectation bounds and in (17). At a different chosen y′, `16t≡1,16x≡−1` as before. At r the same size check works (`k,h<Y` and `2h<r`). At every other small prime the common-residue condition in §9.2 holds since it is coprime to 112. All p pins at indicated primes are square units, including 2 mod 7 and 4 mod 11.
+* In the n=y interior exclusion `4w′≡k mod y` is still impossible. The HJ word is now `[[4t,4,4v,7]]`. In (14),(18) replace 5 by 7 as in §9.5; `7∤t` follows from `p≡2 mod 7`. At `N=7x`, `16N≡−7 mod f` gives the same size contradiction. All bounds hence persist and the smaller payment at r is unchanged. The §9 score now tends to `(4+7−1)/(4·7)=5/14` strictly from below. This proves part 1. ∎
+
+## 13. Spending the moving discrepancy
+
+**Outcome.** The same-K idea is exceptionally rigid. But one can keep q, change M by an actual **factor of h** from the discrepancy dividend, and force a positive integral split. There is a supply condition on ordinary prime factors (no need to guess the paid divisor), an infinite family with no same-K repair even allowing any new ratio, and a supplied K4 example missed by all three old tests where the unique hit in the two extra budgets is exactly this move. This is not a proof of supply at arbitrary p.
+
+### 13.1. Reduction and two rigidity checks (PROVED, elementary)
+
+In §10 take `1≤F<q`, `1≤r<M` the actual residues of `−p,p`, respectively, and `(p,K)=1`, `K=qM`. Divide A,C by their gcd to `a,c`, multiplying D by the gcd. This preserves `AD,CD` and `K|pc+a`. Since a,c are coprime divisors of `K+1`, put
+
+    K+1=ac d,   S=pc+a=K b,   a²d=F+h q,   Fc=a+i q,
+    a M=h c+i,   z=(a h−r i)/M,   v=i d,   T=i(d z²−F r²).            (21)
+
+Use §10's letters **after** reduction; `AD=a²d` and h are unchanged. In these variables `h|T` for `h>0`, since `z=h(a+rc)/M−r a` and `d a²≡F mod h`. We consider nonzero T. Note that `b` is positive and `(b,ac)=1` when `p∤a`, assumed below. Taking `4|d` gives §1 immediately. For any divisor E of S, the same ratio pays II if `E≡−1 mod 4ac`, or I if `E≡−p mod 4ac` by (19a) with `w=a,u=c`. These are classical ET tests; the question is how one can **obtain** such a factor at a failed cut.
+
+* For fixed `q,F,r,i,v` with `i>0`, replacing h by another positive divisor of the dividend while preserving z is impossible. Indeed `d=v/i`, `h=(a²d−F)/q`, `M=(h+va)/F`, and `z=F·a h/(h+va)−Fri/(h+va)` strictly increases with a for `h>0`. Even if one only tries to **decrease M** by a factor `δ>1` dividing h, `δ|M,h` implies `δ|i`. But `0<i<c`. To keep `K/δ≡−1 mod ac` requires `δ≡1 mod ac`, impossible.
+* Even changing a,c freely while keeping **K** allows almost no ambiguity. Write `N=K+1`. Any II payment of this form at K requires `J|N²`, `J≡−p mod K`, `4|J`, `4|N²/J` (take `J=a²d`). Conversely these conditions suffice, as in `notes/z112/HINGE2.md` §11: reduce `J/N=a/c`, where `ac|N` by prime valuations, so `J=a²d`, `N²/J=c²d`, and the two 4's give `4|d`. Since `min(J,N²/J)≤N`, it is enough to test the least positive residues of `−p,−1/p mod K` as the **small** divisor, with also N if the corresponding residue is 1. This is an exact bounded list independent of the number of divisors of the §10 dividend. No same-K assertion here concerns arbitrary ES solutions.
+
+### 13.2. An integral transfer (PROVED)
+
+Assume `4|ac`, `d≡2 mod 4`, `i,h>0`. Set `L=4ac`, `τ=1+2ac` in the unit group mod L. The available pieces for this move are in
+
+    G=gcd(h,b),    b=(pc+a)/K.
+
+If `δ|G` and `δ≡τ mod L`, increase M to `Mδ`. Since `K≡−1+2ac mod L`, we get
+
+    K′=Kδ≡−1 mod L,    (a,b′,c,d′)=(a,b/δ,c,(Kδ+1)/(4ac)).           (22)
+
+In particular `K′|pc+a`, and `4ab′cd′=a+b′+pc` gives positive integral denominators by §1. No need for `(δ,K)=1` or a prime q after the change. A condition **forcing** such a δ is at least `φ(L)−1` prime occurrences in G whose orders mod L are greater than their orders mod `L/2`. Indeed each such prime generates a subgroup containing τ (the kernel of reduction has order two). Starting with `{1}`, multiply the set of available products successively by `{1,ℓ}` for these occurrences. Until τ is reached each step increases the set size by at least 1, since otherwise the set is invariant under that generator. Thus τ occurs. This sufficient bound is not optimized. For `a=8,c=5`, every prime `ℓ≡3,5 mod 8`, `ℓ≠5` qualifies: its order rises from 4 mod 16 to 8 mod 32, and its order mod 5 divides 4.
+
+One can spend more than the dividend. With the same order condition, `φ(L)−1` occurrences in S already suffice: use factors of b directly and factors of K with exponent −1 in the product-set argument. Then multiply K by the resulting rational product, still a divisor of S and congruent to −1 mod L. Counting distinct *occurrences* in the two parts is essential. Unlike G, this version may move q. Such signed transfers do not turn a single generator of high order into unlimited multiplicity.
+
+### 13.3. Nontriviality with K4 supply (PROVED relative to Dirichlet)
+
+Let n be a nonnegative multiple of `3·7·13`, taking arbitrarily large such n with `M=13003+1600n` prime. The progression is reduced. Put
+
+    a=8, c=5, q=13,   d=4226+520n,    K=40d−1=13M,
+    δ=5201+640n,      2M=5δ+1.
+
+Use arbitrarily large primes p with
+
+    p≡49 mod 160,    p≡1 mod 3,    p≡4 mod 7,    5p≡−8 mod Kδ.          (23)
+
+The last modulus is coprime to 160 and 3, and its condition agrees at 7. These are Mordell primes. We have `p=K(2t,2u,2v,2w)` with `t=8, v=5, w=2d, u=(p+64d+K)/(32K)` since `K|p+64d` and `K≡15 mod 32`. Thus (21) is the interior cut `A=16,C=10` after reduction. Direct substitution gives
+
+    F=12,    r=(M−8)/5,    i=4,    h=4δ,    z=12,    G=δ
+
+since `b=(5p+8)/K` is odd and a multiple of δ. Here `T≠0` (already `r²>12d`). Hence (22) pays by the moving **nonzero** discrepancy with `δ≡81 mod 160`. On the other hand at K the two small candidates of §13.1 are `64d−K=24d+1`, `25d`. The first cannot divide `1600d²`, being coprime to d and greater than 1600; the second is 2 mod 4. Thus **no ratio** gives the II payment with this same K. Nor does any divisor of K pay by either test on this reduced pair: the residues `1,13,43,79 mod 160` are neither `−1` nor `−49`.
+
+The extra factor in (23) is genuine input. Even the order-count criterion of §13.2 can be activated without prescribing the particular winning divisor: in this construction one may instead force `B|δ` for any product B of 63 large primes `3 mod 8` away from the progression constants, by CRT on n. The M progression remains reduced since `2M≡1 mod B`. In (23) now require only `5p≡−8 mod KB` in the last slot; all other congruences are compatible. The same K4 and same-K failure hold, and `B|G` gives an exit without prescribing `δ|b` (G need not equal δ). For a specified arbitrary prime no lower bound of this sort on G is known here.
+
+**Actual stress test (CERTIFIED, Python, one engine).** At `n=0,p=5947949159569`, the K4 is `(8,1099589,5,8452)`. In `spend()` the three full §8.6 tests miss (24,48,32 distinct divisor residues). On the two shifts `cp+a` for `(a,c)=(w,u),(t,v)` respectively, of 48 and 32 divisors there is only one hit in either type: `E=879171839=169039·5201` in II, exactly (22). It gives
+
+    (1486987291584, 1307317351711182834240, 5527828007041772716729560).
+
+No claim of digit maximality in this example. In the other direction the transfer is not an all-purpose selector repair. At `p=1392553819801≡361 mod 840` the **unique maximal K4 up to reversal** is `(450373163,4,7,7)` with `y=773`, `R=203940/599076`. The three full tests miss (14,32,24 residues), and **all** divisors in both additional shifts (16,128 divisors) miss both types. Yet `(1,268832784,54,6)` pays by §1. `extended_extreme()` uses the same two independent-of-each-other maximality tests within the one engine as §8.6, now through product 1546. For both examples `extended_tests()` trial-divides the supplied prime factors, verifies the full products, and checks divisors by multiplying each occurrence in or out. The two pairs have coprime entries so these two extra tests also exhaust (19a) in both orientations: `gcd(cp+a,ac)=1` here. They are not exhaustive over different pairs.
+
+**Gap after the second pass (Assessment).** The dividend does carry a usable factor, but the overlap with `b` is an additional condition, not a consequence of nonzero z. Keeping the original q and all the small data is too rigid (§13.1). A more flexible next lead is the signed move on the *whole* `pc+a` from §13.2: force a subproduct in the order-two kernel while varying the pair, instead of demanding that the particular price come from h. Neither the finite examples nor (23) produce such supply at an arbitrary prime. The apparent closeness of §11 scores to a threshold supplies no missing multiplicity.
