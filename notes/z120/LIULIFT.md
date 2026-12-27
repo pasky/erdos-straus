@@ -4,11 +4,13 @@
 
 Result: At fixed p almost every auxiliary prime supplies both signs one divisibility short, almost every prime-square twist realizes the whole small eligible spectrum, and on the untwisted prime sample the least Type I gcd equals the least nonresidue outside a stretched-exponential exceptional set; no prescribed-p descent.  Label: PROVED rel. inputs in §§1–6; finite checks §7 CERTIFIED (one engine)
 Scope: Primes p≡1 (4), no bound on p in terms of the auxiliary scale in A–B. For the very same small digits, actual untwisted completions at sparse levels can be independently switched on/off (C); even having both types at a common denominator of the twist need not give a single retainable integral slot (§5.2). Not exclusion of arbitrary descent, nor ES at every p.
-Review: none (author recheck §11)
-Triage: HEADLINE candidate (§6, if warranted after review); BARRIER-SCOPED (§§5,8–9). No external priority claim.
+Review: none (author recheck §11; dependency and audit map §13)
+Triage: HEADLINE candidate (§6, if warranted after review); BARRIER-SCOPED (§§5,8–9,12). No external priority claim.
 STATUS delta: proposed §1A after review — Per H consecutive integers the least exact Type I gcd equals the least nonresidue at primes p≡1 (4) outside O_η(H exp(−(log H)^{1/2−η})) exceptions (every 0<η<1/2); for each fixed eligible g, absence costs O_g(H exp(−c_g(log H)^{2/3})). LIULIFT §6, rel. BV, BT, Siegel–Walfisz, PNT, Mertens. Cross-review owed.
 
 Second pass (after `58fd66e59`, §§8–11). Result: The entire single-prime replacement test can fail through $Z=\exp(c\sqrt q)$ at critical-order least nonresidue q, while two-prime replacements pay. On the same inputs **every** solution having any level $\le q^{2-\xi}$ must have a prime $>p^{q^{-2+\xi/3}}$ in its full gcd, even with both types available at level 3 and gcd q available later. Separately, every sufficiently large hard p admits (20) for every prescribed prime at scale $p^{.28}$, paying a growing divisor of the moving class and leaving boundedly many large split primes. Label: PROVED rel. inputs in E–G; §11 examples CERTIFIED (one engine). No full unthinned obstruction in A's smaller-gcd range or solution for general p. No additional STATUS delta proposed.
+
+Third pass (after `1782216a9`, §12). Result: **No universal second-factor or complementary-factor return from G.** At all but $X^{.97+o(1)}$ primes in $(X,2X]$ no changed label of either type completes any such direct row (H), even before imposing the size and roughness of r. With G's r requirements even the union including unchanged labels misses a relative-density-one set of hard primes (I). Label: PROVED rel. §12 inputs; one exceptional positive instance CERTIFIED (one engine). No exclusion of paying on a different offset outside this family. No additional STATUS delta proposed.
 
 | Screen | Here |
 |---|---|
@@ -583,7 +585,7 @@ Take $g=q,a=3$. The class mod 36 gives (4), since $p=1\bmod36$ and $q\mid p+t$. 
 
 ## 10. Back at every prescribed p: an actual large prime and a paid part of the target
 
-The negative results above do not preclude **supply at a substantially larger scale**. Here p is arbitrary throughout, not a prime chosen after the tests. The following forces the same prime into the actual moving cofactor and the desired root class on a growing part of the modulus. Even the elementary size test for divisibility by the whole modulus is passed.
+The negative results above do not preclude **supply at a substantially larger scale**. Here p is arbitrary throughout, not a prime chosen after the tests. In §§10–13 it suffices for a **hard prime** that $p\equiv1\pmod8$, so q is odd. The following forces the same prime into the actual moving cofactor and the desired root class on a growing part of the modulus. Even the elementary size test for divisibility by the whole modulus is passed.
 
 **Theorem G (PROVED rel. Burgess–Vinogradov, binary form reduction and genus theory, Siegel's class number lower bound, Weil–Estermann, the lower fundamental lemma and Mertens; ineffective; for the twist also Linnik).** Let p be any sufficiently large hard prime, q its least nonresidue. Take **any** prime $\ell\in[p^{.28},2p^{.28}]$. Independently take any odd $p^{.03}\le d\le p^{.12}$, $d\equiv1\pmod4$, and prescribe any root $4q z^2=-1\bmod d$. Such d always exist. There is an integer $p^{.14}<a\le2p^{.14}$, $(a,2q\ell)=1$, with $A=a\ell\equiv z\bmod d$, such that, writing $Q=qA$ and $Y=Q^{1.51}$, at least $Q^{.51-o(1)}$ different r give
 $$
@@ -674,4 +676,138 @@ Thus across **all** the constructed d, classes, a's and moving factors, fewer th
 
 **Why E stops, and what is open.** In A's range the total mass in the prime-target sieve cannot simply be made small by a better initial digit. At any one eligible g, union the residue classes for all its retained rows from (4). For fixed t the different a's have disjoint roots because $a^2<t$ and $g$ is fixed. Their mass summed over t, even counting just one sign, is exactly M of (5), which tends to infinity. Thus (10) with small total mass is not a way to exclude the full bank in A's original $g\le(\log Z)^{2-\epsilon}$ regime. Nor does growing mass force a hit at any specified p. The unthinned question **there** remains open in this pass.
 
-A more concrete next test at a prescribed prime is to allow a **second** actual prime in the construction (20). After choosing $A=a\ell$ and $C=(p+dr)/(4q A)$, seek $R\mid C$ with $R^2=1\bmod d$ and $4q A^2R^2=-1\bmod r$. This suffices even without exact gcd; it has to be tested before freezing r. The obstruction for the same A at the end of §10 no longer bounds h uniformly then. Two factors genuinely change what can be done in §8.5, but simply knowing that all primes of r split, or choosing R in the right classes *outside* the factorization of C, still does not perform that step. This is B2, not a proof of ES.
+**Next test from the second pass (now answered negatively as a forcing rule in §12).** At a prescribed prime allow a **second** actual prime in the construction (20). After choosing $A=a\ell$ and $C=(p+dr)/(4q A)$, seek $R\mid C$ with $R^2=1\bmod d$ and $4q A^2R^2=-1\bmod r$. This suffices even without exact gcd; it has to be tested before freezing r. The obstruction for the same A at the end of §10 no longer bounds h uniformly then. Two factors genuinely change what can be done in §8.5, but simply knowing that all primes of r split, or choosing R in the right classes *outside* the factorization of C, still does not perform that step. This is B2, not a proof of ES.
+
+## 12. Third pass: the second actual factor, **before** choosing r
+
+The proposed forcing in §11 is false. In fact for a density-one set of hard primes **not one** of the offsets of G admits either type of completion at that x, even if all the parameters, including r and the assignment of factors, are selected jointly. There are two different reasons. First, changing a partially successful label to any different one is severely restricted, even for offsets and factorizations not constructed by G. Second, G's particular simultaneous prime, size and roughness requirements obstruct the unchanged label too. These are exclusions of a construction, not exceptions to ES.
+
+### 12.1. A partial-versus-full rigidity bound
+
+For $X<p\le2X$ prime, $x=(p+t)/4$ integral, $0<t\le 2p$, put
+$$
+ \mathcal U(x)=\{4b:b\mid x^2\}\ \cup\ \{v/w:(v,w)=1,\ vw\mid x\}.            \tag{23}
+$$
+These are **rational numbers**, not residue classes. By the direct-face factorization in §5, completion at x is equivalent to $U=-1\bmod t$ for some $U\in\mathcal U(x)$. Indeed $(ty-px)(tz-px)=(px)^2$, $(t,px)=1$, and the factor $p^2 b$ gives the first test by $p=4x\bmod t$; a factor $pb$ with $b\mid x^2$ gives the second with $v/w=b/x$. The types are I and II respectively. For rational V write $N(V)$ for the numerator of $1+V$ in lowest terms.
+
+**Theorem H (PROVED, elementary including Mertens).** For $D\ge2$, the number of $(p,x,U,V)$ with $U,V\in\mathcal U(x)$, satisfying
+$$
+          t\mid N(U),\qquad (t,N(V))\ge D,\qquad U\notin\{V,V^{-1}\}
+$$
+is $\ll X(\log(2X))^{C_*}D^{-1/10}$ for an absolute $C_*$. In particular, off $O_K(X/(\log X)^K)$ primes **every** direct completion at **every** such x excludes even a partial match exceeding $(\log X)^{B(K)}$ at any genuinely different label. Equality as rational numbers up to inversion is essential.
+
+For $V=4qA^2$ with $x=qAC$, $A\ge X^{.42}$ and $D=X^{.03}$, the number of exceptional primes is at most $X^{.97+o(1)}$, even unioning over all positive q, A and C satisfying these conditions. No roughness, splitting, least-nonresidue or prescribed-prime hypothesis is needed here.
+
+**Proof.** Adapt [Liu I](https://doi.org/10.5281/zenodo.25677126) §9.3 (`25677126.md`, unrefereed). The distinction is that the shared modulus d can now be a *proper divisor* of t: after eliminating a coordinate one must still count possible t, and the remaining coordinates need not be polynomially bounded in d. For the power-scale application the ordinary divisor bound suffices; below we also justify the logarithmic threshold.
+
+Represent $x=\prod n_{ij}$ by at most nine positive integers, writing $U=c_1\prod n_{ij}^i$, $V=c_2\prod n_{ij}^j$. A first-kind row of (23) uses $c=4$, exponents $0,1,2$; a second-kind row uses $c=1$, exponents $-1,0,1$. Assign the copies of each prime independently to the two rows' exponents, then group copies by the exponent pair. Work in dyadic boxes of product of lower endpoints $\le2X$. Set $d=(t,N(V))$. All coordinates are units modulo the odd d, and $U=V=-1\bmod d$.
+
+Select a coordinate $n=n_{ij}$ of largest dyadic length Y among the active coordinates ($(i,j)\ne(0,0)$). At least one is active unless both rows are constant, a bounded-D case treated by the same unrestricted moment below. We have $Y\gg D^{1/9}$ since $N(V)\ge D$, and the sum of the positive exponents in a first-kind row is 9; in a second-kind row the numerator and denominator each use at most three coordinates. Write $(i,j)=b(i_0,j_0)$ with b positive and the latter pair primitive. Cancel formal powers to obtain
+$$
+ U^{j_0}V^{-i_0}=E/F,\qquad d\mid \Delta=E-(-1)^{j_0-i_0}F.              \tag{24}
+$$
+Here E,F are positive integer monomials with bounded coefficients and exponents, **independent of n**. If $\Delta=0$, positivity forces both primitive exponents odd and hence both of absolute value 1; this is precisely an excluded rational equality. With other coordinates fixed there are therefore at most $\tau(|\Delta|)$ possibilities for d. The nonzero exponent of n in one of the original equations restricts it to at most $2^{\omega(d)}$ classes modulo d (odd prime powers, exponents of absolute value 1 or 2). The number of n is at most
+$$
+          O\big((Y/D+1)\tau(|\Delta|)^2\big).                  \tag{25}
+$$
+Given all coordinates, t must divide the positive sum of the two monomials giving $1+U$ over a common denominator; t then fixes p.
+
+For the special V in the statement, assign the copies in A exponent 2 in V, those in q exponent 1, all others 0, even when supports overlap. Instead select the largest of the **three** coordinates with $j=2$; then $Y\gg X^{.14}$. Both divisor costs are $X^{o(1)}$, so (25) saves $X^{.03-o(1)}$ on each box. This proves the claimed special bound.
+
+Here is the logarithmic version of the divisor estimate. Over any of our boxes, any fixed moment of the divisor count of a nonzero sum or difference of two fixed-degree monomials of bounded positive integer coefficients has average at most $(\log(2X))^{O(1)}$ up to a constant; omit zeros. We need only disjoint variable supports, after cancelling formal powers. If not constant, hold out the largest participating coordinate $n\asymp Y'$; the absolute value has the form $|a n^i\pm b|\ll (2Y')^{O(1)}$. Extract $(a,b)$ first: its divisor cost is bounded by that of a, a monomial in other coordinates, with all fixed moments logarithmic by ordinary divisor moments. For the remaining coprime coefficients and $Y'\ge2$, bound the k-th divisor moment at any nonzero value m by
+$$
+           \tau(m)^k\ll\sum_{e\mid m,\ e\le Y'} \tau(e)^{C_k}.
+$$
+Indeed strip the boundedly many prime factors $>Y'$ and group the smaller ones greedily into products $\le Y'$; adjacent groups have product $>Y'$, so there are boundedly many groups. Use the group of largest divisor count. The density of roots of the primitive binomial mod $l^j$ is $\ll_i l^{-\lceil j/i\rceil}$. If l divides the leading coefficient there is no root; if $l^j\mid b$ use $n^i=0$; otherwise $v_l(b)=is<j$ is necessary and after taking out $l^s$ from n the unit equation has boundedly many roots mod $l^{j-is}$ (also at 2). Thus averaging over n costs at most an Euler product of $1+O_{i,k}(1/l)$ through $Y'$ by full residue blocks for $e\le Y'$. This proves the moment estimate including the extracted content, uniformly; bounded $Y'$ is immediate.
+
+Apply the moment estimate first to (25) on the other coordinates. The fraction of tuples surviving is $\ll D^{-1/9}(\log(2X))^{O(1)}$. Use Hölder with the unrestricted tenth moment of the last divisor cost for t, saving $D^{-1/10}$ on the volume. There are only logarithmically many boxes in each of the nine coordinates. This proves H. In particular no data on the distribution of divisors of $p+t$ at a given p are assumed.
+
+### 12.2. Consequence for R and its complement
+
+On (20), $V=4qA^2$ belongs to (23) and $d\mid N(V)$. If $C=RS$ then at $U=4q(AR)^2$ the two descriptions of full payment are equivalent:
+$$
+             t\mid4q(AR)^2+1 \quad\Longleftrightarrow\quad t\mid p^2+4qS^2.         \tag{26}
+$$
+Multiply by the unit $4qS^2$ and use $4qARS=p+t$. Modulo d the left test reduces to $R^2=1$. The simultaneous divisibility $d\mid R^2-1,\ 4qA^2+1$ for $R>1$ already illustrates (24). For **any** $R>1$ the new U is distinct from V and its inverse. Neither V nor its inverse can be a Type II ratio: that would require $4qA^2\mid x$, impossible since $A>1$ and $(A,C)=1$. Thus, except on $\le X^{.97+o(1)}$ primes, the **only** possible completion on **any** G row is the original Type I test at V. This is simultaneous before choosing r, even changing gcd, allowing repeated prime factors, taking $R=C$, or searching via S. It does not result from counting how many opportunities remain with one choice of $\ell$.
+
+**Exception check (CERTIFIED, §7 command, one engine).** There are genuine off-diagonal exceptions at finite inputs. At
+$$
+ p=8151280647513361,\quad q=11,\quad d=9,\quad a=199,\quad \ell=33353,
+ \quad R=17,\quad S=1642610,\quad r=413417433311
+$$
+we have the displayed scales of G, even $Y/2<r<Y$ with r a split prime. The original payment fails mod r but both sides of (26) hold and (1) gives full gcd q. The replay verifies the prime-order certificate, exact size inequalities and the triple. This is a finite instance, not an assertion about the asymptotic onset of G or H.
+
+### 12.3. Closing the unchanged-label loophole for G
+
+**Theorem I (PROVED rel. H, BT, PNT, Mertens and the fixed-dimensional upper sieve).** Write $L=\log X$, $0\le B\le .005L$, and fix $c_0>0$. Among hard primes $X<p\le2X$, the number with **even one** direct completion at any x of the following form is
+$$
+                        \ll_{c_0} X(1+B)/L^2.                    \tag{27}
+$$
+Use the least nonresidue q, $A=a\ell$, $Q=qA$, $Y=Q^{1.51}$, the sizes of a and the prime $\ell$ from G (either variant), and require only
+$$
+ x=qAC=(p+t)/4,\qquad (A,C)=1,\qquad 0<t\le2p,\qquad t=dr,\qquad
+ d\ge p^{.03},\quad d\mid 4qA^2+1,\quad Ye^{-B}\le r\le Y,\quad P^-(r)>p^{c_0}.
+$$
+Here $P^-$ denotes least prime factor. There is **no** restriction to the particular a chosen by the lower sieve in G. The bound also drops the upper limit on d and the splitting and squarefreeness conditions on r. For $B=o(L)$, which covers any uniform $Yp^{-o(1)}$ lower bound in G, (27) is $o(X/L)$. In the actual boxes of §10.1 one may even take $B=O(\log L)$ after the large-q discard below: the smallest eigenvalue of a reduced M is $\gg 1$ and the largest $\ll q$, so $F_*(u)\gg Y/q$. By fixed-AP PNT the obstruction applies in particular to a relative-density-one set of primes $1\bmod840$, **at which G still holds**.
+
+**Proof.** By §12.2 we need only count $t\mid 4qA^2+1$. The key change of variable is to fix the **complement of r in this last integer**, not the factor C in x. Put
+$$
+             m=(4qA^2+1)/r,\qquad d\mid m.                       \tag{28}
+$$
+For each m we will count the prescribed prime and sieve for roughness of r, before choosing d or the input p. Using just $\tau(4qA^2+1)=X^{o(1)}$ instead would lose the conclusion.
+
+Discard $q>.002L$ at cost $\ll X/L^3$: p must be square modulo every odd prime through $.002L$, by reciprocity, and their product is $<X^{.005}$ by PNT. Count integers in full periods. Similarly let $P_q$ be the product of odd primes below q. For each fixed $q,A,t$, $p=-t\bmod 4qA$, and p is a square modulo each prime of $P_q$ not dividing A. These are unit conditions or there is no such prime, as $4qA P_q<X^{.45}$ for large X. BT on the resulting reduced classes gives the upper bound
+$$
+ \ll \frac{X}{qX^{.42}L}\ 2^{-\pi(q)} W_q(A),\qquad
+ W_q(n)=\frac{n}{\varphi(n)}2^{\omega((n,P_q))}.                 \tag{29}
+$$
+Here $\pi(q)$ is the prime counting function; omission of 2 and q costs an absolute factor. In particular (29) uses no independence assumption on least nonresidues conditional on the factorization.
+
+Let $\rho(m)$ count roots of $4qz^2=-1\bmod m$, and put $S_q=\sum_{w\le X}\rho(w)/w$ over primes. Thus $\rho(w^i)=\rho(w)\le2$ for $i\ge1$, vanishing at $2,q$. We use
+$$
+                e^{S_q}\ll L\log(2q).                         \tag{30}
+$$
+Indeed $\rho(w)=1+\chi_q(w)$ away from $2,q$. At $\sigma=1+1/L$ compare the truncated prime sum of $\chi_q(w)/w$ with $\log L(\sigma,\chi_q)$ up to $O(1)$ by Mertens, partial summation for the tail and absolute convergence of the higher terms. The L-value is $\ll\log(2q)$ by summing to $4q$ and using periodic cancellation beyond. No uniform lower bound for it is needed.
+
+From (28), m lies in
+$$
+        c X^{.2058}q^{-.51}\le m\le C e^B X^{.2058}q^{-.51}
+$$
+with absolute positive constants. In particular $X^{.20}<m<X^{.211}$ eventually, on $O(1+B)$ dyads. Write $F(n)=\prod_{w\mid n}(1+K/w)$ with K an absolute large constant, and use $C_1$ for variable absolute exponents. For fixed m the sum of $W_q(A)$ over the possible pairs $(a,\ell)$ satisfying (28) with rough r is
+$$
+ \ll_{c_0} \frac{X^{.42}}{m L}\rho(m) F(m) e^{-S_q}(\log(2q))^{C_1}.           \tag{31}
+$$
+Here are details, including the case where the prescribed prime is the shorter variable.
+
+* For $\ell\asymp X^{.28}$ fix $a\asymp X^{.14}$. If $(a,m)>1$ no row exists. Otherwise $\ell$ lies in one of $\rho(m)$ classes modulo m, of length in progression indices $\gg X^{.069}$. Sieve the indices at primes $5\le w\le X^\delta$ not dividing $2qam$, for sufficiently small $0<\delta<c_0$ depending only on $c_0$. Exclude $\ell=0$ and $4q(a\ell)^2+1=0\bmod w$, altogether $1+\rho(w)$ distinct classes. The latter exclusion follows from roughness of r **only off m**. The upper bound per class is
+$$
+         \ll_{c_0} \frac{X^{.28}}{mL} e^{-S_q}F(am).
+$$
+Indeed use the upper sieve of dimension at most three at level $X^{.01}$ (or the upper blocks of §8.1), with summed rounding errors $X^{.01+o(1)}$ absorbed. The product bound follows by Mertens; replacing $X^\delta$ by X costs $O_\delta(1)$ in the log since $\rho(w)\le2$. Now $W_q(A)\ll W_q(a)$, and $\sum_{a\ll X^{.14}}W_q(a)F(a)\ll X^{.14}(\log(2q))^{C_1}$. Expand the nonnegative squarefree divisor weights: at w the nonconstant coefficient is $O(1)$ below q and $O(1/w)$ above. This proves (31).
+* For $\ell\asymp X^{.16}$ fix that prime and sieve a of size $X^{.26}$. To include $W_q(a)$ first expand it as $\sum_{b\mid a}c(b)$ with the same coefficient bounds, supported on squarefree b. Terms with $b>X^{.015}$ contribute $o(1)$ to the weight **pointwise**, since $P_q<X^{.005}$, hence $b/(b,P_q)>X^{.01}$ and $\tau(a)=X^{o(1)}$. Absorb these in the term $b=1$. For the rest require $b\mid a$ and one of the $\rho(m)$ allowed classes mod m; necessarily $(b,m)=(\ell,m)=1$. The length of the progression is $\gg X^{.034}$. Sieve as before, now removing only $\rho(w)$ classes for $w\nmid 2q\ell mb$, at cost $\ll_{c_0} X^{.26}e^{-S_q}F(mb)/(mb)$ per progression. Use $\sum_{b\le X^{.015}} c(b)F(b)/b\ll (\log(2q))^{C_1}$ by the same expansion. Counting the fixed primes costs $O(X^{.16}/L)$ and $W_q(A)\ll W_q(a)$. This proves (31) also in this variant.
+
+For fixed $m,A$ there are at most $\tau(m)$ choices of d and thus t. On each m-dyad,
+$$
+             \sum_{M<m\le2M}\frac{\tau(m)\rho(m)F(m)}m
+                 \ll L^{-1}e^{2S_q}.                          \tag{32}
+$$
+Indeed for the nonnegative multiplicative weight f in the numerator, $f(w^j)\ll j+1$. Sum $f(m)\log m$ up to $2M$ by extracting exact prime powers, using $\sum_{w^j\le T} f(w^j)\log(w^j)\ll T$ by Chebyshev and the elementary higher-power bound. The result is $\ll M\sum_{n\le2M} f(n)/n\ll M e^{2S_q}$ by the Euler product. Divide by $M\log M$ on the dyad.
+
+Multiplying (29), (31), (32) leaves $e^{S_q}$, **not** $e^{2S_q}$; use (30) and sum $2^{-\pi(q)}(\log(2q))^{C_1+1}/q$ over q, which converges. Summing the dyads gives (27). No result of G about the number of supplied rows is needed in this upper bound. This completes the exclusion.
+
+## 13. Dependency and audit map (author's priorities, not independent review)
+
+The algebraic spine is (1) and the three faces of §5, not a statistical claim in Liu. The rational quaternion identification, the seven numerical comparisons beyond the 17 example, and the optional assertions about twists in G are **not** dependencies of the untwisted results. Liu I–II supply comparisons and proof ideas; the lifting and counting steps used here are derived in the note. For review I would start with **D's linear branch** (proposed STATUS change), **E §§8.1–3 plus F §9.1** (uniform constants after several sieves), and **G §§10.1–2** (pointwise supply). The following are the specific failure tests, not just a list of theorem names.
+
+| Result | Required inputs / direction of dependence | Audit first |
+|---|---|---|
+| A | (1); §§3.1–2, BV and BT for the r and auxiliary-prime sums, SW/Mertens for d, PNT. Linnik only for supplying s. | Uniformity in an unbounded prescribed p: count $V_t$ by lcm **before** BV weighting. At a shared r prove disjointness; at a shared d-prime require the extra congruence on the a's. Recheck which sign gives a root at the twist, especially $p=\ell$ omitted. |
+| B | A's **two-sign** estimate at $n_0=ps^2$, not a prime-sample asymptotic for $n_0$; CRT and fixed moments in s. | The lower bound for $\Lambda$ is only at the sampled prime digits. Check $\ell^2$ precision in (7), the conditional collision bound, and the order “choose moment, then shrink $\delta$”. |
+| C | [Lemma Q](../../Z68_PC2.md) at $(q^a,q^a)$ as well as $(1,q^j)$, reciprocity, Dirichlet, BV/BT, block sieve, Mertens. Independent of B. §5.2 additionally uses A, Linnik and quadratic ideal counting. | In §5.1 charge common-tail words **before** opening factors; check the absolute ratio in sieve estimate 2 and the exponent $5+4\lambda$. For §5.2 separately audit the level $s^2h$ and the three affine M cases, including vanishing determinants and the nonsquare Pell multiplicity. |
+| D | Linear branch: (1), (5)–(6) and only the prime-to-unit **first** moment of §3.2; the elementary centering/period argument of §4. Square branch additionally needs both signs as in B, not B's final exceptional count. Adaptive q uses PNT/CRT. No C, E–I. | Expand the growing moment with bounded individual periods, not the common one; check $kL$, $kM_*/m^2$ and $k/m$. Fixed-g endpoint uses constant W **only on the linear branch**. Check (4) and the exact last-prime valuation for *full* gcd, not just g times a square. Squarefreeness of a is used separately in (6). |
+| E | C's initial digits and block proof, not its sparse-list conclusion; BV/BT, PV/SW and Shiu in (13)–(15), fixed-AP Mertens in (12). §8.4 modifies A's moments; Linnik and Dirichlet for planting. | In (11) the t-root merges with $R=0$; (12) must restore $V_t$ with an **absolute** comparison. Check fixed-data versus absolute constants, the prime-q restriction in (13), and the reverse-order a sum for constant W in (17). For §8.5 absorb both new primes in the fixed part only for sieving, not when defining the forbidden set. |
+| F | C's initial digits, BV/BT, Mertens and the block argument of §§8.1–2 with empty remaining family suffice for the basic exclusions. Joint assertion uses E including (12); band abundance uses PNT, multiplicative large sieve and Linnik. | Verify (19) after the simultaneous extra sieves: primality through z, not $z_i$, and largest **group product** removed. Check the three-digit implication for a prime of the full gcd on each face. Check that §8.5 planting occurs only above Y and is a unit on all earlier moving sides. |
+| G | (1); Burgess–Vinogradov, class number bounds and genus theory for discriminant $-4q$ including conductor 2, reduction, Weil–Estermann, lower fundamental lemma and Mertens. No A–F statistical input. | Check available unit genus and count of balanced classes, affine-lattice index, prime-power frequencies in (22) and the $.0042$ versus $.002$ margin. Count multiplicity across **all** classes before excluding large square divisors. Only §10.3's optional twist uses Linnik. |
+| H–I | (23), elimination adapted from Liu I §9.3, divisor moments; BT, Mertens, PNT and fixed-dimensional upper sieve. Only the nonvacuity statement uses G. | In H allow partial d unrelated in size to t and exclude rational equality/inversion. In I check $d\mid m$, sieve only off m, the two lengths after fixing m, and the opposite signs on $S_q$ in (31)–(32). |
+
+**Final scope / surviving test (Assessment).** H–I pass F1–F4 as upper exclusions for (23) on primes, not assertions about solubility on squares, numerator eight, composites or restricted prime zeros. They kill the same-x repair suggested in §11, **not** a change to an unrelated level. In particular there is no contradiction with D: its successful offsets are not required to have G's structure. The unthinned bank inside A's smaller-gcd range remains the more credible next test here. Retain the linear divisibility $ga\mid x$ and try a fresh actual $R\mid x/(ga)$ with $4ga^2R^2=-1\bmod t$ outright, without demanding a large partial match at a different *available* label. In A the old $4g(a\ell)^2$ need not be available in (23), so H does not rule this out. E excludes single-prime replacements at critical order only; for larger least nonresidues the full problem still needs a mechanism outside these tested scales. No argument here forces the last tied divisibility at a prescribed prime. ES remains open.

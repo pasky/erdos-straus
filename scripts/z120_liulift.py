@@ -89,13 +89,16 @@ def check(p, g, a, t, ell, s):
           'scaled slots retained', sorted(retained))
 
 
-def second_pass():
-    p = 12907316211316801
-    certificate = [2] * 6 + [3, 5, 5, 7, 13, 23, 227, 5659781]
+def certify_11(p, certificate):
     assert prod(certificate) == p - 1 and all(map(prime, certificate))
     assert pow(11, p - 1, p) == 1
     assert all(gcd(pow(11, (p - 1) // w, p) - 1, p) == 1 for w in set(certificate))
     assert p % 840 == 1 and pow(11, (p - 1) // 2, p) == p - 1
+
+
+def second_pass():
+    p = 12907316211316801
+    certify_11(p, [2] * 6 + [3, 5, 5, 7, 13, 23, 227, 5659781])
     q, t, a, ell, s = 11, 23, 3, 233, 4872781
     large = (2143, 2203, 3109, 3331)
     x = (p + t) // 4
@@ -139,6 +142,26 @@ def second_pass():
         print('paid at d', d, 'direct miss at t', t, 'divisor residues', len(residues))
 
 
+def exceptional_repair():
+    p = 8151280647513361
+    certify_11(p, [2] * 4 + [3, 5, 7, 31, 156514605367])
+    q, d, a, ell = 11, 9, 199, 33353
+    R, S, r = 17, 1642610, 413417433311
+    A, C, t = a*ell, R*S, d*r
+    assert all(map(prime, (a, ell, R, r)))
+    assert p**14 < a**100 <= 2**100*p**14 and p**28 <= ell**100 <= 2**100*p**28
+    assert p**3 <= d**100 <= p**12 and r**100 <= (q*A)**151 < (2*r)**100
+    assert d % 4 == 1 and t % 4 == 3 and gcd(d, r) == 1 and pow(-q, (r-1)//2, r) == 1
+    assert gcd(A, C) == gcd(A*R, S) == 1 and 4*q*A*C == p+t
+    assert (4*q*A*A+1) % d == 0 and (4*q*A*A+1) % r != 0
+    assert R*R % d == 1 and (4*q*(A*R)**2+1) % t == (p*p+4*q*S*S) % t == 0
+    b, rem = divmod(p*A*R+S, t)
+    hit = (q*A*R*S, q*b*S, p*q*A*R*b)
+    assert rem == 0 and gcd(*hit) == q and gcd(hit[0]*hit[1], p) == 1
+    equation(p, hit)
+    print('exceptional repair', p, 'R', R, 'complement', S, 'level', t)
+
+
 if __name__ == '__main__':
     for row in [(17, 6, 5, 103, 7753, 353631001), (241, 14, 3, 599, 21377, 72073),
                 (409, 7, 3, 11, 23, 7057), (2521, 11, 3, 383, 6529, 5146494013),
@@ -149,3 +172,4 @@ if __name__ == '__main__':
         assert not triples(p, 8)
     print('numerator 8: no solutions at 131, 241')
     second_pass()
+    exceptional_repair()
