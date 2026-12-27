@@ -3,15 +3,15 @@
 ## 0. Result
 
 Result: At every prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22), improving with UNWIND's pressure to ≪p^(1/23); prescribed restored segments can also be forced at short odd cost, not at one.
-Label: PROVED (rel. §2 including Bourgain–Gamburd and the `WINDSEMI` §19.6 pressure check; ineffective; §11 also fixed-AP PNT and Linnik, §13 additional pressure check, §§15–16 standard real quadratic ideal theory, fixed-AP PNT, Brun–Titchmarsh and finite check); EVIDENCE (controls in §§11,16)
-Scope: A relaxation at one prescribed prime; §§9–11,14–17 separate short-path supply from exact forcing and test one type switch. Not winding one, Type II or ES. No external priority claim.
+Label: PROVED (rel. §2 including Bourgain–Gamburd and the `WINDSEMI` §19.6 pressure check; ineffective; §11 also fixed-AP PNT and Linnik, §13 additional pressure check, §§15–16 standard real quadratic ideal theory, fixed-AP PNT, Brun–Titchmarsh and finite check); EVIDENCE (controls in §§11,16,17)
+Scope: A relaxation at one prescribed prime; §§9–11,14–18 separate short-path supply from exact forcing and test one type switch. Not winding one, Type II or ES. No external priority claim.
 Review: none
-Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11,14–17)
+Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11,14–18)
 STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/23, 18/23 respectively, rel. `notes/z120/FLOW.md` §§2–8,13 (whole directed cusp excursions, isolated near-coincidences and UNWIND pressure; independently pinned at 1/22, 17/22 with the z116 inputs; cross-review owed).
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND` = `notes/z115/MINWIND.md`; `WINDSEMI` = `notes/z116/WINDSEMI.md`.
 
-**Reading guide.** The pointwise bound uses §§2–8,13 only (explicit power audit §8.5); a common odd winding supports ≫p^(18/23) prefix-free g words with edge-disjoint middles for sufficiently large p. For the proposed exact mechanism start with §14 (two physical segments; one symmetry orbit iff `II₁`) and §17 (first-axis localization and short odd cost at **every** prescribed small pair, including the power-majority of failures). §§15–16 treat the separate Type I label test including a square-root exceptional-set bound for straight matches outside (21); they are not inputs to §17.
+**Reading guide.** The pointwise bound uses §§2–8,13 only (explicit power audit §8.5); a common odd winding supports ≫p^(18/23) prefix-free g words with edge-disjoint middles for sufficiently large p. For the proposed exact mechanism start with §14 (two physical segments; one symmetry orbit iff `II₁`) and §17 (first-axis localization and short odd cost at **every** prescribed small pair, including the power-majority of failures). §18 retains every small pair with both symmetries and short cost in one graph without a winding-one path, by a second mask. §§15–16 treat the separate Type I label test including a square-root exceptional-set bound for straight matches outside (21); they are not inputs to §§17–18.
 
 | Screen | Check |
 |---|---|
@@ -714,4 +714,60 @@ This gives three stress tests within **one graph at a time**. The supply per pai
 
 **PROVED.** In fact (27) and (29) are exact tests throughout the full marked list of §17.1, not just ≤P. Use the same algebraic converse including `b=(p d+a)/q` in (27), without requiring b≫P. For any proposed u=h we always have `j_h≤s` by `4hs−p=e>0`. Thus the initial mark fits the tapes whenever it exists, and likewise at the other end. For the same-tape case one must still check v≥2. But v=1 gives d=m=1, s=b,r=a and e=a+b, where u=k a,w=k b. If a≥b then e≥2s and e<4u, giving j_u=s and `2j_u≥p/(2u−1)`, so the mark does not exist. Use the final mark for b≥a. This proves the equivalence by the simultaneous construction of §17.1.
 
+**Control (EVIDENCE).** `scripts/z120_flow_centers.py` compares the ordered marked-pair sets computed by (27),(29) with the sets from the older `EISEN` tuple enumeration and all coprime splits. They agree on the 12 primes in the script. At 241 there are no same-tape hits; at 3361 the 28 marks yield four crossed and four same-tape pairs. The minimum max(h,l) is **25** there (crossed pair 5,25). Thus the power window ≤P does not suffice in general as an exact test starting already at these primes, even if all pairs are tried. This does not refute an eventual bound. This control is arithmetic, not a reconstruction of dual cells. Run `. ~/.bashrc; ulimit -v 900000; timeout 20 uv run --offline --no-project python -B scripts/z120_flow_centers.py`.
+
 **Assessment.** For the first-only deletion of §17.1, order the candidate crossings by h. There is no longer a search over **segments along the chosen slit**: the first available g-axis center suffices. The small pair range in §§17.2–4 is not claimed to suffice for one. The full list in §17.1, including the boundary branch and a choice of tape at the two ends, does suffice if Type II exists. The strongest next test would use the order of the integer cost along the *list of first centers on different slits*. It must detect one passing neighbor under (27) or (29), not just directed accessibility, small positive odd cost, or population on both sides. §14.3's shadow test shows that even an algebraic match of projected labels can have the wrong forced order. §§15–16 explain the issue with trying to repair that using only one orbit in the other type. The original, uncut minimum and ES remain open.
+
+## 18. R2: every small pair simultaneously, with both symmetries, at every prime
+
+**Theorem (PROVED rel. §17).** At **each** sufficiently large p≡1 (4) there is a directed subgraph with both symmetries which keeps **all** the canonical σ_h for `h≤P=⌊p^(3/16)⌋`, together with all their images. For **every** ordered pair of these indices with arbitrary tape choices we have §17.3's short odd supply through that first and last mark, but **no** based winding-one path at all. In contrast with §17.4 this uses a **second** mask, supported on `p^(3/16+o(1))` projected slits. Some index pairs may of course pay when this second mask is lifted. The second mask depends on p but can be computed by testing the short list (30), without knowing any minimum or enumerating general Type II tuples. The first is §14's two-rule mask except for these restorations. This subgraph need not retain the terminal incidences in §14 part 1.
+
+### 18.1. A list of incompatible second exponents
+
+Choose a preferred second run length `n_h≥2` at each h≤P. We can make all of them ≤R=p^o(1) while disallowing every **crossed** payment at exactly the preferred lengths: no pair as in (19) with `u=h, r=l, v=n_h, t=n_l`. Here and below R is unrelated to the dyadic scales of the cut proof. Indeed, necessarily
+
+    hv=l t,      q=4hv−1=4l t−1,       q w=p t+h,        q s=p v+l.    (30)
+
+For fixed h,v there is at most one partner l,t since `l|hv` and `l≡−p v mod q` with `1≤l≤hv<q`. This matching of options is symmetric. A self-match requires `q|p+4h²` by (27). Take `R=3+max_{h≤P} τ₀(p+4h²)`, with τ₀ the divisor function. Keep any two options v in [2,R] per h avoiding that divisibility. On the indices h, join options satisfying (30) with integral w,s, giving a loopless multigraph of maximum degree two, one edge at most per option. Orient each cycle consistently (including a double edge) and each path toward one end. At each vertex choose the outgoing option if any, otherwise an unused one. No matched pair is chosen.
+
+### 18.2. The second mask
+
+Remove the **whole** projected f-B exit after `A^h B^(n_h)` for all h≤P and all its symmetry images. This enforces `v≤n_h` in every surviving winding-one return starting at σ_h. If it also ends with an f switch at ρσ_l, this is impossible: `s=vw/t≤RP` whereas `s>p/(4P)`. Thus only the crossed case remains, with `v≤n_h,t≤n_l`. At least one inequality is strict by §18.1. By exchanging and reversing as necessary, assume `v<n_h` and the marks are σ_h, ρτσ_l.
+
+For each choice satisfying these bounds and (30) with integral w,s, consider the two events
+
+* the **first** f-A step after `A^h B^v`;
+* the **last** g-B⁻¹ step of the initial `B^(−s)`.
+
+Remove the segment of whichever event occurs **earlier**, for all possible interleavings through these marks. Formally one may simply remove the following in lifted cells, projecting down and including all symmetry images:
+
+    f-A   from (A^h B^v, B^(−J)),       j_h≤J<s;
+    g-B⁻¹ from (A^h B^i, B^(−(s−1))),   1≤i≤v.                      (31)
+
+Only actual dual edges count. Here `s−j_h≫p/(P² R)` by (30), so the second event is after the prescribed first B. Similarly `w−j_l≫p/(P² R)`. The first family lies on one f slit for h,v. The second lies on the reversed exchanged f-A slit after `A^l B^t`, since `B^(−s) A^(−t) B^(−l)` is the complete g word. More explicitly, (30) gives `p t=4hv w−h−w, v w=t s, v h=t l`; hence these words give a based pair by `EISEN` (7), whether or not a particular interleaving is possible. Its final lift identifies the reversed prefix in the second family. The support thus has size O(PR) slits, and any winding-one path has been blocked. It matters that in (31) we do **not** indiscriminately remove the whole slits.
+
+### 18.3. All the prescribed arms still work
+
+For the forward f mark σ_h, prescribe the first two exponents by using
+
+    x=φ_h(φ_{n_h}(x₀)),       i₀ nearest p x/2,
+
+in §17.3. Use cylinders for x₀ at scale `(P R)²/p`. Their count is still `≫p^δ₂` for some fixed `δ₂>95/184`, since R=p^o(1) and the pressure inequality is strict. The derivative is ≍`(h n_h)^(−2)` on the compact x₀ set. Also `|b x−a|≫1/(|b|+h n_h)` for b nonzero. To check this put `D=4h n_h−1−2h x₀` so `x=(2n_h−x₀)/D`. For `|b x−a|≤1/(h n_h)`, the numerator of the linear form after multiplication by D has x₀ coefficient `2ha−b=b/D+O(1)`; apply bad approximation or the nonzero constant case. Thus all compactness and separation estimates still work, since even after two digits the denominator is `p^(3/16+o(1))` or smaller and the remaining ratios are bounded. The ray actually passes the first f-A after these B's: its two slit endpoints are the images of 0,1 by this two-digit map, both at distance ≫`(h n_h)^(−2)` from x, giving more than enough height. Again move just the **first** B to σ_h, then go by pure g steps from j_h to i₀ and continue along the original f ray. In particular at the indicated f-A the pure g index is i₀, before any bounded shifts.
+
+The key separation is that for `q_z=4h z−1` and `l≤P` the quantity `(p z+l)/q_z`, when integral, satisfies
+
+    i₀ < (p z+l)/q_z − 2       if 1≤z<n_h,
+    i₀ > (p z+l)/q_z + 2       if z=n_h.                            (32)
+
+Indeed `p x/2=p y/(4h y−1)` with `y=n_h−x₀/2`. This function decreases with derivative of absolute value `p/(4h y−1)²`, and y is separated from both adjacent integers. The margin ≫`p/(P R)²` absorbs rounding, the l term and any bounded shifts. In particular the pure g run stays positive and ≤M after reaching j_h. As before all arms have O(log p) switches.
+
+**Projected checks on the variable tape.** For any f exit along the original variable ray, the primitive bottom row (c,d) of its prefix satisfies `|c|+|d|≪√p+P R` by the §10.2 argument with this new approximation bound. For an A exit use denominators `|d|,|c+d|` of the images of 0 and 1; for B use `|c|,|d−c|` as before. All are nonzero in the indicated pairs; the slit contains x in its shadow and reaches the stopping height. The changed interleaving leaves this projection unchanged. Thus a projected match against any masked row of size O(PR) implies equality of rational row lines. For a direct exit after `A^a B^b` (a,b positive) this would require that exact prefix: equal primitive bottom rows up to sign give equality up to left multiplication by a power of B projectively, and both words begin with A in the free group. For the reflected reverse there can be no match at all. Indeed the reversed B exit has row `(-2a,1−4a(b+1))`, of ratio in (0,1); the reversed A exit has `(8ab−2a−2,1−4ab)`, of ratio less than −1. Neither is an initial or positive-prefix ratio (§10.2).
+
+Consequently the whole B deletions never hit a variable arm, since the next letter at `A^h B^(n_h)` is A. Nor can they hit a pure arm (only A after tape exchange). For (31) fix an indicated choice h,l,v,t; call the forward f-variable arms F and the forward g-variable arms G, with their reversed arms ρF,ρG. These refer to **all** indices, not just h,l. It suffices to check these four families against (31) as written, since the set of arms is closed under the symmetries.
+
+* First line of (31): F and ρF are impossible by the projected checks and `v<n_h`. G would require a pure f index `−w mod p` at the exit by (30), impossible since `0<w≤(p+1)/3` by (19) and pure indices are ≤M. For ρG reverse the edge. In the lift based at the final cell the f prefix now has length w−1, and the g prefix in absolute runs is `[l,t,s−J]`, with all three entries positive. Any candidate G arm there has this **exact** lifted g word: its pure f prefix has the same length by the f label and period p, so determines the lift by injectivity of f on groups. Such a G arm must start at l, and at its f step with this g prefix is already past its first g-A⁻¹ run. A pure f step after that run is possible only during the final bounded shifts, at index ≥i₀ for l. In fact t must equal n_l by the displayed three runs, so (32) at l with z=t gives i₀>w. This is impossible.
+* Second line of (31): F has pure g index s−1 there, so again its full lifted f prefix must be `A^h B^i`, forcing initial mark h. But its pure index stays below s−1 by (32) with z=v. The reversed pure-g family ρF is impossible by opposite ranges of the g index (s−1>0). For G the projected exit is the reflected reverse of the A exit after the two runs l,t (in exchanged coordinates), impossible by the row check. For ρG reverse the edge. A G arm there must have the exact g prefix with runs l,t before the next g-B⁻¹, by the variable row check, so t=n_l. Its pure f index is i₀ for l at this event. On the reversed payment the corresponding f prefix is `A^w B^(v−i)` by reversal of the remaining f tape. Equality of the lifted g words fixes the lift by injectivity of g. Hence `i=v` and `i₀=w`, contradicting (32).
+
+This completes the avoidance checks. The extra mask costs O(PR) in w mass by §9.1. With §14's mask still forbidden in the middles, the proof of §17.3 applies unchanged at δ₂. This proves the theorem. ∎
+
+**Record-scale variant.** Restrict P throughout §18 to `⌊p^λ⌋` with a sufficiently small fixed λ>0. The strict pressure margin then gives `δ₂>19/23`, so the same proof gives the **record exponents 1/23 and 18/23** for the supplies at every prescribed pair in that smaller range. Here the prefix-free tape is the variable one on the first arm. The extra deletions in the argument are essential to the scope: §18 does not say that the corresponding ordered pairs fail (27) and (29) in the full graph. The exact question remains the simultaneous detection in §17.5, or a switch not requiring §15's label match.
