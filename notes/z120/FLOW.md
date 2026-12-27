@@ -2,21 +2,23 @@
 
 ## 0. Result
 
-Result: At each prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22); at all sufficiently large such primes one common odd winding in this range supports ≫p^(17/22) prefix-free g words with edge-disjoint middles.
-Label: PROVED (rel. the internal inputs in §2, including Bourgain–Gamburd and the `WINDSEMI` §19.6 integer pressure test; ineffective; §11 also PNT in a fixed progression and Linnik); EVIDENCE (§11 controls)
-Scope: A relaxation at one prescribed prime; §§9–11 also disprove forcing by splicing inside a supplied subgraph. Not winding one, Type II or ES. No external priority claim.
+Result: At every prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22), improving with UNWIND's pressure to ≪p^(1/23); prescribed restored segments can also be forced at short odd cost, not at one.
+Label: PROVED (rel. §2 including Bourgain–Gamburd and the `WINDSEMI` §19.6 pressure check; ineffective; §11 also fixed-AP PNT and Linnik, §13 additional pressure check, §§15–16 standard real quadratic ideal theory, fixed-AP PNT, Brun–Titchmarsh and finite check); EVIDENCE (controls in §§11,16)
+Scope: A relaxation at one prescribed prime; §§9–11,14–17 separate short-path supply from exact forcing and test one type switch. Not winding one, Type II or ES. No external priority claim.
 Review: none
-Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11)
-STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/22, 17/22 respectively, rel. `notes/z120/FLOW.md` §§2–8 (whole directed cusp excursions, isolated near-coincidences; same upstream inputs; cross-review owed).
+Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11,14–17)
+STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/23, 18/23 respectively, rel. `notes/z120/FLOW.md` §§2–8,13 (whole directed cusp excursions, isolated near-coincidences and UNWIND pressure; independently pinned at 1/22, 17/22 with the z116 inputs; cross-review owed).
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND` = `notes/z115/MINWIND.md`; `WINDSEMI` = `notes/z116/WINDSEMI.md`.
+
+**Reading guide.** The pointwise bound uses §§2–8,13 only (explicit power audit §8.5); a common odd winding supports ≫p^(18/23) prefix-free g words with edge-disjoint middles for sufficiently large p. For the proposed exact mechanism start with §14 (two physical segments; one symmetry orbit iff `II₁`) and §17 (first-axis localization and short odd cost at **every** prescribed small pair, including the power-majority of failures). §§15–16 treat the separate Type I label test including a square-root exceptional-set bound for straight matches outside (21); they are not inputs to §17.
 
 | Screen | Check |
 |---|---|
 | F1 odd square | The Jacobi sheet character is trivial there. The connected signed cover and the expansion used for it are essential. |
 | F2 8/131, 8/241 | 131 outside the prime class; at 241 the θ-cone decoder at one would use the two width-two shears, with no control of the extra even multiplier for 8 (`EISEN` §6). |
 | F3 4545 | Prime-level lattice and cusp hypotheses not assumed at composites; even an actual odd winding 3 does not pay there (`EISEN` §9). |
-| F4 restricted | No restriction to (★) or II₁. In particular at 3361 an unbased winding-one packet need not pay, and the 14 (★) zeros have actual Type II contacts (`MINWIND` §6, `EISEN` §9). |
+| F4 restricted | The cone itself has no (★) or II₁ restriction. At 3361 the one-orbit Type II and Type I proposals of §§14–16 both fail; two restorations can pay. The 14 (★) zeros have actual Type II contacts (`EISEN` §9). |
 
 ## 1. Shortening and its gap
 
@@ -638,3 +640,78 @@ out=$(mktemp /tmp/z120_flow_orbit.XXXXXX)
 timeout 20 cc -std=c17 -O3 -Wall -Wextra -Werror scripts/z120_flow_orbit.c -o "$out" && timeout 60 "$out"
 timeout 30 uv run --offline --no-project python -B scripts/z120_flow_switch.py
 ```
+
+## 17. R2: a canonical segment per slit, and a forced small cost **at every prescribed pair**
+
+Here I return to §12's cost at an individual restored segment. The minimum over whole slits for degree-one detection can in fact be taken on a **single explicitly located segment per candidate**. One can force short odd routes through specified such crossings, even in a two-restoration regime, but this property holds on a power-larger set of pairs than the possible winners.
+
+### 17.1. Exact localization (PROVED rel. §14)
+
+For `1≤h≤√p` put `j_h=⌊p/(4h)⌋+1`. In g coordinates look at the f-B slit after A^h and the vertical through the center of the g tile after B^(−j_h):
+
+    [p/(2h),p/(2h−1)],                x=2j_h.                         (26)
+
+If the vertical abscissa is strictly between the two displayed shadow endpoints and h,j_h≤M, mark the **one** f segment σ_h at this intersection. The vertical at positive height lies entirely inside its g tile. Thus the marked point is not a vertex. The segment is directed from the cell with pure prefixes A^h,B^(−j_h); reach this cell by a generic geodesic, since it is in those two quadrangles and both itineraries are directed. A common slit could not occur here: it would be a g side. In particular σ_h is a first-rule deletion of §14.1; it is not also a last-rule deletion, since the g label B^(−j_h) is unchanged across it and cannot equal B^j for 0≤j≤M. Use τ for the analogous g segment, and use ρ for reversed last-rule segments.
+
+**Localization.** Every based winding-one word admits a realization using only two removed segments of §14, both from this marked list with symmetries. To see it, in (19) choose the smaller of u,s at the initial end. Suppose it is u. Then u≤√((p+1)/3), and `e≤u+s≤2s` with strict last comparison `e<2s` by oddness. Hence
+
+    p/(2u) < 2j_u ≤ 2s < p/(2u−1).
+
+The first switch can be made at σ_u, after only j_u of the s initial g letters. For s smaller apply τ. At the final end use the reverse rule on the smaller of w,r. These choices can be made **simultaneously**: the two prescribed switches cut the two words in the required order. If both designate B's of f, then u≤s and w≤r. Equality of both pairs would give u=s,w=r and us=wr, hence u=w, impossible. The inequalities imply k≤m, and v=1 would give d=m=k=1 and a=b. Thus v≥2 as needed. For both on g argue by τ. For different tapes there is no conflict: j_u≤s and its terminal counterpart is within the final run. Lift the terminal prescription using the given return. Join the cell just after the first prescribed crossing to the cell just before the last by a generic geodesic (or stay in a common cell). Its reduced quadrangle itineraries are exactly the remaining substrings because the two projected words are reduced in the free groups. The same applies to the two outer legs. Thus all crossings are directed, and there is no further removed edge by §14.2.
+
+In particular, for a test by restoring **one** segment at a time, remove only the first rule (and its τ-image), not the last rule. The unrestricted minimum is one iff some single restoration σ_h or τσ_h suffices for one. The converse is immediate and the forward direction follows by the same construction. This is not a claim that the first-only graph itself supplies an inequality below 3 at any mark.
+
+### 17.2. Crossed pairs: few can possibly pay (PROVED)
+
+Fix two **ordered** indices h,l≤P=⌊p^(3/16)⌋. Restore just σ_h and ρτσ_l to the two-rule graph of §14; the second is a terminal switch on g. Both are defined for all sufficiently large p, since `p/(2h−1)−p/(2h)≫p/P²`, and similarly at l. For this two-edge restoration, based winding one occurs iff
+
+    p+4h l has a positive divisor ≡−1 mod 4L,    L=lcm(h,l).         (27)
+
+Indeed both edges have to be used in the indicated roles (§14 and the disjointness of roles at (26)). Thus u=h,r=l in (19); write a=gcd(h,l), k=h/a, m=l/a, D=km, L=D a. Then `q=4L d−1` satisfies `q e=p+4h l`. Conversely given q, take `d=(q+1)/(4L)`, `e=(p+4h l)/q`, `b=e d−a=(p d+a)/q`. These are positive integral and give (19), with `b>p/(4L)≫P`. Thus u<s and r<w, so the two marks can be used by §17.1. Formula (27) retains the full moving divisor condition; compare `MINWIND` §5.
+
+The number of passing pairs is at most
+
+    p^(11/32+o(1)),                 versus P² ≍ p^(12/32).           (28)
+
+Here is the size-sensitive turnover bound, in the spirit of Elsholtz–Tao Prop. 1.7 but with only three coordinates needed. We have `L²(ad)e ≪ p h l ≤ p P²`. Thus one of L, ad, e is O((pP²)^(1/4)). A fixed L specifies a,D then k,m up to divisor counts. A fixed ad specifies a,d and then `4D a d−1 | p d+a`, again divisor counts. A fixed e specifies `Dab=(p+e)/4`. All these parameters have polynomial size (`e≤p+4P²`, `q≤p+4P²`), proving (28).
+
+### 17.3. Short returns in all these two-edge restorations (PROVED rel. §§2–8,10,13)
+
+For **every** ordered pair in §17.2, at every sufficiently large prime under consideration, there are odd returns in that very restoration with the prescribed first and last switches, with
+
+    ν ≪ p^(89/736) and ≫p^(291/736) prefix-free f words
+    at one common odd winding in this range, with edge-disjoint middles.
+
+The common winding can depend on the pair; no disjointness between different pairs is claimed. Thus even a short odd cost **through the actual selected segments**, and matching of the two ends on one short path, need not distinguish the drop to one. By (28) a proportion `1−O(p^(−1/32+o(1)))` of the tested pairs necessarily miss it.
+
+**First arm.** Replace the parabolic-power map in §10.1 by `x=φ_h(x₀)=1/(2h−x₀)`. Use initial cylinders of x₀ at scale P²/p, and apply τ to the anchor construction, so now g has the pure run B^(−i), i nearest px/2, and f has a vertical ray to x with itinerary beginning A^h B. The vertical descent passes this first B: the slit has endpoints `1/(2h),1/(2h−1)` with both distances to x ≫1/h² by compactness of the x₀ set inside (0,1). Its geometric height at x is therefore ≫1/h², much larger than the fixed stopping heights divided by p. Also i≥j_h and 0<i≤M with room for bounded shifts, uniformly at large p.
+
+As in §10.1 the resulting separation is ≥3/p after thinning and the number of anchors is ≫p^δ₁ with `δ₁=(5/8)δ>95/184` using §13. The replacement for bad approximation is `|b x−a|≫1/(|b|+h)`: if the left side is small (≤1/h), use the coefficient a of x₀ in the numerator and `|a|≪1+|b|/h`. Thus every compactness and no-horizontal-limit argument in §10.1 still applies since P=o(√p). The first run can be long, but costs no repeated switches. The remaining digit and run bounds give O(log p) switches. Successive convergent ratios are bounded after the first denominator 2h=o(√p), enough for the prefix thinning of §10.1 in f.
+
+**Move the crossing.** At the first B the original ray is in the g tile B^(−i). Replace the initial path up to just after this B by a path to and across σ_h, followed by pure g steps from index j_h to i. This is possible in the lift: the two cells after the B are in the same f tile A^h B, so the geodesic between them changes only g, by the required positive number of B⁻¹ steps or none. It does not change the f or g words on the completed arm. There are no other first-rule deletions: at every subsequent f-B on the arm the g prefix is still pure with length ≤M, so any alternative pure arrival would have the same g word by its label and period p. By injectivity of the g projection on groups it would lift to the same cell upstairs, impossible as the f word has already had a B. There are no last-rule deletions on the arm either, by the opposite ranges of g labels as at (26). The bounded shifts on the pure tape are harmless. For the other arm apply ρτ to the construction for l, ending at O₋. Its pure chart is f rather than g.
+
+**Cuts with the two sets in different charts.** Use the same weighted measure and proof of §8 with δ₁ in place of δ. For a substantial cut S it remains to justify `B≫p^δ₁` when the forward anchors are strong g labels inside S and the backward anchors strong f labels outside. In either chart if the opposite side has ≫p^δ₁ of its strong comparison labels we are done by that chart alone. Otherwise S and Sᶜ each have ≫p cells in fixed compacts, using the respective charts, as detailed next.
+
+The strong retained sets of `MINWIND` §8.1 can each be taken to contain ≫p labels. For condition 1 count short rows as in §5. For condition 2 the centers are a fixed finite set of rational-up-to-scale lattices, each with a nonzero horizontal row. Being in a radius-ρ neighborhood implies a nonzero bounded row with vertical component O(ρ). This costs O(ρp+√p) labels by counting integral vectors scaled by √p and using the row line mod p. For condition 3 on labels passing 1 a bounded row is within O(ε₀) of one of finitely many lines, ε₀ the direction threshold there (shortest length bounded below). The same strip count applies, by covering a strip with unit squares in unscaled coordinates. Take the thresholds small in the order of `MINWIND`, after fixing the compact sizes, walk length and shifts. The comparisons and their chosen anchors meet fixed compacts in both charts, by §8.3 there. Distinct labels of one chart give distinct cells.
+
+Consequently in the remaining case take a sufficiently large **constant** R in (13). Each side has ≫p qualifying cells and only o(p) can be strips by (11). Hence (13) gives B≫p/A≫p^δ₁. This proves the required strong bound. The total forbidden mass is O(√p log p) by §9.2, negligible because δ₁>1/2. Use the residual cut argument with all deleted edges forbidden in the middles as in §10.3. The length exponent follows from `(1−δ₁)/4 < 89/736`, absorbing the arbitrary fixed loss. Pigeonhole after prefix thinning gives the claimed multiplicity since `95/184−89/736=291/736`. ∎
+
+### 17.4. Simultaneous restorations (PROVED rel. §17.3)
+
+The same short-path conclusion holds for **same-tape** prescriptions σ_h,ρσ_l: take the reflected second construction without exchanging tapes. The two anchor lists are then both in the strong g comparison, in disjoint ranges B^(−i) and B^i. For h,l≤P this restoration pays exactly when there are positive v,t with
+
+    p t=4h l v−h−l,           t|v h, v l.                           (29)
+
+Indeed this is `EISEN` (7) for u=h,w=l, and conversely s,r>p/(4P) by (19) so the required two segments can be used. There is only one possible t, since t|h+l, h+l<4hl and t is specified mod 4hl. The number of passing ordered pairs is at most P p^o(1): e=(h+l)/t≤2P, and h,l both divide (p+e)/4. There are no diagonal hits since u=w is impossible.
+
+This gives three stress tests within **one graph at a time**. The supply per pair does not mean disjointness between different pairs.
+
+* At every sufficiently large p one can restore σ_h and ρσ_h for all h in one set of size P p^(−o(1)) with **no** winding-one path, while every ordered pair of these indices still has the asserted supply. Indeed (29) is a loopless undirected graph by reflection, with independence number at least P² divided by P plus twice the edge count (random ordering and keep the vertices earlier than all their neighbors). A winding-one path using those restorations would have to use a passing pair by §14. This graph respects reversal, not necessarily τ.
+* Even allowing both tape choices at each end, at every sufficiently large p there are p^(1/32−o(1)) or more initial indices and ≥P/2 terminal indices admitting the analogous simultaneous restoration with no winding-one path, and the same supply at each ordered pair with arbitrary tape choices. Take the initial indices with fewest neighbors under the union of (27) and (29); by (28) a set of size at least that indicated has at most P/2 neighbors in total. Take terminal indices outside the neighbors. Here the restoration respects τ, not necessarily reversal.
+* For any fixed 0<β<3/16, outside O(X^(1−β+o(1))) primes in (X,2X] one may take both index sets equal and of size ≥P−O(p^β), restoring the **full symmetry orbits**. Indeed (19) with p≤2X gives mkab≪X; summing the divisor bound for d|a+b on these quadruples gives X^(1+o(1)) words in total. Each word permits at most two initial and two terminal indices, since the first and reversed last switches use the initial and final exponents of their respective tapes. Delete all indices of all paying words from the list before restoring. This last assertion is not for a specified prime.
+
+### 17.5. Full range and remaining question
+
+**PROVED.** In fact (27) and (29) are exact tests throughout the full marked list of §17.1, not just ≤P. Use the same algebraic converse including `b=(p d+a)/q` in (27), without requiring b≫P. For any proposed u=h we always have `j_h≤s` by `4hs−p=e>0`. Thus the initial mark fits the tapes whenever it exists, and likewise at the other end. For the same-tape case one must still check v≥2. But v=1 gives d=m=1, s=b,r=a and e=a+b, where u=k a,w=k b. If a≥b then e≥2s and e<4u, giving j_u=s and `2j_u≥p/(2u−1)`, so the mark does not exist. Use the final mark for b≥a. This proves the equivalence by the simultaneous construction of §17.1.
+
+**Assessment.** For the first-only deletion of §17.1, order the candidate crossings by h. There is no longer a search over **segments along the chosen slit**: the first available g-axis center suffices. The small pair range in §§17.2–4 is not claimed to suffice for one. The full list in §17.1, including the boundary branch and a choice of tape at the two ends, does suffice if Type II exists. The strongest next test would use the order of the integer cost along the *list of first centers on different slits*. It must detect one passing neighbor under (27) or (29), not just directed accessibility, small positive odd cost, or population on both sides. §14.3's shadow test shows that even an algebraic match of projected labels can have the wrong forced order. §§15–16 explain the issue with trying to repair that using only one orbit in the other type. The original, uncut minimum and ES remain open.
