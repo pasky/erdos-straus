@@ -2,6 +2,8 @@
 
 # Paper draft status
 
+**Literature update (z119, 2026-12-27):** The last problem before the appendix of the October `es-exponential-families.tex` draft asks for a finite certificate for all `1+2^a·3^b`. Cite [Kaiser0733's external solution](https://github.com/Kaiser0733/erdos-straus-lab/blob/fd663c68b61a4dffd8a6079f617fb9e27701afcb/research/pierpont.md) on revision; see `notes/z119/SWEEP.md` §1 (finite arithmetic CERTIFIED by a separate local checker; proof reading only, unrefereed). The historical TeX/PDF have not been revised.
+
 **New (O134; refereed R134, ACCEPT (internal) after repairs, `reviews/es-automorphic-barrier-note-referee.md`): `es-automorphic-barrier-note.tex` / `.pdf`** (18 pp) — "Automorphic and geometric reformulations of
 the Erdős–Straus equation, and a divisor-class barrier". Writes up wave (I) of DISCOVERIES ((I)1–(I)8; sources
 POINTWISE_SPECTRAL, POINTWISE_TERNARY, CONDITIONAL_ES, POINTWISE_TYPEII_SPECTRAL, EXACT_FORMULA, QUATERNION_ES,

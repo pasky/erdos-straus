@@ -11,6 +11,12 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z119 (2026-12-27 UTC): literature update only, Dec 19–27; no research restart
+`+` DATA (`notes/z119/SWEEP.md` §§1–2): Kaiser0733's external Pierpont certificate for all `1+2^a·3^b` answers the finite-cover question in `EXP_15.md` §1.3 (Assessment); CERTIFIED finite arithmetic by `scripts/z119_pierpont_replay.py`, 44,763 row checks incl. 122 deferrals, none left. Project Threefold reports independent Trybushnyi v3 3/4 replay (CI success confirmed). Liu I/II, Kastoris v3 and Elafifi v3 screened.
+`−` Assessment (§§2–4): no general proof or B2 transfer found. OpenAI 387 strong BSD announced; no independent replay found, distinct from the 386 checks. Snapshot: `data/z119/lit/`.
+`→` Fixed-denominator inverse decorrelation vs the z116 §18 Hardy exit: short-core selection and rare-event error still missing. No STATUS/FRONTIER change; pause unchanged.
+`R` Independent of the upstream checker, one local engine; no cross-model review of this DATA entry or local Lean replay. Draft register updated (`paper/README.md`).
+
 ### z118 (2026-12-22 UTC): 2-cycle census to 10⁷ vs Prop C; opus-5.6 consulted under classifier constraints
 `+` CERTIFIED (`notes/z118/TWOCYCLE_OCCUPANCY.md` §§1–2; engine `scripts/z118_twocycle_census.py`, internal asserts only): census of N₂, N₄, N₅ (Z53_HYP2CYCLE defs) over all 664577 primes p < 10⁷ — means 0.35731 / 0.07188 / 0.26824 vs Prop C model 0.36509 / 0.07302 / 0.27382, N₄/N₅ = 0.2680 vs 4/15; no drift across 100000-prime blocks; max N₄ = 4 (trivial bound U/2 = 22.5 at the record prime).
 `+` EVIDENCE + Assessment (ibid. §§3, 4b; statistics by claude-opus-5-6 via isolated Q&A): N₄ ≈ Poisson(0.073018) up to mild overdispersion (var/mean 1.005); max N₄ ~ log x / log log x staircase and the observed max 4 is the model's modal outcome (P ≈ 51%). Addendum: the N₂ underdispersion is genuine negative dependence — E[N₂(N₂−1)]/E[N₂]² = 0.788, while the exact Poisson-binomial refinement of Prop C gives ≥ 0.995 and vertex-disjointness only O(1/U); CRT-conflict mechanism proposed, P(N₂ ≥ 2 | N₂ ≥ 1) = 0.138 vs 0.18 under independence.
