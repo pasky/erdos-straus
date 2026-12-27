@@ -93,8 +93,40 @@ def symbols(p, y):
     return (1-sum((-1)**((b + p*b//(2*y)) % 2) for b in range(1, 2*y)))//2
 
 
+def dual_check(p, values):
+    # Check (19) directly on all unit labels. Dedekind sums scaled by 4m².
+    checked = 0
+    miss = None
+    for y in values:
+        m = -p % (4*y)
+        u = (p+m)//(4*y)
+        x = pow(4*y, -1, p)
+        h, rem = divmod(m*x-u, p)
+        assert 1 <= h < m and rem == 0
+        assert (4*h*y+1) % m == 0 and x+h == u*((4*h*y+1)//m)
+
+        def ded(a):
+            return sum((2*b-m)*(2*(a*b % m)-m) for b in range(1, m))
+
+        # All unit labels are checked here, including positive ones.
+        assert 4*m*m*(values[x]-u) == -4*h*m-4*ded(y)+2*ded(2*y)
+        checked += 1
+        if (u*u*y) % h == 0:
+            g = gcd(h, x)
+            a, b = x//g, h//g
+            e = (4*h*y+1)//m
+            c, rem = divmod(a+b, e)
+            assert not rem
+            d, rem = divmod(x*y, a*b)
+            assert not rem and 4*a*b*c*d == p*(a+b)+c
+        elif (miss is None or h < miss) and symbols(p, y) % 4 == 3:
+            miss = h
+    assert p % 24 != 1 or miss is None or miss > 3
+    return checked, miss
+
+
 def controls():
-    print('n: negative labels, j positive, passes, peaks')
+    print('n: negative labels, j positive, passes, peaks; (19) checks, first unpaid negative h')
     for p in (9, 25, 49, 121, 625, 105, 241, 409, 577, 193, 3361, 4545):
         totals = [0]*4
         # Moderate controls only. Use direct sums, not the proof's core formula.
@@ -115,7 +147,7 @@ def controls():
                 assert h == -1 and top <= bot
                 totals[2] += 1
                 totals[3] += (top == bot)
-        print(p, *totals)
+        print(p, *totals, *dual_check(p, values))
 
 
 if __name__ == '__main__':
