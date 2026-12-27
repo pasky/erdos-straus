@@ -3,10 +3,10 @@
 ## 0. Result
 
 Result: At each prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22); at all sufficiently large such primes one common odd winding in this range supports ≫p^(17/22) prefix-free g words with edge-disjoint middles.
-Label: PROVED (rel. the internal inputs in §2, including Bourgain–Gamburd and the `WINDSEMI` §19.6 integer pressure test; ineffective)
-Scope: A relaxation at one prescribed prime. Not winding one, Type II or ES. No external priority claim.
+Label: PROVED (rel. the internal inputs in §2, including Bourgain–Gamburd and the `WINDSEMI` §19.6 integer pressure test; ineffective; §11 also PNT in a fixed progression and Linnik); EVIDENCE (§11 controls)
+Scope: A relaxation at one prescribed prime; §§9–11 also disprove forcing by splicing inside a supplied subgraph. Not winding one, Type II or ES. No external priority claim.
 Review: none
-Triage: RECORD (repository comparison only)
+Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11)
 STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/22, 17/22 respectively, rel. `notes/z120/FLOW.md` §§2–8 (whole directed cusp excursions, isolated near-coincidences; same upstream inputs; cross-review owed).
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND` = `notes/z115/MINWIND.md`; `WINDSEMI` = `notes/z116/WINDSEMI.md`.
@@ -22,11 +22,13 @@ STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/2
 
 Put O for the based cell. The high-genus quotient is not a disk. Even on the χ cover, a common interior cell of two odd returns of the same degree need not give a shorter one. Exchanging suffixes conserves the sum of degrees, by the homomorphism ν; the change is the **signed** period of the difference of the two prefixes. In particular, if the common odd degree is minimal, the prefixes must agree in the full ℤ-period cover at **every** common signed cell: otherwise one of the two splices is smaller, and both are still odd based returns. For returns of degrees r and r+2 with r minimal odd there are at most two relative lifts at a meeting: splicing the first prefix onto the second suffix gives r or r+2. No switch penalty is needed for these assertions; use ν on the resulting loops, not costs at the joins. Meetings in distinct χ sheets can instead give two even returns.
 
-The obstacle with supplying many middles is to get the *disagreement*, not just an intersection in projection. `MINWIND` §9 makes every bounded-trace local difference inert simultaneously at some primes. A priori the many paths do not even have to occur at the minimum. Below we force faster transport by routing level sets through both interlacing orders of a cusp pair. We do not obtain a shrinking splice at a minimum ≥3.
+The obstacle with supplying many middles is to get the *disagreement*, not just an intersection in projection. `MINWIND` §9 makes every bounded-trace **hyperbolic** local difference inert simultaneously at some primes; a parabolic difference then changes winding by a multiple of (p−1)/2. A priori the many paths do not even have to occur at the minimum. Below we force faster transport by routing level sets through both interlacing orders of a cusp pair. We do not obtain a shrinking splice at a minimum ≥3.
+
+**Falsifier for the proposed shortening step (§§9–11).** At every sufficiently large prime 1 mod 12, O(√p) whole projected slits can be removed so that the new short-path supply survives but no based winding one does, even with arbitrary reinterleaving, reversal and Fricke. A further localized removal allows the same supply with a power-growing minimum. At infinitely many primes the first deletion alone leaves every positive winding except one and superpolylogarithmically many words at the minimum odd degree 3. These are restrictions on what can follow just from a supplied path system, **not** lower bounds for the unrestricted minimum.
 
 ## 2. Inputs and plan
 
-Throughout p≡1 (4) is prime, taken sufficiently large unless indicated. Use the signed surface of `EISEN` §§5,8,11 and `WINDSEMI` §19.1. In the upper half-plane superimpose the level-two Farey quadrangles and their pullback under Δ=diag(p,1), modulo Θ⁺, the kernel of the Jacobi sign in Γ(2)∩Γ₀(p) projectively. Call the projections f and g. A slit joins a cusp of color 0 or ∞ to color 1 (primitive columns mod 2); f slits point **to** 1, g slits **from** 1. Cut at common slits. Primal edges are private slit segments between successive crossings or the end cusps. Dual vertices (cells) are overlaps of quadrangles, dual edges go left to right across primal arrows; all local incidences can be taken upstairs, with multiplicity. There are O(p) slits and O(1) common ones. The simple ℤ-grading on returns, ν, counts one quarter of total switches on the two positive tapes at O; odd means change of sheet O₊→O₋. Winding 1 is exactly full ET Type II (`EISEN` §§5–6,8,10–11).
+Throughout p≡1 (4) is prime, taken sufficiently large unless indicated. Use the signed surface of `EISEN` §§5,8,11 and `WINDSEMI` §19.1. In the upper half-plane superimpose the level-two Farey quadrangles and their pullback under Δ=diag(p,1), modulo Θ⁺, the kernel of the Jacobi sign in Γ(2)∩Γ₀(p) projectively. Call the projections f and g. A slit joins a cusp of color 0 or ∞ to color 1 (primitive columns mod 2); f slits point **to** 1, g slits **from** 1. Cut at common slits. Primal edges are private slit segments between successive crossings or the end cusps. Dual vertices (cells) are overlaps of quadrangles, dual edges go left to right across primal arrows; all local incidences can be taken upstairs, with multiplicity. There are O(p) slits and O(1) common ones. With A=[[1,0],[2,1]], B=[[1,−2],[0,1]], based returns read f words in A,B starting and ending in A, and g words in B⁻¹,A⁻¹ starting and ending in B⁻¹. The ℤ-grading ν counts one quarter of total switches on these two tapes at O; odd means change of sheet O₊→O₋. Winding 1 is exactly full ET Type II (`EISEN` §§5–6,8,10–11).
 
 Here are the additional internal inputs, with their hypotheses retained.
 
@@ -34,7 +36,7 @@ Here are the additional internal inputs, with their hypotheses retained.
 * `MINWIND` §8.1: lazy walk expansion on f quadrangle labels (rel. Bourgain–Gamburd for the fixed generators), and the row-growth estimate there. Also for g by exchanging projections (conjugate the opposite level group by inversion z↦−1/z).
 * `EISEN` §11 Step 3, `MINWIND` §§8.1–3, `WINDSEMI` §§19.3,19.6–7: for a **fixed** δ>9/11 there are ≫p^δ distinct forward and as many backward f anchor labels with directed initial and terminal paths costing O(log p) switches from O₊ and to O₋ respectively. This uses the finite pressure check in §19.6. For any cut containing at least half the forward anchors and excluding at least half the backward anchors, ≫p^δ different segments cross the cut, in either direction together, on the strong comparison paths. These segments meet fixed compacts in both charts, and at every crossing end all four determinants are ≍√p. This is the proof of (32), also used for arbitrary cuts in §19.7. The prefix separation there applies to any fixed-positive-fraction subcollection on attaching the initial paths.
 
-Write B for the weight in **both** directions across a cut and Q for its outward weight. The point is to build a single measure (not a distance-dependent one) for which at all the indicated cuts, with V(X) the total mass of edges with tail in X,
+In the cut estimates of §§2–8 the letters A,B refer to scalar quantities, not the shear generators; we return to the generator notation in §9. Write B for the weight in **both** directions across a cut and Q for its outward weight. The point is to build a single measure (not a distance-dependent one) for which at all the indicated cuts, with V(X) the total mass of edges with tail in X,
 
     Q ≫ B ≫ p^δ,         min(V(S),V(Sᶜ)) ≪ p^((1−δ)/3+o(1)) B.       (1)
 
@@ -58,7 +60,7 @@ where h is the absolute lower-left entry of the integral determinant-p chart cha
 
     |z|²=H r,       Im w=y/r,        r=exp(±t),         1/R≤r≤R.
 
-Use the portion y>2 max(1,r), taking the arc empty if necessary. Only vertical fan slits occur in each chart here, at spacing one or two. Since Re w=−x/r, traversing the arc in the appropriate direction crosses all of them from left to right relative to their arrows (the two systems point oppositely). These crossings are **one directed path**, including passage across x=0. They need no joining edges between positive and negative x. The number of edges is O(1+√(HR)). Each endpoint has one height 2 and the other ≤2R. Arc endpoints on slits can be ignored in the integral: their real coordinates in the two charts are piecewise nonconstant functions of r. Each deep equal-sign level crossing belongs to exactly one such arc, since the two high horoballs are unique. One can work equivariantly upstairs: the stabilizer of a pair of different rational cusps in the group is trivial. Only finitely many pairs occur up to the group for fixed p: h is bounded by the overlap condition, and the other two diagonal entries in the cusp charts can be reduced modulo 2h by independent chart translations; the determinant fixes the last entry. For a fixed parity choice, equal chart matrices identify the pair by a simultaneous change of charts at level Θ, with at most two lifts. Alternatively the two arc ends lie in a compact part of a finite-area surface for fixed R.
+Use the portion y>2 max(1,r), taking the arc empty if necessary. Only vertical fan slits occur in each chart here, at spacing one or two. Since Re w=−x/r, traversing the arc in the appropriate direction crosses all of them from left to right relative to their arrows (the two systems point oppositely). These crossings are **one directed path**, including passage across x=0. They need no joining edges between positive and negative x. The number of edges is O(1+√(HR)). Each endpoint has one height 2 and the other ≤2R. Arc endpoints on slits can be ignored in the integral: their real coordinates in the two charts are piecewise nonconstant functions of r. Each deep equal-sign level crossing belongs to exactly one such arc, since the two high horoballs are unique. One can work equivariantly upstairs: the stabilizer of a pair of different rational cusps in the group is trivial. Thus even after projection there is no double use of a slit crossing at a generic t: lifting it to a fixed point fixes its cusp pair and the arc through it. Only finitely many pairs occur up to the group for fixed p: h is bounded by the overlap condition, and the other two diagonal entries in the cusp charts can be reduced modulo 2h by independent chart translations; the determinant fixes the last entry. For a fixed parity choice, equal chart matrices identify the pair by a simultaneous change of charts at level Θ, with at most two lifts. Alternatively the two arc ends lie in a compact part of a finite-area surface for fixed R.
 
 Choose T large and write T_R=T R^30. Remove from μ_R the integrated directed paths of **whole** such arcs with √H>T_R, obtaining w_R≥0. No edges are removed from the distance graph. Two bounds will be used:
 
@@ -227,7 +229,7 @@ The nonregular cells counted by n_R(X) will be called strips. They lie in tiles 
 * The compact contribution to volume is ≤poly(R)/A. Indeed on all its qualifying points U belongs to at most four intervals as in §8.1. Integrate dt on each of at most eight sides.
 * For an arc endpoint in the strip, at least one of the flagged sides is within q. At f height ≥2 in the endpoint cusp chart this must be a vertical side. The abscissa is therefore confined to intervals of total width ≤poly(R)/A since the f height is ≤2R. For √H≥10 R² the endpoint derivative in §3 bounds the endpoint measure by poly(R)/(A√H), summed separately per cusp pair. In particular removed endpoints contribute ≤poly(R)/(A T_R). For retained paths starting here multiplication by path length costs ≤poly(R)/A. If √H<10 R² the length itself is poly(R), and the U intervals at the endpoints again give measure ≤poly(R)/A (at most two ends per pair per phase).
 
-All these uses of compact points are at C₀ of §5, including endpoints with product of heights ≤4R; points on a cell side count for that cell. Thus the strips do not have to be connected cheaply to a chosen anchor.
+All these uses of compact points are at C₀ of §5, including endpoints with product of heights ≤4R; points on a cell side count for that cell. Thus the strips do not have to be connected cheaply to a chosen anchor. The extra 1/A in the removed endpoint estimate uses **abscissa width**, not just the U intervals: taking the minimum of bounds 1/A and 1/√H would not give their product.
 
 ### 8.4. Reassembly
 
@@ -237,3 +239,163 @@ In (7) and the sharper volume calculation (9), use (13) for regular cells and th
     V(X)   ≪ p^(−2) + Σ [poly(R) (A B + E′) + R^(−K) T_R √R B_R].   (14)
 
 For clarity the polynomials in R can differ, but in (14) their exponents involve neither K nor b: J^K/R^K is a fixed constant, and T_R is still displayed explicitly. Choose b fixed larger by at least two than all these exponents and at least 30, then ε sufficiently small, K>10/ε, then c sufficiently small. As before (6) holds since the constant-scale strong comparisons survive. Now E′/T=c^(−3)p^(δ−3ε)=o(B), so Q≥B/4 and V(X)≪p^((b+2)ε) T B. This proves the claimed replacement. The proof of §7, choosing ε yet smaller if necessary, gives (10) since (1−δ)/4<1/22 and δ−1/22>17/22. ∎
+
+## 9. Attacking ONE: two sparse deletions
+
+Here is a falsifier for shortening by supplying and splicing many paths. It is at the **actual prime level**, inside the positive graph. One can have the supply of (10) in a subgraph stable under reversal and Fricke with **no** short based return, in the senses below. This is not a counterexample to minimum 1 in the full graph. The ability to bring in particular unused slits matters, even when all other parts of a rerouting are unrestricted.
+
+Use the single-sheet graph first and delete in both sheets. The operations used are
+
+* reflection ρ:z↦−z̄ with traversal reversed (reverses words);
+* τ:z↦1/(p z̄) preserving traversal (exchanges the two tapes and A,B, inverting individual letters);
+* their product with traversal reversed (Fricke, `WINDSEMI` §10).
+
+These preserve O and the directed rule with the stated traversal conventions, as follows on the two charts from reflection and z↦−1/z. They normalize the level group and preserve the sign character (inversion of the diagonal residue does not affect it). The f tape uses A,B, the g tape uses B⁻¹,A⁻¹. Call the latter names B,A for run counts only. **Switch edges** in this section mean any f-B or g-A edge, even if not the first in its run. On a nonempty return there is at least one of each. Write the initial runs on the two tapes as A^u, B^(−s).
+
+### 9.1. A whole-slit obstruction even with free reinterleaving
+
+For p≡1 (12), remove the following **whole f slits**, specified by the positive B exit from the indicated f tile in the Schreier graph, and all their images by the above operations (including the corresponding g slits):
+
+    A^h,  2≤h≤⌊√p⌋;                    A B.                            (15)
+
+These are O(√p) slits. Every **based** winding-one loop is lost. Indeed by `EISEN` (7), in one of these four orientations its f exponents are
+
+    u=k a,   v=d m,   w=k b,   k≤m,   a≤b,   p=4mkab−(a+b)/d.
+
+Here reversal swaps a,b and interchanging the tapes allows the smaller of k,m to be chosen. We have u²≤mkab≤(p+1)/3 by a+b≤ab+1. If u≥2 the first B uses (15); if u=1 and v≥2 the second does. And u=v=1 would give p=3b−1. This last case explains the mod-3 condition, which costs none of the hard classes.
+
+Crucially, a slit obstruction depends **only on one tape at a time**. Any reinterleaving of a surviving pair of words, even taking a fresh geodesic realization, still survives (15). A splice at a cell preserves avoidance, since it preserves the underlying projected edges. So do products, reversal and Fricke. More generally one may even recombine separately on the two projected directed label graphs using any allowed edges, provided a final based pair actually results. This does not address Type I, an operation changing the projected edges to ones in (15), or arbitrary algebraic constructions from the labels. Compare `WINDSEMI` §§8–10, which concern retention of projective rays, not this closure.
+
+**Cost in graph terms.** Each whole slit has w mass O(1), so this obstruction removes O(√p) mass. We prove below that it still permits the full supply in (10). Deletion (15) is independent of which Type II solutions p has.
+
+### 9.2. A growing gap for splicing actual paths
+
+For every prime p≡1 (4) impose the following additional segment deletion (use it alone outside 1 mod 12). Let J₀=⌊p^ξ⌋ for 0<ξ≤1/10; the J of §4 is unrelated. Put
+
+    M=⌊p(1−1/J₀)/2⌋.
+
+At the ends of the edge, look for a pair of projected tile labels of the forms A^i in f and B^(−j) in g. Delete a switch edge if at **either** end such labels occur with
+
+    |i|,|j|≤M,             min(|i|,|j|)≤√p.                            (16)
+
+Labels here are downstairs; these two parabolic orbits have period p. The rule is invariant under the same operations. A different interleaving need **not** satisfy it.
+
+Every remaining nonempty O return has
+
+    ν ≥ J₀/2 − O(1).                                                  (17)
+
+Indeed, just before the first switch the two pure prefixes have lengths i,j≥0. If positive, their tiles intersect only if (2i−1)(2j−1)<p. In coordinates z upstairs one has |Re(−1/z)+2i|<1 and |Re(p z)−2j|<1, and the product of the two real parts in absolute value is at most p. Thus in all cases min(i,j)≤√p. To survive, at least one of u,s is >M. The same holds at the end by reflection.
+
+For clarity, write the run exponents of f and the absolute exponents of g as lists of lengths 2n+1, 2n′+1. In the nonnegative lifts X=[[a,b],[p k,d]], Y=Δ X Δ⁻¹, the reciprocal slope p k/a is the negative continued fraction with the doubled f list, so >2u−1. The slope a/k is the negative continued fraction with the doubled g list **omitting the last exponent** (apply both matrices to ∞; `EISEN` §6). Thus if u>M,
+
+    k/a > 1−1/J₀−1/p > 1−1/(J₀−1).
+
+Writing φ_h(x)=1/(2h−x), this fraction is an iterate on 0 with the first 2n′ g digits. Since 1/(1−φ₁(x))=1+1/(1−x) and φ_h(x)≤1/3 for h≥2, the first J₀−O(1) g exponents must be 1. Apply τ for s>M. The final large run forces the analogous block at the end. If the blocks counted on one tape overlap, that entire tape consists of unit runs. This cannot give a small winding: a unit-run f tape has absolute bottom-left entry 2n+2, and the analogous g entry at top right is 2n′+2, divisible by p in either case. Otherwise 4ν=2n+2n′≥2J₀−O(1). This proves (17).
+
+The cost of (16) is O(√p log p) in w. Here we must bound **all** the crossing mass in a single tile, not just its four sides. For μ_R the contribution at (2) with the fixed C₀ of §6 is O(R⁴ log R) by the per-tile bound of §5, also with g as the tile system. For the other crossings use the semicircles. In a particular high f corner a tile is in a strip of width ≤2. For each dyadic f height band [Y,2Y] from 2 to √(pR), that strip in the band has bounded hyperbolic diameter. Only O(1) high g horoballs can meet it: choose a point at height >2 from each; disjoint balls of hyperbolic radius log 2 about the points fit in a bounded ball. At fixed phase each cusp pair's arc crosses O(1+R) fan slits in the strip since Re w=−x/r. This bounds the deep contribution by O(R log R log p) and works symmetrically for a g tile. Summing with R^(−K) gives O(log p) per tile. The deletion is incident to O(√p) tiles by the smaller index in (16), proving the estimate.
+
+## 10. Large supply survives both deletions
+
+### 10.1. Pushing the anchors near the parabolic end
+
+Use the bounded-digit limit points x₀ in the anchor input of §2, now with the cylinder stop at scale J₀²/p. Put
+
+    x=φ₁^J₀(x₀)=1−1/(J₀+1/(1−x₀)).
+
+We have ≫(p/J₀²)^δ choices separated by ≥3/p after fixed thinning, since the derivative on the original compact set is ≍J₀^(−2). These x are **not** uniformly badly approximable. The correct uniform replacement is
+
+    |b x−a| ≫ 1/(|b|+J₀)                    (a,b integers, b≠0).    (18)
+
+Indeed the denominator of the fractional linear transformation is D=1+J₀(1−x₀)≍J₀. If the left side is ≤1/J₀, in the numerator of b x−a after multiplying by D the coefficient of x₀ is b+J₀(a−b)=b/D+O(1). Use uniform bad approximation of x₀ or a nonzero constant numerator (the transformation is unimodular). This proves (18).
+
+Here are details on retaining the strong comparisons. Use the horizontal and vertical paths of `EISEN` §11 Step 3 in w₀=−1/z, with g coordinate w₀/p. First go high and left to Re w₀=−px with just f letters A. Then descend to height in [H,2H] for a sufficiently large fixed H. This moves only in g, by negative letters; the first J₀ digits of its limiting itinerary have exponent 1. The switch count is ≤J₀+O(log p), by the bounded gaps of nonunit digits after those J₀ steps and the convergent height argument there. The f label in the vertical part is A^i with i nearest px/2 and **M<i<p/2** (both margins tend to infinity). Finally allow the bounded extra f shifts of `MINWIND` §8.2, with no g crossing.
+
+The compactness arguments of that section apply with the following checks. For the row lattices at i or bounded shifts, a bounded nonzero normalized row with b=o(√p) is impossible by (18): it would give |b x−a|≪p^(−1/2), with b≠0. Thus the lattices stay compact and no limit has a horizontal row. The same estimate keeps the g points on the vertical ray at heights in [H/p,2H/p] in a fixed compact modulo Γ(2), even after travel by **any fixed bounded time** in either direction at large p. Indeed for t in these enlarged bands use
+
+    t / ((b x−a)²+b²t²) ≪ 1
+
+by separating |b|≤1/√t from larger |b| and using J₀√t=o(1); b=0 is immediate for a primitive row. The bound is absolute for each fixed enlargement at sufficiently large p. Hence the same limiting-geodesic clearance proof gives the shifts for sufficiently large H: a whole limiting geodesic stays in a compact set and cannot run along a cusp-to-cusp slit. Thus H may be enlarged as needed below. The shift choice against finitely many short rational alignments in `MINWIND` §8.2 uses just compactness and no horizontal row, not a uniform Diophantine bound at small b. Reflected backward labels are disjoint by the margins. The strong comparison conclusion of §2 now holds with
+
+    δ′=(1−2ξ)δ.
+
+The g prefix separation of `WINDSEMI` §19.7 works too. At a convergent denominator Q comparable to a small fixed multiple of √p (successive ratios are bounded), the itinerary slit has other denominator Q′≍Q: (18) and the Farey width give Q≪Q′+J₀ and Q′≪Q+J₀. Both distances from the limiting point to those endpoints are ≫1/p with the stronger bounds ≫1/Q², ≫1/(Q′)². Thus the slit is passed above 2H/p by choosing the fixed multiple small enough, and its interval has width O(1/p). Thin by a bounded factor as in that proof.
+
+### 10.2. The attachments really avoid the masks
+
+The only switch edges of a forward attachment are in the g part with f label A^i at M<i<p/2, so (16) never fires. It remains to check the τ-images of (15). On applying τ to that vertical part the f itinerary is the positive one starting A B A … with J₀ initial unit digits, along a vertical ray to x down to height ≥H/p. Consider each B edge it actually traverses. For prefix P before that B write its primitive bottom row as (c,d). The slit endpoints have denominators |c| and |d−c|, the images of ∞ and −1; both are nonzero. Their product is ≤p/(2H) by the semicircle height. From (18) each is ≪ the other plus J₀, so
+
+    |c|+|d| ≪ √(p/H)+J₀.
+
+A projected f label is given by the bottom row line mod p. The forbidden B exits of (15) and their reflected reverses have rows
+
+    (2h,1), (2,−3), (−2h,1−4h), (−2,−7),           2≤h≤√p.
+
+Indeed the reflected reverse of the exit at P is the exit at the word with both exponent signs negated in P B. For H a large enough constant the absolute determinants with (c,d) are <p by the preceding bound, so a match requires equality of the rational lines. None is possible. The ratio c/d is >1 just after an A-run and in (−1,0) after one or more B's; this follows by row multiplication. The last two forbidden ratios are positive <1. Absolute |d| stays fixed on A and increases strictly on each B. For |d|=1 before B we are at the first B with prefix A, and the only chance at (2,−3) is immediately after A B, where the next letter is A. If the path stops early these tests are only restricted further. This proves avoidance also for the backward paths by reflection. Initial and terminal bounded shifts cost no new g letters.
+
+### 10.3. Consequences
+
+Use §8 with δ′ in place of δ. For substantial cuts, measured in the **original** graph, the outward w mass is ≫p^δ′. In the min-cost argument of §7, forbidding the above edges costs O(√p log p)=o(p^δ′) since ξ≤1/10. Use the same V_j of the original graph: it still dominates the increments needed from unused, allowed outgoing edges whose tails have level j. No claim of strong connectivity of the restricted graph is necessary. For each arbitrarily small fixed loss η>0 (unrelated to the fixed lattice cutoff in §5) we obtain ≫p^δ′ edge-disjoint middles of length
+
+    O(p^((1−δ′)/4+η)),
+
+with the initial and terminal paths just constructed. This proves the following two versions of the falsifier.
+
+* For some sufficiently small fixed ξ>0, δ′>9/11. Then even with (16) in force the **full conclusion (10)** is available, while every based return has winding ≫p^ξ by (17). At primes 1 mod 12 even lifting the restriction (16) and allowing arbitrary reinterleavings and splices subject only to (15) cannot reach winding one.
+* At ξ=1/10 we have δ′>36/55. All supplied odd windings are in the interval
+
+      [J₀/2−O(1), J₀/2+O(p^(19/220))].
+
+  Indeed the two attachments together use at most 2J₀+O(log p) switches. Thus we get ≫p^(25/44) generators at a common odd winding within a factor 1+O(p^(−3/220)) of the **restricted** minimum, by the same prefix thinning and pigeonhole (36/55−19/220=25/44). No splicing of the actual paths, including their reflections, Fricke images and products, can give based winding one, even without any restriction on how many paths participate, since all used directed edges survive (16).
+
+### 10.4. Exact minimum in a supplied signed subgraph
+
+In the first version there is also a supplied **signed** subgraph with ≫p^(2/3) paths at its exact minimum O₊→O₋ degree, between ≫p^ξ and O(p^(1/22)), with distinct prefix-free f words. This last subgraph is not required to be deck-invariant; the larger deletion graphs above are. This separates failure of a forced lift discrepancy from the issue that repeated supply might not be minimal.
+
+Take the initial and terminal attachment networks used above. Each initial vertex has a well-defined lift to the full period cover along that network: its f word is A^i, 0≤i<p/2, uniquely determined by the projected f label. Two such paths to one cell thus differ by a loop trivial on f and hence trivial on the surface, since the projection on groups is injective. This also ensures consistency along every edge, including for recombined prefixes. The terminal network has the reverse property. They are disjoint in the signed cover: their f ranges have opposite signs modulo p except for index 0, which occurs only at O₊ or O₋ respectively.
+
+Take simple middles from §7, stopping at their first encounter with the terminal network and starting at their last preceding encounter with the initial network. The trimmed middles remain edge-disjoint, nonempty, length O(p^(1/22)), with interiors off the two networks. Each cell has bounded degree (at most eight sides), so greedy selection gives ≫p^(δ′−1/22) pairwise **vertex**-disjoint middles. Complete them by their new attachments. Every resulting degree is odd and O(p^(1/22)), and independent of the attachment choices by the lift agreement. Keep a common degree by pigeonhole. In the union with the two attachment networks every O₊→O₋ path must use just one of these middles and has that degree. The lower bound is (17).
+
+Finally for fixed f label i the initial network uses O(J₀+log p) vertices there: the horizontal part is shared, the descending rays use O(J₀+log p) **letters** by the digit bound, and at most boundedly many rays (including their final shifts) occur at any i by spacing. Select starts separated in i by more than the maximum middle length. This costs a factor O(p^(1/22)(J₀+log p)), leaving ≫p^(2/3) paths since δ′−3/22−ξ>2/3 for ξ sufficiently small. The first B must be in the middle since both attachments use only A in f. Thus its position distinguishes the f prefixes, as asserted. One can make g the separated tape by τ.
+
+## 11. The whole-slit obstruction can have **only** the gap 1
+
+For infinitely many primes p≡1 (840) the graph with **just (15)** has every positive based degree except one. In fact its minimum odd degree 3 has at least
+
+    exp(c log p/log log p)
+
+prefix-free f words for an absolute c>0. These statements coexist with the supplies of §10.3, which can use (16) as well. The full graph can have a known payment. Thus the absence of 1 in the splicing closure need not come from a congruence of the degrees or even from prohibiting degree 2 or 3. This is a closure under **actual transitions**, unlike the projective ray test of `WINDSEMI` §10.
+
+**Proof (rel. PNT in a fixed progression and Linnik).** Choose k large and let N be the product of the first k primes ≥31 congruent to 7 mod 24. Take p prime with
+
+    p≡1 mod 840,     p≡−1 mod 11,     p≡10 mod 13,     16p+9≡0 mod N,
+    p>N³.
+
+Impose also p≡1 modulo the least power of 2 above N³. These requirements give a reduced progression by CRT. Linnik gives log p=O(log N)=O(k log k) including the last condition, since p>1. The mod-11 condition gives the actual unrestricted (★) tuple (1,(p+1)/11,3).
+
+We give f words by positive exponents, starting at A. For degree two take
+
+    [1,1,1,2,(5p+2)/13].
+
+For **each odd-size subset** of the k primes put Q equal to its product, r=(Q+17)/24≥2. For degree three take
+
+    [1,1,r,1,1,1, ((8r−5)p+9r−6)/Q].
+
+Indeed Q≡7 mod 24 and 24 times the numerator of the last entry reduces to 16p+9 mod Q. The f matrices X before the last A power are respectively
+
+    [[−3,10],[−4,13]],           [[12r−7,10−16r],[18r−12,17−24r]].
+
+Thus after that power X₂₁=p X₁₂, so ΔXΔ⁻¹=Xᵀ. The two words are related by Fricke and the g tape is the reversed list with letters exchanged and inverted, giving the indicated windings. In particular these are actual paths by `EISEN` §10. The bottom rows before B's on f have size O(N); a collision with (15) or a reflected exit mod p forces exact projective equality since p>N³. The same row argument as §10.2 excludes this: both words start A B A, and the first B-run has length one. The g restriction is identical by reversal symmetry. Distinct r give incomparable prefixes through the B following the third run. The asserted bound follows from 2^(k−1) subsets. Degrees add, so 2 and 3 supply every integer ≥2. ∎
+
+**Controls (EVIDENCE).** `scripts/z120_flow_masks.py` tests the projected rows on ordered `EISEN` §6 pairs. It reuses `z114_eisen_theta`'s positive tuple enumeration, coprime splits and winding calculation, not an independent campaign census or a test of the asymptotic graph estimates. At 73,193,241,2521,3361 and all 14 (★) zeros, all pairs have a deleted exit among the first or last two B's on f or their counterparts on g. At 17 the mod-3 restriction matters: [1,1,6] with reversed list on g survives at winding one. Explicit winding-three survivors at 241,409,3361 are found by `EISEN` §9; e.g. at 3361 the f list is [1,1,2,1,1,1,1193]. At 420001 prime the displayed construction works with Q=31 on both degrees. The pressure test used upstream was also replayed.
+
+```
+. ~/.bashrc
+ulimit -v 900000
+set -o pipefail
+timeout 20 uv run --offline --no-project python -B scripts/z116_windsemi_pressure.py | diff -u data/z116/windsemi/pressure.txt -
+timeout 80 uv run --offline --no-project python -B scripts/z120_flow_masks.py
+```
+
+## 12. What is still live (Assessment)
+
+The full graph has **no deleted slits**. A set of minimal odd paths there gives a coherent integer lift by §1, but §§9–11 show that neither large supply elsewhere nor a rich degree semigroup and arbitrary splicing within the supplied transitions force a lower degree. The strongest next test I see is to require use of a *new* slit of (15), not just an arbitrary unused adjacency. At a hypothetical minimum ≥3, take shortest prefix and suffix potentials in the χ cover (use the integer ν cochain, not just switch distance). On each restored orientation of each candidate slit the prefix-plus-crossing-plus-suffix cost is ≥3. To contradict this it would suffice to force a drop below 3 at **one segment** by coupling the two parabolic orders of that slit with the reflected ones. The total cut mass does not see this inequality: it can lose every slit in (15). A rank or order argument would have to see the actual interleaving positions. The underlying arithmetic still includes `p v′=4u v w−u−w` and the matching diagonal divisibilities `v′|vu,vw` in `EISEN` (7), not merely permission for a short label h. No forced drop or Type I escape is proved here.
