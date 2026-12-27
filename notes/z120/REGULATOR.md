@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: A weighted elliptic pencil has a sharp additive window for its least two-point regulator through the old section, forcing an odd-C (★) word at one prescribed input; the bottom edge is approached at almost all primes 1 mod 8 and the other sign attains the upper edge at odd squares.   Label: PROVED rel. standard inputs below; only the analytic substitution in §6 is CONDITIONAL on strong BSD.
-Scope: Pointwise selector, not pointwise supply. The almost-all supply proof constructs points **from** words. In rank two the test uses the full regulator of a specified finite-index subgroup; in higher rank the naive Hermite test is often vacuous (§6). No ES proof or disproof, no external priority claim.
+Result: A weighted pencil gives a sharp additive and, with pinning, fixed-relative regulator test for odd-C (★); there is an independent rational direction at every large prime 1 mod 4 but on a different specialization, at up to twice the leading target height.   Label: PROVED rel. inputs below; analytic substitutions in §§6,14 CONDITIONAL as there.
+Scope: Pointwise selector, not pointwise supply **at the required cost**. Lower edge approached at almost all primes 1 mod 8 (constructed from words, §8); opposite sign attains the upper edge at odd squares (§7). In rank two the Γ test uses the full subgroup regulator; in higher rank the naive Hermite test is often vacuous (§6). No ES proof or disproof, no external priority claim.
 Review: none
 Triage: TARGET (pointwise selection; §6 scoped barrier to one way of supplying it)
 STATUS delta: none
 
-Inputs: standard elliptic-curve group and nonsingular reduction, Mordell–Weil, canonical height for `2[O]` and its local parallelogram law; §6 also elementary lattice geometry (and, for a scale comparison, the usual component bounds from Tate's algorithm); §8 PNT in fixed progressions and Brun–Titchmarsh; §8.1 separately standard Kodaira fibres and Shioda’s height, rank and discriminant formulas for rational elliptic surfaces. No 387 claim is needed for the height theorems. §9 exact finite checks, one Python implementation, no independent replay.
+Inputs: standard elliptic-curve group and nonsingular reduction, Mordell–Weil, canonical height for `2[O]` and its local parallelogram law; §6 also elementary lattice geometry (and, for a scale comparison, the usual component bounds from Tate's algorithm); §8 PNT in fixed progressions and Brun–Titchmarsh; §8.1 separately standard Kodaira fibres and Shioda’s height, rank and discriminant formulas for rational elliptic surfaces. No 387 claim is needed for the height theorems. §9 exact finite checks, one Python implementation, no independent replay. Second author pass §§10–14: two squares, standard multiplicative local heights, divisor bound and quadratic ideal theory, van der Corput, lower linear sieve, Kummer theory, with separate analytic hypotheses in §14.
 
 **Screen before transfer** (`../../FRONTIER.md` §§2–4). Stay at fixed n in the selector (§§2–6); §7 varies it for a falsifier. The family of fibres grows with n. No averaging, reflection, reduction to a fixed finite menu, or counting rational points as words in the selector. The class to be forced is an actual divisor `4uC−1` of `4Cn+1`, not just its squareclass. B2 remains in the *supply* of a very small second direction. The density proof (§8) averages the input prime and does not discharge that step.
 
@@ -415,3 +415,300 @@ Thus even the displayed prime has a nonzero projection below `A+.35`. Neither ro
 by scaling and summing the truncation tail. Cubing removes the irrational K². The script compares powers using (8)–(9) and `4B(R,P)=λ∞(R+P)−λ∞(R−P)` since `W=0`. No floating-point comparison or unverified elliptic software.
 
 **Gap (Assessment).** Neither 387 nor these bounds produce the small plane at a prescribed prime. In fact, for the near-upper weights of §8, (12) makes a full-determinant Hermite attempt in rank ≥3 fail even though many successful planes exist in the family. The construction of those planes uses the actual divisor `4ukw−1` and complementary factor `4vkw−1`; there is no extraction from a parity or subgroup statement. The strongest direct next test I see is **rank two**: on some moving fibre at a prescribed hard p, bound the *ratio* in (11), including the Sha and local-index terms, to within the additive normalized window of §2. An estimate for the mean leading coefficient or the root number cannot be substituted. Alternatively one needs information on small two-dimensional sublattices through P, not just the total volume. No named-conjecture implication or claim of feasibility of this lower tail is intended.
+
+## 10. Second author pass: keep the missing local costs, allow arbitrary k
+
+The first pass through §9 was pinned at `58d61f427`. Below there are three distinct advances on supply, **none** an ES proof:
+
+* A rational independent direction at **every** large prime `p≡1 (4)`, on a fibre chosen from p alone, at most twice the target leading height (§11). This specialization misses even a `1.10` test at almost all these primes and cannot give the positive integral word of (3) at any prime. This is a bound for an explicitly corrected projection defined below, not an upper bound of that size in the original subgroup.
+* A new choice of fibres where a **fixed relative**, not additive, error suffices (§12); many candidate fibres can be prepared at every p (§13). The preparation does not give the second direction. The restriction to just the prepared thin block is itself falsified as a universal target.
+* A test with no supplied second point, unknown Sha size or unknown localization index in its hypotheses, using finite Selmer images and the count method in 387 (§14, conditional as there). No uniform reason found for it to pass.
+
+The `s₀` congruence with `d₀` squarefree and the extension to nonsquarefree k were also proposed independently by the EQUIVAR author during this pass. This section and §§11–14 work over ℚ.
+
+**Local extension (PROVED).** Now allow any positive odd `k≤m`, without `(k,N)=1`. At a prime `l∣k`, put `e_l=ord_l k, n_l=ord_l N`. P still has order four modulo `E₀(l)`: P and 2P reduce to the singular point, and `x(4P)=1/m²−2k−k²t/m` is a unit or pole. Its four class corrections in §3 become
+
+\[
+ 0,\qquad 5e_l/4+n_l/2,\qquad e_l,\qquad 5e_l/4+n_l/2.
+\]
+
+Indeed `D_{2P}=k⁴m²`, so the pole of 4P if `l∣m` cancels the `m²` contribution exactly in computing `j_l(2P)`. Then use `D_P=k⁴N²`. The surcharge of §3 at l is multiplied by `e_l` and **nothing** is added for `n_l`: its contribution cancels in each of (7)'s two tests. The class-2 congruence improves to `x(R)≡0 mod l^{2e_l}` by the same chord formula, hence `s=a+b≡−m mod l^{e_l}` by (4). Elsewhere use the original table at `l∣N`.
+
+For actual rational supply we can also drop the subgroup restrictions away from `kN` by **charging**, not forgetting, their costs. Define
+
+\[
+ \Gamma^+=\{R\in E(\mathbb Q):R\in E_0(l)+\mathbb ZP\text{ for }l\mid kN\},\qquad
+ J(R)=\sum_{l\nmid kN}j_l(R)\log l.
+\]
+
+Each term is nonnegative by the integral pair (6) on a primitive input. Put `j_l(O)=0`. The function J is constant on translates by P by §3. Since `j_l(R+P)=j_l(R−P)=j_l(R)` at these places, their contribution to the first formula of (7) changes by `−J(R)`, while the pairing estimate is unchanged. For `R∈Γ⁺` independent of P modulo torsion define
+
+\[
+   Q(R)=H(R)-B(R,P)^2/H(P)+J(R),\qquad \mu^+=\min Q(R),            \tag{18}
+\]
+
+using infinity as before. This minimum exists when finite: round along P, leaving bounded-height representatives at any bounded cost. It is not in general a regulator of the full group. On Γ (using the enlarged k range) the original test remains unchanged. For either test and a rounded lift write `b_*=|B(R,P)|`, `h=H(P)` and `L=H(R)+J(R)−A`. Then
+
+\[
+ h=A/2+o(1),\qquad L=f(z)+W,\quad b_*\le \min(h/2,L+O(1)),\qquad
+ Q(R)-A=L-b_*^2/h.                                             \tag{19}
+\]
+
+The `L+O(1)` bound does not require rounding. Equations (8)–(10) with this correction prove Theorem A's implication and lower bound also for `μ⁺`. In the **unrelaxed subgroup** Γ the torsion-free and primitive conclusions and §6 continue to hold for arbitrary k as here. No primitivity in `Γ⁺` is needed.
+
+## 11. A new small rational direction from p alone, and why it misses
+
+**Theorem D (PROVED rel. two squares and standard local heights).** At every sufficiently large prime `p≡1 (4)` write `p=r²+s²`, `r>s>0`. In (1) take
+
+\[
+             m=2p,\quad k=1+2rs,\quad t=0,\qquad
+             R=(-k^2,\,2k^2r^2).
+\]
+
+This R belongs to `Γ⁺`, is independent of P, and
+
+\[
+ Q(R)=2A-\frac{(\log(r/s))^2}{36h}+O(1),\qquad H(R)=2A-J(R)+O(1).
+                                                                    \tag{20}
+\]
+
+In particular `μ⁺≤2A+O(1)` at the prescribed prime. Even Γ contains an independent point of squared projected length `≤m^{o(1)} A` (not necessarily `O(A)`). No word or other ES answer is an input.
+
+*Proof.* `k≤p` since `p−k=(r−s)²−1`. Substitution in (4) gives `a=s/r,b=r/s,d=p/(rs)`. At every `l∣k` the formula `x(R−2P)=(−a+m(kab−1))/(a²b)` is a unit: `ab=1, m≡−a−b mod l`. This includes `k=p`. Thus R is in class 2. At 2 it differs from P or −P by a point reducing to O, since
+
+\[
+             x(R+P)=k²p/s²-k,\qquad x(R-P)=k²p/r²-k.
+\]
+
+At `l=p∤k`, `x+k=−k(k−1)` is a unit, so R is nonsingular. This proves membership, and `W=(log(rs))/2` since the two shifted denominators are precisely the squares of s and r. The scaled `z=−(k/m)^{2/3}` lies in a fixed bounded interval. As `|(x+k)/K²|=k(k−1)/K²`, (8) with its correction gives `H(R)+J(R)=2 log K−log k+O(1)=2A+O(1)`.
+
+At primes outside `kN`, only multiplicative reduction can contribute to J: `c₄=16k²` here. At type `I_b`, the correction to the x-height is `i(b−i)/b≤b/4` on geometric component i (standard local Néron height formula, equivalently the inverse `A_{b−1}` Cartan diagonal). Consequently
+
+\[
+ J(R)\le\tfrac14\log(27km²-16)=3A/2+O(1),\qquad H(R)\ge A/2-O(1).
+\]
+
+The product of the orders of the images of R in these component groups is at most the divisor count of `27km²−16`, hence `m^{o(1)}`. Multiplying by this product puts R in Γ.
+
+The corrections at `R±P` cancel in the difference, including at the class-2 places of k. Thus the finite part of `B(R,P)` is `(1/2)log(s/r)`. At infinity `x(R+P)/K² ≍ (r/s)^{4/3}` while `x(R−P)/K²=O(1)`; §4 gives archimedean part `(1/3)log(r/s)+O(1)`. Hence
+
+\[
+        B(R,P)=-\tfrac16\log(r/s)+O(1).
+\]
+
+Since `log(r/s)≤(log p)/2`, `A≥(5/12)log p−O(1)`, the squared projection **before** charging J is at least `(.42−o(1))A>0`. This proves independence and (20). ∎
+
+**First loss.** At `t=0`, (3) would give `p=(u+v)(4kuv−1)`, impossible. In fact (20) cannot be repaired merely by a clever choice of a second direction on this same fibre:
+
+**Theorem E (PROVED rel. elementary ideal theory in quadratic fields and PNT in fixed progressions).** For relative density one of the primes of Theorem D,
+
+\[
+                         \mu^+>1.10 A.                             \tag{21}
+\]
+
+This also excludes a relative `1.10` upper test in Γ. It does not assert that R is shortest.
+
+*Proof.* In `X<p≤2X` discard `s<√X/(log X)^3` and `k=p`; the counts of pairs are `O(X/(log X)^3)` and `O(√X)` respectively. Thus `k=X^{1+o(1)}`, `A=(1/2+o(1))log X` and `(k,m)=1`. Suppose a rounded point of cost `≤1.10 A` exists. From (19), `L/A≤.225+o(1)` and `L/A≤.10+2(L/A)^2+o(1)`. The smaller quadratic root is `<.139`, so `L≤.071 log X` for large X.
+
+Write `S=a+b=d` for **this** point (not the Gaussian R), `D₀,D₊,D₋` for the products of `l^{b₀},l^{b₊},l^{b₋}` over l respectively, and `D=D₊D₋`. Split k into whole prime powers: `g₀` on component zero, `g₁` on components ±1, and the rest on component 2. Then
+
+\[
+ D₀^4D^2g₀^2g₁=e^{4W}\le X^{.284},\qquad
+ S=\pm 2^i p^j\frac{D₀^2g₀}{Dg₁},\quad i,j\in\{0,1\}.          \tag{22}
+\]
+
+To verify the second formula use `S=−km/(x+k)` and
+
+`ord_l(x+k)=b₊+b₋−2b₀+j_l(R')+j_l(P)−(j_l(R'+P)+j_l(R'−P))/2`
+
+for the point `R'` being tested, from (5). The correction after the b terms is 0 off `kN`, is 0 or `ord_l N` at `l∣N` in classes 0,1 respectively, and is `0,2e_l,e_l,2e_l` at `l∣k`. The estimate `|S|≪(m/k)^{1/3} exp(2f)≤X^{.142+o(1)}` and `Dg₁≤X^{.284}` force `j=0`.
+
+Modulo `k/(g₀g₁)` we have `S≡−2p` by the class-2 congruence. Therefore
+
+\[
+   2p B_0+C_0=H_0 k,\qquad B_0=Dg₀g₁²,\qquad C_0=\pm 2^i D₀²g₀²g₁.
+\]
+
+There are `≤X^{.284+o(1)}` choices of the four factors by (22) and the divisor bound. Moreover `B₀≤X^{.568}`, `|C₀|≤2X^{.284}` and `0<H₀≤X^{.568+o(1)}`. For `H₀=2B₀` this implies `|r−s|≪X^{.142}`, only `O(X^{.642})` pairs in total. Otherwise
+
+\[
+    (2B_0r-H_0 s)^2-(H_0^2-4B_0^2)s^2=2B_0(H_0-C_0)
+\]
+
+has `X^{o(1)}` admissible pairs per choice. For zero right side the primitive ratio is fixed up to two choices; for square discriminant and nonzero right side use divisors. Otherwise factor as a norm in the maximal quadratic order. There are `X^{o(1)}` ideal divisors of the rational right side. Generators of a given ideal have polynomially bounded conjugates with polynomial reciprocal bounds, hence differ by `O(log X)` possible units by the absolute lower bound on real quadratic regulators and bounded torsion. This argument is uniform in the discriminant. The total additional count `≤X^{.852+o(1)}` proves (21). ∎
+
+## 12. Positive pinning: convert a relative estimate to the exact word
+
+For `m=2p` define `Y_k=(m/k)^{1/3}`. Choose a sufficiently small fixed `δ>0`, and take the **broad menu**
+
+\[
+ \begin{split}
+ &m^{.256}\le k\le m,\quad k\text{ odd},\quad 0<t\le δY_k,\quad4\mid t,\\
+ &1.5Y_k\le s_0\le2Y_k,\quad k\mid m+s_0,\qquad d_0=s_0-t\text{ positive squarefree}.
+ \end{split}                                                       \tag{23}
+\]
+
+No hypothesis of a root, a factor pair, or even `d₀∣(m+s₀)/k` is used. Here `s₀` is integral and unique if it exists. In particular k is **not** preassigned as a factor of a known word. One may impose additional restrictions such as `16k∣m+s₀`. For sufficiently small fixed δ, §§4–5 and (19) have uniform `h=A/2+O(1)`, `f≥0` throughout this menu.
+
+**Theorem F (PROVED).** For all sufficiently large m each of the following suffices on any fibre (23):
+
+1. `μ⁺≤1.002 A`;
+2. `μ⁺≤1.01 A` if all prime factors of k are `≥m^.016`;
+3. `μ⁺≤1.10 A` if `k≥m^.9`.
+
+Under any of them (3) holds with `2(u+v)=s₀`, `2w=d₀`. The same implications hold with μ in place of `μ⁺`. In each case any witnessing projection, after rounding, costs just `A+O(1)`. The broad menu is not vacuous even for genuine hits: §8 gives, at density one in `1 mod 8`, arbitrarily many such k in the third range with **μ** of this size (the prime variable there is w, so `d₀=2w` is squarefree; `s₀/Y_k` is close to `4^{1/3}`).
+
+*Proof.* Take a rounded point with cost at most `(1+c)A`. Let `λ=L/A`. As in §11,
+
+\[
+ 0\le\lambda\le c+1/8+o(1),\qquad \lambda\le c+2\lambda²+o(1).
+\]
+
+For `c=.002,.01,.10` respectively this gives `λ≤.0021,.0103,.139` for large m. Put `s'=a+b`. By (4), (7) and the §6 denominator argument, which still applies after charging J,
+
+\[
+ |s'|\ll Y_k e^{2f},\qquad \operatorname{den}(s')\le e^{4W}.
+\]
+
+On the class-2 part of k we have `s'≡−m≡s₀`; the product of those powers is `≥k exp(−4W)`. If `s'≠s₀` the nonzero cross-multiplied difference gives
+
+\[
+             \log(k/Y_k)\le 8W+2f+O(1)\le8L+O(1).               \tag{24}
+\]
+
+For `θ=log k/log m`, the ratio `log(k/Y_k)/A=(4θ−1)/(1+θ/2)` is increasing and exceeds `8·.0021` from `.256` on and `8·.139` from `.9` on. In case 2, if `θ≥.28` use the same test with `8·.0103`. Otherwise `L≤.0103(.38)log m<.004 log m`, so **all** primes of k are on class 2 by the surcharge. Now `den(s')≤exp(2W)` by §6 (no bad k part) and the left side in (24) is `≤2W+2f+O(1)=2L+O(1)<.008 log m` for large m. This contradicts `θ≥.256`.
+
+Thus `s'=s₀`. Write `M₀=(m+s₀)/k`. The product `ab=M₀/d₀` has squarefree denominator. But a rational pair of integral sum has product with a **square** denominator: in lowest terms one endpoint `a=A₁/B₁` forces the other to have denominator `B₁`, and the numerator of the product is prime to `B₁`. Hence `a,b` are integral. Both are positive by their sum and product. Apply §2. Moreover x and both shifted x-coordinates are integral and `x≡0 mod k²`. At every prime of k this is class 2: it is not class 0, and class ±1 would have `ord_l(x+k)≥2e_l+n_l` by (5), not `e_l`. Thus `W=0`. Since `d₀≍Y_k`, (4) gives `|z+e|=N/(m(d₀/Y_k))≍1` and bounded z. This proves the last cost assertion. ∎
+
+**Interpretation.** A fixed-factor improvement is possible because k already determines a rational sum of the right height. The output still has to use the exact divisor. In fact the *unconditional* elementary postfilter on (23) is
+
+\[
+      d_0\mid M_0,\qquad s_0^2-4M_0/d_0\text{ a nonnegative integer square}.
+                                                                    \tag{25}
+\]
+
+If these hold, integral roots follow by parity, giving a word. We did not prove that the local subgroup test must accept every such word.
+
+## 13. Many prepared fibres at every p — and an actual falsifier for this thin block
+
+**Theorem G (PROVED rel. van der Corput derivative estimates, Erdős–Turán and the dimension-one lower linear sieve).** For every sufficiently large `m=2p`, p odd prime, put `X=m^.256, Y=m^.248, T=m^.243`. There are `≫Y/log m` squarefree k in `[X,1.01X]`, all of whose prime factors exceed `m^.016`, with `16k∣m+s₀` for some `1.8Y<s₀<1.92Y`. For **each** there are `≫T` positive multiples t of 4 up to T such that `d₀=s₀−t` and `N=m+t` are squarefree and `(k,N)=1`. All satisfy (23) and admit the `1.01` test of Theorem F. The preparation does not assume a known word; it also works for any large odd n in place of p. It does **not** assert even the first condition of (25).
+
+*Proof, k.* Require the fractional part of `m/(16k)` in
+
+\[
+             (1-1.9Y/(16X),\ 1-1.8Y/(16X)).
+\]
+
+Taking the ceiling produces the desired s₀. Let the interval length be ι. For `q≤D=m^.035`, the count on `q∣k` is `.01Xι/q` plus an error. For clarity we check the total level error. Apply Erdős–Turán with `H=⌊m^.01⌋` on the index `k/q`, length `≍X/q`. At frequency j the fourth derivative has size `λ≍ j m q⁴/X⁵≍ j q⁴ m^{−.28}`. The standard fourth-derivative bound on an interval of length V is `≪ V λ^{1/14}+ V^{3/4} λ^{−1/14}` here. It follows by two van der Corput differences from the second-derivative bound `V√λ+1/√λ`: the third-derivative step with differencing length `λ^{−1/3}` gives `Vλ^{1/6}+V^{1/2}λ^{−1/6}`; in the fourth step use `λ^{−1/7}`. Derivatives have one sign and comparable sizes, and these differencing lengths fit (at the inner step use the corresponding differenced derivative). Summing the ET errors in q gives, up to logarithms,
+
+\[
+ X/H + X m^{-.27/14}D^{2/7}+X^{3/4}m^{.28/14}
+             \ll m^{.24672} .                                    \tag{26}
+\]
+
+Indeed the first derivative-bound term sums `q^{−5/7}`, the second `q^{−3/4−4/14}`. Thus the summed errors are `o(Y/log m)`. Use the lower linear sieve with local densities `1/q` on squarefree moduli and sifting limit `m^.016`, so `log D/log z=.035/.016>2`. The standard dimension-one product hypothesis is Mertens' theorem, and the level D leaves fixed power slack in (26). This gives `≫ Y/log m` survivors. Removing all k divisible by a square of a larger prime costs `O(X m^{−.016}+√X)`, as required.
+
+*Proof, t.* The even numbers N and d₀ have exact two-part 2. Deleting odd square divisors `l²`, `l≤m^.24`, from these two values costs at most
+
+`(T/4)·2∑_{l≥3}1/l² + O(m^.24)`
+
+possibilities (even summing over all integers `l≥3`, the factor is `<1`). Deleting `l∣N` for `l∣k` costs `O(Tm^{−.016}+1)` because k has boundedly many prime factors. There is no larger square threat to d₀.
+
+Here are details on large `l²∣N` so no short-interval squarefree theorem is needed. Above `m^.40`, counting the cofactor `≤2m^.20` suffices: for each cofactor consecutive squares have spacing larger than T. In a dyad `l≍V=m^a`, `.24≤a≤.40`, require `‖m/l²‖≤T/V²` up to a constant. Use the nonnegative Fejér kernel of length `H≍V/m^.24`; it is `≫H` throughout this arc since `HT/V²=o(1)`. The count is bounded by `O(V/H)` plus `O(1/H)` times the sum of absolute exponential sums through H. For `a≤.28` use the third-derivative bound with `λ≍jm/V⁵`, getting
+
+`≪ V/H + V(Hm/V⁵)^{1/6} + V^{1/2}(Hm/V⁵)^{−1/6} ≪ m^.24`.
+
+For `.28≤a≤.40` use the second derivative with `λ≍jm/V⁴`, getting
+
+`≪ V/H + V(Hm/V⁴)^{1/2} + (Hm/V⁴)^{−1/2} ≪ m^.24`.
+
+Each large l costs at most one t; summing the dyads gives `o(T)`. This proves G. ∎
+
+**Comparison loss (PROVED).** Even if a direction were found for every eligible value of d₀ after the first postfilter, each k permits `m^{o(1)}` t's from this block rather than `≫T`. More importantly, in an input dyad `P<p≤2P` at most `O(P^.995)` integers can have **any** word in G's block. Indeed (3) and its s₀ require `k≪P^.256`, `u,v≪P^.248`, `t≪P^.243`, and these four labels determine p. This rules out a universal rank-two or other forcing hypothesis **on G's block**, independently of all analytic assumptions. It is not a bound for the broad menu (23), which passes the density screen by §8. One must allow the full range of scales, rather than inferring that many preselected fibres give even one good plane.
+
+## 14. Rank two: a finite independent test, no prior point or Sha order needed
+
+**Normalization audit.** The TeX of `paper5.tex:12873–12919` says explicitly that the strict index cancels the `(2m)^r` factor of the pushed-out Bloch extension. Under the principal polarization the Poincaré line pulls back to the addition pullback of `[0]` minus the two coordinate pullbacks. The height of `[0]` is `H/2`, giving exactly `B(P,Q)=(H(P+Q)−H(P)−H(Q))/2`, not half B. Lines 13909–13926 give precisely the `4^{−j} h_x(2^j R)` limit, **all** real components, and the **square** of the sublattice index. Thus the manuscript's strong-BSD convention is the one in (11); equivalently a regulator using the half-height pairing instead would have to be multiplied by `2^{r_E}`. A rational change to a minimal equation changes `h_x` by a bounded amount at fixed curve, disappearing in the limit. The real period and Tamagawa factors still use the minimal equation; the following component quotient uses (1). This checks the manuscript, not the Lean comparator.
+
+**Local index and descent (PROVED rel. Kummer theory, with eventual exactness conditional on finite Sha).** Work with Γ, not `Γ⁺`. Use the finite product
+
+\[
+   G=\prod_l E(\mathbb Q_l)/(E_0(l)+\mathbb ZP),\qquad e_G=\exp G,
+   \qquad C_E=\prod_l c_l .
+\]
+
+Only bad primes of (1) enter G. If (1) is minimal then
+
+\[
+             |G|=C_E/(2^{\omega(N)}4^{\omega(k)})
+\]
+
+when `(N,k)=1`, by the actual component orders in §3. Even without minimality or coprimality the kernel of localization is exactly Γ. Thus its image has order `IT`, with I,T as in §6, since Γ is torsion-free in the regime here.
+
+For **any** multiple b of `e_G`, project the finite `Sel_b(E)` by localization and inverse local Kummer into G. Write `g_b` for the order of this image. For rank two put
+
+\[
+        S_b=\frac{|\operatorname{Sel}_b(E)|}{b^2 |E(\mathbb Q)[b]|}.
+\]
+
+Then `g_b≥IT` and `S_b=|Sha[b]|`. If Sha is finite, **both are simultaneously exact** (`g_b=IT`, `S_b=#Sha`) whenever `b/e_G` is a multiple of the exponent of Sha. Indeed the map `Sel_b→Sel_{e_G}` induced by `[b/e_G]` kills the image in Sha at those levels; on point quotients it is ordinary reduction. The local point images in G agree through this reduction. This avoids inferring surjectivity of global points from finiteness of Sha at just one fixed descent level.
+
+**Analytic finite test (CONDITIONAL on the unrefereed 387 leading-coefficient formula and rank/RH inputs as used in `paper5.tex:14565–14655`; no assertion about independent Lean verification).** Denote the conductor by `N_E`. For fixed integer `a≥1` set
+
+\[
+ F(z)=\left(\frac{\sqrt{N_E}}{2π}\right)^z\Gamma_{\rm Euler}(1+z)L(E,1+z),\qquad
+ \log F(a\sqrt{1-u})=\sum_{j\ge0} b_j u^j.
+\]
+
+Use a positive root number and an index n with `−2n b_n<4`. The old point and rank equality give positive rank, the sign makes it even, and the noncentral zeros give `−2n b_n≥r_E`, so this certifies **rank two without exhibiting a second point**. With `v_j=−j b_j−1`, put
+
+\[
+      U_n=\exp\{b_0-2\log a-\sum_{j=1}^n v_j/j\}.
+\]
+
+The squared-variable expansion in the cited proof has `v_j=∑_{γ>0}(a²/(a²+γ²))^j` over noncentral ordinates. Thus `U_n` decreases to `L''(E,1)/2`, and in rank two the rank cutoff succeeds eventually. Each fixed truncation can be enclosed using finitely many local counts as there; upper/lower bounds with strict slack suffice. No uniform cutoff in m is asserted. In particular closure of the finite tests would not follow just from a fixed order of the moment method.
+
+A sufficient hypothesis involving only these data on (23) is
+
+\[
+             \frac{g_b² U_n}{S_b\,\Omega_E C_E\,h A}<1+c,            \tag{27}
+\]
+
+for some b,n as above, with c equal to `.002`, `.01` or `.10` in the respective ranges of Theorem F. The old height h is independently computable; the `b_j` are Taylor coefficients, unrelated to the descent level b. There is no unknown second-point coordinate or assumed word in the inequality. In fact for a fixed rank-two fibre the **infimum** of the left sides over the allowable finite choices equals `μ/A` by (11) and the two limits. This is the least loss within this particular comparison, not a purported weakest hypothesis among all possible ones.
+
+**Exact residual question (Assessment).** Does some fibre of the **broad** menu at every sufficiently large hard prime admit positive sign, a passing rank bound and (27)? Neither the main formula nor the count recovery gives this lower tail. One can avoid Selmer computations by setting `g_b=|G|`, `S_b=1` as upper and lower surrogates, but that can cost the entire square of the missed localization index times Sha. In fact, if this coarser test passes for large m, necessarily `|G|=IT` and `#Sha=1`: otherwise the left side is at least twice the true normalized minimum, and the latter is `≥1−o(1)` by (19). Consequently expecting the coarse test to be interchangeable with (27) would itself impose strong extra arithmetic assertions. The progress here is that relative precision can suffice, and a real second point can be produced uniformly on a different specialization, not that those two facts yet meet at a fibre.
+
+### 14.1. How much does recovery lose at large conductor?
+
+**A simpler sufficient test.** Elliptic RH and the moment method are not needed in principle. Under rank equality and strong BSD, on a positive-sign fibre of (23) it suffices to have
+
+\[
+        0<\tfrac12 L''(E,1)<(1+c)S_b\Omega_E C_E h A/g_b^2           \tag{28}
+\]
+
+for some b as above. Indeed the old point gives vanishing, the sign makes the order even, and nonzero second derivative forces order exactly two. This justifies the rank used in `S_b`. At any fixed curve strict inequalities can instead be certified to finite precision by the modular L-function integral split at the Fricke symmetry point and exponential tails (differentiate twice; the coefficient bound `|a_n|≤n` in `paper5.tex:14173–14188` suffices). No assumption on noncentral zeros is needed for this version. The equivalence with eventual finite success is only for the corresponding **strict** normalized inequality in rank two; the test does not handle higher-rank hits.
+
+**Moment resolution barrier (PROVED rel. the classical explicit formula, modularity, Hasse and elliptic RH; applies only to the 387 squared-variable rank test).** In a family of rank-two curves with conductor `N_E→∞`, the cutoff `−2n b_n<4` requires
+
+\[
+                     n\gg a²(\log\log N_E)^3 .                      \tag{29}
+\]
+
+In particular, following the *specific absolute tail prescription* at `paper5.tex:14638–14647` requires a prime-power cutoff X with `log X ≫ (log log N_E)³`. This is not a complexity lower bound for all ways of testing the rank. On G's prepared squarefree weights, `N_E≥k≥m^.256` because each `l∣k` has discriminant order 7 (minimal and bad).
+
+*Proof.* Let `L=log log N_E` and `F(y)=(sin(Ly/2)/(Ly/2))²`. The standard explicit formula with the real zero ordinates γ (including the central multiplicity) gives
+
+\[
+ \sum_γ F(γ-u)=\frac{\log N_E}{L}
+       + O\left(\frac{\log(2+|u|)}{L}+ e^{L/2}\right).
+\]
+
+Indeed the Fourier transform with phase `exp(−iyξ)` is the triangle of height `2π/L` supported on `|ξ|≤L`, up to the translating phase, or use the even part. The archimedean logarithmic derivative is `O(log(2+|y|))`, integrable against the translated test with the stated bound. Prime powers contribute at most a constant times `L⁻¹∑_{q≤exp L} (log q)/√q` by Hasse, even summing over all integers. Compare `../z116/REMDESC.md` §8 item 1; here use both upper and lower bounds. The kernel majorizes a positive constant on `|y|≤1/L`, so the formula at shifted centers bounds the number per such interval. Summing these bounds with weights `O(j⁻²)` on the jth interval either side of zero, the tail beyond `C/L` in the formula at zero costs `O((log N_E)/(CL))+o((log N_E)/L)` for large fixed C. Thus `≫(log N_E)/L` **positive** ordinates lie within `C/L`, since the central multiplicity is just two. Consequently
+
+\[
+ v_n\gg (\log N_E)L^{-1}\exp\{-C² n/(a²L²)\}.
+\]
+
+The rank test needs `v_n<1`, giving (29). The quoted tail bound imposes `(a+1/2)log X≥n`. ∎
+
+**Final scope / falsifiers.** F1 still excludes (23) on odd squares even though the same preparation works there. F2 still uses only odd C. F3–F4 are not relaxed to signed or composite hits. The Gaussian supply at §11, including on the hard prime classes, is an independent rational point, **not** an integral word. The analytic question left is a one-prime minimum of (28) on (23) or a comparable small-plane supply. In particular no positive proportion of successes in the thin prepared family can be assumed as a substitute.
