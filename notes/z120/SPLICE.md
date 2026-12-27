@@ -2,9 +2,9 @@
 
 ## 0. Result
 
-Result: At every sufficiently large prime `p≡1 (4)` one can supply `≫p^(8/11)` prefix-free returns at one odd `p^ξ ≪ r ≪ p^(1/11)` (`ξ=1/100000`) with **no lower odd based winding and no unbased winding one** even allowing arbitrary reuse of all supplied B-edge labels on either tape, including reversal, and all A edges; `18/23,1/23` in place of `8/11,1/11` relative also to FLOW/UNWIND.
-Label: PROVED (rel. `EISEN` §§5–6,8,10–12, `MINWIND` §§6,8 and `WINDSEMI` §19 and their inputs including congruence expansion and the finite pressure check; §7.1 and the improved clauses in §§1,8,10,11 rel. also to the concurrent `FLOW` §§2–8,13, pin `5c803b534`; ineffective); EVIDENCE (finite tests).
-Scope: A supplied-family obstruction at the z116 scale, **not** absence in the whole graph. Both versions in §1 allow arbitrary retiming, any number of cuts and new products. §2 gives a positive mixed-arm decoder, §9 a genuine two-jump example at 409. §10 gives a sharp exterior exponent even under logarithmic exclusion (no priority claim). In the undeleted graph §11 simultaneously supplies every two-run prescription through `q≤p^(24/209)` at one odd `R≤p^(1/11)` relative to FLOW/UNWIND. No forcing of the paying conditions, ES, eventual ES or universal Type II claim.
+Result: At each large prime `p≡1 (4)` and fixed `v≥1` there are `≍_v √p log²p` negative low-cost initial arms; two independently short arms meeting by (11) force a synchronized winding-one splice, but large same-winding supplies can be closed against all lower odd splices (§§1,12–13).
+Label: PROVED (rel. `EISEN` §§5–6,8,10–12, `MINWIND` §§6,8 and `WINDSEMI` §19 and their inputs including congruence expansion and the finite pressure check; §7.1 and the improved clauses in §§1,8,10,11 rel. also to the concurrent `FLOW` §§2–8,13, pin `5c803b534`; ineffective). §§12–14 use only `EISEN` §§5–6,8,10 and elementary geometry, plus Burgess for the sign split in (14), and Brun–Titchmarsh, Bombieri–Vinogradov and the fixed-AP PNT for the separate mean in §13.2. EVIDENCE (finite tests).
+Scope: **No pointwise forcing of the match itself**, ES, eventual ES or universal Type II claim. The first pass proves impossibility in some projected supports at the full supply scale even with arbitrary retiming, plus the mixed decoder (§2), a genuine two-jump example (§9), sharp exterior exponent (§10) and simultaneous prefix supply (§11). The second pass proves the independent arm and splice results in the undeleted graph; at v=1 the overlap is exactly ★ and can vanish, not a random intersection (§§13,15). No priority claim.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -16,7 +16,7 @@ STATUS delta: none
 | F1 odd squares | The χ cover must be connected (odd turns); it is not at odd squares. The positive test would give actual Type II, not just genus. |
 | F2 8/131, 8/241 | 131 outside the theorem; at 241 the decoder uses 4 from two steps of size 2, not the extra even multiplier for 8. |
 | F3 4545 | Odd turns do not pay there. No prime comparisons or two-lift geometry asserted at this composite. |
-| F4 restricted | All Type II words allowed including the non-★ lines. The blocked set counts **even unbased** one-turn shapes. |
+| F4 restricted | All Type II words allowed including the non-★ lines. The blocked set counts **even unbased** one-turn shapes. At v=1 all 14 ★ prime controls miss despite individual negative short arms; other v hit (§15). |
 
 ## 1. Operations, relative turns and theorem
 
@@ -350,7 +350,7 @@ Apply this to the greedy list with H₊ equal to its maximum cost. Concatenate a
 
 ## 11. Positive consequence in the **undeleted** arithmetic graph
 
-The inverse contact in §2 is **the only requirement**, even with the two source returns chosen from a single common high winding in advance of the contact, at the following scales. Here we do not use the bad arm set of §§4–6.
+The inverse contact in §2 is **the only requirement**, even with the two source returns chosen from a single common high winding in advance of the contact, at the following scales. Here we do not use the bad arm set of §§4–6. This is a separate statement from the two-ended low-cost arm test in §§12–13: there is no assertion that the low opposite cost survives all the way to the end of one of these high words.
 
 **Theorem (rel. §7 inputs; improved clauses rel. FLOW/UNWIND as in §7.1).** Consider **all** even-run positive words W starting A and ending B with denominator `q=|W₂₂|≤p^κ`, and write l for the maximal run count requested. There is a common odd degree R where one can prescribe any such W as a prefix ending with a **complete** run of either normalized tape, and independently any such word at the reversed end of either tape. The initial (respectively final) *factor* realizing this prescription can be taken to have no proper nonempty based prefix (respectively suffix), to have more than one turn and to continue beyond W by arbitrarily many further switches as p increases. For all sufficiently large primes `p≡1 (4)`:
 
@@ -366,3 +366,171 @@ Use §7 (or §7.1) with these arms. For `σ≤9/11` the same §7 proof works ver
 Apply the common-cost construction of §10 **once to the whole list**. Concatenating the chosen padded initial word, a fixed padded word and a reversed padded word gives R and both independent prescriptions. For a given prescription and tape choice, distinct first factors from the construction cannot become identical upon padding: on the tape where interior visits to the projected base label were forbidden, neither factor can be a proper prefix of the other. Finally the arithmetic of the exponents is `(1−2/209)·19/23=9/11` and `(1−48/209)·19/23=7/11`, with strict room from δ. For the smaller cutoff `l≤q` by the all-2 recurrence, and for the larger use `l=2`. This proves the bounds.
 
 **What is still missing.** The strong and weak supplies differ arithmetically, not just by counts. Even the full exterior exponent and an entire square of cross-choices in §10 do not ensure the inverse pair. Conversely in §11 no accidental agreement of the middle paths is needed once the inverse pair is known. At the terminal depth the missing condition is still the exact residue `q|p+4sw` with `s,w|(q+1)/4`. A concrete next experiment in the full graph is to use (10) as a **forced insertion** on the first newly introduced B slit: enumerate the compelled opposite prefix before looking for a second jump, and track its signed relative turn by (1). The two-jump example shows why testing each discrepancy for an even drop separately loses information. To force a drop this way one must use positions not covered by the avoidance construction, or a mechanism that restores new labels; no such forcing at arbitrary p has been proved.
+
+## 12. Second pass: interlacing gives a synchronized splice from just one tape
+
+This section and §§13–15 follow the first pin `38feebd64`. Keep the normalized letters of §1. The following is an undeleted-graph result, independent of all expansion and pressure inputs. Unlike (10) it has **no denominator cutoff**. There is a significant distinction between reaching an edge and reaching a specified turn *past* that edge.
+
+**Local obstruction to chaining (10).** If (10) was used first and we keep even just `A^u B` of P, no number of further jumps can give winding one unless the (10) splice already has winding one. Indeed every such output has the same compulsory Z through a complete B-run on Q by §6.1 (the proof only uses `2u>√p`, not the relative size of a possibly new s). At winding one this forces Z to have two runs and fixes the entire fraction `x=n/D₀`. Then `θ=2u−px=c/D₀` fixes the tail of P by uniqueness of the even negative expansion. Thus it is exactly the (10) output. A second jump must be tested *before* fixing such a short lift, or change the initial run. We now allow the two cuts on opposite approaches to a B-run to be independently specified.
+
+For `1≤u≤(p−1)/2`, `1≤v<p`, an **arm** is any directed path from O whose first tape through its last edge spells
+
+    A^u B^v A,
+
+where that last edge is the displayed single A. Put `m(u,v)` equal to the smallest possible number of switches of the normalized second tape **through this edge**, infinity for no arm. Initial A has no charge. One may continue a chosen arm to a full return, even of either parity, by strong connectivity (`EISEN` §§8,11). The theorem only needs the truncated arms, not any bound on the continuations.
+
+**Interlacing theorem (PROVED rel. `EISEN` §§5–6,8,10).** Let `u,w∈[1,(p−1)/2]` satisfy
+
+    4uvw−u−w ≡ 0 (mod p).                                           (11)
+
+Take **any** two arms for `(u,v),(w,v)` and reverse the second by the §1 symmetry so it is incoming. Their second tapes are independently chosen. For **each prescribed position** of the common block of v B's, one can reinterleave the two arms, preserving both words of each arm, so that they cross at the **same open segment** of that projected f slit. Retimings may depend on the position. We do not claim that the original interleavings agree, or that all positions can be preassigned simultaneously. The same choice works inside full input returns containing these arms, keeping the rest attached.
+
+Thus they splice to a based paired-positive return with first tape `A^u B^v A^w`. It is unique as a pair since the first tape fixes the second. Conversely any such paired return supplies both arms. With finite prices `m₁=m(u,v), m₂=m(w,v)` and k the second-tape switches of the output,
+
+    max(m₁,m₂) ≤ k ≤ m₁+m₂+1,      k=4ν−2.                           (12)
+
+In particular **`m₁,m₂≤2` iff winding one** at (11). Equivalently `m₁+m₂≤4`. Even `m₁+m₂≤8` suffices when `χ_p(4uv−1)=−1`, since this sign fixes odd ν by the diagonal of P and `EISEN` (5). These conditions are on the two *independent* approaches, not a simultaneous-cell oracle.
+
+**Proof.** Work upstairs. Lift the outgoing path from the standard base and the incoming path ending at its translate by `P=A^u B^v A^w`. This is a legitimate deck placement since (11) gives `P∈Θ` (not necessarily `Θ⁺`); no common signed lift is assumed. The second lift is obtained by reflection and reversed traversal, then translation by P. Take the f coordinate changed by `A^(−u)`. In this coordinate:
+
+* The first f itinerary goes from the tile `A^(−u)` to the tile `B^v A`. The initial **dual cell** has 0 in its closure at infinity, since this is true of O and A fixes 0. The final point lies strictly in the half-disk on `(-2v,−2v+1)` by the final A step.
+* The second goes from the tile `A⁻¹` to the tile `B^v A^w`. Its initial point lies strictly in the half-disk on `(−1,0)`. Its final dual cell has `−2v` in its closure.
+
+Indeed the f tiles of the common part run from the standard tile through `B^v`, with the successive B slits the verticals at `−1,−3,…,−(2v−1)`. By a tile named by a matrix we mean its translate of the standard quadrangle. Keep the **one lifted g tessellation** in this coordinate, not a fresh tessellation in each tile. Its quadrangle adjacency tree is a free Cayley tree. Each arm traces an interval of this tree by its g word.
+
+These two tree intervals intersect. If not, some g slit strictly separates the two sets of tiles (take an edge of the joining tree path). It cannot be common: it would separate the two base lifts, whereas every slit in their reduced f itinerary is private, having been traversed on one of the inputs. A private g slit cannot have either 0 or `−2v` as endpoint: these are the two lifts of the f cusp 0 of O, of F-type, whereas private g slits have G-type endpoints (`EISEN` §8). Thus the slit would separate the two *ideal points* strictly. It would also have to separate 0 from an interior point of the half-disk on `(−1,0)` and `−2v` from one of the half-disk on `(-2v,−2v+1)`. Equivalently, on each of those two open intervals we can take an ideal witness on the same side of the separating slit as the corresponding interior point. Otherwise the closed half-plane on the other side would contain the entire half-disk by convexity. These witnesses and `0,−2v` alternate between the two sides around the real circle, impossible for a single separating chord. The use of interior points rules out a boundary-touch exception. This is the interlacing step.
+
+Fix **any** of the v vertical f slits. The set of g tiles whose *interiors* it meets is a connected subtree, by following the open slit (distinct geodesics intersect transversely or not at all). This third subtree meets both arm intervals since the paths actually cross the slit, off crossing vertices. Three pairwise intersecting subtrees of a tree have a common vertex, by the median of three pairwise witnesses. The common g tile therefore contains an open subsegment of this slit, not just an endpoint. Cross at a generic point there. The routes on either side can be taken as generic geodesic segments between the original interior endpoints and the two sides of this crossing. The f and g tree itineraries on each arm remain unchanged: the chosen f transition and g tile lie on their respective reduced paths. In particular every step is directed and none is common. This proves the claimed retiming; it can keep the attachment endpoints in the same dual cells.
+
+Take the first prefix and second suffix at this crossing. Their g costs are bounded above by the costs of their own *truncated* arms, since they are subwords at the outside ends. There can be at most one joining switch. Applying this to minimizers gives the upper bound in (12), even if the minimizing prefixes before a fixed interleaving would not meet. The lower bound follows by reading the two arms on the resulting return, using reversal at the other end. The f cost is two; (1) describes the exact relative turn if full source returns are specified. The congruence in (12) proves all the cost tests, including their converses by the lower bound. ∎
+
+**Relation to two jumps.** The general single-edge test from the proof is: place two occurrences on one and the same lifted f slit by a deck transformation, and check whether the two g **tree intervals** intersect. This alignment is unique when available since the stabilizer of an oriented Farey edge is trivial in the projective group. It is necessary and sufficient for a common open crossing after retiming these occurrences. Indeed any common segment identifies an interior g tile; conversely use the same three-subtree argument. This is not permission to retime two ordered cuts in one input independently: their common g tiles must still be in the right order. The example of §9 checks the order explicitly.
+
+**Why not arbitrary partial B hits?** At 409 the first tapes `(185,207,118)` and `(201,4,18)` do have paired returns. At the 49th B of the first and first B of the second, the projected slit agrees: (11) holds with `u=185,v=52,w=18`. The spliced first word `(185,52,18)` has **no** positive partner. Here the outgoing arm has already passed the target's last B position before making its next A switch. The two half-disk constraints, not just a meeting of the labels, did work in the proof.
+
+## 13. Exact one-sided test and pointwise supply before matching
+
+The price in §12 is an elementary **one-sided interval test**, not the ET divisor test run in advance. Use `C` for the standard quadrangle with ideal vertices `−1,0,1,∞`, and define the open real interval
+
+    I(u,v) = ((2u−1/(2v−1))/p, (2u−1/(2v))/p).                      (13)
+
+**Cusp test (PROVED).** For `h≥0`, `m(u,v)≤h` iff I contains strictly an ideal vertex of `Y C` for some positive word Y starting in A with at most h switches. No end-A condition on Y. In particular for the terminal cost h=2 one tests just the three shapes
+
+    A^i,    A^i B^j,    A^i B^j A^l      (positive i,j,l).
+
+**Proof.** In the normalized second coordinates `τ↦1/(p conjugate(τ))` the final f slit `A^u B^v [0,1]` is the geodesic on I. Indeed the real images are `p⁻¹(2u+1/(x−2v))` at the two ends x. The initial g tile lies outside its far half-disk. An arm crosses in the interior of a g quadrangle, so this convex quadrangle has a vertex strictly inside I (if all vertices were outside, the closed outside half-plane would contain the whole tile). The initial letter of the second tape must be A. Conversely choose a point in the interior of such a tile sufficiently near that ideal vertex to be strictly across the geodesic. A generic geodesic from O to this point has positive second itinerary Y and first itinerary **through the specified f crossing** equal to `A^u B^v A`, by the two trees. Stop immediately across that f slit. Cost is at most h. A common slit cannot be traversed this way since it would require opposite signs, so the argument never accepts a mere touch at a common vertex. ∎
+
+In particular the depth-two test is just the presence in I of one of `1/j, j/(2i j−1), (2k j−1)/(2i(2k j−1)−j)` for positive integers i,j,k, by reading the last ideal vertex as a reciprocal and using the first two maps of §13.1. The integers j need not be even. This is a separate arithmetic event at u with no w supplied.
+
+**Computing m without enumerating words.** Forbid a common final slit, equivalently `p|2u(2v−1)−1` or `p|4uv−1` by the primitive endpoints. Start with `I=(a/b,c/d)⊂(0,1)` and zero charge. Put `k=⌊d/c⌋`.
+
+* If `a/b<1/(k+1)`, stop at the current charge.
+* Otherwise if k is even return infinity. If k is odd add one to the charge and replace each endpoint x by `k+1−1/x`. Repeat (zero left endpoint stops).
+
+Indeed before the first switch the available interior vertices in `(0,1)` are exactly `1/j`, `j≥2`, from A powers. If there is no such vertex in I, it is contained between two consecutive reciprocals. The interval on `(1/(k+1),1/k)` for even k is the forbidden side of an inverse exit after `A^(k/2)`; for odd k it is precisely the shadow of `A^((k+1)/2) B`, with the first B **begun**. Applying `S:x↦−1/x` after undoing the A power gives the displayed increasing coordinate and leaves a positive word beginning A in the new coordinates (`S` preserves the base quadrangle and conjugates B to A). For the even gap, entering this shadow would require a negative letter, and no positive tile has a vertex in its open interior. This proves the recursion, including endpoints via **strict** vertex containment. Equivalently strip the common initial part of the two even negative expansions up to a separator. Positive rational denominators decrease under the nonterminal steps (an endpoint at 1 stays at 1 for k=1, but the other decreases).
+
+### 13.1. Size and sign of the individual arms
+
+For fixed `v≥1` and fixed integer `h≥0`, as p runs through sufficiently large primes `1 mod 4`, one has **at each p**, separately for `ε=±1`,
+
+    #{1≤u≤(p−1)/2 : m(u,v)≤h, χ_p(4uv−1)=ε} ≍_{h,v} √p (log p)^h.     (14)
+
+PROVED rel. the classical Burgess character-sum bound for the sign split; without the sign restriction the bounds are elementary. This counts distinct u, not distinct paths. By subtraction of the upper bound at h−1 the same order holds for **exactly** h switches. The h=2 lower bound for either sign supplies `≫_v√p log²p` different initial two-run choices before testing a partner. There is no averaging over p here.
+
+**Upper.** In `(0,1)` the available vertices with at most h switches have the form
+
+    φ_{i₁}⋯φ_{i_j}(t),     1≤j≤h+1,  i_k≥1,  t∈{0,1,−1,∞},
+
+since `A^i S` acts by `φ_i(x)=1/(2i−x)` and S interchanges A,B by conjugation and permutes the four vertices. A final ∞ just shortens the list. At any length `j≥1`, the number of intervals of length `1/p` needed to cover this set is `O_j(√p (log p)^(j−1))`. Here is the count, since a loss of one logarithm would matter. At depth l of prefixes on argument 0, the denominator `q_l` is between `∏ i_k` and `2^l ∏ i_k` by the continuant recurrence. Starting at the root `q₀=1`, stop before the first next prefix whose denominator exceeds `√p`, or at the end. Completed lists cost `O_j(√p (log p)^(j−1))` points by the usual product bound (sum over the first j−1 factors). For a fixed stopping prefix of depth `l<j`, all tails with next denominator above `√p` lie within `O_j(1/(q_l√p))` of the current convergent. Indeed in the determinant-one formula the next denominator `q′` is replaced by `q′−α q_l` where `|α|≤1`, and `q′/q_l≥(l+2)/(l+1)`. Charge `O_j(√p/q_l)` intervals to this prefix. The sum of `1/q_l` for `q_l≤√p` is at most `(1+log p)^l`, as required. Each covering interval meets only boundedly many of (13) since their spacing is `2/p`.
+
+**Lower.** Use disjoint prefixes of length h in this system (empty when h=0), with `1≤i_j≤p^(1/(16h))` at h positive. Their denominator d is `≤2^h p^(1/16)`; the interiors of the prefix intervals on `[0,1]` are disjoint by separation of the images of the maps. Append one last digit j and use argument 0. For
+
+    H=⌈C_v √p/d⌉,         H≤j≤2H,
+
+the resulting vertex points span an interval of length `≍1/(d² H)`, with consecutive gaps `≪1/(d²H²)`. This follows directly by applying the prefix Möbius map, with derivative `1/(d−d_prev x)²` on the inputs `1/(2j)`. Take `C_v` so large that these gaps are less than half the length `1/(2v(2v−1)p)` of (13). Every interval (13) contained in that span now works. These give a block of `≫_v√p/d` consecutive u per prefix, sacrificing only boundedly many endpoints to stay in the u range. The blocks are disjoint. Summing `1/d` over the indicated h-tuples gives `≫_h(log p)^h` by the upper product bound. No path-count multiplicities enter.
+
+For the signs, `4uv−1=4v(u−(4v)⁻¹)` modulo p, and these blocks have length `≫_{h,v} p^(7/16)`. The classical Burgess estimate with parameter 2, `≪_ε N^(1/2) p^(3/16+ε)` for a length-N interval and nonprincipal character at prime modulus, is `o(N)` there. Thus both signs retain a fixed positive fraction (with at most one zero). This is only sign sorting of an already proved supply.
+
+**Many v at the same prime.** For any fixed `0<β<1/4` the same proof gives a lower bound `≫_{h,β} (√p/v)(log p)^h` separately at **every** `1≤v≤p^β` and for each sign, at depth at most h. Put `η₀=(1/4−β)/2`, use `i_j≤p^(η₀/h)` for positive h, and take `C_v=C v` with a large absolute C. The gaps are still smaller than half the required interval length, and the blocks have length `≫_h√p/(v d)≫_h p^(1/4+η₀)`. Use Burgess with a fixed sufficiently large integer parameter r (`N^(1−1/r) p^((r+1)/(4r²)+ε)` at prime modulus, `1/(4r)<η₀`, then ε small). This gives `≫_{h,β}√p (log p)^(h+1)` distinct ordered **arm choices (u,v)** before matching. It need not give this many distinct u.
+
+### 13.2. Exactly what the inverse overlap counts
+
+Let `S_v(h,−)` be the negative set of (14), viewed in the prime field with no other representatives admitted. Put
+
+    ι_v(u)=u/(4uv−1),      C_v(p)=Σ_u 1_{S_v(2,−)}(u) 1_{S_v(2,−)}(ι_v(u)).   (15)
+
+Omit the pole. This is a fixed involution and the extension by zero outside the chosen half-interval is essential. The following counts are **exact**:
+
+* `C_v(p)` is the number of ordered positive winding-one pairs with first tape `A^u B^v A^w`. The term fixes w exactly, not up to sign; the 3-run partner is unique by the matrix identity. Conversely `2u,2w<p` by §6.1 and reversal (the inequality `2u<p+1` holds on either tape), and `v<p` as below. The sign is negative by the winding. By (12) one can **replace both 2's in (15) by 4's** without changing a single hit. One can even omit the sign at depth 2. In particular a pair meeting at depth 4 in the negative class is already in the shallower sets on both sides. A mere collision of two negative labels at greater expense has no such decoder here.
+* For **v=1**, `v=d m` forces `d=m=1` in §2. Thus **`C₁(p)=R(p)`**, the ordered ★ count, not full Type II. Conversely every ordered ★ tuple with multiplier k works on this branch. The existence of the individual sets in (14) does not prevent **zero** overlap, e.g. on the fourteen control primes. The pole and the sign do not create those misses.
+* Across v there is overcount, exactly as follows. In primitive ordered notation `4Dabc=a+b+pc`, `(a,b)=1`, each tuple contributes once to **each** `v=c j, j|D`. Indeed, as in `WINDSEMI` §11, nonprimitive copies multiply `a,b,c` by g with `g²|D`; then `mk=D/g²`, `(m,k)=1`. Here `v=gc m`, and `j=gm` ranges bijectively through the divisors of D since `g=gcd(j,D/j)`. We have `v≤Dc≤D(a+b)≤2Dab≤p` with strictness since a=b is impossible (it would give a square diagonal residue at winding one). Thus the sum of (15) counts each unordered Type II denominator triple with weight `2τ(D)`, not merely two, and each individual branch counts no more than its two orders. The primitive reduction and uniqueness use primality as in that note, or follow from `4Dab−p>0`, `2Dab≤p`, the ratio of the two p-divisible denominators and the unit denominator `Dab`.
+
+**Scale.** A payment needs an actual unit of overlap (in fact at least two ordered hits by reversal). The sizes alone would suggest a product-over-p benchmark `≍_v log⁴p` at h=2, or `≍_v log⁸p` at h=4. They cannot be treated as independent: the exact counts at both depths are identical, and for **each fixed v** the true dyadic prime mean of `C_v` over `p≡1 (4)` is `≍_v log²X` on `(X,2X]`, as shown next (for v=1 compare the sharper `notes/z84/NONCRT_POINTWISE.md` §8). No mean estimate gives a single hit at fixed p. Thus the relevant lower target here is (15) positive at some v, not cancellation below the much larger naive product benchmark. The arithmetic of the missing match has not disappeared.
+
+**Mean check (PROVED rel. Brun–Titchmarsh, Bombieri–Vinogradov, fixed-progression PNT).** Fix `v=d m` and use the §2 tuples, including nonprimitive ones:
+
+    d p = 4v k a b − a − b.
+
+Hence `k a b ≍_v X`, since `a+b≤2kab`. For the upper bound sum first over the largest of k,a,b. Each choice of the other two, of product `n≪_v X^(2/3)`, puts p in one class modulo `4vn` or `4vn−1` after dividing the modulus by its gcd with d. Only unit classes can contribute at large X, and the largest variable is then fixed by p. Brun–Titchmarsh costs `≪_v X/(φ(4vn−j) log X)` with `j=0,1`, since the division costs a bounded factor. The resulting totient sums with weight `τ(n)` are `O_v(log²X)`. For j=0 use `φ(ab)≥φ(a)φ(b)` and the reciprocal totient sum. For j=1 expand `(4vn−1)/φ(4vn−1)` as `Σ_{r|4vn−1} μ²(r)/φ(r)`. On `N≤n<2N`, `4vn≡1 mod r`, summing `τ(n)/n` costs `O(log(2N)/r+1/√N)` by taking a smaller divisor `≤√(2N)` (a unit mod r) and counting the complementary divisor in one progression. Sum the dyadic ranges starting at `N≫_v r`, then use convergence of `Σ 1/(√r φ(r))`. This gives the upper total `O_v(X log X)`.
+
+For the lower bound take `d=v,m=1`, `a,b≤Y=X^(1/6)`, coprime, `a≡1, b≡3v−1 (mod 4v)`. Then `e=(a+b)/v≡3 (4)` and `(e,4ab)=1`. Every prime `p≡−e (mod 4ab)` in the interval gives the required tuple via `k=(p+e)/(4ab)`. Their main terms sum to `≫_v X log X`: `Σ 1/(ab)≫_v log²Y` on these pairs by Möbius inversion of coprimality (leading coefficient `(4v)^−2 ∏_{l prime, l∤4v}(1−l^−2)>0`, by the harmonic sum in a fixed residue class). For the errors write E(q) for the maximum absolute prime-count progression error over unit classes. Bombieri–Vinogradov gives `Σ E(q)≪_A X/log^A X` through `4Y²`, and trivially `E(q)≪X/q` there. The weight is at most `τ(q)`; use Cauchy with `Σ τ(q)² E(q)≪X log⁴X` from `τ²≤τ₄`. This makes the total error negligible. Different ordered tuples here count different terms by the primitive branch discussion. Divide by the fixed-AP prime count.
+
+## 14. Two interlaced jumps are orderable, but at one turn there is a shortcut
+
+Stay in the translated f chart of §12 and use the real coordinate `y=−Re τ` on its boundary, writing `D(l,r)` for the half-disk on `l<y<r`. All placements below are **lifts in this one chart**, not merely individually compatible signs. Consider a putative output `P=A^u B^v A^w` with (11), and integers
+
+    0<a<i≤k<b<v.
+
+Use these truncated directed pieces:
+
+* L: outgoing from O through the A after `A^u B^i`; its endpoint is in `D(2i−1,2i)`.
+* R: incoming to the P lift of O beginning with `A B^(v−k) A^w`; its start is in `D(2k,2k+1)`.
+* M: from the f tile `B^a A⁻¹` into `B^a`, on through `B^b`, then into `B^b A`. Its two ends are in `D(2a,2a+1)` and `D(2b−1,2b)`.
+
+**Ordered cut lemma (PROVED).** For *any* choices of positions `a<j≤i`, `k<l≤b` in the output B-run, one may retime to jump L→M at j and M→R at l, in that order on both tapes. This gives a paired-positive return, not necessarily of winding one.
+
+First the g tree intervals for L,M intersect: their endpoints alternate in boundary order in the sense used in §12, with L starting at the ideal witness 0 and the other endpoints witnessed in the three ordered open half-disks. Indeed a separating slit would need to separate ideal points of alternating kinds on the real circle, impossible for a chord. For each interior endpoint one can select such an ideal witness on its interval on the same side of the separating slit: otherwise the open half-disk could not meet that side. The ideal point 0 itself cannot be on a private g slit; a common separator is impossible since both paths cross the same private f slit and any other f slit is disjoint from it. Likewise M,R intersect, using the terminal ideal point `2v`. The Helly argument of §12 allows each jump separately.
+
+For order, parameterize the g tree path of M by its successive tile indices. The sets of its indices meeting f slits j and l are intervals with both minima and maxima nondecreasing from j to l. In fact each admissible index can be realized by retiming M through that open crossing as in §12, and then M must also traverse the other slit, in order. Intersect the respective index intervals with those on L and R, giving two nonempty intervals I and J. If every I-index exceeded every J-index, take the earliest in I and latest in J. Both indices then lie in **both** original M intervals by the endpoint monotonicity. A g tree edge between these indices separates L entirely from R: any extension of L back across that edge would also put an earlier index into I, and similarly for R. Moreover M starts on the R side and ends on the L side. The boundary order is now
+
+    0 (L),   start M (R),   end L (L),   start R (R),   end M (L),   2v (R).
+
+This again contradicts separation. Thus choose ordered indices and realize **both** cuts by the generic geodesic segments of §12, this time including a segment between the two crossings in M. Equal indices are harmless since a tile is convex. This proves the lemma.
+
+**Nonvacuous example.** At 13 take `(u,v,w)=(2,7,5)`, `a=1,i=k=3,b=6`. The outer prices are 2 and 3. In the normalized g chart the f entrance and exit slits of M meet respectively the interiors of the tiles `A² B` and `A² B A B⁴`; both follow in order from the corresponding ideals, or check the endpoints of the slits as in §15. Thus M is available: take a geodesic between the corresponding open crossings and extend slightly at either end. The output has winding 2.
+
+**One-turn shortcut (PROVED).** In fact the disjoint-position configuration above can **never** give winding one. More generally, suppose that between an outgoing arm through `B^i` and an incoming arm beginning just before `B^(v−k)` one uses any chain of complete interior B-runs in this chart, each entered and exited through A as for M. Index them by the intervals `[a_j,b_j]` of the B street they traverse. The first interval is `[0,i]` with `0<i<v`, the last `[k,v]` with `0<k<v`, and consecutive intervals overlap in at least one B letter (`a_{j+1}<b_j`). The interior intervals have `0<a_j<b_j<v`. Here `i,k` are not assumed ordered. If the output has winding one, then
+
+    k < s/e < i,    where Q=A^s B^t A^z,  e=4us−p=(s+z)/v.             (16)
+
+In particular the first and last alone interlace and already splice to the *same* one-turn output. This restriction does not cover the different placements in §9 (cuts inside exterior runs, not a chain of complete B-runs at the ultimate exterior exponents).
+
+**Proof.** Undo the initial `A^s` of Q in the normalized g chart. On the real line the relation from the translated f chart to it is
+
+    y ↦ (2u y−1)/(2s−e y),            y₀=1/(2u),  y₁=(2s+1)/(2u+e),  y∞=2s/e.
+
+These are the preimages of 0,1,∞, with `0<y₀<y₁<y∞<2v`, by (7) of `EISEN`. The open half-disk `D(y₀,y₁)` can be entered but not left on a directed path (g exit A). The disk `D(y₁,y∞)` can be left but not entered (g entrance across the side `[1,∞]`). These assertions concern lifted sides, and remain valid if a side is common and cannot be traversed at all. The initial and final O lifts are outside both disks: their ideal witnesses map respectively to `−1/(2s)` and `−(4uv−1)/(2z)`, strictly negative.
+
+If `2i≤y∞`, the outgoing arm could not end in `D(2i−1,2i)` unless `y₁>2i−1`. Thus the next piece starts *inside* `D(y₀,y₁)` whenever its start index is positive and less than i. It cannot leave, so if it ends at index `b_j` before the terminal piece then `y₁>2b_j−1`. Induction forces the terminal piece to start inside and end outside, impossible. Thus `i>s/e`. Apply the same proof backwards under reflection: `v−k>z/e=v−s/e`. This proves (16). For `k<i` the two outer half-disks are ordered `0, start R, end L, 2v`, so the direct §12 argument applies at any B in the overlap, proving the shortcut. ∎
+
+## 15. Second-pass replay, pin/interface audit and residual target
+
+**Finite checks (EVIDENCE).**
+
+```
+. ~/.bashrc
+ulimit -v 650000
+timeout 80 uv run --offline --no-project python -B scripts/z120_splice_active.py
+```
+
+This uses the rational price algorithm of §13 and, for comparison, direct stripping of the **entire** second tape from `H P H⁻¹`. On all `1≤u≤(p−1)/2`, `1≤v<p` giving a partner in the same half-interval by (11), at 13,17,41,73,97,193,241,409,577 it checks: existence iff both prices are finite, both bounds and congruence in (12), parity, both depth thresholds including the signed one, and equality of the winding-one output list to §9's tuple method. At 409 there are 2,483 positive three-run-first-tape words, just 20 at one, with maximum opposite switch count 814. The script also checks §12's partial-run counterexample and §14's ordered example (the two f sides of M in normalized g coordinates have endpoints `(4t−1)/(13t)` at `t=2,3` and `11,12`; each indicated g tile has vertices strictly inside and strictly outside the corresponding interval).
+
+For **every u** in that range at `v=1` on `data/z58/screens/star_prime_zeros.txt`, all 14 overlap counts are zero even at signed depth 4. At 409 the counts for finite price, price ≤2, negative price ≤2 and negative price ≤4 are respectively 97, 48, 25 and 32; at 8,813,281 they are 382,462, 23,845, 11,873 and 31,846. The script exhibits another v at depth 2 on both sides for each, e.g. 2 and 14 respectively. No extension of the campaign census or cross-lab replication. The script streams the large controls; it never constructs the p-by-p candidate array.
+
+**Interface audit (self-check, not an independent review of the upstream proofs).**
+
+* §11 attaches one prefix at a time; it does not put all words in a single disjoint flow. For each prescription the forward and reflected ranges stay apart: `min(z,1−z)≫1/q` so the margins in f indices are `≫p/q`, even after any bounded shifts. In the compactness limit the error term q in `‖bz‖≫1/(|b|+q)` is negligible compared with `√p`; this would not justify an unqualified cutoff `q=√p`. The f-only base-label exclusion is on the middle, not on either attachment. Costs add at the base for padding. In particular the proof of §11 does not produce a *single* indecomposable synchronized factor: the two prescribed ends are allowed separate factors.
+* `FLOW` pin `5c803b534` §§6–8.5: the loss ledger uses `b=64`, small `ε<(1−σ)/1000` and `A<p^.2`; the bound `E′/T≪p^(σ−3ε)` must be compared to the unpunctured cut weight, never to the remaining number of arcs. These inequalities still hold at every fixed `7/11<σ<1` used in §11, with the exponent loss made smaller than the strict margins in §11. The pressure system in `FLOW` §13 and `UNWIND` pin `004897c7b` §4 has the same alphabet to 2800 and tangent at 1/14. For §7.1 use the **smaller** reported lower sums in FLOW (minimum `1.0026051601`); the discrepancy with UNWIND's finer rounding does not use up the `1.0025` slack. I have not independently recomputed those integer sums. No alternative compact-cut estimate or mask in UNWIND is used. §§12–14 use neither numerical pressure threshold nor either sibling's transport theorem.
+* The direct §12–13 splice criterion concerns **complete** B-runs with the next A actually crossed. It does not say all pairs with the same directed slit work. A price of zero means that the second tape can still be in its initial A-run, not that no opposite letters were needed. The chosen arms may be continued separately at unrelated windings; there is no assertion that a whole high path has price ≤2. The two cheap prices are paid before searching for compatible retimings.
+
+**Remaining gap.** At a single fixed prime (14) supplies short arms, even of each prescribed sign. There is no lower bound for their *correctly paired* overlap in (15) at some v. The inverse coincidence in (10) can force an entire opposite prefix, but after a wrong short lift no later jump keeping the first B repairs it. Likewise the ordered bridges of §14 rule out a particular explanation by many interior cuts: a terminal chain there has a two-source shortcut. A sharper next target would be to use a bridge entering or leaving **inside an exterior A-run**, changing the eventual first or last B label as in §9, and prove a match of the two cheaply reachable sets across different v. Such a proof must control the Möbius image of the explicit interval-event set, not just count its points. No Type I fallback or forced match is claimed.
