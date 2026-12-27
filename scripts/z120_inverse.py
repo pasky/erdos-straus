@@ -1,6 +1,6 @@
 """One-engine arithmetic checks for z120 INVERSE. Standard library only."""
 from cmath import exp
-from math import gcd, isqrt, pi, sqrt
+from math import gcd, isqrt, pi, prod, sqrt
 from pathlib import Path
 
 
@@ -90,6 +90,74 @@ def phase_checks():
             err = max(err, abs(a-b))
     assert err < 1e-10
     print('finite phase checks: max error < 1e-10')
+
+
+def root_checks():
+    # Direct small-modulus checks of (27), including h=0 and the axes.
+    err = 0.0
+    for p in (17, 41, 73):
+        E = [exp(2j*pi*z/p) for z in range(p)]
+        F = [(z*z+z) % 7 - 2 for z in range(p)]
+        G = [(z**3-3*z+2) % 11 - 5 for z in range(p)]
+        fh, gh = [[sum(a*E[(-m*x) % p] for x, a in enumerate(f))/p
+                   for m in range(p)] for f in (F, G)]
+        terms = [(jacobi(x, p), F[x], pow(4*x, -1, p)) for x in range(1, p)]
+        B = [-sqrt(p)*sum(jacobi(n, p)*fh[z*z*pow(n, -1, p) % p]*gh[n]
+                          for n in range(1, p)) for z in range(p)]
+        B[0] -= gh[0]*sum(sign*f for sign, f, _ in terms)
+        for h in range(p):
+            direct = -sum(sign*f*G[h*h*y % p] for sign, f, y in terms)
+            transformed = sum(b*E[h*z % p] for z, b in enumerate(B))
+            if not h:  # Unlike the test in the note, this arbitrary F has F(0) != 0.
+                transformed += sqrt(p)*F[0]*sum(jacobi(n, p)*gh[n] for n in range(1, p))
+            err = max(err, abs(transformed-direct))
+    assert err < 1e-10
+    # Integer test of the lifted root expansions without Fourier evaluation.
+    p = 8813281
+    count = hits = resonant = projected = repeated = 0
+    for t in range(1, 21):
+        for d in range(4*t-1, 1000, 4*t):
+            div = [k for k in range(1, d+1) if d % k == 0]
+            primes = [k for k in div if prime(k)]
+            mu = {k: 0 if any(k % (l*l) == 0 for l in primes)
+                  else (-1)**sum(k % l == 0 for l in primes) for k in div}
+            roots = {z for z in range(d) if (4*t*z*z+p) % d == 0}
+            assert len(roots) == sum(mu[k]**2*jacobi(-p*t, k) for k in div)
+            for h in range(-10, 11):
+                x = (p+d)//4
+                y = h*h*pow(4*x, -1, p) % p
+                de = d*(4*t*y-p)
+                assert (h % d in roots) == (p < 2*de < 6*p)
+                if h % d in roots:
+                    assert de == p+4*t*h*h and jacobi(x, p) == -1
+            total = 0
+            linear = {}
+            for q in div:
+                linear[q] = sum(b*mu[q//b] for b in div if q % b == 0 and (p+4*t) % b == 0)
+                coeff = sum(b*mu[q//b]*prod(1+jacobi(-p*t, l) for l in primes if b % l)
+                            for b in div if q % b == 0 and (p+4*t) % b == 0)
+                assert coeff == sum(sum(b*mu[q//b] for b in div
+                                        if q % b == 0 and (r-1) % b == 0) for r in roots)
+                total += coeff
+                count += 1
+            assert total == sum(linear.values()) == d*(1 in roots)
+            for l in primes:
+                if (p+4*t) % l:
+                    continue
+                if d % (l*l):
+                    # (41) one marked prime at a time; no asymptotic size restriction.
+                    assert l*sum(linear[q] for q in div if q % l == 0) == (l-1)*total
+                    resonant += 1
+                    projected += 1 in roots
+                else:
+                    repeated += 1
+                # The coefficient in (45) also handles prime powers in either input.
+                assert sum((l-1 + (q % (l*l) != 0))*linear[q]
+                           for q in div if q % l == 0) == (l-1)*total
+            hits += 1 in roots
+    assert hits and projected and projected < resonant and repeated
+    print('root transform max error < 1e-10; divisor projections, hits:', count, hits)
+    print('linear resonance projections, positive, extra prime-power tests:', resonant, projected, repeated)
 
 
 def rectangles():
@@ -192,3 +260,4 @@ if __name__ == '__main__':
     run()
     rectangles()
     phase_checks()
+    root_checks()
