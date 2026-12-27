@@ -436,3 +436,58 @@ assert min(L,R)>B
 ```
 
 Thus the derivative sum is uniformly >1. Bounded distortion and blocking as in `WINDSEMI` §19.6 give δ>19/23. Enlarging the fixed digit and run bounds changes only constants in §2 and §10.1; (14) has no dependence of its powers on those bounds. The strict inequalities `(1−δ)/4<1/23`, `δ−1/23>18/23` suffice. The original 1/22 proof is independent of this supplement.
+
+## 14. R2: the exact price of restoration
+
+**Theorem (PROVED rel. `EISEN` §§5,6,8,10; the supply claim additionally rel. §§2–10 above).** There is a version of (16) with the following simultaneous properties at sufficiently large p≡1 (4):
+
+1. Every private slit is still used by a based odd return, and the large supply and growing minimum of §§9.2,10.3 hold. The only restrictions are on **segments**.
+2. **Every** winding-one path in the full graph uses exactly two removed edges, on **distinct** private slits. Thus the least number of whole slits whose restoration pays is two if full II holds and infinite otherwise. The same holds for individual segments. Here restoring a segment or slit includes both signed lifts, but not its symmetry images.
+3. Restoring just **one orbit** under the two symmetries of §9 pays iff `II₁` holds (the ET multiplier D₀=1). This is true both for slit orbits and for segment orbits. Thus even this version of a one-restoration argument fails at 3361 and at the other `II₁` zeros of `STATUS.md` §1F. This does **not** preclude a proof detecting a particular slit **after restoring all of them**, as suggested in §12.
+
+This mechanism concerns based winding one, not arbitrary switches to Type I. It is not the whole-slit deletion (15); here (15) is **not** used, even at p≡1 (12).
+
+### 14.1. The mask and which edges it can hit
+
+Use M from §9.2; in particular `(p+1)/3<M<(p−1)/2`. Cut on the unsigned graph and lift both ways. Remove each switch edge whose tail can be reached from O with pure prefixes `A^i,B^(−j)`, 0≤i,j≤M. Also remove the reflected reverses of these edges. Equivalently the second rule removes switch edges from whose heads one can finish to O with pure suffixes `A^i,B^(−j)` in the same bounds. This is invariant under τ and ρ with their traversal conventions. Require the **actual cell**, not just the two projected tile labels. This removes only edges covered by (16) by the product bound there, and the proof of (17) still works, since the first and reversed last switches are tested on actual pure paths. Thus the supply of §10.3 survives.
+
+In fact all terminal segments of all private slits survive. For a first-rule f-B exit we can work in the lift with f tile A^i and g tile B^(−j) from the starting quadrangles. Here i>0 by the forced first letter. The two f endpoints in g coordinates are `p/(2i),p/(2i−1)`, whereas the g tile has ideal vertices `∞,2j,2j±1`. No equality is possible by primality and 2M+1<p (including i=1). If the segment were terminal, the g tile containing it would have the corresponding endpoint in its closure. Use τ for the other tape and reflection for the second rule. On the unsigned surface the two boundary circles of `EISEN` §8 therefore give surviving directed dual circuits, since all primal ends at a given circle have the same orientation. Each circle meets O (one at cusp 0 and the other at ∞), and together they use both terminal incidences of every private slit. Concatenate a surviving odd return if necessary.
+
+### 14.2. No hidden first switch in the interior
+
+Write the two tapes of a winding-one return, by `EISEN` (7), as
+
+    A^u B^v A^w,      B^(−s) A^(−t) B^(−r),
+    u=k a,   w=k b,   s=m b,   r=m a,    v=d m,    t=d k,
+    e=4us−p=4wr−p=(a+b)/d=u/t+s/v,     (k,m)=1.                    (19)
+
+In particular all four exterior exponents are ≤mkab≤(p+1)/3. The first switch and the last are removed. A priori there could be extra removals by the same rule using *different lifts* of a cell.
+
+Suppose a tail of a switch on this path is reachable by pure prefixes. Attach the original suffix. This is a nonempty directed return; consequently its f tape still needs a B, and g still needs an A⁻¹. So the original prefixes have the form `A^I B^i, B^(−J) A^(−j)` with `0≤i<v,0≤j<t`, and I=u if i>0, J=s if j>0. A lifted overlap has chart matrix
+
+    A^j B^J Δ A^I B^i.
+
+This is independent of the path to the cell, since a simultaneous change of lifts cancels out; the diagonal entries 1 mod 4 fix the sign (`MINWIND` §5). Pure prefixes require the bottom right entry to be 1. Thus
+
+    I i + J j = (4 I J−p)i j.
+
+If just one of i,j is positive this is impossible, and if both are positive it would give `u/j+s/i=e`, contradicting (19) by strict inequality. Thus neither is positive: this is the first switch. Apply reflection to the last. This proves the exact count **for every interleaving**.
+
+The first and last switches are distinct because both tapes switch. If on different tapes, their private slits are automatically distinct. On f the B exits along that middle run are all distinct: v≤m(a+b)≤2mkab<p and the orbit under B of the bottom-row line of A^u has length p (p∤2u). Likewise on g. This proves part 2.
+
+### 14.3. Coincidence up to symmetry
+
+Assume the first switch is on f, using τ if necessary. A B exit with initial exponent u has bottom row (2u,1); its reflected reverse is at (−2u,1−4u) as in §10.2. If the last switch is also on f, its row is (−2w,1−4w). We already excluded the same slit; matching its reflection would require u=w modulo p and hence a=b. In that case `p d=4mk a²d−2a` implies a|d, so e≤2, impossible since e≡3 mod 4.
+
+If the last switch is on g, exchange this edge by τ for comparison; its row is (−2r,1−4r). There are two possibilities:
+
+* r=u implies k=m, hence k=m=1. This is `II₁`.
+* `4ur−u−r≡0 mod p` implies `4mk a−k−m≡0 mod p`. This expression is positive and less than 2p (use 4mkab≤4(p+1)/3); for b≥2 it is even <p. Hence b=1 and e=k+m. Then `a=d(k+m)−1`, so `2u,2r>e` since e≥3.
+
+The last case is a real order test, not just a congruence. In g coordinates the first f-B slit has shadow on the real axis
+
+    [p/(2u),p/(2u−1)],
+
+while the first g-A⁻¹ slit has shadow `[2s−1,2s]`. If `2s<e<2u`, the first interval is strictly inside the second by (19). Both are separated from the starting point high on the imaginary axis. Thus the f slit **cannot** be crossed first: the g slit must already have been crossed to enter its half-disk. Since e odd and s=m here, f first requires k<m. Apply the same argument to the path reversed by ρ and then exchanged by τ: its initial exponents are r and w=k, with 4rw−p=e and 2r>e. It requires m<k, a contradiction. This excludes the apparent second coincidence.
+
+Conversely suppose `II₁` holds. Then (19) supplies a return γ with ΔγΔ⁻¹=γᵀ. The upper half-plane Fricke map W:z↦−1/(pz) satisfies WγW⁻¹=γ⁻¹, and preserves the initial cell upstairs. Thus γW is a nonidentity orientation-preserving involution (γW exchanges the two different based cells). Join an interior point of O upstairs to its γW-image by a geodesic. This joins O to γO and the itineraries are the prescribed positive tapes, by the geodesic argument of `EISEN` §10. The path is exchanged with its reverse by γW, with the two slit systems swapped. Choose the initial point generically, avoiding all vertices except possibly the fixed midpoint. In fact the midpoint cannot lie on a private slit: a half-turn preserves each **unoriented** geodesic through its center, whereas γW exchanges the two slit systems. A slit there would have to be common, which this geodesic cannot cross by positivity. Thus the first and last removed segments are exchanged by Fricke modulo the level group. One segment orbit suffices. ∎
