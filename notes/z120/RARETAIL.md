@@ -1,12 +1,14 @@
 # RARETAIL — a fixed-prime test for the short Hardy exit
 
-## 0. Checkpoint
+## 0. Result
 
-Result: The independent-coordinate Hardy target at score 1/2 has at most `p^{1+o(1)}` cells; even optimal uniform short-frequency matrix estimates used blockwise cannot certify a grid minorant there.  Label: PROVED (elementary below, relative to `notes/z116/WINDSEMI.md` §§5,7,18 for interpretation).
-Scope: Signed grid minorants and the specified rate envelopes only, not graph-only inequalities or a theorem about ES. ES is OPEN.
+Result: At one prime the character-only Hardy score has a sharp long-core cutoff `57/121` sufficient for ES on the hard classes, and a forced lower bound `exp(−O((log²p log log p)^{1/3}))` relative to Dirichlet GRH, **not** the cutoff.  Label: PROVED relative to inputs in §§3–4,6–8; separate §5 CONDITIONAL on (S3).
+Scope: Polynomially rare simultaneous tails unconditionally (§3), subpower cost at small nonresidue (§6), one-sided short-core decoding (§4), and scoped tests of possible transfers (§§2,8). No ES or eventual ES proof. ES is OPEN.
 Review: none
-Triage: BARRIER-SCOPED
-STATUS delta: none
+Triage: RECORD (proposed new relaxation only, repository comparison, cross-review owed); BARRIER-SCOPED (§2); METHOD-CX (§8)
+STATUS delta: none proposed pending review / decision whether to track this relaxation.
+
+**Read §§4 and 6 first.** For `p≡1 (24)` prime define `R*` as the maximum of the W §18 score over negative-character unit labels in `[1,p)` with positive J. This is **not** the (★) count. Theorem B: `R*≥57/121 ⇒ ES(p)`; the exact equality of a second Hardy sum is no longer an additional requirement. Theorem D: at least `≫T/(q log T)` distinct such labels have score `≫log T/T`, where `q≤p^c` is the least nonresidue and `log T=C(log²p log(2q log p))^{1/3}`. Relative to the Dirichlet GRH input in `STATUS.md` §1B this applies at every sufficiently large prime in the class. Theorem A: without a small-nonresidue hypothesis `R*≫_ε p^{−15/16−ε}`; §5 gives a separate conditional improvement without using GRH. Constants are not computed; no external priority claimed. Theorem D does **not** depend on the conjectural input of C, the preprints, or A's bilinear estimate.
 
 `W` denotes `notes/z116/WINDSEMI.md`. Work at one prime p ≡ 1 mod 8. No averaging over p. First screening (`FRONTIER.md` §§2–4, `notes/z119/SWEEP.md` §3):
 
@@ -33,7 +35,7 @@ Requiring the second H loses nothing on the graph by W §7. Hence a graph hit in
 
 Indeed `J_y(p)=−∑_{1≤b<y}(−1)^floor(pb/(2y))`. Expand the sign function on residues mod `4y`, taking values +1 on `[0,2y)` and −1 elsewhere. Its mean is zero, and coefficients on positive or negative frequency h with `1≤|h|≤2y` are `O(1/|h|)` by the geometric series. Summing over b costs `O(Y/r)` with `r=|hp|_{4y}` the least absolute residue, `1≤r≤2y` since `(p,4y)=1`. For fixed positive h and r, each such y divides `hp±r`, of size `O(p²)`. If `hp=r` then h=1 since `r≤2y<2p`, and `4y | hp−r=0` gives no bound. In **this** case sum directly: `O(Y/p)` per y for h=1, hence `O(Y)` total. For all other cases use the elementary divisor bound then sum `O(Y/(hr))` over `1≤h,r≤4Y`, at cost `Y p^{o(1)}`.
 
-By (1), `4y(k+x/p) ≥ p+1/p+j−2y+(y+1)²/(2j)`. The right side is at least `c(p+y²/j)` for an absolute c>0: reserve `y²/(8j)` and bound `j+3y²/(8j)≥√(3/2)y` with `y<p`. Thus `1+|k| ≫ y/j`. For each y the first moment over x bounds the number of partners by `p^{1+o(1)}j/y`; sum dyadically using the lemma. This uses actual arithmetic of J even though inversion has not yet been imposed.
+In fact enlarge T to the grid target `χ(y)=χ(x)=−1, j>0, R≥57/121` of Theorem B. Then `4y(k+x/p) ≥ p+1/p+j−2y+57(y+1)²/(121j)`. The right side is at least `c(p+y²/j)` for an absolute c>0: reserve `y²/(8j)` and use `j+(57/121−1/8)y²/j≥2√(57/121−1/8)y` with `y<p`. Thus `1+|k| ≫ y/j`. For each y the first moment over x bounds the number of partners by `p^{1+o(1)}j/y`; sum dyadically using the lemma. This uses actual arithmetic of J even though inversion has not yet been imposed.
 
 ## 2. A dual obstruction even for sums of low-rank tests
 
@@ -51,7 +53,7 @@ Delete the mass of each forbidden pair from P. Per deleted unit at `(x,y)` add t
 
     |(Q−P)(a b)| ≪_c min(√ρ, ρ√(MN)) ‖a‖₂ ‖b‖₂.
 
-Relative to (2) this is `O_c(√p ρ^{3/4})=o(1)` by taking the geometric mean of the two bounds. So `Qf≤0` implies `Pf≤o(1)·total charge`. For T in §1 the projections lie in the negative Legendre half, by W §5. ∎
+Relative to (2) this is `O_c(√p ρ^{3/4})=o(1)` by taking the geometric mean of the two bounds. So `Qf≤0` implies `Pf≤o(1)·total charge`. For either target in §1 the projections lie in the negative Legendre half, by W §5 or the definition. ∎
 
 **Variation is different.** With fixed `0<θ<1`, one may also allow a product of two bounded functions with variation `≤p^θ` after normalizing each to supremum one, charged the uniform supremum-norm covariance rate for this class. Even the optimal such rate is `≫p^{θ−1}`: take the indicators of `⌊p^θ/3⌋` points and their graph partners, interpolated on the circle. Their covariance is `(1+o(1))⌊p^θ/3⌋/(p−1)`. For T in §1, the change to Q against any such normalized test is `≤4ρ=p^{−1+o(1)}` as an upper bound. This permits mixing these products with the matrix terms (finitely many fixed θ's). Allowing auxiliary residue tests in a uniform class does not decrease its optimal rate. The same argument applies after fixed permutations of the coordinates, e.g. rescaling to `AB≡−1`, if the estimates are taken in those coordinates.
 
@@ -195,3 +197,203 @@ At eleven all positive, the constant deficit in (11) is `12C−6<7` and each end
 Indeed `p≡−11 mod 4y` allows that first column by prepending the required B power; the lift is unique up to a right B power. The congruence is compatible with `p≡1 mod 840` since `(y,210)=1`, and `(11,y)=1`. Take arbitrarily large such primes for each T. These off-peak labels cannot be W §18's `(1,y)` solutions by the equivalence there. This is sharpness for **core selection**, not a negative result on another pair.
 
 **Checks (EVIDENCE for the controls, one engine).** Run `ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z120_raretail.py`. In addition to the proof checks, direct floor sums on all unit labels give `(passes,peaks)` at threshold (9) of `(5,4)` at 241, `(7,5)` at 409, `(11,9)` at 577, `(4,3)` at 193, `(3,3)` at 3361. No negative labels at 9,25,49,121,625; `(0,0)` at 105 and `(2,2)` at 4545 (no prime theorem invoked there). The script uses no arrays larger than `O(n)` at level n in the controls, and `3⁷` interpolation cells at most for the proof.
+
+## 5. Converting a conditional **upper** bound into a single-prime **lower** bound
+
+A stronger route uses a different part of the same inverse graph. It does not need Kloosterman estimates or the preprint limit laws. The key is to apply an upper bound for **all numerators** not at p and not to the putative ES solutions, but at many *smaller auxiliary indices times p*, to rule out cancellation by other Hardy frequencies.
+
+Write (S3) for `F₃^±(n)≪_ε n^ε` for every ε, in the notation of `notes/z108/HU.md` §4 Extension S: the total over all nonzero integral numerators of representations at denominator n by three signed unit fractions without a vanishing subsum. This is **CONDITIONAL** on the rational truncated Vojta input and Hu's unrefereed deduction of his Thm 2.2 (`hexagon:2612.02171v1`), with the internal signed extension there; see `STATUS.md` §1B on verification scope. Only (S3) itself is used here.
+
+**Theorem C (CONDITIONAL on S3; §6 bypasses this in the small-nonresidue regime).** At every sufficiently large prime `p≡1 (8)`:
+
+* For each fixed ε>0 there are at least `p^{c(ε)}` labels x in `[1,p)` with `χ(x)=−1`, `J_x(p)>0` and the score of W §18, **at x**, at least `p^{−1/(4√e)−ε}` (also uses Burgess and Mertens).
+* If the least nonresidue is `p^{o(1)}` (in particular relative to Dirichlet GRH, via the usual least-nonresidue bound, verification scope `STATUS.md` §1B), the exponent can be replaced by **`−ε`**. More precisely this second assertion holds for each fixed ε and `q≤p^{c₀(ε)}`, for a suitable `c₀(ε)>0`, with q the least nonresidue. The count exponent is positive for each fixed ε, not uniform as ε goes to zero.
+
+In both statements `J_y(p)` at the partner y can be required to exceed a positive power of p depending only on ε. These are not assertions of `H_p(x)=−1`, or of the fixed rate in (9). In particular taking smaller ε cannot give ES by this argument. For small q, §6 also gives the power-many conclusion without S3 by taking `T=p^{ε'}` in place of (17) with fixed `ε'<min(ε,1/K₀)` and `q≤p^{c₀(ε)}` for sufficiently small `c₀(ε)`; the bound (22) then saves a fixed power `c₁(ε')³`.
+
+### 5.1. Dilution bound for the unwanted harmonics
+
+In §§5.1–5.4 take `p^a≤Y≤p^{1/5}` for any fixed small `a>0`, `Δ=p^{−γ}` with `0<γ<a/4`. Allow `Y≤y<4Y` (constant enlargement is harmless). Write
+
+    Q=4y,          m=−p mod Q in [1,Q),        Δ≤m/Q≤2Δ.              (12)
+
+Since `m≡3 (4)`, on this panel
+
+    ∑_y |J_y(p)−y/m| ≪ Y Δ p^{o(1)}.                                 (13)
+
+All subpower notation permits every fixed positive loss exponent. Moreover, for any `1≤T≤Y` the number of these y with some
+
+    1≤r≤Q/2,    1≤|d|≤Q/2,    d≡mr mod Q,    d≠mr,   r|d|≤T
+
+is `≪TΔ p^{o(1)}`. For the latter bound, in fact count all triples `(y,r,d)`.
+
+**Proof.** Put `b=(mr−d)/Q`. For these off-line points b is a positive integer `≤2Δ r+1/2`, hence `≤4Δr`. We have two divisibilities,
+
+    r | Qb+d,              Q | pr+d.
+
+Consequently `Qr | d(d+Qb+pr)` by multiplying and subtracting the `p b Q r` term. Put `U=Qb, V=pr, W₀=d` and `w=d(d+U+V)/(Qr)`. Then
+
+    w/(d² b p) = 1/(UV) + 1/(W₀ U) + 1/(W₀ V).                       (14)
+
+There is no vanishing subsum: `U,V>0`, `U+d=mr>0`, `V+d>0` and `U+V+d>0`. For each fixed b,d the signed ordered denominators recover U,V and hence y,r. Thus (S3) bounds the number for each b,d by `p^{o(1)}`; the denominator `d²bp` has polynomial size. Since `b|d|≤4ΔT` this proves the counting assertion by the elementary hyperbola bound. This use of (S3) is uniform also for `T≤Q²` by the same proof.
+
+For (13), `J_y(p)=∑_{1≤t<y} B(mt)`, where B on residues mod Q is 1 on `[0,Q/2)` and −1 on the other half. Its normalized Fourier coefficient for centered odd r is `4/(Q(1−e(−r/Q)))`, and zero otherwise (`e(z)=exp(2πiz)`). Pair the two signs of r. At `r>0` let d be the centered residue of `mr`; absolute cost per pair after summing t is `O(Q/(r|d|))`. Off the line `d=mr` the sum over the panel is at most
+
+    ≪ Y p^{o(1)} ∑_{b,|d|≤O(Y), b>0, d≠0} Δ/(b|d|) ≪ YΔ p^{o(1)},
+
+by (14). On the line, the leading term per positive odd r is `4Q/(π² m r²)`: the coefficient is `2/(π i r)+O(1/Q)` and the sum over t is `Q(e(d/4)−1)/(2π i d)+O(1)` by the geometric series. Take twice the real part, since d is odd. The total on this line for each y is `y/m+O(log p)` by summing positive odd reciprocal squares through `Q/(2m)` and bounding the tail. There are at most `YΔ p^{o(1)}` labels needed for this last error: in fact for each `m≪YΔ`, `Q|p+m` gives `p^{o(1)}` choices. This proves (13). ∎
+
+### 5.2. Why the score is read at the inverse
+
+Suppose a subpanel of (12) contains `≥YΔ p^{−λ}` distinct y of negative character, with `0<λ<γ/4` fixed. By (13) almost all such y have `J_y(p)∼y/m`. Also, for almost all, `x=(4y)⁻¹ mod p` satisfies `x≥p^{1−γ/2}`. Otherwise `h=(4yx−1)/p ≪ Y p^{−γ/2}` gives an off-line point `r=h,d=1` above since `mh≡1 (Q)` and `m>1`. The count is `≪YΔ p^{−γ/2+o(1)}`.
+
+For the other J-value, uniformly here,
+
+    J_x(p)=p/(4y)+O(Y log p).                                         (15)
+
+For instance apply (6) to `4S(y)−2S(2y)`. The slope `l=cyk` in the centered cotangent sum contributes `p/(12cy)+O(1)` for c=1,2. For all other points `|k|≥p/(2cy)`, so the sum of absolute contributions is `O(Y log p)` by summing `1/|l|`. This gives (15). Now `χ(x)=χ(y)` and `J_x>0`. The score with the roles interchanged satisfies
+
+    R_x = J_x (4x(J_y+y/p)−p−1/p+2x−J_x)/(x+1)²
+        ∼ p/(mx) ≥ (1+o(1))/m.                                      (16)
+
+Indeed `xJ_y≫p^{1+γ/2}` dominates the additive terms. Reading instead at y could **cancel** the main term in (15) against `−p`. The switch and the control of small x are essential.
+
+### 5.3. Supplying the panel at subpower cost
+
+First assume a small least nonresidue q. We may suppose `ε<1/10`. Put `B=p^{ε/2}`. For `q≤p^{ε/8}` the fractional parts of `p/(4q z)`, integers `B≤z<2B`, have normalized interval discrepancy `O(p^{−c})` for some `c=c(ε)>0` uniformly. Here and below we use the ordinary van der Corput high derivative test and Erdős–Turán. For clarity, for frequency `1≤h≤p^{ε/8}` the phase `h p/(4q z)` has size parameter `F=h p/(4qB)` between fixed positive powers of B, with fixed-order derivatives comparable in magnitude to `F B^{−j}`. The differencing argument at the end of §5.4 gives a power saving. Apply Erdős–Turán with that frequency cutoff.
+
+Choose `0<γ<min(c/2,ε/16)`, take `Δ=p^{−γ}`, and now require `q≤p^{γ/20}`. Select the `≫ BΔ` indices z for which the fractional part lies in `[1−2Δ,1−Δ]`. Thus
+
+    p = 4qz t − m,          Δ≤m/(4qz)≤2Δ.
+
+For each such z either `y=qz` or `y=z` has negative character. In **both** cases m is still the least positive remainder `−p mod 4y` because `2qΔ<1`. One choice type accounts for at least half the indices. Use (12)–(16) there with `(Y,Δ')=(qB,Δ)` or `(B,qΔ)` respectively. The population is `≫YΔ'/q`, so one may take `λ=γ/10` in §5.2 (the new exponent in Δ' is ≥`19γ/20`; bounds are uniform on this fixed range). The score is `≫1/(B q Δ)>p^{−ε}` for large p. Every distinct y gives a distinct x. This proves the second assertion.
+
+### 5.4. Supply without a least-nonresidue hypothesis
+
+Write `θ=1/(4√e)` with e Euler's number. Choose fixed `κ>0` with `5κ<ε`, `θ+5κ<1/5`. We need a negative population of **positive proportion** somewhere, not just one negative integer. Here are details (compare `notes/z93/GLUE.md` §9.3). Put `N=p^{θ+3κ}`, `N₀=p^{θ+κ}`. The negative primes ℓ through `N₀` have reciprocal mass `≫_κ 1`. Indeed Burgess gives `(1/2+o(1))p^β` negative integers through `p^β` at any fixed `β>1/4` sufficiently close to `1/4`. Removing multiples of primes above `N₀` costs at most `(log(β/(θ+κ))+o(1))p^β` by Mertens, strictly less. Every remaining negative has some negative prime factor.
+
+It follows that there is a dyadic interval of scale `p^κ≪A≤N` with `≫_κ A` negative integers. If not, along a sequence all such intervals have `o(A)` negatives uniformly. On the interval `(N/2,N]`, for every negative `ℓ≤N₀`, the multiples `ℓn` with n positive in character comprise `(1/2+o(1))N/ℓ` integers by the interval assumption (`N/ℓ≥p^{2κ}`). Each is negative. With `w` counting distinct such prime factors and H their reciprocal mass, one gets `∑_{χ(j)=−1, j≤N} w(j) ≫ NH`, already on the top half, and `∑_{j≤N} w(j)²≤N(H+H²)`. Cauchy contradicts the top-half assumption. Intervals may here have arbitrary real starting point and ratio 2, or be covered by a bounded number of dyadic pieces, truncated to `[1,N]`.
+
+A dyadic interval `p^{κ/4}≪B≤p^κ` has `≫B` positive-character integers: the harmonic mass of positives to `p^κ` is at least `(1/2+o(1))κ log p` by `1*χ≥0` (sum that convolution and remove floor errors), so discard through `p^{κ/4}` and pigeonhole. Form products y of negative integers in the A interval with positives in the B interval, so `Y=AB≤p^{θ+4κ}` and `Y≤y≤4Y`. With multiplicities, fractions `p/(4y)` have normalized discrepancy `O(p^{−c})` for some `c=c(κ)>0` even on these two sign lists. Indeed for `1≤h≤p^{κ/8}` use Cauchy on the A variable, removing its bounded weight, and open the square in the B variable. The diagonal is negligible by the B length; each off-diagonal phase in the A variable z is
+
+    h p (1/b−1/b')/(4z),            b≠b' in [B,2B].
+
+Its size parameter F is between `≫p/(AB²)` and `O(p^{1+κ/8})`, hence between fixed positive powers of A. As in §5.3 this gives a uniform power saving by the differencing argument below. Apply Erdős–Turán, and take `0<γ<min(κ/8,c/2)`. There are `≫YΔ` products with (12) counted with multiplicity; each y occurs at most `p^{o(1)}` times by the divisor bound. Thus §5.2 applies and (16) gives the claimed exponent.
+
+For these reciprocal phases of scale X with `F=X^u`, u bounded above and bounded away from 0, choose the nonnegative integer l nearest to `max(0,u−1)`. Apply l differencings with positive shifts up to `X^τ` for a sufficiently small fixed τ. Then `u−l` lies between a fixed positive number and `3/2`. The second derivative after differencing has size comparable to `F h₁⋯h_l/X^{2+l}` by the repeated integral formula (constant sign, `z≍X`). This is between `X^{−2+c'}` and `X^{−c'}` for fixed `c'>0` on taking τ small enough. The standard second derivative bound `O(X√Λ+1/√Λ)` on any subinterval gives a uniform power saving. Iterate the van der Corput inequality back l times, each time with diagonal cost `O(X^{−τ})` in the normalized square. The orders l are bounded uniformly. ∎
+
+## 6. Eliminating S3 in the small-nonresidue range
+
+**Theorem D (PROVED relative to elementary Hardy/Dedekind identities as in (6), classical Dedekind reciprocity, PNT, Erdős–Turán and the power-sum estimate proved in §7).** Write `L=log p`, let q be the least nonresidue at a prime `p≡1 (8)`. There are absolute constants `C>0, c>0` such that, if `q≤p^c` and p is sufficiently large, put
+
+    T = exp(C (L² log(2qL))^{1/3}).                                   (17)
+
+There are `≫ T/(q log T)` distinct negative-character labels x in `[1,p)` with `J_x(p)>0` and
+
+    R_x ≫ (log T)/T.                                                 (18)
+
+In particular no Vojta or all-numerators input is needed for `R_x≥p^{−o(1)}` when `q=p^{o(1)}`. Relative to the Dirichlet GRH input of `STATUS.md` §1B, `q≪L²` and the score is at least `exp(−O(L^{2/3}(log L)^{1/3}))` at **every** large prime in that class. This is a lower bound for the score in (9), not for the number of hits in (9).
+
+The trick changing §5 is to make the nonresidue switch on the **large cofactor**, not the short axis. Then no mean estimate for J is necessary. Moreover there is an explicit integer h with `h R_x→1` uniformly on the supplied labels; see §6.2 for the exact extraction and what is missing.
+
+### 6.1. Reciprocal arcs and switching
+
+Choose C sufficiently large, then c sufficiently small that `K=L/log T` is always above the large absolute constant of §7; in particular `q≤T`, `q T⁴=o(p)`. For integers `T≤t<2T` consider `p/(4qt)`. Its fractional parts have normalized discrepancy `o(1/(q log T))`. Indeed for `1≤a≤(q log T)²` use §7 with phase `ap/(4qt)`. The saving is `exp(−c₁ log T/K²) = exp(−c₁ C³ log(2qL))`. Choose `c₁ C³>10` and apply Erdős–Turán with that frequency cutoff.
+
+Write `G=log T`. On an arc `[1−2/(qG),1−1/(qG)]` we get `≫T/(qG)` integers t with
+
+    p = 4qt z − m,       4T/G ≤ m ≤ 16T/G.
+
+Use `(u,y)=(qt,z)` or `(t,qz)` according as `χ(z)=−1` or `+1`. In either case `p=4uy−m`, `χ(y)=−1`, `m=o(u)`, `m²=o(y)` and `(u,m)=1`. Also `y=⌈p/(4u)⌉` since `m<4u`. Distinct t give distinct y: the u ranges are disjoint (`q≥3`), and the real numbers `p/(4u)` are separated by more than one throughout this range. Thus also the partner x labels are distinct.
+
+### 6.2. The reciprocal cost and the transfer that is missing
+
+Since `p≡−m mod 4y` we have `J_y(p)=y/m+O(m)`. Indeed in §5.1's wave sum the intervals of constancy give total rounding error `O(m)`, and its integral from 0 to y equals `y/m` since `m≡3 mod 4`. Define
+
+    x=(4y)⁻¹ mod p,      h=(mx−u)/p,      e=(4hy+1)/m.
+
+Here `mx≡u mod p`, `1≤h<m` by `(u,m)=1`, `m>1` and `u<p`. In particular `(h,m)=1`; substitution gives `4xy=pe+1` and `x+h=ue`, so e is a positive integer (or reduce `hp+u=mx` modulo m). Also `χ(x)=χ(y)`. The following identity is exact:
+
+    J_x(p)=u−h/m−4s(y,m)+2s(2y,m) = u+O(m).                          (19)
+
+Indeed in (6) use classical Dedekind reciprocity `s(a,b)+s(b,a)=(a/b+b/a+1/(ab))/12−1/4` first on `S(y), S(2y)` and then on `s(m,y),s(m,2y)` using `p≡−m mod 2y`. This gives
+
+    4S(y)−2S(2y)=(p+m)/(4y)+(1/p+1/m)/(4y)−1−4s(y,m)+2s(2y,m).
+
+Use `x/p=h/m+u/(pm)` and the trivial bound for the short Dedekind sums. Thus `J_x(p)∼u>0`; also `x≥p/m` makes `x J_y(p)≫p y/m²≫p` with the last ratio tending to infinity. Substituting into the score gives, uniformly,
+
+    R_x ∼ 4uy/(mx) ∼ 1/h.                                           (20)
+
+This proves Theorem D. ∎
+
+**Actual extraction (PROVED).** A sufficient condition at any of the supplied labels is
+
+    h | uy = (p+m)/4.                                               (21)
+
+Indeed `h|xy` is equivalent since `x+h=ue` and `(e,h)=1`. Given this condition, put `g=gcd(x,h)`, `a=x/g`, `b=h/g`. Since `e|x+h` and `(e,g)=1`, `c'=(a+b)/e` is positive integral. Moreover `ab|xy` since `b|y` by coprimality (`h|xy`), and `D=xy/(ab)` is integral. Then `4Dabc'=p(a+b)+c'` is W (2) I. Equivalently `(x,h)` gives opposite divisors at the **same** Type I window `e=(4xy−1)/p`. This works for composite h as well. In particular, at `p≡1 (24)` even `h≤3` always pays, without asymptotics. Indeed `χ(y)=(y/m)` by quadratic reciprocity: on odd factors use `p≡−m mod y`, `m≡3 mod 4`; if y is even then `m≡7 mod 8`. Thus `−1=χ(y)=(−h/m)`, since `4hy≡−1 mod m`, giving `(h/m)=+1`. At h=2 this forces `m≡7 mod 8`, hence `2|uy`; at h=3 it gives `(m/3)=−1`, hence `3|uy`.
+
+**Gap.** The arc forces `h≪T/log T`, not (21) nor bounded h. Explicitly `h` is the least positive representative of `−u/p mod m`. The test `h|(p+m)/4` still requires an *actual divisor* at this tied residue. It is not a matter of making the leading coefficient in (20) larger: if h grows then (20) cannot reach (9). This distinction survives arbitrarily good estimates on the *count* of t in §6.1.
+
+## 7. A uniform reciprocal-phase bound used for the rate in (17)
+
+Here are details to avoid any assumptions on uniformity in a growing exponent-pair order. This is a classical Vinogradov-style argument, no novelty claim. Write `G=log T`, `K=(log p)/G`. Suppose `K≥K₀` for an absolute large constant and `G/(K log(2K))→∞`, as in (17). For `1≤a≤(qG)²`, `log(qG)≤G/20` one has
+
+    T⁻¹ |∑_{T≤t<2T} e(ap/(4qt))| ≤ exp(−c₁ G/K²)                   (22)
+
+for some absolute `c₁>0` and large p, provided `G/K²→∞` (also true in (17)). We may ensure `log(qG)≤G/20` there by the choices of c and C.
+
+### 7.1. Classical power-sum moment with a fixed fractional deficit
+
+Fix `δ₀=10^{-6}`. Let r be even and `log X` sufficiently large compared with `r log(2r)`, X a positive integer. Write `D=r(r+1)/2`. For some even `s≍r²` the number `J_s(X)` of equal sums of like powers 1 through r between two ordered s-tuples in `[1,X]` satisfies
+
+    J_s(X) ≤ exp(O(r³ log(2r))) X^{2s−D+δ₀r²}.                       (23)
+
+All constants here are absolute as the deficit is fixed. Here is a derivation. Start with `J_r≤r! X^r` by Newton's identities, deficit `D−r`. An increment `s→s+r` multiplies the deficit by `1−1/r`. Iterate `⌈Ar⌉` times for sufficiently large absolute A. To justify the increment, use `f(α)=∑_{x≤X}e(∑_{j=1}^r α_j x^j)` with torus integration giving `J_v=∫|f|^{2v}`. Put `v=s+r`. Tuples with repeated entries among the first r on the first side contribute at most `r² X J_v^{1−1/v}`: for each equality use `|f(2α)|≤X` then Hölder. If this exceeds half of `J_v`, then `J_v≤(2r² X)^v`, already sufficient (the target exponent is ≥v by induction, since each deficit drop is ≤D/r≤r).
+
+Otherwise, for tuples with r distinct entries, there is a prime ℓ in `[X^{1/r},2X^{1/r}]` where those entries are distinct modulo ℓ. Use a list of `O(r³)` primes by PNT: their pair-difference product has at most `r·binom(r,2)` such prime divisors. For each ℓ write `f_good` for `f^r` restricted to distinct residues. By Cauchy applied to `∫ f_good f^s conjugate(f^v)` the required `J_v` is bounded by `O(r⁶)` times the largest `∫|f_good|² |f|^{2s}`. Splitting f into residue classes w modulo ℓ and applying Hölder bounds this by `ℓ^{2s}` times the maximum such integral with the **last** 2s variables restricted to one residue w.
+
+Translate by w. For fixed first r variables the r on the opposite side have specified power sums modulo `ℓ^j` for each j. There are `ℓ^{r(r−1)/2}` choices to complete these sums modulo `ℓ^r`. Each completion gives at most `r!` residue vectors: Newton modulo `ℓ>r` and unique successive lifts by the invertible Jacobian (Vandermonde times `r!`). Each vector gives at most one actual tuple since `ℓ^r≥X`. The remaining variables, scaled by ℓ after translation, have prescribed power-sum differences, giving at most `J_s(⌈X/ℓ⌉)` by the absolute integral bound (include zero by translating the common interval). Hence
+
+    J_v(X) ≪ r⁶ r! ℓ^{2s+r(r−1)/2} X^r J_s(⌈X/ℓ⌉).
+
+Substitution gives the stated deficit update; enlarging ℓ or rounding by factors ≤2 costs `exp(O_A(r²))` per step. Across the recursion the log scale remains at least `(1−1/r)^{⌈Ar⌉} log X−O_A(r)`, enough for the prime choices if the initial constant is large. This proves (23).
+
+### 7.2. Double shifts and the tensor bound
+
+Set `W=⌊T^{1/10}⌋` (local to this section), `r=2⌈K⌉`, s from (23) at X=W. Translate t by `uv`, `1≤u,v≤W`, and average, paying `O(W²/T)` in (22) by endpoints. At any one t, write `F=ap/(4qt)`. Taylor expansion in `uv/t` gives nonconstant coefficients `α_j=F(−1/t)^j`, `1≤j≤r`, at error `O(F(W²/T)^{r+1})≪p^{−1/3}`. There are at least `K/50` integer j in `[1.08K,1.12K]`; for them
+
+    W^{−3j/2} ≤ |α_j| ≤ W^{−j/2}
+
+since `log F/G=K−1+O(1/4)` and `log t/G=1+O(1/G)`. Here and below `K₀` may be increased by an absolute amount.
+
+Let `S=W⁻²∑_{u,v}e(∑_j α_j u^j v^j)`. Let `R(n)` count ordered s-tuples of integers in `[1,W]` with power-sum vector n using signs plus on the first half, minus on the last. Then `∑R=W^s`, `∑R²=J_s(W)`. Hölder first in v, expanding the even power in u, and then Hölder with weight R and expansion in v, give
+
+    |S|^{s²} ≤ W^{−2s} ∑_{n,m} R(n)R(m)e(∑_j α_j n_j m_j).
+
+The matrix on the right is a tensor product over the coordinate boxes `|n_j|,|m_j|≤N_j=sW^j`. For a selected j write `N=N_j`, `α=|α_j|`. Its factor has operator norm squared
+
+    ≪ ∑_{|h|≤2N} min(N,1/‖hα‖) ≪ (1+Nα)(N+α⁻¹ log(2N)),
+
+by Schur on the Gram matrix and grouping into runs between consecutive integers in `hα`. Thus the norm is `≪ N W^{−j/6}`; here logarithms are absorbed since `log W/(r log(2r))→∞`. At other j use `3N_j`. The total norm is at most
+
+    (O(s))^r W^{D−K²/300}.
+
+Indeed the selected j contribute at least `K²/300` in the exponent saved. Combining with (23) yields `|S|^{s²}≤W^{−c₂ K²}` for some absolute `c₂>0`: `δ₀ r²` is strictly smaller than `K²/300`, and `O(r³ log(2r))=o(K² log W)`. Taking roots proves (22), including the smaller Taylor and translation errors. ∎
+
+## 8. Stress test: full supply on a thinner arc, no direct payments
+
+**Theorem E (PROVED relative to §7, Erdős–Turán and fixed-progression PNT).** Fix A>0. Write `L=log X`, take `T=exp(C(L² log L)^{1/3})` with C sufficiently large depending on A, and `B=A+10`. Run the following variant of §6 simultaneously for all primes `p≡1 (840)` in `(X,2X]` and any negative prime `q≤L²`, including the least one if in range. Use just
+
+    T ≤ t < T(1+L^{−B}),
+
+and keep the same arc `[1−2/(q log T),1−1/(q log T)]`. For **each** such p and q there are `≫ T/(q L^B log T)` negative-character labels with both J tails and (20) as before. Yet at all but `o(X/log X)` such p, simultaneously for *all* these q, **none** of those supplied labels has `h≤L^A` or satisfies (21). This is nonvacuous even at fixed least nonresidue 11: take a reduced subprogression imposing a nonsquare at 11. There is no assertion of failure for the original longer interval of t, every arc, or other ES decoders.
+
+**Proof.** The pointwise double-shift estimate of §7 works unchanged over this shorter t interval: the shift endpoint loss relative to the shorter length is `O(L^B T^{−4/5})`; the inner estimate was uniform for each t. Increasing C gives the needed logarithmic savings in Erdős–Turán. The parameter `log p` differs from L by `O(1)`. This proves the claimed supply.
+
+For the negative test, count even integers **and** odd integers in the input interval satisfying the necessary residue conditions for the prime outputs. For fixed `q,t`, take `u=t` or `qt`, `4T/log T≤m≤16T/log T` odd with `(m,u)=1`, `1≤h<m`, `(h,m)=1`. We need
+
+    p≡−m (4u),     hp≡−u (m).
+
+Adding (21) replaces u in the first modulus by `lcm(u,h)`. Thus for the small h test the population is `O(X/(um)+1)` per choice, and for (21) it is `O(X gcd(u,h)/(u h m)+1)`. The +1 terms summed over all choices cost `X^{o(1)}`. Sum `1/m` over the indicated band at bounded cost. For h up to `L^A` the count per q after summing t is `O(X L^{A−B})` apart from those +1 terms. For (21) use `∑_{h≤16T} gcd(u,h)/h ≪ τ(u) log T` by summing divisors, `τ(u)≤2τ(t)`, and `∑_t τ(t)≪T L^{−B} log T` on this interval by counting the smaller divisor (error `O(√T)`). The count per q is thus `O(X L^{−B} log² T)`. Even summing over `L²` choices proves the theorem. Only this test of a *transfer*, not any positive lower bound above, averaged over the input. ∎
+
+**Where the live gap is (Assessment).** The most concrete next target from §6 is (21) on a family allowing many log scales of `t` **and** `m`, not just arbitrarily good decorrelation of a single inverse arc. For fixed `u` the exact lines to keep in an amplification are `p≡−m mod 4 lcm(u,h)`, `p≡−u/h mod m`, with `h<m`. The sign switch gives no control over this last residue. At `m≪u` and `m²≪y` the two large Hardy values have already become automatic. An extraction should therefore use information *besides* the large values and their number; even `p^{o(1)}` genuinely distinct simultaneous returns with the correct sign and both tails can miss (21) together by Theorem E. Nothing here proves that a single hit at fixed rate is forced.
