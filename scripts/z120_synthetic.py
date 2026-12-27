@@ -76,6 +76,28 @@ def replay_lift(base, q, e):
         assert counter[0] == total and all(k == 0 or v == 0 for k, v in counter.items())
 
 
+def paid_scan(p):
+    # All windows; do not assume prime q. Only need orders up to the
+    # payment bound. Independently search for a full-box success as control.
+    checked = 0
+    successes = 0
+    assert prime(p)
+    for x in range(p//4 + 1, (3*p)//4 + 1):
+        q = 4*x - p
+        assert gcd(q, p*x) == 1 and q > 2
+        base = [p, *factors(x)]
+        paid = {1}
+        for r, v in Counter(base).items():
+            order = next((t for t in range(1, 2*v+2) if pow(r, t, q) == 1), None)
+            if order is not None:
+                paid = {a * pow(r, j, q) % q for a in paid for j in range(order)}
+        assert q - 1 not in paid
+        checked += 1
+        successes += not miss(base, q)
+    assert successes > 0
+    print('pre-projection rejects all', p, checked, 'true successful x', successes)
+
+
 def main():
     panel = Path("data/z58/screens/star_prime_zeros.txt").read_text().splitlines()
     assert [p for p, _ in ROWS[4:]] == [int(s) for s in panel if s and not s.startswith("#")]
@@ -98,6 +120,8 @@ def main():
         if h == 8:
             for y in range(p//8 + 1, (3*p)//8 + 1):
                 assert miss([p, *factors(y)], 8*y - p)
+    for p in (193, 2521, 66529):
+        paid_scan(p)
 
 
 if __name__ == "__main__":
