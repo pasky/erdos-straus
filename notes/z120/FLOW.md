@@ -604,15 +604,15 @@ Use the union bound on the progressions (21),(22). A fixed reduced class modulo 
 
 To pass from fixed lists to the sum, in (X,2X] use Brun–Titchmarsh at k or q≤X^.1 (moduli after intersection with 1 mod F are O(X^.3)), costing at most an absolute multiple of the corresponding weights in the tail. For (21) with k>X^.1, simultaneous divisibility gives k≪√X: m+1 is a positive multiple of 4k−1 and p=4k(m−1)+1 as in §15.1. Counting integers costs O(X^.9+√X). For (22) with q>X^.1, the inequality p≥2km a gives k a≪X^.9, and q divides the nonzero integer (2ka)²−1. Thus there are at most X^(.9+o(1)) possibilities. The following absolute convergence therefore suffices by sending the finite cutoff to infinity.
 
-**Large terms.** Use cutoff B=131072. The bounds
+**Large terms.** Use cutoff B=131072. Use
 
-    u/φ(u)≤3 u^(1/8),        R(u)=∏_{ℓ|u, ℓ odd prime} ℓ/(ℓ−1) ≤ 2 u^(1/32)
+    R(u)=∏_{ℓ|u, ℓ odd prime} ℓ/(ℓ−1) ≤ 2 u^(1/32),
 
-follow by keeping only primes 2,3,5 in the first product of factors >1 after normalization, and 3,5,7,11 in the second (check by integer powers; `13^31<12^32` and subsequent factors decrease). The first tail is at most
+by keeping only primes 3,5,7,11 whose normalized factors exceed 1 (check by integer powers; `13^31<12^32` and subsequent factors decrease). For the first tail put d=4k(4k−1)≥12k²; thus `d/φ(d)=2R(d)≤4d^(1/32)`. Its sum is at most
 
-    Σ_{k>B} 72 k^(−7/4) ≤ 96 B^(−3/4) < .015,
+    Σ_{k>B} 192·4 (12k²)^(−31/32) < 70·(16/15) B^(−15/16) < .002,
 
-using 4k(4k−1)≥12k² and φ(F)=192.
+using φ(F)=192 and `B^(15/16)>62000`. This uses the odd-prime estimate also on the straight tail: a bound `u/φ(u)≤3u^(1/8)` alone would not have justified the earlier constant 72 on k^(−7/4).
 
 For fixed q, bound (25) by `48·2^ω(q)/(φ(k)φ(m)φ(q))`. The sum of `1/(φ(k)φ(m))` over k<m with k+m=q is
 
@@ -627,7 +627,7 @@ by counting all divisors from the smaller end. Partial summation gives tail at m
     (640·31/256) B^(−15/16) [(t+1)(t+5)h+(2t+6)h²+2h³] < .337,
     t=log B<11.9,   h=16/15,   B^(15/16)>62000.
 
-**Small terms.** `scripts/z120_flow_orbit.c` computes upper sums through B by rounding each term up in units of 10⁻¹². It includes extra noncoprime k,m for the mixed sum, using the same positive expression (25) whether or not it is then the correct density. Since G=8 gcd(km,105), the compatibility mask and numerator factor φ(G)φ(J) depend only on k,q mod 105 for q≡7 (8). For overflow: `ω(q)≤6`, the largest denominator is ≤4B³, and the weight numerator before scaling is ≤192·64 (even on the extra pairs, G and J have no common odd factor *when the mask passes*, since G|q+1). The rounded sum for one q is ≤`B/2 + 10^12·192·64·q/(8φ(q))` using just the denominator factor 4φ(q), so together with the preceding total <10¹² checked after every q this fits uint64. Even B terms each of size `192·10^12` would not be a sufficient bound for the straight sum; there one can instead use that every weight is ≤1. Result: 311155725829 and 266814809195 units. Thus the total is <.312+.267+.015+.337<.95. ∎
+**Small terms.** `scripts/z120_flow_orbit.c` computes upper sums through B by rounding each term up in units of 10⁻¹². It includes extra noncoprime k,m for the mixed sum, using the same positive expression (25) whether or not it is then the correct density. Since G=8 gcd(km,105), the compatibility mask and numerator factor φ(G)φ(J) depend only on k,q mod 105 for q≡7 (8). For overflow: `ω(q)≤6`, the largest denominator is ≤4B³, and the weight numerator before scaling is ≤192·64 (even on the extra pairs, G and J have no common odd factor *when the mask passes*, since G|q+1). The rounded sum for one q is ≤`B/2 + 10^12·192·64·q/(8φ(q))` using just the denominator factor 4φ(q), so together with the preceding total <10¹² checked after every q this fits uint64. Even B terms each of size `192·10^12` would not be a sufficient bound for the straight sum; there one can instead use that every weight is ≤1. Result: 311155725829 and 266814809195 units. Thus the total is <.312+.267+.002+.337<.95. ∎
 
 **Control at 3361 (EVIDENCE, exact single-engine check).** `scripts/z120_flow_switch.py` uses `2Dac≤p` with `D=km`, `4Dac>p`, `b=(ap+c)/(4Dac−p)` and all ordered splits D. There are 13 primitive Type I tuples in the ordering a<b, no straight or mixed match, and zero ordered `II₁` tuples by the earlier `EISEN` loop. For comparison at 7681, 31081 the `II₁` count is again zero, but both have mixed, and 7681 has straight as well. This refutes the proposed one-orbit switch **at the supplied labels**, not general ES. No other Type I template is excluded.
 
