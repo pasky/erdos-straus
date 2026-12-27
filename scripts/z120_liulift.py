@@ -1,6 +1,6 @@
 """Small exact falsifiers for notes/z120/LIULIFT.md; standard library only."""
 from fractions import Fraction
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 
 
 def prime(n):
@@ -89,6 +89,56 @@ def check(p, g, a, t, ell, s):
           'scaled slots retained', sorted(retained))
 
 
+def second_pass():
+    p = 12907316211316801
+    certificate = [2] * 6 + [3, 5, 5, 7, 13, 23, 227, 5659781]
+    assert prod(certificate) == p - 1 and all(map(prime, certificate))
+    assert pow(11, p - 1, p) == 1
+    assert all(gcd(pow(11, (p - 1) // w, p) - 1, p) == 1 for w in set(certificate))
+    assert p % 840 == 1 and pow(11, (p - 1) // 2, p) == p - 1
+    q, t, a, ell, s = 11, 23, 3, 233, 4872781
+    large = (2143, 2203, 3109, 3331)
+    x = (p + t) // 4
+    assert all(w > 4 * t**2 and prime(w) for w in large)
+    assert x == 6 * q * prod(large) and p % t == 1
+    for u in (1, 2, 3, 6):
+        for w in (1, *large):
+            assert (4*q*(u*w)**2 + 1) % t != 0
+
+    def pair(n, label):
+        xx = (n + t) // 4
+        c, rem = divmod(xx, q * label)
+        assert n % t == 1 and rem == 0 and gcd(label, c) == 1
+        b, rem = divmod(n * label + c, t)
+        assert rem == 0 and (label + c) % t == 0
+        ii = (xx, n*q*label*((label+c)//t), n*q*c*((label+c)//t))
+        for hit in [(xx, q*b*c, n*q*label*b), ii]:
+            equation(n, hit)
+            assert gcd(*hit) == q and gcd(xx, n) == 1
+
+    assert prime(ell) and prime(s) and (p*s*s+t) % ell**2 != 0
+    assert s % (4*q*a*a*t) == 1 and (4*q*(a*ell)**2 + 1) % t == 0
+    pair(p*s*s, a*ell)
+    pair(p, a*large[0]*large[1])
+    print('two-prime replacement', p, t, 'no one-prime replacement')
+
+    d, a, ell = 9, 199, 33013
+    A, Q = a*ell, q*a*ell
+    assert prime(a) and prime(ell) and A % d == 1 and (4*q*A*A + 1) % d == 0
+    for r in (732740594371, 732451532543):
+        assert prime(r) and Q**151 > r**100 > Q**151 // 2**100
+        assert pow(-q, (r-1)//2, r) == 1
+        t = d*r
+        c, rem = divmod(p+t, 4*Q)
+        assert rem == 0 and gcd(A, c) == 1 and (4*q*A*A+1) % r
+        # All positive divisors of p*x, x=q*A*c; overlaps of factors allowed.
+        residues = {j % t for j in square_divisors(c) if c % j == 0}
+        for w in (p, q, a, ell):
+            residues |= {w*j % t for j in residues}
+        assert not any((-j) % t in residues for j in residues)
+        print('paid at d', d, 'direct miss at t', t, 'divisor residues', len(residues))
+
+
 if __name__ == '__main__':
     for row in [(17, 6, 5, 103, 7753, 353631001), (241, 14, 3, 599, 21377, 72073),
                 (409, 7, 3, 11, 23, 7057), (2521, 11, 3, 383, 6529, 5146494013),
@@ -98,3 +148,4 @@ if __name__ == '__main__':
     for p in (131, 241):
         assert not triples(p, 8)
     print('numerator 8: no solutions at 131, 241')
+    second_pass()
