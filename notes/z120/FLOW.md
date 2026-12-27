@@ -491,3 +491,150 @@ The last case is a real order test, not just a congruence. In g coordinates the 
 while the first g-A⁻¹ slit has shadow `[2s−1,2s]`. If `2s<e<2u`, the first interval is strictly inside the second by (19). Both are separated from the starting point high on the imaginary axis. Thus the f slit **cannot** be crossed first: the g slit must already have been crossed to enter its half-disk. Since e odd and s=m here, f first requires k<m. Apply the same argument to the path reversed by ρ and then exchanged by τ: its initial exponents are r and w=k, with 4rw−p=e and 2r>e. It requires m<k, a contradiction. This excludes the apparent second coincidence.
 
 Conversely suppose `II₁` holds. Then (19) supplies a return γ with ΔγΔ⁻¹=γᵀ. The upper half-plane Fricke map W:z↦−1/(pz) satisfies WγW⁻¹=γ⁻¹, and preserves the initial cell upstairs. Thus γW is a nonidentity orientation-preserving involution (γW exchanges the two different based cells). Join an interior point of O upstairs to its γW-image by a geodesic. This joins O to γO and the itineraries are the prescribed positive tapes, by the geodesic argument of `EISEN` §10. The path is exchanged with its reverse by γW, with the two slit systems swapped. Choose the initial point generically, avoiding all vertices except possibly the fixed midpoint. In fact the midpoint cannot lie on a private slit: a half-turn preserves each **unoriented** geodesic through its center, whereas γW exchanges the two slit systems. A slit there would have to be common, which this geodesic cannot cross by positivity. Thus the first and last removed segments are exchanged by Fricke modulo the level group. One segment orbit suffices. ∎
+
+## 15. R2: a type switch on one projected orbit
+
+Can one preserve the single slit orbit but allow **two different orientations of the fractional cuts**, switching to Type I? Here is a precise test, with no restrictions at all on the intervening auxiliary edges. For the opposite-letter six-run nullword of `WINDSEMI` §2, (3), write
+
+    B^(m₀/p) A^u B^v A^(l₀/p) B^s A^r,
+    u=k a,   r=k b,   v=m b,   s=m a,    (a,b)=1,
+    4kmab=pe+1,             a+b=ce.                                   (20)
+
+Indeed use k=gcd(u,r) and uv=sr. Conversely these equations give the required integral m₀,l₀ and Type I, with no coprimality required of k,m; `e≡3 (4)`. Offer a choice of one end of each integral two-run gap. Read from that end and exchange A,B locally if necessary so the first letter is A. Ask if the two first-switch **projected** B exits have the same orbit as in §14. This is a rule for matching two gap labels, not a necessity for general Type I. In particular we are not claiming positive g itineraries for general Type I bridges. The four choices allow the labels
+
+    straight:   (u,r) or (v,s),        mixed: (u,s) or (v,r).
+
+Even when an endpoint test is not a private slit, allow its label. For labels i,j the orbit test is `i≡j` or `4ij≡i+j (mod p)`, by §14.3. On the straight choice with the same marked end letter, the two f bridges can be compared from the same portal: the A^u B^v and A^r B^s words go from O to E in the f projection alone, since the bottom-right entries vanish mod p. The mixed choice is a deliberate extra freedom.
+
+**Theorem (PROVED rel. `WINDSEMI` §2, standard ideal theory for real quadratic fields, and elementary divisor bounds).** For primes p≡1 (4):
+
+* A mixed match always gives **(★)**. The straight matches outside O_ε(X^(1/2+ε)) primes in (X,2X] are precisely the explicit progressions
+
+      p ≡ 1 mod 4k,      p ≡ −1 mod (4k−1),         k≥1.              (21)
+
+  They already give (★) with an outer letter 1. In particular **new primes beyond (★)** from this Type I switch cost at most O_ε(X^(1/2+ε)). This does not bound the number of (★) misses itself.
+* Even allowing both choices, the matching test misses a positive lower proportion of primes 1 mod 840 (§16). It misses at 3361, where neither one-orbit rule (Type II of §14 or Type I of this section) suffices. Not a statement about `II₁` failing at positive density.
+
+### 15.1. Reduction of the orbit condition
+
+Put D=km. First, D is a nonsquare mod p. Since `4Da²≡−1 mod e`, Jacobi `(D/e)=−1`. Since pe≡−1 mod 4D the real character of positive D gives `(D/p)(D/e)=1`. Thus neither the straight diagonal a≡b nor the mixed diagonal k≡m is possible by 4Dab≡1 mod p. All cancellations are of p-units by (20).
+
+In the mixed case write the labels k a,m a after a possible swap of a,b. The other test gives `4D a≡k+m`, hence `b(k+m)≡1`. We have
+
+    p ≥ 2D c min(a,b),
+
+by `p=4Dabc/(a+b)−1/e` and integrality. Thus a≥b would give 2≤b(k+m)≤p, impossible. With a<b the positive multiple `4Da−k−m` of p is <2p/c. Hence c=1 and
+
+    p=4km a−k−m,                    k+m | 4km a²+1.                  (22)
+
+Indeed `(4D a−p)b=ap+1`. Conversely (22) gives (20) with b=(ap+1)/(k+m), c=1 (and gcd(a,b)=1). This proves the mixed equivalence and (★) claim.
+
+In the straight case take a<b (e|a+b and gcd(e,a)=1 exclude equality), and if necessary exchange k,m. Then `m(a+b)≡1 mod p`. Define
+
+    S=a+b,     m S−1=p L,     n=k c L,      K=4n−2,
+    N=S²−4n ab = a²−K ab+b².                                       (23)
+
+Here L>0 and
+
+    m N=S−c L>0,
+
+by substitution in (20) and `L/e<mc/p≤1/(2ka)`. If n=1, k=c=L=1, and m(b−a)²=S−1. Thus p=mS−1=m²(b−a)²+m−1, giving O(√X log X) possibilities by counting m and b−a. Take n≥2, so K≥6.
+
+Set H=Ka−b. We have `bH=a²−N` and H<a. Also H≥0 since b≥Ka+1 would make N≥a²+b>S−cL. When H=0 we have a=1 by coprimality and N=1. From b=K and e=S/c, `c|K+1=4kcL−1`, hence c=1. Now m=S−L=(4k−1)L−1 and `p=4k(m−1)+1`, giving (21). Conversely (21) gives `m=(p−1)/(4k)+1`, `b=(p+1)/(4k−1)` with `a=c=1`. These satisfy (20), e=b+1, and `m S−1` is divisible by p since `4km≡4k−1`, `(4k−1)S≡4k` mod p. Here `4k−1` cannot equal p modulo p (it divides p+1 and is >1). The (★) triple is `(1,b,k)`.
+
+### 15.2. The remaining straight matches: two complementary counts
+
+Assume H>0. All parameters have polynomial size in X: b<a² by bH=a²−N, and `2km a c≤p≤2X`. In particular n,K are polynomially bounded. We bound even the number of matching parameter sets by O_ε(X^(1/2+ε)). The recurrence below moves auxiliary parameters, **not** ES solutions at fixed p.
+
+First count: fixing n,m costs X^o(1) completions. Split n=k c L, and complete a square in (23):
+
+    (2m(n−1)S+1)² − n(n−1) (2m(b−a))² = 1+4m(n−1)c L.              (24)
+
+The coefficient n(n−1) is nonsquare. In the maximal order of the associated real quadratic field there are X^o(1) integral ideals with the prescribed positive norm, by the divisor bound. Generators of one such ideal differ by units. In the two real embeddings the nonzero generators under consideration have absolute values between reciprocal polynomial and polynomial bounds. Thus there are O(log X) such generators up to sign: the totally positive norm-one units are cyclic and a nontrivial one larger than 1 is at least (3+√5)/2 by its trace. This proves the count uniformly, without a lower bound for class numbers.
+
+Second count: write a₀=b, a₁=a, a₂=H and descend by `a_{i+1}=K a_i−a_{i−1}` until `a_j=y>0`, `a_{j+1}=−z≤0`. Positive terms decrease since `a_{i−1}a_{i+1}=a_i²−N`, and `a_{i−1}≥(K−1)a_i` throughout the descent. Thus j≥2, j=O(log X), and
+
+    N=y²+K y z+z²,          S=P_j y+Q_j z.
+
+Here P_j,Q_j are positive integers determined by K,j by backward recurrence. They have polynomial size by `a≥(K−1)^(j−1)y`. For fixed n,y there are X^o(1) completions: split n and fix j. As a polynomial in z, N is irreducible since K²−4 is nonsquare. Thus its resultant with `P_j y+Q_j z−c L` is nonzero of polynomial size. Since N divides that linear expression at the required z, N divides the resultant. The divisor bound and the quadratic leave X^o(1) possibilities, and then m is determined. The same count holds fixing n,z with z>0.
+
+For j≥3 the two parameter-pair sizes obey `(n m)(n y) ≪ m a ≪ X` by `a≥(K−1)² y`. One of the pairs thus has product O(√X), giving the bound by summing over positive integer pairs. For j=2 and z=0, coprimality gives H=1 and a=K, b=K²−1, N=1, so m=S−cL≫K², giving K≪X^(1/3) and X^o(1) options per K by splitting n. For j=2 and z>0 write y=H; then
+
+    a=K H+z,    N=H²+a z,    S=(K+1)a−H,    m z<K+1.
+
+For K≤X^(1/3), `(n m)(n z) ≪ K³ ≪ X` and we are done by the same two counts.
+
+### 15.3. When the second descent step is terminal and K is large
+
+Put V=K+1−m z>0. We have
+
+    V a=m H²+H+(K+2)/(4k),           V≤2mH/K.
+
+Indeed the first identity is mN=S−cL, and dividing by a≥K H gives V≤mH/K+1/K+(K+2)/(4k K H)≤mH/K+1/2. For K>X^(1/3),
+
+    (k m V)(k z V) ≪ k² m² H²/K ≪ X²/K³ ≤ X
+
+by 2km a c≤p. Each fixed triple on either side costs X^o(1) completions, as follows. Eliminate K=m z+V−1 in the equation for V a.
+
+* For fixed k,m,V one gets
+
+      [4k V(m H+1)−m] z = 4km H² + 4k H + V+1 − 4k V(V−1)H.
+
+  The right side at the root of the bracket equals `m/(4kV²)+2−1/V+4kV(V−1)/m>0`. Thus the linear denominator divides a nonzero polynomial-size resultant and H has X^o(1) possibilities.
+* For fixed k,z,V one gets
+
+      [4k H²+z−4k V z H] m = 4k V(V−1)H + 4k V z−V−1.
+
+  The bracket is irreducible unless k=V=z=1: its discriminant times V² is `16h(h−1)`, h=kV²z. The right side is a nonzero polynomial, so apply the resultant argument again. The exception gives `(2H−1)² m=2`, hence H=1,m=2 and K=2, outside this case.
+
+Once K is recovered, n fixes c,L up to divisors, and all other data follow. Summing over triples of product O(√X) completes the proof. ∎
+
+## 16. Scope of the one-orbit switch: a density bound and controls
+
+**PROVED rel. §15, PNT in fixed progressions, Brun–Titchmarsh and the finite integer check below.** Among primes 1 mod 840, the relative upper density of the **Type I** matching test of §15, including mixed orientations, is <.95. This statement does not concern the density of `II₁` or the two tests together.
+
+Use the union bound on the progressions (21),(22). A fixed reduced class modulo d compatible with p≡1 (840) has relative density φ(gcd(d,840))/φ(d). Put F=840.
+
+* For (21), count only k with (4k−1,F)=1. The weight is `φ(gcd(4k,F))/(φ(4k)φ(4k−1))`.
+* For (22) take k<m, gcd(k,m)=1, q=k+m. A common factor would divide p and is impossible by size. Since q is odd and p≡1 (8), we have q≡7 (8). Modulo 4km require p≡−q, and modulo q require p²≡4k² by (22) (equivalently `(2ka)²≡1 mod q`). Put G=gcd(4km,F), J=gcd(q,F). Thus G|q+1 and J|4k²−1. The weight is
+
+      φ(G) φ(J) 2^(ω(q)−ω(J)) / (4 φ(k) φ(m) φ(q)),                 (25)
+
+  since at each odd prime power of q not constrained by J both signs are possible, and at constrained prime powers at most one. Also φ(4km)=4φ(k)φ(m). Here ω counts distinct prime factors.
+
+To pass from fixed lists to the sum, in (X,2X] use Brun–Titchmarsh at k or q≤X^.1 (moduli after intersection with 1 mod F are O(X^.3)), costing at most an absolute multiple of the corresponding weights in the tail. For (21) with k>X^.1, simultaneous divisibility gives k≪√X: m+1 is a positive multiple of 4k−1 and p=4k(m−1)+1 as in §15.1. Counting integers costs O(X^.9+√X). For (22) with q>X^.1, the inequality p≥2km a gives k a≪X^.9, and q divides the nonzero integer (2ka)²−1. Thus there are at most X^(.9+o(1)) possibilities. The following absolute convergence therefore suffices by sending the finite cutoff to infinity.
+
+**Large terms.** Use cutoff B=131072. The bounds
+
+    u/φ(u)≤3 u^(1/8),        R(u)=∏_{ℓ|u, ℓ odd prime} ℓ/(ℓ−1) ≤ 2 u^(1/32)
+
+follow by keeping only primes 2,3,5 in the first product of factors >1 after normalization, and 3,5,7,11 in the second (check by integer powers; `13^31<12^32` and subsequent factors decrease). The first tail is at most
+
+    Σ_{k>B} 72 k^(−7/4) ≤ 96 B^(−3/4) < .015,
+
+using 4k(4k−1)≥12k² and φ(F)=192.
+
+For fixed q, bound (25) by `48·2^ω(q)/(φ(k)φ(m)φ(q))`. The sum of `1/(φ(k)φ(m))` over k<m with k+m=q is
+
+    (2/q) Σ_{1≤k<q} R(k) R(q−k)/k  ≤ (20/3) q^(−31/32) (1+log q),
+
+by symmetry (exactly one even factor) and `Σ_{k<q} R(k)/k ≤ (5/3)(1+log q)`. For the latter, expand the product over odd squarefree divisors and use `∏_{ℓ≥3 prime}(1+1/(ℓ(ℓ−1))) ≤ exp(1/2)<5/3`. Thus sum `640·2^ω(q) (1+log q) q^(−31/16)` over q>B, q≡7 (8). The summatory function of 2^ω on this class for x≥B is bounded by
+
+    2 Σ_{d≤√x, d odd} (x/(8d)+1) ≤ x(log x+5)/16
+
+by counting all divisors from the smaller end. Partial summation gives tail at most
+
+    (640·31/256) B^(−15/16) [(t+1)(t+5)h+(2t+6)h²+2h³] < .337,
+    t=log B<11.9,   h=16/15,   B^(15/16)>62000.
+
+**Small terms.** `scripts/z120_flow_orbit.c` computes upper sums through B by rounding each term up in units of 10⁻¹². It includes extra noncoprime k,m for the mixed sum, using the same positive expression (25) whether or not it is then the correct density. Since G=8 gcd(km,105), the compatibility mask and numerator factor φ(G)φ(J) depend only on k,q mod 105 for q≡7 (8). For overflow: `ω(q)≤6`, the largest denominator is ≤4B³, and the weight numerator before scaling is ≤192·64 (even on the extra pairs, G and J have no common odd factor *when the mask passes*, since G|q+1). The rounded sum for one q is ≤`B/2 + 10^12·192·64·q/(8φ(q))` using just the denominator factor 4φ(q), so together with the preceding total <10¹² checked after every q this fits uint64. Even B terms each of size `192·10^12` would not be a sufficient bound for the straight sum; there one can instead use that every weight is ≤1. Result: 311155725829 and 266814809195 units. Thus the total is <.312+.267+.015+.337<.95. ∎
+
+**Control at 3361 (EVIDENCE, exact single-engine check).** `scripts/z120_flow_switch.py` uses `2Dac≤p` with `D=km`, `4Dac>p`, `b=(ap+c)/(4Dac−p)` and all ordered splits D. There are 13 primitive Type I tuples in the ordering a<b, no straight or mixed match, and zero ordered `II₁` tuples by the earlier `EISEN` loop. For comparison at 7681, 31081 the `II₁` count is again zero, but both have mixed, and 7681 has straight as well. This refutes the proposed one-orbit switch **at the supplied labels**, not general ES. No other Type I template is excluded.
+
+```
+. ~/.bashrc
+ulimit -v 900000
+out=$(mktemp /tmp/z120_flow_orbit.XXXXXX)
+timeout 20 cc -std=c17 -O3 -Wall -Wextra -Werror scripts/z120_flow_orbit.c -o "$out" && timeout 60 "$out"
+timeout 30 uv run --offline --no-project python -B scripts/z120_flow_switch.py
+```
