@@ -7,6 +7,7 @@ from collections import defaultdict
 from fractions import Fraction as F
 from itertools import permutations
 from math import gcd, isqrt
+from pathlib import Path
 
 
 def prime(p):
@@ -106,6 +107,60 @@ def escape():
     print('escape at 2521, s=13:', [gcd(*row) for row in rows])
 
 
+def reps(p, x):
+    """All §7 ratios at one candidate, with a square root modulo k."""
+    k = 4 * x - p
+    for f in sqdivisors(x):
+        if f % 4 != 3 or x % f:
+            continue
+        root = next((r for r in range(1, k) if (p * r * r + f) % k == 0), None)
+        if root is None:
+            continue
+        for a in sqdivisors(x // f):
+            if x % (f * a):
+                continue
+            for b in sqdivisors(x // (f * a)):
+                if x % (f * a * b):
+                    continue
+                for i in range(3):
+                    if (p**i * root**2 * b - a) % k == 0:
+                        u, v = ((p*a, f*b), (a, f*b), (a, p*f*b))[i]
+                        assert p*x % (u*v) == 0 and (u + v) % k == 0
+                        yield x, f, a, b, i, root
+
+
+def try_replacements():
+    # All p-free slots at 97, not just the least one.
+    sol = triples(97)
+    assert sol == direct(97)
+    assert not any(list(reps(97, x)) for x in {x for v in sol for x in v if x % 97})
+    assert any(182 in v for v in sol) and any((97*r*r+7) % 631 == 0 for r in range(631))
+    screen = Path(__file__).resolve().parents[1] / 'data/z58/screens/star_prime_zeros.txt'
+    ps = [int(x) for x in screen.read_text().splitlines() if x and not x.startswith('#')]
+    for p in ps + [2521, 3361, 66529]:
+        hit = next((w for x in range(p//4+1, min(p, p//4+501)) for w in reps(p, x)), None)
+        print(f'{p} replacement (X,f,a,b,i,root):', hit)
+
+
+def prime_window_test():
+    # Check actual resplits, not inferred from root existence. Small hard-prime screen only.
+    count, record = 0, (0, 0)
+    for p in range(17, 1_000_001, 8):
+        if p % 840 not in (1, 121, 169, 289, 361, 529) or not prime(p):
+            continue
+        for k in range(11, p, 12):
+            if not prime(k) or pow(k, (p-1)//2, p) != p-1:
+                continue
+            x = (p+k)//4
+            if any((e+x) % k == 0 or (4*e+1) % k == 0 for e in sqdivisors(x)):
+                count += 1
+                record = max(record, (k, p))
+                break
+        else:
+            raise AssertionError(('prime window miss', p))
+    print('prime windows at hard primes through 1 million:', count, 'largest first (k,p)', record)
+
+
 def check_small():
     for p in (11, 17, 131, 241):
         assert not triples(p, 8)
@@ -127,3 +182,5 @@ def check_small():
 if __name__ == '__main__':
     check_small()
     escape()
+    try_replacements()
+    prime_window_test()
