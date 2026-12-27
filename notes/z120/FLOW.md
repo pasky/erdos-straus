@@ -2,12 +2,12 @@
 
 ## 0. Result
 
-Result: At each prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(2/33); at all sufficiently large such primes one common odd winding in this range supports ≫p^(25/33) prefix-free g words with edge-disjoint middles.
+Result: At each prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22); at all sufficiently large such primes one common odd winding in this range supports ≫p^(17/22) prefix-free g words with edge-disjoint middles.
 Label: PROVED (rel. the internal inputs in §2, including Bourgain–Gamburd and the `WINDSEMI` §19.6 integer pressure test; ineffective)
 Scope: A relaxation at one prescribed prime. Not winding one, Type II or ES. No external priority claim.
 Review: none
 Triage: RECORD (repository comparison only)
-STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 2/33, 25/33 respectively, rel. `notes/z120/FLOW.md` §§2–7 (whole directed cusp excursions; same upstream inputs; cross-review owed).
+STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/22, 17/22 respectively, rel. `notes/z120/FLOW.md` §§2–8 (whole directed cusp excursions, isolated near-coincidences; same upstream inputs; cross-review owed).
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND` = `notes/z115/MINWIND.md`; `WINDSEMI` = `notes/z116/WINDSEMI.md`.
 
@@ -38,7 +38,7 @@ Write B for the weight in **both** directions across a cut and Q for its outward
 
     Q ≫ B ≫ p^δ,         min(V(S),V(Sᶜ)) ≪ p^((1−δ)/3+o(1)) B.       (1)
 
-Here and below the exponent with o(1) means an arbitrarily small fixed loss, allowing the measure and constants to depend on that loss. The previous §19 argument pays p/T² in imbalance globally at cutoff T. We will pay a **local** compact-cell count divided by T. That count costs a multiple of the cut weight plus an exception of size about p/T², yielding p/T³ instead. Merely deleting small increments at the two ends of long grids would not give this saving.
+Here and below the exponent with o(1) means an arbitrarily small fixed loss, allowing the measure and constants to depend on that loss. The previous §19 argument pays about p/T² in imbalance globally at cutoff T. We will pay a **local** compact-cell count divided by T. That count costs a multiple of the cut weight plus an exception of size about p/T², yielding p/T³ instead. This gives an intermediate exponent 2/33 (§7). Finally §8 saves one more factor of T on the exception by distinguishing near-coincidence of one side from near-coincidence of two sides, giving 1/22.
 
 ## 3. Semicircle transport through a cusp pair
 
@@ -50,7 +50,7 @@ Set U=u∘f−u∘g. On **each** directed slit U is nondecreasing. At a crossing
 
 since the two directed straightened heights multiply to a/d. At the two ends of every private slit U is −log p,+log p, by the local degrees 1,p interchanged by the projections (`EISEN` §§5,8); on a common slit U is constant ±log p. Thus for 2≤R<p, the length of the U increment on each segment inside [−log R,log R] is a dual circulation μ_R. Indeed differences of the clipped potential telescope around cells, with constant values along the cut boundaries. Each whole private slit has mass 2 log R. Equivalently, integrate crossing at the level U=t with measure dt over this interval. Plateaus have zero contribution, and exceptional t (including vertex levels) may be omitted. This description uses only level crossings on slits, **not** regularity or connectedness of level sets in the interiors.
 
-Call a point deep when Y_f,Y_g>2. At a deep point on such a level either the two cusp signs agree, or both heights are ≤R. Treat the second case as follows: if signs are opposite then Y_f Y_g≤R; at least one might still be unbounded with R. For uniformity, include those points in a separate compact comparison as specified in §5. For equal signs, in translated cusp charts the coordinates are
+Call a point deep when Y_f,Y_g>2. If the cusp signs there are opposite then Y_f Y_g≤R at this level; these points will be covered by the compact comparison in §5. For equal signs, in translated cusp charts the coordinates are
 
     z=x+iy,          w=−H/z,           H=p/h²,
 
@@ -73,7 +73,7 @@ In 2, the deleted crossing need not be near the point at which the comparison us
 
 ## 4. A compact crossing costs weight, except at a small product
 
-Put H₀=max(1,Y) in a single chart. In this section 2≤R≤p^ε, p^ε≪A≤T and ε is sufficiently small, with R/A=o(1) (later A is a fixed small multiple of T). Fix C. Every private segment meeting
+Put H₀=max(1,Y) in a single chart. In this section 2≤R≤p^ε, p^ε≪A≤T and ε is sufficiently small, with R²/A=o(1) (later A is a fixed small multiple of T). Fix C. Every private segment meeting
 
     H₀(f) H₀(g) ≤ C R                                                 (2)
 
@@ -146,7 +146,7 @@ Every remaining crossing belongs to a **retained** arc path, of length O(T_R √
 
     V(X) ≪ p^(−2) + Σ R^(−K) T_R √R ((1+log R)n_R(X)+ B_R).          (8)
 
-**Correction needed in using (8):** multiplying the first term by T_R here would lose the entire gain. Instead charge the *length-weighted* starting mass directly. With √H≥10 R² the endpoint derivative calculation of §3 gives O(√R/√H) per cell and cusp pair. Multiply by O(1+√(HR)) for the path length: this costs O(R) per cell. For √H<10 R² the length itself is O(R³), costing O(R³(1+log R)) per cell. Each pair fixes H. Consequently we have the stronger bound
+The crude (8) loses the entire gain in its first term. Instead charge the *length-weighted* starting mass directly. With √H≥10 R² the endpoint derivative calculation of §3 gives O(√R/√H) per cell and cusp pair. Multiply by O(1+√(HR)) for the path length: this costs O(R) per cell. For √H<10 R² the length itself is O(R³), costing O(R³(1+log R)) per cell. Each pair fixes H. Consequently we have the stronger bound
 
     V(X) ≪ p^(−2) + Σ R^(−K) (R⁴ n_R(X) + T_R √R B_R)
          ≪ p^(32ε) (A B + E + T B) ≪ p^(32ε) T B.                 (9)
@@ -162,3 +162,78 @@ Apply (1) on cuts of the switch distance D from O₊ as in `WINDSEMI` §19.5. Pu
 This gives O(F log p) middle levels: in an increasing or decreasing dyadic band Z≤min(V_j,V_*−V_j)<2Z with Z≥1 there are O(F) jumps by summing after the first level in the band, and the bands below 1 cost O(1). Since δ>9/11, choose ε sufficiently small to absorb the logarithm with a strict power margin. Thus L=O(p^(2/33)). For bounded primes use existence of an odd return (`EISEN` §8) and enlarge the constant.
 
 The same proof works with unit-capacity real graph edges (cost one per edge), individual unit-capacity zero-cost attachments to forward and backward anchors from a new source and to a sink, and residual distances for a minimum-cost integral flow of value k≤c₁ p^δ. Here c₁>0 is small and fixed. As in `WINDSEMI` §19.7 a shortest path is well defined when reachable: a negative residual cycle would improve the cost. For a cut of finite distances ≤j with 0≤j<distance(sink), no used arc enters, since its reverse costs ≤0. Exactly k used arcs leave including attachments, so the cut is substantial on real cells. Their original w outflow is ≫p^δ by (6)–(7); at most O(k) of it is used. Thus the sink is reachable (otherwise apply the same proof to the reachable set), and at least half the outflow has tails at level j for c₁ sufficiently small. Hence the same growth inequality with a constant factor gives residual sink distance O(p^(2/33)), automatic if nonpositive. Augment by one and re-minimize. Decomposing at k=⌊c₁ p^δ⌋ and keeping at least half the paths gives ≫p^δ edge-disjoint middles with this length bound. Attach the directed initial and terminal paths and thin by the fixed factor in `WINDSEMI` §19.7 to make the g words prefix-free. The odd windings are O(p^(2/33)), and δ−2/33>25/33 gives the common-winding claim by pigeonhole. These are free generators by positivity on that tape. There is no disjointness claim for the attachments at O.
+
+## 8. Isolation of a weak door: fourth power instead of third
+
+We improve (1) by replacing 3 by **4** in its exponent. In particular (including the disjoint-middle argument) this gives
+
+    odd winding ≪ p^(1/22),          common-winding supply ≫ p^(17/22).    (10)
+
+The weak segment count in §4 is quadratic in the reciprocal threshold. But one nearly blocked side can be avoided by a walk. Two *different* such sides near a tile cost three small coordinates instead of two. It is important to also account for cells trapped in the narrow strip between two nearly coincident slits; merely rerouting the compact comparisons would not suffice.
+
+Write poly(R) for bounds C R^m with fixed exponents independent of ε,K,T,A and of the power b in T_R=T R^b. All occurrences up to (14) below involve only a bounded number of sums, products and fixed powers of these bounds, not iterations depending on parameters. Use first an arbitrary fixed b≥30; we take it sufficiently large at the end. Take A=cT with T=p^((1−δ)/4+ε), and 2≤R≤p^ε. Choose ε so small that every poly(R)/A below tends to zero, and similarly poly(R)/√p. Constants, as opposed to exponents, may depend on the previously fixed walk, on ε and K. The proof of (3) and the two deletion estimates still apply, with the new T_R.
+
+### 8.1. From a weak segment to a pair of aligned sides
+
+Work locally in the universal cover. Call an f slit flagged if it nearly matches a g slit as follows. In integral isometric cusp charts sending their respective **color-1** ends to ∞ and their other ends to 0, the determinant-one relative transformation from f to g is an integral determinant-p matrix divided by √p, with norm ≤C₁√R and both off-diagonal entries of absolute value ≤C₁ R⁴/A. Use sufficiently large fixed C₁ to cover the comparisons below; the two charts are unique projectively. The flags descend equivariantly. There are
+
+    ≪ poly(R) p^(1+ε)/A²                                               (11)
+
+flagged f sides in the cover. Indeed in the integral matrix neither off-diagonal can be zero: otherwise one diagonal has absolute value p. For given off-diagonals, the product of the diagonals is p plus their product, a nonzero integer O(p), hence use the divisor bound. For fixed charts mod 2 each matrix gives O(1) lifts: for chart maps U_f,U_g the matrix is projectively U_g Δ U_f⁻¹, and equality gives a simultaneous left action on the pair of slits by an element of Θ, leaving at most two signed classes. In particular there are boundedly many parity choices.
+
+A segment through (2) with full log increment <1/A lies on such a pair in this sense: an f segment is on a flagged f side, and a g segment is on a g slit nearly matching a side of the containing f tile. For travel on f, §4's first row gives c≪√(Rp)/A, b≪R³ c by the lower height. Those are exactly the two off-axis determinants for the encountered g slit. For the second row use the upper crossing by reversal. In the last row use b and c′, each ≪√(Rp)/A. These involve the old g target and the new g source, which are joined by a side of the same g quadrangle (the alternating colors on the four sides put this pair next to each other). Thus this **other** side is the matching one. All four entries are bounded by the same chart argument as in §4. Interchange f and g for the other assertion. The match in all cases identifies the color-1 ends with each other, not with the other ends.
+
+Two elementary geometric consequences will be useful:
+
+* A point of such a g slit in (2) is at distance ≤poly(R)/A from the matching f side.
+* For any fixed flagged f side L, on the part of (2) at distance ≤poly(R)/A from L, U lies in **one interval of length poly(R)/A**. Fix any one witness g slit in the definition of that flag.
+
+Indeed the normalized chart matrix is within poly(R)/A of a diagonal of determinant one: retain its first diagonal entry and use the reciprocal for the second, using the determinant and the norm bound. Both the diagonal and its inverse have norm poly(R). On the vertical axis at heights between 1/(C R) and C R the hyperbolic error of replacing one transformation by the other is poly(R)/A. For example, conjugate their relative transformation by the scaling taking i to the point; the resulting matrix differs from the identity by poly(R)/A. The same applies in reverse. On the vertical axes the signed functions u are log heights, so with the diagonal transformation their difference is constant. Use the Lipschitz bounds, projecting nearby points onto L; its height there is still in that range after a fixed enlargement. This proves both assertions.
+
+### 8.2. Two distinct flags nearby
+
+In the ball of any fixed radius l+2 in the **tree** of f tiles about a lift of a label, count distinct flagged sides, not incidences with neighboring tiles. The number of root labels with at least two such sides is
+
+    ≪ poly(R) p^(1+ε)/A³.                                              (12)
+
+This also counts a repeated quotient side with two different lifts in this ball. Here are details of the additional saving.
+
+Use the root f chart as domain and the g chart of one flag as range; write the integral matrix N of determinant p. Its normalized norm and inverse norm are O_l(√R), since the f chart changes are from a fixed finite set. The g chart changes between flags have integral entries of size O_l(R), by the two normalized matrices and the bounded f chart change. Two distinct f sides have at least three distinct ends. Thus for three distinct input lines represented by bounded primitive columns v_i we have integral primitive columns w_i of size poly(R) with
+
+    |det(N v_i/√p, w_i)| ≪ poly(R)/A,                1≤i≤3.
+
+The w_i directions are distinct: otherwise the nonzero integer |det(v_i,v_j)|, unchanged by the normalized matrix, would be ≤poly(R)/A by resolving the images parallel and perpendicular to the shared direction. All possibilities for these columns number poly(R). The three homogeneous constraints on a matrix mapping the v_i lines to w_i lines have rank three: transform both triples projectively to the two axes and their sum. Thus the exact kernel is spanned by a nonsingular integer P of norm poly(R) (use minors). Since a nonzero integral minor has size at least 1, N is within poly(R)√p/A of the line of P.
+
+Set Z=adj(P)N. It has determinant p det P, is within poly(R)√p/A of a scalar, and has norm ≤poly(R)√p. Hence
+
+    |(tr Z)²−4p det P| ≤ poly(R) p/A².
+
+In particular det P>0. There are O(1+poly(R)√p/A²) choices of trace, and at most O(1+poly(R)√p/A) choices of diagonal pair at a given trace. Neither off-diagonal can vanish, since otherwise one diagonal would be divisible by p and both are nonzero of absolute value <p. Use the divisor bound for their prescribed product. As A<p^(.2), this proves (12): P,Z recover N and its row line mod p determines at most two root labels.
+
+### 8.3. Walks avoiding the door and the strip left behind
+
+Keep the definitions of (4), (5), and the side X chosen in §5. In n_R(X) count a cell as regular if it has **some** point satisfying the compact bound there and at distance >q from every flagged side of its f tile, where q=poly(R)/A is a sufficiently large multiple of the first geometric error in §8.1. Denote the count by n_R^reg(X). Then
+
+    n_R^reg(X) ≪ R^K poly(R) (A B + p^(1+ε)/A³).                     (13)
+
+For this calculation take the fixed walk length l of §5 large enough for both the mean-zero norm and the probability of failing the shortest-row condition to be ≤1/100 (decrease η accordingly). Start from the retained labels whose anchors are in X. Their number is ≤half the number of **all** labels, by choice of X. By the mean-zero norm, averaged over this starting set, the probability of ending in it is ≤1/2+1/100. Discard departures from the retained set at the endpoint, the starts of (12), and walks using a flagged f side. At unexceptional starts, the latter cost has probability at most **1/3**: the lifted lazy walk is on the 4-regular tree and can encounter at most one fixed flagged edge. It has to hit the far end of that edge. The probability to ever hit a vertex at distance d≥1 is ≤3^(−d) by the nonnegative stopped martingale 3^(−distance). This leaves a fixed positive multiple of the starting mass minus the (12) error. Walks encountering a common side again cost O(1) overall.
+
+For each f step use a compact comparison staying a fixed positive distance from all f sides except the side crossed (inside each tile follow a spoke to its chosen middle). The g depth may grow with R as in §5. A weak g segment on the path would have to be near a flagged side of that tile by §8.1, impossible. A weak f segment would directly flag the side crossed. Thus (3) holds on all used segments. This bounds the number of retained anchors in X by O(J^K A B) plus the (12) error and O(1).
+
+For regular cells in tiles with anchor outside X use the path to the anchor from §5. It can stay away from all flagged sides by more than the first geometric error of §8.1. Indeed, while descending vertically from height >2 the distance to the two vertical sides increases, and the other sides are far away. On the fixed compact part use a geodesic to the anchor: distance to any side stays at least a constant times the lesser of the endpoint distances, with distances capped at 1. This follows e.g. by the hyperboloid interpolation formula: the sinh of signed distance to the side is linear on the hyperboloid and the two nonnegative interpolation coefficients sum to at least 1/cosh(D/2) for a segment of length D. Take q large enough to allow perturbations. The path thus crosses a cut g segment satisfying (3). As in §5 each tile has O(R⁴) relevant cells. This gives (13). The constants are chosen in order: fix the compact bounds for these paths, then C₁ and the geometric error, then q. None of the paths needs a detour with length depending on q.
+
+The nonregular cells counted by n_R(X) will be called strips. They lie in tiles with a flag, hence number O(poly(R) p^(1+ε)/A²) by (11) and the per-tile bound. Their accounting gains a further 1/A as follows, **per strip**:
+
+* The compact contribution to volume is ≤poly(R)/A. Indeed on all its qualifying points U belongs to at most four intervals as in §8.1. Integrate dt on each of at most eight sides.
+* For an arc endpoint in the strip, at least one of the flagged sides is within q. At f height ≥2 in the endpoint cusp chart this must be a vertical side. The abscissa is therefore confined to intervals of total width ≤poly(R)/A since the f height is ≤2R. For √H≥10 R² the endpoint derivative in §3 bounds the endpoint measure by poly(R)/(A√H), summed separately per cusp pair. In particular removed endpoints contribute ≤poly(R)/(A T_R). For retained paths starting here multiplication by path length costs ≤poly(R)/A. If √H<10 R² the length itself is poly(R), and the U intervals at the endpoints again give measure ≤poly(R)/A (at most two ends per pair per phase).
+
+All these uses of compact points are at C₀ of §5, including endpoints with product of heights ≤4R; points on a cell side count for that cell. Thus the strips do not have to be connected cheaply to a chosen anchor.
+
+### 8.4. Reassembly
+
+In (7) and the sharper volume calculation (9), use (13) for regular cells and the preceding strip bounds for the others. Consequently, with E′=p^(1+ε)/A³,
+
+    |B−2Q| ≪ p^(−2) + Σ poly(R) (A B + E′)/T_R,
+    V(X)   ≪ p^(−2) + Σ [poly(R) (A B + E′) + R^(−K) T_R √R B_R].   (14)
+
+For clarity the polynomials in R can differ, but in (14) their exponents involve neither K nor b: J^K/R^K is a fixed constant, and T_R is still displayed explicitly. Choose b fixed larger by at least two than all these exponents and at least 30, then ε sufficiently small, K>10/ε, then c sufficiently small. As before (6) holds since the constant-scale strong comparisons survive. Now E′/T=c^(−3)p^(δ−3ε)=o(B), so Q≥B/4 and V(X)≪p^((b+2)ε) T B. This proves the claimed replacement. The proof of §7, choosing ε yet smaller if necessary, gives (10) since (1−δ)/4<1/22 and δ−1/22>17/22. ∎
