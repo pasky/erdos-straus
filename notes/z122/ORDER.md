@@ -8,11 +8,11 @@ Round two (§§7–9): A sufficiently distant companion in the paired-center tes
 
 Label: PROVED (elementary, relative to [BRIDGE](../z121/BRIDGE.md) §§0,3 and [SPLICE](../z120/SPLICE.md) §§1–2 for the words, quadratic reciprocity; sharpness also uses Dirichlet; §5 also Siegel–Walfisz and the divisor bound, [SUMPROD_EXPAND](../z84/SUMPROD_EXPAND.md) §1 / [ES_JUGULAR](../z80/ES_JUGULAR.md) §11 for the two-unit-fraction criterion, [CROSS](../z121/CROSS.md) §3's harmonic method re-run below, [FRONTIER](../../FRONTIER.md) §2.1 for ★). Round two uses just elementary arithmetic, quadratic reciprocity and the two-term criterion proved in §5.
 
-Scope: All `u,w` at a prescribed prime; no fixed `v`. Classification at supplied pairs, **not** a proof of supply, ES or eventual ES. The §5 obstruction is at soluble primes and concerns a supplied pair, not all pairs or neighboring labels. Round two uses positive representatives and extends both indices to `1,…,p−1` independently of the BRIDGE graph. No global bound forcing (18)'s exit.
+Scope: All `u,w` at a prescribed prime; no fixed `v`. Classification at supplied pairs, **not** a proof of supply, ES or eventual ES. The §5 obstruction is at soluble primes and concerns a supplied pair, not all pairs or neighboring labels. §§7–8 use least positive residues and `1≤u,w<p` independently of the BRIDGE graph; §9 uses signed residues modulo `4d`. No global bound forcing (18)'s exit.
 
-Review: cross-model [Opus 5.5 §§0–3](../../data/z122/xreview/REVIEW_ORDER_OPUS.md), `e1143adba`, ACCEPT-WITH-FIXES on `fbdd37fa8`; F1–7 applied. Hand check of §§1–3, independent all-pairs replay at primes `1 mod 4` through 5981 and §3 family samples; upstream geometry and priority not re-audited. [Supplement S0–S6](../../data/z122/xreview/REVIEW_ORDER_OPUS.md) at `feda51834`: §§1–3 ACCEPT and §§4–6 ACCEPT-WITH-FIXES on `665ea4f18`; G1–4 applied. §4 and §6 checked by hand and finite replays, §5 construction and nine-slot tests sampled at 24 primes, asymptotic count audited by reading only. Round two §§7–9: none.
+Review: cross-model [Opus 5.5 §§0–3](../../data/z122/xreview/REVIEW_ORDER_OPUS.md), `e1143adba`, ACCEPT-WITH-FIXES on `fbdd37fa8`; F1–7 applied. Hand check of §§1–3, independent all-pairs replay at primes `1 mod 4` through 5981 and §3 family samples; upstream geometry and priority not re-audited. [Supplement S0–S6](../../data/z122/xreview/REVIEW_ORDER_OPUS.md) at `feda51834`: §§1–3 ACCEPT and §§4–6 ACCEPT-WITH-FIXES on `665ea4f18`; G1–4 applied. §4 and §6 checked by hand and finite replays, §5 construction and nine-slot tests sampled at 24 primes, asymptotic count audited by reading only. [Round two, Opus 5.5](../../data/z122/xreview/REVIEW_ORDER_OPUSC.md) at `fd6678967`: ACCEPT-WITH-FIXES on `defee4679..849d361f4`; H1–7 addressed, correcting H5's ★ classification in §8. Hand review of §0 edits and §§7–9, compatibility with MINIMUM `3c564d073`, §§5–6 interfaces only. Independent replay of (16)–(19) at all ordered pairs for primes `1 mod 24` from 73 through 5953, vanishing cases through 1249, §9 for all such primes below 60000 and larger samples, plus examples and seed checks. No re-audit of other upstream proofs or priority.
 
-Triage: METHOD-CX (§5; other results for WAVES only)
+Triage: METHOD-CX (§5); round two: NULL (WAVES only)
 
 STATUS delta: none
 
@@ -21,7 +21,7 @@ STATUS delta: none
 | F1 odd squares | The negative label used for the stronger threshold requires a nontrivial character. Positive winding one has this sign automatically; widths alone are square-blind. Round two requires a genuine negative label, in particular in (20). |
 | F2 numerator eight | The two shears use `4`, not an extra factor of two in the ET multiplier. E.g. BRIDGE §2 pays 241 at odd multiplier; 131 outside the prime class. Likewise (18)'s boundary uses `4|l+1`, not `8|l+1`. |
 | F3 composites | No supply or payment asserted at 4545. The prescribed level is prime, including for the centered inverses and (18)'s character computation. |
-| F4 restricted | No ★ restriction. At 409 e.g. `(u,v,w)=(117,2,1)` gives a payment. At 3361 the ordering permits both `(34,5,5)` and `(841,10,29)`. The narrower (18) boundary cannot be forced at the ★ zeros. |
+| F4 restricted | No ★ restriction. At 409 e.g. `(u,v,w)=(117,2,1)` gives a payment. At 3361 the ordering permits both `(34,5,5)` and `(841,10,29)`. The (18) boundary misses every ★ zero and even some ★ hits, e.g. `1249` at `(u,w)=(158,305)` (§8). |
 
 ## 1. Farey vertices before choosing the partner
 
@@ -247,7 +247,7 @@ A potential next step is to track the two reduced center lists jointly when pass
 
 ## 7. Round two — simultaneous centers: a size-free divisibility
 
-This part is independent of the interval proofs. Use the objective of [MINIMUM](MINIMUM.md) §7 (`3c564d073`, provisional), after [WILD](WILD.md) §9 (`669e02642`). All the identities and exits needed here are proved below. **Change of notation and domain:** now `p≡1 (24)` is prime, `1≤u,w<p` without the BRIDGE half cutoff, and **K** denotes a positive inverse, not (2). Put
+This part is independent of the interval proofs. Use the objective of [MINIMUM](MINIMUM.md) §7 (`3c564d073`, provisional), after [WILD](WILD.md) §9 (`669e02642`). All the identities and exits needed here are proved below. **Change of notation and domain:** now `p≡1 (24)` is prime, `1≤u,w<p` without the BRIDGE half cutoff, and **K** denotes a positive inverse, not (2). The letters `K,L,M,Q,U,C,D` are local to the new argument, not carried over from §§1–6. Put
 
     E=[−p]_{4u},   K=[−1/p]_{4u},     S=(p+E)/(4u),   R=(pK+1)/(4u),
     F=(EK−1)/(4u)=KS−R,              X=E−F,   U=K−F.
@@ -256,7 +256,7 @@ Brackets denote least positive residues. At w use `W,H,Z,V,G,Y,D₁` respectivel
 
     A=FW+GE−EW=EG−XW,      B=FH+GK−KH=KG−UH,     Γ=max(|A|,|B|).
 
-If A or B vanishes the corresponding opposite divisors at `X_E` or `pY*_K` pay as in §§5–6: reduction gives equal denominators of the two centers, and `4uF≡−1` at either denominator, likewise at w. We henceforth take `AB≠0`. The intended search requires at least one of `χ(u),χ(w)` negative, `χ=(·/p)`.
+If A or B vanishes the corresponding opposite divisors at `(p+E)/4` or `p(pK+1)/4` pay as in §§5–6: reduction gives equal denominators of the two centers, and `4uF≡−1` at either denominator, likewise at w. We henceforth take `AB≠0`. The intended search requires at least one of `χ(u),χ(w)` negative, `χ=(·/p)`.
 
 **A forced input and why not to insist on a balanced one.** At any odd negative `d<p/2` take `u=(p+d)/2`, `w=(p−d)/2`. With `k=[−1/p]_{2d}`, `l=2d−k`,
 
@@ -288,7 +288,9 @@ Indeed put `t=(XU−1)/F=4u−E−K+F≥0`. At `XU>1`, `EK=4uF+1≤4u XU` and al
     A=−U,     B=−X,       χ(w)=−1,
     E | p+1−4u K(Z−1),            (E,K) | p+1.                         (18)
 
-In particular the branch pays ★ if `Z=1` (equivalently `w>p/4`), if `XU=1`, or more generally if `(E,K(Z−1))` has a prime factor `3 mod 4`. Otherwise `4u< (Γ+1)²`. Thus (17) always binds when w is positive in character. It also binds for a hypothetical failure with `w>p/4`, **even if w is negative**. This changes the search position: no payment at either displayed index is required.
+In particular the branch pays ★ if `Z=1` (equivalently `w>p/4`), if `XU=1`, or more generally if `(E,K(Z−1))` has a prime factor `3 mod 4`. If `XU>1` (in particular when none of these exits applies), `4u<(Γ+1)²`.
+
+Thus (17) always binds when w is positive in character. At a hypothetical ES failure, **every** `AB≠0` pair with `w>p/4` has `L≠0`, even if w is negative, so (17) gives `p<16u²(1+Γ²)`. For `L=0, Z>1` the boundary test needs no payment at u or w; its sufficient conditions need not hold.
 
 *Proof.* From (16) and `(U,K)=(X,E)=1`, `U|A`, `X|B`. Since `AB=XU` we have `n=±K, m=±E` with matching signs, necessarily minus since `n,m≡1 mod 4`. In particular
 
@@ -304,7 +306,7 @@ For the transfer use `pF=ER−S` and `(KZ−U)4w=pK−E`. Put `C₀=KZ−U`. The
 
     EV=pX−C₀,      S−C₀=E(R+V−p).
 
-Indeed multiply the second of the three displayed factor identities by p and use `4wV=pH+1`. This gives `S≡C₀=F+K(Z−1) mod E`. Now `p=4uS−E` and `4uF≡−1 mod E` prove (18). If `Z=1` then `E|p+1`; if `XU=1` then `E=K`, also sufficient. Any prime `l=4C−1` dividing `p+1` gives `p=4Cz−1−z`, `z=(p+1)/l`, with denominators `Cz,pC,pCz`. Otherwise `t>0` and
+Indeed multiply the second of the three displayed factor identities by p and use `4wV=pH+1`. This gives `S≡C₀=F+K(Z−1) mod E`. Now `p=4uS−E` and `4uF≡−1 mod E` prove (18). If `Z=1` then `E|p+1`; if `XU=1` then `E=K`, also sufficient. Any prime `l=4C−1` dividing `p+1` gives `p=4Cz−1−z`, `z=(p+1)/l`, with denominators `Cz,pC,pCz`. If `XU>1` then `t>0` and
 
     4u=F+t+X+U≤XU+X+U≤(Γ+1)²−1
 
@@ -318,9 +320,11 @@ The same statement holds on interchanging the layouts, i.e. `K≤H` and either `
 
 **Example.** At `p=358681≡1 (840)` (primality by trial division through 598), `u=17,w=321318`, the rows `(E,K,F,S),(W,H,G,Z)` are `(19,43,12,5275),(926591,473519,341374,1)`. Here `A=−31,B=−7`, `G>XU+Γ²` and `w>4u(u+Γ²)`. Neither `F|uS²` nor `G|wZ²` holds. The boundary transfer gives `p+1=19·18878`.
 
+**Survivor at `Z>1` (correction to H5 of the review at `fd6678967`).** At `p=1249`, `u=158,w=305` the rows `(E,K,F,S),(W,H,G,Z)` are `(15,295,7,2),(1191,631,616,2)`. Thus `X=8,U=288,A=−288,B=−8,L=0`, `χ(u)=+1,χ(w)=−1`. Here `Z=2`, `(E,K)=(E,K(Z−1))=5`, and `p+1=2·5⁴`. No `3 mod 4` prime is available on this boundary; neither `F|uS²` nor `G|wZ²` holds. This is **not a ★ zero**: `1249=4·5·66·1−5−66` gives `(u,B,C)=(5,66,1)` in [FRONTIER](../../FRONTIER.md) §2.1's notation. Compare the actual ★ zeros through `10⁶` in [PARITY_AUDIT](../../PARITY_AUDIT.md) §5: the first two are 409 and 577, the next is 5569. Thus (18) alone at `Z>1` does not force the displayed boundary exit.
+
 ## 9. Back to one actual source: two signed remainders and a simultaneous drop
 
-To seek supply rather than just bound Γ, I also tried continuing *from* a negative d before the reset to `w=1`. Here the letters are local. Take any odd negative prime `d<p/2`, in particular the least nonresidue. Use the **signed** representatives
+To seek supply rather than just bound Γ, I also tried continuing *from* a negative d before the reset to `w=1`. Notation resets here: `U,W,S` are **not** those of §7; `T,M,Q,a,b,h` are also local to §9. Take any odd negative prime `d<p/2`, in particular the least nonresidue. Use the **signed** representatives
 
     −p≡σ W,      −1/p≡τ T      mod 4d,      0<W,T<2d,     σ,τ∈{1,−1}.
 
