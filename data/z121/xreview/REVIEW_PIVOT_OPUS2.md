@@ -147,10 +147,10 @@ is no §7 script at either pin. Run under `ulimit -v 1000000`, one process, less
 * R2: "defects fall from `p^(.5+o(1))`": in fact `r_0≤√p·H^{−1000}`, so write `≤p^{.5}`.
 * R3: say that `J` even is used only in the unconditional variant.
 * R4: note that `z_J<z_{J−1}` uses `p^σ≫H^{E_J/4+2E_{J−1}}`.
-* R5 (input REM §5, not §7): the exhaustiveness proof of (12) derives `4rz*≡bR (m)` by cancelling `r`. This needs
-  `gcd(r,m)=gcd(vt,m)=1`, which is not stated; at `m=Q`, `gcd(t,Q)` can exceed 1 in general. §7 uses only the
-  sufficiency direction, and at §7 sites `gcd(r,m)=1` holds anyway (`Q≡−δ^{−1} (16t)`, `Q≡−1 (v)`, and `δλ` is prime
-  to `vw`). Flag this to REM's reviewers.
+* ~~R5~~ **Retracted** (after the director's challenge, 2026-12-28). REM §5 gets the second congruence without
+  cancelling anything: multiply `4bz≡r (m)` by `4z*` to get `4rz*≡16b zz*≡bR (m)`, using `16zz*≡R (m)`. No coprimality
+  of `r` and `m` is needed. My original objection came from multiplying by `rb` instead, which does need a cancellation.
+  There is no gap in REM (12)'s exhaustiveness on this point.
 
 ## 5. Debate and challenge: is this a "main positive advance"?
 
