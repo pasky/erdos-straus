@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For almost all primes, no long small-width PIVOT (7) chain with the aggregate factor budget (3) reaches even a small defect, including by testing fresh large diagonals from small-coefficient bilinear expressions at the output; §6 gives a separate Type I exit with `v∤q` on a progression.  Label: PROVED (elementary except for Mertens and Brun–Titchmarsh; prime-density and infinitude interpretations use the fixed-AP PNT).
-Scope: §1 gives the exact reverse test at prescribed p. §§2–5 are an obstruction to programming endpoints, **not** to the long drops of [PIVOT §7](../z121/PIVOT.md) themselves. No prime bands, sign, fresh-factor hypothesis, or bound on the initial level. The last five multiplier pairs need no factor budget. Shorter paths, high factor counts, exits not in §2 and ordinary ES remain open.
-Review: none
+Result: Outside `≪X/(log X)²` integers `p∈[X,2X]`, no small-width PIVOT (7) chain of length `J≥C√(log log X)` with the aggregate factor budget (3) reaches defect `≤H=exp(ηJ²)`, even testing fresh diagonals `E≥√p/H` from (4) with coefficients `≤H` in absolute value; §6 gives a separate Type I exit with `v∤q` on a progression.  Label: PROVED (elementary except for Mertens and Brun–Titchmarsh; prime-density and infinitude interpretations use the fixed-AP PNT).
+Scope: §1 gives the exact reverse test at prescribed p. §§2–5 are an obstruction to programming endpoints, **not** to the long drops of [PIVOT §7](../z121/PIVOT.md) themselves. No prime bands, sign, fresh-factor hypothesis, or bound on the initial level. The last five multiplier pairs need no factor budget. The constants are unspecified; `J≤2 log log X` eventually, so the length range needs `log log X ≥ C²/4`. Shorter paths, high factor counts, fresh sites with smaller E, links with larger coefficients and ordinary ES remain open.
+Review: [Opus cross-review](../../data/z122/xreview/REVIEW_BACK_OPUS.md) at `d8566614b`, ACCEPT-WITH-FIXES (R1–4 applied, including the coprimality repair in §6; independent finite checks in review §4).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -36,7 +36,7 @@ Indeed `j=u′` satisfies `Nj=gp+k`, `aj=q≡−1 mod g`. In particular `(j,g)=1
 
 All integrality conditions follow by substitution; e.g. `w=qu−pt`. The penultimate least-v test is exactly `(v−1)k<δj`; `p>16w²` is `(δj+k)²<p`. Test any desired signs and earlier steps separately. We obtain `p=4Djk−(j+k)/g`, giving denominators `Djk,pgDj,pgDk`. At J steps `g=4^J t₀`; there is no freedom to cancel that factor by splitting a common gcd out of the endpoint.
 
-**Cheapest overlap.** The two classes in (2) are compatible iff `δ≡1 mod 4d`, `d=(a,k)` (given `ak≡1 mod g`). Their joint modulus is `4gk·a/d`. At `g=4,8`, any odd k allows `v=k,δ=1`; the second class then costs nothing, but the divisor in the first is still needed. This choice has old defect `k²` and `u=gD`. After even **one** earlier step u must be odd, as must v. Then `N≡−1 mod 8` forces `δ≡5 mod 8`, so `δ≥4d+1`, and the extra modulus factor `a/d` exceeds `4v`. Thus cheap overlap is not an iterable replacement for the fractional-part window.
+**Cheapest overlap.** The two classes in (2) are compatible iff `δ≡1 mod 4d`, `d=(a,k)` (given `ak≡1 mod g`). Their joint modulus is `4gk·a/d`. At `g=4,8`, any odd k allows `v=k,δ=1`; the second class then costs nothing, but the divisor in the first is still needed. This choice has old defect `k²` and `u=gD`. After even **one** earlier step u must be odd, as must v. Then `N≡−1 mod 8` forces `δ≡5 mod 8`, so `δ≥4d+1`, and the extra modulus factor `a/d` exceeds `4v`. Assessment: cheap overlap is not an iterable replacement for the fractional-part window.
 
 There is a similar asymmetric Type I attempt. Drop the new tie on N and replace the first congruences in (2) by `ak≡p mod g`, `N≡−p mod 4gk` with `(p,g)=1`, keeping `N | gp+k, N ≡ −δ mod 4a`. These are again equivalent to the corresponding last factorization with `aj≡−1 mod g` (now `pj≡−k mod g`). Then `x=(p+N)/4` gives denominators `x,pjx/k,jx/g`. The extra congruence is compatible only if `δ≡p mod 4d`, and if `k<p` then `k|j+g` since `N(j+g)=g(p+N)+k` and `(N,k)=1`. We do not obtain this divisor either. The obstruction below concerns (1), not this change of sheet.
 
@@ -55,7 +55,7 @@ Let `X→∞`, `L=log log X` (natural logs). There are absolute `c,η>0`, C larg
 
   The coefficients are arbitrary integers. In particular **`r_J≤H` itself is excluded** outside this exceptional set: `q_J>√p` below and one takes `E=q_J`. No sign or width guard at the new site is needed.
 
-In PIVOT §7 even with the sign adjustments, `ω(a_i)≤4` and `J≍L`. The theorem applies if one changes any of the CRT and rounding choices within the displayed hypotheses. In contrast, the theorem says nothing against the actual endpoint bound `r_J≪p^.4`, which is much larger than H. The point of (4) is to allow a completely new split and even a change of the level from `t_J`, not just the inverse image (2).
+In PIVOT §7, `ω(a_i)≤2` before the sign adjustments and `≤4` after them (the factors `λ_i,λ_{i+1}`), and `J≍L`. The theorem applies if one changes any of the CRT and rounding choices within the displayed hypotheses. In contrast, the theorem says nothing against the actual endpoint bound `r_J≪p^.4`, which is much larger than H. The point of (4) is to allow a completely new split and even a change of the level from `t_J`, not just the inverse image (2).
 
 ## 3. Size growth and the actual CRT index
 
@@ -85,7 +85,7 @@ Every `a_i` is odd, so the inherited part `b_i|S_i`, and `a_i|S_{i+1}`. No copri
 
 by (5), `a_i≥a_{i−1}`, and the product bound. At least one of two successive fresh parts has enormous size, even if a large factor was deliberately carried through a reset.
 
-Moreover `Z_{m+1}≤X^{1/32}` by four squarings to J. Thus `S_m≤(16/3)^m Z_m Z_{m+1}≤X^.1` by `a_{m−1}<(4/3)v_m`. Both `q_m,u_m` exceed `X^.4`: for u use `u_m>√p t_m Z_m/v_m` and `v_m<4Z_{m+1}`. Both moduli are smaller, so dyadically counting the two progressions in `q_m u_m≤3X t_m` gives at most
+Moreover `Z_{m+1}≤X^{1/32}` by four squarings to J. Thus `S_m≤(16/3)^m Z_m Z_{m+1}≤X^.1` by `a_{m−1}<(4/3)v_m`. Both `q_m,u_m` exceed `X^.4`: for u use `u_m>√p t_m Z_m/v_m` and `v_m<4Z_{m+1}`. Both moduli are smaller, so dyadically counting the two progressions in `q_m u_m=pt_m+w_m≤3X t_m` gives at most
 
     O(X t₀ log X / S_m)                                                   (7)
 
@@ -123,7 +123,7 @@ by Brun–Titchmarsh on dyads and Mertens. This estimate is uniform in the fixed
 
 Consequently the log cost is at most
 
-    −∑_{marked i} log(4t_{i−1}) + O((J+M) log((B+1)L)).                    (10)
+    −∑_{marked i} log(4t_{i−1}) + O((J+M) log((B+1)(M+1)L)).              (10)
 
 The saving is at least `c₂ J(J+log t₀)` with absolute `c₂>0`. To justify the exponent overhead, first take `log t₀>L³`; even `B=⌈4 log X⌉` suffices by §3 and the error `O((J+M)L)` is negligible. Otherwise take `B=⌈L⁶⌉`. If this bound fails, some fresh slot has exponent `>L⁶/J`, costing `≪exp(−c₃ L⁵)` by the geometric tail of `∑_{l≥2} l^{−e}`. Use the crude B and no marks for that exceptional sum, specifying the slot and paying `O((J+M)L)` on the log scale. This is negligible even for `log t₀=L³`. With `B=⌈L⁶⌉` the error in (10) is `O(J log L+η J²)`. Take η sufficiently small. This proves (8).
 
@@ -133,7 +133,7 @@ By (7)–(8) the number of possible pairs at m is at most `X t₀ exp(−c₄ J(
 
     X t₀ exp(−c₅ J(J+log t₀))                                             (11)
 
-pairs at J, increasing C if needed. The losses `log(Y/(Xt₀))=O(J)` and `O(log log Y)=O(L)` in the log estimates are absorbed. No multiplier budget on these last steps was used.
+pairs at J, increasing C if needed. Explicitly a bound N at m becomes `N^(1/32) (Y·polylog Y)^(31/32)`, so `c₅≍c₄/32` after absorbing `log(Y/(Xt₀))=O(J)` and `O(log log Y)=O(L)`. We fix a small initial upper bound on η, then `c₁` through `c₅` uniformly, then shrink η and finally enlarge C. No multiplier budget on these last steps was used.
 
 For a proposed fresh site, put `z=ŝ ŵ` with hats on its letters. As in [REM §1](../z121/REM.md),
 
@@ -176,13 +176,13 @@ This is the Type I cut of [ESCAPE §1](../z121/ESCAPE.md) on the stripped data `
                         dδu + (p−δ)/(4m) ≡ 0 mod 4t,
                         k | w+δt.                                       (14)
 
-Indeed `q/d` is prime to m and to `wt`, so k is prime to `4mtδj`, and it is also prime to p. The first two tests give exactly divisibility by `4T`. Use `j(p+N)=p(j+T)+k` and `δ(j+T)=4m(w+δt)−k` for the other. The denominators are `x,pjx/k,jx/T` with `x=(p+N)/4`. In particular δ need **not** be 1: the requirement `m | (p−1)/4` of the untilted test is replaced by a specific class of an actual divisor of `q/d`.
+Indeed `q/d` is prime to m and to `wt`, so k is prime to `4mδj`, and it is also prime to p since `k<p`. The first two tests give exactly divisibility by `4T`. Use `j(p+N)=p(j+T)+k` and `δ(j+T)=4m(w+δt)−k` to see `k | p+N` iff `k | w+δt`. If a prime ℓ divides `(k,t)`, then `ℓ|N` by `Nj=Tp+k`, so both sides of (14) are false. Otherwise `(k,4T)=1` and the tests combine. The denominators are `x,pjx/k,jx/T` with `x=(p+N)/4`. In particular δ need **not** be 1: the requirement `m | (p−1)/4` of the untilted test is replaced by a specific class of an actual divisor of `q/d`.
 
-For example take `p=161569` (289 mod 840, trial division through 401) and
+**Finite check (direct substitution and trial division).** Take `p=161569` (289 mod 840, trial division through 401) and
 
     (t,q,u,v,w,r)=(4,1935,334,35,14,25),
     (d,m,δ,j,T,k,N)=(5,7,9,43,112,5,420831).
 
 Direct substitution gives `(p−δ)/(4m)=5770`, `dδu+5770=20800`, `w+δt=50`. The denominators are `145600,202310239040,55900`. Yet `v∤q` and even `7∤(p−1)²`. The example persists for primes `p≡161569 mod (840·1935·2240)` with `u=(4p+14)/1935`: the inputs to (14) retain their required residues, the progression is reduced, and `χ_p(q)=−1` by reciprocity (`1935^{80784}≡−1 mod 161569`).
 
-**Gap and next bridge.** Try choosing the **uncancelled** factor m and the divisor δ first, then varying d and j to synchronize `4mw−δj | w+δt` with the single u digit in (14). This does not require the terminal tie `N≡−1 mod 4T` of (1). In particular one can seek `m∤(p−1)²` unlike a shared-v exit, but one still needs the two divisibilities at the same launch. Neither that supply at prescribed p nor a continuation of the high-factor-count (1) chains to a terminal is established.
+**Gap and next bridge (Assessment).** Try choosing the **uncancelled** factor m and the divisor δ first, then varying d and j to synchronize `4mw−δj | w+δt` with the single u digit in (14). This does not require the terminal tie `N≡−1 mod 4T` of (1). In particular one can seek `m∤(p−1)²` unlike a shared-v exit, but one still needs the two divisibilities at the same launch. Neither that supply at prescribed p nor a continuation of the high-factor-count (1) chains to a terminal is established.
