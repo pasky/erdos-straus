@@ -2,15 +2,15 @@
 
 ## 0. Status
 
-Result: At every sufficiently large prime 1 mod 4, both B exponents can change in ≫ log p literal remainder steps **inside (3) at fixed (q,z), stopping at r>1**; §6 forces one further signed reset at a different diagonal if χ(7)=1, but §7 constructs soluble inputs with other starts trapped against alternating the three reset rows.
+Result: At every sufficiently large prime 1 mod 4, both B exponents can change in ≫ log p literal remainder steps **inside (3) at fixed (q,z), stopping at r>1**; §6 forces one further signed reset at a different diagonal if χ(7)=1, but §7 constructs soluble inputs with other starts trapped against alternating the three reset rows, including a trapped output of a signed dyadic repair in §7.1.
 
-Label: PROVED relative to [UNWIND](../z120/UNWIND.md) §§9,12 (activation and the short quadratic twist), [EISEN](../z114/EISEN.md) §§5–6,8, the classical second derivative estimate, Erdős–Turán, PNT in fixed progressions and Dirichlet. §4's least-nonresidue launch also uses Burgess. §6 uses §§2,4,5 and the §2 analytic inputs. §7 also uses Linnik, Siegel–Walfisz, Mertens and the lower linear sieve.
+Label: PROVED relative to [UNWIND](../z120/UNWIND.md) §§9,12 (activation and the short quadratic twist), [EISEN](../z114/EISEN.md) §§5–6,8, the classical second derivative estimate, Erdős–Turán, PNT in fixed progressions and Dirichlet. §4's least-nonresidue launch also uses Burgess. §6 uses §§2,4,5 and the §2 analytic inputs. §§7–7.1 also use Linnik, Siegel–Walfisz, Mertens and the lower linear sieve (ineffective onset via Siegel–Walfisz); §7.1 uses [PIVOT](PIVOT.md) §7 (7) as an identity only.
 
-Scope: Pointwise signed active prefixes, not a chain to 1. In §3 even excess 1 can require an unbounded increase of the smaller Type II diagonal in terms of the small source data. §4 gives activation at `p>16r²` without a q cutoff; §5 classifies sufficiently large product-divisor resets. §6 gives a **single** further step to a fresh return, not iteration or payment. §7's traps concern specified starts, not the independent choices in [PIVOT](PIVOT.md) §7. The constructed trap primes have ★. No proof of ES or eventual ES.
+Scope: Pointwise signed active prefixes, not a chain to 1. In §3 even excess 1 can require an unbounded increase of the smaller Type II diagonal in terms of the small source data. §4 gives activation at `p>16r²` without a q cutoff; §5 classifies sufficiently large product-divisor resets. §6 gives a **single** further step to a fresh return, not iteration or payment. §7's traps concern specified starts, not the independent choices in PIVOT §7. The §7.1 predecessor meets `p>16r₀²`, not `p>16w₀²`. The constructed trap primes have ★. No proof of ES or eventual ES.
 
-Review: cross-model [Opus §§0–3](../../data/z121/xreview/REVIEW_REM_OPUS.md) at `a9ee07be0`, [Opus §§4–6](../../data/z121/xreview/REVIEW_REM_OPUS2.md) at `b774e1d91` (accept with wording, prior-art and scope fixes, applied). §7 pending.
+Review: cross-model [Opus §§0–3](../../data/z121/xreview/REVIEW_REM_OPUS.md) at `a9ee07be0`, [Opus §§4–6](../../data/z121/xreview/REVIEW_REM_OPUS2.md) at `b774e1d91`, [Opus §§7–7.1](../../data/z121/xreview/REVIEW_REM_OPUS3.md) at `c6caade75`, `b786c9e01` (accept with wording, prior-art and scope fixes, applied).
 
-Triage: BARRIER-SCOPED (merge §3 into the least-nonresidue/WILD line in FRONTIER §6; §7 specific to these resets); §2 alone NULL.
+Triage: BARRIER-SCOPED / METHOD-CX (merge §3 into the least-nonresidue/WILD line in FRONTIER §6 and §§7–7.1 into one REM/PIVOT reset line); §2 alone NULL.
 
 STATUS delta: none
 
@@ -233,18 +233,22 @@ All are positive integers: `Q≡−1 mod 16t`, `δ≡1 mod 16t`. In fact `m I=p 
 
 ## 7. Alternating the rows: a persistent obstruction
 
+Notation local to §7: A,B are the reduced numerator and denominator, not run exponents; `B_new` is the new first-tape B exponent. F,L,C,Y denote the progression modulus, auxiliary prime, exponent bound and sieve cutoff below.
+
 **Invariant (PROVED, elementary).** Write `r/b=A/B` in lowest terms, `b=4vt`, so A is odd and `4|B`. In **any** of the resets (12), the new B-exponent product is `T B_new=z*` in the notation of (1). Thus row 3 preserves `r/b` exactly. Either of the other rows requires
 
-    M₀ | Bp+A,        M₀≡−h mod 4B       for some h|A.                (15)
+    M₀ | Bp+A,        M₀≡−g mod 4B       for some g|A.                (15)
 
-Indeed in row 1 one has `z/U=A/B`, so `B|U` and `m | Bp+A` by (1). In row 2 set `h=gcd(A,R), K=R/h`. Then `z/V=(A/h)/(B K)` in lowest terms. Thus `B K|V`, `m=K M₀` with `M₀≡−h mod 4B`. Also `m | K(Bp+A)` by multiplying `m|4z+p` by `B K`. This proves (15), with **no size hypothesis to apply this necessary condition to the rows themselves**. Splitting differently, or exchanging tapes, cannot change the reduced ratio.
+Indeed in row 1 one has `z/U=A/B`, so `B|U` and `m | Bp+A` by (1). In row 2 set `g=gcd(A,R), K=R/g`. Then `z/V=(A/g)/(B K)` in lowest terms. Thus `B K|V`, `m=K M₀` with `M₀≡−g mod 4B`. Also `m | K(Bp+A)` by multiplying `m|4z+p` by `B K`. This proves (15), with **no size hypothesis to apply this necessary condition to the rows themselves**. Splitting differently, or exchanging tapes, cannot change the reduced ratio.
 
-**Trap theorem (PROVED rel. Dirichlet/Linnik, PNT, Siegel–Walfisz, Mertens, lower linear sieve and §1 activation).** Infinitely many ★-soluble primes `p≡1 (840)` have signed chains (4) of length `≫log log p` ending at defect 5 with excess 1, both diagonal signs negative, and the following properties **from this bottom**:
+**Trap theorem (PROVED rel. Dirichlet/Linnik, fixed-progression PNT, Siegel–Walfisz, Mertens, lower linear sieve, §1 activation and (2), §2 (4), §5 (12); ineffective).** Infinitely many ★-soluble primes `p≡1 (840)` have signed chains (4) of length `≫log log p` ending at defect 5 with excess 1, both diagonal signs negative, and the following properties **from this bottom**:
 
 * No succession of the three row formulas (12) subject to (1), in any order, even allowing arbitrarily high intermediate defects, reaches 1. This part needs no `m|qQ` restriction and allows interleaving arbitrary moves preserving `r/b`, e.g. `(q,v,u)→(d q,d v,u/d)` with t fixed, whenever integral and legal.
-* Even use the whole arithmetic reset (1) at **any divisor of the current `qQ`**, recomputing that product after each step. No nonincreasing path reaches 1, without any sign or activation restrictions. One may even allow defects up to `H∼log log p` if at each output either at least one of its two diagonals has negative character or `2W<m`. This includes signed §4 resets without a cutoff on m.
+* Even use the whole arithmetic reset (1) at **any divisor of the current `qQ`**, recomputing that product after each step. Without any sign or activation restrictions, every nonincreasing path is stationary in `(r,b,qQ)` at `r=5`: no divisor of that product pays. No path reaches 1 even allowing defects up to `H∼log log p` if at each output either at least one of its two diagonals has negative character or `2W<m`. This includes signed §4 resets **at divisors of the current product, with defects ≤H**, without a cutoff on m.
 
-The obstruction does not cover arbitrary resets to unrelated diagonals. It does not say all upper sites in the chain, or the specific §6 starts, are trapped.
+The obstruction does not cover arbitrary resets to unrelated diagonals, or general (1)-resets at product divisors that leave the H budget, where (12) need not be exhaustive, and then return. It does not say all upper sites in the chain, or the specific §6 starts, are trapped.
+
+**Scale.** These are chosen thin families with `b≍(log p)^5` and `q≤(log p)^{O(1)}` at the bottom, not a typicality claim or a trap in the `q≍p^.49` regime of §2. In this first construction ★ already pays at `L≤2H`; §7.1 uses `3H<L≤6H` instead.
 
 *Proof.* Take large X, `H=⌊log log X⌋`, M the largest power of four at most `log X` and `L∈(H,2H]` a prime 3 mod 4. Set `t=2` and take `v≍(log X)^5`, `v≡−(M−1)/3 mod M, v≡1 mod 5`, divisible by L and every odd prime through H except 5. This CRT modulus is `(log X)^{2+o(1)}`. Put `b=8v` and take a prime q satisfying
 
@@ -258,7 +262,7 @@ using one fixed lift modulo `q²` with `q²∤bp+5`. This is a reduced class of 
 
 We can require **all** prime factors of `Q=(bp+5)/q` to exceed `Y=(log X)^{C+10}`. Indeed primes dividing `5bF` are already absent. At each other prime ℓ through Y one forbids one unit class of p. Siegel–Walfisz on all squarefree products up to `Y⁴` gives densities `1/φ(d)` on these products with total remainder smaller than `X/(F log² X)` by taking the arbitrary log saving sufficiently large. The dimension-one lower linear sieve at level `Y⁴` gives `≫X/(φ(F) log X log Y)` primes: Mertens gives the dimension bound and product `≫1/log Y` even on including every odd prime in the product.
 
-We now exclude (15), i.e. divisors of `qQ` congruent to `−1` or `−5 mod 4b`. Neither q nor Q works: q is `−1 mod 8` and `−5 mod 4v`; Q is `−1 mod 4v` but `8v∤Q+1` by odd u. Nor do 1 or `qQ≡1 mod 4` work. Thus some `Y<d≤√Q` dividing Q must lie in one of at most eight fixed unit classes modulo `4b` (take out the possible q, then take the complement inside Q if necessary; Q is fixed and invertible modulo `4b` since `p≡1 mod 4`). Each such d is prime to `bF`, so it costs at most `X/(Fd)+1` integers in the progression. Their total is
+We now exclude (15), i.e. divisors of `qQ` congruent to `−1` or `−5 mod 4B`. Neither q nor Q works: q is `−1 mod 8` and `−5 mod 4v`; Q is `−1 mod 4v` but `8v∤Q+1` by odd u. Nor do 1 or `qQ≡1 mod 4` work. Thus some `Y<d≤√Q` dividing Q must lie in one of at most eight fixed unit classes modulo `4B` (take out the possible q, then take the complement inside Q if necessary; Q is fixed and invertible modulo `4B` since `p≡1 mod 4`). Each such d is prime to `bF`, so it costs at most `X/(Fd)+1` integers in the progression. Their total is
 
     ≪ (X/F)(1/Y + log X/b) + √(bX),
 
@@ -270,15 +274,15 @@ Finally as long as that ratio is unchanged the current defect, coefficient and p
 
 **Corollary.** In another construction with `t=4` instead of 2 the same theorem holds, and its bottom is also reached by one strict signed first-row reset of [PIVOT](PIVOT.md) §7 (7) with `δ=13` from odd `u₀`, where (13) fails. This concerns the reset formula with activation by (11), **not** PIVOT's specific simultaneous rounding construction or its stronger preceding-site bound on w.
 
-Here are the changes to the proof. Keep H and M but prescribe `p≡1 mod lcm(1,…,3H)`, `3H<L≤6H`. Use `b=16v` and `q=13f` with f prime. Keep v's size and residues modulo M and 5, take `v≡2 mod 7, v≡7 mod 13², v≡1 mod L`, and make v divisible by all odd primes through 3H other than 5,7,13. The CRT modulus is now `(log X)^{4+o(1)}`. Require
+Here are the changes to the proof. Keep H and M but prescribe `p≡1 mod lcm(1,…,3H)`, `3H<L≤6H`, retaining `p≡−1 mod L` to enforce ★. Use `b=16v` and `q=13f` with f prime. Keep v's size and residues modulo M and 5, take `v≡2 mod 7, v≡7 mod 13², v≡1 mod L`, and make v divisible by all odd primes through 3H other than 5,7,13. The CRT modulus is now `(log X)^{4+o(1)}`. Require
 
     13f≡−1 mod 16M,   13f≡−5 mod 4v⁴,   13f≡−4v mod 5,
     f≡−1 mod 7,       13f≡−1 mod L.
 
-As before Linnik gives a polylogarithmic f, now `f≥(4v⁴−5)/13`. Use the old lift condition on `bp+5` at f, not q: `13∥bp+5` already since `16·7+5=117`. Also impose that p be a square unit at every prime divisor ℓ of `w=(q+5)/(4v)` above 3H, avoiding `bp+5≡0 mod ℓ`. This costs at most w in the modulus and is possible since neither f nor L divides w. Thus `χ(w)=1`, and the same sieve applies: at 7 and L the values of `bp+5` are respectively 37 and −11 modulo those primes, both units. Take C large enough to dominate q, w and all primes of the new F. The additional possible divisors for (15) with no proper factor of Q are f and `13Q` (others are 1 mod 4); neither works modulo `4v` since `13f≡−5, 13Q≡−13`. For proper factors of Q allow sixteen classes instead of eight. In the induction the small alternative is now `m|13λ`, so `m≤13H/5<3H`, and with `λ=1` no such m is 3 mod 4.
+As before Linnik gives a polylogarithmic f, now `f≥(4v⁴−5)/13`. Use the old lift condition on `bp+5` at f, not q: `13∥bp+5` already since `16·7+5=117`. Also impose that p be a square unit at every prime divisor ℓ of `w=(q+5)/(4v)` above 3H, avoiding `bp+5≡0 mod ℓ`. This costs at most w in the modulus and is possible since neither f nor L divides w. Run the sieve separately on any one reduced class in this union of classes. Thus `χ(w)=1`, and the same sieve applies: at 7 and L the values of `bp+5` are respectively 37 and −11 modulo those primes, both units. Take C large enough to dominate q, w and all primes of the new F. The additional possible divisors for (15) with no proper factor of Q are f and `13Q` (others are 1 mod 4); neither works modulo `4v` since `13f≡−5, 13Q≡−13`. For proper factors of Q allow sixteen classes instead of eight. In the induction the small alternative is now `m|13λ`, so `m≤13H/5<3H`, and with `λ=1` no such m is 3 mod 4.
 
 Finally `s=(q+1)/16`, `u=(4p+w)/q` and `w≡3 mod 4`, so `u≡1 mod 4`. Take
 
     q₀=91u,    Q₀=f,    u₀=(f+1)/28,    s₀=(q₀+1)/4,    v₀=7,    t₀=1.
 
-These are integral with `u₀` odd (`f≡11 mod 16`), `w₀=(13u+w)/4`, `r₀=7w`, `χ(q₀)=−1` by `χ(f)=−1` and `χ(7w)=1`. We have `5<r₀<4w₀`, `p>16r₀²`, and `13Q₀≡−1 mod 16`. Formula (14) with this δ gives precisely the trapped site: `I=u, T=4, W=w, B=⌈q/(4w)⌉=v`. In particular bypassing (13) need not retain any outgoing row of the first two kinds.
+These are integral with `u₀` odd (`f≡11 mod 16`), `w₀=(13u+w)/4`, `r₀=7w`, `χ(q₀)=−1` by `χ(f)=−1` and `χ(7w)=1`. We have `5<r₀<4w₀`, `p>16r₀²`, and `13Q₀≡−1 mod 16`. Since `w₀≍p/q≫√p`, the stronger `p>16w₀²` fails: only (11) activation is used at the predecessor. Formula (14) with this δ gives precisely the trapped site: `I=u, T=4, W=w, B_new=⌈q/(4w)⌉=v`. In particular bypassing (13) need not retain any outgoing row of the first two kinds.
