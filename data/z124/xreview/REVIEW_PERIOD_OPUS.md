@@ -191,3 +191,38 @@ blocked heads: large e would need `|i|≤2K<1`, and small e would need `t≤1.94
   * any generation of actual elements of H, so there is no end-to-end period computation on a peeled word.
 * **Resources:** each replay was one process under `ulimit -v 1000000` and ran in under 2 minutes. The scripts were throwaway, in
   `/tmp/prv`, and are not committed. They implement exactly the formulas quoted above.
+
+## S1. Recheck of the author pin `798b001a1` (supersedes `3bb6bda41`)
+
+Scope of this supplement: the fixes to §§0–6 in `git diff 3bb6bda41..798b001a1`, including the new explicit certificates and
+context in §4. The new §§7–8 (the gluing theorem) and their §0 lines are **not** reviewed here. They are covered by the separate
+review REVIEW_PERIOD_OPUSC.
+
+**Fixes:**
+* **F1 ✓.**
+  * The §0 Result now states the union "unlisted (D≥11) **or** head-pass (D≥2)", says the two tests are incomparable, and calls
+    the gain asymptotic.
+  * The §1 Theorem carries the same union.
+  * "If II fails" now reads "requires (1) **and** failure of the head test".
+  * The p=1000033 scale sentence matches §C (21 and 15) and is labelled EVIDENCE.
+  * The §0 claim "at 2521 both tests miss all nonzero periods" is correct. Nonzero periods exist only at D∈{1,2,11}. D=1 lies
+    outside both domains; D=2 fails the head test and is below 11; D=11 is listed and fails the head test.
+* **F2 ✓.** `K≥1/5` is now derived from `2≤f≤10K`, and its four uses are named. `2KL+1≤2.12KL` needs `KL≥8.4`, which holds
+  because `K≥1/5` and `L≥44` give `KL≥8.8`.
+* **F3 ✓.** The step from pairs to distinct primes now goes through the count of divisors of `p+1`. That count is `X^{o(1)}`,
+  which leaves `≫X^{1−ε}` distinct primes.
+* **F4 ✓.** The §4 hand computation is labelled as replayed, and the head-test domain D≥2 is stated. New certificates:
+  * D=11: `(s,v,w)=(−1,−1,−16)` gives `Ls+1=−43` and `vp+w=−2537=−43·59`.
+  * D=12: `(1,1,−22)` gives `Ls+1=49` and `vp+w=2499=49·51`.
+  * Both satisfy every bound in (1), with K=1.302 and 1.094 respectively, and both have `w∤v`. I replayed this in exact
+    integer arithmetic. It is consistent with §B, where D=11–17 are listed.
+  * Wording nit (optional): "For D≥13 the preceding multiplier bound and §1 exclude nonzero periods at any unlisted tilt". The
+    multiplier bound alone excludes **every** D≥13, listed or not, so "and §1" is superfluous.
+* **F5 ✓.** The text now says "conjugation within Θ" and restricts to unlisted groups with D≥11.
+* **F6 ✓.** It now says "F₀ is TWIST's group L; our L is a number".
+* **Review line ✓.** It describes this report and its coverage accurately.
+
+The mathematics of §§1–6 is unchanged apart from these insertions, so §§A–D above carry over.
+
+**Final verdict on `798b001a1` §§0–6: ACCEPT.** No further fixes are required; the §4 wording nit is optional. Triage is
+unchanged: BARRIER-SCOPED, with no STATUS delta. This verdict does not extend to §§7–8.
