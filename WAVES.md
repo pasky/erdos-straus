@@ -11,6 +11,18 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z121 (2026-12-28 UTC): signed defect descent and two-sided returns — 12 Astra author lanes
+`+` Results in `notes/z121/` PROVED rel. each `notes/z121/NAME.md` §0 and cited sections unless noted; Dirichlet GRH as in z84 `LIT_SCOUT` §2 (Lean checks reported, unrefereed; deductions not formalized). No priority claim.
+`+` `REM` §§1–6: every sufficiently large hard prime admits ≫log p strict signed literal remainder steps changing both B exponents at fixed (q,z), then a further strict drop changing both q,z and all four runs (not necessarily literal). Activation at p>16r²; no effective onset for the supply, no iteration to 1.
+`+` `PIVOT` §7: at each sufficiently large hard prime Θ(log log p) consecutive opposite-diagonal drops (order upper bound for (7) with 0<r<4w and p>16w² throughout), all signed and ending at r≪p^.4 rel. Dirichlet GRH; unconditionally only the final sign imposed, r≪p^(.5−.00005). `REM` §7 traps selected starts under specified resets, not this existence theorem.
+`+` `BRIDGE` §§3–4: independent one-switch approaches to ⌈3v/5+1/2⌉ B’s on both sides force winding one on a candidate v-run. Leading coefficient sharp, not candidate supply. `SWITCH` §§3–4: I at 3361 via two turns (CERTIFIED arithmetic, script + Opus); majority cut for restricted reversals.
+`+` `ESCAPE` §8 pays both types on `REM` §3’s planted defect-five family; `PIVOT` §§2,6 give adjacent transfers and a two-sheet shift-three launch (negative-sign defect-five criterion equivalent to classical 3 or 15 windows). `HARDY` §2 can lower cost using one ray congruence.
+`+` `PACK` §§6–8: in finite abelian G, missing subset-product coverage forces a nonprincipal character with total absolute phase O(log²|G|); a small-quotient reduction for many band primes rel. Dirichlet GRH. `BUDGET` §§1,2B: integer-lift and flow criteria, not supply.
+`−` `PACK` §§1–5 refute the six-key (32) infinitely often per hard class at soluble primes. `HARDY` §§3–7 isolate selected reciprocal-cost pairs. `FOLD` §§3–5 and `PIVOT` §§3–4 limit particular resets. `ESCAPE` §§2–7: exit obstruction proved for v=t=1 minima only, not all minima.
+`−` `BANK` §§3,5, `BUDGET` §4, `notes/z121/CROSS.md` §§1–4 and `FREE` §§2–5: off-level factors, incompatible lifts, nearby boxes or bounded-charge companions can miss. GRH for BUDGET §4; BUDGET §3B CONDITIONAL on Dickson.
+`→` ES open. Assessment: need a descent with an endpoint or a different forcing step at one prime; neither signs nor arbitrarily long finite chains suffice here.
+`R` Opus 5.5 cross-reviews and export audit: `data/z121/xreview/`; pins, fixes and exact coverage there and in each §0. Not all inherited inputs rechecked.
+
 ### z120 (2026-12-27 UTC): 16 Astra authors — Hardy exits, winding descent, Liu lifts and OpenAI 387 transfer
 `+` Dec 28 reviewed export: labels below relative to inputs and errata in `notes/z120/NAME.md` §0 and cited sections. Internal RECORDs UNWIND/FLOW, SYNTHETIC and LIULIFT (interval refinement); HEADLINE ARTIN. No external priority claim.
 `+` PROVED rel. z114–116 geometry, Bourgain–Gamburd and finite pressure check (`UNWIND` §§1–5; `FLOW` §§2–8,13): at primes 1 mod 4 odd based paired-positive θ-winding ≪p^(1/23), ≫p^(18/23) prefix-free words at one common odd winding for all sufficiently large such primes. Ineffective; not one.
