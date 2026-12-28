@@ -294,3 +294,24 @@ To see this, write `x=(z+i√p)/U∈P`. It is the root of the positive form `[U,
 Fix arbitrarily small `α>0`. By Duke (Invent. Math. 92 (1988), Thm 1(i), [extract](../../sources/lit2026g/duke1988.txt)), all but `O(α h)` of these representatives lie in a fixed compact `B⊂P` for all large p. Indeed choose a large compact truncation with the cusps and a thin neighborhood of the sides omitted. The omitted region has arbitrarily small hyperbolic area, hence so does its projection to level one (degree at most six in the reverse count). Equivalently first exclude a small level-one cusp tail, then the projection of finitely many compact wall segments, of measure zero. One may use finite boxes of continuity and the complement of a compact exhaustion for these estimates. Duke is applied only to **all** classes, never to an individual genus.
 
 On B the witnesses `f=x,g=Sx` are uniformly interior in a joint compact; choose `J_*` to include them and the forward anchors. Hence with small enough θ they exclude sandwiches. The normalized transition matrix is determined continuously and injectively by x since `U/√p=1/Im x`, `z/√p=Re x/Im x`. Consequently only **finitely many** points of B give marked centers of ℒ, by discreteness of the left action on a compact. Remove small neighborhoods of those points with projected area `<α`, costing another `O(α h)` representatives by Duke. On the remaining compact we can take `r₀>0` small enough for full marked clearance. This order of choices uses that ℒ does not depend on θ or `r₀`. Apply (14) with `ξ=ε/8` from one forward strong anchor to either lift of each remaining M; attach its `O(log p)`-switch leg and double by Fricke. The resulting winding is at most `p^ε` for all sufficiently large p depending on ε and α. Since the total count is at least `h/2` and α was arbitrary, this proves the assertion. It is consistent with the exceptional long end in §2.
+
+## 13. Small off-diagonal (same claim status as §6)
+
+For each `ε>0` there is a constant `c_ε>0` such that **every** prescribed negative midpoint with `0<|z|≤c_ε √p` has `r_M≪_ε p^ε`. This includes the regime `|z|=o(√p)` with *both* U and K balanced. It uses (14), not Duke. No multiplicity or small edge-length assertion for the terminal leg is intended.
+
+Take `z>0`, otherwise change both local charts by S as in §11. In the actual second chart (no extra S now),
+
+    g=−U/z−T/(f−K/z),      T=p/z².
+
+Choose n with `3≤2n−U/z<5`, choose a bounded-digit x as in §4 and put `y=−2n+x`, `d=−U/z−y∈(2,5)`. We need only one x. Take an endpoint `g=y+i t` with `t∈[L/T,2L/T]` for a fixed sufficiently large L, avoiding the g slits by a uniform positive distance as in §4. Then
+
+    f = K/z + T/(d−i t),        Im f ≍ L,
+    Re f = K/z + T/d + O_L(1/T).
+
+For all large T its f tile is `B^(−j)P`, `2j=K/z+T/d+O(1)`, `j>0`; we may perturb t to miss f sides. In g the endpoint tile has reduced word `B^n` followed by the positive vertical itinerary at x beginning with A, by the vertical-ray calculation of §4 (read from high in P, first horizontally left, then vertically down). Hence a generic geodesic between the open midpoint cell and this endpoint cell reads *both* required itineraries, by the two tile trees. Common slits cannot occur, since the two backward orientations on one would be incompatible. The geodesic therefore gives an actual reversed leg costing `O(1+log T)` switches. The two large translations need not have comparable lengths.
+
+To check ordinary clearance, a row of `ℤ² M B^(−j)/√p` has coordinates
+
+    V₁=(v−uU/z)/√T,       V₂=(2j−K/z)V₁−u√T,       u,v∈ℤ.
+
+As `T→∞`, a bounded nonzero row with `V₁=o(1)` would give `u=o(√T)` and `v+u y=O(1/√T)`, impossible by bad approximation of x, unchanged by the integer translation. Thus there is no vertical row in any limiting lattice, or horizontal in the original coordinates if S was used. More explicitly take `J_*` in §12 to include these endpoints (joint compact by the height bounds on f after translation and bad approximation on g) and a forward anchor. The uniform interior clearance on g excludes sandwiches for sufficiently small θ. The closure of the limiting lattice set as `T→∞` is compact by the same joint cutoff, and disjoint from the finite rational center list by the row test. Having fixed that list, choose `r₀` so small that every endpoint passes for `T≥T₀(ε)`; otherwise take a sequence with unbounded T and distance tending to zero. Now use (14) with `ξ=ε/8`, attaching the terminal leg to either chosen lift of M and doubling as before. This gives the claim with `c_ε=1/√T₀(ε)`.
