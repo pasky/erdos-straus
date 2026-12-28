@@ -2,21 +2,21 @@
 
 ## §0
 
-Result (R2): In any H consecutive integers, outside `O(H/(log H)^1.01)` prime exceptions `p≡1 (4)`, actual mixed Type II payments `m|qQ, m∤q, m∤Q` occur on **both** sides of p with `|m−p|≍p/(log H)^.01`, reachable from signed short packets by a single strict product-divisor step (§§6–8).
+Result (R2): In any H consecutive positive integers, except for `O(H/L^1.01)` primes `p≡1 (4)` (`L=log H`), Type II solutions exist simultaneously for every prescribed Rosati pair `(A,C)=(T,u)` with `T,u≤L^.01, 4|T, u≡3 mod 4, (T,u)=1`; the normalized largest denominators `4z/p²=T/u+(W+u)/(pu)` consequently bracket every target in a fixed positive compact interval at scale `L^(−.01)` (§§6–9).
 
 R1: From a signed start `r<4q`, payment by product-divisor resets **ending at `m≤√p/(48q)`** is equivalent to existence of a Type II packet there (one rebound suffices); separately every large prime `p≡1 (4)` has `≫ p^(1/4+η)/M` signed sites (5) with `M|Q`.
 
-Label R2: PROVED relative to Mertens, Chebyshev, fixed-AP PNT and Siegel–Walfisz (ineffective); for activation only, REM §4 and UNWIND §§9,12. No priority claim. Scope: a new source chart, **not** (4)–(5); the simultaneous spectrum has an AP version (§6), the extra two-sided short-packet conclusion is stated for intervals. Absolute exceptional counts, not relative in sparse intervals or progressions. No prescribed-p existence theorem.
+Label R2: PROVED relative to Mertens, Chebyshev, fixed-AP PNT and Siegel–Walfisz (ineffective); for activation only, REM §4 and UNWIND §§9,12. No priority claim; exact statement not located in a bounded search. Liu II Thm 9.2 and z75 give stronger shift-uniform Type II multiplicity and exceptional counts (§6). Scope: the prescribed-pair statement has an AP version. The mixed source is built **from** the solution, not on (4)–(5). One strict step from the reverse short packet at `cB` needs `χ(u)=−1`; the two-sided choice with this sign and the ≤3-step path from arbitrary signed short packets at `q₀≤√p/H^.07` are interval conclusions (K=1). Absolute exceptional counts, not relative in sparse intervals or progressions. No prescribed-p existence theorem.
 
 Label R1: PROVED (elementary except activation relative to [REM](../z121/REM.md) §4, hence [UNWIND](../z120/UNWIND.md) §9; §2 hub also Burgess, applications to the REM plants relative to REM §§7–7.1; §3 relative to Weil's multiplicative character bound, second derivative and Erdős–Turán; §4 same-line limit elementary, simultaneous choices relative additionally to Dirichlet GRH (Lean-checked, unrefereed per [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2) and PNT, unpaid fixed-menu variant relative to REM §3's inputs; §5 elementary including the divisor bound and Mertens, final bridge Assessment). Numerical example by trial division and substitution.
 
 Scope R1: §2 also gives the equivalence with **endpoint restricted to `m≤√p/(144ℓ)`** for hard p and starts with `q≤√p/(144ℓ)` via the hub. No converse for unrestricted endpoints. Both REM §7 plants pay via one uphill rebound. In §§3–5 `0<η<1/40`, odd `1≤M≤p^(η²/1000)`. Tangent steps are unconstrained fresh resets, **not** product-divisor moves; the drop count concerns the arrangement of the sites, not accessibility. A direct payment at `m|qQ`, `m>p^(1/4+η+ε)` from a tangent site (4)–(5) requires a split across both diagonals and `m>p^(1−ε)` outside a density-zero set (§5). The planted payments use the old soluble digit. No universal payment, ES proof or disproof.
 
-Review: R2 none. R1 cross-model [Opus R1](../../data/z122/xreview/REVIEW_FREEDOM_OPUS.md) (`c25699679`, reviewed `f658207fc`, ACCEPT-WITH-FIXES, F1–5 applied). §§1–5 algebra, counting and example; §3 analytic supply at exponent level only. Activation and REM plants taken as cited; §5 final Assessment not reviewed.
+Review: R2 [Opus priority audit](../../data/z122/xreview/REVIEW_FREEDOM_OPUSP.md) (`ea51a6049`, reviewed `a11e948b0` and `ceecc0be5`, ACCEPT-WITH-FIXES, P1–5 applied; priority, scope and spot checks only). Primary R2 math audit pending. R1 cross-model [Opus R1](../../data/z122/xreview/REVIEW_FREEDOM_OPUS.md) (`c25699679`, reviewed `f658207fc`, ACCEPT-WITH-FIXES, F1–5 applied). §§1–5 algebra, counting and example; §3 analytic supply at exponent level only. Activation and REM plants taken as cited; §5 final Assessment not reviewed.
 
-Triage: R2 HEADLINE candidate (solution geometry, not an improved ES exception bound); R1 BARRIER-SCOPED (same-line completion and large one-factor exits) / scoped positive construction.
+Triage: R2 DATA / scoped positive construction (WAVES only); R1 BARRIER-SCOPED (same-line completion and large one-factor exits) / scoped positive construction.
 
-STATUS delta: R1 none. R2 if promoted after review: In every H consecutive integers, except `O(H/(log H)^1.01)` primes `p≡1 (4)`, there are Type II denominators `p(m+1)/4` with `m` on both sides of p at distance `≍p/(log H)^.01`, `≫(log H)^.04` each side, via signed mixed exits (FREEDOM §§6–8, inputs above).
+STATUS delta: none
 
 |Screen|Check|
 |---|---|
@@ -203,7 +203,15 @@ This proves (13); `EG≪X/P` now gives `≪X^(1+o(1))/√P` in total, as claimed
 
 **Bridge for a different attack (Assessment).** The remaining large range is `m=A B` near or above X, with A and B from different factors. In the coprime case the first two tests of (11) are sufficient **given the split**, since `(t,A)=1` and B is odd. On one line (6) they fix t modulo m when soluble and `(B,3k)=1`. Unlike (8), they test *different* moving coordinates; (9) no longer holds for the whole m. Try scanning the **complementary** factors `q/A, Q/B` with the slope k and intercept allowed to vary (the construction works for any fixed integer `k>4` with `a=√(p/(4k))`). No mechanism here forces such a factorization and z. The rebound handles accessibility of small diagonals, and the tangent handles choices of where to leave, not the tied class at the chosen exit. ES remains open.
 
-## 6. R2: force the mixed pair before choosing the source
+## 6. R2: uniform prescribed Rosati pairs and a mixed factorization
+
+**Dictionary and comparison.** See Lijia Liu [II](https://doi.org/10.5281/zenodo.25677214) §§2.2–2.3, (2.4), and [I](https://doi.org/10.5281/zenodo.25677126) Lemma 2.1, (2.1)–(2.2) (Dec 27 snapshots `25677214.md`, `25677126.md`, unrefereed; statements checked, not proofs). In Liu II's Rosati notation, distinct from the split factors A,B below, (15) is `4ABCD=pA+B+C` with `(A,B,C,D)=(T,W,u,F)`; m is `4ABD−1`. Thus **(A,C) is prescribed**. In Liu I the two factors of `4sp+1` are `m,4TuF−1` with `s=T²F`. In the construction `W>u`, so m is the larger, and the largest denominator z satisfies
+
+    4z/p² = (m+1)/p = T/u + (W+u)/(pu).
+
+The location of m and §9's normalized heights are consequences of this identity, not a separate mechanism or a bound on Liu I's *least* largest denominator at scale `p^(3/2)` (Thms 4.1, 5.1).
+
+For shift-uniform Type II counts alone, Liu II Thm 9.2 (first bullet, identity polynomial, step 1) gives `≫L^(3/4)` distinct offsets outside `O(H exp(−cL^(3/4)))` indices, for primes above its cutoff `exp(O(L^(1/4)))`. Internally [z75 ANALYTIC_PUSH2](../z75/ANALYTIC_PUSH2.md) gives `≫L^(2/3)` witnesses on each ★ parity outside `O(H exp(−cL^(2/3)))` primes; [Elsholtz–Tao Thm 1.8](https://arxiv.org/abs/1107.1010) also gives a stronger unsliced total multiplicity `f(p)≥(log p)^((log 3)/2−o(1))` on a relative density-one set of primes. No exception or multiplicity record here. The distinctions are the simultaneous prescribed pairs and the extra factorization of m. No priority claim for result or method; the exact formulation was not located in the priority audit's bounded search.
 
 Drop the fixed shift-three condition (4). Put a **small free rational slope** `T/u` at the output instead of prescribing a list of m's in the source. First take an actual divisor W of `pT+u`. Then search for **three prime factors** of the different integer `pT+W`, on the same p; two will agree in sign. The role of many W here is not multiplicity of access to an already specified label. The second integers are different and the possible hits at a given prime factor are disjoint. The result below is for ordinary ES, but with an exceptional set.
 
@@ -241,7 +249,7 @@ Here `q≡m≡−1 mod T` and `Q≡u≡3 mod 4`, giving integrality. The complem
 
 The source is active by `p>16W²`, v is least and it is a floor by `w/(w,t)≥w/t≫W` and REM (3); here w itself is large. In reverse `q'=c B, t'=1, v'=T/4, w'=(c B+W)/T`. Thus `0<2w'<q'`, `4w'>W` and `p>200(v')²(q')²`, giving the claimed short packet and guards. Both orientations have the same product. The output also satisfies `p>16W²` in its w-coordinate. In the interval statement `48 q₀ u B<√p` for large H, giving the last assertion.
 
-**Arithmetic example (direct check, not the asymptotic sizes).** Take `p=7816947431786358601≡1 mod 840`, `d=3,c=11,u=99,T=100,W=2201=31·71,F=8968544407944`. Then `m=7895906496753897599` has the three primes `103,503,1103` exactly once, all `3 mod 100` and χ-negative. With `B=103·503=51809, A=152404147865311`, the source has `q=1371637330787799, Q=569899`, **both** negative, and in reverse `v'=25, w'=5721, 4v'w'−Q=2201, p>200·25²·Q²`. Both complementary factors exceed one. For a primality check `p−1=2³·3·5²·7²·48761·9323·584873` (trial division of these factors); `11^(p−1)=1 mod p` and `gcd(11^((p−1)/l)−1,p)=1` for the displayed primes l. Signs by Euler's criterion; payment by substitution in (15).
+**Arithmetic example (direct check, not the asymptotic sizes).** This illustrates only `T=u+1`, not the two-sided choice in §8: here `3|u` so `T=u−3` would fail coprimality. Take `p=7816947431786358601≡1 mod 840`, `d=3,c=11,u=99,T=100,W=2201=31·71,F=8968544407944`. Then `m=7895906496753897599` has the three primes `103,503,1103` exactly once, all `3 mod 100` and χ-negative. With `B=103·503=51809, A=152404147865311`, the source has `q=1371637330787799, Q=569899`, **both** negative, and in reverse `v'=25, w'=5721, 4v'w'−Q=2201, p>200·25²·Q²`. Both complementary factors exceed one. For a primality check `p−1=2³·3·5²·7²·48761·9323·584873` (trial division of these factors); `11^(p−1)=1 mod p` and `gcd(11^((p−1)/l)−1,p)=1` for the displayed primes l. Signs by Euler's criterion; payment by substitution in (15).
 
 ## 7. Enough actual divisors W and second factorizations
 
@@ -312,7 +320,7 @@ In the density term B₀ contributes its independent expectation. The truncated 
 
 In the model `E Y≪μ` and `Var Y≪μ`. Indeed `E X_W^j≪σ³` for `1≤j≤4` by expanding into sums over 3 to 12 distinct primes, since `σ≪1`. Different W give nonpositive covariance also for squares, term by term: overlapping prime sets give incompatible classes.
 
-Apply (19) to the indicator of failure of (17), and on the good portion to `(X−μ)²` and `(Y−E Y)²` separately. Together with the large-D estimate, except for `O_C(H λ² L^(−1−.04))` prime members at the given T,u,d, we have good D, `X≥μ/2` and `Y≤E Y+μ`. Thus Cauchy gives `#{W:X_W>0}≥X²/Y≫μ`. We can discard all n with `b²|nT+W` at even one `1≤W≤H^.004`, `b∈B₀`: since `(b,KT)=1`, this costs `O(H^.004 (H·H^(−.02)+H^.03))` per T,u,d by ordinary progression counting. Thus §6.1 applies at each selected W. The union over at most `L^.025` triples T,u,d (use `d≤√u`) and removal of the `p<H^.9` inputs stay within `O_C(H/L^1.01)`.
+Apply (19) to the indicator of failure of (17), and on the good portion to `(X−μ)²` and `(Y−E Y)²` separately. Together with the large-D estimate, except for `O_C(H λ² L^(−1−.04))` prime members at the given T,u,d, we have good D, `X≥μ/2` and `Y≤E Y+μ`. Thus Cauchy gives `#{W:X_W>0}≥X²/Y≫μ`. We can discard all n with `b²|nT+W` at even one `1≤W≤H^.004`, `b∈B₀`: since `(b,KT)=1`, this costs `O(H^.004 (H·H^(−.02)+H^.03))` per T,u,d by ordinary progression counting. Thus §6.1 applies at each selected W. The union over at most `L^.025` triples T,u,d (use `d≤√u`) costs `O_C(H λ² L^(−1.015))`; thus the variance bound sets the saving. Removing `p<H^.9` still leaves `O_C(H/L^1.01)` exceptions.
 
 Finally for K=1 put `V=L^(1/300)`. Choose an integer `d≡1 mod 6` in `[.9V,V]` and take the primes `c≡3 mod 4` in `[V/3,V/2]`, omitting any dividing d. Their number J₀ is `≫V/λ` by fixed-AP PNT and their product is `H^o(1)`. For prime inputs `p≡1 (4)`, `p≥H^.9`, having no negative `u=d²c` requires `p` square modulo each such c by reciprocity. CRT bounds this exceptional count by `H·2^(−J₀)+H^o(1)`. The two choices of T in §6 are admissible since `3∤u`, and (14) gives the assertions about location. ∎
 
@@ -320,13 +328,13 @@ Finally for K=1 put `V=L^(1/300)`. Choose an integer `d≡1 mod 6` in `[.9V,V]` 
 
 ## 9. Largest-denominator spectrum (R2 corollary; PROVED relative to §§6–8, same inputs)
 
-Fix `0<a≤b<∞`. Among primes `p≡1 (4)` in any H consecutive positive integers, except for `O_{a,b}(H/L^1.01)` of them, **simultaneously for every `τ∈[a,b]`**, on each side of τ there are `≫ L^.04` distinct values `4z/p²` with
+This follows from the uniform prescribed Rosati pairs and the height identity in §6 (Liu II (2.4), Liu I Lemma 2.1). Fix `0<a≤b<∞` and take H sufficiently large depending on a,b. Among primes `p≡1 (4)` in any H consecutive positive integers, except for `O_b(H/L^1.01)` of them, **simultaneously for every `τ∈[a,b]`**, on each side of τ there are `≫ L^.04` distinct values `4z/p²` with
 
-    |4z/p²−τ| ≍_{a,b} L^(−.01),      L=log H,
+    |4z/p²−τ| ≍_b L^(−.01),      L=log H,
 
 where z is the **largest denominator** of a Type II solution. Both complementary factors in (16) may still be proper, with the signed short-packet orientation available.
 
-Indeed repeat the final CRT choice in §8 with `V=(L^.01/(b+2))^(1/3)` and d **prime** `1 mod 6` in `[.9V,V]` by fixed-AP PNT. This gives one negative `u=d²c≍_b L^.01`, `u≤L^.01/(2(b+2))`. Each of `[τu−13,τu−1]` and `[τu+1,τu+13]` lies in `[1,L^.01]` for large H and contains three consecutive multiples of four. Each of the two large odd primes c,d rules out at most one, so select an admissible T on each side. All these T are covered at once by §6. The chosen products `W>1` in §7.1 exceed `L^10>u`, so `z=pTW F` beats both other denominators in (15) (also `pT>u`). At fixed T,u the W's give distinct values
+Indeed re-run the final CRT choice in §8 with `V=(L^.01/(b+2))^(1/3)` and d **prime** `1 mod 6` in `[.9V,V]` by fixed-AP PNT. The exceptional count has the same order, with implied constant depending at most on b. This gives one negative `u=d²c≍_b L^.01`, `u≤L^.01/(2(b+2))`. Each of `[τu−13,τu−1]` and `[τu+1,τu+13]` lies in `[1,L^.01]` for large H and contains three consecutive multiples of four. Each of the two large odd primes c,d rules out at most one, so select an admissible T on each side. All these T are covered at once by §6. The chosen products `W>1` in §7.1 exceed `L^10>u`, so `z=pTW F` beats both other denominators in (15) (also `pT>u`). At fixed T,u the W's give distinct values
 
     4z/p²=(m+1)/p=T/u+(W+u)/(pu)=T/u+o(1/u)
 
