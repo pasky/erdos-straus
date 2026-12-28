@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At one and the same prime, simple cycles of every length from 3 to $\lfloor h^{1/120}\rfloor$ with **every** relative quadratic sign pattern and independently prescribed odd vertex classes modulo 4 (last vertex 3) can share a prime product level $h$ while all three faces of $h$ and of **every eligible vertex of every selected cycle** miss. Two steps would pay.
+Result: At one and the same prime, simple cycles of every length from 3 to $\lfloor h^{1/120}\rfloor$ with **every** relative quadratic sign pattern and independently prescribed odd vertex classes modulo 4 (last vertex 3) can share a prime product level $h$ while all three faces of $h$ and of **every eligible vertex of every selected cycle** miss. Length-two cycles in §1 always pay.
 
-Label: PROVED relative to Dirichlet, the fixed-progression PNT and Mertens, Bombieri–Vinogradov, Brun–Titchmarsh, the fixed-dimensional fundamental lemma and upper-bound sieve, and standard quadratic ideal factorization and unit theory.
+Label: PROVED relative to quadratic reciprocity, the elementary Jacobi-sum and finite-field polynomial zero bounds, the divisor bound, Dirichlet, the fixed-progression PNT and Mertens, Bombieri–Vinogradov, Brun–Titchmarsh, the fixed-dimensional fundamental lemma and upper-bound sieve, and standard quadratic ideal factorization and unit theory.
 
-Scope: Arbitrarily large $h$, then infinitely many soluble primes $p\equiv1$ modulo any preassigned integer. §6 separately gives an elementary cost reduction at a prescribed $p$, not a proof of ES.
+Scope: Arbitrarily large $h$, then infinitely many soluble primes $p\equiv1$ modulo any preassigned integer. As $p$ grows, $h$, $L=\lfloor h^{1/120}\rfloor$ and the list of $\sum_{n=3}^L 4^{n-1}$ prescribed rooted patterns (exponential in $L$, nonvacuous only for $h\ge3^{120}$) are **fixed**. The first $n-2$ labels are bounded, $m_{n-1}$ is a fixed letter times a prime $P^{.001}<r\le P^{.002}$ with $P<p\le2P$, and $m_n\asymp p/r$ is a fixed factor times a rough tail. The vertices have sizes $x_1\asymp r$, $x_2,\ldots,x_{n-1}\asymp p$, $x_n\asymp p/r$. This does not address $h\ge p^c$ for fixed $c>0$, cycles with much smaller labels (e.g. all $\le p^{.99}$), a prescribed vertex, extremal cycles, or all cycles at $p$. §6 separately gives an elementary cost reduction at a prescribed $p$, not a proof of ES.
 
-Review: none
+Review: cross-model Opus 5.5 [REVIEW_WILD2_OPUS](../../data/z122/xreview/REVIEW_WILD2_OPUS.md), ACCEPT-WITH-FIXES on `96ca4c1c9` (before the marked-edge extension and §6); scope and input fixes incorporated. Construction asymptotic; finite algebra checks only.
 
 Triage: BARRIER-SCOPED
 
@@ -37,7 +37,7 @@ Independently `notes/z122/WILD.md` studies a minimum over cycles with a larger l
 
 **Theorem.** Fix any positive integer $w$. For arbitrarily large primes $h\equiv7\pmod8$ there are infinitely many ES-soluble primes $p\equiv1\pmod{840w}$ with $(p/h)=-1$ and the following properties simultaneously. For every $3\le n\le L=\lfloor h^{1/120}\rfloor$, every sequence $s_1=1,s_2,\ldots,s_n\in\{\pm1\}$ and independently every sequence $c_1,\ldots,c_{n-1}\in\{1,3\}$, $c_n=3$, there is a simple cycle as above with
 $$M=ph+1,\qquad (x_i/p)=s_i(x_1/p),\qquad x_i\equiv c_i\pmod4.$$
-Neither $h$ nor **any** of the selected $x_i$ occurs as the reduced numerator of $4/p-1/X$ at any denominator $X$ of any solution. Classes $1\pmod4$ are automatically ineligible since reduction only cancels powers of $p$. All $x_i>p^{.0009}$. In particular $c_1=3,c_2=1,s_2=-1$ includes a WILD marked edge ($4\mid m_1$, $x_2\equiv1$, $(m_1/p)=-1$), not just an arbitrary change of color. Thus no other factor split or change of type at those vertices helps. It is not asserted that $h$ is the only product level with many cycles.
+Neither $h$ nor **any** of the selected $x_i$ occurs as the reduced numerator of $4/p-1/X$ at any denominator $X$ of any solution. Classes $1\pmod4$ are automatically ineligible since reduction only cancels powers of $p$. All $x_i>p^{.0009}$. In particular $c_1=3,c_2=1,s_2=-1$ includes a WILD marked edge ($4\mid m_1$, $x_2\equiv1$, $(m_1/p)=-1$), not just an arbitrary change of color. Thus no other factor split or change of type at those vertices helps. In particular any paid reversal at $x$ would give a direct-face hit in (1), with factors $(y,a)$ or $(y,pa)$. This refutes the implication from simultaneous realization of the indicated patterns at one $h$ to a face hit at $h$ or a paid reversal or face hit on a selected cycle. It is not asserted that $h$ is the only product level with many cycles.
 
 Throughout we use the elementary [z120 LIULIFT §5](../z120/LIULIFT.md) face test. At a level $k<p$, $k\equiv3\pmod4$, occurrence means that for one of
 $$p(p+k)/4,\qquad p(k+1)/4,\qquad (pk+1)/4\tag{1}$$
@@ -97,7 +97,7 @@ $$x\mid -F B+4A G V^2 W,\qquad x\mid F+4 G V^2 W.$$
 The right sides are odd and $O(r^5)$, impossible. Otherwise $U=A/g,V=B/g$ for $g=(A,B)$. On the static face $B/g\mid x+1$ forces $B/g\mid Ap+D$, costing $O(P/(rB)+1)$ choices since $A$ is bounded. On the direct face $B/g\mid p+x$ implies $B/g\mid D+A$ since $(p,x)=1$. This is impossible for $i<n$. For $i=n$, $g=1$ since $hB=A+D$ and $(A,D)=1$. But then $A\mid m_n$ by the last edge $p+x=m_n B$ with $AB\mid(p+x)/4$. This is impossible: $A>1$, $(A,K)=1$, $m_n\mid KT$ and $T$ is rough.
 
 **Later vertices: inverse.** Here is a reusable affine-level estimate. Compare [z116 REMDESC §12](../z116/REMDESC.md) for the Pell step. For arbitrary positive $A,B,D\le P^{.002}$ with $B^2>4AD$ and $A Y^2-BY+D$ having **no positive integer root**, the inverse face at $x=(Ap+B)/D$, $1<x<p$, pays at $\ll P^{.52}$ primes in the dyad. Indeed, order $a\le b$ and write
-$$4gab=px+1,\quad a+b=t x,\quad y=4gat-p=(4ga^2+1)/x\le p.$$
+$$4gab=px+1,\quad a+b=t x,\quad y=4gat-p=(4ga^2+1)/x\le p+2/x.$$
 Then
 $$(A t y-D a)(p+y)=t(A y^2-B y+D).\tag{4}$$
 The right side is nonzero. With $H=\max(A,B,D)$ we get $P\ll t H y^2$, and $a\ll P/(gt)$, $y\ll H P/(gt^2)$, hence $g^2t^3\ll H^3 P$. There are $O(H^{3/2}\sqrt P)$ pairs. For $E=Agt^2-D\ne0$ use
