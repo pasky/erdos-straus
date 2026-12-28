@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime, one can plant simultaneous factors and a separate last-error residue on signed [PIVOT](../z121/PIVOT.md) §7 chains. Every Type II solution is recoverable from at least `p^{1/10−o(1)}` distinct last errors even without shearing, and every Type I solution from `p^{1/15−o(1)}` with one short arithmetic shear. The decoders can still have **zero** output if no solution is supplied; moreover the two whole diagonals of even the first launch usually cannot pay by the static test (§5).
-Label: PROVED relative to PIVOT §7 and its inputs (in particular Dirichlet GRH, Lean-checked as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), standard van der Corput derivative tests / Erdős–Turán, the divisor bound, and the Elsholtz–Tao parametrization in [WILD_ES](../z78/WILD_ES.md) §6. §5 elementary.
+Result: At every sufficiently large hard prime, one can plant simultaneous factors and a separate last-error residue on signed [PIVOT](../z121/PIVOT.md) §7 chains. Every Type II solution is recoverable from at least `p^{1/10−o(1)}` distinct last errors even without shearing, and every Type I solution from `p^{1/15−o(1)}` with one short arithmetic shear. No payment is forced. At each p one common partial payment on many changing signed labels can fail all their Type II tests (§7); §§5–6 give density-one obstructions.
+Label: PROVED relative to PIVOT §7 and its inputs (in particular Dirichlet GRH, Lean-checked as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), standard van der Corput derivative tests / Erdős–Turán, the divisor bound, and the Elsholtz–Tao parametrization in [WILD_ES](../z78/WILD_ES.md) §6. §5 elementary, §6 also the prime number theorem (a Chebyshev bound suffices). §7 final paragraph only: CONDITIONAL also on rational-point truncated Vojta and Hu's deduction.
 Scope: A multiplication of *sources* of an existing payment, not a lower bound for payments. The chains and signs up to the last site are genuine. The shear and divisor decoders are arithmetic changes, not additional active (7) steps. No result asserting ES or eventual ES.
 Review: none
-Triage: BARRIER-SCOPED (§5), otherwise NULL for ES.
+Triage: BARRIER-SCOPED (§§5–6), METHOD-CX (§7), otherwise NULL for ES.
 STATUS delta: none
 
 |Screen|Check|
@@ -16,7 +16,7 @@ STATUS delta: none
 |F3 composite zeros|The sign factors and activation are at prime level, and the coverage of *all* triples in §4 uses the prime-input ET classification, not a claim at 4545.|
 |F4 restricted zeros|Both types, both B exponents and the ET cofactor are free. The argument does not infer a hit on ★ (e.g. at 409), the López line (2521), or a split field (3361).|
 
-**Screening.** In §§1–4 `p` is prescribed throughout, including in the estimates. There is no average recovery step. B3 is bypassed for the **number of sources** precisely because the multiplicity to one solution is power-size. The actual charged split remains at B2. All large-prime averages in §5 are for a scoped obstruction only.
+**Screening.** In §§1–4 `p` is prescribed throughout, including in the estimates. There is no average recovery step. B3 is bypassed for the **number of sources** precisely because the multiplicity to one solution is power-size. The actual charged split remains at B2. All large-prime averages in §§5–6 are for scoped obstructions only.
 
 ## 1. What a long chain can be made to contain
 
@@ -49,7 +49,7 @@ Here ℓ is a last change of `s_J` by ℓ, not a change to `p`. In row 1 there i
 |2|`1/4+ε`|`M=1`, fixed `0<ε<1/4`|
 |3|`2/5`|`M≤p^{1/3}`|
 
-Every chain has all the negative diagonal signs, least activation, `p>16 max(w,r)²` and strict drops through site J of PIVOT §7, in particular `Θ(log log p)` changes of diagonal. No restriction on the factorization of the `M_i`. In (3) the sheared diagonal is an auxiliary integer; no activation claim about it is made.
+The constructed chains have `χ_p(q_i)=−1` at each site, least activation, `p>16 max(w,r)²` and strict drops through site J of PIVOT §7, in particular `Θ(log log p)` changes of diagonal. No restriction on the factorization of the `M_i`. In (3) the sheared diagonal is an auxiliary integer; no activation claim about it is made.
 
 ## 2. Simultaneous construction and short-arc rounding
 
@@ -167,4 +167,62 @@ for `M≤m<2M`. The difference is nonzero by parity. For each `D,a,g,U` and divi
 
 Indeed `|Z₀−U|≤X^1.12` for large X. For any `n≥1`, `τ(n)≤4∑_{d|n, d≤n^{1/3}} τ(d)^5`: remove at most two primes above the cube root and pack the rest successively into blocks of product at most the cube root, starting a new block only if necessary. Six blocks would have three adjacent pairs each of product larger than the cube root. Use the largest divisor count of the at most five blocks (use 1 for an empty list). Now `d≤X^{1.12/3}<M/Y`, so each d costs `O(M/(Yd))` choices of U, and `τ(d)^5≤τ_{32}(d)` by the ordinary divisor moment inequality (encode five divisors at a prime by the successive subsets of the five exponents reaching each valuation). The harmonic sum is `O(H^32)`. This proves the estimate. The number of triples `D,a,g` is `O((X/M)H²)`, so even using `O(H)` values of K and `O(H)` dyads M the cost is `O(XH^36/Y)`, as required.
 
-**Gap and next test (Assessment).** The useful regime in §3 is the opposite one: many reductions of W at *shorter* divisors. A candidate for a different lane is the following common arithmetic of the reductions. Choose a large planted odd M and write the actual endpoint `q_*=M d`; factor `W+Tp=q_* u_J`. For each factor `a|M` one can try (6) at the **moving** labels `m=a d≡3 mod 4`. Reducing first modulo d, every candidate ratio `x/y`, `xy|(ad+1)/4`, must satisfy the *same* equation `T x≡W y mod d`; it must then lift to the full product, not just independently modulo a if `(a,d)>1`. This uses a shared lattice for a whole list while allowing the budgets to vary. Theorem A allows M to contain an arbitrary prescribed odd bundle below the cutoff and W a separate prescribed residue, but does not choose d or prove a lift. A construction using only the already planted labels, with no arithmetic of d, gains no new constraint from repeating the exposures. No guarantee of even one exit at an arbitrary prime is obtained.
+## 6. Releasing every split of the final product: a height threshold
+
+The difference between many choices of W and many choices of p **per endpoint product** is important. Here we invert the counting argument, allowing arbitrary re-factorizations at that product. For clarity this is an independent proof for a scheduled family, not a claim about arbitrary backwards paths.
+
+**Transfer.** Let `S⊂[1,Y₀]` be any pool of positive integers. Consider any `N∈S`, a fixed dyadic T, `N=pT+W`, `W>0`. For some `m≡3 mod 4` dividing N, require (6) with W in place of W′ and allow `W≤R m`, `R≥1`. This includes arbitrary new exponents on the chosen m. The number of possible p is
+
+    ≪ R (|S| Y₀)^{1/2} log^C(2Y₀)                                   (9)
+
+for an absolute C. Indeed each m and `z|C_m²` give one residue of W, hence at most `O(R)` choices. Put `F(N)=∑_{m|N} τ(m+1)²`. Then `∑_{N≤Y₀} F(N)² ≪ Y₀ log^{O(1)}(2Y₀)`: majorize the square by `τ(N) ∑_{m|N} τ(m+1)^4`, write `N=mn`, use `τ(N)≤τ(m)τ(n)` and Cauchy on m in each dyad. Only fixed ordinary moments of τ enter, bounded by the same subset encoding as in §5. Another Cauchy gives (9). In particular a tiny pool must access **large quotients W/m** on typical successful inputs; it is not enough to move off one prescribed m.
+
+**Application.** Let `H=log X`, take `p∈(X,2X]`, and `j≍log H` subject to `20^j≤(log(2X))^{1/4}`. Start (1) at `q_0,u_0≤√X H^C`, `t_0≤H^C` dyadic, with any fixed C. Use the bands of PIVOT for the primes v (`H^{E_i}≤v_i≤3H^{E_i}` suffices). Allow **any** odd `δ_i≤H^{E_i/4}`, not just prime powers, as long as `V_i=v_iδ_i` at even indices are coprime to all the `V_i` at odd indices. There is no restriction on the number of prime factors of a repair. Keep `q_i≡−1 mod 4t_i` and integrality; no rounding or leastness is required. With `N=q_j u_j`, `T=t_j`, outside
+
+    O(X exp(−j²/10))
+
+inputs there is no static exit on **any** `m|N` with `0<W=N−pT≤m exp(j²/10)`. The original signed PIVOT construction and Theorem A are covered by applying this to their chains **before scaling**: the scaling leaves N fixed. A union over all such j costs at most `O(log H)` times the largest bound. In particular at the endpoint of these chains on density-one primes the copies in §3 must really lose height or use a different pivot; this says nothing against the unbounded quotient allowed there.
+
+**Pool size.** At a fixed schedule of v,δ the seed variables occupy at most one progression each modulo the products of the even and odd `V_i` respectively. To see the even statement start at the last even i with `V_i|q_i`, and read backwards by twos using
+
+    q_{i+2}=4V_{i+1}(q_i/V_i)−δ_{i+1}.
+
+At each step `4V_{i+1}` is a unit at the entire future even modulus, so the progression on the quotient lifts to a single progression on `q_i`, even when even-indexed moduli overlap. The odd statement ends with `q_1=4V_0 u_0−δ_0`. The product of the moduli is `X^o(1)`. Thus at most `O(XH^{2C}/∏V_i)` initial pairs can contribute. Each pair fixes N, and `N≤Y₀=X H^{O_C(1)}` since `q_{i+1}u_{i+1}=4q_i u_i−q_i/v_i`.
+
+To sum the costs, fix `t_0` and both initial residues modulo `4t_j` at polylogarithmic cost. At a given prefix the next `u_i mod 4t_j` is known since the divisions are odd. After choosing `v_i`, the tie on `q_{i+1}=δ_i(4u_i v_i−1)` fixes δ in a **single odd class** mod `4t_{i+1}`. Consequently the sum of `1/V_i` over all permitted next choices, even dropping coprimality for this upper estimate, is
+
+    ≪ (1/(E_i log H)) (1+E_i log H/(4t_{i+1})) ≪ 4^{−i}.
+
+Use the prime upper bound on the v band and the harmonic sum in the δ progression. The product gives
+
+    |S| ≤ X H^{O_C(1)} exp(−(log 4) j(j−1)/2+O(j)).
+
+Summing (9) over the possible T proves the claim since `(log 4)/4−1/10>1/10`. The argument does not restrict exits after an unrelated new product, nor does it cost most of the **short** factors of N with `W/m` power-size. The genuinely free height in (5) need not obey (9) with this pool.
+
+## 7. A simultaneous bank at **one p**, not just externally supplied labels
+
+**Theorem C (same inputs as Theorem A).** For every sufficiently large hard p and **every odd** `3≤d≤p^.01`, one can produce a signed chain of Theorem A with two different negative labels `m_0=q_*` and `m_1|q_*`, both multiples of d and `3 mod 4`, both `≥p^{.43}`. The two budgets `C_{m_i}` have a common divisor z satisfying
+
+    4z≡−p mod d,       equivalently 4Tz≡W mod d.                     (10)
+
+Thus the full static test up to a common **power-size** factor can be paid with an actual divisor even of the *unsquared* budgets. Yet **neither** label pays (6), with **any** divisor, or the ordinary Type II `X_{m_i}` test. If `d≤(log p)^2` one can instead have `≫log p/log log p` different such labels in one chain, with the same z for all. There is no assertion of an obstruction at every chain. The main statement does not require checking Type I. In particular (10) is not itself a sufficient payment criterion. The estimates here count at fixed p, unlike §§5–6.
+
+**Planting on a family of unknown co-factors.** Let A be the odd representative in `(0,2d)` of `−p/4 mod d`, and `B=A+2d`. They are coprime to each other and to d. Put
+
+    K=(1+4dAB)²,     P=d K^l AB,
+
+where `l≥1` is any integer with `P≤p^.095`. For `l=1`, `P≪d^9` suffices; for polylogarithmic d the indicated larger l is also possible. Construct as in Theorem A, row 1, with no W residue condition, avoiding the prime factors of P throughout. Use these conditions at the last **unscaled** diagonal q:
+
+    q≡0 mod d K^l,        q≡−1 mod A,        h_J q≡−1 mod B.        (11)
+
+The odd moduli are coprime, and `h_J` is already known when imposing them. This is exactly the same proof as for `M_J=P` with the zero class replaced by the one CRT class (11); the proof of the rounding estimate only uses the step. It gives `≥p^{.405−o(1)}` distinct W. Each final scaled diagonal `q_*` arises from at most two values of q, each fixing the initial `q_0` and hence the rounded `u_0`. So the number of different `q_*` is also `≥p^{.405−o(1)}`.
+
+Use the labels `m_i=q_*/K^i`, `0≤i≤l`. They have the same negative sign as `q_*` since K is a square prime to p. They are `3 mod 4`. Take z=A if `λ_J=1`, otherwise B; since `K≡1 mod 4AB`, every `C_{m_i}` is divisible by z. Their size is `≥√p/K^l`. To ensure the displayed `p^.43` lower bound, take `l=1` when `d≤p^.01` (`K≪p^.06`); for `d≤(log p)^2` take `l=⌊.05 log p/log K⌋`. This proves the simultaneous partial lifts, including the sign and the shared divisor, on labels varying with the endpoint, not fixed before sampling.
+
+**Removing all full hits.** There are at most `p^{.4+o(1)}` labels m in these ranges with **any** full static or ordinary Type II exit. Indeed the static rule of §3 gives Type II with denominator `p C_m`, and the ordinary test gives Type II with denominator `X_m` (all labels are `<p`). Each solution names only boundedly many labels. To see the count directly, use §4: there are `≤p^{.4}` choices of h and at most `p^o(1)` solutions per h by its split tests, including the `h=e` case by factoring `(p+e)/4`. Thus the union of forbidden `q_*=K^i m` still costs only `p^{.4+o(1)}`. This leaves `≥p^{.405−o(1)}` choices as claimed. This use of an **upper** count does not assume any solution exists in the first place.
+
+**All three pivots (conditional addition).** Under rational-point truncated Vojta and Hu's deduction `f₃(4,p)≤p^o(1)` ([HU §§1–3](../z108/HU.md), status caveats in [VOJTAINV §4](../z116/VOJTAINV.md)), also remove all m occurring in any solution as `X_m,pC_m,pY_m`, that is, remove a label if any of these is a denominator. There are at most nine labels per triple since each of the three functions is injective. This leaves the same supply and now even the three pivots of ESCAPE, both types included, miss on every chosen label. There is still no implication for unrelated labels at p.
+
+## 8. Gap and next test (Assessment)
+
+The useful regime in §3 is the opposite one: many reductions of W at *shorter* divisors. A candidate for a different lane is the following common arithmetic of the reductions. Choose a large planted odd M and write the actual endpoint `q_*=M d`; factor `W+Tp=q_* u_J`. For each factor `a|M` one can try (6) at the **moving** labels `m=a d≡3 mod 4`. Reducing first modulo d, every candidate ratio `x/y`, `xy|(ad+1)/4`, must satisfy the *same* equation `T x≡W y mod d`; it must then lift to the full product, not just independently modulo a if `(a,d)>1`. This uses a shared lattice for a whole list while allowing the budgets to vary. Theorem A allows M to contain an arbitrary prescribed odd bundle below the cutoff and W a separate prescribed residue, but does not choose d or prove a lift. A construction using only the already planted labels, with no arithmetic of d, gains no new constraint from repeating the exposures. No guarantee of even one exit at an arbitrary prime is obtained.
