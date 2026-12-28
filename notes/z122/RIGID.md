@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At almost every hard prime, one can pool both diagonals from `p^{.4−o(1)}` signed chains of `Θ(log log p)` strict PIVOT drops and still miss **every** three-slot payment on **every** level supported on the pool, even with unlimited powers. On the same prime, selected small primes can instead be included, with exact control of the intersection with the prime support of all paying levels.
+Result: At almost every hard prime, one can pool both diagonals from `p^{.4+o(1)}` signed chains of `Θ(log log p)` strict PIVOT drops and still miss **every** three-slot payment on **every** level supported on the pool, even with unlimited powers. On the same prime, selected small primes can instead be included, with exact control of the intersection with the prime support of all paying levels.
 
 Label: PROVED rel. Linnik, Siegel–Walfisz, PNT, Mertens, elementary Bonferroni, second derivative and Erdős–Turán estimates, Elsholtz–Tao (ET) Thm 1.1 and §2, and the activation input of [z121 REM §4](../z121/REM.md); §6 also Brun–Titchmarsh. The prescribed-prime programming lemma has a version rel. Dirichlet GRH (Lean-checked, unrefereed; [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md)).
 
-Scope: Chosen large banks, **not all possible starts**. No obstruction to taking other programs on the same input, nor to new prime factors. The averages select soluble counterexamples to a forcing step; they give no existence inference for ES at a prescribed prime. No proof or disproof of ordinary ES.
+Scope: Chosen large banks of the diagonals `q_i,Q_i` only, **not all possible starts**. No obstruction to other slots, using factors of the defects, or taking other programs on the same input. The all-sign chains at almost every hard prime need no GRH, unlike the pointwise version. The Siegel–Walfisz route is ineffective; even `N≥1` in §2 needs `log log X≥100 log D` (over 2000 for `C=5`). No finite instance of §§2–5 is claimed. The averages select soluble counterexamples to a forcing step; they give no existence inference for ES at a prescribed prime. No proof or disproof of ordinary ES.
 
-Separate profile obstruction (§7): CONDITIONAL on Hu Thm 1.1 via rational truncated Vojta, rel. z111 BLIND. One can miss all seven ET charts through any fixed polynomial period bound with the actual signs of certain prescribed primes and all but subpower-many prime coordinates exact. Not a prime or an assertion about the banks of §§1–5.
+Separate profile obstruction (§7): CONDITIONAL on Hu Thm 1.1 via rational truncated Vojta, rel. z111 BLIND. One can miss all seven ET charts through any fixed polynomial period bound with the actual signs of certain prescribed primes and at most `p^η` prime coordinates changed for any fixed `0<η<1`. All the small primes through `p^{η/2}` are resampled, not retained. Not a prime or an assertion about the banks of §§1–5.
 
-Review: none
+Review: cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_RIGID_OPUS.md) at `d14773e86`, ACCEPT-WITH-FIXES on `5f744709b` §§0–7 (hand analytic checks, symbolic identities, §6 example and supplementary census; dependencies taken as cited). Fixes incorporated including §5's separation bound and §7's scope.
 
 Triage: BARRIER-SCOPED
 
@@ -36,7 +36,7 @@ A bank consists of positive-integer chains of sites `i=0,…,N−1`, with `t_i=4
     v_i δ_i | q_i,   q_{i+1}=δ_i Q_i ≡−1 mod 16t_i,
     u_{i+1}=q_i/(v_i δ_i),    w_{i+1}=4w_i−q_i/v_i=r_i/v_i.           (1)
 
-Write `S` for the union of prime supports of **both** `q_i,Q_i` over every site of every chain. A level `m>0`, `m≡3 mod 4`, pays if one of
+Write `S` for the union of prime supports of **both** `q_i,Q_i` over every site of every chain. This contains the support of the `v_i,δ_i` on retained transitions and `u_i` for `i≥1` by (1), **not** necessarily the support of `u_0`, `s_i`, `w_i`, `r_i` or the extra `w_N` in the construction. Only levels supported on S and the three slots below are covered. A level `m>0`, `m≡3 mod 4`, pays if one of
 
     (p+m)/4,          p(1+m)/4,          p(pm+1)/4                     (2)
 
@@ -52,7 +52,7 @@ there is a bank of `p^{.4+o(1)}` distinct starts with `S ∩ Π_p = A` exactly. 
 
 *Deduction.* The number of ordered solutions at almost every prime is at most `(log p)^6`, by ET Thm 1.1, Markov and PNT in the fixed progressions. Sorting the denominators gives `x≤3p/4`, `y≤2px`, `z≤pxy` by positivity and integrality. Each denominator determines at most three candidate levels in (2), each of polynomial size; hence `|Π_p|≤(log p)^10` eventually there. For the last sentence of the theorem, take any fixed prime `f≡3 (4)`, `f>7`. If `p≡−1 mod f`, level f pays since the residual at the middle slot is `f/[p(f+1)/4]` and 1 and p are opposite divisors. Almost all hard primes admit such an f below `p^.01`: apply the fixed-AP PNT to finite sets and use divergence of the sum of prime reciprocals in that class. This comparison does not imply a solution at a given p.
 
-Even an arbitrarily high *fixed* lower bound on all seven ET periods is compatible with the barren bank: take p congruent to 1 modulo 840 and every period through that bound, then `−1` at one larger prime 3 mod 4. Use ET's unit-square exclusion as in [z78 WILD_ES §6](../z78/WILD_ES.md). This progression has positive relative density; the payment elsewhere is explicit.
+Even an arbitrarily high *fixed* lower bound on all seven ET periods is compatible with the barren bank: for any fixed `B′≥7` take `p≡1 mod lcm(840,1,…,B′)` and `p≡−1 mod f` at one prime `f>B′`, `f≡3 mod 4`. Use ET's unit-square exclusion as in [z78 WILD_ES §6](../z78/WILD_ES.md). The theorem applies to almost all primes in this positive-relative-density progression; the payment elsewhere is explicit.
 
 ## 2. A flexible set of auxiliary primes
 
@@ -99,9 +99,9 @@ We count pairs in these progressions with nominal mass `Z=√p Δ/(a_x a_y)=p^{.
 
 ## 4. Keeping all unmarked factors out
 
-First impose avoidance only at primes `s∈Π`, `M<s≤Y`, other than the mark, where
+First impose avoidance only at primes `s∈Π`, `M<s≤Y₀`, other than the mark, where
 
-    R=2⌈10^5 l²⌉+1,    Y=p^{.01/R}.
+    R=2⌈10^5 l²⌉+1,    Y₀=p^{.01/R}.
 
 For each s the vanishing of one of the `2N` affine forms `q_i,Q_i` cuts out a fraction `g(s)≤2N/s` of residue pairs. For squarefree d composed of these primes extend g multiplicatively. The exact number of bad residue pairs mod d (bad at each prime) is `g(d)d²≤(2N)^{ω(d)}d`.
 
@@ -115,25 +115,29 @@ This applies for the step sizes used below (`e d_x≤p^.21`, `d_y≤p^.2`). The 
 
 For example the second term of (4) costs `p^.315/√d` per pair, not per input. The third term is smaller here since `e≤p^.01`.
 
-Bonferroni to odd depth R gives a lower bound. All d are `≤p^.01`, `(2N)^R=p^{o(1)}`, so the total error in (5) is `≤p^{.38+o(1)}`. By Mertens `λ=Σ g(s)≤4l²` eventually. The full product is `≥exp(−2λ)`, since each `g(s)≤1/2`; the omitted elementary symmetric tail is `≤Σ_{j>R}λ^j/j!=o(exp(−8l²))`. Hence at least `Z exp(−8l²)/2` pairs survive, since `Z≥p^{.39−o(1)}`.
+Bonferroni to odd depth R gives a lower bound. All d are `≤p^.01`, `(2N)^R=p^{o(1)}`, so the total error in (5) is `≤p^{.38+o(1)}`. By Mertens `Λ=Σ g(s)≤4l²` eventually. The full product is `≥exp(−2Λ)`, since each `g(s)≤1/2`; the omitted elementary symmetric tail is `≤Σ_{j>R}Λ^j/j!=o(exp(−8l²))`. Hence at least `Z exp(−8l²)/2` pairs survive, since `Z≥p^{.39−o(1)}`.
 
-For each remaining `s∈Π`, `Y<s≤p^.2`, other than the mark, one form vanishing imposes just one residue in one coordinate. By (4) with `(d_x,d_y)=(s,1)` or `(1,s)` it costs `Z/s+O(p^{.37+o(1)})`. For larger s use `O(1+√p/s)` possible integers in the constrained coordinate. Each gives `O(1)` pairs by (3), since `|F'|≍1`. Thus removing all remaining conflicts costs at most
+For each remaining `s∈Π`, `Y₀<s≤p^.2`, other than the mark, one form vanishing imposes just one residue in one coordinate. By (4) with `(d_x,d_y)=(s,1)` or `(1,s)` it costs `Z/s+O(p^{.37+o(1)})`. For larger s use `O(1+√p/s)` possible integers in the constrained coordinate. Each gives `O(1)` pairs by (3), since `|F'|≍1`. Thus removing all remaining conflicts costs at most
 
-    2N (log p)^10 [ Z/Y + O(p^{.37+o(1)}) ] = o(Z exp(−8l²)).
+    2N (log p)^10 [ Z/Y₀ + O(p^{.37+o(1)}) ] = o(Z exp(−8l²)).
 
 This count is for actual x,y at the given p. The blank collection has `p^{.4+o(1)}` starts, and the collection for ℓ has `p^{.4+o(1)}/ℓ`; the upper bounds follow already from (4) without extra restrictions.
 
 ## 5. Site checks, signs, and the escape
 
-By (3), `w_N≍p^.4`, `y≍√p`. The unscaled `q_i,u_i` lie between `√p H^{−E_i/4}` and `√p H^{E_i/4}` for `i≤N`, using `E_N=10^5 C D^N`: the cost per recurrence step in either direction is at most `H^{(2C+2) E_i}`, absorbed by the growth factor D. Backwards `w_i=(q_i/v_i+w_{i+1})/4>0` and `w_i∼q_i/(4v_i)` for `i<N`. Indeed `q_i/v_i≥√p H^{−(2C+1) E_i}` and the next error is `≤√p H^{−(2C+10) E_i}` by induction, including the last step by (3).
+By (3), `w_N≍p^.4`, `y≍√p`. The unscaled `q_i,u_i` lie between `√p H^{−E_i/4}` and `√p H^{E_i/4}` for `i≤N`, using `E_N=10^5 C D^N`: the cost per recurrence step in either direction is at most `H^{(2C+2) E_i}`, absorbed by the growth factor D. Backwards `w_i=(q_i/v_i+w_{i+1})/4>0` and `w_i∼q_i/(4v_i)` for `i<N`. Indeed `√p H^{−(2C+1) E_i}≤q_i/v_i≤√p H^{−3 E_i/4}`; backwards induction gives `w_j≤√p H^{−E_j/2}` through `j=N` since `H^{O(E_N)}=p^{o(1)}` and `w_N≍p^.4`.
 
-Choose `λ_i=1` or `h_i` to sign `λ_i q_i` negatively and replace `(q_i,u_i,v_i)` by `(λ_i q_i,u_i/λ_i,λ_i v_i)` (at N just the first two). All `Q_i,w_i` are unchanged, (1) holds with `δ_i` replaced by `λ_{i+1}δ_i`, and the prime support **inside Π** does not change. At the retained sites the new defects `λ_i v_i w_{i+1}` lie strictly between 1 and `4w_i` by the displayed separation and `h_i≤H^{42 C}`. In succession they strictly decrease because each `v_i>4`. Also `p>16 max(w_i,r_i)²`. This verifies the asserted sites; the last defect is `p^{.4+o(1)}`. Different x give distinct signed first diagonals since the two possible size intervals are disjoint. Pool the blank collection and the requested marked collections. This proves both results. ∎
+Choose `λ_i=1` or `h_i` to sign `λ_i q_i` negatively and replace `(q_i,u_i,v_i)` by `(λ_i q_i,u_i/λ_i,λ_i v_i)` (at N just the first two). All `Q_i,w_i` are unchanged, (1) holds with `δ_i` replaced by `λ_{i+1}δ_i`, and the prime support **inside Π** does not change. At the retained sites the new defects `λ_i v_i w_{i+1}` lie strictly between 1 and `4w_i` since
+
+    λ_i v_i w_{i+1} ≤ √p H^{42 C+2 C E_i−D E_i/2} < √p H^{−(2C+1)E_i} ≤ q_i/v_i < 4w_i.
+
+This also applies at `i=N−1`, where the upper bound follows directly with room from `w_N≍p^.4`. In succession they strictly decrease because each `v_i>4`. Also `p>16 max(w_i,r_i)²`. This verifies the asserted sites; the last defect is `p^{.4+o(1)}`. Different x give distinct signed first diagonals since the two possible size intervals are disjoint. Pool the blank collection and the requested marked collections. This proves both results. ∎
 
 **What the construction leaves open.** The proof is adversarial: to make the bank barren we blacklisted the actual paying prime support, not all nonresidues. Conversely, exposing a chosen prime of that support need not expose the other prime factors of a paying level. Even a bank that exposes *every* prime up to `p^.01` by taking additional starts would still need a payment with that smooth support. A sign on each start and the number and order of defect drops do not make that inference.
 
 ## 6. The square-root cutoff for an alternative pool
 
-A concrete seam for a different selection rule is visible without averaging. In (1), `v_i|r_i` and `q_i/v_i<4w_i<√p`. Thus both factors `v_i,q_i/v_i` are below `√p` at an outgoing signed step in this regime. On the terminal side take a Type II tuple `4abd=p+e`, `ce=a+b`, `a≤b`. Then **both** `e` and `f=4acd−1` pay (2), and
+A concrete seam for a different selection rule is visible without averaging (motivation: Assessment; identities: PROVED, elementary). In (1), `v_i|r_i` and `q_i/v_i<4w_i<√p`. Thus both factors `v_i,q_i/v_i` are below `√p` at an outgoing signed step in this regime. On the terminal side take a Type II tuple `4abd=p+e`, `ce=a+b`, `a≤b`. Then **both** `e` and `f=4acd−1` pay (2), and
 
     ef=p+4a²d ≤ 2p+e.
 
@@ -149,7 +153,7 @@ This is a restriction on a *supplied* solution, not a way of producing one. A re
 
 ## 7. A separate limit of square-mimicry arguments
 
-**Conditional profile lemma.** Fix `K≥1, 0<η<1`. For every sufficiently large prime p that is a square unit at every prime through a sufficiently large absolute B, there is a profinite unit missing **all** reduced ET classes at periods `m≤T=p^K`, with the quadratic signs of p at every odd prime other than p and equal to p as a full local integer at all but `≤p^η` primes. Use the seven indexed rows of [z78 WILD_ES §6](../z78/WILD_ES.md), splitting roots. This includes every search on those seven rows through that bound, **not** unrestricted periods in the same profile. This is stronger agreement than just the signs in BLIND, but a single changed coordinate can destroy an actual payment. Here alone assume [Hu Thm 1.1](../z108/HU.md) (conditional on rational truncated Vojta, unrefereed), plus [z111 BLIND §§1–3](../z111/BLIND.md).
+**Conditional profile lemma.** Fix `K≥1, 0<η<1`. For every sufficiently large prime p that is a square unit at every prime through a sufficiently large absolute B, there is a profinite unit missing **all** reduced ET classes at periods `m≤T=p^K`, with the quadratic signs of p at every odd prime other than p and equal to p as a full local integer at all but `≤p^η` primes. Use the seven indexed rows of [z78 WILD_ES §6](../z78/WILD_ES.md), splitting roots. This includes every search on those seven rows through that bound, **not** unrestricted periods in the same profile. This is stronger agreement in *number of coordinates* than just the signs in BLIND, but a single changed coordinate can destroy an actual payment. Every prime through `p^{η/2}` is resampled and almost surely differs as a full local integer. There is no promise of agreement modulo any given small modulus; agreement there could only be incidental. Even above that threshold some edits are allowed. The obstruction is to forcing from the signs and exact large-prime data **tolerating these exceptions**, not to arguments requiring all those data without exception. Here alone assume [Hu Thm 1.1](../z108/HU.md) (conditional on rational truncated Vojta, unrefereed), plus [z111 BLIND §§1–3](../z111/BLIND.md).
 
 **Deleting digits.** For any fixed `D≤T` the number of indexed classes at all `m≤T` with `D|m`, `(D,m/D)=1`, that contain p modulo `m/D` is `p^{o(1)}`, uniformly in D. In fact reconstruct the positive ET parameters over the rationals using the same table. In I1 set `c=(p+f)/(4ad)`; in I2 and I3 set `d=(p+f)/(4ac)` and `a=(p+f)/(4cd)` respectively. In all three take `e=(4a²d+1)/f`, `b=(pe+1)/(4ad)=ce−a`; in I2 use `e=(ap+af+c)/(cf)`, in I3 `e=((p+f)²+4c²d)/(4c²df)`. The undeleted congruences clear all denominator primes outside D, including in e (in I2,I3 use `b=ce−a`). In I4 and II1 take `c=(a+b)/e` and `d=(pe+1)/(4ab)` or `(p+e)/(4ab)` respectively. In II2 take `e=(p+4a²d)/f`, `b=(pc+a)/f`; in II3 `c=(p+4a²d+e)/(4ade)`, `b=(p+e)/(4ad)`. Thus in each row all denominators divide a fixed power of D: each displayed denominator before cancellation divides a fixed power of the period, except quotients already integral by the row's divisor tests or dealt with by the alternative formulas. All heights are polynomial in p for fixed K.
 
