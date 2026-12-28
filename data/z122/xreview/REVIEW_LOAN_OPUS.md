@@ -135,3 +135,40 @@ for d in found:
 ```
 
 The output at all three d values is P 3, C/D/C*/D* 2, K e⁻¹ R 1, K M K* 1, with no assertion failures.
+
+## 5. Supplement: recheck at author pin `f5b6534a8` (supersedes `0cc1444e7`)
+
+The diff reviewed is `git diff 0cc1444e7..f5b6534a8 -- notes/z122/LOAN.md`. It spans the commits `4f38616bf` (R2, §§7–10) and `f5b6534a8` (the R1 fixes).
+**Scope of this supplement:** only the §§0–4 corrections, including the new "Converse and endpoint caveat", i.e. the whole-P reversal handled by cyclic rebasing. **R2 §§7–10, §5 and §6 are not reviewed here**; other reviewers cover them. This was a reading recheck with no fresh experiments. The §4 replay from §1 of this review still applies, because the §4 arithmetic is unchanged.
+
+**Final verdict on §§0–4 at `f5b6534a8`: ACCEPT** (one non-blocking nit, N1). Triage BARRIER-SCOPED and STATUS delta none, as before.
+
+| fix | at `f5b6534a8` | check |
+|---|---|---|
+| F1 | BRIDGE is now linked. §3 states that "the calculation and exit are given here independently". | **Mostly resolved; see N1.** §3 indeed needs nothing from THREE, since (4) and the exit are derived in place (sympy-verified above). |
+| F2 | §1.1 now says "starting and ending at O". | resolved |
+| F3 | §1 now uses "surviving occurrences lie in the old prefix or suffix, both incident with O; no order assumption". §2 defines a single-stretch target as `T=T₁V⁻¹T₂` with directed arms. | resolved; the §1 argument is now order-free and correct |
+| F4 | A direct argument replaces the old step. x=(0,0) ⇒ b=(0,0) (a≥(1,1) since all tapes start with A) ⇒ D=P, contradicting ν(D)<r. The prefix of D is nonempty, otherwise P would have an internal O at b. | resolved and correct. P has no internal O, so its first edge is its only O exit, and that edge is never reversed. Hence net exits ≥ the one exit of D′ ≥ 1. |
+| F5 | "Two loans" now reads as follows. On each tape the cancellations cover P⁻¹, so the reduced words are `D₁′·P[b₁,a₂]·C₂″`, which are positive. Exterior letters are A, and SPLICE §1 realizes the result. | resolved. I checked the exterior letters in the degenerate cases: if `D₁′` is empty on a tape then b₁=0 there, and the word starts with P's first letter A; symmetrically at the end. The parenthetical "all remaining letters are private" is redundant given SPLICE §1's characterisation, but harmless. |
+| F6 | §0 Result no longer asserts that two disjoint loans pay. The §4 scope stays in the Scope line. | resolved |
+| F7 | §4: `K M K*` is ordinary Type II; ★ is `p=4abc−a−b` with a=U, b=3, c=1. | resolved; `12U−U−3=11U−3=p` by `11U=p+3` ✓ |
+| F8 | §4 cites this review's replay. | resolved; the link resolves only after `side-agent/z122-rloan` (commit `f624bcc12` + this supplement) is merged |
+
+**New text: converse and endpoint caveat (whole-P reversal via cyclic rebasing). Checked line by line; correct.**
+* With `P=P₁VP₂` and `T=T₁V⁻¹T₂`, set `C=P₁T₂` and `D=T₁P₂`. Edge-cochain cancellation gives `ν(C)+ν(D)=r+ν(T)=r+1`. The combined O exits are at least 2: P's single exit plus the net exits of T, with only P's first edge able to be a reversed exit.
+* **Case C empty** (P₁ and T₂ empty, V an initial segment, possibly all of P). The O visits of D lie inside T₁:
+  * the junction `T₁|P₂` is interior to P when P₂≠∅;
+  * when P₂=∅ we simply have D=T₁.
+  So the first return E of D is an initial piece of T₁. Rotating the closed walk T at that O visit preserves its edge multiset, so it preserves winding, net exits and the loan. It also keeps the form `T₁′V⁻¹(T₂E)` with directed arms. Then `C′=E≠∅`, and `D′=T₁′P₂` is nonempty because D contained at least two returns.
+* The symmetric case D empty works the same way.
+* Each donor is a nonempty directed return of cost ≥ m ≥ 2, so each costs at most `r+1−m<r`, hence is even and satisfies (1).
+* The example `T=EEP⁻¹` with E of degree two is a valid target: winding `2+2−3=1`, net exits `2−1=1`. After rebasing it is `EP⁻¹E` with C=D=E. This is consistent with "any two degree-two returns work".
+* There is **no conflict** with the forward rule's "no O exit of P is reversed". That statement is about the loan the rule constructs, which uses maximal matches. The converse produces nonmaximal matches, possibly x=(0,0), exactly as the text allows.
+
+**N1 (non-blocking).** At `f5b6534a8`, `[THREE](THREE.md)` in §3 (line 72, and "THREE §2" on line 85) still points to a file absent from that tree. §7 gives a pin, `aa274a9fc`, where `notes/z122/THREE.md` exists. Add the same pin in §3, or merge THREE first. §3's mathematics does not depend on it.
+
+**Observations, for the R2 reviewers, not part of this verdict.**
+* §0 Result now advertises R2 (§§8–10), but the §0 Label lists no inputs for §§7–10 (ORDER §2 at `665ea4f18`, THREE §3 at `aa274a9fc`). §7 says it uses "only the displayed hypotheses"; the R2 reviewers should confirm that the Label is complete.
+* The §0 Review line correctly states that §5 and R2 were not covered by this review.
+
+**Not checked in this supplement:** §§5–10 and §6, plus everything already listed as unchecked in §2 of this review.
