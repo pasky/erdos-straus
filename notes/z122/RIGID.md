@@ -10,7 +10,9 @@ Scope: Chosen large banks of the diagonals `q_i,Q_i` only, **not all possible st
 
 Separate profile obstruction (§7): CONDITIONAL on Hu Thm 1.1 via rational truncated Vojta, rel. z111 BLIND. One can miss all seven ET charts through any fixed polynomial period bound with the actual signs of certain prescribed primes and at most `p^η` prime coordinates changed for any fixed `0<η<1`. All the small primes through `p^{η/2}` are resampled, not retained. Not a prime or an assertion about the banks of §§1–5.
 
-Review: cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_RIGID_OPUS.md) at `d14773e86`, ACCEPT-WITH-FIXES on `5f744709b` §§0–7 (hand analytic checks, symbolic identities, §6 example and supplementary census; dependencies taken as cited). Fixes incorporated including §5's separation bound and §7's scope.
+Round two (§§8–9): PROVED, elementary at a supplied unbalanced complementary optimizer. A signed Pell reduction gives a small nonzero shift and a real negative factor in one of the two opposite shifts; a reduced denominator of absolute value one forces ★. This is not a reduction to a smaller ES input or a general payment. The hypotheses from MINIMUM are specified and rederived in §8.
+
+Review: §§8–9 none; §§0–7 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_RIGID_OPUS.md) at `d14773e86`, ACCEPT-WITH-FIXES on `5f744709b` §§0–7 (hand analytic checks, symbolic identities, §6 example and supplementary census; dependencies taken as cited). Fixes incorporated including §5's separation bound and §7's scope; [recheck](../../data/z122/xreview/REVIEW_RIGID_OPUS.md) `0c5f45fed` S1 ACCEPT on `899722b1e`.
 
 Triage: BARRIER-SCOPED
 
@@ -18,10 +20,10 @@ STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The construction needs negative Legendre symbols to sign the diagonals. No such Jacobi sign on a unit at a square. |
-| F2 numerator 8 | No inference from launches to payment even at 4. We test actual 4-slots on both sheets, with no even-multiplier conclusion; nothing about 8/131, 8/241 or the C-even zeros. |
-| F3 composite zeros | The prime mean and sign supply are used at primes. No claim for 4545, 105 or the composite ★ panel. |
-| F4 restricted zeros | The blacklist comes from **all** solutions, not the ★, one-field, prime-diagonal or López lines. In particular no forced prime-diagonal conclusion at 3361 or single-line conclusion at 2521 or 409. |
+| F1 odd squares | Both the signed chains and §8's initial negative symbol need a negative unit sign, unavailable at a square. |
+| F2 numerator 8 | No inference from launches to payment even at 4. We test actual 4-slots on both sheets; §9 uses a 3 mod 4 prime, not necessarily 7 mod 8. No even-multiplier conclusion or inference at 8/131, 8/241 or the C-even zeros. |
+| F3 composite zeros | The prime mean and sign supply are used at primes. The round-two coprime columns use prime p as well. No claim for 4545, 105 or the composite ★ panel. |
+| F4 restricted zeros | The blacklist comes from **all** solutions, not the ★, one-field, prime-diagonal or López lines. In particular no forced prime-diagonal conclusion at 3361 or single-line conclusion at 2521 or 409; §9's special hypothesis requires an actual factor of `p+1` in the indicated class as a consequence, so it cannot hold at a ★ zero. |
 
 **Screen.** I tried to use the common arithmetic of the misses rather than the last sign of one chain. The issue is global: even the actual tied divisor tests across all recombinations of many *different* products can be simultaneously empty. Unlike [z111 BLIND](../z111/BLIND.md) this is at the same integer in every local coordinate. Unlike [z121 REM §7](../z121/REM.md) it is a joint obstruction across a power-sized set, but it does not follow a single start through nonterminal moves that insert fresh factors. Unlike [z121 FREE](../z121/FREE.md) we impose no particular short charges. No BM sufficiency, character-to-class step, signed reflection, auxiliary asymptotic for the number of winners or relaxation transport is used.
 
@@ -167,3 +169,59 @@ On histories reaching q any simultaneous compatible prescription on old primes h
                            · Σ_{U≤T²} τ(U)² 4^{ω(U)}/φ(U) ≤ p^{o(1)}/q².
 
 The last sum is subpower by the divisor bound and harmonic summation. Thus stopping has probability `o(1)`. For edits above Y other than q=p an active class must also match p at q. Now delete just the old part U: for fixed U the count is `p^{o(1)}` **already summed over q**, since each class determines its last prime. The same harmonic estimate gives expected edits above Y at most `1+p^{o(1)}`. Markov proves the assertion. This argument cannot set the number of edits to zero; its use of a subpower upper bound does not supply a lower bound.
+
+## 8. Round two: reducing the large entries of the joint Farey extremum
+
+The balanced pair of displaced centers in the director's ORDER lead is not the whole simultaneous minimum. [MINIMUM §§7–10](MINIMUM.md) at `3c564d073` treats that pair and the equal-defect argument (including a stronger version of a Vieta restriction I obtained independently). Here I take the **unbalanced** branch of its §9. The reduction and signs below are at the actual p. I use no assertion that a particular branch is supplied. Notation in §§8–9 is local; in particular S here is a ceiling, not the set of §1.
+
+Take `p≡1 (8)` prime, `u+w=p`, `χ_p(u)=−1`, `S=⌈p/(4u)⌉≥2`. Thus `u<p/4`, `w>3p/4`, `χ_p(w)=−1`. Use the extended labels
+
+    E=4Su−p,  K=[−1/p]_{4u},   R=(pK+1)/(4u),  F=SK−R,
+    W=4w−p,   H=[−1/p]_{4w},   V=(pH+1)/(4w),  G=H−V.
+
+Brackets are positive residues. `R,V` are the positive inverses of `4u,4w mod p` below p, hence `V=p−R`. By `pF=ER−S` and its mate the cleared primary gap is `FW+GE−EW=1−3S`. Write `B=FH+GK−KH=SKH−RH−VK` and suppose both gaps have absolute value at most Γ. Put
+
+    t=2u−p,  z=2R−p,  j=(tz−1)/p,     Q(P,T)=(S−1)P²−S T².
+
+Here j is integral, `K=p+t+z+j`, `H=p−t−z+j`. Define `ν=Q(p,t)`, `ν′=Q(z,j)`, `b=(S−1)pz−Stj`. Then
+
+    ν=4Suw−p²≡−1 mod 4,   ν−ν′=B+2S−1=:D,   νν′−b²=−S(S−1).
+
+Indeed expand `KH=(p+j)²−(t+z)²` and `RH+VK=p(p+j)−z(t+z)`, using `pj=tz−1`. The norm determinant uses `pj−tz=−1`. Consequently `2ν−D±2b` are signed factors of the nonzero integer `D²−4S(S−1)`; `4S(S−1)` lies strictly between consecutive squares. As `max(|D|,2S)≤5Γ/3`, adding the two factors gives
+
+    0<|ν|≤(5Γ/3+1)²/4.                                               (6)
+
+**Actual reduction.** Act on `(p,t)` by powers of
+
+    L=[2S−1, 2S; 2(S−1), 2S−1],      (P_i,T_i)=L^i (p,t),
+    x_i=(P_i+T_i)/2,    x_{−1}=w,   x_0=u.
+
+Columns are understood. This integral determinant-one matrix preserves Q, so `P_i,T_i` are coprime odd integers. We have
+
+    P_i=x_{i−1}+x_i,    T_i=x_i−x_{i−1},   P_{i+1}=4S x_i−P_i,
+    x_{i+1}=(4S−2)x_i−x_{i−1},       P_i≡(−1)^i mod 4.                 (7)
+
+The first step `P_1=E` is positive below p. Take the first m minimizing `|P_i|` over `i≥0`. It exists and `m≥1`; up to but not including m the `P_i` are positive and strictly decreasing. Indeed the recurrence of x holds for P as well. Once two successive positive entries stop decreasing, all subsequent entries increase strictly after them; after a first negative entry all subsequent entries are negative with strictly increasing magnitude. In particular `x_0,…,x_{m−1}` are positive, even if `P_m<0`.
+
+At m both neighboring absolute values are at least `|P_m|`. Since the neighbors are `(2S−1)P_m±2S T_m`, either `|T_m|≥|P_m|` or `|T_m|≤(1−1/S)|P_m|`. In the first case `|ν|≥P_m²`; in the second `ν≥(1−1/S)P_m²`. This yields a reduced **integer shift**
+
+    0<|P_m|≤√(2|ν|)≤(5Γ/3+1)/√2.                                  (8)
+
+## 9. Sign propagation, the unit exit, and forced private factors
+
+**Exact sign.** While `i≤m` and `P_i>0`,
+
+    (x_i | P_i) = −(−1)^{i(i+1)/2}                                 (9)
+
+with Jacobi symbol. In fact (7) gives `(x_i | P_{i+1})=(x_i | P_i)` at a positive next denominator: the quadratic character with positive numerator `x_i` is even and periodic modulo `4x_i`, and the two arguments are opposite there. Replacing `x_i` by `x_{i+1}` costs `(-1 | P_{i+1})=(−1)^{i+1}`. Start at the prescribed sign. If `P_m<0`, the very last comparison is instead `(x_{m−1} | |P_m|)=(x_{m−1} | P_{m−1})` by congruence without negation.
+
+Define `f_0=0,f_1=1` by the recurrence in (7), `h_i=f_{i+1}−f_i`, `c_i=f_{i+1}+f_i`, `a_i=f_{i+1}−(2S−1)f_i`. Then `L^i` has diagonal `a_i`, off-diagonals `2S f_i,2(S−1)f_i`. Halfway along the descent the following **ordinary products** hold:
+
+    p+P_{2i}   = 2 a_i P_i,             p−P_{2i}   = −4S f_i T_i,
+    p+P_{2i+1} = 4 S h_i x_i,           p−P_{2i+1} = c_i(P_i−P_{i+1}).  (10)
+
+Indeed take the first rows of `L^{−i}±L^i` and `L^{−i}±L^{i+1}` at the middle column, using `L^{−i}+L^{i+1}=h_i(I+L)` and `L^{−i}−L^{i+1}=c_i(I−L)`.
+
+**Unit exit (PROVED).** If `P_m=1` then m is even, and (9) at denominator 1 forces `m≡2 mod 4`. Hence `P_{m/2}≡3 mod 4` is a positive divisor of `p+1` by (10). If `P_m=−1`, m is odd and the last sign comparison forces `m≡3 mod 4`. Thus `c_{(m−1)/2}≡3 mod 4` is a positive divisor of `p+1` by (10), since `c_i≡(−1)^i mod 4` by the recurrence. In either case write `p+1=(4C−1)z₀` using a prime divisor `3 mod 4`; `Cz₀,pCz₀,pC` are a genuine ★ solution.
+
+**Paired supply away from the unit.** At any `1≤j≤m`, in particular at the reduced shift, the two distinct integers `p+P_j,p−P_j` together contain a negative prime. For `j=2i` the two indicated factors are `a_i,−T_i`; for `j=2i+1` they are `x_i,c_i`. They are positive, smaller than p and have opposite signs at p. Indeed use (10) and the decreasing magnitudes for positivity and bounds (at odd j, `c_i<p` follows from the even positive difference `P_i−P_{i+1}≥2` in (10)). Reduce the recurrence modulo p: `T_i≡a_i t`, `x_i≡c_i u` because `x_{−1}≡−u`. Both `t` and u are negative in character. The negative factor therefore contains a negative prime, necessarily private to that shift since the two shifts have gcd 2. One cannot pool these primes into a single paid ratio: (10) selects opposite signs on **different** integers.
