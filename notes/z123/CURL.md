@@ -192,3 +192,33 @@ Either factor lying in that exceptional integer set accounts for `o_h(X/log X)` 
 For the tail, `h>log² X` contributes `O(X/log² X)` by counting `O(√X/h)` choices of V and `O(V)` choices of U, summing to `h≪√X`. For `H<h≤log² X`, fix V and use the progression `p=(4hV−1)U−V`. It is reduced, in a range of length `O(√X·√X/h)=O(X/h)`, and its modulus `q=4hV−1 ≍ √X`. Brun–Titchmarsh gives `O((√X/h)(q/φ(q))/log X)` possibilities. Uniformly here `Σ_V q/φ(q) ≪ √X/h`: expand `q/φ(q)=Σ_{d|q} μ²(d)/φ(d)` and bound the count per d by `O(√X/(hd)+1)` for `(4h,d)=1`, zero otherwise. Use `Σ1/(dφ(d))<∞` and `Σ_{d≤C√X}1/φ(d)≪log X`. Hence the tail costs `O(X/(H log X)+X/log² X)`. Let H increase after the fixed-h limit. ∎
 
 **Remaining issue.** The nontrivial anti-switch cycles carry the rest of the analytic index. The index says nothing yet about which of their neighboring sectors carry cheap prefixes from O. At the isolated saddles even a bijective matching of ramification with combinatorial defects would usually pick the wrong cells for a one-turn argument. No impossibility is claimed for a construction that follows paths *around* the critical points or uses the cycles instead.
+
+## 10. Mandatory first and last saddles, at **every** winding (PROVED rel. §§1–3,6)
+
+There is a particular set of `O(√p)` saddles through which **all** directed nonempty O-returns can be routed. More precisely, for each positive integer u with `(2u−1)²<p`, set
+
+    j = nearest integer to p/(4u+2),      a=p−4uj,
+    L(u) = [a,−2j;2u,1].
+
+Use these and their tape exchanges. They are actual saddles with `0<h<π/2`. Every return can be retimed through its prescribed initial saddle and the reflected reverse of its prescribed terminal saddle simultaneously. Use the smaller of the two initial normalized A lengths for u, with its tape placed first; prescribe the terminal one by the same rule from the other end. This does **not** assert that arbitrary prescribed pairs occur on a minimum return.
+
+For the proof, `j≥1`, and a tie in rounding would factor p as `(2u+1)(2j+1)` for a positive lower rounding j. We have `j≥u−1` from `(2u−1)²<p`. Thus
+
+    |2u−2j|−1 < a < 2u+2j+1.
+
+Indeed rounding gives the upper bound and `a>2j−2u−1`; if `j=u−1` use `a>1` instead. In particular a is positive. There is open overlap by the opposite signs of the images of 0 and ∞. Use (5) with pure exponents u,j for the angle.
+
+To check the index, in the g chart the f vertices `0,1,∞,−1` map to
+
+    −2j, (a−2j)/(2u+1), a/(2u), (a+2j)/(2u−1).
+
+The second lies in `(−1,1)` and the last in `(1,∞)`. By tape exchange, which interchanges u,j and preserves the directed incidences, take `u≥j`. For `a<2j` the vertices strictly interlace, giving an octagon. Otherwise the cyclic order starting at the g vertex ∞ is
+
+    g∞, f0, g(−1), g0, f1, g1, f∞, f(−1)     if a>2u;
+    g∞, f0, g(−1), g0, f1, f∞, g1, f(−1)     if a<2u.
+
+Reading the contributing sides in order starting at the f side `0→1` gives out/in signs `+−−+−−` and `+−++−−` respectively: a side contributes when its exterior interval contains an opposite vertex and so does the complementary interval. Both have k equal to two. This proves the saddle assertion.
+
+Finally let the actual initial A lengths be `u≤s`. In the real boundary coordinate `1/z` on the f plane, the first normalized B on the two tapes has forward half-disk on `[2u−1,2u]` and `[p/(2s),p/(2s−1)]` respectively, by applying the two initial shear powers. Both contain the terminal lift of the return on their forward sides by the tile trees. Thus `(2u−1)(2s−1)<p<4us`, giving the range for u and `j≤s`. The prescribed pure cut is available by the overlap just proved. The analogous terminal cut, placed from the end of the return, is ordered after it on both tapes since each has an intervening B. Join through both cells by generic geodesic segments; as in §1 their tile itineraries are exactly the successive subwords. ∎
+
+In particular the shortest-return problem really can start at these prescribed saddles, not just at a conveniently chosen high-degree path. Each such saddle separately is reachable at its first lift and admits an odd completion by strong connectivity and EISEN §8 (append an odd return if needed). What is missing is a completion of the right *price* at even one gate, or a switch to I. The two gates need not coincide up to symmetry, and §9 shows why singling out just the octagons is insufficient.
