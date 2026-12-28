@@ -2,11 +2,15 @@
 
 ## §0
 
-Result: At defect five one can pay by odd splits at **both** the signed third-run label and the aligned lift even with `t∤Y` at both; on other soluble primes the whole three-pivot tests miss simultaneously on two growing progressions of labels, on both p-lifts and near the long labels, and these labels cannot break the product-reset trap even at small nonterminal defects.
+Result (R1): At defect five one can pay by odd splits at **both** the signed third-run label and the aligned lift even with `t∤Y` at both; on other soluble primes the whole three-pivot tests miss simultaneously on two growing progressions of labels, on both p-lifts and near the long labels, and these labels cannot break the product-reset trap even at small nonterminal defects.
 Label: PROVED (rel. Dirichlet GRH as in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed, the standard GRH PNT in progressions, fixed-AP PNT, Mertens, lower linear sieve, divisor bound, reciprocity, [REM](../z121/REM.md) §§1,2,5,7 arithmetic, [ESCAPE](../z121/ESCAPE.md) §2 / [CROSS](../z121/CROSS.md) §2 three-pivot criterion, ESCAPE §8 (9), CROSS §4 spacing argument rederived here; prefix interpretation only rel. REM §1 and [UNWIND](../z120/UNWIND.md) §12).
 Scope: Selected signed sites and resets specified in §2. Thin construction `v,t≍X^(1/5000)`, `q≍X^.008`, `H=V^(1/20)`, not typical primes or the `q≍p^.49` regime of REM §2. Asymptotic, no effective onset, numerically vacuous at testable sizes (`H≥2` needs base-two log of X ≥100000; §8 needs `H₀≥16`). The adverse primes have ★ elsewhere. §8 pins both centers at separate primes; §9 adds candidates only. No obstruction to all starts or arbitrary changes of labels, no proof or disproof of ordinary ES.
 Review: §§1–9 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_DUAL_OPUS.md) at `8dfa81fe1`, ACCEPT-WITH-FIXES on `fb324cb9e` (F1–8 addressed). Deductions checked and small deterministic tests replayed; no detailed redo of GRH/sieve bookkeeping and uniformity, §4 and §9 prime supply or §9 list count, no asymptotic replay, dependency reproof or priority check.
-Triage: BARRIER-SCOPED (merge into the defect resets line)
+Result (R2): At every sufficiently large hard prime two small signed diagonals, one dividing **neither** new product, can each expose **both** long arms in full by activated product-divisor resets; all signed `3 mod 4` divisors there, including exponentially many proper divisors above `p^(1−2ε)`, can communicate with no cost proportional to their size.
+Label (R2): PROVED §§10–13 (elementary, geometric interpretation rel. REM §4, prime supply in §12 rel. the same unrefereed Dirichlet GRH, standard GRH PNT with character twist and divisor bound; compare provisional [FREEDOM](FREEDOM.md) §§1–3 `b4b6f095c`, with the bridge rederived below).
+Scope (R2): The arms are selected anew with `t=v=4`, **not** the odd-t,v §9 arms. Access and exact payment tests, not existence of a payment in the constructed families. §13 gives an elementary example, not a census or instance of the asymptotic scales. No ES proof.
+Review (R2): none
+Triage: BARRIER-SCOPED (R1, merge into the defect resets line); scoped positive transfer (R2, WAVES only)
 STATUS delta: none
 
 |Screen|Check|
@@ -15,6 +19,8 @@ STATUS delta: none
 |F2 C-even / 8|No universal positive assertion. The selected positive examples can even pay eight by halving when all three denominators are even. No transfer at 131 or 241 or to the C-even ★ line.|
 |F3 composites|p is prime, in particular a single divisor slot at the additive and static tests. Nothing asserted about strict Type II at 4545.|
 |F4 restricted zeros|No claimed supply of ★ or a fixed Type I gcd at any of the controls. The planted ★ uses a separate growing prime, not the inverse argument.|
+|R2 F1–F2|Negative signed entries are impossible on units at a square. The `c=4` cut in §11 need not have an even multiplier for eight; the transfer alone supplies no hit for 4 or 8, including at 131 or 241.|
+|R2 F3–F4|Prime-level activation and a nonprincipal prime character, not a step at 4545. No asserted hit on any line; the example uses a full `c=4` split, not ★ or López.|
 
 **Screening.** Averages here *construct bad starts*, not a hit at a prescribed prime. All the indicated moves fail at one and the same p. No parity-to-class inference, pooling of private primes or claim of a positive power-size population of payments. The positive construction in §4 needs actual divisibility by new primes. §8 keeps the same v-support but rules out *every* such split at both centers. It does not dispose of FRONTIER §3 B2.
 
@@ -224,3 +230,90 @@ Force `χ_p(s)=χ_p(w)=1` as well. Neither s nor w is divisible by L for L large
 Now `χ_p(u)=−χ_p(w)` and `χ_p(W)=−χ_p(s)`. Also `(u,Q)=1`, `(W,Q)=1` by `Q=4vu−1`, `4tW=Q+5` and `5∤Q`. On each arm choose any negative prime factor. Multiply it if needed by one copy of 7 on u or 3 on W to get class `3 mod 4`; one copy remains unused. Multiply further by any subset product of the corresponding list. The chosen negative prime lies above U, and all added primes have positive sign. The fixed-AP PNT gives the asserted count.
 
 **Gap and bridge.** This is a chosen bottom with growing v,t, **not** known minimal over other diagonals. The positive branch also makes no individual-prime prediction. Use **two new pairs** `(a,c)=(w,t),(5s,v)` with `cp+a=qu,qW`, respectively. For any of these d dividing the corresponding arm, a fresh attempt at (3) uses `4z≡a/c mod d`, since `(t,u)=(v,W)=1`. Neither needs v- or t-support in Y. Alternatively, the sufficient direct cuts are `4ac|d+1` (II) or `4ac|p+d` (I) by the proof of ESCAPE (2). Can one **select** a signed bottom so that a proper divisor of one of `u,W` permits (3) at a lower defect, or one of these cuts? Even for the new candidates just supplied, the congruence and the divisor budget remain tied. No such selection at arbitrary p is proved here.
+
+## 10. R2: a way in from outside the product
+
+Fix a hard prime p, write `χ=(·/p)`. A signed diagonal here is positive, `3 mod 4`, of character −1. A **step** is a REM (1) reset at a signed divisor z of the current diagonal product. In full, its output is
+
+    z=4ST−1,   zI=pT+E,   L=4IB−1,   R=4BE−z=zL−4cp,   c=TB,       (6)
+
+all letters positive integers. Require `R<√p/4` throughout R2 for genuine activation by REM §4. That theorem requires neither least B nor `E<√p/4`; the latter gives extra compulsion. An increase of the defect is allowed. Re-selecting a packet at the current z counts as one step. This is a graph of actual starts, not splicing paths on one return.
+
+**Short leg.** As in [FREEDOM](FREEDOM.md) §2, starting on a signed label a one can reach any prescribed activated packet at a signed z in two steps if `48az≤√p`. Only reachability is needed here, not a sign on the dividends or `R<4z` at the destination. At a take `T=B=1`, `I=⌈p/a⌉+l`, `z≤l<2z`, `4I≡1 mod z`. Then `E=aI−p∈(az,2az)` gives `0<R<8az`, and the product `a(4I−1)` is divisible by z. Now take the requested step. The second activation here is a hypothesis, not a consequence of the size of z.
+
+**Why change the two levels?** At the odd-t,v §9 bottom a very large fresh divisor `m|u` cannot just be placed into a product (6) at small z. Necessarily `m | tR−4cw` and `16c≤(z+1)(z+R)`. If `m>tR+4cw`, equality is impossible by parity. Likewise for `m|W` replace `t,w` by `v,5s`. This suggests making the coefficient of p in **both** inventories divisible by four before controlling their new factors. The gain is not just that equality becomes possible: it can expose the whole product.
+
+**Whole-product lemma.** Let `0<D≡1 mod 4`, `N=4p+D`. Given any signed z, put `g=(z,N)`, `a=z/g`, `n=N/g`. A packet (6) at z with `R=cD` exists exactly when some integer λ satisfies
+
+    λ | (z+1)/4,      4a | λn+1,             aλD < √p/4.             (7)
+
+Take positive λ. Then `T=λ, B=a, I=(λn+1)/(4a), E=(g+λD)/4`; the full product is `aλN`. Indeed `R=cD` requires `zL=cN`, so `a|c`, `L=λn` with `λ=c/a`. Since `(T,a)=1` and `(B,λ)=1`, `B=a` and `T=λ`. Conversely the formulas give (6), including integrality of E from `zI−pT`. Thus one packet exposes **every** divisor of N.
+
+If `m|N` and
+
+    m > √p/4 + D(z+1)(z+√p/4)/16,                                    (8)
+
+(7) is even necessary to expose this particular m at z: `m|R−cD`, so (8) forces equality. Consequently the set of small z exposing any one such m is independent of which large factor is sought. No conditions on the other diagonal or on the prime powers in m have been lost. The two useful entries are:
+
+* `z|N`: take `a=λ=1`. At **any** signed divisor of N this makes the product exactly N with defect D, as long as `D<√p/4`. Thus all signed divisor packets can communicate, with one step back to this product if needed.
+* `z∤N`, `(z,N)=1`: it suffices to have `z≡−1 mod 12`, `z|3N+1`, `3zD<√p/4`. Here `a=z, λ=3`. The step uses the factorization of `3N+1` to expose all of **N**, not a common factor. The small signed z need not already occur anywhere in N.
+
+## 11. Two arms, one external entry, and actual payment
+
+At `t=v=4`, choose a signed `q≡15 mod 64` and write
+
+    s=(q+1)/16,    j=qu−4p−s>0,     4|j,       r=16j+1,
+    D₀=w=s+j,      D₁=sr=s+(q+1)j,  W=u+j,
+    N₀=4p+D₀=qu,   N₁=4p+D₁=qW.                                     (9)
+
+These are precisely §1's site and two fresh arms: `Q=16u−1`, `Q s−4p=W`. Both D's are `1 mod 4`. The q site in (9) is activated if `max(r,D₀)<√p/4`. Assume also `D₁<√p/16`. At q, either product in (9) is a one-step choice by (7). A *single other* signed z prime to both works when
+
+    z≡−1 mod 12,    z|12p+3s+1,    z|j,    3z D₁<√p/4,                (10)
+
+as both `3N_i+1` are then multiples of `4z`. No factorization on one arm is assumed to apply to the other. The two integers `N₁,N₀` differ by `qj`.
+
+From either q or z every signed divisor m of either N admits a step to **any** activated packet there after the one exposure step. In particular at `m≡−1 mod 16`, write `D=D_i, h=N_i/m`. One choice with the stronger compulsion is
+
+    T=4,  I=h,  E=D,   B=⌈m/(4D)⌉,   R=4BD−m∈[1,4D).                (11)
+
+This works without any upper bound on m. Here B is least and there is no further decrease at fixed `(m,SE)` by REM (3), since D is odd. From **any** activated packet at one signed divisor to any such packet at another costs at most three steps: restore the first N there, change at q to the second N if needed, take the target. Restoring N at a large m can use `E=(m+D)/4>√p/4`; this is where REM §4's activation rather than its stronger compulsion matters. This route does not charge `m q` or `m z` against the height budget.
+
+**Which payments really follow?** A factor `m≡−1 mod 16D` of N pays (11), with `D=D_i`, and is automatically signed: if `m=16Dk−1`, `p=4Dkh−(D+h)/4` and `4|D+h` since `mh=4p+D`. The Type II tuple is `(D,h,4,k)` in [Z57_BFII §1](../../Z57_BFII.md), giving denominators `Dhk,4pDk,4phk`; signedness follows from `(p/m)=(−D/m)=−1`. A factor `m≡−p mod 16D` pays I by ESCAPE §1 on `4p+D` (take `X_m,p h X_m/D,h X_m/4`). This split too occurs on an accessible signed packet: `χ(m)=−χ(D)` by `4p≡−D mod m`, `m≡−p mod D` and reciprocity, hence `χ(h)=−1`, `h≡3 mod 4`. At h restore N and the other diagonal is m. The reciprocal-sum identity here only needs the displayed congruence, not `m<p`.
+
+On the large factors of §12 the two cuts even exhaust the **static and additive** payments. More precisely, for `m≡3 mod 4`, `mh=4p+D`, `1<D≡1 mod 4`, `m<p`, and `m/((h+4)²D²)→∞`:
+
+* The static test at m holds iff `16D|m+1`. Indeed `x y=((m+1)/4)²`, `4x≡−p mod m` require `16x=D+i m`, `D y=1+l m`. Both indices are positive by parity, size and `D>1`. Thus `il≪D`, and multiplying forces `il=D` then `i+Dl=2D` since `D²=o(m)`. So `i=D,l=1`, giving `16D|m+1`, as D odd. The converse was just proved.
+* The additive test at m holds iff `16D|p+m`. Use the §7 argument with `A=h,B=4,C=D` in `A m=B p+C`. For II the coefficient comparison is exact since `X_m/m≪h+4` and `D+(h+4)²=o(m)`, forcing `4|h`, impossible. In I the quadratic identity there holds since `ij≪(h+4)²` and all lower coefficients are `O((h+4)² D²)=o(m)`. Hence `j=(h+4)/D`, and the required square divisor is `x=(jm−1)/4=4X_m/D`. Integrality and `x|X_m²` give `4D|X_m`, as claimed.
+
+The inverse test at `pY_m` is not decided by this argument. Even in the exact large-factor regime one must not replace the two congruences by character tests.
+
+## 12. Simultaneous construction at a prescribed prime
+
+**Theorem (inputs in §0).** Fix `0<ε<1/100`, put `P=p^ε`, `J=p^(.5−6ε)`. For *each* sufficiently large hard p, prescribe **any** coprime odd `M₀,M₁≥1` with `M₀ M₁≤p^(.5−10ε)`. There are primes `P<q≤2P`, `P^.2<z≤2P^.2`, and a site (9) with `J<j≤2J` satisfying (10), where
+
+    M₀|u,         M₁|W,        (u,W)≤3,       (uW,qQ)=1.
+
+For **each** of `u,W` there are `≥exp(c_ε log p/log log p)` distinct proper signed divisors `m≡15 mod 64` with `m>p^(1−2ε)`. In particular all these genuinely new large factors have both routes of §11, including (11). The two original diagonals q,Q need supply **none** of their prime factors. For these m, (8) holds for every entry `≤2P`; thus in that range §10 classifies *all* one-packet exposures of any of them from any signed entry. The final two tests of §11 apply since `m≤max(u,W)<p`, `h≤5P²`, `D≪p^(.5−5ε)`; in particular `D>h+4` rules out the additive payment on those large m. The many proper divisors are not claimed to pay.
+
+Consequently even across different choices of `M₀,M₁` at this same p the stated signed divisor packets communicate in at most six steps (restore an arm product in one, use the short leg at its q to the next q in two, then use §11; there is slack). Any signed starting label `≤√p/(96P)` has the same access by the short leg. This includes §2's bottom for large p. For prescribed signed `M_i≡3 mod 4`, use the marker itself if desired. Neither a small marker nor splitting a large one into keys is necessary to restore the product from the large marked factors.
+
+**Proof.** Throughout p stays fixed. The standard Dirichlet GRH estimate supplies primes of either sign in a reduced class mod A, `p∤A`, in a dyad of scale Y, with main term `∼Y/(2φ(A) log Y)` and error `O(√Y log²(p A Y))` (use the logarithmic integral for the exact main term). Indeed project by the characters modulo A and by `(1±χ)/2`; all twists are nonprincipal since `p∤A`. Select a negative prime z in `−1 mod 12`, in its band, omitting divisors of `M₀M₁(192p+19)`. These omissions cost `O(log p)` primes.
+
+For q prescribe `15 mod 64`, `64p+q+1≡3 mod 9`, and `3q≡−192p−19 mod z`. These are reduced, and they imply `3∥4p+s`, `3∤q+1`, `z|12p+3s+1`. At every prime `l≥5` dividing `M₀ M₁` omit the unit classes `−1,−64p−1`. Inclusion-exclusion costs `≤3^{ω(M₀ M₁)}=p^{o(1)}` GRH errors, against a negative-prime main term `P^{.8−o(1)}`: the extra local product is at least `2^{−ω(M₀M₁)}`. Omit primes dividing `M₀ M₁` themselves. We obtain q, with `q+1` prime to both prescribed numbers and `4p+s` prime to their parts away from 3.
+
+For each arm reserve a product `G_i` of distinct prime tags, the two sets disjoint. Use primes between `log^10 p` and `2 log^10 p`, prime to `q z M₀ M₁(q+1)(4p+s)`. For each odd class mod 64 include one prime of each sign, and add `⌊ε log p/(40 log log p)⌋` further primes per arm. The same GRH bound supplies these even after omitting `O(log p)` prime factors. We have `G_i≤P^.5` eventually.
+
+Vary u in `J<q u−4p−s≤2J`. Impose `4z|j`, `M₀ G₀|u`, `M₁ G₁|W` using `W=(q+1)u−4p−s`. This is one progression by CRT, of length in progression indices `≫P^1.8` since its step is `4z M₀ M₁ G₀ G₁`. Exclude `l|u` at all primes `l>3` of `4p+s` other than q. They are prime to the step, including because `z∤4p+s` by (10)'s residue. Inclusion-exclusion leaves a fraction `≥p^{−o(1)}` by the divisor bound on `4p+s`, again with only `p^{o(1)}` rounding errors. Also avoid `q|u W`, at most two classes mod q. This gives `(u,W)≤3` by the displayed formula for W. Further `(u,Q)=1`, and `16W=(q+1)Q−64p` gives `(W,Q)=1` since `Q<p` eventually. All activation bounds follow from the scales (`3zD₁=o(√p)` as well).
+
+On arm `A=u,W` respectively, multiply `A/G_i` by any subset of the extra tags. Use exactly one of the first tags to adjust the product simultaneously to negative sign and `15 mod 64`. Distinct subsets give distinct divisors by cancellation, even at prime powers in A. Many tags remain unused, and `A/G_i≫p/P^1.5`. This proves the theorem. ∎
+
+## 13. A payment after the change, and the missing inference
+
+For a small arithmetic example (not the asymptotic scales), take
+
+    p=295066125481,   q=79, z=11, s=5, j=44, r=705,
+    u=14940056987, W=14940057031, D₀=49, D₁=3525.
+
+Here `p≡1 mod 840`; primality follows by the order of 19 using `p−1=8·3·5·7·83·4232159` (trial division of factors and modular exponentiation). Both q,z are negative by reciprocity or Euler's criterion. Start at z with `T=3,B=11,I=80472579917,E=2644`, product `33N₁`, defect 116325. Neither q nor z is needed as a factor of the new markers. Reset at the negative divisor `1487|W` to product `N₁` by (7), at q to `N₀`, then at `m=22068031=u/677` to (11). All defects are below `√p/4`. This m exceeds `40√p` but `m+1=16·49·28148`: the last packet has `I=53483`, `B=112592`, defect **one**, paying with `(49,53483,4,28148)` in the notation of §11. This does not claim that a smaller or unrelated solution was absent.
+
+**Gap (Assessment).** At a single p, failure in the entire connected family would rule out the two cuts on *every* exposed N and all three-pivot completions on its signed diagonals, not just at the small prescribed factors. Yet the very large m all see the same D on their arm. For example their remaining static test needs `16D|m+1`, i.e. for the complementary h the actual divisibility `16D h | 4p+D+h`. Having two different short ways into that product supplies no additional h. The construction forces neither this divisibility nor an exit on the smaller or inverse labels. Changing the marked sets can change both products but does not give a contradiction to simultaneous failure. The point that would need a new argument is the **selection of a paying product**, not an extension of the short-leg diameter. ES remains open.
