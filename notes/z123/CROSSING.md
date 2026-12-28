@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: Opposite loans across an all-A rectangle synchronize and descend except in one explicit arithmetic family; the obstruction to synchronization really occurs at winding three, even allowing all retimings of both targets. For A edges across **arbitrary** switched rectangles matching projected run counts of the suffix donors suffice for descent (§6); for either letter there is a separate short donor test (§7).
+Result: Opposite loans across an all-A rectangle synchronize and descend except in one explicit arithmetic family; the obstruction to synchronization really occurs at winding three, even allowing all retimings of both targets. For A edges across **arbitrary** switched rectangles matching projected run counts of the suffix donors suffice for descent (§6), or one can use §8's arithmetic test without any donor hypothesis. For either letter there is a separate short donor test (§7).
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [LOAN](../z122/LOAN.md) §§2,3,8,10; §7 also [COST](COST.md) §2 at `34d4884b9` for the supplied degree-two pairs; §5 finite checks CERTIFIED (one Python integer engine; no independent check here).
 
-Scope: Undeleted graph, prime `p≡1 (4)`. §§1–5 include all positions for the given rectangle, not arbitrary letters. Also applies to opposite single powers with the orientation and free-survival conditions below. §§6–7 require extra donor hypotheses, not a proof of supply. Counterexamples concern synchronization of the supplied targets, not the descent conclusion, and are not minimum paths. No general Type I exit or ES claim.
+Scope: Undeleted graph, prime `p≡1 (4)`. §§1–5 include all positions for the given rectangle, not arbitrary letters. Also applies to opposite single powers with the orientation and free-survival conditions below. §§6–7 require extra donor hypotheses. §8 limits failures of the retiming algorithm at arbitrary A edges; there is no proof of supply. Counterexamples concern synchronization of the supplied targets, not the descent conclusion, and are not minimum paths. No general Type I exit or ES claim.
 
 Review: none
 
@@ -223,10 +223,72 @@ This test is separate and simpler. Drop all letter restrictions on the rectangle
 
 > Equal final A exponents imply that one word is a suffix of the other.
 
-Then simultaneous financing already works, hence descent for odd `r>1`. To see this suppose (1)'s proper conflict. Formula (8) holds without shifts, with X,Y ending in the respective forward loan blocks. The last g letter of Y and the last of `U_g(g)` are different by free survival. By LOAN §3 there are at most three runs of `U_g(g)` before the reversal (interior negative run of a three- or five-run word). Thus `L_g` contains at least two runs since `D_g` has at least five. In particular the last A exponent is identical on both g donors. But (8) says they disagree immediately before this common suffix, impossible for nested words. For a one-edge loan that does not survive we have Type II instead. The proof actually needs only the indicated one-tape condition, and extends to mixed blocks on g if the same bound of three runs before a freely surviving reversal is supplied.
+Then simultaneous financing already works, hence descent for odd `r>1`. To see this suppose (1)'s proper conflict. Formula (8) holds without shifts, with X,Y ending in the respective forward loan blocks. The last g letter of Y and the last of `U_g(g)` are different by free survival. By LOAN §3 there are at most three runs of `U_g(g)` before the reversal (interior negative run of a three- or five-run word). Thus `L_g` contains at least two runs since `D_g` has at least five. In particular the last A exponent is identical on both g donors. But (8) says they disagree immediately before this common suffix, impossible for nested words. For a one-edge loan that does not survive we have Type II instead. The proof actually needs only the indicated one-tape condition, and the ordering contradiction extends to a multi-run g-only block if the number of g runs before its freely surviving reversal is between one and three.
 
 **Application.** Let `p=16d−7` prime, `d≥2`, and take the independent donor from COST (5):
 
     (d,1,1,1,6d−2),          (4,d,1,1,1).
 
 Allow the two suffix donors to be any positive powers, independently, of either tape ordering, with or without reversal. Their final exponents `6d−2,1,d,4` distinguish the four possible generating tapes (`d=4` gives 57, not prime). Concatenating copies does not alter the final exponent. Hence the hypothesis holds. At a global odd minimum `r>1`, this excludes opposite one-edge loans from this family in the specified orientation, and likewise in the reverse orientation if the prefix donors also belong to the family. It does **not** shorten an arbitrary odd P from a donor alone: COST §2's actual `D P⁻¹ C` loan need not use one tape, let alone one edge. The distinction between constructing a donor and supplying the two narrow loans remains essential.
+
+## 8. Arbitrary A edges without matching donor counts
+
+Use §6's setup **without** its hypothesis on `D_g,D_f`: the two single loan letters are A, with arbitrary positive letters in between on P. Still use the orientation in (1). For each surviving target take `u,v,w,S,n,h,Z,R,q,D,W` as in §1 (with `j=1`, and the positive tape always listed first). The signs of D on the **two** targets are not independently reoriented.
+
+**Theorem.** If the shifts of §6 both stall, one of the following must occur:
+
+* Case 0 of (10). On at least one side, say g, X has no switch, and the shifted position is at `A^u` on the positive tape. With `s=|X|−1`, **`D>(s+1)R`**.
+* Case 1. **`X=Y=BA`**. Both shifted positions are immediately after the first A of the last A-run of the positive tapes. On at least one side, say g,
+
+      v=1,               Z+2D<S≤2Z+3D.                               (12)
+
+In particular `D≤R` and `v>1` on both targets suffice for synchronization and descent at **every** such placement. There is no `W>2D`, approach-ratio or middle-street hypothesis. Neither case of the theorem by itself says the prime is unpaid.
+
+**Proof.** By §6, case 0 has an unswitched side and then the first-turn description. At its last crossing, the slope matrix (10) has `c=R` and `d=2(D−sR)−R` by (4) and the slope frame. The strict `d>c` in §6 proves the assertion.
+
+In case 1 choose the g side so that **at the last square** `a≥d`, possible by exchange. Throughout X its a decreases weakly and d increases weakly, by (9). In particular `a≥d` at the initial crossing on this side. If the first letter of X were A, the next letter on the positive tape of this target would be B, so the position would be `A^u B^i`, `0≤i<v`. The proof of (5) and the strict bound immediately below it use only this crossing when `j=1`. They give `a=B*<k−2D=d` in the slope matrix. Hence X starts B.
+
+Use subscripts 0 for (10) at this first crossing. The position on the positive tape is inside an A-run by §6 (both preceding and following letters A). For clarity, before transforming to slopes, normalize the f-B exit by right multiplication by `S₀=[[0,−1],[1,0]]`. In those coordinates the relation with the slope parameters, choosing a sign, is
+
+    [[d₀−c₀, c₀],[a₀+b₀+d₀−c₀, c₀−a₀]].                            (13)
+
+The subscripts here are local, not the indices in (1) or §5's `c₀`.
+
+In the first A-run with `k≥1` letters still to go, the matrix is (4) at `i=0`, right multiplied by `A^(−k) S₀`. With the sign giving positive upper right, this gives `c₀=2D+2kR≥3R/2` by (3), `d₀=c₀+R`, `a₀+b₀=R+2S`. Thus `a₀<d₀`. In the **last** A-run after i letters, `1≤i<w`, use (4) at the B-run end (its matrix identity holds there too), right multiplied by `A^i S₀`. This gives
+
+    c₀=2iq−2D,       d₀=c₀−q,       a₀=c₀−W+4iZ,
+    b₀=W−(2i−1)(q+2Z)+2D.                                          (14)
+
+Here `D<q/(4v)` by (3). Since `a₀≥d₀`, `W≤q+4iZ`. With `b₀>0` this gives `(2i−2)q<2(Z+D)≤q+1/2` as `Z≤(q+1)/4`. Therefore `i=1`.
+
+**The small middle power.** The bounds `q+2Z−2D<W≤q+4Z` and `vW=R+S+Z` imply
+
+    R+2S>(2v−1)q+(4v−2)Z,     R+S≤vq+(4v−1)Z,
+    S>(v−1)q−Z,                 5S≤vq+(4v−1)Z+1.
+
+In the last inequality use `4S≤R+1`. Hence `(4v−5)q<(4v+4)Z+1≤(v+1)(q+1)+1`, impossible for `v≥3`, since `q≥3`. If `v=2` then `3q<12Z+1`, so `q=4Z−1`; this gives `S≥3Z` but `5S≤15Z−1`. Thus `v=1` and
+
+    b₀=S−Z−2D>0,     a₀=q+2Z−b₀,     d₀=q−2D,    c₀=2q−2D.
+
+In particular `4(Z+D)<q`: for negative D use `4Z≤q+1`, otherwise `S>Z` gives `R>4Z` and `q=R+4D`. No repetition (9) is possible along X: even the first would increase d by at least `2c₀`, greater than `a₀−d₀=2(D+Z)−b₀`, contrary to final `a≥d`. Thus X alternates from B to A, with an odd number `k≥1` of switches. At the final square write the entries of (10) without subscripts:
+
+    a=q+2Z−(k+1)b,    b=b₀,     c=c₀+kd,    d=q−2D,
+    0≤δ=a−d=2(D+Z)−(k+1)b.                                         (15)
+
+In particular `b≤D+Z`, proving (12).
+
+**The full rectangle forces a two-letter word on each side.** Traverse Y in reverse from the last pair of exits. One cannot undo a repetition there: on the Y side it would require `a>2c` whereas `c≥c₀>a`, using `4(D+Z)<q`. Undoing a switch reduces c by a on that side. One still cannot undo a repetition immediately after that, since `c−a≥c₀−δ≥2q−4D−2Z>q+2Z≥a`. Nor can one undo two successive switches: keeping the **first** f exit in X fixed instead, that would require `c₀>2a₀` by (9) applied twice in reverse on the other tape. But `2a₀−c₀=2(D+2Z−b)>0`. The rectangle is essential here. Thus Y is A or BA.
+
+At the last square `c>2a` since `c≥3q−4D` and `a≤q+2Z`. If Y is just A, the opposite positive tape is in B at that crossing, and (4) gives `c=R′+4i′D′, a=c−2D′` with `i′≥1` (by (5)'s preceding equation). This implies `c<2a` if `D′>0` and `c≤a` otherwise. Thus Y is BA. Its first crossing has slope parameters `(d+b,b,c−a,a)` in its own order. Since `c−a>a`, it is not the first A-run case of (13), which has the last parameter strictly larger than the third. By (14) applied to Y,
+
+    q′=c−2a,        d+2b=q′+2Z′,      a=(2i′−1)q′−2D′.                (16)
+
+One has `6a>5q′`. This is immediate if `D′≤0`. Otherwise `W′≥q′+2Z′−2D′+b` by (14). Substituting into `S′=v′W′−R′−Z′` gives `S′≥(v′−1)q′+(2v′−1)Z′+2v′D′+v′b`. Thus `4S′≤q′+1−4v′D′` implies `12v′D′<q′`, proving the inequality. Here `S′` denotes T of §1.
+
+If `k≥3`, (15)–(16) give `q′≥3q−8D−4Z+4b` and `a≤q+2Z−2b`. Consequently
+
+    5q′−6a ≥ 9q−40D−32Z+32b ≥ (17q−10−56Z+136b)/3 > 0,
+
+using `q+1=4nS+4D≥4Z+12D+4b` and `4Z≤q+1`. This contradiction proves `k=1`. Finally `q′=q−2δ` by (15)–(16), so `2(Z′−Z)=δ`. Then `a=d+δ=q′+2Z′−2b+δ<2q′` by `4Z′≤q′+1`. Equation (16) with `D′<q′/4` forces `i′=1` as well. ∎
+
+**Residual question.** A way to attack case 1 arithmetically is to exploit the common product `(h+1)Z=(h′+1)Z′`, from `q′=q−2δ` and `2(Z′−Z)=δ`, together with the actual divisibilities of (3). This does not resolve case 0, even its two common-tail loans at (7). No claim that every p has an A-edge pair, a pair with the indicated cut arithmetic, or any of the donor matches above.
