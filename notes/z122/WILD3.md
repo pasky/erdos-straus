@@ -3,13 +3,15 @@
 ## §0
 
 ```
-Result: At every sufficiently large hard prime there are many ordinary anchors supporting both types of signed dyadic triples; clearing by nonresonant two-term changes with small odd multipliers, even adaptively and without a step limit, would require superpolynomial bit length and a long consecutive three-slot rotation.
-Label: PROVED (elementary escape bound and exceptional-anchor count; supply rel. Dedekind ERH, effective Chebotarev, GRH prime ideal theorem, Brun–Titchmarsh, PNT, Ankeny as specified in §3; unrefereed).
-Scope: A necessary excursion for a specified class of paths from specified starts, not an obstruction to ES, to arbitrary flips, or to the existence of even these paths. No proof of ES.
-Review: none
+Result: At every sufficiently large hard prime p, many anchors support both types of signed dyadic triples (rel. §3 inputs); at all but O(p^{19/24+o(1)}) prime anchors q≡3 mod 8 in (P,2P], P=p^{5/6}, clearing by a reduced nonresonant path with net odd costs ≤p^{1/20} requires ≥exp(c log²p) bits and a consecutive three-slot rotation of length ≥c log p.
+Label: PROVED (escape theorem and §2 unconditional, elementary; §3 supply rel. Lean-checked Dedekind ERH (notes/z99/LIT_UPDATE.md §1, unrefereed), effective Chebotarev, GRH prime ideal theorem, Brun–Titchmarsh, PNT; least nonresidue choice via Ankeny rel. Lean-checked Dirichlet GRH (notes/z84/LIT_SCOUT.md §2, unrefereed)).
+Scope: Includes all pure paths and net cost-bounded ℓ-unit paths from ℓ-tagged starts, with no step limit. A necessary excursion only, not an obstruction to ES, to arbitrary flips, or to the existence of even these paths. No proof of ES.
+Review: cross-model Opus (50a3dc58f:data/z122/xreview/REVIEW_WILD3_OPUS.md, ACCEPT-WITH-FIXES on 826f00551; §§1–2,4–6 by hand, §3 structure and exponent bookkeeping only, not analytic inputs; independent finite checks incl. 3361; corrections below not re-reviewed).
 Triage: BARRIER-SCOPED
 STATUS delta: none
 ```
+
+[Opus review](../../data/z122/xreview/REVIEW_WILD3_OPUS.md) R1–R6 applied. The optional §2 exponent reduction is not used; see the count there.
 
 ### The attempted construction
 
@@ -27,10 +29,12 @@ Either orientation of the multiplier gives the same test. For a first step away 
 
 **Escape theorem.** Set $P=p^{5/6}$, $J=p^{1/16}$, $B=p^{1/20}$. For every sufficiently large $p$ as above, all but $O(p^{19/24+o(1)})$ of the primes $P<q\le 2P$, $q\equiv3\pmod 8$, have this property. Start from **any** dyadic triple at $X=(p+q)/4$. Allow even a free arbitrary resplit at $X$ before leaving. If the remaining reduced path reaches an integral triple, with odd costs $\le B$ and no resonance, then:
 
-* some intermediate coordinate has $h\ge \exp(c(\log p)^2)$;
+* some coordinate at some state of the path, possibly the start $T_0$ after any free resplit, has $h\ge \exp(c(\log p)^2)$;
 * the pivot list contains $\ge c\log p$ consecutive letters cycling through the three coordinates in one order.
 
-Here and below $c>0$ can be reduced by an absolute factor. The conclusions apply to **all pure paths**, without assuming nonresonance. More generally, if $XYZ/p$ initially has odd valuation at an odd prime $\ell$, they apply to all cost-$\le B$ paths whose multipliers are $\ell$-units, after the free resplit if used. There is no restriction to monotone paths. The bound is on **bit length**, not absolute size; the useful starting triples below have only $O(P)$ bits.
+Here $c>0$ is an absolute constant. The bound is on **bit length**, not absolute size. For the starts (3)–(4) with $|j|<q$ at $T_0$, the excursion is forced **strictly after** the start, which has only $O(P)$ bits. There is no restriction to monotone paths.
+
+Nonresonance is an **assumption**. For the §3 starts with $U,V>1$ it is automatic at the first changed pivot (§4), not guaranteed later by that argument. It is automatic throughout for cost-$\le B$ paths from a tagged $T_0$ whose multipliers are units at the tag prime $\ell$ (§1). The conclusions cover **all pure paths**: from tagged starts this is the unit case, and from untagged starts no pure path reaches an integral triple.
 
 ## 1. What needs paying at one anchor
 
@@ -64,11 +68,11 @@ Declare bad any $q$ admitting (3) with $|j|\le J$. For $d\le p^{1/3}$ choose the
 \[
         q\mid 4d p^\epsilon U^2 2^j+p;
 \]
-if it is $V$ then $q\mid p^{1+\epsilon}2^j+4d V^2$. Both follow by multiplication from (3); negative powers are cleared. This gives $O(p^{2/3})$ choices before $j$ and the constant number of flags. For $d>p^{1/3}$ instead take **both** $U,V$: $UV\le p^{2/3}$, giving $O(p^{2/3}\log p)$ choices, and use the numerator in (3) itself. Each nonzero integer so obtained has $O(\log p+J)$ bits. Hence even counting all its prime factors gives at most $p^{2/3+2/16+o(1)}=p^{19/24+o(1)}$ bad primes. No sign hypothesis here. This estimate is at one $p$, not an average over denominators of ES.
+if it is $V$ then $q\mid p^{1+\epsilon}2^j+4d V^2$. Both follow by multiplication from (3); negative powers are cleared. This gives $O(p^{2/3})$ choices before $j$ and the constant number of flags. For $d>p^{1/3}$ instead take **both** $U,V$: $UV\le p^{2/3}$, giving $O(p^{2/3}\log p)$ choices, and use the numerator in (3) itself. Each nonzero integer so obtained has $O(\log p+J)$ bits. Hence even counting all its prime factors gives at most $p^{2/3+2/16+o(1)}=p^{19/24+o(1)}$ bad primes. Counting only prime factors above $P$ saves a logarithm, not a power: there are $O(J)$ exponents $j$, **each** costing up to $O(1+J/\log P)$ such factors per choice. No sign hypothesis here. This estimate is at one $p$, not an average over denominators of ES.
 
 ## 3. Supply at every hard prime
 
-**Relative to the prime inputs below.** Take $p$ sufficiently large in a Mordell hard class. Let $d=1$ or $d$ be **any** prime in $[11,(\log p)^3]$ with $\chi(d)=-1$; in particular one can take the least nonresidue by Ankeny under GRH and the hard classes. For each such choice there are $\gg P/(d^2\log P)$ nonbad $q$ with 2 primitive, $q\equiv3\bmod8$,
+**Relative to the prime inputs below.** Take $p$ sufficiently large in a Mordell hard class. Let $d=1$ or $d$ be **any** prime in $[11,(\log p)^3]$ with $\chi(d)=-1$; in particular one can take the least nonresidue by Ankeny under [Dirichlet GRH](../z84/LIT_SCOUT.md). Beyond $p\equiv1\bmod8$, the hard classes are used here only to ensure that this least nonresidue is at least 11. For each such choice there are $\gg P/(d^2\log P)$ nonbad $q$ with 2 primitive, $q\equiv3\bmod8$,
 \[
       \chi(q)=-\chi(d),\qquad 15d\mid X,\qquad (d,X/d)=1 .      \tag{7}
 \]
@@ -76,7 +80,7 @@ At **every** coprime split $UV=X/d$ they give even-debt II starts; if $d>1$ they
 
 Here are the uniformity details. Use Dedekind ERH as in [z99 LIT_UPDATE §1](../z99/LIT_UPDATE.md) (reported Lean checks; unrefereed), Lagarias–Odlyzko effective Chebotarev, the GRH prime ideal theorem, Brun–Titchmarsh and PNT. This is the Hooley argument as in [z111 MIRROR §16](../z111/MIRROR.md), but with small varying auxiliary modulus. Prescribe one reduced class modulo $M=120d^2$ by $q\equiv3\bmod8$, $q\equiv-p\bmod15$ and, for $d>1$, $q\equiv-p+d\bmod d^2$. Together with the sign at $p$ the density is $1/(2\varphi(M))$ in $\mathbb Q(\zeta_M,\sqrt p)$; the fields are disjoint by ramification. The 2-test already holds. For odd primes $r\le(\log P)^{10}$ discard splitting completely in $K_r=\mathbb Q(\zeta_r,2^{1/r})$. The fraction of the allowed Frobenius elements discarded by this individual condition is at most $1/r$ if $r\mid M$, and $1/(r(r-1))$ otherwise. Indeed the action on $\zeta_r$ is prescribed or independently uniform (also $r\ne p$), and over the resulting abelian field the radical has degree $r$: the real root generates a nonnormal extension of prime degree over $\mathbb Q$. These losses sum to at most $1/3+1/5+1/11+1/6<1$, using the telescoping tail from 7. The Chebotarev errors summed here are $O(\sqrt P(\log P)^{O(1)})$: degree and log discriminant of each compositum are polylogarithmic in $P$ by the cyclotomic, quadratic and binomial discriminants in the tower, and $\log p\asymp\log P$. This leaves a constant fraction of the progression's main term.
 
-From that cutoff to $\sqrt P/\log^{14}P$ use the unrestricted split-prime count $\ll P/(r(r-1)\log P)+\sqrt P\log^2 P$ from the prime ideal theorem in $K_r$, dividing by the degree (the log discriminant per degree is $O(\log r)$). The sum is $O(P/\log^{11}P)$. Up to $\sqrt P\log^{10}P$ next use Brun–Titchmarsh with **both** the class mod $M$ and $1\bmod r$; $r\nmid M$, and $Mr<P^{.6}$ eventually. The sum costs $O(P\log\log P/(\varphi(M)\log^2 P))$ by partial summation over the primes in that band. Above it, $q$ divides $2^i-1$ for some $1\le i\le 2\sqrt P/\log^{10}P$, costing $O(P/\log^{20}P)$ by the log of the product. This proves (7) after §2, since $d^2\le(\log p)^6$. The escape bound itself does not use these prime inputs.
+From that cutoff to $\sqrt P/\log^{14}P$ use the unrestricted split-prime count $\ll P/(r(r-1)\log P)+\sqrt P\log^2 P$ from the prime ideal theorem in $K_r$, dividing by the degree (the log discriminant per degree is $O(\log r)$). The sum is $O(P/\log^{11}P)$. Up to $\sqrt P\log^{10}P$ next use Brun–Titchmarsh with **both** the class mod $M$ and $1\bmod r$; $r\nmid M$, and $Mr<P^{.6}$ eventually. The sum costs $O(P\log\log P/(\varphi(M)\log^2 P))$ by partial summation over the primes in that band. Above it, $q$ divides $2^i-1$ for some $1\le i\le 2\sqrt P/\log^{10}P$, costing $O(P/\log^{20}P)$ by the log of the product. This proves (7) after §2, since $d^2\le(\log p)^6$.
 
 ## 4. A price law for two different successive pivots
 
@@ -101,7 +105,7 @@ In fact put $n=v_2(t),\ b=v_2(L)$. By pigeonholing multiples mod $a$ choose $1\l
 \]
 If $|n|<a^2/[128(1+h_o(L))]$ this is less than $\log_2 m-1$ by (9), forcing equality over $\mathbb Q$. Positivity makes $v$ even, and $v=0$ would force $t=1$.
 
-**The short-index exception is concrete.** In the §3 starts take $U,V>1$ (possible by $15\mid X/d$). Even with arbitrary odd cost the *first* changed pivot away from $X$ cannot be resonant. For pivot $Y$, $L=4d p^{\epsilon-1}U^2 2^j$; for pivot $Z$ it is $4d p^{-1-\epsilon} V^2 2^{-j}$. Each has valuation $\pm1$ at $p$ in II or at $d$ in I. Thus (2) would give $t=L^r$ for some nonzero integer $r$; (9) makes $r$ even, since $m>2$. At any prime $l\mid U$ the original $X/Z$ has valuation $v_l(U)$ since $C$ is an $l$-unit. Any replacement must have absolute valuation at most $v_l(U)$, by the pair formula at $Y$ (the residual has denominator valuation $v_l(Y)=v_l(U)$). Multiplication by $L^{\pm r}$ violates this. At $Z$ use $l\mid V$ and $X/Y$ instead. This argument need not persist through a change of the odd parts.
+**The short-index exception is concrete.** In the §3 starts take $U,V>1$ (possible by $15\mid X/d$). Even with arbitrary odd cost the *first* changed pivot away from $X$ cannot be resonant. For pivot $Y$, $L=4d p^{\epsilon-1}U^2 2^j$; for pivot $Z$ it is $4d p^{-1-\epsilon} V^2 2^{-j}$. In II both have valuation $-1$ at $p$. In I both have valuation $1$ at $d$, since §3 takes $d$ prime with $v_d(X)=1$ and hence $d\nmid UV$. At this prime $\ell$, (2) gives $u v_\ell(t)=\pm v$, so $u\mid v$. Positivity now gives $t=L^r$ with $r=v/u$ a nonzero integer; (9) makes $r$ even, since $m>2$. At any prime $l\mid U$ the original $X/Z$ has valuation $v_l(U)$ since $C$ is an $l$-unit. Any replacement must have absolute valuation at most $v_l(U)$, by the pair formula at $Y$ (the residual has denominator valuation $v_l(Y)=v_l(U)$). Multiplication by $L^{\pm r}$ violates this. At $Z$ use $l\mid V$ and $X/Y$ instead. This argument need not persist through a change of the odd parts.
 
 ## 5. Iteration with no a priori length bound
 
@@ -113,17 +117,21 @@ Start the list with pivot $X$ at index 0 and state $T_0$ of (3)–(4) after any 
 \]
 Implicit constants here are absolute. We have $H_i\ll H_{i-1}+K_i$ including at 0. For a change keeping $X$, sending $Y/Z$ to $tY/Z$, the new denominators are $Y(Z+tY)/(Y+Z)$ and $Z(Z+tY)/(t(Y+Z))$, proving the estimate by rational height arithmetic. Also $H_i\gg K_i$ when $r_i$ is large, by taking the height of the quotient of the new and old ratios (at 0 use the debt itself).
 
-Suppose $r_i$ exceeds a sufficiently large absolute constant and another pivot is taken. In (8) use the slots of pivots $i,i+1$ at $T_i$. The factor $M_X$ of pivot $i$ has height $O(H_{i-1})$. The new $L$ is the old $L$ times $t_i^{\pm1}$, so $a=K_i+O(H_{i-1})$, $h_o(L)\ll H_{i-1}$; at 0 use the explicit two formulas at the end of §4. Hence (10) gives, in the nonresonant case,
+Fix a sufficiently large absolute threshold $R_0$ for the large-ratio estimates, including $H_i\ge c_0 K_i$ for some absolute $c_0>0$ when $r_i\ge R_0$. Suppose $r_i\ge R_0$ and another pivot is taken. In (8) use the slots of pivots $i,i+1$ at $T_i$. The factor $M_X$ of pivot $i$ has height $O(H_{i-1})$. The new $L$ is the old $L$ times $t_i^{\pm1}$, so $a=K_i+O(H_{i-1})$, $h_o(L)\ll H_{i-1}$; at 0 use the explicit two formulas at the end of §4. Hence (10) gives, in the nonresonant case,
 \[
-        K_{i+1}\gg K_i^2/H_{i-1},\qquad r_{i+1}\gg r_i .         \tag{11}
+        K_{i+1}\gg K_i^2/H_{i-1},\qquad r_{i+1}\ge c_1 r_i .     \tag{11}
 \]
-If pivot $i+1$ equals pivot $i-1$ (a **bounce**, $i\ge1$), the same unordered pair defines $L$ through **both** preceding moves; only $t_i^{\pm1},t_{i-1}^{\pm1}$ are charged to its odd part. Thus $h_o(L)\ll H_{i-2}$ (at $i=1$ use the launch formulas), giving
+If pivot $i+1$ equals pivot $i-1$ (a **bounce**, $i\ge1$), the same unordered pair defines $L$ through **both** preceding moves; only $t_i^{\pm1},t_{i-1}^{\pm1}$ are charged to its odd part. The estimate $a=K_i+O(H_{i-1})$ is unchanged. Only $h_o(L)$ improves, to $O(H_{i-2})$ (at $i=1$ use the launch formulas), giving
 \[
-        r_{i+1}\gg r_i r_{i-1} .                                 \tag{12}
+        r_{i+1}\ge c_2 r_i r_{i-1} .                             \tag{12}
 \]
-Here $H_{i-1}\gg K_{i-1}$ when that ratio is large, which suffices throughout the iteration.
+Here $c_1,c_2>0$ are absolute, and (12) also assumes $r_{i-1}\ge R_0$ so that $H_{i-1}\ge c_0 K_{i-1}$.
 
-Choose a large absolute $D>1$ so that on large ratios $w_i=\log_D r_i$ satisfies $w_{i+1}\ge w_i-1$ and at bounces $w_{i+1}\ge w_i+w_{i-1}-1$. Start with $w_0\gg\log p$ by §2. An integral terminal has $H_i=O(H_{-1})$: sort its denominators $x\le y\le z$, then $x\le3p/4$, $y\le2px$, $z\le pxy$ by positive integral remainders. So no state with $r_i\ge D^{w_0/2}$ can be terminal, since $H_i\gg K_i\ge r_i H_{-1}$. In particular the first $\lfloor w_0/3\rfloor$ steps must occur with $r_i\ge D^{w_0/2}$, forcing $H_i\ge\exp(c(\log p)^2)$ by repeated multiplication. Subtracting $H_{-1}$ proves the bit claim.
+Choose $D\ge\max(2,1/c_1,1/c_2)$ fixed so that on large ratios $w_i=\log_D r_i$ satisfies $w_{i+1}\ge w_i-1$ and at bounces $w_{i+1}\ge w_i+w_{i-1}-1$. Start with $w_0\gg\log p$ by §2, so $w_0/2\ge\log_D R_0$ for large $p$. An integral terminal has $H_i=O(H_{-1})$: sort its denominators $x\le y\le z$, then $x\le3p/4$, $y\le2px$, $z\le pxy$ by positive integral remainders. So no state with $r_i\ge D^{w_0/2}$ can be terminal, since $H_i\gg K_i\ge r_i H_{-1}$. In particular the first $n=\lfloor w_0/3\rfloor$ steps must occur with $r_i\ge D^{w_0/2}$. Multiplying $H_i\ge c_0 r_i H_{i-1}$ for $1\le i\le n$ gives
+\[
+        H_n\ge(c_0 D^{w_0/2})^n H_{-1}\ge\exp(c'(\log p)^2)
+\]
+for an absolute $c'>0$, using $H_0\ge H_{-1}$. Subtracting $H_{-1}$ and taking the largest of the three coordinate heights proves the bit claim.
 
 There must eventually be a first fall below $w_0/2$. In the preceding $\lfloor w_0/4\rfloor$ transitions **including** that fall there can be no bounce: such a transition would leave $w\ge w_0-1$, too high to fall in the remaining time. Distinct consecutive pivots without bounces cycle through all three slots. This proves the theorem, including for paths with arbitrarily many bounces earlier.
 
@@ -135,13 +143,13 @@ Take (3) with $j>J$, so $C$ is odd, $Y$ integral and $Z$ has debt $j$. For any r
 \]
 There is no nonresonance or cost hypothesis. In particular at the integral $Y$ the new pair has at least that much debt: the residual $4/p-1/Y$ is odd-over-odd, so if the two valuations differ, the larger is zero.
 
-Indeed let the residual be $m/D$ in lowest terms, discarding powers of 2 from $m,D$ for the odd tests below. By (9) and the formulas at the end of §4, $m\ge 2^{j-O(\log p)}$. Also $D\le2^{j+O(\log p)}$ by (4). In the orientation putting $X$ on top, the old ratio has odd numerator at most $p$ and odd denominator $b_0\ge 2^{j-O(\log p)}$: these ratios are $2^j U/(p^{1-\epsilon}C)$ at $Y$ and $V/(pC)$ at $Z$, already reduced in their odd parts. Write the new ratio as $2^k a/b$ with coprime odds $a\le b$ by choosing the order. Thus $ab\mid D$ and $2^k a+b=0\bmod m$.
+Indeed let the residual be $m/D$ in lowest terms, discarding powers of 2 from $m,D$ for the odd tests below. By (9) and the formulas at the end of §4, $m\ge 2^{j-O(\log p)}$. Also $D\le2^{j+O(\log p)}$ by (4). In the orientation putting $X$ on top, the old ratio has odd numerator at most $p$ and odd denominator $b_0\ge 2^{j-O(\log p)}$: these ratios are $2^j U/(p^{1-\epsilon}C)$ at $Y$ and $V/(pC)$ at $Z$, already reduced in their odd parts. Write the new ratio as $2^k a/b$ with coprime odds $a\le b$ by choosing the order. This is harmless since both orientations $\rho,\rho^{-1}$ are $-1\bmod m$ and give the same $|k|$. Thus $ab\mid D$ and $2^k a+b=0\bmod m$.
 
 Suppose $|k|<j/2-C_0\log p$ with a sufficiently large absolute $C_0$. Write $k_+=\max(k,0)$ and $k_-=\max(-k,0)$. Then $2^{k_+}a\le2^{k_+}\sqrt D<m/2$, forcing $2^{k_-}b\ge m/2$. Thus $a\le D/b\le p^{O(1)}2^{k_-}$, and $b_0/b=(D/b)/(D/b_0)$ with $D/b_0\le p^{O(1)}$ integral. At $Y$ consider $tL$, and at $Z$ consider $t$, where $t$ is the ratio multiplier. In both cases the number considered is
 \[
         2^k\,a\,(D/b)\, F,\qquad h(F)=O(\log p):
 \]
-at $Y$ it is the new ratio times $4Y/p$ (use $Y/b_0\le p^{O(1)}$ of small rational height by (4)); at $Z$ it is the new ratio divided by $V/b_0$. Consequently its height is at most $2|k|+O(\log p)$, bounding numerator and denominator separately. But modulo the large divisor $m'$ from (9) it is $-1$ at $Y$ or $1$ at $Z$. Since $\log_2 m'\ge j-O(\log p)$, this forces equality over the rationals. The first is impossible by positivity, the second is the unchanged pair.
+at $Y$ it is the new ratio times $4Y/p$, so $F=4Y/(pD)=4p^{\epsilon}dU/(D/b_0)$ by (4); at $Z$ it is the new ratio divided by $V/b_0$, so $F=1/(V(D/b_0))$. Consequently its height is at most $2|k|+O(\log p)$, bounding numerator and denominator separately. But modulo the large divisor $m'$ from (9) it is $-1$ at $Y$ or $1$ at $Z$. Since $\log_2 m'\ge j-O(\log p)$, this forces equality over the rationals. The first is impossible by positivity, the second is the unchanged pair.
 
 ## 7. Gap and bridge
 
@@ -156,4 +164,4 @@ A power of two can buy the full sign at polynomial bit cost in both types. The o
 | F3 composites | The pair orientation uses a single prime $p$, and the sign prescription uses the quadratic field of $p$. No inference at 4545, 105, or the composite zeros. |
 | F4 restricted zeros | Neither supply nor escape gives an integral point, even when (★) exists. For a small exact check at 3361 take $q=11$, $X=U=843$, $V=d=1$, $\epsilon=0$, $j=8$, $C=19619$. This positive signed start cannot reach an ordinary point by *any* pure path: see below. No use of success on the 14 (★)-zero primes or of a count at them. |
 
-For the 3361 check, pure flips also preserve $\min(v_l(X),v_l(Y),v_l(Z))$ at each odd $l\ne p$. If the partners have distinct valuations, their ratio valuation and the valuation of their reciprocal sum fix both. If equal, their common valuation must be at least that of the pivot, since the total reciprocal sum is an $l$-unit. At the displayed start the odd gcd away from $p$ is 1, and $XYZ/p$ has odd $p$-valuation, excluding ordinary I by (6). The two ordinary II triples at 3361 in [FRONTIER §4.14](../../FRONTIER.md) have odd gcds 5 and 29. This last finite exclusion uses the repository enumeration, not a new census. It does not exclude moves with odd factors.
+For the 3361 check, pure flips also preserve $\min(v_l(X),v_l(Y),v_l(Z))$ at each odd $l\ne p$. If the partners have distinct valuations, their ratio valuation and the valuation of their reciprocal sum fix both. If equal, their common valuation must be at least that of the pivot, since the total reciprocal sum is an $l$-unit. At the displayed start the odd gcd away from $p$ is 1, and $XYZ/p$ has odd $p$-valuation. For an ordinary terminal the formula types I and II here mean even and odd $v_p(XYZ/p)$ respectively, by (6) at the least denominator. The odd case has $\epsilon=0$ and so is among the conventional Type II triples ($p$ divides exactly two denominators) in [FRONTIER §4.14](../../FRONTIER.md). The [independent Opus replay §1](../../data/z122/xreview/REVIEW_WILD3_OPUS.md) enumerated 15 ordinary solutions at 3361, exactly two of odd parity: $(841,974690,28266010)$ and $(850,84025,571370)$, of odd gcds 29 and 5 respectively. Their odd squarefree kernels of $XYZ/p$ are $29\cdot3361$ and $5\cdot3361$, not the starting kernel $3361$, so the squareclass invariant alone suffices. This excludes pure paths from this start, not moves with odd factors.
