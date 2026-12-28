@@ -154,3 +154,59 @@ The script is reproduced below. I ran it from `/tmp`, because only this file is 
 
 No external priority check. The result is ES-relevant only as a relaxation: it is not ES, eventual ES, or a bounded or
 unit winding.
+
+## S1 recheck — EXIT §10 at `5a76b0bf0`, FREEFORM through `74733553e`, REDUCE and STRIP on main
+
+**Scope.** I re-read the EXIT diff `c460303a6..5a76b0bf0`, concentrating on §0 and §§6–7,10. I also read the FREEFORM diff
+`23be3f5bf..74733553e` for §§6–11, and grepped the STRIP and REDUCE diffs from my previous pins to main for any global,
+sheet or count input. I did not redo any upstream proof and ran no new experiments.
+
+**My earlier fixes.**
+
+* F2, F3 and F4 are applied verbatim in §10:
+  * F2: rational β is acknowledged, the argument uses continuity at β₀, the condition-3 threshold is re-fixed after
+    condition 2 is augmented, and unmarked clearance implies marked clearance.
+  * F3: Θ₀ is normal in Θ, the same deck element repeats, its square is the identity, and injectivity closes the cycle.
+  * F4: "ineffective" is added, the relative errors are explained with no `E′` analogue, and the "no pressure for list
+    size" remark is in.
+* F5 is applied: §0 Triage says "§10 is a CONDITIONAL refinement only", and STATUS delta says "No §10 promotion before…".
+* F1 is applied, but its target is now stale. §0 and §10 pin `23be3f5bf`, while the audited text is `3b026cbb4` and its
+  successor `74733553e`.
+
+**Interface against FREEFORM `74733553e`.** All my interface conditions are met.
+
+* **Order of constants.** FREEFORM §7's new "Order of constants" step 3 does exactly what EXIT's anchor clearance needs.
+  It adds the projection of ℒ to condition 2, then re-fixes the condition-3 separation without changing K₀, and **only
+  then** fixes `σ₀,ρ₀`. EXIT's extra interval shrinkages happen within that step. They only remove anchors, so the strong
+  comparison weight lower bound over the smaller interval is still positive, and `σ₀` follows it.
+* **Phase band.** FREEFORM's `R=2 log K_i+1` is never enlarged after `σ_i`, and its STRIP cutoff `J′` is fixed before the
+  rational tests. Neither depends on the anchors.
+* **Common slits.** The common-slit additive term is now absent ("no additive error, even at a minority of size one").
+  This only helps the `p^(1/4)` supply.
+* **Path extraction.** §11 now keeps half the paths by Markov. EXIT needs only existence (`k=0`), so this is immaterial.
+* **Four-sheet cover.** FREEFORM §9's hyperbolic case still says "at most two signed lifts". EXIT's four-sheet paragraph
+  supplies the needed replacement, so nothing new is needed. FREEFORM §12 itself records compatibility with EXIT §10 when
+  the hierarchy is run afresh on the four-sheet cover with its own expansion input. That is what EXIT does: the mean-zero
+  norm is on the full label set, here `Θ₀\Γ` via §6's Selberg gap.
+* **STRIP and REDUCE corrections.** These are explicitly per lifted cell and per actual sheet. Examples: STRIP's "at most
+  16 cusp pairs for a general lifted cell", and REDUCE's "an occurrence is still at an actual cell in its actual sheet"
+  on the marked quotient. Neither introduces a global count, a connectivity input or a χ-specific input. They therefore
+  lift to Θ₀ unchanged.
+
+**Label.** The §10 deduction from the named inputs is complete. Labelling it **PROVED rel. FREEFORM §§6–11 and its STRIP,
+REDUCE, UNWIND, MINWIND and EISEN inputs, plus EXIT §§6–7 and §6's congruence gap (Selberg); ineffective** is correct, with
+two conditions:
+
+1. **Pins.** Pin FREEFORM at `74733553e` (or the exact audited hash, noting the `74733553e` constant-order change).
+   Pin STRIP and REDUCE at their corrected hashes on main, `c7b12967e` and `01f93cf9c` or later, instead of
+   `82ff013d9` and `e30616671`.
+2. **Timing.** FREEFORM `74733553e` still reads "Label (round 2): **CLAIMED pending audit**". A PROVED-rel label on EXIT §10
+   is appropriate **only in the same export commit** in which the orchestrator upgrades FREEFORM §§6–11 to PROVED-rel after
+   its dual audits. If FREEFORM stays CLAIMED, §10 must stay CONDITIONAL. Every master-file quote must carry "rel. FREEFORM
+   §§6–11 (z123), ineffective, not uniform in ε, not bounded winding, Type II or ES".
+
+**Optional.** In EXIT §10 "Anchor clearance", add "(before `σ₀,ρ₀`, FREEFORM §7 step 3)" after "shrink the fixed interval
+again".
+
+**S1 verdict: ACCEPT.** The interface is fully met. The only remaining change is to re-pin, and the PROVED-rel upgrade
+should be made together with FREEFORM's own label change.
