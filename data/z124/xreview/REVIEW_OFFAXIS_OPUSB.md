@@ -98,3 +98,36 @@ Sources compared: CAP_TO_ZERO §1, MINWIND §§6–7, EISEN §5 (the conventions
 * The geometric "signed period/open cell" remarks.
 * §6 (7) and its derivation.
 * External priority.
+
+## S1. Delta recheck: e054a6963 → 50fba4e3b (author pin)
+
+Reviewed: `git diff e054a6963..50fba4e3b`. The diff touches only `notes/z124/OFFAXIS.md` (+17/−10). The pin still adds no scripts or data. The rest of the note is unchanged and is covered by the main review above, which was done on e054a6963.
+
+**Final verdict on 50fba4e3b: ACCEPT.** All seven of B's fixes F1–F7 are applied correctly. The delta introduces no new error. Triage BARRIER-SCOPED and STATUS delta "none" are unchanged.
+
+**Trace-invariant wording in §§1–4, rechecked line by line:**
+* **§1 parity.** "r even ⇒ 4|h" contradicts `(r,h)=1`. Then `r²≡1 (4)` gives `ph≡−1 (4)`, hence `h≡3 (4)` without forward use of F. ✓ (fixes B F5). `N=Kn²h²≥9K` is correct; the parenthetical "(K>1 below)" is not needed for it, which is harmless.
+* **§3 proof, eigenlines.** `K(x−y)²=(x+y)²K−4Kxy=(N−1)r²−ph` re-derived. ✓
+  * `x≡y (p)` gives `p|(N−1)r²`, and `p∤r` then gives `p|N−1`. The discriminant `16N(N−1)` therefore vanishes and there is one eigenline. Otherwise the slopes `2y/r` and `2x/r` are distinct.
+  * Nonscalarity from `p∤2s` (since `p∤N`). ✓ (fixes B F6)
+* **§3 part 1, direct exclusion.** The A-exponent sums give `sD=n`. With `s=nh` this means `hD=1`, impossible since `h≥3`. That is even shorter than my suggested `D²=1` route, and both are now stated. The argument is purely abelian, hence convention-robust. ✓ (fixes B F3) The citation is now MINWIND §§6–7, which is correct, since the squarefree normalization is §7's replacement.
+* **§4 Theorem.**
+  * The two invariants are now explicit: Type I `N=Z(X+Y)²/(pXY)=K(x+y)²` at r=1, with Z the unique p-multiple; Type II `(X,pY,pZ)` with `N=Y+Z`.
+  * They are flagged as different rational functions. Their common meaning is "`2−4N` is the trace of `A^sB^{Ks}`, K squarefree".
+  * Exhaustion: none divisible by p is impossible, and three would give `4≤3`.
+  * Type I uniqueness: §3.1 pins h, and the quadratic `4Kx(s−x)=ph+1` then fixes `{x,y}`. Type II: MINWIND §7.1. Disjointness: §7.1 together with §3.1.
+  * This is exactly the statement my §2 replay tested exhaustively for p≤12000: no collisions within or across types under precisely these two formulas. ✓ (fixes B F1, F2)
+* **Label/Screen/Review.**
+  * Elsholtz–Tao is added as an input.
+  * The §2 winding identification (EISEN, WINDSEMI Ω) is correctly separated from §§3–4, which do not use it. I agree: §§3–4 need only Γ(2) freeness, the kernel and adjugate argument, and MINWIND.
+  * The MINWIND §6 attribution and the WINDSEMI §13 contrast are added (fixes B F4).
+  * The examples are now declared unscripted hand-checks (fixes B F7). The Review line describes my coverage accurately.
+
+**New material checked:**
+* **F3 control at 2465 = 5·17·29**, with `K=3, n=1, h=s=79` and `N=18723`. All three of `(x,r)=(1,301),(2,109),(9,23)` with `y=79r−x` satisfy (1) and are reduced (`x≤y`, `r≤474x`, `(r,79)=1`). Three distinct reduced orbits at a composite therefore exist, confirming that primality (the field mod p) is genuinely used. ✓ (replayed)
+* **F2 at 241: no two-orbit trace.** This is consistent with my exhaustive reduced-packet enumeration up to 2500: two-orbit traces occur only at 397, 733 and 2393. ✓
+* **§6 wording.** (7) is now labelled "necessary, not sufficient". That is an improvement in scope; the algebra of (7) was still not audited.
+
+**Not checked in S1:** the same exclusions as §5 of the main review.
+
+**Optional nit:** drop "(K>1 below)" after `N≥9K`, or say `N≥18`.
