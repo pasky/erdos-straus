@@ -181,7 +181,7 @@ To count ordinary cells join a point of their J′-compact portion to the chosen
 
 1. Starting with `K_i`, choose R, D₁, J, J′, l, short-row cutoff, balls, lists and `K_{i+1}` as above. Complete this pass for **all** `i<m`.
 2. Form ℒ from all the lists.
-3. For `Q₀` take `σ₀` below the strong comparison weight lower bound and choose `ρ₀` small so that the initial comparisons avoid its balls. Indeed the supplied anchors avoid rational-up-to-scale limit lattices by §4 and `MINWIND` §8.2, and one may add the projection of ℒ to the finite invariant union in the strong comparison condition 2 after fixing the compacts. All walks then stay outside smaller balls at every bounded step.
+3. Add the projection of ℒ to the finite invariant union in strong comparison condition 2 of `MINWIND` §8.1 and choose its exclusion radius. The supplied anchors avoid rational-up-to-scale limit lattices by §4 and `MINWIND` §8.2. Now re-fix the direction separation in condition 3 if necessary; this does not change `K₀`. **Only then** take `σ₀` below the resulting positive strong comparison weight lower bound, which can depend on that separation, and `ρ₀` below the corresponding marked clearance. Such clearance holds throughout the initial comparisons since the starting lattices avoid the projected balls and every bounded walk step keeps them outside smaller balls.
 4. At stage i, given `σ_i,ρ_i`, choose `𝒞₀,h₀,b,𝒞`, phase holes, `L≪ρ_i`, θ, `r_i≪L`, `τ′(r_i)`, `σ_{i+1}` guaranteeing weak pairs match to `τ′`, and `ρ_{i+1}≪r_i/C_l` for the bounded comparison distortion `C_l`. The first choices up through `r_i` include all the margins of §§8–9. No lower bound uniform in the hierarchy is claimed.
 
 ## 8. The finite rational dynamics
