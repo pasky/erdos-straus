@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: A partial congruence on the whole primitive ray permits a strict drop to a new Hardy pair and can reach a peak even with all five original cuts barren; infinitely often an unpaid long core at reciprocal cost 4 and score tending to 1/4 admits **no** nontrivial step retaining a level or ray at polylogarithmic cost or inverse-polylogarithmic score.
-Label: PROVED rel. `notes/z120/RARETAIL.md` §§3,6,9 (elementary (26), not S3), `notes/z120/RECIPROCITY.md` §2, `notes/z120/SHORTCORE.md` §11, `notes/z116/WINDSEMI.md` §§5,7,18 for Hardy identities and decoding, quadratic reciprocity, classical Dedekind reciprocity and cotangent formula; §3 onwards also Dirichlet, Linnik, Siegel–Walfisz, Mertens, lower-bound sieve in fixed dimension and quadratic ideal factorization. Finite example: exact Python, one implementation, independent check none.
-Scope: Pointwise transfers; the obstruction concerns a **supplied** pair and the specific incidence and payment rules in §1. The constructed primes have an explicit exit elsewhere. Not a failure at global optima or all starts. No proof of ES or eventual ES.
-Review: none
-Triage: BARRIER-SCOPED; positive transfer §2
+Result: A partial congruence on the whole primitive ray permits a strict drop to a new Hardy pair and can reach a peak even with all five original cuts barren; infinitely often an unpaid long core at reciprocal cost 4 and score tending to 1/4 admits **no** nontrivial first step retaining a level or ray at polylogarithmic cost or inverse-polylogarithmic score.
+Label: §2 PROVED (elementary pointwise drop and payment, rel. `notes/z120/RARETAIL.md` §6.2). §§3–7 PROVED rel. RARETAIL (6), (19), (26) (not S3), `notes/z120/RECIPROCITY.md` §2, `notes/z120/SHORTCORE.md` §11, `notes/z116/WINDSEMI.md` §§5,7,18 for Hardy identities, quadratic reciprocity, classical Dedekind reciprocity and cotangent formula, Dirichlet, Linnik, Siegel–Walfisz, Mertens, fundamental lemma in dimension 3, divisor bound and quadratic ideal factorization.
+Scope: The obstruction concerns a **supplied** pair and the specific first-step and payment rules in §1, at soluble primes `p≡1 (840), p≡7 (11)`. Asymptotic and ineffective (Siegel–Walfisz), with astronomically large scales and no explicit isolation instance; not a failure at global optima or all starts. No proof of ES or eventual ES.
+Review: cross-model ([Claude Opus audit](../../data/z121/xreview/REVIEW_HARDY_OPUS.md), ACCEPT-WITH-FIXES on `96335b317`, R1–R5 addressed here). Accepted §2 and §§3–7 as scoped above. Independent Python replay of the §2 inline check and example, §3 algebra on sample instances and §4 identities on sampled labels, not asymptotic isolation. Audit §5 exclusions: no independent check of the sieve lower bound, cotangent boundary terms, Pell count constant, soundness of unused (2) payments, priority or Lean verification.
+Triage: METHOD-CX
 STATUS delta: none
 
 |Screen|Application|
@@ -41,13 +41,13 @@ A step may change **everything** except a single shared value in the two pairs' 
 
 **Isolation theorem.** Given any fixed `b>0`, there are infinitely many soluble primes `p≡1 (840)` with a negative pair `{Y,X}` such that:
 
-1. `H_p(Y)=−1`, both J positive, `h(Y)=4`, `R_X→1/4`, `R_Y<0`; the core at Y has five syllables. In particular this is a genuine pair on the simultaneous positive tail, not a supplied positive three-syllable core. It has `m=o(v)` and `m²=o(Y)` as in RARETAIL §6, though not the specified t-arc there.
+1. `H_p(Y)=−1`, both J positive, `h(Y)=4`, `R_X→1/4`, `R_Y<0`; the core at Y has five syllables. This is the RARETAIL §6 reciprocal regime `m=o(v), m²=o(Y)` (not the specified t-arc): `j∼Y/M` is polylogarithmic and `k∼p/(4Y)`. It is not the §3 polynomial simultaneous tail.
 2. **None** of the direct payments above works. On each ray even the half test `B≡−p mod 4a` gives only the old outer level, and the only negative pair on that ray is the original one.
 3. For **every different neighbor** `{z,z*}`,
 
        min(h,h*) > (log p)^b,       max(|R_z|,|R_{z*}|) < (log p)^(−b).    (3)
 
-Thus for these moves, even allowing any number of steps with the stated slack in **either** statistic cannot guarantee leaving an unpaid supplied pair. The example is not a veto on larger excursions, changing all incidences together, or a more selective launch. We prove it in §§3–7. The key to bounding scores on an entire variable-size neighborhood is that a large reading at a small shared level needs an exceptional residue (§4), whereas at the large central level it forces a short line under a quadratic divisibility constraint (§6).
+Thus there is **no first step** to a different pair retaining a level or ray and staying within the stated slack in **either** statistic. The additional forward half-ray move stays put. The result is ineffective and the prime scales are astronomically large (§3); the finite checks do not verify isolation. It is not a veto on larger excursions, changing all incidences together, or a more selective launch. We prove it in §§3–7. The key to bounding scores on an entire variable-size neighborhood is that a large reading at a small shared level needs an exceptional residue (§4), whereas at the large central level it forces a short line under a quadratic divisibility constraint (§6).
 
 ## 2. A signed move which really changes the pair
 
@@ -99,7 +99,7 @@ The relations
 
     4X Y=pE+1,   M X=4p+U,   D=4W X−p=(5X+U)/4,   D Y=Cp+W
 
-show that Y has outer level M, partner X with outer level D, shared E and costs `4,C`. Indeed `M<4Y`, `D<4X`, both labels in range. U and X odd, `(W,C)=1` by `C≡6/16 mod W`, so rays are `U:4,W:C`. The sign is negative by `(4/M)=1` and (1). For `V=(E−3)/16`, the core at Y is `(V,−1,1,1,W)` in the z notation of SHORTCORE §11: the core matrix is `[−M,8;2Y,−E]` by multiplying shears (middle three give `[5,8;−2,−3]`); prepend the upper shear to get first column `(p,2Y)`. By RECIPROCITY (1) and SHORTCORE §11.3, `H=−1, j=V+W, k=U−1`. Thus `R_Y<0` since its second factor is `M+E−2Y−j`, and `R_X→1/4` by substitution.
+show that Y has outer level M, partner X with outer level D, shared E and costs `4,C`. Indeed `M<4Y`, `D<4X`, both labels in range. U and X odd, `(W,C)=1` by `C≡6/16 mod W`, so rays are `U:4,W:C`. The sign is negative by `(4/M)=1` and (1). For `V=(E−3)/16`, the core at Y is `(V,−1,1,1,W)` in the z notation of SHORTCORE §11: the core matrix is `[−M,8;2Y,−E]` by multiplying shears (the middle three in position are the upper, lower, upper product `[1,−2;0,1] [1,0;−2,1] [1,2;0,1]=[5,8;−2,−3]`); prepend the upper shear to get first column `(p,2Y)`. By RECIPROCITY (1) and SHORTCORE §11.3, `H=−1, j=V+W, k=U−1`. Thus `R_Y<0` since its second factor is `M+E−2Y−j`, and `R_X→1/4` by substitution.
 
 We can and do require **U,X,D all have no prime factor ≤Y¹⁰**. Write `T=P/Y`, so `U≍T`. There are still
 
@@ -124,7 +124,7 @@ Indeed use RARETAIL (6) and reciprocity to get `j=1/2−4s(p,4z)+2s(p,2z)`; use 
 
 By (1), `h≡−1/(4z) mod L` with `0<h<L`. Exclude `h≤L^.8`. When L=e do this and the sum exclusions also for `z*≡1/(4z) mod L`. When L=m exclude additionally `h | L+i` for any `1≤i≤4H₀`: these cost `H₀ L^{o(1)}` classes. Indeed `4hh*−1=(4h⌈p/(4z*)⌉−m)e` by (1), so `h*≤H₀` implies that condition.
 
-On the remaining classes `z>L/4`, and (6) gives `|R_z|≪(1/L+L^.1/z)(1+L^.1)`. For L=e this works also on reversal. For L=m, `e>h>L^.8`, `z*≍ve` since `p≫L`, `k=v+O(1+L^.1)` by (6), and `|j|≪e/h+L^.1`. Also `p/z* <4z/e < L/h`. To bound the p term more sharply use `p/(z*)²≪ L/(hve)`. Direct substitution gives
+Every label at level L has `z>L/4`. On the remaining classes (6) gives `|R_z|≪(1/L+L^.1/z)(1+L^.1)`. For L=e this works also on reversal. For L=m, `e>h>L^.8`, `z*≍ve` since `p≫L`, `k=v+O(1+L^.1)` by (6), and `|j|≪e/h+L^.1`. Also `p/z* <4z/e < L/h`. To bound the p term more sharply use `p/(z*)²≪ L/(hve)`. Direct substitution gives
 
     |R_{z*}| ≪ (1+L^.1)(1/h + L^.1/e + L/(he) + (1+L^.1)/e²).
 
@@ -167,7 +167,7 @@ For coprime small positive A,B of polylogarithmic size one has
 
 In the centered cotangent formula the line `B l=A i` gives the main term up to `O(1)` by replacing cotangents by their reciprocal arguments and summing inverse squares as in RARETAIL §3.2. Else `|l|≥p/(2B)` or `|i|≥p/(2A)` and the bound follows by the permutation property. Apply RARETAIL (6) to `z*≡Y/W` and `z≡W/(4Y)`: the leading terms in `4s(4z*,p)−2s(2z*,p)` cancel since W is odd. Hence `|k|≪Y log p, |j|≪p/(W Y)`. Substitution gives both scores `O(log p/√W)` in absolute value (the separate p terms are `O(1/(WY)+WY log p/p)`).
 
-Here `h=(D z*+1)/p≥D/√W`. If `h*≤H₀` then `D+i=l h` with `1≤i≤4H₀`, as in §4, and `l≤2√W`. This gives `D(p−l z*)=l−i p`, so `|p−l z*|≪M H₀`. But `p−l z*=((W−l n)p−lY)/W` and `W≠l n` by primality, a contradiction.
+Here `v=1`, so (1) gives `h=(D z*−1)/p≥D/√W` since `n≥√W` and `DY>W`. If `h*≤H₀` then `D+i=l h` with `1≤i≤4H₀`, as in §4, and `l≤2√W`. This gives `D(p−l z*)=−(i p+l)`, so `|p−l z*|≪M H₀`. But `p−l z*=((W−l n)p−lY)/W` and `W≠l n` by primality, a contradiction.
 
 **D central.** If `e(z)=D`, both labels exceed `D/4≫p/M`. If `h≤H₀`, then `v≪M`, `m=(4zh+1)/D≪MH₀`. From `D v=z*+h` and `m z*=hp+v`,
 
