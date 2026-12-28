@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch. **§5:** on any odd path, even asymmetric, a proper touch inside A financed by complementary donors cannot leave a pure A gap of length at least two at winding below nine.
+Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch. **§§5–6:** on an asymmetric or symmetric odd path, a proper touch inside A financed by complementary donors cannot leave a pure A gap of length at least two at winding below nine; inside B with a pure B gap of length at least two, winding three is impossible.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [SPLICE](../z120/SPLICE.md) §1, [SWITCH](../z121/SWITCH.md) §2 and [LOAN](../z122/LOAN.md) §§1–3 (including its signed-winding input from [WINDSEMI](../z116/WINDSEMI.md) §§5,18). §5 extends the centered argument of [THREE](../z122/THREE.md) §§9–10 without its symmetry assumption.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [SPLICE](../z120/SPLICE.md) §1, [SWITCH](../z121/SWITCH.md) §2 and [LOAN](../z122/LOAN.md) §§1–3 (including its signed-winding input from [WINDSEMI](../z116/WINDSEMI.md) §§5,18). §§5–6 extend the centered argument of [THREE](../z122/THREE.md) §§9–11 without its symmetry assumption.
 
-Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §5 requires actual complementary donors and proper matches, not global minimality. No ES or eventual ES claim.
+Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §§5–6 require actual complementary donors and proper matches, not global minimality. No ES or eventual ES claim.
 
 Review: none
 
@@ -184,4 +184,61 @@ By Cauchy the first four terms total at least
 
 these decimal lower bounds at `1/4,3/8` follow by squaring. Also `se+s′e′≥1/32` by AM–GM on each pair of denominators, then convexity. Together this is greater than `16/31`.
 
-But (8) gives at most `2δ≤4/7`, even before retaining the following savings in (7). If i or i′ exceeds one, the loss from that division alone is at least `(1+1/4−3/16)/2=17/32`. Hence `i=i′=1`. If n or h exceeds one, the loss from `S=(q+1)/(4n)` or `Z=(q′+1)/(4h)` is at least `(1−2|U|)/8>1/16`, again impossible. Thus `n=h=1` and subtracting the last two equations of (6) gives `4u+v=Z−S=−u`. Hence `4|U|=|U+V|<δ`; since `|u|≥2`, this requires `b>31`. Now `2δ≤16/31`, the final contradiction.
+But (8) gives at most `2δ≤4/7`, even before retaining the following savings in (7). If i or i′ exceeds one, the loss from that division alone is at least `(1+1/4−3/16)/2=17/32`. Hence `i=i′=1`. If n or h exceeds one, the loss from `S=(q+1)/(4n)` or `Z=(q′+1)/(4h)` is at least `(1−2|U|)/8>1/16`, again impossible. Thus `n=h=1` and subtracting the last two equations of (6) gives `4u+v=Z−S=−u`. Hence `4|U|=|U+V|<δ`; since `|u|≥2`, this requires `b>31`. Now `2δ≤16/31`, the final contradiction. ∎
+
+## 6. The corresponding B gap at r=3
+
+**Theorem.** Under §5's proper-match and complementary-cost hypotheses, if f touches inside B and g leaves a pure B gap of length `m≥2`, then `r≠3`. In particular at the hypothetical global odd minimum three, an inside touch cannot leave a multi-letter pure gap of the **same letter**. This says nothing about a touch at a switch, a one-letter gap, or mismatched letters.
+
+As before, the signed target F,G merges on f (now A) and has a surviving `B^(−m)` on g. Rotate **both** charts by `L=[[0,−1],[1,0]]` just at the center, so (5) and its four switch bounds still apply. The actual tape names below are those before rotation. In these charts choose the sign so `c>0`. Then
+
+    |u|<b,     |v|<c,     c>(2l−1)(b−u)−v,     c>(2j−1)(b+u)+v.       (9)
+
+Indeed in addition to the incoming and outgoing P points we have the forward endpoint of C and backward starting point of D in the center charts. The first is at `x<−1` on f (the retained C tail starts in the rotated letter B), with image y negative of magnitude less than `1/(2l)`: the g reading **from** the center begins with l inverse rotated A's followed by a positive rotated B. The second has `x>1` and `0<y<1/(2j)` by reversal. Thus the four points in increasing order are the C point, P incoming, P outgoing, D point. Their images decrease on the two pairs with a pole necessarily between the two P points (a determinant-negative Möbius map decreases away from its pole). This gives `c≠0, |v|<c` and the numerator `ux+b` is positive at both outside points, giving `|u|<b`. Now (5) gives `bJ−v,bJ′+v>0`; substituting `I,I′>1` there proves (9).
+
+### 6.1. A pure prefix on both signed tapes is impossible
+
+By LOAN §3 the tape lengths in runs are 3 and 5 in some order. Orient by reversal so G starts `A^S B^(−m)`. In the case of three runs on G we may choose either end. Suppose F through its join is just `A^i`, so the **whole** initial run is `A^x` with `x≥i+1`. The center is represented by
+
+    −A^j L⁻¹ (A^S)⁻¹ H A^i L,
+    u=2S,   b=p−4iS,   c=1+2ju,   v=2i−2jb.
+
+The sum of (9) gives `m(b−u)<b+1`, and the first lower bound gives `2i>(2m−1)(b−u)−1`. Thus `b≤4S` by `m≥2`, and with `E=4xS−p≥4S−b` (strict positivity since `p` odd),
+
+    2(x+mE)+b > (4m+2)S+1.                                         (10)
+
+Indeed substitute `2i≤2x−2` and add `2mE≥8mS−2mb`.
+
+If `G=A^S B^(−m) A^y B^h A^Z`, write `F=A^x B^t A^w`. The equations of LOAN (4) give
+
+    tE=S+Z−y(4hZ−1),       t(x+mE)=hZ+mS.
+
+In particular `S>2hZ` since `4hZ−1≥3hZ`. Thus the left side in (10) is below `(2m+5)S`, impossible. If instead G has three runs, put `F=A^x B^t A^k B^z A^w`, `Q=k(4zw−1)−w`. Comparing `F₁₁=G₂₂` and `F₂₁=pG₁₂` gives `tQ=mS+zw`, `x+mE=Q`. Since `3zw≤Q+1` this gives `2Q≤3mS+1`, also contradicting (10).
+
+### 6.2. The other prefixes
+
+At any end where G starts `A^S B^(−m)` and F through the join is `A^x B^t A^i`, put `E=4xS−p, q=4tx−1`. Multiplying `A^j L⁻¹ (A^S)⁻¹ H A^x B^t A^i L` gives
+
+    u=2(tE−S),  b=E−2iu,   c=q+2ju,   v=2(iq−x−jb).                 (11)
+
+The sign here will be verified in each use. First suppose G has five runs as in §6.1. The F join must be in the last run by §6.1. With `q′=4hZ−1` we have `u=−a`, `a=2(yq′−Z)>0`, `q=q′+2ma`, by the two displayed identities just after (10). Thus `c=q′+2la>0`, verifying the sign, and `q′≤3a/4`. Summing the two inequalities in (9) gives `(m−1)b<q′+ma`. But the second alone, with (11), gives
+
+    2x+b>(2i−1)q+a≥q′+(2m+1)a.
+
+Using `2x≤(q+1)/2`, this requires `b>q′/2+(m+1)a−1/2`, which exceeds `(q′+ma)/(m−1)` already for `m=2` (use `q′≤3a/4` and `a≥4`) and still more for larger m. This excludes the five-run G case.
+
+In the three-run G case, the F join must lie in the middle A-run by §6.1 at both ends. Consequently (11) applies at both ends with a common sign: under reversal `u,v` are negated, `b,c` unchanged (conjugation by the rotation commutes projectively with reflection; the same signed formula follows since the two occurrences of L contribute cancelling signs). Equivalently obtain the reversed matrix by computing the center using the inverse of the unused suffix instead of the prefix in its relative matrix. The sign of (11) is therefore correct since `c−2ju=q>0` and `c+2lu=q′>0` for the reversed-end q′. Also `u≠0`: `tE=S` would give `p=qE`, impossible by `q≡3 mod 4`. Hence `b≥3` by (9) and `|u|≥2`.
+
+Use the notation `U,V,R` of §5.3. As `x≤(q+1)/4`, (11) gives
+
+    (i−1/4)(c−2ju) ≤ jb+v/2+1/4,
+    R ≤ 2jU+(4j+2V+1/b)/3.
+
+Use also the reversed form and compare with (5). As in (8) this gives
+
+    e(1−U)+s(J−V) ≤ 1−2l/3−U+V/3+1/(3b),
+    e′(1+U)+s′(J′+V) ≤ 1−2j/3+U−V/3+1/(3b).                        (12)
+
+Suppose `r=3`. The sum of the four switch denominators is 16. By Cauchy the sum of the left sides in (12) exceeds `1/4`: the weights `1−U,1+U` are positive with sum two, and `J−V,J′+V` positive with sum greater than two. The right sides sum to at most `2/(3b)≤2/9` if `m≥3`. Thus `j=l=1`. Then `|3U−V|<1+1/b` by (12) and `1+|U+V|<R≤(4+1/b)/3` by (5) and the two upper bounds on R. Hence `|U|<(1+1/b)/3`, `|V|<(1+1/b)/2`. With `|u|≥2` the first implies `b≥6`. In particular both absolute values are below `3/5`. Replacing `J,J′` by one in the left sides, Cauchy now gives a lower bound `4(√(2/5)+√(8/5))²/16=9/10`. The right sides sum to at most `7/9`, a contradiction. ∎
+
+**Gap.** For an arbitrary O-minimum there need not be a supplied touch of either kind. Even when both antichains of §4 force exact double touch subject to no rigid index, the two middle blocks can be mixed or the exterior and gap letters different. The proofs use the actual donor branches, not signed words presumed to coincide with unsupplied segments. They do not force a Type I solution or settle the global odd minimum.
