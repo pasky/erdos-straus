@@ -2,8 +2,8 @@
 
 ## 0. Result
 
-Result: Two different turns on actual paths can pay I by matching oppositely signed middle words; no two whole forward gaps can do so. At a hypothetical minimum odd period >1 all single backwards loans from minimum paths cross one canonical cut.
-Label: PROVED (rel. `EISEN` §§5,6,8,10,13, `MINWIND` §1 and `WINDSEMI` §2 as specified below).
+Result: Opposite middle words of actual turns can pay I at 3361; at a hypothetical minimum odd period >1 all single interior reversal loans cross one canonical cut, while at arbitrarily large hard primes a primitive-at-the-portals degree-three return can have no reusable turn even with every other slit available.
+Label: PROVED (rel. `EISEN` §§5,6,8,10,13, `MINWIND` §1, `WINDSEMI` §§2,5; §6 additionally Dirichlet, Siegel–Walfisz and the divisor bound); finite §5 screen EVIDENCE.
 Scope: Full graph, not a deletion. A loan traverses actual edges backwards and is not an ordinary directed splice. No pointwise existence of the matching turns or proof of ES.
 Review: none
 Triage: BARRIER-SCOPED
@@ -42,7 +42,7 @@ Given two labels with positive first coordinates u,r, write their data `(v,e,x,z
 
     A^u B^(v+s) A^r,          B^(−x) U A^(−z−w) rev(V) B^(−y).                  (3)
 
-Reversing traversal and reflecting `τ↦−conj(τ)` preserves directions, fixes the portals downstairs and reads rev. In the following tests v is positive after swapping the inputs if necessary.
+Reversing traversal and reflecting `τ↦−conj(τ)` preserves directions, fixes the portals downstairs and reads rev. In the following tests `v+s>0`, so take v positive after swapping the inputs if necessary.
 
 * **I.** Take v,s positive. The switch is `U=bar(V)`. Equivalently `e=f`, `e|u+r,v+s`, by (2): the off-diagonal entries are unique centered representatives and the remaining entry is fixed by determinant. These conditions give `4uv−1=4rs−1=pe`, exactly WINDSEMI §2 (3). In particular `k=gcd(u,r)`, `a=u/k`, `b=r/k`, `m=uv/(ab)` integral, `c₀=(a+b)/e` integral by coprimality with e, give `4mabc₀=p(a+b)+c₀`. Here and below the fractional-cut notation is only used for decoding. This tests the Type I gaps supported on private f slits in their portal positions: either positive gap longer than H in either run encounters a common side (apply the no-wrap rule from either end). Not all Type I solutions are claimed to have such a split.
 * **II.** Take `s<0`, `v+s>0`. The test is
@@ -95,10 +95,93 @@ A particularly liberal descent rule retains **one** f or g turn from a supplied 
 
     (7,−120), (−655,−127), (−652,1589), (−1135,1585), (−1134,1619), (−121,1618).
 
-The normalized second tape gives the same absolute choices by reversal, since its bottom rows are determined by the last runs of the first word read backwards with the signs flipped mod p. Possible initial exponents are `9,13,79,90,117,198,505,711,1027,1111` for the private I test and `1,5,25,29,34,170,841` for II. To check I take all `1≤u≤H` with positive centered v in (1), and test (2) against all others. For II take `u=k a`, `D₀=k m`, `(k,m)=1`, `e₀=4umb−p`, `e₀|a+b` in positive integers by EISEN §6. Then `umb≤(p+1)/3` since `a+b≤ab+1`. The enumeration uses these bounds, and the script checks §3 directly as well:
+The normalized second tape gives the same absolute choices by reversal: if `P=X Z` with `P₂₁≡0 mod p`, the bottom row of `rev(Z)` is projectively that of `bar(X)` mod p since `Z⁻¹=P⁻¹ X`. Possible initial exponents are `9,13,79,90,117,198,505,711,1027,1111` for the private I test and `1,5,25,29,34,170,841` for II. To check I take all `1≤u≤H` with positive centered v in (1), and test (2) against all others. For II take `u=k a`, `D₀=k m`, `(k,m)=1`, `e₀=4umb−p`, `e₀|a+b` in positive integers by EISEN §6. Then `umb≤(p+1)/3` since `a+b≤ab+1`. The enumeration uses these bounds, and the script checks §3 directly as well:
 
 ```
 . ~/.bashrc; ulimit -v 900000; timeout 12 uv run --offline --no-project python -B scripts/z121_switch.py
 ```
 
 This path is **not** of minimum odd winding in the full graph. The cut of §4 is for the true minimum; at r=1 it gives no obstruction. The gap is to force an actual full-graph opportunity at the hypothetical minimum r>1, using the choice of new turns (or a different exit). The ability to fill in the entire signed axis at each turn does not by itself do this.
+
+## 6. The unused-turn example persists at arbitrarily large hard primes
+
+**Theorem (PROVED rel. Dirichlet, Siegel–Walfisz, the divisor bound and §1–2 inputs).** For arbitrarily large primes `p≡1 (840)` with an actual unrestricted ★ payment, there is a directed based return of odd winding 3, with no projected interior O or E on either tape, such that **not one** of its turns works in §5's rule. Even the I companion gap can be left unbounded, provided the retained gap is private. This time we do not restrict the new slits at all or specify a graph from which the return is taken. In particular a descent requiring at least one old turn at every step cannot take this return **directly** to 1 or to the I exit. Same-cost moves, or exploiting minimality in the full graph, are not excluded.
+
+### 6.1. Supply in one progression
+
+Choose arbitrarily large odd n with
+
+    n≡2,1,3,1 modulo 3,5,7,11 respectively,      q=12n−5 prime.
+
+Dirichlet applies to q since these conditions and oddness give a reduced class. Set `X=exp(n^(1/20))`. On primes in `(X,2X]` impose
+
+    p≡1 (840),     p≡−1 (11),     5p≡1 (4n),     36p≡−1 (q).                    (5)
+
+In addition require the centered residue of `−n/(4n−1)` mod p to be positive, and
+
+    p≢ ±(4n−1) mod 4(3n−1),          p≢ ±(8n−3) mod 4(5n−2).                       (6)
+
+There are `≫X/(n² log X)` such primes. Indeed (5) is a reduced class of modulus `O(n²)` by CRT; `4n−1` is coprime to this modulus. Exactly half its unit classes give the sign, since `−n/(4n−1)` is represented by `(L p−n)/(4n−1)` with `L p≡n mod 4n−1`, and we need the lower half of the reduced residues L. Apply Siegel–Walfisz to the combined classes (all moduli are fixed powers of log X or smaller). Each exclusion in (6) costs `O(X/n³)` integers even ignoring the sign, since the gcd of either modulus with that in (5) is bounded. The mod-11 condition gives ★ with outer letters `1,(p+1)/11` and multiplier 3.
+
+Use the f word
+
+    [n,1,1,1,1,1,w],         w=(3p+5n−2)/q.
+
+The first six runs have matrix `[[5,−6],[10n−4,−q]]`. Thus w is integral by (5), and the completed matrix satisfies `D P D⁻¹=Pᵀ`, giving the reversed exponents on the normalized second tape and winding 3. At the six turns the primitive bottom rows are `(±2A,±B)` with absolute data
+
+    (A,B) = (n,1), (n,4n−1), (3n−1,4n−1), (3n−1,8n−3),
+            (5n−2,8n−3), (5n−2,q).                                            (7)
+
+This also verifies no intermediate projected portal: the interior runs have length one, the initial and final A runs have length below H, and no turn has a zero coordinate. The absolute choices from the second tape are identical by reversal as in §5.
+
+### 6.2. Large coordinates: rigidity of **any** companion
+
+The absolute choices of §5 are given by the centered lifts of `A/B,B/(4A)` up to sign. Write
+
+    h=(L p+δ A)/B,         j=(M p+η B)/(4A),         δ,η∈{−1,1},                    (8)
+
+with h,j positive and at most H. Except for h=n in row 1, all these coordinate expressions have positive leading coefficients, `L,M≪n`, `(L,B)=(M,4A)=1`. We have `M≠1` in every row by (6) and `5p≡1 mod 4n` (within each pair of rows with the same A, consecutive B's sum to `4A`, and `M=1` requires `p≡±B mod 4A`). In row 2 the positive choice h has `δ=−1` by the sign condition. In row 1 the original centered pair has opposite signs, since `v=(1−5p)/(4n)`.
+
+**II.** For either large coordinate write `h=(L p+δ A)/B`, renaming `(A,B,L,δ)` as `(B,4A,M,η)` for the second choice. If h works, §5 gives
+
+    p=4h m b−E,     E=(h/k+b)/d,        k|h,    m,b,d,k>0.
+
+Here `h≫p/n`, `m b≪n`. Thus `Δ=4m b L−B` cannot be negative. At zero, `E=δ A/L` forces `L=1` by coprimality since `L|B`; but 4 must divide B, so this is a second choice, excluded. At positive Δ we have `E≫p/n`, forcing `k,d≪n`. Then
+
+    (4m b k d−1)(L p+δ A) = B(k d p+k b)
+
+holds in both coefficients separately since every possible constant discrepancy is bounded by a fixed power of n, less than p. Hence `L=k d Δ`, `δ A=k b Δ`, and `Δ|B`. Since `(A,B)=1`, we have `Δ=δ=1`, `B≡3 (4)`, `A≤(B+1)/4`. This excludes every second choice and all remaining first choices by (7) and the sign in row 2.
+
+**I.** Both coordinates of the retained private gap have to be h,j in (8) up to exchange, since `4hj≡1 mod p`; the original centered signs must agree. This excludes row 1 and forces `δ=η`. Put
+
+    E=(4hj−1)/p = (LM p+δ(LB+MA))/(AB).
+
+A companion `r,s` requires `rs=hj`, `h+r=c E`, `j+s=d E`, so
+
+    c d E=c j+d h.                                                             (9)
+
+The multipliers c,d are polynomially bounded in n even if the companion need not be private. In fact `h/E=A/M+O(n²/p)` and `j/E=B/(4L)+O(n²/p)` by (8). Both main terms are at distance `≫1/n` from an integer by coprimality, `M>1` and B odd. Thus `r,s≫E/n≫p/n³`. Their product is at most p², giving `c,d≪n⁵`. As in II, compare coefficients of (9) after clearing denominators:
+
+    c d LM = c M B/4 + d L A,       c d (LB+MA) = c B²/4+d A².
+
+The first identity times `B/M+A/L` contradicts the second, by the strictly positive cross terms. No other private gap with just the retained first coordinate is possible since its positive inverse coordinate is unique in the centered range.
+
+### 6.3. The small coordinate n
+
+It remains to arrange no II payment starting at n. The elimination of h=n cannot rely on leading terms since here many companions may be small. We bound the number of such p in (5) with no use of (6). A hit would give
+
+    a|n,    k=n/a,    p=4n m (d E−a)−E,      5E=4n j−1,
+
+where `b=d E−a>0` and the last condition follows from (5). Now `j≡4 mod 5` since `n≡1 mod 5`, so `E≥3n`, `b≥(2/3)d E` and `m d j ≪ X/n²` by `n m b≤(p+1)/3`.
+
+Fix a and take dyadic boxes on m,d,j. A box with side scales `M,D,J` and largest side at least q contributes `O(M D J/q)` triples satisfying `36p≡−1 mod q`. Indeed this last congruence, substituting E above, is linear in each variable separately. Count in the largest variable unless its coefficient vanishes. The singular cases below also save q on the box, since the indicated variable then lies in one residue class with its first possible positive value `≫q`:
+
+* For m free, `d E≡a` forces `36E≡1`, thus `60j≡41`.
+* For d free, either `m≡0` or `E≡0`. In the latter case `60ma≡1`, whence `25m≡k` using `60n≡25`. Since `k≤n<q` and `5∤n`, equality `25m=k` is impossible, so `m≥q/25`.
+* For j free, `4n m d≡1` forces the same `60ma≡1`.
+
+Here all congruences in the box count are modulo q. The smaller boxes together cost `O(q³)` per a. Thus at most
+
+    O(τ(n)(q³ + X(log X)³/(n² q))) = o(X/(n² log X))
+
+integers interfere, using `τ(n)=n^o(1)` and our choice of X. This proves the theorem. No inference at a prescribed prime is made from the progression count. The pointwise statement remains §4's forced cost of backwards edges, not that any pair of turns matches.
