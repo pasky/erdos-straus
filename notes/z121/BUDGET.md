@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Failure of an **integer** sign lift on positive triples forces a literal signed hit, strictly improving the fourth-root test; across changing denominators one can cancel unpaid labels by flows, but identifying lifts at different moduli gives false positives even at each sufficiently large prescribed input.
-Label: PROVED (elementary §§1,3; §2 also Dirichlet; §2B example also fixed-AP PNT and Elsholtz–Tao Prop. 1.7; §4 rel. Maynard's dense cluster theorem, Elsholtz–Tao Prop. 1.7 and Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, Lean verification reported, unrefereed, deduction not formalized). The arbitrary-prefix strengthening in §3B is CONDITIONAL on Dickson.
-Scope: One prime pivot for the sufficient conditions; selected *families* of offsets for the unconditional obstruction. No assertion that every prime has a successful window, or lacks one. No priority claim.
-Review: none
+Result: Failure of an **integer** sign lift on positive triples forces a literal signed hit, strictly improving the fourth-root test; across changing denominators one can cancel unpaid labels by flows, but identifying lifts at different moduli gives false positives even at each sufficiently large prescribed prime `p≡1 (8)` (rel. Dirichlet GRH, §4).
+Label: PROVED (§1 and §2B transfer elementary; §2 rel. Dirichlet; §2B example also fixed-AP PNT and Elsholtz–Tao Prop. 1.7; §4 rel. Maynard's dense cluster theorem, Elsholtz–Tao Prop. 1.7 and Dirichlet GRH, Lean-checked as reported in `notes/z84/LIT_SCOUT.md` §2, unrefereed, deduction not formalized). CERTIFIED (§3 numerical examples at 129361 and 3368401, author's inline divisor-residue check and trial division, independently replayed in the review below). The arbitrary-prefix strengthening in §3B is CONDITIONAL on Dickson.
+Scope: One prime pivot for the sufficient conditions; selected families of offsets for the Dickson-free examples and obstructions (§2B rel. Dirichlet, PNT, ET; §3 finite; §4 rel. GRH and inputs above). No assertion that every prime has a successful window, or lacks one. No priority claim.
+Review: cross-model (Opus 5.5, [REVIEW_BUDGET_OPUS](../../data/z121/xreview/REVIEW_BUDGET_OPUS.md), `c731593b7`, ACCEPT-WITH-FIXES on `54364d06c`; wording and label fixes applied). Proofs checked throughout, §3 fully replayed, §§1,2B stress-tested, §2 and §2B residue examples sampled. Analytic steps and §2B donor realization checked by hand, not replayed; original Maynard and ET statements not independently rechecked; no full §2B or Dickson instance tested.
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -28,7 +28,7 @@ For length ≤3 the equations over `ℤ/4` instead of ℤ are exactly the fourth
 
     |(C(z−m))_i| ≤ v_i.                                            (2)
 
-Here is a floating-variable proof. Subtract the initial integer parts (translate all targets accordingly and restore the integer parts in m). Keep the remaining variables inside `[0,1]`, freezing them on reaching an endpoint. Start with all rows exact. With F the set of unfrozen columns, drop any row whose active degree `d_i=Σ_{j∈F}|C_ij|` is ≤`v_i+1`. At termination its change since dropping will be strictly less than `v_i+1` (zero if there were no active entries), hence within (2) by integrality. If there are fewer surviving rows than active columns, move along a nonzero null direction of the surviving equations on F until another endpoint. Repeat until finished or there are at least `|F|>0` surviving rows, each with `d_i≥v_i+2`.
+Use Beck–Fiala-type iterated rounding with floating variables. Subtract the initial integer parts (translate all targets accordingly and restore the integer parts in m). Keep the remaining variables inside `[0,1]`, freezing them on reaching an endpoint. Start with all rows exact. With F the set of unfrozen columns, drop any row whose active degree `d_i=Σ_{j∈F}|C_ij|` is ≤`v_i+1`. At termination its change since dropping will be strictly less than `v_i+1` (zero if there were no active entries), hence within (2) by integrality. If there are fewer surviving rows than active columns, move along a nonzero null direction of the surviving equations on F until another endpoint. Repeat until finished or there are at least `|F|>0` surviving rows, each with `d_i≥v_i+2`.
 
 In the first regime summing `|C_ij|/(v_i+2)` shows equality throughout. These weights give a matching assigning each surviving row a distinct active column on its support, by Hall. In the second regime the long column must still be active, by the first-regime count with strict slack for pairs. Apart from row 2 (meaning the prime 2), every surviving row needs ≥2 occurrences from the other columns, as the long one contributes at most `v_i`. There are only `2(|F|−1)` available, so again equality: row 2 survives, gets nothing from the pairs and has degree `v_2+2`; every other surviving row has degree `v_i+2` and gets exactly two from pairs. Match the long column to row 2, the others by Hall with weights `|C_ij|/2` on the pair columns.
 
@@ -36,7 +36,9 @@ Finally in a surviving row the active expression has integral target strictly be
 
 ## 2. Arbitrary depth can matter even for triples
 
-For each power `K=2^j≥4` and `n≥4`, at some forced prime offset of a hard prime p, on a specified list of prime axes of x, all positive triples (including shorter or repeated ones) admit (1) mod K but not mod `2K`. A signed hit there needs at least n axes **on this list**. This compares with z120 §16, not with a search using every prime outside the list.
+A prime offset q is **forced** if `(p/q)=−1`. The hard primes are those in the six Mordell classes `𝔐` of `STATUS.md`; the constructions here use the subclass `p≡1 (840)`.
+
+For each power `K=2^j≥4` and `n≥4`, at some forced prime offset of a prime `p≡1 (840)`, on a specified list of prime axes of x, all positive triples (including shorter or repeated ones) admit (1) mod K but not mod `2K`. A signed hit there needs at least n axes **on this list**. This compares with z120 §16, not with a search using every prime outside the list.
 
 Use labels `a_1,…,a_n` of product `−1` and a free label z. Read a word of length `Kn` consisting in order of K copies of each `a_i`. Include as further letters `z_0=z,z_1,…,z_{Kn−1}`, z times each successive prefix product. It closes: `z_{Kn}=z_0`. The triples `z_{d+1}/(z_d a_i)` along this cycle have value one. Their sum forces `K Σ h(a_i)=0`, impossible mod `2K` because the product has negative sign.
 
@@ -46,7 +48,7 @@ Realize every letter by a distinct prime `>max(7,q)` in the designated class mod
 
 ## 2B. Changing x: a transfer that does work
 
-For donor pairs `Y_e,Z_e` of actual first denominators in `(p/4,3p/4]`, take any prime `q≡3 (4)` dividing **all** `4Y_e−p,4Z_e−p`, with `q≠p`. At `x=(p+q)/4` select paid prime axes with budgets v as before. Suppose after cancelling common parts the ratios have presentations
+For donor pairs of integers `Y_e,Z_e` in `(p/4,3p/4]`, take any prime `q≡3 (4)` dividing **all** `4Y_e−p,4Z_e−p`, with `q≠p`. At `x=(p+q)/4` select paid prime axes with budgets v as before. Suppose after cancelling common parts the ratios have presentations
 
     Y_e/Z_e = (u_e/w_e) ∏ r_i^{D_ie},                              (3)
 
@@ -62,9 +64,9 @@ No conditions on g. In particular use just ratios with one paid prime and two au
 
 In particular no check beyond counting is needed if each paid row has ≤`v_i+1` occurrences in total. The actual words have allowance **v**, not `v+1`.
 
-Indeed, for given h the first equation in (4) is equivalent to h annihilating `D ker_ℚ B`, by summing along paths, using integer potentials on a spanning forest. As in §1 failure gives `w=Dz` integral of odd bit sum with `Bz=0`. Multiply z by `(q−1)/2`, obtaining an integral output of value `−1`. Round z as in §1 keeping `Bz=0` exact, never dropping the vertex rows. At any unfinished stage the fractional edges F support the remaining unknowns with integral vertex demands. They cannot be a forest by a leaf test. After dropping low-degree paid rows, (5) permits a nonzero null direction. Thus we reach integral m with `Bm=0` and `|D(z−m)|≤v`. By (3), `Φ(Dm)=1`, since the auxiliary factors cancel and `Y_e/Z_e≡1 (q)`. This gives the promised hit. In particular **none** of the vertex primes has to occur at x or be funded as a correction.
+Indeed, for given h the first equation in (4) is equivalent to h annihilating `D ker_ℚ B`, by summing along paths, using integer potentials on a spanning forest. Thus (4) is (1) on the images under D of an integral cycle basis; what changes is the origin of the columns and the rounding check (5), which allows long cycles. As in §1 failure gives `w=Dz` integral of odd bit sum with `Bz=0`. Multiply z by `(q−1)/2`, obtaining an integral output of value `−1`. Round z as in §1 keeping `Bz=0` exact, never dropping the vertex rows. At any unfinished stage the fractional edges F support the remaining unknowns with integral vertex demands. They cannot be a forest by a leaf test. After dropping low-degree paid rows, (5) permits a nonzero null direction. Thus we reach integral m with `Bm=0` and `|D(z−m)|≤v`. By (3), `Φ(Dm)=1`, since the auxiliary factors cancel and `Y_e/Z_e≡1 (q)`. This gives the promised hit. In particular **none** of the vertex primes has to occur at x or be funded as a correction.
 
-**Separation on selected lists.** This can fire when every donor window misses, (1) with all positive triples on the chosen paid list is feasible, and every hit on that list uses ≥n distinct axes, for any even `n≥4`. Here p varies. Use two groups of n letters. In each group designate half with exponent +1 and half −1; write the two signed monomials as U,V. Give the letters classes mod a prime `q≡3 (4)` with `U=V=−1` and no nonzero vector of digits `0,±1` of support `<n` or nonzero vector of length ≤3 evaluating to `±1`. As in §2 use independent ordinary primes over ℚ apart from the last letter of each group determined by its equation. Any such identity would have exponent vector an integral combination of the two disjoint signed vectors. Take q sufficiently large, then distinct prime representatives of all letters in `[R,(1+1/(100n))R]` for R large by fixed-AP PNT.
+**Separation on selected lists.** This can fire when every donor window misses, (1) with all positive triples on the chosen paid list is feasible, and every hit on that list uses ≥n distinct axes, for any even `n≥4`. Here p varies and triple feasibility is vacuous: there are no nonzero positive columns of length ≤3 on the list. Use two groups of n letters. In each group designate half with exponent +1 and half −1; write the two signed monomials as U,V. Give the letters classes mod a prime `q≡3 (4)` with `U=V=−1` and no nonzero vector of digits `0,±1` of support `<n` or nonzero vector of length ≤3 evaluating to `±1`. As in §2 use independent ordinary primes over ℚ apart from the last letter of each group determined by its equation. Any such identity would have exponent vector an integral combination of the two disjoint signed vectors. Take q sufficiently large, then distinct prime representatives of all letters in `[R,(1+1/(100n))R]` for R large by fixed-AP PNT.
 
 Use two disjoint directed cycles, the edge labels successive single terms in `UV` and `U/V` respectively. The cycle products are positive. Each paid letter occurs twice, so (5) holds. The two cycle equations force the h-sum on U to vanish, impossible by parity. Neither cycle alone is inconsistent: its one equation has coefficients `±1` and even prescribed parity. To physically realize (3), give successive vertices along each cycle residue classes `s_next=s_current·r_i^{±1}` starting at 1. Choose distinct auxiliary primes in these classes, of sizes within 1% of M times the corresponding **real** prefix product, for M sufficiently large, by fixed-AP PNT. Even across the closing edge the ratio `A_e/B_e=(u_e/w_e)r_i^{±1}` lies between 1/2 and 2, by the balanced signs and close sizes. Use M large enough to keep all primes distinct and all vertex primes greater than `q+1`; `A_e,B_e` here denote the coprime numerator and denominator, not matrix entries.
 
@@ -90,11 +92,11 @@ for q, factors in [(59,[3,3,5,719]), (743,[2,3,3,13,139])]:
     assert S.isdisjoint({q-d for d in S})
 ```
 
-This is stronger than just hiding and reassigning quadratic bits (`notes/z103/FOURIER.md` §4). Even assuming the **entire prefix** through the conflict misses need not fix it. At `p=3368401` all `q=3,7,…,23` miss. In order, the factors of x to use in the same check are `[13,211,307], [2,29,14519], [3,3,3,31189], [2,2,2,105263], [5,11,61,251], [2,3,140351]`; the support sizes are `1,2,5,4,8,10`. At 7, `2³≡1` forces `h(2)=0 mod 4`, whereas at 23 the negative letter `140351≡5` squares to 2, forcing `h(2)=2 mod 4`. The 7-row here is not forced.
+This is stronger than just hiding and reassigning quadratic bits (`notes/z103/FOURIER.md` §4). Even assuming the **entire prefix** through the conflict misses need not fix it. At `p=3368401` all positive offsets `k≡3 (4)` through 23 miss, including the composite `k=15` (the divisor-residue check works there too). In order, the factors of x to use in the same check are `[13,211,307], [2,29,14519], [3,3,3,31189], [2,2,2,105263], [5,11,61,251], [2,3,140351]`; `|S|`, the number of divisor residues of px modulo k, is `1,2,5,4,8,10`, respectively. At 7, `2³≡1` forces `h(2)=0 mod 4`, whereas at 23 the negative letter `140351≡5` squares to 2, forcing `h(2)=2 mod 4`. The 7-row here is not forced.
 
 ## 3B. Even arbitrary missed prefixes can contain the clash (CONDITIONAL on Dickson)
 
-For every sufficiently large bound K there are, under Dickson, infinitely many hard primes p with **every** additive offset through K missing, but with the conflict of §3 on 3 at two forced prime offsets within the prefix. This is a clash on prime triples alone, unlike §4. Adapt the fixed-prefix construction of `notes/z81/GAP_ES.md` §2.
+For every sufficiently large bound K there are, under Dickson, infinitely many primes `p≡1 (840)` with **every** additive offset through K missing, but with the conflict of §3 on 3 at two forced prime offsets within the prefix. This is a clash on prime triples alone, unlike §4. Adapt the fixed-prefix construction of `notes/z81/GAP_ES.md` §2.
 
 Write `A_k=(k+1)/4` for `k≡3 (4)`. Choose two primes q in `[.9K,K]` congruent to `11 mod 12` such that `a²≢3b² mod q` for all `ab|A_q`. Indeed a violation has `max(a,b)≫√K`. Writing `A_q=abc`, if a is larger then `bc≪√K` and `q|1−3(4b²c)²`; if b is larger, `ac≪√K` and `q|(4a²c)²−3`. These nonzero integers are polynomially bounded. Thus only `O(√K log K)` primes are lost against the fixed-AP PNT. For each q choose a distinct prime `r_q>K` with `r_q²≡3 mod q`, one with each Legendre sign, by reciprocity and Dirichlet.
 
@@ -148,7 +150,7 @@ Both a,b are paid in every row. Subtract the equations of the long columns in (1
 
 The difference of h's is odd. Take `2^H>2k`. This proves the contradiction even at fixed finite depth. ∎
 
-Here even the sum of absolute principal arguments of **any** character on all prime occurrences is `O(log p)=O(log Q)`, simply by the size of `px_i`. An `O(log² q_i)` inverse bound on such a sum would not isolate these different local lifts.
+**Assessment.** Here even the sum of absolute principal arguments of **any** character on all prime occurrences is `O(log p)=O(log Q)`, simply by the size of `px_i`. An `O(log² q_i)` inverse bound on such a sum would not isolate these different local lifts.
 
 ## 5. Screens and gap
 
@@ -158,5 +160,7 @@ Here even the sum of absolute principal arguments of **any** character on all pr
 | F2 numerator 8 / C-even | The long column for 4 overdraws 2 by exactly **two**, saturating the last-row count in §1. Three extra twos at 8 break it. The triple lemma alone is numerator-blind and asserts no failure of a lift at `8/131`, `8/241`, or any C-even zero. |
 | F3 composites | No lower bound at 4545 or other restricted composite zeros. The prime-input count and character arguments of §4 are not applied there. |
 | F4 fourteen (★) zeros, 3361 | No restriction to (★) and no assertion of a successful prime offset at any test input. For example `3361, x=841, q=3` has `29²=x` and the single positive column `29²` already forces `29≡−1`; this need not pay a prescribed subline. |
+
+For §2B, `h=0, g=0` solve (4) on unit rows at odd squares; §3B requires forced prime offsets, impossible there. Neither makes a numerator-8 claim.
 
 `FRONTIER.md` §§3–4: the positive test uses the full residue at a moving modulus, not a local-global inference, universal coverage, signed-denominator reflection or a transferred cap. It has no lower-bound main term. The large supply in §4 is deliberately of **nonpayments**, not power-many solutions, and has no implication from selected rows to all rows. Neither choosing q to violate (1) in one actual budget nor a justified compatibility condition that would yield that violation is proved, including at near-squares. Ordinary ES remains open.
