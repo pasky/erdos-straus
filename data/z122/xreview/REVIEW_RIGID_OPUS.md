@@ -223,3 +223,38 @@ All residuals are 0.
 For `X=10^k`, `k=6..9`: enumerate `(a,c,d)` with `f=4acd−1` prime and `f≤3√(2X)`, and e within
 `(f+1)²/(4c²d√X)+2` of f. Set `p=ef−4a²d∈(X,2X]` and `b=ce−a≥a`. Require e, p prime and e, f >√p. Count the distinct p.
 Results are in the table in §1, subsection "§6 Square-root seam and rarity".
+
+## Supplement S1 — recheck of `899722b1e` (supersedes `5f744709b`)
+
+Object: `git diff 5f744709b..899722b1e -- notes/z122/RIGID.md`. This is the only file changed, 19 lines added and 15
+removed. I checked the fixes only and did no further research. Everything in §§1–4 above stands for unchanged text.
+
+**Supplemental verdict on `899722b1e`: ACCEPT.** F1–F5 and F7–F9 are resolved. F6 is partly resolved, which is
+acceptable. Triage stays BARRIER-SCOPED with STATUS delta none, and the merge recommendations above are unchanged.
+
+| fix | status at `899722b1e` |
+|---|---|
+| **F1** (§5 inequality) | **Resolved, proof now valid.** See the check below the table. |
+| F2 (§0, §7 scope) | Resolved. §0 now reads "at most `p^η` coordinates changed for any fixed `0<η<1`", and says all primes through `p^{η/2}` are resampled. §7 says there is no agreement modulo any given small modulus. It states that the obstruction is to forcing that tolerates these exceptions. |
+| F3 (pool) | Resolved. §1 says S contains the supports of the `v_i,δ_i` and of `u_i` for `i≥1`, but not necessarily of `u_0`, `s_i`, `w_i`, `r_i` or `w_N`; only the slots (2) are covered. Excluding `u_0` is correct (`u_0=y` is not a quotient of a diagonal), and it refines my "hence also `u_i`". Scope repeats the point. |
+| F4 | Resolved (`p^{.4+o(1)}`). |
+| F5 | Resolved in Scope: ineffective Siegel–Walfisz, the `log log X≥100 log D` threshold, and no finite instance claimed. |
+| F6 | Partly. In §4 the Mertens λ became Λ and Y became Y₀, which removes the clashes inside §§4–5. The D, C, E and e reuse remains across sections. That is acceptable, since each use is local. |
+| F7 | Resolved (`p≡1 mod lcm(840,1,…,B′)`, `p≡−1 mod f`, and "almost all" in the progression). |
+| F8 | Resolved in Scope: almost-all all-sign chains without GRH. |
+| F9 | Resolved (§6 motivation is labelled Assessment, the identities PROVED, elementary). |
+
+**F1 check.** I rechecked the new display line by line:
+* For `i<N`, `q_i≤√pH^{E_i/4}` and `v_i>H^{E_i}` give `q_i/v_i≤√pH^{−3E_i/4}`.
+* Backwards induction gives `w_j≤√pH^{−E_j/2}`. The base `j=N` holds because `w_N≍p^{.4}` and `H^{E_N}=p^{o(1)}`. The
+  step is `w_j≤(√pH^{−3E_j/4}+√pH^{−DE_j/2})/4≤√pH^{−E_j/2}`.
+* With unscaled `v_i≤H^{2CE_i}` and `λ_i≤H^{42C}`, this gives
+  `λ_iv_iw_{i+1}≤√pH^{42C+2CE_i−DE_i/2}`.
+* This is `<√pH^{−(2C+1)E_i}` because `DE_i/2>(4C+1)E_i+42C`. That holds since `D=10^6(C+2)^4` and `E_i≥10^5C`.
+* Then `≤q_i/v_i<4w_i`.
+* The case `i=N−1` is covered by the same induction. The added remark about extra room from `w_N≍p^{.4}` is correct.
+
+The site conditions now follow as asserted.
+
+The new Review line in §0 cites this report at `d14773e86` correctly. No new claims were introduced. I found no new
+issues.
