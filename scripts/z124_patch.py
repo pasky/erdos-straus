@@ -107,14 +107,22 @@ def locked(p, X, Y):
     assert list(turns(p, F))[-1] == (4, 480)
     assert mat(p, (4, 37, 26), (481, 2, 74)) == (p, 0, 0, 1)
     print('7681: no row on either mate; 21 signed pair tests; folds:', folds)
-    # Existing shortest-pair engine at just one prescribed cell.
+    # Replay the four prescribed cells of the mate calibration (Opus B F1/F3).
     cells, out, inc, _ = graph(p)
-    i = cells.index((-155, 52, 52, -67))
     d = costs(out)
-    n, states = top(i, d)
-    pairs = {(runs(f), runs(g)) for group in allpairs(states, d, inc).values() for f, g in group}
-    assert n == 3 and pairs == {(X, Y)}
-    print('7681: unique shortest half', pairs)
+    for a, z, c, size in ((155, 52, 67, 1), (67, 52, 155, 2),
+                          (59, 44, 163, 10), (163, 44, 59, 10)):
+        i = cells.index((-a, z, z, -c))
+        n, states = top(i, d)
+        pairs = {(runs(f), runs(g)) for group in allpairs(states, d, inc).values() for f, g in group}
+        assert n == 3 and len(pairs) == size
+        if a == 155:
+            assert pairs == {(X, Y)}
+        if a == 67:
+            assert pairs == {((31, 42), (62, 6, 1, 1, 1)), ((484, 3, 1, 1), (4, 8, 2, 1))}
+        if a == 59:
+            assert ((17, 39, 2, 5), (113, 183, 1)) in pairs
+        print('7681:', (a, z, c), 'shortest halves:', size)
 
 
 def main():
@@ -128,12 +136,17 @@ def main():
     assert mat(p, (872,), (1, 7, 1)) == (-59, 52, -34, -27)
     fixed_control(p, (873, 1, 1, 1), (1, 7, 1, 3), (31, 24, 127))
     assert (55, 48, 103) not in row_support(p) and (31, 24, 127) in row_support(p)
+    assert mat(p, (1, 290, 29), (841, 10, 29)) == (p, 0, 0, 1)
     p = 7681
     X, Y = (488, 2, 1), (4, 4, 3, 1, 1)
     fixed_control(p, X, Y, (155, 52, 67))
     fixed_control(p, (31, 42), (62, 6, 1, 1, 1), (67, 52, 155))
     assert mat(p, (31, 9), (62,)) == (-7, 2, 62, -1115)
     assert mat(p, (31, 9, 1922), (62, 279, 1)) == (p, 0, 0, 1)
+    fixed_control(p, (484, 3, 1, 1), (4, 8, 2, 1), (67, 52, 155))
+    fixed_control(p, (17, 39, 2, 5), (113, 183, 1), (59, 44, 163))
+    assert mat(p, (17,), (113, 6)) == (-3, -226, -2, -2711)
+    assert mat(p, (17, 678, 1), (113, 6, 1921)) == (p, 0, 0, 1)
     locked(p, X, Y)
     print('PATCH: OK')
 
