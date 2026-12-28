@@ -8,9 +8,11 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MIN
 
 Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §§5–6 require actual complementary donors and proper matches, not global minimality. §5 does not treat B gaps (§6 is separate) or recover THREE §9's `r≥8n+1` dependence. Neither theorem covers a touch at a switch, a multi-run gap or strict overlap rather than touch. No ES or eventual ES claim.
 
-Review: cross-model [Opus §§0–5](../../data/z123/xreview/REVIEW_CORRIDOR_OPUS.md) (`a1e9f6650`, verdict on `b5e0be5dd` superseding `545fa55ee`): ACCEPT-WITH-FIXES, required items 1–7 addressed. Hand review line by line, independent bounded §3 interval checks, §5 displayed-orientation symbolic algebra, random slope checks and a small signed-target search (no feasible split found; budget test not exercised). No re-audit of upstream inputs, prime realization or tape-exchanged §5 computations. §6 at `6fe41a868` and later changes not covered; separate §6 review pending.
+Review: cross-model [Opus §§0–5](../../data/z123/xreview/REVIEW_CORRIDOR_OPUS.md) (`a1e9f6650`, verdict on `b5e0be5dd` superseding `545fa55ee`): ACCEPT-WITH-FIXES, required items 1–7 addressed. Hand review line by line, independent bounded §3 interval checks, §5 displayed-orientation symbolic algebra, random slope checks and a small signed-target search (no feasible split found; budget test not exercised). No re-audit of upstream inputs, prime realization or tape-exchanged §5 computations. This first review excludes §6; fixes at `0b659f265`.
 
-Triage: NULL (§§1–4); BARRIER-SCOPED (§5, merge with THREE §9 touch in FRONTIER §6; §6 provisional pending review)
+§6 review: cross-model [Opus C](../../data/z123/xreview/REVIEW_CORRIDOR_OPUSC.md) (`81a78a92e`, only `b5e0be5dd..6fe41a868`: §6, its §0 edits and §5 end mark): ACCEPT-WITH-FIXES, F1–5 addressed. Line-by-line §6 review, symbolic and Gröbner checks, bounded signed-target and center enumeration, numerical slope sampling. The earlier sections (including (5) and the switch bounds) were interfaces only, with a random rotation check; no audit of upstream inputs or actual paths and donors realizing the hypotheses. Neither audit covers subsequent edits.
+
+Triage: NULL (§§1–4); BARRIER-SCOPED (§§5–6, merge with THREE §§9–11 touch in FRONTIER §6)
 
 STATUS delta: none
 
@@ -190,11 +192,11 @@ But (8) gives at most `2δ≤4/7`, even before retaining the following savings i
 
 **Theorem.** Under §5's proper-match and complementary-cost hypotheses, if f touches inside B and g leaves a pure B gap of length `m≥2`, then `r≠3`. In particular at the hypothetical global odd minimum three, an inside touch cannot leave a multi-letter pure gap of the **same letter**. This says nothing about a touch at a switch, a one-letter gap, or mismatched letters.
 
-As before, the signed target F,G merges on f (now A) and has a surviving `B^(−m)` on g. Rotate **both** charts by `L=[[0,−1],[1,0]]` just at the center, so (5) and its four switch bounds still apply. The actual tape names below are those before rotation. In these charts choose the sign so `c>0`. Then
+By the §2 switch rule both g boundaries are switches, so on P the gap is a **full** B-run flanked by A's. As before, the signed target F,G merges on f (now A) and has a surviving `B^(−m)` on g. Rotate **both** charts by `L=[[0,−1],[1,0]]` just at the center. This exchanges the letters and gives (5) with `J=2l−1+e`, `J′=2j−1+e′`. Read the four switch bounds in the **unrotated** charts, where the initial test points are negative: §5.1's last-B magnitudes become the reciprocals in the rotated charts, so the bounds transfer. The actual tape names below are those before rotation. In these charts choose the sign so `c>0`. Then
 
     |u|<b,     |v|<c,     c>(2l−1)(b−u)−v,     c>(2j−1)(b+u)+v.       (9)
 
-Indeed in addition to the incoming and outgoing P points we have the forward endpoint of C and backward starting point of D in the center charts. The first is at `x<−1` on f (the retained C tail starts in the rotated letter B), with image y negative of magnitude less than `1/(2l)`: the g reading **from** the center begins with l inverse rotated A's followed by a positive rotated B. The second has `x>1` and `0<y<1/(2j)` by reversal. Thus the four points in increasing order are the C point, P incoming, P outgoing, D point. Their images decrease on the two pairs with a pole necessarily between the two P points (a determinant-negative Möbius map decreases away from its pole). This gives `c≠0, |v|<c` and the numerator `ux+b` is positive at both outside points, giving `|u|<b`. Now (5) gives `bJ−v,bJ′+v>0`; substituting `I,I′>1` there proves (9).
+Indeed in addition to the incoming and outgoing P points we have the forward endpoint of C and backward starting point of D in the center charts. The first is at `x<−1` on f (the retained C tail starts in the rotated letter B), with image y negative of magnitude less than `1/(2l)`: the g reading **from** the center begins with l inverse rotated A's followed by a positive rotated B. The second has `x>1` and `0<y<1/(2j)` by reversal. Thus the four points in increasing order are the C point, P incoming, P outgoing, D point. M reverses the cyclic order. From the negative incoming image `−1/J` to the positive outgoing image `1/J′` the decreasing arc passes through infinity, so `M⁻¹(∞)∈(−1/I,1/I′)`. Thus `c≠0` and the pole `v/c` lies strictly between −1 and 1. Hence `|v|<c` and the numerator `ux+b` is positive at both outside points, giving `|u|<b`. Now (5) gives `bJ−v,bJ′+v>0`; substituting `I,I′>1` there proves (9).
 
 ### 6.1. A pure prefix on both signed tapes is impossible
 
@@ -203,7 +205,7 @@ By LOAN §3 the tape lengths in runs are 3 and 5 in some order. Orient by revers
     −A^j L⁻¹ (A^S)⁻¹ H A^i L,
     u=2S,   b=p−4iS,   c=1+2ju,   v=2i−2jb.
 
-The sum of (9) gives `m(b−u)<b+1`, and the first lower bound gives `2i>(2m−1)(b−u)−1`. Thus `b≤4S` by `m≥2`, and with `E=4xS−p≥4S−b` (strict positivity since `p` odd),
+The sum of (9) gives `m(b−u)<b+1`, and the first lower bound gives `2i>(2m−1)(b−u)−1`. Thus `b≤4S` by `m≥2`, and `E=4xS−p≥4S−b≥0`. E is odd, hence `E≥1`. We obtain
 
     2(x+mE)+b > (4m+2)S+1.                                         (10)
 
@@ -221,13 +223,17 @@ At any end where G starts `A^S B^(−m)` and F through the join is `A^x B^t A^i`
 
     u=2(tE−S),  b=E−2iu,   c=q+2ju,   v=2(iq−x−jb).                 (11)
 
-The sign here will be verified in each use. First suppose G has five runs as in §6.1. The F join must be in the last run by §6.1. With `q′=4hZ−1` we have `u=−a`, `a=2(yq′−Z)>0`, `q=q′+2ma`, by the two displayed identities just after (10). Thus `c=q′+2la>0`, verifying the sign, and `q′≤3a/4`. Summing the two inequalities in (9) gives `(m−1)b<q′+ma`. But the second alone, with (11), gives
+The sign here will be verified in each use. First suppose G has five runs as in §6.1. The F join must be in the last run by §6.1. With `q′=4hZ−1` we have `u=−a`, `a=2(yq′−Z)>0`, `q=q′+2ma`, by the two displayed identities just after (10). Thus `c=q′+2la>0`, verifying the sign. Since `Z≤(q′+1)/4` and `y≥1`, `a≥(3q′−1)/2`, hence `q′≤3a/4` as `q′≥3`. Also `yq′−Z≥3Z−1≥2`, so `a≥4`. Summing the two inequalities in (9) gives `(m−1)b<q′+ma`. But the second alone, with (11), gives
 
     2x+b>(2i−1)q+a≥q′+(2m+1)a.
 
 Using `2x≤(q+1)/2`, this requires `b>q′/2+(m+1)a−1/2`, which exceeds `(q′+ma)/(m−1)` already for `m=2` (use `q′≤3a/4` and `a≥4`) and still more for larger m. This excludes the five-run G case.
 
-In the three-run G case, the F join must lie in the middle A-run by §6.1 at both ends. Consequently (11) applies at both ends with a common sign: under reversal `u,v` are negated, `b,c` unchanged (conjugation by the rotation commutes projectively with reflection; the same signed formula follows since the two occurrences of L contribute cancelling signs). Equivalently obtain the reversed matrix by computing the center using the inverse of the unused suffix instead of the prefix in its relative matrix. The sign of (11) is therefore correct since `c−2ju=q>0` and `c+2lu=q′>0` for the reversed-end q′. Also `u≠0`: `tE=S` would give `p=qE`, impossible by `q≡3 mod 4`. Hence `b≥3` by (9) and `|u|≥2`.
+Thus at **any r**, G has three runs and the F join lies in the middle A-run by §6.1 at both ends. Write `F=A^x B^t A^k B^z A^w`, `G=A^S B^(−m) A^Z`. Apply (11) at the reversed data `(w,z,k−i,Z,l)` in place of `(x,t,i,S,j)`, denoting the results by primes. Direct multiplication gives
+
+    L⁻¹ B^(−l) A^Z H (A^(k−i) B^z A^w)⁻¹ L = [[−u′,b′],[c′,v′]].
+
+The left side uses the unused suffix and equals the front product in (11) by `HF=+GH`, with the exact sign (also `F₁₁=G₂₂>0`). Hence `u′=−u, v′=−v, b′=b, c′=c`. In particular `q=c−2ju`, `q′=4zw−1=c+2lu`, so `(l+j)c=lq+jq′>0`, verifying the sign in (11). Also `u≠0`: `tE=S` would give `p=qE`, impossible by `q≡3 mod 4`. Hence `b≥3` by (9) and `|u|≥2`.
 
 Use the notation `U,V,R` of §5.3. As `x≤(q+1)/4`, (11) gives
 
