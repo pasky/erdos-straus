@@ -62,7 +62,7 @@ the Opus CURL review appendix (`data/z123/xreview/REVIEW_CURL_OPUS.md`). Minimum
 | 2081 | 47,43,1,15 | yes | 2 / 1.26 | 3 / 1.62 | plus ✓ |
 
 The lower bound is never violated. The branch ordering agrees in all five cases, and the excess over the leading term
-is 0.4–3.4, which is consistent with the `O(1)` and connector terms. Resources: one process, under 600 MB, under 40 s
+is 0.4–3.4, which is consistent with the `O(1)` and connector terms. Resources: one process under `ulimit -v 3000000` (peak not measured), under 40 s
 per prime.
 
 ## 3. Debate and stress points
