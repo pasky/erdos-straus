@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: Both least-lift restart rules below can close at four negative primes without any payment, but the static inventory forces fresh primes. At **each** large hard prime it can supply ≫p^.70/log p different negative prime restarts, none of which can reach any terminal by any path of cost ≤p^.09 in §4; a single reset of cost p^(.70+o(1)) from each would suffice if there is any terminal anywhere.
-Label: PROVED (elementary in §§1–3 except the finite checks; §§4–5 also Elsholtz–Tao Prop. 1.7, divisor bound, Burgess, and for the prime supply Dirichlet GRH as reported in `notes/z84/LIT_SCOUT.md` §2, Lean-checked, unrefereed). CERTIFIED (two finite instances and Schinzel input checks in §2, one Python engine, no independent replay); CONDITIONAL (infinitude in §2 on Schinzel H, near-sharp lower cost in §5 on the Hu bound as there).
-Scope: Separate traps, not a simultaneous trap for the union. §4 allows all three inventories and arbitrary lifts; it bounds which **starts** can pay cheaply, not the existence of some paying start. No claim of ES or eventual ES.
-Review: none
+Result: Both least-lift rules can close at four negative primes without payment; releasing the static inventory supplies `≫p^.70/log p` private negative prime restarts R at each large hard prime (rel. Lean-checked Dirichlet GRH), via long lifts `d≍p^.96` whose entry step alone costs `≫p^1.26` in (2).
+Label: PROVED (elementary §§1–4 except finite checks and the §4 divisor bound; §5 rel. Lean-checked Dirichlet GRH as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed, Ankeny/Bach, Burgess, Elsholtz–Tao Prop. 1.7 and the divisor bound; the deduction here is not formalized). CERTIFIED (§2 traps and Schinzel input checks, author Python and Opus SymPy engines); EVIDENCE (§2 static restarts on the two examples); CONDITIONAL (§2 infinitude on Schinzel H; §5 near-sharp cost on the Hu bound).
+Scope: Separate traps, not a trap for the union or with static restarts. §4 allows all three inventories and arbitrary lifts through `p³`. By counting alone, (3) gives `D(R)>p^.09` for all but `p^(.69+o(1))` markers of **any** family; (1) supplies reachability and privacy, not this cost bound. No claim of ES or eventual ES.
+Review: Cross-model [Opus](../../data/z122/xreview/REVIEW_SHEETS_OPUS.md) at `9a9a46c66` on `7dd74e0dc`, ACCEPT-WITH-FIXES (F1–4 and F6 addressed). §§1–5 checked line by line, independent trap search and Schinzel certificate rebuild using the author's tail proposals, static stress in Appendix C. External inputs, GRH status, Hu and CARRY not re-audited; no check of prime specializations beyond the finite instances.
 Triage: METHOD-CX / BARRIER-SCOPED
 STATUS delta: none
 
@@ -64,6 +64,8 @@ Use `4gac=pl+1`. The four markers are primes of sign minus (`χ(k)=+1` in both e
 
 The script verifies the two tables by substitution and trial division, and the full signed divisor tests at respectively 10 and 9 labels, including those larger than p. It does not extrapolate a numerical census.
 
+**Allowing static restarts (EVIDENCE, [Opus Appendix C](../../data/z122/xreview/REVIEW_SHEETS_OPUS.md)).** Adding negative prime factors of `S_f` at each X- or Y-launch f, without changing the least-lift rules, breaks both finite traps. For g=2, `19|S_303` gives least X-label 207, with opposite divisors `13,53081181383` of `pX_207`; for g=1, `151|S_36384355` gives least X-label 251, with `3,6534899799365` opposite in `pX_251`. These exits concern only the two displayed primes, not the Schinzel families below.
+
 **Infinitude (CONDITIONAL on Schinzel H for integer polynomials).** For each row let p vary as `p₀+Mt`, with `p₀` the displayed input, all of `g,q,k,h,j,d_b,d_c` fixed, and `M` as in the replay. Here are the details of the small polynomial certificate. At each tested label f and side `N=X_f,S_f,Y_f`, leave the constants unchanged, use `gac` for `Y_l`, and otherwise write
 
     N(p)=A R(p),   A=N(p₀)/R(p₀)
@@ -78,7 +80,7 @@ Require p, a,b,c and all variable tails prime. After deduplication these are 25 
 
 At a moving label f each possible divisor is a fixed divisor of A times a subproduct of the variable factors, including p when applicable. For `Y_l` use the constant g and factors a,c. If f divides the sum of two such polynomials infinitely often it divides that sum over the rationals: divide by the linear polynomial f and clear denominators, leaving a fixed integer remainder. At the rational root of f the script checks that no two such values add to zero. This last finite test is essential: a miss at a single integer by itself does **not** preclude a rational identity. Thus all sufficiently large prime specializations give the asserted traps.
 
-## 3. A third inventory forces a genuine escape (PROVED)
+## 3. A third inventory forces fresh negative markers (PROVED)
 
 Return to **any** hard p. Take `h=3s` at the first g=2 inverse launch from q, and `b=Y_h/(2q)`. Thus `15≤h<24q`, `χ(b)=−1`. For any positive integer `d≡q mod 3` with `L=8bd−p>0`, this is another launch at a label `15 mod 24` (omit multiples of p). It can use **any** negative prime factor of b. Now release S as a source of further markers:
 
@@ -121,6 +123,8 @@ There are two consecutive choices in the progression of step `3T`, since both ne
 
 For each chosen L draw arrows from its R to the other selected primes dividing `X_L S_L Y_L`. This product is `O(p^6.88)`, hence the outdegree is at most 10 for large p. Every induced subgraph has average undirected degree at most 20, so greedy deletion gives an independent subset of at least a 21st of the candidates, which also makes the labels distinct. The disjointness is **within this chosen list**, not a denial that a prime can divide a different label at distance divisible by that prime. By (3) and its divisor version, at most `p^(.69+o(1))` markers in total can have `D≤p^.09`, using `f(p)≪p^{3/5+o(1)}`. Discard these. A direct payment at L would have cost one from R, a contradiction. ∎
 
-**Sharp scale (CONDITIONAL).** Under `f(p)≪_ε p^ε` for every ε (in particular, conditional on rational truncated Vojta and Hu's deduction as in [HU](../z108/HU.md) §4), one may require `D(R)>p^(.70−ε)` for each fixed ε>0 instead. Thus if p has ES the one-step upper cost is sharp up to subpower factors on these starts. Neither assumption is needed in the preceding lower bound. In particular for prime restarts, if every departure label is at most a constant times its next marker, even a successful path needs `≫log p/log log p` steps from the selected R. This is not a bound for all paths from q: the static step into R was deliberately a long lift, already expensive in (2).
+**Entry and subsequent steps (PROVED rel. §5 inputs).** The displayed lifts are expensive even before starting at R. Indeed `q≪log²p` by Ankeny/Bach under Dirichlet GRH, so `b=(ph+1)/(8q)≫p/log²p` and `L≫p^1.96/log²p`. In either convention `W≫log²p` (for the divisor version use a power of two in A). Thus the step from a negative prime of b through L to R costs `W(1+L/R)≫p^1.26`. This is not a lower bound for all paths from q. From the selected R, for prime restarts with each departure label at most a constant times its next marker, a successful path needs `≫log p/log log p` steps already by `D(R)>p^.09`, since each factor in (2) is `O(log²p)`.
+
+**Sharp scale (CONDITIONAL).** Under `f(p)≪_ε p^ε` for every ε (in particular, conditional on rational truncated Vojta and Hu's deduction as in [HU](../z108/HU.md) §4), one may require `D(R)>p^(.70−ε)` for each fixed ε>0 instead. Thus if p has ES the one-step upper cost is sharp up to subpower factors on these starts. Neither assumption is needed in the preceding lower bound.
 
 **Gap and bridge (Assessment).** The forced new primes in (1) have a common arithmetic constraint invisible in a bare orbit size: at `R|S_L`, `p(hd−q)≡−(q+d) mod R`. One can request a particular next prime by CRT, but that does not make it the T in §4. A different approach could look specifically for the high-cost *many-to-one* reset: select the same T at many large L, test the full next inventories at T, and vary their lifts rather than making more private starts. The reverse bound says exactly where loss must be paid in such a search. Nothing forces a terminal among those inventories.
