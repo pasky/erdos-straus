@@ -2,13 +2,15 @@
 
 ## §0
 
-Result: For the fixed-band flow of [UNWIND](../z120/UNWIND.md) §§2–3, even with fixed phase holes, the cut imbalance and volume bounds need only the count of **non-sandwiched** compact cells, with no error term for sandwiched cells.
+Result: For the fixed-band flow of [UNWIND](../z120/UNWIND.md) §§2–3, even with fixed phase holes, the only cell count in (3)–(4) is `N(X)=N_{J,θ}(X)` of **non-sandwiched** compact cells; compared with UNWIND (4), the imbalance bound (3) also includes `H·P_H` from the retained cut mass.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,8,11 and UNWIND §§2–3 (geometric flow and compact-edge loss), with the fixed-band hypotheses in §1.
 
 Scope: All cuts at sufficiently large primes `p≡1 (4)`, on the actual signed dual graph. Not a bound on the non-sandwiched population, odd winding, Type II or ES on its own. No deletion of same-sign cusp passages in this lemma.
 
-Review: none. Independent overlapping argument by RAMIFY, especially the simpler rule for deleting compact portions in §3 and the choice of cusp in §4; coordinated before pinning this proof.
+Review: cross-model [Opus](../../data/z123/xreview/REVIEW_STRIP_OPUS.md) (`35e76ab8d` reviewing `82ff013d9`), ACCEPT-WITH-FIXES, F1–F5 addressed here. §§1–5 checked line by line, including (2)–(4); independent floating-point spot checks of chart conjugations, opening-cusp cases and axis formulas. No actual prime-overlay replay, re-audit of EISEN or UNWIND, or review of a bound on `N(X)`.
+
+Attribution: in-wave collaboration with **RAMIFY** (private internal communication, not in the RAMIFY note), particularly the simpler deletion rule in §3 and the opening-cusp choice in §4.
 
 Triage: NULL as a separate lemma; for use in the pressure argument.
 
@@ -29,7 +31,7 @@ Write `U=B_f+B_g` for UNWIND §2's continuous potential and `F(u)=1/(1+exp(−u)
 
 Recall the following **path decomposition**, from UNWIND §§2–3. Fix a sufficiently large constant D in terms of R. At a high point of the band with both heights >1 and product >D, the two heights are >10 and cusp signs opposite. In primitive coordinates at the two cusps the determinant-one relative transformation has absolute lower-left entry h; after real translations it is `z↦−1/(h²z)`. For `h≤1/(2√D)` use the whole high arc of each level, a single directed path; it runs between two endpoints at height product D. All other level crossings are compact singleton edges, including any with `h>1/(2√D)` (height product ≤4D there). For a fixed `J₀` all singleton crossings and arc endpoints are `J₀`-compact. Regard each whole arc as one compressed edge between its end cells; this preserves divergence at every cell, since intervening traversals cancel there. Empty paths can be omitted. Expanding means putting the actual directed path back with its weight, **not** allowing a shortcut in the distance graph.
 
-A high arc has length `O(1/h)`. For a given cell the possible cusp pairs at its endpoints number at most 16: in each chart the cusp must be a vertex of the corresponding quadrangle. At each end its f abscissa in that cusp chart is a constant plus
+A high arc has length `O(1/h)`. For a general lifted cell the possible cusp pairs at its endpoints number at most 16: in each chart the cusp must be one of the four vertices of the corresponding quadrangle. For sandwiches §2 sharpens this to two. At each end its f abscissa in that cusp chart is a constant plus
 
     ±exp(±u/2) √(1−D h²) / h,                                      (1)
 
@@ -55,7 +57,7 @@ Then, uniformly for large p,
     |out_{w_H}(X)−in_{w_H}(X)| ≪ H (N(X)+P_H),                     (3)
     V_H(X) ≪ N(X)+P_H/H.                                            (4)
 
-In particular `P_H≫Q` whenever Q counts μ across any subset of the K-compact cut edges with `μ≥σ, w≥κ μ` for fixed `σ,κ>0`. No assumption that the cut has a small side is needed. Constants may depend on all fixed choices; no count of labels with one or several near-alignments occurs.
+In particular let Q count μ across any subset of K-compact cut edges with `μ≥σ, w≥κ μ`. If `C H≤κσ/2` for the loss constant C in (2), then `w_H≥κμ/2` there and `P_H≥κ Q/2`. The intended application uses **fixed** `σ,κ>0` at each stage, so `H=o(1)` suffices and `P_H≫Q`. For varying thresholds one can instead impose `H=o(κσ)` with all geometric parameters fixed. No assumption that the cut has a small side is needed. Constants may depend on all fixed choices; no count of labels with one or several near-alignments occurs.
 
 ## 2. Local geometry and endpoints
 
@@ -65,9 +67,9 @@ On the J-compact portion of a sandwich, including its boundary, both real parts 
 
 1. The defining pair is unique for small θ. The only possible J-compact sides of the cell are on these two axes. Crossing either of them at a J-compact interior point leads to a **non-sandwich** J-compact cell. Indeed a sandwich on the other side would have to use the very same two axes by separation at that point, yet just one of the two real-part signs changed.
 2. All compact singleton incidences of this cell point **in**, or all point **out**. In the case `Re z_f>0, Re z_g<0`, the f arrow points upwards and the g arrow downwards, giving two incoming sides. The reversed signs give outgoing sides.
-3. An arc endpoint here has both compact heights >10, so each relevant cusp is at an end of its respective axis. To see this, in a primitive chart of the endpoint cusp an `O_J(t)`-near slit must be vertical: nonvertical Farey slits have height ≤1/2. The two cusps correspond to the **same** ends of the axes (both ∞ or both 0), because their signs are opposite, with g orientation reversed. Thus `h=|c|` or `|b|`, respectively. In either chart with that cusp vertical the real part at the endpoint is `O_J(t)` from the matched side, by compactness, including after inversion at 0. Formula (1) now bounds each endpoint mass by `O_J(ht)`. The deleted `h<H` endpoint mass per sandwich is `O_J(Ht)` and the total **length times mass** of retained arcs starting there is `O_J(t)`.
+3. An arc endpoint here has both compact heights >10, so each relevant cusp is at an end of its respective axis. To see this, in a primitive chart of the endpoint cusp an `O_J(t)`-near slit must be vertical: nonvertical Farey slits have height ≤1/2. The two cusps correspond to the **same** ends of the axes (both ∞ or both 0), because their signs are opposite, with g orientation reversed. This leaves at most two ordered cusp pairs for the sandwich, with `h=|c|` or `|b|`, respectively. In either chart with that cusp vertical the real part at the endpoint is `O_J(t)` from the matched side, by compactness, including after inversion at 0. Formula (1) now bounds each endpoint mass by `O_J(ht)`. The deleted `h<H` endpoint mass per sandwich is `O_J(Ht)` and the total **length times mass** of retained arcs starting there is `O_J(t)`.
 
-These facts do not require a unique nearly aligned pair in a ball around the tile: only the pair sandwiching the cell is unique. In §4 we first use the bounds for `J₀` to choose J, then choose θ small enough for all assertions at J. For `J₀`-compact cells the sandwich definition itself does not change on enlarging J.
+These facts do not require a unique nearly aligned pair in a ball around the tile: only the pair sandwiching the cell is unique. With K fixed, the parameter order is `R → D → J₀ → Y₀ → η → J → θ → H`, using the geometry in §4. The phase holes can be fixed after J but before θ. For `J₀`-compact cells the sandwich definition itself does not change on enlarging J.
 
 ## 3. Delete tiny cells in the compressed measure
 
@@ -77,9 +79,9 @@ In the original compressed circulation the compact singleton incidences at a tin
 
 ## 4. A medium cell pays on a side even with phase holes
 
-We prove that every medium cell C has a J-compact edge to a non-sandwich of retained mass `≫t`. Use any one of its active retained arc endpoints. Simultaneously exchange the two ends of both axes by `z↦1/conj z` if necessary to put this cusp pair at ∞, and reflect both charts in the imaginary axis if necessary so the cell is on the right in f and the left in g. These changes just permute `a,d` and `b,c` or negate both off-diagonals. The first change swaps the vertex roles, so near the chosen cusps **up to simultaneous sign** the potential is `log(Y_f/Y_g)`. Write `I′=I` or `−I` for the active phases in that convention.
+We prove that every medium cell C has a J-compact edge to a non-sandwich of retained mass `≫t`. Use any one of its active retained arc endpoints. Simultaneously exchange the two ends of both axes by `z↦1/conj z` if necessary to put this cusp pair at ∞, and reflect both charts in the imaginary axis if necessary so the cell is on the right in f and the left in g. These changes just permute `a,d` and `b,c` or negate both off-diagonals. Wherever both cusp heights exceed one and the signs are opposite, `U=±log(Y_f/Y_g)` by definition, independently of these changes. Exchanging the ends swaps which signs occur at ∞.
 
-At the chosen endpoint write `z_f=x+iy`; `x=O(t)`, `y≍1` with constants depending on `J₀`, and
+At the chosen endpoint write `z_f=x+iy`; `x=O_{J₀}(t)` and `y=√D exp(±u/2)≍_R√D` at phase `u∈I`, so `y≍1` with constants depending on R,D. We have
 
     y² / |c z_f + d|² = D,          |c|≥H.
 
@@ -90,7 +92,7 @@ The numerator of the g real part is `(a x+b)(c x+d)+ac y²`, strictly increasing
 We can choose an **opening cusp** with `c=−h<0, h≍t, h≥H`, after perhaps once more exchanging the two ends of the axes. Indeed:
 
 * If `c>0`, then `−b/c>a y²/d=D(1+O(t²))>1` by (5), `x=O(t)` and `ad=1+bc`. Exchange ends, making the new c equal to the old b.
-* If `c<0` and `b≥0`, (5) gives `b≪|c|`, so the present end works. If both are negative, choose the larger magnitude, exchanging ends if needed.
+* If `c<0` and `b≥0`, (5) gives `b/|c|<a y²/d=D(1+O(t²))`, so the present end works. If both are negative, choose the larger magnitude, exchanging ends if needed.
 
 Keep the new notation `a,b,c,d` and let `U′=±U` be signed to equal `log(Y_f/Y_g)` at the **opening** end; take `I′` with this sign. Put `U*=2 log d`. The original retained endpoint has signed phase
 
@@ -98,7 +100,7 @@ Keep the new notation `a,b,c,d` and let `U′=±U` be signed to equal `log(Y_f/Y
 
 Without the last exchange this follows from `log|c z_f+d|²`, `x=O(t)` and bounded y. With the exchange it follows by negating the phase and using `−2 log a = 2 log d + O(t²)` in the new coordinates. We do **not** require the opening end to be the original arc end.
 
-Choose a sufficiently large fixed `Y₀` and small fixed `η>0`. On each vertical axis at own heights
+In the opening coordinates `|b|≤D(1+O(t²))h`. Also `a,d≍_R1` once θ is sufficiently small: before the last exchange, `|c z_f+d|²=exp(±u)=d²+O(t²)` at the endpoint, and `ad=1+bc`; the exchange just swaps the diagonals. The error constants here may depend on D and `J₀`. Thus we can take `Y₀=C_R√D` for a sufficiently large fixed `C_R`, then choose small fixed `η>0`. On each vertical axis at own heights
 
     Y₀ ≤ Y ≤ η/√h,
 
@@ -128,4 +130,6 @@ For any cut side X, use §4 on medium cells in X. The opposite endpoint of each 
 
 Sum the divergence bounds of §3 over X to obtain (3). For (4), compact singleton volume from non-sandwiches costs `O(N(X))`. Remaining singleton tails are medium and their edges go to non-sandwiches, so cost `O(N(X)+P_H)` by the same adjacent-or-cut split, without needing a bound on the number of medium cells. Retained high paths starting in X cost `O(N(X)+P_H)` in total expanded volume, by (1), §2 and (7). Paths starting outside X that contribute any tail in X cross the cut, with total such path mass at most `P_H`; their lengths are `O(1/H)`. This proves (4).
 
-In particular one can pay medium cells from **this stage's** retained cut, not from comparisons at progressively smaller phase or weight thresholds. What is still needed for a winding bound is control of `N(X)` (or the occupied part of that count) for a suitable side of every relevant cut, including near rational alignments. This lemma by itself does not supply that control.
+In particular one can pay medium cells from **this stage's** retained cut, not from comparisons at progressively smaller phase or weight thresholds. What is still needed for a winding bound is control of `N(X)` (or the occupied part of that count) for a suitable side of every relevant cut, including near rational alignments. The regular comparison and rational-neighborhood treatment in [FREEFORM](FREEFORM.md) §§6 ff. are separate ingredients, not conclusions of this lemma.
+
+This is not a direct substitution into UNWIND (2). To use its ordinary count to bound `N(X)` one would have to match the compact cutoffs and show that its narrow cells are sandwiches here, choosing σ sufficiently small compared with θ. Moreover UNWIND §1.3 counts cells at the exceptional labels of §1.2 as ordinary; using that estimate unchanged would retain its `p^{1+ε}σ³` allowance for those labels. STRIP dispenses with a separate count of sandwiches, not with the need to handle those other cells.
