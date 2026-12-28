@@ -167,3 +167,36 @@ run under 60 s.
 * The Screen-paragraph comparisons with SWITCH, SEAM, WINDSEMI and EXIT.
 * `p≡3 (4)` (out of scope).
 * Any search for how the §5 example was found.
+
+## S1. Supplement: author pin 50fba4e3b (supersedes e054a6963)
+
+**Final verdict on 50fba4e3b: ACCEPT.** I rechecked only the delta: `git diff e054a6963..50fba4e3b`, which again
+touches only `notes/z124/OFFAXIS.md`. Triage BARRIER-SCOPED; STATUS delta none.
+
+* **F1 (label): fixed.**
+  * WINDSEMI §§5–6 and EISEN §§5–6 are now scoped to the §2 winding identification only.
+  * ET was added for §4.
+  * §§3–4 are stated to be independent of the winding identification, which is correct.
+* **F2 (composite): fixed.** The 2465, `N=18723`, `h=79` triple `(x,r)=(1,301),(2,109),(9,23)` with `y=79r−x` matches
+  my data. It satisfies (1) with `K=3,n=1`.
+  * Extra composite recheck: in the §4 theorem the Type I trace map **does** collide at composites. At 2465, N=968 and
+    N=288 each get two triples; at 3485, N=648 does. At 4545 and 1105 nothing collides.
+  * So "at a prime" is load-bearing there too, and the new §4 statement is correctly scoped to primes `p≡1 (4)`.
+* **F3 (eigenline step): fixed.** The note now says `p∤2s`, and that `x≡y (p)` ⇒ `p|N−1` gives a single eigenline. ✓
+* **F4 (abelianization): fixed.** The sums `sD=n` and `sC=CDn` give `hD=1`, and also `D²=1`. Both were checked by hand. ✓
+* **F5 (`N≥9K`, `K>1` forward reference): fixed.** The parity argument is rewritten and correct.
+* **F6 (Div): fixed.** (7) is now explicitly a necessary condition only. ✓
+* **F7 (241): fixed.** It is now labelled EVIDENCE with a pointer to this review. This is accurate: the first two-orbit
+  prime in my enumeration is 397.
+* **New §4 theorem (rechecked).** It covers the injective map from unordered ES triples to N, the two type formulas
+  (different rational functions; same SL₂ trace word) and the claim that the two types are exhaustive. "At least one
+  p-multiple" holds because `4XYZ=p(XY+YZ+ZX)`; "three" fails because `4≤3`.
+  * All of this agrees with my p<8000 replay: no Type I collision, no Type II collision, and no Type I/II overlap.
+  * The scope is correct.
+* **Review line.** It accurately describes the scope of this review: I relied on the EISEN/WINDSEMI signed-period
+  identification rather than re-deriving it.
+* **Not addressed: F8 (recommended).** There is no replay script, and the p-independence corollary of §3 above is not
+  added. The label now honestly says "no committed replay script". This is optional and does not block acceptance; I
+  still recommend the corollary for the FRONTIER §6 line.
+
+Not rechecked in S1: the unchanged sections (covered in §§1–2 above) and review B.
