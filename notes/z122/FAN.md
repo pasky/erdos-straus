@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime a signed active fan can have `exp(Ω(log p/log log p))` distinct defects covering all eligible classes on an actual `M|W`, `log M≍√log p`; at relative density one **no** superpolylogarithmically rich fan anywhere pays (2), and **no site** on any full CRT schedule of z121 PIVOT §7's dyadic-band shape (4) pays even with the two cuts and `≤⌊(log log log X)²/20⌋` extra maps of §2.
+Result: (§3) At every sufficiently large hard prime a signed active fan can have `exp(Ω(log p/log log p))` distinct defects covering all eligible classes on an actual `M|W`, `log M≍√log p`; (§4) at relative density one **no** superpolylogarithmically rich fan anywhere pays (2); (§2) at relative density one **no site** on any full CRT schedule of z121 PIVOT §7's dyadic-band shape (4) pays even with both cuts and `≤⌊(log log log X)²/20⌋` extra maps.
 
 Label: PROVED (§§1–2 elementary divisor moments, Chebyshev and Mertens; fixed-AP PNT for density; §3 relative to Burgess's least nonresidue bound, fixed-AP PNT, van der Corput and Erdős–Turán, activation relative to [REM §4](../z121/REM.md); §4 elementary and Mertens). Nonvacuity of the scheduled sources relative to [PIVOT §7](../z121/PIVOT.md), with the dependencies and two sign options there. All asymptotic; no effective range claimed.
 
 Scope: §2 treats all adaptive choices within the particular construction, **not** arbitrary paths obeying its reset. Its extra depth is `o(J)`, so it misses long paths after early departures. Replacing the dyadic prime bands by `[H^E,H^((1+ε)E)]` for fixed `ε>0` defeats the count in (5). §3 has `W≍p^.499`, not congruence control on all of W. §4's arbitrary-t upper bound is for II in (3) and I on an eligible diagonal; its extra-steps version uses a size bound on the initial t. No exclusion of small fans or fresh products, no conclusion that ES fails, no proof of ES at a prescribed prime.
 
-Review: Cross-model Opus [REVIEW_FAN_OPUS](../../data/z122/xreview/REVIEW_FAN_OPUS.md) at `e9354b615`, ACCEPT-WITH-FIXES on `d990c4078` §§1–2 (algebra, adaptive CRT, Hölder, incidence and union bound, small replay; PIVOT supply taken as cited). F1–6 applied. §§3–4 not covered there.
+Review: Cross-model Opus [REVIEW_FAN_OPUS](../../data/z122/xreview/REVIEW_FAN_OPUS.md) at `e9354b615`, ACCEPT-WITH-FIXES on `d990c4078` §§1–2 (algebra, adaptive CRT, Hölder, incidence and union bound, small replay; PIVOT supply taken as cited). F1–6 applied and confirmed. [Supplement S1](../../data/z122/xreview/REVIEW_FAN_OPUS.md) at `dd3a1840c`, ACCEPT-WITH-FIXES on `467da94f4` §§3–4 (line-by-line algebra and estimates, small replays of the fan and both cuts, §4 bridge; activation and standard inputs taken as cited; priority unchecked). G1–5 applied.
 
 Triage: BARRIER-SCOPED
 
@@ -115,7 +115,7 @@ by dyadic Cauchy and fixed divisor moments (the initial `z≤4L³` may be bounde
 **Theorem.** For every sufficiently large prime p in a Mordell hard class, let `L=log p, y=log L`. Given any integer `0≤k≤10^(−5)L/y`, there is a parent with `t=1,v=5` and at least `2^k` eligible branches with pairwise distinct child defects R. The **total** number of divisors of `a=q/v` can be required `≪2^k`, with an absolute constant. Alternatively we can impose the following simultaneous coverage in place of that upper bound:
 
 * For a prime `l∈{11,17}` and `M=l^floor(.001√L/log l)`, we have `M|W`. For **each** residue `R≡1 mod 4` prime to M, modulo `4M`, at least `2^k` distinct child defects are in the class. In particular this targets 1 inside the actual moving modulus. The order `exp(Ω(L/y))` at the top k is maximal up to constants in the log by the divisor bound for this size of q.
-* In both versions `√p≤q≤2√p`, `W≍p^.499`. The parent and all counted children have negative diagonal character, positive exponents, the least activating v at their respective sites, and `p>16 max(error,defect)²` there. Thus they have the activation and opposite-prefix compulsion of [REM §4](../z121/REM.md). All are **strict** drops. No coverage on the complementary modulus or mandated payment is claimed.
+* In both versions `√p≤q≤2√p`, `W≍p^.499`. The parent and all counted children have negative diagonal character, positive exponents, the least activating v at their respective sites, and `p>16 max(error,defect)²` there. Thus they have the activation and opposite-prefix compulsion of [REM §4](../z121/REM.md). All are **strict** drops. This is REM §4's (11) regime, not the short sites of REM §1. No REM (3) floor, coverage on the complementary modulus or mandated payment is claimed.
 
 ### 3.1. Make the choices before W is known
 
@@ -147,7 +147,7 @@ For frequencies `1≤j≤p^.0015` apply Cauchy in n, extending the squared sum t
 
     λ=j r √p |n'−n''|/(M Z⁴),      p^(−.26−o(1)) ≪ λ ≪ p^(−.011).
 
-Here `M=p^o(1)`. The normalized second derivative bound is `≪√λ+1/(Z√λ)≪p^(−.0055)`. Van der Corput differencing to `⌊p^.005⌋` gives for each such pair a normalized inner sum `≪p^(−.0025)`. Thus the original sum divided by `|S|²` has square at most `O((Z/|S|)²(p^(−.01+o(1))+p^(−.0025)))`. Erdős–Turán proves the claim. The interval width dominates the discrepancy and the diagonal fraction `1/|S|`, so a distinct pair exists.
+Here `M=p^o(1)`. The normalized second derivative bound is `≪√λ+1/(Z√λ)≪p^(−.0055)`. Van der Corput differencing to `⌊p^.005⌋` gives for each such pair a normalized inner sum `≪p^(−.0025)`. Thus the original sum divided by `|S|²` has square at most `O((Z/|S|)(p^(−.01+o(1))+p^(−.0025)))`, retaining the outer Cauchy factor `|S|`. Erdős–Turán proves the claim. The interval width dominates the discrepancy and the diagonal fraction `1/|S|`, so a distinct pair exists.
 
 ### 3.3. All the indicated residues at the same parent
 
@@ -180,9 +180,9 @@ In each application the value is bounded by a fixed power of the largest active 
 
 ### 4.3. I: the nested Type II requirement
 
-Write `E+p=4gWC` and use `ED=gp+W`. Then `E(D+g)=W(4g²C+1)`. For a fan we have `(E,W)=1` when `W<p`; more generally this holds unless `p|W`. In the present eligible I test `p|W` is impossible: it would make `p|E`, say `W=pW₁, E=pE₁`, and then `E₁ D=g+W₁` and `E₁+1=4gW₁ C`, contradicting `4gW₁−1>g+W₁` for `g≥4`.
+Write `E+p=4gWC` and use `ED=gp+W`. Then `E(D+g)=W(4g²C+1)`. For a fan we have `(E,W)=1` when `W<p`; more generally this holds unless `p|W`. For **every** I test in (3), `p|W` is impossible, without using eligibility: it would make `p|E`, say `W=pW₁, E=pE₁`, and then `E₁ D=g+W₁` and `E₁+1=4gW₁ C`, contradicting `4gW₁−1>g+W₁` for `g≥4`.
 
-Thus `H=(D+g)/W` is integral and `EH=4g²C+1`. The extra eligibility implies `E=4g e−1, H=4g h−1`. So
+Thus `H=(D+g)/W` is integral and `EH=4g²C+1` in every I test. Only now do we use the extra eligibility: it implies `E=4g e−1, H=4g h−1`. So
 
     C=4e h−(e+h)/g,     D=(4g h−1)W−g,    p=4gCW−E.
 
@@ -200,7 +200,7 @@ Indeed take `Y=X exp(2 L^(θ/3))`, so all reached products are ≤Y. The first d
 
 **Open step.** The wide fan is a bad place to demand the last residue, even after preparing a large actual quotient. The width-only version of §3 with `k=O(log log p)` can have an ordinary divisor budget, but there is no reason for the last congruence there. Neither the freedom to vary t before launching nor the extra sheet in (3) justifies extrapolating from a wide fan.
 
-**Bridge for a different reset.** Retain a modest complementary letter b, not x, and release the eligibility of the I diagonal. On `m b=gp+W`, `0<W<p`, the exact I exit with `E=m,D=b` asks only for
+**Bridge for a different reset (Assessment; elementary algebra).** Suggested next step: retain a modest complementary letter b, not x, and release the eligibility of the I diagonal. On `m b=gp+W`, `0<W<p`, the exact I exit with `E=m,D=b` asks only for
 
     H=(b+g)/W integral,        m H≡1 mod 4g².
 
