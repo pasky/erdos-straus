@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At a cut of a directed path one may fold with rational tilt A/B after redistributing both tapes iff two **squared** gcds absorb A and B. This gives a strict descent on actual shortest approaches to negative cells, including a non-unit tilt at 3361 and a 21841 example not permitting any literal one-turn fold. A whole row of negative fixed cells has identical mixed-ending spectra.
+Result: At a cut of a directed path one may fold with rational tilt A/B after redistributing both tapes iff two **squared** gcds absorb A and B. This gives a strict descent on actual shortest approaches to negative cells, including a non-unit tilt at 3361. A whole row has identical mixed-ending spectra. **R2:** on prescribed shortest approaches of cost three at infinitely many hard primes, the exact least redistribution scalar for a one-turn fold can be arbitrarily large, even a power of p.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8,10, [MINWIND](../z115/MINWIND.md) §5 and [THREE](../z122/THREE.md) §8 for the directed graph and fixed-cell interpretation. Examples by elementary arithmetic (the 3361 minimum additionally relative to the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8,10, [MINWIND](../z115/MINWIND.md) §5 and [THREE](../z122/THREE.md) §8 for the directed graph and fixed-cell interpretation. Examples by elementary arithmetic (the 3361 minimum additionally relative to the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12). R2 §5 additionally rel. Dirichlet; the power clause rel. Linnik.
 
 Scope: A transformation with an explicit input test, **not** a supply of successful cuts at a prescribed prime. No lower bound on ES, Type II or `II₁`. No claim that a tilted midpoint lies in the cutting cell, or that rescaling preserves that cell. Distinct from a backwards loan.
 
 Review: none
 
-Triage: NULL on forcing; method and examples
+Triage: METHOD-CX (§5); NULL on forcing
 
 STATUS delta: none
 
@@ -172,3 +172,69 @@ PY
 ```
 
 **Gap at the pin.** A cheapest approach to any chosen fixed cell is available without II. Applying (2) to strict earlier cuts, even to a whole family related by (8), still needs actual divisibility of the two opposite gcds squared. I cannot force this. When `r_M>3` a successful small truncation need not pay or even beat the unrestricted odd minimum. A cut at the negative fixed cell itself gives back λ=1; moving the cuts, not an arithmetic restatement of its cost, is essential.
+
+## 5. R2: the least redistribution at *any* cut of one shortest approach
+
+Can one hope to pay at a different cut on the same pair while retaining its initial scales, or changing them within a constant factor? This section extends the 21841 example. The comparison includes every choice of (1) on the pair, whether physical or not; one actual open cut attains the optimum.
+
+**Theorem.** For every positive integer `R≡9 mod (840·3071)` there is a reduced progression inside `1 mod 840` such that for every sufficiently large prime p in it there is an explicit negative cell M and a directed approach J of cost `r_M=3` such that:
+
+1. A fold (3) at a cut on J pays winding one at `t=R/8`.
+2. No such fold works at any `0<t<R/8`. In particular no literal one works. Here the prescribed order of the two projections is fixed; exchanging them reciprocates t, so the two-sided distortion `max(t,1/t)` has the same minimum even allowing exchange.
+
+One can take `R/8≥p^δ` for some absolute `δ>0` along a sequence. The theorem concerns **one** shortest approach to a specified center at each prime, not the best approach, the best center, or the absence of other solutions. It does not say the minimum over symmetric odd returns is three; in fact these primes have `II₁` elsewhere by taking `t=R/2` at the exhibited cut. The descent is not a general forcing mechanism for ES.
+
+### 5.1. Construction
+
+Letters A₀,B₀ and the scaling parameter t are as before; the following P is an integer, not a tape. Put
+
+    v=2R,   w=2R²,   q=64R−1,   P=4w−q,
+    z=P−5,       K=6z−P=5(P−6).
+
+In particular `P≥73`, `K>z>4`, `z` even and `K≡3 mod 4`. Take a large integer a and set
+
+    e=aP+8−z/2,       s=ve−w,          p=32s−e=qe−64R²,
+    V=4aw−e=qa−8+z/2,      j=(3V−w+z/2)/K,     U=2jz−V.             (9)
+
+Require `a≡1 mod 840` and j integral. These define a single residue class modulo `T=840(P−6)`: the second condition is
+
+    3(q/5)a ≡ (24+2R²−2z)/5   mod P−6.
+
+The divisions are exact by the progression on R. At `R=9` the relevant numbers are `q=575, P=73, z=68, P−6=67`, so `(840,P−6)=1` throughout. Also `(q,P−6)=1` since `512(P−6)≡−3071 mod q` and `q≡575 mod 3071`, with `gcd(575,3071)=1`. We have `p≡1 mod 840` by (9) at `R≡9, a≡1 mod 840`. Two useful identities are
+
+    p=VP−2wz,     UK=p+z².                                        (10)
+
+They follow by substitution. The progression for p has step `qPT` and is reduced. Primes of q cannot divide `64R²`; primes of P cannot divide `2wz` by `P=8R²−64R+1`, `z=P−5` and `5∤P`. At primes of `P−6` use `p≡−z²`, `z≡1`. Thus Dirichlet applies. Take a sufficiently large that `e>R¹²` and `U>K`, as is possible by (10). For the power claim, further restrict a modulo `2^h T` with h least making `2^h T>4R¹³`; choose the representative in `[R¹³,R¹³+T)` for all sufficiently large R. The progression stays reduced. Positive p requires positive a, hence `a≥R¹³`, enough for both size conditions. Linnik's least prime theorem gives `p≤R^{O(1)}`, proving the claim after reducing δ.
+
+### 5.2. The approach and payment
+
+Take
+
+    F=(8,v,a,3),        G=(s,1,j).
+
+At the cut `(8,v),(s)` the matrix (6) is `[−e,2w;16,−q]`. Its real images of `±1` straddle zero since `e>2w, q>16`. Appending the lengths `a,1` on the respective tapes changes it to `[V,2w;z,P]` by (10). Appending `3,j` gives `[−U,z;z,−K]` by (9)–(10). No claim of overlap is needed for the intermediate algebraic pair immediately after `a,1`; only the indicated cut and final cell are prescribed in the directed realization. The final matrix is negative fixed with `U≡3 mod 4` by the determinant. Its cost is three.
+
+As in §4, winding one at this cell is impossible. In the mixed case we would need `2z|K+1`, hence `2z|P−1=z+4`. B₀,B₀ is excluded by `U>K`. In A₀,A₀ the only possibilities are `(u,i,h),(b)` and `(u),(b,i,h)` with all lengths positive. In the first case `K=4ui−1, z=2u−2hK`; in the second `K=4bi−1, z=−2b+2hK`. Both contradict `0<z<K`. This proves `r_M=3` independently of the fold.
+
+At the earlier open cut `λ=4/R²` in lowest terms, the two gcds are 8 and `v=2R`. The second literal test fails, but both squared tests pass. Formula (3) at `t=R/8` gives
+
+    (R,16,e−R),     (16(e−R),1,16R).
+
+These are the Type II data `D₀=16`, outer parameters `R, e−R`, `d=1`. For the assertion about `II₁`, `t=R/2` makes the two tapes reverse. These explicit solutions alone would just be progressions; the content is the optimum over cut positions.
+
+### 5.3. No smaller scalar
+
+Suppose a fold to winding one exists for `t<R/8`. Its two three-run tapes must satisfy [EISEN](../z114/EISEN.md) (7). In particular, if the full first two powers of one output are `L,N`, the opposite middle power `m` satisfies
+
+    m|L N,     4LN−1 | p m + L.                                   (11)
+
+Use the following exhaustive cases; an input second power that merges at the fold need **not** give a complete second power of the output.
+
+* If the first two powers of the first output are `L=8t, N=v/t`, then `m|16R` and `L<R`. By `p≡−R mod q`, (11) gives `m≡64L mod q`. Since `0<m≤16R<q` and `0<64L<q`, equality holds. But `64∤16R`.
+* If the second output starts with `s/t,t`, then t is a positive integer and `m|s`. Put `Q₁=4s−1`. Since `vp=qs−w`, `4v p≡−P mod Q₁`; multiplying (11) by `4v t` yields `P t m−v=k Q₁`. Here `1≤k<P t` by `P>v` and `m≤s`, while `m≥Q₁/(P t)>P t+v` by `P≤8R², t<R/8, e>R¹²`. Modulo m we have `k≡v` since `m|s`. Thus `k=v`, giving `P t=4v(s/m)`. But `gcd(P,4v)=1`, impossible for this t.
+* Otherwise both cut prefixes have at most two runs (a third forces the preceding complete block), and both are nonempty: with an empty projection the other must already have three. At least one contains a B₀. If only G does, the second output starts with the complete scaled block already excluded. If only F does, its second power i satisfies `1≤i<v` and G reads just `s′≤s`. In (6) the new w is `i(32s′−p)−s′ ≤ i e−s ≤ w−e<0`, impossible for the positive tilt.
+* Finally both contain B₀. Their output initial powers are `n=8t<R` an integer and `s/t=16R(e−R)/n`. In [EISEN](../z114/EISEN.md) (7) there must be positive integers `k|n, m|(s/t)` with `e | n/k+s/(tm)`. In particular `m≤16R(e−R)/(n(e−n))<16R/n`. Multiplying by `nm` gives `e | n m(n/k)−16R²`, impossible: `0<n m(n/k)<16R n<16R²<e`.
+
+This proves the optimum even before imposing that the old prefixes can be retimed to the cut. ∎
+
+**Next question.** A cheapest half to a specified cell may support a fold only after redistributing on a large scale. Rather than choose a scale in advance, keep the prefix gcds and try the full primewise interval in (5) at successive sign changes of the off-diagonals. Their signs can change while the gcds collapse; neither (8) nor this family forces a cut where the reduced ratio fits those intervals at a general p.
