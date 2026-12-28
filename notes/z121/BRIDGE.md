@@ -2,9 +2,9 @@
 
 ## 0. Result
 
-Result: A strictly interlacing exterior A-cut cannot be combined at winding one with shortening both approaches to the B-run; extending **both** past the requested positions works, and an exact one-switch interval criterion forces the return even without prescribing v.
-Label: PROVED (rel. `../z120/SPLICE.md` §§1–2,12–14 and their elementary geometry inputs `../z114/EISEN.md` §§5,6,8,10, `../z115/MINWIND.md` §5).
-Scope: One prescribed prime `p≡1 (4)`. The criterion forces the return from a given order, not the occurrence of that order. No ES or eventual ES claim.
+Result: Two one-switch approaches need only reach `⌈3v/5+1/2⌉` B's each to force a winding-one return on a candidate v-run; 3/5 is sharp even in `1 mod 840` with the negative sign (§4). Strict interlacing via a changed exterior A-run has the opposite restriction: the short configuration of §1 cannot pay; a double overrun can.
+Label: PROVED (rel. `../z120/SPLICE.md` §§1–2,12–14 and their elementary geometry inputs `../z114/EISEN.md` §§5,6,8,10, `../z115/MINWIND.md` §5; sharpness also quadratic reciprocity and Dirichlet).
+Scope: One prescribed prime `p≡1 (4)`. Forces the missing part at a candidate, not the occurrence of any sufficiently approached candidate. No ES or eventual ES claim.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -113,4 +113,66 @@ For strict inequalities, take the outgoing g path to the tile of `a_u` and the r
 
 Conversely at (1), `2t/q` is the vertex of `A^s B^t` at argument 0. Its y coordinate `2v−1/(2w)` lies strictly in `(2v−1,2v)`, giving the through-A price ≤1 by SPLICE §13. Similarly for w, so (6) holds. The congruence fixes v modulo p. The common f B slit at position `r_u+(p+1)/2` (its endpoint has denominator `1−2u(2i−1)` at position i) cannot be crossed, so `v≤r_u+(p−1)/2`. Thus no wrap by p in `v=r_u+r_w`. This proves (5).
 
-**Gap.** I cannot force the order (5) at a prescribed prime. In particular the elementary widths only remove the unknown v after a *two-sided* order test. At (4) the missing one-sided approach in §2 is still equivalent to making `t|vw` for the candidate: then `t|u+w`, so (1) follows. FLOW §18's supports do not by themselves guarantee the M exits or ordered crossing segments. No new reachability estimate is used.
+## 4. Forcing the missing part of the run: a sharp 3/5
+
+Let a length-l approach at u mean a directed route from O through just `A^u B^l`, with **at most one switch** on g through that last B. No next A is required. This is equivalent to
+
+    Y_u > 2l−1.                                                     (7)
+
+Indeed the f exit has shadow `((2u−1/(2l−1))/p,2u/p)` in normalized g coordinates. Apply SPLICE §13's convexity proof: a tile crossing it contains a vertex strictly inside, and a geodesic toward such a vertex supplies the indicated f prefix. The initial g tile has no such vertex. Use the maximum of §3.
+
+**Short-approach theorem.** For any candidate `(u,v,w)` as in §0, if there are length-`⌈3v/5+1/2⌉` approaches independently at u and w, the full pair exists at winding one. Thus one need not even have the last B labels available when testing the antecedent. More precisely `Y_u,Y_w≥6v/5` suffices. For `Y_u,Y_w>v` the only alternative to winding one has **no positive partner at all**, and requires opposite parities of `J(u),J(w)`.
+
+**Proof.** Suppose `Y_u,Y_w>v` and (6) fails, say on the u side. Write
+
+    u:  S,E,J,C,    a=2S J−1,   Y_u=a/C,
+    w:  R,f,K,D,    b=2R K−1,   Y_w=b/D
+
+using §3's construction on each side. In particular
+
+    C=2u a−pJ,      p=E a−C(a+1)/J,       0<C<E,
+    D=2w b−pK,      p=f b−2R D,            0<D<f.
+
+Strictness of `C<E` follows from `(E,2u)=1`, `E≡3 mod 4`; likewise at w. We have `a>C`. If J=1, `C=E−2u<2u` since `E<4u`; thus `p=2u a−C>Ca`. Otherwise
+
+    p > Ca(1−1/J) ≥ Ca/2                                            (8)
+
+since `E−C≥1` and `a>C`. In both cases `C<p`, whence `(a,C)=1` by `C=2u a−pJ` and `(a,J)=1`.
+
+The defect on the u side gives two positive integers
+
+    G=2vC−a,       L=(2wG−C)/p = 2t a−qJ,
+
+with `G<vC<a` and G odd. Put `H=2R L−G` (odd) and `M=G K−b L=(b C−G D)/p>0` since `b/D>v`. Then
+
+    C=f L−2w H=f M+H D,      G=b H+2R M.
+
+* For `H<0`, `2w<C`, so `p L=2wG−C<Ca<2p` and `L=1`. Thus `p=F G−d C` with `F=2w<C`, `d=1`.
+* For `H>0`, `Ca>CG>f b M H>p M H`, so `M=H=1`. Thus `p=F G−d C` with `F=f<C`, `d=2R`.
+
+In either case `p<CG<Ca`, excluding J=1. Also
+
+    (J(E+F)−C) a = C(2Jv F−Jd+1).
+
+Hence `J(E+F)/C` is an integer. It is **exactly `2J`**: (8) gives `F>C(1−1/J)`; and `p<Ca−C` gives `E<C(1+1/J)`. Use `E>C` and `F<C` for the other two strict inequalities.
+
+So `E+F=2C`. This rules out even `F=2w`. In the other case `E≡F≡3 mod 4` gives C odd; `D=C−F` is even. Hence J is odd, at least 3, and K even. From (8) and `p<CG` we conclude
+
+    Y_u < (2J/(2J−1)) v ≤ 6v/5,                                     (9)
+
+proving the sufficient threshold by §3. Moreover the compulsory g image of 0, `x=2t/q`, is strictly above `a_u` and below `2u/p`. Thus `1/J < 2S−1/x < 1/(J−1)` by maximality and strictness of the ceiling in §3. This is a forbidden even gap (SPLICE §13): a positive partner would have initial A exponent S and the residual would be a positive even negative continued fraction, impossible since `J−1` is even. This proves the alternative.
+
+**Sharpness.** For any `0<λ<3/5` and fixed additive constant B, at infinitely many primes `p≡1 (840)` there are candidates having both length-`⌈λv+B⌉` approaches and `χ_p(4uv−1)=−1` but **no** positive partner. These are false positives for these candidates only; they say nothing against other words at the same prime.
+
+Take a sufficiently large fixed `f=840m−5`, set `u=f+5`, and vary v with
+
+    p=4v u f/5−f−4    prime,           w=(p+f)/4.
+
+The progression is reduced since `f+4` is odd and coprime to f and u; use Dirichlet. Here `p≡1 mod u`, `p≡−4 mod f`, and `f(4uv−1)=5p+4u`. Hence `w(4uv−1)≡u mod p`, with all size conditions for large v. The sign is `χ_p(u f)=−1` by reciprocity and the supplement at 2. At the two ends,
+
+    S=v f/5,  E=f+4,  J=3,      C=f+2,    Y_u=(6v f/5−1)/(f+2),
+    R=1,      K=2v u/5,         D=2,      Y_w=(4v u/5−1)/2.
+
+These satisfy (7) for the asserted lengths by taking f large enough, then v large. Both Y's exceed v, but (6) fails on the u side, so the alternative applies. Thus even a subcritical pair of overlapping approaches (`λ>1/2`) with the right sign need not admit a splice.
+
+**Residual gap.** I cannot force the order (5) or the two 3/5 approaches at any one candidate at every prescribed prime. The widths remove the unknown v only after a *two-sided* order test. At (4) the missing one-sided approach in §2 is still equivalent to making `t|vw` for the candidate: then `t|u+w`, so (1) follows. FLOW §18's supports do not by themselves guarantee the M exits or ordered crossing segments. No new reachability estimate is used.
