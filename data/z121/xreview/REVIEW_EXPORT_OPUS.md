@@ -121,6 +121,61 @@ label, overclaim, caps and triage. I did not reprove lane mathematics. Spot chec
   * The PIVOT-audit S2–S3 re-enumeration (1005 hard primes, 174 both-sheet misses, least 3049).
   * Three committed lane scripts, which I replayed as well.
 
-## 2. Final verdict at the export pin
+## 2. Final verdict at the export pin `904692e1d`
 
-*(pending: to be filled at the director's final pin)*
+**Verdict: ACCEPT.** No blocking issues. The masters are consistent with the notes and reviews at this pin, with no ES
+overclaim.
+
+**Audited:**
+* `git diff 11bdbc0f9..904692e1d -- FRONTIER.md STATUS.md WAVES.md OPERATIONS.md`, re-read in full against the source §0
+  blocks and sections at the pin.
+* `git diff bb0b29683..904692e1d -- notes/z121/REM.md` and `git diff 51f0a3fb9..904692e1d -- notes/z121/PIVOT.md`. These
+  later edits are scope, label and notation fixes from the final reviews:
+  * REM §7: the "stationary at r=5" wording, the H-budget exclusion and the thin polylog **Scale** caveat; §7.1's
+    predecessor meets `p>16r₀²` only.
+  * PIVOT §7: inputs re-labelled (PNT/Bertrand; GRH for all signs, UNWIND §12.2 for the final-sign variant); the example
+    upgraded to CERTIFIED with an Opus replay.
+
+  None of them invalidates a master claim. No fresh mathematical replays at this stage, as instructed; the stage-1 replays
+  in the header stand.
+
+**Main contains what is intended.** `904692e1d` is on `main` and descends from `6206e6926`. It contains:
+* all 12 `notes/z121/*.md` (REM, and PIVOT with §7);
+* 16 reports in `data/z121/xreview/`, now including `REVIEW_REM_OPUS{,2,3}.md` and `REVIEW_PIVOT_OPUS2.md` (verdicts
+  ACCEPT-WITH-FIXES; R5 retracted in PIVOT_OPUS2);
+* `scripts/z121_{bank,pivot,switch}.py`.
+
+The REM and PIVOT §0 Review fields now point to the §7 reviews; there is no remaining "pending". Every relative link cited
+in the masters resolves at the pin.
+
+**Early fixes (§1):**
+
+| fix | status at the pin |
+|---|---|
+| M1 | Fixed. REM §3 now sits after the WILD/z110 "CONDITIONAL on Dickson…" sentence and before z88; attribution is clean. |
+| M2 | Fixed (above). |
+| M3 | Fixed. The §7 target cites `REM` §§7–7.1, with the δ=13 single-step trap and its weaker `p>16r²` predecessor condition. |
+| F1 | Fixed. |
+| F2 | Fixed: "no effective onset" in the WAVES REM line, "ineffective" for HARDY. |
+| F3 | Fixed: soluble or ★ scopes for HARDY, ESCAPE, REM §7, SWITCH §6 and FREE. |
+| F4 | Fixed. The CERTIFIED sections were removed from the WAVES citations (BANK §§3,5; BUDGET §4; PIVOT §§3–4), and the FRONTIER BUDGET labels are explicit (§3 CERTIFIED, §3B Dickson, §4 GRH). |
+| F5 | Fixed: FOLD §3's `O(p^.474)` among `≫p^.4899`. |
+| F6 | Fixed. |
+| F7 | Fixed: user quote, and quota Codex 2→8%, Claude 3→4%. |
+| Minors | Fixed: the HARDY review pointer, the BRIDGE wording, `→` labelled Assessment, BANK §2 dropped. |
+
+**Caps:**
+* STATUS is 249 lines; the only z121 STATUS edits are the header, the campaign state and the §4 PACK row.
+* The WAVES z121 entry is 10 lines.
+* FRONTIER §6 gains one new line ("Defect resets"); everything else is merged into existing lines by root cause.
+* The FRONTIER §7 item is an Assessment target, not a STATUS §2 target.
+
+The triage classes agree with each note's §0. Note: PIVOT §7's own triage says "WAVES only", but its use in the FRONTIER §7
+open problem is appropriate.
+
+**Non-blocking residual remarks:**
+* (a) The FRONTIER "Defect resets" REM clause could carry REM §7's new **Scale** caveat: thin families with polylog bottom
+  q, not the `q≍p^.49` regime. "Selected" already prevents a typicality reading.
+* (b) The STATUS campaign-state paragraph's Assessment still cites z120 only. Correct, because z121 adds no STATUS-level
+  item beyond the PACK refutation.
+* (c) The z120 WAVES entry carries the PACK update, which is acceptable as error propagation.
