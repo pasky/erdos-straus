@@ -2,19 +2,21 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime, one can plant simultaneous factors and a separate last-error residue on signed [PIVOT](../z121/PIVOT.md) §7 chains. The decoders in §§3–4 use the chain only to read a planted key or pair of keys; their outputs depend only on p and the keys. The W-counts are planting counts independent of success. No payment is forced. At each p one common partial payment on many changing signed labels can fail all their Type II tests (§7); §§5–6 give density-one obstructions.
-Label: PROVED relative to PIVOT §7 and its inputs (in particular Dirichlet GRH, Lean-checked as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), standard van der Corput derivative tests / Erdős–Turán, the divisor bound, and the Elsholtz–Tao parametrization in [WILD_ES](../z78/WILD_ES.md) §6. §5 elementary, §6 also the prime number theorem (a Chebyshev bound suffices). §7 final paragraph only: CONDITIONAL also on rational-point truncated Vojta and Hu's deduction.
-Scope: A multiplication of *sources* of an existing payment, not a lower bound for payments. The chains and signs up to the last site are genuine. The shear and divisor decoders are arithmetic changes, not additional active (7) steps. No result asserting ES or eventual ES.
-Review: Cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_ROUND_OPUS.md) at `6b877dce3`, ACCEPT-WITH-FIXES on `7815b8e15` plus delta through `e1413de71`, §§0–8. F1–6 applied. Proofs and symbolic identities checked, including independent ET decoder replay at primes 1 mod 4 below 6000; upstream PIVOT, activation, GRH prime counts, ET classification and conditional Hu input taken as cited. No finite replay of asymptotic parameters or priority check beyond ET.
-Triage: BARRIER-SCOPED (§§5–6), METHOD-CX (§7), otherwise NULL for ES.
+Result: At every sufficiently large hard prime, one can plant simultaneous factors and a separate last-error residue on signed [PIVOT](../z121/PIVOT.md) §7 chains. The decoders in §§3–4 use the chain only to read a planted key or pair of keys; their outputs depend only on p and the keys. The W-counts are planting counts independent of success. No payment is forced at arbitrary p. At each p one common partial payment on many changing signed labels can fail all their Type II tests (§7); §§5–6 give density-one obstructions.
+
+R2 result: For odd `d>(2A)^100` prime to p, three partial static hits at distinct prices `a≤A` force the **entire** price list to be a single progression with one short rational target (§§9–10). For positive t,H with `td≡3 mod 4` and `t+12H≤A`, presence at `t+4Hi`, `i=1,2,3`, is **equivalent** to presence at t with key `h|H` in the sense of §9. This means a small-key static payment at d for `t=1`, and at `3d` for `t=3` under §11's Jacobi and coprimality hypotheses. Without the latter hypotheses the price-3 equivalence is only for presence.
+Label: PROVED relative to PIVOT §7 and its inputs (in particular Dirichlet GRH, Lean-checked as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), standard van der Corput derivative tests / Erdős–Turán, the divisor bound, and the Elsholtz–Tao parametrization in [WILD_ES](../z78/WILD_ES.md) §6. §5 elementary, §6 also the prime number theorem (a Chebyshev bound suffices). §7 final paragraph only: CONDITIONAL also on rational-point truncated Vojta and Hu's deduction. R2 §§9–11 PROVED (elementary and quadratic reciprocity; Dirichlet for the example; embedding into chains relative to Theorem A).
+Scope: A multiplication of *sources* of an existing payment, not a lower bound for payments. The chains and signs up to the last site are genuine. The shear and divisor decoders are arithmetic changes, not additional active (7) steps. The R2 three-price bank reformulates a small-key test; it provides no independent supply of payments. No result asserting ES or eventual ES.
+Review: Cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_ROUND_OPUS.md) at `6b877dce3`, ACCEPT-WITH-FIXES on `7815b8e15` plus delta through `e1413de71`, §§0–8. F1–6 applied. Proofs and symbolic identities checked, including independent ET decoder replay at primes 1 mod 4 below 6000; upstream PIVOT, activation, GRH prime counts, ET classification and conditional Hu input taken as cited. No finite replay of asymptotic parameters or priority check beyond ET. R2: cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_ROUND_OPUSC.md) at `4a8def67b`, ACCEPT-WITH-FIXES on `5625961c3..750d33d82` (§0 R2 delta, §§9–11). F1–5 applied. Proofs and margins checked by hand; independent small-d falsification probes below the theorem's margin and price-3 replays, not certification at asymptotic parameters. §§1–8 and the chain embedding taken from the first review; no independent check of the example's prime supply beyond explicit instances or of priority.
+Triage: BARRIER-SCOPED (§§5–6), METHOD-CX (§7), otherwise NULL for ES. R2 rigidity lemma: BARRIER-SCOPED for the §8 shared-lattice bank (three presences on the specified progression ⇔ one short rational with the specified key; reduces to the small-key Type II divisor problem), NULL for ES.
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The signed construction needs negative characters on extra sign factors; the Jacobi character of an odd square cannot provide them. No assertion about its mixed solutions.|
-|F2 numerator 8|All resets use the actual factor 4, with no even-multiplier condition for II; `p=241=4·62·1−(62+1)/9` has odd multiplier 1. No inference at 8/241 or 8/131.|
-|F3 composite zeros|The sign factors and activation are at prime level, and the coverage of *all* triples in §4 uses the prime-input ET classification, not a claim at 4545.|
-|F4 restricted zeros|Both types, both B exponents and the ET cofactor are free. The argument does not infer a hit on ★ (e.g. at 409), the López line (2521), or a split field (3361).|
+|F1 odd squares|The signed construction needs negative characters on extra sign factors. At a static payment `4z≡−p mod m`, `m≡3 mod 4`, the left side has Jacobi +1, impossible for an odd square on the right (§11). No mixed-solution claim.|
+|F2 numerator 8|All resets use the actual factor 4, with no even-multiplier condition for II; `p=241=4·62·1−(62+1)/9` has odd multiplier 1. R2 likewise uses `4C_m=m+1`, not `8C_m=m+1`. No inference at 8/241 or 8/131.|
+|F3 composite zeros|The sign factors and activation are at prime level, and the coverage of *all* triples in §4 uses the prime-input ET classification. R2 assumes actual simultaneous projections, not known even for primes; no claim at 4545.|
+|F4 restricted zeros|Both types, both B exponents and the ET cofactor are free in R1. The R2 test is sufficient for Type II at a possibly composite label; no assertion of a hit on ★ (409), the López line (2521), or a split field (3361).|
 
 **Screening.** In §§1–4 `p` is prescribed throughout, including in the estimates. There is no average recovery step. B3's subpower-fibre hypothesis fails for the **number of sources**: one specified solution has power-many sources solely by the redundancy of planting; their number gives no evidence that a solution exists. The actual charged split remains at B2. All large-prime averages in §§5–6 are for scoped obstructions only.
 
@@ -228,3 +230,92 @@ Use the labels `m_i=q_*/K^i`, `0≤i≤l`. They have the same negative sign as `
 ## 8. Gap and next test (Assessment)
 
 The useful regime in §3 is the opposite one: many reductions of W at *shorter* divisors. A candidate for a different lane is the following common arithmetic of the reductions. Choose a large planted odd M and write the actual endpoint `q_*=M d`; factor `W+Tp=q_* u_J`. For each factor `a|M` one can try (6) at the **moving** labels `m=a d≡3 mod 4`. Reducing first modulo d, every candidate ratio `x/y`, `xy|(ad+1)/4`, must satisfy the *same* equation `T x≡W y mod d`; it must then lift to the full product, not just independently modulo a if `(a,d)>1`. This uses a shared lattice for a whole list while allowing the budgets to vary. Theorem C of §7 defeats a lift inferred from just a common partial hit on a *prescribed* d. Theorem A allows M to contain an arbitrary prescribed odd bundle below the cutoff and W a separate prescribed residue, but does not choose d or prove a lift. A construction using only the already planted labels, with no arithmetic of d, gains no new constraint from repeating the exposures. No guarantee of even one exit at an arbitrary prime is obtained.
+
+## 9. Round two: three off-diagonal projections reduce to one short rational
+
+Fix p. For **any** odd `d>1` coprime to p, the prices are positive integers a with `ad≡3 mod 4`. In §§9–11 write `C_a=(ad+1)/4` (subscript now the price). Say a is **present** if
+
+    z | C_a²,                 4z≡−p mod d                           (12)
+
+for some positive integer z, and **paid** if one can replace d on the right by `ad`. Thus the test at a donor discards *its entire extra factor a*. No mark on that factor is supplied. The payments are actual static exits by §3. Price 1, when allowed, needs no extra digits. Do not assume prices coprime to d.
+
+**Three-price theorem.** Suppose `A≥9` (three admissible prices require at least this much), `d>(2A)^100`. If three distinct prices at most A are present, there is a unique positive reduced fraction `r/s`, with `max(r,s)≤(2A)^6`, such that `r+p s≡0 mod d`. Write `ρ(z)=∏_{ℓ|z}ℓ^{⌈v_ℓ(z)/2⌉}` over primes, so `z|C²` iff `ρ(z)|C`, and put
+
+    h = ρ(z₀)    if r/s=4z₀ or 1/(4z₀) for an integer z₀>0,
+        rs       otherwise.
+
+Then for **every** `a≤A`:
+
+    present      iff  4h | ad+1;
+    paid         iff  4h | ad+1  and  a | (p s+r)/d.               (13)
+
+In particular after a third occurrence there is only one possible progression, and the entire remaining test is on one actual quotient. The exponent 100 is just a convenient margin. The theorem concerns the varying budgets `(ad+1)/4`; this is not counting many copies of one prescribed label as in §§3–4. Neither the placement nor the sparseness of any preselected support of prime factors is assumed. The argument applies to an **unplanted cofactor** of §8 chosen after rounding, or to an arbitrary d outside that construction.
+
+**Exact scope of the bank.** For positive t,H with `td≡3 mod 4` and `t+12H≤A`, call a **small-key presence at t** a positive reduced `r/s` with `r+p s≡0 mod d`, `4h|td+1` and `h|H`, using the h above. A **small-key payment** requires in addition `td|p s+r`. These are actual static tests: the converse construction at the end of §10 produces a divisor at t with `4z≡r/s mod td`. The key bound already gives `max(r,s)≤4H²`, since `z₀|ρ(z₀)²` in the exceptional forms.
+
+For `a_i=t+4Hi`, `i=1,2,3`, presence at all three is **equivalent to a small-key presence at t**. Indeed `(h,d)=1` by (13) at a donor; taking differences gives `h|H`, hence `4h|td+1`. Conversely `4h|td+1` and `h|H` give `4h|a_i d+1` for every i, so the same rational gives all three presences, without a size margin in this direction. At `t=1` this is exactly a small-key payment at d. At `t=3` the extra condition `3|(ps+r)/d` is automatic under §11's hypotheses, not claimed in general. Whether any donor label itself pays is irrelevant. In particular the price-1 bank merely asks for a divisor d of one of `O(A^12)` possible integers `ps+r` satisfying `4h|d+1` and `h|H`: the small-key Type II divisor problem, not an independent source of solutions.
+
+## 10. Proof: a small rational is forced, including the two unbounded edges
+
+The proof notation in §10 is local, independent of the chain and letter notation of §§1–7. Put `D=2A`. Uniqueness follows since two such reduced fractions would have `d|rs′−r′s` and `|rs′−r′s|≤D^12<d`. Write u and v for the representatives of `−p,−1/p mod d` in `(0,d)`. We may interchange the two throughout the small-rational argument: the points are symmetric by `z↔C_a²/z`. For a presence put
+
+    X=4z=u+b d,       Y=4C_a²/z=v+c d,        X Y=(1+a d)²,        (14)
+
+with b,c nonnegative integers. In particular `bc<D²`, and with `w=(uv−1)/d`,
+
+    c u+b v+w=(a²−bc)d+2a.                                        (15)
+
+Choose one point at each of three distinct prices; subscripts 0,1,2. We first prove the existence of the short rational representing u, taking its reciprocal if we interchanged u,v.
+
+**Zero edges and orientation.** If `b=0` twice then u divides both squares `(a_i d+1)²`, so `u≤A²` by taking the gcd of their bases (prime to d and dividing the price difference). This works likewise for v if `c=0` twice. Otherwise one row has `b,c≥1`. Orient so `u≤v`. Then `v>d/(4D²)`: if not, `b,c<D²` and `w≤v` give `|cu+bv+w−2a|<d`. Thus (15) forces `bc=a²` and `cu+bv+w=2a`, impossible by `uv>1` and AM–GM. (`uv=1` would make u already short.) In this orientation **all** `b_i≤4D^4` by (14); `c_i≤D²` whenever `b_i>0`.
+
+**The small-coefficient part.** Suppose all `c_i≤D^14`. Subtract row 0 of (15) from rows 1 and 2, using `Δ_i` for these differences. The matrix of the two equations is `(Δ_i c, Δ_i b)` with determinant Γ. At nonzero Γ we have
+
+    Γ u=U+d U′,          Γ v=V+d V′,
+
+by Cramer with right sides `2Δ_i a + d Δ_i(a²−bc)`. Substitute in (14) and multiply by `Γ²`. Each resulting quadratic in d has integer coefficients of absolute value `<D^90`: `|Γ|≤2D^28`, `|U|,|V|≤2D^15`, `|U′|,|V′|≤6D^16` suffice. Since `d>D^100`, reduction mod d, division and repetition make each an identity. In the indeterminate ξ the product of the affine factors for `Γ X_i,Γ Y_i` is `Γ²(1+a_i ξ)²`. It has degree two and a double root, so both factors have degree one and are multiples of `1+a_i ξ`. The constant term U of the first factor is independent of i. Hence `X_i/(1+a_i d)` is the same rational on all three rows.
+
+If `Γ=0` the three points `(b_i,c_i)` are collinear and not all equal by the distinct prices. Choose a varying coordinate. The a's are affine in it too: eliminate u,v from the two differences of (15) by weights from that coordinate, then reduce modulo d. The resulting determinant of the coordinate differences and the differences `2Δ_i a` is of absolute value `<D^17`, hence zero. Therefore the three values of the varying coordinate are distinct. Along this line (14) holds identically as a polynomial of degree at most two in the coordinate, since it holds at those three values. Writing ξ for that coordinate, `a(ξ)` is nonconstant because the prices are distinct. Hence `X(ξ)Y(ξ)=(1+a(ξ)d)²` has degree two and a double root, so both affine factors have degree one and are multiples of `1+a(ξ)d`. Again `X_i/(1+a_i d)` is constant. In either case this ratio is `z_i/C_{a_i}`. In lowest terms `r/s`, its numerator times denominator divides all three `C_{a_i}` by `z_i|C_{a_i}²`, hence divides a price difference and satisfies `rs≤A`. This proves the short-rational assertion here.
+
+**A single large coefficient.** We may now suppose `b_0=0, c_0>D^14`, `b_1,b_2>0`, `c_1,c_2≤D²`. In the preceding Cramer notation
+
+    Γ=c_0(b_1−b_2)+c_1 b_2−c_2 b_1,
+    d | Γ²−U V,             |U|≤8D^5,        |V|≤2D c_0.
+
+The divisibility follows from `uv≡1 mod d`; the Cramer identities hold even at zero determinant. If `b_1≠b_2` then `|Γ|≥c_0/2`, so `Γ²−U V≠0`. If `b_1=b_2`, then `|U|≥2b_1`, `|V|≥c_0` by the distinct prices and `|Γ|≤b_1 D²`, again giving nonvanishing. Consequently
+
+    d ≤ |Γ²−U V| ≤ D^11 c_0²,           u≤D^8 √d,
+
+where we used `|Γ|≤8D^4 c_0` and `u c_0≤D² d` from (14).
+
+Eliminate v modulo d from the last two rows of (15):
+
+    P(u)=j d,       P(ξ)=(c_1−c_2)ξ²−2(a_1−a_2)ξ+(b_1−b_2).
+
+If `j=0`, the nonzero linear coefficient gives `u≤D^6` by the elementary root bound, as desired. Otherwise the preceding bounds give `√d/D^3≤u≤D^8√d`, `|j|≤D^20`, and P has degree two since a linear value in this range is too small. For `i=1,2` put `J_i(ξ)=j ξ+b_i P(ξ)` and let `L_i=b_i(c_1−c_2)` be its leading coefficient. Now
+
+    J_i(u)=j X_i,        X_i | (a_i u−b_i)².
+
+The latter follows by subtracting `b_i(1+a_i d)` from `a_i X_i` and using (14). Thus `X_i` divides the value at u of the linear remainder
+
+    L_i(a_i ξ−b_i)²−a_i² J_i(ξ).
+
+Its coefficients have absolute values `<D^25`, by the bounds on `j,b_i,c_i`. Since `X_i>d` and `D^25(1+u)<d`, it vanishes at u. Since `u>D^25`, the remainder is identically zero. This is impossible for both i: comparing constant and quadratic terms of `J_i(ξ)/b_i` gives
+
+    (a_i/b_i)²=(c_1−c_2)/(b_1−b_2)
+
+(the denominator cannot vanish). The two ratios are positive and equal. The two polynomials `J_i(ξ)/b_i` thus coincide, forcing `j/b_1=j/b_2`, a contradiction. This finishes the short-rational proof.
+
+**Propagation to the entire bank.** Return to the original orientation. We have `u≡r/s mod d`, `max(r,s)≤D^6`, and `r,s` are units modulo d. For *any* present price at most A write
+
+    s X=r+k d,         r Y=s+l d.
+
+The integers k,l are nonnegative by size. If both are positive then `kl<rs D²≤D^14`. Also `(X,d)=1` since `X=4z`, d is odd and `z|C_a²` with `(C_a,d)=1`. We have `X|r+kd` and `X|(1+ad)²`, so `X|d²(k−ar)²` by subtracting `r(1+ad)` from `r+kd` and squaring. Cancelling gives `X|(k−ar)²`. As `X>d/s`, this forces `k=ar`, so `X/(ad+1)=r/s` and `rs|C_a`. If `k=0`, then `s=1`, `r=X=4z`. If `l=0`, then `r=1`, `s=Y=4(C_a²/z)`. These are exactly the two extra forms of h in §9, and in all cases `h|C_a` and `4z≡r/s mod ad`. Conversely `h|C_a` allows `z=C_a r/s` in the ordinary case, `z=z₀` or `z=C_a²/z₀` in the two extra cases respectively. They satisfy (12) and the displayed congruence modulo ad; all denominators used as units are indeed so since `h|C_a` and `ad` is odd. This proves (13), including when a and d have common primes.
+
+## 11. One more digit; what the bank still needs
+
+Suppose `t=3` in §9 and assume `d≡1 mod 4`, `3∤d`, `χ_p(3d)=−1` at `p≡1 mod 4`. Take any presence at t, with `C=(3d+1)/4` and `z|C²`. For any `m≡3 mod 4`, every divisor of `(m+1)/4` has Jacobi symbol +1 at m (reciprocity at odd factors and the supplement at 2). Thus `4z` has symbol +1 at `3d`, as does `−p` by the sign assumption. Their congruence modulo d forces equal quadratic symbols modulo 3, hence equality modulo 3. This gives the full congruence modulo `3d` using presence at 3 alone. Thus under these hypotheses the bank of §9 at `t=3` is equivalent to a small-key payment at `3d`: its small-key witness gives `4z≡r/s mod 3d`, so the Jacobi lift implies `3d|ps+r`. Without the sign and coprimality hypotheses the bank gives only the small-key presence. **There was no requirement on any donor residue modulo its own price.**
+
+**Example illustrating only the Jacobi lift.** Choose an arbitrarily large prime `d≡5 mod 8`, `d≠5`. Take arbitrarily large primes `p≡1 mod 840`, `p≡−2 mod d`, and nonsquares modulo each of `41,43,83`, by CRT and Dirichlet. Then `χ_p(d)=−1`. Use `t=3,H=10`, prices `43,83,123`. All are `3 mod 8`; `C_a` is even and `z=2C_a` gives (12). Yet `χ_p(ad)=+1` for each price, so none can pay the full static test. Presence at 3 already follows from `z=2C_3`, since `3≡3 mod 8`, so the lift at `3d` pays without the three-price theorem or its size margin. These labels can even be divisors of a single signed `q_*` in §1: apply row 1 with `M_J=d·43·83·123` for sufficiently large p after fixing d. This example programs the common residue and is not a new covering theorem.
+
+**Gap.** One can take `M=(a_1 a_2 a_3)²`, place `M|q_*` by Theorem A if the product fits, and leave `d=q_*/M` unplanted. It then has the right negative sign and is `3 mod 4`, and `d>(2A)^100` holds for sufficiently small power-size prices. The price-1 implication applies if the three projections at `1+4Hi` all occur. It does not show they occur. In fact (13) requires a genuinely short rational representative of `−p` at that same moving d, and a particular divisibility in its budget. Prescribing W at coprime moduli does not force either condition. No fixed-prime lower bound for such a simultaneous occurrence, or for ES, is obtained.
