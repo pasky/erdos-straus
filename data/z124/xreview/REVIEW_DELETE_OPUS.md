@@ -183,3 +183,53 @@ These are scratch scripts in `/tmp/drev`, not committed. Each runs under 13 s at
 * `bf21.py`: the §2.1 sweep described above.
 * `c1.py`: the `(x,y)`-first enumeration of C=1 packets with `gDrx<p`.
 * `tri.py`: exhaustive independent triple replacements on the 3361 cost-3 and cost-2 words; the check is `DF′=o(G′)D`.
+
+## S1 — delta recheck of `b246aa709..460f5c4b0` (single commit `460f5c4b0`, note only, +25/−17)
+
+**Final verdict on `460f5c4b0`: ACCEPT.** The review above was at `b246aa709`, with verdict ACCEPT-WITH-FIXES. This
+supplement covers the delta only. Fixes 1–7 are applied, and the sign and geometry passages are now correct.
+
+**Fix 1: local coordinate changes (new §2 block).**
+* Tape exchange `τ(N)=pEN⁻¹E=[a,−c;−b,d]`. Checked in sympy:
+  * `τ` is involutive;
+  * `τ(o(Y)⁻¹NX)=o(X)⁻¹τ(N)Y`;
+  * `τ` fixes `D` and `diag(1,p)`, and it keeps the 1-mod-4 diagonals.
+* `E` (anti-Möbius `x↦1/x̄`) preserves Q. It sends the f exits `[0,1]`, `[∞,−1]` to `[∞,1]`, `[0,−1]`. These are the
+  original g exits for normalized A and B, matching my §2.1 check. So the open overlaps and the legal steps transfer.
+  This is the local justification I asked for.
+* Star keeps z. `τ(Nᵀ)=[a,−b;−c,d]` (reflection `x↦−x̄`) negates z. This corrects the old "reversal flips z" and
+  makes it precise.
+* Color exchange: `SMS⁻¹=[K,−z;−z,U]` and `SDS⁻¹=diag(1,p)`, both checked.
+  * `SE=−ES` holds.
+  * The signed endpoint stays `σM` in the renamed variables, so `σ=−1` at n=3. This agrees with my own lift
+    computation in the main review, where `S⁻¹DS⁻¹=−diag(1,p)` absorbs the sign.
+
+**Fix 2: §2.2 `diag(1,p)` subcase.** It now reads `−M=B^yA^s diag(1,p)B^rA^x`, with the off-diagonals of −M equal to
+`−z=2s−2Kx=−2r+2Ky`. This matches my product exactly: lower-left `2s+2x(p−4rs)`, upper-right `−2r−2y(p−4rs)`, with
+`p−4rs=−K`. ✓
+
+**Fixes 3–7.**
+* §1 now says `m_f j_f=m_g j_g`, gives the reason V and W are nonempty, and marks the converse as unused. ✓
+* §2.1 states the chart direction and names the single use of `II₁`. ✓
+* §5 example: rephrased by explicit word comparison. ✓
+* The Review line describes my coverage accurately. ✓
+
+**Other delta.**
+* §0 now says "The possible first steps are exactly the contacts to cheaper positive centers in §4." This is
+  slightly strong. §§2–3 give first step ⇒ contact. §4 gives contact ⇒ a first step from **some** lifted shortest
+  approach, not from every given approach. §4's own wording ("identify … with") is fine. *Optional* rewording: "each
+  first step is such a contact, and each such contact is realized from some shortest approach (§4)". This is not a
+  blocker.
+* §4 now uses HALF (8) alone for the claim "two or four". ✓
+* §5's f-locality claim follows from EISEN (7) only, and the "Gap" paragraph is an honest contrapositive. ✓
+* §6 CERTIFIED label. The coverage statement (two engines plus the reviewer x,y-first check, sharing the bound
+  `gDrx<p`) is accurate for my `c1.py`.
+* §6 new claims:
+  * "No symmetric HALF §5 deletion at any winding at the six empty controls" is correct, since any such deletion
+    exposes a `C=1` packet.
+  * I recomputed all six direct Type II witnesses `p=4Cxy−(x+y)/g` in shell arithmetic: 13, 37, 97, 181, 193 and 7681
+    all hold, with `g|x+y`.
+* F4 rewording ✓. Triage BARRIER-SCOPED and STATUS delta none: unchanged and agreed.
+
+**Not checked in S1:** the content of the Opus B review (`REVIEW_DELETE_OPUSB.md`) or the §§4–6 items it covers beyond
+the lines quoted above. Nothing upstream was re-audited.
