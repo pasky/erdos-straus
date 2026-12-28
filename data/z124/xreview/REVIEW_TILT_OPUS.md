@@ -42,3 +42,18 @@ Triage agreed: **NULL** (structural lemma for descent). STATUS delta `none` is c
 * **F7 (§1, p∤d).** Mark this as relative to SWITCH §1 no-wrap for complete prefixes of actual returns, and note that formal or rescaled states need p∤ac as a hypothesis (as §5 already does).
 
 None of F1–F7 changes a theorem. Accept after the fixes. Cross-model review of §§1–5 is now done (this file). A second review is not needed for NULL triage.
+
+## S1. Delta recheck of `2584dedd3` (supersedes `ea69f5f36`; diff `ea69f5f36..2584dedd3`, TILT.md only)
+
+Verdict on **`2584dedd3`: ACCEPT.** I read the delta by hand. No theorem changed and no new claim was added, so no new computation was needed. The checks in §1 above apply unchanged: the renames (t→s′, K→κ, i,j→h₁,h₂) are purely notational.
+
+* **F1:** done for the harmful clashes (κ and h₁,h₂ in (8), depth s′, a gloss on "g tape"). The remaining overloads (A, M, L, `f_i`, i as the imaginary unit) are acknowledged or local; I accept them.
+* **F2:** done in §0 and after (12): gcd(g_L,g_R)=1 is now conditional on a straight hit, and the crossed-only 3361 case is cited.
+* **F3:** done. A hit forces `s+s′≡2 mod 4`, via closure plus the EISEN switch count. This is consistent with my replay (0 hits in 5963 pairs with the wrong residue).
+* **F4:** done. The second bullet is now stated "without minimality", and §0 matches.
+* **F5:** done. The tie-break on q is removed, and the text says that only the sum minimum is used in (11)–(13). Nit (optional): the §5 heading still says "and a secondary minimum".
+* **F6:** done. The 3361 check is labelled CERTIFIED, and §0 is rephrased.
+* **F7:** done. p∤d is now scoped to complete-run prefixes of actual returns, rel. SWITCH §1, with p∤ac imposed for formal or rescaled states; SWITCH is added to the Label line.
+* The §0 Review line describes this review accurately, including what it did not cover.
+
+Triage NULL and STATUS delta `none` stand.
