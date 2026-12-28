@@ -2,10 +2,11 @@
 
 ## §0
 
-Result: A defect-five minimum can pay by the Type I cut when neither supplied factor pays its Type II cut; but there are arbitrarily large prime minima with arbitrarily many sites where **all** the tests in §2 fail, including full three-pivot tests at both factored windows, at both original factors, and on bounded lists of moved labels.
+Result: A defect-five minimum can pay by the Type I cut when neither supplied factor pays its Type II cut; there are arbitrarily large prime minima with arbitrarily many **v=t=1** sites where all the tests in §2 fail, including full three-pivot tests at both factored windows, at both original factors, and on bounded lists of moved labels. Separately, §8 gives two Type I splits and a large-diagonal Type II exit on REM §3's planted family.
 Label: PROVED (rel. quadratic reciprocity, fixed-AP PNT, Bombieri–Vinogradov, fundamental lemma / upper and lower bounds of the fixed-dimensional sieve, Mertens, divisor bound, ideal factorization and units in quadratic fields; geometric interpretation only rel. `notes/z120/UNWIND.md` §12).
-Scope: Signed minimum through `q ≤ ℓ^{2−ε}`, ℓ the least nonresidue of p. Both first B exponents unrestricted. The primes are soluble elsewhere. No obstruction at the global minimum, no power-of-p search range, no proof or disproof of ordinary ES.
-Review: none
+Label for §8: PROVED (elementary on the specified REM planting congruences, not an assertion of supply).
+Scope: Signed minimum through `q ≤ ℓ^{2−ε}`, ℓ the least nonresidue of p. Both first B exponents unrestricted when minimizing, **not** when asserting failure of the exits. Other minimizers can occur. The primes are soluble elsewhere. No obstruction at the global minimum, no power-of-p search range, no proof or disproof of ordinary ES.
+Review: cross-model [Opus review](../../data/z121/xreview/REVIEW_ESCAPE_OPUS.md) at `08e7a8cd2`, reviewing `dcdfff38b` and `f4bafc860`, ACCEPT-WITH-FIXES. Review §4 specifies coverage: identities, mod-80 and REM exits, small-side and pivot calculations, shape of partial-factor sieve; not independent verification of BV/sieve bookkeeping, §4 r supply, SHORTCORE/OVERLAP comparison or screen data. Corrections F1–F5 below postdate that review; recheck pending.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -34,7 +35,7 @@ Try a direct cut on the *other* product `S=4vtp+ρ`. For `E D=S` the two suffici
 
     II: E≡−1 mod 16vtρ;       I: E≡−p mod 16vtρ.                      (2)
 
-Indeed put `a=ρ,c=4vt`. In II, `b=D,d=(E+1)/(4ac)` give `4abcd=a+b+pc`, with denominators `abd,pacd,pbcd`. In I put `x=(p+E)/4`; the denominators are `x,pDx/a,Dx/c` by `ED=pc+a`. This is the fourth cut of `notes/z120/SHORTCORE.md` §12, not a new identity. At the minima of §2 and the exhibited site in §3, `v=t=1` and `(S,4ρ)=1`, so (2) also exhausts the integrality test (19a) there on that ordered pair. By `notes/z88/OVERLAP.md` §12 (14) the II test on a pair also has an unrestricted positive-charge collision reading when its donor hypotheses hold.
+Indeed put `a=ρ,c=4vt`. In II, `b=D,d=(E+1)/(4ac)` give `4abcd=a+b+pc`, with denominators `abd,pacd,pbcd`. In I put `x=(p+E)/4`; the denominators are `x,pDx/a,Dx/c` by `ED=pc+a`. This is the fourth cut of `notes/z120/SHORTCORE.md` §12, not a new identity. At the **unit-exponent** minima of §2 and the exhibited site in §3, `v=t=1` and `(S,4ρ)=1`, so (2) also exhausts the integrality test (19a) there on that ordered pair. By `notes/z88/OVERLAP.md` §12 (14) the II test on a pair also has an unrestricted positive-charge collision reading when its donor hypotheses hold.
 
 **Positive case.** Suppose `ρ=5`, `v=t=1`, `q≡7 mod 8`, `p≢1 mod 80`. Then **one of q,Q itself** pays (2). Indeed by reciprocity `−1=χ(q)=(−5/q)=−(q/5)`, so `q≡±1 mod 5`. Also `qQ≡1 mod 8`. The unordered residues of the pair mod 80 are therefore
 
@@ -59,14 +60,14 @@ Indeed `j/N` in lowest terms splits iff two divisors of N are opposite: cancel t
 
 **Theorem.** Fix `0<ε<1` and an integer `J≥1`. There are arbitrarily large primes `r≡1 mod 16`, then arbitrarily large primes ℓ, then arbitrarily large primes `p≡1 mod 840` of least nonresidue ℓ, with the following properties. Put `L=r+4`, `H=ℓ^{2−ε}`.
 
-* Over **all** signed sites of §1 with `q≤H`, the least positive defect is r. The complete list at that minimum is `v=t=1, q=mℓ` for `m|L, m≡1 mod 4`; there are at least `2^J` such m. Each satisfies both geometric guards (hence also has v minimal). In particular `r/q` can be arbitrarily small. Both factors q,Q have negative sign at p, since `χ(r)=1`.
-* At every minimum, **all divisors of S** fail both tests (2). All three pivots (3) fail at **every** one of:
+* Over **all** signed sites of §1 with `q≤H`, the least positive defect is r. The minima with `v=t=1` are `q=mℓ` for `m|L, m≡1 mod 4`; there are at least `2^J` such m. Each satisfies both geometric guards and has v minimal. In particular `r/q` can be arbitrarily small. Both factors q,Q have negative sign at p, since `χ(r)=1`. Additional minima with nonunit exponents may occur (§4).
+* At every **v=t=1** minimum, **all divisors of S** fail both tests (2). All three pivots (3) fail at **every** one of:
   1. `q,Q,F,rF`;
   2. `4(⌈w/r⌉+i)−1, 4(⌈W/r⌉+i)−1` for `0≤i≤J` (including the label of the least third run on P and the arithmetically reversed test);
   3. the first `J+1` positive lifts of each of `−p,−1/p mod 4q`. Thus even changing **both** Type I labels in the moved-lift test of `OVERLAP` §§4–5 with these lift budgets cannot pay, regardless of what other factors are used in the payment.
 * There is nevertheless a (★) triple at p. The search cut is essential.
 
-The proof uses p varying only to **refute** a forced-exit rule. For each p produced all moves and all divisors in the theorem are tested at that same p. The exact tie in (2) and the need for actual opposite divisors in (3) are not replaced by quadratic signs or counts. Compare the minimum traps of `notes/z98/INDEX.md` §§10–12 (different charge, fixed ends) and `OVERLAP` §5 (local, fixed paid part).
+The proof uses p varying only to **refute** a forced exit at the unit-exponent minima. It does not refute “some minimum pays” when the additional sites of §4 occur. For each p produced all moves and all divisors claimed in the theorem are tested at that same p. The exact tie in (2) and the need for actual opposite divisors in (3) are not replaced by quadratic signs or counts. Compare the minimum traps of `notes/z98/INDEX.md` §§10–12 (different charge, fixed ends) and `OVERLAP` §5 (local, fixed paid part).
 
 ## 3. Isolating the small defects, with v and t free
 
@@ -93,13 +94,13 @@ All constants may depend on r and ε. At least one of A,B is ≤`q+r`. If it is 
 
 is integral by multiplying the two factors of `AB` by h and reducing mod A. If c vanishes we get (b) or (c); substitute `A≡−ρ mod m` for the asserted divisibilities. Otherwise `h |c| ≪_r m²/X`, so `h=o(m)` and `c>0`. Reducing the dividend mod m gives **`m|ρ(c+h²)`**. For B small use `4B=r+hℓ`, `1≤h≪_r m` (r odd), and
 
-    c=(h+rm)(ρh+rm)/B,      m|ρ(c+ρ h²).
+    c=(h−rm)(ρh−rm)/B,      m|ρ(c+ρ h²).
 
-Again c is a positive integer by the same reduction, `hc≪_r m²/X`.
+Indeed `hℓ≡−r mod B`. Here too c is integral and may vanish: `h=rm` gives (c), `ρh=rm` gives (b), by substituting for B in (5), with `m|ρL` as before. Thus (b),(c) can arise with **either** side small. For nonzero c we again have `h |c| ≪_r m²/X`, hence `h=o(m)` and `c>0`.
 
 In either case `m≪X^{1−ε}`. There are `O_r(1+X^{1−2ε} log X)` possible positive pairs h,c, each allowing `X^{o(1)}` values of m by the displayed nonzero divisibilities, then determining A or B and ℓ. This proves the lemma (the finitely many ρ are harmless). The gain is to count the *two small quotients* first, rather than charging a divisor bound for every m. Compare `SHORTCORE` §8.2 for a different product cut.
 
-**Actual positive minimum.** Set `r=5`, `ℓ≡39 mod 80` and also require `p≡9 mod 16`. We may choose ℓ outside the exceptional set by fixed-AP PNT, and arbitrarily large p by CRT and Dirichlet. At `ρ=1` both (b),(c) need `m|9`, `5|q+1` and `16|q+1` (use `4|B`); neither `m=1` nor 9 works. At `q=ℓ`, `v=t=1` we get a site since `q|4p+5`, and `w=(q+5)/4`, so the guards hold at large p. It has `p≡41, q≡39, Q≡31 mod 80`, hence pays I in §1 and neither supplied factor pays II. The choice of p modulo 32 can be refined freely above 9 mod 16. In contrast, take `p≡1 mod 16` instead, keeping ℓ: now the same factor classes 39 and 31 both miss (2). Or keep `p≡9 mod 16` but take `ℓ≡51 mod 80`; again the sign holds, ρ=1 is impossible (both 51 and `9·51` are 3 mod 8), and now the factor classes 51 and 19 miss. These are misses for just the two factors, not all divisors.
+**Actual positive minimum.** Set `r=5`, `ℓ≡39 mod 80` and also require `p≡9 mod 16`. We may choose ℓ outside the exceptional set by fixed-AP PNT, and arbitrarily large p by CRT and Dirichlet. At `ρ=1` both (b),(c) need `m|9`, `5|q+1` and `16|q+1` (use `4|B`); neither `m=1` nor 9 works. At `q=ℓ`, `v=t=1` we get a site since `q|4p+5`, and `w=(q+5)/4`, so the guards hold at large p. It has `p≡41, q≡39, Q≡31 mod 80`, hence pays I in §1 and neither supplied factor pays II. The choice of p modulo 32 can be refined freely above 9 mod 16. In contrast, take `p≡1 mod 16` instead, keeping ℓ: now the same factor classes 39 and 31 both miss (2). Or keep `p≡9 mod 16` but take `ℓ≡51 mod 80`; again the sign holds, ρ=1 is impossible (both 51 and `9·51` are 3 mod 8), and now the factor classes 51 and 19 miss. These are misses for just the two factors, not all divisors. This paragraph excludes ρ=1 and exhibits a ρ=5 site in each case; it does not list all minimizing sites.
 
 ## 4. Many minimizers and no smaller site
 
@@ -109,11 +110,15 @@ Use the small-side lemma with
 
     ℓ≡11 mod 16,    ℓ≡−2 mod r.                                    (7)
 
-This gives `(−r/ℓ)=−1` by reciprocity. Further fixed coprime pins on ℓ are allowed. In (b), ρ=r would give `A=4(q+1)>q+r`, whereas (b) arose with A small. Otherwise `16ρ|r(q+ρ)` by `4|B`, so `ρ|m` and `m=ρ x` with `x|L`. Thus `ℓ x≡−1 mod 16`, giving `x≡13 mod 16` and `y=L/x≡9 mod 16`. Also `r|q+1`, so `2ρx≡1 mod r` and `8ρ=y+jr` with `0≤j≤7` by size. Modulo 16 this requires `j≡15`, impossible.
+This gives `(−r/ℓ)=−1` by reciprocity. Further fixed coprime pins on ℓ are allowed. In (b) **with ρ<r**, `16ρ|r(q+ρ)` by `4|B`, so `ρ|m` and `m=ρ x` with `x|L`. Thus `ℓ x≡−1 mod 16`, giving `x≡13 mod 16` and `y=L/x≡9 mod 16`. Also `r|q+1`, so `2ρx≡1 mod r` and `8ρ=y+jr` with `0≤j≤7` by size. Modulo 16 this requires `j≡15`, impossible.
 
 In (c) write `m=z x`, `ρ=z n` with `x|L` by `m|ρL`. If `r∤z`, `r|q+ρ` gives `n≡2x mod r`. This is impossible: n is odd in `[1,r]`, and `2x<r` for proper divisors x of L (L odd), while `2L≡8`. If `r|z`, then `ρ=z=r` and `A=4(xℓ+1)`; `m|A+ρ` requires `2x≡1`, again impossible.
 
-Only (a) remains. Conversely `(4p+r)/q` is integral for each listed m and 3 mod 4, so it supplies Q and u. All guards follow for large p. These arguments use (4) only. From here on r and then ℓ are fixed, sufficiently large in that order. We may prescribe `p≡1` at arbitrarily high fixed powers of any finite set of primes **other than ℓ**. In particular include r and all required 2-powers. To make solubility explicit, at the end choose a fresh large prime `λ≡3 mod 4` and prescribe `p≡−1 mod λ`. This gives `p=(4C−1)B−1`, `C=(λ+1)/4, B=(p+1)/λ`.
+This excludes every `ρ<r`. In (a), conversely, `(4p+r)/q` is integral for each listed m and 3 mod 4, so it supplies Q and u. All guards follow for large p.
+
+**Additional sites, not covered by the exit obstruction (Opus F1–F2).** In (b) at `ρ=r`, `A=4(q+1)`, so `m|L`, `v=4s`, `t=(q+1)/(4s)` and `w=(q+r)/(16s)`. Thus `m≡13 mod 16` by (7). Conversely at each such m and every `s` with `4s|q+1, 16s|q+r` (including 1), `q|pt+w` since `16s(pt+w)≡4p+r mod q` and `(16s,q)=1`. These are genuine sites; `4s|r−1` bounds s, and both guards hold for sufficiently large p. Thus the extra sites occur precisely when L has a divisor 13 mod 16. The sieve on L did **not** exclude that class.
+
+From here on **only (a) is tested**. Take r and then ℓ fixed, sufficiently large in that order. We may prescribe `p≡1` at arbitrarily high fixed powers of any finite set of primes **other than ℓ**. In particular include r and all required 2-powers. To make solubility explicit, at the end choose a fresh large prime `λ≡3 mod 4` and prescribe `p≡−1 mod λ`. This gives `p=(4C−1)B−1`, `C=(λ+1)/4, B=(p+1)/λ`.
 
 ## 5. The large labels: whole pivots, not just fixed factors
 
@@ -127,25 +132,25 @@ For each m impose on ℓ, at separate fresh odd primes not dividing `mr(r−1)`,
 |---|---:|---:|---:|
 | Q | q | 4 | r |
 | F | q | 1 | `4sw` |
-| rF | q | r | `4sw` |
+| rF | q | r | `4rsw` |
 | `g=4(⌈W/r⌉+i)−1` | qr | 4 | `4qe+r` |
 
 In the last line `e=r(⌈W/r⌉+i)−W`, `r g=Q+4e`. It is fixed because `e≡1/(2m) mod r`, `ir<e≤(i+1)r`. In particular `e≠1` since `2m≢1 mod r`, as in §4. Also `r∤sw` since `q≡−2m mod r`. All k grow linearly with p and are coprime to it. We may pin `p≡1 mod N` in each row since `ℓ∤N`.
 
-**The X pivots.** If opposite divisors of X alone suffice, write `X=X_k=dab`, `a≤b`, `k|a+b`. Then `ad=O(1)` since `b≥k/2`. Hence `N=4B a²d` by reducing `4BX=(A+B)k−N` modulo k. This fails by divisibility in every line except possibly F, where it would require `sw|X²` with `X=su`. The reserved prime in w divides neither s nor u (`p=qu−w`).
+**The X pivots.** If opposite divisors of X alone suffice, write `X=X_k=dab`, `a≤b`, `k|a+b`. Then `ad=O(1)` since `b≥k/2`. Hence `N=4B a²d` by reducing `4BX=(A+B)k−N` modulo k. For Q and g this fails by parity. For F and rF it would require `sw|X²`. At F we have `X=su`; the reserved prime in w divides neither s nor u (`p=qu−w`). At rF we have `X=wW`; the reserved prime π in s divides neither w nor W: `4w≡r−1`, `F≡−1`, `W=F−s≡−1 mod π` by the pins.
 
 If the external p is used on just one side of the ratio, there must be `D D'=X²`, `4D≡−1 mod k` (multiply `pa/b≡−1` by `4X/p`). Consequently
 
     4D=j k−1,    4B² D'=i' k−N²,
     (j k−1)(i' k−N²)=((A+B)k−N)².
 
-The positive j and i' are bounded by the product, so at large k only polynomial identities are possible. Comparing roots requires `j=(A+B)/N`. For F and rF this is `1/w,1/s` respectively; for Q it requires `r|q+4`, impossible since `m≢2 mod r`. For g it requires `N | 4e(qr+4)−rN=16e−r²`, impossible by size and parity.
+The positive j and i' are bounded by the product, so at large k only polynomial identities are possible. Comparing roots requires `j=(A+B)/N`. For F and rF this is `1/w,1/(rs)` respectively; for Q it requires `r|q+4`, impossible since `m≢2 mod r`. For g it requires `N | 4e(qr+4)−rN=16e−r²`, impossible by size and parity.
 
 **The C pivots.** Since `C=C_k` has `C+1<k`, we need `D D'=C²`, `4D≡−p mod k` as above using `4C≡1`. Thus
 
     4B D=N+j k,    4N D'=B+i' k.
 
-For large k, `j,i'≥0`. The case `i'=0` is impossible by size. For `j=0` only F could give an integer D, and `D=sw` fails: the reserved prime of w is absent from `C_F` since `F≡−1/r` there. For both indices positive they are bounded as before and comparing roots forces `j=N, i'=B`. This needs `N | B C`; here `(N,B)=1`. Then `N|k+1`, so `N|A+B` by the pin on p. This was just excluded for each row.
+For large k, `j,i'≥0`. The case `i'=0` is impossible by size. For `j=0` only F or rF could give an integer D. Both require `D=sw|C²`: the reserved prime of w is absent from `C_F` since `F≡−1/r` there, and π from s is absent from `C_{rF}` since `rF+1≡1−r mod π`. For both indices positive they are bounded as before and comparing roots forces `j=N, i'=B`. This needs `N | B C`. At rF this means `4sw|C_{rF}`, impossible by the same π. In all other rows `(N,B)=1`, so `N|k+1` and thus `N|A+B` by the pin on p, already excluded.
 
 **The Y pivots.** Only `O(T^{1/2+o(1)})` inputs in the interval can pay any one such pivot, even counting integers. Write `Y_k=dab`, `a≤b`, `a+b=h k`. Then
 
@@ -199,7 +204,7 @@ At S there are `O_J(1)` targets, so choose r sufficiently large first. At each s
 
 ## 7. Gap
 
-The construction is for large r, not a classification of defect 5 when §1's simple test fails. The minimum extends to almost the square of the least nonresidue, **not** to the whole region `p>200 v²q²`. Both exponents were free even at the competing sites; fixing `t=v=1` instead would have removed most of the problem. A proof by a minimum still needs genuinely later moduli or different labels, or an exit not constrained by (2)–(3). In particular the moved lifts here have fixed list lengths, not unrestricted height, and no assertion is made about solving the unrelated shifts of the same p. ES remains open.
+The construction is for large r, not a classification of defect 5 when §1's simple test fails. The minimum extends to almost the square of the least nonresidue, **not** to the whole region `p>200 v²q²`. Both exponents were free in excluding smaller defects. The obstruction to (2)–(3) applies only to the `t=v=1` minimizing sites. In particular a selector could try the additional nonunit minimizers when L has a divisor 13 mod 16; this note does not show simultaneous failure at those sites. The moved lifts here have fixed list lengths, not unrestricted height, and no assertion is made about solving the unrelated shifts of the same p. ES remains open.
 
 ## 8. Separate addendum after `dcdfff38b`: paying the exact REM family
 
@@ -211,20 +216,20 @@ The construction is for large r, not a classification of defect 5 when §1's sim
 
 A triple with first two denominators `X,pY` exists iff `D|Y²`: its third denominator must be `XY/D`, since `QY−X=pD`, and `KX−Y=D` gives the divisibility equivalence as `(K,D)=1`. Now
 
-    ρK=q+4ve,        qD−4vtY=v(e−t).                               (7)
+    ρK=q+4ve,        qD−4vtY=v(e−t).                               (8)
 
 Consequently whenever `v²(e−t)²<D`, payment of this pair is **equivalent** to
 
-    e=t,      4vt/g | Y,     g=gcd(q,v).                            (8)
+    e=t,      4vt/g | Y,     g=gcd(q,v).                            (9)
 
-Indeed `D|Y²` implies `D|gcd(D,Y)²`, which by (7) forces equality of the excess and t. At equality `D=4vtY/q` and `(q,t)=1` give exactly the other test. Sufficiency at `e=t` needs no size hypothesis. Under the geometric guards the size hypothesis holds in particular at `e=1`: `Q>4vtp/q`, `K≥3v` give `D>3v²tp/q−1/4>v²t²`. This distinguishes excess one from a generic Type I transition: for the pair above it needs **t=1** too.
+Indeed `D|Y²` implies `D|gcd(D,Y)²`, which by (8) forces equality of the excess and t. At equality `D=4vtY/q` and `(q,t)=1` give exactly the other test. Sufficiency at `e=t` needs no size hypothesis. Under the geometric guards the size hypothesis holds in particular at `e=1`: `Q>4vtp/q`, `K≥3v` give `D>3v²tp/q−1/4>v²t²`. This distinguishes excess one from a generic Type I transition: for the pair above it needs **t=1** too.
 
 **Second split.** If `e=t`, then `qa+t=wK` and `4tY=q(uK−a)`. Thus another sufficient condition is `qa|Y, t|Y`: the divisors `qa,t` are opposite modulo K, giving
 
-    pY,    wY/(qa),    wY/t.                                      (9)
+    pY,    wY/(qa),    wY/t.                                      (10)
 
 In particular at `e=t=1` the divisibilities follow already from `(q,a)=1` and `p≡1 mod 4a`: the second identity gives `q|Y` and the pin gives `a|Y`. This needs neither `4|a` nor `p≡1 mod v`.
 
-**Application.** In REM §§3–3.1 take `q=f`, `t=1`, `ρ=5`, `w=(f+5)/(4v)`, `a=(w+1)/5`. For the arbitrarily large f there, take `f>80v`. We have `v≡3 mod 4`, `v≡1 mod 5`, `f≡−1 mod 16`, `f≡1 mod 5`, so `w≡−1 mod 20`. In particular `4|a` and `e=1`. Since `4a<f≤H` and f is prime, (7) of REM gives `p≡1 mod 4a`, hence (9). Also `p≡1 mod 16v`, so `Y≡va≡0 mod 4v`. Thus (8) pays on Q. In both triples `pY` is the only p-multiple for p sufficiently large: `p∤XY`, and `w<p`. The triples are distinct: `Y=qX/5` by `q+4v=5K`, so the small denominator `wY/(qa)=wX/(5a)` in (9) is strictly less than X, whereas `XY/D=qX/(4v)>X` in (8).
+**Application.** In REM §§3–3.1 take `q=f`, `t=1`, `ρ=5`, `w=(f+5)/(4v)`, `a=(w+1)/5`. For the arbitrarily large f there, take `f>80v`. We have `v≡3 mod 4`, `v≡1 mod 5`, `f≡−1 mod 16`, `f≡1 mod 5`, so `w≡−1 mod 20`. In particular `4|a` and `e=1`. Since `4a<f≤H` and f is prime, REM (7) gives `p≡1 mod 4a`, hence (10). Also `p≡1 mod 16v`, so `Y≡va≡0 mod 4v`. Thus (9) pays on Q. In both triples `pY` is the only p-multiple for p sufficiently large: `p∤XY`, and `w<p`. The triples are distinct: `Y=qX/5` by `q+4v=5K`, so the small denominator `wY/(qa)=wX/(5a)` in (10) is strictly less than X, whereas `XY/D=qX/(4v)>X` in (9).
 
-Finally `p≡1 mod 80v`, so `u=(p+w)/f≡0 mod 20` and `Q=4vu−1≡−1 mod 80v`. Both tests (2) pay with `E=Q`. Type I is (8) again, with denominators `X,pfX/5,fX/(4v)`. In II the tuple is `(5,f,4v,u/20)`; both diagonals `Q,4f·4v·(u/20)−1` tend to infinity with p at fixed small data. The force here is the **particular** excess, parity and p pins. Neither (8) nor (9) obtains such a site at an arbitrary prime. The screens of §0 still apply: the families use the signed prime seed, no extra even multiplier is forced or used by the general tests, and there is no composite or (★) lower bound.
+Finally `p≡1 mod 80v`, so `u=(p+w)/f≡0 mod 20` and `Q=4vu−1≡−1 mod 80v`. Both tests (2) pay with `E=Q`. Type I is (9) again, with denominators `X,pfX/5,fX/(4v)`. In II the tuple is `(5,f,4v,u/20)`; both diagonals `Q,4f·4v·(u/20)−1` tend to infinity with p at fixed small data. The force here is the **particular** excess, parity and p pins. Neither (9) nor (10) obtains such a site at an arbitrary prime. The screens of §0 still apply: the families use the signed prime seed, no extra even multiplier is forced or used by the general tests, and there is no composite or (★) lower bound.
