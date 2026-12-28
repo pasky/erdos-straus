@@ -4,11 +4,11 @@
 
 Result: At `D=km≥2, p≤8D²−11D` (more generally §5's head test), **any nonzero period on the signed two-tape subgroup** with A-runs divisible by k and B-runs by m (original coordinates) gives a positive winding-one word there. The positive monoid is free on its one-turn words. Nonzero period, occurrence of a χ-negative element and positive winding one on this subgroup each amount to Type II with multiplier divisible by D. With the single-row test (automatic in this range), odd signed twisted symmetry forces a positive word at multiplier **exactly D through the same coarse center**.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign and base geometry), quadratic reciprocity; §§4,8's infinite examples also Dirichlet. §4 finite controls EVIDENCE as specified there.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign and base geometry), quadratic reciprocity; §§4,8's infinite examples also Dirichlet. §4 finite controls EVIDENCE as specified there. §5's `D=2` signed word CERTIFIED (two engines: lane's integer matrix and sign calculation, Opus's independent exact Rademacher and matrix replay).
 
 Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. At 3361 the theorem applies at D=29; the first pin's weaker `D≥√p` missed it (EVIDENCE, §4 replay). Signed symmetric supply with no size test can fail to pay at its D (§5), and even simultaneous congruence tests do not supply a center (§8). No ES proof or eventual assertion.
 
-Review: §§0–4 at `727e902cf`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUS](../../data/z123/xreview/REVIEW_TWIST_OPUS.md) at `b204c3379`: ACCEPT-WITH-FIXES, required F1–3 applied. Line-by-line proof and independent signed strip, period and tuple replays in the stated ranges; not an audit of EISEN's modular or slit theorems. Optional F5 corrected in the report at `977db3c19` (includes a replay of the §5 counterexample): only `3⇔4, 3→2→1` are claimed at all D. Not a general review of §§5–8 or their §0 summaries.
+Review: §§0–4 at `727e902cf`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUS](../../data/z123/xreview/REVIEW_TWIST_OPUS.md) at `b204c3379`: ACCEPT-WITH-FIXES, required F1–3 applied. Line-by-line proof and independent signed strip, period and tuple replays in the stated ranges; not an audit of EISEN's modular or slit theorems. Optional F5 corrected in the report at `977db3c19` (includes a replay of the §5 counterexample): only `3⇔4, 3→2→1` are claimed at all D. R2: §0 changes and §§5–8 in `727e902cf..beae6876b`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUSC](../../data/z123/xreview/REVIEW_TWIST_OPUSC.md) at `65de9c507`: ACCEPT-WITH-FIXES, F1–8 applied (including R1 overlap). Proof checked by hand; replays of the head tests (float grid), `D=2` word, sampled signed stripping and exact center tiles, and §8 matrices at 4201 and 604801. §§1–4 taken from R1 except the interface; no re-audit of EISEN (5), WINDSEMI's hand sign count, ORBIT comparison, F1–3 screen rows or composites, and no numerical replay of the congruence approximation.
 
 Triage: BARRIER-SCOPED (§8 local impostor; scoped descent and open supply otherwise)
 
@@ -19,7 +19,7 @@ STATUS delta: none
 |F1 odd squares|The χ-negative test uses `(−1)^ν=χ` at p. A square has no negative unit sign. Positive primitive words would violate Type II T1 there.|
 |F2 numerator eight|The aligned window uses `4=(2)(2)`. No even D or even final multiplier is forced: such a multiplier is necessary for 8-Type-II. No transfer at 241; 131 outside the prime class.|
 |F3 composite zeros|Primality in §3 forces `e=−1` from `e|p` in a degenerate signed head. Use the actual prime slit realization at p, not primitivity at `pD` or a composite; no supply asserted at 4545.|
-|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The strengthened tests cover all six small `II₁` controls (§5); the first pin's larger-D requirement misses 7/8 of §4's panel and 38/147 below 2000 (§4, EVIDENCE).|
+|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The strengthened tests cover the six `II₁` zeros among the standard controls `13,37,97,181,193,241,409,3361` (§5); the first pin's larger-D requirement misses 7/8 of §4's panel and 38/147 below 2000 (§4, EVIDENCE).|
 
 ## 1. Statement: a character test without positivity
 
@@ -30,7 +30,7 @@ Use the **original** charts of EISEN throughout. Set
 
 Here k,m are positive integers; they need not be coprime. L is a free group with the displayed generators; use diagonal-1-mod-4 lifts. Thus `X∈H` gives two **signed** reduced words `X,Y=ΔXΔ⁻¹∈L`. A positive pair means X letter-positive, Y letter-negative. By EISEN §§6,8,10, nonempty such pairs are based directed returns at the actual prime p; the first and last letters are A on X and inverse B on Y. Both words are mixed. For the normalized second tape of [SPLICE](../z120/SPLICE.md) these divisibilities are reversed: A exponents divisible by m, B by k.
 
-**Theorem.** For `D≥√p`, H is generated by
+**Theorem.** For `D≥√p` (or, more generally, under the head test of §5), H is generated by
 
 * simultaneous parabolics and signed three-run pairs;
 * products obtained by switching to the `Δ′` portal on (5) below, using the same generators at that portal and switching back. One uses the reverse portal direction in the second switch; nested traversals are allowed.
@@ -60,7 +60,7 @@ Then
 
     CF=ab+eh,        i C=bj+h,        j F=ai+h.                      (1)
 
-If `D≥√p`, **either `h=0` or `CF=0`**. More generally the same holds if `ΔX=YQ` with target marking `Q=Δ′` instead of Δ.
+If `D≥√p` (or under §5's head test), **either `h=0` or `CF=0`**. We first prove the `D≥√p` case; §5 gives the refinement. More generally the same holds if `ΔX=YQ` with target marking `Q=Δ′` instead of Δ.
 
 First dispose of the case `X₁=Y₁=I`. This is impossible at `Q=Δ` by the bottom-right entries, and at `Q=Δ′` the off-diagonals and top-left entry give `i=−b, j=−a, p=4Dab+1`, so `C=F=0`. Otherwise take z on the positive imaginary axis and put
 
@@ -117,7 +117,7 @@ so `n≥kC`; similarly the third absolute Y exponent is at least `mF`. Removing 
 
 ## 4. Nonvacuity, and the missing supply
 
-**Finite controls (EVIDENCE, exact integer search, one engine with independent Opus replay using the same bounds).** For `p=3361` the two unordered Type II tuples are `(a₀,b₀,d,D₀)=(5,34,1,5),(1,29,10,29)` by [UNWIND](../z120/UNWIND.md) §6's tiny exhaustive test. Neither multiplier reaches `√p`, so **all** the groups of the theorem have zero winding there. This is stronger than failure of the original Fricke symmetry at this example: even signed words of unlimited length at *all these larger* tilts cannot repair it. The smaller tilts 5 and 29 really do admit winding one. The same UNWIND §6 code with `p` running over `13,37,97,181,193,241,409,3361` gives maximum multipliers `2,5,5,23,5,3,8,29` respectively (EVIDENCE, single replay). In particular **181** has no `II₁` but the large-tilt exit occurs, at `(1,2,1,23)`. No inference about `r_sym` is used.
+**Finite controls (EVIDENCE, exact integer search, one engine with independent Opus replay using the same bounds).** For `p=3361` the two unordered Type II tuples are `(a₀,b₀,d,D₀)=(5,34,1,5),(1,29,10,29)` by [UNWIND](../z120/UNWIND.md) §6's tiny exhaustive test. Neither multiplier reaches `√p`, so **all groups with `D≥√p`** have zero winding there. This does not apply to the `D=29` group covered by §5. This is stronger than failure of the original Fricke symmetry at this example: even signed words of unlimited length at *all these larger* tilts cannot repair it. The smaller tilts 5 and 29 really do admit winding one. The same UNWIND §6 code with `p` running over `13,37,97,181,193,241,409,3361` gives maximum multipliers `2,5,5,23,5,3,8,29` respectively (EVIDENCE, single replay). In particular **181** has no `II₁` but the large-tilt exit occurs, at `(1,2,1,23)`. No inference about `r_sym` is used.
 
 Thus `∃k,m, km≥√p, ν|H≠0` is **strictly stronger than Type II**, failing at seven of those eight primes (all except 181) and at 38 of the 147 primes `p≡1 (4)` below 2000 (Opus §2; replayed here). For comparison, requiring some multiplier in (7) still misses 12 of those 147. To reproduce, order `a≤b`. Positivity of `e₀=(a+b)/d` and `e₀≤a+b≤ab+1` give `p≥(4D₀−1)ab−1≥4D₀−2` and `p≥(4D₀a−1)a−a`, yielding the exhaustive bounds below. In particular **`D>(p+2)/4`** gives only zero winding in the regime of §1.
 
@@ -142,11 +142,11 @@ print([p for p,D in zip(primes,best) if 8*D*D-11*D<p])
 PY
 ```
 
-For nonvacuity in a Mordell class modulo 840 take `p≡1 (840), p≡−7 (52)`. This is a reduced progression by CRT. For all sufficiently large such primes set `D=(p+7)/52`, `k=D,m=1`. Then `D>√p` and `(a₀,b₀,d,D₀)=(1,13,2,D)` works. Arbitrarily high positive powers exist, as do signed words, for example conjugates by arbitrary elements of `〈A^(pk),B^m〉`. This illustration **uses a known solution** and is not an independent source. No upper restriction on D was assumed in the argument.
+For nonvacuity at primes `≡1 (840)` take `p≡1 (840), p≡−7 (52)`. This is a reduced progression by CRT. For all sufficiently large such primes set `D=(p+7)/52`, `k=D,m=1`. Then `D>√p` and `(a₀,b₀,d,D₀)=(1,13,2,D)` works. Arbitrarily high positive powers exist, as do signed words, for example conjugates by arbitrary elements of `〈A^(pk),B^m〉`. This illustration **uses a known solution** and is not an independent source. No upper restriction on D was assumed in the argument.
 
 The theorem replaces a positive integral primitive by *any* nonzero period, but only on the intersection of two generally thin groups. The full-level result EISEN §5 is not a surjectivity result on this intersection. It is not enough to realize a negative matrix modulo p: its scaled conjugate must actually be in the same free subgroup, not just satisfy all the congruence conditions of L. The two parabolics always common to the groups, as well as (5) whenever available, have exactly zero weight. No lower bound on the positive supply at one prescribed prime is asserted.
 
-## 5. Stronger threshold, including all six small `II₁` controls
+## 5. Stronger threshold, including the six `II₁` zeros among `13,37,97,181,193,241,409,3361`
 
 Hereafter `D≥2`. Define the **head test** as follows. Put
 
@@ -173,7 +173,7 @@ since `a+b≤ab+1`. Thus `4D≤2ab+4−λ+2λ²+1/(1−λ)<2ab+6` and `ab≥2D�
 
     p ≥ (4D−20/17)ab−23/17 ≥ 8D²−(8+40/17)D+1 > 8D²−11D.
 
-This also shows that any N in the single-row test under (7) is `<2D−2` (its bound on `|e|` is stronger). The row intervals are then disjoint since `N+1<2D`.
+This also shows that any N in the single-row test under (7) is `<2D−2` (its bound on `|e|` is stronger). The intervals centered at `4DN` and `4D(N+1)` have radii `N+1` and `N+2`. For `N≤2D−3` their sum `2N+3` is strictly below the separation `4D`, so no two rows occur.
 
 **Controls.** In the order `13,37,97,181,193,3361`, take `D=2,5,5,23,5,29` respectively. All have a positive winding-one word with exactly that ET multiplier by §4; all but 13 and 193 satisfy (7). For 13 and 193 use `(1−λ)|4DN−p|≤N+1+λ`: respectively `N=2,10` alone survive, `e=3,7`. Taking `λ<.147,.053` respectively, (6) requires `|h|≤1` by
 
@@ -181,11 +181,11 @@ This also shows that any N in the single-row test under (7) is `<2D−2` (its bo
 
 Neither `h=±1` passes (6) by substitution. For 3361 this is **a different range** from §4: `D=29<√3361`. There is no assumption on the least odd winding subject to the *unscaled* Fricke symmetry.
 
-**Why not all D?** At `p=3361, k=2, m=1` take X in the scaled generators `A²,B` with successive signed powers
+**Why not all D?** (Signed word CERTIFIED by two engines, §0 and [Opus §1](../../data/z123/xreview/REVIEW_TWIST_OPUSC.md).) At `p=3361, k=2, m=1` take X in the scaled generators `A²,B` with successive signed powers
 
     (1,−2,−4,−4,1,−3,395).
 
-Direct multiplication gives `X₂₁=2p X₁₂`; hence `Y=ΔXΔ⁻¹` is the transpose rescaled back into L, with the reversed list of powers negated, beginning B. Its ν is `−1`: the sums of X signs including and excluding the two ends are `−1,−3`, respectively (EISEN (5) and [WINDSEMI](../z116/WINDSEMI.md) §§5,18 or just multiply with the Φ product law). There is **no** even multiplier by §4. In §2 this word has `(a,b,e,i,j,C,F,h)=(1,395,−201,−2,−3,602,7,−19)`. Nonzero winding, even on the exactly tilted symmetric locus, is not by itself a positive primitive at its own D.
+Direct multiplication gives `X=[−20349303,−12878;−86565916,−54783]`, with `X₂₁=2p X₁₂`; hence `Y=ΔXΔ⁻¹` is the transpose rescaled back into L, with the reversed list of powers negated, beginning B. Its ν is `−1`: the sums of X signs including and excluding the two ends are `−1,−3`, respectively (EISEN (5) and [WINDSEMI](../z116/WINDSEMI.md) §§5,18 or just multiply with the Φ product law). There is **no** even multiplier by §4. In §2 this word has `(a,b,e,i,j,C,F,h)=(1,395,−201,−2,−3,602,7,−19)`. Thus dropping the tests invalidates both §1's `1→4` (even `2→3`) and §6's exact-multiplier implication: `X₂₁=2p X₁₂` is precisely (8), the winding is odd, yet there is no `D₀=2`.
 
 ## 6. The signed normal form and the exact multiplier
 
@@ -216,7 +216,7 @@ Conversely the entry equation gives star symmetry. In particular every positive 
    Use these at Δ, and their T-conjugates at `Δ′`.
 3. For `e=−1` use instead the portal changes `L(z)` of (5), `ab=N`, from Δ to `Δ′`, and their inverses returning. Indeed `T L(z) T⁻¹=L(b,a)⁻¹`, applying conjugation on both tapes.
 
-Here the same-row assertion does work: (3) gives `ab=CF` and `|e|=|a/j+b/i|≤|a|+|b|≤ab+1`. It is `S((a,b),(−C,−F))` in case 2; conversely the equations of distinct labels imply (1) at `h=0` since `ai=−b′j` and `−ia′=bj`. When `e=−1` the same factor equals `L(z)L(z′)⁻¹`. Thus §§2–3 give generation by this list even in the signed case.
+Here the same-row assertion does work: (3) gives `ab=CF` and `|e|=|a/j+b/i|≤|a|+|b|≤ab+1`. It is `S((a,b),(−C,−F))` in case 2; conversely the equations of distinct labels imply (1) at `h=0` since `ai=−b′j` and `−ia′=bj`. When `e=−1` the same factor equals `L(z)L(z′)⁻¹`. Thus §§2–3 give generation by this list even in the signed case. Under the single-row test the two nonparabolic kinds **never coexist**: for `e≠−1` there are no portal changes, so a list starting at Δ stays there; for `e=−1` the only nonparabolic factors are `L(z)` and their inverses. With no row there are only parabolics.
 
 Reduce by adding adjacent parabolics of the same kind at a marking, cancelling inverses, and combining `S(z,z′)S(z′,z″)=S(z,z″)` within each marking (delete a loop with identical labels). These are matrix identities on both tapes. A reduced list is unique.
 
