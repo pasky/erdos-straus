@@ -2,24 +2,24 @@
 
 ## §0
 
-Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half.
+Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half. **R2:** on a Fricke-symmetric odd path, strict one-tape coverage by half-cost donors pays `II₁`; at exact touch a gap consisting of A's alone still pays for winding below nine.
 
-Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound.
+Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound. §§8–10 (R2) additionally use [FLOW](../z120/FLOW.md) §14.3's Fricke geometry, [LOAN](LOAN.md) §§1–3 at `0cc1444e7` (arguments supplied here for the needed cases), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and Dirichlet.
 
-Scope: At a supplied candidate; the isolation primes have ★. No existence of a pair at every prescribed prime, and no claim of ES or eventual ES.
+Scope: At a supplied candidate; the isolation primes have ★. No existence of a pair at every prescribed prime, or supply of R2's projected matches; no claim of ES or eventual ES.
 
-Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–7 not covered there.
+Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–10 not covered there.
 
-Triage: BARRIER-SCOPED (§§4–7 turn isolation; §§1–3 candidate/loan-level results NULL)
+Triage: BARRIER-SCOPED (§§4–7 turn isolation; §§1–3,8–10 candidate/loan-level results NULL)
 
 STATUS delta: none
 
 |Screen|Where it enters|
 |---|---|
-|F1 odd squares|The inner diagonals have opposite Jacobi signs, impossible on units at a square; §3's ν=1 walks need the negative character by EISEN (5). No assertion on scaled solutions.|
-|F2 numerator eight|The switch needs no even ET multiplier and does not ensure one. No implication at 241; 131 outside the prime class.|
-|F3 composite zeros|The input is prime; no guarantee of a pair or switch at 4545.|
-|F4 restricted|The two B lengths may both change; §3 uses no ★. No claim of ★, of the López line, or of any fixed restriction at 3361 or the other controls.|
+|F1 odd squares|The inner diagonals have opposite Jacobi signs, impossible on units at a square; §3's ν=1 walks need the negative character by EISEN (5). R2 uses a negative fixed form; no assertion on scaled solutions.|
+|F2 numerator eight|The switch needs no even ET multiplier and does not ensure one. R2's `II₁` multiplier is odd. No implication at 241; 131 outside the prime class.|
+|F3 composite zeros|Prime-level slit geometry and strong connectivity; no guarantee of a pair or switch at 4545.|
+|F4 restricted|The two B lengths may both change; §3 uses no ★. No claim of ★ or of the López line. R2's symmetric payment is `II₁`, so its sufficient coverage conditions cannot hold at 3361 (nor at other `II₁` zeros).|
 
 ## 1. The exceptional partner
 
@@ -272,3 +272,78 @@ since `H≫W`. Both ranges summed over n, boxes and divisors cost `o(X/(W³ log 
 **Finally the two new inner turns.** The fractions in (9) for the planted pair and their inverses under the label equivalence have positive rational representatives of height `O(W)` (use `S≡E/(4u)`, `w≡W/(4Z)`). Equality up to sign with an inner fraction `E*/(4d*)` or `W*/(4d*)` lifts to positive rational equality by the `O(√p)` height bound. These fractions exceed one and have **reduced** denominators divisible by four; of the planted representatives only `E/8,W/8` qualify. Thus `d*=2`. Matching the offsets in the same role forces both offsets equal. Then `u*|uS, u*≡2 mod E, u*≥E+2` forces `u*=u` by list 1, which gives the same pair as above. If `W*=E`, then `w*|uS` is `−2 mod E`, excluded by list 1. If `E*=W`, then `u*|Zw` is `2 mod W`, excluded by list 2. This proves the theorem. ∎
 
 **Residual bridge.** The arithmetic determines an inexpensive **direct** way back when (6) holds, and §3 says exactly how much freedom changing a loan's position gives for the indicated signed targets. I cannot force two half approaches at a prescribed prime. Nor does an arbitrary supply of them with the external negative sign force (6). A different route would be to use two distinct projected loans on an actual minimum odd return: locate two occurrences at the positions (7) after **one simultaneous** retiming, or prove that avoiding these segments forces a cheaper odd return. SWITCH §4 then needs no retained turn at all. The isolated examples do not test minimality or that joint positioning.
+
+## 8. R2: a symmetric odd return at every prime and a one-sided payment
+
+The rest is a separate argument in the **undeleted** directed graph. Normalize both tapes as in §1. A star reverses a path and applies Fricke `z↦−1/(pz)`, so its two normalized words are the reversed words with tapes exchanged (FLOW §14.3). Write `rev` for reversing the order of the letters, keeping signs. A symmetric based return P means `F_P=rev G_P` on its two tapes. Take odd winding r; it need not be minimum. For `r=1` this is exactly `II₁`, Type II with multiplier one: equality with the reverse on three-run tapes forces equal middle powers and conversely `D₀=1` in EISEN §6 gives that equality.
+
+**Midpoint.** There is a distinguished cut `(a,b)` on P, with `a+b=L`, the common letter length of the tapes. At every feasible cut `(i,j)`, i.e. a pair of prefix lengths realizable together by retiming P,
+
+    i>a  ⇒  j≥b,           j>b  ⇒  i≥a.                              (15)
+
+In particular the f letter numbered `a+1` by itself, with its projected prefix, forces **the entire midpoint** on any other directed path sharing that prefix. The corresponding g assertion holds at `b+1`.
+
+To see this use original g coordinates, `D=diag(p,1)` and `γ=F_P`, so `Dγ=γᵀD`. The lift of Fricke followed by γ is a half-turn interchanging the starting and ending cells. Indeed it exchanges these cells and squares projectively to the identity by the matrix relation. Use the geodesic between a generic starting point and its image, as in FLOW §14.3. It reads P by positivity and the two free tile trees. Its midpoint cannot lie on a private slit: a half-turn preserves any line through its center but exchanges the two slit systems. A common slit also cannot be crossed. Thus the fixed point gives an open cell, and the two pre-midpoint counts a,b add to L by symmetry. A private slit and its image under the half-turn are **disjoint**: if they crossed, their unique intersection would be fixed. In particular f letter `a+1` is separated from the starting cell by the g slit numbered b, its mate. Any directed lift crossing that f slit first reaches the g prefix through b, by the g tree. The same holds with the tapes exchanged, and the last pre-midpoint and first post-midpoint letters in each order exist: if one prefix length were zero the other would be L. The tile bound (16) just below excludes these two extreme cuts.
+
+Explicitly a cell with f and original g prefixes `X,Y` has relative matrix `M=Y⁻¹DX`. The star on cells transposes M, since the chart pairs go to `Y^(−ᵀ),X^(−ᵀ)`; the integral lifts have diagonal entries `1 mod 4`. At the midpoint
+
+    M=[−U,z; z,−K],      UK−z²=p,      |z|<min(U,K),     U,K>0.       (16)
+
+Indeed `γ=X Yᵀ` by the reversed words, so `Dγ=Y M Yᵀ`; `Dγ` is negative definite by the negative sign of the diagonals at odd r (the number of B runs of each tape is r). The fixed point in f coordinates is `(z+i√p)/U`, inside the quadrangle `|Re x|<1, |x|²>|Re x|`, giving the bounds. For `X=I,Y=DγD⁻¹` the matrix is `Dγ⁻¹`, for `X=γ,Y=I` it is `Dγ`. In either case `|M₂₁|<|M₂₂|` fails: the lower-left entry of `γ=A^i B^j⋯A^k` strictly dominates both diagonal entries in magnitude by the positive even continuants.
+
+**Existence of symmetric odd P.** This does not require `II₁`. Take an odd prime `U≡3 mod 4` with `(p|U)=−1` by Dirichlet, and an even z with `z²≡−p mod U`. Choose `|z|<U` and set `K=(p+z²)/U≡3 mod 4`. If necessary exchange U,K and reduce z modulo twice the smaller diagonal. This terminates with (16): whenever `|z|>K`, `K<U`; exchange and reduce, preserving determinant and both diagonal classes. Such a matrix gives a genuine cell. Choose X in the level-two shear group with bottom row spanning the row line of M modulo p, possible since the two shears generate `SL₂` over the prime field. Then `Y=D X M⁻¹` is integral by that line, of determinant one, level two with the prescribed lift modulo four, so also in the group. In the f quadrangle the point of (16) and its M-image are interior points (the latter equals `−1/x` at x the fixed point). The cell is Fricke fixed. Reach it from O by strong connectivity, choosing the resulting X,Y lift instead; M is unchanged. Follow the path by its star: `Dγ=Y M Yᵀ` forces negative diagonals, hence odd winding, and symmetry is automatic.
+
+**One donor.** If a directed O-return C of winding c shares the f prefix of P through `a+1` or the g prefix through `b+1`, then a directed symmetric return of winding `2c−r` exists. More generally the two prefix lengths `i,j` shared separately suffice if `i≥a, j≥b`. Both prefixes can be used up to the open midpoint cell by retiming (join interior points by generic geodesic segments; both free tree itineraries are preserved). Writing `P=J J*` and `C=J V` at that cell gives `V* V` of the asserted cost by additivity on cycles and star symmetry. Equivalently its element is `C* P⁻¹ C`. It is nonempty by parity. In particular a donor of cost `(r+1)/2` pays `II₁`. At a **symmetric odd minimum**, no cheaper match is possible even on just one tape beyond its midpoint index.
+
+## 9. Two donors at a touch
+
+Let C,D be directed O-returns both of cost `(r+1)/2`. Write i for the longest common f prefix of C,P and `L−j` for the longest common f suffix of D,P (lengths in letters). If `i>j`, one exceeds the corresponding midpoint length and §8 pays by C or `D*`. Suppose `i=j`. We may assume `i=j=a`, and that the g prefix and suffix lengths are `b−α,a−β`, respectively, with `α,β≥1`; otherwise §8 again pays. Thus on g the **uncovered** letters are from `b−α+1` through `b+β` inclusive.
+
+**Touch theorem.** Suppose these uncovered g letters are all A. Then either there is a payment as in §8, or
+
+* `α=β=1`; the uncovered block is a whole A-run, on each tape under star;
+* the signed loan has shape `A^u B^v A^w, A^S B^n A^(−2) B^h A^Z` after possible reversal, and **`r≥8n+1≥9`** in the orientation below.
+
+In particular one-sided coverage, even non-strict, suffices with this gap at any odd `r<9`. Exchange tapes throughout for the other projected test. The gap hypothesis concerns only projected letters, not the financing of an edge at a specified retiming.
+
+**Actual loan.** As in LOAN §2 the two shared cuts `(a,b−α)` and `(a,b+β)` give open cells on P. For the first take the common starting lift of P and C. In each tile tree the prefix endpoint is the median of the three tiles of this starting cell and the two ending cells. The median tiles overlap: otherwise an open side half-plane of one separates its interior from the other, while at least two of the three endpoint cells lie on the median's side. A geodesic joining these two must visit the other median's interior, impossible. Use terminal lifts for D. Retiming P through these ordered cells and the midpoint is possible by the same tree argument. Follow D up to the second cut, g **backwards** to the first, then C to the end. This is the walk of `D P⁻¹ C`, winding one.
+
+On g the reversed A's survive reduction: the preceding and following letters if present must be B by maximality. On f the remaining word is positive, starts and ends A and is nonempty, since the two projections determine one another and the winding is nonzero. The f letters immediately on either side of the cut must be B when present: the corresponding P letters are A by star. Hence neither f portion is empty. The g word also has positive outer A powers: it starts and ends in A up to signs by the common-side rule, and all its entries are of the same strict sign because those of the positive f word are. An exterior A power of negative sign would give opposite signs in the relevant column or row by dominance of the changed column of an alternating product of doubled nonzero powers (reverse for the other end). Thus both g portions are present. By EISEN (5) or LOAN §3, four times the winding is the sum of f exponent signs plus the sum of g exponent signs **excluding both ends**. Indeed in `(Φ+2e)/3` initial and final original B powers contribute zero, and multiplying by successive alternating runs gives the sum of the remaining signs by the continuant recurrence (WINDSEMI §§5,18). Therefore the total number of runs is eight: at least three on f and five on g, forcing precisely
+
+    A^u B^v A^w,       A^S B^n A^(−α−β) B^h A^Z.
+
+Here all letters except the indicated negative power have positive exponents. The f cut is after `A^u B^i₀` with `0<i₀<v`. Moreover the reversed stretch was the **whole** g A-run of P. Indeed in C,D combined the number of B-runs is `2r+2`. The used parts of P contribute `2r` (no B split or lost); the retained D prefix and C suffix each supply two more B-runs. On f both joins are A against B, so the two necessary merges must both be on g. This forces B immediately before and after the block on P. The same holds at the mate run on f by star.
+
+**The centered equation.** Write `q₀=4nS−1`, `q₁=4hZ−1` and `d=pn−q₀u=q₁w−ph` by multiplication as in LOAN (4) (or compare `vp=q₀Z+q₁S+(α+β)q₀q₁`, `vu=−n(α+β)+(n+h+4nh(α+β))Z` and the reversal). It cannot vanish: `q₀|p` would contradict `q₀≡3 mod 4`. Reversing both walks if necessary, with donor roles exchanged, take `d>0` and relabel α,β. Just before reversing the g letters the relative matrix in original g coordinates is (8) with `E=4Su−p, l=S−i₀ E, k=q₀+4i₀d`. Going backwards β letters to the midpoint multiplies this matrix on the left by `B^(−β)`. Comparing with (16) gives
+
+    z=2d,   K=q₀+4i₀d,    U=E−4βd,    i₀ U=S+βq₀+d.                 (17)
+
+In the f chart of the midpoint the last A entrance has endpoints `−1,0`. It must be crossed **before** the α g A letters on the approach to the midpoint, on a retiming through the first cut. These g letters are positive translations through verticals in the original g chart. Thus an interior point of that f side maps under M to the left of the vertical at `−(2α−1)`. The real images of its endpoints are `−(U+2d)/(K+2d)` and `−2d/K`. Similarly the outgoing f A side on `0,1` is crossed **after** the β g letters, and has endpoint images `−2d/K,(U−2d)/(K−2d)`. There is no pole on these intervals, so the inequalities are strict:
+
+    U>(2α−1)K+4(α−1)d,           U>(2β−1)K−4(β−1)d.                 (18)
+
+But `S≤q₀/3` and (17) give `U≤(β+1/3)K−4βd+d`. The second inequality rules out `β≥2`. Thus `K<U≤4K/3−3d`, so also `α=1` and `i₀=1`. In fact
+
+    U−K=S−3d < K/(4n)−3d.                                         (19)
+
+## 10. The forced cost at the center
+
+Delete the final A on each midpoint prefix. The remaining positive normalized words end in B by §9. Let their numbers of B-runs be m and l, so `m+l=r`. Use X for the remaining f prefix and Y for the **original** g prefix (before normalization). Algebraically, with no new overlap required,
+
+    Y⁻¹ D X=B⁻¹ M A⁻¹=[4K−U, 2d−2K; 2d+2K, −K],
+
+where D here is the diagonal matrix, not a donor. The terminal ratios obey
+
+    x=−X₁₂/X₁₁ ≥ 2m/(2m−1),          0<y=−Y₁₂/Y₁₁ ≤ 2l/(2l+1).
+
+Indeed x is the negative continued fraction of the doubled powers in reverse, dropping the initial A; y is the reciprocal of the negative continued fraction of all `2l` doubled powers in reverse on the normalized tape. Each is bounded by taking all the digits 2, by monotonicity of `t↦2−1/t` and the corresponding larger-digit maps. Taking the top row gives
+
+    x=(2(K−d)−yK)/(4K−U−2y(K+d)).
+
+The denominator is positive by (19); the ratio increases with y by determinant p. Thus using the upper bound for y and the lower bound for x gives
+
+    U−K ≥ (K−2d)/(2m)+(K+2d)/(2l+1)+K/(2m(2l+1)).
+
+Combine with (19). Since `2d/(2m)≤d`, we have `1/(2m)+1/(2l+1)<1/(4n)`. The left side is at least `4/(2r+1)`, proving the touch theorem. ∎
+
+**Gap for R2.** This is not a way to force symmetric payment at every p. Even the least odd cost among symmetric returns need not be the unrestricted least odd cost. What is missing is a donor touching or exceeding the midpoint, with the indicated letter restriction at equality. The crossed prefix test above need not keep any turn of an independently supplied exceptional pair. It does not settle B-only or mixed gaps, or give a switch for every `d>1` in ORDER's broader regime.
