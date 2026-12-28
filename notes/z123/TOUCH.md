@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At exact one-tape touch, *any* mixed-center gap must stop strictly inside runs at both outer ends, with at least one of its two halves a single power; *any* equal-center gap is excluded at odd degree below nine for half-cost donors. Mixed touch actually occurs at 3361 with two degree-two donors.
+Result: At exact one-tape touch, *any* mixed-center gap must stop strictly inside runs at both outer ends, with at least one of its two halves a single power; *any* equal-center gap is excluded at odd degree below nine for half-cost donors. Mixed touch actually occurs at 3361 with two degree-two donors. §6: each single-side packet has a two-diagonal switch paying `II₁` under one divisibility, with an independent pair of loans at 261601.
 
 Label: PROVED rel. [THREE](../z122/THREE.md) §§8–12 (Fricke midpoint, retiming and descent), [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive realization, period and Type II), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and [LOAN](../z122/LOAN.md) §§2–3 (ordered cuts and signed run formula). Elementary continued fractions and integer matrix multiplication below.
 
@@ -168,4 +168,46 @@ Here lists are normalized powers starting A. Check (1) by multiplication. The ce
 
 The loan `D P⁻¹ C` has positive f tape `A^1222 B A^177` and signed g tape `A B A B⁻¹ A^(−16) B A^5`. Both missing powers survive, on an actual retiming, but no `II₁` return exists at this p (STATUS §1F). In particular the input here is even minimum through its center and minimum among symmetric odd returns. It is **not** minimum among odd returns. Ordinary Type II holds: e.g. (12)'s R gives `p+R=4·29²`; taking `a=1,b=29,D₀=29,d_ET=10` in EISEN §6 gives the solution with least denominator 841. That last divisibility at 29 is a separate arithmetic check, not a consequence claimed for all (12).
 
-**Gap.** Even on a minimum symmetric return of degree three there can be honest two-donor touch without a symmetric payment. I have not deduced an asymmetric payment from (10)–(12) in general, forced those tests, or handled arbitrary two-tape loans. The equal-center bounds above do not exclude equal-center touch for all r. A sharper residual target than arbitrary detours is to couple the mandatory one-power arithmetic to the **forced opposite continued fraction** in (7), at a minimum over centers; positivity at one anchor or the negative sign of the central form alone does not give the second charge.
+## 6. A two-diagonal switch on the single side
+
+A one-sided signed packet from (10), (11) or (12) already suffices under the following test; the other donor is not needed. Keep the notation `z=2h₀>0` and the mixed orientation. This is a new choice of **both** diagonals, not a rescaling of the sign or of the center. In particular the output need not pass through M.
+
+**Switch.** In each of the following rows, `k | L` pays `II₁`. The coefficients of the k tests do not involve a denominator of a putative positive solution.
+
+|Equation|`L`|`k`|`q₀`|`E₀`|`d₀`|`σ,τ`|`n₀`|
+|---|---|---|---|---|---|---|---|
+|(10)|`Z`|`1+4αj`|q|E|`h₀`|`j,α`|h|
+|(11)|`S`|`1+4βI`|R|`U+4I d₀`|`βU−h₀`|`−β,−I`|h|
+|(12)|`u`|`1+4βi`|R|`U+4i h₀`|`h₀`|`−β,−i`|v|
+
+Indeed in every row
+
+    p=q₀ E₀−4L d₀,        q₀=4n₀ L−1,
+    σ E₀−τ q₀=L−k d₀,      k=1+4στ.
+
+For (10) use `jE=Z+αK−h₀`. For (11) start with `p=R U+4h₀(βU−h₀)` and `h₀=IR−S`; for (12) substitute `βU−h₀=iR−u`. Now write `T=L/k`, and set
+
+    Q=q₀+4σ T,    H=E₀−4τ T,    n=k n₀+σ.
+
+Expansion gives `p=QH−4T²` and `Q=4nT−1`. Since n is positive in all three rows, H is positive too. Thus `B=nH−T=(pn+T)/Q>0` and
+
+    p=4TB−(T+B)/n.
+
+This pays EISEN §6 with unit multiplier. The test in (10) has a second version `(1+4αh)|w` by interchanging `(j,Z)` with `(h,w)` and putting `d₀=jE−Z` instead: `p=(4jw−1)E−4w d₀` and `hE−α(4jw−1)=w−(1+4αh)d₀` by the displayed identities. The calculation is algebraic; no claim that the exchanged packet visits the same cell.
+
+In particular the switch applies to the all-r single-run residual cases in THREE §§9–11. The proof of (10)–(12) only used the *local* letter of each half and maximality, not the other half, apart from choosing the orientation of z. For an A-run choose the reflected end with negative off-diagonal as in (10); for a B-run use the end with positive off-diagonal. In either case `α=1` or `β=1`. For A, THREE §9 gives B length 1 on the f prefix at the positive-z end; at the negative-z end too it is 1, since `j(U−4h₀)=Z+K−h₀`, `4hZ=K+4jh₀+1` and `U>K` imply `j(K−5h₀)<5K/4−h₀+1/4`, while THREE (17),(19) at the positive-z end give `K=4nS−1+4h₀>16h₀` since `S=U−K+3h₀`. For B, THREE §11 gives the (12) shape and `i=1` at both ends. Consequently the simple divisor 5 suffices in these cases if it divides the corresponding L. No deduction of that divisibility for all parameters is claimed.
+
+**Noncircular use.** Take `p=261601` (prime by trial division through 511), `U=575,K=463,h₀=34`. The signed data are
+
+    (10): α=j=1,   h=15,Z=10,w=6551,E=439,q=599,
+    (12): β=3,     v=1,u=14,i=31,R=55,S=4757.
+
+No ordinary donor is needed even for their physical availability. More generally if `p>4z²` with positive z in (1), put `l=⌊U/(2z)⌋+1, t=⌊K/(2z)⌋+1`. The state
+
+    N=B^(−l) M B^(−t)=[−e,(ef−p)/z; z,−f],     e=U−2lz,   f=K−2tz
+
+has `−2z<e,f<0` by parity. Its images of the ends of the imaginary axis have opposite signs. Thus the two open tiles overlap. The chart at M exists as in THREE §8, and changing its two tiles gives this N. Choose any directed path to N by strong connectivity. Go to M by the positive words `B^t,A^l`, legal by joining generic interior points of the two cells. The resulting symmetric return has both required partial runs: in the example `l=5,t=4`. Apply §5; the two donors are directed, of the same cost, at least two by the following elementary count: at degree one a symmetric f word has just one B-run. If F ends B and G ends A, G would be a pure A power. Then `o(G)⁻¹ Δ F` with `F=A^a B^b` has bottom row `[2a,1−4ab]`, hence `a=h₀`, `4h₀ b=K+1`. This fails here. Thus no winding-one input is used; no minimum is needed either.
+
+The obvious square-root tests `h₀ | (K+1)/4` and `h₀ | (U+1)/4` fail. Also `h₀ ∤ (h,h₀)² Z` and `h₀ ∤ (v,h₀)²u` at the two packets, so the charge divisibility of LOAN (4) does not give this switch. But `k=5 | 10` gives `T=2,Q=607,H=431,n=76`, hence `B=32754`. This constructs a new degree-one return at p. As expected the switch cannot cover the packets at 3361: it would give `II₁`.
+
+**Gap.** Even on a minimum symmetric return of degree three there can be honest two-donor touch without a symmetric payment. I have not deduced an asymmetric payment from (10)–(12) in general, forced those tests at arbitrary primes, or handled arbitrary two-tape loans. The equal-center bounds above do not exclude equal-center touch for all r. A sharper residual target than arbitrary detours is to couple the mandatory one-power arithmetic to the **forced opposite continued fraction** in (7), at a minimum over centers; positivity at one anchor or the negative sign of the central form alone does not give the second charge.
