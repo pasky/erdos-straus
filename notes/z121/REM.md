@@ -2,24 +2,24 @@
 
 ## 0. Status
 
-Result: At every sufficiently large prime 1 mod 4, both B exponents can change in ≫ log p literal remainder steps **inside (3) at fixed (q,z), stopping at r>1**; separately, at any fixed chain length, ending with defect 5 and excess 1 can require an unbounded change of modulus for the last step.
+Result: At every sufficiently large prime 1 mod 4, both B exponents can change in ≫ log p literal remainder steps **inside (3) at fixed (q,z), stopping at r>1**; §6 forces one further signed reset at a different diagonal if χ(7)=1, but §7 constructs soluble inputs with other starts trapped against alternating the three reset rows.
 
-Label: PROVED relative to [UNWIND](../z120/UNWIND.md) §§9,12 (activation and the short quadratic twist), [EISEN](../z114/EISEN.md) §§5–6,8, the classical second derivative estimate, Erdős–Turán, PNT in fixed progressions and Dirichlet.
+Label: PROVED relative to [UNWIND](../z120/UNWIND.md) §§9,12 (activation and the short quadratic twist), [EISEN](../z114/EISEN.md) §§5–6,8, the classical second derivative estimate, Erdős–Turán, PNT in fixed progressions and Dirichlet. §4's least-nonresidue launch also uses Burgess. §6 uses §§2,4,5 and the §2 analytic inputs. §7 also uses Linnik, Siegel–Walfisz, Mertens and the lower linear sieve.
 
-Scope: Pointwise signed active prefixes, not a chain to 1. The obstruction is for Type II with a bound on either terminal diagonal in terms of the small source data; the constructed primes actually have ★. No proof of ES or eventual ES.
+Scope: Pointwise signed active prefixes, not a chain to 1. In §3 even excess 1 can require an unbounded increase of the smaller Type II diagonal in terms of the small source data. §4 gives activation at `p>16r²` without a q cutoff; §5 classifies sufficiently large product-divisor resets. §6 gives a **single** further step to a fresh return, not iteration or payment. §7's traps concern specified starts, not the independent choices in [PIVOT](PIVOT.md) §7. The constructed trap primes have ★. No proof of ES or eventual ES.
 
-Review: cross-model [Opus §§0–3](../../data/z121/xreview/REVIEW_REM_OPUS.md) at `a9ee07be0` (accept with wording and prior-art fixes, applied).
+Review: cross-model [Opus §§0–3](../../data/z121/xreview/REVIEW_REM_OPUS.md) at `a9ee07be0`, [Opus §§4–6](../../data/z121/xreview/REVIEW_REM_OPUS2.md) at `b774e1d91` (accept with wording, prior-art and scope fixes, applied). §7 pending.
 
-Triage: BARRIER-SCOPED (merge §3 into the least-nonresidue/WILD line in FRONTIER §6); §2 alone NULL.
+Triage: BARRIER-SCOPED (merge §3 into the least-nonresidue/WILD line in FRONTIER §6; §7 specific to these resets); §2 alone NULL.
 
 STATUS delta: none
 
 |Screen|Where it enters|
 |---|---|
-|F1 odd squares|The signed source needs χ(q)=−1; a square has no such Jacobi sign.|
+|F1 odd squares|The signed source, §4's signed launch and §6 require χ(q)=−1; a square has no such Jacobi sign.|
 |F2 8/131, 8/241|131 is outside the geometry; the decoder at 241 would need an extra even multiplier for 8 (EISEN §6). There is no such constraint here.|
-|F3 4545|Prime level for activation and for character sums. There is no implication from winding 3 to Type II at 4545.|
-|F4 restricted zeros|In the last-step obstruction **all** positive exponents and both orders are tested, including composite diagonals. Neither B exponent is fixed at 1 in the general test (either restriction would reduce to ★ and fail e.g. at 409).|
+|F3 4545|Prime level for activation, Burgess, Weil and Euler's criterion. §5 is divisor arithmetic, not forcing. There is no implication from winding 3 to Type II at 4545.|
+|F4 restricted zeros|In §3 **all** positive exponents and both orders are tested, including composite diagonals. Neither B exponent is fixed at 1 in the general test (either restriction would reduce to ★ and fail e.g. at 409). The asymptotic §6 asserts nothing at the small ★ controls.|
 
 ## 1. Which remainder moves are legal?
 
@@ -156,22 +156,22 @@ A reset escaping §3 need not keep a short q. Here is a different regime for (1)
 
 **Theorem.** Both first pairs are realizable together. Given both pairs, the first tape's minimum third run is `⌈w/r⌉`, attainable with a further B unless r=1, when precisely the minimum is terminal at winding one. The second tape's (s,t) is compulsory given the first tape's **three** runs at that minimum, also at the minimum with a further B. If `p>16w²` then just (u,v) compels (s,t). These are not compulsion given u alone. There is no sign hypothesis; (2) still sorts the sites.
 
-*Proof.* Now `w=(q+r)/(4v)>0` and `gcd(w,q)=1` since `p∤r`. Use the Cantor set K, `φ_i(x)=1/(2i−x)`, and `p x+y=2u` of UNWIND §9: x reads Q's runs up to the last B and y reads P's after u, where P,Q here denote the two tapes. Given both pairs, `x≥2t/q` and at third run a, `y≥2a/(4va−1)` with strict inequality for a further B. This gives `ar≥w`, and equality implies `r=1`; the payment follows from §1.
+*Proof.* Now `w=(q+r)/(4v)>0` and `gcd(w,q)=1` since `p∤r`. Use the Cantor set K, `φ_i(x)=1/(2i−x)`, and `p x+y=2u` of UNWIND §9: x reads Q's runs up to the last B and y reads P's after u, where P,Q here denote the two tapes. Given both pairs, `x≥2t/q` and at third run a, `y≥2a/(4va−1)` with strict inequality for a further B. This gives `ar≥w`, and equality implies `r=1`; the payment follows from §1 and EISEN §6 (7).
 
 For the extension take `a=⌊w/r⌋+1, d=ar−w, C=4va−1`. Thus `1≤d≤r` and `q=r C−4v d`. On `x∈φ_s φ_t(K), y∈φ_v φ_a(K)` the equation becomes
 
-    G(X)+(y−2a/C)=Z,    G(X)=p X/[q(q−2s X)],   X∈K,
-    Z=2d/(q C),         length of the y hull L=1/[C(C−2v)]≤3/C².
+    G(X)+(y−2a/C)=ζ,    G(X)=p X/[q(q−2s X)],   X∈K,
+    ζ=2d/(q C),         length of the y hull λ=1/[C(C−2v)]≤3/C².
 
-The key is to use Z **after** the third run. Put `B=max(Z,L)` so `q² B≤3r²`. Choose the largest j with `M=G(1/(2j−1))≥B`. This exists by (11), and `M≤2B` since consecutive reciprocals increase by `2q²/p`. On this left child interval the largest gap of the image of K is at most `M² q²/p` by the split formula of UNWIND §9 (the first gap has endpoints at inputs `1/(2j+1),1/(2j)`). This is `<L`: for B=Z use `4Z²q²/p=16d²/(C²p)<1/C²`, for B=L use `4Lq²<p`. The other largest gap is `<L≤M`. The hulls `[0,M]` and `[Z−L,Z]` overlap in their interiors. The linked-hull, irrationality and ray completion arguments of UNWIND §9 now give the actual extension, of either parity.
+The key is to use ζ **after** the third run. Put `β=max(ζ,λ)` so `q² β≤3r²`. Choose the largest j with `Γ=G(1/(2j−1))≥β`. This exists by (11), and `Γ≤2β` since consecutive reciprocals increase by `2q²/p<1/(2β)` using `4q²β≤12r²<p`. On this left child interval the largest gap of the image of K is at most `Γ² q²/p` by the split formula of UNWIND §9 (the first gap has endpoints at inputs `1/(2j+1),1/(2j)`). This is `<λ`: for β=ζ use `4ζ²q²/p=16d²/(C²p)<1/C²`, for β=λ use `4λq²<p`. The other largest gap is `<λ≤Γ`. The hulls `[0,Γ]` and `[ζ−λ,ζ]` overlap in their interiors. The linked-hull, irrationality and ray completion arguments of UNWIND §9 now give the actual extension, of either parity.
 
-For compulsion at this a, `p(x−2t/q)∈[Z−L,Z]`; the same inclusion with `Z=0, C=q` holds at `r=1,a=w`. Thus `|x−2t/q|<1/(2q²)`. The preceding open gap of K has length `1/[q(q+2s)]>1/(2q²)` and the right cylinder hull length exceeds `1/q²`. Hence x must read (s,t). With just (u,v), `1/(2v)≤y≤1/(2v−1)`, so
+For compulsion at this a, `p(x−2t/q)∈[ζ−λ,ζ]`; the same inclusion with `ζ=0, C=q` holds at `r=1,a=w`. Thus `|x−2t/q|<1/(2q²)`. The preceding open gap of K has length `1/[q(q+2s)]>1/(2q²)` and the right cylinder hull length exceeds `1/q²`. Hence x must read (s,t). With just (u,v), `1/(2v)≤y≤1/(2v−1)`, so
 
     −1/[2v(2v−1)] ≤ p(x−2t/q) ≤ r/(2v q).
 
 The negative magnitude times `q²` is `<8w²`; the positive bound times `q²` is `<2rw`. This gives the last assertion. ∎
 
-**A short-defect signed launch at every large hard p.** At `p≡1 (8)` take its least nonresidue n, `w=2n, u=t=1, q=p+w, s=(q+1)/4, v=⌈q/(4w)⌉`. Then `χ(q)=−1`, and `1≤r<8n`, with (11) and `p>16w²` for all sufficiently large p by the classical Burgess bound `n=o(√p)`. Thus even beyond diagonal p there is an activated signed start with the other pair forced at (u,v). Dropping the sign altogether gives the misleadingly small uniform `r=5` at these primes by the same construction with `w=2`, since `p+2≡3 mod 8` and `χ(2)=1`.
+**A short-defect signed launch at every large hard p.** At `p≡1 (8)` take its least nonresidue nₚ, `w=2nₚ, u=t=1, q=p+w, s=(q+1)/4, v=⌈q/(4w)⌉`. Then `χ(q)=−1`, and `1≤r<8nₚ`, with (11) and `p>16w²` for all sufficiently large p by the classical Burgess bound `nₚ=o(√p)`. Thus even beyond diagonal p there is an activated signed start with the other pair forced at (u,v). Dropping the sign altogether gives the misleadingly small uniform `r=5` at these primes by the same construction with `w=2`, since `p+2≡3 mod 8` and `χ(2)=1`.
 
 This removes the size test on m for activation, not the need for the divisor.
 
@@ -179,7 +179,7 @@ This removes the size test on m for activation, not the need for the divisor.
 
 ESCAPE observed (via the director) that a large diagonal already pays at the §3 plant. Here is a general dichotomy and a way to **force a strict drop to another diagonal** without the full divisibility needed to pay. For the one-diagonal small-divisor observation at R=1 compare [SHORTCORE](../z120/SHORTCORE.md) §13.1. We now retain the product `qQ`, allow either diagonal to contribute factors, and allow nonterminal R.
 
-Let `b=4vt`, so `qQ=bp+r`. Choose any `m≡3 (4)` dividing this product, `m` prime to p, and put `n=qQ/m`. For desired `1≤R≡1 (4)` again let `U=(m+1)/4, V=(m+R)/4`. In (1) write `z*=UV/z`.
+From here on `b=4vt` (not §3's letter), so `qQ=bp+r`. Choose any `m≡3 (4)` dividing this product, `m` prime to p, and put `n=qQ/m`. For desired `1≤R≡1 (4)` again let `U=(m+1)/4, V=(m+R)/4`. In (1) write `z*=UV/z`.
 
 **Large-divisor classification.** If `m>rb(r+bR)`, the following list exhausts every arithmetically possible pair `(z,z*)`. In each row require both entries integral and `m|4z+p`; the list subject to these tests is sufficient even without the size hypothesis.
 
@@ -204,13 +204,13 @@ Thus `ij≤rb`, then `i,j≤rb`, ruling out `ij<rb` too by the same size hypothe
 
 Indeed `m|4z+p` asks for `b|r+n`, i.e. `t|w`, equivalent to `t|u`. Integrality of `z=r u/(4t)` then requires `4t|u` since r is odd; `z*` gives the other condition. Thus when `r∤vt, Q>rb(r+bR)` and `(R,r)=1`, (13) is **necessary and sufficient**, including at R=1. In particular if `4t|u` the terminal test there reduces to `r|v²u` (use `(t,r)=1` since `t|w`). More generally the first row already gives a drop when `4t|u, gcd(r,vt)≥5`: take R least positive congruent to `−Q mod 4(r/gcd(r,vt))`.
 
-## 6. A forced escape from the fixed-product minimum (PROVED rel. §§2,4)
+## 6. A forced escape from the fixed-product minimum (PROVED rel. §§2,4,5)
 
-At every sufficiently large prime `p≡1 (8)` with `χ(7)=1`, thus including every sufficiently large hard prime, one can realize §2's signed J-step literal chain and then a **further** strict signed descent changing q and z. This last drop need not be the literal remainder. All four exponents change, and at the new site the opposite pair is compulsory given the first two runs, not asserted given just the first run. One can prescribe any dyadic bottom t (`t=2^i≤M`), with M, J, v, Z, ε and ρ as in §2. Use the same chain formula (4), not the specific sampling `s=vM n`.
+At every sufficiently large prime `p≡1 (4)` with `χ(7)=1`, thus including every sufficiently large hard prime, one can realize §2's signed J-step literal chain and then a **further** strict signed descent changing q and z. This last drop need not be the literal remainder. It is a decrease of the defect at a fresh return at the same p, not continuation of a single word. All four exponents change, and at the new site the opposite pair is compulsory given the first two runs, not asserted given just the first run. One can prescribe any dyadic bottom t (`t=2^i≤M`), with M, J, v, Z, ε and ρ as in §2. Use the same chain formula (4), not the specific sampling `s=vM n`.
 
-**Choice of progression.** Pick `1≤a≤4Mt` with `7(va)²≡−1 mod 4Mt`, possible since `−1/7≡1 mod 8` is a square at all dyadic precisions (lift an odd root modulo `2^k` by adding `2^{k−1}` if needed). Put
+**Choice of progression.** Pick `1≤α≤4Mt` with `7(vα)²≡−1 mod 4Mt`, possible since `−1/7≡1 mod 8` is a square at all dyadic precisions (lift an odd root modulo `2^k` by adding `2^{k−1}` if needed). Put
 
-    c=7v a²,     q=v c D,      D≡1 mod 4Mt,      Z≤q≤2Z.
+    c=7v α²,     q=v c D,      D≡1 mod 4Mt,      Z≤q≤2Z.
 
 Then `q≡−1 mod 4Mt`, so `s=(q+1)/(4t)` is a multiple of M. Force
 
@@ -225,9 +225,11 @@ Indeed the step `4Mt v c≪p^{8ε}` still permits exactly §2's estimates with `
 
 All are positive integers: `Q≡−1 mod 16t`, `δ≡1 mod 16t`. In fact `m I=p T+W` by the product identity, and `z=S W=r U/b`, the first row of (12). We have `1≤R<4W=4r/v<r`, since m is odd. Also `m≥Q≍vt p/Z`, so both initial and both B exponents differ from the old: `I≤q/v≪Z/v, S≫v p/Z, T=4t`, and `B≫m/W≫v`. The divisor product changes since `SW/(sw)=(S/s)(W/w)≫(vt p/Z²)·v p^{−ρ}→∞` by (5). By §4, `W≍q p^{−ρ}` gives the claimed activation and compulsion at this new minimum (`p>16 max(R²,W²)`).
 
-**Arithmetic check (EVIDENCE, one engine; not the asymptotic sampling parameters).** At `p=6780139385444881`, take `M=4, t=2, v=7, c=1225, D=97`. Then `q=831775, u=16302820800, w=30238, r=14889`, with `p−200v²q²=12809319881`. The preceding literal step is `135841→14889` by (4). Both q and `m=Q D=44278461292703` raise to `−1 mod p` at exponent `(p−1)/2`. Formula (14) gives `I=1225, T=8, W=2127, B=5204332545`, and `R=157`; neither the literal excess 14429 nor its complement 460. Primality can be checked by the order of 29: `p−1=2⁴·3·5·7·13·191·131641·12347` (trial division); `29^{p−1}=1 mod p`, and for each prime factor ℓ displayed, `gcd(29^{(p−1)/ℓ}−1,p)=1`.
+**Arithmetic check (EVIDENCE, independent Opus replay in the §§4–6 review; not the asymptotic sampling parameters).** At `p=6780139385444881`, take `M=4, t=2, v=7, c=1225, D=97`. Then `q=831775, u=16302820800, w=30238, r=14889`, with `p−200v²q²=12809319881`. The preceding literal step is `135841→14889` by (4). Both q and `m=Q D=44278461292703` raise to `−1 mod p` at exponent `(p−1)/2`. Formula (14) gives `I=1225, T=8, W=2127, B=5204332545`, and `R=157`; neither the literal excess 14429 nor its complement 460. Primality can be checked by the order of 29: `p−1=2⁴·3·5·7·13·191·131641·12347` (trial division); `29^{p−1}=1 mod p`, and for each prime factor ℓ displayed, `gcd(29^{(p−1)/ℓ}−1,p)=1`.
 
-**Why not repeat it?** The new first pair really is active, but the new residual product has `z/U=W/T` with W odd and T dyadic ≥4. Hence (3) is already at its floor (`(R−1)/4<W`), and even after **any** re-split of these new (m,z) at R one has the same nonintegral `W/T`. Thus `T∤W`, equivalently `T∤I`: (13)'s first condition fails. At R=1 we are done, equivalently `W|(m+1)/4` in (14). At R>1 this is not an all-path trap; the exceptional rows of (12), different factors or unrelated diagonals can still matter. No iteration to an endpoint or Type I rescue at arbitrary p is established.
+**Why not repeat it?** The new first pair really is active, but the new residual product has `z/U=W/T` with W odd and T dyadic ≥4. Hence (3) is already at its floor (`(R−1)/4<W`), and even after **any** re-split of these new (m,z) at R one has the same nonintegral `W/T`. Thus `T∤W`, equivalently `T∤I`: (13)'s first condition fails **for row 1 at the whole opposite diagonal**. At R=1 we are done, equivalently `W|(m+1)/4` in (14). At R>1 this does not exclude row 1 at other divisors, let alone unrelated diagonals.
+
+**Size check.** At the sampled bottoms of §§2,6 we have `r²b≫p^{.98−2ρ}≫Q`, since `Q≍vt p/Z`. Thus neither exhaustivity of (12) nor necessity in (13) applies at `m=Q`. At `m=QD` in §6 the size test holds for `R≤r` since `QD≍tp/c≫p^{1−5ε}` and `rb(r+bR)≪p^{.98−2ρ+6ε}`. At the **new** site's whole opposite diagonal `Q′=4IB−1` there is again no general guarantee of exhaustivity. For example in the arithmetic check `Q′<3·10¹³`, but even testing defect 1 with `b′=4BT` gives `R b′(R+b′)>10²⁴`. Arbitrary other divisors z in (1) may matter there. No iteration to an endpoint or Type I rescue at arbitrary p is established.
 
 ## 7. Alternating the rows: a persistent obstruction
 
