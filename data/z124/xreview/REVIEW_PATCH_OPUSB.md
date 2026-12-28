@@ -129,3 +129,45 @@ but say that it was dropped. The script keeps it, and at 7681 the miss holds eit
   single-engine.
 * **Screens.** F1, F3 and F4 are correct as written. F1: no negative cell at odd squares, since −1 is a non-residue mod a
   `3 (4)` diagonal. F3: §5 uses `q<p` prime-level coprimality. F2 I did not check.
+
+## S1 — recheck of author pin `cd56b58f1` (supersedes `6cd2458b2`)
+
+Scope: `git diff 6cd2458b2..cd56b58f1`, which changes only `notes/z124/PATCH.md` and `scripts/z124_patch.py`. I checked
+the updated wording, the mate calibration and the script changes, and nothing else.
+
+**Final verdict on `cd56b58f1`: ACCEPT.** All of F1–F6 are addressed correctly.
+
+* **F1 (lock is cell-specific).**
+  * The §0 Result now limits the arbitrary-index, SEAM, ORBIT and private-I locks to "the unique shortest half at
+    (155,52,67)", and says that both the swap and the dyadic mate pay II by literal folds.
+  * The new "7681 calibration" paragraph in §4 says that only the index-one row and EXIT misses cover the whole mate pair.
+  * The fold description is right. At `λ=1/113` the f completion turns `A^113 B^6` into `A^1 B^678`, giving
+    `(17,678,1),(113,6,1921)`.
+  * "Different choices of minimum, not a path operation" is the correct caveat.
+* **F2.** The note now says "dyadic mates (SEAM §2)" throughout.
+* **F3.** The swap has two approaches, listed exactly.
+* **F4.** The congruence `p≡−4uh (mod 4ut−1)` has been added after (6).
+* **F5.** The `m=p^{o(1)}` saturation remark has been added.
+* **F6.** The note now says that `V≡3 (4)` is dropped.
+* **Other edits, all correct.**
+  * The quantifier in §1 changed from "any" to "some" return, which is the intended meaning.
+  * The `p≡1 (4)`/`(8)` split between the graph, mate closure and density is accurate.
+  * The odd-z remark for `R=S` was added to §2.
+  * The t=0 divisibility step now states `ℓ|z`, which was implicit before.
+  * §4 gives `r=1` at all three primes, with the 3361 pair `(1,290,29),(841,10,29)` taken from the §5 example.
+  * New Scope sentence `m≥2w`: true. The minus-continuant with digits ≥2 does not decrease under extension at either end.
+    A random check of 2000 words found 0 violations.
+  * The Review line describes this review's coverage accurately.
+
+**Replay.** I copied the scripts at `cd56b58f1` to a temporary directory and ran them; the output is `PATCH: OK` in 3.4 s.
+The engine reports 1, 2, 10 and 10 shortest halves at the four cells, matching my earlier run. With my own independent
+matrix code I reproduced:
+* the 3361 II pair, giving `(p,0,0,1)`;
+* `(484,3,1,1),(4,8,2,1)` at `[−67,52;52,−155]`;
+* `(17,39,2,5),(113,183,1)` at `[−59,44;44,−163]`.
+
+**Residual nits (no change required):**
+* The Label line drops the word "single-engine". The Review line carries that caveat instead, which is acceptable.
+* I did not check the new F2 wording ("product of the coprime parts of the middle lengths", 74 and 5), as before.
+
+Triage: BARRIER-SCOPED / METHOD-CX. STATUS delta: none.
