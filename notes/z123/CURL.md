@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: The full overlap graph has one saddle per regular tile on *either* tape. Its tight incoming sectors obey a cusp-corrected index formula; through the first half turn their new ties are exactly **consecutive equal-residue divisor pairs**. A continuation from such a tie to degree one requires an **opposite** divisor at that same level. R2: analytic ramification matches the saddle count on anti-switch components. At almost all primes 1 mod 4 **no** one-turn based return visits any isolated saddle.
+Result: There is one saddle per regular tile, with mandatory gates on every return; the tight sector index through π records **consecutive equal-residue divisors**, paying only via the classical opposite divisor at the same level; analytic ramification matches saddle counts by anti-switch component, and at almost all primes 1 mod 4 **no** one-turn based return visits any isolated saddle.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [WINDSEMI](../z116/WINDSEMI.md) §§5–6 and [LOAN](../z122/LOAN.md) §2 (median argument), [SWITCH](../z121/SWITCH.md) §2 and [THREE](../z122/THREE.md) §8. Elementary finite examples. R2 §§6–7 use the preceding geometry; §7 additionally [RAMIFY](RAMIFY.md) §§1–2 (at `47521c663`, single-tape gradient lemma), divisor degree of a meromorphic differential and the argument principle. §§8–9 do not use that analytic input; §9 uses Bombieri–Vinogradov, Brun–Titchmarsh, Mertens and the prime number theorem in fixed progressions.
 
 Scope: Prescribed prime `p≡1 (4)`; actual undeleted overlap graph, unsigned unless specified. No existence of a paying tie, winding one, Type I, ES or eventual ES claimed.
 
-Review: none.
+Review: cross-model [Opus R1](../../data/z123/xreview/REVIEW_CURL_OPUS.md) at `b59c1d8ad`, ACCEPT-WITH-FIXES (`80d659b04`, F1–7 addressed). §§1–5 by reading; independent replay in report appendix (exact geometry, floating shortest lifts, 14 primes through 3361, counts and first-half checks). No independent check of separate b,j and flux, component rule beyond π, upstream inputs or priority. The §2 component rule uses LOAN §2's inverted rectangle, whose interval monotonicity was reviewed only for plausibility there. §§6–10 not covered by this review.
 
 Triage: BARRIER-SCOPED (§§8–9); NULL for ES forcing; geometric structure.
 
@@ -19,7 +19,7 @@ STATUS delta: none.
 | F1 odd squares | The winding character of EISEN (5) forbids odd winding there. Equal-residue pairs have no such guarantee. |
 | F2 8/131, 8/241 | 131 outside the prime class. At 241 or elsewhere the two width-two shears do not supply the extra even ET multiplier. |
 | F3 4545 | The regular tile count and cusp flux use prime level (the two lifts of each cusp and two common trees). No passage from an odd loop to II at this composite. |
-| F4 restricted | No ★ restriction; §5 includes 409. Equality with a Fricke center would give only `II₁`; at 3361 the phase may pass strictly through π on an edge. |
+| F4 restricted | No ★ restriction; §5 includes 409. A cell with `h=π` would give `II₁`; at 3361, an `II₁` zero, there is no such cell, so a one-turn path passes π strictly on an edge. |
 
 **Screen.** This is a fixed-p topological argument, not an average, short projected rewrite, fixed-trace menu, or sign test in place of divisor occurrence. Equal-residue collisions are only a *same-sign* inventory; §5 derives the exact class still needed. The starting potential does not use a winding-one donor. R2’s density statement is only a method test over p: it does not exclude other saddles or give a prescribed-p lower bound.
 
@@ -43,7 +43,7 @@ Write `h(M)` for the least lifted angle from O, starting at zero. On an edge `e:
 
     σ_e=(h(L)+δ_e−h(M))/(2π) ≥ 0                                     (2)
 
-vanishes exactly on **tight** edges, those on some shortest path from O. The tight graph is acyclic. The minimum over all nonempty O-returns, denoted m, equals the minimum slack on entrances of O. This is not the minimum odd degree r; no value of m is assumed. The Fricke star sends M to its transpose and reverses paths with traversal reversed, so the cheapest O-return through `M≠D` has degree `(h(M)+h(Mᵀ))/(2π)`. In particular a negative symmetric cell of THREE §8 has least symmetric degree through it `h(M)/π` (double a shortest prefix by its star); minimizing over such cells is not the unrestricted odd minimization.
+vanishes exactly on **tight** edges, those on some shortest path from O. The tight graph is acyclic. The minimum over all nonempty O-returns, denoted m, equals the minimum slack on entrances of O. This is not the minimum odd degree r; no value of m is assumed. The Fricke star sends M to its transpose and reverses paths with traversal reversed, so the cheapest O-return through `M≠D` has degree `(h(M)+h(Mᵀ))/(2π)`. In (1), `θ(M)=π mod 2π` iff `M=Mᵀ` and `tr M<0`. A negative symmetric cell of THREE §8 has least symmetric degree with this midpoint `h(M)/π` (double a shortest prefix by its star); in particular `h(M)=π` gives `II₁` there. Minimizing over such cells is not the unrestricted odd minimization.
 
 ## 2. Two indices, one with the shortest-path defect
 
@@ -79,11 +79,11 @@ with actual overlap, the angle is ≤π precisely if `U+V≥0`. It is then short
 
 For the converse multiply out (5). In the real shear interpolation we may take both initial A powers first, then both other powers. The skew `c−b` first increases from 0 to `2(u+s)` and then moves linearly in `i+j` with slope `−2E`. Thus if the final skew is nonnegative the lift has remained in `[0,π]`, and if negative it has passed π. This also applies before appending a third run. An endpoint in `(0,π]` cannot be reached at any lower lift by strict increase.
 
-Suppose the first third-run letter occurs on f, a right A. If `i,j≥1`, its new skew is `2(U+V−Q)<0`: before it `U+V≥0`, and if `U≥V` use `Q=4iU+4js−1>2U`, otherwise use `Q=4jV+4iu−1>2V`. This is impossible. If `j=0`, put `Q=4iu−1`, `k=Q−u`, so `Q>k>Q/2`. Nonnegative skew after the A would require `F=s−iE≥k`. But the new chart is
+Suppose the first third-run letter occurs on f, a right A. If `i,j≥1`, its new skew is `2(U+V−Q)<0`: before it `U+V≥0`, and if `U≥V` then `U≥0`, so `Q=4iU+4js−1>2U`; otherwise `V≥0`, so `Q=4jV+4iu−1>2V`. This is impossible. If `j=0`, put `Q=4iu−1`, `K₀=Q−u`, so `Q>K₀>Q/2`. Nonnegative skew after the A would require `F=s−iE≥K₀`. But the new chart is
 
-    [−E−4F, −2F; −2k, −Q].
+    [−E−4F, −2F; −2K₀, −Q].
 
-Here `E>−F` as s is positive. Its real images of `0,∞,−1,1` are all greater than one: respectively `2F/Q`, `(E+4F)/(2k)`, `(E+2F)/(2k−Q)` and `(E+6F)/(2k+Q)`. For the last use `5k>2k+Q`. Hence the entire quadrangle lies outside the other one, impossible. Empty opposite tape was already excluded. Tape exchange preserves (1) (it sends M to `[a,−c;−b,d]`), so the argument covers both tapes.
+Here `E+F>0` since `F≥K₀>0` when `E>0`, and `E+F=s−(i−1)E≥s>0` when `E≤0`. Its real images of `0,∞,−1,1` are all greater than one: respectively `2F/Q`, `(E+4F)/(2K₀)`, `(E+2F)/(2K₀−Q)` and `(E+6F)/(2K₀+Q)`. For the last use `5K₀>2K₀+Q`. Hence the entire quadrangle lies outside the other one, impossible. Empty opposite tape was already excluded. Tape exchange preserves (1) (it sends M to `[a,−c;−b,d]`), so the argument covers both tapes.
 
 ## 4. Every new tie through π, exactly
 
@@ -98,7 +98,7 @@ Specifically, with adjacent entries `u<x`, put `s=n_E/x`, `z=n_E/u`. Then
     Q=4iu−1=4js−1,    p=EQ+4su,
     M=[−E,−2s;2u,−Q].                                              (6)
 
-All these ties have `t=2`, `h<π`, and exactly two shortest word pairs. They need no assumption on minimum odd returns or on known solutions. At every hard prime, for example, `E=3`, `n_E≡1 mod 3`, so at least `1,n_E` occur in that class and there is a new tie. This is not a cheap return.
+All these ties have `t=2`, `h<π`, and exactly two shortest word pairs. They need no assumption on minimum odd returns or on known solutions. At every prime `p≡1 (12)`, for example, `E=3`, `n_E≡1 mod 3`, so at least `1,n_E` occur in that class and there is a new tie. This is not a cheap return. At 5, 17 and 41 such ties are absent altogether (Opus R1 §3, independent replay).
 
 **Proof.** By §3 a shortest pair here has type `(A,A)`, `(B,A)`, `(A,B)` or `(B,B)` according to the final letters, unless a tape is empty. The pure `(A,A)` type has `d=1`, as does the empty-tape possibility. No pair with a B here has `d=1`: in (5) `Q>0` by the inequalities of §3 or by the single nonzero exponent. The pure possibilities are unique by their off-diagonals. By the component rule of §2 a new tie therefore requires both `(B,A)` and `(A,B)`, and **no** `(B,B)`. Comparing the two matrices in (5) gives exactly (6), except that E could still be negative. The two words are
 
@@ -110,7 +110,7 @@ Conversely for any two entries `u<x` in the same class we have `x≥E+1`, so `p=
 
 ## 5. The other sign
 
-A tie (6) can be on a degree-one directed O-return **iff** `n_E` has a divisor `w≡−u mod E`. Indeed attach a common continuation to either shortest pair. For a degree-one return both attachments must give directed three-run pairs, since the angles at the tie coincide. Thus the continuation on the two tapes must be
+A tie (6) can be on a degree-one directed O-return **iff** `n_E` has a divisor `w≡−u mod E`. This is the classical E-level Type II condition with u prescribed: for `g=gcd(u,w)` take `a=u/g,b=w/g`, so `ab|n_E`, `E|a+b` since `(u,E)=1`, and the usual split applies. Compare the two opposite classes in MINWIND §5’s double-divisor event (which also has other hypotheses). The prefix of a degree-one path reaching M is necessarily shortest: its lift is less than `2π` and congruent to `h(M)∈(0,π)` modulo `2π`. Thus attach a common continuation to either shortest pair. For a degree-one return both attachments must give directed three-run pairs, since the angles at the tie coincide. Thus the continuation on the two tapes must be
 
     B^k A^w,     B^l A^y,      k,l,w,y>0.
 
