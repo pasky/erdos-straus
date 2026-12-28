@@ -10,16 +10,26 @@ Scope: §§3–4 are purely asymptotic, with even the nonempty range of (5) at a
 
 Review: Cross-model [Opus](../../data/z122/xreview/REVIEW_EVEN_OPUS.md), ACCEPT-WITH-FIXES on `48181c76a` (§§1–5); F1–5 applied. Checked §1 including independent example replay, §2 congruences, §3 inequalities and (8) second line, §4 exponents and last-edge count. PIVOT supply, REM activation, GRH prime input, M:2.3 and standard sum bounds taken as cited; no priority check.
 
-Triage: BARRIER-SCOPED (defect resets; §3 potentially useful independently)
+**Round two (§§6–9, after `c43a4a0ee`).**
+
+Result: The payment is exactly the ET Type I tuple `(4,R_n,g,D_n)` given (12) and `n|pK+1`, `n≡−4 mod K`. Equivalently `b|J_K`. At fixed short data `j mod b` and payment are independent of `x,y,m,v±`; the missed forks do not help force the divisor.
+
+Label: PROVED rel. Mertens, Brun–Titchmarsh, van der Corput differencing and second derivative bound, Erdős–Turán, reciprocity, REM §4 for activation only. Dirichlet GRH (unrefereed as above) enters only §7 and through it the pointwise lower bound `μ≫L²` in §8 (including the v-sign counts down to `N^(5ε)`). The integer fourth moment itself is elementary.
+
+Scope: §7 gives relative approximation at every sufficiently large prime `p≡1 mod 8`. §8 gives `≫log² N` distinct paid labels outside `O(N/log⁴ N)` such primes per dyad, for a different, unbalanced family from §4. No prescribed-p payment or new general almost-all record.
+
+Review: Cross-model [Opus](../../data/z122/xreview/REVIEW_EVEN_OPUSC.md) at `dc86faf93`, ACCEPT-WITH-FIXES on `c43a4a0ee..24a322542` (§0 changes and §§6–9); F1–6 applied. Checked §6 algebra and access, §7 weights and derivative exponents, §8 reciprocity and fourth moment, §§1–5 interface and §9 exact replay, plus 1,722 random forks and 300 constructed hits. Standard analytic inputs and constants, activation and earlier supply taken as cited; no priority check.
+
+Triage: BARRIER-SCOPED (round one, defect resets); NULL (round two, re-encoding ending at B2: `b|J_K`; WAVES only).
 
 STATUS delta: none
 
 | Screen | Check |
 |---|---|
-| F1 odd squares | The signed supply uses negative characters; at a paid fork the full gcd `g` has `(g/p)=−1`. No exclusion of mixed scaling. |
-| F2 8/131, 8/241 | No even gcd is requested or forced. In the exact example the gcd is odd. Neither the large-prime supply nor the exclusion implies numerator-eight positivity. |
-| F3 composites | The proof of §3 separates the p slot by primality; not used at 4545. |
-| F4 restricted zeros | The fork pays I, not ★ or a specified gcd. §3 allows both types and all labels; its exceptional set could include every restricted test prime, e.g. 3361. |
+| F1 odd squares | The signed supply uses negative characters; at a paid fork the full gcd `g` has `(g/p)=−1`. The two opposite v signs of §6 cannot exist at a square. No exclusion of mixed scaling. |
+| F2 8/131, 8/241 | No even gcd is requested or forced. In the exact example the gcd is odd. In §6 the p-dependent K digit forces every paid gcd odd. No numerator-eight positivity. |
+| F3 composites | §3 separates the p slot by primality. The integer moment bound of §8 is used with the signed prime input only; no inference at 4545. |
+| F4 restricted zeros | Both rounds pay I, not ★ or a specified gcd. The exceptional sets can include every restricted test prime, e.g. 3361. |
 
 ## 1. Do not retain the old second exponent
 
@@ -229,3 +239,100 @@ Summing via (11) and over the dyads gives `O((N/log N)(log log N)²/E)=o(N/log N
 ## 5. What is still only a re-encoding
 
 For a different last step aim for `r'=R+4t` **rather than** `r'≪R`. One can drop the preassigned prime band entirely: take `m≡−1 mod16t` and `D≡−p mod16t` directly, `R=mD−4tp>4t`, both labels below p. The test in §1 needs no predecessor, and the useful sign is `(m/p)=−1` for dyadic t. The target is just past the **first** quarter of the rounding error, `⌈m/(4R)⌉−m/(4R)=1/4+t/R`, not zero. Try ranging R over many scales and freeing m from the prescribed prime of §4, instead of demanding a tight continuation. But apart from the source constraints this is asking for the ET tuple `(4t,R,g,D)` (with `D=p^(.5+o(1))` on the balanced scales), not a new way to force it. B2 remains: `D|64t²g+1` in the class `−p mod 16tg`. No estimate here forces that exact equality at one prescribed prime.
+
+## 6. Round two — shrink a missed fork at the same inverse slot
+
+Take `N<p≤2N`, `p≡1 mod 8` prime, `χ=(·/p)`, `L=log N`, `ε=10^(−12)`. Write `[a,b]ₙ` for `[N^a,N^b]`. Tiny fixed exponents below are to make the pointwise derivative test elementary; this is asymptotic only. Use `t=δ=1`. The multiplier v is chosen **after** the width is known, from two factors of opposite signs, with no scheduled dyad. Define short data:
+
+    1≤h≤N^(2ε) odd,   K∈[3ε,4ε]ₙ,   pK+1≡16h mod 32h,
+    v₊,v₋ primes in [5ε,6ε]ₙ,[7ε,8ε]ₙ resp.,  v±≡1 mod 4, χ(v±)=±1,
+    b prime in [.009,.010]ₙ,    n=hb,     χ(n)=−1,
+    n≡−1 mod 16v₊v₋,   n≡−4 mod K.                                   (12)
+
+In particular `K≡−1/p mod 16`, `K≡3 mod 4`, `(h,K)=1`. We prove:
+
+* **At every such large p**, for **each** h, these data have weight `≍L/h` summing `1/b` over tuples. Every tuple produces `≫N^.098` distinct signed launches whose PIVOT successors and forks are active, with
+
+      0 < (r'−R−4)/R ≪ N^(−2ε).                                      (13)
+
+  This is a **relative** bound. We choose `0<θ`, hence misses, not a theorem excluding `θ=0` (which would pay at m). The absolute miss `r'−R−4=16hKj` is in a fixed nonzero class mod b unless `b|J_K`, by (15). Equidistributing θ over x,y cannot change this class.
+* **Except at `O(N/L⁴)` such primes**, the short data pay at `≫L²` distinct K's, hence different denominators `p(pK+1)/4`. The count does not use (13) or count different missed forks as different solutions.
+
+**Arithmetic of the transfer.** Put `M=16Kv₊v₋`. Take primes `x∈[.048,.049]ₙ, y∈[.051,.052]ₙ`, `C=xy≡1 mod M`, `χ(C)=1`, and let `m=nC`. Put
+
+    R₀=(m+4)/K,    D=least integer ≡−p mod 16 at least (4p+R₀)/m,
+    R=mD−4p,      θ=(R−R₀)/(16m),     j=(R−R₀)/(16h).
+
+Here `R₀≡−3p mod 16` and `R≡−3p mod 16`. Also
+
+    K(R−R₀)=m(KD−1)−4(pK+1),                                        (14)
+
+so j is integral. Use the x,y from §7, for which `0<θ<N^(−10ε)`. Then `R>R₀>4`, `K(R−R₀)/R≤16K²θ`. Choose v among `v₊,v₋` so `χ(vD)=−1`. This gives the old site
+
+    q=vD,    u=(m+1)/(4v),   Q=m,    w=(D+R)/4,    r=vR,
+
+with `s=(q+1)/4`. All letters are integral and `qu−p=w`. Thus `v|q`; (1) holds; both q and m are signed. We have `m<N^.112`, `D∼4p/m`, `q<p`, `r<4w`, `p>16r²` (not `p>16w²`). At the successor `v'=(K+1)/4` is least because
+
+    0 < r'=4v'R−m=R+4+16hKj < 4R.
+
+This proves (13). At the fork (2), `A*=v'` gives `e*=1+4hKj<R`, so it too is the least third run. Both outputs have defects strictly below the old defect and satisfy both strong bounds `p>16 max(width,defect)²`; for the original use REM §4's weak guard.
+
+**The error factor.** Write `J_K=(pK+1)/(16h)` (odd). By (14)
+
+    j≡−4 J_K/K mod b,      b|j  ⇔  b|J_K.                            (15)
+
+Indeed `K<b` and `b∤h`. If this holds, shrink the fork's actual first diagonal m to its divisor n. Set
+
+    R_n=(n+4)/K,  D_n=(4p+R_n)/n=C D−(C−1)/K−16j/b.                (16)
+
+The right side is integral and `D_n≡−p mod 16`, since `16K|C−1`. Conversely integrality requires `b|j`. Now `(n,D_n,R_n)` satisfies §1 with `R_n>4`, `D_n∼4p/n<p` and `R_n<R₀<R`; it defines an active signed site (2) at a **divisor of the previous diagonal product**. In detail the new letters are `s=(n+1)/4,t=v=1,u=(D_n+1)/4,w=(n+R_n)/4`; this is a strict arithmetic product-divisor reset, not a continuation of one word. One can also launch directly to this fork using a fresh selection of v from the same two primes and `q=vD_n`. The new least successor defect is exactly `R_n+4`, and (3) pays at the original K, with odd full gcd `g=J_K/b`. No search for another inverse slot is needed. But `n(KD_n−1)=4(pK+1)` already gives `KD_n=64g+1` and `p=16R_ng−D_n`. This is exactly ET Type I `(a,c,d_ET,f)=(4,R_n,g,D_n)` from `(K,n)` at p, not a consequence of the approximation. The signs of v are used for launches, not for this payment.
+
+**Access from a prescribed diagonal.** One can even require product-divisor access to the missed fork from **any** signed old site with first diagonal `q₀≤N^.38`, allowing a rebound. This uses the device of the provisional [FREEDOM](FREEDOM.md) §2 (`f658207fc`); here is the full argument needed. Keep `q₀`, set `s=(q₀+1)/4, t=v=1, u=⌈p/q₀⌉+l`, choosing `m≤l<2m` with `4u≡1 mod m`. Then `q₀m<w=q₀u−p<2q₀m`, `r=4w−q₀` lies between `(4m−1)q₀` and `8q₀m`, and `p>16r²` as `q₀m<N^.492`. The product `q₀(4u−1)` now contains m. Drop to (2) at m with `R<m`, then to n if (15) holds. The first reset need not decrease the defect. This device reaches **every** admissible m in the indicated size range from every such start, so access imposes no constraint on the payment.
+
+## 7. Pointwise source and one-sided rounding
+
+The prime estimates here follow from the standard Dirichlet GRH bound for the von Mangoldt sum (`O(√X log²(2pMX))` error through X), translated by orthogonality to a reduced class mod M with or without the factor χ. In the twisted case there is no principal term since `p∤M`. Removing prime powers and partial summation therefore give, in each full dyad at the b, x, y scales, the expected prime count `≍X/(φ(M) log X)` even with either prescribed sign (`M≤N^(19ε)`). The same estimate at modulus 4 gives harmonic mass `≍1` for the two v ranges separately. Constants can depend on ε throughout.
+
+For fixed `h,K,v₊,v₋`, b is in one unit class mod M; the sign merely prescribes `χ(b)=−χ(h)`. Hence the harmonic b sum is `≍1/φ(M)` (use contained dyads below and covering dyads above). The K sum of `1/φ(K)` in its single unit class mod `32h` is `≍L/h`. For the lower bound sum `1/K`; above, on each dyad `Z≤K<2Z`, expand `K/φ(K)=∑_{l|K} μ²(l)/φ(l)`. Each l coprime to h and odd costs `O(Z/(hl)+1)` choices, giving `O(1/h+L/Z)=O(1/h)` after division by Z. This proves the claimed weight, also without the n sign. Summing over odd h gives `≍L²`.
+
+Fix **any** tuple (12). Take one full dyad at each of the x,y scales with lower ends X,Y. The prime count for `xy≡1 mod M`, `χ(xy)=1` is `≍XY/(φ(M)L²)` by the prime estimates applied on each pair of inverse classes. To restrict θ use
+
+    θ={−p/16−1/(16K)−(p+1/K)/(4nxy)}.
+
+For each pair of classes and any separate weights of modulus at most 1 (in particular primality and signs), each nonzero frequency `|l|≤N^(20ε)` has sum
+
+    ≪ (XY/M²) N^(−100ε).                                           (17)
+
+**Proof.** Cauchy in y, extending its progression to all integers in the dyad after removing the y weights. After squaring, diagonal pairs of x cost `O(M/X)` in the normalized square. Off the diagonal the y phase up to sign is `l(p+1/K)(1/x−1/x')/(4ny)`. In progression-index coordinates of length `P≍Y/M`, its 18th derivative has absolute value comparable throughout to
+
+    U P^(−18),   U=|l|(p+1/K)|x−x'|/(4nX²Y).
+
+For large N this derivative is between `N^(−.098)` and `N^(−.015)`: use `N^.009≤n≤N^(.010+2ε)`, `1≤|x−x'|≤X` and the dyad ranges. Difference 16 times with shifts between 1 and `⌊N^.0005⌋`. By integration the second derivative of each resulting phase is comparable to the old 18th derivative times the product of the shifts (constant sign). Its magnitude lies between `N^(−.098)` and `N^(−.007)`. Since `P≥N^.0509` and the total shortening is negligible, the normalized second derivative bound is `O(N^(−.001))`. Repeated van der Corput (`|average|²≪N^(−.0005)+max |differenced average|` each time) and the Cauchy square root give (17), since `.0005/2^17>100ε`.
+
+Sum (17) over the `φ(M)` class pairs, separating the two sign combinations. The normalized bound is `O(L² N^(−100ε))`, so Erdős–Turán gives discrepancy `o(N^(−10ε))`, also for the open interval used above. Thus `≫ XY N^(−10ε)/(φ(M)L²) ≫ N^.098` products C work. The disjoint prime bands make the products distinct, and `D=4p/m+O(1)` gives distinct D as `m<N^.112`.
+
+## 8. When the error factor is paid
+
+The pointwise estimate (17) by itself does **not** help with (15): the residue of j does not even depend on x,y. Here we average over inputs, using the full freedom in h and the two v bands. For a varying integer P in `(N,2N]`, impose (12) with P in place of p and with `(P/v±)=±1` in place of the two signs (identical for prime inputs by reciprocity). Omit `χ(n)=−1` in this count. At a prime hit `b|J_K` we have `pK≡−1 mod n` and the omitted sign follows:
+
+    (n/p)=(p/n)=(−K/n)=−1,
+
+since `n,K≡3 mod 4`, `(K/n)=−(n/K)=−(−4/K)=1`. Write Z for the number of tuple hits, μ for the sum of `1/b` over these unsigned candidates (the v signs are still imposed). Thus `μ≫L²` at every prime in scope by §7, and
+
+    Z−μ=∑_{tuples} (1[P K≡−1 mod b]−1/b).                          (18)
+
+**Fourth moment.** First take independent uniform residue digits for P (consistent at powers of a prime). Condition on all the small digits needed for `32h,v₊,v₋`, so the list of candidates is fixed. Always `μ≪L²` by the upper sums of §7, omitting signs (if P is nonunit mod `32h` there are no K). For this upper bound use only Brun–Titchmarsh for b in the single class mod M (`M≤N^(19ε)`, `b≥N^.009`, hence harmonic cost `O(1/φ(M))`) and Mertens for v; no GRH is needed. For each b the centered group in (18) has conditional mean zero, and the groups are independent. Its absolute value is bounded by an absolute constant depending on ε. Indeed the hit fixes `K<b`, then `hb≡−4 mod K` fixes `h<K`. Each v must divide `hb+1`, giving `O_ε(1)` pairs by size. This bounds the nonnegative hit count and thus also its conditional expectation. Consequently the sum of conditional variances and the sum of fourth moments are each `O(μ)`. Expanding the independent centered fourth power gives `O(μ+μ²)=O(L⁴)`.
+
+This bound transfers to the integer interval: expand (18) first over **all** possible tuples with their small-digit indicators. There are fewer than `N^.011` possible tuples by the ranges. Each product of four summands has modulus at most `∏_{i=1}^4 32h_i v_{+,i}v_{−,i} b_i≤N^.044` and is bounded by one. Summing the trivial discrepancies against uniform residues costs `O(N^.088)` in the unnormalized moment. Thus only `O(N/L⁴)` integers have `|Z−μ|≥c L²` for any fixed c positive. At the remaining primes take c sufficiently small. For fixed K there are `O(1)` possible b dividing `pK+1` by size, then only `O_ε(1)` h and v choices as above. This proves the distinct paid-label claim in §6. The use of p averages ends here, not at a given prime.
+
+**Comparison (not proof inputs).** Elsholtz–Tao (2013), Thm 1.1, give `N log²N ≪ ∑_{p≤N} f_I(p) ≪ N log²N log log N` ([statement and internal upper-bound refinement](../../paper/es-typei-heegner-note.tex) §1). Thus the all-prime **mean** is between a constant times `log³ N` and a constant times `log³ N log log N` by PNT. It gives no typical or individual lower bound. Our `≫log² N` is a sub-mean threshold for the restricted `a=4` subfamily, proved by the moment argument, not inferred from that mean. For ordinary ES existence Vaughan (1970) already bounds the exceptional set of integers through N by `≪N exp(−c(log N)^(2/3))` ([comparison and sourcing](../../paper/es-mn-short-note.tex) §1); our inverse-log exception bound is weaker and concerns a restricted multiplicity. No priority claim.
+
+## 9. Check and gap
+
+**Small arithmetic instance (direct substitution; not the asymptotic bands).** Use
+
+    p=386320151680837081, h=1, K=7, b=1039, v₊=5, v₋=13, x=73, y=1097.
+
+For primality the distinct prime divisors of `p−1` are `2,3,5,7,19,29,2087,399939251` (trial division and successive removal); 17 has order `p−1` by modular powering. Here `p≡1 mod 840`, `C=80081`, `m=83204159`, `D=18572155831`, `R=11952805`, `r'=12418281`, `j=4156=4b`. The original v selection is 5, with `r=59764025`. The missed fork at m drops to `n=1039`, `D_n=1487276811090807`, `R_n=149`, `r'_n=153`, paying (3) with `g=162670901213057` and `t=1`.
+
+**Gap (Assessment).** The free multiplier signs and the two fresh factors give signed, active sources **strictly** on the desired side of the loose landing, and the shared divisor of the error gives an exact smaller landing even when the miss is nonzero. But the ET condition for the latter is still there: a prime factor b of `J_K` in a specific residue class mod `16Kv₊v₋`. The harmonic mass is over tuples, not a proof that this prime factor occurs. A different approach would have to change `h,K` or the retained part n, not merely sharpen (17) or iterate choices of C at fixed short data. No prescribed-p payment or proof of ES.
