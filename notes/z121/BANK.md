@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At each large prescribed prime a single other level can fund fresh semiprimes in **every** target class of a small unthinned bank and yet admit no completion; even exact reciprocal funding with identical complementary quotient can fail at growing levels, and its Vieta descent stops.  Label: PROVED (rel. Dirichlet GRH in §2 and the inputs indicated below); CERTIFIED (§4, one Python engine).
-Scope: Type I at primes 1 modulo 8; off-diagonal supply only. No obstruction to a fresh divisor of the right integer somewhere in the full bank; no proof of ordinary ES.
-Review: none
+Result: At each large prescribed prime a single other level can fund fresh semiprimes in **every** target class of the retained rows (possibly none) of a small unthinned bank and yet admit no completion; even exact reciprocal funding with identical complementary quotient can fail at growing levels, and its Vieta descent stops.  Label: PROVED (§2 rel. Dirichlet GRH for primes in progressions and the divisor bound; §3 elementary; §5 rel. its own listed inputs); CERTIFIED (§4, Python with independent Opus check of all nine misses).
+Scope: Type I at primes 1 modulo 8; off-diagonal supply only. The §2 requests are empty if the least nonresidue exceeds $(8\log\log p)^{2-\epsilon}$ (power version: $(.02\log p)^{2-\epsilon}$); no nonemptiness assertion. No obstruction to a fresh divisor of the right integer somewhere in the full bank; no proof of ordinary ES.
+Review: cross-model (Opus 5.5, [REVIEW_BANK_OPUS](../../data/z121/xreview/REVIEW_BANK_OPUS.md), §§1–4 at `acc04df9e`, including script replay and independent §4 enumeration; R1–R5 addressed here. Excludes §3’s later relabelling extension and §5 at `675c42466`, GRH inputs and LIULIFT G–I).
 Triage: METHOD-CX
 STATUS delta: none
 
@@ -17,7 +17,7 @@ STATUS delta: none
 
 ## 1. What would return
 
-Use [z120 LIULIFT](../z120/LIULIFT.md) §§1–3,5,8–13 and its erratum. Let $p\equiv1\pmod8$ be prime, $(g/p)=-1$, $K=4g$, $F(A)=K A^2+1$. A row has
+The [z120 LIULIFT](../z120/LIULIFT.md) inputs to §§1–4 are §1 (1), the §3 index ranges and constants, and the §5 face table. Section 2 rederives the §9.2 grouping argument; neither Theorem A's conclusions nor its BV/BT/Siegel–Walfisz estimates are used. Section 5 below uses BV and BT independently. Let $p\equiv1\pmod8$ be prime, $(g/p)=-1$, $K=4g$, $F(A)=K A^2+1$. A row has
 $$
             x_t=(p+t)/4=g a c_t,\qquad (a,c_t)=1.
 $$
@@ -32,7 +32,7 @@ We need $R\mid c_t$ with $t\mid F(aR)$, not necessarily prime R. Indeed then $A=
 
 There is also a power version. For $Z=p^{.02}$ take **any one** retained $g,a,t$ and any one target class there. The assertion holds for that request, with $a\mid a_*$, so even the entire seed $ga$ is kept. In both versions the prime factors can each miss the root individually for one specified $g,a$ per requested root. These statements about retained rows do not assert nonemptiness when g is out of range.
 
-**Proof.** A first-denominator count is useful. Every solution has a least $p/4<x\le3p/4$ with $k=4x-p$. A divisor ratio of $px$ must equal $-1\bmod k$, by factoring $(ky-px)(kz-px)=(px)^2$. Write its word as $p^i$ times three groups of copies of primes in x with digits $-1,0,1$ ($|i|\le1$). Substitute for the largest group by product using $x=p/4\bmod k$; the remaining two factors have product $\le p^{2/3}$. They and the three digit choices specify a positive rational of height $p^{O(1)}$, so k has only $p^{o(1)}$ possibilities by taking divisors of numerator plus denominator. There are $O(p^{2/3}\log p)$ ordered factor pairs, and per x only $p^{o(1)}$ completions. Thus at most $p^{2/3+o(1)}$ levels in **all** slots occur. This is just the heaviest-group trick of LIULIFT §9.2 used pointwise, not an upper-bound record.
+**Proof.** A first-denominator count is useful. Every solution has a least $p/4<x\le3p/4$ with $k=4x-p$. A divisor ratio of $px$ must equal $-1\bmod k$, by factoring $(ky-px)(kz-px)=(px)^2$. Write its word as $p^i$ times three groups of copies of primes in x with digits $-1,0,1$ ($|i|\le1$). Substitute for the largest group by product using $x=p/4\bmod k$; the remaining two factors have product $\le p^{2/3}$. They and the three digit choices specify a positive rational of height $p^{O(1)}$, so k has only $p^{o(1)}$ possibilities by taking divisors of numerator plus denominator. There are $O(p^{2/3}\log p)$ ordered factor pairs, and per x only $p^{o(1)}$ completions. Thus at most $p^{2/3+o(1)}$ levels in **all** slots occur. This pointwise version of the heaviest-group trick of LIULIFT §9.2 is weaker than Elsholtz–Tao's $f(p)\ll p^{3/5+o(1)}$ for the number of solutions.
 
 Put $T=Z^{3u}$; every t is below T. In the first version there are $\le T^2$ requests. In each reduced class mod t there are $\gg Z/(t\log Z)$ primes in the indicated dyad by GRH (error $O(\sqrt Z\log^2 Z)$). Choose two classes with the desired product; to miss the individual roots avoid at most $2\cdot2^{\omega(t)}$ classes for the first prime, possible since $t>Z^u$. Already used primes and primes dividing any $p+j$, $1\le j\le T$, cost $O(T^2+T\log p)$, negligible in both versions.
 
@@ -62,9 +62,9 @@ $$
 $$
 The second formula holds in both directions by invariance of $X^2+Y^2+D=\lambda XY$; all terms are positive.
 
-**Rigidity (PROVED, elementary).** For $a>1$ this orbit has **no other adjacent pair even eligible for (1)**, allowing any number of rational intermediate steps, reversal, and a fresh factorization of the labels on arrival (fixed $g,h$). Indeed $X_{-1}=h C_2$ and $X_2=h C_1$ are integral but cannot be roots mod $h>1$ ($h=3\bmod4$). At any prime $l\mid a$ put $e=v_l(a)>0$. By (2), $v_l(D)=e$, since $h$ is a unit. Thus $v_l(\lambda)=-e$. The two outer integral terms have valuation zero and every further step outwards decreases valuation by exactly e, by the linear recurrence. There is no return to integrality. This tests the whole Vieta group on this particular conic.
+**Rigidity (PROVED, elementary).** For $a>1$ this orbit has **no other adjacent pair even eligible for (1)**, allowing any number of rational intermediate steps, reversal, and a fresh factorization of the labels on arrival (fixed $g,h$). Indeed $X_{-1}=h C_2$ and $X_2=h C_1$ are integral but cannot be roots mod $h>1$ ($h=3\bmod4$). At any prime $l\mid a$ put $e=v_l(a)>0$. By (2), $v_l(D)=e$, since $h$ is a unit. Thus $v_l(\lambda)=-e$. The two outer integral terms have valuation zero and every further step outwards decreases valuation by exactly e, by the linear recurrence. There is no return to integrality. This tests only the Vieta orbit of $(A_1,A_2)$. It does not exclude other integral orbits at the same $\lambda,D$, other pairs satisfying (2) with the same $g,h,D$ but a different $\lambda$, or changing h during the walk.
 
-Even without $a>1$, if $0<t_i\le2p$, no other adjacent pair can be used in that same box. Indeed both starting values are $<\sqrt{2D}$. Write $u=X_0,v=X_1,w=X_2$. Then $X_3=(D+w^2)/v>w$ since $v<2\sqrt D$; $X_4=(D+X_3^2)/w>2\sqrt D$ and the sequence continues increasing. Reverse for negative indices. Pairs meeting $X_{-1},X_2$ fail the root condition as before. This size test alone does not exclude larger direct slots.
+Even without $a>1$, if $0<t_i\le2p$, no other adjacent pair can satisfy (1) at fixed $g,h$ with both new offsets in $(0,2p]$. For any such pair, $KA^2=ht-1<2ph$ requires both labels $A<\sqrt{2D}$; this applies also to the starting pair. Write $u=X_0,v=X_1,w=X_2$. Then $X_3=(D+w^2)/v>w$ since $v<2\sqrt D$; $X_4=(D+X_3^2)/w>2\sqrt D$. The recurrence gives $X_{j+1}>X_j$ whenever $X_j\ge X_{j-1}$, since $D+X_j^2>X_j X_{j-1}$. Reverse for negative indices. Pairs meeting $X_{-1},X_2$ fail the root condition as before. This size test alone does not exclude larger direct slots.
 
 **Even relabelling on arrival.** Suppose $a>1$. After any number of steps try to use a *different* adjacent pair U,V in a new exchange, allowing **two independent complementary quotients**. In particular ask only for a positive $t'$ with $K U\mid p+t'$ and $t'\mid F(V)$, and the reverse direction at another offset. This is impossible if $T^2\le Kp$, $T=\max(t_1,t_2)$. No height restriction on the proposed new slots.
 
@@ -74,7 +74,7 @@ This also forbids arbitrary changes of gcd preserving the arriving charges $gU^2
 
 ## 4. A nonvacuous reciprocal pair
 
-**CERTIFIED (one Python engine, exact arithmetic).** Take
+**CERTIFIED (one Python engine, exact arithmetic; independent Opus enumeration of divisors of the squared budgets confirms all nine misses).** Take
 $$
  p=8141704444441\equiv1\pmod{840},\quad g=11\text{ least nonresidue},\quad a=3,\quad h=47.
 $$
