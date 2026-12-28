@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: At **any adjacent pair of runs** in a symmetric odd return one can change the center with the same winding by every positive factor transfer (3), also outside the reduced strip. An adjacent zero deletion lowers the cost by exactly one; §5 gives a whole-triple divisibility test without sign or height restrictions on the quotient and shows that iteration preserves shortestness through the changing cells. Such a deletion through a sign-changing factorization exposes an unbased turn of the special `C=1` kind in MINWIND. Conversely **every** such turn links two genuine Fricke cells of opposite signs whose minimum costs differ by exactly one, with explicit paths in both directions.
+Result: At **any adjacent pair of runs** in a symmetric odd return one can change the center with the same winding by every positive factor transfer (3), also outside the reduced strip. An adjacent zero deletion lowers the cost by exactly one; §5 gives a whole-triple divisibility test without sign or height restrictions on the quotient and shows that iteration preserves shortestness through the changing cells. Such a deletion through a sign-changing factorization exposes an unbased turn of the special `C=1` kind in MINWIND. Conversely **every** such turn links two genuine Fricke cells of opposite signs whose minimum costs differ by exactly one, with explicit paths in both directions. §6 forces an **asymmetric** second descent to Type II under (12), in particular from a shortest path through `(55,18,67)` at 3361.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10, [MINWIND](../z115/MINWIND.md) §§5–7, [SWITCH](../z121/SWITCH.md) §1 and [THREE](../z122/THREE.md) §8. The in-strip change in §2 was also found independently by ORBIT (same wave).
 
-Scope: At a prime 1 mod 4, in the undeleted directed graph. A decrease to **even** winding need not help, and an unbased turn need not go through O. The results are conditional in application on the indicated arithmetic data; no claim of ES, Type II or eventual ES.
+Scope: At a prime 1 mod 4, in the undeleted directed graph. A decrease to **even** winding need not help, and an unbased turn need not go through O. The results require the indicated arithmetic data; no claim of ES or Type II at every prime or eventually.
 
 Review: none
 
@@ -19,7 +19,7 @@ STATUS delta: none
 |F1 odd squares|The starting odd return needs the negative character (EISEN (5)). No inference for scaled solutions.|
 |F2 numerator eight|Two width-two shears, no additional even multiplier. In particular a symmetric winding one has ET multiplier 1. No transfer at 241; 131 outside scope.|
 |F3 composite zeros|The center realization uses transitivity and index p at prime level, and the strip transfer uses prime-level private slits. No assertion that a turn at 4545 can be based.|
-|F4 restricted|The input need not have ★. The possible winding-one endpoint **within the symmetric class** is only `II₁`, which fails e.g. at 3361. §4 gives a real descent at that prime but does not land at winding one.|
+|F4 restricted|The input need not have ★. The possible winding-one endpoint **within the symmetric class** is only `II₁`, which fails e.g. at 3361. §4 gives a real descent at that prime but does not land at winding one. §6 reaches full Type II there by breaking symmetry. Its `d=1` case gives only the López line (13).|
 
 ## 1. Paths and cuts
 
@@ -133,3 +133,65 @@ The half-turn about the **new** center is `F′ S D`; the one about the old cent
 **Two distinct contacts in sequence.** The following small example is a check of the mechanics, **not independent supply**: I found the center chain by examining (5) in both directions, including at a paid endpoint. At `p=521` take `F=(1,9,5,6,1,36,134)`, `G=rev F`. For `(6,1)` the hatted M has `(U,z,K)=(19,12,35)`, `N̂=[5,2;12,109]`. Deleting h gives `b′=−1`, so §3's nonnegative test at this split would not suffice. The next 36 absorbs the debt and `F′=(1,9,5,35,134)`. Its positive center is the reduction of `[5,12;12,133]`, namely `[5,2;2,105]`. In `rev F′` use `(35,5)`; `M̂=[−5,2;2,−105]`, `N̂=[15,2;2,35]`. Both powers become zero, giving `(134,9,1)`. The terminal center in this orientation is `[−15,−2;−2,−35]`, i.e. `[−15,2;2,−35]` on swapping the tapes back. The two cyclic trace parameters `ij` are 7 and 175. All identities follow by multiplying the displayed short words.
 
 The initial return is genuinely shortest at its cell. At the reduced midpoint of a winding-one word with positive z and negative M, one must have `X=A^u B^v` and `Y=A^s` or `A^s B^h`, with all shown powers positive. There are no other reduced possibilities: if X is a pure A then the upper-right equation `0=−K Y₂₁+z Y₂₂` is impossible by `z<K` for Y ending A, or by opposite signs for Y ending B. With Y pure A, the lower row of X is `(z,−K)`, ruling out an A ending. Both prefixes are nonempty by THREE §8. In the first case `K+1=2zv`, impossible at `35,12`. In the second `4us=p+U`, `u=hU+z/2` by the top-left and bottom-left equations. No divisor of 135 is `6 mod 19`. Thus the costs are exactly `3,2,1` at the three centers. The actual winding-one solution is `p=4·134·1−(134+1)/9`. This check does not assert that a descent can be selected at an arbitrary prime.
+
+## 6. Breaking symmetry on the second descent
+
+**Forced step at a positive mixed midpoint.** Suppose a symmetric return of winding two has positive midpoint
+
+    P₀=[U,−2d;−2d,K],      UK=p+4d²,          0<2d<min(U,K),
+
+and J ends in `f:B, g:A` in normalized words. If
+
+    K≡1 mod 4d,                                                       (9a)
+
+then **ordinary Type II follows with no further test**. Either sign of the off-diagonal is allowed on exchanging tapes. The case `d=1` is automatic. In the range `K≤U<2K−d/3` one need only know `L(P₀)=2`: the mixed ending is forced. The output need **not** go through a Fricke center. A concrete two-stage version starting on an odd path is given below.
+
+**Proof.** The potential run counts `(m,l)` on the two prefixes satisfy `m+l=2` (B-runs), `m≥1`. With `(2,0)` the second prefix is a pure A-power. The lower-left entry of `P₀` is then the lower-left of `A^u B^v A^w B^j`, equal to `−2(4uvw−u−w)≤−4`. More precisely `d=4uvw−u−w≥2uv`, but `K=4dj−4uv+1`, impossible by (9a). In the other case read
+
+    X=A^u B^v,     Y=A^s B^t A^w,      F=(u,v,w,t,s).
+
+Allow the following part of the proof even if the split of F is not a reduced midpoint. Let `e=4us−p`, `a=v e−s`, `d=t e−u`, `r=4t a−4uv+1`. The algebraic split between v and w gives
+
+    [−e+4wd, 2a−2wr; −2d,r],             w r=a+d.                    (10)
+
+In particular these formulas recover d at the given midpoint and `r=K`. Now `r=4vd−4st+1`, so (9a) is exactly `d|s t`. The asymmetric move **deletes a triple on only one tape**. Put `q=4st−1`. Then `q u=p t+d`. With `d|s t`, put `j=s t/d`. Replace the first triple of F by `A^L`, where `L=u j/t=u s/d` is integral since `u≡−d mod t` and `dj=st`. The new words are
+
+    (L,t,s),                   (d,j,u).                               (11)
+
+Indeed `q L=p j+s` by multiplication by `j/t`, `ts=dj`, `t L=u j`. These are EISEN (7), so both tapes are positive, with an actual winding-one O-return. Equivalently one may first compute L as s times the modular inverse of q modulo p, taking the least positive representative: it is forced by the f word, and (11) gives the bound `L<p` by the no-wrap rule. No paid donor is needed as input. For the arithmetic statement with `m=l=1`, **no midpoint feasibility is needed**: `K=r` and `d>0` and (9a) at the algebraic split suffice. Indeed `a=v e−s>0` follows by reversing the two-run-pair equation or multiplying out
+
+    a(4vwt−v−t)=4uv²w−uv−vw+st>0,
+
+so `r>0`; alternatively all that is needed in (11) is `d|st`.
+
+**Balanced case.** Work with the negative hatted matrix of §5; `z=2d`. The top row still gives `x=(K−zy)/(z−Uy)` for `x=−X₁₂/X₁₁`, `y=Y₂₂/Y₂₁`. If Y ends B then `y<−1`, and at `K≤U` the ratio belongs to `(0,1]`, impossible for X ending A or B. If both end A then either Y is pure A, impossible by the lower row `(z,−K)` of X, or X is pure A, impossible by the top row as in §5, or both are three-run words. In the last case `−x≤2/3` and `0<y≤3/4` by the all-2 comparison of even continued fractions. Thus `3K+2z≤(2U+3z)y`, giving `6K≤3U+d`. This proves the claimed exclusion in the balanced range.
+
+**Application directly on an odd half.** Let a degree-three symmetric return have
+
+    X=(u,v,l,b),     Y=(s,t,h),     M=[−U₁,2d₁;2d₁,−K₁]
+
+at a split as in §2. Put `c=4d₁b−K₁`. Suppose
+
+    c | p+4d₁²,      d=l c−d₁>0,      c≡1 mod 4d.                     (12)
+
+Then ES holds. In fact §5's deletion (test on c) gives `F′=(u,v,w,t,s)` with `w=l+h′>0`. At the raw new split the lower row of the relative matrix is `(2d₁,c)`; moving the split left by l A's on the first tape gives lower row `(2d₁−2lc,c)` by the congruence with `A^(−l)`. Thus (10) has exactly the `d,K=c` of (12). Apply (11). The last two tests of (12) ask that `d₁` lie below the multiple `lc` by a **divisor** of `(c−1)/4`. In particular a difference one suffices. They use no division of the ES target by a proposed outer denominator and do not require solving at the new center first.
+
+**An actual two-stage descent at 3361.** Start with
+
+    X=(29,291,2,2),    Y=(29,10,189),     (U₁,2d₁,K₁)=(55,18,67).
+
+These are a genuine path to the reduced cell by (1) and generic geodesics. It is shortest: rules for a winding-one split in §5 would require either `36|68` or a positive divisor `u≡9 mod 55` of `(p+55)/4=854`, at least 64; neither holds (`854=2·7·61`). For the split in (12),
+
+    N=[6749,1688;18,5],    c=5,     d=2·5−9=1.
+
+The initial move deletes b and changes `h=189` to `h′=167`. The merged word is `(29,291,169,10,29)`, its partner the reverse. The new midpoint `[673,−2;−2,5]` is reduced, cost exactly two. This degree-two return **has no internal O in any retiming**. For example, on f the only possible internal visit would be on the middle A-run after i letters with `29−i(4·29·291−1)≡0 mod 3361`. This gives `5i≡1`, impossible for `0≤i≤169`; the first and last A-runs cannot revisit by no-wrap, and the intervening B-runs cannot visit either. On applying (11), `j=290,L=841` and the words are
+
+    (841,10,29),       (1,290,29).
+
+These pay `4/3361=1/841+1/(3361·290)+1/(3361·8410)` and are **not** symmetric. The input pair was among VERIFY's shortest pairs; my test was to try modular replacements on all sublists from A to A and inspect the partner by free reduction, with no paid list as input. The displayed example is checkable by the matrix identities alone. It is a rediscovery of one of the known solutions, not a new verification range or a forcing argument at an arbitrary prime.
+
+**Where the circle closes.** The conclusion is not that supplying a cost-two mixed approach to the designated center is cheap. At **any** fixed positive center satisfying (9a), existence of such an approach is equivalent to
+
+    p=4us−e,     et=u+d,    d | st                                    (13)
+
+with all variables positive and d fixed by the center. Indeed (10) gives necessity. Given (13) use `w=(U+e)/(4d)` and `v=st/d+(K−1)/4`. These are positive integers: `d|us` by (13) and `U≡p mod 4d` by the determinant and (9a). Then `t e−u=d`, `4v d−4st+1=K`, and `4d(v e−s+d)=4st e−4ds+e(K−1)+4d²=K(U+e)`. Thus (10) gives the desired center and the paths are physical. In particular at `d=1` this is the López `b=1` Type II line, with its known failures 193,2521,66529, not an inexhaustible source of second moves. With d varying, (11) allows other Type II solutions. Nor is (12) a proof of supply: after the first deletion its congruence identifies the tied divisor on the remaining two-run-pair word. The nontrivial operation here is the descent from an actual degree-three input, not a claim that those simultaneous hypotheses always hold.
