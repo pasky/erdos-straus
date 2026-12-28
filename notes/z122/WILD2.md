@@ -2,11 +2,11 @@
 
 ## §0
 
-Result R2: At every sufficiently large hard prime one can force $\gg\log_2 p/\log_3 p$ paired strict drops of both **reduced** costs on canonical opposite owners, with an extra $\exp((\log p)^{1/10})$ factor of real cancellation at the end. Neither cost is forced to 1.
+Result R2: At every sufficiently large hard prime one can force $\gg\log_2 p/\log_3 p$ paired drops of both **reduced** costs on canonical opposite owners. In §11 each cost falls by a factor $>\exp((\log p)^{1/10})$ at **every** paired step. Neither cost reaches 1 in the constructed chains.
 
 Label R2: PROVED relative to quadratic reciprocity, Linnik, fixed-AP PNT, Burgess and Bourgain–Garaev Theorem 8; subpower terminal first cost and prescribed final gcd sign also relative to Dirichlet GRH (external Lean status as reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed). Natural logarithms, subscript counts iterates.
 
-Scope R2: §§7–10, a designed chain at the actual prime, **not** from an arbitrary start or a minimum. The paired formulas and cancellation are elementary; no ES or eventual ES claim. Review R2: none. Triage: scoped positive method, WAVES only. STATUS delta: none.
+Scope R2: §§7–11, a designed chain at the actual prime, **not** from an arbitrary start or a minimum. §11 prescribes a fresh exact prime gcd on both sides at every checked state, with signs independently selectable under the same Dirichlet GRH input. The paired formulas and cancellation are elementary; no ES or eventual ES claim. Review R2: none. Triage: scoped positive method, WAVES only. STATUS delta: none.
 
 R2 screens: **F1** neither negative owner exists for the unit Jacobi symbol at an odd square. **F2** the paired formulas use 4, not a forced even extra factor; cost reduction does not give a numerator-eight payment. **F3** the arithmetic supply uses a prime field and nontrivial quadratic character, not composite inputs such as 4545. **F4** neither face is required to hit, let alone a restricted line such as (★) or the single-field family. No small-prime inference.
 
@@ -212,3 +212,27 @@ Indeed the parenthesis is $\le 3\exp(-l/(4h-2))$ for large p, and at growing $h$
 At any one checked state, $q\mid(A,u)$ for $Y<q\le Z$ outside $W_0$ requires $tX\equiv-p$ and $s\lambda\equiv-X\pmod q$. These pin both $X$ and $Z_0$ modulo $q$. Likewise for $q\mid(B,v)$. A fixed $X\bmod q$ allows $O(q)$ pairs of factor classes (also at zero). Each such pair costs
 $$ O\left((D_0/q)^2/(q N W_0)+n^2\log p\exp(-l^{.24})\right)$$
 for the refined $Z_0$ target. Summing over primes and the two events costs a proportion $O(1/Y)+o(l^{-1})$, since $N,W_0=\exp(o(l^{.2}))$. This is uniform in the chosen state, so we may average over templates **before** summing over the $J+1$ stages. Together with §9's bound (uniform in the factor pair), the bad proportion is $o(1)$ in the product experiment. Hence all claims in §8 hold, with $R_A=A/m\ll n^2/m$ at the last state. This is a fixed-$p$ argument; no averaging in the prime being served.
+
+## 11. Simultaneous exact gcds on both faces at every checked state
+
+**Strengthening of the chain (same inputs as §8).** Write $H_i=\exp((2(J-i)+1)l^{.1})$, $0\le i\le J$. We may arrange that the two gcds in (7) at state $i$ are exactly primes
+$$a_i\in(H_i,2H_i),\qquad b_i\in(2H_i,4H_i)$$
+respectively. These replace the single marker in §§8–10. All $2(J+1)$ signs $\chi(a_i),\chi(b_i)$ are independently prescribable in the GRH version: at each sufficiently large prescribed $p$, for **each** requested sign pattern there is such a chain, not one chain for all patterns. Traversing the states from $J$ down to 0, each cost falls by a factor $>\exp(l^{.1})$ in each paired step. Indeed both raw numerators decrease strictly, and $a_{i-1}/a_i,b_{i-1}/b_i>\tfrac12\exp(2l^{.1})$. As before the two individual swings within a step need not be monotone on reduced costs.
+
+**Markers and templates.** Take every prime $3\bmod4$. The intervals are disjoint for large $p$; the fixed-class PNT (or the §8 GRH estimate for signs) works uniformly starting at $H_J$. Set $M_A=\prod a_i$, $M_B=\prod b_i$, $M=M_A M_B$, so
+$$\log M=2(J+1)^2 l^{.1}+O(J+1).$$
+Use $M^2$ instead of $m^2$ throughout the menus. On the s side the mandatory first prime and the omitted second prime of each menu are both $2\bmod M_A^2$; all other primes, including all t-side primes, are $1\bmod M_A^2$. Make the symmetric requirement modulo $M_B^2$ on the t side, **except** that the mandatory prime of menu 0 is $1\bmod M_B^2$. All these classes are units, and the previous-prime and parity requirements are unchanged. Thus at checked state $j'$,
+$$ (s,t)\equiv(4^{j'},1)\pmod{M_A^2},\qquad (s,t)\equiv(1,4^{j'})\pmod{M_B^2}.$$
+Indeed at state 0 both products have residue 1. Each forward pair of multiplications (toward larger $i$) completes one menu by adding the omitted square and starts the next with its mandatory square. The optional factors never affect these congruences. The intermediate states still meet the template requirements modulo $4s,4t$; the marker assertions only concern the checked states.
+
+**Pair congruences.** Retain all of §9's other requirements. For each $a_i$ prescribe
+$$ X\equiv-p+a_i,\qquad Z_0\equiv-p/4^i-4/p\pmod{a_i^2}.$$
+At $b_i$ exchange $X,Z_0$ and use $b_i$ in place of $a_i$. These are unit classes since $-4^{i+1}$ cannot be a square modulo these primes. Modulo $a_i$ we have $\lambda\equiv p/4^i$, hence at state $j'$
+$$4A\equiv p(4^{j'-i}-1),\qquad 4B\equiv-4/p\pmod{a_i}.$$
+The first residue vanishes exactly for $j'=i$, since $4^J<H_J$. Also $a_i\parallel u$ from $p+tX\equiv a_i\pmod{a_i^2}$ and $(4s,a_i)=1$. Thus this prime contributes precisely once at the intended gcd and nowhere else. The $b_i$ calculation is the same with sides exchanged.
+
+**Uniformity.** The log of the initial progression modulus in the Linnik step is now $O((J+1)^2 l^{.1}+Y\log Y)$. Consequently
+$$\log N\ll (C b)^{J+1}\big((J+1)^2 l^{.1}+Y\log Y\big)\le l^{.14},\qquad W_0=8N M^2\prod_{2<q\le Y,\ q\ \mathrm{prime}}q=\exp(o(l^{.2})).$$
+Here $b=\log l$, $j=\log b$, so $(J+1)\log(Cb)\le(.01+o(1))b$. The number of factors per menu, the point-mass bound and the single-variable conditioning at every checked state are unchanged. Thus the large-prime loss in §9 is unchanged. For §10 the AP moduli including one more prime are at most $W_0 Z=\exp((1+o(1))l^{.2})$, and we still use just one pair of initial classes. The errors after summing the refined classes and dividing by the original lower bound are $\ll Z^2 N W_0^3(\log p)^3\exp(-l^{.24})=o(l^{-1})$. Hence all prescribed gcds are exact simultaneously.
+
+**Last-cost gap.** At the end $s=1$, $A=(X+\lambda)/4\asymp n^2$, $B=(Z_0+t\lambda)/4\asymp p/N$ by $\lambda<X/(4N)$, $t\le N$ and $tX<p$. Thus $R_A\asymp n^2/H_0$ and $R_B\asymp p/(N H_0)$, both tending to infinity. The first is subpower with the GRH choice of $n$, but even then $\log H_0=o(\log n)$. The design forces genuine divisibility at a moving prime on every face, not divisibility by the whole charge. Continuing at the same $s=1$ via (8) cannot lower the raw A: the missing step would have to create a different cancellation or change the two-owner pair by a different rule.
