@@ -5,7 +5,7 @@ Pins reviewed: **d18a3307c** (`11bdbc0f9..d18a3307c`, §§0–3) and **8014e3e42
 "sharp 3/5"). **The final verdict is for 8014e3e42.** `sha256(git show 8014e3e42:notes/z121/BRIDGE.md)=75df9434…f74d5`.
 I did not modify the note.
 
-## Verdict: **ACCEPT-WITH-FIXES** (minor; no change to any claim's truth or scope)
+## Verdict: **ACCEPT-WITH-FIXES** at 8014e3e42 (minor; no change to any claim's truth or scope) → **ACCEPT at 2eb5cd614** (see Addendum)
 
 Every finite and arithmetic claim I could replay is correct (§3 below). I found no counterexample to any stated theorem.
 The proofs I read line by line (§1 boundary orders and exterior wall, §2 uniform long case, §3 identities and converse,
@@ -109,6 +109,51 @@ computations (S, E, J, C, R, K, D and the sign, where `χ_p(m)=1` uses `p≡1 mo
 
 Optional: in §2, say what the 241 comparison `(62,9,1),(1,9,62)` is meant to illustrate. The F2 screen refers to it
 obliquely.
+
+## Addendum (2026-12-28): recheck of fixes at final pin 2eb5cd614 — verdict **ACCEPT**
+
+Pins: the review above is at **8014e3e42**; this rapid recheck covers `git diff 8014e3e42..2eb5cd614` (single commit
+**2eb5cd614**, "Address BRIDGE Opus audit F1–F6"; `sha256(git show 2eb5cd614:notes/z121/BRIDGE.md)=fd6af622…6dede3`).
+**Final verdict on 2eb5cd614: ACCEPT** at the scope stated in §0 of this review (unchanged). Only the fixes were rechecked;
+no other text changed in substance.
+
+* **F1 — fixed.** §2 now proves 3⇒2: splice only L to M at the §1 exterior cut, giving an arm through `A^u B^(v+1) A`
+  with `m(u,v+1)≤price(L)+price(M)+1≤4`. This is correct (L₀M₀L₁M₁ alternate; total ≤3 bounds `price(L)+price(M)≤3`). The cycle 1⇒3⇒2⇒1 is now complete.
+* **F2 — fixed.** §4's proof now states that (6) at an arbitrary candidate v gives winding one, because §3's equality case and
+  strict splice use only (6) and the congruence. The §3 no-wrap bound then forces `v=r_u+r_w`. I agree; the replay already
+  tested all candidates.
+* **F3 — fixed, logic checked.** For any positive partner, `Q=HPH⁻¹` has second column `(−2t,−q)`, so `x=Q(0)=2t/q`. I replayed
+  this on all 202,340 candidates with p≤300 (`replay4.py` below). Failure of (6) on the u side gives `a_u<x<2u/p`. Then
+  `1/J<2S−1/x<E/(2u)<1/(J−1)`: the left inequality by `x>J/(2SJ−1)`, the middle by `x<2u/p`, and the right by `(J−1)E<2u`, which is strict because `E∤2u`. A positive `Q=A^s B^t…` has
+  `1/x=2s+1/z` with residual `2s−1/x=−1/z∈(0,1)`. Since the residual is in `(1/J,1/(J−1))⊂(0,1)`, `s=S`. The next residual
+  `1/(2t−w′)` with `w′∈[0,1)` lies in `(1/(2t),1/(2t−1)]`, which misses the open gap `(1/(2k+1),1/(2k))` for `J−1=2k`. A pure A-power Q is
+  excluded because `x>0`. The impossibility of both sides failing is now stated explicitly.
+* **F4 — fixed.** The §4 integers are renamed (`c,c′,E′,S′,J′,κ,η,μ,W,φ,β`), and the collisions are gone.
+* **F5 — fixed.** Triage is now `BARRIER-SCOPED (§1; §4 sharpness as METHOD-CX)`, with WAVES only, and "sharp in the leading coefficient
+  (fixed additive constant)" is used throughout. STATUS delta: none.
+* **F6 — fixed.** The `Review:` line cites this file and its replay appendix, and states accurately what was and was not independently verified.
+* Re-ran `replay2.py` at the final pin: identical output (the renaming does not affect it; the sharpness family is unchanged).
+
+Still not independently verified: §1's geometric retiming, §3's strict splice beyond the exact set equality, the upstream inputs,
+and priority, as in §2 of this review.
+
+```python
+# replay4.py — Q=HPH^-1 second column equals (-2t,-q) for every candidate
+import sys; sys.path.insert(0,'scripts'); sys.path.insert(0,'/tmp/bridge_rv')
+from z120_splice import mat
+from replay import primes1mod4
+n=0
+for p in primes1mod4(5,300):
+    for u in range(1,(p+1)//2):
+        for w in range(1,(p+1)//2):
+            v=(pow(4*u,-1,p)+pow(4*w,-1,p))%p
+            if not v: continue
+            e,f,g,h=mat((u,v,w)); t=(4*u*v*w-u-w)//p; q=4*v*w-1
+            Q=(h,g//p,p*f,e)  # H P H^-1 as in z120_splice_active.direct
+            assert (Q[1],Q[3])==(-2*t,-q), (p,u,v,w,Q)
+            n+=1
+print('Q second column == (-2t,-q) on',n,'candidates p<=300')
+```
 
 ## Appendix: replay scripts (verbatim, as run)
 
