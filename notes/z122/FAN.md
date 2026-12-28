@@ -10,16 +10,20 @@ Scope: §2 treats all adaptive choices within the particular construction, **not
 
 Review: Cross-model Opus [REVIEW_FAN_OPUS](../../data/z122/xreview/REVIEW_FAN_OPUS.md) at `e9354b615`, ACCEPT-WITH-FIXES on `d990c4078` §§1–2 (algebra, adaptive CRT, Hölder, incidence and union bound, small replay; PIVOT supply taken as cited). F1–6 applied and confirmed. [Supplement S1](../../data/z122/xreview/REVIEW_FAN_OPUS.md) at `dd3a1840c`, ACCEPT-WITH-FIXES on `467da94f4` §§3–4 (line-by-line algebra and estimates, small replays of the fan and both cuts, §4 bridge; activation and standard inputs taken as cited; priority unchecked). G1–5 applied.
 
-Triage: BARRIER-SCOPED
+**Round two (§§5–7, after `ec359c309`).** Result: Pre-paying prescribed parts of both Type I levels leaves exactly the classical tied-modulus test (12). At each sufficiently large hard p, for every fixed `0<β≤1/2` one can do this with `b≍p^β`, `4|g`, and squarefree rough residual s (§6). In a second range (small W, large b) s is prime; there are also nearby lifts with both entire levels split (§7). Label: PROVED unconditionally for the §5 algebra; §§6–7 relative to reciprocity, van der Corput, Erdős–Turán, lower fundamental lemma, Mertens, divisor bound, Weil–Estermann, quadratic Gauss sums and elementary ideal factorization, with Dirichlet GRH used only for the size of q and §7's primes s and A ([z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed). Scope: the two ranges differ; the nearby split lifts need not be the centered lift. No solution forced, no effective range. Heuristic only: expected payments tend to zero in both prescribed families (§7 end).
+
+Review (round two): Cross-model Opus [REVIEW_FAN_OPUSC](../../data/z122/xreview/REVIEW_FAN_OPUSC.md) at `bfc478e66`, ACCEPT-WITH-FIXES on `1a422b1d5` (diff from `ec359c309`, §0 and §§5–7 only). Algebra, exponent and sieve checks, Fourier derivation, exact example and 234-instance replay; identified missing mod-4 pins in both existence proofs. Standard inputs taken as cited; no asymptotic replay, independent LIULIFT comparison or priority check. R1–5 applied below; supplement S1 (`622cf4e0c`) ACCEPT on `4c2716a54` for the corrected locations, including a 200-prime replay of §7, not an all-roots sweep.
+
+Triage: BARRIER-SCOPED (§§1–2,4); NULL (§§5–7: re-encoding of Type I with pre-paid factors, ends at B2; WAVES only). §3 construction also WAVES only.
 
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The signed source is unavailable: §3 uses a least nonresidue. The II cut below requires a diagonal of negative Jacobi sign by [Z57_BFII §2](../../Z57_BFII.md); no unconditional positivity is inferred from a sign.|
-|F2 numerator 8|The II multiplier in §2 need not be even. No universe of successes is claimed for either numerator at 131 or 241.|
-|F3 composite zeros|The count discards primality only for upper bounds. It gives no implication at 4545.|
-|F4 restricted zeros|Neither the ★ line, a López line, nor a prime diagonal is required. No claim of success on control primes, including 3361.|
+|F1 odd squares|The signed source is unavailable: §§3,5–7 use a least nonresidue. The II cut below requires a diagonal of negative Jacobi sign by [Z57_BFII §2](../../Z57_BFII.md); no unconditional positivity is inferred from a sign.|
+|F2 numerator 8|The II multiplier in §2 need not be even. In §5 the charge q is odd and `q b W` odd, so halving does not work. No universal successes at 131 or 241.|
+|F3 composite zeros|The count discards primality only for upper bounds. §§5–7 use a prime and its quadratic character. No implication at 4545.|
+|F4 restricted zeros|Neither the ★ line, a López line, nor a prime diagonal is required. The round-two exit lies on the q-charge I line and is not asserted to exist, in particular not at 3361 ([z84 GEOM_LATTICE §12](../z84/GEOM_LATTICE.md)).|
 
 **Screening.** The count over inputs below is used only to *disprove* universal success within the specified architecture. The loss is on the population of inputs reachable by **any** choices, not a small fraction of good starts at a prescribed input. The missing lower bound is an actual divisor in a moving class; no appeal to reciprocity beyond parity, BM sufficiency, unbounded shots, power-sized main terms, polynomial menus or signed reflection.
 
@@ -209,3 +213,123 @@ Indeed `g(m+p)=m(b+g)−W`, and necessity of the division by W is §2.3. To chan
     g | (pH+1)/(4b),       g≡−b mod H,        4|g.
 
 This suffices: put `W=(b+g)/H`, `C=(pH+1)/(4bg)` and `m=4gWC−p`; then `mb=gp+W>0`. Thus b can be taken from a parent and H from the progression it imposes; all the g-candidates use divisors of one actual integer without prescribing the old product or `p≡1 mod 4g`. This is a restricted dual Type I search, not new coverage. The test for another lane is whether the choice of b **before** the last H-progression can exploit the existing factorization of the parent (e.g. try different `b|a` in parallel), rather than generating H by the sparse map (1). No theorem here forces the last residue.
+
+## 5. Round two — choose the two levels together
+
+**Notation resets for §§5–7.** X,Y are inventories; m,H the ordinary and inverse levels; W the ordinary cofactor; D a product of prescribed factors; J an error. The symbols v,A,R in §7 are local to the norm calculation. Here q is the least nonresidue at the prescribed large hard prime p, **not** a diagonal.
+
+The algebra in this section is unconditional. The size `q≪log² p` from Dirichlet GRH is used for the constructions in §§6–7, not for the dictionary. We use the Type I charge `C=q` (not necessarily exact gcd after primitive normalization), release the eligibility of §1, and retain `4|g`. The new m is the offset on the **b** side, not the g side at the end of §4. The criterion (12) is classical: [GEOM_LATTICE §2, Theorem 1 (I.b)/(I.d)](../z84/GEOM_LATTICE.md) with `e=q` and its `j=W`; see also [LIULIFT §1](../z120/LIULIFT.md). We pre-pay the d₂ part of m and d₁ part of the complementary level H, without requiring the old diagonal eligibility, a shared multiplier or a prefix.
+
+Take coprime odd `d₁,d₂>1`, `D=d₁d₂`, `(D,pq)=1`. Prescribe any root `z mod D` of `4qz²≡−1`. For the power bands below such data exist: use powers of `4q+1,36q+1` (coprime since their common divisor divides 8), lifting the simple roots 1 and 3. Their bases are polylogarithmic. Take positive `b≡z mod D`, `(b,2pq)=1`, and W with
+
+    W≡−pb mod 4d₂,     m=4qbW−p=d₂ s>0,     (s,pD)=1,     8m d₁<b.      (9)
+
+Then m is forced to be the **first** positive offset for `qb`. Match the other side by choosing H nearest `F/m` on the progression
+
+    F=4qb²+1,        pH≡−1 mod 16qb,         H≡0 mod d₁,
+    g=(pH+1)/(4qb),   J=WH−g−b=(mH−F)/(4qb).                           (10)
+
+This works because the two independent congruences leave a progression of step `16qbd₁<F/(2m)`. In §§6–7 we will have `m d₁=o(b)`. The labels are positive and `4|g`. In particular
+
+    X=(p+m)/4=qbW,     Y=(pH+1)/4=qbg,
+    d₂ | pb+W,        d₁ | b+g,          (bg/p)=−1.                     (11)
+
+For the d₁ test reduce `4qbg≡1≡−4qb²` there. The last symbol follows from `4qbg≡1 mod p`. We have simultaneous partial alignment on **two actual inventories**, at exactly the same p, b and q. Both levels m,H have Jacobi symbol `(-q/·)=+1`: the character on odd units is defined modulo `4q` and m,H are `−p,−1/p` there.
+
+**Centered error and the actual exit.** By (9)–(11), `J≡0 mod 4D`: use `WH≡b mod 4`, `4|g`, and `D|mH,F`. On (10) the integer `j=J/(4D)` runs in one progression of step s, so `|j|<s/2` by centering and oddness. In particular `|J|<2d₁m<b/4` and `H>b`. At these data
+
+    H | b+g   ⇔   j=0   ⇔   s | F   ⇔   s | p²+4q W².                (12)
+
+Indeed `mH−F=16qbD j` with `(s,16qbD)=1`; multiply F by `4qW²` modulo s for the last test. Here `(W,s)=1` since `p∤s`. The first equivalence uses `|J|<H`. More precisely
+
+    4/p − 1/(qbW) − 1/(qgW) − 1/(pqbg) = J/(qbgW).
+
+So a zero pays without any additional parity, coprimality or size test. The outstanding condition is on an integer j in a **single centered interval**, not a prescribed Chinese remainder of a free integer: at nonzero j one cannot vary H in (10) to make it zero for the same `b,W`.
+
+**Arithmetic examples (direct checks, not the asymptotic ranges).** For `(q,d₁,d₂,z,W,m,s)=(11,3,5,11,9,155,31)`, two rows `(p,b,H,g,j)` are
+
+    1501081    3791    4079703    36713536      0
+    1667401    4211    4101351    36908728    −13
+
+Both p are 1 modulo 840 and 9 modulo 16, `(p/11)=−1`. Trial division through 1300 checks primality of both inputs and both `H/3`; direct substitution checks (9)–(11) with `|j|<31/2`. Both entire levels split as in §7 below. The first is a true payment outside the eligible I test (`p≢1 mod 4g`); in the second `p²+4qW²≡15 mod 31`. This is a miss of that pair only.
+
+## 6. Modest b, no prescribed prime band in its factors
+
+**Theorem.** Fix `0<β≤1/2`. There exist `η,c>0` depending only on β such that, for every sufficiently large hard prime p, for **any** data as in §5 with `p^η≤d_i≤p^(2η)`, (9)–(11) hold with
+
+    p^β<b≤2p^β,     b p^(−20η)<m<2b p^(−20η),
+    b,s squarefree, all their prime factors >p^c.                     (13)
+
+There are `≫_β p^(β−35η)` different b. Thus (12) still tests a divisor class of one integer at the nonresidue charge q, with a bounded number of distinct residual primes, while `H` has the prescribed d₁ part paid and `|J|/b≪p^(−18η)`. This is not a lower bound for payments: the extra constraints on `X,Y` cost more than the small **relative** discrepancy saves in the heuristic at the end of §7. No sign is imposed on the nonzero discrepancy. The construction is at each p, not an average over p.
+
+**Proof.** Write `P=p^β`. Fix b in one residue modulo `L₀=4qD²`, extending `z mod D` by any lift prime to `2q`. This fixes b modulo **4** as well as modulo `d₂D`. Fix `W mod L₁=4d₂D` extending `W≡−pb mod 4d₂` so that `s=(4qbW−p)/d₂` is coprime to D. This is possible since varying W in steps `4d₂` changes s in steps `16qb`, a unit mod D. These tests are preserved for all b in the chosen class. Use `W=⌈p/(4qb)⌉` and put `I=(p^(−20η)/(4q),2p^(−20η)/(4q))`. We seek `W−p/(4qb)∈I`.
+
+For `l≤p^(100η)`, `(l,2qD)=1`, prescribe any pair of extra residues of b and W modulo l. With U the resulting W class modulo `L₁l`, the test is
+
+    {(U−p/(4qb))/(L₁l)} ∈ I/(L₁l),    b in one class mod L₀l.
+
+The count is
+
+    T/l² + O(P p^(−500η)),         T=P |I|/(L₀L₁) ≥ p^(β−34η−o(1)).      (14)
+
+Here and in this proof choose η sufficiently small in terms of β. For detail, put `k=⌈(1−β)/β⌉+1≥2`, `θ=kβ−(1−β)∈[β,2β)`. In progression-index coordinates of length `N≍P/(L₀l)` the kth derivative of the phase, before frequencies, has constant sign and magnitude
+
+    ≍ p/(q P L₁ l N^k)=p^(−θ+O_k(η)+o(1)).
+
+Choose `σ=min(θ,2β−θ)/(100(k+1))` **before** η. For each frequency through `⌊p^σ⌋` difference `k−2` times with every positive shift at most `⌊p^σ⌋`. By integration the second derivative has magnitude comparable on its interval to the old kth derivative times the frequency and shifts. It thus lies between `p^(−2β+20σ)` and `p^(−20σ)` for small η and large p; the relative shortening is negligible. The normalized second derivative bound `O(√λ+1/(N√λ))` is `O(p^(−8σ))`. Repeated van der Corput (`|average|²≪p^(−σ)+max |differenced average|` per step) and Erdős–Turán give discrepancy `O(p^(−σ/2^k))`, covering `k=2` also. Taking `500η<σ/2^k` and `500η<β` proves (14) including rounding.
+
+For a prime `l∤2qD`, `l|bs` on exactly `2l−1` pairs of residues: b zero, or b nonzero and `4qbW=p mod l` (our primes are below p). Apply the lower fundamental lemma to exclude these primes through `p^c` at level `p^(100η)` with c sufficiently small. The dimension-two product is `≫1/log² p` by Mertens since each local surviving proportion is `(1−1/l)²`; for squarefree products the errors in (14) sum to `≪P p^(−200η)` even counting `l²` classes per modulus l. This leaves `≫T/log² p` choices. The excluded support is harmless: b avoids `2qD`, s avoids it by (9) and `m≡−p mod4q`.
+
+For squares of primes in `(p^c,p^(50η)]` use (14) at their squares, now with at most twice the modulus many classes (b zero, or W uniquely prescribed at a unit b). The cost is `O(T p^(−c)+P p^(−200η))`. Larger squares cost `≪P p^(−50η+o(1))` by counting multiples up to `4P` in b and s; each s permits `p^o(1)` b by `b|p+d₂s`. The claimed supply follows. ∎
+
+## 7. A single residual prime with both split levels (different scale)
+
+**Theorem.** In §5 take `p^.001≤d_i≤p^.002` with the same root hypothesis. Now put the modest factor on **W**: `W≍p^.03`. One can make `s` prime in `[p^.10,2p^.10]`, with `b=p^(.97+o(1))`, and so arrange (9)–(12) with **one** remaining prime test. Additionally at the same `b,W,m` there are `>p^.8` distinct positive lifts `H=d₁ h` on the progression of (10) satisfying
+
+    |WH−g−b| ≪ b p^(−κ),    h squarefree, (h,D s)=1,
+    all primes of h above p^κ and split in ℚ(√−q),                       (15)
+
+for some absolute `κ>0`. All primes of **m and H** are then split, with the two prescribed roots still paid in (11). The centered H need not be among (15); (12) concerns that centered H only. No claims of many different ES solutions from varying the lift. Compare [LIULIFT §10 G](../z120/LIULIFT.md), which forces an actual marked prime on the ordinary side with a rough split *product* remaining there. Here we reverse the order to choose that ordinary residual itself prime and then approach the inverse match. We give the norm count for this box, adapting the argument of LIULIFT §10.2.
+
+**The ordinary label.** Extend z to an odd `z' mod 4qD` prime to q. Choose any `p^.03≤W≤2p^.03` satisfying
+
+    W≡−p z' mod 4d₂,       W≡−2p z' mod d₁,       W≡1 mod q.
+
+These are compatible unit classes and the modulus is `≤p^(.004+o(1))`. Require
+
+    p+d₂s ≡ 4qW z' mod 16q²WD.
+
+This is one unit class for s modulo `16q²W d₁`: compatibility at d₂ uses the prescribed root and the first W condition; at d₁ the right side is `2p`, and at primes of `2qW` it is zero. Its modulus `≤p^(.032+o(1))` is below the square-root range at the requested s. The Dirichlet GRH prime number theorem in progressions (error `O(√x log²(2xM))` in the von Mangoldt sum for modulus M, subtract prime powers) gives a prime s in the band. Now `b=(p+d₂s)/(4qW)` is as claimed and `b≡z' mod 4qD`. In particular `W≡−pb mod 4d₂`, including the mod-4 pin needed for `4|J`, so (9) holds. The sign `(-q/m)=1` of §5 and splitting on d₂ imply `(-q/s)=1`. In particular (12) asks whether the actual b lands on one of the two allowed roots, not just whether either root exists.
+
+**The other label.** Set `h₀=F/(m d₁)` so `p^(1.836−o(1))≤h₀≤p^(1.838+o(1))`. Let `v=−1/(p d₁) mod 16qb`. Then `(-q/v)=1` as d₁ is split. Choose a prime `A≡v mod 16q` of polylogarithmic size by the same GRH estimate, for instance in a dyad at `log^8 p`. Choose `|B|≤A` with `B²≡−q mod A`, and put
+
+    R(x,y)=A x²+2B xy+((B²+q)/A)y².
+
+This primitive form has determinant q and polylogarithmic coefficients. Impose `(x,y)≡(1,0) mod 16q`; we need `R(x,y)≡v mod b` as well. Choose a small constant c by the sieve below, then `0<κ<min(c/4,.001)`. Take a square box of side `V=√h₀ p^(−κ)/(log p)^30` at `(√(h₀/A),0)`. Its values satisfy `R=h₀(1+O(p^(−κ)))`. This is a relative approximation to the actual complementary level, giving the first inequality of (15).
+
+Here are details on the simultaneous arithmetic constraints. Modulo odd b prime to q the unit-level set `R=v` has size `b∏_{l|b}(1−(-q/l)/l)=b^(1+o(1))` (product over primes: the split or nonsplit norm count modulo l and smooth lifting). Its unnormalized Fourier coefficients at `(i,j)` are
+
+    ≪ b^(.5+o(1)) gcd(b,i,j)^(.5).
+
+Indeed use CRT on prime powers, diagonalize the nonsingular form there, and enforce the unit level by additive orthogonality. At `l^a` the additive parameter of exact valuation e gives zero unless `l^e|i,j`; after dividing by `l^e` the two Gauss sums cancel the quadratic characters in the unit parameter, leaving after normalization a Kloosterman sum modulo `l^(a−e)` with unit linear coefficient `−v` and prefactor of magnitude `l^e`. Weil–Estermann and summing e give the bound, including the zero parameter at the zero frequency.
+
+For squarefree `k≤p^.02` prime to `2qb`, impose `k|R`. The vector count is
+
+    M₀ ∏_{l|k} ρ(l) + O(k^(1+o(1)) b^(.5+o(1))),
+    M₀=(V/(16q))² · #{R=v mod b}/b²,
+    ρ(l)=(2l−1)/l² or 1/l² according as (−q/l)=+1 or −1.
+
+Indeed the split lines or anisotropic zero give `k²∏ρ(l)≤k·2^ω(k)` pairs. On each resulting progression of step `16qk` in each coordinate, completion modulo b gives the stated error per pair without the k factor. For clarity, interval coefficients normalized by b have absolute sum on nonzero frequencies divisible by any `e|b` bounded by `O(log(2b)/e)` by the geometric series; the zero coefficient is at most 1 since `V<b`. Summing the two-dimensional nonzero frequencies with the gcd weight costs `b^o(1)` by summing `√e/e` over divisors. The step is a unit mod b and the zero-mode rounding error per pair is `O(1)`.
+
+Here `M₀=h₀ p^(−2κ+o(1))/b ≥ p^(.864−o(1))`. The errors through the stated level sum to `≤p^(.525+o(1))`. Thus the lower fundamental lemma in dimension at most two (`ρ(l)≤2/l`, Mertens) leaves `≫M₀/log² p` vectors avoiding primes through `p^c` for sufficiently small absolute c; the support of `2qb` was already excluded. Each value costs `p^o(1)` vectors: `A R=(Ax+By)²+q y²` and there are at most `τ(AR)` ideals of the indicated norm in the maximal order, with at most six generators per principal ideal.
+
+For the remaining values count square divisors `l²` for primes `p^c<l≤h₀^(1/3)` by the progression mod `16qb`, costing `O(h₀/(b p^c)+h₀^(1/3))`. Above this cutoff write `R=n l²`, `n≤2h₀^(1/3)`. For each such n the unit square-root test modulo `16qb` leaves `p^o(1)` classes of l, costing in total `≪p^o(1)(h₀^(1/3)+h₀^(2/3)/b)`. Both losses are power smaller than `M₀`. Exclude primes dividing `D s` above `p^c` by the same progression estimate (`O(h₀/(b p^c)+1)` per prime). Each remaining h is squarefree; the form would require an inert factor to divide both coordinates, so all primes are split. This proves (15). ∎
+
+**What is still missing at the prescribed p.** In §6 the j-test still occupies one point out of s. In §7 each allowed W gives many choices of s, but for **fixed W** the integer `p²+4q W²` is fixed. A divisor s of that integer in the class `−p/d₂ mod 4qW` is exactly the tied-modulus event B2. Neither a progression theorem nor the sieve constructing the candidates supplies that incidence.
+
+**Heuristic only (not a bound on payments).** Even before the roughness restrictions, the following uniform-residue estimates predict `o(1)` payments in either prescribed family. They are for fixed prescribed data at each p, also allowing a polylogarithmic list of choices, **not** a union over all possible d-data.
+
+* In §6, pooling lifts of the prescribed classes suggests about `P p^(−20η)/(16q D d₂)` candidates: b costs `1/D`, W costs `1/(4d₂)` and the rounding window `p^(−20η)/(4q)`. With `s≍P p^(−20η)/d₂`, even allowing a heuristic `2^ω(s)/s` for root choices gives `p^(−2η+o(1))` or less. Pre-paying the factors saves d₂ in the residual test but costs `D d₂` in the candidate population.
+* In §7 there are about `p^.03/(4qD)` choices of W. Treating prime divisors in the s-band as uniform in unit classes modulo `16q²W d₁` gives at most `p^o(1)/(W d₁)` per W on that model, hence a total `p^o(1)/(D d₁)≤p^(−.003+o(1))`. The extra inverse lifts do not change the prime test.
+
+Thus the candidate counts alone do not suggest a pointwise proof even heuristically. Ordinary ES remains open.
