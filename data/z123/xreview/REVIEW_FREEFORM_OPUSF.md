@@ -205,3 +205,5 @@ None of F2–F7 changes a mathematical conclusion.
 No numerical minima were computed; asymptotic claims have no finite falsifier here.
 
 I found no CLAIMED ES proof or disproof.
+
+> **Note (2026-12-28):** The statements above that REDUCE §§7–9 and STRIP §§1–5 have "Review: none" describe only the pins I checked (`e30616671`, `82ff013d9`). Both have since had independent hostile reviews on main at `dae4842cb` (`60a2d7fa2` and `35e76ab8d` respectively), with fixes in `394e505e6` and `c7b12967e`. This note relays the director's report; I did not re-audit those reviews.
