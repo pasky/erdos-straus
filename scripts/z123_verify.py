@@ -3,7 +3,7 @@
 from collections import Counter, deque
 from array import array
 from itertools import groupby
-from math import isqrt
+from math import gcd, isqrt
 import sys
 
 # Original g chart. A,B on f and B^-1,A^-1 on g are labels 0,1,2,3.
@@ -174,15 +174,56 @@ def demo3361(cells,out,result):
     print('signed T', (u,-1,w), (S,n,j,h,Z), 'loan',x,'->',y)
 
 
+def ii_control(p):
+    # Full ET II control only. Put u=kb, v=dm, w=ka; p=4uma-(a+b)/d.
+    def letters(u,v,w):
+        return 'A'*u+'B'*v+'A'*w
+    targets=set()
+    for u in range(1,(p+1)//3+1):
+        for m in range(1,(p+1)//(3*u)+1):
+            for a in range(p//(4*u*m)+1,(p+u)//(4*u*m-1)+1):
+                e=4*u*m*a-p
+                for k in range(1,u+1):
+                    if u%k or gcd(m,k)!=1:continue
+                    b=u//k
+                    d,r=divmod(a+b,e)
+                    if r:continue
+                    targets.add((letters(u,d*m,k*a),letters(m*a,d*k,m*b)))
+    return sorted(targets)
+
+
+def cp(s,t):
+    return next((i for i,(a,b) in enumerate(zip(s,t)) if a!=b),min(len(s),len(t)))
+
+
+def min_loan(pairs,targets):
+    # Minimum actual first-half length for a surviving loan, via (4).
+    if len(pairs)==1:return None
+    cost=None
+    for f,g in pairs:
+        left={(cp(f,u),cp(g,v)) for u,v in targets}
+        right={(len(f)-cp(f[::-1],u[::-1]),len(g)-cp(g[::-1],v[::-1]))
+               for u,v in pairs if (u,v)!=(f,g)}
+        for a,b in right:
+            assert any(a>x or b>y for x,y in left)
+            for x,y in left:
+                ll=max(a-x,0)+max(b-y,0)
+                if ll and (cost is None or ll<cost):cost=ll
+    return cost
+
+
 def execute(p):
     cells,out,inc,neg=graph(p); d=costs(out)
     mid={i:top(i,d) for i in neg}
     res=allpairs([t for r,indices in mid.values() for t in indices],d,inc)
     result={i:(r,[xy for t in indices for xy in res[t]]) for i,(r,indices) in mid.items()}
     print('p',p,'cells',len(cells),'neg',len(neg),'(r,#pairs):#M',sorted(Counter((r,len(q)) for r,q in result.values()).items()))
-    for i,(r,q) in sorted(result.items(),key=lambda z:cells[z[0]]):
-        if cells[i][1]>0:print(cells[i],r,len(q))
     if p==3361:demo3361(cells,out,result)
+    targets=ii_control(p)
+    assert sum(len(q) for r,q in result.values() if r==1)==sum(f==g[::-1] for f,g in targets)
+    print('full II control',len(targets))
+    for i,(r,q) in sorted(result.items(),key=lambda z:cells[z[0]]):
+        if cells[i][1]>0:print(cells[i],r,len(q),min_loan(q,targets))
     return cells,out,inc,neg,d,result
 
 if __name__=='__main__':

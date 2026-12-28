@@ -111,4 +111,11 @@ At 37 both M are `(19,±18,19)`; the positive-z path has lists `(3,1,1,1),(4,1,1
     (29,10,30,3,1,1), (29,297,6,1,1)
     (4,2,1,3,2,1),    (218,6,1,1,1).
 
+**Length control (same engine).** To minimize the actual number of reversed letters of a surviving loan at M, it suffices to take the least **positive** sum of the two gap lengths in (4), over all distinct shortest J,H and all Type II pairs C. The exceptional `I=W=∅` of §1 cannot improve this. In that case the B₀ prefix of J has length at least `y_f+y_g` for J,H′: the remaining suffix L is common. By §2 some orientation of the extracted C gives a positive sum for J,H′ strictly less than that, since each common prefix has at least one A. This comparison concerns actual length, not how much survives when changing basepoint.
+
+As a separate **control** after §3, `ii_control` enumerates `u=kb`, m and a using `3uma≤p+1` and `p<4uma≤p+u+a`, both from `e=(a+b)/d≤a+b≤ab+1`; it takes all `k|u` prime to m and tests exact positive d. These are all oriented Type II pairs by EISEN §6. The symmetric ones check the `r=1` counts independently of the shortest-path computation, not the higher costs. `min_loan` computes the above minimum from (4). With positive z (negative z exchanges U,K and the two tapes):
+
+* At 3361 the two `r=5` minima are **15** at `(163,148,155)` and **22** at `(155,148,163)`. At the first cell, use J,H in the order displayed above and `(29,10,841),(29,290,1)` for C, giving `x=(69,319), y=(72,331)`. Among `r=3` cells, `(67,18,55)` requires 4; all others with ties admit 1. The unique ones admit none.
+* At 5569 the two `r=5` cells both admit 1, but `(127,20,47)` at `r=3` requires 21. At 577 the two `r=3` cells require 2 and 3. At 409 the `r=3` lengths range from 1 to 3. In particular there is no one-edge conclusion at all tied cells, nor monotonicity in `r_M`.
+
 **Remaining problem.** A surviving half loan on a shortest path would pay even if based at an M with large symmetric cost. But the equivalence already predicts many such loans at soluble primes with ties: it is essential to build T independently, as in §3, rather than count these as separate evidence for a mechanism supplying Type II.
