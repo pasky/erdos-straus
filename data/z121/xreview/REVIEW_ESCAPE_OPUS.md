@@ -137,3 +137,33 @@ Runs: `113 24971 9000`, `113 32203 4039`, `113 53899 6099`, `113 81019 8450`, `5
 `rem8.py` (§8): picks f prime `≡−1 mod 16, ≡−5 mod v, ≡1 mod 5, >80v` (v=11), `w=(f+5)/(4v)`, `a=(w+1)/5`, p prime
 `≡−5/(4v) mod f`, `≡1 mod lcm(80v,4a)`; checks `qQ=4vp+5`, e=1, `D|XY`, `qa|wY`, `4·5·f·4v·(u/20)=5+f+4vp`, and that
 `(X,pY,XY/D)`, `(pY,wY/(qa),wY)`, `(5f d, 20v p d, 4fv p d)` with `d=u/20` each sum to `4/p` (Fractions).
+
+## 7. Recheck of author pin `7974f64bf` (supersedes `f4bafc860`) — Opus, 2026-12-28
+
+Reviewed `git diff f4bafc860..7974f64bf -- notes/z121/ESCAPE.md` (author fixes for F1–F5). As instructed, I rechecked only
+the substantive fixes F1–F3 and the scope wording. **Final verdict on `7974f64bf`: ACCEPT**, scoped as now stated: the
+least defect is r over all signed sites with `q≤H` and both exponents free; the exit obstruction (2)–(3) is claimed and
+proved only at the `v=t=1` minima. The rule "some minimum pays" is explicitly **not** refuted when L has a divisor
+≡13 mod 16. Label PROVED (rel. the listed inputs) and triage BARRIER-SCOPED / STATUS delta none are appropriate.
+
+* **F2 (§3, B small): fixed.** `c=(h−rm)(ρh−rm)/B`, with `hℓ≡−r mod B` stated. The zero cases `h=rm`→(c) and
+  `ρh=rm`→(b) now arise with either side small. The counting for nonzero c is unchanged and correct.
+* **F1 (§§0, 2, 4, 7): fixed by scoping.** The (b), ρ=r family is derived correctly: `A=4(q+1)`, `v=4s`,
+  `t=(q+1)/(4s)`, `w=(q+r)/(16s)`, and `m≡13 mod 16` by (7). The converse is right:
+  `16s(pt+w)≡4p(q+1)+q+r≡4p+r≡0 mod q`. The bound `4s|r−1` follows from `4s|q+1` and `4s|q+r`. With s=1, sites exist
+  exactly when L has a divisor ≡13 mod 16, matching my toy replays (s∈{1,2,4,7} with r−1=112). Together with (a) and the
+  exclusion of (c) for all ρ≤r and of (b) for ρ<r, this is the complete minimum list outside the exceptional ℓ. The
+  Theorem bullets, the paragraph after the Theorem, §0 Result/Scope and §7 now consistently restrict the failure
+  claims to `v=t=1` and name the uncovered selector loophole. (Optional nit: the Theorem could say "occur exactly
+  when L has a divisor 13 mod 16" rather than "may occur"; §4 already says this.)
+* **F3 (§5, row rF): fixed.** `N=4rsw`. X pivot: Q and g fail by parity (r and 4qe+r are odd, 16a²d is even). For F
+  and rF the condition reduces to `sw|X²` with `X_F=su` and `X_{rF}=wW`. At rF the reserved prime π of s is excluded
+  via `4w≡r−1`, `F≡−1`, `W≡−1 mod π` (checked). The one-sided case gives `j=1/(rs)`. C pivot: for j=0, `D=sw|C²` is
+  killed by w's prime at F and by π at rF (`rF+1≡1−r`). For positive indices, `N|BC` gives `4sw|C_{rF}` at rF, again
+  killed by π. The other rows have `(N,B)=1` (checked: r, 4sw and 4qe+r are coprime to 4, 1 and 4 respectively). The
+  Y-pivot discriminant bound still holds with the new N (`4qr<8rsw−1`).
+* **F4/F5:** §0 now carries §8's label and scope. §8 is renumbered (8)–(10), with no clash. The §3 r=5 paragraph is now
+  explicitly an existence statement. Not otherwise re-audited.
+
+I did not recheck anything else; §§1, 6 and 8 are textually unchanged apart from scope words and numbering. The
+"not independently checked" list in §4 above still applies. The §0 line "recheck pending" can now point here.
