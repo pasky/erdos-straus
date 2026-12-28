@@ -117,8 +117,17 @@ to LOAN/SPLICE, and any statement at composites.
   than Type II, false at 3361.
 
 Optional (clarity): **F4** inline the two-line ping-pong proof of the first/last letters (§1), reducing the dependence to
-EISEN §§5–6; **F5** in §2 note D≥3 from p≥5, and in §1 that 2⇔3⇔4 hold for all D and only 1→3 uses D≥√p (§4 relies on
-this for the "smaller tilts 5 and 29"); **F6** §0 Result: name the "three tests" (items 1–3).
+EISEN §§5–6; **F5** in §2 note D≥3 from p≥5, and in §1 that 3⇔4 and 3→2→1 hold for all D, while 1→3 and 2→3 need the size hypothesis (§4 relies
+on 4→3 for the "smaller tilts 5 and 29"; see Erratum below); **F6** §0 Result: name the "three tests" (items 1–3).
+
+## Erratum (reviewer, after author pin beae6876b)
+
+The original F5 said "2⇔3⇔4 hold for all D". **That is false**: only 3⇔4 and 3→2→1 are D-free. 2→3 (and 1→3) need the
+size hypothesis, as the §1 check above in fact shows. Counterexample, checked with the appendix engine: beae6876b §5
+"Why not all D?". At p=3361 with (k,m)=(2,1), take X with scaled powers (1,−2,−4,−4,1,−3,395) in A²,B. Then
+X₂₁=2pX₁₂, Y=ΔXΔ⁻¹=B^{−395}A^{6}B^{−1}A^{8}B^{4}A^{4}B^{−1}∈L, ν=−1 and χ=−1. So item 2 holds. The stripping step's
+rigidity fails at (a,b,i,j,e,h,C,F)=(1,395,−2,−3,−201,−19,602,7). The 3361 multipliers are D₀∈{5,29}, both odd, so
+items 3 and 4 fail at D=2. The verdict and F1–F3 are unchanged. The note's later pins (§§5–8) were not audited here.
 
 ## Appendix: replay code (reviewer's, run from /tmp; `uv run --offline --no-project python`)
 
