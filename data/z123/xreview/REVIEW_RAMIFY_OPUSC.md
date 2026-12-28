@@ -65,7 +65,7 @@ same-sign A/B change (colour-1 corner), and use that word in the Switch rule, §
   ℍ, starting at O with `M=D`. They are then well defined, because both have period `2πν` (EISEN (5); CURL §1). The
   proof already does this implicitly via "coherent".
 * **C6 (§0 Review line).** Update it after this review. Suggested wording: "R2 §§3–5: Opus
-  [REVIEW_RAMIFY_OPUSC](../../data/z123/xreview/REVIEW_RAMIFY_OPUSC.md) ACCEPT-WITH-FIXES (R1, C1–C5)".
+  `[REVIEW_RAMIFY_OPUSC](../../data/z123/xreview/REVIEW_RAMIFY_OPUSC.md)` ACCEPT-WITH-FIXES (R1, C1–C5)".
 * **C7 (F3 screen, optional).** §§3–5 are local. Paired-positive odd loops do exist at 4545 (EISEN §9, ν=3), and Type II
   fails there. So the splice predicts that at 4545 **no** directed `H_j` or polar-half-plane path joins two such marks.
   This is a cheap negative control to add to the screen. It is not run here, and nothing is assumed about the 4545
