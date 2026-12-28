@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half. **R2:** on a Fricke-symmetric odd path, strict one-tape coverage by half-cost donors pays `II₁`; at exact touch a gap consisting of **any single run** still pays for winding below nine.
+Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Arbitrarily near that sharp threshold a pair can share **none of its six turns** with any winding-one pair, SWITCH private I gap, or different half pair with `min(Y_u,Y_w)/v>1+(log p)^(−10)`. This does not exclude other changes, e.g. through non-half or sub-threshold candidates, higher-winding returns, loans or non-private I. **R2:** on a Fricke-symmetric odd path, strict one-tape coverage by half-cost donors pays `II₁`; at exact touch a gap consisting of **any single run** still pays for winding below nine.
 
 Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound. §§8–11 (R2) additionally use [FLOW](../z120/FLOW.md) §14.3's Fricke geometry, [LOAN](LOAN.md) §§1–3 at `0cc1444e7` (arguments supplied here for the needed cases), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and Dirichlet.
 
 Scope: At a supplied candidate; the isolation primes have ★. No existence of a pair at every prescribed prime, or supply of R2's projected matches; no claim of ES or eventual ES.
 
-Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–11 not covered there.
+Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–7 cross-model Opus [REVIEW_THREE_OPUSB](../../data/z122/xreview/REVIEW_THREE_OPUSB.md) at `933ac5253`, reviewing `26b2ebbca`: ACCEPT-WITH-FIXES, items 1–8 applied. Line-by-line review and finite identity replay on six plants; no verification of §4.1's analytic inputs, asymptotic replay or re-audit of §§1–3. §§8–11 not covered by either.
 
 Triage: BARRIER-SCOPED (§§4–7 turn isolation; §§1–3,8–11 candidate/loan-level results NULL)
 
@@ -121,7 +121,7 @@ Indeed after `A^S B^n` the first coordinate is `−S/q₀≡uS/d≡E/(4d)` by (4
 * No different half pair with `min(Y_u,Y_w)/v>1+(log p)^(−10)` shares **even one** turn label with it (either tape, any roles; reversing the same pair does not count). No winding-one pair at p keeps any of the six labels, **without** a threshold. The other end and both B lengths are completely free.
 * No label gives even a private I gap of SWITCH §2 with the companion allowed unbounded. This is not a test of every way of paying I.
 
-Here reversing a pair means reversing both tapes, including the signed tape. The ratio statement gives actual approaches of length `⌈λv+β⌉` for each `λ<3/5` positive and fixed β by BRIDGE (7). Thus the switch at `d=1` cannot extend to `d=2` by any sequence of label-sharing changes through half pairs above this weaker threshold. We use a large modulus chosen **before** p to prove a method obstruction, never to supply a pair at a prescribed prime.
+Here reversing a pair means reversing both tapes, including the signed tape. The ratio statement gives actual approaches of length `⌈λv+β⌉` for each `λ<3/5` positive and fixed β by BRIDGE (7). Thus the switch at `d=1` cannot extend to `d=2` by any sequence of label-sharing changes through half pairs above this weaker threshold or winding-one pairs: the first move already fails. No other detours are tested. We use a large modulus chosen **before** p to prove a method obstruction, never to supply a pair at a prescribed prime.
 
 ### 4.1. Planting
 
@@ -174,7 +174,7 @@ Use the following list; inverses mean the centered `1/(4x)` and the listed H's a
 | E/8 | `(3p−E)/8` | `(Mp−2)/E` |
 | W/8 | `(3p−W)/8` | `(Lp+2)/W` |
 
-For instance `e E≡1 mod 4u` since `u≡5 mod 8`; `M p≡2 mod E` and `L p≡−2 mod W`. In the Z row `(4ZL−1)/W` is positive below `2Z`. The displayed subtraction signs indicate negative centered coordinates for the small rational representatives of (9), except that w and S themselves are positive as displayed.
+For instance `e E≡1 mod 4u` since `u≡5 mod 8`; `M p≡2 mod E` and `L p≡−2 mod W`. In the Z row `(4ZL−1)/W` is positive below `2Z`. The centered sign pairs are `(+,+)` for u, `(+,-)` for w, S, Z, `(-,-)` for E/8 and `(-,+)` for W/8. Every winding-one exterior exponent is at most `(p+1)/3` by (12), and every half-pair exterior exponent is below `p/2` by the initial bounds and ceilings. Thus we can test the actual magnitudes.
 
 **Large magnitudes.** As in SWITCH §6.2 let `Δ=4mbα−B`; `mb≪W` and `Δ≥0` by (12). At zero one needs `G=δ A/α`, so `δ=1, α=1` by coprimality, leaving just S and w. If positive, `G≫p/W` and `k,D` are polynomially bounded in W. Hence
 
@@ -197,7 +197,7 @@ For list 2, `w=T R₁` is in a unit class mod `uW` (`Zw≡−2 mod u`). For the 
 
     G=P+4xj,   b=D G−a>0,     p=4x m (D G−a)−G,       j≥0.            (13)
 
-Since `b≫DG` (at `x=u,j=0,D=1`, `a=u` is impossible), we have `mD(j+1)≪X/W²`. Let N be the product of W and the **other** small magnitude. Then `N≍W²` and (11) fixes `p≡T mod N` in a unit class. Work on dyadic boxes of `m,D,j+1`. Count by the largest variable; the coefficient in (13) is fixed by the other two. Let g be its gcd with N. Then the largest variable costs a factor `O(g/N)` of its range. Each of the two remaining variables lies separately in **one class mod g**, up to a divisor choice:
+Since `b≫DG` (at `x=u,j=0,D=1`, `a=u` is impossible), we have `mD(j+1)≪X/W²`. Let N be the product of W and the **other** small magnitude. Then `N≍W²` and (11) fixes `p≡T mod N` in a unit class. Work on dyadic boxes of `m,D,j+1`. Count by the largest variable; the coefficient in (13) is fixed by the other two. Let g be its gcd with N; count for each fixed `g|N` (`W^o(1)` choices). Boxes with largest side below N (in particular below `N/g`) have only polynomially many tuples in W, negligible. Otherwise the largest variable costs a factor `O(g/N)` of its range. Each of the two remaining variables lies separately in **one class mod g**, up to a divisor choice:
 
 * m largest: `G≡−T, DG≡a mod g`;
 * `j+1` largest: `4xmD≡1, 4xma≡−T mod g`;
@@ -209,7 +209,7 @@ We show that after the extra exclusions on Z the product of those two remaining 
 
 1. `j+1` largest, `mD<g/W^.8`. Write `4xmD=1+i g`, `1≤i≪W^.2`. If `x=Z`, then `g|uW` and `Z|1+i g`, leaving `W^{.2+o(1)}` choices by the divisor bound. If `x=u` and `W∤g`, then `g|Z`, and `mD≪W^.2` with `g|4u mD−1`, handled above. If `x=u` and `W|g`, then `40mD≡1 mod W`, hence `mD≫W` and `l=g/W≫W^.8` divides Z. Modulo u we have `10i l≡1`; each i determines at most one `l<u`, costing `W^{.4+o(1)}` possible Z altogether. The same divisor estimates hold with constant multiples of the thresholds.
 
-2. m largest, `D(j+1)<g/W^.8`. First let `x=u`. If `W∤g`, then `g|Z`, `j≪W^.2`, and `g|8+4u j`. If `W|g`, then `Z≡1+5j mod W`. Discard `O(W^.7)` choices with `j≤W^.7`. Otherwise `D≪W^.5`; `D(8+40j)≡a mod W` fixes j modulo W and hence Z, for each such D and `a|u`. Now let `x=Z`. If `W∤g`, then `g|u` and `g|4Z j−8`, with `j≪W^.2`; here j is nonzero and `(j,g)|8`. If `W|g`, then `j≡2 mod W`. When `j>2` there are `O(W^.2)` possible j and `l=g/W≫W^.8` divides u and `4Z j−8`, again handled above. At `j=2`, discard the Z with `l=g/W>W^.65` dividing `8(Z−1)` at cost `O(W^{.35+o(1)})`. In the rest `D≤W^.85`. We have `8D(Z/a)≡1 mod W`. Sum by dyadic `b₀=Z/a∼B₀`: there are at most `O(W^.85 B₀/W+1) W^o(1)` pairs by factoring `8D b₀=1+iW` with `i>0`. Thus `B₀≫W^.15`; multiplying by `O(W/B₀)` choices gives `O(W^{.85+o(1)})` exclusions.
+2. m largest, `D(j+1)<g/W^.8`. First let `x=u`. If `W∤g`, then `g|Z`, `j≪W^.2`, and `g|8+4u j`. If `W|g`, then `Z≡1+5j mod W`. Discard `O(W^.7)` choices with `j≤W^.7`. Otherwise `D≪W^.5`; `D(8+40j)≡a mod W` fixes j modulo W and hence Z, for each such D and `a|u`. Now let `x=Z`. If `W∤g`, then `g|u` and `g|4Z j−8`, with `j≪W^.2`; here j is nonzero and `(j,g)|8`. If `W|g`, then `j≡2 mod W`. When `j>2` there are `O(W^.2)` possible j and `l=g/W≫W^.8` divides u and `4Z j−8`, again handled above. At `j=2` we have `l=g/W|8(Z−1)`, hence `l=1` by `(Z−1,u)=1`. In particular `D≤W^.85`. We have `8D(Z/a)≡1 mod W`. Sum by dyadic `b₀=Z/a∼B₀`: there are at most `O(W^.85 B₀/W+1) W^o(1)` pairs by factoring `8D b₀=1+iW` with `i>0`. Thus `B₀≫W^.15`; multiplying by `O(W/B₀)` choices gives `O(W^{.85+o(1)})` exclusions.
 
 3. D largest. Since `g₁|m`, necessarily `g₂>W^.8`, `j+1<g₂/W^.8`, `g₂|P+4xj`. With `W∤g₂` we have `j≪W^.2`; use the divisor observation at `x=u`, or the class `4Zj≡10 mod g₂` with `g₂|u` at `x=Z`. With `W|g₂` and `x=u`, `8+40j≡0 mod W`, so `j≫W`, `g₂/W≫W^.8`, and for each of the `O(W^.2)` such j the large factor divides Z and `E+4uj`. With `W|g₂` and `x=Z`, `W|j`, and if `j>0` the same size argument applies to `g₂/W|u` and `4Zj−10`. At `j=0` we have `g₂=W`; write `m=g₁ t` with `t<W^.2`. Here `ma≡2 mod W` and both are odd (for m use `p=4Zm(DW−a)−W≡1 mod 8`). Each `g₁|u` and t specifies a single `a<W` dividing Z. Necessarily `a≫W^.35`: for `g₁≤W^.45` use `g₁ta≥W+2`, and otherwise use `5ta≡u/g₁ mod W` with equality impossible since `5∤u`. The possible multiples cost `O(W^{.85+o(1)})` exclusions. This completes the extra exclusions.
 
@@ -245,7 +245,7 @@ For u,Z retained on the **three-run tape**, Z has `J_Z=2` since `W/2<Z<3W/4`, im
 
 For u or Z retained on the **five-run tape**, the opposite three-run exponent H could a priori be new. The offset is not necessarily the first positive lift. Here we use the threshold: BRIDGE (9) gives `n*≤R` since `Y_{u*}/v*<1+1/(4n*+1)` and `log p∼W^.01`. If `S*=x∈{u,Z}`, then `v*,d*,Z*<x` by (1), and these parameters with `S*,n*` determine `W*` and p, costing only polynomially many integers in W.
 
-It remains to treat `Z*=x∈{u,Z}`. Use `N,T,P` as in (13) (so `P=E,W` respectively), and write `n=n*, L₀=4n+1, A=W*, D=d*, U=u*=n A+L₀D, V=v*, B=S*`. Then
+It remains to treat `Z*=x∈{u,Z}`. **Local notation for (14) and its box counts only.** Use `N,T,P` as in (13) (so T is the prescribed class of p and `P=E,W` respectively). Rebind A, B and D independently of the table and (12), and H as the dyadic scale of A. Write `n=n*, L₀=4n+1, A=W*, D=d*, U=u*=n A+L₀D, V=v*, B=S*`. Then
 
     A=P+4xj,   j≥0,   A≤O(√X),    D<A/(8n),    V≍X/A²,
     L₀ B=V A−x+1,    x|nB+VD,      p=4BU−A−4D
@@ -253,7 +253,7 @@ It remains to treat `Z*=x∈{u,Z}`. Use `N,T,P` as in (13) (so `P=E,W` respectiv
 
 These follow from (1), `x<B` and the bounds on `E*/W*`. In particular `VA≍nB`, `p≍nBA`.
 
-For dyadic `A∼H>W^10`, fix n,V and set `g=(VA−x,N)`. Necessarily `A≡−L₀ T mod g`: indeed `L₀ B≡1 mod g` and `T≡(4nB−1)A mod g`. Thus A costs `O(H/(xg))` choices. The two tests `p≡T mod N` and `x|nB+VD` fix D modulo `N/g` and `x/(V,x)`. Since `(V,x)|n` by (14) (`B` is a unit at every common prime), this costs `O(Hg/(Nx))` choices of D. The two counts ignore some integrality constraints, which is harmless. Summing over `V≪X/H²` costs `O(X/(N x²))` per n, g and box.
+For dyadic `A∼H>W^10`, fix n,V and set `g=(VA−x,N)`. Necessarily `A≡−L₀ T mod g`: indeed `L₀ B≡1 mod g` and `T≡(4nB−1)A mod g`. Thus A costs `O(H/(xg))` choices. The two tests `p≡T mod N` and `x|nB+VD` fix D modulo `N/g` and `x/(V,x)`. Since `(V,x)|n` by (14) (`B` is a unit at every common prime), this costs `O(Hg/(Nx))` choices of D: the length `D<A/(8n)` cancels the loss `(V,x)≤n` in the x-test. The two counts ignore some integrality constraints, which is harmless. Summing over `V≪X/H²` costs `O(X/(N x²))` per n, g and box.
 
 For `H≤W^10`, fix n,A,D and count V in classes modulo `L₀`. On an integral class V increases by `L₀`, B by A, `nB+VD` by U and p by `4AU`. Since `L₀(nB+VD)=VU−n(x−1)`, `(U,x)|n` is necessary. For `g=(AU,N)` there are therefore `O((X/H²)·ng/(Nx))` choices of V **over all** classes (the length dominates every polynomial in W). Split `g=g₁g₂` with `g₁|A, g₂|U`; they are coprime. Indeed at a common prime of A,U dividing N we would have `L₀D≡0`, `p≡−4xD`, hence `L₀≡0`, contradicting `L₀ B=VA−x+1` and `(x−1,N)=1` by §4.1.
 
