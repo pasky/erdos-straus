@@ -3,11 +3,11 @@
 ## §0
 
 Result: At infinitely many soluble hard primes the joint height minimum is attained by exactly three unpaid states; there is a gap by an unbounded factor to *any* other state, and even moving either paid level of any optimizer by an unbounded distance (within §1's range), then using arbitrary fresh primes and any of the three slots, cannot pay.
-Label: PROVED relative to quadratic reciprocity and the prime number theorem in fixed progressions (§§1–4); CONDITIONAL on the prime tuples conjecture for the same conclusion with the product bound dropped entirely (§5).
+Label: PROVED relative to the divisor bound and the prime number theorem in fixed progressions (§§1–4, elementary algebra and reciprocity); CONDITIONAL on the prime tuples conjecture for the same conclusion with the product bound dropped entirely (§5). For each sufficiently large P, then arbitrarily large p depending on P.
 Scope: A variational obstruction, not ES or a counterexample. The feasible set includes all ordinary triples and all deep one-odd 2/p donors. This is a minimum of the height in §1, **not** of the debt alone. The odd donor denominator is deliberately not a paid level.
 Result (R2): Joint opposite-center determinants of max norm ≤3, or equal of absolute value 4, pay at a signed pair. The height is <8 times the least nonresidue; when both primary denominators are large the optimizer forces exact complementary labels and, absent ES, a restricted Pell equation (the balanced branch admits a strict descent). Label: PROVED (elementary, §§7–10; no supply at the paying threshold).
-Review: none
-Triage: BARRIER-SCOPED (R1); NULL for R2 unless a threshold can be forced.
+Review: R1 §§1–6 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_MINIMUM_OPUS.md) `531a42788` on `f90e6f480`, ACCEPT-WITH-FIXES (applied): hand check throughout, independent §2 modular replay at scaled-down cutoffs and toy §§3–4 checks, not literal asymptotic ranges, prime distribution inputs, priority or global search. R2 §§7–10: none yet.
+Triage: METHOD-CX (R1); NULL for R2 unless a threshold can be forced.
 STATUS delta: none
 
 |Screen|Application|
@@ -36,18 +36,20 @@ Indeed distinguish $p\nmid u$ first, then whether $p\mid w(u/p)-1$. For X and C 
 
 $$ab\mid N,\quad h\mid a+b,\quad g=\frac N{ab}\frac{a+b}{h},$$
 
-and for donors $4h\mid a+b$ (N is odd). This follows by clearing; conversely use the displayed g. No denominator of either kind of triple contains $p^2$: otherwise at least two do by clearing at the maximum valuation. The remaining one lies in $(p/w,p^2/(wp-2)]$, empty of integers for $w=4$. For $w=2$ only $(p+1)/2$ is possible and $2/[p(p+1)]$ lies strictly between $3/(2p^2)$ and $2/p^2$ (cf. [POTENTIAL §4](../z107/POTENTIAL.md)). Thus write $a=p^i A,b=B$, interchanging if necessary, with $p\nmid AB$, $i\in\{0,1\}$.
+and for donors $4h\mid a+b$ (N is odd). This follows by clearing; conversely use the displayed g. No denominator of either kind of triple contains $p^2$: otherwise at least two do by clearing at the maximum valuation. The remaining one lies in $(p/w,p^2/(wp-2)]$, empty of integers for $w=4$. For $w=2$ only $(p+1)/2$ is possible and $2/[p(p+1)]$ lies strictly between $3/(2p^2)$ and $2/p^2$ (cf. [POTENTIAL §4](../z107/POTENTIAL.md)). Thus write $a=p^i A,b=B$, interchanging if necessary, with $p\nmid AB$, $i\in\{0,1\}$; slot Y forces $i=0$ since $p\nmid Y$.
 
-The sign test for donors follows by reciprocity. For the X,Y slots and $r\mid AB$ prime, $(r/p)=(-h/r)=(-1/r)(r/h)$, so $\chi_p(AB h^i)=(-1/AB)$ by $p^i A\equiv-B\pmod h$. At C, $(AB/h)=(-1/AB)$ since $h=-1\bmod AB$, so $\chi_p(h)^i=(-1/AB)$. Depth means the right side is $-1$. These computations work for an indivisible odd square input on units too. For a target use $(r/p)=(r/h)$ on X,Y, including $r=2$ if present by the supplement, and $(AB/h)=1$ on C; $(p^i AB/h)=-1$.
+The sign test for donors follows by reciprocity. For the X,Y slots and $r\mid AB$ prime, $(r/p)=(-h/r)=(-1/r)(r/h)$, so $\chi_p(AB h^i)=(-1/AB)$ by $p^i A\equiv-B\pmod h$. At C, $(AB/h)=(-1/AB)$ since $h=-1\bmod AB$, so $\chi_p(h)^i=(-1/AB)$. Depth means the right side is $-1$. At an odd square, keeping the input as a single unsplit factor in this dictionary on units, the required negative Jacobi sign is impossible. This does not exclude scaled solutions. For a target use $(r/p)=(r/h)$ on X,Y, including $r=2$ if present by the supplement, and $(AB/h)=1$ on C; $(p^i AB/h)=-1$.
 
 **Objective.** Minimize the joint cost
 $$E=h A B.$$
 This charges the size of the residual numerator and *both* coprime legs after stripping p. In particular crossing to the other type, taking the p-factor on the opposite leg, and changing both companions and their prime supports simultaneously are allowed. The height reflects the two ties: e.g. on X one needs $wAB\mid p+h$ and $h\mid p^i A+B$. It does not charge g separately. At a donor test for payment at both paid denominators $ga/2,gb/2$ of the doubled equation. Even changing the slot completely is allowed: take the reduced residual numerator k there, replace k by any positive $K=3\bmod4$ with $|K-k|\le H$, and try **all three** target slots in the table (at h = K), with no height restriction on the new split.
 
-**Theorem.** Take arbitrarily large P and $H=\lfloor P/100\rfloor$, $L=P^{2.1}$. There exist primes $Q,R\in[P,1.1P]$ and arbitrarily large primes $p\equiv1\pmod{840}$, with least nonresidue R and with ★, for which:
+**Theorem.** Take any sufficiently large P and $H=\lfloor P/100\rfloor$, $L=P^{2.1}$. There exist primes $Q,R\in[P,1.1P]$ and arbitrarily large primes $p\equiv1\pmod{840}$, with least nonresidue R and with ★, for which:
 
 1. The entire sublevel $E\le L$ consists of **three** donors, up to permuting the complementary slots. All attain $13QR$; each has $u=(p+13)/2$. The coprime legs are $(Q,R),(pQ,R),(Q,pR)$.
 2. Neither paid level of **any** of these states admits the payment just described, even with the displacements through H.
+
+**Scale.** In (1) the log lcm through $10L$ excluding multiples of Q,R is $\asymp L$ by PNT, so $13QR\le L\ll\log p$. The factor $L/(13QR)\ge P^{.1}/16$ is asymptotic: even making this lower bound exceed one needs P of order $10^{12}$. This addresses the unused-minimality issue of CROSS only for our own $E=hAB$, not for [MIRROR §18](../z111/MIRROR.md)'s D or ESCAPE's restricted minima.
 
 Thus a descent from a height optimizer can require leaving both labels, even after allowing a height loan by a factor tending to infinity and arbitrarily many switches within the enlarged sublevel. More precisely, the obstruction covers paths remaining in $E\le L$ until the last move as specified, or paying immediately with $E\le L$. There is no restriction on exits changing to a remote level and spending larger height together. Compare [z88 OVERLAP §§4–5](../z88/OVERLAP.md) (fixed-start trap), [z121 ESCAPE §§1–4](../z121/ESCAPE.md) (restricted minima), [z121 CROSS §§2–4](../z121/CROSS.md) (nearby labels of a supplied trial; I use its large-level argument below).
 
@@ -63,13 +65,13 @@ First suppose $(h,QR)=1$. Then $h\mid A+B$, and $4h\mid A+B$ for donors. If $(AB
 
 $$ b=13l\ \text{at X},\qquad 13b=l\ \text{at Y}.$$
 
-Consequently $a=jl$ at X and $a=jb$ at Y. Coprimality forces $(b,l)=(13,1)$ at X and $(1,13)$ at Y. Neither is deep. For targets in both cases $52j\mid 14+jJ$: at X use $4AB\mid p+h$ modulo $52j$; at Y use $4j\mid ph+1$ and multiply by 13. Thus $j\mid14$ and $j=2\bmod4$, but neither 2 nor 14 works for either residue of J modulo 52.
+Consequently $a=jl$ at X and $a=jb$ at Y. Coprimality forces $(b,l)=(13,1)$ at X and $(1,13)$ at Y. Neither is deep since l is odd, so $4h\nmid A+B$. For targets in both cases $52j\mid 14+jJ$: at X use $4AB\mid p+h$ modulo $52j$; at Y use $4j\mid ph+1$ and multiply by 13. Thus $j\mid14$ and $j=2\bmod4$, but neither 2 nor 14 works for either residue of J modulo 52.
 
 Only X at $h=13$ remains. Now $AB\mid 7QR$ by (1) and the height bound (the part off QR divides 7). Among coprime splits of divisors of $7QR$ only $\{Q,R\}$ has sum zero modulo 52: use residues $7,17,35$ and $17\cdot35=23\bmod52$. This gives exactly the three stated choices since $p\equiv1\bmod52$.
 
 Next take $J\mid h$. We have $(h,AB)=1$. If the other exceptional prime divides AB, then $hAB\le L$ leaves a cofactor $\le P^{.1}$ beyond those two primes. Thus $p^i A+B\equiv0\pmod J$ with $p=-13\bmod J$ contradicts the small-linear-relation exclusion (divide the multiple by J to bound its coefficient by $O(P^{.1})$).
 
-Otherwise $wAB d=h+1$ for some positive d by (1). We have $AB\le P^{1.1}$, $J\le h\le L/(AB)$. If $B\ge P/20$ then $A,d\ll P^{.1}$ (for d use $(h+1)/(wAB)\ll L/(AB)^2$). Modulo J, substitution gives $-w(-13)^i A^2d\equiv1$, impossible by size and sign or divisibility by 13. If $A\ge P/20$ similarly $w B^2d\equiv-(-13)^i$ is impossible, by parity. For smaller A,B we must have $i=1,B=13A$, hence $A=1,B=13$. Depth fails. At a target write $h=\rho m$ with $\rho$ supported on Q,R and $(m,QR)=1$. Then $m\mid14$ and $\rho\equiv17,35,29$ or $23\bmod52$ since $h\le L$. No product with such m is $-1\bmod52$, contradicting $52\mid h+1$. This proves part 1.
+Otherwise $wAB d=h+1$ for some positive d by (1). We have $AB\le P^{1.1}$, $J\le h\le L/(AB)$. If $B\ge P/20$ then $A,d\ll P^{.1}$ (for d use $(h+1)/(wAB)\ll L/(AB)^2$). Modulo J, substitution gives $-w(-13)^i A^2d\equiv1$, impossible by size and sign or divisibility by 13. If $A\ge P/20$ similarly $w B^2d\equiv-(-13)^i$ is impossible, by parity. For smaller A,B we must have $i=1,B=13A$, hence $A=1,B=13$. Depth fails. At a target write $h=\rho m$ with $\rho$ supported on Q,R and $(m,QR)=1$. Then $m\mid14$; since $h\mid p+13$ we have $\rho\mid QR$, so $\rho\equiv17,35$ or $23\bmod52$. No product with such m is $-1\bmod52$, contradicting $52\mid h+1$. This proves part 1.
 
 ## 3. Companion levels and the large quadratic
 
@@ -89,23 +91,23 @@ At C one must have $C_K=D a b,\ a+p b=e K$ (no p fails by size). Thus $j=4D e a-
 
 ## 4. Affine companions
 
-Write $qK=\alpha p+C$ with
+Write $qK=\alpha p+c_0$ with
 
-$$ (q,\alpha,C)=(B,T,A+iB)\quad\text{or}\quad (13B,A,13A+(1+13i)B).\tag{3}$$
+$$ (q,\alpha,c_0)=(B,T,A+iB)\quad\text{or}\quad (13B,A,13A+(1+13i)B).\tag{3}$$
 
-Here $(q,\alpha)=1$. With $g=(C,\alpha)$ we have $g\le |i-1|$ on the first row and $g=1$ on the second. In particular $|C/g|\ge P/2$ (use $A,B\in[P,1.1P]$ and $4\mid i$). Also $|C/g|\nmid\alpha+q$: otherwise it divides $14-i$ or $168-13i$ respectively by eliminating A, since $(C,B)=1$. The constants in the following estimates may depend on P.
+Here $(q,\alpha)=1$. With $g=(c_0,\alpha)$ we have $g\le |i-1|$ on the first row and $g=1$ on the second. In particular $|c_0/g|\ge P/2$ (use $A,B\in[P,1.1P]$ and $4\mid i$). Also $|c_0/g|\nmid\alpha+q$: otherwise it divides $14-i$ or $168-13i$ respectively by eliminating A, since $(c_0,B)=1$. The constants in the following estimates may depend on P.
 
-**X.** If $X_K=D a b$, $a+b=eK$, $a\le b$, then $D e a=O(1)$, and $p=(4D e a-1)K-4D a^2$ forces $\alpha\mid q$, impossible. Otherwise use $X_K=D a c,\ pa+c=K b,\ (a,c)=1$ as before; then $e=(a+b)/c$ is integral and $4Dab=pe+1$. Put $t=q a-\alpha b$. Since $Cb=pt+qc$, $b\asymp a$ and $Dac\asymp p$, we have $D c|t|=O(1)$. If $t\ne0$, then $D,c,t$ are bounded, as is e because $e\mid4Dt^2+(q+\alpha)^2$ by $a\equiv-b\pmod e$. This bounds $a+b$ and p. At $t=0$, coprimality gives $(a,b,c)=(\alpha,q,C)$, impossible by $C\nmid\alpha+q$.
+**X.** If $X_K=D a b$, $a+b=eK$, $a\le b$, then $D e a=O(1)$, and $p=(4D e a-1)K-4D a^2$ forces $\alpha\mid q$, impossible. Otherwise use $X_K=D a c,\ pa+c=K b,\ (a,c)=1$ as before; then $e=(a+b)/c$ is integral and $4Dab=pe+1$. Put $t=q a-\alpha b$. Since $c_0b=pt+qc$, $b\asymp a$ and $Dac\asymp p$, we have $D c|t|=O(1)$. If $t\ne0$, then $D,c,t$ are bounded, as is e because $e\mid4Dt^2+(q+\alpha)^2$ by $a\equiv-b\pmod e$. This bounds $a+b$ and p. At $t=0$, coprimality gives $(a,b,c)=(\alpha,q,c_0)$, impossible by $c_0\nmid\alpha+q$.
 
-**C slot.** Now $4D a b=K+1,\ a+p b\equiv0\pmod K$, with $(a,b)=1$. Thus $\alpha a\equiv C b$. If unequal, one of a,b has size $\gg p$, so D and the other are bounded. Multiply by $4Db$ or $4Da$ to force $\alpha=4DC b^2$ or $C=4D\alpha a^2$, impossible by the gcd bounds. Equality needs $C>0$ and $(a,b)=(C/g,\alpha/g)$. Except for $\lambda$ at $i=0$, $a$ is prime to QR by (3), so $p\equiv1\bmod a$ by (1). Then $a\mid K+1$ forces $a\mid\alpha+q$, impossible. In the exception $4AT\nmid\lambda+1=2MAT$ since M is odd.
+**C slot.** Now $4D a b=K+1,\ a+p b\equiv0\pmod K$, with $(a,b)=1$. Thus $\alpha a\equiv c_0 b$. If unequal, one of a,b has size $\gg p$, so D and the other are bounded. Multiply by $4Db$ or $4Da$ to force $\alpha=4Dc_0 b^2$ or $c_0=4D\alpha a^2$, impossible by the gcd bounds. Equality needs $c_0>0$ and $(a,b)=(c_0/g,\alpha/g)$. Except for $\lambda$ at $i=0$, $a$ is prime to QR by (3), so $p\equiv1\bmod a$ by (1). Then $a\mid K+1$ forces $a\mid\alpha+q$, impossible. In the exception $4AT\nmid\lambda+1=2MAT$ since M is odd.
 
-**Y.** As in [CROSS §4](../z121/CROSS.md), at $N<p\le2N$ there are only $O_P(N^{2/3+o(1)})$ possibilities even among integers. Use $Y_K=Dab,\ a+b=eK,\ b\le a$, $j=4D e b-p$ as in §3. Eliminating p gives
-$$4Db(qb-\alpha e j)=j(C-\alpha j)-q.$$
-The right side cannot vanish. That would give $j\mid q$, $C=\alpha j+q/j$. For $j\ge B$ this exceeds $|C|$; no smaller divisor is $3\bmod4$.
+**Y.** As in [CROSS §4](../z121/CROSS.md), at $Z_0<p\le2Z_0$ there are only $O_P(Z_0^{2/3+o(1)})$ possibilities even among integers. Use $Y_K=Dab,\ a+b=eK,\ b\le a$, $j=4D e b-p$ as in §3. Eliminating p gives
+$$4Db(qb-\alpha e j)=j(c_0-\alpha j)-q.$$
+The right side cannot vanish. That would give $j\mid q$, $c_0=\alpha j+q/j$. For $j\ge B$ this exceeds $|c_0|$; no smaller divisor is $3\bmod4$.
 
-For $j\le N^{2/3}$ the divisor bound gives $N^{o(1)}$ choices of D,b per j, then e and p are determined. Otherwise $D e^2\ll p^2/(K j)\ll N^{1/3}$ by $4D e b\ll p$ and $Kj=1+4Db^2$. For each D,e put $G=\alpha D,\ l=G e^2-q$. Then
-$$G(a-b)^2=l K^2+C K-\alpha.$$
-Negative l is impossible; $l=0$ costs $O_P(\sqrt N)$ possibilities in total by enumerating the difference. For positive l put $U=2lK+C, V=a-b, J=C^2+4\alpha l$. Then $U^2-4GlV^2=J>0$. With $U\asymp lN$ the distinct fractions $V/U$ are separated by $\gg (lN)^{-2}$ and within $O(J/(lN)^2)$ of $1/\sqrt{4Gl}$. Equal fractions give equal U by the positive norm. Thus there are $O(1+J)=O_P(N^{1/3})$ possibilities per D,e, as required.
+For $j\le Z_0^{2/3}$ the divisor bound gives $Z_0^{o(1)}$ choices of D,b per j, then e and p are determined. Otherwise $D e^2\ll p^2/(K j)\ll Z_0^{1/3}$ by $4D e b\ll p$ and $Kj=1+4Db^2$. For each D,e put $G=\alpha D,\ l=G e^2-q$. Then
+$$G(a-b)^2=l K^2+c_0 K-\alpha.$$
+Negative l is impossible; $l=0$ costs $O_P(\sqrt{Z_0})$ possibilities in total by enumerating the difference. For positive l put $U=2lK+c_0, V=a-b, J=c_0^2+4\alpha l$. Then $U^2-4GlV^2=J>0$. With $U\asymp lZ_0$ the distinct fractions $V/U$ are separated by $\gg (lZ_0)^{-2}$ and within $O(J/(lZ_0)^2)$ of $1/\sqrt{4Gl}$. Equal fractions give equal U by the positive norm. Thus there are $O(1+J)=O_P(Z_0^{1/3})$ possibilities per D,e, as required.
 
 Fixed-AP PNT for (1) with the extra f prescription overwhelms this bound summed over the finite menu (2)–(3). Hence all three donors and all their indicated competitors can be tested at the very same primes. No estimate averaged over p is used to infer ES at an individual p.
 
@@ -114,6 +116,8 @@ Fixed-AP PNT for (1) with the extra f prescription overwhelms this bound summed 
 Assume the fixed-system prime tuples conjecture for distinct, nonproportional admissible affine forms with positive leading coefficients: for m such forms jointly prime there are $\gg X/(\log X)^m$ arguments per sufficiently large dyadic interval. Mere infinitude in Dickson's conjecture is not enough for this proof.
 
 **Strengthening.** In §1 one can simultaneously replace $E\le L$ by $h\le H$ in the sublevel assertion, with **no** restriction on $A,B$. Thus even if jumps among all low-residual trials in the joint space are free, precisely the same three trials minimize h and none can pay through §1's switches. In particular this time the interval also covers every target slot obtained by rounding the odd donor denominator divided by two, and nearby displacements while $h\le H$.
+
+Excluding ordinary offsets through H alone is in the vein of the already recorded unbounded finite $g$ conditional on Dickson ([STATUS §1D](../../STATUS.md)). The extra conclusion here concerns the joint donor sheet and the companion-level exclusions, not priority for the ordinary gap.
 
 For every odd $h\le H$ require primality of the two quotients
 $$ F_h=(p+h)/(h+1),\qquad G_h=(hp+1)/(h+1),$$
