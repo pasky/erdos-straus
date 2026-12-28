@@ -8,7 +8,7 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign 
 
 Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. At 3361 the theorem applies at D=29; the first pin's weaker `D≥√p` missed it (EVIDENCE, §4 replay). Signed symmetric supply with no size test can fail to pay at its D (§5), and even simultaneous congruence tests do not supply a center (§8). No ES proof or eventual assertion.
 
-Review: §§0–4 at `727e902cf`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUS](../../data/z123/xreview/REVIEW_TWIST_OPUS.md) at `b204c3379`: ACCEPT-WITH-FIXES, required F1–3 applied. Line-by-line proof and independent signed strip, period and tuple replays in the stated ranges; not an audit of EISEN's modular or slit theorems. Optional F5 corrected here: only `3⇔4, 3→2→1` are claimed at all D (§5). Not a review of §§5–8 or their §0 summaries.
+Review: §§0–4 at `727e902cf`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUS](../../data/z123/xreview/REVIEW_TWIST_OPUS.md) at `b204c3379`: ACCEPT-WITH-FIXES, required F1–3 applied. Line-by-line proof and independent signed strip, period and tuple replays in the stated ranges; not an audit of EISEN's modular or slit theorems. Optional F5 corrected in the report at `977db3c19` (includes a replay of the §5 counterexample): only `3⇔4, 3→2→1` are claimed at all D. Not a general review of §§5–8 or their §0 summaries.
 
 Triage: BARRIER-SCOPED (§8 local impostor; scoped descent and open supply otherwise)
 
