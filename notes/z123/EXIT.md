@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: The least total letter length of an odd directed O return is `2√p+O_η(p^(1/6+η))` at every sufficiently large prime `p≡1 (4)`, even requiring both tape lengths even. Rotation interchanges switches and repeats. At the opposite portal T the least odd winding is `√p/2+O_η(p^(1/6+η))`; a strict undershoot forces a sharp near-square shape, with a Type I exit under the extra divisor condition (9).
+Result: The least total letter length of an odd directed O return is `2√p+O_η(p^(1/6+η))` at every sufficiently large prime `p≡1 (4)`, even requiring both tape lengths even. Rotation interchanges switches and repeats. At the opposite portal T the least odd winding is `√p/2+O_η(p^(1/6+η))`; a strict undershoot at `p≡1 (8)` forces the near-square shape (4). If a centered divisor b of `p+a²` satisfies (9), it pays Type I. No such divisor is forced at a general negative center.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§3–8 cut machinery (not §2's pressure anchors) on the four-sheet cover as specified in §8 below, MINWIND §§8.1,8.3 retention and strong paths, EISEN §§8,12 crossing calculus and Selberg's congruence spectral gap on that cover; the T minimum also uses §1's rotation legality. Ineffective. §9 also relative to the divisor and rational-function Weil bounds and SWITCH §§1–2,5 (fixed-AP PNT for its last interpretation). No external priority check.
 
@@ -10,22 +10,24 @@ Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–10. Full u
 
 Extension (§10 only): CONDITIONAL on the [FREEFORM](FREEFORM.md) §§6–11 hierarchy argument at `f6bac4fde` with the phase-band correction `23be3f5bf` and its inputs (pending audit), plus §6's congruence gap: the two errors in (10) become `O_ε(p^ε)` for each `ε>0`. The independent `1/6+η` bounds above do not use FREEFORM.
 
-Review: cross-model Opus 5.5 [REVIEW_EXIT_OPUSC](../../data/z123/xreview/REVIEW_EXIT_OPUSC.md) at `7f3953ac2`, ACCEPT-WITH-FIXES for `aabfde090..7c69e0378` (§§6–8 and §0 edits) and `7c69e0378..cf24bb35c` (§7 variant, §9 and §0 edits); F1–8 addressed. §§6–8 interface, parameters, distance logic and sampled arithmetic replay; §9 line by line with finite inverse check, taking SWITCH label convention as given. Not a review of §§1–5 or §10.
+Review: cross-model Opus [REVIEW_EXIT_OPUS](../../data/z123/xreview/REVIEW_EXIT_OPUS.md) at `58851eaa8`, ACCEPT-WITH-FIXES for `d9d8e4c6e..aabfde090` (§§1–5); F1–7 addressed, with the two-run X qualification in §3. Hand review of rotation, costs, classification and exit, integer replays including (4) constructions below 20000, bounded words and §5. Inherited geometric realizations taken as given; §2 trace oddness by reading, not separately replayed. No §10 coverage.
+
+Second-round review: cross-model Opus 5.5 [REVIEW_EXIT_OPUSC](../../data/z123/xreview/REVIEW_EXIT_OPUSC.md) at `7f3953ac2`, ACCEPT-WITH-FIXES for `aabfde090..7c69e0378` (§§6–8 and §0 edits) and `7c69e0378..cf24bb35c` (§7 variant, §9 and §0 edits); F1–8 addressed. §§6–8 interface, parameters, distance logic and sampled arithmetic replay; §9 line by line with finite inverse check, taking SWITCH label convention as given. Not a review of §§1–5 or §10.
 
 Specialist review: cross-model Opus [REVIEW_EXIT_OPUSB](../../data/z123/xreview/REVIEW_EXIT_OPUSB.md) at `571fc3cb7`, ACCEPT-WITH-FIXES on `cf24bb35c` for `aabfde090..7c69e0378` (§§6–8 and associated §0 edits) and **only** the §7 variant in `7c69e0378..cf24bb35c`; F1–6 addressed. Checked the four-sheet interface and FLOW parameter dependence, retention, balanced arms and distance proof line by line, with small-return and arm replays. Took the cited upstream proofs and Selberg transfer as given; no cell-by-cell check of §1, or review of §§2–5,9–10.
 
 Triage: new theorem in the relaxation (§§6–8, no listed bound improved), BARRIER-SCOPED (§9, retaining any exterior turn), NULL (opposite-portal rigidity, conditional exits at a supplied center)
 
-STATUS delta: subject to the remaining rotation review, proposed clause within §1B odd winding, not a new row: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (also requiring even individual lengths); at almost all these primes no minimizer retains an exterior turn in the II or private I tests. PROVED rel. z123 EXIT §§6–9 incl. FLOW, congruence expansion and Weil.”
+STATUS delta: proposed clause within §1B odd winding, not a new row: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (also requiring even individual lengths); at almost all these primes no minimizer retains an exterior turn in the II or private I tests. PROVED rel. z123 EXIT §§6–9 incl. FLOW, congruence expansion and Weil.”
 
 |Screen|Application|
 |---|---|
-|F1 odd squares|The lifted endpoint construction needs a nontrivial χ, impossible at an odd square. The negative fixed form has `U,K≡3 (4)`, `p≡−z² (U)` with z a unit, impossible at an odd square. A positive fixed form need not have this obstruction. No descent of a scaled solution at a square.|
+|F1 odd squares|The lifted endpoint construction needs a nontrivial χ, impossible at an odd square. The negative fixed form has `U,K≡3 (4)`, `p≡−z² (U)`, impossible at an odd square **for `gcd(z,U)=1`**. This unit condition is automatic here at a prime (a common prime divides p but `p=UK−z²>U(K−|z|)≥U` for nonzero z, and `z=0` is impossible as `U,K≥3`); it is not assumed automatic at composites. A positive fixed form need not have this obstruction. No descent of a scaled solution at a square.|
 |F2 numerator eight|The shear widths are both two. No doubling of an ET multiplier in either decoder. 131 is outside the domain; 241 is not claimed to have any 8-payment.|
 |F3 composite zeros|The bounded label count per row line in §§7–8 and the crossing counts use prime level. Primality makes the determinant-p charts genuine cells via the row-line criterion; the prime-level construction and generation of paths between cells do not apply at 4545. No shortening at all composites.|
 |F4 restricted|A symmetric O return of degree one would pay only `II₁`. There is no assertion of this at 3361 or any other `II₁` zero. The exit in §5 is Type I; no ★ or `I_q` assumption.|
 
-**Screen.** This is an exact fixed-p calculation, not an averaged estimate or a positive-period-from-character argument. It uses actual interleavings. The tie in the Type I branch is still an individual divisor class, here of `p+a²` mod `4a²`. The exceptional case `p=4t²+1` in the sharp bound really occurs (e.g. 577) but then even the opposite-portal minimum does not come from an odd O return (see §4).
+**Screen.** This is an exact fixed-p calculation, not an averaged estimate or a positive-period-from-character argument. It uses actual interleavings. The tie in the Type I branch is still an individual divisor class, here of `p+a²` mod `4a²`. The exceptional case `p=4t²+1` in the classification below `√p/2` really occurs (e.g. 577) but then even the opposite-portal minimum does not come from an odd O return (see §4).
 
 ## 1. Rotation on the uncut inventory of private edges
 
@@ -59,33 +61,35 @@ Let `J` be any directed path from O to a negative Fricke cell
 
     M=[−U,z;z,−K],     UK−z²=p,    U,K≡3 mod 4,    |z|<min(U,K).
 
-Write `P=J J*` as in THREE §8; * reverses traversal and applies Fricke. Write r for its winding, not necessarily a minimum, and l for the total length of J (also the individual length on either tape of P). Here l is even: `R⁻¹ M R` has even off-diagonals and odd diagonals, giving equal i,j parities by (1). Its negative diagonal magnitudes are `(U+K)/2±z` and its off-diagonal has magnitude `|U−K|/2`; both diagonal magnitudes are `3 (4)`. To see this last congruence, if `4|z` then `UK≡1 (8)` so `U≡K (8)`; otherwise `UK≡5 (8)` and the two residues are 3 and 7. The bounds on z give the strict midpoint inequalities also for the rotated form. Formula (1) may conjugate it by S. Thus the two centers are paired by an involution up to signs and swaps.
+Write `P=J J*` as in THREE §8; * reverses traversal and applies Fricke. Write r for its winding, not necessarily a minimum, and L_J for the total length of J (also the individual length on either tape of P). Here L_J is even: `R⁻¹ M R` has even off-diagonals and odd diagonals, giving equal i,j parities by (1). Its negative diagonal magnitudes are `(U+K)/2±z` and its off-diagonal has magnitude `|U−K|/2`; both diagonal magnitudes are `3 (4)`. To see this last congruence, if `4|z` then `UK≡1 (8)` so `U≡K (8)`; otherwise `UK≡5 (8)` and the two residues are 3 and 7. The bounds on z give the strict midpoint inequalities also for the rotated form. Formula (1) may conjugate it by S. Thus the two centers are paired by an involution up to signs and swaps.
 
 Rotation with reversal takes P to a symmetric T return through that other center. Indeed * transposes relative matrices, and transposing (1) exchanges i,j and transposes M; after reversal the prefix parities are unaffected by the even total on each tape. Its cost
 
-    t=l/2−r                                                            (3)
+    t=L_J/2−r                                                            (3)
 
 is odd. For example, to see oddness directly let X,Y be the two first-half words in the original charts of the T return, with negative relative matrix N at the center. For the full f word γ one has `T γ=Y N Yᵀ` since `γ=X Yᵀ`. Thus the trace of γ is negative by positive definiteness of T. It starts B and ends A, with trace sign `(-1)^t` by even continuants: the two tapes have equal cyclic switch counts by Fricke, and mixed positive words have this sign per cyclic B-run (EISEN §6).
 
-In particular minimizing r over J at *fixed M* minimizes `l/2−t` on these paired paths, not t. An O minimizer need not be a T minimizer. No half-loan has been used.
+In particular minimizing r over J at *fixed M* minimizes `L_J/2−t` on these paired paths, not t. An O minimizer need not be a T minimizer. No half-loan has been used.
 
-## 3. All cheap T returns: exact floor and exception
+## 3. T returns: lower bound and classification below √p/2
+
+Here and in §§4–5, t is the numerical winding at the portal T; d is a positive divisor parameter, not the portal matrix D. Write ϖ for the common factor below, which equals the O winding in the return case. The g tape keeps its original name.
 
 **Theorem.** For every nonempty directed T return,
 
     4t ≥ 2√(p+3)−2.
 
-For an integer `t<√p/2` such a return of cost t exists **if and only if**
+For a positive integer `t<√p/2` such a return of cost t exists **if and only if** there are positive integers d and a satisfying
 
     p = 4t²+2d−a²,      d|t,     a positive odd,    a²<2d.            (4)
 
-In this case t is minimum. Every dual O leg has **only unit interior exponents**. No dual O→E leg is possible here. The dual O→O legs are symmetric of winding `g=t/d` with reversed normalized exponent lists, and exist for every (4). In particular (4) implies an O symmetric return through a negative fixed cell if g is odd, with `r_M≤g`, not necessarily `r_M=g`.
+In this case t is minimum. Every dual O leg has **only unit interior exponents**. No dual O→E leg is possible here. The dual O→O legs are symmetric of winding `ϖ=t/d` with reversed normalized exponent lists, and exist for every (4). In particular (4) implies an O symmetric return through a negative fixed cell if ϖ is odd, with `r_M≤ϖ`, not necessarily `r_M=ϖ`.
 
-**Proof.** Normalize g by exchanging names and inverting signs (`H=[0,1;p,0]`, `H′=[0,p;1,0]`). The two positive words X,Y starting A on the dual O leg satisfy
+**Proof.** Normalize the g tape by exchanging names and inverting signs (`H=[0,1;p,0]`, `H′=[0,p;1,0]`). The two positive words X,Y starting A on the dual O leg satisfy
 
     H X = Y H   or   H X = Y H′,
 
-and both end A or both end B, respectively. Neither is pure by EISEN §6 and MINWIND §1. Denote the exterior lengths by `u,w` on X and `s₀,v` on Y. Then `4u s₀>p`: the first-column bottom/top slope of X times the second-column bottom/top slope of Y equals p, and each is positive at most twice the first exponent by the doubled negative fractions (strict for Y, whose first B-run contributes). For the terminal end apply reflection and reverse, exchanging colors in the cross-portal case, to get `4w v>p`. Thus both sums `u+s₀,w+v` are at least `√(p+3)`. By (2),
+and both end A or both end B, respectively. Neither is pure by EISEN §6 and MINWIND §1. Denote the exterior lengths by `u,w` on X and `s₀,v` on Y. Then `4u s₀>p`: the first-column bottom/top slope of X times the second-column bottom/top slope of Y equals p, and each is positive at most twice the first exponent by the doubled negative fractions. One strict inequality suffices: for Y the second column includes a B-run, and for X the first column also gives strict inequality if there is an A-run after the first B-run. For a cross leg with `X=A^u B^w`, the X slope equals `2u`. For the terminal end apply reflection and reverse, exchanging colors in the cross-portal case, to get `4w v>p`. Thus both sums `u+s₀,w+v` are at least `√(p+3)`. By (2),
 
     4t = u+s₀+w+v−2 + Σ_interior (exponent−1).                       (5)
 
@@ -106,42 +110,42 @@ For O→E take the same m,n conventions; up to sign
 
 Now the lift signs `(-1)^(m−1),(-1)^(n−1)` are opposite by the diagonal equations. We get (6) with `m,n` in the two ratio equations replaced by `2m−1,2n−1` and `2m,2n` in the last equation also replaced by `2m−1,2n−1`.
 
-Thus in the O→O case write `(m,n)=g(k,l)` and in O→E write `(2m−1,2n−1)=g(k,l)` with k,l coprime. In both, `C=l x, F=l y, J₀=k y, G=k x` for positive integers x,y. All four factors x,y,k,l are odd. Write
+Thus in the O→O case write `(m,n)=ϖ(k,l)` and in O→E write `(2m−1,2n−1)=ϖ(k,l)` with k,l coprime. In both, `C=l x, F=l y, J₀=k y, G=k x` for positive integers x,y. All four factors x,y,k,l are odd. Write
 
     K₀=(k+l)/2,   B₀=|k−l|/2,   H₀=(x+y)/4,   a=|x−y|/2.
 
 Equation (5) gives `t=K₀ H₀`. Substitution gives
 
-    p−4t² = c H₀/g − 4 B₀² H₀² − kl a²,
+    p−4t² = c H₀/ϖ − 4 B₀² H₀² − kl a²,
     c=2 (O→O),     c=4 (O→E).                                       (7)
 
-For O→E, `B₀≥1` since `m+n` is odd. Strict positivity requires `H₀<1`, so `x=y=1`, `B₀=g=1` and `p=4t²+1`. But now `u=w` and `s₀=v`, so each tape has even length, whereas the rotated leg from a T return between opposite portals must have odd individual lengths. Thus the cross leg is impossible.
+For O→E, `B₀≥1` since `m+n` is odd. Strict positivity requires `H₀<1`, so `x=y=1`, `B₀=ϖ=1` and `p=4t²+1`. But now `u=w` and `s₀=v`, so each tape has even length, whereas the rotated leg from a T return between opposite portals must have odd individual lengths. Thus the cross leg is impossible.
 
-For O→O, `2H₀/g=p−klxy` is even, whence `H₀` a multiple of g, `a` odd. Necessarily `B₀=0`, hence `k=l=1` and `H₀=t`. Formula (7) now gives (4) with `d=t/g`. Conversely take `x=2t+a,y=2t−a`, `m=n=g`, `C=G=x`, `F=J₀=y`. These give positive exterior lengths, (6), and even identical total lengths `2t+2g`. They give the claimed words: the last matrix entry follows by determinant, and positivity realizes the walk by EISEN §10. Apply (1)–(2) for the T return. ∎
+For O→O, `2H₀/ϖ=p−klxy` is even, whence `H₀` a multiple of ϖ, `a` odd. Necessarily `B₀=0`, hence `k=l=1` and `H₀=t`. Formula (7) now gives (4) with `d=t/ϖ`. Conversely take `x=2t+a,y=2t−a`, `m=n=ϖ`, `C=G=x`, `F=J₀=y`. These give positive exterior lengths, (6), and even identical total lengths `2t+2ϖ`. They give the claimed words: the last matrix entry follows by determinant, and positivity realizes the walk by EISEN §10. Apply (1)–(2) for the T return. ∎
 
-For clarity, the algebraic cross leg at `p=4t²+1` really occurs: take `k=2t+1,l=2t−1`, `x=y=g=1`, whence `m=t+1,n=t`; MINWIND §1's realization argument applies to its two positive words. But after rotation and reversal that leg goes **between T′ and T**, not back to T. The O→O case with `a=d=1` does give an actual T return there.
+For clarity, the algebraic cross leg at `p=4t²+1` really occurs: take `k=2t+1,l=2t−1`, `x=y=ϖ=1`, whence `m=t+1,n=t`; MINWIND §1's realization argument applies to its two positive words. But after rotation and reversal that leg goes **between T′ and T**, not back to T. The O→O case with `a=d=1` does give an actual T return there.
 
 ## 4. The low-cost pair at a negative center
 
-For odd g in (4), t and d are odd by `p≡1 (8)` in (4) and `d|t`; then `d≡3 (4)`. In particular `a<d`, `(a,d)=1`. Define
+For odd ϖ in (4), t and d are odd by `p≡1 (8)` in (4) and `d|t`; then `d≡3 (4)`. In particular `a<d`, `(a,d)=1`. Define
 
-    U=2dg²+1,      z=U−a,       K=U+2d−2a.                            (8)
+    U=2dϖ²+1,      z=U−a,       K=U+2d−2a.                            (8)
 
-The negative midpoint of §3's symmetric word is `−[U,z;z,K]`. Indeed `UK−z²=2dU−a²=p` and `0<z<min(U,K)`. With `j=(g−1)/2`, the f and original g prefixes
+The negative midpoint of §3's symmetric word is `−[U,z;z,K]`. Indeed `UK−z²=2dU−a²=p` and `0<z<min(U,K)`. With `j=(ϖ−1)/2`, the f and original g prefixes
 
     A^u (BA)^j,       B^(−w) (A⁻¹ B⁻¹)^j A⁻¹
 
 have relative matrix `−[U,z;z,K]` by multiplication, where `u=(2t+a+1)/2, w=(2t−a+1)/2`. The negative definite form gives an actual cell as in THREE §8; joining to it by generic geodesics gives exactly these prefix words. Their starred reversal completes the path, verifying the midpoint claim without any sign assumption at an untested endpoint. Its opposite cell (up to signs and order) has diagonal d and off-diagonal of magnitude `d−a`.
 
-This may give an actual descent to degree g if one starts at a more expensive negative cell. But if `g>1` it need not supply degree one. For `p=4t²+1`, even varying (4), odd g is impossible since `2d−a²=1` forces `d≡1 (4)`. In fact any odd g case needs `2d−a²≡5 (8)`.
+This may give an actual descent to degree ϖ if one starts at a more expensive negative cell. But if `ϖ>1` it need not supply degree one. For `p=4t²+1`, even varying (4), odd ϖ is impossible since `2d−a²=1` forces `d≡1 (4)`. In fact any odd ϖ case needs `2d−a²≡5 (8)`.
 
 ## 5. Leaving the center by Type I
 
 Here is a sufficient exit independent of the complementary cost minimization and not using a paid path as a donor. Work at **any** negative M with `z≠0` and let `a=min(U,K)−|z|`, a positive odd integer. Then `p+a²` is the product of the smaller diagonal and twice the smaller opposite diagonal; for example if `U≤K` it is `U(U+K−2|z|)`. For the special pair (8) this is `2dU`. Permit a redistribution of all the prime factors between those two diagonals. Suppose
 
-    b | p+a²,         b≡2 mod 4,          a² | b+1.                   (9)
+    b | p+a²,     b≡2 mod 4,     (p+a²)/b≡3 mod 4,     a² | b+1.     (9)
 
-Require `(p+a²)/b≡3 mod 4` (thus at (8) it suffices to take `b=2dw`, `w|U`, `w≡1 (4)`). Then there is a Type I solution. Indeed
+At (8) **any** divisor b of `2dU` satisfying both residue conditions and `a²|b+1` is allowed. Taking `b=2dw`, `w|U`, `w≡1 (4)` ensures the residue conditions only; `a²|b+1` is still required. Under (9) there is a Type I solution. Indeed
 
     e=(b+1)/a²,       V=(p+a²)/b,       D₀=(e V−1)/4.
 
@@ -149,7 +153,7 @@ Here `e≡3 (4)`, `V≡3 (4)`, and `4D₀ b=pe+1`. Thus the Type I data are `(1,
 
 For a legal signed target at the two portals, if `D₀=km` with `b max(k,m)<p/2`, take the two axes of SWITCH §1 with turns `(k,mb),(kb,m)`. They have the same e and opposite cores by the two sums `k(1+b),m(1+b)` divisible by e. SWITCH §§1–2 gives an actual signed walk, not an assertion that these reversed slits are available on a chosen minimum. The arithmetic payment (9) does not require the private split.
 
-**Example (integer check).** Take `p=21622801`, `t=2325`, `g=15`, `d=155`, `a=3`. Then (4) and (8) hold with `U=69751`. The return at T is shortest by §3; we do **not** assume shortest at (8). Take `b=62` (move a factor 5 off `2d`), giving `e=7,D₀=610321=367·1663`. Both axes are private by the strict bound. Trial division through `4650` checks primality. These are positive integral ES denominators at a hard prime, not a prime with no other payments.
+**Example (hand arithmetic and one lane engine; independent Opus replay as in §0).** Take `p=21622801`, `t=2325`, `ϖ=15`, `d=155`, `a=3`. Then (4) and (8) hold with `U=69751`. The return at T is shortest by §3; we do **not** assume shortest at (8). Use the general redistribution `b=62=2d/5`, **not** the `2dw` subfamily. Then `V=5U=348755≡3 (4)`, `a²=9|63=b+1` and `e=7,D₀=610321=367·1663`. Both axes are private by the strict bound. Trial division through `4650` checks primality. This is a Mordell-hard prime (`361 mod 840`); no absence of other payments is claimed.
 
 **Gap.** At a shortest half, a one-half loan risks already using a one-turn donor; no such loan was invoked here. Rotation changes the center but charges the *other* cost. The dual minimum below `√p/2` is special even as an arithmetic condition: for example `p=3361` would require `t=28` or less and `p≤4t²+2t−1`, impossible. Even at a negative M with (9) failing, I do not have a general way to steer the divisors of `p+a²` or show a strict decrease to a different cell. The remaining question is about genuinely new positions or arithmetic, not a lower bound for the number of interleavings.
 
