@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At exact one-tape touch, *any* mixed-center gap must stop strictly inside runs at both outer ends, with at least one of its two halves a single power; *any* equal-center gap is excluded at odd degree below nine for half-cost donors. Mixed touch actually occurs at 3361 with two degree-two donors. §6: each single-side packet has a two-diagonal switch paying `II₁` under one divisibility, with an independent pair of loans at 261601.
+Result: At exact one-tape touch, *any* mixed-center gap must stop strictly inside runs at both outer ends, with at least one of its two halves a single power; *any* equal-center gap is excluded at odd degree below nine for half-cost donors. Mixed touch actually occurs at 3361 with two degree-two donors. §6: each one-sided packet has a two-diagonal switch paying `II₁` under one divisibility, with a pair of one-sided packets ((10) and (12)) at 261601.
 
 Label: PROVED rel. [THREE](../z122/THREE.md) §§8–12 (Fricke midpoint, retiming and descent), [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive realization, period and Type II), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and [LOAN](../z122/LOAN.md) §§2–3 (ordered cuts and signed run formula). Elementary continued fractions and integer matrix multiplication below.
 
-Scope: Undeleted graph, given donors or actual one-tape loan. No donor supply at a prescribed prime; not ES or eventual ES.
+Scope: §§1–5 use the undeleted graph with given donors or an actual one-tape loan. §6 is an arithmetic implication from a single packet, not a loan-supply theorem. No donor supply at arbitrary prescribed primes; not ES or eventual ES.
 
-Review: none
+Review: cross-model [Opus](../../data/z123/xreview/REVIEW_TOUCH_OPUS.md) at `529c561b2`, ACCEPT-WITH-FIXES on §§0–5 at `edeec0153` and §6 plus §0 change at `01bd0f1de`; F1–F9 addressed. Hand-checked algebra, inequalities, run counts and examples; randomized exact replay of row ratios, continued fractions and diagonal signs, and exact replay of the 3361 midpoint and displayed P,C,D matrices. No independent geometry, upstream proofs, graph search, `II₁` census, 261601 primality, Φ-based winding replay or replay of the alternate (12) donor at 3361; full coverage in review §1.
 
 Triage: METHOD-CX (mixed touch at an `II₁` miss); structural refinements of the loan test
 
@@ -27,7 +27,7 @@ Fix a prime `p≡1 (4)`. Use the original relative charts of THREE §8, but alwa
 
     M=o(G)⁻¹ Δ F=[−U,z; z,−K],     UK−z²=p,    0<|z|<min(U,K).       (1)
 
-Both U and K are 3 modulo 4, so `z≠0` by primality. Also `U,K<p` by the strict bound. P need not minimize *any* winding.
+Both U and K are 3 modulo 4, so `z≠0` by primality. Also `U,K<p`: for `K≤U`, `p−U=U(K−1)−z²≥U(K−1)−(K−1)²>0`, and likewise after interchanging U and K. P need not minimize *any* winding.
 
 Take directed O-returns C,D of respective positive costs c,d with `c+d=r+1`. Consider the case of exact f coverage in THREE §9 in which neither donor already reaches the midpoint: C shares **exactly** F on f from the beginning, D **exactly** `rev G` on f from the end. On g the uncovered interval is `rev V · W` at the midpoint, i.e. V is a nonempty prefix of `rev G`, W a nonempty prefix of `rev F`. The matches are maximal in letters. By the median and ordered retiming lemmas the two endpoints and the midpoint are available in that order on P. These are geometric gaps, not just intervals on a circle of residues.
 
@@ -60,7 +60,7 @@ For the positive row of F, read the runs in reverse order, double them, and **om
 
 For G use **all** runs if it starts A; if the letters have been interchanged so it starts B omit just that initial B run (original g shear `A⁻¹` leaves the top row unchanged). This gives a fraction y with `o(G)₁₂/o(G)₁₁=y` at an A ending and `−1/y` at a B ending, for nonempty lists. These follow from the same shear updates. All fractions are strictly greater than 1. In cases where x,y are used below both lists will be nonempty.
 
-**End test.** Compare x with λ. If W stops at a full run of `rev F`, before the end of `rev F`, then `x≤λ`: the first s entries agree and x uses a nonnegative terminal parameter. If W stops strictly inside a run, `x>λ` except possibly equality at the closed comparison endpoints: its last matched digit increases by at least 2 and a remaining tail can subtract less than 1. When the relevant run is F's omitted initial A the comparison uses `τ=−∞` on the positive side (drop the last digit, or evaluate its reciprocal as zero). W cannot exhaust `rev F`, since then D's g tape would end with Y's final letter, opposite to the forced last letter. The identical end test applies to y and the corresponding λ for V; V cannot exhaust `rev G` either. Only the positive list has this choice of truncation; the signed comparison never drops a digit of W.
+**End test.** Compare x with λ. If W stops at a full run of `rev F`, before the end of `rev F`, then `x≤λ`: the first s entries agree and x uses a nonnegative terminal parameter. If W stops strictly inside a run, `x>λ` strictly: at the last matched digit `a_s+2−t>a_s+1≥a_s−τ` for the positive tail parameter `t<1`. The previous continued-fraction steps preserve strict order. Equality is possible only at a full-run cut. When the relevant run is F's omitted initial A the comparison uses `τ=−∞` on the positive side (drop the last digit, or evaluate its reciprocal as zero). W cannot exhaust `rev F`, since then D's g tape would end with Y's final letter, opposite to the forced last letter. The identical end test applies to y and the corresponding λ for V; V cannot exhaust `rev G` either. Only the positive list has this choice of truncation; the signed comparison never drops a digit of W.
 
 ## 3. Mixed center, arbitrary winding and switches
 
@@ -71,7 +71,7 @@ By reflection suppose F ends B and G ends A. Then the top row of (1) gives
     x=(Ky−z)/(zy−U),    z>0,     (x−K/z)(y−U/z)=p/z²,
     x>K/z,   y>U/z.                                                  (6)
 
-Here positivity gives `zy>U`, and the two differences are positive by the determinant. W starts B, X ends A, and the top row of (2) gives `X₁₂/X₁₁=(K/λ−z)/(U−z/λ)≥0`. Thus `K/z≥λ`. For V from the other end write μ for its signed comparison fraction. Its donor's f prefix ends B, with top ratio `(−Kμ+z)/(U−zμ)<−1`, so `U/z>μ`. The end test proves both strict partial cuts.
+Here `z>0` follows from `x>0`: for `z<0` the numerator `Ky−z` is positive and the denominator negative, and (1) excludes zero. Since `Ky−z>0`, we have `zy>U`, and the two differences are positive by the determinant. W starts B, X ends A, and the top row of (2) gives `X₁₂/X₁₁=(K/λ−z)/(U−z/λ)≥0`. Thus `K/z≥λ`. For V from the other end write μ for its signed comparison fraction. Its donor's f prefix ends B, with finite top ratio `(−Kμ+z)/(U−zμ)<−1`. If `U−zμ<0`, this would give `μ<(U+z)/(K+z)<U/z` by `UK>z²`, contradicting `μ>U/z`. Hence `U/z>μ`. The end test proves both strict partial cuts.
 
 Suppose `s≥2`. Then
 
@@ -140,7 +140,7 @@ Return to the mixed orientation of §3 with `z=2h₀>0`, so that V starts A and 
 
       w=hE−h₀,      p=4Zw−E,     q=4hZ−1=K+4jh₀.                    (10)
 
-  Then C continues from the first shared cut with `B^j A^w, B^h A^Z`. This is the single-center charge also studied in the HALF lane. To verify (10) use (2) in the reflected orientation with `X=A^w B^j, Y=A^Z B^h` (these are the only run counts by (4)). In fact the relative matrix just before reversal is
+  Then C continues from the first shared cut with `B^j A^w, B^h A^Z`. This is the single-center charge also studied in [HALF](HALF.md). To verify (10) use (2) in the reflected orientation with `X=A^w B^j, Y=A^Z B^h` (these are the only run counts by (4)). In fact the relative matrix just before reversal is
 
       o(Y)⁻¹ Δ X = B^α [−U,−2h₀; −2h₀,−K].
 
@@ -166,7 +166,7 @@ Here lists are normalized powers starting A. Check (1) by multiplication. The ce
     C: (1137,36,177),       (1,1,6,4,24,1,5),
     D: (1262,4,6,1,1),      (1,1,1,34,1137).
 
-The loan `D P⁻¹ C` has positive f tape `A^1222 B A^177` and signed g tape `A B A B⁻¹ A^(−16) B A^5`. Both missing powers survive, on an actual retiming, but no `II₁` return exists at this p (STATUS §1F). In particular the input here is even minimum through its center and minimum among symmetric odd returns. It is **not** minimum among odd returns. Ordinary Type II holds: e.g. (12)'s R gives `p+R=4·29²`; taking `a=1,b=29,D₀=29,d_ET=10` in EISEN §6 gives the solution with least denominator 841. That last divisibility at 29 is a separate arithmetic check, not a consequence claimed for all (12).
+**CERTIFIED by integer matrix multiplication** (author and Opus): (1) and the return equations for the displayed P,C,D. The loan `D P⁻¹ C` has positive f tape `A^1222 B A^177` and signed g tape `A B A B⁻¹ A^(−16) B A^5`. **PROVED rel. THREE §§8–9 and EISEN §10** (geometry not independently replayed): the center is physical and both missing powers survive on an actual retiming. **Minimality rel. the `II₁` census in [STATUS §1F](../../STATUS.md) and THREE §8:** no `II₁` return exists at this p, so degree three is minimum through this center and minimum among symmetric odd returns. It is **not** minimum among odd returns. Ordinary Type II holds: e.g. (12)'s R gives `p+R=4·29²`; taking `a=1,b=29,D₀=29,d_ET=10` in EISEN §6 gives the solution with least denominator 841. That last divisibility at 29 is a separate arithmetic check, not a consequence claimed for all (12).
 
 ## 6. A two-diagonal switch on the single side
 
@@ -195,14 +195,14 @@ Expansion gives `p=QH−4T²` and `Q=4nT−1`. Since n is positive in all three 
 
 This pays EISEN §6 with unit multiplier. The test in (10) has a second version `(1+4αh)|w` by interchanging `(j,Z)` with `(h,w)` and putting `d₀=jE−Z` instead: `p=(4jw−1)E−4w d₀` and `hE−α(4jw−1)=w−(1+4αh)d₀` by the displayed identities. The calculation is algebraic; no claim that the exchanged packet visits the same cell.
 
-In particular the switch applies to the all-r single-run residual cases in THREE §§9–11. The proof of (10)–(12) only used the *local* letter of each half and maximality, not the other half, apart from choosing the orientation of z. For an A-run choose the reflected end with negative off-diagonal as in (10); for a B-run use the end with positive off-diagonal. In either case `α=1` or `β=1`. For A, THREE §9 gives B length 1 on the f prefix at the positive-z end; at the negative-z end too it is 1, since `j(U−4h₀)=Z+K−h₀`, `4hZ=K+4jh₀+1` and `U>K` imply `j(K−5h₀)<5K/4−h₀+1/4`, while THREE (17),(19) at the positive-z end give `K=4nS−1+4h₀>16h₀` since `S=U−K+3h₀`. For B, THREE §11 gives the (12) shape and `i=1` at both ends. Consequently the simple divisor 5 suffices in these cases if it divides the corresponding L. No deduction of that divisibility for all parameters is claimed.
+In particular the switch applies to the all-r single-run residual cases in THREE §§9–11. The proof of (10)–(12) only used the *local* letter of each half and maximality, not the other half, apart from choosing the orientation of z. For an A-run choose the reflected end with negative off-diagonal as in (10); for a B-run use the end with positive off-diagonal. In either case `α=1` or `β=1`. For A, THREE §9 gives B length 1 on the f prefix at the positive-z end; at the negative-z end too it is 1, since `j(U−4h₀)=Z+K−h₀`, `4hZ=K+4jh₀+1` and `U>K` imply `j(K−5h₀)<5K/4−h₀+1/4`, while THREE (17),(19) at the positive-z end give `K=4nS−1+4h₀>16h₀` since `S=U−K+3h₀`. For B, THREE §11 gives the (12) shape and `i=1` at both ends. Thus for A the (10) test is `5 | Z` **at the negative-off-diagonal end**, where `α=j=1`. For B the (12) test is `5 | u` **at the positive-off-diagonal end**, where `β=i=1`. No deduction of that divisibility for all parameters is claimed.
 
-**Noncircular use.** Take `p=261601` (prime by trial division through 511), `U=575,K=463,h₀=34`. The signed data are
+**One-sided packets, not two loans.** Take `p=261601` (prime by trial division through 511), `U=575,K=463,h₀=34`. The two packets are
 
     (10): α=j=1,   h=15,Z=10,w=6551,E=439,q=599,
     (12): β=3,     v=1,u=14,i=31,R=55,S=4757.
 
-No ordinary donor is needed even for their physical availability. More generally if `p>4z²` with positive z in (1), put `l=⌊U/(2z)⌋+1, t=⌊K/(2z)⌋+1`. The state
+**Realizability only.** The following argument shows that these packets are available without assuming a winding-one donor. The `II₁` conclusion below uses only the arithmetic of (10), not this argument or the second packet. More generally if `p>4z²` with positive z in (1), put `l=⌊U/(2z)⌋+1, t=⌊K/(2z)⌋+1`. The state
 
     N=B^(−l) M B^(−t)=[−e,(ef−p)/z; z,−f],     e=U−2lz,   f=K−2tz
 
