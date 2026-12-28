@@ -184,3 +184,44 @@ def reduceP(f):  # into closure of P={|Re|<1,|x∓1/2|>1/2} via Γ(2)
 COS=[(1,0,0,1),(0,-1,1,0),(1,1,0,1),(1,0,1,1),(0,-1,1,1),(1,-1,1,0)]  # PSL2(Z)/Γ(2)
 # negative (16) set = {reduceP(act(f,g)) : f reduced of disc -4p, g in COS, U,K≡3 (4), B≡0 (4)}; size == h(-4p)
 ```
+
+---
+
+## S1 — recheck of §§12–13 and §0 at `79e23c78d`
+
+Scope: a recheck of fixes F1–7 and of the label. There were no new experiments and no re-audit of §§6–11; for those I rely
+on the full-chain audits Opus E and Opus F §S1 cited in §0. The new §13 **Assessment** subsection was read only to confirm
+that it is labelled Assessment and is not used; its content is not audited.
+
+**Verdict at `79e23c78d`: ACCEPT.** The label **PROVED rel. the named round-2 inputs** is appropriate for (14) and §13. For
+the §12 density corollary it is appropriate relative *additionally* to Duke 1988 Thm 1(i) and the classical form–ideal
+correspondence. Three optional nits remain (below); none blocks.
+
+| fix | status at `79e23c78d` |
+|---|---|
+| F1 §0 | **Done.** The "Extensions" paragraph states (14), the density-one statement (proportion at each growing p, explicitly not almost all primes) and §13. The Label names Duke and the form–ideal correspondence for the density corollary only; (14) and §13 are declared independent of both. The Review line cites this audit, with Assessment excluded. The STATUS delta carries an optional extension clause. |
+| F2 exact h | **Done, and the proof is correct.** A nontrivial χ₄ genus character on the class group gives exactly h/2 negative classes. Each negative class has a basis with Gram I mod 2: lift an orthogonal F₂-basis through the surjection SL₂(ℤ)→SL₂(F₂). Two such bases differ by O(I) over F₂, which is {I, swap}, because (1,1) has norm 0. Their roots therefore differ by Γ(2) or SΓ(2). Since P is an open Γ(2) fundamental region with SP=P, the only representatives are x and Sx, both in P. Total = h, matching my earlier exact replay. |
+| F3 additive error | **Done.** The note states the necessity explicitly, cites `UNWIND` §2 (`|b₀|=log p` on common slits), and adds "Q_i nondecreasing by the nested tests" with the pigeonhole starting from i=1. |
+| F4 "both" / EXIT | **Done.** The text now says "replace **both** cells". EXIT is moved to a separate interface paragraph marked "not needed for (14)", with its own review pointer. |
+| F5 common slit in §13 | **Done, and checked.** The columns `(z−Ul, zl−K)` and `(−U,z)` have determinant −p, so the image of an f vertical is a primitive determinant −p line in g, not a Farey side. `zl−K` is odd, hence nonzero. It lies in `(−p,p)` by `p=K(U−z)+z(K−z)>K` and `zl−K≤p/(dz)+O(z)`. Also `gcd(U,z)\|p` with `0<z<p`. |
+| F6 Duke | **Done by stating the input in the note.** The archived extract is unchanged. The required input is spelled out: fixed convex boxes with piecewise smooth boundary, compactly inside the interior of F, normalized measure `(3/π)dxdy/y²`, all classes, no rate, no genus. The argument now uses a *lower* bound on finitely many disjoint closed boxes of total area >1−α. That is cleaner than a cusp-tail upper bound and correct; the bounded multiplicity 2 converts classes to matrices. |
+| F7 links | Integration item; nothing changes in the note. REDUCE, STRIP and EXIT are now pinned with review pointers. Their presence at export is still the orchestrator's check. |
+
+**Optional nits (non-blocking):**
+* **(a) §12, "they differ since z=0 would give UK=p with both factors 3 mod 4".** The correct reason is primality: UK=p
+  forces {U,K}={1,p}, and both are 1 (4). A product of two numbers ≡3 (4) can be ≡1 (4).
+* **(b) §12, the removal of neighbourhoods of the finitely many center points "by Duke".** If such a point projects onto ∂F,
+  no box compactly inside int F covers it. The simplest phrasing is to shrink the first-step boxes to avoid these finitely
+  many projected points (a measure-zero change), keeping area >1−2α. This is equivalent and needs no new input.
+* **(c) §0 "Extensions".** Add "for all sufficiently large p" to the (14) sentence, as in §12.
+
+**Label assessment.**
+* (14) and §13 use only the §§6–11 machinery, at A=1 and with a single terminal leg, plus §4's bounded-digit geometry. The
+  two full-chain audits accepted §§6–11 after correction, and this audit accepts the deductions. So **PROVED rel. the
+  §0-listed inputs** is warranted. It is ineffective and not uniform in ε, and it is internal review only.
+* The density corollary is PROVED relative to Duke 1988 Thm 1(i) in its fixed-box form and to the form–ideal
+  correspondence for the genus step; it does not depend on genus equidistribution.
+* The §13 Assessment is correctly labelled and correctly excluded from the claims.
+
+Triage is unchanged: these extend the round-2 RECORD on the odd-winding relaxation, at most the one optional STATUS clause,
+with no separate row. No ES or winding-one content.
