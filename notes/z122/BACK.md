@@ -5,7 +5,11 @@
 Result: Outside `≪X/(log X)²` integers `p∈[X,2X]`, no small-width PIVOT (7) chain of length `J≥C√(log log X)` with the aggregate factor budget (3) reaches defect `≤H=exp(ηJ²)`, even testing fresh diagonals `E≥√p/H` from (4) with coefficients `≤H` in absolute value; §6 gives a separate Type I exit with `v∤q` on a progression.  Label: PROVED (elementary except for Mertens and Brun–Titchmarsh; prime-density and infinitude interpretations use the fixed-AP PNT).
 Scope: §1 gives the exact reverse test at prescribed p. §§2–5 are an obstruction to programming endpoints, **not** to the long drops of [PIVOT §7](../z121/PIVOT.md) themselves. No prime bands, sign, fresh-factor hypothesis, or bound on the initial level. The last five multiplier pairs need no factor budget. The constants are unspecified; `J≤2 log log X` eventually, so the length range needs `log log X ≥ C²/4`. Shorter paths, high factor counts, fresh sites with smaller E, links with larger coefficients and ordinary ES remain open.
 Review: [Opus cross-review](../../data/z122/xreview/REVIEW_BACK_OPUS.md) at `d8566614b`, ACCEPT-WITH-FIXES (R1–4 applied, including the coprimality repair in §6; independent finite checks in review §4).
-**Round two (§§7–10, after `5e765f9f0`).** Result: At each large hard prime the unscheduled tilted first step can pay both the I and opposite II digits through any prescribed small odd b, with an actual large prime on either inventory and a nearby class of signed launches. On the I side the live test within that class is equality to this prime, already matched modulo the tilt and in Jacobi sign. Label: PROVED relative to Dirichlet GRH (unrefereed Lean-check status [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md)), Vaughan's identity, the second derivative estimate, Erdős–Turán, Mertens and the dimension-one lower linear sieve. Scope: two separate banks, no final equality forced. The shared static price argument cannot combine even two small prices at any new divisor of the actual charge in these banks. Review: none for §§7–10.
+
+**Round two (§§7–10, after `5e765f9f0`).** Result: At each sufficiently large hard prime the unscheduled tilted first step prepays the b-parts of both the I digit and the opposite II digit for any odd `1≤b≤p^.00001`. Two **separate** constructions supply a large prime on the respective inventories and nearby signed launches. On the I side the test within that class is equality to the prime, with agreement modulo δ (not necessarily its full power in N) and in Jacobi sign.
+Label: PROVED rel. Lean-checked Dirichlet GRH (unrefereed; [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md)), Vaughan's identity, the second derivative estimate, Erdős–Turán, Mertens and the dimension-one lower linear sieve.
+Scope: No final equality forced. **Assessment (heuristic only):** under §10's uniform residual-class model the fixed pins typically leave at most `p^(−.0077+o(1))` expected completions of (18); even one unpinned pair of dyadic bands would give order `1/log p`. The shared static price argument cannot combine even two small prices for `ℓ|f|bℓ` in these banks.
+Review: [Opus round C](../../data/z122/xreview/REVIEW_BACK_OPUSC.md) at `22216907f` on `5e765f9f0..b262ade4b` (round-two §0, screens and §§7–10 only), ACCEPT-WITH-FIXES, R1–6 applied. Algebra, exponents, §7 example and independent toy replay (§1 of review); not a detailed audit of Vaughan log losses/separation, sieve or discrepancy constants, GRH errors beyond exponents, or sibling comparisons (review §4).
 
 Triage: BARRIER-SCOPED (§§1–6,10); scoped pointwise partial supply (§§7–9, WAVES only)
 STATUS delta: none
@@ -196,7 +200,7 @@ Use the letters of §6 without its size restrictions on r or w, with `p≡1 mod 
     T=4mt,    k=bz,    Nj=Tp+k,    (k,NTp)=1,
     N≡−p mod 4Tb,       j≡−1 mod 4Tb.                                  (15)
 
-Here z is a new letter. The identities of §6 give a fork on the **opposite** diagonal as in [EVEN §1](EVEN.md) (comparison at `48181c76a`; rederived here, not using its supply). Take
+Here z is a new letter. In fact (15) forces `T≡1 mod b`: multiplying the two classes gives `k≡p(1−T) mod 4Tb`, and `b|k`, `(b,p)=1`. The identities of §6 give a fork on the **opposite** diagonal as in [EVEN §1](EVEN.md) (comparison at `48181c76a`; rederived here, not using its supply). Take
 
     q*=j,    t*=mt,    v*=1,    u*=(N+1)/4,    w*=(j+k)/4,    r*=k.
 
@@ -205,7 +209,7 @@ Indeed `ju*−pt*=w*`. We have `k≡1 mod 4`, so `ka−w*=t*` at some positive i
     I:    k | w+δt   ⇔   k | j+T   ⇔   4Tk | p+N   ⇔   z | (p+N)/(4Tb).
     II:   4Tk | j+1  ⇔   z | (Tp+N)/b.                                    (16)
 
-For I use `4m(w+δt)=δ(j+T)+k`, `j(p+N)=p(j+T)+k` and (15); in particular `b|w+δt`. For II use `N(j+1)=Tp+N+bz` and `(N,z)=1`. Beyond the defining launch identities, both criteria need only (15) and `δ|N`. The I denominators are §6's. In II put `G=(j+1)/(4Tk)` so `p=4GNk−(N+k)/T`; the denominators are `GNk,pTGN,pTGk`. These are classical Type I and II cuts, not an implication from either partial digit alone. The reversal of EVEN matters: (15) makes the I test on N and the II test on j live even at `m∤(p−1)²`.
+For I use `4m(w+δt)=δ(j+T)+k`, `j(p+N)=p(j+T)+k` and (15). In particular `b|j+T` since `T≡1 mod b`, hence `b|w+δt` since `(b,4m)=1`. For II use `N(j+1)=Tp+N+bz` and `(N,z)=1`. Beyond the defining launch identities, both criteria need only (15) and `δ|N`. The I denominators are §6's. In II put `G=(j+1)/(4Tk)` so `p=4GNk−(N+k)/T`; the denominators are `GNk,pTGN,pTGk`. These are classical Type I and II cuts, not an implication from either partial digit alone. The reversal of EVEN matters: (15) makes the I test on N and the II test on j live even at `m∤(p−1)²`.
 
 **Same p and N, both live (finite arithmetic example, not §8's size bands).** At `p=35397482660569≡169 mod 840` take `t=d=b=u=1`, `m=5`, `δ=29`, `N=551`. Two prime charges k in the **same class** `17749 mod 80·551` give opposite payments:
 
@@ -228,7 +232,7 @@ At every sufficiently large hard prime p, prescribe **any** odd `1≤b≤P`. We 
 
 At each such pair N,ℓ select the class (21) modulo `16mLbN` of integers z, giving both digits (15). Use `|z−ℓ|≤p^.496`. The closest member is within `O(p^.494)`; also `≫p^.001` members have no prime factor `≤P^20`. **All** these z in the window give signed arithmetic launches of the §6 form with v least (not its width guard), and forks of §7 with `16(r*)²<p`. The latter need not have negative sign; activation if desired is [REM §4](../z121/REM.md). The first site's larger r need not satisfy that guard either. No PIVOT chain is needed.
 
-The target z=ℓ already has the full class modulo `16mLbδ`. In the first construction it also has the correct Jacobi symbol modulo `N/δ`. The single outstanding test for it in either case is
+The target z=ℓ already agrees with (21) modulo `16mLbδ`. This uses **one** copy of δ: roughness of `N/δ` does not exclude `δ²|N`, since `δ>P^20`. In the first construction it also has the correct Jacobi symbol modulo `N/δ`. The single outstanding test for it in either case is
 
     N/δ | (Tp+bℓ)/δ.                                                      (18)
 
@@ -251,7 +255,9 @@ Choose the launch z by
 
     z≡ℓ mod 16mLb,     bz≡−Tp mod N.                                   (21)
 
-This is one reduced class. Since `L≡1 mod 4bδ`, (20) supplies the δ part of (21) in both orientations, and `bz≡p(1−T) mod 4Tb`. Thus `j=(Tp+bz)/N` satisfies (15). In the first construction either t is available *before* (18): changing t multiplies the target class at N by L. We have `(L/N)=(N/L)=(−p/L)=−1` by (19), `L≡1 mod 4` and reciprocity. Hence choose t to make `(ℓ/N)=(z/N)`. The two symbols at δ already agree, so the symbols at `N/δ` agree too, without assuming δ divides N only once. Equivalently, writing `A=(p+N)/(4Tbℓ)`, the sign of A at N is negative: `4T²A≡Tp/(bℓ) mod N`, `N≡3 mod 4`, and `4T²A≡−1` is the full condition. Conversely (18) supplies all of (21) for z=ℓ. The closest-member bound follows from `16mLbN≪p^.49391`; the number of rough members follows from the dimension-one lower linear sieve at level `P^60` on the progression indices in the window (length `≫p^.002`, one class at each prime not dividing the step, none at the others, total floor error `O(P^60)`).
+The pin `ℓ≡1 mod b d₀ e` in (20) is bookkeeping to fix the class B in §9 before the sieve split. The b-component `z≡ℓ mod b` in (21) is likewise bookkeeping: for (15), `bz mod 4Tb` only needs `z mod 4T`. Neither extra restriction is needed by the two cuts.
+
+This is one reduced class. Since `L≡1 mod 4bδ`, (20) supplies agreement in (21) modulo δ in both orientations, and `bz≡p(1−T) mod 4Tb`. Thus `j=(Tp+bz)/N` satisfies (15). In the first construction either t is available *before* (18): changing t multiplies the target class at N by L. We have `(L/N)=(N/L)=(−p/L)=−1` by (19), `L≡1 mod 4` and reciprocity. Hence choose t to make `(ℓ/N)=(z/N)`. The two symbols at δ already agree, so the symbols at `N/δ` agree too, without assuming δ divides N only once. Equivalently, writing `A=(p+N)/(4Tbℓ)`, the sign of A at N is negative: `4T²A≡Tp/(bℓ) mod N`, `N≡3 mod 4`, and `4T²A≡−1` is the full condition. Conversely (18) supplies all of (21) for z=ℓ. The closest-member bound follows from `16mLbN≪p^.49391`; the number of rough members follows from the dimension-one lower linear sieve at level `P^60` on the progression indices in the window (length `≫p^.002`, one class at each prime not dividing the step, none at the others, total floor error `O(P^60)`).
 
 **Launching.** Take `d=d₀` or `d₀ e` and set
 
@@ -283,7 +289,7 @@ For Type II in dyads, lengths `J≥K≫p^.065`, `JK≍Y`, apply Cauchy in the J 
 
     √(F R/(K J²)) + √(K/F) ≪ p^(−.08),
 
-using Cauchy also for the shifted shorter coefficients. This gives `p^(−.024)` before log losses for the original sum. Removing prime powers and partial summation proves the assertion. These estimates use no hypotheses on primes in short intervals.
+using Cauchy also for the shifted shorter coefficients. This gives `p^(−.024)` before log losses for the original sum. Removing prime powers and partial summation proves the assertion. These are absolute bounds on the full dyadic scale Y, uniform on any subinterval: the cutoffs shorten the inner intervals without changing the derivative bounds or increasing the lengths used in their estimates. No hypothesis on primes in short intervals is used for these exponential sums.
 
 **Finishing (22).** GRH on the one progression mod M gives `π₀≍Y Δ/(φ(M) log p)` for the relative interval length `Δ=1` or `p^(−.0003)`. Summing the errors in (22) through `P^60` costs a power saving compared to `Z Δ/(Mφ(M) log p)` (use `.499975−.493+.0042+.0006<.013` and `.499975−.493+2·.0042+.0012+.0003<.020`). Apply the dimension-one lower linear sieve with densities `1/a`, level `P^60`, sieving primes through `P^20` not dividing M. The dimension bounds and product lower bound `≫1/log p` follow by Mertens. No sieved prime dividing M is needed by (19) and `δ>P^20`. This gives `≫ Z Δ/(M φ(M) log² p)` pairs. Each N supports at most two of the primes ℓ by size of `U+N`. This proves the claimed supply at both orientations.
 
@@ -293,7 +299,7 @@ Use the static projection in [ROUND §9](ROUND.md) (comparison at `750d33d82`, n
 
     y | ((af+1)/4)²,        4y≡−p mod f.                                 (23)
 
-For either of the actual charges `bℓ` in (17), **at every divisor f containing ℓ**, at most one price `a≤P^20` can satisfy (23). Thus even changing the rest of the price or passing to a proper subproduct retaining ℓ cannot supply the three-price exit there. Nothing excludes using divisors of b, a different actual charge, or other levels.
+For either of the actual charges `bℓ` in (17), **at every f with `ℓ | f | bℓ`**, at most one price `a≤P^20` can satisfy (23). Thus even changing the rest of the price or passing to a proper subproduct retaining ℓ cannot supply the three-price exit there. Nothing excludes using divisors of b, a different actual charge, or other levels.
 
 **Proof.** More generally let `N≡−S p mod f` be odd, `(N,S)=1`, and `min(N,f/N)≥(10 S A)^20`. Here `S=1` or `4m`, `A=P^20`: the first bound is clear and `f/N≫p^.006975` while `(10SA)^20≪p^.006`. Use `0<M<f`, `M≡−1/p mod f`, and `C=(NM−S)/f`. Then `M≥f/N`, `0<C≤N` and `(C,N)=1`. If (23) holds write
 
@@ -312,4 +318,8 @@ is the same for both by the denominator bound. Next (24) gives
 
 Since `|C−λN|≤S/f+3SA²N²/f`, subtracting shows the two squared ratios `(a/i)²` differ by at most `10(A/N + A² N/f)`, less than `1/(3S² A⁴)^4`. Hence the positive ratios agree. Different prices therefore have different i, forcing `C=λN`. Since `(C,N)=1` this needs `N|i`, impossible. ∎
 
-**Remaining gap (Assessment).** In the first construction the donor and actual prime are relatively close, agree on the whole tilt and in the quadratic quotient, and both partial cuts use the prescribed b. Write `D=(z₀−ℓ)/(16mLbδ)` for the closest member z₀ of (21). This is an integer with `|D|≤N/(2δ)` and `(Tp+bℓ)/δ+16mLb²D≡0 mod N/δ`; we need `D=0` for (18). The unsieved equality is precisely the missing single-integer divisor class, not a consequence of the prime count (22). The chosen extra pins might themselves cost solutions; we do not conjecture universality of this narrow bank. A wider exit is to keep (15) but release the extra sieve and sign-support pins of (19)–(20), and try using the two actual targets in (16) jointly rather than enforcing the I choice z=ℓ alone.
+**Remaining gap (Assessment).** In the first construction the donor and actual prime are relatively close, agree modulo δ and in the quadratic quotient, and both partial cuts use the prescribed b. Write `D=(z₀−ℓ)/(16mLbδ)` for the closest member z₀ of (21). This is an integer with `|D|≤N/(2δ)` and `(Tp+bℓ)/δ+16mLb²D≡0 mod N/δ`; we need `D=0` for (18). The unsieved equality is precisely the missing single-integer divisor class, not a consequence of the prime count (22).
+
+**Expected count (Assessment; heuristic only).** Suppose that, conditional on the pins and the known symbol, the residual class in (18) behaves uniformly among the remaining admissible classes. Model the chance per pair as order `δ/N` (at most a further factor two from fixing the Jacobi sign; ignore local-density fluctuations). Before the roughness cut, (22) at `a=1` gives order `Z Δ/(Mφ(M) log p)` pairs. Thus for fixed pins the model suggests order `Δδ/(Mφ(M) log p)` completions before that cut. Ignoring logarithmic factors and taking the full interval gives the scale `δ/(Mφ(M))`: for typical-size `d₀≍Lb`, `M≳P^400`, hence at most `p^(−.0077+o(1))`. This exponent is not uniform in `d₀`; even using only `d₀δ≥4L+1` gives `M≳P^370` and a model upper scale `p^(−.0071+o(1))`. With the first three lifts for `d₀`, even summing over the indicated pin choices (at most order `P^(1+10+20+50+120)` by the progression steps for `b,m,δ,L,e`) would still leave a vanishing model total. No independence across pairs is needed for summing expectations, but the per-pair uniformity is **not proved**.
+
+Even without pins, in one full pair of dyadic bands, assuming independent uniformity of the shift modulo ℓ and of the final class, the chance of a multiple of ℓ in a length-Z interval is about `Z/ℓ`, giving order `Z/log p` pairs for prime ℓ, against a modeled `1/N` final probability: order `1/log p` expected completions for one fixed level. Thus the heuristic predicts *no* hit in the narrow bank, not a viable universal cover. A wider exit would have to release the pins and vary scales, for instance trying the two actual targets in (16) jointly rather than enforcing the I choice z=ℓ alone.
