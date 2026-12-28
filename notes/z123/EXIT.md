@@ -4,17 +4,17 @@
 
 Result: The least total letter length of an odd directed O return is `2√p+O_η(p^(1/6+η))` at every sufficiently large prime `p≡1 (4)`, even requiring both tape lengths even. Rotation interchanges switches and repeats. At the opposite portal T the least odd winding is `√p/2+O_η(p^(1/6+η))`; a strict undershoot forces a sharp near-square shape, with a Type I exit under the extra divisor condition (9).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8, MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. §9 also relative to the divisor and rational-function Weil bounds and SWITCH §§1–2 (fixed-AP PNT for its last interpretation). No external priority check.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8 **including validity of its estimates on the four-sheet cover as specified in §8 below** (specialist review pending), MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. §9 also relative to the divisor and rational-function Weil bounds and SWITCH §§1–2,5 (fixed-AP PNT for its last interpretation). No external priority check.
 
 Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–10. Full undeleted graph. At almost all these primes **all** odd O length minimizers lose all four exterior turn labels for the Type II or private Type I tests (§9). Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
 
 Extension (§10 only): CONDITIONAL on the [FREEFORM](FREEFORM.md) §§6–11 hierarchy argument at `f6bac4fde` and its inputs (pending audit), plus §6's congruence gap: the two errors in (10) become `O_ε(p^ε)` for each `ε>0`. The independent `1/6+η` bounds above do not use FREEFORM.
 
-Review: none
+Review: cross-model Opus 5.5 [REVIEW_EXIT_OPUSC](../../data/z123/xreview/REVIEW_EXIT_OPUSC.md) at `7f3953ac2`, ACCEPT-WITH-FIXES for `aabfde090..7c69e0378` (§§6–8 and §0 edits) and `7c69e0378..cf24bb35c` (§7 variant, §9 and §0 edits); F1–8 addressed. §§6–8 interface, parameters, distance logic and sampled arithmetic replay; §9 line by line with finite inverse check, taking SWITCH label convention as given. Not a review of §§1–5 or §10. FLOW four-sheet proof details await the specialist.
 
-Triage: RECORD proposed (§§6–8, pointwise length in the winding relaxation; internal repository comparison only), BARRIER-SCOPED (§9, retaining any exterior turn), NULL (opposite-portal rigidity, conditional exits at a supplied center)
+Triage: new theorem in the relaxation (§§6–8, no listed bound improved), BARRIER-SCOPED (§9, retaining any exterior turn), NULL (opposite-portal rigidity, conditional exits at a supplied center)
 
-STATUS delta: proposed addition within §1B odd winding, subject to cross-review: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (even allowing only even individual lengths); not the same optimization as least winding. PROVED rel. z123 EXIT §§6–8 incl. FLOW and congruence expansion.”
+STATUS delta: only if the specialist accepts §8's FLOW lifting, proposed clause within §1B odd winding: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (also requiring even individual lengths); at almost all these primes no minimizer retains an exterior turn in the II or private I tests. PROVED rel. z123 EXIT §§6–9 incl. FLOW, congruence expansion and Weil.”
 
 |Screen|Application|
 |---|---|
@@ -159,7 +159,7 @@ For a legal signed target at the two portals, if `D₀=km` with `b max(k,m)<p/2`
 
 In fact a **single** O return and its rotation achieve both upper bounds with O winding `≪_η p^(1/6+η)`. The terminal exponent sums are each `√p+O(p^(1/6))` and all individual exterior exponents are `√p/2+O(p^(1/3))`. No restriction to a symmetric return or to a designated negative center. This is a length theorem, *not* an improvement of the `1/23` winding bound or any lower bound on solution counts.
 
-Inputs: [EISEN](../z114/EISEN.md) §§5–6,8,10, [MINWIND](../z115/MINWIND.md) §§8.1,8.3, the cut argument of [FLOW](../z120/FLOW.md) §§2–8 including its crossing inputs (in particular EISEN §§11–12), and the classical congruence spectral gap (Selberg `3/16`, in the standard property-τ form for a fixed finite-index congruence subgroup). **Not** the pressure calculation or the long anchor words of those papers. I give the changes for a much smaller exponent of anchor supply; in particular I do not substitute `δ=1/3` into the already-specialized numerical conclusion `(10)` of FLOW. All constants here may be ineffective.
+Inputs: [EISEN](../z114/EISEN.md) §§5–6,8,10, [MINWIND](../z115/MINWIND.md) §§8.1,8.3, the cut argument of [FLOW](../z120/FLOW.md) §§2–8 including its crossing inputs (in particular EISEN §§11–12) and the four-sheet version of the estimates specified in §8 below (specialist review pending), and the classical congruence spectral gap (Selberg `3/16`, in the standard property-τ form for a fixed finite-index congruence subgroup). **Not** the pressure calculation or the long anchor words of those papers. I give the changes for a much smaller exponent of anchor supply; in particular I do not substitute `δ=1/3` into the already-specialized numerical conclusion `(10)` of FLOW. All constants here may be ineffective.
 
 **Prime classes.** For `p≡5 (8)` the matrices T,T′ in §1 must be given the **negative** of their displayed lifts to meet the diagonal convention. Their projective transformations are unchanged. Formula (1), the portal and parity rules and the cyclic switch identity (2) in §1 use only the rotations, the projective charts and `p≡1 (4)`, hence still hold. Neither §2's negative-center pairing nor (4) is invoked at `p≡5 (8)`.
 
@@ -173,9 +173,9 @@ The T bound is §3, without any parity restriction. The work is to arrange both 
 
     Θ₀ = ker(χ|Θ) ∩ ker(e mod 2 | Θ).
 
-The two characters are independent: B belongs to Θ, is positive in χ and odd in e, and χ is onto by EISEN §5. In particular there are four deck choices over O. The subgroup contains the projective image of `Γ(4p)`, since e mod 2 is the sum of the off-diagonal entries divided by two mod 2 (verify on A,B; this is additive by multiplication mod 4). So the lazy walk on `Θ₀\Γ` as in MINWIND §8.1 has a uniform spectral gap. This follows by the congruence spectral gap on Γ and passage to the coset quotient; the denominators of the group generators are not changing with p. Here `Θ₀\Γ` denotes left cosets. The two tape lengths of any O return have the same parity by §1. We seek a directed path in the lifted graph from the initial O to its translate with χ negative, e even. We do **not** assume strong connectivity on this cover after cutting common slits.
+The two characters are independent: B belongs to Θ, is positive in χ and odd in e, and χ is onto by EISEN §5. In particular there are four deck choices over O. The subgroup contains the projective image of `Γ(4p)`, since e mod 2 is the sum of the off-diagonal entries divided by two mod 2 (verify on A,B; this is additive by multiplication mod 4). So the lazy walk on `Θ₀\Γ` as in MINWIND §8.1 has a uniform spectral gap. This follows by the congruence spectral gap on Γ and passage to the coset quotient; the denominators of the group generators are not changing with p. Here `Θ₀\Γ` denotes orbits under left multiplication. On g the corresponding subgroup is `DΘ₀D⁻¹`; it too contains the projective image of `Γ(4p)`, since conjugating a matrix of that level by `D⁻¹` on the left and D on the right leaves its diagonals unchanged, its off-diagonals divisible by four and its bottom left divisible by p. For `γ∈Θ`, `e(DγD⁻¹)≡e(γ) (2)` by the half-off-diagonal formula since p is odd. Thus the same gap and four-lift bounds apply on g. The two tape lengths of any O return have the same parity by §1. We seek a directed path in the lifted graph from the initial O to its translate with χ negative, e even. We do **not** assume strong connectivity on this cover after cutting common slits.
 
-Such an O return rotates to a T return by §1. Its T winding is also odd. Indeed if X,Y are its full original words before rotation then `DX=YD`, and the two rotated words before traversal reversal are projectively `R⁻¹ X R,R⁻¹ Y R`. In an initial chart `T=V₀⁻¹ D U₀` the deck element on f is `U₀ R⁻¹ X R U₀⁻¹`. Its eigenvalue on the kernel of D mod p is the eigenvalue of X there: `R⁻¹` takes that line to the kernel of T, which `U₀` takes back to the initial line. The lift sign and subsequent inversion do not affect χ. This proves the assertion by EISEN (5) on circuits, also valid at T (equivalently, conjugate the path from the base). Formula (2) then bounds the T cost by `L₀/4`.
+Such an O return rotates to a T return by §1. Its T winding is also odd. Indeed if X,Y are its full original words before rotation then `DX=YD`, and the two rotated words before traversal reversal are projectively `R⁻¹ X R,R⁻¹ Y R`. In an initial chart `T=V₀⁻¹ D U₀` the deck element on f is `U₀ R⁻¹ X R U₀⁻¹`. Its eigenvalue on the kernel of D mod p is the eigenvalue of X there: `R⁻¹` takes that line to the kernel of T, which `U₀` takes back to the initial line. The lift sign and subsequent inversion do not affect χ. This proves the assertion by EISEN (5) on circuits, also valid at T (equivalently, conjugate the path from the base). In fact the same argument gives `t≡r (2)` for **every** even-tape O return. Since (2) gives `t=L₀/4−r`, this is equivalently `L₀≡0 (8)` and bounds the T cost by `L₀/4`.
 
 ## 7. Balanced directed endpoints supported by the retained comparisons
 
@@ -205,7 +205,7 @@ There are `≫p^(1/3)` distinct usable u. Indeed `β=−(4u/√p)(1−{p/(4u)})`
 
 by `f(u)−√p=(u−√p/2)²/u`. The f labels for each list are distinct already in the unsigned graph: the bottom rows of `A^u B^N` are projectively distinct mod p (undo the fixed B power), and likewise on reflection. If needed, take disjoint sublists of the two populations with a constant fraction remaining in each, since each is injective. The arms all cost `√p+O(p^(1/6))` **letters**, only one switch. The two lists can be lifted separately from the required initial and terminal lifts of O.
 
-**Variant for shorter middle bounds.** If only `≫p^(1/4)` strong anchors are required, one can achieve `u+s=√p+O(1)`. Simply replace the displacement interval of u by `[p^(1/4),2p^(1/4)]` about `√p/2` on the same side. The f image now runs from `√p+2+o(1)` to `√p+8+o(1)` by the same identity, so still includes whole translated phase intervals. Its derivative is `≍p^(−1/4)`, giving the stated supply. The limiting lattices and retained comparisons are unchanged.
+**Variant with O(1) excess length at each end.** If only `≫p^(1/4)` strong anchors are required, one can achieve `u+s=√p+O(1)`. Simply replace the displacement interval of u by `[p^(1/4),2p^(1/4)]` about `√p/2` on the same side. The f image now runs from `√p+2+o(1)` to `√p+8+o(1)` by the same identity, so still includes whole translated phase intervals. Its derivative is `≍p^(−1/4)`, giving the stated supply. The limiting lattices and retained comparisons are unchanged. This variant is **not** used in (10). With FLOW alone an anchor exponent `δ=1/4` gives the worse middle estimate `O_η(p^(3/16+η))`: the end exponent `2δ−1/2` balances the middle exponent `(1−δ)/4` at `δ=1/3`, giving `1/6`.
 
 ## 8. Short middle — parameter and cover checks
 
@@ -234,67 +234,69 @@ On either side of half volume this takes `O(p^(1/6+67ε) log p)` steps by groupi
 
 ## 9. On almost every prime a length descent must replace **both ends**
 
-Here is a test of the new minimum, in the full undeleted graph, not in an adversarially chosen word supply. Use turn labels up to negation and centered inversion `x↦1/(4x) mod p` as in SWITCH §§1,5. The first and last turns of the two O tapes have labels represented by the respective positive exterior exponents. The tests below even allow a switch that **discards everything else**.
+Here is a test of the new minimum, in the full undeleted graph, not in an adversarially chosen word supply. Use turn labels up to negation and centered inversion `x↦1/(4x) mod p` as in SWITCH §§1,5. The first and last turns of the two O tapes have labels represented by the respective positive exterior exponents, including `s₀,v` on the normalized g tape by SWITCH §5 (reversal changes a prefix row line to its reflected line). The tests below even allow a switch that **discards everything else**.
 
-**Theorem (PROVED relative to §6, EISEN §6, SWITCH §§1–2 and the rational-function Weil bound over prime fields).** With `D=X^(−1/1000)`, all but `O(X D X^o(1))` primes `p≡1 (4)` in `(X,2X]` have the following property. Take **any** odd O return minimizing total letter length, either unrestricted or under even individual parity. None of its four exterior turn labels, on either tape, occurs
+**Theorem (PROVED relative to §6, EISEN §6, SWITCH §§1–2,5 and the rational-function Weil bound over prime fields).** With `𝔇=X^(−1/1000)`, all but `O(X 𝔇 X^o(1))` primes `p≡1 (4)` in `(X,2X]` have the following property. Take **any** odd O return minimizing total letter length, either unrestricted or under even individual parity. None of its four exterior turn labels, on either tape, occurs
 
 * as an exterior turn of **any** O winding-one pair at p (full Type II); or
 * as a gap turn in **any** private Type I switch at p, with even the other gap allowed nonprivate.
 
 In the second assertion only the two coordinates of the *retained* gap need be positive below `p/2`. In particular the minimum itself has winding at least three, even at almost all the primes *with* winding one elsewhere. The same label exclusions hold for any returns with total length `≤2√p+p^(1/5)` at the primes under consideration. This is not a no-go for retaining an interior turn, changing a label, using a long path or finding some solution at a prescribed prime. No assertion that a minimum for **winding** has this property.
 
+**Scale (not a finite exclusion).** The saving is only `X^(−1/1000)` with a further subpower loss. The whole-window exclusion below is asymptotic and gives no useful guarantee at computational scales. The Opus review reports that every tested prime near `10⁶` had a passing u in the window; a finite test of the minimum must use its actual labels.
+
 ### 9.1. A deterministic inverse exclusion
 
-Write `U=√X`, `δ=X^(−1/7)`. All the retained exterior exponents u satisfy
+Write `U₉=√X`, `δ₉=X^(−1/7)`. All the retained exterior exponents u satisfy
 
-    |u−√p/2| ≤ δ U,                                                   (12a)
+    |u−√p/2| ≤ δ₉ U₉,                                                   (12a)
 
 for sufficiently large X, by the length bound stipulated or (10) with sufficiently small η. Indeed the starting lengths `u,s` satisfy `4us>p`, `u+s≤√p+O(p^(1/5))` since the final lengths also sum to at least `√p`, so `|u−s|=O(p^(7/20))`. Use reversal at the other end.
 
-At **every** large p in question, if u satisfies (12a), its absolute centered inverse r is **impossible** as a Type II exterior exponent. Suppose otherwise. By EISEN (7),
+At **every** large p in question, if u satisfies (12a), its absolute centered inverse r̃ is **impossible** as a Type II exterior exponent. Suppose otherwise. By EISEN (7),
 
-    4ur=tp+σ,     p=4rs−e,    e=(a+b)/d,     a|r, b|s,
+    4ur̃=tp+σ,     p=4r̃s−e′,    e′=(a+b₉)/d,     a|r̃, b₉|s,
 
-with `σ=±1`, all other variables positive integers and `e≡3 mod 4`. Thus `r≥(1−o(1))tu`,
+with `σ=±1`, all other variables positive integers and `e′≡3 mod 4`. Thus `r̃≥(1−o(1))tu`,
 
-    4r(ts−u)=te−σ>0,     e≥(4r−1)/t ≥ (4−o(1))u.
+    4r̃(ts−u)=te′−σ>0,     e′≥(4r̃−1)/t ≥ (4−o(1))u.
 
-Since `e≤r+s`, `rs/p≤1/(4−1/r−1/s)≤1/3+o(1)`; hence `ts=(4ur−σ)s/p≤(4/3+o(1))u`. Consequently `a≥e−b≥(8/3−o(1))u`, `d=(a+b)/e=o(a)`. But `a|tb−σd`, forcing `σ=1,tb=d`. Now `te−1=a/b≤r`, impossible. These bounds use `s/p=O(1/r)` from the same product estimate. The sign discarded by the label has thus not been used as a positivity assumption.
+Since `e′≤r̃+s`, `r̃s/p≤1/(4−1/r̃−1/s)≤1/3+o(1)`; hence `ts=(4ur̃−σ)s/p≤(4/3+o(1))u`. Consequently `a≥e′−b₉≥(8/3−o(1))u`, `d=(a+b₉)/e′=o(a)`. But `a|tb₉−σd`, forcing `σ=1,tb₉=d`. Now `te′−1=a/b₉≤r̃`, impossible. These bounds use `s/p=O(1/r̃)` from the same product estimate. The sign discarded by the label has thus not been used as a positivity assumption.
 
-For u itself to be an exterior exponent requires `p=4us−e` with `e|a+b`, `a|u,b|s`. As above `s=√p/2+O(δ U)` by `1≤e≤u+s`. Thus there are `O(δ U²)` possible pairs `u,s`, since `u≍U` and `|s−u|≪δ U`. For each, the divisor bound gives `X^o(1)` choices of `a,b,e` and hence of p.
+For u itself to be an exterior exponent requires `p=4us−e′` with `e′|a+b₉`, `a|u,b₉|s`. As above `s=√p/2+O(δ₉ U₉)` by `1≤e′≤u+s`. Thus there are `O(δ₉ U₉²)` possible pairs `u,s`, since `u≍U₉` and `|s−u|≪δ₉ U₉`. For each, the divisor bound gives `X^o(1)` choices of `a,b₉,e′` and hence of p.
 
 ### 9.2. Opposite Type I cores
 
-If one coordinate of a private I gap is r, its other coordinate must be u: they multiply to `1/4` mod p, and for the private gap both lie strictly between 0 and `p/2`. In particular when the inversion sign is wrong a match is impossible. By interchanging the ends and the splittings, the Type I test can therefore always be written
+If one coordinate of a private I gap is r̃, its other coordinate must be u: they multiply to `1/4` mod p, and for the private gap both lie strictly between 0 and `p/2`. In particular when the inversion sign is wrong a match is impossible. By interchanging the ends and the splittings, the Type I test can therefore always be written
 
-    u=k a,      v=m b,      4u m b=pe+1,       a+b=ce                (13)
+    u=k a,      v=m b₉,      4u m b₉=pe₉+1,       a+b₉=ce₉                (13)
 
-in positive integers (SWITCH §2, equivalently WINDSEMI §2 (3)). In detail, for two gaps `(u,v),(r₁,s₁)` we have `uv=r₁s₁`, `e|u+r₁,v+s₁` and e coprime to `uv`. Take `k=(u,r₁)`; the switch of both coordinates is harmless. Below we drop *all* bounds on v and the other gap. The point of the count is that at a balanced first coordinate even `v≈e√p/2` is allowed, and e can be large. Simple counting of coordinates no longer works.
+in positive integers (SWITCH §2, equivalently WINDSEMI §2 (3)). In detail, for two gaps `(u,v),(r₁,s₁)` we have `uv=r₁s₁`, `e₉|u+r₁,v+s₁` and e₉ coprime to `uv`. Take `k=(u,r₁)`; the switch of both coordinates is harmless. Below we drop *all* bounds on v and the other gap, which can only enlarge the counted set. The point of the count is that at a balanced first coordinate even `v≈e₉√p/2` is allowed, and e₉ can be large. Simple counting of coordinates no longer works.
 
 Use the necessary conditions
 
-    m/e=(u/b)(1+O(δ)),      e|4k a² m+1,      (e,4ka)=1,              (14)
+    m/e₉=(u/b₉)(1+O(δ₉)),      e₉|4k a² m+1,      (e₉,4ka)=1,              (14)
 
-from (12a)–(13). We count p by its parameters. The ranges used below are polynomial in X: for example `e|4k a²m+1` and `a+b=ce` are supplemented by the ranges in each individual case. For any u, `k,a` have `X^o(1)` possibilities.
+from (12a)–(13). We count p by its parameters. All ranges are polynomial in X. At `b₉≤U₉ 𝔇`, `e₉≤a+b₉` and the first estimate in (14) bound e₉ and m. At `b₉≥a/𝔇`, `mc≍u` bounds m,c, then `e₉|4k a²m+1` bounds e₉ and `b₉=ce₉−a` bounds b₉. In the middle range `e₉c≪U₉/𝔇` and `m≪e₉/𝔇` suffice. For any u, `k,a` have `X^o(1)` possibilities.
 
-* If `b≤U D`, choose b then `e|a+b`. At each choice m is in one class modulo e in an interval of length `O(δ U e/b)`. Summing the cost `O(1+δ U/b)` gives `≪X D X^o(1)` over all u. If `b≥a/D`, then `mc=u(1+O(D))`. Choose that product, split it, and take `e|4ka²m+1`; this recovers b. Same bound.
-* Otherwise `U D<b<a/D`, so `k≪D^(−2), ec≪U/D, m≪e/D`. At `e≤X^(.1)` pick e, then m in that range and `b≡−a mod e` within `O(δ U e/m)` of `u e/m`. Summing `O(1+δ U/m)` over e,m costs `O(X^(.2)/D + δ U X^(.1) log X)` per u and splitting, again sufficient.
+* If `b₉≤U₉ 𝔇`, choose b₉ then `e₉|a+b₉`. At each choice m is in one class modulo e₉ in an interval of length `O(δ₉ U₉ e₉/b₉)`. Summing the cost `O(1+δ₉ U₉/b₉)` gives `≪X 𝔇 X^o(1)` over all u. If `b₉≥a/𝔇`, then `mc=u(1+O(𝔇))`. Choose that product, split it, and take `e₉|4ka²m+1`; this recovers b₉. Same bound.
+* Otherwise `U₉ 𝔇<b₉<a/𝔇`, so `k≪𝔇^(−2), e₉c≪U₉/𝔇, m≪e₉/𝔇`. At `e₉≤X^(.1)` pick e₉, then m in that range and `b₉≡−a mod e₉` within `O(δ₉ U₉ e₉/m)` of `u e₉/m`. Summing `O(1+δ₉ U₉/m)` over e₉,m costs `O(X^(.2)/𝔇 + δ₉ U₉ X^(.1) log X)` per u and splitting, again sufficient.
 
-For the remaining range `e>X^(.1)` first choose `k,e,c`. There are `O(U D^(−3) log X)` such triples. Let `e₂` be the full product of prime powers of exponent ≥2 in e. Triples with `e₂>X^(.04)` number `O(U D^(−3) X^(−.02) log X)`: sum `1/e` over multiples of squarefull numbers above that cutoff, using `O(√H)` squarefull numbers up to H (write as a square times a cube). They cost at most `O(U/D)` choices of `a,m` each by (14).
+For the remaining range `e₉>X^(.1)` first choose `k,e₉,c`. There are `O(U₉ 𝔇^(−3) log X)` such triples. Let `e₂` be the full product of prime powers of exponent ≥2 in e₉. Triples with `e₂>X^(.04)` number `O(U₉ 𝔇^(−3) X^(−.02) log X)`: sum `1/e₉` over multiples of squarefull numbers above that cutoff, using `O(√H)` squarefull numbers up to H (write as a square times a cube). They cost at most `O(U₉/𝔇)` choices of `a,m` each by (14).
 
-For each surviving triple a varies in an interval inside `[1,O(U)]` with `b=ec−a>U D`. Put `ρ=X^(−.02)`. Cover by `O(1/ρ)` intervals of length at most `ρ U`, still with this b bound. Each gives a box for `a,m`: m is within `O(δ e/D)` of
+For each surviving triple a varies in an interval inside `[1,O(U₉)]` with `b₉=e₉c−a>U₉ 𝔇`. Put `ρ=X^(−.02)`. Cover by `O(1/ρ)` intervals of length at most `ρ U₉`, still with this b₉ bound. Each gives a box for `a,m`: m is within `O(δ₉ e₉/𝔇)` of
 
-    k a e/(ec−a),       whose derivative is   k e²c/(ec−a)² ≪ D^(−5) e/U.
+    k a e₉/(e₉c−a),       whose derivative is   k e₉²c/(e₉c−a)² ≪ 𝔇^(−5) e₉/U₉.
 
-Thus m has range length `O(ρ D^(−5) e)=O(X^(−.015) e)`. In each box count the graph `m≡−(4k)⁻¹ a^(−2) mod e`. For intervals with M,N integer points the bound is
+Thus m has range length `O(ρ 𝔇^(−5) e₉)=O(X^(−.015) e₉)`. In each box count the graph `m≡−(4k)⁻¹ a^(−2) mod e₉`. For intervals with M,N integer points the bound is
 
-    MN/e + O((1+M/e)(1+N/e) X^o(1) √(e e₂)).                         (15)
+    MN/e₉ + O((1+M/e₉)(1+N/e₉) X^o(1) √(e₉ e₂)).                         (15)
 
-Indeed split intervals into pieces of at most e terms. On such pieces use Fourier completion with normalized coefficient bounds `O(1/(1+|j|))` at centered frequencies. The zero pair costs at most `MN/e` before splitting or the corresponding area for each piece. At a nonzero pair `j,l` the complete sum on units with phase `j x + l λ/x²` (`λ` a unit) is bounded by `X^o(1) √(e e₂) gcd(j,l,e/e₂)^(1/2)` by CRT, the trivial bound on `e₂` and the Weil bound at every other prime where the phase is nonconstant. All primes are odd, and a nonconstant phase has a pole of order one or two, so is not exceptional. Sum the gcd factor by its divisors: for frequencies divisible by a specified divisor d, at least one frequency nonzero, the two weights sum to `O(log²(2e)/d)`. This gives (15).
+Indeed split intervals into pieces of at most e₉ terms. On such pieces use Fourier completion with normalized coefficient bounds `O(1/(1+|j|))` at centered frequencies. The zero pair costs at most `MN/e₉` before splitting or the corresponding area for each piece. At a nonzero pair `j,l` the complete sum on units with phase `j x + l λ/x²` (`λ` a unit) is bounded by `X^o(1) √(e₉ e₂) gcd(j,l,e₉/e₂)^(1/2)` by CRT, the trivial bound on `e₂` and the Weil bound at every other prime where the phase is nonconstant. All primes are odd, and a nonconstant phase has a pole of order one or two, so is not exceptional. Sum the gcd factor by its divisors: for frequencies divisible by a specified divisor d, at least one frequency nonzero, the two weights sum to `O(log²(2e₉)/d)`. This gives (15).
 
-The main term per triple summed across boxes is `≪U X^(−.015)`; the error is
+The main term per triple summed across boxes is `≪U₉ X^(−.015)`; the error is
 
-    ≪ X^(.02+o(1)) (e+U) √(e₂/e) ≪ U X^(−.009+o(1)).
+    ≪ X^(.02+o(1)) (e₉+U₉) √(e₂/e₉) ≪ U₉ X^(−.009+o(1)).
 
 Multiplication by the triple count suffices. This proves the claimed exception bound after the Type II exclusions. ∎
 
