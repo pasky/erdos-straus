@@ -317,3 +317,17 @@ Apply (19) to the indicator of failure of (17), and on the good portion to `(X�
 Finally for K=1 put `V=L^(1/300)`. Choose an integer `d≡1 mod 6` in `[.9V,V]` and take the primes `c≡3 mod 4` in `[V/3,V/2]`, omitting any dividing d. Their number J₀ is `≫V/λ` by fixed-AP PNT and their product is `H^o(1)`. For prime inputs `p≡1 (4)`, `p≥H^.9`, having no negative `u=d²c` requires `p` square modulo each such c by reciprocity. CRT bounds this exceptional count by `H·2^(−J₀)+H^o(1)`. The two choices of T in §6 are admissible since `3∤u`, and (14) gives the assertions about location. ∎
 
 **What is missing at a prescribed prime (Assessment).** The b's serve only the mixed-source requirement; (15) itself uses just one divisor W and need not bound it by `√p/4`. Indeed for any admissible T,u below p, using `4uT` in place of `4u²T` when not imposing `u|F`, ordinary ES failure would require a nonprincipal ψ modulo `4uT` with `Σ_{l|N}(1−Re ψ(l))≤4 log φ(4uT)` over **all distinct prime divisors** of N, by the same Fourier calculation. Increasing the supply of source factorizations does not preclude this: a single `pT+u` could even be prime. A pointwise test beyond the proof is to reserve one *large* divisor `d|N` and use divisors of `N/d` only for the residual class `−N/d mod M` (`d` here independent of the square in (16)), with product bound `√p/(4d)` if retaining activation. At fixed T,u the available products need not cover that class, and the proof's conditioning on their exact set is a count over other inputs, not a way to control the missing large factor here. Neither the two-sided conclusion nor the step-K theorem entails ES at all large primes.
+
+## 9. Largest-denominator spectrum (R2 corollary; PROVED relative to §§6–8, same inputs)
+
+Fix `0<a≤b<∞`. Among primes `p≡1 (4)` in any H consecutive positive integers, except for `O_{a,b}(H/L^1.01)` of them, **simultaneously for every `τ∈[a,b]`**, on each side of τ there are `≫ L^.04` distinct values `4z/p²` with
+
+    |4z/p²−τ| ≍_{a,b} L^(−.01),      L=log H,
+
+where z is the **largest denominator** of a Type II solution. Both complementary factors in (16) may still be proper, with the signed short-packet orientation available.
+
+Indeed repeat the final CRT choice in §8 with `V=(L^.01/(b+2))^(1/3)` and d **prime** `1 mod 6` in `[.9V,V]` by fixed-AP PNT. This gives one negative `u=d²c≍_b L^.01`, `u≤L^.01/(2(b+2))`. Each of `[τu−13,τu−1]` and `[τu+1,τu+13]` lies in `[1,L^.01]` for large H and contains three consecutive multiples of four. Each of the two large odd primes c,d rules out at most one, so select an admissible T on each side. All these T are covered at once by §6. The chosen products `W>1` in §7.1 exceed `L^10>u`, so `z=pTW F` beats both other denominators in (15) (also `pT>u`). At fixed T,u the W's give distinct values
+
+    4z/p²=(m+1)/p=T/u+(W+u)/(pu)=T/u+o(1/u)
+
+by (14) and `p≥H^.9`. This preserves both sides and the claimed distances, without taking any union over τ. ∎
