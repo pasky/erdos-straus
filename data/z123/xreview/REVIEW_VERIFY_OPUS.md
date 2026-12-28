@@ -1,6 +1,6 @@
 # Hostile cross-model review: z123 VERIFY (Opus 5.5 reviewer of Astra work)
 
-Reviewed: `notes/z123/VERIFY.md` and `scripts/z123_verify.py` at `735e21a4a` (diff `d9d8e4c6e..735e21a4a`, these two files only).
+Reviewed: `notes/z123/VERIFY.md` and `scripts/z123_verify.py` at `735e21a4a` (diff `d9d8e4c6e..735e21a4a`, these two files only), then the superseding pin `20a4866e6` (diff `735e21a4a..20a4866e6`; see Supplement). **Final verdict on `20a4866e6`: ACCEPT-WITH-FIXES (F1–F7).**
 Reviewer: Claude Opus (side agent z123-rverify). Internal review; not externally refereed.
 
 ## Verdict
@@ -105,6 +105,44 @@ Falsifier screens:
 
 Triage **BARRIER-SCOPED**. The equivalence is a no-go for one method class (half loans on shortest Fricke paths) and adds
 nothing about ES itself. It belongs as a merge into the existing THREE §12/LOAN line, not a new FRONTIER §3 entry.
+
+## Supplement: author pin `20a4866e6` (diff `735e21a4a..20a4866e6`)
+
+**The final verdict on `20a4866e6` is ACCEPT-WITH-FIXES.** It consists of F1–F6 above, none of which the new pin
+addresses, plus F7 below. The verdict on `735e21a4a` stands as given above. The diff adds one §4 paragraph group ("Length
+control", the `ii_control` control and the per-cell minima) and the script functions `ii_control`, `cp` and `min_loan`.
+
+**Proof check (by hand).**
+* *Lower bound.* For a loan with C≠∅, the borrowed stretch contains every negative letter of the reduced `H J⁻¹ C`, and by
+  (4) there are exactly Σ max(0,y_t−x_t) of them. Attainability is §2. ✓
+* *Exceptional case I=W=∅.* L is a common suffix of J and H′, so |B₀_t| ≥ y_t. By sufficiency some orientation of the
+  extracted C′ leaves a positive gap sum. Since x_t≥1 on both tapes, Σ max(0,y_t−x_t) ≤ Σ_{y_t>0}(y_t−1) < Σ y_t. ✓
+* *Star loans.* Second-half loans have equal lengths by star. This is not stated, but it is trivial.
+* *`ii_control`.* The bounds follow from 4uma=p+e and 1≤e≤a+b≤min(a+u, uma+1). The a-range a(4um−1)≤p+u is correct, and
+  enumerating (u=kb, m, a, k|u, gcd(m,k)=1, exact d) is a bijection onto (oriented tuple, coprime split). ✓
+* *The r=1 assertion.* It is a sound cross-check: symmetric II₁ returns ↔ r=1 shortest halves, through THREE §8's unique midpoint.
+* *The 3361 witness.* At (163,148,155), C=(29,10,841),(29,290,1) is the tuple (D₀,a,b,d)=(29,29,1,10), and
+  4·29·29−3=3361. By hand x=(69,319), y=(72,331), so the gaps are 3+12=15. ✓
+
+**Replay (bounded; one process; ≤320 MB; each ≤15 s).**
+* The new author script reproduces every stated minimum at 13, 37, 97, 181, 193, 409, 577, 3361 and 5569, and all its
+  asserts pass. It reports 4, 8, 12, 16, 8, 20, 24, 8 and 50 oriented Type II pairs, matching EISEN §6 and the reviewer's
+  enumeration at those primes.
+* The reviewer's engine with **direct free reduction** (not via (4); `minl.py`, a few lines on top of `indep.py`) gives
+  identical minima at every negative cell of 13–3361, both signs of z. In particular, at 3361: 15, 22, 4 at (67,18,55), 1 at all other
+  tied cells, and none at the unique ones. At 577: 2 and 3. At 409 the r=3 cells give 1–3, plus an r=1 tied cell (7,±2,59) with minimum 2.
+* 5569 (1, 1, 21, …) was replayed with the author's engine only.
+
+**F7 (new; §4, "With positive z" parenthetical) — factual error.** Negative z does **not** exchange U and K. With the
+reviewer's engine, the shortest pairs at (U,−z,K) are exactly the tape-swapped shortest pairs at (U,z,K), with U and K unchanged.
+I checked every cell at 37, 181 and 409. At 3361 the minima are 15 at (163,−148,155) and 22 at (155,−148,163), not
+exchanged. Replace the parenthetical with "(the cell (U,−z,K) has the tape-exchanged pairs of (U,z,K), hence the same counts and minima)".
+
+**Minor (§4, length control).** Label the new minima as exact finite computations: two engines at p≤3361, one at 5569 (cf. F4).
+The other claims hold as stated: "no one-edge conclusion at all tied cells, nor monotonicity in r_M" (e.g. 181 has minimum
+1 at r=9; 3361 has 15 at r=5), and "two r=5 cells" at 5569 counts positive z only.
+
+Triage and STATUS delta are unchanged: BARRIER-SCOPED (merge line) and none.
 
 ## Appendix: replay scripts (reviewer's, not committed separately)
 
@@ -358,5 +396,29 @@ print('HH*: O->',gridwalk(O,Hf+Hg[::-1],Hg+Hf[::-1]))
 # x on J's grid at (26,35) and on C's grid at (26,35); y on H grid (439,7) -- covered by gridwalk prefix feasibility; check explicitly
 print('x on J prefix:', gw(O,(25,1),(34,1))==x, ' 4/p identity:', __import__('fractions').Fraction(4,p)==__import__('fractions').Fraction(1,850)+__import__('fractions').Fraction(1,p*25)+__import__('fractions').Fraction(1,p*170))
 print('II_1 at 3361:', [t for *_,t in typeII(p) if t[0]==1])
+```
+</details>
+
+<details><summary>minl.py (supplement)</summary>
+
+```python
+import sys; sys.path.insert(0,'.')
+from indep import shortest, typeII, word_from_runs, lcp, lcs, reduce_signed, signed
+for p in map(int, sys.argv[1:]):
+    O, adj, out = shortest(p)
+    Cs = {(word_from_runs(f), word_from_runs(g)) for f, g, _ in typeII(p)}
+    res = []
+    for M, (r, ps) in sorted(out.items()):
+        if M[1] <= 0: continue
+        best = None
+        for J in ps:
+            for H in ps:
+                if H == J: continue
+                for C in Cs:
+                    # direct count of negative letters after free reduction (not via (4))
+                    n = sum(sum(1 for x in reduce_signed(signed(H[t]) + signed(J[t], -1) + signed(C[t])) if x[1] < 0) for t in (0, 1))
+                    if n and (best is None or n < best): best = n
+        res.append(((-M[0], M[1], -M[3]), r, len(ps), best))
+    print(p, len(Cs), res)
 ```
 </details>
