@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Simultaneously splicing the layouts below, even with all their divisor-indexed U arms, gives **any** based return iff one layout alone has `k | p+4`. Redistributing at a cut breaks this restriction. There is an exact two-square-divisor test for the original two arms, with a balance and factor-count obstruction to missing a Type II window on the U arm. Joint failures with an elementary Type I exit force the factor profiles in §5.
+Result: The simultaneous union below, even with all its divisor-indexed U arms, contains a nonempty based return iff one layout alone has `k | p+4`. A tilted fold at a cut (literal or redistributed) can break this restriction. There is an exact two-square-divisor test for the original two outward arms, with a balance and factor-count obstruction to missing a Type II window on the U arm. Failures with the classical Type I exit force the factor profiles in §5.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §§1–2, [SWITCH](../z121/SWITCH.md) §2, [THREE](../z122/THREE.md) §8 and [ORBIT](../z123/ORBIT.md) §§1–2. The relative-matrix convention and original layout `d=2` are [TRANSPORT](../z123/TRANSPORT.md) §§4–7. The proposed `d`-family came from the director. No external priority claim.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §§1–2, [THREE](../z122/THREE.md) §8 and [ORBIT](../z123/ORBIT.md) §§1–2. The relative-matrix convention and original layout `d=2` are [TRANSPORT](../z123/TRANSPORT.md) §§4–7. The proposed `d`-family came from the director. No external priority claim.
 
-Scope: Directed union of specified arms and their reversals, **not** unrestricted paths into their tails, the full shortest-path graph, or all signed targets. Redistribution in §§3–4 is a new path, not a splice inside that union. No claim on the least odd winding, symmetric minimum or a prescribed midpoint minimum. No ES or eventual ES claim.
+Scope: Directed union of specified arms and their reversals, **not** unrestricted paths into their tails, the full shortest-path graph, or all signed targets. The tilt in §§3–4 allows a new path, not just a splice inside that union. No claim on the least odd winding, symmetric minimum or a prescribed midpoint minimum. No ES or eventual ES claim.
 
-Review: none
+Review: Cross-model Opus 5.5, both on `7f1ff478d`, both **ACCEPT-WITH-FIXES**; required fixes applied here. [REVIEW_SPLIT_OPUS](../../data/z124/xreview/REVIEW_SPLIT_OPUS.md) `a27f25a00` §§0–2 line by line, §4 fixes 1–5 (union scope and cap/residue steps). Independent arm products and formal-cut replay at primes `1 mod 8` below 20000, also formal cuts at primes `1 mod 840` below 150000; no general intermediate-cell replay. [REVIEW_SPLIT_OPUSB](../../data/z124/xreview/REVIEW_SPLIT_OPUSB.md) `3a5e7942d` §§3–5 by hand, fixes 1–9 (tilt, controls, prime and cut hypotheses, window scope and attribution). Independent exact prefix/overlap checks on U and V in both tape orders below 6000 plus the controls, (6)–(7) below 10⁶, profiles at primes `1 mod 840` below 3·10⁷; no general itinerary check beyond overlap. No upstream or priority re-audit.
 
 Triage: BARRIER-SCOPED
 
@@ -16,10 +16,10 @@ STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | A directed one-turn output needs the negative character by EISEN (5); no inference from ties alone. The extra Type I exit uses an actual divisor, impossible at odd squares by `FRONTIER.md` §3 B5. |
+| F1 odd squares | A directed one-turn output needs the negative character by EISEN (5); no inference from ties alone. The arithmetic U test (5) alone can pass spuriously at odd squares sharing factors with k (OPUSB §2). The extra Type I exit uses an actual divisor, impossible at odd squares by `FRONTIER.md` §3 B5. |
 | F2 numerator eight | The two width-two shears give four, not an extra even multiplier. No inference at 241 for eight; 131 outside the input class. |
-| F3 composites | The actual prime graph, relative states and private/common side rules use prime degree. No such conclusion at 4545. |
-| F4 restricted | The unmodified criterion gives only `II₁`; redistribution gives full Type II outputs, not necessarily `II₁` or ★, including the example at 3361. No supply inferred from censuses. |
+| F3 composites | The actual graph uses prime degree. Test (5) is asserted only at primes: the gcd step needs `p∤i` there, and `p,k` are coprime for the window-unit arguments. No such conclusion at 4545. |
+| F4 restricted | Any return in the unmodified union, even an asymmetric one, implies (3), which already gives `II₁`. Thus the union misses at every `II₁` zero. Tilted folds can give Type II outside `II₁` and ★, as at 3361. No supply inferred from censuses. |
 
 Screening: p stays fixed. The congruence in (5) below is still tied to the solution. Neither a large number of cuts nor the subgroup generated by the available factors is being substituted for a divisor. The factor restrictions are necessary, not an argument that their simultaneous occurrence is impossible.
 
@@ -30,7 +30,7 @@ Fix a prime `p≡1 (8)`, `P=(p−1)/4`. Use **any** set of layouts
     d | P,    d≡2 (4),    k=d+1,    h=(k+1)/4,    T=P/d>h,
     Y=T−h,    X=P+h,      x=kT.
 
-In particular at large `p≡1 (840)` one may use all eight `d=2,6,10,14,30,42,70,210`, and one need not stop there. We have
+In particular at `p≡1 (840)`, `p≥45361`, one may use all eight `d=2,6,10,14,30,42,70,210`, and one need not stop there. We have
 
     p=k²+4dY,   4X=p+k,   kT=X+Y,   kx=hp+Y,   X=dY+hk.               (1)
 
@@ -66,17 +66,17 @@ These are EISEN (7). Read the right arm backwards from the end, using tape excha
 
 If it supplies **all** g B's and `C≤C₀`, then `E=k`. Indeed for `C=C₀−i` we have `E=k−4ai` and `0<b=Et−C≤(E D−ip)/k`. But `kD<p` by (1). Likewise if the piece contains B's on both tapes, `E=k` immediately, since it fixes both initial A exponents.
 
-**B's on both tapes of one piece.** This must be a `U_s`, with `E=k` and, in its orientation, `C=u, a=s`. If the other piece supplies no B then (4) gives `b≤Y, Z≤d`, impossible by `bZ=X>dY`. If the other piece supplies a B from V, one of `b,Z` is 1. But `b≡−u≡Y, Z≡−s≡−1 mod k`, forcing `Y≡1 mod k`, equivalent to (3) by (1).
+**B's on both tapes of one piece.** This must be a `U_s`, with `E=k` and, in its orientation, `C=u, a=s`. If the other piece supplies no B then (4) gives `b≤Y, Z≤d`, impossible by `bZ=X>dY`. If the other piece supplies a B from V, one of `b,Z` is 1. But `b≡−u≡Y, Z≡−s≡−1 mod k`. As k is odd and at least 3, `Z=1` is impossible. So `b=1`, forcing `Y≡1 mod k`, equivalent to (3) by (1).
 
-If the other piece supplies B's on both tapes from another U arm, both layouts have `k=E`. If it supplies just one B street from another U arm, the street **can be shared**. For this last case take that street to be f (otherwise exchange the tapes). We show that the two layouts have equal k or (3) already holds, allowing the exchange also on the first piece. Write `a,C` for the first two A exponents as in (4), `C a=X`; denote by `D₁` the excess in the first f B capacity `(a+D₁)/k` (`d` or `Y`). On the other piece the f B capacity is `(Z₀+D₂)/k₂`, `b Z₀=X₂`, `D₂∈{d₂,Y₂}`. Then `Z≤Z₀`, so `k₂=k+4b i`, `i=Z₀−Z≥0`. From `v₀=(a+Z)/k` we obtain
+If the other piece supplies B's on both tapes from another U arm, both layouts have `k=E`. If it supplies just one B street from another U arm, the street **can be shared**. For this last case take that street to be f (otherwise exchange the tapes). We show that the two layouts have equal k or (3) already holds, allowing the exchange also on the first piece. Write `a,C` for the first two A exponents as in (4), `C a=X`; denote by `D₁` the excess in the first f B capacity `(a+D₁)/k` (`d` or `Y`). On the other piece the f B capacity is `(Z₀+D₂)/k₂`, `b Z₀=X₂`, `D₂∈{d₂,Y₂}`. The left g piece ends in B, so the B-free g piece on the right must supply all of `A^Z` within its initial run of capacity `Z₀`. Thus `Z≤Z₀`, so `k₂=k+4b i`, `i=Z₀−Z≥0`. From `v₀=(a+Z)/k` we obtain
 
     (Z−D₁)/k ≤ (Z₀+D₂)/k₂,     i p ≤ k₂ D₁ + k D₂.
 
-For `i≥1` we have `b≤(k₂−k)/4<k₂/4`. Since b is an initial exponent of that second arm, either `b≡1 mod k₂` so `b=1` and we already have (3), or `D₂=d₂`. Also `b≡−C mod k` and `b≤(C+D₃)−C=D₃` by the first g B capacity, where `{D₁,D₃}={d,Y}` as a multiset. If `C=s≡1 mod k`, then `b≡−1 mod k` and `b≤d`, so `b=d`, impossible since `b|X` and `X≡h mod d`, `0<h<d`. Otherwise `D₁=d`. But now `b≡−Y₂ mod k₂` implies `Y₂≥k₂−b>3k₂/4`, so `p=k₂²+4d₂Y₂>2k₂²>k₂d+kd₂`, a contradiction.
+For `i≥1` we have `b≤(k₂−k)/4<k₂/4`. Since b is an initial exponent of that second arm, either `b≡1 mod k₂` so `b=1`, or `D₂=d₂`. In the first case `1=b≡−C mod k` gives `Y≡1` and hence (3) if `C=u`, and a contradiction if `C=s`. In the second case `b≡−C mod k` and `b≤(C+D₃)−C=D₃` by the first g B capacity, where `{D₁,D₃}={d,Y}` as a multiset. If `C=s≡1 mod k`, then `b≡−1 mod k` and `b≤d`, so `b=d`, impossible since `b|X` and `X≡h mod d`, `0<h<d`. Otherwise `D₁=d`. But now `b≡−Y₂ mod k₂` implies `Y₂≥k₂−b>3k₂/4`, so `p=k₂²+4d₂Y₂>2k₂²>k₂d+kd₂`, a contradiction.
 
-When `i=0`, or both pieces contain B on both tapes, the two layouts have `k₂=k`. Some exponent from `{1,−Y}` modulo k must be opposite an exponent from that same set. Since k is odd and `Y` is a unit modulo k by primality and (1), this forces `Y≡1 mod k`.
+When `i=0`, or both pieces contain B on both tapes, the two layouts have `k₂=k`. By (4), `(b,Z)≡(−C,−a) mod k`, where both `(C,a)` and `(b,Z)` are permutations of `(−Y,1)` modulo k. Since k is odd and `Y` is a unit modulo k by primality and (1), neither `1≡−1` nor `2Y≡0` is possible. Thus `Y≡1 mod k`.
 
-**One B tape on each piece.** They must contribute on opposite tapes. With two U arms apply the cap calculation twice, forcing the same k, and use the same opposite-residue argument. With U on the left supplying g B and V on the right supplying f B, `b=1` and `q≤k₂<√p`. The cap argument gives `E=k<√p` if `C≤C₀`, contradicting (4). The only other possibility is that the **final A of V** adds one: `C=C₀+1, q=k₂`. Then `E=k+4a`, hence `p=kq+4a(q−1)`. Since `q−1=d₂ | P`, this gives `k≡1 mod q−1`, so `q≤k`. For `a=s≡1 mod k` we have `a≤(q+1)/4<k` so `a=1`, giving (3) at q. For `a=u`, put `v=(C₀+d)/k`. Then `1=b=Et−C=d−(v−t)k+q`, so `q≡2 mod k`, impossible for `3≤q≤k`.
+**One B tape on each piece.** They must contribute on opposite tapes. With two U arms the right piece cannot extend past its f B's into the initial `A^C`, so `C≤C₀`; similarly `Z≤Z₀`. Apply the cap calculation twice, forcing the same k, and use the same opposite-residue argument. With U on the left supplying g B and V on the right supplying f B, `b=1` and `q≤k₂<√p`. The cap argument gives `E=k<√p` if `C≤C₀`, contradicting (4). The only other possibility is that the **final A of V** adds one: `C=C₀+1, q=k₂`. Then `E=k+4a`, hence `p=kq+4a(q−1)`. Since `q−1=d₂ | P`, this gives `k≡1 mod q−1`, so `q≤k`. For `a=s≡1 mod k` we have `a≤(q+1)/4<k` so `a=1`, giving (3) at q. For `a=u`, put `v=(C₀+d)/k`. Then `1=b=Et−C=d−(v−t)k+q`, so `q≡2 mod k`, impossible for `3≤q≤k`.
 
 Finally two V pieces have `a=b=1`, `q≤k` at the first piece, `C=(pt+1)/q≤x+1`. If `t<h`, then `q≤k−4` and `p(h−t)+k≤q(Y+k)` by (1), impossible since `p=k²+4dY>q(Y+k)`. Hence `q=k` and (3) follows.
 
@@ -84,9 +84,9 @@ Finally two V pieces have `a=b=1`, `q≤k` at the first piece, `C=(pt+1)/q≤x+1
 
 Thus many distinct layouts need not give any crossover. For instance at `p=3361` the entire `p+4=5·673` has no factor `3 mod 4` (673 prime by trial division through 25), despite Type II. This obstruction also concerns meeting **before** the last turn, not just at the displayed endpoint.
 
-## 3. Breaking the restriction by a change of scale
+## 3. Breaking the restriction by a tilted fold
 
-Now use only U and V of (2) for each d. Allow a new operation at *any* cut: the positive redistributed fold of ORBIT (2)–(4). The two normalized words are conjugated by opposite rational diagonal scales after folding; this can change the projected slits. Here is the full test for an **actual** cut giving degree one:
+Now use only the outward arms `U=U₁` and V from O in (2), in either tape order, **not** `U_s` for `s>1` or the reversed arms. Allow the positive tilted fold of ORBIT (2)–(4), literal (scale 1) or redistributed (opposite rational diagonal scalings of the normalized words after folding). The tilt itself can change the projected slits even at scale 1. On these two arms the full test for existence of an **actual** cut giving degree one is:
 
     some 0<z≤Y,   z≡Y mod k,      z | X²    (U)   or   z | h²    (V).     (5)
 
@@ -96,17 +96,17 @@ Every such z works. The U and V tests use the **same arithmetic progression**, b
 
     z=(4i−p)j−i>0,     z | gcd(i,j)².
 
-One may exchange tapes. In this formula `gcd(i,j)=gcd(i,z)` for `0<i<p` by primality, so the divisor test is equivalently `z|i²`; also `gcd(j,z)=gcd(i,j)` so equivalently `z|j²`.
+One may exchange tapes. In this formula `gcd(i,z)=gcd(i,pj)=gcd(i,j)` since `0<i≤x<p` and p is prime, so the divisor test is equivalently `z|i²`; also `gcd(j,z)=gcd(i,j)` so equivalently `z|j²`.
 
-On U, before the f B, use this test after exchange with `i≤X,j≤T`. Since `(k−4)T<X−1` and `z=(4j−1)i−pj` increases with i, positivity requires `i=X` (for k=3 use `4(X−1)−p<0` directly). Thus `z=kj−X≤Y`. Conversely `j=(X+z)/k` works. On V before its final g A use `i≤x,j≤h`. At `i=x` we have `z=Y−(h−j)(4x−p)` with `4x−p=4T−1>Y`. So `j=h` and `i=(hp+z)/k≤x`, with `z≡−hp≡Y mod k`. For either arm, a B with the other tape empty cannot be an actual cut by the portal rule of [SWITCH](../z121/SWITCH.md) §2.
+On U, before the f B, use this test after exchange with `i≤X,j≤T`. Since `(k−4)T<X−1` and `z=(4j−1)i−pj` increases with i, positivity requires `i=X` (for k=3 use `4(X−1)−p<0` directly). Thus `z=kj−X≤Y`. Conversely `j=(X+z)/k` works. On V before its final g A use `i≤x,j≤h`. At `i=x` we have `z=Y−(h−j)(4x−p)` with `4x−p=4T−1>Y`. So `j=h` and `i=(hp+z)/k≤x`, with `z≡−hp≡Y mod k`. At a two-run cut `(u,j)` opposite the empty tape, `λ=−u/(pj)` or its reciprocal according to tape order, so the fold already fails. This includes `u=1` and the f B of U with g empty.
 
 These sufficient cuts are physical. In the original orientation their matrices are `[−k,−2;−2z,−L]` and `[−L,−2;−2z,−k]` respectively, `L=(p+4z)/k>2z` by (1). In the first the images of `−1,0` straddle zero, and in the second the images of `0,∞` straddle one. In either case the quadrangles overlap (the latter geodesic crosses the vertical side at 1). Join through the indicated cut by the same tree argument as in §1.
 
 For completeness the remaining U cuts are `F=(X,1), G=(1,j)` with `0≤j≤T`. Here `λ=(X−jk)/d` must be a positive **integer** z since `g_B=1`, and `z|X²`. Thus `z≡−X≡Y mod k`, and `z≤X/d=Y+hk/d<Y+k`. This gives nothing further. At V cuts including the final g A, `M=[−L,2d;2w,−k]` would require `w=hp−ki>0` and `L=(p+4dw)/k`. If λ passes then `w/d` is a positive integer since `g_B=1`. Thus `2w≥2d>k`, `L>2d`, and the images of all four vertices of the standard quadrangle lie strictly to the left of `−1`: in particular `L−2d−2w+k=(p+(2d−k)(2w−k))/k>0`. Its image is contained in that half-plane, so the cut is not actual. This proves (5).
 
-**Control.** At `3361`, `d=2, k=3, X=841, Y=419`, the choice `z=29` gives `j=290`. From that actual U cut, (4) gives `(841,10,29;1,290,29)`, rediscovering the asymmetric payment in [HALF](../z123/HALF.md) §6. The tilt is `λ=29` in the original orientation and scale 1 suffices. At `4201` use `d=10,k=11,h=3,Y=102`; V works with `z=3`, `i=1146`, whereas `4205=5·29²` precludes every unmodified splice. For a cut that **requires** redistribution take `12601`, `d=70,k=71,h=18,Y=27`; at the V cut `i=3195,j=18` the tilt is `λ=27`, `g_A=9,g_B=1`. Scale 1 fails, but scale `1/3` gives `(1065,2,9;3,6,355)` by ORBIT (3). Again `12605=5·2521` has no factor `3 mod 4`. These primalities can all be checked by trial division through 112.
+**Control.** At `3361`, `d=2, k=3, X=841, Y=419`, the choice `z=29` gives `j=290`. From that actual U cut, (4) gives `(841,10,29;1,290,29)`, rediscovering the asymmetric payment in [HALF](../z123/HALF.md) §6. The tilt is `λ=29` in the original orientation and scale 1 suffices. At `4201` use `d=10,k=11,h=3,Y=102`; V works with `z=3`, `i=1146` at scale 1 (`λ=g_A=3`), whereas `4205=5·29²` precludes every unmodified splice. For a cut that **requires** redistribution take `12601`, `d=70,k=71,h=18,Y=27`; at the V cut `i=3195,j=18` the tilt is `λ=27`, `g_A=9,g_B=1`. Scale 1 fails **at that cut**, but scale `1/3` gives `(1065,2,9;3,6,355)` by ORBIT (3). The prime itself admits literal folds, for example on U at `d=2`, `X=3151=23·137`, `z=23`, `j=1058`. Again `12605=5·2521` has no factor `3 mod 4`. These primalities can all be checked by trial division through 112.
 
-## 4. A joint size and residue test, including when a whole window was missed by U
+## 4. Size test for U given ordinary Type II at X
 
 Let `D(X)` be the actual positive divisors. Call `a,b∈D(X)` opposite if `a≡−b mod k`. These are units since `k<p` and `4X=p+k`. By the usual two-fraction identity or EISEN (7), the existence of opposite divisors is exactly Type II with denominator X not divisible by p: divide a,b by their gcd so their product divides X, and use multiplier `X/(ab)` on the reduced pair. Conversely the tuple has such opposite divisors.
 
@@ -114,7 +114,7 @@ Let `D(X)` be the actual positive divisors. Call `a,b∈D(X)` opposite if `a≡�
 
     a/b ≤ X/(Y+k) < d.                                                  (6)
 
-Indeed `z=Xb/a` divides `X²` and is congruent to `−X≡Y mod k`. Failure means `z≥Y+k`. Conversely every divisor z of `X²` can be written `Xb/a` with `ab|X` by separating the positive and negative valuations of `z/X`. Thus (6) on every opposite pair is also sufficient for failure of U. In particular the U test is not a presumption that the whole window pays: it suffices to find *one* opposed pair on separated scales.
+Indeed `z=Xb/a` divides `X²` and is congruent to `−X≡Y mod k`. Failure means `z≥Y+k`. Conversely every divisor z of `X²` can be written `Xb/a` with `ab|X` by separating the positive and negative valuations of `z/X`. Thus (6) on every opposite pair is also sufficient for failure of U. The first inequality in (6) can be attained (EVIDENCE: OPUSB §2 replay). In particular the U test is not a presumption that the whole window pays: it suffices to find *one* opposed pair on separated scales.
 
 If U fails but there is an opposite pair, write `m=φ(k)` and count prime factors with multiplicity. Then
 
@@ -128,15 +128,15 @@ There is a second use of the small source integer h in V. Outside the positive g
 
     z | X²,      z≡−h mod k.                                           (8)
 
-Indeed `4z≡−1 mod k`, so `pz≡−X`. Thus `(pX+p²z)/k` and `(pX+X²/z)/k` complete the initial denominator X, by `(ky−pX)(kw−pX)=(pX)²`. They are positive integers and only the former is divisible by p. This uses a genuine Type I factor, not a power of an element merely in the generated group. Compare [TOWER](../z120/TOWER.md) §15 on the two signs after complementing divisors.
+Indeed `4z≡−1 mod k`, so `pz≡−X`. Thus `(pX+p²z)/k` and `(pX+X²/z)/k` complete the initial denominator X, by `(ky−pX)(kw−pX)=(pX)²`. They are positive integers and only the former is divisible by p. This is exactly the p-containing half of the [GAP_ES](../z81/GAP_ES.md) §3 window criterion, i.e. ET Type I with denominator X. Indeed orient a ratio of divisors of `pX` with p in its numerator; then `p·b/a≡−1` is `pz≡−X` with `z=Xb/a`, and §4 gives the converse. Compare [TOWER](../z120/TOWER.md) §15 on the two signs after complementing divisors. The profiles below refine the known window analysis; they are not a new obstruction.
 
-At **any** prime `p≡1 (840)` with `p>225`, if the cut tests and (8) fail at all available layouts, the following must hold simultaneously, with `X_k=(p+k)/4`:
+At **any** prime `p≡1 (840)` with `p>225`, put `X_k=(p+k)/4`. Each of the following restrictions follows **separately** from failure of U at the corresponding k for 3 and 7, or failure of (8) at the corresponding k for 11 and 15. Thus all hold simultaneously if those four tests fail:
 
 * Every prime in `X₃` is 1 mod 3 and every prime in `X₇` is in `{1,2,4}` mod 7. These two already follow from U alone: at 3 a prime `2 mod 3` in the odd `X₃` is at least 5, contradicting (6) paired with 1. At 7, `2|X₇`, and `3,5,7` do not divide `X₇`. Every nonsquare prime there is at least 13 (`11≡4`). If its residue is 6, 5 or 3 use the pairs `(ℓ,1),(ℓ,2),(2ℓ,1)` respectively, all violating (6). The ordinary window exclusions themselves are known; see [GAP_ES](../z81/GAP_ES.md) §3.
 * At 11 either **all** primes in `X₁₁` are squares mod 11, or `3∥X₁₁` and, besides 3, every prime is 1 mod 11 except for **at most one occurrence each** in the classes 2 and 6. At least one of the two exceptional classes occurs in this second case.
 * Every prime in `X₁₅` lies in `{1,2,4,8}` mod 15.
 
-Here at 11 and 15 we give the full elementary argument because it uses the limited exponents, not just the subgroup. At 11, `3|X`, the target of (8) is 8, and the available multipliers include `1,3,9`. Hence no prime of X is `8,10,7` respectively. The only possible nonsquares remaining are 2 and 6. If one occurs then there is no second nonidentity square occurrence besides the supplied 3: for any such residue t the products `{1,3,9}·{1,t,t²}` fill the order-five square subgroup (two size-three subsets). This would give (8) with that nonsquare. Nor can two occurrences have class 2, since their cube in the square-divisor box is 8; likewise `6³·9≡8`. Conversely in the listed profiles (8) really does fail: in the mixed case write 6 as the inverse of 2. In base 2 modulo 11 the exponents from the two exceptional classes range from `−2` to 2, and the powers of 3 add `0,−2,−4`, missing 3 mod 10. Even an ordinary Type II ratio misses there: its signed exponents lie in `[−4,4]`, missing 5. Compare the mixed `2,6` example of [GAP_ES](../z81/GAP_ES.md) §10 (the paragraph “Sharp separation”).
+Here at 11 and 15 we give the full elementary argument because it uses the limited exponents, not just the subgroup. At 11, `3|X`, the target of (8) is 8, and the available multipliers include `1,3,9`. Hence no prime of X is `8,10,7` respectively. The only possible nonsquares remaining are 2 and 6. If one occurs then there is no second nonidentity square occurrence besides the supplied 3: for any such residue t the products `{1,3,9}·{1,t,t²}` fill the order-five square subgroup (two size-three subsets). This would give (8) with that nonsquare. Nor can two occurrences have class 2, since their cube in the square-divisor box is 8; likewise `6³·9≡8`. Conversely in the listed profiles (8) really does fail: in the mixed case write 6 as the inverse of 2. In base 2 modulo 11 the exponents from the two exceptional classes range from `−2` to 2, and the powers of 3 add `0,−2,−4`, missing 3 mod 10. Even an ordinary Type II ratio misses there: its signed exponents lie in `[−4,4]`, missing 5. This is the exponent pattern of the mixed `2,6` example in [GAP_ES](../z81/GAP_ES.md) §10 (the paragraph “Sharp separation”), allowing either exceptional class also to be absent.
 
 At 15 use `2|X`, `X≡4 mod 15`, so the number of prime occurrences outside the order-four subgroup generated by 2 is even. The target 11 is obtained from a single prime in classes `11,13,14` by multiplying respectively by `1,2,4`. The only remaining outside class is 7, and two occurrences would give `2·7³≡11`. Thus none occurs. In these two rows, powers such as the cube use *both* occurrences in X and hence at most their doubled multiplicity in `X²`.
 
