@@ -196,3 +196,36 @@ uses χ and the prime field, and F4 because no face is required to hit.
     those derivations);
   * a J≥2 numerical toy (infeasible in size).
 * No changes were made to the work. No merge, posting or finish script.
+
+---
+
+## Supplement: recheck of pin `19e283c43` (supersedes `95a0f4913`; diff `95a0f4913..19e283c43`, `notes/z122/WILD2.md` only)
+
+**Verdict on `19e283c43`: ACCEPT** within this review's scope: §§7–9, §11, the §10 interfaces and the §0 form. The §10 quantitative sieve
+remains with the separate analytic reviewer, as §0 now states. This was a reading recheck only; I ran no new experiments, as requested.
+
+* **F1 (§7 cross exits): fixed correctly.**
+  * The proof now takes g=(B,t), with g | Lu=BE−t, a=Lu/g, b=t/g and a+b=(B/g)E. It cites the p=1009, u=170 counterexample.
+  * The valuation argument for Lt | sg² ⟺ Lt | sB² is correct.
+  * New step "E ≤ a+b ≤ ab+1 ≤ (p+E)/4+1, hence E<p and (E,us)=1": checked. E | a+b>0 gives the first inequality, and
+    ab | us=(p+E)/4 gives the last. Since (E,us) | p and 0<E<p, it follows that (E,us)=1.
+  * The explicit denominators us, pcus/a, pcus/b are integral because a,b | us, and they sum correctly to
+    E/(pus)=4/p−1/(us).
+  * The criterion is stated as "sufficient, not claimed necessary". This matches replay B2.
+* **F2 (planted descent): fixed.** §0 Result R2 now says "by planting the cancelling gcds". It gives the relative raw
+  variation O(1/T) for A and O(p^(−1/3+o(1))) for B. §11 adds the bounds (max−min)/min ≤ Sλ/X < 1/(4T) and ≤ Tλ/Z₀ < TX/p,
+  which I checked from λ<XZ₀/p and Z₀≤p/(4N).
+* **F3 (comparator): fixed.** §8 adds a single-owner comparator: u=(p+d)/4 with d∈{Q,3Q}, s=1, E=d and R_A ≤ A < E ≤ 3Q.
+  The cited sources are in the repository at this pin, and the quotes match:
+  * Burgess 1957 Thm 2: Q=O(p^α) for every α>(1/4)e^(−1/2)≈0.1516, `data/z63/precedent/sources/burgess_least_qnr.txt`;
+  * Lamzouri–Li–Soundararajan Cor. 1.1: under GRH, Q<(log q)² for primes q≥5,
+    `data/z63/precedent/sources/lls_grh_least_qnr_and_least_prime_ap.txt`.
+
+  §0 and the Last-cost gap paragraph now say that the terminal costs exceed the comparator by divergent factors and that the
+  subpower clause is not a record. The sign clause now covers all 2(J+1) marker signs.
+* **F4: fixed.** §8 is headed "First version; §11 replaces the single-marker scheme on a different chain".
+* **F5: fixed.** The standard fields now carry R1/R2 prefixes, with Triage R2: NULL (WAVES only), STATUS delta R2: none
+  and Review R2 citing this file, `3ec50bf3d` and the coverage. The optional items were also done: "L>0 since L=(4AB−1)/k",
+  and the "average over templates" remark was replaced by a uniform-in-template union bound.
+* **No new mathematics** beyond the above. The rest of the diff is relabeling, which I checked line by line. Triage and
+  STATUS proposals are unchanged: NULL with WAVES line only, and an optional FRONTIER §6 METHOD-CX line as in §E.
