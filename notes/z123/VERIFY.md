@@ -6,7 +6,7 @@ Result: On any shortest path to a prescribed negative Fricke cell, **every** one
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1, [LOAN](../z122/LOAN.md) §§2,3 and [THREE](../z122/THREE.md) §§8,12. §3 PROVED by substitution rel. also [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12 for shortestness, independently replayed below. §4 shortest-path table and length minima CERTIFIED (two engines for the eight listed primes ≤3361, author engine only at 5569).
 
-Scope: Genuine prime `p≡1 (4)`, undeleted directed graph, fixed negative cell, shortest **winding**, one contiguous reversal inside one half. R2 §§5–6 PROVED relative to the preceding inputs and Dirichlet. No proof of general Type II supply or of ES. In particular supplying ties is not a construction of the signed target. The R2 progression does **not** assert `r_sym=3`, or avoidance of simpler ET families.
+Scope: Genuine prime `p≡1 (4)`, undeleted directed graph, fixed negative cell, shortest **winding**, one contiguous reversal inside one half. R2 §§5–6 PROVED relative to the preceding inputs and Dirichlet. No proof of general Type II supply or of ES. In particular supplying ties is not a construction of the signed target. The R2 progression does **not** assert `r_sym=3`, or avoidance of simpler ET families. §7: 7681 PROVED by substitution rel. also GEOM_LATTICE §7.2; local screen EVIDENCE (one engine).
 
 Review: cross-model [Opus at `735e21a4a`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `cd6266979`, ACCEPT-WITH-FIXES (F1–6 addressed). §§1–4 line by line, full author replay, independent table enumeration except 5569, independent checks of (4) and of actual §3 interleavings. Upstream geometry and graph completeness taken as inputs; no all-loans brute force. [Supplement on `20a4866e6`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `78b318339`, ACCEPT-WITH-FIXES (also F7 addressed). Length control by hand, author replay throughout, independent direct-reduction minima except 5569. No review of R2 yet.
 
@@ -186,3 +186,16 @@ This is a reduced prime progression in `1 mod 840` (gcd one), so supplies infini
 A small separate instance of both tests is `p=181`: choose `(S,n,j,h,Z)=(2,1,1,5,2)`, `v=g=b=1`, `a=1`. This gives `K=19,z=−16,i=2`, `M=(23,−16,19)` and `(l,c,s)=(16,46,3)`. At 3361 itself use §3, **not** this AP lift: its L has a different form.
 
 The choice of (5) was motivated by §3; verifying (5), (6), then (7) in this order takes no precomputed Type II list. Conversely, searching (7) blindly would just plant a Type II tuple. An open supply test is whether at hard primes missing `II₁` one can force a shortest half at a minimum negative cell `r_M=r_sym` with a surviving **single-edge** loan, allowing **all** shapes and not insisting on (5)–(7). At 3361 §3 gives exactly this; 37 shows the hard-class restriction matters, and 577 shows why even a supply of ties at degree three cannot justify the one-edge restriction. No mechanism forcing such a loan, or a switch to Type I at its absence, has been proved here.
+
+## 7. Two screens for this question
+
+At **7681**, take a different signed shape `(1,13,8,−1,137),(1958,30,14)`. The paths are
+
+    V: O→y   (1,13,8), (1958,27)        y=[9,10;−328,489]
+    e: x→y   f B only                   x=[9,28;−328,−167]
+    W: x→O   (137), B³ A¹⁴
+    I: O→x   (3,14,1), (644)            L: y→M   B⁷ A, B²² A³.
+
+Multiply to obtain these endpoints and `M=(355,22,23)`. The f-B side has images `−9/328,19/161` at x, giving the crossing and hence all arms as in §3. Again `V e⁻¹ W` has winding one by LOAN §3. Both `I e L` and `V L` have three B-runs in total, their tapes ending A, so their doubles have winding three. This is `r_M=r_sym` by the `II₁` miss at 7681. Here `I W` has lists `(3,14,138),(644,3,14)`.
+
+The **narrower** (5),(7) already fail together at two hard `II₁` misses, even omitting (6). In `scripts/z123_verify.py --screen 225289 231961` there are respectively 29 and 34 frames (5), none passing (7). Indeed `q=4hZ−1=R+4D>R` gives `p=jRq−RZ−qS≥Rq/3` and `D≡−np mod R`. Enumerate `R≤√(3p)`, `nS=(R+1)/4`, such D through `Rq≤3p`, and `Z|(q+1)/4`; this determines j. For (7) only `a|(hE+D)Z` need be checked. This does not exclude other placements of the signed step or other signed shapes.
