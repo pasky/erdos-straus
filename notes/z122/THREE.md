@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half. **R2:** on a Fricke-symmetric odd path, strict one-tape coverage by half-cost donors pays `II₁`; at exact touch a gap consisting of A's alone still pays for winding below nine.
+Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half. **R2:** on a Fricke-symmetric odd path, strict one-tape coverage by half-cost donors pays `II₁`; at exact touch a gap consisting of **any single run** still pays for winding below nine.
 
-Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound. §§8–10 (R2) additionally use [FLOW](../z120/FLOW.md) §14.3's Fricke geometry, [LOAN](LOAN.md) §§1–3 at `0cc1444e7` (arguments supplied here for the needed cases), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and Dirichlet.
+Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound. §§8–11 (R2) additionally use [FLOW](../z120/FLOW.md) §14.3's Fricke geometry, [LOAN](LOAN.md) §§1–3 at `0cc1444e7` (arguments supplied here for the needed cases), [WINDSEMI](../z116/WINDSEMI.md) §§5,18 and Dirichlet.
 
 Scope: At a supplied candidate; the isolation primes have ★. No existence of a pair at every prescribed prime, or supply of R2's projected matches; no claim of ES or eventual ES.
 
-Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–10 not covered there.
+Review: §§1–3 cross-model Opus 5.5 [REVIEW_THREE_OPUS](../../data/z122/xreview/REVIEW_THREE_OPUS.md) at `47a1831c3`, reviewing `3c0957305` and `aa274a9fc`: ACCEPT-WITH-FIXES, F1–7 applied. Checked arithmetic line by line with finite replay; geometry of (7) read only, upstream results taken as stated. §§4–11 not covered there.
 
-Triage: BARRIER-SCOPED (§§4–7 turn isolation; §§1–3,8–10 candidate/loan-level results NULL)
+Triage: BARRIER-SCOPED (§§4–7 turn isolation; §§1–3,8–11 candidate/loan-level results NULL)
 
 STATUS delta: none
 
@@ -346,4 +346,51 @@ The denominator is positive by (19); the ratio increases with y by determinant p
 
 Combine with (19). Since `2d/(2m)≤d`, we have `1/(2m)+1/(2l+1)<1/(4n)`. The left side is at least `4/(2r+1)`, proving the touch theorem. ∎
 
-**Gap for R2.** This is not a way to force symmetric payment at every p. Even the least odd cost among symmetric returns need not be the unrestricted least odd cost. What is missing is a donor touching or exceeding the midpoint, with the indicated letter restriction at equality. The crossed prefix test above need not keep any turn of an independently supplied exceptional pair. It does not settle B-only or mixed gaps, or give a switch for every `d>1` in ORDER's broader regime.
+## 11. The other single-run loan
+
+**B-touch theorem.** Under the same coverage hypotheses as §9 but with uncovered g letters **all B**, either there is a payment as in §8 or `r≥9`. Again the latter case requires `α=β=1`, the uncovered block a full B-run. Together with §9, at `r=3,5,7` this proves the payment for **either** single-run gap. No bounds on the lengths of any input runs are required.
+
+**Proof.** Make the same signed splice as in §9, so the positive f word and signed g word together have eight runs and on g it is an interior B power that goes backwards. The f cut is in A (possibly at the very beginning or end): the adjacent P letters are B by symmetry, so any retained donor letters abutting that cut are A. The g cut too has A portions on both sides. The reversed g block must be the full B-run on P: the signed output has two **positive** B-runs in total, so C and D already have `2r+2` B-runs if that B-run on P was removed entirely. Retaining one or both of its ends would only increase their total, with no B merges at the joins.
+
+Use the previous midpoint notation (16). Before traversing the reversed block on the signed walk the relative matrix is now `A^β M`, since the forward g steps are inverse A in the original chart. It is
+
+    [−U, z; z−2βU, −Q],              Q=K−2βz.                        (20)
+
+Read backwards by reflection for the other end, exchanging α and β and negating z. We have `z≠0` by `UK−z²=p` and the integral lift `U,K≡3 mod 4`. As in (18), necessity of crossing the last f entrance **before** the α g steps and next f exit **after** the β g steps gives
+
+    K>(2α−1)U−2(α−1)z,             K>(2β−1)U+2(β−1)z.                (21)
+
+Indeed the f entrance at `1,∞` maps to endpoints `(U−z)/(K−z),−U/z` and must intersect the open disk on `0,1/(2α−1)` of the first required g step in this chart. The latter endpoint is outside by (16); by convexity the first must be strictly inside. Reflect for the other inequality.
+
+At either end where the normalized g prefix of the signed walk is a single `A^S`, compute (20) as `(B^(−S))⁻¹ diag(p,1) X` with X the f prefix. If X has no B (including the empty word), then `z=−2S`, `−Q=1`, impossible. If `X=A^u B^v A^i₀` with all powers positive, then
+
+    Q=4uv−1,        βU−z/2=i₀ Q−u ≥ (3Q−1)/4.                     (22)
+
+If the full signed g word has five runs, orient it so the negative B is first among its B-runs. Then X has at most one B because the full f word has three runs; hence (22). At the other end the f prefix has no B and the normalized g prefix has the form `A^Z B^h A^J` with positive powers. With `q₁=4hZ−1` the analogous relative matrix has second column `(2(Jq₁−Z),−q₁)` by multiplication. Thus `z<0`.
+
+If instead the signed g word has three runs, (22) applies **at both ends**: both g prefixes are single A powers, so the f cut must be interior to the middle A-run of the five-run f word. Choose the orientation with `z<0` here too. Write `z=−d₀`, `d₀≥2` even. Equations (21)–(22) give
+
+    (2β−3)U+4d₀<1,        hence β=1,   U>4d₀,   3K≤4U−4d₀+1.       (23)
+
+Indeed at β=1 the strict inequality gives `U≥4d₀` and U is odd. This excludes the five-run g case: there `d₀≥4q₁/3` by `Z≤q₁/3`, and `q₁=K−2αd₀`. But `K>(2α−1)U+2(α−1)d₀` would require `(2α−1)U<11d₀/4`.
+
+In the three-run g case, (23) and (21) also give `α=1`. At both ends the f exponent `i₀` in (22) is 1. Otherwise even the smaller Q, `K−2d₀`, gives `(7Q−1)/4>U−d₀/2` by `K>U>4d₀`, and the larger Q gives `(7Q−1)/4>U+d₀/2`. Writing `x=K−U`, we thus have
+
+    u=x+3d₀/2,    w=x−3d₀/2,      4uv=K+2d₀+1,    4wh=K−2d₀+1,
+
+where `v,h` now denote the positive B lengths of the f word. Since `h=1` would make `4u>K+2d₀+1`, we have `h≥2`. Consequently
+
+    3x≤U−4d₀+1,          7x≤U+10d₀+1,         29x≤7(U+1).            (24)
+
+Finally strip the full central B on both tapes. Use X and original Y for the prefixes remaining before it as in §10; their normalized numbers m,l of B-runs may be zero, with `m+l=r−1`. This time `X` and the normalized g prefix end in A. With `D=diag(p,1)` we have
+
+    Y⁻¹ D X=A⁻¹ M B⁻¹=[−U,z−2U;z+2U,4U−K],
+    s=1−X₁₂/X₁₁ ≥ 1/(2m+1),    t=1−Y₁₁/Y₁₂ ≥ 1/(2l+2).
+
+These inequalities follow by the same all-2 comparison as §10: the two subtracted terms are reciprocal negative fractions of lengths `2m,2l+1`, with zero for the empty list. Taking the top row gives
+
+    x=(U+z)s+(U−z)t+Ust.
+
+If `r≤7`, then `s+t≥4/15` and `st≥4/225` since the two denominators sum to `2r+1`. Hence `225x≥64U−60d₀`, which by (24) gives `180x≥49U−15` and `161U≤1695`. This is impossible since `U>4d₀≥8` and `U≡3 mod 4`. ∎
+
+**Gap for R2.** This is not a way to force symmetric payment at every p. Even the least odd cost among symmetric returns need not be the unrestricted least odd cost. What is missing is a donor touching or exceeding the midpoint, with the indicated single-run restriction at equality. The crossed prefix test above need not keep any turn of an independently supplied exceptional pair. It does not settle mixed gaps or give a switch for every `d>1` in ORDER's broader regime.
