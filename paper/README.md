@@ -23,6 +23,8 @@ encodings: rigidity, Cor 6.10, Thm 6.11 (rel. counting input, cited statements c
 test under (U), invalid genus criterion (19/40), Thm 6.14 with exact scope (item 3 CONDITIONAL; T8 blind spot closed
 only for continuous fibres). Old §§6–7 are now §§7–8. Abstract/intro/hatches/summary updated. **ES is not proved.**
 
+**External comparison (z125, Assessment):** [Math Notes 1729, v2.3.1-rc.4](https://github.com/math-notes-1729/mean-counts/blob/f99b0c6cbc8dad12c48e27f0271f0871e71e915b/averages.tex) Thm 1.1 claims the Type I upper bound even for a varying numerator via a different symmetric-matrix argument. Unrefereed; no proof audit or priority claim. See `notes/z125/NEWS.md` §1.
+
 **Update (O122): `es-typei-heegner-note.tex` / `.pdf` v3** (38 pp) — new title "The Elsholtz–Tao Type I sum is
 O(N log²N)". Main Theorem 1: `Σ_{p≤N} f_I(p) ≪ N log²N` (≍ with ET's lower bound), **PROVED relative to** the cited
 inputs and the classical black boxes (B1)–(B5) (trace formulae; Weil; twisted Weil with absolute constants; Selberg
