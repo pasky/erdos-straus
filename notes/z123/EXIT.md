@@ -4,13 +4,13 @@
 
 Result: The least total letter length of an odd directed O return is `2√p+O_η(p^(1/6+η))` at every sufficiently large prime `p≡1 (4)`, even requiring both tape lengths even. Rotation interchanges switches and repeats. At the opposite portal T the least odd winding is `√p/2+O_η(p^(1/6+η))`; a strict undershoot forces a sharp near-square shape, with a Type I exit under the extra divisor condition (9).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8, MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. No external priority check.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8, MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. §9 also relative to the divisor and rational-function Weil bounds and SWITCH §§1–2 (fixed-AP PNT for its last interpretation). No external priority check.
 
-Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–8. Full undeleted graph. Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
+Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–9. Full undeleted graph. At almost all these primes **all** odd O length minimizers lose all four exterior turn labels for the Type II or private Type I tests (§9). Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
 
 Review: none
 
-Triage: RECORD proposed (§§6–8, pointwise length in the winding relaxation; internal repository comparison only), NULL (opposite-portal rigidity, conditional exits at a supplied center)
+Triage: RECORD proposed (§§6–8, pointwise length in the winding relaxation; internal repository comparison only), BARRIER-SCOPED (§9, retaining any exterior turn), NULL (opposite-portal rigidity, conditional exits at a supplied center)
 
 STATUS delta: proposed addition within §1B odd winding, subject to cross-review: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (even allowing only even individual lengths); not the same optimization as least winding. PROVED rel. z123 EXIT §§6–8 incl. FLOW and congruence expansion.”
 
@@ -203,6 +203,8 @@ There are `≫p^(1/3)` distinct usable u. Indeed `β=−(4u/√p)(1−{p/(4u)})`
 
 by `f(u)−√p=(u−√p/2)²/u`. The f labels for each list are distinct already in the unsigned graph: the bottom rows of `A^u B^N` are projectively distinct mod p (undo the fixed B power), and likewise on reflection. If needed, take disjoint sublists of the two populations with a constant fraction remaining in each, since each is injective. The arms all cost `√p+O(p^(1/6))` **letters**, only one switch. The two lists can be lifted separately from the required initial and terminal lifts of O.
 
+**Variant for shorter middle bounds.** If only `≫p^(1/4)` strong anchors are required, one can achieve `u+s=√p+O(1)`. Simply replace the displacement interval of u by `[p^(1/4),2p^(1/4)]` about `√p/2` on the same side. The f image now runs from `√p+2+o(1)` to `√p+8+o(1)` by the same identity, so still includes whole translated phase intervals. Its derivative is `≍p^(−1/4)`, giving the stated supply. The limiting lattices and retained comparisons are unchanged.
+
 ## 8. Short middle — parameter and cover checks
 
 Use the weighted cut proof of FLOW §§3–8 on this fourfold graph, writing W for its final weight (there w) and `B(S)` for the weight crossing a cut in both directions. A substantial cut contains at least half the new forward anchors and excludes at least half the new backward anchors. Then
@@ -227,3 +229,71 @@ Take all forward anchors as sources and use directed **edge distance**. Any sour
 On either side of half volume this takes `O(p^(1/6+67ε) log p)` steps by grouping the smaller volume into dyadic bands (and at most one step at each end with smaller volume below 1). The resulting middle path between two chosen anchors has this many letters. Attach the corresponding arms. The lifted endpoints ensure odd winding and even individual lengths without any cyclic rebasing. Initial and terminal runs of the resulting O return are fixed on f by the prescribed B; on g the prescribed pure length s might extend by part of the middle. It extends by **at most an absolute constant**: for any such first pair `u,s′`, the same two continued fractions as in §3 give `(2u−1)(2s′−1)<p`; thus `s′<p/(4u−2)+1/2=s+O(1)`. The reversed end is identical. Taking ε small in terms of η proves (10) and the additional claims by (2),(11). ∎
 
 **What (10) does not say.** The product bound at the two ends of an actual path is asymptotically saturated at every prime in this class. The additive cost is not controlled to within a single run: the short middle is still allowed to contain `O_η(p^(1/6+η))` changes. At a hypothetical ES failure every odd minimizer in (10) on the O side would have `r≥3` in (11); the resulting fixed increase alone is far too small. On the T side, §3 shows how exceptional it would be to force the strict threshold `t<√p/2`. None of the estimates force (9).
+
+## 9. On almost every prime a length descent must replace **both ends**
+
+Here is a test of the new minimum, in the full undeleted graph, not in an adversarially chosen word supply. Use turn labels up to negation and centered inversion `x↦1/(4x) mod p` as in SWITCH §§1,5. The first and last turns of the two O tapes have labels represented by the respective positive exterior exponents. The tests below even allow a switch that **discards everything else**.
+
+**Theorem (PROVED relative to §6, EISEN §6, SWITCH §§1–2 and the rational-function Weil bound over prime fields).** With `D=X^(−1/1000)`, all but `O(X D X^o(1))` primes `p≡1 (4)` in `(X,2X]` have the following property. Take **any** odd O return minimizing total letter length, either unrestricted or under even individual parity. None of its four exterior turn labels, on either tape, occurs
+
+* as an exterior turn of **any** O winding-one pair at p (full Type II); or
+* as a gap turn in **any** private Type I switch at p, with even the other gap allowed nonprivate.
+
+In the second assertion only the two coordinates of the *retained* gap need be positive below `p/2`. In particular the minimum itself has winding at least three, even at almost all the primes *with* winding one elsewhere. The same label exclusions hold for any returns with total length `≤2√p+p^(1/5)` at the primes under consideration. This is not a no-go for retaining an interior turn, changing a label, using a long path or finding some solution at a prescribed prime. No assertion that a minimum for **winding** has this property.
+
+### 9.1. A deterministic inverse exclusion
+
+Write `U=√X`, `δ=X^(−1/7)`. All the retained exterior exponents u satisfy
+
+    |u−√p/2| ≤ δ U,                                                   (12a)
+
+for sufficiently large X, by the length bound stipulated or (10) with sufficiently small η. Indeed the starting lengths `u,s` satisfy `4us>p`, `u+s≤√p+O(p^(1/5))` since the final lengths also sum to at least `√p`, so `|u−s|=O(p^(7/20))`. Use reversal at the other end.
+
+At **every** large p in question, if u satisfies (12a), its absolute centered inverse r is **impossible** as a Type II exterior exponent. Suppose otherwise. By EISEN (7),
+
+    4ur=tp+σ,     p=4rs−e,    e=(a+b)/d,     a|r, b|s,
+
+with `σ=±1`, all other variables positive integers and `e≡3 mod 4`. Thus `r≥(1−o(1))tu`,
+
+    4r(ts−u)=te−σ>0,     e≥(4r−1)/t ≥ (4−o(1))u.
+
+Since `e≤r+s`, `rs/p≤1/(4−1/r−1/s)≤1/3+o(1)`; hence `ts=(4ur−σ)s/p≤(4/3+o(1))u`. Consequently `a≥e−b≥(8/3−o(1))u`, `d=(a+b)/e=o(a)`. But `a|tb−σd`, forcing `σ=1,tb=d`. Now `te−1=a/b≤r`, impossible. These bounds use `s/p=O(1/r)` from the same product estimate. The sign discarded by the label has thus not been used as a positivity assumption.
+
+For u itself to be an exterior exponent requires `p=4us−e` with `e|a+b`, `a|u,b|s`. As above `s=√p/2+O(δ U)` by `1≤e≤u+s`. Thus there are `O(δ U²)` possible pairs `u,s`, since `u≍U` and `|s−u|≪δ U`. For each, the divisor bound gives `X^o(1)` choices of `a,b,e` and hence of p.
+
+### 9.2. Opposite Type I cores
+
+If one coordinate of a private I gap is r, its other coordinate must be u: they multiply to `1/4` mod p, and for the private gap both lie strictly between 0 and `p/2`. In particular when the inversion sign is wrong a match is impossible. By interchanging the ends and the splittings, the Type I test can therefore always be written
+
+    u=k a,      v=m b,      4u m b=pe+1,       a+b=ce                (13)
+
+in positive integers (SWITCH §2, equivalently WINDSEMI §2 (3)). In detail, for two gaps `(u,v),(r₁,s₁)` we have `uv=r₁s₁`, `e|u+r₁,v+s₁` and e coprime to `uv`. Take `k=(u,r₁)`; the switch of both coordinates is harmless. Below we drop *all* bounds on v and the other gap. The point of the count is that at a balanced first coordinate even `v≈e√p/2` is allowed, and e can be large. Simple counting of coordinates no longer works.
+
+Use the necessary conditions
+
+    m/e=(u/b)(1+O(δ)),      e|4k a² m+1,      (e,4ka)=1,              (14)
+
+from (12a)–(13). We count p by its parameters. The ranges used below are polynomial in X: for example `e|4k a²m+1` and `a+b=ce` are supplemented by the ranges in each individual case. For any u, `k,a` have `X^o(1)` possibilities.
+
+* If `b≤U D`, choose b then `e|a+b`. At each choice m is in one class modulo e in an interval of length `O(δ U e/b)`. Summing the cost `O(1+δ U/b)` gives `≪X D X^o(1)` over all u. If `b≥a/D`, then `mc=u(1+O(D))`. Choose that product, split it, and take `e|4ka²m+1`; this recovers b. Same bound.
+* Otherwise `U D<b<a/D`, so `k≪D^(−2), ec≪U/D, m≪e/D`. At `e≤X^(.1)` pick e, then m in that range and `b≡−a mod e` within `O(δ U e/m)` of `u e/m`. Summing `O(1+δ U/m)` over e,m costs `O(X^(.2)/D + δ U X^(.1) log X)` per u and splitting, again sufficient.
+
+For the remaining range `e>X^(.1)` first choose `k,e,c`. There are `O(U D^(−3) log X)` such triples. Let `e₂` be the full product of prime powers of exponent ≥2 in e. Triples with `e₂>X^(.04)` number `O(U D^(−3) X^(−.02) log X)`: sum `1/e` over multiples of squarefull numbers above that cutoff, using `O(√H)` squarefull numbers up to H (write as a square times a cube). They cost at most `O(U/D)` choices of `a,m` each by (14).
+
+For each surviving triple a varies in an interval inside `[1,O(U)]` with `b=ec−a>U D`. Put `ρ=X^(−.02)`. Cover by `O(1/ρ)` intervals of length at most `ρ U`, still with this b bound. Each gives a box for `a,m`: m is within `O(δ e/D)` of
+
+    k a e/(ec−a),       whose derivative is   k e²c/(ec−a)² ≪ D^(−5) e/U.
+
+Thus m has range length `O(ρ D^(−5) e)=O(X^(−.015) e)`. In each box count the graph `m≡−(4k)⁻¹ a^(−2) mod e`. For intervals with M,N integer points the bound is
+
+    MN/e + O((1+M/e)(1+N/e) X^o(1) √(e e₂)).                         (15)
+
+Indeed split intervals into pieces of at most e terms. On such pieces use Fourier completion with normalized coefficient bounds `O(1/(1+|j|))` at centered frequencies. The zero pair costs at most `MN/e` before splitting or the corresponding area for each piece. At a nonzero pair `j,l` the complete sum on units with phase `j x + l λ/x²` (`λ` a unit) is bounded by `X^o(1) √(e e₂) gcd(j,l,e/e₂)^(1/2)` by CRT, the trivial bound on `e₂` and the Weil bound at every other prime where the phase is nonconstant. All primes are odd, and a nonconstant phase has a pole of order one or two, so is not exceptional. Sum the gcd factor by its divisors: for frequencies divisible by a specified divisor d, at least one frequency nonzero, the two weights sum to `O(log²(2e)/d)`. This gives (15).
+
+The main term per triple summed across boxes is `≪U X^(−.015)`; the error is
+
+    ≪ X^(.02+o(1)) (e+U) √(e₂/e) ≪ U X^(−.009+o(1)).
+
+Multiplication by the triple count suffices. This proves the claimed exception bound after the Type II exclusions. ∎
+
+**Implication.** If the first try at a proof is to minimize the total number of letters and retain the ends, the difficulty is present on a density-one set in **each** hard progression (by the fixed-AP PNT), not just at a hypothetical ES failure. In contrast, if ES fails then (11) gives only the pointwise `L≥2⌈√(p+3)⌉+10`. A mechanism giving a larger gap *only under failure* cannot rest on the absence of the exterior switches just tested.
