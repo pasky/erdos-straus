@@ -2,13 +2,15 @@
 
 ## §0
 
-Result: Within (3), with rational tilt A/B fixed by the cut, a common rescaling gives integral tapes iff two **squared** gcds absorb A and B. When an earlier cut on a shortest approach to a negative cell passes (2) with odd `c<r_M`, the output costs strictly less than `r_M`; examples at 3361 and 21841. A whole row has identical mixed-ending spectra. **R2:** on prescribed shortest approaches of cost three at infinitely many hard primes, the exact least redistribution scalar for a one-turn fold can be arbitrarily large, even a power of p.
+Result: Within (3), with rational tilt A/B fixed by the cut, a common rescaling gives integral tapes iff two **squared** gcds absorb A and B. When an earlier cut on a shortest approach to a negative cell passes (2) with odd `c<r_M`, the output costs strictly less than `r_M`; examples at 3361 and 21841. A whole row has identical mixed-ending spectra. **R2:** on prescribed shortest approaches of cost three at hard primes `p≡1 mod 840`, the exact least redistribution scalar for a one-turn fold can be arbitrarily large, and is `≥p^δ` for an absolute `δ>0` along a sequence (rel. Linnik).
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [THREE](../z122/THREE.md) §8 for the directed graph, positive return test, winding and fixed-cell interpretation; [SWITCH](../z121/SWITCH.md) §1 for the §2 no-wrap remark. Examples by elementary arithmetic (the 3361 minimum additionally relative to the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12). R2 §5 additionally rel. Dirichlet; the power clause rel. Linnik.
 
 Scope: A transformation with an explicit input test, **not** a supply of successful cuts at a prescribed prime. No lower bound on ES, Type II or `II₁`. No claim that a tilted midpoint lies in the cutting cell, or that rescaling preserves that cell. Distinct from a backwards loan.
 
-Review: cross-model [Opus 5.5 §§0–4](../../data/z123/xreview/REVIEW_ORBIT_OPUS.md) at `25fbbaa4d`, ACCEPT-WITH-FIXES on `740339b2a`; report §6 items 1–12 addressed. Hand audit of §§1–4, author replay and independent arithmetic checks including 6376 ordered Type II tuples at primes `p≡1 (4)` below 3000 and exhaustive literal prefix-cut scans of both §3 pairs. Upstream geometry and GEOM_LATTICE not re-audited; independent Type II enumeration at 3361 instead. No exhaustive enumeration of all approaches or external priority check. §5 (`383f59803`) not covered by this review.
+Review: cross-model [Opus 5.5 §§0–4](../../data/z123/xreview/REVIEW_ORBIT_OPUS.md) at `25fbbaa4d`, ACCEPT-WITH-FIXES on `740339b2a`; report §6 items 1–12 addressed at `c95397857`. Hand audit of §§1–4, author replay and independent arithmetic checks including 6376 ordered Type II tuples at primes `p≡1 (4)` below 3000 and exhaustive literal prefix-cut scans of both §3 pairs. Upstream geometry and GEOM_LATTICE not re-audited; independent Type II enumeration at 3361 instead. No exhaustive enumeration of all approaches or external priority check. §5 not covered by this review.
+
+Review (R2): cross-model [Opus §5 and §0 edits](../../data/z123/xreview/REVIEW_ORBIT_OPUSC.md) at `ff553353e`, ACCEPT-WITH-FIXES on `740339b2a..383f59803`; F1–7 addressed. Hand audit, independent stage and bullet checks (including at `p=106694820435588841`), and exhaustive one-turn cuts for `t≤9/8` at 11811786841 and 21841 (both below §5's size hypothesis). Earlier sections checked only at their interfaces; geometry and negative-cell parity taken as inputs. No check of a numerical Linnik constant. The author replay in §5.4 was added after the audit.
 
 Triage: NULL (§§1–4); METHOD-CX (§5)
 
@@ -115,7 +117,7 @@ Multiplication gives exactly the negative matrix and (4) gives three. For the ch
 
     (72,2,304),        (76,8,18),
 
-which pays `D₀=4, {a,b}={18,76}, d=2`. The redistribution `t=9/2` gives the **symmetric** output `(36,4,152),(152,4,36)` at a different center. Thus 21841 has `II₁` and `r_sym=1`; the drop from `r_M=3` is not a drop from the global symmetric minimum.
+which pays `D₀=4, {a,b}={18,76}, d=2`. The redistribution `t=9/2` gives the **symmetric** output `(36,4,152),(152,4,36)` at a different center. Thus 21841 has `II₁` and `r_sym=1`; the drop from `r_M=3` is not a drop from the global symmetric minimum. Neither displayed scale is minimal: the [R2 review](../../data/z123/xreview/REVIEW_ORBIT_OPUSC.md) §2 item 4 reports a finite exhaustive minimum `t=9/8` on this pair, with output `(9,16,38),(608,1,144)`. This is the `R=9, a=1` example of §5, outside that theorem's size hypothesis.
 
 In fact **no literal fold to winding one anywhere on this pair**, even allowing formal cuts, works. An output containing a complete initial two-run block `(u,v)` of either tape must have integer opposite middle length `t′|uv` and `4uv−1 | p t′+u` by [EISEN](../z114/EISEN.md) (7). No such divisor exists for `(8,18)` or `(684,1)`. Otherwise both cut words have at most two runs (one must include a B₀) and the two initial lengths of the output are `u≤8, s≤684` unless a projection is empty. With one empty projection the nonempty one must already be a whole three-run tape, previously excluded. Positivity of `e=4us−21841` forces `u=8, s∈{683,684}`. By EISEN (7) we would need `k|8, m|s, e | 8/k+s/m`; neither works. For 683 this uses primality, for 684 use `684=2²·3²·19`; the two e are 15 and 47. Replay of these short integer tests and both examples is below.
 
@@ -204,7 +206,7 @@ The divisions are exact by the progression on R. At `R=9` the relevant numbers a
 
     p=VP−2wz,     UK=p+z².                                        (10)
 
-They follow by substitution. The progression for p has step `qPT` and is reduced. Primes of q cannot divide `64R²`; primes of P cannot divide `2wz` by `P=8R²−64R+1`, `z=P−5` and `5∤P`. At primes of `P−6` use `p≡−z²`, `z≡1`. Thus Dirichlet applies. Take a sufficiently large that `e>R¹²` and `U>K`, as is possible by (10). For the power claim, further restrict a modulo `2^h T` with h least making `2^h T>4R¹³`; choose the representative in `[R¹³,R¹³+T)` for all sufficiently large R. The progression stays reduced. Positive p requires positive a, hence `a≥R¹³`, enough for both size conditions. Linnik's least prime theorem gives `p≤R^{O(1)}`, proving the claim after reducing δ.
+They follow by substitution. The progression for p has step `qPT` and is reduced. Primes of q cannot divide `64R²`; primes of P cannot divide `2wz` by `P=8R²−64R+1`, `z=P−5` and `5∤P`. At primes of `P−6` use `p≡−z²`, `z≡1`. Thus Dirichlet applies. Take a sufficiently large that `e>R¹²` and `U>K`, as is possible by (10). For the power claim choose `a₀∈[R¹³,R¹³+T)` in the original a-class. Further restrict `a≡a₀ mod 2^h T` with h least making `2^h T>4R¹³`. Since `T=840(P−6)<R¹³` for `R≥9`, we have `a₀<R¹³+T<2^h T`, so `a₀` is the least positive representative in this new class. The progression stays reduced since `2|T`. Positive p requires positive a, hence `a≥R¹³`, enough for both size conditions. Linnik's least prime theorem gives `p≤R^{O(1)}`, proving the claim after reducing δ.
 
 ### 5.2. The approach and payment
 
@@ -212,9 +214,9 @@ Take
 
     F=(8,v,a,3),        G=(s,1,j).
 
-At the cut `(8,v),(s)` the matrix (6) is `[−e,2w;16,−q]`. Its real images of `±1` straddle zero since `e>2w, q>16`. Appending the lengths `a,1` on the respective tapes changes it to `[V,2w;z,P]` by (10). Appending `3,j` gives `[−U,z;z,−K]` by (9)–(10). No claim of overlap is needed for the intermediate algebraic pair immediately after `a,1`; only the indicated cut and final cell are prescribed in the directed realization. The final matrix is negative fixed with `U≡3 mod 4` by the determinant. Its cost is three.
+At the cut `(8,v),(s)` the matrix (6) is `[−e,2w;16,−q]`. Its real images of `±1` straddle zero since `e>2w, q>16`; the first inequality uses the size condition and fails for `R=9, a=1`, where §3 used different endpoints. Appending the lengths `a,1` on the respective tapes changes it to `[V,2w;z,P]` by (10). Appending `3,j` gives `[−U,z;z,−K]` by (9)–(10). No claim of overlap is needed for the intermediate algebraic pair immediately after `a,1`; only the indicated cut and final cell are prescribed in the directed realization. The final matrix is negative fixed with `U≡3 mod 4` by the determinant. Its overlap follows from the interior fixed point of [THREE](../z122/THREE.md) §8. The approach has cost `(3+2+1)/2=3` by (4).
 
-As in §4, winding one at this cell is impossible. In the mixed case we would need `2z|K+1`, hence `2z|P−1=z+4`. B₀,B₀ is excluded by `U>K`. In A₀,A₀ the only possibilities are `(u,i,h),(b)` and `(u),(b,i,h)` with all lengths positive. In the first case `K=4ui−1, z=2u−2hK`; in the second `K=4bi−1, z=−2b+2hK`. Both contradict `0<z<K`. This proves `r_M=3` independently of the fold.
+As in §4, winding one at this cell is impossible. In the mixed case we would need `2z|K+1`, hence `2z|P−1=z+4`. B₀,B₀ is excluded by `U>K`. In A₀,A₀ the only possibilities are `(u,i,h),(b)` and `(u),(b,i,h)` with all lengths positive. In the first case `K=4ui−1, z=2u−2hK`; in the second `K=4bi−1, z=−2b+2hK`. Both contradict `0<z<K`. Since every symmetric return through this negative midpoint has odd cost by THREE §8, this proves `r_M=3` independently of the fold.
 
 At the earlier open cut `λ=4/R²` in lowest terms, the two gcds are 8 and `v=2R`. The second literal test fails, but both squared tests pass. Formula (3) at `t=R/8` gives
 
@@ -232,9 +234,56 @@ Use the following exhaustive cases; an input second power that merges at the fol
 
 * If the first two powers of the first output are `L=8t, N=v/t`, then `m|16R` and `L<R`. By `p≡−R mod q`, (11) gives `m≡64L mod q`. Since `0<m≤16R<q` and `0<64L<q`, equality holds. But `64∤16R`.
 * If the second output starts with `s/t,t`, then t is a positive integer and `m|s`. Put `Q₁=4s−1`. Since `vp=qs−w`, `4v p≡−P mod Q₁`; multiplying (11) by `4v t` yields `P t m−v=k Q₁`. Here `1≤k<P t` by `P>v` and `m≤s`, while `m≥Q₁/(P t)>P t+v` by `P≤8R², t<R/8, e>R¹²`. Modulo m we have `k≡v` since `m|s`. Thus `k=v`, giving `P t=4v(s/m)`. But `gcd(P,4v)=1`, impossible for this t.
-* Otherwise both cut prefixes have at most two runs (a third forces the preceding complete block), and both are nonempty: with an empty projection the other must already have three. At least one contains a B₀. If only G does, the second output starts with the complete scaled block already excluded. If only F does, its second power i satisfies `1≤i<v` and G reads just `s′≤s`. In (6) the new w is `i(32s′−p)−s′ ≤ i e−s ≤ w−e<0`, impossible for the positive tilt.
+* Otherwise both cut prefixes have at most two runs (a third forces the preceding complete block), and both are nonempty: with an empty projection the other must already have three. At least one contains a B₀. If only G does, the second output starts with the complete scaled block already excluded. If only F does, its second power i satisfies `1≤i<v` (`i=v` is the first bullet) and G reads just `s′≤s`. In (6) the new w is `i(32s′−p)−s′ ≤ i e−s ≤ w−e<0`, impossible for the positive tilt.
 * Finally both contain B₀. Their output initial powers are `n=8t<R` an integer and `s/t=16R(e−R)/n`. In [EISEN](../z114/EISEN.md) (7) there must be positive integers `k|n, m|(s/t)` with `e | n/k+s/(tm)`. In particular `m≤16R(e−R)/(n(e−n))<16R/n`. Multiplying by `nm` gives `e | n m(n/k)−16R²`, impossible: `0<n m(n/k)<16R n<16R²<e`.
 
 This proves the optimum even before imposing that the old prefixes can be retimed to the cut. ∎
+
+### 5.4. Replay at one prime
+
+One local exact engine. The order of 2 modulo each prime divisor of p is divisible by the prime L below, larger than `√p`, proving primality. The checks of §5.3 use divisibility and the endpoint bound in bullet 3, not an enumeration of long words. In bullet 4 the code tests all `m≤16R/n`, even without requiring `m|s/t`.
+
+```sh
+(ulimit -v 680000; timeout 12 uv run --offline --no-project python -B - <<'PY'
+from math import gcd,isqrt,prod
+from itertools import product
+def prime(n): return n>1 and all(n%d for d in range(2,isqrt(n)+1))
+R,a=9,2541865882921
+v,w,q=2*R,2*R*R,64*R-1
+P=4*w-q; z=P-5; K=6*z-P
+e=a*P+8-z//2; s=v*e-w; p=32*s-e
+V=4*a*w-e; j,h=divmod(3*V-w+z//2,K); U=2*j*z-V
+L=480575867
+assert p==106694820435588841 and prime(L) and (p-1)%L==0 and L*L>p
+assert pow(2,p-1,p)==1 and gcd(pow(2,(p-1)//L,p)-1,p)==1
+assert not h and p%840==1 and e>R**12 and U>K>z>4
+assert p==V*P-2*w*z==U*K-z*z==q*e-64*R*R
+def mat(F,G):
+    x,y,c,d=p,0,0,1
+    for i,f in enumerate(F):
+        if i%2: y,d=y-2*f*x,d-2*f*c
+        else: x,c=x+2*f*y,c+2*f*d
+    for i,g in enumerate(G):
+        if i%2: c,d=c+2*g*x,d+2*g*y
+        else: x,y=x-2*g*c,y-2*g*d
+    return x,y,c,d
+assert mat([8,v],[s])==(-e,2*w,16,-q)
+assert mat([8,v,a],[s,1])==(V,2*w,z,P)
+assert mat([8,v,a,3],[s,1,j])==(-U,z,z,-K)
+assert mat([R,16,e-R],[16*(e-R),1,16*R])==(p,0,0,1)
+factors=[(2,2),(3,2),(269,1),(2683,1),(128550137,1)]
+assert all(prime(l) for l,b in factors) and prod(l**b for l,b in factors)==s
+divs=[prod(row) for row in product(*[[l**i for i in range(b+1)] for l,b in factors])]
+for n in range(1,R):
+    assert all((p*m+n)%q for m in range(1,16*R+1) if 16*R%m==0)
+    assert all((n*m*(n//k)-16*R*R)%e for k in range(1,n+1) if n%k==0
+               for m in range(1,16*R//n+1))
+for t in range(1,(R-1)//8+1):
+    if s%t==0: assert all((p*m+s//t)%(4*s-1) for m in divs)
+assert (v-1)*e-s==w-e<0
+print('ok R2')
+PY
+)
+```
 
 **Next question.** A cheapest half to a specified cell may support a fold only after redistributing on a large scale. Rather than choose a scale in advance, keep the prefix gcds and try the full primewise interval in (5) at successive sign changes of the off-diagonals. Their signs can change while the gcds collapse; neither (8) nor this family forces a cut where the reduced ratio fits those intervals at a general p.
