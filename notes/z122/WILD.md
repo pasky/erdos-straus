@@ -5,6 +5,7 @@
 ```
 Result: A marked return of cost 1 or 3 pays ES; signed open resonances pay at reduced numerator ≤3. All minimum-product mixed cycles can come from one chordless alternating cycle of arbitrary even length ≥4. Every eligible vertex of every minimizer and every eligible level up to the minimum product level misses all three slots, even while a non-minimizing marked return pays at cost 3.
 Label: PROVED (elementary) for the return supply and exits in §§1–2,7; EVIDENCE for the finite controls (§8, single engine); CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples conjecture for the infinite minimum-product traps (§§3–6; also using quadratic reciprocity, Dirichlet and quadratic ideal factorization).
+Result (R2): Joint opposite Farey neighbors in the two center layouts force equality of both transposed denominators, giving a boundary payment at negative sign. Label: PROVED (elementary, §9).
 Scope: Ordinary ES at the indicated exits only. The traps are soluble hard primes. No forced small normalized cost at a prescribed prime; no ES proof or disproof.
 Review: none
 Triage: METHOD-CX
@@ -185,9 +186,42 @@ The two labels $r,D/r$ give an open walk to $k$ satisfying (9) with $u/v=3/y$: $
 
 |Test|Disposition|
 |---|---|
-|F1 odd squares|No negative Jacobi unit, so no mixed cycle of units or signed (9). Scaling unrestricted composite solutions is not addressed.|
-|F2 C-even / numerator 8|The 409 exit uses $Y_{23}=2352$ and $3\cdot112\mid2352$ but $3\cdot112\nmid1176$. Neither the numerator-eight budget nor an even-$C$ solution is forced. No assertion at $8/131$ or $8/241$.|
-|F3 composites|Primality enters (1), the coset argument and sign transfer. No inference of strict Type II at 4545 or of any restricted line at the composite zeros.|
-|F4 restricted zeros|Both types are tested at the trapped levels. The 409 exit is Type I $(105,3920,409\cdot2352)$ at a (★) zero. No claim for fixed lines, fixed gcds or $R_8$.|
+|F1 odd squares|No negative Jacobi unit, so no mixed cycle of units, signed (9) or negative label in §9. Scaling unrestricted composite solutions is not addressed.|
+|F2 C-even / numerator 8|The 409 exit uses $Y_{23}=2352$ and $3\cdot112\mid2352$ but $3\cdot112\nmid1176$. Neither the numerator-eight budget nor an even-$C$ solution is forced. §9 needs $4\mid l+1$, not $8\mid l+1$. No assertion at $8/131$ or $8/241$.|
+|F3 composites|Primality enters (1), the coset argument and sign transfer. §9 uses primality for the sign of a factor of $p^2-1$. No inference of strict Type II at 4545 or of any restricted line at the composite zeros.|
+|F4 restricted zeros|Both types are tested at the trapped levels. The 409 exit is Type I $(105,3920,409\cdot2352)$ at a (★) zero. The §9 negative hypothesis necessarily fails at the (★) zeros. No universal claim for fixed lines, fixed gcds or $R_8$.|
 
 **Finite controls (EVIDENCE, exact single engine).** `ulimit -v 600000; timeout 12 uv run --offline --no-project python -B scripts/z122_wild.py` checks the §7 examples by trial division, exact fractions, and all divisor pairs at the three stated levels of 104161. No numerical input to §§1–6. B1–6: the walk and factor tests are at one prime; prime tuples are used **only for method counterexamples**. The moving class is checked with actual factor budgets; neither a power main term nor a class from a prescribed sign alone is assumed. The all-vertex exclusions do not preclude exits at other levels or transfers combining several products.
+
+## 9. Round two — simultaneous opposite Farey neighbors
+
+The director suggested combining [ORDER §6](ORDER.md) (provisional `665ea4f18`) with [WILD2 §6](WILD2.md) (provisional `f8413fbea`). Here is a joint descent; the same-label geometry and the payment are derived directly. The second opposite test turns out to be **too strong** at gap one.
+
+Take $a,b$ divisible by four, prime to $p$, and
+$$a\mid p+E,\quad b\mid p+W,\quad EK=aF+1,\quad WH=bG+1,$$
+where $E,K,W,H,F,G$ are positive, $E,K<a$, $W,H<b$. Thus $E,K$ are the least positive representatives of $-p,-1/p$ modulo $a$ and $F$ is exactly the WILD2 charge on the edge $p+E=aS$ if $E<p$. Similarly for $b$. Each of $E,K,W,H$ is $3\bmod4$. All four centers $F/E,F/K,G/W,G/H$ are reduced and strictly between zero and one.
+
+**Joint descent (PROVED).** Suppose both pairs of opposite centers are Farey neighbors:
+$$|FW+GE-EW|=|FH+GK-KH|=1.\tag{10}$$
+Then $E=K$ and $W=H$. In particular if at least one of $a,b$ is negative at $p$ there is an ordinary ES payment. No assumption of the interval overlap or approach ratios of ORDER is used.
+
+*Proof.* The two signed determinants in (10) agree modulo four, hence both equal $\epsilon\in\{1,-1\}$. Put $X=E-F$, $X'=K-F$, $Y=W-G$, $Y'=H-G$. Then
+$$XY=X'Y'=FG-\epsilon,\qquad X=dr,\ X'=ds,\ Y=es,\ Y'=er,\quad (r,s)=1$$
+with positive integers, taking $d=(X,X')$. Since $aF\equiv-1\pmod E$ and $FW\equiv\epsilon\pmod E$, $L=(\epsilon a+W)/E$ is integral and $1\bmod4$. Substitution gives
+$$s(\epsilon d+e)=\epsilon X'+Y=(L-\epsilon)F.$$
+Exchanging the two layouts gives the same formula with $r$ in place of $s$ and $L'=(\epsilon a+H)/K$. Interchanging the two labels gives both analogues with $F,G$ and $d,e$ exchanged. Write
+$$g=(F,G),\qquad P=FG/g^2,\qquad Q=rs.$$
+
+At $\epsilon=1$ it follows that $d+e=4t P g$ with $t>0$. Consequently
+$$P g^2+Q d^2-4t P Q g d=1.\tag{11}$$
+If $P,Q>1$ invoke Vieta descent: for $g\ge d$ replace $g$ by $4t Qd-g=(Qd^2-1)/(Pg)$, positive, and strictly smaller than $d$ since the quadratic in $g$ is strictly negative at $d$. For $d\ge g$ reverse roles. This is impossible by descent.
+
+The apparent new branch $P=1$ has $F=G=g$ and $g^2-1=deQ$. In fact it is impossible. Expanding $EK-1=a g$ and $WH-1=b g$ gives
+$$a=d M,\qquad b=e M,\qquad M=4tQ+r+s.$$
+Therefore $M\mid W-E=es-dr=4tgs-d(r+s)\equiv4tsE\pmod M$. But $(M,E)=(M,s)=1$ by $EK\equiv1\pmod a$ and $(r,s)=1$, while $M>4t$.
+
+At $\epsilon=-1$ we have $e\ne d$ since $L+1\equiv2\pmod4$. Interchange the labels if necessary. Now $e-d=2tPg$ with $t>0$, and
+$$P g^2-Q d^2-2t P Q g d=-1.$$
+If $Q>1$, put $g'=g-2t Qd=(Qd^2-1)/(Pg)>0$. Then $d'=d-2t P g'=(P g'^2+1)/(Q d)>0$. Both are integers, strictly smaller, solving the same equation. Again impossible.
+
+Thus $Q=1$ in either case, proving the equalities. Then $a,b\mid p^2-1$. A negative divisor of $p^2-1$ requires a prime $l\equiv3\pmod4$ dividing $p+1$: primes of $p-1$ are positive, as is 2. For the direct boundary payment write $p+1=l z$, $l=4C-1$. Then $p=4Cz-z-1$, giving denominators $Cz,pCz,pC$. ∎
