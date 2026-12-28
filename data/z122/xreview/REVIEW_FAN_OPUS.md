@@ -142,3 +142,102 @@ Script core (B):
 * for E∣qQ passing ESCAPE (2) with modulus 16vtr, assert (E,v)=1, E∣N and (3).
 
 The script was kept at /tmp/fanrev/replay.py. It is not committed, by the scope of this task.
+
+---
+
+## Supplement S1 — updated author pin `467da94f4` (diff `d990c4078..467da94f4`, `notes/z122/FAN.md` only)
+
+**Final verdict on `467da94f4`: ACCEPT-WITH-FIXES (minor).** This pin supersedes `d990c4078`, which was reviewed above
+(ACCEPT-WITH-FIXES). Required fixes F1–F6 are applied correctly:
+* depth in §0/Gap;
+* band fragility in Scope/Gap, with the Mertens justification;
+* distinct odd b_j as a hypothesis in (4);
+* (p,W)=1;
+* notation key;
+* "no effective range";
+* z75 priority note.
+
+New §§3–4 contain no mathematical error that I could find; the fixes below are form-level. **Triage:**
+* §3 is a scoped positive construction, WAVES only, the same treatment as PIVOT §7.
+* §4 and §4.4 are BARRIER-SCOPED. They give one FRONTIER §6 line, merged with the §2 line: "wide or rich fans don't pay
+  at density one".
+* STATUS delta: none.
+* No CLAIMED proof, no major flaw.
+
+### S1.1 §3 (signed wide fan at every large hard prime): checked line by line
+
+| claim | check | result |
+|---|---|---|
+| Burgess input | n_p ≪ p^{1/(4√e)+ε}, 1/(4√e)=.15163 < .152. P is prime and >7, since χ(2)=χ(3)=χ(5)=χ(7)=1 on hard classes | ✓ |
+| h ≡ 1 mod 16 | 3 and 5 generate (ℤ/16)^×, so r₀ is bounded | ✓ (replayed) |
+| T coverage | the subset products of z_j² give all z^{2m}, m<2^J; 2^J ≥ φ(M)/2 covers the squares. 945≡1 mod 16, 945≡−1 (11) and ≡10 (17) are nonsquares, χ(945)=1, so it supplies the other coset. log T ≤ 2J log(16M)+O(1) ≈ 2.9·10⁻⁶L | ✓ (replayed: all φ(17)=16 classes hit by d≡1 mod 16 with χ(d)=1) |
+| A | ≈.0005L/y primes ≡1 mod 16 in (.004L,.008L], half of one sign, minus ≤(10⁻⁵+o(1))L/y removed by T; this beats k+2 ≤ 10⁻⁵L/y+2. An even count of same-sign primes gives χ(A)=1 and ≥2^k divisors e with χ(e)=1 | ✓ |
+| sizes | B ≤ p^{.152+.00001+o(1)}; Z=p^{.25}/√B ≥ p^{.1725}; q=Bnn' ∈ [√p,2√p], q≡3 mod 4 (B≡11 mod 16), χ(q)=χ(B)=−1 independent of the pair (the χ-sign class of n is in fact not needed) | ✓ |
+| (7) ⇔ M∣W and window | u−p/q−1/20=(w−q/20)/q, so W=4(w−q/20)∈(4qp^{−.001},8qp^{−.001}). The congruence class U mod 4M is independent of the pair since n≡n'≡z₀ (4M) and (5Bz₀,M)=1 | ✓ |
+| v=5 least | needs w ≤ q/16; true since w−q/20 = O(q p^{−.001}) | ✓ |
+| §3.2 bilinear rounding | {f}∈window ⇔ ∃u (window < 1 so at most one u). Cauchy in n extended to all integers. G=jΔ√p/(4Mn), so \|G'''\|≍j√pΔ/(MZ⁴), using p/(BZ²)=√p. λ range [p^{−.26−o(1)}, p^{−.011}] (upper end uses Z ≥ p^{.1725}, lower end Z ≤ p^{.25}). Second-derivative test √λ+1/(Z√λ) ≪ p^{−.0055}. A-process with H=p^{.005} gives p^{−.0025}. Square ≪ (Z/\|S\|)·(…): the note's (Z/\|S\|)² is a harmless overestimate. Normalized sum ≪ p^{−.00125+o(1)}; ET with K=p^{.0015} gives discrepancy ≪ p^{−.00125+o(1)} ≪ window p^{−.001}/(4M), with M=p^{o(1)} | ✓ |
+| §3.3 children | Q=20u−1≡3 mod 16, 0<Q<p; (Q,W)=1 from aQ=4p+W. δ=5h^εed divides a=15hATnn' factorwise. m≡15≡−1 mod 16, χ(m)=χ(h^εQ)=−1. For each e and each target class, one d solves −m≡R mod M (5h^εeQ is a unit mod M). δ<W and Q a unit mod 4W make distinct δ give distinct R. 1≤R<4W<5W=r<4w; v'=⌈m/(4W)⌉ is least. Child error W≍p^{.499}, so p>16max(W,R)². These match REM §4 (11) (p>16r², positive letters, p>16w² for compulsion), not the §1 short-site conditions | ✓ (replayed on a toy) |
+| width-only τ(a) ≪ 2^k; maximality exp(O(L/y)) | submultiplicativity; divisor bound | ✓ |
+
+**Simultaneous active, sign and modulus claims.** These hold together, uniformly over the pairs and children:
+* χ(q)=−1;
+* M∣W;
+* χ(m)=−1;
+* m≡−1 mod 16;
+* least v and least v';
+* REM §4 activation sizes.
+
+Two limits apply:
+* **Coverage is modulo 4M only**: R≡1 mod 4M is not R=1. The note says so.
+* **The REM (3) floor is not claimed for these sites**, unlike PIVOT §7. That is fine, but do not quote §3 sites as having
+  "no further decrease at fixed (q,z)".
+
+**Toy replay (algebra only).**
+* Setup: p≈10⁹⁵, p≡1 (840), P=11, l=M=17, T≈10¹⁸, A with 4 primes.
+* Relaxed window: w−q/20<q/80 instead of p^{−.001}, so W is not ≍p^{.499}.
+* Result: one pair found; all 16 classes mod 68 receive 8 = |{e}| children each, 128 distinct defects.
+* Every assertion above held: δ∣a, m≡−1 (16), χ(m)=−1, R≡target (4M), R<4W<r<4w, child product 4p+W, the site
+  inequalities.
+
+### S1.2 §4 (richness obstruction): checked line by line
+
+| claim | check | result |
+|---|---|---|
+| (8) | Landreau stripping and blocking as in z78 `WILD_ES` (read; same argument). The quadratic case with ρ(l^j) ≤ 2l^{⌊j/2⌋} (complete the square if l∤lead; otherwise simple root; no roots at 2) still gives Euler factors 1+O_K(1/l): the j=2 term is 3^K·2l/l² | ✓ |
+| §4.2 II | CWD ≤ p/2; box products CWgj ≤ p (D≥W), CDgj ≤ p (W>D). Content of gj−W divides W. In the W>D case the forms are primitive in C, D, j, and on g the quadratic has lead 4Cj and constant −1. Values are polynomial in the largest side | ✓ (replayed the parametrization and box inequalities) |
+| §4.3 I | E(D+g)=W(4g²C+1). p∤W in **every** I test: the argument never uses eligibility. Eligibility gives H≡−1 (4g), C=4eh−(e+h)/g, D=(4gh−1)W−g, C≥2eh, p≥4gWeh, and forces p≡1 mod 4g. Content on h divides g+W | ✓ (replayed: 191 I cuts, 6 eligible) |
+| Markov and density | Σ weight ≪ X log^{O(1)}X, so #bad p ≤ X(log X)^{O(1)−A} | ✓ |
+| fan reading | τ(N) ≥ τ(a) since a∣N; a child payment is II; I with E=m is eligible | ✓ |
+| §4.4 Corollary | B₀ ≥ (1−o(1))L^θ by the first moment. n=⌊θy⌋, (1−1/n)^k ≈ L^{−θ/20}, loss 2^n y = L^{.693θ}y = o(L^{.8θ}). (6) with h ≤ 4Y/X costs e^{O(L^{θ/3})} (z<h trivially); t-sum e^{2L^{θ/3}}. Net X exp(−L^{.8θ}) holds. I without eligibility is covered because §2's test keeps 0<W<p and x is fixed in a thin set. §3's top-k fans have τ(x) ≥ 2^k ≥ exp(L^θ) for every θ<1 and x ≤ 2X(1+o(1)) | ✓ |
+| Bridge | g(m+p)=m(b+g)−W. Construction W=(b+g)/H, C=(pH+1)/(4bg), m=4gWC−p gives mb=gp+W and m≡−p mod 4gW | ✓ (replayed 109 instances); unlabeled |
+
+### S1.3 Remaining fixes on `467da94f4` (all minor, form)
+
+* **G1 (§3.2):** "(Z/|S|)²" should be "(Z/|S|)". It is harmless.
+* **G2 (§3 Theorem bullets):** add "no REM (3) floor claimed". The listed conditions are REM §4's (11)-regime activation,
+  not §1's `2w<q, p>200v²q²` sites. This prevents conflation with PIVOT §7's site list.
+* **G3 (§4.3):** note that p∤W, and hence W∣D+g, holds for every I test. Eligibility is used only for the factorization
+  E=4ge−1, H=4gh−1. Currently the text reads as if eligibility were needed for p∤W.
+* **G4 (Bridge paragraph):** add a label, "Assessment; algebra elementary". Make clear it is a lane suggestion and not a
+  result.
+* **G5 (§0 Result):** the sentence chains three results. Write "(§3) … ; (§4) … ; (§2) …" so a reader can map each to its
+  label. In particular §3 is "every large hard prime", and §§2 and 4 are "relative density one".
+
+### S1.4 Coverage of S1
+
+Checked:
+* every deduction of §§3–4 on paper;
+* constants (945, 75, generators mod 16, the T coset trick);
+* exhaustive small brute force of the §4.2/§4.3 parametrizations (p<700 with p≡1 (4), t≤5, W<3p);
+* the bridge identity;
+* the toy §3 instance above.
+
+**Not checked:**
+* the asymptotic exponent bookkeeping of §3.2, beyond the paper check (no numerical exponential-sum test; asymptotic only);
+* REM §4 activation itself (taken as cited);
+* Burgess, PNT and ET as standard inputs;
+* (8) numerically;
+* whether §4 is new in the literature: priority unchecked. It is a natural consequence of polylog Type II moments
+  (cf. Elsholtz–Tao-type averages); I would label it as such.
+
+Replay script: /tmp/fanrev/replay2.py, run with uv, sympy, ulimit -v 2 GB, one process, about 1 min. It is not committed.
