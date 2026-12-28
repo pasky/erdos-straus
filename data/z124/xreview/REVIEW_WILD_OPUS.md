@@ -113,3 +113,34 @@ Replay (sympy, `uv run --offline --no-project --with sympy`, `ulimit -v 2000000`
   primes (header line).
 * The finiteness bound, which was checked by hand only.
 * Records with k ≥ 3p in the sweep.
+
+## S1. Supplement: author pin `2465835c1`, delta `d77e9eb25..2465835c1`
+
+The delta touches only `notes/z124/WILD.md`: 23 lines added, 16 removed. I checked the delta only.
+
+* **Fix 1 (false gcd claim): resolved.** The claim gcd(r,s) = 1 is gone. The note now gives my counterexample
+  (p = 5, k = 3, c = 11, H = 8, r = 4, s = 2) and proves integrality of L and (6) prime by prime:
+  ord(r) + ord(s) ≤ h, and the exponent of x ranges over [ord(s), ord(sL)] = [max(0,h−β), min(α,h)]. This matches
+  my §1 derivation. The distinctness l ≠ m is now justified by h ≤ α+β. A grep of the new note finds no remaining
+  coprimality claim for r, s.
+* **Fix 2 (example): resolved.** The text now states that every row violates (7). I replayed the new congruences: the
+  three y's are ≡ 327p, 361, 6213 (mod 47), and 327, 361 and 6213 all divide X_47. Row 3 alone gives
+  38 + 6213 = 133·47 with the same denominators.
+* **Fix 3 (scope): resolved.**
+  * The §0 Result is reduced to the §1 correspondence plus the sign. The Scope says that §§2–3 restate pivot-1/pivot-3
+    failure at k and c, with no coverage beyond those pivots and priority unchecked.
+  * §2 ends with "all exits are opposite-divisor tests at pX or Y at k or c".
+  * §3 is retitled. (8) is now stated as equivalent to pivot-1 failure on products, using neither y_i | Y_k nor q.
+  * The Gap paragraph says the triangle target already *is* the pivot-1 hit.
+  * The words "joint", "multi-edge" and "sufficient test" are gone.
+* **Fix 4 (form): resolved.**
+  * The word "interval" is replaced by "divisor set".
+  * (4) now requires q ≡ 3 (4).
+  * (5) is noted to be two conditions, using H∤Y_c² ⇔ H∤X_k², which holds by symmetry.
+  * The sign sentence is reworded as "necessary, not sufficient". Its new example is checked: at p = 5, q = 43,
+    (5/43) = −1, the residues −5t (t | 11) are 38 and 31, and Z_43 = 17 has divisors 1 and 17, so there is no contact.
+* **§0 Review line.** It accurately describes my coverage and exclusions.
+
+**Final verdict on `2465835c1`: ACCEPT.** Triage NULL; STATUS delta none; label PROVED (elementary, §§1–3) stands.
+There is no CLAIMED proof. The exclusions of §4 above still apply: no priority check, no audit of MINWIND or
+SUMPROD_EXPAND, and no k ≥ 3p in the replay.
