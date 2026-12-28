@@ -135,3 +135,27 @@ What I did not do:
 * Check external priority.
 * Review FRONTIER text outside the three changed lines, or STATUS beyond its header, §0 campaign line, §1B lines 84–85
   and §§2–3.
+
+## S1. Delta recheck `86d1b0bea..e25bff083` (final verdict on `e25bff083`)
+
+**Final verdict on `e25bff083`: ACCEPT.** The review above was of `86d1b0bea` (ACCEPT-WITH-FIXES). The delta touches only
+`STATUS.md`, `WAVES.md`, `FRONTIER.md`, `OPERATIONS.md` and this file, which is unchanged from my `298e9b83a`. All eight lane note
+blobs are byte-identical to `86d1b0bea` (`git diff --stat 86d1b0bea e25bff083 -- notes/` is empty).
+
+* **R1** ✓. STATUS now says “Last wave included: **z124**” and “Paused after z124”. No other STATUS change; still 250 lines.
+* **R2** ✓. Both the WAVES DELETE `−` line and FRONTIER §7 say “symmetry-preserving” two-run changes at 7681.
+* **R3** ✓. Both WAVES SPLIT clauses and the FRONTIER SPLIT sentence now carry p≡1 (8). The WAVES `+` clause narrows to `SPLIT`
+  §§3–4. This is acceptable: §5 is the p≡1 (840) Type I exit profile, which the note itself calls a refinement of known window
+  analysis.
+* **R4** ✓. The WAVES R line names this report on `86d1b0bea` and the corrections made. It also states that the S1 supplements
+  supersede the pre-fix review lines in the notes, which covers my O5. OPERATIONS records the audit and its verdict. WAVES z124
+  is still 8 lines plus heading.
+* **R5** ✓. The pointer now reads “`DELETE.md` §6”.
+* **Optional items, applied correctly:**
+  * O1: DELETE says “negative nonportal” in WAVES and FRONTIER.
+  * O2: GRADE says “large primes 1 mod 8”, and “cells”.
+  * O3: OFFAXIS says “at primes p≡1 (4)”, and “signed” in FRONTIER and WAVES.
+  * O4: FRONTIER §7 says “exactly II₁, a proper subfamily missing at 3361”, with the GEOM_LATTICE pointer.
+  * O6, partly: §7 now poses the TILT §5 middle-depth question as an open question, not a claim.
+  * O7: PATCH says “growing”; PERIOD says “multiplier divisible by D” and “at each sufficiently large prime”.
+* No new claim, label or priority wording was introduced, and nothing in the delta conflicts with the notes as audited above.
