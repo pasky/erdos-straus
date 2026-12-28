@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At each large prime `p≡1 (8)` there are `>p^.41` paired windows at which the two continuations of a tight compact cut have minimum windings separated by `≍p^.020 d²`, with the cheaper choice reversed between the windows, and the complete small rational divisor spectra of both windows can be prescribed.
+Result: At each large prime `p≡1 (8)`, `>p^.41` paired windows admit the sharp two-branch prices (3) at the marked first-lift cells (2), separated by `≍p^.020 d²` for each `d|L`, with the divisors of residue height `≤H=p^η` exactly those of `L=R` or `S` on the respective rows, for any odd coprime R,S with `(RS,p−1)=1`, `RS≤H^(1/4)` and fixed sufficiently small `0<η≤10^−4`.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [CURL](../z123/CURL.md) §§1,3, [FREEFORM](../z123/FREEFORM.md) §§6–12 including its inputs (in particular the signed ordinary-cell theorem (14); only for upper bounds and global comparisons), the lower-bound fundamental lemma of the sieve in dimension two, Mertens, and the Elsholtz–Tao Prop. 1.7 Type II count. Ineffective. No priority claim.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [CURL](../z123/CURL.md) §§1,3, [RAMIFY](../z123/RAMIFY.md) §2.1 (axis itineraries), [FREEFORM](../z123/FREEFORM.md) §§6–12 including its inputs (in particular the internally reviewed signed ordinary-cell theorem (14), needed for the sharp upper bounds and hence branch comparisons; §11 for the global comparison), the lower-bound fundamental lemma of the sieve in dimension two, Mertens, and Elsholtz–Tao Prop. 1.7, `f_II(n)≪n^{2/5+o(1)}`. Ineffective through FREEFORM. No priority claim.
 
-Scope: Actual undeleted paired-positive graph. The cells **approach an excluded rational center**, not stage-zero ordinary cells. The two branches are priced through a specified cut, and one branch also prices every return with a specified exterior exponent. This is not a high-cost obstruction between ordinary cells. Only the unrestricted minimum through that cell is asserted to use its shortest prefix; there is a separate price with odd winding imposed. No proof of winding one, ES, or eventual ES.
+Scope: Actual undeleted paired-positive graph. The cells **approach an excluded rational center**, not stage-zero ordinary cells. The two branches are priced through a specified cut; the minus price also gives the least winding for a specified exterior exponent. This is not a high-cost obstruction between ordinary cells. The minimizer's exterior-exponent assertions concern the indicated cut with shortest prefix, forced for the unrestricted minimum through M, not asserted for the odd minimum through M. Asymptotic only: even `H≥3` needs `p≥3^10000` at these sieve parameters. No proof of winding one, ES, or eventual ES.
 
-Review: none
+Review: Cross-model at `013406b08`, both ACCEPT-WITH-FIXES. [Opus](../../data/z124/xreview/REVIEW_GRADE_OPUS.md) `46bb3a80b`: §§1–5 by hand, symbolic algebra, five small branch checks outside the asymptotic range, ET bound checked; [Opus B](../../data/z124/xreview/REVIEW_GRADE_OPUSB.md) `202454c7f`: §§0–1,4–5 and price algebra, 48 toy rows plus negative controls, not the geometry. Upstream geometry and FREEFORM (14) taken as inputs; no asymptotic or odd-cover replay. R1–8, N1–4 and B F1–7 addressed below and in §0.
 
 Triage: BARRIER-SCOPED (first-lift supply and the ordinary-cell comparison); no improvement to the unrestricted odd minimum.
 
@@ -25,7 +25,7 @@ STATUS delta: none
 
 ## 1. Statement
 
-Fix a sufficiently small absolute `η>0`, `η≤10^−4`, and put `H=p^η`. Prescribe **any** odd positive `R,S` with
+Let `p≡1 (8)` be a sufficiently large prime. Fix a sufficiently small absolute `η>0`, `η≤10^−4`, and put `H=p^η`. Prescribe **any** odd positive `R,S` with
 
     (R,S)=1,      (RS,p−1)=1,      RS≤H^(1/4).
 
@@ -43,33 +43,35 @@ Write `k,k′,L` for either `E,Q,R` or `Q,E,S`. Write `X=(p+k)/4=k t+W`, `t=(k�
       s=X/d,       i=t/d,       v=W/d,
       M=[−k,−2v; 2d,−k′],       λ_σ=2v+2d+σ(k−k′),      σ=±1.      (2)
 
-  M is a compact cell reached at its first lift from O by the unique normalized prefix pair `A^d B^i, A^s`. For a directed O-return marked at M, call the branch `+` or `−` according as the next f letter of the periodically repeated pair is A or B. For each of these two branches the **least winding** is
+  M is a compact cell reached at its first lift from O by the unique normalized prefix pair `A^d B^i, A^s`. For a directed O-return marked at M, call the branch `+` or `−` according as the next f letter of the periodically repeated pair is A or B. With no remaining f letter the wrapped initial A counts as `+`. For each of these two branches the **least winding** is
 
       (k+k′+2√p)/(4λ_σ) + O_ε(p^ε)                                 (3)
 
   for every fixed ε>0. The same estimate holds imposing odd winding. The minus price (3) also holds when asking only for the exact initial normalized second-tape A exponent s, **with no other prescription**. In fact every such return can be retimed through M on the minus branch, and the constructed upper bound uses exactly s.
 
-The prices are `≍p^.035 d` and their difference in absolute value is `≍p^.020 d²`. Thus the cheaper branch at the actual minimum through M is minus on the smaller-k row and plus on the larger-k row, also for the odd minimum through M. On the smaller row every *unrestricted* minimizer through M has this exact exterior exponent s, and on the larger row none does at the indicated cut with shortest prefix. In particular with `d=1` on both rows the effect requires no nontrivial reserve. The global odd minimum cannot visit any of these cells for large p, by FREEFORM. The same is true of any return of winding `o(p^.035)`, even permitting all retimings.
+The prices are `≍p^.035 d` and their difference in absolute value is `≍p^.020 d²`. Since `λ₊−λ₋=2(k−k′)`, minus is cheaper iff `k<k′` (also imposing odd winding); reversal under the row swap is automatic. At the indicated cut with shortest prefix every *unrestricted* minimizer through M has this exact exterior exponent s on the smaller-k row and none does on the larger-k row, by §3's next-g-letter test. In particular with `d=1` on both rows the effect requires no nontrivial reserve. The global odd minimum cannot visit any of these cells for large p, by FREEFORM. The same is true of any return of winding `o(p^.035)`, even permitting all retimings.
 
 ## 2. First lift and what one exterior letter run forces
 
 Use original charts and `D=diag(p,1)`, `A=[1,0;2,1]`, `B=[1,−2;0,1]`. On a directed path f uses A,B, original g uses `B⁻¹,A⁻¹`, normalized g renames these A,B. The standard ideal quadrangle has vertices `0,1,∞,−1`. A prefix pair has chart `Y⁻¹ D F` with F the f word, Y the original g word. An open overlap realizes such words by joining interiors generically: the two reduced itineraries are forced by the tile trees, and a common slit cannot be traversed with the required signs (EISEN §§8,10). Use this also between two ordered pairs of cuts. The winding of a closed nonempty directed O-return is one quarter the total switches on the two tapes.
 
-By multiplication `B^s D A^d B^i=M`. Indeed `s=i k+v`. Both chart points at f-coordinate `√(−1)` are uniformly interior in a fixed joint compact since `M/√p→−I`. The polar angle `arg(tr M+√(−1)(M₂₁−M₁₂))` lies strictly between 0 and π and is reached at its first lift by CURL §3. Every shortest approach therefore uses at most two runs on each normalized tape. Neither tape is empty since otherwise the other would be pure and the lower-right entry 1. By CURL (5), any such pair has initial exponents `d+j′k,v+i′k` of product X, with `i′,j′≥0` its f and normalized g second exponents. The small rational test in §4 gives `d+j′k=d`, hence `j′=0,i′=i`. This proves uniqueness of the **words**, not of their interleavings. For the unrestricted minimum through a marked M, any prefix at a higher lift could be replaced by this one at strictly lower price (CURL §1). That replacement need not maintain parity.
+By multiplication `B^s D A^d B^i=M`. Indeed `s=i k+v`. Both chart points at f-coordinate `√(−1)` are uniformly interior in a fixed joint compact since `M/√p→−I`. Moreover `2v<k`, `2d<k′`, `2v>|k−k′|`, hence both `λ_σ>0`, by (1) and `d≤H^(1/4)`. M sends `0,∞,1,−1` to `2v/k′,−k/(2d),(k+2v)/(k′−2d),−(k−2v)/(k′+2d)` respectively. None is a standard vertex: the last two could equal `1,−1` only at `λ₊=0,λ₋=0` respectively. The overlapping quadrangles share no ideal vertex, so the cell is compact.
 
-Now consider an arbitrary return whose normalized g initial A exponent is s. Use the attracting ideal endpoint of the periodically repeated pair, with f-coordinate z and original g-coordinate `p z`. Both cyclic itineraries are reduced. Equivalently use the axis of [RAMIFY](../z123/RAMIFY.md) §2.1: on each tile tree its ray crosses the specified sides. If the f word starts `A^u B^j A` then
+The polar angle `arg(tr M+√(−1)(M₂₁−M₁₂))` lies strictly between 0 and π and is reached at its first lift by CURL §3. Every shortest approach therefore uses at most two runs on each normalized tape. Neither tape is empty since otherwise the other would be pure and the lower-right entry 1. By CURL (5), any such pair has initial exponents `d+j′k,v+i′k` of product X, with `i′,j′≥0` its f and normalized g second exponents. The small rational test in §4 gives `d+j′k=d`, hence `j′=0,i′=i`. This proves uniqueness of the **words**, not of their interleavings. For the unrestricted minimum through a marked M, any prefix at a higher lift could be replaced by this one at strictly lower price (CURL §1). That replacement need not maintain parity.
 
-    2s−1 < p z < 2s,       2u−1 < 1/z < 2u−1/(2j).
+Now consider an arbitrary return whose normalized g initial A exponent is s. Use the attracting ideal endpoint of the periodically repeated pair, with f-coordinate z and original g-coordinate `p z`. Both cyclic itineraries are reduced. Equivalently use the axis of [RAMIFY](../z123/RAMIFY.md) §2.1: on each tile tree its ray crosses the specified sides. The f word starts `A^u B^j A` with `j≥1`, since it begins and ends in A and cannot be pure (EISEN §8). Thus
+
+    2s−1 < p z < 2s,       2u−1 ≤ 2u−1/(2j−1) < 1/z < 2u−1/(2j).
 
 These follow by applying the starting powers to the next exit intervals (in f after the two runs, `(0,1)`; in original g after the first run, `(−1,0)`). Since `p=4ds−k`, `s≫p/H`, and `k,d=o(s)`, the first interval puts `1/z` between `2d−1` and `2d`, forcing `u=d`; then `2d−k/(2s)<2d−1/(2j)` gives `j>s/k=i+v/k`. Thus the prescribed cut is available with its next f letter B. This is a whole projected exponent condition; a particular occurrence of a segment on one of the slits is not assumed to be available.
 
 ## 3. Mandatory loss and the first ordinary contact
 
-In the current charts put
+The corner product and forced alternating fans adapt [REDUCE](../z123/REDUCE.md) §1 (2) and FREEFORM §2 (2)–(3). Here we price each branch at a nonsymmetric first lift, attain the AM–GM bound up to a subpower error, and identify the minus price by one exterior exponent. In the current charts put
 
     w=(k z+2v)/(k′−2d z),        x=1/(σ−z),         y=1/(w−σ).
 
-First use real ideal endpoints. A directed future has `z∈(0,1)` on the plus branch or `z∈(−∞,−1)` on the minus branch. In g it must have `w∈(−1,0)∪(1,∞)`. By (1)–(2) the sign of w equals that of z on the respective intervals, so `w>1` in the first case, `−1<w<0` in the second. In particular x and y are positive. Write `a=k+2σd`, `b=k′−2σd`, `λ=λ_σ`. Then
+First use real ideal endpoints. A directed future has `z∈(0,1)` on the plus branch or `z∈(−∞,−1)` on the minus branch. In g it must have `w∈(−1,0)∪(1,∞)`. Since `2v<k` and `2d<k′`, w has the sign of z on the respective intervals, so `w>1` in the first case, `−1<w<0` in the second. **Next-g-letter test:** these are respectively `B⁻¹` and `A⁻¹` in original g, thus A and B in normalized g. With the shortest prefix `A^s` on that tape there must still be a B (EISEN §8), so plus extends the initial run and minus ends it at exactly s. In both cases x and y are positive. Write `a=k+2σd`, `b=k′−2σd`, `λ=λ_σ`. Then
 
     y=(b x+2d)/(λ x−a),        (λ x−a)(λ y−b)=p.                    (4)
 
@@ -77,7 +79,7 @@ The two factors are positive, and `λ≍p^.465/d`. Hence
 
     x+y ≥ (k+k′+2√p)/λ.                                              (5)
 
-The f corner coordinate is x and the g corner coordinate is **−y**. Both changes are integral determinant-one transformations, sending the indicated color-1 vertex to ∞. In each the starting tile is between verticals at 0 and 1 for `σ=+1`, at −1 and 0 for `σ=−1`. The cusp fan consists of successive tiles of width one (the other two sides are semicircles of diameter 1/2). Each vertical traversal to the right in f and to the left in g is forward; the successive letters in a fan alternate since consecutive sides incident at color 1 have different letter names. Therefore these ideal ends force at least `x−O(1)` and `y−O(1)` alternating letters. They cannot overcount the switch budget of one period: on either tape the seam of the periodically repeated O-return is a repetition. This proves the lower bound (3), independently of the prefix to M. The axis need not itself visit the marked dual cell: the two individual tree itineraries after the prefixes suffice.
+The f corner coordinate is x and the g corner coordinate is **−y**. Both changes are integral determinant-one transformations, sending the indicated color-1 vertex to ∞. In each the starting tile is between verticals at 0 and 1 for `σ=+1`, at −1 and 0 for `σ=−1`. The cusp fan consists of successive tiles of width one (the other two sides are semicircles of diameter 1/2). Each vertical traversal to the right in f and to the left in g is forward; the successive letters in a fan alternate since consecutive sides incident at color 1 have different letter names. Therefore these ideal ends force at least `x−O(1)` and `y−O(1)` alternating letters. They cannot overcount the switch budget of one period: the period seam is `A|A` in f and `B⁻¹|B⁻¹` in original g (EISEN §8). This proves the lower bound (3), independently of the prefix to M. The axis need not itself visit the marked dual cell: the two individual tree itineraries after the prefixes suffice.
 
 **Sharpness.** Put `T=√p/λ`, `x₀=a/λ+T`, `y₀=b/λ+T`. We move from M far along both fans, but only to within bounded total length of the lower bound. For real `x=x₀+h` one has
 
@@ -91,7 +93,7 @@ Write `c=σ/2` and take `x=n+c` with n integral. On `√T≤h≤3√T` the corre
 
 For clarity, these terminal cells are **ordinary** for a suitable fixed hierarchy of FREEFORM §12. Returning from a translated corner tile to its standard quadrangle changes the centered coordinates by one of finitely many fixed rational maps: the translated shape is fixed, its two possible non-color-1 vertices alternate in color, and a map of ideal quadrangles is determined by the vertex matching. Thus there are finitely many limiting chart matrices projectively, none rational up to scaling, by the irrational translation. There is a uniformly interior witness in a fixed joint compact. First fix that compact and one for the reflected terminal anchor below; then the finite rational lists of FREEFORM §§7,12. The witness excludes a sandwich for small enough tolerance by the straightened-line test there, and the limiting marked lattices miss the finite rational centers, so take the exclusion radius small enough. No such argument applies at M itself, where the normalized limit is `−I`, a simultaneous opposite-arrow match.
 
-For a final leg to O use the reflected reverse of one of FREEFORM §11's forward strong anchors. It has `O(log p)` switches, is ordinary by the same compact clearance and no-rational-limit test of §12 (reflection preserves rationality), and may be lifted backwards from either desired sheet of O. By FREEFORM (14) connect the two ordinary endpoints in the signed graph in `O_ε(p^ε)` actual edges, using the sheet on the initial side determined by the real prefix and fan traversals. Prescribing the opposite O sheet gives odd winding. This uses (14) **in the full graph**, not in the subgraph induced by ordinary cells. The original prefix has one switch, and `n+m=x₀+y₀+O(1)`; the bounded number of joins changes the total switch count by `O(1)`. This proves (3). Finally the leading terms differ in absolute value by
+For a final leg to O use the reflected reverse of one of FREEFORM §11's forward strong anchors. It has `O(log p)` switches and may be lifted backwards from either desired sheet of O. Its ordinariness extends FREEFORM §12 by the same proof: reflection preserves compact interior clearance and rationality up to scale, so the reflected limits also miss the finite rational lists. By FREEFORM (14) connect the two ordinary endpoints in the signed graph in `O_ε(p^ε)` actual edges, using the sheet on the initial side determined by the real prefix and fan traversals. Prescribing the opposite O sheet gives odd winding. This uses (14) **in the full graph**, not in the subgraph induced by ordinary cells. The original prefix has one switch, and `n+m=x₀+y₀+O(1)`; the bounded number of joins changes the total switch count by `O(1)`. This proves (3). Finally the leading terms differ in absolute value by
 
     (k+k′+2√p)|k−k′|/(2λ₊ λ₋) ≍ p^.020 d².
 
@@ -103,7 +105,7 @@ First assume (1), `gcd(W,X)=L`, and `X/L` free of primes `≤H`. If `B|X`, `D₁
 
     b B=j k+δ a,            a D₁=l k+δ b W.
 
-These follow from `X≡W mod k`, and j,l are nonnegative since `H W=o(k)`. If `j=0` we have the claimed equality. If `l=0`, then `W|aD₁`, impossible since `gcd(W,D₁)≤L` but `W>H L`. Otherwise `jl≪ab` by multiplication, and exactly
+These follow from `X≡W mod k`, and j,l are nonnegative since `H W=o(k)`. If `j=0` we have the claimed equality. If `l=0`, then `W|aD₁`, impossible since `gcd(W,D₁)≤L` but `W>H L`. Otherwise `abt=jlk+δ(jbW+la)` gives `jl≪ab`: for `δ=+1` drop the extra positive terms, and for `δ=−1` use `lk−bW≥lk/2` and `la≤jlk/4` to get `abt=j(lk−bW)−la≥jlk/4`. Thus `j,l≪H²`, and exactly
 
     (4jl−ab)k = ab(k′+1−k)−4δ(jbW+la).
 
@@ -132,16 +134,16 @@ Remove any survivor with a prime `>H` shared by N with either X, or by the two X
 
     ≫ p^.415/((RS)² log² p).
 
-No label repeats: fixing one determines the other by `E Q=p−4W` with the W-interval of length `o(√p)`; the ordered roles are fixed by size. At most `p^(.4+o(1))` labels can have a Type II solution using `X_k`, by Elsholtz–Tao Prop. 1.7 (these X's are less than p). Remove each pair containing such a label. This still leaves `>p^.41` pairs. No Type I count of that strength is used.
+No label repeats: given k, `k′=(p−4W)/k` lies in an interval of length `4p^.465/k<1`, and the ordered labels recover C,t. Each Type II solution has exactly one p-free denominator, so these `X_k<p` give at most one label per solution. Thus at most `p^(.4+o(1))` labels can have such a solution by Elsholtz–Tao Prop. 1.7. Remove each pair containing such a label. This still leaves `>p^.41` pairs. No Type I count of that strength is used.
 
 ## 5. Joint failure and the outstanding test
 
-At each retained k, Type II with X is already absent. The elementary two-slot criterion at X is opposite divisor residues of `pX` modulo k, by reducing the remaining denominator ratio (see [CUTS](../z120/CUTS.md) §2). In the remaining case one divisor has the p and one does not. Equivalently two divisors `A,B` of X satisfy `4AB≡−1 mod k`: in `p A≡−C₁` use `B=X/C₁` and `4X≡p`, with all factors units. Neither A nor B can have rational height `≤H/4` modulo k (numerator absolute value and positive denominator, denominator a unit), since the other would have a forbidden negative residue of height `≤H`. In particular putting `Y=X/L`, neither can be supported just on L.
+At each retained k, Type II with X is already absent. By the classical two-divisor criterion (Rav; compare ET §2 and [CUTS](../z120/CUTS.md) §2), `k/(pX)` splits into two unit fractions iff `pX` has two divisors opposite modulo k. Indeed after cancelling their gcd, say they are u,w with `u+w=h k`; the completing denominators are `h pX/u,h pX/w`. Conversely writing those denominators as `g w,g u` with coprime u,w gives `k g u w=pX(u+w)`, hence `uw|pX` and `k|u+w`. If the original divisors have matching p-placement both completing denominators are p-multiples (Type II); with opposite placement `p∤h` and exactly one is a p-multiple. The latter case is equivalent to two divisors `A,B` of X satisfying `4AB≡−1 mod k`: in `p A≡−C₁` use `B=X/C₁` and `4X≡p`, with all factors units. Neither A nor B can have rational height `≤H/4` modulo k (numerator absolute value and positive denominator, denominator a unit): a negative residue is itself forbidden, and a positive `a/b` would require the other to have the forbidden residue `−b/(4a)` of height `≤H`. In particular putting `Y=X/L`, neither can be supported just on L.
 
-Thus an ES failure entails **simultaneously** on the two coprime residual factorizations, for every retained pair and every allowed reserve choice,
+Thus ES failure entails **simultaneously** for both coprime residual factorizations of every retained pair from §1, allowing every divisor of L in each slot,
 
     4 a b J K ≢ −1 mod k       for all a,b|L and J,K|Y, J,K>1.       (6)
 
-The product may use the same prime twice. No supporting reserve combination is lost. For the analogous Type II ratio test the prohibition already holds unconditionally here. The exact small-residue result matters: one cannot force the missing product by improving the winding price of these many supplied small arms, or by a completion using even one low rational residue in this product test. The arm obstruction occurs **before** the ordinary comparison, and gives a polynomial gap even at soluble primes.
+The product may use the same prime twice. The Type II ratio test already fails unconditionally on these rows. The price gap holds at every sufficiently large prime `1 mod 8`, soluble or not.
 
-**Assessment / next test.** To use a regularity inequality on these cuts one would need a new *non-averaged* input controlling the signs of **residual** coincidences, not the size of the reserve. For example, form the multiset of residues `Z={2 a J : a|L, 1<J|Y}` and its image under `z↦−1/z`; a strict deficit in their combined support below twice the size of the **distinct** first support at any retained row contradicts (6). The sieve and the two branch prices give no such deficit. The constructed band is sparse and I would not assume a hit there; a forcing proof using other windows must explain how it evades the rational-center concentration, rather than charge a whole turn of saving to the subpower ordinary connector alone.
+**Assessment.** For `Z={2 a J mod k : a|L, 1<J|Y}`, a strict deficit `|Z∪(−1/Z)|<2|Z|` is **just a restatement** of a violation of (6), by injectivity of `z↦−1/z`. Neither the sieve nor the branch prices give this deficit, and I would not assume a hit in this sparse band. The polynomial loss precedes the ordinary comparison and does not distinguish solubility. Improving the ordinary connector alone would not supply the missing non-averaged control of residual divisor products.
