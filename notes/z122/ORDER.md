@@ -4,22 +4,24 @@
 
 Result: The two approach ratios `Y/v` need only exceed `4/5` (or `2/3` with negative sign) to force a payment, the same reversed-letter shape as THREE, or exact tangency. At strict overlap the thresholds are sharp; at tangency the signed ratios can both approach one while all nine full pivot tests at the three contact denominators miss.
 
-Label: PROVED (elementary, relative to [BRIDGE](../z121/BRIDGE.md) §§0,3 and [SPLICE](../z120/SPLICE.md) §§1–2 for the words, quadratic reciprocity; sharpness also uses Dirichlet; §5 also Siegel–Walfisz and the divisor bound, [SUMPROD_EXPAND](../z84/SUMPROD_EXPAND.md) §1 / [ES_JUGULAR](../z80/ES_JUGULAR.md) §11 for the two-unit-fraction criterion, [CROSS](../z121/CROSS.md) §3's harmonic method re-run below, [FRONTIER](../../FRONTIER.md) §2.1 for ★).
+Round two (§§7–9): A sufficiently distant companion in the paired-center test must have negative sign, and if `w>p/4` forces a ★ solution. From any odd negative prime `d<p/2` one can also expose two new affine labels with a smaller joint numerator; at the least nonresidue both are negative, but that is not payment.
 
-Scope: All `u,w` at a prescribed prime; no fixed `v`. Classification at supplied pairs, **not** a proof of supply, ES or eventual ES. The §5 obstruction is at soluble primes and concerns a supplied pair, not all pairs or neighboring labels.
+Label: PROVED (elementary, relative to [BRIDGE](../z121/BRIDGE.md) §§0,3 and [SPLICE](../z120/SPLICE.md) §§1–2 for the words, quadratic reciprocity; sharpness also uses Dirichlet; §5 also Siegel–Walfisz and the divisor bound, [SUMPROD_EXPAND](../z84/SUMPROD_EXPAND.md) §1 / [ES_JUGULAR](../z80/ES_JUGULAR.md) §11 for the two-unit-fraction criterion, [CROSS](../z121/CROSS.md) §3's harmonic method re-run below, [FRONTIER](../../FRONTIER.md) §2.1 for ★). Round two uses just elementary arithmetic, quadratic reciprocity and the two-term criterion proved in §5.
 
-Review: cross-model [Opus 5.5 §§0–3](../../data/z122/xreview/REVIEW_ORDER_OPUS.md), `e1143adba`, ACCEPT-WITH-FIXES on `fbdd37fa8`; F1–7 applied. Hand check of §§1–3, independent all-pairs replay at primes `1 mod 4` through 5981 and §3 family samples; upstream geometry and priority not re-audited. [Supplement S0–S6](../../data/z122/xreview/REVIEW_ORDER_OPUS.md) at `feda51834`: §§1–3 ACCEPT and §§4–6 ACCEPT-WITH-FIXES on `665ea4f18`; G1–4 applied. §4 and §6 checked by hand and finite replays, §5 construction and nine-slot tests sampled at 24 primes, asymptotic count audited by reading only.
+Scope: All `u,w` at a prescribed prime; no fixed `v`. Classification at supplied pairs, **not** a proof of supply, ES or eventual ES. The §5 obstruction is at soluble primes and concerns a supplied pair, not all pairs or neighboring labels. Round two uses positive representatives and extends both indices to `1,…,p−1` independently of the BRIDGE graph. No global bound forcing (18)'s exit.
 
-Triage: METHOD-CX (§5; other results candidate-level only)
+Review: cross-model [Opus 5.5 §§0–3](../../data/z122/xreview/REVIEW_ORDER_OPUS.md), `e1143adba`, ACCEPT-WITH-FIXES on `fbdd37fa8`; F1–7 applied. Hand check of §§1–3, independent all-pairs replay at primes `1 mod 4` through 5981 and §3 family samples; upstream geometry and priority not re-audited. [Supplement S0–S6](../../data/z122/xreview/REVIEW_ORDER_OPUS.md) at `feda51834`: §§1–3 ACCEPT and §§4–6 ACCEPT-WITH-FIXES on `665ea4f18`; G1–4 applied. §4 and §6 checked by hand and finite replays, §5 construction and nine-slot tests sampled at 24 primes, asymptotic count audited by reading only. Round two §§7–9: none.
+
+Triage: METHOD-CX (§5; other results for WAVES only)
 
 STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The negative label used for the stronger threshold requires a nontrivial character. Positive winding one has this sign automatically; widths alone are square-blind. |
-| F2 numerator eight | The two shears use `4`, not an extra factor of two in the ET multiplier. E.g. BRIDGE §2 pays 241 at odd multiplier; 131 outside the prime class. |
-| F3 composites | No supply or payment asserted at 4545. The prescribed level is prime, including for the centered inverses. |
-| F4 restricted | No ★ restriction. At 409 e.g. `(u,v,w)=(117,2,1)` gives a payment. At 3361 the ordering permits both `(34,5,5)` and `(841,10,29)`. |
+| F1 odd squares | The negative label used for the stronger threshold requires a nontrivial character. Positive winding one has this sign automatically; widths alone are square-blind. Round two requires a genuine negative label, in particular in (20). |
+| F2 numerator eight | The two shears use `4`, not an extra factor of two in the ET multiplier. E.g. BRIDGE §2 pays 241 at odd multiplier; 131 outside the prime class. Likewise (18)'s boundary uses `4|l+1`, not `8|l+1`. |
+| F3 composites | No supply or payment asserted at 4545. The prescribed level is prime, including for the centered inverses and (18)'s character computation. |
+| F4 restricted | No ★ restriction. At 409 e.g. `(u,v,w)=(117,2,1)` gives a payment. At 3361 the ordering permits both `(34,5,5)` and `(841,10,29)`. The narrower (18) boundary cannot be forced at the ★ zeros. |
 
 ## 1. Farey vertices before choosing the partner
 
@@ -242,3 +244,118 @@ Two tests for a further attack, neither a supply claim:
 * **Transpose the same Farey numerators before choosing the smallest centers.** At `p≡1 (24)` take the *positive* inverse `H₊=[−1/p] mod 4u` and `F=(EH₊−1)/(4u)`. The unshifted center modulo one is `F/E` by (1); give that label the second center `F/H₊` too. Opposite second centers mod one give Type I: by reduction they have the same `H₊=k`; the identity `4uF≡−1 mod k` then forces the two indices to sum to zero modulo k, and they both divide `(pk+1)/4`. This pays the inverse face `pY*_k` at `k=H₊` (not a restriction to §5's three labels). Also, at **any** negative `χ(u)` a label with `F≤3` pays Type I by itself. Indeed `χ(u)=(u|E)` by reciprocity (if u even then `E≡7 (8)`), so `(F|E)=1`. For `F=2` this requires `E≡7 (8)`, for `F=3` it requires `E≡11 (12)`. In either case `F|X_E=uS`. Hence `R=uF` divides `X_E²`, and `4R≡−1 mod E`. Thus `pR/X_E≡−1 mod E` is an available divisor ratio of `pX_E`, with the p-factor on one side only. The same proof works for `F=1` or more generally `F|uS²`. Compare [MIRROR](../z111/MIRROR.md) §18's determinant D at modulus `4u` and [SWITCH](../z121/SWITCH.md) §2's opposite-core test. No bound `F≤3` has been established here.
 
 A potential next step is to track the two reduced center lists jointly when passing to the first opposite-color descendant of a Farey edge: order by denominator in the first, and test a collision in the second **before** continuing to descendants with higher denominator. This would require using the actual residues of p, not arbitrary marked vertices of the tessellation. What is missing even for the first layout alone is a way to force shallow enough nesting or an endpoint hit somewhere at that p. Tangency, even with sign and both end ratios arbitrarily close to one, is insufficient for the indicated local tests.
+
+## 7. Round two — simultaneous centers: a size-free divisibility
+
+This part is independent of the interval proofs. Use the objective of [MINIMUM](MINIMUM.md) §7 (`3c564d073`, provisional), after [WILD](WILD.md) §9 (`669e02642`). All the identities and exits needed here are proved below. **Change of notation and domain:** now `p≡1 (24)` is prime, `1≤u,w<p` without the BRIDGE half cutoff, and **K** denotes a positive inverse, not (2). Put
+
+    E=[−p]_{4u},   K=[−1/p]_{4u},     S=(p+E)/(4u),   R=(pK+1)/(4u),
+    F=(EK−1)/(4u)=KS−R,              X=E−F,   U=K−F.
+
+Brackets denote least positive residues. At w use `W,H,Z,V,G,Y,D₁` respectively, so `Y=W−G, D₁=H−G`. The two centers modulo one are `F/E,F/K` and `G/W,G/H`. All four are reduced and strictly between 0 and 1 since `E,K<4u`, both `3 mod 4`, and likewise at w. Price the *same* pair twice:
+
+    A=FW+GE−EW=EG−XW,      B=FH+GK−KH=KG−UH,     Γ=max(|A|,|B|).
+
+If A or B vanishes the corresponding opposite divisors at `X_E` or `pY*_K` pay as in §§5–6: reduction gives equal denominators of the two centers, and `4uF≡−1` at either denominator, likewise at w. We henceforth take `AB≠0`. The intended search requires at least one of `χ(u),χ(w)` negative, `χ=(·/p)`.
+
+**A forced input and why not to insist on a balanced one.** At any odd negative `d<p/2` take `u=(p+d)/2`, `w=(p−d)/2`. With `k=[−1/p]_{2d}`, `l=2d−k`,
+
+    S=Z=1,    E=p+2d,    W=p−2d,    R=(pk+1)/(2d),    V=p−R,
+    K=2R+k,   H=2V−l,    F=R+k,     G=V−l,
+    A=−2,     B=−1−kl.
+
+Indeed `R,V∈[1,p)` from `2dR=pk+1`, `2dV=pl−1`. The identities `4uR=pK+1, 4wV=pH+1` with those bounds imply both canonical inverse conditions, including `0<H<4w`. The determinants follow using `Rl−Vk=1`. This gives the complementary seed shared with MINIMUM §9, **not** a BRIDGE candidate: `u>p/2`, and `R+V=p`. For q the least positive nonresidue one has `q<√p` (else division of p by q gives positive smaller quotient and remainder of opposite signs); hence one gets two negative labels at `d=q`. For a lower price, MINIMUM §10's test `u=q,w=1` gives `A=3F−E, B=3F−K`, both of absolute value below `8q`. The paper there treats complementary minimizers; here we allow arbitrary companions and attack disparate sizes.
+
+**Two-product identity.** At *every* pair there is an integer L satisfying
+
+    n=(4wA+E)/W=EH−4wX,       m=(4wB+K)/H=KW−4wU,
+    L=nU−KA=mX−EB=(EK−nm)/(4w)=(XU−AB)/G,
+    4w XU=EK G−L−KA−EB.                                            (16)
+
+In particular the large partner's actual charge **divides the difference between the two errors multiplied and a fixed product at the other end**. To check this use `WH=4wG+1` in the first row. Then `n(m+4wU)=K(4wA+E)`, and similarly with the two interchanged. Expand `(EG−XW)(KG−UH)` for the other expression. Finally `nU+EB+4wXU=EKG`.
+
+Here are consequences for **any** start u, not assuming optimality. Unless `L=0`,
+
+    G≤XU+Γ²,
+    w≤4u(u+Γ²)     if XU>1,         w≤4u²(1+Γ²)    always.             (17)
+
+Indeed put `t=(XU−1)/F=4u−E−K+F≥0`. At `XU>1`, `EK=4uF+1≤4u XU` and always `EK≤(4u−1)²`. Use `G,|L|≤XU+Γ²` in the last line of (16), with `E+K≤8u−2`. For (17)'s first scale this gives `4w≤16u²+4uΓ²+1+Γ²+8uΓ≤16u(u+Γ²)`. For the second use `2Γ≤1+Γ²`. When `XU=1`, `E=K=4u−1` since `E=K=F+1`. Then `p≡1 mod 4u` and `χ(u)=+1` by reciprocity; this exception to the first scale is unnecessary for negative u.
+
+## 8. The only possible distant companion has a forced sign and a boundary exit
+
+**Theorem.** If `L=0` then
+
+    A=−U,     B=−X,       χ(w)=−1,
+    E | p+1−4u K(Z−1),            (E,K) | p+1.                         (18)
+
+In particular the branch pays ★ if `Z=1` (equivalently `w>p/4`), if `XU=1`, or more generally if `(E,K(Z−1))` has a prime factor `3 mod 4`. Otherwise `4u< (Γ+1)²`. Thus (17) always binds when w is positive in character. It also binds for a hypothetical failure with `w>p/4`, **even if w is negative**. This changes the search position: no payment at either displayed index is required.
+
+*Proof.* From (16) and `(U,K)=(X,E)=1`, `U|A`, `X|B`. Since `AB=XU` we have `n=±K, m=±E` with matching signs, necessarily minus since `n,m≡1 mod 4`. In particular
+
+    4wU=K W+E,     4wX=E H+K,     XW=EG+U.
+
+Write `g=(E,K)`. Then `g|w` since `(g,U)=1`; also `g|W−1` by the last equality since `X≡U≡−F mod g`. Hence `p≡−1 mod g`. Put `a=E/g, b=K/g, h=w/g`. From `4hU=bW+a` we get `pb≡a mod 4h`; a and b are units modulo `4h` by coprimality. Thus
+
+    χ(h)=(h|a)(h|b)=(b|a)(a|b)(X|a)(U|b)=(-1|a),
+
+where `|` indicates Jacobi. For the first equality use reciprocity on `ab≡1 mod 4`, `ab≡p b² mod 4h`, including `ab≡1 mod 8` when h even. For the second use both displayed equations divided by g. For the last, `a≡b mod 4` and `(X|E)=(U|K)=χ(u)`: `4uX≡1 mod E`, `4uU≡1 mod K`, and both `−E` and `−K` have the sign of p at each odd prime of u, with `E,K≡7 mod 8` if u even. Removing g from both symbols preserves their product since `X≡U mod g`. Finally `χ(g)=(-1|g)` and `E≡3 mod 4` give `χ(w)=−1`.
+
+For the transfer use `pF=ER−S` and `(KZ−U)4w=pK−E`. Put `C₀=KZ−U`. Then
+
+    EV=pX−C₀,      S−C₀=E(R+V−p).
+
+Indeed multiply the second of the three displayed factor identities by p and use `4wV=pH+1`. This gives `S≡C₀=F+K(Z−1) mod E`. Now `p=4uS−E` and `4uF≡−1 mod E` prove (18). If `Z=1` then `E|p+1`; if `XU=1` then `E=K`, also sufficient. Any prime `l=4C−1` dividing `p+1` gives `p=4Cz−1−z`, `z=(p+1)/l`, with denominators `Cz,pC,pCz`. Otherwise `t>0` and
+
+    4u=F+t+X+U≤XU+X+U≤(Γ+1)²−1
+
+since `Ft=XU−1`. ∎
+
+**A restriction even before the distant range.** If `E≤W` and either `A<0` or `W≥2E`, then
+
+    4u < 2(2Γ+1) E.                                                  (19)
+
+The same statement holds on interchanging the layouts, i.e. `K≤H` and either `B<0` or `H≥2K`, with K on the right. To see it put `D=4w−W`. Then `W|E+A D`, and the dividend is **not zero**. Otherwise `A=−a`, `E=aD`, `n=A` and `4wF=n+E(4w−H)` imply `a|4w` by `(a,F)=1`. But `a|W` by `A=FW+GE−EW`, so `a=1`, impossible since `D≡1 mod 4`. Thus `D≥W/(2Γ)` by size (when `A<0`, in fact `D≥(E+W)/Γ`). Consequently `D₁/H=(D+1/H)/(4w)>1/(2Γ+1)`. If `FH≥Γ`, use `KD₁=FH−B≤2FH` to bound `K/F`; otherwise `K≤FH+Γ<2Γ`. Now `4u/E<K/F` gives (19).
+
+**Example.** At `p=358681≡1 (840)` (primality by trial division through 598), `u=17,w=321318`, the rows `(E,K,F,S),(W,H,G,Z)` are `(19,43,12,5275),(926591,473519,341374,1)`. Here `A=−31,B=−7`, `G>XU+Γ²` and `w>4u(u+Γ²)`. Neither `F|uS²` nor `G|wZ²` holds. The boundary transfer gives `p+1=19·18878`.
+
+## 9. Back to one actual source: two signed remainders and a simultaneous drop
+
+To seek supply rather than just bound Γ, I also tried continuing *from* a negative d before the reset to `w=1`. Here the letters are local. Take any odd negative prime `d<p/2`, in particular the least nonresidue. Use the **signed** representatives
+
+    −p≡σ W,      −1/p≡τ T      mod 4d,      0<W,T<2d,     σ,τ∈{1,−1}.
+
+Thus `W≡−σ`, `T≡−τ mod 4`. Neither W nor T is 1: that would give `p≡1 mod d`, of positive sign. In §7's complementary pair, T is k if `k≡3 mod 4`, l otherwise. Define
+
+    S=(p+σ W)/(4d),   U=(p T+τ)/(4d),   λ=(WT−στ)/(4d),
+    a=⌈d/T⌉,   b=⌈d/W⌉,      c=aT−d,      e=bW−d.
+
+All are positive integers; `a,b,c,e,λ<d`, `U<p/2`. The strict bounds on c,e follow separately for a divisor below d (remainder less than that divisor, which cannot divide d here) or above d (the divisor is below `2d`). In particular **three** charges are below d, but their signs matter.
+
+**Actual endpoints.** The two further labels
+
+    M=4aU−p,      Q=4bS−σ
+
+satisfy
+
+    dM=p c+τ a,          dQ=p b+σ e,
+    MT=4U c+τ,           p=QW−4S e,      U=ST−σλ.                     (20)
+
+These follow by substitution. They ensure `0<M,Q<p` and `χ(M)=−χ(a)`, `χ(Q)=−χ(e)`. Thus either a or e gives a strictly smaller negative prime factor, or both new labels are negative. In particular **both are negative at the least nonresidue** and there `M,Q≥p/d−1`. This uses the actual quotients of p; the two large labels need not be primes or distinct. Put
+
+    h=(ce−στ ab)/d = 4abλ−d−c−e.
+
+Then `0≤h<d` since `ab≤(2d−1)²/(4d−1)<d`, and the simultaneous identities are
+
+    bM−cQ=−σ h,       eM−στ aQ=p h.                                 (21)
+
+Thus when `h=1` one obtains genuine Farey neighbors `b/Q,c/M` on two negative labels at the least d. This is **not** the joint unit test for the two layouts. When `h=0`, coprimality `(a,c)=(b,e)=1` gives `c=b,e=a`, so `W=4aλ−1`, `T=4bλ−1`, `σ=τ=+1`, `Q=M`, `d=4abλ−a−b`. In this case `p=(4aλ−1)(4bS−1)−4aS` is a K4 (compare [SHORTCORE](../z120/SHORTCORE.md) §1), not by itself a payment.
+
+**Pricing the drop.** The following interventions can all be tested on (20) before descending to any new prime factor.
+
+* For `σ=+1`, `e|b²S` pays II at the static face `p(Q+1)/4`. Indeed `Q=4bS−1`, `eS|(bS)²`, and `4eS≡−p mod Q`. Therefore `eS/(bS)≡−p mod Q` is a ratio of divisors, giving the required opposite pair in the budget `p b S`. If `e≤3` then even `e|S`: `(d|W)=−1` by reciprocity from `p≡−W mod d`, so `(e|W)=1`. At e=2 or 3 this forces respectively `W≡7 mod 8` or `W≡−1 mod 3`, whence `e|dS` and `(e,d)=1`.
+* For `τ=+1`, `c|U a²` pays I. Indeed the actual label U of negative sign has least inverse T (`4U>T`), additive label M and charge c by (20), since `M<4U` by `c<T`. Use §6, including the exit for `c≤3`. In the joint `σ=τ=+1` case the same holds at d with charge λ and test `λ|dS²`. Here `4λc≡1 mod T`, `4λe≡1 mod W`. These are **two different small remainders** paired with one common price, not independent samples. The `c`-trial is also the first transfer in MINIMUM §10; the `e`-trial changes to a static level.
+* In the other branches `(λ|W)=(λ|T)=−1`, so in particular λ is not square. Indeed `(d|W)=(d|T)=−1` by reciprocity, using `p≡−σ W` and `pT≡−τ mod d` and the matching residue classes modulo four. Thus `(λ|W)=−(−στ|W)` and likewise at T. In particular when `τ=−1`, `MT=4U c−1`: the positive charge at U is **`M−c`**, not c. To see it, `4U>T` holds since `(p−d)T>1`, and `M<4U` by (20); the inverse is `4U−T`. Similarly `σ=−1` gives `Q≡1 mod 4`, not the static label needed above.
+
+The signs are a real gap: at `p=3361,d=11` one gets `σ=τ=−1`, `W=17,T=13`, `λ=5`, `a=b=1,c=2,e=6`, and `h=1` with `M=611,Q=305`. This is a solved prime (see §0). More fundamentally a fall in the small arithmetic numerator is not automatically a fall **at p**. The tempting recurrence replaces `W,T` by `4aλ−W,4bλ−T`; their product is `4λh+στ` by expansion. But the new first entry is `σ p−4σ dS mod 4λ`, not generally `σ p`. In the favorable branch `σ=τ=+1`, keeping that congruence would require `λ|dS`, already sufficient to pay.
+
+**Remaining bridge.** The test in §8 spends no common-label assumption on the actual payment: if a small-Γ pair has sufficiently distant charges, `Z=1` alone forces a factor of `p+1`. For the surviving `Z>1` resonance, `C₀=K(Z−1)+F` is an actual divisor of `(pK−E)/4` with `C₀≡S mod E`. A next step would be to move among **those** divisors while decreasing `Z−1` or forcing a common `3 mod 4` prime in (18), retaining the two simultaneous congruences, rather than recursing on the reduced charges of (21) alone. There is also no proof that an optimizer reaches the distant regime in the first place. Neither the negative endpoints in (20) nor the determinant bounds here force a hit at every p.
