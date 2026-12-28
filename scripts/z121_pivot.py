@@ -48,7 +48,44 @@ def partners(p, m, terminals):
                     yield n, w
 
 
+def adjacent_checks(p, sources):
+    labels = set()
+    for A, t, v, B in sources:
+        d = (A + 1) // (4 * t) * ((B + 1) // (4 * v)) * 4 - p
+        labels.update((d, 5 * d, A, B))
+    print('adjacent labels', len(labels))
+    for k in sorted(labels):
+        assert k % 4 == 3 and k % p != 0
+        for name, n in [('ordinary', p * ((p + k) // 4)),
+                        ('static', p * ((1 + k) // 4)),
+                        ('dual', (1 + p * k) // 4)]:
+            residues = set()
+            for i in range(1, isqrt(n) + 1):
+                if n % i == 0:
+                    residues.update((i % k, (n // i) % k))
+            if any((-x) % k in residues for x in residues):
+                print('split', k, name)
+
+
+def shift_three_checks():
+    # The dual launch at the ordinary pivot trap.
+    p = 2521
+    assert 4 * 1891 == 3 * p + 1 and 4 * 29 * 326 == 15 * p + 1
+    assert (29 + 1891) % 3 == (326 + 1) % 3 == (29 + 1) % 15 == 0
+    assert pow(29, (p - 1) // 2, p) == p - 1
+    # The two-sheet failure at five and an ES solution elsewhere.
+    p = 14281
+    for n in (p, 3571, 10711, 1787, 26777):
+        assert all(n % i for i in range(2, isqrt(n) + 1))
+    assert [4 * 3571, 4 * 10711, 8 * 1787, 8 * 26777] == [
+        p + 3, 3 * p + 1, p + 15, 15 * p + 1]
+    assert 3571 % 3 == 10711 % 3 == 1 and 1787 % 15 == 26777 % 15 == 2
+    a, b, c = 3572, 8054484, 76517598
+    assert 4 * a * b * c == p * (a * b + a * c + b * c)
+
+
 def main():
+    shift_three_checks()
     p = 272329
     assert all(p % i for i in range(2, isqrt(p) + 1))
     m = (30971, 29, 121, 123419)
@@ -66,6 +103,7 @@ def main():
             print('square signs', [sum(pow(m[0], (p - 1) // 2, p) == s for m in sources)
                                     for s in (1, p - 1)])
             print('example terminal', terminals[0])
+            adjacent_checks(p, sources)
         if p == 33601:
             m = (11, 1, 1, 4 * 3055 - 1)
             assert m in sources

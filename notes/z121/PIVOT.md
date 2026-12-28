@@ -2,17 +2,17 @@
 
 ## §0
 
-Result: An exact pivot to the new integer `(p+rd)/4` pays under a divisibility condition (§2), but the whole two-atom determinant-one pivot misses every positive defect-five start at 2521 and all but a power-saving fraction of the signed supply of `UNWIND` §12 at each large prime (§§3–5).
-Label: PROVED (algebra, §4 relative to z79 `ANALYTIC_PUSH` §2; supply comparison relative to z120 `UNWIND` §12); EVIDENCE (exact finite checks with one engine, §5).
-Scope: Full Type II as the terminal, unrestricted signed partner with row or column ties. Not arbitrary many-factor products, new defect supply, Type I escapes or a proof/disproof of ES.
-Review: none
+Result: At either type every hard prime has a negative launch at shift three below defect `8q` (least nonresidue `q`), and defect five there forces an integral exit (§6), but signed two-atom pivots miss all positive defect-five starts at 2521 (finite, §5) and handle only `O(p^.489)` launches (2), a fraction `≪p^(−.00088)` of the z120 `UNWIND` §12 supply per prescribed `(t,v)` at each large prime (§4).
+Label: PROVED (algebra, §4 relative to z79 `ANALYTIC_PUSH` §2; supply comparison relative to z120 `UNWIND` §12); CERTIFIED (§5 two-atom checks, two engines at the six primes listed); EVIDENCE (one-engine additional checks in §§5–6).
+Scope: §§1–5 have full Type II as the terminal with unrestricted signed partner and row or column ties. §6 treats both types at one fixed shift; the launch need not be active and need not reach defect five. No exclusion of general Type I escapes or many-factor products, no proof/disproof of ES.
+Review: Cross-model (Opus) [REVIEW_PIVOT_OPUS](../../data/z121/xreview/REVIEW_PIVOT_OPUS.md), ACCEPT-WITH-FIXES on `c6abecfe6` (§§1–5 before the Type I detour; z79 and z120 inputs taken as cited, independent finite replay). Form fixes incorporated. §5 Type I detour and §6 not covered.
 Triage: BARRIER-SCOPED / METHOD-CX
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|At a terminal, `a=4gjD−1` below divides `gp+j`; reciprocity gives `(gj/a)=+1` and `(p/a)=−1` (Jacobi), impossible for squares. No mixed solutions excluded.|
-|F2 C-even / numerator 8|Both parities of `D` below are allowed. The decoder at eight needs even `D` (`EISEN` §6); the pivot does not force that. The §2 triangular example has `D=11`. No implication at `8/131,8/241`.|
+|F1 odd squares|At a terminal, `a=4gjD−1` below divides `gp+j`; reciprocity gives `(gj/a)=+1` and `(p/a)=−1` (Jacobi), impossible for squares. The §6 negative sign is unavailable too. No mixed solutions excluded.|
+|F2 C-even / numerator 8|Both parities of `D` below are allowed. The decoder at eight needs even `D` (`EISEN` §6); the pivot does not force that. The §2 triangular example has `D=11`. At 241, `(p+15)/4=64` but `(15p+1)/4=904` with `113≡8 mod 15`; the §6 factor-2 test is not a twofold divisibility condition on the output denominators. No implication at `8/131,8/241`.|
 |F3 composite zeros|No blanket positive implication, in particular none at 4545. The pivot algebra is valid with an odd composite too; the cited large-prime supply is not.|
 |F4 restricted zeros|Both levels vary freely, including at the 14 star zeros. §5 checks 409,577,5569,3361. At 2521 the obstruction holds even allowing all ten ordered terminals, not just a López line.|
 
@@ -35,7 +35,7 @@ Here all letters are positive integers by both ties. This gives `p=4Djk−(j+k)/
 
     M=−W N   or   M=−N W.                                           (1)
 
-We also test (1) with `W` replaced by `W⁻¹`. The minus sign is necessary on the diagonals modulo four. In (1) itself keeping both atoms positive cannot work. There is no restriction on intermediate changes, word lengths or letter sizes, only on the stated net comparison. Also (1) covers scalar-normalized binary products `M N` or `N M` paying up to sign: rearranging gives (1) with the adjugate partner, which exchanges row and column ties. Even if the two determinants were initially unspecified in such a product, its equation `M=c W adj(N)` or its right analogue forces `c=±1` by primitivity of all the atoms (use the diagonal tied to the top-right slot) and unimodularity. Flipping both off-diagonal signs of `W⁻¹` gives another terminal. No claim for a word of three or more independent atoms whose complementary product is not an atom.
+We also test (1) with `W` replaced by `W⁻¹`. The minus sign is necessary on the diagonals modulo four. In (1) itself keeping both atoms positive cannot work. There is no restriction on intermediate changes, word lengths or letter sizes, only on the stated net comparison. Also (1) covers scalar-normalized binary products `M N` or `N M` paying up to sign: rearranging gives (1) with the adjugate partner, which exchanges row and column ties. Even if the two determinants were initially unspecified in such a product, its equation `M=c W adj(N)` or its right analogue forces `c=±1`: `W⁻¹ M` is integral and `adj(N)` primitive (use the odd diagonal tied to the top-right slot), so `c` is integral; primitivity of `M` then forces the unit. Flipping both off-diagonal signs of `W⁻¹` gives another terminal. No claim for a word of three or more independent atoms whose complementary product is not an atom.
 
 ## 2. A positive transfer and why it is narrow (PROVED)
 
@@ -88,7 +88,7 @@ With `Z=max(T,p^(−.02)V)`, the minimum in the numerator is `≪p^(.49+3η)/Z`.
 
 ## 4. The incidence loss at every prescribed prime
 
-**Theorem (PROVED rel. [z79 ANALYTIC_PUSH §2 (1)](../z79/ANALYTIC_PUSH.md), including z78 conductor enlargement, Weil, stationary phase and the second derivative test).** At a fixed sufficiently large prime `p≡1 mod 4`, for every prescribed `t,v` above, at most `O(p^.489)` launches (2) admit (1). In contrast [UNWIND §12.2](../z120/UNWIND.md) gives `≫p^(.49−ρ)/(tv)≥p^.48988` launches satisfying (2) **with** its signs, ordering and prefix tests (relative to its twisted and untwisted discrepancy bounds). Thus even reselecting both levels arbitrarily in a signed partner leaves a power-saving fraction at most. Not an exclusion of a single well-chosen start.
+**Theorem (PROVED rel. [z79 ANALYTIC_PUSH §2 (1)](../z79/ANALYTIC_PUSH.md), including z78 conductor enlargement, Weil, stationary phase and the second derivative test).** At a fixed sufficiently large prime `p≡1 mod 4`, for every prescribed `t,v` above, at most `O(p^.489)` launches (2) admit (1). In contrast [UNWIND §12.2](../z120/UNWIND.md) gives `≫p^(.49−ρ)/(tv)≥p^.48988` launches satisfying (2) **with** its signs, ordering and prefix tests (relative to its twisted and untwisted discrepancy bounds). The upper bound covers all of (2), not just the signed supply. Thus even reselecting both levels arbitrarily in a signed partner leaves a fraction `≪p^(−.00088)` of that supply per prescribed `(t,v)`. Not an exclusion of a single well-chosen start.
 
 **Proof.** Count all terminals as in §1. Fixing `e` costs `p^o(1)` by `4Djk=p+e`. Fixing any two of `g,j,D` also costs `p^o(1)`: use the divisor factorizations of `4g²Dp+1`, `gp+j`, or `p+4j²D` in [Z57_BFII §1](../../Z57_BFII.md); the split of `D` costs only divisors. When `j≤k`, `gjD≤p/e`. Thus in dyadic boxes of these letters and `e` we have at most `p^o(1) min(e,(p/e)^(2/3))≤p^(.4+o(1))` terminals, and likewise swapping `j,k`. This handles the constant term of (5).
 
@@ -101,10 +101,32 @@ The first entry counts `g,i,l` and then factors `4g²Dp+1`. The second counts `e
 
 If `g≥p^.004`, multiplying the first two bounds gives `P²≤p^(.51+2η+o(1)) Z/g`, so `P/√Z≤p^(.253+η+o(1))`. If `g<p^.004` and `Z≤p^.154`, the first gives `P/√Z≤p^(.02+o(1))Z^(3/2)≤p^(.251+o(1))`. Otherwise the third gives exponent at most `13/41+.004(1+2/41)−.077+o(1)<.245`. Combining with (5) and summing boxes gives the claim, since `.235+.253+3η<.489`. All estimates are upper bounds with `p` fixed. ∎
 
-## 5. Least nonterminal defect: an exact finite failure
+## 5. Least nonterminal defect: an exact finite failure (CERTIFIED for the two-atom test)
 
 At each hard prime `r=5` is attained by `s=t=v=1, u=(p+2)/3`. This is the least possible determinant above one, not necessarily an active negative start. At **2521** none of the 24 positive row atoms of determinant five pays by (1), even though twelve have `(A/p)=−1` and there are ten terminals, e.g. `[111,14;7,8903]`. The individual activated `r=5` example `[11,1;1,12219]` at 33601 in UNWIND §13 fails as well; other starts there do pay.
 
-Replay (one engine, EVIDENCE): `ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z121_pivot.py`. At `G=0,1`, `0<d≤s+u+G` implies `s≤(p+G+1)/3` and `p/(4s)<u≤(p+G+s)/(4s−1)`. Factor `su+Gd` as §2, testing `d|x+u,y+s` to recover **every** `t,v`. For each `M,W`, the partner is now unique per side and orientation in (1), with both ties and zero slots tested directly. At 409,577,3361,5569 the terminal counts are `20,24,8,50` and pivotable determinant-five starts `12/20,22/28,8/28,16/50` respectively.
+Replay (author engine; independent Opus direct level loop and Type II enumeration at all six primes in the review §1.2): `ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z121_pivot.py`. At `G=0,1`, `0<d≤s+u+G` implies `s≤(p+G+1)/3` and `p/(4s)<u≤(p+G+s)/(4s−1)`. Factor `su+Gd` as §2, testing `d|x+u,y+s` to recover **every** `t,v`. For each `M,W`, the partner is now unique per side and orientation in (1), with both ties and zero slots tested directly. At 409,577,3361,5569 the terminal counts are `20,24,8,50` and pivotable determinant-five starts `12/20,22/28,8/28,16/50` respectively.
 
-**Gap (Assessment).** No way found to force a new split of `su+Gd` with the two required residues. Nor does an arbitrary signed determinant partner guarantee the net change has a one-turn factorization: (4) makes that an additional restriction even after removing the old prefixes. A descent which changes the defect before this test or makes a Type I exit is not ruled out. ES remains open.
+**Type I detour at the trap (EVIDENCE, author engine).** At 2521 the 33 distinct labels `k∈{d,5d,A,B}` from those starts have no ES completion at **any** of the ordinary denominators `(p+k)/4` (thus neither lower nor upper shift of §2 works, even releasing the entire factorization and allowing Type I), or static denominators `p(1+k)/4`. But the dual denominator `p(1+pk)/4` works at `k=15,35`. In the replay all labels are `3 mod 4` and prime to `p`. The three residuals are `k/n` with `n=p(p+k)/4,p(1+k)/4,(1+pk)/4` respectively. The exact test is two divisor residues of `n` opposite mod `k`: by `(ky−n)(kz−n)=n²`, the smaller factor divided by `n` is a ratio of divisors, and conversely every ratio gives a factor and its complement.
+
+## 6. A defect with a sign that suffices — on the shift-three row only (PROVED)
+
+Write `(P,C)=(p,1)` for II or `(1,p)` for I, `p` in a hard class, `q` its least positive nonresidue. Let `χ=(·/p)`. For `r≡5 mod 8` set
+
+    m=(P+3C)/4,     n=(P+3Cr)/4.
+
+A launch is a pair of positive factorizations `m=su, n=xy` with `3|x+u,y+s`, so `t=(x+u)/3, v=(y+s)/3`. The formulas reduce to §1 in II. Then
+
+    3tv−st−uv=C(r−1)/4,    (4st−C)(4uv−C)−4Ptv=C² r.
+
+Call it negative if `χ(sx)=−1`. This is the original sign `χ(A)` in II since `3A=p+4sx`; on I it is the product sign, **not** a diagonal test. At `r=1` the same equations are terminal on either sheet: `3=s/v+u/t`, and splitting `t,v` by their gcd gives the pair criterion below. No prefix requirement.
+
+**Launch and sheet change.** Every hard prime has such a negative launch with `r<8q` on each sheet. Indeed for any prime nonresidue `ℓ≠2,3` take the least positive `r≡5 mod 8` with `3Cr≡−P mod ℓ`. Then `r<8ℓ`; `n` is even and divisible by `ℓ`. Use `s=1,u=m`, and `x=ℓ` or `2ℓ` chosen `−1 mod 3`. Both inventories are `1 mod 3`, and `χ(2)=+1`. If `m` has no negative prime factor, every negative launch in turn gives a negative prime `ℓ|n`. Thus one can restart on either sheet below `8ℓ`, a strict drop if `8ℓ≤r`; at the opposite sheet the new defect `r'` satisfies `9rr'≡1 mod ℓ`. No bound forcing a drop for a large private `ℓ`.
+
+**At `r=5`, a negative launch exists iff there is a paying pair at 3 or 15 on this sheet.** A paying pair at `k` means opposite divisor residues in `L=(P+Ck)/4` modulo `k`. Cancel the common gcd of the divisors to write `L=Dab`, `a+b=gk`; then `P=4Dab−C(a+b)/g`. In II use §1. In I the denominators are `gDa,gDb,pDab` by substitution; `p∤Dab` and `g≤2L/k<p`.
+
+For `z|m`, reciprocity gives `χ(z)=(z/3)`. So a negative divisor pays at 3, and one can use it for `u` and take `x=1` to launch negatively (`m≡1 mod 3`). With no such divisor, negative launch is exactly existence of a negative prime factor of `n` by the preceding construction with `r` kept at 5. At this defect, for `z|n`, `χ(z)=(z/15)`: at each odd prime factor `p` is congruent to `−15` or `−1/15`, and 2 has sign +. The kernel mod 15 is `H={1,2,4,8}`. If all prime factors are in `H`, no pair pays since `−1` is outside. Conversely take a prime factor outside. At residues `7,13,14`, multiply the factor by 2, pair with 2, or pair with 1 respectively. At residue `11`, its complement is `14` or `11` because `n≡4` or `1 mod 15` in the hard classes. In the latter case the complement is even, so **half the complement** is `13` and can be paired with 2. This also handles `2∥n`, extending the `4|n` argument of [z72 ROUND2](../../data/z72/counter_tail/ROUND2.md) and [z98 INDEX §12](../z98/INDEX.md). A pair at 15 requires a negative divisor since its ratio is `−1`; this proves both directions.
+
+At **2521** the I launch `s=1,u=1891,x=29,y=326` pays at 15. But already **14281** has no negative launch at five on either sheet. The respective `m` are `3571,10711`, primes `1 mod 3`; the `n` are `2·1787,2·26777`, both odd cofactors prime `2 mod 15` (trial division). This is not an ES failure: `1/3572+1/8054484+1/76517598` works (z72 ROUND2).
+
+**Gap (Assessment).** The signed restart reaches an inventory with an actual negative factor, not necessarily one where its residue can be adjusted as at 15. Outside shift three there is no general way here to force a second split of `su+Gd` with the two required residues. The signed determinant test (1) imposes an additional restriction even with arbitrary partner levels. Other descents and ES remain open.
