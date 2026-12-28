@@ -138,3 +138,31 @@ in the notes.
   * The four committed lane scripts match `scripts/z122_*.py`, and the 44 reports match `data/z122/xreview/`.
 * **Citations.** Every cited note and section number exists (checked mechanically). No master quotes a result that z122
   refutes or downgrades, so no immediate error propagation is owed.
+
+## S1. Recheck of the corrected export (`ebbadee91`)
+
+Scope: `git diff 6a02b6808..ebbadee91 -- FRONTIER.md WAVES.md`, read against §§2–3 above and the cited note sections
+already read for the main review. This is a rapid recheck, not a re-audit: no new experiments, no proof checks and no
+other files.
+
+**Verdict: ACCEPT.** F1–F4 are fixed, and no new error was introduced.
+
+* **F1.** The FRONTIER §7 item "Finish a defect descent" is rewritten in place. It now states FREEDOM §2's iff with both
+  ranges: `m≤√p/(48q)`, and `√p/(144ℓ)` via the hub. The REM traps are rescoped to specified rows and monotone resets,
+  each escaped by one uphill rebound using its planted witness. The superseded "trapped start" sentence is gone. WAVES
+  states the equivalence. ✓
+* **F2.** RIGID is now cited as §§1–6 and ROUND as §§5–6 (plus §§9–11) in both files, so the conditional §7 material is
+  no longer cited under PROVED. ✓
+* **F3.** WILD §§3–6 is added to the FRONTIER "Return at cost one" line and to the WAVES `−` line. Both state the
+  condition (quantitative prime tuples) and the minimum-product, not minimum-length, scope. ✓ Nit: `k` is WILD's local
+  `4^m h−1` and is undefined in FRONTIER; "through the cycle's product level" would avoid that.
+* **F4.** The R line cites this report and marks the strategy screen as local. ✓
+* **Recommendations applied:**
+  * Dedekind ERH is named, and the hypothesis is shown to follow from Dirichlet GRH via Ankeny.
+  * The new line is merged into "Defect resets".
+  * The BACK and FUSION scopes are explicit.
+  * The LOAN §§1–4 clause matches §1 items 1–2.
+  * The SHEETS Schinzel dependence and the EVIDENCE caveat are present.
+  * The WILD2 clause now has χₚ(u)=−1 and says "designed chain".
+  * Review pointers are added, and the Liu II/z75 comparison is included.
+* **Caps.** The WAVES z122 entry is still 10 lines, STATUS is 249 lines, and FRONTIER §6 still has one line per item.
