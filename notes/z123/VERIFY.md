@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On any shortest path to a prescribed negative Fricke cell, **every** one-half loan supplies full Type II directly by splicing; one leaving any negative letter after free reduction exists **iff** there is a second shortest word pair *and* full Type II holds.
+Result: On any shortest path to a prescribed negative Fricke cell, **every** one-half loan supplies full Type II directly by splicing; one leaving any negative letter after free reduction exists **iff** there is a second shortest word pair *and* full Type II holds. R2: a signed one-edge construction on a shortest path at a cell M constructed by (5)–(6) with `r_M=3`, on an infinite progression in `1 mod 840` inside one explicit Type II family.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1, [LOAN](../z122/LOAN.md) §§2,3 and [THREE](../z122/THREE.md) §§8,12. §3 PROVED by substitution rel. also [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12 for shortestness, independently replayed below. §4 shortest-path table and length minima CERTIFIED (two engines for the eight listed primes ≤3361, author engine only at 5569).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1, [LOAN](../z122/LOAN.md) §§2,3 and [THREE](../z122/THREE.md) §§8,12. §3 PROVED by substitution rel. also [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12 for shortestness, independently replayed below. §4 shortest-path table and length minima CERTIFIED (two engines for the eight listed primes ≤3361, author engine only at 5569). R2 §§5–6 PROVED relative to the geometry above and Dirichlet; §7 at 7681 PROVED by substitution rel. also GEOM_LATTICE §7.2; §7 local screen CERTIFIED (one author engine, Opus replay and hand check of enumeration bounds, no second engine).
 
-Scope: Genuine prime `p≡1 (4)`, undeleted directed graph, fixed negative cell, shortest **winding**, one contiguous reversal inside one half. No proof of Type II supply or of ES. In particular supplying ties is not a construction of the signed target.
+Scope: Genuine prime `p≡1 (4)`, undeleted directed graph, fixed negative cell, shortest **winding**, one contiguous reversal inside one half. No proof of general Type II supply or of ES. In particular supplying ties is not a construction of the signed target. The R2 progression does **not** assert `r_sym=3` or avoidance of simpler ET families. The §7 exclusions concern (5),(7) only.
 
-Review: cross-model [Opus at `735e21a4a`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `cd6266979`, ACCEPT-WITH-FIXES (F1–6 addressed). §§1–4 line by line, full author replay, independent table enumeration except 5569, independent checks of (4) and of actual §3 interleavings. Upstream geometry and graph completeness taken as inputs; no all-loans brute force. [Supplement on `20a4866e6`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `78b318339`, ACCEPT-WITH-FIXES (also F7 addressed). Length control by hand, author replay throughout, independent direct-reduction minima except 5569.
+Review: cross-model [Opus at `735e21a4a`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `cd6266979`, ACCEPT-WITH-FIXES (F1–6 addressed). §§1–4 line by line, full author replay, independent table enumeration except 5569, independent checks of (4) and of actual §3 interleavings. Upstream geometry and graph completeness taken as inputs; no all-loans brute force. [Supplement on `20a4866e6`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `78b318339`, ACCEPT-WITH-FIXES (also F7 addressed). Length control by hand, author replay throughout, independent direct-reduction minima except 5569. [Opus R2 on `2ec87503a` and `3c5eea8f6`](../../data/z123/xreview/REVIEW_VERIFY_OPUSC.md), report `19db13991`, ACCEPT-WITH-FIXES (F1–7 addressed). Reviewed `b87bb365c..3c5eea8f6` only: symbolic §5 identities, terminal and arrival proofs, §6 progression and examples, §7 matrix walk, author-engine replays and screen bounds. §§1–4 interfaces only; upstream inputs including LOAN §3 and the two §7 screen primes’ `II₁` misses not re-audited; no second R2 enumeration engine.
 
 Triage: BARRIER-SCOPED
 
@@ -19,7 +19,7 @@ STATUS delta: none
 | F1 odd squares | Odd winding on a paired-positive return uses a nonsquare (EISEN (5); square exclusion also [WINDSEMI](../z116/WINDSEMI.md) §6). |
 | F2 numerator 8 | Width two on each tape gives 4. No guarantee that the ET multiplier is even: §3 gives 5. No numerator-8 conclusion at 241; 131 outside the prime class. |
 | F3 composites | Prime dual geometry and prime decoder argument below. No transport to 4545. |
-| F4 restricted | §3 at 3361 needs full Type II, not `II₁`; §4 includes 409,577,5569 where ★ fails. |
+| F4 restricted | §3 at 3361 needs full Type II, not `II₁`; §4 includes 409,577,5569 where ★ fails. R2 splices full II; no `II₁` on that cell, no assertion about `II₁` elsewhere. |
 
 ## 1. Statement and necessity
 
@@ -119,3 +119,83 @@ As a separate **control** after §3, `ii_control` enumerates `u=kb`, m and a usi
 * At 5569 the two `r=5` cells both admit 1, but `(127,20,47)` at `r=3` requires 21. At 577 the two `r=3` cells require 2 and 3. At 409 the `r=3` lengths range from 1 to 3. In particular there is no one-edge conclusion at all tied cells, nor monotonicity in `r_M`.
 
 **Remaining problem.** A surviving half loan on a shortest path would pay even if based at an M with large symmetric cost. But the equivalence already predicts many such loans at soluble primes with ties: it is essential to build T independently, as in §3, rather than count these as separate evidence for a mechanism supplying Type II.
+
+## 5. R2: forcing a shortest tie and a one-edge loan from a signed input
+
+Here the choice of cell is part of the construction. First make an **actual signed edge** at a given prime, without needing any other directed word. Then a terminal divisibility makes the path through the head of that edge a shortest half. A separate arrival test forces the tie through the edge and hence full Type II. All matrices are in the original g chart. The uppercase D below is a *positive integer*, not the diagonal matrix of §1.
+
+Take positive `S,n,j,h,Z` with
+
+    R=4nS−1,     P=jR−S,     E=P−Z>0,     D=hZ−nS>0,
+    p=R E+4P D = (4hZ−1)P−RZ.                                     (5)
+
+In particular `R≥3S`, `2P>R`. Define `u=nE+(4nj−1)D`, `w=hE+D`. As in §3 take
+
+    V: O→y   A^u, A^S B^n A^j          y=[−E,2P;−2D,−R]
+    e: x→y   f B only                   x=[−E,2Z;−2D,−R−4D]
+    W: x→O   A^w, B^h A^Z.
+
+These follow by multiplying matrices; for instance `p n−R u=−D`, `R+4D=4hZ−1`. The f-B side at x has images `E/(2D)` and `−(E+2Z)/(R+2D)` of its endpoints, so crosses the imaginary diagonal of g. Thus both x and y are open cells and this is a genuine edge. As in §3, realize the arms by geodesics. The signed target `V e⁻¹ W` has winding one, positive net departures and a surviving negative B. This is the `v=−1` case of LOAN (4); its direct §3 switch after reversing the lists would require `D|gcd(D,n)² S`, which we do **not** assume.
+
+**Terminal test.** In addition take positive `v,g,b` with
+
+    Q=4bg−1,   N=4vP−R,   K=Q N−4bP,   z=−2(g N−P),
+    i=((vQ−b)E+Q D+g N−P)/K  integral,       p+z²>K².                (6)
+
+Then with **no arrival test yet**, the positive continuation
+
+    L: y→M   A^i, B^v A^g B^b
+
+makes `V L` shortest to the negative cell `M=((p+z²)/K,z,K)`, with `r_M=3`.
+
+Indeed `N>2P`, whence `K=2b|z|−N>|z|` since `|z|>N`; also i is positive. Multiplication `A^b B^g A^v y A^i` gives entries `M₁₂=z, M₂₂=−K` and
+
+    M₂₁=2((vQ−b)E+Q D−iK)=z.
+
+Determinant gives `−M₁₁=U=(p+z²)/K>K`. This is an open negative cell by THREE §8, so the positive L is realizable. `V L` has pure F and three B-runs on G, giving winding three on doubling. Here is why the extra twist in L **excludes** a shorter half to this same M, no matter what other Type II solutions p has.
+
+For `U>K`, `z<0`, a winding-one half requires `2|z|` to divide `K+1`. In fact if both tapes end B they must be `A^a B^l, A^c B^s`, all powers positive, since the total B-run count on the doubled f tape is one. Then `U=4ac−p`, `a=sU+z/2, c=lU−z/2`; consequently `K=4lsU+2(l−s)z−1>U`. Otherwise exactly one tape has a B-run. For `A^a B^l A^t,A^c`, `t≥0`, the bottom row gives `K=4al−1, z=2a−2tK`. At `t>0` this violates `|z|<K`, and at zero gives the wrong sign. Tape exchange gives `z=−2a` for the other order, proving divisibility. But in (6), `K+1=2b|z|−(N−1)` with `0<N−1<2|z|`. This proves the terminal test.
+
+**Arrival test.** Suppose some positive a gives integral
+
+    s=(a+D)/E,       l=(s+h)Z/a,        c=lE−Z.                      (7)
+
+Then `ac=wZ`, so c is positive. There is a second arrival
+
+    I: O→x   A^a B^l, A^c B^s.
+
+Indeed `p=4wZ−E`, so the relative matrix of I has first row `−E,2(lE−c)` and lower left `2(a−sE)`, determining x. This is another genuine positive arm. Now `I e L` is also shortest: its tapes are `A^a B^(l+1) A^i, A^c B^(s+v) A^g B^b`, doubling to winding three. Thus (5)–(7) provide a surviving one-edge loan on a shortest path to M. The splice `I W` pays Type II. A simple sufficient choice is `a|Z` with `a≡−D mod E`, but (7) permits more.
+
+**Exact scope of the second test.** In fact under (5)–(6), e occurs anywhere on a shortest O→M path iff (7) holds. Let `J′=I e L′` be shortest, with arbitrary `L′`, and put `H′=V L′`. Equation (2) gives `1=ν(I W)+Δ(H′,J′)`, with `Δ(H′,J′)≥0` by minimality and `ν(I W)≥1` since `x≠O`. Hence `ν(I W)=1` and the prefix difference vanishes. Replacing `L′` by the L of (6) preserves this difference by (1), so `I e L` doubles to winding three just like `V L`. As `W_g=B^h A^Z`, the three runs of `(I W)_g` force `I_g=A^c B^s`, `c>0, s≥0`. Thus the g tape of `I e L` already has two B-runs. Its f tape ends A, so it has just one B-run. Since e reads B this forces `I_f=A^a B^l`, `a>0,l≥0`. The first row and lower left of x force `c=lE−Z`, `sE=a+D`, `ac=wZ`, hence (7). No tie avoiding the specified edge has been excluded.
+
+Even without (6) the two positive arms I,W under (5),(7) give the payment. In particular (7) includes a genuine tied divisor test on `wZ`; (6) does not magically imply it. The gain is a direct way to make both the signed input **and its availability at a shortest Fricke cell** under the displayed arithmetic conditions. The terminal test alone is not an ES test.
+
+## 6. The infinite lift and remaining supply question
+
+Retain `S,n,j,Z=2,3,2,5` of §3 but vary `h=4+195t`, so
+
+    R=23, P=44, E=39, D=14+975t, p=3361+171600t.
+
+For (7) take `a=25`, `s=1+25t`, `l=1+44t`, `c=34+1716t`. Take `v=g=b=1` in (6): `K=283, z=−218`, `i=(229+2925t)/283`. Then
+
+    t=364+1981m,   i=3763+20475m,
+    p=62465761+339939600m,     m≥0.
+
+This is a reduced prime progression in `1 mod 840` (gcd one), so supplies infinitely many primes by Dirichlet. `p+z²>K²`, and `D>gcd(D,n)² S` throughout. Thus there are arbitrarily large hard-class primes where the signed target is available on an actual **fixed-cell shortest** half, not paid by LOAN §3's direct switch. This does not say `r_sym` is three; in particular this is a congruence family, not a way around B1. Every member already satisfies the classical Type II identity `p=4·5·5·c−39`, with `c=(p+39)/100`, `d=l=(c+5)/39` and multiplier 5. In EISEN (7), the middle powers are `l,5l`, and the exterior exponents on f are `25,5c`, those on g `c,5`. The result here is the placement of the signed edge on a shortest half, not ES for a new family.
+
+A small separate instance of both tests is `p=181`: choose `(S,n,j,h,Z)=(2,1,1,5,2)`, `v=g=b=1`, `a=1`. This gives `K=19,z=−16,i=2`, `M=(23,−16,19)` and `(l,c,s)=(16,46,3)`. At 3361 itself use §3, **not** this AP lift: its L has a different form.
+
+The choice of (5) was motivated by §3; verifying (5), (6), then (7) in this order takes no precomputed Type II list. Conversely, searching (7) blindly would just plant a Type II tuple. An open supply test is whether at hard primes missing `II₁` one can force a shortest half at a minimum negative cell `r_M=r_sym` with a surviving **single-edge** loan, allowing **all** shapes and not insisting on (5)–(7). At 3361 §3 gives exactly this; 37 shows a soluble prime can have only tie-free negative cells, and 577 shows why even a supply of ties at degree three cannot justify the one-edge restriction. No mechanism forcing such a loan, or a switch to Type I at its absence, has been proved here.
+
+## 7. Two screens for this question
+
+At **7681**, take a different signed shape `(1,13,8,−1,137),(1958,30,14)`. The paths are
+
+    V: O→y   (1,13,8), (1958,27)        y=[9,10;−328,489]
+    e: x→y   f B only                   x=[9,28;−328,−167]
+    W: x→O   (137), B³ A¹⁴
+    I: O→x   (3,14,1), (644)            L: y→M   B⁷ A, B²² A³.
+
+Multiply to obtain these endpoints and `M=(355,22,23)`. The f-B side has images `−9/328,19/161` at x, giving the crossing and hence all arms as in §3. Both `I e L` and `V L` have three B-runs in total, their tapes ending A, so their doubles have winding three. This is `r_M=r_sym` by the `II₁` miss at 7681. Here `I W` has lists `(3,14,138),(644,3,14)`, hence winding one. By the cancellation identity behind (2), `ν(V e⁻¹ W)=ν(I W)+Δ(V L,I e L)=1+0`. The inverse B survives on f.
+
+The **narrower** (5),(7) already fail together at two hard `II₁` misses, even omitting (6). In `scripts/z123_verify.py --screen 225289 231961` there are respectively 29 and 34 frames (5), none passing (7). Indeed `q=4hZ−1=R+4D>R` gives `p=jRq−RZ−qS≥Rq/3` and `D≡−np mod R`. Enumerate `R≤√(3p)`, `nS=(R+1)/4`, such D through `Rq≤3p`, and `Z|(q+1)/4`; this determines j. For (7) only `a|(hE+D)Z` need be checked. This does not exclude other placements of the signed step or other signed shapes.

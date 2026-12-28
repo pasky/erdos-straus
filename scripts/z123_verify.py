@@ -226,5 +226,40 @@ def execute(p):
         if cells[i][1]>0:print(cells[i],r,len(q),min_loan(q,targets))
     return cells,out,inc,neg,d,result
 
+def divisors(n):
+    for d in range(1,isqrt(n)+1):
+        if n%d==0:
+            yield d
+            if d*d<n:yield n//d
+
+
+def screen(p):
+    # Only the local tests (5) and (7); no terminal test, no graph or II list.
+    assert p>1 and p%4==1 and all(p%d for d in range(2,isqrt(p)+1))
+    count=0; hit=[]
+    for R in range(3,isqrt(3*p)+1,4):
+        for S in divisors((R+1)//4):
+            n=(R+1)//(4*S)
+            for D in range(1+(-n*p-1)%R,1+(3*p//R-R)//4,R):
+                q=R+4*D
+                assert (p+q*S)%R==0
+                for Z in divisors((q+1)//4):
+                    h=(q+1)//(4*Z)
+                    j,rem=divmod((p+q*S)//R+Z,q)
+                    P=j*R-S; E=P-Z
+                    if rem or E<=0:continue
+                    assert j>0 and p==R*E+4*P*D and h*Z==D+n*S
+                    count+=1
+                    for a in divisors((h*E+D)*Z):
+                        s,rem=divmod(a+D,E)
+                        if not rem and (s+h)*Z%a==0:
+                            hit.append((S,n,j,h,Z))
+                            break
+    print('p',p,'frames',count,'passing arrival',len(hit),sorted(hit))
+
+
 if __name__=='__main__':
-    for p in map(int,sys.argv[1:]):execute(p)
+    if sys.argv[1:2]==['--screen']:
+        for p in map(int,sys.argv[2:]):screen(p)
+    else:
+        for p in map(int,sys.argv[1:]):execute(p)
