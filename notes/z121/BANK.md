@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At each large prescribed prime a single other level can fund fresh semiprimes in **every** target class of a small unthinned bank and yet admit no completion; even exact reciprocal funding with identical complementary quotient can fail, and its Vieta descent stops.  Label: PROVED (rel. Dirichlet GRH in §2 and the inputs indicated below); CERTIFIED (§4, one Python engine).
+Result: At each large prescribed prime a single other level can fund fresh semiprimes in **every** target class of a small unthinned bank and yet admit no completion; even exact reciprocal funding with identical complementary quotient can fail at growing levels, and its Vieta descent stops.  Label: PROVED (rel. Dirichlet GRH in §2 and the inputs indicated below); CERTIFIED (§4, one Python engine).
 Scope: Type I at primes 1 modulo 8; off-diagonal supply only. No obstruction to a fresh divisor of the right integer somewhere in the full bank; no proof of ordinary ES.
 Review: none
 Triage: METHOD-CX
@@ -62,9 +62,15 @@ $$
 $$
 The second formula holds in both directions by invariance of $X^2+Y^2+D=\lambda XY$; all terms are positive.
 
-**Rigidity (PROVED, elementary).** For $a>1$ this orbit has **no other adjacent pair even eligible for (1)**, allowing any number of rational intermediate steps, reversal, and a fresh factorization of the labels on arrival (fixed $g,h$). Indeed $X_{-1}=h C_2$ and $X_2=h C_1$ are integral but cannot be roots mod $h>1$ ($h=3\bmod4$). At any prime $l\mid a$ put $e=v_l(a)>0$. By (2), $v_l(D)=e$, since $h$ is a unit. Thus $v_l(\lambda)=-e$. The two outer integral terms have valuation zero and every further step outwards decreases valuation by exactly e, by the linear recurrence. There is no return to integrality. This tests the whole Vieta group on this particular conic; it does not exclude changing h.
+**Rigidity (PROVED, elementary).** For $a>1$ this orbit has **no other adjacent pair even eligible for (1)**, allowing any number of rational intermediate steps, reversal, and a fresh factorization of the labels on arrival (fixed $g,h$). Indeed $X_{-1}=h C_2$ and $X_2=h C_1$ are integral but cannot be roots mod $h>1$ ($h=3\bmod4$). At any prime $l\mid a$ put $e=v_l(a)>0$. By (2), $v_l(D)=e$, since $h$ is a unit. Thus $v_l(\lambda)=-e$. The two outer integral terms have valuation zero and every further step outwards decreases valuation by exactly e, by the linear recurrence. There is no return to integrality. This tests the whole Vieta group on this particular conic.
 
 Even without $a>1$, if $0<t_i\le2p$, no other adjacent pair can be used in that same box. Indeed both starting values are $<\sqrt{2D}$. Write $u=X_0,v=X_1,w=X_2$. Then $X_3=(D+w^2)/v>w$ since $v<2\sqrt D$; $X_4=(D+X_3^2)/w>2\sqrt D$ and the sequence continues increasing. Reverse for negative indices. Pairs meeting $X_{-1},X_2$ fail the root condition as before. This size test alone does not exclude larger direct slots.
+
+**Even relabelling on arrival.** Suppose $a>1$. After any number of steps try to use a *different* adjacent pair U,V in a new exchange, allowing **two independent complementary quotients**. In particular ask only for a positive $t'$ with $K U\mid p+t'$ and $t'\mid F(V)$, and the reverse direction at another offset. This is impossible if $T^2\le Kp$, $T=\max(t_1,t_2)$. No height restriction on the proposed new slots.
+
+Indeed the only other integral pairs are, up to reversal, $U=h C_i,V=A_{3-i}$. Then $t'\mid h t_i$ and $(t',h)=1$: $p\nmid h$ by the negative symbol of g, and $h\mid p+t'$. Hence $t'\mid t_i$. By $K h C_i\le p+t_i$ we have $h\le A_i$, so $T\ge F(A_i)/h>K A_i$. Consequently $K C_i>Kp/T\ge T$. But $t'\equiv t_i\bmod K C_i$ forces $t'=t_i$, whence $h\mid A_i$, impossible. The same proof works whenever each i has $h>A_i$ or $K C_i>t_i$, including the example in §4 and both $K A_i\ge T$.
+
+This also forbids arbitrary changes of gcd preserving the arriving charges $gU^2,gV^2$ if g is squarefree: integrality of $gU^2$ already forces U integral, and $g'B^2=gU^2$ implies $g'=g m^2,B=U/m$, requiring *at least* $gU$ in x. For other g in A one may first absorb its square part $m^2$ by multiplying both $A_i,C_i$ by m (coprime to a), then use the bound with $K=4g/m^2$. No restriction on changing the conic *during* the walk is proved.
 
 ## 4. A nonvacuous reciprocal pair
 
@@ -84,4 +90,48 @@ Both offsets are prime, (1) holds, and each missing R is coprime to the opposite
 (ulimit -v 700000; timeout 30 uv run --offline --no-project --with sympy python -B scripts/z121_bank.py)
 ```
 
-This tests the exchange algebra at prime offsets, not A's asymptotic size bands. The missing step in §2 is the *diagonal* even if the donor is chosen jointly with the recipient. Section 3 fixes the complementary quotient to make the two factors interact, but does not produce a way to change it as necessary. No inference from averaged solubility, nor from these failures to a failure of ES.
+This tests the exchange algebra at prime offsets, not A's asymptotic size bands.
+
+## 5. Growing exchanges with all three levels shut
+
+**Proposition (PROVED rel. PNT, Linnik, Bombieri–Vinogradov, Brun–Titchmarsh, Mertens and the fixed-dimensional sieve).** There are exchanges (1) at soluble primes $p\equiv1\pmod{840}$, $g=11$ least nonresidue, with $a,h,t_1,t_2$ all tending to infinity, $T^2<Kp$, and $R_1,R_2$ products of four distinct primes (two each), all tending to infinity. Each R occurs to exponent one at both its primes and is coprime to the opposite $x_t$. Even so **none of the three levels** occurs in any ordinary solution. Here $t_i$ may be composite; this is not the assertion that they have the special private-prime shape in A. The construction varies p to disprove an exchange rule, not to infer anything about prescribed primes by averaging.
+
+**Build the two rows before p.** Take $h=47^{2j+1}$, j large, and a prime $h^{.01}<a\le 2h^{.01}$ not dividing $h^2-1$. There are h choices R, pairwise coprime, each a product of two different primes $>h^2$, with $R\le h^{O(1)}$ and
+$$
+                        t(R)=F(aR)/h\quad\text{integral}.
+$$
+Indeed $-11=6^2\bmod47$ and the root lifts. Pick each first prime in $(h^2,2h^2]$, then the second in a suitable unit class mod h, also in a distinct odd class modulo a power of 2 between $8h^2$ and $16h^2$, with least representative $>2h^2$. Apply Linnik. Restrict to one dyad retaining $\gg h/\log h$ choices. For distinct R,S let $R_1=R,R_2=S$, $t_1=t(S),t_2=t(R)$. Both t's are 3 modulo 4, distinct, much larger than $a\max(R,S)$, and polynomial in h.
+
+Let $D_0=\prod_{l\le 11} l^{12}$ over primes. Choose the pair also satisfying, in both orientations,
+$$
+ (R,t_1(t_1^2-1)(t_1-h)(h t_1-1))=1,
+ \qquad t_1\nmid 4b+1\quad(b\mid(D_0 a R)^2).                 \tag{3}
+$$
+For each S the first condition loses $O(1)$ R by the size of their prime factors. For each R the second loses $h^{o(1)}$ S by the divisor bound and injectivity of $t(S)$. The losses are negligible even after reversal.
+
+**Fix the small part of every face.** For $m=h,t_1,t_2$ write $X_m=(p+m)/4$, $Y_m=(pm+1)/4$. Work modulo powers of all primes through $H=4T^2$. Take $p=1\bmod840$, $p=-1/h\bmod11$ (a nonsquare as $47\equiv3\bmod11$). At each prime $l\le11$ extend these digits to avoid valuation $\ge12$ of all six numerators: there are at most six forbidden lifts mod $l^{12}$ since each root, when present, is simple. At a take $p=-1/h\bmod a$ but not modulo $a^2$. Then a occurs just once on both $X_{t_i}$ and on $Y_h$, nowhere else, since $t_i=1/h\bmod a^2$ and $a\nmid h^2-1$.
+
+At each prime of $R_i$ impose $p=-t_i$ to exactly the first power. It divides none of the other five sides: $t_{3-i}=1/h$ there, so all coincidences and nonunits are excluded by (3). All remaining primes through H avoid p and the six sides (at most seven exclusions per prime). Thus the parts D of the moving sides supported through H have the following bounds:
+$$
+ D(X_{t_i})\mid D_0 a R_i,\quad D(Y_{t_i})\mid D_0,\qquad
+ D(X_h)\mid D_0,\quad D(Y_h)\mid D_0 a.
+$$
+Since $t_i=1/h\bmod 44$, all requirements in (1) hold. In particular g really divides $X_{t_i}$. We may force solubility separately by a prime $l_*>H$, $l_*=-1\bmod3$, with $p=-3\bmod l_*$, giving the direct divisor test at 3 and not dividing any of the tested sides.
+
+**Avoid common tail digits.** Give the entire remaining factor of each side a common digit $k\in\{-1,0,1\}$, retaining all small digits and p where relevant. On the direct side the test is
+$$
+            p^{i+k} d (4D)^{-k}=-1\pmod m,
+$$
+with $|i|\le1$ and d a ratio of divisors of D. If $i+k=0$, this requires $m\le2D$ for $k=0$, or $m\mid4b+1$ for some $b\mid D^2$. Both are impossible by size or (3). On the inverse side use $Y_m=1/4\bmod m$ and omit the p factor, so the same exclusions suffice. On the static side $p(m+1)/4$ a word with no p is impossible since two divisors of $(m+1)/4$ sum to less than m.
+
+For the remaining direct and static tests we can still choose the unit $p\bmod m$. Each condition forbids at most $2^{\omega(m)}$ classes (exponent $\pm1$ or $\pm2$), with $h^{o(1)}$ conditions per m. More precisely choose p independently at each prime in the lcm of the three m's, uniformly among the still-allowed digits with uniform higher lifts. No prime dividing a or either $R_i$ divides any m. At primes above 11 we avoided at most six classes among units; the relative cost is $\prod_{l\mid m,\ l>11}(1-6/(l-1))^{-1}=h^{o(1)}$. At smaller primes the precision-12 prescriptions cost a constant. Thus the loss over all m is $\le h^{-1+o(1)}$. Freeze successful digits, including enough extra precision that each remaining tail (moving side divided by D) is a unit at the progression primes and fixed mod its m.
+
+**Open the actual factors.** Here are details so the use of [LIULIFT](../z120/LIULIFT.md) §§5.1,9.1–2 does not assume its original digit choice. Write W for the resulting progression modulus. Fix the data first, then take $P<p\le2P$, $z=P^\delta$ with sufficiently small absolute $\delta>0$. Sieve the six tails free of primes through z. Away from W the six roots are distinct and nonzero (all pairwise determinants have size $<H$). The lower fundamental lemma with BV at level $P^{1/4}$ gives $\gg N$ primes, with
+$$
+ N=\frac P{\varphi(W)\log P}\prod_{l\le z,\ l\nmid W}\left(1-\frac6{l-1}\right).
+$$
+Here and below the comparisons are absolute for sufficiently large P depending on the data. Mertens gives dimension six, and BV for moduli W times the sieve moduli absorbs $6^{\omega(n)}$ by Cauchy and logarithmic divisor moments, W fixed. The same integer upper sieve including the primality exclusion at level $P^{1/8}$ gives $O(N/v)$ with any one tail required divisible by $v\le P^{3/4}$ supported above z: the extra progression has modulus Wv, and the density product through z picks up exactly $\prod_{l\le z,l\nmid W}(1-1/l)\ll W/(\varphi(W)\log z)$. The $P^{1/8+o(1)}$ rounding errors are absorbed. Nonsquarefree tails cost $o(N)$ by summing $O(P/l^2+1)$ for primes $z<l\ll_h\sqrt P$.
+
+A hit now requires nonconstant tail digits. Remove the heaviest group as in §2, using the fixed residue of the tail. The two remaining groups form a nonempty divisor $v\ll_h P^{2/3}$, with at most $1/\delta$ prime factors eventually. Mark one prime. Its exponent difference is $\pm1$ or $\pm2$, so given the others at most $2^{\omega(m)}$ classes mod m are allowed. Its reciprocal cost is $\ll_\delta 2^{\omega(m)}/\varphi(m)$ by BT and partial summation on $(z,P]$; the other primes cost $O_\delta(1)$ by Mertens. Including small words, the total loss by the $O(N/v)$ estimate is $\le N h^{-1+o(1)}$. This proves the proposition, testing the full factorization, not just the large cofactor as one digit.
+
+**Gap.** The missing step in §2 is the *diagonal* even if the donor is chosen jointly with the recipient. Sections 3–5 keep a common complementary quotient to make the two factors interact. They do not address independently chosen quotients from the start or an unrelated level with a fresh actual $R\mid c_t$.
