@@ -8,7 +8,7 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MIN
 
 Scope: At an actual supplied exceptional signed pair with its single reverse A traversal. Not arbitrary signed targets, nor a supply theorem for these pairs or for the divisor in §1. No proof of ES or eventual ES.
 
-R2 (§§4–5): Two equal-cost directed arms at every prime `p=8t+9`, `t≥1`. If `p+16=(8a+3)(8b+3)` with `a,b≥1`, they supply actual centered loans (including one on each tape separately) on one and the same odd P. PROVED rel. EISEN §§5,6,8,10, MINWIND §5, SPLICE §1, LOAN §2 and THREE §8. The construction is independent of payment and of any degree-one donor. These are **not** §1 loans: a reversed stretch can straddle the midpoint on two runs of one tape. No minimum or shortening conclusion. The A arm at `b=1` was communicated by the parallel HALF lane; the B arm, simultaneous coupling and common R construction here do not assume any other z123 result. No review of R2 yet.
+R2 (§§4–5): Two equal-cost directed arms at every prime `p=8t+9`, `t≥1`. If `p+16=(8a+3)(8b+3)` with `a,b≥1`, they supply actual centered loans (including one on each tape separately) on one and the same odd P. PROVED rel. EISEN §§5,6,8,10, MINWIND §5, SPLICE §1, LOAN §2 and THREE §8. The construction is independent of payment and of any degree-one donor. These are **not** §1 loans: a reversed stretch can straddle the midpoint on two runs of one tape. No shortening conclusion. **§6:** explicit shortest degree three for this M in a reduced progression including 3361; the number of signed targets supplied on such a shortest path can be unbounded (also rel. Dirichlet). The A arm at `b=1` was communicated by the parallel HALF lane; the B arm, simultaneous coupling and common R construction here do not assume any other z123 result. No review of R2 yet.
 
 Review: cross-model Opus 5.5 [REVIEW_TRANSPORT_OPUS](../../data/z123/xreview/REVIEW_TRANSPORT_OPUS.md), `5ae27be05` on §§0–3 at `34b5bf43e`. ACCEPT-WITH-FIXES (§4 items 1–8 addressed). Line by line; independent exponents and completion replay to p=6000, open-cell and path replay to 1800 at total length ≤400, terminal matrix search to 6000. No upstream re-audit, independent general retiming proof, edge-level replay or search for the supply on actual P.
 
@@ -184,3 +184,33 @@ In each case the two directed returns after cancelling just that loan against P 
     r+1 = 2c.
 
 This gives odd `r≥3`, even without assuming an odd supply to begin with. No use is made of P being shortest or not. At `r=3` all four operations thus give two degree-two returns, not a degree-one return. The arithmetic work still to do is to break the tie with a **different** operation; counting the two projected loans as paid independently would discard the ordering constraint.
+
+## 6. Degree three, shortest at the chosen center
+
+**Theorem.** For every prime `p≡3361 (3960)` use `b=1, a=(p−17)/88, K=11, L=(p+16)/11`. Then §5 can be implemented with `r=3` and **no** internal O. Moreover the least symmetric winding `r_M` at M is three. This is not a statement that the minimum odd winding over all O-returns, or even over all negative centers, is three. For arbitrarily large examples in `1 mod 840` the number of distinct signed targets obtained on this same P is unbounded, even for the two-run loan confined to f.
+
+**A positive incoming arm.** Put
+
+    x=(13p+2)/45,          z=(t+31)/45,        H=(x,6; 1,2,2,1,z).    (11)
+
+These are integral since `p≡31 (45)`. Its first matrix F has top row `(1,−12)` and bottom row `(2x,1−24x)`. To check the second matrix compare `D F R⁻¹` with `B⁻¹ A^(−2) B^(−2) A⁻¹ B^(−z)`: both have top row `(45,2(t+18))` and lower-left entry `26`, by `45z=t+31` and `45x=13p+2`; the determinant fixes the last entry. Thus H is physical by §4, with no one-turn input.
+
+By (10), P now has f word `(x,7,a+z,1,2,2,1)` and its reverse on g. This gives winding three. For instance at 3361 the f word is `(971,7,48,1,2,2,1)`. To check no internal O it suffices to check no intermediate f prefix returns to bottom-left entry zero mod p. It can first happen during an A run. In the first one `x<p`; during the second one 45 times the half-entry is `2−11j mod p` after j letters, nonzero since `1≤j≤a+z=(7p+233)/495`. At the end of that run the bottom row in coordinates `(half-left,right)` multiplied by 2025 is `(−143,−495) mod p`. So in the next A run the scaled half-entry is `−143+77j`, nonzero for `j=1,2`. The very last A run has only one letter. A visit with f already finished or not yet started cannot be internal O either: the intervening pure-g O-return would contradict injectivity of the projections.
+
+**Why not one at M?** Suppose a positive path to M gave a one-turn symmetric completion. Let F,G be its normalized words, so `F rev G` on the completed f tape has exactly three runs `A^u B^v A^w`. Neither prefix can be empty, by THREE §8 (or the same matrix comparisons below). If F is a pure A power (including the empty word), then `G=A^w B^v A^j` with `j≥0` and `D F M⁻¹` has top row `(−K,−4)`. Comparing the original g word gives `wv=(K+1)/4=3, w+2=jK`, impossible. If G is pure A, exchange tapes: this changes the off-diagonal 4 of M to −4, leaving both diagonals fixed. Thus `wv=3, w−2=jK` in that orientation, again impossible. Otherwise both prefixes contain B, so
+
+    F=A^u B^j,       G=A^w B^(v−j),         0<j<v.
+
+Multiplying their relative matrices gives `4uw−p=L, w=jL−2, u=(v−j)L+2`. Thus `uw≥L²−4`, whereas `uw=3L−4`, a contradiction. This proves `r_M=3`, since the sign of M forces the symmetric winding odd by THREE §8 (the negative definite form forces negative diagonals on f).
+
+**Further arms at the same prime.** Put `X=(p+3)/4=2t+3`, so `t≡2 (3)`. For **any** divisor `s|X, s≡1 (3)` take
+
+    u=X/s,       v=(s+2)/3,        h=(u+t)/3,         U_s=(u,v;s,h).
+
+These give additional positive paths to R*, of the same cost as U. Indeed `u≡1 (3)`, and `4us−p=3`, `u−3h=−t`, `3v−s=2` give the top-left `−3` and off-diagonals `4,−2t` of the relative matrix (determinant p). The endpoints and last letters are unchanged from U. Since `h>b=1`, truncating the last g run by b gives directed access to `N_A` as before. Use this independently for every occurrence of `J_A` in §5. In particular for `AB` the new f list is `(u,v,−a,−1,1,1,1)` and g list `(s,h−1,3t+3−a)`, so the signed windings are still one and the tape pairs distinct. All borrow exactly the same prescribed f stretch on one retiming; the stars give the opposite loans on the other retiming. The number of positions has not grown.
+
+Impose `p≡3361 (27720)` for the `1 mod 840` subfamily. In addition require `p≡−3` at any fixed number j of distinct primes `>11` equal to 1 mod 3. CRT and Dirichlet give arbitrarily large p; at least `2^j` labels s then work. No uniformity or covering claim is used. Conversely, when the first ordinary window `X=(p+3)/4` misses, **all** its divisors qualify: any prime `2 mod 3` in X would already give an opposite divisor pair `1,ℓ` mod 3, and `p≡1 (3)` excludes 3. This last assertion is at a given prime and independent of the large multiplicity construction.
+
+For a small control beyond the first two windows, take `p=31081`, prime by trial division through 176. It is in the subfamily, with `(p+3)/4=19·409`, `(p+7)/4=2²·29·67`. All prime factors of `p(p+k)/4` are quadratic residues modulo k at `k=3,7` respectively, so `−1` is not a ratio of divisors there (the two-fraction criterion follows by factoring `(ky−px)(kz−px)=(px)²` for `x=(p+k)/4`). The f word of P is `(8979,7,440,1,2,2,1)`. The supply did not require a hit at either window.
+
+**Gap.** Even on these explicit shortest paths, the signed arms approach the same off-center cell R* with equal price. Exchanging any two at that cell conserves winding, and the two centered blocks across M require opposite orders. To extract a solution by these paths one might try to cross an arm **before** its last turn to an independently selected H: genuine different tails, not merely a different `s|X` in the same splice. No such extraction is established.
