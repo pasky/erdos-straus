@@ -3,9 +3,9 @@
 ## §0
 
 Result: At defect five one can pay by odd splits at **both** the signed third-run label and the aligned lift even with `t∤Y` at both; on other soluble primes the whole three-pivot tests miss simultaneously on two growing progressions of labels, on both p-lifts and near the long labels, and these labels cannot break the product-reset trap even at small nonterminal defects.
-Label: PROVED (rel. Dirichlet GRH as in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed, the standard GRH PNT in progressions, Mertens, lower linear sieve, divisor bound, reciprocity, [REM](../z121/REM.md) §§1,2,5,7 arithmetic; prefix interpretation only rel. REM §1 and [UNWIND](../z120/UNWIND.md) §12).
-Scope: Selected signed sites and resets specified in §2. The adverse primes have ★ elsewhere. No obstruction to all starts or arbitrary changes of labels, no proof or disproof of ordinary ES.
-Review: none
+Label: PROVED (rel. Dirichlet GRH as in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed, the standard GRH PNT in progressions, fixed-AP PNT, Mertens, lower linear sieve, divisor bound, reciprocity, [REM](../z121/REM.md) §§1,2,5,7 arithmetic, [ESCAPE](../z121/ESCAPE.md) §2 / [CROSS](../z121/CROSS.md) §2 three-pivot criterion, ESCAPE §8 (9), CROSS §4 spacing argument rederived here; prefix interpretation only rel. REM §1 and [UNWIND](../z120/UNWIND.md) §12).
+Scope: Selected signed sites and resets specified in §2. Thin construction `v,t≍X^(1/5000)`, `q≍X^.008`, `H=V^(1/20)`, not typical primes or the `q≍p^.49` regime of REM §2. Asymptotic, no effective onset, numerically vacuous at testable sizes (`H≥2` needs base-two log of X ≥100000; §8 needs `H₀≥16`). The adverse primes have ★ elsewhere. §8 pins both centers at separate primes; §9 adds candidates only. No obstruction to all starts or arbitrary changes of labels, no proof or disproof of ordinary ES.
+Review: §§1–9 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_DUAL_OPUS.md) at `8dfa81fe1`, ACCEPT-WITH-FIXES on `fb324cb9e` (F1–8 addressed). Deductions checked and small deterministic tests replayed; no detailed redo of GRH/sieve bookkeeping and uniformity, §4 and §9 prime supply or §9 list count, no asymptotic replay, dependency reproof or priority check.
 Triage: BARRIER-SCOPED (merge into the defect resets line)
 STATUS delta: none
 
@@ -46,9 +46,9 @@ In either alternative the product of **any two** of `D,A,B` is at least `√(k�
     V=X^(1/5000),    Z=V^40,    H=V^(1/20),    H₀=⌊log log X⌋,
     M=4^J the largest power of four ≤V^(1/10).
 
-There is a signed active site as in REM §1, with distinct primes `V<v≤2V, 2V<t≤4V, Z<q≤2Z`, `r=5`, both q,Q negative at p, `w≡−σ mod 5`. Thus `a=(w+σ)/5` has excess σ (for −1, the floor, **not** the least activating run). Both `a=(w+t)/5` and its reverse `(W+v)/5` are integral as well. This is the bottom of REM (4), a chain of `J≫log p` literal strict drops at fixed `(q,sw)`; put `v_i=(v+(4^i−1)/3)/4^i`, `0≤i≤J`.
+There is a signed active site as in REM §1, with distinct primes `V<v≤2V, 2V<t≤4V, Z<q≤2Z`, `r=5`, both q,Q negative at p, `w≡−σ mod 5`. Thus `a_σ=(w+σ)/5` has excess σ. Both `a_t=(w+t)/5` and its reverse `(W+v)/5` are integral as well. The two labels in §§4,8 are `k₁=4va_σ−1=(q+4vσ)/5` and `k₂=4va_t−1=(q+b)/5`. For `σ=−1`, `k₁` uses the floor run, **not** the least activating run. This is the bottom of REM (4), a chain of `J≫log p` literal strict drops at fixed `(q,sw)`; put `v_i=(v+(4^i−1)/3)/4^i`, `0≤i≤J`.
 
-**All three pivots miss** for every positive `k≡3 mod 4` in the following lists. The distance in a congruence means least absolute residue.
+This theorem is existential in `(v,t,q)`: §6.1 bounds the cost of the progression labels on average over v or t. The separate §8 result works per pair with a smaller list. **All three pivots miss** for every positive `k≡3 mod 4` in the following lists. The distance in a congruence means least absolute residue.
 
 * Short: `V≤k≤10ZH`, within H of `−1 mod 4v_i` for **any** i, or of `−1 mod 4t`. Also in that range within H of `s,w` or of any of `0, ±p, ±1/p mod q`.
 * Long: within H of `Q,F,5F`; also `k=(Q+h)/5` with `|h|≤10tH` or `|h−b|≤10H`.
@@ -91,7 +91,7 @@ Indeed impose `p≡1 mod v`, and one nonzero class mod t avoiding both `p k_i≡
 
 ## 5. All listed small-defect resets, including the static pivot
 
-Return to the **unrefined** p progression of §3. In the rest of the proof we may count integers `X<p≤2X` with just `bp≡−5 mod q`, dropping the polylogarithmic pins and the sieve, to upper-bound failures of our exclusions. A cost per pair `(v,t)` of `(X/Z) V^{−c+o(1)}` with any fixed `c>0` is negligible, also if obtained **on average** over the pairs. The divisor bound on numbers polynomial in X costs `V^{o(1)}`. All labels are `3 mod 4` and in `(1,p)` at the primes of interest.
+Return to the **unrefined** p progression of §3. In the rest of the proof we may count integers `X<p≤2X` with just `bp≡−5 mod q`, dropping the polylogarithmic pins and the sieve, to upper-bound failures of our exclusions. A cost per pair `(v,t)` of `(X/Z) V^{−c+o(1)}` with any fixed `c>0` is negligible, also if obtained **on average** over the pairs. The divisor bound on numbers polynomial in X costs `V^{o(1)}`. All labels are `3 mod 4` and in `(1,p)` at the primes of interest. Unsubscripted X and V denote the scales of §2 (not `X_k` or REM's V); capital letters A–D in the long table, (2) and the factorizations of §6 are local, as is c separately at each resonance in §6.2.
 
 At label k a full REM (1) reset asks for
 
@@ -204,7 +204,7 @@ For `σ=1` even `4v|Y_ki` at both, so on the short alignment the ESCAPE §8 divi
 
 Thus the obstruction need not be just the shared-v condition (director communication from EVEN): at `Q=4vu−1`, `K=4va−1`, `v|(QK−1)/4`, so even before using the defect identity that particular pair needs `v|((p−1)/4)²`. Here v already divides `(p−1)/4`.
 
-**Proof.** Pin `p≡1 mod v` in §3. Also delete `p≡5 mod t` and `t|Y_ki`, costing `O(X/(q v t)+1)` per test. Since `k_i≡−1 mod 4v`, the v-divisibility holds; for `σ=1`, `v≡−1 mod 4`, `q≡−1 mod 16`, `t≡1 mod 4` give `k_i≡−1 mod 16`, as required. The sieve and product proof of §3 apply. In §§5,7 every counting loss remains negligible even multiplied by v: the reduced short list has `O(H²)` elements, all `≫q/b` (at `±p,±1/p mod q` use `bp≡−5` and `5∤b`). The exclusion `p≢−q mod v` is automatic. **Replace** §7's deletion `p≡1 mod v` at the additive Q test: `D=b(p+Q)/20` also needs `t|X_Q`, hence `p≡5 mod t` since `Q≡−5 mod t`.
+**Proof.** Pin `p≡1 mod v` in §3. Also delete `p≡5 mod t` and `t|Y_ki`, costing `O(X/(q v t)+1)` per test. Since `k_i≡−1 mod 4v`, the v-divisibility holds; for `σ=1`, `v≡−1 mod 4`, `q≡−1 mod 16`, `t≡1 mod 4` give `k_i≡−1 mod 16`. Here also `p≡1 mod 16` by the lcm pin once `H₀≥16`, as required. The sieve and product proof of §3 apply. In §§5,7 every counting loss remains negligible even multiplied by v: the reduced short list has `O(H²)` elements, all `≫q/b` (at `±p,±1/p mod q` use `bp≡−5` and `5∤b`). The exclusion `p≢−q mod v` is automatic. **Replace** §7's deletion `p≡1 mod v` at the additive Q test: `D=b(p+Q)/20` also needs `t|X_Q`, hence `p≡5 mod t` since `Q≡−5 mod t`.
 
 Here are details for §6, where multiplying the old losses by v would not suffice. For `k=m q` we have `v∤k X_k Y_k` because `1−5m≢0 mod v`. The old largest-factor counts now gain `1/v` by the extra progression: Y is fixed modulo `v q k`, X modulo `v q`. The possible equality `b A=5 B` is automatically excluded. For `q∤k`, strip out **one** v from the inventory exactly when `v|k+1`, in addition to the q when forced. In all cases the largest factor costs `≪X/(q v x y)`:
 
