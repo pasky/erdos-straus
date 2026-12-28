@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At `D=km≥2, p≤8D²−11D` (more generally §5's head test), **any nonzero period on the signed two-tape subgroup** with A-runs divisible by k and B-runs by m (original coordinates) gives a positive winding-one word there. The positive monoid is free on its one-turn words. The tests amount to Type II with multiplier divisible by D. With the single-row test (automatic in this range), odd signed twisted symmetry forces a positive word at multiplier **exactly D through the same coarse center**.
+Result: At `D=km≥2, p≤8D²−11D` (more generally §5's head test), **any nonzero period on the signed two-tape subgroup** with A-runs divisible by k and B-runs by m (original coordinates) gives a positive winding-one word there. The positive monoid is free on its one-turn words. Nonzero period, occurrence of a χ-negative element and positive winding one on this subgroup each amount to Type II with multiplier divisible by D. With the single-row test (automatic in this range), odd signed twisted symmetry forces a positive word at multiplier **exactly D through the same coarse center**.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign and base geometry), quadratic reciprocity; §§4,8's infinite examples also Dirichlet. §4 finite controls EVIDENCE as specified there.
 
-Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. At 3361 the theorem applies at D=29; the first pin's weaker `D≥√p` missed it. Signed symmetric supply with no size test can fail to pay at its D (§5), and even simultaneous congruence tests do not supply a center (§8). No ES proof or eventual assertion.
+Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. At 3361 the theorem applies at D=29; the first pin's weaker `D≥√p` missed it (EVIDENCE, §4 replay). Signed symmetric supply with no size test can fail to pay at its D (§5), and even simultaneous congruence tests do not supply a center (§8). No ES proof or eventual assertion.
 
-Review: none
+Review: §§0–4 at `727e902cf`, cross-lab Opus 5.5 [REVIEW_TWIST_OPUS](../../data/z123/xreview/REVIEW_TWIST_OPUS.md) at `b204c3379`: ACCEPT-WITH-FIXES, required F1–3 applied. Line-by-line proof and independent signed strip, period and tuple replays in the stated ranges; not an audit of EISEN's modular or slit theorems. Optional F5 corrected here: only `3⇔4, 3→2→1` are claimed at all D (§5). Not a review of §§5–8 or their §0 summaries.
 
 Triage: BARRIER-SCOPED (§8 local impostor; scoped descent and open supply otherwise)
 
@@ -19,7 +19,7 @@ STATUS delta: none
 |F1 odd squares|The χ-negative test uses `(−1)^ν=χ` at p. A square has no negative unit sign. Positive primitive words would violate Type II T1 there.|
 |F2 numerator eight|The aligned window uses `4=(2)(2)`. No even D or even final multiplier is forced: such a multiplier is necessary for 8-Type-II. No transfer at 241; 131 outside the prime class.|
 |F3 composite zeros|Primality in §3 forces `e=−1` from `e|p` in a degenerate signed head. Use the actual prime slit realization at p, not primitivity at `pD` or a composite; no supply asserted at 4545.|
-|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The strengthened tests cover all six small `II₁` controls (§5); the first pin's larger-D requirement misses some (§4).|
+|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The strengthened tests cover all six small `II₁` controls (§5); the first pin's larger-D requirement misses 7/8 of §4's panel and 38/147 below 2000 (§4, EVIDENCE).|
 
 ## 1. Statement: a character test without positivity
 
@@ -42,7 +42,9 @@ More precisely the stripping algorithm below decomposes any supplied word from t
 3. H contains a positive pair of winding one;
 4. there are positive integers `a₀,b₀,d,D₀` with `D|D₀` and `p=4D₀ a₀ b₀−(a₀+b₀)/d`.
 
-The **entire positive monoid** in H (including identity) is free on its winding-one words. In particular it is trivial if (4) fails. This concerns all signed group words for the implication 1→3, not just signed expressions in a supplied semigroup; no shortest-path hypothesis, lower bound on m in LOAN notation or donor is used.
+The implications `3⇔4, 3→2→1` hold for all D. The step `1→3` uses the size restriction; §5 gives a smaller-D counterexample even to `2→3`.
+
+Under the restriction the **entire positive monoid** in H (including identity) is free on its winding-one words. In particular it is trivial if (4) fails. This concerns all signed group words for the implication 1→3, not just signed expressions in a supplied semigroup; no shortest-path hypothesis, lower bound on m in LOAN notation or donor is used.
 
 ## 2. First-two-run rigidity
 
@@ -69,7 +71,7 @@ Here Qz denotes the Möbius action. Choose z so that both tails have absolute va
     e = a/(j−β)+b/(i−α)−1/[4D(i−α)(j−β)],
     h = Cα+Fβ−eαβ−1/(4D).                                          (2)
 
-As `D≥3`, the first line gives `|e|<3|ab|` (`2/(1−ρ)+1/(4D(1−ρ)²)<3`). Thus `ab>0` and `p>3D ab`. If `CF≠0` and `|h|≥1`, use `|C|+|F|≤|CF|+1` in the second line. Then
+As `D≥√p≥√5`, we have `D≥3`; the first line gives `|e|<3|ab|` (`2/(1−ρ)+1/(4D(1−ρ)²)<3`). Thus `ab>0` and `p>3D ab`. If `CF≠0` and `|h|≥1`, use `|C|+|F|≤|CF|+1` in the second line. Then
 
     2D |h| ≤ ab+3/2+|e|(|h|+ρ) < 6 ab |h|.
 
@@ -115,9 +117,32 @@ so `n≥kC`; similarly the third absolute Y exponent is at least `mF`. Removing 
 
 ## 4. Nonvacuity, and the missing supply
 
-For `p=3361` the two unordered Type II tuples are `(a₀,b₀,d,D₀)=(5,34,1,5),(1,29,10,29)` by [UNWIND](../z120/UNWIND.md) §6's tiny exhaustive test. Neither multiplier reaches `√p`, so **all** the groups of the theorem have zero winding there. This is stronger than failure of the original Fricke symmetry at this example: even signed words of unlimited length at *all these larger* tilts cannot repair it. The smaller tilts 5 and 29 really do admit winding one. The same UNWIND §6 code with `p` running over `13,37,97,181,193,241,409,3361` gives maximum multipliers `2,5,5,23,5,3,8,29` respectively (EVIDENCE, single replay). In particular **181** has no `II₁` but the large-tilt exit occurs, at `(1,2,1,23)`. No inference about `r_sym` is used.
+**Finite controls (EVIDENCE, exact integer search, one engine with independent Opus replay using the same bounds).** For `p=3361` the two unordered Type II tuples are `(a₀,b₀,d,D₀)=(5,34,1,5),(1,29,10,29)` by [UNWIND](../z120/UNWIND.md) §6's tiny exhaustive test. Neither multiplier reaches `√p`, so **all** the groups of the theorem have zero winding there. This is stronger than failure of the original Fricke symmetry at this example: even signed words of unlimited length at *all these larger* tilts cannot repair it. The smaller tilts 5 and 29 really do admit winding one. The same UNWIND §6 code with `p` running over `13,37,97,181,193,241,409,3361` gives maximum multipliers `2,5,5,23,5,3,8,29` respectively (EVIDENCE, single replay). In particular **181** has no `II₁` but the large-tilt exit occurs, at `(1,2,1,23)`. No inference about `r_sym` is used.
 
-For nonvacuity at hard primes take `p≡1 (840), p≡−7 (52)`. This is a reduced progression by CRT. For all sufficiently large such primes set `D=(p+7)/52`, `k=D,m=1`. Then `D>√p` and `(a₀,b₀,d,D₀)=(1,13,2,D)` works. Arbitrarily high positive powers exist, as do signed words, for example conjugates by arbitrary elements of `〈A^(pk),B^m〉`. This illustration **uses a known solution** and is not an independent source. In the other direction the size constraint is real: `p=4D₀a₀b₀−e≥2D₀a₀b₀` so `D>p/2` gives only zero winding. No such restriction was assumed in the argument.
+Thus `∃k,m, km≥√p, ν|H≠0` is **strictly stronger than Type II**, failing at seven of those eight primes (all except 181) and at 38 of the 147 primes `p≡1 (4)` below 2000 (Opus §2; replayed here). For comparison, requiring some multiplier in (7) still misses 12 of those 147. To reproduce, order `a≤b`. Positivity of `e₀=(a+b)/d` and `e₀≤a+b≤ab+1` give `p≥(4D₀−1)ab−1≥4D₀−2` and `p≥(4D₀a−1)a−a`, yielding the exhaustive bounds below. In particular **`D>(p+2)/4`** gives only zero winding in the regime of §1.
+
+```sh
+ulimit -v 900000
+timeout 12 uv run --offline --no-project python - <<'PY'
+from math import isqrt
+panel=(13,37,97,181,193,241,409,3361)
+def rows(p):
+    for D in range(1,(p+2)//4+1):
+        a=1
+        while (4*D*a-1)*a<=p+a:
+            for b in range(max(a,p//(4*D*a)+1),(p+a)//(4*D*a-1)+1):
+                e=4*D*a*b-p
+                if (a+b)%e==0: yield (a,b,(a+b)//e,D)
+            a+=1
+for p in panel: print(p,list(rows(p)))
+primes=[p for p in range(5,2000,4) if all(p%q for q in range(2,isqrt(p)+1))]
+best=[max((D for *_,D in rows(p)),default=0) for p in primes]
+print(len(primes),sum(D*D<p for p,D in zip(primes,best)))
+print([p for p,D in zip(primes,best) if 8*D*D-11*D<p])
+PY
+```
+
+For nonvacuity in a Mordell class modulo 840 take `p≡1 (840), p≡−7 (52)`. This is a reduced progression by CRT. For all sufficiently large such primes set `D=(p+7)/52`, `k=D,m=1`. Then `D>√p` and `(a₀,b₀,d,D₀)=(1,13,2,D)` works. Arbitrarily high positive powers exist, as do signed words, for example conjugates by arbitrary elements of `〈A^(pk),B^m〉`. This illustration **uses a known solution** and is not an independent source. No upper restriction on D was assumed in the argument.
 
 The theorem replaces a positive integral primitive by *any* nonzero period, but only on the intersection of two generally thin groups. The full-level result EISEN §5 is not a surjectivity result on this intersection. It is not enough to realize a negative matrix modulo p: its scaled conjugate must actually be in the same free subgroup, not just satisfy all the congruence conditions of L. The two parabolics always common to the groups, as well as (5) whenever available, have exactly zero weight. No lower bound on the positive supply at one prescribed prime is asserted.
 
@@ -242,7 +267,7 @@ The preceding descent has a limitation stronger than just the ET test in the con
 
 **Exact reachability.** Membership is equivalent to `N∈ℕ` and an ordered factorization `N=ab` with `b≡−z`, `a≡z mod u`. Necessity follows from §§6–7, including the no-portal observation; sufficiency follows from `d=(a+b)/u` and the explicit center computation. Thus even *signed* access to a prescribed negative center need not be easier than knowing a particular marked factorization. The resulting signed subgroup period may still be useful if supplied by an independent global construction, not by solving (9) in advance.
 
-**A local impostor in the same row.** There are arbitrarily large hard primes where a putative negative center passes even the **full simultaneous congruence closure** of the double-coset test, has its first tile in L exactly in the factorization below, but is inaccessible. Impose
+**A local impostor in the same row.** There are arbitrarily large primes in the Mordell class `1 mod 840` where a putative negative center passes even the **full simultaneous congruence closure** of the double-coset test, has its first tile in L exactly in the factorization below, but is inaccessible. Impose
 
     p≡1 (840),     p≡−11 (52),      p≡−1 (11),
     D=(p+11)/52,     k=D,   m=1,   M=[−11,6; 6D,−(8D−1)].
