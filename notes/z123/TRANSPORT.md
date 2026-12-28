@@ -8,6 +8,8 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MIN
 
 Scope: At an actual supplied exceptional signed pair with its single reverse A traversal. Not arbitrary signed targets, nor a supply theorem for these pairs or for the divisor in §1. No proof of ES or eventual ES.
 
+R2 (§§4–5): Two equal-cost directed arms at every prime `p=8t+9`, `t≥1`. If `p+16=(8a+3)(8b+3)` with `a,b≥1`, they supply actual centered loans (including one on each tape separately) on one and the same odd P. PROVED rel. EISEN §§5,6,8,10, MINWIND §5, SPLICE §1, LOAN §2 and THREE §8. The construction is independent of payment and of any degree-one donor. These are **not** §1 loans: a reversed stretch can straddle the midpoint on two runs of one tape. No minimum or shortening conclusion. The A arm at `b=1` was communicated by the parallel HALF lane; the B arm, simultaneous coupling and common R construction here do not assume any other z123 result. No review of R2 yet.
+
 Review: cross-model Opus 5.5 [REVIEW_TRANSPORT_OPUS](../../data/z123/xreview/REVIEW_TRANSPORT_OPUS.md), `5ae27be05` on §§0–3 at `34b5bf43e`. ACCEPT-WITH-FIXES (§4 items 1–8 addressed). Line by line; independent exponents and completion replay to p=6000, open-cell and path replay to 1800 at total length ≤400, terminal matrix search to 6000. No upstream re-audit, independent general retiming proof, edge-level replay or search for the supply on actual P.
 
 Triage: BARRIER-SCOPED
@@ -19,7 +21,7 @@ STATUS delta: none
 | F1 odd squares | EISEN (5): the signed target already requires a negative character; the degree-three input does too. No claim for scaled solutions. |
 | F2 numerator 8 | The two shears of size two give the factor 4 in (5). No guarantee the ET multiplier is even. No transfer at 241; 131 outside the prime class. |
 | F3 composite | The prime degree and private-cusp classification of EISEN §8 underlie the graph; also `(p,E)=1` uses primality here. No such supply asserted at 4545. |
-| F4 restricted | The completions use full Type II, not ★ or `II₁`. In particular a symmetric degree-three input need not result in a symmetric degree-one completion. |
+| F4 restricted | The completions use full Type II, not ★ or `II₁`. In particular a symmetric degree-three input need not result in a symmetric degree-one completion. R2's actual mixed loans at 3361 are compatible with no `II₁`; they have no decoder to full II here either. R2 uses the prime graph and negative Fricke midpoint (F1, F3), no claim for numerator eight (F2). |
 
 **Screening.** At fixed p the two moving divisor tests are explicit. Neither matching a projected slit nor finding a negative character implies either test. We never infer a class from parity, an existence from a count, or a numerator-eight payment. The obstruction is for a particular short construction; there is no restriction on approaches introducing new turns away from this configuration.
 
@@ -123,3 +125,62 @@ Thus `d̂₁=−Ẑ₂`, `d̂₂=−Ẑ₁` and `k₁=k₂`. Both hatted Z's are
 In the original orientation (1), the open slit at i crosses the standard f quadrangle whenever `2i−1<Y`: its endpoints in the unshifted street are `R/(2d)>1` and `−Y<0`, and at positive i it crosses the vertical side corresponding to `2i−1` strictly above the real axis (THREE §3 in the reflected boundary coordinate). Directed joins before and after the crossing follow from the tree itineraries, as in §1. This is a statement about T. On the other hand **availability on P** means that P realizes the *same* segment; a projected slit visit at an unrelated relative state is not enough anywhere in this corollary.
 
 **Shortest half** (after THREE §12, “Gap for R2”). Let `J=I e L` be a shortest directed path to a fixed negative Fricke cell M, in the sense of minimizing the winding r of `J J*` among paths to M. Suppose the reversal of an exceptional target (1) lies on J at this open edge e, and write `T=U e⁻¹ V` in this actual orientation. The directed return `U L J*` has winding at least r: twice its cost is that of `U L (U L)*` plus r, by star symmetry and the period homomorphism. The sum of its winding and that of `I V` is `r+1`. Thus `I V` is a one-turn return and `U L` is also shortest. When the orientation is (1) (or its tape exchange) this forces C; in the opposite orientation it forces D. This uses only that V is nonempty, and does not infer a loan from a tie. More generally on any symmetric odd P the two opposite exceptional loans `T,T*` exist together from one by star; unless a local test succeeds, LOAN §10 necessarily spends at least two at each of its three splices, hence needs `r≥5`.
+
+## 4. R2: a pair of cheap arms without a payment hypothesis
+
+Reset notation. Let p be prime, `p=8t+9`, `t≥1`. Keep **normalized** words but **original** relative matrices as in THREE §8. Thus with `D=diag(p,1)` and `E=[0,1;1,0]`, a prefix pair F,G from O has state `M=(E G E)⁻¹ D F`. A positive f step multiplies M by the letter on the right, a positive g step `A,B` premultiplies M by `B,A` respectively. Star reverses the order of the letters and exchanges the two tapes; on cells it acts by transpose. Put
+
+    R = [−3,−2t;4,−3],        R* = [−3,4;−2t,−3].
+
+There are two distinct directed paths from O to R*:
+
+    U = (2t+3,1; 1,t+1),      V = (3t+3; 1,1,1),                    (9)
+
+in exponent lists starting at A. Both have two switches total. Multiply their matrices: `(E G E) R* = D F` with original second matrices respectively `[−4t−3,2;−2t−2,1]` and `[−3,−4;−2,−3]`. The relative matrix sends the ends of the imaginary axis to opposite sides of zero, so the two open tiles overlap. The tree itineraries of a generic joining geodesic give the required positive paths (EISEN §10 and MINWIND §5); no common slit can occur with these two signs. This applies also to directed pieces between specified open cells below. The **costs** of U,V agree: in any directed completion to O the next letter if present is either A or B on each tape. At the two joints changing U to V changes the total switch count by at most two, and both totals are divisible by four. Such a completion exists by EISEN §8. Equivalently their difference has period zero, independent of the integral edge cochain used.
+
+The stars give two equal-cost suffixes from R to O. This does **not** give a cheap incoming path to R. Choose **any** directed path `H:O→R` by strong connectivity, with no supplied O-return necessary. Its stars and (9) give two directed returns `H U*`, `H V*` of common cost c. In fact `c≥2` when `t>1`: if both were one, each tape would have exactly three runs. Since the f suffix of `V*` is ABA, H on f has no B. Since the g suffix of `U*` is `B^(t+1) A`, H on g has shape `A^s B^h`, with zero exponents allowed (initial A is forced if nonempty). But `D F_H R⁻¹` has top row `(−3,2t)` as `F_H` is a power of A. Comparing with the original second word gives `1−4sh=−3, s=t`, impossible for `t>1`. At `p=17` the `s=h=1` case really works: take `F_H=A^2`, so `D F_H R⁻¹=[−3,2;−2,1]`. The two arms (9) still exist and have equal costs. All the applications below have `t>1`.
+
+## 5. Four actual loans, on the same pair of words
+
+Suppose
+
+    p+16 = L K,      L=8a+3,       K=8b+3,       a,b≥1.
+
+Then `t=8ab+3a+3b−2`. In particular this works for all primes `p≡1 (8), p≡6 (11)` with `(p+16)/11≥11`, by taking `b=1`. For the same H as above append the two positive runs `(B^b; A^a)` to reach
+
+    M = B^a R B^b = [−L,4;4,−K].
+
+This negative Fricke cell is open by THREE (16): `4<min(L,K)`. Both extreme orders are physical: `R B^b` and `B^a R` still send the ends of the imaginary axis to opposite sides of zero since `t>3b,3a`. Therefore every interleaving is allowed by the rectangle argument of LOAN §2, or by the same strict signs at the two extreme corners and ordered geodesic joins. Follow this half by its star to form P, a directed O-return; the midpoint is M. Write r for its degree, **not** a minimum. Its central block from R to R* reads
+
+    f: B^b A^a,            g: A^a B^b.                               (10)
+
+Define two directed prefixes of (9):
+
+    U₀ = (2t+3,1; 1,t+1−b),         V₀ = (3t+3−a; 1,1,1).
+
+Their endpoints are respectively
+
+    N_A = M A^a = [−3,4;4−2aK,−K] = (R B^b)*,
+    N_B = A^b M = [−L,4;4−2bL,−3] = (B^a R)*.
+
+Indeed `A^b N_A=N_B A^a=R*`, so the last g `B^b` of U and last f `A^a` of V lead from these cells to R*. Both cells are open by star. These are the very same downstairs cells as on (10), not just slits projecting to the same label (MINWIND §5). Define two **signed** paths to M by
+
+    J_A = U₀ followed by f A^(−a),        J_B = V₀ followed by g B^(−b).
+
+The negative pieces reverse real edges of (10) after retiming by the indicated corners. Now **each** `J_i J_j*`, `i,j∈{A,B}`, is a signed winding-one O-walk, with net O departures at least one. Its only backwards steps form a single contiguous stretch of an actual retiming of P, traversed in reverse. To see the cost, the f lists of `AA,BB` are respectively
+
+    (2t+3,1,−a,t+1−b,1),          (3t+3−a,−b,1,1,1)
+
+and g lists the reversals. In `AB` they are
+
+    f: (2t+3,1,−a,−b,1,1,1),       g: (1,t+1−b,3t+3−a),
+
+with `BA` the star. Thus the f signs plus the g signs excluding both ends sum to four (EISEN (5), signed rule of LOAN §3). None of the reversed steps touches O: the cells before M in this block have lower-left entry 4, those after it upper-right entry 4.
+
+Specifically in `ij` reverse the block from `N_j*` via M to `N_i` (actual backwards order from `N_i` to `N_j*`). The choices of order before and after M are independent. `AB` uses only f, **both runs** `B^b A^a`; `BA` only g, **both runs** `A^a B^b`. The two projections are complementary, but the stated occurrences cannot both be used in one order: they require different final steps into M, and different first steps out. The same issue affects `AA` and `BB`, which each borrow from both tapes. This is not a claim excluding every relocation or every other signed target.
+
+In each case the two directed returns after cancelling just that loan against P are exactly one of `H U*, H V*` and one of `U H*, V H*`, by the two completions of `U₀,V₀` above. Hence
+
+    r+1 = 2c.
+
+This gives odd `r≥3`, even without assuming an odd supply to begin with. No use is made of P being shortest or not. At `r=3` all four operations thus give two degree-two returns, not a degree-one return. The arithmetic work still to do is to break the tie with a **different** operation; counting the two projected loans as paid independently would discard the ordering constraint.
