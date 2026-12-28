@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Opposite loans across an all-A rectangle synchronize and descend except in one explicit arithmetic family; the obstruction to synchronization really occurs at winding three, even allowing all retimings of both targets. For A edges across **arbitrary** switched rectangles matching projected run counts of the suffix donors suffice for descent (§6), or one can use §8's arithmetic test without any donor hypothesis. For either letter there is a separate short donor test (§7).
+Result: Opposite loans across an all-A rectangle synchronize and descend except possibly when (2) holds (single edges: `s=t∈{0,1}`, explicit family (7) for `s=t=0`, `s=t=1` left open). The obstruction to synchronization really occurs at winding three, even allowing all retimings of both targets. For A edges across **arbitrary** switched rectangles matching projected run counts of the suffix donors suffice for descent (§6), or one can use §8's arithmetic test without any donor hypothesis. For either letter there is a separate short donor test (§7).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [LOAN](../z122/LOAN.md) §§2,3,8,10; §7 also [COST](COST.md) §2 at `34d4884b9` for the supplied degree-two pairs; §5 finite checks CERTIFIED (one Python integer engine; no independent check here).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [LOAN](../z122/LOAN.md) §§2,3,8,10; §7 also [COST](COST.md) §2 (5) at `6267c7cc4` for the supplied degree-two pairs; §5 finite checks CERTIFIED (Python integer engine and independent Opus replay, including geometric and synchronization checks).
 
 Scope: Undeleted graph, prime `p≡1 (4)`. §§1–5 include all positions for the given rectangle, not arbitrary letters. Also applies to opposite single powers with the orientation and free-survival conditions below. §§6–7 require extra donor hypotheses. §8 limits failures of the retiming algorithm at arbitrary A edges; there is no proof of supply. Counterexamples concern synchronization of the supplied targets, not the descent conclusion, and are not minimum paths. No general Type I exit or ES claim.
 
-Review: none
+Review: §§0–7 at `f48381591` (including `76dbd50e1`), cross-model [Opus 5.5](../../data/z123/xreview/REVIEW_CROSSING_OPUS.md) at `31ef868eb`, ACCEPT-WITH-FIXES, items 1–6 applied. Line-by-line reading, bounded arithmetic sweeps in §§3–4, independent matrix, genuine-cell and synchronization replay of §5; §§6–7 by hand, no switched-rectangle replay, §6 ideal witnesses checked only for plausibility. Upstream inputs and priority not re-audited. §8 at `73d5a7623` and its §0 edits not covered.
 
 Triage: METHOD-CX / scoped descent
 
@@ -55,7 +55,7 @@ Here `[i,k)` denotes the moves between counts i and k, and `l,j≥1`. For two si
       W+4(j−1)D+4s(R+S) = W′+4(l−1)D′+4t(R+T).
 
   In particular `D,D′>R` and `p≡4ST mod R`, with the **positive** sign.
-* For `l=j=1`, **either `s=t=0` or `s=t=1`**. For `s=t=0`, one gets the explicit common-tail family of §5, allowing separate suffixes for the two targets.
+* For `l=j=1`, **either `s=t=0` or `s=t=1`**. For `s=t=0`, one gets the explicit common-tail family of §5, allowing separate suffixes for the two targets. The branch `s=t=1` remains open; it is not asserted empty.
 
 Whenever synchronization works there is a strictly cheaper odd directed O-return; at `r=3` this is Type II. Thus e.g. for two single edges in (1), **if either target has already read a B on its positive tape at the supplied position**, this gives descent, with no `W>2D` or approach-ratio test. In the case where (2) holds there is no assertion that a different synchronization is impossible. The same theorem applies to a minimum odd P if the hypotheses can be supplied. Existence at such a minimum is not assumed.
 
@@ -78,7 +78,7 @@ Matrix multiplication, or LOAN §3 (4) with negative exponent `−j`, gives, wri
     D=pn−Ru=qw−ph,      q−R=4vD,           E=W+4jD,
     u=nE+D,             w=hW−D,           vW=jR+S+Z.                 (3)
 
-Indeed `v p=RZ+qS+jRq`, `v w=−jh+(n+h+4njh)S`; substitute for W, and reverse for E. Both W and E are positive. The relative matrix `G_prefix⁻¹ H F_prefix` at the shifted g **tail** (after the negative power in the target) and at the tail of its **last** forward step are respectively
+Indeed `v p=RZ+qS+jRq`, `v w=−jh+(n+h+4njh)S`; substitute for W, and reverse for E. Both W and E are positive: `vW=jR+S+Z` and, on reversal, `vE=jq+S+Z`. The relative matrix `G_prefix⁻¹ H F_prefix` at the shifted g **tail** (after the negative power in the target) and at the tail of its **last** forward step are respectively
 
     N=[[2D,−k],[−W,−2m]],        N*=A^(1−j) N,
     k=R+4iD>0,     m=(v−i)W−Z=S+jR−iW.                               (4)
@@ -96,7 +96,7 @@ Indeed the real map reverses circle orientation. In (1) **all these crossings ha
 
     0<B₀,    0<B*=B₀+2(j−1)k=2i A*−R−2S<A*.
 
-Indeed the other coefficients `W+2D,A*` are positive by (3). In particular `i≥1` and
+Indeed if `D≥0` both `W+2D,A*` are positive since `W>0`, and if `D<0` then `W>−4jD` by `E>0` and (3), again giving both signs. In particular `i≥1` and
 
     B* < (R+2S)/(2i−1).                                               (5)
 
@@ -166,7 +166,7 @@ These are supersets: require an A at the specified position and equality of the 
 
     ulimit -v 900000; timeout 60 uv run --offline --no-project python scripts/z123_crossing.py
 
-It checks (7), primality by trial division, the path matrices, and the total turns of P and each of the three donors `J V`, `U_g (f-A) L`, `U_f (g-A) L`. These donors cost two each at 1801 and three each at 3361. Finally it enumerates all projected prefix pairs as described (no Cartesian-product storage). In particular this is a genuine conflict of two complementary donor pairs at winding three, with the same prefix donor on both sides. It does **not** refute a claim about a minimum odd path: both primes already have solutions, for instance Type I with `(e,a,b,D)=(15,1,614,11)` and `(11,9,13,79)` respectively in `4abD=pe+1, e|a+b`.
+It checks (7), primality by trial division, the path matrices, and the total turns of P and each of the three donors `J V`, `U_g (f-A) L`, `U_f (g-A) L`. These donors cost two each at 1801 and three each at 3361. Finally it enumerates all projected prefix pairs as described (no Cartesian-product storage). For path realization this script checks only matrix identities, not open overlaps; the proof uses the generic-geodesic argument. The Opus review independently found monotone paths through genuine cells for all the stated legs and returns, and independently replayed the non-synchronization lists at both primes. In particular this is a genuine conflict of two complementary donor pairs at winding three, with the same prefix donor on both sides. It does **not** refute a claim about a minimum odd path: both primes already have solutions, for instance Type I with `(e,a,b,D)=(15,1,614,11)` and `(11,9,13,79)` respectively in `4abD=pe+1, e|a+b`.
 
 **Gap.** I have not proved an arithmetic exit from (7), let alone forced (1) at a prescribed prime. The positive sign `p≡4ST mod R` is the wrong sign for the usual static Type II contact on `c₀`, and no sign-to-class replacement is justified. Extending the proof past this point requires changing the supplied targets, using a different corner or paying the prime arithmetically. It is not enough just to allow more interleavings.
 
@@ -182,7 +182,7 @@ Here the rectangle may contain arbitrary words. Keep **only the two loan letters
 
 Here the U's are at the shifted positions. The two words `U_g(g),U_f(f)` have two runs each, ending in B. Both pieces of L are nonempty: otherwise one of the donors would end in B. The positive f tape of the g target has three runs, and the shifted position is interior to it. Indeed if it had ended we would be at a projected O tile in f, so the first f exit in X would have to be A (the B exit is common). This is impossible by §3's test with `B^h A^Z H`. If the f prefix were empty, again only A could come next on P there, agreeing with the first letter of the target and contradicting failure of the shift. Similarly on g.
 
-For **any** of the crossed pairs normalize each exit to A by the rotation `S₀:z↦−1/z` for a B exit. This preserves orientation, swaps the letters, and preserves the quadrangle. Use slope `x=z/(1−z)` after this rotation, i.e. columns in the frame with vectors `(0,1),(1,1)`. The exit is `x>0` and the opposite directed exit is `−1<x<−1/2` (B in this frame). The entrances are `−1/2<x<0` for A and `x<−1` for B. Chart changes between successive **exits on the same tape**, from later slopes to earlier slopes, are
+For **any** of the crossed pairs normalize each exit to A by the rotation `S₀:z↦−1/z` for a B exit. This preserves orientation, swaps the letters, and preserves the quadrangle. Use slope `x=z/(1−z)` after this rotation, i.e. columns in the frame with vectors `(0,1),(1,1)`. In (9)–(10) matrices act on columns `(1,x)ᵀ`, slope **second coordinate divided by first**. Thus R in (9) acts by `x↦x/(2x+1)` and S by `x↦x+1`. The exit is `x>0` and the opposite directed exit is `−1<x<−1/2` (B in this frame). The entrances are `−1/2<x<0` for A and `x<−1` for B. Chart changes between successive **exits on the same tape**, from later slopes to earlier slopes, are
 
     R=[[1,2],[0,1]] for repetition,     S=[[1,0],[1,1]] for a switch.   (9)
 
@@ -223,13 +223,13 @@ This test is separate and simpler. Drop all letter restrictions on the rectangle
 
 > Equal final A exponents imply that one word is a suffix of the other.
 
-Then simultaneous financing already works, hence descent for odd `r>1`. To see this suppose (1)'s proper conflict. Formula (8) holds without shifts, with X,Y ending in the respective forward loan blocks. The last g letter of Y and the last of `U_g(g)` are different by free survival. By LOAN §3 there are at most three runs of `U_g(g)` before the reversal (interior negative run of a three- or five-run word). Thus `L_g` contains at least two runs since `D_g` has at least five. In particular the last A exponent is identical on both g donors. But (8) says they disagree immediately before this common suffix, impossible for nested words. For a one-edge loan that does not survive we have Type II instead. The proof actually needs only the indicated one-tape condition, and the ordering contradiction extends to a multi-run g-only block if the number of g runs before its freely surviving reversal is between one and three.
+Then no proper conflict exists in this orientation, so the loans are directly ordered and §2's descent applies for odd `r>1`. To see this suppose (1)'s proper conflict. Formula (8) holds without shifts, with X,Y ending in the respective forward loan blocks. The last g letter of Y and the last of `U_g(g)` are different by free survival. By LOAN §3 there are at most three runs of `U_g(g)` before the reversal (interior negative run of a three- or five-run word). Thus `L_g` contains at least two runs since `D_g` has at least five. In particular the last A exponent is identical on both g donors. But (8) says they disagree immediately before this common suffix, impossible for nested words. For a one-edge loan that does not survive we have Type II instead. The proof actually needs only the indicated one-tape condition, and the ordering contradiction extends to a multi-run g-only block if the number of g runs before its freely surviving reversal is between one and three.
 
 **Application.** Let `p=16d−7` prime, `d≥2`, and take the independent donor from COST (5):
 
     (d,1,1,1,6d−2),          (4,d,1,1,1).
 
-Allow the two suffix donors to be any positive powers, independently, of either tape ordering, with or without reversal. Their final exponents `6d−2,1,d,4` distinguish the four possible generating tapes (`d=4` gives 57, not prime). Concatenating copies does not alter the final exponent. Hence the hypothesis holds. At a global odd minimum `r>1`, this excludes opposite one-edge loans from this family in the specified orientation, and likewise in the reverse orientation if the prefix donors also belong to the family. It does **not** shorten an arbitrary odd P from a donor alone: COST §2's actual `D P⁻¹ C` loan need not use one tape, let alone one edge. The distinction between constructing a donor and supplying the two narrow loans remains essential.
+Allow the two suffix donors to be any positive powers, independently, of either tape ordering, with or without reversal. Their final exponents `6d−2,1,d,4` distinguish the four possible generating tapes (`d=4` gives 57, not prime). Concatenating copies does not alter the final exponent. Hence the hypothesis holds. At a global odd minimum `r>1`, this excludes opposite freely surviving single-run loans in the specified orientation whose two suffix donors are both powers of tape orderings or reversals of the COST (5) donor, and likewise in the reverse orientation if the prefix donors also belong to the family. For multi-edge loans this does not exclude other offsets. It does **not** shorten an arbitrary odd P from a donor alone: COST §2's actual `D P⁻¹ C` loan need not use one tape, let alone one edge. The distinction between constructing a donor and supplying the two narrow loans remains essential.
 
 ## 8. Arbitrary A edges without matching donor counts
 
