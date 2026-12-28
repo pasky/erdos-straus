@@ -2,17 +2,17 @@
 
 ## §0
 
-Result: At **each** sufficiently large hard prime, over **every** small window and prescribed small factor (§1), one can force signed sites with no (15), no exit by any of the three pivots at either diagonal, and neither direct cut at any product divisor; with the Hu count one can also make the large primes of **all** the site variables disjoint from **all** ES denominators and pivot labels, and from all sufficiently low defects (§4).
+Result: At **each** sufficiently large hard prime, over **every** small window and prescribed small factor (§1), one can force signed sites with no exit by any of the three pivots at either diagonal and neither direct cut at any product divisor. Failure of REM (15) is automatic by size at **any** site with `b/r>p+1`, including these. With the Hu count one can also make all primes of the nine numbers (7) absent from all ES denominators and pivot labels and from every entry of every positive site of defect `≤p^(δ/2)` (§4).
 
 R2 result: A balanced obstruction on one pivot pays at arbitrary rank; infinitely often the **complete** positive list there requires rank `≍ω(x)→∞` to obstruct, with exactly one completion, of Type II; under Dickson this can be the first paying label across all three slots.
 
-Label: PROVED §§1–3 and §4 avoidance for prescribed short lists, rel. [UNWIND](../z120/UNWIND.md) §12.2 short quadratic twist (Burgess shift and Weil), second derivative, Erdős–Turán, Mertens, lower-bound sieve, Elsholtz–Tao Prop. 1.7 for Type II, [REM](../z121/REM.md) §4 for geometric activation and §7 for its row invariant. §4 application to **all** outputs CONDITIONAL on the subpower Egyptian-fraction counts at lengths 3 and 4 (Hu Thm 1.1 via rational-point truncated Vojta; [HU](../z108/HU.md) §§1–2, external input unrefereed).
+Label: PROVED §§1–3 and §4 avoidance for prescribed short lists, rel. [UNWIND](../z120/UNWIND.md) §12.2 short quadratic twist (Burgess shift and Weil), second derivative, Erdős–Turán, Mertens, lower-bound sieve, Elsholtz–Tao Prop. 1.7 for Type II, [REM](../z121/REM.md) §4 for geometric activation and §7 for its row invariant. §4 application to **all** outputs CONDITIONAL on OAI26 Thm A (`K=ℚ, r=1`; Lean statement replayed, unrefereed) via Hu Thm 1.1 at `k=3,4` ([HU](../z108/HU.md) §§1–2). The `f₃(4,n)` specialization alone does not suffice: `k=4` is within the audited theorem, not HU's finite replay.
 
 R2 label: PROVED §§6–8 rel. Chernoff, fixed-AP PNT, Linnik and Montgomery–Vaughan I as in §8; alternative scale there rel. Dirichlet GRH ([z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, Lean check reported, unrefereed). §9 CONDITIONAL on Dickson (also Pólya–Vinogradov).
 
-Scope: R1 large reduced denominator `B`, growing defect, not the defect-five plants or global minimizers. No obstruction to unrelated-label solutions or to general multi-step walks. R2 rank **among projected positive columns of (9) at the indicated pivot**, not arbitrary relations or other pivots. The prescribed-p theorem is an extraction; supply in §§8–9 selects p. No inference of ES or eventual ES.
+Scope: R1 large reduced denominator `B`, growing defect, not the defect-five plants or global minimizers. Asymptotic only, numerically vacuous at tested sizes, no onset (§1). No obstruction to unrelated-label solutions or to general multi-step walks. R2 rank **among projected positive columns of (9) at the indicated pivot**, not arbitrary relations or other pivots. The prescribed-p theorem is an extraction; supply in §§8–9 selects p. No inference of ES or eventual ES.
 
-Review: none
+Review: R1 §§1–5 at `c770876b9`, cross-model [Opus review](../../data/z122/xreview/REVIEW_RESCUE_OPUS.md) (`320d15f2d`), ACCEPT-WITH-FIXES, §3 fixes applied. Hand check of the arguments and independent exact replay of identities and small-size shadows; cited inputs and sieve constants not independently verified (review §§2,4). R2 §§6–10 at `e937c829b` not covered; separate review pending.
 
 Triage: BARRIER-SCOPED (defect resets; R2 pointwise extraction and sharp separation for positive columns)
 
@@ -25,9 +25,11 @@ STATUS delta: none
 |F3 composite zeros|The denominator orientation at `X_j` and the Type II count use primality, as does R2's full-box classification. Nothing follows about 4545.|
 |F4 restricted zeros|Both types are allowed in the exclusions. R2 does not fix a ★ or López line; its unique completion is local to x. No forced success at any of the controls.|
 
-**Screening.** The prime stays fixed, even in the sieves. Neither signs nor near contacts are promoted to a full class. There is no bounded-menu claim: the pivots below exclude **all** splits at the specified labels, not arbitrary labels. The Hu count is used only for exclusion. The main open point is selecting a different scale (§5).
+**R1 screening.** The prime stays fixed in §§1–5, even in the sieves. Neither signs nor near contacts are promoted to a full class. There is no bounded-menu claim: the pivots below exclude **all** splits at the specified labels, not arbitrary labels. The Hu count is used only for exclusion. The main open point is selecting a different scale (§5).
 
 ## 1. Projection and failures
+
+Notation is local to each calculation: in particular `h,Δ,G,M,I,A,B` are reused. Unqualified formula numbers refer to this note.
 
 Take `p≡1 mod 24` prime, `ε=10⁻⁶`, `Z=p^.49`. Prescribe **any**
 
@@ -42,18 +44,20 @@ Thus the window `X_d=(p+d)/4=su` may be fixed first, even with its payment statu
 **Projection theorem.** For all sufficiently large p and every prescription above, `≫ Z/(d log² p)` choices have all the following properties:
 
 * `χₚ(q)=−1`, `2w<r<3w`, `(w,t)=1`. We have `p>16 max(w,r)²`, so these are active with the opposite pair compulsory given `(u,v)` by REM §4. The value v is least for positive defect at this `(q,w)`. No decrease is possible at fixed `(q,sw)` by REM (3).
-* In lowest terms `r/b=A/B`, `A>1`, and **no** `m|Bp+A` satisfies `m≡−g mod 4B` for **any** `g|A`. Thus no path by the three REM (12) rows, even with arbitrary ratio-preserving moves and no intermediate height ceiling, can pay (REM §7).
-* For **all** `m|qQ`, neither `m≡−1` nor `m≡−p mod 4br` holds (both direct tests (2) of ESCAPE; not all reduced-ratio tests). At `j=q,Q`, no ES triple contains **any** of
+* In lowest terms `r/b=A/B`, `A>1`. The size inequality `b/r>p+1` alone excludes REM (15): **no** `m|Bp+A` satisfies `m≡−g mod 4B` for **any** `g|A`. Thus no path by the three REM (12) rows, even with arbitrary ratio-preserving moves and no intermediate height ceiling, can pay (REM §7).
+* For **all** `m|qQ`, neither `m≡−1` nor `m≡−p mod 4br` holds (both direct cuts of ESCAPE §1, equation (2) there; not all reduced-ratio tests). At `j=q,Q`, no ES triple contains **any** of the following three pivots:
 
       X_j=(p+j)/4,      p C_j=p(j+1)/4,       p Y_j=p(pj+1)/4.       (2)
 
-There is no prescription `p≡−1 mod L` or averaging over primes. In particular (15) failure and these simultaneous misses can occur over *any* successful small `X_d` as well. This differs from ESCAPE §§2–7: we fix p, have large exponents and do not minimize r. The cost of this freedom is that `b/r≫p`, far from REM §7's small-parameter obstruction.
+There is no prescription `p≡−1 mod L` or averaging over primes. In particular REM (15) failure and these simultaneous misses can occur over *any* successful small `X_d` as well. This differs from ESCAPE §§2–7: we fix p, have large exponents and do not minimize r. The cost of this freedom is that `b/r≫p`, far from REM §7's small-parameter obstruction.
+
+**Scale warning.** Already `3≤d≤2p^ε` requires `p≥1.5^1000000`. Even setting the d cutoff aside, for `d=3,s=1` the first term `(4w+3r)/v` of the `X_Q` error in §2 exceeds `120p^(−.02)/(1+32p^(−.51))` by `r>2w` and `v≤p/(12w)+4/3`. Thus even getting this term below 3 requires `p>10^77` for `p≥10⁶`. The review's shadow at `p≈10¹⁰`, `Z=p^.49` failed the size margins throughout. No asymptotic onset is supplied.
 
 **Basic size and row calculations.** Uniformly in (1),
 
     q ≍ p/d,  t ≍ p/(sd),  v ≍ p/(dZ),  W ≍ p/Z,  Q ≍ p²/(sdZ).
 
-Both `q,Q` are units mod p by (1). The q's are distinct and so are the Q's: the derivative in w of `p/(4dw)+s/d` has absolute value `≫p^.02/d`. We will impose `2w<r<3w` and force a prime of r outside b in §3. Since `(r−1)/4<w`, the fixed-product floor follows. Also `B/A=b/r≫p²/(sd² Z²)≫p^(1.019)`. A forbidden m in (15) would be at least `4B−A`, with complement `n=(Bp+A)/m<p`. But `B|gn+A` and `0<gn+A≤A(p+1)<B`. This is a size obstruction for the **whole** reduced inventory.
+Both `q,Q` are units mod p by (1). The q's are distinct by linearity in w. The derivative in w of `p/(4dw)+s/d` has absolute value `≫p^.02/d`, so the ceilings v and hence the Q's are distinct as well. We will impose `2w<r<3w` and force a prime of r outside b in §3. Since `(r−1)/4<w`, the fixed-product floor follows. Also `B/A=b/r≫p²/(sd² Z²)≫p^(1.019)`. A forbidden m in REM (15) would be at least `4B−A`, with complement `n=(Bp+A)/m<p`. But `B|gn+A` and `0<gn+A≤A(p+1)<B`. This is a size obstruction for the **whole** reduced inventory.
 
 For `m|qQ` put `n=qQ/m`. The II test would give `n+r≡0 mod b` with `n<p`, impossible. In the I test put `m=4brz−p`; then
 
@@ -64,7 +68,7 @@ This is a small *other* offset, not just a parity test. Each h leaves `p^o(1)` p
 
 ## 2. Changing scale: exact Type I obstructions
 
-At each fixed prescription the number of w passing any test (2) at either diagonal is `O(p^.48)`. Here and below restrict to `2w<r<3w`. The proof uses the position of `q,Q` relative to the **same** p, including both sides of the hyperbola. Compare the fixed rational ray in [CUTS](../z120/CUTS.md) §11.1. We need moving rays and the second, much larger diagonal as well.
+At each fixed prescription the number of w paying any of the three pivots in this note's (2) at either diagonal is `O(p^.48)`. Here and below restrict to `2w<r<3w`. The proof uses the position of `q,Q` relative to the **same** p, including both sides of the hyperbola. Compare the fixed rational ray in [CUTS](../z120/CUTS.md) §11.1. We need moving rays and the second, much larger diagonal as well.
 
 **Static denominator.** A completion at `p C_j` must be Type II: the remainder `j/(p C_j)` requires another multiple of p, and three multiples are impossible. Elsholtz–Tao Prop. 1.7 gives `p^(.4+o(1))` possible labels, so the same bound on w for either j.
 
@@ -127,13 +131,13 @@ For §1 choose a prime `11<l≪log p` not dividing `p d s u` (PNT). Modulo l tak
 
 All entries are integers greater than one. There are `≫ Z/log⁹ p` different `(d,w)` with these properties. In contrast to §3 the small window is now selected, not prescribed.
 
-*Proof.* Take a sufficiently small fixed `ζ>0`, `z=p^ζ`, and `δ=ζ/4`. First sieve `d` and `u/3=(p+d)/12` free of primes `≤z`, with `d≡3 mod 8`, `p+d≡3 mod 9`. Both terms are units at 2 and 3. At each prime `5≤l≤z` there are two forbidden d-classes. The ordinary dimension-two lower sieve at level `p^(ε/2)` gives `≫p^ε/log² p` choices (the summed counting errors cost `p^(ε/2+o(1))`). Larger forbidden primes cost `O(p^δ(p^ε/z+1))`, negligible. Here and below use the lower-bound fundamental lemma with sufficiently large fixed ratio of log level to log z, and Mertens for the products.
+*Proof.* With ε fixed, take `ζ>0` sufficiently small in terms of ε for both sieve levels below (in particular `(ε/2)/ζ` sufficiently large), then `z=p^ζ` and `δ=ζ/4`. First sieve `d` and `u/3=(p+d)/12` free of primes `≤z`, with `d≡3 mod 8`, `p+d≡3 mod 9`. Both terms are units at 2 and 3. At each prime `5≤l≤z` there are two forbidden d-classes. The ordinary dimension-two lower sieve at level `p^(ε/2)` gives `≫p^ε/log² p` choices (the summed counting errors cost `p^(ε/2+o(1))`). Larger forbidden primes cost `O(p^δ(p^ε/z+1))`, negligible since `δ<ζ<ε`. Here and below use the lower-bound fundamental lemma with sufficiently large fixed ratio of log level to log z, and Mertens for the products.
 
 At each retained d take `w≡2 mod 4`, `w≡1 mod 9`, `v≡1 mod 4`, `v≡1 mod 3` and choose a lift of v modulo 9 with `9∤r`. Indeed `d≡2, u≡0, t≡2, q≡1, Q≡−1, W≡1, r≡0 mod 3`, and `4w` is a unit modulo 3. These classes make all entries in (7) units at 2 and 3, with `3∥r`, `3∤b`. Sieve the last seven entries in (7) at primes `5≤l≤z`. Modulo l, d is a unit. At most three w classes are lost to `t,q,w`; at most three v classes to `v,Q,W`; and at each surviving w at most one more v class to r. Thus the local excluded fraction is `≤7/l` and strictly below one (at 5 at least two w classes and one v class survive). For squarefree products `n≤p^.00001` the joint density follows from (6) with `L=m=36n`, summed over at most `n²` class pairs per product. The total error is `≪ (Z/d)p^−.00009` even with a fixed divisor-power weight. The dimension-seven lower sieve gives `≫ Z/(d log⁷ p)` choices.
 
-For a forbidden prime `l>z`, the conditions on `t,q,w` cost `O(Z/(dl)+1)` each by varying t (if `l|d` then `l∤w`). For r the raw count `O((Z/l+1)p^o(1))` from `w|(p+dr)/4` can lose a factor d, so we split the range. For `v,Q,W` each condition forbids at most one v class (a zero leading coefficient gives no roots).
+For a forbidden prime `l>z`, we already have `l∤d`, and the conditions on `t,q,w` cost `O(Z/(dl)+1)` each by varying t. For r the raw count `O((Z/l+1)p^o(1))` from `w|(p+dr)/4` can lose a factor d, so we split the range. For `v,Q,W` each condition forbids at most one v class (a zero leading coefficient gives no roots).
 
-* For `z<l≤p^.04`, the unsigned count on the whole w progression for a single v class is `O((Z/d)(1/l+p^−.0005))` by the untwisted argument of (6), replacing m by l. For r the condition is `4wv≡q mod l`. If `l∤d`, split the progression into l index classes: each allows at most one v class (at `l|w` the equation is impossible). If `l|d`, use the index t instead: `w≡−u` is a unit, and again each t class determines one v class. For this split use the second derivative test directly with `L=m=l`, frequencies through `p^.06`: the second derivative is `≍|h|p d l/Z³`, giving normalized error `O(p^−.15)` or better, including the inverse square-root term divided by `Z/(dl)`. Erdős–Turán thus gives `O((Z/d)(1/l+p^−.05))` after summing the l classes. These upper bounds ignore the 36-classes and sign.
+* For `z<l≤p^.04`, the unsigned count on the whole w progression for a single v class is `O((Z/d)(1/l+p^−.0005))` by the untwisted argument of (6), replacing m by l. For r the condition is `4wv≡q mod l`. Split the progression into l index classes: each allows at most one v class (at `l|w` the equation is impossible). For this split use the second derivative test directly with `L=m=l`, frequencies through `p^.06`: the second derivative is `≍|h|p d l/Z³`, giving normalized error `O(p^−.15)` or better, including the inverse square-root term divided by `Z/(dl)`. Erdős–Turán thus gives `O((Z/d)(1/l+p^−.05))` after summing the l classes. These upper bounds ignore the 36-classes and sign.
 * Above `p^.04`, use distinctness of v and its range `O(p^.51/d)` for the v classes; for r the raw divisor estimate above suffices. All losses even summed over `p^δ` primes are negligible. Include the primes of `u/3` as additional exclusions **for w only**, costing `p^o(1)` tests; this enforces `(w,u)=1`.
 
 Subtract the earlier pivot and direct-cut losses per d and sum. This proves the lemma. ∎
@@ -153,15 +157,15 @@ In particular no arithmetic reset REM (1) at **any divisor** of the original `qQ
 
 ## 5. Ratio-preserving moves, and the remaining bridge
 
-**Full Type I cut on any scaling.** In §1 let `g=(b,r)`, `S=Bp+A=qQ/g`. Applying [SHORTCORE](../z120/SHORTCORE.md) (19a) to **any** positive integral scaling `(λA,λB)` requires `mD=λS`, `4|p+m`, `4λAB|D(p+m)`. Hence `4ABm|S(p+m)`, so `m|pS`. If `p|m`, write `m=pM`, `M|S`; as `(S,4AB)=1` this needs `M≡−1 mod 4AB`, impossible by (15). Otherwise `m|S` and `m≡−p mod 4AB`, which conversely suffice at every scaling. Thus **arbitrary rescaling adds no factor at all** for this test. By §4 the latter case too fails on the selected sites, conditionally, since `m>1` divides `qQ` and would pay at `X_m`.
+**Full Type I cut on any scaling.** In §1 let `g=(b,r)`, `S=Bp+A=qQ/g`. Applying [SHORTCORE](../z120/SHORTCORE.md) (19a) to **any** positive integral scaling `(λA,λB)` requires `mD=λS`, `4|p+m`, `4λAB|D(p+m)`. Hence `4ABm|S(p+m)`, so `m|pS`. If `p|m`, write `m=pM`, `M|S`; as `(S,4AB)=1` this needs `M≡−1 mod 4AB`, impossible by REM (15). Otherwise `m|S` and `m≡−p mod 4AB`, which conversely suffice at every scaling. Thus **arbitrary rescaling adds no factor at all** for this test. By §4 the latter case too fails on the selected sites, conditionally, since `m>1` divides `qQ` and would pay at `X_m`.
 
 There is an unconditional size boundary even for this wider test. With `n=S/m` write
 
     m=4ABz−p,   h=(pn+A)/B=4Anz−p,   (X_m,X_h,pBnz)=(ABz,Anz,pBnz).  (8)
 
-These are actual Type I denominators. Here `p∤ABnz` since `p∤rb`, `p∤S` and `p∤m`. As in (3), `n≪p/A` and `0<h≪p²/(AB)+1≪sd²g²`. At any §1 prescription, among starts with `g≤p^.15` this leaves at most `p^(.45+3ε+o(1))` choices of w: enumerate g, h, then `A|p+h`, `r=gA`, `4w|p+dr`. These can be deleted at no change to the supply lower bound. Thus an exit of this form here needs a large common factor, not just a failed (15).
+These are actual Type I denominators. Here `p∤ABnz` since `p∤rb`, `p∤S` and `p∤m`. As in (3), `n≪p/A` and `0<h≪p²/(AB)+1≪sd²g²`. At any §1 prescription, among starts with `g≤p^.15` this leaves at most `p^(.45+3ε+o(1))` choices of w: enumerate g, h, then `A|p+h`, `r=gA`, `4w|p+dr`. These can be deleted at no change to the supply lower bound. Thus an exit of this form here needs a large common factor, not just a failed REM (15).
 
-**Gap.** These are nonminimal traps. They cannot refute a selector working on **all** starts: §1 allows an entire classical window before either obstructed diagonal is chosen. Nor do they exclude a walk through higher defects introducing new prime factors. They show why even the actual failure of (15), with many further failed tests at the same prime, need not hand a rescue a usable factor.
+**Gap.** These are nonminimal traps. They cannot refute a selector working on **all** starts: §1 allows an entire classical window before either obstructed diagonal is chosen. Nor do they exclude a walk through higher defects introducing new prime factors. They show why even the actual failure of REM (15), with many further failed tests at the same prime, need not hand a rescue a usable factor.
 
 For a different-scale approach one can instead select h first. At a positive `h≡3 mod 4` and `Anz=(p+h)/4`, `B=(pn+A)/h` needs integrality, equivalently `h|4n²z+1` (since `p≡4Anz mod h` and `(h,A)=1`). This gives (8) without preselecting a costly diagonal but is precisely the Type I divisor tie. A concrete next test for a descent is to target `g>p^.15` by **splitting the common factor**: since `g|qQ` and `g|4tv`, `(q,t)=(Q,v)=1` imply `g=(q,v)(Q,t)` by valuations. Try to prescribe one part *before* rounding, then use a factor of the complementary reduced product in (8). Requiring both original diagonals rough and disjoint as in §4 would preclude that strategy. There is no supply of the matching n here. Ordinary ES remains open.
 
