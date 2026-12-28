@@ -2,21 +2,21 @@
 
 ## §0
 
-Result: At each prime `p≡1 (4)`, outside a simultaneous list of divisor exceptions (1), a nonzero signed θ-period at tilt `D≥11` forces Type II with multiplier divisible by D; in particular this tests tilts well **below** the head threshold of [TWIST](../z123/TWIST.md), and a sharper version works at 2521 where **all** its head-admissible periods vanish.
+Result: At primes `p≡1 (4)`, a nonzero signed θ-period forces Type II with multiplier divisible by D if `D≥11` is unlisted in (1) **or** `D≥2` passes [TWIST](../z123/TWIST.md) §5's head test. The tests are incomparable; the gain well below the old threshold is **asymptotic** (§5), not a claim of large practical coverage. At 2521 both tests miss all nonzero periods but the sharper argument in §4 works at 11.
 
-Second result (§§7–8): Even **partial** products of the entire collection of silent signed three-run pairs and simultaneous parabolics at the common base have zero period when switched at exact two-tape cuts.
+Second result (§§7–8): Products of pieces of individual silent signed three-run loops and simultaneous parabolics, switched at equal exact two-tape cut labels, have zero period on returning to the common base.
 
-Label: PROVED rel. TWIST §§1–3,5 (strip, sign, geometry), [EISEN](../z114/EISEN.md) §§5–6 (period and Type II), elementary divisor bound; §5 nonvacuity also Bombieri–Vinogradov, §§7–8 signed run count as in [LOAN](../z122/LOAN.md) §3 and EISEN (5). The 2521 check is by small integer lists in §4.
+Label: PROVED rel. TWIST §§1–3,5 (strip, sign, geometry), [EISEN](../z114/EISEN.md) §§5–6 incl. (5),(7) (period and Type II), elementary divisor bound; §5 nonvacuity also Bombieri–Vinogradov. The general signed run count is proved in §7. The 2521 lists in §4 are a hand computation independently replayed by Opus (exact integer Python).
 
-Scope: A necessary restriction on **all** tilted signed periods if Type II fails; no theorem giving a nonzero period outside the list at a prescribed prime. No assertion about a positive monoid normal form, star centers, minimum winding, ES or eventual ES.
+Scope: §§1–6 give a necessary restriction on all tilted signed periods at `D≥11` if II fails, not a nonzero period at a prescribed prime. §§7–8 hold at every prime `p≡1 (4)` whatever its II status, with exact M on single-leg pieces at Δ, **not** unrestricted cuts straddling several factors, loops based at Δ′, or one-tape matching. They do not address TWIST's nested generation or the normal closure in §6. No positive monoid normal form, star-center, minimum-winding, ES or eventual ES conclusion.
 
-Review: none
+Review: Cross-lab Opus 5.5, both ACCEPT-WITH-FIXES. [REVIEW_PERIOD_OPUS](../../data/z124/xreview/REVIEW_PERIOD_OPUS.md) at `a2257b588` on `3bb6bda41`: §§1–6 by reading, independent strip, digit, 2521 and bounded head/list replays; no end-to-end tilted-word generation or re-audit of EISEN, TWIST internals or BV. F1–6 addressed (union and reach, K, multiplicity, hand lists, conjugation, notation). [REVIEW_PERIOD_OPUSC](../../data/z124/xreview/REVIEW_PERIOD_OPUSC.md) at `0e4bdc6f3` on `3bb6bda41..70eee92c1`: §§7–8 and affected §0 lines by hand, all silent three-run cuts with bounded parabolics at 11 primes ≤101, signed count on 1200 words; no upstream re-audit. F1–5 addressed (general count proof, prefix units, scope, parabolic bound, screens).
 
-Triage: BARRIER-SCOPED / signed transfer criterion
+Triage: BARRIER-SCOPED / signed transfer criterion (§§1–6); METHOD-CX / BARRIER-SCOPED (§§7–8)
 
 STATUS delta: none
 
-|Screen|Check|
+|Screen (§§1–5)|Check|
 |---|---|
 |F1 odd squares|The χ-negative version uses the prime sign character, trivial on units at odd squares. The strip also uses primality.|
 |F2 numerator eight|The original `2×2` shears and the factor `4D` enter. No even D or even multiplier is forced. No 8-Type-II assertion at 241; 131 outside the prime class.|
@@ -29,14 +29,14 @@ Use original coordinates. Set `A=[1,0;2,1]`, `B=[1,−2;0,1]`, `Δ=diag(p,1)`, `
 
     L=4D,   K=p/L²,   F₀=〈A^k,B^m〉,   H=F₀ ∩ Δ⁻¹ F₀ Δ.
 
-Thus X in H gives the signed pair `X,Y=ΔXΔ⁻¹` in F₀. Let ν be EISEN's integral θ-period on `Θ=Γ(2)∩Γ₀(p)` projectively. Call D **listed** if some integers s,v,w satisfy
+Here F₀ is TWIST's group L; our L is a number. Thus X in H gives the signed pair `X,Y=ΔXΔ⁻¹` in F₀. Let ν be EISEN's integral θ-period on `Θ=Γ(2)∩Γ₀(p)` projectively. Call D **listed** if some integers s,v,w satisfy
 
     1 ≤ |s| ≤ 4K,      1 ≤ |v| ≤ 2K,      2 ≤ |w| ≤ 160 K²,
     w ∤ v,              Ls+1 | vp+w.                               (1)
 
 There is no need to specify which factors of `vp+w` come from an ES window. Both signs of all three variables are allowed.
 
-**Theorem.** For every unlisted `D≥11`, the following are equivalent:
+**Theorem.** For every unlisted `D≥11`, or by TWIST for every `D≥2` passing its head test, the following are equivalent:
 
 * `ν|H` is nonzero;
 * some `X∈H` has `χ_p(X₁₁)=−1`;
@@ -45,7 +45,7 @@ There is no need to specify which factors of `vp+w` come from an ES window. Both
 
 More precisely the generation in TWIST §1 by simultaneous parabolics, portal changes and signed three-run pairs still holds. We claim **generation**, not TWIST's stronger normal form or positive stripping. Conversely the last three conditions imply the first with no test, and the last two are equivalent without one, by TWIST §§1–3.
 
-Thus if II fails, all signed nonzero periods simultaneously require (1), regardless of the split or word length. For example among **all** `D≥p^(9/20)` the exceptional list has size `O_ε(p^(3/10+ε))` at each sufficiently large p. Indeed `K≤p^(1/10)`, so there are `O(p^(3/10))` possible integers `vp+w`, each nonzero and of polynomial height. Take divisors, then divisors of their signed shifts by one (ignore divisors of absolute value 1). In general, above `D≥Y≥11` the same bound is `O_ε((1+p/Y²)³ p^ε)` when `160(p/(4Y)²)²<p`. Close to `√p`, even the list of **shift formulas** is bounded. This is not a proposed lower bound on the number of paying tilts.
+Thus if II fails, every nonzero signed period at `D≥11` simultaneously requires (1) **and failure of TWIST's head test**, regardless of the split or word length. Neither criterion subsumes the other. For scale, in the Opus replay at `p=1000033` (EVIDENCE, review §C) every D with `K≥1` in the tested range was listed, 21 head-pass tilts were listed and only 15 unlisted tilts failed the head test. The large extension in §5 concerns very large p. For example among **all** `D≥p^(9/20)` the exceptional list has size `O_ε(p^(3/10+ε))` at each sufficiently large p. Indeed `K≤p^(1/10)`, so there are `O(p^(3/10))` possible integers `vp+w`, each nonzero and of polynomial height. Take divisors, then divisors of their signed shifts by one (ignore divisors of absolute value 1). In general, above `D≥Y≥11` the same bound is `O_ε((1+p/Y²)³ p^ε)` when `160(p/(4Y)²)²<p`. Close to `√p`, even the list of **shift formulas** is bounded. This is not a proposed lower bound on the number of paying tilts.
 
 ## 2. A strip which may change the second run on just one tape
 
@@ -80,7 +80,7 @@ For `L≥44` one has `λ<.024`, `τ<1.025`. Hence `|e|≤τ(N+1+λ)<2.1N`, so
 
     N≤1.06 KL,     |e|≤2.23 KL,     λ|e|≤2.3 K,     R≥(43/44)Lt.
 
-In particular `f≤10K`. Indeed for `R≥10K`, (3) gives `|C|≥.37 R` and `f|C|≤3.29 KLt`; for `R<10K` use `f²≤3.29 KLt<34K²`.
+In particular `f≤10K`. Indeed for `R≥10K`, (3) gives `|C|≥.37 R` and `f|C|≤3.29 KLt`; for `R<10K` use `f²≤3.29 KLt<34K²`. Thus a blocked head forces `2≤f≤10K`, so **`K≥1/5`**. Below we use this to absorb `2/L` in `1.06K+2/L≤2K`, to give `10K≤160K²`, to bound `1/τ≤5K`, and to get `2KL+1≤2.12KL`.
 
 **Large e.** If `|e|≥Lf/2`, take `s=−ai, v=i, w=F`. Indeed
 
@@ -121,9 +121,9 @@ are positive integers with `4D₀xy−(x+y)/d=p`. For example one can discard th
 
 ## 4. A hard failure of the old universal supply, and a sharper test
 
-Let `p=2521≡1 (840)` (prime by trial division through 50). **Every** D passing TWIST §5's head test has zero signed period. Indeed for any nonzero period there would be a payment `p=4D₀ab−e` with `D|D₀`, `e=(a+b)/d`. Use `N=(D₀/D)ab`, so `e≤N+1`. At `2≤D≤12` one has `N>p/(4D)>4D`; the TWIST head `(1,N)` and `h=1` then pass inequality (6) there, contradicting its test since `λ>1/(4D)`. At `D≥13`, `N≤(p+1)/51≤49.46`. In `1..49` the only `N` with `e=(−p mod 4N)≤N+1` are `8,40,49`, respectively `e=7,39,27`. For `D₀≥13` apply this last list directly with `N=ab`, `D=D₀`. The possible sums are `{9,6}`, `{41,22,14,13}`, `{50,14}`, respectively, none divisible by its e. This proves the assertion, including multiples of the supplied D.
+**Hand computation, independently replayed by Opus (exact integer Python, review §B).** Let `p=2521≡1 (840)` (prime by trial division through 50). TWIST §5's head test is defined only for `D≥2`. **Every** D passing it has zero signed period. Indeed for any nonzero period there would be a payment `p=4D₀ab−e` with `D|D₀`, `e=(a+b)/d`. Use `N=(D₀/D)ab`, so `e≤N+1`. At `2≤D≤12` one has `N>p/(4D)>4D`; the TWIST head `(1,N)` and `h=1` then pass inequality (6) there, contradicting its test since `λ>1/(4D)`. At `D≥13`, `N≤(p+1)/51≤49.46`. In `1..49` the only `N` with `e=(−p mod 4N)≤N+1` are `8,40,49`, respectively `e=7,39,27`. For `D₀≥13` apply this last list directly with `N=ab`, `D=D₀`. The possible sums are `{9,6}`, `{41,22,14,13}`, `{50,14}`, respectively, none divisible by its e. This proves the assertion, including multiples of the supplied D.
 
-**Retaining the actual inequalities.** At `D=11`, (1) alone is a coarse overestimate; (3),(5) suffice instead. Here `L=44`, `N≤(2521+1.025·1.024)/(44−1.025)<59`, `|e|≤1.025(59+.024)<61`. Thus
+**Retaining the actual inequalities.** At `D=11,12`, (1) lists both tilts: take `(s,v,w)=(−1,−1,−16),(1,1,−22)` respectively. For `D≥13` the preceding multiplier bound and §1 exclude nonzero periods at any **unlisted** tilt. Thus the union in §1 does not suffice here. Retain (3),(5) instead. Here `L=44`, `N≤(2521+1.025·1.024)/(44−1.025)<59`, `|e|≤1.025(59+.024)<61`. Thus
 
     44t−1 ≤ R ≤ 1.025 ((58+60t)/f + f + 1.44).
 
@@ -137,11 +137,11 @@ There are infinitely many primes `p≡1 (840)` with an **unlisted** `D≍p^(9/20
 
 Since `(q,840)=1`, these are reduced classes of distinct moduli `840q`. Bombieri–Vinogradov gives `≫X/log X` prime pairs: sum the prime-count main terms using `φ(840q)≤840q`, with total error `O(X/log² X)`. The moduli are below `√X/log^A X` for each fixed A at large X. Here `b=(p+1)/q` gives the payment `(1,b,1,D)`, and D necessarily fails the old test by the same `N>4D` observation as at 2521.
 
-For each D and each of the `O(X^(4/10))` triples in (1), if `s=−1` the extra divisibility requires `q|w−v`, impossible by size and `w∤v`. Otherwise `gcd(q,Ls+1)≤|s+1|` since `L≡1 mod q`. A common divisor with v when solving the second condition could reduce the modulus. For `g=gcd(v,Ls+1)` the simultaneous classes on p, if consistent, have modulus `≥cD²/g` and necessarily `g|w`. Summing the resulting upper bound `O((1+X/D²)g)` over w costs **no extra factor**: there are `O(X^(2/10)/g)` nonzero multiples in range. Thus the listed pairs cost `O(X^(9/20+4/10+1/10))=O(X^.95)` even counting integers. This proves the assertion. ∎
+For each D and each of the `O(X^(4/10))` triples in (1), if `s=−1` the extra divisibility requires `q|w−v`, impossible by size and `w∤v`. Otherwise `gcd(q,Ls+1)≤|s+1|` since `L≡1 mod q`. A common divisor with v when solving the second condition could reduce the modulus. For `g=gcd(v,Ls+1)` the simultaneous classes on p, if consistent, have modulus `≥cD²/g` and necessarily `g|w`. Summing the resulting upper bound `O((1+X/D²)g)` over w costs **no extra factor**: there are `O(X^(2/10)/g)` nonzero multiples in range. Thus the listed pairs cost `O(X^(9/20+4/10+1/10))=O(X^.95)` even counting integers. There remain `≫X/log X` unlisted pairs. Each p occurs at most as many times as it has positive divisors of `p+1` since `4D−1 | p+1`, giving infinitely many distinct primes. ∎
 
 ## 6. The missing input
 
-At a prescribed prime where II fails, the normal subgroup of Θ generated by **all** the unlisted groups is in `ker ν`. This also holds with the sharper unblocked tilts of §4 and with arbitrary restrictions of those groups. Any product of their entire loops, with arbitrary changes of base path by conjugation, is silent. One genuinely different test would be to find a χ-negative class in this normal subgroup by a **decomposition of an ambient period**, not by enumerating signed heads. The number of all paying tilts need not exceed the quarantine bound; mere abundance of ambient returns or congruence surjectivity of the tilted groups does not give that decomposition. No such input is proved here.
+At a prescribed prime where II fails, the normal subgroup of Θ generated by **all** the unlisted groups with `D≥11` is in `ker ν`. This also holds with the sharper unblocked tilts of §4 and with arbitrary restrictions of those groups. Any product of their entire loops, with arbitrary changes of base path by conjugation within Θ, is silent. One genuinely different test would be to find a χ-negative class in this normal subgroup by a **decomposition of an ambient period**, not by enumerating signed heads. The number of all paying tilts need not exceed the quarantine bound; mere abundance of ambient returns or congruence surjectivity of the tilted groups does not give that decomposition. No such input is proved here.
 
 ## 7. A partial product test across the collection of tilts
 
@@ -177,16 +177,26 @@ Call `U=P₁ P₂⁻¹`, `V=Q₁ Q₂⁻¹`. We have `H₀ U=V H₀`. For any su
 
     4ν(U) = (sum of run signs on U) + (sum of run signs on V),
 
-**omitting** on U an initial or terminal B-run and on V an initial or terminal A-run (omit a pure such power once). This is the signed count of LOAN §3: in `(Φ+2e_sum)/3` initial and terminal original B powers contribute zero, and each alternating run left after dropping them contributes its sign by the Φ product law. In particular a product of an A-leading prefix of a three-run word with another such prefix inverted has at most five runs, and at most **three** signs counted when on the V tape: there are at most two B-runs and at most one A between them.
+**omitting** on U an initial or terminal B-run and on V an initial or terminal A-run (omit a pure such power once). Here is a proof for arbitrary reduced signed words (compare [LOAN](../z122/LOAN.md) §3 for special shapes). Set `Ω(W)=(Φ(W)+2e_sum(W))/3` with EISEN §5's signed exponent sum. For `W` with bottom row `(c,d)`, EISEN's product law gives
+
+    Ω(WT)=Ω(W)+Ω(T)−sgn(c c_T c_WT),
+
+where subscripts denote lower-left entries. We have `Ω(B^k)=0` since `Φ(B^k)=−2k`; also `Φ(A^m)=−2m+3 sgn m` by applying the Φ law to `A^m=S B^m S⁻¹` with `S=[0,−1;1,0]`, `Φ(S)=Φ(S⁻¹)=0`. Thus `Ω(A^m)=sgn m`.
+
+Starting from `(0,1)`, a nonzero A-run changes `(c,d)` into `(c+2md,d)`, and a nonzero B-run into `(c,d−2kc)`. Inductively `|c|>|d|` after A and `|d|>|c|` after B: at each change the updated entry has magnitude at least twice the retained magnitude minus the old smaller one (an initial B leaves `(0,1)` unchanged). Appending B never gives a correction. For `A^m` immediately after `B^k`, if the latter was initial, `c=0` and there is no correction either. Otherwise `sgn d=−sgn(kc)` after that B-run, and `sgn(c+2md)=sgn(md)`. The correction is therefore `−sgn(c·2m·(c+2md))=sgn k`. This counts every interior B-run exactly once, never an outer B-run, and all A-runs via their own Ω. The identity has count zero.
+
+Finally EISEN (5) gives `4ν(U)=Ω(U)−Ω(J V J)` for `J=[0,1;1,0]`. Since `JAJ=B⁻¹` and `JBJ=A⁻¹`, the minus sign restores the V signs, now omitting its outer A-runs. This proves the formula.
+
+In particular a product of an A-leading prefix of a three-run word with another such prefix inverted has at most five runs, and at most **three** signs counted when on the V tape: there are at most two B-runs and at most one A between them.
 
 We also use parity separately. Write `d(T)=T₂₂`. Since `U₂₁,V₂₁` are divisible by p and `V₂₂=U₁₁`,
 
     d(P₁)≡d(U)d(P₂),     d(Q₁)≡d(V)d(Q₂)    mod p,
     χ_p(d(U))=χ_p(d(V))=(−1)^ν(U).                                (8)
 
-A prefix of length **in runs** 0 or 1 has d equal to 1. For a three-run prefix d equals the full d of that tape (unchanged on appending A), hence has sign +1, by silence. **This applies to a prefix ending partway through the third run.** For a parabolic cut d is always 1 on each tape. If one cut is parabolic, for odd parity the other must therefore have two runs on each tape.
+We infer a character ratio from (8) only when one prefix diagonal on that tape is a unit, which then forces the other to be a unit. A two-run prefix need not give a unit. In every use one side has d equal to 1 or a full-tape d. A prefix of length **in runs** 0 or 1 has d equal to 1. For a three-run prefix d equals the full d of that tape (unchanged on appending A), hence has sign +1, by silence. **This applies to a prefix ending partway through the third run.** For a parabolic cut d is always 1 on each tape. If one cut is parabolic, for odd parity the other must therefore have two runs on each tape.
 
-If one cut is parabolic and the other a three-run pair, the products have at most three runs on the tape where the parabolic uses A, at most four on the other. When the three-run prefix on that other tape has two runs, the product there has at most two, by the B merge. Its diagonals include 1, so parity is even. By (8) this already excludes odd parity in all cases. The count has absolute value at most seven, so ν vanishes. For two parabolics the same conclusion follows from (8) and the count. Henceforth both cuts are on silent three-run pairs.
+If one cut is parabolic and the other a three-run pair, the products have at most three runs on the tape where the parabolic uses A, at most four on the other. When the three-run prefix on that other tape has two runs, the product there has at most two, by the B merge. Its diagonals include 1, so parity is even. By (8) this already excludes odd parity in all cases. The count has absolute value at most six (a four-run word necessarily has an omitted end), so ν vanishes. For two parabolics the same conclusion follows from (8) and the count. Henceforth both cuts are on silent three-run pairs.
 
 ## 8. Proof of (6) for the signed three-run pairs
 
