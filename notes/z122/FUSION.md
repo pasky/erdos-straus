@@ -2,19 +2,19 @@
 
 ## §0
 
-Result: No reduced product of length ≥2 of sites of a [PIVOT §7](../z121/PIVOT.md) planted chain gives a terminal, even allowing inverses, bracket transposes, simultaneous slot sign changes, scalar normalization and repetitions. At every sufficiently large hard prime this persists over one alphabet of many different signed chains, all ending above one.
-Label: PROVED (elementary product test; planted supply relative to PIVOT §7 including its discrepancy inputs and, for signs throughout, Lean-checked Dirichlet GRH as in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed).
-Scope: Products in either order on the matrices below, not arbitrary resets, arbitrary outside partners or Type I escapes. No ES proof or disproof.
+Result: Exact pole collisions at each sufficiently large hard prime generate **every** polynomial-height determinant-one bracket matrix in bounded length from signed activated starts which individually fail [PIVOT](../z121/PIVOT.md)'s full binary test and share neither diagonal with any terminal. In contrast no reduced product of length ≥2 within a PIVOT §7 planted chain gives a terminal, even allowing inverses, bracket transposes, simultaneous slot sign changes, scalar normalization and repetitions; this persists for a whole union of chains.
+Label: PROVED (elementary product test; planted supply relative to PIVOT §7 including its discrepancy inputs; §§4–6 relative to PIVOT §§3–4 including z79's uniform upper bound, [UNWIND §12](../z120/UNWIND.md)'s twisted discrepancy and REM §4 activation. For signs throughout §§2–3 and for §6 use Lean-checked Dirichlet GRH as in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed).
+Scope: Products on the matrices below, not arbitrary resets or Type I. An exact unit determinant and any *supplied* target are attainable; no guarantee of finding the positive tied target. No ES proof or disproof.
 Review: none
-Triage: BARRIER-SCOPED
+Triage: BARRIER-SCOPED (separated products); NULL for ES forcing despite the universality of the resonant products.
 STATUS delta: none
 
 | Screen | Check |
 |---|---|
 | F1 odd squares | The signed population requires negative χ; the unit-determinant *positive tied* target itself has negative diagonal character by [REM §1](../z121/REM.md). The separation test alone needs no sign. |
-| F2 8/131, 8/241 | The decoder uses all integral multipliers, not even ones. Neither a lift to 8 nor a prime-uniform payment is claimed. |
+| F2 8/131, 8/241 | The decoder uses all integral multipliers, not just even ones. Group generation does not enforce the extra parity or a positive tied target at all. |
 | F3 composites | The supply is at prime p. The algebra by itself cannot imply Type II, e.g. at 4545. |
-| F4 restricted zeros | All positive Type II targets, not just ★, are excluded **within the indicated products**. No assertion that arbitrary p or the ★-zero controls lack solutions elsewhere. |
+| F4 restricted zeros | §§2–3 exclude full Type II within the indicated products. §§4–6 neither fix a line nor produce any absent ★ triple at the controls; the generation theorem is surjective onto an ambient group, not a lower bound for any subfamily. |
 
 ## 1. A two-ended test, with no bound on length
 
@@ -83,3 +83,78 @@ The bands in §2 remain disjoint across these chains. More precisely, every indi
     C_J=(1+o(θ)) p/(4L_J)
 
 by (8), rounding v and `q_J u_J=pt_J+w_J`. Thus copies of the *same* center have relative separation `≫θ`; the factor at most 1.01 in x cannot close the earlier gaps from odd δ. The proof of §2 works unchanged with the weaker separation `≫θ`: the `H^600` margin still suffices and the margins involving `v_J²` or the other centers at J are power-sized. This proves the joint assertion.
+
+## 4. Genuine pole matches: preparing the starts
+
+Drop the PIVOT §7 programming. The following supply is **independent of a target**. In the rest of the note a good start is a positive row atom
+
+    A=[q,t;v,Q],   q=4st−1, Q=4uv−1, w=qu−pt, r=qQ−4ptv,
+
+where `p^.49≤q≤2p^.49`, `χ(q)=−1`, `1<r<4w`, `p>16 max(r,w)²`. In particular v is least. The two prefixes are jointly activated and `(s,t)` compulsory given `(u,v)` by REM §4. They cannot give winding one with these pairs since that would require `r=1`. Require the following **additional exclusions**:
+
+* No positive Type II terminal at this p has diagonal q or Q, or shift `e=4su−p` or `e=r(4su−p)` (e as in PIVOT §1).
+* No binary payment even using arbitrary signed row or column partners as in PIVOT (1), including its inverse versions.
+
+All tests concern the original launches; the allowed algebraic variants in §1 are not asserted to be positive prefixes themselves.
+
+### 4.1. Cost of the exclusions
+
+Use `η=.00001, ρ=.0001`. In (2) of PIVOT at fixed `1≤t,v≤p^η` the exclusions together remove at most `O(p^.489)` launches. For binary payment this is PIVOT §4. For the other exclusions there are `≤p^(.4+o(1))` terminals there (the first population bound of that proof, counting all splittings). Fixing q or Q costs at most one launch by spacing. At fixed shift e use the divisor bound on `p+e=4su` or `4w(v(4su−p)−s)` respectively, by [ESCAPE (1)](../z121/ESCAPE.md). Fixing w then costs only divisors of `pt+w`. Thus these extra deletions cost `p^(.4+o(1))`.
+
+We also need the same upper bound when **t,v are bounded**, `u=⌈pt/q⌉` and only `1<r=O(q)`. Here is the extension, using PIVOT §§3–4 in that note's letters `A=q, B=Q`. Spacing and the column-partner case are unchanged. In its (3), `|m|≤O(A)=o(B)` still forces f,h positive and `bf/T∼B`; then `Am+(bf/T)n=r−fh/(TV)` gives `n=O(A²/B)=o(A)`. Thus `X≍A/h,Y≍B/f` as before. Charge `|m|≤p^.01` by spacing, `O(1)` per terminal. On the other dyads `L≤|m|<2L` we still have `|n|≍AL/B`, `|H|≪A/L=o(A)` and `|K|≪B/L=o(B)`. Hence the nonzero divisor tests (4) and the multiplier congruences still give exactly PIVOT (5). The population bound (6) and its summation now apply unchanged. This proves the extension; in particular this argument does **not** require a density-one hypothesis on p.
+
+### 4.2. Two types of matched starts
+
+Use projective equality throughout, and define
+
+    D(d)=diag(1,d),   U(x)=[1,x;0,1],   L(x)=[1,0;x,1].
+
+Thus `D(d)^−1 U(x) D(d)=U(dx)`, and transposition interchanges U,L. Constants in all word lengths below are absolute or depend only on a fixed height exponent, **not** on p.
+
+**Pure scales.** Every `1<λ≤p^η`, `λ≡1 mod 4`, has `D(λ)=A^−1 B` with A,B good starts. Take `v=t=1` in A, `q≡−1 mod 4λ`, `u=⌈p/q⌉` and impose
+
+    χ(q)=−1,    p^−ρ/λ < w/q−1/4 < 2p^−ρ/λ.
+
+Then `B=A D(λ)=[q,λ;1,λQ]` is a row atom with upper parameter `s/λ`, lower parameter `λu−(λ−1)/4`, defect `λr`. The latter parameter is the ceiling at `pλ/q` since its error divided by q in the w convention is `1/4+λ(w/q−1/4)`. Both launches have `1<r_*≪q p^−ρ` and the required size guards. The number of choices before §4.1 deletions is `≫p^(.49−ρ)/λ²≥p^.48988`: apply the [UNWIND §12.2](../z120/UNWIND.md) calculation on steps `4λ` (the signed discrepancy `O(p^−.00015 log p)` is smaller than the interval width; this is its original calculation with progression multiplier λ but numerator 1). The difference from the cited estimate is only the test interval. The same q indexes both sides, so the two deletions do not exhaust them.
+
+**Shears and a split at one determinant.** For `N=1,4` choose `q≡−1 mod 8N` and `u=⌈p/q⌉` with
+
+    χ(q)=−1,     p^−ρ < (qu−p)/q − 1/(4N) < 2p^−ρ.
+
+On the same q take all of
+
+    M_i=[q,i;N/i,Q]   (i|N),     Q=4Nu−1,     r=qQ−4pN,
+    B=[q,2N;1,2Q+1],                         r'=2r+q.                (4)
+
+These are row atoms; the lower parameters are `iu` and `2Nu` respectively, still the ceilings since `2N(qu−p)<q`. The first family has `r≍q p^−ρ`, `r>1`; for B the second defect is large but `v=1` and `r'=O(q)`. All have v least, with the size guards. The same discrepancy at constant step gives `≫p^.4899` candidates per N; §4.1 including its extension allows choosing them all good simultaneously. All the displayed pure scales and these two sets of starts can be chosen at **one prescribed sufficiently large** p, since no disjointness among the chosen q's is required.
+
+## 5. Spending a collision without losing integrality at 2
+
+For each choice (4) there is the exact affine collision
+
+    X=M_N^−1 B = [1,−N/r;0,r'/r].
+
+Let `X⁻` denote its simultaneous sign flip, obtained by flipping both factors. Then `X^−1 X⁻=U(2N/r)`. This is not a diagonal rescaling. With `N=1` multiply the argument by r to get `U(2)`. With `N=4` retain `U(8/r)` and combine with `U(2)` by Bézout to obtain `U(2/r)` since r is odd.
+
+**Length accounting.** Multiplication of any U argument by an integer of size `p^O(1)` costs only boundedly many uses of that word and the pure scales. Use base `b≡1 mod 4` just below `p^η`. Each digit `0<d<b` is a sum of at most four positive integers `≡1 mod 4`, each at most b (peel off at most three ones). Conjugate by the individual scales and powers of `D(b)` and add by multiplication; use inversion for a negative integer. This uses `O_C(1)` factors at height `p^C`. The same works for L. Thus the previous multiplications by r and the Bézout coefficients have bounded cost; the argument does not silently count arbitrary powers as one letter.
+
+The obvious signed difference has left a factor **two**. To remove it use the `N=4` split
+
+    G=M₁^−1 M₂ = [A/r,T/r;V/r,B₀/r],
+    A=r+8p,   T=Q,   V=−2q,   B₀=r−16p.                             (5)
+
+This matrix has determinant one, the upper slot odd over an odd denominator, the lower one even. We next clear the other column using only the already available even shears, so we can actually spend this oddness.
+
+## 6. Bounded generation and its precise limitation
+
+**Smooth representative lemma (relative to Dirichlet GRH).** For fixed C and any `4|m≤p^C`, every unit class `c≡1 mod 4` modulo m contains a positive product d of `O_C(1)` primes `≤p^η` congruent to 1 modulo 4. Thus `d≤p^O_C(1)` and `D(d)` is available in bounded length.
+
+Indeed choose primes up to `p^η` coprime to m in that class modulo **4**, with logarithmic weights. On the subgroup of units 1 modulo 4 use the normalized probability measure. Each nontrivial character extends to the full group, with both that extension and its mod-4 twist nonprincipal. By the usual GRH von Mangoldt sum bound `O(√x log²(mx))` (including deletion of prime powers and the imprimitive-prime correction), its normalized transform is `≪p^(−η/2) log²p`, since the weight sum is `∼p^η/2`. After `k>3(C+1)/η` convolutions the sum of absolute nonconstant transforms is `<1`; invert on the finite group. This supplies d for the **actual modulus**, not by averaging over p.
+
+**Finishing (5).** Take `d≡A/r mod 8p|V|` by the lemma. This class is 1 mod 4 and a unit: `r=qQ−16p` is coprime to `2pq`, and `A≡−8p mod q, A≡r mod p`. Then `x=(rd−A)/(4pV)` is an even integer. Left multiplication of G by `U(x)` gives first diagonal d and upper slot `T'/r` with `T'=T+x B₀` odd. Left multiply by `L(−V/(rd))`, available from `L(2/r)` by §5 and the scale d. The resulting upper triangular matrix has diagonals `d,1/d`. Left multiplication by `diag(1/d,d)` (projectively `D(d²)`) gives `U(T'/(rd))`. Multiply its argument by rd and subtract `T'−1` using `U(2)`. This gives **U(1)** and hence **L(1)** in bounded length; all multipliers used are polynomially bounded. In particular no assumption on finding a smooth r was necessary.
+
+**Theorem.** For each fixed C and sufficiently large hard prime p, the good starts above and the §1 operations realize, up to scalar, **every** integral bracket matrix of determinant one with entries bounded by `p^C`, in length `O_C(1)`. In particular this covers every possible terminal at p, not just one line. The proof uses the inputs of §0. All products have polynomial height at every cut (clear inverses by adjugates). There is no claim of small winding for a path obtained by following the donor prefixes in sequence.
+
+*Proof.* Write the target as `W=[a,T;V,b]`. If `V=0`, use U directly up to overall sign. Otherwise change overall sign so `a≡1 mod 4`. The determinant gives `(a,4pV)=1`. Choose d as in the lemma with `d≡a mod 4p|V|`. Then `U((d−a)/(4pV)) W` has first diagonal d. As before clear the lower slot by `L(−V/d)` and remove the diagonal by `D(d²)` projectively. The remaining U argument is an integer divided by d, available by conjugation. This proves generation. All terminals have polynomial height by PIVOT §3, or directly from `Djk≤p/2` and `g≤j+k` there (their D is not our scale matrix). ∎
+
+**Gain and gap.** The collision in (4) and the recombination in (5) really force exact determinant-one elements at the *same* p. They avoid every one of the tested binary payments, even using auxiliary starts unrelated to one another. For example one can force positive unimodular matrices with **both negative diagonal signs**: choose a negative q from §4, `T=1` and `q<V<2q` with `4pV≡−1 mod q`, and put `b=(4pV+1)/q`. Then `b≡q≡−1 mod 4` and `χ(b)=χ(q)`. But `4V∤q+1` by design. Generation does not force both ties. Precisely, with a chosen q and `4T|q+1` we still need **a divisor V of `(q+1)/4`** in the class `−(4pT)^−1 mod q`; that is B2, not a condition on which determinant-one matrices can be manufactured. Nothing above asserts that one of these targets exists, even eventually.
