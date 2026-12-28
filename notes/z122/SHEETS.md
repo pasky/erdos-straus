@@ -5,9 +5,11 @@
 Result: Both least-lift rules can close at four negative primes without payment; releasing the static inventory supplies `≫p^.70/log p` private negative prime restarts R at each large hard prime (rel. Lean-checked Dirichlet GRH), via long lifts `d≍p^.96` whose entry step alone costs `≫p^1.26` in (2).
 Label: PROVED (elementary §§1–4 except finite checks and the §4 divisor bound; §5 rel. Lean-checked Dirichlet GRH as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed, Ankeny/Bach, Burgess, Elsholtz–Tao Prop. 1.7 and the divisor bound; the deduction here is not formalized). CERTIFIED (§2 traps and Schinzel input checks, author Python and Opus SymPy engines); EVIDENCE (§2 static restarts on the two examples); CONDITIONAL (§2 infinitude on Schinzel H; §5 near-sharp cost on the Hu bound).
 Scope: Separate traps, not a trap for the union or with static restarts. §4 allows all three inventories and arbitrary lifts through `p³`. By counting alone, (3) gives `D(R)>p^.09` for all but `p^(.69+o(1))` markers of **any** family; (1) supplies reachability and privacy, not this cost bound. No claim of ES or eventual ES.
-Result (R2): The unbalanced complementary branch of MINIMUM pays whenever the primary defect dominates. Simultaneous reduction bounds all four reduced Pell entries by `O(1+|B|/S)` at the **same** position as the primary reduction. Label: PROVED (elementary §§6–8). Scope: supplied pairs at a hard prime, not the secondary-dominant branch in general, the small-primary-denominator alternative or ES. R2 review: none.
+Result (R2): Simultaneous reduction (6) bounds all four Pell entries by `O(1+|B|/S)` at a primary minimum; `|L_m|≤9` forces ★, as does `|B|≤|A|` (secondary defect no larger than primary). Label: PROVED (elementary §§6–8).
+Scope (R2): Supplied signed unbalanced complementary pairs at primes `p≡1 mod 8`, not supply, the secondary-dominant branch in general, the small-primary-denominator alternative or ES. EVIDENCE: every `|B|≤|A|` example in the Opus replay had `E=K, W=H`, already paid by MINIMUM §8. The corollary's reach beyond that line is unwitnessed, not ruled out.
+Review (R2): Cross-model [Opus C](../../data/z122/xreview/REVIEW_SHEETS_OPUSC.md) at `4c5648940` on `fdab88c5c..8325d6b1c`, ACCEPT-WITH-FIXES (1–3 addressed). Hand audit of §§6–8 and the interfaces cited in §6, not a re-audit of §§1–5 or the sibling notes. Independent finite-window replay over all eligible u: 12 primary-dominant pairs at primes `p≡1 mod 8` below 40,000; 2 at hard primes below 130,000; neither run witnessed strict dominance. The proof, not the replay, covers indices beyond the window.
 Review (R1 only): Cross-model [Opus](../../data/z122/xreview/REVIEW_SHEETS_OPUS.md) at `9a9a46c66` on `7dd74e0dc`, ACCEPT-WITH-FIXES (F1–4 and F6 addressed). §§1–5 checked line by line, independent trap search and Schinzel certificate rebuild using the author's tail proposals, static stress in Appendix C. External inputs, GRH status, Hu and CARRY not re-audited; no check of prime specializations beyond the finite instances.
-Triage: METHOD-CX / BARRIER-SCOPED
+Triage: METHOD-CX / BARRIER-SCOPED (R1); NULL (R2, positive sub-branch only)
 STATUS delta: none
 
 |Screen|Check|
@@ -132,7 +134,7 @@ For each chosen L draw arrows from its R to the other selected primes dividing `
 
 ## 6. Round two: reduce the two Pell columns together
 
-**Theorem (PROVED, elementary).** Take any unbalanced complementary pair at a hard prime p, as in [MINIMUM §9](MINIMUM.md) at `3c564d073`. If the absolute primary defect is at least the absolute secondary defect, then p has ES. More generally the reduced shift and its **entire** companion matrix satisfy (6) below. This is a fixed-p implication, not a count of the possible p. I use [RIGID §§8–9](RIGID.md) at `3d0b8e824` for the reduction setup and unit exit; the necessary facts are rederived below. No use of the other branches or supply arguments of either note.
+**Theorem (PROVED, elementary).** Take a prime `p≡1 mod 8` (in particular, any Mordell-hard prime) and any signed unbalanced complementary pair as in [MINIMUM §9](MINIMUM.md) at `3c564d073`. The reduced shift and its **entire** companion matrix satisfy (6) below. Either `|L_m|≤9` or `|B|≤|A|` forces ★, where A is the primary defect and B the secondary defect. The mod-8 hypothesis enters the exclusions `L=7` and `S=2, L=11` in §8. This is a fixed-p implication, not a count of the possible p. I use [RIGID §§8–9](RIGID.md) at `3d0b8e824` for the reduction setup and unit exit; the necessary facts are rederived below. No use of the other branches or supply arguments of either note.
 
 |Screen|Round two|
 |---|---|
@@ -180,7 +182,7 @@ Choose **any** m minimizing `|L_i|` over all integer i. Then also `|P_m|` is min
 
 For the second bound, each absolute entry is at most `(|a|+|b|+|c|+|d|)/4`, and `|a|+|d|≤|L+2|+1`, `|b|+|c|≤|L−2|+1`; at `|L|=1` use integrality. This case already gives `|P_m|=1`, a minimum since every P is odd.
 
-Otherwise `|L_i|≥3` throughout. Thus X,Y are **positive** throughout since `XY>0`, `Y_{i+1}=X_i` and the initial signs are positive. Take `L=L_m`. If `L<0`, (5) gives `n|L|<4|C|`. For `L>0`, optimality and (5) give `X,Y≥2L/n`. As `XY=L²−4`,
+Otherwise `|L_i|≥3` throughout. Thus X,Y are **positive** throughout since `XY>0`, `Y_{i+1}=X_i` and the initial signs are positive. Take `L=L_m`. If `L<0`, (5) gives `n|L|<4|C|`; use `4/n=2/(2S−1)≤(2S−1)/(S(S−1))`. For `L>0`, optimality and (5) give `X,Y≥2L/n`. As `XY=L²−4`,
 
     X+Y ≤ (n/2+2/n)L
 
@@ -190,7 +192,7 @@ by maximizing `X+(L²−4)/X` over the allowed interval. Subtracting from `nL` p
 
     (|y|−(2S−1)|x|)L ≤ (2S−1)|U|.
 
-A positive coefficient on the left is impossible: then `L>4S|x|`. Equality of `|y|` and `(2S−1)|x|` contradicts opposite parity. The symmetric argument uses `xY=yL−V*`. Hence the ratio of the two absolute coordinates lies strictly between `1/(2S−1)` and `2S−1`. It follows that both neighbors `P_{m+1}=4Sx−P` and `P_{m−1}=4Sy−P` exceed `|P|` in magnitude. For `L<0` the same conclusion is immediate since xy is negative. The recurrence `P_{i+1}=nP_i−P_{i−1}` now forces strictly increasing magnitude outwards on each side. In particular `m≥1` since `0<P_1=E<p`.
+A positive coefficient on the left would give both `L≥2(|x|+(2S−1)|x|+1)−1>4S|x|` and `L≤(2S−1)|U|<4S|x|`, a contradiction. Equality of `|y|` and `(2S−1)|x|` contradicts opposite parity. The symmetric argument uses `xY=yL−V*`. Hence the ratio of the two absolute coordinates lies strictly between `1/(2S−1)` and `2S−1`. It follows that both neighbors `P_{m+1}=4Sx−P` and `P_{m−1}=4Sy−P` exceed `|P|` in magnitude. For `L<0` the same conclusion is immediate since xy is negative. The recurrence `P_{i+1}=nP_i−P_{i−1}` now forces strictly increasing magnitude outwards on each side. In particular `m≥1` since `0<P_1=E<p`.
 
 ## 8. The primary-dominant branch pays
 
@@ -211,3 +213,5 @@ At `L=7`, x,y have the same sign so are positive (both neighboring P's have the 
 Here `D_i≡1` for even i and `2S−1` for odd i modulo 8, by the recurrence and the square of an odd integer modulo 8.
 
 Finally if `|B|≤|A|=3S−1`, (6) gives `|L_m|≤(2S−1)(5S−2)/(S(S−1))`, less than 11 for `S≥3`. At `S=2` this is 12, leaving only `L=11`: then `ad=13,bc=9` similarly force `b=c=3`, `P_m=5` and m even, so `p≡5 mod 8` again. This proves the theorem. The remaining unbalanced branch must have **strictly** larger secondary defect and `|L_m|≥11`. No global minimizer or payment on that branch has been forced.
+
+**Mod-8 control.** The unit conclusion fails if one assumes only `p≡1 mod 4`: at `p=13, u=2` we have `S=2`, `A=−5`, `B=3`, and `P_0,P_1,P_2=13,3,5`. The recurrence gives a unique absolute minimum at index 1, where `L_1=7`, so §7 gives `min |L_i|=7` but `min |P_i|=3`. This is a falsifier for the reduction to a unit, not for ES.
