@@ -2,11 +2,12 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime, one can force a strict signed drop **outside** the old diagonal product, erasing a power-size dyadic divisor of the B-exponent product; most of these sites cannot pay via §3's low-cost walks, but a second jump beyond that bound can reach a whole prescribed family of small signed diagonals.
+Result: At every sufficiently large hard prime, one can force a strict signed drop **outside** the old diagonal product, erasing a power-size dyadic divisor of the B-exponent product; most of these sites cannot pay via §3's low-cost walks. The second jump in §4 exceeds that cost bound but adds no coverage or payment.
 Label: PROVED rel. [z121 REM](../z121/REM.md) §4 for activation, [z121 PIVOT](../z121/PIVOT.md) §§1,4 for decoding and the elementary terminal count (recalled here), the divisor bound; §2 also PNT, standard second derivative and Erdős–Turán bounds and Dirichlet GRH (Lean verification reported, unrefereed; [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; deduction here not formalized).
 Scope: One prescribed-prime break through the dyadic obstruction and a lossy reduction to small floors, not an iteration to 1. The reverse bound is for **starting ratios**, not all paths, and permits arbitrary changes preserving that ratio. Many fresh jumps, unrestricted lifts, Type I escapes, and a single well-chosen start remain open. No proof of ES or eventual ES.
-Review: none
-Triage: BARRIER-SCOPED
+Label for §4 numerical path: CERTIFIED (author substitution and independent Opus replay); EVIDENCE only for the prospects of iteration.
+Review: cross-model [Opus](../../data/z122/xreview/REVIEW_FLOOR_OPUS.md) at `9aa7159d9`, ACCEPT-WITH-FIXES on `00dd46bb3` (§§1–4, scope and independent replays there; F1–5 applied).
+Triage: BARRIER-SCOPED (§3, merge with the existing PIVOT/REM reset incidence line); §1 valuation count DATA/NULL, §§2,4 scoped constructions only.
 STATUS delta: none
 
 |Screen|Check|
@@ -56,7 +57,7 @@ so `4^L|Dg²`. We have `D≤X/(2jk)`. With `i=min(L,ν₂(g))` we must have `4^(
 * `2^J|t` for `2^J≍p^.00005`, but `T` odd, so `ν₂(b')=2`;
 * `r<4t, R<4T`; `(w,t)=(w',T)=1` (gcd), so both are already at their respective REM (3) floors.
 
-The `≫p^.47` lower bound holds even counting **distinct output ratios** (and separately distinct input ratios). This need not pay. Relative to the stated GRH input, the large p is arbitrary, not selected in a progression. The optional congruences in §4 give all these properties **and** a family of second drops, but those lose control of the incoming product.
+In particular the old `ν₂(b)≥J+2` would impose `2^J|Dg²` at every row-only terminal by §1. The `≫p^.47` lower bound holds even counting **distinct output ratios** (and separately distinct input ratios). This need not pay. Relative to the stated GRH input, the large p is arbitrary, not selected in a progression. The optional congruences in §4 give all these properties **and** a family of second drops, but those lose control of the incoming product.
 
 **Mechanism.** Take `q_i=α q_*`, `n/α` integral, `r=q_* n−p`, `d_i=1+n/α`. Then
 
@@ -67,7 +68,7 @@ Thus the third available large factor is **d**, not the opposite diagonal Q. Cho
 
     S=c,   T=(m+1)/(4c),   w'=w/c,   v'=1,   u'=(p+β q_i)/(4c).
 
-These are (1) with `Z=w`. Writing `F_i=(q_i+r)/d_i`, we have exactly
+These are (1) with `Z=w`. Writing `F_i=(q_i+r)/d_i=α(q_*−p/(n+α))`, we have exactly
 
     R = m(β F_i−c)/c,            H'=(1+1/m)/(β F_i−c).                (3)
 
@@ -133,7 +134,7 @@ Now `0<r<4w`, `0<R<4w'` and the two gcd conditions give the fixed-product floors
 
 ## 3. The inverse cost at one prime
 
-**Guard lemma.** Call a site guarded if `r≤4 max(t,v)`. For any specified H, the number of guarded sites with this H is `p^o(1)`, in fact at most `exp(C log p/log log p)` uniformly. This count includes both orientations and high w.
+**Guard lemma.** Call a site guarded if `r≤4 max(t,v)`. Retain `16r²<p` throughout §3, including in (9). For any specified H, the number of guarded sites with this H is `p^o(1)`, in fact at most `exp(C log p/log log p)` uniformly. This count includes both orientations and high w.
 
 Indeed all entries are polynomially bounded: `d=s/v+u/t+(r−1)/(4vt)≤su+1+r/4`, hence `su≪p`, `d≪p`; from `4wW=p+rd` we get `t=(w+u)/d≪p`, `v≪p` as well. Reduce `H=B/A` with `(A,B)=1`. Write
 
@@ -164,7 +165,7 @@ At this prescribed p the number of **distinct starting ratios** reaching `r=1` b
 
     p^(.4+o(1)) exp(C_δ (L+1) log p/log log p).                       (8)
 
-In particular even `L≤c log log p` for a sufficiently small absolute c leaves a vanishing fraction of §2's output ratios able to pay (take `δ=.00003`). This is not a bound for unguarded moves or jumps to unrelated levels.
+In particular even `L≤c log log p` for sufficiently small c depending only on `δ=.00003` leaves a vanishing fraction of §2's output ratios able to pay. This is not a bound for unguarded moves or jumps to unrelated levels. It is a counting obstruction, like PIVOT §4: (8) and the analogous (9) compare terminal count times reverse degree with **any** family of starting ratios, giving a vanishing fraction already at `≫p^(.4+ε)` distinct ratios for `o(log log p)` changes and subpower cost. They do not address a single selected start.
 
 *Proof.* Every row 1 landing satisfies `T/w'=U/Z=H`, so `R<4w'≤4T`, and `H'=4Tv'/R>H v'≥H²` since `v'=(m+R)/(4w')≥U/w'=S H`. In row 2 write `g₀=(A,R), K=R/g₀`. Then `Z/V=(A/g₀)/(B K)`, so `B K|V`, hence `m≥K(4B−g₀)≥3H R`. Thus `H'≥3H² R`, implying `4T v'≥3H²R²` and the guard. Either row has inverse cost `≤exp(C log p/log log p)` in H by the guard lemma: after recovering a landing site, the source H is specified by (2). Between fresh moves the number of such rows is bounded in terms of δ alone since `H≪p²`. Ratio-preserving moves vanish from the reverse count.
 
@@ -180,11 +181,11 @@ With total **multiplicative** cost ≤C and at most J changes the bound becomes
 
     C p^(.4+o(1)) exp(C₀ (J+1) log p/log log p),                     (9)
 
-with absolute `C₀`. Indeed use the unguarded guard-lemma estimate and dyadically sort the three displayed costs. In the reconstruction from q there are now `O(1+r/(4q))` possible w since `4w≤q+r`, and `O(1+r/(4w))` possible v since `v=q/(4w)+r/(4w)`; read the ratios here as upper endpoints of the assigned ranges. In the last option the residue for z costs `O(1+z/m)` possibilities. All entries are polynomially bounded so the dyad choices cost only `(log p)^O(1)` per change, absorbed as in (8). Thus for most §2 outputs even dropping the H bound and all guards, `J=o(log log p)` requires cost `>p^.06` for every such payment.
+with absolute `C₀`. Indeed use the unguarded guard-lemma estimate and dyadically sort the three displayed costs. In the reconstruction from q there are now `O(1+r/(4q))` possible w since `4w≤q+r`, and `O(1+r/(4w))` possible v since `v=q/(4w)+r/(4w)`; read the ratios here as upper endpoints of the assigned ranges. In the last option the residue for z costs `O(1+z/m)` possibilities. All entries are polynomially bounded by the retained `16r²<p` and the guard-lemma size calculation, so the dyad choices cost only `(log p)^O(1)` per change, absorbed as in (8). Thus for most §2 outputs even dropping the H bound and all guards, `J=o(log log p)` requires cost `>p^.06` for every such payment.
 
 ## 4. A genuinely lossy second jump, and the open bridge
 
-**Simultaneous target choice.** In §2 one may prescribe any squarefree `E≤x^.1` with all its prime factors above `log³ p`. For every resulting output one can then make a **further** strict signed drop with diagonal `k` for *every* divisor `k≡3 mod 4` of E with `χ(k)=−1`. This includes the whole following small-side menu: for each `a|(k+1)/4`, take
+**Simultaneous target choice.** This illustrates the cost lost in (9), not new coverage: (10) can be produced directly. In §2 one may prescribe any squarefree `E≤x^.1` with all its prime factors above `log³ p`. For every resulting output one can then make a **further** strict signed drop with diagonal `k` for *every* divisor `k≡3 mod 4` of E with `χ(k)=−1`. This includes the whole following small-side menu: for each `a|(k+1)/4`, take
 
     s''=(k+1)/(4a),     t''=a,    w''=least positive residue of −pa mod k,
     u''=(pa+w'')/k,     v''=⌈k/(4w'')⌉,         r''=4v''w''−k.         (10)
@@ -195,14 +196,14 @@ Thus `r''<4k≤4p^.00005`; minimizing further at fixed `(k,s''w'')` is allowed. 
 
 We have `k|q_i`, `k|p+4Z` at the §2 output, while `m=d_i/β` is a unit modulo k and so is `Q'=4u'−1=(p+β q_i−c)/c`. Thus `k∤m Q'`. In (10), `4s''w''≡−p mod k`, i.e. `s''w''≡Z mod k`. All formulas now follow by substitution; the jump is strict because (3) gives `R≫√p x^−8.1` and `k≤x^.1`. It uses the last option of (9) with an enormous loss `Z/k≫√p` (the first reset has `Z=w≫√p x` in the Vinogradov lower-bound sense). The stationary-product obstruction of REM §7 does not apply to either jump.
 
-**A full path as an arithmetic check** (not the asymptotic parameters; EVIDENCE only for the prospects of iteration). At `p=6780139385444881` of REM §6 the following rows are `(q,s,t,v,w,r)`; recover u as `(pt+w)/q`:
+**A full path as an arithmetic check** (CERTIFIED; not the asymptotic parameters; EVIDENCE only for the prospects of iteration). At `p=6780139385444881` of REM §6 the following rows are `(q,s,t,v,w,r)`; recover u as `(pt+w)/q`:
 
     534247087  1  133561772   1  136591693  12119685
      12691019 43      73785   1    3176551     15185
            31  8          1   1         18        41
            71  2          9  18          1         1
 
-Direct substitution gives `p>16r²`, `(w,t)=1` and `q^((p−1)/2)≡−1 mod p` at each row; primality by the order of 29 as in REM §6. At each step `m|p+4z` but `m∤qQ`. The first two products are identical. In the third row the d-factor `218714173724047` is divisible by 71. The last row pays with denominators `2u,18p,18pu`, `u=859454288295830`. All checks here use just the displayed integers (one author replay). Taking the smaller defect 9 instead at 31 via `t=2,s=4,w=5,v=2` would lose this particular factor 71 since the new d differs by 16.
+Direct substitution gives `p>16r²`, `(w,t)=1` and `q^((p−1)/2)≡−1 mod p` at each row; primality by the order of 29 as in REM §6. At each step `m|p+4z` but `m∤qQ`. The first two products are identical. In the third row the d-factor `218714173724047` is divisible by 71. The last row pays with denominators `2u,18p,18pu`, `u=859454288295830`. All checks here use just the displayed integers (author replay and [independent Opus replay §2](../../data/z122/xreview/REVIEW_FLOOR_OPUS.md)). The third row is not guarded. Taking the smaller defect 9 instead at 31 via `t=2,s=4,w=5,v=2` would lose this particular factor 71 since the new d differs by 16.
 
 **Remaining gap.** The second move spends the cost in (9) by *forgetting* the quotient `(Z−s''w'')/k`. Its outputs (10) can already be written down from p and k, so a paid output would still require the exact tied divisor; there is no argument that even one chosen k pays. More sharply, under failure at k the next integer available for a similar drop is
 
