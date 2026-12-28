@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On every complete paired-directed geodesic (f crossings positive, g crossings negative in the original orientation; EISEN §8), the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification, and can be cut at exact angular turns even when no Type II return is assumed.
+Result: On every complete paired-directed geodesic (f crossings positive, g crossings negative in the original orientation; EISEN §8), the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification. R2: cardinal ray hits on internal segments are exactly individual switches, permitting exact-grade splices of different trajectories via a directed connection of the marks.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, classical theta transformations and product, harmonic maximum principle, and elementary hyperbolic geometry.
 
 Scope: Geometric structure of the existing relaxation. Pointwise positive derivative on complete geodesics (irrational ends), not monotonicity on all directed polygonal paths and not a supply of fixed points. No ES or eventual ES claim.
 
-Review: cross-model [Opus at `eebff35cd`](../../data/z123/xreview/REVIEW_RAMIFY_OPUS.md), ACCEPT-WITH-FIXES (N1–5 addressed). §§0–2.1 line by line with independent float64 spot checks, including negative controls; EISEN conventions checked, not Thms 5.1 and 8.1 independently, nor MINWIND §6.
+Review: cross-model [Opus at `eebff35cd`](../../data/z123/xreview/REVIEW_RAMIFY_OPUS.md), ACCEPT-WITH-FIXES (N1–5 addressed). §§0–2.1 line by line with independent float64 spot checks, including negative controls; EISEN conventions checked, not Thms 5.1 and 8.1 independently, nor MINWIND §6. R2 (§§3–4) not yet reviewed.
 
 Triage: NULL
 
@@ -104,3 +104,76 @@ To see the latter, let γ be its f matrix. It has a strictly positive representa
 Conversely a base fixed vector lifts to a segment on the axis of its closing deck transformation, with endpoints in O and its translate. Its paired crossings give the actual directed based return after locally resolving any simultaneous transverse crossings; the degree is one by the section rule. The signs, forced ends and decoder are exactly EISEN §§6,8. The argument does not infer a base visit from an arbitrary fixed vector elsewhere (cf. [MINWIND](../z115/MINWIND.md) §6).
 
 **Gap at this pin.** A periodic vector of odd period need not be fixed. The sign of (4) does not say that the paired-directed invariant set fills a connected interval of the section, nor that an arbitrary branch of `J⁻¹` through the base stays in this set. Neither a fixed vector nor a shortening is deduced here.
+
+## 3. Where the four angular rays cross the actual graph
+
+The next results let us cut **different** trajectories, with different moduli `|J|`, and join across quarter-turn rays. Everything remains in the undeleted overlay. A *cardinal* value means `J⁴>0`, i.e. `J²` real. A segment is *internal* if both ends are transverse crossings of private slits. All crossings and segments here are on the primal graph, with both tapes still in the original coordinates.
+
+**Switch rule.** A cardinal point on an open private slit is never a critical point of J, and the argument is transverse along that slit. It cannot be at a crossing vertex. On each **internal** segment there is precisely one such point if the other tape, reading the segment, passes between an A side and a B side of its quadrangle. Otherwise there is none. At a switch the sign of the ray and its transverse direction are elementary chart tests below. In particular no numerical inverse of the theta function, or connectivity assumption on its level sets, is needed for these steps.
+
+### 3.1. A local flat coordinate
+
+Write `T=θ₃²` and `F(z)=∫ᵢᶻ T(ζ)² dζ`. We need only `F′=T²`. In particular
+
+    F(Sz)=−F(z),    F(z+2)=F(z)+2,    F(ρz)=−conj F(z).
+
+These follow from the theta transformations (`T(Sz)=−iz T(z)`) and the constant Fourier term at infinity. Thus `Re F` is 0 on the imaginary axis and is ±1 on the two sides of Q in the right and left half-planes, respectively. A slit maps to a vertical line with nonvanishing derivative. Under `Γ(2)` the coordinate changes by real translations only. For the two projections the derivative ratio is exactly
+
+    dF(pz) / dF(z) = p/J(z)².                                      (5)
+
+We need the strict sign
+
+    du(R (i/F′(z))) < 0      in Q at x>0.                          (6)
+
+The sign at `x<0` is positive by ρ. Here `i/F′` is the tangent whose flat image is vertical up. To verify (6), let `κ=arg T` on Q with value 0 on the imaginary line. On the right half of Q,
+
+    0<κ<π/2−arg z,        and     κ<π/4    if |z|≥1.              (7)
+
+Indeed κ is zero on the verticals at 0 and 1 (the log can be continued there from high in the cusp). It equals `π/2−arg z` on the round side by S and the identity `κ(z)+κ(1/conj z)=π/2−arg z`, which holds by evaluating on the imaginary axis. At the ends ∞ and 0, κ tends to zero by the cusp expansions or the same identity. Near 1 with t as in §1.1,
+
+    T(z)=−it θ₂(t)²,     κ=arg t−π/2+πa/2+o(1).
+
+There is no multiple of `2π` by continuity from `x=1` (`a=0`). Thus the lower bound in (7) follows by the harmonic maximum principle, and the first upper bound follows by the identity. On the unit arc κ is `(π/2−arg z)/2`; in the upper chamber `|z|>1` we have `a<1/2` near 1. Apply the same principle there to get the last bound.
+
+In that chamber and on the unit arc `u_y>0`: §1.2's estimate at `c=c₁≤0`, with (1), gives `x u_x+y u_y≥0`. Since `R(i/F′)=1/F′`, (1) and `0<2κ<π/2` now prove (6). Inversion by S flips the flat tangent and exchanges the half-planes, proving the rest of (6).
+
+### 3.2. The switching test and sign
+
+Read an f slit as a geodesic in the other, g, chart, say w. At a cardinal point (5) puts its flat g tangent vertical too. It cannot lie on a g slit: the two geodesics would be tangent, hence coincide. Nor can it lie on the omitted diagonal of the g tile: the imaginary line also has vertical flat image, but an omitted edge and a slit cannot coincide by the endpoint colors mod 2. Thus (6) applies. Along the f slit the f contribution to (4) vanishes by reflection; the g contribution is nonzero by (6). This proves the claimed transversality. On the common slits themselves there is no ramification either: straighten both to verticals, taking the color 1 end to 1. Their heights have ratio p or `1/p` by the local degrees and the common-edge rule. The derivative of `u(1+iy)` with respect to `log y` is strictly decreasing by the product in §1.1 (each nonconstant term is a positive multiple of `t/(exp t−1)`, `t=πk y`). So h has nonzero derivative along them.
+
+Along any geodesic arc in the g tile put `X=Re F(w)`. At a stationary point of X off the imaginary axis the zero of the derivative is simple: the angular velocity of the flat tangent is
+
+    d arg(F′(w) v) = 2 du(R v)                                     (8)
+
+where the equality is of rates along the geodesic with tangent v. Indeed `d arg v=−dx/y` along a geodesic in its own chart, and Cauchy–Riemann supplies the other term. Formula (6) therefore makes every such stationary point a **minimum** on the right, a **maximum** on the left, regardless of travel direction. At the imaginary axis an arc crossing it has nonzero X derivative of the crossing sign, since `F′` there is positive real.
+
+An internal f segment in Q of the g chart has endpoints on two distinct sides. If those sides have opposite x signs, it crosses the imaginary axis once, and there is no stationary point: for instance travelling left to right its derivative is positive at the axis, whereas on the left only maxima are possible and on the right only minima. If the sides have equal x signs it stays in that half-plane and X has equal values at its ends. There is exactly one stationary point by Rolle and the strict extremum rule. This is precisely an A/B switch; stationarity is equivalent to (5) being real. These arguments apply also to g segments by exchanging the charts.
+
+There are simple **exact signs**. In the intersecting f and g quadrangle charts `z,w=M z`, let `M=Y⁻¹ D X=[a,b;c,d]`, `D=diag(p,1)` and `X,Y` the chart changes in the prescribed diagonal-1-mod-4 lifts. Then
+
+    J(Xz)=(cz+d) T(z)/T(w).                                       (9)
+
+Indeed `T(Xz)=(c_X z+d_X)T(z)` by the two generators and the automorphy factors multiply. To read a switch in the interior of an f slit, make it vertical by S on **both** if necessary, changing M to `S M S⁻¹` (the same formula follows by direct substitution). Follow the f arrow downwards. If g goes from a vertical to a round side, `J²>0`; if from round to vertical, `J²<0`. Indeed the vertical flat g tangent at the extremum points down in the former case and up in the latter: in a right-half switch travelling from the right vertical, the physical real velocity is negative and `arg T∈(0,π/2)`, so at a flat vertical tangent only **down** is possible. By reflection the same holds on the left, and reversing covers the other order. Since `T(z)>0` here and `Re T(w)>0` by (7), the sign of a real J is `sgn(c Re z+d)`, of an imaginary J `sgn(c)` for its imaginary part. For g slits exchange charts (`p M⁻¹`, `p/J`).
+
+Finally for either primal arrow, moving along the cardinal ray **towards smaller |J|** crosses the dual edge forwards iff the opposite tape reads the primal segment with the *wrong* sign for the paired cone. Indeed for primal tangent v, the rightward component of `−∇h` has sign `−d arg J(v)`. In (4) only the opposite chart contributes, and §1's local sign applies to this switch. Although these geodesics have rational ends, neither end can be a vertex of the opposite tile: it would prevent crossing the corresponding side transversely or put the end outside the required open interval. Only the open endpoint intervals were used in §1. This last orientation is for actually following a radial arc. In §4 we will instead allow bending inside a cell.
+
+## 4. Joining different arcs without a period error
+
+**Cell bound.** The range of a continuous argument of J on any one open overlay cell, including its finite sides and crossings, is contained in an open interval of length `2π`.
+
+Here are the details. For a real row `(l,k)` with `|l|≠|k|`, the argument of `(lz+k)T(z)` lies strictly within `π/2` of the cardinal direction of the dominant term (`i sgn l` for the first, `sgn k` for the second). Indeed on Q
+
+    |Re(zT)| ≤ Re T,      |Im T| ≤ Im(zT),     Re T, Im(zT)>0.
+
+On the right use `Re(zT)/Re T=x−y tan κ∈[0,x]` by (7); the second bound follows by S (the ratios interchange up to sign). Reflection and continuity give the rest, including the sides. Choose a real row R for which both R and RM are nonties. Equation (9) writes J as the ratio of these expressions at rows RM in z and R in w. Subtract the two half-circle bounds. The cells lift to convex intersections, so this is an argument branch throughout. ∎
+
+For `j=1,2,3` use the following graph `H_j`. Keep the actual dual vertices whose closed cells contain a finite point with J on `i^j ℝ_{>0}`. Keep the actual dual edges whose primal segment meets this ray, with the original dual direction. By §3 these are **open** meetings, not merely closure contacts at crossing vertices. One can use just the internal segments in the sufficient test below; they have the explicit arithmetic criterion of §3. Cells can have several portions of a ray. One must not cut across a common side.
+
+**Angular splice.** Take any complete paired-directed geodesic from the O transversal of §2.1 to its first lifted hit at argument `jπ/2`, and independently another to its first hit at `(4−j)π/2`. We only require that the hits exist, so the odd axes supplied by EISEN §8 suffice for inputs. Reflect the second arm by ρ and reverse traversal; its initial point now also has phase `i^j`. If a mark is on a side, either incident cell may be used, counting that physical crossing on the arm if necessary. Then:
+
+* A directed path in `H_j` from the first marked cell to the second gives Type II.
+* Even an undirected path in `H_j` gives a **signed** O-walk of winding one, with only the backwards edges of the joining path as loans. The net O-exit condition for [THREE](../z122/THREE.md) §12 or [LOAN](../z122/LOAN.md) §1 must still be checked in their applications. In particular it holds if the joining path avoids O. There is no assumption that the first and second marks came from the same words or at the same modulus.
+
+For the proof connect actual phase points within each successive cell, crossing the indicated segments at their marked points. The resulting walk may have varying argument within the cells, but the **net** change in each is zero by the cell bound. This also covers marks on sides by approaching them from the designated interiors: at a starting mark the prefix may end just before the crossing or have just made it, and likewise at a terminal mark. Resolve coincidences of crossings by tiny local homotopies. Close inside O on the imaginary line. Reflection with reverse traversal preserves the crossing directions and angular increments. Thus the total increment is exactly `2π`, not just `0 mod 2π`, and all edge occurrences are physical. A forward result pays by EISEN §§6,8. For the signed result this is independent construction of the target given the angular connection; any use of THREE or LOAN would require aligning the actual reversed edges, not just their projected slits. ∎
+
+**No global join yet.** The section supplies both sets of marks, not a path between them at the desired cost. In particular having a common **argument** does not imply belonging to one cell or even one component. The following ray may cross dual edges backwards, as §3.2 shows. A test to try at an odd path is to reach the second mark by a signed connection whose only reversed stretch lies in one actual half of the path in THREE §12; that would be a descent or a payment, not a consequence of merely counting branch points.
