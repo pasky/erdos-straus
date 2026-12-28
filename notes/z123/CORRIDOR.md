@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch.
+Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch. **§5:** on any odd path, even asymmetric, a proper touch inside A financed by complementary donors cannot leave a pure A gap of length at least two at winding below nine.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [SPLICE](../z120/SPLICE.md) §1, [SWITCH](../z121/SWITCH.md) §2 and [LOAN](../z122/LOAN.md) §§1–2 (precise uses below).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [SPLICE](../z120/SPLICE.md) §1, [SWITCH](../z121/SWITCH.md) §2 and [LOAN](../z122/LOAN.md) §§1–3 (including its signed-winding input from [WINDSEMI](../z116/WINDSEMI.md) §§5,18). §5 extends the centered argument of [THREE](../z122/THREE.md) §§9–10 without its symmetry assumption.
 
-Scope: Full undeleted prime graph. The minimum here is **not** restricted by symmetry, cell, supply or interleaving. The conclusion in the nontrivial case is subject to that minimum exceeding one; no assertion that this ever happens, no ES or eventual ES claim.
+Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §5 requires actual complementary donors and proper matches, not global minimality. No ES or eventual ES claim.
 
 Review: none
 
@@ -110,3 +110,78 @@ If there is no index (1) on either tape, at least one of the two boundaries must
 Absence of (1) now forces both equalities. The common pair of indices is a physical cut (the prefix join and suffix meet), and P switches on both tapes there in the inside case, neither in the switching case. Conversely if both boundaries are two-corner but of **different kinds**, absence of (1) forces strict overlap on both tapes: equality is excluded by the switch rule, since the corresponding sides differ. The latter case is not ruled out here.
 
 No hypothesis of complementary donor costs was imposed on these results. If `r=3` and donors exist, every donor has cost two, so LOAN §2 turns the extremal pairs on each covered tape into actual backwards loans on the opposite tape. None of the coverage tests has yet been forced, and a compulsory projected reversal is not itself a Type I solution or a shorter directed return.
+
+## 5. An asymmetric inside touch with a long A loan
+
+Here P is **any** odd O-return of degree r, not necessarily minimizing. Take nonempty directed O-returns C,D of total degree `r+1`, with all the matches in §1 proper on both words and both tapes. Suppose the f prefix of C and suffix of D **touch** on P: `a(C)_f=b(D)_f`. The g tape has an uncovered block of A's of length `m≥2` (indices from `a(C)_g+1` through `b(D)_g`). We may exchange f and g. Both words are the actual normalized tapes; one must not change the meaning of A by exchanging the portals. For this theorem we **assume** the f touch lies strictly inside an A-run of P. By the switch rule, which needs only proper matches, both g boundaries are switches and the block is a full A-run.
+
+**Theorem.** Under these hypotheses `m=2` and `r≥9`. No Fricke symmetry of the two words, the midpoint or the donor pair is required.
+
+### 5.1. The signed target and the two slopes
+
+Cut the loan as in LOAN §2. Explicitly the matched cuts are ordered on P, so realize them in order and reverse the g interval between them after the prefix of D, before the suffix of C. This signed target has winding one by cancellation. The negative A-run on g survives in full: proper divergence gives adjacent B's on both sides. The f tape is positive and the f join merges two powers of the letter opposite to the one at the touch on P. By LOAN §3, the tapes are
+
+    F=A^x B^t A^w,      G=A^S B^n A^(−m) B^h A^Z,
+
+all displayed variables positive integers. Use its equations (4) with `j=−m` and write
+
+    q=4nS−1,   q′=4hZ−1,    d=pn−qx=q′w−ph,    q′−q=4td,
+    E=4xS−p,   W=4wZ−p,     E=W+4md,   x=nE+d,    w=hW−d.             (4)
+
+For example `tE=q′+S+Z` and `tW=q+S+Z` would be the equations for `m=1`; for general m they read `tE=mq′+S+Z`, `tW=mq+S+Z`, by substitution into LOAN (4). In particular `E,W>0`. Also `d≠0`, since otherwise `q|p` by coprimality with n, impossible mod four.
+
+Split the g block on P into l and j letters in forward order, with `l,j≥1`, `l+j=m`. Take the center cut with those l letters read and j remaining, keeping f stationary. In the signed target the same center occurs after reversing j letters. The adjacent letters on P are A in both charts. Write the relative matrix up to sign as
+
+    M=[[u,b],[c,−v]],          p=bc+uv.
+
+The incoming and outgoing ideal point pairs of P from §2 in these charts are
+
+    (−1/I,−1/J),   (1/I′,1/J′),    I,I′>1,   J=2l−1+e,   J′=2j−1+e′,
+    0<e,e′<1.
+
+Indeed the whole g block has B before and after. On reading the prefix backwards into its own chart, the preceding B gives an argument above 1 and `A^(−l)` sends it into `(-1/(2l−1),−1/(2l))`. Read the future by reflection for the other end. Thus
+
+    c=bIJ−uJ−vI=bI′J′+uJ′+vI′,
+    p=(bI−u)(bJ−v)=(bI′+u)(bJ′+v).                                  (5)
+
+For later use put `s=I−1, s′=I′−1`. For the four numbers `s,e,s′,e′` one has lower bounds `1/(N+1)` with N respectively the numbers of switches on the corresponding f,g prefixes and suffixes of P. They sum in N to `4r` (no switches at this center). To see the bounds, the magnitude of the reciprocal for a last A, or the magnitude for a last B, is a negative continued fraction of the doubled run lengths read backwards, with the innermost digit increased by a positive amount because the initial test point is negative. At a first A-run alone this is `2k+1/|z|`, `z<0`. Each next run sends the old quantity a to `2k−1/a`. Replacing the first digit by two and every subsequent digit by two, except retaining the true doubled final length, gives at least that final digit minus `N/(N+1)` by induction. Reflection gives the same bounds on the suffixes.
+
+### 5.2. The central reading
+
+The f join merges B's. Write `t=i+i′`, `i,i′≥1` for the split. At the center use
+
+    M=−(A^S B^n A^(−j))⁻¹ H A^x B^i.
+
+This is the actual relative matrix up to sign by the cut construction. Direct multiplication gives
+
+    u=−2d,  b=q+4id=q′−4i′d,  c=E−4jd,   v=−2(S−ic+jq),
+    q=b+2iu,   q′=b−2i′u,   ic=S+jq+v/2,    i′c=Z+lq′−v/2.           (6)
+
+The last identity follows by reversal, which simply negates u,v. Thus `b>0` and `|u|<b/2` by positivity of `q,q′`. As these are at least three, and `d≠0`, `b≥7`.
+
+### 5.3. No symmetry needed to control the center
+
+Normalize `U=u/b, V=v/b, R=c/b`. By (5), `J−V>0, J′+V>0`; in particular `−2j<V<2l`. The two bounds on R from (6), using `Z≤(q′+1)/4`, `S≤(q+1)/4`, are
+
+    R ≤ (l+δ−V/2)/i′ − 2(l+1/4)U ≤ l+δ−V/2 − 2(l+1/4)U,
+    R ≤ (j+δ+V/2)/i  + 2(j+1/4)U ≤ j+δ+V/2 + 2(j+1/4)U,
+    δ=(b+1)/(4b)≤2/7.                                               (7)
+
+Both numerators being divided are positive. Compare the first line with (5) at entry and the second at exit. This gives
+
+    e(1−U)+s(J−V) ≤ 1−l+δ−3U/2+V/2,
+    e′(1+U)+s′(J′+V) ≤ 1−j+δ+3U/2−V/2.                            (8)
+
+The left sides are positive. Addition forces `l=j=1` since `2δ<1`. Moreover `|3U−V|<2δ`. By (5), `R>1+|U+V|` since each expansion has strictly positive remainder on the left of (8); (7) now gives `|U+V|<δ`. Thus `|U|<3δ/4<1/4`, `|V|<5δ/4<3/8`.
+
+If `r≤7`, the four switch denominators from §5.1 have sum at most 32. The sum of the left sides in (8) equals
+
+    e(1−U)+s(1−V)+e′(1+U)+s′(1+V)+se+s′e′.
+
+By Cauchy the first four terms total at least
+
+    (√(1−U)+√(1+U)+√(1−V)+√(1+V))²/32 > (1.984+1.963)²/32;
+
+these decimal lower bounds at `1/4,3/8` follow by squaring. Also `se+s′e′≥1/32` by AM–GM on each pair of denominators, then convexity. Together this is greater than `16/31`.
+
+But (8) gives at most `2δ≤4/7`, even before retaining the following savings in (7). If i or i′ exceeds one, the loss from that division alone is at least `(1+1/4−3/16)/2=17/32`. Hence `i=i′=1`. If n or h exceeds one, the loss from `S=(q+1)/(4n)` or `Z=(q′+1)/(4h)` is at least `(1−2|U|)/8>1/16`, again impossible. Thus `n=h=1` and subtracting the last two equations of (6) gives `4u+v=Z−S=−u`. Hence `4|U|=|U+V|<δ`; since `|u|≥2`, this requires `b>31`. Now `2δ≤16/31`, the final contradiction.
