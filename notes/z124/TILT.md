@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Two arbitrary odd-depth cuts can be joined across two switches exactly by testing **two** integers in the **same** pair of residue classes. At the unrestricted minimum odd winding the first admissible depth sum has no gaps; minimizing the sum of the two end labels there forces simultaneous misses under every proper independent divisor shrink, and at a crossed join excludes every nontrivial divisor of the joint prefix content congruent to 1 modulo **either** central factor. A single shuffle of each return has small labels at every depth (§4).
+Result: Two arbitrary odd-depth cuts can be joined across two switches exactly by testing **two** integers in the **same** pair of residue classes. On every return of winding r, every odd split `s+s′=4r−2` has a (7) hit on one small-label shuffle (§4). At the unrestricted minimum odd winding this is the first such depth sum for odd outputs. Minimizing the sum of the two end labels there forces simultaneous misses under every proper independent divisor shrink. If the optimizer has a straight hit, then `gcd(g_L,g_R)=1`; a crossed hit instead excludes every nontrivial divisor of the joint prefix content congruent to 1 modulo **either** central factor (3361 distinguishes these laws, §5).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 for the based cone, existence, winding and payment; [SPLICE](../z120/SPLICE.md) §1 for normalization. The algebra and estimates below are elementary. Example by substitution and a small finite check (one engine).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 for the based cone, existence, winding and payment; [SPLICE](../z120/SPLICE.md) §1 for normalization; [SWITCH](../z121/SWITCH.md) §1 for no-wrap at actual switches. The algebra and estimates below are elementary. CERTIFIED: §5's 3361 minimum-sum check (single Python engine, independently replayed by Opus).
 
 Scope: All positive based returns at a fixed prime `p≡1 (4)`, including both orientations and either sheet. No requirement of Fricke symmetry, a prescribed center, a cheaper donor, or a previously successful tilt. A family of necessary conditions, not a proof of an earlier successful test, Type II or ES. No claimed numerical improvement to the winding bound.
 
-Review: none
+Review: cross-model [Opus 5.5 §§1–5](../../data/z124/xreview/REVIEW_TILT_OPUS.md) at `ceb56cf34` on `ea69f5f36`, **ACCEPT-WITH-FIXES**; F1–F7 addressed. Hand audit and independent finite checks including 1,412 closed pairs, 4,100 split hits, scaling, recentering, (5), (7), (8) and the 3361 replay. No independent audit of EISEN realization, SWITCH no-wrap, the chart rotations, ★ status or priority; no prime with global `r>1` tested. The fixes concern notation, scope and proof glosses, not a change of theorem.
 
 Triage: NULL (structural lemma for descent)
 
@@ -46,7 +46,7 @@ Start with `(d,x,y,z)=(1,0,0,−p)` and extend by the same continuant recurrence
 
 These follow by multiplying `[y,z;d,x]` on the right by `[b,1;−1,0]` or on the left by `[0,1;−1,b]`. Indeed in the relative chart `(J G_j J)⁻¹ D F_i`, for F,G prefixes, rotate the f chart by `S=[0,−1;1,0]` on the right when i is even, and the g chart by S on the left when j is odd. This makes the next powers vertical in both charts; the resulting matrix is `[y,z;d,x]` projectively, by the same two update rules starting from `D S`.
 
-**Positivity and reversal.** At `(n,m)` we have `d=1`, `x=a_{n+1}`, `y=b_{m+1}`. In fact (1) there is `|F₂₂ G₂₂|−p|F₁₂ G₁₂|=1`, by the two-tape equation, determinant and continuant signs (both columns of F have the same strict sign). After the last two digits the rotated chart must be projectively `[0,1;−p,0]`, giving the two zero neighbors, hence the stated x,y. All entries d in the rectangle are positive. For positive i the ratios `K(a₁,…,a_i)/K(a₂,…,a_i)` strictly decrease with i by the negative continued fraction, and similarly for j; use the last corner and the positive axis values. Also `p∤d` throughout: each undeleted prefix continuant is the absolute changed bottom entry of its tape at a switch. Vanishing modulo p would put the next letter at a common slit (after A this is B at the O label, after B this is A at the E label; [SWITCH](../z121/SWITCH.md) §1, or exchange tapes first). Equivalently one can use only the positive recurrence: at the first zero of a prefix continuant modulo p, the next letter cannot be directed through that portal. The prime argument here is only for complete prefixes of actual returns.
+**Positivity and reversal.** At `(n,m)` we have `d=1`, `x=a_{n+1}`, `y=b_{m+1}`. In fact (1) there is `|F₂₂ G₂₂|−p|F₁₂ G₁₂|=1`, by the two-tape equation, determinant and continuant signs (both columns of F have the same strict sign). After the last two digits the rotated chart must be projectively `[0,1;−p,0]`, giving the two zero neighbors, hence the stated x,y. All entries d in the rectangle are positive. For positive i the ratios `K(a₁,…,a_i)/K(a₂,…,a_i)` strictly decrease with i by the negative continued fraction, and similarly for j; use the last corner and the positive axis values. Also `p∤d` throughout **for complete-run prefixes of actual returns**, relative to the no-wrap rule of [SWITCH](../z121/SWITCH.md) §1: each undeleted nonempty prefix continuant is the absolute changed bottom entry of its tape at a switch. Vanishing modulo p would put the next letter at a common slit (after A this is B at the O label, after B this is A at the E label; exchange tapes first for G). For formal or rescaled prefixes we impose the unit hypotheses separately, in particular `p∤ac` in §3.
 
 Reading both lists backwards gives the rectangle `E_{n−i,m−j}`. This follows by the same recurrences and the four starting entries `1,0,0,−p` just identified at the far end. In particular at the complementary cut the two neighbors are `−x,−y` modulo `2d`.
 
@@ -62,7 +62,7 @@ The state `(d,x,y mod 2d,i mod 2,j mod 2)` therefore suffices to substitute a pr
 
 ## 2. What the whole scale orbit does
 
-For the prefix pair use `g,h` for the two gcds `g_A,g_B` of [ORBIT](../z123/ORBIT.md) §1, on **undoubled** powers. Multiply the f A and g B powers by t and the other powers by `1/t`. Precisely the scales `t=T/g`, `T|gh`, give integral prefixes when both gcds are present. On an empty second group use all positive T instead. Under scaling, (1) is multiplied by
+For the prefix pair use `g,h` for the two gcds `g_A,g_B` of [ORBIT](../z123/ORBIT.md) §1, on **undoubled** powers (plain “g tape” still refers to G). Multiply the f A and g B powers by t and the other powers by `1/t`. Precisely the scales `t=T/g`, `T|gh`, give integral prefixes when both gcds are present. On an empty second group use all positive T instead. Under scaling, (1) is multiplied by
 
     t^([i odd]−[j odd]);                                             (4)
 
@@ -84,7 +84,7 @@ The two actual neighbors are unchanged, not just their classes. Also `xy≡p mod
 
 Let two forward odd-depth states as above be
 
-    A=(a;x,y),   C=(c;X,Y),   at depths s,t,    p∤ac.
+    A=(a;x,y),   C=(c;X,Y),   at depths s,s′,    p∤ac.
 
 Here A denotes a state, not the shear. Use the second prefix backwards at the far end, optionally exchanging its tapes. The two **additional switches** are two applications of (2) after A, followed by (3). There is such a splice iff one of the following two common classes contains a positive divisor q of **either** N or P:
 
@@ -92,7 +92,7 @@ Here A denotes a state, not the shear. Use the second prefix backwards at the fa
     q ≡ −y mod 2a,    q ≡ −Y mod 2c;
     N=(a+c)/2,                  P=p+ac.                             (7)
 
-The winding is `(s+t+2)/4`; when this is not integral there is no hit. A hit does not presuppose any donor. It gives a positive output with both exterior word pairs kept up to the stated exchange and independent rescalings, even when the prescribed input cuts are not cells.
+A hit forces `s+s′≡2 mod 4`: closure in §1 gives an actual return with `s+s′+2` switches, a multiple of four by the EISEN §6 switch count. Its winding is `(s+s′+2)/4`. A hit does not presuppose any donor. It gives a positive output with both exterior word pairs kept up to the stated exchange and independent rescalings, even when the prescribed input cuts are not cells.
 
 **Proof.** For the first selector, the first step is f with digit `(q+x)/a` so the new label is q. Its two neighbors are `a,(p+q y)/a`. If the second step is f again, reaching c takes digit `(c+a)/q`, a positive even integer exactly when `q|N`. The new f neighbor q must equal `−X mod 2c` for (3); the g neighbor then automatically equals `−Y` by the unit relation. This is the straight join.
 
@@ -100,9 +100,9 @@ If the second step is g, reaching c takes digit `(q'+y)/a` with `q'=(p+ac)/q`. N
 
 Thus either both common classes are incompatible, or both are compatible with representatives `u,v` in `[1,M]`, `M=2 lcm(a,c)`, satisfying `uv≡p mod M`. Compatibility is `x≡X mod 2 gcd(a,c)`. The straight test is just `u|N` or `v|N` since `N<M`. For `P<M²` the crossed test reduces to
 
-    K=(P−uv)/M ≥ 0,       u|K or v|K.                              (8)
+    κ=(P−uv)/M ≥ 0,       u|κ or v|κ.                              (8)
 
-Indeed `K=i v+j u+M i j` for nonnegative integers i,j, at least one zero in this range. Conversely a representation with one zero works. This distinguishes the actual factor condition from mere compatible congruences, even at large combined modulus.
+Indeed `κ=h₁ v+h₂ u+M h₁ h₂` for nonnegative integers `h₁,h₂`, at least one zero in this range. Conversely a representation with one zero works. This distinguishes the actual factor condition from mere compatible congruences, even at large combined modulus.
 
 ## 4. One small-label shuffle on every return
 
@@ -120,27 +120,27 @@ Indeed `f_i²−f_{i−1} f_{i+1}=p`. If the maximum of `d_i/f_i` were `R>1`, it
 
 ## 5. Joint failure and a secondary minimum
 
-Let r be the **global** odd minimum at O. For a hypothetical failure `r>1` (whether or not Type I holds), all of the following must hold together.
+Let r be the **global** odd minimum at O. The following apply also to a hypothetical failure `r>1` (whether or not Type I holds).
 
-* For **every** pair of odd depths `s,t≥1`, `s+t≡2 mod 8`, `s+t<4r−2`, both lists in (7) miss both selectors on every pair of prefix states, including all rescalings (6). This includes different returns and arbitrary formal positive prefix rectangles, with `p∤ac`. Likewise (5) fails at all `s≡2 mod 4` below `2r`. For `r=3` the first prohibition has only `s=t=1`; do not count the many realizations of this test as independent chances.
-* At **every** pair `s+t=4r−2` of positive odd depths, (7) has a hit with `a≤f_s,c≤f_t` from (10) at `L=4r`. Indeed take the shuffle there up to s, its last t steps backwards from the reverse pair, and the intervening two steps. The normalization exchanges either tape pair if necessary. Thus the small states with these joins are simultaneously present on one return.
-* **Pressure at equality.** For any one such pair of depths, now minimize `a+c` over all admissible joins (7) there, and at that minimum minimize the intervening label q. These minima exist and `a+c≤f_s+f_t`. They can equivalently be taken over the indicated cuts on all unrestricted minimum odd returns by §3. There need not be one optimizer for all pairs of depths. At this optimizer write `g_L,g_R` for the g's in (6). For **every** `α|g_L, β|g_R`, `(α,β)≠(1,1)`, the two integers
+* For **every** pair of odd depths `s,s′≥1`, `s+s′≡2 mod 8`, `s+s′<4r−2`, both lists in (7) miss both selectors on every pair of prefix states, including all rescalings (6). This includes different returns and arbitrary formal positive prefix rectangles, with `p∤ac`. Likewise (5) fails at all `s≡2 mod 4` below `2r`. For `r=3` the first prohibition has only `s=s′=1`; do not count the many realizations of this test as independent chances.
+* **Without minimality**, on every return of winding r, at **every** pair `s+s′=4r−2` of positive odd depths, (7) has a hit with `a≤f_s,c≤f_{s′}` from (10) at `L=4r`. Indeed take the shuffle there up to s, its last s′ steps backwards from the reverse pair, and the intervening two steps. The normalization exchanges either tape pair if necessary. Thus the small states with these joins are simultaneously present on the same shuffle. Global odd minimality is needed only to make `4r−2` the first admissible sum for odd outputs.
+* **Pressure at equality.** For any one such pair of depths, now minimize `a+c` over all admissible joins (7) there. This minimum exists and `a+c≤f_s+f_{s′}`. It can equivalently be taken over the indicated cuts on all unrestricted minimum odd returns by §3. There need not be one optimizer for all pairs of depths. At any sum optimizer write `g_L,g_R` for the left and right gcds g in (6). For **every** `α|g_L, β|g_R`, `(α,β)≠(1,1)`, the two integers
 
       (a/α+c/β)/2,                 p+ac/(αβ)                         (11)
 
-  must both miss **both** selectors, now modulo the *weaker* `2a/α, 2c/β` with the same actual neighbors. Otherwise (6) and (7) contradict minimality of `a+c`. More generally (6) forbids even mixed enlargements and shrinks whenever their sum drops. At equal sum every new q must be at least the chosen one. This is a changed-cost argument within the original prime and winding, not an assertion that the new word has the same midpoint.
+  must both miss **both** selectors, now modulo the *weaker* `2a/α, 2c/β` with the same actual neighbors. Otherwise (6) and (7) contradict minimality of `a+c`. More generally (6) forbids even mixed enlargements and shrinks whenever their sum drops. Only the sum minimum is used in (11)–(13); no tie-break on q is needed. This is a changed-cost argument within the original prime and winding, not an assertion that the new word has the same midpoint.
 
 There are simple tests on the *existing* factors of the two unshrunk inventories. For every straight hit q at the minimizing labels,
 
     α ≢ β mod q          except at (α,β)=(1,1).                     (12)
 
-In particular `gcd(g_L,g_R)=1`. For every crossed hit `q q'=p+ac`,
+In particular **if the sum optimizer has a straight hit**, then `gcd(g_L,g_R)=1` (otherwise take equal nontrivial divisors). This need not hold for a crossed-only optimizer, as at 3361 below. For every crossed hit `q q'=p+ac`,
 
     no divisor >1 of g_L g_R is 1 modulo q or modulo q'.           (13)
 
 Indeed for (12) we have `q|a+c`, and q is an odd unit against a,c by the selectors. Equal residues preserve `q|a/α+c/β`, while the selectors still hold. For (13) every divisor can be written `αβ`. A residue 1 preserves divisibility of the second number of (11) by that factor q or q', and the corresponding selectors persist. This proves both claims. In particular the prime factors with multiplicities of `g_L g_R` have no nonempty subproduct 1 in *each* of the two unit groups in (13). This is only a necessary condition, not a converse to (11). The distinction between (12) and (13) matters.
 
-**3361 check.** Here `r=1`, `s=t=1`, hence `a=2u,c=2w`, `x=X=1,y=Y=p` and contents u,w. The least `u+w` is 30. At `(u,w)=(1,29)` the straight hit is 3, and the crossed hit is `3·1159`. At `(5,25)` only `39·99=3361+4·5·25` hits, crossed; indeed `99≡−1 mod 100`. The corresponding tapes in undoubled powers are `(5,5,34),(170,1,25)`. Here the two contents have gcd 5, so the straight gcd conclusion cannot be imposed at every minimum of the *sum*. This is not a tie at the additional q minimum. Direct check of all sums through 30:
+**3361 check.** Here `r=1`, `s=s′=1`, hence `a=2u,c=2w`, `x=X=1,y=Y=p` and contents u,w. The least `u+w` is 30. At `(u,w)=(1,29)` the straight hit is 3, and the crossed hit is `3·1159`. At `(5,25)` only `39·99=3361+4·5·25` hits, crossed; indeed `99≡−1 mod 100`. The corresponding tapes in undoubled powers are `(5,5,34),(170,1,25)`. Here the two contents have gcd 5, so the straight gcd conclusion cannot be imposed at every minimum of the *sum*. Direct check of all sums through 30:
 
 ```sh
 (ulimit -v 680000; timeout 12 uv run --offline --no-project python -B - <<'PY'
@@ -156,4 +156,4 @@ PY
 )
 ```
 
-**Gap and next test.** At a prescribed prime the balanced shuffle and equality constraints are positive information before any payment. A specific missing input would be a descent on the *middle* `s=t=2r−1` in §5: for `r≥3`, prove that some pair there minimizing the sum and then q either admits a strictly improving refactorization with the two shorter or reallocated labels from (6), or admits an eight-switch bypass elsewhere via (7) on the same minimum family (or a Type I exit). The first alternative cannot stand alone without excluding content-one prefixes; if both gcds in (6) are one, even the full scale orbit is trivial. On a given return the bypass uses the two exterior prefixes surviving deletion of ten consecutive switches, reinserting two. Just taking a different label below `f_s` is not a splice. I cannot force the simultaneous arithmetic obstruction (11) to conflict with the earlier misses, including at `r=3`; neither the height estimate nor a quadratic sign controls the actual divisors.
+**Gap and next test.** At a prescribed prime the balanced shuffle and equality constraints are positive information before any payment. A specific missing input would be a descent on the *middle* `s=s′=2r−1` in §5: for `r≥3`, prove that some pair there minimizing the sum either admits a strictly improving refactorization with the two shorter or reallocated labels from (6), or admits an eight-switch bypass elsewhere via (7) on the same minimum family (or a Type I exit). The first alternative cannot stand alone without excluding content-one prefixes; if both gcds in (6) are one, even the full scale orbit is trivial. On a given return the bypass uses the two exterior prefixes surviving deletion of ten consecutive switches, reinserting two. Just taking a different label below `f_s` is not a splice. I cannot force the simultaneous arithmetic obstruction (11) to conflict with the earlier misses, including at `r=3`; neither the height estimate nor a quadratic sign controls the actual divisors.
