@@ -2,10 +2,10 @@
 
 ## 0. Result
 
-Result: Opposite middle words of actual turns can pay I at 3361; at a hypothetical minimum odd winding >1 each switch of §4 borrowing its backwards steps from a minimum path needs a strict majority of that path’s cut crossings, while at arbitrarily large hard primes a degree-three return can have no reusable turn even with every other slit available.
-Label: PROVED (rel. `EISEN` §§5,6,8,10,13, `MINWIND` §1, `WINDSEMI` §§2,5; §6 additionally Dirichlet, Siegel–Walfisz and the divisor bound); finite §5 screen EVIDENCE.
+Result: Opposite middle words pay I at 3361; for minimum odd winding `r>1` and unrestricted minimum m, a §4 target reversing distinct occurrences of one minimum odd path needs a strict majority of the cut crossings if `r>m` and is impossible if `r<2m−1`; at arbitrarily large primes `p≡1 (840)` with ★, a degree-three return can have no reusable turn even with every other slit available.
+Label: PROVED (rel. `EISEN` §§5,6,8,10,13, `MINWIND` §1, `WINDSEMI` §§2,5; §6 additionally Dirichlet, Siegel–Walfisz and the divisor bound); §3 arithmetic CERTIFIED (exact matrix identities, `scripts/z121_switch.py` and independent Opus replay); finite §5 screen EVIDENCE.
 Scope: Full graph, not a deletion. A loan traverses actual edges backwards and is not an ordinary directed splice. No pointwise existence of the matching turns or proof of ES.
-Review: none
+Review: cross-model [Opus at `e3a5e287b`](../../data/z121/xreview/REVIEW_SWITCH_OPUS.md), ACCEPT-WITH-FIXES. §4 line by line; §§1–2 algebra checked, portal sign argument, simultaneous retiming and physical shortcut reviewed by reading only. §3 arithmetic independently replayed; §5 script replayed, II list and companions of (9,1027) independently checked, not the full I list. §6 checked by reading plus a separate numerical instance. No dual-graph reconstruction or independent F2 check.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -57,9 +57,9 @@ Here are details. In the chart of an O tile, `D Q` meets only `B^j Q` among the 
 
 Join through all the true portals by geodesics as in MINWIND §1. The f tape is unchanged and the negative g words concatenate without cancellation, so it too is unchanged. At portals each nonempty leg has positive integral quarter-switch cost (MINWIND §1, EISEN §§6,13), additive across visits. An internal O visit splits off a smaller odd return. Two E visits would give either an odd return between them (exchange colors) or a deletable even return. This proves the lemma; a one-turn return in particular cannot visit E.
 
-**No two whole forward gaps.** Even on arbitrarily many directed returns one can never retain both entire projected f gaps for the I test, in the indicated portal labels. The portal lemma would make both `Y_u,Y_r` negative, impossible for the nonempty opposite cores. An individual two-run gap between projected portals is a consecutive leg (no intervening portal by the no-wrap rule). The obstruction is independent of the labels matching and is not a deletion example.
+**No two whole forward gaps (rel. the portal lemma, reviewed by reading only).** Even on arbitrarily many directed returns one can never retain both entire projected f gaps for the I test, in the indicated portal labels. The portal lemma would make both `Y_u,Y_r` negative, impossible for the nonempty opposite cores. An individual two-run gap between projected portals is a consecutive leg (no intervening portal by the no-wrap rule). The obstruction is independent of the labels matching and is not a deletion example.
 
-## 3. A switch on actual degree-three paths at 3361
+## 3. A switch on actual degree-three paths at 3361 (arithmetic CERTIFIED)
 
 Use f run lists `(9,12,928)` and `(13,1,1516)`. Their g exponents starting in B, all negative, have absolute lists
 
@@ -71,7 +71,7 @@ These are direct matrix identities `D P=Q D`, so both are actual winding-three r
 
 Both joined cells after the first g power on the axis are on the given returns for suitable interleavings: these overlap by §1 and the words there are prefixes of both tapes, so join by generic geodesics. Leave the old paths here and use the rest of the two axes (second reflected and reversed). Thus no already-paying return is used as input. The first core equals the bar of the second. The gap ends do not even satisfy `i≡j` or `4ij≡i+j` modulo p for **any** of the four choices in FLOW §15. The output has `a=9,b=13,c₀=2,m=79`, giving denominators `pmab,mac₀,mbc₀`.
 
-The new pieces matter. In their forward readings the continued f gaps use the projected exits after `A^9 B^n` and `A^13 B^n` for every `0≤n<1027` and `0≤n<711`, respectively. A whole-exit mask at any of those positions would kill the construction. In (4) it is the **new** f bridge and the order of its crossing with the g runs that need the full graph: when both ends are marked and the hypotheses of FLOW §18.2 apply, the first of the two indicated events in (31) is necessary, hence the shortcut cannot exist there. The 3361 signed I example itself is not in the large-p range of that deletion theorem or an application of (31); its backwards segments cannot be retained as forward steps even with no deletions at all.
+The new pieces matter. In their forward readings the continued f gaps use the projected exits after `A^9 B^n` and `A^13 B^n` for every `0≤n<1027` and `0≤n<711`, respectively. A whole-exit mask at any of those positions would kill the construction. The 3361 signed I example is not in the large-p range of FLOW §18.2 or an application of (31); its backwards segments cannot be retained as forward steps even with no deletions at all.
 
 ## 4. A global cut for paying reversals
 
@@ -105,7 +105,7 @@ The normalized second tape gives the same absolute choices by reversal: if `P=X 
 
 This path is **not** of minimum odd winding in the full graph. The cut of §4 is for the true minimum; at r=1 it gives no obstruction. The gap is to force an actual full-graph opportunity at the hypothetical minimum r>1, using the choice of new turns (or a different exit). The ability to fill in the entire signed axis at each turn does not by itself do this.
 
-## 6. The unused-turn example persists at arbitrarily large hard primes
+## 6. The unused-turn example persists at arbitrarily large primes p≡1 (840)
 
 **Theorem (PROVED rel. Dirichlet, Siegel–Walfisz, the divisor bound and §1–2 inputs).** For arbitrarily large primes `p≡1 (840)` with an actual unrestricted ★ payment, there is a directed based return of odd winding 3, with no projected interior O or E on either tape, such that **not one** of its turns works in §5's rule. Even the I companion gap can be left unbounded, provided the retained gap is private. This time we do not restrict the new slits at all or specify a graph from which the return is taken. In particular a descent requiring at least one old turn at every step cannot take this return **directly** to 1 or to the I exit. Same-cost moves, or exploiting minimality in the full graph, are not excluded.
 
