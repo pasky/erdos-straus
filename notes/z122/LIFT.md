@@ -4,13 +4,13 @@
 
 Result: At almost all primes, every first denominator outside a polylogarithmic gap has at most one unordered completion per type; the ones with both types are exactly the overlaps (2), and ≫log²p distinct least denominators exhibit this coincidence. This comes from a rank-at-most-one theorem on **all** bounded-charge relations after the intrinsic long column is removed.
 
-Label: PROVED (§§1–3 elementary incl. the divisor bound and Mertens; §4 relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT and the same elementary inputs).
+Label: PROVED (§§1–3 elementary incl. the divisor bound and Mertens; §4 relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT and the same elementary inputs; §6 transfer elementary, sharpness also relative to PNT, Elsholtz–Tao Prop. 1.7 and Dirichlet GRH, Lean-checked as reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed, deduction not formalized).
 
-Scope: Primes 1 mod 4, with exceptions as specified; both types of ordinary ES, not a payment at a prescribed prime. No assertion that a large gap is necessary. No priority claim.
+Scope: Primes 1 mod 4, with exceptions as specified; both types of ordinary ES. Separately, a pointwise sufficient criterion is sharp at two projected directions (§6). No assertion that a large gap is necessary or that the criterion fires at any prescribed prime. No priority claim.
 
 Review: none
 
-Triage: HEADLINE candidate (§§1–4, subject to review and priority check); BARRIER-SCOPED for positive circuits.
+Triage: HEADLINE candidate (§§1–4, subject to review and priority check); BARRIER-SCOPED / METHOD-CX for positive circuits.
 
 STATUS delta: Proposed §1D, least denominator: “For some absolute C, outside O(X/log³X) primes p≡1 (4) per dyad, every p/4<x≤3p/4 with k=4x−p>log^C p has at most one unordered completion per type; both occur iff some d|x has 4|d, k|d+1. There are ≫log²p such common least denominators with k>p^.019 (`notes/z122/LIFT.md` §§1–4; BV, BT, PNT, Mertens and divisor estimates).”
 
@@ -136,3 +136,65 @@ This and the transferred (5) give `N(p)≫log² X` outside `O(X/log³ X)` primes
 | F4 restricted zeros, 3361 | No positivity at an individual prime and no (★) inference: (3) has middle digit 3 mod 4. At 3361 the Type II windows x=841,850 are not divisible by 4. |
 
 **Assessment.** This does not turn almost-all information into pointwise supply (B6). At fixed p even the one-dimensional overlap requires the actual divisibilities (2). Theorem A rules out searching universally for two independent projected relations of bounded charge only at late windows. It says nothing about lifting across different moduli without a common pivot, unbounded cycle loads, earlier windows or the existence of even one hit at any prescribed p. Ordinary ES remains open.
+
+## 6. A pointwise two-type rounding rule — and the first dimension where it fails
+
+Now fix p, **even** x as in §1, and prime k. Put `v_r=v_r(x)`. In [BUDGET §§1,2B](../z121/BUDGET.md) keep the intrinsic long column and allow any number of positive relations
+
+    p a/b ≡ 1 mod k,      ab | x.                                 (6)
+
+These can be arbitrarily long. Equivalently after (1) use integers `A≡1 mod k`, `4|A`, `A/4|x²`; indeed `A=4x a/b`. These positive columns, unlike negative ratio hits, are **not** themselves solutions. A product along a directed cycle can supply A if labels off the paid list telescope exactly and its valuations are as stated. Here and below h lifts the bits `(-1)^{b_r}=(r/k)` at this one k, not digits at the constituent donor offsets.
+
+**Theorem D (elementary).** Suppose every integer h on primes of x with `h_r≡b_r mod 2` fails at least one equation `∑ h_r v_r(A)=0`. If the displayed A have rank at most two then x has a completion. In rank one there is an exact description of when **some** such obstruction is available:
+
+    k | 2u+1,     u | x.                                           (7)
+
+For `x=uv`, (7) pays II at v even and I at u even. The two sides coincide in one projection precisely for u and v both even. In particular (2) is the interior of this test, not the whole test.
+
+*Proof.* Take a rational basis of one or two of the displayed columns, and write A also for the matrix of their valuation vectors. The failure means that the saturated lattice in their span contains a vector with odd bit sum: otherwise extend its basis to an integral basis of the ambient lattice and set the integer lift to zero on it, respecting all bits. Multiply this vector by `(k−1)/2`. Its product is now −1 mod k by Euler's criterion. Write it as `A z` with rational z and take componentwise fractional parts: this preserves integrality of the output and its residue since each column is positive. We may instead negate z first, since `−1` is self-inverse. The two sums of fractional parts add to at most two, so we can arrange the sum λ in `(0,1]`.
+
+The resulting integer-product witness W has `W≡−1 mod k` and
+
+    2λ ≤ v₂(W) ≤ (2v₂+2)λ,       0 ≤ v_r(W) ≤ 2v_r λ    (odd r).
+
+If `v₂(W)≥2`, then `4|W` and `W/4|x²`: writing `W=4x a/b`, `ab|x`, the Type I ratio is `p a/b`. Otherwise `v₂(W)=1`, so `λ≤1/2` and `W|x` since x is even. This gives Type II. This proof works in any dimension if there is such an output of fractional mass at most one; it does not round the long column independently on the two sides.
+
+In rank one we get `λ≤1/2`, hence W even with `W|2x`, giving (7). Conversely take the single positive column `A=(2u)²` in (6). Its equation would force h to annihilate the valuation vector of `2u`, impossible by its odd bit sum. The two outputs follow from `2u|x` if v is even and `4|2u`, `(2u)/4|x²` if u is even. Necessity for the *same* projection follows from §1. ∎
+
+**Application and limit at fixed p.** In particular one may try `x=uv` with `u,v` only known to satisfy the *unsigned* square coincidence `4u²≡1 mod k`; the lift uses the bit of `2u`, not just the fact that the product is 1. But (7) itself is `p=k j(2v)−k−2v` with `k j=2u+1`, and (2) implies the López Type A criterion [B1_LINE](../../B1_LINE.md) §0 (so cannot be forced at 193,2521,66529). For a near miss, given **any** D prime to p put `k=−p mod 4D`, `j=−1/p mod 4D` in `(0,4D)`, `c=(kj−1)/(4D)` and `t=(p+k)/(4D)`. In the range of §1 this gives two linked cells `x=Dt`, `(pj+1)/4=D(tj−c)`. The unprojected Type I test at x can use `4Dc≡−1` **exactly when** `c|Dt²`; the same projection is available to Type II exactly when `4c|t`. Thus along this common-factor descent it is not necessary to reduce c to 1, but replacing the first condition by `c<k,j` would lose the entire cost (it holds identically). Compare [BINOMIAL](../z106/BINOMIAL.md) §§1–2 for the small-c tests. The partner map `D↦(pj+1)/(4D)` on `1≤D<p` is the involution `D↦(4D)^{-1} mod p` in least representatives and preserves the Legendre sign. Hence merely alternating the two complete partners does not produce a continuing descent.
+
+### 6.1. Three genuinely independent directions can fail at once
+
+**Sharpness (relative inputs in §0).** There exist arbitrarily large hard primes `p≡1 mod 840` with a forced prime pivot `k≡7 mod 8`, `k→∞`, at which the full `px` box misses although **three** columns (6) obstruct an integer lift. The columns can also be supplied by three exact cycles of ordinary changes of denominator at this common reduction. This is not a counterexample to [BUDGET §2B](../z121/BUDGET.md), which checks a separate sparsity condition before rounding.
+
+Use the following rows of the valuation matrix with three columns (the `e_i` are standard basis vectors in dimension three). Apart from 2 the rows denote distinct planted prime factors. The last column of this table specifies their residues mod k by rational numbers; take distinct ordinary primes `B₁₂,B₂₃,C₁₂,C₁₃,C₂₃,E` in `[k^.01,2k^.01]` by PNT. Use the indices of unordered pairs in the displayed ranges.
+
+| row | entries | label |
+|---|---|---|
+| 2 | `(2,2,2)` | 2 |
+| `a_i`, `1≤i≤3` | `2e_i` | `ε_i/(2E ∏_{ij∋i} C_{ij} ∏_{ij∋i} B_{ij})`, `ε=(−1,1,1)` |
+| `b_{ij}`, `ij=12,23` | `e_i+e_j` | `B_{ij}²` |
+| `c_{ij}`, `ij=12,13,23` | `2(e_i+e_j)` | `C_{ij}` |
+| d | `(2,2,2)` | E |
+
+Each product is 1 already on rational labels. The half-sum of the columns is integral, of product −1 by the single negative sign. Thus their equations admit no h. Each column has dyadic entry 2 and odd-prime entries in `[0,2]`, so these are positive projected relations of exactly the form (6) as soon as the nine odd primes divide x. The `a_i` rows ensure rank three.
+
+Take k any sufficiently large prime `7 mod 8`. Realize the labels by distinct primes in `(k³,k⁴]` by the GRH prime number theorem in progressions and write R for their product. Set `P=k^400`, and take primes in `(P,2P]` with
+
+    p≡1 mod 840,   p≡−1 mod 11,   p≡8R−k mod 16R,    (p/k)=−1.
+
+The common factor 8 is compatible, all classes are reduced, and for each allowed digit at k the modulus is `O(k³⁷)`. GRH gives `≫P/(R log P)` primes after summing over the digits (per-class error `O(√P log² P)`). They are soluble elsewhere by `11|p+1`. Write `x=2RT` with T odd. No assumption of primality, squarefreeness or disjointness of T is needed.
+
+**No payment.** Split any hypothetical hit into prime occurrences from `2R` and T, orienting the p digit to 0 or 1. At digit 0 the projected product has exponents on the table in `[−1,1]` and a tail factor `a/b`, `ab|T`. At digit 1 substitution (1) gives exponents in `[0,2]` on odd rows, dyadic exponent in `[2,4]`, and tail `a b²`, `ab|T` (split a divisor of `T²` by parity of each exponent).
+
+First suppose `a,b≤k^.005`. The labeled product can be −1 mod k only if −1 over ℚ: after clearing denominators both sides have size at most `k^{.435+o(1)}` (21 occurrences of the six ordinary primes across the rational labels, counted with absolute exponent, at most doubled, and tail `≤k^.015`). Write the three exponents on `a_i` as `2z_i`. Unique factorization forces exponents `z_i+z_j` on `b_{ij}`, `2(z_i+z_j)` on `c_{ij}`, `2∑ z_i` on d. Since `2z₁` is odd for the negative sign, the two b rows force all `2z_i` odd. At digit 0 two have the same sign, violating a c row; at digit 1 all equal 1, violating d. This proves nonpayment even though the integral half-sum is negative.
+
+For `max(a,b)>k^.005`, use the tail estimate of [SYNTHETIC §16](../z120/SYNTHETIC.md). Put `N=P/R` so `T≤N`. For a given exponent choice and smaller variable there are at most two possible unit classes for the larger mod k. Summing `N/(ab)` for multiples of `ab` therefore costs
+
+    ≪ N log(2N) ( k^{−.005} + log(2N)/k )
+
+by progression spacing. Even summed over all constantly many table choices this is `o(P/(R log P))`. As T determines p, some prime survives. ∎
+
+**Realization by changes of denominator.** Write a column product as the ordinary integer `M≡1 mod k`, `M≤4 k^72`. Use a directed cycle with successive paid letters the prime occurrences of M, followed by `l=⌈log M/log(3/2)⌉` neutral edges. Start with vertex target size `k⁶` and residue 1. Multiply both by each paid letter, then on neutral edges multiply size by `M^{−1/l}` while keeping residue 1. This closes both data. Choose actual distinct auxiliary primes in the indicated classes within 1% of the target sizes, reusing the start at closure, avoiding all primes of x. The GRH prime theorem suffices uniformly from size `k⁶` up, even over `O(log k)` edges. For an edge `U→V` of paid letter r (possibly 1), `Ur≡V mod k` and `1/2<Ur/V<2`. There are `≫p/k^86` positive integers s with `Y=sUr, Z=sV` both in `(p/4,3p/4]` and `Y≡Z≡x mod k`: intersect the two intervals and take the required residue mod k. Indeed `Ur,V≤k^84` for large k. By Elsholtz–Tao Prop. 1.7 at most `p^{3/5+o(1)}` successful denominators occur at p, so we can even require each of these donors to miss. The ratios telescope around the cycle to M. These cycles give authentic positive relations at k, **not** compatible lifts at the different values of `4Y−p`. They are programmed obstructions, not supplies of a three-cycle at an arbitrary prime.
+
+**Screens for D.** Its projected odd bit cannot occur on a unit row at an odd square with p treated as one block. The price `2λ` and the classification at dyadic exponent 2 use four; eight instead charges three, so the intermediate exponent 2 need not be affordable in either type. D is neither a composite nor a restricted-line positivity claim. No averaging in p enters D itself, and at an individual near-square it requires the same actual relations. A pointwise construction would have to select a pivot with an odd winding in the small fractional-mass range, **not** merely three funded positive cycles obstructing every lift.
