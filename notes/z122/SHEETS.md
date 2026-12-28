@@ -5,8 +5,11 @@
 Result: Both least-lift rules can close at four negative primes without payment; releasing the static inventory supplies `≫p^.70/log p` private negative prime restarts R at each large hard prime (rel. Lean-checked Dirichlet GRH), via long lifts `d≍p^.96` whose entry step alone costs `≫p^1.26` in (2).
 Label: PROVED (elementary §§1–4 except finite checks and the §4 divisor bound; §5 rel. Lean-checked Dirichlet GRH as reported in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed, Ankeny/Bach, Burgess, Elsholtz–Tao Prop. 1.7 and the divisor bound; the deduction here is not formalized). CERTIFIED (§2 traps and Schinzel input checks, author Python and Opus SymPy engines); EVIDENCE (§2 static restarts on the two examples); CONDITIONAL (§2 infinitude on Schinzel H; §5 near-sharp cost on the Hu bound).
 Scope: Separate traps, not a trap for the union or with static restarts. §4 allows all three inventories and arbitrary lifts through `p³`. By counting alone, (3) gives `D(R)>p^.09` for all but `p^(.69+o(1))` markers of **any** family; (1) supplies reachability and privacy, not this cost bound. No claim of ES or eventual ES.
-Review: Cross-model [Opus](../../data/z122/xreview/REVIEW_SHEETS_OPUS.md) at `9a9a46c66` on `7dd74e0dc`, ACCEPT-WITH-FIXES (F1–4 and F6 addressed). §§1–5 checked line by line, independent trap search and Schinzel certificate rebuild using the author's tail proposals, static stress in Appendix C. External inputs, GRH status, Hu and CARRY not re-audited; no check of prime specializations beyond the finite instances.
-Triage: METHOD-CX / BARRIER-SCOPED
+Result (R2): Simultaneous reduction (6) bounds all four Pell entries by `O(1+|B|/S)` at a primary minimum; `|L_m|≤9` forces ★, as does `|B|≤|A|` (secondary defect no larger than primary). Label: PROVED (elementary §§6–8).
+Scope (R2): Supplied signed unbalanced complementary pairs at primes `p≡1 mod 8`, not supply, the secondary-dominant branch in general, the small-primary-denominator alternative or ES. EVIDENCE: every `|B|≤|A|` example in the Opus replay had `E=K, W=H`, already paid by MINIMUM §8. The corollary's reach beyond that line is unwitnessed, not ruled out.
+Review (R2): Cross-model [Opus C](../../data/z122/xreview/REVIEW_SHEETS_OPUSC.md) at `4c5648940` on `fdab88c5c..8325d6b1c`, ACCEPT-WITH-FIXES (1–3 addressed). Hand audit of §§6–8 and the interfaces cited in §6, not a re-audit of §§1–5 or the sibling notes. Independent finite-window replay over all eligible u: 12 primary-dominant pairs at primes `p≡1 mod 8` below 40,000; 2 at hard primes below 130,000; neither run witnessed strict dominance. The proof, not the replay, covers indices beyond the window.
+Review (R1 only): Cross-model [Opus](../../data/z122/xreview/REVIEW_SHEETS_OPUS.md) at `9a9a46c66` on `7dd74e0dc`, ACCEPT-WITH-FIXES (F1–4 and F6 addressed). §§1–5 checked line by line, independent trap search and Schinzel certificate rebuild using the author's tail proposals, static stress in Appendix C. External inputs, GRH status, Hu and CARRY not re-audited; no check of prime specializations beyond the finite instances.
+Triage: METHOD-CX / BARRIER-SCOPED (R1); NULL (R2, positive sub-branch only)
 STATUS delta: none
 
 |Screen|Check|
@@ -16,7 +19,7 @@ STATUS delta: none
 |F3 composites|The prime `p` is a single slot in the terminal argument; prime character and distribution estimates too. No inference at 4545.|
 |F4 restricted zeros|Any ordinary solution, with any of its denominators, counts against the lower bound. No assumption of ★, an exact gcd, or one type, including at 3361 or 2521.|
 
-**Screening.** The input p is fixed throughout §§3–5. The moving class is the actual opposite-divisor test in §1. Neither a sign nor even a large, genuinely disjoint set of new primes gives that class. There is no small-menu coverage claim (compare [STEER](../z111/STEER.md)), coset-to-class inference, reflected transport, or use of an average to infer a point. The large-label cost bound is one-sided and allows the entire search to be empty. It is not a restriction to near-squares or a logic argument.
+**Screening.** The input p is fixed throughout §§3–8. The moving class is the actual opposite-divisor test in §1. Neither a sign nor even a large, genuinely disjoint set of new primes gives that class. There is no small-menu coverage claim (compare [STEER](../z111/STEER.md)), coset-to-class inference, reflected transport, or use of an average to infer a point. The large-label cost bound is one-sided and allows the entire search to be empty. It is not a restriction to near-squares or a logic argument.
 
 ## 1. Actual launches
 
@@ -128,3 +131,87 @@ For each chosen L draw arrows from its R to the other selected primes dividing `
 **Sharp scale (CONDITIONAL).** Under `f(p)≪_ε p^ε` for every ε (in particular, conditional on rational truncated Vojta and Hu's deduction as in [HU](../z108/HU.md) §4), one may require `D(R)>p^(.70−ε)` for each fixed ε>0 instead. Thus if p has ES the one-step upper cost is sharp up to subpower factors on these starts. Neither assumption is needed in the preceding lower bound.
 
 **Gap and bridge (Assessment).** The forced new primes in (1) have a common arithmetic constraint invisible in a bare orbit size: at `R|S_L`, `p(hd−q)≡−(q+d) mod R`. One can request a particular next prime by CRT, but that does not make it the T in §4. A different approach could look specifically for the high-cost *many-to-one* reset: select the same T at many large L, test the full next inventories at T, and vary their lifts rather than making more private starts. The reverse bound says exactly where loss must be paid in such a search. Nothing forces a terminal among those inventories.
+
+## 6. Round two: reduce the two Pell columns together
+
+**Theorem (PROVED, elementary).** Take a prime `p≡1 mod 8` (in particular, any Mordell-hard prime) and any signed unbalanced complementary pair as in [MINIMUM §9](MINIMUM.md) at `3c564d073`. The reduced shift and its **entire** companion matrix satisfy (6) below. Either `|L_m|≤9` or `|B|≤|A|` forces ★, where A is the primary defect and B the secondary defect. The mod-8 hypothesis enters the exclusions `L=7` and `S=2, L=11` in §8. This is a fixed-p implication, not a count of the possible p. I use [RIGID §§8–9](RIGID.md) at `3d0b8e824` for the reduction setup and unit exit; the necessary facts are rederived below. No use of the other branches or supply arguments of either note.
+
+|Screen|Round two|
+|---|---|
+|F1 odd squares|The supplied index has negative character, impossible at a square.|
+|F2 numerator eight|The output may use a divisor `3 mod 4`, not necessarily `7 mod 8`, of `p+1`. No uniform eight decoder.|
+|F3 composites|Prime-level inversion and ordinary p fixed; no assertion about composite zeros.|
+|F4 restricted zeros|The exit here forces ★, so this subbranch cannot be supplied at the ★ zeros. It is not a universal supply claim.|
+
+**Notation local to §§6–8.** Let `0<u<p/4`, `χ(u)=−1`, `w=p−u`, `S=⌈p/(4u)⌉≥2`, with the other ceiling 1. Put
+
+    K=[−1/p]_{4u},   R=(pK+1)/(4u),   F=SK−R,   E=4Su−p,
+    H=[−1/p]_{4w},   V=(pH+1)/(4w),   G=H−V,    W=4w−p,
+    A=FW+GE−EW,      B=FH+GK−KH.
+
+Take least positive residues. Thus R,V are positive inverses of `4u,4w` below p, so `R+V=p`. Using `pF=ER−S` and `pG=WV−1` gives `A=1−3S`; also `B=SKH−RH−VK`.
+
+Write `t=2u−p`, `z=2R−p`, `j=(tz−1)/p`, an integer since `4uR≡1 mod p`. For all integer i form
+
+    [P_i Z_i]   [2S−1   2S  ]^i [p z]
+    [T_i J_i] = [2S−2   2S−1]   [t j].
+
+Each matrix on the left has determinant −1; P,T,Z are odd, J even. With `Q(P,T)=(S−1)P²−S T²`,
+
+    Q(P_i,T_i)−Q(Z_i,J_i)=B+2S−1=:C.                              (4)
+
+Indeed the transfer preserves Q; initially expand using `K=p+t+z+j`, `H=p−t−z+j`, `pj=tz−1`.
+
+At index i omit subscripts and set
+
+    x=(P+T)/2,  y=(P−T)/2,  U=Z+J,  V*=Z−J,
+    a=2x−U,     b=2y−V*,     c=2x+U, d=2y+V*,
+    L=(ad+bc)/2,             X=ac,   Y=bd,        n=4S−2.
+
+Here `xV*−yU=1`, so `ad−bc=4`. The quadruple begins with `c=K,b=H,a=4u−K,d=4w−H` all positive, and updates to `(na−b,a,nc−d,c)`. In particular `a,d` are congruent modulo 4 and `b,c` both opposite to them, so `L=bc+2≡3 mod 4`. Expanding (4) and using the recurrence gives
+
+    L=4xy−UV*,   XY=L²−4,   X+Y=nL−4C,
+    L_{i+1}=nX−L,            L_{i−1}=nY−L.                         (5)
+
+## 7. A simultaneous minimum is a primary minimum
+
+Choose **any** m minimizing `|L_i|` over all integer i. Then also `|P_m|` is minimal and
+
+    |L_m| ≤ max(1, (2S−1)|C|/(S(S−1))),
+    max(|P_m|,|T_m|,|Z_m|,|J_m|) ≤ ⌊(|L_m|+1)/2⌋.                  (6)
+
+For the second bound, each absolute entry is at most `(|a|+|b|+|c|+|d|)/4`, and `|a|+|d|≤|L+2|+1`, `|b|+|c|≤|L−2|+1`; at `|L|=1` use integrality. This case already gives `|P_m|=1`, a minimum since every P is odd.
+
+Otherwise `|L_i|≥3` throughout. Thus X,Y are **positive** throughout since `XY>0`, `Y_{i+1}=X_i` and the initial signs are positive. Take `L=L_m`. If `L<0`, (5) gives `n|L|<4|C|`; use `4/n=2/(2S−1)≤(2S−1)/(S(S−1))`. For `L>0`, optimality and (5) give `X,Y≥2L/n`. As `XY=L²−4`,
+
+    X+Y ≤ (n/2+2/n)L
+
+by maximizing `X+(L²−4)/X` over the allowed interval. Subtracting from `nL` proves (6).
+
+**Why the indices agree.** At every index `|U|≤2|x|−1`, `|V*|≤2|y|−1` by positivity. Thus L has the sign of xy and `|L|≥2(|x|+|y|)−1`. For positive L at m the identity `yX=xL+U` implies
+
+    (|y|−(2S−1)|x|)L ≤ (2S−1)|U|.
+
+A positive coefficient on the left would give both `L≥2(|x|+(2S−1)|x|+1)−1>4S|x|` and `L≤(2S−1)|U|<4S|x|`, a contradiction. Equality of `|y|` and `(2S−1)|x|` contradicts opposite parity. The symmetric argument uses `xY=yL−V*`. Hence the ratio of the two absolute coordinates lies strictly between `1/(2S−1)` and `2S−1`. It follows that both neighbors `P_{m+1}=4Sx−P` and `P_{m−1}=4Sy−P` exceed `|P|` in magnitude. For `L<0` the same conclusion is immediate since xy is negative. The recurrence `P_{i+1}=nP_i−P_{i−1}` now forces strictly increasing magnitude outwards on each side. In particular `m≥1` since `0<P_1=E<p`.
+
+## 8. The primary-dominant branch pays
+
+First recall the unit argument. For a minimum of `|P|` equal to 1 take the **first** such index m. Until m, P is positive and decreasing: after a sign change the recurrence forces strictly increasing magnitudes, and the negative indices grow away from `P_0`. The same positivity up to m holds in §7's strict case. Since `y_{i+1}=x_i` and `4Sx_i=P_i+P_{i+1}`, the preceding x's are positive. Also `P_i≡(−1)^i mod 4` and consecutive x,y are coprime by the determinant. At positive P through m,
+
+    (x_i | P_i)=−(−1)^{i(i+1)/2}                                 (7)
+
+in Jacobi notation. Indeed the sign starts negative; the character with positive numerator `x_i` is even and periodic modulo `4x_i`, so replacing `P_i` by the next positive P preserves its sign. Replacing `x_i` by `x_{i+1}≡−x_i mod P_{i+1}` multiplies it by `(−1)^{i+1}`.
+
+If `P_m=1`, (7) gives `m≡2 mod 4`. If `P_m=−1`, m is odd and `P_{m−1}≡1 mod 4x_{m−1}` gives `m≡3 mod 4` by (7). In the first case `P_{m/2}≡3 mod 4` divides `p+1`; in the second, `f_{r+1}+f_r≡3 mod 4`, `r=(m−1)/2`, divides `p+1`. Here `f_0=0,f_1=1,f_{i+1}=n f_i−f_{i−1}`. Indeed with `D_i=f_{i+1}−(2S−1)f_i` the matrix power has diagonal `D_i` and off-diagonals `2S f_i,(2S−2) f_i`. Evaluating from the middle gives `p+P_{2r}=2D_r P_r` and `p−P_{2r+1}=(f_{r+1}+f_r)(P_r−P_{r+1})`; `f_i≡i mod 4`. In either case `p+1=(4h−1)v` gives denominators `hv,phv,ph` directly.
+
+**Small joint end.** In fact `|L_m|≤9` always pays. The possibilities are `−9,−5,−1,3,7`. The values `−1,3` give `|P_m|=1` by (6) and oddness. For `−5`, equality `|P_m|=3` in the sum bound would require all four letters to have the same sign, impossible. For `−9`, `ad=−7,bc=−11` with `a,c` of one sign and `b,d` of the other. The multiples of four possible for `|a+c|` are 8 and 12; then `|b+d|` is the other, giving `|P_m|=1`.
+
+At `L=7`, x,y have the same sign so are positive (both neighboring P's have the same sign as P by §7, and `P_{m−1}>0`). Now `ad=9,bc=5` and `4|a+c,b+d` force `a=d=3`, so `{x,y}={1,2}`. Thus `P_m=3, T_m=±1`, and m is odd. At `T_m=1` the symbol in (7) is `(2|3)=−1`, so `m≡3 mod 4`; at `T_m=−1` it is positive and `m≡1 mod 4`. In both cases `mT_m≡−1 mod 4`, impossible since
+
+    p=D_m P_m−2S f_m T_m ≡ 3(2S−1)+2S ≡ 5 mod 8.
+
+Here `D_i≡1` for even i and `2S−1` for odd i modulo 8, by the recurrence and the square of an odd integer modulo 8.
+
+Finally if `|B|≤|A|=3S−1`, (6) gives `|L_m|≤(2S−1)(5S−2)/(S(S−1))`, less than 11 for `S≥3`. At `S=2` this is 12, leaving only `L=11`: then `ad=13,bc=9` similarly force `b=c=3`, `P_m=5` and m even, so `p≡5 mod 8` again. This proves the theorem. The remaining unbalanced branch must have **strictly** larger secondary defect and `|L_m|≥11`. No global minimizer or payment on that branch has been forced.
+
+**Mod-8 control.** The unit conclusion fails if one assumes only `p≡1 mod 4`: at `p=13, u=2` we have `S=2`, `A=−5`, `B=3`, and `P_0,P_1,P_2=13,3,5`. The recurrence gives a unique absolute minimum at index 1, where `L_1=7`, so §7 gives `min |L_i|=7` but `min |P_i|=3`. This is a falsifier for the reduction to a unit, not for ES.
