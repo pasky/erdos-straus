@@ -2,23 +2,27 @@
 
 ## §0
 
-Result: At almost all primes, every first denominator outside a polylogarithmic gap has at most one unordered completion per type; the ones with both types are exactly the overlaps (2), and ≫log²p distinct least denominators exhibit this coincidence. This comes from a rank-at-most-one theorem on **all** bounded-charge relations after the intrinsic long column is removed.
+Result: At one even-x prime pivot two independent positive directions suffice to round a failed lift, three can fail; all forced pivots at some hard primes have projected rank at most one on bounded-length relations. §§1–4 independently derive cases of Liu I §9: at almost all primes 1 mod 4, every `p/4<x≤3p/4` (least or not) with `k=4x−p>(log p)^C`, C effective but huge, has at most one unordered completion per type, with both exactly at (2) (Theorems A–B); ≫log²p distinct least denominators exhibit this coincidence (Theorem C, ineffective).
 
 Label: PROVED (§§1–3 elementary incl. the divisor bound and Mertens; §4 relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT and the same elementary inputs; §6 transfer elementary, sharpness also relative to PNT, Elsholtz–Tao Prop. 1.7 and Dirichlet GRH; §7 relative to Mertens, Brun–Titchmarsh, the upper-bound sieve, PNT in progressions and Dirichlet GRH. GRH Lean-checked as reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed, deductions not formalized).
 
-Scope: Primes 1 mod 4, with exceptions as specified; both types of ordinary ES. Separately, a pointwise sufficient criterion is sharp at two projected directions (§6); for arbitrarily large hard primes, all forced windows have rank at most one on the projected bounded-length relations (§7). No assertion that a large gap is necessary or that the criterion fires at any prescribed prime. No priority claim.
+Scope: Primes 1 mod 4, with exceptions as specified; both types of ordinary ES. §§1,3,4 anticipated by Liu I as detailed below. Separately, a pointwise sufficient criterion is sharp at two projected directions (§6); for arbitrarily large hard primes, all forced windows have rank at most one on the projected bounded-length relations (§7). No assertion that the criterion fires at any prescribed prime. No priority claim.
 
-Review: none
+Review: cross-model [Opus §§0–5](../../data/z122/xreview/REVIEW_LIFT_OPUS.md), `34d7caef1`, and [Opus second audit and priority](../../data/z122/xreview/REVIEW_LIFT_OPUSP.md), `2b0e22f5d`, both on `b457328c1`, ACCEPT-WITH-FIXES on mathematics. R1–5 and F1–7 incorporated with priority review superseding the initial triage. Theorems A–C line by line, independent finite §1 checks (including the 4201 example), not the amplified flow lemma, new 13397 illustration, or Liu's proofs. §6 pin `0be2ef082`, §7 pin `527dbfd62`, further reviews pending.
 
-Triage: HEADLINE candidate (§§1–4, subject to review and priority check); BARRIER-SCOPED / METHOD-CX for positive circuits.
+Triage: BARRIER-SCOPED / METHOD-CX for positive circuits, including the method lemma A. NULL / rediscovery for (2)–(3), B and the main content of C.
 
-STATUS delta: Proposed §1D, least denominator: “For some absolute C, outside O(X/log³X) primes p≡1 (4) per dyad, every p/4<x≤3p/4 with k=4x−p>log^C p has at most one unordered completion per type; both occur iff some d|x has 4|d, k|d+1. There are ≫log²p such common least denominators with k>p^.019 (`notes/z122/LIFT.md` §§1–4; BV, BT, PNT, Mertens and divisor estimates).”
+STATUS delta: none
+
+**Prior work (identified by the priority reviewer after the initial pins).** Lijia Liu, [*Heights and the Distribution of Successful Denominators in the Erdős–Straus Equation*](https://doi.org/10.5281/zenodo.25677126), v1, 2026-12-27, unrefereed (Liu I), Theorem 9.1 bullets 1 and 3, §§9.1–3,9.5 explicitly anticipate the coincidence, classification and abundance. In Liu's notation `(t,d,h,k)=(k,m,j,Z)` here. Liu (9.3) is exactly the projected pair list, (9.1),(9.4),(9.5) give our (2),(3) and both triples, and (9.6) gives a prescribed-prime divisor criterion. Theorem A extends the §9.3 grouping and elimination idea from pairs of actual completions to **all** bounded-charge rational monomials with either sign, at much worse quantitative cost; on completions Liu's (9.7) already controls total nondiagonal pairs with multiplicity by `≪X log⁹(2X) S^{−1/10}` on `S<t≤2S`. Theorem B rederives part of the first bullet. Liu also gives a mean constant on short logarithmic windows and a density-one lower bound in polynomial bands below every `p^ε`. Our §4 uses the same pinned-prime Bernoulli construction as Liu §9.5 in one concrete band, transferring the second moment directly to primes by BV (`O(X/log³X)` exceptions versus `O_δ(X/log²X)` in the interval transfer there); no claim of novelty even for the rate. Both are below the separate `f_I,f_II≫log³p` almost-all lower bounds ([STATUS](../../STATUS.md) §1A, also Liu I §8); the statistic is coincidence at one x. The §6 transfer uses Liu's two projected **target boxes** but asks about saturation of positive, not negative, relations.
+
+Also see Liu [*Local Certificates, Prime Powers, and Norm Obstructions for the Erdős–Straus Equation*](https://doi.org/10.5281/zenodo.25677214) (Liu II, unrefereed). Theorem 9.2 bullet 3, §9.3 row C uses the same `16a,ℓ` certificate for common offsets on polynomial sequences at a different scale (for the stated rough inputs, `≫L²` common offsets when `L≤c(log H)^{1/3}`, with `O_F(H exp(−c′L²))` exceptional indices and its stated progression hypotheses). Liu II §8.1 and Thm 8.1 give the **opposite regime** to B: on its sparse sample of order `X/log^{3/2} X` (fixed `840|M`, primes `1 mod M` in `(X/2,X]` with no `3 mod 4` prime dividing `p+1`), both types have growing multiplicity simultaneously at every admissible offset through `log^κ X` for sufficiently small κ, with a power-of-log saving relative to that sample. This requires a growing cutoff for a result with B's arbitrary log saving. Liu I §9.6 also exhibits exceptional primes at polynomial offsets. These comparisons are to the manuscripts as stated, not audits or dependencies of the proofs here. The campaign had already cited Liu I in [z119 SWEEP](../z119/SWEEP.md) and adapted §9.3 in [z120 LIULIFT §12.1, Thm H](../z120/LIULIFT.md).
 
 ## 1. The pivot at which both types actually agree
 
 Take p prime 1 mod 4 and any integer `p/4<x≤3p/4`. Put `k=4x−p`, so `3≤k≤2p`, `(k,px)=1`. By completion at x I mean an unordered pair of positive integers y,z with `1/y+1/z=k/(px)`. No order relative to x is imposed. All solutions have their least denominator in the displayed interval; if `k<p` any completion has x least since `y,z>px/k`.
 
-As in [BUDGET §1](../z121/BUDGET.md), the ratios `a/b≡−1 mod k, ab|px, (a,b)=1`, up to inversion, biject with completions by
+Use Elsholtz–Tao (J. Aust. Math. Soc. 94 (2013), §2) for the Type I/II convention. As in [BUDGET §1](../z121/BUDGET.md) and Liu I §9.1, the ratios `a/b≡−1 mod k, ab|px, (a,b)=1`, up to inversion, biject with completions by
 
     y=px(a+b)/(ka),   z=px(a+b)/(kb).
 
@@ -28,7 +32,7 @@ Indeed `y/z=b/a` and `k yz=px(y+z)` give the reverse implication by cancelling t
 
 in positive rationals. It preserves residues mod k and removes the tautological relation `4x/p`. Always orient to make the projected ratio >1. For Type II the ratio is unchanged. For Type I the projection `4x a₀/b` is an integer divisible by 4, since `a₀b|x`. Thus this orientation agrees with `p|a`. Each type has at most one preimage of any projected ratio, simply by undoing (1).
 
-**Pointwise implication.** The two types give the same projection if and only if that projection is a d as follows:
+**Pointwise implication (Liu I (9.1),(9.3)–(9.5)).** The two types give the same projection if and only if that projection is a d as follows:
 
     d=4m,    d|x,    k|d+1.                                       (2)
 
@@ -36,7 +40,7 @@ Indeed the Type II ratio must be d itself, and the Type I ratio is `p/(x/m)`. Co
 
     p = k j (4Z) − k − 4Z,     k≡j≡3 mod 4.                       (3)
 
-The pairs are `pZj, 4m pZj` (II) and `x(4Zj−1), pm(4Zj−1)` (I). This is an old three-letter word shape (compare [DEDEKIND_ES](../../DEDEKIND_ES.md) §§1,4); I do not claim a new soluble slice. In particular (2) is not the twin-slice criterion in [O146 §3](../../BRAINSTORM/corr_typeI_typeII_joint.md), which keeps **ET slice indices** the same. Here we retain **x** and change the ratio. An example is `p=4201, k=23, x=1056, m=132, j=23, Z=2` (primality by trial division).
+The pairs are `pZj, 4m pZj` (II) and `x(4Zj−1), pm(4Zj−1)` (I). This is the `4|c` subfamily of the Type I `a=1` shape `p=cef−c−f`, `ef≡1 mod 4`, with `(c,e,f)=(4Z,j,k)`: [Elsholtz–Tao Remark 2.5](../../sources/elsholtz-tao-1107.1010.pdf), crediting Bello-Hernández–Benito–Fernández [5] (arXiv:1010.2035); compare [DEDEKIND_ES](../../DEDEKIND_ES.md) §§1,4. In particular (2) is not the twin-slice criterion in [O146 §3](../../BRAINSTORM/corr_typeI_typeII_joint.md), which keeps **ET slice indices** the same. Here we retain **x** and change the ratio. An example is `p=4201, k=23, x=1056, m=132, j=23, Z=2` (primality by trial division). This illustrates (2), **not** late-window uniqueness. There are three completions per type: enumerating the coprime ratios above from `x=2⁵·3·11` gives `12/11,22,528` in II and `p/8,3p,32p/3` in I.
 
 For H a fixed positive integer let `Λ_H(x,k)` be the list of positive rationals R with
 
@@ -44,12 +48,17 @@ For H a fixed positive integer let `Λ_H(x,k)` be the list of positive rationals
 
 Rank always means rational rank of valuation vectors. The projected hits lie in `Λ₂`, and give positive relations by squaring. If `rank Λ₂≤1` then **all** projected hits are positive powers of one primitive rational `U>1` (coprime integer exponents as a vector). Two different such powers reducing to −1 would include a power ≥3, as powers one and two are incompatible mod k. Consequently:
 
-* At rank ≤1, with no projected hit a rational m-th power for `m≥3`, there is at most one completion per type, and both occur exactly in (2). The extra power proviso is part of the pointwise statement.
-* Even without excluding powers, any contradiction by [BUDGET §§1,2B](../z121/BUDGET.md) whose positive columns project into `Λ_H` at rank ≤1 cannot require two **independent projected** columns. For the flow version use actual integer cycles: the unpaid labels telescope, and only the net paid word is projected. Include 2 as a formal extra axis if absent from x, and impose the long column `4x/p`. The Legendre bits at a prime pivot k descend through (1). An integer sign lift with this long column is exactly an integer sign lift on the projected axes. Annihilating a single nonzero projected column annihilates all its rational multiples. Thus even allowing all such cycles, lift failure here already occurs on the long column and at most one further column. This is a statement on equations, **not** a claim that rounding or locating the column is automatic. In particular the intrinsic relation does not furnish a freely chargeable second hit. For an original system not imposing the long column, infeasibility implies infeasibility of this augmented system, not conversely.
+At rank ≤1, with no projected hit a rational m-th power for `m≥3`, there is at most one completion per type, and both occur exactly in (2). The extra power proviso matters. For example `p=13397, x=58², k=59` (primes by trial division), `Λ₂` has rank one: `29≡−1/2` and the powers of 2 at exponents 1 to 12 are `2,4,8,16,32,5,10,20,40,21,42,25` mod 59, so `2^a 29^b≡±1`, `|a|≤8, |b|≤4`, forces `a=b`. Yet Type II projects to 58, and the Type I ratio `p·29/2` projects to `58³`. Neither common image (2) nor any other d in (2) exists: only 58 among the positive powers dividing x reduces to −1, and 4 does not divide 58.
+
+**Flow lemma.** Let k be prime. Use positive kernel columns on primes of `2px`, including the long column `4x/p`. For [BUDGET §2B](../z121/BUDGET.md) use the net paid columns of an integral cycle basis: the unpaid labels telescope at the common k; integer vertex potentials exist exactly when every cycle sum is zero, by integration on a spanning forest. Assume the projected columns have rank ≤1 and lie in `Λ_H` (for example it suffices for membership to have `|C_p|≤H/2` and `|C_r|≤(H/2)v_r(4x)` for other rows). If the equations on integer lifts of the Legendre bits fail jointly, they already fail on the long column and at most one additional column.
+
+*Proof.* The long equation gives `h_p=∑_{r|4x} v_r(4x) h_r`, with the prescribed parity since `p≡4x mod k`. Hence lifts satisfying it correspond exactly to arbitrary integer lifts on the projected axes (including 2 if absent from x), and substitution gives precisely the projected column equations. At rank zero all hold automatically; at rank one any lift annihilating one nonzero projection annihilates all its rational multiples. ∎
+
+This is a statement on equations, **not** a claim that rounding or locating the column is automatic. For an original system not imposing the long column, infeasibility implies infeasibility of this augmented system, not conversely.
 
 ## 2. Rank across all late windows
 
-**Theorem A.** Given fixed H and B>0, for some `C=C(H,B)` all but `O_{H,B}(X/log^B X)` primes `X<p≤2X`, `p≡1 (4)`, satisfy `rank Λ_H(x,k)≤1` simultaneously at **every** `x` of §1 with `k>(log X)^C`. No primality or squarefreeness of k is needed. This is not a rank bound on the subgroup generated modulo k: it bounds the dimension of the *short relations* over ℚ, even with either sign.
+**Theorem A (method extension of Liu I §9.3 (9.7), [LIULIFT Thm H](../z120/LIULIFT.md) §12.1).** Given fixed H and B>0, for some effective (astronomically large) `C=C(H,B)` all but `O_{H,B}(X/log^B X)` primes `X<p≤2X`, `p≡1 (4)`, satisfy `rank Λ_H(x,k)≤1` simultaneously at **every** `x` of §1 with `k>(log X)^C`. No primality or squarefreeness of k is needed. This is not a rank bound on the subgroup generated modulo k: it bounds the dimension of the *short relations* over ℚ, even with either sign.
 
 **Proof.** In fact count all offending pairs `(x,k)` with `4x≤6X` and `k>K≥3` odd, coprime to `4x`, dropping primality of `4x−k`. Suppose R,S are independent. Split the occurrences of primes in `4x` into `m=(2H+1)²` bins with labels `(a_i,b_i)∈[−H,H]²∩ℤ²`. Their products `n_i` satisfy
 
@@ -63,7 +72,7 @@ This is not 1 by independence. Write `A=∏ n_i^{max(c_i,0)}`, `D=∏ n_i^{max(�
 
     ≪_H k^{δ/2}(V/k+1) ≪_H V K^{−δ/2}.
 
-The following detail saves a **polylog**, rather than a subpower, cost for selecting composite k. For `M=|A±D|>0` let N be its largest divisor coprime to all the other bins. We claim
+The following detail saves a **polylog**, rather than a subpower, cost for selecting composite k. Compare the logarithmic divisor-moment estimate following [LIULIFT](../z120/LIULIFT.md) (25), which also allows partial matches, not covered here. For `M=|A±D|>0` let N be its largest divisor coprime to all bins except j, **including** the bin y about to be varied. For each sign choice there are at most `τ(N)` possible k (sum the two bounds for the two signs). We claim
 
     ∑_{n_i≤6X, i≠j} τ(N) / ∏_{i≠j}n_i  ≪_H  (log X)^{O_H(1)},      (4)
 
@@ -79,7 +88,7 @@ by the Euler product and Mertens. Sum blocks and the remaining harmonic sums to 
 
 ## 3. Powers and the rigidity theorem
 
-**Theorem B.** The uniqueness and overlap conclusion of §1 holds for all the x of Theorem A after increasing `C=C(B)` and excluding `O_B(X/log^B X)` primes in total.
+**Theorem B (Liu I Thm 9.1, bullet 1; compare §9.6).** The uniqueness and overlap conclusion of §1 holds for all the x of Theorem A after increasing `C=C(B)` and excluding `O_B(X/log^B X)` primes in total.
 
 Indeed count even the possible projected hits of the form `(u/v)^l>1`, `l≥3`, `(u,v)=1`. Write `d=uv≥2`. Then `d^l|(4x)²`, so `4x` is a multiple of `∏_r r^{⌈l v_r(d)/2⌉}≥d^{l/2}`. There are at most `τ(d)` pairs u,v; `k|u^l+v^l` gives `O(d^{l/24})` choices for k by the divisor bound and `d^l>K/2` if `k>K`. Summing the resulting `O(X/d^{l/2})` choices for x over these possibilities gives
 
@@ -89,7 +98,7 @@ Apply Theorem A with `H=2`. This proves B even for x not required to be least. �
 
 ## 4. Both types at many **distinct** common least denominators
 
-**Theorem C.** Outside `O(X/log³ X)` primes of §1 in `(X,2X]`, there are `≫log² X` different x with `X^.02<k≤X^.04` and exactly one completion of each type. These are all least denominators, and both completions arise from the same d in (2).
+**Theorem C (Liu I Thm 9.1, bullet 3 and §9.5; also Liu II Thm 9.2, row C; see §0 for differing scopes).** Outside `O(X/log³ X)` primes of §1 in `(X,2X]`, there are `≫log² X` different x with `X^.02<k≤X^.04` and exactly one completion of each type. These are all least denominators, and both completions arise from the same d in (2). Ineffective via BV, and numerically vacuous below an astronomical scale (even `X^.04≥3` needs `X≥3²⁵`, and the invocation of Theorem B needs a vastly larger scale).
 
 **Proof.** Use small and prime factors as in the pinned-prime moment method (compare [z79 LOWER_TAIL](../z79/LOWER_TAIL.md) §§9–10). Take
 
@@ -149,7 +158,7 @@ These can be arbitrarily long. Equivalently after (1) use integers `A≡1 mod k`
 
     k | 2u+1,     u | x.                                           (7)
 
-For `x=uv`, (7) pays II at v even and I at u even. The two sides coincide in one projection precisely for u and v both even. In particular (2) is the interior of this test, not the whole test.
+For `x=uv`, (7) pays II at v even and I at u even. The two sides coincide in one projection precisely for u and v both even. In particular Liu I (9.1), our (2), is the interior of this test, not the whole test.
 
 *Proof.* Take a rational basis of one or two of the displayed columns, and write A also for the matrix of their valuation vectors. The failure means that the saturated lattice in their span contains a vector with odd bit sum: otherwise extend its basis to an integral basis of the ambient lattice and set the integer lift to zero on it, respecting all bits. Multiply this vector by `(k−1)/2`. Its product is now −1 mod k by Euler's criterion. Write it as `A z` with rational z and take componentwise fractional parts: this preserves integrality of the output and its residue since each column is positive. We may instead negate z first, since `−1` is self-inverse. The two sums of fractional parts add to at most two, so we can arrange the sum λ in `(0,1]`.
 
@@ -222,13 +231,13 @@ and a second such equation. Write `g=∏r_i`, `x=g h`. Count with weight normali
 
     J^{O(1)} · 2^{ω((h,W))}/(h log X) · ∏_{r_i≠t} 1/r_i,           (9)
 
-again with an extra `Q^{−1+o(1)}` if t is pinned mod k. Here `(h,W)` denotes gcd. To see this take t in the interval of length `X/(4u)` given by p. Of residue classes modulo W the fraction allowed by the restrictions on `4ut−k` is `≪ρ 2^{ω((u,W))}`: at primes of W not dividing u count by the invertible affine map, and elsewhere allow every class. Pinning t mod k changes the density upper bound by at most `O(2^{ω(k)}/k)` as a multiplicative factor, by doing the same count off the primes of k. Also `2^{ω((u,W))}≪_L 2^{ω((h,W))}`. In each progression, of step `≤W k=X^{o(1)}`, sieve t and `4ut−k` simultaneously for primality. The progression length Y is `≥X^{.3/L}` for large X. Outside primes dividing `2ukW` there are two distinct forbidden classes. The ordinary dimension-two upper-bound sieve through `Y^{1/20}` costs
+again with an extra `Q^{−1+o(1)}` if t is pinned mod k. Here `(h,W)` denotes gcd. To see this take t in the interval of length `X/(4u)` given by p. Of residue classes modulo W the fraction allowed by the restrictions on `4ut−k` is `≪ρ 2^{ω((u,W))}`: at primes above 7 of W not dividing u count by the invertible affine map, and elsewhere allow every class (absorbing 840 into the constant). Pinning t mod k changes the density upper bound by at most `O(2^{ω(k)}/k)` as a multiplicative factor, by doing the same count off the primes of k. Also `2^{ω((u,W))}≪_L 2^{ω((h,W))}`. In each progression, of step `≤W k=X^{o(1)}`, sieve t and `4ut−k` simultaneously for primality. The progression length Y is `≥X^{.3/L}` for large X. Outside primes dividing `2ukW` there are two distinct forbidden classes. The ordinary dimension-two upper-bound sieve through `Y^{1/20}` costs
 
     ≪ Y ( (2ukW)/φ(2ukW) )² / log² Y ≪_L Y J² / log² X.
 
 Indeed omit exceptional primes, use Mertens and level `Y^{1/2}` (the interval remainder is `O(2^{ω(d)})` per squarefree d); both required primes exceed the sieving range. This proves (9). The second primality saves the factor `log X` needed to sum over h.
 
-**Summing k.** In either cost rule call a variable large if `>4Q²`, including p or t when present; 2 is a constant. Every variable has total weight at most `J^{O(1)}` after unrestricted summation. A prescribed reduced class modulo k on a large variable costs `J^{O(1)}Q^{−1+o(1)}` except for h, where we use `J^{O(1)}Q^{−1/2}`. For the uneliminated prime letters use Brun–Titchmarsh and partial summation with reciprocal weights. For h use Cauchy with
+**Summing k.** Use the large-coordinate rank split as in Liu I §9.3, now with the preceding weighted prime restrictions. In either cost rule call a variable large if `>4Q²`, including p or t when present; 2 is a constant. Every variable has total weight at most `J^{O(1)}` after unrestricted summation. A prescribed reduced class modulo k on a large variable costs `J^{O(1)}Q^{−1+o(1)}` except for h, where we use `J^{O(1)}Q^{−1/2}`. For the uneliminated prime letters use Brun–Titchmarsh and partial summation with reciprocal weights. For h use Cauchy with
 
     ∑_{h≤X} 4^{ω((h,W))}/h ≪ log X (log T)³,
 
