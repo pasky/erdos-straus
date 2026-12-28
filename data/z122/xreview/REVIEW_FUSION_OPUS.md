@@ -131,3 +131,133 @@ and `uv run --offline --no-project python`, one process at a time, with peak mem
 
 **Triage.** BARRIER-SCOPED, agreed. Make it one FRONTIER §6 clause merged into the existing REM/PIVOT reset line (same root
 cause: no in-alphabet arithmetic second factorization, i.e. B2), plus a WAVES line. STATUS delta: none, agreed.
+
+---
+
+# Supplement S1: §§4–6 at `82d6b2d8e` (still unchanged at `9ece76780`)
+
+**Verdict on §§4–6: ACCEPT-WITH-FIXES.** The generation theorem is correct relative to its stated inputs. The note
+correctly scopes it as NULL for forcing ES. No CLAIMED proof.
+
+**§4: good starts.**
+
+*Pure scales.*
+* `A·D(λ)=[q,λ;1,λQ]` is a row atom of determinant `λr`. Its parameters are `s/λ` (from `q≡−1 (4λ)`) and
+  `λu−(λ−1)/4`.
+* That last parameter is `⌈pλ/q⌉`, because `w'/q=1/4+λ(w/q−1/4)∈(1/4+p^{−ρ},1/4+2p^{−ρ})`.
+* Both defects are `>1` and `≪qp^{−ρ}`. Both launches lie in PIVOT (2), at `(t,v)=(1,1)` and `(λ,1)`, with `λ≤p^η`.
+* The count `p^{.49}/(4λ)·p^{−ρ}/λ≥p^{.48988}` beats two deletions of `O(p^{.489})`.
+
+*Shears.*
+* `M_i=[q,i;N/i,Q]` has lower parameter `iu=⌈pi/q⌉`, and its `v` is least (for `N=4`: `12w<q<16w`). The common defect
+  is `r=4Nw−q≍qp^{−ρ}`.
+* `B=[q,2N;1,2Q+1]` has parameter `2Nu=⌈2Np/q⌉` and determinant `2r+q`.
+* The count is `≍p^{.4899}` against at most four families, each deleting `O(p^{.489})`. The margin is thin but sufficient.
+
+*§4.1 extension to `r=O(q)`.* The logic holds, but **the order of the argument is misstated**:
+* `|m|≤r+p^η=O(A)=o(B)` forces only `f>0`. It cannot force `h>0`: for `B`, `r'≈3q>A`, so `|n|≤O(A)` does not exclude
+  `n=A+a|h|/V`.
+* `h>0` follows only afterwards, from `(bf/T)n=r−fh/(TV)−Am` with `bf/T∼B`. That gives `n=O(A²/B+p^{2η}/B)=o(A)`.
+* The rest goes through. The `p^{.01}` cut makes `r=O(A)` negligible against `A|m|`, so `|n|≍AL/B`, `H=o(A)` and `K=o(B)`.
+  Then (4) is nonzero and (5)–(6) are unchanged.
+
+**§5 replay.** I replayed every displayed identity in exact arithmetic (S3):
+* `X=M_N^{−1}B=[1,−N/r;0,r'/r]`;
+* `X^{−1}X⁻=U(2N/r)` projectively, where `X⁻` flips the slot signs of both factors;
+* `G=M₁^{−1}M₂` as in (5), with `det G=1` and `gcd(r,2pq)=1`.
+
+Bézout on `8α+2rβ=2` uses coefficients `≤r`. The base-`b` digit scheme is correct:
+* every `0<d<b` is a sum of at most four positive integers `≡1 (4)`, each at most `b`;
+* the conjugations `D(λ)^{∓1}U(x)D(λ)^{±1}=U(λ^{±1}x)` hold;
+* the bracket transpose `τ` maps `U(x)↦L(x)` and `D↦D`, and turns conjugation into `D L(x) D^{−1}=L(dx)`.
+
+**§6 lemma (GRH).** The Fourier argument is standard and correct:
+* Each nontrivial `ψ` on the units `≡1 (4)` extends to `ψ̃`. Both `ψ̃` and `ψ̃χ₄` are nonprincipal.
+* The normalized transform is `≪p^{−η/2}log²p`.
+* `|K|≤m≤p^C`, so `k>2C/η` already suffices; the note's `3(C+1)/η` is safe.
+* Then `d≤p^{kη}`, which is polynomial.
+
+**§6 finishing (5).**
+* `d≡A/r (16pq)` is `≡1 (8)`.
+* `x=(rd−A)/(4pV)` is an even integer.
+* `T'=Q+xB₀` is odd.
+* The steps `L(−V/(rd))`, then `D(d²)`, give `U(T'/(rd))`. Multiplying the argument by `rd` and subtracting `T'−1` gives
+  `U(1)`.
+
+I replayed this on 30 explicit `q` with `N=4`, taking any representative `d`; smoothness is irrelevant to the algebra.
+The theorem's reduction `W ↦ U(x)W ↦ L(−V/d)·… ↦ D(d²)·…=U(integer/d)` was replayed on 300 random determinant-one
+brackets. All pass.
+
+**Interpretation (debate).** The theorem says the good starts generate the whole unimodular bracket group, a congruence
+group of level `4p`, in bounded length.
+* This is the right counterweight to §§2–3: no *product-structure* barrier can exist beyond specific geometry. Any
+  obstruction has to concern whether a terminal exists at all (B2).
+* "Bounded length" is over an alphabet of about `p^η` distinct pure-scale pairs, and the constants are around `C/η≈10⁵C`.
+  This should be said explicitly (G3).
+* The note's own "Gain and gap" says it correctly: the generation cannot locate a positive tied target.
+
+**Required fixes for §§4–6.**
+* **G1 (§4.1).** Replace "`|m|≤O(A)=o(B)` still forces f,h positive" with: "`|m|=O(A)` forces `f>0`. Then
+  `n=O(A²/B+p^{2η})=o(A)` forces `h>0`."
+* **G2 (§4.2, optional).** State the exponent margins `p^{.48988}`, `p^{.4899}` vs `O(p^{.489})` per family.
+* **G3 (§6, Theorem).** State that the length is `O_{C,η}(1)` over an alphabet of `≍p^η` starts. Name the §1 operations
+  used: inverses, simultaneous slot sign flips, and the bracket transpose (for `L`).
+
+**Triage.** Accept the note's "NULL for ES forcing". I prefer METHOD-CX: it kills product-closure barriers and reduces
+fusion to B2. Either way it is one clause merged into the FRONTIER §6 REM/PIVOT line. STATUS delta none.
+
+# Supplement S2: final pin `9ece76780` (`133186485` fixes + §7 bridge)
+
+**First-review fixes F1–F5 (`133186485`): all applied correctly.**
+* F1: odd `a`, the counterexample, and the clean bound `|a/(4v)−n|≥1/(4v)`.
+* F2: bottom-slot convention.
+* F3: `δ≡1 (4)`, `|4/δ−1|≥1/5`, `.19`.
+* F4: label split.
+* F5: vacuity and metric scope.
+
+The Review line must now cite S1–S2 (H2).
+
+**§7 checked.**
+* `x=qT−ta` and `y=QV−vb`, from `K=W adj(B)`.
+* `(x−t)/T=q−4ts_W≡−1 (4t)` and `(y−v)/V=Q−4vu_W≡−1 (4v)`. Both are nonzero, so `x≠t`, `y≠v`.
+* The reconstruction `Q=(rT−ct)/x`, `q=(rV−dv)/y` follows from `det B=r`.
+* `x=0` would force `a=q`, and `y=0` would force `b=Q`. This uses primitivity of `(a,2T)`, `(2pV,b)` and the analogous
+  rows of `B`. Both are excluded by §4.
+* "`K` is not an atom" holds because `B=adj(K)W` is exactly PIVOT (1)'s binary form. Goodness excludes it.
+* "Quotient tests imply both ties" is true **given** `B` is a row atom: `t(a+1)/T=q−(x−t)/T≡0 (4t)` gives
+  `4T|a+1`. The note lists that check, so this is fine; making the dependence explicit is optional.
+* Replay: at `p=2521` there are 10 terminals (matching PIVOT §5). I tested them against 2943 random row atoms `B`, and all
+  identities, congruences, reconstructions and `KB=rW` hold.
+
+**H1 (required, §7, "These are necessary"): true only for the *unscaled* identity `W=AC^{−1}B`.**
+* The rest of the note works up to scalar. For `W=cAC^{−1}B` the necessary data are only `K'=W adj(B)=m·P`, where `P` is
+  the primitive part of `A adj(C)` (content `g`) and `r_B=m²r_Ar_C/g²`.
+* Example: `g=1`, `m=1`, `r_B=r_Ar_C`. Then `r_C/r_A` need not be integral and `A adj(C)/r_A` need not be integral, yet
+  such solutions are missed by the stated filter.
+* The reconstruction formulas use only `K=W adj(B)` and `det B=r`, so the fix is cheap. Either say "unscaled" and
+  restrict "exhaustive in this orientation" to it, or branch on `m` with `m² det P=r`.
+
+**H2 (required, §0).**
+* Add §7 to Result/Scope as an elementary *proposed test* with no supply or forcing claim.
+* Label §7 PROVED (elementary identities).
+* Set Review to this file's S1–S2.
+* Apply G1 and G3.
+
+**Final verdict on `9ece76780`: ACCEPT-WITH-FIXES** (G1, H1, H2 required; G2, G3 recommended). This covers `58784ef77`
+(§§1–3, original review), `82d6b2d8e` (§§4–6, S1) and `133186485`/`9ece76780` (fixes and §7, S2). No CLAIMED proof
+and no major flaw. Triage: §§1–3 BARRIER-SCOPED; §§4–6 NULL/METHOD-CX; §7 NULL (test proposal). STATUS delta none.
+
+## S3: replay for the supplements
+`/tmp/fusrev/gen.py` (§§4–6) and `/tmp/fusrev/s7.py` (§7). Both are exact `Fraction` arithmetic, run with
+`ulimit -v 2000000`, `timeout` and `uv run --offline --no-project python`, under 100 MB, in seconds.
+* `gen.py` checks:
+  * the pure-scale atom, ceiling and defect identities for `λ∈{5,…,21}` (16 cases);
+  * the shear, collision and `X^{−1}X⁻` identities on 30 `q` each for `N=1,4`;
+  * the (5) finishing chain to `U(T'/(rd))`;
+  * the theorem reduction on 300 random determinant-one brackets.
+* `s7.py` checks the §7 identities, as above.
+
+**Not checked:**
+* the supply counts beyond exponent arithmetic: the UNWIND §12.2 twist at step `4λ` and the ESCAPE (1) divisor identity;
+* REM §4 activation;
+* that the GRH lemma's error bound includes prime powers (standard).
