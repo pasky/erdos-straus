@@ -158,3 +158,20 @@ Indeed choose primes up to `p^η` coprime to m in that class modulo **4**, with 
 *Proof.* Write the target as `W=[a,T;V,b]`. If `V=0`, use U directly up to overall sign. Otherwise change overall sign so `a≡1 mod 4`. The determinant gives `(a,4pV)=1`. Choose d as in the lemma with `d≡a mod 4p|V|`. Then `U((d−a)/(4pV)) W` has first diagonal d. As before clear the lower slot by `L(−V/d)` and remove the diagonal by `D(d²)` projectively. The remaining U argument is an integer divided by d, available by conjugation. This proves generation. All terminals have polynomial height by PIVOT §3, or directly from `Djk≤p/2` and `g≤j+k` there (their D is not our scale matrix). ∎
 
 **Gain and gap.** The collision in (4) and the recombination in (5) really force exact determinant-one elements at the *same* p. They avoid every one of the tested binary payments, even using auxiliary starts unrelated to one another. For example one can force positive unimodular matrices with **both negative diagonal signs**: choose a negative q from §4, `T=1` and `q<V<2q` with `4pV≡−1 mod q`, and put `b=(4pV+1)/q`. Then `b≡q≡−1 mod 4` and `χ(b)=χ(q)`. But `4V∤q+1` by design. Generation does not force both ties. Precisely, with a chosen q and `4T|q+1` we still need **a divisor V of `(q+1)/4`** in the class `−(4pT)^−1 mod q`; that is B2, not a condition on which determinant-one matrices can be manufactured. Nothing above asserts that one of these targets exists, even eventually.
+
+## 7. A shorter bridge to try (elementary test, no supply claim)
+
+Rather than synthesize a known target, try the **unscaled** collision `W=A C^−1 B` with B good. Given two starts A,C before B, require `r=r_C/r_A` integral and
+
+    K=A adj(C)/r_A=[c,x;y,d] integral.
+
+These are necessary since `r=det B` and `K=W adj(B)`. K cannot be a signed row or column atom up to sign (the binary test on B). Neither x nor y can vanish: e.g. x zero makes the first rows of `W=KB/r` and B proportional, hence equal by positivity and primitivity, contrary to §4. Write `B=[q,t;v,Q]`, `W=[a,T;V,b]`. Then
+
+    x=qT−ta,    y=QV−vb,
+    (x−t)/T ≡ −1 mod 4t,        (y−v)/V ≡ −1 mod 4v.
+
+The quotients are integers by the ties and neither can vanish. Thus for each intended t,v, branch on the positive divisors T,V of the **two cross differences** `|x−t|, |y−v|`, filtering by these quotient classes. This reconstructs the missing third site:
+
+    Q=(rT−ct)/x,       q=(rV−dv)/y.
+
+Check B integral and good of determinant r and `KB/r` integral with positive diagonals; the quotient tests already imply both terminal ties. This is exhaustive in this orientation. The branch data are differences of two prior sites rather than divisors of `4ptv+r`; the issue is to steer both differences so the reconstructed site is legal. The pure affine seam of (4) alone cannot do this (one cross slot vanishes). A next test is to allow a near match at each end, using (2) to discard separated ends, and look specifically for **two nonzero cross slots** before trying to replay a long word. I have no mechanism forcing this last coupled match at every p.
