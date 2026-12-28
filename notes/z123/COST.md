@@ -2,13 +2,17 @@
 
 ## §0
 
-Result: An explicit donor without internal portal gives `m≤2` throughout `p≡9 (16)`; more generally one can force particular windings from divisors at the prescribed p. Every fixed finite rational-function menu of positive paired returns, **even allowing even windings**, fails on a progression of primes, via a continuity test on the full word matrices. R2: a regular continued fraction of an auxiliary divisor of `p−1` gives a return with no internal portal, including cost two throughout `p≡17 (32)` and cost `O(v₂(p−1))` along infinitely many valuations.
+Result: An explicit donor without internal portal gives `m≤2` throughout `p≡9 (16)`; more generally one can force particular windings from divisors at the prescribed p. Every fixed finite rational-function menu of positive paired returns, **even allowing even windings**, fails on a progression of primes, via a continuity test on the full word matrices. R2: a regular continued fraction of an auxiliary divisor of `p−1` gives a return with no internal portal, including cost two throughout `p≡17 (32)` and cost `O(v₂(p−1))` along infinitely many valuations. Together, §1 (`p≡5 (8)`, cost one), §2 (`p≡9 (16)`) and §4 (`p≡17 (32)`) give **`m≤2` for every prime `p≡1 (4)` with `p≢1 (32)`**.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8–10 (word geometry and endpoint identity), [SWITCH](../z121/SWITCH.md) §2 (portal lemma), [LOAN](../z122/LOAN.md) §§1–2 (for §2's loan consequence only); Dirichlet for infinitely many primes in the obstruction. §§4–5 use elementary continuants, the same realization and portal rules, EISEN §5's character identity and quadratic reciprocity. Finite replay EVIDENCE only.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8–10,13 and [MINWIND](../z115/MINWIND.md) §1 (word geometry, endpoint identity and nonempty portal legs), [SWITCH](../z121/SWITCH.md) §§1–2 (projected portal criterion and retiming lemma), [LOAN](../z122/LOAN.md) §§1–2 (for §2's loan consequence only); Dirichlet for infinitely many primes in the obstruction. §§4–5 use elementary continuants, the same realization and portal rules, EISEN §5's character identity and quadratic reciprocity. Finite replay EVIDENCE only.
 
 Scope: Full undeleted directed graph, prime `p≡1 (4)`. `m` is the minimum over nonempty directed O-returns, **not** the odd minimum `r`; symmetric odd and specified-center minima may be larger still. No pointwise bound by three for r, no claim of ES or eventual ES. In particular supplying even donors is not the same as shortening an odd return. The §3 menu has finitely many templates with fixed run counts and exponents in ℚ(t) evaluated at `t=p` only. It does not exclude divisor-dependent choices, multi-parameter or growing menus, or nonpolynomial loops. Priority unchecked.
 
-Review: §§1–3 cross-model [Opus 5.5](../../data/z123/xreview/REVIEW_COST_OPUS.md) at `34d4884b9`, ACCEPT-WITH-FIXES (F1–6 addressed). Line-by-line proof and scope checks, 1732 exact donor identities plus prefix, rational-sign and specialization checks. Upstream results taken as stated; no graph search, computation of minima or external priority search. §§4–5 and replay unreviewed.
+R2 scope: §4 needs a specified `4∣D∣p−1` with odd cofactor and the stated CF parity pattern. In the new range `8∣D` it gives upper bounds for m only, not for r or the symmetric or centered odd minima. Each such donor costs at least `log₂D/(2 log₂3)` (§5), not a lower bound for m. Fixed D confines (10) to `v₂(p−1)=v₂(D)`; at `t=1` its doubled digits `x=y=1` give half-integral exponents. Thus it is consistent with §3, whose excluded progression can have `2D∣M`.
+
+Review: §§1–3 cross-model [Opus 5.5](../../data/z123/xreview/REVIEW_COST_OPUS.md) at `34d4884b9`, ACCEPT-WITH-FIXES (F1–6 addressed). Line-by-line proof and scope checks, 1732 exact donor identities plus prefix, rational-sign and specialization checks. Upstream results taken as stated; no graph search, computation of minima or external priority search.
+
+R2 review: §0 edits, §§4–5 and `scripts/z123_cost.py`, cross-model [Opus 5.5](../../data/z123/xreview/REVIEW_COST_OPUSC.md) at `567667d7f` (diff from `f9b20bf5c`; report `d6c208af8`), ACCEPT-WITH-FIXES (C1–5 addressed). Proof checks and independent symbolic paired identity and `t=0` portal certificate for all 1844 admissible `(D,U)` with `4∣D≤1024`, plus lane script replay. §§1–3 and upstream inputs checked at interfaces only; no graph search, computation of minima or external priority search.
 
 Triage: BARRIER-SCOPED (plus a partial donor supply)
 
@@ -103,7 +107,7 @@ No hypothesis on the factorization of `p+1` or the odd part v enters.
     T=D−2U,   X=U⁻¹ mod D in (0,D),
     L=rev J(D/U),            M=rev J(T/(T−U)).
 
-We have `3U<D`, and U is odd. The lists L,M have all digits even; they have odd lengths and
+We have `3U<D` since `a₀≥3` with a positive tail or `D/U=D≥4`, and U is odd since `(D,U)=1` and `4∣D`. The lists L,M have all digits even; they have odd lengths and
 
     |L|+|M|=Σ a_i−2.                                                  (9)
 
@@ -118,11 +122,11 @@ Use the doubled lists
     F=(x, M, z),                G=(L, y, 2),
     x=1+Xv,          y=1+(T/2)v,          z=2+(D/2)v.                  (10)
 
-These digits are positive and even. For K of an odd list of even digits, deleting either end yields a value `≡(−1)^((length−1)/2) mod 4` by recurrence. On deleting the last digit of L and M one gets U and `T−U≡U mod 4`, respectively, so their two signs agree. Hence the signs in the full matrix continuant formulas agree; suppress the common sign. K of L is D; deleting its first digit gives X, by the identity `K(delete first)·K(delete last)−K(full)·K(delete both)=1`. Similarly on M the first-deleted value is
+These digits are positive and even. For K of an odd list of even digits, deleting either end yields a value `≡(−1)^((length−1)/2) mod 4` by recurrence. On deleting the last digit of L and M one gets U and `T−U≡U mod 4`, respectively, so their two signs agree. Thus `|L|≡|M| mod 4`, giving `4∣Σ a_i` by (9) and oddness of the lengths. The signs in the full matrix continuant formulas agree; suppress the common sign. K of L is D; deleting its first digit gives X, by the identity `K(delete first)·K(delete last)−K(full)·K(delete both)=1`. Similarly on M the first-deleted value is
 
     B=((D−X)T−2)/D.
 
-Indeed this is integral since `XT≡−2 mod D`, lies in `(0,T)` since `T>2` (when `D=4,U=1,T=2` check directly), and `B(T−U)≡1 mod T`: writing `XU=1+cD` gives `B=T−X+2c`. The latter congruence follows by multiplying by `−U` modulo T. For `D=4` the direct value is 1.
+Indeed this is integral since `XT≡−2 mod D`. It lies in `(0,T)` since `D−X≥1` and `T>2` (in the remaining case `D=4,U=1,T=2`, the formula gives `B=1`). Writing `XU=1+cD` gives `B=T−X+2c`; multiplying by `−U` modulo T gives `B(T−U)≡1 mod T`.
 
 The first-deleted and last-deleted values for a full odd tape are its top-left and bottom-right entries, up to the suppressed sign. Thus on G its lower left and two diagonals are
 
@@ -136,7 +140,7 @@ On F the upper right is T and the diagonals are `zT−(T−U)=(pT+D)/2`, `xT−B
 
 Every `K_i(0)` for `i<n` is positive: the §3 proof works for `t>0`, and at zero gives a positive semidefinite full matrix, whose proper leading minors stay positive by propagation from the opposite end. Since all interior digits are ≥2, the sequence up through `K_{n−1}(0)` is convex, hence bounded by 1. At a partial run in positions `2≤i≤n−1`, the corresponding continuant at zero is between `−K_{i−2}(0)` and `K_i(0)` by linearity in that digit. It **cannot vanish**: the coefficient of x in this prefix is the continuant of a nonempty prefix of M, possibly with its last digit shortened to a positive even digit. Thus it is in `[1,T]` by monotonicity and growth; `T<D` while `x(0)` has reduced denominator D. Its value at p is an integer congruent modulo p to the value at zero (denominator D prime to p). The latter has nonzero numerator of magnitude at most D, so the former cannot be a multiple of p.
 
-On F the just changed entry of the bottom row equals this prefix continuant up to sign. During the first A-run that entry advances by two from zero to `x<p` (indeed `X<D`); in the last A-run it lands on a multiple of p, with nonzero step mod p by unimodularity and run length `<p`. Thus both bottom entries are nonzero mod p at every proper nonempty letter prefix. By SWITCH §2 neither projected portal is visited there. An actual internal visit could not have empty f prefix or suffix, by the forced nonempty tapes on O-returns and on portal legs ([MINWIND](../z115/MINWIND.md) §1).
+On F the just changed entry of the bottom row equals this prefix continuant up to sign. During the first A-run that entry advances by two from zero to `x<p` (indeed `X<D`); in the last A-run it lands on a multiple of p, with nonzero step mod p by unimodularity and run length `<p`. Thus both bottom entries are nonzero mod p at every proper nonempty letter prefix. By SWITCH §1 the prefix chart's bottom row `[c:d]` would require `c≡0 mod p` at projected O or `d≡0 mod p` at projected E. Neither can occur, independently of retiming. An actual internal visit could not have empty f prefix or suffix, by the forced nonempty tapes on O-returns and on portal legs (EISEN §§8,13; MINWIND §1).
 
 **Parity.** The bottom-right entry of F is `±(pTX+2)/D`. Its character mod p is `(2D/p)` by `p≡1 (4)`. Since D divides `p−1`, every odd prime divisor of D has positive character by reciprocity. Now use the supplement at two and EISEN (5). ∎
 
@@ -150,7 +154,9 @@ Take `D=2^k`, `k=v₂(p−1)`. For any ordinary list W from §4 of length ≥2, 
 | `3,8,5` | 7 | 4 | `4·2^j` |
 | `3,2,14,5` | 9 | 6 | `6·2^j` |
 
-For all even `k≥4` one also has the list `2^(k/2)−1, 2^(k/2)+1`, cost `2^(k/2−1)`. There is no uniform logarithmic assertion here: the elementary fold only doubles k, and the one-digit fallback costs `2^(k−2)`. A bounded cost on the unrestricted graph does not require the lists in §4.
+For all even `k≥4` one also has the list `2^(k/2)−1, 2^(k/2)+1`, cost `2^(k/2−1)`. The `O(k)` bound is only along the listed doubling sequences, not for every k: the elementary fold only doubles k, and the one-digit fallback costs `2^(k−2)`.
+
+In fact the linear order along those sequences is optimal **within §4**. The ordinary continuant recurrence gives `D≤∏(a_i+1)`. For `a≥2`, `log₂(a+1)/a` decreases, so `log₂D≤(log₂3/2)Σ a_i`. By (7), every §4 donor therefore has `ν≥log₂D/(2 log₂3)≥k/(2 log₂3)`. A uniform bound on m along unbounded k, if true, requires other returns.
 
 **Replay (EVIDENCE).** `scripts/z123_cost.py` tests the matrices of (4) for `L=2,4,6,8`, `1≤d≤6`, the derived tapes (10) with `4|D≤128` for all admissible U, and in the latter case the proper f prefix rows mod p, at primes `p≡1 (4)` below 4000. Single engine, 1732 and 1230 pairs respectively; also seven folds at each displayed seed. These are arithmetic tests, not a graph or minimum search.
 
