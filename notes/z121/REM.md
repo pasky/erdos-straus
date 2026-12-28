@@ -228,3 +228,38 @@ All are positive integers: `Q≡−1 mod 16t`, `δ≡1 mod 16t`. In fact `m I=p 
 **Arithmetic check (EVIDENCE, one engine; not the asymptotic sampling parameters).** At `p=6780139385444881`, take `M=4, t=2, v=7, c=1225, D=97`. Then `q=831775, u=16302820800, w=30238, r=14889`, with `p−200v²q²=12809319881`. The preceding literal step is `135841→14889` by (4). Both q and `m=Q D=44278461292703` raise to `−1 mod p` at exponent `(p−1)/2`. Formula (14) gives `I=1225, T=8, W=2127, B=5204332545`, and `R=157`; neither the literal excess 14429 nor its complement 460. Primality can be checked by the order of 29: `p−1=2⁴·3·5·7·13·191·131641·12347` (trial division); `29^{p−1}=1 mod p`, and for each prime factor ℓ displayed, `gcd(29^{(p−1)/ℓ}−1,p)=1`.
 
 **Why not repeat it?** The new first pair really is active, but the new residual product has `z/U=W/T` with W odd and T dyadic ≥4. Hence (3) is already at its floor (`(R−1)/4<W`), and even after **any** re-split of these new (m,z) at R one has the same nonintegral `W/T`. Thus `T∤W`, equivalently `T∤I`: (13)'s first condition fails. At R=1 we are done, equivalently `W|(m+1)/4` in (14). At R>1 this is not an all-path trap; the exceptional rows of (12), different factors or unrelated diagonals can still matter. No iteration to an endpoint or Type I rescue at arbitrary p is established.
+
+## 7. Alternating the rows: a persistent obstruction
+
+**Invariant (PROVED, elementary).** Write `r/b=A/B` in lowest terms, `b=4vt`, so A is odd and `4|B`. In **any** of the resets (12), the new B-exponent product is `T B_new=z*` in the notation of (1). Thus row 3 preserves `r/b` exactly. Either of the other rows requires
+
+    M₀ | Bp+A,        M₀≡−h mod 4B       for some h|A.                (15)
+
+Indeed in row 1 one has `z/U=A/B`, so `B|U` and `m | Bp+A` by (1). In row 2 set `h=gcd(A,R), K=R/h`. Then `z/V=(A/h)/(B K)` in lowest terms. Thus `B K|V`, `m=K M₀` with `M₀≡−h mod 4B`. Also `m | K(Bp+A)` by multiplying `m|4z+p` by `B K`. This proves (15), with **no size hypothesis to apply this necessary condition to the rows themselves**. Splitting differently, or exchanging tapes, cannot change the reduced ratio.
+
+**Trap theorem (PROVED rel. Dirichlet/Linnik, PNT, Siegel–Walfisz, Mertens, lower linear sieve and §1 activation).** Infinitely many ★-soluble primes `p≡1 (840)` have signed chains (4) of length `≫log log p` ending at defect 5 with excess 1, both diagonal signs negative, and the following properties **from this bottom**:
+
+* No succession of the three row formulas (12) subject to (1), in any order, even allowing arbitrarily high intermediate defects, reaches 1. This part needs no `m|qQ` restriction and allows interleaving arbitrary moves preserving `r/b`, e.g. `(q,v,u)→(d q,d v,u/d)` with t fixed, whenever integral and legal.
+* Even use the whole arithmetic reset (1) at **any divisor of the current `qQ`**, recomputing that product after each step. No nonincreasing path reaches 1, without any sign or activation restrictions. One may even allow defects up to `H∼log log p` if at each output either at least one of its two diagonals has negative character or `2W<m`. This includes signed §4 resets without a cutoff on m.
+
+The obstruction does not cover arbitrary resets to unrelated diagonals. It does not say all upper sites in the chain, or the specific §6 starts, are trapped.
+
+*Proof.* Take large X, `H=⌊log log X⌋`, M the largest power of four at most `log X` and `L∈(H,2H]` a prime 3 mod 4. Set `t=2` and take `v≍(log X)^5`, `v≡−(M−1)/3 mod M, v≡1 mod 5`, divisible by L and every odd prime through H except 5. This CRT modulus is `(log X)^{2+o(1)}`. Put `b=8v` and take a prime q satisfying
+
+    q≡−1 mod 8M,     q≡−5 mod 4v⁴,     q≡−4v mod 5.
+
+These are compatible reduced classes; `4v⁴−5≤q≤(log X)^C` by Linnik, increasing C if needed. Put `w=(q+5)/(4v), s=(q+1)/8`. Consider primes `p∈(X,2X]` with
+
+    p≡1 mod lcm(1,…,H),    p≡−1 mod L,    bp≡−5 mod q,
+
+using one fixed lift modulo `q²` with `q²∤bp+5`. This is a reduced class of modulus `F=L q² lcm(1,…,H)`, polylogarithmic in X. It gives ★ as at the end of §3. Also `u=(2p+w)/q` is integral and odd. The hypotheses of (4) hold, with `r=5, w≡−1 mod 5` and both signs negative by (2) and `qQ≡5 mod p`. Here `A=5, B=b`.
+
+We can require **all** prime factors of `Q=(bp+5)/q` to exceed `Y=(log X)^{C+10}`. Indeed primes dividing `5bF` are already absent. At each other prime ℓ through Y one forbids one unit class of p. Siegel–Walfisz on all squarefree products up to `Y⁴` gives densities `1/φ(d)` on these products with total remainder smaller than `X/(F log² X)` by taking the arbitrary log saving sufficiently large. The dimension-one lower linear sieve at level `Y⁴` gives `≫X/(φ(F) log X log Y)` primes: Mertens gives the dimension bound and product `≫1/log Y` even on including every odd prime in the product.
+
+We now exclude (15), i.e. divisors of `qQ` congruent to `−1` or `−5 mod 4b`. Neither q nor Q works: q is `−1 mod 8` and `−5 mod 4v`; Q is `−1 mod 4v` but `8v∤Q+1` by odd u. Nor do 1 or `qQ≡1 mod 4` work. Thus some `Y<d≤√Q` dividing Q must lie in one of at most eight fixed unit classes modulo `4b` (take out the possible q, then take the complement inside Q if necessary; Q is fixed and invertible modulo `4b` since `p≡1 mod 4`). Each such d is prime to `bF`, so it costs at most `X/(Fd)+1` integers in the progression. Their total is
+
+    ≪ (X/F)(1/Y + log X/b) + √(bX),
+
+negligible against the sieve lower bound. This proves absence of (15). Hence arbitrary row paths can never change `A/B`, and so cannot pay since `A>1`.
+
+Finally as long as that ratio is unchanged the current defect, coefficient and product are `5λ,bλ,λ qQ` with λ integral. For an attempted step within the H budget, if the chosen m contains any prime of `qQ` then it exceeds `5λ·bλ·(5λ+bλH)` by the lower bounds on q and Y. Thus (12) is exhaustive and the ratio stays fixed. Otherwise `m|λ`, impossible for a nonincreasing path (`λ=1`). Here `m≤H` gives `p≡1 mod m`, so `W≡−T mod m` with `T≤(m+1)/4`; this contradicts `2W<m`. Both new signs are positive as well, since m and R are at most H and their Jacobi signs at p are positive by reciprocity, while the new diagonal product is R modulo p. This proves both assertions by induction. ∎
