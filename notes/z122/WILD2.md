@@ -2,25 +2,31 @@
 
 ## §0
 
-Result R2: At every sufficiently large hard prime one can force $\gg\log_2 p/\log_3 p$ paired drops of both **reduced** costs on canonical opposite owners. In §11 each cost falls by a factor $>\exp((\log p)^{1/10})$ at **every** paired step. Neither cost reaches 1 in the constructed chains.
+Result R2: At each sufficiently large hard prime the §11 construction makes both **reduced** costs fall by a factor $>\exp((\log p)^{1/10})$ at each of $\gg\log_2 p/\log_3 p$ paired steps **by planting the cancelling gcds**. Across the whole chain the raw charges $A,B$ vary relatively by only $O(1/T)$ and $O(p^{-1/3+o(1)})$ respectively (template product $T$ of §8). Neither cost reaches 1 at the checked states.
 
-Label R2: PROVED relative to quadratic reciprocity, Linnik, fixed-AP PNT, Burgess and Bourgain–Garaev Theorem 8; subpower terminal first cost and prescribed final gcd sign also relative to Dirichlet GRH (external Lean status as reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed). Natural logarithms, subscript counts iterates.
+Label R2: PROVED relative to quadratic reciprocity, Linnik, fixed-AP PNT, Burgess and Bourgain–Garaev Theorem 8. The subpower variant and independent choice of all $2(J+1)$ marker signs in §11 use Dirichlet GRH (external Lean status as reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed). Both variants end far above the single-owner comparator $R_A<3Q$ of §§6,8: $\ll p^{.152}$ unconditionally by Burgess, $O(\log^2p)$ under Dirichlet GRH by Lamzouri–Li–Soundararajan. Natural logarithms, subscript counts iterates.
 
-Scope R2: §§7–11, a designed chain at the actual prime, **not** from an arbitrary start or a minimum. §11 prescribes a fresh exact prime gcd on both sides at every checked state, with signs independently selectable under the same Dirichlet GRH input. The paired formulas and cancellation are elementary; no ES or eventual ES claim. Review R2: none. Triage: scoped positive method, WAVES only. STATUS delta: none.
+Scope R2: §§7–11, a designed chain at the actual prime, **not** from an arbitrary start or a minimum. No improved terminal bound, ES or eventual ES claim.
+
+Review R2: cross-model Opus 5.5 [REVIEW_WILD2_OPUSC](../../data/z122/xreview/REVIEW_WILD2_OPUSC.md) `3ec50bf3d`, ACCEPT-WITH-FIXES on `413afc695` (§§7–10) and `95a0f4913` (§11 and §0). Hand checks of the canonical pair, templates, gcds, signs and analytic interfaces, finite arithmetic and one-step toy replays; not the full §10 sieve or proofs of external inputs. F1–F5 addressed below, including the §7 gcd correction. Separate analytic audit pending.
+
+Triage R2: NULL (WAVES only).
+
+STATUS delta R2: none.
 
 R2 screens: **F1** neither negative owner exists for the unit Jacobi symbol at an odd square. **F2** the paired formulas use 4, not a forced even extra factor; cost reduction does not give a numerator-eight payment. **F3** the arithmetic supply uses a prime field and nontrivial quadratic character, not composite inputs such as 4545. **F4** neither face is required to hit, let alone a restricted line such as (★) or the single-field family. No small-prime inference.
 
 Result R1: At one and the same prime, simple cycles of every length from 3 to $\lfloor h^{1/120}\rfloor$ with **every** relative quadratic sign pattern and independently prescribed odd vertex classes modulo 4 (last vertex 3) can share a prime product level $h$ while all three faces of $h$ and of **every eligible vertex of every selected cycle** miss. Length-two cycles in §1 always pay.
 
-Label: PROVED relative to quadratic reciprocity, the elementary Jacobi-sum and finite-field polynomial zero bounds, the divisor bound, Dirichlet, the fixed-progression PNT and Mertens, Bombieri–Vinogradov, Brun–Titchmarsh, the fixed-dimensional fundamental lemma and upper-bound sieve, and standard quadratic ideal factorization and unit theory. §6 elementary (including Jacobi reciprocity and the elementary least-nonresidue bound).
+Label R1: PROVED relative to quadratic reciprocity, the elementary Jacobi-sum and finite-field polynomial zero bounds, the divisor bound, Dirichlet, the fixed-progression PNT and Mertens, Bombieri–Vinogradov, Brun–Titchmarsh, the fixed-dimensional fundamental lemma and upper-bound sieve, and standard quadratic ideal factorization and unit theory. §6 elementary (including Jacobi reciprocity and the elementary least-nonresidue bound).
 
-Scope: Arbitrarily large $h$, then infinitely many soluble primes $p\equiv1$ modulo any preassigned integer. As $p$ grows, $h$, $L=\lfloor h^{1/120}\rfloor$ and the list of $\sum_{n=3}^L 4^{n-1}$ prescribed rooted patterns (exponential in $L$, nonvacuous only for $h\ge3^{120}$) are **fixed**. The first $n-2$ labels are bounded, $m_{n-1}$ is a fixed letter times a prime $P^{.001}<r\le P^{.002}$ with $P<p\le2P$, and $m_n\asymp p/r$ is a fixed factor times a rough tail. The vertices have sizes $x_1\asymp r$, $x_2,\ldots,x_{n-1}\asymp p$, $x_n\asymp p/r$. This does not address $h\ge p^c$ for fixed $c>0$, cycles with much smaller labels (e.g. all $\le p^{.99}$), a prescribed vertex, extremal cycles, or all cycles at $p$. §6 separately gives an elementary cost reduction at a prescribed $p$, not a proof of ES.
+Scope R1: Arbitrarily large $h$, then infinitely many soluble primes $p\equiv1$ modulo any preassigned integer. As $p$ grows, $h$, $L=\lfloor h^{1/120}\rfloor$ and the list of $\sum_{n=3}^L 4^{n-1}$ prescribed rooted patterns (exponential in $L$, nonvacuous only for $h\ge3^{120}$) are **fixed**. The first $n-2$ labels are bounded, $m_{n-1}$ is a fixed letter times a prime $P^{.001}<r\le P^{.002}$ with $P<p\le2P$, and $m_n\asymp p/r$ is a fixed factor times a rough tail. The vertices have sizes $x_1\asymp r$, $x_2,\ldots,x_{n-1}\asymp p$, $x_n\asymp p/r$. This does not address $h\ge p^c$ for fixed $c>0$, cycles with much smaller labels (e.g. all $\le p^{.99}$), a prescribed vertex, extremal cycles, or all cycles at $p$. §6 separately gives an elementary cost reduction at a prescribed $p$, not a proof of ES.
 
-Review: cross-model Opus 5.5 [REVIEW_WILD2_OPUS](../../data/z122/xreview/REVIEW_WILD2_OPUS.md) `c00ead704`, ACCEPT-WITH-FIXES on `96ca4c1c9` plus supplement on R1 pin `f8413fbea` (marked edges and §6). Scope, input and wording fixes incorporated; see §6 on the direction of comparison and the $H=k$ case. Construction asymptotic; finite algebra checks only. The reviewer reports the §6 restricted minimum paid at all 383 primes $p\equiv1\pmod{24}$ in $(100,30000)$ (EVIDENCE, not a test of the unpaid-minimum branches).
+Review R1: cross-model Opus 5.5 [REVIEW_WILD2_OPUS](../../data/z122/xreview/REVIEW_WILD2_OPUS.md) `c00ead704`, ACCEPT-WITH-FIXES on `96ca4c1c9` plus supplement on R1 pin `f8413fbea` (marked edges and §6). Scope, input and wording fixes incorporated; see §6 on the direction of comparison and the $H=k$ case. Construction asymptotic; finite algebra checks only. The reviewer reports the §6 restricted minimum paid at all 383 primes $p\equiv1\pmod{24}$ in $(100,30000)$ (EVIDENCE, not a test of the unpaid-minimum branches).
 
-Triage: BARRIER-SCOPED (§§1–4); §6 elementary method + Assessment, no forcing.
+Triage R1: BARRIER-SCOPED (§§1–4); §6 elementary method + Assessment, no forcing.
 
-STATUS delta: none
+STATUS delta R1: none
 
 |Screen|Check|
 |---|---|
@@ -144,19 +150,23 @@ In particular an unpaid restricted minimum of 4 requires $y,D$ odd, $v_2(a)=2$ o
 
 ## 7. Round two: changing the opposite owner
 
-Use the two denominators of [ORDER §6](ORDER.md) and the involution of [MINIMUM §7](MINIMUM.md), starting respectively from `665ea4f18` and the provisional R2 text; here are independent checks of everything used. Fix a hard prime $p$, and write $\chi=(\cdot/p)$. Take $0<u<p$, $\chi(u)=-1$, and its opposite owner $v=[1/(4u)]_p$, so $\chi(v)=-1$. Write
+Use the two denominators of [ORDER §6](ORDER.md) and the involution of [MINIMUM §7](MINIMUM.md), starting respectively from `665ea4f18` and the provisional R2 text; here are independent checks of everything used. Fix a hard prime $p$ (here $p\equiv1\pmod{24}$ suffices), and write $\chi=(\cdot/p)$. Take $0<u<p$, $\chi(u)=-1$, and its opposite owner $v=[1/(4u)]_p$, so $\chi(v)=-1$. Write
 $$4uv=pk+1,\quad s=\lceil p/(4u)\rceil,\quad t=\lceil p/(4v)\rceil,\quad E=4us-p,\quad W=4vt-p,$$
 $$A=ks-v,\quad B=kt-u,\quad L=(4AB-1)/k,\quad P_L=(p-L)/4.$$
 We have $k<4u,4v$, $k,E,W\equiv3\pmod4$, and $Ek=4uA+1$, $Wk=4vB+1$, so $0<A,B<k$. The charges $A,B$ are $F$ of ORDER at the two owners. Direct expansion gives the coupled identities
 $$L=p+4kst-4us-4vt\equiv1\pmod4,\qquad E=4At-L,\quad W=4Bs-L,$$
 $$E W=p L+4st,\qquad P_L=us-At=vt-Bs.\tag{6}$$
-In particular $L>0$. At $L=1$ the first product is the old even four-letter identity $p=(4tA-1)(4Bs-1)-4ts$; compare [z115 MINWIND §2](../z115/MINWIND.md). We do not assume any supply at $L=1$ or use winding.
+In particular $L>0$ since $L=(4AB-1)/k$. At $L=1$ the first product is the old even four-letter identity $p=(4tA-1)(4Bs-1)-4ts$; compare [z115 MINWIND §2](../z115/MINWIND.md). We do not assume any supply at $L=1$ or use winding.
 
 **Actual prices.** Apply §6 in both directions. The positive rational remainder after $1/(us)+1/(puv)$ is $A/(usv)$, and after $1/(vt)+1/(puv)$ it is $B/(vtu)$. Their reduced numerators are
 $$R_A=\frac A{(A,us^2)}=\frac A{(A,sP_L)},\qquad R_B=\frac B{(B,vt^2)}=\frac B{(B,tP_L)}.\tag{7}$$
 Either 1 pays. The underlying gcd identities follow from $v\equiv ks\pmod A$, $(k,A)=1$ and (6), and their reversals. These identities also work when $E$ or $W$ exceeds $p$; below both are $<p$.
 
-There are cross exits too: $Lt\mid sB^2$ or $Ls\mid tA^2$ suffices. Indeed $Lu=4ABt-t-LB=BE-t$, so $Lu+t\equiv0\pmod E$. With $g=(Lu,t)=(B,t)$, the product $(Lu/g)(t/g)$ divides $us$ if $Lt\mid s g^2$, equivalent to $Lt\mid sB^2$ since $(L,B)=1$. This gives the direct ratio of (1). Reverse for the other exit. At $L=1$ these are $t\mid B P_1$ or $s\mid A P_1$ by (6).
+**Cross exits (corrected proof).** Either $Lt\mid sB^2$ or $Ls\mid tA^2$ is sufficient, not claimed necessary. For the first take $g=(B,t)$. We have $Lu=4ABt-t-LB=BE-t$, so $g\mid Lu$ and
+$$a=Lu/g,\qquad b=t/g,\qquad a+b=(B/g)E.$$
+We need not have $g=(Lu,t)$: at $p=1009,u=170$ the latter is 6 while $(B,t)=2$. Dividing by the larger gcd need not preserve the multiple of $E$.
+
+Now $ab\mid us$ iff $Lt\mid sg^2$, equivalent to $Lt\mid sB^2$. Indeed $(L,B)=1$ by $4AB=1+kL$, so primes dividing $L$ do not see either $g$ or $B$; at every other prime, truncating $v_q(B)$ at $v_q(t)$ cannot change whether $v_q(s)+2v_q(B)\ge v_q(t)$. Thus $E\mid a+b$ and $ab\mid us=(p+E)/4$. In particular $E\le a+b\le ab+1\le (p+E)/4+1$ forces $E<p$, so $(E,us)=1$ and this is a direct-face hit in (1), even though the initial owner domain can have $E\ge p$. Explicitly put $c=(a+b)/E$; the denominators are $us,pcus/a,pcus/b$, since the last two reciprocals sum to $E/(pus)=4/p-1/(us)$. Reverse $(u,s,E,A)$ and $(v,t,W,B)$ for the second criterion. At $L=1$ the two tests are $t\mid B P_1$ or $s\mid A P_1$ by (6), since $P_1=us-At\equiv-Bs\pmod t$ and symmetrically.
 
 **Swing.** Suppose $c>1$ divides $(s,L)$, $c\equiv1\pmod{4t}$ and $\chi(c)=1$. Move to
 $$u'=cu,\quad v'=v-W(c-1)/(4ct),\quad s'=s/c,\quad t'=t.$$
@@ -166,9 +176,11 @@ The inverse level changes: $k'=k+u(c-1)/t$. The other swing interchanges $(s,u,A
 
 ## 8. A chain reducing the true prices at every prescribed prime
 
-Put $l=\log p$, $b=\log l$, $j=\log b$, $J=\lfloor b/(100j)\rfloor$. For all sufficiently large $p$ as above there is a chain of $J$ **paired steps**, each comprising one A swing and one B swing (in either order), with $E,W<p$ throughout. From one checked state to the next **both** $R_A,R_B$ decrease strictly. On the last paired step $R_A$ decreases by a factor $>m$, for a prime $m\in(\exp(l^{.1}),2\exp(l^{.1}))$. More precisely at the $J+1$ checked states all the gcds in (7) are 1 except the very last A gcd, which is exactly $m$. At the end $R_A\ll p^{2/3}/m$. Relative to Dirichlet GRH one can instead impose
+**First version; §11 replaces the single-marker scheme on a different chain.** Put $l=\log p$, $b=\log l$, $j=\log b$, $J=\lfloor b/(100j)\rfloor$. For all sufficiently large $p$ as above there is a chain of $J$ **paired steps**, each comprising one A swing and one B swing (in either order), with $E,W<p$ throughout. From one checked state to the next **both** $R_A,R_B$ decrease strictly. On the last paired step $R_A$ decreases by a factor $>m$, for a prime $m\in(\exp(l^{.1}),2\exp(l^{.1}))$. More precisely at the $J+1$ checked states all the gcds in (7) are 1 except the very last A gcd, which is exactly $m$. At the end $R_A\ll p^{2/3}/m$. Relative to Dirichlet GRH one can instead impose
 $$R_A\le \exp(O(l^{3/4} b^{1/4}))/m$$
 and prescribe either sign $\chi(m)$ in the final cancellation. This is not a bound for the other price on that scale. The terminal owner and its charge are not supplied in advance. No monotonicity of reduced costs is claimed inside a paired step.
+
+**Single-owner comparator, not a chain.** In §6 let $d=Q$ for $Q\equiv3\pmod4$ and $d=3Q$ otherwise, with $Q$ the least positive quadratic nonresidue modulo this prime $p$. Then $u=(p+d)/4<p$ has $\chi(u)=-1$ since $\chi(3)=1$, $s=1$, $E=d$ and $R_A\le A=(Ek-1)/(4u)<E\le3Q$. For odd prime modulus $p$, [Burgess (1957), Thm 2](../../data/z63/precedent/sources/burgess_least_qnr.txt) gives $Q\ll_\alpha p^\alpha$ for every fixed $\alpha>1/(4\sqrt e)$, in particular $.152$. Assuming GRH for Dirichlet L-functions, [Lamzouri–Li–Soundararajan, Cor. 1.1](../../data/z63/precedent/sources/lls_grh_least_qnr_and_least_prime_ap.txt) gives $Q<(\log p)^2$ for primes $p\ge5$. Thus even this one owner beats the terminal costs of both variants in their respective regimes (§11); the subpower clause is not a record.
 
 The construction first builds a family of candidate chains from the small end. We need many choices of **one** coordinate at every checked state, already at the small end. Then a prime-by-prime sieve on the actual owner products forces the gcd assertions; in particular this is not a count of unreduced drops. All searches and all estimates are at the given $p$.
 
@@ -211,11 +223,15 @@ Indeed the parenthesis is $\le 3\exp(-l/(4h-2))$ for large p, and at growing $h$
 
 At any one checked state, $q\mid(A,u)$ for $Y<q\le Z$ outside $W_0$ requires $tX\equiv-p$ and $s\lambda\equiv-X\pmod q$. These pin both $X$ and $Z_0$ modulo $q$. Likewise for $q\mid(B,v)$. A fixed $X\bmod q$ allows $O(q)$ pairs of factor classes (also at zero). Each such pair costs
 $$ O\left((D_0/q)^2/(q N W_0)+n^2\log p\exp(-l^{.24})\right)$$
-for the refined $Z_0$ target. Summing over primes and the two events costs a proportion $O(1/Y)+o(l^{-1})$, since $N,W_0=\exp(o(l^{.2}))$. This is uniform in the chosen state, so we may average over templates **before** summing over the $J+1$ stages. Together with §9's bound (uniform in the factor pair), the bad proportion is $o(1)$ in the product experiment. Hence all claims in §8 hold, with $R_A=A/m\ll n^2/m$ at the last state. This is a fixed-$p$ argument; no averaging in the prime being served.
+for the refined $Z_0$ target. Summing over primes and the two events costs a proportion $O(1/Y)+o(l^{-1})$, since $N,W_0=\exp(o(l^{.2}))$. This bound is uniform in the template; summing over the $J+1$ states costs $o(1)$. Together with §9's bound (uniform in the factor pair), the bad proportion is $o(1)$ in the product experiment. Hence all claims in §8 hold, with $R_A=A/m\ll n^2/m$ at the last state. This is a fixed-$p$ argument; no averaging in the prime being served.
 
 ## 11. Simultaneous exact gcds on both faces at every checked state
 
-**Strengthening of the chain (same inputs as §8).** Write $H_i=\exp((2(J-i)+1)l^{.1})$, $0\le i\le J$. We may arrange that the two gcds in (7) at state $i$ are exactly primes
+**What changes along the chain.** In both versions the large factors of decrease come from the planted marker gcds, not from comparable changes in the raw charges. In fact (9) gives, over the whole chain including intermediate states,
+$$\frac{\max A-\min A}{\min A}\le S\lambda/X<1/(4T),\qquad \frac{\max B-\min B}{\min B}\le T\lambda/Z_0<TX/p\le p^{-1/3+o(1)}.$$
+Here $\lambda<X/(4N)$, $N=ST$, $T=p^{o(1)}$ grows with $p$, and $X\le n^2\le p^{2/3}$. Thus the strict raw drops are small even in aggregate. The exact gcds change which parts of these nearly unchanged numerators cancel.
+
+**Strengthening of the marker scheme (same inputs as §8).** Write $H_i=\exp((2(J-i)+1)l^{.1})$, $0\le i\le J$. We may arrange that the two gcds in (7) at state $i$ are exactly primes
 $$a_i\in(H_i,2H_i),\qquad b_i\in(2H_i,4H_i)$$
 respectively. These replace the single marker in §§8–10. All $2(J+1)$ signs $\chi(a_i),\chi(b_i)$ are independently prescribable in the GRH version: at each sufficiently large prescribed $p$, for **each** requested sign pattern there is such a chain, not one chain for all patterns. Traversing the states from $J$ down to 0, each cost falls by a factor $>\exp(l^{.1})$ in each paired step. Indeed both raw numerators decrease strictly, and $a_{i-1}/a_i,b_{i-1}/b_i>\tfrac12\exp(2l^{.1})$. As before the two individual swings within a step need not be monotone on reduced costs.
 
@@ -235,4 +251,4 @@ The first residue vanishes exactly for $j'=i$, since $4^J<H_J$. Also $a_i\parall
 $$\log N\ll (C b)^{J+1}\big((J+1)^2 l^{.1}+Y\log Y\big)\le l^{.14},\qquad W_0=8N M^2\prod_{2<q\le Y,\ q\ \mathrm{prime}}q=\exp(o(l^{.2})).$$
 Here $b=\log l$, $j=\log b$, so $(J+1)\log(Cb)\le(.01+o(1))b$. The number of factors per menu, the point-mass bound and the single-variable conditioning at every checked state are unchanged. Thus the large-prime loss in §9 is unchanged. For §10 the AP moduli including one more prime are at most $W_0 Z=\exp((1+o(1))l^{.2})$, and we still use just one pair of initial classes. The errors after summing the refined classes and dividing by the original lower bound are $\ll Z^2 N W_0^3(\log p)^3\exp(-l^{.24})=o(l^{-1})$. Hence all prescribed gcds are exact simultaneously.
 
-**Last-cost gap.** At the end $s=1$, $A=(X+\lambda)/4\asymp n^2$, $B=(Z_0+t\lambda)/4\asymp p/N$ by $\lambda<X/(4N)$, $t\le N$ and $tX<p$. Thus $R_A\asymp n^2/H_0$ and $R_B\asymp p/(N H_0)$, both tending to infinity. The first is subpower with the GRH choice of $n$, but even then $\log H_0=o(\log n)$. The design forces genuine divisibility at a moving prime on every face, not divisibility by the whole charge. Continuing at the same $s=1$ via (8) cannot lower the raw A: the missing step would have to create a different cancellation or change the two-owner pair by a different rule.
+**Last-cost gap.** At the end $s=1$, $A=(X+\lambda)/4\asymp n^2$, $B=(Z_0+t\lambda)/4\asymp p/N$ by $\lambda<X/(4N)$, $t\le N$ and $tX<p$. Thus $R_A\asymp n^2/H_0$ and $R_B\asymp p/(N H_0)$, both tending to infinity. In the first version of §8 these scales are $n^2/m$ and $p/N$ instead. For either scheme the first cost is $p^{2/3-o(1)}$ unconditionally, and $\exp(\Theta(l^{3/4}b^{1/4}))$ with the GRH choice of $n$, since $\log H_0=o(\log n)$. Both terminal costs thus exceed the corresponding §8 comparator by divergent factors. The design forces genuine divisibility at a moving prime on every face, not divisibility by the whole charge. Continuing at the same $s=1$ via (8) cannot lower the raw A: the missing step would have to create a different cancellation or change the two-owner pair by a different rule.
