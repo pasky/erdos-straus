@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: A contact `a+d=±(c−b)` on a genuine approach allows a new directed approach to the **dyadic mate** of the negative midpoint, keeping the prefix and interchanging switches and repetitions on the tail. This strictly lowers a prescribed minimum to one on a family (§3), and at 3361 escapes a unique minimum to a different center admitting a direct Type I turn (§4). R2: at mixed approaches all such changes using terminal alternating strings are detected by **two exact divisions**; a success strictly shortens unless the total tail is one (§5).
+Result: The contact `a+d=±(c−b)` changes a negative midpoint to its dyadic mate while keeping the prefix, with a two-division test for all alternating terminal contacts at mixed B,A approaches (§5) and a strict decrease to one on a family (§3).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5 and [THREE](../z122/THREE.md) §8 for the graph, winding and fixed cells, [SWITCH](../z121/SWITCH.md) §§1–2 for the private I gap interpretation, Dirichlet for the fixed-E progression alone. Minimum three at 3361 also rel. the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12; uniqueness of the input there is **only** the separate [VERIFY](VERIFY.md) §4 computation (`f12dfa0b8`). The displayed paths and payments are by direct substitution, not dependent on that engine.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5 and [THREE](../z122/THREE.md) §8 for the graph, winding and fixed cells, [SWITCH](../z121/SWITCH.md) §§1–2 for the private I gap interpretation, Dirichlet for the fixed-E progression alone. Minimum three at 3361 also rel. the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12; uniqueness of the input word pair there is the separate [VERIFY](VERIFY.md) §4 computation (`f12dfa0b8`), also independently replayed in the review below. Numerical example identities in §§3–5 CERTIFIED by direct substitution ([script](../../scripts/z123_seam.py)); review coverage below.
 
-Scope: A transformation with an explicit contact and price test, not a way to force the contact with favorable price on a minimizing path at arbitrary p. Not an iteration to one. No ES or eventual ES claim.
+Scope: A transformation with an explicit contact and price test, not a way to force the contact with favorable price on a minimizing path at arbitrary p. At 3361 neither the input nor seam output passes the private-I turn test; an auxiliary test finds a **different** shortest pair at the new center passing SWITCH §2 I (signed axes, not a directed traversal). Not an iteration to one. No ES or eventual ES claim.
 
-Review: none
+Review: cross-model [Opus](../../data/z123/xreview/REVIEW_SEAM_OPUS.md) at `0fc728065`, ACCEPT-WITH-FIXES on `64e1ddcab` and `a4de1562a` (final verdict on the latter; R1–R4 addressed here). Read §§1–5, replayed both script pins, independently checked contact transformations, §3 algebra and selected minima, the 3361 minima, turns and payment, and §5 on over 100,000 mixed word pairs in the review's finite ranges. No re-audit of the upstream graph, midpoint or `II₁`-miss proofs or the comparisons to other lanes. No Lean check.
 
-Triage: NULL on forcing; method and examples
+Triage: NULL
 
 STATUS delta: none
 
@@ -82,7 +82,7 @@ Every directed path J from O to M doubles by Fricke reversal to a symmetric odd 
 
 This is the doubled winding by THREE §8 and EISEN (6), since the first full word is F followed by reverse L and the second is its reverse. Both halves are nonempty on each tape by THREE §8.
 
-Suppose J has prefix words X,G ending at (1), and tails F,L. The bits at M after transformation are equal: `H M H⁻¹` is integral and identity mod 2, whereas unequal bits would give the nonidentity transposition mod 2, impossible for the transformed chart. Thus the new center M′ is obtained by applying τ, and optionally conjugating by S, to
+Suppose J has prefix words X,G ending at (1), and tails F,L. The bits at M after transformation are equal: `H M H⁻¹` is integral and identity mod 2, whereas unequal bits would give the nonidentity transposition mod 2, impossible for the transformed chart. As the bits at (1) differ, the two tails to M have **odd total length**. Thus the new center M′ is obtained by applying τ, and optionally conjugating by S, to
 
     H M H⁻¹ = [−(U+K)/2+z,(K−U)/2; (K−U)/2,−(U+K)/2−z].              (5)
 
@@ -115,9 +115,9 @@ a contact of the second kind. It overlaps by opposite signs at the images of 0,�
 
 Indeed (2) replaces the alternating g tail by `B^l` on f, giving M′ by multiplication. The final bits are both zero so `M′=τ(H M H⁻¹)`; inversion gives the displayed M. Both endpoints satisfy §2's strict inequalities. Hence the words and the contact are physical. Formula (4) gives `(l+1)/2` before and one after. The new full words have lists `(1,v+l,s)` and their reverse, paying by `p=4s−(1+s)/(v+l)`.
 
-In fact `r_M>1`. Here is a short check independent of length enumeration. At a putative unit price take the two full three-run lists `(u,t,w),(w,t,u)`. The terminal f and g letters at M are A,A or B,B or mixed. For A,A one prefix is pure A and the other has all three runs. If g is pure, the bottom row of M is that of `A^u B^t A^h`, giving `K=4ut−1` and `z=2u−2hK`, impossible since `h≥1` and `|z|<K`. For pure f interchange the tapes, negating z. For B,B write the prefixes `(u,i),(w,j)` with `i+j=t`; multiplying gives `4uw=p+U`, `2u=2jU+z`, `2w=2iU−z`. Then `K=(4uw−U+z²)/U≥4U−1` by `i,j≥1`, whereas `K<U`. In the mixed case the lists are `(u,t),(w)` up to exchange. Thus `2u=|z|, K=4ut−1`, which requires `2|z|` to divide `K+1`. Here `2|z|>K+1` since `l≥5,E≥3`. This proves the exclusion (compare [REDUCE](REDUCE.md) §2). At `l=5` the input is therefore shortest and `r_M=3→r_M′=1`. This gives `p=577` at `E=7`, and `p=121321≡361 (840)` at `E=115`; the new smaller diagonal E scales as `√p` on this slice, not as `p^.32`. No infinitude claim for the quadratic slice. For fixed `E=115`, `l≡5 (420)` gives infinitely many primes by Dirichlet: the progression starts at the prime 121321, coprime to the step `420·2E(E+2)`. At these inputs the supplied price need not be shortest, but the strict minimum inequality holds by the same exclusion. This progression is already soluble by the fixed exterior parameter 1 and fixed offset E in the explicit tuple; this is a transfer example, not new coverage.
+In fact `r_M>1`. Here is a short check independent of length enumeration. At a putative unit price take the two full three-run lists `(u,t,w),(w,t,u)`. The terminal f and g letters at M are A,A or B,B or mixed. For A,A one prefix is pure A and the other has all three runs. If g is pure, the bottom row of M is that of `A^u B^t A^h`, giving `K=4ut−1` and `z=2u−2hK`, impossible since `h≥1` and `|z|<K`. For pure f interchange the tapes, negating z. For B,B write the prefixes `(u,i),(w,j)` with `i+j=t`; multiplying gives `4uw=p+U`, `2u=2jU+z`, `2w=2iU−z`. Then `K=(4uw−U+z²)/U≥4U−1` by `i,j≥1`, whereas `K<U`. In the mixed case the lists are `(u,t),(w)` up to exchange. Thus `2u=|z|, K=4ut−1`, which requires `2|z|` to divide `K+1`. Here `2|z|>K+1` since `l≥5,E≥3`. This proves the exclusion (compare [REDUCE](REDUCE.md) §2). At `l=5` the input is therefore shortest and `r_M=3→r_M′=1`. This gives `p=577` at `E=7`, and `p=121321≡361 (840)` at `E=115`; the new smaller diagonal E scales as `√p` on this slice. No infinitude claim for the quadratic slice. For fixed `E=115`, `l≡5 (420)` gives infinitely many primes by Dirichlet: the progression starts at the prime 121321, coprime to the step `420·2E(E+2)`. At these inputs the supplied price need not be shortest, but the strict minimum inequality holds by the same exclusion. This progression is already soluble by the fixed exterior parameter 1 and fixed offset E in the explicit tuple; this is a transfer example, not new coverage.
 
-## 4. Escaping a unique minimum to Type I at 3361
+## 4. Changing the center at 3361, then testing a different shortest pair
 
 Take `p=3361` and use lists starting A. The approach
 
@@ -131,7 +131,7 @@ This is an actual contact by the opposite signs at 0,∞. The tails `BAB,AAAA` c
 
     X′=(873,1,1,1),      G′=(1,7,1,3),   M′=[−31,24;24,−127].
 
-Both costs are three and both minimal by the `II₁` miss. In fact the first center has only one shortest word pair by VERIFY §4. No freely surviving shortest half loan from it is presumed. We now **use** the change of center, rather than continuing to fold (5) back and forth.
+Both costs are three and both minimal by the `II₁` miss. In fact the first center has only one shortest word pair by VERIFY §4. No freely surviving shortest half loan from it is presumed. The seam output `(X′,G′)` has **no** turn passing the private-I test either. The next step is a separate arithmetic search for a different pair at M′, not an exit supplied by the seam alone.
 
 Here is the arithmetic test at a new center `M′=[−U,z;z,−K]` with `z>0`. In the mixed branch ending B,A, try terminal lengths `i,j` and three internal unit powers:
 
@@ -151,7 +151,7 @@ For comparison none of the six turns on the original symmetric path supports the
 
     (872,741), (1394,742), (1393,1435), (244,1436), (249,847), (1,840).
 
-Reversal and tape exchange give the same list. This small claim and the arithmetic above can be replayed as follows; no graph search or proof of the uniqueness claim is in this check.
+Reversal and tape exchange give the same list. The corresponding list on the seam output is `(873,821), (1105,822), (1106,1192), (248,1196), (249,847), (1,840)`; neither order works at any of these turns. The following replay checks the numerical examples in §§3–5, including both negative turn tests here. It does not search the graph, establish uniqueness, or machine-check the §3 unit exclusion or the §5 theorem.
 
 ```
 ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z123_seam.py
@@ -161,7 +161,7 @@ ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z12
 
 ## 5. R2: two divisions detect all alternating terminal contacts
 
-Now let J from O to M have **mixed** final letters, f ending B and g ending A, with `z>0`. Write
+Now let J from O to M have **mixed** final letters, f ending B and g ending A. This forces `z>0`: for the terminal ratios `t,w>1` below, `w=(Ut−z)/(zt−K)` would be negative at `z≤0`. Tape exchange handles the opposite orientation by negating z. Write
 
     A₀=U−z,   B₀=K−z,   2Q₀=A₀+B₀,   h=(B₀−A₀)/2,   P₀=Q₀+2z.
 
@@ -218,7 +218,7 @@ Consequently its contact equation is
 
 For ε positive an empty tail gives one negative factor. With both nonempty each factor is at most the corresponding one in (10), by (11) and `A₀=Q₀−h, B₀=Q₀+h`. Thus only ε negative is possible, precisely (8). This proves necessity; opposite parity was already forced by the bits at M.
 
-Conversely take any pair from (7). The preceding computation with ε negative is a matrix identity even for formal cuts. Thus `N₀` satisfies the second contact equation. Undo the optional S conjugation. The result is `T_{0,1}` of the original cut and is fixed by `T_{0,1}`. As this transformation is invertible projectively, the original cut is the same matrix. Already the two new positive words reach the new open center, so they are physical by the realization rule of §1, even before checking that particular cut.
+Conversely take any pair from (7). The preceding computation with ε negative is a matrix identity even for formal cuts: the letter identities in §1 send the original cut and tails to the transformed cut and tails whether or not the cut is fixed. Thus `N₀` satisfies the second contact equation. Undo the optional S conjugation. The result is `T_{0,1}` of the original cut and is fixed by `T_{0,1}`. As this transformation is invertible projectively, the original cut is the same matrix. Already the two new positive words reach the new open center, so they are physical by the realization rule of §1, even before checking that particular cut.
 
 For positive m,n, the top-left entry of `N₀` equals `(1−2m−2n)Q₀` and its off-diagonals have opposite signs. Thus the image of the imaginary axis crosses that axis. For `n=0` we have m odd, no S conjugation, the transferred g word ends A and f ends B provided the remaining f prefix is nonempty and ends B. This last assertion follows because `m>s` is a complete alternating suffix starting B, while the tape starts A. Hence `h>0`: at a mixed B,A ending with chart `[−P₀,h;h,−Q₀]` the top ratios would otherwise obey `w=(P₀t−h)/(ht−Q₀)<0`, impossible. Similarly `m=0` gives n odd and before the S conjugation the center is `[−Q₀,−h;−h,−P₀]`, with f ending B and g ending A. The remaining g prefix is nonempty as the exceptional all-unit case was excluded. Hence `h<0`. In both cases the off-diagonals in `N₀` again have opposite signs. Conjugation by S preserves overlap. The original J can therefore be retimed through this very cut, and (2) can be performed there.
 
@@ -228,6 +228,6 @@ For positive m,n, the top-left entry of `N₀` equals `(1−2m−2n)Q₀` and it
 
     f=(259,1,1,1),     g=(432,1,1),      (U,z,K)=(2071,1898,1955).
 
-For minimality use `U>K`, `2z>K+1` and §3's unit exclusion. Here `M₁=M₂=3`, `Q₀=115`, `A₀=173`, `B₀=57`. Test the g maximum: `p+2Q₀²=747·633`, giving `n=3,m=2`. The contact is `[−115,−632;518,−1035]` and the tails `AB,ABA` become `BBB,AA`. The new lists `(259,4),(431,2)` reach `(115,58,3911)` at price one; the payment is `p=4·259·431−(259+431)/6`. Here it is the **full g alternating suffix**, not the full f alternating suffix, that detects the drop.
+For minimality use `U>K`, `2z>K+1` and §3's unit exclusion. Here `M₁=4` (suffix `ABAB`), `M₂=3` (suffix `ABA`), `Q₀=115`, `A₀=173`, `B₀=57`. The f maximum fails: `472851≡675 mod 1093`. At the g maximum `p+2Q₀²=747·633`, giving `n=3,m=2`. The contact is `[−115,−632;518,−1035]` and the tails `AB,ABA` become `BBB,BB`. The new lists `(259,4),(431,2)` reach `(115,58,3911)` at price one; the payment is `p=4·259·431−(259+431)/6`. Here it is the **full g alternating suffix**, not the full f alternating suffix, that detects the drop.
 
 **Remaining question.** A mixed minimum with no cheaper dyadic mate cannot use a nontrivial contact in (7). Does such a failure force a fresh tilt or Type I mark through a nonalternating approach? The test does not handle arbitrary tails, and even a transfer can land at another minimum above one. In particular it does not resolve 3361; the different move in §4 is essential.
