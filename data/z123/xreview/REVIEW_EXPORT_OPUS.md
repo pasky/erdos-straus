@@ -169,3 +169,34 @@ as they should: global odd, symmetric odd, and through a specified midpoint. ✓
   acceptable under the gate.
 * Citations resolve to existing notes and sections. The STATUS brace path is the exception (O3).
 * There is no ES, eventual-ES or priority claim. Labels are on every new claim.
+
+## S1 recheck — `59d81bd2a`
+
+**Scope.** I read `git diff cb95c942f..59d81bd2a -- FRONTIER.md STATUS.md WAVES.md` and checked R1–R3 and the optional
+items against the §0 findings above. I also ran `git grep` for `1/23` and "only II₁" in all master files. I ran no new
+experiments and re-audited nothing.
+
+* **R1 fixed.** The FRONTIER §6 z115 "Minimum winding" line now states:
+  * `ν≪_ε p^ε` and `≫p^(19/23)` at a common odd `ν₀≪_ε p^ε`;
+  * z123 RECORD, citing FREEFORM §§6–11, REDUCE §§7–9 and STRIP §§1–5;
+  * PROVED rel. §0 inputs, ineffective and not uniform in ε;
+  * that it supersedes z120 UNWIND/FLOW and z116 WINDSEMI §19.
+
+  The z116 pointer "see `MINWIND` above" stays correct. The remaining `1/23` occurrences are in supersession context
+  (STATUS l. 84, WAVES z123) or in the dated z120 WAVES snapshot. Neither is a stale current claim.
+* **R2 fixed in all three places.** STATUS, FRONTIER §7 and WAVES z123 `+1` now say that symmetric winding one is
+  exactly II₁. They cite THREE §8 and call it a proper Type II subfamily that misses at 3361, where Type II holds. The
+  census is cited as GEOM_LATTICE §§7,12, with VERIFY §3 retained as the 3361 illustration. This matches the sources.
+* **R3 fixed.** The WAVES R line records this review on `cb95c942f`, including the EXIT §10 upgrade (O5), its verdict and
+  the corrections.
+* **Optional fixes:**
+  * O1 applied: EXIT §§6–8,10, "at large primes 1 mod 4", and both tape lengths even.
+  * O2 applied: the z123 block was moved to the end of the z120 line. Its CORRIDOR wording, "at a global minimum odd
+    return of degree >1", matches CORRIDOR §0, which places no restriction by symmetry or cell.
+  * O3 applied: reviews are now pointed to via FREEFORM §0.
+  * O4 applied: the SEAM §4 wording now reads "signed axes, not a directed traversal".
+  * O6 not applied; that is acceptable.
+* **Caps.** STATUS has 250 lines, the z123 §1B item has 2 lines, and the WAVES z123 entry has 11 lines. No new claims,
+  labels or ES/priority statements were introduced.
+
+**S1 verdict on `59d81bd2a`: ACCEPT.**
