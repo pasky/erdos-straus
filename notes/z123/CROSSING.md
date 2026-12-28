@@ -1,0 +1,171 @@
+# CROSSING — opposite loans and the 0–0 obstruction
+
+## §0
+
+Result: Opposite loans across an all-A rectangle synchronize and descend except in one explicit arithmetic family; the obstruction to synchronization really occurs at winding three, even allowing all retimings of both targets.
+
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [LOAN](../z122/LOAN.md) §§2,3,8,10; §5 finite checks CERTIFIED (one Python integer engine; no independent check here).
+
+Scope: Undeleted graph, prime `p≡1 (4)`. Includes all positions of one-edge targets for this rectangle, not arbitrary letters of the conflict rectangle. Also applies to opposite single powers with the orientation and free-survival conditions below. Counterexamples concern synchronization of the supplied targets, not the descent conclusion, and are not minimum paths. No general Type I exit or ES claim.
+
+Review: none
+
+Triage: METHOD-CX / scoped descent
+
+STATUS delta: none
+
+|Screen|Test|
+|---|---|
+|F1 odd squares|The starting odd path needs a negative character by EISEN (5), not available at an odd square.|
+|F2 numerator eight|The two width-two shears give four; no even multiplier is forced. No inference at 241; 131 outside the prime class.|
+|F3 composite zeros|Uses the private/common slit graph at prime level (the two boundary trees of EISEN §8, in particular the two cusp types). No shortening from winding three alone, as at 4545.|
+|F4 restricted|The degree-one output can be any full Type II, not ★ or `II₁`. The synchronization miss at 3361 is at an `II₁` zero, not a Type II zero.|
+
+**Screen.** This is a fixed-p construction. No fixed-family, sign-to-class, average, pigeonhole or relaxation-to-ES step is used. It takes actual paths, not just projected labels, as input. The output when successful uses EISEN (7) for its divisor class; neither the supply of the paths nor an exit from the residual family is inferred from signs. These are potential B2 issues, not solved by the descent.
+
+## 1. Statement
+
+Use normalized tapes `F,G` with `H F=G H`, where
+
+    A=[[1,0],[2,1]],   B=[[1,−2],[0,1]],   H=[[0,1],[p,0]].
+
+Use the actual directed based graph of EISEN §8; O is its base. A positive O-return has winding one iff it gives Type II. Let P be any positive O-return of **odd** winding `r>1`. Supply two signed O-walks of winding one each, of the form `U I⁻¹ V` with U,V directed and I a nonempty stretch of one tape of an actual retiming of P. They may use different retimings. The negative letters of I must survive free reduction. For **one edge** this is no restriction: otherwise the reduced pair is already positive of winding one.
+
+Take I on f for one target and on g for the other. If they can be used in sequence, apply §2. Otherwise, after possible simultaneous reflection with traversal reversed, use the following configuration in P's prefix grid (coordinates count letters):
+
+    f: (a,b) → (a+l,b),           g: (c,d₀) → (c,d₀+j),
+    c≤a,  b≤d₀,      f[c,a+l) and g[b,d₀+j) consist entirely of A.     (1)
+
+Here `[i,k)` denotes the moves between counts i and k, and `l,j≥1`. For two single edges the orientation is automatic in a conflict, not the all-A condition. For longer blocks it is an actual restriction on their offsets. Reversal interchanges the roles of the arms; we always refer to the displayed orientation.
+
+**Theorem.** Under (1) the two supplied targets can be jointly used, allowing retiming and moving a negative power across letters of the other tape, **or** all of the following hold:
+
+* Place each loan as far as possible along the other tape in the rectangle by moving it across the initial A's of V on that tape, up to and including passage beyond the opposite block if possible. Write `s,t` for the residual distances in f and g, respectively, from the shifted positions to the **last** f and g exit tails `a+l−1,d₀+j−1`. Both are nonnegative. At both stalled positions the positive tape of the target is at its **first turn**, not inside either street.
+* With the positive tape listed first, the g-loan target and f-loan target respectively have the forms
+
+      (u,v,w), (S,n,−j,h,Z);        (u′,v′,w′), (T,n′,−l,h′,Z′),
+
+  lists of exponents starting with A; all unnamed signs are positive. Set
+
+      R=4nS−1,  q=4hZ−1,  D=(hZ−nS)/v,   W=4wZ−p,
+
+  and similarly with primes, using T in place of S. Then
+
+      R=R′,     D=(s+1)R+T,    D′=(t+1)R+S,                         (2)
+      W+4(j−1)D+4s(R+S) = W′+4(l−1)D′+4t(R+T).
+
+  In particular `D,D′>R` and `p≡4ST mod R`, with the **positive** sign.
+* For `l=j=1`, **either `s=t=0` or `s=t=1`**. For `s=t=0`, one gets the explicit common-tail family of §5, allowing separate suffixes for the two targets.
+
+Whenever synchronization works there is a strictly cheaper odd directed O-return; at `r=3` this is Type II. Thus e.g. for two single edges in (1), **if either target has already read a B on its positive tape at the supplied position**, this gives descent, with no `W>2D` or approach-ratio test. In the case where (2) holds there is no assertion that a different synchronization is impossible. The same theorem applies to a minimum odd P if the hypotheses can be supplied. Existence at such a minimum is not assumed.
+
+## 2. Retiming and descent
+
+Use the open-cell rule of LOAN §2: ordered feasible cuts of the same words can be realized together by generic geodesic segments; two incomparable cuts give the entire intervening rectangle. In (1) the endpoints `(a+l,b),(c,d₀+j)` supply that rectangle. Hence the shifts in the statement are genuine. For example, to move the g loan right by one, the initial A on the f suffix of its signed target can instead be taken before the negative block, going across the top and then down the shifted column. This uses exactly the same lifts as the old block, extended over the rectangle, with no common slits. If the f A is not yet first in the interleaving of V, the cell just across it is available both on the rectangle and on the positive suffix by the ordered-visit rule: its two projected positions are prefixes there. Use the same argument independently for f. If g passes beyond f, use the shifted g position and the **original** f position, and conversely. This is why the offset hypotheses in (1) matter for blocks.
+
+For synchronization write `P=P₀ I₁ P₁ I₂ P₂`, `T_i=U_i I_i⁻¹ V_i` in that order. The three returns
+
+    P₀ V₁,      U₁ P₁ V₂,      U₂ P₂
+
+are directed and nonempty: the negative power on each target is flanked on its own tape by positive powers (LOAN §3). They have total winding `r+2` by the winding cochain. If just one is odd, the two even ones cost at least four combined; if all three are odd, the smallest costs at most `(r+2)/3`. This is LOAN §10's argument; no global minimality, cheaper-even supply or symmetry is invoked.
+
+## 3. Two crossed exits after a failed shift
+
+Assume both shifts stall. Consider first the g loan and use f as the first tape. By LOAN §3 the surviving negative A has to be in the middle of the five-run tape, giving the form in §1. The other tape must have next letter B after the block. Indeed A would allow another shift. If the other tape had ended, its relative matrix at the forward g tail would be `B^h A^Z H` by the remaining path to O. Its real inverse image of 0 is negative, and its image of 1 is negative, inconsistent with the two possibilities for a crossing below. So the f position is `A^u B^i` with `0≤i<v`.
+
+Matrix multiplication, or LOAN §3 (4) with negative exponent `−j`, gives, writing `E=4uS−p`,
+
+    D=pn−Ru=qw−ph,      q−R=4vD,           E=W+4jD,
+    u=nE+D,             w=hW−D,           vW=jR+S+Z.                 (3)
+
+Indeed `v p=RZ+qS+jRq`, `v w=−jh+(n+h+4njh)S`; substitute for W, and reverse for E. Both W and E are positive. The relative matrix `G_prefix⁻¹ H F_prefix` at the shifted g **tail** (after the negative power in the target) and at the tail of its **last** forward step are respectively
+
+    N=[[2D,−k],[−W,−2m]],        N*=A^(1−j) N,
+    k=R+4iD>0,     m=(v−i)W−Z=S+jR−iW.                               (4)
+
+This follows from `(A^S B^n A^(−j))⁻¹ H A^u B^i`; k lies between R and q. The matrix N* has `W*=W+4(j−1)D` and `m*=m−(j−1)k=S+R−iW*` in the same positions. Treat f symmetrically, exchanging the charts.
+
+Every f exit crosses every g exit in the rectangle, since the four open cells on their four sides are available. In the current charts the exits have boundary intervals `(0,1)`. For a crossing with relative matrix M there are just two cases (LOAN §8):
+
+* **0–0:** both `M(0), M⁻¹(0)` are in `(0,1)`;
+* **1–1:** both `M(1), M⁻¹(1)` are in `(0,1)`.
+
+Indeed the real map reverses circle orientation. In (1) **all these crossings have the same case**: consecutive A exits share the same 0 cusp, on each tape. This also justifies the use of the crossing test before (3).
+
+**Exclude 1–1.** Put `B₀=k−2m`, `B*=k−2m*`, `A*=W*+2D`. The inverse images of 1 using N and N* give
+
+    0<B₀,    0<B*=B₀+2(j−1)k=2i A*−R−2S<A*.
+
+Indeed the other coefficients `W+2D,A*` are positive by (3). In particular `i≥1` and
+
+    B* < (R+2S)/(2i−1).                                               (5)
+
+We claim **`B*<k−2D`**. If `i≥2`, use `4S≤R+1` and
+
+    k−2D = R+(4i−2)D ≥ min(R, (3R+(2i−1)q)/(2(i+1)))
+
+by `v≥i+1` and (3). Both alternatives are at least `(3R+1)/(2(2i−1))`, proving the claim by (5).
+
+Suppose `i=1`. For `D≥0` one must have `j=1`, since otherwise `B*>2k≥2R>R+2S`. For `D<0` one has `k≥(R+q)/2`, so `j≥3` is likewise impossible, and `j=2` requires `q<2S`. In that last case
+
+    W*=(R+q+S+Z)/v<R+S
+
+because `v≥2, Z≤(q+1)/4, q+Z<R+S`. For `j=1, D<0` the same bound follows from `Z≤hZ<nS<R+S`. Thus in either negative-D case `m*=R+S−W*>0>D`, which proves the claim. Finally let `j=1, D≥0`. Failure of the claim gives `m*=R+S−W≤D`. But `A*=W+2D<R+2S` gives `D<S`, hence `W>R`. Then `Z=vW−R−S>(v−1)R−S`, so
+
+    vD=hZ−nS ≥ (v−1)R+1−(n+1)S ≥ vS,
+
+using `R=4nS−1`, `v≥2`, contradiction.
+
+Transport to the pair of last exits. From N* this takes `s` right A steps, yielding `C=N* A^s`; from the other loan it gives `p C⁻¹=(N′)* A^t`. In `N* A^s`, the absolute difference of entries in the second column is `B*`, while the absolute sum of entries in the first row is `k−2D+2s k`, strictly larger by the claim. But under `C→p C⁻¹` these two quantities exchange. This excludes 1–1 for the pair.
+
+## 4. The surviving arithmetic
+
+In 0–0 the inverse image of 0 under N requires `2D>k=R+4iD`, forcing `i=0`. Thus at the last pair of exits
+
+    C = [[2(D−sR),−R],[−W−4(j−1)D−4s(R+S),−2(R+S)]].
+
+Comparing `p C⁻¹` with the other loan proves (2). The congruence follows from the determinant. This argument uses the actual signed targets; an arbitrary crossing of two A streets does not give (2).
+
+For single steps let `c₀=(R+1)/4` so `S,T≤c₀`. From (3), `Z≤hZ=c₀+vD`, hence
+
+    W ≤ D+R+S+c₀,          W′ ≤ D′+R+T+c₀.                           (6)
+
+If `s=0<t`, (2) would give `W>4t(R+T)` while (6) gives `W≤2R+T+S+c₀<4(R+T)`. Similarly when `t=0<s`. Suppose `s,t≥1`. At the original lower-left of the **remaining** rectangle (the two shifted coordinates) the matrix is `A^t N`, with columns `(2D,4tD−W)` and `(−R,−2D′)`. Its image of 1 must be outside `(0,1)`; more precisely
+
+    W−4tD+2D+2D′−R>0.
+
+Indeed the top entry at 1 is `2D−R>0`; if the bottom entry were at least this, the exit would not be 0–0 (equality would share a boundary point). With (6) this gives `(4t−3)D<2D′+S+c₀`. At `t≥2` the left side exceeds `(8t−6)R` while the right is at most `(2t+2)R+4c₀`, impossible since `4c₀=R+1`. Hence `t=1`, and symmetrically `s=1`.
+
+## 5. The common tail can be real
+
+Take `R=4c₀−1, S,T|c₀, D=R+T, D′=R+S`. Suppose positive `W,v,h,w,Z` satisfy
+
+    p=RW+4DD′,     vW=D′+Z,      hW=D+w,       hZ=c₀+vD.             (7)
+
+Still require p prime `1 mod 4`. At `N=[[2D,−R],[−W,−2D′]]` the 0–0 crossing holds since `R/(2D), R/(2D′)` lie strictly inside `(0,1)`. The following words provide both targets:
+
+    U_g : (u)          (S,c₀/S)       u=(c₀/S)(W+4D)+D,
+    U_f : (T,c₀/T)     (u′)           u′=(c₀/T)(W+4D′)+D′,
+    V   : B^v A^w      B^h A^Z.
+
+Direct multiplication gives `U_g: O→A⁻¹N`, `U_f: O→NA`, `V:N→O`. For instance `w v=c₀+hD′` follows by eliminating Z. The four corner cells at N are genuine: N is a relative matrix by the first prefix identity, and in the two charts the crossing gives all four open cells. Therefore the indicated legs are actual by joining generic interior points: the two tree itineraries are precisely the prescribed positive words. Take the inverse g or f edge after `U_g` or `U_f` respectively and follow V. These targets have winding one by LOAN §3's sign formula (or directly six positive runs and one additional positive and negative run in total, subtract two exterior signs). They are constructed without an initial winding-one directed return. Conversely (2) with `s=t=0, j=l=1` supplies (7) from the g loan alone; the f loan could initially have used another suffix.
+
+**Two finite examples.** Here are P's of the form `J (A×A) L`, with J ending at N and L starting at `A⁻¹ N A`. Lists start A. At the indicated square take g first for the g loan and f first for the f loan.
+
+|p|`(R,S,T,W,v,h,Z,w)`|J tapes|L tapes|winding|
+|---|---|---|---|---|
+|1801|`(15,1,4,39,1,1,23,20)`|`(1,42,1,1,1); (453,8)`|`(1,5,26,5,1); (3,56,474)`|3|
+|3361|`(23,3,6,15,2,16,4,211)`|`(1,422,20,1,1); (841,1,33,5,1,1)`|`(3,68,1146); (1,1,2,2,1,9,4,1,1)`|5|
+
+The equations of J and L at these open cells give legal paths by the same argument. The two targets cannot be synchronized **even allowing any retiming of P and any retiming of their signed words**. The complete lists of candidate positions `(other-tape prefix length on P, loan-tape prefix length on P, other-tape prefix length on the target)` are
+
+    1801   g: (45,461,478), (46,461,479)     f: (461,46,119)
+    3361   g: (444,882,290), (445,882,291)   f: (882,445,145).
+
+These are supersets: require an A at the specified position and equality of the exact relative matrices at the forward tail, not even overlap. Neither order works. Replay [scripts/z123_crossing.py](../../scripts/z123_crossing.py):
+
+    ulimit -v 900000; timeout 60 uv run --offline --no-project python scripts/z123_crossing.py
+
+It checks (7), primality by trial division, the path matrices, and the total turns of P and each of the three donors `J V`, `U_g (f-A) L`, `U_f (g-A) L`. These donors cost two each at 1801 and three each at 3361. Finally it enumerates all projected prefix pairs as described (no Cartesian-product storage). In particular this is a genuine conflict of two complementary donor pairs at winding three, with the same prefix donor on both sides. It does **not** refute a claim about a minimum odd path: both primes already have solutions, for instance Type I with `(e,a,b,D)=(15,1,614,11)` and `(11,9,13,79)` respectively in `4abD=pe+1, e|a+b`.
+
+**Gap.** I have not proved an arithmetic exit from (7), let alone forced (1) at a prescribed prime. The positive sign `p≡4ST mod R` is the wrong sign for the usual static Type II contact on `c₀`, and no sign-to-class replacement is justified. Extending the proof past this point requires changing the supplied targets, using a different corner or paying the prime arithmetically. It is not enough just to allow more interleavings.
