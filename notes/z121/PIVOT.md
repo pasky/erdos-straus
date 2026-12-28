@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: At either type every hard prime has a negative launch at shift three below defect `8q` (least nonresidue `q`), not necessarily at five (exactly the classical 3 or 15 windows, no new coverage, §6); signed two-atom pivots miss all positive defect-five starts at 2521 (finite, §5) and handle only `O(p^.489)` launches (2), a fraction `≪p^(−.00088)` of the z120 `UNWIND` §12 supply per prescribed `(t,v)` at each large prime (§4).
-Label: PROVED (algebra, §4 relative to z79 `ANALYTIC_PUSH` §2; supply comparison relative to z120 `UNWIND` §12); CERTIFIED (§5 two-atom checks at six primes and the 33-label detour at 2521, each two engines); EVIDENCE (§6 frequencies, reviewer engine).
-Scope: §§1–5 have full Type II as the terminal with unrestricted signed partner and row or column ties. §6 treats both types at one fixed shift; the launch need not be active and need not reach defect five. No exclusion of general Type I escapes or many-factor products, no proof/disproof of ES.
-Review: Cross-model (Opus) [REVIEW_PIVOT_OPUS](../../data/z121/xreview/REVIEW_PIVOT_OPUS.md), ACCEPT-WITH-FIXES on `c6abecfe6` (§§1–5 before the Type I detour; z79 and z120 inputs taken as cited, independent finite replay). Supplement S1–3 on `e1b87220d` in the same report: ACCEPT-WITH-FIXES on the §5 detour and §6, including a direct two-term replay of the former. Scope and form fixes incorporated.
+Result: At every sufficiently large hard prime, `Θ(log log p)` consecutive signed opposite-diagonal drops can be forced through the dyadic stall (matching order for §7's rule, not payment); separately, signed two-atom pivots miss all positive defect-five starts at 2521 (finite, §5) and handle only `O(p^.489)` launches (2), a fraction `≪p^(−.00088)` of the z120 `UNWIND` §12 supply per prescribed `(t,v)` at each large prime (§4).
+Label: PROVED (algebra, §4 relative to z79 `ANALYTIC_PUSH` §2; supply comparison relative to z120 `UNWIND` §12; §7 signed supply relative to Dirichlet GRH and named inputs there, order upper bound elementary); CERTIFIED (§5 two-atom checks at six primes and the 33-label detour at 2521, each two engines); EVIDENCE (§6 frequencies, reviewer engine; §7 example, author check).
+Scope: §§1–5 have full Type II as the terminal with unrestricted signed partner and row or column ties. §6 gives both types a negative launch below defect `8q` (least nonresidue `q`); it need not be active or reach five (exactly the classical 3 or 15 windows, no new coverage). §7 changes the determinant at every step and has no guarantee at the last site. No exclusion of general Type I escapes or many-factor products, no proof/disproof of ES.
+Review: Cross-model (Opus) [REVIEW_PIVOT_OPUS](../../data/z121/xreview/REVIEW_PIVOT_OPUS.md), ACCEPT-WITH-FIXES on `c6abecfe6` (§§1–5 before the Type I detour; z79 and z120 inputs taken as cited, independent finite replay). Supplement S1–3 on `e1b87220d` in the same report: ACCEPT-WITH-FIXES on the §5 detour and §6, including a direct two-term replay of the former. Scope and form fixes incorporated. §7 review pending.
 Triage: BARRIER-SCOPED / METHOD-CX
 STATUS delta: none
 
@@ -166,6 +166,12 @@ Without GRH use `σ=.00005` and restrict to `χ(q_J)=−1`. This is a fixed sign
 **Signs, sizes and strictness.** Now `w_J≍p^(.5−σ)` and `u_0≍√p`. For `i≤J` both `q_i,u_i` lie between `√p H^(−E_i/4)` and `√p H^(E_i/4)` by (7): the next sizes cost at most `H^(2E_i)` either way. Backwards, `w_i=(q_i/v_i+w_{i+1})/4>0` and `w_i∼q_i/(4v_i)` for `i<J`, uniformly, since `q_i/v_i≥√p H^(−1.25E_i)/2` whereas `w_{i+1}≤√p H^(−10E_i)` by induction and (8).
 
 Where needed choose `λ_i=h_i` (otherwise 1) to make `χ(λ_i q_i)=−1` in the signed version. Replace `(q_i,u_i,v_i)` by `(λ_i q_i,u_i/λ_i,λ_i v_i)`; at J change only the first two, then choose its `v_J=⌈q_J/(4w_J)⌉` using the changed diagonal. Every `w_i` and every earlier `Q_i` stays unchanged; (7) holds with `δ_i` replaced by `λ_{i+1}δ_i`, still a divisor as required. For `i<J` the changed defect `λ_i v_i w_{i+1}` is positive and `<4w_i` by the size separation, so those `v`'s too are least. All drops are strict by (7), with the asserted size and activation tests. Since `w_i` is odd and `t_i` dyadic, REM (3) is already at its floor; dividing an odd `u_i` by the chosen odd `λ_i` never repairs (13). Both levels increase, `q_i` increases (`q_{i+1}≥√p H^(.75E_i)` before scaling), and `z_i` decreases: before J it lies between `p H^(−2E_i)` and `p H^(−.25E_i)` after scaling; `z_J=p^(1−σ+o(1))`.
+
+**Order upper bound (PROVED, elementary).** For any `J` consecutive transitions (7) on positive integer sites with `0<r_i<4w_i` and `p>16w_i²` throughout, put `X_i=√p/(4w_i)>1`. Since `q_i<4v_i w_i`,
+
+    4v_{i+1} w_{i+1}>q_{i+1}≥4u_i v_i−1>pt_i/w_i.
+
+Thus `w_{i+2}=r_{i+1}/v_{i+1}<16w_i w_{i+1}²/(pt_i)` and `X_{i+2}>t_i X_i X_{i+1}²` for `0≤i≤J−2`. Since `t_i=4^i t_0`, if `J≥3` then `X_3>4` and `4^(2^(J−3))<X_J≤√p/4`. Hence `J=O(log log p)`. This bounds only the length of this exact rule under these size conditions; it neither excludes earlier payment nor limits other resets.
 
 **Small arithmetic instance (one-engine EVIDENCE, not the asymptotic parameters).** At prime `7905269689≡289 mod 840`, the rows `(q,u,t,v,w,r)` are
 
