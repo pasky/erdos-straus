@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At `D=km≥√p`, **any nonzero period on the signed two-tape subgroup** with A-runs divisible by k and B-runs by m (original coordinates) gives a positive winding-one word there. The positive monoid is free on its one-turn words. Thus all three tests amount to Type II with multiplier divisible by D.
+Result: At `D=km≥2, p≤8D²−11D` (more generally §5's head test), **any nonzero period on the signed two-tape subgroup** with A-runs divisible by k and B-runs by m (original coordinates) gives a positive winding-one word there. The positive monoid is free on its one-turn words. The tests amount to Type II with multiplier divisible by D. With the single-row test (automatic in this range), odd signed twisted symmetry forces a positive word at multiplier **exactly D through the same coarse center**.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign and base geometry); §4's infinite example also Dirichlet. No effectiveness issue in the descent.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10 (theta period, sign and base geometry), quadratic reciprocity; §§4,8's infinite examples also Dirichlet. §4 finite controls EVIDENCE as specified there.
 
-Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. In fact there is none in the stated range at 3361. No ES proof or eventual assertion.
+Scope: At primes `p≡1 (4)`. No supply of nonzero winding on one of these thin subgroups at a prescribed prime. At 3361 the theorem applies at D=29; the first pin's weaker `D≥√p` missed it. Signed symmetric supply with no size test can fail to pay at its D (§5), and even simultaneous congruence tests do not supply a center (§8). No ES proof or eventual assertion.
 
 Review: none
 
-Triage: NULL (scoped descent and open supply)
+Triage: BARRIER-SCOPED (§8 local impostor; scoped descent and open supply otherwise)
 
 STATUS delta: none
 
@@ -19,7 +19,7 @@ STATUS delta: none
 |F1 odd squares|The χ-negative test uses `(−1)^ν=χ` at p. A square has no negative unit sign. Positive primitive words would violate Type II T1 there.|
 |F2 numerator eight|The aligned window uses `4=(2)(2)`. No even D or even final multiplier is forced: such a multiplier is necessary for 8-Type-II. No transfer at 241; 131 outside the prime class.|
 |F3 composite zeros|Primality in §3 forces `e=−1` from `e|p` in a degenerate signed head. Use the actual prime slit realization at p, not primitivity at `pD` or a composite; no supply asserted at 4545.|
-|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The large-D requirement itself misses some primes (§4).|
+|F4 restricted|Not ★, `II₁` or the López line: arbitrary ET multiplier divisible by D, both middle lengths variable. The strengthened tests cover all six small `II₁` controls (§5); the first pin's larger-D requirement misses some (§4).|
 
 ## 1. Statement: a character test without positivity
 
@@ -120,3 +120,137 @@ For `p=3361` the two unordered Type II tuples are `(a₀,b₀,d,D₀)=(5,34,1,5)
 For nonvacuity at hard primes take `p≡1 (840), p≡−7 (52)`. This is a reduced progression by CRT. For all sufficiently large such primes set `D=(p+7)/52`, `k=D,m=1`. Then `D>√p` and `(a₀,b₀,d,D₀)=(1,13,2,D)` works. Arbitrarily high positive powers exist, as do signed words, for example conjugates by arbitrary elements of `〈A^(pk),B^m〉`. This illustration **uses a known solution** and is not an independent source. In the other direction the size constraint is real: `p=4D₀a₀b₀−e≥2D₀a₀b₀` so `D>p/2` gives only zero winding. No such restriction was assumed in the argument.
 
 The theorem replaces a positive integral primitive by *any* nonzero period, but only on the intersection of two generally thin groups. The full-level result EISEN §5 is not a surjectivity result on this intersection. It is not enough to realize a negative matrix modulo p: its scaled conjugate must actually be in the same free subgroup, not just satisfy all the congruence conditions of L. The two parabolics always common to the groups, as well as (5) whenever available, have exactly zero weight. No lower bound on the positive supply at one prescribed prime is asserted.
+
+## 5. Stronger threshold, including all six small `II₁` controls
+
+Hereafter `D≥2`. Define the **head test** as follows. Put
+
+    λ=(1−√(1−1/D))/2,        λ(1−λ)=1/(4D),          0<λ<3/20.
+
+For every `a,b>0` and `e=4Dab−p` satisfying `(1−λ)|e|≤a+b+λ`, exclude every nonzero integer h satisfying
+
+    |h+1/(4D)| ≤ λ(|ab+eh|+1)+λ²|e|.                                (6)
+
+Passing the test means that *no* such h exists. The quantifiers concern ordinary integers. For the later normal form use the **single-row test** as well: there is at most one positive N with `|4DN−p|≤N+1`.
+
+**Improvement.** The whole theorem of §§1–3 holds whenever the head test passes. Both tests pass automatically for
+
+    p ≤ 8D²−11D.                                                    (7)
+
+Indeed §2 works with ρ replaced by λ in (2)'s bounds. A reduced nonempty word starting A sends the imaginary axis into the disk `|z|≤2mλ`; one starting B has image in `|1/z|≤2kλ`. Use the same induction, since `1/(2k−2kλ)=2mλ` and likewise on the other side. Thus `|e|≤(|a|+|b|+λ)/(1−λ)<3|ab|`, hence `ab>0` and `p>(4D−3)ab≥5ab`. If needed reflect both tapes by negating exponents; this makes a,b positive and does not change h. The case `CF≠0` requires (6) by (1) and (2). The rest of the proof does not need `p>3Dab` or the original threshold.
+
+If (6) holds, divide the triangle bound by `λ|h|` to get
+
+    1/λ ≤ ab+2−λ+(1+λ)|e|
+        ≤ (2ab+3−λ+2λ²)/(1−λ),
+
+since `a+b≤ab+1`. Thus `4D≤2ab+4−λ+2λ²+1/(1−λ)<2ab+6` and `ab≥2D−2`. But then
+
+    p ≥ (4D−20/17)ab−23/17 ≥ 8D²−(8+40/17)D+1 > 8D²−11D.
+
+This also shows that any N in the single-row test under (7) is `<2D−2` (its bound on `|e|` is stronger). The row intervals are then disjoint since `N+1<2D`.
+
+**Controls.** In the order `13,37,97,181,193,3361`, take `D=2,5,5,23,5,29` respectively. All have a positive winding-one word with exactly that ET multiplier by §4; all but 13 and 193 satisfy (7). For 13 and 193 use `(1−λ)|4DN−p|≤N+1+λ`: respectively `N=2,10` alone survive, `e=3,7`. Taking `λ<.147,.053` respectively, (6) requires `|h|≤1` by
+
+    (1−λ|e|)|h| ≤ λ(N+1)+λ²|e|+1/(4D).
+
+Neither `h=±1` passes (6) by substitution. For 3361 this is **a different range** from §4: `D=29<√3361`. There is no assumption on the least odd winding subject to the *unscaled* Fricke symmetry.
+
+**Why not all D?** At `p=3361, k=2, m=1` take X in the scaled generators `A²,B` with successive signed powers
+
+    (1,−2,−4,−4,1,−3,395).
+
+Direct multiplication gives `X₂₁=2p X₁₂`; hence `Y=ΔXΔ⁻¹` is the transpose rescaled back into L, with the reversed list of powers negated, beginning B. Its ν is `−1`: the sums of X signs including and excluding the two ends are `−1,−3`, respectively (EISEN (5) and [WINDSEMI](../z116/WINDSEMI.md) §§5,18 or just multiply with the Φ product law). There is **no** even multiplier by §4. In §2 this word has `(a,b,e,i,j,C,F,h)=(1,395,−201,−2,−3,602,7,−19)`. Nonzero winding, even on the exactly tilted symmetric locus, is not by itself a positive primitive at its own D.
+
+## 6. The signed normal form and the exact multiplier
+
+Assume both tests of §5 pass. This section strengthens the result on the actual **twisted Fricke** sector. Let `T=[0,−m;k,0]` as in §3. On a leg put
+
+    (X,Y)* = (T Y⁻¹ T⁻¹, T X⁻¹ T⁻¹).
+
+This reverses a path of markings and is an involutive anti-automorphism on loops. Indeed `T P⁻¹ T⁻¹=P/p` for either marking P. In scaled generators `A^k,B^m` it takes the two run lists in reverse order with letters exchanged and powers negated, and swaps the tapes. On loops at Δ it is the half-turn rule with parameter **`pk/m`**, not p: for a fixed pair
+
+    X₂₁=(pk/m) X₁₂,        X W X W=1 projectively,       W=T Δ.     (8)
+
+Conversely the entry equation gives star symmetry. In particular every positive winding-one packet with *exact* multiplier D can be realized this way by taking `I=J=1` in §3.
+
+**Theorem.** A signed star-fixed pair at Δ of odd winding exists iff there is a positive star-fixed pair at Δ of winding one, iff there is an ET Type II tuple at p with **multiplier D itself**. From the signed pair one can strip out a single star-fixed packet **without moving the center** except for a chart change and possibly exchanging the two portals (§7). No positivity of the original path, minimality or projected loan is required.
+
+**Normal form.** Use the following factors with their actual endpoints. Whenever a list of factors is read as a product, consecutive markings must match.
+
+1. Nonzero simultaneous parabolics of §3 at either marking, using T to give the list at `Δ′`.
+2. If the unique row N exists, put `e=4DN−p`. For `e≠−1`, take all ordered pairs of distinct signed labels `z=(a,b), z′=(a′,b′)` with
+
+       ab=a′b′=N,                z≡z′ mod e
+
+   componentwise. Set
+
+       S(z,z′)=( A^(ka) B^(mi) A^(−ka′),   B^(−mb) A^(−kj) B^(mb′) ),
+       i=(b−b′)/e,            j=(a−a′)/e.
+
+   Use these at Δ, and their T-conjugates at `Δ′`.
+3. For `e=−1` use instead the portal changes `L(z)` of (5), `ab=N`, from Δ to `Δ′`, and their inverses returning. Indeed `T L(z) T⁻¹=L(b,a)⁻¹`, applying conjugation on both tapes.
+
+Here the same-row assertion does work: (3) gives `ab=CF` and `|e|=|a/j+b/i|≤|a|+|b|≤ab+1`. It is `S((a,b),(−C,−F))` in case 2; conversely the equations of distinct labels imply (1) at `h=0` since `ai=−b′j` and `−ia′=bj`. When `e=−1` the same factor equals `L(z)L(z′)⁻¹`. Thus §§2–3 give generation by this list even in the signed case.
+
+Reduce by adding adjacent parabolics of the same kind at a marking, cancelling inverses, and combining `S(z,z′)S(z′,z″)=S(z,z″)` within each marking (delete a loop with identical labels). These are matrix identities on both tapes. A reduced list is unique.
+
+To prove this, every nonempty reduced list evaluates to **nonempty words**. Indeed in the first tape at Δ a nonparabolic piece enters the product with an initial A power and, for an S, leaves it with a final A power. At `Δ′` the analogous letter is B; (5) and its inverse fit both conventions. When two such ends meet, cancellation of their outer exponents is exactly equality of the incident labels (one coordinate fixes the other at N), which is precisely an allowed reduction. At `Δ′` use `(b,a)` instead of `(a,b)` as label after crossing by L. With a single intervening parabolic using the same letter the sum cannot vanish: in scaled units its exponent is a nonzero multiple of p and the outer magnitudes are ≤`N≤p/(4D−2)<p/2` by the row inequality. Longer strings of parabolics alternate and the same bound applies at their two ends. All interior runs of S are nonempty. This proves nonemptiness after merging; alternatively the second tape gives the same argument with the roles of the letters exchanged. To compare two reduced lists form the inverse of the first followed by the second and remove their common initial factors. A first unequal pair can combine only to a nonzero parabolic of the same kind or to an S retaining both outside labels. Neither allows a new reduction at its outside edges. Thus two unequal lists cannot represent the same pair.
+
+**Center factor.** Star preserves the normal-form rules. At Δ it takes `S(z,z′)` to `S(σz′,σz)` for `σ(a,b)=(−b,−a)` (likewise in the T-conjugate list). It exchanges the two parabolic kinds, and takes `L(z)` to `L(σz)⁻¹`. As in §3, weights are zero on parabolics and portal changes. On S they are zero or ±1 and unchanged by star: the two endpoint labels have either the same sign in both coordinates, giving zero, or opposite signs, giving sign a if `e>0`, zero if `e<0`, by (3)'s formula. Consequently a star-fixed signed loop of odd winding has a middle factor S of weight ±1 fixed by star; its list has the form `R S R*`. At its own marking S has `a′=−b, b′=−a`, so `i=j=(a+b)/e` in the Δ chart, with all four powers a,b,i,j of one sign. Invert S as needed and undo T if necessary. This gives a positive packet at Δ with `I=J=1` and multiplier D as claimed. ∎
+
+## 7. Where is the actual half-turn?
+
+We keep p fixed. In particular we do **not** use the prime slit theorem for the lifted level `pD`. The algebra of that lift, for comparison, is that `(a₀,b₀,d,D)` pays at p iff `(Da₀,Db₀,d,1)` pays at `pD`; conversely both exterior exponents on the latter single-field line must have the mark D. In the scaled symmetric word this is conjugation by `diag(1,m)` on X; its A powers now have step D, the B powers step one, and (8) becomes ordinary Fricke at `pD`. The transfer is exact at winding one but the **marks** matter, as opposed to just having some word at the composite. This is different from the clean Type I square lifts and strict secants of [MULTIPLIER](../z120/MULTIPLIER.md) §§1–3.
+
+**Coarse chart.** The natural domain for L is
+
+    C={ x∈ℍ : |Re x|<m,    |x|²>|Re x|/k }.
+
+Its sides are the verticals at `±m` and semicircles on `[0,±1/k]`; T maps it to itself, exchanging the two types. This is a Schottky domain, not the ordinary double Farey cell when `D>1`. The tessellation and free tile tree follow directly: crossing outwards at the sides goes to `B^(∓m)` or `A^(±k)` respectively by the shear formulas. The exterior half-planes have disjoint interiors, and each generator sends the complement of the closed exterior at the opposite side into its own exterior. Hence distinct translates of the domain are disjoint, and the translates past a given side have exactly the corresponding initial letter. They cover apart from sides: join any point generically to the imaginary axis. The side set is locally finite (all are ordinary determinant-one Farey edges), so membership can be continued across each successive side by the neighbor rule. This also proves the tree itinerary claim. For a second tessellation use `Δ⁻¹` of these tiles; its coordinates still refer to the original g plane. This changes neither the reduced word in L nor its expansion in the ordinary shears. We make **no** claim that an arbitrary pair of overlapping coarse tiles has its *ordinary* small tiles overlapping.
+
+**Open center.** For a signed star-fixed loop X let its center be the fixed point of `XW`, a nonidentity orientation-preserving involution (W interchanges the two coarse systems, as does `XW`; the matrix `XW` has trace zero by (8)). It does not lie on a side of either system. Indeed a line through the center is preserved, while the two types of sides are exchanged between systems: `XW` sends f A-sides to g B-sides and f B-sides to g A-sides. For the check one can conjugate the whole picture by `diag(1,m)`, replacing `(k,m)` by `(D,1)` and preserving each marking. Then an f A-side has one endpoint of color 0 modulo 2; the other is of color 1 or ∞. A B-side has colors ∞ and 1. This holds in both systems because L and Δ preserve the colors. They cannot coincide. These arguments use actual coarse geometry upstairs, even though X need not be positive.
+
+Let the two center tiles be `U C, V C` in the respective charts; `U,V∈L`. The matrix at the center is `M=V⁻¹Δ U`. Since the half-turn takes the second tile back to the first, `U=X T V T⁻¹`, hence `X=U T V⁻¹ T⁻¹`. With `J=diag(k/m,1)` we have
+
+    Δ X J⁻¹= V M J⁻¹ Vᵀ,
+
+which is symmetric. When the winding is odd it is **negative definite**. Indeed `X₁₂=2m l, X₂₁=2pk l` imply `X₁₁ X₂₂=1+4pD l²`, and `X₂₂≡1 (4D)`. For `q=|X₂₂|>1`, reciprocity gives `χ_p(X₂₂)=(p|q)=(−D|q)=sgn X₂₂` since `q≡±1 (4D)`; the q=1 case gives the same conclusion. Apply EISEN (5). This implication is reversible.
+
+Consequently actual negative center states are exactly
+
+    M=[−u,2m z; 2k z,−v] ∈ L Δ L,      u,v>0,
+    u v−4D z²=p,          2|z|<min(u,v),            z∈ℤ.             (9)
+
+In fact the two center coordinates are `(2m z+i√(pm/k))/u` and `(−2m z+i√(pm/k))/v`: solve the fixed equation of `T M` and apply T. The inequalities in (9) say precisely that these points are in C. Conversely, factor `M=V⁻¹Δ U` and use `X=U T V⁻¹ T⁻¹` as above: symmetry of `M J⁻¹` implies `ΔXΔ⁻¹=J⁻¹XᵀJ=V T U⁻¹ T⁻¹` in L; the signs give odd winding. Thus membership in (9) is *signed*, and concerns a lift of the very same center, not just some congruence sign.
+
+**Preservation.** Now assume both tests of §5. In §6 write the leg R from Δ to P as `(U₀,V₀)`, the centered S at P as `(S₁,S₂)`. If the loop has a negative center, the factorization `R S R*` gives
+
+    X W=U₀ (S₁ T P) U₀⁻¹,            Δ U₀=V₀ P.
+
+Thus the center has exactly the same relative matrix as on the middle leg at P: the simultaneous chart changes are `U₀,V₀`. Inverting S if necessary moves the center by `S₁⁻¹` and the other chart by `S₂⁻¹`, again preserving M. If `P=Δ′`, conjugating by T carries both markings and both charts to the Δ problem, replacing M by `T M T⁻¹` (`u,v` exchanged and z negated). This possibility requires portal change (5), hence `e=−1` in the single row. But the nonzero middle factor S requires `e>0`. Thus in fact **there is no change of portal** in the odd case.
+
+Explicitly a positive centered three-run pair has `a,b>0`, `a+b=d e`, `p=4Dab−e`. Put `l` nearest to `b/e` (no tie), `z=l e−b`. The center tiles then are
+
+    U=A^(ka) B^(ml),         V=B^(−mb) A^(−k(d−l)).
+
+Here `0≤l≤d`, `U T V⁻¹ T⁻¹=X`, and direct multiplication gives `u=e`, `v=(p+4D z²)/e` in (9). The first inequality `2|z|<e` holds by rounding. Also `ab≥|z|(e−|z|)` since `a≡−b (e)` and both are positive. Thus `v≥4D|z|−1`, giving the remaining strict inequality (immediate if `z=0`). So these are the actual coarse tiles by the fixed point computation. Compare the ordinary asymmetric cuts in the concurrent ORBIT lane: the ordinary cell through which one can *extend* a fold need not contain the fixed point. At 3361 with `(k,m)=(29,1)` take `a=1,b=29,d=10`: `z=1`, `(u,v)=(3,1159)`. The real part in the first chart is `2/3` and the reciprocal condition in the second chart has `|y|²/|Re y|=3/58<1`. It fails in the ordinary g tile but passes the coarse test `>1/29`.
+
+## 8. Can one supply the center without supplying the packet?
+
+The preceding descent has a limitation stronger than just the ET test in the conclusion. Assume both tests of §5, and take a proposed negative M with the signs, shape, determinant and inequalities of (9), without yet assuming double-coset membership. Write `u=e` and `N=(p+u)/(4D)`.
+
+**Exact reachability.** Membership is equivalent to `N∈ℕ` and an ordered factorization `N=ab` with `b≡−z`, `a≡z mod u`. Necessity follows from §§6–7, including the no-portal observation; sufficiency follows from `d=(a+b)/u` and the explicit center computation. Thus even *signed* access to a prescribed negative center need not be easier than knowing a particular marked factorization. The resulting signed subgroup period may still be useful if supplied by an independent global construction, not by solving (9) in advance.
+
+**A local impostor in the same row.** There are arbitrarily large hard primes where a putative negative center passes even the **full simultaneous congruence closure** of the double-coset test, has its first tile in L exactly in the factorization below, but is inaccessible. Impose
+
+    p≡1 (840),     p≡−11 (52),      p≡−1 (11),
+    D=(p+11)/52,     k=D,   m=1,   M=[−11,6; 6D,−(8D−1)].
+
+These progressions are compatible and reduced, so apply Dirichlet. Keep D large. The primes are soluble via ★ from `p=11·((p+1)/11)−1`. The shape, determinant, signs and inequalities in (9) hold; `u=11`, `z=3`, `N=13`, `e=11≤N+1`. The only positive factorization up to order gives sum 14, not divisible by 11, so no access. More strongly there is no nonzero signed period even without prescribing that center: by (7) the single row is N, and every positive pair would contain a positive three-run factor with `ab=N`, `e=a/j+b/i` from §6. The endpoints `z′` there would have to be negative, with `a′b′=13`, `a′≡a, b′≡b mod 11`. The residues of 1 and 13 are 1 and 2, none a negative of either. This uses all multiples of D, not just D.
+
+To check the congruence claim, write `K=8D−1`. Choose `U=A^(Dn)` with `n≡−3/K mod p`, so its bottom row spans the row line of M modulo p. Then `V=Δ U M⁻¹` is integral of determinant one. In fact
+
+    V=[−K,−6; −2D(nK+3)/p, (−12Dn−11)/p],
+
+so both diagonals are 1 modulo `4D` and the off-diagonals are multiples of `2,2D` respectively. This places V in L modulo **every** integer. Indeed at a prime power if the top-left entry is a unit we can clear the left column and then top row by the allowed shears. The residual diagonal is `diag(t,1/t)` with `t≡1 mod gcd(4D,modulus)`. To realize it use the product of upper and lower shears with entries 2 and `2D r`, where `4Dr=t−1` modulo the prime power; this has first diagonal t and can be cleared as above. If the top-left entry is a nonunit, the prime does not divide `4D` and a preliminary upper shear makes it a unit. CRT isolates each prime power by choosing the integer exponents zero on the others. Thus `V⁻¹Δ U=M` holds with both factors from L to arbitrary simultaneous finite precision, but not exactly with both factors from L. This is an obstruction to this *particular* replacement of signed reachability, not to varying D or allowing unrelated exits.
