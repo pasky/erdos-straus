@@ -6,7 +6,8 @@ Result: At infinitely many soluble hard primes the joint height minimum is attai
 Label: PROVED relative to the divisor bound and the prime number theorem in fixed progressions (§§1–4, elementary algebra and reciprocity); CONDITIONAL on the prime tuples conjecture for the same conclusion with the product bound dropped entirely (§5). For each sufficiently large P, then arbitrarily large p depending on P.
 Scope: A variational obstruction, not ES or a counterexample. The feasible set includes all ordinary triples and all deep one-odd 2/p donors. This is a minimum of the height in §1, **not** of the debt alone. The odd donor denominator is deliberately not a paid level.
 Result (R2): Joint opposite-center determinants of max norm ≤3, or equal of absolute value 4, pay at a signed pair. The height is <8 times the least nonresidue; when both primary denominators are large the optimizer forces exact complementary labels and, absent ES, a restricted Pell equation (the balanced branch admits a strict descent). Label: PROVED (elementary, §§7–10; no supply at the paying threshold).
-Review: R1 §§1–6 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_MINIMUM_OPUS.md) `531a42788` on `f90e6f480`, ACCEPT-WITH-FIXES (applied): hand check throughout, independent §2 modular replay at scaled-down cutoffs and toy §§3–4 checks, not literal asymptotic ranges, prime distribution inputs, priority or global search. R2 §§7–10: none yet.
+Result (R2 extension §§11–12, PROVED elementary): At a small-primary minimizer with nonzero gaps, an extreme label ratio forces opposite signs, and if unpaid, unequal gaps and a repeated-digit recurrence from two explicit seeds.
+Review: R1 §§1–6 cross-model [Opus 5.5](../../data/z122/xreview/REVIEW_MINIMUM_OPUS.md) `531a42788` on `f90e6f480`, ACCEPT-WITH-FIXES (applied): hand check throughout, independent §2 modular replay at scaled-down cutoffs and toy §§3–4 checks, not literal asymptotic ranges, prime distribution inputs, priority or global search. R2 §§7–12: none yet.
 Triage: METHOD-CX (R1); NULL for R2 unless a threshold can be forced.
 STATUS delta: none
 
@@ -270,3 +271,53 @@ Two other transfers do not require optimality; take any balanced pair of §9 wit
 2. In all classes put $r=[-p]_{2d}$, $D=(r k-1)/(2d)$, $v=(p+r)/(2d)$. This is [MIRROR §18](../z111/MIRROR.md)'s charge, $0\le D<k$. If $D=0$, $2d\mid p+1$ pays as in §8. If $D>0$ and $k\le q_0$, every divisor of D has positive sign. For $g=(v,D)$, the modulus $2dg$ therefore remains negative, $r,k$ are still the two least residues of $-p,-1/p$ and the charge is $D/g$. If $D\mid v$ there is an actual exit: $p=r k(v/D)-r-v/D$ with $rk-1=2dD$ negative. This is the five-slot lemma ([FOREST_DEEP_ASTRA §2](../../FOREST_DEEP_ASTRA.md)): the two ends of this word have opposite signs by reduction modulo p, so a slot is divisible by four and its displayed formulas pay. Unlike the balanced descent, the new modulus need not be twice an odd prime or below p. This use only needs the congruences, not eligibility for the original search.
 
 **Remaining problem.** A genuinely small *joint* norm would suffice (through 3 with both signs of both errors), but the upper bound still grows with $q_0$. A proposed improvement from one layout should respect that the balanced seed itself attains primary error two, even when $q_0$ is arbitrarily large, while its other error is at least $2q_0$. An opposite-color approach must therefore use the small-primary-denominator alternative of §9. There is still no force for the necessary opposite residues there. Even on the balanced branch (9) restricts negative factors, not the actual inverse digit in either companion row. In particular a small **l** is not a small **k**; the divisibilities at $pl-1$ cannot simply be used at $pk+1$. The argument uses p fixed and actual classes and factors throughout, with no passage from near coincidence to coincidence by density. No proof of ES or eventual ES.
+
+## 11. Small-primary alternative: a second reduction on the actual minimizer
+
+I use the director's question about $W\mid E+A(b-W)$ from the ORDER lane. The sign matters: one can get a **linear** bound for two negative labels. With one negative I get a rigid residual branch instead. Here and below a drop in *auxiliary* data is not assumed to be a new eligible pair at p.
+
+Orient by $E\le W$. Assume $AB\ne0$, and write $D=b-W$, $y=H-G$, $M=a/E$. Then
+$$ W\mid E+AD,\qquad F D+E(y-D)=(E+AD)/W,\qquad
+ \frac D b<\frac y H=\frac F K-\frac B{K H}. \tag{10}$$
+Indeed $by=DH+1$ and $EK=aF+1$ give these formulas on substitution. If $E+AD=0$, then $F D=E(D-y)$ and $(F,E)=(y,D)=1$ give $E=D$, impossible modulo four.
+
+If $M>2(\Gamma+1)$ then $K>MF$, $H\ge(K-|B|)/F>\Gamma$, hence $D/b<2/M$ and $\Gamma D<W$. Thus (10) gives
+$$ E+AD=W,\qquad A>0,\qquad 4\mid A,\qquad FD=E(D-y)+1. \tag{11}$$
+In particular $a\equiv-D\bmod E$ and $b\equiv D\bmod W$, so $\chi(u)=-(D/E)=-\chi(w)$ by reciprocity since $D\equiv1\bmod4$ and $E\equiv W\bmod D$. **Two negative labels therefore force $4u\le2(\Gamma+1)E$**. Applied at the minimum with §9's small E, this gives $u\ll q_0^{3/2}\sqrt p$.
+
+For **either** sign pattern assume the wider exception $M>8(\Gamma+1)$. Now $E/D=b/D-A-1>3(\Gamma+1)$. Put
+$$ r=(a+D)/E,\quad t=r-A-1,\quad x=D-y,\quad X=tx-F,\quad Y=r y-H. $$
+Here r is integral, $r\equiv3\bmod4$, and $t>2+2\Gamma$, $t\equiv2\bmod4$. We have
+$$ E=tD-X-Y,\quad K=rF-x,\quad xY-yX=1,\quad B=xy-FY. \tag{12}$$
+Indeed (11) gives $x\ge0$, $K=rF-x$. Also $D H=b y-1$ gives $H=E-F+(A+1)y$, which yields (12). At $x=0$ we have $F=D=1$ and $\chi(u)=-1$ by (11), so §7 pays.
+
+**Two-seed theorem.** Except for that payment, $x,y$ come from one of just these data $(x_n,y_n;x_{n+1},y_{n+1})$:
+
+|depth n|seed|
+|---|---|
+|even, $B>0$|$(B,1;-1,0)$|
+|odd|$(1,t+B;0,1)$|
+
+In either case iterate $x_{i-1}=t x_i-x_{i+1},\ y_{i-1}=t y_i-y_{i+1}$ to index zero. Then $(x,y;X,Y)=(x_0,y_0;x_1,y_1)$, and (10)–(12) fix all original labels. In particular this describes **every** large-ratio exception at the minimum with one digit t, a parity and a repetition count once A,B are given. It is not a converse: the two original divisibilities involving p still have to hold.
+
+*Descent.* If $Y<0$, then $B\ge F>\Gamma$ by (11), impossible. At $Y=0$ we are in the first seed. If $Y>0$ then
+$$ Y=(xy-B)/F< y,\qquad 0\le X=(xY-1)/y<x,$$
+using $F/x>E/D>3(\Gamma+1)$. At $X=0$, $x=Y=1$ and $y=t+B$, as in the second seed. Otherwise replace the pair of vectors $(x,y;X,Y)$ by $(X,Y;X',Y')$ where $X'=tX-x$, $Y'=tY-y$. Both identities $XY'-YX'=1$ and $B=XY-xY'$ hold; the latter also equals $XY-(tX-X')Y'$ as required. This is a strictly decreasing step in the first vector.
+
+To continue, $Y'<0$ would give $X'<0$, $x>tX$, and $B=XY+x|Y'|>\Gamma$. If $Y'\ge Y$, then $x\le X+\Gamma/Y$ and $Y'\le Y+\Gamma/X$ by $x>X$ and $B=XY-xY'$. Hence $X'=(XY'-1)/Y\le X+\Gamma/Y$, contradicting $tX=x+X'$. Thus $Y'=0$ or $0<Y'<Y$; in the latter case $0\le X'<X$, as needed. Finally $D_i=x_i+y_i$ has $D_{-1}=E$, $D_0=D$, so $D_i\equiv(-1)^i\bmod4$ by $t\equiv2$. The value of $D_{n+1}$ in each seed forces the indicated parity.
+
+## 12. What remains of p after the second descent
+
+For the exception of §11 write $U=A+1$, $C=1+rU$ (a positive multiple of four). Then $b=E+U D,\ a=r E-D$, so $CE=Ua+b$. Since $p=aS-E=b(Z-1)+D$, we have $aS\equiv-AD\bmod b$ and $a\equiv-CD\bmod b$. Here $(D,b)=1$ by (11), so there is a positive integer $v$ with
+$$ v b=CS-A,\qquad Cp=vab-a-b. \tag{13}$$
+This is the actual candidate $p(C/4)=4uvw-u-w$, not a word with erased multiplier. Set $b_i=D_{i-1}+U D_i$, so $b_0=b$. Then $b_{i+1}\equiv-U b_i\bmod C$ by the recurrence. At the two seeds $b_{n+1}$ is respectively $B-A$ and $t+B+1+U$. Since $U(t+U)\equiv-1\bmod C$, it follows that
+$$
+\begin{array}{ll}
+ v(B-A)\equiv A U^{n+1}\pmod C & (n\text{ even}),\\
+ v((B+1)U-1)\equiv-A U^{n+2}\pmod C & (n\text{ odd}).
+\end{array} \tag{14}$$
+Either equality holds in the integers or the sum of the two absolute sides is at least C. Thus exceptionally long t at fixed depth cannot keep v small without this exact constraint. Neither congruence can just be discarded on returning from the auxiliary descent.
+
+**Equal defects leave no wide exception without payment.** In the even case $B=A$ contradicts (14), since $(U,C)=1$ and $0<A<C$. In the odd case let $P_{-1}=0, P_0=1$, $P_{j+1}=tP_j-P_{j-1}$. The second seed gives $x=P_n, X=P_{n-1}, y=P_{n+1}+B P_n$. Thus $W-H=(r-1)x-X-y=(A-B)x=0$, forcing $E=K$ by (4) and $H>G$. The §8 boundary payment follows. In particular every equal-defect minimizer either pays or satisfies $4u\le8(\Gamma+1)E$. This uses the two orders simultaneously; a single Farey gap imposes no second recurrence (12).
+
+The unresolved small-side cases are the moderate ratio and the two priced seeds with unequal gaps. The recursion makes the latter explicit but it need not preserve p on intermediate steps. There is still no proof that an optimizer can be made terminal, here or in the unbalanced Pell case of §9.
