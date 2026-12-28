@@ -130,3 +130,47 @@ For `z|m`, reciprocity gives `χ(z)=(z/3)`. So a negative divisor pays at 3, and
 At **2521** the I launch `s=1,u=1891,x=29,y=326` pays at 15. The first hard prime missing a negative launch at five on both sheets is **3049**. Among 1005 hard primes below `4·10⁵`, 174 miss on both sheets, 421 on II and 358 on I (EVIDENCE, Opus engine, review S2–S3). One simple joint miss is **14281**. The respective `m` are `3571,10711`, primes `1 mod 3`; the `n` are `2·1787,2·26777`, both odd cofactors prime `2 mod 15` (trial division). This is not an ES failure: `1/3572+1/8054484+1/76517598` works (z72 ROUND2).
 
 **Gap (Assessment).** The signed restart reaches an inventory with an actual negative factor, not necessarily one where its residue can be adjusted as at 15. Outside shift three there is no general way here to force a second split of `su+Gd` with the two required residues. The signed determinant test (1) imposes an additional restriction even with arbitrary partner levels. Other descents and ES remain open.
+
+## 7. Iterating opposite-diagonal drops through the dyadic stall
+
+**Theorem (PROVED rel. Dirichlet GRH, fixed-AP PNT, standard second derivative and Erdős–Turán bounds; activation rel. [REM](REM.md) §4 at `b774e1d91`, hence UNWIND §9; review pending).** At every sufficiently large hard prime there is a chain of `J≫log log p` strict drops, each by the **first** row of REM (12) with a different diagonal and divisor product. At every site `χ(q)=−1`, all four exponents are positive, `v` is least activating, `p>16 max(w,r)²`, and no further decrease is possible at fixed `(q,z)` of REM (3). In particular the opposite prefix is compulsory given `(u,v)`. The defects fall from `p^(.5+o(1))` to `≪p^.4`. Without GRH one can still take the chain with only the final sign imposed and last defect `≪p^(.5−.00005)` (using UNWIND §12.2's short twist). This does **not** give a step after that, let alone `r=1`. The signs fail on squares; as before, prime-level activation is used and no even-multiplier or restricted-line terminal is promised. Dirichlet GRH status: [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed.
+
+**The missing freedom.** In REM notation `q=4st−1, Q=4uv−1, w=qu−pt, r=4vw−q, z=sw`. Instead of taking `Q` alone, demand `vδ|q` and `δQ≡−1 mod 16t`. The reset is
+
+    q'=δQ,    u'=q/(vδ),    t'=4t,    w'=4w−q/v=r/v.                 (7)
+
+Indeed `q'u'=pt'+w'`. Also `z'=s'w'=r U/(4vt)` with `U=(q'+1)/4`, as required. The multiplier `δ` corrects the dyadic residue even when `u` is odd (so (13) fails). If the next `v'` is least then `r'<4w'=4r/v` (equality cannot occur). We force future divisibilities **before** choosing the initial site.
+
+**Congruences.** Put `H=log p`, `E_i=100·20^i`. Let `J` be the largest even integer with `20^J≤H^(1/4)`, `t_i=4^(i+1)`, `L=4t_J≤H` for large `p`. In the signed version take distinct primes `h_i∈[H^10,2H^10]`, `h_i≡1 mod L, χ(h_i)=−1` for `0≤i≤J`. These exist by the standard GRH von Mangoldt sum bound: project to 1 mod L and weight by `(1−χ)/2`. The weighted main term is `H^10/(2φ(L))`, error `O(H^5 log²(pLH^10))` including prime powers; the twisted characters are nonprincipal since `p∤L`. In the other version use `h_i=1`.
+
+For `i<J` take primes `v_i∈[H^(E_i),2H^(E_i)]` and distinct primes `b_i≤H` congruent to 5 mod 8. Start `q_0≡−1, u_0≡1 mod L`. Working modulo L (all denominators odd), at step i choose `δ_i=b_i^a`, `0≤a<t_{i+1}`, congruent to `(1−4u_i v_i)^(−1) mod 4t_{i+1}`. This works since 5 mod 8 generates the units 1 mod 4 at every dyadic precision, by successive squaring. Thus `δ_i≤H^(E_i/5)`. Iterate (7) modulo L; all `u_i` are odd, `q_i≡−1 mod 4t_i`.
+
+Impose `h_0|u_0` and `v_i δ_i h_{i+1}|q_i` for all `i<J`. These are independent linear congruences on `q_0,u_0`: `q_1=δ_0(4u_0 v_0−1)`, and
+
+    q_{i+2}=δ_{i+1}(4v_{i+1} q_i/(v_i δ_i)−1).
+
+The rational affine coefficient of `q_0` (even i) or `u_0` (odd i) is a unit at the fresh odd primes being imposed. CRT leaves one progression per variable, each of modulus `p^o(1)` since `Σ E_i log H=o(log p)`, and all divisions now hold integrally by induction. In particular `h_i|u_i`.
+
+**Simultaneous rounding.** The last error is
+
+    w_J=4^J[(q_0−γ)u_0−pt_0−αq_0−β],
+
+by expanding `w_{i+1}=4w_i−q_i/v_i`, with rational coefficients of absolute size at most `p^o(1)` by the affine recursions. For `√p≤q_0≤2√p` on its progression take the next `u_0` on its progression above `F(q_0)=(pt_0+αq_0+β)/(q_0−γ)`. We may require
+
+    p^(−σ)/4^J < u_0−F(q_0) < 2p^(−σ)/4^J,                          (8)
+
+with `σ=.1` in the signed version. Indeed the normalized rounding phase (residue minus F, divided by the `u_0` modulus), in progression-index coordinates, has second derivative of absolute size `p^(−.5+o(1))` and interval length `p^(.5+o(1))`. Through frequencies `p^.13` both normalized second derivative terms are `≤p^(−.185+o(1))`. Erdős–Turán gives discrepancy `O(p^(−.13))`, sufficient even after dividing the window by the modulus.
+
+Without GRH use `σ=.00005` and restrict to `χ(q_J)=−1`. This is a fixed sign times a translated χ in the same index (J even and the slope is a unit mod p). Through frequencies `p^.001`, Taylor expansion on blocks of length `⌊p^.29⌋` has error `O(p^(.001+.87−1+o(1)))` by the third derivative bound. UNWIND §12.2 gives normalized twisted sums `≪p^(−.00015)` including frequency zero, the last incomplete block being negligible. The negative subsequence thus has density `1/2+o(1)` and discrepancy `O(p^(−.00015) log p)`, enough for (8).
+
+**Signs, sizes and strictness.** Now `w_J≍p^(.5−σ)` and `u_0≍√p`. For `i≤J` both `q_i,u_i` lie between `√p H^(−E_i/4)` and `√p H^(E_i/4)` by (7): the next sizes cost at most `H^(2E_i)` either way. Backwards, `w_i=(q_i/v_i+w_{i+1})/4>0` and `w_i∼q_i/(4v_i)` for `i<J`, uniformly, since `q_i/v_i≥√p H^(−1.25E_i)/2` whereas `w_{i+1}≤√p H^(−10E_i)` by induction and (8).
+
+Where needed choose `λ_i=h_i` (otherwise 1) to make `χ(λ_i q_i)=−1` in the signed version. Replace `(q_i,u_i,v_i)` by `(λ_i q_i,u_i/λ_i,λ_i v_i)`; at J change only the first two, then choose its `v_J=⌈q_J/(4w_J)⌉` using the changed diagonal. Every `w_i` and every earlier `Q_i` stays unchanged; (7) holds with `δ_i` replaced by `λ_{i+1}δ_i`, still a divisor as required. For `i<J` the changed defect `λ_i v_i w_{i+1}` is positive and `<4w_i` by the size separation, so those `v`'s too are least. All drops are strict by (7), with the asserted size and activation tests. Since `w_i` is odd and `t_i` dyadic, REM (3) is already at its floor; dividing an odd `u_i` by the chosen odd `λ_i` never repairs (13). Both levels increase, `q_i` increases (`q_{i+1}≥√p H^(.75E_i)` before scaling), and `z_i` decreases: before J it lies between `p H^(−2E_i)` and `p H^(−.25E_i)` after scaling; `z_J=p^(1−σ+o(1))`.
+
+**Small arithmetic instance (one-engine EVIDENCE, not the asymptotic parameters).** At prime `7905269689≡289 mod 840`, the rows `(q,u,t,v,w,r)` are
+
+    382175    20685  1       5  20186  21545
+    2068495   15287  4     121   4309  17061
+    96185791   1315 16  170543    141    461
+
+Here `δ=5,13`. Direct substitution, trial division through 88911 and Euler's criterion check (7), `p>16 max(w,r)²` and all three negative signs. Even at the initial even `w`, `t=1` gives the same fixed-product floor. The construction does not force fresh factors of the last diagonal: the CRT and rounding costs for an unbounded continuation all the way to a unit error are not controlled.
