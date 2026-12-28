@@ -2,23 +2,23 @@
 
 ## §0
 
-Result: Rotation of both tiles interchanges switches and repeats on actual walks. At the opposite portal T a return of winding strictly below `√p/2` forces a sharp near-square shape; a small centered divisor then pays Type I even without a half-loan.
+Result: The least total letter length of an odd directed O return is `2√p+O_η(p^(1/6+η))` at every sufficiently large prime `p≡1 (4)`, even requiring both tape lengths even. Rotation interchanges switches and repeats. At the opposite portal T the least odd winding is `√p/2+O_η(p^(1/6+η))`; a strict undershoot forces a sharp near-square shape, with a Type I exit under the extra divisor condition (9).
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8, MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. No external priority check.
 
-Scope: `p≡1 (8)` prime. Full undeleted graph. Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
+Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–8. Full undeleted graph. Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
 
 Review: none
 
-Triage: NULL (opposite-portal rigidity, conditional exits at a supplied center)
+Triage: RECORD proposed (§§6–8, pointwise length in the winding relaxation; internal repository comparison only), NULL (opposite-portal rigidity, conditional exits at a supplied center)
 
-STATUS delta: none
+STATUS delta: proposed addition within §1B odd winding, subject to cross-review: “For `p≡1 (4)` the least total letter length of an odd return is `2√p+O_η(p^(1/6+η))` (even allowing only even individual lengths); not the same optimization as least winding. PROVED rel. z123 EXIT §§6–8 incl. FLOW and congruence expansion.”
 
 |Screen|Application|
 |---|---|
-|F1 odd squares|The negative fixed form has `U,K≡3 (4)`, `p≡−z² (U)` with z a unit, impossible at an odd square. A positive fixed form need not have this obstruction. No descent of a scaled solution at a square.|
+|F1 odd squares|The lifted endpoint construction needs a nontrivial χ, impossible at an odd square. The negative fixed form has `U,K≡3 (4)`, `p≡−z² (U)` with z a unit, impossible at an odd square. A positive fixed form need not have this obstruction. No descent of a scaled solution at a square.|
 |F2 numerator eight|The shear widths are both two. No doubling of an ET multiplier in either decoder. 131 is outside the domain; 241 is not claimed to have any 8-payment.|
-|F3 composite zeros|Primality makes the determinant-p charts genuine cells via the row-line criterion; the prime-level construction and generation of paths between cells do not apply at 4545. No shortening at all composites.|
+|F3 composite zeros|The bounded label count per row line in §§7–8 and the crossing counts use prime level. Primality makes the determinant-p charts genuine cells via the row-line criterion; the prime-level construction and generation of paths between cells do not apply at 4545. No shortening at all composites.|
 |F4 restricted|A symmetric O return of degree one would pay only `II₁`. There is no assertion of this at 3361 or any other `II₁` zero. The exit in §5 is Type I; no ★ or `I_q` assumption.|
 
 **Screen.** This is an exact fixed-p calculation, not an averaged estimate or a positive-period-from-character argument. It uses actual interleavings. The tie in the Type I branch is still an individual divisor class, here of `p+a²` mod `4a²`. The exceptional case `p=4t²+1` in the sharp bound really occurs (e.g. 577) but then even the opposite-portal minimum does not come from an odd O return (see §4).
@@ -148,3 +148,82 @@ For a legal signed target at the two portals, if `D₀=km` with `b max(k,m)<p/2`
 **Example (integer check).** Take `p=21622801`, `t=2325`, `g=15`, `d=155`, `a=3`. Then (4) and (8) hold with `U=69751`. The return at T is shortest by §3; we do **not** assume shortest at (8). Take `b=62` (move a factor 5 off `2d`), giving `e=7,D₀=610321=367·1663`. Both axes are private by the strict bound. Trial division through `4650` checks primality. These are positive integral ES denominators at a hard prime, not a prime with no other payments.
 
 **Gap.** At a shortest half, a one-half loan risks already using a one-turn donor; no such loan was invoked here. Rotation changes the center but charges the *other* cost. The dual minimum below `√p/2` is special even as an arithmetic condition: for example `p=3361` would require `t=28` or less and `p≤4t²+2t−1`, impossible. Even at a negative M with (9) failing, I do not have a general way to steer the divisors of `p+a²` or show a strict decrease to a different cell. The remaining question is about genuinely new positions or arithmetic, not a lower bound for the number of interleavings.
+
+## 6. A second result — asymptotically least length at each p
+
+**Theorem (PROVED relative to the inputs below).** In the full graph at sufficiently large primes `p≡1 (4)`, let L be the least total number of letters on both tapes of a directed O return of odd winding. The same asymptotic holds if requiring *both* tape lengths even. Let `t_min` be the minimum odd winding of a directed T return. As `p→∞`, for each fixed `η>0`,
+
+    L = 2√p + O_η(p^(1/6+η)),     t_min = √p/2 + O_η(p^(1/6+η)).      (10)
+
+In fact a **single** O return and its rotation achieve both upper bounds with O winding `≪_η p^(1/6+η)`. The terminal exponent sums are each `√p+O(p^(1/6))` and all individual exterior exponents are `√p/2+O(p^(1/3))`. No restriction to a symmetric return or to a designated negative center. This is a length theorem, *not* an improvement of the `1/23` winding bound or any lower bound on solution counts.
+
+Inputs: [EISEN](../z114/EISEN.md) §§5–6,8,10, [MINWIND](../z115/MINWIND.md) §§8.1,8.3, the cut argument of [FLOW](../z120/FLOW.md) §§2–8 including its crossing inputs (in particular EISEN §§11–12), and the classical congruence spectral gap (Selberg `3/16`, in the standard property-τ form for a fixed finite-index congruence subgroup). **Not** the pressure calculation or the long anchor words of those papers. I give the changes for a much smaller exponent of anchor supply; in particular I do not substitute `δ=1/3` into the already-specialized numerical conclusion `(10)` of FLOW. All constants here may be ineffective.
+
+**Prime classes.** For `p≡5 (8)` the matrices T,T′ in §1 must be given the **negative** of their displayed lifts to meet the diagonal convention. Their projective transformations are unchanged. Formula (1), the portal and parity rules and the cyclic switch identity (2) in §1 use only the rotations, the projective charts and `p≡1 (4)`, hence still hold. Neither §2's negative-center pairing nor (4) is invoked at `p≡5 (8)`.
+
+**Lower bounds.** In §3 each of the initial and final exponent sums is at least `⌈√(p+3)⌉`. There are `4r−2` interior runs in an O return of degree r by EISEN (6). Thus for any such return of total length `L₀`,
+
+    L₀ ≥ 2⌈√(p+3)⌉+4r−2.                                              (11)
+
+The T bound is §3, without any parity restriction. The work is to arrange both tight ends at the *same* prescribed p and pay for a short middle.
+
+**Cover and signs.** Let `Γ=Γ(2)/±`, `Θ=Γ∩Γ₀(p)`, χ the EISEN character (Legendre symbol of the top left entry), e total signed exponent on f. Work with the cover
+
+    Θ₀ = ker(χ|Θ) ∩ ker(e mod 2 | Θ).
+
+The two characters are independent: B belongs to Θ, is positive in χ and odd in e, and χ is onto by EISEN §5. In particular there are four deck choices over O. The subgroup contains the projective image of `Γ(4p)`, since e mod 2 is the sum of the off-diagonal entries divided by two mod 2 (verify on A,B; this is additive by multiplication mod 4). So the lazy walk on `Θ₀\Γ` as in MINWIND §8.1 has a uniform spectral gap. This follows by the congruence spectral gap on Γ and passage to the coset quotient; the denominators of the group generators are not changing with p. Here `Θ₀\Γ` denotes left cosets. The two tape lengths of any O return have the same parity by §1. We seek a directed path in the lifted graph from the initial O to its translate with χ negative, e even. We do **not** assume strong connectivity on this cover after cutting common slits.
+
+Such an O return rotates to a T return by §1. Its T winding is also odd. Indeed if X,Y are its full original words before rotation then `DX=YD`, and the two rotated words before traversal reversal are projectively `R⁻¹ X R,R⁻¹ Y R`. In an initial chart `T=V₀⁻¹ D U₀` the deck element on f is `U₀ R⁻¹ X R U₀⁻¹`. Its eigenvalue on the kernel of D mod p is the eigenvalue of X there: `R⁻¹` takes that line to the kernel of T, which `U₀` takes back to the initial line. The lift sign and subsequent inversion do not affect χ. This proves the assertion by EISEN (5) on circuits, also valid at T (equivalently, conjugate the path from the base). Formula (2) then bounds the T cost by `L₀/4`.
+
+## 7. Balanced directed endpoints supported by the retained comparisons
+
+Here the old horizontal-row avoidance proof in MINWIND §8.2 would fail at its first step. We arrange a horizontal row in the limit, but send its direction outside the forbidden finite set by **one prescribed B-run**. Its legality at a common compact chart point imposes a real phase condition on `p/(4u)`.
+
+Fix the lazy walk length `l` sufficiently large for MINWIND §8.1 and FLOW §8.3 using the preceding spectral gap. Take an integer `N≥1` sufficiently large that the row directions `(1,±2N)` are outside the finite set `B_l` of MINWIND (with its stipulated fixed radius enlargement as required in §8.3). Put
+
+    √p/2 + p^(1/3) ≤ u ≤ √p/2 + 2p^(1/3),
+    s=⌈p/(4u)⌉,        β=(p−4us)/√p.
+
+Seek the f prefix `A^u B^N` and original g prefix `B^(−s)`. The relative matrix divided by `√p` is
+
+    M=p^(−1/2) B^s D A^u B^N
+      =[β,−2s/√p−2Nβ; 2u/√p,(1−4uN)/√p].
+
+Uniformly in u it is `o(1)` from `M_β=[β,−1−2Nβ;1,−2N]`. Now
+
+    M_β(i) = β+(2N+i)/(1+4N²).
+
+At `β=−2N/(1+4N²)` this is on the interior imaginary axis of Q. Choose an **irrational** `β₀∈(−2,0)` sufficiently close to retain open overlap at i. By continuity for β in a fixed small interval around it and p sufficiently large the point i of the f tile and its g image lie in fixed compact subsets of the interiors. Thus the desired prefixes are legal on a directed path, by joining O to this cell generically and using the two reduced itineraries. In particular no common side is crossed. Reflect the construction (`z↦−conj z`, negating exponents) and reverse traversal for the finishing arm to O. In the f label of that arm's interior endpoint the prefix from O used to compute the lattice is now `A^(−u) B^(−N)`.
+
+Check the strong retention tests of MINWIND §8.1. The row lattice at the forward anchor is `ℤ² M`. At the limit `β₀` its *only* rational direction is `(1,−2N)`: for a lattice row with coefficients m,n the first entry is `w=m β₀+n` and the second `−m−2N w`; m nonzero gives irrational slope. Reflection gives the direction `(1,2N)` instead. These two lattices are not rational up to scaling, and have positive shortest lengths. Choose the shortest-row threshold sufficiently small for those limits with slack, then the comparison compact and the fixed row cutoff as in MINWIND §8.3. The finitely many prohibited neighborhood centers in §8.1 are all rational up to scaling, so choose the neighborhood radii small enough to exclude neither limit. Finally choose the direction threshold sufficiently small: only boundedly many integer coefficient pairs occur for rows up to the prescribed cutoff in a neighborhood of either matrix, and no nonzero such limiting row has any of the forbidden directions. These tests hold on a still smaller fixed interval about `β₀` for all large p. The same choices apply on every deck lift, as the row lattice is unchanged. No probability of escaping from an *excluded* lattice is being assumed.
+
+There are `≫p^(1/3)` distinct usable u. Indeed `β=−(4u/√p)(1−{p/(4u)})` and `4u/√p=2+o(1)`. It suffices that the fractional part of `f(u)=u+p/(4u)` lie in a fixed interval of positive length inside `(0,1)` about `1+β₀/2`. On the specified interval `f′(u)≍p^(−1/6)` and the image length is `≍p^(1/6)`. Each whole translated interval in the image thus costs length `≍p^(1/6)` in u, giving the count even for integers. Also
+
+    u+s=√p+O(p^(1/6))
+
+by `f(u)−√p=(u−√p/2)²/u`. The f labels for each list are distinct already in the unsigned graph: the bottom rows of `A^u B^N` are projectively distinct mod p (undo the fixed B power), and likewise on reflection. If needed, take disjoint sublists of the two populations with a constant fraction remaining in each, since each is injective. The arms all cost `√p+O(p^(1/6))` **letters**, only one switch. The two lists can be lifted separately from the required initial and terminal lifts of O.
+
+## 8. Short middle — parameter and cover checks
+
+Use the weighted cut proof of FLOW §§3–8 on this fourfold graph, writing W for its final weight (there w) and `B(S)` for the weight crossing a cut in both directions. A substantial cut contains at least half the new forward anchors and excludes at least half the new backward anchors. Then
+
+    B(S) ≫ p^(1/3).                                                   (12)
+
+Here are details on the interface. Use the retained label set of MINWIND §8.1 and choose the §7 points as comparison anchors for those labels, completing the other retained labels with arbitrary generic compact anchors as there. One of the two populations across the cut is the smaller among those labels, and even it has size `≫p^(1/3)`. By §8.1 the mass of fixed-length walks from the smaller population into the other is a fixed positive proportion of its size. The strong paths of §8.3 give that many distinct cut segments (bounded reuse), in fixed compacts, with each interior crossing end having all four determinants `≍√p`. The `O_l(1)` walks encountering a common side are negligible. FLOW §6, first paragraph (fixed-scale component and removed-mass bound), gives (12). No estimate about the heights of the initial arms *between* their endpoints is required.
+
+For clarity the changes to the rest of the internal FLOW argument are:
+
+* Each base chart, crossing or cusp-pair count has at most four lifts in place of two; the number of labels per row line in §5 and §8.2 is likewise at most four. The local geometry, cusp heights and angle estimates are unchanged. In particular the clipped potential circulations and the deleted **arc** accounting of §3 lift literally; no edge is removed from the distance graph. The walk comparisons in §§5,8 require only the uniform coset gap, the fixed free walk estimates of MINWIND §8.1 and the bounded common-side count. The large retained set there is **not** restricted to §7's direction tests; those tests were only for (12). No assumption about paths between the sheets is an input to these cut inequalities.
+* Put `δ=1/3`, choose `ε>0` sufficiently small, and in FLOW §8.4 with the ledger §8.5 take the scalar parameters `T₀=p^(1/6+ε)`, `A₀=c T₀`, `b=64`, `K>10/ε` (T₀ is not the portal). In particular `A₀,T₀<p^.2`, `R₀^20/A₀=o(1)` on all included scales `R₀≤p^ε`. The error `E′=p^(1+ε)/A₀³` satisfies `E′/T₀≪_c p^(1/3−3ε)=o(B(S))`. Thus (14) there and the choice of sufficiently small constant c imply, with Q the outward weight and V total W out-volume including internal arcs,
+
+      Q(S) ≫ B(S),    min(V(S),V(Sᶜ)) ≪ p^(1/6+67ε) B(S).
+
+  Indeed the `A₀ B(S)/T₀` contribution to imbalance has arbitrarily small coefficient, and the total volume is `O(p)` by §5. This is where the anchor exponent is used; none of the earlier `δ>9/11` pressure inequality is needed.
+
+Take all forward anchors as sources and use directed **edge distance**. Any source-distance ball missing every backward anchor is substantial, including a stabilizing ball if the opposite set were unreachable. Positive outflow rules out such stabilization. As in FLOW §7, for `V_j` the volumes of consecutive balls and `V_*` total volume, before reaching the backward set the increase `V_j−V_{j−1}` is at least the outward weight of the j-th ball, since every edge leaving has its tail at distance j. Consequently these increases are
+
+    ≫ max(p^(1/3), min(V_j,V_*−V_j) p^(−1/6−67ε)).
+
+On either side of half volume this takes `O(p^(1/6+67ε) log p)` steps by grouping the smaller volume into dyadic bands (and at most one step at each end with smaller volume below 1). The resulting middle path between two chosen anchors has this many letters. Attach the corresponding arms. The lifted endpoints ensure odd winding and even individual lengths without any cyclic rebasing. Initial and terminal runs of the resulting O return are fixed on f by the prescribed B; on g the prescribed pure length s might extend by part of the middle. It extends by **at most an absolute constant**: for any such first pair `u,s′`, the same two continued fractions as in §3 give `(2u−1)(2s′−1)<p`; thus `s′<p/(4u−2)+1/2=s+O(1)`. The reversed end is identical. Taking ε small in terms of η proves (10) and the additional claims by (2),(11). ∎
+
+**What (10) does not say.** The product bound at the two ends of an actual path is asymptotically saturated at every prime in this class. The additive cost is not controlled to within a single run: the short middle is still allowed to contain `O_η(p^(1/6+η))` changes. At a hypothetical ES failure every odd minimizer in (10) on the O side would have `r≥3` in (11); the resulting fixed increase alone is far too small. On the T side, §3 shows how exceptional it would be to force the strict threshold `t<√p/2`. None of the estimates force (9).
