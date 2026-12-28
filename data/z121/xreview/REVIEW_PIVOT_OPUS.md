@@ -1,5 +1,10 @@
 # Hostile cross-model review: z121 `notes/z121/PIVOT.md`
 
+> **Final verdict on author pin `e1b87220d` (supersedes `c6abecfe6`): ACCEPT-WITH-FIXES.** See the **Supplement** at the
+> end, which covers `git diff c6abecfe6..e1b87220d`: the §5 Type I detour, the new §6, and verification of the earlier fixes.
+> The original review of `c6abecfe6` is retained unchanged below, except that its required fix 2 is withdrawn (Supplement
+> S0).
+
 Reviewer: Claude Opus (side-agent `z121-rpivot`), independent of the Astra author lane. Date: 2026-12-28.
 Author pin: `c6abecfe6` (diff `11bdbc0f9..c6abecfe6`: `notes/z121/PIVOT.md`, `scripts/z121_pivot.py`). The lane was read
 with `git show` only; nothing under review was changed.
@@ -187,3 +192,84 @@ def pays(p,m,terms):
                for N in (neg(mul(inv1(Y),M)),neg(mul(M,inv1(Y)))))
 # main: assert terminals_typeII(p)==atoms(p,1); count [m for m in atoms(p,5) if pays(p,m,T)]
 ```
+
+---
+
+# Supplement: author pin `e1b87220d` (diff `c6abecfe6..e1b87220d`), 2026-12-28
+
+Reviewer: the same Claude Opus side-agent. The diff changes `notes/z121/PIVOT.md` (§0, F1/F2, §1 `c=±1` sentence, §4
+Theorem, §5 label and replay line, the new §5 "Type I detour", the new §6, the Gap) and `scripts/z121_pivot.py`
+(`adjacent_checks`, `shift_three_checks`). I read both with `git show` and replayed the updated script: identical earlier
+output, plus `adjacent labels 33`, `split 15 dual`, `split 35 dual`, in 0.5 s.
+
+## S0. Status of the earlier required fixes
+| fix | status at `e1b87220d` |
+|---|---|
+| 1. Quantify the saving; the upper bound covers all of (2) | **Done** (§0 Result, §4 Theorem: `≪p^(−.00088)` per `(t,v)`, "covers all of (2)"). |
+| 2. §3 "K=o(B) from (3)" needs `|n|≍AL/B` | **Withdrawn, my error.** The `c6abecfe6` line already reads "from (3), `|n|≍A L/B` and `r+p^η=o(A)`". No change needed. |
+| 3. §5 label | **Done**: CERTIFIED for the two-atom test, with two engines at the six primes. |
+| 4. §0 Review line | **Done.** It correctly says the §5 detour and §6 were not covered; this supplement covers them. |
+| optional: `c=±1` sentence; "(finite, §5)" | **Done**, both correct. The (5) exponent `.235+1.5η` was not taken up, which is harmless. |
+
+## S1. §5 "Type I detour at the trap" (EVIDENCE → reproducible by a second engine)
+* **Criterion.** The three residuals are right: `4/p−4/(p+k)=k/(p(p+k)/4)`, `4/p−4/(p(1+k))=k/(p(1+k)/4)`, and
+  `4/p−4/(p(1+pk))=k/((1+pk)/4)`. The divisor-residue test is exact when `gcd(n,k)=1`, which holds for all three forms because
+  `gcd(k,p)=1`. The reason is `(ky−n)(kz−n)=n²`; the gcd of a divisor pair is coprime to `k`, so it can be cancelled.
+* **Independent replay.** I took the 33 labels from my own det-5 atom list and ran a **direct** two-unit-fraction search
+  (`y∈(n/k,2n/k]`, test whether `ky−n | ny`), with no divisor-residue logic. I checked each hit with exact `Fraction`
+  arithmetic. Result at 2521: hits are exactly `(15,dual)` and `(35,dual)`. That agrees with the note, which can call
+  this two-engine.
+
+## S2. §6 shift-three row (PROVED; checked line by line)
+The hard classes `𝔐` give `χ(2)=χ(3)=χ(5)=χ(7)=+1`, so `q≥11`; `p≡1 (24)` gives `m≡n≡1 (3)`.
+* **Identities.** From `9tv=(x+u)(y+s)`: `3tv−st−uv=(n−m)/3=C(r−1)/4`. Then
+  `(4st−C)(4uv−C)−4Ptv=4C·C(r−1)/4+C²=C²r` (using `4su=P+3C`). In II, `3A=p+4sx` and `χ(3)=1` give `χ(A)=χ(sx)`.
+* **Launch below `8q`.** CRT mod `8ℓ` gives `r<8ℓ`. `p≡1 (8)` and `r≡5 (8)` give `8|P+3Cr`, so `n` is even, and `ℓ|n`. With
+  `x∈{ℓ,2ℓ}`, `x≡2 (3)`, both 3-conditions hold, and `χ(x)=χ(ℓ)=−1`. The sheet change `9rr'≡1 (ℓ)` is correct.
+* **`r=5` equivalence.** The equivalence is
+  negative launch ⇔ (`m` has a negative divisor, i.e. a pay at 3) or (`n` has a negative prime factor, i.e. a pay at 15).
+  The steps check out:
+  * For odd `z`, `χ(z)=(z/3)` on `m`, by `(−3/z)`; and `χ(z)=(z/15)` on `n`, by `(−15/z)` since `−15≡1 (4)`, on both sheets.
+  * The kernel is `H={1,2,4,8}`.
+  * The pairings work: residues 7, 13 and 14 pair via `2ℓ`, `2` and `1`. At residue 11 the complement is `≡4·11^{-1}` or
+    `1·11^{-1}`, i.e. 14 or 11. In the second case half the complement is `≡13`, and it pairs with 2.
+  * In the hard classes, `n≡4p (15)∈{4,1}`.
+  * A pay at 15 forces a negative divisor because `(−1/15)=−1`.
+* **Pay ⇒ ES.** `L=Dab`, `a+b=gk` gives `P=4Dab−C(a+b)/g`. In I, `1/(gDa)+1/(gDb)+1/(pDab)=4/p`, verified symbolically.
+* **Exhaustive replay (reviewer engine, EVIDENCE).** I covered all **1005** hard primes `<4·10⁵`, on both sheets.
+  * A brute-force enumeration of negative launches at `r=5` (all `s|m`, `x|n`, both 3-conditions, Euler criterion for
+    `χ(sx)`) agrees with the divisor-residue pays at 3 or 15 every time.
+  * Below `6·10⁴`, the residue test also agrees with a direct two-unit-fraction search.
+  * Both §6 identities and `χ(A)=χ(sx)` were asserted on every launch enumerated.
+  * The `r<8q` recipe launch was constructed and checked at every prime on both sheets.
+  * The 2521 I launch and the 14281 data (`3571`, `10711`, `2·1787`, `2·26777`, the ES triple) also check.
+
+## S3. New required fixes at `e1b87220d`
+1. **§6, "But already 14281 has no negative launch at five on either sheet."** This is true, but the example misleads about
+   how often it happens. The **least** hard prime with no negative `r=5` launch on either sheet is **3049**. The next are
+   `3889, 4729, 5209, 5569, 8761, 9601, 13729, 14281, 14401`. Among the 1005 hard primes `<4·10⁵`, **174** fail on both
+   sheets, 421 on II and 358 on I (EVIDENCE, reviewer engine). State the least case and this frequency. The defect-five exit
+   is missing at a sizeable fraction of hard primes, not at an isolated one. (5569 is also one of the §5 control primes.)
+2. **§0 Result and §6 heading: scope the "integral exit".** The proof shows that a negative `r=5` launch is *equivalent*
+   to the classical shift-3 window or the shift-15 window (`k/L` a sum of two unit fractions, `L=(P+Ck)/4`) on that sheet.
+   So "defect five forces an integral exit" adds no coverage beyond the `k∈{3,15}` windows. Say so in the Result. The
+   "negative launch below `8q`" is unconditional, but no mechanism lowers it to `r=5`. The Gap paragraph says this; the Result
+   should say it too.
+3. **§0 Label.** The §5 Type I detour can now cite this supplement as a second engine (CERTIFIED at 2521 for the three
+   denominator families over the 33 labels). Otherwise keep EVIDENCE. Point the Review line to this supplement.
+
+Optional: F2's phrase "the §6 factor-2 test is not a twofold divisibility condition on the output denominators" is
+opaque. Replace it with the computation itself: neither `64` nor `904=8·113`, `113≡8 (15)`, has a prime factor outside `H`,
+so there is no shift-15 pay at 241.
+
+## S4. Not checked in the supplement
+I did not check the cited prior-art links (z72 ROUND2, z98 INDEX §12) or priority. The 15-window criterion is a classical
+congruence-type window, and I make no novelty claim for it. I did not check whether the sheet-changing restart can be
+iterated to reach `r=5`; the note does not claim this.
+
+## S5. Final verdict on `e1b87220d`
+**ACCEPT-WITH-FIXES.** I found no mathematical error in §§1–6. §§1–5 are as accepted at `c6abecfe6`, and earlier fixes 1, 3
+and 4 are applied. §6 is correct, and its decisive finite claims are independently reproduced. Required fixes S3.1–S3.3 are
+scope and label only. Triage stays BARRIER-SCOPED / METHOD-CX with no STATUS change. §6 is a NULL/re-encoding of the
+classical `k∈{3,15}` windows plus an unconditional but non-descending launch, so it gets no separate FRONTIER entry beyond
+the same §6 line.
