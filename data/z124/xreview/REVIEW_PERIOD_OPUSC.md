@@ -1,6 +1,6 @@
 # REVIEW_PERIOD_OPUSC — hostile cross-lab review of PERIOD §§7–8 (second round)
 
-Reviewer: Opus 5.5 (Claude). Author: Astra (GPT). Object: `notes/z124/PERIOD.md` at `70eee92c1`.
+Reviewer: Opus 5.5 (Claude). Author: Astra (GPT). Object: `notes/z124/PERIOD.md` at `70eee92c1`; supplement S1 covers the updated pin `798b001a1` (**final verdict there: ACCEPT**).
 **Scope of the review:** only the second-round contribution in `3bb6bda41..70eee92c1`: the §0 "Second result" and Label edit, and §§7–8 (cut theorem (6), gluing, run rules, parity (8), parabolic cases, mixed five-run case, short case, (9), Remaining gap). §§1–6 are taken as stated (separate reports); here only their interface with §§7–8 is checked, and there is very little of it. Upstream inputs (EISEN 5.1 parity/(5), EISEN 6.1 and (7), TWIST §1 generation) are taken as stated, not re-audited.
 
 **Verdict: ACCEPT-WITH-FIXES.** No CLAIMED proof of ES, no major flaw. Theorem (6) is correct as stated: I checked every deduction in §§7–8 by hand and replayed it exhaustively on a finite family (below). The fixes are about completeness of one lemma and about scope/§0 form. Proposed triage of §§7–8: **METHOD-CX / BARRIER-SCOPED**, at most one FRONTIER §6 line. No STATUS delta.
@@ -81,6 +81,43 @@ Not checked:
 * Whether the TWIST generators at a tilt D are all elementary loops of this family, beyond the evident inclusion of signed three-run pairs and parabolics. Portal loops are excluded by the note itself.
 * §§1–6.
 * No Lean.
+
+## S1. Supplement: author pin `798b001a1` (diff `70eee92c1..798b001a1`)
+
+**Final verdict on `798b001a1` (§§7–8 and the related §0 lines): ACCEPT.** The original review above concerns `70eee92c1` and its verdict there stands (ACCEPT-WITH-FIXES). The new pin fixes all five findings. No new issue blocks acceptance.
+
+The audit was scoped as instructed: the §7 signed-run proof, plus the edits answering F1–F5 in §0 and §7. The diff also changes §§1, 3, 4, 5 and 6 (the head-test union, `K≥1/5`, the 2521 relabelling, the distinct-primes count, and "within Θ"). Those changes answer the other review (REVIEW_PERIOD_OPUS) and were **not** audited here.
+
+**F1, the general signed run count, now proved in §7: PASS.** I checked each step by hand:
+* **Product law.** `Ω=(Φ+2e)/3` satisfies `Ω(WT)=Ω(W)+Ω(T)−sgn(c_W c_T c_WT)`. This is the EISEN Φ law divided by 3, with e additive.
+* **Single runs.** `Ω(B^k)=0` because `Φ(B^k)=b/d=−2k`. Writing `A^m=S B^m S⁻¹` and applying the Φ law twice gives `Φ(A^m)=−2m+3 sgn m`:
+  * `Φ(B^mS⁻¹)=−2m`, since `c_{B^m}=0`;
+  * the second correction has sign `sgn(1·(−1)·2m)=−sgn m`, so it contributes `+3 sgn m`.
+  * This matches my earlier direct Dedekind-sum value `3 sgn u−2u`. Also `Φ(S)=Φ(S⁻¹)=0` holds.
+* **Bottom-row updates.** An A-run sends `(c,d)` to `(c+2md,d)` and a B-run sends it to `(c,d−2kc)`. These are right multiplications by `[1,0;2m,1]` and `[1,−2k;0,1]`.
+* **Dominance.** By induction from `(0,1)`, `|c|>|d|` after an A-run and `|d|>|c|` after a B-run. The step is `|c+2md|≥2|d|−|c|>|d|`, and symmetrically for B. An initial B leaves `(0,1)` unchanged.
+* **Corrections.** Appending a B-run gives none, because `c_T=0`. Appending `A^m` after a non-initial `B^k` gives `sgn d=−sgn(kc)` and `sgn(c+2md)=sgn(md)`, so the correction is `−sgn(c·m·md)=−sgn(cd)=sgn k`. If the B-run was initial, `c=0` and there is no correction.
+
+  So each interior B-run is counted once with its sign, outer B-runs are never counted, and each A-run is counted through `Ω(A^m)=sgn m`.
+* **Second tape.** `4ν=Ω(U)−Ω(JVJ)` is EISEN (5) divided by 3. `JAJ=B⁻¹` and `JBJ=A⁻¹` hold exactly, with no lift sign issue because the diagonals are 1 mod 4. So V's interior runs re-enter with their own signs, and V's outer A-runs are omitted. This agrees with my independent numerical check (1200 Θ-words, §2–3 above).
+
+**F2, units in (8): PASS.** The added sentence states the unit condition correctly. My earlier check that every use has `d=1` or a full-tape d on one side is unchanged.
+
+**F3, §0: PASS.**
+* The second result is reworded to "pieces of individual … loops, switched at equal exact two-tape cut labels".
+* The label now cites EISEN (5),(7), and the count proof is located in §7.
+* The scope covers all `p≡1 (4)`, single-leg pieces at Δ, and the exclusions: straddling cuts, Δ′ loops, one-tape matching, TWIST nested generation and the §6 closure.
+* The triage is split, with METHOD-CX / BARRIER-SCOPED for §§7–8, and the Review line cites this report correctly.
+
+**F4: PASS.** The bound is now "at most six", with the right reason: a four-run alternating word has one omitted end on either tape.
+
+**F5: PASS.** The screens table is now marked "(§§1–5)".
+
+**Residual nits (optional, do not affect the verdict):**
+* The §7 heading "A partial product test across the collection of tilts" still reads broader than §0's scoped wording. "…of single elementary legs at a common base" would match.
+* The screens label "§§1–5" leaves §6 unmentioned. §6 makes no new claim, so this is harmless.
+
+**Coverage for S1:** hand audit of the §7 proof and the F1–F5 edits only. Nothing new was replayed, because the earlier count and cut replays already cover the statement now proved. §§1–6 changes and upstream inputs were not audited.
 
 ## Appendix: replay scripts (copied verbatim from `/tmp/opusc/`, not committed separately)
 
