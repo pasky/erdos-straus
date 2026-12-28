@@ -1,14 +1,14 @@
-# FREEDOM — negative dividends and transverse tangent moves
+# FREEDOM — negative dividends, small-diagonal reachability and tangent supply
 
 ## §0
 
-Result: Two signed product-divisor resets with a rebound connect any two sufficiently small diagonals, paying both REM §7 plants; independently at every large hard prime a single tangent line gives `≫ p^(1/4−η)/M` strict signed drops outside the three rows, with every signed small diagonal dividing a prescribed M available as a direct non-row exit at **each** step.
+Result: From a signed start `r<4q`, payment by product-divisor resets **ending at `m≤√p/(48q)`** is equivalent to existence of a Type II packet there (one rebound suffices); separately every large prime `p≡1 (4)` has `≫ p^(1/4+η)/M` signed sites (5) with `M|Q`.
 
-Label: PROVED (elementary except activation relative to [REM](../z121/REM.md) §4, hence [UNWIND](../z120/UNWIND.md) §9; §2 hub also Burgess, applications to the REM plants relative to REM §§7–7.1; §3 relative to Weil's multiplicative character bound, second derivative and Erdős–Turán; §4 as specified there; §5 elementary including the divisor bound). Numerical example by trial division and substitution.
+Label: PROVED (elementary except activation relative to [REM](../z121/REM.md) §4, hence [UNWIND](../z120/UNWIND.md) §9; §2 hub also Burgess, applications to the REM plants relative to REM §§7–7.1; §3 relative to Weil's multiplicative character bound, second derivative and Erdős–Turán; §4 same-line limit elementary, simultaneous choices relative additionally to Dirichlet GRH (Lean-checked, unrefereed per [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2) and PNT, unpaid fixed-menu variant relative to REM §3's inputs; §5 elementary including the divisor bound and Mertens, final bridge Assessment). Numerical example by trial division and substitution.
 
-Scope: `0<η<1/40`, odd `1≤M≤p^(η²/1000)`. Tangent steps use fresh diagonals **not** dividing the preceding product; direct exits and both rebound steps use divisors. Only the rebound goes uphill. A direct payment at `m|qQ`, `m>p^(1/4+η+ε)` from a tangent site (4)–(5) requires a split across both diagonals and `m>p^(1−ε)` outside a density-zero set (§5). The planted payments use the old soluble digit. No universal payment, ES proof or disproof.
+Scope: §2 also gives the equivalence with **endpoint restricted to `m≤√p/(144ℓ)`** for hard p and starts with `q≤√p/(144ℓ)` via the hub. No converse for unrestricted endpoints. Both REM §7 plants pay via one uphill rebound. In §§3–5 `0<η<1/40`, odd `1≤M≤p^(η²/1000)`. Tangent steps are unconstrained fresh resets, **not** product-divisor moves; the drop count concerns the arrangement of the sites, not accessibility. A direct payment at `m|qQ`, `m>p^(1/4+η+ε)` from a tangent site (4)–(5) requires a split across both diagonals and `m>p^(1−ε)` outside a density-zero set (§5). The planted payments use the old soluble digit. No universal payment, ES proof or disproof.
 
-Review: none
+Review: cross-model [Opus R1](../../data/z122/xreview/REVIEW_FREEDOM_OPUS.md) (`c25699679`, reviewed `f658207fc`, ACCEPT-WITH-FIXES, F1–5 applied). §§1–5 algebra, counting and example; §3 analytic supply at exponent level only. Activation and REM plants taken as cited; §5 final Assessment not reviewed.
 
 Triage: BARRIER-SCOPED (same-line completion and large one-factor exits) / scoped positive construction
 
@@ -20,6 +20,8 @@ STATUS delta: none
 |F2 numerator eight|The decoder is for four, not an even multiplier: e.g. the example pays with multiplier 3. No implication at 241 or 131.|
 |F3 composite zeros|The twist uses a prime field. The elementary bridge does not create a paying packet at 4545.|
 |F4 restricted zeros|All Type II packets at a selected diagonal are allowed. The tangent line alone is much narrower and is proved insufficient in §4. No assertion of ★ at its 14 prime zeros, nor of a fixed line at 3361.|
+
+Notation is local: in §2 H is the lifted W and D its defect, in §3 A,B are shift ranges in the analytic proof, in §4 D is a product of primes, and in §5 L is an exit threshold, A,B split factors and D a determinant gap.
 
 Screening: p stays fixed in every supply or move. Averages over p only bound a restricted method from above. Neither signs nor counts of approaches are treated as divisor occurrence. The residual moving class and the source of each new factorization are explicit below.
 
@@ -66,13 +68,19 @@ Take the prescribed packet there. In (2) at the second step `J=(D z*−R)/m>0`. 
 
 Thus any two signed short packets at `q,m≤√p/(144ℓ)` communicate in at most four steps for hard p (a prime in the Mordell classes), ℓ its least nonresidue, via the short packet at `ℓ` or `3ℓ` (choose 3 mod 4; `χ(3)=1`). For every sufficiently large hard p this hub itself is in the range by Burgess. If `r≥12ℓ`, routing to the hub gives a strict **net** contraction from any such start. This is connectivity, not a way to make the hub pay.
 
+**Corollary (restricted endpoint).** Fix a signed start with `r<4q`. A path by signed product-divisor resets paying **at some `m≤√p/(48q)`** exists iff there is a Type II packet `R=1` in that range. At sufficiently large hard p the same holds with endpoint bound `√p/(144ℓ)` when `q≤√p/(144ℓ)`, using the hub for a first leg and then the theorem with the given terminal (not just the short packet). Necessity just reads the final packet. In these ranges with rebounds permitted, no reachability obstruction survives: any obstruction must be to Type II existence itself **within the indicated range**. This says nothing against payments outside the range, and does not apply to monotone or low-budget paths.
+
 **The REM §7 and §7.1 traps.** Take `m=L`, the auxiliary prime in the respective construction. It has `p≡−1 mod L`, hence negative sign and short packet `W=1, B=(L+1)/4, R=1`. In both families `q>L` and `q,L` are polylogarithmic in p, so (3) holds eventually. Both negative branches are used; the rebound exceeds the old height budget. This pays from the actual trapped bottom even retaining least activation at each site. It uses the planted ★ witness, not a claim that the other trap conditions imply payment.
 
-**Small check.** At `p=10002045481≡1 mod 840` take `(s,t,u,v)=(17,1,149284261,3)`: `q=67, Q=1791411131, w=6, r=5`. Trial division through the integer square roots verifies p,Q prime. The divisors of `qQ` are `1,19,11,17 mod 48`, none `−1,−5`, so REM (15) precludes payment by any sequence of its rows from `r/(4c)=5/12`. Even general nonincreasing product-divisor steps stall: at q the only divisor of `17·18` congruent to `35 mod 67` is 102 (none of `17²`); at Q the large-divisor test REM §5 applies. Yet `m=11, l=31` give `I=149284292, H=2083, D=8265, 4I−1=11·54285197`. The two `(i,J)` are `(25369,−370)` and `(−747,2254)`. Both q and 11 are negative by reciprocity; `p>16D²`. The payment is ★ with outer letters `1` and `909276862` and multiplier 3.
+**Small check.** At `p=10002045481≡1 mod 840` take `(s,t,u,v)=(17,1,149284261,3)`: `q=67, Q=1791411131, w=6, r=5`. Trial division through the integer square roots verifies p,Q prime. The divisors of `qQ` are `1,19,11,17 mod 48`, none `−1,−5`, so REM (15) precludes payment by any sequence of its rows from `r/(4c)=5/12`. Even general nonincreasing product-divisor steps stall: at q the only divisor of `17·18` congruent to `35 mod 67` is 102 (none of `17²`); at Q the large-divisor test REM §5 applies. Yet `m=11, l=31` give `I=149284292, H=2083, D=8265, 4I−1=11·54285197`. The two `(i,J)` are `(25369,−370)` and `(−747,2254)`. Both q and 11 are negative by reciprocity; `p>16D²`. The payment is ★ with outer letters `1` and `909276862` and multiplier 3. This is a toy with `11|p+1`, not one of REM's plants. Here `54285197=53·1024249` and the other choice `l=20` works too (defect 5317).
 
-## 3. Many strict drops with a common choice of non-row exits
+## 3. Tangent supply with a common choice of non-row exits
+
+The content here is the fixed-p supply of signed sites with `M|Q` in (5). With fresh resets allowed any smaller-defect site can follow any other; the ordering on one line and §4's same-line limit describe the site set, not reachability.
 
 **Theorem.** Fix `0<η<1/40, δ=η²/1000`. At every sufficiently large prime `p≡1 mod 4`, for **any** prescribed odd `1≤M≤p^δ`, there is a sequence of `≫_η p^(1/4−η)/M` signed strict drops on one line. Each site is least and at its fixed-`(q,z)` floor, with `p>16 max(r,w)²`. Each step changes both t and v, **increases** `tv`, and has new diagonal not dividing the old product. It is not any of REM (12), even read without a product condition. From **each** site every signed `m≡3 mod 4` dividing M admits a strict product-divisor drop to **any** packet (1) with `R<4m`, with `i>0>J` in (2). The tangent sequence itself stays at `r≍√p`, not at the last unit.
+
+**Size caveat.** Numerically the per-line guarantee is vacuous at testable sizes: the asymptotic `P/(144M)` sites in the proof share an interval of about `384p^(2η)` possible intercepts (pigeonhole scale `p^(1/4−η)/(55296M)`). At `p=100000000000000012349, η=.01, M=15` the [Opus replay §1.3](../../data/z122/xreview/REVIEW_FREEDOM_OPUS.md) found 76 sites on 76 different lines (finite illustration of the site conditions, not in the theorem's M range).
 
 **Factorization and motion.** Take
 
@@ -102,7 +110,7 @@ Choosing `v=v₀−M⌊F⌋` gives exactly (5) apart from the sign. Through freq
 
 by the second derivative estimate since `|j F''|≍j/(M√p)`. For the twist by `χ(w)`, replace `jF` by its quadratic Taylor polynomial with error `O(p^(2δ)P³/p)`; it remains to bound short quadratic twists of a translated χ, also at frequency zero.
 
-Here are the details of the [UNWIND](../z120/UNWIND.md) §12.2 shift at this length. Put `d=⌈8/η⌉`, `B=⌊p^(1/(2d))⌋`, `A=⌊N p^(−η/2)/B⌋`. Translating the summation interval by `αb`, `1≤α≤A,1≤b≤B`, costs normalized `O(p^(−η/2))`. Factor out `χ(3α)` in the translated character. For `x=(t−1/3)/α mod p` let V(x) count pairs `(t,α)`. Then `ΣV=AN, ΣV²≪AN log p`: for each pair of denominators the cross difference `α't−αt'` lies in an interval of length `≤2AN<p`, specifying at most one integer in its residue class, with at most `1+N gcd(α,α')/max(α,α')` solutions. For the b sum maximize over the linear and quadratic phases on grids of mesh `B^(−2),B^(−3)`, costing normalized `O(1/B)`. The unnormalized maximum L satisfies
+We verify the standard mixed Burgess argument at this length, following [UNWIND](../z120/UNWIND.md) §12.2 (compare Heath-Brown–Pierce, *Burgess bounds for short mixed character sums*, JLMS 91, 2015); no method priority claimed. Put `d=⌈8/η⌉`, `B=⌊p^(1/(2d))⌋`, `A=⌊N p^(−η/2)/B⌋`. Translating the summation interval by `αb`, `1≤α≤A,1≤b≤B`, costs normalized `O(p^(−η/2))`. Factor out `χ(3α)` in the translated character. For `x=(t−1/3)/α mod p` let V(x) count pairs `(t,α)`. Then `ΣV=AN, ΣV²≪AN log p`: for each pair of denominators the cross difference `α't−αt'` lies in an interval of length `≤2AN<p`, specifying at most one integer in its residue class, with at most `1+N gcd(α,α')/max(α,α')` solutions. For the b sum maximize over the linear and quadratic phases on grids of mesh `B^(−2),B^(−3)`, costing normalized `O(1/B)`. The unnormalized maximum L satisfies
 
     Σ_x L(x)^(2d) ≪_d B⁵ (B^d p + B^(2d) √p)
 
