@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On any shortest path to a prescribed negative Fricke cell, a one-half loan leaving even one negative letter after free reduction exists **iff** there is a second shortest word pair *and* full Type II holds; a concrete one-edge signed input works at 3361.
+Result: On any shortest path to a prescribed negative Fricke cell, **every** one-half loan supplies full Type II directly by splicing; one leaving any negative letter after free reduction exists **iff** there is a second shortest word pair *and* full Type II holds.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1, [LOAN](../z122/LOAN.md) §§2,3 and [THREE](../z122/THREE.md) §§8,12. Shortest-path enumerations EVIDENCE (exact, one engine).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1, [LOAN](../z122/LOAN.md) §§2,3 and [THREE](../z122/THREE.md) §§8,12. §3 PROVED by substitution rel. also [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12 for shortestness, independently replayed below. §4 shortest-path table CERTIFIED (two engines for the eight listed primes ≤3361, author engine only at 5569); added length control EVIDENCE.
 
 Scope: Genuine prime `p≡1 (4)`, undeleted directed graph, fixed negative cell, shortest **winding**, one contiguous reversal inside one half. No proof of Type II supply or of ES. In particular supplying ties is not a construction of the signed target.
 
-Review: none
+Review: cross-model [Opus at `735e21a4a`](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md), report `cd6266979`, ACCEPT-WITH-FIXES (F1–6 addressed). §§1–4 line by line, full author replay, independent table enumeration except 5569, independent checks of (4) and of actual §3 interleavings. Upstream geometry and graph completeness taken as inputs; no all-loans brute force. Length control added at `20a4866e6` not in this review.
 
 Triage: BARRIER-SCOPED
 
@@ -35,13 +35,13 @@ since `ν(H J*)=ν(J H*)` by star and winding is additive on closed walks (use a
 
 Consider the one-half test of THREE §12: `J=I B₀ L`, `T=V B₀⁻¹ W`, with the reversal of a nonempty stretch of a retiming of J, all other paths directed, T based at O, `ν(T)=1`, net O departures at least one. Allow a second-half reversal by star (net arrivals then equal net departures). We call T **surviving** if, after ordinary free reduction separately on both tapes of the based T, a negative letter remains on at least one. No cyclic reduction is requested.
 
-**Theorem.** For a specified shortest J, a surviving loan exists iff there is at least one other shortest pair to its M and Type II holds at p. In the sufficient direction, *any* other shortest pair and *any* Type II tuple suffice, after choosing the orientation of that tuple. This applies in particular when `r>1`; when `r=1`, Type II already holds. There are genuine failure cells even at primes with Type II (§4).
+**Theorem.** For a specified shortest J, every loan, surviving or not, supplies a Type II return by direct splicing (or cutting off a prefix in the empty case). This part is THREE §12 with minimality at M: there is no further descent on this half after imposing shortestness. The extra content here is the tie criterion, sufficiency and exact gap rule (4). A surviving loan exists iff there is at least one other shortest pair to its M and Type II holds at p. In the sufficient direction, *any* other shortest pair and *any* Type II tuple suffice, after choosing the orientation of that tuple. This applies in particular when `r>1`; when `r=1`, Type II already holds. There are genuine failure cells even at primes with Type II (§4).
 
 **Necessity.** Let `H=V L`, `C=I W`. Cancelling the borrowed piece gives
 
     1=ν(C)+Δ(H,J),                                                  (2)
 
-where the empty return has cost zero. Indeed use `V L J*` versus `I B₀ L J*`. When C is nonempty it is Type II by EISEN §6 and H is shortest. The signed pair is `H J⁻¹ C` in the two free groups. Survival forces H distinct from J. In the other case `I=W=∅`. The forward B₀ begins at O. Thus V must depart O at least twice, since T has net departures at least one. Take the first nonempty O-return C on V and write `V=C V′`; `V′` reaches the end of B₀. Now `H′=V′ L` is also an O→M path, with `ν(C)+Δ(H′,J)=1`. Thus C costs one and H′ is shortest. Here the original pair is **`C H′ J⁻¹`**, so again survival requires distinct words. This argument does not assume survival is invariant under rebasing. ∎
+where the empty return has cost zero. Indeed use `V L J*` versus `I B₀ L J*`. When C is nonempty it is Type II by EISEN §6 and H is shortest. The signed pair is `H J⁻¹ C` in the two free groups. Survival forces H distinct from J. In the other case `I=W=∅`. The forward B₀ begins at O. Thus V must depart O at least twice, since T has net departures at least one. Take the first nonempty O-return C on V and write `V=C V′`; `V′` reaches the end of B₀. Now `H′=V′ L` is also an O→M path, with `ν(C)+Δ(H′,J)=1`. Thus C costs one and H′ is shortest. Here the original pair is **`C H′ J⁻¹`**, so again survival requires distinct words. No rebasing is needed: the prefix C stays at the start of T. ∎
 
 ## 2. Sufficiency and exact borrowing
 
@@ -63,9 +63,9 @@ To realize this signed target, take I to be the very first A on f, V the whole o
 
 in letters. In the signed pair `H J⁻¹ C` the negative letters are exactly the reversals of `(x_t,y_t]` if `y_t>x_t`, none otherwise. Their total number is a lower bound for the actual length borrowed. When positive, this length is attainable. Indeed the prefix and suffix medians of LOAN §2 are actual cells at x and y (use a common terminal lift of M for J,H). If incomparable, take the rectangle there; in all cases `min(x,y)` precedes y on a retiming of J. Take the prefix of H to y, reverse to `min(x,y)`, and append the suffix of C there. This uses precisely the two indicated intervals in a single stretch, with cost (2). The cut `min(x,y)` is not the start because both x coordinates are positive and y is nonzero. The prefix of H is nonempty since y is a noninitial cell on J, and none of J after the start departs O. Thus it meets the net-exit test. Formula (4) is a control using Type II, **not** an independent way to force Type II.
 
-## 3. A signed target first at 3361
+## 3. Building the signed target before the Type II splice at 3361
 
-Here is a direct input independent of a Type II search. In LOAN (4) take `v=−1`, `S=2,n=3,j=2,h=4,Z=5`; then
+Here is a direct input independent of a Type II search. The order of construction is the point: `I W` then pays automatically by §1, not by a mechanism outside Type II. In LOAN (4) take `v=−1`, `S=2,n=3,j=2,h=4,Z=5`; then
 
     R=4nS−1=23,      q=4hZ−1=79,     p=j Rq−RZ−qS=3361.
     t=4njh−n−h=89,   u=t Z−nj=439,  w=t S−hj=170.
@@ -82,9 +82,9 @@ The edge occurs on `J=I e L` to `(79,6,43)`, with
 
     I: O→x   (25,1), (34,1)         L: y→M   B²⁴, A B A⁸.
 
-Again multiply, using the same open cells. The pairs J and `V L` have lists `(25,26),(34,1,1,1,8)` and `(439,24),(2,3,3,1,8)`, both of symmetric winding 3. They are shortest since `II₁` fails at 3361 ([GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12; §4 independently checks the costs). Splicing I W yields `(25,1,170),(34,5,5)`, so `4/3361=1/850+1/(3361·25)+1/(3361·170)`. This is not `II₁`. The small parameters here are a demonstration, not a way to force this input at general p.
+Again multiply, using the same open cells. The pairs J and `V L` have lists `(25,26),(34,1,1,1,8)` and `(439,24),(2,3,3,1,8)`, both of symmetric winding 3. They are shortest since `II₁` fails at 3361 ([GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12; the §4 engine also confirms the costs, and the [Opus review](../../data/z123/xreview/REVIEW_VERIFY_OPUS.md) gives a second engine). Splicing I W yields `(25,1,170),(34,5,5)`, so `4/3361=1/850+1/(3361·25)+1/(3361·170)`. This is not `II₁`. The small parameters here are a demonstration, not a way to force this input at general p.
 
-## 4. Full-graph checks (EVIDENCE)
+## 4. Full-graph checks (table CERTIFIED as in §0)
 
 ```
 ulimit -v 900000; timeout 60 uv run --offline --no-project python -B scripts/z123_verify.py 13 37 97 181 193 409 577 3361 5569
@@ -108,8 +108,8 @@ Track both last letters (initial A by convention) and charge each switch one via
 
 At 37 both M are `(19,±18,19)`; the positive-z path has lists `(3,1,1,1),(4,1,1)`. Type II holds (`37=4·2·1·5−(1+5)/2`). At 3361 the four unique cells are `(103,±48,55),(55,±48,103)`. Thus even among hard primes **not every prescribed M** supports the test. The winding-five cells are `(163,±148,155),(155,±148,163)`; at `(163,148,155)` the two shortest pairs are
 
-    (29,10,30,3,1,1), (29,297,6,1,1)
-    (4,2,1,3,2,1),    (218,6,1,1,1).
+    J: F=(29,10,30,3,1,1), G=(29,297,6,1,1)
+    H: F=(4,2,1,3,2,1),    G=(218,6,1,1,1).
 
 **Length control (same engine).** To minimize the actual number of reversed letters of a surviving loan at M, it suffices to take the least **positive** sum of the two gap lengths in (4), over all distinct shortest J,H and all Type II pairs C. The exceptional `I=W=∅` of §1 cannot improve this. In that case the B₀ prefix of J has length at least `y_f+y_g` for J,H′: the remaining suffix L is common. By §2 some orientation of the extracted C gives a positive sum for J,H′ strictly less than that, since each common prefix has at least one A. This comparison concerns actual length, not how much survives when changing basepoint.
 
