@@ -2,7 +2,15 @@
 
 ## §0
 
-Result: At one and the same prime, simple cycles of every length from 3 to $\lfloor h^{1/120}\rfloor$ with **every** relative quadratic sign pattern and independently prescribed odd vertex classes modulo 4 (last vertex 3) can share a prime product level $h$ while all three faces of $h$ and of **every eligible vertex of every selected cycle** miss. Length-two cycles in §1 always pay.
+Result R2: At every sufficiently large hard prime one can force $\gg\log_2 p/\log_3 p$ paired strict drops of both **reduced** costs on canonical opposite owners, with an extra $\exp((\log p)^{1/10})$ factor of real cancellation at the end. Neither cost is forced to 1.
+
+Label R2: PROVED relative to quadratic reciprocity, Linnik, fixed-AP PNT, Burgess and Bourgain–Garaev Theorem 8; subpower terminal first cost and prescribed final gcd sign also relative to Dirichlet GRH (external Lean status as reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed). Natural logarithms, subscript counts iterates.
+
+Scope R2: §§7–10, a designed chain at the actual prime, **not** from an arbitrary start or a minimum. The paired formulas and cancellation are elementary; no ES or eventual ES claim. Review R2: none. Triage: scoped positive method, WAVES only. STATUS delta: none.
+
+R2 screens: **F1** neither negative owner exists for the unit Jacobi symbol at an odd square. **F2** the paired formulas use 4, not a forced even extra factor; cost reduction does not give a numerator-eight payment. **F3** the arithmetic supply uses a prime field and nontrivial quadratic character, not composite inputs such as 4545. **F4** neither face is required to hit, let alone a restricted line such as (★) or the single-field family. No small-prime inference.
+
+Result R1: At one and the same prime, simple cycles of every length from 3 to $\lfloor h^{1/120}\rfloor$ with **every** relative quadratic sign pattern and independently prescribed odd vertex classes modulo 4 (last vertex 3) can share a prime product level $h$ while all three faces of $h$ and of **every eligible vertex of every selected cycle** miss. Length-two cycles in §1 always pay.
 
 Label: PROVED relative to quadratic reciprocity, the elementary Jacobi-sum and finite-field polynomial zero bounds, the divisor bound, Dirichlet, the fixed-progression PNT and Mertens, Bombieri–Vinogradov, Brun–Titchmarsh, the fixed-dimensional fundamental lemma and upper-bound sieve, and standard quadratic ideal factorization and unit theory. §6 elementary (including Jacobi reciprocity and the elementary least-nonresidue bound).
 
@@ -133,3 +141,74 @@ Consequently, if $\chi_p(g)=1$ (in particular $g<Q$) and $(R,g)=1$, the unpaid p
 **At the restricted minimum.** The minimum $H_*$ over these edges is $<3Q$ ($<Q$ for $Q\equiv3\pmod4$): take $x=Q$ if $Q\equiv3\pmod4$ and $x=3Q$ otherwise, with $y=1$. Here $Q<\sqrt p$ by the usual least-nonresidue argument (otherwise quotient and remainder dividing $p$ by $Q$ are both smaller positive residues of opposite character). At the restricted minimum $x<a$: otherwise $x-a\equiv3\pmod4$ is at least 3, and $(x-a)k=1+a(H-k)$ with $k\equiv3\pmod4$ forces $H-k>0$ (so the $H=k$ possibility raised in review item 9 never arises, even at $H=1$). The edge to $y-1$ keeps the negative label at this smaller cost. Likewise $k<a$ by reducing $H$ modulo $x$. Thus $x,k$ really are the two least residues of $-p,-1/p$ modulo $a$. No prime $l<Q$ dividing $H$ divides $y$ or $D$: it would divide both and the edge with label $la$ and target $y/l$ would have charge $H/l$. This last argument is the MIRROR absorption on this edge set.
 
 In particular an unpaid restricted minimum of 4 requires $y,D$ odd, $v_2(a)=2$ or 3, with $x,k$ both $3$ or both $7\pmod8$ respectively. For $p\equiv1\pmod{840}$, an unpaid 5 requires $x\equiv k\equiv1\pmod5$: (5) gives $x\equiv\pm1\pmod5$ and $-1$ would fund 5. Even squarefree 6 need not follow from (5): the simultaneous negative signs of 2 and 3 at $x$ are allowed. The unrestricted MIRROR minimum can be smaller, with its own unpaid branches. I cannot force the restricted minimum below 4 or guarantee another payment at a different product. In particular the many cycles of §§1–4 do not estimate this minimum.
+
+## 7. Round two: changing the opposite owner
+
+Use the two denominators of [ORDER §6](ORDER.md) and the involution of [MINIMUM §7](MINIMUM.md), starting respectively from `665ea4f18` and the provisional R2 text; here are independent checks of everything used. Fix a hard prime $p$, and write $\chi=(\cdot/p)$. Take $0<u<p$, $\chi(u)=-1$, and its opposite owner $v=[1/(4u)]_p$, so $\chi(v)=-1$. Write
+$$4uv=pk+1,\quad s=\lceil p/(4u)\rceil,\quad t=\lceil p/(4v)\rceil,\quad E=4us-p,\quad W=4vt-p,$$
+$$A=ks-v,\quad B=kt-u,\quad L=(4AB-1)/k,\quad P_L=(p-L)/4.$$
+We have $k<4u,4v$, $k,E,W\equiv3\pmod4$, and $Ek=4uA+1$, $Wk=4vB+1$, so $0<A,B<k$. The charges $A,B$ are $F$ of ORDER at the two owners. Direct expansion gives the coupled identities
+$$L=p+4kst-4us-4vt\equiv1\pmod4,\qquad E=4At-L,\quad W=4Bs-L,$$
+$$E W=p L+4st,\qquad P_L=us-At=vt-Bs.\tag{6}$$
+In particular $L>0$. At $L=1$ the first product is the old even four-letter identity $p=(4tA-1)(4Bs-1)-4ts$; compare [z115 MINWIND §2](../z115/MINWIND.md). We do not assume any supply at $L=1$ or use winding.
+
+**Actual prices.** Apply §6 in both directions. The positive rational remainder after $1/(us)+1/(puv)$ is $A/(usv)$, and after $1/(vt)+1/(puv)$ it is $B/(vtu)$. Their reduced numerators are
+$$R_A=\frac A{(A,us^2)}=\frac A{(A,sP_L)},\qquad R_B=\frac B{(B,vt^2)}=\frac B{(B,tP_L)}.\tag{7}$$
+Either 1 pays. The underlying gcd identities follow from $v\equiv ks\pmod A$, $(k,A)=1$ and (6), and their reversals. These identities also work when $E$ or $W$ exceeds $p$; below both are $<p$.
+
+There are cross exits too: $Lt\mid sB^2$ or $Ls\mid tA^2$ suffices. Indeed $Lu=4ABt-t-LB=BE-t$, so $Lu+t\equiv0\pmod E$. With $g=(Lu,t)=(B,t)$, the product $(Lu/g)(t/g)$ divides $us$ if $Lt\mid s g^2$, equivalent to $Lt\mid sB^2$ since $(L,B)=1$. This gives the direct ratio of (1). Reverse for the other exit. At $L=1$ these are $t\mid B P_1$ or $s\mid A P_1$ by (6).
+
+**Swing.** Suppose $c>1$ divides $(s,L)$, $c\equiv1\pmod{4t}$ and $\chi(c)=1$. Move to
+$$u'=cu,\quad v'=v-W(c-1)/(4ct),\quad s'=s/c,\quad t'=t.$$
+Then $E'=E$, $W'=W/c$ ($c\mid W$ by (6)), $v'=(p+W')/(4t)$, $4u'v'\equiv1\pmod p$. Indeed the first two displayed expressions for $v'$ agree and $c v'=v+p(c-1)/(4t)$. Also $u'\le us<p$ since $E<3p$, $0<v'\le v$, and the new remainders are still strictly below their moduli $4u',4v'$ (for the second use $(t-1)W'<p$). Thus both ceilings and both negative signs hold. By (6),
+$$L'=L/c,\qquad A'=A-(L-L')/(4t)<A,\qquad B'=B.\tag{8}$$
+The inverse level changes: $k'=k+u(c-1)/t$. The other swing interchanges $(s,u,A,E)$ and $(t,v,B,W)$. Unpaid parts do **not** follow from (8) alone: the old gcd in (7) might be lost. In particular at an unpaid restricted minimum with both direct levels below $p$, no such A swing is possible. The question is whether one can reach a pair where cancellation or a cross exit finishes.
+
+## 8. A chain reducing the true prices at every prescribed prime
+
+Put $l=\log p$, $b=\log l$, $j=\log b$, $J=\lfloor b/(100j)\rfloor$. For all sufficiently large $p$ as above there is a chain of $J$ **paired steps**, each comprising one A swing and one B swing (in either order), with $E,W<p$ throughout. From one checked state to the next **both** $R_A,R_B$ decrease strictly. On the last paired step $R_A$ decreases by a factor $>m$, for a prime $m\in(\exp(l^{.1}),2\exp(l^{.1}))$. More precisely at the $J+1$ checked states all the gcds in (7) are 1 except the very last A gcd, which is exactly $m$. At the end $R_A\ll p^{2/3}/m$. Relative to Dirichlet GRH one can instead impose
+$$R_A\le \exp(O(l^{3/4} b^{1/4}))/m$$
+and prescribe either sign $\chi(m)$ in the final cancellation. This is not a bound for the other price on that scale. The terminal owner and its charge are not supplied in advance. No monotonicity of reduced costs is claimed inside a paired step.
+
+The construction first builds a family of candidate chains from the small end. We need many choices of **one** coordinate at every checked state, already at the small end. Then a prime-by-prime sieve on the actual owner products forces the gcd assertions; in particular this is not a count of unreduced drops. All searches and all estimates are at the given $p$.
+
+**Templates.** Take $m\equiv3\pmod4$ in that interval by the fixed-AP PNT; for either prescribed sign the GRH prime estimate for the twist by $\chi$ has weighted error $O(\sqrt{m}\log^2 p)$ on this scale. Let $Y=b^2$, $Z=\exp(l^{.2})$. Build two odd coprime squares $S,T$ prime to $m$ and the primes through $Y$, and define $N=ST$. We will have $N\le\exp(l^{.14})$. In a random template, starting at what will be the **end** of the chain:
+
+* Prepare $J+1$ menus alternately on the t and s sides, beginning on t. At each menu take $2+\lceil5b\rceil$ distinct new odd primes. Require each 1 modulo $8$, the squares of **all** previous menu primes, all odd primes through $Y$, and $m^2$, **except** that the first prime of the first s menu is 2 instead of 1 modulo $m^2$. Each menu uses the first prime squared, omits the second, and takes the squares of an arbitrary uniform subset of the rest. The full products (including omissions) over the two sides are $S,T$.
+* At checked state $i=0,\ldots,J$ use all previous menus in full, the current menu partially, and nothing later. This gives $s\mid S,t\mid T$. At state zero $s=1$, and at every later checked state $s\equiv4\pmod m$; always $t\equiv1\pmod{m^2}$. The move to the next checked state completes the partial menu and then starts the next. The order matters: a skipped prime is only required to be 1 modulo primes **before** its menu. Thus $T\equiv t\pmod{4s}$ and $S\equiv s\pmod{4t}$ throughout, even between the two changes. In the reverse direction each removal is by a square $c>1$ congruent to 1 modulo four times the current opposite coordinate. At each checked state one coordinate is fixed and the other has all point masses $\le l^{-3}$.
+
+Use Linnik to choose the primes, specifying distinct lifts of the classes just given by adjoining another $\lceil\log_2(4+\lceil5b\rceil)\rceil$ **binary digits** to the modulus (here $\log_2$ means base 2). The lifted classes are reduced, and previous primes already divide the modulus. The log of the initial modulus is $O(l^{.1}+Y\log Y)$; its growth factor per menu including the new prime squares is $O(b)$ by Linnik. Thus $\log N\ll (C b)^{J+1}l^{.1}\le l^{.14}$ for large $p$.
+
+## 9. Attaching the actual owner products
+
+Take $X,Z_0>0$ with
+$$ XZ_0\equiv4\pmod p,\qquad X,Z_0<p/(2N),\qquad \chi(X)=-1,\qquad \lambda=(XZ_0-4)/p>0.$$
+Set the following congruences, including the displayed requirements modulo $m^2$:
+
+* $X,Z_0\equiv3\pmod8$, $p+T X\equiv0\pmod S$, $p+S Z_0\equiv0\pmod T$;
+* $XZ_0\equiv4$ modulo $ST$ and modulo every odd prime through $Y$;
+* $X\equiv-p+m,\ Z_0\equiv-p-4/p\pmod{m^2}$.
+
+These describe two individual unit classes modulo $W_0=8N m^2\prod_{2<q\le Y,\ q\ \mathrm{prime}}q$, choosing any compatible classes where there is freedom. Indeed $(S,T)=1$, and $p^2+4$ is a unit at $m$. For each state set
+$$ E=tX,\quad W=sZ_0,\quad u=(p+E)/(4s),\quad v=(p+W)/(4t).$$
+These are integers by the template congruences. They are the canonical data in §7: $4uv\equiv1\pmod p$, both signs are negative as $s,t$ are squares, and $(s-1)E,(t-1)W<p$ ensure the ceilings. Direct substitution yields
+$$L=st\lambda,\qquad A=(X+s\lambda)/4,\qquad B=(Z_0+t\lambda)/4.\tag{9}$$
+Removing a factor from $s$ or $t$ gives exactly (8) or its reversal. Since $(X,S)=(Z_0,T)=1$, $(A,s)=(B,t)=1$, so we must control just $(A,u)$ and $(B,v)$.
+
+Neither gcd contains 2 ($u,v$ are odd), nor any odd prime of $ST$ or through $Y$ by (9) and the imposed product congruences. At $m$, $\lambda\equiv p$, $4A\equiv p(s-1)$, $4B\equiv-4/p$; $m\parallel u$ when $s=1,t\equiv1\pmod{m^2}$. This gives exactly the desired mark on A at checked state zero, and no other mark at $m$.
+
+**Large primes $q>Z$.** For any fixed such pair $X,Z_0$, take a random template. At a state with $s$ varying, $q\mid(A,u)$ requires $q\mid p+tX$ and then excludes at most one $s$ by (9), since $s<Z$ and $q\mid(X,\lambda)$ is impossible. A prime $q\mid(B,v)$ must divide the fixed $B$ and again excludes at most one $s$, since $p+sZ_0\equiv0\pmod q$. Both fixed integers have $O(l)$ prime factors. The same proof with sides reversed works at the states with varying $t$. Thus probability $O((J+1)l^{-2})$ suffices for all large-prime deletions combined.
+
+## 10. Simultaneous small-prime sieve, at the same p
+
+Set $n=\lfloor p^{1/(2h-1)}\rfloor$, $h=2$ unconditionally, or $h=\lfloor(l/b)^{1/4}/10\rfloor$ with Dirichlet GRH. Take $X=ab'$ with both factors in $[n/2,n]$, in the classes of $X$ and 1 respectively modulo $W_0$, of characters $-1,+1$ respectively. In the GRH case require both prime. Then $X<p/(2N)$ and $X$ exceeds every fixed power of $Z$. The target for the unique $Z_0=[4/X]_p$ is the interval $[p/(8N),p/(4N)]$ in its designated class. In particular $XZ_0>4$.
+
+Write $D_0=n/W_0$ in the integer version, $D_0=n/(\varphi(W_0)\log n)$ in the prime version. Each factor set has size $\asymp D_0$. For integers use Burgess on a translate of length $\asymp n/W_0$ after removing the step modulo $p$ (parameter four, error $\ll_\epsilon (n/W_0)^{3/4}p^{5/64+\epsilon}$). For primes expand progression characters and the quadratic sign: the weighted GRH errors are $O(\sqrt n\log^2 p)$ as the twist by $\chi$ is nonprincipal and $p\nmid W_0$. These estimates also give upper bounds $O(D_0/q)$ for any one further class modulo a prime $Y<q\le Z$ outside $W_0$ (for integers use just size).
+
+Use [Bourgain–Garaev, *Sumsets of reciprocals in prime fields and multilinear Kloosterman sums*](../../sources/lit2026/arxiv-1211.4184-bour-gar-reciprocals.pdf), Theorem 8, with both intervals $[1,n]$ and both moment parameters $h$. For **any** restrictions on the two individual factors and any nonzero frequency modulo $p$, the sum of $e_p(4f/(ab'))$ is bounded by
+$$ n^2 (2h)^{90h}(\log p)^4\left(n^{h-1}/\sqrt p+\sqrt p/n^h\right)^{1/h^2}\le n^2\exp(-l^{.24}).$$
+Indeed the parenthesis is $\le 3\exp(-l/(4h-2))$ for large p, and at growing $h$ the saving in the log is $\ge l/(4h^3)$ before the prefactors, dominating $90h\log(2h)+4b+l^{.24}$. Fourier completion of an interval in a single progression costs $O(\log p)$ by the geometric sum, for both the original and the refined classes. Thus the number of ordered pairs reaching the target is $\gg D_0^2/(N W_0)$ by the zero frequency.
+
+At any one checked state, $q\mid(A,u)$ for $Y<q\le Z$ outside $W_0$ requires $tX\equiv-p$ and $s\lambda\equiv-X\pmod q$. These pin both $X$ and $Z_0$ modulo $q$. Likewise for $q\mid(B,v)$. A fixed $X\bmod q$ allows $O(q)$ pairs of factor classes (also at zero). Each such pair costs
+$$ O\left((D_0/q)^2/(q N W_0)+n^2\log p\exp(-l^{.24})\right)$$
+for the refined $Z_0$ target. Summing over primes and the two events costs a proportion $O(1/Y)+o(l^{-1})$, since $N,W_0=\exp(o(l^{.2}))$. This is uniform in the chosen state, so we may average over templates **before** summing over the $J+1$ stages. Together with §9's bound (uniform in the factor pair), the bad proportion is $o(1)$ in the product experiment. Hence all claims in §8 hold, with $R_A=A/m\ll n^2/m$ at the last state. This is a fixed-$p$ argument; no averaging in the prime being served.
