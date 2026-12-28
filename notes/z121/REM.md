@@ -263,3 +263,20 @@ We now exclude (15), i.e. divisors of `qQ` congruent to `−1` or `−5 mod 4b`.
 negligible against the sieve lower bound. This proves absence of (15). Hence arbitrary row paths can never change `A/B`, and so cannot pay since `A>1`.
 
 Finally as long as that ratio is unchanged the current defect, coefficient and product are `5λ,bλ,λ qQ` with λ integral. For an attempted step within the H budget, if the chosen m contains any prime of `qQ` then it exceeds `5λ·bλ·(5λ+bλH)` by the lower bounds on q and Y. Thus (12) is exhaustive and the ratio stays fixed. Otherwise `m|λ`, impossible for a nonincreasing path (`λ=1`). Here `m≤H` gives `p≡1 mod m`, so `W≡−T mod m` with `T≤(m+1)/4`; this contradicts `2W<m`. Both new signs are positive as well, since m and R are at most H and their Jacobi signs at p are positive by reciprocity, while the new diagonal product is R modulo p. This proves both assertions by induction. ∎
+
+### 7.1. A trapped output even after repairing the dyadic residue (same inputs)
+
+**Corollary.** In another construction with `t=4` instead of 2 the same theorem holds, and its bottom is also reached by one strict signed first-row reset of [PIVOT](PIVOT.md) §7 (7) with `δ=13` from odd `u₀`, where (13) fails. This concerns the reset formula with activation by (11), **not** PIVOT's specific simultaneous rounding construction or its stronger preceding-site bound on w.
+
+Here are the changes to the proof. Keep H and M but prescribe `p≡1 mod lcm(1,…,3H)`, `3H<L≤6H`. Use `b=16v` and `q=13f` with f prime. Keep v's size and residues modulo M and 5, take `v≡2 mod 7, v≡7 mod 13², v≡1 mod L`, and make v divisible by all odd primes through 3H other than 5,7,13. The CRT modulus is now `(log X)^{4+o(1)}`. Require
+
+    13f≡−1 mod 16M,   13f≡−5 mod 4v⁴,   13f≡−4v mod 5,
+    f≡−1 mod 7,       13f≡−1 mod L.
+
+As before Linnik gives a polylogarithmic f, now `f≥(4v⁴−5)/13`. Use the old lift condition on `bp+5` at f, not q: `13∥bp+5` already since `16·7+5=117`. Also impose that p be a square unit at every prime divisor ℓ of `w=(q+5)/(4v)` above 3H, avoiding `bp+5≡0 mod ℓ`. This costs at most w in the modulus and is possible since neither f nor L divides w. Thus `χ(w)=1`, and the same sieve applies: at 7 and L the values of `bp+5` are respectively 37 and −11 modulo those primes, both units. Take C large enough to dominate q, w and all primes of the new F. The additional possible divisors for (15) with no proper factor of Q are f and `13Q` (others are 1 mod 4); neither works modulo `4v` since `13f≡−5, 13Q≡−13`. For proper factors of Q allow sixteen classes instead of eight. In the induction the small alternative is now `m|13λ`, so `m≤13H/5<3H`, and with `λ=1` no such m is 3 mod 4.
+
+Finally `s=(q+1)/16`, `u=(4p+w)/q` and `w≡3 mod 4`, so `u≡1 mod 4`. Take
+
+    q₀=91u,    Q₀=f,    u₀=(f+1)/28,    s₀=(q₀+1)/4,    v₀=7,    t₀=1.
+
+These are integral with `u₀` odd (`f≡11 mod 16`), `w₀=(13u+w)/4`, `r₀=7w`, `χ(q₀)=−1` by `χ(f)=−1` and `χ(7w)=1`. We have `5<r₀<4w₀`, `p>16r₀²`, and `13Q₀≡−1 mod 16`. Formula (14) with this δ gives precisely the trapped site: `I=u, T=4, W=w, B=⌈q/(4w)⌉=v`. In particular bypassing (13) need not retain any outgoing row of the first two kinds.
