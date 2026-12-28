@@ -163,3 +163,36 @@ The deduction is sound in my independent check, with no genuine gap. Label: **PR
 uniform in ε. This review supplies the cross-lab gate for RECORD. Given the size of the jump (`1/23→ε`), the director
 may still want the export to state that the load-bearing upstream geometry is internal and unrefereed. Triage: RECORD on
 the odd θ-winding relaxation. No ES claim.
+
+## S1. Supplement on `79e23c78d` (changes since `3b026cbb4` to §0 and §§6–11 only)
+
+Commits `74733553e` and `79e23c78d` were checked by diff and by reading, with no new experiments. §§12–13 and the
+§0 "Extensions" sentence are outside this supplement (Opus H covers them).
+
+* **E1–E5 are all addressed.**
+  * E1: Triage now reads RECORD, replacing the z120 `1/23` clause.
+  * E2: the §6 heading and the §0 label agree ("PROVED rel. §0 inputs", with REDUCE at `01f93cf9c` and STRIP at
+    `c7b12967e`).
+  * E3: small p are absorbed via `EISEN` §8 existence.
+  * E4: the §7 lazy-walk sector wording is fixed, including endpoints at the root.
+  * E5: §11 notes that existence needs only `A≥1`.
+* The common-slit justification now cites `UNWIND` §2: opposite signs and a height ratio of `p^{±1}` give
+  `|b₀|=log p`, while `|b₀|≤2log K` on the compact. ✓
+* **`74733553e`, constant order item 3.** The steps are:
+  1. Add proj(ℒ) to MINWIND condition 2.
+  2. Then re-fix the condition-3 separation.
+  3. Only then choose `σ₀` (below the strong comparison weight bound) and `ρ₀`.
+
+  This matches MINWIND §8.1, where ε in condition 3 is fixed after the condition-2 neighbourhoods. `K₀` depends only
+  on condition 1 and the comparison paths, not on ε, so the order stays acyclic. The `K₀ → K_i → ℒ` pass is
+  unaffected. ✓
+* No other changes to §§6–11 logic; REDUCE §§7–9 are unchanged at `394e505e6`.
+
+**S1 verdict: ACCEPT.** I support the label **PROVED rel. the §0 inputs** for §§6–11 (Theorem parts 1–2 and the §11
+multiplicity), with these qualifiers:
+* ineffective and not uniform in ε;
+* the odd θ-winding relaxation only (no winding one, Type II or ES);
+* relative to internal, externally unrefereed upstream geometry (EISEN/MINWIND/UNWIND §§1–3) and the cited
+  Bourgain–Gamburd application, which this review did not re-audit.
+
+Triage: RECORD (replaces the `1/23` clause in the STATUS odd-θ row).
