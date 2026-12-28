@@ -6,13 +6,14 @@
 Result: A marked return of cost 1 or 3 pays ES; signed open resonances pay at reduced numerator ≤3. Conditional on quantitative prime tuples (§§3–6), all minimum-product mixed cycles can come from one chordless alternating cycle of arbitrary even length ≥4. Every eligible vertex of every minimizer and every eligible level up to the minimum product level misses all three slots, even while a non-minimizing marked return pays at cost 3.
 Label: PROVED (elementary) for the return supply and exits in §§1–2,7; EVIDENCE for the finite controls (§8, single engine); CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples conjecture for the infinite minimum-product traps (§§3–6; also using quadratic reciprocity, Dirichlet and quadratic ideal factorization).
 Result (R2): Joint opposite Farey neighbors force coincident layouts. The negative case occurs only at primes solved by the classical p≡−1 (mod 4C−1) identity: requiring the second opposite test as well is too strong. Label: PROVED (elementary, §9); METHOD-CX for ORDER §6 × WILD2 §6, not a new exit.
+Result (R2b): A mixed open walk with an integral resonance root is forced at large shifts (log x ≍ (log p)^κ, 1/4<κ<1/2), with simultaneous dyadic reduced denominators. A complementary move lowers the charge on one residue branch, not necessarily to payment. Label: PROVED (§§10–11, relative to the divisor bound and §10.2 least-nonresidue size input for the supply, in particular Ankeny under Dirichlet GRH; EVIDENCE for the finite controls).
 Scope: Ordinary ES at the indicated exits only. The traps are soluble hard primes. No forced small normalized cost at a prescribed prime; no ES proof or disproof.
-Review: cross-model Opus, ACCEPT-WITH-FIXES on 669e02642 (§§0–9; review and coverage below).
+Review: cross-model Opus, ACCEPT-WITH-FIXES on 669e02642 (§§0–9; review and coverage below). §§10–11 not yet reviewed.
 Triage: METHOD-CX
 STATUS delta: none
 ```
 
-[Opus audit](../../data/z122/xreview/REVIEW_WILD_OPUS.md), `0782da776`, reviewed R1 `6b2b199bf` plus `669e02642` line by line, including the conditional construction; independent replays R0–6 (finite controls, small-prime §2 and §7 tests, §3.1 core at m=4,6,8 and §9 through labels 640). No numerical instantiation of §§3–6, upstream re-audit or Lean. F1–6,8–9 addressed; for F7 use the reviewer's expanded controls in that report.
+[Opus audit](../../data/z122/xreview/REVIEW_WILD_OPUS.md), `0782da776`, reviewed R1 `6b2b199bf` plus `669e02642` line by line, including the conditional construction; independent replays R0–6 (finite controls, small-prime §2 and §7 tests, §3.1 core at m=4,6,8 and §9 through labels 640). No numerical instantiation of §§3–6, upstream re-audit or Lean. F1–6,8–9 addressed in `d4f4e35d5`; for F7 use the reviewer's expanded controls in that report.
 
 **Notation is local.** In particular §7 reuses $B,A,D$ for path data, $u,v$ for the reduced ratio, $t$ for the scale (not the patterns of §§3–6); §9 uses $H$ for an inverse, not §2's cost. The factors in (2),(4) and the coefficients in (6) are local variables as well.
 
@@ -229,3 +230,73 @@ $$P g^2-Q d^2-2t P Q g d=-1.$$
 If $Q>1$, put $g'=g-2t Qd=(Qd^2-1)/(Pg)>0$. Then $d'=d-2t P g'=(P g'^2+1)/(Q d)>0$. Both are integers, strictly smaller, solving the same equation. Again impossible.
 
 Thus $Q=1$ in either case, proving the equalities. Then $a,b\mid p^2-1$. A negative divisor of $p^2-1$ requires a prime $l\equiv3\pmod4$ dividing $p+1$: primes of $p-1$ are positive, as is 2. For the direct boundary payment write $p+1=l z$, $l=4C-1$. Then $p=4Cz-z-1$, giving denominators $Cz,pCz,pC$. This is precisely the **classical** identity for $p\equiv-1\pmod{4C-1}$. Outside those classically solved primes both labels in (10) are positive in character: the simultaneous criterion supplies no new exit. ∎
+
+## 10. Forcing the open root, including above the small-period obstruction
+
+The second test uses the two **unequal** gaps of a reflected pair suggested by the director in the ORDER coordinates. I use the following formulas independently of that note. Keep $p\equiv1\pmod{24}$ prime and take positive odd $d<p/2$ with $\chi(d)=-1$. Put
+$$j=[-1/p]_{2d},\quad l=2d-j,\quad R=(pj+1)/(2d),\quad R'=p-R$$
+(brackets denote least positive representatives). In §9 take $a=2(p+d),b=2(p-d)$ with
+$$E=p+2d,\quad W=p-2d,\quad K=2R+j,\quad H=2R'-l,\quad F=R+j,\quad G=R'-l.$$
+Indeed $EK=aF+1$, $WH=bG+1$ by multiplication. The two determinants in (10), **with signs**, are $-2,-1-jl$. Both labels are negative. Here $E>p$ so we use the extended layout, not a graph vertex. In this section the second label will not be needed. Taking $d\equiv3\pmod4$ and writing $h=[-1/p]_d$, the first transposed denominator reduces to
+$$k=\frac{(p+d)h+1}{d}=\begin{cases}K&j<d,\\K-(p+d)&j>d.\end{cases}\tag{12}$$
+Thus the small digit $h<d$, not the large $F$, is an inverse charge at the ordinary vertex $d$ for the negative label $p+d$. I tried to use this as a short open-path target. There is an **actual** lift, with controlled first vertex, not merely a choice of two factors of the quadratic.
+
+### 10.1. Normalization lemma (PROVED)
+
+Suppose
+$$p+x=a v,\quad k x=1+a u,\quad x,k\equiv3\pmod4,\quad x,k<p,\quad (u,v)=1,\qquad 0<u<n=xv,$$
+all parameters positive. Then $(u,n)=1$. For any Engel expansion
+$$\frac{u}{n}=\frac1{m_1}+\frac1{m_1m_2}+\cdots+\frac1{m_1\cdots m_L},\qquad m_i\ge2$$
+(no monotonicity needed), let $t=(\prod m_i)/n$, an integer. If
+$$B=t(ux+v)<p,\tag{13}$$
+there is an open walk of §1, **with these labels in reverse order**, from $B$ to $k$. Its prefix sum $A=t u$ and product $D=t n$ satisfy $B=Ax+D/x$ and $D k=Ap+B$. Indeed these equalities follow by substitution. The first arrow is legal by reduction modulo the first label, after which writing $A=1+m_L A'$ and dividing by $m_L$ give the same equations for the tail, with starting vertex $(p+B)/m_L$. Each new vertex $(p+z)/m_i$ is strictly below $p$. This establishes the integral root and ratio of §7, **not** its sign or payment. The sign of the edge label $a$ is $\chi(ADu)$ for $p\nmid u$; §7 used $\chi(AD)$ when $\chi(u)=1$.
+
+**Generic bound.** There is such an expansion with $L,\log(nt)\ll_\epsilon n^{1/3+\epsilon}$ for each $\epsilon>0$. Use the greedy expansion: at numerator $h$ and denominator $n$ take $m=\lceil n/h\rceil$, replacing $h$ by $m h-n$, stopping at zero. This strictly decreases $h$. For $h>n^{2/3}$ there are $O(n^{1/3})$ possible digits and $O(\log n)$ steps per digit: the digit is nondecreasing and while repeated the positive drop $\Delta=n-(m-1)h$ multiplies by $m$. Below the cut there are $O(n^{1/3})$ drops $>n^{1/3}$ by total variation. All others have $h\mid n-\Delta$, giving $O_\epsilon(n^{1/3+\epsilon})$ possibilities by the divisor bound. Absorb the logarithmic product cost by reducing $\epsilon$. No priority claim about this Engel estimate.
+
+**Removing smooth factors first.** More generally let $n=N S$ with all prime factors of $S$ at most $z\ge2$. Then
+$$L,\ \log(nt)\ll_\epsilon z\log^2(2n)+N^{1/3+\epsilon}.\tag{14}$$
+Maintain a remaining denominator $b=Ns$, starting with $s=S$, and a numerator $0<h<b$. A digit $m$ changes $h/b$ to $(m h-b)/b$; we may divide both integers by any divisor of $(m,s)$, removing that factor from $s$. If $s>1$ and $b/h$ is below the smallest prime of $s$, use greedy digits until this stops, a factor can be removed or the expansion terminates. These digits are at most $z$ and the total log of their product in this stage is $O(z\log(2n))$ by the repeated-drop argument. Otherwise let $g$ be the largest divisor of $s$ at most $b/h$, so $g\ge2$. Use
+$$m=g\lceil b/(gh)\rceil,$$
+then divide by $g$. This is legal since $0\le m h-b<gh\le b$. There are at most $O(\log(2n))$ removal stages. Finish with greedy digits at $N$ if needed. This proves (14).
+
+### 10.2. Pointwise mixed supply (PROVED relative to the stated size input)
+
+Let $Q$ be the least positive nonresidue and $0<\delta<1$ fixed. Assume $Q\le(\log p)^{3-\delta}$, in particular at all sufficiently large $p$ relative to Ankeny's bound under Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed; deduction not formalized). Take any $S$ with prime factors $<Q$ and $\le z$, $n=QS$, such that $z\log^2(2n)=o(\log p)$. For every input in §10.1 of this shape:
+
+* The walk is available at this $p$, with $nt,B=p^{o(1)}$; if $\chi(a)=-1$ then $D$ is negative and **only the first edge changes sign**. In fact $\chi(a)=\chi(n)=-1$ automatically.
+* In particular take $x=d=Q\cdot3^r\equiv3\pmod4$, $v=1$, $u=h$ from (12), with $0\le r\le(\log p)^\kappa$, any fixed $0<\kappa<1/2$. This gives the prescribed transposed endpoint in (12), $3\le k<p$ for large $p$ by $d^2=o(p)$. The sign of $AD$ itself is $-\chi(h)$; in particular this is a signed (9) when $h<Q$. For larger $h$ it is the **edge** sign above that is guaranteed, not $\chi(AD)=-1$.
+
+For the proof use (14) with sufficiently small $\epsilon$. Then (13) holds since $u,x,v\le n$. Every nonterminal digit is a residue. Indeed in a smooth removal with $g<s$ the ceiling is at most the smallest prime of $s/g$ by maximality, and the intervening greedy digits are at most the smallest prime of $s$. With $g=s$ the ceiling is $\lceil Q/h\rceil$, equal to $Q$ only at $h=1$ when the expansion terminates. The final greedy stage at $Q$ has the same property. The numerator stays prime to $Q$ at each nonterminal step since the digit and any divisor removed are prime to $Q$. Consequently a terminal digit must contain $Q$; it has exactly one such factor and otherwise positive factors. This proves the sign statement after reversal. These are walks in the full graph, not in the $4$-divisible subgraph of WILD2. Taking $v=1$ literally forces the first label to divide the odd $x$: it divides $D=t x$ and $A-1=t u-1$.
+
+**Size screen.** A payment by $4u\mid a$ here is a row I2 of [z78 WILD_ES §6](../z78/WILD_ES.md) at period $4u v x$ (parameters $a_{\rm ET}=u,c=v,f=x$), since $p\equiv-x\pmod{4uv}$ and $up\equiv-v\pmod x$. Thus [z111 STEER §1](../z111/STEER.md) bars any proof just through the small end $n\le(\log p)^C$: $4uvx<4n^2$. The supply with $\kappa>1/4$ reaches **beyond the sizes excluded by that result**, not beyond its obstruction in the sense of forcing a payment. In particular it would be unjustified to infer that numbers supported on $3,Q$ suffice. Formula (14) is intended also for changing the factor support.
+
+### 10.3. Nontrivial denominators at one root (same hypotheses)
+
+For $p$ in a Mordell hard class, let $1/4<\kappa<1/2$ and let $V$ be the largest power of 2 below $(\log p)^\kappa$. One can take a **single** $x$ with $\log x\asymp (\log p)^\kappa$ and obtain the mixed walks above for every $v\mid V$ and every reduced $u/v$ with
+$$0<u<xv,\qquad u\equiv-v/p\pmod x.$$
+In particular there are $V/2$ such charges at $v=V$ alone, not necessarily small ones.
+
+Indeed take $x=Q\cdot5^i3^r$ with $i=0$ or 1 and $V\le r<2V$, forcing $x\equiv-p\pmod{4V}$. The powers of 3 have order $V$ there: $v_2(3^{2^j}-1)=j+2$ for $j\ge1$ by squaring. They give all units $1,3\pmod8$ and multiplication by 5 supplies the other two classes. Now $Q>7$, $a=(p+x)/v$ is a negative multiple of 4 and $k=(1+au)/x$ is integral, $3\bmod4$. Since $u\le xv-1$, $k<p$ follows from $x^2v=o(p)$. Apply §10.2. Different $u$ at the same $v$ give different $k$; **this alone does not price the last reciprocal**. For example for $v=V$ all $u$ are odd, and $4u\mid a$ still requires their entire odd part to divide $p+x$.
+
+## 11. One strict charge drop using the other denominator
+
+For the $v=1$ walk (12), take $h\equiv3\pmod4$. Its displayed square-budget test is $4h\mid p+d$. There is another test **without** needing that divisibility. Put
+$$M=k-h=(p h+1)/d,\quad m=\lceil d/h\rceil,\quad J=mh-d,\quad e=mM-p.$$
+Here $0<J<h$, $e=(pJ+m)/d$, $0<e<p$ for $d^2<p$, and
+$$p+e=mM,\qquad eh-1=J M,\qquad 4\mid M,\qquad \chi(M)=-1.$$
+Thus $J$ is the **first greedy Engel remainder** of $h/d$ even if §10 used a different expansion. It is also an actual strictly lower inverse charge, at the negative label $M$, with new levels $e,h$. The relation $eh-1=JM$ and the formulas above give $e\equiv3\pmod4$. The new $e$ can be large. This is a genuine change of labels, not another factor split at $d$ or $k$.
+
+Let $g=(J,m)=(d,m)$. If $\chi(g)=1$ then $J/g$ is available with $p+e=(gM)(m/g)$ and the same two levels. In particular **$J/g\le3$ suffices** by the small-charge argument of §7, which only needs these two identities and $\chi(g M)=-1$, not a walk at the new label. More generally $4J\mid M m^2$ suffices: $MJ/4$ divides $X_e^2$ and $p(MJ/4)/X_e\equiv-1\pmod e$. This last gcd test agrees with [WILD2 §6](WILD2.md) at the new edge. Neither sign transfer here uses an assumption that all first-step digits in a general Engel expansion are residues.
+
+**Example.** $p=610681$, $Q=13$, $d=351$, $h=119$ has $4h\nmid p+d$. The path starts at 292390 with labels $13,63,3$ ($t=7$) and ends at $k=207159$. The new values are $M=207040, m=3, J=6, g=3, e=10439$. Thus the reduced charge 2 pays. This is an example of the switch, not new prime coverage. Here $\chi(h)=-1$, so $\chi(AD)=+1$: the complementary move uses the negative edge sign. Conversely at $p=65521$, $Q=17,d=51,h=11$ the walk from 26976 has labels $17,6,4,6$, with $\chi(AD)=-1$. Both $4h\mid p+d$ and $4J\mid M m^2$ fail ($M=14132,m=5,J=4$); this is not an exclusion of other splits.
+
+**Gap (Assessment).** The walk construction removes the need to *postulate* an integral root with a negative input edge, even at some growing sizes where the seven-chart boundary does not by itself forbid payment. It does not force the uncorrected sign $\chi(AD)=-1$ at every input or a paid ratio at either layout. To iterate §11 as stated one needs target $m/g=1$ and the new charge in the correct class, or a further normalization. Indeed for general $v$ the complementary factor $M=(pk+1)/a=kv-u$ satisfies $xM=pu+v$; multiplying by $m$ and subtracting $p$ gives $u(mM-p)-v=M(mu-x)$, with **$v$ instead of 1**. The second strict drop is not justified by continued Engel expansion. A concrete next test is to exploit the family of different $v$ in §10.3 to make this residual equal to 1 after a legal division or by a new pair of labels. No existence of such a switch is known here.
+
+|R2b screen|Scope|
+|---|---|
+|F1 odd squares|No negative Jacobi unit or least-nonresidue prime. The unsigned expansion (14) is arithmetic of rational numbers only.|
+|F2 numerator eight|The supply is not a payment and the transfer uses $4\mid M$, not $8\mid M$, and the numerator-four square-budget criterion. No claim for $8/131,8/241$ or the C-even line.|
+|F3 composites|Prime character and least nonresidue throughout the application. No strict Type II or restricted-line assertion at 4545.|
+|F4 restricted zeros|The complementary move is a sufficient Type I test. No claim that it works at the (★) zeros or that a fixed gcd or line suffices.|
+
+**Controls (EVIDENCE).** `ulimit -v 600000; timeout 12 uv run --offline --no-project python -B scripts/z122_wild_engel.py` replays the two §11 examples by direct integer arithmetic, trial division and exact fractions at the switch. Single engine; no numerical inputs to the general lemmas.
