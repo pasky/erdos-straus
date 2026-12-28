@@ -207,3 +207,62 @@ No numerical minima were computed; asymptotic claims have no finite falsifier he
 I found no CLAIMED ES proof or disproof.
 
 > **Note (2026-12-28):** The statements above that REDUCE §§7–9 and STRIP §§1–5 have "Review: none" describe only the pins I checked (`e30616671`, `82ff013d9`). Both have since had independent hostile reviews on main at `dae4842cb` (`60a2d7fa2` and `35e76ab8d` respectively), with fixes in `394e505e6` and `c7b12967e`. This note relays the director's report; I did not re-audit those reviews.
+
+## S1. Final recheck at `3b026cbb4` (2026-12-28; §0 and §§6–11 only)
+
+**Scope of this recheck.** I compared `git diff 23be3f5bf..3b026cbb4 -- notes/z123/FREEFORM.md` against my F1–F7. I also checked the
+dependency changes `e30616671..394e505e6` (REDUCE) and `82ff013d9..c7b12967e` (STRIP) for anything that weakens what FREEFORM uses.
+I ran no new experiments and did not redo the audits. §§12–13 (prescribed compact ends, the density-one Duke corollary, small
+off-diagonal) are **not** covered, although §0 now mentions them.
+
+**Required fixes — all addressed:**
+* **F1:** `R=2log K_i+1` is fixed in §7 and never enlarged. §8 item 3 now justifies `|b₀|≤2log K_i` (disjoint height-one horoballs)
+  and bounds the hole loss by a quarter of the hole length (`F′≤1/4`). A new "Order of constants" list does the full K/R/D₁/J/J′/ℒ
+  pass for all `i<m` before any σ, ρ, hole, L, θ, r, τ′. It is correct and non-circular.
+* **F2:** §7 now uses level-two recentering on g, moving the image of the ball centre into the truncated quadrangle by `Γ(2)`. §6.1
+  restates all tests on the marked space `Γ(2)\PSL₂(ℝ)`.
+* **F3:** §0 has a separate round-2 Result, Label, Review and STATUS delta. Part 2's `min(U,K)≤p^(1/2−κ)` and the κ-dependence are
+  explicit. The dependency pins and their reviews are listed, as are Pollack (existence only) and the pressure script (multiplicity
+  only). The label remains **CLAIMED pending audit**, and the scope excludes winding one, Type II and ES.
+* **F4:** "small prime of §3" is replaced by Pollack's prime `U≪p^(1/4+o(1))`, with (4) as the alternative.
+* **F5:** §0 states that part 2 supersedes round one's upper bound for every M in (1), using `U≤p^(1/4+η)≤p^(1/2−1/5)`. It also states
+  the all-pairs comparison `r_N≫p^(1/4−η)` (from §2, `√T≥p^(1/4−η)`) vs `r_M≪p^ε` at `p≡1 (8)`.
+* **F6:** "short" now means `≤1/H` cell visits. Hyperbolic proper blocks are shown short (`O(log p)` including the bounded period and
+  partial periods).
+* **F7:** an explicit notation key (`H_flow`, `A_count`) is used instead of renaming. Acceptable.
+
+**Other substantive edits, checked; none breaks the theorem:**
+* **§7:** a separate endpoint tolerance `τ′(r_i)≪θ` is now used for the one-pair uniqueness, with `σ_{i+1}` chosen to force
+  `τ′`-matching of weak segments. This is the right order, since a `τ′`-pair implies the θ-sandwich criterion. The retention step now
+  gives the adjoint-growth argument explicitly. The fraction check `1/2+1/8+2/100+1/4<1` is correct. Dropping the "+1" alternative
+  is justified by the common-slit exclusion on the compact.
+* **§8:**
+  * item 3 now also removes piece-boundary phases, matching REDUCE's `01f93cf9c` correction;
+  * item 4 now takes L in log coordinates, with radius-`2L` marked charts disjoint;
+  * the Blocks paragraph notes that the formal predecessor and successor states lie in 𝒞, which is what extrapolation needs.
+* **§9:**
+  * the interior witness uses `cl(A∩B)=clA∩clB` for open convex sets with nonempty intersection, which is valid;
+  * the hyperbolic bound is now `≫1/p`, by conjugate eigenvectors over `ℚ(√(tr²−4))`. The two off-diagonals are Galois conjugates of
+    an integral matrix's entries, so they vanish together or have nonzero norm. I re-derived this and it is correct, and slightly
+    cleaner than my §3 version;
+  * the new statement that no bad visit lies in the first or last partial period of a long block is correct (slope `O(L/n)` against
+    an extrapolated norm `≥cL`).
+* **§10:** adjacent intervals along arcs with `h₀≤h<1/(2√D₁)` through non-J′-compact cells are bounded by b for the whole arc. This is
+  correct and fills a small exposition gap.
+* **§11:** the paths are kept by Markov (at least half have length ≤ twice the bound). This matches what I checked.
+
+**Dependencies.**
+* **REDUCE:** between `e30616671` and `394e505e6`, §§7–9 change only by adding piece boundaries to the exceptional list, a clarification
+  of genericity, and the opposite/aligned/no-match type trichotomy, which is invariant under level-two changes. These are
+  strengthenings or clarifications; the stability theorem and the h lower bound are unchanged. `01f93cf9c..394e505e6` touches only §0
+  and the taper §§11–14, which FREEFORM does not use. Citing `01f93cf9c` for §§7–9 is therefore accurate.
+* **STRIP:** `c7b12967e` makes the parameter order `R→D→J₀→Y₀→η→J→θ→H` explicit, with holes after J and before θ. This is compatible
+  with FREEFORM's `R,D₁,J,J′(≥J_STRIP)`, then holes, then θ. It also states that `P_H≥κQ/2` needs `CH≤κσ/2`. FREEFORM uses fixed
+  `σ_i` and `κ=c_i/2` with `H=p^(−3ξ)→0`, so this is satisfied. §4's sharpened `a,d≍_R1` and `Y₀=C_R√D` only fix constants.
+
+Both dependencies remain usable as FREEFORM uses them.
+
+**S1 verdict.** ACCEPT for §0 and §§6–11 at `3b026cbb4`. All of my F1–F7 are resolved. I found no new gap. Scope and label are
+correct: odd θ-winding relaxation, ineffective, `p^ε` for each fixed ε, CLAIMED pending audit, not winding one, Type II or ES.
+* **Optional:** §0 could cite REDUCE at `394e505e6`, the latest pin, alongside `01f93cf9c`. This is cosmetic.
+* §§12–13 need their own audit before any §0 or STATUS mention beyond "under development".
