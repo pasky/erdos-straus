@@ -35,8 +35,10 @@ gives `4w≤(4u−1)²+4uΓ²+1+Γ²+(8u−2)Γ≤16u(u+Γ²)` (using `Γ≥1`).
   g is harmless since `X≡U (g)`.
 * So `χ(w)=(−1|g)(−1|a)=(−1|E)=−1`. Correct.
 
-The transfer step: `pF=ER−S`, `4wC₀=pK−E`, `EV=pX−C₀` and `S−C₀=E(R+V−p)` give `E|p+1−4uK(Z−1)`. The ★ word
-`4/p=1/(Cz)+1/(pC)+1/(pCz)` checks. `4u=F+t+X+U≤XU+X+U` holds because `F+t≤Ft+1`.
+The transfer step: `pF=ER−S`, `4wC₀=pK−E`, `EV=pX−C₀` and `S−C₀=E(R+V−p)` give `E|p+1−4uK(Z−1)`. The exit word
+`4/p=1/(Cz)+1/(pC)+1/(pCz)` checks. It is the **`p+1` boundary** of ★ (the triple `(u,B,C)=(z,1,C)` in FRONTIER §2.1's
+`4uBC−u−B=p`), so "pays ★" is correct. Absence of this word (`p+1` with no prime `3 mod 4`) does **not** make p a
+★ zero; see the erratum below §2. `4u=F+t+X+U≤XU+X+U` holds because `F+t≤Ft+1`.
 
 **(19).** `W|E+AD` follows from `n` integral and `4w≡D (W)`. The nonvanishing argument is correct: `a|4w`, `a|W`, then
 `a|p`, so `a=1` and `E=D≡1 (4)`, a contradiction. The bounds `D≥W/(2Γ)` and `D₁/H>1/(2Γ+1)` follow, and so does the K/F
@@ -79,8 +81,20 @@ All runs used `uv`, `ulimit -v 4000000`, one process, <1 GB, Python + numpy/symp
 
 **New falsifier datum (add to note).** The `L=0`, `Z>1` branch of (18) is non-empty and can survive every listed exit.
 Of 11 such ordered cases for `p≤1249`, 10 pay by a common `3 mod 4` prime. The survivor is `p=1249, u=158, w=305`:
-`E=15, K=295, Z=2, A=−288, B=−8, (E,K)=5`, and `p+1=2·5⁴` is a **★ zero**. This confirms the F4 line ("cannot be forced
-at the ★ zeros") concretely and shows (18) is a necessary condition, not an exit.
+`E=15, K=295, Z=2, A=−288, B=−8, (E,K)=5`. Here `p+1=2·5⁴` has no prime `3 mod 4`, so the `p+1` boundary word is
+absent at 1249. This shows (18) at `Z>1` is a necessary condition, not an exit. It says **nothing** about ★ at 1249,
+which is ★-soluble: `1249=4·5·66−5−66`, `(u,B,C)=(5,66,1)`, by my exhaustive R(p) enumeration (see the erratum).
+
+> **Erratum (follow-up commit).** The first version of this file called 1249 a "★ zero" and said it "confirms the F4
+> line concretely". That was wrong: it confused ★ (R(p)=0, FRONTIER §2.1, B1_LINE §3.6) with the absence of the `p+1`
+> boundary word. Corrected checks, by exhaustive enumeration of `4uBC−u−B=p`:
+> * The ★ zeros `≡1 (24)` below 6000 are exactly **409, 577, 5569**. This agrees with the census, which starts at 409.
+> * 1249 and 3361 are ★-soluble, via `(5,66,1)` and `(34,5,5)`.
+> * At 409, 577 and 5569 there are **no** pairs with `L=0` and `AB≠0` at all. The F4 line is therefore consistent but
+>   only vacuously tested in this range.
+>
+> No other conclusion of this review depended on the slip. Every claimed payment was checked as an explicit identity for
+> `4/p`, and the Type I/II labels were re-checked by which denominators carry p.
 
 ## 3. Challenges and debate
 
@@ -117,8 +131,9 @@ at the ★ zeros") concretely and shows (18) is a necessary condition, not an ex
 * **H4 (§8 theorem).** Replace "This changes the search position: no payment at either displayed index is required"
   with the explicit consequence: in a failure, every `AB≠0` pair with `w>p/4` has `p<16u²(1+Γ²)`; and the L=0 branch at
   `Z>1` needs no payment at u or w.
-* **H5 (§8 / §0 F4).** Add the survivor `p=1249, (u,w)=(158,305)`, `(E,K)=5`, `Z=2`, at a ★ zero, as the witness that
-  (18) is not an exit at `Z>1`.
+* **H5 (§8 / §0 F4).** Add the survivor `p=1249, (u,w)=(158,305)`, `(E,K)=5`, `Z=2`, as the witness that (18) is not an exit at
+  `Z>1`. At 1249 the `p+1` boundary word is absent, but ★ holds via `(5,66,1)`. When citing it, keep "★ zero" and "no
+  `p+1` boundary" apart, as in FRONTIER §2.1.
 * **H6 (§0 Review).** Replace "Round two §§7–9: none" with a pointer to this file and its coverage.
 * **H7 (§0 Triage).** State "round two: NULL (WAVES only)" explicitly.
 
