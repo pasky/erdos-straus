@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At a cut of a directed path one may fold with rational tilt A/B after redistributing both tapes iff two **squared** gcds absorb A and B. This gives a strict descent on actual shortest approaches to negative cells, including a non-unit tilt at 3361. A whole row has identical mixed-ending spectra. **R2:** on prescribed shortest approaches of cost three at infinitely many hard primes, the exact least redistribution scalar for a one-turn fold can be arbitrarily large, even a power of p.
+Result: Within (3), with rational tilt A/B fixed by the cut, a common rescaling gives integral tapes iff two **squared** gcds absorb A and B. When an earlier cut on a shortest approach to a negative cell passes (2) with odd `c<r_M`, the output costs strictly less than `r_M`; examples at 3361 and 21841. A whole row has identical mixed-ending spectra. **R2:** on prescribed shortest approaches of cost three at infinitely many hard primes, the exact least redistribution scalar for a one-turn fold can be arbitrarily large, even a power of p.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8,10, [MINWIND](../z115/MINWIND.md) §5 and [THREE](../z122/THREE.md) §8 for the directed graph and fixed-cell interpretation. Examples by elementary arithmetic (the 3361 minimum additionally relative to the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12). R2 §5 additionally rel. Dirichlet; the power clause rel. Linnik.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§6,8,10, [MINWIND](../z115/MINWIND.md) §5, [SPLICE](../z120/SPLICE.md) §1 and [THREE](../z122/THREE.md) §8 for the directed graph, positive return test, winding and fixed-cell interpretation; [SWITCH](../z121/SWITCH.md) §1 for the §2 no-wrap remark. Examples by elementary arithmetic (the 3361 minimum additionally relative to the `II₁` miss in [GEOM_LATTICE](../z84/GEOM_LATTICE.md) §§7,12). R2 §5 additionally rel. Dirichlet; the power clause rel. Linnik.
 
 Scope: A transformation with an explicit input test, **not** a supply of successful cuts at a prescribed prime. No lower bound on ES, Type II or `II₁`. No claim that a tilted midpoint lies in the cutting cell, or that rescaling preserves that cell. Distinct from a backwards loan.
 
-Review: none
+Review: cross-model [Opus 5.5 §§0–4](../../data/z123/xreview/REVIEW_ORBIT_OPUS.md) at `25fbbaa4d`, ACCEPT-WITH-FIXES on `740339b2a`; report §6 items 1–12 addressed. Hand audit of §§1–4, author replay and independent arithmetic checks including 6376 ordered Type II tuples at primes `p≡1 (4)` below 3000 and exhaustive literal prefix-cut scans of both §3 pairs. Upstream geometry and GEOM_LATTICE not re-audited; independent Type II enumeration at 3361 instead. No exhaustive enumeration of all approaches or external priority check. §5 (`383f59803`) not covered by this review.
 
-Triage: METHOD-CX (§5); NULL on forcing
+Triage: NULL (§§1–4); METHOD-CX (§5)
 
 STATUS delta: none
 
@@ -21,7 +21,7 @@ STATUS delta: none
 | F3 composites | The negative cell interpretation uses the prime-level connected dual (two common-slit trees, prime transitivity and primitive cusp normalization). The algebraic test need not pass at 4545, even given odd degree three. |
 | F4 restricted | The 3361 output is neither `II₁` nor ★. No assumption on a cofactor or one elementary line. |
 
-Screening: a single prime throughout; no density, character-to-class, trace-bounded or fixed-menu inference. The new moving target is stated in (2). Its price-one version still has the tied divisor condition, not just class-group information. In particular a passage through a whole component of the negative genus as in [CRTWIND](../z115/CRTWIND.md) §§7–8,12–13 is not a payment. No argument about weak arithmetic. The raw tilt was also found by the parallel TWIST lane. The 3361 pair in §3 came from a provisional VERIFY list; it is checked directly here, with no reliance on a shortest-path engine.
+Screening: a single prime throughout; no density, character-to-class, trace-bounded or fixed-menu inference. The new moving target is stated in (2). Its price-one version still has the tied divisor condition, not just class-group information. In particular a passage through a whole component of the negative genus as in [CRTWIND](../z115/CRTWIND.md) §§7–8,12–13 is not a payment. No argument about weak arithmetic. The raw tilt was also found by the parallel TWIST lane (`727e902cf`). The 3361 pair in §3 came from a provisional VERIFY list; it is checked directly here, with no reliance on a shortest-path engine.
 
 ## 1. Cutting and folding
 
@@ -38,20 +38,20 @@ An open overlap means the standard ideal quadrangle Q on `0,1,∞,−1` meets `M
 
 Take `M₂₁/M₁₂=λ=A/B>0` in lowest terms, both off-diagonals nonzero. Let `h_t` be conjugation by `diag(1,t)` for positive rational t: this multiplies A₀ exponents by t and divides B₀ exponents by t. Let `rev` reverse a word without changing the exponents. Set
 
-    a=gcd(all A₀ powers in F and all B₀ powers in G),
-    b=gcd(all B₀ powers in F and all A₀ powers in G).
+    g_A=gcd(all A₀ powers in F and all B₀ powers in G),
+    g_B=gcd(all B₀ powers in F and all A₀ powers in G).
 
 Here the powers in a gcd mean their integer exponents. Both lists are nonempty: otherwise F,G starting in A₀ are just a pure power and an empty word, impossible for the stated off-diagonals.
 
-**Fold theorem.** There exists a positive rational t giving ordinary integral runs on *both* of the following tapes iff
+**Fold theorem.** For the family (3) only, with λ fixed by the cut and one common scale t, there exists a positive rational t giving ordinary integral runs on *both* tapes iff
 
-    A | a²,   B | b².                                              (2)
+    A | g_A²,   B | g_B².                                          (2)
 
 The tapes are
 
     P=h_t(F · h_λ(rev G)),   R=h_{1/t}(G · h_{1/λ}(rev F)).       (3)
 
-They give a directed O-return. For `t=1` (literal fold) the criterion instead is `A|a, B|b`. If F,G are nonempty the output winding is
+They give a directed O-return. For `t=1` (literal fold) the criterion instead is `A|g_A, B|g_B`. If F,G are nonempty the output winding is
 
     c = (sw(F)+sw(G)+[last letters differ])/2.                      (4)
 
@@ -64,9 +64,9 @@ With an empty tape omit the bracket and count zero switches there. Thus for an o
 
 since `rev L=E Lᵀ E`. This requires precisely `N₁₁=λ N₂₂`. The further t-scaling preserves the equation since `H h_t(L) H⁻¹=h_{1/t}(H L H⁻¹)`. A sufficient condition for all exponents to be integral, even before merging runs at the join, is
 
-    t a,   a/(tλ),   b/t,   b t λ    all integral.                  (5)
+    t g_A,   g_A/(tλ),   g_B/t,   g_B t λ    all integral.          (5)
 
-At each prime write `x=ord(t), l=ord(λ), α=ord(a), β=ord(b)`. Choose x between `max(−α,−β−l)` and `min(β,α−l)` inclusive. An integer exists iff `−2β≤l≤2α`, exactly (2); take x zero off the finite support. Necessity follows also **after** merging. For each unaffected exponent u in the first gcd, its two copies have product `u²/λ`, and in the second gcd `u²λ`. If terminal lengths i in F and j in G are both A₀, the two merged central runs have product `(Bi+Aj)²/(AB)`, integral only if `A|i², B|j²`; for both B₀ exchange A,B. At `t=1` the original runs are integral already so merging never helps. Counting switches proves (4). ∎
+At each prime write `x=ord(t), l=ord(λ), α=ord(g_A), β=ord(g_B)`. Choose x between `max(−α,−β−l)` and `min(β,α−l)` inclusive. An integer exists iff `−2β≤l≤2α`, exactly (2); take x zero off the finite support. Necessity follows also **after** merging. For each unaffected exponent u in the first gcd, its two copies have product `u²/λ`, and in the second gcd `u²λ`. If terminal lengths i in F and j in G are both A₀, the two merged central runs have product `(Bi+Aj)²/(AB)`, integral only if `A|i², B|j²`; for both B₀ exchange A,B. At `t=1` the original runs are integral already so merging never helps. Counting switches proves (4). ∎
 
 The algebra also works for a formal prefix pair with no overlap, since only the output requires realization in that argument. In the examples and orbit rule here we use actual open cells. A literal fold keeps the original path to the cut; it does not assert that the tilted fixed point lies there. In a redistributed fold even the **first** projected exits can change.
 
@@ -81,17 +81,17 @@ For `w>0`, (2) reduces exactly to
 
     w | u gcd(s,v)².                                              (7)
 
-Indeed `λ=u/w`, so only its denominator tests anything. Literal payment requires `w|u gcd(s,v)`. An arithmetic check on (7): `w≡−s mod e`, and `g=gcd(w,s)` is divisible by `gcd(s,v)`. Thus `w|u g²`, so `w/g` and `s/g` have product dividing `us` and are opposite modulo e (`e=4us−p` is coprime to s since `p∤s` by the no-wrap rule of [SWITCH](../z121/SWITCH.md) §1 on an actual first run). Equivalently use (3) directly, without any coprimality hypotheses. This requires the **class**, not only the sign. Existence of (7) at one of the eligible cuts is not shown.
+Indeed `λ=u/w`, so only its denominator tests anything. Literal payment requires `w|u gcd(s,v)`. An arithmetic check on (7): `w≡−s mod e`, and `g=gcd(w,s)` is divisible by `gcd(s,v)`. Thus `w|u g²`, so `w/g` and `s/g` have product dividing `us` and are opposite modulo e (`e=4us−p` is coprime to s since `p∤s` by the no-wrap rule of [SWITCH](../z121/SWITCH.md) §1 on an actual first run). Equivalently use (3) directly, without any coprimality hypotheses. The required residue relation is `w/g≡−s/g mod e`, not merely a quadratic-character condition. Existence of (7) at one of the eligible cuts is not shown.
 
-**Ordinary-cell coverage, not a way of forcing the cut.** Every Type II solution has a literal fold at an open ordinary cell. Write `p=4D₀ab−e`, `a+b=d e` in positive integers, so `e≡3 mod 4` and `e<p` (as `e≤a+b≤2ab` and equality `e=p` would give `p=2D₀ab`). Use the nearest integer `h` to `a/e`, `0≤h≤d`, and `t₀=h e−a`. Then `0<|t₀|<e/2` by coprimality with e. For
+**Ordinary-cell coverage, not a way of forcing the cut.** Every Type II solution has a literal fold at an open ordinary cell. Write `p=4D₀ab−e`, `a+b=d e` in positive integers, so `e≡3 mod 4` and `e<p` (as `e≤a+b≤2ab` and equality `e=p` would give `p=2D₀ab`). Here e is the same offset `4us−p` as in (6), with initial powers `u=D₀ b, s=a`. Use the nearest integer `h` to `a/e`, `0≤h≤d`, and denote the rounding remainder by `ρ=h e−a` (the scale t is 1). Then `0<|ρ|<e/2` by coprimality with e. For
 
     F=(D₀ b,h),  G=(a,D₀(d−h)),
 
 omitting zero final powers, the relative matrix is
 
-    [−e,2t₀;2D₀t₀,−K],      K=(p+4D₀t₀²)/e.
+    [−e,2ρ;2D₀ρ,−K],      K=(p+4D₀ρ²)/e.
 
-The literal fold at `λ=D₀` works. Since the residues of `a,b` modulo e are `|t₀|,e−|t₀|` in some order, `K≥4D₀|t₀|−1>2D₀|t₀|`. Thus the real images of `−1,1` have opposite signs, giving overlap by crossing the imaginary axis. This shows why testing only one whole middle run as in (6) may lose: h can be strictly between the endpoints.
+The literal fold at `λ=D₀` works. Since the residues of `a,b` modulo e are `|ρ|,e−|ρ|` in some order, `K≥4D₀|ρ|−1>2D₀|ρ|`. Thus the real images of `−1,1` have opposite signs, giving overlap by crossing the imaginary axis. This shows why testing only one whole middle run as in (6) may lose: h can be strictly between the endpoints.
 
 ## 3. Shortest approaches at a specified negative cell
 
@@ -105,23 +105,23 @@ has matrix `M=[−67,18;18,−55]` and cost three. Hence `r_M=3` by the known `I
 
     (29,290,1),        (29,10,841),
 
-of winding one. This is the Type II tuple `D₀=29, {a,b}={1,29}, d=10` of §2. It is not a donor with the same central cell; indeed **any** return through the original fixed cell has cost ≥`r_M`, by applying Fricke to its two halves separately and adding the costs. The fold moves the meeting.
+of winding one. Up to tape exchange this is the §2 return for `D₀=29, {a,b}={1,29}, d=10`. It is not a donor with the same central cell; indeed **any** return `C=JV` through that fixed cell costs at least `r_M`. The reversed, exchanged words of V approach the same cell since `Mᵀ=M`. Thus J and `V*` have compatible junction indicators by the §4 ending rules, and by THREE §8 additivity `ν(C)=(ν(JJ*)+ν(V*V))/2≥r_M`. The fold moves the meeting.
 
 **21841: genuine redistribution needed.** At `(79,68,335)` take
 
     F=(8,18,1,3),      G=(684,1,5).
 
-Multiplication gives exactly the negative matrix and (4) gives three. For the check `r_M=3` rather than one see §4. The earlier cut `(8,18),(684)` has `e=47, w=162, q=575` in (6). The images of `0,∞` are `−324/575,−47/16`, straddling `−1`, hence their geodesic meets the interior of Q (it crosses the vertical at −1 and enters the strip, at positive height above the zero-height endpoint of the base semicircle). Now `λ=4/81, a=8, b=18`. The literal test fails, but (2) holds. Choose `t=9`; (3) gives
+Multiplication gives exactly the negative matrix and (4) gives three. For the check `r_M=3` rather than one see §4. The earlier cut `(8,18),(684)` has `e=47, w=162, q=575` in (6). The images of `0,∞` are `−324/575,−47/16`. Their geodesic has one endpoint in `(−1,0)` and the other below −1, so it crosses `Re z=−1` at positive height and just to the right of that point lies in Q. Now `λ=4/81, g_A=8, g_B=18`. The literal test fails, but (2) holds. Choose `t=9`; (3) gives
 
     (72,2,304),        (76,8,18),
 
-which pays `D₀=4, {a,b}={18,76}, d=2`. A different redistribution `t=9/2` pays `D₀=1`, at a different center.
+which pays `D₀=4, {a,b}={18,76}, d=2`. The redistribution `t=9/2` gives the **symmetric** output `(36,4,152),(152,4,36)` at a different center. Thus 21841 has `II₁` and `r_sym=1`; the drop from `r_M=3` is not a drop from the global symmetric minimum.
 
 In fact **no literal fold to winding one anywhere on this pair**, even allowing formal cuts, works. An output containing a complete initial two-run block `(u,v)` of either tape must have integer opposite middle length `t′|uv` and `4uv−1 | p t′+u` by [EISEN](../z114/EISEN.md) (7). No such divisor exists for `(8,18)` or `(684,1)`. Otherwise both cut words have at most two runs (one must include a B₀) and the two initial lengths of the output are `u≤8, s≤684` unless a projection is empty. With one empty projection the nonempty one must already be a whole three-run tape, previously excluded. Positivity of `e=4us−21841` forces `u=8, s∈{683,684}`. By EISEN (7) we would need `k|8, m|s, e | 8/k+s/m`; neither works. For 683 this uses primality, for 684 use `684=2²·3²·19`; the two e are 15 and 47. Replay of these short integer tests and both examples is below.
 
 ## 4. Row comparison of directed costs
 
-Use `z>0`. Write the number of runs of F,G as `n,l`. Both positive prefixes are nonempty at the negative fixed cell ([THREE](../z122/THREE.md) §8). Let `x=F₁₂/F₁₁, y=Y₁₂/Y₁₁`. Top rows of `D F=Y M` give
+We treat `z>0` only. Write the number of runs of F,G as `n,l`. Both positive prefixes are nonempty at the negative fixed cell ([THREE](../z122/THREE.md) §8). Let `x=F₁₂/F₁₁, y=Y₁₂/Y₁₁`. Top rows of `D F=Y M` give
 
     x=(K y−z)/(U−z y).
 
@@ -135,7 +135,7 @@ For **every** fixed `z>0` and every fixed pair of residues `U,K mod 2z`, the mix
 
     i′=i+(K′−K)/(2z),   j′=j+(U′−U)/(2z).                           (8)
 
-They are strictly positive. In (1) this multiplies M by `B₀^(j′−j)` on the left and `B₀^(i′−i)` on the right, giving exactly the new fixed matrix. Indeed the bottom-left entry stays z, the diagonal entries are as required, hence the determinant fixes the last entry. Overlap and positivity give actual approaches in both directions. Formula (4) proves preservation. This is a restricted row result, also obtained independently by HALF: the minimum and the number of pairs at each cost in the **mixed** sector are row invariants. A strict difference of `r_M` within a row must come from an unmixed approach at the cheaper point. In particular no strict descent follows just by moving a mixed central block around the row.
+They are strictly positive. In (1) this multiplies M by `B₀^(j′−j)` on the left and `B₀^(i′−i)` on the right, giving exactly the new fixed matrix. Indeed the bottom-left entry stays z, the diagonal entries are as required, hence the determinant fixes the last entry. Overlap and positivity give actual approaches in both directions. Formula (4) proves preservation. This is a restricted row result, also obtained independently by HALF (`2a56a0ba0`): the minimum and the number of pairs at each cost in the **mixed** sector are row invariants. A strict difference of `r_M` within a row must come from an unmixed approach at the cheaper point. In particular no strict descent follows just by moving a mixed central block around the row.
 
 **Minimum check at 21841.** At `U=79,z=68,K=335` an A₀,A₀ ending is excluded. In the mixed case cost one would require `n+l=3`, i.e. `F=(u,i), G=(j)`, so `z=2u` and `K=2iz−1`, impossible. In B₀,B₀ one would need `n+l=4`, so `F=(u,i),G=(s,j)`. Then `us=(p+U)/4=5480`, `u=jU+34, s=iU−34`, with `i,j≥1`. The smallest product is 5085 and the next at least 8640. Thus the approach of §3 is indeed minimizing at its chosen cell, not a gratuitous excursion.
 
