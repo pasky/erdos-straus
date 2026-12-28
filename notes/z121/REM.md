@@ -2,15 +2,15 @@
 
 ## 0. Status
 
-Result: Both B exponents can change in a literal remainder descent for ≫ log p consecutive steps at every sufficiently large prime 1 mod 4; separately, at any fixed chain length, ending with defect 5 and excess 1 can require an unbounded change of modulus for the last step.
+Result: At every sufficiently large prime 1 mod 4, both B exponents can change in ≫ log p literal remainder steps **inside (3) at fixed (q,z), stopping at r>1**; separately, at any fixed chain length, ending with defect 5 and excess 1 can require an unbounded change of modulus for the last step.
 
 Label: PROVED relative to [UNWIND](../z120/UNWIND.md) §§9,12 (activation and the short quadratic twist), [EISEN](../z114/EISEN.md) §§5–6,8, the classical second derivative estimate, Erdős–Turán, PNT in fixed progressions and Dirichlet.
 
 Scope: Pointwise signed active prefixes, not a chain to 1. The obstruction is for Type II with a bound on either terminal diagonal in terms of the small source data; the constructed primes actually have ★. No proof of ES or eventual ES.
 
-Review: none
+Review: cross-model [Opus §§0–3](../../data/z121/xreview/REVIEW_REM_OPUS.md) at `a9ee07be0` (accept with wording and prior-art fixes, applied).
 
-Triage: BARRIER-SCOPED
+Triage: BARRIER-SCOPED (merge §3 into the least-nonresidue/WILD line in FRONTIER §6); §2 alone NULL.
 
 STATUS delta: none
 
@@ -51,7 +51,7 @@ with Jacobi symbols on the right, using `(w,q)=(w,r)=1`. Indeed `p≡−w/t mod 
 
 Indeed `z/gcd(z,U)=J₀`, so `J₀|V` is the only divisibility condition, and `J₀|vw`. This includes the literal candidates `ar−w` and `w−(a−1)r` whenever they pass (3). Even unlimited re-splitting cannot get below `1+4(h mod J₀)`. A one-turn endpoint anywhere on these fixed data is equivalent to `J₀|h`.
 
-## 2. A pointwise chain with compulsory opposite prefixes
+## 2. A pointwise chain with compulsory opposite prefixes at fixed (q,z)
 
 Write `M=4^J`. At the bottom (index 0) require
 
@@ -66,9 +66,9 @@ The congruence gives integrality throughout, q and z are unchanged, and `v_j≤v
 
     r_j−r_{j−1}=w_j,     ⌈w_j/r_j⌉=1,     r_j⌈w_j/r_j⌉−w_j=r_{j−1}.
 
-Thus reading downwards gives the literal positive excess as the next defect. It changes **both** B's (`t→t/4, v→4v−1` at the current indices) and both initial slopes. These are fresh active sites at the same p, not continuations of a single word.
+Thus reading downwards gives the literal positive excess as the next defect. It changes **both** B's (`t→t/4, v→4v−1` at the current indices) and both initial slopes. These are fresh active sites at the same p, not continuations of a single word. Each step is inside (3) with `i=4^{j−1}gcd(w,t)`.
 
-**Supply theorem.** Take `ε=1/100000, ρ=1/10000, Z=p^.49`, and M the largest power of four at most `p^ε`. At every sufficiently large prime `p≡1 (4)` and every prescribed bottom `1≤t≤p^ε`, there are `≫ Z p^{−ρ}/(t v M)` distinct diagonals q in `[Z,2Z]` with these J-step signed descents, `v=2M−(M−1)/3` at the bottom. They have `1<h<J₀` there: **no further decrease at fixed (q,z)**.
+**Supply theorem.** Take `ε=1/100000, ρ=1/10000, Z=p^.49`, and M the largest power of four at most `p^ε`. At every sufficiently large prime `p≡1 (4)` and every prescribed bottom `1≤t≤p^ε`, there are `≫ Z p^{−ρ}/(t v M)` distinct diagonals q in `[Z,2Z]` with these J-step signed descents, `v=2M−(M−1)/3` at the bottom. They have `1<h<J₀` there: **no further decrease at fixed (q,z)**. No effective onset is given here. This asymptotic supply is numerically vacuous at testable sizes: even `J≥1` requires `p≥4^{100000}`; the discrepancy saving below requires `log p=o(p^.00005)`. The algebra (4) applies at any size given the site.
 
 *Proof.* Take `s=vM n, q=4t v M n−1`, and enforce
 
@@ -85,7 +85,7 @@ For completeness the extra factor M in the progression does not cost the saving 
 * (4) is a signed active descent with the stated compulsory prefixes, ending at `r=5, ar−w=1`. Even `χ(Q)=−1` at the bottom.
 * No Type II payment has **either** terminal diagonal `4ST−1` or `4IB−1` at most H, for any output exponents. Nevertheless ★ holds.
 
-This excludes any bound on the smaller terminal diagonal depending just on the small data in (4), even allowing nonmonotone steps, both signs of intermediate lifts and unlimited changes to both B's. It does not exclude using the large data such as u or p in an unbounded reset. The proof uses the single-prime-line idea of [R17_PUSH](../z78/R17_PUSH.md) §8, but needs avoidance **inside a specified first digit**, not just positive mass somewhere on the line. Only the odd Type II diagonal test (1) is at issue; no avoidance claim for the other six ET periods.
+This excludes any bound on the smaller terminal diagonal depending just on the small data in (4), even allowing nonmonotone steps, both signs of intermediate lifts and unlimited changes to both B's. It does not exclude using the large data such as u or p in an unbounded reset. For the sterile single-prime line and the fresh prime enforcing ★ compare [WILD](../z86/WILD.md) §4, [R17_PUSH](../z78/R17_PUSH.md) §§2,8 (prime keys and tail counts), and the unpaid records at least nonresidue 73 in [RECORDS](../z99/RECORDS.md) and [RECORD](../z102/RECORD.md). Here the first digit is **prescribed by the descent data**; we handle all higher digits without invoking the sterile-measure theorem. Only the odd Type II diagonal test (1) is at issue; no avoidance claim for the other six ET periods.
 
 ### 3.1. Planting and reducing the exclusions
 
@@ -99,38 +99,38 @@ We will discard a zero proportion. Prescribe
 
 The digit at f is a nonsquare: `(5/f)=1` and `(v/f)=−(f/v)=(5/v)=1`. Take `s=(f+1)/4, t=1, w=(f+5)/(4v)` and `u=(p+w)/f`. These meet §2's conditions for large f and sufficiently large p, with `w≡−1 mod 5`, so the last excess is 1. Since `qQ≡5 mod p`, both signs are negative at the bottom.
 
-A payment at `m≤H` needs `χ(m)=−1` by (2), so `m=F z, F=f^k`, k odd positive, `(f,z)=1`. In (1) at R=1 the chosen divisor of `U²` is `a²D` with `U=abD`: reduce its ratio to U and use prime valuations. We may order `a≤b` if we test both orientations. From (7) and `4abD=m+1`, the necessary conditions are
+A payment at `m≤H` needs `χ(m)=−1` by (2), so `m=F y, F=f^k`, k odd positive, `(f,y)=1`. This classical Mordell-type obstruction handles `m` prime to f; the work below is for the f-part. In (1) at R=1 the chosen divisor of `U²` is `a²D` with `U=abD`: reduce its ratio to U and use prime valuations. We may order `a≤b` if we test both orientations. From (7) and `4abD=m+1`, the necessary conditions are
 
-    4Dab=F z+1,          a+b=c z,                                    (8)
-    p≡−4Da² or −4Db² mod F,       A b≡B a mod f,
-    (A,B)=(5,4v) or (4v,5), respectively.
+    4Dab=F y+1,          a+b=c y,                                    (8)
+    p≡−4Da² or −4Db² mod F,       α b≡β a mod f,
+    (α,β)=(5,4v) or (4v,5), respectively.
 
-Indeed the two target residues equal `−a/b,−b/a` modulo m, and p is 1 modulo z. In particular `f∤abcD`: if `f|c` then `f|(A+B)a`, impossible for large f. We also have
+Indeed the two target residues equal `−a/b,−b/a` modulo m, and p is 1 modulo y. In particular `f∤abcD`: if `f|c` then `f|(α+β)a`, impossible for large f. We also have
 
     E=4Dca−F>0,     b E=F a+c,     E≤F+2,      Dca≤F,                (9)
 
-by (8) and `c≤a+b≤2b`. In particular `(E,4Dc)=1` and `E|4Da²+1` by substituting `F=4Dca−E` in `bE`. We exclude all (8), without any upper bound on z.
+by (8) and `c≤a+b≤2b`. In particular `(E,4Dc)=1` and `E|4Da²+1` by substituting `F=4Dca−E` in `bE`. We exclude all (8), without any upper bound on y.
 
 ### 3.2. The prescribed digit at k=1
 
 Write `f∈[X,2X]`, constants allowed to depend on v and J, and `η=1/25`. We show that only `o(X/log X)` primes in this interval satisfying (6) can have (8) at k=1.
 
-First, if `A b=B a` then `a=A n, b=B n` since A,B are coprime. Thus `z|A+B=4v+5` by `(n,z)=1`. Also `5z≡1 mod v` by (6) and (8). Hence `(4v+5)/z≡25 mod v`, yet `z≥(v+1)/5` and this quotient is less than 25, impossible.
+First, if `α b=β a` then `a=α n, b=β n` since α,β are coprime. Thus `y|α+β=4v+5` by `(n,y)=1`. Also `5y≡1 mod v` by (6) and (8). Hence `(4v+5)/y≡25 mod v`, yet `y≥(v+1)/5` and this quotient is less than 25, impossible.
 
-Otherwise write `A b−B a=j f`, `j≠0`. Then `b≫X, E≪a` by (9). Two nonzero integers divisible by f are
+Otherwise write `α b−β a=j f`, `j≠0`. Then `b≫X, E≪a` by (9). Two nonzero integers divisible by f are
 
-    4B D a²−A,             B E²−4A D c².                              (10)
+    4β D a²−α,             β E²−4α D c².                              (10)
 
-The first follows by multiplying the congruence in (8) by `4Da`, the second using `E≡4Dca mod f`. The first is nonzero by coprimality. For the second, `(E,4Dc)=1` by (9), so vanishing would require `E²|A`; E is odd and A is 5 or 4v, forcing E=1 and then `A|B`, impossible.
+The first follows by multiplying the congruence in (8) by `4Da`, the second using `E≡4Dca mod f`. The first is nonzero by coprimality. For the second, `(E,4Dc)=1` by (9), so vanishing would require `E²|α`; E is odd and α is 5 or 4v, forcing E=1 and then `α|β`, impossible.
 
 * If `aD≤X^{1−η}`, enumerate these pairs in (10), costing `O(X^{1−η} log X)` possible f by the divisor sum and O(1) prime factors of size X per nonzero polynomially bounded integer. Otherwise `c≪X^η`. If `ED≤X^{1−2η}`, enumerate `E,D,c` in the second test at the same cost.
-* Hence assume `ED>X^{1−2η}`; then `|j|≪a/E≪X^{2η}` by (9). Put `K=A a−j E`, so `K f=B a E−A c` by (9). If K=0, `E|A` by `(E,c)=1`; writing `A=C E` gives `a=C n, c=B n` and `f=4D B C n²−E`. For `A=4v`, E divides v and `f≡−E mod 4` forces E=1; this contradicts `f≡−5 mod v`. For `A=5`, E=1 gives the same contradiction and E=5 contradicts `f≡−1 mod 16`.
-* If `K≠0, D>X^{10η}`, then `|K|D≪X^{1−10η}` from the formula for K and (9). Also `E|4D K²+A²` since `E|4D a²+1` by (9) and `(E,c)=1`. Enumerate `K,D,c,j` and then the divisors E, recovering a and f. This costs `O(X^{1−7η+o(1)})` by the elementary divisor bound.
+* Hence assume `ED>X^{1−2η}`; then `|j|≪b/f=(a+c/f)/E≪a/E≪X^{2η}` by (9) and `c≪X^η`, including E=1. Put `K=α a−j E`, so `K f=β a E−α c` by (9). If K=0, `E|α` by `(E,c)=1`; writing `α=C E` gives `a=C n, c=β n` and `f=4D β C n²−E`. For `α=4v`, E divides v and `f≡−E mod 4` forces E=1; this contradicts `f≡−5 mod v`. For `α=5`, E=1 gives the same contradiction and E=5 contradicts `f≡−1 mod 16`.
+* If `K≠0, D>X^{10η}`, then `|K|D≪X^{1−10η}` from the formula for K and (9). Also `E|4D K²+α²` since `E|4D a²+1` by (9) and `(E,c)=1`. Enumerate `K,D,c,j` and then the divisors E, recovering a and f. This costs `O(X^{1−7η+o(1)})` by the elementary divisor bound.
 * Finally `D≤X^{10η}`. For each `D,c,j`, substitution of (9) gives
 
-      4A D c a² − (A+B+4jDc)aE + j E² = −A c.
+      4α D c a² − (α+β+4jDc)aE + j E² = −α c.
 
-  Put `Δ=(4jDc+B−A)²+4AB>0`, `Z=2jE−(A+B+4jDc)a`. Then `Z²−Δa²=N=−4jA c≠0`. There are `O(N² log X)` solutions in the polynomial box: if Δ is square factor N; otherwise group by `(Z,a) mod |N|`. Within a class the ratio of two `Z+a√Δ` belongs to `ℤ[√Δ]` by multiplying by the conjugate, and has norm 1. Its absolute value, if greater than 1, is at least `2+√3` by its integral half-trace. The values and their reciprocals are polynomially bounded, so there are `O(log X)` per class including signs. Since `|N|≪X^{3η}`, the total cost is `O(X^{19η} log X)`.
+  Put `Δ=(4jDc+β−α)²+4αβ>0`, `Y=2jE−(α+β+4jDc)a`. Then `Y²−Δa²=N=−4jα c≠0`. There are `O(N² log X)` solutions in the polynomial box: if Δ is square factor N; otherwise group by `(Y,a) mod |N|`. Within a class the ratio of two `Y+a√Δ` belongs to `ℤ[√Δ]` by multiplying by the conjugate, and has norm 1. Its absolute value, if greater than 1, is at least `2+√3` by its integral half-trace. The values and their reciprocals are polynomially bounded, so there are `O(log X)` per class including signs. Since `|N|≪X^{3η}`, the total cost is `O(X^{19η} log X)`.
 
 This proves the exclusion for almost all f in (6) by the fixed-progression PNT.
 
