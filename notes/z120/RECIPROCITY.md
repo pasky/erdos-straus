@@ -5,7 +5,15 @@
 Result: A half-score forces both Hardy gates on the negative half; growing-degree polynomial minorants can have the wrong sum, and even the divisor-discounted K₄ test (19) fails in every hard class via a fifth, rational shift.
 Label: PROVED (§§1–2 relative to LADIC §6 and WINDSEMI §§5,7,18; §§3–6,8–11 additionally relative to the prime and counting inputs specified there; §§13–14 relative to fixed-AP PNT, Bombieri–Vinogradov and Mertens, additionally (3) for the faster version of §13; §15 projective lemma relative to the same word algebra); CONDITIONAL on Dickson (§7); EVIDENCE (§§12,15).
 Scope: Exact decoder and scoped obstruction to picking a paying index, not an obstruction to ES or a proof of existence. The failures are at **soluble primes**; no external priority claim.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [RECIPROCITY](../../data/z120/xreview/REVIEW_RECIPROCITY_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §0: the all-six-class assertion is for (19), not every preceding minorant obstruction; use each theorem's stated progression (in particular B,C,E on 1 mod 840).
+> * §13.2, t free: one of u,w is ≫a. Either v≫√a, or both u,w≫√a by the two product inequalities. Choose the ≫a and a distinct ≫√a digit, then sum the third harmonically; it fixes the other two residues, costing O(Z³a^(−3/2)) overall.
+> * In §13.4 the log exponents independent of L come from Markov for τ(N), the (25) Euler product above Z^100 and §13.3’s τ averages. The broader charging interpretation is Assessment.
+> * In §14 use (29) as the soft-root upper sieve for the indicated distinct forms by independent activation and the fixed-dimensional fundamental lemma (cf. z116 REMDESC §22.2). The margin 7(1−1/√2)−2≈.05025 absorbs the remaining (log Z)^O(1) factors.
+
 Triage: BARRIER-SCOPED
 STATUS delta: none
 

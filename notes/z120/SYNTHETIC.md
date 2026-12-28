@@ -4,12 +4,23 @@
 
 Result: For each fixed polylog enlargement, at every sufficiently large prescribed prime p≡1 (24), polynomially many selected forced prime offsets q (even in a sublinear band) share all but boundedly many letters as primitive roots and miss throughout the enlargement; one signed lift attains all selected targets with legal marginals through just under half the shared letters, at sharp first-order variation cost for small tests.
 Second result: For the honest Boolean-label selector of §7 the least number of homogeneous digit ambiguities one must allow before charging the box, at a prime offset `q≡3 (4)`, is exactly half the minimum digit-group order of an actual hit. It can be `(q−1)/2` at a successful window.
-Label: PROVED (finite results, elementary apart from ordinary Kummer theory, finite-dimensional duality and Markov's polynomial inequality; §§5–6 and §8 family relative also to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, the usual prime number theorem for characters thereunder, Mertens and quadratic reciprocity; formal deductions §7 from the stated label and entropy axioms); CONDITIONAL for application inside the unverified manuscripts; CERTIFIED (controls §§4,8,13,15, one exact engine, no independent replay); Assessment (transfer).
+Label: PROVED (finite results, elementary apart from ordinary Kummer theory, finite-dimensional duality and Markov's polynomial inequality; §§5–6 and §8 family relative also to Dirichlet GRH as in `notes/z84/LIT_SCOUT.md` §2, the usual prime number theorem for characters thereunder, Mertens and quadratic reciprocity; formal deductions §7 from the stated label and entropy axioms); CONDITIONAL for application inside the unverified manuscripts; CERTIFIED (controls §§4,8,13,15, author exact engine; see reviews for independent coverage); Assessment (transfer).
 Scope: Selected late windows, **not all windows**, and a specified localization and support test, not a no-go for synthetic arithmetic cohomology. Neither a proof nor a disproof of ordinary ES. No priority claim.
 R2 result (§§10–14): For primes p≡1 (8) and **any prescribed** sufficiently large nonresidue prime Q, a linked square-denominator packet with shift and root radical polynomial in Q, ≤3 root primes including Q, and `log(1+cap) ≪ (log log Q)^C` simultaneously. Full projected gain on this capped budget despite a power-size ambiguity cost before projection. On the literal budget the same construction retains a large exact prime component but only pays the other components up to odd torsion.
 R2 label/scope: PROVED rel. `notes/z85/CAP.md` Lemma S and its inputs, Gallagher (G) as in `H4_NOT_POLYLOG.md`, Linnik, primitive multiplicative large sieve, PNT and quadratic reciprocity. No GRH or manuscript input for the packet. Not bounded cap, not ES; the shift need not be ≤2p. Repository comparison only.
 R2 literal test (§§15–16): Failure of a fourth-root lift on positive kernel relations of length ≤3 forces an actual signed hit by binary circuit rounding (PROVED, elementary); on a family of selected prime windows this works while the minimum support of a hit is `≍√log p` distinct prime axes (PROVED rel. (G), Linnik, PNT and divisor bound). No uniform supply of these circuits claimed.
-Review: none; cross-review owed
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [SYNTHETIC](../../data/z120/xreview/REVIEW_SYNTHETIC_OPUS.md), [SYNTHETICB](../../data/z120/xreview/REVIEW_SYNTHETICB_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §2 uses the classical approximate inclusion–exclusion / polynomial approximation of OR method (compare Linial–Nisan, *Approximate inclusion–exclusion*); no priority claim for the inequalities. In the repetitions bound require legal **joint** tables on the union of one ≤d-set per copy, for **every** such choice.
+> * §3 uses the signed rectangle index (I:833–845), not clipped length. In §5 n₀−|J|≤(s−1)/δ, giving at most 2+(s−1)/δ+1/δ further prime factors.
+> * §7's manuscript interpretation is formal relative to the indicated axioms of I, distinct from its elementary finite calculation and from the GRH-relative arithmetic in §§5–6,8.
+> * R2 denotes §§10–16. In §11 take γ no larger than one third of Lemma S's saving exponent; the classes 3,7 mod 8 give 3 mod 4. The period error before normalizing is O(M₀(2X)^(2j)/V), still O(V^(−1/2)) after the 2^(2j) loss.
+> * The tag ℓ in §12 gives ℓ−1 distinct reduced classes mod 4Qℓ, one Linnik prime each, ≪(8Q⁵)^{L_Lin}, so even discarding primes ≤Q³ leaves enough; similarly with the tag in §16.
+> * The excluded character estimate in §10 refers to characters nonprincipal only at Q, not conductors divisible by Q in (17). In §14 H=Q^{o(1)}, hence Q>4H eventually, and use §7.3 after projecting to t.
+> * In §16 the probability for a nonzero coefficient c modulo h is at most gcd(c,h)/h≤|c|/h; in the dependent case use the parametrized labels. The polynomial-shift refinement of z85 B in this setting needs no GRH; this does not remove GRH from A's log₂R clause.
+
 Triage: RECORD (proposed, R2 capped relaxation); BARRIER-SCOPED (R1)
 STATUS delta: In §1B z85 B replace the unconditional `log(4x−p) ≪ U²/log U` by `≪ U` at `U=log Q`, now for **any** sufficiently large prescribed prime nonresidue Q, with `rad r=Qb` or `Qbc` polynomial in Q; same polylog log-cap scale (absolute C); z120 SYNTHETIC §§10–14, rel. z85 S, (G), Linnik, primitive large sieve. Keep z85 A and its GRH refinement separate.
 
@@ -285,7 +296,7 @@ The closest box estimates I found are I:36550–36608 and II:17531–17659,18165
     m≡3 (4),          m | s^H+1,  (m,p)=1,
     s | K=(p+m)/4,    (s,K/s)=1.                                 (13)
 
-There is even a prime `t|m`, `t≡3 (4)`, `ord_t Q>Q`, with `Qb≡−1 mod t`, `c≡1 mod t` if present. No assumption `Q<p` or `p≤Q^{O(1)}`. Neither H nor the choice of its synchronizing prime pool needs an estimate on any character of conductor Q. The onset is not evaluated.
+There is even a prime `t|m`, `t≡3 (4)`, `ord_t Q>Q`, with `Qb≡−1 mod t`, `c≡1 mod t` if present. No assumption `Q<p` or `p≤Q^{O(1)}`. Neither H nor the choice of its synchronizing prime pool needs an estimate on characters whose sole nonprincipal component is at Q. The onset is not evaluated.
 
 **Packet.** Put
 

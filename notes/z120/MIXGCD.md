@@ -2,11 +2,18 @@
 
 ## §0
 
-Result: At $p=2521,3361$, for all large primes $s$ in a phase-one progression, **no clean I solution at $p s^2$ reaches any scaled solution** by retaining one denominator per move, even though for arbitrarily large such $s$ a single smallest denominator supports both types at every eligible I gcd through $c\log(p s^2)$.
+Result: At $p=2521,3361$, for all large primes $s$ in a phase-one progression, **no clean I solution at $p s^2$ reaches any scaled solution** by retaining one denominator per move, even though for arbitrarily large such $s$ a single smallest denominator supports both types at every eligible I gcd through $c\log(p s^2)$ under Dirichlet GRH (unconditionally divide this range by $\log\log(p s^2)$).
 Label: PROVED (elementary + finite contact check §§2–4; §§1,3 also rel. Dirichlet; §5 rel. Linnik, prime number theorem, multiplicative large sieve and, for the log rather than log/log-log range, Dirichlet GRH as specified there; §§6–7 also rel. Bombieri–Vinogradov, half-dimensional and upper sieves, fixed-progression Mertens; §§6.4–5 use Dirichlet GRH as specified).
 Scope: One shared-denominator descent, not arbitrary prime roots or ratio moves. The blocked component can contain any prescribed finite offset lists (§6), yet at $2521$ changing the prime-root progression can let it reach both types. At every prime $p\equiv1\pmod4$ one semiprime root suffices to reach *all candidate least slots* in three moves (§1); the last move is still missing. No proof or disproof of ordinary ES.
 R2 (§§8–12): A simultaneous binary cut test on gcds at $U_3$ forces a **base** Type II exit independently of all their remaining primary digits. On infinitely many hard primes a whole signed-code problem is exactly the set of scaled destinations in at most three moves from **every** clean I start at $U_3$; a joint exit can require arbitrarily many distinct gcd primes while every individual level fails. Section 9 classifies three moves at arbitrary $U_f$ for sufficiently large prime roots. Even with the entire three-move list empty one can force distance exactly four via $U_7$. Label: PROVED (elementary §§8–9; realization also rel. Linnik, fixed-AP PNT, standard sieves, Brun–Titchmarsh and the clean-scale/log-free inputs in §11). Not a guarantee of the cut condition at a prescribed prime. No exclusion of longer paths in R2.
-Review: none (author checks only, no priority claim)
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [MIXGCD](../../data/z120/xreview/REVIEW_MIXGCD_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §1: only A_f has the stated gcd b=g. The full gcd of A_r is d·gcd(C_r,n)=dr since r∥U_r and (B_r,C_r)=1. A_r is not clean, nor required to be.
+> * In §0, the c log n range requires Dirichlet GRH; unconditionally use c log n/log log n. §2 does not compute M(p) or the onset. §5 for h=4 take G large in terms of M alone, p arbitrary 1 mod 4 prime; the sign prescription requires p≤exp G.
+> * In §7 apply (−8/F)=−1 for p≡1 or 3 (8), as at the four indicated failures. §8 uses Olson's Davenport bound for an ℓ-group with a common ℓ. In §10 enlarge C₀ to absorb the (7p)^C₀ threshold. The §12 lower bound at 97 uses §9, not just §7 enumeration.
+
 Triage: BARRIER-SCOPED / METHOD-CX; R2 also a pointwise sufficient criterion, with no universal supply
 STATUS delta: none
 
@@ -23,7 +30,7 @@ $$s\equiv1\pmod K,\qquad n\equiv-r\pmod d,\qquad n\equiv-f\pmod{gw}.$$
 
 For $(a,b)=(f,g),(r,d)$ write $U_a=(n+a)/4$, $C_a=U_a/b$ and $B_a=(nt+1)/(4b)=t C_a-1$. There are adjacent triples
 $$A_a=(U_a,\ bB_a C_a,\ n b B_a),$$
-by $4b B_a C_a=n(1+B_a)+C_a$, retaining the last entry. Each has full gcd $b$ since $(B_a,C_a)=1$. At $f$ the triple is clean I: $(bB_a C_a,n)=1$. The same $U_f$ also has the clean II completion
+by $4b B_a C_a=n(1+B_a)+C_a$, retaining the last entry. Since $(B_a,C_a)=1$, the full gcd is $b(C_a,n)$, namely $g$ at $f$ and $dr$ at $r$. At $f$ the triple is clean I: $(bB_a C_a,n)=1$. The same $U_f$ also has the clean II completion
 $$U_f,\qquad n (U_f/w)(w+1)/f,\qquad n U_f (w+1)/f,$$
 since $w\mid U_f, f\mid w+1$.
 

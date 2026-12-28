@@ -5,9 +5,18 @@
 Result: At every prime p≡1 (4) there is a based paired-positive return of odd θ-winding ≪p^(1/22), improving with UNWIND's pressure to ≪p^(1/23); prescribed restored segments can also be forced at short odd cost, not at one.
 Label: PROVED (rel. §2 including Bourgain–Gamburd and the `WINDSEMI` §19.6 pressure check; ineffective; §11 also fixed-AP PNT and Linnik, §13 additional pressure check, §§15–16 standard real quadratic ideal theory, fixed-AP PNT, Brun–Titchmarsh and finite check); EVIDENCE (controls in §§11,16,17)
 Scope: A relaxation at one prescribed prime; §§9–11,14–18 separate short-path supply from exact forcing and test one type switch. Not winding one, Type II or ES. No external priority claim.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [FLOW](../../data/z120/xreview/REVIEW_FLOW_OPUS.md), [FLOWB](../../data/z120/xreview/REVIEW_FLOWB_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * In §4 row 2 use the **upper** crossing bound c′d/(a′b) ≪ R². In §5, if X contains over half the retained labels, apply expansion to the retained complement and use reversibility; retention ≥90% and X at most half of all labels make this comparable.
+> * §8.1 row 3 flips the reflection convention: X=(−a,c), Y=(b,d), so the new colour-1 end is X−2Y with positive ratio and det(Y,X−2Y)=p. Thus Y and X−2Y are adjacent on the g quadrangle.
+> * §§2,13 use EISEN §11 Step 3, MINWIND §8.2 and WINDSEMI §§19.6–7 with arbitrary fixed finite alphabets of the indicated separated bounded-digit/run shape. The §13 integer pressure check was replayed; the pressure upgrade is from UNWIND, not a second independent choice of alphabet. In §7 the flow cost counts edges on middles, upper bounding switches. Take C₀≥4 for arc endpoints; §8.3 uses the Cayley tree of the projective free group, with lazy steps allowed.
+> * §15.3 second bullet: collecting m in the preceding displayed equation gives **[4kH²+z−4kVzH]m=4k(V²−V−1)H+4kVz−V−1** (missing −4kH). The linear coefficient is nonzero for integral V; for k=V=z=1 this instead gives (2H−1)m=−2, impossible for H,m positive. The resulting count stands.
+> * §17.3 mixed-chart lemma: fix the compact sizes, walk length and shifts, then take the three retention thresholds in MINWIND's order. Each condition-3 strip of unscaled length O(√p), width O(ε₀√p) costs O(ε₀p+√p) labels by covering with unit squares and bounded label multiplicity. On a chart with both sides large, the strong comparison walks therefore give ≫p^δ₁ compact crossings counted with bounded multiplicity, each with w≫1 by §6. Otherwise take a sufficiently large constant R for (13) as stated. The margin δ₁>1/2 absorbs the mask. In (32) the true margin ≫p/(PR)² must exceed the fixed shift bound plus two.
+
 Triage: RECORD (repository comparison only); BARRIER-SCOPED (§§9–11,14–18)
-STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/23, 18/23 respectively, rel. `notes/z120/FLOW.md` §§2–8,13 (whole directed cusp excursions, isolated near-coincidences and UNWIND pressure; independently pinned at 1/22, 17/22 with the z116 inputs; cross-review owed).
+STATUS delta: proposed §1B if promoted: replace the exponents 1/11, 8/11 by 1/23, 18/23 respectively, rel. `notes/z120/FLOW.md` §§2–8,13 (whole directed cusp excursions, isolated near-coincidences and UNWIND pressure; independently pinned at 1/22, 17/22 with the z116 inputs).
 
 `EISEN` = `notes/z114/EISEN.md`; `MINWIND` = `notes/z115/MINWIND.md`; `WINDSEMI` = `notes/z116/WINDSEMI.md`.
 
@@ -585,9 +594,9 @@ by 2km a c≤p. Each fixed triple on either side costs X^o(1) completions, as fo
   The right side at the root of the bracket equals `m/(4kV²)+2−1/V+4kV(V−1)/m>0`. Thus the linear denominator divides a nonzero polynomial-size resultant and H has X^o(1) possibilities.
 * For fixed k,z,V one gets
 
-      [4k H²+z−4k V z H] m = 4k V(V−1)H + 4k V z−V−1.
+      [4k H²+z−4k V z H] m = 4k (V²−V−1)H + 4k V z−V−1.
 
-  The bracket is irreducible unless k=V=z=1: its discriminant times V² is `16h(h−1)`, h=kV²z. The right side is a nonzero polynomial, so apply the resultant argument again. The exception gives `(2H−1)² m=2`, hence H=1,m=2 and K=2, outside this case.
+  The bracket is irreducible unless k=V=z=1: its discriminant times V² is `16h(h−1)`, h=kV²z. The right side is a nonzero polynomial, so apply the resultant argument again. The exception gives `(2H−1)m=−2`, impossible since m,H≥1 (see §0 erratum).
 
 Once K is recovered, n fixes c,L up to divisors, and all other data follow. Summing over triples of product O(√X) completes the proof. ∎
 

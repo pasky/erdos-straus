@@ -5,8 +5,16 @@
 Result: A sharp gap and shrinking-band exponent near half obstruct retention of an outer product on FLOW survivors, but a two-frame fan move releases it and pays both types almost always; for any fixed one-input arithmetic tree there are pairs of eight-run inputs that beat it.
 Label: PROVED (relative to `notes/z116/WINDSEMI.md` §§1–3,6–8, ET and `NEAR_SQUARE.md` §1; §§4–7 also Hilbert irreducibility, Chebotarev, Dirichlet, Bombieri–Vinogradov; §§8–10 also EISEN, MINWIND, PNT, Burgess–Vinogradov and stated winding inputs; §§11–14 also FLOW at `b880ef9ed`, Montgomery density, Siegel–Walfisz, smoothed explicit formula and inherited lower tails as specified; §§16–17 also `Z60_LOPEZ.md` Lemma 7, Siegel–Walfisz, BT, §7 here and its inputs); EVIDENCE (examples). No external priority claim.
 Scope: §§11–13 count primes with **any one** ES denominator near a **fixed** rational slope; §14 gives actual integral fan cuts under specified arithmetic conditions, not their supply at every p. §16.3 separates radii at one denominator, not globally; §17 concerns a prescribed tree with one supplied input. No ES proof.
-Review: none
-Triage: HEADLINE candidate (§§11–13; cross-review owed); BARRIER-SCOPED (§§4–7,10–11,17); METHOD-CX (§§1,16.3)
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [CUTS](../../data/z120/xreview/REVIEW_CUTS_OPUS.md), [CUTS2](../../data/z120/xreview/REVIEW_CUTS2_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §§11,14 survivor statements use FLOW §9.2 at b880ef9ed, not needed in §§11.1–13. In §12 𝔐 denotes the six hard classes, but the proof of (11) needs only p≡1 (24). For the other constants equality occurs at 41 with (18,24,2952) and 5 with (2,4,20).
+> * §14.2's transfer requires the proof-internal atom counts of z79 LOWER_TAIL (Theorem L's Z_I lower tail and the atoms in the proof of J as in the three-quarter paper), not just the bare theorem statements. In J use s=3 and the hit-prime count Z; the paper’s X is z79’s Y.
+> * §7 carries all branches simultaneously, without requiring tests to stabilize. For a polynomial part P and small ε, ⌊P+ε⌋=⌊P⌋+⌊{P}+ε⌋; use fixed denominator residue classes and the eventual sign at a tie. After clearing a polynomial denominator D the gcd output ±Γ·g₀/D is again rational with eventual sign. In §7.4 C=12X·C′ gives P≡−11 mod X independently of u_n.
+> * In §17 the converse uses U₇’s f≡7 (8); the radius corollary uses §14.1’s converse and uniqueness of coprime-normalized II from gcd(2u,w)=1.
+
+Triage: BARRIER-SCOPED (§§4–7,10–14,17); METHOD-CX (§§1,16.3)
 STATUS delta: proposed §1D if promoted: Among primes p≡1 (4), for any fixed rational α>1/4, outside finitely many explicit ET parameter rays, |x−αp|≤H for any denominator of any triple requires p=O_α(H²), and occurs at most at H^{1+o(1)} primes; dyadic exponent 1−ξ attained up to subpower factors in power bands 0<ξ<1/6 even on 1 mod any fixed M. At α=1/2 no exceptions; (23/22)(|2x−p|+1)²≥p+1 on 𝔐, constant attained.
 
 | Screen | Outcome |

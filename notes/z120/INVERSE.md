@@ -5,7 +5,16 @@
 Result: At every large prime p≡1 (8) the matched II test has its full aligned prime-average coefficient as a **partial** root spectrum, including a positive term from large squarefree kernels; a separate **minorant** has forced prime markings and a positive initial cofactor correction, but an uncontrolled cofactor tail.
 Label: PROVED relative to `notes/z116/WINDSEMI.md` §§5,18, `notes/z115/MINWIND.md` §2 and `DEDEKIND_ES.md` §4 (decoders); §2 to Burgess, `notes/z80/R_BELOW_619.md` §3 and fixed-AP PNT; §3 to `notes/z93/GLUE.md` §1 (BSG, Helfgott), §§5–6 to classical Weil bounds, §5 upgrades also to §3 and PNT; §7 to classical Gauss sums, Burgess, Pólya–Vinogradov, the additive large sieve, fixed-order van der Corput estimates, §§2,5; §§9–14 also to Heath-Brown's quadratic large sieve (as in `Z56_FAMDESIGN.md` §3.1), quadratic ideal factorization, Erdős–Turán and PNT, §§12–13 also to Siegel (ineffective) for the conditional mass and erasure results. EVIDENCE for the script checks. No external priority claim.
 Scope: Primes p≡1 (8), with p≡1 (24) for the enlarged decoder (4). Positive size of the full matched count and the minorant only in prime probability and mean. The true-inverse erasures change weights, §6 changes the pairing, §10 changes the matched shape adaptively. No falsifier for a single fixed bump at all primes. No proof of ES or eventual ES.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [INVERSE](../../data/z120/xreview/REVIEW_INVERSE_OPUS.md), [INVERSEB](../../data/z120/xreview/REVIEW_INVERSEB_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §6: “no displayed test hits” refers to (4) and its reverse, the digit divisibility test and the distance version of (12), not the bare strip condition (1). §3's GLUE coset estimate extends by the same argument (only differences enter, with mass bounded by a constant over the smaller length), not literally verbatim. §2.2 small-a completion uses lengths ≫X^.006 relative to periods ≤X^.002, deleting the pin itself.
+> * In §7.2 the positive a,b sums cost O(√(pt)/R) even when R>Dt by retaining Schwartz decay in Rb²/(Dt): for B=√(Dt/R)<1, the b-sum of (1+(b/B)²)^(−2) is O(B⁴) and hence O(B).
+> * Second pass: Burgess in §§9.3,11.2,12.1,13.1; implicit function theorem in §10; Siegel (ineffective) in §§12–13; Vaughan’s identity, fixed-order van der Corput and Erdős–Turán in §14.2–3.
+> * In §12.1 the respective power margins are .251/400−401/640000=9.375·10^(−7), .00261−1.01·.002525=5.975·10^(−5) and .001 for rounding. The resulting scales are not numerically useful.
+> * R,R′ are marked **subcounts** of hits; only (41) lives entirely at large denominators, not (44)–(46)’s initial correction.
+
 Triage: BARRIER-SCOPED (§§4–6,7.6,10,12–13), METHOD-CX (§§1.1,7.5); partial spectra and calibration (§§2,7,9,11,14); no STATUS promotion proposed
 STATUS delta: none
 

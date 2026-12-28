@@ -5,7 +5,15 @@
 Result: At primes 1 mod 24, a negative inverse pair with scores ≥2/5 and ≥3/11 pays without either Hardy gate (§11); on positive three-syllable cores a fourth cut lowers 2/5 to 5/14, sharp for the three full splittings plus arbitrary fixed rational menus even on a growing list of largest-digit K4s (§12), and a moving discrepancy factor buys a genuine transfer where no same-K repair works (§13).
 Label: PROVED (rel. Dirichlet, quadratic reciprocity, PNT for multiplicity, Linnik for polynomial size; Hardy score reading rel. `notes/z116/WINDSEMI.md` §18; §7 also rel. `notes/z110/FREE.md` §§3–5 and `notes/z79/WILD_ES.md` §§8,9.2–3 including Montgomery density, Landau–Page, Dirichlet zero-free region and smoothed explicit formula, no GRH; §8 uses instead fixed-AP PNT and `WINDSEMI` §20; §8.5 combines these with Siegel–Walfisz; §9 uses `MINWIND` §2, `WINDSEMI` §18, PNT, Mertens, divisor bounds and the same z79 transfer incl. its energy lemma, no Dickson; §9.5 also `MINWIND` §3 incl. ET and Schur; §§11–13 use these inputs, `WINDSEMI` §§5,7 and the integer checks in §11, with the opposite-divisor refinement in §11.2 relative to `notes/z91/HEIGHT.md` §10). CERTIFIED (§§8.6,13.3 finite misses, Python, one engine, two maximality checks per extremum, no independent review). EVIDENCE for separate small controls.
 Scope: §12 gives a universal decoder **given the stated positive K4 and score**, not a 5/14 or 2/5 threshold for longer cores, nor existence of such a word at every p. Sharpness does not include unrestricted extra divisor searches. §§7–9,12–13 construct soluble families; §8.4 is a global digit extremum within the short grammar. No ES disproof or eventual proof.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [SHORTCORE](../../data/z120/xreview/REVIEW_SHORTCORE_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §11 and §11.3 also use RECIPROCITY §2 (1). For §12 sharpness include z79 WILD_ES §§8,9.2–3 (clean-scale explicit formula and Landau–Page), fixed-AP PNT, Dirichlet, Schur, MINWIND §3’s valuation step and NEAR_SQUARE Lemmas 1.1,1.3.
+> * §12.1 Type I κ≠0: r=X/Z=B/A, **not A/B**, by the two displayed expressions. §12.2, 15 rows: impose p≡1 mod **16** from §12.4, not merely mod 8, to force 2∥V with U odd.
+> * In §12.3, the leading forms 64a²b² and 16a²t² of y² and g² cannot cancel against a multiple of P whose leading form is divisible by tab; likewise the first powers cannot have degree ≤1, so units of degree ≤1 are constant.
+> * In §§9.5,12.4 use all chosen lifts including v mod ℓ². §13’s (22) applies the classical divisor test at E=Kδ; the discrepancy supplies a candidate, not uniform supply.
+
 Triage: BARRIER-SCOPED (largest-digit selector, sharp 5/14 rational-menu threshold and longer exceptions, §§11–12; dual layers §8); METHOD-CX (§§8.6,13.3); positive integral decoders §§7,11–13. No priority claim.
 STATUS delta: none
 
@@ -631,7 +639,7 @@ For `κ=B/A`, put `Q=4V/A+λ`, so `f+1=UQ`. Modulo f we have `Q=1/U`, `P=−λ A
 
 In particular f,H are positive integers at the specialization (`Y>p/4`, `H=fe−1=4XY/Z`, using integrality of e).
 
-For `κ≠0`, `a,c` are constants by degree. Since `f|aP+c`, the degree-two part of f must cancel or the U term contradicts divisibility. Thus `E=f=4acλU`, `r=A/B`. Put `D=S/E`; then `4X=D(P+E)/A`, `4Y=P+E`, `4Z=D(P+E)/B`, and `e=(D+B)/A`. Thus D is integral, E is odd, and `D` is a unit modulo AB. Hence `E≡−P mod AB`, giving D1 for the first four rows. In the last row D is odd too and the formulas for `4X,4Z` require `4AB|p+E`. This is the exceptional route which **works** at `{4,5}` in (19a).
+For `κ≠0`, `a,c` are constants by degree. Since `f|aP+c`, the degree-two part of f must cancel or the U term contradicts divisibility. Thus `E=f=4acλU`, `r=B/A`. Put `D=S/E`; then `4X=D(P+E)/A`, `4Y=P+E`, `4Z=D(P+E)/B`, and `e=(D+B)/A`. Thus D is integral, E is odd, and `D` is a unit modulo AB. Hence `E≡−P mod AB`, giving D1 for the first four rows. In the last row D is odd too and the formulas for `4X,4Z` require `4AB|p+E`. This is the exceptional route which **works** at `{4,5}` in (19a).
 
 For `κ=0`, d is linear, `deg a+deg c≤1`. If a is linear, it is proportional to U or V since a is a unit mod P. Then `deg f=2` would force `deg b=1` by (20), impossible since `abd` is constant mod P and the three linear units each have Laurent exponent ±1. Consequently a is proportional to V, c constant and `f=A/B`. If a is constant, (20) forces `deg f≤1`; comparing degree-two parts in `4acd=P+f` gives `c=V/(aλB)+c₀` so `f=A/B+4aλ c₀ U`. In the nonconstant case, necessarily `e=B/A` by `fe=H+1` at `U=0`.
 
@@ -642,7 +650,7 @@ Thus either `f=A/B` (so `B=1`) or `e=B/A` (so `A=1`). In the first case `(4X,4Y)
 Use only **finitely many** rational constants from the prospective polynomial triples, including all multipliers in the finite cases of §12.1. At every prime in their supports, and at `2,3,5,7,11`, prescribe p a unit square modulo the prime and `p≡1 mod 8`. This eliminates the fixed nonsquare option by reciprocity. For the first four rows take `p≡1` at all these primes and modulo the desired M, with the following additional choices:
 
 * In the 11 rows take `3∥U`, `3∤V`. Since `S≡12 mod 9` on additionally requiring `p≡1 mod 9`, the second follows from the first. At 2 both are odd. At 11 we have `U≡7`, `V≡2`. Thus in D1 the integer E can only be `W,3W` with `W=U/3` or V. Indeed at all the indicated primes except 2,3 both variables are units (`S≡12` there), and outside those primes the constant has zero valuation. Their residues 6,7 or 2,6 are not −1 mod 11. In D2 the same reasoning gives `H/4=3^k (U/3)^i V^j`, with `i,j,k∈{0,1,2}`. None of `3^k 6^i 2^j` is 8 mod 11 (in base 2 the exponent is `−2k−i+j∈[−6,2]`, never 3 mod 10). But `−1/4≡8`; impossible.
-* In the 15 rows require U odd, so `2∥V` by `p≡1 mod 8`. At all odd indicated primes `S≡8` is a unit. Thus D1 requires E to equal U or `V/2`, which are 7 and 13 mod 15, respectively. Neither is −1.
+* In the 15 rows require U odd, so `2∥V` by `p≡1 mod 16` (§12.4). At all odd indicated primes `S≡8` is a unit. Thus D1 requires E to equal U or `V/2`, which are 7 and 13 mod 15, respectively. Neither is −1.
 
 For the last row use `p≡9 mod 16`, `p≡2 mod 7`, `p≡4 mod 11`, `p≡1` at every other indicated odd prime, so `S=4p+7` is a unit at **all** indicated primes. Thus D1 requires E to equal `U=112v−11` or `4V=16t−1`. The former is 1 mod 4, while the latter is `−p≡5 mod 7` and `p+4V≡8 mod 16`. Both alternatives are impossible. This argument uses the primes of the *constant multipliers*, not any claim of roughness of the remaining factors of S.
 

@@ -7,7 +7,13 @@ Result: No two-row reciprocal line, even with arbitrary signed weights, descends
 Result: At three powers, two one-odd 2-rows and one 1-row at **different offsets** attain the exact joint phase set, including the dyadic budget, for all eligible q<p simultaneously. With neutral surplus, two actual input triples can be fixed in advance per family, only `p^o(1)` families needed. Label: PROVED rel. §3 inputs (§§14–15, no GRH); examples CERTIFIED (one engine).
 Result: Exact order test for the non-profinite two-row lift (§9), common-offset three-row rule (§10), saturation there rel. Dedekind GRH (§11). Even all proper phase quotients can miss the joint test; §13 gives a four-only exit from one such quotient. Label: PROVED (elementary except §11 as stated there and Kneser in §13; finite controls CERTIFIED §§9–10,12–13).
 Scope: Powers of a fixed prime p≡1 (8); sufficient descents, not a supply of successful joins at every p. No ES proof or disproof. No external priority claim.
-Review: none (author self-check and controls §§8,12–15)
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [TOWER](../../data/z120/xreview/REVIEW_TOWER_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §§11,14–15: success at q is **equivalent** to a solution of 4/p with least denominator (p+q)/4 (§§7,15); this is an exact re-encoding through q<p, not an easier sufficient criterion.
+> * Include Kummer theory and Gupta–Murty in A; B uses BV, large sieve and Dedekind GRH for ℚ(ζ_r,p^(1/r)), not Murty–Petersen. §11 offset counts also use Dirichlet GRH. Result 2 uses the Liu II §§4.2–4.5 sizes quoted in §6. Keep 2v+1≥r in §13's sufficient condition.
+
 Triage: BARRIER-SCOPED (plus positive prime-power theorem; not a record claim)
 STATUS delta: none
 

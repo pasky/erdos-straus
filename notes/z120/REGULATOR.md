@@ -4,11 +4,21 @@
 
 Result: A weighted pencil gives a sharp additive and, with pinning, fixed-relative regulator test for odd-C (★); there is an independent rational direction at every large prime 1 mod 4 but on a different specialization, at up to twice the leading target height.   Label: PROVED rel. inputs below; analytic substitutions in §§6,14 CONDITIONAL as there.
 Scope: Pointwise selector, not pointwise supply **at the required cost**. Lower edge approached at almost all primes 1 mod 8 (constructed from words, §8); opposite sign attains the upper edge at odd squares (§7). In rank two the Γ test uses the full subgroup regulator; in higher rank the naive Hermite test is often vacuous (§6). No ES proof or disproof, no external priority claim.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [REGULATOR](../../data/z120/xreview/REVIEW_REGULATOR_OPUS.md), [REGULATORB](../../data/z120/xreview/REVIEW_REGULATORB_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §§3,10: **x(4P)=1/m²−2k−kt/m**, not 1/m²−2k−k²t/m. The tangent at 2P has slope λ=1/m−kt; use λ²+ktλ−2k. At ℓ|k it is still a unit if ℓ∤m, otherwise has pole order 2 ord_ℓ m.
+> * In §3 at ℓ|N use F_y(2P)=k²m when ℓ∤m and F_x(2P)=k²(ktm−1) otherwise, for F=left minus right of (1). For affine duplication, D=F_y² and T=F_x²−kt F_x F_y−(2k+2x)F_y² on the curve by tangent substitution, valid integrally. Thus T,D cannot both vanish at smooth reduction. These corrections preserve the local table.
+> * Theorem A has **no effective onset**: retain the O(1/log m) projection correction; see the review's numerical caution at the §9 square, not a uniform finite cutoff. In §8 allow conditioning modulo any fixed integer supported on the excluded small primes, including powers; use Jarník for the convex arc bound.
+> * §2 parity: the expression would be 0 mod 4 but equals m≡2 mod 4, a contradiction.
+> * §13’s O(P^.995) proof as printed uses s=s₀, which holds for Theorem F. For arbitrary words (3) on G’s block, u+v<t would give kuvw≪P^(.256+3·.243)=o(P), impossible. Hence w≥(u+v)/2 and kuv(u+v)≪P. Order u≤v, sum v≪(P/(ku))^(1/2) up to u≪(P/k)^(1/3) to obtain O((P/k)^(2/3)) pairs. Summing over k,t gives O(P^(.256+.243+.496)) as claimed.
+> * Include the fixed-AP PNT in E and Erdős–Turán and the k-th derivative test in G. Treat (29) as conditional on elliptic RH in addition to the classical explicit formula, modularity and Hasse; no elliptic RH input to (28).
+
 Triage: TARGET (pointwise selection; §6 scoped barrier to one way of supplying it)
 STATUS delta: none
 
-Inputs: standard elliptic-curve group and nonsingular reduction, Mordell–Weil, canonical height for `2[O]` and its local parallelogram law; §6 also elementary lattice geometry (and, for a scale comparison, the usual component bounds from Tate's algorithm); §8 PNT in fixed progressions and Brun–Titchmarsh; §8.1 separately standard Kodaira fibres and Shioda’s height, rank and discriminant formulas for rational elliptic surfaces. No 387 claim is needed for the height theorems. §9 exact finite checks, one Python implementation, no independent replay. Second author pass §§10–14: two squares, standard multiplicative local heights, divisor bound and quadratic ideal theory, van der Corput, lower linear sieve, Kummer theory, with separate analytic hypotheses in §14.
+Inputs: standard elliptic-curve group and nonsingular reduction, Mordell–Weil, canonical height for `2[O]` and its local parallelogram law; §6 also elementary lattice geometry (and, for a scale comparison, the usual component bounds from Tate's algorithm); §8 PNT in fixed progressions and Brun–Titchmarsh; §8.1 separately standard Kodaira fibres and Shioda’s height, rank and discriminant formulas for rational elliptic surfaces. No 387 claim is needed for the height theorems. §9 exact finite checks, author Python implementation, independent numerical controls in the review. Second author pass §§10–14: two squares, standard multiplicative local heights, divisor bound and quadratic ideal theory, van der Corput, lower linear sieve, Kummer theory, with separate analytic hypotheses in §14.
 
 **Screen before transfer** (`../../FRONTIER.md` §§2–4). Stay at fixed n in the selector (§§2–6); §7 varies it for a falsifier. The family of fibres grows with n. No averaging, reflection, reduction to a fixed finite menu, or counting rational points as words in the selector. The class to be forced is an actual divisor `4uC−1` of `4Cn+1`, not just its squareclass. B2 remains in the *supply* of a very small second direction. The density proof (§8) averages the input prime and does not discharge that step.
 
@@ -128,7 +138,7 @@ The only nontrivial local classes in Γ modulo the indicated nonsingular subgrou
 |`l∣N`|0, 1 mod 2|`0, ord_l(N)/2`|
 |`l∣k`|0, 1, 2, 3 mod 4|`0, 5/4, 1, 5/4`|
 
-Indeed P has singular reduction precisely at `l∣kN`, `D_P=k⁴N²`. At `l∣N` the point 2P is nonsingular (the x-partial is a unit even at 2). At `l∣k` the point 2P is singular; `x(4P)=1/m²−2k−k²t/m` is a unit or a pole and `D_{2P}=k⁴m²`. The duplication rule gives the table, using `ord_l k=1` in the second row. No condition on the square factors of the rest of the discriminant is needed.
+Indeed P has singular reduction precisely at `l∣kN`, `D_P=k⁴N²`. At `l∣N` the point 2P is nonsingular (one partial is a unit; see §0 erratum). At `l∣k` the point 2P is singular; `x(4P)=1/m²−2k−kt/m` is a unit or a pole and `D_{2P}=k⁴m²`. The duplication rule gives the table, using `ord_l k=1` in the second row. No condition on the square factors of the rest of the discriminant is needed.
 
 Now consider `F_v=λ_v(R)−(1/2)log|x(R)+k|_v` so `∑F_v=H(R)`. By (5),
 
@@ -426,7 +436,7 @@ The first pass through §9 was pinned at `58d61f427`. Below there are three dist
 
 The `s₀` congruence with `d₀` squarefree and the extension to nonsquarefree k were also proposed independently by the EQUIVAR author during this pass. This section and §§11–14 work over ℚ.
 
-**Local extension (PROVED).** Now allow any positive odd `k≤m`, without `(k,N)=1`. At a prime `l∣k`, put `e_l=ord_l k, n_l=ord_l N`. P still has order four modulo `E₀(l)`: P and 2P reduce to the singular point, and `x(4P)=1/m²−2k−k²t/m` is a unit or pole. Its four class corrections in §3 become
+**Local extension (PROVED).** Now allow any positive odd `k≤m`, without `(k,N)=1`. At a prime `l∣k`, put `e_l=ord_l k, n_l=ord_l N`. P still has order four modulo `E₀(l)`: P and 2P reduce to the singular point, and `x(4P)=1/m²−2k−kt/m` is a unit or pole. Its four class corrections in §3 become
 
 \[
  0,\qquad 5e_l/4+n_l/2,\qquad e_l,\qquad 5e_l/4+n_l/2.
@@ -624,7 +634,7 @@ For `.28≤a≤.40` use the second derivative with `λ≍jm/V⁴`, getting
 
 Each large l costs at most one t; summing the dyads gives `o(T)`. This proves G. ∎
 
-**Comparison loss (PROVED).** Even if a direction were found for every eligible value of d₀ after the first postfilter, each k permits `m^{o(1)}` t's from this block rather than `≫T`. More importantly, in an input dyad `P<p≤2P` at most `O(P^.995)` integers can have **any** word in G's block. Indeed (3) and its s₀ require `k≪P^.256`, `u,v≪P^.248`, `t≪P^.243`, and these four labels determine p. This rules out a universal rank-two or other forcing hypothesis **on G's block**, independently of all analytic assumptions. It is not a bound for the broad menu (23), which passes the density screen by §8. One must allow the full range of scales, rather than inferring that many preselected fibres give even one good plane.
+**Comparison loss (PROVED).** Even if a direction were found for every eligible value of d₀ after the first postfilter, each k permits `m^{o(1)}` t's from this block rather than `≫T`. More importantly, in an input dyad `P<p≤2P` at most `O(P^.995)` integers can have **any** word in G's block. For the s=s₀ case (3) and the block require `k≪P^.256`, `u,v≪P^.248`, `t≪P^.243`, and these four labels determine p. For arbitrary words use the unbalanced count in the §0 erratum. This rules out a universal rank-two or other forcing hypothesis **on G's block**, independently of all analytic assumptions. It is not a bound for the broad menu (23), which passes the density screen by §8. One must allow the full range of scales, rather than inferring that many preselected fibres give even one good plane.
 
 ## 14. Rank two: a finite independent test, no prior point or Sha order needed
 
@@ -688,7 +698,7 @@ for some b,n as above, with c equal to `.002`, `.01` or `.10` in the respective 
 
 for some b as above. Indeed the old point gives vanishing, the sign makes the order even, and nonzero second derivative forces order exactly two. This justifies the rank used in `S_b`. At any fixed curve strict inequalities can instead be certified to finite precision by the modular L-function integral split at the Fricke symmetry point and exponential tails (differentiate twice; the coefficient bound `|a_n|≤n` in `paper5.tex:14173–14188` suffices). No assumption on noncentral zeros is needed for this version. The equivalence with eventual finite success is only for the corresponding **strict** normalized inequality in rank two; the test does not handle higher-rank hits.
 
-**Moment resolution barrier (PROVED rel. the classical explicit formula, modularity, Hasse and elliptic RH; applies only to the 387 squared-variable rank test).** In a family of rank-two curves with conductor `N_E→∞`, the cutoff `−2n b_n<4` requires
+**Moment resolution barrier (CONDITIONAL on elliptic RH; also uses the classical explicit formula, modularity and Hasse; applies only to the 387 squared-variable rank test).** In a family of rank-two curves with conductor `N_E→∞`, the cutoff `−2n b_n<4` requires
 
 \[
                      n\gg a²(\log\log N_E)^3 .                      \tag{29}

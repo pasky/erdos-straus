@@ -2,12 +2,21 @@
 
 ## §0
 
-Result: Two short coprime clean Type I lifts can interpolate only at a shared prime slot where abundance alone fails; an adaptive overlap splice discharges all eight root patterns and realizes exponentially many ordinary completions in both types even past the seven-chart barrier with logarithmic least nonresidue.
+Result: Two short coprime clean Type I lifts can interpolate only at a shared prime slot where abundance alone fails; an adaptive overlap splice discharges all eight root patterns and realizes ≥exp(c log p/log log p) ordinary completions in both types even past the seven-chart barrier with logarithmic least nonresidue.
 Label: PROVED (A, B, B′, D and §4 splice elementary; supply observation rel. Linnik; C, E, F and consequences rel. §§6,9–10 sieve, Linnik, internal minorants, zero-density, Pólya–Vinogradov and Siegel–Walfisz inputs); EVIDENCE (one-engine examples §§7,8.1).
 Scope: Convex combinations and a joint obstruction at one inverse level; §§8–10 construct actual completions on selected prime families, not supply at an arbitrary prime. Neither a proof nor a disproof of ES.
-Review: none
-Triage: HEADLINE candidate (§10 joint theorem only, priority unchecked); BARRIER-SCOPED (§§1–7)
-STATUS delta: proposed after review — For each 0<κ<1/4 there are infinitely many hard primes of least nonresidue ≫log p and H_ES > exp((log p)^κ) with ≥exp(c log p/log log p) ordinary completions of EACH type at one and the same direct slot and as many at its inverse (Theorem F and §10.3, cross-review owed).
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [MULTIPLIER](../../data/z120/xreview/REVIEW_MULTIPLIER_OPUS.md), [MULTIPLIER2](../../data/z120/xreview/REVIEW_MULTIPLIER2_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * A and §2.3 use strict combinations 0<λ<1; this is automatic since at an endpoint a clean row with s>1 has two denominators not integral after division by s². In §2.3 retaining the paid entry would force λ=1.
+> * The output shares are p-integral independently of λ: in Type I compare p-valuations; in II use the ET form x=Dab, y=pDac, z=pDbc, c|a+b. Here a,b,D≤x≤3p/4 and c≤a+b≤ab+1≤x+1<p for p>4.
+> * In F keep the outer scales κ,λ,M₀ and partner choices, **not** all of E's pins: §10.1 fixes a₀, uses f≡−v_a+a₀ mod a₀² and samples s in [H,2H] with the new progression, dropping E's s≡2 mod w and s≡1 mod ff′. No uniqueness follows.
+> * §§10.1,10.3 rederive and extend STEER’s path estimates rather than invoking its original statement: through g₀ the half-class minus the BLIND discard 2/√log(3q) has density ≥1/4 at large q, allowing R_q=8; use §3’s digit estimates. The count exp(c log p/log log p) is subpolynomial, for selected p≡1 mod 840, not all p.
+> * In §4 the advertised progression preserves the splice, not necessarily every reduced label and exact gcd: higher valuations in Z can vary. In §6.3 the tests mod ℓ are necessary conditions only.
+
+Triage: BARRIER-SCOPED (§§1–7); selected-prime construction (§§8–10), not an unrestricted record.
+STATUS delta: none; see WAVES z120 for the selected-prime multiplicity result.
 
 First pin `2ac13d72f`: §§1–7. The second pass starts at **§8**. In particular §7's suggested positional requirement $A'\mid B$ is dispensable for the new rule.
 
@@ -34,7 +43,7 @@ Indeed $v_p(T_j)\le1$ by the row valuations. All three columns occupied is impos
 
 ## 2. Short secants: no bound on either weight denominator
 
-**Theorem A.** Take two rows (1) with coprime $s_1,s_2>1$, allowing *all* permutations. Put $H=\max_i(f_i,Q_i)$. For $p>H^{C_0}$, with an absolute constant $C_0$, **any convex combination** giving three positive unit fractions must use the same prime slot in the same position, with $Q_1=Q_2$. Thus it retains $pZ$ and is Type I. In particular every transverse secant, even with arbitrarily chosen real weights, costs a fixed power of $p$ in these parameters. This is not a bound for unrestricted large lifts. Compare [z93 DIRECT §§6–8](../z93/DIRECT.md) (different donors, finite tests) and [z116 REMDESC §§5–6](../z116/REMDESC.md) (small modular slopes). Here we use exact identities at other values of the parameter after forcing a short chart.
+**Theorem A.** Take two rows (1) with coprime $s_1,s_2>1$, allowing *all* permutations. Put $H=\max_i(f_i,Q_i)$. For $p>H^{C_0}$, with an absolute constant $C_0$, **any strict convex combination** giving three positive unit fractions must use the same prime slot in the same position, with $Q_1=Q_2$. Thus it retains $pZ$ and is Type I. In particular every transverse secant, even with arbitrarily chosen real weights, costs a fixed power of $p$ in these parameters. This is not a bound for unrestricted large lifts. Compare [z93 DIRECT §§6–8](../z93/DIRECT.md) (different donors, finite tests) and [z116 REMDESC §§5–6](../z116/REMDESC.md) (small modular slopes). Here we use exact identities at other values of the parameter after forcing a short chart.
 
 Throughout this proof **short** means bounded in absolute value by $H^{O(1)}$, for rationals bounding both numerator and denominator. Every use involves a bounded number of fixed-degree operations. We take $C_0$ sufficiently large for all the inequalities; equivalently argue on a putative countersequence with $\log H=o(\log p)$. Equalities modulo $p$ between short rationals are then equalities over $\mathbb Q$.
 
@@ -468,7 +477,7 @@ For distinct choices the winning ratios use different private primes of the **sa
 
 ## 10. Exporting many ordinary solutions from one launch past the seven-chart barrier
 
-**Theorem F (PROVED relative to the inputs of E and Brun–Titchmarsh).** Keep the parameters of E, with the simultaneous choice of up to $m$ different $t$'s and either operation per side and per $t$ as in §9.4. For any sufficiently small fixed $\xi>0$, there are at least $P^{1-2\xi-o(1)}$ primes $p\in(P,2P)$, $p\equiv1\pmod{840}$, with
+**Theorem F (PROVED relative to the inputs of E and Brun–Titchmarsh).** Keep E’s outer scales with the changed parameters of §10.1 (see §0 erratum), with the simultaneous choice of up to $m$ different $t$'s and either operation per side and per $t$ as in §9.4. For any sufficiently small fixed $\xi>0$, there are at least $P^{1-2\xi-o(1)}$ primes $p\in(P,2P)$, $p\equiv1\pmod{840}$, with
 $$
  H_{\rm ES}(p)>\exp((\log p)^\kappa)
 $$

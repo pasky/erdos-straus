@@ -5,8 +5,16 @@
 Result: At each prime p≡1 (4) there is a based paired-positive return of odd theta winding ≪p^{1/23}; the second pass characterizes first-marker availability and the third-run extremum, but even a superpolylogarithmic grid of realized fan dilations can miss one turn.
 Label: PROVED (rel. EISEN §§5–6,8,10–13, MINWIND §§6–8, WINDSEMI §§19.1,19.6–7 including Bourgain–Gamburd expansion; §4 also an integer pressure check, §§9–12 additional inputs specified there). EVIDENCE (finite control checks).
 Scope: Odd winding, ineffective, not winding one. Individual class symmetry would require the single-field line (§6); synchronization even just at the two ends succeeds on a thin list (§7); §§9–12 allow different levels. No proof of Type II, ES or eventual ES.
-Review: none (same-model pressure corroboration only, §13)
-Triage: RECORD (repository relaxation only, cross-review owed; no external priority claim); BARRIER-SCOPED (§§6–7,10–11)
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [UNWIND](../../data/z120/xreview/REVIEW_UNWIND_OPUS.md), [UNWIND2](../../data/z120/xreview/REVIEW_UNWIND2_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §0 and Thm 10.1: its positive common-winding clause relies on SPLICE §§7.1,11, hence FLOW §§2–8,13 (robust deletion version), not just on §§1–5 here. The pressure permits the strict choice of exponent; that is not the robustness argument. The first bullet uses §§7.2,9–10 here and SPLICE §§4,7.1,10–11.
+> * The bands number at most f^(1/4)=H², of relative width f^(−1/3). §11.1 uses POINTWISE_OMEGA13 Lemma 1.1 in its general cylinder form; for (20) divide STEER §4’s surviving weighted prime mass (fraction ≥1−.206−o(1)) by the maximum weight O(log X). In (21) count integers, rebuilding V and u_ℓ for each fixed (h,j). In §11.3 use O(J/f+1[J≥f/2]) multiples, and likewise for K.
+> * In §1.3 “first side” means {D₀≤j}; apply the mean-zero bound on the full label set, |J|≤N₀/2≤N/2. A slit of the opposite tessellation entering a compact O(σ) strip through the f line would come within O(σ) of the g line without crossing it, violating uniform same-tessellation separation.
+> * In §4 fix ε then m, then each compact enlargement with its walk and retention constants, finally the flow fraction; σ tends below all fixed thresholds. Count the low-side bins while the retained-anchor minority for that hierarchy index is the low side; nesting gives only one switch per index, not one globally.
+
+Triage: RECORD (repository relaxation only; no external priority claim); BARRIER-SCOPED (§§6–7,10–11)
 STATUS delta: proposed §1B if promoted: ν ≪ p^{1/23} at primes 1 mod 4, with ≫ p^{18/23} prefix-free g words at a common such odd winding for all sufficiently large p (UNWIND §§1–5, relative to the preceding inputs, finite pressure test); supersedes WINDSEMI §19.
 
 `EISEN` = `notes/z114/EISEN.md`, `MINWIND` = `notes/z115/MINWIND.md`, `WINDSEMI` = `notes/z116/WINDSEMI.md`.

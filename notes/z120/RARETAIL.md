@@ -4,9 +4,16 @@
 
 Result: At one prime the character-only Hardy score has a sharp long-core cutoff `57/121` sufficient for ES on the hard classes, and a forced lower bound `exp(−O((log²p log log p)^{1/3}))` relative to Dirichlet GRH, **not** the cutoff.  Label: PROVED relative to inputs in §§3–4,6–8; separate §§5,9 CONDITIONAL on (S3).
 Scope: Polynomially rare simultaneous tails unconditionally (§3), subpower cost at small nonresidue (§6), one-sided short-core decoding (§4), and scoped tests of possible transfers (§§2,8). No ES or eventual ES proof. ES is OPEN.
-Review: none
-Triage: RECORD (proposed new relaxation only, repository comparison, cross-review owed); BARRIER-SCOPED (§2); METHOD-CX (§8)
-STATUS delta: none proposed pending review / decision whether to track this relaxation.
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [RARETAIL](../../data/z120/xreview/REVIEW_RARETAIL_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §2 dual obstruction PROVED for the stated grid tests only. In §4 the all-unit positive n=11 and n=19 cores have scores 33/49 and 57/121, but both force p≡5 (8). Thus the sharp long-core assertion and non-strict cutoff need the mod-8 restriction.
+> * §5 the per-positive-odd-r term is **2Q/(π² m r²)**, yielding Q/(4m)=y/m as used.
+> * §§6–7 use q≪log²p by Ankeny/Bach for the all-prime variant relative to Lean-checked Dirichlet GRH (reported, unrefereed; deduction not formalized). The lower half of (25) also uses §§6–7 (PNT, Erdős–Turán, (22)); §§5,9 remain conditional on S3.
+
+Triage: TARGET (untracked relaxation, FRONTIER §7); BARRIER-SCOPED (§2); METHOD-CX (§8)
+STATUS delta: none.
 
 **Read §§4 and 6 first.** For `p≡1 (24)` prime define `R_H` as the maximum of the W §18 score over negative-character unit labels in `[1,p)` with positive J. This is **not** the (★) count. Theorem B: `R_H≥57/121 ⇒ ES(p)`; the exact equality of a second Hardy sum is no longer an additional requirement. Theorem D: at least `≫T/(q log T)` distinct such labels have score `≫log T/T`, where `q≤p^c` is the least nonresidue and `log T=C(log²p log(2q log p))^{1/3}`. Relative to the Dirichlet GRH input in `STATUS.md` §1B this applies at every sufficiently large prime in the class. Theorem A: without a small-nonresidue hypothesis `R_H≫_ε p^{−15/16−ε}`; §5 gives a separate conditional improvement without using GRH. Constants are not computed; no external priority claimed. Theorem D does **not** depend on the conjectural input of C, the preprints, or A's bilinear estimate. Theorem F: for `q=p^{o(1)}` the number of labels at score `≥p^{−β}` is `p^{β+o(1)}` for each sufficiently small fixed `β>0` (upper bound conditional on S3, lower independent of S3).
 
@@ -236,7 +243,7 @@ For (13), `J_y(p)=∑_{1≤t<y} B(mt)`, where B on residues mod Q is 1 on `[0,Q/
 
     ≪ Y p^{o(1)} ∑_{b,|d|≤O(Y), b>0, d≠0} Δ/(b|d|) ≪ YΔ p^{o(1)},
 
-by (14). On the line, the leading term per positive odd r is `4Q/(π² m r²)`: the coefficient is `2/(π i r)+O(1/Q)` and the sum over t is `Q(e(d/4)−1)/(2π i d)+O(1)` by the geometric series. Take twice the real part, since d is odd. The total on this line for each y is `y/m+O(log p)` by summing positive odd reciprocal squares through `Q/(2m)` and bounding the tail. There are at most `YΔ p^{o(1)}` labels needed for this last error: in fact for each `m≪YΔ`, `Q|p+m` gives `p^{o(1)}` choices. This proves (13). ∎
+by (14). On the line, the leading term per positive odd r is `2Q/(π² m r²)`: the coefficient is `2/(π i r)+O(1/Q)` and the sum over t is `Q(e(d/4)−1)/(2π i d)+O(1)` by the geometric series. Take twice the real part, since d is odd. The total on this line for each y is `y/m+O(log p)` by summing positive odd reciprocal squares through `Q/(2m)` and bounding the tail. There are at most `YΔ p^{o(1)}` labels needed for this last error: in fact for each `m≪YΔ`, `Q|p+m` gives `p^{o(1)}` choices. This proves (13). ∎
 
 ### 5.2. Why the score is read at the inverse
 

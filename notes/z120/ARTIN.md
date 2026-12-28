@@ -10,9 +10,15 @@ Scope: §7 is about actual positive integral ES solutions, **almost all primes**
 
 **Second pass:** PROVED (§§9–10, elementary except for the prescribed-p row supply as in §2): on separated squarefree reserves of d primes a common `O(d² log k)`-character test of actual residual labels, simultaneously for every reserve partition, has optimal order `1/d` pair margin; the optimal purely odd margin is only of order `2^(−d)`. PROVED (§§11–14 relative to the sieve inputs of §§5–6, Linnik and Siegel–Walfisz): at fixed public data on J selected prime rows one can program the exact required reserve word, or on misses positively annihilate any preselected `c_J q/(3^d log q)` nonprincipal modes even with (32)'s Mellin jets. For relative accuracy at pushed energy `≥1/B`, a nonprincipal quadratic overlap test costs `B q^{o(1)}` modes at fixed precision, sharp in the exponent for the uniform no-hit lower bound of §14.2 at `B=q^b`, `0<b<1`. These are row tests and method counterexamples, **not** existence at some row for each p.
 
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [ARTIN](../../data/z120/xreview/REVIEW_ARTIN_OPUS.md), [ARTINB](../../data/z120/xreview/REVIEW_ARTINB_OPUS.md)).
 
-Triage: HEADLINE proposed (§7 P,Q, cross-review and priority check owed); METHOD-CX (§§3–6, including a scoped negative answer to `Z52D_FOURIER.md` §3.6, and §§9–14). No additional STATUS delta for the second pass.
+> **Erratum (z120, Dec 28):**
+>
+> * §7 P,Q also rely on z80 EXTREME §1, z79 LOWER_TAIL §§2,4.3 and z84 SUMPROD_EXPAND §§1–2; interchange a,b as needed in ET Prop. 1.4. Q's population in (14)–(15) is **all** primes p≡1 (8) in (X,2X], including zeros; maximize only over solutions with prime q=4x−p in (T,2T], T=(log X)^64, q≡3 (8), (p/q)=−1, least prime factor of (q−1)/2 > T^.02. The upper bounds do not need forcing or roughness. In (16) require R dividing the least denominator of some solution; “both active lengths are smaller” means smaller than k. In the G(h) calculation the bound on an averaged term is per j. No uniformity as the fixed exponent b grows.
+> * §§2,10.1 prescribed-p supply relies on Dirichlet GRH (external Lean check reported, unrefereed). The PNT in the fixed class gives log R≤(.4+o(1))log T for the first d primes; this already suffices since .56+2/64=.59125<.6, regardless of the sign of o(1). In §3 take arbitrarily large prime h≡1 (4). The §8 F4 diagnostic also includes q≡7 (8) and reserve 2, outside (6); §1's paper1 reference at line 2179 uses log r_n.
+
+
+Triage: HEADLINE (§7 P; Q restricted as in the erratum; priority unchecked); METHOD-CX (§§3–6, including a scoped negative answer to `Z52D_FOURIER.md` §3.6, and §§9–14). No additional STATUS delta for the second pass.
 
 STATUS delta: proposed §1D least-denominator entry after review: “For fixed b≥2 at almost all primes, maximizing over solutions, the most distinct primes l with `l^b|x` is `(3/b+o(1))log₂ p/log₃ p` and the largest such l (even largest integer s with `s^b|x`) is `(log p)^{3/(b−1)+o(1)}`, also for Type II alone. Both 3s become 2 restricting to the forced prime-offset band at log-power 64 on `p≡1 (8)`. PROVED rel. ET Prop. 1.4, BV, BT, PNT, standard sieves and elementary moments (`notes/z120/ARTIN.md` §7 P,Q).”
 

@@ -10,9 +10,17 @@ Scope: Tests and obstructions at specified windows, **not ES or positivity at ev
 
 Second pass (§§9–13, separate from §§1–8): PROVED rel. `REGULATOR.md` at `08b16ed24` §§2–6,10,12–13 (including its sieved k supply only where cited), standard elliptic heights, reduction, Kummer theory, modular quadratic twist sign, divisor bounds and elementary geometry of numbers. The analytic implication is CONDITIONAL on the stated 387 rank, finiteness and leading-coefficient inputs; finite arithmetic §13 CERTIFIED, one engine only. No universal leading-term estimate, no ES proof or disproof.
 
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [EQUIVAR](../../data/z120/xreview/REVIEW_EQUIVAR_OPUS.md)).
 
-Triage: METHOD-CX (§§1–8); TARGET variant / scoped lower-tail restriction (§§9–13), not a new unconditional ES target
+> **Erratum (z120, Dec 28):**
+>
+> * §§9–13: METHOD-CX / NULL, not an independent target. Use REGULATOR F, G, (10),(19) and §14 descent as interfaces. Under the stated VII hypotheses either success of (10) already forces rank two over ℚ and μ<(1+c)A, hence eventual success in REGULATOR (28). With the H(U) normalization the infimum μ/A does not vary with D; otherwise H(v₀)/B_D≥1.
+> * The 4/3 improvement is to B_D, not the threshold for μ. Outside the exceptional set H(v₀)>(4/3)M makes the M−1 test vacuous; even the new test requires H(v₀)<1.467M for c≤.1, still in (11)’s sparse range.
+> * For μ≥A use REGULATOR §4’s positive lower margin extended by continuity to sufficiently small δ.
+> * In §6 shift **both** signs by t. In §4 the instrument is fixed but the b_j depend on the factorization.
+
+
+Triage: METHOD-CX (§§1–8); METHOD-CX / scoped lower-tail restriction (§§9–13), not a new unconditional ES target
 
 STATUS delta: none
 

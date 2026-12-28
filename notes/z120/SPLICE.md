@@ -5,7 +5,15 @@
 Result: At each large prime `p≡1 (4)` and fixed `v≥1` there are `≍_v √p log²p` negative low-cost initial arms; two independently short arms meeting by (11) force a synchronized winding-one splice, but large same-winding supplies can be closed against all lower odd splices (§§1,12–13).
 Label: PROVED (rel. `EISEN` §§5–6,8,10–12, `MINWIND` §§6,8 and `WINDSEMI` §19 and their inputs including congruence expansion and the finite pressure check; §7.1 and the improved clauses in §§1,8,10,11 rel. also to the concurrent `FLOW` §§2–8,13, pin `5c803b534`; ineffective). §§12–14 use only `EISEN` §§5–6,8,10 and elementary geometry, plus Burgess for the sign split in (14), and Brun–Titchmarsh, Bombieri–Vinogradov and the fixed-AP PNT for the separate mean in §13.2. EVIDENCE (finite tests).
 Scope: **No pointwise forcing of the match itself**, ES, eventual ES or universal Type II claim. The first pass proves impossibility in some projected supports at the full supply scale even with arbitrary retiming, plus the mixed decoder (§2), a genuine two-jump example (§9), sharp exterior exponent (§10) and simultaneous prefix supply (§11). The second pass proves the independent arm and splice results in the undeleted graph; at v=1 the overlap is exactly ★ and can vanish, not a random intersection (§§13,15). No priority claim.
-Review: none
+Review: cross-model (Opus 5.5, scoped to the sections audited at `4e3cc6b04`: [SPLICE](../../data/z120/xreview/REVIEW_SPLICE_OPUS.md), [SPLICE2](../../data/z120/xreview/REVIEW_SPLICE2_OPUS.md)).
+
+> **Erratum (z120, Dec 28):**
+>
+> * §§12–14 use reversal/exchange (MINWIND §5); §13.2 uses §2's EISEN (7) decoder and §6.1’s 2u<p+1. The §0 lower-odd obstruction is §§1,8, not the independent-arm proof.
+> * §14: both intervals I_j,I_l contain [β,α], so L∩M cannot meet [β,α) by minimality of α, and similarly R∩M cannot meet (β,α]; the intervening edges separate L from R.
+> * For §§7.1,11 re-establish FLOW (6) on these anchors via §4 with B≫p^σ and choose its T, ε and ledger with σ replacing δ. Distinguish the z116 400 alphabet (≥1.02) from the 2800 upgrade (≥1.0026). The improved clauses depend on FLOW; see also the supplement on §§1–8,10.
+> * In §10 let ε(p)→0 so slowly that p≥p₀(ε(p)) and p^ξ(ε(p))≥.06 log p+2; trim to the stated size. This gives the logarithmic exclusion simultaneously. In §§10–11 concatenation creates no projected marker: bottom rows are unchanged projectively mod p as the preceding factor has lower-left entry divisible by p on either tape, and reversed markers are already included. The §1 supply means §4’s J-prefixed pruned version; §4.1(1) does not bound D₁. In §5 use h≤η√p at every intermediate prefix of (6).
+
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
