@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch. **§§5–6:** on an asymmetric or symmetric odd path, a proper touch inside A financed by complementary donors cannot leave a pure A gap of length at least two at winding below nine; inside B with a pure B gap of length at least two, winding three is impossible.
+Result: On a minimum odd directed return, at most four cheaper directed returns determine **all** marked occurrences over all retimings. Each boundary corner has one switch. Two incomparable corners are attached either inside runs (one pure arm) or at simultaneous switches (a mixed pair then forces a unit initial block and a large determinant coordinate). With both antichains of the same kind, separate projected coverage forces exact double touch. **§5:** on any odd O-return P of winding r, take directed O-returns C,D with `ν(C)+ν(D)=r+1` and proper matches with P on both words and both tapes. If the prefix and suffix matches touch strictly inside an A-run of P on one tape and leave an A-block gap of length m on the other actual normalized tape, `m≥3` is impossible at every r and `m=2` forces `r≥9`. **§6:** with B in place of A and `m≥2`, winding three is impossible.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [SPLICE](../z120/SPLICE.md) §1, [SWITCH](../z121/SWITCH.md) §2 and [LOAN](../z122/LOAN.md) §§1–3 (including its signed-winding input from [WINDSEMI](../z116/WINDSEMI.md) §§5,18). §§5–6 extend the centered argument of [THREE](../z122/THREE.md) §§9–11 without its symmetry assumption.
 
-Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §§5–6 require actual complementary donors and proper matches, not global minimality. No ES or eventual ES claim.
+Scope: Full undeleted prime graph. The minimum in §§1–4 is **not** restricted by symmetry, cell, supply or interleaving. The nontrivial case there assumes that minimum exceeds one; no assertion that this ever happens. §§5–6 require actual complementary donors and proper matches, not global minimality. §5 does not treat B gaps (§6 is separate) or recover THREE §9's `r≥8n+1` dependence. Neither theorem covers a touch at a switch, a multi-run gap or strict overlap rather than touch. No ES or eventual ES claim.
 
-Review: none
+Review: cross-model [Opus §§0–5](../../data/z123/xreview/REVIEW_CORRIDOR_OPUS.md) (`a1e9f6650`, verdict on `b5e0be5dd` superseding `545fa55ee`): ACCEPT-WITH-FIXES, required items 1–7 addressed. Hand review line by line, independent bounded §3 interval checks, §5 displayed-orientation symbolic algebra, random slope checks and a small signed-target search (no feasible split found; budget test not exercised). No re-audit of upstream inputs, prime realization or tape-exchanged §5 computations. §6 at `6fe41a868` and later changes not covered; separate §6 review pending.
 
-Triage: NULL
+Triage: NULL (§§1–4); BARRIER-SCOPED (§5, merge with THREE §9 touch in FRONTIER §6; §6 provisional pending review)
 
 STATUS delta: none
 
@@ -29,7 +29,7 @@ Work at a fixed prime `p≡1 (4)`. Use the normalized positive tapes of SPLICE �
 
 They start and end A on any nonempty directed O-return; winding is the number of switches on the two tapes together divided by four (EISEN §§6,8,10). Let P have **minimum odd winding** r. Existence uses EISEN §8. If `r=1`, EISEN §6 pays Type II. Suppose `r>1`. Call all nonempty directed O-returns of winding `<r` donors. They have even winding. There need not be any in the argument. Use LOAN §1's marks: an edge downstairs belongs to some donor. Similarly mark cells belonging to donors. In the prefix grid of P a cut is a pair of prefix lengths in **letters**, called feasible if simultaneously realizable by an actual retiming. At comparable feasible cuts one may travel between them in order on a retiming; between incomparable feasible cuts the entire rectangle is feasible (LOAN §2). The labels of an edge include the other tape's position, not just the projected slit.
 
-For C a donor let `a(C)` be its longest common prefix lengths with P, independently on each tape. For D let `b(D)` be the lengths of P minus the longest common suffix lengths with D. As in LOAN §2, `a(C), b(D)` are feasible by the median argument, also available on the donors at the corresponding matches. The matches are proper on **both words being compared on each tape**. Indeed a whole projected prefix would be a projected O visit, hence an actual O visit after retiming by SWITCH §2. An internal O visit on P splits off a cheaper odd return. A whole P prefix on the donor costs at least r: the other word up to that visit is forced by the first. Equality on one whole tape forces equality of the pair. The suffix case follows by reflection and reversal. Thus all prefix and suffix matches have positive length (shared A) with a genuine divergence.
+For C a donor let `a(C)` be its longest common prefix lengths with P, independently on each tape. For D let `b(D)` be the lengths of P minus the longest common suffix lengths with D. As in LOAN §2, `a(C), b(D)` are feasible by the median argument, also available on the donors at the corresponding matches. The matches are proper on **both words being compared on each tape**. Indeed a whole projected prefix would be a projected O visit, hence an actual O visit after retiming by SWITCH §2. An internal O visit on P splits off a cheaper odd return. Conversely, if P's f word is a proper prefix of C's, retime C at the projected O using the same portal lemma. This splits `C=C₁C₂` with `f(C₁)=f(P)`, hence `γ_{C₁}=γ_P` by injectivity and `ν(C)=r+ν(C₂)>r`, impossible. The other tape works identically. Equality on one whole tape forces equality of the pair. The suffix case follows by reflection and reversal. Thus all prefix and suffix matches have positive length (shared A) with a genuine divergence.
 
 **Mark rule.** On the feasible grid put
 
@@ -37,7 +37,7 @@ For C a donor let `a(C)` be its longest common prefix lengths with P, independen
 
 The sets are disjoint. A cell at z is marked iff `z∈L∪U`. An occurrence `x→y` is marked iff `y∈L` or `x∈U`. In particular on **each** retiming the unmarked edges are one nonempty contiguous interval, the whole path if there are no donors.
 
-For the proof use the integral period cochain of EISEN §10. The two endpoints on P are immediate (marked exactly if there is any donor). At an interior marked z on P, compare the cost of the donor's prefix reaching z to that of P. If the difference is even, replacing P's prefix by the donor's cannot save, by odd minimality. Thus P's prefix followed by the donor's suffix is a donor, giving `z∈L`. If odd, the donor's suffix differs in cost from P's suffix by an even amount; interchange prefix and suffix in the argument, giving `z∈U`. For an edge do exactly the same comparison, retaining the shared edge, since the prefix cost differences at the two ends are equal. Conversely any indicated mark is realized by retiming the matching donor using the same two prefix or suffix words and open cells, as in LOAN §2. If `b(D)≤a(C)`, crossing them gives a directed odd return of cost `ν(D)+ν(C)−r<r` (LOAN §2). This proves disjointness. The interval assertion follows by monotonicity on every retiming.
+For the proof use the integral period cochain of EISEN §10. The two endpoints on P are immediate (marked exactly if there is any donor). At an interior marked z on P, write `P=P₁P₂, C=C₁C₂` split at this cell and compare the costs of `C₁` and `P₁`. If the difference is even, replacing P's prefix by the donor's cannot save, by odd minimality. Thus the splice `P₁C₂` costs at most `ν(C)` and witnesses `z∈L`. If odd, the donor's suffix differs in cost from P's suffix by an even amount; interchanging prefix and suffix makes `C₁P₂` the donor witnessing `z∈U`. For an edge do exactly the same comparison, retaining the shared edge, since the prefix cost differences at the two ends are equal. Conversely for `z≤a(C)` both tiles at z coincide for P and C in a common starting lift, so feasibility transfers to C. Retime through z using the same prefix; the suffix case uses a common terminal lift, and one can retain a specified edge of the shared part as well (LOAN §2). If `b(D)≤a(C)`, crossing them gives a directed odd return of cost `ν(D)+ν(C)−r<r` (LOAN §2). This proves disjointness. The interval assertion follows by monotonicity on every retiming.
 
 In particular, the occurrences of a specified letter of P (fixed index, **not** arbitrary recurrences of the downstairs slit) are all unmarked exactly for indices
 
@@ -65,7 +65,7 @@ To see this, in one tape rotate the chart after the common prefix so the precedi
 
 ## 3. Fork arithmetic
 
-Suppose two a-cuts are incomparable. Take their meet z, the coordinatewise minimum, and their join w, the maximum. All of `[z,w]` is physical by §1. P and both donors pass through z. On each tape rotate the chart there, independently, to name P's **next** letter A.
+Suppose two a-cuts are incomparable. Take their meet z, the coordinatewise minimum, and their join w, the maximum. All of `[z,w]` is physical by the rectangle rule of LOAN §2. P and both donors pass through z. On each tape rotate the chart there, independently, to name P's **next** letter A.
 
 Let X,Y be the f,g words from z to w, with initial runs `A^k,A^l`, respectively. A fork is one of two kinds:
 
@@ -109,7 +109,7 @@ If there is no index (1) on either tape, at least one of the two boundaries must
 
 Absence of (1) now forces both equalities. The common pair of indices is a physical cut (the prefix join and suffix meet), and P switches on both tapes there in the inside case, neither in the switching case. Conversely if both boundaries are two-corner but of **different kinds**, absence of (1) forces strict overlap on both tapes: equality is excluded by the switch rule, since the corresponding sides differ. The latter case is not ruled out here.
 
-No hypothesis of complementary donor costs was imposed on these results. If `r=3` and donors exist, every donor has cost two, so LOAN §2 turns the extremal pairs on each covered tape into actual backwards loans on the opposite tape. None of the coverage tests has yet been forced, and a compulsory projected reversal is not itself a Type I solution or a shorter directed return.
+No hypothesis of complementary donor costs was imposed on these results. At `r=3` with donors, each donor costs two. In the double-touch case, for either tape τ take C realizing the maximum prefix and D realizing the minimum suffix-start on τ. These same-side cuts satisfy `a(C)_τ=b(D)_τ`, and `a(C)<b(D)` on the other tape by disjointness. Thus the actual loan of LOAN §2 reverses only the interval on that other tape. None of the coverage tests has yet been forced, and a compulsory projected reversal is not itself a Type I solution or a shorter directed return.
 
 ## 5. An asymmetric inside touch with a long A loan
 
@@ -123,10 +123,10 @@ Cut the loan as in LOAN §2. Explicitly the matched cuts are ordered on P, so re
 
     F=A^x B^t A^w,      G=A^S B^n A^(−m) B^h A^Z,
 
-all displayed variables positive integers. Use its equations (4) with `j=−m` and write
+all displayed variables positive integers. Here S is an exponent, not the §2 test point, and m is the gap length, not LOAN's minimum cost. The relative matrix M below is taken at the loan center, not the fork of §3. Apply LOAN §3 (4) with dictionary `(u,v,R,q,j) → (x,t,q,q′,−m)`; our j below will instead count letters remaining at the center. Write
 
     q=4nS−1,   q′=4hZ−1,    d=pn−qx=q′w−ph,    q′−q=4td,
-    E=4xS−p,   W=4wZ−p,     E=W+4md,   x=nE+d,    w=hW−d.             (4)
+    E=4xS−p,   W=4wZ−p,     E=W+4md,   x=nE+d,    w=hW−d.             (4′)
 
 For example `tE=q′+S+Z` and `tW=q+S+Z` would be the equations for `m=1`; for general m they read `tE=mq′+S+Z`, `tW=mq+S+Z`, by substitution into LOAN (4). In particular `E,W>0`. Also `d≠0`, since otherwise `q|p` by coprimality with n, impossible mod four.
 
