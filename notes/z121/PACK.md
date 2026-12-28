@@ -5,6 +5,7 @@
 Result: The actual six-fibre packing test (32) of `notes/z120/RECIPROCITY.md` is negative infinitely often in **each** hard class, even with an explicit peak and even if all digits up to any fixed bound get full credit.
 Label: PROVED relative to the projective lemma and score formula in `notes/z120/RECIPROCITY.md` (including `notes/z116/WINDSEMI.md` (29)), fixed-AP PNT, Mertens and the clean-scale prime transfer (3) there (z79 `WILD_ES` §8, z111 `STEER` §4: explicit formula, Landau–Page and log-free density).
 Scope: A method counterexample on **soluble primes**, not a failure of ES, nor an obstruction to new nonlocal allocations or to additional decoders. No priority claim.
+Second result: PROVED (§6, elementary) a missing subproduct forces a character of total absolute phase `O(log²|G|)`; PROVED (§§7–8, relative to Dirichlet GRH and the first result's inputs) an exact small-quotient reduction and a prime-factor cover criterion which makes large subfamilies of the dispersed losses themselves pay. No supply at an arbitrary prime.
 Review: none
 Triage: METHOD-CX
 STATUS delta: none
@@ -190,3 +191,118 @@ The entire credit mass is at most
     4 + O(τ(h)(K+Z⁴)) + R^−.0009 B₀ = o(B₀/τ(h))
 
 by (9), `τ(h)=R^o(1)` and `n>100000`. Even the cardinality of **any** disjoint packing of credited cells obeys the same bound, since the four old fibres give at most four members. This proves (1), including the disjoint version. All other uncredited terms have `F≤2/(K+1)<1/2` and cannot help (32). ∎
+
+## 6. A nonlinear repair: inverse theorem with **absolute**, not squared, phase
+
+The seventh shift suggests using the prime **occurrences** of P as the allocation units. Key-disjointness does not control the number of times one such occurrence is requested. The next lemma allows a common reserve for all the relations, rather than a new supply per proposed repair. It also works without K₄.
+
+**Lemma.** Let G be finite abelian of order `g≥2`, and `a_i` any list in G, repetitions allowed. Write `χ(a_i)=exp(2πi θ_{χi})`, `−1/2<θ_{χi}≤1/2`. If the products of subsets of the list fail to cover G, some nonprincipal character satisfies
+
+    Σ_i |θ_{χi}| ≤ 10⁶ log²(2g).                                      (12)
+
+These are **positive** subproducts. Independent fair coins alone give the familiar squared-phase bound (compare `notes/z112/GAIN2.md` §4 and `Z72_PAIR_PHASE.md` for a sharp two-factor signed result). The point of (12) is that many tiny phases can now force coverage even if their squared sum tends to zero.
+
+**Proof.** Put `l=log(2g)`. Suppose (12) fails for all nonprincipal characters. We construct a law on subsets with every nonprincipal Fourier coefficient smaller than `1/g` in modulus; inversion then proves the assertion. Call a nonprincipal character weak if `Σ_i θ_{χi}²<32l`.
+
+Take a maximal dissociated list of weak characters `ψ₁,…,ψ_r`, i.e. all its subset products are distinct. Thus `r≤log₂ g` (base 2) and every weak character is a product of the ψ's with exponents in `{−1,0,1}`, by maximality. If there are no weak characters the fair-coin law suffices by `|cos πx|≤exp(−2x²)` on the phase interval. Otherwise put `z_i=(θ_{ψ₁i},…,θ_{ψ_ri})`. Set aside exceptional i with `‖z_i‖₂²≥1/(9r)`. There are at most `288r²l`, hence the total absolute phase lost by **any** weak character is at most `96rl` by Cauchy. On all other indices each weak character has
+
+    θ_{χi}=c_χ·z_i,        c_χ∈{−1,0,1}^r,
+
+as a real equality, since the dot product has absolute value <1/3.
+
+Assign the exceptions to the reserve, and each other i independently to the reserve with probability 1/2, otherwise uniformly to one of `B=⌈256l⌉` blocks. Fix an assignment with
+
+* squared phase on the reserve ≥`8l` for each nonweak nonprincipal character;
+* absolute phase on **every** block ≥`16r` for each weak character.
+
+Indeed in the first test use weights `4θ²≤1` of expected sum ≥`64l`, in the second weights `|θ|≤1` of expected sum ≥`(10⁶l²−96rl)/(2B)>1900l` per block. The independent bounded-summand Chernoff half-mean bound `exp(−mean/8)` and a union bound over `g(B+1)` tests give existence (sum the first bound over just g).
+
+Use independent fair coins on the reserve. For each block separately take the convex body
+
+    K = {Σ_i b_i z_i : |b_i|≤1/4}
+
+in its span, sums here over that block. Take U uniform in K and choose one representation b of U (measurably, e.g. triangulate the polytope and interpolate fixed lifts of the vertices). Conditional on b use independent coins with inclusion probabilities `1/2+b_i`. Different blocks and the reserve are independent.
+
+Fix a weak χ on this block and put `s=Σ |θ_{χi}|`, `D=Σ θ_{χi}²`. The maximum of `c_χ·v` on K is `s/4`. Translate K by `(2/s)v` for a maximizing v. The two copies overlap in at least the fraction `(1−2/s)^r` by convexity: the intersection contains `(1−2/s)K+(2/s)v`. The translation reverses the exponential of `c_χ·U`, so its mean has modulus at most `1−(1−2/s)^r≤2r/s≤1/8`.
+
+For `D<1/64` replace the random sum of the included phases by its conditional mean `Σ θ_{χi}/2+c_χ·U`. This changes the characteristic function by at most `2π² D/4` by Taylor's inequality and the conditional variance bound. For `D≥1/64` each conditional coin with probability q in `[1/4,3/4]` gives squared Fourier modulus `1−4q(1−q)sin²(πθ)≤exp(−3θ²)`. In either case the block coefficient has modulus at most `exp(−3/128)`. Thus weak coefficients are at most `exp(−6l)`, the others at most `exp(−16l)` by the reserve. ∎
+
+## 7. A pointwise small-quotient reduction, and how the sum shift can pay
+
+Use Dirichlet GRH as scoped in `notes/z84/LIT_SCOUT.md` §2 (external Lean verification reported, unrefereed; deduction here not formalized). Let `H≥3` be odd, `G=(ℤ/H)×`, `Y≥3`. Suppose a given integer P prime to H is divisible by a set S of M distinct primes in `(Y,2Y]`, with
+
+    M ≥ C √Y log²(2HY)                                                (13)
+
+for a sufficiently large absolute C. Here M is a count, not the progression modulus of §2.
+
+**Theorem.** There is a subgroup J of index `j≪Y/(M log Y)` in G containing at least `M/2` of these primes modulo H such that **every** element of J is a product of a subset of `S∩J` (notation for the primes mapping into J). Consequently a target is attained by a divisor of P iff it is attained modulo J. Likewise for ratios `a/b` with `ab|P`.
+
+**Proof.** The GRH prime character bound for each nonprincipal character mod H on this band is `O(√Y log²(2HY))` by the standard explicit formula and partial summation, including omission of primes dividing H. Thus for any subgroup of index j the count of **all** band primes mapping into it is
+
+    ≪ Y/(j log Y)+√Y log²(2HY)                                       (14)
+
+by character orthogonality. For a character of order m>1, primes whose absolute phase is ≤δ, `0<δ<1/8`, number
+
+    ≪ (δ+1/m) Y/log Y + √Y log²(2HY).                                 (15)
+
+Indeed use the Fejér kernel `|Σ_{0≤a<L} exp(2πi aθ)|²/L` with `L=min(m,⌊1/(4δ)⌋)`. It is `≫L` there, and every nonconstant mode is nonprincipal.
+
+Start with J=G. As long as subproducts from `S∩J` do not cover J, take the character of J from (12) and replace J by its kernel. Suppose at least `M/2` primes remain before this step. Extend the character to G by finite abelian duality; extension also follows by adjoining one element at a time and taking a root of the prescribed value on its least power in the subgroup. At least `M/4` primes have absolute phase `≤δ=4·10⁶ log²(2H)/M`. In (15), δ is <1/8 and the δ term and error together are <M/8 by (13) with C large. Hence the extension has order `≪ Y/(M log Y)`, as does the step index r. The loss of primes at this step is at most `10⁶ r log²(2H)`, since each nonzero phase on J has size ≥1/r. Thus at least `M/4` remain even after the step. By (14) the **cumulative** index j is `≪Y/(M log Y)`. As the sum of step indices ≥2 is at most their product, the total loss so far is `≪ j log²(2H)<M/2`. This closes the induction and proves the subgroup assertion at termination. For a hit in the quotient, delete all occurrences of the retained primes from the witness, without affecting its image. Correct the residual element in J by a subset of those primes. This also proves the statement for signed ratios, with no reuse. ∎
+
+**Use at the seventh shift.** Fix p prime `1 mod 4`, `H≡3 mod 4` coprime to p, `P=(p+H)/4`. In G the target is −1: `ab|P`, `H|a+b` gives the triple `(P, paDE, pbDE)` with `D=P/(ab), E=(a+b)/H`. This split does not require the extra parity for 8. At an odd square in place of p, each odd prime factor of P has Jacobi symbol +1 modulo H by reciprocity, as does 2 if present (`H≡7 mod 8`); thus it cannot pass. This sufficient split is not claimed at composite 4545 or on a restricted line at the F4 controls.
+
+At H satisfying (13) in the sense above, one can spend relations
+
+    d_i+4t_i w_i=H,       t_i|(H+1)/4,       ∏_i d_i w_i | P,          (16)
+
+in positive integers, for instance from words in (2). If H is a prime power, `j−1` such relations suffice, in particular `C′Y/(M log Y)` suffice for an absolute C′. Indeed `t_i|(H+1)/4` for every word in (2). Then `(t_i/H)=+1` by reciprocity (an even t requires `H≡7 mod 8`). Each `d_i/w_i=−4t_i` in G is nonsquare, hence generates a subgroup containing −1 since G is cyclic. More generally one needs only this latter property, also at composite H. Optional multiplication by these ratios in the quotient grows the set of attainable products by at least one per step until the target is reached: a stabilized set contains the subgroup generated by that multiplier. The quotient theorem lifts the hit. It is the product condition in (16), **not** key-disjointness, that budgets these multipliers. Alternatively if H is prime, `(p/H)=−1` and `(H−1)/2` has no prime divisor ≤`C′Y/(M log Y)`, the quotient has order ≤2 and P itself hits the target there; no relations are needed.
+
+**Prime-factor cover criterion.** At prime-power H use any family of the relations `d+4tw=H`, `t|(H+1)/4`, `dw|P` with **all** primes of dw in `(Y,2Y]`. No joint divisibility is required here. If every set of primes meeting every dw has size ≥`C √Y log²(2HY)`, then some squarefree product of the incident primes is `−1 mod H`. Indeed the *distinct* incident nonsquare primes form a cover since `d/w` is nonsquare. Apply the theorem to those primes and use `j−1` of them as optional multipliers (each generates −1); there are enough by (13) with C enlarged. The initial quotient product and its correction can both be positive subproducts by omitting the retained primes at the quotient step. In particular a fractional packing of this size with unit capacities on the **primes**, not the keys, suffices, by summing the capacity constraints of any cover.
+
+Compare the distinct-product/Kneser packing in `notes/z84/WORD_SIGN.md` §1. Here even for H a very high fixed power in Y we need only slightly more than √Y primes, with an explicit quotient left. This is a pointwise test, not a proof of supply. For example (13) at a growing H already forces `log P≥M log Y≫log² H`, prohibitive for `H≥p^δ` with fixed δ>0. Nor do the many cells in (1) automatically give (16) with comparably many factors: an individual medium prime can occur in many cells.
+
+## 8. The repair works even on arbitrary large subfamilies of the counterexample
+
+**Claim.** With §7's additional GRH input we can take the shift H in §§1–5 prime. Among the `B₀−o(B₀)` surviving uncredited planted cells in §5, take **any** subfamily of size ≥`B₀ Y^−.0001`. Then the prime-factor cover criterion applies to that subfamily: there is an ES solution at P using only its incident primes for the opposite divisor. This is a joint decoder at the **new** shift, not a way of forcing some cell to pass the old digit test.
+
+### 8.1. Making H prime
+
+We justify (4) with H restricted to primes. In §2 choose the fixed residue classes so that at `l=3,5,7,11` one has `d≡2r` and `w≡−r/(4b)` modulo l instead of `w≡1`. Thus `H≡r mod l` is a unit with `l∤(r+H)` as needed. The prescriptions at 2,b are unchanged. Fix one class mod M for each of the 2n factors consistent with these product classes. We need `≫R²/(log Y)^(2n+1)` pairs giving prime H before thinning; the `O(R²/Y)` exclusion still suffices.
+
+Here are the circle method details. Allow repeats initially. With `e(x)=exp(2πi x)`, let `D(α),W(α)` sum `e(αd),e(αw)` over ordered products of primes in those classes; `T(α)=Σ_{l≤CR prime} (log l)e(αl)`. Integrate `D(α) W(4bα) conj(T(α))` on the circle. Put `F=(log R)^(10n+20)`. Use disjoint major arcs `α=a/q+β`, `(a,q)=1, q≤F, |β|≤2F/R`.
+
+On the complement Dirichlet approximation gives `F<q≤R/F`, `|α−a/q|≤1/q²`. Write D as a bilinear sum with lengths `U=2Y, V=(2Y)^(n−1)` and bounded coefficients (bounded permutations per product). By Cauchy and a geometric sum,
+
+    |D|² ≪ UV (U + Σ_{1≤h≤V} min(U, 1/‖αh‖))
+          ≪ UV (U + (1+V/q)(U+q log(2q))).
+
+Here `‖·‖` is distance to an integer; use blocks of length `⌊q/2⌋`, with spacing at least `1/(2q)`. Thus `|D|≪R √(log R/F)`. The other two factors have L² norms `O(√R log R)` by Parseval. The minor arcs give `o(R²/(log Y)^(2n))`.
+
+On major arcs use prime distribution in unit classes modulo `lcm(M,q)` (GRH) and partial summation. The main term of D is
+
+    E[e(a d/q)] · R/(φ(M) log Y)^n · I_Y(βR),
+    I_Y(z)=∫_[1,2]^n e(z∏x_i) ∏(log Y/log(Y x_i)) dx.
+
+The expectation uses independent uniform lifts of the prescribed classes to units modulo `lcm(M,q)`. The term for W uses its classes and `4ba,4bβ`; that for T is `μ(q)/φ(q) · R ∫₀^C e(βR x) dx`. Each error is `O_A(R/log^A R)` for any fixed A: on replacing one variable at a time the variation loss is `O(1+F)` with all others frozen, the number of classes polynomial in F and the single prime sum has a square-root saving in Y (in R for T). As the arcs have total length `O(F³/R)` their combined error is negligible.
+
+After scaling by `R²/(φ(M) log Y)^(2n)` the real integral tends to 1. Indeed all three transforms at the rescaled variable are `≪1/(1+|z|)` by integration in one coordinate, and in the limit the sum of the two product variables (second scaled by 4b) lies strictly inside `(0,C)`; use Fourier inversion of the convolution. The arithmetic factor is absolutely convergent: only squarefree q contribute, and CRT gives local factors `1−1/(l−1)²` for `l∤M` (each product uniform on units; sum over reduced numerators), `1+1/(l−1)` for `l|M` (the sum `d+4bw` fixed and a unit). The product is strictly positive. Removing repeated prime choices costs `O(R² log R/Y)` in the weighted count. Divide by the maximum weight and the bounded permutation multiplicity to get the required pairs.
+
+### 8.2. The allocation
+
+Let A count ordered pairs of retained pairs at the same H (diagonal allowed) sharing at least one prime in dw. With §2 normalization over prime H,
+
+    (1/R) Σ_H E A ≪ R^.004 Y^−.501.                                   (17)
+
+Indeed fix a first pair, then `g=gcd(d,d′), f=gcd(w,w′)` among boundedly many divisor choices. There is no cross-sharing between the plus and minus pools. If s primes are shared, `gf≥Y^s`. For distinct pairs the nonzero difference `d−d′=4b(w′−w)` is a multiple of gf, giving `O(R/Y^s)` choices, hence `O(R³/Y^s)` ordered pairs before thinning over all H. Retention costs `Y^(−.499(4n−s))`. Sum over `1≤s≤2n`; the diagonal contributes `O(R^.002)`, absorbed since n is large.
+
+Select in §4 by averaging instead
+
+    B₀−R^.001 (Q/X) U−Y^.2504 √A.
+
+Equation (17) and Cauchy make the new cost `O(R^.002 Y^−.0001)`, negligible in (4) since n is fixed and its loss is only logarithmic. Thus (9) holds with `B₀≥Y^.2504 √A`. For any indicated surviving subfamily, assign each member to one of its primes in an arbitrary cover. The sum of squares of the loads is at most A. Hence by Cauchy the cover has size at least
+
+    (B₀ Y^−.0001)²/A ≥ Y^.5006.
+
+This exceeds the threshold (13) because `H≤CY^n`. Apply §7. ∎
+
+**Gap.** The construction has many incompatible losses if charged by the old six keys, yet enough *joint* factor supply for the new decoder. At a prescribed p we have no lower bound for such a cover number, or even for existence of a sum word. A loss-to-credit proof has to handle sparse families too.
