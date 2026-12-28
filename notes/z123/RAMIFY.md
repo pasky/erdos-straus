@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: On every complete geodesic with directed itineraries on both tapes, the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification, and can be cut at exact angular turns even when no Type II return is assumed.
+Result: On every complete paired-directed geodesic (f crossings positive, g crossings negative in the original orientation; EISEN §8), the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification, and can be cut at exact angular turns even when no Type II return is assumed.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, classical theta transformations and product, harmonic maximum principle, and elementary hyperbolic geometry.
 
-Scope: Pointwise positive derivative on complete geodesics (irrational ends), not monotonicity on all directed polygonal paths and not a supply of fixed points. No ES or eventual ES claim.
+Scope: Geometric structure of the existing relaxation. Pointwise positive derivative on complete geodesics (irrational ends), not monotonicity on all directed polygonal paths and not a supply of fixed points. No ES or eventual ES claim.
 
-Review: none
+Review: cross-model [Opus at `eebff35cd`](../../data/z123/xreview/REVIEW_RAMIFY_OPUS.md), ACCEPT-WITH-FIXES (N1–5 addressed). §§0–2.1 line by line with independent float64 spot checks, including negative controls; EISEN conventions checked, not Thms 5.1 and 8.1 independently, nor MINWIND §6.
 
-Triage: NULL for ES forcing; geometric structure of the existing relaxation
+Triage: NULL
 
 STATUS delta: none
 
@@ -19,7 +19,7 @@ STATUS delta: none
 | F1 odd squares | The angular sign is local and does **not** exclude squares. The one-turn target changes the theta square-root sheet by EISEN (5), impossible at odd square levels. |
 | F2 numerator 8 | Two width-two tapes give 4. Nothing forces the ET multiplier even, as would be needed for 8-Type-II at 241; 131 is outside the prime class. |
 | F3 composites | Local positivity is not a prime test. The uniform source of odd trajectories below invokes the prime-level connected overlay in EISEN §8 (two cusps above each color, common slits forming two trees). An individual odd trajectory, e.g. at 4545 by EISEN §9, does not imply a turn. |
-| F4 restricted | No ★ or `II₁` restriction on the geodesic or the angular section. At 3361 an `II₁` conclusion would be false; a one-turn fixed point is sought without Fricke symmetry. |
+| F4 restricted | No ★ (`FRONTIER.md` §2.1) or `II₁` (ET multiplier one; `STATUS.md` §1F) restriction on the geodesic or the angular section. At 3361 an `II₁` conclusion would be false; a one-turn fixed point is sought without Fricke symmetry. |
 
 ## 1. The single-tape estimate
 
@@ -37,7 +37,7 @@ On the vertical `x=1`, u is strictly increasing with positive y-derivative, by t
 
     y u_y(iy)=1/2−2πy E(y),        E′=−π Var(n²) ≤ −π E(1−E).
 
-By S symmetry `E(1)=1/(4π)`, so `y E(y)` is strictly decreasing for `y≥1`.
+By S symmetry `E(1)=1/(4π)`. For `y≥1`, `E(y)≤1/(4π)`, so `(yE)′ ≤ E(1−πy(1−E))<0`.
 
 On the whole right half of Q,
 
@@ -57,7 +57,7 @@ The second chamber estimate is
 
     U_a(t)<0     for 0<a<1/2,    b²>a(1−a).                       (2)
 
-This is exactly the image of `0<x<1, |z|>1`. Again `U_a` is harmonic. It is zero on the two verticals, by reflection at `a=0` and period one for the absolute value of `θ₂`. The circular boundary is the image of `z=iy`, `y>1`, with `a=1/(1+y²)`. As a increases there, U strictly decreases by the imaginary-axis derivative; reflection in that axis gives tangency of the gradient to the transformed circle. Thus `U_a<0` there. At infinity `U_a→0`; at `t→0` in the chamber `z=1−1/t` tends to infinity with bounded real part and `Im z=b/|t|²`, so `U_a=−a/|t|²+o(1)` as before. This proves (2) by the same principle.
+This is exactly the image of `0<x<1, |z|>1`. Again `U_a` is harmonic. It is zero on the two verticals, by reflection at `a=0` and period one for the absolute value of `θ₂`; together these give `a↦1−a`, fixing `a=1/2`. The circular boundary is the image of `z=iy`, `y>1`, with `a=1/(1+y²)`. As a increases there, U strictly decreases by the imaginary-axis derivative; reflection in that axis gives tangency of the gradient to the transformed circle. Thus `U_a<0` there. At infinity `U_a→0`; at `t→0` in the chamber `z=1−1/t` tends to infinity with bounded real part and `Im z=b/|t|²`, so `U_a=−a/|t|²+o(1)` as before. This proves (2) by the same principle.
 
 ### 1.2. The tangent cone
 
@@ -91,13 +91,13 @@ Use the **original** tapes: a paired-directed geodesic has f crossings positive 
 
     d arg J(v) = dh(R v) = du_z(R v) − du_{Dz}(R D_*v) > 0.       (4)
 
-Here the first equality is Cauchy–Riemann and the two terms after subtraction are separately strictly positive by §1. In particular **not one critical point of J in Y can lie on any such geodesic**. The test is local: at a critical point the f and g cones of through-geodesic directions specified by the two entrances/exits are disjoint, even if the point is available for a bent path. This says nothing against splicing non-geodesic contours at a critical point.
+Here the first equality is Cauchy–Riemann and the two terms after subtraction are separately strictly positive by §1. In particular **not one critical point of J in Y can lie on any such geodesic**. The test is local: at a critical point the f and g cones of through-geodesic directions specified by the two entrances/exits are disjoint, even if the point is available for a bent path. This says nothing against splicing non-geodesic contours at a critical point. It is a pointwise geodesic refinement of EISEN §10's nonnegative circuit winding. Both §1 and (4) are local and work also with any odd n in place of p; primality enters the EISEN §8 supply below.
 
 ### 2.1. Base and monodromy
 
 On all paired-directed unit tangent vectors as above over `J∈ℝ_{>0}`, define a partial return map by following the geodesic until the lifted argument has increased by `2π`. It is defined whenever that increment is reached; no recurrence of an arbitrary infinite word is assumed. The section downstairs uses the **vector**, not just the value or the point. In particular the endpoint has not been required to have the initial modulus. By (4) there are no intervening positive-real hits or critical points, and the crossing is transverse. The square root `θ₃(z)/θ₃(pz)` changes its branch relative to the positive real square root at each step. This map can therefore also be used from the positive to the negative sheet on the χ cover (EISEN (5)).
 
-For the base take the image of the imaginary segment `0→∞` with tangents pointing right (positive horizontal component). It lies in the actual O cell on both tapes, and `J(iy)>0`. The section has a fixed vector on this base iff Type II holds. Moreover a nonempty paired-positive based element of winding r supplies a vector returning after r steps (not necessarily first returning then).
+For the base take the image of the imaginary segment `0→∞` with tangents pointing right (positive horizontal component). It lies in O, the base cell `Q∩D⁻¹Q` modulo Θ of EISEN §10, and `J(iy)>0`. The segment embeds by simple transitivity on oriented omitted edges (EISEN §8). The section has a fixed vector on this base iff Type II holds. Moreover a nonempty paired-positive based element of winding r supplies a vector returning after r steps (not necessarily first returning then).
 
 To see the latter, let γ be its f matrix. It has a strictly positive representative by the even-continuant formula in EISEN §6; the four entries are strictly positive since both letters of the nonnegative shear alphabet occur. It is hyperbolic with negative repelling and positive attracting irrational endpoint (fixed-point quadratic and the positive eigenvector). Its axis crosses the imaginary line rightwards. The axis from this crossing to its γ-translate has exactly the two prescribed reduced crossing itineraries by the tile trees of EISEN §§8,10: a geodesic cannot cross a slit twice, and both endpoints are interior to the indicated tiles. Repeat periodically in both directions. No common slit can occur since the directions would conflict. By EISEN §5 the total change of argument is `2πr`. Thus (4) realizes the r successive hits. In particular EISEN §8 supplies such a **periodic odd trajectory** at each prime under discussion without a Type II premise.
 
