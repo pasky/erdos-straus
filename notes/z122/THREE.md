@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples, but has a divisibility cost in general. On any one projected g slit all its displayed reversal corridors nest, even in the wider §3 regime.
+Result: The exceptional case of BRIDGE §4 is exactly a five-run partner with a single inverse A and an explicit size test. Its inner diagonals have opposite signs. One direct switch to Type II pays all of BRIDGE's sharpness examples. On each g slit the displayed reversal corridors nest. Nevertheless, arbitrarily near that sharp threshold **a pair can be isolated against every change keeping any one of its six turns**, even allowing changes to unpaid pairs with only inverse-polylogarithmic slack above half.
 
-Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4.
+Label: PROVED rel. [BRIDGE](../z121/BRIDGE.md) §§3–4 (including its splice inputs), [EISEN](../z114/EISEN.md) §§5–6 and quadratic reciprocity; §3 also EISEN §§8,10, [MINWIND](../z115/MINWIND.md) §5 and [SWITCH](../z121/SWITCH.md) §§1,4; §§4–7 also SWITCH §§2,5–6 (retention tests; counting argument adapted here), Dirichlet, Siegel–Walfisz, Weil–Estermann and the divisor bound.
 
-Scope: At a supplied candidate, not existence of a pair of approaches. No claim of ES or eventual ES.
+Scope: At a supplied candidate; the isolation primes have ★. No existence of a pair at every prescribed prime, and no claim of ES or eventual ES.
 
 Review: none
 
-Triage: BARRIER-SCOPED (§3 same-slit rigidity; §§1–2 candidate-level positive result)
+Triage: BARRIER-SCOPED (§3 same-slit rigidity and §§4–7 turn isolation; §§1–2 candidate-level positive result)
 
 STATUS delta: none
 
@@ -107,3 +107,168 @@ Finally let walk 2 be reflected. Its first matrix at this position is the reflec
     k₁ W₂−4S₁ d₂,       W₁ k₂−4d₁ S₂.
 
 Both are positive since `W_j>2d_j`, `k_j≥3S_j`. If `E₁≥W₂` the first is below p; otherwise the second is below p. This contradicts integrality. ∎
+
+## 4. An isolated exceptional pair, even allowing other exceptional pairs
+
+Call a candidate with `Y_u,Y_w>v` a half pair. By §§1–2 both tapes have three runs at a paid pair, and at an unpaid pair there are three on one and five on the other, signed as in (3). Use a **turn label** up to sign and taking `x↦1/(4x) mod p`, as in SWITCH §§1,5. Equivalently a nonzero label gives the two possible positive magnitudes of its centered coordinates. On either normalized tape read the first coordinate as the first A exponent; B powers subtract their exponent from the second coordinate, A powers add theirs to the first, in the field. Thus for a three-run tape the labels are its two exterior exponents, the last up to sign by reversal. At an exceptional pair the complete list, without taking equivalences yet, is
+
+    u, w, S, Z, E/(4d), W/(4d).                                      (9)
+
+Indeed after `A^S B^n` the first coordinate is `−S/q₀≡uS/d≡E/(4d)` by (4), and subtracting one gives the other inner label. The normalized g tape uses the same labeling by color exchange. Only field labels are needed, not privacy of intervening gaps on a signed tape.
+
+**Isolation theorem.** At arbitrarily large primes `p≡1 (840)` with ★, there is an exceptional pair with `d=2`, `v→∞`, `min(Y_u,Y_w)/v→6/5`, such that:
+
+* No different half pair with `min(Y_u,Y_w)/v>1+(log p)^(−10)` shares **even one** turn label with it (either tape, any roles; reversing the same pair does not count). No winding-one pair at p keeps any of the six labels, **without** a threshold. The other end and both B lengths are completely free.
+* No label gives even a private I gap of SWITCH §2 with the companion allowed unbounded. This is not a test of every way of paying I.
+
+Here reversing a pair means reversing both tapes, including the signed tape. The ratio statement gives actual approaches of length `⌈λv+β⌉` for each `λ<3/5` positive and fixed β by BRIDGE (7). Thus the switch at `d=1` cannot extend to `d=2` by any sequence of label-sharing changes through half pairs above this weaker threshold. We use a large modulus chosen **before** p to prove a method obstruction, never to supply a pair at a prescribed prime.
+
+### 4.1. Planting
+
+Take an arbitrarily large prime W with
+
+    W≡3 mod 8, W≡4 mod 9, W≡1 mod 5 and mod 7, W≡2 mod 11.
+
+Use Dirichlet. Put
+
+    u=W+10,      E=W+8=u−2,       e=(3u−1)/2,
+    R=W^(1/10),       X=exp(W^(1/100)).
+
+Choose an integer `W/2<Z<3W/4`, coprime to `840·11·u·E·e·(eW−1)·(u−1)`, with `(Z−1,u)=1` and `(4Z)⁻¹ mod W` in `(0,W/2)`. We also exclude `116Z≡1 mod W`, and require
+
+    if 1≤m≤R, a|Z and ma≡±2 mod W, then ma=2.                         (10)
+
+Except at `ma=2`, each m and sign fixes `a<W` of size `≫W/R`, hence `O(R)` multiples. These exclusions cost `O(R²)` choices. We shall also discard `O(W^{9/10})` possible Z's in §§5,7 **before** choosing p. Enough Z remain by the rectangular modular inverse estimate (complete Kloosterman sums bounded by Weil–Estermann and interval completion). To spell out the inputs: with modulus N, a unit multiplier and two intervals in `[1,N]`, the number of inverse pairs with product that multiplier is `φ(N)` times the two relative lengths plus `O(N^{1/2+o(1)})`. This follows by completion with Fourier weights `O(1/(1+|k|))` at centered frequencies and bound `τ(N)√(N gcd(k,l,N))`, summing over divisors of N for the gcd factor, also on the two nonconstant axes. For the coprimality tests use inclusion-exclusion on Z. Each progression has step prime to W, so in completion its interval weights are just permuted in magnitude by a unit. The integers being sieved against have polynomial size in W, so there are `W^o(1)` classes in inclusion-exclusion. The main term is `W^{1−o(1)}` since at most two classes per prime are excluded, only one at two.
+
+Now impose on primes `X<p≤2X`
+
+    p≡1 mod 840,   p≡−1 mod 11,
+    p≡−E mod 4u,   p≡−W mod 4Z,   p≡−8Z mod W.                       (11)
+
+Define
+
+    S=(p+E)/(4u),    w=(p+W)/(4Z),    v=(5S+Z−1)/W,    h=(w+2)/W.
+
+All are integral: `5S≡1−Z mod W` and `w≡−2 mod W`. In addition require the least positive representative of S mod E to lie in `(E/4,E/2)` with `(4S)⁻¹ mod E` in `(0,E/2)`. The reduced classes in (11) agree by the choices above, and the extra prescription on S is compatible precisely at `S≡2 mod 3` among unit classes (`3∥E`, and E has no other common prime with the combined modulus). This leaves `≫φ(E)` choices by the same rectangular estimate, restricting S to that progression: completion works identically on the progression by parameterizing it with step 3. More explicitly its normalized Fourier weights are `O(1/(1+|3k|_E))`, where `|·|_E` means centered absolute value, and the exceptional frequencies `0,±E/3` when the other frequency is zero give the count of units in the chosen progression. Equivalently first count units in the S interval and progression by inclusion-exclusion and use the Kloosterman estimate only for **nonzero** inverse frequency, when the gcd factor can be bounded using that frequency alone. Siegel–Walfisz on the resulting classes gives `≫X/(W³ log X)` primes, ineffectively: all moduli are fixed powers of log X or smaller. The condition mod 11 pays ★ by `p=11·((p+1)/11)−1` with exterior letters `1,(p+1)/11`, multiplier 3.
+
+Here `S,w` are odd. Substitution gives (1) with `n=1,d=2`, including `hZ=S+2v`; `S−Z>4v` for W large. All four exponents are in the required ranges, `v∼5S/W`, the ceilings and (2) hold directly (`J=3, J′=2h`). Thus `Y_u/v=(6S−1)/((W+4)v)→6/5`, `Y_w/v=(4hZ−1)/(4v)→∞`. The two signs are `χ(q₀)=−1, χ(q₁)=1` by (5), since `S,hZ` are odd. In (6) **just a factor of two** is missing. In the rest of the proof we discard `o(X/(W³ log X))` integers from (11).
+
+## 5. Excluding Type II at any of the labels
+
+For an initial exponent H at winding one, EISEN (7) gives
+
+    p=4H m b−G,        G=(H/k+b)/D,         k|H,   m,b,k,D positive.   (12)
+
+Every exterior magnitude at a paid pair can be put in this position. In particular `Hmb≤(p+1)/3` since `H/k+b≤Hb+1`. The two **small** possible magnitudes from (9) are u and Z. The others have the following form, with α positive, δ a sign, and `(A,B)=1`:
+
+    H=(αp+δ A)/B,         α,A,B ≪ W.
+
+Use the following list; inverses mean the centered `1/(4x)` and the listed H's are absolute values. All entries follow from (11). Set `M=(4S)⁻¹ mod E`, `L=(4Z)⁻¹ mod W`, both positive below half the modulus.
+
+| x | H from x | H from its inverse |
+|---|---|---|
+| u | u | `(ep+1)/(4u)` |
+| w | `(p+W)/(4Z)` | `((3W−1)p/8−Z)/W` |
+| S | `(p+E)/(4u)` | `(Mp−u)/E` |
+| Z | Z | `((4ZL−1)p/W−1)/(4Z)` |
+| E/8 | `(3p−E)/8` | `(Mp−2)/E` |
+| W/8 | `(3p−W)/8` | `(Lp+2)/W` |
+
+For instance `e E≡1 mod 4u` since `u≡5 mod 8`; `M p≡2 mod E` and `L p≡−2 mod W`. In the Z row `(4ZL−1)/W` is positive below `2Z`. The displayed subtraction signs indicate negative centered coordinates for the small rational representatives of (9), except that w and S themselves are positive as displayed.
+
+**Large magnitudes.** As in SWITCH §6.2 let `Δ=4mbα−B`; `mb≪W` and `Δ≥0` by (12). At zero one needs `G=δ A/α`, so `δ=1, α=1` by coprimality, leaving just S and w. If positive, `G≫p/W` and `k,D` are polynomially bounded in W. Hence
+
+    (4mbkD−1)(αp+δ A)=B(kDp+kb)
+
+holds in both coefficients separately. This forces `α=kDΔ`, `δ A=kbΔ`, hence `Δ=δ=1`, `B≡3 mod 4`, `α|(B+1)/4`. Only `(Lp+2)/W` could work. But with `t₀=(W+1)/(4L)` integral we would have `Z≡t₀ mod W`, impossible by size.
+
+At `Δ=0`, S would require a divisor of `uS` congruent to `−u mod E`: indeed `S/k≡−b mod E`, `b|u`, so multiply by `u/b`. Similarly w requires a divisor of `Zw` congruent to `−w mod W` (use `w/k≡−b mod W`, `k|w`, `b|Z`, multiply by k). The latter is `2 mod W`. For S we can use **either** `−u` or `−S` as opposite by complementation.
+
+We exclude the following slightly larger lists; all variables in a product splitting are positive:
+
+1. `aT≡−u mod E` or `aT≡u mod E` with `a|u, T|S`, except `aT=u` and `aT=2` on the plus side.
+2. A divisor of `Zw` congruent to `2 mod W`, or one congruent to `Z mod W` other than Z.
+
+For list 1, `T≡±u/a mod E` and necessarily `T≫W` by `u=E+2` (for proper a with `u/a` small, the plus case `T=u/a` is excluded). In `S=T R₁`, S lies in one **unit** class mod `WZ` by (11), and `(E,WZ)=1`. Dyadically, on a box of sides `T₀,R₀` the count is `O(T₀ R₀/W³)`: use the joint class on T when it is larger, otherwise use `T₀/E` choices for T and the `WZ` class on the larger factor. In all such counts the larger factor dominates every fixed power of W by the size of the product. Since `T₀R₀≪X/W`, even after summing `W^o(1)` divisor choices and `O(log² X)` boxes the cost is negligible.
+
+For list 2, `w=T R₁` is in a unit class mod `uW` (`Zw≡−2 mod u`). For the first congruence take the complementary divisor, which is `−Z mod W` since `w≡−2`. Both cases thus read `aT≡±Z mod W`, `a|Z`, excluding `aT=Z`. Then `T≡±Z/a mod W`, `T≫W` since `Z<3W/4`, and `(Z/a)R₁≡∓2 mod W`. By (10), `R₁>R` since it and Z are odd. Each factor is now in one class mod W, so the smaller costs a saving at least `≫R` in its dyadic range; the larger is in one class mod `uW`. This costs `O(X log² X·W^o(1)/(W³R))` in total.
+
+**Small magnitudes.** For `x=u,Z` in (12), let `P=E,W` respectively. Set `a=x/k`. Write
+
+    G=P+4xj,   b=D G−a>0,     p=4x m (D G−a)−G,       j≥0.            (13)
+
+Since `b≫DG` (at `x=u,j=0,D=1`, `a=u` is impossible), we have `mD(j+1)≪X/W²`. Let N be the product of W and the **other** small magnitude. Then `N≍W²` and (11) fixes `p≡T mod N` in a unit class. Work on dyadic boxes of `m,D,j+1`. Count by the largest variable; the coefficient in (13) is fixed by the other two. Let g be its gcd with N. Then the largest variable costs a factor `O(g/N)` of its range. Each of the two remaining variables lies separately in **one class mod g**, up to a divisor choice:
+
+* m largest: `G≡−T, DG≡a mod g`;
+* `j+1` largest: `4xmD≡1, 4xma≡−T mod g`;
+* D largest: `mG≡0, 4xma+G≡−T mod g`. Since T is a unit we can split `g=g₁g₂` with `(g₁,g₂)=1`, `g₁|m, g₂|G`; again both variables are fixed mod g.
+
+We show that after the extra exclusions on Z the product of those two remaining variables (using `j+1`, not j) is always at least `g/W^.8`. Then the two class filters together cost a factor `O(min(1,W^.8/g))` of the box, since `min(A,g)min(B,g)≥min(AB,g)` for `A,B≥1`. This gives the required count `O(X W^{−3.2+o(1)} log³ X)` including the divisor choices.
+
+**Exclusions for short products.** Below g and its factors are divisors of N. A short product requires `g>W^.8`. For `x=u` the factor other than W in N is Z itself; when a large divisor `l>W^.8` of Z divides a specified nonzero integer of polynomial size in W, this leaves `O(W^{.2+o(1)})` choices of Z. For `x=Z` the other factor is u; a single linear class of Z modulo such a large `l|u` costs the same upper bound even summing over l. We apply those observations **before** Z is selected; there is no assumption of uniformity in a prescribed prime.
+
+1. `j+1` largest, `mD<g/W^.8`. Write `4xmD=1+i g`, `1≤i≪W^.2`. If `x=Z`, then `g|uW` and `Z|1+i g`, leaving `W^{.2+o(1)}` choices by the divisor bound. If `x=u` and `W∤g`, then `g|Z`, and `mD≪W^.2` with `g|4u mD−1`, handled above. If `x=u` and `W|g`, then `40mD≡1 mod W`, hence `mD≫W` and `l=g/W≫W^.8` divides Z. Modulo u we have `10i l≡1`; each i determines at most one `l<u`, costing `W^{.4+o(1)}` possible Z altogether. The same divisor estimates hold with constant multiples of the thresholds.
+
+2. m largest, `D(j+1)<g/W^.8`. First let `x=u`. If `W∤g`, then `g|Z`, `j≪W^.2`, and `g|8+4u j`. If `W|g`, then `Z≡1+5j mod W`. Discard `O(W^.7)` choices with `j≤W^.7`. Otherwise `D≪W^.5`; `D(8+40j)≡a mod W` fixes j modulo W and hence Z, for each such D and `a|u`. Now let `x=Z`. If `W∤g`, then `g|u` and `g|4Z j−8`, with `j≪W^.2`; here j is nonzero and `(j,g)|8`. If `W|g`, then `j≡2 mod W`. When `j>2` there are `O(W^.2)` possible j and `l=g/W≫W^.8` divides u and `4Z j−8`, again handled above. At `j=2`, discard the Z with `l=g/W>W^.65` dividing `8(Z−1)` at cost `O(W^{.35+o(1)})`. In the rest `D≤W^.85`. We have `8D(Z/a)≡1 mod W`. Sum by dyadic `b₀=Z/a∼B₀`: there are at most `O(W^.85 B₀/W+1) W^o(1)` pairs by factoring `8D b₀=1+iW` with `i>0`. Thus `B₀≫W^.15`; multiplying by `O(W/B₀)` choices gives `O(W^{.85+o(1)})` exclusions.
+
+3. D largest. Since `g₁|m`, necessarily `g₂>W^.8`, `j+1<g₂/W^.8`, `g₂|P+4xj`. With `W∤g₂` we have `j≪W^.2`; use the divisor observation at `x=u`, or the class `4Zj≡10 mod g₂` with `g₂|u` at `x=Z`. With `W|g₂` and `x=u`, `8+40j≡0 mod W`, so `j≫W`, `g₂/W≫W^.8`, and for each of the `O(W^.2)` such j the large factor divides Z and `E+4uj`. With `W|g₂` and `x=Z`, `W|j`, and if `j>0` the same size argument applies to `g₂/W|u` and `4Zj−10`. At `j=0` we have `g₂=W`; write `m=g₁ t` with `t<W^.2`. Here `ma≡2 mod W` and both are odd (for m use `p=4Zm(DW−a)−W≡1 mod 8`). Each `g₁|u` and t specifies a single `a<W` dividing Z. Necessarily `a≫W^.35`: for `g₁≤W^.45` use `g₁ta≥W+2`, and otherwise use `5ta≡u/g₁ mod W` with equality impossible since `5∤u`. The possible multiples cost `O(W^{.85+o(1)})` exclusions. This completes the extra exclusions.
+
+## 6. Private I
+
+In SWITCH's private I test, the two centered coordinates must have matching signs. This leaves only the rows u and E/8 of the table. For absolute magnitudes H,J₀ on such a row write `F=(4H J₀−1)/p`. The test needs `r s=H J₀`, `H+r=c F`, `J₀+s=b F` for positive integers, so `cb F=c J₀+b H`.
+
+At E/8 one has `F=(3M p−E M−6)/(2E)`. The ratios `H/F,J₀/F` are within `W^{O(1)}/p` of `E/(4M),2/3` respectively, both nonintegral. Hence `r,s≫F/W`, so b,c are polynomially bounded in W. Compare coefficients separately as in §5:
+
+    12cbM=8cM+3bE,            4cb(EM+6)=16c+bE².
+
+Multiplying the first equation by `E/3+2/M` contradicts the second by the positive cross terms.
+
+At u, `F=e`, `J₀=(ep+1)/(4u)`. Factor `u=a b₀`, `J₀=T R₁`, `r=aT`, `s=b₀R₁`. Then
+
+    T≡−b₀ mod e,         4b₀ R₁≡−3 mod e
+
+since `3u≡1 mod e`. Thus `T≫W` and `R₁≫√W`: if `b₀>√u`, use `4R₁≡−9a mod e` instead. The integer `J₀` occupies one unit class modulo `WZ` since substitution in (11) gives `4uJ₀≡1−116Z mod W`, `4uJ₀≡1−eW mod Z`. Moreover `(e,WZ)=1`. In dyadic boxes of product `O(X)` the larger of T and `R₁` is fixed in a class mod `eWZ`, the smaller costs a saving at least `≫√W` by its class mod e. Thus `O(X W^{−3.5+o(1)} log² X)` integers interfere. This proves the I assertion.
+
+## 7. No first move through another half pair
+
+It remains to exclude **unpaid** competitors. Temporarily use stars on their oriented data. They satisfy (1), so `S*>Z*` and `W*>10d*`. Hence
+
+    W*≤v* W*=(4n*+1)S*+Z*−1≤2q₀*,          E*<1.4W*.
+
+Since `q₀* E*<p`, both offsets are `O(√p)`. On any of the four exterior exponents of a competing signed pair the *two opposite A exponents* have product `(p+E*)/4` or `(p+W*)/4`. Thus if an exponent H from the table occurs, it has a partner I with
+
+    4H I−p ∈ {E*, W*}.
+
+For **large** H this forces `4α I=B` and `δ A/α` equal to the respective offset, by the size separation (`I≪W`); so just S or w is possible, with partner u or Z. Thus one of u,Z is also retained. Although the opposite exponent need not generally be the ceiling when the tapes are exchanged, we do know the exact product on each side.
+
+For u,Z retained on the **three-run tape**, Z has `J_Z=2` since `W/2<Z<3W/4`, impossible as the even J there is `2h*≥4`. At u we have `J=3`, so `n*=1, d*=2, E*=E, W*=W` and `S*=S`. By (1), `Z*≡Z mod W` is a divisor of `Zw`, forcing `Z*=Z` by list 2 of §5. This recovers the original pair. For w retained on that tape, its even ceiling index forces `h*=h`, `W*=W`, `d*=2`. Hence `u*≡2 mod E`, `u*≥E+2`, `u*|uS`; list 1 gives `u*=u`. S cannot occur there: its ceiling partner is u with offset E, and the imposed class of S mod E gives odd J and remainder `d*>E/4` in `S=n* E+d*`, impossible.
+
+For u or Z retained on the **five-run tape**, the opposite three-run exponent H could a priori be new. The offset is not necessarily the first positive lift. Here we use the threshold: BRIDGE (9) gives `n*≤R` since `Y_{u*}/v*<1+1/(4n*+1)` and `log p∼W^.01`. If `S*=x∈{u,Z}`, then `v*,d*,Z*<x` by (1), and these parameters with `S*,n*` determine `W*` and p, costing only polynomially many integers in W.
+
+It remains to treat `Z*=x∈{u,Z}`. Use `N,T,P` as in (13) (so `P=E,W` respectively), and write `n=n*, L₀=4n+1, A=W*, D=d*, U=u*=n A+L₀D, V=v*, B=S*`. Then
+
+    A=P+4xj,   j≥0,   A≤O(√X),    D<A/(8n),    V≍X/A²,
+    L₀ B=V A−x+1,    x|nB+VD,      p=4BU−A−4D
+                                     =(4nB−1)A+4D(VA−x).             (14)
+
+These follow from (1), `x<B` and the bounds on `E*/W*`. In particular `VA≍nB`, `p≍nBA`.
+
+For dyadic `A∼H>W^10`, fix n,V and set `g=(VA−x,N)`. Necessarily `A≡−L₀ T mod g`: indeed `L₀ B≡1 mod g` and `T≡(4nB−1)A mod g`. Thus A costs `O(H/(xg))` choices. The two tests `p≡T mod N` and `x|nB+VD` fix D modulo `N/g` and `x/(V,x)`. Since `(V,x)|n` by (14) (`B` is a unit at every common prime), this costs `O(Hg/(Nx))` choices of D. The two counts ignore some integrality constraints, which is harmless. Summing over `V≪X/H²` costs `O(X/(N x²))` per n, g and box.
+
+For `H≤W^10`, fix n,A,D and count V in classes modulo `L₀`. On an integral class V increases by `L₀`, B by A, `nB+VD` by U and p by `4AU`. Since `L₀(nB+VD)=VU−n(x−1)`, `(U,x)|n` is necessary. For `g=(AU,N)` there are therefore `O((X/H²)·ng/(Nx))` choices of V **over all** classes (the length dominates every polynomial in W). Split `g=g₁g₂` with `g₁|A, g₂|U`; they are coprime. Indeed at a common prime of A,U dividing N we would have `L₀D≡0`, `p≡−4xD`, hence `L₀≡0`, contradicting `L₀ B=VA−x+1` and `(x−1,N)=1` by §4.1.
+
+By (14),
+
+    A≡0, 4xD≡−T mod g₁;         A≡−L₀ T, D≡nT mod g₂.
+
+Consequently the number of choices of A,D is `O((1+H/(xg))(1+H/(ng)))`. Except for the original pair we may assume `g≤H²/W^.5`, as proved just below. Multiplying gives the bound per box, n and divisor choices
+
+    ≪ X/(Nx) [ng/H² + 1/H + n/(Hx) + 1/(xg)] ≪ X W^(−3.4),
+
+since `H≫W`. Both ranges summed over n, boxes and divisors cost `o(X/(W³ log X))`.
+
+**Extra exclusions.** If `g>H²/W^.5`, then `H≪W^1.25, j≪W^.25`, `W|g` and `g/W≫W^.5`. At `x=u` we have `A≡8+40j≠0 mod W`, hence `A≡8L₀Z mod W`; exclude this choice of Z for each j,n. At `x=Z` we must have `j=0` or `j=2L₀` by reduction modulo W. At zero, `A=W` and `D≡2 mod W` forces `D=2`. Then `g/W|g₂` and `g/W|u` gives `2≡2n mod g/W`, hence `n=1`. These values determine the original S,w and v. At `j=2L₀` at least one of `A,A+2L₀` is divisible by a divisor of u of size `≫W^.25`, by the two classes modulo `g₁,g₂` and `T≡2 mod u`. Since `A≡8L₀ Z−10 mod u`, the gcd of `8L₀` with that divisor is at most 10. For each n this excludes `O(W^{.75+o(1)})` choices of Z. In total these exclusions cost `O(W^{.85+o(1)})` as allowed.
+
+**Finally the two new inner turns.** The fractions in (9) for the planted pair and their inverses under the label equivalence have positive rational representatives of height `O(W)` (use `S≡E/(4u)`, `w≡W/(4Z)`). Equality up to sign with an inner fraction `E*/(4d*)` or `W*/(4d*)` lifts to positive rational equality by the `O(√p)` height bound. These fractions exceed one and have **reduced** denominators divisible by four; of the planted representatives only `E/8,W/8` qualify. Thus `d*=2`. Matching the offsets in the same role forces both offsets equal. Then `u*|uS, u*≡2 mod E, u*≥E+2` forces `u*=u` by list 1, which gives the same pair as above. If `W*=E`, then `w*|uS` is `−2 mod E`, excluded by list 1. If `E*=W`, then `u*|Zw` is `2 mod W`, excluded by list 2. This proves the theorem. ∎
+
+**Residual bridge.** The arithmetic determines an inexpensive **direct** way back when (6) holds, and §3 says exactly how much freedom changing a loan's position gives for the indicated signed targets. I cannot force two half approaches at a prescribed prime. Nor does an arbitrary supply of them with the external negative sign force (6). A different route would be to use two distinct projected loans on an actual minimum odd return: locate two occurrences at the positions (7) after **one simultaneous** retiming, or prove that avoiding these segments forces a cheaper odd return. SWITCH §4 then needs no retained turn at all. The isolated examples do not test minimality or that joint positioning.
