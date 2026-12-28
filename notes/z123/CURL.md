@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: The full overlap graph has one saddle per regular tile on *either* tape. Its tight incoming sectors obey a cusp-corrected index formula; through the first half turn their new ties are exactly **consecutive equal-residue divisor pairs**. A continuation from such a tie to degree one requires an **opposite** divisor at that same level.
+Result: The full overlap graph has one saddle per regular tile on *either* tape. Its tight incoming sectors obey a cusp-corrected index formula; through the first half turn their new ties are exactly **consecutive equal-residue divisor pairs**. A continuation from such a tie to degree one requires an **opposite** divisor at that same level. R2: analytic ramification matches the saddle count on anti-switch components. At almost all primes 1 mod 4 **no** one-turn based return visits any isolated saddle.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [WINDSEMI](../z116/WINDSEMI.md) §§5–6 and [LOAN](../z122/LOAN.md) §2 (median argument), [SWITCH](../z121/SWITCH.md) §2 and [THREE](../z122/THREE.md) §8. Elementary finite examples.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [WINDSEMI](../z116/WINDSEMI.md) §§5–6 and [LOAN](../z122/LOAN.md) §2 (median argument), [SWITCH](../z121/SWITCH.md) §2 and [THREE](../z122/THREE.md) §8. Elementary finite examples. R2 §§6–7 use the preceding geometry; §7 additionally [RAMIFY](RAMIFY.md) §§1–2 (at `47521c663`, single-tape gradient lemma), divisor degree of a meromorphic differential and the argument principle. §§8–9 do not use that analytic input; §9 uses Bombieri–Vinogradov, Brun–Titchmarsh, Mertens and the prime number theorem in fixed progressions.
 
 Scope: Prescribed prime `p≡1 (4)`; actual undeleted overlap graph, unsigned unless specified. No existence of a paying tie, winding one, Type I, ES or eventual ES claimed.
 
 Review: none.
 
-Triage: NULL for ES forcing; geometric structure.
+Triage: BARRIER-SCOPED (§§8–9); NULL for ES forcing; geometric structure.
 
 STATUS delta: none.
 
@@ -21,7 +21,7 @@ STATUS delta: none.
 | F3 4545 | The regular tile count and cusp flux use prime level (the two lifts of each cusp and two common trees). No passage from an odd loop to II at this composite. |
 | F4 restricted | No ★ restriction; §5 includes 409. Equality with a Fricke center would give only `II₁`; at 3361 the phase may pass strictly through π on an edge. |
 
-**Screen.** This is a fixed-p topological argument, not an average, short projected rewrite, fixed-trace menu, or sign test in place of divisor occurrence. Equal-residue collisions are only a *same-sign* inventory; §5 derives the exact class still needed. The starting potential does not use a winding-one donor.
+**Screen.** This is a fixed-p topological argument, not an average, short projected rewrite, fixed-trace menu, or sign test in place of divisor occurrence. Equal-residue collisions are only a *same-sign* inventory; §5 derives the exact class still needed. The starting potential does not use a winding-one donor. R2’s density statement is only a method test over p: it does not exclude other saddles or give a prescribed-p lower bound.
 
 ## 1. An angle with no flat edges
 
@@ -119,3 +119,76 @@ E.g. an initial A on the first remaining tape would begin the final run for the 
 For example at 409 take `E=7`, `n_E=104`, `u=13`, `x=104`, `s=1`, `Q=51`: the divisors `1,2,4,8,13,26,52,104` give adjacent entries 13 and 104 in their class, and the opposite entry 1. At the same prime, `E=3`, `n_E=103` prime gives an unpaid tie, as does `E=135`, `n_E=136` with entries 1 and 136 (134 is not a divisor). Thus neither being earliest in an ordered class nor being the entire class forces this completion.
 
 **Gap.** The shortest-sector count (4) includes inherited topology far *after* π. Even through π a unit of new tie index measures adjacent divisors on the same side, not transfers to the other side. Neither supplies the sign in §5. No contradiction to absence of payment has yet been obtained.
+
+## 6. R2: anti-switch cycles
+
+In the original graph mark each interior segment whose traverse in the *other* quadrangle joins its two entrances or its two exits. Equivalently, on one tape the segment lies on a slit and in the opposite tile it joins two **opposite** sides. Use the marked dual edges **undirected** to form components; retain isolated cells. These are not RAMIFY §3’s cardinal switches.
+
+**Component theorem.** Every nontrivial component is a cycle. It consists of compact cells, meaning the lifted polygons do not run out to cusps. A saddle is isolated in this graph exactly when it is an octagon.
+
+First no marked edge abuts a noncompact cell. In such a cell the two tiles have a common ideal vertex, since each ideal polygon meets the circle at infinity only at its vertices. Put the vertex at infinity and straighten both charts in their Farey coordinates. The two tile widths are in ratio p, by the local degrees and the common cusp color (EISEN §8). In these coordinates the shapes are strips with bottom boundaries two semicircles on the left and right halves of the width: this is immediate at ∞ and 0, and at 1 follows via `z↦1/(1−z)` (width one). The two vertical sides of the wider tile are common slits of the tessellations since it is in the degree-one system at that cusp. Thus after normalizing the smaller width to one, the wider strip can be taken to be `[0,p]`, the smaller `[j,j+1]` with integer `0≤j<p` (the fan spacing at each cusp is exactly one tile width). Their bottom arcs cannot cross transversely: all endpoints are in the half-integer grid, and the shorter arcs have consecutive endpoints there. Any transverse crossings are therefore between wider-tile bottom arcs and narrower-tile verticals. In neither of these two families are there two opposite sides. This proves the assertion. Noncompact cells are not saddles either: at that cusp one of the tiles is exceptional, so use §2 for that projection.
+
+In a compact polygon the sides alternate between the two systems; common slits cannot occur, since both adjacent tile closures would contain their entire common side. There are four, six or eight sides, as two geodesics cannot enclose a compact bigon. A given side is marked exactly when its two neighbors are opposite in their tile. An octagon therefore has no marks, and has `k=2` because the four signs on each tape alternate. In a hexagon the three sides of either projection include exactly one opposite pair; there are two marks. In a quadrangle at most one projection can use opposite sides. Indeed if each did, extend the two contributing sides of the second tile. Each crosses both contributing sides of the first tile. Its two ideal endpoints lie in the two opposite exterior intervals of the first tile. Thus the *other* opposite sides of the second tile are strictly beyond those first-tile walls, one on each side. Their distance is strictly larger than that between the first-tile walls (use their common perpendicular), impossible since all ideal quadrangles here are congruent with equal distances for either opposite pair. A quadrangle thus has zero or two marks, and `k=1`: alternating signs on all four sides would require opposite sides from both systems. Counting incidences proves the theorem.
+
+## 7. A localized analytic index
+
+For J as in RAMIFY, put `H=log(|J|/√p)`, so `H=u_f−u_g` in that notation. Count zeros of `d log J` with multiplicity. On each component from §6, including isolated cells, the number of zeros is precisely the number of saddles, counting internal marked edges as part of the component. No zero lies on any remaining edge or crossing. In particular every isolated saddle carries one **simple** ramification point. The result is a count on the indicated component, **not** per tile in general.
+
+**Boundary comparison.** On an f slit `∇u_f` points strictly opposite the primal arrow, by reflection and the vertical derivative of RAMIFY §1.1 (straighten lower sides by S). On g the same holds for `−∇u_g` since its arrows were reversed. Use the hyperbolic metric, or any conformal multiple for both gradients. At a crossing their sum is a positive combination of the two opposite-arrow tangents, in particular nonzero. Along an unmarked side of a compact polygon, the opposite geodesic traverse runs between an entrance and an exit in its chart. Thus the opposite gradient is never tangent to the side in its open interior by RAMIFY §§1.1–1.2: orient the traverse positively in that chart and its right normal has strictly positive derivative for the opposite u. Only the two crossed sides and the strict ideal-end intervals are needed here. Indeed the endpoints of the crossing geodesic are strictly beyond those two sides, since the crossings are transverse. Therefore on such an edge the gradient of H stays off the ray opposite to the **negative** primal tangent. The same holds at both vertices by the crossing calculation.
+
+**Count.** Work in lifted chart coordinates. As a reference nonzero direction around a compact polygon take the negative primal tangent along each edge, using at each crossing the shorter rotation between these two tangents (one may insert a pause at the corner). This field has degree `1−k`: on the positively oriented boundary the ordinary tangent turns once, and at every change of arrow sign the short corner angle is the ordinary exterior angle **minus** π, with exactly `2k` changes. Compare the gradient of H with this field. At every vertex the reference turn passes through the gradient direction. Hence relative to this reference the excess winding is a sum of edge integers: on a given edge go from the negative tangent to the gradient by the short turn at its start, follow the gradient, then return to the negative tangent by the short turn at the end, comparing with the tangent along the edge. For unmarked edges this excess is zero by boundary comparison. For marked edges it cancels in the sum over a component, as the two traversals have opposite signs and the same reference along the open edge. These comparisons concern the angle **between** directions and so are chart independent.
+
+To allow zeros on marked edges, detour each such edge very slightly to one side in its interior, consistently for both incident cells. There are only finitely many zeros and no zero at the crossings. Use the old negative tangent as reference along the detour by transporting it continuously through the deformation (in a local chart, for instance), retaining both ends. Degrees of the reference fields are unchanged and the two excess terms still cancel. The deformed cells count each zero along an internal edge just once. The gradient of this harmonic function has degree the negative of the number of zeros of `d log J` inside each polygon: in a conformal coordinate it is a positive multiple of the conjugate of the holomorphic coefficient. This proves the claimed count on compact components.
+
+Finally `d log J` on the compactification has two simple poles by EISEN §5. Its total zero count is `2g=p−3` by (3). All `p−3` saddles are on the compact components, already accounting for all zeros. Thus there are none left in the excluded cusp cells, on boundary edges or at the other cusps.
+
+## 8. Isolated ramification can require a forbidden subfamily
+
+Here **visiting** means visiting the actual dual cell on some directed retiming, not literally passing through a zero of a differential. The following restriction on one-turn based returns uses no analytic input.
+
+**Theorem.** If such a return visits an octagon, there are positive integers `h,U,V` with
+
+    p = 4hUV−U−V,        hV/2 ≤ U ≤ 2hV,       0 ≤ 2hV−U ≤ 3V.          (7)
+
+Thus it needs a balanced ★, not just full Type II. This rules out using these particular cells at 409 despite §5's explicit paying tie, for instance.
+
+**Geometry.** Write the octagon matrix as `[a,−2s;2u,d]`. Its quadrangles have strictly interlacing ideal vertices, because all eight sides contribute (each side of either quadrangle crosses the other boundary twice, so every exterior interval contains a vertex). Thus the images of the opposite vertices `0,∞` land in opposite intervals and have opposite signs. By determinant this means `ad>0`, `us>0`. Reflect and reverse the return if necessary to put `u,s>0`. This keeps O and now `0<θ<π` at the cell, with the lift on the return equal to this value. By §3 the prefix uses at most two runs on each normalized tape. Neither tape is empty. The proof splits according to whether either has turned.
+
+**Turned case.** By (5), `d=−Q<0`, so `a=−E<0`. If the two initial exponents are `u+jE,s+iE` and the B lengths i,j, then
+
+    Q=4iu+4js+4ijE−1,            p=EQ+4su.                             (8)
+
+Interlacing requires `Q,E>2 max(u,s)` and `|Q−E|<2(u+s)` in this case. Indeed `Q≥4min(u,s)−1>2min(u,s)`. The images of `0,∞` are `2s/Q,−E/(2u)` and those of `1,−1` are `(E+2s)/(Q−2u),(2s−E)/(Q+2u)`. If `Q<2s` then the image of 0 is above 1, so that of ∞ is between −1 and 0, and the image of 1 must be below −1 and that of −1 positive. This would give `Q<2u` too, impossible. The other placement gives the asserted inequalities directly. In particular both i,j positive would give too large a Q. Exchange tapes if necessary so `i≥1,j=0`.
+
+The remaining tapes must be `B^k A^w, B^l A^y`, `k≥0`, `l,w,y>0`. Reverse with reflection and use (5) at the reflected cell. This gives `w=lE−u`, `y=kE−s`, `wy=(p+E)/4=u(s+iE)`. In particular `k≥1` as well. Hence
+
+    klE = ls+(k+i)u.                                                 (9)
+
+Now `4iu≤E+2u+2s` by interlacing. Thus `(4kl−1)E ≤ (4l+2)s+(4k+2)u < (2k+2l+2)E`. This leaves `(k,l)=(1,1),(1,2),(2,1)`.
+
+* At `(1,2)`, `2E=2s+(i+1)u`, so `2s<(i+1)u`. Substitution into `4iu≤E+2u+2s` gives `(7i−5)u≤6s<3(i+1)u`, hence `i=1`. But `E=s+u` is impossible.
+* At `(2,1)`, `2E=s+(i+2)u`, so `3s<(i+2)u`. Now `(7i−6)u≤5s<5(i+2)u/3`, giving `i=1` again, impossible since `s<u` then gives `E<2u`.
+
+Thus `k=l=1`, `E=s+(i+1)u`, `w=s+iu`. The bounds give `(i−1)u≤s<(i+1)u`. Take `h=i+1,U=w,V=u` for (7): the complete middle lengths are h and 1, so the equation follows also from EISEN (7).
+
+**Pure case.** Now `d=1`, `a=p−4us>0`. The four images are `−2s, a/(2u), (a−2s)/(1+2u), (a+2s)/(2u−1)` with the last two for `1,−1`. Thus
+
+    a<2 min(u,s),        |u−s|≤(a−1)/2.
+
+Write `u′≥u, s′≥s` for the *complete* initial A lengths. EISEN §6 gives `E′=4u′s′−p>0`, `E′≤u′+s′`, since `u′=kA, s′=lB`, `E′=(A+B)/d₀` in the positive ET split. Exactly one initial length increases, by one: increasing both already violates the upper bound, and for `u′=u+2,s′=s` the proposed gap `8s−a` exceeds `u+2+s` as `u≤2s−1`. Further increases only worsen the inequalities; use symmetry for the other tape. Take `u′=u+1,s′=s`. Then `E′=4s−a>2s≥u′`. Thus `d₀=1`, and `k=1` also since `u′/2+s≤2s`. This gives ★ with `h=l, U=u′, V=s/h`, and `E′=U+V`, so `2s−V<U≤2s`. This finishes (7). ∎
+
+## 9. Almost all primes cannot pay at any of the isolated saddles
+
+**Claim.** The number of primes in `(X,2X]` satisfying (7) is `o(X/log X)`. Thus in each fixed reduced progression in `1 mod 4` almost all primes have no such return, even allowing **every** octagon. This is not a statement that all one-turn returns are scarce at those primes.
+
+Indeed `hV ≍ √X` by (7), since `2hUV≤p<4hUV`. Fix h first. Then
+
+    4hp+1 = (4hU−1)(4hV−1)
+
+with both factors `≍_h √X`. For almost all primes in the interval, `4hp+1` has at most `1.2 log log X` distinct prime factors. For clarity, count first primes `ℓ≤X^.1` not dividing `4h`. The first and second factorial moments over p are given by summing `1/φ(ℓ)` and `1/φ(ℓℓ′)` over primes and ordered distinct pairs, up to `o(1)` **in the means**: apply Bombieri–Vinogradov at moduli `≤X^.2`, each used at most twice, then the prime number theorem for the normalization. Mertens gives mean `log log X+O_h(1)` and variance `O_h(log log X)`. Larger primes add `O_h(1)`. The same elementary second moment for integers `m≤C_h √X` shows that only `o_h(√X)` have fewer than `.8 log log X` distinct prime factors: count up to the same truncation, using `1/q` with total absolute floor error `O(X^.2)` in the unnormalized sums.
+
+Either factor lying in that exceptional integer set accounts for `o_h(X/log X)` primes: for such a factor m coprime to `4h`, p lies in one reduced class modulo m, so Brun–Titchmarsh costs `O_h(X/(φ(m) log X))`. Over the exceptional m in the indicated dyadic-size range `Σ 1/φ(m)=o_h(1)` by Cauchy and bounded second mean of `m/φ(m)` (expand its square over squarefree divisors with local coefficients `O(1/ℓ)`). Finally if the two typical factors have at most `1.2 log log X` distinct prime factors jointly, their gcd has at least `.4 log log X` distinct prime factors. Its square divides `4hp+1`. The expected number of primes `ℓ≤X^.1` with `ℓ²|4hp+1` is bounded by the same prime distribution estimate and `Σ1/φ(ℓ²)<∞`; larger primes add `O_h(1)`. Markov suffices. This proves the assertion for fixed h.
+
+For the tail, `h>log² X` contributes `O(X/log² X)` by counting `O(√X/h)` choices of V and `O(V)` choices of U, summing to `h≪√X`. For `H<h≤log² X`, fix V and use the progression `p=(4hV−1)U−V`. It is reduced, in a range of length `O(√X·√X/h)=O(X/h)`, and its modulus `q=4hV−1 ≍ √X`. Brun–Titchmarsh gives `O((√X/h)(q/φ(q))/log X)` possibilities. Uniformly here `Σ_V q/φ(q) ≪ √X/h`: expand `q/φ(q)=Σ_{d|q} μ²(d)/φ(d)` and bound the count per d by `O(√X/(hd)+1)` for `(4h,d)=1`, zero otherwise. Use `Σ1/(dφ(d))<∞` and `Σ_{d≤C√X}1/φ(d)≪log X`. Hence the tail costs `O(X/(H log X)+X/log² X)`. Let H increase after the fixed-h limit. ∎
+
+**Remaining issue.** The nontrivial anti-switch cycles carry the rest of the analytic index. The index says nothing yet about which of their neighboring sectors carry cheap prefixes from O. At the isolated saddles even a bijective matching of ramification with combinatorial defects would usually pick the wrong cells for a one-turn argument. No impossibility is claimed for a construction that follows paths *around* the critical points or uses the cycles instead.
