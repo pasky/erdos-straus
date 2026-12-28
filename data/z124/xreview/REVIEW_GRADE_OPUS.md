@@ -238,3 +238,49 @@ def run(p,rows):
 p=int(sys.argv[1]); rows=[tuple(map(int,r.split(','))) for r in sys.argv[2:]]
 run(p,rows)
 ```
+
+## S1 — delta recheck at `c514b6513` (supersedes `013406b08`)
+
+Scope: `git diff 013406b08..c514b6513`. The diff touches only `notes/z124/GRADE.md` (+22/−20). This is a recheck of the
+changed wording and proofs only. Everything unchanged keeps the coverage pins of §1 above.
+
+**Final verdict on `c514b6513`: ACCEPT.** R1–R8 and N1–N4 are all addressed correctly. No new error was introduced.
+
+| fix | where | check |
+|---|---|---|
+| R1 | §1, first sentence | `p≡1 (8)`, sufficiently large, now stated ✓ |
+| R2 | §0 Result; §1 after (3) | Leads with the sharp prices (3). States `λ₊−λ₋=2(k−k′)`, so minus is cheaper iff `k<k′` and the reversal is automatic ✓ |
+| R3 | §3, first paragraph | Credits REDUCE §1 (2) and FREEFORM §2 (2)–(3). The stated increment matches my S2 ✓ |
+| R4 | §2, new paragraph | `2v<k`, `2d<k′`, `2v>\|k−k′\|` follow from (1) and `d≤H^(1/4)`. The vertex images are as I computed. `M(1)=1⇔λ₊=0` and `M(−1)=−1⇔λ₋=0` are rechecked. 0 and ∞ go to points that are not vertices. Compactness follows ✓ |
+| R5 | §2 display | `j≥1` with reason (EISEN §8). The relaxation `2u−1≤2u−1/(2j−1)` is explicit ✓ |
+| R6 | §0 Result and Scope | The R,S restrictions are in the Result. "Asymptotic only … `p≥3^10000`" is in the Scope ✓ |
+| R7 | §1 branch definition | The wrapped A counts as `+` ✓ |
+| R8 | Label; §4 | ET Prop. 1.7 is glossed as `f_II(n)≪n^{2/5+o(1)}`. The one-p-free-denominator count is in §4 ✓ |
+| N1 | §5 | Reworded as "allowing every divisor of L in each slot" ✓ |
+| N2 | §3 seam | `A\|A` and `B⁻¹\|B⁻¹`, citing EISEN §8 ✓ |
+| N3 | §3 final leg | Now "extends FREEFORM §12 by the same proof" ✓ |
+| N4 | §0 Review line | Points to this file at `46bb3a80b`, with pins ✓. My checks were §§1–4 line by line plus §5 by hand, which matches "§§1–5 by hand" |
+
+**New proof text, rechecked line by line**
+* **§4, `jl≪ab`.** The identity `abt=jlk+δ(jbW+la)` follows from `abX=(jk+δa)(lk+δbW)` and `X=kt+W` ✓.
+  * For `δ=+1`, `jl≤abt/k` ✓.
+  * For `δ=−1`, `lk−bW≥lk/2` because `bW≤HW=o(k)`, and `la≤jlk/4` because `a≤H`. So `abt≥jlk/4` ✓, and therefore
+    `j,l≪H²` ✓.
+* **§4, label uniqueness.** k′ lies in an interval of length `4p^.465/k<1` ✓.
+* **§5, two-divisor criterion.**
+  * The forward direction checks: `(u+w)/(hpX)=k/(pX)` ✓.
+  * In the converse, `uw|pX` follows from `gcd(uw,u+w)=1`. The step `k|u+w` silently uses `gcd(k,pX)=1`. That holds
+    because `gcd(k,X)|gcd(k,p)=1` with `k<p`. Optional: add these four words.
+  * p-placement. After cancellation at most one of u,w contains p, since `p∤X`. With opposite placement, `p∤u+w` and
+    hence `p∤h` ✓.
+* **§5, height argument.** Now explicit in both sign cases ✓.
+* **§5 Assessment.** It now correctly calls the deficit a restatement of a violation of (6) ✓. The "soluble or not"
+  sentence is accurate, because the price gap uses no solubility input.
+* **§3 next-g-letter test.** It is correct, and it is a cleaner justification of the exterior-exponent claim than the
+  original §1 sentence. Optional nit: "there must still be a B (EISEN §8)" only says that the normalized g word is not a
+  pure power. It is not needed for the dichotomy, which follows from the sign of `w`.
+* **Scope.** The exterior-exponent assertion is now confined to the unrestricted minimizer at the shortest-prefix cut,
+  and it is not asserted for the odd minimum. That is the correct scope.
+
+**Triage** is unchanged: BARRIER-SCOPED, merged into the FRONTIER §6 z123 "Midpoint, tilt and turn selection" line.
+STATUS delta: none.
