@@ -3,14 +3,18 @@
 ## §0
 
 ```
-Result: A marked return of cost 1 or 3 pays ES; signed open resonances pay at reduced numerator ≤3. All minimum-product mixed cycles can come from one chordless alternating cycle of arbitrary even length ≥4. Every eligible vertex of every minimizer and every eligible level up to the minimum product level misses all three slots, even while a non-minimizing marked return pays at cost 3.
+Result: A marked return of cost 1 or 3 pays ES; signed open resonances pay at reduced numerator ≤3. Conditional on quantitative prime tuples (§§3–6), all minimum-product mixed cycles can come from one chordless alternating cycle of arbitrary even length ≥4. Every eligible vertex of every minimizer and every eligible level up to the minimum product level misses all three slots, even while a non-minimizing marked return pays at cost 3.
 Label: PROVED (elementary) for the return supply and exits in §§1–2,7; EVIDENCE for the finite controls (§8, single engine); CONDITIONAL on the quantitative Hardy–Littlewood prime-tuples conjecture for the infinite minimum-product traps (§§3–6; also using quadratic reciprocity, Dirichlet and quadratic ideal factorization).
-Result (R2): Joint opposite Farey neighbors in the two center layouts force equality of both transposed denominators, giving a boundary payment at negative sign. Label: PROVED (elementary, §9).
+Result (R2): Joint opposite Farey neighbors force coincident layouts. The negative case occurs only at primes solved by the classical p≡−1 (mod 4C−1) identity: requiring the second opposite test as well is too strong. Label: PROVED (elementary, §9); METHOD-CX for ORDER §6 × WILD2 §6, not a new exit.
 Scope: Ordinary ES at the indicated exits only. The traps are soluble hard primes. No forced small normalized cost at a prescribed prime; no ES proof or disproof.
-Review: none
+Review: cross-model Opus, ACCEPT-WITH-FIXES on 669e02642 (§§0–9; review and coverage below).
 Triage: METHOD-CX
 STATUS delta: none
 ```
+
+[Opus audit](../../data/z122/xreview/REVIEW_WILD_OPUS.md), `0782da776`, reviewed R1 `6b2b199bf` plus `669e02642` line by line, including the conditional construction; independent replays R0–6 (finite controls, small-prime §2 and §7 tests, §3.1 core at m=4,6,8 and §9 through labels 640). No numerical instantiation of §§3–6, upstream re-audit or Lean. F1–6,8–9 addressed; for F7 use the reviewer's expanded controls in that report.
+
+**Notation is local.** In particular §7 reuses $B,A,D$ for path data, $u,v$ for the reduced ratio, $t$ for the scale (not the patterns of §§3–6); §9 uses $H$ for an inverse, not §2's cost. The factors in (2),(4) and the coefficients in (6) are local variables as well.
 
 The experiment was to use the **minimum over the whole graph**, not a chosen start, a bounded search or an arbitrary long walk. The smallest product automatically comes with an additive relation among its actual factors. Could this supply the missing divisor pair? Even taking **all** its realizations, every split, and both types fails, subject to prime tuples. The different normalization in §2 escapes that construction.
 
@@ -52,11 +56,11 @@ Indeed $xk\equiv1\pmod{a_o}$ and $3a\equiv-1\pmod k$. Thus $(3/k)=1$, so $k\equi
 
 ## 3. What minimum product does not give
 
-**Theorem (conditional).** Assume quantitative prime tuples: for each fixed admissible list of $r$ pairwise nonproportional integer affine linear forms with positive slopes, $\gg T/(\log T)^r$ arguments in $[T,2T]$ make them all prime, for large $T$ (constant depending on the list). For **any** even $m\ge4$ and arbitrarily large prime $k\equiv3\pmod4$, infinitely many $p\equiv1\pmod{840}$ satisfy all of the following:
+**Theorem (conditional).** Assume quantitative prime tuples: for each fixed admissible list of $r$ pairwise nonproportional integer affine linear forms with positive slopes, $\gg T/(\log T)^r$ arguments in $[T,2T]$ make them all prime, for large $T$ (constant depending on the list). For **any** even $m\ge4$ and some arbitrarily large primes $k=4^m h-1$ with $h$ prime, infinitely many $p\equiv1\pmod{840}$ satisfy all of the following:
 
 * The minimum-product mixed cycles have $N=kp+1$. The unique shortest among them has length $m$, alternating characters, every vertex $3\pmod4$ and every label divisible by 4. It has no additional directed edges between its vertices. The only other minimizers are its three explicit refinements (§3.1), none with all labels divisible by 4.
 * At every eligible vertex level of **every** minimizer, and **every** $l\equiv3\pmod4$ up to and including $k$, all three slots in §1 fail, including arbitrary resplitting of all prime factors.
-* A different marked edge has minimum return cost 3 and pays via the $3\mid a$, $3\nmid c$ branch.
+* A different marked edge has minimum return cost 3 **among its own returns** and pays via the $3\mid a$, $3\nmid c$ branch. The minimum over all marked edges is not determined.
 
 No growing-list uniformity is assumed. The product conclusion includes competitors with odd labels and even vertices. It is not a statement about global minimum **length**, nor does it exclude cycles at higher products. We give details, since proving uniqueness after arbitrary regrouping of the factors is essential to this test.
 
@@ -72,7 +76,7 @@ First forbid every relation
 $$\prod r_i^{e_i}=-v/u,\qquad |e_i|\le2,\quad uv\mid C_k=Bh/4,\quad u,v>0.\tag{4}$$
 There are boundedly many. The zero vector cannot work by $u+v\le C_k+1<k$. For nonzero vectors none is an identity: if the last exponent is nonzero, its substituted expression carries a nonconstant nonmonomial prefix raised to a nonzero power; otherwise this is immediate.
 
-Next consider **every** ordered factorization of $Bh\prod R_i T$ into integers ≥2. Rotate so $T$ occurs in the last label. The sum of prefixes in (1), including 1 and excluding the full product, reduces modulo $k$ to a multiaffine polynomial $P(r)$, with nested monomials. The number of patterns is bounded in terms of $m$ alone since all prime factors with multiplicity are enumerated. Remove all zeros of these polynomials except identities on (3). For a retained pattern, $P$ must be a scalar multiple of $F$ modulo $k$ since both have degree at most one in each variable and $F$ uses every variable.
+Next consider **every** ordered factorization of $Bh\prod R_i T$ into integers ≥2. Rotate so $T$ occurs in the last label. The sum of prefixes in (1), including 1 and excluding the full product, reduces modulo $k$ to a multiaffine polynomial $P(r)$, with nested monomials. The number of patterns is bounded in terms of $m$ alone since all prime factors with multiplicity are enumerated. Since $h\equiv B^{-1}\pmod k$, after clearing monomial denominators and multiplying by $B$, all pattern polynomials and the relations (4) admit coefficients bounded solely in terms of $m$ (the prime $h$ enters at most once). Nonidentities thus exclude $O_m(k^{m-3})$ choices. Remove all zeros of these polynomials except identities on (3). For a retained pattern, $P$ must be a scalar multiple of $F$ modulo $k$ since both have degree at most one in each variable and $F$ uses every variable.
 
 Suppose some $R_i$ occurs before the last label. For a fixed monomial the integer coefficient is a sum of distinct nested divisors of $Bh$ (prefixes with that same monomial). Write it $\alpha+h\beta$, with $0\le\alpha,\beta\le2B-1$ sums of distinct powers of 2. Multiplying by $B$ gives the bounded representative $\gamma=B\alpha+\beta$ modulo $k$, positive whenever the monomial occurs. Consequently the scalar multiple is nonzero, and the supports coincide, in particular the $R_i$ appear one at a time in the prescribed order. In that order the coefficients satisfy
 $$\gamma_j=4^j\gamma_0\qquad (0\le j\le m-1)$$
@@ -124,7 +128,7 @@ The cycle (5) and the three refinements actually exist by (1),(3). In each case 
 
 ### 4.2. The planted exit
 
-For the separate marked edge set $a=12w$, $y=(p+x)/a$, $z=(p+y)/2$. Here $y\equiv1\pmod4$ and $3\nmid y$ by $p+x\equiv12\pmod{144}$. Also $\chi(a)=(-x/w)=(w/x)=-1$ by reciprocity. Since $3a\equiv-1\pmod x$, $x\mid3p+y$ but $x\nmid p+y$; hence $x\to y\to z\to x$ is a simple marked cycle at large $p$ with cost 3 and no cost-1 return for that edge. The final label $c=(p+z)/x$ is prime to 3. Its level $(1+3a)/x>k$ is outside the minimum. The plant is not used to obtain the minimum obstruction.
+For the separate marked edge set $a=12w$, $y=(p+x)/a$, $z=(p+y)/2$. Here $y\equiv1\pmod4$ and $3\nmid y$ by $p+x\equiv12\pmod{144}$. Also $\chi(a)=(-x/w)=(w/x)=-1$ by reciprocity. Since $3a\equiv-1\pmod x$, $x\mid3p+y$ but $x\nmid p+y$; hence $x\to y\to z\to x$ is a simple marked cycle at large $p$ with cost 3 and no cost-1 return for that edge. The final label $c=(p+z)/x$ is prime to 3. Its level $(1+3a)/x>k$ is outside the minimum. The plant is not used to obtain the minimum obstruction. A cost-1 marked return at another edge and higher product is not excluded.
 
 ## 5. All fixed slots
 
@@ -157,7 +161,7 @@ For $i<m$ the right side is bounded independently of $R_{m-1}$, the left side no
 
 Suppose $Y_l$ pays, so $a\le a'$, $a+a'=nl$, $4gaa'=pl+1$, all parameters positive integers. Put $f=(4ga^2+1)/l$, integral directly from this equation. Then
 $$4gan=p+f,\qquad (ns f-ba)l=ns+a(sf-d).$$
-Here $ng\ll l/a$ since $a'\ge nl/2$, and $nf\ll a$ by the definition of $f$. The coefficient on the left cannot vanish: otherwise $ns=a(d-sf)$ and $b=f(d-sf)$, against (8). Thus $l\ll a^2$, $ng\ll\sqrt l$.
+Here $ng\ll l/a$ since $a'\ge nl/2$, and $nf\ll a$ by the definition of $f$. The coefficient on the left cannot vanish: otherwise $ns=a(d-sf)$ and $b=f(d-sf)$, against (8). As $f\ge1$, $n\le nf\ll a$, so $ns\ll a$ too. Thus $l\ll a^2$, $ng\ll\sqrt l$.
 
 Over $P<p\le2P$ there are $P^{1/2+o(1)}$ candidate $(n,g)$. For each,
 $$sg(nl-2a)^2=\Delta l^2+d l-s,\qquad\Delta=sg n^2-b.$$
@@ -167,7 +171,7 @@ gives $P^{o(1)}$ values per pair. Factor directly for square $4\Delta sg$; other
 
 ## 7. A combined open-path exit and the surviving question
 
-[Concurrent WILD2 §§1,5](WILD2.md) treats selected $4$-divisible cycles without minimizing $N$ and proposes looking for the **equality** excluded by (8), together with a square-budget test. Here is a positive link in the larger graph. The small charges themselves have antecedents in [z106 BINOMIAL §§1–2](../z106/BINOMIAL.md); compare the direct minimizations in [z111 MIRROR §18](../z111/MIRROR.md), [z112 DRIFT §7](../z112/DRIFT.md). Do not count the following deduction from a supplied path as independent supply of the charge.
+[Concurrent WILD2 §§1,5](WILD2.md) treats selected $4$-divisible cycles without minimizing $N$ and proposes looking for the **equality** excluded by (8), together with a square-budget test. Here is a positive link in the larger graph. The small charges themselves have antecedents in [z106 BINOMIAL §§1–2](../z106/BINOMIAL.md); compare the direct minimizations in [z111 MIRROR §18](../z111/MIRROR.md), [z112 DRIFT §7](../z112/DRIFT.md). The character transfer for charges through 3 in §§2,7 is the same mechanism as [ORDER §6](ORDER.md) (`665ea4f18`) and [WILD2 §6](WILD2.md) (`f8413fbea`, including the no-return generalization), not independent exits. Do not count the following deduction from a supplied path as independent supply of the charge.
 
 Take any open path from $B$ to $k\equiv3\pmod4$ with label product $D$ and sum of proper prefixes $A$ (including 1), so $Dk=Ap+B$. Suppose
 $$B=A x+D/x,\qquad x\mid D,\qquad x\equiv3\pmod4,\qquad u/v=A/(D/x)\text{ reduced},\qquad \chi(AD)=-1.\tag{9}$$
@@ -197,7 +201,7 @@ The two labels $r,D/r$ give an open walk to $k$ satisfying (9) with $u/v=3/y$: $
 
 The director suggested combining [ORDER §6](ORDER.md) (provisional `665ea4f18`) with [WILD2 §6](WILD2.md) (provisional `f8413fbea`). Here is a joint descent; the same-label geometry and the payment are derived directly. The second opposite test turns out to be **too strong** at gap one.
 
-Take $a,b$ divisible by four, prime to $p$, and
+Keep $p\equiv1\pmod{24}$ prime. Take $a,b$ divisible by four, prime to $p$, and
 $$a\mid p+E,\quad b\mid p+W,\quad EK=aF+1,\quad WH=bG+1,$$
 where $E,K,W,H,F,G$ are positive, $E,K<a$, $W,H<b$. Thus $E,K$ are the least positive representatives of $-p,-1/p$ modulo $a$ and $F$ is exactly the WILD2 charge on the edge $p+E=aS$ if $E<p$. Similarly for $b$. Each of $E,K,W,H$ is $3\bmod4$. All four centers $F/E,F/K,G/W,G/H$ are reduced and strictly between zero and one.
 
@@ -224,4 +228,4 @@ At $\epsilon=-1$ we have $e\ne d$ since $L+1\equiv2\pmod4$. Interchange the labe
 $$P g^2-Q d^2-2t P Q g d=-1.$$
 If $Q>1$, put $g'=g-2t Qd=(Qd^2-1)/(Pg)>0$. Then $d'=d-2t P g'=(P g'^2+1)/(Q d)>0$. Both are integers, strictly smaller, solving the same equation. Again impossible.
 
-Thus $Q=1$ in either case, proving the equalities. Then $a,b\mid p^2-1$. A negative divisor of $p^2-1$ requires a prime $l\equiv3\pmod4$ dividing $p+1$: primes of $p-1$ are positive, as is 2. For the direct boundary payment write $p+1=l z$, $l=4C-1$. Then $p=4Cz-z-1$, giving denominators $Cz,pCz,pC$. ∎
+Thus $Q=1$ in either case, proving the equalities. Then $a,b\mid p^2-1$. A negative divisor of $p^2-1$ requires a prime $l\equiv3\pmod4$ dividing $p+1$: primes of $p-1$ are positive, as is 2. For the direct boundary payment write $p+1=l z$, $l=4C-1$. Then $p=4Cz-z-1$, giving denominators $Cz,pCz,pC$. This is precisely the **classical** identity for $p\equiv-1\pmod{4C-1}$. Outside those classically solved primes both labels in (10) are positive in character: the simultaneous criterion supplies no new exit. ∎
