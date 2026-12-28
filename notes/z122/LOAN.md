@@ -2,11 +2,11 @@
 
 ## §0
 
-Result: Every pair of cheaper complementary even returns supplies an **actual** backwards loan from a minimum odd path; all such loans must reverse every occurrence outside the cheaper-even graph. At `r=2m−1` even arbitrary fragmented loans have this common obstruction. Two disjoint one-letter loans do pay on an infinite family of degree-three paths. At fixed p even the entire bounded-winding supply is subpower in *projected word pairs*, conditionally.
+Result: Cheaper complementary even returns supply actual backwards loans, obstructed at a minimum odd path by the parity-trivial cheaper-even graph. **R2:** opposite-tape §7 exceptional loans on two *different* retimings of one odd return force a strictly cheaper odd return unless already at one (§§8–10). At fixed p even the entire bounded-winding supply is subpower in *projected word pairs*, conditionally.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MINWIND.md) §§5–6, [WINDSEMI](../z116/WINDSEMI.md) §§5,18, [SPLICE](../z120/SPLICE.md) §§1,12, [SWITCH](../z121/SWITCH.md) §§1–2 and Dirichlet (§4); §5 count CONDITIONAL on rational truncated Vojta and Hu's unrefereed deduction of Thm 2.2 as in [HU](../z108/HU.md) §§1,4, also using the elementary divisor bound.
 
-Scope: Undeleted graph. No forcing of the last overlap at every p. In §4 the path is **not** of minimum odd winding; the primes already have ★. The count is not for interleavings. No ES or eventual ES claim.
+Scope: Undeleted graph. R2 uses the explicit `K=1` shape and ratio of §7, not arbitrary 3+5 loans or a theorem supplying these loans. In §4 the path is **not** of minimum odd winding; the primes already have ★. The count is not for interleavings. No ES or eventual ES claim.
 
 Review: none
 
@@ -19,7 +19,7 @@ STATUS delta: none proposed separately
 | F1 odd squares | The odd input uses the nontrivial character by EISEN (5); impossible at squares. The upper bound has no lower implication. |
 | F2 numerator 8 | Width two on each projection gives 4. No guarantee of an even ET multiplier (in §4 it is 1); 131 outside the prime class, no transfer at 241. |
 | F3 4545 | Prime degree in the directed graph and private-cusp argument. Winding 3 in isolation does not imply II there. |
-| F4 restricted | No ★ or `II₁` requirement on the shorter path; §4 is deliberately special, not a way to cover the zeros such as 409 (★) or 3361 (`II₁`). |
+| F4 restricted | No ★ or `II₁` requirement on the shorter path; §4 is deliberately special, not a way to cover the zeros such as 409 (★) or 3361 (`II₁`). R2's `v=1` is on a **signed** target, not a ★ solution. |
 
 ## 1. The cheaper-even graph
 
@@ -138,6 +138,129 @@ with nonzero rational coefficients of height polynomial in p. Choose an inclusio
 
 For reduced words X,Y the identity is `M X (N′)⁻¹ Y⁻¹=I` in the lifts with diagonal entries 1 mod 4 (each relative chart is of the form `V⁻¹ diag(p,1) U` for the two tile matrices U,V). The line for a shear is its fixed cusp. Within either block the transported lines are distinct: two distinct run positions with the same letter would require the intervening subword to stabilize that cusp, impossible by freeness and the cyclic stabilizer in `Γ(2)/±`; different letters have different colors. Across the blocks they have different **types**. Undo the starting g chart and work on the original surface. In the X block each line is an endpoint of a private f slit (F-type). In the inverse Y block one reads backwards from the terminal g tile, since `M X (N′)⁻¹=Y`. The corresponding line is an endpoint of a private g slit (G-type). Free reduction in a tile tree only deletes traversals, so all these slits are still private. This proves distinctness and the claim by the lemma. The argument does not count signed paths with freely inserted backtracks.
 
-## 6. Gap
+## 6. Gap at the first pin (`0cc1444e7`)
 
 The cheap-even supports above are *all* of them, not an adversarial supply. Even if `r=3,m=2` were granted, the one indispensable task here is to cross the parity obstruction in §1 or change type. The §4 example does not produce the two complementary pairs at a prescribed prime. For a different attack on the intersection case, look at the **unmarked edge corridor** in §1. At `r=3` every interval (2) contains it on its own retiming. Check whether two such intervals, one confined to each tape on different retimings, force a Type I exit at the crossing of their projected slits: their grid cuts must be incomparable whenever they could otherwise be used in succession, so the inverted rectangle of §2 is physical. A single shared projected label, without these two complementary completions on both sides, need not give a switch. I cannot show that such opposite loans exist or that the remaining crossing forces the opposite core.
+
+## 7. Round two — two retimings really suffice at degree three
+
+Use normalized tapes throughout, keeping the labels f and g. Here is the precise class of loans. Use (3) with
+
+    j=−1,   u,v,w,S,n,h,Z>0,     E=4uS−p,   W=4wZ−p,
+    R=4nS−1,   q=4hZ−1,    d=pn−Ru>0,
+    W>2d,               Y=(R+2S)/(W+2d)>2v/3.                      (5)
+
+Allow also reflection with traversal reversed (reverse both lists), and tape exchange. We call these **exceptional loans**, by shape only. In this orientation the reversed g step `A⁻¹` must be taken at an f prefix `A^u B^i`, `0≤i≤v`. In the opposite orientation its position is counted from the other end. This is the `K=1` exception of [ORDER](ORDER.md) §2 (pin `665ea4f18`), with [THREE](THREE.md) §3's middle-street positions (pin `aa274a9fc`). No need for the stronger `Y>v` or an upper bound on the other approach. We use only the displayed hypotheses and the paired matrix equation; the required consequences are verified below.
+
+A return P **admits** the loan if on some actual retiming P traverses the **very same open dual edge**, forward, that the target uses backwards. We test two loans on opposite tapes. Their retimings, positions, exponents and orientations may be different, and neither of the direct switches in §3 is required to succeed.
+
+**Theorem.** If the two tape words of P admit opposite exceptional loans on any two retimings, then, allowing the indicated loans to change position, they can be used on **one and the same retiming**. For P of odd degree `r₀>1` this constructs a strictly cheaper odd directed O-return; at degree three it gives degree one, hence Type II. Thus no minimum odd return of degree `r>1` admits such a pair.
+
+The proof is not that any two separately available segments can be used in sequence. We locate the crossed slits in the **universal cover** and use determinant growth in two different directions depending on which endpoints interlace. The two types must not be interchanged: on the real boundary of the normalized charts the relative map has **negative** determinant.
+
+### 7.1. Signed coordinates at the loan
+
+From (4),
+
+    E=W+4d,   u=nE+d,    w=hW−d,   q−R=4vd,
+    vW=R+S+Z,    vE=q+S+Z.                                         (6)
+
+For instance `pn−Ru=u−nE`, and `vW=4Z(vw)−vp` gives the displayed expression; the other follows by reversal. Write subscript 0 for parameters in the orientation with positive d. For a reversed list interchange `u,w; S,Z; n,h; E,W; R,q`, send `d→−d`, and use i measured from the **current** start, hence `i→v−i` in reversing. Equations (6) still hold. Put
+
+    k=R+4id,     m₀=(v−i)W−Z=S−iE+k,
+    N=[[2d,−k],[−W,−2m₀]],    A₀=W+2d,    B₀=k−2m₀.                  (7)
+
+Here `m₀` is a local coordinate, unrelated to minimum cost. The relative matrix **at the tail of the forward loan edge** is N: after the inverse A on the target it is `(A^S B^n A⁻¹)⁻¹ H A^u B^i`. For an f loan use (7) with the tapes exchanged. All these targets have winding one by §3; the loan does not start at O by the top-left entry of N. Thus they qualify as targets for §1. The lifts of 0,1 at the ends of the g-A exit have f coordinates
+
+    x₀=k/(2d),          x₁=B₀/A₀.
+
+Below we need that `k>2|d|`. Indeed with the positive-d data, `3(R+2S)>2(R+S+Z+2vd)` gives `R+4S>2Z+4vd`, hence `R>2vd` since `4S≤R+1`; k ranges between the original R and q. Also `Y<2v` by (6). In the orientation of (5), `x₁=2i−Y`; after reversal, `x₁=Y−2(v−i)` with the **original** Y. In that last case `x₁>−1`: the open loan slit must meet the standard f quadrangle, while `x₀<−1`, so the other endpoint must be strictly to the right of −1. Equivalently before reflection it is `2i−1<Y` at the original position, also immediate from `x₀>1` there.
+
+## 8. The conflict rectangle and its 0–0 crossing
+
+On the prefix grid of P let the two forward loan occurrences be
+
+    f: (i,j)→(i+1,j),           g: (k,l)→(k,l+1)                     (8)
+
+(grid indices local here). If the end of one is ≤ the start of the other coordinatewise, take both on a single retiming by §2. Otherwise, reversing the whole picture with reflection if needed, `k≤i, j≤l`. The **entire** rectangle `[k,i+1]×[j,l+1]` is available by §2 applied to the two incomparable endpoints `(i+1,j),(k,l+1)`. Let X be the f word from k to i, and Z′ the normalized g word from j to l. These are positive, possibly empty. In particular the rectangle runs through `X A` and `Z′ A` on its two tapes.
+
+Let C be the normalized relative matrix at `(i,l)`, mapping the f chart to the g chart on the boundary. Give each loan its own data (7); call the matrices `N_g,N_f` with the loan tape always treated as the second one. Then
+
+    C_g=C=N_g X,           C_f=p C⁻¹=N_f Z′.                       (9)
+
+Indeed advancing the first tape multiplies on the right, and exchange acts by `M→pM⁻¹`. The last f and g slits **cross**: all four choices of sides occur in the four adjacent open cells. Their forward sides in the two charts are the half-disks on `(0,1)`. The real map C is decreasing on the projective circle in its oriented sense. Hence precisely one of the following holds, simultaneously on both sides of (9):
+
+* `C_g⁻¹(0), C_f⁻¹(0) ∈ (0,1)`;
+* `C_g⁻¹(1), C_f⁻¹(1) ∈ (0,1)`.
+
+In fact if g's 0 lies inside the f exit, going right across that point *leaves* the g exit, so f's 0 is inside the g exit as well. If g's 1 lies inside, going right enters the g exit instead.
+
+**Exclusion of 0–0.** Treat either side of (9), writing `C_i=N U` and omitting the loan index on the parameters. The point `x₀=U(z)` for some `0<z<1`. Positive words send this interval into `(0,1)` or `(-∞,−1)` according to their first letter, by the two shear formulas. Since `|x₀|>1`, we have `d<0` and U starts with `B^a`, where `a>v−i`: the image is in `(−2a,−2a+1)`, and `x₀=−2(v−i)−R₀/(2|d|)` (R₀ in the original positive-d order). In the top row of `N U`, the absolute first entry is at most `2|d|`. Indeed the row annihilates `(z,1)` and its first entry in magnitude times the absolute denominator of `U(z)` before reduction equals `2|d|`, by determinant one. This denominator is at least one: reading from the right, B leaves it unchanged and `A^a` multiplies its magnitude by `|2a x+1|≥1` on both intervals just given.
+
+On the other hand, after the initial `B^a` the bottom row is
+
+    (−W, 2(S₀+(a−(v−i))W)),
+
+since in this order `m₀=(v−i)W−S₀` with `S₀` the original S. Its second entry exceeds `2W`. Subsequent alternating runs starting with A cannot decrease its absolute value, by dominance of the newly updated entry. But the absolute second diagonal on either side of (9) is the absolute first on the other. The two inequalities in both directions contradict `W>2|d|` on each side.
+
+## 9. The 1–1 crossing forces *both* terminal placements
+
+Again write `C_i=N U`. This time `x₁=U(z)`, `0<z<1`. Remove an initial `B^a` from U by advancing the loan's other tape by a positions. Indeed if `a>0`, then `x₁∈(−2a,−2a+1)` so only the positive-d orientation is possible by §7.1. We get `2(i+a)−Y∈(0,1)`, whence `i+a≤v` by `Y<2v`. The loan can still be taken at this new position: move the inverse A across those B's in the target, using the available rectangle to move on the two sides of the slit. The prefix and suffix still read the same words on their respective tapes. Equivalently the formula (9) just replaces N by `N B^a`. Do this independently on both sides. The remaining U's are empty or start A. Thus with the new i,
+
+    0<B₀<A₀,      L=k−2d>0,       L>k/2,       k>L/2.               (10)
+
+For `L>k/2` in the positive-d case use `i≥1`, `k=R+4id`; the last bound follows from `k>2|d|`.
+
+**Initial ratios.** There are only the following options:
+
+    ordinary:   B₀ ≤ 2L/3;
+    terminal:   v=i=1,   m₀=−Z,    B₀<3L/2,   B₀≤5k/3,
+                k+2L ≥ 2B₀−1.                                       (11)
+
+To check this, use the original positive-d data R,S,Y for the next comparisons. If in the positive-d orientation `i≥2`, then `B₀=2i A₀−(R+2S)<(R+2S)/(2i−1)` since `Y>2i−1`. This is at most `5L/9` since `R≥3S` and `L≥R`. For the reflected orientation with `t=v−i≥1`, we have `Y<2t+1`, giving `B₀=R+2S−2t A₀<(R+2S)/(2t+1)≤5L/9`. With `t=0`, `Y<1` forces `v=1`.
+
+It remains to check positive d with `i=1<v`. Here `Y<2` forces `v=2`. Then `B₀=Z+4d−S`, `L=R+2d`, so `3B₀−2L<Z+S−R` by `R+4S>2Z+8d`. For `n≥2`, `R>6S` implies `Z+S<R` by the same inequality. For `n=1`, `Z≤hZ=S+2d` gives `Z<2S` by substitution, hence `Z+S≤R` again.
+
+In either terminal order use the **current signed parameters**. We have `k=q=4hZ−1`, `B₀=k+2Z`, `L=(q+R)/2`, `A₀=L+S+Z`. Since `S+Z≤(L+1)/2`, strict `B₀<A₀` gives `B₀<3L/2`; `k≥3Z` gives `B₀≤5k/3`. Also `nS≥Z`: for negative d use `nS=hZ−d`; for positive d use `A₀−B₀=S−Z−2d>0`. Thus `k+2L−2B₀=R−4Z≥−1`.
+
+**Transport to the crossing.** For either matrix `C_i=N U` put
+
+    K=|(C_i)₁₂|,   L′=|(C_i)₁₁+(C_i)₁₂|,    B′=|(C_i)₁₂−(C_i)₂₂|.
+
+By (9) the two K's agree, and the two values `L′,B′` are exchanged. We have
+
+    B′≤B₀,    L′≥L,     L′≥L+2k unless U=(AB)^s, s≥0.              (12)
+
+For the first inequality start the row `(A₀,−B₀)` (difference of the rows of N). At any prefix its root is the image of z by the remaining word. Thus just before a B run the absolute first entry is strictly smaller than the second (root `<−1`), and just after, the new absolute second entry is strictly smaller than that first (root in `(0,1)`). An A run leaves the second entry alone. Hence the inequality is strict if any B occurs.
+
+For the other inequalities start the row `(2d,−k)=(k−L,−k)`. A block `A^a B^b` takes it, up to sign, to `(t,−k′)`, where
+
+    t=L+(2a−1)k,      k′=2bt−k,      L_new=k′−t=(2b−1)t−k.
+
+Hence k increases, L never decreases and a nonunit a or b increases L by at least `2k`. A final unpaired `A^a` gives absolute row sum `L+2ak`. This proves (12).
+
+It follows that **neither side is ordinary**: otherwise one ratio `L′/B′` is at least `3/2` and the other strictly greater than `2/3`, whereas their product is one. On both terminal sides we must have `U=(AB)^s`: otherwise `L+2k>(2/3+6/5)B₀` by (11), again impossible. In fact if one exponent s is positive, so is the other. With `s>0`, `K≥k+2L≥2B₀−1` and `B′≤B₀−1`. But an empty opposite word would give `K=k_other<2L_other=2B′`.
+
+If both are empty, the adjusted loans share a tail, and each target after reversing its one step can start on the other tape with A (the remaining power `A^w` since `i=v`). Thus move the f reversal past the first such g step using the last square of the rectangle. On P one can now take the g loan and then the f loan. This last interchange may take the reversed edge out of the original middle street into the first letter of the last A-run; the two signed tape words are unchanged. So a conflict could persist only with `s≥1` on **both** sides.
+
+## 10. The last rectangle is not physical
+
+The **other end** of the rectangle matters. On the adjusted rectangle the words from its lower-left corner to the last two slits are `X=(AB)^a, Z′=(AB)^b`, `a,b≥1`. In particular directly before the adjusted g loan at the upper-left corner, with its f tile held fixed, the last g step was **B**. This follows by going straight up the left edge of the rectangle; it is not an assumption about the supplied interleaving. Such an entrance requires the open f tile, transformed by `N_g`, to meet the g side `[1,∞]` (the B entrance).
+
+But at that corner the terminal case of §9 gives
+
+    N_g=[[2d,−k],[−W,2Z]].
+
+Its real images of `0,∞,−1,1` are respectively
+
+    −k/(2Z),    −2d/W,    (−2d−k)/(W+2Z),    L/(W−2Z).
+
+All four are strictly below 1. Indeed `W>2|d|`, `k>2|d|`, and `W−2Z=L+(A₀−B₀)>L>0`. Thus the entire open ideal quadrangle lies strictly to the left of the vertical at 1, by convexity. This contradicts the required crossing. In particular the alternating algebraic rectangle is not a license to use a signed edge without checking the actual tile.
+
+**Actual descent.** On the common retiming write `P=P₀ e₁ P₁ e₂ P₂`, with targets `T_i=U_i e_i⁻¹ V_i` in that order. Then
+
+    P₀ V₁,      U₁ P₁ V₂,      U₂ P₂
+
+are three nonempty directed O-returns (both arms of each target contain letters), of total winding `r₀+2` by the period homomorphism, or simply cancellation of the edge cochains. If `r₀>1` is odd, at least one is odd. If just one, the other two cost at least two each, and if all three are odd their minimum is at most `(r₀+2)/3`. Either way a smaller odd return is explicitly obtained, proving §7.
+
+**Outstanding bridge.** This removes the ordering issue for the indicated class of *opposing* single-edge loans, at the true odd minimum, not only for a Fricke-symmetric path. It does not supply the loans. By §2 one route would be to force opposite one-letter gaps in the prefix and suffix data from complementary cheaper returns, verifying (5) at each gap. Even existence of the two signed tape pairs away from that path would not locate their reverse edges on it. In particular I cannot start this argument in the absence of cheaper even returns, nor handle arbitrary multi-run gaps or force a Type I exit from the common cut. No proof of ES.
