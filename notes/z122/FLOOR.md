@@ -6,16 +6,18 @@ Result: At every sufficiently large hard prime, one can force a strict signed dr
 Label: PROVED rel. [z121 REM](../z121/REM.md) §4 for activation, [z121 PIVOT](../z121/PIVOT.md) §§1,4 for decoding and the elementary terminal count (recalled here), the divisor bound; §2 also PNT, standard second derivative and Erdős–Turán bounds and Dirichlet GRH (Lean verification reported, unrefereed; [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; deduction here not formalized).
 Scope: One prescribed-prime break through the dyadic obstruction and a lossy reduction to small floors, not an iteration to 1. The reverse bound is for **starting ratios**, not all paths, and permits arbitrary changes preserving that ratio. Many fresh jumps, unrestricted lifts, Type I escapes, and a single well-chosen start remain open. No proof of ES or eventual ES.
 Label for §4 numerical path: CERTIFIED (author substitution and independent Opus replay); EVIDENCE only for the prospects of iteration.
-Review: cross-model [Opus](../../data/z122/xreview/REVIEW_FLOOR_OPUS.md) at `9aa7159d9`, ACCEPT-WITH-FIXES on `00dd46bb3` (§§1–4, scope and independent replays there; F1–5 applied).
-Triage: BARRIER-SCOPED (§3, merge with the existing PIVOT/REM reset incidence line); §1 valuation count DATA/NULL, §§2,4 scoped constructions only.
+R2 result: At every sufficiently large `p≡1 (8)` a common additive inventory connects `exp(Ω(log p/(log log p)²))` signed shifts and `exp(Ω(log p/log log p))` signed entrances in §5's graph. This is reachability, not a payment theorem. A proper `m|Q` satisfying (15) exists iff (16) holds, giving Type II at shift `d+4j`. The test is independent of R and not forced in §6; it characterizes all such payments only above §7's size cutoff.
+R2 label and scope: PROVED (§§5–7, elementary except REM §4 activation, §6 also the §3 terminal bound, PNT and Dirichlet GRH as above). The §7 example is CERTIFIED (author script and independent Opus-C replay, [report §2](../../data/z122/xreview/REVIEW_FLOOR_OPUSC.md)): the unique paying `m≡3 (4)` divisor of Q, at shift `83≠D`. No inference for asymptotic instances; no proof or disproof of ordinary ES.
+Review: cross-model [Opus](../../data/z122/xreview/REVIEW_FLOOR_OPUS.md) at `9aa7159d9`, ACCEPT-WITH-FIXES on `00dd46bb3` (§§1–4, scope and independent replays there; F1–5 applied at `d42f98a3b`). [Opus-C](../../data/z122/xreview/REVIEW_FLOOR_OPUSC.md) at `e18074e72`, ACCEPT-WITH-FIXES on `277cdaaf2` (R2 lines of §0, §§5–7 and `scripts/z122_floor.py` only; hand checks including CRT, Fourier and thinning, independent example and toy replays; §§1–4 and their fixes, REM activation, PIVOT count and GRH input taken as stated; F1–6 applied).
+Triage: BARRIER-SCOPED (§3, merge with the existing PIVOT/REM reset incidence line); §1 valuation count DATA/NULL, §§2,4 scoped constructions only. R2: NULL/DATA (§§5–7, scoped construction, WAVES only).
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The two signs in §2 require a nonprincipal quadratic character and negative primes; unavailable for the Jacobi character of an odd square.|
-|F2 numerator 8|The Type II decoder needs no even multiplier. In particular neither the supply of near misses nor the bound on starting ratios implies `8/131`, `8/241`, or a C-even hit.|
-|F3 composite zeros|The sign supply is at primes. No inference from activation or the drops to positivity at 4545.|
-|F4 restricted zeros|Both levels are free at the terminal; no (★) or single-line assertion at 409, 2521, 3361 or elsewhere.|
+|F1 odd squares|The two signs in §2 and the signed M,B of §§5–6 require negative characters; unavailable for the Jacobi character of an odd square.|
+|F2 numerator 8|The Type II decoder needs no even multiplier; C in §7's example is odd. Neither the supply of near misses nor the reverse bound implies `8/131`, `8/241`, or a C-even hit.|
+|F3 composite zeros|The sign and joint Fourier supplies are at primes. No inference from activation, projection or the drops to positivity at 4545.|
+|F4 restricted zeros|Both levels are free at the terminal; (15) uses composite diagonals too and is only one possible exit. No (★) or single-line assertion at 409, 2521, 3361 or elsewhere.|
 
 **Screening.** One prime throughout, no inference of an endpoint hit from a sign or a positive measure. We force two *open* rounding windows and all divisibility for a change of actual diagonal, not an average over p. §3 uses the scale gap in the opposite direction: most such choices cannot be recovered from any terminal by the indicated operations. The exact endpoint still needs a divisor (REM (1) at `R=1`); neither a finite menu nor a near-square identity is used.
 
@@ -214,3 +216,103 @@ It is the **difference**, not the planted cofactor `(p+4Z)/k`, which must supply
 **What lifts actually buy.** For any signed diagonal k and any desired signed `j≡3 (4)` with `40kj<√p`, even the incidence `j|d''` costs nothing if we allow an increase of defect. Use `s''=1, a=(k+1)/4` and replace `w''` by `w''+ik` with `j≤i<2j` chosen so `j|d''+4i`. This changes `u''` by i; use `v''=1`. The site is still active since its defect is between `4j` and `10kj`, and at j one can now drop to *any* of (10) with k replaced by j. In particular **both planted traps of REM §§7–7.1 can be exited** by resetting at their own small diagonal k=q in this way, then moving to `j=L` (their auxiliary prime with `p≡−1 mod L`). Both are negative by the planting and reciprocity. At j take `a=1`, giving `w''=1` in the new coordinates and defect 1. This deliberately uses the known separate (★) payment, exceeds the trap's defect budget and changes the divisor rule. It is not a new way to force such a j.
 
 **Bridge for another attack.** A way to avoid that circular choice would be a contracting score for **unlifted** divisors `j≡3 mod 4` of `d''` with `χ(j)=−1`, or after a lift of controlled relative cost. For each j try the minimum over the whole menu (10) at j and subsequent floors, not just `j<r''/4` (which cannot persist through the least signed modulus). To retain information, one could instead enforce `j|d''+4i s''` at a prescribed **small** number i and select the payment side from *large* factors of that difference. The old congruences do not control these differences, and I have no indefinitely iterable contraction or ES conclusion.
+
+## 5. R2: keep the entire cofactor and use the high orientation
+
+The step `k|p+4Z` in §4 lost control of the *next* factorization. Here one can keep the **same Z exactly** down a divisor chain and expose a second large integer with a different factorization. Allowing detours at other Z gives return routes by signed **product-divisor** steps alone. There is also a way to pay after a change of shift, but I cannot force that last factor. Compare [FREEDOM](FREEDOM.md) §§1–3 (`f658207fc`, rebound and tangent) and [DUAL](DUAL.md) §§10–13 (`b57e75aba`, whole products and two-arm entries). The short bridge is FREEDOM §2's construction. Test (15) generalizes the coefficient in DUAL §11; sufficiency is the standard Elsholtz–Tao Type II parametrization ([Z57_BFII §1](../../Z57_BFII.md)). We prove the identities and bridge below. In particular the `Jp+r` arm below plays a similar role to DUAL's `4p+D`, but the second arm has the same J with the offset **equal to the entrance diagonal**, not the second D in DUAL (9).
+
+Use §1; `X_n=(p+n)/4` for `n≡3 mod 4`. A signed integer is positive, 3 mod 4, with `χ=−1`. A step to **any** active site at signed m is allowed when m divides the current `qQ`, including a new choice at q itself. We need `16r²<p`, not least v at every intermediate site. All connectivity claims concern this choice of graph: its moves have no general monotonicity and do not imply payment. A landing at 1 would decode as in §1. In §§5–7 M and B are signed, `4M | B+1`, and
+
+    D=M R,     R≡1 (4),   χ(R)=1,      16D²<p,
+    P=X_D/B  integral,    M² | p+4P.                                (11)
+
+### 5.1. The rectangle
+
+Take **any signed divisor d of M**. Define
+
+    J=(B+1)/d,    r=D/d,   q=(p+4P)/d,   Q=pJ+B.
+    Then    qB=pJ+r,    4JP=q+r.                                     (12)
+
+Take **any** `s|gcd(P,X_d)`; no restriction to a particular factorization of `X_d` within this intersection. There is an active pair of sites (letters in the order of §1):
+
+|diagonal|s|t|u|v|w|opposite diagonal|defect|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|B|d|J/4|(q+1)/4|1|(B+r)/4|q|r|
+|q|s|(q+1)/(4s)|`X_d/s`|`sJ`|`P/s`|Q|r|
+
+Indeed `q≡3 mod 4`, `M|q`, `d(q+1)/4=P+X_d`, `(s,d)=1`. At B, `B(q+1)/4−pJ/4=(r+B)/4`; at q, `qu−pt=P/s`, and (12) proves the remaining entries. Both q and Q are signed: `χ(P)=χ(D)χ(B)=1`, `χ(q)=χ(P)χ(d)` and `χ(Q)=χ(B)`. The lower row has exactly
+
+    z=P,       W=sB,       wW=X_D,      H=(q+1)(B+1)/D.               (13)
+
+If `D²<P` and `R>1`, **every** lower row is at its fixed-`(q,z)` floor. Indeed
+
+    w/gcd(w,t) = P/gcd(P,(q+1)/4) = P/gcd(P,X_d) ≥ 4P/(D−d)
+
+using `(P,d)=1` and `P|X_D`. Thus `r<4w/gcd(w,t)` as required by REM (3). In §6 we have `w≫√p` throughout these lower rows. By contrast in the opposite orientation `W=sB` can be very small; the proof does not freeze the other orientation.
+
+**Actual moves.** B exposes `pJ+r` and reaches q in one step. At q the product is `qQ`, exposing **every signed divisor of Q**, while q itself has retained all of M. Every signed divisor of either exposed product can be used at any activated packet there. In particular, if `d|d'|M`, `d'>d` also signed, then `q_{d'}|q_d`, so stepping to the lower row at d' is a **strict** drop in r and in H. By (2) it is outside all three rows, with no change of z. For incomparable divisors the two lower rows still satisfy the fresh incidence (1) with the same z, but the divisor assertion need not hold. For `48MB≤√p`, from any lower row go to M and from there to any such B satisfying (11), including that of a different column or R. Here is the full short bridge from M: at M take `s=(M+1)/4`, `t=v=1`, `u=⌈p/M⌉+i` with `B≤i<2B`, `4u≡1 mod B`. Then `MB<w=Mu−p<2MB`, `0<r<8MB` and B divides `4u−1`. This gives the claimed step at B. The very same bridge gives entry from any signed k with `48k B≤√p`.
+
+This is different from pooling formal sign lists. For instance, as R varies with B,d fixed, Q stays **exactly fixed** and the q's vary: every such packet can go to the common signed Q and return to the desired one via a packet at Q whose opposite diagonal is that particular q (exchange the two pairs in the lower row). The floor at q is not a sink. The return through M uses different moves and may go up in defect.
+
+### 5.2. The remaining prime
+
+Every B supplies an actual divisor `B|X_D` with `B≡−1 mod M`. A last drop by *the same* formula, replacing d by D, would require `D|B+1`, hence `R|B+1`. At prime `R>B+1` this cannot work. More generally, suppose that `M|B+1`, `B|X_D` and allow all splits of this inventory. To pay at D on Type II one needs a ratio of divisors of `X_D` equal to `−1 mod D` (cancel the common gcd, then use PIVOT §1). If `(R,M)=1`, the factors of `X_D` realizing the M-condition must solve the **R-condition at the same time**. The next construction supplies many choices, no control at this remaining prime. Section 7 instead releases Q to look at different shifts.
+
+## 6. Programming many columns and full small-modulus coverage at one p
+
+**Theorem (PROVED rel. Dirichlet GRH as in §0, the divisor bound, REM §4 activation, PNT for the examples and the PIVOT §4 terminal count recalled in §3 for the optional clause).** Put `L=log p, l=log L`. At each sufficiently large prime `p≡1 (8)` prescribe
+
+* any signed `M≤exp(L/(10⁵ l))`;
+* any `S≤p^.005`, `(M,S)=1`.
+
+One can choose `≥exp(c L/l)` different signed B's in `[p^.02,p^.032]`, all `B≡4M−1 mod 4M²`, and a **common list** of `≫p^.42` primes `p^.47<R<2p^.47`, `χ(R)=1`, with (11) for **every pair** B,R. All of §5 applies, with `P≫p^.968`, `D²<P`, and `S|P` throughout. Thus all `s|gcd(S,X_d)` are simultaneously retained; every lower row even without the S restriction has `w≫√p`, by the thinning below. At each R, every unit class modulo M, with either χ-sign, has `≥exp(c L/l)` actual divisors of `X_D` representing it. Here c is a sufficiently small absolute constant.
+
+For example one may take M the product of an odd number `≍L/l²` of negative primes `3 mod 8` in `[L¹⁰,2L¹⁰]`, with small enough implied constant. This gives `exp(Ω(L/l²))` different signed d in the rectangle, and one may take S divisible by **all** integers through `c' L` for small absolute c' by the prime number theorem. The common R is not programmed to pay. One may require that **no Type II additive shift is divisible by R**, and at every pair, no terminal diagonal divides `qQ` in a split `m=A C, A|q, C|Q` with `A≥p^.45`. This includes the whole q, but not all its divisors, the separate Q arm or Type I.
+
+**Construction.** We use the same prime projection as §2.1: on a dyad of scale Y in a reduced class mod A, `p∤A`, prescribing either sign, the von Mangoldt main term is `Y/(2φ(A))`, error `O(√Y log²(p A Y))` including prime powers. Use two disjoint products T,V each of `n=⌊L/(1000l)⌋` distinct primes in `[L¹⁰,2L¹⁰]`, none dividing MS. Each product is at most `p^.011`.
+
+Choose T arbitrarily. Among its divisors e take the largest group with common residue modulo `4M²` and common χ-sign. Its size is at least `2^n/(8M²)≥exp(c L/l)`. Take a prime `b₀∈[p^.02,2p^.02]` in the reduced class making `B=b₀ e≡4M−1 mod 4M²`, with the sign making B negative. We may omit all primes dividing any `X_d` at `d|M, d≡3 (4)` since they cost `p^o(1)` candidates. This gives the columns.
+
+To choose V, take n independent uniform draws from the remaining eligible primes, for now allowing repeats. In the group of pairs `(unit mod M, sign)` every nonprincipal character on these primes has average `o(1)` uniformly by the same GRH estimate for individual characters (partial summation; the primes dividing MST cost `O(L)`). Thus the Fourier argument itself uses Dirichlet GRH at conductors as large as `Mp` on primes of size `(log p)¹⁰`, not only the progression counts; no unconditional substitute is supplied. For the law ν of a random subproduct, retaining each draw independently with probability one half, the Fourier coefficient at a nonprincipal character ψ is the product of `(1+ψ(π))/2` over the drawn primes π. Its expected absolute value is at most `.55^(n/2)` by the second moment and independence. Since `2M·.55^(n/2)=o(1)` and the chance of any repeated prime is `o(1)` by the dyadic PNT, we can have both distinct primes and sum of absolute nonprincipal coefficients `<1/2`. Fourier inversion then gives at least `2^n/(4φ(M))` subproducts in each class with each sign.
+
+Put `K=b₀ S T V≤p^.048` for large p. Impose
+
+    M R≡−p mod 4K,        R≡−4p mod M,       χ(R)=1.                 (14)
+
+These are compatible reduced classes as `(K,M)=1`. In the stated R band we obtain `≥p^(.422−o(1))` primes by the projection estimate. We have `K|X_D`, hence `S V|P`. For `a=(B+1)/(4M)≡1 mod M` we have `B q_M=4ap+R`, giving `M|q_M` and thus (11). To ensure high w for **all** splits, if `s≥p^.45` divides `X_d` and P, then `s|M R−d`. If `(s,M)>1` this is impossible: a common prime would divide d and, since `s|X_d`, also p, whereas `M<p`. For each of the `p^o(1)` pairs d and `s|X_d` this deletes at most `1+2p^.47 M/s≤p^(.02+o(1))` choices of R. Thus `w=P/s≫p^.518` on all retained pairs. This proves the simultaneous construction.
+
+For the optional last restriction, §3 counts at most `p^(.4+o(1))` Type II terminals. Their additive shifts are `O(p)` and thus each removes boundedly many primes R. For each terminal diagonal m there are `p^o(1)` splits into `A C` and `p^o(1)` pairs d,B. If `A|q` then `A|pJ+(M/d)R`. At `A≥p^.45` this costs at most `1+2p^.47 M/A≤p^(.02+o(1))` integers R, even forgetting (14). Thus the deletions cost at most `p^(.42+o(1))`, less than the supply. The fixed `.002` exponent margin uses both `K≤p^.048` and the `p^(.4+o(1))` Type II count. A `3/5` terminal exponent would lose the optional clause, not the main construction. This is a fixed-p comparison, not a prime-density extrapolation.
+
+## 7. A crossover that pays, and the missing selection
+
+A whole Q of §6 never pays as a terminal diagonal. In the algebraic setup of §5 a **proper** divisor can pay; this is not asserted for the asymptotic selection of §6. Here is an exact characterization in a range that includes huge composite diagonals. It is the large-divisor argument of REM §5 / DUAL §11 with different coefficients; we include the proof since the offset here is `3 mod 4`.
+
+**Test.** For `m≡3 mod 4, m|Q`, `m>B J(B+J)`, payment at m as a terminal diagonal is equivalent to
+
+    4JB | m+1.                                                       (15)
+
+This is sufficient even below the cutoff. Indeed put `C=(m+1)/(4JB), h=Q/m`. Then `s=B C, t=J, u=h, v=J C, w=B` is terminal, hence signed and accessible. For necessity use (1) at `R=1` with `zz*=((m+1)/4)²`. Since `m|pJ+B` one gets `4Jz=B+i m`, `4Bz*=J+j m` (multiply the first congruence by `4z*`). Both indices are positive: `i=0` is impossible by parity and `j=0` by `(B,J)=1, B>1`. Then
+
+    (ij−BJ)m=2BJ−Ji−Bj.
+
+AM–GM gives `ij≤BJ`, hence `i,j≤BJ`, and the size bound forces `ij=BJ`, `i=B,j=J`. Integrality gives (15). For `m=Q` this requires `B|X_d`, impossible in §6 by the omission at b₀; the size test there follows from `J≤B+1, B≤p^.032, Q≥p`.
+
+**Changing the shift.** The existence of a proper divisor satisfying (15), with no size restriction, is equivalent to finding an integer `j≥1` with
+
+    h=4Jj+1,      B h | X_d+j.                                      (16)
+
+Indeed `Q=4J X_d−1`, so `Q=h(4J B C−1)` gives `h≡1 mod 4J` and `X_d+j=B h C`; the converse follows by reversing the equalities. The new additive shift is `d+4j`, not D. The two conditions `B|X_d+j` and `h|X_d+j` alone need not pay the shared powers in (16).
+
+**Arithmetic example (CERTIFIED, not an asymptotic instance).** Take
+
+    p=100000000054921,     M=d=11,       B=43,      R=26261,
+    D=288871,              P=581395350836,         J=4,
+    q=9302325587115,       Q=400000000219727.
+
+Use the two rows of §5.1 at `s=1` in the lower row. The second row really needs the high regime: `w=P>√p`. The first product is `43q`, the second `qQ`. Neither marking the first factors nor staying at the whole Q is needed: the second product supplies
+
+    h=17²,   j=18,    m=Q/h=1384083045743,    C=2011748613.
+
+Here `(m,43q)=1`, `m>40√p`, `688|m+1` but `688∤Q+1`. The drop from 26261 to 1 pays by (15), with denominators `B h C,p J B C,p J h C` at shift **83**. Replay `ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z122_floor.py` for all identities, activation, signs and primality by the order of 11. The [independent Opus-C replay, §2](../../data/z122/xreview/REVIEW_FLOOR_OPUSC.md) additionally tested REM (1) at defect 1 on **every** divisor `3 mod 4` of `Q=17²·249607·5545049`; m above is the unique paying one. This excludes no easier payment outside those divisors. The example uses no terminal as a starting packet; the input was selected for a successful proper divisor.
+
+**Gap (Assessment).** The rectangle removes the need to choose a single signed d before the large factors are known. One can try (16) with every d,B, even after imposing the nonpayment clause in §6. But (14) only varies q, **not Q**, so selecting another R cannot make (16) true. To use the moving product one must actually change cuts: for example at `d=M`, `m|Bq=4ap+R`, a divisor `m≡−1 mod 16aR` pays by the same substitution with `J=4a,w=R`. Neither that class nor (16) is forced. The common small-modulus coverage says nothing about the particular R-residue of a chosen divisor of `X_D`. No induction or standard conjectural input here gets from these genuine signed descendants to even one payment at an arbitrary prime.
