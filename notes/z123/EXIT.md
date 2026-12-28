@@ -6,7 +6,9 @@ Result: The least total letter length of an odd directed O return is `2√p+O_η
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z115/MINWIND.md) §§1,5, [THREE](../z122/THREE.md) §8 for the midpoint interpretation; [SWITCH](../z121/SWITCH.md) §§1–2 for the last private-walk realization only. The arithmetic exits are elementary. §§6–8 also relative to [FLOW](../z120/FLOW.md) §§2–8, MINWIND §§8.1,8.3, the crossing inputs there and Selberg's congruence spectral gap (see §6); ineffective. §9 also relative to the divisor and rational-function Weil bounds and SWITCH §§1–2 (fixed-AP PNT for its last interpretation). No external priority check.
 
-Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–9. Full undeleted graph. At almost all these primes **all** odd O length minimizers lose all four exterior turn labels for the Type II or private Type I tests (§9). Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
+Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–10. Full undeleted graph. At almost all these primes **all** odd O length minimizers lose all four exterior turn labels for the Type II or private Type I tests (§9). Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
+
+Extension (§10 only): CONDITIONAL on the [FREEFORM](FREEFORM.md) §§6–11 hierarchy argument at `f6bac4fde` and its inputs (pending audit), plus §6's congruence gap: the two errors in (10) become `O_ε(p^ε)` for each `ε>0`. The independent `1/6+η` bounds above do not use FREEFORM.
 
 Review: none
 
@@ -297,3 +299,17 @@ The main term per triple summed across boxes is `≪U X^(−.015)`; the error is
 Multiplication by the triple count suffices. This proves the claimed exception bound after the Type II exclusions. ∎
 
 **Implication.** If the first try at a proof is to minimize the total number of letters and retain the ends, the difficulty is present on a density-one set in **each** hard progression (by the fixed-AP PNT), not just at a hypothetical ES failure. In contrast, if ES fails then (11) gives only the pointwise `L≥2⌈√(p+3)⌉+10`. A mechanism giving a larger gap *only under failure* cannot rest on the absence of the exterior switches just tested.
+
+## 10. Balanced endpoints with a subpower middle
+
+**CONDITIONAL**, pending reviews of [FREEFORM](FREEFORM.md) §§6–11 at `f6bac4fde` (including its REDUCE, STRIP and UNWIND inputs). We use the **argument** for its cut hierarchy (6) and directed distance, not just its theorem on the two Jacobi sheets. Retain the independent §6 congruence gap. Then for each fixed `ε>0` and every sufficiently large prime `p≡1 (4)`, with the same minima and both O parity options as in (10),
+
+    L = 2√p + O_ε(p^ε),       t_min = √p/2 + O_ε(p^ε).
+
+One O return of odd winding and even individual lengths and its T rotation suffice for both upper bounds. The O winding is `≪_ε p^ε`, also for every odd O length minimizer by (11). No bounded winding follows, let alone one. The screens of §0 apply, including the use of prime level and nontrivial χ.
+
+**Four-sheet interface.** Run FREEFORM's proof on the `Θ₀` cover of §6, not by pulling back a cut inequality on the smaller graph. In its §7 use the §6 uniform lazy-walk gap on the new f labels, choosing the fixed comparison length sufficiently large. The free lifted trees, marked lattices `Γ(2) D X/√p` (left cosets), chart comparisons and bounded multiplicity per fixed walk are unchanged. There are now at most four labels per row line or cells per relative matrix. In §§8–10 form the phase permutations on the actual lifted incidences with the same local port order. A block still follows the same finite partial permutation **of centers and ports**, not of sheets. A repeating matrix and port trapped in the outer neighborhoods still gives a whole cycle: the local choices repeat and at most four lifts occur. The norm, interpolation, divergence and length charges are on visits and edges in that cover; high paths and sandwich comparisons lift locally, incidence degrees do not grow, total mass remains `O(p)`. Thus no new connectivity hypothesis is needed to run (6) and the §11 argument there.
+
+**Anchor clearance.** Use the last paragraph of §7 here, so both supplies have size `≫p^(1/4)`, attachment lengths `√p+O(1)` and one switch each. For FREEFORM §7's additional finite rational exclusions, fix the initial strong comparison compacts using the two irrational limiting lattices and the short-row threshold first. After the finite hierarchy and marked center list are chosen, include the projections of the latter in MINWIND §8.1's finite rational exclusion. Neither limit is rational up to scaling, even after bounded chart steps. Hence one can shrink the balls and the β interval to preserve the entire strong comparison, including `Q₀` clearance. The fixed interval still gives `≫p^(1/4)` anchors; use disjoint label sublists as in §7 here.
+
+Take the two attachment lists at the distinct O lifts of §6. FREEFORM §11 (12)–(13) and its **zero-flow** distance argument now join them by `O_ξ(p^(4ξ) log p)` directed edges for arbitrarily small fixed ξ. In particular a stabilized reachable cut separating the lists is impossible. Take `4ξ<ε`, attach both arms, then use §6's sign and parity calculation and (2),(11). This proves the conditional extension independently of any pressure estimate for the size of these lists. The estimates independent of FREEFORM remain those of §§6–8.
