@@ -120,3 +120,39 @@ def lcp(r1,r2):   # common letter prefix of two run lists starting in A
 #   lcp(f,α_f)+lcp(rev f,β_f) ≥ |f|  and  lcp(g,α_g)+lcp(rev g,β_g) ≥ |g|
 # compare bool(meetings) with bool(any layout: (p+4)%k==0)
 ```
+
+## S1. Delta recheck on the updated pin `b2e11dd88` (supersedes `7f1ff478d`)
+
+Diff `7f1ff478d..b2e11dd88`, which touches only `notes/z124/SPLIT.md` (+23/−23). **Final verdict on `b2e11dd88`: ACCEPT.**
+Every required fix from both reviews is applied correctly, and I found no new error. The original review above (§§1–4) is of
+`7f1ff478d`; this supplement covers only the delta.
+
+**This review's fixes (§4):**
+1. The V subcase now says "`Z=1` is impossible (k odd ≥3), so `b=1`". ✓
+2. Shared street: "the left g piece ends in B, so the B-free right g piece supplies all of `A^Z` within capacity `Z₀`". The
+   U×U one-tape case now states `C≤C₀` and `Z≤Z₀` with the right reason. ✓
+3. "`1=b≡−C`: `C=u` gives `Y≡1`, `C=s` gives a contradiction" is spelled out. The `D₂=d₂` branch is unchanged and still
+   correct. ✓
+4. The residue step is now the ordered congruence `(b,Z)≡(−C,−a)`, both pairs being permutations of `(−Y,1)`, with
+   `1≢−1` and `2Y≢0` excluded. ✓ (At `i=0` both of `b,Z` are exact initial exponents, so the permutation claim holds.)
+5. F4 now says that any return in the union, even an asymmetric one, implies (3), hence `II₁`, so the union misses at every
+   `II₁` zero. ✓
+6. (Optional) The §1 threshold for all eight d is `p≥45361`, which is correct for `p≡1 (840)`: `210·54|P`. ✓
+
+**OPUSB's fixes 1–9 (§§0, 3–5), delta checked only; the substance belongs to that reviewer:**
+1. "Tilted fold (literal or redistributed)" appears in §0 and §3. ✓
+2. The literal cut at 12601 is correct: d=2, `X=3151=23·137`, `z=23≡Y=1574 (mod 3)`, `j=(3151+23)/3=1058`. ✓
+3. Empty-tape cuts: I recomputed `D·A^uB^j=[p,−2pj;2u,1−4uj]`, so `λ=−u/(pj)<0` and the fold test fails outright. The
+   SWITCH dependency was removed from the Label. ✓
+4. Primality: the gcd step now reads `gcd(i,z)=gcd(i,pj)=gcd(i,j)` with `0<i≤x<p`, and the F1/F3 rows record the spurious
+   pass at odd squares with `gcd(n²,k)>1`. ✓
+5. The §3 scope is restricted to the outward `U₁` and V, in both tape orders. ✓
+6. The §5 rows are now separate implications: U at 3 and 7, (8) at 11 and 15. ✓
+7. (8) is identified as the p-containing half of GAP_ES §3 (ET Type I at X), the 11 profile as the GAP_ES §10 pattern, and
+   the rows are labelled "not a new obstruction". ✓
+8. The §4 title has been renamed, and the EVIDENCE that equality in (6) can be attained is recorded. ✓
+9. The §0 Review line records both reviews accurately: commits, scopes and replay ranges all match the two review files. ✓
+
+**Coverage of S1:** I read the diff by hand and hand-checked the 12601 literal cut, the λ formula, and the 45361 threshold.
+I did not re-run my §2 replay, because §2's mathematics is unchanged apart from the added justifications. I did not
+re-audit the substance of §§3–5. Triage BARRIER-SCOPED and STATUS delta none are unchanged.
