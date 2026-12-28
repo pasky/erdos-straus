@@ -8,7 +8,7 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [MINWIND](../z115/MIN
 
 Scope: At an actual supplied exceptional signed pair with its single reverse A traversal. Not arbitrary signed targets, nor a supply theorem for these pairs or for the divisor in §1. No proof of ES or eventual ES.
 
-R2 (§§4–5): Two equal-cost directed arms at every prime `p=8t+9`, `t≥1`. If `p+16=(8a+3)(8b+3)` with `a,b≥1`, they supply actual centered loans (including one on each tape separately) on one and the same odd P. PROVED rel. EISEN §§5,6,8,10, MINWIND §5, SPLICE §1, LOAN §2 and THREE §8. The construction is independent of payment and of any degree-one donor. These are **not** §1 loans: a reversed stretch can straddle the midpoint on two runs of one tape. No shortening conclusion. **§6:** explicit shortest degree three for this M in a reduced progression including 3361; the number of signed targets supplied on such a shortest path can be unbounded (also rel. Dirichlet). The A arm at `b=1` was communicated by the parallel HALF lane; the B arm, simultaneous coupling and common R construction here do not assume any other z123 result. No review of R2 yet.
+R2 (§§4–5): Two equal-cost directed arms at every prime `p=8t+9`, `t≥1`. If `p+16=(8a+3)(8b+3)` with `a,b≥1`, they supply actual centered loans (including one on each tape separately) on one and the same odd P. PROVED rel. EISEN §§5,6,8,10, MINWIND §5, SPLICE §1, LOAN §2 and THREE §8. The construction is independent of payment and of any degree-one donor. These are **not** §1 loans: a reversed stretch can straddle the midpoint on two runs of one tape. No shortening conclusion. **§6:** explicit shortest degree three for this M in a reduced progression including 3361; the number of signed targets supplied on such a shortest path can be unbounded (also rel. Dirichlet). **§7:** two further supplies of degree three, one automatic in `9 mod 16`; at one prime there can be arbitrarily many such shortest-path centers with the same H (rel. Dirichlet, varying the prime with the requested number). The A arm at `b=1` was communicated by the parallel HALF lane; the B arm, simultaneous coupling and common R construction here do not assume any other z123 result. No review of R2 yet.
 
 Review: cross-model Opus 5.5 [REVIEW_TRANSPORT_OPUS](../../data/z123/xreview/REVIEW_TRANSPORT_OPUS.md), `5ae27be05` on §§0–3 at `34b5bf43e`. ACCEPT-WITH-FIXES (§4 items 1–8 addressed). Line by line; independent exponents and completion replay to p=6000, open-cell and path replay to 1800 at total length ≤400, terminal matrix search to 6000. No upstream re-audit, independent general retiming proof, edge-level replay or search for the supply on actual P.
 
@@ -214,3 +214,26 @@ Impose `p≡3361 (27720)` for the `1 mod 840` subfamily. In addition require `p�
 For a small control beyond the first two windows, take `p=31081`, prime by trial division through 176. It is in the subfamily, with `(p+3)/4=19·409`, `(p+7)/4=2²·29·67`. All prime factors of `p(p+k)/4` are quadratic residues modulo k at `k=3,7` respectively, so `−1` is not a ratio of divisors there (the two-fraction criterion follows by factoring `(ky−px)(kz−px)=(px)²` for `x=(p+k)/4`). The f word of P is `(8979,7,440,1,2,2,1)`. The supply did not require a hit at either window.
 
 **Gap.** Even on these explicit shortest paths, the signed arms approach the same off-center cell R* with equal price. Exchanging any two at that cell conserves winding, and the two centered blocks across M require opposite orders. To extract a solution by these paths one might try to cross an arm **before** its last turn to an independently selected H: genuine different tails, not merely a different `s|X` in the same splice. No such extraction is established.
+
+## 7. A simultaneous shortest-path supply
+
+Suppose `p≡1 (8)` and §5's factorization is given, ordered with `L≥K`. Then `r_M≠1` by exactly the argument of §6: replace `wv=3` by `wv=(K+1)/4`, still odd with `w+2<K`, and `uw=3L−4` by `uw=L(K+1)/4−4<L²−4`. Each of the following inputs now gives **one and the same incoming H for every such M**, attaining `r_M=3` with the four mixed loans.
+
+* A divisor `q≡5 (8)` of `(p+1)/2`. In particular for `p≡9 (16)` use that entire integer. Write `j=(q+3)/8` and take
+
+      x=2(p+1)/q,    z=((p+1)/q+6)/8,     H=(x,j; j,1,1,1,z).
+
+  Indeed `(p+1)/q≡2 (8)`. With F the f word, `D F R⁻¹` has top row `(q,2(t+3j))` and lower-left `4`, since `qx=2p+2`. Compare with `B^(−j) A⁻¹ B⁻¹ A⁻¹ B^(−z)`: its top row is `(q,2(qz−3j+1))`, equal by `qz=t+6j−1`, and its lower-left agrees. At the automatic choice `x=4,z=1`.
+* A divisor `q≡7 (12)` of `(p+3)/4`. Put `j=(q+5)/12, s=3j−1, h=4j−1` and take
+
+      x=(p+3)/q,    z=(ht+4s)/q,        H=(x,j,1,1; s,1,z).
+
+  Indeed `8(ht+4s)≡−12h+32s=4q mod q`. The matrix `D F R⁻¹` has top row `(−q,−2(ht+3s))` and lower-left `−2` by `qx=p+3`. This is `B^(−s) A⁻¹ B^(−z)`, by `4s−1=q` and `qz=ht+4s`.
+
+In each comparison the determinant specifies the last entry. Thus H exists by §4. In the first case the f list of P is `(x,j+b,a+z,1,1,1,j)`, in the second `(x,j,1,b+1,a+z,1,s)`. Both have three B runs, proving the claim. The second test has a simple relation to the ordinary windows: if ES fails and these two supplies both fail, then **every prime factor** of `(p+1)/2` must be `1 mod 8` and every prime factor of `(p+3)/4` must be `1 mod 12`. Indeed a `3 mod 4` prime `4C−1` in the former gives ★ with outer letters `1,(p+1)/(4C−1)`, and the assertion for the latter follows from §6 and the two tests. These are necessary conditions only in the stated joint failure, not conditions on ES failure alone. In particular crossing this second barrier has not been shown to pay ES.
+
+**Many centers, same arm.** For any `m≥1` take arbitrarily large primes
+
+    p≡9 (16),     p≡1 (105),    p≡−16 (11^(2m−1))
+
+by CRT and Dirichlet. They lie in `1 mod 840`. For `K=11^(2j−1)`, `1≤j≤m`, we have `L=(p+16)/K≡3 (8)` as well, and `L≥K` for p large. Their reduced negative cells are distinct by the relative matrices. All m thus have minimum three with explicit midpoint prefixes from the first H; for each P both opposite-tape two-run targets have winding one and are individually available. This is a fixed finite list before choosing p, not an assertion on all negative cells. It does not show anything about the least odd cost at p. The free ends at R,R* are the same in all cases; changing only the factorization changes the central path, not the equal-cost result of §5.
