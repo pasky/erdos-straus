@@ -118,3 +118,38 @@ def c1_xy(p):
 # G = E·diag(p,1)·F·diag(p,1)^(−1)·E is integral and equals A^x B^y A^z with x,y,z>0
 # (A=[1,0;2,1], B=[1,−2;0,1]); compare with test 1. Same for (u,l,s) against test 3.
 ```
+
+## S1. Supplement: delta `b246aa709..460f5c4b0` (final verdict on `460f5c4b0`)
+
+The diff touches only `notes/z124/DELETE.md` (+25/−17). **Final verdict on `460f5c4b0`: ACCEPT.** Triage BARRIER-SCOPED
+and STATUS delta none are unchanged. Commits covered: `b246aa709` (§§1–2 above) and `460f5c4b0` (this supplement).
+
+Fixes from this review:
+* F1 is fixed. §0 now says "free partner at the **second** drop", and the first steps are identified with the §4
+  contacts.
+* F2 is fixed. §5 states that the tests are f-local (no contact, shortestness or symmetry needed), and the g-side case is
+  reduced by star. §4's "joint obstruction" wording is gone. The new §5 "Gap" paragraph calls the triple miss the
+  contrapositive of EISEN (7).
+* F3 is acceptable as done. The author did not add a census. Instead §6 now states correctly that at the six
+  empty-list primes **no** HALF §5 symmetric whole-triple deletion exists at any winding (any such deletion would expose
+  a C=1 packet), and that this is not a failure of Type II. "Hard primes" is gone. I replayed the six Type II witnesses
+  `4Cxy−(x+y)/g=p` exactly. My 17/20 census up to 8000 stays in this review as EVIDENCE. Adding it to FRONTIER is
+  optional.
+* F4 is fixed. §6 is labelled CERTIFIED, the coverage is stated, and the shared `gDrx<p` bound is disclosed.
+* F5 is fixed: the 3361 partner is checked directly against the three triple forms.
+* F6 is fixed: "two or four" now rests on HALF (8) alone, and the F4 screen row has been reworded.
+
+Controls: the §6 block at `460f5c4b0` reruns with identical output (`ulimit -v 680000`).
+
+Other parts of the delta (§§1–2, Opus A's items, outside my primary scope) were checked by hand only:
+* `τ(N)=pEN⁻¹E=[a,−c;−b,d]`, `τ(Nᵀ)=[a,−b;−c,d]`, `SMS⁻¹=[K,−z;−z,U]`, `SAS⁻¹=B` and `SE=−ES`.
+* The corrected `D₀=diag(1,p)` bullet. Multiplying out `B^y A^s diag(1,p) B^r A^x`, using `o(B^s A^y)⁻¹=B^y A^s`, gives:
+  * lower right `p−4rs=−K`;
+  * lower left `2s−2Kx`;
+  * upper right `−2r+2Ky`.
+
+  This matches `−M` with off-diagonals `−z`, so the sign fix is right.
+* The added justification that V and W are nonempty, the `m_f j_f=m_g j_g` trace wording, and the remark that
+  Lemma 1's converse is not needed: read only, with no objection.
+
+Not checked: the rest of §§1–3, as before.
