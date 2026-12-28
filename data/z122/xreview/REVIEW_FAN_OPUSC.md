@@ -166,3 +166,44 @@ ACCEPT-WITH-FIXES. Required:
 
 Everything else in §§5–7 checks line by line, and the §5 algebra is replayed on 234 random instances plus both examples.
 No CLAIMED proof, no major flaw, STATUS delta none.
+
+## Supplement S1 — recheck of `4c2716a54` (diff `1a422b1d5..4c2716a54`)
+
+Scope: I rechecked only the corrections for R1–R5. The diff touches only `notes/z122/FAN.md`: the §0 round-two block,
+the Review and Triage lines, the head of §5, the §6 statement and proof, §7 "The ordinary label", and the closing
+paragraphs.
+
+* **R1 (the mod-4 pins): FIXED.**
+  * **§6.** It now uses `L₀ = 4qD²`, which fixes b mod 4, and W mod `4d₂D` extends `W ≡ −pb mod 4d₂`. This is
+    consistent for every b in the class. The counts change only by constant factors in T, so (14) and the theorem stand.
+  * **§7.** It now takes `z' mod 4qD` and the s-class `p+d₂s ≡ 4qWz' mod 16q²WD`. This gives `b ≡ z' mod 4qD`, so
+    with `W ≡ −pz' mod 4d₂` we get `W ≡ −pb mod 4d₂`. The s modulus `16q²Wd₁` is still `≤ p^{.032+o(1)}`, so the GRH
+    step is unchanged.
+  * **Replay.** I replayed the corrected prescription at the same data as §1 (p = 1501081, q = 11, d = (3,5),
+    z' = 1, W = 199). **200 of 200** prime s now satisfy `W ≡ −pb mod 4`, against 87/201 failures before the fix. A
+    wider sweep over all z' roots hit my timeout and was not completed. That coverage is excluded, and it is not needed:
+    the CRT argument is immediate.
+* **R2 (triage and heuristics): FIXED.**
+  * Triage is now NULL for §§5–7 (a re-encoding with pre-paid factors that ends at B2), and §5 identifies (12) with
+    GEOM_LATTICE Thm 1 (I.b)/(I.d), e = q, j = W.
+  * The heuristic paragraph agrees with my estimates. In §6 it is `p^{−2η+o(1)}`. In §7 it is
+    `p^o(1)/(Dd₁) ≤ p^{−.003+o(1)}`, using d_i ≥ p^{.001}.
+  * The §7 estimate is a sharper version of my "p^{−Ω(1)}", and I checked its arithmetic: about `p^.03/(4qD)` choices
+    of W, times about `1/(Wd₁)` each.
+  * It is correctly labelled "heuristic only", and it is correctly scoped to fixed data and polylogarithmically many
+    choices.
+* **R3 (GRH scope): FIXED.** The §5 algebra is labelled unconditional, and GRH is confined to the size of q and to §7's
+  primes s and A.
+* **R4 (notation): FIXED.** A notation-reset paragraph was added, and "negative charge" now reads "nonresidue
+  charge q".
+* **R5 (pointers): FIXED.** The EVEN aside and the BACK/EVEN mentions are removed. I checked with grep that none
+  remain.
+* **The Review line.** The Review line in §0 states that the corrected pins were "not covered by that review". This
+  supplement now covers them, so the line may cite S1.
+
+**Exclusions** (in addition to §1's list): I did not re-examine anything outside the corrected locations. The all-roots
+sweep for §7 was not completed, as noted under R1.
+
+**Final verdict on `4c2716a54`: ACCEPT.** This supersedes the ACCEPT-WITH-FIXES verdict on `1a422b1d5`. No unresolved
+mathematical issues remain within the scope reviewed. No CLAIMED proof. Triage NULL for §§5–7, WAVES only. STATUS
+delta: none.
