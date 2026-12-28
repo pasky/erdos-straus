@@ -5,16 +5,17 @@
 Result: At infinitely many soluble hard primes the joint height minimum is attained by exactly three unpaid states; there is a gap by an unbounded factor to *any* other state, and even moving either paid level of any optimizer by an unbounded distance (within §1's range), then using arbitrary fresh primes and any of the three slots, cannot pay.
 Label: PROVED relative to quadratic reciprocity and the prime number theorem in fixed progressions (§§1–4); CONDITIONAL on the prime tuples conjecture for the same conclusion with the product bound dropped entirely (§5).
 Scope: A variational obstruction, not ES or a counterexample. The feasible set includes all ordinary triples and all deep one-odd 2/p donors. This is a minimum of the height in §1, **not** of the debt alone. The odd donor denominator is deliberately not a paid level.
+Result (R2): Joint opposite-center determinants of max norm ≤3, or equal of absolute value 4, pay at a signed pair. The height is <8 times the least nonresidue; when both primary denominators are large the optimizer forces exact complementary labels and, absent ES, a restricted Pell equation (the balanced branch admits a strict descent). Label: PROVED (elementary, §§7–10; no supply at the paying threshold).
 Review: none
-Triage: BARRIER-SCOPED
+Triage: BARRIER-SCOPED (R1); NULL for R2 unless a threshold can be forced.
 STATUS delta: none
 
 |Screen|Application|
 |---|---|
-|F1 odd squares|Deep donors and targets require a negative unit Jacobi symbol (§1). No statement excluding mixed or scaled solutions.|
-|F2 numerator eight|The extra divisibility is by 4, not 8, and a paid output need not be all even. No implication at 8/131 or 8/241.|
-|F3 composites|The slot dictionary uses primality; no assertion for the composite zeros, in particular no Type II prediction at 4545.|
-|F4 restricted primes|Both full types are included, not just ★ or one López line. The obstruction coexists with ★ elsewhere; no fixed-line inference e.g. at 3361.|
+|F1 odd squares|Deep donors and targets require a negative unit Jacobi symbol (§1); §7's signed family is empty on square units. No statement excluding mixed or scaled solutions.|
+|F2 numerator eight|The extra divisibility is by 4, not 8, and a paid output need not be all even. §7 uses 4 in both denominator budgets; §8 needs only a prime $3\bmod4$. No implication at 8/131 or 8/241.|
+|F3 composites|The slot dictionary and §7's inverse permutation use primality; no assertion for the composite zeros, in particular no Type II prediction at 4545.|
+|F4 restricted primes|Both full types are included, not just ★ or one López line. The R1 obstruction coexists with ★ elsewhere. In R2 the nonzero equal small-gap step forces ★, hence cannot supply such a pair at e.g. 409. Zero gaps can pay either type.|
 
 ## 1. Variational test
 
@@ -131,3 +132,137 @@ A whole paid level is too much to retain, even with no budget restriction there.
 For a different lane a concrete bridge is to test **resplitting after moving the odd denominator on a single negative prime progression**. At an X donor take any negative prime J dividing $X=(p+h)/2$ (there is one: if $i=1$ and $\chi_p(h)=-1$ then $\chi_p(X)=-1$; otherwise use the sign lemma). Write $X=J m$. At every odd t with $k=h+2Jt>0$ the new denominator is $J(m+t)/2$. For any positive $d\mid (m+t)/2$, try
 $$ k\mid p+Jd\qquad\text{or}\qquad k\mid p+4(Jd)^2.$$
 Take $p\nmid k$. The first pairs $p,Jd$ in the target $pX_k$. The second pairs $Jd,X_k/(Jd)$ in $X_k$, giving the other type. Equivalently, choose d first: $k\equiv-p\pmod{4Jd}$ must be a divisor of one of these two side numbers. This narrow test need not be necessary; permitting all opposite ratios at the new slot is stronger. In the example $J=R$, $k=f$, and the forced ★ supplies an opposite pair $4,(p+4)/f$ there. Even the narrow test can be made to pass simultaneously: prescribe $p\equiv-QR$ at one more fresh prime $f'>10L+QRH$, $f'\equiv13\bmod QR$, $f'\equiv3\bmod4$. All previous checks persist (at $f'$ in §5 use $h-QR,1-QRh$), and $J=R,d=Q,k=f'$ gives the first test. No argument here forces a divisor in the indicated progression, or even an unrestricted target on some such progression at a general optimizer. The movement introduces new prime factors of $m+t$, not independent draws from a shared supply. A proof still needs the actual class at one p (B2), not just an inequality for the optimized height.
+
+## 7. Round two: two-layout extremum at one p
+
+This part is independent of §§1–6. Starting points: [ORDER §§1,6](ORDER.md) `665ea4f18`, [WILD2 §6](WILD2.md) `f8413fbea`, [WILD §9](WILD.md) `669e02642`, [MIRROR §18](../z111/MIRROR.md). The complementary seed was communicated by the director from ORDER. The identities and the payment implications used here are proved below, not assumed from the provisional notes. In particular WILD's joint unit-gap result is a special case of §8. No use of interval coverage or of positive tapes for the extended range.
+
+Let p be a hard prime, $\chi=(\cdot/p)$, $q_0$ the least positive nonresidue. For **all** $1\le u<p$ put
+
+$$a=4u,\quad S=\lceil p/a\rceil,\quad E=aS-p,\quad K=[-1/p]_a,\quad R=(pK+1)/a,\quad F=(EK-1)/a=KS-R.$$
+
+Brackets denote least positive residues. Use $(b,Z,W,H,V,G)$ for w. The labels of u are the reduced centers $F/E,F/K$ in $(0,1)$ (positive lifts mod one); indeed $E,K<a$ are both $3\bmod4$. The indices $u,R$ are exchanged by the involution $R=[1/(4u)]_p$, which preserves K. By reciprocity
+
+$$ (F/E)=(F/K)=-\chi(u) \qquad\text{(Jacobi symbols)},$$
+
+since $aF\equiv-1$ on both, $E\equiv-p,\ pK\equiv-1\bmod 4u$ give $(u/E)=(u/K)=\chi(u)$ prime by prime, including the supplement at two. If $\chi(u)=-1$, $F\le3$ suffices for payment. Indeed $F=2,3$ gives respectively $E\equiv7\bmod8$, $E\equiv-1\bmod3$ by $(F/E)=1$, so $F\mid uS$. More generally the exact identity
+
+$$ \frac4p=\frac1{uS}+\frac1{puR}+\frac{F}{uSR}$$
+
+pays whenever $F\mid u S^2$ since $R\equiv KS\bmod F$ and $(K,F)=1$. This tests both layouts with one common charge, not two draws. In a minimum F over negative u, a divisor $1<j\mid(F,S)$ of positive sign cannot occur: $u'=ju$ has the same E,K and charge $F/j$, with $u'\le uS<p$ (use $E<3p$). This is the least-lift absorption, not a proof of supply.
+
+**Pair objective.** Minimize $\Gamma=\max(|A|,|B|)$ over the full range with **at least one** negative label, where
+
+$$ A=FW+GE-EW,\qquad B=FH+GK-KH. \tag{4}$$
+
+These are signed unit-circle reflection defects after clearing denominators; the signs of both labels are retained, not averaged. If A vanishes then $E=W$ by reduction and $u+w\equiv0\bmod E$ since $4u F,4wG\equiv-1\bmod E$. Both divide $(p+E)/4$, so there is a direct Type II payment. Indeed opposite divisors, reduced to a coprime pair, give the two remaining denominators by §1. If B vanishes the same argument works on $Y_K=(pK+1)/4$ with the initial denominator $pY_K$, paying I. Other solutions are allowed too; I do not claim these literal center matches are necessary.
+
+**Extremal result.** A minimum through 3 always pays; so does an equal pair $A=B$ through absolute value 4. In all those cases with both determinants nonzero there is even a ★ boundary solution. In general
+
+$$ \Gamma_{\min}\le \min(q_0^2-3,8q_0-3). $$
+
+At **every** optimizer the following stability alternative holds:
+
+* $\min(E,W)\le\sqrt{p(\Gamma_{\min}+9)}$; or
+* $u+w=p$, both labels negative. On the balanced side $S=Z=1$, the optimizer comes from a **prime** $d$ with $q_0\le d\le(q_0^2-3)/2$ obeying the joint exclusion (9) below, and necessarily pays (§10). On the other side, up to interchange $Z=1<S$ and $t=2u-p$ satisfies a Pell equation $(S-1)p^2-St^2=\nu$ whose nonzero right side comes from a divisor list determined by **A,B alone**, $|\nu|\ll \Gamma_{\min}^2$.
+
+This controls the extremum, not just a pair in a constructed family. It does not force the threshold or an ES exit on every remaining branch.
+
+## 8. Equal defects: the compensating ratio is small
+
+Suppose $A=B=D\ne0$. Write
+
+$$ E-F=dr,\quad K-F=ds,\quad W-G=es,\quad H-G=er,\quad (r,s)=1,\quad Q=rs.$$
+
+These positive integers exist by $(E-F)(W-G)=(K-F)(H-G)=FG-D$. Thus $FG=deQ+D$, $(F,d)=(G,e)=1$, $F\mid d^2 Q-1$ and $G\mid e^2 Q-1$ by the label equations. When $Q=1$ the two layouts coincide on both labels: $E=K,W=H$. Then $a,b\mid p^2-1$. Any negative label supplies a prime $l=3\bmod4$ dividing $p+1$ by reciprocity. This is the ★ word $p=4Cz-z-1$ with $l=4C-1,z=(p+1)/l$.
+
+**Stability theorem.** Put $k=|D|$. Then
+
+$$ m=(Dd+e)/F,\qquad n=(De+d)/G,\qquad N=mn,\qquad T=(NQ-D^2-1)/D \tag{5}$$
+
+are integers with $N\ne0$. The exact identity and bounds are
+
+$$ d^2+e^2-Tde=N,\qquad
+\begin{cases}
+ Q\le k+(k-1)^2/N & N>0,\\
+ Q\le k-(k-1)^2/|N| & N<0.
+\end{cases} \tag{6}$$
+
+In particular the reduced numerator and denominator of $(E-F)/(K-F)$ have product at most $k^2-k+1$, independently of p and of either label size.
+
+**Integrality.** Since $L=(Da+W)/E$ is integral by (4) and $aF\equiv-1\bmod E$, expanding gives $L-D=ms$. Interchange the layouts and then the labels. Coprimality yields integrality and
+
+$$ mr\equiv ms\equiv nr\equiv ns\equiv1-D\pmod4.\tag{7}$$
+
+If $m=0$ then $D=-k$, $e=kd$, $G=k(d^2Q-1)/F$, so $k\mid G$ whence $k=1$ by $(G,e)=1$, contrary to (7). Likewise for n. Now $m d Q=G+D(d^2 Q-1)/F$ and $nG=De+d$ show $D\mid d(NQ-1)$. Likewise $D\mid e(NQ-1)$; $(D,d,e)=1$ since $FG=deQ+D$. This proves integrality of T even if D and Q were not assumed coprime. Expanding $NFG=(Dd+e)(De+d)$ proves the equation.
+
+**Vieta descent and the p condition.** If $N<0$ then $D=-k$, $T>2$. Among positive solutions of the equation with the original gcd choose one with least sum and order $d_0\le e_0$. Replacing $e_0$ by $Td_0-e_0=(d_0^2-N)/e_0$ preserves positivity and gcd. Hence $e_0\le T d_0/2$ and $|N|\ge(T-2)d_0^2$ by concavity between $d_0$ and $T d_0/2$. This gives (6). If $N>0,D=-k$ use $N\ge2-T$ directly.
+
+For $D=k>0$ we need $N\ge T+2$. If $T\le0$ this is automatic. At $T=1$ it holds unless $d=e$. At $T\ge2$ again minimize the sum at fixed gcd. If $e_0<Td_0$, positivity of the other root forces $e_0\le Td_0/2$, impossible for positive N. If $e_0\ge T d_0+1$, then $N\ge d_0^2+T d_0+1$ as desired. Both the remaining equality case and $T=1,d=e$ give $N=g^2$ with $g=(d,e)$ in the **original** labels. Thus $m=n=g$ since g divides both. Substituting (5) in $a=F+d(r+s)+(d^2Q-1)/F$ and its mate gives
+
+$$ P=g(r+s)+2D+T,\qquad a=P d/g,\quad b=P e/g,\quad (D+gs)E-W=Da.$$
+
+But $P\mid E-W$ by the common input p, and $(P,E)=1$, so $P\mid D+gs-1$, impossible by size. This excludes the apparent boundary of the descent. No assumption that the auxiliary Vieta steps themselves preserve p is needed.
+
+**Small cases.** Here are details so the exact threshold can be checked without a census. Assume $Q>1$. Always $NQ\equiv1\bmod k$.
+
+* $k=1$ is immediate from (6). For even D the four entries in (7) are odd and $r\equiv s\bmod4$, so $Q\ge5$. This handles $k=2$.
+* At $D=3$, $4\mid N$, $r,s$ odd by (7), and $Q\le4$, impossible by coprimality to 3. At $D=-3$, $4\mid m,n$, so (6) leaves only $Q=2$. Then $4\mid d,e$ since $4\mid E-K,W-H$. Consequently $F,G\equiv3\bmod4$, and both have Jacobi symbol $+1$ for 2 since $F\mid2d^2-1$, $G\mid2e^2-1$. Thus $FG\equiv1\bmod8$, contradicting $FG=2de-3$.
+* At $k=4$, (6)–(7) leave $N=1,5,9$ since $N>0$, $N\equiv1\bmod4$. For $D=-4$ both m,n are negative; for 1 or 5 they force $r,s\equiv3\bmod4$, hence $Q\ge21>13$. For 9 we have $Q=5$, $m=n=-3$, $T=-7$, forcing $d=e=1$, $F=1$, $E=1+r\not\equiv3\bmod4$. For $D=4,N=1$ we have $Q\le13$ so $T<0$, impossible. At $N=5,9$ the only Q is 5, hence $r,s\equiv1\bmod4$. For 5, $T=2$ makes N square. For 9, $T=7$, and up to interchange $n=9$ by (7). Put $d=9G-4e$ by (5); then $9G^2-15Ge+5e^2=1$, impossible modulo 3.
+
+**Unequal gaps through three.** We have $A\equiv B\bmod4$. For A odd, F,G have the same parity. If both even then $E\equiv K,W\equiv H\bmod8$ by $EK=aF+1,WH=bG+1$. If both odd, $E-F\equiv K-F\bmod4$ are even and likewise $W-G,H-G$, so their paired products agree modulo 8. Either way $A\equiv B\bmod8$. This leaves just $A=-B=\pm2$. In that case $(E,W)=(K,H)=1$, and the sign law of §7 and reciprocity give
+
+$$ \chi(uw)=-(2/(EW))=-(2/(KH)).$$
+
+Indeed multiply $(F/E),(G/W)$ using $FW\equiv A\bmod E$, $GE\equiv A\bmod W$, and $(W/E)(E/W)=-1$. One of F,G is even, say F. Then $E\equiv K\bmod8$, hence $W\equiv H\bmod8$ as both are $3\bmod4$ with equal supplements. Again $A\equiv B\bmod8$, a contradiction. This proves the payment assertion. No conclusion for unequal gaps of max norm four.
+
+## 9. Global minimum: complementary or a small primary denominator
+
+We keep the same objective (4), now with no agreement or smallness assumption on the defects. The elementary identity is
+
+$$ p A=(R+V-p)EW-SW-ZE. \tag{8}$$
+
+Indeed $pF=ER-S$. If $\min(E,W)>\sqrt{p(\Gamma+9)}$, then, using $S=(p+E)/a<p/E+1$ and likewise at w,
+
+$$|R+V-p|\le p|A|/(EW)+S/E+Z/W<1.$$
+
+Here $E,W<3p$, so $1/E,1/W<3/(\Gamma+9)$. Thus $R+V=p$, equivalently $u+w=p$ by inversion. This is impossible for opposite colors. In the signed search both are now negative. Orient so $Z=1$, automatic on at least one side. Then $A=1-3S$ by (8).
+
+**Complementary formulas.** Write $t=2u-p$, $z=2R-p$, $j=(tz-1)/p$ integral since $4uR\equiv1\bmod p$. Thus $K=p+t+z+j$, $H=p-t-z+j$. Define
+
+$$ \nu=(S-1)p^2-St^2,\qquad \nu'=(S-1)z^2-Sj^2,\qquad b_0=(S-1)pz-Stj.$$
+
+Using $F=KS-R$, $G=H-V$ gives
+
+$$ B=S K H-RH-VK=\nu-\nu'-(2S-1),\qquad \nu\nu'-b_0^2=-S(S-1). $$
+
+If $S\ge2$, put $C=B+2S-1$. Then
+$$ (\nu+\nu'-2b_0)(\nu+\nu'+2b_0)=C^2-4S(S-1). $$
+The right side is nonzero since $4S(S-1)$ lies strictly between consecutive squares. Thus $\nu$ comes from a signed **divisor** of this one integer: add the divisor and cofactor, add $2C$, and divide by 4. In particular $0<|\nu|\ll \Gamma^2$ since $S=(1-A)/3$ and $\nu=4Suw-p^2\equiv-1\bmod4$. If $\nu=-1$ we pay by the $p^2-1$ exit in §8. An unrestricted Pell solution at other $\nu$ is not itself a payment.
+
+**Balanced case.** For $S=Z=1$ orient by $t=d>0$, so $d<p/2$ is odd and $\chi(d)=-1$. Conversely every such d gives an allowed pair via $u=(p+d)/2$, $w=(p-d)/2$. Put
+
+$$ k=d+j=[-1/p]_{2d},\qquad l=d-j=2d-k.$$
+
+Indeed $pk+1=2d R$, $pl-1=2d V$ with $R,V\in[1,p)$, so k,l are positive odd. Now $A=-2$, $B=-1-kl$, hence $\Gamma=1+kl$. For $d=q_0$ this gives $\Gamma\le q_0^2-3$ because $k,l$ are distinct odd numbers summing to $2q_0$ (k is a unit modulo $2q_0$). Here $q_0<\sqrt p$ by dividing p by $q_0$: otherwise the positive quotient and remainder would both be smaller than $q_0$ and have opposite signs.
+
+This also gives strict descent among these pairs. If d is composite, take a negative prime factor $d'<d$. The two new prices are the least residues of k,l modulo $2d'$, each nonincreasing and at least one strictly smaller by their sum. Thus at a balanced optimizer d is prime, with $2d\le1+kl\le q_0^2-3$. Moreover every negative odd divisor b of **either** $p i+1$ or $p i-1$ for odd $1\le i\le2\sqrt{\Gamma-1}$ satisfies
+
+$$ b\ge\tfrac12\left(i+\frac{\Gamma-1}i\right). \tag{9}$$
+
+Indeed $i<2q_0\le2b$. For $b<p/2$ start again at b, one of whose prices is then i. For $b\ge p/2$ the inequality holds directly since $i+(\Gamma-1)/i\le\max(\Gamma,\tfrac52\sqrt{\Gamma-1})<p$. This applies simultaneously to every actual divisor on both rows. A violation produces a cheaper pair; no need to identify the components of a supplied cycle. In fact (9) holds at any optimizer.
+
+## 10. Strict descent from the whole balanced branch, and the gap
+
+**Compensate with the other color.** For any negative u test $w=1$, with $W=H=3,G=2$. This gives exactly
+$$ A=3F-E,\qquad B=3F-K. $$
+As $F<\min(E,K)\le4u-1$, the norm is at most $8u-3$, proving the second bound with $u=q_0$. Unless $E=K$ (the §8 boundary payment), one of E,K is at most $4u-5$, hence $F\le4u-6$ and the norm is at most $8u-13$ for $u\ge11$.
+
+Now start at **any** complementary balanced signed pair of §9. Reset to $u=d,w=1$, allowed since $\chi(d)=-1$ and $d\ge q_0\ge11$. If $\min(k,l)\ge5$, the old cost is at least $1+5(2d-5)>8d-13$, so there is a strict drop or a payment. If $\min(k,l)=3$, then $k\equiv3\bmod4$ and $k\le2d-3$. Hence $K=k$ at the new u, $F=(Ek-1)/(4d)<E/2$, and the new norm is $<4d$ since $E<4d$ and $F<k<2d$. This beats $6d-8$. Finally $l=1$ is impossible since $d\mid p-1$, whereas $k=1$ pays by $d\mid p+1$. Thus every balanced global optimizer pays. Allowing a *positive* label as the new companion is essential to this proof.
+
+Two other transfers do not require optimality; take any balanced pair of §9 with d prime.
+
+1. If $k\equiv3\bmod4$, put $U=(pk+1)/(4d)$. Then $U<p$ is negative and it and d are exchanged by the involution of §7. Both have second denominator $K=k$ since $k<2d$, $4U>k$. Thus $F_U=[-d]_k$ and $F_d=[-U]_k$ (subscripts denote the corresponding indices), with $4F_U F_d\equiv1\bmod k$. Both are actual fresh trials in the two layouts. In particular a price at most 3 on either pays, and $F_U\mid d^2 U$ or $F_d\mid U^2d$ suffices by the common gcd test in §7. At $k=7$ payment is automatic: $(d/7)=\chi(d)=-1$ since $d\mid Y_7$, and $Y_7$ is even. For each of $3,5,6\bmod7$ one of $2d,d/2,d$ is $-1$ as a ratio modulo 7 (the ratio $d/2$ uses the divisors d and 2). Thus $k=3,7$ are both excluded without an ES hit.
+2. In all classes put $r=[-p]_{2d}$, $D=(r k-1)/(2d)$, $v=(p+r)/(2d)$. This is [MIRROR §18](../z111/MIRROR.md)'s charge, $0\le D<k$. If $D=0$, $2d\mid p+1$ pays as in §8. If $D>0$ and $k\le q_0$, every divisor of D has positive sign. For $g=(v,D)$, the modulus $2dg$ therefore remains negative, $r,k$ are still the two least residues of $-p,-1/p$ and the charge is $D/g$. If $D\mid v$ there is an actual exit: $p=r k(v/D)-r-v/D$ with $rk-1=2dD$ negative. This is the five-slot lemma ([FOREST_DEEP_ASTRA §2](../../FOREST_DEEP_ASTRA.md)): the two ends of this word have opposite signs by reduction modulo p, so a slot is divisible by four and its displayed formulas pay. Unlike the balanced descent, the new modulus need not be twice an odd prime or below p. This use only needs the congruences, not eligibility for the original search.
+
+**Remaining problem.** A genuinely small *joint* norm would suffice (through 3 with both signs of both errors), but the upper bound still grows with $q_0$. A proposed improvement from one layout should respect that the balanced seed itself attains primary error two, even when $q_0$ is arbitrarily large, while its other error is at least $2q_0$. An opposite-color approach must therefore use the small-primary-denominator alternative of §9. There is still no force for the necessary opposite residues there. Even on the balanced branch (9) restricts negative factors, not the actual inverse digit in either companion row. In particular a small **l** is not a small **k**; the divisibilities at $pl-1$ cannot simply be used at $pk+1$. The argument uses p fixed and actual classes and factors throughout, with no passage from near coincidence to coincidence by density. No proof of ES or eventual ES.
