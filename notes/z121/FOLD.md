@@ -2,10 +2,10 @@
 
 ## §0
 
-Result: At every sufficiently large prime `p≡1 (4)` many signed first-excess cells admit no one-turn circuit even locally; on selected soluble primes a positive strictly descending sequence can reach the original base with unbounded winding, and on others even a translated one-turn contact cannot be based at its trace or paid by **either** type at its slot.
+Result: At every sufficiently large prime `p≡1 (4)` many signed first-excess cells admit no local one-turn; on selected primes a specified descent reaches the base with unbounded winding (§4), and on others a translated contact cannot be based at its trace or paid by **either** type at its slot (§5), although ★, ES and based winding-one returns hold at both families.
 Label: PROVED rel. `notes/z114/EISEN.md` §§5–6,8,10, `notes/z115/MINWIND.md` §§6–7, `notes/z120/SPLICE.md` §1, `notes/z120/UNWIND.md` §§9,12; §3 uses the latter’s short twist/discrepancy bound and standard quadratic ideal theory, §§4–5 Siegel–Walfisz. No effectiveness claim.
 Scope: Same degree p throughout. Obstructions for specified cusp transports, not all changes of slit, trace or denominator. No ES proof or disproof.
-Review: none
+Review: cross-model (Opus 5.5, [data/z121/xreview/REVIEW_FOLD_OPUS.md](../../data/z121/xreview/REVIEW_FOLD_OPUS.md), pin `2c39ed526`). ACCEPT-WITH-FIXES on §§1–5, scope and presentation fixes incorporated. Algebra and counts reviewed, bounded exact replays in §§1–2,4–5; geometric realization, winding formula, discrepancy, generators-per-ideal and Siegel–Walfisz steps accepted relative to inputs, tails remark not independently checked.
 Triage: BARRIER-SCOPED
 STATUS delta: none
 
@@ -30,7 +30,11 @@ All digits are positive integers. Thus `(q,w)=(r,e)=1`, `0<e<r`, and `r≡1 (4)`
     T=4su−p=(p+4sw)/q,   C=vT−s=(vp+sr)/q,    F=4aC−T,
     M=(A^s B^t)⁻¹ H A^u B^v A^a = [[2e,r],[F,2C]],    rF−4eC=p.     (1)
 
-Equivalently the residual tails Z on P and z on Q satisfy `F z+r Z−2C z Z=2e`: substitute the even negative fractions `φ_s φ_t(z), φ_v φ_a(Z)` into `p x+y=2u`, `φ_j(t)=1/(2j−t)`. The original `r=1` contact is at zero tails with e=0, **not** merely small e. Also `4tC=4vu+r−1`.
+Equivalently the residual tails Z on P and z on Q satisfy `F z+r Z−2C z Z=2e`. Indeed with `D=4va−1`, the even negative fractions are `x=(2t−z)/(q−2s z)`, `y=(2a−Z)/(D−2v Z)`. Subtracting their constant terms in `p x+y=2u` gives
+
+    p z/[q(q−2s z)] + Z/[D(D−2v Z)] = 2e/(qD).
+
+Clear denominators and use `qF=Dp+4se`, `Dr=q+4ve` and `qC=vp+sr`. The original `r=1` contact is at zero tails with e=0, **not** merely small e. Also `4tC=4vu+r−1`.
 
 Here `C≫r`, in fact `C≥vp/q`, `r<2vq`, `s<q`, `T≤C+s`, so `F>2C+2r`. The full cut (1) is a dual vertex **iff** `2e<r`. Indeed the standard tile has vertices `−1,0,1,∞`. If `2e>r`, all four images lie strictly in `(0,1)`, outside the other tile in the same open half-disk. If `2e<r`, the images of −1 and 1 straddle 0, so their joining geodesic crosses the imaginary axis in the tile interior. The second argument also gives overlap for `|2e|<r, F>2|C|+2r` with arbitrary C. A pair of positive word segments between specified overlapping chart pairs can be realized by a generic geodesic, since both reduced itineraries are then prescribed in the two quadrangle trees (`EISEN` §§8,10; `MINWIND` §5). Thus in the overlap case the minimum return can actually be retimed through M. The preceding cut `(A^s B^t)⁻¹ H A^u=−[[2w,q],[T,2s]]` also overlaps by the same test. The gap change `q→r` can therefore be realized by `B^v A^a` on the first tape alone. Equalities of matrices alone below do not assume overlap where it has not been checked.
 
@@ -58,7 +62,7 @@ Rotate the words to `A^α B^β, A^γ B^δ`. The new intertwiner `A^λ M A^(−l)
 
     l ≤ F/(4C−r) = a−(T−ar)/(4C−r) < a,                            (3)
 
-since `ar<w+r<3vq<T`. Thus a genuine translated minimum into a one-turn circuit would **strictly decrease** this A length. There is none when `a=1`. At `l<a`, test `b|lr`, `b≡3 (4)`, and `x,e|m`. These suffice provided `y=m/x≥C`: then `y≡C, z=m/e≡−C (mod r)` by (1), and `b|y+z` since `b|x+e` and `(b,e)=1` by `b≤lr<w<p` and (2)'s product. This determines all runs.
+since `ar<w+r<3vq<T`. Thus a genuine translated minimum into a one-turn circuit would **strictly decrease** this A length. There is none when `a=1`. At `l<a`, test `b|lr`, `b≡3 (4)`, and `x,e|m`. These suffice provided `y=m/x≥C`: then `y≡C, z=m/e≡−C (mod r)` by (1), and `b|y+z` since `b|x+e` and `(b,e)=1` by `b≤lr<w<p` and (2)'s product. Thus `λ=(y−C)/r` and `j=(z+C)/r` are nonnegative integers, `δ=lr/b` and `β=(y+z)/b`, determining all runs.
 
 **Payment.** Write `x=g X₀, h=g H₀, y=d H₀, z=d X₀` with `(X₀,H₀)=1`. When `b,r<p`, `(g d,br)=1` by (2) and primality. Then
 
@@ -115,7 +119,7 @@ At an overlapping chart (1) with `0<2e<r` one can center C by `A^(−j)` on the 
 
 Indeed `0<R<r`: if `4e<r` use `R<4e`, otherwise `n=1`. The top row is `(2(IR−e),R)` and half the lower right entry is `nF−C−JR`. Both new signed half-entries have magnitude `<R/2` by oddness. The lower left is forced by the determinant, so the two tiles overlap again; `I≥0,J>0`. The simultaneous steps are actual positive steps by §1. **The sign `IR−e>0` need not persist**, and even reaching `R=1` (then M′ is H) does not refund any switches.
 
-**Theorem.** On arbitrarily large primes `p≡1 (840)` this reduction can run strictly down to 1 at a signed minimum (1), giving a based odd winding tending to infinity. In fact one can have **no unbased one-turn circuit at any of the first `⌊√r⌋` centered cells**. Neither t nor v needs to stay bounded.
+**Theorem.** On arbitrarily large primes `p≡1 (840)` this reduction can run strictly down to 1 at a signed minimum (1), giving winding `1+2L` tending to infinity. For all but a vanishing proportion of the primes in the specified progression **within the moving window `P<p≤2P` below**, as L increases, there is **no unbased one-turn circuit at any of the first `⌊√r⌋` centered cells**. Neither t nor v needs to stay bounded. These primes have ★, hence ES and based winding-one returns: `1+2L` is the winding of this particular descent, not a lower bound for based returns at p.
 
 Take `v≡1 (1155)` and `L≡1 (1155)` a multiple of v, with `v≤L^.1`, letting both increase. Set
 
@@ -136,7 +140,7 @@ per cell, by harmonic sums. Even after multiplying by `√r` this is smaller tha
 
 The previous example had many steps with no local one-turn. Now require an actual one-turn at the raw cut and try to transport **that** contact, permitting a change to Type I.
 
-**Theorem.** Take any fixed odd `v,t` prime to 105 with `(t,(4v−1)(8v−1))=1`. At arbitrarily large primes `p≡1 (840)` there are signed minimum cells (1) with `a=2, e=1` and these v,t, such that:
+**Theorem.** Take any fixed odd `v,t` prime to 105 with `(t,(4v−1)(8v−1))=1`. At arbitrarily large primes `p≡1 (840)` there are signed minimum cells (1) with `a=2, e=1` and these v,t, satisfying both conclusions below. More precisely, they hold for all but a vanishing proportion of the primes in (4) **with `Z<D≤2Z`**, as B increases along the specified progression. These primes have ★, hence ES and based winding-one returns elsewhere.
 
 * A translated one-turn exists taking the next B immediately on the first tape (`i=0`). It is unique in this role. In (3) the new length is 1 and the other cusp gap b satisfies `1<b<r<q`.
 * Even allowing `i>0`, **every** one-turn through this cell has the same `b` and the same slot `m=(p+br)/4`. No such trace parameter N pays based at H. No ordinary ES triple of **either type** retains m, even without requiring the same trace or factors.
@@ -182,6 +186,6 @@ Count at fixed c-data (`B^o(1)` choices). All variables are units modulo q and k
 
 They are reduced: `2 A₀ g d min(X₀,H₀)≥B` if `i≥1` by the sizes of x,h, and if `i=0` by `d=D`. The squarefree normalization of `MINWIND` §7 multiplies B by the removed square root from L and multiplies `A₀` by that and the removed square root from `g d`, coprime to B. Thus payment at this N would require `B|A₀`, already a II resplit at m since `k|X₀+H₀`. This finishes the proof.
 
-**Small slot check (illustration only, without the extra progressions).** At `p=409992752401` (primality by trial division), `v=t=1,s=8268,u=12397350` give `q=33071,r=4725,e=1,C=12398531`. The `i=0` turn has `l=1,b=3,β=34173296325,δ=1575,j=21695363,λ=1968`. At `k=14175`, `m=102498191644=2²·1181·2393·9067`, one can check both exclusions by looping over `z=2^a·1181^b·2393^c·9067^d` with `0≤a≤4,0≤b,c,d≤2` and testing that neither `z+m` nor `4z+1` vanishes modulo k. This example is not used to justify the prime construction.
+**Small slot check (EVIDENCE, illustration only, without the extra progressions).** Engine: Python exact integers via uv, no saved lane script; independent SymPy/Python replay in the [Opus audit](../../data/z121/xreview/REVIEW_FOLD_OPUS.md), appendix `replay3.py`. At `p=409992752401` (primality by trial division), `v=t=1,s=8268,u=12397350` give `q=33071,r=4725,e=1,C=12398531`. The `i=0` turn has `l=1,b=3,β=34173296325,δ=1575,j=21695363,λ=1968`. At `k=14175`, `m=102498191644=2²·1181·2393·9067`, one can check both exclusions by looping over `z=2^a·1181^b·2393^c·9067^d` with `0≤a≤4,0≤b,c,d≤2` and testing that neither `z+m` nor `4z+1` vanishes modulo k. This example is not used to justify the prime construction.
 
 **Remaining gap.** The decreasing procedure of §4 changes the actual two cusps with no change of level, but passage to H only controls the last matrix, not the winding already spent. Even testing a fresh local one-turn, (2)–(3) need the particular two divisibilities at m, and §5 rules out repairing an arbitrary success by retaining its trace (II) or slot (I or II). I cannot force a paying switch somewhere else at the prescribed prime.
