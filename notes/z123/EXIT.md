@@ -8,7 +8,7 @@ Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5–6,8,10,13, [MINWIND](../z11
 
 Scope: `p≡1 (8)` prime for §§1–5, `p≡1 (4)` prime for §§6–10. Full undeleted graph. At almost all these primes **all** odd O length minimizers lose all four exterior turn labels for the Type II or private Type I tests (§9). Neither a cheap T return nor a passing divisor at a general negative center is supplied. Not ES or eventual ES.
 
-Extension (§10 only): CONDITIONAL on the [FREEFORM](FREEFORM.md) §§6–11 hierarchy argument at `f6bac4fde` and its inputs (pending audit), plus §6's congruence gap: the two errors in (10) become `O_ε(p^ε)` for each `ε>0`. The independent `1/6+η` bounds above do not use FREEFORM.
+Extension (§10 only): CONDITIONAL on the [FREEFORM](FREEFORM.md) §§6–11 hierarchy argument at `f6bac4fde` with the phase-band correction `23be3f5bf` and its inputs (pending audit), plus §6's congruence gap: the two errors in (10) become `O_ε(p^ε)` for each `ε>0`. The independent `1/6+η` bounds above do not use FREEFORM.
 
 Review: cross-model Opus 5.5 [REVIEW_EXIT_OPUSC](../../data/z123/xreview/REVIEW_EXIT_OPUSC.md) at `7f3953ac2`, ACCEPT-WITH-FIXES for `aabfde090..7c69e0378` (§§6–8 and §0 edits) and `7c69e0378..cf24bb35c` (§7 variant, §9 and §0 edits); F1–8 addressed. §§6–8 interface, parameters, distance logic and sampled arithmetic replay; §9 line by line with finite inverse check, taking SWITCH label convention as given. Not a review of §§1–5 or §10. FLOW four-sheet proof details await the specialist.
 
@@ -304,7 +304,7 @@ Multiplication by the triple count suffices. This proves the claimed exception b
 
 ## 10. Balanced endpoints with a subpower middle
 
-**CONDITIONAL**, pending reviews of [FREEFORM](FREEFORM.md) §§6–11 at `f6bac4fde` (including its REDUCE, STRIP and UNWIND inputs). We use the **argument** for its cut hierarchy (6) and directed distance, not just its theorem on the two Jacobi sheets. Retain the independent §6 congruence gap. Then for each fixed `ε>0` and every sufficiently large prime `p≡1 (4)`, with the same minima and both O parity options as in (10),
+**CONDITIONAL**, pending reviews of [FREEFORM](FREEFORM.md) §§6–11 at `f6bac4fde` with the §8 item 3 and §10 phase-band correction at `23be3f5bf` (including its REDUCE, STRIP and UNWIND inputs). In particular fix the band from the compact cutoff **before** choosing the edge threshold, and the hole loss only afterwards; the retained comparison uses `c_i μ/2` before STRIP losses, not a uniform `μ/2`. We use the **argument** for its cut hierarchy (6) and directed distance, not just its theorem on the two Jacobi sheets. Retain the independent §6 congruence gap. Then for each fixed `ε>0` and every sufficiently large prime `p≡1 (4)`, with the same minima and both O parity options as in (10),
 
     L = 2√p + O_ε(p^ε),       t_min = √p/2 + O_ε(p^ε).
 
