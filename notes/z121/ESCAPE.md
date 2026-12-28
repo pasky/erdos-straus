@@ -200,3 +200,31 @@ At S there are `O_J(1)` targets, so choose r sufficiently large first. At each s
 ## 7. Gap
 
 The construction is for large r, not a classification of defect 5 when §1's simple test fails. The minimum extends to almost the square of the least nonresidue, **not** to the whole region `p>200 v²q²`. Both exponents were free even at the competing sites; fixing `t=v=1` instead would have removed most of the problem. A proof by a minimum still needs genuinely later moduli or different labels, or an exit not constrained by (2)–(3). In particular the moved lifts here have fixed list lengths, not unrestricted height, and no assertion is made about solving the unrelated shifts of the same p. ES remains open.
+
+## 8. Separate addendum after `dcdfff38b`: paying the exact REM family
+
+**Result (PROVED, elementary).** The defect-five terminals constructed in `notes/z121/REM.md` §3 at `a9ee07be0` have **two Type I exits at the same inverse label**, one using the large diagonal Q of the terminal, the other using only the supplied small data to select a split. They also pay Type II on Q. This uses just the planting congruences, not the avoidance proof or the auxiliary prime giving (★) there. It does not contradict REM's exclusion of Type II with a small diagonal.
+
+**Alignment at a general site.** Take any positive a, in particular the least third run `⌈w/ρ⌉`. Write
+
+    e=ρa−w,   K=4va−1,   X=(p+Q)/4,   Y=(pK+1)/4,   D=(QK−1)/4.
+
+A triple with first two denominators `X,pY` exists iff `D|Y²`: its third denominator must be `XY/D`, since `QY−X=pD`, and `KX−Y=D` gives the divisibility equivalence as `(K,D)=1`. Now
+
+    ρK=q+4ve,        qD−4vtY=v(e−t).                               (7)
+
+Consequently whenever `v²(e−t)²<D`, payment of this pair is **equivalent** to
+
+    e=t,      4vt/g | Y,     g=gcd(q,v).                            (8)
+
+Indeed `D|Y²` implies `D|gcd(D,Y)²`, which by (7) forces equality of the excess and t. At equality `D=4vtY/q` and `(q,t)=1` give exactly the other test. Sufficiency at `e=t` needs no size hypothesis. Under the geometric guards the size hypothesis holds in particular at `e=1`: `Q>4vtp/q`, `K≥3v` give `D>3v²tp/q−1/4>v²t²`. This distinguishes excess one from a generic Type I transition: for the pair above it needs **t=1** too.
+
+**Second split.** If `e=t`, then `qa+t=wK` and `4tY=q(uK−a)`. Thus another sufficient condition is `qa|Y, t|Y`: the divisors `qa,t` are opposite modulo K, giving
+
+    pY,    wY/(qa),    wY/t.                                      (9)
+
+In particular at `e=t=1` the divisibilities follow already from `(q,a)=1` and `p≡1 mod 4a`: the second identity gives `q|Y` and the pin gives `a|Y`. This needs neither `4|a` nor `p≡1 mod v`.
+
+**Application.** In REM §§3–3.1 take `q=f`, `t=1`, `ρ=5`, `w=(f+5)/(4v)`, `a=(w+1)/5`. For the arbitrarily large f there, take `f>80v`. We have `v≡3 mod 4`, `v≡1 mod 5`, `f≡−1 mod 16`, `f≡1 mod 5`, so `w≡−1 mod 20`. In particular `4|a` and `e=1`. Since `4a<f≤H` and f is prime, (7) of REM gives `p≡1 mod 4a`, hence (9). Also `p≡1 mod 16v`, so `Y≡va≡0 mod 4v`. Thus (8) pays on Q. In both triples `pY` is the only p-multiple for p sufficiently large: `p∤XY`, and `w<p`. The triples are distinct: `Y=qX/5` by `q+4v=5K`, so the small denominator `wY/(qa)=wX/(5a)` in (9) is strictly less than X, whereas `XY/D=qX/(4v)>X` in (8).
+
+Finally `p≡1 mod 80v`, so `u=(p+w)/f≡0 mod 20` and `Q=4vu−1≡−1 mod 80v`. Both tests (2) pay with `E=Q`. Type I is (8) again, with denominators `X,pfX/5,fX/(4v)`. In II the tuple is `(5,f,4v,u/20)`; both diagonals `Q,4f·4v·(u/20)−1` tend to infinity with p at fixed small data. The force here is the **particular** excess, parity and p pins. Neither (8) nor (9) obtains such a site at an arbitrary prime. The screens of §0 still apply: the families use the signed prime seed, no extra even multiplier is forced or used by the general tests, and there is no composite or (★) lower bound.
