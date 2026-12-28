@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On every complete paired-directed geodesic (f crossings positive, g crossings negative in the original orientation; EISEN §8), the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification. R2: cardinal ray hits on internal segments are exactly individual switches, permitting exact-grade splices of different trajectories via a directed connection of the marks.
+Result: On every complete paired-directed geodesic (f crossings positive, g crossings negative in the original orientation; EISEN §8), the modular unit J turns strictly forwards at every point. Such trajectories never encounter ramification. R2: cardinal ray hits on internal segments are exactly individual switches, permitting exact-grade splices of different trajectories via a directed connection of the marks, even anywhere within a polar half-plane (§5).
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, classical theta transformations and product, harmonic maximum principle, and elementary hyperbolic geometry.
 
 Scope: Geometric structure of the existing relaxation. Pointwise positive derivative on complete geodesics (irrational ends), not monotonicity on all directed polygonal paths and not a supply of fixed points. No ES or eventual ES claim.
 
-Review: cross-model [Opus at `eebff35cd`](../../data/z123/xreview/REVIEW_RAMIFY_OPUS.md), ACCEPT-WITH-FIXES (N1–5 addressed). §§0–2.1 line by line with independent float64 spot checks, including negative controls; EISEN conventions checked, not Thms 5.1 and 8.1 independently, nor MINWIND §6. R2 (§§3–4) not yet reviewed.
+Review: cross-model [Opus at `eebff35cd`](../../data/z123/xreview/REVIEW_RAMIFY_OPUS.md), ACCEPT-WITH-FIXES (N1–5 addressed). §§0–2.1 line by line with independent float64 spot checks, including negative controls; EISEN conventions checked, not Thms 5.1 and 8.1 independently, nor MINWIND §6. R2 (§§3–4) and the §5 extension using CURL's polar angle not covered by that review.
 
 Triage: NULL
 
@@ -177,3 +177,29 @@ For `j=1,2,3` use the following graph `H_j`. Keep the actual dual vertices whose
 For the proof connect actual phase points within each successive cell, crossing the indicated segments at their marked points. The resulting walk may have varying argument within the cells, but the **net** change in each is zero by the cell bound. This also covers marks on sides by approaching them from the designated interiors: at a starting mark the prefix may end just before the crossing or have just made it, and likewise at a terminal mark. Resolve coincidences of crossings by tiny local homotopies. Close inside O on the imaginary line. Reflection with reverse traversal preserves the crossing directions and angular increments. Thus the total increment is exactly `2π`, not just `0 mod 2π`, and all edge occurrences are physical. A forward result pays by EISEN §§6,8. For the signed result this is independent construction of the target given the angular connection; any use of THREE or LOAN would require aligning the actual reversed edges, not just their projected slits. ∎
 
 **No global join yet.** The section supplies both sets of marks, not a path between them at the desired cost. In particular having a common **argument** does not imply belonging to one cell or even one component. The following ray may cross dual edges backwards, as §3.2 shows. A test to try at an odd path is to reach the second mark by a signed connection whose only reversed stretch lies in one actual half of the path in THREE §12; that would be a descent or a payment, not a consequence of merely counting branch points.
+
+## 5. Widening a ray to a whole polar half-plane
+
+Use the polar angle `θ(M)=arg(a+d+i(c−b))` of [CURL](CURL.md) §1 (`b59c1d8ad`), interpolated by individual shears across edges. We have the following **coherent** estimates, both lifts started at zero on the imaginary segment:
+
+    |θ(M) − arg J| < π,    and  < π/2 at every cardinal hit.        (10)
+
+They hold at all finite points of a cell including the sides. In particular the §4 splice remains exact with **any path of the original graph in the open polar half-plane**
+
+    Re( i^(−j) (a+d+i(c−b)) ) > 0.                                 (11)
+
+One need not stay on cells, let alone edges, hit by the ray. For `j=2` this means just negative trace. As in §4 a directed passage pays, a signed passage gives a signed target. The two arms are independently supplied; neither the connection nor the financing of any backwards steps is proved here.
+
+**Proof.** Identify the real row `(l,k)` with the complex number `k+i l`. Right multiplication by M acts in these coordinates by `L_M=[d,b;c,a]`, whose polar angle is θ. Write `P_z` for the real matrix of `(l,k)↦(lz+k)T(z)` in the same convention. Its diagonal entries `Re T` and `Im(zT)` are positive, and each dominates the off-diagonal entry **in its row** in absolute value, strictly in the interiors and at least one strictly on a finite side, by §4. Equation (9) gives
+
+    P_z L_M = J P_w,                                                (12)
+
+where J acts by complex scalar multiplication. This persists through a side change by a shear. For example, on changing `z=G z′` to `z′`, `M′=M G`, we have `L_{M′}=L_G L_M`, `P_{z′}=P_z L_G⁻¹`. Interpolate G linearly from the identity. Its inverse also interpolates linearly, so the corresponding frame interpolates linearly too, preserving row dominance, positivity and at least one strict inequality. The other chart is identical with the inverse change on the right of `L_M`. This interpolates the **chart change** at a fixed point, not the physical path inside a cell.
+
+In complex coordinates a real matrix acts by `ξ↦α ξ+β conj ξ`. With positive determinant, `|β|<|α|`; α of `L_M` is `(a+d+i(c−b))/2`. Write `α_z,β_z` for the frame coefficients. For a frame as above `|arg α_z|<π/4` by row dominance (modulus of the difference of the off-diagonals less than the trace). The linear coefficient of `P_z⁻¹ J P_w` is
+
+    (conj(α_z) J α_w − β_z conj(J) conj(β_w))/det P_z.
+
+The second summand is strictly smaller in absolute value than the first. Thus its effect on the argument is strictly less than `π/2`, giving the first inequality of (10) modulo `2π`. By continuity through the interpolation it holds on the actual lifts as claimed.
+
+At a cardinal hit write `J=|J| C` for a signed quarter-rotation. Then `C⁻¹ L_M=|J| (C⁻¹ P_z C)⁻¹ P_w`. The conjugated frame has the same row dominance properties. The product on the right has positive trace: in the adjugate product the two positive diagonal products dominate the corresponding off-diagonal products by row dominance, at least one strictly. This gives the second inequality of (10). Finally a §4 joining path in (11) has polar lift in `((j−1)π/2,(j+1)π/2)` throughout, by the straight shear interpolation and (10) at the first mark. At the second mark (10) forces exactly the intended argument, not a different lift. This proves the widened splice. ∎
