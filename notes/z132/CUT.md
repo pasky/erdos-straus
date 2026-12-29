@@ -141,3 +141,23 @@ Then `x₂=bs V` with `n_s V=p+d c²`, hence `(c,V)=1`. The displayed credit is 
 By (5) at least half the incidences have `I_b<⌈l^7⌉` or at least half have `I_b≥⌈l^7⌉`. In the first case there are `≫|Ω| l^−8` distinct b. The deletions in §§3–4 cost `o(|Ω| l^−8)` **before** requiring any q, so (4) follows. In the second case there are `≫|Ω|/L=X^{.999−o(1)}` distinct b with (1), each already having a first arrow of (4). Apply §1 separately at each. This proves the dichotomy. ∎
 
 In particular the high-multiplicity outcome need not meet (6) at any of its selected b by this argument: the available exception estimate `T^−1.98` exceeds `1/L`. Conversely in the diffuse outcome neither debt drop was shown to be a fixed power of the preceding debt. The two outcomes are not mutually exclusive and the auxiliary hash does not remove this gap.
+
+## 5. A test for using a previous arrival instead of t
+
+**PROVED, elementary and Kneser; application relative to CHARGE §3.** This does not close the gap in §4. Fix a b with (1), and choose `Y′≥X` with `V=log Y′`. From the available q reserve an odd number of them for a base product `m₀=P∏q`, and make J disjoint further blocks of `⌈2V⌉` distinct unused q each, with `J≥4`. The letter J here is not the bank size of §2. Let ℬ be any collection of integers `Y′<B′≤2Y′` coprime to `m₀` and all the block primes. One may require a congruence on B′ or intersect with any set of arrivals. Put
+
+    Δ=max(1, max_{1≤u≤exp(5lV)} #{B′∈ℬ:B′|u}).
+
+Apart from `O(Y′Δ/J)` values of B′, the following holds. If no product m of `m₀` and even subsets in the blocks satisfies `m≡−1 mod 4gB′`, then in
+
+    G=ker[(ℤ/(4gB′))^× → (ℤ/(4g))^×]
+
+there is a subgroup of index between 2 and `J/2`, **not** containing `−1/m₀`, which contains **all pair products of distinct primes** within each of at least half the blocks. Here `m₀≡−1 mod 4g` by construction, and all pair products belong to G. In particular this is a joint obstruction, not a separately chosen subgroup at every block.
+
+**Proof.** Each block has `N=2^(⌈2V⌉−1)>Y′` distinct integer even-subset products, all `≤exp(5lV)` by (1). In this block the total number of ordered collisions modulo `4gB′`, summed over ℬ, is `≤2Y′N+ΔN²≤3ΔN²` by charging differences. Fewer than `8Y′/J` residues costs more than `JN²/(8Y′)` collisions by Cauchy. Summing over blocks and removing `O(Y′Δ/J)` moduli leaves at least half the blocks with at least `8Y′/J` residues each.
+
+Let H be the stabilizer in G of the product set of **all** blocks (no base product). As `|G|≤B′≤2Y′`, Kneser's bound as in §1 forces `|H|≥4Y′/J`. This product set contains 1, hence H; it omits `−1/m₀` by hypothesis. Thus `2≤[G:H]≤J/2`. Each block not contained in H meets at least two H-cosets, since the empty subset is allowed. By the same Kneser bound their number is at most `[G:H]−1`. This gives the pair condition. ∎
+
+For primes B′ one has `Δ≤5l`. Requiring at most k prime factors with multiplicity gives `Δ≤(1+8lV)^k` by counting products of at most k prime divisors of u. With all prime factors at least `exp(V/w′)` for `w′≥1`, there are at most `5lw′` available primes and at most `2w′` per B′ with multiplicity, giving `Δ≤(1+5lw′)^(2w′)`. The exception estimate is **absolute**, without a density factor for any prescribed progression.
+
+For the application keep the total q count `≤⌈l^7⌉`. If B′ is an earlier strict arrival and the congruence succeeds, `H=(m+1)/4` in (2) is divisible by B′. Thus the second level of (2) alone appends a strict drop to b whenever `B′>b`: `m|F`, `g|H` and `m=p^o(1)` suffice for the lock. But at `V=l²` even for primes the bound above with `J≤I_b/(2V)` on the incidence list of (5) does not justify deleting `o(Y′/L)` values, quite apart from the subgroup issue. No charge against the actual earlier arrival set or assertion that its elements are prime or rough follows here.
