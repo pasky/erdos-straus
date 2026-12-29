@@ -8,11 +8,13 @@ Label: PROVED rel. Dirichlet, reciprocity, PNT, Gallagher (G) including Landau�
 
 Scope: A prescribed p, not an average over inputs. No ES proof or disproof, no bounded cap. The offset is not proved polynomial in q and in the unconditional version need not be below p. Root support unrestricted. The capped and funded words need not be equal before powering.
 
+Extension (§§8–9): The **cap rate** holds without GRH at `U=⌈log ℓ⌉` for any large least nonresidue ℓ, with `log k ≪ U^51`, by changing the prime pivot; and at `U=⌈log rad(n)⌉` for every integer `n>1` as its radical grows. At `U=⌈log₂ rad(n)⌉` the all-integer assertion is relative to Lean-checked Dirichlet GRH. Label: PROVED rel. the §0 inputs as applicable and z81 P (Linnik) for a bounded-carrier fallback. These are **not** single-prime-root bounds. For composite n we scale a packet from a prime divisor, not a strict-type or offset assertion on n.
+
 Review: none
 
 Triage: RECORD (proposed, internal comparison only)
 
-STATUS delta: §1B add `log(1+e*(p)) ≪ log U · log₂ U` at `U=log q` for q the least `3 mod 4` prime nonresidue at `p≡1 (8)`, hence also `U=log p`; relative to Lean-checked Dirichlet GRH (unrefereed) take `q=ℓ` the least nonresidue, hence also `U=log₂ p`. Same packet `log(4x−p) ≪ U^51` as U grows. Retain the polynomial-q and bounded-root-support trades of z120 P and the other simultaneous bounds. See §§1–7 for scope and inputs.
+STATUS delta: §1B add `log(1+e*) ≪ log U · log₂ U` at `U=log rad(n)` for all integers n as the radical grows, also `U=log ℓ` for prime `p≡1 (8)` as its least nonresidue ℓ grows (same prime packet `log(4x−p) ≪ U^51`). At `U=log₂ rad(n)` for all integers rel. Lean-checked Dirichlet GRH (unrefereed). Retain z85 A for prime-power roots, z120 P and the other simultaneous bounds. Inputs and distinctions §§1–9.
 
 |Screen|Application|
 |---|---|
@@ -142,3 +144,40 @@ For bounded q in the first version take `k=q` and raise the squarefree kernel of
 The comparison is on cap alone. It replaces the unspecified large power C of `log U` in z85 B and [z120 SYNTHETIC P](../z120/SYNTHETIC.md) by the order `log U · log₂ U` at the indicated scales. This is even below the `C>2` log-cap comparison under Chowla in [z82 CAP_CONST](../z82/CAP_CONST.md), but **not** with the same support or offset guarantees. SYNTHETIC P keeps a prescribed prime nonresidue in at most three root primes at a polynomial shift, and z85 A keeps a single prime in the root. None of that follows from the present argument. Here `q=ℓ` without GRH only when `ℓ≡3 (4)`. The order `log U · log₂ U` for the common exponent's logarithm is natural for full-support synchronized subset methods: covering a group of size ≥q requires at least `log q/log 2` independent binary slots, whereas there are at most `τ(h)` different primes with `(t−1)/2|h`; apply the classical maximal divisor bound as in [z80 BEYOND_34 §12](../z80/BEYOND_34.md). This is **not** a lower bound for the actual cap or for sparse single-target methods.
 
 For ordinary ES it remains to pay the odd components at the primes of S within the actual signed interval. The available G and correction primes need not do that: even the whole generating set can miss −1, as in [z81 CAP_ZERO §3](../z81/CAP_ZERO.md). Neither abundance of roots nor a small subgroup index has been substituted for divisor occurrence. [z116 REMDESC §22](../z116/REMDESC.md) controls much shorter forced lists; [z86 PAYMENT A](../z86/PAYMENT.md) is a warning against any deduction of cap zero (or bounded cap) at levels bounded solely this way in ℓ. The large-p separation ensures room for our offset in the GRH case, not an extraction of an integral solution from it.
+
+## 8. Unconditional least-nonresidue scale: put ℓ in x instead
+
+**Theorem.** For a prime `p≡1 (8)` let ℓ be its least nonresidue, of either odd class mod 4. For large `U=⌈log ℓ⌉`, unconditionally in the sense of §0, both conclusions of §1 hold at **a different prime pivot** `q>ℓ`, `q≡3 (4)`, `log q≪U`, with `log k≪U^51` and `log(1+cap) ≪ Z`. Here q is not promised to be a nonresidue, but ℓ divides x exactly once. The offset need not be below p without the small-ℓ hypothesis. The pivot trade is relevant because (3) at primes `3 mod 4` has no real-character problem.
+
+We prove a uniform auxiliary form for §9. Take **any** integer U large and any squarefree M with all prime factors at least p, `M≤exp(U)` (allow `M=1`). Assume
+
+    exp(C Z) < ℓ ≤ exp(U),       Z=log U · log₂ U,                   (7)
+
+where C is sufficiently large, fixed after §2, independent of p and U. We can ensure `(x,M)=1`. For the theorem use `M=1`; then (7) holds eventually.
+
+Use §2 with this U. Reserve at least half the donors on which `(ℓ/t)` is constant. Use the second moment in §3 on these donors (with their reduced population in that estimate) to choose `b=r s` of the same size, with `(b/t)=−1` on at least a quarter of them. There is **no** q sign to prescribe. By (7) all these primes and `r,s` lie below ℓ, hence have positive character at p. Take the same number and size of blocks as before out of the retained donors T, and put
+
+    m₀=8 (bℓ)² M,      log m₀ ≤ 4U
+
+for sufficiently large U. As in §6 choose one value a modulo `m₀` of probability `≥1/(2φ(m₀))` for the product A of a uniform subset of T, now always taking **even** subset size. In particular `a≡1 (4)`. This is the marginal distribution, **before** choosing the correction primes.
+
+By CRT and Linnik choose a prime `q>ℓ`, `q≠p`, `log q≪U`, with
+
+    q a ≡ 3 mod 8,          q a ≡ −p+bℓ mod (bℓ)²,
+    q a ≠ −p mod l for every prime l|M.                              (8)
+
+These are compatible reduced classes: `(M,2bℓ)=1`, every l in M is odd, and the product digit at `bℓ` is a unit. At 2 take a lift to a power of two in `(8ℓ,16ℓ]`, using two different representatives greater than ℓ so at most one resulting prime can be p. This gives `q≡3 (4)` as required.
+
+Now apply §§4–5 with this q and U. All the bounds persist: in (3) the conductor log is still `O(U)` and the q part nonreal. In the subset coverage argument take `n=⌈20(U+log q)⌉=O(U)` rather than `⌈20U⌉`, so the sum over `<q` characters is still negligible. The purely quadratic test in §5.2 should use `⌈100(n+U)⌉` primes per block; their log product remains `O(U Z)` and `φ(m₀) 2^n 2^(−100(n+U))` is exponentially small. The enlarged old modulus changes none of §5.1. Formula (5) now supplies a subset of T with this **same a** and `A≡−p/q mod D`. Set `S=A`, `k=qS`, `x=(p+k)/4`, `h=H`; no helper t′ is needed. By (8) x is odd, coprime to M, and divisible exactly once at each prime of `bℓ`. We also have `D|x`, `(k,px)=1`, and S is squarefree with **even** number of prime factors.
+
+The signs needed for (6) can be adjusted independently. Indeed for any odd prime `l|x`, `(l/k)=(−k/l)=(p/l)` by `k≡3 (4)`. Thus `(ℓ/k)=−1` and `(b/k)=+1`. The signs of each of ℓ,b are constant on the t coordinates, hence multiply to +1 there. It follows that `(ℓ/q)=−1`, `(b/q)=+1`. Start with the squarefree kernel of x. If needed, remove ℓ to make its q sign negative; then if needed remove b to make its common sign on T's **selected** primes negative. This is possible since x itself has positive sign at all selected t, `(b/t)=−1` there, and both factors being removed were present to exponent one. If S is 1 there is no second requirement. This gives G with (6), and its used primes have the parity of their valuations in x. The two budgets in §6 apply literally.
+
+## 9. Every integer, including the linkage at the scaling primes
+
+**Theorem.** At `R=rad(n)→∞`, `n>1`, we have `log(1+e*(n)) ≪ log U · log₂ U` with `U=⌈log R⌉`, or with `U=⌈log₂ R⌉` relative to the Dirichlet GRH input of §0. This improves the *rate* of z85 A and the comparison with Chowla's hypothesis in z82 Q, not their single-prime support. No bound of three on the support as in SYNTHETIC P, nor preservation of that theorem's polynomial-in-ℓ height, is asserted.
+
+Let p be the smallest prime factor. If `p≢1 (8)` use the classical integral solution (Mordell) and scale. Otherwise it suffices to find a packet at p whose denominator root is coprime to R. Scaling the three denominators by `n/p` then preserves the reduced denominator of the third and the linkage to the second. Merely having a square denominator before scaling would not justify this.
+
+First take `U=⌈log R⌉` and the least nonresidue ℓ at p. If (7) holds, apply §8 at `M=R`. The root is supported on x, coprime to R by construction. If `ℓ≤exp(C Z)`, z81 P at ℓ gives both cap and offset bounded by `exp(C₁ Z)` for some absolute `C₁` (the first prime costs `O(ℓ^L)` by Linnik, the optional lift a factor `≤ℓ^13+1`). If `p>2 exp(C₁ Z)` this gives `x<p` and coprimality since the root is supported there. Otherwise take the direct packet at the least prime `3 mod 4` nonresidue `q₀<p` from §7, which has `x<p` and cap `O(q₀)`, as required. The other inequality `ℓ≤exp U` is automatic.
+
+For `U=⌈log₂ R⌉` use the prime packet of §8 directly at its own scale `⌈log ℓ⌉` for large ℓ. By LLS this scale is `O(log₂ p)` and thus `O(U)`, and its offset is `p^o(1)`. For bounded ℓ use the z81 P fallback, which again has `x<p` at sufficiently large p. For the remaining bounded p use the direct `q₀` packet. This handles arbitrarily large R even when p stays bounded. All scalings are from a prime factor, not assertions about strict solutions at composite or square inputs.
