@@ -4,7 +4,9 @@
 
 Result: At each sufficiently large hard prime, one can pool the first-drop constructions over products P of small split primes to obtain at least `X/(B L^.10)` **weighted** arrivals `X<b<2X`, `B|b`, with the precise local divisor weight W in §1.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. No effective onset.
+Result (§4): Arbitrary per-block profiles in `[.5,1]`, including arbitrarily small log loss in (1) **with the corresponding changed weight**. One can also prescribe a progression of b and enlarge the first debt with combined log exponent up to, but not including, the root entropy.
+
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. §4 uses also an elementary second moment on the circle. No effective onset.
 
 Scope: A previously available strict first drop between selected levels, now with a weighted density in a much larger ambient set. Not an unweighted count of this order, not a second drop by itself, no minimum over levels, no compactness or ES conclusion.
 
@@ -101,3 +103,33 @@ To estimate the sum, in each block the split primes in M have `∑ 2/r=(h+o(1))w
 This proves (1). ∎
 
 The saved power of L concerns an incidence count: if all actual arrivals were bad for a prospective exit, that bad set would have to support the left side of (1). Ruling this out requires a weight-compatible estimate, not the unweighted density of the bad set.
+
+## 4. Variable profiles and the entropy range for prescriptions
+
+Retain §1's setup except that the N blocks may have arbitrary fixed positive widths `h_i` summing to `1−η`, with counts `⌊a_i h_i w⌋` for arbitrary fixed `a_i∈[.5,1]`. Use these counts **both** in the definition of arrival and in W. Set
+
+    C=∑ h_i a_i,      E=η+∑ h_i D(a_i).
+
+Let `0<ε<C log 2` be fixed. Take `Z≥1` real and `B≥1` integral with `BZ≤L^{C log 2−ε}`. In the definition of arrival change the range to `32ZX<m≤64ZX`. Then uniformly for any integer v,
+
+    ∑_{X<b<2X, b≡v mod B, b an arrival} W(b) ≥ (X/B) L^{−E+o(1)}.     (4)
+
+In particular `H/b>4Z`. Taking all `a_i=1` leaves loss η, arbitrarily small, but a weight counting **more selected primes per divisor**: the greater possible multiplicities cannot be ignored. This is not a statement that the left side of (1) with its *original* W has this size. No control of the next payment is required in (4).
+
+**Proof.** We have `J=Cw+O_N(1)`. To keep the root count all the way up to the stated exponent we give a short random-translation argument. Compare [COVER](COVER.md) §1 at `d0f247406`, which gives arbitrary log-power savings on the exceptional probability for hitting every arc. Here we only need exceptional probability `o(1)`, but we need many roots in the chosen arc.
+
+Write `0≤v<B` without loss, `b=v+Bz`. As in §2 let q vary over split primes, now in `(Q,2Q]` with `Q=32ZX/P`. On fixing either orientation at q, the fractions `z/m` for roots `b²≡−4p mod m`, with `0≤z<m`, are a translate of the subset sums on the circle of
+
+    U_r = [2 u_r · inverse(B(P/r)q mod r)]_r / r,       r|P prime,
+
+where `u_r` is one fixed local root of `−4p` and brackets mean least nonnegative residues. This follows by CRT, switching one orientation at a time. The translation can depend arbitrarily on q. Over uniform units q mod P these variables are independent uniform **nonzero** grid points at their respective denominators. We prove that outside probability `o(1)` under this law, every open arc of length `T≥1/(64BZ)` contains `≫2^J T` of the subset sums; all constants may depend on fixed parameters.
+
+Put `λ=L^{−C log 2+ε/2}`. Reserve `K=⌈10/ε⌉` of the variables. The first `J−K` give `R=2^{J−K}` subset sums, and let A(t) be the fraction of these in `(t,t+λ)` modulo 1. Then
+
+    E ∫ (A(t)−λ)² dt ≤ λ/R + O(λ L^{−20}),
+
+with normalized circle measure. Indeed diagonal pairs contribute `λ/R`; for two distinct subsets, condition on every variable except one in their symmetric difference. Their difference is uniform on a translated punctured grid of denominator `≥L²⁰`, so the expected overlap of their λ-arcs is `λ²+O(λ L^{−20})` by integrating the grid count over one arc. Since `Rλ≫L^{ε/2}`, the set `A(t)<λ/2` has expected measure `O(L^{−ε/2})`. Outside probability `o(1)` its measure is at most `L^{−ε/4}`. It has `O(R)` components, counting also possible isolated endpoints.
+
+Condition on such a first sample. For each point t of a regular grid of mesh at most `λ/2` and size `O(1/λ)`, the chance that **all** K separate translates `t−U_r` by the reserved variables belong to this bad set is at most `(L^{−ε/4}+O(R L^{−20}))^K`. Their independence here concerns the K singletons, not all subset sums. By a union bound, outside probability `o(1)` every grid point admits a reserved variable with `A(t−U_r)≥λ/2`. Hence every arc of length `3λ` contains at least `Rλ/2` subset sums by using that singleton and the first variables. Packing disjoint such arcs gives the claimed lower bound since `T/λ→∞` uniformly and K is fixed. Distinct signs give distinct sums by CRT.
+
+The full-circle property transfers to all but an `o(1)` fraction of the split primes q by §2's uniform unit progression estimate. Therefore the intersection with (2) still has positive proportion. Apply the lower bound in the arc `X<v+Bm(z/m)<2X` of length `X/(Bm)≥1/(64BZ)`; it lies inside the unit interval. The resulting `≫2^J/(BZ)` roots per such q are multiplied by `≫ZX/(PL)` choices of q, cancelling Z. The larger H and m change the lock bounds of §2 only by `p^{o(1)}` factors. The `O(1)` choices of q per b and the factor W in (3) persist with `y=32ZX/q`. Finally the same block sum as §3 with `a_i,h_i` gives exponent `∑ h_i a_i(1−log a_i)=1−E`. This yields (4). ∎
