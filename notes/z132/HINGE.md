@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: For **almost every** prime `p≡1 mod 4` there is a direct Type II transfer from a power-sized **unrestricted minimum** y to one that both credits y and retains the actual denominator `pC` of the old minimizing triple. Indeed `≫log p` parameter pairs in §3 work. This occurs at **equality** in [EIGHTH](EIGHTH.md) §5's necessary bound `hk′≤v` (outside its power exceptions). Below equality there is only one further algebraic form outside power exceptions, also attained at genuine minima on progressions. A second construction (§5) gives **two power-factor drops ending in payment** at almost every such prime. The displayed final lift keeps the **entire** preceding credit and its second denominator; both unpaid minima are unique.
+Result: For **almost every** prime `p≡1 mod 4` there is a direct Type II transfer from a power-sized **unrestricted minimum** y to one that both credits y and retains the actual denominator `pC` of the old minimizing triple. Indeed `≫log p` parameter pairs in §3 work. This occurs at **equality** in [EIGHTH](EIGHTH.md) §5's necessary bound `hk′≤v` (outside its power exceptions). Below equality there is only one further algebraic form outside power exceptions, also attained at genuine minima on progressions. A second construction (§5) gives **two power-factor drops ending in payment** at almost every such prime. The displayed final lift keeps the **entire** preceding credit and its second denominator; both unpaid minima are unique. **At a prescribed prime**, the low-price, low-debt version of this final move is equivalent to a short ★ hit with one parity condition (§6), with no exceptional primes above an absolute threshold.
 
-Label: §§1–2 and §4 PROVED elementary, §1 relative to EIGHTH §5 at `aaa59e166` (divisor bound, CRT and Rankin), §4 progression supply relative to Dirichlet and CRT. §3 PROVED relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT, partial summation, Cauchy–Schwarz, elementary divisor and squarefree counts and CRT. §5 PROVED relative to §3's standard inputs plus [CHARGE](../z129/CHARGE.md) §3 (elementary lock), Mertens and the fixed-AP PNT. Neither almost-all construction relies on the exclusions or analytic inputs of EIGHTH. No GRH or prime-values hypothesis.
+Label: §§1–2 and §4 PROVED elementary, §1 relative to EIGHTH §5 at `aaa59e166` (divisor bound, CRT and Rankin), §4 progression supply relative to Dirichlet and CRT. §3 PROVED relative to Bombieri–Vinogradov, Brun–Titchmarsh, PNT, partial summation, Cauchy–Schwarz, elementary divisor and squarefree counts and CRT. §5 PROVED relative to §3's standard inputs plus [CHARGE](../z129/CHARGE.md) §3 (elementary lock), Mertens and the fixed-AP PNT. §6 PROVED elementary, using §2. Neither almost-all construction relies on the exclusions or analytic inputs of EIGHTH. No GRH or prime-values hypothesis.
 
 Scope: Positive transfer on a distribution family, **not** at every prescribed prime. Counts of parameter pairs, not of distinct starting minima. Partial credit is essential to these examples. No ES exceptional-set improvement or priority claim. In the positive result the old minimum is manufactured from data giving a classical two-divisor payment already. No descent from arbitrary states.
 
@@ -168,3 +168,41 @@ For clarity, conditional variance is bounded by the sum of conditional second mo
 by CRT, independent of the fixed class. Summing this bound costs `O((log P)·1·1²)` by the same reciprocal sums. Hence the model variance is `O_λ(log P)`. As in §3 BV transfers both moments to actual primes, now with pair moduli at most `16λ P^.104` and multiplicities at most `τ(modulus)^6`; use the identical weighted error proof with a larger fixed log power. This proves supply outside a relative `o_λ(1)` in each fixed split class.
 
 Apply this last result to any finite list of distinct λ, covering all but a proportion `2^{−#list}` of the primes `1 mod 4` up to `o(1)` by CRT and the fixed-AP PNT. Take the limsup before enlarging the list. This proves the theorem without any uniformity in λ. ∎
+
+## 6. A pointwise converse when no credit is released
+
+This last result is independent of every prime-distribution and exceptional-set argument above. Write ★ as in FRONTIER §2.1, with variables A,B,t. Take any sufficiently large prime `p≡1 mod 4`.
+
+**Equivalence.** The following are equivalent:
+
+1. An unpaid lift (1) with `hv,y≤p^.06` attains the unrestricted minimum at its direct level. At a direct level there is a paid Type II lift (debt one) with the **same second slot** `pC`, whose credit is divisible both by the old credit Gd and by the old debt y.
+2. There is a solution
+
+       p=4ABt−A−B,       A<B,      A+B≤p^.06,
+       A=g b²,      g squarefree,      bt even.                       (15)
+
+The orientation in 1 matters: in the paid lift `pC` is the **second** denominator as written in (1). We do not merely require an unordered coincidence. The debt and credit divisibilities are separate, not product divisibility.
+
+**Rigidity.** In fact suppose only that `hv,y≤Z=p^.16`, the old triple is unpaid, and an integral solution keeps `pC` with a direct denominator `x′` divisible by Gd. We do not assume minimality for this part. Put `x′=Gd w`, `j=v−w`. From (1), `n=4C−1`, `k′=4x′−p` and the integral last denominator we have
+
+    R′=C k′−x′>0,     R′|C x′,      R′|C².
+
+Indeed the remaining unit fraction is `R′/(pCx′)`; `p∤R′` since `4R′=n k′−p`, `nv=hp+dY` and `p∤k′dY`. The last divisibility follows from `R′|Cx′` and `(k′,x′)=1` by `C² k′=C x′+C R′` (a prime dividing both R′ and k′ would divide x′). Thus
+
+    a=R′/(Gd)=h k′−w | h²Gd,     a=dY−(4C−1)j=d(Y−4hGj)+j.            (16)
+
+If `j=0`, then `Y|h²G` would pay the old triple since `(h,y)=1`, impossible. Moreover
+
+    a | h²G j,          a | h(dY+j),                                (17)
+
+by (16) and `a|hC`.
+
+If `j<0`, then `a≥(4C−1)|j|`, so `|j|≤h` and the first part of (17) gives `d≤h²`. But `a≫p/Z` since `C=hx/v`, whereas `h|dY+j|≪Z⁵=o(p/Z)`. Thus `dY=−j`, whence `a=4C dY|hC`, impossible since `(h,y)=1` and `y>1`.
+
+If `j>0`, then `j<v` and positivity gives `4hG<Y+j/d≤2Z²`, so `a≤h²G j≪Z³`. Now `d=x/(Gv)≫p/Z³` and `Z⁶=o(p)`; hence (16) forces `a=j` and `Y=4hG j`. Again `(h,y)=1` gives `h=1`. This is precisely the equality row, now with no exceptional primes.
+
+**From 1 to 2.** A Type II lift of debt one has credit dividing its direct denominator and also the second denominator divided by p. Thus 1 gives the hypotheses of rigidity. Its new credit must equal `C=Gd`. With `A=j`, `B=w`, we have `k′=v=A+B`, `R′=CA|C²`, so `A|C`, say `C=At`. Now `x′=CB`, `p=4CB−v`, `k=v+4CA<p`, so `A<B`. If a prime ℓ has `ℓ²|G`, then `Y=4GA` implies `ℓ|y`, and replacing `(G,d,y)` by `(G/ℓ²,dℓ²,y/ℓ)` in (1) gives a lower debt at the same direct level, contradicting minimality. Thus `G=g` is squarefree; hence `A=g b²` and `y=2gb`. The remaining condition `y|C` says exactly `2|bt`.
+
+**From 2 to 1.** Put `v=A+B`, `C=At`, `G=g`, `d=b² t`, `y=2gb`, `h=1`. We have `(A,B)=1` by primality and size; v is odd, so `(y,v)=1` and `v≡3 mod 4`. The bound `y≤2A<v` holds. Then `x=Cv`, `k=4x−p=v+4CA<p` since `B>A` and `C≫p^.94`. We get the unpaid lift (1) (its third denominator is `pv/(4A)`), uniquely minimizing by §2. At `k′=v` take `x′=ABt`, coefficient t and root A. This is a paid Type II lift with gcd A and quotient one, second slot `pAt`, credit C, and `y|C`. This proves the equivalence. ∎
+
+**Interpretation.** Even before invoking any population bound, this kind of transfer at small height imposes a tied divisor condition, rather than providing a way around it. The price and debt limits concern the **old** lift. Neither (15) at every large p nor a pointwise extension of (9) is claimed.
