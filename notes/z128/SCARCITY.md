@@ -2,21 +2,21 @@
 
 ## §0
 
-Result: The same-rich-level question in FRONTIER §7 after z127 has a negative answer: outside a power-saving exceptional set of primes **no** ES solution contains **any** window denominator with as many distinct squarefree divisors as [BANK §8](../z127/BANK.md) supplies, and in fact almost everywhere all linear-size denominators have only polylogarithmically many divisors.
+Result: The same-rich-level question in FRONTIER §7 after z127 has a negative answer: outside a power-saving exceptional set of primes **no** ES solution contains **any** p-free denominator `x≤Cp` with as many distinct squarefree divisors as [BANK §8](../z127/BANK.md) supplies, and in fact almost everywhere all such denominators have only polylogarithmically many divisors.
 
-Label: PROVED rel. the classical divisor bound, Mertens, PNT in fixed progressions and the elementary moment of [z80 EXTREME §1](../z80/EXTREME.md), with [z81 GEOM_COMB §7](../z81/GEOM_COMB.md) a related gap application. No novelty claimed for reverse incidence. The conclusion is about transfers, not ES exceptions.
+Label: PROVED rel. the classical divisor bound, Mertens, PNT in fixed progressions and the elementary moment of [z80 EXTREME §1](../z80/EXTREME.md). Credit: §§1–2 apply the sparse-set transfer from that section and its §7 coverage lemma; [z81 GEOM_COMB §7](../z81/GEOM_COMB.md) is a related gap application. No novelty claimed for reverse incidence. The conclusion is about transfers, not ES exceptions.
 
-Scope: All positive triples, both types, any slot x≤Cp prime to p (C fixed). Not a theorem about p times a slot, or a changing level with no richness requirement. No change to either LEAST record, BANK's supply or the implication from a paid root. In particular leaving the level, thinning it, or restricting to a sparse set of hard inputs are **not** ruled out. ES remains open.
+Scope (§§1–2): All positive triples, both types, any slot x≤Cp prime to p (C fixed). Not a theorem there about p times a slot, or a changing level with no richness requirement. No change to either LEAST record, BANK's supply or the implication from a paid root. In particular leaving the level, thinning it, or restricting to a sparse set of hard inputs are **not** ruled out. ES remains open.
 
-Result (§3, PROVED rel. PNT, elementary divisor bounds, quadratic Gauss sums and reciprocity): With the odd primorial F through δ log X planted (`0<δ<1/4`), at almost all primes 1 mod 4 in `(X,2X]` the minimum Type II state cost is `F/2^{ω(F)}` up to log powers, even allowing all p-free levels with x≤Cp for the lower bound. This is a separate almost-all result, not a STATUS record.
+Result (§3, PROVED rel. PNT, elementary divisor bounds, quadratic Gauss sums and reciprocity): With the odd primorial F through δ log X planted (`0<δ<1/4`), at almost all primes 1 mod 4 in `(X,2X]` the minimum Type II state cost is `F/2^{ω(F)}` up to log powers, with the lower bound covering every k with **F|x** and x≤Cp. This is a separate almost-all result (BARRIER-SCOPED; STATUS delta none).
 
 Result (§4, BARRIER-SCOPED, STATUS delta none): Outside a power-saving exceptional set **no** mark even shares **one** label with **any** BANK §8 start of (9), in any of the nine pairs of positions (PROVED rel. REMDESC, elementary bounds and quadratic ideal theory). Not a multi-step trap.
 
-Review: cross-review in progress.
+Review: Cross-lab Opus. The immediate §§1–2 target correction at `9d04ddbe1` preceded review. [A](../../data/z128/xreview/REVIEW_SCARCITY_OPUS.md) `debf895b2` and [B](../../data/z128/xreview/REVIEW_SCARCITY_OPUSB.md) `0535d6e9c` ACCEPT-WITH-FIXES, §§1–2 by hand, A tested 123,659 incoming pairs and B 5,278 small solutions. Neither re-audited the EXTREME moment proof or the construction in BANK. At `616bc4304` [C](../../data/z128/xreview/REVIEW_SCARCITY_OPUSC.md) `2b831fef6`, [D](../../data/z128/xreview/REVIEW_SCARCITY_OPUSD.md) `e673f8b4f` and [E](../../data/z128/xreview/REVIEW_SCARCITY_OPUSE.md) `c1d4ffb7c` checked §3, including the CRT and variance argument, ACCEPT-WITH-FIXES. Toy arithmetic checks only, no numerical test of the asymptotics. §3.2 makes the disjoint-interval reason for the original charge explicit in response to E F3.
 
 Triage: REFUTATION of the proposed universal same-rich-level target (posed as a question, not a theorem), scoped to retention of the richness. No STATUS theorem downgraded.
 
-STATUS delta: §4 record the distinction between the false target and the valid construction.
+STATUS delta: §4 retain one clarification. A recommended §6 alone; the director keeps the narrow correction because this was the explicit §7 target motivating the wave and could otherwise be inferred from the promoted records. The z127 question is preserved with a dated correction, not reclassified as a theorem.
 
 |Screen|Where|
 |---|---|
@@ -37,7 +37,7 @@ and dividing the first positive factor by px gives a ratio of two divisors of px
 
     w(x)=Σ_{abc=x} (τ(a+b)+τ(4a²c+1)),                           (1)
 
-since k determines p. This is precisely z80 EXTREME (1), here for arbitrary such slots without sorting or discarding Type I. In particular `w(x)≤X^{o(1)}` uniformly by the divisor bound. For **any** set S of x up to `2CX`, at most `|S| X^{o(1)}` primes can pay at a member of S. One can choose x after seeing p provided S covers all possible choices.
+since k determines p. This is precisely z80 EXTREME (1), here without requiring x to be the smallest; both arguments include both types. In particular `w(x)≤X^{o(1)}` uniformly by the divisor bound. For **any** set S of x up to `2CX`, at most `|S| X^{o(1)}` primes can pay at a member of S. One can choose x after seeing p provided S covers all possible choices.
 
 For log-scale estimates use `Σ_{x≤Z} w(x)² ≪ Z log^B(2Z)` for an absolute B, proved in EXTREME §1 for exactly this function. Briefly Cauchy over factorizations and then triples reduces to the third moment of the ternary divisor function and fourth moments of the two polynomial weights in dyadic boxes. Average in the larger active variable of scale V. The first is a shifted divisor moment. For the second, values are `O(V³)` with at most two roots mod each prime power; split factors greedily into boundedly many blocks of product ≤V after discarding O(1) primes >V. A largest divisor count among the blocks bounds the original fourth power by a constant times a fixed power of the block's divisor count. Sum over divisors ≤V using the root counts and Mertens. This gives only log-power losses; see the cited proof for details.
 
@@ -59,11 +59,11 @@ by Mertens and Stirling. Apply (1). For the second claim the number of eligible 
 
 Take `p≡1 mod 840`, `p≡−3 mod 44` (compatible modulo 4). Then `x₃=(p+3)/4` is divisible by 11, and `11≡−1 mod 3` pays: take `y=4px₃`, `z=y/11`. These primes have positive relative density in the class. Thus the same-rich-level proposal fails on soluble inputs, not merely on hypothetical counterexamples.
 
-**Quantitative change required for a planted alphabet.** Suppose `F=X^{δ+o(1)}` is fixed on the dyad, `0<δ<1`, and allow *any* starting x divisible by F. For fixed `0<η<δ`, even a different p-free slot `x′≤Cp` within `X^{δ−η}` of any multiple of F can occur on only `X^{1−η+o(1)}` primes. Indeed that neighborhood has this many candidates x′ before applying (1). Likewise retaining `gcd(x′,F)≥X^η` costs the same bound by a union over `τ(F)` divisors. This applies to the actual primorial in BANK §8: for p in a dyad take the common odd primorial up to its lower-end cutoff, dropping at most one prime (ℓ), so only `O(log X)` lists, all of the same exponent by PNT. It does not exclude a large change, nor does the restriction to `x′≤Cp, p∤x′` control all other slots.
+**Quantitative change required for a planted alphabet.** Suppose `F=X^{β+o(1)}` is fixed on the dyad, `0<β<1`, and allow *any* starting x divisible by F. For fixed `0<η<β`, even a different p-free slot `x′≤Cp` within `X^{β−η}` of any multiple of F can occur on only `X^{1−η+o(1)}` primes. Indeed that neighborhood has this many candidates x′ before applying (1). Likewise retaining `gcd(x′,F)≥X^η` costs the same bound by a union over `τ(F)` divisors. This applies to the actual primorial in BANK §8: for p in a dyad take the common odd primorial up to its lower-end cutoff, dropping at most one prime (ℓ), so only `O(log X)` lists, all of the same exponent by PNT. It does not exclude a large change, nor does the restriction to `x′≤Cp, p∤x′` control all other slots.
 
 ## 3. How far is a typical primorial start from zero?
 
-**Theorem (PROVED, elementary apart from PNT for the scale of F).** Fix `0<δ<1/4`, `C≥1`. Write
+**Theorem (PROVED rel. §0 inputs for §3, including PNT for F and the sign sieve).** Fix `0<δ<1/4`, `C≥1`. Write
 
     L=log X,   Y=δ L,   F=∏_{3≤r≤Y prime} r=X^{δ+o(1)},   n=ω(F).
 
@@ -72,17 +72,17 @@ For a prime `p∈(X,2X]`, `p≡1 (4)`, minimize e over the following Type II sta
     k>0,  x=(p+k)/4≤Cp,   F|x,  G|x squarefree,
     x/G=uv+ke,   k|u+v,   0<u<v,   e≥0.                           (3)
 
-Variables are integers. These are [REMDESC §1](../z116/REMDESC.md) states with `t=k`, **not** the cap of a rational denominator. Since the window is intended to be p-free, require `p∤x`. Write the minimum as M. For every fixed `A>0` and some `B=B(A)`, all but `O_{A,C,δ}(X/L^A)` primes in this class have
+Variables are integers. These are [REMDESC §1](../z116/REMDESC.md) states with `t=k`, **not** the cap of a rational denominator. We have `p∤x` automatically for large X, since p is coprime to F and F>C. Write the minimum as M. For every fixed `A>0` and `B=A+5`, all but `O_{A,C,δ}(X/L^A)` primes in this class have
 
     F 2^(−n) L^(−B) < M ≤ F 2^(−n) L^B.                          (4)
 
-For the upper bound we can require `F≤k≤F L²`, `G|F`, `G≤F^.6`, `0≤e<u<k/2`. The lower bound charges *all* allowed k, all lifts and even all G, without requiring squarefreeness. The scale of the gain `2^n` is the size of the squarefree divisor family of F. It does **not** come close to paying F. This is a result over inputs; in particular, neither inequality is a pointwise guarantee at a hypothetical least failure. The upper construction uses a flexible composite k; it need not be the same k or have the prime structure of BANK §8. With δ small enough the displayed upper windows and G meet the BANK size constraints. Analogous formulations at other alphabets are not asserted.
+For the upper bound we can require `F≤k≤F L²`, `G|F`, `G≤F^.6`, `0≤e<u<k/2`. The lower bound charges *all* allowed k, all lifts and even all G, without requiring squarefreeness. The scale of the gain `2^n` is the size of the squarefree divisor family of F. It does **not** come close to paying F. This is a result over inputs; in particular, neither inequality is a pointwise guarantee at a hypothetical least failure. The upper construction uses a flexible composite k; it need not be the same k or have the prime structure of BANK §8. For `δ<min(1/(4√e)+ε,ε/.6)` the upper windows and G meet BANK's **size** constraints; F need not equal its alphabet. Analogous formulations at other alphabets are not asserted.
 
 ### 3.1 Lower bound: even with unplanted factors
 
 Put `E=F 2^(−n) L^(−B)=F^{1−o(1)}`. For `u<F^.6`, enumerate the `O_C(X/F)` possible x. Per x there are `X^{o(1)}` choices of `G|x`, and per G,u we have `k|x/G+u²` and hence at most `X^{o(1)}` choices of k, each determining p. This costs `X F^{−.4+o(1)}` inputs, without imposing any bound on e.
 
-For larger u put `j=(u+v)/k`, `g=(F,G)`, `D=F/g`. Write `G=gh` and `H=ujk−u²+ke`. Then `D|H`, `H≥ujk/2` and
+For larger u put `j=(u+v)/k`, `g=(F,G)`, `D=F/g`. Write `G=gh` and `H=ujk−u²+ke`. Then `D|H` since F is squarefree and `(D,G)=1`, `H≥ujk/2` and
 
     h ≤ 4CX/(g u j k),      (k,F)=1.                              (5)
 
@@ -109,7 +109,7 @@ Let `J=⌈log Y⌉`. For p as above take the unique `k₀∈[F,5F)` congruent to
 * `ω(k)≤n/20`;
 * the sign vectors `((r/t))_{t|k prime}`, for primes `r|F`, span the full binary sign space.
 
-Here and below Legendre signs use componentwise multiplication. To discard any k with too many distinct factors, sum `2^{ω(k)}≤τ(k)` through `5FJ`, using the bound `O(FJ log(2FJ))` and charging `O(X/F)` inputs per possible k. The loss is smaller than every log power.
+Here and below Legendre signs use componentwise multiplication. To discard any k with too many distinct factors, sum `2^{ω(k)}≤τ(k)` through `5FJ`, using the bound `O(FJ log(2FJ))` and charging `O(X/F)` inputs per possible k. Indeed the J ranges `[F+4Fi,5F+4Fi)` are disjoint, so k fixes i and k₀, hence p mod 4F; even an extra factor J here and in the large-d tail is harmless. The loss is smaller than every log power.
 
 Failure of sign rank implies an odd squarefree `d>1` dividing k with `(r/d)=1` for every prime `r|F` (Jacobi symbol). Thus `d>Y`; call all such possible d bad, requiring `(d,F)=1`, `d≤5FJ`. On each dyad `[T,2T)` meeting that range there are at most
 
@@ -137,7 +137,7 @@ In one remaining class put `m=m₀+kt` and vary t in the interval prescribed by 
 
     ((F/G_i)m₀+u_i²)/k + (F/G_i)t   mod u_i.
 
-This is exactly the compact cost: the integer division by `u_i` has quotient `j_i≥1` since `G_i k²=o(X)`. Setting `v_i=j_i k−u_i` gives (3), `v_i>k/2`. Write `E′=F 2^(−n) L^B`. If any `u_i≤E′`, we are done on this entire class. Otherwise `e_i≤E′` selects `s_i=E′/d_i+O(1)` residues of t mod `r_i=u_i/d_i`, the inverse image of consecutive residues under an invertible affine map. Indeed the outputs are one fixed class mod d_i and, after subtracting its representative and dividing by d_i, the slope is a unit mod r_i.
+This is exactly the compact cost: the integer division by `u_i` has quotient `j_i≥1` since `G_i k²=o(X)`. Setting `v_i=j_i k−u_i` gives (3), `v_i>k/2`. Write `E′=F 2^(−n) L^B`. If any `u_i≤E′`, we are done on this entire class. Otherwise `e_i≤E′` selects `s_i=E′/d_i+O(1)` residues of t mod `r_i=u_i/d_i`, the inverse image of consecutive residues under an invertible affine map. Indeed the outputs are one fixed class mod d_i and, after subtracting its representative and dividing by d_i, the slope `(F/G_i)/d_i` is a unit mod `r_i=u_i/d_i` by the gcd definition. Thus the selected t-residues form an arithmetic progression with unit step, also a unit mod every divisor of r_i.
 
 Take t uniform on the interval's integers. Put `P_i=s_i/r_i`. Its success probability is `P_i(1+O(r_i/N))`. For a pair of indices let `g=gcd(r_i,r_j)`. Each class mod g occurs among the selected residues of t mod `r_j` at most `s_j/g+1` times by the consecutive-residue description. Thus the joint probability is at most
 
