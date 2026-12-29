@@ -127,7 +127,9 @@ Now fix a matrix. Scanning blocks from largest to smallest, choose `d_i−d_{i+1
 
 Since the `d_i` are nonincreasing and at most q, `∑ d_i(e_i−h)≤qΔ` by summation by parts. The omitted first-block charge costs at most `qh`; including `∑ e_i` proves (6). In particular `q=10⁶` and Markov give `R≤L^{Δ+.002}` except on normalized mass `≪L^{-100}` after summing the `L^{o(1)}` profiles. This remains negligible with weight W by §2.
 
-**Uniform variant for DENSE.** In §§2–3.1 only, one may replace `.60` throughout by any fixed `α∈[.5,.6]` (including in P, W and the entropy). In (6) only `∑ e_i≤100ℓ` was used, which is unchanged. For any fixed `ε>0`, at `h≤ε/2` take q so large that `qε/2>400`. Then `W≤L^{Δ_F+ε}` off normalized mass `O(L^{-100})` among the retained profiles. The normalized W-cost of the earlier deletions in §2 remains `O(L^{-1})`. No rank conclusion at a changed α is needed here.
+**Uniform variant for DENSE and COUNT (F only).** One may replace `.60` by any fixed `α∈[.5,1]` in P, W and the entropy. For any fixed `ε,A₀>0`, any fixed partition of `[0,S]` with positive widths `h_i≤ε/2` and fixed `0<η≤.01`, use `h_i` in place of h in the profiles, rounding and `Δ_F`. Uniformly for `B≤L` we have `W≤L^{Δ_F+ε}` off normalized mass `O(L^{−A₀})` of **all b** (trivial for `W=0`). One may use the unrounded entropy at `max(t_i,α)` instead, shrinking the tolerance for the `o(1)` rounding cost without changing the assumed mesh: in the proof take q so the Markov loss at `3ε/4` suffices.
+
+Indeed for F alone no preliminary deletion of squares or shared primes is needed: the moment counts distinct primes and only needs the upper bounds for CRT divisibilities. Discard `ω_M(F)>Cw` at normalized cost `O(L^{−A₀})` by §2.2's unordered-choice bound with sufficiently large fixed C. Then `∑ e_i≤Cℓ`, so (6) holds with `200` replaced by `200+C`. The pivot saving becomes `∑ d_i h_i` up to a loss of at most `q max h_i`: the exact charge is `∑ (d_i−d_{i+1})∑_{j<i} h_j`. Thus take `qε/4>300+C+A₀` and apply Markov. This proves the claimed variant. No rank conclusion at a changed α is asserted.
 
 ### 3.2. Other primes of the denominator
 
