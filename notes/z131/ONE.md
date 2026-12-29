@@ -2,23 +2,31 @@
 
 ## §0
 
-Result: An elementary Type I lock at a large direct level gives the **unrestricted** minimum and excludes Type II ties (§1); two strict whole-debt drops ending there on a worked example (§2).
+Result: An elementary Type I lock at a large direct level gives the **unrestricted** minimum and excludes Type II ties (§1). The two drops in §2 illustrate credit tracking only: the same p has direct locks at smaller debts 3 and 5.
 
-Result (§§3–4): Two further locked Type I drops by factors `≥√log Y` occur at relative density 1 among primes in each specified incoming progression, even conditioning on all the original BIT signs being unfavorable.
+Result (§§3–4, rel. Dirichlet GRH): For `L=log Y, w=log L`, two locked Type I drops by factors `≥√L` occur outside proportion `O(w⁴/√L)` of the primes (counting or log weight) in each §4 population: `Y^.05<v≤2Y^.05`, (3) with `M≤Y^.11, a≡1 (24)`, ≤`L/w` sign tests with private odd-valuation primes outside M. This includes all BIT signs unfavorable for the particular data of §5, not for arbitrary BIT progressions.
 
-Result (§§5–6): At genuine BIT arrivals with every tested Type II sign blocked, a thin part of the prime population even reaches debt 1 by two Type I steps despite absence of the corresponding direct shortcut.
+Result (§§5–6): At genuine BIT arrivals with every tested Type II sign blocked, a thin part reaches 1 by two Type I steps despite no direct unit exit (8) from b. The classical `k|p+1, k≡3 (4)` family is expected to be generic without credit conditions (assessment); this counts credit links, not new ES coverage.
 
-Result (§7, separate thin family): At `≥Y^(.976−o(1))` hard primes in `(Y,2Y]`, a BIT arrival with all S signs blocked can continue through Type I to 1, but **no** direct level with `b|x` has a Type II lift of debt `≤Y^.0001`.
+Result (§7, separate thin family): At `≥Y^(.976−o(1))` primes `p≡1 (840)` in `(Y,2Y]`, a BIT arrival with all S signs blocked can continue through Type I to a classical `k|p+1` solution already supplied by `p≡−1 (r)`, but **no** direct level with `b|x` has a Type II lift of debt `≤Y^.0001`. Hard primes here mean the Mordell classes `1,121,169,289,361,529 mod 840`.
 
-Result (§8, strengthening §§4–6): At **both** new Type I levels even lowering the incoming debt by Type II is impossible, by an exact separation of the two minima. Also available at the first new level on a thin route to 1.
+Result (§8): Varying p in §5's population with b carrying a marker, outside proportion `O(w⁴/√L)` both new Type I levels can be chosen so the pure II minimum at each exceeds `Y^.002 v/√L>v` for its incoming v. This concerns the selected levels only. In the modified thin family of proportion `b^(−1+o(1))` the separation holds at the first new level, and the terminal II minimum is 2.
 
-Label: PROVED relative to [z129 CHARGE](../z129/CHARGE.md) §3 for the Type II steps and elementary arithmetic. The Type I lock adapts that proof, but is proved here. §§3–8 also use Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions here not formalized), the classical GRH prime-character estimate, Mertens, PNT, CRT, reciprocity, elementary divisor bounds and the necessary sign test of [z129 SIGN](../z129/SIGN.md) §4. §5 adapts [z129 BIT](../z129/BIT.md) §§1–2. No effective onset or priority claim.
+Label: PROVED. §1, §7.2, (14) and §8.1 are elementary and unconditional. §2 and the incoming Type II locks use [z129 CHARGE](../z129/CHARGE.md) §3; the exact tie count in §2 also uses PARI `isprime`. §§3–6, §7.1 and §§8.2–8.3 use Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions here not formalized), the classical GRH prime-character estimate, Mertens, PNT, CRT, reciprocity, elementary divisor bounds and the necessary sign test of [z129 SIGN](../z129/SIGN.md) §4. §4's application uses [z129 BIT](../z129/BIT.md) §1 and SIGN §4; §5 adapts BIT §§1–2. No effective onset or priority claim. Numerically vacuous at accessible sizes: even `S≥1` needs `J₀≥10⁵`, hence `log p≥4·10⁸ log log p` (of order `10¹⁰` or more).
 
-Scope: At each selected level the minimum ranges over both types, all credits and all lifts. Not a minimum over levels or a compactness assertion. The example is separate from the asymptotic results. §§3–8 vary p after fixing the incoming data; no second drop at a prescribed prime is forced. The integral witnesses in §§6–8 are an elementary Type I subfamily. No general ES proof or disproof.
+Scope: At each selected level the minimum ranges over both types, all credits and all lifts. Not a minimum over levels or a compactness assertion. The example is separate from the asymptotic results. §§3–8 vary p after fixing the incoming data; no second drop at a prescribed prime is forced. The modulus budget caps §4's method at two post-arrival drops; the debt remains `Y^(.05+o(1))`. The integral witnesses in §§6–8 are an elementary Type I subfamily. No general ES proof or disproof.
 
-Review: none.
+Review: Five independent cross-lab Opus reviews, all ACCEPT-WITH-FIXES.
 
-Triage: NULL (partial transfer); §7 METHOD-CX (direct low-debt Type II only).
+* [A](../../data/z131/xreview/REVIEW_ONE_OPUS.md) `f64147059` on `59c12d9bd`: §0, §1 line by line, §2 primality, locks and enumeration of the minima (exhaustiveness subject to BPSW on three cofactors), and the smaller-lock comparison.
+* [B](../../data/z131/xreview/REVIEW_ONE_OPUSB.md) `a1e471d32` on `75a7820b3`: §0 changes, §§3–4 by hand including (5), counts, second moment and iteration, 60 toy minima. The private-prime condition in §4 is made explicit below; the later realization was not in this pin.
+* [C](../../data/z131/xreview/REVIEW_ONE_OPUSC.md) `969dc4f2f` on `074bf4032`: §§5–6 by hand, §1 recheck, §2 replay, §§3–4 as used, toy sign, realization and path checks. §5 optional rank deletion checked for plausibility only.
+* [D](../../data/z131/xreview/REVIEW_ONE_OPUSD.md) `685b6d22d` on `32cdc090e`: §7 supply, dependencies and incidence count by hand, nine toy primes, symbolic identity and reduction (12) on 3,993 lifts. Only full audit of §7.
+* [E](../../data/z131/xreview/REVIEW_ONE_OPUSE.md) `f6ab32940` on `c32a71246`: §8 by hand including the modifications to §§3–6, (15) at 141 levels and 15 trial constructions. §7 corollary as an implication only.
+
+The replays do not certify the asymptotics. No independent audit of external inputs, priority or the edits after review.
+
+Triage: NULL (partial transfer, including §8); §7 METHOD-CX (direct low-debt Type II only).
 
 STATUS delta: none.
 
@@ -26,8 +34,8 @@ STATUS delta: none.
 |---|---|
 |F1 odd squares|No split Type II launch prime 3 mod 4 for a unit square. At a square, `p+1` has no divisor 3 mod 4 as required by (8).|
 |F2 numerator eight|The numerator 4 enters the lifts and complementary labels; no numerator-eight exit or conclusion at 131,241. In §6 the terminal j has exactly one factor of 2.|
-|F3 composites|Prime p throughout, including in the sign projections; no extension to 4545.|
-|F4 restricted|The §§6–8 exit is Type I on thin families only, not ★ or II₁. No restricted prediction at 409,2521,3361.|
+|F3 composites|Prime p throughout, including in §§3–4's sign projections in `a≡1 (24)`; no extension to 4545.|
+|F4 restricted|§§3–4 give no integral exit. §§6–8 use the classical Type I `p+1`-divisor family, not ★ or II₁; the thinness is in the credit conditions. No restricted prediction at 409,2521,3361.|
 
 The lock uses the actual divisors of one x at fixed p including near squares. It does not infer a divisor from parity. §§6–8 count a tied divisor only by varying p; the pointwise problem remains.
 
@@ -46,13 +54,13 @@ All coordinates are positive integers. Debt 1 suffices for ES as in [z128 SWAP](
     1+16q³ x² H²/k² + y < k,
     16q² y² H⁴ x²/k² + y² H² < k.                                 (1)
 
-Then `G=x/(d y), u=d H` gives a Type I lift of credit `x/y`, attaining the unrestricted minimum H. Every minimizer is Type I. In particular these conditions are automatic **as to the size inequalities only** if `d,y,H,x/k≤p^.05` and p is sufficiently large.
+Then `G=x/(d y), u=d H` gives a Type I lift of credit `x/y`, attaining the unrestricted minimum H. Every minimizer is Type I. The size inequalities in (1), not the divisibility `k|pq+y` or `(H,x)=1`, hold automatically when `d,y,H,x/k≤p^.05` and p is sufficiently large.
 
 **Proof.** Multiplication of `1+4Gu²` by y gives `y+p q` modulo k, and `(x,k)=1`. Also `D=d` for this lift. For a competitor with debt `h≤H` write `x=G D V, u=D h`, reusing G now for the competing coefficient. Multiplication by V shows
 
     I: k | q V−y D h²,           II: k | V+D h²,                     (2)
 
-using `p q≡−y (k)` in I. Equality `qV=yD h²` in I forces `H²|h²` since `yD` is coprime to H, so it only gives ties. Otherwise either `V≥k/(2q)` or `D≥k/(2y H²)`.
+using `p q≡−y (k)` in I. Equality `qV=yD h²` in I forces `H²|h²` since `yD` is coprime to H, so it only gives ties. Otherwise `max(qV,yD h²)≥k` in I or `V+D h²≥k` in II, so in either case `V≥k/(2q)` or `D≥k/(2y H²)`.
 
 In the first case `4Gu²=4xD h²/V ≤16q²x²H²/k²`, excluding I by size. In II use `k|4qGu²−y`; by (1) equality is required, impossible by oddness of y.
 
@@ -62,7 +70,9 @@ In the other case `G V²=xV/D ≤4y² H⁴ x²/k²`. Multiplying (2) by `4qGV` y
 
 Again (1) excludes I. In II equality implies `H²|h²`, hence `h=H`, giving `4d G V²=y`, impossible. Finally the size check follows from `q≤p^.15`, `k≥p^.95/4` and left sides `O(p^.7)`. ∎
 
-Unlike CHARGE §3, the numerator in the small rational residue `−p≡y/q (k)` is not a multiple of the square of the debt. The **denominator** contains this square, with H absent from x. The coefficient, not the root, now holds most of x. In the case `d=y=1` the credit is all of x, so this configuration can absorb any of its divisors.
+**Ties and credit.** The minimizers are exactly the I lifts with `h=H, dV=yD`: the proof gives necessity, and conversely these factorizations `x=G D V` give `u=D H`, `(H,V)=1` and `Gu²=xdH²/y`, the same value as for the exhibited lift. The credit is `x/V`. For `d=y=1` this means `D²|x, G=x/D², u=DH`, with credit `x/D`. The exhibited lift (`D=1`) absorbs every divisor of x; all minimizers absorb a given divisor only if it divides every such `x/D`.
+
+Unlike CHARGE §3, the numerator in the small rational residue `−p≡y/q (k)` is not a multiple of the square of the debt. The **denominator** contains this square, with H absent from x. The coefficient, not the root, now holds most of x.
 
 ## 2. A two-drop check
 
@@ -70,16 +80,20 @@ Use the prime from [z130 FAN](../z130/FAN.md) §4:
 
     p = 61160948997075243844593554620623245978519108195450881.
 
-For replay `840·2^140|p−1`, `11^((p−1)/2)≡−1 (p)` and `p<2^280`, proving primality by the order at any prime divisor. Take
+For replay `840·2^140|p−1`, `11^((p−1)/2)≡−1 (p)` and `p<2^176`, proving primality by the order at any prime divisor. Take
 
-    k₀=(p+4·26²)/163,   k₁=(p+4·26²·22²)/103,   k₂=(p·13²+1)/470.
+    k₀=(p+4·26²)/163     = 375220545994326649353334690924068993733246062548795,
+    k₁=(p+4·26²·22²)/103 = 593795621330827610141684996316730543480768040745239,
+    k₂=(p·13²+1)/470     = 21991915703203651510077256874224103341212189968151487.
 
 All are integral direct levels. At `k₀,k₁` use II with `G=1`, `u=26,26·22` respectively. The two gcds are 1 and 26; substitution in CHARGE §3 (2) with `R=u², W=26,22` gives the two locks. At `k₂` use (1) with `d=y=1, H=13`:
 
     x₂ = 20788216175069723838667702873711837329932824540900592,
     22|x₂,     (13,x₂)=1.
 
-Both size inequalities follow directly. Thus the (credit, minimum debt) pairs are `(1,26)→(26,22)→(x₂,13)`. The preceding debt enters the next credit in full on both steps. No earlier credit retention is required.
+Both size inequalities follow directly. Thus the (credit, minimum debt) pairs are `(1,26)→(26,22)→(x₂,13)`. The preceding debt enters the next credit in full on both steps. No earlier credit retention is required. At k₂ the three minimizers have `(G,D)=(x₂,1),(x₂/4,2),(x₂/16,4)` by §1: `x₂=2⁴·11·118114864631077976356066493600635439374618321255117` (PARI `isprime` returns 1 on the final factor). All three credits contain 22.
+
+This illustrates credit bookkeeping, not a descent measure. At this p, direct locks with exact debts 3 at `k=(9p+1)/139246` and 5 at `k=(25p+1)/65206` already exist without the chain (review A; substitute in §1 with `d=y=1`). Even the latter has `22|x`.
 
 ## 3. A conditional population at an actual incoming debt
 
@@ -92,7 +106,7 @@ Use primes in any interval `I⊂(Y,2Y]` of length `≥Y/3`. Take
     Z/L² < v ≤ 2Z,    lcm(8v,840)|M ≤ Y^.27,
     p≡a mod M,    (a,M)=1,    a≡1 mod 24.                          (3)
 
-Allow also any prescribed signs `(p/n_i)=±1` (Jacobi), at most `L/w` tests with odd `1<n_i≤Y^.2`. Each `n_i` must have a prime `r_i` of odd valuation which divides neither M nor any other `n_j`. Write `R=∏r_i`; empty products and no tests are allowed. Call this the population. Relative proportions are among its primes, with all constants uniform in these data. We use Dirichlet GRH throughout §§3–6.
+Allow also any prescribed signs `(p/n_i)=±1` (Jacobi), at most `L/w` tests with odd `1<n_i≤Y^.2`. Each `n_i` must have a prime `r_i` of odd valuation which divides neither M nor any other `n_j`. Write `R=∏r_i`; empty products and no tests are allowed. Call this the population. Relative proportions are among its primes, with all constants uniform in these data. We use Dirichlet GRH for the population estimates throughout §§3–8. ES at almost all primes is classical. For earlier p-varying chains, including longer ones and stronger exception estimates on different populations, see [SIGN](../z129/SIGN.md) §5 and [RELAY](../z129/RELAY.md) §§1–3. Here the point is to accommodate a specified incoming progression and sign tests; private primes allow the latter by character independence under GRH. Compare BIT §§1–3 for the distinct fixed-p sign problem.
 
 **Lemma.** Except for proportion `O(w⁴/√L)` of this population, there are `≫√L/w⁴` distinct direct levels with Type I minimizers of credit x divisible by v and minimum debt H, where
 
@@ -146,7 +160,7 @@ Indeed `M J J'≤Y^(.478+o(1))`. For the second moment the `g=1` terms are bound
       ≪ (w L/v)² U ∑_{L<g≤v} τ(g) (1/g + U/g²)
       ≪ (w L/v)² U (L² + U w/L) ≪ μ² w^11/L,
 
-  by the elementary divisor mean and partial summation.
+  by the elementary divisor mean and partial summation: `(wL/v)² U·Uw/L=w³≪μ²w^11/L`, and the other term is smaller.
 
 This proves `Var N ≪ μ + μ² w^11/L`, so the relative loss from `N<μ/2` is `O(w⁴/√L)`. Discarding `(H,x)>1` costs little as well. A prime `l|H` dividing x requires `2Jp≡−1 mod l`; it is coprime to `MJR`, so (5) at `M J l` gives a cost `≪λ_J/l`. For each H the total `λ_J` is `≪wL/v`. Summing the additional cost over `l>L` gives
 
@@ -164,7 +178,11 @@ both of form (4), with the entire incoming debt dividing the displayed new credi
 
 **Proof.** For every trial `(H,J)` in §3, refine (3) by (6) and each possible reduced class modulo H. The new modulus `M J H≤Y^(.264+o(1))` is coprime to R and divisible by `8H`; also `H>Z/L²`. Thus the lemma with `v=H` applies uniformly to each such refinement, keeping the very same sign tests. The initial condition `(H,x)=1` is decided already modulo H. Hence the expected number of first successes failing the next supply is `O(μ w⁴/√L)`, by summing over trials with (5). Markov at `μ/8` and the proof of §3 leave the claimed number of first levels. ∎
 
-In particular the theorem applies when the entering debt is an actual b in [BIT](../z129/BIT.md) §1 with the two locks there, in a progression fixing those locks as detailed below. It even applies **inside** the population where **every** BIT sign `(4bs−1|p)` is positive (here the vertical bar denotes the Legendre symbol). By [SIGN](../z129/SIGN.md) §4 there is then no Type II lift at *any* of those complementary labels, regardless of credit or lift. The two Type I steps do not need those labels. The cost of this conclusion is variation of p. In particular it does not resolve BIT §3's correlation problem for a prescribed prime.
+**Limit of this iteration.** At these scales each refinement consumes a factor `JH≥Y^(.151−o(1))` in the modulus, while the debt after both steps is still `Y^(.05+o(1))`. Even starting with only `M≥8v`, two refinements exceed the `Y^.27` budget for another application of §3 (itself using (5) through `Y^.48`). Thus the argument supplies two more drops, not iteration to 1.
+
+**BIT application, restricted to the specified population.** In §5 we take `v=b∈(1.2Z,1.8Z)` and (7) modulo `M=lcm(840,8b m t)=Y^(.1+o(1))`, fixing the two locks of [BIT](../z129/BIT.md) §1. We require each `n_s=4bs−1` to have a private odd-valuation prime outside M, not merely to be nonsquare. §5 verifies this by pairwise coprimality and `(N₀,M)=1`. We do **not** assert this hypothesis, or nonemptiness of the all-positive population, for arbitrary BIT arrival progressions. A class forcing a negative bit already gives the BIT drop at an arrival satisfying BIT's one-bit criterion.
+
+For this choice, impose every `(n_s/p)=(p/n_s)=+1` by Jacobi reciprocity at `p≡1 (4)` and (5). By [SIGN](../z129/SIGN.md) §4 there is then no Type II lift at any of those complementary labels, regardless of credit. This is not an exclusion of Type II at the new levels: by (14) each §3 lift also supplies II debt `2H` with credit x. The two Type I steps avoid the labels, but vary p; this does not resolve BIT §3's fixed-p correlation problem.
 
 ## 5. Realizing the population with the original BIT parameters
 
@@ -174,9 +192,9 @@ Take an interval I as in §3 on which the integer `J₀=⌊log p/(4000 log log p
 
     1.2Z < b < 1.8Z,   B|b,     n_s=4bs−1  (1≤s≤S).
 
-These labels are pairwise coprime, since a common prime divides the difference of the multipliers and all primes through A divide b. Each is `3 mod 4`, hence nonsquare. Put `N₀=∏ n_s`.
+Even one tested sign needs `J₀≥10⁵`, numerically vacuous at accessible sizes. For sufficiently large Y we have `1≤S≤L/w` and `n_s≤Y^.2`. These labels are pairwise coprime, since a common prime divides the difference of the multipliers and all primes through A divide b. Each is `3 mod 4`, hence nonsquare. Put `N₀=∏ n_s`.
 
-**Optional rank check.** We can even require the simultaneous full rank up to parity used in [SIGN](../z129/SIGN.md) §3 and BIT §2. For each n the Legendre columns for primes `r≤A` at primes of n annihilate the valuation parity vector by reciprocity, including 2 since `n≡7 mod 8`. A further independent annihilator gives a squarefree divisor e other than 1 and the squarefree part of n, with `(r/e)=1` for all r. Then `f=min(e,n/e)` is nonsquare, `f≤√n`, and `(r/f)=1` throughout. As in BIT, `f≤exp(L^.07)` is impossible by the GRH estimate `O(√A log²(fA))=o(A)` for this nonprincipal symbol on primes through A. Above that bound test `⌊L^.04⌋` odd primes through A; their product has log `o(L^.07)`. After fixing f modulo 4, CRT and reciprocity bound the proportion of qualifying f on each dyad by `O(2^−⌊L^.04⌋)`. For each such f with `(f,Bs)=1` the cost of `f|4bs−1` is `O(Z/(B f))` b including rounding since `B=Y^o(1)`; if not coprime it costs zero. Thus deletion over all s and dyads is `o(Z/B)`. Fix a remaining b. No later proof uses this rank.
+**Optional rank check.** We can even require the simultaneous full rank up to parity used in [SIGN](../z129/SIGN.md) §3 and BIT §2. For each n the Legendre columns for primes `r≤A` at primes of n annihilate the valuation parity vector by reciprocity, including 2 since `n≡7 mod 8`. A further independent annihilator gives a squarefree divisor e other than 1 and the squarefree part of n, with `(r/e)=1` for all r. Then `f=min(e,n/e)` is nonsquare, `f≤√n`, and `(r/f)=1` throughout. As in BIT, `f≤exp(L^.07)` is impossible by the GRH estimate `O(√A log²(fA))=o(A)` for this nonprincipal symbol on primes through A. Above that bound test `⌊L^.04⌋` odd primes through A; their product has log `o(L^.07)`. After fixing f modulo 4, CRT and reciprocity bound the proportion of qualifying f on each dyad by `O(2^−⌊L^.04⌋)`. For each such f with `(f,Bs)=1` the cost of `f|4bs−1` is `O(Z/(B f))` b including rounding since `B=Y^o(1)`; if not coprime it costs zero. Thus deletion over all s and dyads is `o(Z/B)`. Fix a remaining b. This optional comparison with BIT's full rank condition had only a plausibility check in review C. No later proof uses it: only the necessary sign is needed.
 
 Choose a product P of `J₀` distinct primes in `(1.3L²⁰,1.6L²⁰]`, avoiding divisors of `b(b²−4)∏_{s≤S}(16b²s²−1)`. Also choose a prime `t≡3 mod 8` in `(2L⁸,3L⁸]` avoiding `bN₀`. Only `O(L²)` primes are excluded. If desired take `∑_{l|t+1, l odd prime} 1/(l−1)≪1` as in BIT: the prime mean on this dyad is bounded by the GRH progression bound at `l≤L` giving proportions `≪1/(l−1)`, and `O(1)` larger prime divisors per t. These choices exist by the prime number theorem in fixed progressions.
 
@@ -213,13 +231,13 @@ It is an ES solution: for `j=(p+1)/k`, use denominators `x, jx, pjx`. This is an
 
     H₀ → b → H → 1
 
-of the following shape and has **no unit exit directly from b**. The first step is the fixed arrival of §5. The second uses a trial of §3.2 with `v=b` and `(J,H²−1)=1`, (6) and `(H,x)=1`. The last is a unit exit from H with `j=2r` for a prime `V<r≤2V`, `V=b^2.06`. All steps are between unrestricted minima. The estimate is for this shape only, with the density taken over p. In particular it gives integral solutions on a thin family, not a way to shrink H to 1 at each prime in §4.
+of the following shape and has **no unit exit directly from b at any direct level**. In particular b does not divide the terminal x. The first step is the fixed arrival of §5. The second uses a trial of §3.2 with `v=b` and `(J,H²−1)=1`, (6) and `(H,x)=1`. The last is a unit exit from H with `j=2r` for a prime `V<r≤2V`, `V=b^2.06`. All steps are between unrestricted minima. The estimate is for this shape only, with the density taken over p. It counts credit links to a classical `p+1`-divisor solution, adding no ES coverage and giving no way to shrink H to 1 at each prime in §4.
 
 **Proof.** Use the mean count of paths, then bound multiplicities. Keep the indicated trials, whose total weight μ is still `≫√L/w⁴` by §3.2. After (6), refine once more to a reduced class c for p modulo H. Require
 
     (c+1,H)=(2Jc+1,H)=1.
 
-This ensures the second-step gcd since `8J x=p(2J+H²)+1`. The cost is negligible in relative terms: every prime divisor l of H exceeds L, so the forbidden fraction is at most `∑_{l|H} 2/(l−1)=O(1/w)` by the size of H. Call the combined class `a₁` modulo `M₁=M J H≤Y^(.264+o(1))`. Then `(a₁+1,M₁)=2` by (7), `(J,H²−1)=1` and the choice of c.
+This ensures the second-step gcd since `8J x=p(2J+H²)+1`. The cost is negligible in relative terms: every prime divisor l of H exceeds L, so the forbidden fraction is at most `∑_{l|H} 2/(l−1)=O(1/w)` by the size of H. Call the combined class `a₁` modulo `M₁=M J H≤Y^(.264+o(1))` (using §4's `M≤Y^.11`). Then `(a₁+1,M₁)=2` by (7), `(J,H²−1)=1` and the choice of c.
 
 For this class seek primes r in the stated dyad with
 
@@ -239,22 +257,22 @@ Finally require `p≡−1 mod r`, giving a class `a₂` modulo `M₂=M₁ r≤Y^
 
 For the upper bound count all paths in the stated shape. Given a trial with (6) and a class modulo H, (9)'s congruence is necessary; even counting integers gives `O(V/H)` choices. A terminal prime r cannot divide M or R by size, or H, and if `r|J` then (6) gives `r|H²−1`, impossible. Thus (5) applies to each r, costing `O(1/H)` altogether in conditional proportion. Sum over classes and trials: `μ≪U w L/b` by §3.3, so the proportion is `≪w L/b`. This completes the estimate. ∎
 
-**Limit.** Unlike the last equality at PIVOTS §4's prescribed R, the terminal label here can vary even after the earlier arithmetic conditions. But the last line still requires an actual divisor of `p+1` in a specified class. We paid for that divisor by varying p. The population estimate does not give a last step from a general debt, an integral completion at any of the earlier levels, or even a second locked drop for every input prime.
+**Limit.** Unlike the last equality at PIVOTS §4's prescribed R, the terminal label here can vary even after the earlier arithmetic conditions. The last line still requires an actual divisor of `p+1` in a specified class. We paid for that divisor by varying p. Without `v|x`, any `k≡3 (4)` dividing `p+1` already supplies this elementary solution, expected to be generic even in §5's population (assessment, not a density estimate here). §6 adds no ES coverage and says nothing at primes for which `p+1` has no such divisor. It concerns transfer of b into the H-level credit and H into an integral exit, not a last step from a general debt, an integral completion at any earlier level, or even a second locked drop for every input prime.
 
-## 7. A delayed payment away from **all** cheap Type II transfers
+## 7. Excluding Type II debt ≤Y^.0001 at direct levels with b dividing x
 
-We can remove the dependence on the multiplier and the label in one obstruction. This uses a **different** choice of the progression at b. In particular (7) is not maintained.
+Unlike SIGN §4's use at the BIT labels `4bs−1`, the exclusion here is not restricted to any list of complementary labels. This uses a **different** progression at b. In particular (7) is not maintained.
 
-**Theorem.** For every sufficiently large Y there are at least `Y^(.976−o(1))` distinct hard primes in `(Y,2Y]`, each with an actual BIT arrival `H₀→b` as in §5 (original parameters, all S signs positive) and a continuation
+**Theorem.** For every sufficiently large Y there are at least `Y^(.976−o(1))` distinct hard primes (here `p≡1 mod 840`) in `(Y,2Y]`, each with an actual BIT arrival `H₀→b` as in §5 (original parameters, all S signs positive) and a continuation
 
     b → H → 1,            H ≍ Y^.001,
 
-through Type I, again with unrestricted minima and full transfer of the previous debt. But for the indicated b:
+through Type I, again with unrestricted minima and full transfer of the previous debt. The classical `k|p+1` endpoint is available independently from `p≡−1 (r)` in (11); the transfer `H|x′` is imposed by congruences. The assertion of interest is that for the indicated b:
 
-1. At **every** direct level with `b|x`, every Type II lift has debt `>Y^.0001`. This includes arbitrary lifts and coefficients, and in particular rules out every Type II direct payment of b reaching 1. Even the credit need not be a multiple of b for the exclusion to hold at those levels.
+1. At **every** direct level with `b|x`, every Type II lift has debt `>Y^.0001`. The exclusion covers every Type II lift at those levels, whatever its credit or coefficient, and in particular rules out every Type II direct payment of b reaching 1.
 2. There is no unit exit (8) from b. Every Type I lift at any of the same levels has price `Gu ≥ Y^(.0175−o(1))`.
 
-The theorem does not exclude other Type I exits. The supply is again relative to Dirichlet GRH; the count removing the cheap Type II transfers (§7.2) is elementary. There is no assertion at a prescribed prime.
+The theorem does not exclude other Type I exits. The supply is again relative to Dirichlet GRH; the count removing the low-debt (`≤Y^.0001`) Type II transfers (§7.2) is elementary. There is no assertion at a prescribed prime.
 
 ### 7.1 Build the family
 
@@ -266,14 +284,14 @@ Keep I, `J₀,A,B,S` from §5. Choose **fixed** primes on the following dyads (l
 
 The GRH progression estimate applies with room in each case (`B=Y^o(1)`; an extra forbidden class modulo H in the second line). Set `T=2J+H²`, so `T≡−1 mod 8B` and `T≍Y^.015`. Here T denotes this integer and not the type parameter of §1.
 
-Allow **all** `b=B l` in the band of §5 with l prime, hence `l=Y^(.05+o(1))`. There are `Y^(.05+o(1))` choices by PNT. For each, the labels are again pairwise coprime nonsquares; no optional rank condition is needed, since all signs will be obstructed. Choose t and P as in §5. Take **all** Q there, thus `Y^(.045+o(1))` choices per b, retaining the coprimalities in §5. All of `H,J,r` are coprime to `8b m t` by size and the prime ranges. For the signs at n we also want every `n_s` coprime to `H J r`. We may delete b violating this: for each prime e of `H J r` and each s the possible l lie in one class modulo e, so `O(S(1+Z/(B Y^.001)))` b are lost. Retain the same orders of counts.
+Allow **all** `b=B l` in the band of §5 with l prime, hence `l=Y^(.05+o(1))`. There are at least `Y^(.05−o(1))` choices by PNT. For each, the labels are again pairwise coprime nonsquares; no optional rank condition is needed, since all signs will be obstructed. Choose t and P as in §5. Take **all** Q there, thus at least `Y^(.045−o(1))` choices per b, retaining the coprimalities in §5. All of `H,J,r` are coprime to `8b m t` by size and the prime ranges. For the signs at n we also want every `n_s` coprime to `H J r`. We may delete b violating this: for each prime e of `H J r` and each s the possible l lie in one class modulo e, so `O(S(1+Z/(B Y^.001)))` b are lost. Retain the same orders of counts.
 
 Impose the progression
 
     p≡−T^−1 mod 8b,     p≡−b²/4 mod m,      p≡−4H₀² mod t,
     p≡−H^−2 mod J,      p≡1 mod H,           p≡−1 mod r.             (11)
 
-It is reduced, in `1 mod 840` since `840|8B`, and its modulus `M*=8b m t J H r` is `Y^(.119+o(1))`. Impose all signs `(p/n_s)=+1` as before. By (5) there are `Y^(.881+o(1))` primes for each pair `(b,Q)`. Both original locks and the sign obstruction follow as in §5; at the new direct level `k=(pH²+1)/(2J)`, `8b J | pT+1` and `(H,x)=1` by (11) and `H∤2J+1`. The lock §1 applies with `d=y=1` since `x/k≪Y^.013`. The terminal `k=(p+1)/(2r)` gives (8) from H by `r≡−1 mod 4H` and `p≡1 mod H` (with `p≡1 mod 8`); explicitly `8H r | p(2r+1)+1`.
+It is reduced, in `1 mod 840` since `840|8B`, and its modulus `M*=8b m t J H r` is `Y^(.119+o(1))`. Impose all signs `(p/n_s)=+1` as before. By (5) there are at least `Y^(.881−o(1))` primes for each pair `(b,Q)`. Both original locks and the sign obstruction follow as in §5; at the new direct level `k=(pH²+1)/(2J)`, `8b J | pT+1` and `(H,x)=1` by (11) and `H∤2J+1`. The lock §1 applies with `d=y=1` since `x/k≪Y^.013`. The terminal `k=(p+1)/(2r)` gives (8) from H by `r≡−1 mod 4H` and `p≡1 mod H` (with `p≡1 mod 8`); explicitly `8H r | p(2r+1)+1`.
 
 Write `a*` for the class in (11). Then `(a*+1,M*)=2r`: at b use `T≡−1 mod 8B`, `1<T<l`; at J use `H²−1<J`; at t,m use the exclusions from §5. A unit exit from b would again give a divisor `z≤√(2Y+1)` of `p+1`, this time satisfying
 
@@ -294,7 +312,7 @@ Take `x=G D V` as in §1. Then `k|V+D h²`. We may divide D and V by their commo
     x=G a c ≍ Y,    (a,c)=1,      p=4G a c−k,
     j k=α a+β c,    {α,β}={1,h²},   (k,h)=1,    l|T k−1.           (12)
 
-Here j is positive and the order of a,c is free with their coefficients; `k` is a unit at h by the original congruence and `k<p`. Write `D₀=Z/B=Y^(.05+o(1))` for the scale of l. All divisor counts below are `Y^o(1)`; we allow factors of that size for dyadic partitions too.
+Here j is positive and the order of a,c is free with their coefficients. Any prime dividing both k and h would divide V by `k|V+D h²`, contradicting `(k,x)=1`. Write `D₀=Z/B=Y^(.05+o(1))` for the scale of l. All divisor counts below are `Y^o(1)`; we allow factors of that size for dyadic partitions too.
 
 If `l|G`, fix `a,c,h,α,β`, then choose `k|α a+β c` and `l|T k−1`. There are `O(Y/(a c D₀))` multiples G of this l. Thus this case costs `Y^(1+.0001+o(1))/D₀` by harmonic summation.
 
@@ -308,7 +326,7 @@ For `k>2β c` we have `j k≤2α a`, and `l|T β c−j`. On a k-dyad of scale K 
 
     D a=β(T k−1),       D(T p+1)=(4G c β T−D)(T k−1).
 
-In particular `G k≪Y h²/T` from `G a c≍Y`. The prime J divides one of the last two factors. Since `T≡H² mod J`, this requires either
+In particular `G k≪Y h²/T` from `G a c≍Y`. The prime J divides `T p+1`, and `J∤D` since `D≤h²<J`. Hence J divides one of the last two factors. Since `T≡H² mod J`, this requires either
 
     J | H² k−1      or      J | 4G c β H²−D.                        (13)
 
@@ -318,19 +336,23 @@ Both dividends are strictly positive (`H²>h²≥D`). Thus k in the first case, 
 
 This is smaller by a power than §7.1's supply. The exclusion follows without any upper bound on the complementary label or the competing price. ∎
 
-The costly direct Type I transfer is intentional. In §7, the debt can fall through H to 1 after the blocked arrival, whereas a single Type II step cannot even reach the scale `Y^.0001`. The estimate does not exclude a Type II step to H or to another intermediate debt, nor a different Type I mark. No lower bound on solution counts at a prescribed input follows.
+The exclusion is an exceptional-set count over p, not a structural obstruction at each prime; the exponent margin is `.976−.9729=.0031`. For example the identity `T p+1=(4GT−1)(T k−1)` with `b|T k−1` would actually pay in II at a direct k: take `a=T k−1, c=h=1` in (12), so `x=G a`. The displayed estimate with cutoff `h≤H` would instead give exponent `.981>.976`. We do not exclude an intermediate Type II debt such as H or a different Type I mark. The terminal solution is classical from `p≡−1 (r)` alone since `r≡3 (4)`, and `H|x′` is congruence-imposed. The contribution of §7 is the exclusion at `b|x` levels, not additional ES coverage or a lower bound at a prescribed p.
 
 ## 8. Two levels at which Type II cannot even lower the incoming debt
 
-There is a distinction between avoiding the failed labels at b and **needing** Type I at the new level. In §§3–4 we used `G=x`, so there is actually a cheap II alternative on that level if we forget attainment of the unrestricted minimum. In general
+There is a distinction between avoiding the failed labels at b and **needing** Type I at the new level. In §§3–4 we used `G=x`, so there is a Type II alternative of debt `2H` on that level if we forget attainment of the unrestricted minimum. In general
 
     (I, G,u)  →  (II, x/G, 2G u)                                     (14)
 
-is a valid change at the same k: the new polynomial is congruent to `p(1+4Gu²)` modulo k. The new gcd is G, credit x and debt `2u`, not necessarily twice the old debt. Thus §7 also excludes every I lift with `u≤Y^.0001/2` at its indicated levels. Here we make the ratio between the two minimum debts large at each of two new levels.
+is a valid change at the same k: the new polynomial is congruent to `p(1+4Gu²)` modulo k. The new gcd is G, credit x and debt `2u`, not necessarily twice the old debt. Given §7 item 1 (the incidence estimate in §7.2), this also excludes every I lift with `u≤Y^.0001/2` at its indicated levels, subsuming the no-unit-exit clause. In general the II minimum is at most twice the least Type I u. Hence to have II minimum above v, a Type I minimizer of debt h must have `D>v/(2h)`; the `G=x` choices of §§3–4 cannot separate the minima by more than a factor two.
 
 ### 8.1 Exact separation at one level
 
-Take §1 with `y=1` and d prime or 1. Suppose the size inequalities (1) hold with **H outside q replaced by W** for some `W≥2dH`, keeping `q=dH²`. Then through debt W, every Type I debt is a multiple of H and every Type II debt a multiple of `2dH`. In particular
+Take §1 with `y=1` and d prime or 1. Keep `q=dH²`, and suppose for some `W≥2dH` that
+
+    2+16q³ x² W²/k² < k,       16q² W⁴ x²/k² + W² < k.              (1′)
+
+Then among lifts of debt `≤W`, every Type I debt is a multiple of H and every Type II debt a multiple of `2dH`. In particular
 
     unrestricted minimum = Type I minimum = H,
     Type II minimum = 2dH.                                         (15)
@@ -343,7 +365,7 @@ Call a prime in `(Y^.002,Y^.003]`, `1 mod 24`, a marker. Require the entering b 
 
 **Theorem.** Outside a relative proportion `O(w⁴/√L)` we can require **both** moves of §4 to have the following stronger property, at the same order of multiplicity. For incoming v equal to b and then H, output an unrestricted minimum in `(v/(2√L),v/√L]`, by a Type I lift of credit x divisible by v. At **each** new level the pure Type II minimum, even without the transfer requirement, is greater than `Y^.002 v/√L`. Thus a Type II lift at the selected level cannot even lower v. This is not a statement about all possible levels paying v.
 
-Moreover a proportion `b^(−1+o(1))` has the delayed exit of §6 in the **modified shape** below, with the same separation at the first new level and no unit exit directly from b. At the terminal level Type I pays and the pure Type II minimum is 2. This does not impose §7's exclusions at other levels.
+Moreover a proportion `b^(−1+o(1))` has the delayed exit of §6 in the **modified shape** below, with the same separation at the first new level and no unit exit directly from b. At the terminal level Type I pays and the pure Type II minimum is 2. This does not impose §7's exclusions at other levels. The endpoint remains the classical `k|p+1` solution; it adds no ES coverage.
 
 ### 8.3 Trial and proof
 
@@ -352,14 +374,14 @@ For one application take (3) with `M≤Y^.264` and a marker d dividing v. Use (4
     k=(p d H²+1)/(2J),      d v^2.02<J≤d v^2.08,
     2J≡−d H²−a⁻¹ mod 8v,      p≡−(d H²)⁻¹ mod J.                   (16)
 
-Require H to contain some marker. Keep all the coprimalities and roughness in §3.2; also impose `(J,d H²−1)=1`. As before `8vJ|p(2J+dH²)+1`, so `v|x`. Require `(H,x)=1`. Then `G=x/d, u=dH` has gcd d and credit x. Here `x/k≤Y^.005`, `q=dH²≤Y^.103`, `W=2dH≤Y^(.053+o(1))`, using `H≤2Z/√L`. The left sides of (1) with this W are `≤Y^(.43+o(1))`, much smaller than `k≥Y^.995/4`. Thus (15) applies and `2dH>Y^.002 v/√L`.
+Require H to contain some marker (needed for the first output only; harmless to retain on the second). Keep all the coprimalities and roughness in §3.2; also impose `(J,d H²−1)=1`. As before `8vJ|p(2J+dH²)+1`, so `v|x`. Require `(H,x)=1`. Then `G=x/d, u=dH` has gcd d and credit x. Here `x/k≤Y^.005`, `q=dH²≤Y^.103`, `W=2dH≤Y^(.053+o(1))`, using `H≤2Z/√L`. The left sides of (1′) are `≤Y^(.43+o(1))`, much smaller than `k≥Y^.995/4`. Thus (15) applies and `2dH>Y^.002 v/√L`.
 
 Here are the changes in the estimates, to check that no density is being claimed on an unexamined sparse subset.
 
-* For H avoid the roots `dH²≡−a⁻¹ mod l` at odd `l|v`; still at most two, none at 3 by `d≡1 (24)`, also none at d. The class for J is a unit modulo `4v` as before, including at 2. In counting H in the specified band, for each marker e not dividing MR count `e|H` by §3.2's inclusion-exclusion. It leaves `≫U/(e w³)` possibilities, since `U/e≥Y^(.047−o(1))` and e exceeds L. The excluded markers dividing MR number `O(L/w)`, negligible in reciprocal sum; summation and bounded multiplicity still give `≫U/w³`. The additional coprimality for J deletes only `O(L/w)` primes, none forced to divide J, so the count `≫V/(vw)` per full J-dyad of scale V is unchanged. There are still `≫L` dyads.
+* For H avoid the roots `dH²≡−a⁻¹ mod l` at odd `l|v`; still at most two, none at 3 by `d≡1 (24)`, also none at d. At 2 we use `d≡1 (8)` as well as `a≡1 (8)` and H odd: `2J≡−2 (8)`, hence `J≡3 (4)`. Thus J has a unit class modulo `4v`; odd d alone would not ensure this (`d≡3 (4)` would force J even). In counting H in the specified band, for each marker e not dividing MR count `e|H` by §3.2's inclusion-exclusion. It leaves `≫U/(e w³)` possibilities, since `U/e≥Y^(.047−o(1))` and e exceeds L. The excluded markers dividing MR number `O(L/w)`, negligible in reciprocal sum; summation and bounded multiplicity still give `≫U/w³`. The additional coprimality for J deletes only `O(L/w)` primes, none forced to divide J, so the count `≫V/(vw)` per full J-dyad of scale V is unchanged. There are still `≫L` dyads.
 * `J≤Y^(.107+o(1))`, so `M J J'≤Y^(.478+o(1))` and `M J l≤Y^(.421+o(1))` for primes `l|H`. The GRH errors in (5) remain valid. The covariance congruence is still `g|H²−H'²` because `(d,g)=1` and d is fixed in a trial family. Equal-H spacing `4vg`, the weight bound `≪w(L/(vg)+v^−2.02)` and both ranges of different-H costs in §3.3 apply verbatim (the larger J lower endpoint only helps). Since gcd losses still require `2Jp≡−1 mod l`, both conclusion and exceptional bound in §3 follow for (16).
 * Initially `M≤Y^.103` by §5. In §4's second application `M J H≤Y^(.260+o(1))`, in range. For each incoming H choose one of its markers deterministically as new d. The same conditional expectation and Markov argument applies; the first progression, trial, and class modulo H are fixed before the choice of the next trial.
 
-For the thin assertion use §6's shape with the first trial replaced by (16) with the fixed d. The next level still uses `j=2r` exactly as there. To see the count, refine by c as in §6, avoiding `c≡−1` and `2Jc≡−1` at each prime of H. The class at J now uses the last congruence of (16), so `(a₁+1,M₁)=2` follows using `(J,dH²−1)=1`. The bounds on `M₁,M₂` in §6 still hold. Neither the r progression (9) nor (10) nor the no-shortcut count changes. The lower path weight is still `≫μ/(U L)`; for multiplicity, once r and H are specified, J now divides `p d H²+1`. For the upper count a terminal r dividing J would force `r|dH²−1`, excluded. Hence the same `≪w L/b` proportion bound holds. At the last `k=(p+1)/(2r)` apply §8.1 with `H=d=1,W=2` (local variables in (15)); `x/k≪b^2.06` gives (1) immediately. This proves both claims. ∎
+For the thin assertion use §6's shape with the first trial replaced by (16) with the fixed d. The next level still uses `j=2r` exactly as there. To see the count, refine by c as in §6, avoiding `c≡−1` and `2Jc≡−1` at each prime of H. The class at J now uses the last congruence of (16), so `(a₁+1,M₁)=2` follows using `(J,dH²−1)=1`. The bounds on `M₁,M₂` in §6 still hold. Neither the r progression (9) nor (10) nor the no-shortcut count changes. The lower path weight is still `≫μ/(U L)`; for multiplicity, once r and H are specified, J now divides `p d H²+1`. For the upper count a terminal r dividing J would force `r|dH²−1`, excluded. Hence the same `≪w L/b` proportion bound holds. At the last `k=(p+1)/(2r)` apply §8.1 with `H=d=1,W=2` (local variables in (15)); `x/k≪b^2.06` gives (1′) immediately. This proves both claims. ∎
 
 Thus (14) is a real obstruction to asserting scarcity of *all* Type II alternatives by the first construction alone; the large gcd in (16) is what makes a genuine Type I improvement necessary at the two new levels. We still choose p by counting in progressions rather than finding such levels at a given p.
