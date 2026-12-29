@@ -1,16 +1,18 @@
-# FLIP — two strict whole-debt transfers, the last at a small direct level
+# FLIP — a second strict whole-debt transfer to an exhibited lift, not necessarily a minimizer
 
 ## §0
 
-Result: At each sufficiently large hard prime, one can take a strict transfer between two unrestricted direct minima, then pay the entire second minimum at **one** small direct level by lifts of **both** types of strictly lower debt. The last lifts are not asserted to minimize there. The small-level sign matrix stays surjective even after deleting any `10⁻⁶ log₂p` columns.
+Result: At each sufficiently large hard prime, one can take a strict transfer between two unrestricted direct minima, then pay the entire second minimum b at **one** small direct level k by lifts of **both** types of strictly lower debt. The three unrestricted minimum values strictly decrease. Only the exhibited lifts at k are guaranteed to carry b; they are not asserted to minimize there. The small-level sign matrix stays surjective even after deleting any `10⁻⁶ log log p` columns.
 
-Result (§6): At the same kind of actual arrival the final lifts can have debt `≪ b/(log p)^γ` for every fixed `γ<.60 log 2`. With a much larger lift one can prescribe an **exact** final debt in any admissible interval and progression at that resolution.
+Result (§6): For fixed `K>0`, `0<γ<.60 log 2`, `L=log p`, the exhibited final lifts can have debt `≪ b/L^γ`. At `X^{1−o(1)}` arrivals, simultaneously for all compatible g of §6, a lift with credit x (not locked) has debt exactly c for **some** c in every open interval inside `(0,b)` of length `DkL^{−γ}` and every class mod D, `1≤D≤L^K`, `(D,k)=1`.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate, PNT, Mertens, Stirling, CRT, reciprocity, Hensel, Dirichlet approximation, van der Corput differencing and second derivative test, Erdős–Turán, elementary Bonferroni and divisor bounds. For the actual arrivals also [DENSE](DENSE.md) §§1–3 at `76f61b8d4` and its inputs including [CHARGE](../z129/CHARGE.md) §3. For §6 also [COVER](COVER.md) §1 at `d0f247406` (random shifts; including Cauchy–Davenport). No effective onset or priority claim.
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate, PNT, Chebyshev's upper bound for primes, Mertens, Stirling, CRT, Jacobi reciprocity, Hensel, Dirichlet approximation, the iterated Weyl–van der Corput inequality and second derivative test, Erdős–Turán, Bonferroni, Cauchy–Schwarz, Markov, summation by parts and elementary divisor bounds. The weighted rank theorem (1) does **not** use DENSE. The F-only variant of §3.1, including its progression version, needs only elementary CRT counts, the prime upper bound, Mertens and the moment argument there.
 
-Scope: Jointly selected levels at fixed p. Not a favorable BIT bit, not a third unrestricted lock or a decrease of the minimum over levels. The last credit need not retain the first one; the final residual need not be paid. No ES conclusion.
+Inputs for actual arrivals: [DENSE](DENSE.md) §§1–3, in particular (1) and §1 definitions at `76f61b8d4`, including [CHARGE](../z129/CHARGE.md) §3. Opus [A](../../data/z131/xreview/REVIEW_DENSE_OPUS.md) `a3aeb2754` and [B](../../data/z131/xreview/REVIEW_DENSE_OPUSB.md) `10d970796` accepted with fixes; `a2037c810` and corrected `265005188` retain (1), W and the partition. No use of DENSE's optional comparison citing FLIP. For §6 also [COVER](COVER.md) §1 at `d0f247406` (random shifts including Cauchy–Davenport); Opus [A](../../data/z131/xreview/REVIEW_COVER_OPUS.md) `2708dcfcf` and [B](../../data/z131/xreview/REVIEW_COVER_OPUSB.md) `f7b6a218c` accepted with fixes, corrected `34d59edc1`. No effective onset or priority claim.
 
-Review: none.
+Scope: Jointly selected levels at fixed p. Not a favorable BIT bit, not a third unrestricted lock or an improvement on the known minimum-debt bounds **over** levels. The last credit need not retain the first one. In §6 the guaranteed windows have length `≥p^.04`; no individual c is prescribed, no minimum at k is identified, and debt one is not forced. No ES conclusion.
+
+Review: Independent cross-lab Opus, all ACCEPT-WITH-FIXES. [A](../../data/z131/xreview/REVIEW_FLIP_OPUS.md) `169a9ec56`, [B](../../data/z131/xreview/REVIEW_FLIP_OPUSB.md) `e26ba6cfd` and [C](../../data/z131/xreview/REVIEW_FLIP_OPUSC.md) `f2dcaabf5` checked §§1–5 at `c34429bf1`: lift, pivot moment, packing, rank tests and final exponents by hand; A checked the arc in detail, B and C at exponent/sketch level, with varying coverage of Bonferroni/CRT errors. C also inspected DENSE's main deductions, not the underlying locks. Toy lift replays: A 1,479, B 957, C 3,072, plus reciprocity and constants. [D](../../data/z131/xreview/REVIEW_FLIP_OPUSD.md) `a5860798a` at `5adf09fca` checked the F-only variant (`56f6ae5e3`, `B|b`), §6 and COVER §1 line by line, spot-checked §§1–5, replayed 2,408 lifts and 458 CRT switches. No audit of GRH itself, asymptotic-scale computation, downstream uses or priority. Post-review edits, including the explicit arbitrary-class F-only corollary, not separately reviewed.
 
 Triage: NULL for STATUS (pointwise partial descent).
 
@@ -23,7 +25,7 @@ STATUS delta: none.
 |F3 composites|Prime p used for the sign projections and units. No prediction at 4545.|
 |F4 restricted|Not an integral triple, let alone ★, López or II₁. No restricted prediction at 409,2521,3361.|
 
-The counts are of **unpaid** states; all estimates hold with p fixed, including near squares. The last step of [SWAP](../z128/SWAP.md) §§3–4 also frees signs at a small direct level. Here there is already a strict drop to the incoming b, so one must both pay b and keep its actual arrival. At a large complementary label the product bit remains unknown. Instead we use a new denominator `x=bV` with **all** its small prime factors, including those of V. The rank estimate is charged at the same local-divisor weight that DENSE supplies. A final root would still have to divide the residual cofactor; no tied divisor is inferred from rank.
+The counts do not require completed payments; all estimates hold with p fixed, including near squares. The last step of [SWAP](../z128/SWAP.md) §§3–4 also frees signs at a small direct level. Here there is already a strict drop to the incoming b, so one must both pay b and keep its actual arrival. At a large complementary label the product bit remains unknown. Instead we use a new denominator `x=bV` with **all** its prime factors in the range M below, including those of V. The rank estimate is charged at the same local-divisor weight that DENSE supplies. A final root would still have to divide the residual cofactor; no tied divisor is inferred from rank.
 
 ## 1. Statement and transfer
 
@@ -37,7 +39,7 @@ an unrestricted minimum is over both types, all G and all lifts at k. Debt one s
     L=log p,   w=log L,   X=p^.05,   S=1−η,   h=S/N,
     M=[L²⁰,exp(L^S)],   F=b²+4p,   V=⌈p/(4b)⌉,   k=4bV−p,   x=bV.
 
-In the rest of the proof k denotes **this** small level, so `k<4b`. Take fixed sufficiently small `η>0` and fixed sufficiently large integer N. Use [DENSE](DENSE.md) §1's partition of M into N blocks by `β=(log log r)/w` in `((i−1)h,ih]`. A profiled P is squarefree, supported on M with exactly `⌊.60 h w⌋` primes in each block. Write
+For `X<b<2X` the rest of the proof uses **this** small level k, so `0<k<4b<p` and `(x,k)=1` since `4x−k=p`. For §§1–5 first fix `σ=10⁻¹⁴`, then `C=⌈10/σ⌉=10¹⁵`, `Q₀=10⁵` in §3.2, then `0<η<2^{−(C Q₀+1)}` and `η≤.001`, then `N≥2000` (`h≤.0005`), then p sufficiently large. These are qualitative, numerically vacuous choices. Use the same η and N in DENSE (`η≤.005`); §6 may shrink η and increase N further. Use [DENSE](DENSE.md) §1's partition of M into N blocks by `β=(log log r)/w` in `((i−1)h,ih]`. A profiled P is squarefree, supported on M with exactly `⌊.60 h w⌋` primes in each block. Write
 
     W(b)=max_{y>0} #{profiled P dividing F : y<P≤2y}.
 
@@ -59,11 +61,11 @@ Indeed choose a squarefree product g of the columns with `−Tg` square at every
 
     z² ≡ −T g₁²/(4g b²) mod k.
 
-Take `1≤a≤A`, `c=|az−jk|≤k/(A+1)` by Dirichlet approximation. It is positive since `a|b` and `(b,k)=1`. Put
+Take `1≤λ≤A` and an integer ν with `c=|λz−νk|≤k/(A+1)` by Dirichlet approximation. Since `λ²|B|b` and `(b,k)=1`, `(λ,k)=1`; indeed every prime of k exceeds A. Thus `c≥1`. Put
 
-    G=g a²,        d₀=b/(g₁a²),        u=d₀ c.
+    G=g λ²,        d₀=b/(g₁λ²),        u=d₀ c.
 
-Here `a²|B`, `(g,B)=1`, `Gd₀=b g₂|x`, and `k|T+4Gu²` by the displayed congruence. Hence `d=d₀(c,V/g₂)`, the credit is `b g₂(c,V/g₂)`, and the debt is `c/(c,V/g₂)`. Since `log g≤100w L^S=o(L)`, (2) follows. The last minimum is thus at most the indicated bound, but its minimizers need not be these lifts. The two large levels are of size `≥p^{.95−o(1)}` and this one is `O(p^.05)`; there is no assertion of a second drop **between** unrestricted minimizing lifts. Even the freedom to prescribe columns does not give `c|V/g₂`.
+Here `(g,B)=1`, `Gd₀=b g₂|x`, and `k|T+4Gu²` by the displayed congruence. Hence `d=d₀(c,V/g₂)`, the credit is `b g₂(c,V/g₂)`, and the debt is `c/(c,V/g₂)`. Since `log g≤100w L^S=o(L)`, (2) follows. The two large levels are of size `≥p^{.95−o(1)}` and this one is `O(p^.05)`. The three minimum values fall strictly: `H>b>4b/(A+1)≥min debt at k` once `w≥80`. What we do **not** show is that a minimizing lift at k carries b in its credit or has the debt of the exhibited lift. Even the freedom to prescribe columns does not give `c|V/g₂`.
 
 ## 2. Two counting rules
 
@@ -73,7 +75,7 @@ We prove (1). All counts of b are normalized by `X/B`, with `X<b<2X, B|b`. Defin
 
 ### 2.1. Reciprocal arc
 
-Fix `σ=10⁻¹⁴`. For every modulus `m≤p^{2σ}` the residues of `(b/B,V)` have the uniform law with absolute error `O(p^{−10⁻¹⁰})` per pair, in this normalization. Here and below the small exponents are just convenient slack. To verify this as in SWAP §3, restrict `t=b/B` to a progression of step m, length `Z≍X/(Bm)`. For frequencies `1≤j≤p^{10⁻⁹}`, the phase `jp/(4Bm t)` has size `Y` with `18.99<log Y/log Z<19.01` eventually. On the progression its derivatives of each fixed order i have constant sign and magnitude comparable to `Y Z^{-i}`. After 18 differencings with positive shifts at most `Z^.01`, the second derivative has magnitude between `Z^{-1.02}` and `Z^{−.80}` eventually, comparable throughout the summation interval for each choice of shifts, by repeated integration of the twentieth derivative. The normalized second derivative bound is `O(Z^{−.3})`. Taking square roots back with loss `O(Z^{−.01})` inside each squared bound gives `O(Z^{−.01/2^{18}})`. Erdős–Turán now proves the claim: V modulo m corresponds to an interval of length `1/m` in fractional parts of `p/(4Bm t)`; endpoint conventions and progression rounding are harmless. In particular every CRT computation with moduli `p^{o(1)}` below has power-small error even after `p^{o(1)}` terms. With an extra divisor `f≤p^σ`, summing over all such f and all residue pairs still leaves a power saving.
+Fix `σ=10⁻¹⁴`. For every modulus `m≤p^{2σ}` the residues of `(b/B,V)` have the uniform law with absolute error `O(p^{−10⁻¹⁰})` per pair, in this normalization. Here and below the small exponents are just convenient slack. To verify this as in SWAP §3, restrict `t=b/B` to a progression of step m, length `Z≍X/(Bm)`. For frequencies `1≤j≤p^{10⁻⁹}`, the phase `jp/(4Bm t)` has size `Y` with `18.99<log Y/log Z<19.01` eventually. On the progression its derivatives of each fixed order i have constant sign and magnitude comparable to `Y Z^{-i}`. After 18 differencings with positive shifts at most `Z^.01`, the second derivative has magnitude between `Z^{-1.02}` and `Z^{−.80}` eventually, comparable throughout the summation interval for each choice of shifts, by repeated integration of the twentieth derivative. The normalized second derivative test gives `O(Z^{−.4}+Z^{−.49})`, in particular `O(Z^{−.3})`. The iterated Weyl–van der Corput inequality takes 18 square roots with loss `O(Z^{−.01})` inside each squared bound, giving `O(Z^{−.01/2^{18}})≪p^{−1.9·10⁻⁹}` since `Z≥p^.0499` eventually. Erdős–Turán through `⌊p^{10⁻⁹}⌋` gives discrepancy `≪p^{−10⁻⁹+o(1)}`. V modulo m corresponds to an interval of length `1/m` in fractional parts of `p/(4Bm t)`; the normalized pair error is at most discrepancy divided by m plus `O(B/X)` for progression rounding. In particular every CRT computation with moduli `p^{o(1)}` below has power-small error even after `p^{o(1)}` terms. With an extra divisor `f≤p^σ`, summing over all such f and all residue pairs still leaves a power saving.
 
 ### 2.2. Profiles
 
@@ -82,7 +84,7 @@ Use the counts of distinct M-primes of `x,k,F` in each block divided by `h w`, d
 * A square of an M-prime divides one of `x,k,F`, or an M-prime divides two of the three. The arc probabilities are `O(1/r²)` per prime r, by `x=bV`, `k=4bV−p`, and the two or zero simple roots of F. The sum is `O(L^{-19})`.
 * The total count of M-primes in the three lists exceeds `100w`. Off the preceding exceptions the event requires `⌊100w⌋` distinct prime hits. Summing unordered choices, their probability is at most `(5w)^{⌊100w⌋}/⌊100w⌋!` plus power-small error: the local hit probability is `≤5/r` and Mertens gives `∑_{r∈M}1/r≤w` eventually.
 
-Indeed the second moment of W is `≤L^{6+o(1)}`: expand two profiled divisors but ignore their locations in log intervals. Their lcm is `p^{o(1)}`, and for each prime used there are three choices of membership and arc cost `≤2/r`; use `∏_{r∈M}(1+6/r)`. Thus Cauchy–Schwarz suffices for both deletions.
+Indeed the second moment of W is `≤L^{6+o(1)}`: expand two profiled divisors but ignore their locations in log intervals. Their lcm is `p^{o(1)}`, and for each prime used there are three choices of membership and arc cost `≤2/r`; use `∏_{r∈M}(1+6/r)`. By Cauchy–Schwarz an exceptional set of normalized mass δ costs at most `L^{3+o(1)}√δ` in normalized W-mass. Here the two respective mass bounds are `O(L^{−19})` and `L^{−199+o(1)}` or better, more than sufficient for `O(L^{−1})`.
 
 For fixed retained profiles, the normalized count of b is at most
 
@@ -90,7 +92,7 @@ For fixed retained profiles, the normalized count of b is at most
 
 The three local probabilities at r are `2/r+O(1/r²), 1/r+O(1/r²), (1+(−p/r))/r`. Their block masses are `(2,1,1)h w+o(w)` by Mertens and GRH: the nonprincipal prime-character sum with log weights through Y is `O(√Y log²(pY))` here, so partial summation from `L²⁰` gives negligible reciprocal bias. The same holds for any nonprincipal character of modulus `≤p²` in this range. Intersections cost `O(1/r²)`.
 
-Here is the counting rule used in (3) and again below. Prescribe disjoint lists of hit primes with local probabilities `O(1/r)` and require no other hits. By CRT the cost is at most the product of the listed probabilities times `exp(−μ+o(1))`, with μ the sum of local union probabilities over M, **plus summable power-small errors**. Indeed use upper Bonferroni on unlisted primes through the next even order after `10⁴ w`. In the independent model the first omitted absolute sum is `≤(6w)^d/d!` at that order d, negligible relative to `exp(−μ)` since `μ≤6w`. The listed primes remove `o(1)` reciprocal mass. The expanded terms and choices of all lists number `p^{o(1)}` since each uses `O(w)` primes `≤exp(L^S)`, and the arc estimate applies termwise. Summing the main bounds over ordered choices and dividing by the within-list factorials thus gives one factor `μ_i^n/n!` for n hits of a specified kind with block mass `μ_i`, besides the common exponential. This gives (3) by Stirling. All `o(1)` in powers of L are uniform for the `O(w)` counts here, at fixed η and N. The rule also holds for two free long integer intervals instead of the arc, by the elementary residue counts, and after imposing a fixed extra congruence when checked below.
+Here is the counting rule used in (3) and again below. Prescribe disjoint lists of hit primes with local probabilities `O(1/r)` and require no other hits. By CRT the cost is at most the product of the listed probabilities times `exp(−μ+o(1))`, with μ the sum of local union probabilities over M, **plus summable power-small errors**. Indeed use upper Bonferroni on unlisted primes through the next even order after `10⁴ w`. In the independent model the first omitted absolute sum is `≤(6w)^d/d!` at that order d, negligible relative to `exp(−μ)` since `μ≤6w`. The listed primes remove `o(1)` reciprocal mass. Each term uses `O(w)` primes `≤exp(L^S)`, so the number of terms including list choices, and the moduli, are `≤exp(O(w L^S))=p^{o(1)}`. Even with the extra `f≤p^σ` in §4.1 the moduli are therefore `≤p^{2σ}` eventually, and the arc estimate applies termwise. Summing the main bounds over ordered choices and dividing by the within-list factorials thus gives one factor `μ_i^n/n!` for n hits of a specified kind with block mass `μ_i`, besides the common exponential. This gives (3) by Stirling. All `o(1)` in powers of L are uniform for the `O(w)` counts here, at fixed η and N. The rule also holds for two free long integer intervals instead of the arc, by the elementary residue counts, and after imposing a fixed extra congruence when checked below.
 
 ## 3. Multiplicities at two different integers
 
@@ -129,19 +131,21 @@ Now fix a matrix. Scanning blocks from largest to smallest, choose `d_i−d_{i+1
 
 Since the `d_i` are nonincreasing and at most q, `∑ d_i(e_i−h)≤qΔ` by summation by parts. The omitted first-block charge costs at most `qh`; including `∑ e_i` proves (6). In particular `q=10⁶` and Markov give `R≤L^{Δ+.002}` except on normalized mass `≪L^{-100}` after summing the `L^{o(1)}` profiles. This remains negligible with weight W by §2.
 
-**Uniform variant for DENSE and COUNT (F only).** One may replace `.60` by any fixed `α∈[.5,1]` in P, W and the entropy. For any fixed `ε,A₀>0`, any fixed partition of `[0,S]` with positive widths `h_i≤ε/2` and fixed `0<η≤.01`, use `h_i` in place of h in the profiles, rounding and `Δ_F`. Uniformly for `B≤L` we have `W≤L^{Δ_F+ε}` off normalized mass `O(L^{−A₀})` of **all b** (trivial for `W=0`). One may use the unrounded entropy at `max(t_i,α)` instead, shrinking the tolerance for the `o(1)` rounding cost without changing the assumed mesh: in the proof take q so the Markov loss at `3ε/4` suffices.
+**Remark — uniform F-only variant (PROVED; not needed in this generality for (1)).** For comparison to DENSE and COUNT, one may replace `.60` by any fixed `α∈[.5,1]` in P, W and the entropy. The range is chosen for these comparisons, not as a threshold. For any fixed `ε,A₀>0`, any fixed partition of `[0,S]` with positive widths `h_i≤ε/2` and fixed `0<η≤.01`, use `h_i` in place of h in the profiles, rounding and `Δ_F`. Uniformly for integers `1≤B≤L` we have `W≤L^{Δ_F+ε}` except for `O((X/B)L^{−A₀})` integers `X<b<2X` with `B|b` (trivial for `W=0`). One may use the unrounded entropy at `max(t_i,α)` instead, shrinking the tolerance for the `o(1)` rounding cost without changing the assumed mesh: in the proof take q so the Markov loss at `3ε/4` suffices.
 
-Indeed for F alone no preliminary deletion of squares or shared primes is needed: the moment counts distinct primes and only needs the upper bounds for CRT divisibilities. Discard `ω_M(F)>Cw` at normalized cost `O(L^{−A₀})` by §2.2's unordered-choice bound with sufficiently large fixed C. Then `∑ e_i≤Cℓ`, so (6) holds with `200` replaced by `200+C`. The pivot saving becomes `∑ d_i h_i` up to a loss of at most `q max h_i`: the exact charge is `∑ (d_i−d_{i+1})∑_{j<i} h_j`. Thus take `qε/4>300+C+A₀` and apply Markov. This proves the claimed variant. No rank conclusion at a changed α is asserted.
+Indeed for F alone no preliminary deletion of squares or shared primes is needed: the moment counts distinct primes and only needs the upper bounds for CRT divisibilities. Discard `ω_M(F)>Cw` at normalized cost `O(L^{−A₀})` by §2.2's unordered-choice bound with sufficiently large fixed C. Then `∑ e_i≤Cℓ`, so (6) holds with `200` replaced by `200+C`. The pivot saving becomes `∑ d_i h_i` up to a loss of at most `q max h_i`: the exact charge is `∑ (d_i−d_{i+1})∑_{j<i} h_j`. Thus take `qε/4>300+C+A₀` and apply Markov. This proves the claimed variant.
+
+**F-only progression corollary (PROVED, post-review clarification).** The same bound holds separately on **any** one class `b≡v mod B`, uniformly in v and `1≤B≤L`, without a unit condition. For every product J of `O(w)` distinct M-primes in the argument, `(B,J)=1` and `J|F` selects at most `2^{ω(J)}` classes modulo J. Thus the normalized cost on the progression is at most `∏_{r|J}(2/r)+O(2^{ω(J)}B/X)` by CRT, with power-small total error across `p^{o(1)}` terms. This suffices for both the large-count deletion and (6) without using V or the reciprocal arc. No change of progression or α for the rank estimate (1) is asserted.
 
 ### 3.2. Other primes of the denominator
 
 We need `τ(Y)≤L^.001` for Y the part of `x/B=(b/B)V` supported outside M, again outside normalized mass `≪L^{-10}`. Here it matters that B was divided out. The following crude moment suffices and explains the small η.
 
-Put `Q=10⁵`. Factors `>p^{σ/8}` have bounded total multiplicity since `x/B<p`. Pack the remaining primes with multiplicity into consecutive maximal blocks of product `≤p^{σ/3}`. Each pair of consecutive blocks has product `>p^{σ/3}`, so their number is bounded by a fixed `C=⌈10/σ⌉`. Hence
+Use `Q₀=10⁵`. Factors `>p^{σ/8}` have bounded total multiplicity since `x/B<p`. Pack the remaining primes with multiplicity into consecutive maximal blocks of product `≤p^{σ/3}`. Each pair of consecutive blocks has product `>p^{σ/3}`, so their number is bounded by `C=⌈10/σ⌉`. Hence
 
-    τ(Y)^Q ≪ ∑_{d|Y, d≤p^{σ/3}} τ(d)^{C Q}.
+    τ(Y)^{Q₀} ≪ ∑_{d|Y, d≤p^{σ/3}} τ(d)^{C Q₀}.
 
-This follows by taking a block of maximum divisor count, including 1 if empty. For `d` supported outside M the arc cost for `d|(b/B)V` is at most `τ(d)/d` plus `O(d²p^{−10⁻¹⁰})` by summing residues. The errors are negligible by `τ(d)^{C Q}=p^{o(1)}`. The normalized moment is thus bounded by the Euler product for `τ(d)^{C Q+1}/d` on primes outside M up to `p^{σ/3}`, which is `≪ L^{2^{C Q+1}η+o(1)}` by Mertens and convergence of the terms of degree ≥2 in the logarithm, with fixed constants. Choose η so small that this exponent is `<1`. Markov proves the assertion. Each outside divisor merely translates the interval in the count of M-divisors; M-squares were deleted in §2. This and §3.1 prove (5).
+This follows by taking a block of maximum divisor count, including 1 if empty. For `d` supported outside M the arc cost for `d|(b/B)V` is at most `τ(d)/d` plus `O(d²p^{−10⁻¹⁰})` by summing residues. The errors are negligible by `τ(d)^{C Q₀}=p^{o(1)}`. The normalized moment is thus bounded by the Euler product for `τ(d)^{C Q₀+1}/d` on primes outside M up to `p^{σ/3}`, which is `≪ L^{2^{C Q₀+1}η+o(1)}` by Mertens and convergence of the terms of degree ≥2 in the logarithm, with fixed constants. This exponent is `<1` by §1's choice `η<2^{−(10²⁰+1)}`. Markov at `L^.001` gives `≪L^{−99}`. Each outside divisor merely translates the interval in the count of M-divisors; M-squares were deleted in §2. This and §3.1 prove (5).
 
 ## 4. Detecting failure of sign rank
 
@@ -178,9 +182,9 @@ Indeed the harmonic Euler product off M up to `p^σ` is `L^{η+o(1)}`, and for e
 
 ### 4.2. Large f by two free factors
 
-For `p^σ<f≤√k` count k first, using `k=f g`, where g here is a **cofactor**, not §1's coefficient. On a dyad `Y<f≤2Y` enlarge the possible g to `1≤g≤8X/Y`. Both intervals have length `≫p^σ` and product of lengths `O(X)`. Split f modulo 4 and require `fg≡−p mod 4B`. This has density `O(1/B)` (at most `φ(4B)` pairs of classes); the primes of M are coprime to `4B`. On a pair of such classes the same counting rule of §2.2 applies to the two variables f,g by ordinary residue counts: even after any `O(w)` M-prime restrictions the modulus is `p^{o(1)}` against both lengths, so the aggregate normalized errors are power-small.
+For `p^σ<f≤√k` count k first, writing `k=f z`. On a dyad `Y<f≤2Y` enlarge the possible cofactors to `1≤z≤8X/Y`. Both intervals have length `≫p^σ` and product of lengths `O(X)`. Split f modulo 4 and require `fz≡−p mod 4B`. This has density `O(1/B)` (at most `φ(4B)` pairs of classes); the primes of M are coprime to `4B`. On a pair of such classes the counting rule of §2.2 applies to f,z by ordinary residue counts: even after `O(w)` M-prime restrictions the modulus is `p^{o(1)}` against both lengths. Summing the rounding errors over `p^{o(1)}` terms and residue pairs costs at most `p^{−σ+o(1)}` in the normalization.
 
-At `r∈M`, `r|x` means `fg≡−p mod r`: f is any unit, g is determined. By reciprocity and the fixed f class modulo 4, exactly half the possible units f give each sign in the chosen test (7). Hence the x-hit masses for the two signs are each `hw/2+o(w)`. The k-hit mass is `2hw+o(w)` since a hit means `r|fg`. Counting lists and applying (7) costs per dyad, normalized by `X/B`,
+At `r∈M`, `r|x` means `fz≡−p mod r`: f is any unit, z is determined. For positive odd f in a fixed class `f₀ mod 4`, reciprocity gives `(r/f)=(−1)^{((f₀−1)/2)((r−1)/2)}(f/r)`. Thus exactly half the possible units f give each sign in the chosen test (7). Hence the x-hit masses for the two signs are each `hw/2+o(w)`. The k-hit mass is `2hw+o(w)` since a hit means `r|fz`. Counting lists and applying (7) costs per dyad, normalized by `X/B`,
 
     ≪ L^{−3S+ε₀+o(1)} ∏_i (hw/2)^{n_i}/n_i! · ∏_i (2hw)^{m_i}/m_i!.
 
@@ -190,18 +194,18 @@ Sum over `O(L)` dyads. By Stirling this is at most
 
 for the total number of k in this normalization. Here the dyad cost 1 in the exponent is `S+η`. Each k fixes x and thus `x/B`; possible `b/B` are counted by (5). Using `D₁(a)=D₂(a)+aℓ−1`, the resulting bound for b is
 
-    L^{−E + R + η+ε₀+.003+o(1)},
-    R = max_{0≤s≤N} ∑_{i>s} h(1−a_i ℓ) ≥ 0.                        (9)
+    L^{−E + Ψ + η+ε₀+.003+o(1)},
+    Ψ = max_{0≤s≤N} ∑_{i>s} h(1−a_i ℓ) ≥ 0.                        (9)
 
-Indeed `R=Δ_x−∑_i h(a_iℓ−1)`. The multiplicity bound is needed only for x arising from at least one retained b of the given profiles, so no change of measure is implicit in this step. Formula (9) also dominates (8).
+Indeed `Ψ=Δ_x−∑_i h(a_iℓ−1)`. The multiplicity bound is needed only for x arising from at least one retained b of the given profiles, so no change of measure is implicit in this step. Formula (9) also dominates (8).
 
 ## 5. Why the two multiplicities fit together
 
-For each profile use the geometric mean of (3) and (9) with weights `.7,.3` respectively; it is an upper bound since the smaller bound is one. Multiply by W via (5). The saving in the exponent of L, up to losses `≤.002+.3(η+ε₀+.003)+o(1)`, is
+For each profile take the weighted geometric mean of the upper bounds (3) and (9), using `min(U,V) ≤ U^{.7} V^{.3}`. Multiply by W via (5). The saving in the exponent of L, up to losses `≤.002+.3(η+ε₀+.003)+o(1)`, is
 
-    ∑_i h [D₂(a_i)+D₁(j_i)+.3(a_i−j_i)ℓ + .7D₁(t_i)] − .3 R − Δ_F.  (10)
+    ∑_i h [D₂(a_i)+D₁(j_i)+.3(a_i−j_i)ℓ + .7D₁(t_i)] − .3 Ψ − Δ_F.  (10)
 
-To see the margin, take a cutoff attaining R. Before it the first three terms in brackets are ≥
+To see the margin, take a cutoff attaining Ψ. Before it the first three terms in brackets are ≥
 
     2(1−2^{−.3}) + 1−2^.3 > .1443.
 
@@ -215,7 +219,7 @@ Both follow by minimizing `D_λ(z)+cz` at `z=λ exp(−c)`. Also
 
 For example this strictly concave function has derivative `log(t/(t−.60))−.7 log t`, positive and `<.001` at `1.79`, negative at `1.8`, and value `<.9652` at `1.79`. The decimal bounds here can be checked by the series `log y=2∑_{j≥0} z^{2j+1}/(2j+1)`, `z=(y−1)/(y+1)`, bounding the tail by a geometric series (or the exponential Taylor series for the powers of two). Rounding `.60` in the entropy changes this upper bound by `o(1)` by continuity on the bounded profile range, also at the lower endpoint. Therefore `Δ_F≤.7∑ h D₁(t_i)` regardless of the possibly different maximizing cutoff in (4). This is why a local **profiled** divisor weight, rather than a count of all divisors of F, can be afforded here.
 
-It follows that (10) is `≥.1443 S`. Take η as in §3.2 and `≤.001`, `h≤.0005`. Even after the stated losses the saving is `>.13` for large p. Summing over `L^{o(1)}` profiles and restoring the exceptional sets proves (1). ∎
+It follows that (10) is `≥.1443 S`. Take η as in §3.2 and `≤.001`, `h≤.0005`. Even after the stated losses the saving is at least `.1443·.999−.002−.3·.0041−o(1)>.13` for large p. Summing over `L^{o(1)}` profiles and restoring the exceptional sets proves (1). ∎
 
 **Limit.** At the small level we have no analogue of the large-quotient lock CHARGE (2). The credit assertion is for the constructed lifts, not any cheaper competitor. Nor does the determinant identity determine the final gcd `(c,V/g₂)` at this lift. In particular a third step would have to work with the actual new debt, not with b again.
 
@@ -232,15 +236,15 @@ For **each** `1≤D≤L^K`, `(D,k)=1`, each class v modulo D and any open interv
 |g|`(b/g₁)c`|`b g₂(c,V/g₂)`|`c/(c,V/g₂)`|`c²≡−Tg₁²/(4g b²)`|
 |g|`(x/g)c`|x|c|`c²≡−4Tg/p²`|
 
-Indeed both rows give `k|T+4Gu²` by substitution, using `4x≡p mod k` in the second. The first gcd is as in §1 with `a=1`, the second is exactly `x/g`. Thus `D=1` and the interval starting at `b L^{−γ}` give the asserted strict drops (`k<4b`). In the first row `Gu²≤p^(.2+o(1))`; in the second `Gu=x c` and `Gu²=x² c²/g` can be very large. Only the second row asserts a prescription on the actual debt. In particular to use one predetermined `D≤L^{min(K,.15)}` one may take `B=D`, so the unit condition is automatic. There is still no lock at k.
+Indeed both rows give `k|T+4Gu²` by substitution, using `4x≡p mod k` in the second. The first gcd formula is as in §1 with `λ=1` (no condition on B needed for it), the second is exactly `x/g`. Thus `D=1` and the interval starting at `b L^{−γ}` give exhibited debts `≤c<5bL^{−γ}<b` eventually since `k<4b`. In the first row `Gu²≤p^(.2+o(1))`; in the second `Gu=x c` and `Gu²=x² c²/g` can be very large. The framework puts no ceiling on this price; we obtain neither a compact reading nor a lock at k from the second row. Only there do the interval and class apply to the actual debt, not merely a multiple of it. In particular to use one predetermined `D≤L^{min(K,.15)}` one may take `B=D`, so the unit condition is automatic.
 
 **Enough letters of k.** Choose `γ/log 2<ρ<.60`, let `m=⌊ρw⌋`. We may require that at least m primes in M divide k to exponent exactly one. Indeed choose a small fixed `ζ>0` so that, for sufficiently small η,
 
     S D₁(ρ/S) − ζ  >  η + S D₁(.60) + ζ.
 
-This is possible since `D₁(ρ)>D₁(.60)`. Excluding the earlier deletions, failure requires `∑ h j_i≤ρ`, which costs exponent at least `S D₁(ρ/S)` in (3) by convexity and monotonicity on `[0,1]`. Use §3.1 with `h≤ζ/2` so that `W≤L^{Δ_F+ζ}`; the F cost `∑ h D₁(t_i)` absorbs `Δ_F` by §5. Thus the loss is negligible against DENSE §1's first bound `L^{−η−S D₁(.60)+o(1)}` in the normalization of §2. The same holds for all earlier deletions and (1). We can also require `k≥X^.9`: each smaller k has `≤τ(x)` choices for b, each of weight `≤τ(F)`.
+This is possible since `D₁(ρ)>D₁(.60)`; take η small enough that `ρ/S<.60`. The `.60` threshold here is set by the chosen supply and weight, not asserted intrinsic. Excluding the earlier deletions, failure requires `∑ h j_i≤ρ`, which costs exponent at least `S D₁(ρ/S)` in (3) by convexity and monotonicity on `[0,1]`. Use §3.1 with `h≤ζ/2` so that `W≤L^{Δ_F+ζ}`; the F cost `∑ h D₁(t_i)` absorbs `Δ_F` by §5. Thus the loss is negligible against DENSE §1's first bound `L^{−η−S D₁(.60)+o(1)}` in the normalization of §2. The same holds for all earlier deletions and (1). We can also require `k≥X^.9`: each smaller k has `≤τ(x)` choices for b, each of weight `≤τ(F)`.
 
-**Arc transfer of the shifts.** We prove simultaneous coverage off normalized mass `O_A(L^{−A})` for arbitrary fixed A before the W-weight (requiring `ω_M(x)≤100w` and at least m eligible primes of k). This suffices by the W second moment. Fix T, one row and D. Specify disjoint products `g₁,g₂,Q` of M-primes with `ω(g₁g₂)≤100w`, `ω(Q)=m`, `(Q,D)=1`. Count
+**Arc transfer of the shifts.** We prove simultaneous coverage off normalized mass `O_A(L^{−A})` for arbitrary fixed A before the W-weight (requiring `ω_M(x)≤100w` and at least m eligible primes of k). Taking `A>7` makes the normalized W-cost `≤L^{(6−A)/2+o(1)}` by §2.2, negligible against DENSE. Fix T, one row and D. Specify disjoint products `g₁,g₂,Q` of M-primes with `ω(g₁g₂)≤100w`, `ω(Q)=m`, `(Q,D)=1`. Count
 
     g₁|b,    g₂|V,    r||k for each r|Q.
 
@@ -252,6 +256,6 @@ At each `r|Q` fix a local root `z_r` of the congruence in the chosen row as a fu
 
 This is CRT, using exponent exactly one. The shifts are therefore independent uniform nonzero grid points in the conditional uniform model. By COVER §1 (`C=19` there), failure to meet every open arc of length `L^{−γ}` costs `O_J(L^{−J})` for arbitrary fixed J. Necessity of this **local** failure for a global miss avoids conditioning on any other signs, the choice of g using the full data, or on the translation, which can depend on all the data. In particular all v are covered at once. To read the assertion on an interval, write `c=v+D t`; the allowed real interval for t has length `k L^{−γ}`, and we may use any integer representative in it by lifting periodically modulo k.
 
-Finally the sum of `1/(g₁g₂Q)` is bounded by `∏_{r∈M}(1+3/r)≤L^{3+o(1)}`. Take J large compared to `A+K`, sum over D and the two rows and types, and absorb the power-small transfer errors. This proves the claimed coverage. DENSE's surviving W-mass gives the asserted count of distinct b as in §1. ∎
+Finally the sum of `1/(g₁g₂Q)` is bounded by `∏_{r∈M}(1+3/r)≤L^{3+o(1)}`. Take J large compared to `A+K`, sum over D and the two rows and types, and absorb the power-small transfer errors. This proves the claimed coverage. The remaining arrivals still have W-mass at least `(X/B)L^{−η−S D₁(.60)+o(1)}`, giving the asserted count of distinct b as in §1. ∎
 
-Thus the full-credit row realizes many **distinct** prescribed debts per interval and class: at least `2^{⌊10⁻⁶w⌋}` by independently assigning `⌊10⁻⁶w⌋` binary columns and solving on the remainder (when `k>1` robust rank ensures enough columns). The resulting different g are below k by `k≥X^.9` and `log g=o(L)`, and any one c in that row determines g modulo k. This multiplicity does not assert that even one c equals 1. In either row the permitted interval length is above one by a power.
+Thus for each fixed T the full-credit row realizes many **distinct** debts of exhibited lifts in each requested interval and class: at least `2^{⌊10⁻⁶w⌋}` by independently assigning `⌊10⁻⁶w⌋` binary columns and solving on the remainder (when `k>1` robust rank ensures enough columns). The resulting different g are below k by `k≥X^.9` and `log g=o(L)`, and any one c in that row determines g modulo k. No individual c, in particular not 1, is guaranteed. In either row `DkL^{−γ}≥X^.9 L^{−γ}≥p^.04` eventually.
