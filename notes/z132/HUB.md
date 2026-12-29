@@ -1,0 +1,150 @@
+# HUB — pooling the first coefficients with an inverse progression constraint
+
+## §0
+
+Result: For each sufficiently large hard prime, at least `X/(B L^.13)` distinct b in **any** prescribed class modulo B occur in `H→b`, a strict whole-debt decrease with `H>4Zb`, `B Z≤L^.472`, `Z≥1` (§1). At `B=1,Z=L^.47` retain this count with a second drop by `>L^.09/2`; separately, with smaller second drop there are `≥X L^.09` **distinct (terminal debt, last correction)** pairs (§5).
+
+Label: PROVED relative to the inputs and adaptations in §§1–5. §§1–4 use Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), GRH prime-character bounds, PNT, Mertens, Brun–Titchmarsh, CRT, elementary moments, Stirling, Bonferroni, entropy, [CHARGE](../z129/CHARGE.md) §3, and the methods of [DENSE](../z131/DENSE.md) §§2–4, [MESH](../z131/MESH.md) §§2–4 and [COUNT](../z131/COUNT.md) §4. §5 also uses [CORREL](../z131/CORREL.md) §§1–5 (Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals as adapted there, unrefereed), [COSINE](../z131/COSINE.md) §§3,5, [COVER](../z131/COVER.md) §§1–3, [HARMONIC](../z131/HARMONIC.md) §§2–3 and their inputs. All references at `471e59584`; no independent verification here of the analytic inputs. The congruence-pivot and simultaneous-profile ideas were also reached independently in the SMOOTH lane.
+
+Scope: Unrestricted minima over both types, all lifts and all credits **per selected level**, not over levels. The credit of an exhibited minimizer contains the preceding minimum debt. No cumulative credit, third drop here, or ES claim. Ineffective, numerically vacuous (even `L^(10^−8)>w` eventually requires `w` in the billions on the large-w branch).
+
+Review: none.
+
+Triage: NULL (partial pointwise transfers).
+
+STATUS delta: none.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|No launch prime t of class 3 mod 4 split for `−p` at an odd unit square. Nor is the negative bit of §5 available.|
+|F2 numerator eight|The coefficient 4 is square; `4H−1` and `4bs−1` are used literally. No even-factor assertion or conclusion at 131,241.|
+|F3 composites|Prime p used in twists and exact gcds. No prediction at 4545.|
+|F4 restricted|Not even an integral triple, much less ★, López or II₁ at 409,2521,3361.|
+
+All sampling, also at near squares, fixes p. The large counts are of unpaid minima. An **upper** bound for tied divisor multiplicities in progressions here is not a last-divisor lower bound.
+
+## 1. Statement
+
+For p prime in `{1,121,169,289,361,529} mod 840`, put `X=p^.05`, `L=log p`, `w=log L`, `ℓ=log 2`. At direct `0<k<p`, `k≡3 mod 4`, `x=(p+k)/4`, minimize debt over positive integers
+
+    T=1 (I) or p (II),     G|x,     k|T+4Gu²,
+    d=(u,x/G),     credit Gd,     debt u/d.
+
+Use the following fixed parameters:
+
+    α=.0679,   Γ={primes g : L^α<g≤2L^α},   κ=.13,
+    η=10^−8,   S=1−η,   M=[L²⁰,exp(L^S)] on primes,
+    d₁=.8581894,   d₂=1−d₁,    a₁=.6478772,   a₂=.8907605.
+
+Divide `[0,S]` into successive bands of lengths `S d_j` and each band into `⌈w^.1⌉` equal blocks. For the primes in M use coordinate `(log log r)/w`. Block i has width `h_i` and quota `⌊a_j h_i w⌋` in band j. A profiled P is a squarefree product on M with exactly these counts. Denote the sum of quotas by J. Put
+
+    D(y)=1−y+y log y,   D(0)=1,   δ=η+S ∑ d_j D(a_j)<.061733,
+    Jℓ/w → S ℓ ∑ d_j a_j > .4729.
+
+Take `Z≥1`, integer `B≥1`, `BZ≤L^.472` and any class `v mod B`. Use normalized counting measure μ (mass `B/X` per point) on `X<b<2X`, `b≡v mod B`. Uniformly at all sufficiently large p, at least `X/(B L^κ)` distinct such b occur as follows, **even after** a deletion of μ-mass `O(L^−κ)`:
+
+    (credit, minimum debt)  (1,H) → (H,b),   H>4Zb,
+    k₀=(p+4H²)/t,          k₁=(p+4H² b²/g)/m,
+    m=Pq=4H−1∈(32ZX,64ZX],      m|F_g(b)=b²+4pg,     g∈Γ,  g|H,
+    P profiled,   q prime,   t prime in (L⁸,L¹⁶],  t≡3 mod 8.
+
+The main change from COUNT §4 (`.16`, `BZ≤L^.414`) is that a large local multiplicity now pays for a **common residue** of the divisors P as well as a common dyad; moreover, few g can simultaneously give a sufficiently atypical profile at b. A small local multiplicity need not pay for this residue. The different g contribute only `∑1/g`, not `#Γ`, in the lower bound.
+
+## 2. Lower bound on occurrences
+
+For each g count tuples `(b,P,q)` as in §1, once regardless of how many t work. Require `p+4H²≡0 mod t` and `(H,(t+1)/4)=1`. We claim a normalized count
+
+    ≥ g⁻¹ L^{−δ+o(1)}.                                                (1)
+
+Take profiled P split at every prime for `−pg` and use split primes `32ZX/P<q≤64ZX/P` with `Pq≡−1 mod 4g`. By MESH §2 there are `≫ZX/(P g L)` such q, relatively uniform among units modulo P, and a proportion `≫w^−4` satisfies the t condition. Indeed `log P≤w L^S=o(L)` eventually. The GRH prime estimate on the q dyad has relative error `p^{−.025+o(1)}` even in each class at the combined `4gP` or at `4g` times the auxiliary moduli in MESH §2. The projection twist retains ramification at p. The t test uses split primes for `−p`, excluding `t≡−1 mod g` so no gcd condition on H there conflicts with `g|H`; the mean `≫w^−2` and bounded second moment of MESH are unchanged.
+
+Apply DENSE §4 to the roots of `(v+Bz)²≡−4pg mod m` with `0≤v<B`, normalized as `z/m`. The fixed extra g changes only the local unit roots: as q runs over uniform units modulo P the CRT orientation switches are independent nonzero grids of orders the primes of P, regardless of the shift. The proof there needs `Jℓ/w>.472+ε` for some fixed ε and `r≥L²⁰`, not fixed block count. For clarity, its failure probability for the lower bound `≫2^J/(BZ)` roots in the target arc of length `X/(Bm)≥1/(64BZ)` is `o(w^−4)`, before imposing t: take `ε=.0005`, `λ=L^(-.472−ε/2)` in that proof and reserve `⌈10/ε⌉` switches. The bound for the mean bad length is `O(L^(-ε/2))` by `2^J λ≫L^(ε/2)` and the two-subset overlap bound, so Markov at `L^(-ε/4)` and the subsequent grid union bound both save fixed log powers. This transfers under the stated unit equidistribution. Thus the normalized count is at least
+
+    ≫ (g L w⁴)⁻¹ ∑_{P profiled, split} 2^J/P = g⁻¹ L^{−δ+o(1)}.
+
+The sum evaluation uses MESH §2 (6) without deletions. The mass `∑ 2/r` on split primes per block is `h_i w+O(log w)`, uniformly by Mertens and GRH; repeat errors in weighted draws are negligible by the prime floor. Divide by the block factorials and use Stirling, with total error in the log `O(w^.1 log w)`. This proves (1); summing Γ by PNT gives `≥L^{−δ+o(1)}`.
+
+Both lifts are Type II, `G=1,u=H` and `G=g,u=(H/g)b`. The t requirements give `(H,x₀)=1` by `t x₀=p(t+1)/4+H²`. At the second level `4H≡1 mod m` gives integrality, `x₁=HV`, `mV=p+(H/g)b²`, `(V,b)=1`. Hence the gcd, credit and debt are as stated. Both k are `3 mod 4` in `(0,p)` and `k≥p^{.95−o(1)}`, `x/k≤p^{.05+o(1)}`, `Gu²≤p^{.2+o(1)}`, debts `≤p^{.05+o(1)}`. Both left sides of CHARGE §3 (2) are `≤p^{.7+o(1)}`, so the minima are unrestricted.
+
+## 3. Congruence pivot and simultaneous profiles
+
+For each g and b write `m_i` for the number of distinct primes of `F_g(b)` in block i, `t_i=m_i/(h_i w)`, `a_i′` for the quota divided by `h_i w`. Put
+
+    I=∑ h_i D(t_i),       H_a(t)=t log t−a log a−(t−a)log(t−a),
+    Δ=max_{prefix} ∑ h_i [H_{a_i′}(t_i)−1].
+
+Use `0 log 0=0`, include the empty prefix and consider Δ only when all quotas are met. Define `W_g` to be the maximum, over a dyad `(y,2y]` and a unit class mod g, of the number of profiled divisors P of `F_g(b)` in that dyad and class. For each fixed g there are `O(1)` possible `q|F_g(b)≪pL` over all P since `q≥p^{.05−o(1)}`. For a fixed q the P lie in **one dyad and one unit class** `−1/q mod g`. Thus the normalized count landing in E is at most
+
+    O(1) ∫_E ∑_{g∈Γ} W_g dμ.                                         (2)
+
+Here are the estimates on V, the whole b progression:
+
+* For each fixed g, `∫_V W_g² dμ≤L^{6+o(1)}` and `μ(∑ m_i>100w)≪L^−100` by MESH §3. Only the bound of two roots per prime and `O(w)`-prime lists are needed; the split masses are as in §2. The number of retained count profiles is `L^{o(1)}`.
+* For any fixed integer j and j distinct g, the μ-mass realizing a given retained profile t at **all j** is `≤L^{−j I+o(1)}` uniformly. Indeed the roots of different `F_g` are disjoint at every M-prime, since the nonzero differences `4p(g−g′)` are units there. In the exact-list upper bound of MESH §3 use the union no-hit factor `≤L^{−j S+o(1)}` and the ordered list factors `∏_i ((h_i w+O(log w))^{m_i}/m_i!)^j`. Require disjoint lists before dropping that restriction in the main upper bound. Upper Bonferroni to an even order above `10⁴ j w` has negligible relative model remainder, and the CRT rounding costs `p^{−.05+o(1)}` in total since the lists and expansions have `O_j(w)` primes, each `≤exp(L^S)` with `w L^S=o(L)`. This additive cost fits even at `I=O(log w)` in the retained range. Stirling gives the estimate.
+* Outside μ-mass `O(L^−100)` for each g, on retained profiles,
+
+      W_g ≤ L^{max(0,Δ−α)+o(1)}.                                     (3)
+
+To prove (3) use the MESH §4 near-subset moment with order `n=⌈w^.1⌉`. Count ordered n-tuples in one maximizing dyad and class, repetitions allowed, by requiring all log-products within `log 2` of the first and all products congruent to it mod g. There is **no factor g for choosing a class**. List the `m_i` hits in each block in order with factorial division, recording the n binary membership rows and omitting no-other-hit constraints. The main CRT weight per listed prime r is at most `2/r`; as before all rounding errors are summable, even with `2^{100nw}` matrices.
+
+Subtract row one in each column, retaining the last `n−1` entries. Let `r_i′` be the dimension of the real span of all projected columns in blocks i and later, appending zero after the last block. There are `exp(O(w^.3))` possible sequences of spaces (each has a basis of at most n projected binary columns). At fixed spaces the matrix count is bounded by
+
+    exp(w∑ (r_i′+1) e_i),    e_i=h_i H_{a_i′}(t_i),   ∑ e_i≤100ℓ,
+
+since at most `r_i′+1` coordinate rows specify the block injectively and each row has the given quota. Choose independent pivot columns greedily from later blocks first, taking `r_i′−r_{i+1}′` in block i. Put `r*=r₁′`, the total rank. Fix all nonpivot primes. A nonsingular `r*`-row minor of the pivot matrix has integer determinant d of magnitude between 1 and `n!` if `r*>0`. The log constraints confine each pivot log to an interval of length at most `2n!` by the cofactor formula. **The same minor** in the congruence constraints is a multiplicative system on units mod g with those integer exponents, now possibly negative. Taking products to powers given by the adjugate determines each pivot prime to the power d modulo g. Thus at most `n!` classes per pivot remain by the polynomial root bound over the prime field (invert for negative d). Rank zero requires no constraints.
+
+For a pivot in block i beginning at coordinate `u_i=∑_{l<i}h_l`, cover the allowed log interval after intersection by `O(1+n!)` unit intervals beginning at or above `max(L^{u_i},20w)`. For primes in a fixed class mod g there the harmonic cost with weight `2/r` is `≪L^{−u_i}/g` per interval by Brun–Titchmarsh, since the lower endpoint in prime size is at least `L²⁰≫g²`. The losses from intervals and classes have log `O(n² log n)=o(w)` in total. Nonpivots cost at most `exp(2w+o(w))` including factorials, by the exponential series for the whole block masses padded to at least 1. Thus the log savings in units w are
+
+    α r* + ∑ u_i(r_i′−r_{i+1}′) = α r* + ∑ h_i r_{i+1}′.
+
+The difference from `∑ r_i′ e_i` is controlled by summation by parts: `∑ r_i′(e_i−h_i)≤r* Δ`, and the block-boundary loss is `≤ n max h_i`. This gives the nth moment on that profile at most `exp(100w+n w(max(0,Δ−α)+max h_i))` eventually. Markov adding `300/n` to the exponent of the nth root, then summing profiles, proves (3). In particular one cannot always subtract α from Δ without taking the positive part.
+
+## 4. Paying for an arbitrary exceptional set
+
+Uniformly for `μ(E)≪L^−κ`, the integral in (2) is `≪L^−.061734`. For the proof discard from V the previous large-hit and (3) exceptions for any g at negligible total cost by Cauchy and the second moments. On profiles with `Δ≤α` the contribution is `≤L^{α−κ+o(1)}` even charging all g.
+
+On a fixed remaining t with `Δ>α` we have `I≥Δ>α` by
+
+    H_a(y)−1 = D(y)−D(a)−D(y−a),   y≥a.
+
+Let `N_t` count the g giving profile t. By the simultaneous bound of §3, its jth factorial moment is at most `L^{j(α−I)+o(1)}≤L^{o(1)}` for each fixed j. For instance `N_t>L^.0000001` thus costs `O(L^−100)` in μ by taking `j=2·10⁹` (fixed, not an effective range). Remove such points for all profiles by Cauchy as above. Also `∫_V N_t dμ≤L^{α−I+o(1)}`. By (3) the contribution on E is at most
+
+    L^{min(Δ−I, Δ−α−κ+.0000001)+o(1)}.                               (4)
+
+Here are details on the profile margins. Put `I*=.19775`. On a maximizing prefix ending in band j use `q₁=.312514, q₂=.019508` respectively. The concave function `q_j D(y)−D(y−a)−D(a)` on `y≥a` has the following upper bounds `−c_{ji}` for `a=a_i` in band i:
+
+    j    i       c_{ji}       tangent point
+    1    1       0            1.86238563
+    2    1       .0674426     1.65778695
+    2    2       0            1.90339578
+
+Indeed at the listed point its value is `<−c_{ji}−.00000008`, derivative magnitude `<.00000001`, and the derivative changes from positive to negative across the interval of radius `.001` about it. All log bounds here and in the exponents may be checked by `log y=2∑_{n≥0} u^{2n+1}/(2n+1)`, `u=(y−1)/(y+1)`, using 60 terms and tail `≤2|u|^121/(121(1−u²))`. Use the same bounds up to `o(1)` for rounded quotas by continuity of the maximum (the strictly decreasing derivative `q_j log y−log(y−a)` has its root in the same interval for all sufficiently close a). Consequently
+
+    Δ ≤ (1−q_j) I − S∑_{i<j} d_i c_{ji} + o(1),
+    q_j I* + S∑_{i<j} d_i c_{ji} > .061736.
+
+For `I≥I*` use the first term of (4); for `I≤I*` use the second since `α+κ=.1979>I*+.0000001`. In either case the saving is at least `.061736+o(1)`. Summing the `L^{o(1)}` profiles proves the integral bound, and comparison with (1) summed over Γ proves §1, taking E to include any putative surviving set of size `≤X/(B L^κ)` as well as the deleted set. ∎
+
+## 5. A second strict payment, with many different pairs
+
+At `B=1, Z=L^.47` take either row:
+
+    σ       θ          s≤L^σ,   X L^−θ<c<2X L^−θ
+    .27     .09
+    .362    .0002
+
+At least `X L^−.13` distinct b of §1 have a further Type II minimizing lift of credit `bs` and debt c; in the second row there are at least `X L^.09` distinct pairs `(c,e)` where e is the squarefree coefficient of the further lift. The pair count uses the entire surviving population and does not assert that many distinct c alone. Compare HARMONIC §1's pairs, with a different restriction on the upper prime size of e.
+
+Use `ρ=.525`, `γ=.363`, `τ=1−10^−7`, `M′=[L²⁰,exp(L^τ)]`, `n_s=4bs−1`, `L^σ/2<s≤L^σ`. As in COSINE §§3,5 take all `M′` primes of b for columns. Apply CORREL §§1,5 with its `A=B=1` and Boolean test requiring `⌊ρw⌋−K` hits in its `P₀∩M′` and none in `P₀∖M′`, as in HARMONIC §3. Its fixed K bands lie in M′ eventually. This costs `L^{−D_τ(ρ)−(1−τ)+o(1)}` in independent probability, `D_τ(z)=τ−z+z log(z/τ)`, by Stirling and Mertens. Since `D_τ(ρ)≤D(ρ)<.136713`, off μ-mass `≪L^{−.133}` the negative bit `(n_s/p)=−1` occurs at that test at least `2 L^{σ−.137}` times, with `ω_{M′}(n_s)=⌊ρw⌋`. Delete b having an `M′`-prime square on any label (`O(L^−18)` mass by counting multiples). By CORREL §5's tail argument `ω(n_s)≤.526w` on the tested labels outside `O(L^−2)` mass: the untested primes through `L¹⁹` and above `X^{1/w²}` have `O(log w)` reciprocal mass; count products of `⌊.0003w⌋` distinct ones in each range, using the smallest such primes in the upper range if there are `>.0006w` there, so all products are `≤X^.51`. Summing over s is harmless. By CRT list counts, `ω_{M′}(b)>.53w` except at cost `≤L^{−D_τ(.53)+o(1)}≪L^−.133`.
+
+For the rank deletion use COSINE §5's unweighted form of its (6) (no F-list, all columns). For fixed s and `z=ω_{M′}(b)/w≤100`, failure at this n-profile to span the valuation-parity hyperplane costs
+
+    ≤ L^{−D_τ(z)−D_τ(ρ)−(z−ρ)ℓ+(1−τ)+o(1)}.
+
+This is the same proof at `.525` there: a nonsquare `f≤√n_s` dividing the label tests all b columns by `(r/f)=1`; the complementary n hit list contributes `2^{⌊ρw⌋}`, and the omitted prime harmonic cost is `L^{1−τ+o(1)}`. Profiles `z>100` are negligible by the unordered list bound. Sum over s and divide by `L^{σ−.137}`. Since `D_τ(z)+zℓ≥τ/2`, `D_τ(ρ)>.136712`, `.5−ρℓ>.13609`, losing this many s costs `O(L^−.135)` in μ. Finally delete COVER §2's exceptions at `A=30,K=2`. All these deletions fit §1.
+
+For each remaining b and each of the `≥L^{σ−.137}` good s there are `≥2^{.004w}` squarefree products e of the M′ primes of b with `−pe` a square at all prime factors of `n_s`, by rank-nullity and reciprocity as in HARMONIC §3. One may require `e≥H₀=exp(w^{3/2})`: smaller choices use at most `√w/20` out of at most `100w` primes, hence number `L^{o(1)}`. Use COVER §§2–3 with this e (`ρℓ>.363`), since `n_s L^−γ≤8X L^{σ−γ}<X L^−θ`. Thus `n_s|c²+4pe`, `G=e, u=(bs/e)c, k=(p+4Gu²)/n_s` gives exactly the desired further lift and unrestricted minimum by CHARGE §3 as in §2.
+
+For the second row choose one e and c per `(b,s)` above. There are `≥X L^.095` such pairs `(b,s)`. Apply HARMONIC §§2–3's thinning, using `G_*=exp(100w L^τ)` in place of its upper bound on e. This still gives `G_*<X^{1/(1000w)}` eventually. For precision: delete the exceptions of its (4) among `n≤8XL` (at most L pairs per n). For fixed `(c,e)` there are `L^{o(1)}` large parts of n by the same count of submultisets of prime factors of `c²+4pe≤X²²`, and `L^{o(1)}` s per n. For each large part all small parts lie in one unit class mod e since `e|b`. If there are three or more small parts, charge to (3) there, which uses only `ω(n)≤2w`, `c∈(X L^−.0002,2X L^−.0002)`, small parts `≤X^.1` and the unit-class condition. Its `≪X L^{12}e^{−4/3}` estimate sums for `e≥H₀` even with the two `L^{o(1)}` multiplicities, discarding `O(X L^−20)` pairs. Each remaining `(c,e)` receives `L^{o(1)}` selected pairs, proving the claim. ∎
+
+The different-e collisions of HARMONIC §4 are **not** controlled. Also (1) loses a fixed log power relative to the local-profile upper bounds: [MANY](../z131/MANY.md) §1's `exp(−Θ(w/log w))` weighted deletion does not match it. These counts do not supply a fourth drop or an iterated rule.
