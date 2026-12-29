@@ -4,15 +4,17 @@
 
 Result: In a large-prime range, one failed window determines **all** appearances of its large prime q in ordinary ES denominators, by a second congruence with at most one triple; on clusters of mutually negative primes the appearance relation realizes every ordered graph (edges from larger to smaller) even with all the original windows failing.
 
-Label: PROVED (elementary §§1–3,7, using the prime parametrization of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md); §§4–5 relative also to Bombieri–Vinogradov, Mertens, Dirichlet and quadratic reciprocity; finite checks in §§6–7 are single-author EVIDENCE).
+Label: PROVED (elementary §§1–3,7, using the prime parametrization of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md); §4 relative also to quadratic reciprocity and the §5 block lemma proved here using Bombieri–Vinogradov and Mertens, ineffective onset; finite checks in §§6–7 EVIDENCE).
 
 Scope: A criterion at a prescribed prime under (1), and an obstruction to forcing by retention of a negative prime. The constructed inputs are soluble. §7 gives an exact nonzero-carry transfer outside the size range; the two unit carries together miss at 2521. No claim of ES, even eventually, or of supply of the second congruence at an arbitrary prime. No priority claim.
 
-Review: none
+Review: R1 cross-model (Opus 5.5) on `1c914d624`: [A](../../data/z126/xreview/REVIEW_WILD4_OPUS.md) `cabb2a414`, §§1–4,6–7 and §5 combinatorics, including independent brute-force checks at smaller inputs; [B](../../data/z126/xreview/REVIEW_WILD4_OPUSB.md) `d405b30f2`, §§4–5 including the block lemma and BV transfers, with toy CRT checks. Both ACCEPT-WITH-FIXES; fixes incorporated, not re-audited. Neither report independently enumerates all triples at the §6 examples.
 
 Triage: METHOD-CX
 
 STATUS delta: none
+
+**Conventions.** A ★ word is `p=4Cuv−u−v` with `C,u,v>0` integral. We use `u=1,v=z` when `p≡−1 mod ρ`, `ρ=4C−1`, `z=(p+1)/ρ`, giving `4/p=1/(Cp)+1/(Cz)+1/(Cpz)`.
 
 **Question.** If the only negative prime factor q in an additive window does not work there, can it still be used somewhere, even on a different type, in any denominator, with all other factors free? Here there is an exact switch: even the whole divisor table of the failed window modulo its level leaves open a test modulo a *different* number. When that test fires the prime moves out of the least denominator into both other ones. When it fails, one cannot keep the prime anywhere.
 
@@ -66,7 +68,7 @@ In each row the first denominator x is least, so `p/4<x≤3p/4<3Bq`. In fact som
 
 These follow by substitution. For q to occur it must divide `abcd`.
 
-**II.** If `q|x`, write `x=L q`, `L<3B`. Then `e=4(L−B)q+k`, so `L>B` by §1 and `e>4q`. If `q|d`, then `a+b≤ab+1<3B+1`, impossible. As `q²>x` and `a≤b`, only `b=l q` remains. Now `a,l<3B`, so `c=(a+lq)/e< B+1`. Reducing `ce=a+lq` modulo q gives `a≡ck`; by size `a=ck`, impossible since `k>3B`.
+**II.** If `q|x`, write `x=L q`, `L<3B`. Then `e=4(L−B)q+k`, so `L≥B` by positivity, `L≠B` by §1, and `e>4q`. If `q|d`, then `a+b≤ab+1<3B+1`, impossible. As `q²>x` and `a≤b`, only `b=l q` remains. Now `a,l<3B`, so `c=(a+lq)/e< B+1`. Reducing `ce=a+lq` modulo q gives `a≡ck`; by size `a=ck`, impossible since `k>3B`.
 
 If `q|c`, write `c=tq`. Then `b≥etq/2`, `d a e t<6B` and
 
@@ -74,7 +76,7 @@ If `q|c`, write `c=tq`. Then `b≥etq/2`, `d a e t<6B` and
 
 The right side has absolute value at most `144B²+6B+k<4q`. Thus `d a e t=B` and `k=4d a²+e≤4B²+B`, impossible. This exhausts II.
 
-**I, q in the least denominator.** Write `x=Lq` again. Then `f=4(L−B)q+k>4q` since X is excluded. If `q|c`, (3) contradicts `da<3B`. If `q|d`, then `d=qD` and `Da c<3B`, so `e=(4qDa²+1)/f≤9B²+1`. But `k e≡1 mod q` by the I relation, impossible since `1<ke<q`. If `a=qA`, then `A d c=L<3B` and `4(L−B)a≡−Ak mod f`. Consequently
+**I, q in the least denominator.** Write `x=Lq` again. Then `f=4(L−B)q+k>4q` since `L≥B` by positivity and X is excluded. If `q|c`, (3) contradicts `da<3B`. If `q|d`, then `d=qD` and `Da c<3B`, so `e=(4qDa²+1)/f≤9B²+1`. But `k e≡1 mod q` by the I relation, impossible since `1<ke<q`. If `a=qA`, then `A d c=L<3B` and `4(L−B)a≡−Ak mod f`. Consequently
 
     f | d A² k² + 4(L−B)²,
 
@@ -122,7 +124,7 @@ The coefficient of a is positive, so `a≤2k(k²+1)+2k+k²<4k³`, contradicting 
 
 ## 4. Every ordered appearance pattern, at soluble primes
 
-**Theorem C.** Fix any number m of vertices and prescribe a bit for every `i<j`. Fix a common unit-square class modulo any W divisible by 840. Infinitely often there are primes `p₁>…>p_m` in that class, each explicitly ★-soluble, such that for every pair `i<j`:
+**Theorem C (relative to §5, ineffective onset).** Fix any number m of vertices and prescribe a bit for every `i<j`. Fix a common unit-square class modulo any W divisible by 840. Infinitely often there are primes `p₁>…>p_m` in that class, each explicitly ★-soluble, such that for every pair `i<j`:
 
 * `p=p_i`, `q=p_j` satisfy (1) with `q>10k⁴`. The numbers `B,k` can be held fixed on an infinite subsequence, separately for each pair. The shifts at each p are distinct. All `g=k/H` are primes, as large as desired.
 * `q≡H−1 mod k`, `g²∥k`. All prime factors of B are quadratic residues at p, and q is a nonresidue. In particular q is the **only** negative prime factor of X, and `q^g≡−1 mod k` even though X fails.
@@ -130,7 +132,7 @@ The coefficient of a is positive, so `a≤2k(k²+1)+2k+k²<4k³`, contradicting 
 
 Thus for every fixed J one p can have at least J forced windows of **each** outcome (take one root with the prescribed outgoing bits). Here forced means `(p/k)=−1`, since `(p/k)=(k/p)=(4Bq/p)=−1`. This is not a prescription of specific offsets or of the first offsets, and not a comparison of the *same* primes under different outcomes. The CRT construction below permits setting the bits of the whole candidate tuple **after** the affine forms, offsets and residues modulo those offsets are fixed; which indices then yield primes is not controlled.
 
-**Building the tuple.** First take N sufficiently large for the block lemma of §5, with a bit on every ordered pair of indices `1≤i<j≤N` as specified at the end of §5. Choose S divisible by W and all primes `≤6N+11`. Choose a unit `u mod S` lifting the required class with u a square modulo each prime of S (CRT). Choose a prime `ρ≡3 mod 4` larger than `10 S^N` and not dividing S. We will use the affine forms in n
+**Building the tuple.** First take N sufficiently large for the block lemma of §5, with a bit on every ordered pair of indices `1≤i<j≤N` as specified at the end of §5. Choose S divisible by W and all primes `≤6N+11`. Choose a unit `u mod S` lifting the required class with `u≡1 mod 8` and u a square modulo each odd prime of S (CRT; the dyadic condition follows from the unit-square class modulo W). Choose a prime `ρ≡3 mod 4` larger than `10 S^N` and not dividing S, possible by Euclid's argument using a number `4n!−1`. We will use the affine forms in n
 
     P_N=n,      P_i=S P_{i+1}−z_i,
     P_i=M_{ij}P_j−k_{ij},     M_{ij}=S^(j−i),
@@ -142,7 +144,7 @@ Take `z_i≡−u mod S`, `z_i≡1−S mod ρ`. Thus `k_{ij}≡−u mod S`, `k_{i
 2. For `i<j<t`, `k_{jt}−1` is coprime to `k_{ij}`, and `k_{jt}−2` to `F_{ij}` (where `F_{ij}=T_{ij}(1)`).
 3. For each pair there is a different prime `g=g_{ij}>6N+11`, arbitrarily large, with `g²∥k` and `H=k/g>4B²+B+1`.
 
-To see this, add one column j at a time, choosing `z=z_{j−1}`. Each new T is affine with slope `M_{i,j−1}` (use `M_{ii}=1`). For two new rows `i<a<j`, subtract `M_{ia}` times the latter T from the former: the difference is `k_{ia}+(h−h′)M_{ij}`, nonzero by parity. In one row distinct h also give nonzero differences. Outside `Sρ`, at primes dividing these fixed differences or earlier T's, avoid zeros of all new T's and of `k_{ij}−1,k_{ij}−2` for every new row. There are fewer than `5N` forbidden residues and all slopes are units. For each new row choose a fresh g outside these primes and `Sρ` and impose `k_{ij}≡g² mod g³`; no other new T can vanish there by the differences. Conditions at S and ρ keep every T a unit there. CRT now permits z arbitrarily large, proving the requirements.
+To see this, add one column j at a time, choosing `z=z_{j−1}`. Each new T is affine with slope `M_{i,j−1}` (use `M_{ii}=1`). For two new rows `i<a<j`, subtract `M_{ia}` times the latter T from the former: the difference is `k_{ia}+(h−h′)M_{ij}`, nonzero by parity. In one row distinct h also give nonzero differences. Outside `Sρ`, at primes dividing these fixed differences or earlier T's, avoid zeros of all new T's and of `k_{ij}−1,k_{ij}−2` for every new row. There are fewer than `5N` forbidden residues and all slopes are units. For each new row choose a fresh g outside these primes and `Sρ` and impose `k_{ij}≡g² mod g³`; no other new T can vanish there by the differences. Conditions at S and ρ keep every T a unit there: at ρ the residue is `1+(h−1)M_{ij}`, nonzero since `1<M_{ij}<ρ−1`. CRT now permits z arbitrarily large, proving the requirements.
 
 **Setting the signs and bits.** Impose `n≡u mod S`, `n≡−1 mod ρ`, so every `P_i` has these same residues. At k impose `P_j≡H−1 mod k`, possible since the slope is a unit. At every prime of k this is −1. No form vanishes there: for earlier indices a the value is `−T_{aj}(1)` and for later indices t use `M_{jt}P_t=P_j+k_{jt}` and condition 2. For bit one impose `P_j≡−2 mod F`; now use `−T_{aj}(2)` and condition 2. For bit zero avoid the N zero classes and the class `P_j≡−2` at each prime of F, possible by size. All these conditions are independent by condition 1. Restrict n to the resulting progression. The affine forms are primitive and admissible: at all primes used they are nonzero constants, at all other primes the slopes are units and the prime exceeds N. They are nonproportional since `k_{ij}>0`.
 
@@ -156,7 +158,7 @@ Indeed after q and k the remainders are `(g−i)H+i` for `1≤i≤g`, then 1. Th
 
 ## 5. Selecting both outcomes without assuming a prime-tuple conjecture
 
-Here are details of the block version needed for §4. Ordinary fixed-tuple Maynard suffices for all-zero or all-one patterns (compare [z81 GEOM_COMB §2](../z81/GEOM_COMB.md)). For mixed patterns we give the weight argument, to avoid assuming that an unspecified selection of prime indices has the desired pattern.
+Here are details of the block version needed for §4. Ordinary fixed-tuple Maynard suffices for all-zero or all-one patterns (compare [z81 GEOM_COMB §2](../z81/GEOM_COMB.md), using Maynard, *Dense clusters of primes in subsets*, Thm 3.1). For mixed patterns we reproduce the weight argument in the style of Banks–Freiberg–Maynard, *On limit points of the sequence of normalized prime gaps*, then use a Ramsey selection (compare Pintz's Maynard–Ramsey method). These are methodological credits, not claims of a particular version or lemma number for the partition of arbitrary affine forms; no priority claim. We give the proof to avoid assuming that an unspecified selection of prime indices has the desired pattern.
 
 **Block lemma (Maynard method, relative to BV and Mertens).** For every sufficiently large integer t take `N=t³⌈exp(Ct)⌉` with C a sufficiently large absolute constant. Partition N distinct nonproportional primitive admissible positive-slope integral affine forms into `t³` equal blocks. For arbitrarily large arguments at least t different blocks contain a prime value. N is fixed before the interval tends to infinity; the onset may depend on all forms.
 
@@ -190,7 +192,7 @@ For clarity we detail the local evaluation and transfers of these polynomial wei
 
     A^N/2 ≤ I ≤ A^N,    J_i ≥ A^(N−1) D₀²/2,    J_{ij} ≤ A^(N−2) D₀⁴.
 
-Under the probability proportional to `U²`, the expected prime count is therefore `≫ log N`, while the expected number of unordered prime pairs in the same block is `≪(log N)²/t³`. The constants are absolute since the errors in (9) may be made as small as needed after N is fixed. Subtract the latter count from the former to lower-bound the number of occupied blocks. For C large and then t sufficiently large the expectation exceeds t, as required.
+Under the probability proportional to `U²`, the expected prime count is therefore `≫ log N`, while the expected number of unordered prime pairs in the same block is `≪(log N)²/t³`. The constants are absolute since the errors in (9) may be made as small as needed after N is fixed. For example `A=N/((N+1)L)`, `D₀=log(N+1)/L` give a first bound of at least `(log N)/160−o(1)` and a second of at most `(1+o(1))(log N)²/(8t³)` as t grows, choosing the moment errors sufficiently small for each t; `C=161` suffices. Subtract the latter count from the former to lower-bound the number of occupied blocks. For C large and then t sufficiently large the expectation exceeds t, as required.
 
 **Pattern extraction.** For the fixed m and desired ordered bits (the case `m=1` is trivial), choose t sufficiently large. On `t³` ordered blocks one can color the pairs so every t-subset contains the prescribed ordered pattern. Indeed a t-subset contains `≫_m t²` edge-disjoint ordered m-sets: greedily select sets, deleting `O_m(t^{m−2})` intersecting each in at least two vertices. Under independent fair colors the probability of missing the pattern in this subset is `≤exp(−c_m t²)`. The union over at most `t^{3t}` subsets still has probability less than one. Give the N indices consecutive equal blocks, use these colors between blocks and arbitrary colors internally. Construct §4's forms with those bits and apply the block lemma to the restricted tuple. Taking one prime index from each occupied block gives a copy. There are only finitely many index choices; passing to an infinite subsequence holds them fixed. This proves C.
 
@@ -233,7 +235,7 @@ Drop the size bound and take `p=4Bq−k` prime, `q>k>0`, `k≡3 mod 4`, allowing
 
     k f−4T = k²+4U q.                                                (10)
 
-Then q divides both of the last two denominators of an actual Type I solution in the order of §2's table, without requiring `a≤b`. Conversely every Type I solution in that parametrization with `b=lq`, `ka=c+jq` and `d c j−B k=U` gives such a pair with `T=d c²`. Thus even before selecting a placement of the factors, one can test two ordinary divisor lists at this carry.
+Then q divides both of the last two denominators of an actual Type I solution in the order of §2's table. Here and in the converse use **all** representations `(dac,dbc,pdab)` with `a+b=ce`, `4dab=pe+1`, without requiring `a≤b` or `(a,b)=1`. Conversely every such representation with `b=lq`, `ka=c+jq`, `j>0` and `d c j−B k=U` gives such a pair with `T=d c²`. The congruence `ka≡c mod q` is automatic from `fb=pa+c`. Thus even before selecting a placement of the factors, one can test two ordinary divisor lists at this carry. For composite q this probes only the specified placement in b, not arbitrary occurrence. For instance at 409 the nonprimitive `a=4,b=234,c=2,d=13` has `26|b`, lost on normalization to `a=2,b=117,c=1,d=52` even though `26|dbc` persists (review A §2).
 
 For sufficiency put `h=gcd(T,D)`, `c=T/h`, `j=D/h`, `d=h²/T` (integral since `T|D²`). Thus `dcj=D`, `dc²=T`. Equation (10) says `k(f+p)=4(T+Dq)=4d c(c+jq)`. As `(k,D)=1`, this gives a positive integer `a=(c+jq)/k`, with `4d a c=p+f`. Now
 
