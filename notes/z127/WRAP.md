@@ -2,21 +2,30 @@
 
 ## §0
 
-Result: **Pointwise (§2)**, a symmetric unbroken odd pair of winding R≥3 refits straight to three if `N=1+4R²p` has `n≥(log Y)^(2+ε)` distinct prime factors ≤Y, `Y` sufficiently large, `R≤(log n)^A`. This uses variable wraps and may first redistribute the two diagonals. Separately (§§3–4), at each fixed R there are many wrap indices off an exceptional set of diagonals, giving `≪_R X exp(−c_R(log X)^(2/3))` exceptional primes after redistribution.
+Result: **§2, factor-rich N only, rel. Lean-checked Dirichlet GRH (unrefereed):** a symmetric unbroken odd pair of winding R≥3 refits to three by variable wraps after redistribution if `N=1+4R²p` has at least `n≥(log Y)^(2+ε)` distinct prime factors ≤Y, `Y` sufficiently large, `R≤(log n)^A`; **§§3–4, unconditional:** at fixed R the lower tail for distinct wrap indices after redistribution has `≪_R X exp(−c_R(log X)^(2/3))` exceptional primes.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8–10 (based positive dictionary), [BYPASS](../z126/BYPASS.md) §§2,5.2,8 (unbroken pairs and completion, recalled below). §2 additionally uses Bombieri–Vinogradov, the dimension-one linear sieve, Mertens, DeVos–Goddyn–Mohar–Šámal Thm 1.5 and the standard prime character bound on Dirichlet GRH (Lean-checked, unrefereed, [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; deduction not formalized). §§3–4 independently use Bombieri–Vinogradov, Brun–Titchmarsh and Mertens, adapting the word sieve of [WILD_ES](../z79/WILD_ES.md) §§2–3. The §5 optional control uses [DIAMOND](../z126/DIAMOND.md) §5 and [BYPASS](../z126/BYPASS.md) §11; EVIDENCE (one small exact-integer replay). No priority claim or effective constants.
+Label:
+* §1 PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8–10 (based positive dictionary), [BYPASS](../z126/BYPASS.md) §§2,5.2,8 (unbroken pairs and completion). The identities are hand-proved; no lane replay artifact for §1.
+* §2 PROVED rel. §1, Bombieri–Vinogradov (BV), dimension-one linear sieve, Mertens, DeVos–Goddyn–Mohar–Šámal Thm 1.5 and the standard prime character bound on Dirichlet GRH (Alpöge, Lean-checked, unrefereed, [LIT_SCOUT](../z84/LIT_SCOUT.md) §2; deduction not formalized). Only the index-two Legendre test in (7) uses GRH.
+* §§3–4 PROVED rel. §1, BV, Brun–Titchmarsh, Mertens and PNT with de la Vallée Poussin error, adapting [WILD_ES](../z79/WILD_ES.md) §§2–3 independently of §2 here. The other allocations at five use BYPASS §10.
+* §5 label and payment implications PROVED rel. §§1–2 and [TILT](../z124/TILT.md) §1; remaining question Assessment. Small control EVIDENCE rel. [DIAMOND](../z126/DIAMOND.md) §5 and BYPASS §11 (inline integer check; review replays below). No priority claim.
 
-Scope: At prescribed prime `p≡1 (4)`, §1 is constructive on any supplied hit and §2 forces hits under its hypotheses, strictly dropping when R≥5; at three this is an equal-cost change. Selection at every global minimum is open. The counting results concern these actual wraps, not a new almost-all bound for ES or a lower bound for ES at one prime. No assertion that a minimum admits this shape or that its product has many small prime factors.
+Scope: At prescribed prime `p≡1 (4)`, §1 is constructive on any supplied hit and §2 forces hits under its hypotheses, strictly dropping when R≥5; at three this is an equal-cost change. Selection at every global minimum is open. The counting results concern these actual wraps, not a new almost-all bound for ES or a lower bound for ES at one prime. No assertion that a minimum admits this shape or that its product has many small prime factors. The constants in §§2–4 are ineffective here; the guaranteed regime is far beyond the computations (see Opus B §1.1, item 5).
 
-Review: none
+Review: Cross-model Opus, all ACCEPT-WITH-FIXES at `14e48be49`.
+* [A](../../data/z127/xreview/REVIEW_WRAP_OPUS.md) `5109b5899`: §0, §§1–2 line by line incl. DGMS statement, §§3–5 main deductions; 2,826 oriented inputs, 200,000 template checks, 3,000 generated and 21 searched completions, 204 successful subset transfers among 288 attempts at six 167-digit inputs, §5 replay and divisor search `b<600`.
+* [B](../../data/z127/xreview/REVIEW_WRAP_OPUSB.md) `7e8adc650`: §§1–4 by hand, §5 Type I algebra, 6,300 exact completions, 5,742 converse checks, §5 replay and divisor search `b<200`, small-H samples. DGMS compared with BUDGET_MULTI; not the §5 TILT label or BYPASS §10–11 claims.
+* [C](../../data/z127/xreview/REVIEW_WRAP_OPUSC.md) `bac40f7a1`: §§1–4 by hand incl. DGMS statement, §5 Type I algebra, 5,000 prefixes, 20,000 continuant checks, 3,000 matrix replays, §5 replay and divisor search `b≤59`, small §2 examples. Not the TILT label, linear-sieve constants or BV uniformity.
 
-Triage: NULL for uniform selection; positive scoped descent and lower tail
+A F1–6, B F1–5, C F1–5 addressed below and in §0 (NULL per director). No numerical test of the asymptotic thresholds, upstream geometry or Lean re-audit, priority check or independent review of these edits.
+
+Triage: NULL
 
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The input `qQ=1+4R²p`, `q≡3 (4)` would force `−1` square modulo q at a square p. The sieve in q does not supply this input.|
+|F1 odd squares|At a square p the input (1) is empty: `q≡3 (4)` would force `−1` square modulo q. The sieve in q does not supply this input.|
 |F2 numerator eight|The two doubled alphabets give numerator four. In fact the two new half-widths in §1 are both odd, with no unequal-valuation tag as needed at one for eight (EISEN §6); no implication at 241 or at 131 outside the input class.|
 |F3 composite|No inference from the existence of an odd pair to existence of one turn. Even the formal three at 4545 does not imply a formal one (EISEN §§6,9). Prime realization is used only at prime level.|
 |F4 restricted|One would mean full II, not ★ or symmetric one (the latter fails at 3361); three need not certify any of them. The replacements need not preserve symmetry.|
@@ -61,17 +70,17 @@ To check them, for the four-power prefixes of L,M the full K-values are U,V and 
     X = 2[4g(R²y−(R−1)/2)−(4Rb−1)−g] = 2RV,
     Y = 2R[4Rgx−C]−2Rg = 2R²U.
 
-For a list the product of the last-two-deleted and first-deleted K-values minus the product of the full and first-and-last-two-deleted K-values is the last digit, by two successive continuant determinants. Hence `UX−2gK(L)=2`, `VY−2RgK(M)=2R`. This proves (4), also giving (2) back from any such two lists with common K-value q.
+For a list the product of the last-two-deleted and first-deleted K-values minus the product of the full and first-and-last-two-deleted K-values is the last digit, by two successive continuant determinants. Hence `UX−2gK(L)=2`, `VY−2RgK(M)=2R`. This proves (4). In fact for **every** positive `(b,x,y)`, set `U=4gx−r`, `V=4Rgy−s`; both are positive by `Rr=g+C`, `Cs=4Rg+1`. The same identities give `K(L)=K(M)=(RUV−1)/g≡C (4R)`: expanding leaves `(Rrs−1)/g=s+4R≡C (4R)` modulo `4R`. Thus at a prescribed q, (2) is exactly membership in this three-parameter family.
 
 For clarity, complete by appending `(pY+X′)/(2q)` to L, appending `(pX+Y′)/(2q)` to M and then reversing the completed M. Here `X′,Y′` are the last-deleted K-values, even and inverse to X,Y modulo q. The new powers are positive integers by `pXY≡−1 (q)` and parity. This is the construction below BYPASS (12): the common diagonal, the widths and the determinant give the two-tape equation, and both six-switch lists give the same lift sign. The opposite diagonal is `(1+pXY)/q=Q+4R²gp`. Moreover U,V are odd by the formulas for x,y. The method is a strict shortcut from **every** input R≥5 passing (2), even if none of its old labels pays a specified static test. It is not a shortcut from three to one.
 
 ## 2. Pointwise selection: use the actual prime factors of N
 
-**Theorem.** Fix `ε,A>0`. Suppose (1) holds and `N=qQ` has n distinct prime factors at most Y, where
+**Theorem (PROVED rel. Lean-checked Dirichlet GRH, unrefereed, and §0 inputs).** Fix `ε,A>0`. At a prime `p≡1 (4)` suppose (1) holds and `N=qQ` has **at least** n distinct prime factors at most Y, where
 
     n ≥ (log Y)^(2+ε),      R ≤ (log n)^A,      Y ≥ Y₀(ε,A).           (5)
 
-For **every** `b=(R+1)j`, `1≤j≤(log n)^A`, there is a redistribution (1) on which (2) fires. From **either oriented split** one need change the allocation of only `O(n^(1−δ))` distinct primes ≤Y for some `δ=δ(ε)>0`, and no primes above Y. Moreover at each such b there are `≥2^(n−o(n))` possible hitting diagonals if allowed to vary the split freely below Y. In particular at the unrestricted odd minimum `R≥5` such a pair is impossible. The target three is not assumed to be minimal.
+For **every** `b=(R+1)j`, `1≤j≤(log n)^A`, there is a redistribution (1) on which (2) fires. From **either oriented split** one need change the allocation of only `O(n^(1−δ))` distinct primes ≤Y for some `δ=δ(ε)>0`, and no primes above Y. Moreover at each such b there are `≥2^(n−o(n))` possible hitting diagonals if allowed to vary the split freely below Y. Hence, rel. Dirichlet GRH, at a prime `p≡1 (4)` satisfying (5) with this factor count, no unrestricted global odd minimum of winding `R≥5` is a symmetric unbroken pair. The target three is not assumed to be minimal.
 
 For example, for any fixed `0<ε<1/3`, A positive, and p sufficiently large, `R≤(log log p)^A`, the single condition
 
@@ -79,7 +88,7 @@ For example, for any fixed `0<ε<1/3`, A positive, and p sufficiently large, `R�
 
 on the number of **distinct** prime divisors suffices given (1). Indeed `log N≤2 log p`; take `Y=exp(4(log p)^(1/3−ε))`, leaving at least half the required number below Y. Then (5) holds with the same ε and A increased by one. This is a restriction on a particularly factor-rich product, not typical or forced factorization at the minimum.
 
-**Proof.** Start at any split and assign each of the n primes to a side where it occurs. By pigeonhole choose a set S on one side in a single class mod `4R`, of size
+**Proof.** For the allocation bound take any n of the indicated prime factors, starting at any split and assigning each of the n primes to a side where it occurs. By pigeonhole choose a set S on one side in a single class mod `4R`, of size
 
     s₀=⌈min(√Y, n^(1−δ))⌉,
 
@@ -100,7 +109,7 @@ All but a vanishing fraction of these primes V lie outside S and satisfy all of
     |∑_{a∈S} (a/V)| ≤ s₀/2,
     T₁(V) ≤ H^(1/4−3η/2),     T₂(V) ≤ (s₀⁴/H) H^(1/4−3η/2).         (7)
 
-Here `S₁=S`, `S₂={aa′: a<a′ in S}`, and `T_i(V)` counts unordered pairs of different integers of `S_i` congruent mod V. The first symbol is Legendre. Sum the square over **all** primes in the dyad. The diagonal costs `O(s₀H)`. For distinct a,a′ use the nonprincipal quadratic character of discriminant dividing `4aa′` at the prime variable, giving in total `O(s₀² √H log²(HY))` by Dirichlet GRH and the classical explicit formula. The roots at a or a′ cause no error. Thus the number failing the first test is `≪ H/s₀+H^(1−4η)=o(H/(φ(D) log² H))`. For the other tests, each nonzero difference in `S_i` contributes to `≤i log Y/log H` primes, so `∑T_i(V)≤i s₀^(2i) log Y/log H`. Since `s₀²≪hH` with h polylogarithmic, the number failing either test is again negligible. The size `s₀` of S is negligible too.
+Here `S₁=S`, `S₂={aa′: a<a′ in S}`, and `T_i(V)` counts unordered pairs of different integers of `S_i` congruent mod V. The first symbol is Legendre. Sum the square over **all** primes in the dyad. The diagonal costs `O(s₀H)`. For distinct a,a′ use the nonprincipal quadratic character of discriminant dividing `4aa′` at the prime variable, giving in total `O(s₀² √H log²(HY))` by Dirichlet GRH and the classical explicit formula. The roots at a or a′ cause no error. Since `log²(HY)≤4H^(1/2−4η)`, the number failing the first test is `≪ H/s₀+H^(1−4η)=o(H/(φ(D) log² H))`. For the other tests, each nonzero difference in `S_i` contributes to `≤i log Y/log H` primes, so `∑T_i(V)≤i s₀^(2i) log Y/log H`. Since `s₀²≪hH` with h polylogarithmic, the number failing either test is again negligible. The size `s₀` of S is negligible too. Call V good when it satisfies (6), (7) and `V∉S`.
 
 **From the spread to a paid subproduct.** In `G=ℤ/h × (ℤ/V)×` use the set of letters `(1,a mod V)` from S, dropping V itself and keeping one representative per residue. By (7) the resulting set E has `s₀−o(s₀)` elements. Take all subset sums (products on the second coordinate) including the empty sum, with stabilizer P. The quadratic bound of DeVos–Goddyn–Mohar–Šámal, *A quadratic lower bound for subset sums*, Thm 1.5 (also used in [BUDGET_MULTI](../z84/BUDGET_MULTI.md) §6), gives
 
@@ -112,11 +121,11 @@ Thus `|E ∖ P|≤8√(2hH)<s₀/50`. If P is proper, its fibre above 1 is nonem
 
 contradicting (7) for sufficiently large n. So P is all of G.
 
-**Using the subproduct without changing large factors.** Any good V not dividing the first diagonal q is usable. If fewer than `φ(4R)` good primes divide q, just skip them. Otherwise any of those dividing q can be used too: they are all in the same class `−C mod 4R` by (6). From q move all occurrences of the chosen V to Q, and one copy each of at most `φ(4R)−1` other good primes dividing q to make the transfer 1 mod `4R` (take the total number of moved copies divisible by the order of the class). These primes are ≤Y and outside S. In both cases the current split is still (1), with first diagonal `q₀` prime to V.
+**Using the subproduct without changing large factors.** Any good V not dividing the first diagonal q is usable. If fewer than two good primes divide q, just skip them. Otherwise any of those dividing q can be used too: they are all in the same class `−C mod 4R` by (6). From q move all occurrences of the chosen V to Q, and if needed one copy of one other good prime dividing q to make the transfer 1 mod `4R` (`−C` has order two). These primes are ≤Y and outside S. In both cases the current split is still (1), with first diagonal `q₀` prime to V.
 
 The full subset support gives a subset of S of cardinality 0 mod h with product `−(gq₀)⁻¹ mod V` if S is assigned to the second side, `−gq₀ mod V` otherwise. Transfer one occurrence of each chosen prime to the other side. The resulting first diagonal is C mod `4R` and has `V|gq+1` in the new notation. Since `(V,R)=1`, this proves (2), changing at most `s₀+φ(4R)` allocations.
 
-**Multiplicity.** Before doing this, form many splits (1) by transferring one copy of selected primes among the n, in the direction allowed by the initial assignment. Group by direction and residue, choosing from each group a number divisible by the order of its residue and as close as possible to half its size. This gives `≥2^(n−o(n))` distinct first diagonals: in each group of size m the binomial coefficient is at least `2^m/(n+1)^(1+φ(4R))` by comparison with the central coefficient, and there are at most `2φ(4R)` groups. Apply the result from each split. A final diagonal can account for at most `∑_{i≤s₀+φ(4R)} 2^i binom(n,i) = 2^o(n)` initial choices: off those i changed primes the transfer bits are determined by the exponents. This proves the claimed multiplicity. ∎
+**Multiplicity.** For this claim take n to be the **full count** of distinct prime factors of N at most Y. This preserves (5), only enlarges the range of j, and ensures every changed prime is counted. Before applying the allocation bound, form many splits (1) by transferring one copy of selected primes among the n, in the direction allowed by the initial assignment. Group by direction and residue, choosing from each group a number divisible by the order of its residue and as close as possible to half its size. This gives `≥2^(n−o(n))` distinct first diagonals: in each group of size m the binomial coefficient is at least `2^m/(n+1)^(1+φ(4R))` by comparison with the central coefficient, and there are at most `2φ(4R)` groups. Apply the result from each split. A final diagonal can account for at most `∑_{i≤s₀+φ(4R)} 2^i binom(n,i) = 2^o(n)` initial choices: off those i changed primes the transfer bits are determined by the exponents. This proves the claimed multiplicity. ∎
 
 ## 3. A lower tail in the diagonal, independent of p
 
@@ -140,7 +149,7 @@ In the first version additionally exclude all `k` divisible by primes `≤log H`
 
 Here are details. For each such k, g runs through a single class modulo `4RCk`, prime to k. Hence over the indicated range its sum of `1/φ(4Rg)` is `≍_R t/k`. For the lower bound sum `1/g`; for the upper, in a dyadic block of size D use `g/φ(g)=∑_{d|g} μ_Mob²(d)/φ(d)` (Möbius function). Dropping the fixed congruence, `d` is coprime to k, giving an upper bound `≪∑_{d≤2D}(1/(dk)+1/D)/φ(d)≪1/k` per block by the same identity and convergence of `∑1/(dφ(d))`.
 
-For each g the reciprocal prime sum in any reduced class mod `4Rg` differs from `log(2)/φ(4Rg)` by at most E(g), where `∑_g E(g)≪_{R,A} t^(−A)` for every fixed A by Bombieri–Vinogradov and partial summation over `[√Z,Z]`. One may take the maximum absolute discrepancy over the reduced classes; the moduli are `O_R(Z^.1)`. Also `E(g)≪_R 1/φ(4Rg)` by Brun–Titchmarsh and partial summation. To pay multiplicity, if `w(g)` counts active k, then
+For each g the reciprocal prime sum in any reduced class mod `4Rg` differs from `log(2)/φ(4Rg)` by at most E(g), where `∑_g E(g)≪_{R,A} t^(−A)` for every fixed A by Bombieri–Vinogradov and partial summation over `[√Z,Z]`. Here PNT with de la Vallée Poussin error gives `∑_{√Z<ℓ≤Z} 1/ℓ=log 2+O(exp(−c√t))` over primes. One may take the maximum absolute discrepancy over the reduced classes; the moduli are `O_R(Z^.1)`. Also `E(g)≪_R 1/φ(4Rg)` by Brun–Titchmarsh and partial summation. To pay multiplicity, if `w(g)` counts active k, then
 
     ∑_g w(g)²/φ(4Rg) ≪_R t² ∑_{k,k′≤K₀} 1/lcm(k,k′) ≪_R t⁵.
 
@@ -156,7 +165,7 @@ In the second version `μ≪_R M₀` always and `μ≫_{R,δ} M₀` whenever the
 
 For each fixed R and all but `O_R(X exp(−c_R(log X)^(2/3)/(log log X)^(1/3)))` primes `X<p≤2X`, `p≡1 (4)`, **every** factorization (1) has `≫_R (log X)^(2/3)/(log log X)^(1/3)` refits of §1 at its **larger** diagonal with different b. Indeed the larger diagonal is `≫√X` and `O_R(X)`. For each such q there are `O_R(X/q)` possible p by (1), so dyadic summation of §3 suffices.
 
-If allowed first to redistribute the two diagonals, one gets `≫_R (log X)^(2/3)` different indices off `O_R(X exp(−c_R(log X)^(2/3)))` primes. Write `N=1+4R²p`. Outside `O_R(X^(1−1/16+o(1)))` inputs its part supported on primes `≤(log X)²` is `<X^(1/4)`: otherwise take a divisor h of this support size in `[X^(1/4),X^(1/4)(log X)²]` by multiplying successive factors. For each h the count is `O_R(X/h)`, since `gcd(h,4R)=1`. Sum by Rankin's trick using `1/h≤X^(−1/16) h^(−3/4)` and `∏_{ℓ≤(log X)²}(1−ℓ^(−3/4))^(−1)≤exp(O(√log X))`, product over primes.
+For each fixed R and every prime `X<p≤2X`, `p≡1 (4)`, outside a set of `O_R(X exp(−c_R(log X)^(2/3)))` primes, **every** factorization (1) admits the small-part transfer below, giving a split with `≫_R (log X)^(2/3)` different wrap indices by §3, version two. Write `N=1+4R²p`. Outside `O_R(X^(1−1/16+o(1)))` inputs its part supported on primes `≤(log X)²` is `<X^(1/4)`: otherwise take a divisor h of this support size in `[X^(1/4),X^(1/4)(log X)²]` by multiplying successive factors. For each h the count is `O_R(X/h)`, since `gcd(h,4R)=1`. Sum by Rankin's trick using `1/h≤X^(−1/16) h^(−3/4)` and `∏_{ℓ≤(log X)²}(1−ℓ^(−3/4))^(−1)≤exp(O(√log X))`, product over primes.
 
 From the larger diagonal transfer to the smaller a subproduct of its small prime occurrences congruent to 1 mod `4R`, leaving fewer than `φ(4R)` such occurrences on the larger side of the **original** split. Indeed among any `φ(4R)` terms the list of partial products including the empty one has a repetition. The new diagonal there still satisfies (1), exceeds `X^(1/4)`, and has `φ(q)/q≫_R 1`: the remaining small factors cost a bounded factor, and the sum of reciprocals of prime divisors above `(log X)²` is `o(1)`. Apply the second estimate of §3 and the same dyadic summation. For R=5, the other unbroken allocations already drop by BYPASS §10 at `p≡1 (120)`.
 
@@ -164,7 +173,7 @@ From the larger diagonal transfer to the smaller a subproduct of its small prime
 
 At an unrestricted global odd minimum `R≥5` with this shape, (2) must fail in both orientations at **every** redistribution (1), including after the transfers in §4. These are simultaneous actual-factor conditions independent of p apart from (1). The rarity of that diagonal set does not show it cannot contain a complementary pair.
 
-**A test at three.** The boundary label `E(6,4)` in [TILT](../z124/TILT.md) §1 is, by reversal, `K(y,(R+1)/2)=2(R+1)y−1`. Thus under (5), even fixing b, §2 supplies `≫_{ε,A} H/(φ(D) log² H)` distinct such labels on threes at **one p**, by taking the usable V in (6)–(7); they give distinct y. They need not occur on one pair or be absent from every old rectangle. At `R=3` the labels are `k=8y−1`. For a Type I exit test the actual `L | ((p+k)/4)²` for `4L≡−1 mod k`. Indeed `k<p` here for large n, since `H≤n²`, `n≤log₂ N` (base 2), and y is `O(H)` by §1. With `S=(p+k)/4`, use `d₁=p² L`, `d₂=S²/L`: their product is `(pS)²`, both are `−pS mod k`, and
+**A test at three.** The boundary label `E(6,4)` in [TILT](../z124/TILT.md) §1 is, by reversal, `K(y,(R+1)/2)=2(R+1)y−1`. Thus under §2's hypotheses including (5), rel. Dirichlet GRH, even fixing an allowed b, §2 supplies `≫_{ε,A} H/(φ(D) log² H)` distinct such labels on threes at **one p**, by taking the usable V in (6)–(7); they give distinct y. They need not occur on one pair or be absent from every old rectangle. At `R=3` the labels are `k=8y−1`. For a Type I exit test the actual `L | ((p+k)/4)²` for `4L≡−1 mod k`. Indeed `k<p` here for large n, since `H≤n²`, `n≤log₂ N` (base 2), and y is `O(H)` by §1. With `S=(p+k)/4`, use `d₁=p² L`, `d₂=S²/L`: their product is `(pS)²`, both are `−pS mod k`, and
 
     4/p = 1/S + 1/((pS+d₁)/k) + 1/((pS+d₂)/k).
 
