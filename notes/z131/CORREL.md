@@ -4,6 +4,8 @@
 
 Result: At fixed sufficiently large p, for any polylogarithmic multiplier set of size M and any `B≤(log p)^O(1)`, a proportion `1−O(1/M)` of `X<b<2X, B|b` have ≫M negative bits `(4bs−1|p)`, `X=p^.05`; one may also prescribe a profile of the medium prime factors with the inverse profile probability charged to the exceptional fraction.
 
+Extension (§6): The sign and profile estimates work down to `X=(log p)^100`, measuring the multiplier range and savings in `log X`.
+
 Label: PROVED relative to Scott D. Hughes, [arXiv:2612.15815v1](https://arxiv.org/pdf/2612.15815v1), *Two-point Chowla and multiplicative functions at shifted primes*, Thm 24, Lemmas 31,35 and the determinant argument of §8 (unrefereed; details of adaptation in §2), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), Mertens, CRT, elementary moments, truncated Perron, Borel–Carathéodory and the Dirichlet polynomial mean value theorem. No effective onset. No assertion that this adaptation is formalized in Hughes's deposit. Application to an arrival population requires an **unweighted** supply of adequate size.
 
 Scope: A marked two-shift estimate, not the estimate on the sparse original Ω of [BIT](../z129/BIT.md) §3. Only a **necessary sign** in general. This does not imply the remaining sign rank, a short lift, two consecutive minimum drops or ES.
@@ -163,3 +165,43 @@ The cost exponent `D(.5505)−.5505 log(1−η)<.121` is strictly below `D(.55)=
 **Exact .55 variant (4b).** Under the same conditions, one can instead demand `ω_𝓜(n_s)=⌊.55w⌋` and exponent one on 𝓜, dropping the condition on total ω. Take `⌊.55w⌋−K` prime divisors in `P₀∩𝓜` and impose **no** condition outside 𝓜. Here `μ=L^{−(1−η)D(.55/(1−η))+o(1)}`. The cost is strictly below `D(.55)` for fixed η>0 in this range, since `t D(.55/t)` has derivative `1−.55/t>0` on `[1−η,1]`. Thus one again has at least `|S| L^{−D(.55)}` such negative bits outside `O(X L^{−.233})` b.
 
 The result changes the population and the statistic in BIT §3; it does not prove a two-shift estimate at the original polynomial-size AP modulus. The inverse-density cost in the multiplier count is genuine in the displayed second-moment argument, even with arbitrarily good off-diagonal cancellation. For the remaining step one needs actual divisors of `bs` to supply all the local signs and a short root at the chosen `4bs−1` (or a different payment). A low number of factors there, or even the negative bit at many multipliers, is not that assertion.
+
+## 6. Small scales: take the conductor saving on the large prime instead
+
+**Extension.** Uniformly in
+
+    (log p)^100 ≤ X ≤ p^.05,       L=log X,      w=log L,
+
+all the sign and profile conclusions of §1 and §5, including (4a),(4b), hold with these parameters, and no change of exponents in L. The definition of the bands in §1 uses `log X` as before. This concerns the bit, not the supply of arrivals or the sign rank. It is important here **not** to use GRH on the small bands against conductor p: they may lie far below `log p`.
+
+**Proof.** We only need a restricted version of (2). Keep §2's `x=MN′`, `l=log x`, band conditions, shifts and coefficients except for the following replacements:
+
+* Instead of `log x≍log p`, assume `x^{10}≤p`, `log p≤x^{.011}`.
+* Require that β on a subinterval of `(N′,2N′]` be supported on primes k in one residue class modulo `d≤l^C`, and equal there to `χ(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x^5`; zero elsewhere.
+
+These β are 1-bounded and Z-sifted. The entire argument of §2.1 holds unchanged: on band primes χ is unimodular as `p≥x^{10}`; no conductor bound is used. **No change to the hypotheses of Hughes Thm 24 is needed**, in particular neither to κ nor to the band floor f.
+
+For §2.2 use the same major arcs, character expansion and archimedean separation, but **replace** the band-prime cancellation there. First, for each fixed H, uniformly in the parameters of `B_λ`,
+
+    meas{t∈[−x²,x²] : |B_λ(t)| > l^{−H}} ≤ x^{o(1)}.                (5)
+
+This adapts the high moment of Hughes Lemma 34, using the whole product at once. In fact `B_λ(t)=Y^{-1}∑_{b∈𝒜∩[Y,4Y]} c_b b^{it}` with `|c_b|≪_K 1`. Put `j=⌊log(x²)/log(4Y)⌋`. Every product of j such b has at most `(j!)^K` ordered representations, by matching the primes separately in each of the disjoint bands. Thus the sum of squared coefficients of `B_λ^j` is at most `(j!)^K (O_K(1)/Y)^j`. Its length is at most `x²`; the mean value theorem for Dirichlet polynomials and Chebyshev bound (5)'s left side by
+
+    ≪ x² l^{2Hj} (j!)^K (O_K(1)/Y)^j = x^{o(1)}.
+
+Indeed `log Y≫l^κ`, `log Y≪_K l^ϑ`, so `j log l=o(l)` and `2l−j log Y≤log(4Y)+j log 4=o(l)`.
+
+Next in (8.13), for both copies and `|t|≤x²`, the normalized `N_β(t)` (respectively the copy with conjugated β) is `≪x^{−.015}`. To see this, expand the residue class modulo d on units (nonunits contribute nothing since `N′` exceeds d), and twist also by the rational-arc character of modulus q. Each resulting character keeps conductor divisible by p and has modulus at most `p d q` because `d q<p`. Apply the GRH argument of §2.2 to these prime sums, now with `|t±τ|≤2x^5`. Explicitly the bound before normalization is
+
+    ≪ (N′)^{3/4} (log p+l) l^{O(1)}.
+
+The dependence on `log p` is linear here: in truncated Perron at height comparable to `N′` the bound for the logarithmic derivative is `O(log p+l)` on the shifted contour and the integral with kernel `1/s` costs `O(l)`. Truncation error, prime powers and partial summation for `k^{−σ}/log k` add at most powers of l to this estimate. Even a square in `log p+l` would suffice since `N′≥x^{1/6}` and `1/24−2·.011>.015`.
+
+The tail treatment of (8.13) in §2.2 uses only trivial bounds for `B_λ` and (8.14), so is unchanged. For the central t-range, on the complement of (5)'s exceptional set, (8.14) gives
+
+    ∫_{|t|≤2x l^{H₀+1}, |B_λ(t)|≤l^{−H}} |B_λ(t) M_α^{(s₀)}(t) N_β(t)|² dt
+      ≪ s₀^{-1} l^{H₀+4−2H}.
+
+On the exceptional set use `|M_α^{(s₀)}|≪1/s₀` by counting multiples of `s₀`, `B_λ≪1`, and the prime estimate to obtain `≪s₀^{-2} x^{−.03+o(1)}`. This saves arbitrary log powers in (8.15) by choosing H large. The other copy has the same estimate; apply Cauchy in t and finish (8.13) exactly as in §2.2. This proves the restricted (2).
+
+Finally in §3 take `C=4A+4` so the modulus `4suB` fits. Since `x≍Xsu`, both new conductor inequalities hold for large p. The Perron separation multiplies β by `k^{-1/log x+iτ}` with `|τ|≤x⁴`; the other factors are unchanged or absorbed in α or a bounded scalar. Thus (3) follows from the restricted lemma. The CRT and tilt arguments in §§4–5 use only the sizes of X and `log X`, and hence work without further change. ∎
