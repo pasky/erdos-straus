@@ -2,9 +2,11 @@
 
 ## §0
 
-Result: At each sufficiently large hard prime, a set of relative size `≤L^−.233` costs `≪L^−.0980` in the `.60` DENSE weight; there are at least `X/(B L^.2222)` distinct actual arrivals with `ω_M(b)>.599w`, with an improved exponent near the lower edge (§1).
+Result: At each sufficiently large hard prime, a set of relative size `≤L^−.233` costs `≪L^−.0980` in the `.60` DENSE weight; there are at least `X/(B L^.2222)` distinct actual arrivals with `ω_M(b)>.599w` (§1), or `X/(B L^.16)` with `ω_M(b)>.575w` using a three-band profile (§4).
 
 Label: PROVED relative to [DENSE](DENSE.md) §§1–3 at `76f61b8d4` and [FLIP](FLIP.md) §3.1 (uniform F-only variant) at `56f6ae5e3` and their applicable inputs, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), GRH prime-character bounds, PNT, Mertens, Stirling, CRT, Bonferroni and Cauchy–Schwarz. No effective onset.
+
+Additional input for §4: [DENSE](DENSE.md) §4 at `c86bc08d7` including its elementary random-translation argument.
 
 Scope: Strict first drop between selected unrestricted minima. No unweighted exponent `.10`, no favorable bit, no second drop by itself, no minimum over levels or ES conclusion.
 
@@ -92,3 +94,39 @@ Finally DENSE gives `ν(A)≥L^{−η−S D(.60)+o(1)}≥L^−.09351` since `D(.
     .421·.2222−.00003+(.579−.421·1.375)D(v) ≥ .0935162.
 
 This is impossible for large p. The same argument applies uniformly for all indicated B. ∎
+
+## 4. A lighter unweighted loss by varying the profile
+
+The single multiplier `.579` in (6) does not exploit that the maximizing set of blocks is a **prefix**. Use smaller profile counts early; when a long prefix maximizes, the early blocks then contribute a strictly negative correction. The weight and arrival definition in this section are different from §§1–3.
+
+Use DENSE §4 with the same η restriction. Divide `[0,S]` into three successive bands of lengths `S d_j` and subdivide each into any fixed positive block widths `h_i≤.00001`. For each of these fine blocks take the indicated band parameter:
+
+    d=(.5436, .3574, .099),       a=(.50, .67, .87).
+
+Allow **any** class `b≡c mod B` with `B Z≤L^.414`, `Z≥1`, and replace the dyad by `32ZX<m≤64ZX`, so `H>4Zb`. With μ and ν in that class, normalized as before, uniform in these prescriptions,
+
+    ν(A)≥L^−.10633,        μ(E)≤L^−.16 ⇒ ν(E)≪L^−.10634.             (8)
+
+Even after deleting ν-mass `O(L^−.10634)`, for some `v=ω_M(b)/w>.575` we have
+
+    μ(remaining arrivals of profile v) ≥ L^{−.16+.5D(v)}.            (9)
+
+**Proof.** Here `S∑ d_j a_j log 2>.41405` and `η+S∑ d_j D(a_j)<.106328`, so DENSE §4 supplies the first bound of (8). Rules (4) and (5) remain valid with the corresponding `h_i,a_j` in each block. Indeed B is invertible at every M-prime, so all CRT counts in §2 and the F-only moment use the same local probabilities. In FLIP §3.1 the matrix count in block i now uses `binom(m_i,⌊a_j h_i w⌋)` for `m_i` hits there; the projection bound uses only that every row has this same count **in that block**. The unchanged `∑ e_i≤100 log 2` and pivot saving up to `q max h_i` in its q-th moment give (5) with the same ε. As before all rounding costs are `o(1)` in exponents.
+
+For a maximizing prefix ending in band k (use `k=1` for the empty prefix), take the following `q_k` as the **weight on β** in (7). For `j≤k`, `t≥a_j`, the listed numbers `c_{kj}` satisfy
+
+    H_{a_j}(t)−1−(1−q_k)D(t) = q_k D(t)−D(a_j)−D(t−a_j) ≤ −c_{kj}.
+
+       k    q_k       c_{kj}, j=1,...,k             tangent points
+       1   .66482     0                              2.1776
+       2   .26722     .117022   0                    1.6416  1.8484
+       3   .02886     .150233   .056187   0          1.5120  1.6852  1.8885
+
+Indeed these functions are strictly concave. At each listed point the value is below `−c_{kj}−.0000003`, the derivative `q_k log t−log(t−a_j)` has absolute value `<.00003` and is positive `.0001` to its left and negative `.0001` to its right (same series as §3). Thus the tangent suffices.
+
+Every earlier band is fully present. Hence `Δ≤(1−q_k)I(t)−S∑_{j<k} d_j c_{kj}+o(1)`. If the slice at v has μ-mass `≤L^{−β}` with `β=.16−.5D(v)`, its saving in (7) before ε and `o(1)` is at least
+
+    q_k β+(1−q_k)D_S(v)+S∑_{j<k} d_j c_{kj}
+       ≥ S(.16 q_k+∑_{j<k} d_j c_{kj})−.5q_k η  > .106362,
+
+since `1−1.5q_k>0`, `D(v)≤D_S(v)+η`, and the parentheses exceed `.106365` in every row. Summing profiles proves the second bound of (8) even with this relaxed slice size. Also `Δ≤I(t)+o(1)`, so by (4) the total ν-cost of `v≤.575` is `≪L^{−D(.575)+.00003}≪L^−.1067`. Removing these and the allowed deletion from the first bound of (8) forces (9). ∎
