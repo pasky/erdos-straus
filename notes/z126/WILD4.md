@@ -4,13 +4,19 @@
 
 Result: In a large-prime range, one failed window determines **all** appearances of its large prime q in ordinary ES denominators, by a second congruence with at most one triple; on clusters of mutually negative primes the appearance relation realizes every ordered graph (edges from larger to smaller) even with all the original windows failing.
 
-Label: PROVED (elementary §§1–3,7, using the prime parametrization of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md); §4 relative also to quadratic reciprocity and the §5 block lemma proved here using Bombieri–Vinogradov and Mertens, ineffective onset; finite checks in §§6–7 EVIDENCE).
+Result (R2): After fixing t and the markers, we construct primes p where b of one Type I triple has `2s` distinct negative prime factors `q_i` whose windows `X_i` occur in no triple; `U_i=h_i` has each sign s times with `0<|U_i|≤A(s,W₀)` independently of t and p, and a local choice switches a Type II companion on or off.
+
+Label: PROVED (elementary §§1–3,7, using the prime parametrization of [z84 GEOM_LATTICE §2](../z84/GEOM_LATTICE.md); §4 relative also to quadratic reciprocity and the §5 block lemma proved here using Bombieri–Vinogradov and Mertens, ineffective onset; finite checks in §§6–7 EVIDENCE). R2 §8 PROVED (elementary, rel. §7 and the z84 parametrization). §§9–11 PROVED rel. Bombieri–Vinogradov (directly in §10), fixed-dimensional upper- and lower-bound sieves including the fundamental lemma, Mertens, divisor bound, quadratic reciprocity and the §5 block lemma; ineffective onset. R2 replays EVIDENCE.
 
 Scope: A criterion at a prescribed prime under (1), and an obstruction to forcing by retention of a negative prime. The constructed inputs are soluble. §7 gives an exact nonzero-carry transfer outside the size range; the two unit carries together miss at 2521. No claim of ES, even eventually, or of supply of the second congruence at an arbitrary prime. No priority claim.
 
 Review: R1 cross-model (Opus 5.5) on `1c914d624`: [A](../../data/z126/xreview/REVIEW_WILD4_OPUS.md) `cabb2a414`, §§1–4,6–7 and §5 combinatorics, including independent brute-force checks at smaller inputs; [B](../../data/z126/xreview/REVIEW_WILD4_OPUSB.md) `d405b30f2`, §§4–5 including the block lemma and BV transfers, with toy CRT checks. Both ACCEPT-WITH-FIXES; fixes incorporated, not re-audited. Neither report independently enumerates all triples at the §6 examples.
 
-Triage: METHOD-CX
+R2 scope: §8 is pointwise on the stated square-discriminant branch. §§9–11 are a supply result on constructed families of primes, **not** at an arbitrary prescribed prime. Only the `2s` retained sources are asserted to fail, not the auxiliary direct slot or intervening levels. No assertion that the target is first. The construction has `|U_i|≥H₀/2`, at least the primorial through P; it does not realize both unit signs (which on a single square-Δ triple with prime markers would require a prime pair of gap eight).
+
+Review (R2): cross-model Opus 5.5 on `cb492e8b4` after R1 fixes `9019e3b18`: [C](../../data/z126/xreview/REVIEW_WILD4_OPUSC.md) `2d0f537db`, §§8–9, §7 interface, §11 arithmetic and §10 interface/uniformity only; [D](../../data/z126/xreview/REVIEW_WILD4_OPUSD.md) `0b0759cb0`, §0 and §§8–11 including §10 sieve bookkeeping and §11 prime realization. Both ACCEPT-WITH-FIXES; fixes incorporated, not re-audited. Neither re-audited §5 or its analytic inputs. Independent §8 enumerations and toy §11 replays detailed below; neither toy implements the full roughness sieve or `s≥2`.
+
+Triage: METHOD-CX (R1 and R2)
 
 STATUS delta: none
 
@@ -22,10 +28,10 @@ Compare [z81 GEOM_COMB §2](../z81/GEOM_COMB.md) (Maynard clusters giving many s
 
 | Screen | Check |
 |---|---|
-| F1 odd squares | In the cluster construction `(q/p)=−1`; there is no such unit Jacobi symbol at an odd square. The exhaustive prime parametrization is not applied to scaled solutions. |
-| F2 C-even / 8 | The relocation uses `f=k+4B`, not `k+8B`, and pays a Type I solution of `4/p`. No assertion for the C-even part, `8/131`, or `8/241`. |
-| F3 composites | The proof needs the prime type split and q prime for the all-denominator exclusion. In particular it says nothing about II at 4545. |
-| F4 restricted | No supply assumed at 3361 or the three López Type A zeros. In fact the positive switch also gives a Type II word with an outer letter `4B`, so cannot be required where that slice is absent. The prime clusters have a separate explicit ★, so do not model ★ zeros such as 409 or 5569. |
+| F1 odd squares | In the cluster construction `(q/p)=−1`; there is no such unit Jacobi symbol at an odd square. The exhaustive prime parametrization is not applied to scaled solutions. The new markers also have negative sign; the §8 decoder uses only its explicit integer hypotheses. |
+| F2 C-even / 8 | The relocation uses `f=k+4B`, not `k+8B`, and pays a Type I solution of `4/p`. R2 uses `4t−k_i=q_i` and the ordinary multiplier 4 in the two opposite-divisor tests. No assertion for the C-even part, `8/131`, or `8/241`. |
+| F3 composites | The proof needs the prime type split and q prime for the all-denominator exclusion. In particular it says nothing about II at 4545. The R2 marks are prime, and the sieve makes p itself prime. |
+| F4 restricted | No supply assumed at 3361 or the three López Type A zeros. In fact the positive switch also gives a Type II word with an outer letter `4B`, so cannot be required where that slice is absent. The prime clusters have a separate explicit ★, so do not model ★ zeros such as 409 or 5569. The R2 family does not prescribe ★ and forces Type I even with Type II absent at that slot in one option; nothing about the choice of branch at a given control. |
 
 **Other screens (FRONTIER §4).** The pointwise calculation uses actual integer factors and the size cut, not genus data, including at a near-square. The tie remaining after the move is `k+4B | q+2`, not known from the old congruences. No class selection by averaging over p, counting asymptotic for solutions, large-factor pooling between windows, bounded-window proof, reflection of signed solutions, cap transfer, logical model or adelic obstruction is used. We vary the input only to refute forcing rules. The clusters have fixed offsets on an infinite subsequence and do **not** require these to be the first failed windows.
 
@@ -282,3 +288,165 @@ PY
 **Noncoprime carries.** For `(k,U)>1` the same equivalence holds adding the condition `v²|d` on the canonical split in D, where `v=k/gcd(k,c+jq)`. Indeed any other split of these same D,T is `c,j,d → w c,w j,d/w²` with `w²|d` since `c/j=T/D` is reduced in the canonical split. Integrality requires `v|w`, and taking `w=v` suffices by the same proof starting with integral a. This extra test matters: at `p=2521, B=79, k=7, q=8, U=14` one has `D=567, E=198592=107·1856`, and `(T,f)=(63,107)` satisfies (10) but `c=1, j=9, d=63, v=7`, so the test fails.
 
 **Follow-up (Assessment).** For nonzero U, (5) also forces `|4U|q≤k(4B²+d j²)+4d c²+k²`; thus any small-carry supply argument must still create a large factor in a particular position. A sharper test would minimize `|U|` for (10), allowing either sign and composite q after deleting every q for which X already works, and imposing the noncoprime check above. The two-list test need not be easier than finding a Type I solution if all carries and all B are tried. I have no supply of such paired divisors at a given hard prime, and no implication from absence at all failed slots to failure of ES.
+
+## 8. Round two: a split quadratic and two neighboring slots
+
+Notation resets for R2: t is now a displacement, H a gcd in (12), J a factor of f and A the bound in F, independent of the notation in §§1–7. Take p prime `1 mod 4`. At an integral slot `n=(p+f)/4<p`, `f>0`, a Type I solution in §7's notation has `T=dc²` with
+
+    T | n²,       f | pn+T.                                          (12)
+
+Conversely (12) gives the solution: write `H=(T,n)`, `c=T/H`, `a=n/H`, `d=H²/T`, `b=(pn+T)/(H f)`. Indeed `H²/T` is integral, `(H,f)=1`, `4dac=p+f`, `fb=pa+c`, and finish as in §7. Here `p∤c` since `T|n²`. This orientation uses n as the first slot. Now every carry at this T satisfies
+
+    Δ := f²−16T = (2k_i−f)² + 16 U_i q_i.                            (13)
+
+I looked for a positive and a negative correction on the *same* quadratic. When the discriminant is a square the following test makes the two corrections explicit, including the window on which to look for prime factors. It can start from an unpaid square-relaxation; there is no need to have a Type I solution as input.
+
+**Theorem E.** Take `k≡3 mod 4`, `k,t>0`,
+
+    X=(p+k)/4,   n=X+t<p,   f=k+4t,   N=p+4t,
+    t | X²,      k | n².                                            (14)
+
+These are precisely direct square-relaxation data with a choice of one leg: put `l=(t,X)`, `x=t/l`, `y=X/l`, `C=l²/t`. Then `X=Cxy`, `t=Cx²`, `k|(x+y)²`, since `(k,X)=1`. Conversely `X=Cxy`, `k|(x+y)²` give (14) with `t=Cx²` provided `X+t<p`. This is the arithmetic condition of [MINWIND §6](../z115/MINWIND.md), not a claim that its directed loop is based. The direct payment by these particular legs would require `k|x+y`, equivalently `k|n` for the displayed normalized legs.
+
+Split f **in any way** as `f=J L`. If
+
+    J | X,        L | N,                                            (15)
+
+then the new slot n pays I with `T=kt`. If `J=1` it also pays II. The test allows a genuine mixed split: the second conclusion need not hold for general J, even allowing **every** Type II completion at n. These (14)–(15) cover **all** (12) with square Δ and `n<p`.
+
+In fact `t|n²`, `(k,t)=1` by (14) and `(k,X)=1`, and
+
+    pn+kt = X N,        N = 4(n+t)−f.                               (16)
+
+Thus (12) is exactly the product test (15) here. If `f|N` then `f|n+t`, `t|n²`. Write `t/n=u/v` in lowest terms, so `uv|n` and `f|u+v`, giving II. Conversely if Δ is square, the two positive roots of `z²−fz+4T` are an odd k and a multiple `4t` of four. Then `k≡3 mod 4`, `T=kt`, `t|n²` gives `t|(n−t)²`, and (16) gives (15). In particular this is a converse for a class of **solutions**, not merely for a prescribed placement of q in b.
+
+**Moving the marker.** Here `k_i` is the least nonnegative residue of `−p` modulo `4q_i`, required to be positive and below `q_i`. For any `q_i|b` in this construction with
+
+    p=4B_i q_i−k_i,     0<k_i<q_i,     k_i n>T,
+
+we have an actual §7 hit with
+
+    D_i=(k_i n−T)/q_i,     U_i=(k_i−k)(4t−k_i)/(4q_i).              (17)
+
+Indeed `q_i|pa+c` gives `j_i=(k_i a−c)/q_i` integral, positive by the inequality. Then `D_i=dcj_i` lies in `(0,p)` and `D_i−B_i k_i` gives (17). This includes noncoprime carries without any dropped integrality condition. In particular any prime `q_i∤Hf` dividing either `X` or N is available by (16) if the inequalities hold.
+
+For **prime** markers there are just two rules: on `q_i|X`, the carry is `v(k_i−4t)` with `v=(k−k_i)/(4q_i)≥0`; on `q_i|N` it is `v(k_i−k)/4` with `v=(4t−k_i)/q_i≥1`. This uses `q_i>k_i` and the two congruences, and the two rules can overlap. It explains a difficulty with asking for *both unit signs on this triple*: `+1` is impossible in the first rule by reduction mod 4, so it requires `k_i=k+4`, `q_+=4t−k−4`. Thus `4t>k`; now `−1` cannot use the first rule either, since that would require `k_i=4t−1`, `k=k_i+4q_i`. Hence `q_−=4t−k+4`. The two prime markers would have gap eight. This says nothing about two unit signs on different triples or outside the square-Δ case.
+
+Instead, on the second rule with `v=1`, **each prime `q_i≡1 mod 4` near the center `4t−k` does the arithmetic of a carry** if it divides N, avoids `Hf` and meets the displayed inequalities with `k_i=4t−q_i`. Its signed displacement divided by four (center minus prime) is the carry. The next result gets both signs from actual nearby primes and lets the center change after their selection. Crucially, a hit from an already successful window is not counted.
+
+## 9. Many signed moves to one target, even after deleting every successful source
+
+**Theorem F.** For each `s≥1` and fixed `W₀` divisible by 840 there is a constant A with the following property. One can take arbitrarily large prime markers `q_1,…,q_{2s}` in a single interval of length `4A`, and find infinitely many primes `p≡1 mod W₀` as follows:
+
+* There is a common (14) with `k∤n`, and distinct `k_i=k+4h_i` with `s` negative and `s` positive `h_i`, `0<|h_i|≤A`. Each `q_i=4t−k_i>k_i` is a negative prime at p, `q_i|X_i=(p+k_i)/4`.
+* **No** `X_i` occurs in **any** ES triple at p. Nevertheless all `2s` markers simultaneously divide b in **one and the same** §8 Type I triple at n. The hits (17) have `U_i=h_i`. So this is one common payment changing the marker, not separate solutions promised one at a time.
+* At n there is exactly **one** Type I completion. With k, t, the markers and all the source levels fixed, one may choose either **no** Type II completion at n or **exactly one**, in each case on infinitely many such primes. The first uses a mixed split in (15); the second uses `J=1`.
+
+The bound `A` is fixed before t and p, not absolute: §11 gives `H₀/2≤|U_i|≤A`, with `H₀/2` itself at least the primorial through P. Hereafter s is fixed, parameters of the markers are fixed before p tends to infinity, and the proof is ineffective. The construction is about many genuine moves under one arithmetic test. It gives **no** implication from two failed windows by themselves to a solution.
+
+## 10. Keeping one prescribed prime variable and controlling divisors in its shifts
+
+Here is the sieve input for F. It is included to separate two different uses of prime distribution: §5 selects a cluster of **markers**, not the prime p. The argument here gets p itself rather than an unspecified prime in a tuple. We use the standard fixed-dimensional combinatorial sieve (upper bound and fundamental lemma with sufficiently large fixed sieve parameter, e.g. Friedlander–Iwaniec, *Opera de Cribro*) and Bombieri–Vinogradov. The constants in the proportion bound below must not depend on the CRT pins.
+
+**Lemma.** Fix m distinct positive odd offsets `d_j` and positive integers `C_j`. On an AP `p≡a mod W`, put
+
+    V_j=(p+d_j)/(4 C_j),     1≤j≤m.
+
+Assume `W` is divisible by all `4C_j`, every prime dividing W divides `W/(4C_j)` for each j, and `p,V_j` are all integral units at those primes. Include in W every prime through `2m+5`, every prime of the `d_j` and of their pairwise differences. For any one j let `Q>1` be odd, `Q|W/(4C_j)`. On the sequence
+
+    Y<p≤2Y,    p prime in the AP,    all V_j free of prime factors ≤Y^δ,
+
+where δ is sufficiently small depending only on m, the following hold:
+
+1. Its size is `≫_m (W/φ(W))^{m+1} Y/(W log^{m+1} Y)` for all sufficiently large Y.
+2. For any unit `b mod Q`, the upper limiting proportion admitting a ratio of divisors of `V_j` equal to b modulo Q, **other than the rational numbers `1,V_j,1/V_j`**, is
+
+       ≪_m 2^{ω(Q)}/φ(Q).                                          (18)
+
+W and all the data are fixed before Y tends to infinity. In particular (18) may be summed over any fixed lists of residues and slots. This is not a bound for classes growing with Y.
+
+**Lower bound.** Outside W the divisibility of some `V_j` removes m distinct reduced classes of p at each prime ℓ. For squarefree `d≤Y^{1/4}`, `(d,W)=1`, there are `m^{ω(d)}` classes mod `Wd`, each with prime main term `(Li(2Y)−Li(Y))/φ(Wd)`. The sum of the absolute remainders with this multiplicity is `O_{m,W,Λ}(Y/log^Λ Y)` for every fixed Λ: apply Cauchy–Schwarz with one factor using Bombieri–Vinogradov and the other using the trivial `O(Y/d)` bound on a class error and `∑_{d≤Y} μ²(d)m^{2ω(d)}/d≪_m log^{m²}Y`. Fixed W leaves these moduli inside the level. The local densities `m/(ℓ−1)` off W have dimension m with uniform product bounds by Mertens (dropping primes of W only reduces the inverse product over an interval). So the lower sieve at `Y^δ` gives at least a constant times the main term times
+
+    ∏_{ℓ≤Y^δ, ℓ∤W} (1−m/(ℓ−1))  ≍_m  (W/φ(W))^m / log^m Y.
+
+Here all primes of W are eventually under the cutoff, and off W the comparison with `(1−1/ℓ)^m` has summable relative errors. This proves part 1.
+
+**Upper bound with a frozen cofactor.** Write `V_j=P w` with P one prime occurrence; `w≪ Y^{1−δ}` with a fixed factor allowed. For fixed w prime to W, rough as in the lemma, P runs in one class modulo `W/(4C_j)` on an interval of progression length `Y/(W w)` by substitution into p. Sieve P, p and the `m−1` other `V_i` as functions of the progression variable. At primes outside `W w` these have `m+1` distinct roots: in the p-coordinate they are `−d_j,0,−d_i`. Dropping all other primes, a dimension `m+1` upper sieve bounds the count by
+
+    ≪_m (W/φ(W))^{m+1} Y/(W w log^{m+1}Y).                         (19)
+
+Indeed the interval length is at least `Y^{δ/2}` eventually. Take level `Y^{δ/4}` and sieve to `Y^η` with sufficiently small `0<η<δ/4` depending only on m, using `O((m+1)^{ω(d)})` total rounding error at squarefree d. The dropped primes of w are above `Y^δ`. Both prime variables exceed the sieve limit.
+
+**Charging the ratio.** A ratio gives exponent `−1,0,1` to each prime occurrence, dividing multiplicities as necessary. If they are not all identical, remove one P as above with exponent e. Group the remaining occurrences into three products `Z_{−1},Z_0,Z_1` by exponent, so `w=Z_{−1} Z_0 Z_1`. Some `Z_i>1` with `i≠e`. Modulo Q, `V_j` is fixed and
+
+    ratio ≡ V_j^e ∏_{i=−1}^1 Z_i^{i−e}.
+
+On fixing the other two groups, the designated nonempty group lies in at most `2^{ω(Q)}` unit classes by the exponent `±1` or `±2` and Q odd. Each class contributes `O_m(1/φ(Q))` to the sum of reciprocals of its eligible products: sum dyadic intervals from `Y^δ/2` up to `O(Y)` and use the one-dimensional upper sieve there off Q. Explicitly in a block of size Z this counts `≪_m Z/(φ(Q) log Y)` by the same level and sieve limit as (19), since `Z/Q≥Y^{δ/2}` eventually. The other groups each have total harmonic mass `O_m(1)` including 1 by the same estimate with modulus one. Sum (19) over all these groupings, ignoring overcount. The lower bound gives (18). ∎
+
+## 11. Construction for Theorem F
+
+**Choose the levels before the primes.** Use m=`2s+1` in §10. Here P is a fixed cutoff, not §10's variable prime occurrence, and M is the number of affine forms, unrelated to §4's multipliers. Choose M large enough for §5 to give at least `2s` prime values at once, taking M exactly of the size in its block lemma. Let P be a fixed integer exceeding `10M+10`, and take
+
+    H₀=8W₀ ∏_{ℓ≤P prime} ℓ,    k_i=K₀+4iH₀        (1≤i≤M).
+
+Allow all intermediate cuts `c=i+1/2` for `1≤i<M`, with `K_c=K₀+4cH₀`. Ultimately `k=K_c`, `h_i=(i−c)H₀`; take `A=M H₀`.
+
+Choose arbitrarily large `K₀≡3 mod 16`, `K₀≡1` modulo the odd part of `H₀`. The `k_i,K_c` are pairwise coprime since all primes of their differences divide `H₀`. We further require for every i that the following numbers all be units modulo `k_i`:
+
+    2−k_j,  1+k_j      (all j);       2+K_c, 3+K_c     (all c).    (20)
+
+Modulo `k_i` these are fixed nonzero integers obtained by replacing K₀ by `−4iH₀`. At each prime of these integers outside `H₀`, forbid a zero of **any** `k_i,K_c` (fewer than `2M` forbidden classes). No prime of `H₀` divides a modulus `k_i`. Finally at distinct fresh large primes `r_c` impose `r_c²∥K_c`. These choices use just CRT. Take K₀ so large that all `k_i>17` and the sum of (18) over the `2s` eventual sources, for up to 9 classes per source modulo `k_i`, is below `1/4` for **any** selection. This is possible uniformly by the divisor bound and `φ(u)=u^{1−o(1)}`.
+
+**Choose t and the markers.** Take distinct fresh primes `J_c` larger than twice every level. Impose on t:
+
+    t≡1 mod 4,    4t≡−1 modulo the odd part of H₀,
+    4t≡2 mod k_i (all i),      4t≡−K_c+J_c mod J_c² (all c).
+
+At each prime of any `K_c` choose `4t` nonzero and different from all `k_i`; there are enough classes. Thus t is a unit at the pinned primes, all `4t−k_i` are units there by construction and (20), and `J_c∥K_c+4t`. Also require that **all prime factors of t exceed a fixed bound R**, taken arbitrarily large after the levels and `J_c` (but before t). At every additional prime through R avoid zero and the M roots; take `R>P`. In this progression the `4t−k_i` are primitive, admissible, distinct nonproportional affine forms: away from the progression modulus each has unit slope and there are fewer forms than classes. Apply §5 and choose t arbitrarily large with `2s` of these values prime. Retain those indices, let `q_i=4t−k_i`, and cut just after the s-th retained index in increasing order. Now put
+
+    k=K_c,     r=r_c,     f=k+4t,     L=2k/r.
+
+L here is local, **not** the complementary factor from (15). All `q_i>k_i`, are prime to `k t f`, distinct, and `q_i≡2 mod k_i`. For example `f−q_i=k+k_i` is fixed, positive and smaller than `q_i`.
+
+**Prime progression and the switch.** Choose `J=1` or `J=J_c`. We specify p in a fixed AP as follows, writing `V_i=X_i/q_i` at the retained sources, `G=n/(t L)` at the target. We want `p,V_i,G` all units at every prime in the AP modulus.
+
+* Take `p≡1 mod H₀`. At odd primes there, `k,k_i≡1`, `4t≡−1`, hence `f≡0`, `p+k_i≡2` and `p+f≡1`. At two, `k,k_i≡3 mod 16`, `f≡7 mod 16` give `X_i` odd and `2∥n`.
+* Take `p≡1 mod k_i` for all retained i. By (20), all `X_j` and n are units at their primes, since `4t≡2 mod k_i`. In particular `V_i≡1/8 mod k_i`.
+* At the primes of k require `n` to have exactly the valuations of `k/r`; this is compatible with `p≡−4t mod k/r` and forces `k∤n`. At these primes `p+k_i≡−q_i` and p is a unit. At the primes of t require n to have exactly the valuations of t. Here `p≡−k` and `p+k_i≡4h_i` are units since all primes of the nonzero `h_i` divide `H₀`.
+* At `f/J` take `p≡−4t`, at J take `p≡−k`. These are coprime moduli. Where the first prescription overlaps the odd part of `H₀` it agrees to the common precision. At primes of `f/J`, `p+k_i≡−q_i`; at J it is `4h_i`. Here n is a unit, respectively `−t` and t modulo these factors. This pins (15), and for `J>1` the whole f does **not** divide N.
+* Take `p≡−4t mod q_i²` at each marker. Then `4X_i≡−q_i`, the other `4X_j≡−q_j` and `4n≡k` there.
+
+Also include any as yet unpinned prime divisors of the differences `f−k_i=k+q_i`. They exceed P, divide none of the denominators `4q_i,4tL`, and permit a choice of p avoiding the at most `m+1` zeros of p and the m forms. This covers all offsets, differences and denominators needed for §10. All stated residues for p are units. By CRT take W with just these prime factors, increasing exponents as needed and choosing any compatible lifts so that `W/(4q_i)` and `W/(4tL)` still contain the full prime support, and are divisible respectively by `k_i` and f. Exact valuations were pinned with one extra digit. Thus the hypotheses of §10 hold with the `2s` forms `V_i` and G. For every sufficiently large prime in this AP, (14) holds, `n>T=kt`, and `k∤n`. By (16) and `q_i∤Hf` (here H is the gcd in §8) all the markers divide b. Formula (17) gives the promised signed moves. Since `q_i=4t−k_i≡1 mod 4` and `k_i≡3 mod 8`, quadratic reciprocity gives
+
+    (q_i/p)=(p/q_i)=(−k_i/q_i)=(q_i/k_i)=(2/k_i)=−1,
+
+where denominators `k_i` denote Jacobi symbols.
+
+**Delete successful sources, then check uniqueness.** At any source a completion would need a ratio of divisors of `pX_i` congruent to `−1 mod k_i`. If the `V_i` contribution is `1,V_i` or `1/V_i`, the whole ratio is a power of 2 with exponent between `−4` and 4 by the AP (p is 1, `q_i` is 2). Impossible since `k_i>17`. All other cases require a nontrivial ratio on `V_i` in one of at most 9 classes from the p and `q_i` exponents. By (18) these remove in total at most `1/4` in upper limiting proportion.
+
+At n use the same test modulo f. Ratios involving anything but `1,G,G⁻¹` on G are charged to at most `3τ(tL)²` classes. Their upper limiting proportion is `≪_m τ(tL)² 2^{ω(f)}/φ(f)`, below `1/4` by choosing t sufficiently large, since `f∼4t`, L fixed. This selection precedes the sieve in p; its bound is uniform in the pins. Thus infinitely many of the primes survive both deletions.
+
+It remains to check **all** the elementary ratios at n. Orient the p exponent to be `α=0` or 1. They have shape
+
+    p^α (a/b)(u/v) G^e,    a,b|t,  u,v|L,   |e|≤1,
+
+where we take `(a,b)=1`. Modulo `f/J` we have `p≡k` and `G≡−1/L`; modulo J we have `p≡−k` and `G≡1/L`. If `a,b` are both proper divisors, each is at most `t/R`. The test modulo `f/J` forces the rational equality
+
+    k^α (a/b)(u/v) (−1/L)^e = −1.                                  (21)
+
+Indeed after clearing denominators the absolute sum is at most `2kL² t/R < f/J`, taking `R>10 J_c k L²` for every possible cut in advance. If one of a,b is t, the other is 1. Replace t by `−k/4` modulo f; then the same argument gives the rational equality with this substitution since all terms are fixed and t arbitrarily large. In that case the signs require `e=0`. For `α=0` cancellation of `k/4` or its inverse by `u/v` is impossible since `r²∥k`, `r∥L`. For `α=1` the numerator t case fails at r as well, and the denominator t case needs `u/v=1/4`, impossible since `2∥L`.
+
+In (21) with proper divisors we must have `a=b=1` by coprimality with `kL`, and `e=±1`. For `α=0` this gives `u/v=L^e`, hence the ratio `n/t` or its inverse. It passes precisely when `J=1`: modulo a nontrivial J it is +1. For `α=1`, `e=−1` would require `u/v=1/(k L)`, too small. The only remaining ratio has `e=1`, `u/v=L/k=2/r`, and passes at both factors. In full it is `pn/(kt)`, exactly (12). Each rational ratio up to inversion gives a unique unordered completion since it specifies the ratio of the two remaining denominators and their reciprocal sum. These are precisely the Type II and Type I counts claimed in F. ∎
+
+**R2 replays (EVIDENCE).** [Review C §2 and appendix](../../data/z126/xreview/REVIEW_WILD4_OPUSC.md) enumerated all triples for primes `p≡1 mod 4` below 4000, checking both directions in E and 173 markers in (17); [review D §§2,4 and replay scripts](../../data/z126/xreview/REVIEW_WILD4_OPUSD.md) enumerated (12) below 4200, including 183 markers. Short replay of C's two single-engine scripts (retaining only the range below 200 in the first, including five markers and `p=29,n=11,k=11,t=1,J=5` with no II):
+
+```sh
+set -eo pipefail; ulimit -v 900000
+report=2d0f537db:data/z126/xreview/REVIEW_WILD4_OPUSC.md
+git show "$report" | sed -nE '/^### `e.py`/,/^`{3}$/p' | sed '1,2d;$d' | timeout 12 uv run --offline --no-project python - 200
+git show "$report" | sed -nE '/^### `f11.py`/,/^`{3}$/p' | sed '1,2d;$d' | timeout 12 uv run --offline --no-project python -
+```
+
+The second checks a toy §11 CRT with `s=1,k=69091,h_i=±3360,J=1,53`. It reduces `H₀`, takes t prime and finds J afterwards, and checks only the elementary source and target ratios, **not** unrestricted misses or uniqueness. D's separate `s=1,k=275,h_i=±36,J=1,19` toy omits the odd small-prime pins, pins the markers only to exponent one and uses prime cofactors instead of the sieve; there the full source and target ratio counts agree. Both toys use probable primes, not certificates.
+
+**Remaining gap (Assessment).** In the square-discriminant branch the arithmetic question before taking a marker is now short: at some square-relaxed direct split (14), can the sum `k+4t` be covered by the two actual factors `X` and `p+4t`? For a given p I cannot even supply (14) universally. Nor is the square branch necessary for the signed-carry method. The construction forces many bounded signed moves to a single common triple, not many independent chances to find it. The sieve transfer chooses p *after* the nearby primes and the split are known; reversing that order is exactly what it does not do.
