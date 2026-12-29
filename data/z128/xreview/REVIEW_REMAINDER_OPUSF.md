@@ -105,7 +105,7 @@ For `h≥1` we have `e≥hu≥u`, and for `i≥1` we have `U>K`. The §5.3 text 
   * Odd `l∤q`, `l^j≤1400` (180 cases): density in `[.667,1.333]`, max ratio 2.0.
 * **`e2e.py` / `e2e2.py`.** Exact end-to-end checks of (6), (7), §5.2 and §5.3.
   * Inputs: three primes `p≡1 (8)` near `10^{14}` and two near `10^{17}`; the first nonresidues q (3…397); `A∈{1,2,8,64,2^{15},q,3q,2q,2q²,30,194,2160,3570,4200,51051,…}`, including 2-powers and q-powers; `Q^{2.51}<p`, `η=.01`.
-  * **Every** C in (6) was tested, by factoring K to check squarefree, split support, U and the state. In total about 690 good C were found among about 1500 interval points (fractions .18–.6). There were **0** failures of the state identity, `t≡3 (4)`, `u<v`, `0≤e<u`, `e=A(C mod U)`, `L_u=K` (both formulas), integrality of `L_v`, `gcd(K,Q)=gcd(t,Q)=1` or `Q|x′`. The maximum of `e/(AQ^{1.51}/2)` was 0.65.
+  * **Every** C in (6) was tested, by factoring K to check squarefree, split support, U and the state. In total 730 good C were found among 1806 interval points (135/275, 527/1422 and 68/109 in the three batches; per-run fractions mostly .2–.7, with three tiny-interval runs at 0). There were **0** failures of the state identity, `t≡3 (4)`, `u<v`, `0≤e<u`, `e=A(C mod U)`, `L_u=K` (both formulas), integrality of `L_v`, `gcd(K,Q)=gcd(t,Q)=1` or `Q|x′`. The maximum of `e/(AQ^{1.51}/2)` was 0.65.
   * §5.3 with R a product of 14 primes (up to about `10^7`), and in the donor runs R the product of the three old labels: every R-coprime K was completed with `i≤7` and `h≤26`. There were 0 failures (state identities, all three slots prime to R, `e<(h+1)u`).
   * (8): checked as an exact `Fraction` identity on 9 compact Type II donors with `ℓ|k` (generic, **not** the §3 construction).
 * **Not checked:**
