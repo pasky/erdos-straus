@@ -8,11 +8,13 @@ Result (§§5–6): The same quotient conclusion at **polylogarithmic scales**: 
 
 Label: PROVED relative to [CUT](CUT.md) §§1–4 `31da71e96` and its §0 inputs, in particular the GRH prime-character estimate for Dirichlet characters (external Lean verification of Dirichlet GRH reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the fixed-AP PNT, Mertens, reciprocity, CRT, Erdős–Turán, the dimension-one lower linear sieve, finite abelian Fourier analysis, elementary Hilbert-space inequalities and [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. Only the diffuse conclusion of §1 uses the internal adaptations of Hughes arXiv:2612.15815v1 in CUT §3 including the proof internals and its cited z131 inputs, unrefereed. The bank supply, earlier arrivals and quotient results do not use Hughes.
 
-Scope: At each selected direct level minimize over both types, all lifts and all credits. On the concentrated side there are two **separate** populations of first transfers; a class in a proper quotient need not join them. No minimum over levels, iterative descent, payment at debt one or ES. Numerically vacuous (already `4·10¹⁰ (log(w^1.2))² < w^.05` in §1); no effective onset or priority claim.
+Result (§7): At the longer earlier scale of §4, the pair products from a single bank **generate the entire group** on almost all bank/arrival pairs, and no small prime-order character has the near obstruction (6). Label: CONDITIONAL additionally on **Dedekind ERH for all number fields** (external Lean verification reported in [z99 LIT_UPDATE](../z99/LIT_UPDATE.md) §1, unrefereed; no formalization or independent verification here), classical Kummer and abelian class field theory, conductor-discriminant and the GRH explicit formula for finite-order Hecke characters. This is not a Dirichlet GRH argument alone.
+
+Scope: At each selected direct level minimize over both types, all lifts and all credits. On the concentrated side there are two **separate** populations of first transfers; generation with repetitions or a class in a proper quotient need not join them. No minimum over levels, iterative descent, payment at debt one or ES. Numerically vacuous (already `4·10¹⁰ (log(w^1.2))² < w^.05` in §1); no effective onset or priority claim.
 
 Review: none.
 
-Triage: NULL (pointwise partial transfer; §§5–6 supersede the scales of §§1–4).
+Triage: NULL (pointwise partial transfer; §§5–6 shorten the scales of §§1–4, §7 works only at the longer scale).
 
 STATUS delta: none.
 
@@ -183,3 +185,65 @@ Apply (8) on each list: the total failure probability is `O(w^−2)`. This prove
 Take the earlier B′ now from a **fresh** application of §2 with `Y=X⁴` and β its entire incidence law μ. We have `Z₀=exp(4·10^−6 l/w)`. Roughness and (2) give the required prime probability bound and even for arbitrary lists the atom bound with `h=10^−6 l/w` since every nonprincipal conductor exceeds Z₀. Again `Ω(B′)≤2·10⁶ w` (here Ω counts prime factors with multiplicity). With `r=⌈10⁷ w⌉`, even `J=⌊exp(10^−18 l/w²)⌋` gives `r log J≤(log n_*)/8` for large p. The full list through order K₂ has size at most `K₂^{1+2·10⁶w}≤J`. Apply §5 with `n_*` in place of n, proving (9) for `A=2` under this new product law.
 
 **Class and size checks.** In both cases P has only prime factors below the roughness threshold for the current B′ (`O(Z³⁰)` or `≤2l²`). The removal `q|B′` costs `O(w)` primes per bank, leaving `n−O(w)` or `n_*−O(w)`. The argument of §4 with these lengths and (8) therefore still gives the stated coverage. The logs of the label products are `O(l·max(n,n_*))=o(L)`, and `4g|m+1` in each case. The large-P bank in case 2 need not have `4g|b_i`; that restriction was not used in (2) of CUT or in the bridge. Both `H′` and B′ are now at most `17X⁴`, b is smaller, and a full-group hit would give another strict decrease by a whole power of `X₀`. This last assertion concerns debts, **not** the size of the new credit `(m+1)/4`. No such hit follows yet: (6) only forces the obstructing character to have order above (9), even in the large-bank case. ∎
+
+## 7. Exact generation at the longer scale
+
+Use the §1 banks and **§4** product law (`V=10⁸ l w`, `Y=exp(V)`, `Z₀=X^100`). We use **Dedekind ERH**, not just the Dirichlet prime bound. With probability `1−o(1)`:
+
+1. The products `qq′` of distinct members of the bank generate `G=(ℤ/B′)^×`.
+2. No nonprincipal character χ of **prime** order `≤X^.01` satisfies (6). The same holds for any nonprincipal χ with product of its nontrivial local orders `≤X^.01`.
+
+This rules out exact subgroup containment for all pair products, not a simultaneous choice of exponents 0 or 1. We do not obtain (1) or (2) here at the §6 scale.
+
+### 7.1. Ambient upper bound and large repeated prime indices
+
+Write `P₀=P′`, `D₀=D′` from §2. B′ lies in one of `D₀` fixed unit classes modulo P₀. By the multiplicity bound and the supply in §2, any set of `≤(D₀Y/P₀) X^−.005` such integers has μ-mass `O(L l X^−.005)=o(1)`. Recall `P₀=Y^{.02+o(1)}`. We may assume B′ squarefree: for `z>Z₀` prime, `z²≤Y/P₀`, count multiples of `z²` in each class at cost `≤3Y/(z²P₀)`; for `z²>Y/P₀` use `2Y/z²` without classes. The summed costs fit the displayed bound.
+
+We can also exclude a prime `r>X^.01` dividing both `z₁−1,z₂−1` for distinct primes `z_j|B′`. First for `r>Y^.05` count without the classes: `∑_{1<z≤2Y,z≡1 (r)}1/z ≪ V/r`, so the sum over r of the two-factor cost is `O(Y^.95 V²)`. For the remaining r take dyads `z_j∈(U_j,2U_j]` starting at `Z₀`, `D=U₁U₂≤2Y`. There are `O(V²)` choices. Ignoring primality costs `O(U_j/r)` choices on each nonempty dyad, since `r<2U_j`. For `D≤Y/P₀` the complementary integer `e=B′/(z₁z₂)` costs `≤3Y/(DP₀)` per class by CRT. Thus summing over r costs `O((Y/P₀)X^−.01)` per dyad and class.
+
+For `D>Y/P₀` fix `e≤2Y/D` coprime to P₀, and impose the resulting product class on `z₁z₂` by Dirichlet characters ξ modulo P₀. The principal part costs `O(D/(φ(P₀)r²))`; for nonprincipal ξ the sum of `ξ(z_j)` over primes in each dyad `≡1 (r)` is `≪√U_j V³` by projecting the class mod r and using Dirichlet GRH (`r∤P₀`, so all twists remain nonprincipal). Dropping distinctness **before** expanding only increases the count. The nonprincipal error after summing and dividing by `φ(P₀)` is `O(√D V⁶)` per r. Even after multiplying this latter bound by `Y^.05`, it is `o(D Y^−.3)`. Summing the main parts over r and using `P₀/φ(P₀)≪ V` gives the same sufficient saving as above up to powers of V. These bounds prove the exclusion after summing classes, dyads and e.
+
+### 7.2. A local Fourier estimate on a prime factor
+
+Fix one bank, and any `h=⌈10l⌉` distinct primes `q₁,…,q_h` in it; `X^.9<q_j<64X`. For `a∈{−1,0,1}^h` put `A_a=∏ q_j^{a_j}`. For any dyad `Z₀≤U≤2Y`, `2≤s≤X^.01`, and character ξ modulo P₀, define
+
+    S_s(a,ξ;U) = ∑_{U<z≤2U, z prime, z≡1 (s)} ξ(z) ∑_{ord θ=s mod z} θ(A_a).
+
+Rational arguments use inversion in the units. We have `|S_s|≤2U` trivially, and
+
+    |S_s(a,ξ;U)| ≪ √U X^.2                                            (11)
+
+unless `a=0` and `ξ∘Norm` is principal on the cyclotomic field `K=ℚ(ζ_s)`. For each s there are at most `φ(s)` exceptional ξ: on rational primes `z≡1 (s)` prime to P₀ such a ξ is trivial, hence it factors through `gcd(s,P₀)` by Dirichlet's theorem and CRT.
+
+**Proof.** Each z in the sum splits completely in K. The `φ(s)` degree-one primes over z identify the s-th roots of unity with those mod z in all possible ways, so the characters in the inner sum are precisely the s-th power symbols, one per prime over z. For `a≠0` the extension `K(A_a^{1/s})/K` is cyclic of degree s: at any q with nonzero exponent the valuation is `±1` since `q∤s`, forcing total ramification. The corresponding Hecke character times `ξ∘Norm` is nonprincipal, since q does not divide P₀. For `a=0` just take `ξ∘Norm`.
+
+Here are the uniformity details. Reduce the exponents mod s to obtain a positive integral radicand with log `O(s l²)`. The relative discriminant divides the binomial polynomial discriminant, of absolute norm with log `O(s³ l²)` by `[K:ℚ]≤s`. Conductor-discriminant bounds the symbol conductor by this relative discriminant in norm; the norm-lift of ξ has finite conductor dividing `P₀𝒪_K` (a principal unit congruent to 1 there has norm 1 mod P₀, with the appropriate infinite signs). Also `log |disc K|≤s log s`. Dedekind ERH implies GRH for these finite-order Hecke characters by abelian factorization. Use the classical GRH prime-ideal explicit formula as in [z126 UNROLL](../z126/UNROLL.md) §11: a nonprincipal character of conductor 𝔣 has log-weighted dyadic prime sum
+
+    ≪ √U (log(|disc K| Norm 𝔣) + [K:ℚ] log(2U))².
+
+Prime powers and primes of residue degree ≥2 cost `O(s√U log²(2U))` by counting underlying rational primes; omitted ramification and imprimitive factors here lie below U at degree one. Partial summation gives (11) since `V=10⁸ l w` and `s≤X^.01`. No Chebotarev assertion with a fixed-field implicit constant is used. ∎
+
+### 7.3. Averaging the near-character test
+
+It suffices to handle squarefree B′. Any nonprincipal χ in assertion 2 is a product of local characters of orders `s_j>1` supported at distinct primes `z_j|B′`, `1≤j≤k`, `k≤2·10⁶ w`. The tuple of orders is either constant equal to a prime `≤X^.01` or has product `≤X^.01`. For fixed k the number of ordered tuples of these kinds is `O(X^.02 2^k)`; for the latter weight each tuple by `X^.02/(∏s_j)²` and sum. There are also `exp(O(w²))=X^o(1)` choices of k and dyads `(U_j,2U_j]` starting at `Z₀`. Put `D=∏U_j≤2Y`. For fixed `ε=±1` and the sample in §7.2 use the nonnegative weight
+
+    F(χ)=∏_{t=1}^h [(1+ε Re χ(q_t))/2].
+
+Expanding gives `∑_a c_a χ(A_a)`, `c_0=2^−h`, `∑|c_a|=1`. For fixed orders, dyads and sample, sum F over all tuples of support primes and local characters, with an optional twist `ξ(∏z_j)`. We may enlarge to allow repeated primes **before** any Fourier expansion of the nonnegative count, interpreting χ as the product even then. The resulting twisted sum factors as
+
+    ∑_a c_a ∏_j S_{s_j}(a,ξ;U_j).
+
+Its nonconstant (`a≠0`) terms cost `≤√D (C X^.2)^k`, also valid for the constant term except for `≤X^.01` characters ξ, using just the exceptional list for `s₁`. For these ξ the constant term costs `≤2^−h 2^k D` each. The first bound is `≤D X^−40` by `U_j≥X^100`; when `D>Y/P₀` it is also `≤D Y^−.45` by `k≤2·10⁶ w`.
+
+For `D≤Y/P₀`, the complementary integer e costs `≤3Y/(DP₀)` per class of B′, as in §7.1. Use the unrestricted sum of the nonnegative weights over supports (ξ principal). For `D>Y/P₀`, fix any `e≤2Y/D` coprime to P₀ and impose the product class by averaging the twisted sums over ξ. Thus the respective costs per class, including e, are at most
+
+    (3Y/P₀) (X^−40 + 2^{k−h}),
+    2Y (Y^−.45 + X^.01 2^{k−h}/φ(P₀)).
+
+Since `2^−h≤X^−6`, even summing over order tuples, k, dyads, signs and classes gives `O((D₀Y/P₀) X^−5)`. This is uniform in the h distinct q's. In particular it holds for their uniform average without replacement. If (6) holds, the averaged weight for that χ and sign is at least `1−2h log(4Y)/n>1/2` by the union bound on the deficits. Hence the number of exceptional B′ fits the budget of §7.1, **uniformly for each bank**. This proves assertion 2 after passing to μ.
+
+### 7.4. Finishing generation
+
+If pair products do not generate, there is a nontrivial character of prime order r killing all of them. Its values on the bank are then all the same sign, since there are at least three primes. This is excluded for `r≤X^.01` by assertion 2. At larger r, off the §7.1 exceptions, at most one cyclic prime component of G has order divisible by r. All order-r characters have the same kernel. For each B′ choose a single representative per such r **before choosing the bank**. There are `O(V)` choices, fewer than `n^.1`. Killing all pair products would give modulus-one average on the bank for the representative too, contrary to §4's arbitrary-list conclusion outside `o(1)` pair probability. This proves assertion 1. ∎
+
+Generation does not bound the number of times a bank prime needs to be used. An unrestricted-order near obstruction (6) is not inherited by a generator of a prime-order character subgroup: raising to a large power can destroy the concentration. Nothing here removes it.
