@@ -4,11 +4,13 @@
 
 Result: The two unpaid parts of a mixed edge are coprime, have opposite signs absent a boundary ★, and give the sharp price test `H < B(p) q₀` below. At soluble hard primes the **globally** cheapest edge can attain equality with no payment on its entire component; even the first J edges can be separate singletons, with no payment on either least restart from **any divisor using any private prime** of the four endpoint inventories.
 
-Label: PROVED (§§1–2, elementary and quadratic reciprocity). Theorem: internal proof subject to cross-review of the repair and sieve bookkeeping, relative to fixed-AP PNT, Bombieri–Vinogradov, the fixed-dimensional fundamental lemma and upper-bound sieve, Mertens, the divisor bound and quadratic ideal factorization and units.
+Label: PROVED (§§1–2, elementary and quadratic reciprocity); Theorem PROVED rel. fixed-AP PNT, Bombieri–Vinogradov, the fixed-dimensional fundamental lemma and upper-bound sieve, Mertens, the divisor bound and quadratic ideal factorization and units. Internal review only; the §5 product-measure argument and sieve constants are at standard-citation level.
 
 Scope: A sufficient step and an obstruction to a selection rule for ordinary ES. The minimum is over [WILD](../z124/WILD.md) edges, **not** all ES trials, charges, negative seeds or windings. The construction varies p only to disprove a method. No proof or disproof of ordinary ES, no eventual ES claim or priority claim.
 
-Review: Opus A `b83f83e56:data/z126/xreview/REVIEW_MIX_OPUS.md` and Opus B `65b33c8c4:data/z126/xreview/REVIEW_MIX_OPUSB.md` on `3e886e40e`, ACCEPT-WITH-FIXES with a HOLD on assertions 3 and 5. The old (18) was false, as at `p=409,j=7` (§8); repair `1f11db4f0` uses the **other** necessary divisibility and a separate count for growing n (A F1 / B G1). B also found a nonuniform bound in §9.4 (G2); the replacement below is B's divisor argument. Rechecks owed on these repairs. B checked §§7–10, §7 at plausibility level without the full sieve error terms; A did not audit that bookkeeping.
+Review: Cross-lab Opus A, B and C; **HOLD on assertions 3 and 5 lifted**. [A](../../data/z126/xreview/REVIEW_MIX_OPUS.md) `b83f83e56` and [B](../../data/z126/xreview/REVIEW_MIX_OPUSB.md) `65b33c8c4` on `3e886e40e` found the false static deduction (18) (A F1 / B G1; see §8); B also found a nonuniform estimate in §9.4 (G2). [A recheck](../../data/z126/xreview/REVIEW_MIX_OPUS_RECHECK.md) `ff0917c8d` ACCEPT on the G1 repair `1f11db4f0`; [B recheck](../../data/z126/xreview/REVIEW_MIX_OPUSB_RECHECK.md) `d312858b4` ACCEPT on `8402ebb45`, including B's G2 divisor argument and the added §7 Bombieri–Vinogradov bookkeeping. [C](../../data/z126/xreview/REVIEW_MIX_OPUSC.md) `93b343a2b` ACCEPT-WITH-FIXES on `8402ebb45`, verifying both repairs; R1–4 addressed here.
+
+Coverage: A checked §§1–2, the minimum and selected later steps; B focused on §§7–10. C checked the §4 price argument, §§6–10 including §7's written error terms, bands and order of choices (superseding the initial plausibility read), not the external sieve theorems themselves. **§5 was sampled:** A and C checked the large-label test; C checked the two shifted cases and mixed XY exclusions, not the static-mix paragraph or the full product-measure union bound beyond the counts. C also did not check §4's cross-index avoidance. The reports specify finite replays of identities and cases, not a numerical realization of the asymptotic construction or a priority audit.
 
 Triage: BARRIER-SCOPED / METHOD-CX
 
@@ -184,7 +186,7 @@ Nor can q be an XY endpoint. Otherwise let d be its partner and f the new square
 
     (fd−p)q=p²+p d+f+1.
 
-Since each of f,d is at most `fd/3`, this gives `fd=p+O_H(1)`. Write `e=fd−p`. If `d=o(p)` along a sequence then `e=4H` eventually and `f=p(k+c−d)`, impossible since `0<f<p`. Otherwise on a subsequence `d≫p`, so e and f can be fixed. Substitution of `d=(p+e)/f` gives a polynomial identity whose quadratic and constant coefficients require `e/(4H)=1+1/f=f+1`, impossible. The static mixes of §1 have all labels below p.
+Since each of f,d is at most `fd/3`, this gives `fd=p+O_H(1)`. Write `e=fd−p`. If `d=o(p)` along a sequence then `e=4H` eventually and `f=p(k+c−d)`, impossible since `0<f<p`. Otherwise on a subsequence `d≫p`, so e and f can be fixed. Substitution of `d=(p+e)/f` gives a polynomial identity whose quadratic and constant coefficients require `e/(4H)=1+1/f=f+1`, forcing `f=1`, impossible since `f≡3 mod 4`. The static mixes of §1 have all labels below p.
 
 For (1) at q we include the details since a large label alone does not exclude a payment (compare [MINIMUM §3](../z122/MINIMUM.md)). At X, a pair with no p is impossible since `X_q+1<q`. Otherwise write `X_q=Dab`, `pa+b=q t`, `(a,b)=1`. Then `b|a+t` by reduction modulo b and `p∤b`. With `j=4Dtb−p` we have `q j=p²+4D b²` and `b²≤ab+bt`, whence `4D b²≤q+j+2p`. Thus `4H+o(1)≤j≤4H+1+o(1)` contradicts `j≡3 mod 4`.
 
@@ -221,7 +223,7 @@ Here are useful uniform upper bounds. If a product D of z-rough divisors is assi
 
 Indeed sieve to `P^min(η,δ/C_n)` at level `P^(δ/2)` with `C_n` sufficiently large. The smaller sieve range costs just a constant by Mertens, and interval errors `O_n(P^(δ/2) log^{O_n(1)}P)` are absorbed. Distinct tails have no common z-rough prime by the resultant pins. Also z-rough integers in `[z,O_M(P)]` have harmonic mass `O_η(1)`, and in any given unit class modulo a fixed j this is `O_η(1/φ(j))` uniformly once P is sufficiently large relative to j,M. On a dyad of size Z use the one-dimensional upper sieve at `z^(1/10)` on the progression, giving `≪ Z/(φ(j) log z)` by Mertens. The harmonic mass with no congruence in `[P^(.5−δ),O_M(√P)]` is `O_η(δ)` for fixed `0<δ<.1` by the same dyads.
 
-For a ratio at (1) using a **partial** tail, group its prime occurrences according to exponents `−1,0,1`. Remove the largest product using the known whole-tail residue. The remaining two groups A,B have `AB≤O_M(P^(2/3))`, and we can name them so that `A>1`. For fixed other choices the equation is `A^u B^v≡d mod j`, `1≤|u|≤2`. The same bound works for a single divisor in the extra static mix test. Apply (15), then sum with harmonic weights over B and the `≤2^ω(j)` possible unit classes of A. The loss is at most
+For a ratio at (1) using a **partial** tail, group its prime occurrences according to exponents `−1,0,1`. Remove the largest product using the known whole-tail residue. The remaining two groups A,B have `AB≤O_M(P^(2/3))`, and we can name them so that `A>1`. For fixed other choices the equation is `A^u B^v≡d mod j`, `1≤|u|≤2`. The same bound works for a single divisor in the extra static mix test. Apply (15), then sum with harmonic weights over B and at most `2^(ω(j)+1)` possible unit classes of A (indeed `2^ω(j)` suffices even for `|u|=2` since j is odd). The loss is at most
 
     O_{J,L,η}(τ(S_j)^2 2^ω(j)/φ(j)) · P V/M                         (16)
 
@@ -246,7 +248,7 @@ with A,B,N **fixed** positive integers, so `l≍p`. Here are two tests needed be
 
       N|B(A+Bp),     B|N(A+N)                                      (18)
 
-  by multiplying by A and substituting `A l=B p+N`. **Correction (Opus A, F1):** `N|B(A+B)` in the original pin does not follow. At `p=409, j=7, n=1, m=104, u=2, l=119`, the first row of §9 has `(A,B,N)=(7,2,15)`. Here `S_l=30, D=225, D′=4` give `4D+p=11l`, but `15∤18`. We neither assume `p≡1 mod N` nor attempt to impose it in the construction.
+  by multiplying by A and substituting `A l=B p+N`. The first half `N|B(A+Bp)` is **not used downstream**. For the growing-n count §9.1 uses `N|B(l+1)` directly, and for bounded n on row one it uses `B|N(A+N)`. **Correction (Opus A, F1):** `N|B(A+B)` in the original pin does not follow. At `p=409, j=7, n=1, m=104, u=2, l=119`, the first row of §9 has `(A,B,N)=(7,2,15)`. Here `S_l=30, D=225, D′=4` give `4D+p=11l`, but `15∤18`. We neither assume `p≡1 mod N` nor attempt to impose it in the construction.
 * At `Y_l`, use `Y_l=dab`, `a≥b`, `a+b=e l`. Then
 
       v=(4db²+1)/l,   4deb=p+v,   4db(Bve−A b)=Bv²−Nv+A.           (19)
@@ -276,11 +278,11 @@ These follow by substitution; on the second row `j|n+u` by (20). Always `n≍P/m
 
 Otherwise `u m` divides the source inventory squared and `4u m≡−1 mod j`, a hit at j: in X use the p slot, in Y divide by `Y_j≡1/4 mod j` to get an opposite ratio. Again, no primality of m is needed. The impossibility of this **same pair** will discard several otherwise unsieved identities.
 
-**Fixed exclusions (including the F1 repair).** On the first row, if `n<z`, then `n|m₀ S_j` with `m₀=s,r` at `j=k,c`, respectively, by (10) and roughness. For every divisor n of this fixed integer require, whenever `1≤u<Lj`, `(u,j)=1`, `up≡−n mod j`,
+**Fixed exclusions (including the F1 repair).** On the first row, if `n<z`, then `n|m₀ S_j` with `m₀=s,r` at `j=k,c`, respectively, by (10) and roughness. For each `n|m₀ S_j` and `1≤u<Lj` with `(u,j)=1`, impose the following list in §5:
 
-    n+j u ∤ n²(j²−1),       u ∤ n²(j+1).                             (22)
+    Exclude p≡−n/u mod j if n+ju|n²(j²−1) or u|n²(j+1).              (22)
 
-The congruence is necessary from `4mn=p+j` and `4um=jl−1`. The first exclusion is for the independent identity in §9.3. The second is new and uses the **second** condition in (18) for §9.1. For each n, each divisor of `n²(j²−1)` gives at most one forbidden u in the first test, and each divisor of `n²(j+1)` gives one in the second. Every u tested forbids at most one unit class of p **modulo j**. In total the cost at j is at most
+The congruence is necessary from `4mn=p+j` and `4um=jl−1`. We keep `u=1` in the list for simplicity, although (21) already rules it out at any actual launch. The first exclusion is for the independent identity in §9.3. The second is new and uses the **second** condition in (18) for §9.1. For each n, each divisor of `n²(j²−1)` gives at most one forbidden u in the first test, and each divisor of `n²(j+1)` gives one in the second. Every u tested forbids at most one unit class of p **modulo j**. In total the cost at j is at most
 
     τ(m₀ S_j) τ(m₀² S_j²) (τ(j²−1)+τ(j+1)) = j^o(1).
 
