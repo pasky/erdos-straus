@@ -6,7 +6,11 @@ Result: At a fixed sufficiently large prime p the profiled two-shift estimate wo
 
 Label: PROVED relative to Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815), *Two-point Chowla and multiplicative functions at shifted primes*, §§4–9 (unrefereed), **as adapted below** from [CORREL](CORREL.md) §§2–4 `48288297a`, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Dirichlet polynomial mean value, Mertens, CRT and the elementary moment and Fourier inputs there. No formal check of the adaptation or effective onset. For review: local Hughes `h.pdf` and `h.txt` in `/home/pasky/projects/math/erdos-straus-claude/.pi/side-agents/campaign-z131/`, PDF SHA-256 `a30be129bd79ce346a8f570bc9ee379bd5770c707cb1b65cec4af2ccf64c5bda`.
 
-Scope: Not polynomial moduli, unmarked two-shift cancellation, a third strict drop or ES. No estimate on an arbitrary subset of a progression beyond charging **all** the exceptional elements to that subset.
+Result (§§4–6): At least `p^.05 exp(−10⁶ w(log w)²)` **distinct** final debts after two locked whole-debt decreases, `w=log₂p`. The second exit has its correcting coefficient among divisors of one `exp(O(w log w))` bank; the first coefficient can be 2 instead of 1.
+
+Label: PROVED relative also to [DENSE](DENSE.md) §§1–3 `265005188`, [COUNT](COUNT.md) §§1–3 `1aff9c7d1`, [FLIP](FLIP.md) §3.1 `5adf09fca`, [COVER](COVER.md) §§1–3 `34d59edc1`, [COSINE](COSINE.md) §4 `51ae2e9cb`, [CHARGE](../z129/CHARGE.md) §3 `a0563abc2` including their applicable inputs (in particular PNT, GRH prime-character bounds, reciprocity, Erdős–Turán, Cauchy–Davenport and Hensel lifting). The adaptations to the new progressions and tiny split primes are here.
+
+Scope: Not polynomial moduli, unmarked two-shift cancellation, a third strict drop or ES. No estimate on an arbitrary subset of a progression beyond charging **all** the exceptional elements to that subset. Unrestricted minimum at each selected level, not over levels.
 
 Review: none.
 
@@ -110,3 +114,86 @@ For unsigned counts, let `m₀` be the model expectation of W using independent 
 For a uniform b in ℬ the averages of W and of the product at distinct s,u are `m₀+O(U^{−20})` and `m₀²+O(U^{−20})`. Here are the changes to CORREL §4: all tested primes exceed `4BU`, hence the individual digits are uniform in the CRT model and different labels use disjoint classes modulo any tested prime. The total comparison error with independent copies is `O(∑_{q>U^50}1/q²)` including the expanded Q-counts; band square hits cost `O(1/f+X^{−1+o(1)})` on removing the square tests for transfer. Use subset inversion through size `<r=⌈w^{3/2}⌉` for the Boolean function on P₀ and all bands together. With H successes among those positions the truncation error is at most `(1+3^r) binom(H,r)` as there, of expectation `≤(1+3^r)(3w)^r/r!=o(U^{−20})`, also with the independent expanded Q-counts. Both the truncation and its majorant have `X^{.38+o(1)}` terms since `r=o(w²)`, with `X^{o(1)}` coefficients and per-term rounding `O(1/|ℬ|)`. This proves the claimed averages.
 
 The unsigned centered second moment of the sum over s, and the signed second moment with any prescribed orientations, are therefore `≪m m₀+m²U^{−20}≪m m₀`, using `W²≤6W`. Off the exceptional count (1), the unsigned sum is at least `3m m₀/4` and the signed sum in absolute value at most `m m₀/4`, which proves §1. ∎
+
+## 4. A fixed bank at the second drop
+
+For the remaining sections on debt transfers take p prime in `{1,121,169,289,361,529} mod 840`, `X=p^.05`, `Y=X L^{−.10}`, `Z₁=exp(w log w)`. At a direct `k≡3 mod 4, 0<k<p`, set `x=(p+k)/4`. Minimize the debt over
+
+    T=1 (I) or p (II),     G|x,   u>0,     k|T+4Gu²,
+    d=(u,x/G),     credit Gd,     debt u/d,
+
+with all variables positive integers, no squarefreeness or credit ceiling. A payment at debt one would suffice for ES.
+
+**Theorem.** At each sufficiently large p, for any integer `D₀≤L^.01`, `D₀≥1`, and residue modulo `D₀`, at least
+
+    X exp(−10⁶ w (log w)²)                                             (4)
+
+distinct integers c in `(Y,2Y)` in that class occur in three Type II lifts attaining the unrestricted minima at their respective levels with (exhibited credit, minimum debt)
+
+    (1,H) → (H,b) → (bs,c),    H>4Z₁ b,    X<b<2X,    D₀|s,    s≤L^.45.
+
+The first two levels and last complementary label are
+
+    k₀=(p+4H²)/t,      k₁=(p+4H² b²/g₀)/m,       m=4H−1,
+    n=4bs−1,          c²≡−4pg mod n,              k₂=(p+4(bs)² c²/g)/n.
+
+Here t is a split prime in the range of DENSE, `g₀∈{1,2}` divides H, and g is a divisor of **one** squarefree `D|b` of log `≤210w log w` with `⌈10w⌉` prime factors. Both `g₀,D` can be fixed before `D₀`. Only `2^{⌈10w⌉}` different g are now charged in counting backwards. The price is the sparseness of the b classes, **not** a loss of one inverse-log power in (4).
+
+### 4.1. Choosing D by a harmonic test
+
+Choose `⌈10w⌉` distinct primes in `(w²⁰,2w²⁰]`, product D, such that
+
+    ∑ 1/f  ≤ L^{−4},                                                  (5)
+
+summed over odd nonsquares `1<f≤√(8X L^.45)` with `(r/f)=1` for every prime `r|D`. Indeed, for `f≤exp(300 w log w)` the GRH log-weighted prime-character bound `O(√y log²(yf))` and partial summation give probability `≤.51` for each independent uniform draw: the Jacobi character is nonprincipal. Thus this part of the sum has expectation `≤O(w log w) .51^{⌈10w⌉}`. Collision probability is `o(1)`. For any distinct draws, on the larger range use reciprocity at fixed f mod 4. At most `2^{−⌈10w⌉}` of residues mod `4D` qualify, so in each dyad the harmonic cost is `O(2^{−⌈10w⌉})` since `log D≤210w log w`. Summing the `O(L)` dyads and applying Markov to the smaller range proves (5).
+
+### 4.2. The auxiliary product that pays for D
+
+We need `J₀=⌈5000 w log w⌉` tiny split primes to obtain enough root orientations for the prescription `D|b`. There is no GRH assertion that `−p` splits on this scale. Instead, of primes `r∈(w³⁰,2w³⁰]` with `(2/r)=−1`, at least half satisfy `(−p g₀/r)=1` for **one** choice of `g₀=1,2`, by taking the larger half. There are enough by fixed-AP PNT. Fix `J₀` such distinct primes, product Q₀. Thus
+
+    log Q₀ ≤ 160000 w (log w)²,       B=D Q₀≤U.
+
+Use the union Ω of `2^{J₀}` progressions given by
+
+    X<b<2X,         D|b,         b²≡−4p g₀ mod Q₀.
+
+Write `F₀(b)=b²+4p g₀`. Since `B=p^{o(1)}`, `|Ω|∼X 2^{J₀}/B`. The cost of this **fixed** Q₀ is included in (4). It is important that `log Q₀=o(w^{5/4})`; a bank of `J₀` split primes at size `L²⁰` would not have this property.
+
+## 5. The launch, relative to Ω
+
+Use the .60 profile of COUNT §1 with `η=10^{−6}, N=10⁶`, equal block widths `h=(1−η)/N` in `(log log r)/w` on `𝓜=[L²⁰, exp(L^{1−η})]`. Let W₀(b) be the maximum in any `(y,2y]` of the number of squarefree divisors P of `F₀(b)` supported there in the sense of the profile: all primes of P in 𝓜, exactly `⌊.60 h w⌋` primes in each block. Let A consist of b in Ω with the first two levels and lifts of §4, `32Z₁ X<m=Q₀ P q≤64Z₁ X` with P profiled and q prime. Then
+
+    ∑_{b∈A} W₀(b) ≥ |Ω| L^{−.094},      |A| ≥ |Ω| L^{−.233}.         (6)
+
+**Supply.** For each P split for `−p g₀` use primes q split for `−p g₀` on the dyad prescribed by m. As in DENSE §2 these are equidistributed on units mod Q₀ and separately at the old-lock moduli below, with relative error `p^{−.025+o(1)}`: all moduli are `p^{o(1)}` and the extra twist is ramified at p. The old-lock primes t remain split for **`−p`**, `t≡3 mod 8`, `L⁸<t≤L¹⁶`, with bounded `∑_{r|t+1, r odd prime}1/(r−1)`. Their reciprocal sum is `≫1` by DENSE §2. Require `m≡−1 mod 4g₀`, one unit orientation mod t for `p+4H²≡0 mod t`, and `m≠−1 mod r` for all `r|(t+1)/4`. These last r are odd. Any r dividing `Q₀P` is automatic and t divides neither `Q₀` nor P. Thus the marginal probability is `≫1/t` and the pair probability for distinct t is `O(1/(tt′))` by retaining just the orientations. The same second moment as in DENSE gives a positive proportion of q, with `(H,(t+1)/4)=1`.
+
+At these m take all roots of `D²z²≡−4p g₀ mod m`. The normalized fractions `z/m` have discrepancy `≤exp(−300 w log w)` for all but an `o(1)` fraction of **all** the split q in that dyad. Indeed at frequencies `1≤j≤exp(500 w log w)`, bound the absolute Fourier coefficient by the product of the Q₀ cosines as in DENSE §2. Only `O(w)=o(J₀)` of those primes divide j. On averaging over q mod Q₀, the other inverse units are independent in the uniform model and the mean of each absolute cosine is `≤1/√2` by the cosine second moment. Hence the mean bound `≪2^{−(J₀−o(J₀))/2}`. Averaged Erdős–Turán and Markov give the assertion. This permits `b=Dz` in `(X,2X)` since `X/(Dm)≥1/(64D Z₁)`. The count per successful q is `≫2^{J₀+ω(P)}/(D Z₁)`.
+
+For the first lift use `G=1,u=H`; then `t x₀=p(t+1)/4+H²`, giving credit 1. For the second use `G=g₀,u=(H/g₀)b`: integrality follows from `4H≡1 mod m` and `m|F₀(b)`. Both levels are `3 mod 4` and in `(0,p)`. At the second, `x₁=H V`, `mV=p+(H/g₀)b²`, so `(V,b)=1`. Throughout §4's three levels the squarefree `G` has `G u²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, debt `≤p^{.05+o(1)}`. Thus the two left sides of CHARGE §3 (2) are `≤p^{.7+o(1)}`, giving unrestricted minimality.
+
+For each b only `O(1)` primes `q=p^{.05+o(1)}` divide `F₀(b)`, and for each q the P lie in a single dyad. Summing over P as in DENSE §3, the Z₁ factors cancel and the lower bound is
+
+    ≫ |Ω| L^{−1} ∑_{P profiled, split} 2^{ω(P)}/P
+       = |Ω| L^{−η−(1−η)(1−.60+.60 log .60)+o(1)}.
+
+Indeed the harmonic mass of split primes with weight 2 in each block remains `hw+o(w)` by GRH, now for the twist by `−p g₀`, of modulus at most `8p`. This proves the first assertion in (6).
+
+**Weight conversion.** The proof of COUNT §§2–3, (1) applies to Ω with this W₀. To specify the adaptation: all primes of 𝓜 exceed every prime dividing B, so the two-or-zero roots at each prime for `F₀` have the stated split masses and are still disjoint from the b-hit. Any list in COUNT's CRT and Bonferroni estimates or the FLIP §3.1 F-only pivot bound has `O(w)` primes at most `exp(L^{1−η})` (constants fixed). In each progression of Ω the normalized rounding errors per residue are `O(B/X)=p^{−.05+o(1)}` against `p^{o(1)}` terms. The root count bound `≤2/r` in the pivot estimate is unchanged; the log-interval argument there only uses the sizes of these primes. Thus the same profile counts and moment bounds hold uniformly, hence after averaging the classes, **before** the small-set inequality. In particular with `I=∑ h(1−t_i+t_i log t_i)` for `t_i=ω_i(F₀)/(hw)`, the normalized profile mass is `≤L^{−I+o(1)}`; outside negligible W₀-mass, `W₀≤L^{.00002+.579 I+o(1)}` by COUNT (5)–(6). The smaller of the profile mass and `L^{−.233}` gives weighted cost `≪L^{−.0980}` for any subset of Ω of relative size `≤L^{−.233}`, since `.421·.233=.098093`. This proves (6).
+
+## 6. The actual exit and distinct debts
+
+For each residue class v mod B in Ω use the multipliers `s≤L^.45` divisible by `D₀` with `(4vs−1,Q₀)=1`. There are `≫L^.44`: dropping hits at Q₀ costs relative `O(J₀/w³⁰+J₀ L^{−.44})=o(1)`. Apply §1 in this class, with F requiring exactly `⌊.9 w⌋−K` prime divisors from `P₀∩𝓜` (no restriction on the other primes). The reciprocal mass is `(1−η+o(1))w`, and the independent probability is `≥L^{−.006}` by the elementary symmetric function and Stirling calculation of CORREL §5, using `1−.9+.9 log .9<.0052`. Hence except for relative `O(L^{−.42})` in Ω there is some such s with negative bit and at least `⌊.9 w⌋` 𝓜-primes of n. The marked bands are contained in 𝓜 for large p. Squares of 𝓜-primes at any s cost `≪ L^{.45−20}+p^{−.05+o(1)}` by CRT in each class.
+
+The sign columns from D span the valuation-parity hyperplane at the distinct prime divisors of n simultaneously for every indicated s except on relative mass `O(L^{.45−4})`. Indeed by [SIGN](../z129/SIGN.md) §3 or [DUAL](DUAL.md) §3 `08b2b42d6`, failure gives a nonsquare divisor f of n with `1<f≤√n` and `(r/f)=1` for every prime r of D: take an extra annihilator and pass to the smaller complementary divisor, using reciprocity `(r/n)=1`. At fixed s our exclusions ensure `(f,B)=1`, and `(f,4s)=1` is necessary. Counting this single class modulo f within each v progression costs `≤2/f` in relative mass, even at the upper endpoint. Now use (5). Thus for a surviving b and favorable s we may choose a squarefree `g|D` with `−4pg` a unit square at every prime of n, hence modulo n. The sole remaining parity is correct since `(−p/n)=−χ(n)=1`.
+
+COVER §§1–2 applies with `ρ=.9, γ=.60` to these g, including the inverse multiplier `D₀^{−1}`. More explicitly, on each progression for b take any list of `⌊.9w⌋` exact 𝓜-primes of n. The CRT classes used for the shifts in COVER (2) are modulo their product squared, a unit at B. Thus the independent uniform nonzero grid law for the shifts holds in the complete model at cost at most the reciprocal of the product; total rounding is `p^{−.05+o(1)}` as above. Summing the failure bound `O(L^{−30})` of COVER §1 over the lists (reciprocal sum `≤L^{1+o(1)}`), the `2^{⌈10w⌉}` choices of g and the s gives negligible relative mass. No dependence of g on the actual signs is excluded here. Since `(D₀,n)=1` and
+
+    D₀ n L^{−.60} ≤ 8X L^{−.14}<Y,
+
+the desired c exists by COVER §3. Take `G=g, u=(bs/g)c`, giving `x₂=bs V′`, `nV′=p+(bs/g)c²`, `(V′,c)=1`; the lock is checked in §5. By (6), at least `|Ω| L^{−.24}` distinct b still work.
+
+Choose one pair `(s,c)` for each such b. For a fixed c and g, n divides `c²+4pg`; each n leaves at most `L^.45` choices of s, then b is fixed. COSINE §4 (7) gives
+
+    ∑_{c≤2X} τ(c²+4pg)² ≪ X L^{C_*}
+
+for some absolute constant, uniformly here. Only squarefreeness, `g=p^{o(1)}` and the root bounds there are used, not the lower cutoff on primes of g. Thus any set E of c supports at most `L^{O(1)} (|E| X)^{1/2}` of the chosen b by Cauchy, summing over `2^{⌈10w⌉}` coefficients. Since `|Ω|≥ X exp(−170000 w(log w)²)`, the bound (4) follows. ∎
