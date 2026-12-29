@@ -55,9 +55,12 @@ For any competitor at `z≤W` we have `p y²≡−4G (k)` by (1). Multiplying by
 
     I: k | y² v − 4G a z²,          II: k | v+a z².
 
-In I equality gives `d y²=4F a² z²`, so `4|d`. In the preceding notation necessarily `F=g e²`, `e a z=t y` and `e a |x/g` since `Fa|x`. Thus `e a | (t y,4Gt²)` and `z≥W₁`. Otherwise in I, and always in II, either `v≥k/(2y²)` or `a≥k/(4G W²)` (in I a nonzero difference has magnitude ≥k).
+In I equality gives `d y²=4F a² z²`, so `4|d`. In the preceding notation necessarily `F=g e²`, `e a z=t y` and `e a |x/g` since `Fa|x`. Thus `e a | (t y,4Gt²)` and `z≥W₁`.
 
-For large v, `Fa²≤4 C² y⁴`. I is excluded by (2) since `1+4Fa² z²<k`. In II, `k|Fa² z² y²−G` forces equality by (2), hence `y²|G` and `W₂=1`. For large a, `Fv²≤16 C² G² W⁴`. Multiplying the congruences by `Fv` and using `x y²≡−G (k)` gives
+* In I a nonzero difference has magnitude ≥k, so either `v≥k/y²` or `a≥k/(4G W²)`. In the former case `Fa=x/v≤C y²`, so `1+4Fa² z²≤1+4C² y⁴ W²<k` by (2), impossible.
+* In II, `v+a z²≥k` gives either `v≥k/2` or `a≥k/(2W²)`. In the former case `Fa≤2C`, so `Fa² z² y²≤4C² W² y²<k` by (2). Since also `G<k`, the congruence `k|Fa² z² y²−G` forces equality, hence `y²|G` and `W₂=1`.
+
+In both remaining cases `a≥k/(4G W²)`, so `Fv²≤16 C² G² W⁴`. Multiplying the congruences by `Fv` and using `x y²≡−G (k)` gives
 
     I: k | Fv² y⁴ + 4G² z²,          II: k | Fv² y² − G z².
 
