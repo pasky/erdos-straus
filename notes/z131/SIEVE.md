@@ -32,7 +32,7 @@ Let p be prime in a Mordell class, `X=p^.05`, `L=log X`, `w=log L`, `J=⌊w/log 
 
 All parameters are positive integers and no bound is imposed on the competing credit or lift. At Type II call `n=(p+4Gu²)/k` the complementary label. By SIGN §1, `4C|n+1`.
 
-**Theorem.** Fix `A,R≥1` and `ε>0`. For some fixed `δ>A+R+10`, let `Y=L^δ`, `Z₀=8BXY`. For sufficiently large p, outside `O(X L^−A)` integers `X<b≤2X`, there are `≥Y/L^{1+o(1)}` distinct multipliers `s=B a`, `Y<a<5Y`, with these simultaneous properties:
+**Theorem.** Fix `A,R≥1` and `ε>0`. For some fixed `δ>A+R+ε+10`, let `Y=L^δ`, `Z₀=8BXY`. For sufficiently large p, outside `O(X L^−A)` integers `X<b≤2X`, there are `≥Y/L^{1+o(1)}` distinct multipliers `s=B a`, `Y<a<5Y`, with these simultaneous properties:
 
 * `H=bs`, `n=4H−1∈(Z₀,2Z₀]`, `n=q r` with primes `Z₀^.23<q≤Z₀^.27`, r prime, and `−p` square at **both**. The mark a is a product of one prime from each of a fixed number of disjoint bands. Every mark prime exceeds `L^{4(A+R+10)}`.
 * There are Type II lifts attaining the unrestricted minima with (credit, debt)
@@ -112,7 +112,7 @@ Take `z=Z₀`, `h=4B b`. The choice of constants is non-circular: choose below t
 
     δ=(3/2) C₀ ∑_{i=1}^K 16^{i−1},    Y=L^δ.
 
-Thus `l₀∼L` and `exp((3/2)∑w_i)∼Y`. For all h here the range `z<ah−1≤2z` forces `Y<a<5Y` (allowing `b=2X`). As in Hughes Corollary 37, for every product a′ of one prime from each of the first `K−1` bands, the permitted last primes lie in the interval `((z+1)/(a′h),(2z+1)/(a′h)]` of endpoint ratio `≥3/2` wholly in `(exp(1.4w_K),exp(2w_K)]`: the earlier log floors sum to at most `w_K/15`. All band primes exceed `L^{4(A+R+10)}` and `L^{3T}` by enlarging `C₀`.
+Thus `l₀∼L` and `exp((3/2)∑w_i)∼Y`. For all h here the range `z<ah−1≤2z` forces `Y<a<5Y` (allowing `b=2X`). As in Hughes Corollary 37, for every product a′ of one prime from each of the first `K−1` bands, the permitted last primes lie in the interval `((z+1)/(a′h),(2z+1)/(a′h)]` of endpoint ratio `≥3/2` wholly in `(exp(1.4w_K),exp(2w_K)]`: the earlier log floors sum to at most `w_K/15`. Ensure `δ>A+R+ε+10` and band primes exceeding `L^{4(A+R+10)}` and `L^{3T}` by enlarging `C₀`.
 
 Use primes t in `(L^T,L^{2T}]`, `t≡3 mod 8`, split for `−p`, with `(t+1)/4` free of primes `≤L^3`. Their reciprocal mass is `≫1/w` for a large fixed T. Indeed on every full dyad at V in this range, sieve the primes t of that class and sign against `−1 mod v` at odd primes `v≤L³`. The projected GRH error in log weights at each squarefree modulus d is `O(√V L²)` (twist at p independent of the mod-8 condition and d). The relative density is `1/φ(d)` with dimension one by Mertens. Use the lower linear sieve at level `L^{30}`; the summed error is negligible for e.g. `T=100`, giving `≫V/(w log V)` primes per dyad. Sum the reciprocal lower bounds. For each b remove t sharing a factor with b or with `(t+1)/4` sharing one with b, i.e. require `(b,t(t+1)/4)=1`. This loses `O(L^{1−T}+L^{-2}w)`: b has `O(L)` prime factors and those dividing `(t+1)/4` must exceed `L³`, so count integers on each dyad in their progressions. Thus the same lower reciprocal bound holds uniformly.
 
