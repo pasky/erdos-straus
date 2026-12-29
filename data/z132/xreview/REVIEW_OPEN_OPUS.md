@@ -96,7 +96,7 @@ All correct. "For large" is legitimate because the sequence argument has both a,
    * Generate **all** divisors of `Q·D` at **every** cut, plus reversal, with no sign filter. The only exceptions are the sign exclusions the proof itself uses: smooth constants, and `κZW`.
    * Close under ceiling 6 from all eight starts.
 
-   Result, for seeds 1, 2, 3: closure of **36 labels, lengths 4/5/6 = 8/8/20, none ≤3**. All 36 are specializations of words in item 2's list; the four C=24 words are not reached.
+   Result, for seeds 1, 2, 3: closure of **36 labels, lengths 4/5/6 = 8/8/20, none ≤3**. I checked exactly that all 36 lie in the set of the 40 specialized labels of the item-2 list. The four C=24 words are not reached.
 
    With the sign exclusions removed, the closure contains constants 2 and 3 (lengths **2, 3**) and `κZW` for κ=1,2,3,4 (lengths 6,4,4,6). So the trap rests on χ=+1 for small primes and for ZW, exactly as §3 says, but this deserves emphasis (F5).
 4. **Real small instances (evidence only, not a falsifier).** I tested every p in the family (with p+k, kp+1 inactive) reached within a 70 s scan, W≤400. All three tested exit at ceiling 6:
