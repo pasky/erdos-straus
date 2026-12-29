@@ -108,7 +108,9 @@ def check():
     require(c_lower(z, Q(1, 2)) > Q('.000007'))
     require(D(Q('.58'), 1) < Q('.10406'))
     require(c_lower(Q('.58'), Q(1, 2)) > -Q('.01118'))
-    # The convex minimum in §6 lies between .618 and .619.
+    # D(u)+D(1+u) is minimized at u(1+u)=1, between .618 and .619.
+    # D decreases below 1 and increases above 1: take opposite endpoints
+    # to lower-bound its two summands throughout this bracket.
     require(D(Q('.619')) + D(Q('1.618')) > Q('.24'))
     require(D(Q('.60')) > Q('.09'))
     require(D(Q('1.60')) > Q('.15'))
