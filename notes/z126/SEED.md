@@ -1,0 +1,160 @@
+# SEED — scarcity of the second inverse orbit, before choosing a trace
+
+## §0
+
+Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. The absence of doubles persists at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each, none of whose two integral coordinates **anywhere in those orbits** belongs to any ES solution.
+
+Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem), quadratic reciprocity, the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values, fixed-AP PNT. Only §6's growing threshold additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. Landau–Page, log-free zero density and the smoothed explicit formula. The counting is on paper; no computation or priority claim.
+
+Scope: Ordinary primes. Inverse means **exact** `c=1` linked roots; not arbitrary capped packets. A simultaneous obstruction to requiring a second orbit on *some* adaptively chosen inverse trace, even with no search, size or landing restriction. The single-orbit assertion concerns the supplied orbits, **not all** single orbits; the examples can and will have ES solutions elsewhere. No proof or disproof of ES or eventual ES.
+
+Review: none
+
+Triage: BARRIER-SCOPED / METHOD-CX
+
+STATUS delta: none
+
+|Screen|Application|
+|---|---|
+|F1 odd squares|The kernel K of any inverse packet has `(K/p)=−1`; this is the essential sign at the actual prime. No assertion about mixed or scaled triples on squares.|
+|F2 numerator eight|The planted levels use `4kq=ph+r²`, not an extra factor of two. No passage to `8/241` or `8/131`; 131 is outside the prime class.|
+|F3 composite zeros|The determinant divisibility in §2 uses a field and the denominator test in §5 uses the prime p. No Type II conclusion at 4545.|
+|F4 restricted zeros|Both types are allowed in §5, not ★, `II₁` or a fixed gcd. In particular full II is available at 3361 although `II₁` fails. No assumptions on any minimum winding (global odd, symmetric or at a specified center).|
+
+**Screening.** One-prime identities are §§2,5. The prime counts in §§3–4,6 **disprove a uniform strategy**; they are not used to supply a packet at a prescribed prime. No leading-term prediction for a number of ES solutions, pooling, parity-to-class inference, finite cover, local-global principle, signed reflection or near-square exemption enters. Section 5 excludes actual integral completions at the given denominators with the *full* factors available. Changing the trace and both coordinates can still ask for a new tied divisor (B2). The count concerns different reduced orbits, not the two orientations or infinitely many representatives of one. In particular [SYNTHETIC](../z120/SYNTHETIC.md) §§10–14 does not supply these packets: its root need not divide both integral coordinates and the p-divisibilities need not be those here.
+
+## 1. Uniform statement
+
+Write `A=4K`. At a prime `p≡1 (4)` use the inverse packets of OFFAXIS (1): positive integers
+
+    K squarefree,   s=nh,    Axy=ph+r²,    x+y=sr,   (h,r)=1.                 (1)
+
+The coordinates (Egyptian denominators) are `Knrx, Knry, pKxy/r²`; (1) gives their reciprocal sum `4/p`. The trace parameter is `N=Ks²`. Its two involutions exchange x,y or replace `r` by `Asx−r` keeping x and resetting y. Reduce at `x≤y`, `2r≤Asx`. By OFFAXIS §§1,3 there is one reduced representative per orbit, `h≡3 (4)`, `(K/p)=−1`, `K≥2`, `(r,pKxy)=1`, and **all** packets at a trace have the same h (so also n). The reduced representative satisfies
+
+    p/4 < Knxr < p,      F=4Knxr−p=(A x²+r²)/h.                              (2)
+
+Call p **double** if *any* N supports two distinct reduced orbits. This includes the possibility that neither pays anywhere. A second passing mark giving a different orbit in OFFAXIS §3 requires a double prime.
+
+**Theorem D.** Take `X` large, `B≥2` and a reduced residue `a mod L`, where `L≤X^.001` is eight times an odd squarefree number. Uniformly, the number of primes `X<p≤2X`, `p≡1 mod 4`, `p≡a mod L`, with a double trace of kernel `K≥B` is
+
+    ≪_ε  X B^(−1+ε) / (φ(L) log X)  +  X^.998.                              (3)
+
+Thus for fixed B, among primes in **any** one fixed such class with `p≡1 (8)` and unit squares at all odd primes `≤B` specified in L (include every one of them), the relative upper density of double primes is `O_ε(B^(−1+ε))`. Indeed by reciprocity every prime factor of `K≤B` would be a residue. Apply fixed-AP PNT and dyadic summation; the constant is independent of the class and L. Such digits exist in each of the six classes mod 840. Take B sufficiently large and fixed to get positive lower relative density of nondoubles in each, before imposing any solubility requirement. Section 6 gives stronger controls.
+
+## 2. A signed Markov tree and a second gap
+
+The determinant product is adapted from [HSUPPLY](../z113/HSUPPLY.md) §3.1, which treats a different price and uses a paid orbit. **Neither** packet need pay here. The determinant descent was also observed independently in the z126 UNROLL lane; the cubic first layer agrees with the TWINS construction. We give all details needed for the count.
+
+**Lemma.** For two distinct reduced packets at the same N there exist positive integers M,C such that
+
+    h² = A M² + C² + A n h M C.                                               (4)
+
+With `H=gcd(h,M,C)` one has `H≡3 (4)`, `h≥H(1+4Kn²H²)`. For fixed `K,n,H`, at most `O(log²(2Y))` triples satisfying (4) have `h≤Y`. Also
+
+    h ≪ p²/(K² n³),            K³ n⁵ H³ ≪ p².                                 (5)
+
+**Proof.** Write `x_i≤y_i`. The two slopes `x_i/r_i,y_i/r_i mod p` are exactly the roots of `A z(s−z)=1`, counted with multiplicity. Choose `ξ_i` one of the two ends in each packet with equal slopes modulo p. If both are the larger ends switch both. Order the two packets so `ξ₁/r₁>ξ₂/r₂` over the rationals. Equality is impossible: the homogeneous form `Q(ξ,r)=Aξ(sr−ξ)−r²` has the same positive value `ph`, so equality of ratios forces identical pairs up to sorting. Set
+
+    M=(ξ₁ r₂−ξ₂ r₁)/p,    C=(A(sr₁−ξ₁)ξ₂−r₁r₂)/p.
+
+Both are integral by the common slope. Expanding `Q(ξ₁,r₁)Q(ξ₂,r₂)` gives `p²` times the right side of (4). Here `M>0` and `C≠0` since A is nonsquare. For `ξ_i=x_i`, `sr₁−ξ₁≥sr₁/2` and `ξ₂≥2r₂/(As)` give `C>0`. In the mixed case `ξ₁=y₁,ξ₂=x₂`, if `C<0` replace `(M,C)` by `(M+sC,−C)`. This preserves (4) and
+
+    p(M+sC)=As x₁x₂−x₁r₂−x₂r₁ ≥ 0
+
+by reduction. Equality forces both `r_i=As x_i/2`, again identical by homogeneity.
+
+To count (4), include a sign `ε=±1` on its last term and scale to
+
+    u²+v²+ε μ u v w = w²,    (u,v,w)=(√A M,C,h)/H,    μ=√A n H.
+
+Here u is a multiple of `√A`, v,w integers, all lower-bounded by 1 when nonzero. We allow `u=0` at termination. For `ε=+1`, `w>μuv` is largest. Replace w by `w−μuv=(u²+v²)/w`, switching the sign. This is less than `max(u,v)` since `μ≥√8>2`. For `ε=−1`, let `t=max(u,v)` and b the other. Then `t>(μ/2)bw`, so t is strictly largest. Replace it by `|μ b w−t|=|b²−w²|/t<max(b,w)` and restore the appropriate sign (keep minus if the new signed root is positive). All are ordinary integral Vieta operations before scaling: subtract multiples `AnMC`, `AnMh` or `nCh` in the h,C or M coordinate respectively, allowing sign. They preserve H, the oddness of C and `h mod 4`; thus v cannot vanish. Descent of the largest coordinate ends at `(0,1,1)` by the gcd, proving `H≡h≡3 (4)`.
+
+Reversing, the first nonzero node is `(μ,1,1)` with minus sign. Subsequently a child must replace one of the two smaller entries by a new largest one. For each choice there is at most one child: use the other signed quadratic root and its absolute value (equivalently fix the sign of the retained term and allow the replaced variable to be signed). A plus node first requires replacing w; the other two entries then have product at least μ, since an entry at least μ is already present before that replacement. Hence `w≥1+μ²` on plus nodes: the old w was positive and the new one is `μuv` plus the old one. This proves the claimed height bound.
+
+For clarity, the tree count needs more than an exponential growth estimate along one path. At the first node give the two smaller entries ordered weights `(1,1)` in a fixed order and the largest weight 2. Replace the chosen weight in the ordered pair by the old largest weight, and give the new largest the sum of the two new smaller weights. Each entry of weight j is at least `(μ/2)^(j−1)`: every new largest is greater than `μ/2` times the product of the other entries. The ordered pairs evolve by `(a,b)→(a+b,b)` or `(a,a+b)`, with unique predecessor by subtraction. At a plus node `w≤Y` bounds both weights by `O(log(2Y))`. This proves the uniform count.
+
+Finally the two F's from (2) must differ. Equality would give equal products `x_i r_i` and equal sums `A x_i²+r_i²`. Thus the unordered pairs `{A x_i²,r_i²}` agree, with no cross-identification since A is nonsquare. But the packets differ. The F's are congruent modulo `4Kn`, so their maximum is at least `4Kn`, while `A x_i²+r_i²≤(A+1)(p/(Kn))²`. This yields (5). ∎
+
+## 3. Large parameters and thin boxes
+
+A necessary condition at a reduced packet is `(r,x)=1`, `r≡α x mod h`, `α²≡−A mod h`; indeed `(Ax,h)=1` since `(r,h)=1` and `h | A x²+r²`. There are at most `2^ω(h)` choices of α. For `X<p≤2X` cover (2) by dyadic boxes of sides of order `T,R` with `TR≍X/(Kn)`. The reduction inequalities `2/(As)≤x/r≤s/2` require only `O(log(2Knh))` such boxes. Distinct primitive pairs in one box have distinct slopes separated by `≥h/(4T²)` by the determinant. Thus per box, per root class there are
+
+    O(1+X/(Knh))                                                             (6)
+
+possible p, even dropping primality and the class modulo L.
+
+Two summations used below, over the indices `K,n,H,h` of §2 (counting triples in (4) also suffices):
+
+* With (5), `p≤2X`, the total cost of the 1 in (6), including boxes and α, is `≪_ε X^(2/3+ε)`. Indeed `K n^(5/3) H≪X^(2/3)`, sum the divisor bound on `KH` then `n^(−5/3)`, and use the tree count and `h≪X²`.
+* `Σ (Knh)^(−t) < ∞` for every fixed `t>1/2`, and for `K≥B` the tail is `≪_{t,δ} B^(1−2t+δ)` for arbitrarily small fixed `δ>0`. To see this sum h in dyads from `K n² H³` using the tree count. The sum per `K,n,H` is at most `O_t((K² n³ H³)^(−t) log²(2KnH))`. This is also why a saving in K is available despite arbitrary n,h.
+
+Consequently for `Knh>X^.01` the second term of (6), including all boxes and α, costs `O(X^.9975)`: extract `(Knh)^(−1/4)`, then sum with e.g. exponent `2/3` after absorbing the root and box counts by the divisor bound. This uses the large-parameter cutoff only for the error in (3).
+
+## 4. Small parameters and the uniform prime cost
+
+Suppose `Knh≤X^.01`. Fix a box and α as in §3. Substitute `r=α x+h j` with a fixed integral representative α. In the `(x,j)` lattice we count prime values of the integral binary quadratic form
+
+    P(x,j)=Q(x,αx+h j)/h,     disc(P)=Δ=A(A s²−4)=16K(Ks²−1).
+
+It is integral by the root condition and `Δ>0` is nonsquare since `Δ(nh)²=16N(N−1)`. The parallelogram of the box has area `O(X/(Knh))` and perimeter `O(X^.505)` (take `0≤α<h`; the original sides are `O(√(X/(Kn))√(As))` or smaller).
+
+We detail the sieve to make the conditioning on *all* the small digits legitimate. Use the ordinary upper-bound combinatorial sieve of dimension at most two at primes `ℓ∤2LΔ`, through `z=X^c` for sufficiently small absolute c, with level `X^.05`. For odd `ℓ∤Δ` write `χ(ℓ)=(Δ/ℓ)`. The fraction of pairs avoiding `P=0 mod ℓ` is
+
+    (1−1/ℓ)(1−χ(ℓ)/ℓ),
+
+by counting the isotropic lines. The fraction representing a fixed unit is `(1−χ(ℓ)/ℓ)/ℓ`: the split form is a product and the nonsplit form a scaled norm. Thus for `ℓ|L`, `ℓ` odd good, the unit density times `φ(ℓ)` restores exactly the omitted sieve factor if `ℓ<z`, and is at most 1 otherwise. For an odd bad prime dividing L it is at most 2 (a quadratic level set at a nonzero value has at most `2ℓ` points); the factor at 8 is bounded. The dimension condition follows from `≥(1−1/ℓ)²` and Mertens with its usual interval error.
+
+More explicitly, sieve all pairs first subject to `P≡a mod L`. For any squarefree sieve divisor `d≤X^.05`, impose also `P≡0 mod d`. CRT gives the product densities above times the area, with error `O(X^.505 Ld+(Ld)²)` by summing the boundary error `O(1+perimeter/(Ld))` over at most `(Ld)²` classes. Even summing with fixed divisor-power weights costs `≪X^.62` per box/root since `L≤X^.001`. The sieve is used only for an upper bound and only for prime values exceeding X. There are `≪X^.02` small tuples `K,n,h,α,box` by the divisor bound.
+
+After restoring the L factors the main-term density costs
+
+    ≪_δ Δ^δ / (φ(L) log X)                                                   (7)
+
+for each `δ>0`. Indeed the bad primes cost at most a fixed power of the divisor count of `2Δ`. Use Mertens for the first Euler factor; the second product differs by a bounded factor from the inverse primitive quadratic `L(σ,χ₀)` at `σ=1+1/log z` up to the omitted bad primes. Here `χ₀` denotes the primitive character inducing the discriminant character. Comparison follows by summing `log ℓ/(ℓ log z)` below z and `ℓ^(−σ)` above by partial summation, and the absolutely convergent higher powers. For conductor f one has `1/L(σ,χ₀)≪_δ f^δ` uniformly: away from 1 by `≥f^(−δ)` use the trivial Euler bound, and closer use Siegel at 1 with exponent `δ/2` and `|L′(σ,χ₀)|≪log²(2f)` from periodic cancellation beyond f. This is ineffective. In particular a dependence on the whole primorial in the numerator of (7) is unnecessary.
+
+Multiply (7) by the area, sum using `Δ≪(Knh)²`, and absorb box and root counts into an arbitrarily small power of `Knh`. The second summation of §3 with t arbitrarily close to one gives (3), including all earlier errors. ∎
+
+## 5. A single orbit at a prescribed prime: excluding every retained denominator
+
+We give a separate pointwise arithmetic test. Fix an odd integer `r>1`, a fixed `h≡3 (4)` coprime to r with `h>8r²`, and choose
+
+    q prime,   q≡2hr−1 (4hr),   n=(q+1)/(hr),
+    p≡1 (4) prime,   ph≡−r² (q),    k=(ph+r²)/(4q).                          (8)
+
+Let `p→∞`, `q=p^o(1)` (fixed q allowed). Then `k=p^(1+o(1))` is integral. Use the **unnormalized** (1) with `K=k`, `x=1,y=q`. To normalize `k=K j²`, multiply `x,y,n` by j, leaving the two actual denominators `knrx,knry`, h, r, trace `k n²h²` and the exchanges unchanged. In (8) `n≡2 (4)`, q and k are coprime to r, and the packet is reduced for large p. Its least root is exactly r. We claim that for all sufficiently large p along any such sequence **no positive integral ES triple uses even one integral coordinate of any representative on this orbit**.
+
+First take either `b=1,q`. Write
+
+    W=knrb,   F=4W−p=(Ck+D)/h,    C=4b²,    D=r².
+
+Here `W,F=k^(1+o(1))` and `(F,pW)=1`. A completion at W requires one of
+
+    F | a₁+a₂,   (a₁,a₂)=1,   a₁a₂|W;      or      F | 4J+1,  J|W².           (9)
+
+Indeed `(FY−pW)(FZ−pW)=(pW)²` for the two remaining denominators. If each factor contains p once, divide by p and take the ratio of a divisor of `W²` to W in lowest terms; otherwise use the factor `p²J` and `p≡4W mod F`. These are respectively the Type II and Type I options.
+
+In the first option order `a₁≥a₂`, so `a₁≥F/2`. Put `c=W/a₁`, `t=(a₁+a₂)/F`. All `c,a₂,t` are `k^o(1)`. Multiplying `W/c+a₂=tF` by `hc` gives a linear equation in k with integral coefficients `k^o(1)` in magnitude, so both coefficients vanish. Hence `a₁/a₂=Ck/D`, a reduced fraction. This requires `4kb²r²|knrb`, or `4br|n`, impossible.
+
+In the second option write `J=t u²v`, `k=u v w`, `t|(nrb)²` by distributing valuations (no coprimality of u,v,w required). Now
+
+    F | 4t u²v+1,      F | 4t D²+C² v w²,      F | C w−4t D u.
+
+Multiply the first congruence by `C² v w²` or `C w` and use `Ck≡−D`. The first two positive expressions force `u²v,v w² ≥ k^(1−o(1))` so `u,w≤k^(1/2+o(1))`. The last congruence is thus an equality, giving `4J=Ck/D`, impossible since `D>1` is coprime to Ck. There is no assumption on large factors of k.
+
+To exclude unreduced representatives, every p-unit coordinate of an ES triple is `<2p²`. Indeed a least denominator `M≤3p/4` is a p-unit. For any other p-unit W use `E=4M−p`: the positive factor `EW−pM` divides `(pM)²` and is a p-unit, so `W≤pM+M²<2p²`. On the first r-change at retained end b the new root is `r′=4knhb−r` and
+
+    kn b r′ / p² = (1+o(1)) n² h³ b²/(4q²) ≥ (1+o(1)) h/(4r²)>2.
+
+The other new end `nh r′−b` is larger than b. Subsequent outward exchanges increase both the root and the sorted smaller end, by the alternating reduction of OFFAXIS §1. All integral coordinates stay p-units by its exactness. The fractional third coordinate has reduced denominator the current root squared, never 1. This proves the claim. ∎
+
+## 6. Controls with and without a growing prefix
+
+**Fixed classes.** In any one fixed progression of §1 with `a≡1 (4)`, fix a finite list of odd `r>1`, choosing h as in (8) for each. Almost all its primes have arbitrarily many of the §5 orbits of each root, in the sense that every fixed required count holds on a relative-density-one subset. The same holds for paid orbits by adding `r=1`, where we use only (8) and the packet identity, not the exclusions. For a fixed r use primes q in the indicated progression outside L, each requiring one unit digit at q. The reciprocal sum diverges by fixed-AP PNT, and any fixed finite sublist gives independent events in the relative prime distribution by CRT and fixed-AP PNT. Partition a long finite list into as many blocks as the required count and make each block's miss probability arbitrarily small; take the limit in p first. For fixed r,h the traces are distinct since `(q+1)²/q` is strictly increasing for `q>1`. Different minimum roots cannot represent the same orbit. Intersect these finitely many density-one conclusions with the nondoubles of §1; **every** trace at those inputs has at most one orbit.
+
+**Growing prefix.** In each hard class and for every such fixed finite root list, there are infinitely many soluble primes p with least nonresidue `≫log p`, no double trace, and `≫log p/log log p` of the §5 orbits for **each** prescribed r. The implied constants may depend on the list. We include the details to distinguish this from a CRT construction allowing p to be arbitrarily far beyond its imposed prefix.
+
+Use the clean scales U of STEER §4 with `X=U^A₀` for a sufficiently large fixed `A₀>1000`. The input there gives `≫X/(φ(L) log X)` primes in `(X,2X]` in **each** reduced class of modulus `L≤U`: expand one class by characters, each coefficient of modulus `1/φ(L)`, and use the summed smoothed primitive error `<IX/5` there (I the weight's integral). Each conductor/primitive character induces at most one character at L, deleting imprimitive prime terms is negligible, and the weight is fixed bounded and supported in `(1,2)`. This is the clean subsequence input, not a prime-count assertion at all growing moduli on every scale.
+
+Take `B=c log U` for a sufficiently small fixed c, impose `1 mod 8` and unit square digits through B matching the chosen hard class. In `(B,2B]` choose disjoint lists of primes q for the progressions (8), including one list for `r=1`. Each may have `≫B/log B` members by fixed-AP PNT: allocate disjoint fixed subintervals of proportional length. Prescribe the indicated p digits at all of them. The resulting L is eight times an odd squarefree integer, `≤U` by PNT. All these q satisfy §5's size condition uniformly. Now `L≤X^.001` and (3) with e.g. `ε=1/2` costs `o(X/(φ(L) log X))`. Reciprocity excludes all smaller kernels. A surviving prime has the claimed properties, including actual Type I solutions from the root-one list. ∎
+
+**What this does not exclude.** A procedure may choose another singleton trace and change both coordinates or extract a different divisor hit. Nothing in the count distinguishes that operation from selecting the paid trace directly. In particular the conclusion is not that higher roots are intrinsically useless, nor that a given prime lacking a double trace lacks ES. The outstanding positive step is at one prescribed prime.
