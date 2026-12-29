@@ -11,6 +11,15 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z130 (2026-12-29 UTC): repeatable whole-debt tests — 2 Astra lanes + director
+* + **PROVED relative to each §0 including Dirichlet GRH** (unrefereed; `notes/z130/`), at every sufficiently large hard prime. Entries refer to unrestricted minima at selected direct levels, not the global minimum.
+* + `HEIR.md` §§1–4: on new progressions, one favorable launch bit gives a fresh supply of successors. For ≫log₂p/log₃p adaptive rounds each whole-debt drop needs only the local signs equivalent to existence of any Type II lift at the selected complementary label.
+* + `TWIST.md` §§1–4: on z129 BIT's original Ω, still ≫|Ω|/log₂p arrivals. For s≤(log p)^.0001 a favorable bit gives a successor debt in any prescribed residue class up to that modulus, including a rescaled HEIR progression (weaker drop than BIT).
+* + `FAN.md` §§1–3: force one ready drop with arbitrary prescribed incoming credit ≤p^.005, even paying the whole previous price over a smaller subpower range. But a debt absorbed as that incoming credit first **rises**.
+* − **Assessment:** no second strict drop forced. Later tests can require multiple signs; even a successful HEIR run leaves debt p^(.05+o(1)). ES open.
+* → Force the first favorable sign on actual arrivals after a decrease (z129 `BIT.md` §3), then sustain sign supply and shrink to payment (FRONTIER §7).
+* R: Five independent Opus 5.5 specialist reports in `data/z130/xreview/`, scopes in notes; HEIR launch count corrected. Director checked small FAN arithmetic only. Export review pending.
+
 ### z129 (2026-12-29 UTC): unrestricted debt minima and sharp local lifting — 7 Astra lanes + director
 `+` In `notes/z129/`, PROVED rel. each §0 unless noted, no priority claims. `RELAY.md` §§4–7: in prime probability the least modulus coprime to p missing a locally liftable sorted-denominator triple is (log p)^{3/2+o(1)}; least missed height of admissible exact valuation columns away from p is (log p)^{3+o(1)}. Both even for Type II alone; simultaneous interval bounds in STATUS §1D.
 `+` `FILL.md` §§1–4: even the least frequent locally liftable residue triple for M coprime to p has many witnesses from a common denominator-disjoint family up to M≤log^{3/2} H/(log₂ H)^{2+ε} off O_{ε,A}(H/log^A H) primes per H (fixed ε,A>0). Separately `PACK.md` §§1–4: at almost all primes at least (log p)^{3−o(1)} Type II triples with three squarefree denominators, disjoint supports outside 2,p and other primes exceeding any preassigned log power.
