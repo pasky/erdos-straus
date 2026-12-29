@@ -6,7 +6,7 @@ Result: At every sufficiently large prime `p≡1 (8)`, for any chosen `N≥N₀`
 
 Label: PROVED rel. [z85 CAP](../z85/CAP.md) Prop. D, §3 low-conductor estimate and §4 pool-character bounds (including Heath-Brown identity, rational-function Weil, primitive multiplicative large sieve, Gallagher (G) as qualified in [H4](../../H4_NOT_POLYLOG.md) §5 and PNT); also Burgess and Mertens as in [z127 LEAST](../z127/LEAST.md) §2, Brun–Titchmarsh, quadratic reciprocity and [z81 CAP_ZERO](../z81/CAP_ZERO.md) Cor. P (effective Linnik). No GRH; no effective onset or external priority claimed.
 
-Scope: Prescribed p, varying the window. `C,N₀` are absolute. Subpower cap for N tending to infinity arbitrarily slowly, **not** for fixed N. Not a bound on the least successful ES shift or an ES proof or disproof.
+Scope: Prescribed p, varying the window. `C,N₀` are absolute. In this shift and prime-size range we obtain subpower cap for N tending to infinity arbitrarily slowly, with no such claim for fixed N. Not a bound on the least successful ES shift or an ES proof or disproof.
 
 Result (§8): Separately one prime alone suffices at the sublinear shift `k≤p^((4−γ)θ)` with `log(1+cap) ≪ (log log p)^C` at every sufficiently large prime `p≡1 (8)`, absolute `γ>0`. Not necessarily a small root prime.
 
@@ -142,9 +142,9 @@ All sampling and averaging for (1) is auxiliary at fixed p. Neither local parity
 
 ## 8. Instead spend one large letter, still inside a sublinear window
 
-**Theorem.** For absolute constants `γ>0,C>0`, at every sufficiently large prime `p≡1 (8)` a packet as in (1) exists with
+**Theorem.** For absolute constants `γ>0,C>0`, at every sufficiently large prime `p≡1 (8)` there are positive integers x,y and a positive rational z with `4/p=1/x+1/y+1/z`, `den z=r²`, `rad r | y`, and
 
-    k≤p^((4−γ)θ),      r=q^e,      log(1+e) ≪ (log log p)^C,             (7)
+    0<k=4x−p≤p^((4−γ)θ),      r=q^e,      log(1+e) ≪ (log log p)^C,        (7)
 
 where q is a single odd prime nonresidue at p, `q≤p^(θ(1+γ/8))`. We do not require `q≤(log p)^C` here. This is separate from §§2–6. Compare [z85 CAP A](../z85/CAP.md), which at prime input already has prime-power root and polylogarithmic log-cap with shift `p^O(1)`. Compare also [z120 SYNTHETIC P](../z120/SYNTHETIC.md), which works for a *prescribed* sufficiently large prime nonresidue Q, using at most three root primes with shift `Q^O(1)`. Neither polynomial shift bound by itself is sublinear in p. The gain over these conclusions is unconditional, not over their small-nonresidue consequences under GRH.
 
