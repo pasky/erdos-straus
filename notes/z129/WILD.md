@@ -4,7 +4,9 @@
 
 Result: For every sufficiently large prime ℓ, an arbitrarily long initial search of all signed static levels can have both oriented prices above ℓ^(1/3−ε), even at soluble hard primes with least nonresidue ℓ.
 Label: PROVED (elementary, quadratic reciprocity, divisor bound and Dirichlet).
-Scope: A prefix of the levels, not the global price minimum. No disproof or proof of ordinary ES.
+Result (§4): Separately, arbitrarily many signed static levels of order p can have exact minimum 55 at one p, yet every actual Type I or II payment at label r must satisfy gcd(m,r) ≪ (p+r)^(2/3) with their common multiple m. This uses a common-factor rigidity test and a quadratic character different from χ.
+Label: PROVED (elementary and quadratic reciprocity; infinite supply relative to Mertens in fixed progressions, Bombieri–Vinogradov, the lower semilinear and upper-bound sieves).
+Scope: A prefix of the levels in §§1–3; selected levels and their overlap neighborhood in §4 (multiplicity fixed before p). Not the global price minimum. No disproof or proof of ordinary ES.
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -65,3 +67,42 @@ Prescribe p=1 away from ℓ at all prime powers ≤max(T,840), and take its ℓ-
     ≪ H^(6/5) ∑_{k≥1} (ℓ^k)^(−2/5+o(1)) = o(1).
 
 This is uniform in T by the ordinary divisor bound in §2. Choose a remaining component to the required precision. At a fresh prime r>max(T,840), r≡3 mod 4, prescribe p≡−1 mod r. Dirichlet and CRT give infinitely many p as claimed; ★ uses u=1, B=(p+1)/r and C=(r+1)/4 in the notation of FRONTIER §2.1. Thus the price *does* drop to one later. This does not rule out a comparison using genuinely large labels, e.g. factors of pc+ha outside the prescribed prefix, or new digit information.
+
+## 4. A large label with an unpaid local minimum
+
+A different attempt: keep just a **large common divisor** of a cheap label, not its size or any of its three slots. Allow a new label r on **either** type in NF1:
+
+    r | p y + x,      4dxy = r+L,      (x,y)=1,
+    L=1 (II) or p (I),       x,y,d positive.                         (4)
+
+**Theorem.** For ≫ X/(log X)^(3/2) primes X<p≤2X with p≡1 mod 840 and ★, the label m=(p+55)/8 is signed, in the range of §1, and its minimum over both directions and *all* splits is exactly 55. Every (4) has
+
+    gcd(r,m) ≪ (r+L)^(2/3).                                          (5)
+
+Thus, for instance, all r≤p^(3/2−δ) miss if required to retain m up to a lost factor <p^(δ/2), for fixed 0<δ<1/2 and sufficiently large p. For any fixed J one can also arrange that at least 2^J distinct divisors of m, each ≍_J p, are signed and have exact minimum 55 (the lower-bound constant for the population may depend on J). The bound is silent on r much larger than p^(3/2). No minimality among *different* m is asserted. Compare [z122 MINIMUM §4](../z122/MINIMUM.md) on large affine companions of a different variational problem.
+
+### 4.1 The test
+
+Prescribe p≡1 mod lcm(32,840), p≡8 mod 11 and p≡−1 mod 19, with the extra requirement that **every prime divisor of m** be positive for the quadratic character λ=(−5/·) mod 20. The progression gives ★ by 19 as in §3. Also m≡3 mod 4, m≡2 mod 5 and m≡1 mod 11. Hence λ(m)=+1 and χ(m)=(−55/m)=−1 by reciprocity. In particular (m+1,55)=1.
+
+Here is the common-factor calculation. Suppose D|m and
+
+    D | A x − B y,     D | 4dxy − L₀
+
+where A,B>0 and L₀≠0 are bounded constants. If Ax≠By, either x or y is ≫D. In the first case D divides 4dB y²−A L₀; in the second it divides 4dA x²−B L₀. If the respective integer is nonzero, then D≪d min(x,y)² when choosing the larger coordinate (it too is ≫D), so D³≪(4dxy)². This works also at composite D.
+
+Apply this at D=m to (1) with x=a,y=c, 4dxy=m+1, L₀=1. For h≤55 the pairs (A,B) are (h,55) and (1,55h). In the first case 220d y²−h and 4dh x²−55 are nonzero by size and parity. In the second, 220dh y²−1 and 4d x²−55h are nonzero by parity and (m+1,55)=1. Thus only Ax=By is possible at large m. The second direction requires 55|x, impossible; the first requires 55|h and works at h=55 with x=y=1.
+
+For (4) use D=gcd(m,r), (A,B)=(1,55) and L₀=1 or −55 since p≡−55 at D. The two integers are again nonzero, by parity for 1 and positivity for −55. It remains to rule out exact alignment x=55y. Then y=1, r|p+55, and r≡−L mod 220. In particular r is odd, so r|m. But λ(−L)=−1 for **both** L, contradicting the stipulated support. This proves (5). The character on the whole product m would not suffice: the exact alignment test uses its individual prime factors.
+
+### 4.2 Realization
+
+Here are details of the parity-tail argument adapted from [z126 WILD §7](../z126/WILD.md). Let M be the fixed progression modulus above. No prime dividing M with λ=−1 divides m (3,7 have positive sign; m is a unit at 2,5,11,19). Sieve the progression primes in (X,2X] by removing l|m for primes l∤M of sign −1 through z=X^(1/2−η), for a small fixed η>0. This leaves ≫_M √η X/(log X)^(3/2) primes with constant independent of small η, once X is sufficiently large in terms of η. Indeed the dimension is 1/2 by Mertens in fixed progressions with densities 1/(l−1); each squarefree sieve divisor specifies a reduced class after CRT as all primes of 55 divide M. Bombieri–Vinogradov supplies level X^(1/2−η/2); the classical lower semilinear sieve coefficient there is ≫√η by its asinh formula at s=(1/2−η/2)/(1/2−η) as in the cited proof.
+
+Any remaining unwanted prime factors are exactly two counting multiplicity, since λ(m)=1 and z³>m. Write m=wut with u,t such primes above z, w≤X^(2η) supported on λ-positive primes. For fixed w,u the standard upper-bound sieve on t and 8wut−55, dropping the progression restriction, costs
+
+    ≪ X/(wu log²X) ∏_{l|110wu, l prime} (1+C/l)
+
+for absolute C: the interval length scale X/(wu) exceeds z, there are two roots off 110wu, and one can sieve to X^.01 with integer remainders O(2^ω(d)) through level X^.1. The reciprocal cost for u in (z,X/z] is O(η) by Mertens. For w it is O(√(η log X)) even with the displayed weight, by the Euler product on the positive primes. This costs O(η^(3/2) X/(log X)^(3/2)) overall. Choose η sufficiently small and fixed. For the multiplicity version let W be the product of the first J primes 1 mod 220 above 19. Add p≡−55 mod W to the progression before sieving; all these primes are λ-positive, so the proof is unchanged. For each t|W the same proof at m/t of the sign and exact minimum applies: it used only the class mod 220, p≡−55 there (modulo m/t) and that the label is large. Bound (5) with m controls every one of them. This constructs *adverse* primes; it is not an averaged claim used to select a solution at one p.
+
+**Remaining question.** Start instead at the least signed level m, take all minimizing h,a,c there and form the actual cofactor b=(pc+ha)/m or (hpc+a)/m. Can a *prime factor* of one such b, not necessarily a factor of m, always be retained in some r satisfying (4) if h>1? A single prime where every such gcd(b,r) is one would refute that proposal. Neither a bounded search in terms of ℓ nor (5) decides this. Even the unrestricted minimum remains open here.
