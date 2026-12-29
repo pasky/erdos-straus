@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: At every sufficiently large hard prime a **power** drop from an unrestricted minimum H is possible into a Type I lift of credit H. That lift uniquely minimizes over **all credits supported on the old debt**, as well as over all credits up to a small power. A power-sized progression of choices before sieving allows planting the next bank, not its sign.
+Result: At every sufficiently large hard prime a **power** drop from an unrestricted minimum H is possible into a Type I lift of credit H. That lift uniquely minimizes over **credits coprime to the cofactor V**, equivalently credits dividing H, including every credit up to a small power. The new debt b may be prescribed in any admissible class modulo `M≤p^c` (e.g. `M|b`); the sign of `4bs−1` at p is not controlled.
 
-Label: PROVED relative to Bourgain–Garaev, *Sumsets of reciprocals in prime fields and multilinear Kloosterman sums*, [Theorem 8](../../sources/lit2026/arxiv-1211.4184-bour-gar-reciprocals.pdf), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; deductions not formalized), its usual prime-character estimate and least quadratic nonresidue bound, PNT, Mertens, lower fundamental lemma in fixed dimension, CRT, Hensel, reciprocity and [CHARGE](../z129/CHARGE.md) §3 (elementary lock). No effective onset. The inverse arc is adapted from [OVERLAP](../z88/OVERLAP.md) §10, [WILD2](../z122/WILD2.md) §10; rank deletion from [SWAP](../z128/SWAP.md) §4. No use of an estimate for a single short interval sum of inverses.
+Label: PROVED relative to Bourgain–Garaev, *Sumsets of reciprocals in prime fields and multilinear Kloosterman sums*, [Theorem 8](../../sources/lit2026/arxiv-1211.4184-bour-gar-reciprocals.pdf), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; deductions not formalized), its usual prime-character estimate and least quadratic nonresidue bound, PNT, Mertens, lower fundamental lemma in fixed dimension, CRT, Hensel, reciprocity and [CHARGE](../z129/CHARGE.md) §3 (elementary lock at `8c30c331b`). No effective onset. The inverse arc is adapted from [OVERLAP](../z88/OVERLAP.md) §10, [WILD2](../z122/WILD2.md) §10; rank deletion from [SWAP](../z128/SWAP.md) §4. No use of an estimate for a single short interval sum of inverses.
 
 Scope (§§1–3): Only **one** drop. The recipient minimum is restricted: a fresh prime of the denominator could give a cheaper lift. No compactness at the source, no assertion about global minima over levels, no solution, no disproof.
 
@@ -12,7 +12,13 @@ Result (§§4–7): Separately, with a power-saving exceptional count, at primes
 
 Label (§§4–7): PROVED relative to Dirichlet GRH as above, the prime number theorem in fixed progressions, GRH prime-character bounds, Mertens, lower fundamental lemma in fixed dimension, CRT, elementary divisor bounds, Chebyshev's inequality, CHARGE §3 and [SIGN](../z129/SIGN.md) §5's elementary chain identities. No effective onset.
 
-Review: none.
+Scope (§§4–7): Relative to Dirichlet GRH, for each fixed `r≥1`, almost all primes `p≡1 mod 8` in `(X,2X]`, not a prescribed prime. The saving `σ_r` tends to zero as r grows and the terminal debt is `≍X^γ`, not 1.
+
+Review: Cross-lab Opus, all ACCEPT-WITH-FIXES.
+
+* At `3545f7d20`, [A](../../data/z131/xreview/REVIEW_RANK_OPUS.md) `1bd9416ed` and [B](../../data/z131/xreview/REVIEW_RANK_OPUSB.md) `7c4382683` checked §§1–3 by hand, including the guard, CHARGE hypotheses, BG Theorem 8 statement and analytic exponent budgets. A replayed 21,931 level identities and examined 716 competitors; B exhaustively checked the guard at 2,200 planted recipients.
+* At `2c4f6acb9`, [C](../../data/z131/xreview/REVIEW_RANK_OPUSC.md) `c97330eb3` and [D](../../data/z131/xreview/REVIEW_RANK_OPUSD.md) checked §§4–7 (C: transfer at exponent level, also key steps of §§1–3; D: line by line) and both caught the missing `t≡3 mod 8` condition. C replayed the parity failure, §5's deterministic cases on 3,601 instances, 59 tail and 8 initial locks, and 862 reciprocity tests. D tested 400 parity and 300 minimum examples.
+* [E](../../data/z131/xreview/REVIEW_RANK_OPUSE.md) `7770acd9d` verified the repair at `c738f1fb6` and its downstream 2-adic uses, not the rest of the proof; replays included 600 parity tests and 176 toy minima (one fresh-factor tie). The reports are separate commits, not in the reviewed trees. No numerical replay of the asymptotic supplies, independent proofs of the external analytic inputs, onset or priority audit. Subsequent clarifications not separately reviewed.
 
 Triage: NULL (partial descent only).
 
@@ -38,30 +44,30 @@ All variables are positive integers; coefficients need not be squarefree in comp
 
     L=log p,   w=log L,   α=2/19,   δ=.00004,   η=δ/8.
 
-**Theorem.** For an absolute `0<c<η` and every sufficiently large p, there are `≥p^{α−δ−o(1)}` distinct squarefree H of size `p^{α+o(1)}` such that:
+**Theorem.** For a sufficiently small absolute `c>0` (`c<η`, with `η/(2c)` sufficiently large) and every sufficiently large p, there are `≥p^{α−δ−o(1)}` distinct squarefree H of size `p^{α+o(1)}` such that:
 
-* A first direct level has unrestricted minimum debt H, exhibited by a Type II lift of credit 1.
-* There are `G|H`, `t≍H p^{−δ}` and `λ=(pt+1)/(4H)` integral, all fixed for this H. Put `D=H/G, Y=H p^{−δ/2}`. For **every** `M≤p^c` there is a prime f such that for each class `v mod M` with `(λ+Dv²,M)=1`, there are `≫Y/(Mtf L²)` distinct b with
+* At `k₀=(p+4H²)/t₀`, with `t₀` as in §2, the unrestricted minimum debt H is attained uniquely by the Type II lift of coefficient and credit 1 with `u=H`.
+* For each such H one can fix a squarefree `G|P` (where `P|H` is defined in §2) and `t≍H p^{−δ}` with `λ=(pt+1)/(4H)` integral. Put `D=H/G, Y=H p^{−δ/2}`. For **every** `M≤p^c` there is a prime f, allowed to depend on M, such that for each class `v mod M` with `(λ+Dv²,M)=1`, there are `≫Y/(Mtf L²)` distinct b with
 
-      Y<b<2Y,      b≡v mod M,     k=(1+4GD²b²)/t,     x=H V.
+      Y<b<2Y,      b≡v mod M,     k=(1+4GD²b²)/t,     V=x/H∈ℕ.
 
-  Here `f=L^{O(1)}` and the count is `≥p^{δ/2−c−o(1)}`. In particular one may always require `M|b`. At this direct k the displayed Type I lift `G,u=Db` has **credit H, debt b** and uniquely minimizes over both types and all lifts whose credit divides a power of H **or** is at most `p^c`. In fact `(V,H)=1` and every prime of V exceeds `p^c`: any other lift of debt at most b must put such a prime into its credit.
+  Here `f=L^{O(1)}` and the count is `≥p^{δ/2−c−o(1)}`. In particular one may always require `M|b`. At this direct k the displayed Type I lift `G,u=Db` has **credit H, debt b** and uniquely minimizes over both types and all lifts with **credit coprime to V**. Since `(V,H)=1` and every prime of V exceeds `p^c`, this class is exactly the credits dividing H, equivalently those supported on H, and contains all credits `≤p^c`. Any other lift of debt at most b must put a prime of V into its credit.
 
-The gains compared with [CHARGE](../z129/CHARGE.md) §§2,4 are in the combination of the small **Type I primary** `t<H`, the exact credit and guard at the recipient, and the freedom in b. CHARGE §2 already achieves a power drop to a lift of each type, while CHARGE §4 has the much stronger **unrestricted** lock at a Type II recipient with a subpower drop. Here `k=p^{3α+o(1)}` is larger than H by a power, unlike the small direct recipient of CHARGE §2. The first minimum is large by design, not a minimum over levels.
+The gains compared with [CHARGE](../z129/CHARGE.md) §§2,4 are in the combination of the small **Type I primary** `t<H`, the exact credit and guard at the recipient, and the freedom in b. CHARGE §2 already achieves a power drop to a lift of each type. In contrast [SIGN](../z129/SIGN.md) §1 and CHARGE §4 have the stronger **unrestricted** lock at a Type II recipient with respective guaranteed drop factors of constant size and `exp(c′ log p/log log p)` for some `c′>0`. Here `k=p^{3α+o(1)}` is larger than H by a power, unlike the small direct recipient of CHARGE §2. The first minimum is large by design, not a minimum over levels.
 
 ## 2. A short inverse with full sign rank
 
-Write `χ=(·/p)` and take Q the least nonresidue, a prime `11≤Q≪L²` as in SWAP §2. Choose a prime `t₀∈(L¹²,2L¹²]`, `t₀≡3 mod 8`, `t₀≡1 mod Q`, with `(−p/t₀)=1`. Project by progression characters and the quadratic sign: the main log weight `≫L¹²/Q` dominates `O(L⁸)` from the GRH prime-character error `O(√Z log²(Z·modulus))` at scale Z. The twist is nonprincipal by ramification at p. Fix B the product of `m=⌈100w⌉` distinct primes in `(L⁴,2L⁴]` avoiding `t₀+1`. Set `P=QB=p^{o(1)}`.
+Write `χ=(·/p)` and take Q the least nonresidue, a prime `11≤Q≪L²` as in SWAP §2. Choose a prime `t₀∈(L¹²,2L¹²]`, `t₀≡3 mod 4`, `t₀≡1 mod Q`, with `(−p/t₀)=1`. The class at Q ensures `Q∤t₀+1` for the first lock. Project by progression characters and the quadratic sign: the main log weight `≫L¹²/Q` dominates `O(L⁸)` from the GRH prime-character error `O(√Z log²(Z·modulus))` at scale Z. The twist is nonprincipal by ramification at p. Fix B the product of `m=⌈100w⌉` distinct primes in `(L⁴,2L⁴]` avoiding `t₀+1`. Set `P=QB=p^{o(1)}`.
 
 Let `N=p^{1/19}`. Use
 
     H=P a₁ a₂,       N/2<a₁,a₂≤N,       a₁,a₂ distinct primes.
 
-Use a prescribed unit class mod `t₀` for each prime so that `p+4H²≡0 mod t₀` (choose the product class using a split root). The count A of ordered pairs is `≫N²/L²⁶` by the same GRH estimate. At `k₀=(p+4H²)/t₀` we have `k₀≡3 mod 4, 0<k₀<p`. With `x₀=(p+k₀)/4`,
+Use a prescribed unit class mod `t₀` for each prime so that `p+4H²≡0 mod t₀` (choose the product class using a split root). The count A of ordered pairs is `≫N²/L²⁶` by the same GRH estimate (Siegel–Walfisz would suffice for this count). At `k₀=(p+4H²)/t₀` we have `k₀≡3 mod 4, 0<k₀<p`. With `x₀=(p+k₀)/4`,
 
     t₀ x₀ = p(t₀+1)/4+H²,       (x₀,H)=1
 
-by the choices of the primes. [CHARGE](../z129/CHARGE.md) §3 applies with `R=H², W=H, x₀/k₀=p^{o(1)}` since both left sides of (2) there are `≤p^{8α+o(1)}=o(k₀)`. This gives the asserted unrestricted lock.
+by the choices of the primes. [CHARGE](../z129/CHARGE.md) §3 applies with `R=H², W=H, x₀/k₀=p^{o(1)}` since both left sides of (2) there are `≤p^{8α+o(1)}=o(k₀)`. This gives the asserted unrestricted lock, unique since CHARGE's gcd parameter is 1.
 
 Take `λ` the positive inverse of `4H mod p` below p and require
 
@@ -73,7 +79,7 @@ For arbitrary restrictions on the two primes separately, Theorem 8 of Bourgain�
 
     |Σ exp(2πi j λ/p)| ≪ N² p^{−.00025}.
 
-Indeed use both moment parameters 10; the factor `(N⁹/√p + √p/N¹⁰)^{1/100}` saves `1/3800` in the exponent before log losses. Excluding the diagonal costs `O(N)` more, absorbed. For squarefree `a≤p^η`, fix `a₁,a₂ mod a` and test `a|λt`. At each prime `r|a` the allowed classes for divisibility are `λ≡0` or `λ≡(4H)⁻¹ mod r`, the latter only if `r∤4H`. Here the number depends only on `r|2P` or not. For each simultaneous class of λ mod a in (1), Fourier completion in `ℤ/p` costs `O(L)` times the displayed bound (a finite progression, by the geometric-sum bound). Its zero frequency contributes the fraction `p^{−δ}/a+O(1/p)` of the restricted pair count. Summing the at most `a³` choices gives the sieve main term
+Indeed `jλ≡j(4P)⁻¹a₁⁻¹a₂⁻¹ mod p`, and the two prime restrictions are separate weights. With both moment parameters 10, the two equal factors of exponent `1/200` multiply to `(N⁹/√p + √p/N¹⁰)^{1/100}` up to rounding N, saving `1/3800` in the exponent before a `L⁴` loss. Excluding the diagonal costs `O(N)` more, absorbed. For squarefree `a≤p^η`, fix `a₁,a₂ mod a` and test `a|λt`. At each prime `r|a` the allowed classes for divisibility are `λ≡0` or `λ≡(4H)⁻¹ mod r`, the latter only if `r∤4H`. Here the number depends only on `r|2P` or not. For each simultaneous class of λ mod a in (1), Fourier completion in `ℤ/p` costs `O(L)` times the displayed bound (a finite progression, by the geometric-sum bound). Its zero frequency contributes the fraction `p^{−δ}/a+O(1/p)` of the restricted pair count. Summing the at most `a³` choices gives the sieve main term
 
     A p^{−δ} β(a),      β(r)=1/r if r|2P,  2/r otherwise,
 
@@ -85,37 +91,37 @@ Only the two large primes can still divide λ. For each possible `a_i`, the cong
 
     (r/t)=(−t/r)=(p/r)=χ(r).
 
-In particular the Q sign is negative. Failure implies a squarefree divisor `h>1` of t with `(r/h)=1` for every letter; `h≠t`. Put `s=min(h,t/h)`. Then `p^{2c}<s≪√T₀`, and the B letters have either all positive signs at s or the profile `χ(r)` there. For each dyad and fixed `s mod 4`, reciprocity restricts s to at most `2φ(B)/2^m` classes mod B. Counting full periods and one more costs a proportion `O(2^{−m})` since `B=p^{o(1)}`. Each such s permits `O(T₀/(sP))` possible t by `s|t`, `t≡−p⁻¹ mod 4P` and coprimality. With the bounded multiplicity per t this loses `O(T₀ L/(P 2^m))=o(A p^{−δ}/L²)`. Thus the desired number of H survives.
+In particular the Q sign is negative. Failure implies a squarefree divisor `h>1` of t with `(r/h)=1` for every letter. If t is squarefree, `h=t` contradicts `(Q/t)=−1`; otherwise `h≤rad t<t`. Put `s=min(h,t/h)`. Then `p^{2c}<s≪√T₀`, and the B letters have either all positive signs at s or the profile `χ(r)` there. For each dyad and fixed `s mod 4`, reciprocity restricts s to at most `2φ(B)/2^m` classes mod B. Counting full periods and one more costs a proportion `O(2^{−m})` since `B=p^{o(1)}`. Each such s permits `O(T₀/(sP)+1)=O(T₀/(sP))` possible t by `s|t`, `t≡−p⁻¹ mod 4P` and coprimality, since `sP≪√T₀ P=o(T₀)`. With the bounded multiplicity per t this loses `O(T₀ L/(P 2^m))=o(A p^{−δ}/L²)`. Thus the desired number of H survives.
 
 ## 3. Planting b and guarding H
 
-Choose a squarefree `G|P` with `−G` square at every prime of t, and put `D=H/G`. There is a unit root class for b mod t making `1+4GD²b²≡0 mod t`, by prime-power lifting. Given M, also choose a prime `f≡1 mod 4` not dividing M, exceeding `L³`, of size `L^{O(1)}`, with
+Choose a squarefree `G|P` with `−G` square at every prime of t, and put `D=H/G`. There is a unit root class for b mod t making `1+4GD²b²≡0 mod t`, by prime-power lifting. Given M, also choose a prime `f≡1 mod 4` not dividing M, in `(L^{200},2L^{200}]`, with
 
     (p/f)=−1,      (r/f)=1 for every prime r|H.
 
-Indeed expand the sign projectors, including that for `−1`. The signs are independent as characters since the odd primes and −1 are independent modulo rational squares. At scale `L^{200}` the main log weight `≫L^{200} 2^{−m}` dominates `O(L^{102})` from GRH since `m=⌈100w⌉` and the conductors divide `4pH`; apply on a dyad there, avoiding the `O(L)` prime factors of M. In particular f divides neither λ nor t. Fix a unit root class for b mod f as well. Then `f|k` in §1, forbidding Type II for **every** coefficient supported on H.
+Indeed expand the sign projectors, including that for `−1`. The signs are independent as characters since the odd primes and −1 are independent modulo rational squares. At scale `L^{200}` the main log weight `≫L^{200} 2^{−m}` dominates `O(L^{102})` from GRH since `m=⌈100w⌉` and the conductors divide `4pH`; apply on a dyad there, avoiding the `O(L)` prime factors of M. In particular f divides neither λ nor t. Fix a unit root class for b mod f as well. Then `f|k` in §1, forbidding Type II for **every** coefficient G′ supported on H: `−pG′` is nonsquare at f.
 
 The formulae are
 
     k=(1+4GD²b²)/t,      t x=H(λ+D b²),      V=x/H=(λ+D b²)/t.        (2)
 
-Thus `V` is integral by `(t,H)=1`, and `k≡3 mod 4`. We have `k=p^{3α+o(1)}` and `0<k<p`. For each prime dividing H but not D, the second term in `λ+D b²` need not vanish; we will use the sieve there. At primes of D the first term is a unit.
+Thus `V` is integral by `(t,H)=1`, and `k≡3 mod 4`. We have `k=p^{3α+o(1)}` and `0<k<p`. At primes of G the sum `λ+D b²` may vanish and is sifted; at primes of D it is congruent to λ, a unit.
 
 Impose the requested class mod M. Since `(M,tf)=1`, the progression now has length `W+O(1)` with `W=Y/(tfM)≥p^{δ/2−c−o(1)}`. Sift V free of primes `≤p^c`. At primes of M this is automatic by the class hypothesis, and at f by `f|k`. At every other such r the forbidden fraction is the number of roots of `λ+D b²≡0 mod r` divided by r. There are at most two roots (at most one at 2), since λ is a unit, and zero roots if `r|D`. The total remainder through level `p^η` is `≪∑_{a≤p^η}2^{ω(a)}≪p^η L`, by CRT. The same dimension-two lower sieve gives `≫W/L²` survivors.
 
 This ensures `(V,H)=1`: all the primes of P are sifted, and `a₁a₂|D`. Remove b sharing any prime with λ. Each such prime is above `p^{2c}` and prime to `tfM` by (1), so costs `O(W p^{−2c}+1)` choices, and there are `O_c(1)` primes. Now `(b,V)=1` by (2). The credit and debt are exactly H and b.
 
-**Guard.** Any competing credit supported on H or at most `p^c` divides H, since x is HV with V rough and coprime to H. Write this credit as `C=G′d′`, and suppose the debt `h≤b`. Only Type I is possible by f, so
+**Guard.** Since every credit divides `x=HV` and `(V,H)=1`, a competing credit is coprime to V exactly when it divides H. Once coprimality of H and V is known, roughness of V is needed here only to include every credit `≤p^c`. Write this credit as `C=G′d′`, and suppose the debt `h≤b`. Only Type I is possible by f, so
 
     t′=(1+4G′d′²h²)/k ≥ 1,      t′≡−p⁻¹≡t mod 4C.                 (3)
 
-Indeed `k≡−p mod 4C`. Thus `1+4C² b²≥k>4H² b²/(Gt)`, forcing `C≫H/√(Gt)`. This exceeds `P N` by a power since `t≍H p^{−δ}` and `P,G=p^{o(1)}`. Consequently `C` contains **both** large primes. Then `t<4C`, and also `t′≤Gt<4C` by (2), `C≤H` and `P=p^{o(1)}`. Equation (3) forces `t′=t`. Hence `G′(d′ h)²=G(Db)²`. Both coefficients are squarefree since they divide H, so the two lifts are identical. ∎
+Indeed `k≡−p mod 4C`. Thus `1+4C² b²≥k>4H² b²/(Gt)`, forcing `C≫H/√(Gt)`. This exceeds `P N` by a power since `t≍H p^{−δ}` and `P,G=p^{o(1)}`. Consequently `C` contains **both** large primes. Then `C≥a₁a₂>N²/4`, whereas `Gt≪P²N² p^{−δ}=o(N²)`. Thus `t<4C` and `t′≤(1+4H²b²)/k≤Gt<4C` by (2) and `C≤H`. Equation (3) forces `t′=t`. Hence `G′(d′ h)²=G(Db)²`. Both coefficients are squarefree since they divide H, so the two lifts are identical. ∎
 
-This block does not show that a minimizing credit *must* be supported on H. Even a single prime from V invalidates the argument forcing both large primes into C. Nor does an arbitrary allowed residue prescription in the b progression force the sign of `4bs−1` at p. The progression has power size but modulus about `H p^{−δ}`, far above the square-root range for a GRH progression argument at that scale.
+The unrestricted minimum at k could be far below b: even a single prime from V in the credit invalidates the argument forcing both large primes into C. Nor does the residue prescription force `χ(4bs−1)` for a fixed positive s. Even before sieving, on writing `b=b₀+tfM j` the sign is a constant sign times `χ(j+u)` for a shift u modulo p. This interval has length `≤p^{δ/2+o(1)}`, far below the classical Burgess range `p^{1/4+ε}`. The Dirichlet GRH progression estimates used here do not give cancellation for this shifted short sum.
 
 ## 4. With an exceptional set: mixed chains at power scales
 
-This experiment is separate from §§1–3. In particular H will be prime, and the direct level exhibiting debt b much smaller than the direct level exhibiting debt H. The benefit of changing the input is that we can count *all* competing lifts with a fresh factor at once. The levels of the middle Type I lifts have not been compared by the large Type II lock.
+This experiment is separate from §§1–3. Here H is prime, and the direct level exhibiting debt b is much smaller than the direct level exhibiting debt H. Varying the input allows us to count *all* competing lifts with a fresh factor at once. This deletion in §5, not the Type II lock of CHARGE §3, proves minimality at the middle Type I level.
 
 **Theorem.** Fix an integer `r≥1`. With the constants below there is `σ_r>0` such that, except for `O_r(X^{1−σ_r})` primes p in `(X,2X]`, `p≡1 mod 8`, there are lifts of types and pairs (credit, debt)
 
@@ -136,7 +142,7 @@ Use primes H in `(Y,2Y]`, primes **`t≡3 mod 8`** in `(T,2T]`, and primes
 
     X^{β/2^i}<n_i=4b_i−1≤2X^{β/2^i},   0≤i<r,
 
-with `n₀≡7 mod 8` and the others `3 mod 4`. Allow all integers `X^γ<b_r≤2X^γ`. Write b for `b₀`, an even integer. A successful tail path requires
+with `n₀≡7 mod 8` and the others `3 mod 4`. Allow all integers `X^γ<b_r≤2X^γ`. Write b for `b₀`; the class `n₀≡7 mod 8` makes b even, as needed for the parity argument at (6). A successful tail path requires
 
     4p≡−b_{i+1}² mod n_i    (0≤i<r).                               (4)
 
@@ -152,7 +158,7 @@ The Type I level, integral by (5), is
 
     k=(1+4H b²)/t,      x=(p+k)/4=H V.                               (6)
 
-Indeed `0<k<p`, and `p+k≡0 mod H` by (5). Since b is even, `tk=1+4Hb²≡1 mod 8`, so `k≡t⁻¹≡3 mod 8`. Thus `p+k≡4 mod 8`, and both x and V are odd. This is why we exclude `t≡7 mod 8`: then x and V would be even, and (9) below sifts only odd primes. Require V to be free of prime factors through Z. Then `(b,V)=1` since `b<Z`, so `G=H, u=b` gives the asserted pair `(H,b)`.
+Indeed `0<k<p`, and `p+k≡0 mod H` by (5). Since b is even, `tk=1+4Hb²≡1 mod 8`, so `k≡t⁻¹≡3 mod 8`. Since `p≡1 mod 8`, we have `p+k≡4 mod 8`, and both x and V are odd. This is why we exclude `t≡7 mod 8`: then x and V would be even, and (9) below sifts only odd primes. Require V to be free of prime factors through Z. Then `(b,V)=1` since `b<Z`, so `G=H, u=b` gives the asserted pair `(H,b)`.
 
 ## 5. Ruling out fresh factors at (6)
 
@@ -182,7 +188,7 @@ Use independent uniform unit digits of p at the odd primes involved, including a
 
     μ ≍_r X^γ/L^r,          Var W ≪_r μ.
 
-Indeed start with the deterministic terminal count. At each layer, conditional on the later layers, the new count is a sum of independent Bernoulli variables because at an individual vertex there is at most one successful successor. Its conditional mean is the later count times `∑1/(n_i−1)≍_r 1/L` over the primes in that layer, and its conditional variance is at most this mean. Total variance and induction give the claim.
+Indeed start with the deterministic terminal count. By backward induction the count of successful tails from each individual vertex is 0 or 1: a terminal vertex contributes 1, and each earlier vertex has at most one successful successor. At each layer, conditional on the later layers, the new count is therefore a sum of independent Bernoulli variables, using one independent prime digit per vertex. Its conditional mean is the later count times `∑1/(n_i−1)≍_r 1/L` over the primes in that layer, and its conditional variance is at most this mean. Total variance and induction give the claim.
 
 For each b call t eligible if `t∤b`, no **odd** prime of b divides `pt+1`, and
 
@@ -190,11 +196,11 @@ For each b call t eligible if `t∤b`, no **odd** prime of b divides `pt+1`, and
 
 All these tests depend only on small digits. **Uniformly in all their assignments** there are `≫ T/L²` eligible t. For each odd prime `q|b` forbid one unit class `−p⁻¹ mod q`; (8) forbids at most one class, which can be treated separately from the other primes or combined at `t₀` (if `t₀|b` the classes agree). A zero class at `t₀` costs at most the single prime `t₀` and in fact none here. In the progression `3 mod 8` the odd-prime exclusions are unchanged by CRT: for each inclusion-exclusion modulus d the unit class now has density `1/φ(8d)=1/(4φ(d))` among primes. The remaining fraction within the progression is `≫1/L` by Mertens since `1−1/(q−1)` differs from `1−1/q` by a summably small relative correction for odd q. Use inclusion-exclusion and the GRH progression estimate for primes t, at most `O(2^{ω(b)})=X^{o(1)}` terms of error `O(√T L²)` each. Prime t dividing b can be discarded separately.
 
-Let `λ_a⁻` be lower fundamental-lemma weights for odd primes through Z at level `D₀`, supported on squarefree `a≤D₀`, `|λ_a⁻|≤1`. Use the usual universal combinatorial lower weights, i.e. their support restriction to products of a sublist of those primes is the same construction for the sublist (or assign the omitted primes density zero). For eligible t and H satisfying the first two congruences of (5), define the small-digit weight
+Let `λ_a⁻` be lower fundamental-lemma weights for odd primes through Z at level `D₀`, supported on squarefree `a≤D₀`, `|λ_a⁻|≤1`. They satisfy `∑_{a|m}λ_a⁻≤1[m=1]` for every squarefree m supported on these primes. For eligible t and H satisfying the first two congruences of (5), define the small-digit weight
 
     F(H,t,b) = 1[t∤p+k] ∑_{a|p+k, (a,tt₀)=1} λ_a⁻ .                 (9)
 
-At an actual p with `p≡1 mod 8` and (5), the factor 2 is absent from V, and (8) excludes `t₀|p+k`. Thus (9) is a lower bound for the indicator of V rough. It can be negative.
+Apply the weight inequality to `m=gcd(p+k, ∏_{2<q≤Z, q∤tt₀} q)` with q prime. At an actual p with `p≡1 mod 8` and (5), the factor 2 is absent from V, (8) excludes `t₀|p+k`, and the prefactor tests t. Since `H>Z`, each odd prime through Z divides V exactly when it divides `p+k`. Thus (9) is a lower bound for the indicator of V rough. It can be negative.
 
 For **each** eligible t, uniformly in the small digits, we have
 
@@ -228,7 +234,7 @@ For a single path the sum over t,H of `1/(H−1)` is `O(1)` by counting all inte
 
 ## 7. Transfer and conclusion
 
-Transfer the centered square `(W−μ)²` and (11) squared to p uniform on the primes in `(X,2X]`. Only the odd digits are tested. Each monomial after expansion prescribes at most one class per involved prime (or is impossible); a nonunit requirement is impossible in both samples since all primes tested are below X. The GRH progression estimate with the prime number theorem gives absolute error `O(X^{−1/2} L³)` per monomial, for all the moduli here, products bounded by a fixed power of X. In detail the t-filter can be expanded by inclusion-exclusion in `X^{o(1)}` terms. The number of paths is at most `X^{2β+o(1)}` by summing the geometric exponents of all the bands, including the terminal one. The total absolute coefficient mass for (11) before squaring is at most
+Transfer the centered square `(W−μ)²` and (11) squared to p uniform on the primes in `(X,2X]`. Only the odd digits are tested; the absolute exceptional count for all primes bounds that for the subclass `p≡1 mod 8`, where we use the parity argument for (9). Each monomial after expansion prescribes at most one class per involved prime (or is impossible); a nonunit requirement is impossible in both samples since all primes tested are below X. The GRH progression estimate with the prime number theorem gives absolute error `O(X^{−1/2} L³)` per monomial, for all the moduli here, products bounded by a fixed power of X. In detail the t-filter can be expanded by inclusion-exclusion in `X^{o(1)}` terms. The number of paths is at most `X^{2β+o(1)}` by summing the geometric exponents of all the bands, including the terminal one. The total absolute coefficient mass for (11) before squaring is at most
 
     X^{.06+θ+2β+.001+o(1)}
 
