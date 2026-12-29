@@ -1,8 +1,12 @@
-# WIDE — wider progressions in the marked sign estimate
+# WIDE — net fall over three locked transfers, allowing two rises
 
 ## §0
 
-Result: At a fixed sufficiently large prime p the profiled two-shift estimate works **relative to an arbitrary progression** of modulus up to `exp((log₂p)^{5/4})`, with multipliers also that large. The proof uses a growing number of marks. Its diagonal cost for sign exceptions is still the reciprocal of the expected marked count.
+Result (§§10–12): At every sufficiently large hard prime, three consecutive whole-debt transfers between **four different unrestricted level minima** can still leave a net fall by a factor `>(log p)^.005`, even with two rises. The exhibited path drops, rises and rises. It is not three strict drops; it does not lower a minimum over levels.
+
+Label: PROVED relative to §§1–3,7–8(i) below and the DENSE, COUNT, FLIP, COVER, COSINE and CHARGE inputs of §§4–6 (not the fixed bank conclusion), also [DUAL](DUAL.md) §§1–3 `08b2b42d6` and the small multiplier divisor count in [THIRD](THIRD.md) §3 `d98bdb82f`. This direction of the transfers differs from THIRD's rise followed by two drops. See §10 for exact scales. No global descent or ES result.
+
+Result (§§1–3): At a fixed sufficiently large prime p the profiled two-shift estimate works **relative to an arbitrary progression** of modulus up to `exp((log₂p)^{5/4})`, with multipliers also that large. The proof uses a growing number of marks. Its diagonal cost for sign exceptions is still the reciprocal of the expected marked count.
 
 Label: PROVED relative to Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815), *Two-point Chowla and multiplicative functions at shifted primes*, §§4–9 (unrefereed), **as adapted below** from [CORREL](CORREL.md) §§2–4 `48288297a`, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Dirichlet polynomial mean value, Mertens, CRT and the elementary moment and Fourier inputs there. No formal check of the adaptation or effective onset. For review: local Hughes `h.pdf` and `h.txt` in `/home/pasky/projects/math/erdos-straus-claude/.pi/side-agents/campaign-z131/`, PDF SHA-256 `a30be129bd79ce346a8f570bc9ee379bd5770c707cb1b65cec4af2ccf64c5bda`.
 
@@ -302,3 +306,122 @@ Now (8) and this diagonal bound majorize `𝔼(∑ E(n_s))²` by `J′ m₀ L^{o
 At each sufficiently large p, all but an `o(1)` fraction of the **distinct** c given by §4 in the chosen class admit at least `exp(w(log w)²)` distinct multipliers j, `1≤j≤exp(A w(log w)²)`, with `(4cj−1|p)=−1` and such that a Type II lift at the complementary label `N=4cj−1` gives exact credit `cj` and unrestricted minimum debt `d<2cj` at its direct level. Here A is absolute. The guarantee `d/c<2j` **need not be a decrease**.
 
 Indeed take `A>4·10⁶/δ` fixed and apply §8(ii) with input scale Y of §4. The number of exceptions is negligible by (4). Since every prime of N splits, lift the roots to N and take `0<d<N/2` satisfying `d²≡−4p mod N`. Use `G=1, u=cj d, k=(p+4u²)/N`; the same identity and lock as in §§5–6 apply since `j=p^{o(1)}`. If `d=1` minimality is automatic. This forces a compatible bit **after** the two strict drops despite the concentration; controlling the root relative to c rather than N is a separate issue. ∎
+
+## 10. A net fall over three whole transfers
+
+We now use §8(i) and **not** the bank or overshoot of §§4–6,9. Use the hard primes, direct lifts and minima of §4 with
+
+    X=p^.05,     Y=X L^.218,     Z=X L^.385,     ℓ=log 2.
+
+**Net theorem.** For sufficiently large p there are four different direct levels with Type II lifts attaining the unrestricted minima with respective (credit, debt)
+
+    (1,H) → (H,b) → (bs,c) → (cj,d),                                (10)
+    8 X L^.390 < H < 17 X L^.390,     X<b<2X,   Y<c<2Y,   Z<d<2Z,
+    s≤L^.6632,    j≤L^.86.
+
+Every transfer credits the entire preceding debt. The **debt** ratios satisfy `H/b>4 L^.390`, `c/b>L^.218/2`, `d/c>L^.167/2`, yet `H/d>4 L^.005`. The **prices** (coefficient times root) are `H, Hb, bs c, cj d`; in particular the last two are above b, not successive reductions of the price. All debts after the fall stay above b. No claim is made about starting with an arbitrary H, retaining old credit cumulatively, compactness or iteration of this block. In particular the ability to prepare the small b from a much larger H is crucial; it is **not** a mechanism for lowering the smallest encountered debt again.
+
+### 10.1. The first fall with little unweighted loss
+
+Write `D(z)=1−z+z log z`, continuous at zero, `η=10^{−7}, τ=1−η`, `𝓜=[L²⁰,exp(L^τ)]`. Partition `[0,τ]` on the scale `(log log r)/w` into six consecutive bands of widths `τ l_i`, then each into any fixed positive fine widths `h_i′≤10^{−7}`. The six relative widths and launch parameters are
+
+    l = (.161217, .252100, .277382, .191365, .089890, .028046),
+    α = (.360,    .468,    .576,    .684,    .792,    .900).
+
+With these profiles there are at least `X L^{−.144}` distinct b in `(X,2X)` with the first two locks of (10), `G=1` at both, `t` as in DENSE, `m=4H−1=Pq` dividing `F(b)=b²+4p`, `32X L^.390 < m ≤64X L^.390`. Here q is prime and P squarefree supported on 𝓜 with `⌊α_i h′ w⌋` primes in each fine block of width `h′` in band i.
+
+**Extension and constants.** Apply DENSE §4 at `B=1` with growth factor `L^.390` and its matching profiled maximum-dyad weight. Its proof works for these α below .5: all widths and α remain fixed positive, the distinct-prime harmonic sums are evaluated by the same Stirling formula, and the interval argument uses only the total number of orientations, with `ℓ τ∑ l_i α_i>.39032`. The incoming normalized weight is at least `L^{−A+o(1)}`, `A=η+τ∑ l_i D(α_i)<.130890`. The two levels are `(p+4H²)/t` and `(p+4H² b²)/m`.
+
+For the weight conversion use COUNT §4 with the following replacement constants. FLIP §3.1 applies with tolerance `10^{−6}` and exceptional unweighted mass `O(L^{−100})` also when α is .36 or .468: as in COUNT §4, the number of row choices at a block of n hits is `binom(n,⌊α_i h′ w⌋)`, with no lower bound on α needed for the projection or pivot arguments. On profiles of the distinct factors of F outside negligible weighted cost write `t_i′` for the hit count divided by `h_i′w` in a fine block and `I=∑ h_i′ D(t_i′)`. The unweighted mass is `≤L^{−I+o(1)}` (COUNT §2), and the weight exponent is at most `10^{−6}+Δ+o(1)`, with
+
+    Δ = max over prefixes of ∑ h′ [H_α(max(t′,α))−1],
+    H_α(t)=t log t−α log α−(t−α)log(t−α).
+
+Here α is taken separately for each summand. Rounding costs `o(1)` in exponents, as everywhere below on bounded retained profiles. The discarded mass and `L^{o(1)}` number of profiles are justified by the same `100w` cutoff and second moment as in COUNT §2.
+
+For a maximizing prefix ending within band k (use 1 also for the empty prefix), take the row k in the following table. It gives lower bounds `c_{ki}` for `D(α_i)+D(t−α_i)−q_k D(t)` on `t≥α_i` for `i≤k`, in order:
+
+    k    q_k       lower bounds
+    1   .91528      0
+    2   .73674      .158371, 0
+    3   .47918      .226004, .102851, 0
+    4   .24044      .254789, .148375, .064977, 0
+    5   .08662      .266783, .167781, .093212, .038352, 0
+    6   .01603      .271260, .175102, .103965, .053079, .019205, 0
+
+For reproducibility, the functions are strictly convex with derivative `log(t−α_i)−q_k log t`. Tangent points in the same order are
+
+    3.542661
+    2.067908  2.336961
+    1.620115  1.789673  1.954748
+    1.454214  1.585130  1.714385  1.842244
+    1.388862  1.503983  1.618595  1.732769  1.846563
+    1.365000  1.474241  1.583394  1.692470  1.801480  1.910431
+
+The derivatives are below `10^{−6}` in absolute value there, bracketing zero at distances `.0001` on either side. Values exceed the listed bounds by `>10^{−8}`. All numerical inequalities here and below can be checked by `log y=2∑ z^{2i+1}/(2i+1)`, `z=(y−1)/(y+1)`, using 60 terms and the geometric tail after reducing by powers of two to `[1,2]`.
+
+Since `H_α(t)−1=D(t)−D(α)−D(t−α)`, this gives `Δ≤(1−q_k)I−τ∑_{i<k} l_i c_{ki}+o(1)`. A set of mass `≤L^{−.144}` therefore costs in weight at most `L^{−A−.00001}` for large p: interpolate the mass with the profile bound using weight `q_k` on `.144`; in all six rows `.144 q_k+τ∑_{i<k} l_i c_{ki}>A+.000014`. This proves the claimed supply.
+
+## 11. Paying b on a controlled rise
+
+Set `ρ=.643`, `S=L^.6632`. Use §8(i) with this constant profile in every fine block of §10.1. The cost there is
+
+    a=η+τ(D(ρ)+ρℓ)<.518739.
+
+So outside an exceptional proportion `≤L^{−.14446+o(1)}`, each b has at least `L^{.14446−o(1)}` all-split choices of `n=4bs−1` with the profile. We use only those choices counted with positive weight in §8: all primes dividing n up to `Z₀=X^{1/w²}` are in 𝓜. Discard b with a square of any prime `≥L²⁰` dividing some such label by counting all integers through `8XS`, costing `O(XS/L²⁰)` for the union of possible n, even charging a further S per n for choices of s. Also discard COVER §2's exceptional set with `A=30,K=2` there, using any fixed orientation-count parameter just below `τρ`, say `.64299`, and exponent `.44545<.64299ℓ`. We have enough exact 𝓜-primes since the partition is fixed. COVER permits a root
+
+    n | c²+4p,       Y<c<2Y
+
+since `n L^{−.44545}≤8X L^.21775<Y`. If the interval exceeds the period or crosses its boundary, use the full-circle statement and lift periodically. By §10.1 we get at least `X L^.00043` pairs `(b,s)` of this kind. Fix just one c for each.
+
+**Preimages.** Normalize c counts by Y; write W(c) for FLIP's profiled maximum dyad count on `F(c)=c²+4p` at profile ρ in every fine block. The following comparison is the reason for insisting on *every* prime splitting. After discards costing `o(X)` pairs, every set E of c receives at most
+
+    L^{o(1)} ∑_{c∈E} W(c)                                               (11)
+
+pairs. First, as in THIRD §3, each n has only `L^{o(1)}` possible s outside a negligible set. Indeed with `r=⌊w/√(log w)⌋`, the n through `8XS` with `n+1` divisible by r distinct primes `≤L` cost less than `X L^{−10}` by summing reciprocal products, as the primes have total reciprocal mass `O(log w)` and `L^r=X^{o(1)}`. Even charging S each is harmless. Otherwise the exponents of s have sum `≤w/ℓ` on fewer than r positions, giving at most `binom(r+⌊w/ℓ⌋,r)=L^{o(1)}` choices.
+
+Next, except on a set of c saving every log power, `F(c)` has at most `O(r)` distinct factors above `Z₀`. If there are `100r` of them, the smallest r have product `≤F(c)^{1/100}<X^.3` since `F(c)≤X²²`. Each such squarefree product costs at most `O(2^r/product)` in normalized mass by the quadratic root bound, so the total is `≪(O(log w))^r/r!` by Mertens. This negligible set can be discarded even counting all its `S τ(F(c))` preimages, by Cauchy and COSINE §4 (7) (the same proof through `2Y`, since `F(c)≤Y²²`). The squarefree part of n outside 𝓜 thus has `L^{o(1)}` choices, and n is squarefree already. For each such choice the profiled part divides F and lies in `O(log L)` dyads since `X<n≤8XS`; each n,s fixes b. This proves (11).
+
+Discard also the ordinary profile and weight exceptions of COUNT §§2–3 at c, now using the F-only FLIP moment with `.643` and tolerance `10^{−6}`; cost in normalized W-mass `O(L^{−1})`, negligible by (11). The replacement of X by Y in CRT counts changes only the power-small rounding, and the reciprocal masses and all profiles still use L. Record `v=ω_𝓜(c)/w` and the fine-block profile of F, with I and Δ as in §10.1 but using `.643`. For each such profile we have
+
+    unweighted mass ≤ L^{−D(v)−I+η+o(1)},      W≤L^{Δ+.000001+o(1)},
+    Δ ≤ (2.1/3.1) I+o(1).                                             (12)
+
+The first assertion is COUNT §2 using `D_τ(v)≥D(v)−η`. For the last, `D(ρ)+D(t−ρ)−D(t)/3.1>.00011` for `t≥ρ` by convexity as in §10.1 (tangent at `1.865873`, derivative of absolute value `<.000001`, zero bracketed within `.0001`).
+
+By (11) and the pair count, some single retained profile holds normalized W-mass `≥L^{−.2176}` on actual c. Thus its **unweighted** mass on actual c is at least `L^{−.2177−Δ}`, and (12) gives
+
+    μ=.218−I+Δ,             D(v)≤μ,         0≤μ≤.218.                   (13)
+
+For the upper endpoint, if there is an `o(1)` excess in (12), it can be dropped here: with the definition via `max(t′,ρ)` we have either `Δ=0` or a prefix of positive fixed width and the strict `.00011` margin there absorbs the `o(1)` rounding loss. This proves (13).
+
+## 12. A second controlled rise leaves a net fall
+
+The final coefficient can now vary: there is no further density transfer through it. Choose the next orientation parameter by the following rule. For `0≤μ≤D(.5)`, let `r₀∈[.5,1]` solve `D(r₀)=μ`. For `D(.5)≤μ≤.218` let `r₀=(.5−μ)/ℓ`. Then
+
+    r₀ ≤ v+(D(v)−μ)/ℓ,       D(r₀)−r₀ℓ ≤ 2.1μ−.512.                 (14)
+
+Indeed `vℓ+D(v)` is minimized at .5, or at the smaller root of `D(v)=μ` when constrained above .5 by (13). On the first interval the second inequality reduces to `1.1 D(r₀)+r₀ℓ≥.512`; its minimum is `1.1(1−2^{−1/1.1})>.514`. On the second interval `D(r₀)−r₀ℓ−2.1μ` is convex, and at the upper endpoint is `<−.5125`; the shared endpoint was covered by the first interval. Take `r` by rounding `r₀−.0002` down to the nearest `.0001`. Thus `.406<r≤.9998` and
+
+    D(v)+I+(v−r)ℓ ≥ .218+Δ+.00013,
+    .218+Δ+D(r)−rℓ < .1645.                                         (15)
+
+For the latter use (14) with rounding loss `<.0005` by `|log(r/2)|<1.6`, then `3.1Δ−2.1I≤0` as in (13). This is the numerical margin for the third transfer; charging W by a global worst-case exponent without retaining I would lose it.
+
+Take `J′=L^{.166+rℓ}`. Apply CORREL §§1,5 with the exact-profile variant (4b) at this r: among the integer multipliers `1≤j≤J′`, except at relative mass `≤L^{−.166−rℓ+D(r)+o(1)}` of all c, there are `≥J′ L^{−D(r)−.00001}` with
+
+    N=4cj−1,     χ(N)=−1,      ω_𝓜(N)=⌊rw⌋.
+
+Use CORREL's `A=B=1` so its `P₀` starts at `L¹⁹`, **not** the higher cutoff of §1 here. Require exactly `⌊rw⌋−K` prime divisors from its `P₀∩𝓜` (fixed K bands in 𝓜), without restricting other primes of its `P₀`. The independent cost exponent is `D_τ(r)≤D(r)+.000001` by Stirling. Use the proof of its profile theorem with `(log Y)^.05/2` as band start. Its CRT and deterministic estimates are unchanged at Y: `Y=p^{.05+o(1)}`, `log Y∼.05L`, all lengths and conductor inequalities have the same fixed slack. This argument uses only finitely many r. By (15) the exceptions are negligible at the unweighted mass of the selected profile. Remove the exceptions of COVER §2 (`A=30,K=2` there, `γ=rℓ−.0002`), and c with some j producing a square of a 𝓜-prime in N or a common 𝓜-prime of F and N. The latter two cost `O(L^{−17})` by CRT, since a common prime divides `1+64p j²` as in COSINE §3. These removals are harmless: (12)–(13) imply `I≤.676` and `Δ≤.458`.
+
+On the retained profile, for each fixed j the unweighted mass with the prescribed count but insufficient sign rank from the 𝓜-primes of c is at most
+
+    L^{−D(v)−I−D(r)−(v−r)ℓ+3η+o(1)}.                                (16)
+
+This is the unweighted calculation of COSINE §3 (6), with **all** of 𝓜 used for columns. Explicitly, a nonsquare obstruction `1<f≤√N`, `f|N` forces `(l/f)=1` on every column prime l. The full F profile is retained; the simultaneous hit lists for c, F and N off f have total union mass `3τ w+o(w)` and the c-list must use the positive half of its `τ w+o(w)` mass, by GRH for `(·/f)`. As in DUAL §3, summing `1/f` for these classes and convolving the `ω_𝓜(f)` hits with the remaining N-list costs `L^{η+o(1)}2^{⌊rw⌋}`. With exact c and F profiles this gives (16) using `D_τ(v),D_τ(r)≥D(v)−η,D(r)−η` respectively. The Bonferroni and rounding estimates are unchanged since the extra modulus is at most `p^{.025+o(1)}`. No columns are deleted. Summing (16) over j and dividing by the available count costs `o(L^{−.2177−Δ})` by (15). Thus an actual c has a compatible j.
+
+Choose a squarefree `g|c` from these columns with `−4pg` square modulo N by DUAL §1. COVER now gives `d∈(Z,2Z)` with `N|d²+4pg` since `N L^{−γ}≤8Y L^.1662<Z`, again lifting the circle periodically as needed. For the last two locks of (10) the levels are
+
+    (p+4b²s²c²)/n,        (p+4(cj)²d²/g)/N.
+
+Take respectively `(G,u)=(1,bs c),(g,(cj/g)d)`. These are exactly the elementary credit and debt identities of §6. All four levels satisfy the bounds checked in §5, since all multiplier and scale changes are log powers. Thus the four debts really are the unrestricted minima; their distinct sizes force distinct levels. This completes (10). ∎
