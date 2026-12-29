@@ -4,7 +4,9 @@
 
 Result: On the terminal tables behind RELAY §§4–7, at a **fixed** p, even one favourably chosen table solution per donor q transfers by a bounded-degree algebraic reading at only `O(H exp(−c (log H)^β))` inputs per H, unless all three returned slots are already donor-independent algebraic candidates (§§1–3).
 
-Label: PROVED (elementary, including a plane-curve determinant estimate in §2; uses PNT for auxiliary primes). The comparison with the available supply is relative to [RELAY](RELAY.md) §§4–7 at `397dfcfb6` and its inputs; no dependence of the upper bound on the lower bound. No priority claim.
+Result: **Even when α<1, with the original much smaller RELAY exceptions**, one can delete all table solutions giving any non-old success at p and still supply every active local request (§4). In an arbitrary progression of cost `Z^{O(1)}` even one non-old success still costs a relative power of Z, aside from private-prime resonances reducible to an explicit list (§5).
+
+Label: PROVED (elementary, including a plane-curve determinant estimate in §2; uses PNT for auxiliary primes). §4 relative to [RELAY](RELAY.md) §§2–7 at `397dfcfb6` and its inputs; no dependence of the upper bounds on the lower bound. No priority claim.
 
 Scope: A necessary cost of using a positive fraction of the donor inputs; not a no-go for using **one** specially chosen q, a witness outside the tables, or arbitrary arithmetic on a donor. The bound even allows choosing q and the best answer, all local targets and the reading from a menu after seeing p. The menu must be shared over q. No proof or disproof of ordinary ES.
 
@@ -62,4 +64,41 @@ Factor the equations over ℚ before any specialization and fix a selected irred
 
 For general translated intervals use x=k first. For fixed `G,d,j`, k lies in an interval of length `≍H/(W₁W₂W₃)`, with translated start allowed in §2. All factors depending on k are thus disposed of by the same argument. For the remaining readings **all three selected factors are independent of k**: count the exceptional `G,d,j` triples by the three-dimensional version of the preceding paragraph, then multiply by the uniform upper bound for the number of k per triple. This proves the theorem. ∎
 
-In particular, at `β=(1+α)/4` the saving is superlogarithmic. Whenever RELAY supplies a requested active local cylinder on almost all primes in a donor dyad, even reading the best solution among its actual tables cannot give a positive-relative-density transfer except via the old candidates. This does **not** preclude finding one rare transfer among all the inputs: the upper count still grows almost linearly.
+## 4. Prune before the donor moment
+
+For `β=(1+α)/4<1/2` the exception allowance in RELAY is much smaller than `H/Z^C` for **every** fixed C, if η is small. This makes deliberate selection of a rare donor family quite reasonable. The first theorem does **not** rule out using that difference. But even on a family so rare one must use something beyond the local supply guarantee.
+
+**Pruning theorem.** Fix p and a menu of `≤Z^ε` readings of §1, ε sufficiently small in terms of B,D,β. In RELAY §§4–7 (each separately, using the β of its construction), discard **all** table answers (1) on which any of these readings can return a positive integral ES triple at p with any non-old slot. All the indicated local supply conclusions still hold off
+
+    O(H exp(−U^{(3−α)/4−η}))
+
+exceptional donor primes in the interval, under §1's size conditions. The exceptional set can depend on p and the menu. In particular any family fixed for this experiment, of size larger in order than the exception allowance and with the requested cylinder active throughout, still has untransferable answers (except possibly by old candidates) at almost every one of its primes. The statement even allows selecting the request separately at each prime from the simultaneous list.
+
+**Proof.** From §3, for each fixed selection of irreducible factors involving k, first remove from the indices the exceptional hypersurface in `G,d,j` for a k-dependent factor. Off it, a k-dependent selected factor has no k-constant root. By §2, `H^{1−c₂}` donor inputs suffice to cover all such successes, for some fixed `c₂>0`: k-length `H^{1−o(1)}`, only `H^{o(1)}` possible triples of index parameters and readings. Set these **inputs** aside at the end. If all three selected factors are independent of k, remove from the indices every `G,d,j` giving any success with a non-old slot for the selection. Both index deletions depend only on `G,d,j`, not on q. They can be used without knowing whether p is soluble.
+
+We need the size of these index deletions in the conditional **intensity**, not just in a box. For each reading either deletion is contained in the union of:
+
+1. a set of `G,d` of relative size `O(Z^{−c₃})` per dyadic rectangle, with every j allowed;
+2. for each remaining `G,d`, a set of j of relative size `O(Z^{−c₃})` **in any fixed progression** of step `s≤Z^{.003}` on each full dyad in the RELAY j range, with some fixed `c₃>0`.
+
+Indeed a hypersurface has this property by viewing its equation first in j. For a k-free selection involving j use §3 first with j, i.e. §2 after `j=j₀+s t`, whose line length is still `≥Z^.008` since `j=(sr+1)/(4Gd)≥Z^.9` in RELAY. For the remaining selections apply §§2–3 to the two variables G,d. Enlarge to full dyads throughout. The number of dyads costs only powers of U.
+
+Here are details on returning to [RELAY §6](RELAY.md), which covers all the local columns. At fixed small digits, disregard the local restrictions except that `G=A g`, `d=D₀ a` (RELAY's D is denoted by D₀), `s=n s₀`,
+
+    s₀|q+4Gd²,      (s₀,2d)=1,      s₀≤Z^.002,      m=s r=4Gd j−1.
+
+The possible n and additional multiplicities from the local data cost at most powers of U. For fixed `G,d,s` the last requirement restricts j to one progression mod s or is impossible. A full admissible-size j dyad with lower end J costs at most `O(1/(Gd))` in reciprocal r weight, even dropping primality: at most `O(J/s)` choices, each of weight `O(s/(Gd J))`. For deletion 2 this gains `Z^{−c₃}`. Put `V(G,d)=#{s₀}` satisfying the two small tests and bound above. Uniformly in the digits,
+
+    Σ_{G,d} V(G,d)²/(Gd) ≪ U^{O(1)}.
+
+Indeed enlarge G,d to all integers in their ranges. For fixed d two s₀'s force at most one class of G modulo their lcm `l≤Z^.004` since `4d²` is invertible. This costs `O(U/l)` harmonically since `G≥Z^.009`; sum `τ(l)²/l` as in RELAY §2. Thus deletion 1 by Cauchy and deletion 2 directly together cost at most `U^{O(1)} Z^{−c₃/2}` per reading. Even after the menu union this is negligible versus RELAY's worst inverse-logarithmic lower intensity. The same computation applies to §§4–5 directly (`n=1` in §4).
+
+Consequently the pruned conditional intensity still has the same upper and lower bounds to log factors. Deleting these fixed indices preserves disjointness at a private prime and the periods of all retained tests; use the **pruned** centering in RELAY §3. The interval moment and simultaneous union over the polynomial-in-U requests are unchanged. Add back the `O(H^{1−c₂})` inputs set aside as exceptions. This proves the claim. ∎
+
+## 5. Even the best answer on a progression
+
+For the actual terminal tables of RELAY §§4–7 restrict q to **any** one residue modulo `M≤Z^C`, C fixed. Excluding the explicit candidates below, the actual count of q with any non-old success is `O_{B,D,β,C}((H/M) Z^{−c₄})`, some fixed `c₄>0` per reading. This is an upper bound over **integers**; to compare with available primes one must separately check the prime population.
+
+Indeed k-dependent successes not on an exceptional hypersurface already cost `O(H^{1−c₂})` by §4. Otherwise count exceptional `G,d,j` with weight `gcd(m,M)`: the number of k in the q progression per triple is `O(H gcd(m,M)/(M Gd j))`, by solving the linear congruence and `M Gd j=H^{o(1)}`. If `r∤M`, `gcd(m,M)≤s≤Z^.003`; majorize the weight by the sum of b over divisors `b|M`, `b≤Z^.003`, `b|4Gd j−1`. For fixed G,d and b the j count in a full dyad J is `O(J/b)` by the single progression, cancelling b, with the extra saving `Z^{−c₃}` for deletion 2. For deletion 1 take the saving in the G,d count instead. Summing over `τ(M)=Z^{o(1)}` possibilities and the dyads gives the bound.
+
+**Resonance.** For `r|M` one must allow extra candidates. There are at most C possible private primes r. For each, the AP fixes `4Gd²` by `q≡−4Gd² mod r` and `0<4Gd²<r`. For each local table normalization `G=A g, d=D₀ a` divide by `4A D₀²`, then take the squarefree kernel to recover g, hence a. Also `s<4Gd` is fixed by `s r≡−1 mod 4Gd`, so j is known. There are only polynomially many normalizations in U. Substitute the resulting `G,d,j` into each reading. All integer roots identical in k (for nonzero equations) are the extra candidates, at most `D³` triples per specialization, testable from the progression before seeing any donor. By §2 the other successes cost `O(H^{1−c₂})` inputs as before, adjusting `c₂` for log factors. This proves §5. In particular one cannot simply assume that all algebraic transfers are rare *relatively* on a chosen progression: planting an entire table index in its modulus can collapse the three parameters.
