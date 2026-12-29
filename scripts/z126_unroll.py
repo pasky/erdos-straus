@@ -102,7 +102,7 @@ def lists(p):
             yield Walk(x, s - x, n), (a, b, h)
 
 
-def separate(p, left, right):
+def separate(p, left, right, cap=500):
     # Targets 0,1,2,3 compare X:X, X:S, S:X, S:S. Target 4 compares S/N:S'/N'.
     pending = {(i, j, k) for i in range(len(left)) for j in range(len(right))
                for k in range(5)}
@@ -110,7 +110,7 @@ def separate(p, left, right):
     for w in left:
         a = w.ratios(p)
         assert all(w.n != v.n and a.isdisjoint(b) for v, b in zip(right, ratios))
-    for m in range(2, 501):
+    for m in range(2, cap + 1):
         first = {i: left[i].classes(p, m) for i in {i for i, _, _ in pending}}
         second = {j: right[j].classes(p, m) for j in {j for _, j, _ in pending}}
         new = set()
@@ -216,6 +216,20 @@ def small():
             assert any(prod % q == 0 for q in banned)
             count += 1
     assert count == 9
+    # R2: two universal starts, and the tie in the second component.
+    start = Walk(2173, 3445, 2)
+    t = (p + 3) // 4
+    right = Walk(t, t * (2 * t - 1), 2 * t * t)
+    tie = Walk((p + 1) // 2, (p + 1) // 2, p + 1)
+    assert table[start] == (3362, 2809, 1)
+    assert table[right] == (2, 1, 1) and table[tie] == (p + 1, 1, 1)
+    print('2521: last separating modulus', separate(p, [start],
+                                                     [v for v in table if v != start], 1200))
+    no_payment(p, start)
+    for w, i in ((start, 54), (right, 30), (tie, 26)):
+        x, y = w.at(p, i), w.at(p, i + 1)
+        assert gcd(x, y) % 159 == 0 and (x + y) % 318 == 0
+    assert p + 23 == 4 * 2 * 2 * 159 and (2 + 159) == 23 * 7
     unramified(p, alt, 29, 28, -3)
     assert alt.at(p, -2) == 23024739718 and alt.at(p, -2) % 58 == 0
     assert p + 31 == 4 * 11 * 2 * 29 and 15 * p + 1 == 4 * 326 * 29
