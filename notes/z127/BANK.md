@@ -10,9 +10,9 @@ Scope: Prescribed p, varying the offset. The primes in the list are actual facto
 
 Review: none. Cross-review owed.
 
-Triage: candidate RECORD extension of the K_sub row only, subject to review. Not a published record claim.
+Triage: RECORD (repository comparison, qualifier in the K_sub row only). Not a published record claim.
 
-STATUS delta: if accepted, qualify the LEAST bound: “At some such window even full unit generation for all sufficiently large p (BANK §§1–5, additionally rel. (G) and primitive large sieve; no effectivity claimed), not with actual divisor budgets.”
+STATUS delta: after the effective LEAST result: “At some such window even full unit generation for sufficiently large p (`notes/z127/BANK.md` §§1–6, additionally rel. PNT, (G) and primitive large sieve; no effectivity claimed), not with actual divisor budgets.”
 
 |Screen|Where|
 |---|---|
@@ -83,7 +83,7 @@ The following two elementary estimates handle common factors of group orders. Pu
 
 ## 4. Large least nonresidue
 
-Let ℓ be the least quadratic nonresidue of p. Use §2 excluding ℓ, and choose a large absolute A for (2) at `X=exp(A D)`, `C₀=600`. A list V has product F at most `exp((400+o(1))D)`. Suppose `ℓ>X³`. By the proof of LEAST §2 the primes q with
+Let ℓ be the least quadratic nonresidue of p. Use §2 excluding ℓ in **both branches**, and choose A sufficiently large for (2) at `X=exp(A D)`, `C₀=600`, with `exp(600D)<X^.1`. Throughout we can take p so large that `T≥13`. A list V has product F at most `exp((400+o(1))D)`. Suppose `ℓ>X³`. By the proof of LEAST §2 the primes q with
 
     ℓ≤q≤p^(θ+ε/2),      (q/p)=−1
 
@@ -107,7 +107,7 @@ Now suppose `ℓ≤X³`. At `p≡5 (8)` simply take `k=3`, `x=(p+3)/4` even and 
 
 For `p≡1 (8)` use **both lists excluding ℓ** as in §4, even if `Y≤ℓ≤2Y`. Choose `X′=exp(A′D)` with A′ large for (2) relative to `C₀′=3A+600`. In this section ψ refers only to the possible exceptional character at level `exp(C₀′D)`, not the level in §4. The resulting k is `exp(O(D))`. At this scale use `m=lcm(U,ℓ) F`, choosing a list V with the possible exceptional conductor not dividing m unless it divides `lcm(U,ℓ)`. The aim is `k=t₁⋯t_j≡−p mod m`, with j either two or three. Take three if ψ has conductor dividing m and `ψ(−p)=−1`, otherwise two. For three prescribe every `t_i≡3 (4)`; for two prescribe 3 then 1 mod 4. Thus the local square groups will have pairwise coprime orders once odd coincidences are removed.
 
-Here are the class choices in detail. At every odd prime of m the product of the residues must be `−p`. Avoid 1 at all but possibly the last position. If necessary reserve one prime d in the conductor of ψ tending to infinity (take its largest odd prime), to set the required ψ signs. Such a prime exists since the 2-part divides 4 and the odd part is squarefree. At the other primes fix the first `j−1` residues different from 1, the last determined by the product, subject to these extra rules:
+Here are the class choices in detail. At every odd prime of m the product of the residues must be `−p`. Avoid 1 at all but possibly the last position. If necessary reserve one prime d in the conductor of ψ tending to infinity (take its largest odd prime), to set the required ψ signs. Such a prime exists since the 2-part divides 4 and the odd part is squarefree; in particular `d>13` eventually. At the other primes fix the first `j−1` residues different from 1, the last determined by the product, subject to these extra rules:
 
 * The sign column of ℓ, with entries `(ℓ/t_i)`, has product `(-k/ℓ)=(p/ℓ)=−1`. Choose `j−1` different auxiliary primes from 7,11,13, excluding ℓ and d. For each, the first `j−1` signs can be prescribed arbitrarily by reciprocity, still avoiding 1; the total product is fixed by the same reciprocity formula. Choose these columns so that, after multiplying each negative-product column by the ℓ column, the resulting columns form a basis of the positive-product hyperplane. For j=2 take the adjusted column `(−,−)`; for j=3 take `(−,+,−)` and `(+,−,−)`. Prescribe the first `j−1` signs in each column, undoing the ℓ adjustment before imposing the residues. The last sign follows from the required product. If the signs of ℓ are needed to do this, set its first residues first. When `d=ℓ` there is no circularity: the auxiliary primes are then smaller than ℓ so already have positive product.
 * At d assign the first `j−1` residues the Legendre signs needed to make their full ψ values negative, still avoiding 1. The last ψ value is then automatically negative by the choice of j.
@@ -120,7 +120,7 @@ In either construction first prescribe the signs of (1). In §5 start with the p
 
 It remains to pay an arbitrary square modulo k using squares of the list letters. Their projections generate all the local square groups by §2. These have pairwise coprime orders `(t−1)/2`, so their product is generated as well. In §5 reducing each exponent modulo the order of the product already gives `exp(O(D))`. In §4 the symmetric cube on the first bank of radius `exp(O(D))` projects onto all squares at q by §2. Its image in the square group at k thus has relative size at least `1/h`. The same diameter and translation argument as in §2 costs at most another factor `O(h)=exp(O(D))`. This proves (1).
 
-**Limit.** At the very same window the required class is reached with only small primes supplying extra copies. But the product bound on the alphabet is also the obstacle: for any fixed power of x, its divisor count is `p^o(1)` and cannot cover every unit class if k has polynomial size. Full coverage is therefore not a strategy for removing the excess. One needs targeted control for −1.
+**Limit.** At the very same window the required class is reached with only small primes supplying extra copies. But the product bound on the alphabet is also the obstacle: for any fixed power of x, its divisor count is `p^o(1)` and cannot cover every unit class if k has polynomial size. Thus in the polynomial-size regime full coverage cannot remove the excess: one needs targeted control for −1. This counting argument does **not** preclude full coverage for subpolynomial k, in particular in §5 where `k=exp(O(D))`.
 
 **Even exact full generation can miss at that window (elementary).** At `p=2521`, `k=11`, `x=633=3·211`, the factor `211≡2` has order 10 and `211⁵≡−1`. But the divisors of `px` give only `1,2,3,4,6 mod 11` (`p≡2`), disjoint from their negatives. There is no integral completion with this x: `(ky−px)(kz−px)=(px)²` would give a positive divisor of `(px)²` congruent to `−px`, hence on dividing by px a ratio of two divisors of px congruent to `−1`. This is a fixed-window example, not a prime missing ES, nor an instance of the asymptotic construction.
 
