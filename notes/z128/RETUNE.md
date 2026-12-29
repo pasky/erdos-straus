@@ -113,12 +113,20 @@ Use `n=⌊ε L/(4R W)⌋`, `T_i=B^{R(n+1−i)}`, `0≤i≤n`. All scales fit (4)
 
 where `v_*` is the fixed root for G divided by P modulo q. Thus on every step the exact old and new lifts differ by a multiple of `qP`, the level changes by a multiple of `4q F D_i`, and the entire reserved P is paid by the end, not just its radical left in the generated group. Even the rough factors `v_i` decrease by at least B at each step since `u_i=P v_i` and (3) holds. The remaining `v_J=h_J` still exceeds B.
 
-## 4. Last step (Assessment)
+## 4. Last step (Assessment and elementary criterion)
 
 The proof can retune after **any** incoming factorization, even to pay a prescribed `D≤B` unrelated to the previous levels. This is also its weakness. The guaranteed small factors can be put in by the lift, and the numerical saving spends a fresh interval of levels each time. At the end (3) still leaves large unpaid factors, not another reservoir of smaller guaranteed levels. The guard deliberately does not protect against a large-credit payment: such a payment at one of these k would solve ES. Full generation or many starts cannot supply it ([BANK §§6,8](../z127/BANK.md), [CAP_ZERO §3](../z81/CAP_ZERO.md)).
 
-Keeping the exact `G,u` would require a divisor `k′` of `p+4G u²` in `−p mod 4G u`, or equivalently the complementary divisor in `−1 mod 4G u`. That also requires a solution denominator divisible by every marker ever paid. A better next test is to **release D** and pay the whole remaining h instead. For instance at a clean `m=1` end, with `h>B`, look for `G′` and `1≤w≤B` prime to p with
+Keeping the exact `G,u` for full payment would require a divisor `k′` of `p+4G u²` in `−p mod 4G u`, or equivalently the complementary divisor in `−1 mod 4G u`. That also requires a solution denominator divisible by every marker ever paid. A better next test is to **release D** and pay the whole remaining h instead. For instance at a clean `m=1` end, with `h>B`, look for `G′` and `1≤w≤B` prime to p with
 
     Q″ | p+4G′ h² w²,       Q″ ≡ −1 mod 4G′ h.
 
-This gives `k′=(p+4G′ h² w²)/Q″ ≡−p mod 4G′ h`, hence a new root `h w` with unpaid part dividing w. Here we may drop `k′<p` from (1): the algebra in (2) only needs `p∤k′`, automatic for `p∤G′w`. It pays directly at `w=1`, and even variable w would give a decrease below the guaranteed endpoint range. We have no proof of this test. The supply argument moves k *before* learning the rough part of its root, not after. Neither the short-lift window nor the rich BANK level is assumed universal.
+This gives `k′=(p+4G′ h² w²)/Q″ ≡−p mod 4G′ h`, hence a new root `h w` with unpaid part dividing w. Here we may drop `k′<p` from (1): the algebra in (2) only needs `p∤k′`, automatic for `p∤G′w`. It pays directly at `w=1`, and even variable w would give a decrease below the guaranteed endpoint range.
+
+**If retaining q in either factor** and `G′≤F B`, the preceding test is equivalent to the following single switch on the *old* product:
+
+    some Q″ | k Q′ = p+4G D² h²   satisfies   Q″ ≡ −1 mod 4G h.          (7)
+
+Indeed `q|k′ Q″` requires `G′ w²≡G D² mod q`. Both sides are below q since `F B³<q` in each branch. Thus they are equal; squarefreeness of G gives `G′=G j²`, `jw=D`, proving necessity. Conversely (7) permits `G′=G`, `w=D`. The old Q′ itself cannot work, since `Q′+1=4G D b` with `(h,G D b)=1`. Thus even before full payment it matters which divisors of the exact root product occur. In particular with `D=9` (allowed on its own by §1) strengthening (7) to `−1 mod 12G h` already gives cap at most one: `3h|x′/G`, so with the same `u=9h` the remaining cofactor divides 3 and both paid slots are multiples of 3. In (2) if that cofactor is 3 then `3∤a b` in the new state, and `3∤G` by the choices of F, giving reduced square denominator 9.
+
+We have no supply of (7) or of the unrestricted test, even varying the anchor and terminal data. The argument moves k *before* learning the rough part of its root, not after. Neither the short-lift window nor the rich BANK level is assumed universal.
