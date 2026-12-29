@@ -8,6 +8,8 @@ Label: PROVED rel. Dirichlet GRH (Lean-checked input reported in [z84 LIT_SCOUT]
 
 Scope: Three jointly constructed levels at prescribed p, not arbitrary launches, not a descent from a minimum. No cap or ES conclusion.
 
+Result (§4): For almost all input primes, uniformly in the launch, almost all eligible choices of R forbid the terminal equality for **every** B on that pivot, even though (1) is still available. PROVED by elementary counting (relative density by fixed-class PNT; counts of eligible R by the same GRH estimate). The same obstruction applies at a supplied R irrespective of the next search method **if it requires a completion on any of R's three faces**. Not an exclusion of choosing R adaptively.
+
 Review: none
 
 Triage: NULL (positive partial step)
@@ -41,7 +43,7 @@ At each arrow the *full* previous remainder divides the next paid projection. Al
 
     P=(Rp+1)/(4G).
 
-The condition `4GA | p+Q T` is exactly `A | P+B²` if `(A,R)=1`. For the next row `4GB | p+T U` is exactly `U≡−Rp mod 4GB`. Thus taking U=1 in that row is **exactly** `B|P`. We can pass from A to a smaller B satisfying the first constraint and insist every prime of U passes the sign, but this is not the second divisibility.
+The condition `4GA | p+Q T` is exactly `A | P+B²` if `(A,R)=1`. For the next row `4GB | p+T U` is exactly `U≡−Rp mod 4GB`. Thus taking U=1 in that row is **exactly** `B|P` (here `(R,B)=1` by `R|N(B)`). We can pass from A to a smaller B satisfying the first constraint and insist every prime of U passes the sign, but this is not the second divisibility.
 
 ## 2. Launch and short-root step
 
@@ -89,3 +91,19 @@ Indeed `X²+4G y²≡−Rp mod B` has `C_B` solutions by the elementary prime-fi
 Möbius inversion through `B^.04` leaves a positive main term `B^(.6+o(1))` by the convergent Euler product, with total error `≤B^(.54+o(1))`. For larger common divisors n, write `U=n² u`, so `(n,B)=1`. For each u there are `B^o(1)` representations of u by `X'²+4G y'²` by counting ideals of norm u in the full integers of `ℚ(√−G)` and the at most six units. For `B^.04<n≤B^.51`, there are `O(1+B^(.6+o(1))/n²)` choices for u per n by its class modulo B. For `n>B^.51` one has `u≤B^(.58+o(1))` and `n²≡−Rp/u mod B` gives `B^o(1)` choices per u since `n≤y<B`. Thus even counting all large common divisors costs at most `B^(.58+o(1))`. A primitive pair exists.
 
 Use `a=a₀,A,B` respectively in §1. The congruences prove all three factorizations of x; d,Q,T,U have split support. At row 1 the paid polynomial is exactly Q. At row 2 it is RT with `(R,U)=1`. This gives the exact remainders (1), since `T/Q≤5 exp(−.002J)` and `F₀≤E⁷⁶`. The growth after launch is important: the new unpaid Q-part dwarfs the original M. The final U, although smaller than T by a power, has **no supplied small root** of `N(a)≡0 mod U`. Using a generic root of order U and repeating §3 would cost up to `U^(1.6+o(1))`, not a decrease. No iteration to 1 follows.
+
+## 4. The cost of the auxiliary prime R
+
+The temptation is to refit B, still using `R|N(B)`, until U=1 becomes available. But **even arbitrary refitting**, without (2), faces a prior obstruction. If `B|P` and `R|N(B)` then `P/B≡−B mod R`, since `4G P≡1 mod R`. These opposite divisors would pay at the inverse face of R, with budget `(pR+1)/4=G P`. In particular choosing R at the start has already selected a label of the prospective solution, even if the successful last level T would be huge compared with R.
+
+**Quantitative test.** At all but `O(X/log⁴ X)` primes `p≡1 mod 8` in `(X,2X]`, **at most `log⁸ X` primes `R≡3 mod 4` below `X^.01`** have any ES solution at even one of the slots
+
+    (p+R)/4,      p(R+1)/4,      p(pR+1)/4.                        (3)
+
+Thus for those p, for every M and every G in §2 the obstruction covers all but a vanishing fraction of the eligible R: we have `≥E^(9+o(1))` choices by GRH. Each such R, including the obstructed ones, allows the partial chain (1). The bound on (3) is not new as a scale: it also follows from the count of solutions on average (see [STATUS](../../STATUS.md) §1A). Here is a direct proof adapted to these labels from [SCARCITY](../z128/SCARCITY.md) §§1,4.1.
+
+After subtracting the indicated term the coprime remainder is `R/N` with N equal respectively to `p(p+R)/4, p(R+1)/4, (pR+1)/4`. Thus we need two divisors of N with sum zero mod R, by factoring `(Ry−N)(Rz−N)=N²` and reducing `(Ry−N)/N`. For the middle slot, writing `A=(R+1)/4`, a ratio using only A is impossible since `a b|A` implies `a+b≤A+1<R`. So each of `≤τ(A)²` pairs of divisors fixes a p-class mod R. The total is `≪X log⁴ X` by summing `τ(A)²/A` (bounded by the harmonic sum of the fourfold divisor function).
+
+For the first slot write `abc=(p+R)/4`; after canceling and possibly reversing, either `R|a+b` or `R|pa+b`, the latter implying `R|4a²c+1`. For the third slot write `abc=(pR+1)/4`, `R|a+b`, so also `R|4a²c+1,4b²c+1`. Designate the largest variable w and the other two s,t. On the third slot one of the displayed divisibilities avoids w. Therefore for fixed s,t at most `O(log X)` primes R occur, by counting prime factors of that positive polynomial. For each of them `4stw≡1 mod R` gives one class, costing `O(X/(st))` possibilities since `w≪XR/(st)` and `XR/(st)≫(XR)^(1/3)≫R` in nonempty cases. On the first slot a divisibility avoiding w works the same way, without the progression condition since `w≪X/(st)`. Otherwise for each R the displayed polynomial determines at most two unit classes of w, costing `O(X/(Rst))` since `X/(st)≫X^(1/3)`. Summing the harmonic bounds gives `≪X log³ X` for these two slots. Markov proves the assertion. This obstruction also holds on soluble inputs: e.g. impose `p≡1 mod 840`, `p≡−3 mod 44`, so 11 pays at 3 and fixed-class PNT applies.
+
+**Next test.** A switch avoiding the fixed-R obstruction need not choose a new R first. Given a split U from §3, choose a root `v` of `N(v)≡0 mod U`, write `H=N(v)/U`, and refit at `U V` by `V≡−pH mod 4Gv`. To pay, the exact condition is `V|H`, not just split support or small V. In particular a direct exit demands `p(H/V)≡−1 mod 4Gv` (since `V` is a unit modulo `4Gv`). This last factor is a new prospective label, not R. I do not have a way of forcing its occurrence. Even to repeat a power drop by the norm argument one would want a root `v≤U^(.62)` for some U, in addition to the local sign restrictions and coprimalities: then a norm of order `v^(1.6+o(1))` could still be smaller than U. The signed residue at each prime of U supplies no such short simultaneous root.
