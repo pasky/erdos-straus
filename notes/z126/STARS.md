@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: Above offset 7 one adjacent product rounds to a smaller active product. Activation works for **any** D; every row with `j(j−2)<p`, including 3 and 7 in §2, already has every factorization active, so the endpoint gives no leverage. Only the prescribed shared `t≥2` or retained adjacent powers can carry input data, at uncontrolled padded cost. Among symmetric cost-three minima at 231961 a component closed under arbitrary end- or product-preserving changes misses both types; at 285121 even keeping **any turn** can isolate a symmetric minimum within the symmetric cost-≤3 pool. Different asymmetric cost-two (balanced 5+5) bridges escape both controls. All §§3–5 escapes are at Type II primes and are not selection evidence.
+Result: Above offset 7 one adjacent product rounds to a smaller active product. Activation works for **any** D; every row with `j(j−2)<p`, including 3 and 7 in §2, already has every factorization active, so the endpoint gives no leverage. Only the prescribed shared `t≥2` or retained adjacent powers can carry input data, at uncontrolled padded cost. Among symmetric cost-three minima at 231961 a component closed under arbitrary end- or product-preserving changes misses both types; at 285121 even keeping **any turn** can isolate a symmetric minimum within the symmetric cost-≤3 pool. Different asymmetric cost-two (balanced 5+5) bridges escape both controls. All §§3–5 escapes are at Type II primes and are not selection evidence. **R2:** on a failed terminal row a five-switch approach to label 2 can be replaced at every compatible factorization without cost increase (every factorization at 3). Its existence confines all interior 2's on unrestricted odd minima to depths 5 from either end. The raised product in §7 either gives a direct two-to-one join or has a specific residue defect; an order-three cycle on the cofactor forces Type I even where Type II misses.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [UNWIND](../z120/UNWIND.md) §9 Thm 9.1, [THREE](../z122/THREE.md) §8, [TILT](../z124/TILT.md) §§1,4 and the local dictionaries cited below. CERTIFIED finite arithmetic in §§3–5, cost-≤3 enumerations relative to TILT §§1,4 (rectangle positivity, determinant and minimum-sum shuffle bounds); one author Python engine and independent Opus checks as below.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [UNWIND](../z120/UNWIND.md) §9 Thm 9.1, [THREE](../z122/THREE.md) §8, [TILT](../z124/TILT.md) §§1,4 and the local dictionaries cited below. CERTIFIED finite arithmetic in §§3–5, cost-≤3 enumerations relative to TILT §§1,4 (rectangle positivity, determinant and minimum-sum shuffle bounds); one author Python engine and independent Opus checks as below. R2 §§6–8 PROVED rel. TILT §§1,3 and its positive-word inputs for the return dictionary; §7 arithmetic elementary. §8 finite examples CERTIFIED by one author Python script.
 
-Scope: At a prescribed prime; contraction of the **offset**, not of the cost or even of cost at a prescribed midpoint. No claim that cost three exists in general or that the terminal rows 3 and 7 pay. No proof of Type II or ES in general.
+Scope: At a prescribed prime; contraction of the **offset**, not of the cost or even of cost at a prescribed midpoint. No claim that cost three exists in general or that the terminal rows 3 and 7 pay. R2 takes the unrestricted odd minimum, not the symmetric one. The new exit is conditional on actual divisors or a cofactor cycle, not guaranteed even when an approach exists. No proof of Type II or ES in general.
 
-Review: [Opus](../../data/z126/xreview/REVIEW_STARS_OPUS.md) `811e412a5` at `e666ff09fa` on §§1–2 and 5, ACCEPT-WITH-FIXES (F1–5 applied; the unguarded example's zero is a **truncated** quotient). Hand proof check, exact rational §2 branch tests at primes 1 mod 4 in `[97,6000]`, `D≤3000`, small-prime 3+3, 5+5 and bridge checks, 88729 balanced enumeration and bounded 3+7 controls. Upstream theorems used as stated. [Opus B](../../data/z126/xreview/REVIEW_STARS_OPUSB.md) `ce1306f18` at `e666ff09fa` on §§3–5, ACCEPT-WITH-FIXES (1–6 applied). Independent symmetric word sets at all tabulated primes, extra TILT-free partial boxes, both-type row, closure, bridge and ES-triple checks including direct eight-step enumeration at 88729. ORBIT and SEAM replayed through author code only. No re-audit of private-gap/pivot dictionaries or EISEN.
+Review: [Opus](../../data/z126/xreview/REVIEW_STARS_OPUS.md) `811e412a5` at `e666ff09fa` on §§1–2 and 5, ACCEPT-WITH-FIXES (F1–5 applied; the unguarded example's zero is a **truncated** quotient). Hand proof check, exact rational §2 branch tests at primes 1 mod 4 in `[97,6000]`, `D≤3000`, small-prime 3+3, 5+5 and bridge checks, 88729 balanced enumeration and bounded 3+7 controls. Upstream theorems used as stated. [Opus B](../../data/z126/xreview/REVIEW_STARS_OPUSB.md) `ce1306f18` at `e666ff09fa` on §§3–5, ACCEPT-WITH-FIXES (1–6 applied). Independent symmetric word sets at all tabulated primes, extra TILT-free partial boxes, both-type row, closure, bridge and ES-triple checks including direct eight-step enumeration at 88729. ORBIT and SEAM replayed through author code only. No re-audit of private-gap/pivot dictionaries or EISEN. R2 §§6–8: none yet.
 
 Triage: METHOD-CX / BARRIER-SCOPED
 
@@ -16,10 +16,10 @@ STATUS delta: none
 
 | Screen | Check |
 |---|---|
-| F1 odd squares | The symmetric odd supply uses a negative center, hence a nontrivial sheet character; not available on units at a square. The inequalities alone do not supply that character. |
-| F2 numerator eight | Two width-two shears give 4, not the even ET multiplier required to transfer Type II to 8. No such restriction or 8-payment at 241; 131 outside the prime class. |
-| F3 composites | The actual-start theorem uses the prime-level return and completion theorems. At 4545 the formal word `(1,3,7,1,1,10,1241)` and its reverse have winding three with unit TILT labels, but no formal one exists (control from the MIN lane; Type II absence in EISEN §9). Even all-unit formal positivity is not an induction to cost one. |
-| F4 restricted | Winding one decodes **full** II, not ★ or symmetric `II₁`. At 3361 the checker gets no symmetric one but verifies `(1,290,29),(841,10,29)`. Both types are allowed at a tested product. |
+| F1 odd squares | The symmetric odd supply uses a negative center, hence a nontrivial sheet character; not available on units at a square. The inequalities alone do not supply that character. Nor is the R2 donor or cofactor orbit asserted available on squares. |
+| F2 numerator eight | Two width-two shears give 4, not the even ET multiplier required to transfer Type II to 8. No such restriction or 8-payment at 241; 131 outside the prime class. R2 uses the exact factor `4ad`, with no extra parity condition. |
+| F3 composites | The actual-start theorem uses the prime-level return and completion theorems. At 4545 the formal word `(1,3,7,1,1,10,1241)` and its reverse have winding three with unit TILT labels, but no formal one exists (control from the MIN lane; Type II absence in EISEN §9). Even all-unit formal positivity is not an induction to cost one. R2 uses prime realization, `p≡1 (24)` (also excludes 3537), and actual paid cofactor ratios; no inference from turn units. |
+| F4 restricted | Winding one decodes **full** II, not ★ or symmetric `II₁`. At 3361 the checker gets no symmetric one but verifies `(1,290,29),(841,10,29)`. Both types are allowed at a tested product. The cycle exits at 27 and 35 in §8 require leaving Type II at those products. |
 
 No average, fixed covering menu, sign-to-class inference or subgroup completion. The modulus of the final test is the actual offset; the second test in §5 involves the actual divisors of a changed integer at a shift determined by the two arms. The product contraction uses no payment hypothesis. It cannot itself solve the tied-modulus problem.
 
@@ -192,4 +192,83 @@ The first exits by I as in §3. The second keeps the two new starts `119,599` on
 
 **Limit.** At `88729`, `F=(141,1,1,1,9,1,158)` is the only symmetric three on its failed product, `e=383`. Keeping either end forces the other by the slope inequality. For (8) only `v=y=1` can have `R<a+d`: there `a=225,d=242,R=337`; increasing either power once already violates it and `R−a−d` is increasing in both. The only possible `(k,i)` are `(1,2),(2,1)` by (8), giving `j=311,243`, respectively. Neither passes (9). In fact **no** cost-two pair starts there, even unbalanced and without requiring a product drop. To replay this stronger exclusion `two_at` takes all four-step arms as in §3 **without** the middle mirror bound, and joins to all reversed four-step arms by the two neighbor congruences and parity of TILT (3). Both orientations of the second arm are tried and when a tape is empty on the first arm its initial power is checked after joining. Completeness follows by cutting the small-label shuffle after four steps. This does not exclude other starting pairs at this prime.
 
-**Remaining gap / next test.** Neither offset contraction to 3 or 7 nor arbitrarily many high-cost starts implies (2). Both rows already miss simultaneously at `231961`. For a cost-sensitive attempt, keep the full minimum family rather than prescribing one member. On the branch `e≥11` try **all** `t|D` and round to `N_t=t(⌊pD/(qt)⌋+1)` instead of just N, asking for a refit on the smaller product at no higher cost or a type change. There is a strict arithmetic drop whenever `4t≤e/2` on the side in (6); there is no general activation claim for these extra roundings. At `704449, D=1296`, `t=4` gives just the successful 143, escaping the two simultaneous failures. A positive argument must also handle a family trapped at 3 and 7, e.g. by **raising** the offset on an asymmetric (8) with `Δ<0, 0<j<p` and then reducing the winding. I have no such selection argument at the global odd minimum. None of the tested primes has unrestricted odd minimum three.
+**R1 gap / next test.** Neither offset contraction to 3 or 7 nor arbitrarily many high-cost starts implies (2). Both rows already miss simultaneously at `231961`. For a cost-sensitive attempt, keep the full minimum family rather than prescribing one member. On the branch `e≥11` try **all** `t|D` and round to `N_t=t(⌊pD/(qt)⌋+1)` instead of just N, asking for a refit on the smaller product at no higher cost or a type change. There is a strict arithmetic drop whenever `4t≤e/2` on the side in (6); there is no general activation claim for these extra roundings. At `704449, D=1296`, `t=4` gives just the successful 143, escaping the two simultaneous failures. A positive argument must also handle a family trapped at 3 and 7, e.g. by **raising** the offset on an asymmetric (8) with `Δ<0, 0<j<p` and then reducing the winding. I have no such selection argument at the global odd minimum. None of the tested primes has unrestricted odd minimum three.
+
+## 6. R2: a terminal approach can change the global cost
+
+Take a prime `p≡1 (24), p≥97` and suppose (2) fails for **both** types on a row `e=3` or 7. We allow both rows to fail. Write `M=(p+e)/4`. This section concerns MIN's A approach (odd-depth label **2**), not a specified Fricke midpoint. We give the exchange argument explicitly; compare [MIN](MIN.md) §§2–3,7 at `f4a824c28` and [CORE](CORE.md) §§1–3 at `7490ccd99`. Depth counts switches, not runs including a free final digit. A terminal approach here means a **depth-five** positive prefix pair with `E₁₁=e, E_ij=2` at its tip. At first this is just algebraic, not guaranteed to occur at minimum winding.
+
+**Terminal test.** Up to exchange, all such approaches that can occur on a return are among the following; every entry on the list works as a replacement if there is any depth-five 2 to replace. Take
+
+    R ≡ 1 mod 4,    R>1,    p∤R,    J=eR,    X=(p+J)/4,
+    d | X,          d ≡ −1 mod R,     u | M,     u ≡ −d mod e.        (10)
+
+Put `a=X/d, s=M/u, W=(d+1)/R`. The two prescriptions, in undoubled powers, and the full tip data are
+
+    F=(u,(s+a)/e,W),      G=(s,(u+d)/e),
+    (E₃₂; E₂₂,E₃₁,E₂₁)=(2; R,L,2a),       L=4aW−e,    RL=p+4a.       (11)
+
+In particular the tip data do not depend on **which** compatible u is used. At 3 all `u|M` are `1 mod 3`, since otherwise (2) pays. At 7 all are `1,2,3,4 mod 7`: 6 pays II and 5 pays I since `M/u+p≡0`. Thus `a,d≥2` at 3 and `a,d≥3` at 7. The test is finite even arithmetically: `p=RL−4a=4a(RW−1)−eR≥(4a−e)R−4a`.
+
+To prove completeness orient the lengths odd, even. Both tapes have started. In shape `1+4` the second g switch gives `E₁₂=2d`, `d=ey−u` positive. The same divisor restrictions give the stated lower bound on d. The last two g powers are positive, so `E₁₄≥3 E₁₂−2e≥4`, impossible. In shape `3+2` apply (1): `4ad=p+eR`, and the third f power W gives `RW−d=1`. The case `R=1` would have `d|M` and `d+u≡0 mod e`; no-wrap excludes `p|R` on a return. Conversely (10) gives `a≡−s mod e` by `4ad≡4us`, so (11) consists of integers. Substitution proves the tip formula and positivity (or use the decreasing prefix ratios in TILT §1). In particular, if `e=3` and `R≡9 mod 12`, the single condition **`X` has a divisor `−1 mod R`** suffices for (10) at **every** u.
+
+**Global exchange.** Let r be the unrestricted least odd winding and suppose `r>1`. If even one entry of (10) exists, **every** interior occurrence of label 2 on **every** odd minimum is at depth 5 or `4r−5`. At either depth, viewing it from the near end, every entry (10) from either failed row can be inserted without increasing winding. In particular a middle `2` at depth `2r−1` or `2r+1` then forces `r=3`. This is a cost restriction, not a lower bound on the number of minimum words.
+
+Indeed at an odd depth orient the f length odd. At depth `4k+1`, the two inward neighbors are both `1 mod 4`: the f neighbor uses two even-length continuants with product `1 mod 4` and a correction divisible by four; for the g neighbor use the determinant and even diagonal neighbor. Thus at label 2 the residues mod twice the label agree with those of the one-step arm `(1),()` and with (11). The replacement works against the **unchanged** reversed complement by TILT (3): the central digits are sums of opposite neighbors divided by 2, positive even. If k is positive even, the one-step replacement saves k winding units, still odd. If k is odd and `k≥3`, the five-step replacement saves `k−1`, again impossible. At depths `3 mod 4` use reversal. By interior here we exclude depths `1,4r−1` as well as the endpoints. This proof applies at any cut, even off a minimizing shuffle. No positive-cost padding is used.
+
+**Forcing a three without assuming a middle.** If moreover some `t≡5 mod 8` divides `p+1` or `p+16`, (10) gives an actual three, hence `r≤3`. In MIN's notation this supplies the A side of `A—D` without K4. For the D side take `l=(t+3)/8` and the following prefixes (first row for `p+1`, second for `p+16`):
+
+    (2(p+1)/t),            (l,1,1,1),
+    ((p(3l−1)+2)/t),       (1,1,1,l).
+
+The second numerator times 8 is `3pt+p+16`. The tip label in both is 4 by direct continuants, the neighbors `t` and `5 mod 8` (use the determinant mod 8). From (11) take two f switches with powers `(R+3)/4,1`, through 3 to 4, leaving neighbors both `3 mod 8` by the same determinant. Join to the reversed D arm. The middle split has half-sum `1+2=3`; if `p+4` has no divisor `3 mod 4` this is least at **exact** winding three, since two labels 2 would require an intervening `3 mod 4` divisor of 2 or `p+4` by TILT (7). Thus at a hypothetical `r>3` with such a t, (10) must fail identically, not just for small R.
+
+## 7. R2: raise the offset, then spend the defect on actual divisors
+
+Use (10) and (11), whether or not a minimum is known. The raised product is `X=ad`, not the original starts product. Set
+
+    h = −d mod J,    H₀ = ⟨h⟩ in U(J)=(ℤ/J)ˣ,     m=ord_J(h).
+
+These are units by `p∤J` and `4ad=p+J`. We have `h≡1 mod R, h≡u mod e`.
+
+* If `h=1`, **II at J** via `1+d`. In fact here is the nonmonotone bridge (8) preserving all five switches of (11). Set `i=W, k=(J+L)/4`, so `B=1, 4A=p+JR, j=J`, and `Δ=(e−J)/4<0`. Because `e|W`, also `e|k`. The lists are
+
+      (u,(s+a)/e,W,k/e,d),      (s,(u+d)/e,k,W/e,a).
+
+  They have cost two. Indeed `z=a` in (9), and `J≤d+1≤X+1` ensures `J<p`. This is an actual step from a three using (11), then a one. It need not preserve symmetry or the midpoint.
+* Otherwise, if `e|R` then `m=e` (the kernel of reduction modulo R has order e). If `e∤R`, `m=ord_e(u)`. Thus **every** unpaid 3 approach has `3|R` and `m=3`; at 7 the possibilities are `3,6,7`. For `e=3`, the 3-part lost by just multiplying the two congruences for `d+1` is exactly one factor of 3, not an arbitrary index.
+
+**Cycle exit.** Suppose `m=3`. Work in `V=U(J)/H₀` and let n be the order of the image of p. If
+
+    pⁿ ≠ 1 mod J,    and the images of the divisors of a contain
+    one full orbit of multiplication by p in V,                       (12)
+
+then **I at J**. For the failed row 3, V is just `U(R)`; one tests whether the order of p triples on lifting to `3R`. For example at `R=9`, `p≡4,7 mod 9`, the order rises from 3 to 9, so it suffices to have divisors of a in classes `1,4,7 mod 9`.
+
+Indeed choose actual representatives `b_i|a` in cyclic order. Each `p b_i/b_{i+1}` lies in `H₀`; their product is `pⁿ`, so one is h or its inverse. This gives respectively `p b_i+d b_{i+1}≡0` or `p d b_i+b_{i+1}≡0 mod J`. Both entries alongside the multipliers are divisors of X. Only **one copy of p** is used in the payment. No assumption about simultaneous products of the `b_i` was needed. Similarly a cycle of multiplication by `c|a` using divisors of `a/c`, with its order increasing, gives II. The group in (12) is a test on actual inventory, not permission to spend generated elements.
+
+**A multiplicity criterion without choosing an orbit.** For `m>1` count, with multiplicity, the prime factors q of `pa` for which `h∈⟨q mod J⟩`. If the count is at least
+
+    ⌊m/2⌋ φ(J)/m,                                                    (13)
+
+then (2) pays at J. Either type is allowed. At 3 this threshold is `φ(R)` if not already paid; in particular for `R=9` **six prime factors of `pa` other than `1 mod 27` suffice**. Here `−1` pays directly and every remaining nonidentity class generates a subgroup containing the order-three kernel, since `U(27)` is cyclic of order 18.
+
+To prove (13), let S be the residues of the divisors of `pa`. On a miss `S∩hS=∅`: a ratio h would be an opposition after multiplying one entry by d, giving two actual divisors of `pX` and hence (2) after cancelling any common p. Thus in each h-cycle of size m at most `⌊m/2⌋` entries occur. Build S from `{1}` one prime at a time by `T↦T∪qT`. Equality on a counted step would make T invariant under h, impossible. Each counted step therefore **strictly** grows the paid set. This proves the bound, including repetitions, without identifying a generated subgroup with a divisor set.
+
+## 8. R2: simultaneous failures and the unresolved selection
+
+[Replay](../../scripts/z126_stars_lifts.py): `(ulimit -v 680000; timeout 12 uv run --offline --no-project python -B scripts/z126_stars_lifts.py)`. All four primes miss **both** types at **both** 3 and 7. At each `p+4` has no `3 mod 4` divisor; the last column supplies D as in §6 (`+16` unless marked). The script joins (11) for every compatible u, checks the full matrix identities, and checks both tests at the indicated raised misses using all divisors.
+
+|p|e|R|a|d|J|t|
+|---:|---:|---:|---:|---:|---:|---:|
+|231961|3|53|5|11606|159|229|
+|1047649|3|9|15407|17|27|5|
+|3302569|7|5|4149|199|35|5|
+|2521|3|33|5|131|99|13 (`+1`)|
+|2521|7|77|5|153|539|13 (`+1`)|
+
+* At 231961 one gets the §7 two `(1,19332,219,378,11606),(57991,3869,1134,73,5)` and `159|11607`. This escapes directly **from** the failed 3 approach, not the e=27 arm of §3.
+* At 1047649 the four starts have `u=1,43,6091,261913`. The cycle uses `1,31,7` dividing a. Here `p³≡10 mod 27` and `27|1+119p`. At 3302569 the starts have `u=4,412822`, `h=11 mod 35`, and the cycle uses `1,9` since `p≡4 mod 35` and `p²≡16`. Now `35|9+199p`. **Neither** raised row pays II, so both cycles really change type.
+* At 2521 neither raised row pays either type, despite the exact-cost middle minimum and even the shared a. This does not exclude other choices of a or the CORE §3 inverse exit. All four primes have unrestricted odd minimum **one**, verified independently of minimizing at three by II at `39,11,11,23` respectively.
+
+**Gap.** The rounding estimate for multiples `N_t` in §5 does not by itself control the five-switch price: with a fixed adjacent product D and refitted starts `u=t, s=N_t/t`, the new `(2,1)` half-label is `(qN_t−pD)/t`, which need not be the old a. If the rounded destination is a failed terminal row, a five-switch approach back to 2 still needs the divisibilities in (10) at the new data. The exchange in §6 uses only the *final* oriented state; no simultaneous optimum across words is assumed. The unresolved supply is a terminal approach (or another way to reach 2 cheaply), **and** enough cofactor freedom there to lift the missing factor or change type. In particular an odd minimum could avoid all interior 2's. Neither the global exchange nor unrestricted high-cost activation forces (12) or (13) at a prescribed prime.
