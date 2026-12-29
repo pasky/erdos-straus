@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At each sufficiently large prime `p≡1 (8)`, almost every prime W in each dyad from `p^.35` to `p^.4` supports `≫ε log³p` **different** direct levels `k≤p^(θ+ε)` with a funded `Ga`, the exact root `aW`, and even `(−k/W)=(p/W)`. The sole remaining divisibility on each is `W|p+k`. One of the two types works across the entire supply.
+Result: For fixed `0<ε<.01` and each sufficiently large prime `p≡1 (8)`, choose one type `P=P(p,ε)` before Y and W. In each dyad `Y<W≤2Y`, `p^.35≤Y≤p^.4`, all but `O_ε(Y/log³p)` primes W support, for **each** `σ=±1`, `≫_ε log³p` different direct levels `k≤p^(θ+ε)` with a funded `Ga`, the exact root `aW`, and `(−k/W)=σ`.
 
-Label: PROVED relative to Burgess and Mertens (nonresidue mass as in [LEAST §§1–2](../z127/LEAST.md)), Brun–Titchmarsh (BT), Bombieri–Vinogradov (BV), PNT and quadratic reciprocity. No GRH; no numerical onset. The mean-square argument is in an auxiliary integer, not in p.
+Label: PROVED relative to Burgess and Mertens (nonresidue mass as in [LEAST §§1–2](../z127/LEAST.md)), Brun–Titchmarsh (BT), Bombieri–Vinogradov (BV), PNT and quadratic reciprocity including Jacobi symbols. No GRH; ineffective (BV with arbitrary log saving via Siegel–Walfisz), no numerical onset. The mean-square argument is in an auxiliary integer, not in p.
 
-Scope: A one-prime debt, not cap one, not an ES theorem. No supply at the actual digit `p mod W`; neither type alone is promised. No external priority claim.
+Scope: A one-prime debt, not cap one or ES. Only `σ=(p/W)` could pay, and even then at most one `k<W` can satisfy `W|p+k` per W. At most `2p^(θ+ε)` primes W anywhere in the band could pay, so **all could be exceptional** (§6); no assertion that they actually are. No prescribed type. We keep the hard-prime restriction `p≡1 (8)`: the reciprocity identities use `p≡1 (4)`, but the odd-prime selection uses `χ(2)=1` (§2). No external priority claim.
 
-Review: none
+Review: Cross-lab Claude Opus [A](../../data/z128/xreview/REVIEW_SHARE_OPUS.md) `aa62ba303`, [B](../../data/z128/xreview/REVIEW_SHARE_OPUSB.md) `de376274f`, [C](../../data/z128/xreview/REVIEW_SHARE_OPUSC.md) `d5828b700`, all ACCEPT-WITH-FIXES at `1606cfa22`. All checked §§0–6 by hand, B concentrating on §§3–5. Toy replays: A 28,713 §1 identity/sign/coordinate cases (91 hits); B 1,224 identity/coordinate cases (no hits), 247 sign pairs and 40 half-splits; C 9,546 Jacobi cases, 1,811 root counts/half-splits, 1,793 denominator checks and 852 in-regime compact-coordinate checks (positive exit by hand only). Not numerical tests of the asymptotics, reproofs of analytic inputs, priority checks or audits of later edits. Fixes applied below; the scope remains `1 mod 8` for the reason above.
 
 Triage: NULL for STATUS (positive partial step only).
 
@@ -17,7 +17,7 @@ STATUS delta: none
 |Screen|Where it enters|
 |---|---|
 |F1 odd squares|The negative-prime supply fails. In II the unit rows require `χ_p(Gk)=−1`; in I they require `χ_p(G)=−1`. These signs cannot come from a square Jacobi denominator. No exclusion of scaled solutions.|
-|F2 numerator eight|`4` is a square in every odd root test, and `k≡3 (4)` makes the sign choices on the large part balance. Neither an extra dyadic factor nor an even ET multiplier is supplied. No inference at 131 or 241.|
+|F2 numerator eight|The **debt supply** is numerator-blind here. With `8Ga∣p+k` and `k∣P+8G(aW)²`, use local split signs `(−2PG/w)` instead of `(−PG/w)` (including at q). The global product is unchanged since `k≡7 (8)` gives `(2/k)=1`; the sign toggle still works. This supplies no integral payment and implies nothing at 131 or 241.|
 |F3 composite zeros|The input character, nonresidue bound and unit tests use prime p. No Type II conclusion at 4545.|
 |F4 restricted primes|No assertion of a hit at 409, 2521 or 3361 or of any restricted line. The proof does not start with a solution at p or with a smaller-input oracle.|
 
@@ -29,7 +29,7 @@ Write `L=log p`, `θ=1/(4√e)` (Euler's e), and take `0<ε<.01`, `p≡1 (8)` pr
     x=(p+k)/4=Ga C,    G odd squarefree,   p^c≤G,a≤p^.006,
     k | P+4G(aW)².                                                (1)
 
-Here c and `cε` are positive constants depending only on ε. The pairs `G,a` may vary with the level. This gives many **distinct digits** `−k mod W`, since `k<W`. By PNT the exceptional fraction of the primes W is `Oε(1/L²)`.
+Here c and `cε` are positive constants depending only on ε. The pairs `G,a` may vary with the level. This gives many **distinct digits** `−k mod W`, since `k<W`. For each p, ε and Y the exceptional set is the union of the exceptions for the two signs; by PNT its fraction among the primes in that dyad is `O_ε(1/L²)`.
 
 Both tests are at the **direct** denominator x, not the inverse `(1+pk)/4`. Put `u=aW`, `v=C/W`. The following are the exact last two denominators:
 
@@ -42,21 +42,21 @@ In each row `x=Guv` gives `1/y+1/z=k/(px)`. In II (1) gives `x+Gu²=0 mod k`; in
 
     W | C   ⟺   W | p+k   ⟺   p≡−k (W).                           (2)
 
-Indeed if W divides C then v is integral; otherwise `W²z` is a unit at W and so are both x and y. These misses have reduced denominator exactly `W²` in z and are **not** packets with `rad W|y`. At payment the other two slots are both multiples of p in II, exactly y in I. The sign of (2) is necessary, not sufficient.
+Indeed `W>4Ga`, `W>k` and `W<p`, so `W∤4Gakp`. If W divides C then v is integral; otherwise `W²z` is a unit at W and so are both x and y. These misses have reduced denominator exactly `W²` in z and are **not** packets with `rad W|y`. At payment the other two slots are both multiples of p in II, exactly y in I. Payment requires `(−k/W)=(p/W)`; this sign alone is not sufficient.
 
 These are actual root lifts, **not** a count of canonical minima. The additional compact coordinates in this paragraph use the conventions of [REMDESC §1](../z116/REMDESC.md). For example in II `u>k`, `G u²=o(p)`. The usual floor `j=⌊(x/G+u²)/(ku)⌋`, `V=jk−u`, `e=(x/G−uV)/k` gives `0≤e<u<V`, `e=0` iff (2), and `a|e` since `a|x/G` and `(k,a)=1`. In I, **k is the secondary label** in [REMDESC §17](../z116/REMDESC.md): set `t=(1+4Gu²)/k≡3 (4)`, `j=⌊x/(G u)⌋`, `e=x/G−ju`, `V=jt−u`. Then `4G(uV+t e)=pt+1`, `0≤e<u<V` (use `Gu=o(p)` and `k=o(p)`), again `a|e`, `e=0` iff (2). We do not charge the size of t as if it were the direct k. In either case `Ga|x` is an actual payment, not a subgroup or scalar test.
 
-**Comparison.** [BANK §8](../z127/BANK.md) supplies many G at one short level but not the last divisibility. Here the common object is the **unpaid** prime, with no primorial requirement on x. [LIULIFT A](../z120/LIULIFT.md) supplies both signs at a shared prime in I for each small eligible gcd (a set which may be empty); we vary G on power scales and also use II to get a nonempty full `log³`-order supply at every large p. We adapt its private-prime idea. The new conditioning below keeps even the small common part of the moduli: its roots are counted by varying the actually funded a, not by treating different levels as independent. There is no prescribed-gcd conclusion here.
+**Comparison.** [BANK §8](../z127/BANK.md) supplies many G at one short level but not the last divisibility. Here the common object is the **unpaid** prime, with no primorial requirement on x. [LIULIFT A](../z120/LIULIFT.md) supplies both signs at a shared prime in I for each small eligible gcd (a set which may be empty); we vary G on power scales and also use II to get a nonempty full `log³`-order supply at every large p. We adapt its private-prime idea. The new conditioning below keeps even the small common part of the moduli: its roots are counted by varying the actually funded a, not by treating different levels as independent. There is no prescribed-gcd conclusion here. Our W band is tied to p, and our `O_ε(Y/L³)` exception bound is weaker than LIULIFT A's arbitrary fixed log-power saving in its range.
 
 ## 2. Scales and choosing the side
 
-Use `χ(n)=(n/p)` and put `κ=ε/100`. Negative primes `q≤p^(θ+ε/4)` have reciprocal mass `≥c₀(ε)>0` for large p. Indeed choose `ξ>0` with `1<(1/4+ξ)/(θ+ε/4)<√e`. Through `p^(1/4+ξ)` Burgess gives negative proportion `1/2+o(1)`. Deleting integers with a prime factor exceeding the q cutoff costs proportion at most the log of the displayed ratio plus `o(1)` by Mertens; count multiples of the remaining negative primes.
+Use `χ(n)=(n/p)` and put `κ=ε/100`. Since `χ(2)=1`, every negative prime used below is odd. Negative primes `q≤p^(θ+ε/4)` have reciprocal mass `≥c₀(ε)>0` for large p. Indeed choose `ξ>0` with `1<(1/4+ξ)/(θ+ε/4)<√e`. Through `p^(1/4+ξ)` Burgess gives negative proportion `1/2+o(1)`. Deleting integers with a prime factor exceeding the q cutoff costs proportion at most the log of the displayed ratio plus `o(1)` by Mertens; count multiples of the remaining negative primes.
 
 Fix a sufficiently small constant η depending on ε. If negative primes through `p^κ` have reciprocal mass `≥η`, use **I**. Otherwise use **II** and a set of primes q with
 
     p^κ<q≤p^(θ+ε/4),   χ(q)=−1,   (b₀/q)=−1,   ∑_q 1/q ≫ε 1         (3)
 
-for one bounded odd prime `b₀` with `χ(b₀)=1`. Indeed first take `η<c₀/2`. As in LEAST §2, primes above `p^κ` at which all odd primes through B are squares occupy fraction `2^{−(π(B)−1)}` of the reduced classes modulo four times their product, by reciprocity. BT and dyadic summation cost `Oε(2^{−(π(B)−1)})` in reciprocal mass for fixed B. Choose B large, pigeonhole `b₀`, then require `η<1/B`. The lower bound in (3) does not deteriorate as η is decreased further.
+for one bounded odd prime `b₀` with `χ(b₀)=1`. Indeed first take `η<c₀/2`. As in LEAST §2, primes above `p^κ` at which all odd primes through B are squares occupy fraction `2^{−(π(B)−1)}` of the reduced classes modulo four times their product, by reciprocity. BT and dyadic summation cost `Oε(2^{−(π(B)−1)})` in reciprocal mass for fixed B. Choose B large and require `η<1/B`. In II no odd prime through `B≤p^κ` can be negative, since it alone would contribute at least `1/B` to the small negative mass. Thus pigeonholing gives `b₀≤B` with `χ(b₀)=1`, and the lower bound in (3) does not deteriorate as η is decreased further.
 
 Use the following powers (r will be prime). In I take `q=1` as a dummy, with mass one.
 
@@ -69,7 +69,7 @@ Write `A=p^b`, `D=A^(ρ/100)` with a small absolute `ρ>0` fixed below. Use `A^�
 
     Q=qr,     k=d Q,       r≡−p/(dq) mod 4Ga.                       (4)
 
-Only unit classes are used. Thus `4Ga | p+k`, `Q≡3 (4)`, `4A⁴<p^(.4s)`, `G a²≤A⁶<r`, `r<q` in II, and `k≤p^(θ+ε/2)` in both. The ranges make q and r private **positions**, not necessarily distinct across rows.
+Only unit classes are used: `(d,G)=1` follows from the split condition in §3, `(d,a)=1` is imposed, and in II q exceeds G and a. Thus `4Ga | p+k`, `Q≡3 (4)`, `4A⁴<p^(.4s)`, `G a²≤A⁶<r`, `r<q` in II, and `k≤p^(θ+ε/2)` in both. The ranges make q and r private **positions**, not necessarily distinct across rows.
 
 ## 3. Letters and the small common part
 
@@ -80,19 +80,19 @@ For each q use a set of odd squarefree G in range with
 
 In each case we can keep `∑_G 1/G ≫ L`, uniformly in q. Here and below constants may depend on ε (and in I on η); **in II** the implicit constants for this and the following supply estimates can be taken independent of η for `0<η<min(1,c₀/2,1/B)`.
 
-To see this in I, select a subset of the negative primes through `p^κ` with reciprocal mass between η and `η+1`. Take `G=l g` with l in that subset and g squarefree odd, avoiding the subset, `χ(g)=+1`, `A^ρ≤g≤A`. The products are distinct, and `κ<b`. In II take g as before avoiding just `b₀`, and use g or `b₀g` to meet the sign at q. In both cases the harmonic mass of the g's is `≫log A`: form the Euler product of `1+1/w` over allowed odd primes `w≤A^.01`. It is `≫log A` by Mertens (the exclusions have bounded reciprocal mass). The positive sign has at least half the weight by the nonnegative signed product. The log-size expectation is `≤(.01+o(1))log A`, so the tail above A is harmless. Below `A^ρ` the mass is at most `ρ log A+O(1)`; take ρ sufficiently small.
+To see this in I, select a subset of the negative primes through `p^κ` with reciprocal mass between η and `η+1`. Take `G=l g` with l in that subset and g squarefree odd, avoiding the subset, `χ(g)=+1`, `A^ρ≤g≤A`. The products are distinct, and `κ<b`. In II take g as before avoiding just `b₀`, and use g or `b₀g` to meet the sign at q. In both cases the harmonic mass of the g's is `≫log A`: form the Euler product of `1+1/w` over allowed odd primes `w≤A^.01`. It is `≫log A` with an absolute constant by Mertens (the odd-prime exclusions have reciprocal mass `≤η+1≤2`), so ρ can be absolute. The positive sign has at least half the weight by the nonnegative signed product. The log-size expectation is `≤(.01+o(1))log A`, so the tail above A is harmless. Below `A^ρ` the mass is at most `ρ log A+O(1)`; take ρ sufficiently small.
 
 We can also restrict to good G, defined independently of q by
 
     |∑_{3≤w≤D} (−P G/w)/w| + ∑_{w|G} 1/w ≤ M,                     (5)
 
-with primes w and Legendre symbols. On each dyad of integers `G≈X≥A^ρ/2` the first sum before absolute values has bounded second moment: the diagonal is bounded by `∑1/w²` and an off-diagonal pair has zero complete mean modulo the product, costing in total `O(D²/X)` after the weights. The second sum has bounded first moment by counting multiples. Thus the discarded harmonic weight is `O((log A)/M)`; take M large, independently of η in II. In upper bounds we can enlarge the G-set to **all** good odd squarefree G in range.
+with primes w and Legendre symbols. For the nonnegative moment bounds drop the odd and squarefree restrictions before taking complete character means. On each dyad of integers `G≈X≥A^ρ/2` the first sum before absolute values has bounded second moment: the diagonal is bounded by `∑1/w²` and an off-diagonal pair has zero complete mean modulo the product, costing in total `O(D²/X)` after the weights. The second sum has bounded first moment by counting multiples. Thus the discarded harmonic weight is `O((log A)/M)`; in I choose M sufficiently large in terms of η, and allow the constants in (6) and (8) to depend on η. In II choose M independently of η. In upper bounds we can enlarge the G-set to **all** good odd squarefree G in range.
 
 For each good G allow d as above supported on primes w with `(−P G/w)=1`, and in II also `χ(w)=1`. Write `R(d)=2^{ω(d)}`. Uniformly
 
     ∑_d R(d)/d ≍ L.                                               (6)
 
-Indeed `2·1[(−PG/w)=1]=1+(−PG/w)−1[w|G]` for odd `w≤D`; (5) and Mertens give the product of `1+2/w` on split primes of order `log D`. The extra exclusions in II cost a bounded factor. Restricting to `w≤D^.05` costs a bounded factor by Mertens again. The `1 mod 4` part of this restricted product has at least half the weight (the twisted product is positive), and the log-size expectation is `≤(.1+o(1))log D`; removing the tail above D proves (6).
+Indeed `2·1[(−PG/w)=1]=1+(−PG/w)−1[w|G]` for odd `w≤D`; (5) and Mertens give the product of `1+2/w` on split primes of order `log D`. The extra exclusions in II cost a bounded factor since `D<p^κ` and their reciprocal mass is below `η<1`. Restricting to `w≤D^.05` costs a bounded factor by Mertens again. The `1 mod 4` part of this restricted product has at least half the weight (the twisted product is positive), and the log-size expectation is `≤(.1+o(1))log D`; removing the tail above D proves (6).
 
 In II require `χ(r)=1`; its cost will be established in §4. Now the only tests on `(G,a,d,q,r)` are the ranges and choices above, `(a,d)=1` and (4). In particular these indices are fixed **before** W. Every prime of k splits for `−PG`: this is imposed at d and at q in II. Since `k≡−p mod 4G`, reciprocity gives `(G/k)=(G/p)` and
 
@@ -150,8 +150,10 @@ For each prime W from §1, let `C_W` be the set of digits `−k mod W` from the 
 
     ∑_{W prime} |C_W|/(W−1) ≫ε L³.
 
-For example take disjoint full dyads therein, discarding `O(Y/L³)` primes per dyad; the remaining reciprocal mass is bounded below. These digits are all in the actual quadratic half. They even permit a common square-twist digit at each individual test: `p s²≡−k (W)` is solvable. Changing the input is not the desired payment.
+For example take disjoint full dyads therein, discarding `O(Y/L³)` primes per dyad; the remaining reciprocal mass is bounded below. These digits are all in the actual quadratic half. For each such k individually, `p s²≡−k (W)` is solvable; the twist digit s depends on k. Changing the input is not the desired payment.
 
-**Sharp gap (elementary).** Despite this total, a CRT inequality based on independent uniform units would be misplaced. Freezing the lists at p, the product of the moduli with `≫L³` such digits has **logarithm** `≫p^.4` (use a top dyad). The complete CRT fraction avoiding these lists is at most `exp(−c L³)` by the product formula. Yet **every** integer `1≤n<p^.35−p^(θ+ε)` avoids them: the digits all lie at the very top of their intervals. On the other hand, using only W with product `≤p^B` for fixed B permits `O_B(1)` primes W; even the trivial bound `|C_W|≤p^(θ+ε)` then gives total weight `o(1)`. This is not a finite adaptive tree, nor an assumption of independent digits at one p.
+**Sharp gap (elementary).** Despite this total, a CRT inequality based on independent uniform units would be misplaced. Freezing the lists at p, the product of the moduli with `≫L³` such digits has **logarithm** `≫p^.4` (a top dyad suffices for this size bound). By the product formula the fraction of units avoiding these lists over the complete CRT period is at most `exp(−c L³)` using the **whole** band `[p^.35,p^.4]`; one full dyad gives only `exp(−c L²)` by this estimate. Yet **every** integer `1≤n<p^.35−p^(θ+ε)` avoids them: the digits all lie at the very top of their intervals. On the other hand, using only W with product `≤p^B` for fixed B permits `O_B(1)` primes W; even the trivial bound `|C_W|≤p^(θ+ε)` then gives total weight `o(1)`. This is not a finite adaptive tree, nor an assumption of independent digits at one p.
 
-Even selecting W after inspecting p is severe. Put `T=p^(θ+ε)`. In a dyad of §1 at most `O(T)` primes W have `1≤(−p mod W)≤T`, by counting prime factors `>p^.35` of the T integers `p+1,…,p+⌊T⌋`. **The entire potentially paying set fits inside the exceptional-set bound in (10).** Also (10) would not put a prescribed digit in the list even without exceptions. This identifies the order of selection that needs changing: fund W first on a new level, then seek the matching root, without insisting on a rich initial denominator or retaining every paid factor. A single such payment at every sufficiently large hard prime would suffice only for eventual ES; none is proved here.
+Put `T=p^(θ+ε)`. Over the entire band at most `2⌊T⌋` primes W have `1≤(−p mod W)≤T`: each of `p+1,…,p+⌊T⌋` has at most two prime factors `≥p^.35` since `p+T<p^1.05` eventually. **The entire potentially paying set could fit within the exceptional-set allowance from (10)** in every dyad; this is a size comparison, not a proof of containment. Nor would (10) put a prescribed digit in the list even without exceptions.
+
+**Assessment.** Try funding W first on a new level, then seeking the matching root, without insisting on a rich initial denominator or retaining every paid factor. A single such payment at every sufficiently large hard prime would suffice only for eventual ES; none is proved here.
