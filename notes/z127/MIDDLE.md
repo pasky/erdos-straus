@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At odd winding `r≥3`, `√p≥100r`, even one centered `λ≤√p/r` anywhere on a middle-sum optimizer forces **every** return of that winding to be the same symmetric flat pair up to tape exchange. At three, `36p+1` must then be a product of two primes `7 mod 12`, with additional exclusions in §5. The comparison works even when both shrink contents are one.
+Result: At odd winding `r≥3`, `√p≥100r`, even one centered `λ≤√p/r` anywhere on a middle-sum optimizer forces **every** return of that winding to be the same symmetric flat pair up to tape exchange. At three, `36p+1` must then be a product of two primes `7 mod 12`; if `p≡1 mod 24` the half-difference a in (7) must be `±3, ±7, ±9, ±15, ±27, ±31` or `±33 mod 72`. The comparison works even when both shrink contents are one.
 
 Label: PROVED rel. [TILT](../z124/TILT.md) §§1,3–5 (positive rectangle, splices and objective), [CONTROL](../z126/CONTROL.md) §§1,6–7 (centering and positivity), [MIN](../z126/MIN.md) §1 or [DIAMOND](../z126/DIAMOND.md) §1 (simultaneous shuffle), [DIAMOND](../z126/DIAMOND.md) §4 (flat formulas), [EISEN](../z114/EISEN.md) §§5,6,8–10 (based positive dictionary and diagonal completion, as used in [BYPASS](../z126/BYPASS.md) §§5.2,8–9). The optional large-prime application to the unrestricted odd minimum also uses [FREEFORM](../z123/FREEFORM.md) §§6–11 and its inputs. Ineffective only for that application.
 
@@ -158,7 +158,14 @@ Indeed `K(1,…,1,k)=D` with `b−1` leading ones and `k=(1+(D−1)/b)/2`, and `
 
 Thus `pX′Y′≡−1 mod D`. Append one power to the first list, append one to the second and reverse it: the two appended powers are `(pY′+B)/(2D),(pX′+C)/(2D)` with B,C the respective last-deleted continuants (even inverses of `X′,Y′ mod D`). This is precisely EISEN §9's positive completion, with `b+b=4r` switches. At least one power of W is greater than one since the all-ones value is b. It is internal. Apply (5).
 
-For example a list in (9) is `b−2` ones followed by `1+r(2r+1)`. For `r=3`, take the following six W's, with the corresponding D classes modulo 432, by substitution:
+**Move off both corners.** There is another nonflat competitor when `p≡1 mod r` and the class test in (9) holds with D replaced by `D+(1−1/r)b³`; still use `K(W)=b³`. This time the two lists with common continuant **rD** are, writing `1^h` for h copies and `H=K(drop first of W)`,
+
+    (r,j,1^(r−1)),         j=(D+2r−1)/(4r),
+    (1^(r−1),k,W),         k=(D+(1−1/r)b³+H)/(2b³).
+
+These are integral by the two classes. Indeed the full continuants are `r(4rj−2r+1)` and `(2rk−r+1)b³−rH`. The first-deleted ones are `X′=(D+1)/2`, `Y′=(r−1)D+b³/r`. Now `X′Y′≡b² mod D`; **also** `X′≡1,Y′≡−1 mod r` since `D≡1 mod r`. Therefore `pX′Y′≡−1 mod rD` and the same completion applies. This changes the allocation to `r+1,3r−1` switches, itself enough for a strict improvement under (6), and W contains a break. Compare the triple diagonal at five in BYPASS §10, which instead supplies a winding drop.
+
+For example a list with `K(W)=b³` is `b−2` ones followed by `1+r(2r+1)`. For `r=3`, take the following six W's, with the corresponding D classes for (9) modulo 432, by substitution:
 
     W             D       class of the opposite corner when p≡1 mod 24
     1 1 1 1 22    259     247
@@ -168,6 +175,25 @@ For example a list in (9) is `b−2` ones followed by `1+r(2r+1)`. For `r=3`, ta
     4 1 3 1  1    403     103
    22 1 1 1  1    427      79
 
-The last column uses `N≡37 mod 432`. Thus at a hypothetical high middle minimum three with that prime congruence, **both** primes of `36p+1` avoid all twelve classes (of the 36 classes `7 mod 12`). This is not a density calculation. More generally the cost-three replacements of BYPASS §11, even without that section's payment hypotheses, are now excluded outright by (6).
+The last column uses `N≡37 mod 432`. The `3D` construction subtracts 144 from the D column before taking the opposite corner; this excludes also `115,175,331,391`. Here are three further `3D` refits at `p≡1 mod 24`, `i≥0`:
 
-**Gap.** I cannot force a narrow cut on an arbitrary optimizer. Even in the narrow branch, the two primes at three may a priori miss (9); a concrete next test is to use at either D **all** pairs of first-deleted continuants `x,y` for all-even negative expansions of `D/x,D/y` of positive even lengths adding to 12, requiring `xy≡36 mod D`. A single hit other than the two sixes forces a strict middle-sum drop there by §3 (a symmetric flat pair with that corner would have both widths six). This asks for a new three, not a one, but still needs actual arithmetic at the prescribed prime. In the other branch the price bound does not force any nontrivial TILT shrink or any Type I transfer. No ordinary ES conclusion follows.
+    D          first list                  second list
+    31+108i    (1,1,3+9i,3)                (1,1,1+i,1,1,1,4,1)
+    43+108i    (1,1,4+9i,3)                (1,1,1+i,1,4,1,1,1)
+    271+432i   (3,3+4i,1,1,1,1,2,1)        (1,1,6+9i,12)
+
+By substitution (affine in i), all full continuants are `3D`; the two first-deleted ones are `2D+2,2D+18` in the first two rows and `(D+9)/2,2D+8` in the third. The products are `36 mod D` and `−1 mod 3`, as required. The allocations are `4,8` or `8,4`. This excludes also `31,43,151,355,271,91 mod 432` using both corners.
+
+In total **both** primes must avoid 22 of the 36 classes `7 mod 12`. Equivalently, on the high-price optimizer,
+
+    a ≡ ±3, ±7, ±9, ±15, ±27, ±31 or ±33   mod 72.                 (10)
+
+Indeed `9L²+L−a²≡1 mod 24` gives `L≡22 mod 24` for `3|a`, 14 otherwise. Insert these in `1+18L±6a` and discard the excluded classes. This is not a density calculation. The cost-three replacements of BYPASS §11, even without that section's payment hypotheses, are likewise excluded outright by (6).
+
+**A refit past (10), by substitution.** Take `p=257604601≡121 mod 840`, `r=3,L=5350,a=57`. Both `a²<L` and (10) hold, and `36p+1=95959·96643` (these three primes can be checked by trial division through 16051). The flat pair has half-sum `48094` by (8), and content one on each arm. At `M=3·96643` take the two lists `(1,40,1,459)` and `(1,1,2,1,81,1,7,2)`; both continuants are M and the first-deleted ones `145882,204662` have product `36+308936·96643`. The completion above gives
+
+    F=(1,40,1,459,90922041),      G=(64808754,2,7,1,81,1,2,1,1).
+
+It already offers `E(3,2)=3560, E(4,3)=2744`, half-sum 3152. No Type II donor or optimizing word was needed. This is a strict secondary improvement **from a nonoptimizer**, not a claim that the output minimizes, or that three minimizes odd winding at this prime.
+
+**Gap.** I cannot force a narrow cut on an arbitrary optimizer. Even in the narrow branch the two primes at three may a priori survive (10). A concrete next test is to use at either D and at `M=kD`, first `k=1,3,5`, **all** pairs of first-deleted continuants `x,y` for all-even negative expansions of `M/x,M/y` of positive even lengths adding to 12, requiring `p x y ≡−1 mod M`. A single hit with `M` different from both corners or with widths other than the two sixes forces a strict middle-sum drop there by §3. This asks for a new three, not a one, but still needs actual arithmetic at the prescribed prime. In the other branch the price bound does not force any nontrivial TILT shrink or any Type I transfer. No ordinary ES conclusion follows.
