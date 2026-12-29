@@ -4,11 +4,11 @@
 
 Result: At large levels with a short **nonintegral** negative residue of p, two divisor tests give the minimum and the largest available credit (in the divisibility order), or exclude every cheap lift. Every Type I entry supplies a Type II entry, necessarily no cheaper. In the linear reversal of §2, **any** cheap lift requires a ★ word at 4p.
 
-Label: PROVED (elementary).
+Label: PROVED (elementary) for §1 and the divisor calculations and implications in §2. Comments on sampling and limits of the method are Assessment.
 
-Scope: A reverse test on the specified levels, not a supply of linked levels. Neither two successive whole-debt drops nor ES at every hard prime is proved.
+Scope: A reverse test on the specified levels at primes `p≡1 (4)`, `p>2^40`; cheap means debt `≤2P` with `P=p^.05`. No supply of linked levels. Neither two successive whole-debt drops nor ES at every hard prime is proved.
 
-Review: none.
+Review: Cross-lab Opus, both ACCEPT-WITH-FIXES. [A](../../data/z131/xreview/REVIEW_BACK_OPUS.md) `811985da2` checked §1 and (3)–(4) at `17efde840` by hand, replayed the FAN lifts, 184 levels under (1), 551 relaxed levels and 28,815 §2 instances; A caught the vacuous I competitor in §2. [B](../../data/z131/xreview/REVIEW_BACK_OPUSB.md) `983d2a5d0` at `6cf3a9682` checked §1 including the global check and the revised §2 divisor tests by hand; replays included 1,832 equality cases, exhaustive cheap lifts at all three FAN levels, the global check at primes `1 mod 4` below 1200 through debt 40 and 39,952 small §2 levels (divisor algebra only). Neither reviewed a supply theorem or priority. Fixes below not separately reviewed.
 
 Triage: NULL (partial inversion).
 
@@ -25,7 +25,7 @@ Everything is pointwise, including near squares. The search over **actual diviso
 
 ## 1. Two possible small minima, with a forced order
 
-Take p a sufficiently large prime in the Mordell classes. At a direct `k≡3 mod 4`, `0<k<p`, `x=(p+k)/4`, use [CHARGE](../z129/CHARGE.md) §1 with both types and unrestricted credits. Write
+Take p prime, `p≡1 (4)`, `p>2^40`. At a direct `k≡3 mod 4`, `0<k<p`, `x=(p+k)/4`, use [CHARGE](../z129/CHARGE.md) §1 with both types and unrestricted credits. Write
 
     x=G d v,    u=d h,    (v,h)=1,    k|T+4G u²,    T=1 (I) or p (II).
 
@@ -40,9 +40,9 @@ Thus `p≡−a/c mod k`. The coprimality with k of both a and c follows from (1)
 * I: put `I=s(ac/(ac,x))`. Require `I²|c`. Enter debt I and credit `x/a`.
 * II: put `H=s(4c/(4c,a))`, `D=aH²/(4c)` and let V be the largest integer prime to H with `V²|D` (take floor-halves outside H). Put `v₀=D/(D,x)`. Require `v₀|V`. Enter debt H and credit `x/v₀`.
 
-If no entry, every lift has debt `>2P`. Otherwise the **unrestricted** minimum is the smaller recorded debt. I always wins when present, allowing ties: `I≤√c≤H`. Each recorded credit is attained at that debt and divisible by every other credit in its type at that debt. In a tie II has full credit x. In particular these are also exact tests of whether a given previous debt can be absorbed at the minimum with a strict drop: some winning credit must be a multiple of that debt and the new minimum strictly smaller.
+If no entry, every lift has debt `>2P`. Otherwise the **unrestricted** minimum is the smaller recorded debt. I always wins when present, allowing ties: `I≤√c≤H`. Each recorded credit is attained at that debt and divisible by every other credit in its type at that debt. In a tie II has full credit x. In particular these are also exact tests of whether a given previous debt can be absorbed at a cheap minimum with a strict drop: some winning credit must be a multiple of that debt and the new minimum strictly smaller.
 
-**Proof.** Every lift with `h≤2P` must satisfy one of the following **equalities**, according to its type:
+**Proof.** The size comparisons below use `1024p^.65<p^.9≤k` and `P>4`. Every lift with `h≤2P` must satisfy one of the following **equalities**, according to its type:
 
     I:   c v = a d h²,           II:   4G v² c = a h².                 (2)
 
@@ -56,15 +56,15 @@ In I, `(v,h)=1` implies `h²|c`. Then `v=a n`, `d=(c/h²)n` for some positive n.
 
 In II we must have `H|h`. Replacing h by H divides G by `(h/H)²`, an integer operation by (2) and `(h,v)=1`: `Gv²=D(h/H)²`. Increase d by that same square factor to keep x unchanged. This gives another genuine lift. At H we have `Gv²=D`; the remaining requirements are exactly `v|V` and `D/v|x`, the latter equivalent to `v₀|v`. Thus `v=v₀` maximizes credit.
 
-Lastly `H≤2c≤2P` because `(2c)²` is a multiple of `4c`. Write `g=(a,4c)=(a,4)` and `sf(n)` for the squarefree kernel `s(n)²/n`. Then `D=(a/g) sf(4c/g)` divides `a sf(c)` (for `g=2` the extra 2 in the kernel cancels g). Every I entry requires `a c/I²|x`, hence `a sf(c)|x` and `D|x`. Thus II is present with `v₀=1`, proving the order and tie claims. ∎
+Lastly `H≤2c≤2P` because `(2c)²` is a multiple of `4c`. Write `g=(a,4c)=(a,4)` and `sf(n)` for the squarefree part `s(n)²/n` (product of primes with odd exponent). Then `D=(a/g) sf(4c/g)` divides `a sf(c)` (for `g=2` the extra 2 in the squarefree part cancels g). Every I entry requires `a c/I²|x`, hence `a sf(c)|x` and `D|x`. Thus II is present with `v₀=1`, proving the order and tie claims. ∎
 
 **Example.** At the prime p of [FAN](../z130/FAN.md) §4, take `k=(cp+a)/j`. The triples `(a,c,j)=(1,96,191),(4,7,17),(52,25,131)` give respectively `(I,H)=(2,48),(absent,7),(5,5)`. In each case `v₀=1`. These are three unrelated levels, illustrating competition, not a chain. One can check (2) at this finite p directly by the bounds above: even `1024p^.65<p^.9`.
 
-**A global check on full credit.** Even outside (1), a Type I lift has a full-credit II counterpart: set `G′=x/G`, `d′=G`, `v′=1`, `h′=2u`; then `v′+d′h′²=1+4Gu²` is divisible by k. This usually loses the price comparison. Conversely a full-credit II lift has `k|1+d h²`. If h is even, I with coefficient d and root `h/2` is strictly cheaper; if `4|d`, I with coefficient `d/4` and root h is no more expensive. Thus a full-credit II minimizer must have **odd** debt, and if `4|d` it cannot strictly beat I. These are minimum conditions, not claims about the existence of full credit at that minimum.
+**A global check on full credit.** Even outside (1), a Type I lift has a full-credit II counterpart: set `G′=x/G`, `d′=G`, `v′=1`, `h′=2u`; then `v′+d′h′²=1+4Gu²` is divisible by k. This always increases both price (`G′u′=2xu>Gu`) and debt (`2u>h`). Conversely a full-credit II lift has `k|1+d h²`. If h is even, I with coefficient d and root `h/2` is strictly cheaper; if `4|d`, I with coefficient `d/4` and root h is no more expensive. Thus a full-credit II minimizer over both types must have **odd** debt, and if `4|d` it cannot strictly beat I. These are minimum conditions, not claims about the existence of full credit at that minimum.
 
 ## 2. Reading a last move backwards
 
-To seek a level in (1), choose the actual divisor `j|cp+a` with `k=(cp+a)/j` in range and `3 mod 4`; thus `j>c` and `4jx=p(j+c)+a`. This last identity checks each required credit without factoring x. For example, with `a=1`, `c=b²`, `1<b≤√P`, the I minimum is `b/r` where r is the largest divisor of b with `r²|x` (I is always present). In particular when `(b,x)=1` the whole of x is available to absorb a preceding debt larger than b, without any further lock inequality. But j must exceed `b²` and divide `pb²+1`. Sampling a short root relative to j as in [BIT](../z129/BIT.md) §2 does not force the needed root **below the square root** of j. In the reverse direction, one can start with this cheap endpoint but must still find an actual preceding minimum dividing x.
+To seek a level in (1), choose the actual divisor `j|cp+a` with `k=(cp+a)/j` in range and `3 mod 4`; thus `j>c` and `4jx=p(j+c)+a`. This last identity checks each required credit without factoring x. For example, with `a=1`, `c=b²`, `1<b≤√P`, the I minimum is `b/r` where r is the largest divisor of b with `r²|x` (I is always present). The whole of x is available as credit at this minimum without any further lock inequality; when `(b,x)=1` the minimum equals b. But j must exceed `b²` and divide `pb²+1`. Sampling a short root relative to j as in [BIT](../z129/BIT.md) §2 does not force the needed root **below the square root** of j. In the reverse direction, one can start with this cheap endpoint but must still find an actual preceding minimum dividing x.
 
 **The apparent linear escape.** In II write `t=(p+4Gd²b²)/k` at debt b. Since `t≡−1 mod 4Gd`, write `t=4Gdλ−1`. Then
 
@@ -78,9 +78,13 @@ Indeed `p+v=b m d`. Here is why **no change of lift at that level**, even switch
 
     v=(m+b)/4,   A=(p+v)/m,   x=A v,   k=4x−p=v+A b.
 
-The integer A exists since m is odd and `4(p+v)=4p+b+m`. Assume `4v²,b≤P`. Then `m k=pb+4v²`, so `k≥p^.9` and `k<p` for large p (use `m≤2√P` and `m>b`). Also `(v,b)=1` since `b<p` and `m|4p+b`. Thus (1) applies with `a=4v²,c=b`.
+The integer A exists since m is odd and `4(p+v)=4p+b+m`. Assume `4v²,b≤P`. Then `m k=pb+4v²`, so `k≥p/(2√P)≥p^.9` by `m≤2√P`, and `k<p` by `m≥b+2` and `4v²≤P<2p`. Also `(v,b)=1` since `b<p` and `m|4p+b`. Thus (1) applies with `a=4v²,c=b`.
 
-* A lift of **either** type with debt `≤2P` exists iff `b|A`. Indeed §1 requires the II entry, where `H=b`, `D=b v²`, `V=v`; thus `D/V|x` is necessary and sufficient, i.e. `b v|A v`.
-* If `b|A`, (4) holds with `d=A/b` and the original lift `(G,d,h)=(b,A/b,b)` attains the II minimum. The I test beats it iff `4v|d`, giving debt one: `I²|b` forces `I=1` and `x=b d v`.
+* A lift of **either** type with debt `≤2P` exists iff `b|A`. Indeed the I entry implies the II entry by §1, so only the II test is needed for existence. Here `H=b`, `D=b v²`, `V=v`; thus `v₀|V ⟺ D|xV ⟺ D/V|x`, i.e. `b v|A v`.
+* If `b|A`, (4) holds with `d=A/b`. Now `p=bmd−v`, so `(v,d)|p` and hence `(v,d)=1` since `1<v<p`. The I test would require `I=1` by `I²|b`, hence `4v²b|x=bdv`, or `4v|d`, impossible. Thus `(G,d,h)=(b,A/b,b)` attains the **unrestricted minimum debt b**. It also attains the maximal credit `x/v₀=bd` at that minimum, since `v₀=v/(v,d)=v`.
 
-Even without that competitor, (4) is precisely a ★ word **at 4p**, namely `4p=4d b m−b−m`. Thus backward square cancellation has restored a tied divisor, not an unrestricted linear-remainder problem. If `4|d` it even gives a Type II solution at p: `4 b m·4·(d/4)=b+m+4p`. There is no reason here to discard the factor b in (4), force `4|d`, or infer an integral solution from the word at 4p in general. I found no argument supplying two successive whole-debt drops by these reversals.
+Equation (4) is precisely a ★ word **at 4p**, namely `4p=4d b m−b−m`. If `4|d`, putting `e=d/4` gives a Type II solution at p on a different level (`4bme−p=v`):
+
+    4/p = 1/(bme) + 1/(4pme) + 1/(4pbe).
+
+**Assessment.** Backward square cancellation has restored a tied divisor, not an unrestricted linear-remainder problem. There is no reason here to discard the factor b in (4), force `4|d`, or infer an integral solution from the word at 4p in general. I found no argument supplying two successive whole-debt drops by these reversals.
