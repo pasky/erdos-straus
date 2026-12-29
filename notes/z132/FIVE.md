@@ -4,7 +4,9 @@
 
 Result: There is a family of actual ES payments at a different direct level, retaining the second integral denominator of an inverse-price-five lift. For arbitrarily prescribed `N`, subject to Schinzel H it contains infinitely many primes `p≡1 mod N` in the all-one residual branch with **only** `5p+1` active through price five. The starting lift attains the unrestricted minimum `y≍p^(1/6)` at its own direct level. The same retention is impossible at `y=3`, with no size hypothesis.
 
-Label: §§1–2 PROVED (elementary), §§3–4 CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials (also quadratic reciprocity, CRT, Hensel and Dirichlet).
+Extension (§5): For any fixed count and price ceiling we can have that many isolated, exact debt-three starts and that many strictly decreasing whole-debt transfers on the same shift ending in the same payment (4). It credits **all** the selected small debts at once. No other primitive shift through that ceiling is active.
+
+Label: §§1–2 PROVED (elementary), §§3–5 CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials (also quadratic reciprocity, CRT, Hensel and Dirichlet; §5 uses [ISLAND](ISLAND.md) §§1–3 for isolation).
 
 Scope: Exact retaining test and one family; not all residual factorizations. The parameterization gives triples without H; H is used to get primes with the prescribed factorizations and rigidity. No bound on a minimum over levels or general proof of ES. Internal comparison only.
 
@@ -146,3 +148,47 @@ Indeed `D₋=1/(R D₊)` and the bound on `D₊` gives the inequalities for U. T
 Thus no rival has `h<y`. ∎
 
 This is not a statement that all occurrences of the price-five factorization satisfy (3), nor does it give a general descent from debt three. Even on this family (4) uses the growing y, not that smallest available formal debt.
+
+## 5. Many simultaneous arrivals and a common paid exit
+
+This version adds a strict transfer from **three** to one, not just the retained-slot payment from a large debt. Compare [PUSH](PUSH.md) §§5–6 at `1a8d3708c` (divisor tower and *separate* exit using a prime `19 mod 20`) and [ISLAND](ISLAND.md) §§1–3 at `0cb4014ca` (rigidity). Use the same hypothesis H as in §3. Only this section changes the primality list.
+
+**Theorem.** Fix any positive integers `N,j` and `J≥5`. We may require infinitely many of the primes `p≡1 mod lcm(N,840)` of the shape (3) with the following simultaneous properties, using fixed s,z, and a fixed product Z of `2j` distinct primes `11 mod 20`, all greater than `max(J,11)`:
+
+1. `5p+1=6Z W₀ m` with `W₀,m` primes `11 mod 20`, `d=6Z W₀`, `U=3Z U₀` with `U₀` prime. The **only** active primitive positive shift `b p+c`, `bc≤J`, is `5p+1`. Neither type in [TRYHARD §2 NF1](../z113/TRYHARD.md) pays through that price, allowing nonprimitive pairs too.
+2. The lift with large m in (1) still has exact minimum `y≍p^(1/6)` at k. Retain `5px` to pay at e by (4), now with a Type II lift of gcd **U**, credit `5sU`, debt one.
+3. For each divisor `h≡11 mod 20` of Z (there are `2^(2j−1)`) and each
+
+       q | Z/h,     3q<√h,
+
+   take (1) with `m=h, d_h=(5p+1)/h, y_h=3q`. These are distinct direct levels, at each of which `3q` is the unrestricted minimum and the full-credit lift has gcd `d_h`. Each triple is isolated in the graph of ISLAND up through debt `p^.24`. No ES solution can retain either integral denominator there. But **every** `3q` divides U. For the largest prime h of Z all `2^(2j−1)` choices of q are allowed: at this one h we may order all the debts decreasingly through three and end at one with (4), crediting each preceding debt even in the next gcd. Thus there are `2^(2j−1)` strict moves.
+
+These are two different links into (4). Retention from the large level does not mean crediting its debt y, and crediting each isolated small debt does not mean retaining a denominator there. The last direct level is `e≍p^(1/3)`, not a fixed independent easy price. The fixed parameters including j and J do not grow at any claimed rate with p. In particular these isolated starts use bounded h and bounded debts as p tends to infinity for a fixed tower. The **separate** growing-debt lock at m is not isolated: it has the explicit neighbor (4).
+
+**Changing §3.** Enlarge N to be divisible by 840, all integers `≤2J` and every `4bc` with `bc≤J`. For every prime `≤2J` we thus have positive sign at p. Replace (5) by the list of primes
+
+       (bp+c)/(b+c)   for (b,c)=1,  bc≤J,  (b,c)≠(5,1).             (8)
+
+These give the stipulated inactivity as before: the whole shift has positive sign since c does, and the factors of `b+c` have positive sign. Multiplying a primitive pair by an allowed common factor adds only positive factors. An NF1 payment would require a divisor `f≡−1 mod 4bc` since `p≡1 mod 4bc`; then `(p/f)=(−bc/f)=−1` by reciprocity and the 2 supplement. Here `p∤f` since `p>J`, and each odd prime dividing bc has Jacobi sign +1 at f, as does 2 if `2|bc`. Even a multiple of `(5,1)` cannot pay: if f divides `t(5p+1)` and `f≡−1 mod 20t²`, then f is prime to t and divides `5p+1`, which has no divisor 4 mod 5.
+
+Let `D_*` be the total degree of the new list in a, including `p,m,W₀,U₀`. Prepare §3's local values through `max(100,D_*)` and at primes of N, with **one change at 3**. Choose Z supported on larger fresh primes not dividing N, in class `11 mod 20` by Dirichlet; make the last prime greater than the square of three times the product of the others. We will apply H to `W₀=d/(6Z)` and `U₀=U/(3Z)` instead of W and U. Z is 1 mod 20.
+
+* At 3 take `s=1,z=3,d=6v`, with v a 3-adic unit solving
+
+      v [4s((6v−4s z²)(6v−z)+z)−1] = 1.
+
+  Modulo 3 the bracket is identically `−1`, giving a simple root `v≡−1`. Thus `m=1/v` and `p=1`. With `M=d−4s z²`, choose the square root `y≡1 mod 3` of `1+4s z M`, and `a=(y−1)/(2s z)` integral. Since `3|d,M`, `5U=Md+z≡3 mod 9` and so `U₀` is a unit. Also `W₀` is a unit.
+* At each prime `r|Z`, take `s=1,z=r,a=r` to precision at least `r²`. Thus `d≡r mod r²`, `5U≡r mod r²`, so `W₀,U₀` are units. Also `m≡−1, p≡−1/5 mod r`. All (8) are units there since `5c−b` is nonzero and of absolute value smaller than r (choose every `r>5J`).
+
+Choose s by CRT and Dirichlet larger than all the supporting primes and `1000 J³`, and choose positive z by CRT. The integrality and absence of fixed divisors now follow exactly as in §3, using `D_*` for the degree bound and enough precision for all normalized forms. For (8) the cubic constants of §3 become `5c/b−1`, nonzero and of absolute value `≤5J`; take intervals of radius `1/(2J)` at the same three centers. The endpoint lower bounds are now `(P−1)(Q)/(2J)`, `Q(T/(2J)−2)`, `(P−1)(T/(2J)−2)`, all greater than `5J RQ` by the size of s. At `−T` the value `P−T+(5c/b−1)RQ` is nonzero since `|5c/b−1|≥1/J`; at 0 it is `(5c/b)RQ−1≠0`. The rational-root denominator divides b. The same negative-conjugate argument proves all irreducibilities. We keep the original argument for p.
+
+**Changing §4.** Now `x=18s Z² W₀ U₀`. For sufficiently large a the primes `W₀,U₀,m,p` have no overlap with `6sZ` and are mutually distinct by their sizes (`m/U₀→60sZ`). In the monomial list use `W₀,U₀` with `a₀v₀|18s Z²`. Thus the constant factor `6^(b−f)` of (7) changes to `(6Z)^(b−f)(3Z)^(c−g)`; the variable powers and conjugate comparison do not change. Use fresh primes exceeding `2D_*+10` in the additional nonsquare prescriptions. The only possible positive square multipliers of H must still pass the two checks:
+
+* II: `6Z v₀/a₀` has valuations ≥−1 everywhere, since primes of `3Z` occur to exponent two in the budget and once in `6Z`, and the others occur at most once in the budget.
+* I: `v₀/(12s Z a₀)` has negative 2-adic valuation since `s,Z` are odd and `v₂(18)=1`.
+
+As before neither gives an integral square strictly below Y. Also `y≡1 mod 3Z` and `s|y−1`, so `(G,y)=1`. This completes the application of H and the large-level lock.
+
+**Links.** At `x′=G(d−z)` of (4) take `F=5s, A=U, V=(d−z)/5` in (6). Indeed `5|d−z` by `5U=M d+z`, `M≡−1 mod 5`; `A+V=e d`, `FAV=x′`. The root `u=A` has gcd A with `x′/F`, and `e|A+V` gives the Type II lift; the resulting second denominator is `p F A d=5px`.
+
+At the fixed smaller h, `3q` is coprime to h, is odd with square `9 mod 20`, and divides `d_h`. The hypotheses of ISLAND §1 hold eventually since `h⁵ p^.96=o(p)`. This gives the isolated vertices and minima, with the displayed gcd by (1). Their levels are distinct since equality requires equal `q²/h` and h is squarefree; all exceed k and e eventually. The largest h satisfies the desired size condition by construction, and for this h every `3q` divides the same `d_h` and the final U. This proves all the claims. ∎
