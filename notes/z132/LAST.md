@@ -4,7 +4,9 @@
 
 Result: At large primes with no `7 mod 8` divisor of `p+16`, off a power-small exceptional set, **all** ES labels have small common divisor with `p+16`: `≤X^ε` at direct and static labels, `≤X^(.70+ε)` at inverse labels (§§1–3). An inverse label retaining a large divisor with only a tiny new cofactor must be near the square-root scale (§4).
 
-Label: PROVED relative to the divisor bound and elementary quadratic-order norm counts specified in §3. No effective onset or priority claim.
+Result (§§5–7): At infinitely many hard primes, **every** divisor `m≡3 mod 4` of `p+16` gives exact direct minimum two, yet every multiple `m z≡3 mod 4` through any fixed multiplier allowance is sterile on **all three** faces. For m containing any of the large prime factors of `p+16` the multiplier allowance is a power. A different payment is separately planted.
+
+Label: PROVED relative to the divisor bound and elementary quadratic-order norm counts specified in §3. §§5–7 additionally use [UNLOCK](../z131/UNLOCK.md) §§1–4 (including its CHARGE and SMALL inputs), Dirichlet, reciprocity, fixed-progression PNT and Mertens, Bombieri–Vinogradov, the fundamental lemma and the semilinear sieve. Sieve at the careful-sketch level of UNLOCK §3. No effective onset or priority claim.
 
 Scope: `X<p≤2X`; fixed ε. A necessary restriction on off-level changes, not payment at arbitrary p. No lower bound on solution counts, no advance of the ES exceptional-set estimate and no conclusion at the global debt minimum itself.
 
@@ -144,4 +146,68 @@ Indeed discard `T>X^θ` and `R>X^(1+θ)` by (5); below the interval use `a≤tr`
 
 by multiplying `pr+1=slg²−16gl+1` by `lt²` and using `glt≡a mod b`. The dividend is nonzero by (4) at `z=t/a`. Each b fixes r. This costs `≪ X^{o(1)} X R T A/D² ≪ X^{2+6θ+o(1)}/R²`, saving a power. ∎
 
-In particular at *large exact divisors* of `p+16` the third (inverse) face left untreated by UNLOCK is already confined to a narrow strip. This does not decide the small exact divisors or exclude new factors in the strip. Nothing here guarantees any payment at a prescribed prime.
+In particular at *large exact divisors* of `p+16` the third (inverse) face left untreated by UNLOCK is already confined to a narrow strip. We now arrange for this strip to contain no possible old factor. Nothing here guarantees any payment at a prescribed prime.
+
+## 5. All launch divisors, all three roles, and genuinely changed levels
+
+**Theorem.** Fix any positive integers M and H. There are constants `β>θ>0`, an arbitrarily large fixed prime `q≡3 mod 8`, and `≫X/(log X)^d` primes `X<p≤2X`, for all sufficiently large X, with these properties (`d=2+2|𝒥|`, `𝒥={1≤j≤17H : j≡1 mod 4}`):
+
+* `p≡1 mod lcm(M,840)`, q is the least nonresidue, `p+16=17q B`, and all primes of B exceed `X^β`. Condition (1) holds.
+* Every `m≡3 mod 4` dividing `p+16` has minimum direct debt **two**, over both types, all lifts and all credits at m. **No** label `r=m z≡3 mod 4`, `1≤z≤H`, pays on any of the three faces of §1.
+* For any r sharing **even one prime of B**, neither direct nor static can pay, and inverse cannot pay if `r/(r,p+16)≤X^θ`. No size restriction on added factors in the first two roles, apart from the face conventions of §1. In particular for m divisible by a prime of B the preceding multiplier exclusion holds through `X^θ`.
+* One can keep UNLOCK §2's prescribed payment at any fixed positive even depth and arbitrarily large selected odd parameter: it changes the direct level at another exact two, retaining its complementary denominator with label coprime to `p+16`.
+
+The improvement over UNLOCK §§2–4 is the inverse test, **multiples**, and the unrestricted cofactor exclusion on the first two faces for large common factors. A direct debt-one lift would give an ES completion by CHARGE §1, so the first two bullets together with the §1 launch suffice for exactness of all the indicated minima.
+
+**Preparation.** Enlarge M by the factors in UNLOCK §2 (`840·17²·27`), all odd primes `≤1000(H+1)` and a power of 2 greater than `1000(H+1)`. Take `q≡1` modulo the odd part, `q≡3` modulo this power of 2, larger than M and sufficiently large in terms of H. The lower bound needed on q in §7 will not depend on the progression built after choosing q. Choose by Dirichlet. For `j∈𝒥` set
+
+    D_j = oddpart(j+1) · 2^{v₂(3j+1)},
+    F_j=(p+qj)/D_j,     I_j=(p q j+1)/D_j.
+
+Here `4|D_j`, `D_j≪(H+1)²`. In particular `D₁=4`, `D₁₇=36`.
+
+As in UNLOCK §2 choose the plant `n=4UL−1` from its (1), at the stated depth. Require n coprime to every prime through `1000q(H+1)` and every prime dividing M. In addition require `16U²` different from `16, qj, 1/(qj)` at every prime dividing n for every `j∈𝒥`. Indeed at such a prime `16U²=w` forces `a=w²/4` by `4UL=1, 4U²=a L²` there. View n as the integer polynomial in a of UNLOCK (1). The rationals `n(w²/4)` are nonzero: for `w≥16` they are positive, while at `w=1/(qj)` the denominator of the proposed root has an odd factor q and the leading coefficient of n is a power of two by the recurrence. Make a divisible by all odd prime factors of the numerators of these rationals and by the primes in the preceding coprimality requirement **except 2**. This works since `n(0)=−1`; take a arbitrarily large and odd.
+
+Take fixed `Y>n+M+(17Hq+16)²`, and a reduced progression modulo W supported on exactly the primes through Y, with
+
+    p≡1 mod M,    p≡−16 mod q,    p≡−16U² mod n.
+
+Choose the lift at q with `q∥p+16`. At odd primes of M, `q≡1` and `p≡1` give `p+16≡17` and `p+qj, p q j+1≡1+j`; impose sufficiently high powers in M **before** choosing q to get exact valuations. Thus `17∥p+16` and all `F_j,I_j` are units there. The dyadic choices give exact valuations at 2. At q the forms are units after division; at n use the additional conditions above. At all remaining primes through Y avoid
+
+    0, −16, −qj, −1/(qj)    (j∈𝒥)
+
+and take p a nonzero square at every such prime below q. There is room by the initial prime cutoff, and W includes all required powers (including M, n, `q²`, `17q` and every `D_j` as divisors). This gives q as least nonresidue by reciprocity. We have made all d forms `p,B,F_j,I_j` integral with no prime factors through Y and distinct roots above Y; `B≡3 mod 8`. The prescriptions `p≡−16U² mod n`, `(p+16,n)=1` and `p≡1 mod 840` give the last bullet for sufficiently large p by the very last paragraph of the proof in UNLOCK §4, independently of the rest of the sieve.
+
+## 6. Size and the missing strip
+
+Here are the changes to UNLOCK §3. Write `L₀=log X`, take small `0<δ<.01` depending only on H, `β=δ²`, and put
+
+    𝒱=(X/W)(log Y/L₀)^d β^{−(d−1)+1/2}.
+
+For fixed preparation and sufficiently large X there are `≫_H √δ 𝒱` primes with all the other `d−1` forms `X^β`-rough and B supported on primes `1,3 mod 8`. Indeed sieve on primes with `d−1` forbidden classes above Y through `X^β`, then just one (`−16`) at primes `5,7 mod 8` through `X^(.5−δ)` above that. Mertens gives the displayed normalization, the second range costing order `√β`. Use the same lower product inequality, levels `X^{δ/4}` and `X^(.5−δ/2)` as in UNLOCK: the small-prime relative error `O_H(exp(−c_H/δ))` is absorbed by the semilinear lower coefficient `≫√δ`; the combined modulus `≤W X^(.5−δ/4)` permits Bombieri–Vinogradov with fixed divisor weights by Cauchy. All constants here may depend on H but not q or the subsequent choices, once X is sufficiently large.
+
+A remaining pair of inert factors gives `B=m r₁ r₂`, `r_i>X^(.5−δ)` prime and `m≪X^{2δ}` rough and split, since B has positive `−2` character. Fix `m,r₁` and count `r₂` in its one class modulo `W/(17q)` by the upper fundamental lemma as in UNLOCK §3. Sieve `r₂,p` through a sufficiently small fixed power of X (depending only on H, above β), and the `d−2` forms `F_j,I_j` through `X^β`, above Y in each case. The length is `≫_W X^(.5−δ)` whenever relevant. At level `X^.2` this costs
+
+    ≪_H X/(W m r₁) (log Y/L₀)^d β^{−(d−2)} ∏_{l|m r₁ prime}(1+O_H(1/l));
+
+the extra product allows discarding those primes. The `r₁` reciprocal sum is `O(δ)`; the weighted m sum is `O_H(√(δ/β))` by Mertens starting at `X^β`. Thus the tail costs `O_H(δ^{3/2} 𝒱)`. Fix δ sufficiently small, hence β, before the final choice of q.
+
+In addition exclude every p for which B has a divisor u in
+
+    X^(.5−6θ) ≤ u ≤ X^(.5+6θ),    0<θ<β/10.
+
+The cost is `O_{H,β}(θ 𝒱)`. Indeed u must be `X^β`-rough. For each such u the extra progression `p≡−16 mod u` leaves length `≍X/(W u)`. Sieve the d forms through `X^β` above Y with the upper fundamental lemma at level `X^.2`; none of the new primes divides u. This costs `≪_{H,β}(X/(W u))(log Y/L₀)^d`. The reciprocal sum of the possible u is `O_β(θ)` since on each dyad of this strip the rough count is `≪_β U/log X` at scale U by the same upper sieve on integers. Take θ sufficiently small. A divisor g of `p+16` in `[X^(.5−5θ),X^(.5+5θ)]` would produce just such a u by removing the factors of `17q`, impossible for large X.
+
+Each remaining prime satisfies (1). Discard the power-small exceptional sets of (2) with `ε=θ` and (9). For any label r sharing a prime of B, `g>X^β`; direct and static are excluded, and inverse with `r/g≤X^θ` would require g in the deleted interval. This proves the third bullet. The restrictions on m still to be checked concern only `m=q,17q` since `17≡1 mod 4`.
+
+## 7. Small markers, even on multiples
+
+Take `r=q j`, `j∈𝒥`. This contains all remaining required labels. The static face is impossible at large q: with §2's parameters, `q|a−16c` and `Gac=(r+1)/4`. Equality `a=16c` contradicts (1). Otherwise `max(a,c)≥q/16`, so G times the smaller is bounded in terms of H. But q then divides one of the nonzero bounded dividends `G a²−4`, `64G c²−1` of §2.
+
+On the direct or inverse face write `Gab=D_j Z/4`, `Z=F_j,I_j` respectively. The ratio `b/a` is `−1` or 16 modulo q on the direct face, `−1` on the inverse face. Z has boundedly many prime factors with multiplicity (at most `2/β` eventually); assign these to the three slots and distribute `D_j/4` as well. If all large factors are in one slot, we have two bounded slots. For direct this is impossible at large q using §2's nonzero relations in those two slots, now modulo q. For inverse the corresponding nonzero dividends are `a+b, 4G a²+1, 4G b²+1` since `4Gab≡1 mod q`.
+
+Otherwise call a largest occurrence P and take a prime occurrence P′ assigned to a different slot, treating them as independent even at repetitions. After fixing all other occurrences, `PP′` is fixed and nonzero modulo q by the product condition. The distinct exponents among `−1,0,1` in the ratio thus give at most two nonzero classes for P′ per target. By fixed-AP PNT their reciprocal sum over `X^β<P′≤X²` is `O_β(1/q)` for X sufficiently large in terms of q. Each other occurrence except P costs `O_β(1)` in reciprocal weight.
+
+Indeed with `J=Z/P` fixed, write `C p+E=D_j J P` where `(C,E)=(1,qj)` or `(qj,1)`. P lies in one progression modulo `CW/D_j` since `(J,CW)=1`. Its length is comparable to `X/(W J)` and `≫_{W,q,H}X^β` when relevant; the factor C in the modulus cancels the larger length in the inverse case. Sieve P and the other `d−1` forms through `X^{β/1000}` above Y at level `X^{β/2}` (decrease the cutoff exponent further in terms of H if needed). The roots are distinct: this is a linear change with invertible slope there, since J is rough, and P takes the role of Z. This gives `≪_{H,β}(X/(W J))(log Y/L₀)^d`. The reciprocal estimates and bounded assignments give `O_{H,β}(𝒱/q)` after summing, also over j. Thus taking q sufficiently large leaves the asserted number of primes. ∎
+
+**Limitation.** The planted exit is not deduced from the launch. The proof does not obstruct a multiplier growing at a small marker, e.g. an unrestricted multiple of q. It rules out not just retaining one denominator but also all bounded extensions of any of the launch labels, even if neither old denominator survives. This does not exclude using a different last two outside the family, nor does it force any smaller debt at a prescribed p.
