@@ -233,6 +233,7 @@ def rectangle(f, p):
 def locked(p, words):
     f = (231, 4, 2, 4, 1, 1, 309)
     assert f in words and offset(p, f) == 395 and center(p, f) == (499, 236, 683)
+    assert not any(pays(p, 395, c) for c in (1, p))
     T = marks(p, f)
     print('marks:', sorted(T))
     for other in (words-{f}) | symmetric(p, 2):

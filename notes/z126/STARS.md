@@ -1,14 +1,14 @@
-# STARS — forcing a smaller product, and the cost of the new starts
+# STARS — rounding to a smaller product, and the cost of the new starts
 
 ## §0
 
-Result: Above offset 7 one of the two adjacent products forces a strictly smaller **realizable** starts product, with reallocation at every divisor shared with the new row. The winding need not survive. At 231961 a minimum component closed under arbitrary end- or product-preserving symmetric changes misses both types; at 285121 even keeping **any turn** can isolate a symmetric minimum. Different asymmetric two-turn bridges escape both controls.
+Result: Above offset 7 one adjacent product rounds to a smaller active product. Activation works for **any** D; every row with `j(j−2)<p`, including 3 and 7 in §2, already has every factorization active, so the endpoint gives no leverage. Only the prescribed shared `t≥2` or retained adjacent powers can carry input data, at uncontrolled padded cost. Among symmetric cost-three minima at 231961 a component closed under arbitrary end- or product-preserving changes misses both types; at 285121 even keeping **any turn** can isolate a symmetric minimum within the symmetric cost-≤3 pool. Different asymmetric cost-two (balanced 5+5) bridges escape both controls. All §§3–5 escapes are at Type II primes and are not selection evidence.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [UNWIND](../z120/UNWIND.md) §9 Thm 9.1, [THREE](../z122/THREE.md) §8, [TILT](../z124/TILT.md) §§1,4 and the local dictionaries cited below. CERTIFIED finite arithmetic in §§3–5 by one author Python engine, no independent check yet.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10, [UNWIND](../z120/UNWIND.md) §9 Thm 9.1, [THREE](../z122/THREE.md) §8, [TILT](../z124/TILT.md) §§1,4 and the local dictionaries cited below. CERTIFIED finite arithmetic in §§3–5, cost-≤3 enumerations relative to TILT §§1,4 (rectangle positivity, determinant and minimum-sum shuffle bounds); one author Python engine and independent Opus checks as below.
 
 Scope: At a prescribed prime; contraction of the **offset**, not of the cost or even of cost at a prescribed midpoint. No claim that cost three exists in general or that the terminal rows 3 and 7 pay. No proof of Type II or ES in general.
 
-Review: none
+Review: [Opus](../../data/z126/xreview/REVIEW_STARS_OPUS.md) `811e412a5` at `e666ff09fa` on §§1–2 and 5, ACCEPT-WITH-FIXES (F1–5 applied; the unguarded example's zero is a **truncated** quotient). Hand proof check, exact rational §2 branch tests at primes 1 mod 4 in `[97,6000]`, `D≤3000`, small-prime 3+3, 5+5 and bridge checks, 88729 balanced enumeration and bounded 3+7 controls. Upstream theorems used as stated. [Opus B](../../data/z126/xreview/REVIEW_STARS_OPUSB.md) `ce1306f18` at `e666ff09fa` on §§3–5, ACCEPT-WITH-FIXES (1–6 applied). Independent symmetric word sets at all tabulated primes, extra TILT-free partial boxes, both-type row, closure, bridge and ES-triple checks including direct eight-step enumeration at 88729. ORBIT and SEAM replayed through author code only. No re-audit of private-gap/pivot dictionaries or EISEN.
 
 Triage: METHOD-CX / BARRIER-SCOPED
 
@@ -31,19 +31,19 @@ Take a prime `p≡1 (4)`. Use [CORNERS](../z125/CORNERS.md) §§1–2: paired po
     D=uv,         q=4D−1,       a=ev−s=qs−pv,
     d=ey−u,       R=4ay−q=4(evy−uv−sy)+1.                         (1)
 
-We have `e,a,d,R>0`, `4ad=p+eR` by the positive TILT rectangle at `(1,1),(2,1),(1,2),(2,2)`. In particular `e≥s/v+u/y`. Test **any** two divisors `b,c` of M:
+We have `e,a,d,R>0`, `4ad=p+eR` by the positive TILT rectangle at `(1,1),(2,1),(1,2),(2,2)`. Since `R>0`, integrality gives `evy≥uv+sy`, i.e. `e≥s/v+u/y`. Case matters: `D` is a product and `d` an excess. In §2 `Q` is a continuant denominator, `q=4D−1`, j an offset except as a dummy subscript of φ; in (8) A,B are integers, not shears. Test **any** two divisors `b,c` of M:
 
     e | b+c     (II),     or     e | b+pc     (I).                  (2)
 
-With multiplier `l=1,p` respectively and `t=(b+l c)/e`, the denominators are `M,p(M/b)t,(p/l)(M/c)t`. This is the ordinary criterion, not new supply. For a symmetric donor the two initial powers `u,s` are its two ends. A **product move** takes any other donor at that M, not merely a local change of digits. An **end move** changes M but retains either end as an end. In the finite tests below the donor pool is all global symmetric odd minima. This optimization is distinct from minimizing over unrestricted odd returns or through a prescribed center.
+With multiplier `l=1,p` respectively and `t=(b+l c)/e`, the denominators are `M,p(M/b)t,(p/l)(M/c)t`. This is the ordinary necessary-and-sufficient criterion for splitting `e/(pM)`: by `(ex−pM)(ey−pM)=(pM)²` an integral split gives a ratio of two divisors of `pM` congruent to `−1 mod e`; cancel common factors and orient the possible p factor as in (2). Here `M<p` and `(e,pM)=1`. This is not new supply. For a symmetric donor the two initial powers `u,s` are its two ends. A **product move** takes any other donor at that M, not merely a local change of digits. An **end move** changes M but retains either end as an end. In the finite tests below the donor pool is all global symmetric odd minima. This optimization is distinct from minimizing over unrestricted odd returns or through a prescribed center.
 
-By [EXIT](../z123/EXIT.md) §6, `(2u−1)(2s−1)<p<4us`. In particular `e<p`: if both powers are at least two then `(2u−1)(2s−1)>2us`, and if `u=1` then `s≤(p−1)/2`. When `u≤s`, s determines u: if u and `u+1≤s` both worked one would have `4us>(2u+1)(2s−1)≥4us+1`. Nor can a smaller member in one pair be strictly larger in another: `u≤s` and `u>w` would imply `p>(2u−1)²>4uw>p`. Thus in the graph of **distinct exponents** this really gives stars (with the possible diagonal pair treated separately).
+By [EXIT](../z123/EXIT.md) §6, `(2u−1)(2s−1)<p<4us`. In particular `e<p`: if both powers are at least two then `(2u−1)(2s−1)>2us`, and if `u=1` then `s≤(p−1)/2`. When `u≤s`, s determines u: if `u<u′≤s` both worked one would have `4us>(2u′−1)(2s−1)≥(2u+1)(2s−1)≥4us+1`. Nor can a smaller member in one pair be strictly larger in another: `u≤s` and `u>w` would imply `p>(2u−1)²>4uw>p`. Thus in the graph of **distinct exponents** this really gives stars (with the possible diagonal pair treated separately).
 
 **How much of a B-run must change.** At the same u change s to `s+k`, `k≥1`, and let v′ be the new adjacent B power. Then
 
     v−v′ > ((2k−1)p / (e(e+(4k−2)u)) − 1)/2.                       (3)
 
-In particular keeping `u,v` while changing s **in either direction** requires `q(q−2u)<p`. Consequently if the starting e satisfies `2e²≤p−e`, not even the first two powers can both be retained in an end move.
+By the separate interval argument from (4) below, keeping `u,v` while changing s **in either direction** requires `q(q−2u)<p`. Consequently if the starting e satisfies `2e²≤p−e`, not even the first two powers can both be retained in an end move.
 
 For details use `φ_j(t)=1/(2j−t)` and the compact even-negative-fraction set K of UNWIND §9. The two column ratios give
 
@@ -52,7 +52,7 @@ For details use `φ_j(t)=1/(2j−t)` and the compact even-negative-fraction set 
 
 Indeed `G₁₂/G₂₂=1/(2s−γ)` and `F₂₁/F₁₁=2u−β` by the finite continuants, and `γ=2a/q−pθ/[q(q−2uθ)]`. This yields `(2v−1)(e−2u)<2s−1`. Use that inequality on the new pair and `v>s/e` on the old one for (3). At fixed u,v, the open interval for s from (4) and `0<γ<1` has length `1/2+p/(2q(q−2u))`. If it contains two integers then `q(q−2u)<p`. Since `2u≤(q+1)/2` and `q>p/e`, this requires `(p/e)(p/e−1)<2p`, proving the stated sufficient exclusion.
 
-## 2. A forced contraction using the adjacent product
+## 2. Rounding using the adjacent product
 
 Fix a prime `p≡1 (4)`, `p≥97`. A start `(t,S)` is **active** if those two complete first A-runs occur on a paired positive return. Given **any** `D≥1`, not necessarily a divisor of M, set
 
@@ -66,7 +66,7 @@ On an input (1) use the larger of `uv,sy` for D. Then
 
     q ≥ 2p/e+1,      j < e/2+4.                                   (6)
 
-In particular `e≥11` forces `N<M` and `j−8<(e−8)/2`. Repetition on returned words reaches 3 or 7. The conclusion about N uses the **actual second powers**; (6) alone would not ensure that its allocation occurred on any return. This is not a reduction of the winding.
+In particular `e≥11` forces `N<M` and `j−8<(e−8)/2`. Repetition on returned words reaches 3 or 7 (both tapes have at least three runs on every iterate). The conclusion about N uses the **actual second powers**; (6) alone would not ensure that its allocation occurred on any return. This is not a reduction of the winding.
 
 **Proof.** By `e≥s/v+u/y`, at least one summand is at most `e/2`. For instance `s/v≤e/2` gives `4uv−1≥8M/e−1`. This proves (6).
 
@@ -88,15 +88,15 @@ Its length `p/(j(j−2t))` exceeds one. This proves the assertion, including eve
 
 If `p<2A(q−2)`, `m=1` works since `p>q(q−2)`. If `p>2A(q−2)` the open interval for m starts above one and has length `p/(2A(2A−q))>(q−2)/(2A−q)≥1`. Equality in the case split is impossible by parity.
 
-*Long q.* It remains to take `q(q−2)>p`, `j>√p` (the equality in q cannot occur here). Then `j≤q`, and `q<p/(√p−4)<2√p−1` by `p≥97`. For `t≥2` take `W=(t)`, `x=2V/q∈K_W` as before; `2t≤(q+1)/2<√p`. For `t=1` and `j<q` we have `p>(j−4)q≥j²−16>j(j−2)` since `j≥11`, already done. If `j=q` then
+*Long q.* It remains to take `q(q−2)>p`, `j>√p` (the equality in q cannot occur here). Then `j≤q`, and `√p<j<p/q+4` gives `q<p/(√p−4)<2√p−1` by `p≥97`. For `t≥2` take `W=(t)`, `x=2V/q∈K_W` as before; `2t≤(q+1)/2<√p`. For `t=1` and `j<q` we have `q≥j+4` by their common class mod 4, so `p>(j−4)q≥j²−16>j(j−2)` since `j≥11`, already done. If `j=q` then
 
     (q−2)² < p < q(q−2).
 
-Indeed `p>q(q−4)` and the next possible integer `1 mod 4` is the excluded square. The preceding interval for m with `t=1` now contains `(q−1)/2`.
+Indeed `p>q(q−4)` and the next possible integer `1 mod 4` is the excluded square. The **small-offsets** interval for m, with `W=(1)`, now contains `(q−1)/2`.
 
 Finally for any realizing pair C form `C L C*`, where star reverses and exchanges the tapes and L is a fixed symmetric odd pair (THREE §8). The powers already fixed on C survive since each tape ends A, and the prescriptions above stop before the last A. If necessary insert an extra based return immediately after C and its star in the reflected half. EISEN Thm 8.1 gives all sufficiently large costs for the insertion. This proves the common-cost claim and **explicitly uses padding**, not a minimum or a uniform cost estimate. ∎
 
-Thus unrestricted high-cost complete donor coverage is automatic at the early rows, even if *none* of their divisors match. The shared-divisor prescription guarantees only `t=1` when `g=1`. If (2) fails at the **new** row N then `Z∤g²`: otherwise `Z|N²`, `Z=jD−N≡−N mod j` gives (2) there. To see the implication, write `Z=N b/c` with `b,c|N` by prime valuations and use `(N,j)=1`.
+This activation works for any D. Unrestricted high-cost complete donor coverage is automatic at every row with `j(j−2)<p` even if *none* of its divisors match. The endpoint 3 or 7 therefore carries no information. Only a nontrivial shared divisor `t≥2` or retaining `(t,D/t)` can transfer input data, without cost control. The shared-divisor prescription guarantees only `t=1` when `g=1`. If (2) fails at the **new** row N then `Z∤g²`: otherwise `Z|N²`, `Z=jD−N≡−N mod j` gives (2) there. To see the implication, write `Z=N b/c` with `b,c|N` by prime valuations and use `(N,j)=1`.
 
 ## 3. Complete small-cost enumeration and the two controls
 
@@ -110,7 +110,7 @@ This uses no empirical bound on any power. For a symmetric pair at cost r take T
 
     (d,x,y,z) ↦ (2td−x, d, 2ty−z, y),
 
-or conjugate by swapping x,y for g. Try f first by exchange. Keep positive labels and `|d_new−d|≤⌊√p⌋` throughout, `d²≤p+d_prev d_new` on changes of tape and `d_new²≤p+d²` on the last step. These are necessary by TILT §4; `d_prev` is the coordinate opposite the subtracted one on a change. At the middle `(x+y)/(2d)` must be a positive integer by the reflected join of TILT §1. Insert this central power between the f list and the reversed g list and verify the word and its reverse by matrix multiplication. Deduplicate up to reversal. The same procedure at r=1 excludes symmetric one in all five hard-prime rows, so these threes are actual **global symmetric odd minima**. The unrestricted odd minimum is one on each: the script checks (2) for II on each prime, separately from the searches.
+or conjugate by swapping x,y for g. Try f first by exchange. Keep positive labels and `|d_new−d|≤⌊√p⌋` throughout, `d²≤p+d_prev d_new` on changes of tape and `d_new²≤p+d²` on the last step. These are necessary by TILT §4; `d_prev` is the coordinate opposite the subtracted one on a change. At the middle `(x+y)/(2d)` must be a positive integer by the reflected join of TILT §1. Insert this central power between the f list and the reversed g list and verify the word and its reverse by matrix multiplication. Deduplicate up to reversal. The same procedure at r=1 excludes symmetric one in all five hard-prime rows, so these threes are actual **global symmetric odd minima**. The unrestricted odd minimum is one on each: the script checks (2) for II at offsets `7,31,39,3,7` in table order, separately from the searches.
 
 |p|half-shuffle leaves at three|distinct threes up to reversal|
 |---:|---:|---:|
@@ -147,7 +147,7 @@ Now `q=22679` gives `j=11,g=3`; one refit is `(3,1762,1,8,1,110,19331)`. This pa
 
 ## 4. A single isolated minimum even with interior turns
 
-Take `p=285121`, `F=(231,4,2,4,1,1,309)`, `e=395`. The script proves all of the following for this particular F.
+Take `p=285121`, `F=(231,4,2,4,1,1,309)`, `e=395`. The product at 395 fails both tests (2). The script proves all of the following for this particular F.
 
 * Up to reversal **no different symmetric return of any positive cost ≤3** keeps M, either adjacent product at either end, or even a single projected turn label from either tape in either role. For turns we allow sign and centered inverse `x↦1/(4x)` as in [SWITCH](../z121/SWITCH.md) §5. Besides the threes in the table there are 419 twos and no ones. There is also no different three at the same reduced midpoint, even sorting diagonals and forgetting the sign of z. The triple of magnitudes is `(499,236,683)` by reducing `−diag(p,1) F` as in [HALF](../z123/HALF.md) §1 (negating the off-diagonal alone in the computation gives the same sorted magnitudes). This last assertion does **not** grant dyadic mates for free.
 * Even leaving the symmetric sector at the last step, **none of the three denominators of any ordinary ES solution** is a multiple of any of the twelve positive turn coordinates
@@ -161,7 +161,7 @@ Take `p=285121`, `F=(231,4,2,4,1,1,309)`, `e=395`. The script proves all of the 
 
 **Escape by (5)** despite these exclusions: `q=3695` gives `j=79,g=4`. Use `(2,453,4,2,2,7,35650)` in reverse, giving `q=998199` and `j=3` with shared divisor 7. There is a three with ends `7,10183`. At 3 one has `119+1≡0`. Going to a divisor of the adjacent product and **refitting both powers** was not among the prohibited moves.
 
-## 5. A different, genuinely cheaper bridge
+## 5. A different bridge: asymmetric cost two from symmetric cost three
 
 The previous locked word and the `231961` component each admit a bridge keeping **both initial powers** and changing M between the two ends of an **asymmetric two**. Here is a compact test using just one new divisor class after choosing a pair of interior indices. It is the balanced 5+5 run special case of TILT §1, not the assertion that such a bridge always exists.
 
@@ -173,11 +173,13 @@ Require `A,B>0`, `1≤Δ≤(e−3)/4`. Then a 5+5 return with initial runs `(u,v
 
     some z | N satisfies    z ≡ −A mod j.                          (9)
 
-Indeed `4AB=p+jR`. Put `w=N/z`; then `B≡−w mod j` since `4N=p+j` and `p∤j`. The full lists are
+Indeed `4AB=p+jR`. Put `w=N/z`; then `B≡−w mod j` since `4N=p+j` and `p∤j` imply `A,z` are units modulo j. The full lists are
 
     (u,v,i,(A+z)/j,w),      (s,y,k,(B+w)/j,z).
 
 Multiplication or TILT (3) at `(2,2)` proves the assertion: the two inward neighbors on the initial side are `2d,2a`, on the terminal side `2B,2A`. Conversely these neighbors and the central digits force (8) and (9). In particular **`R<a+d` is necessary** since `Δ/(ik)=a/k+d/i−R`. This excludes taking both second runs arbitrarily large on a fixed start. With `v,y` fixed, every strict decrease needs `⌊a/R⌋+1 ≤ k`, `⌊d/R⌋+1 ≤ i` and `i<kd/(kR−a)`, `k<ia/(iR−d)`. The last two bounds decrease in k and i respectively, so evaluating at the first allowable integers gives a finite box.
+
+For a strict drop the Δ bounds above are essential. The join formula itself also works at `Δ≤0` with `0<j<p`, but do not drop the unit guard in (9). In the Opus example `p=101`, `(u,v,i)=(1,4,3)`, `(s,y,k)=(27,11,7)`, `Δ=−74`, `N=z=101`, (9) holds but `(B+w)/j=12/303` is not integral (truncated quotient zero).
 
 Two bridges (direct matrix checks):
 
@@ -190,4 +192,4 @@ The first exits by I as in §3. The second keeps the two new starts `119,599` on
 
 **Limit.** At `88729`, `F=(141,1,1,1,9,1,158)` is the only symmetric three on its failed product, `e=383`. Keeping either end forces the other by the slope inequality. For (8) only `v=y=1` can have `R<a+d`: there `a=225,d=242,R=337`; increasing either power once already violates it and `R−a−d` is increasing in both. The only possible `(k,i)` are `(1,2),(2,1)` by (8), giving `j=311,243`, respectively. Neither passes (9). In fact **no** cost-two pair starts there, even unbalanced and without requiring a product drop. To replay this stronger exclusion `two_at` takes all four-step arms as in §3 **without** the middle mirror bound, and joins to all reversed four-step arms by the two neighbor congruences and parity of TILT (3). Both orientations of the second arm are tried and when a tape is empty on the first arm its initial power is checked after joining. Completeness follows by cutting the small-label shuffle after four steps. This does not exclude other starting pairs at this prime.
 
-**Remaining gap / next test.** Neither offset contraction to 3 or 7 nor arbitrarily many high-cost starts implies (2). Both rows already miss simultaneously at `231961`. For a cost-sensitive attempt, keep the full minimum family rather than prescribing one member. On the branch `e≥11` try **all** `t|D` and round to `N_t=t(⌊pD/(qt)⌋+1)` instead of just N, asking for a refit on the smaller product at no higher cost or a type change. There is a strict arithmetic drop whenever `4t≤e/2` on the side in (6); there is no general activation claim for these extra roundings. At `704449, D=1296`, `t=4` gives just the successful 143, escaping the two simultaneous failures. A positive argument must also handle a family trapped at 3 and 7, e.g. by **raising** the offset on an asymmetric (8) with `Δ<0` and then reducing the winding. I have no such selection argument at the global odd minimum. None of the tested primes has unrestricted odd minimum three.
+**Remaining gap / next test.** Neither offset contraction to 3 or 7 nor arbitrarily many high-cost starts implies (2). Both rows already miss simultaneously at `231961`. For a cost-sensitive attempt, keep the full minimum family rather than prescribing one member. On the branch `e≥11` try **all** `t|D` and round to `N_t=t(⌊pD/(qt)⌋+1)` instead of just N, asking for a refit on the smaller product at no higher cost or a type change. There is a strict arithmetic drop whenever `4t≤e/2` on the side in (6); there is no general activation claim for these extra roundings. At `704449, D=1296`, `t=4` gives just the successful 143, escaping the two simultaneous failures. A positive argument must also handle a family trapped at 3 and 7, e.g. by **raising** the offset on an asymmetric (8) with `Δ<0, 0<j<p` and then reducing the winding. I have no such selection argument at the global odd minimum. None of the tested primes has unrestricted odd minimum three.
