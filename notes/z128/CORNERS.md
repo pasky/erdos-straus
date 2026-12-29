@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: Under [MIDDLE](../z127/MIDDLE.md) (6) at winding three, at a Mordell prime, **no** pair of windows `(p+k)/4,(p+5k)/4` admits the split (1) below. In particular `p≡1 mod 3360` and every prime factor of `(p+7)/8` is `1 mod 7`.
+Result: Under [MIDDLE](../z127/MIDDLE.md) (6) at winding three, at a Mordell prime, **no** pair of windows `(p+k)/4,(p+5k)/4` admits the split (1) below. In particular `4ab−1` never divides `bp+3`, `p≡1 mod 3360`, and all prime factors of `(p+3)/4,(p+7)/8` are respectively `1 mod 12,1 mod 7`.
 
 Label: PROVED rel. [MIDDLE](../z127/MIDDLE.md) §§3–5 (high-price comparison, corner primality and residue screen, with its §0 inputs), [TILT](../z124/TILT.md) §1 (positive rectangle, recurrence and closure), hence [EISEN](../z114/EISEN.md) §§5,6,8–10 (based positive dictionary). The eight-row arithmetic below is elementary.
 
@@ -93,4 +93,14 @@ At `k=7` one can always use `n=3` since `3|p+35`. It remains to get a divisor `c
 
 Now `X=2·(p+7)/8` with odd cofactor. Any prime factor of the cofactor `≡4,2 mod 7` gives c by taking it or its double, respectively. A prime factor `≡3,5,6 mod 7` would already give **Type II**: with r that factor, use opposite divisors `(2r,1),(r,2),(r,1)` of X respectively. Indeed for `A+B=7t` the denominators are `X,ptX/A,ptX/B`. This proves the claimed full prime-factor restriction.
 
-**Gap.** I cannot force (1) when these restrictions hold, even with the near-square inequality `α²<L` of MIDDLE §3. A specific next test is to allow every split of the *moving* pair `(p+k)/4,(p+5k)/4` at `k=4ac−p`, or equivalently look for (2) with `n` ranging over the `3 mod 5` divisors of `ab+1`. This uses a different budget from the one-root test of [BANK](../z127/BANK.md) §8: its compact roots need not divide even the first budget, let alone force the second. I have no transfer from subgroup generation, or from the existence of an optimizer to the high-price hypothesis.
+**An unrestricted divisor family, without requiring K4.** In fact for **all** positive a,b,
+
+    D=4ab−1 ∤ bp+3,    equivalently    D ∤ p+12a.                        (5)
+
+Compare the K4-dependent `7 mod 12` test in [MIN](../z126/MIN.md) §3 after (4a), there excluding a global odd minimum **above** three. Here the two prime corners give a different use of the same divisors at **exactly** three.
+
+Indeed multiply by `4a` modulo D for the equivalence. Given a hit let `k=(p+12a)/D`, so `k≡3 mod 4` and `0<k<p` since `p>6`. Set `c=bk−3>0`, so `X=(p+k)/4=ac` and `c+3=bk`. If `3|ab`, then `3|X` and the divisors `c,3` of X already pay Type II by the same denominator formula as at 7 (replace `7t` by `kt`). Otherwise `ab≡−1 mod 3`, since `3∤D`; now `3|X+k` and the **same pair** gives (1) at `n=3`.
+
+Taking `b=1` shows that every prime factor of `(p+3)/4` is `1 mod 4`, and it is `1 mod 3` since otherwise that factor and 1 already pay Type II at 3. Taking `a=1` shows that every prime factor of `p+12` is `1 mod 4`.
+
+**Gap.** I cannot force (1) or a violation of (5), even with `α²<L` of MIDDLE §3. A concrete next test for (5) is to use the full divisors of `bp+3` in `−1 mod 4b` as b varies, exploiting the simultaneous restrictions on all factors of the consecutive integers `(p+3)/4,(p+7)/4`. A hit does not need to be `−1 mod 3` or to supply K4. This uses a different budget from the one-root test of [BANK](../z127/BANK.md) §8: its compact roots need not divide even the first budget in (1), let alone force the second. I have no transfer from subgroup generation, or from the existence of an optimizer to the high-price hypothesis.
