@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At fixed sufficiently large hard p, HARMONIC's supply of distinct (minimum debt, correction) pairs can require a prime `q>√X L^100` in each second exit label and `g>exp(L^.515)`.
+Result: At fixed sufficiently large hard p, HARMONIC's supply of distinct (minimum debt, correction) pairs can require a prime `q>√X L^100` in each second exit label and `g>exp(L^.515)`. On those very labels, local marginals through `X L^200` and one representative per correction do not suffice in a residue model for the collision estimate (§3).
 
-Label: PROVED relative to [COSINE](COSINE.md) §§1–3,5 `daab2c924`, [HARMONIC](HARMONIC.md) §§1–4,6 `e42962d7c`, the determinant estimate [WIDE](WIDE.md) §§1–3,7 `643c46606` (not its §8 all-split theorem), [CORREL](CORREL.md) §§3–5 `48288297a` and their inputs including Hughes arXiv:2612.15815v1 **as adapted there** and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, CRT and elementary estimates. No effective onset. Pins govern unmerged inputs.
+Label: PROVED relative to [COSINE](COSINE.md) §§1–3,5 `daab2c924`, [HARMONIC](HARMONIC.md) §§1–4,6 `e42962d7c`, the determinant estimate [WIDE](WIDE.md) §§1–3,7 `643c46606` (not its §8 all-split theorem), [CORREL](CORREL.md) §§3–5 `48288297a` and their inputs including Hughes arXiv:2612.15815v1 **as adapted there** and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, CRT and elementary estimates. §3 additionally uses the bipartite matching polytope theorem. No effective onset. Pins govern unmerged inputs.
 
 Scope: Three selected direct levels, two strict whole-debt drops at unrestricted minima, not minimization across levels. No bound on different-g collisions for integer terminal debts, third drop or ES conclusion.
 
 Review: none.
 
-Triage: NULL (partial descent).
+Triage: NULL (partial descent); §3 BARRIER-SCOPED (residue-model comparison only).
 
 STATUS delta: none.
 
@@ -87,3 +87,36 @@ In HARMONIC §3's final thinning `ω(n_s)≤2w` suffices instead of its more pre
     (1,H) → (H,b) → (bs,c),     H>4b,    Y<c<2Y.
 
 For each n write `n=Pq` using (1), so `P≤8√X L^−99`. This is a genuine prime extraction; P need not be smooth. At a common c, labels with different g have disjoint large prime supports by HARMONIC §4. In particular their q's are distinct. No independence at a common integer c is proved.
+
+## 3. A barrier for local marginals, on the actual labels
+
+Use the representatives of §2, retaining the chosen root `c_i∈V` for each label `n_i=P_i q_i` and its `g_i`; the subscript i indexes the representatives. A formal terminal point C is a consistent residue system, one coordinate per prime with all higher digits. Test a representative even by the **specific** event
+
+    C ≡ c_i mod n_i.                                                    (3)
+
+Write R for the number of different g with some hit, counting at most once per correction. There is a law of C with the following properties:
+
+* C is exactly uniform modulo every modulus through `X L^200`. In fact any joint tests using at most one prime above Q, with no bound on the other prime powers, have the independent CRT law. This includes every individual test (3).
+* `E[R(R−1)] ≥ exp(.5 L^.51)`, even if the hitting representatives counted must have **distinct q as well as distinct g**. Thus even a fixed power of L is not forced by these marginals. The gcd and disjointness rules of HARMONIC §4 hold automatically.
+
+This is **not** an integer c in V or a model of its order, size or actual joint root law. It only rules out inferring a bound such as (6) there, normalized by `|V|`, from these local laws and the displayed multiplicity restrictions alone. In particular it says nothing against using short-interval compatibility of residues from two private primes. For a single integer the much stronger test `c=c_i` is exactly (3) on V.
+
+**Proof.** First discard representatives with ordinary divisor count `τ₀(n_i)>L^10`. This costs `O(X L^−7)` by `∑_{n≤8XL} τ₀(n)≪XL²` and at most L s per n. Sample all coordinates through Q independently with the uniform laws. Call i active if `C≡c_i mod P_i`, and for each g let `D_g` count all integers `d≤Q` with `d|C²+4pg` (a local test).
+
+Given that i is active, `E D_{g_i} ≪ τ₀(P_i) L^8`. Indeed for any d the conditional probability is at most
+
+    8 · 2^{ω(d/(d,P_i))} / (d/(d,P_i)).
+
+At odd primes outside pg use simple unit roots, at primes dividing pg use squarefreeness of pg and `(P_i,pg)=1`; at 2 use the bound eight on the number of roots (as in COSINE §4). Summing over `j=(d,P_i)|P_i` and over `d/j` gives the assertion by Mertens. Thus each active label is retained with conditional probability `1−O(L^−10)` if we ignore all g with `D_g>L^30`.
+
+For fixed small coordinates make a bipartite graph on q and g, with one edge for each distinct `(q,g)` with at least one retained active representative. Pick one such i per edge **before** drawing the q coordinates. Give the edge mass `1/q` and require that its event be `C≡c_i mod q`. Distinct edges at q prescribe distinct residues, since `q|c_i²+4pg_i`, `g_i≤G_*<q<p` and `q∤4p`. The load at q is at most `G_*/Q`. At g there are at most `L^30` possible P since `P_i≤Q` and `P_i|C²+4pg_i`. For each such P,
+
+    P q ≡ −1 mod g,     2X L^σ − 1 ≤ P q ≤ 8X L^σ.
+
+The reciprocal sum of q in this class and size range is `O(1/g+1/Q)` by counting all integers in the progression. Thus every vertex load is below `δ=exp(−L^.51)` by §2. Moreover the number of active labels per edge is at most `L^31`, including the multiplier choices. The expected total mass T of all edges is therefore
+
+    E T ≥ (1−o(1)) L^−31 ∑_i 1/(P_i q_i) ≥ L^−34.
+
+Flip one independent Bernoulli event E of probability δ. On E draw a matching with edge probabilities `1/(δ q)` by the bipartite matching polytope theorem (the scaled loads are at most one); off E use the empty matching. At matched q set the prescribed residue. At every unmatched q draw uniformly outside the residues of all its incident edges. Conditional on the small coordinates, each individual q coordinate is exactly uniform since every incident event has probability `1/q`. Use fresh independent higher digits and all unused coordinates independently uniform. This proves the claimed marginal law, since two primes above Q have product exceeding `X L^200`.
+
+The matching size Z is supported on E with `E Z=E T`, and the matched representatives meet (3). Thus `E[Z(Z−1)]≥(E Z)²/δ−E Z` proves the claim. ∎
