@@ -1,8 +1,16 @@
-# TRACE — changing the trace with factors from a single orbit
+# TRACE — changing the trace and the real field
 
 ## §0
 
-Result: At a singleton inverse trace of minimum root 3, exposures can be prescribed arbitrarily on odd indices `|i|≤T` and labels `3≤g≤T`, `g≡3 (4)`, for T beyond an absolute threshold; the planted inverse and additive marks give Type I and II respectively. No integral slot anywhere on the orbit need admit any ES completion. A separate exact product switch lowers the root at 261601.
+Result (R2): At **every** prime `p≡1 (8)` a different real field supplies arbitrary powers of a positive-density set of nonresidue primes together at two consecutive integral slots; given any inverse trace, one can require every supplied prime absent at **all** indices and marks of that trace. At arbitrarily large prime labels a whole additive row can be inaccessible on that trace and paid on the new walk, with sharp cost among the supplied negative factors.
+
+Label (R2): PROVED rel. OFFAXIS §§1,3 and their dependencies, quadratic reciprocity and Dirichlet (prime density via fixed-AP PNT); §8's short range only rel. the classical explicit formula and Lean-checked Dirichlet GRH (unrefereed); §10's realization additionally rel. Fuchs–Hsu–Rickards–Schindler–Stange Thm 1.1(2), preprint. §11 checks: EVIDENCE, one exact author engine.
+
+Scope (R2): The walk, synchronization and fresh-prime supply are pointwise. The positive payment rule in §9 has an **extra condition on actual row factors**. The all-index miss in §10 is for an unboundedly chosen label, **not all labels**. Even the whole list (10) by itself does not suffice at 2521 or 3361 (§11); the controls require extra letters. No prior ES solution needed for the walk or extraction; no implication to ES at every p.
+
+Review (R2): none. Cross-lab review below covers R1 only.
+
+Result (R1): At a singleton inverse trace of minimum root 3, exposures can be prescribed arbitrarily on odd indices `|i|≤T` and labels `3≤g≤T`, `g≡3 (4)`, for T beyond an absolute threshold; the planted inverse and additive marks give Type I and II respectively. No integral slot anywhere on the orbit need admit any ES completion. A separate exact product switch lowers the root at 261601.
 
 Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 and their stated dependencies, quadratic reciprocity, Bertrand and Dirichlet (Linnik for the size bounds); finite controls CERTIFIED (author Python engine plus independent Opus replay, §5).
 
@@ -16,12 +24,12 @@ STATUS delta: none
 
 |Screen|Application|
 |---|---|
-|F1 odd squares|The inverse packet has negative kernel character. Every exposure in the theorem must actually carry a nonresidue (§3); at a square there is no such prime with negative Jacobi sign. Not about scaled solutions.|
-|F2 numerator eight|The division by four in both moving rows and the product switch does not give division by eight. In particular at the constructed primes both rows at 3 are odd. No transfer to 241; 131 outside the prime class.|
-|F3 composite zeros|The one-orbit test uses eigenlines over the field at p. The prescribed inputs are primes and the denominator audit uses the prime dichotomy. No claim at 4545.|
-|F4 restricted|The Type II rule has no square-multiplier or ★ restriction; at 3361 the orientation `A=1,B=29,g=3` gives multiplier 29, not `II₁`. Both types are allowed. No minimum (global odd, symmetric or at a chosen cell) used.|
+|F1 odd squares|The inverse packet has negative kernel character. Every exposure in §2 must actually carry a nonresidue (§3). The §7 walk alone is square-blind; the §8 supply requires `(p/q)=−1`. Not about scaled solutions.|
+|F2 numerator eight|The division by four in both moving rows and the product switch does not give division by eight. Both rows at 3 in §2 are odd; the Type II multiplier in §10 is odd too. No transfer to 241; 131 outside the prime class.|
+|F3 composite zeros|The one-orbit test uses eigenlines over the field at p. The denominator audit uses the prime dichotomy. The new walk's field distinction and the independence of p in the §8 sign test use primality. No claim at 4545.|
+|F4 restricted|The Type II rule has no square-multiplier or ★ restriction; at 3361 the orientation `A=1,B=29,g=3` gives multiplier 29, not `II₁`. Both types are allowed. Section 11 actually schedules this ratio at 3361. No minimum (global odd, symmetric or at a chosen cell) used.|
 
-**Other screens.** The inputs to the switches are unpaid. There is no averaging, no estimate on the number of payments, no transport by signed reflection or from a generated residue group. We test actual divisors of the individual rows; no prime factors are assumed shared by different shifts. We use a growing CRT to build controls, not a finite menu to cover primes. The solvable family does not give a new universal label or a claim on near-squares. [SEED](SEED.md) §5 supplies the shape of the launch and the no-retained-slot argument (adapted below to moving h). Our extra control is **different**: even allowing entirely new denominators, both label and ratio factors can be arranged to appear on demand at separated positions. In contrast with [TWINS](TWINS.md), a second mark is never needed.
+**Other screens (R1; R2 in §7).** The inputs to the switches are unpaid. There is no averaging, no estimate on the number of payments, no transport by signed reflection or from a generated residue group. We test actual divisors of the individual rows; no prime factors are assumed shared by different shifts. We use a growing CRT to build controls, not a finite menu to cover primes. The solvable family does not give a new universal label or a claim on near-squares. [SEED](SEED.md) §5 supplies the shape of the launch and the no-retained-slot argument (adapted below to moving h). Our extra control is **different**: even allowing entirely new denominators, both label and ratio factors can be arranged to appear on demand at separated positions. In contrast with [TWINS](TWINS.md), a second mark is never needed.
 
 ## 1. The factor transfer
 
@@ -198,3 +206,125 @@ The script verifies the two singleton claims by looping `r<p/(Kn)` and testing t
 ## 6. Gap
 
 The rule on a supplied triple is an integer computation: try equal-residue cross factors in §4 and move down in r when possible; alternatively expose a new kernel through §1. The latter can use an arbitrarily remote representative with **both** old slots too large for any solution. But minimal root and absence of old-slot completions alone give no control of which labels and primes appear early: even the singleton of least possible unpaid root has a programmable table **within the label window**; see the dual-label warning in §2. A sharper next test is to allow *all* indices of a supplied singleton: for a fixed label and its actual row factors, compute the simultaneous hitting phases of (2) modulo those prime powers, and ask whether all the negative factors needed for any ratio can be missed forever, including on the additive `A+pB` face. For a fixed label this is decidable: (2) is invertible modulo each prime, hence purely periodic, and each bank factor is polynomial in the state. The open part concerns arbitrary labels and primes. Arbitrarily long delay does not settle that question. Neither a guaranteed singleton launch nor any all-prime supply of a landing is proved here.
+
+## 7. Round two: an unpaid walk in a different real field at every p
+
+Fix a prime `p≡1 (8)`. An inverse packet is **not** required for the start. In this round we actually change the real field, not by an equality of slots, but by extracting prime factors on a walk which genuinely exists at the same p. We first specify the walk without consulting any ES solutions. We then prove the occurrence of factors missing on an arbitrary given inverse trace, before asking what those factors will buy.
+
+**Screen.** This uses the broader integral-slot model of [HSUPPLY §§1–2](../z113/HSUPPLY.md) and [UNROLL §§1,5](UNROLL.md) (provisional `dd5873b88`). The needed facts are proved here. This is not their `N=2` launch. UNROLL §5 schedules primes dividing `N−1`, and tests other primes for an adjacent pair of zeros. Here `N−1=p` and the latter test is solved simultaneously on a specified set of primes. The period is chosen *before* any primes to schedule. UNROLL §6's 2521 test is for primitive ratios using X factors only; enlarging the alphabet to include h and the moduli matters (see §11). [TWINS §8](TWINS.md) (provisional `2bc8440fa`) uses `N−1` and a square residue at the original singleton, not this new field. All-index exclusions below are elementary local obstructions, not truncations. No claim concerns signed or directed minimum winding. The CRT and prime-value argument in §10 only constructs examples; no p-average is transferred to a given p.
+
+An integral slot has positive integers `U,S,T,N`, `p∤U`, with
+
+    ST=4NU²,     S+T=N(4U−p).
+
+Its neighbors are `S−U,T−U`. Use **N=P=p+1** and the two-sided sequence
+
+    U₀=U₁=P/2,       U_{i+1}+U_{i−1}=(4P−2)U_i−Pp.                         (9)
+
+**Lemma.** This is the unique slot walk at P up to shifts and reversal. **No term is a denominator of any solution.** Its real field is `ℚ(√(pP))`, different from that of every inverse packet at p.
+
+**Proof.** Each term is an integer `P/2 mod p`; positivity and strict outward growth from the middle follow by (9) since `(4P−4)P/2>Pp`. Put `S=U_i+U_{i+1}, T=U_i+U_{i−1}`. Their sum has the required value. The product condition holds at zero (`S=P,T=P²`) and is preserved: replace U by `S−U` and keep S, adjusting T by the sum rule. Conversely from any slot this reflection gives another positive one: `4PU(S−U)=S(S+pP)` by elimination, which also proves the p-unit condition for the neighbor (if `p|S` the product relation fails modulo p). At a minimum of the walk `S,T≥2U`, and both are `2U mod p` by their sum and product. Writing `S=2U+p a,T=2U+p b` gives
+
+    p a b = 2U(P−2U).
+
+Thus `2U≤P` and `2U≡1 (p)`, forcing `2U=P` and one neighboring value equal to U. This pins the entire walk by (9).
+
+A Type II p-unit denominator is at most `p/2`, since the other two reciprocals sum to at most `2/p`. For Type I put `F=4U−p`. By (7T), `4J≡−1 (F)` for `J|U²`, so `L=U²/J` satisfies `L≡−4U² (F)`. At the middle `F=2U+1`, hence `L≡−1 (F)`, `L≥2U`. But `4J+1` is an odd multiple of F of quotient `3 mod 4`, giving `J>U`. At any other index `U≥U₂=P(2p+1)/2>p²`. Since `4L+p²≡0 (F)` with quotient `3 mod 4` too, we would have
+
+    (F+p)²=16U² ≥ (3F−1)(3F−p²),
+
+impossible for `F>p²`. Finally the real field of the recurrence of trace `4N−2` is `ℚ(√(N(N−1)))`. At an inverse packet `N=K(nh)²` is a unit nonsquare mod p by OFFAXIS §1. Therefore `p∤N(N−1)`; at P the radicand has p-valuation one. ∎
+
+## 8. Fresh primes and simultaneous scheduling
+
+Use the following set of primes:
+
+    q≥7,   q≡3 (4),   (p/q)=(P/q)=−1.                                    (10)
+
+**Optional exclusion of an entire old trace.** Given any (1), write it in squarefree notation K,n,h and in addition require
+
+    q∤n,    (K/q)=1,    (h/q)=−1.                                        (11)
+
+Call the set with the chosen requirements R. Only in the second version do we claim freshness relative to the given inverse trace.
+
+**Theorem.** In both versions R has relative prime density at least `1/32` for fixed data. Every finite product B of arbitrary powers of its primes divides **both** `U_m,U_{m+1}` at some positive odd m, simultaneously, with no bound on B. In the second version no prime of B divides any `Z_i` in §1, even after every possible mark change at the old trace. In particular there is no need to test whether that trace has two marks.
+
+**Proof of exclusion and supply.** The old K,n,h are independent of the mark by OFFAXIS §3. Since `(−ph/q)=(−Kph/q)=(−K/q)=−1`, a zero of either end of (1) would require `r²≡−ph`, a zero of r would require `4Kx²≡−ph`, and a zero of either modulus would require `−K` square by `hF=4Kx²+r²` or its mate. In the last case x and r cannot both be zero modulo q by (1). These contradictions apply at every index. The fixed factors `K,n,h` of `Z_i` are excluded by (10)–(11) as well.
+
+For existence consider the quadratic characters of `−1,p,P,K,h` at q, omitting K,h when unnecessary. The specified signs respect all squareclass relations. Indeed `−1` is independent by positivity of the other generators, and p by its own valuation. K and h are coprime nonsquares (`h≡3 mod 4` and `h|4Kx²+r²`, `(h,r)=1`). P has 2-valuation one, so represents neither 1 nor h modulo rational squares. It is not K either since `(P/p)=+1` and `(K/p)=−1`. The remaining possibility `[P]=[Kh]` is consistent with the signs. Independence of quadratic characters for independent rational squareclasses follows from reciprocity and CRT (their nontrivial products give nonprincipal quadratic characters). The sign class has fraction `2^{−d}` of the reduced residues, with d the rank, at most five; use fixed-AP PNT. Dirichlet suffices for infinitude.
+
+**Proof of scheduling.** Use the root λ of `λ²−(4P−2)λ+1=0`. The recurrence with its two initial values gives
+
+    U_i = (P/4) · (1+λ^i)(1+λ^{i−1}) / (λ^{i−1}(1+λ)).                    (12)
+
+Indeed the quotient on the right is `1+(λ^i+λ^{1−i})/(1+λ)`. For any odd `q∤pP` the formula holds modulo `q^a` in the quadratic algebra, since λ is a unit and `Norm(1+λ)=4P`. At a prime of (10) the polynomial splits with distinct roots: `pP` is a unit square. Both roots modulo q are nonsquares, since `(1+λ)²=4Pλ`. Thus on either root `λ^((q−1)/2)=−1 mod q`; lifting to `q^a` and taking the extra power `q^{a−1}` gives −1 there. Take
+
+    m = lcm_{q^a∥B} (q−1)q^{a−1}/2.
+
+All entries are odd (use m=1 for the empty product). Hence `λ^m=−1` at every factor and (12) proves the two divisibilities. Any odd multiple of m works too. This is prime-power divisibility, not permission to overspend a valuation. ∎
+
+**Two refinements.** For any odd prime q with `q∤pP` and `(P/q)=−1`, write `d_q=q−(pP/q)`. In the nonsplit case `(1+λ)^q=1+λ⁻¹` over the residue field, so
+
+    λ^{(q+1)/2}=(1+λ)^{q+1}/(4P)^{(q+1)/2}=−1.
+
+In the split case use the same square test as above. Thus any finite set of such q with the **same** `v₂(d_q)` can be scheduled in (12), using the lcm of `d_q q^{a−1}/2`. This need not use the signs (11). Also for `p≡1 (24)` we may attach a 3 to the product in (10) at **one** of the two consecutive slots: `λ²=−1 mod 3`, and one of `m±1` is `2 mod 4`. To attach `3^a` at `U_m`, it suffices to take `m≡1+2·3^{a−1} mod 4·3^{a−1}` while retaining the other congruences. This is possible if the odd scheduling modulus is prime to 3, for instance if all selected `q≡2 mod 3`; a shorter odd exponent giving −1 can replace `(q−1)/2` when available.
+
+**A usable size range at each p.** Relative only here to Dirichlet GRH (Lean-checked as in [LIT_SCOUT §2](../z84/LIT_SCOUT.md), unrefereed; deduction not formalized) and the classical explicit formula, for all sufficiently large p and `Y=C log²p` with sufficiently large absolute C, both versions have `≫Y/log Y` primes in `(Y,2Y)`, uniformly in the chosen old trace. To see the uniformity, reduce (1): `Knxr<p` and `h≤4Kx²+r²≪p²`. So the common modulus `M=8pPKnh` (omit the last three factors in the basic version) is polynomial in p. Expand the indicator over the independent characters, with constant term `2^{−d}`. For a fixed smooth nonnegative weight W supported in `(1,2)` of integral one, a primitive character of conductor f has
+
+    ∑_q χ(q) log q W(q/Y) = [χ principal] Y + O_W(√Y log(2f)+√Y log Y)
+
+with q prime. In the smoothed explicit formula each critical zero contributes `O_W(√Y(1+|Im ρ|)^{−3})` by Mellin integration by parts; sum by the standard unit-interval zero count `O(log(2f(2+|Im ρ|)))`, with the gamma terms absorbed and prime powers costing `O(√Y log Y)`. Deleting primes of M costs `O_W(log M)`. Taking C large proves the bound. This is a prime supply estimate in auxiliary q with p fixed, not a prime-counting estimate for ES.
+
+In particular one actual pair `U_m,U_{m+1}` simultaneously supplies a negative factor to `≫log p` **different additive rows** of labels below `8Y`, and also to that many inverse rows. For each q use the least positive `−p` and `−1/p` respectively modulo `4q`. The two labels for the same q are distinct since `p≢±1 (q)` by (10), and each row contains at most `O(log p/log Y)` such primes by size. This last assertion is about **one factor per row**, not enough for a ratio. The index m need not be small.
+
+## 9. Paying after the field change
+
+**Pointwise sufficient test.** At any prime label `g≡3 (4)`, `g<p`, suppose `X_g` or `Y_g` has at least `d=(g−1)/2` prime factors from R **with multiplicity**. Then at one pair of consecutive slots of (9) one can extract coprime A,B with `AB` dividing the row and both slots, and `g|A+B`. This pays (3). With (11) no such **nonempty product of R-primes** occurs in the old alphabet, even pooling over all its indices and marks. This does not forbid other triples on the same row.
+
+Indeed every selected prime is a nonsquare modulo g by the reciprocity in §3 (the sign identity for individual odd primes needs no `p≡1 mod g`). Write its residue as `−z`, with z in the subgroup of order d, which is odd. Form the subset products of the z's one occurrence at a time. If two products of opposite subset parity agree, cancel common positions to get a signed product −1 of the original letters. Cancel common prime factors across the two sides too. Otherwise the parity attached to each product is well-defined and each next letter strictly grows the set: if not, multiplication by that z would permute the set and flip its parity, impossible at odd order. Starting at size one, d additions force a match. Schedule the product by §8. This counting step on a finite cyclic group is elementary (compare the more general cut criterion in [MIXGCD §8](../z120/MIXGCD.md)). It does not assert that sufficiently many of a row's primes lie in R.
+
+The walk is important for **availability**, not for the last implication: a successful factor test of course certifies ES without ever computing the large slots. There is also a forward search that does not start with the row. List the primes of (10), optionally with (11), and for disjoint products try the two least residues of §1. One may schedule first and test `g|A+B` afterwards. This pays even below the sufficient count in some examples (§11).
+
+## 10. A whole label missed forever on one trace, and sharp cost on its replacement
+
+**Theorem (rel. FHRSS below).** For arbitrarily large prime `g≡3 (4)` put `d=(g−1)/2`. At infinitely many primes `p≡1 (840)` there is a singleton of minimum root three with no ES completion on any of its integral slots, such that:
+
+* At the additive label g, **no** test of §1, including `A+pB`, passes even with arbitrary pooling of every `Z_i` at every index.
+* The first `d+1` ordinary prime nonresidues at p are in the fresh set (10)–(11). A **single pair** of (9) supplies their product. Using just d of them gives a Type II payment at g. Among all Type II ratios at that label supported on **R alone**, even with unrestricted reuse up to the valuations in `X_g`, d prime factors are necessary, with both A and B nontrivial. Thus this cost is unbounded even if the whole set R is made available, not only its initial list.
+
+No analogous lower bound on ratios allowed to use arbitrary positive-character letters is claimed. This is a statement about one label, not a claim that the old orbit misses **every** label. Unlike the large dual label of §2, another label cannot re-express this very same Type II payment with other ratio letters: the two p-multiples have reduced ratio `A:B` up to order, and the p-unit denominator determines the additive label.
+
+**Construction.** Choose g prime `3 mod 8`, `1 mod 105`, by Dirichlet. Let t be a generator modulo g. Choose `d+1` distinct primes q, all larger than `g+9`, all `−1 mod 8(g−1)`, two `t mod g` and `d−1` of them `t⁻¹ mod g`. These prescriptions are compatible. Write Q for their squarefree product. For each q,
+
+    (q/g)=−1,      (g/q)=+1,     ((g−1)/q)=+1.
+
+The last follows from reciprocity and splitting off powers of two. Hence whenever `p≡−g mod q`, q satisfies (10).
+
+Use the shape (4) for a fixed choice of `h≡7 (12)`, `h>100g` and `h≡−1 mod Q`. Choose `n≡10 (12)` with `b=3nh−1` prime larger than `gh+9` and all q, and `n>10g`. Require `b≢−1 mod q` and `(b/q)=((g+9)/q)` at each q. For each q pick such a unit b class first, possible since q is large, then prescribe n accordingly. The progression for b is reduced at q and also at all primes of `36h`, so Dirichlet applies. Fix a further prime `w>b`. We impose `ph+9≡0 mod b` and `ph+9≡w mod w²`; consequently `w∥k` in (4), and for each q with `p≡−g mod q` we have `q∤n`, `(h/q)=−1`, `(k/q)=+1` as required in (11) after normalization.
+
+Use **Fuchs–Hsu–Rickards–Schindler–Stange, [arXiv:2504.20289v1](https://arxiv.org/abs/2504.20289v1) Thm 1.1(2)** ([local statement](../../sources/sieve/2504.20289.txt), compare [GAP_ES §3](../z81/GAP_ES.md)). Take
+
+    f(U,V)=U²+UV+((g+1)/4)V²,         p=4Q f(U,V)−g,
+
+with `(U,V)=1`. We detail the progression since controlling the cofactor is essential. Take modulus `b w²` times all odd primes `ℓ≤max q` except g and the chosen q's. In addition to the b,w digits, at each such ℓ choose a nonzero square not equal to `−g mod ℓ`, taking 1 at `3,5,7`. This is possible by the choice of g and the number of squares. The resulting class is a unit and stays a unit after adding g (at b,w use `gh>9` and `w>b>gh`). The modulus is prime to `2·disc(f)·4Q`; the form is primitive positive definite of discriminant `−g` and leading coefficient 1, the shift `−g` is prime to `4Q`, and the multiplier is even. These are the hypotheses of that theorem, giving infinitely many such primes with primitive representations. This use for a **construction** is not a single-prime deduction from a counting theorem.
+
+The form is odd on primitive pairs since `(g+1)/4` is odd, so `p≡1 mod 8`. For large p, `p≠g`, and `f mod g` is a nonzero square by completion of the square. Since `d+1` is even, `(p/g)=+1`. The q's are therefore exactly the first `d+1` prime nonresidues by the imposed digits and reciprocity. The launch (4) is integral, reduced and a singleton for large p by the proof in §3 (here h,n,b,w are fixed, `K≥w>b`); the no-retention argument there also applies.
+
+**Why the old row is wholly blind.** Every prime ℓ of f is positive at g: it is odd and not g, and `−g` is a unit square modulo ℓ by primitivity and `4f=(2U+V)²+gV²`. Thus `(ℓ/g)=+1` by reciprocity. In particular **none** of the selected q divide f, and `X_g=Q f` has precisely Q as its negative part, squarefree, both at g and at p. The old bank never sees a prime of Q by §8. Since `(p/g)=+1`, it cannot make either `A+B` or `A+pB` vanish with its available divisors on that row. Here all applications of (11) use squarefree notation: if `k=K j²`, the primes of Q divide neither j nor the original n, hence not `jn`.
+
+**Why d is exact.** The primes of Q are exactly the R-primes of `X_g`. Signed exponents on them are `0,±1`. In base t each used occurrence contributes `±1`; to reach `−1` the sum must be `d mod 2d`, so at least d are needed. Take any d and put the `t` primes on one side and `t⁻¹` primes on the other. Neither of the two groups alone has d members, and equality in the bound requires all contributions to have the same sign. Both letters are therefore nontrivial, and §8 schedules their exact product as a divisor on both consecutive slots. This proves the theorem. ∎
+
+## 11. Controls and remaining step
+
+**EVIDENCE (one implementation).** The following rule needs no donor triple or table of solutions: take the *first* q of (10)–(11), test the two least residues of §1 for `A=1,3,9,27,…`, `B=q` when those powers are scheduled. These are selected examples (the 20161 control was sought specifically with the negative part of `X₃` absent from the old bank), not evidence that the first q always works. The old data are `(K,n,h;x,y,r)` before any unrolling.
+
+* **20161**, `(43,5,23;8,337,3)`: singleton, `N=568675`. The first q is 71, present at both `U₃₅,U₃₆`. This gives `g=3,A=1` on II, triple `(5041,34354344,2439158424)`. Since `X₃=71²` and `p≡1 mod 3`, this **whole additive row** was inaccessible even on the union of all old `Z_i`. This does not exclude other labels on the old walk, in particular dual additive Type I tests.
+* **2521**, `(38,1,7;1,118,17)`: q is 43. In [UNROLL §6](UNROLL.md) the five missing primes concern the X alphabet alone; 29, for instance, divides an old modulus (at index 3), and 7 is h. In contrast 43 avoids the entire enlarged bank. Here `λ⁷=−1 mod 43`, so at `m=91≡1+2·9 mod 36` one can attach 27. The inverse candidate at `A=27` gives `g=35`, triple `(1026,1634,55610739)`.
+* **753001**, both §5 marks: q is 19, absent at every index of both enlarged banks. At `m=9`, `3q|U₁₀`, giving inverse `g=11,A=3`, triple `(217974,1380502,1559279079753)`. These last two controls concern the **inverse ratio**, not every possible additive description of the same Type I triple.
+* **3361**, without (11): the refinement at `q=29` schedules it at `U₁₄,U₁₅`; `A=1,g=3` gives Type II. This uses the broader schedule, not the first-prime rule.
+
+**The extra letters are essential to a universal claim.** At 2521 and 3361 respectively, all 9 and 15 sorted solutions miss the test that *both* ratio letters of some §1 reading be supported just on (10), even dropping (11) and allowing unlimited exponents. Indeed for Type II the necessary reduced pair is that of the two p-multiples. For Type I `(X,Y,pZ)` the three possibilities are the reduced ratios `X/Y` (inverse), `Y/Z` and `X/Z` (the two additive readings, by §1). None has the required support. This tests the explicit subalphabet, not the entire walk (9), which does pay by extraction as above.
+
+Replay `(ulimit -v 680000; timeout 65 uv run --offline --no-project python -B scripts/z126_trace_fresh.py)`. Integer arithmetic verifies the old starts, both reduced-slot misses on each, the 20161 singleton, first primes, the indicated divisibilities on the actual new walk and the outputs by multiplication; it uses §5's `all_es` for the two support tests. No range census, independent engine or numerical replay of the FHRSS construction.
+
+**Gap.** At one p we can now request a supply of true nonresidues on a single pair of slots in a new field, including many actual factors of small moving rows. Each prime on its own buys only a sign in each of two different rows. The simultaneous divisibility does **not** say that enough factors are in the *same* row or that a particular ratio lands at `−1` there. The bound d in §9 is a worst-case guarantee, not a reasonable population requirement at a large label. The outstanding test is a common-index pair with the *short* signed relation required by §1, allowing also the positive-character letters and the `A+pB` exit. No forcing of that final relation, or all-label exclusion for the original singleton, is established here.
