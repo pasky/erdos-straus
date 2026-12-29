@@ -2,13 +2,15 @@
 
 ## §0
 
-Result: On a progression with a bank of d primes, the all-split test and a strict whole-debt exit at fixed p succeed, outside relative mass `2^{−2d/3+o(d)}` even on a prescribed incoming prime-factor cell (plus absolute error `O(L^{−20})`).
+Result: At fixed p, `L=log p, w=log L, d∼.002w/log w`, on a progression with a bank `D|b` of d primes, the all-split test gives credit `bs` with `s=L^{log 2+o(1)}` and minimum debt `X/4<c<X/2<b/2`. Failure on a prescribed incoming prime-factor cell of model mass π costs at most `π 2^{−2d/3+o(d)}+O(L^{−20})`; the relative factor is `exp(−Θ(w/log w))`, not a fixed log-power saving. §1 alone need not start at an incoming minimum b.
 
-Label: PROVED relative to the weighted determinant estimate INTERSECT §1 (1) `23d29bcd8` and its inputs, §6 also relative to MESH §§1–5 `dd56f954c` and its inputs. Relative also to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), Mertens, CRT, Hensel, reciprocity, the dimension-one lower fundamental lemma, bounded differences, the prime-character and Perron estimates in [CORREL](CORREL.md) §§2–3, the elementary Cauchy–Davenport argument in [COVER](COVER.md) §1 and [CHARGE](../z129/CHARGE.md) §3. Extends WIDE §§7–8 (`643c46606`, in particular the Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) application) but does **not** infer (H) from WIDE. Ineffective.
+Result (§6): For p in the six Mordell classes, `D|v,D|B`, squarefree `g₀` with `log g₀=o(d)` and MANY's 𝓜* used as MESH's M, at least an `L^{−(2 log 2−1)−o(1)}` fraction of the progression are actual arrivals b giving **two** strict decreases `(1,H) → (H,b) → (bs,c)`.
 
-Scope: A partial transfer, not a third drop, a bound on output multiplicity, a payment or ES. No independence of the selected output from the input cell or from the incoming root selection.
+Label: PROVED relative to [INTERSECT](INTERSECT.md) §1 (1) `23d29bcd8` (same statement after local repair `92b2e8b0c`), §6 also relative to [MESH](MESH.md) §§1–5 `dd56f954c`, and their inputs. Both notes record `Review: none` at these pins. In particular the signed estimate is **conditional on the correctness of (H)**, via the adaptation of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) §§4–9 **proof internals**, not his theorems as stated. Relative also to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), Mertens, CRT, Hensel, reciprocity, Stirling, Chebyshev, Markov, the dimension-one lower linear sieve, bounded differences, [CORREL](CORREL.md) §§2–3 `5b03c1cca` (prime-character and Perron estimates), [COVER](COVER.md) §§1–2 (Cauchy–Davenport and shift formula (2)) and [CHARGE](../z129/CHARGE.md) §3. All references to [WIDE](WIDE.md) are to the method in §§3,7,8.2–8.3 `643c46606` (updated note `eab23f878`); we repeat the separation, inversion and sieve arguments here and do **not** infer (H) from WIDE. Sibling links resolve upon integration.
 
-Review: none.
+Scope: No third drop, count of distinct c, payment or ES. No independence of the selected output from the input cell or from the incoming root selection. The full relative saving needs π large enough to absorb the absolute remainder (e.g. `π≥L^{−20}2^{2d/3}`); §6 separately handles rare profiles. Ineffective and numerically vacuous: even the comparison `w^.98≤.075d` behind §5 needs `log w` of order 800 on the large-w branch (`500 log w · w^{−.02}≤.075` is necessary). This is not a sufficient onset.
+
+Review: Cross-lab Opus, all ACCEPT-WITH-FIXES. [A](../../data/z131/xreview/REVIEW_MANY_OPUS.md) `46baf2d92`, [B](../../data/z131/xreview/REVIEW_MANY_OPUSB.md) `8ece270e2` and [C](../../data/z131/xreview/REVIEW_MANY_OPUSC.md) `da2ffca04` checked §§1–5 at `24920c116` conditional on (H), including the INTERSECT statement match, separation, CRT, moments, growing spacing parameters and lift; A and C also checked the near-period argument. [D](../../data/z131/xreview/REVIEW_MANY_OPUSD.md) `2e4db1e41` checked §§1–6 at `889501821`, including the widened D range, cutoff and mask fixes and §6 weight conversion against MESH's stated interface. Toy checks included share expansions and lift identities (A,B each 300 instances; C 2,219 roots; D 5,810 roots), inversion (A–C), spacing (A,C) and mask exclusions (D). No independent proof of INTERSECT, Hughes, MESH, the inherited analytic estimates or asymptotic-scale test. The reviews used INTERSECT `23d29bcd8` and WIDE `643c46606`; no independent re-review of their subsequent repairs or the edits below.
 
 Triage: NULL (partial transfer input).
 
@@ -39,7 +41,7 @@ Take `K=⌈w^.3⌉` prime bands `P_i=(exp(w_i),exp(2w_i)]`, `w₁=exp(w^.7)`, `w
 
 Here `C≥10⁹` is fixed; one can further delete any primes of total reciprocal mass ≤ a fixed constant. Partition by `(log log r)/w` in `((i−1)h,ih]`, `1≤i≤N`. For a **fixed** integer `1≤g₀≤L` let Φ be any Boolean test of the two sets of primes in 𝓜* dividing `F=b²+4pg₀` and b respectively. Let π be its probability with independent uniform b-digits at the primes (use the **same** digit for both tests at each prime). In particular one may take `g₀=1` and prescribe just the block counts for F.
 
-**Theorem.** Under (H), with exceptions of mass
+**Theorem.** By INTERSECT (1) in the form (H), with exceptions of mass
 
     ℙ(Φ and failure) ≤ π 2^{−2d/3+o(d)} + O(L^{−20}),                 (1)
 
@@ -49,7 +51,11 @@ there are `≥2^{2d/3−o(d)}` **distinct s** with some `g|D` such that:
 * The primes of `n_s` through `Z₀` are exactly j distinct primes in each 𝓜* block and one in each band, all to exponent one. There are also two or more distinct prime divisors in Q. In particular there are `Nj=w−o(d)` exact 𝓜* primes.
 * The roots of `c²≡−4pg mod n_s` meet every open arc of normalized length `2^{−w+d/6}`. In particular one may take `X/4<c<X/2` and a Type II lift at the complementary label `n_s`, with **credit bs, unrestricted minimum debt c**.
 
-The errors are uniform in the indicated choices, not a simultaneous assertion for adaptively chosen tests. If the cells are the count profiles of F with counts `t_i h w` and total ≤`100w`, then
+There are no other prime factors through `Z₀`, including at any further deletions from 𝓜*. More explicitly, for a sufficiently large fixed constant `C₁` put
+
+    T_* = 2^{2d/3} exp(−(1−log 2)w^.98 − C₁(w^.3+d/log w)).
+
+Failure means fewer than `T_*` distinct s satisfying all three bullets. The first term on the right of (1) can be taken as `π/T_*`. The errors are uniform in the indicated choices, not a simultaneous assertion for adaptively chosen tests. If the cells are the count profiles of F with counts `t_i h w` and total ≤`100w`, then
 
     π ≤ exp(−w∑ h(1−t_i+t_i log t_i)+o(d)).                         (2)
 
@@ -57,14 +63,14 @@ Indeed the hit masses are `hw+O(log w+K)` per block by Mertens and GRH as in §3
 
 ## 2. Analytic input and signed off-diagonal
 
-Use WIDE's notation for `𝒜` (products of one prime per band). For distinct s,u let `Φ_{su}` be Φ evaluated with the digits at primes dividing `(1+64p g₀ s²)(1+64p g₀ u²)` declaring no hits. The input from INTERSECT §1 is the following restricted form.
+Notation is local: `m,k,x,ξ` in the determinant are not the total mean of §§3–4, the level and denominator variable of the final lift, or the spacing tolerance in §5. In (4) and (7) q denotes a moment order. The bank size d is never a gcd here. Use WIDE's notation for `𝒜` (products of one prime per band). For distinct s,u let `Φ_{su}` be Φ evaluated with the digits at primes dividing `(1+64p g₀ s²)(1+64p g₀ u²)` declaring no hits. The input from INTERSECT §1 is the following restricted form.
 
 **(H).** For distinct `s,u∈𝒮`, `x=MN′≍Xsu`, `M,N′≥x^{1/(2w²)}`,
 
     ∑_{a∈𝒜,h′≥1} ξ(a) γ(h′) ∑_{mk+u−s=a h′} α_m β_k Φ_{su}((mk+u)/(4su))
         ≪ x L^{−200}.
 
-Here α is 1-bounded on `(M,2M]`, γ arbitrary 1-bounded, ξ a product of 1-bounded prime weights; β is supported on primes in an interval in `(N′,2N′]` and one class modulo `4suB`, there equal to `λ_g(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`. Read the rational argument at the primes of 𝓜*. Indeed `x=p^{.05+o(1)}`, `ν=u−s` is nonzero of size `≤L`, `4suB,g≤L^{10}`; `L^{1−η}=L/exp(w^.98)`. At a retained prime the marks in `mk=4su b−u` are the at most three classes from `b=0` or `b²=−4p g₀`; these avoid 0 and `−ν` precisely by the indicated exclusions. This fits INTERSECT (1), including the λ twist. In the target averages replacing Φ by `Φ_{su}` changes the test on mass `O(L^{1−C})`, by CRT since there are `O(L)` excluded primes. The truncations below make this harmless.
+Here α is 1-bounded on `(M,2M]`, γ arbitrary 1-bounded, ξ a product of 1-bounded weights on band primes; β is supported on primes in an interval in `(N′,2N′]` and one class modulo `4suB`, there equal to `λ_g(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`. Read the rational argument at the primes of 𝓜*. Indeed `x=p^{.05+o(1)}`, `ν=u−s` is nonzero of size `≤L`, `4suB,g≤L^{10}`; `L^{1−η}=L/exp(w^.98)`. At a retained prime the marks in `mk=4su b−u` are the at most three classes from `b=0` or `b²=−4p g₀`; these avoid 0 and `−ν` precisely by the indicated exclusions. This fits INTERSECT (1), including the λ twist. In the target averages replacing Φ by `Φ_{su}` changes the test on mass `O(L^{1−C})`, by CRT since there are `O(L)` excluded primes. The truncations below make this harmless.
 
 For weight definitions initially allow higher powers of 𝓜* primes. Write `I_s` for avoidance in `n_s` of all primes through z. On `(z,Z₀]` require just the stated lists (including exact exponent one on bands) and splitting at all hits for g. Let `M_{sg}` be this indicator times the number of unordered pairs of distinct Q-prime factors, bounded by an absolute constant. Put
 
@@ -86,11 +92,11 @@ For (3) expand the first `R−1`, as in WIDE §8.2, into
     ∑_{k|n_s prime, k>Z₀} λ_g(k) C_g(n_s/k),
     C_g(t)=∑_{e|t squarefree, P⁻(e)>Z₀} λ_g(e)/(1+ω(e)),
 
-with multiplicative extension. This gives each nonempty subset unit total share off the squares above `Z₀`. For either formula, including absolute values inside the sum, the bound is `≤2^{1+a_s}` even on squares: for the latter use `a_s∑_j binom(a_s,j)/(1+j)≤2^{1+a_s}`. Large squares occur on mass `O(Bz/Z₀)` by counting all integers up to `8Xz`; they are negligible by (4) and Cauchy. Truncate `C_g` and the second `R−1` at absolute value `L⁵` (zero above it); either truncation requires `max(2^{a_s},2^{a_u})≥L⁵`. The cost is `O(L^{−45})` by (4) with e.g. q=12. The truncation on the second side depends only on the cofactor after removing the bands.
+with multiplicative extension. This gives each nonempty subset unit total share off the squares above `Z₀`. For either formula, including absolute values inside the sum, the bound is `≤2^{1+a_s}` even on squares: for the latter use `a_s∑_j binom(a_s,j)/(1+j)≤2^{1+a_s}`. Large squares occur on mass `O(Bz/Z₀)` by counting all integers up to `8Xz`; they are negligible by (4) and Cauchy. Truncate `C_g` and the second `R−1` at absolute value `L⁵` (zero above it); either truncation requires `max(2^{a_s},2^{a_u})≥L⁵`. Indeed with `Z=max(2^{a_s},2^{a_u})`, the absolute cost is `≪𝔼 Z² 1_{Z≥L⁵}≤L^{−50}𝔼 Z¹²≪L^{−45}` by (4) at q=12. This uses the maximum to avoid a mixed Hölder loss. The truncation on the second side depends only on the cofactor after removing the bands.
 
 Set `mk=u n_s`, `mk+u−s=s n_u=a h′`, splitting k by its class modulo `4suB` and inside/outside Q. The class `mk≡u(4sv−1) mod 4suB` now fixes a class of m and forces `u|m`. On m put the truncated `C_g(m/u)`, `I_s` and the first small tests, including the first bands. The Q-pair count is that of `m/u` plus, if `k∈Q`, its Q-prime count, off the large squares. This formula extends to squares with bounded count and the same negligible error. In particular `m/u` has a Q-prime when used. On a put the band splitting indicator for `g′`. Require `s|h′`, no band prime dividing `h′/s`; all other tests on the u side, including Q-count and truncated `R−1`, apply to `h′/s`. Thus the band factorization there is unique and no small prime of either label has been lost, since k exceeds `Z₀`.
 
-This is exactly the separation in WIDE §§3,8.2 with the two g's allowed to differ. For dyadic m,k we have `x≍Xsu` and lengths `≥X^.18/2, Z₀/2` respectively. The interval condition on mk separates by CORREL §3's truncated Perron at half-integer endpoints and height `x⁴` (mass `O(log x)`, box error `O(x^{−2} L^{10})`); Φ stays on the product. The coefficients cost `O(L^{10})` after restricting to the stated size ranges. Classes, dyads, Perron and conversion from x to progression length together cost `O(L^{12})`. Thus (H) suffices for (3).
+The small tests in α and γ can involve residues at the marked primes. They are fixed functions of m and h′ alone, **not** functions chosen using the observed marks of `mk`: at those primes label divisibilities correspond to `mk≡0,−ν`, which are not marks. Thus we use precisely the uniformity in arbitrary fixed endpoint coefficients in INTERSECT (1), respecting its closing restriction. This is the separation in WIDE §§3,8.2 with the two g's allowed to differ. For dyadic m,k we have `x≍Xsu` and lengths `≥X^.18/2, Z₀/2` respectively. The interval condition on mk separates by CORREL §3's truncated Perron at half-integer endpoints and height `x⁴` (mass `O(log x)`, box error `O(x^{−2} L^{10})`); Φ stays on the product. The coefficients cost `O(L^{10})` after restricting to the stated size ranges. Allow `O(suB)` classes, `O(L²)` dyad pairs, `O(L)` Perron mass and `O(suB)` for conversion from x to progression length. Since `suB≤L^{1.41}`, even including coefficients this costs `O(L^{16})`. Thus (H) suffices for (3).
 
 ## 3. Unsigned moments under the incoming test
 
@@ -112,7 +118,7 @@ In the model replace Φ by an independent copy at absolute cost `O(L^{1−C})`. 
     𝔼 1_Φ [∑_{s,g} I_s(M_{sg}−m_g)]²
           ≪ π (z m + z² m²/z) + O(L^{−80}).                        (6)
 
-Indeed on the diagonal s=u the same-g term costs `O(m_g)` by boundedness, the different-g term `O(m_{gg′}+m_g m_{g′})`; their sum is `O(m)` by (5) since `d=o(w)`. Off the diagonal the relative no-hit calculation supplies the second term. The replacement errors remain negligible after the `≤z²4^d` pairs.
+Indeed on the diagonal s=u, apart from the absolute replacement errors, the same-g term costs `O(π m_g)` by boundedness, the different-g term `O(π(m_{gg′}+m_g m_{g′}))`; their sum is `O(π m)` by (5) since `d=o(w)`. Off the diagonal the relative no-hit calculation supplies the second term. The replacement errors remain negligible after the `≤z²4^d` pairs.
 
 For the signed diagonal use the stronger one-label estimate, for `q≤.04 log w`,
 
@@ -126,19 +132,19 @@ In particular the diagonal does not cost the full cardinality `2^d` again.
 
 ## 4. Distinct multipliers
 
-One has `∑_s I_s ≫ z/log z` outside mass `O(L^{−100})` even without Φ. Here is WIDE §8.3's sieve argument on the dyad. For each b exclude the one class of s at odd primes through `z^δ` not dividing b, δ sufficiently small and fixed. With interval remainders `O(1)` per modulus the dimension-one lower fundamental lemma at level `z^{1/2}` gives `≫z/log z` survivors by Mertens. Equivalently, for the concentration argument fix just the digits of b through `z^δ`. In the independent model at the remaining primes through z (all exceed B), each survivor persists with probability `≫_δ 1`. Changing a digit at r changes the count by `≤2(z/r+1)`; the sum of squares is `O(z^{2−δ})`. Bounded differences gives failure probability `≪exp(−c z^δ/(log z)²)`, transferable over the full period `≤exp(O(z))=X^{o(1)}` in the progression.
+One has `∑_s I_s ≫ z/log z` outside mass `O(L^{−100})` even without Φ. Here is WIDE §8.3's sieve argument on the dyad. For each b exclude the one class of s at odd primes through `z^δ` not dividing b, with `δ=1/50`; then `z^δ=L^{(log 2)/50+o(1)}>B`. With interval remainders `O(1)` per modulus the dimension-one lower linear sieve at level `z^{1/2}` (sieve parameter 25, above 2) gives `≫z/log z` survivors by Mertens. Equivalently, for the concentration argument fix just the digits of b through `z^δ`. In the independent model at the remaining primes through z (all exceed B), each survivor persists with probability `≫_δ 1`. Changing a digit at r changes the count by `≤2(z/r+1)`; the sum of squares is `O(z^{2−δ})`. Bounded differences gives failure probability `≪exp(−c z^δ/(log z)²)`, transferable over the full period `≤exp(O(z))=X^{o(1)}` in the progression.
 
 By (5), `z m=2^{2d/3+o(d)}`: specifically the log correction includes `−(1−log 2)w^.98`, which is `o(d)`, not discarded merely as `o(w)`. Chebyshev in (6),(8) gives
 
     ∑_{s,g} T_{sg} ≫ z m/log z
 
-except at the cost (1). Discard b with a successful s at two different g's: (5) and the model transfer bound the Φ-mass by `≪π z 4^d 2^{−2w+o(d)}+O(L^{−80})`. Also discard a 𝓜* square in any label at cost `O(z L^{1−C}+X^{−1+o(1)})`. Finally take `q=⌊.04 log w⌋` in (7). If some `W_{sg}>0` has `a_s>3d/q`, the Φ-mass is `≤2^{−3d}(π z m exp(o(d))+O(L^{−75}))`. Else each nonzero T is `≤O(2^{3d/q})=2^{o(d)}`. This proves the claimed distinct count before the spacing test. The negative bit follows by reciprocity as `g|b` gives `(g/n_s)=1` and `1=(−pg/n_s)=−(n_s/p)`.
+except at cost `≪π w^{O(1)}/(zm)+O(L^{−30})` by the displayed moments. Discard b with a successful s at two different g's: (5) and the model transfer bound the Φ-mass by `≪π z 4^d 2^{−2w+o(d)}+O(L^{−80})`. Also discard a 𝓜* square in any label at cost `O(z L^{1−C}+X^{−1+o(1)})`. Finally take `q=⌊.04 log w⌋` in (7). If some `W_{sg}>0` has `a_s>3d/q`, the Φ-mass is `≤2^{−3d}(π z m exp(o(d))+O(L^{−75}))`. Else each nonzero T is `≤O(2^{3d/q})=2^{o(d)}`. In particular the count is `≫zm/(2^{3d/q} log z)`, giving `T_*` by (5) since `3d/q=O(d/log w)`; the same choice of large `C₁` absorbs the polynomial factors of w in the exception bound. This proves the claimed distinct count before the spacing test. The negative bit follows by reciprocity as `g|b` gives `(g/n_s)=1` and `1=(−pg/n_s)=−(n_s/p)`.
 
 ## 5. Spacing with vanishing slack
 
-We need a variant of COVER §1 for `m′=Nj=w−o(d)` independent shifts on nonzero prime grids of orders `r_i≥L^C`. Put `λ=2^{−w+d/6}`. Except with probability `exp(−Ω(d log w))` the subset sums meet every open arc of length λ.
+We need a variant of COVER §1 for `m′=Nj=w−o(d)` independent shifts on nonzero prime grids of orders `r_i≥L^C`. Here λ denotes the arc length `2^{−w+d/6}`, unrelated to the characters `λ_g`; the spacing parameters `δ,ξ,k` are local to this argument. Except with probability `exp(−Ω(d log w))` the subset sums meet every open arc of length λ.
 
-Start with the closed arc `[0,λ/4]`, repeatedly taking the union E with its translate by the next shift. Its component count is `≤2^{m′}`. Use `δ=w^{−.1}`, `ξ=d/(100w)`, `k=⌈w^.1⌉`. While its measure u is `<δ`, call growth by a factor `≥2−ξ` a success; the overlap calculation of COVER §1 gives conditional failure probability `≤(u+O(2^{m′}/r_i))/ξ`. For `δ≤u≤1−δ`, call growth by `ε=δ/(4k)` a success. The near-period bound there gives conditional failure probability `≤1/k+O((1+4^{m′})/r_i)` since `kε<δ(1−δ)`. This estimate uses at most quadratically many endpoint differences and has absolute grid constants.
+Start with the closed arc `[0,λ/4]`, repeatedly taking the union E with its translate by the next shift. Its component count is `≤2^{m′}`. Use `δ=w^{−.1}`, `ξ=d/(100w)`, `k=⌈w^.1⌉`. While its measure u is `<δ`, call growth by a factor `≥2−ξ` a success; the overlap calculation of COVER §1 gives conditional failure probability `≤(u+O(2^{m′}/r_i))/ξ`. In particular `δ/ξ=100w^.9/d∼50000 w^{−.1} log w=o(w^{−.04})`. For `δ≤u≤1−δ`, call growth by `ε=δ/(4k)` a success. The near-period bound there gives conditional failure probability `≤1/k+O((1+4^{m′})/r_i)` since `kε<δ(1−δ)`. This estimate uses at most quadratically many endpoint differences and has absolute grid constants.
 
 For `u>1−δ`, write `v=1−u`. Until `v<λ/4`, the mean new uncovered measure is at most `v(v+O(2^{m′}/r_i))` by integrating the grid bound over the old uncovered set. Call a reduction to `≤v^{3/2}` a success. Its failure probability is `≤2√δ` by Markov. This step avoids a union bound over `2^{w+O(1)}` target points. Once `v<λ/4` declare all steps successful: an empty open arc of length λ for the subset sums would leave uncovered length at least `3λ/4`.
 
@@ -150,11 +156,11 @@ At most `log(4/λ)/log(2−ξ)+O(1)≤w−d/8` initial successes are needed, `O(
 
 of COVER §2; all remaining choices contribute just a translation. Thus failure for any translation in the presence of the lists and Φ costs at most the preceding mass times `exp(−Ω(d log w))` in the model. The same upper bound plus `O(L^{−90})` transfers by §3: augment the hit positions for `r|n_s` in 𝓜* by their second-digit value, using one mutually exclusive position per value. This does not increase the number of actual hits, the tail estimate or number of nonempty patterns per hit prime; the count of potential positions and moduli increases only to `X^{o(1)}` even after taking t of them (`t=⌈w^{3/2}⌉`), by squaring the prime cutoff. Apply the Boolean test for failure of the shifts alone, not a root test on the unobserved cofactor. Summing over `z 2^d` pairs costs less than (1), since `z 2^d 2^{−w+o(d)}=2^{2d/3+o(d)}`. A union bound forgetting the split-list probability would not suffice.
 
-All-split gives roots by Hensel and CRT. Since `n_s λ≤8X 2^{−d/6}<X/4`, we may take `X/4<c<X/2`. Write `A=bs`, `G=g`, `U=(A/g)c`, `k=(p+4gU²)/n_s`. As `4A≡1 mod n_s` integrality follows from the root equation, `k≡3 (4)` and `0<k<p`. With `x=(p+k)/4=A V` one has `n_s V=p+(A/g)c²`, `(V,c)=1`. Hence `(U,x/g)=A/g`, giving credit A and debt c. In CHARGE §3 (2), `gU²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `c≤p^.05`; both left sides are `≤p^{.7+o(1)}`. This locks the unrestricted minimum and completes (1). ∎
+All-split gives roots by Hensel and CRT. Since `n_s λ≤8X 2^{−d/6}<X/4`, we may take `X/4<c<X/2`. Switch now to CHARGE's lift notation (U is the root, not INTERSECT's cutoff): `A=bs`, `G=g`, `U=(A/g)c`, `k=(p+4gU²)/n_s`. As `4A≡1 mod n_s` integrality follows from the root equation, `k≡3 (4)` and `0<k<p`. With `x=(p+k)/4=A V` one has `n_s V=p+(A/g)c²`, `(V,c)=1`. Hence `(U,x/g)=A/g`, giving credit A and debt c. In CHARGE §3 (2), `gU²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `c≤p^.05`; both left sides are `≤p^{.7+o(1)}`. This locks the unrestricted minimum and completes (1). ∎
 
 ## 6. Matching the incoming weight
 
-For p in the six Mordell classes take the progression and prime set above in MESH §1, and squarefree `g₀≤L` with `log g₀=o(d)` (in particular 1). The bands and allowed extra removals have total reciprocal mass `O(w^.3)<w^.4`. Then at least
+For p in the six Mordell classes use MANY's 𝓜* as MESH's M and MANY's class v mod B as MESH's ℬ, with the same `C≥10⁹` and squarefree `g₀≤L` with `log g₀=o(d)` (in particular 1). The bands and allowed extra removals have total reciprocal mass `O(w^.3)<w^.4`. Then at least
 
     (X/B) L^{−(2 log 2−1)−o(1)}
 
