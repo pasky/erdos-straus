@@ -16,11 +16,13 @@ Result (§5, same supply inputs; sharpness by Elsholtz–Tao Thm 1.1 and PNT): E
 
 Result (§6, same supply inputs): One may prescribe both the valuations of §4 and the stripped unit parts to t digits at each marked l, at height cost `l^{max(1,e+2t)}` for maximum valuation e. Only the normalized local equation is needed in addition to the valuation rule.
 
+Result (§7, same supply inputs, sharpness as §5): **All locally liftable triples modulo all `M≤(log H)^{α/2}` coprime to p**, including nonunits and zero coordinates, occur in sorted Type II solutions off the same absolute interval exception bound. Least missed modulus `(log p)^{3/2+o(1)}` in prime probability, unchanged allowing both types.
+
 Review: none
 
-Triage: HEADLINE candidate (§4); NULL for STATUS (graph alone).
+Triage: HEADLINE candidate (§§4–7); NULL for STATUS (graph alone).
 
-STATUS delta: proposed §1D least denominators: “At almost all primes the least missed height of an exact three-slot valuation specification away from p is `(log p)^{3+o(1)}`, even requiring Type II. In each prescribed column the maximum must occur at least twice, exactly twice at 2; height multiplies the marked primes to `max(1,column maximum)` (§4).”
+STATUS delta: proposed §1D least denominators: “At almost all primes, the least `M` coprime to p with any locally liftable triple of denominator residues missing in sorted ES solutions is `(log p)^{3/2+o(1)}`, even requiring Type II. Least missed height of admissible exact valuation columns away from p is `(log p)^{3+o(1)}` (height multiplies marked primes to `max(1,column maximum)`; §§4–7).”
 
 |Screen|Where|
 |---|---|
@@ -243,3 +245,28 @@ It combines freely with the `s₀` test and the depth-zero restrictions. The num
 All extra multiplicities at fixed g,a,s₀ (w tuples and class lifts) cost only a polynomial in U in the BV error. The four-s moment of §2 uses just `s₀|p+4A g D² a²`; `s₀≤Z^.002`, prime to `2 A D a`. At fixed q the product `g a` is fixed. This proves (12) exactly as in §§2,4, including uniformity for polynomial-size auxiliary data.
 
 At r a success gives g and a as in §4, then s as `s<4Gd`, then `m,j`. With p fixed modulo `P B J T²` the normalized unit triple at T is determined as well: at a positive-depth prime we need only read `C=(p j+d)/m` modulo `l^{b+t}`, losing at most t digits, and m has valuation exactly i. This conclusion applies **before** enforcing the private digit at r: the tested congruences give these local quotients at the marked primes. Hence the K alternatives are disjoint at r; w is determined by m, and n by the triple. The small test is periodic in p of period dividing `s₀ P B J T²` (or its product with T if needed for a choice function). The centered moment and transfer of §3 apply with the upper and lower means in (12) multiplied by K, by (9), and all list sizes polynomial in U. This proves both versions. ∎
+
+## 7. Full local triples modulo M
+
+A triple modulo `M≥1`, `(M,p)=1`, is **locally liftable** if at each `l^u∥M` it is the reduction modulo `l^u` of some `x,y,z∈ℤ_l∖{0}` with `4/p=1/x+1/y+1/z`. There is no ordering at these local places; the target specifies the residues of the first, second and third sorted slots respectively. The zero residue in a slot does not require the lift itself to be zero. A solution of just the cleared equation modulo M need not qualify: `(0,3,3)` modulo 9 for `p≠3` is impossible by the maximum valuation rule.
+
+**Theorem.** For any `0<α<3`, `0<η<(3−α)/4`, in any H consecutive positive integers, apart from
+
+    O_{α,η}(H exp(−(log H)^((3−α)/4−η)))
+
+prime inputs, **every** locally liftable triple modulo **every** `M≤(log H)^{α/2}` prime to p occurs in sorted positive Type II solutions. In particular at primes in probability the least missed modulus is `(log p)^{3/2+o(1)}`; the same holds allowing both types. The last statement concerns log exponents, not an asymptotic constant.
+
+**Proof.** For fixed M and three residues choose the columns of §6 as follows at each `l^u∥M`. A nonzero residue forces its valuation below u. A single zero is impossible because the maximum must be repeated. With no zeros take the indicated valuations, of maximum e and minimum γ, requiring the §4 rule. With exactly two zeros assign valuation `e=u` to those two, γ to the remaining slot as indicated. If all three are zero, take all three valuations u at an odd prime; at 2 give the first two valuation `u+1` and the last u. These latter all-zero cases need no digits; their cost `l^e` is at most `l^{2u}`. Write `S` for the primes of M, and form `A,D,B,J,P` as before. The case `M=1` is covered by §4.
+
+In every other case, pick one slot of maximum valuation to solve for. The two slots of maximum valuation require unit precision `t′=u−e`, and the third requires `t=u−γ≥t′`. If all three valuations coincide then `t=t′` and the pairing is arbitrary. Convert the known parts to the normalization of (8), using p modulo `l^t`. In (8) the coefficient of the inverse at either maximum slot is a unit: the coefficient factors are `p J,B,D`, and the nontrivial pair factor, if present, only multiplies the **opposite** slot's reciprocal. Thus:
+
+* When `t′>0` impose (8) modulo `l^{t′}` on the known digits. This is necessary by local liftability. The **other** maximum slot has `l^{t−t′}` extensions to precision t; for each, (8) uniquely gives a unit at the solved slot with the required lower digits.
+* When `t′=0<t` there are two zero slots, `e>γ`. The term on the right of (8) at the third slot and the left side are divisible by l. Every choice of the other maximum unit gives a unit at the solved slot. This gives `φ(l^t)` extensions.
+
+These tests together with §4's rule also suffice locally: for two equal maxima with a strict difference, extend the free units arbitrarily and solve (8) to full l-adic precision, retaining the already unit solved value modulo l. For three equal maxima the same works when t is positive. For the all-zero case with three equal positive valuations at an odd prime, choose the first two inverse terms to be 1 modulo l; their sum is a unit, so the third term can be solved for. At 2 our all-zero choice has two strict top entries and the corresponding free-unit construction applies. Consequently allowing zero lifts in the cleared l-adic equation would give the same targets, since a zero lift forces at least two zero slots.
+
+Use §6 with depth t at this prime and the indicated list of extensions. At all-zero primes take `t=0` and one trivial choice. CRT gives K equal to the product of the local choice counts, determined by the prescribed residues and M; deactivate the request if any test fails. The allowed list depends only on p modulo T. For a non-all-zero column the factor in `A D B J T²/K` is at most
+
+    l^{e+2t−(t−t′)} (1−1/l)^{−1} = l^{2u−γ} (1−1/l)^{−1}.
+
+Therefore `A D B J T²/K ≤ M² M/φ(M)`. All the data and the number of requests over all M here are polynomial in U, as required in §6. Apply that result with `α′` slightly larger than α, still below 3, absorbing `M/φ(M)≪log(2U)`; take `η′=η−(α′−α)/4>0` to keep exactly the stated exponent. This proves supply. Unit triples at odd prime moduli are locally liftable by solving for the third unit, so §5 gives the matching upper side for both versions. ∎
