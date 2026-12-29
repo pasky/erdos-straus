@@ -8,6 +8,8 @@ Label: PROVED rel. effective Burgess at prime modulus, Mertens, PNT in fixed pro
 
 Scope: Prescribed p, varying the level. Strict drop only above the stated scale; not a mark, not a bound for the first successful window, not a bound on the linked cap, not ES. No preservation of a label or of the numerical input to any divisibility test. Repository comparison only, no priority claim.
 
+Extension (§5): Every large price `Q=qA≤p^{2/5−η}` with **any** odd prime nonresidue `q|Q` can be fully installed in new Type I first denominators. In particular this moves entire `kGu` prices of §1 and [z127 BANK §8](../z127/BANK.md), not merely their squarefree parts. Label: PROVED rel. [z116 REMDESC §17](../z116/REMDESC.md) and [z120 LIULIFT §§10.1–2](../z120/LIULIFT.md) as specified, Gauss reduction and genus theory, quadratic class-number formula, Siegel (ineffective), Weil–Estermann, quadratic Gauss sums, Mertens and the fundamental lemma. Scope: a compact partial payment, strict decrease only above a new cost threshold. The donor's price is paid, **not** necessarily the root of the receiving row. With subpower slack all three new labels can even be coprime to all three old ones (§5.3). No additional STATUS delta proposed.
+
 Review: none
 
 Triage: RECORD (ℓ-form of `K_gen`); other assertions partial moves only.
@@ -104,3 +106,67 @@ At each constructed lift put `U=u/A`, `Y=x/(G₀d)`. Exactly
 Thus the last question is boundedly many **large** prime-power tests, but on a prescribed Y. The global positive minimum E, if there is no mark, forces `Y k^{-1} mod U ≥ ⌈E/A⌉` simultaneously on all these different levels. The construction provides no contradiction at `E=1`. For example at `p=2521,k=11,x=633`, `G=1,u=4` is a root (`4u²+p≡0 mod 11`) but `4∤633`; in fact no root is paid by any G at this x by [z81 CAP_ZERO §3](../z81/CAP_ZERO.md). This illustrates the difference between a generated class and a funded divisor, not a test of the asymptotic construction.
 
 A sharper next test is to take `d=1` and allow all initial lifts `U≤ℓ^{a+ε}` including the least positive representative, retaining the menus of different k and the roughness condition on k but **not** requiring U itself to be rough. Can one choose a level and squarefree `G|x` with `−p/G` square there so the least residual `Y k^{-1} mod U` on this enlarged family vanishes? The proof here controls a lift's prime support, not its occurrence in Y. Neither an average over p nor a pooled payment across different x would supply that occurrence.
+
+## 5. Moving a whole price to a different first denominator
+
+**Theorem (inputs in §0, ineffective).** Fix `0<η<.01`, take any prime `p≡1 (8)` and odd prime q with `(q/p)=−1`. For an **arbitrary** positive integer A let `Q=qA` be sufficiently large and `Q≤p^{2/5−η}`. There are `≥Q^{1/2+η−o(1)}` distinct integers C, all in the short interval
+
+    p/(4Q) < C ≤ p/(4Q) + Q^{1/2+η}/4,          K=4QC−p,             (6)
+
+with compact Type I states at coefficient q and secondary `K=L_u` such that
+
+    u=A U,   0≤e=A(C mod U)<u,   1≤U<K/2,   K | 1+4q A² U².        (7)
+
+K is squarefree with no prime below `Q^{c_η}` and `K=Q^{3/2+η−o(1)}`. Both K and the new primary t are prime to the **entire** price Q. In particular the cost is `< A Q^{3/2+η}/2`, a strict drop from costs above that threshold even if one has prescribed the paid factor A. Compare REMDESC §17 on a balanced form, cost `A³ q^{3/2}(Aq)^{o(1)}` for odd `(A,q)=1`, `A³ q^{5/2+o(1)}≪p`, but there one may prescribe the form. Here even the factors 2 and q on A have no restrictions. We adapt LIULIFT's varying-form proof of (20); its stated result uses specially chosen large rough A coprime to `2q` and does not give compactness there.
+
+**Application.** For any (1) with ℓ large take `Q=kGu`, `q=ℓ`; thus **all** the old primary, coefficient and selected lift divide the new `x′=(p+K)/4`, as a product. Indeed `Q≤ℓ^{2a+θ+3ε}` and `θ(2a+θ+.03)<.399`, so by Burgess we can take `η=.0005` eventually. With old `j₀=(u+v)/k`, (6) even locates the new quotient relative to the old one:
+
+    C = j₀ − u/k + e_old/u − 1/(4Gu) + K/(4Q).                     (8)
+
+This follows from `p=4Guv+(4Ge_old−1)k` and uses the old u. No level is required to remain in a slot; K is necessarily different from k.
+
+For **every constructed start** of BANK §8 (`0<ε<.01` there), `T=kGu≤p^{2θ+3ε}`. In its large-ℓ branch a prime nonresidue q divides k; take `Q=T`. In its small-ℓ branch take `q=ℓ≤p^{ε/(10H₀)}`, `Q=lcm(T,q)` instead. Thus `Q≤p^{.34}`. The small-ℓ branch does not guarantee growth of Q; if necessary take **any multiple** of this Q in `[p^{.34},2p^{.34}]` to ensure growth. In both branches the whole T is paid at the new direct x′, without assuming T odd. More generally one may use a common multiple of many donor prices if it still fits the bound and has an eligible prime; this is divisibility installed in one new integer, not a combination of unfunded tests on the donors.
+
+### 5.1. Split values in the short interval
+
+Set `Y=Q^{3/2+η}`. We show that `≥(Y/Q)Q^{−o(1)}` squarefree values `K∈[Y Q^{−o(1)},Y]` in the class `−p mod 4Q` have the stated roughness and support only primes split for `−q`.
+
+Use the balanced class count of REMDESC §17 and LIULIFT §10.1. It applies to **any** such q: for determinant q there are `q^{1/2} Q^{−o(1)}` or more primitive proper classes of discriminant `−4q` compatible with `−p mod 4q`, with reduced integral symmetric matrix M of eigenvalues `q^{1/2}Q^{o(1)}`. Indeed for `q≡3 mod 4` all classes work; for `q≡1 mod 4` take the genus representing odd units `3 mod 4`. An odd unit diagonal m has `(-q/m)=1`, so its sign modulo q is `(-p/q)` in the indicated cases. The count uses Siegel and discards minima `<q^{1/2−ξ}` for fixed arbitrarily small ξ by the root bound there; for bounded q one class with bounded constants suffices. Thus all subpower losses can be taken in Q uniformly (take ξ arbitrarily small first).
+
+Write `F(z)=zᵀ M z`, `B=adj M`. Choose `F(w)≡−p mod q`, `w=Bθ₀` integral with `θ₀∈[0,1)²` by translation. On the box `z∈(L,2L]²` of integer vectors put
+
+    L=⌊√(Y/(1000 q ‖M‖))⌋=A^{3/4} Q^{η/2+o(1)},
+    K=F(w+Bz),   H(z)=(K+p)/q=zᵀ B z +2wᵀ z +(F(w)+p)/q.
+
+Here `K=q(z+θ₀)ᵀ B(z+θ₀)` is in the asserted size range. Put `N=4A` and impose `H≡0 mod N`. The set V of allowed z modulo N has size `N Q^{o(1)}` (both bounds) and unnormalized Fourier transform
+
+    |V̂(h)| ≤ N^{1/2} Q^{o(1)} (N,h₁,h₂)^{1/2}.                       (9)
+
+At odd primes away from q this is precisely the nonsingular unit-target binary estimate of LIULIFT §10.2: invert the affine substitution, insert additive orthogonality and complete two squares, leaving Kloosterman sums with one unit argument. We check the two extra local cases.
+
+* At `2^j`, `B` is invertible. Diagonalize F with odd entries m,n; at least one is `3 mod 4` by compatibility. For `j≥3`, choose the other coordinate even in a class modulo 4 making the remaining odd square target `1 mod 8` after division by the coefficient. It has four square roots at every such j. Conversely one coordinate must be odd, giving `O(2^j)` pairs; small j follow directly. For the Fourier bound decompose the additive orthogonality variable by valuation i. The zero variable contributes only at zero local frequency. For `i<j` both frequencies must be divisible by `2^i`; on lowering to `2^{j−i}` there is an overall factor `2^i` times the corresponding normalized sum over odd additive variables. For `j−i≥4` the two quadratic sums vanish unless the lowered frequencies are even, by half-period translation. Completing squares leaves the product of two zero-frequency Gauss sums divided by `2^{j−i}`, a bounded factor depending on the odd variable only modulo 8, times the Kloosterman phase. Expanding that factor on the eight classes shifts the unit argument by multiples of `2^{j−i−3}`, keeping it odd. Weil–Estermann gives `O((j+1)2^{(j−i)/2})` before restoring `2^i`; smaller moduli cost a constant. Summing proves (9) locally.
+* At `q^j` the reduction of B has rank one and w is outside its image since `F(w)` is a unit. In coordinates diagonalizing B, the equation is `H(x,y)=m x²+q n y²+2a x+2b y+c=0` with m,n,b units. Thus y is a unique function of x by lifting, and modulo q this function is quadratic with unit leading term. For a primitive frequency `(r,s)` the phase `f(x)=r x+s y(x)` has either no stationary class (`q|s`) or exactly one modulo every power of q: implicit differentiation gives `y″` a unit, since `q` is odd and `H_y` a unit. At `j=1` use the quadratic Gauss bound. At `j=2h` sum on classes modulo `q^h`; only the stationary class can contribute, costing `q^h`. At `j=2h+1≥3` the same grouping forces stationarity modulo `q^h` by translation by `q^{h+1}`. On that class the expansion at steps `q^h` leaves a quadratic Gauss sum modulo q repeated `q^h` times, since `3h≥2h+1`. The Taylor expansion to order two is valid by substitution into H and inversion of `H_y`, with remainder divisible by the cube of the step. This gives `q^{j/2}`; lowering a common frequency divisor `q^i` costs `q^i` copies, as required.
+
+By CRT this proves (9). For squarefree `j≤Q^{η/10}` prime to `2Q`, impose also `j|K`. Exactly as in LIULIFT (22), the count per class is
+
+    L² |V|/N² · ∏_{l|j} σ(l) + O(j^{1+o(1)} N^{1/2} (1+L/N) Q^{o(1)}),
+
+with `σ(l)=(2l−1)/l²` or `1/l²` according as `−q` splits or not. Indeed there are `≤j 2^{ω(j)}` allowed residue pairs modulo j; apply (9) on each pair of progressions. For divisor `f|N` the normalized absolute Fourier mass of nonzero frequency pairs divisible by f is `≪log²(2N)(1+L/N)/f` by geometric summation (use progression **indices**, of lengths `L/j+O(1)`). The factor `1+L/N` allows `L≥N`. Zero-frequency floor errors `≪(1+L/N)Q^{o(1)}` per pair also fit. The summed errors save a power against the main scale `L²/N` because `N^{3/2}/L²=Q^{−η+o(1)}` and `N^{1/2}/L≤Q^{−η/2+o(1)}`. Apply the dimension-two lower fundamental lemma as in §2.3 through `Q^{c_η}` with sufficiently small `c_η`.
+
+The remaining steps of LIULIFT §10.2 are unchanged: multiplicity of a K across **all** classes is `Q^{o(1)}` by completing primitive vectors to bases (inner product a root of `−q mod K`, bounded automorphisms) and summing over square divisors for imprimitive vectors. Hence at least `q^{1/2} L²/N · Q^{−o(1)}=(Y/Q)Q^{−o(1)}` distinct K survive. Squares of primes above `Q^{c_η}` through `Y^{1/3}` cost `O(Y/(Q Q^{c_η})+Y^{1/3})` by progression counting. For larger squares write `K=n l²` with `n≤Y^{1/3}`; at most `Q^{o(1)}` classes for l modulo `4Q` per n cost `Q^{o(1)}(Y^{1/3}+Y^{2/3}/Q)`. Both losses save a power since `Y>Q^{3/2}` by a power. A squarefree represented K cannot have an inert prime factor, as required.
+
+### 5.2. The new cost and the obstruction to iteration
+
+Take `0<U<K/2` solving `4q A² U²≡−1 mod K`. Put `u=A U`, `t=(1+4q u²)/K`, `j=⌊C/U⌋`, `v=jt−u`, `e=A(C−jU)`. Then `t≡3 mod 4`, `4q(uv+te)=pt+1` and `L_u=K=4q(ju+e)−p`. Since `QK≤Q^{5/2+η}=o(p)` under the hypothesis, `p>K+4q u` and `jt>2u`. This proves (7); `Kt≡1 mod Q` gives both coprimalities. In particular only a new test `U|C` is unpaid on this lift.
+
+This does not iterate by treating the next price as small: even `K q u=K Q U≥Q^{5/2+η−o(1)}`. Nor does (6) make the new trials independent. The useful reduction is that one can now test short **consecutive** quotient candidates in (8), with a `Q^{−o(1)}` fraction admitting compact partial payment, rather than trying to preserve one of the donor's three labels. What is missing is a choice of the new root dividing that same quotient, or a further move reducing cost below (7). No proof or disproof of ordinary ES follows.
+
+### 5.3. Erasing all label contacts with subpower slack
+
+For `Q≥p^τ` with any fixed `τ>0` and any prescribed `1≤R≤p^B` (B fixed), one can even make **all three slots** of the new state coprime to R. Keep (6), the squarefree rough K, `A|u,e` and the same count up to `Q^{o(1)}`, replacing the least lift and least remainder requirements in (7) by `u,e≤A Q^{3/2+η+o(1)}`. In the applications take R the product of the three old labels (`<4p⁵` in II by REMDESC §2) and, when needed, replace Q by a multiple in `[p^{.1},2p^{.1}]` for this variant. The exact quotient centering (8) was for `Q=kGu` only.
+
+Indeed first discard K sharing a prime with R. Only `O_{B,τ,η}(1)` such primes exceed `Q^{c_η}` and each costs `O(Y/(Q Q^{c_η})+1)` by progression counting; primes of `2Q` never intervene. Write `U=r+iK` with r the small root in §5.2. To make `t=(1+4q A² U²)/K` coprime to R, forbid at most two classes of i at each odd prime of R; none at 2. At a prime dividing `qA` the numerator is a unit, elsewhere it is quadratic with unit leading term. Thus a nonnegative `i≤p^{o(1)}` works: inclusion–exclusion costs `≤3^{ω(R)}` against surviving density `≥3^{−ω(R)}`. Put `u=A U`. With `j=⌊C/U⌋−h`, `v=jt−u` and `e=A(C−jU)` the last slot is
+
+    L_v=K−8qju+4qj²t.
+
+Its constant term in j is a unit at every prime of R, and it is odd. Avoiding at most two classes per odd prime again takes nonnegative `h≤p^{o(1)}`. These are allowed nonminimal lifts in REMDESC §1, not a claim about reoptimization. We have `e<(h+1)u` and `p>K+4q(h+1)u` by the fixed power margin in §5.2, hence `jt>2u` as before. This proves the simultaneous disjointness with the asserted cost. It deliberately gives up the old label graph; no assertion that a plateau in that graph is escapable is intended.
