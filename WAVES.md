@@ -11,6 +11,17 @@ export, following `AGENTS.md` §2–§3. Each entry has four parts:*
 Entries are dated snapshots, including their open lists and GRH labels; see z84, z99 and `STATUS.md` for current labels. Full scopes are in the cited notes and FRONTIER §6. Waves before z44 are in `STATUS_HISTORY.md`
 (ledger (J)1–(J)110) and in `DISCOVERIES.md`.*
 
+### z131 (2026-12-29 UTC): strict transfers through selected minima — 30 Astra lanes + director
+* + **PROVED relative to each §0** unless otherwise labelled (`notes/z131/`; analytic chains use Dirichlet GRH and Hughes arXiv:2612.15815v1 **proof internals as adapted**, unrefereed). At each sufficiently large hard prime, `L=log p, X=p^.05`. The strict chains below minimize over both types and all lifts at each selected level, not over levels.
+* + `TWO.md` §§1–3 (`DENSE, FLIP, COUNT, CORREL, DUAL, COVER`): **two forced strict whole-debt decreases**, `H>4b → b∈(X,2X) → c≍X L^−.01`, ≥`X L^−.2222` distinct b. `DUAL.md` §5 alternatively forces factors `>4L^.58, >L^.35/2`.
+* + `notes/z131/THREE.md` §§1–2 (**CONDITIONAL** on the full analytic inputs incl. proposed estimates `INTERSECT.md` (1),(9), `SIDESTEP.md` (4)): `MESH, MANY, REACH` give **three strict moves** in a different population, ≥`X L^−.391` distinct b and ≥`X L^−1.80` distinct c, ending at `z≍X L^−.005`, not one.
+* + `PRIMITIVE.md` §§1–6 after `MICRO.md` (including the parameter argument in PRIMITIVE §3): two strict drops uniformly down to `X=exp(exp(10²⁰√w log w)), w=log₂p`, below every fixed `exp(L^ε)`, not polylogarithmic. `RANK.md` §§4–7: any fixed number of strict power drops at `p≡1 (8)` with a power-saving exceptional count, not pointwise.
+* + `WIDE.md` §§7–12 separately: net fall over three transfers with two rebounds. `THIRD.md` §§1–5: dense two-drop tails after a rise. `SIEVE.md`: two split primes at one enlarged label. `COSINE, HARMONIC, COLLIDE` improve landing counts or collision controls but not the needed fixed-p off-diagonal. `REGISTER.md`: separate marked comparisons.
+* + `WILD.md` §§1–5, **RECORD** (repository, §1B): at `p≡1 (4)` with growing odd prime nonresidue q, HJ length q-coefficient 36 without GRH, 34.4 without GRH if `q≥L^19` or for arbitrary growing q relative to Dirichlet GRH, in units of 1/π². No p-only change.
+* − **Assessment:** `BACK, CONTACT, DILATE, FREE, ONE, SCALE, SMALL` give partial transfers, guards or scoped exclusions. `JOIN, UNLOCK` realize payments in special families; no new ES coverage inferred.
+* → **Assessment:** control inverse multiplicities after variable corrections or force actual payment. No iteration to one. ES open.
+* R 128 internal independent Opus 5.5 specialist reports (`data/z131/xreview/`; pins, scope and fixes in each §0). Export review pending.
+
 ### z130 (2026-12-29 UTC): repeatable whole-debt tests — 2 Astra lanes + director
 * + **PROVED relative to each §0 including Dirichlet GRH** (unrefereed; `notes/z130/`), at every sufficiently large hard prime. Entries refer to unrestricted minima at selected direct levels, not the global minimum.
 * + `HEIR.md` §§1–4: on new progressions, one favorable launch bit gives a fresh supply of successors. For ≫log₂p/log₃p adaptive rounds each whole-debt drop needs only the local signs equivalent to existence of any Type II lift at the selected complementary label.
