@@ -10,7 +10,9 @@ Scope: All positive triples, both types, any slot x≤Cp prime to p (C fixed). N
 
 Result (§3, PROVED rel. PNT, elementary divisor bounds, quadratic Gauss sums and reciprocity): With the odd primorial F through δ log X planted (`0<δ<1/4`), at almost all primes 1 mod 4 in `(X,2X]` the minimum Type II state cost is `F/2^{ω(F)}` up to log powers, even allowing all p-free levels with x≤Cp for the lower bound. This is a separate almost-all result, not a STATUS record.
 
-Review: none yet; cross-review requested.
+Result (§4, BARRIER-SCOPED, STATUS delta none): Outside a power-saving exceptional set **no** mark even shares **one** label with **any** BANK §8 start of (9), in any of the nine pairs of positions (PROVED rel. REMDESC, elementary bounds and quadratic ideal theory). Not a multi-step trap.
+
+Review: cross-review in progress.
 
 Triage: REFUTATION of the proposed universal same-rich-level target (posed as a question, not a theorem), scoped to retention of the richness. No STATUS theorem downgraded.
 
@@ -146,3 +148,102 @@ Indeed count compatible residue pairs and use the common period `r_i r_j/g`. Uni
 Sum over all m classes and selected k. For each k the discarded classes cost `O((X/F) F^{−.05+o(1)})` inputs; there are at most `4F` selected k since the choice depends only on p mod 4F. The failure fractions are uniform over these intervals of integers, so they also give the required **absolute count** of exceptional primes. As `F L²=o(X)`, the constructed x fits `x≤Cp`. This finishes (4). ∎
 
 **Boundary of the result.** A positive cost is not an ES witness, even if it is an exponentially small fraction of k in n. The lower bound does not apply to weaker levels merely because they share *some* small primes. In particular (4) says nothing at F=1. It also does not deny that a specially selected divisor-rich start could help at a prime in the exceptional set or supply a move to an unrelated denominator. No extension of the almost-all argument to each p is used.
+
+## 4. Even an exit at **any** of the three levels is typically impossible
+
+**Theorem (PROVED rel. the REMDESC level dictionary, divisor bounds and elementary quadratic ideal theory).** Fix `0<c<1`. Outside `O_c(X^{1−η})` primes p in `(X,2X]`, `p≡1 (8)`, with `η=min(c/40,.00002)`, the following exclusion holds simultaneously. Take any BANK-shaped II start (3) with
+
+    k≤X^.16164,  G≤X^.010,  0≤e<u<k/2,  ω(x)≥c log X/log log X,     (9)
+
+**dropping** `F|x` (no prescribed letters). None of the three labels
+
+    k,   m=(p+4Gu²)/k,   W=(p+4Gv²)/k
+
+is any label in **any** mark (state of either type at cost zero), in **any** position. The constants cover the size exponents of BANK §8 for fixed `ε<.01` and X sufficiently large. This is a one-step obstruction in the actual graph of [REMDESC §§1–3,11–13](../z116/REMDESC.md). Those sections, especially §12, are the source of the complementary-label, polynomial comparison and quadratic norm methods below. Here p varies without preparation, and the controlled family has polynomially large parameters. It is not a closed component theorem, does not bound the number of moves at a given cost, and does not obstruct ES on unrelated labels. The hypotheses on u and G are essential to the estimates.
+
+**Mark dictionary.** Write a mark in the form
+
+    4gab=P+ct′,   a+b=jt′,    (P,c)=(p,1) or (1,p),
+
+with positive integers (here c is local and unrelated to (9)). Its labels are `t′, (P+4ga²)/t′, (P+4gb²)/t′`. Each secondary equals `4gja−c` or `4gjb−c`. All labels are `3 mod 4`. At a label z a mark gives an ES solution containing one of
+
+    (p+z)/4,       p(z+1)/4,      p(pz+1)/4                        (10)
+
+respectively for II primary or I secondary, II secondary, I primary. This follows by the denominators `(gab,pgja,pgjb)` in II and `(pgab,gja,gjb)` in I. We only need necessity. For `z<p` the residual numerators after subtracting these terms are z, with reduced denominators `p(p+z)/4, p(z+1)/4, (pz+1)/4`. Thus we can use the two-divisor criterion of §1 on those respective budgets. This is also the three-face split of REMDESC §22.1.
+
+### 4.1 The small label k, and a useful progression count
+
+From the primes counted in (9), we may charge a union over all odd squarefree f with
+
+    f≤X^.06,   ω(f)=h=⌊(c/20) log X/log log X⌋,   f|x.
+
+Indeed take the h smallest odd prime divisors: their geometric mean is at most that of all the odd prime divisors, giving the required size. In this union `Σ_f 1/f ≤ X^{−c/20+o(1)}` by the same unordered-subset argument as in §2. We have `p≡−k mod f` and `(k,f)=1`. In particular for each k any `X^{o(1)}` prescribed classes of p mod k (independent of p) contribute in total, over all f and k, at most
+
+    Σ_f Σ_{k≤X^.162} X^{o(1)} X/(kf) ≤ X^{1−c/20+o(1)}.           (11)
+
+All constants may depend on c. The first face of (10) at k was treated in §2, so in particular e>0 from now on. On the second face put `A=(k+1)/4`. A coprime pair in the ratio has `ab|A`; if p is absent, `a+b≤A+1<k`. Otherwise `k|pa+b`, covered by (11) since `(a,k)=1` and `τ(A)=X^{o(1)}`.
+
+On the third face write `4abg=pk+1`, `k|a+b`. Fix f. Designate the largest of a,b,g by w, and the other two by s,t. Thus `w≫(Xk)^{1/3}`. For given s,t there are only `X^{o(1)}` choices of k: if w=g use `k|a+b`, otherwise take w=b by symmetry and use `k|4a²g+1`. The missing w lies in one residue mod k by `4stw≡1 mod k`, and in at most one class mod `f/(f,st)` by `4stw≡1−k² mod f`. The moduli are coprime, and `Xk/(st)≫(Xk)^{1/3}≫kf` in each nonempty case. Hence there are `≪X(f,st)/(st f)` possible w. Summing costs `X^{1+o(1)}/f` since
+
+    Σ_{s,t≤X²} (f,st)/(st) ≤ (1+2 log X)² 3^ω(f):
+
+expand by divisors of f and assign each prime in the divisor to s or t. This gives the same total as (11).
+
+### 4.2 The middle label m
+
+Keep k,u,G fixed, write `D=Gu²≤X^.334`. There are `O(X^.334)` such triples, `p=km−4D`, `m≍X/k`, `m<p`, `(m,D)=1`. We handle each face of (10) at m.
+
+**First face.** Write `abg=(p+m)/4=(k+1)m/4−D`, using coprime a,b. If `m|a+b`, order `a≤b`. Then `b≥m/2`, `ag≪k` and `m|ga²−D`. By size this gives `ga²=D`, hence `a|u` by squarefreeness of G, `Gu|ga`. From `ga(a+b)=(k+1)m/4` we have `Gu|(k+1)/4`. But then `k≡−1 mod 4Gu`, so `m≡−p mod 4Gu`. This gives a mark at primary m with arms `u,(p+m)/(4Gu)`, since their sum is 0 mod m by `m|p+4Gu²`. In fact to see **k as a secondary** one must use G with these arms: their sum is `m(k+1)/(4Gu)` and the secondary at u is k. This was excluded in §4.1.
+
+Otherwise take `m|pa+b`, so `m|b−4Da` and `m|4a²g+1`. We have `b<m` since `b≥m` would give `ag≪k`, impossible in the second divisibility. Equality `b=4Da` forces `a=1`, `4D|abg`, so `D|(k+1)/4` using `(m,D)=1`; the same transpose applies. Else `a≥m/(4D)` and `bg≪kD`. Since `m|b²g+4D²` (multiply `b≡4Da` by bg), these b,g give `≪X^{.496+o(1)}` choices of m per triple by the divisor bound.
+
+**Second face.** Here `abg=(m+1)/4`, `m|pa+b` as on the second face at k. Again `m|b−4Da`. Equality gives `a=1`, `4D|(m+1)/4`, so `D|x=k(m+1)/4−D`, a paid root at k. Else `b<m` and `a≥m/(4D)`, so `bg≪D`, `m|b²g−D`. The nonzero differences cost `X^{.334+o(1)}` choices per triple. At zero, `b|u` and `Gu|bg`, so `Gu|x`; again impossible.
+
+**Third face.** Write `4gab=pm+1`, `a≤b`, `a+b=jm`. Then `gaj≤(pm+1)/(2m)≪X`. Two of a,g,j have product `≪X^{2/3}`. We count by those two.
+
+* Fix a,g: `m|4ga²+1` leaves `X^{o(1)}` choices.
+* Fix a,j: `b=jm−a` divides `k a²−4Dja+j²`, by multiplying `pm+1` by `j²`. Unless this vanishes we have the same bound. At zero `j/a` is a rational root of the monic polynomial `T²−4DT+k`, hence an integer divisor of k. Thus for each k only `X^{o(1)}` possible D occur in this degeneracy, with `p≡−4D mod k`; use (11) **instead** of counting triples.
+* Fix g,j. Then
+
+      km²−4(gaj+D)m+4ga²+1=0,
+      (km−2gaj−2D)² = 4g(gj²−k)a²+8Dgj a+4D²−k.                  (12)
+
+  For `gj²=k`, the equation `g(b−a)²=4Dm−1` bounds the choices by `O(1+√(DX/k))` per g,j, each difference fixing m. Here `D/k≤Gk≤X^.172`, and there are only `X^{o(1)}` such g,j per k. Otherwise write the right side of (12) as `Aa²+Ba+C`. Its discriminant is `16gk(gj²+4D²−k)`. At zero we have `A<0`, so only the double root can work. At nonzero discriminant the number is `X^{o(1)}`: complete the square to `z²−A w²=B²−4AC` with `z=2Aa+B`, `w=2(km−2gaj−2D)`. All quantities have polynomial size. For A a positive square use the divisor bound. Otherwise use the quadratic field of √A; the principal ideal of `z+w√A` divides the nonzero rational right side, giving `X^{o(1)}` ideals by unique ideal factorization. Generators differ by units, with at most six in imaginary fields and `O(log X)` possible in the real case since the absolute values in both embeddings are polynomially bounded above, hence also below by inverse powers, and every real quadratic unit of absolute value >1 exceeds or equals the golden ratio. Each z,w gives at most one a,m.
+
+The savings here are small. Use the actual triple count `O(X^{2·.16164+.010})=O(X^.33328)` from (9), rather than the rounded .334. There are `O(X^{2/3} log X)` possibilities for the two small coordinates. Thus apart from (11) and the explicitly counted `gj²=k` branch, this face costs `X^{.33328+2/3+o(1)}`, sufficient since `.33328+2/3<.99995`. The relaxed cutoff `.16164` covers BANK since `1/(4√e)+.01<.16164`.
+
+### 4.3 The large label W
+
+Here fix k,u,G **and e**. Put `l=4Ge−1≥3`, `R=4Dk`. Then `v=(p−lk)/(4Gu)` and
+
+    R W = (p−lk)²+4Dp =: Q(p),        W = (1+o(1))p²/R.            (13)
+
+There are `O(X^.496)` quadruples and `R≪X^.496` (rounding k up to exponent .162). We show `O(R log³(2R))` inputs per quadruple by comparing quadratics in p. A nonidentity costs at most two inputs, whatever the coefficient sizes. Throughout `(k,D)=1`, by `4Gu²≡−p mod k`.
+
+**II primary.** Impossible: for a mark `ab≥a+b−1≥t′−1`, so `t′≤(p+4)/3`.
+
+**II secondary.** Take `a≤b`. Since `4gab=p+t′≪p`, the label at a is `O(p)`; W must be at b. Put `T=ga²`. Substitution gives
+
+    4T t′ W = (p+t′)²+4Tp.
+
+We have `T≪p`, hence `Tt′≪R`, enough for the count. Identity in p with (13) would require `Tt′=Dk`, `t′=lk` and `2t′+4T=4D−2lk`. Thus `D(l−1)=l²k`. But `l−1` is even and coprime to l, so cannot divide odd k.
+
+**I primary.** For `a≤b` put `s=(1+4ga²)/t′=4gja−p≤p`, using `4gab=1+pt′` and integrality. With `t′=W` we have
+
+    4g j² s W = (p+s)²+4g j².
+
+Since `4g j²≤4g j² s`, this gives `g j² s≪R`, sufficient by summing reciprocal products. Identity would require `gj²s=Dk`, `s=2D−lk`, `s²+4gj²=l²k²`, hence `(lk−D)s=k`. Yet `(s,k)=1` and `s≡3 mod 4`.
+
+**I secondary.** Again s at the smaller arm is at most p, so W is at the other arm. Directly
+
+    s W = p² + 4g j² = p² + (p+s)²/H,      H=4ga².
+
+Thus `s≪R` and
+
+    (s−R)/R = (1+s/p)²/H + O(X^{.334−1}),
+
+since `Q(p)/p²=1+O(X^{.334−1})` by (9). The left side is nonzero (s odd). The error is `o(1/R)`, so `s>R` and `H≪R/(s−R)`. Sum over s. A polynomial identity would require `s−R=R/H`, `2D−lk=R/H` and `l²k²=sR/H`. Substituting gives `D(2k+1)=lk(k+1)`, impossible since `k≥3` is coprime to D.
+
+All large-label counts together cost `X^{.992+o(1)}`. Combining with §§4.1–2 proves the exclusion for every pair of roles. ∎
+
+**Limit.** This does not say the intermediate states sharing a label are rare. In particular k is built to support many such states. It says that a path to a mark from *any* of these starting states must replace **all three** original labels; neither a single arbitrary refit at one of them nor choosing which start after seeing a target suffices on the density-one set. This leaves any path that actually changes all labels, in particular two or more incidence steps. No conclusion that a putative counterexample belongs to that density-one set is warranted.
