@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At each sufficiently large hard prime, one can pool the first-drop constructions over products P of small split primes to obtain at least `X/(B L^.10)` **weighted** arrivals `X<b<2X`, `B|b`, with the precise local divisor weight W in §1.
+Result: At each sufficiently large hard prime, pooling the first-drop constructions gives `≥(X/B)L^{−η−(1−η)D(.60)+o(1)}` **weighted** arrivals `X<b<2X`, `B|b`, hence `≥X/(B L^.10)` if `η≤.005`. W counts profiled divisors of `b²+4p` in the most populated dyad. This lower bound is an `L^{−1+o(1)}` share of all profiled incidences (§3), not an unweighted density.
 
 Result (§4): Arbitrary per-block profiles in `[.5,1]`, including arbitrarily small log loss in (1) **with the corresponding changed weight**. One can also prescribe a progression of b and enlarge the first debt with combined log exponent up to, but not including, the root entropy.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. §4 uses also an elementary second moment on the circle. No effective onset.
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, Mertens, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. §4 uses also an elementary second moment on the circle. Only the optional total-weight upper comparison in §3 uses [FLIP](FLIP.md) §3.1 at `56f6ae5e3` and [COUNT](COUNT.md) §2 at `e3bf33684` with their inputs. Numerically vacuous: just comparing `1/(64B)` to `L^{−.17}` at §2's worst B via `L^.02>64` needs `log p>64^50`. No effective onset.
 
 Scope: A previously available strict first drop between selected levels, now with a weighted density in a much larger ambient set. Not an unweighted count of this order, not a second drop by itself, no minimum over levels, no compactness or ES conclusion.
 
-Review: none.
+Review: Cross-lab Opus [A](../../data/z131/xreview/REVIEW_DENSE_OPUS.md) `a3aeb2754` and [B](../../data/z131/xreview/REVIEW_DENSE_OPUSB.md) `10d970796`, both ACCEPT-WITH-FIXES on §§0–3 at `76f61b8d4`. Both checked the proofs including the uniform estimates and lock interfaces. A replayed 200 CRT Fourier checks and 12 toy pairs including unrestricted minima, B checked 60 toy pairs including lock inequalities and 27 smaller controls. No audit of GRH itself, numerical realization of the asymptotic ranges, downstream arguments or priority. Neither pin includes §4 or the calibration and edits below.
 
 Triage: NULL (partial descent input).
 
@@ -57,7 +57,7 @@ with Type II (`T=p`) lifts `G=1`, `u=H,Hb` respectively attaining unrestricted m
     ∑_{X<b<2X, B|b, b an arrival} W(b)
       ≥ (X/B) L^{−η−(1−η)D(a)+o(1)}  ≥ X/(B L^.10)   if η≤.005.   (1)
 
-The first inequality holds throughout `0<η≤.01`; only the last uses `η≤.005`. Indeed `D(.60)=.09350…`. Unlike BIT's `≫1/w` of a fixed thin root set, (1) is measured on the scale `X/B` without a prescribed P. To use it one can exclude a bad set at **this same weight**. We do not replace W by 1 in (1).
+The first inequality holds throughout `0<η≤.01`; only the last uses `η≤.005`. Indeed `D(.60)=.09350…`. Unlike BIT's `≫1/w` of a fixed thin root set, (1) is measured on the scale `X/B` without a prescribed P. To use it one can exclude a bad set at **this same weight**. We do not replace W by 1 in (1). The value `.60` and blockwise restriction are chosen to match the local multiplicity and bad-set estimates in [FLIP](FLIP.md) and [COUNT](COUNT.md), not to maximize (1) across different weights. See §4 for the arbitrary-profile version. In particular there is no common large P as in BIT, so its follow-on arguments using this restriction cannot simply be imported.
 
 ## 2. One dyad per P
 
@@ -65,7 +65,7 @@ Fix a profiled P all of whose primes are split for `−p`, i.e. `(−p/r)=1`. Wr
 
     log P ≤ J L^{1−η}=o(L),    (P,B)=1,    Q=32X/P=p^{.05+o(1)}.
 
-Use all split prime q in `(Q,2Q]`. We recall the estimates with the changed parameters. The classical GRH log-weighted prime error `O(√Y log²(DY))` for a nonprincipal character of modulus D at size Y, followed by partial summation, gives `≫Q/L` such q. Modulo P, and separately modulo each unit progression modulus used below for the old locks, they are equidistributed on units with relative error `p^{−.025+o(1)}`. In fact all these moduli are `p^{o(1)}` and coprime to p; projecting by the split sign introduces only twists ramified at p. The estimates are uniform in P.
+Use all split primes q in `(Q,2Q]`. We recall the estimates with the changed parameters. The classical GRH log-weighted prime error `O(√Y log²(DY))` for a nonprincipal character of modulus D at size Y, followed by partial summation, gives `≫Q/L` such q. Modulo P, and separately modulo each unit progression modulus used below for the old locks, they are equidistributed on units with relative error `p^{−.025+o(1)}`. In fact all these moduli are `p^{o(1)}` and coprime to p; projecting by the split sign introduces only twists ramified at p, including when a class modulo 4 is imposed. The estimates are uniform in P.
 
 **Old locks.** By BIT §2 a positive fraction of these q give `m=Pq≡3 mod 4` with `H=(m+1)/4` satisfying for some prime t
 
@@ -96,13 +96,22 @@ For each b all counted q are prime divisors of `F(b)≪p`, each `≥p^{.05−o(1
     ∑_{X<b<2X, B|b, b an arrival} W(b)
        ≫ (X/(BL)) ∑_{P profiled, split} 2^J/P.                     (3)
 
-To estimate the sum, in each block the split primes in M have `∑ 2/r=(h+o(1))w` by GRH and partial summation. The first block loses only `O(log w)` from the lower cutoff, and the character error after reciprocal weighting from `L²⁰` is `o(1)` (integrate the GRH prime bound with modulus `4p`). For `j=⌊a h w⌋` ordered independent draws proportional to `2/r`, the probability of a repeated prime is `O(j²/(L²⁰ h w))=o(1)`. Dividing by `j!` thus gives block sum `(1+o(1))(∑2/r)^j/j!` over squarefree products. Multiplying the N block sums and using Stirling gives
+To estimate the sum, in each block the split primes in M have `∑ 2/r=(h+o(1))w` by GRH and partial summation. The first block loses only `O(log w)` from the lower cutoff (a possible factor `w^{−O(1)}=L^{o(1)}` after taking the j-th power, **not** necessarily `1+o(1)`), and the character error after reciprocal weighting from `L²⁰` is `o(1)` (integrate the GRH prime bound with modulus `4p`). For `j=⌊a h w⌋` ordered independent draws proportional to `2/r`, the probability of a repeated prime is `O(j²/(L²⁰ h w))=o(1)`. Dividing by `j!` thus gives block sum `(1+o(1))(∑2/r)^j/j!` over squarefree products. Multiplying the N block sums and using Stirling gives
 
     ∑_{P profiled, split} 2^J/P = L^{(1−η)a(1−log a)+o(1)}.
 
 This proves (1). ∎
 
-The saved power of L concerns an incidence count: if all actual arrivals were bad for a prospective exit, that bad set would have to support the left side of (1). Ruling this out requires a weight-compatible estimate, not the unweighted density of the bad set.
+**Calibration (not used in (1)).** Normalize counts by `X/B` on `X<b<2X`, `B|b`. The total normalized number of incidences `(b,P)`, P profiled dividing `F(b)` with no dyad restriction, is `L^{(1−η)(1−D(.60))+o(1)}`. Indeed every such P is split, and for each split P we have `2^J` classes modulo P, each contributing `1/P+O(B/X)` by CRT; `P=p^{o(1)}` uniformly. Thus the normalized sum of W over **all** b is at most this incidence mass. It is at least `1−o(1)`: in each fixed block the number of primes dividing `F(b)` has mean `hw+o(w)` and variance `O(w)` by the same CRT counts for individual primes and pairs (in total `p^{o(1)}` errors of size `O(B/X)`), so almost every b has enough primes in every block to form a profiled divisor. In contrast, (1) is measured in units of `X/B`, **not** as a fraction of the total W-mass. If all arrivals were bad for an exit, the bad set would have to carry at least (1) in W-weight. Knowing only its ordinary density does not give the needed comparison.
+
+Even the crude `W≤L^J` (choose the J primes from the at most L prime factors of `F(b)≪p` in M) gives at least `(X/B)exp(−(.60(1−η)+o(1))w²)` distinct arrivals. For a much sharper unweighted result under further mesh hypotheses see [COUNT](COUNT.md) §1.
+
+**Optional finer comparison, separate inputs.** At any fixed `δ>0`, `h≤δ/2`, the same total normalized W-mass is `≤L^{δ+o(1)}`. Here use only the independent F-only pivot bound [FLIP](FLIP.md) §3.1 and the CRT profile and second-moment estimates of [COUNT](COUNT.md) §2, not their deductions from (1). Explicitly, let `t_i` be the count of distinct primes of `F(b)` in block i divided by `hw`. Above `100w` total primes discard as in COUNT with W-cost `O(L^{−1})`. For each remaining profile the mass is `≤L^{−∑h D(t_i)+o(1)}` by COUNT's counting rule (only F, using the same fixed-block estimates for `η≤.01`). Here `D(0)=1`. By FLIP, except for mass `O(L^{−100})` of W-cost `o(1)` by Cauchy–Schwarz, for nonzero W and `z_i=max(t_i,a)` we have
+
+    log W / w ≤ δ + max_{0≤s≤N} ∑_{i≤s} h [H_a(z_i)−1],
+    H_a(z)=z log z−a log a−(z−a)log(z−a),     0 log 0=0.
+
+But `H_a(z)−1=D(z)−D(a)−D(z−a)≤D(z)`, and `z_i=t_i+O(1/(hw))` by the profile constraint. Multiplication and summation over the `L^{o(1)}` profiles give the comparison.
 
 ## 4. Variable profiles and the entropy range for prescriptions
 
