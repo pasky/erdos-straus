@@ -4,13 +4,15 @@
 
 Result: At every sufficiently large hard prime, for each fixed ε>0, at least `X/(log p)^ε` **distinct starting debts** `b∈(X,2X)`, `X=p^.05`, admit two consecutive strict whole-debt drops through unrestricted minima. The first transfer uses coefficient 1. We can attach an earlier minimum H in any fixed power band below `X^.5`, credited in full **on a rise** to b.
 
-Label: PROVED relative to the pins in §1 and their inputs, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 **as adapted in CORREL** (unrefereed), PNT, Mertens, Stirling, CRT, elementary moments and Bonferroni. No effective onset.
+Result (§§6–8): Even with all medium primes split, the CORREL marks and a favorable product bit, there can be **no** Type II lift at the selected label with small-prime squarefree part of the coefficient. At `≥X L^−ε` actual starts (entered by a rise) there is no replacement label either within the stated range and entropy test. A separate population with the same profile counts has the two drops. Eligible-label counts satisfy a factorial moment bound even before imposing the bit.
+
+Label: PROVED relative to the pins in §1 and their inputs, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Hughes arXiv:2612.15815v1 **as adapted in CORREL** (unrefereed), PNT, Mertens, Stirling, CRT, elementary moments and Bonferroni. No effective onset. The negative population in §§6–8 needs no Hughes estimate.
 
 Scope: At each selected direct level, both types, all credits and lifts. An exhibited minimizer pays the preceding debt. The minimum is not over levels. **Not three drops**, not a net fall from H, not compact or cumulative, no debt one or ES claim.
 
 Review: none.
 
-Triage: NULL (pointwise partial transfer).
+Triage: NULL (pointwise partial transfer); §§6–8 METHOD-CX for the profiled single-bit inference with small corrections.
 
 STATUS delta: none.
 
@@ -135,3 +137,83 @@ The direct levels are
 The first uses `G=1,u=H` and `(H,x)=1` by the t-conditions. For each subsequent row with credit F equal to `H,bs,cj`, new debt z respectively `b,c,h` and coefficient G respectively `1,1,g`, take `u=(F/G)z`. The label `R=4F−1` divides `z²+4pG`, giving integrality, and `x=F V`, `R V=p+(F/G)z²`, so `(V,z)=1`. Every k is 3 mod 4 in `(0,p)`, `G u²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, debt `≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`. Both left sides in CHARGE §3 (2) are `≤p^{.7+o(1)}`. This proves each unrestricted minimum, completing (1).
 
 For a third strict drop one could replace the rise by **any** arrival at b from a larger debt, without keeping H. For instance the start population above and the arrivals of COUNT §4 (one can put both in the same fixed subinterval by shrinking the CRT root interval there) would suffice if they intersected. An `L^−ε` lower bound for each fixed ε is not density 1, nor do we know independence. Our q progression can insert m **below** `X^{1/2−κ}` for fixed κ, not `m>4b`. Even making the rise smaller than the two later drops combined would need `H>h>X L^−.02` here, beyond that argument.
+
+## 6. Can exact cancellation of the last bit force all the splitting?
+
+Consider trying to join an incoming population to the preceding proof at b by testing many `n_s=4bs−1` at once. There are two separate problems: very few tests can afford the entropy, and even the product bit on a marked test with split medium primes can leave two inert primes. We give a pointwise version, including alternative multipliers and small-prime corrections. It concerns a particular way of forcing the drop, not the drop itself.
+
+Use the same p,L,w,X, fixed `A≥1` and
+
+    U=exp(w²),       M*=(U,X^{1/w²}]    (primes),      I=(1.6X,1.9X).
+
+A small correction means `G|bs` whose **squarefree part** g (odd valuations only) has all primes `≤U`. For any Type II lift at complementary label `n_s`, necessarily `G|bs` and `−pg` is a unit square modulo `n_s` by SIGN §4 (indeed `Gd|bs` and `n_s|p+4Gu²`). For `θ≥0` count a multiplier `1≤s≤L^A` as a candidate at b if
+
+    2^{ω(n_s)} ≥ s L^θ,       and for some small correction,
+    (−pg/l)=1 at every l∈M* dividing n_s.                             (7)
+
+Write `T_θ(b)` for this count. We need not test the product bit, the other primes, any roots or any earlier arrival. The size condition is the cardinality threshold for covering the circle with gaps `≤n_s/(s L^θ)` using just the roots for **one** G. It is not necessary for a particular short root or a union of several translates.
+
+**Factorial moments.** For every fixed `θ≥0` and positive integer k,
+
+    ∑_{b∈I} (T_θ(b))_k ≤ X L^{−kθ+o(1)},                            (8)
+
+where `(z)_k=z(z−1)⋯(z−k+1)`. In particular for every fixed `ξ>0` and `B>0`, outside `O(X L^−B)` b even `T₀(b)<L^ξ` for large p. This includes all but a negligible share of any first-arrival population of inverse-log density. It does **not** preclude a single successful label there.
+
+**Two populations.** Take any fixed `ε>0, 0<α<β<.40`. Keep §2's `a,δ` sufficiently close to 1 and 0 respectively but set
+
+    η=δ/1000,   τ=1−η,   γ=δ/100,   σ=τ a ℓ−γ,   S=L^σ.
+
+Use the same M and profiled products with this τ and a fixed partition as in §2. There are two separate sets, each of **at least `X L^−ε` distinct b in I**, with these common features:
+
+* The first two locks of (1) hold, so the entire H was paid **on a rise**. Exactly one multiplier passes (7) for `θ=γ/2`. It is a prime `S<s≤2S`, and `2^{ω(n_s)}≥s L^{γ+o(1)}`.
+* `n_s` is squarefree; all its primes in M* form one split profiled P supported on `M∩M*`. They include exactly one prime of each of the K bands of CORREL §1, with any one fixed K as there. There is exactly one prime in `Q=(X^.18,X^.19]`. The product bit `(n_s/p)` is **negative**.
+* On the positive set, (1) continues through both strict drops from b with this s and first correction 1. On the negative set there is **no** Type II lift with small correction at **any** complementary label `4bs′−1`, `1≤s′≤L^A` satisfying `2^{ω(n_{s′})}≥s′ L^{γ/2}`.
+
+Here the coincidence is in the listed tests and counts, not in the prime identities or residues. The negative assertion does not exclude irregularly short roots below the entropy threshold, large-prime corrections, Type I, other ranges or other starts. It is **not** a counterexample at every endpoint of a previous strict drop.
+
+## 7. Proof of the factorial moments and the joint deletion
+
+Use `t₁=⌊w/√(log w)⌋`. Outside `O_B(X L^−B)` b for any desired fixed B we have simultaneously
+
+    ω_{≤U}(b)≤t₁,   ω(n_s)−ω_{M*}(n_s)≤5t₁,   ω_{M*}(n_s)≤C w        (s≤L^A),
+
+with C sufficiently large in terms of A,B. Indeed for the small primes use the reciprocal mass `O(log w)` through U and sum divisibility by products of `t₁` distinct primes. For `>X^{1/w²}` if there are at least `4t₁` primes, the smallest `t₁` have product `≤n_s^{1/4}<X^.3` and the mass between `X^{1/w²}` and `X^.3` is again `O(log w)`. In both cases each product costs `O(X/product)` including rounding (or zero), giving proportion `O((O(log w))^{t₁}/t₁!)`, smaller than any inverse log power. Similarly use `⌊Cw⌋` primes in M* and mass `≤2w` for the last bound. All those products are `X^{o(1)}`. Sum over s. Take B large enough to absorb up to `L^{kA}` per discarded b in (8).
+
+Take distinct `s_i` and write the squarefree parts of the chosen corrections as `g_i=d_i h_i` with `d_i|s_i, h_i|b` (put shared primes into d). Thus `h_i≤U^{t₁}` is squarefree on primes through U. At the cost of summing over these choices, require `h=[h₁,…,h_k]|b` and weight the remaining tests by
+
+    ∏_i 2^{ω_{M*}(n_{s_i})} 1[all M* signs for g_i positive].
+
+With the `Cw` cutoffs, the sum of this weight is at most `(X/h)L^{o(1)}`. To check this, at a prime in M* the k classes are disjoint and avoid the modulus h. List the hits, only allowing split primes for `−pg_i` in list i. By the GRH prime-character estimate each list's harmonic mass **with factor 2** is `w+o(w)` uniformly, as `pg_i≤p^{1+o(1)}` has odd p-valuation and all primes in M* are units there. The joint no-other-hit factor is `L^{−k+o(1)}`; the ordered list sums divided by their factorials cost at most `exp(k(w+o(w)))`. As in (5), upper Bonferroni on unlisted primes through the next even order after `10⁴ k w` suffices. Products and numbers of terms are now at most `X^{O_{k,C}(1/w)}` apart from `p^{o(1)}` factors for h and the powers of two, so all rounding errors are negligible. This proves the bound.
+
+On (7) divide the weight by at least `∏_i (s_i L^{θ−o(1)})` to bound the number of qualifying b, using the `5t₁` tail. There are `L^{o(1)}` choices of each d uniformly by the divisor bound. For the other choices
+
+    ∑_{h₁,…,h_k} 1/[h₁,…,h_k] ≤ ∏_{l≤U prime} (1+(2^k−1)/l) = L^{o(1)}.
+
+The harmonic sums over the multipliers are `O_A(w)` each. This proves (8).
+
+**Joint version.** Call `(b,s)` marked if `S<s≤2S` and in `M∩M*` exactly J distinct primes divide `n_s`, all split for `−p`, with J as in §2 at the new τ. The number of marked pairs with some **different** `s′` passing (7) at `θ=γ/2` is at most
+
+    X L^{−τδ−γ−γ/2+o(1)}.                                             (9)
+
+Use the same proof with one candidate multiplier `s′` and one extra unweighted list for s on `M∩M*` with harmonic mass `(τ/2+o(1))w`. Its extra no-hit factor is `L^{−τ+o(1)}` by disjointness. Its list count is J, so by Stirling these factors together cost `L^{−τ(δ+aℓ)+o(1)}` as in (5), even forgetting the individual blocks. The sum over s costs `O(S)`, proving (9). In particular the cost in (9) is smaller than `X L^{−τδ−γ−η+o(1)}`.
+
+## 8. Proof of the two populations
+
+In (2) choose s prime in the indicated dyad (`L^{σ+o(1)}` choices), replace `Pq` by
+
+    P R q,    R∈Q prime,    q prime,    (−p/R)=(−p/q)=e,
+    (s/R)=1,      e=+1 or −1.                                        (10)
+
+Use only split P as in §6, including the K band conditions. This costs `L^{o(1)}` in the harmonic sum of §2. Indeed the removed initial part through U costs `O(log w)` in block harmonic mass. In each band one can choose its prime in a subinterval inside one block with split harmonic mass bounded below: in `log log` coordinates the width is `log 2`, while the fixed blocks have widths `r w→∞`, so one piece has width at least `(log 2)/2`. Use GRH on that piece, omit the entire bands elsewhere and subtract the K fixed counts from the corresponding blocks. The remaining block masses are still `(r/2+o(1))w`, and the same distinct-draw estimate as DENSE §3 applies.
+
+For each s,P and launch prime m of §2, the allowed R other than m have reciprocal sum `≫1` by GRH: the two characters on R are independent by ramification at p and s. Now `q≍Xs/(PR)≥X^{.81−o(1)}`. Use §2's prescribed unit class modulo `4sm` with `PR` in place of P, and the prescribed splitting sign e. **Also exclude every prime `l≤U` with `(l/R)=−1` from b.** This does not exclude s as `(s/R)=1`. At l the additional forbidden class of q has relative cost `1/(l−1)` for odd l: indeed `l∤smPR` and the forbidden class is `−1/(PR)` modulo l. At 2, if tested, lifting from `4s` to `8s` forbids half. Thus the product of the surviving fractions is `≥exp(−O(log w))` by Mertens. Lower and upper Bonferroni at consecutive orders near w give this factor up to relative `o(1)`, since the omitted absolute sums are bounded by `(O(log w))^j/j!` at these orders. The estimates transfer uniformly even in each prescribed unit class of q modulo P: all the combined moduli are `≤X^{β+o(1)}`, the number of sieve terms is `≤U^{O(w)}=p^{o(1)}`, and `β<.40<.81/2` leaves a power saving in the GRH error. The projection at p remains independent by ramification there. Thus for each fixed s,P,m,R there are at least
+
+    X L^{−1+o(1)}/(P R m)
+
+allowed q, and their units modulo P remain relatively equidistributed. Primes R and q are the only factors of the label outside M*. It follows from (10) that `(−p/n_s)=1`, hence `(n_s/p)=−1` since `n_s≡3 mod 4` and `p≡1 mod 4`.
+
+When `e=+1`, the uniform units of `Rq mod P` allow (3) by the same translation argument: its arc length `≫1/S` exceeds `L^{−τ a ℓ+γ/2}` by a growing factor. When `e=−1`, by the exclusions and the sign of s we have `(G/R)=1` for **every** small correction. Thus `−pG` is not square modulo R and no such lift at this label exists. No short-root or minimality assumption is needed for this exclusion.
+
+In either construction the number of marked pairs is at least `X L^{−τδ−γ−η+o(1)}` by summing as in (4), since R is determined by the label and has constant-order reciprocal supply. Each passes (7) with `g=1` by the split P and `2^J=L^{τ a ℓ+o(1)}`. Remove (9); each b now occurs at most once and no alternative passes (7). On the positive side (6) still holds: R and q are each prime divisors `>X^.18` of F, hence have boundedly many choices at c, and P still lies in a bounded number of dyads for each such pair. The small-s divisor-vector deletion of §3 costs `O(X L^−3)` as before. Thus §4 supplies the last drop after deleting `O(X L^{−1.10δ+o(1)})` pairs, negligible since `τδ+γ+η<1.02δ`. The required locks in both cases are exactly §5. This proves the two claims. ∎
+
+**Interpretation.** Exact marked sign cancellation in CORREL is not a prime-by-prime splitting assertion. Even ignoring the fixed K bands in the split test, an exact `τ a w+O(1)` medium split profile and no other medium hits cost `L^{−τ(δ+aℓ)+o(1)}` rather than `L^{−τδ+o(1)}`. At our `S=L^{τ a ℓ−γ}` the expected number of tests in the independent model tends to zero before the product bit is checked. The diagonal of CORREL's second moment is not overcome by making its off-diagonal error smaller. Equations (8)–(10) separate this issue from both the failure of pointwise splitting on the remaining primes and the question of an actual overlap with a strict incoming drop. They do not address a joint estimate using arithmetic information about that drop, a different supply of short roots, or unbounded letter scales.
