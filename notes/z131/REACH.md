@@ -2,15 +2,19 @@
 
 ## §0
 
-Result: An inverse profile transfer, (5), bounds repeated landings at c from a bank of `L^{o(1)}` corrections **without prescribing the incoming label profile**. With MESH and MANY, two drops land on at least `X L^−1.80` distinct c. Three strict whole-debt decreases follow at each sufficiently large hard prime conditionally on one more weighted sign input.
+Result: An inverse profile transfer, (5), bounds repeated landings at c from a bank of `L^{o(1)}` corrections **without prescribing the incoming label profile**. With MESH and MANY, two drops land on at least `X L^−1.80` distinct c. Three strict whole-debt decreases follow at each sufficiently large hard prime conditionally on one more profile-conditional splitting estimate (B).
 
-Label: (5) PROVED relative to the moment arguments of [MESH](MESH.md) §§3–4 `dd56f954c`, [COSINE](COSINE.md) §4 at `7af65bd99` and their applicable inputs (Dirichlet GRH for the profile counts, Mertens, Stirling, CRT, Bonferroni, Chebyshev's prime upper bound, elementary moments). The two-drop count is PROVED relative also to (A) from [MANY](MANY.md) §§1–6 `889501821`, [INTERSECT](INTERSECT.md) §1 `23d29bcd8` and MESH §1 including their inputs. The three-drop conclusion is **CONDITIONAL on (B)** below, additionally using [COVER](COVER.md) §§1–3 and [CHARGE](../z129/CHARGE.md) §3 at `7af65bd99` and their inputs. These include the sibling adaptations of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) proof internals (unrefereed, not audited here), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), PNT, Erdős–Turán, Cauchy–Davenport, Hensel lifting and reciprocity. No effective onset.
+Label: (5) PROVED relative to [MESH](MESH.md) §§3–4 `dd56f954c`, the packing in [COSINE](COSINE.md) §4 (7) at `7af65bd99` and their applicable inputs (Dirichlet GRH for the profile counts, Mertens, Stirling, CRT, Bonferroni, Chebyshev's prime upper bound, Hensel lifting, Cauchy–Schwarz, Markov and elementary moments). No Hughes input to (5).
 
-Separate result (§4): PROVED, elementary. For a centered masked operator a one-coordinate row and column bound suffices at bounded register degree. This gives no arithmetic row estimate or determinant comparison by itself.
+The two-drop count is PROVED relative also to (A) from [MANY](MANY.md) §§1–6 `889501821`, [INTERSECT](INTERSECT.md) §1 `92b2e8b0c` (local correction to §3; §1 (1) unchanged from MANY's `23d29bcd8`), MESH §§1–5 and their inputs. **This already requires** the sibling adaptations of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) §§4–9 proof internals (unrefereed, not audited here; [WIDE](WIDE.md) `eab23f878`, [CORREL](CORREL.md) `5b03c1cca`), Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), PNT, the lower fundamental lemma, bounded differences, Erdős–Turán, Cauchy–Davenport and reciprocity. The third drop is **CONDITIONAL on (B)** below, using also [COUNT](COUNT.md) §2 for (7), [COVER](COVER.md) §§1–3 and [CHARGE](../z129/CHARGE.md) §3 at `7af65bd99` with their inputs. No effective onset: even `1−η>.995` needs `w^.02>200`.
+
+Provenance: MESH, MANY, INTERSECT and SIDESTEP were unreviewed at their cited input pins. Sibling links resolve on integration; before then use `git show PIN:notes/z131/NAME.md` (branches `side-agent/z131-mesh`, `-many`, `-intersect`, `-sidestep`, `-wide`).
+
+Separate result (§4): PROVED, elementary. For a centered masked operator a one-coordinate row and column bound suffices at register degree `≤B`, with B allowed to grow as `L^{o(1)}` in the application of (8). This gives no arithmetic row estimate or determinant comparison by itself.
 
 Scope: At fixed p; a minimum is over both types and all lifts and credits **at a chosen direct level**, never over levels. Exhibited minimizers pay the preceding minimum debt, not all previous credits or their product. Noncompact method; no descent from an arbitrary state, no debt one, no ES conclusion.
 
-Review: none.
+Review: Cross-lab Opus, all ACCEPT-WITH-FIXES. [A](../../data/z131/xreview/REVIEW_REACH_OPUS.md) `1e28786b0` and [B](../../data/z131/xreview/REVIEW_REACH_OPUSB.md) `f224a945e` checked §§0–3 at `454061169`, including the inverse moment, multiplicity tails, margins, MESH/MANY handoff, COVER conditions and lift arithmetic; 1,145 and 5,260 toy lifts respectively, B also 60,000 signs. [C](../../data/z131/xreview/REVIEW_REACH_OPUSC.md) `e2c513292` checked §4 at `8db1013c0` line by line and replayed 160 small Schur instances; earlier sections only numerically. No independent audit here of upstream determinant estimates, MANY's analytic steps, GRH, asymptotic ranges, (B) or an arithmetic application of (8). Pin updates and fixes below not separately re-reviewed.
 
 Triage: NULL (conditional partial transfer).
 
@@ -32,7 +36,7 @@ Take p prime in `{1,121,169,289,361,529} mod 840`, and set
     L=log p,   w=log L,   X=p^.05,   V=(X/4,X/2),   ℓ=log 2,
     d=⌊.002 w/log w⌋,     D a product of d distinct primes in (w²,2w²].
 
-Thus `D=L^{.004+o(1)}` and `2^d=L^{o(1)}`. The same D must serve in (A) and (B), but these conditions need only hold for **one** choice of D at each p. Use MESH §1 at `B=D, b≡0 mod D, g₀=1` with the prime set 𝓜* of MANY §1 (`C=10⁹` there), profiled weight W, arrivals A and normalized W-mass ν. Thus `X<b<2X` and `ν(E)=(D/X)∑_{b∈E} W(b)` on these multiples. All estimates are asymptotic.
+Thus `D=L^{.004+o(1)}` and `2^d=L^{o(1)}`. The same D must serve in (A) and (B), but these conditions need only hold for **one** choice of D at each p. Use MESH §1 at `B=D, b≡0 mod D, g₀=1` with the prime set 𝓜* of MANY §1 (`C=10⁹` there), profiled weight W, arrivals A and normalized W-mass ν. Thus `X<b<2X` and `ν(E)=(D/X)∑_{b∈E} W(b)` on these multiples. Denote MESH's per-block quota by `j₀` here, reserving j for the final multiplier. All estimates are asymptotic.
 
 **(A) Second transfer.** Outside a set of `ν`-mass `≤exp(−κd)` for some fixed `κ>0`, there are integers
 
@@ -55,11 +59,11 @@ integers `c∈V` of this profile, there is some `1≤j≤L^.68` such that `N′=
 
 A sufficient exception estimate for (B), allowing a fixed `.07` loss in the exponent, is
 
-    X L^{−I(t)−𝒟(v)−min(.9,v)ℓ + (ℓ−.68) + .07 + o(1)}.             (3)
+    X L^{−I(t)−𝒟(v)−min(.9,v)ℓ + (ℓ−.68) + .07 + o(1)} + O(X L^−3). (3)
 
-Indeed `𝒟(v)+vℓ≥1/2` by minimization at `v=1/2`, and `.9ℓ>.62`. This is the intended SIDESTEP interface. (3) is **not** a consequence here of a single-bit sign estimate. For `v` well below 1 there are many more rows of prime tests than available columns; requiring all primes split for some e is material.
+Indeed `𝒟(v)+vℓ≥1/2` by minimization at `v=1/2`, and `.9ℓ>.62`. [SIDESTEP](SIDESTEP.md) `4a6e06976` (1) gives this **conditionally on its (H)**, with `O(X L^−7)` instead. Even the displayed remainder fits (2) since `I≤1.80`. (3) is **not** a consequence here of a single-bit sign estimate. For `v` well below 1 there are many more rows of prime tests than available columns; requiring all primes split for some e is material.
 
-**Theorem.** Under (A) each sufficiently large such p admits the first three Type II lifts below; under (A) and (B) all four, attaining the unrestricted direct minima, with (exhibited credit, minimum debt)
+**Theorem.** Using (A), each sufficiently large such p admits the first three levels below (two arrows); assuming additionally (B), all four levels (three arrows). At each level a Type II lift attains the unrestricted direct minimum, with (exhibited credit, minimum debt)
 
     (1,H) → (H,b) → (bs,c) → (cj,z),
     H>4b,     X<b<2X,     X/4<c<X/2,     X L^−.005<z<2X L^−.005.    (4)
@@ -81,11 +85,11 @@ The following inverse estimate is uniform for all `g|D`:
 
 Here `E_t` denotes the indicated profile, with v free. For the fixed fine partition the extra factor `L^{o(1)}` in the first line can instead be `L^{.0001+o(1)}`. In particular any `E=E_g` with `|E_t|≤X L^{−I(t)−.405+o(1)}` for `I≤1.80` costs `O(X L^−.399)` tuples, even after summing over g. For `I>1.80` the last inequality in (5) alone gives `I−Δ>.40`. These estimates lose **no fixed exponent for the number of multipliers s**.
 
-**Proof.** The profile bound is MESH §3, applied on V by the identical CRT calculation (a residue class modulo m has count `|V|/m+O(1)`); the logarithm of the number of profiles with at most `100w` hits is `O(N log w)=o(w)`. The count where there are more hits is `≪X L^−100` by the same unordered-list bound. On a profile with at most `100w` hits, let R be the maximum in one dyad `(y,2y]` of the number of **all** squarefree divisors of `F_g(c)` supported on `M_g`. No fixed order in any block is imposed. Then, apart from `O(X L^−100)` c,
+**Proof.** The profile bound is MESH §3, applied on V by the identical CRT calculation (a residue class modulo m has count `|V|/m+O(1)`); the logarithm of the number of profiles with at most `100w` hits is `O(N log w)=o(w)`. The count where there are more hits is `≪X L^−100` by the same unordered-list bound. On a profile with at most `100w` hits, let `R_max` be the maximum in one dyad `(y,2y]` of the number of **all** squarefree divisors of `F_g(c)` supported on `M_g`. No fixed order in any block is imposed. Then, apart from `O(X L^−100)` c,
 
-    R ≤ L^{Δ+o(1)}.                                                   (6)
+    R_max ≤ L^{Δ+o(1)}.                                                   (6)
 
-To check the use of MESH §4: take moment order `q=⌈w^.1⌉`, hit counts `m_i=hw t_i`. Use the same projected column spaces. Replace the row bound `binom(m_i,j)` there by `2^{m_i}`, so `e_i=h t_i ℓ`, `∑ e_i≤100ℓ`, with no restriction `m_i≥j`. The nonpivot prime estimates, space count `≤(1+2^q)^{qN}`, and log-interval cost `O((1+q!)L^{−(i−1)h})` for each pivot are unchanged; the comparison of q log-products requires only membership in one dyad. The normalized q-th moment on that profile is `≤exp(100w+qw(Δ+h))`. Markov at exponent `Δ+h+300/q` and summation over the profiles proves (6) (add h to the exponent for the fixed partition). Finally `tℓ−1≤𝒟(t)` for all `t≥0` by minimizing at 2; `2(tℓ−1)≤𝒟(t)+1` by minimizing at 4. Sum on any prefix to obtain the two inequalities of (5).
+To check the use of MESH §4: take moment order `q=⌈w^.1⌉`, hit counts `m_i=hw t_i`. Use the same projected column spaces. Replace the row bound `binom(m_i,j₀)` there by `2^{m_i}`, so `e_i=h t_i ℓ`, `∑ e_i≤100ℓ`, with no restriction `m_i≥j`. The nonpivot prime estimates, space count `≤(1+2^q)^{qN}`, and log-interval cost `O((1+q!)L^{−(i−1)h})` for each pivot are unchanged; the comparison of q log-products requires only membership in one dyad. The normalized q-th moment on that profile is `≤exp(100w+qw(Δ+h))`. Markov at exponent `Δ+h+300/q` and summation over the profiles proves (6) (add h to the exponent for the fixed partition). Finally `tℓ−1≤𝒟(t)` for all `t≥0` by minimizing at 2; `2(tℓ−1)≤𝒟(t)+1` by minimizing at 4. Sum on any prefix to obtain the two inequalities of (5).
 
 For clarity, none of the next three multiplicity discards uses a heuristic about typical values on the arriving subset.
 
@@ -93,7 +97,7 @@ For clarity, none of the next three multiplicity discards uses a heuristic about
 * Discard tuples where some prime r of `M_g` occurs twice or more in n. This costs `O(X L^−11)` if `C≥40`: the count of such n through `8XL` is `≪ X L^{1−C}` by summing `1/r²`, then use the preceding Cauchy bound. For `20≤C<40` the same bound follows by using the elementary multiplicative estimate `∑_{r²|n,n≤8XL}2^{ω(n)}≤2∑_{m≤8XL/r²}τ(m)≪ XL²/r²` and summing over r, with the factor L for s. In either case all retained n have squarefree `M_g`-part.
 * Let Y be the part of `F_g(c)` on primes outside `M_g`. For **each fixed integer** `a≥1`, `∑_{c∈V} τ(Y)^a ≤ X L^{o(1)}`. Indeed `F_g(c)≤X²²`. Remove all primes above `X^{1/4}`, of bounded total multiplicity, then pack the remaining primes of Y with repetitions into at most 100 blocks of product `≤X^{1/2}` as in COSINE (7). Submultiplicativity gives `τ(Y)^a ≪_a ∑_{m|Y,m≤X^{1/2}} τ(m)^{100a}`. There are `≤8·2^{ω(m)}` possible root classes per m: Hensel at odd primes off pg, simple count at primes of pg by squarefreeness, and the 2-adic bound by first dividing by 4. Each class contributes `O(X/m)` c. The Euler product is bounded by `exp(O_a(1+∑_{r≤X^{1/2},r∉M_g}1/r))=L^{o(1)}` since the sum over primes is `O(w^.98+w^.4+log w)=o(w)` by Mertens. On using all primes in this proof one gets `∑_{c∈V}τ(F_g(c))²≪X L^{C_*}` with fixed absolute `C_*`, as in COSINE (7). To avoid any uncontrolled full-divisor loss on the large-hit tail, truncate `τ(Y)` at `L^ε` for arbitrary fixed `ε>0`; its exceptional mass saves an arbitrarily high fixed log power by the bound just proved, hence costs `O(X L^−11)` tuples by Cauchy with `L τ(F_g(c))`. For the large-hit tail itself use the same second-moment proof restricted to the squarefree `M_g`-divisors: an elementary high-moment bound is given in the next paragraph.
 
-In fact if a retained n has more than `100w` primes of `M_g`, discard n directly as in the first bullet using the unordered-list bound `≪ X L (2w)^{⌊100w⌋}/⌊100w⌋!`, with Cauchy. Remaining n use at most `100w` primes. Over **all** c the second moment of the number of squarefree `M_g`-divisors of `F_g(c)` with at most `100w` primes is at most `X L^{6+o(1)}`: expand two subsets and use `∏_{r∈M_g}(1+6/r)` with summably small CRT errors (`≤200w` primes; MESH §3). Thus after the `τ(Y)` truncation, Cauchy bounds the cost of the large-hit and (6) exceptions by `O(X L^−11)` for `ε<1`. Finally, for each fixed divisor of Y, the allowed `M_g`-parts of n lie in `O(w)` dyads since `4X−1<n≤8XL`. This gives the first line of (5) using (6), the first bullet, `O(w)=L^{o(1)}` and the arbitrariness of ε. Equivalently choose a cutoff exponent ε tending to zero sufficiently slowly that the stated high fixed log saving on the `τ(Y)` exception persists. ∎
+In fact if a retained n has more than `100w` primes of `M_g`, discard n directly as in the first bullet using the unordered-list bound `≪ X L (2w)^{⌊100w⌋}/⌊100w⌋!`, with Cauchy. Remaining n use at most `100w` primes. Over **all** c the second moment of the number of squarefree `M_g`-divisors of `F_g(c)` with at most `100w` primes is at most `X L^{6+o(1)}`: expand two subsets and use `∏_{r∈M_g}(1+6/r)` with summably small CRT errors (`≤200w` primes; MESH §3). Thus after the `τ(Y)` truncation, Cauchy bounds the cost of the large-hit and (6) exceptions by `O(X L^−11)` for `ε<1`. Finally, for each fixed divisor of Y, the allowed `M_g`-parts of n lie in `O(w)` dyads since `4X−1<n≤8XL`. This gives the first line of (5) using (6), the first bullet, `O(w)=L^{o(1)}` and the arbitrariness of ε. For instance, take successive fixed `ε=1/k`, `k≥2`, and for each k choose a fixed moment `a>k(C_*+100)`. Start its range only when `a≤log w` and the fixed-a moment bound is at most `XL`; increase the starting points to infinity. This diagonal choice preserves the required saving without a uniform estimate in a. ∎
 
 ## 3. Paying for the endpoint
 
@@ -113,7 +117,7 @@ At launch use MESH (4) with (A). The number of distinct b still available is at 
 
     (X/D) L^{−𝒟(2)−o(1)} = X L^{−.390294…−o(1)},
 
-which dominates the loss above. Also at `I≤1.80`, `Δ≤1.40`, so each retained c costs at most `L^{1.40+o(1)}` selected tuples after summing over g (add `.0001` to the exponent for the fixed fine partition). Hence `≥X L^−1.80` distinct c remain.
+which dominates the loss above. Retention is per `(c,g)`: a tuple with `I>1.80` is discarded even if the same c survives with another g. At `I≤1.80`, `Δ≤1.40`, so each retained c costs at most `L^{1.40+o(1)}` selected tuples after summing over g (add `.0001` to the exponent for the fixed fine partition). Hence `≥X L^−1.80` distinct c remain.
 
 This distinct-c argument applies also without (B): simply omit all final tests, discarding `I>1.80` by (5) and the same multiplicity exceptions.
 
@@ -141,7 +145,7 @@ between the corresponding direct sums of `L²(Ω)`, compressed on both sides to 
 
     8 √((δ+H p_*) B · H(P+B)).                                      (8)
 
-Degree is the number of nonconstant factors in the orthogonal tensor decomposition, using constants and their orthogonal complements. Thus a deterministic old-line graph with `H=L^{o(1)}, B=L^{o(1)}, P=O(w), δ+p_*≤L^{-A}` gives saving `L^{-A/2+o(1)}`. The bound assumes the **actual** fixed-coordinate estimates, not their means over arithmetic graphs.
+Degree is the number of nonconstant factors in the orthogonal tensor decomposition, using constants and their orthogonal complements. Thus a deterministic old-line graph with `H=L^{o(1)}, B=L^{o(1)}, P=O(w), δ+p_*≤L^{-A}` gives saving `L^{-A/2+o(1)}`. The bound assumes the **actual** fixed-coordinate estimates, not their means over arithmetic graphs. In particular a hit determined by a vertex may have `δ` as large as H (e.g. a zero mark in INTERSECT (3)); a mark at `−ν` can instead force simultaneous hits and break the separate mean comparison. The model's input and output freedom does not license arithmetic coefficients depending on the observations.
 
 **Proof.** Expose the coordinates in any order. On each edge telescope the centered coefficient into Doob differences `D_r=𝔼(U | ω_{≤r})−𝔼(U | ω_{<r})`. Let `P_r` average over r only, `Q_r=1−P_r`. Then `P_r D_r=0` and
 
