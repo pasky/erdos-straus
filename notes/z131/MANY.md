@@ -4,7 +4,7 @@
 
 Result: On a progression with a bank of d primes, the all-split test and a strict whole-debt exit at fixed p succeed, outside relative mass `2^{−2d/3+o(d)}` even on a prescribed incoming prime-factor cell (plus absolute error `O(L^{−20})`).
 
-Label: CONDITIONAL on (H) below, the INTERSECT weighted determinant input. Relative also to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), Mertens, CRT, Hensel, reciprocity, the dimension-one lower fundamental lemma, bounded differences, the prime-character and Perron estimates in [CORREL](CORREL.md) §§2–3, the elementary Cauchy–Davenport argument in [COVER](COVER.md) §1 and [CHARGE](../z129/CHARGE.md) §3. Extends WIDE §§7–8 (`643c46606`, in particular the Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) application) but does **not** infer (H) from WIDE. Ineffective.
+Label: PROVED relative to the weighted determinant estimate INTERSECT §1 (1) `23d29bcd8` and its inputs, §6 also relative to MESH §§1–5 `dd56f954c` and its inputs. Relative also to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), Mertens, CRT, Hensel, reciprocity, the dimension-one lower fundamental lemma, bounded differences, the prime-character and Perron estimates in [CORREL](CORREL.md) §§2–3, the elementary Cauchy–Davenport argument in [COVER](COVER.md) §1 and [CHARGE](../z129/CHARGE.md) §3. Extends WIDE §§7–8 (`643c46606`, in particular the Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) application) but does **not** infer (H) from WIDE. Ineffective.
 
 Scope: A partial transfer, not a third drop, a bound on output multiplicity, a payment or ES. No independence of the selected output from the input cell or from the incoming root selection.
 
@@ -30,14 +30,14 @@ For a sufficiently large prime `p≡1 (4)` use natural logs and put
     L=log p,   w=log L,   X=p^.05,   d=⌊.002 w/log w⌋,   z=2^{w−d/3},
     Z₀=X^{1/w²},    Q=(X^.18,X^.19] on primes,    n_s=4bs−1.
 
-Let D be the product of **any** d distinct primes in `(w³,2w³]`; `D≤L^.007`. Use any progression `b≡v mod B` with `D|v, D|B, B≤L^.01`, and let `ℙ,𝔼` use uniform b on this progression in `(X,2X)`. Take `s∈𝒮=(z/2,z]∩ℕ`, `g|D`, `λ_g(r)=(−pg/r)` on odd primes r.
+Let D be the product of **any** d distinct primes in `[w²,2w³]`; `D≤L^.007`. Use any progression `b≡v mod B` with `D|v, D|B, B≤L^.01`, and let `ℙ,𝔼` use uniform b on this progression in `(X,2X)`. Take `s∈𝒮=(z/2,z]∩ℕ`, `g|D`, `λ_g(r)=(−pg/r)` on odd primes r.
 
 Take `K=⌈w^.3⌉` prime bands `P_i=(exp(w_i),exp(2w_i)]`, `w₁=exp(w^.7)`, `w_{i+1}=16w_i`. Set
 
     η=w^{−.02},   N=⌈w^.1⌉,   h=(1−η)/N,   j=⌊h w⌋,
     𝓜*=[L^C, exp(L^{1−η})] on primes, outside the K bands.
 
-Here C is a sufficiently large fixed constant as in (H), `C≥1000` (intended `10⁹`); one can further delete any primes of total reciprocal mass ≤ a fixed constant. Partition by `(log log r)/w` in `((i−1)h,ih]`, `1≤i≤N`. For a **fixed** integer `1≤g₀≤L` let Φ be any Boolean test of the two sets of primes in 𝓜* dividing `F=b²+4pg₀` and b respectively. Let π be its probability with independent uniform b-digits at the primes (use the **same** digit for both tests at each prime). Take `g₀=1` if (H) is supplied just for this case; tests on F alone need only that version of (H).
+Here `C≥10⁹` is fixed; one can further delete any primes of total reciprocal mass ≤ a fixed constant. Partition by `(log log r)/w` in `((i−1)h,ih]`, `1≤i≤N`. For a **fixed** integer `1≤g₀≤L` let Φ be any Boolean test of the two sets of primes in 𝓜* dividing `F=b²+4pg₀` and b respectively. Let π be its probability with independent uniform b-digits at the primes (use the **same** digit for both tests at each prime). In particular one may take `g₀=1` and prescribe just the block counts for F.
 
 **Theorem.** Under (H), with exceptions of mass
 
@@ -57,14 +57,14 @@ Indeed the hit masses are `hw+O(log w+K)` per block by Mertens and GRH as in §3
 
 ## 2. Analytic input and signed off-diagonal
 
-Use WIDE's notation for `𝒜` (products of one prime per band). The input needed from INTERSECT is the following restricted form; **it is a hypothesis here**.
+Use WIDE's notation for `𝒜` (products of one prime per band). For distinct s,u let `Φ_{su}` be Φ evaluated with the digits at primes dividing `(1+64p g₀ s²)(1+64p g₀ u²)` declaring no hits. The input from INTERSECT §1 is the following restricted form.
 
-**(H).** For distinct `s,u∈𝒮`, `x=MN′≍Xsu`, `M,N′≥x^{1/(2w²)}`, assume
+**(H).** For distinct `s,u∈𝒮`, `x=MN′≍Xsu`, `M,N′≥x^{1/(2w²)}`,
 
-    ∑_{a∈𝒜,h′≥1} ξ(a) γ(h′) ∑_{mk+u−s=a h′} α_m β_k Φ((mk+u)/(4su))
+    ∑_{a∈𝒜,h′≥1} ξ(a) γ(h′) ∑_{mk+u−s=a h′} α_m β_k Φ_{su}((mk+u)/(4su))
         ≪ x L^{−200}.
 
-Here α is 1-bounded on `(M,2M]`, γ arbitrary 1-bounded, ξ a product of 1-bounded prime weights; β is supported on primes in an interval in `(N′,2N′]` and one class modulo `4suB`, there equal to `λ_g(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`. In Φ the rational argument is read at the primes of 𝓜*. The λ twist differs from WIDE §7 by a further character of modulus `≤4D`, which on these primes k may alternatively be absorbed by splitting into unit classes (already fixed modulo `4suB`). In particular ramification at p is unchanged. If (H) omits primes dividing `1+64p g₀ s²` or its u counterpart from the test, evaluate Φ with those digits declaring **no hits**: in the target averages this changes the test on mass `O(L^{1−C})`, by CRT since there are `O(L)` such primes. The truncations below make this harmless.
+Here α is 1-bounded on `(M,2M]`, γ arbitrary 1-bounded, ξ a product of 1-bounded prime weights; β is supported on primes in an interval in `(N′,2N′]` and one class modulo `4suB`, there equal to `λ_g(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`. Read the rational argument at the primes of 𝓜*. Indeed `x=p^{.05+o(1)}`, `ν=u−s` is nonzero of size `≤L`, `4suB,g≤L^{10}`; `L^{1−η}=L/exp(w^.98)`. At a retained prime the marks in `mk=4su b−u` are the at most three classes from `b=0` or `b²=−4p g₀`; these avoid 0 and `−ν` precisely by the indicated exclusions. This fits INTERSECT (1), including the λ twist. In the target averages replacing Φ by `Φ_{su}` changes the test on mass `O(L^{1−C})`, by CRT since there are `O(L)` excluded primes. The truncations below make this harmless.
 
 For weight definitions initially allow higher powers of 𝓜* primes. Write `I_s` for avoidance in `n_s` of all primes through z. On `(z,Z₀]` require just the stated lists (including exact exponent one on bands) and splitting at all hits for g. Let `M_{sg}` be this indicator times the number of unordered pairs of distinct Q-prime factors, bounded by an absolute constant. Put
 
@@ -151,3 +151,11 @@ At most `log(4/λ)/log(2−ξ)+O(1)≤w−d/8` initial successes are needed, `O(
 of COVER §2; all remaining choices contribute just a translation. Thus failure for any translation in the presence of the lists and Φ costs at most the preceding mass times `exp(−Ω(d log w))` in the model. The same upper bound plus `O(L^{−90})` transfers by §3: augment the hit positions for `r|n_s` in 𝓜* by their second-digit value, using one mutually exclusive position per value. This does not increase the number of actual hits, the tail estimate or number of nonempty patterns per hit prime; the count of potential positions and moduli increases only to `X^{o(1)}` even after taking t of them (`t=⌈w^{3/2}⌉`), by squaring the prime cutoff. Apply the Boolean test for failure of the shifts alone, not a root test on the unobserved cofactor. Summing over `z 2^d` pairs costs less than (1), since `z 2^d 2^{−w+o(d)}=2^{2d/3+o(d)}`. A union bound forgetting the split-list probability would not suffice.
 
 All-split gives roots by Hensel and CRT. Since `n_s λ≤8X 2^{−d/6}<X/4`, we may take `X/4<c<X/2`. Write `A=bs`, `G=g`, `U=(A/g)c`, `k=(p+4gU²)/n_s`. As `4A≡1 mod n_s` integrality follows from the root equation, `k≡3 (4)` and `0<k<p`. With `x=(p+k)/4=A V` one has `n_s V=p+(A/g)c²`, `(V,c)=1`. Hence `(U,x/g)=A/g`, giving credit A and debt c. In CHARGE §3 (2), `gU²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `c≤p^.05`; both left sides are `≤p^{.7+o(1)}`. This locks the unrestricted minimum and completes (1). ∎
+
+## 6. Matching the incoming weight
+
+For p in the six Mordell classes take the progression and prime set above in MESH §1, and squarefree `g₀≤L` with `log g₀=o(d)` (in particular 1). The bands and allowed extra removals have total reciprocal mass `O(w^.3)<w^.4`. Then at least
+
+    (X/B) L^{−(2 log 2−1)−o(1)}
+
+distinct b are actual MESH arrivals satisfying the conclusions of §1, so that one can use the two strict decreases `(1,H) → (H,b) → (bs,c)` with any successful pair. Indeed failure is the same event for **all** Φ. Apply (1) with Φ successively each F count profile of MESH (3). On the retained set use `W≤exp(w I+O(w^.9))` in MESH notation. For `I≤10`, (2) and the number of profiles give total normalized failure weight `≤2^{−2d/3+o(d)}+O(L^{−9})`. For `I>10` even the total unweighted size is `≤L^{−10+o(1)}` in the same normalization by MESH (2); Cauchy with its §3 second moment `≤L^{6+o(1)}` makes the weight cost `≤L^{−2+o(1)}`. The discarded MESH weight is `O(L^{−30})`. Now MESH (4) gives the result. No corresponding unweighted count at **c** follows without a backward multiplicity estimate.
