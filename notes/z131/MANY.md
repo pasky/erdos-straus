@@ -1,0 +1,153 @@
+# MANY — split labels across a planted family of corrections
+
+## §0
+
+Result: On a progression with a bank of d primes, the all-split test and a strict whole-debt exit at fixed p succeed, outside relative mass `2^{−2d/3+o(d)}` even on a prescribed incoming prime-factor cell (plus absolute error `O(L^{−20})`).
+
+Label: CONDITIONAL on (H) below, the INTERSECT weighted determinant input. Relative also to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed), Mertens, CRT, Hensel, reciprocity, the dimension-one lower fundamental lemma, bounded differences, the prime-character and Perron estimates in [CORREL](CORREL.md) §§2–3, the elementary Cauchy–Davenport argument in [COVER](COVER.md) §1 and [CHARGE](../z129/CHARGE.md) §3. Extends WIDE §§7–8 (`643c46606`, in particular the Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815) application) but does **not** infer (H) from WIDE. Ineffective.
+
+Scope: A partial transfer, not a third drop, a bound on output multiplicity, a payment or ES. No independence of the selected output from the input cell or from the incoming root selection.
+
+Review: none.
+
+Triage: NULL (partial transfer input).
+
+STATUS delta: none.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|The signed prime twist needs ramification at p. At a unit square the product sign is impossible by `(g/n_s)=1` and `n_s≡3 mod 4`.|
+|F2 numerator eight|The label `4bs−1` and square coefficient 4 in the root congruence are used; no even-factor conclusion at 131,241.|
+|F3 composites|Primality in the twists and gcd; no conclusion at 4545.|
+|F4 restricted|Not an integral solution, let alone ★, López or II₁ at 409,2521,3361.|
+
+All sampling holds p fixed, including near squares. The large counts are of unpaid minima. The final divisor problem stays tied to the level.
+
+## 1. Parameters and result
+
+For a sufficiently large prime `p≡1 (4)` use natural logs and put
+
+    L=log p,   w=log L,   X=p^.05,   d=⌊.002 w/log w⌋,   z=2^{w−d/3},
+    Z₀=X^{1/w²},    Q=(X^.18,X^.19] on primes,    n_s=4bs−1.
+
+Let D be the product of **any** d distinct primes in `(w³,2w³]`; `D≤L^.007`. Use any progression `b≡v mod B` with `D|v, D|B, B≤L^.01`, and let `ℙ,𝔼` use uniform b on this progression in `(X,2X)`. Take `s∈𝒮=(z/2,z]∩ℕ`, `g|D`, `λ_g(r)=(−pg/r)` on odd primes r.
+
+Take `K=⌈w^.3⌉` prime bands `P_i=(exp(w_i),exp(2w_i)]`, `w₁=exp(w^.7)`, `w_{i+1}=16w_i`. Set
+
+    η=w^{−.02},   N=⌈w^.1⌉,   h=(1−η)/N,   j=⌊h w⌋,
+    𝓜*=[L^C, exp(L^{1−η})] on primes, outside the K bands.
+
+Here C is a sufficiently large fixed constant as in (H), `C≥1000` (intended `10⁹`); one can further delete any primes of total reciprocal mass ≤ a fixed constant. Partition by `(log log r)/w` in `((i−1)h,ih]`, `1≤i≤N`. For a **fixed** integer `1≤g₀≤L` let Φ be any Boolean test of the two sets of primes in 𝓜* dividing `F=b²+4pg₀` and b respectively. Let π be its probability with independent uniform b-digits at the primes (use the **same** digit for both tests at each prime). Take `g₀=1` if (H) is supplied just for this case; tests on F alone need only that version of (H).
+
+**Theorem.** Under (H), with exceptions of mass
+
+    ℙ(Φ and failure) ≤ π 2^{−2d/3+o(d)} + O(L^{−20}),                 (1)
+
+there are `≥2^{2d/3−o(d)}` **distinct s** with some `g|D` such that:
+
+* Every prime factor r of `n_s` has `λ_g(r)=1`. In particular `(n_s/p)=−1`.
+* The primes of `n_s` through `Z₀` are exactly j distinct primes in each 𝓜* block and one in each band, all to exponent one. There are also two or more distinct prime divisors in Q. In particular there are `Nj=w−o(d)` exact 𝓜* primes.
+* The roots of `c²≡−4pg mod n_s` meet every open arc of normalized length `2^{−w+d/6}`. In particular one may take `X/4<c<X/2` and a Type II lift at the complementary label `n_s`, with **credit bs, unrestricted minimum debt c**.
+
+The errors are uniform in the indicated choices, not a simultaneous assertion for adaptively chosen tests. If the cells are the count profiles of F with counts `t_i h w` and total ≤`100w`, then
+
+    π ≤ exp(−w∑ h(1−t_i+t_i log t_i)+o(d)).                         (2)
+
+Indeed the hit masses are `hw+O(log w+K)` per block by Mertens and GRH as in §3 below. Take the no-hit product and use ordered hits with weights at most `(1+(−p g₀/r))/(r−2)` divided by the factorials. The total log loss in replacing the block masses by `hw` is `O((N+100/h)(log w+K))=o(d)`, even for this uneven profile. We use `0 log 0=0`. There are `exp(O(N log w))` profiles. For charging an arbitrary large weight it is necessary to control the absolute remainder in (1) too.
+
+## 2. Analytic input and signed off-diagonal
+
+Use WIDE's notation for `𝒜` (products of one prime per band). The input needed from INTERSECT is the following restricted form; **it is a hypothesis here**.
+
+**(H).** For distinct `s,u∈𝒮`, `x=MN′≍Xsu`, `M,N′≥x^{1/(2w²)}`, assume
+
+    ∑_{a∈𝒜,h′≥1} ξ(a) γ(h′) ∑_{mk+u−s=a h′} α_m β_k Φ((mk+u)/(4su))
+        ≪ x L^{−200}.
+
+Here α is 1-bounded on `(M,2M]`, γ arbitrary 1-bounded, ξ a product of 1-bounded prime weights; β is supported on primes in an interval in `(N′,2N′]` and one class modulo `4suB`, there equal to `λ_g(k) k^{−σ+iτ}`, `0≤σ≤1, |τ|≤x⁵`. In Φ the rational argument is read at the primes of 𝓜*. The λ twist differs from WIDE §7 by a further character of modulus `≤4D`, which on these primes k may alternatively be absorbed by splitting into unit classes (already fixed modulo `4suB`). In particular ramification at p is unchanged. If (H) omits primes dividing `1+64p g₀ s²` or its u counterpart from the test, evaluate Φ with those digits declaring **no hits**: in the target averages this changes the test on mass `O(L^{1−C})`, by CRT since there are `O(L)` such primes. The truncations below make this harmless.
+
+For weight definitions initially allow higher powers of 𝓜* primes. Write `I_s` for avoidance in `n_s` of all primes through z. On `(z,Z₀]` require just the stated lists (including exact exponent one on bands) and splitting at all hits for g. Let `M_{sg}` be this indicator times the number of unordered pairs of distinct Q-prime factors, bounded by an absolute constant. Put
+
+    W_{sg}=I_s M_{sg},    R_{sg}=∏_{r|n_s, r>Z₀ prime}(1+λ_g(r)),
+    E_{sg}=W_{sg}(R_{sg}−1),    T_{sg}=W_{sg} R_{sg}.
+
+Then for distinct s,u and **any** `g,g′|D`,
+
+    |𝔼 1_Φ E_{sg} E_{ug′}| ≪ L^{−40}.                              (3)
+
+Here and below the key cofactor bound, writing `a_s=ω_{>Z₀}(n_s)`, is
+
+    2^{q a_s} ≤ 2^{20q} ∑_{e|n_s, e≤X^.06, e squarefree, P⁻(e)>Z₀} 2^{20qω(e)}.      (4)
+
+Take the smallest `⌊a_s/20⌋` primes, of product at most `n_s^{1/20}`. Include `e=1`. For fixed q the expectation is `w^{O_q(1)}`: divisibility by e costs at most `2/e`, and `∑_{Z₀<r≤X^.06}1/r=O(log w)` on primes. For `1≤q≤.04 log w` the same bound in log is `O(q+2^{20q}log w)=o(d)`.
+
+For (3) expand the first `R−1`, as in WIDE §8.2, into
+
+    ∑_{k|n_s prime, k>Z₀} λ_g(k) C_g(n_s/k),
+    C_g(t)=∑_{e|t squarefree, P⁻(e)>Z₀} λ_g(e)/(1+ω(e)),
+
+with multiplicative extension. This gives each nonempty subset unit total share off the squares above `Z₀`. For either formula, including absolute values inside the sum, the bound is `≤2^{1+a_s}` even on squares: for the latter use `a_s∑_j binom(a_s,j)/(1+j)≤2^{1+a_s}`. Large squares occur on mass `O(Bz/Z₀)` by counting all integers up to `8Xz`; they are negligible by (4) and Cauchy. Truncate `C_g` and the second `R−1` at absolute value `L⁵` (zero above it); either truncation requires `max(2^{a_s},2^{a_u})≥L⁵`. The cost is `O(L^{−45})` by (4) with e.g. q=12. The truncation on the second side depends only on the cofactor after removing the bands.
+
+Set `mk=u n_s`, `mk+u−s=s n_u=a h′`, splitting k by its class modulo `4suB` and inside/outside Q. The class `mk≡u(4sv−1) mod 4suB` now fixes a class of m and forces `u|m`. On m put the truncated `C_g(m/u)`, `I_s` and the first small tests, including the first bands. The Q-pair count is that of `m/u` plus, if `k∈Q`, its Q-prime count, off the large squares. This formula extends to squares with bounded count and the same negligible error. In particular `m/u` has a Q-prime when used. On a put the band splitting indicator for `g′`. Require `s|h′`, no band prime dividing `h′/s`; all other tests on the u side, including Q-count and truncated `R−1`, apply to `h′/s`. Thus the band factorization there is unique and no small prime of either label has been lost, since k exceeds `Z₀`.
+
+This is exactly the separation in WIDE §§3,8.2 with the two g's allowed to differ. For dyadic m,k we have `x≍Xsu` and lengths `≥X^.18/2, Z₀/2` respectively. The interval condition on mk separates by CORREL §3's truncated Perron at half-integer endpoints and height `x⁴` (mass `O(log x)`, box error `O(x^{−2} L^{10})`); Φ stays on the product. The coefficients cost `O(L^{10})` after restricting to the stated size ranges. Classes, dyads, Perron and conversion from x to progression length together cost `O(L^{12})`. Thus (H) suffices for (3).
+
+## 3. Unsigned moments under the incoming test
+
+Let `m_g` denote the expectation of `M_{sg}` in the independent model for the divisibility of one integer (digits uniform, including the band-square law). For `g≠g′` let `m_{gg′}` denote the analogous mean with both splitting requirements, counting Q-pairs only once. Uniformly
+
+    log m_g     = −w log 2 − (1−log 2)w^.98 + O(w^.3+w^.1 log w),
+    log m_{gg′} = −2w log 2 − (1−2log 2)w^.98 + O(w^.3+w^.1 log w).     (5)
+
+Indeed the no-hit product over `(z,Z₀]` gives log `−w+O(log w)`. In each 𝓜* block take j distinct choices with weight `1/(r−1)` on allowed primes. The masses are `hw/2` or `hw/4` with errors summing in absolute value to `O(K+log w+N)`: remove the bands and lower cutoff and use Mertens and GRH partial summation on the remaining intervals before any extra deletions. The log-weighted prime error `O(√y log²(p²y))` suffices since `y≥L^C`. The two individual characters are nonprincipal at p and their product is nonprincipal because `gg′` is nonsquare. Repetitions in the ordered sums before dividing by `j!` have negligible relative cost by the tiny maximal atom and `j≍hw`. Stirling now gives per block `hw(1−log 2)` or `hw(1−2log 2)` up to these mass errors and `O(log w)` rounding. Bands after the no-hit product each give a factor bounded above and below by positive constants (`∑1/r` over the allowed primes, with exponent one). The Q-pair mean tends to `log(.19/.18)²/2`. This proves (5).
+
+The following transfer details explain the precision of the variance. In any one- or two-label unsigned moment of `1_Φ`, `I_s`, small-prime indicators and up to two Q-pair counts, replace the actual progression by independent prime digits of b, at absolute error `O(L^{−100})` for the whole expectation. At divisors of B use the fixed digit where tested (these primes lie below z). Ignore band squares for transfer, costing `O(∑_{r∈bands}r^{−2}+X^{−1+o(1)})` on each side. Indeed on the interval Q-counts are bounded; in the model their expanded moments are bounded independently of the bands. For the other tests use subset inversion on successful positions (test, prime), as in WIDE §8.3. There are at most four positions per prime: the F and b tests and the two labels. Truncate below `t=⌈w^{3/2}⌉`. If H′ is the number of hits and V the number of hit primes, the error is bounded by
+
+    (1+3^t) binom(H′,t) ≤ (1+3^t) ∑_{i=⌈t/4⌉}^t 15^i binom(V,i).
+
+This follows from the inversion coefficient bound `2^j` at size j and grouping t selected positions by prime. At primes dividing B actual label hits mod r are deterministic, so substitute them before inversion. Elsewhere `𝔼 binom(V,i)≤(6w)^i/i!` in the model, by the root counts and Mertens. Thus the tail saves all log powers. Transfer the polynomials and the majorant by CRT, at most `X^{.76+o(1)}` terms including four Q-primes, with `X^{o(1)}` coefficients and per-class error `O(B/X)`; union conditions use at most five classes per prime. This proves transfer, including for arbitrary Boolean Φ. The Q factors have bounded model moments by expansion and bounded reciprocal mass.
+
+In the model replace Φ by an independent copy at absolute cost `O(L^{1−C})`. Except at primes dividing `1+64p g₀ s²` or its u counterpart, the incoming classes and label hit classes are disjoint, giving variation `O(1/r²)` per prime in 𝓜*; the exceptional `O(L)` primes cost `O(1/r)` each. Q is independent. For distinct s,u, the classes on `(z,Z₀]` are disjoint since `r>z`. On the portion below `L^C` only no-hit events are allowed, for large p; the joint no-hit ratio relative to independent copies is `1+O(1/z)` by the product of `1+O(1/r²)`. Above `L^C` absolute variation `O(L^{1−C})` suffices. Q-pair moments for the two labels differ from their independent versions by `O(∑_{r∈Q}r^{−2})` by expansion, since shared primes are impossible. The I factors are independent of these tests and of Φ. Consequently, writing `m=∑_{g|D}m_g`,
+
+    𝔼 1_Φ [∑_{s,g} I_s(M_{sg}−m_g)]²
+          ≪ π (z m + z² m²/z) + O(L^{−80}).                        (6)
+
+Indeed on the diagonal s=u the same-g term costs `O(m_g)` by boundedness, the different-g term `O(m_{gg′}+m_g m_{g′})`; their sum is `O(m)` by (5) since `d=o(w)`. Off the diagonal the relative no-hit calculation supplies the second term. The replacement errors remain negligible after the `≤z²4^d` pairs.
+
+For the signed diagonal use the stronger one-label estimate, for `q≤.04 log w`,
+
+    𝔼 1_Φ W_{sg} 2^{q a_s} ≤ π m_g exp(o(d)) + O(L^{−80}),          (7)
+
+and analogously for two g's at the same s with `W_{sg}W_{sg′},m_{gg′}`. For fixed q the factor is `w^{O_q(1)}`. Drop the bounded Q-counts and I, losing at most constant factors in the **upper bound relative to the indicated means**. Apply (4); each e is disjoint from remaining tests and divisibility gives one class mod e. In that class the CRT transfer just proved, now without Q, holds with error `O(L^{−100})` relative to the class size (the length is `≥X^{.93−o(1)}`). Sum with weights `2^{20qω(e)}` and probability `≤2/e`. The log cost in (4) is `o(d)`, proving (7). Thus by (3), (5) and (7) at q=2,
+
+    𝔼 1_Φ (∑_{s,g} E_{sg})² ≪ π z m w^{O(1)} + O(L^{−35}).         (8)
+
+In particular the diagonal does not cost the full cardinality `2^d` again.
+
+## 4. Distinct multipliers
+
+One has `∑_s I_s ≫ z/log z` outside mass `O(L^{−100})` even without Φ. Here is WIDE §8.3's sieve argument on the dyad. For each b exclude the one class of s at odd primes through `z^δ` not dividing b, δ sufficiently small and fixed. With interval remainders `O(1)` per modulus the dimension-one lower fundamental lemma at level `z^{1/2}` gives `≫z/log z` survivors by Mertens. Equivalently, for the concentration argument fix just the digits of b through `z^δ`. In the independent model at the remaining primes through z (all exceed B), each survivor persists with probability `≫_δ 1`. Changing a digit at r changes the count by `≤2(z/r+1)`; the sum of squares is `O(z^{2−δ})`. Bounded differences gives failure probability `≪exp(−c z^δ/(log z)²)`, transferable over the full period `≤exp(O(z))=X^{o(1)}` in the progression.
+
+By (5), `z m=2^{2d/3+o(d)}`: specifically the log correction includes `−(1−log 2)w^.98`, which is `o(d)`, not discarded merely as `o(w)`. Chebyshev in (6),(8) gives
+
+    ∑_{s,g} T_{sg} ≫ z m/log z
+
+except at the cost (1). Discard b with a successful s at two different g's: (5) and the model transfer bound the Φ-mass by `≪π z 4^d 2^{−2w+o(d)}+O(L^{−80})`. Also discard a 𝓜* square in any label at cost `O(z L^{1−C}+X^{−1+o(1)})`. Finally take `q=⌊.04 log w⌋` in (7). If some `W_{sg}>0` has `a_s>3d/q`, the Φ-mass is `≤2^{−3d}(π z m exp(o(d))+O(L^{−75}))`. Else each nonzero T is `≤O(2^{3d/q})=2^{o(d)}`. This proves the claimed distinct count before the spacing test. The negative bit follows by reciprocity as `g|b` gives `(g/n_s)=1` and `1=(−pg/n_s)=−(n_s/p)`.
+
+## 5. Spacing with vanishing slack
+
+We need a variant of COVER §1 for `m′=Nj=w−o(d)` independent shifts on nonzero prime grids of orders `r_i≥L^C`. Put `λ=2^{−w+d/6}`. Except with probability `exp(−Ω(d log w))` the subset sums meet every open arc of length λ.
+
+Start with the closed arc `[0,λ/4]`, repeatedly taking the union E with its translate by the next shift. Its component count is `≤2^{m′}`. Use `δ=w^{−.1}`, `ξ=d/(100w)`, `k=⌈w^.1⌉`. While its measure u is `<δ`, call growth by a factor `≥2−ξ` a success; the overlap calculation of COVER §1 gives conditional failure probability `≤(u+O(2^{m′}/r_i))/ξ`. For `δ≤u≤1−δ`, call growth by `ε=δ/(4k)` a success. The near-period bound there gives conditional failure probability `≤1/k+O((1+4^{m′})/r_i)` since `kε<δ(1−δ)`. This estimate uses at most quadratically many endpoint differences and has absolute grid constants.
+
+For `u>1−δ`, write `v=1−u`. Until `v<λ/4`, the mean new uncovered measure is at most `v(v+O(2^{m′}/r_i))` by integrating the grid bound over the old uncovered set. Call a reduction to `≤v^{3/2}` a success. Its failure probability is `≤2√δ` by Markov. This step avoids a union bound over `2^{w+O(1)}` target points. Once `v<λ/4` declare all steps successful: an empty open arc of length λ for the subset sums would leave uncovered length at least `3λ/4`.
+
+At most `log(4/λ)/log(2−ξ)+O(1)≤w−d/8` initial successes are needed, `O(k/δ)=o(d)` middle successes and `O(log w)=o(d)` final successes. Thus failure requires at least `l=⌊d/20⌋` failed steps. Each conditional failure has probability `≤w^{−.04}` eventually, so the cost is at most `binom(m′,l)w^{−.04l}=exp(−Ω(d log w))` since `log(m′/l)=O(log log w)`. This proves the spacing lemma.
+
+**Transfer without losing the rare split mass.** For fixed s,g require just the exact split 𝓜* lists, without Q, I, bands or other small tests. In the independent digit model these lists cost `2^{−w+o(d)}` by the same calculation as (5) with no-hit factor only in 𝓜*. Together with Φ the cost is at most `π 2^{−w+o(d)}+O(L^{1−C})` by the independent-copy comparison. For each listed r, conditional on the digits mod r, the second digit makes `n_s/r mod r` uniform. Requiring exact exponent one leaves independent uniform nonzero digits. With a fixed local root `z_r` of `−4pg`, the changes of orientation are precisely the shifts
+
+    [2z_r (n_s/r)^{−1}]_r / r
+
+of COVER §2; all remaining choices contribute just a translation. Thus failure for any translation in the presence of the lists and Φ costs at most the preceding mass times `exp(−Ω(d log w))` in the model. The same upper bound plus `O(L^{−90})` transfers by §3: augment the hit positions for `r|n_s` in 𝓜* by their second-digit value, using one mutually exclusive position per value. This does not increase the number of actual hits, the tail estimate or number of nonempty patterns per hit prime; the count of potential positions and moduli increases only to `X^{o(1)}` even after taking t of them (`t=⌈w^{3/2}⌉`), by squaring the prime cutoff. Apply the Boolean test for failure of the shifts alone, not a root test on the unobserved cofactor. Summing over `z 2^d` pairs costs less than (1), since `z 2^d 2^{−w+o(d)}=2^{2d/3+o(d)}`. A union bound forgetting the split-list probability would not suffice.
+
+All-split gives roots by Hensel and CRT. Since `n_s λ≤8X 2^{−d/6}<X/4`, we may take `X/4<c<X/2`. Write `A=bs`, `G=g`, `U=(A/g)c`, `k=(p+4gU²)/n_s`. As `4A≡1 mod n_s` integrality follows from the root equation, `k≡3 (4)` and `0<k<p`. With `x=(p+k)/4=A V` one has `n_s V=p+(A/g)c²`, `(V,c)=1`. Hence `(U,x/g)=A/g`, giving credit A and debt c. In CHARGE §3 (2), `gU²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `c≤p^.05`; both left sides are `≤p^{.7+o(1)}`. This locks the unrestricted minimum and completes (1). ∎
