@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: At the **global** odd minimum, a genuine crossing gives inequivalent minimizers. All predecessor exchanges through the first half-turn, iterated on the resulting words, form either a divisor clique or an alternating path of at most `2⌊√r⌋` edges at winding r. At three, a two-edge path forces one of two explicit shapes. There is a common, new two-type window on an alternating path, but even a maximal path at three can be closed against considerably more than these exchanges at a soluble hard prime.
+Result: At the **global** odd minimum, a same-sheet meeting whose two prefixes and two suffixes both differ as word pairs gives inequivalent minimizers. Predecessor exchanges through the first half-turn, iterated on the resulting words, form either a divisor clique or an alternating path of at most `2⌊√r⌋` edges at winding r. At three, a two-edge path forces one of two explicit shapes. Interacting exchanges supply divisors at a common offset; §7 gives an example closed under a specified larger refit menu at a soluble prime, not evidence for a high miss rate on minima.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive-word dictionary, character, connectivity), [SPLICE](../z120/SPLICE.md) §1 (coordinates and symmetries), [FLOW](../z120/FLOW.md) §1 (integer lifts), [LOAN](../z122/LOAN.md) §2 (suffix median), [CURL](../z123/CURL.md) §§1,3–4 (polar angle and early ties), [TILT](../z124/TILT.md) §1 (positive continuant rectangles), [SWITCH](../z121/SWITCH.md) §1 (private turns). Finite controls EVIDENCE, exact single Python engine, no independent check yet.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10 (positive-word dictionary, character, realization and connectivity), [SPLICE](../z120/SPLICE.md) §1 (coordinates and symmetries), [FLOW](../z120/FLOW.md) §1 (integer lifts), [LOAN](../z122/LOAN.md) §2 (suffix median), [CURL](../z123/CURL.md) §§1,3–4 (polar angle and early ties), [TILT](../z124/TILT.md) §1 (positive continuant rectangles), [SWITCH](../z121/SWITCH.md) §1 (private turns), [THREE](../z122/THREE.md) §8 and [ORBIT](../z123/ORBIT.md) §3 (midpoint), [DELETE](../z124/DELETE.md) §5 (other sign). Inherited caveat per CURL §0: interval monotonicity for LOAN §2's inverted rectangle was reviewed only for plausibility. Finite controls including the §5 realization and §7: EVIDENCE, exact Python script, independent coverage below.
 
 Scope: At a prescribed prime `p≡1 (4)`. §1 and the uniqueness deductions use the actual unrestricted shortest odd graph. The half-turn classification and price inequalities apply to **any** return, not just minima; the finite prime example is **not** a minimum. No avoidance claim for all deep ties, no proof that an early tie is active on any minimum, no ES or eventual ES claim.
 
-Review: none
+Review: cross-model [Opus A](../../data/z126/xreview/REVIEW_TIES_OPUS.md) (`8a69f2248`, §§1–4) and [Opus B](../../data/z126/xreview/REVIEW_TIES_OPUSB.md) (`f73ca2ad1`, §§5–8 and finite claims), both ACCEPT-WITH-FIXES on `092b7292a`, fixes incorporated here. A checked proofs by reading, all 24 orbit assignments algebraically, and samples of exchanges, brackets, path prices and mixed-end counts (using two lane helpers); not a separate proof check of early completeness, `t²=1` or the `E_i` distinctness formula. No lane machine check of §§1–4. B checked §§5–6 algebra, replayed §7, independently checked charts and 4545 absence, and tested recovery from literal-prefix decompositions (not scaled). Neither re-audited upstream results. New explicit 3529 completion and other post-review edits not covered.
 
-Triage: METHOD-CX / structural descent lemma
+Triage: NULL (structural); METHOD-CX (§7)
 
 STATUS delta: none
 
@@ -30,23 +30,23 @@ Use normalized positive tapes
     A=[1,0;2,1],   B=[1,−2;0,1],   H=[0,1;p,0],   D=diag(p,1),
     HF=GH,     M(f,g)=(JgJ)⁻¹ D f,   J=[0,1;1,0].                    (1)
 
-M is the original relative chart of two prefixes. A nonempty return to O has both words starting and ending A, with `n,m≥1` B-runs respectively. Its winding is `r=(n+m)/2`; (1) with these words is sufficient including actual path realization. Odd winding gives a negative character on either diagonal of F modulo p. Count word pairs, **not** retimings. Use τ for tape exchange and ρ for reversal of each word, so `*=τρ`. The four symmetries here are just `1,τ,ρ,*`; rational rescaling need not be a symmetry in this sense.
+M is the original relative chart of two prefixes. A nonempty return to O has both words starting and ending A, with `n,m≥1` B-runs respectively. Its winding is `r=(n+m)/2`; (1) with these words is sufficient including actual path realization. Odd winding gives a negative character on either diagonal of F modulo p. Count word pairs, **not** retimings. Use τ for tape exchange and `ρ(F,G)=(rev F,rev G)` for reversal of each word, so `*=τρ`. On matrices `rev X=JXᵀJ`. Calligraphic distinctions are suppressed: H in (1) is a matrix, whereas an H move below refers to (3). The four symmetries here are just `1,τ,ρ,*`; rational rescaling need not be a symmetry in this sense.
 
 First take r to be **minimum odd**. At a meeting of two minimizers on the same character sheet, swap the suffixes. The two outputs still have winding r: both are odd, positive and the sum is `2r` (FLOW §1). Equivalently, all paths arriving there in the shortest odd diagram have identical full period, even if they did not use the same last letters. This also follows for formal simultaneous cuts with equal chart and even prefix-period difference by the group computation of SPLICE §1. Opposite-sheet meetings alone give no such conclusion.
 
 **Rectangle lemma.** If the two prefixes differ as word pairs and the two suffixes differ as word pairs, the four paths cannot lie in one symmetry orbit. Thus under uniqueness up to symmetry, all meetings in the full shortest diagram are either common prefixes or common suffixes of the two words, allowing independent retiming. This applies at arbitrary depth; there is no half-turn condition in this lemma.
 
-Indeed write the inputs `P=I V, Q=K W` and outputs `U=I W, T=K V`. Each output differs from both inputs, by cancellation. The f projection is injective. Its four possibilities in one orbit are
+Indeed write the inputs `P=I V, Q=K W` and outputs `U=I W, V₁=K V`. Each output differs from both inputs, by cancellation. The f projection is injective. Its four possibilities in one orbit are
 
     X=[a,b;pc,d],   Y=[d,c;pb,a],   R=[d,b;pc,a],   S=[a,c;pb,d],
 
 with the actual SL₂ lifts. Here `a≠d` since otherwise `a²≡1 mod p` gives positive character. All entries have the same strict sign within each matrix by the even continuants, so `a²≠d²`; also `b²=c²` only in the symmetric case `X=S`, when there are just two words in the orbit and no room for an output.
 
-We can exchange the roles of the input and output pairs by the same cut, so any coincidence within a pair may be taken to be `U=T`. If `U=T` then `P=L U, Q=L⁻¹ U` for `L=I K⁻¹`. Equal nonzero traces force `tr L=2` by Cayley–Hamilton. But the traces of quotients of distinct orbit members are among
+We can exchange the roles of the input and output pairs by the same cut, so any coincidence within a pair may be taken to be `U=V₁`. If `U=V₁` then `P=L U, Q=L⁻¹ U` for `L=I K⁻¹`. Equal nonzero traces force `tr L=2` by Cayley–Hamilton. But the traces of quotients of distinct orbit members are among
 
     2+(a−d)²,     2−p(b−c)²,     2+(a−d)²−p(b−c)²,
 
-none two. If all four are distinct, we need `P T⁻¹=U Q⁻¹`. No matching of two disjoint ordered pairs works. Up to taking the two inverses and interchanging sides compare `XY⁻¹` with `RS⁻¹` or its inverse: the first diagonal would give `a²=d²` or `b²=c²`. For `XR⁻¹` against `YS⁻¹` or its inverse compare first diagonal then upper right, forcing `a²=d²` or `(a−d)(b−c)=0`. For `XS⁻¹` against `YR⁻¹` or its inverse the same comparisons give `b²=c²` or `(a−d)(b−c)=0`. ∎
+none two. If all four are distinct, we need `P V₁⁻¹=U Q⁻¹`. No matching of two disjoint ordered pairs works. Up to taking the two inverses and interchanging sides compare `XY⁻¹` with `RS⁻¹` or its inverse: the first diagonal would give `a²=d²` or `b²=c²`. For `XR⁻¹` against `YS⁻¹` or its inverse compare first diagonal then upper right, forcing `a²=d²` or `(a−d)(b−c)=0`. For `XS⁻¹` against `YR⁻¹` or its inverse the same comparisons give `b²=c²` or `(a−d)(b−c)=0`. ∎
 
 One consequence concerning **all tight predecessors**: if a proper vertex in the shortest diagram has two distinct incoming word pairs and two distinct outgoing word pairs (whole words to and from that vertex), taking the four combinations forces two orbits. This is stronger than counting paths by last letters, but two independent predecessors alone are not this hypothesis. At a negative Fricke midpoint on a global minimum, the doubled prefix and doubled reversed suffix are odd and have mean r, so both cost r ([ORBIT](../z123/ORBIT.md) §3). Thus there a single predecessor tie suffices by star. In the unique-orbit case a visit to such a midpoint forces the orbit to be symmetric and the approach unique in words. This does **not** promote a minimum at an arbitrary negative midpoint to a global one.
 
@@ -61,7 +61,7 @@ Then `E,z>0` by the rectangle at `(1,1),(2,1)`. Also
     p > (2u−1/(2v−1))(2S−1/(2t−1)),
     2z < E+(q−2u)/(2t−1).                                           (2)
 
-For the first inequality use the decreasing negative continued fractions of the two doubled lists through the penultimate runs, whose product is strictly above p by positivity of the last label. Each is greater than the corresponding displayed bound, and the bounds are positive. Expanding gives the second inequality.
+Write `ρ_f,ρ_g` for the negative continued fractions on the **full** doubled f list and the doubled g list **through the penultimate** run. Then `ρ_f ρ_g=p`: extending the terminal label one a further step on f gives zero (the preceding label equals the last doubled f power); use TILT §1's difference-of-products label formula. Each fraction is greater than the corresponding positive displayed bound, since every nonempty tail has value greater than one. This proves the first inequality; expanding gives the second.
 
 Here are two operations at the initial end. Always include their tape exchanges, and separately use reversal for the terminal end.
 
@@ -134,7 +134,7 @@ There is additional rigidity in (9). Write R up to sign as `[a,b;−c,−d]`, al
 
 In particular the common tail must bracket √p by adjacent rationals, not just satisfy a Pell congruence. Indeed multiply the two prefixes at (4) in the normalized chart `J M`.
 
-This pins all but the first run of R **without a search**. Its `2r` doubled powers in reverse order have negative continued fraction `a/b`; omitting the last digit gives `c/d` by the continuant recurrence. Any irrational strictly between these endpoints has that same prefix of `2r−1` digits by successive ceilings: vary the last argument continuously from the last digit to infinity, keeping the previous digits. Thus the first `2r−1` negative continued-fraction digits of √p must be even. In particular E is forced by the corresponding convergent `c/d`. Moreover the residue of u mod E is forced too: changing the leading B power of R by t adds `2t(c,d)` to `(a,b)`, shifting `u=(ac−pbd)/2` by `tE`. Hence **all** such exceptions at one odd winding (orient as in (9)) use the same divisor class in (3). This does not assert existence of (9) from the continued fraction.
+This pins all but the first run of R **without a search**. Its `2r` doubled powers in reverse order have negative continued fraction `a/b`; omitting the last digit gives `c/d` by the continuant recurrence. Any irrational strictly between these endpoints has that same prefix of `2r−1` digits by successive ceilings: vary the last argument continuously from the last digit to infinity, keeping the previous digits. Thus the first `2r−1` negative continued-fraction digits of √p must be even. In particular E is forced by the corresponding convergent `c/d`. Moreover the residue of u mod E is forced too: changing the leading B power of R by t adds `2t(c,d)` to `(a,b)`, shifting `u=(ac−pbd)/2` by `tE`. Hence **all** such exceptions at one odd winding (orient as in (9)) use the same divisor class in (3). This does not assert existence of (9) from the continued fraction. The shape itself is nonvacuous: at `p=2621`, `(14,7,1,1,1,1,26);(47,4,1,1,1,1,26)` has `E=11` and winds three (Opus A); no minimum assertion.
 
 Also put `g=gcd(f A powers, g-tape B powers)` on the **whole** pair, and `h₀` the opposite gcd. All scales `t=T/g`, `T|g h₀`, multiplying the first set by t and dividing the other by t, give integral pairs of the same winding by diagonal conjugation. Under uniqueness `g h₀` must be 1 or prime. For `t≠1` the scaled pair cannot be pure reversal (gcd unchanged under reversal), or τ (diagonals unchanged on scaling, swapped on τ and unequal). Only star is possible, necessarily at `t=h₀/g`. This gives the divisor bound and forces scaled reversal symmetry when the product is prime. For `r>1` this latter case cannot have (9): internal A powers in the common tail would agree with their reversed list multiplied by t, hence `t²=1`. Thus a unique orbit either has both contents one or is very rigid under exchange; even the primitive case allows no T, and has **singleton divisor classes at both ends** except possibly the single bracket (9). We have not excluded primitive tie-free pairs.
 
@@ -175,7 +175,7 @@ This works at the two ends too by using the inward junction. By the quadratic la
 
 ### Both ends simultaneously
 
-In fact if a word has initial and terminal components of sizes A and B, iterating **both kinds of end exchange**, in arbitrary order at either end, gives exactly **AB distinct ordered word pairs**. This counts before quotienting by the four symmetries. It does not bound the number of unrelated components at the same winding.
+In fact if a word has initial and terminal components of sizes `N_L` and `N_R`, iterating **both kinds of end exchange**, in arbitrary order at either end, gives exactly **`N_L N_R` distinct ordered word pairs**. This counts before quotienting by the four symmetries. It does not bound the number of unrelated components at the same winding.
 
 First, different vertices of an initial component have different ordered initial powers. This is immediate for a clique and a single edge. Along an alternating path of at least two edges the smaller initial exponent switches tapes at every edge. Also, on **both** readings of every T edge, `ℓ=1` in (6). Indeed orient it from an H,T junction with parameters (8), and let `b=uv=L+u`. If the reverse reading had `ℓ′≥2`, §2's bound on h would give
 
@@ -188,11 +188,11 @@ impossible since `q=4b−1`. Thus at each vertex i its initial offset `E_i` is `
 
 where e is the direction (`±1`) of H at that vertex. If only T is present take e opposite to T and extend the same quadratic sequence by one term: `w_{i+e}=2w_i+δ−w_{i−e}` gives exactly the T formula. Vertices with equal ordered starts would have equal parity, hence the same e, and the same `E_i,w_i`. But `w_{i+e}−w_i` is strictly monotone in i by positive second difference. This proves distinctness.
 
-Second, every initial step preserves the terminal powers and every terminal step preserves the initial powers. The steps at one end preserve applicability of the steps at the other and commute. For H, the *test* uses only the first powers; any overlap of updates of the same B-run is additive. For T the test additionally uses the sending tape's first B-run. It cannot be the only B-run by §2. An opposite-end H therefore cannot change this test. Opposite-end T steps with the same sending tape and only two B-runs there would leave the other's test unchanged after the first step, contradicting §2 at one B-run. With three or more, the two updates are disjoint. With opposite sending tapes the receiving update uses only the outer A and prepends a B and an A on that end; it cannot interfere with the sending update from the other end. This verifies commutation directly in (3),(6), including when one end step is applied *backwards*, since the inverses are of the very same types. Hence any sequence orders with initial steps first, and all choices are possible independently. Distinct initial and terminal powers as just proved distinguish their product. ∎
+Second, every initial step preserves the terminal powers and every terminal step preserves the initial powers. The steps at one end preserve applicability of the steps at the other and commute. For H, the *test* uses only the first powers; any overlap of updates of the same B-run is additive. For T the test additionally uses the sending tape's first B-run. It cannot be the only B-run by §2. An opposite-end H therefore cannot change this test. With the same sending tape and only two B-runs there, the first T step would leave the opposite T test unchanged (it reads only that end's initial A and B). The intermediate pair is a return, so §2's positivity argument would apply to this second test and require at least two B-runs still present, a contradiction. With three or more, the two updates are disjoint. With opposite sending tapes the receiving update uses only the outer A and prepends a B and an A on that end; it cannot interfere with the sending update from the other end. This verifies commutation directly in (3),(6), including when one end step is applied *backwards*, since the inverses are of the very same types. Hence any sequence orders with initial steps first, and all choices are possible independently. Distinct initial and terminal powers as just proved distinguish their product. ∎
 
 ## 5. Both signs and a common window outside the path
 
-Do not just try the two levels in (11). At every edge of an alternating path of length at least two,
+Do not just try the two levels in (11). On an individual edge take `Z=4B+k₀` in (11), so `M=(p+Z)/4=ww′+B(k₀+1)`. On an alternating path of length at least two, this is the **same M** on every edge:
 
     Z=q+h+1≡3 mod 4,    M=(p+Z)/4=w_i w_{i+1}+B_i(k₀ᵢ+1),           (15)
 
@@ -202,13 +202,17 @@ If ES fails, on this entire supply, simultaneously with the usual misses on the 
 
     Div(M) ∩ (−Div(M) ∪ −p Div(M)) = ∅  modulo Z.                    (16)
 
-Indeed if `a,b|M` and `a+t b≡0 mod Z` with `t=1,p`, let `c=(a+t b)/Z`. At `t=1` use `M,p(M/a)c,p(M/b)c`; at `t=p` use `M,p(M/a)c,(M/b)c`. Substitution proves the assertion, including the different types since p divides neither M nor Z. This is the ordinary window criterion, **not** a new lower bound for success at an arbitrary Z. The increment is that the interlocking exchanges supply a new window and divisors **before** asking for the other sign, even when the windows of the individual ties both miss.
+Indeed if `a,b|M` and `a+t b≡0 mod Z` with `t=1,p`, let `c=(a+t b)/Z`. At `t=1` use `M,p(M/a)c,p(M/b)c`; at `t=p` use `M,p(M/a)c,(M/b)c`. Substitution proves the assertion, including the different types since p divides neither M nor Z. This is the ordinary window criterion, **not** a new lower bound for success at an arbitrary Z. The increment is that interlocking exchanges supply the offset together with guaranteed divisors **before** asking for the other sign, even when the individual tie windows miss. There is no guarantee these divisors pay.
 
 **Actual Type I change.** At `p=3529≡169 mod 840` take `L=12,u=4,s=12,i=3,j=1,E=71,x=4`. The H,T charts have diagonal magnitudes `(71,47),(55,63)`. In particular `Z=119`, `M=912`. At the common endpoint
 
     [−71,118;8,−63]
 
-there are the three prefixes `(4,4);(225)`, `(75,1);(12,1)`, `(224);(4,4,1)`. It is an open overlap: `0` maps below `−1` and `1` to `−47/55`, strictly between `−1` and 0, so that side crosses the open g tile. Thus by EISEN §§8,10 these are genuine arms with a common directed completion, odd if necessary by appending an odd return. The other two arms differ by exactly H and T from `(4,4);(225)` with the indicated suffixes at their respective charts. Indeed from the H chart the path to the common endpoint already uses f B, and from the T chart it uses g A. Hence the respective B,B and A,A continuation choices in §2 are forced. Both types miss at **all four** offsets `47,71,63,55`. At the new offset the two budgets are 12 and 16, both dividing M, and `16+12p≡0 mod 119`. This gives Type I whereas Type II still misses at 119. A controlled example, not global minimality.
+there are the three prefixes `(4,4);(225)`, `(75,1);(12,1)`, `(224);(4,4,1)`. It is an open overlap: `0` maps below `−1` and `1` to `−47/55`, strictly between `−1` and 0, so that side crosses the open g tile. An explicit common completion, found by directed search, is to append the following **run lengths**, starting A on f and B on g, merging consecutive like letters at the join:
+
+    f: fourteen 1's, 2,1,8,1,883;       g: thirteen 1's, 3,449,1.
+
+All three products in (1) close and wind nine. The other two arms differ by exactly H and T from `(4,4);(225)` with the indicated suffixes at their respective charts. Indeed from the H chart the path to the common endpoint already uses f B, and from the T chart it uses g A. Hence the respective B,B and A,A continuation choices in §2 are forced. Both types miss at **all four** offsets `47,71,63,55`. At the new offset the two budgets are 12 and 16, both dividing M, and `16+12p≡0 mod 119`. This gives Type I whereas Type II still misses at 119. This establishes non-vacuity, not productivity or global minimality: 11 of the 100 positive offsets `3 mod 4` below 400 pay, beginning at 7, with 119 only the seventh.
 
 ## 6. The first open cost: a two-edge path at three
 
@@ -222,7 +226,7 @@ The only possibilities are
 * `j=2,k=1`: **`p=(4L−1)(7L/2+3u−1)+2uL`**, with `n=m=3`. The initial common word in undoubled powers must have the form
 
       (u,i+1,1,1,1,1,w) ; (L/2+iE,1,1,1,1,(b+1)/2,21u−5),
-      b odd positive,    u | (5b+1)/2,    2L=(21b+3)u−(5b+1).        (17)
+      b odd ≥3,  L even,  u | (5b+1)/2,    2L=(21b+3)u−(5b+1).        (17)
 
 To prove this, put `N=2n−1`, `R=2m`, so `N+R=11`, `N∈{3,5,7,9}`. In (13) use
 
@@ -241,7 +245,9 @@ If only the f last digit varies, write it `b+1`, b positive odd. Then `(K_f,a_f,
 
     20b+4 = u(80b+16−(10−2b)i).
 
-Hence `b=1,3`. At 1, `u(12−i)=3` makes L odd. At 3, `u(64−i)=16`; `E≡3 mod 4` requires `L≡6u mod 8`, leaving `(i,u)=(60,4),(62,8),(63,16)`. The three p have factors `269,17,17`, respectively. In the other case `(K_f,a_f,K_g,a_g)=(5,1,5b+1,b)` gives `20b+4=u(84b+12−8i)`. This is (17); to recover the last g power evaluate the terminal label one g step earlier, replacing `5b+1,b` by `5,1` on the right of (13). The result `42u−10` is the doubled power. ∎
+Hence `b=1,3`. At 1, `u(12−i)=3` makes L odd. At 3, `u(64−i)=16`; `E≡3 mod 4` requires `L≡6u mod 8`, leaving `(i,u)=(60,4),(62,8),(63,16)`. The three p have factors `269,17,17`, respectively. In the other case `(K_f,a_f,K_g,a_g)=(5,1,5b+1,b)` gives `20b+4=u(84b+12−8i)`. This is (17); to recover the last g power evaluate the terminal label one g step earlier, replacing `5b+1,b` by `5,1` on the right of (13). The result `42u−10` is the doubled power. As above `b=1` gives odd L and is impossible. ∎
+
+Both shapes occur: §7 for the first, and for (17) take `p=944233, b=3, u=8, i=32`, with tapes `(8,33,1,1,1,1,1450);(29536,1,1,1,1,2,163)` (Opus B). Here `s=128, x=264`, and offset 887 already pays Type I.
 
 Thus at a hypothetical minimum three, continued shallow exchange cannot keep changing the shape. In the actual two-edge case the new common M is not just an unconstrained height. But even in the first family, forcing (16) to fail would be too strong a *local* assertion, as follows.
 
@@ -255,6 +261,8 @@ Use the following three positive word pairs at `p=9627601≡361 mod 840`, and in
 
 This is §6's first family with `u=16,i=48`. The first pair moves to the second by H (`E=3119,Q=3071`), to the third by T (`q=3135,h=3055`); the common offset is `Z=6191`. They all have winding three. Neither type hits at any of the five indicated offsets. The actual *global* minimum is one: `1,62` are opposite divisors at 7.
 
+**Selection and calibration.** The example was selected by searching short tails in (13), not by sampling primes. A small reproducible slice giving the selection: take `n=2,m=4`, first family, with remaining lists in §4 undoubled `1,1` and `1,1,1,1,1,2,b`. Then (13) is `u((50−i)b−8)=14b−2`. For `1≤b≤7` there are six positive `(i,u,b)` with `4|u`, two primes, and this one alone is a square class modulo 840. Recover the terminal powers from the two neighbors of the final 1. This is not a census of all tails tried. In Opus B's comparison box `4|u, 1≤u≤40, 1≤i<200`, **245 of 363** first-family prime parameter pairs miss the five offsets (without requiring realization). At 9627601, **80 of 5000** offsets `3 mod 4` from 3 to 19999 pay, but **0 of 2000** just above each of 500000 and 1800000. These are descriptive base rates, not an independence model. Most tested offsets are large; their misses are no evidence of an unusual obstruction, nor is the hit at 31 below unexpected. The prime already occurs in `data/z53/lit/invwin_2e6_1e7.tsv`.
+
 **Stronger closure test.** On this input do all of the following, with no geometric overlap restriction on the cuts:
 
 1. Take a pair of run prefixes at any cut `(i,j)` of the TILT rectangle (through the penultimate runs inclusive). On any prefix of depth `i+j≥2` allow **every** integral rational scale of §3 applied to that prefix, independently at the two ends. Keep depth one literal; arbitrary scaling there discards the given input completely.
@@ -263,7 +271,7 @@ This is §6's first family with `u=16,i=48`. The first pair moves to the second 
 
 All pair outputs stay among the same twelve, and all indicated windows miss. There are 1,529 distinct scaled prefix pairs (including the empty pair), 258 different labels d and 16 of them `3 mod 4`. The window tests do not force retention of a particular splitting. This is a closure under *specified* exchanges, not under arbitrary borrowing. In particular the single old power 18 with **free** partner 133720 gives offset 239, with `3|18`, `3343|133720` and `239|3+3343`. Even this example does not obstruct retaining just one end.
 
-**Breaking this trap using the extra CONTROL test.** A genuinely different menu is to use the absolute *differences* of adjacent labels as offsets. Modulo p the difference between adjacent f labels is the difference of the two f continuants times the unchanged g continuant. The former is a signed sum or difference of the bottom entries at the projected switch. Here every gap on the literal twelve rectangles is a unit. Among the 44 distinct gaps the only one `3 mod 4` paying by the two-type window test is **31**, and both types work: `31=2·16−1` is the very first gap. At `M=(p+31)/4=2406908`, use `2+85961` for II or `7+p` for I, each divisible by 31 with the displayed coefficients dividing M. This uses more than coprimality. It also shows why the failure of every label d in the specified test does not justify discarding its neighbors.
+**Breaking this trap using the extra [CONTROL](CONTROL.md) §2 test** (adjacent-unit suggestion from that lane, `f6bf5b9ce`; testing the gaps as offsets here is additional). A genuinely different menu is to use the absolute *differences* of adjacent labels as offsets. Modulo p the difference between adjacent f labels is the difference of the two f continuants times the unchanged g continuant. The former is a signed sum or difference of the bottom entries at the projected switch. Here every gap on the literal twelve rectangles is a unit. Among the 44 distinct gaps the only one `3 mod 4` paying by the two-type window test is **31**, and both types work: `31=2·16−1` is the very first gap. At `M=(p+31)/4=2406908`, use `2+85961` for II or `7+p` for I, each divisible by 31 with the displayed coefficients dividing M. This uses more than coprimality. It also shows why the failure of every label d in the specified test does not justify discarding its neighbors.
 
 **Replay and coverage.** Run
 
@@ -273,12 +281,12 @@ All pair outputs stay among the same twelve, and all indicated windows miss. The
 
 The script uses the TILT state `(d,x,y)` plus the run parities at each cut and direct arithmetic. For clarity, write `(D,X,Y)` for the other side. With no additional switches require `d=D` and `x+X,y+Y` divisible by `2d`, using the corresponding two powers by TILT (3). For one extra switch its tape is determined by parity; a first f digit must be `(D+x)/d`, and likewise on g. With two extra switches on a single tape the intermediate label must divide `(d+D)/2` by the continuant recurrence. With one each the two possible intermediate labels multiply to `p+dD` by the adjacent determinant identity. Enumerate the smaller through the square root in both orientations. For example for f then g, label b after f must satisfy `b≡−x mod 2d`, `b≡−Y mod 2D`; the g-first label satisfies the analogous `y,X` tests. These are necessary by the first update and the last reversed update. Check closure again after inserting the two digits, and verify every output by matrix multiplication. This is the algebra of TILT §§1,3 also used at even depths, retaining both parities. The script orders the two depths, which is enough by reversal. Only switch totals `4,8,12` are eligible. No untested height cutoff on the extra digits.
 
-**F3 replay.** For `n=4545` the MIN lane supplied the two inputs below; the same script checks both word equations, positivity and coprimality to n of **every** rectangle label, and absence of any formal one-turn output by the full tuple criterion (`k=4M−n|a+b`, `ab|M`, hence `k≤M+1`).
+**F3 replay.** For `n=4545` the [MIN](MIN.md) lane supplied the two inputs below (see §4 at `f4a824c28`); the same script checks both word equations, positivity and coprimality to n of **every** rectangle label, and absence of any formal one-turn output by the full tuple criterion (`k=4M−n|a+b`, `ab|M`, hence `k≤M+1`).
 
     (1,3,7,1,1,10,1241) ; its reverse
     (1,2,11,2,3,9,1147) ; (1301,1,4,10,1,27,1)
 
-Even primitive all-unit three cannot alone force a shorter odd formal return. Both composite inputs **fail** the extra adjacent-unit test immediately: the first g gaps `2481,2601` have gcds `3,9` with n. This is not a no-ES example or a test of the prime graph. The prime assumptions above concern realization, no-wrap, the factor exclusions leading to (17), and the distinction between the payment types, not an unproved assertion that a large prime has enough shallow ties.
+The formal criterion here is EISEN §6 (7), purely algebraic: write the two middle powers as `dm,dh` with `(m,h)=1`; the exterior powers in order are `hb,ha` and `ma,mb`, giving `n=4mhab−(a+b)/d`. Conversely every `M=mhab, k=4M−n>0, k|a+b` gives such a pair with `d=(a+b)/k` (take `h=1`). Merely requiring `a,b|M` separately can give false positives at a composite because common factors cannot always be cancelled from `k|a+b`. Even primitive all-unit three cannot alone force a shorter odd formal return. Both composite inputs **fail** the extra adjacent-unit test immediately: the first g gaps `2481,2601` have gcds `3,9` with n. This is not a no-ES example or a test of the prime graph. The prime assumptions above concern realization, no-wrap, the factor exclusions leading to (17), and the distinction between the payment types, not an unproved assertion that a large prime has enough shallow ties.
 
 ## 8. Remaining gap
 

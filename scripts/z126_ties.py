@@ -185,6 +185,16 @@ def controls():
     assert windows(p, 119) == {p}
     for f, g in [((4, 4), (225,)), ((75, 1), (12, 1)), ((224,), (4, 4, 1))]:
         assert chart(p, f, g) == (-71, 118, 8, -63)
+        def append(runs, tail, first):
+            if len(runs) % 2 == first:
+                return runs + tail
+            return runs[:-1] + (runs[-1]+tail[0],) + tail[1:]
+        F = append(f, (1,)*14+(2, 1, 8, 1, 883), 0)
+        G = append(g, (1,)*13+(3, 449, 1), 1)
+        assert len(F)+len(G) == 38 and chart(p, F, G) == (p, 0, 0, 1)
+    p = 944233
+    F, G = (8, 33, 1, 1, 1, 1, 1450), (29536, 1, 1, 1, 1, 2, 163)
+    assert prime(p) and chart(p, F, G) == (p, 0, 0, 1) and p in windows(p, 887)
     n = 4545
     f = (1, 3, 7, 1, 1, 10, 1241)
     for F, G in [(f, f[::-1]), ((1, 2, 11, 2, 3, 9, 1147), (1301, 1, 4, 10, 1, 27, 1))]:
@@ -196,9 +206,32 @@ def controls():
     for M in range(n//4+1, (n+1)//3+1):
         for a in divisors(M):
             assert all((a+b) % (4*M-n) for b in divisors(M//a))
-    print('3529 and 4545 controls OK')
+    print('3529, 944233 and 4545 controls OK')
+
+
+def calibration():
+    for p, start, count, hits in ((3529, 0, 100, 11), (9627601, 0, 5000, 80),
+                                  (9627601, 500000, 2000, 0), (9627601, 1800000, 2000, 0)):
+        H = [k for k in range(start+3, start+4*count, 4) if windows(p, k)]
+        assert len(H) == hits and (p != 3529 or (H[0], H[6]) == (7, 119))
+    def family(u, i):
+        return (4*i*u-1)**2+(16*i*u-3)*u
+    slice_p = [family(u, i) for b in range(1, 8) for i in range(1, 50)
+               if (50-i)*b > 8 for u, rem in [divmod(14*b-2, (50-i)*b-8)]
+               if not rem and not u % 4]
+    assert len(slice_p) == 6 and sorted(p for p in slice_p if prime(p)) == [528469, 9627601]
+    total = miss = 0
+    for u, i in product(range(4, 41, 4), range(1, 200)):
+        p = family(u, i)
+        if prime(p):
+            total += 1
+            Q = 4*i*u-1
+            miss += not any(windows(p, k) for k in (Q, Q+3*u, Q+4*u, Q-u, 2*Q+1+3*u))
+    assert (total, miss) == (363, 245)
+    print('calibration OK')
 
 
 if __name__ == '__main__':
     controls()
+    calibration()
     closed()
