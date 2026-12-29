@@ -6,6 +6,8 @@ Result: At each sufficiently large hard prime, for any fixed `γ>4 log 2−2=.77
 
 Label: CONDITIONAL on the [z131 THREE](../z131/THREE.md) §0 inputs, including [INTERSECT](../z131/INTERSECT.md) (1),(9) and [SIDESTEP](../z131/SIDESTEP.md) (4): proof internals of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) as adapted in the cited notes, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, Stirling, prime and character estimates, CRT, elementary moments and the sieve and spacing inputs there. Use the corrected pins specified in THREE §2, including [MESH](../z131/MESH.md), [MANY](../z131/MANY.md), [REACH](../z131/REACH.md), [COVER](../z131/COVER.md) and [CHARGE](../z129/CHARGE.md) §3. Also [HARMONIC](../z131/HARMONIC.md) `282c544aa` §2 (elementary). The deterministic ledger in §§4–6 is proved given the specified estimates. The fourth move is conditional **also** on the supply and collision hypotheses there, neither proved here. No effective onset; as in MESH even `w^.98=o(w/log w)` is a purely asymptotic comparison at these constants.
 
+Result (§7): At fixed p one can discard **all** collisions with different corrections at parents linked by any affine relation of height `≤X^{10^−12}`, at a power-saving cost. In particular every retained c has many **distinct** choices of z, with no such affine relations even between them. Label: PROVED for the simultaneous sparsity estimate, relative only to the classical van der Corput second-derivative test and differencing, Erdős–Turán, PNT, and the divisor bound. Its application to the three moves is conditional as above. No large-height or generic-collision estimate.
+
 Scope: Minimize over both types, all lifts and all credits at each selected level. Each displayed transfer pays the preceding debt in full while decreasing the minimum. No descent of a minimum over levels, arbitrary-state transfer, debt one, or ES. No independence principle at a hidden giant prime. Even the improved distinct-debt guarantee is **not** an inverse log density.
 
 Review: none.
@@ -163,3 +165,77 @@ Thinning by a common scalar if necessary, take total mass `M=X L^{−θ+o(1)}` i
 Indeed `∑_{z,e} R_e(z)²≤M L^{B+o(1)}` by (3). Choose `δ′<min(.5−θ−B,ε)`. Then `(∑_{z∈E}R(z))²≤|E|∑_z R(z)²=o(M²)` by (9)–(10). This proves the fourth strict whole-debt move conditionally. For different e and f at common z, the corresponding labels have `gcd(n,n′)|e−f` by subtraction, hence disjoint giant primes. No diagonal or shared-giant hypothesis remains.
 
 For example at `t=1`, `δ=.0001`, the condition `θ+B<.5` holds for `θ≤.145` unprofiled or `θ≤.215` profiled (row `r=1.8`), by substitution. The thresholds at vanishing δ from these rows exceed `.14564` and `.21544`, respectively. In particular `.1433` would suffice even **without** the quotas, if it were the cost of (1). The actual `.3904` supply does not fit this diagonal test. At the cheaper thresholds (10) allows nearly `L^.5` over `M²/X` in the exponent; this comparison does not account for the slight narrowing `Y/X=L^{−δ/2}`. There is no proof of (10) here. One label exceeds the terminal interval; two disjoint giant factors do not justify multiplying two interval probabilities, and the arbitrary CRT law of [COLLIDE](../z131/COLLIDE.md) §3 is not a law on the actual interval.
+
+## 7. A power saving for different corrections at affinely related parents
+
+This estimate uses the **integer** square, not merely the fact that both congruences have local roots. It does not need the giant primes, which is why we can apply it to a whole family of parent pairs at once. Keep `X=p^.05`, and fix any upper bound `E_*=X^{o(1)}`. All constants below are for sufficiently large p. Use
+
+    β=10^−9,       κ=10^−11,       H=X^κ.
+
+Consider all ordered pairs of positive integer triples `(n,e,z; n′,f,z′)` with
+
+    X/L≤n,n′≤8XL,     e,f≤E_* squarefree,     z,z′≤2X,
+    n|z²+4pe,         n′|z′²+4pf.                                      (11)
+
+**Sparse-pairs lemma.** There are `O(X^{1−β/2})` ordered pairs (11) admitting simultaneous relations
+
+    a n′−b n=h,        A z′−B z=c₀,                                 (12)
+
+with `1≤a,b,A,B≤H` and `|h|,|c₀|≤H`, except that for `h=0` we exclude from the count the case `e=f, z=z′`. The coefficients and both corrections may vary with the pair. In particular, for **different** corrections and shared z, the lemma covers every label pair with the first low-height relation. It also covers equal corrections and distinct z under that relation when the second relation holds.
+
+**Application.** Apply (11) to (2) with `E_*=exp(w L/exp(w^.98))`. The label n lies in range, as does n′. If two parents `c,c′∈V` satisfy `a₀ c′−b₀ c=h₀` with coefficients of height at most `X^{κ/10}` and `a₀,b₀>0`, then their labels admit the first relation of (12):
+
+    a₀ j n′−b₀ j′ n = 4 j j′ h₀−a₀ j+b₀ j′.
+
+The multipliers are `≤L`, so all three coefficients fit. Each n leaves at most L choices of c. Thus we may remove **every c incident to such a different-correction collision**, losing `O(X^{1−β/3})` parents, and the same order of input b after (4). This includes any two parents in an interval of length `X^{κ/10}` or with a short rational ratio. The same removal can enforce the following stronger per-parent conclusion: *all distinct triples* `(j,e,z)` at any one remaining c, using the ranges and congruence of (2), have **distinct z with no second relation of (12)** between them. Indeed use `a₀=b₀=1,h₀=0`. If `j≠j′` then `h=j′−j≠0`; if `j=j′`, the case excluded for `h=0` is the identical triple.
+
+Hence at each surviving `(c,g)` the number of distinct z from §3 is `≥L^{A(v)−δ−o(1)}`, not merely that many pairs. For example `t=1, θ=.3904, δ=.0001` gives at least `L^.173` such z, since (7) and `Δ≤I` force `v>.25` by `D₁(.25)>.40`. In general `v>.18t` since `D₁(.18)>.51`; one may choose δ small compared with t. The removal also preserves all the mass conclusions in §§4–5. It is not necessary to know which z will fail the next move to make this deletion.
+
+### 7.1. Elimination
+
+If `h=0`, put `d=(n,n′)`, so `n/d,n′/d≤H`. Modulo d the root equations imply
+
+    2 B c₀ z + c₀²+4p(A² f−B² e) ≡ 0,
+    d | (c₀²+4p(A² f−B² e))² + 16pe B² c₀².
+
+The last integer is nonzero except when `c₀=0` and `A² f=B² e`, which by squarefreeness implies `e=f, A=B, z=z′`. Otherwise for fixed coefficients and e,f there are `X^{o(1)}` possible d by the divisor bound, then at most `H²` pairs of labels per d. For each n there are `X^{o(1)}` choices of z: at odd primes off pe at most two roots per prime power, at odd primes of pe at most one by squarefreeness and `p>E_*`, and at 2 a bounded number by dividing by 4 and lifting unit roots (when `2|e`, `−pe` has valuation one). The interval has length `≤2L n`. The same applies to z′. This case costs at most `X^{8κ+o(1)}` even counting all coefficients.
+
+Now fix a tuple of coefficients with `h≠0` and fix e,f. Write `D=n n′` locally, and set
+
+    W(x)=4p a [ B² e/x − A² f/(x+h/b) ].
+
+Eliminating `z′` and subtracting the multiples `a B² n′(z²+4pe)` and `b n((Bz+c₀)²+4p A² f)` gives
+
+    D T = h B² z² − 2b B n c₀ z − b n c₀² + D W(n)                 (13)
+
+for some integer T. In particular `T=⌊W(n)⌋+u` with `|u|≤X^{4κ}`, since the terms outside `DW` are `O(H³ X² L)` and `D≥X²/L²`. For each such u the discriminant test is
+
+    Δ_u(n) := a b D c₀² + h D [⌊W(n)⌋+u−W(n)] = (h B z−b n c₀)².   (14)
+
+Here `DW(n)=4p(a B² e n′−b A² f n)` with `n′=(bn+h)/a`; hence the left side is integral when n′ is. For fixed u,n there are at most two z, and each fixes z′. Merely requiring the large product D to divide a given integer in (13) would be ineffective; we will test the square in (14) at many **small** primes.
+
+### 7.2. Floor residues at fixed p
+
+Split n into full dyads `(N,2N]` covering the stated range, so `N=X^{1+o(1)}`. Take any two different primes `r,s∈(X^β,2 X^β]`, `d=rs`, and **any** residue class `n=l mod d`. Within that class the fractions `W(n)/d mod 1` have discrepancy `O(X^{−10^−8})`, uniformly in all the fixed data above. No integrality or size restriction on `(bn+h)/a` need be imposed on the complete dyad.
+
+To see this, take `k=20` when `B² e≠A² f`, and `k=19` otherwise. On the dyad,
+
+    |W^{(k)}(x)| = 4p a k! |B² e/x^{k+1} − A² f/(x+h/b)^{k+1}|.
+
+In the unequal case the difference of the integer coefficients has magnitude at least one, so the expression in absolute values is asymptotic in magnitude to `|B²e−A²f|/x^{21}`, uniformly (the relative shift is `O(H/N)`). In the equal case it is asymptotic in magnitude to `20 B² e |h|/(b x^{21})` by the mean value theorem. The derivative has fixed sign and its maximum and minimum magnitudes have bounded ratio. Because `p=X^{20}`, for any integer `1≤i≤X^{10^−8}`, the phase `i W(l+d m)/d` has kth derivative of magnitude between `X^−1.01` and `X^−.99` on the progression-index interval, retaining that ratio bound. Indeed the additional factor is `i d^{k−1}`, and the coefficient factors before it are between `H^−1` and `O(H³ E_*)` up to fixed constants and the dyad powers of L.
+
+Here are explicit differencing margins. The progression length `M=N/d+O(1)` is at least `X^.99`. Difference `k−2≤18` times using positive shifts up to `J=⌊X^.02⌋`, keeping the common subinterval. By integration the resulting second derivatives have fixed sign, bounded ratio and magnitude between `X^−1.01` and `X^−.63`. The classical second-derivative bound `O(M√λ+1/√λ)` for magnitude comparable to λ is `O(M X^−.30)`. At each preceding stage the squared sum normalized by `M²` is `O(1/J)` plus O of the maximum normalized differenced sum, by van der Corput's inequality. All lengths are `M−O(18J)`. Thus the original normalized exponential sums are `O(X^{−.02/2^18})`, and Erdős–Turán with the indicated frequency cutoff proves the discrepancy assertion.
+
+Consequently `⌊W(n)⌋ mod d` differs from uniform on those residues by `O(d X^{−10^−8})` in total variation, by using the d consecutive half-open arcs of length `1/d`. This also holds for negative W. For example the discrepancy estimate can be used with any choice of endpoint convention by taking limits of intervals.
+
+### 7.3. Square sieve and total cost
+
+For each prime r in the band above let `U_r(n)` be the indicator that (14)'s left side is a square modulo r, **including zero**, minus `(r+1)/(2r)`. This is defined for all n by using `(bn+h)/a` and the polynomial formula for `DW` modulo r; `r>H` so a is invertible. For different r,s the dyad mean satisfies
+
+    |𝔼_n U_r U_s| ≪ X^−β + d X^{−10^−8} ≪ X^−β.
+
+Indeed except where `r s` shares a factor with `n(bn+h)`, the floor coefficient `h D` is a unit at both primes. In each class `n mod d` the two centered tests then have product mean zero under a uniform floor residue, by CRT. The exceptional classes have total mass `O(1/r+1/s+1/N)`, because b is a unit at both. Thus the bound follows from §7.2.
+
+The mean square of the average of `U_r` over this prime band is `O(X^{−β+o(1)})` by PNT, the diagonal being bounded by the reciprocal number of primes. Any success of (14) has this average at least `1/3`. Thus at fixed u, e,f and coefficients the count on a dyad is `≤X^{1−β+o(1)}`. The six integer coefficients cost `O(X^{6κ})`, u costs `O(X^{4κ})`, and e,f and dyad counts together cost `X^{o(1)}`. Since `10κ<β/2`, this proves the lemma. ∎
+
+This controls a thin part of (10), not generic pairs: in particular the proof has paid by cardinality for the affine coefficients. At denominator height T a Dirichlet approximation only gives a relation with error `O(X L/T)`, so the short-height and small-error conditions here are not automatic.
