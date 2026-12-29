@@ -8,6 +8,8 @@ Label: PROVED relative to the private-prime construction of [RELAY](RELAY.md) §
 
 Scope: In prime probability on a dyad, not at every p. Log exponent for the maximum packing; not an asymptotic constant or a new ES exceptional-set estimate. A prime may divide multiple slots in one triple, as the reciprocal equation requires. The normalized middle and last slots are even. No claim for an arbitrary local target at the same time.
 
+Result (§4, PROVED rel. §§1–3 and Elsholtz–Tao): At almost all primes p it takes `(log p)^{3+o(1)}` other odd primes to block **all** ES solutions by forbidding them in the denominators. The forbidden set can be chosen after seeing all solutions; no restriction on its largest prime.
+
 Review: pending.
 
 Triage: RECORD (repository comparison).
@@ -93,4 +95,10 @@ If the determinant is zero, count the whole pair instead. At fixed ratio `j/d` t
 
 All collision and large-square losses are `o(1/U)` in integer probability, hence negligible compared to the primes. We retain `≫_K U³/V^B` hits, with `gdjC` squarefree and with no odd prime shared by two such products. This gives the asserted disjointness outside 2,p and squarefree denominators. Elsholtz–Tao Thm 1.1 and Markov bound even the total number of Type II solutions by `U³ V` on almost all primes, completing the log-exponent comparison. ∎
 
-**Limit.** For a strict Type II triple all the primes used apart from p and 2 have become private to it. This is possible on almost all inputs, not on a prescribed exceptional input. In particular the packing argument does not guarantee a single private hit on a given p.
+## 4. Adversarial prime avoidance
+
+At a prime p, let the blocking number of a collection of solutions be the minimum cardinality of a set of odd primes other than p meeting the prime support of **each** triple in the collection; take infinity if no such set exists and zero for the empty collection. No size or independence assumptions on the primes. At almost all p this number is `(log p)^{3+o(1)}` for all ES solutions and even for the subcollection of squarefree Type II solutions with no other odd prime through `(log p)^K`, K fixed. The same holds for any intermediate collection. In particular even forbidding an adversarial set of `⌊(log p)^{3−ε}⌋` primes in all slots at once leaves a solution of the restricted kind, for any fixed ε>0 and almost all p.
+
+Indeed the packing forces the lower bound. For the other direction, apart from `O(log³ H)` primes in `(H,2H]`, no solution has support contained in `{2,p}`. In sorted order `x≤3p/4`, `y≤2px`, `z≤pxy` by bounding the successive positive remainders below. Thus each slot supported on `{2,p}` is `2^a p^b` with `0≤a≪log H` and `0≤b≤5`. Each of the `O(log³ H)` patterns forces a nonzero polynomial of bounded degree at p: in `4=Σ 2^{−a} p^{1−b}` even the constant terms alone total at most 3. Away from this exceptional set, choose one other odd prime per solution; by Elsholtz–Tao Thm 1.1 and Markov even all solutions number at most `U³ V²` at almost all primes. ∎
+
+**Limit.** The packing separates the prime supports outside 2,p, not the inputs. In particular it does not guarantee a single private hit at a prescribed prime.
