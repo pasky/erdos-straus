@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: In the quotient-five constructions of PUSH, each of the indicated unpaid dual triples is **isolated** in the bounded-debt graph of LAST, including in ranges where arbitrarily many such triples link by whole-credit transfers instead.
+Result: In the quotient-five constructions of PUSH, each of the indicated unpaid dual triples is **isolated** in the bounded-debt graph of LAST, even when `(log p)^{log 2−o(1)}` distinct such triples link by whole-credit transfers instead (on PUSH's prime populations, not at every p). Transfers are not graph edges.
 
-Label: §§1–3 PROVED elementary (no exceptional primes within the size hypotheses), using the lift identity and two-divisor criterion proved below. Graph as in [LAST](LAST.md) §8 at `036f59453`, direct-level argument adapted from [PUSH](PUSH.md) §1 at `1a8d3708c`, static argument from [SMALL](../z131/SMALL.md) §1. §4 applications relative to the indicated supply results; the distribution of long lists uses Bombieri–Vinogradov, not a prime-values conjecture.
+Label: §§1–3 PROVED elementary (no exceptional primes within the size hypotheses), using the lift identity and two-divisor criterion proved below. Graph as in [LAST](LAST.md) §8 at `036f59453`, direct-level argument adapted from [PUSH](PUSH.md) §1 at `1a8d3708c`, static argument from [SMALL](../z131/SMALL.md) §1. §4 applications relative to the indicated supply results; the distribution of long lists uses Bombieri–Vinogradov, not a prime-values conjecture. The H-entry applications use Dirichlet GRH and MESH (PUSH §§2–3 or SHOULDER §§2–3); the full tail remains CONDITIONAL on the analytic stack in those notes, including THREE.
 
 Scope: Equality of at least one rational denominator, not sharing a factor, transferring a credit, or retaining a shift. No trap under arbitrary changes, no universal supply of the indicated divisors, no counterexample to ES. Neither a death sentence for debt three nor a claim about unrestricted heights.
 
-Review: none.
+Review: Opus cross-lab ACCEPT-WITH-FIXES at `0cb4014ca`: [A](../../data/z132/xreview/REVIEW_ISLAND_OPUS.md) `db6efbb38` and [B](../../data/z132/xreview/REVIEW_ISLAND_OPUSB.md) `b877721ed`, both §§1–3 by hand, A replaying 10 and B 30 instances within (2), not independent supply audits. Clarifications since review. See final PUSH `3aa5beb8f`, LAST `6d704d80f`.
 
 Triage: BARRIER-SCOPED (retaining one denominator).
 
@@ -40,7 +40,7 @@ Then `d≡2 mod 4`, `(y,5G)=1`. Assume `y≤U` and
 
     m⁵ U⁴ ≤ p y² / 10000.                                           (2)
 
-**Theorem.** The following triple is isolated:
+**Theorem.** For every U as above, the following triple is isolated in the graph at bound U:
 
     x=Gd,      5px,      5pG/y².                                    (3)
 
@@ -65,7 +65,7 @@ In the other alternatives `Fv²≤16C²G²U⁴`. Multiply by `Fv` and clear A us
 
 Both dividends are at most `16C²G²U⁴A²+4G²U²<k` in absolute value by (2),(4). Hence only II and `Fv² A=G z²` are possible. This forces `y|z` and `F a² z²=Gd² A`. The latter fixes `F a c=(x+F a²z²)/k=5x`, so the triple is unchanged. This proves minimality as well.
 
-For coprime positive integers h,N, splitting `h/N` into two unit fractions is equivalent to `r t|N, h|r+t`: take the two denominators divided by their gcd (hence coprime), and conversely use denominators `N(r+t)/(th)` and `N(r+t)/(rh)`. For a split of `k/(px)` we have `(k,px)=1`. After allowing the p factor on either side or neither, this requires `r t|x` with `k|r+t` or `k|p r+t`, up to swapping. These give lifts of debt one at x by taking `F=x/(rt), u=r` in II or I respectively. Thus x cannot occur in an integral solution.
+For completeness we explain x-sterility as in PUSH §5.1. By the classical split criterion, for coprime positive integers h,N, splitting `h/N` into two unit fractions is equivalent to `r t|N, h|r+t`: take the two denominators divided by their gcd (hence coprime), and conversely use denominators `N(r+t)/(th)` and `N(r+t)/(rh)`. For a split of `k/(px)` we have `(k,px)=1`. After allowing the p factor on either side or neither, this requires `r t|x` with `k|r+t` or `k|p r+t`, up to swapping. These give lifts of debt one at x by taking `F=x/(rt), u=r` in II or I respectively. Thus x cannot occur in an integral solution.
 
 **Same second denominator `5px`.** Now the direct denominator may change. Write `n=20Gd−1=5p+dA`: this n is a unit at p. The new lift in (1) has `F a c=5Gd`. In I, `n v=p(c+a z²)` by (1), impossible as `v<p`. In II it has `n v=pc+a z²`. Thus, writing `r=c, t=a, w=F` for the *new* lift,
 
@@ -101,6 +101,6 @@ Finally x cannot be a new second slot since it is less than p, and `5px` cannot 
 
 ## 4. Where the assertion applies
 
-In the tower of [PUSH](PUSH.md) §5 take `m≤p^.124`, so `U=√m` satisfies (2) for large p. Every listed y (including 3) gives its own isolated vertex, despite **all** the debts being transferable in decreasing order. On the prime populations of PUSH §§5–6 we may also retain its *separate* exit using a reserved prime `19 mod 20`. Thus even an actual chain of full-credit transfers ending in a classical payment need not use a single common-denominator move between the unpaid terms. This is not a new supply of ES solutions.
+In the tower of [PUSH](PUSH.md) §5 take `m≤p^.124`, so `U=√m` satisfies (2) for large p. Every listed y (including 3) gives its own isolated vertex, despite **all** the debts being transferable in decreasing order. On the prime populations of PUSH §§5–6 we may also retain its *separate* exit using a reserved prime `19 mod 20`. Thus even an actual chain of full-credit transfers ending in a classical payment cannot use any common-denominator move between these unpaid terms at this bound. This is not a new supply of ES solutions.
 
-In [SHOULDER](SHOULDER.md) §§2–3 take `y=H<17p^.05` and `m≤p^.156`; (2) again holds at `U=y` for sufficiently large p. Thus the power-scale entry to the conditional chain also has this rigidity. These conclusions concern unit-slot retention, not obstructions to the different credit mechanism used to enter or leave these vertices. No density claim here is made after excluding the independent classical exits.
+In [SHOULDER](SHOULDER.md) §§2–3 take `y=H<17p^.05` and `m≤p^.156`; (2) again holds at `U=y` for sufficiently large p. Thus the H vertex in the conditional chain also has this rigidity at `U=H`; the preceding W vertex has larger debt than U and is outside this graph. These conclusions concern unit-slot retention, not obstructions to the different credit mechanism used to enter or leave these vertices. No density claim here is made after excluding the independent classical exits.
