@@ -2,7 +2,15 @@
 
 ## §0
 
-Result: At each large prescribed prime there are `≫p^(1/4)/K` consecutive strict odd-cost drops at prices `≍K`, `p^(1/8+δ)≤K≤p^(1/4−δ)`, by changing the two starts by `(+1,−1)` with the finish fixed (§3); for every odd `R≥3` one nearby retained exterior power can block all drops at a degree-R pair (§§4–6), but a one-diagonal refit outside that neighborhood really lowers to three on §5.2's classes at `R=5,7,9,11,13`.
+Result (R2): For an unbroken odd pair, §8's fixed-width odd refit either stays unbroken or cuts each newly broken side from `2t` switches to at most `2(t+4)/5`; two gcd screens force drops (§9). At `p≡1 mod 120`, an unbroken global odd minimum of five would have to be symmetric with all but ≤15 prime factors of `100p+1` in two classes mod 400 (§10). On §11's family the p-class **imposes** `k_i|16p+1` and `8c_i|p−1`; one two-parameter equal-price refit at three exposes unboundedly many of these paid labels, absent from the old rectangle, with both Types I and II.
+
+Scope (R2): The §8 rule is for fixed widths or a specified redistribution, with all-even expansions and the parity test there. No unbroken minimum is assumed to exist. §11's paid threes are **not** global minima. No proof of ordinary ES or of a new uniform upper bound for r.
+
+Label (R2): PROVED rel. EISEN §§5,6,8–10 (positive-pair dictionary, including existence of winding-one returns in §9), TILT §1 (rectangle), (5) via EXIT §3, and §5.2's construction below (12) via EISEN §9. §10 also uses §5.2 row 2. The balanced-minimum consequences invoke §2 including EXIT §6 and FREEFORM. §11's family additionally rel. R1 Label for §§4–6 (including WINDSEMI §9, EISEN §8, Assing–Blomer–Li Thm 2.1, PNT and the divisor bound; not the GRH variant).
+
+Review (R2): Cross-model at `bf773f574`, all ACCEPT-WITH-FIXES. [Opus C](../../data/z126/xreview/REVIEW_BYPASS_OPUSC.md) `5d9221747`: §§8–11 and §0 by hand, independent replay including 32,765 classes in (16), 3,494 refits, subgroup and five screens, §11 control. [Opus D](../../data/z126/xreview/REVIEW_BYPASS_OPUSD.md) `e3402385d`: §§8–11 (F1–4 read only), 8,876 §8 constructions with `t,v|L`, 2,219 gcd drops, two 4,000-prime sweeps for §§10–11, control; caught §8's final digit typo. [Opus E](../../data/z126/xreview/REVIEW_BYPASS_OPUSE.md) `1a42ef987`: §11 and §§4–6 interface, ABL statement/uniformity, control, 1,521 continuant checks and seven simultaneous-family labels over four inputs (not the asymptotic locks at these sizes). See those reports for the independent replays. No new audit of the upstream geometry, §5.3 counts, ABL proof or priority. C F1–7, D 1–7 and E F1–4 addressed below.
+
+Result (R1): At each large prescribed prime there are `≫p^(1/4)/K` consecutive strict odd-cost drops at prices `≍K`, `p^(1/8+δ)≤K≤p^(1/4−δ)`, by changing the two starts by `(+1,−1)` with the finish fixed (§3); for every odd `R≥3` one nearby retained exterior power can block all drops at a degree-R pair (§§4–6), but a one-diagonal refit outside that neighborhood really lowers to three on §5.2's classes at `R=5,7,9,11,13`.
 
 Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8–10, [WINDSEMI](../z116/WINDSEMI.md) §9, [TILT](../z124/TILT.md) §§1–2 for the word rules, and [EXIT](../z123/EXIT.md) §3 for the unit-interior multiplication. §§2–3 additionally rel. [FREEFORM](../z123/FREEFORM.md) §§6–12 (its cited inputs; [GRADE](../z124/GRADE.md) §3 fan argument; (14) is internal-review only, not geometrically replayed in the GRADE reviews). §6 additionally rel. Assing–Blomer–Li Thm 2.1, PNT and the divisor bound; power variant additionally rel. Dirichlet GRH (unrefereed Lean verification as in [LIT_SCOUT](../z84/LIT_SCOUT.md) §2). Constants ineffective. No priority claim.
 
@@ -10,16 +18,16 @@ Scope: Full, undeleted based graph for primes `p≡1 (4)`. §3 is for true minim
 
 Review: Cross-model at `6c2e0db8c`, both ACCEPT-WITH-FIXES. [Opus A](../../data/z126/xreview/REVIEW_BYPASS_OPUS.md) `a9c254a53`: §§1–3 by hand, comparing the fan attachment to GRADE, §4 items 1–2 cost claims, 151,460 pairs (902,162 cuts, 1,966,622 marked pairs, including floating price comparisons), §5.2 table, 4545. [Opus B](../../data/z126/xreview/REVIEW_BYPASS_OPUSB.md) `1a0c7360c`: §§4–7, ABL statement (text extraction loses overlines), §5.3 counts by reading, §5.2 independent replay on 99,240 pairs; §1–2 spot checks. Neither re-audited the upstream geometry, ABL proof or priority. A1–7 and B's A1–2, B2–3, C1–2 addressed; in particular §4's reversal orientation (B3) added here, not independently reviewed.
 
-Triage: METHOD-CX / BARRIER-SCOPED
+Triage: METHOD-CX / BARRIER-SCOPED (R1); BARRIER-SCOPED (§§8–10), METHOD-CX (§11), NULL for uniform supply (R2)
 
 STATUS delta: none
 
 |Screen|Check|
 |---|---|
-|F1 odd squares|The odd return uses the nontrivial sheet of EISEN (5). The real inequalities by themselves give no return.|
-|F2 numerator eight|The two width-two shears give 4, with no control of the extra ET multiplier parity at 241; 131 outside the input class.|
-|F3 composite zeros|The no-wrap and access arguments use the prime graph. Even positive **unit-label** TILT rectangles of winding three do not by themselves imply one: at 4545 use the undoubled first list `(1,3,7,1,1,10,1241)` and its reverse (z126 MIN control, direct substitution); no Type II by EISEN §§6,9.|
-|F4 restricted|One is full II by EISEN (7), not ★ or symmetric one (`II₁`, which fails at 3361). We deliberately put ★ elsewhere in §6; no inference from the symmetric obstruction to full II.|
+|F1 odd squares|The odd return uses the nontrivial sheet of EISEN (5). The real inequalities by themselves give no return. §§8–11 refit a supplied odd pair or construct it via specific congruences, not at every nonsquare.|
+|F2 numerator eight|The two width-two shears give 4, with no control of the extra ET multiplier parity at 241; 131 outside the input class. §§8–11 preserve these same width-two shears, not numerator eight.|
+|F3 composite zeros|The no-wrap and access arguments use the prime graph. Even positive **unit-label** TILT rectangles of winding three do not by themselves imply one: at 4545 use the undoubled first list `(1,3,7,1,1,10,1241)` and its reverse (z126 MIN control, direct substitution); no Type II by EISEN §§6,9. R2's algebraic refits need their extra arithmetic hypotheses and give no drop from the unit-label premise alone.|
+|F4 restricted|One is full II by EISEN (7), not ★ or symmetric one (`II₁`, which fails at 3361). We deliberately put ★ elsewhere in §6; no inference from the symmetric obstruction to full II. R2 allows asymmetric replacements even for an initially symmetric pair; §11 gives a particular ★ hit, not a necessity.|
 
 Screening: In §§1–5.2 p is fixed; the counts in §§5.3–6 are used **only for adversarial soluble inputs**. No fixed-template coverage, character-to-class step, or estimate of pointwise payment by a power-sized main term. Retaining changed end powers does not mean retaining a whole projected turn up to inversion. The moving class for the unrestricted exit at one remains e.g. opposite divisors of `(p+e)/4` mod e; §5 tests actual divisors.
 
@@ -254,3 +262,130 @@ Now `Q=(4R²p+1)/q` also satisfies `Q≡2R+1 mod 4R`. Thus `U=(q−1)/(2R), V=(Q
 The estimates at one prime are not monotonicity of the **global** odd price. In §3 they lose an arbitrary subpower at the new joining path, and the isolated prices in §§4–6 show why a literal extension of the unit changes to all low-cost inputs cannot work. Even if one can generate many prices, the key distinction is whether the tape between the two prescribed ends breaks: a single unbroken tape can save essentially the whole second price.
 
 A sharper next test at a putative global `r≥3` is to separate the balanced branch (6) **before** trying to buy a cheaper route by changing lengths in place. In (9), any positive drop has to replace every exterior beyond the stated radius; at either diagonal q a drop must use a wrap `XY=4R²+4j q`, `j≥1`, or leave both diagonals. For a drop from **three** to one the expansions of `q/X` and `q/Y` in such a wrap must have length two each: `X=2x, Y=2y`, `x,y|(q+1)/4`, `xy≡R² mod q`. This is exactly the static payment excluded at both diagonals in §5.3, not a way to force it (multiply by `4p` and use `4p xy≡−1 mod q`). Test instead the **interior additive** rows `k=1+iU+jV−ijλ≡3 (4)` away from `(1,1)` and its reversal, allowing Type I: `4A+1≡0 mod k` for `A|((p+k)/4)²`. Unlike (13), the needed inventory need not split as the product of the two forced powers, and unlike the static test its residues are not fixed by k alone. Alternatively leave the rectangle. No reason has been shown for even one such hit at a global minimum, or for either balancedness or a break-free tape. Ordinary ES remains open.
+
+## 8. Round two: changing both diagonals without changing the product
+
+In §§8–10 **h,k count half the switches**, unlike §§1–7. In (15), M and L are integers and D below denotes a divisor, not the diagonal matrix of §1. In §11, k again denotes a label and L,M denote power lists. Call a pair unbroken if every interior power on each tape is one. Start from any such odd pair of winding `R=(h+k)/2>1`. We do not assume it is symmetric, has balanced ends or meets (9). The widths (absolute top-right entries of the normalized words) are `2h,2k` by the continuant recurrence. Both h,k are odd: by (5) they have the same 2-adic valuation, whereas `h+k≡2 mod 4`. Put
+
+    M=hk,   L=lcm(h,k),   N=1+4Mp=qQ,
+    q=1+2hU=1+2kV′,       Q=1+2hU′=1+2kV.                          (15)
+
+These are the two absolute diagonal entries, so the determinant gives the product. In particular `q,Q≡3 mod 4`, both `1 mod L`, and `M≡1 mod 4`.
+
+**Price rule.** Allow any `tv=M` with `t|L, v|L`. For any positive divisor `D|N` which is 3 mod 4, test `D/(2t)` and `D/(2v)` for negative continued fractions with all digits positive even. A successful expansion for t has length `2f_t` with `f_t` odd. The test and length depend only on `D mod 4t`, and
+
+    D≡ 1 mod t   ⇒   f_t=t, with unit interior;
+    D≡−1 mod t   ⇒   f_t=1;
+    on any success with D≢1 mod t,    f_t ≤ (t+4)/5.                (16)
+
+The first two classes always succeed. If both succeed and `f_t≡f_v mod 4`, the pair has an actual odd replacement of cost `(f_t+f_v)/2`, with diagonals `D,N/D` and widths `2t,2v`. The parity proviso matters: two odd summands alone do not ensure an odd half-sum. For fixed `t=h,v=k`, **when both expansions succeed with the parity proviso**, this either replaces the pair by another unbroken one at price R, or strictly drops if `D≢1 mod L`. Thus at a global odd minimum **all** such strict tests must miss, including at the newly available diagonals of every tie. A tie need not preserve any secondary minimum.
+
+**Proof.** Always `(D,2t)=1`. Adding `4t` adds two to the first ceiling and leaves the rest of the algorithm unchanged. If `D<2t` the first ceiling is odd, so this also handles small representatives. For an all-even expansion, parity of the continuant forces an even length `m`, and `D≡(−1)^(m/2) mod 4` by the recurrence. The tail after the first digit has continuant `2t`. It is a list of `m−1` twos exactly when `2t=m`; that gives precisely `D≡1 mod t` among the indicated D (the representative `2t+1 mod 4t`). For `D=4ts−1` the two digits are `(2s,2t)`.
+
+For any change from the all-twos tail, raising digit i, numbered from 1, by e adds `e i(m−i)` at that base. These increments are lower bounds even in combination: expansion of the tridiagonal determinant in nonnegative diagonal increments gives nonnegative coefficients, products of principal minors at the all-twos matrix. For `2≤i≤m−2` the increase is at least `4(m−2)`. A total increment of at least four on the end digits suffices too. A single end increase of two and no other change would make `2t=m+2(m−1)` divisible by four, impossible. Thus `2t≥5m−8` (also immediate at `m=2`), proving (16). Equality with a break is attained by increasing the second tail digit by two for `m≡2 mod 4, m≥6`; §9 gives the same sharp slope via the 5 transfer for `R≡1 mod 5` and `p≡1 mod 5`, as on §6's primes `p≡1 mod 840`.
+
+For the replacement use the two lists of **powers** (digits divided by two) in the append-and-reverse construction below (12), with `D,2t,2v` in place of `q,X,Y`. Indeed `p·2t·2v≡−1 mod D`; the two even lengths are both 2 mod 4, so the lift signs agree. The appended powers are positive: for example `pY+X′>0` is even and divisible by D since `XX′≡1 mod D`, hence is at least `2D`. Applied at `D=q`, the first line of (16) gives an unbroken replacement of price `(t+v)/2`, odd since `tv≡1 mod 4`. This proves the rule. ∎
+
+**Not exhaustive.** The restrictions `t,v|L` and `D≡3 mod 4` select a convenient sufficient family for the residue screen in §9. The same construction works for any `tv=M` when both expansions succeed: their lengths have the same residue mod 4 by the continuant congruence above. For `D≡3 mod 4` a parity mismatch gives a valid even cost. For `D≡1 mod 4` both half-lengths are even and the odd-cost condition is instead `f_t≢f_v mod 4`.
+
+**Redistribution first.** Write `g=gcd(h,k), h=ga, k=gb`. The allowed factorizations include `t=ge, v=gf` for **every** `ef=ab`. Consequently at a global minimum the unordered pair `a,b` must be the factors of `ab` nearest its square root, without a coprimality restriction on the competitors. In particular `hk` square forces `h=k`. Conversely any `D|N` which is 3 mod 4 and 1 mod L constructs the original unbroken shape by the same rule, without first knowing any words.
+
+## 9. Round two: forced drops and joint prime-factor restrictions
+
+**Two pointwise gcd drops.** For the pair (15), either of
+
+    gcd(h−1,k−1,4p+1)>1    or    gcd(2h−1,2k−1,p+1)>1               (17)
+
+forces a strictly smaller odd winding. In particular at the symmetric unit branch of cost R, test `gcd(R−1,4p+1)` and `gcd(2R−1,p+1)`. For instance **every** such pair at `R≡1 mod 5`, `p≡1 mod 5` drops to `(R+4)/5`; at `R≡3 mod 5`, `p≡4 mod 5` it drops to `(R+2)/5`, including three to one. No magnitude comparison or search over alternative returns is needed.
+
+Take a prime s in the gcd. If `s≡3 mod 4`, in the first case use `t=v=1` on `s|4p+1` in the construction of §8 (new product, not (15)); in the second use `p=s·((p+1)/s)−1`, a ★ payment with first parameter one, hence winding one. Otherwise `s≡1 mod 4`, and `s|N`. Multiply the diagonal opposite one containing s by s, obtaining `D|N`, `D≡3 mod 4`, `D≡s mod L`. For both `t=h,k` the exact prices are respectively
+
+    f_t=(t+s−1)/s   if 2t≡2 mod s;     f_t=(t+(s−1)/2)/s   if 2t≡1 mod s.    (18)
+
+Indeed write `2t=ns+d` with `d=2` or 1. If `n=0` then `t=1,d=2`, immediate. Otherwise `D=2t w+s` with w positive odd. The algorithm takes first digit `w+1`, then `n−1` twos, then `(s+d)/d`, whose expansion is `[(s+3)/2,2]` for `d=2` and `[s+1]` for `d=1`. This gives (18). The prices agree mod 4 by `h≡k mod 4` and use of the same line; each is nonincreasing and at least one strictly decreases. This proves (17).
+
+Thus whenever the symmetric gcd screen at `R=r>1` fires, a large-prime global minimum with §2's balanced ends must have breaks on **both** tapes, with `4r>B_L+B_R−2`. For instance at `r=3`, `p≡4 mod 5` this forces §2's residual bound at every such minimum, not only after separately excluding (6).
+
+**Joint restriction, no hypothesis of many distinct factors.** For fixed `t=h,v=k` let 𝔉 consist of the unit residues mod L other than 1 which, lifted to 3 mod 4, pass both expansion tests with the parity proviso. This is only the sufficient screen of §8. In particular `−1∈𝔉`. If (15) is globally minimal, there is a subgroup of `(ℤ/L)×` disjoint from 𝔉 containing all but at most `2φ(L)−2` prime factors of N, **counted with multiplicity**. For L an odd prime power that subgroup has odd order (−1 is the only involution). This statement alone need not beat the number of prime factors when R grows.
+
+Indeed in `Γ=(ℤ/(4L))×` form the actual subset-products 𝒞 of all prime occurrences, including the empty product, and let Stab be their translation stabilizer, `𝒞·Stab=𝒞`. Projection of Stab mod L misses 𝔉: both Stab and `q·Stab` are in 𝒞 and the two lifts of each projected element so obtained have opposite mod-4 signs. In `Γ/Stab` the image of 𝒞 has trivial stabilizer and misses at least one class. Every prime outside Stab strictly increases the size of the running subset-product set in that quotient: failure would give a nonidentity translation symmetry which persists after adding the remaining factors. The exception count is therefore at most `|Γ/Stab|−2≤2φ(L)−2`. We used the stabilizer to **bound exceptions**, not to replace an actual subset-product by an arbitrary group product.
+
+At `h=k=3` there are no exceptions: if a prime `s≡2 mod 3` divides one diagonal, use s itself when 3 mod 4 or s times the opposite diagonal otherwise. Either gives price one. Thus without this exit all prime factors of `36p+1` must be `1 mod 3`. The rule does not catch two primes both `7 mod 12`; see §11.
+
+## 10. Round two: the unbroken global five at `p≡1 mod 120`
+
+**Theorem.** Suppose `p≡1 mod 120` is prime and an unbroken pair has cost five. It gives a return of cost three or one unless it is the symmetric shape (6), and in that shape unless
+
+* one diagonal is 11 and the other 15 modulo 16, and the same holds for **every** factorization of `N=100p+1` into two numbers 11 mod 20;
+* all but at most 15 prime factors of N, counted with multiplicity, satisfy **both** `ℓ≡1 mod 25` and `ℓ≡±1 mod 16` (the classes 1 and 351 modulo 400).
+
+The two necessary conditions in the symmetric case alone require only `p≡1 mod 12`: `p≡1 mod 4` fixes N mod 16 and `p≡1 mod 3` fixes N mod 3. Hence they also apply at a global five with just **one** break-free tape and the balanced-end hypotheses of §2. The condition on prime factors is not a bound on their size or a proof that some usable factor must occur.
+
+**Non-symmetric allocations.** The possibilities up to exchange are `(1,9),(3,7),(5,5)`. The first gives `(3,3)` by §8. For `(3,7)` the product is `1+84p`, divisible by 5. Transfer 5 to the opposite diagonal as in §9, now **also changing the widths**. The resulting divisor is `D≡47 mod 84` since `D≡5 mod 21` and `D≡3 mod 4`. Use `t=1,v=21`. These have prices 1 and 5 by (18), giving price three. The required reshuffle of the widths is genuine: `D/14` need not admit the expansion (at `D=47 mod 84` its first ceiling is even but its tail `14/9` leads to an odd ceiling at `9/4`).
+
+**Symmetric allocation: a replacement at a triple diagonal.** Every divisor `D≡11 mod 20` of `N=1+100p` gives a price-five tie by §8. Write `D′=N/D` (also 11 mod 20). Their product is 5 mod 16, giving unordered mod-16 pairs `(3,7)` or `(11,15)`. In the first case choose D of residue 1 mod 3, possible since `N≡2 mod 3`. Then `D=151+240j` or `211+240j`, `j≥0`. Use these power lists:
+
+|D|first list|second list|
+|---|---|---|
+|`151+240j`|`(6+9j,1,1,7)`|`(1,1,1,1,1,3+4j,4,1)`|
+|`211+240j`|`(8+9j,3,2,1)`|`(1,1,1,1,1,4+4j,4,1)`|
+
+Their doubled continuants are both `3D`; the first-deleted ones are `X=40,Y=5(D+1)/2` (recurrence at `j=0,1` suffices by affinity). The extra factor 3 cannot be dropped from the congruence check:
+
+    1+pXY=D(D′+100p),    D′+100p≡2+1≡0 mod 3.
+
+Thus (12)'s construction at `3D` gives price `(4+8)/4=3`, despite neither diagonal being required to survive. In particular a global five here cannot have even one tied factorization of the first kind.
+
+**Counting exceptional prime occurrences.** Assume none of these cheaper returns exists. Name the initial diagonals q (11 mod 16), Q (15 mod 16).
+
+1. No divisor of q or Q can be `−1 mod 5`: as at three in §9, multiply it by the opposite diagonal if needed to get a divisor 3 mod 4, then use (16). On either side a prime factor is therefore `1,2,3 mod 5`, with at most one 2 and one 3 since either square is −1. This costs at most four exceptions.
+2. Consider divisors e of q or Q with `e≡1 mod 5`. If 3 mod 4 then e itself is a tied diagonal, hence 11 or 15 mod 16. If 1 mod 4 then e times the opposite diagonal is tied, giving `e≡1,5 mod 16` for `e|q` and `e≡1,13 mod 16` for `e|Q`. Among the remaining prime factors, those not ±1 mod 16 on the q side are thus 5 or 11; at most one in total since `5²,11²,5·11` are all forbidden there. On the Q side there is at most one 13 and one 11 by squaring. This costs at most three more.
+3. Start with Q and independently transfer each remaining prime occurrence `ℓ≢1 mod 25` across the split or not. Its multiplier is ℓ if supplied by q, `ℓ⁻¹` modulo 400 if removed from Q. All these multipliers lie in the group `C₂×C₅` of order ten given by `±1 mod 16`, `1 mod 5`. We must avoid the multiplier `31 Q⁻¹ mod 400`: that would give a genuine divisor `31 mod 400` of N, hence a price-five tie to which the second row of §5.2 applies, lowering to three. The forbidden multiplier lies in the subgroup `1 mod 16` of order five. Every listed multiplier generates a subgroup containing those five elements, since its mod-25 component is nontrivial. Thus on adding it the set of attainable products strictly grows: if unchanged, the set would contain that whole subgroup, as it includes the identity. Starting at size one, never exceeding nine, there can be at most eight such occurrences.
+
+This proves `4+3+8=15`. ∎
+
+## 11. Round two: equal-cost propagation at three, then both types of exit
+
+This move changes the product as well. Start at the symmetric unbroken three, `qQ=1+36p` as in (15). For either orientation put `m=(5q+1)/12`, integral since `q≡7 mod 12`. For **each** factorization
+
+    m=(15c−1)(20a−3),       c,a≥1,      put k=16c−1.                (19)
+
+There is a price-three replacement with diagonals `q,Q+180p` exposing k as a rectangle label. Thus even a *single* wrap index j in `XY=36+4jq`, namely 45, can give many different labels. If this were a global minimum, all these replacements would be global minima too, regardless of their letter lengths. The new label need not come from any turn of the old rectangle.
+
+**Proof.** In §5.2's notation take
+
+    L=(a,2,1,1,9c,1),     M=(c,4,1,4a,1,1).
+
+The continuants on doubled powers satisfy, writing `d=15c−1`,
+
+    K(L)=K(M)=48da−108c+7=q,   X=24d,   Y=(15q+3)/(2d).
+
+Indeed the last four powers of L give `108c−7`, the last three `72c−4`; the first three of M give `2d`, the first two k. The recurrence now gives the identities. Thus `XY=36+180q`, and appending and reversing as below (12) proves the price and the diagonals. At `E(6,4)` reversal gives exactly the continuant of the first two powers of M, i.e. k. This is a **boundary** of the new rectangle, not a purported interior additive hit on the old one. If `k≤min(U,V)` it is absent from the old rectangle: by (11), the coefficients of U,V in `E(i,j)−1` are `i(1−j/6), j(1−i/6)`, nonnegative with sum at least one except at the two unit corners (minimize in j for each i). ∎
+
+**Actual payment.** A sufficient static exit at the new label is `k|16p+1`. This is precisely the classical ★ test with `(u,C)=(c,4)`: it gives `B=(p+c)/k` integral, `p=16cB−c−B` and
+
+    4/p = 1/(4cB) + 1/(4cp) + 1/(4Bp),
+
+where `4cp=p(k+1)/4`. If also `p≡1 mod 8c` and `k<p`, both Types I and II pay at the **same additive denominator** `S=(p+k)/4`. Write `S=2c b`. Since `4(2c)²+p≡c+p≡0 mod k`, one has `b≡−2c mod k` and `A=2b|S` satisfies `4A≡−1 mod k`. Explicitly use the two pairs
+
+    (d₁,d₂)=(p(2c)²,p b²)    and    (p²A,S²/A).
+
+Each has product `(pS)²` and both entries are `−pS mod k` (`p≡4S mod k`). Thus `1/S` plus the two unit fractions with denominators `(pS+d_i)/k` sum to `4/p`. The first pair gives two p-multiples, the second just one, since `S<p` and `k<p`.
+
+For example at the control in [DIAMOND §5](DIAMOND.md) (`0524054c3`), `p=62253361`, `q=47119,Q=47563` are all prime (trial division through their square roots suffices). The original pair is `(3927,1,1,1,1,1,3964)` and its reverse. Neither diagonal has a factor to transfer to the other while preserving two nontrivial factors. But `c=2,a=34` in (19) gives exactly
+
+    (34,2,1,1,18,1,8050038),     (459776,1,1,136,1,4,2).
+
+Here k is 31, `16p+1=31·32130767`, `p≡1 mod 16`, so all three payments apply. This check is by direct substitution, not by assuming completeness of any enumeration in DIAMOND.
+
+**Many simultaneous fresh paid labels, even with the two-ended locks.** For every sufficiently large X, at `X^(1−o(1))` distinct hard primes `X<p≤2X`, `p≡1 mod 840`, the same three has (9) with `H=⌊log X⌋`, all of §4's applicable lock conclusions, both §5.3 exclusions, and at least `n₀=⌊√(log log X)⌋` different factorizations (19). Their labels are distinct and absent from the original rectangle, and **every** label gives all three payments above. In particular every static window at an old label 3 mod 4 can miss while a growing number of static windows on this single equal-cost wrap pay. The p-class imposes the ★ and additive payments; in particular each constructed prime already has global winding one. The point is that these paid labels appear on equal-cost refits despite the original locks, not a lower bound for supply at an arbitrary p. We do not exclude every additive window of the original rectangle.
+
+**Proof.** In §6 take `R=3` and exponent `B₀=1` for `H=⌊log X⌋`, replacing the auxiliary 11 and 19 prescriptions by the following ones. For `1≤i≤n₀` take
+
+    c_i=840·2^i,    d_i=15c_i−1,    k_i=16c_i−1,    K_* = ∏ k_i.
+
+Both `k_i,d_i` are −1 modulo each of 2, 3, 5, 7. Use the unit p-class `p≡1 mod 8c_{n₀}`, `16p≡−1 mod K_*`, of modulus `𝔡=8c_{n₀}K_*`. Prescribe m to be `3 mod 100` and divisible by `Z=7 K_* ∏ d_i`; Z is coprime to 100. This gives q by `q=(12m−1)/5`, a unit class `7 mod 240` lifted to modulus `240 Z`. Only `3 mod 20` and divisibility by the `d_i` are needed in (19); the stronger prescriptions fix a unit q-class also at 5, 7 and all primes of `K_*` without choices (`5q≡−1 mod Z`). Use for ABL the q-modulus `𝔠=lcm(240 Z,12𝔡)` by lifting to a unit class. Since `K_*` divides both arguments of the lcm, `𝔠𝔡≪c_{n₀}² K_*² ∏ d_i`. Each of `K_*` and `∏ d_i` has logarithm at most `(log 2)n₀²/2+O(n₀)`, so `𝔠𝔡≤(log X)^1.1` for sufficiently large X. Since `𝔡|𝔠`, these are precisely the unit-class and polylogarithmic size hypotheses needed in §6 with a fixed exponent. Differencing as there gives main term `≫ρ² X/(𝔠𝔡)≫X/(log X)^C` for a fixed C. The same error, prime-power, multiplicity and §5.3 estimates therefore give the stated number of primes.
+
+Each `d_i≡−1 mod 20` divides m and `m/d_i≡−3 mod 20`, giving a positive a in (19). All `k_i=X^o(1)` are below `min(U,V)≍√X`, and the p-class ensures both payment tests for each i. This proves the assertion. ∎
+
+**What remains.** Even on the unbroken three the factor bottleneck has moved to two different integers: the congruence-restricted factors in (19), then the actual additive or static inventory at the resulting labels. Primality has not been shown to force this compatibility. The unbroken five restrictions do not exclude prime or almost-prime diagonals, and there is no reduction here to unbroken pairs in general. Ordinary ES remains open.
