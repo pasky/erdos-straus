@@ -1,0 +1,70 @@
+# SYNC — synchronize the first returns, not just the padded ones
+
+## §0
+
+Result: At every sufficiently large prime `p≡1 (4)` all ordered factorizations in all `0<e≤c_ε√p` windows occur as starts at **one common subpower odd winding**, simultaneously with arbitrary finishes from the same pool, without internal O visits even after retiming; the symmetric choices can all use one negative Fricke midpoint.
+
+Label: PROVED rel. [CONTROL](CONTROL.md) §§1,4–5 (at `f6bf5b9ce`, in particular the explicit ordinary arms), [FREEFORM](../z123/FREEFORM.md) §§6–12 including (14) and the Duke input for generic negative midpoints, [THREE](../z122/THREE.md) §8, [SWITCH](../z121/SWITCH.md) §§1–2 and the cited positive graph and winding dictionary of [EISEN](../z114/EISEN.md) §§5,6,8,10,13. No claim about effective constants.
+
+Scope: First return means no internal O, **not** absence of E. There is deliberate padding away from O. No minimality, not even among first returns. No assertion of a successful window or a proof of ES.
+
+Review: none; cross-review owed.
+
+Triage: NULL for forcing; structural supply lemma.
+
+STATUS delta: none
+
+|Screen|Application|
+|---|---|
+|F1 odd squares|The negative midpoint uses the prime-level nontrivial sheet. A formal positive rectangle alone does not give that sheet.|
+|F2 numerator eight|The two width-two shears give 4, with no control of even multipliers; no claim at 241 or for 131.|
+|F3 composite|Both the transport and the exclusion of a projected intermediate O use primality. The unit three at 4545 does not descend to one ([MIN](MIN.md) §4).|
+|F4 restricted|Even symmetric cost one would give only `II₁`, absent at 3361; the windings here need not be one.|
+
+At one prime, this tests the supply premise behind [CORNERS](../z125/CORNERS.md) §§2–3. No inference from local data to a divisor. The point is to separate the **first-return** requirement from the still missing **minimum** requirement. The obvious synchronization by summing distinct costs revisits O. We move the copies to E and protect their long runs individually against a visit back to O.
+
+## 1. Statement and common endpoint
+
+Normalize both positive tapes to start at O with `A=[1,0;2,1]`, `B=[1,−2;0,1]` as in CONTROL §1, using powers, not doubled digits. Write `w(P)` for the total number of switches **internal to the two words** of a directed path P. On a nonempty O return the winding is `w(P)/4`. At a concatenation the only extra switches come from the two boundaries. Star reverses the order of the path, reverses and interchanges the normalized tapes and transposes the relative cell matrix. Color exchange `σ` conjugates the relative chart by `S=[0,−1;1,0]`, interchanging A and B on each normalized tape. It preserves directions and exchanges `O=diag(p,1)` with `E=diag(1,p)`. It commutes with star on cells and words.
+
+**Theorem.** For each `ε>0` and all sufficiently large primes `p≡1 (4)`, put
+
+    I = {(u,s): u,s positive integers, 0<d=4us−p≤c_ε√p}.
+
+For suitable `c_ε>0` there is one odd `j≪_ε p^ε` and a collection of directed paths `H_i:O→M`, `i∈I`, to the same negative midpoint. For **every** `i=(u,s), k=(v,t)` in I the return `H_i H_k*` has winding j, starts with exponents `(u,s)` and finishes with `(t,v)`, with no internal O visit under any retiming. Thus `H_i H_i*` is symmetric. Since I is closed under interchange, the finishes are independent. In particular this gives the full divisor set in CORNERS at one j, even restricted to first returns through M.
+
+Take `0<δ<min(ε/3,1/8)` and work at switch and short-connector scale `O_δ(p^δ)` until §3. Use the hierarchy for CONTROL §4 with exponent δ. We may choose a negative midpoint
+
+    M=[−U,z;z,−K],      UK−z²=p,      U,K≡3 (4),       |z|<min(U,K),
+
+with both M and `M′=σM` ordinary and `U,K≪_δ√p`. Indeed FREEFORM §12, “Generic negative midpoints”, puts all but an arbitrarily small fixed fraction of the matrices in a fixed compact with ordinary witnesses, for large p, by choosing the compact cutoff large and the first tolerances small. The involution `(U,K,z)↦(K,U,−z)` permutes that list of all negative midpoints. Take the exceptional fraction below 1/3 and intersect. Choose the hierarchy to handle also the arm compacts in CONTROL §4, then decrease `c_ε` for ordinary clearance there. The bounds on U,K follow from the compact witness `(z+i√p)/U` and its transform. Both cells are fixed by star.
+
+By FREEFORM (14) we have fixed connectors `C:M→M′` and `D:M′→M` of `O_δ(p^δ)` letters, and at M a directed loop L of that size going to the opposite signed lift. It has at least one switch on **each** tape: if one word were empty so would be the other by `Y=M X M⁻¹` for the f and original g words X,Y. A pure power on f of length a would force `p|2aK²` or `p|2aU²` by the lower-left or upper-right entry of Y, impossible at this size. Apply the same argument to `M⁻¹` for g. In particular the words of L have fixed first and last letters, and `σL` has the same properties at M′. Enlarge C at both ends by L and `σL` respectively, and D similarly, so both connectors contain both letters on both tapes. Paths are concatenated downstairs; the chosen lifts serve only to obtain the short paths.
+
+## 2. Protecting both long second runs
+
+For each i take `P_i:O→M` from the actual arm (6) of CONTROL §4 for the two prescribed starts, followed by (14) to M and the fixed L. Thus each tape starts `A^u B^b` or `A^s B^c` with the A-run exact. The only runs not known to be `O_δ(p^δ)` letters are these first two on each tape. The total switches are `O_δ(p^δ)`. All final letters on a given tape agree across i by L.
+
+Here the **upper** bounds in the arm construction matter. With `x=2s,y=2u,T=p/d²`, its initial translations satisfy `2b₀=2s/d+T/h+O(1)`, `2c₀=2u/d+O(1)`, `h>2`. Including mergers with all short continuations gives
+
+    b ≤ s/d + p/(4d²) + O_δ(p^δ),      c ≤ u/d + O_δ(p^δ).              (1)
+
+In particular no projected E is reached on either of those B-runs. On f, after v B letters this would require `4uv≡1 mod p` (bottom-right entry of `A^u B^v`, SWITCH (1)). Thus `dv≡s mod p`. But `0<s<p`, `d≥3` and `(s,d)=1`, so the least positive candidate is at least `(s+p)/d`, strictly greater than (1), uniformly since `p/d≫√p`. On the normalized second tape exchange u and s. This projected test does **not** require a paired instant of simultaneous switches.
+
+Consequently in `Q_i=σP_i:E→M′` the initial B-runs can be long, but the only possibly long A-runs, the next runs, are free of projected O on their respective tapes. The same holds in `Q_i*` read backwards from E with tapes exchanged. These A-runs cannot merge past the other end of the piece, because L contains both letters on each tape. More explicitly the second run of P may absorb an initial portion of L, but a B-run cannot absorb all of L; the latter contains A. The projection assertion for a copy inside a longer path follows from starting it at the **actual** E cell, or taking the star of the path for a reversed copy. Projected visits depend only on the corresponding one-tape prefix; retiming cannot introduce a new one (SWITCH §2).
+
+## 3. Use a copy of every other switch count
+
+Fix one index 0 from I (the row `d=3` is present). Set `a_i=w(P_i)=w(Q_i)`. At M use the loops
+
+    B_i = C Q_0* Q_i D.
+
+The first letters of each loop agree, as do the last. All joins inside have fixed ending and starting names, since the `Q_i` start B on both tapes and end in the fixed letters of `σL`. Hence `w(B_i)=a_i+constant`, independent of i apart from the displayed term.
+
+For each distinct value of `a_i` select one representative. Form `H_i` by following `P_i` by one `B_l` for **each** representative other than that of the value `a_i`, in any order, and finally L. The number of loops is fixed, at most `O_δ(p^δ)`. Thus `w(H_i)` is constant: the variable terms sum to the sum of the distinct values, and all boundary corrections including the empty-loop case are independent of i. The cost is `O_δ(p^(2δ))`. All `H_i H_k*` therefore have the same winding since the middle letter names are fixed too. This is odd: for `k=i`, THREE §8 gives a symmetric odd return through the negative M (`diag(p,1)γ=Y M Yᵀ` has negative diagonals). This proves the required switch and endpoint claims.
+
+Finally any internal O visit would split the return into two nonempty O returns. On each tape it is strictly inside an A-run other than the two exterior runs, since both returns use both letters and start and end A. If the second return starts with powers r,t, then `4rt>p` by positivity at its `(1,1)` cut. Thus at least one such internal A-run has length `>√p/2`. Outside the protected runs in §2 this is impossible: the only other unbounded-scale A-runs are the **exterior** runs, and the sum of all the short portions is `O_δ(p^(2δ))=o(√p)`. On a protected run even a projected O is impossible. This excludes every retiming. ∎
+
+## 4. Limit
+
+The construction is deliberately not a mechanism for lowering the winding. The E loops can be discarded if synchronization is not required, and at an unrestricted minimum odd return there can be at most one intervening projected E visit (SWITCH §2). At `p=231961`, offset 27, even the full divisor set misses the two target tests (CONTROL §5); this finite observation does not require the asymptotic theorem at that p. What needs explanation is selection **at minimum cost**, or payment after a change of window or type, not why a pair of well-chosen starts is available.
