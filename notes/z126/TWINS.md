@@ -4,7 +4,7 @@
 
 Result: The CORNERS two-parameter family pays at a different trace. But outside `O(T^{1−10⁻⁶})` primes `p≡1 (4)` in `[T,2T]`, neither integral slot of **any** two-mark inverse packet, **even unreduced**, occurs anywhere in any ES solution. The same exclusion holds for every inverse packet of trace parameter `N≤T^{1/100000}`, with no mark multiplicity hypothesis.
 
-Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1–3 (packet and marked-word conventions, and two distinct reduced orbits imply two marks), ordinary Elsholtz–Tao prime parametrization as in [GEOM_LATTICE §2](../z84/GEOM_LATTICE.md), the divisor bound, PNT, finite-field polynomial Weil bound, Erdős–Turán and van der Corput second derivative estimate. No conjectural input; in particular **no** sieve for representations of primes by varying quadratic forms, GRH, or estimate from SEED. The tail in §3 counts possible inputs without even sieving for primality.
+Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1–3 (packet and marked-word conventions, and two distinct reduced orbits imply two marks), ordinary Elsholtz–Tao prime parametrization as in [GEOM_LATTICE §2](../z84/GEOM_LATTICE.md), the divisor bound, PNT, finite-field polynomial Weil bound, Erdős–Turán and van der Corput second derivative estimate. No conjectural input; in particular **no** sieve for representations of primes by varying quadratic forms, GRH, or estimate from SEED. The tail in §3 counts possible inputs without even sieving for primality. The extension §§8–9 gives crossed Type II and Type I payments on explicit subfamilies, and independently switchable tests at a positive lower relative density of primes in every fixed reduced progression within `1 (4)`, separately with twins and singletons (PROVED rel. in addition to Dirichlet, quadratic ideal theory and the prime ideal theorem in narrow ray classes; no uniformity in the progression).
 
 Scope: Prescribed-p payment on a subfamily; a power-saving **upper** bound on the transfer method, not on soluble primes, not an all-p supply theorem, and not an assertion that every prime has even one inverse packet. No statement about forward or shortest words. No priority claim.
 
@@ -183,3 +183,74 @@ where b denotes its dyadic size. This uses (12), which localizes the second deri
 By §§4–6 and the parameter count in §4 the small-trace exceptional set is `≪T^{.984}`. Apply (5) with `Y=T^{1/100000}`. Since `1/600000>10⁻⁶`, this proves the §0 claims. In particular, even if a twin trace is supplied by another theorem, any proof that insists on **one old integral denominator** (or on one of the two marks having reduced root 1, which supplies both) can only pay at a power-sparse set of primes. This includes OFFAXIS (7) on both sides, after every exchange. It does not exclude using both inventories to design a **new** denominator.
 
 There is no implication from such an upper bound to ES at a prescribed prime. At a single mark the tail argument fails: the divisibility and growth (3) cost a second reflection. In particular a Type I solution itself supplies a one-mark packet with `r=1`; the exclusion says it must generally be at a large trace, not that there are no solutions.
+
+## 8. Leaving both slots: a weighted middle and a singleton counterpart
+
+Here are **positive** transfers with their divisibility costs. The cubic parametrization below was also independently found by the director. Put
+
+    v≡3 (4),   S=4K n² v²,   A=S−1,   H=S+1,   h=vH.
+
+**Cubic pair.** In (4) swap x and y if needed to get `x+nv r≡0 mod H` (since `x+y=nh r`). Then
+
+    b=x,    a=(r−4Knv b)/H,    w=b+nv a=(b+nv r)/H,
+    r=4Knv w+a,    r′=4Knv b−a,
+    pv=4K A b w−H a²,    F_b=(4K w²+a²)/v,   F_w=(4K b²+a²)/v.       (13)
+
+Here a is an odd integer of either sign. Indeed `nv` is a unit mod H and `4Kn²v²≡−1 mod H`. Substitute in (2) to get (13), where `F_b=4Kn b r−p` and `F_w=4Kn w r′−p`. In particular `r′>0`. Conversely given b,w positive, `w=b+nv a`, and the equation for pv, these identities imply positivity of both roots. Setting the other ends to `nh r−b` and `nh r′−w` gives the packet equations, including positive ends. We still require `(a,v)=1` and `p∤H` here to give coprimality with h: the roots are `±a mod v` and `4Knv` times b,w respectively mod H; neither b nor w can share a prime of H by (13). For a supplied OFFAXIS packet these conditions already hold. For a converse construction require K squarefree and `p≡1 (4)` prime, as before.
+
+These two packets are in *different* orbits. Modulo v the two `τ=−Kx/r mod h` are opposites since `b≡w (v)`, while modulo H they agree. All these residues are units, and the two exchanges only negate τ. Thus neither orientation nor reduction can identify them. One need not assume that both displayed packets are reduced.
+
+Let `t=K n² v` and `B=4K b w−a²`, so `A=4tv−1`. Cross the two inventories **before** testing divisors:
+
+    pv+2a²=A B,    (b X_b + w X_w)/(b+w) = t B,                        (14)
+    X_b=Kn b r,    X_w=Kn w r′.
+
+The first identity is immediate from (13); in the second, the correction to `4Kt b w` is `Kn a(b−w)=−t a²`. If `2a²|t`, the weighted middle itself is an ES denominator. More generally let `c>0`, `a²≡c² (A)`, `2c²|t`, and put
+
+    B_c=(pv+2c²)/A = B+2(c²−a²)/A.
+
+Then the Type II solution is
+
+    (t B_c,   p t v,   p t v B_c/(2c²)).                              (15)
+
+Multiply the sum of reciprocals by `p t v B_c` to see `pv+B_c+2c²=4tv B_c`. This uses a true parity condition, not just the root's square class. Taking `c=|a|` gives (14)'s payment; `c=1` works for even t when `a²≡1 (A)`, even if `a²` is huge. The transfer by itself does **not** solve all cubic pairs (for the CORNERS parameters t is odd). When `v|K+1`, the separate test `a²≡1 (4K)` gives (1) with the opposite factors 1 and K since `pv≡−a² mod 4K`.
+
+**Middle control (direct substitution).** `K=17,v=7,n=2,b=194,a=1` gives `w=208,r=198017,r′=184687,h=93303`, both roots prime to h, and `p=5224060249≡289 (840)` (primality by trial division through 72278). The two slots `1306120132,1306106464` give `X=1306113060` strictly between them in (14). Here `t=476`; use (15). The `1,K` Type I payment at v is unavailable since `7∤18`. This is a fixed example, not a check of the asymptotic in §7.
+
+**Singleton.** Now take an arbitrary inverse packet at `h=v` instead. For comparison with (14) put
+
+    δ=r−2Kn v x,     D=K n² v²−1=N−1,
+    pv+δ²=4K D x².                                                    (16)
+
+This is square completion, not a second mark. For **even** n and `δ²≡1 (D)`, set `t₀=Kn²v/4`, `B₀=(pv+1)/D`. Since `D=4t₀v−1`, the same addition gives a Type II triple
+
+    (t₀ B₀,   p t₀ v,   p t₀ v B₀).
+
+Again if `v|K+1`, `r²≡1 (4K)` suffices separately for Type I at 1 and K in (1). For prime v this is necessarily a singleton by (3). Neither this square completion nor (14) is a source theorem at a given prime. They isolate exact residues in different moduli; the next argument shows why the other test cannot simply be deduced from either one.
+
+## 9. The two exact tests can be switched independently
+
+**Theorem.** Fix any reduced class `p≡p₀ (M)`, `4|M`, `p₀≡1 (4)`. There are fixed parameters `K,n,v` as in §8, v prime, such that in this class all four truth patterns occur on sets of primes of positive lower relative density for each of the following **separate** experiments:
+
+* Two different reduced orbits at `h=vH` supplied by (13). The tests are `4K|pv+1` and `A|pv+2`, respectively the `1,K` Type I payment and the `c=1` version of (15).
+* A single orbit at `h=v` with the tests `4K|pv+1` and `D|pv+1` in the singleton paragraph.
+
+In every pattern, one may require that **no** ES solution uses **any** of the old integral slots at that trace, including every unreduced branch. In the patterns with a pass, there really is a transfer to new slots. No claim of necessity of either test, no joint prescription between experiments, no expansion or primality hypothesis about varying parameters. In particular these are nonvacuous obstructions to retention *even with supplied twins* in each hard class. Compare [SEED](SEED.md) for a different question: primes with **no** twin at any trace.
+
+**Elementary setup.** Take `n=M`, a prime `v≡−p₀⁻¹ mod M` and then a prime `K≥5`, `K≡−1 mod v`, `K∤M`, by Dirichlet. Thus `v≡3 (4)` and `v∤M`. Write `s₀=(v+1)/2` and take `b=v z+s₀ a`. Consider the following two integral binary quadratic forms in `z,a`:
+
+    Q₂=(4K A b(b+nv a)−H a²)/v,     Q₁=4Kn b a−(4K b²+a²)/v.          (17)
+
+The subscripts are the intended numbers of orbits. Integrality uses `4K s₀²≡−1 (v)` and `A≡−1, H≡1 (v)`. Each form is primitive. Its leading coefficient is respectively `4K A v` and `−4K v`; the constant-in-z coefficient is odd, and is nonzero modulo each odd prime of K (also of A in the first case since `H=A+2`). The mixed coefficient modulo v is `−8K s₀`, nonzero. The discriminants by expansion are `16K(N−1)` with `N=Kn²(vH)²` and `N=Kn²v²` respectively. These are positive nonsquares since K is prime and coprime to `N−1`.
+
+Use these congruences, compatible by CRT in `z,a`. In both experiments impose `a≡1, b≡0 (M)` so the value p is `−1/v≡p₀ (M)`. At v set `a≡1` and choose z to make the value a unit (the mixed term is nonzero). Set `a≡1` or `2 mod K` as the first test is to pass or fail, using `pv≡−a² (4K)` and a odd. Independently set `b≡0` and `a≡1` or `2 mod A` for the second test at `Q₂`, or `mod D` for the second test at `Q₁`. Here `A,D` are odd, larger than 3 and each coprime to `M v K`; they are not used simultaneously. The values are units there since `pv≡−2a² (A)` or `pv≡−a² (D)`, respectively. This switches exactly the indicated tests.
+
+The prime representation fact below gives a positive lower relative density of primes represented in each prescribed vector class. Discard finitely many primes dividing the parameters. In `Q₂=p`, b and `w=b+nv a` have the same strict sign by (13); in `Q₁=p`, b and a likewise. Negate both variables if necessary, preserving the square tests and all required units. The first construction now gives (13), the second gives a packet by `x=b,r=a,y=nv a−b` (positivity follows from `4K b y=pv+a²`). The claims on orbits follow from §8. All traces are fixed independently of p, so deleting the exceptional sets in §7 costs zero relative density. ∎
+
+**Prime representation fact (relative to the prime ideal theorem in narrow ray classes).** A primitive integral binary quadratic form Q of positive nonsquare discriminant Δ, on any specified vector class modulo L at which its value is a unit mod L, represents a positive lower relative density of rational primes on that class. Here are details accounting for possible nonmaximal order and signs. Compare the imaginary quadratic construction in [RAW §2](../z112/RAW.md).
+
+By a unimodular change of variables give Q a positive leading coefficient e coprime to Δ. Indeed choose a vector making Q a unit at each prime dividing Δ (primitivity and evaluation at `(1,0),(0,1),(1,1)` suffice), take a CRT lift in the open positive cone by rounding a large vector there, and divide by the vector gcd. Complete to a basis and transform the specified class accordingly. Write `Q=e u²+B u w+C w²`, `β=(B+√Δ)/2` in the maximal order O. Its order `ℤ[β]` has index f with `f²|Δ`. The ideal `I=(e,β)` of O has norm e: reducing modulo e gives the same ring as in `ℤ[β]` since `(f,e)=1`, and further killing β leaves `ℤ/e`. Hence `[I:eℤ+βℤ]=f`.
+
+Choose a representative `u₀,w₀` of the prescribed class with Q-value prime to `LΔ`, again by CRT at additional primes. For `α=e u₀+β w₀` one has `Norm α=e Q(u₀,w₀)`. The integral ideal `J₀=(α)I⁻¹` has norm `|Q(u₀,w₀)|`. For convenience take the representative in the positive cone too. In its narrow ray class modulo `LΔ O` take degree-one prime ideals J; up to norm Y these number `≫Y/log Y` since higher degrees cost `O(√Y)`. Then `J/J₀=(γ)` with γ totally positive and γ congruent to 1 locally at the ray modulus to its full powers. Thus `γα∈I` and `γα−α∈LΔ I` by localization. This last lattice is in `L(eℤ+βℤ)` by the index calculation, so `γα=e u+β w` in the required class. Its norm is `e Norm J`, with positive sign. At most two such primes J lie over a rational prime, proving the fact. ∎
+
+**Remaining gap.** The shifts in §9 are fixed by design. At an arbitrary prime no source of either congruence is given. Even for a supplied cubic pair the weighted middle may require a genuine new factor: the conditions on c in (15) ask for a square divisor `2c²|t` whose square residue is the prescribed one modulo `4tv−1`. One can change that modulus by factoring `pv+2a²`, but a method must then still control the new residue and divisibility at this same p. The old slots are not a general fallback.
