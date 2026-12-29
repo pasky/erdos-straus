@@ -2,13 +2,20 @@
 
 ## §0
 
-Result: At the minimum H>1 after deleting the first and one later digit, exchanging negative divisors shortens a word with all-two remaining blocks unless `H≡2 mod 4` and the shift has a specified factorization (§1.1). Below price five this pays ES. At five there is an exact alternative: pay or get the full paired table (4); on the z126 `R=5` prefix the small determinant-two trial always has a remote partner of the same determinant, even before testing for payment.
+An **active shift** `ap+b` has a positive divisor with Legendre symbol −1 at p. Its **price** is `ab` and the least such price is H. An **exit** is a sufficient test for an ordinary ES solution; a trial **pays** if it passes the indicated test.
 
-Label: PROVED (elementary, quadratic reciprocity, the split of [Z68_SIGN §2](../../Z68_SIGN.md), [TRYHARD §2 NF1](../z113/TRYHARD.md) and the five-slot decoder [DEDEKIND_ES §4](../../DEDEKIND_ES.md); for the application take the inputs of [z126 WILD §§1,6–7](../z126/WILD.md), not a new supply theorem). EVIDENCE for §4 (one exact trial-division and Euler-criterion engine).
+Result: If a minimizing shift with `H>1` has a trial of length `a+b`, some other negative divisor of that shift gives a strictly shorter word unless the shift is saturated (§1.1), which forces `H≡2 mod 4` and a specified factorization. Below price five there is an ES exit. At five there is an exact alternative: pay or get the full paired table (4). On the z126 `R=5` prefix the small determinant-two trial always has a remote partner of the same determinant, even before testing for payment.
+
+Label: §§1–2.1 PROVED (elementary, quadratic reciprocity, the split and decoder credited below and [TRYHARD §2 NF1](../z113/TRYHARD.md)). §3 PROVED relative to [z126 WILD §§1,6–7](../z126/WILD.md), including the full dependencies there: Elsholtz–Tao and `Z66_UCOVER` as in its §2, divisor bound, elementary quadratic ideal theory, reciprocity, fixed-AP PNT, Bombieri–Vinogradov, Mertens and the semilinear and upper-bound sieves for option (a), Linnik for (b). That source had two ACCEPT-WITH-FIXES reviews, fixes not re-reviewed. No new supply theorem. §4 numerical examples CERTIFIED (trial division and Euler's criterion, lane engine and independent Opus replays below); the final question is open.
+
+Credit: (1) uses [Z68_SIGN Lemma 1(ii), (iv)](../../Z68_SIGN.md) for the cut and converse construction respectively. The `H≤4` payments are small-shift applications of [DEDEKIND_ES Cor. 4.6 and Thm 4.5](../../DEDEKIND_ES.md), not a claim of a new ES family.
 
 Scope: Ordinary primes in the six Mordell classes. The deleted-digit minimum, global HJ length, and [MIRROR §18](../z111/MIRROR.md) determinant minimum are different objectives. Under failure of the five-slot test at price five the determinant-two labels in (4) attain the latter two global minima. No existence of such a failure is asserted. No implication to or from winding minimization; no proof or disproof of ordinary ES.
 
-Review: none
+Review: cross-model, two hostile Opus audits of `7e7077977`, both ACCEPT-WITH-FIXES. Both checked §§1–3 line by line and F2/F4 by hand, taking the cited inputs as given, replayed the lane script and independently checked the §4 examples and directed ceilings. Required fixes incorporated here, not re-reviewed. No reproof of z126, numerical realization of its asymptotic construction or priority check.
+
+* [Opus A](../../data/z127/xreview/REVIEW_WILD_OPUS.md), `b6ffba3df`: independent all-label/all-cut check below 60000 (165 Mordell-class primes); shift-side checks below 3·10⁶ plus 32044321 including the saturation test, active price-five alternatives, tables and NF1 searches. See report §1 for coverage and the unobserved two-nonempty-block saturation case.
+* [Opus B](../../data/z127/xreview/REVIEW_WILD_OPUSB.md), `0377d701e`: independent all-label/all-cut check below 25000 (69 Mordell-class primes); shift-side checks below 1.5·10⁶ including 30145 label reconstructions, saturation and price-five tests; §3 arithmetic sanity check on 338 primes below 3·10⁶, not the prefix theorem. Independent §4 checks include both paths and their stated lengths and shifts.
 
 Triage: NULL (partial descent; unpaid paired case)
 
@@ -25,11 +32,11 @@ STATUS delta: none
 
 ## 1. Two deletions
 
-Write `χ=(·/p)` and let `l` be the least positive nonresidue. Let `λ(p)` be the least HJ length of `p/q` at negative labels `1<q<p`. In particular `l≥11`. Use negative continued fractions (HJ), entries at least two, continuant K, `K(empty)=1`. For every `1<q<p` with `χ(q)=−1`, take the HJ word of `p/q`. Delete its **first** letter and one other letter, paying the product of the continuants of the two remaining blocks, not the continuant of the concatenation. Let H be the minimum. The first deleted letter is a choice of orientation: reversal is another trial. This is a global minimum, not a local rescaling rule as in [Z68_SIGN §10](../../Z68_SIGN.md).
+Write `χ=(·/p)` and let `l` be the least positive nonresidue. In the six Mordell classes 2, 3, 5 and 7 are residues, so `l≥11`. Use negative continued fractions (HJ), entries at least two, continuant K, `K(empty)=1`. Let `λ(p)` be the least HJ length of `p/q` at negative labels `1<q<p`. For every `1<q<p` with `χ(q)=−1`, take the HJ word of `p/q`. Delete its **first** letter and one other letter, paying the product of the continuants of the two remaining blocks, not the continuant of the concatenation. Let H be the minimum. The first deleted letter is a choice of orientation: reversal is another trial. This is a global minimum, not a local rescaling rule as in [Z68_SIGN §10](../../Z68_SIGN.md).
 
 **Lemma.** One has exactly
 
-    H = min { ab : a,b>0,  ap+b has a divisor q with χ(q)=−1 } < l.      (1)
+    H = min { ab : a,b>0,  ap+b has a positive divisor q with χ(q)=−1 } < l.      (1)
 
 At **every** minimizing pair `a,b` one has `(a,b)=1`. For every such q, `d=(ap+b)/q` also has `χ(d)=−1`, and both q and d are strictly between `ab` and p. Both `p/q,p/d` realize (1), with the same block continuants a and b. The two labels need not be distinct.
 
@@ -39,7 +46,7 @@ Put `r=[−p]_q`. Cutting the word `q/r` at the second deletion gives `ar≡b mo
 
     a′=[−q/b]_a,   b′=[−q/a]_b,    t=(q+a′b+ab′)/(ab),                (2)
 
-with the residue zero at modulus one. These are unit residues at larger moduli, since `(ab,ap+b)=1`. The integer t is at least two since `q>ab`. Form the reversal of `HJ(a/a′)`, then t, then `HJ(b/b′)`, taking `1/0` empty. The split identity gives numerator q and denominator `r` by the congruence above. Prefixing `(p+r)/q` proves the assertion. This works anew with d. ∎
+with the residue zero at modulus one. For `a>1`, a′ is a unit modulo a; for `b>1`, b′ is a unit modulo b. This follows from `(a,b)=1` and `(ab,ap+b)=1`. The integer t is at least two since `q>ab`. Form the reversal of `HJ(a/a′)`, then t, then `HJ(b/b′)`, taking `1/0` empty. The split identity gives numerator q and denominator `r` by the congruence above. Prefixing `(p+r)/q` proves the assertion. This works anew with d. ∎
 
 Thus to seek a shorter negative word one may use **every** negative divisor of a minimizing shift. Before invoking any existence at a target length this gives an exact comparison. Write `L(n/x)` for HJ length. For `p/q` the length is `2+L(a/a′)+L(b/b′)≤a+b`. At `n>1`, `L(n/x)≤n−1` with equality only at `x=n−1`; otherwise `L(n/x)≤(n−1)/2`. Indeed the all-two word of length j has continuant `j+1`, and increasing one digit adds at least j by the two flanking continuants.
 
@@ -55,7 +62,7 @@ Indeed the displayed congruence gives D and `0<D<k`; the block in (2) uses `[−
 
 ### 1.1 A strict drop at fixed product
 
-Fix a minimizing shift `n=ap+b` with `H=ab>1`. Say it is saturated if **all** its negative divisors q give `L(p/q)=a+b`, i.e. both blocks consist of twos, allowing empty blocks. Unless it is saturated a trial attaining that upper bound can drop by at least `(min{j∈{a,b}: j>1}−1)/2` in length, by changing only the divisor of n and rebuilding (2).
+Fix a minimizing shift `n=ap+b` with `H=ab>1`. Say it is saturated if **all** its negative divisors q give `L(p/q)=a+b`, i.e. both blocks consist of twos, allowing empty blocks. If it is not saturated, some negative divisor q of n gives `L(p/q)≤a+b−(j−1)/2` for some `j∈{a,b}`, `j>1`, by (2) and the length bound for a block that is not all twos.
 
 **Test.** Saturation is equivalent to the following prime-occurrence list:
 
@@ -96,7 +103,7 @@ At `H=5` take **either active shift**, i.e. `6m=p+5` or `6m=5p+1` with a negativ
 
 **Proof.** For any negative divisor Q of m not `1 mod 5`, multiply by one of `1,2,3` to get residue four. This is a divisor of `6m` and stays negative. Here 5 cannot divide `6m`. Thus in a miss every negative divisor of m is one modulo five. There is a negative prime factor of m since `χ(6)=1`. Any positive-sign prime factor can be multiplied onto it, proving the same condition on that prime. Conversely `1,2,3,6` avoid four modulo five. On primes of m now `χ(Q)=(−5/Q)=(−1/Q)`, so the negative divisors are exactly U. Also `χ(m)=+1`; the labels in (4) are distinct since `(m,6)=1`. Equations (3) give the table. If U is a singleton, each negative prime factor equals its own complement, giving the square claim and its converse. ∎
 
-The full five-slot failure `λ(p)>3` at such an active shift would therefore imply **both** `min D=2` and `λ(p)=4`, unrestricted on the negative labels, with every `2Q` in (4) a simultaneous minimizer. Indeed `D=0,1` pay by length two or three. This implication is under failure, not a claim that unmatched trials in (4) demonstrate such failure. In particular there is no selection of a good three-letter word just from the two equal minima.
+The full five-slot failure `λ(p)>3` at such an active shift would therefore imply **both** `min D=2` and `λ(p)=4`, unrestricted on the negative labels, with every `2Q` in (4) a simultaneous minimizer. Indeed `D=0` means `q|p+1` and length two; `D=1` gives `q=sr−1` and `p/q=[[v,s,r]]` with `v=(p+r)/q`, hence length three ([z126 WILD §0](../z126/WILD.md)). Both pay by [DEDEKIND_ES §4](../../DEDEKIND_ES.md). This implication is under failure, not a claim that unmatched trials in (4) demonstrate such failure. In particular there is no selection of a good three-letter word just from the two equal minima.
 
 ### 2.1 Returning at another price
 
@@ -126,9 +133,9 @@ Take [z126 WILD §§1,6–7](../z126/WILD.md) at `R=5`. Its prime p has `p≡1 m
 
 Then `W≡11 mod 20` since `(p+5)/6≡1 mod 20`, and `χ(W)=−1`. So `q′` has `D=2`, `L=4` by (3). Also `q′>T`: equality with `2Z` would give `p=6Z²−5`, impossible since the construction has `p≡1 mod Z−2` and `Z−2` cannot divide 18 for large Z. Thus the original search can end arbitrarily late as a function of Z yet the second label is explicit. It is not a correction to the prefix theorem.
 
-If the first exit in §2 misses on `p+5`, every prime of W is `1 mod 5`. A negative prime factor Q of W then has `2Q>T` unless `Q=Z`. More generally every divisor in U except Z itself must exceed `T/2`. This uses the uniqueness of the **prefix** minimum, not of a global one. In this case even W (the odd part of `q′`) cannot pay by (5): `W>400Z²` for large Z. For example `p−1` is divisible by the lcm of `Z−1,…,Z−5`, which is `≫Z⁵` since pairwise gcds are at most four.
+If the first exit in §2 misses on `p+5`, every prime of W is `1 mod 5`. A negative prime factor Q of W then has `2Q>T` unless `Q=Z`. More generally every divisor in U except Z itself must exceed `T/2`. This uses the uniqueness of the **prefix** minimum, not of a global one. In this case even W (the odd part of `q′`) cannot pay by (5): `W>400Z²` for large Z. For example `p−1` is divisible by the lcm of `Z−1,…,Z−5`, which is `≫Z⁵` since pairwise gcds are at most four. This exclusion at W does not decide (5) at Z or other members of U.
 
-There is a weaker partner for **every** fixed R in that construction. At `k=R<Z`, `p≡1 mod R`, the determinant-two label `2Z` on `p+R` gives length four by (3). Its ordinary complement `v=(p+R)/(2Z)` is negative and gives another length-four word by the block reversal after (3), but `v≡−2 mod R` gives `D(v)=(R+1)/2`, **not** two. Indeed v exceeds every fixed power of T eventually: take any fixed J, select J integers among `T−2J,…,T` coprime to Z (at most one multiple of Z per eleven), and use their lcm `≫_J T^J` dividing `p−1`. This growth also applies to the exceptional partner `q′=v/3` at `R=5`.
+There is a weaker partner for **every** fixed R in that construction. At `k=R<Z`, `p≡1 mod R`, the determinant-two label `2Z` on `p+R` gives length four by (3). Its ordinary complement `v=(p+R)/(2Z)` is negative and gives another length-four word by the block reversal after (3), but `v≡−2 mod R` gives `D(v)=(R+1)/2`, **not** two. Indeed v exceeds every fixed power of T eventually: take any fixed J, select J integers among `T−2J,…,T` coprime to Z (at most one multiple of Z per eleven), and use their lcm `≫_J T^J` dividing `p−1`. This growth also applies to the exceptional partner `q′=2v/3` (odd part `W=v/3`) at `R=5`.
 
 ## 4. Gap and direct checks
 

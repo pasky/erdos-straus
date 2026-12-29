@@ -78,6 +78,10 @@ for p, h, a0, paid in [(1423321, 5, 1, 76), (32044321, 5, 1, 62), (2762761, 6, 6
                 assert bool(neg) == (k == h and a == a0)
                 if neg:
                     print(p, n, list(powers(n)), neg, word(p, paid))
+                    labels = [q for q in divisors(n) if negative(q)]
+                    if h == 6:
+                        assert len(labels) == 4
+                        assert all(len(word(p, q)) == 7 for q in labels)
     if h == 5:
         U = [Q for Q in divisors((p+5)//6) if Q % 20 == 11]
         for Q in U:
@@ -85,10 +89,21 @@ for p, h, a0, paid in [(1423321, 5, 1, 76), (32044321, 5, 1, 62), (2762761, 6, 6
             for m in ((Q+1)//4, (Q+p)//4):
                 assert all((X*p+Y) % Q for X in divisors(m) for Y in divisors(m//X))
         starts = [i*Q for Q in U for i in [2,3]]
+        assert sorted(starts) == sorted(q for q in labels if len(word(p, q)) == 4)
+        assert all(len(word(p, q)) > 3 for q in labels)
         print('starts', starts)
-        for height in range(4, 6 if p == 1423321 else 5):
-            print('closure', height, closure(starts, height))
+        sizes = (8, 14) if p == 1423321 else (4,)
+        for height, size in enumerate(sizes, start=4):
+            reached = closure(starts, height)
+            assert len(reached) == size
+            print('closure', height, reached)
         path = [302, 906, 111, 5604] if p == 1423321 else [6933, 6410713, 43, 621014, 62]
-        assert path[0] in starts and len(word(p, path[-1])) == 3
+        lengths = [4, 6, 5, 3] if p == 1423321 else [4, 5, 5, 5, 3]
+        assert path[0] in starts and [len(word(p, q)) for q in path] == lengths
         assert all(v in steps(u) for u, v in zip(path, path[1:]))
+        if p == 1423321:
+            for u, v, shift in zip(path, path[1:], [p+5, 725*p+1, 59*p+1]):
+                w = word(p, u)
+                assert shift % v == 0
+                assert any(K(w[1:j])*p + K(w[j+1:]) == shift for j in range(1, len(w)))
         print('path', [(q, word(p,q)) for q in path])
