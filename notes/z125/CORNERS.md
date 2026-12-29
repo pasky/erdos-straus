@@ -90,6 +90,8 @@ since `UV−4jB₀=1`. Try small `i,j,k` and positive `a≡−s mod e`, recoveri
 
 ## 4. A hard test for the *other* route: both inverse marks and all four inventories miss
 
+> **Erratum (z126, scope clarification):** The four inventory misses stand, but this generator always pays Type I off-trace, in two distinct ways ([TWINS §1](../z126/TWINS.md)). At the displayed 753001 trace even unreduced retention fails in the sense of [UNROLL §3](../z126/UNROLL.md).
+
 **CERTIFIED finite instance, relative to [OFFAXIS](../z124/OFFAXIS.md) §§1,3 for the orbit count.** The previous `p=733` example blocks reducing to root one on either orbit, but the second mark `x=4,r=23` already gives `F=3`, with `σ=ρ=1` passing OFFAXIS (7) since `23²≡1 mod 3`. Use the following stronger control instead.
 
 Take `p=753001≡361 mod 840`, `K=11`, `n=1`, `h=s=1191`, `N=Ks²=15603291`. The following are **two distinct reduced** packets of OFFAXIS (1):
