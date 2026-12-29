@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At Type II debt two with `n=4Gdλ−1`, **every actual ES completion retaining `p(n+1)/4` is classified** by an integer descent in the supplied factors (§4). It is unique if it exists and then replaces x by `x−⌊d/λ⌋`. Above `n=λ³−λ−1` this is possible iff `λ|d`; equality has one further pattern. At general debt, sufficiently short λ allows an exact formula for the best drop retaining n (§3).
+Result: At Type II debt two with `n=4Gdλ−1`, **every actual ES completion retaining `p(n+1)/4` is classified** by an integer descent in the supplied factors (§4). It is unique if it exists and then replaces x by `x−⌊d/λ⌋`. Above `n=λ³−λ−1` this is possible iff `λ|d`; equality has one further pattern. At general debt, sufficiently short λ allows an exact formula for the best drop retaining n (§3). The debt-two test also decides formal halving of any even debt (§6).
 
 Label: PROVED (elementary; §5 examples also relative to Dirichlet and [CHARGE](../z129/CHARGE.md) §3).
 
@@ -187,5 +187,13 @@ Conversely take `G=1, λ=5, d` any multiple of 42 prime to 5 with `d≥42`. Agai
 **Every depth can occur.** Alternatively fix one squarefree `210|G` and `a=J=1`. For any term of (10) put `λ=X, d=m+λ`. Then λ is odd, `(d,λ)=1`, `a=⌊d/λ⌋=1`, `n≡−1 mod 840`. Exactly as above, prescribe `p≡−4λ² mod n`, `p≡1 mod 840`. This gives the same unrestricted lock and unique `x−1` exit at every fixed depth, with arbitrarily large p depending on that depth.
 
 **All divisors of `p+16`.** For a hard prime p and **every** divisor `n≡3 mod 4` of `p+16`, an ES solution retaining `p(n+1)/4` exists exactly when `n≡7 mod 8`. Indeed `k=(p+16)/n` is direct, `G=1,u=2`. For `n≡7 mod 8` the direct x is even so the lift already pays. For `n≡3 mod 8`, x is odd, `d=1`, and `λ=(n+1)/4>1` (3 does not divide `p+16`). Thus (9) precludes **any** completion there. This is about the indicated static denominators only; compare [REMDESC](../z116/REMDESC.md) §§1,11, which tests different moves and additional levels. In particular if a counterexample exists then either `p+16` has no prime factor `3 mod 4`, or all its prime factors are `1,3 mod 8` (a product `3·5≡7` would pay).
+
+## 6. Halving, not necessarily payment
+
+At **any** even debt `h=2t`, (9) is necessary and sufficient for **(3) with this t**, without a size restriction. Indeed the comparison `n|4d z−λ y` is unchanged: `(h,n)=1` by (2), and we can cancel `t²` in `n|d h² z−λ y t²`. Thus the whole signed-quotient proof and (10) work unchanged for that comparison. Formula (4) now gives
+
+    x′=x−a t²,   y₀=λ/J,   z₀=Gd J/a,   w₀=a.
+
+The ratio `y₀/z₀` is reduced: `λ/J` is 1 modulo `G J` by (10), and coprime to `d/J`. Consequently all representations in (3) have `y=i y₀, z=i z₀, w=a/i²` for `i²|a`. The actual debt of this displayed lift is `t/(t,i z₀)` by (4), because `(n p,t)=1`. Among these lifts the smallest is therefore `t/(t,s(a) z₀)`. In particular `t|s(a) z₀` gives an actual payment. A global even minimum on Type II forbids (9) altogether. Failure of the formal test does **not** preclude a cheaper lift via another t in (3).
 
 **Remaining gap.** Debt two pays at the squarefree `λ=1` end but cannot be paid at this label for any `d<λ`. No reason here forces the global minimum to be even, to occur on Type II or to meet (9). Nor does the descent turn HEIR's large debts into an ES argument.
