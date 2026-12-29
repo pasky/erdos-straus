@@ -4,13 +4,13 @@
 
 Result: At each sufficiently large hard prime, one can retain `≫1/log₂p` of the **entire** set in SIGN (3), with every multiplier through `c log p/log₂p` available for the one-bit test. Here `log₂p=log log p`. This makes a one-sided `o(1/log₂p)` correlation estimate sufficient, not proved.
 
-Label: PROVED relative to Dirichlet GRH as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 (external Lean check reported, unrefereed; deductions not formalized), GRH prime-character bounds, PNT, reciprocity, CRT and Erdős–Turán, [SIGN](SIGN.md) §§2–4 at `d7d5ef947` and its [CHARGE](CHARGE.md) §3 lock. Conditional implication only in §3.
+Label: §4 PROVED relative to Dirichlet's theorem and the CHARGE lock. §§1–3 PROVED relative to Dirichlet GRH as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2 (external Lean check reported, unrefereed; deductions not formalized), GRH prime-character bounds, PNT, reciprocity, CRT and Erdős–Turán, [SIGN](SIGN.md) §§2–4 at `d7d5ef947` and its [CHARGE](CHARGE.md) §3 lock. Conditional implication only in §3.
 
-Scope: Modified parameters in SIGN; no common initial t, and the density is relative to the indicated union of progressions, **not all b**. No second full drop forced, no compactness, no iteration to debt 1 and no ES proof or disproof.
+Scope: Modified parameters in SIGN; no common initial t, and the density is relative to the indicated union of progressions, **not all b**. No second full drop forced, no compactness, no iteration to debt 1 and no ES proof or disproof. §4 tests enlarging the multiplier range uniformly at a single arrival outside the asymptotic supply.
 
 Review: none.
 
-Triage: NULL (partial forcing).
+Triage: NULL (partial forcing); §4 METHOD-CX (uniform amplification only).
 
 STATUS delta: none.
 
@@ -75,3 +75,25 @@ One sufficient **open** estimate, with the progression restrictions in Ω but **
     ∑_{b∈Ω} ∑_{1≤s≠u≤S} χ((4bs−1)(4bu−1)) ≤ o(|Ω| S²/log L).
 
 Indeed the diagonal contributes only `|Ω|S`; if there is no second drop among the theorem's arrivals, all S signs there are positive and those b alone contribute `≫|Ω|S²/log L` to the completed square. The same test works with any subset of `≫(log L)²` multipliers with S in the bound replaced by its size. This is only an implication. In particular, GRH prime estimates on the full linear progressions used in §2 do not give this upper bound on correlations of **two** distinct shifts. I cannot exclude their joint bias at a prescribed prime.
+
+## 4. A favorable bit need not suffice for larger multipliers
+
+A structural test for amplifying §3: maximizing over **all** square multipliers instead of an initial interval, and even reallocating factors of s to the credit, cannot uniformly beat the first missing prime by much in a single squareclass. With very large s the obstruction can cover **all** classes. This concerns individual genuine arrivals, not the uniform-in-p population of §1.
+
+Let `b>1`, `n=4bs−1>7` prime, `ℓ` a prime not dividing bs with `ℓ<2s`. Prescribe
+
+    −4p ≡ 1/ℓ² mod n.                                               (5)
+
+Then `χ(n)=−1` at a hard prime p, since n is 3 mod 4. There is a Type II lift at this label paying b: take `G=1`, `u=b r` with `r≡s/ℓ mod n`, `1≤r<n`; for sufficiently large p this gives a direct level as in SIGN §4. But no lift here paying b with **square** coefficient has debt `<b`. Indeed for any such recipient with credit C, debt h and arbitrary coefficient G, write `j=bs/C`. By SIGN §1 we have `b|C|bs`, `G|C`, `u=Ch/G`, hence
+
+    ℓ² h² ≡ G j² mod n,         4(C/G) ℓ² h² ≡ j mod n.               (6)
+
+For `G=a²` the first gives `ℓh≡±aj mod n`. Both positive numbers would be below `n/2` for `h<b` (`aj≤s√b`), giving equality and contradicting `ℓ∤bs`. In particular, even if b contains `lcm(1,...,A)³`, this problem can arise at `s=O(A)`: take a prime `A<ℓ<2A`, s a power of two in `[2A,4A)`, and choose n prime `≡−1 mod 4s lcm(1,...,A)³`, `≡1 mod ℓ` by Dirichlet, setting `b=(n+1)/(4s)`.
+
+**All coefficients.** For any fixed `b>1` and odd prime `ℓ∤b` we may instead take s with all prime factors `>4ℓ²b³`, `s>1`. Such s with n prime exist by Dirichlet: choose a unit progression for n by imposing `n≡4b−1 mod 4b·rad(2b)`, and `n≡1 mod r` for every odd prime `r≤4ℓ²b³` not dividing b. Now `j>1` in (6) implies `j>4ℓ²b³`, and, for `h<b`,
+
+    0 < 4(C/G) ℓ² h² ≤ 4b s ℓ² h²/j < s < n.
+
+Thus the second congruence would be equality, impossible since `ℓ∤j`. For `j=1`, both sides of the first congruence lie in `(0,n)` as `G≤bs` and `ℓ²b²<n`. Equality would force `ℓ|G`, again impossible. In this example even a **prime** complementary label with the favorable bit cannot pay b and drop its debt.
+
+**Realization at two unrestricted minima.** In both cases fix a prime `m=4H−1>max(n,4b)` and then a prime `t>m`, `t≡3 mod 8`, `t≡1 mod r` for all odd primes `r|H`. In addition to (5) prescribe `p≡1 mod 840`, `p≡−4H² mod t`, `4p≡−b² mod m`. Dirichlet gives arbitrarily large primes p. Since `(H,(t+1)/4)=1`, the levels `k₀,k₁` of §1 give exact pairs `(1,H),(H,b)` as in SIGN §4: all parameters are fixed as p grows, so the lock inequalities eventually hold. These examples do not exclude varying s, using other arrivals, or average improvements over roots. They do preclude a uniform short-root lemma at such larger s based only on payment flexibility and (5)'s favorable bit.
