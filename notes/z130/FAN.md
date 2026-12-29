@@ -4,7 +4,7 @@
 
 Result: At each sufficiently large hard p, any prescribed credit up to a small power can be absorbed at an unrestricted minimum with a forced whole-debt exit into HEIR. Up to subpower size even the previous credit is retained at the exit.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), its prime-character estimate as in [SIGN](../z129/SIGN.md) §2, CRT, reciprocity, [HEIR](HEIR.md) §§1–3 at `bdaa9c043` and [CHARGE](../z129/CHARGE.md) §3 including their inputs. No effective onset.
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), its prime-character estimate as in [SIGN](../z129/SIGN.md) §2, CRT, reciprocity, [HEIR](HEIR.md) §§1–3 at `d876f4ba8` (launch count correction in HEIR does not affect the bank) and [CHARGE](../z129/CHARGE.md) §3 including their inputs. No effective onset.
 
 Scope: **Only one strict drop.** The incoming credit is arbitrary but smaller than the first debt. This does not force any sign on a BIT arrival after a strict drop. Later HEIR tests remain open. No compactness, no descent over levels, no ES conclusion.
 
@@ -63,3 +63,12 @@ At `n=4bs−1=Pq`, use the binary criterion HEIR (1). For `f|P`, `f>1`, we have 
 Apply HEIR §3 with this one s and `F=bs`. The only change for a growing s is the target interval length: for `M=M₂` it is `X exp(−.001J)/(Mn)≥exp(−.003J)` eventually, still much larger than the discrepancy and the summed errors there. Its coprimality hypotheses hold by construction. We obtain `G=g a²|F`, `c²≡−4pG mod n`, `(a,c)=1` with the claimed number and stage of c, and `u=(F/G)c`, `k₁=(p+4Gu²)/n`. In particular the displayed credit is F (not necessarily so after extracting squares).
 
 Both k are direct since the positive numerators are `p+o(p)` and the labels exceed 1 and are 3 mod 4. For both lifts `Gu²≤p^(.2+o(1))`, `x/k≤p^(.05+o(1))`, `k≥p^(.95+o(1))`, and the debts are `≤p^(.05+o(1))`. After square extraction at the exit as in HEIR §3 the debts are unchanged. Both left sides of CHARGE §3 (2) are `≤p^(.7+o(1))`, proving the locks. ∎
+
+## 4. A hand-checkable example of the credit and debt identities
+
+This illustrates the two locks, **not** the asymptotic sampling, a stage-2 prescription or a third move. Take
+
+    p = 61160948997075243844593554620623245978519108195450881,
+    A=s=2,  t=103,  b=14958,  n=119663=17·7039,  g=3,  a=1,  c=11.
+
+Here `840·2^140 | p−1`; modular powering gives `11^((p−1)/2) ≡ −1 mod p`. Thus every prime divisor has predecessor divisible by `2^140` by the order of 11, and `p<2^280` proves primality. The two (label, G, d, h) rows are `(103,1,2,14958)` and `(119663,3,9972,11)`. To replay, for each row form `u=d h`, `R=G u²`, `k=(p+4R)/label`, `x=(p+k)/4`. Direct substitution gives integral direct k, `G|x`, `(u,x/G)=d` and both strict inequalities of CHARGE §3 (2) with `W=h`. Thus the **minimum debt** falls from 14958 to 11 and the displayed credit rises from 2 to 29916. The exit pays the full previous price, but 11 is still larger than 2.
