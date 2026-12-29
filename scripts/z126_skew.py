@@ -180,6 +180,8 @@ def peel(p):
         for x in current & negative:
             for y in current - negative:
                 i, j = words[x], words[y]
+                # Both lists have odd length and start with the same orientation;
+                # equal suffix positions therefore have the same orientation.
                 r = 0
                 while r < min(len(i), len(j)) and i[-1-r] == j[-1-r]:
                     r += 1
