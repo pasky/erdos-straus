@@ -168,3 +168,103 @@ For spacing use MANY §5 on J shifts, normalized arc length `2^{-J} exp(σ_i/2)`
     π S m exp(O(w^.98)−Ω(σ_i log w)) + O(L^−60).
 
 Use Markov for loss of **half** the bound (8), not a union bound over the bank. This fits (7). The roots scaled by `E⁻¹` now meet the interval for `c/E`: `n E 2^{-J} exp(σ_i/2)≪X exp(−σ_i/2)<|V_i|`. This proves the forward supply. ∎
+
+## 5. Conditional inverse counting rule
+
+Hereafter assume (Q). Fix the step, the preceding profile t and key f as in §4 and one `g|D`. Count *all* tuples
+
+    b∈V_{i−1},   D|b,    F_f(b) of profile t,
+    c∈V_i,       E|c,    Pq=4bs−1 | F_g(c),                         (11)
+
+with P profiled as in (5), q prime `>Z₀`, s as in (3). There are no earlier-arrival conditions here. Write `u=u(c)` for the 𝓜 profile of `F_g(c)`. Use either one label `(P,s)` or two distinct labels `(P,s),(P′,s′)` at **the same q**. Let `l=1,2` denote the number of labels, `R=P` or `[P,P′]` their lcm, and `k₀=4Ds` or `4D[s,s′]`. Necessarily
+
+    q≡−1/P  (mod 4Ds),    q≡−1/P′  (mod 4Ds′) if present.            (12)
+
+Incompatible requirements give zero. In particular with two labels `P≡P′ mod D`; the size windows give `P′/P∈[1/5,5]` eventually. Retain both restrictions. The possible q lie in a bounded number of dyads `Q<q≤2Q` at `Q≍X S/P`, satisfying (Q) by (5); we can enlarge the intervals for q and c to these dyads and `0<c≤2X`. Constants in this section may depend on r.
+
+Let `λ_v=ρ_g(v)/v` on the medium and band primes v, `Λ(R)=∏_{v|R}λ_v`. If zero there is no tuple. Independently at these primes sample uniform c-digits; let `𝔓_R` denote their law conditioned on `R|F_g(c)`. For **any** set U of retained output profiles, also allowing the whole event `∑hw u_j>100w`, the number of `(q,c)` with the indicated labels in (11) and `u∈U` is at most
+
+    ≪ X Λ(R)/(E L φ(k₀)) · [ exp(−l wI+O(w^.6)) 𝔓_R(u∈U) + L^−500 ]. (13)
+
+**Proof.** The model is a uniform c-digit and, independently, a uniform **unit** q-digit at each medium prime. The c-conditions `E|c, R|F_g(c)` and (12) are mandatory; all primes in `E k₀` are below 𝓜 and the bands. For a fixed extra list of hits specifying both digits where needed, apply (Q) with c modulus M the lcm of `ER` and its marked-prime product and q modulus K the lcm of `k₀` and its marked-prime product. Only `O(w)` primes are used, so both moduli are `≤Z` even with the large fixed truncation below. By GRH and partial summation for the split sign at q,
+
+    ∑_{Q<q≤2Q, q≡v mod K} ρ_g(q)/q
+      = (1/φ(K)) [∫_Q^{2Q} dt/(t log t) + O(L^−1100)].
+
+The projection with `ρ_g(q)−1` retains ramification at p; the relative power saving uses `K=p^{o(1)}`, `Q=p^{.05+o(1)}`. Thus the main term for each digit specification is its model probability times the **same** real factor `2X∫_Q^{2Q} dt/(t log t)≍X/L`, with error `O(X L^−1000)` times that probability. In particular overlaps of M and K do not identify their two digits.
+
+Here are details on transferring exact profiles. On 𝓜 the incoming tests are the hit lists of
+
+    (Pq+1)²+64pf s²,     (P′q+1)²+64pf s′²  if present.
+
+Each gives at most two q-classes, including when a prime divides P (the constant then is nonzero by the §2 omission). At c-primes in R the forced hits are substituted before expansion. For the other hits use inclusion-exclusion for exact lists: specify the hit primes and which tests hit there, and exclude all hits at the remaining primes. Evaluate the latter exclusion by upper and lower Bonferroni at consecutive orders near `10⁴ w`. In the model the remaining union mass is `≤10w`, and the two bounds differ by at most `(10w)^k/k!` at that order k, times the mandatory and listed probabilities. The sums of absolute model probabilities of all terms after factoring out `Λ(R)/(E φ(k₀))` are `≤exp(30w)` for large p: at each prime there are the listed-hit and inclusion-exclusion options with total probability at most twice its hit probability. This applies also at forced c-primes where only q-hits are tested. For the output tail one can subtract the whole retained range from the test without c counts. Consequently both the truncation and the discrepancy costs fit inside the stated additive remainder. This argument uses two-sided discrepancy, not an arbitrary constant upper bound on the positive terms.
+
+Finally replace the incoming q-hit lists by l independent uniform-digit `F_f` lists. At primes not dividing `PP′` each affine argument ranges over the field except for its constant, so single-hit probabilities differ by `O(1/v²)` by the omissions in §2. For two labels the two quadratics in q have no common complex root: comparing real parts forces `P=P′`, then imaginary parts force `s=s′`. Thus common roots modulo v are confined to prime factors of a nonzero resultant of log size `O(L)`. There, and at primes of `PP′`, use the crude `O(1/v)` error. (For one label ignore the primed data.) Total variation is `O(L^{1−10⁹})`, since elsewhere the two hit classes are disjoint and the independent simultaneous probability is `O(1/v²)`. The q-test is independent of c in the model. Apply (9) for the wanted probability and absorb the errors, proving (13). ∎
+
+## 6. Which output profiles can be charged?
+
+Call u good if retained, each `u_j≥a`, and
+
+    ∑ h 𝒟(u_j−a) ≤ .001 δ_i².                                       (14)
+
+Then
+
+    I₀+.55δ_i ≤ I(u) ≤ I₀+O(δ_i),       Δ(u)≥.3.                    (15)
+
+For the lower bound apply Jensen to the mean of `u_j−a`, using `𝒟(1−x)≥x²/2` for `0≤x≤1`. This mean is at least `1−.05δ_i`. Use the tangent to 𝒟 at 2, `a=1+δ_i+O(1/(hw))`, and `η=o(δ_i)`. For the upper bound use `𝒟(a+y)≤I₀+O(|a−1|+√𝒟(y)+𝒟(y))` for `1≤a≤1.1, y≥0`, by bounded derivative near y=1 and comparison away from 1. For Δ use the full prefix, whose value is `I(u)−B_i/w−∑ h 𝒟(u_j−a)`. This proves (15).
+
+For any single P with `Λ(P)>0`,
+
+    𝔓_P(u not good) ≤ exp(−.0009 w^{α_i}).                          (16)
+
+Indeed the j hits per block are already present, and off P we have the independent model with the same block masses up to negligible changes. The proof of (9) for profile probabilities gives `exp(−w∑h 𝒟(u_j−a)+O(w^.6))` per retained profile; the tail above `100w` costs `O(L^−100)` by the unordered list bound with the forced primes removed. Summing proves (16). Also
+
+    ∑_{P profiled} Λ(P) ≤ L exp(−B_i+O(w^.98)).                      (17)
+
+Use the block masses `hw` with the errors of §2 and divide by `j!` per block: the leading log is `(1−η)w−B_i`, while the bands cost `O(K₀)`. Thus (13) with one label gives the total number of tuples (11) on nongood outputs at most
+
+    ≪ X/(DE) exp(−wI−B_i−.0008 w^{α_i}).                             (18)
+
+Here use `∑_{S/2<s≤S}1/φ(4Ds)≪w^{O(1)}/D` by Mertens; `I<1` absorbs the additive remainder. This is a relative tail estimate: the `B_i` cost has to occur on both sides of the comparison with (8).
+
+## 7. Off-diagonal cost and iteration
+
+For c in (11) let `K(c)` count all such tuples at c, still with g fixed. For a good profile u, write `I′=I(u)`. We claim
+
+    ∑_{c of profile u} K(c)² ≤ X/(E D²) exp(w I′−2w I+O(w^.98)).     (19)
+
+Each c has at most `O(1)` possible giant primes q by `q=p^{.05+o(1)}`, `F_g(c)≪pL`. Cauchy therefore reduces (19) to the same-q count up to a constant. The diagonal is bounded by the unrestricted single-label count `≪X/(DE) exp(−wI+O(w^.98))` from (13),(17). By (2),(4),(15) we have `w(I′−I)≥log D` for large p, so this fits. This is where the tilt in (3) is used.
+
+For distinct labels use (13) with l=2. Summation over the two multipliers costs at most `w^{O(1)}/D` in the factor `1/φ(k₀)`: indeed `∑_{s,s′≤S}1/[s,s′]≪(1+log S)^3` by pulling out the gcd. We keep `P′/P∈[1/5,5]`, `P′≡P mod D`. The additive remainder is harmless even without these restrictions, since summing `Λ([P,P′])` over both products costs at most `∏_v(1+3λ_v)≤L^{6+o(1)}` on the medium and band primes.
+
+The remaining P-sum with `Λ([P,P′])𝔓_{[P,P′]}(u)` is exactly an **unconditioned** independent c-digit expectation of the number of allowed ordered product pairs dividing `F_g(c)` at profile u. In that model let A count all profiled medium products dividing `F_g(c)` and H all profiled band products. These variables are independent. At any first product and any band part of the second, the second medium part has one required unit class modulo D and lies in a bounded number of dyads. Thus the expectation is at most
+
+    O(𝔼 H²) · 𝔼[1_u A W_D] ≪ L exp(w I′+O(w^.98))/D.                (20)
+
+Indeed `𝔼 H²≤exp(O(K₀))` by the unrestricted divisor-pair product. Off (6)'s exceptions use `W_D≤exp(w I′+O(w^.9))/φ(D)` by (15), and `𝔼 A≤L exp(O(w^.98))` by (17)'s proof. On those exceptions use `W_D≤A` and Cauchy with `𝔼 A⁴≤∏_{v∈𝓜}(1+15λ_v)≤L^{30+o(1)}`. The exceptional `L^−100` suffices. This proves (20) and, restoring the `1/L` in (13), proves (19).
+
+**Induction.** Use (7) on the arriving set of (2) at `i−1`; by (4) at least half the lower bound survives. Take one c per offered pair `(s,g)` for each surviving b. By (8) and pigeonholing the `2^{d_{i−1}}` keys, a single g gives at least
+
+    X/(DE) exp(−w I−B_i−O(σ_i))
+
+tuples. No conditioning on that g or choice of c has been used in (18),(19). Discard (18), then pigeonhole a good output profile u at a cost `exp(O(w^.1 log w))`. Cauchy with (19) gives at least
+
+    (X/E) exp(−w I′−2B_i−O(σ_i+w^.98))
+
+distinct c, since **both** powers of D cancel. This is (2) at i by (15). All multiplicative constants here may depend on i and r, fixed before p grows.
+
+For a retained tuple set `A=bs`, `G=g`, `U=(A/g)c`, `k=(p+4gU²)/(4A−1)`. It is integral by `4A≡1 mod 4A−1` and `4A−1|F_g(c)`; `k≡3 mod 4`, `0<k<p`. Then `x=A V` where `(4A−1)V=p+(A/g)c²`, `(V,c)=1`. This gives the displayed credit A and debt c. In [CHARGE](../z129/CHARGE.md) §3 (2), `gU²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}`, `1<c≤p^{.05+o(1)}`, so both left sides are `≤p^{.7+o(1)}`. Thus this is an unrestricted minimum at k. The launch uses the same lock via MESH. The intervals in (1) force strict drops. This finishes the conditional theorem. ∎
+
+## 8. What would actually be needed at q? (Assessment, except the implications)
+
+**One-sided and averaged versions.** For (13) a one-sided upper bound suffices **after** forming the observations: q is in (12), c in the zero class modulo E, `R|F_g(c)`, and the exact lists give t (on each incoming argument) and U (on c). The required upper bound is the independent model times `X/L`, with the explicit mandatory factors in (13), not a claim of independence on an arriving subset. For raw AP counts, an upper bound with arbitrary constant does not transfer absences by this proof. A sufficient one-sided variant of (Q) replaces the continuous term inside the sum by the actual unrestricted c count at that q divided by M and assumes the upper bound `X L^−1000/(Z M φ(K))`. Summing the upper bounds on all **other** classes yields the lower bound with the Z removed. The error in replacing the unrestricted total by its continuous mean after division by M is `O(Q/(M φ(K)))` by counting q in a progression, negligible here.
+
+An averaged version also suffices. Keep only the dyads and classes used in (13). For each desired test U (`not good`, unrestricted, or an individual good u), expand by the stated Bonferroni procedure. Let `Err(P,s;U)` be the sum of absolute (Q) discrepancies over all terms and dyads used for one label, with multiplicity, and `Err(P,s;P′,s′;U)` the same for two distinct labels. Only include compatible labels of the stated relative sizes. Uniformly at each allowed t,f,g it suffices to have
+
+    ∑_{P,s} Err(P,s;U) + ∑_{P,s,P′,s′} Err(P,s;P′,s′;U) ≪ X L^−10.
+
+Indeed these errors enter only by addition in (18),(19) and in the diagonal estimate there; `I<1`, `D,E=L^{o(1)}`. Cancellation of signed errors in each of those upper bounds would suffice too. The summation uses smooth P and P′ with the prescribed quotas, not all small multipliers. There is no request for two different giant primes to divide a given quadratic value.
+
+**Scale barrier.** For fixed q and one root `z_q` write `c=z_q+jq`; there are `O(1+X/q)` possible j. Counting them in one class modulo M has endpoint error `O(1)` per root. Thus GRH for the q-classes plus this count gives (Q) with room if `M Q≤X L^−1100`, but at a single label `Q≍XS/P` already the required `M≥P` gives `M Q/X≫S`. With two labels the modulus contains their lcm, and extra prime tests can multiply it further. Treating every frequency separately at moduli `M≤Z` would, for instance, be covered by power cancellation in q for incomplete quadratic-root phases `e(h (z_q−a) M⁻¹/q)` with inverse taken modulo q (apply the elementary discrepancy inequality to consecutive j, or smooth with the appropriate moving endpoints). I know of no estimate at `p=Q^{20+o(1)}` of this strength. No fixed-discriminant theorem is being extrapolated. Even (Q) for no q-class condition and just c classes probes a distribution of lifted roots far beyond the spacing at logarithmic scales used in §4.
+
+**Why separate the two costs?** Removing the incoming tests from (13) is not harmless. It drops a factor near `L^{−.386}` per incoming argument in the doubled-profile regime. And omitting `P≡P′ mod D` in (20) loses a factor D at the next debt, larger than its bank's entire number of subsets. Conversely (Q) alone supplies neither signed labels on actual b nor roots in the designated arc for them. The argument uses it only for **upper bounds on multiplicity and bad-profile loss**, including all possible c and without retaining the incoming selection. No conclusion here forces (Q), or reaches payment by making r arbitrarily large after fixing p.
