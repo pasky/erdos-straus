@@ -7,6 +7,7 @@ Label: PROVED (elementary, quadratic reciprocity, divisor bound and Dirichlet).
 Result (§4): Separately, arbitrarily many signed static levels of order p can have exact minimum 55 at one p, yet every actual Type I or II payment at label r must satisfy gcd(m,r) ≪ (p+r)^(2/3) with their common multiple m. This uses a common-factor rigidity test and a quadratic character different from χ.
 Label: PROVED (elementary and quadratic reciprocity; infinite supply relative to Mertens in fixed progressions, Bombieri–Vinogradov, the lower semilinear and upper-bound sieves).
 Scope: A prefix of the levels in §§1–3; selected levels and their overlap neighborhood in §4 (multiplicity fixed before p). Not the global price minimum. No disproof or proof of ordinary ES.
+Result (§5): Retaining even one prime factor from the cofactor of a minimizing trial at the first signed level fails at 3049. Label: EVIDENCE (finite integer check, one engine).
 Review: none
 Triage: BARRIER-SCOPED
 STATUS delta: none
@@ -105,4 +106,39 @@ Any remaining unwanted prime factors are exactly two counting multiplicity, sinc
 
 for absolute C: the interval length scale X/(wu) exceeds z, there are two roots off 110wu, and one can sieve to X^.01 with integer remainders O(2^ω(d)) through level X^.1. The reciprocal cost for u in (z,X/z] is O(η) by Mertens. For w it is O(√(η log X)) even with the displayed weight, by the Euler product on the positive primes. This costs O(η^(3/2) X/(log X)^(3/2)) overall. Choose η sufficiently small and fixed. For the multiplicity version let W be the product of the first J primes 1 mod 220 above 19. Add p≡−55 mod W to the progression before sieving; all these primes are λ-positive, so the proof is unchanged. For each t|W the same proof at m/t of the sign and exact minimum applies: it used only the class mod 220, p≡−55 there (modulo m/t) and that the label is large. Bound (5) with m controls every one of them. This constructs *adverse* primes; it is not an averaged claim used to select a solution at one p.
 
-**Remaining question.** Start instead at the least signed level m, take all minimizing h,a,c there and form the actual cofactor b=(pc+ha)/m or (hpc+a)/m. Can a *prime factor* of one such b, not necessarily a factor of m, always be retained in some r satisfying (4) if h>1? A single prime where every such gcd(b,r) is one would refute that proposal. Neither a bounded search in terms of ℓ nor (5) decides this. Even the unrestricted minimum remains open here.
+## 5. Leaving the label for its actual cofactor
+
+Start instead at the least signed level m, take all minimizing h,a,c there and form the actual cofactor b=(pc+ha)/m or (hpc+a)/m. Can a *prime factor* of one such b, not necessarily a factor of m, always be retained in some r satisfying (4) if h>1?
+
+**No (single-engine finite check).** At the hard prime p=3049 the first level is 11 (3,7 are residues, p≡2 mod 11). The only minimizing trial is the first direction at (h,a,c)=(3,3,1), b=278=2·139. Every r is odd, and none contains 139. Indeed for any (4) put v=(py+x)/r. Then
+
+    4dxv=p+(x+Lv)/y,       x(4d−1)≤2p,        r|4dx²+pL.
+
+This proves the finite ranges below. The failed cofactor test is not a failure of retaining m: (4) itself holds for L=p,r=11,x=5,y=3,d=51 (since p≡2 mod 11).
+
+Replay from a fresh scratch directory, Python integer arithmetic. The numbers of (d,x) and divisor trials respectively are (99,400) and (77,454).
+
+```sh
+ulimit -v 900000
+timeout 12 uv run --offline --no-project python -B - <<'PY'
+from math import isqrt
+p=3049
+for L in (1,p):
+ c=t=0
+ for d in range(1,p):
+  for x in range(1,2*p//(4*d-1)+1):
+   N=4*d*x*x+p*L
+   if N%139:continue
+   c+=1; q=N//139
+   for j in range(1,isqrt(q)+1):
+    if q%j:continue
+    for s in {j,q//j}:
+     t+=1;r=139*s
+     if (r+L)%(4*d*x)==0:
+      y=(r+L)//(4*d*x)
+      assert (p*y+x)%r
+ print(c,t)
+PY
+```
+
+**Remaining question.** Test gcd(r,bm)>1 instead at the least signed level with local minimum >1, meaning that the *first* signed level already has minimum >1. One cannot charge a hit on m to the cofactor b or vice versa. A falsifier requires every minimizing trial and both types in (4), for which the same finite bounds apply. No mechanism forcing such a hit or settling the unrestricted minimum was found.
