@@ -1,0 +1,165 @@
+# TAIL — shortening and charging the variable correction at the third landing
+
+## §0
+
+Result: At each sufficiently large hard prime, for any fixed `γ>4 log 2−2=.772588…`, the conditional three-drop construction admits `≥X exp(−L^γ)` **distinct** last minimum debts z with squarefree correcting coefficient `1<e<exp(L^γ)`. The label has a giant prime. On a weighted family the cost of repeats of any **one** correction can be bounded independently of its magnitude (§§3–5). For a hypothetical cheaper two-drop supply this leaves just the **different**-correction collision test (10) for a fourth strict move (§6).
+
+Label: CONDITIONAL on the [z131 THREE](../z131/THREE.md) §0 inputs, including [INTERSECT](../z131/INTERSECT.md) (1),(9) and [SIDESTEP](../z131/SIDESTEP.md) (4): proof internals of Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) as adapted in the cited notes, Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), Mertens, Stirling, prime and character estimates, CRT, elementary moments and the sieve and spacing inputs there. Use the corrected pins specified in THREE §2, including [MESH](../z131/MESH.md), [MANY](../z131/MANY.md), [REACH](../z131/REACH.md), [COVER](../z131/COVER.md) and [CHARGE](../z129/CHARGE.md) §3. Also [HARMONIC](../z131/HARMONIC.md) `282c544aa` §2 (elementary). The deterministic ledger in §§4–6 is proved given the specified estimates. The fourth move is conditional **also** on the supply and collision hypotheses there, neither proved here. No effective onset; as in MESH even `w^.98=o(w/log w)` is a purely asymptotic comparison at these constants.
+
+Scope: Minimize over both types, all lifts and all credits at each selected level. Each displayed transfer pays the preceding debt in full while decreasing the minimum. No descent of a minimum over levels, arbitrary-state transfer, debt one, or ES. No independence principle at a hidden giant prime. Even the improved distinct-debt guarantee is **not** an inverse log density.
+
+Review: none.
+
+Triage: NULL for STATUS (conditional pointwise partial transfer).
+
+STATUS delta: none.
+
+|Screen|Where|
+|---|---|
+|F1 odd squares|No split `3 mod 4` prime for `−p` at launch or negative bit on a unit label at a square. The signed comparison requires the nonprincipal twist. The inverse estimates alone are not this input.|
+|F2 numerator eight|The label `4cj−1` and square coefficient 4 give the required product parity. No even-factor assertion or prediction at 131,241.|
+|F3 composites|Primality in the twists, unit and lock arguments. No application at 4545.|
+|F4 restricted|Not even an integral solution, let alone ★, López or II₁ at 409,2521,3361.|
+
+All sampling, also near squares, fixes p. The large counts are of unpaid minima. An upper estimate for repeats of a divisor class is not a last hit in the tied class.
+
+## 1. Statement and input population
+
+Take p prime in `{1,121,169,289,361,529} mod 840`, `L=log p`, `w=log L`, `ℓ=log 2`, `X=p^.05`, `V=(X/4,X/2)`. At a direct `k≡3 mod 4`, `0<k<p`, `x=(p+k)/4`, use positive integers `G|x, u`, with `k|T+4Gu²` for `T=1` or p, `d′=(u,x/G)`; credit `Gd′`, debt `u/d′`.
+
+**Input at cost θ.** Fix `0≤θ<1/2`. Assume that `≥X L^{−θ−o(1)}` distinct `X<b<2X` have the first three levels of THREE, with displayed (credit, minimum debt)
+
+    (1,H) → (H,b) → (bs,c),    H>4b,    1≤s≤L,    c∈V,
+    n₀=4bs−1 | c²+4pg,          g squarefree, g|bs.                  (1)
+
+Here g lies in one fixed list of `L^{o(1)}` values `≤L`, known before c varies. The data `(H,s,c,g)` may be chosen adversarially, once per b. The input is a **two-drop** count, not a one-drop count. The first two levels could more generally be any two levels realizing a strict decrease to b. In the **profiled** variant require in addition that `n₀` has exactly `j₀=⌊hw⌋` primes in each block of §2 on `M_g`, no others in `M_g`. This counts distinct primes; repeated powers will be discarded. The unprofiled variant does not require these counts.
+
+**Output.** Fix `2θ<t≤1` and a sufficiently small fixed `δ>0`, say
+
+    δ<min(.001, t/2−θ),    S=L^{ℓ−δ},    Y=X L^{−δ/2}.
+
+At `≥X L^{−θ−o(1)}` distinct b there is a further Type II minimum with
+
+    (bs,c) → (cj,z),    S/2<j≤S,    Y<z<2Y,
+    n=4cj−1=P Q | z²+4pe,    e|c,    e squarefree,    L^{10⁹}≤e≤exp(w L^t),   (2)
+
+where Q is prime of size `X^{1−o(1)}`, `P=X^{o(1)}` squarefree, `ω(P)≤2w`. In fact at `t=1` the upper bound for e can be replaced by `exp(w L/exp(w^.98))`. The displayed credit is `cj` and the unrestricted minimum z is strictly smaller than c.
+
+There is a family of such extensions carrying total weight `M≥X L^{−θ−o(1)}`, at most one unit per b, for which the weight at any one `(z,e)` is at most
+
+    L^{B+o(1)},   B=δ+[θ+K_r−t(1−2^{1−r})]/(r−1),                    (3)
+
+where one may use any of the following rows:
+
+|variant|r|`K_r`|
+|---|---:|---:|
+|unprofiled|1.43|`2^1.43−1−1.43`|
+|profiled|1.8|.43784|
+|profiled|2|.58046|
+
+In particular there are `≥X L^{−θ−B−o(1)}` distinct `(z,e)`. We use the class `P Q≡−1 mod e` to obtain (3) **without** a fixed log-power loss for the repeated P's at a fixed giant. Dividing by the number of possible e gives `≥X exp(−L^γ)` distinct z whenever `γ>t`. The division is crude; §6 isolates the remaining problem.
+
+**At the actual THREE supply.** The profiled input holds at `θ=.3904` with the parameters of THREE. For example `t=.7813`, `δ=.0001` and the last row give `≥X L^−.971` distinct `(z,e)`. At `t=1` this becomes `≥X L^−.862`. By taking a smaller fixed launch bank parameter one gets the profiled input at any fixed `θ>2ℓ−1` in range (§2). Choosing `2θ<t<min(γ,1)` gives the claim of §0. None of these uses the hypothetical cheaper supply of §6.
+
+## 2. First two moves and the inverse bound at c
+
+Use the growing partition of THREE §1: put `η=w^−.02`, `N=⌈w^.1⌉`, `h=(1−η)/N`. In `[L^{10⁹},exp(L/exp(w^.98))]` take primes outside the `K=⌈w^.3⌉` bands there, also omitting divisors of `1+64pg j²` for `1≤j≤L`. Call this set `M_g`; extra fixed deletions of reciprocal mass `o(1)` are allowed. Blocks have width h in `(log log r)/w`. For a given correction list one may omit the union over g beforehand: these integer products have `O(L^{2+o(1)})` prime factors, of negligible reciprocal sum above the cutoff. Thus the same set can serve at launch and at c in the profiled application.
+
+For clarity, the supply assertion just made uses MESH and MANY, **not** the unweighted b count of a different launch. For any fixed `0<α≤.002` take `d=⌊αw/log w⌋` and D a product of d primes in `(w²,2w²]`. Apply MESH with `B=D, D|b, g₀=1`, and MANY with this D and the common prime set above. Then `D=L^{2α+o(1)}`. The sole change to their growing-parameter conclusions is a constant reduction of d. Here are the checks:
+
+* MESH §§1–3's bounds on the progression use `B≤L^.01`; the weight and tail exponents, errors `O(w^.9)` and profile count do not depend on d. In §§4–5 `w^.98+w^.9+w^.4=o(d)`, so the deletion and profile argument still gives the fraction `L^{−(2ℓ−1)−o(1)}` after any weighted deletion of normalized cost `exp(−Ω(d))`.
+* In MANY take `z=2^{w−d/3}` in its notation. The determinant lengths, progression and sieve hypotheses are unchanged (`z≤L`, `z^{1/50}>B`). Its §3 errors in log means are `o(d)`, and §2 (4) at `q≤.04 log w` still costs `exp(o(d))`. Hence `zm=2^{2d/3+o(d)}` in its §4, with the same negligible truncation and repeated-pair bounds. Its §5 has `Nj₀=w−o(d)`, `δ_mesh/ξ=100 w^.9/d=o(w^−.04)` and `log(w/d)=O(log log w)`. Thus the failure probability is still `exp(−Ω(d log w))`, beating the displayed union over pairs **with** split-list probabilities. Its §6 weighted deletion costs `exp(−Ω(d))` exactly as before. No variation of the signed estimates with an unbounded exponent is needed.
+
+This gives (1) at `θ=2ℓ−1+2α`, including the quotas of MANY, with `g|D`. In particular the unweighted count in another first-launch profile at a smaller θ would **not** justify (1) unless it survived that profile's own second-exit deletion.
+
+At c put `F_g(c)=c²+4pg`, `u_i=ω_i(F_g)/(hw)`,
+
+    D₀(y)=1−y+y log y,      I=∑ h D₀(u_i),
+    Δ=max_{0≤k≤N} ∑_{i≤k} h [H(u_i)−1].
+
+Use `H(y)=yℓ` for the unprofiled case. In the profiled case put `a=j₀/(hw)`, `H(y)=y log y−a log a−(y−a) log(y−a)` for `y≥a`; no smaller value can occur. Use `0 log 0=0`. Both have `H(y)≤yℓ` by binary entropy. The inverse estimate is: after losing `O(X L^−8)` tuples and ignoring cells with `I>3` at additional cost `O(X L^−.9)`, the number `m(c,g)` of input b at each `(c,g)` is at most
+
+    L^{Δ+o(1)},      Δ≤I,     2Δ≤I+1.                               (4)
+
+All surviving cells have `∑hw u_i≤100w`. For the first variant these are precisely REACH §2 (5) and its multiplicity deletions: `n₀|F_g(c)`, at most `L^{o(1)}` choices of s per `n₀` after the small-divisor tail, squarefree `M_g`-part, at most `L^{o(1)}` divisors supported elsewhere after the moment deletion, and only `O(w)` dyads for the remaining part per such divisor. In the second variant use MESH §4 (7) for the maximum in one dyad, **keeping** the row constraint `binom(hw u_i,j₀)` rather than `2^{hw u_i}`. The interval V instead of `(X,2X)` changes no CRT errors or upper main terms. Apply this bound after the other REACH deletions, charging the `O(X L^−100)` further exceptions by the same truncated second moment as there. This yields the sharpened pointwise multiplicity. For either variant the `I>3` tail uses `(4)` and the profile count `≤X L^{−I+o(1)}`, since `I−Δ≥(I−1)/2`. All costs absorb the `L^{o(1)}` list of g.
+
+## 3. Short columns in the signed estimate
+
+Use SIDESTEP's Single convention. The following is its actual second moment, not a deduction from its **weaker sufficient** (SM) with the `.07` loss. At a fixed g take the columns from primes in `M_g` at most `exp(L^t)` dividing c, and write `vw` for their count. In one cell of `u_i,v` let π be the independent-digit mass, as in SIDESTEP. Restrict to `0≤v≤100`, and write
+
+    D_t(v)=t−v+v log(v/t),     A(v)=min(v,.9)ℓ.
+
+The cell has both model and actual normalized mass at most
+
+    L^{−I−D_t(v)+o(1)}.                                             (5)
+
+Indeed the column mass is `tw+o(w)` by Mertens, including `t=1`. At each prime the hits of `F_g` and c are disjoint. The same list factorials, no-other-hit product and Bonferroni transfer as in REACH (7) give (5), using the truncated mass for the c-list and the full masses for `F_g`. All omitted mass at the top when `t=1` is `o(w)`; we are computing only fixed powers of L. The `v>100` tail may be charged by the unordered-list bound for c as in REACH §3 (or (4) with `I≤3`). There are `L^{o(1)}` cells.
+
+Use the first `d′′=min(vw,⌊.9 w⌋)` columns, all **nonempty** subsets, so `R=2^{d′′}−1=L^{A(v)+o(1)}` if `d′′≥1`. With exceptions in this cell of cardinality at most
+
+    X L^{−I−D_t(v)−A(v)+δ+o(1)} + O(X L^−7),                         (6)
+
+each c has at least `L^{A(v)−δ−o(1)}` different pairs `(j,e)` satisfying (2) with an available z. Include the whole zero-column cell as exceptions by (5).
+
+**Details of the adaptation.** In SIDESTEP §§1–3 take `S=L^{ℓ−δ}` rather than `L^.68`, use its `m=⌊w⌋` exact medium primes (including the upper-subinterval requirement) and one in each band, with all other hits forbidden through `Z=X^{1/w²}`. Keep the **full** medium set for the label primes, not the shortened column set. In that notation put `a₀=L^{−ℓ}R`. The two bounds (3) there hold with right side `π S a₀ L^{o(1)}+O(L^−20)`. Indeed:
+
+* Conditioned on the register, distinct subset products have nonsquare product; the one- and two-split means in its (2) on the labels are unchanged. Only the cell mass and number of columns change. The shortened list is a function of the full c register. The same subset inversion, independent-register replacement and `O(1/S)` relative no-hit comparison apply: `S<L`, the lower column cutoff exceeds `L^{10⁸}`, and distinct multipliers have difference `<S`. The same-label diagonal is bounded by `π L^{o(1)}(a₀+a₀²)+O(L^−30)`, hence no extra R. Its §3 lower bound `∑ I_j≫S/log S` off mass `O(L^−30)` applies as `S=L^{ℓ−δ}<L` and the full small-prime period is `X^{o(1)}`.
+* For distinct multipliers the proof in SIDESTEP §§6–7 gives `|𝔼 1_Φ E_j E_{j′}|≪L^−100`, using INTERSECT (9) and SIDESTEP (4), **before** weakening to (SM). In particular there is no `.07` loss here. The register still observes c and `F_g` at at most three marks, and the shortened column rule and exclusion of the empty subset only change the bounded functions `α_m(C), ξ_a(C,W)`. Neither the allowed rough β nor the function of the second cofactor changes. In that proof `|j−j′|≤L`, `4jj′≤4L²`, `x≍Xjj′∈[p^.049,p^.051]`, and the short-variable dyads still obey the two bounds in SIDESTEP §5 by the same upper-subinterval test. `R²≤L²`, so the `L^{30}` allowance in its §7 still suffices.
+
+Consequently both the centered unsigned sum and signed error sum have second moments `≤π S a₀ L^{o(1)}+O(L^−20)`. Chebyshev at a sufficiently small multiple of the lower bound `S a₀ L^{−o(1)}` for the conditional unsigned main term gives (6) by (5), since `S a₀=L^{A(v)−δ+o(1)}≥L^{−δ+o(1)}`. On success the positive sum `∑(A_j+E_j)` in SIDESTEP is at least this size. Each term at a given pair costs `O(w²)` by Mertens, so we obtain the stated pair count, not just one pair. Its giant prime Q splits by the negative bit and `(e/n)=1`, as in SIDESTEP §1.
+
+For the z interval use COVER §§1–2 as in REACH §3 with **all m** exact medium primes: take the arc exponent `ℓ−δ/3<ℓ`. For each fixed δ this gives a failure set `O(X L^−30)` simultaneously over the pairs, by the same CRT proof with list costs `L^{2+o(1)}` and the independent punctured grids at the exact primes. Here `n L^{−ℓ+δ/3}≤2X L^{−2δ/3}<Y`, so `(Y,2Y)` is attained. The full-circle bound is uniform over all translations by the other orientations. The Type II lift at `k=(p+4eu²)/n`, `u=(cj/e)z`, now has `x=cj V′`, `n V′=p+(cj/e)z²`, `(V′,z)=1`. Thus credit and debt are exactly `cj,z`. The direct level and unrestricted lock follow as in REACH §3: `e u²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, `k≥p^{.95−o(1)}` and both left sides of CHARGE §3 (2) are `≤p^{.7+o(1)}`.
+
+**Handoff.** Since `D_t(v)+A(v)≥t/2` (minimize at `t/2` below the cap; above it `.9ℓ>1/2`), (4)–(6) cost `≤X L^{−t/2+δ+o(1)}` input b, including all cells and g. The separate spacing failures cost `O(X L^−26)` by (4). These losses are negligible by the hypotheses. Also, by (4)–(5) one can retain only cells with
+
+    I−Δ+D_t(v) ≤ θ+o(1).                                           (7)
+
+For example choose the positive tolerance tending to zero slowly enough to absorb all uniform `o(1)` terms, the `o(1)` in the supply, and the cell and g counts. This argument uses no independence conditional on arrival.
+
+## 4. Paying for the input multiplicity
+
+At each retained `(c,g)` spread mass `m(c,g)` equally over the successful pairs of §3, choosing one z per pair. For each of the `m(c,g)` b this divides one unit over its extensions. By (4) and the pair count the mass on any one `(c,g,j,e)` is at most
+
+    L^{Δ−A(v)+δ+o(1)}.
+
+The key bound is `r Δ≤I+K_r+o(1)`. For the unprofiled choice maximize `r(yℓ−1)−D₀(y)` at `y=2^r`. For profiled rows maximize
+
+    r(y log y−(y−1) log(y−1)−1)−D₀(y),     y≥1.
+
+The derivative `r log(y/(y−1))−log y` is strictly decreasing. At `r=1.8` its zero lies in `(2.50363,2.50365)` and the value there is below `.43784` by the tangent at `2.50364`; at `r=2` the zero is `(3+√5)/2`, giving `<.58046`. The decimals can be checked by reducing logs to `[1,2]` and using `2∑_{i=0}^{39} u^{2i+1}/(2i+1)` for `u=(y−1)/(y+1)`, error `≤2|u|^81/(81(1−u²))`. Replacing a by 1 costs `o(1)` uniformly in this maximization: for `1/2≤a≤1` the derivative is negative beyond 10 and continuity on the remaining compact domain includes `y=a` (alternatively shift `y−a` to a common variable). Sum on the maximizing prefix of width at most one, since `K_r≥0`, and use nonnegative costs on the suffix.
+
+Combining with (7) gives `(r−1)Δ≤K_r+θ−D_t(v)+o(1)`. But
+
+    D_t(v)+(r−1) A(v) ≥ t(1−2^{1−r}),
+
+by minimizing at `t 2^{1−r}` without the cap and using `.9ℓ(r−1)>1−2^{1−r}` on each displayed row. Thus the individual mass is at most `L^{B+o(1)}` with B in (3), a gain from keeping the **same v** in both estimates.
+
+## 5. The prime and the unit class at fixed `(z,e)`
+
+In (2) we have `P Q≡−1 mod e`, equivalently the cofactor `(z²+4pe)/n≡−z² mod e` when `(z,e)=1` (the forward implication is always valid). In particular P is in **one unit class** modulo e for a given Q. This is stronger than knowing just that P divides `z²+4pe`.
+
+First remove all n for which `n+1` has more than `⌊w/√(log w)⌋` distinct prime factors through L. The number through `8XL` is `O_A(X L^−A)` for every fixed A by the unordered-list bound in REACH §2. For each n charge at most L choices of j, `L^{o(1)}` of g, L of e (from at most `.9w` columns per `(c,g)`), and the previous maximum individual mass. On the remainder each n leaves at most `L^{o(1)}` choices of j by the exponent-vector count there, and j determines c.
+
+For each e in (2), charge triples of distinct positive odd divisors `P_i≤X^.1` of `z²+4pe` with `ω(P_i)≤2w` in any one common unit class mod e. Summed over z in `(Y,2Y)`, they number
+
+    ≪ X L^{12} e^{−4/3}.                                           (8)
+
+This is HARMONIC §2 (3): the proof uses only `(P_i,2pe)=1`, `[P₁,P₂,P₃]≤X^.3<Y`, and the determinant and dyad estimates there, not its particular e endpoints. In detail the lcm weight splits into a common factor and three pairs `x_i,y_i` with `P_i=B₀ x_i y_j y_k`, `(x_i,y_i)=1`. The ratios `x_i/y_i` are distinct and equal mod e. In dyads of areas `Z_i` we have `Z_i Z_j≫e` and `∏ Z_i≫e²` by ordering the fractions and multiplying consecutive determinants. The smallest box can set the class at bounded harmonic cost; each other box costs `O(1/Z_i+1/e)` by spacing. Their combined cost is `O(e^{−4/3})`. The `O(L⁶)` dyads, common harmonic factor `O(L)` and `2^{6w}` root bound fit (8).
+
+At fixed z,e at most 23 giant Q occur, since `Q≥X^{1−o(1)}` divides `z²+4pe≤X²²`. Delete each group at `(z,e,Q)` with three or more distinct P's, charging its size to the ordered triples. Summing (8) even over **all** `e≥L^{10⁹}` costs `O(X L^{12−10⁹/3})`, harmless with the 23, the `L^{o(1)}` g and j costs, and the mass bound of §4. On the remainder the multiplicity of **quadruples** `(c,g,j,e)` (not individual b's) at `(z,e)` is `≤46 L^{o(1)}` before weighting. This proves (3) and the stated counts, retaining mass `M≥X L^{−θ−o(1)}`. ∎
+
+## 6. A fourth move: a weighted different-correction target
+
+At z in `(Y,2Y)` one more strict transfer with credit `zj′` is available except on a set E of cardinality
+
+    |E| ≤ Y L^{−1/2+δ′+o(1)}                                       (9)
+
+for any fixed `0<δ′<.001`. Apply §3 afresh at `t=1`, `S′=L^{ℓ−δ′}`, target `(Y L^{−δ′/2},2Y L^{−δ′/2})`, without an incoming F-test. The same prime set with `g=1` suffices. Use `Z=X^{1/w²}` **unchanged** and the same bands and medium range: `x≍Y j′ j′′` still lies in the prescribed determinant box, and the CRT and period comparisons lose only fixed log powers against `Y=p^{.05−o(1)}`. The spacing comparison uses `8Y L^{−2δ′/3}<Y L^{−δ′/2}`. Sum (6) with `I=0` and `D_1(v)+A(v)≥.5`, including the two elementary tails. No c or e enters this application.
+
+Thinning by a common scalar if necessary, take total mass `M=X L^{−θ+o(1)}` in §§4–5. Write `R_e(z)` for the weight there and `R(z)=∑_e R_e(z)`. Suppose `θ+B<.5`. **For some such extension and weighting at each p**, a sufficient remaining estimate, for some fixed `ε>0`, is
+
+    ∑_z ∑_{e≠f} R_e(z) R_f(z) ≪ X L^{.5−2θ−ε}.                     (10)
+
+Indeed `∑_{z,e} R_e(z)²≤M L^{B+o(1)}` by (3). Choose `δ′<min(.5−θ−B,ε)`. Then `(∑_{z∈E}R(z))²≤|E|∑_z R(z)²=o(M²)` by (9)–(10). This proves the fourth strict whole-debt move conditionally. For different e and f at common z, the corresponding labels have `gcd(n,n′)|e−f` by subtraction, hence disjoint giant primes. No diagonal or shared-giant hypothesis remains.
+
+For example at `t=1`, `δ=.0001`, the condition `θ+B<.5` holds for `θ≤.145` unprofiled or `θ≤.215` profiled (row `r=1.8`), by substitution. The thresholds at vanishing δ from these rows exceed `.14564` and `.21544`, respectively. In particular `.1433` would suffice even **without** the quotas, if it were the cost of (1). The actual `.3904` supply does not fit this diagonal test. At the cheaper thresholds (10) allows nearly `L^.5` over `M²/X` in the exponent; this comparison does not account for the slight narrowing `Y/X=L^{−δ/2}`. There is no proof of (10) here. One label exceeds the terminal interval; two disjoint giant factors do not justify multiplying two interval probabilities, and the arbitrary CRT law of [COLLIDE](../z131/COLLIDE.md) §3 is not a law on the actual interval.
