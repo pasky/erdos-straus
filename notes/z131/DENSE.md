@@ -4,13 +4,13 @@
 
 Result: At each sufficiently large hard prime, pooling the first-drop constructions gives `≥(X/B)L^{−η−(1−η)D(.60)+o(1)}` **weighted** arrivals `X<b<2X`, `B|b`, hence `≥X/(B L^.10)` if `η≤.005`. W counts profiled divisors of `b²+4p` in the most populated dyad. This lower bound is an `L^{−1+o(1)}` share of all profiled incidences (§3), not an unweighted density.
 
-Result (§4): Arbitrary per-block profiles in `[.5,1]`, including arbitrarily small log loss in (1) **with the corresponding changed weight**. One can also prescribe a progression of b and enlarge the first debt with combined log exponent up to, but not including, the root entropy.
+Result (§4): In (4) the factor is `L^{−E+o(1)}`, with `E→η` as all `a_i→1`, **for the profile-dependent weight W and arrival notion of §4**. One can prescribe a progression of b and enlarge the first debt with combined log exponent up to, but not including, the root entropy.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, Mertens, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. §4 uses also an elementary second moment on the circle. Only the optional total-weight upper comparison in §3 uses [FLIP](FLIP.md) §3.1 at `56f6ae5e3` and [COUNT](COUNT.md) §2 at `e3bf33684` with their inputs. Numerically vacuous: just comparing `1/(64B)` to `L^{−.17}` at §2's worst B via `L^.02>64` needs `log p>64^50`. No effective onset.
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the GRH prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, PNT, Mertens, partial summation, Stirling, CRT, Erdős–Turán, Cauchy–Schwarz, Markov, the pooled-lock argument of [z129 BIT](../z129/BIT.md) §2 and the unrestricted lock of [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. §4 uses also an elementary second moment on the circle, grid counts and a union bound. Only the optional total-weight upper comparison in §3 uses [FLIP](FLIP.md) §3.1 at `56f6ae5e3` and [COUNT](COUNT.md) §2 at `e3bf33684` with their inputs. Numerically vacuous: just comparing `1/(64B)` to `L^{−.17}` at §2's worst B via `L^.02>64` needs `log p>64^50`. No effective onset.
 
 Scope: A previously available strict first drop between selected levels, now with a weighted density in a much larger ambient set. Not an unweighted count of this order, not a second drop by itself, no minimum over levels, no compactness or ES conclusion.
 
-Review: Cross-lab Opus [A](../../data/z131/xreview/REVIEW_DENSE_OPUS.md) `a3aeb2754` and [B](../../data/z131/xreview/REVIEW_DENSE_OPUSB.md) `10d970796`, both ACCEPT-WITH-FIXES on §§0–3 at `76f61b8d4`. Both checked the proofs including the uniform estimates and lock interfaces. A replayed 200 CRT Fourier checks and 12 toy pairs including unrestricted minima, B checked 60 toy pairs including lock inequalities and 27 smaller controls. No audit of GRH itself, numerical realization of the asymptotic ranges, downstream arguments or priority. Neither pin includes §4 or the calibration and edits below.
+Review: Cross-lab Opus [A](../../data/z131/xreview/REVIEW_DENSE_OPUS.md) `a3aeb2754` and [B](../../data/z131/xreview/REVIEW_DENSE_OPUSB.md) `10d970796`, both ACCEPT-WITH-FIXES on §§0–3 at `76f61b8d4`. Both checked the proofs including the uniform estimates and lock interfaces. A replayed 200 CRT Fourier checks and 12 toy pairs including unrestricted minima, B checked 60 toy pairs including lock inequalities and 27 smaller controls. [C](../../data/z131/xreview/REVIEW_DENSE_OPUSC.md) `f490f314f` ACCEPT-WITH-FIXES on §4 and its §0 additions at `c86bc08d7`: checked the proof, both enlarged lock inequalities, the progression and COVER comparison, §§1–3 only at the interfaces. C replayed 40 CRT examples, 735 and 1,118 level identities and 90 toy moment samples. No audit of GRH itself, numerical realization of the asymptotic ranges, downstream arguments or priority. The §3 calibration and post-review edits were not separately reviewed.
 
 Triage: NULL (partial descent input).
 
@@ -63,7 +63,7 @@ The first inequality holds throughout `0<η≤.01`; only the last uses `η≤.00
 
 Fix a profiled P all of whose primes are split for `−p`, i.e. `(−p/r)=1`. Write `J=N⌊a h w⌋=(a(1−η)+o(1))w`. Here
 
-    log P ≤ J L^{1−η}=o(L),    (P,B)=1,    Q=32X/P=p^{.05+o(1)}.
+    log P ≤ J L^{1−η}=o(L),    (P,B)=1,    Q=32X/P=p^{.05−o(1)}.
 
 Use all split primes q in `(Q,2Q]`. We recall the estimates with the changed parameters. The classical GRH log-weighted prime error `O(√Y log²(DY))` for a nonprincipal character of modulus D at size Y, followed by partial summation, gives `≫Q/L` such q. Modulo P, and separately modulo each unit progression modulus used below for the old locks, they are equidistributed on units with relative error `p^{−.025+o(1)}`. In fact all these moduli are `p^{o(1)}` and coprime to p; projecting by the split sign introduces only twists ramified at p, including when a class modulo 4 is imposed. The estimates are uniform in P.
 
@@ -115,11 +115,11 @@ But `H_a(z)−1=D(z)−D(a)−D(z−a)≤D(z)`, and `z_i=t_i+O(1/(hw))` by the p
 
 ## 4. Variable profiles and the entropy range for prescriptions
 
-Retain §1's setup except that the N blocks may have arbitrary fixed positive widths `h_i` summing to `1−η`, with counts `⌊a_i h_i w⌋` for arbitrary fixed `a_i∈[.5,1]`. Use these counts **both** in the definition of arrival and in W. Set
+Retain §1's setup except that the N blocks may have arbitrary fixed positive widths `h_i` summing to `1−η`, with counts `⌊a_i h_i w⌋` for arbitrary fixed `a_i∈[.5,1]`. Use these counts **both** in the definition of arrival and in W. We keep `[.5,1]` to match the range of constant profiles in FLIP's F-only comparison, not because `.5` is a threshold for the root argument. Set
 
     C=∑ h_i a_i,      E=η+∑ h_i D(a_i).
 
-Let `0<ε<C log 2` be fixed. Take `Z≥1` real and `B≥1` integral with `BZ≤L^{C log 2−ε}`. In the definition of arrival change the range to `32ZX<m≤64ZX`. Then uniformly for any integer v,
+Let `0<ε<C log 2` be fixed. Take `Z≥1` real and `B≥1` integral with `BZ≤L^{C log 2−ε}`. In the definition of arrival change the range to `32ZX<m≤64ZX`. For p sufficiently large depending on `η,(h_i),(a_i),ε`, uniformly in B and Z in the stated range and in every integer v,
 
     ∑_{X<b<2X, b≡v mod B, b an arrival} W(b) ≥ (X/B) L^{−E+o(1)}.     (4)
 
@@ -142,3 +142,5 @@ with normalized circle measure. Indeed diagonal pairs contribute `λ/R`; for two
 Condition on such a first sample. For each point t of a regular grid of mesh at most `λ/2` and size `O(1/λ)`, the chance that **all** K separate translates `t−U_r` by the reserved variables belong to this bad set is at most `(L^{−ε/4}+O(R L^{−20}))^K`. Their independence here concerns the K singletons, not all subset sums. By a union bound, outside probability `o(1)` every grid point admits a reserved variable with `A(t−U_r)≥λ/2`. Hence every arc of length `3λ` contains at least `Rλ/2` subset sums by using that singleton and the first variables. Packing disjoint such arcs gives the claimed lower bound since `T/λ→∞` uniformly and K is fixed. Distinct signs give distinct sums by CRT.
 
 The full-circle property transfers to all but an `o(1)` fraction of the split primes q by §2's uniform unit progression estimate. Therefore the intersection with (2) still has positive proportion. Apply the lower bound in the arc `X<v+Bm(z/m)<2X` of length `X/(Bm)≥1/(64BZ)`; it lies inside the unit interval. The resulting `≫2^J/(BZ)` roots per such q are multiplied by `≫ZX/(PL)` choices of q, cancelling Z. The larger H and m change the lock bounds of §2 only by `p^{o(1)}` factors. The `O(1)` choices of q per b and the factor W in (3) persist with `y=32ZX/q`. Finally the same block sum as §3 with `a_i,h_i` gives exponent `∑ h_i a_i(1−log a_i)=1−E`. This yields (4). ∎
+
+As in §3, summing over **all** `X<b<2X` with `b≡v mod B` gives `∑ W(b) ≤ (X/B)L^{1−E+o(1)}`: each split P gives `2^J` classes modulo P and `(P,B)=1`. Thus the lower bound (4) is an `L^{−1+o(1)}` share of the full incidence count, not an ordinary density of b.
