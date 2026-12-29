@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: One can simultaneously prescribe arbitrarily many non-padded threes of **all** switch allocations at fixed prime diagonals, including both symmetric and asymmetric covers at the **same** diagonal, at infinitely many soluble hard primes where every ordinary payment needs a label of superpolylogarithmic signed rational height. This obstructs pooling the entire bounded-height family, quantitatively even with integer Euclidean gates.
+Result: For any fixed multiplicity one can prescribe non-padded threes of **all** switch allocations (using tape exchange) at fixed prime diagonals, including both symmetric and asymmetric covers at the **same** diagonal, at infinitely many soluble hard primes where every ordinary payment needs a label of superpolylogarithmic signed rational height. Corollary: even pooling every three whose turns on one tape have height `≤exp((log p)^α)`, `0<α<κ<1/4`, cannot pay by bounded-depth factor-free Euclidean gates.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8–10, [SWITCH](../z121/SWITCH.md) §§1–2 and [SPLICE](../z120/SPLICE.md) §§1–2 for the graph dictionary; ET as in [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2, [BLIND](../z111/BLIND.md) §§1–3, [STEER](../z111/STEER.md) §§2–4 including its z78–79, local lemma, digit energy, clean-scale and log-free density inputs, Siegel–Walfisz, fixed-progression PNT and Mertens. Ineffective. No priority claim.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8–10, [MINWIND](../z115/MINWIND.md) §1, [SWITCH](../z121/SWITCH.md) §§1–2, [SPLICE](../z120/SPLICE.md) §§1–2 and [COST](../z123/COST.md) (4) for the graph dictionary; ET as in [z78 WILD_ES](../z78/WILD_ES.md) §§6–6.2, [BLIND](../z111/BLIND.md) §§1–3, [STEER](../z111/STEER.md) §§2–4 including its z78–79, local lemma, digit energy, Bertrand, clean-scale and log-free density inputs, quadratic reciprocity, Dirichlet, Siegel–Walfisz, fixed-progression PNT and Mertens. Ineffective. §7 finite checks: illustrative EVIDENCE, inline replay. No priority claim.
 
-Scope: Counterexamples to descent rules, not to ES. **Not** the implication “a three implies ES”, nor an obstruction to using all threes of unrestricted height. On the examples the unrestricted odd minimum is one. No assertion that a particular symmetric return minimizes through its center or among symmetric returns.
+Scope: Counterexamples to descent rules, not to ES. **Not** the implication “a three implies ES”, nor an obstruction to using all threes of unrestricted height. On the examples the unrestricted odd minimum is one. No assertion that a particular symmetric return minimizes through its center or among symmetric returns. Access to all divisors of `p+1` already defeats the depth obstruction.
 
-Review: none
+Review: cross-model, three Opus reviews of `95a256832`, all ACCEPT-WITH-FIXES. [A](../../data/z126/xreview/REVIEW_COST3_OPUS.md) (`9266bfba2`): §§1,3,7 and interfaces; bounded (2) comparisons at 5,13 (not exhaustive for `(1,5)`), two toy (6) checks including nonempty branches, both prime examples with portal checks, 4545 and 3361. [B](../../data/z126/xreview/REVIEW_COST3_OPUSB.md) (`b8fa004c1`): §§2–5 including the compressed potential and STEER interface, §6 height argument (preprocessing in outline); §2 bookkeeping at 745 tuple/split instances, not the size threshold; two prime examples, 40 additional plantings, toy (6) through cofactor 48 with no compatible atom, 4545 snippet. [C](../../data/z126/xreview/REVIEW_COST3_OPUSC.md) (`4f5cbffda`): §6 and theorem assembly with §§2–5 as inputs; both prime examples including run and digit recovery, marker checks on the `w=38` pair, 4545 snippet. Upstream geometry and STEER internals not re-audited. A R1–6, B F1–5 and C fixes 1–6 addressed below; changes including the new inline replay not independently reviewed.
 
 Triage: BARRIER-SCOPED / METHOD-CX (joint height and supply theorem)
 
@@ -33,7 +33,7 @@ A diagonal of a pair is `|F₂₂|` or `|F₁₁|`; both can be read as `|F₂�
 
 **Theorem.** Fix any `0<α<κ<1/4` and positive integer J. There is a constant `Q=Q(J)` such that infinitely many primes `p≡1 (840)` have all the following properties:
 
-1. At each of J distinct fixed prime diagonals `q≤Q`, there is a `(1,5)` based winding-three return, a symmetric `(3,3)` and at least J asymmetric `(3,3)` returns. At each of J further fixed prime diagonals `q≤Q`, there are at least J `(2,4)` returns. The allocations count B-runs on the two tapes; symmetric means `G=rev F`. None of these returns visits either portal internally, even after retiming.
+1. At each of J distinct fixed prime diagonals `q≤Q`, there is a `(1,5)` based winding-three return, a symmetric `(3,3)` and at least J asymmetric `(3,3)` returns. At each of J further fixed prime diagonals `q≤Q`, there are at least J `(2,4)` returns. The allocations count B-runs on the two tapes; symmetric means `G=rev F`. None of these returns visits either portal internally, even after retiming. Exchanging `(F,G)` to `(G,F)` gives `(5,1)` and `(4,2)` as well: `H²=pI`, the diagonal set is unchanged and the portal exclusion below still applies.
 2. There is a winding-one return, but in **every** representation of either ET type, writing
 
        ce=a+b,     4abd=pe+1 (I)    or    4abd=p+e (II),
@@ -43,7 +43,7 @@ A diagonal of a pair is `|F₂₂|` or `|F₁₁|`; both can be read as `|F₂�
        max(h(ka), h(kb)) > exp((log p)^κ).                          (1)
 
    In II the two arguments are the two exterior A powers on one tape of an output (EISEN (7), with the usual coprime split). In I they are the two opposite starts of the signed axis test (SWITCH §2). The bound does **not** require private gaps, or any of the four gap lengths to be below p in I.
-3. Set `R=exp((log p)^α)`. Take **all** based winding-three pairs at p with every turn on **one** tape of height `≤R` in its first coordinate. This includes all pairs having a diagonal `≤R/2`. Give a procedure their complete lists of powers on **both** tapes, p and every integer of magnitude `≤R`. With arbitrary selection and binary `+,−,×`, floor division, gcd and normalized Bézout, forming an ES triple from this pool requires depth `Ω_{α,κ}(√(log log p))`. More precisely no gate values at smaller depth (with sufficiently small constant) give such a triple. There is no bound on width or adaptive choice. This does **not** give all divisors of variable integers, irrational floors, or arbitrary new integer parameters. See §6 for the exact convention and a simpler label-only obstruction.
+3. Set `R=exp((log p)^α)`. Take **all** based winding-three pairs at p with every turn on **one** tape of height `≤R` in its first coordinate. This includes all pairs having a diagonal `≤R/2`. Give a procedure their complete lists of powers on **both** tapes, p and every integer of magnitude `≤R`. With arbitrary selection and binary `+,−,×`, floor division, gcd and normalized Bézout, forming an ES triple from this pool requires depth `Ω_{α,κ}(√(log log p))`. More precisely no gate values at smaller depth (with sufficiently small constant) give such a triple. There is no bound on width or adaptive choice. This is a **factor-free corollary** of item 2: the depth bound already holds with p and constants of magnitude `≤R^{O(1)}` alone, and the specified lists reduce to these at bounded extra depth. Item 1 ensures the pool is populated in every shape. The gates do **not** give all divisors of variable integers, irrational floors, or arbitrary new integer parameters. One call listing the divisors of `p+1` would allow the ★ payment of §5 in depth O(1). See §6 for the exact convention and a simpler label-only obstruction.
 
 Thus selecting a minimum **smaller diagonal at cost three**, even pooling all ties and all replacements through any fixed power of that minimum, cannot be enough for a bounded-depth descent of this kind. Nor would any finite upper bound for the seven-chart minimum as a function solely of that cost-three minimum diagonal be true. Compare [COST §3](../z123/COST.md) (obstructing rational *supply*), [CORNERS §2](../z125/CORNERS.md) (padding at symmetric minimum plus two), [FREE §§1,6](../z110/FREE.md) (positive rational slopes for short negative HJ words), [z83 ES_JUGULAR §7](../z83/ES_JUGULAR.md) (fixed programs, additional gates) and SPLICE (a selected supply at subpower cost with deleted markers). Here the low-height inputs are actual threes in the undeleted cone and the obstruction concerns **ordinary ES**.
 
@@ -93,16 +93,16 @@ This explains why the change of type cannot by itself evade the height test. In 
 
 ## 3. Planting a three: all seven tests with one small cofactor
 
-Let X now be a large real scale, `W=log X`, `Z=W^B` for a large fixed B to be chosen. Use either row of
+Let `X₀` be a large real scale, `Λ=log X₀`, `Z=Λ^B` for a large fixed B to be chosen. Use either row of
 
     L=37:   s≡−13 mod 37,                 T=38^J,   C=4(sT)²;
     L= 7:   s≡−3 mod 7,   r≡−2 mod 7,    T=8^J,    C=4rsT.
 
-Take the indicated s (and r when needed) prime in `[Z,2Z]` by fixed-progression PNT. Choose q among primes in `[X,2X]` satisfying
+Take the indicated s (and r when needed) prime in `[Z,2Z]` by fixed-progression PNT. Choose q among primes in `[X₀,2X₀]` satisfying
 
     q≡−L mod C.                                                      (4)
 
-These are reduced classes. There are `≫_J X/(Z² W)` choices by Siegel–Walfisz. Impose **one digit** `P≡−C mod q` on the future input. This is far thinner than the positive-density choices in STEER.
+These are reduced classes. There are `≫_J X₀/(Z² Λ)` choices by Siegel–Walfisz. Impose **one digit** `P≡−C mod q` on the future input. This is far thinner than the positive-density choices in STEER.
 
 The point of 37 and 7 is to give overlaps of *different lengths*. Use these fixed lists of doubled digits, displaying the full and first-deleted continuants `(L,h)`:
 
@@ -119,18 +119,18 @@ When `4x|C` and `2x≡−h mod L`, D has positive even digits, K-value q and fir
              D(U,sTw),       D(U,sT/w);                       (3,3)
     L=7:     D(S,rw),        D(W₀,sT/w).                      (2,4)
 
-Indeed `T,w≡1 mod L`; also `2·13²+32≡0 mod 37`. In every case the two arguments x,y have `4xy=C`. Thus `a≡1/(2x)`, `b=2y` in (2), and the imposed digit gives the pair at every sufficiently large prime in that class. Changing w changes the first-deleted continuant of the first list before reversal. Symmetry holds exactly on the second line with `w=1`, since the two lists must agree before reversal. The digit is a nonsquare modulo q: apply EISEN (5) at any sufficiently large prime `p≡1 mod 4, p≡−C mod q` (Dirichlet), giving `−1=(±q/p)=(p/q)` by reciprocity.
+Indeed `T,w≡1 mod L`; also `2·13²+32≡0 mod 37`. In every case the two arguments x,y have `4xy=C`. Thus `a≡1/(2x)`, `b=2y` in (2), and the imposed digit gives the pair at every sufficiently large prime in that class. Changing w changes the first-deleted continuant of the first list before reversal. Symmetry holds exactly on the second line with `w=1`, since the two lists must agree before reversal. The digit is a nonsquare modulo q. At `L=37`, `−C=−(2sT)²` and `q≡3 mod 4`. At `L=7`, `q≡1 mod 8` and `(r/q)=(−7/r)=(r/7)=−1`, `(s/q)=(−7/s)=(s/7)=1` by reciprocity, while `(−4T/q)=1`.
 
-**Small-cofactor elimination.** At any compatible ET atom with modulus `q n`, `n≤X^(1/10)`, one of these holds:
+**Small-cofactor elimination.** At any compatible ET atom with modulus `q n`, `n≤X₀^(1/10)`, one of these holds:
 
     s | n;        L n≡1 mod s;       n=4 b² t with L t≡1 mod s.        (6)
 
-Here s is the auxiliary prime in the chosen row, not a residue variable. The harmonic sum of **all** n in this range satisfying (6) is `O(W/Z)`, since the least positive t with `L t≡1` is at least `s/L` (`L>1`) and `Σ 1/b²` is bounded. We prove (6) before fixing any of the other local coordinates.
+Here s is the auxiliary prime in the chosen row, not a residue variable. The harmonic sum of **all** n in this range satisfying (6) is `O(Λ/Z)`, since the least positive t with `L t≡1` is at least `s/L` (`L>1`) and `Σ 1/b²` is bounded. In fact `n≥s/L`, so any fixed cofactor, e.g. a fixed product of earlier pinned primes, is excluded for large enough `X₀`. We prove (6) before fixing any of the other local coordinates.
 
-* I1: `ef=4a²d+1`, `f≡C mod q`, `Ce≡1 mod q`. Since P is odd and the period contains 4, f is odd and `f=C+qj₀`, `Ce=1+qk₀` with **both** indices positive. If `q|d` this is impossible by size (`ef≪q n²`). Otherwise `a=qA`. Multiplication gives `q|j₀+Ck₀` and `j₀k₀≤4CA²d`. The former dividend is strictly positive and `O(C²n²)=o(q)`.
+* I1: `ef=4a²d+1`, `f≡C mod q`, `Ce≡1 mod q`. Since P is odd and the period contains 4, f is odd and `f=C+qj₀`, `Ce=1+qk₀` with **both** indices positive. If `q|d` this is impossible by size (`ef≪q n²`). Otherwise `a=qA`. Multiplication gives `j₀+Ck₀=q(4CA²d−j₀k₀)`. Both indices are positive, so each is `≤4CA²d`; with `A²d≤n²/4` the left side is strictly positive and `O(C²n²)=o(q)`, impossible.
 * I2, I3: if `q∤f`, then `f≡C mod q`, impossible since `f≤n` and f is odd. If `q|f`, then in I2 we need `c=Ca` by size, hence `s|n`. I3 would need `q|C²+4c²d`, impossible by size.
 * II3: if `q∤e` then `e≡C mod q`, impossible since e is odd and `e≤n`. If `q|e`, then `4a²d=C` by size, so `s|ad`.
-* I4, II1: order the factors so `a=qA` and write `ce=qA+b`. In II1, `e≡C mod q`, e odd, so `e≥q` and `c≪n`; thus `b=Cc` by reduction and size. In I4, `Ce≡1 mod q`, so `e≥q/C`, `c≪Cn`, and `c=Cb`. Hence `b|A`; for `t=A/b`, `qt+1=Ce`, giving the third alternative of (6).
+* I4, II1: precisely one of a,b contains q since `4ab=qn` and `n<q`. Swap if needed to take `a=qA`, `q∤b`, and write `ce=qA+b`. In II1, `e≡C mod q`, e odd, so `e≥q` and `c≪n`; thus `b=Cc` by reduction and size. In I4, `Ce≡1 mod q`, so `e≥q/C`, `c≪Cn`, and `c=Cb`. Hence `b|A`; for `t=A/b`, `qt+1=Ce`, giving the third alternative of (6).
 * II2: `4acd=qn+1`, `a≡Cc mod q`. If `a=Cc` then `s|qn+1`, the second alternative. If `a>Cc`, then `a≥q` and `cd≪n`, but `4Cc²d≡1 mod q` is impossible by size. Otherwise `c≥q/C`, `ad≪Cn` and `4a²d≡C mod q` forces equality, again `s|qn+1`.
 
 ## 4. One more prescribed prime on a safe profile
@@ -141,29 +141,29 @@ Call a law on the profinite units safe if it satisfies `1 mod 840`, avoids every
 
     C₀ 8^{ω(d)} / φ(d).                                               (7)
 
-The constant may depend on the law. Such a law exists by BLIND §§1–3 or STEER §2 (use the constant-density case, continuing the choices forever). Recall also their moment input: for `N_m` indexed unit atoms of modulus m counted with repetitions and split roots, for every fixed J
+The constant may depend on the law. Such a law exists by BLIND §§1–3 or STEER §2 (use the constant-density case, continuing the choices forever). Recall also their moment input: for `N_m` indexed unit atoms of modulus m counted with repetitions and split roots, for every fixed positive integer j
 
-    Σ_{m≤T} (1+N_m)^J τ(m)^J /m ≪_J (log(3T))^{O_J(1)}.              (8)
+    Σ_{m≤H} (1+N_m)^j τ(m)^j /m ≪_j (log(3H))^{O_j(1)}.              (8)
 
 Indeed combine BLIND §2 with the ordinary divisor moments by Cauchy.
 
 **Extension lemma.** Given a safe law and a finite list of its almost-sure residue conditions, one can retain these conditions and impose the digit of §3 at a new arbitrarily large prime q, obtaining a new safe law. No uniformity of `C₀` under iteration is needed.
 
-**Compressed moduli.** At a candidate q delete every incompatible atom, and on compatible atoms with q in the period remove the imposed first q-digit. For the remaining tests in that coordinate use the tail variable `y∈ℤ_q` in `P=−C+qy`; a residue on `q^a` of the tail costs `1/q^a≤1/φ(q^a)`. All other coordinates are unit variables. At effective modulus n the new multiplicity is at most `M_n=N_n+N_{qn}`; in particular at n=1 there is no atom by (6). Draw q uniformly from (4). For every fixed j, uniformly in `T≥1`,
+**Compressed moduli.** At a candidate q delete every incompatible atom, and on compatible atoms with q in the period remove the imposed first q-digit. For the remaining tests in that coordinate use the tail variable `y∈ℤ_q` in `P=−C+qy`; a residue on `q^a` of the tail costs `1/q^a≤1/φ(q^a)`. All other coordinates are unit variables. At effective modulus n the new multiplicity is at most `M_n=N_n+N_{qn}`; in particular at n=1 there is no atom by (6). Draw q uniformly from (4). For every fixed j, uniformly in `H≥1`,
 
-    𝔼_q Σ_{n≤T} (1+M_n)^j τ(n)^j /n ≪ W^{2B+1}(W+log(3T))^{O_j(1)}.   (9)
+    𝔼_q Σ_{n≤H} (1+M_n)^j τ(n)^j /n ≪ Λ^{2B+1}(Λ+log(3H))^{O_j(1)}.   (9)
 
-Indeed set `m=qn`, pay `q≤2X`, and count q dividing m at most `O(log(3m))` times. Now use (8) and the population in §3. The exponent in `O_j(1)` is independent of B (likewise below); onset and implied constants need not be.
+Indeed set `m=qn`, pay `q≤2X₀`, and count q dividing m at most `O(log(3m))` times. Now use (8) and the population in §3. The exponent in `O_j(1)` is independent of B (likewise below); onset and implied constants need not be.
 
-We record two details of the smooth restriction of (9). With `P⁺(1)=1`, for `V≥3` the same bound holds summing instead over `P⁺(n)≤V`, with `log(3T)` replaced by `log V` and possibly larger absolute moment exponents. Indeed split at `log n=(log V)^3` and then double the cutoff; on `t<log n≤2t` use Cauchy in q and n with harmonic weight, (9) at double the moment and
+We record two details of the smooth restriction of (9). With `P⁺(1)=1`, for `V≥3` the same bound holds summing instead over `P⁺(n)≤V`, with `log(3H)` replaced by `log V` and possibly larger absolute moment exponents. Indeed split at `log n=(log V)^3` and then double the cutoff; on `t<log n≤2t` use Cauchy in q and n with harmonic weight, (9) at double the moment and
 
     Σ_{P⁺(n)≤V, log n>t} 1/n ≪ exp(−t/log V)(log V)^{O(1)}           (10)
 
-by Rankin's trick at `1/log V` and Mertens, as in BLIND §2. Moreover for `V=Y=W^D` with fixed D, the part `n>X^(1/10)` is smaller than every inverse power of W by this same argument starting at `t=W/10`. The estimates allow any fixed extra divisor powers by raising j.
+by Rankin's trick at `1/log V` and Mertens, as in BLIND §2. Moreover for `V=Y=Λ^D` with fixed D, the part `n>X₀^(1/10)` is smaller than every inverse power of Λ by this same argument starting at `t=Λ/10`. The estimates allow any fixed extra divisor powers by raising j.
 
-**Initial primes.** Draw the entire old profile through Y using (7), independently of q; `Y<X`. Take X large enough to retain the finite list. Atoms from `N_n` supported through Y are already false. The probability of any true new atom entirely supported through Y is at most the sum, over compatible choices, of `C₀ 8^{ω(n)}/φ(n)`. In expectation the part `n>X^(1/10)` is negligible by (10) as just explained. Below that cutoff restrict n to the q-independent list (6). Hölder with fourth moment, using `8^{ω(n)}n/φ(n)≤τ(n)^4`, (9) and the harmonic cost of (6), bounds this expected probability by
+**Initial primes.** Draw the old law's marginal on primes `≤Y`, independently of q; its prescription probabilities obey (7). Take `X₀` large enough that `Y<X₀` and this marginal retains the finite list. Atoms from `N_n` supported through Y are already false. The probability of any true new atom entirely supported through Y is at most the sum, over compatible choices, of `C₀ 8^{ω(n)}/φ(n)`. In expectation the part `n>X₀^(1/10)` is negligible by (10) as just explained. Below that cutoff restrict n to the q-independent list (6). Hölder with fourth moment, using `8^{ω(n)}n/φ(n)≤τ(n)^4`, (9) and the harmonic cost of (6), bounds this expected probability by
 
-    ≪ C₀ (W/Z)^{3/4} (W^{2B+O(1)})^{1/4} = o(1)                     (11)
+    ≪ C₀ (Λ/Z)^{3/4} (Λ^{2B+O(1)})^{1/4} = o(1)                     (11)
 
 on choosing B sufficiently large. This choice precedes D.
 
@@ -179,11 +179,11 @@ zero if already contradicted. By (7), expectation over the old initial choices c
 by summing local exponents as in BLIND (at an old prime the ratio is `v_t(u)+1+1/(t−1)`). Use `2M_m M_n≤M_m²+M_n²` and `Σ_{b≥1}1/φ(l₀^b)≪1/l₀`. For `V<l₀≤2V`, summing first over the second modulus and using the uniqueness of the largest prime of the first, we obtain an expected upper bound
 
     ≪ C₀ V^{−1} (log V)^{O(1)} 𝔼_q Σ_{P⁺(n)≤2V} M_n² τ(n)^{O(1)}/n
-    ≪ C₀ V^{−1} W^{2B+1}(W+log V)^{O(1)}.
+    ≪ C₀ V^{−1} Λ^{2B+1}(Λ+log V)^{O(1)}.
 
 Choose D large enough that the dyadic sum from Y is `o(1)`. With (11) this gives a fixed q for which a subset of old initial choices of measure at least 1/2 has no forced atom and future potential at most one. Condition the initial draw on that subset.
 
-Reveal each remaining coordinate in order. With potential at most one, the upper bound on the measure excluded by current atoms is `w=Σ 1/φ(l₀^a)≤1/8` over those with old prescriptions satisfied: their part of (12) is `64 w²`. Future terms involving this coordinate in d have expected new contribution at most 1/8 of their previous one, others are unchanged. Discard values increasing the former total (measure at most 1/8), and the current exclusions. Sample uniformly on the remaining set. This works also at the additive q-tail; no assumption on joint compatibility at the last prime was used. By induction the potential stays at most one and every test eventually fails. A simultaneous prescription still costs at most (7) with a new constant: conditioning the initial history costs two, each subsequent coordinate has density at most two, and putting the fixed q-digit back costs at most q once. This proves the extension lemma.
+Reveal each remaining coordinate in order. With potential at most one, the upper bound on the measure excluded by current atoms is `w=Σ 1/φ(l₀^a)≤1/8` over those with old prescriptions satisfied: their part of (12) is `64 w²`. Future terms involving this coordinate in d have expected new contribution at most 1/8 of their previous one, others are unchanged. Discard values increasing the former total (measure at most 1/8), and the current exclusions. Sample uniformly on the remaining set. At the additive q-tail the actual Haar cost is `1/q^j≤1/φ(q^j)` on `ℤ_q`, so `w≤1/8` still bounds current exclusions and revealing removes the weight `8/φ(q^j)` with the same factor-of-eight saving in expectation. No joint compatibility at the last prime was used. By induction the potential stays at most one and every test eventually fails. A simultaneous prescription still costs at most (7) with a new constant: conditioning the initial history costs two, each subsequent coordinate has density at most two, and putting the fixed q-digit back costs at most q once. This proves the extension lemma.
 
 ## 5. Transfer, and why allowing all short periods is not enough
 
@@ -197,19 +197,19 @@ Now `f>exp(40(log p)^κ)` eventually; §2 proves (1), and (2)–(5) prove the fi
 
 ## 6. Cross-word operations, including changes in both end labels
 
-**Label version.** Look at every B marker of every based return with a diagonal `≤R/2`, on either tape, closed under reversal. Even unlimited access to all these markers cannot supply the first and last B markers on just **one** tape of any one-turn pair: the two exterior A powers are obtained by `t↦1/(2t)` at the first and `t↦1/(2(2−t))` at the last, contradicting (1). Thus all A slits may be free, and the other tape entirely free. This works also after making **new** labels: allow arbitrary binary `+,−,×,/` in the prime field with defined divisions, starting with this pool and all residues of signed height `≤R`. If a layer uses the preceding layers, its maximum height satisfies `H_{i+1}≤2H_i²` by clearing denominators. Even after adjoining the two exterior conversions, reaching (1), including the I alternative, therefore requires at least `(κ−α)log₂(log p)−O(1)` layers. Here log₂ is base two. Ordinary splices, reinterleavings or eliminating a backtrack without adding markers need no arithmetic charge at all (SPLICE §1).
+**Label version.** Look at every B marker of every based return with a diagonal `≤R/2`, on either tape, closed under reversal. Even unlimited access to all these markers cannot supply the first and last B markers on just **one** tape of any directed one-turn pair: the two exterior A powers are obtained by `t↦1/(2t)` at the first and `t↦1/(2(2−t))` at the last, contradicting (1). The same exclusion applies to the f tape `A^u B^(v+s) A^r` of a paying **signed** I walk in SWITCH §2 (3): `4uv≡4rs≡1 mod p` gives the same marker conversions modulo p, with exterior powers `u=ka,r=kb`, `k=gcd(u,r)∣d=uv/(ab)` as in §2. Thus all A slits may be free, and the other tape entirely free. This works also after making **new** labels: allow arbitrary binary `+,−,×,/` in the prime field with defined divisions, starting with this pool and all residues of signed height `≤R`. If a layer uses the preceding layers, its maximum height satisfies `H_{i+1}≤2H_i²` by clearing denominators. Even after adjoining the two exterior conversions, reaching (1), including the I alternative, therefore requires at least `(κ−α)log₂(log p)−O(1)` layers. Here log₂ is base two. Ordinary splices, reinterleavings or eliminating a backtrack without adding markers need no arithmetic charge at all (SPLICE §1).
 
 **Integer version.** One can go beyond a modular height argument. In particular a formal step like dividing by p *after* a cancellation might otherwise be mistaken for an escape. Use integer registers, arbitrary selections of previously available values, and the binary gates in §1. A normalized Bézout gate on x,y with `y≠0` returns `a,b` with `ax+by=g=gcd(x,y)>0`, `0≤a<|y|/g`; at `y=0` use the sign row. Undefined gates are not used. No restriction is placed on branching to select a value; the selection does not itself produce a new integer. Comparisons, repetitions and unlimited parallel search with these gates are allowed with the stated depth accounting.
 
-The input claim of §1 reduces to starting with p and all constants `≤R^C` in absolute value, for some absolute C, at the price of O(1) initial depth. Indeed take a tape all of whose turn labels have first-coordinate height `≤R`. The two coordinate differences between turns (including the relevant zero at each exterior portal) give every run length modulo p, using one coordinate on A's and the other with opposite sign on B's. Since `h(1/(4x))≤4h(x)`, these lengths have height `≤32R²`. Each lies in `(0,p)`, so has an expression `(i p+j)/l` with `|i|,|j|,l≤64R²`, `l>0`. From these lengths form the matrix and recover the other tape's matrix by `H F H⁻¹=G`, which works in both directions. Its positive powers are recovered by at most eleven elementary division steps: on the absolute bottom row the larger (newly changed) entry divided by the smaller has ceiling the last doubled digit, since the preceding continuant was strictly smaller than the divisor, or zero in the initial step. Undo the digit by the recurrence and repeat until the initial row. Thus both **whole** power lists are available at bounded extra depth. Arbitrary partially traversed runs on this larger pool are not additional free integer inputs.
+The depth bound holds already from p and all constants of absolute value `≤R^{O(1)}`, without any threes. Their supplied data cost only O(1) initial depth from these constants. The joint point is that §1 item 1 populates this pool despite the factor-free obstruction from item 2. Indeed take a tape all of whose turn labels have first-coordinate height `≤R`. The two coordinate differences between turns (including the relevant zero at each exterior portal) give every run length modulo p, using one coordinate on A's and the other with opposite sign on B's. Since `h(1/(4x))≤4h(x)`, these lengths have height `≤32R²`. Each lies in `(0,p)`, so has an expression `(i p+j)/l` with `|i|,|j|,l≤64R²`, `l>0`. From these lengths form the matrix and recover the other tape's matrix by `H F H⁻¹=G`, which works in both directions. Its positive powers are recovered by at most eleven elementary division steps: on the absolute bottom row the larger (newly changed) entry divided by the smaller has ceiling the last doubled digit, since the preceding continuant was strictly smaller than the divisor, or zero in the initial step. Undo the digit by the recurrence and repeat until the initial row. Thus both **whole** power lists are available at bounded extra depth. Arbitrary partially traversed runs on this larger pool are not additional free integer inputs.
 
 **Height calculation.** At the single tested integer p, represent each value as `A(p)/d` with integer polynomial A of degree `≤n`, `d≥1` constant, and coefficient and denominator magnitudes `≤exp(M)`, taking `M≥n+1, n≥1`. For inputs with these common bounds, a new gate admits such a description with
 
     n′≤C₁ n,                M′≤C₁(n+1)^C₁ M                           (13)
 
-for an absolute integer `C₁`, provided this last bound is `o(log p)` in the range of use. No common neighbourhood for different p's is required. Here are details, using the elementary polynomial semantics of [z83 ES_JUGULAR §7](../z83/ES_JUGULAR.md) with quantitative height control.
+for an absolute integer `C₁`. The single-p condition is `8(n′+1)exp(M′)<p` with `n′,M′` taken at the **upper bounds** in (13), enlarging `C₁` to dominate intermediate degrees and log heights as well. No common neighbourhood for different p's is required. Here are details, using the elementary polynomial semantics of [z83 ES_JUGULAR §7](../z83/ES_JUGULAR.md) with quantitative height control.
 
-* Ring operations use common denominators and convolution. For a floor quotient put the rational function over integer polynomials and do polynomial division. Multiplying by the leading coefficient of the divisor at each subtraction, at most `n+1` times, gives quotient and proper remainder with common denominator and logarithmic heights `O((n+1)^2 M)`. At p a nonzero leading term dominates by a factor at least two over the sum of all lower terms at these heights, so the proper fraction has magnitude less than the reciprocal of the quotient polynomial's denominator. Its sign and the actual fractional part of the polynomial evaluation decide the floor by changing the constant coefficient only, by a rational with that denominator and magnitude at most two.
+* Ring operations use common denominators and convolution. For a floor quotient put the rational function over integer polynomials and do polynomial division. Multiplying by the leading coefficient of the divisor at each subtraction, at most `n+1` times, gives quotient and proper remainder with common denominator and logarithmic heights `O((n+1)^2 M)`. At p a nonzero leading term dominates by a factor at least two over the sum of all lower terms at these heights. In `A₁/B₁=Q/d₁+S/(d₁B₁)` after pseudo-division (`d₁>0, deg S<deg B₁`), we have `|S(p)|<|B₁(p)|` by the same bound, so the proper fraction has magnitude less than `1/d₁`. Its sign and the actual fractional part of the polynomial evaluation decide the floor by changing the constant coefficient only, by a rational with that denominator and magnitude at most two.
 * Put two integer values over one positive denominator d as `A(p)/d,B(p)/d`. Handle zeros directly. Strip a primitive integer polynomial gcd G, `A=G U, B=G V`, with U,V relatively prime over the rationals. Coefficient log heights of the factors are `O((n+1)M)` by Gauss's lemma, the elementary root bound and expansion from the roots. There are integer polynomials P,S of degree `O(n)` and a positive integer D of log heights `O((n+1)^3 M)` with `PU+SV=D`: use the Sylvester determinant and its cofactors, or a constant input directly. Thus `g₀=gcd(U(p),V(p))` divides D. The gcd register is `|G(p)|g₀/d`, within (13).
 * For the normalized row first take inputs `U(p),V(p)`. A solution is `(g₀P(p),g₀S(p))/D` over the rationals. An integral solution exists; after multiplying by D its difference from the displayed numerators is an integer times `(V(p)/g₀,−U(p)/g₀)`. Reduce that multiplier mod D, since subtracting D times the vector retains integrality after dividing back. This gives an integral row described within (13). Multiply both coefficients by the sign of `G(p)` for the original inputs. Normalize by ordinary floor division modulo `|V(p)|/g₀` and adjust the other entry by the corresponding multiple of `U(p)/g₀` with the appropriate sign. A bounded number of these operations still obeys (13) with an enlarged absolute constant.
 
@@ -219,20 +219,60 @@ An ES triple itself yields two ET labels at bounded extra depth. In I write the 
 
     4abgd=p(a+b)d+g,          4abgd=(a+b)d+pg.
 
-Thus `d|g` (in II `p∤d`), `c=g/d`, and `c|a+b` (in I `p∤c`). These are exactly the §1 tuples. In particular a,b, the split `k=1`, would contradict (1). This proves the final assertion. It does not lower-bound the cost of Boolean decision, or charge arbitrary dissection of a growing integer into factors as a Euclidean gate.
+Thus `d|g` (in II `p∤d`), `c=g/d`, and `c|a+b` (in I `p∤c`; in II no such restriction on c is needed). These are exactly the §1 tuples. In particular a,b, the split `k=1`, would contradict (1). This proves the final assertion. The `√(log log p)` scale reflects the loss in degree and coefficient heights in (13); no optimality or lower bound for Boolean decision is claimed.
+
+The integer assertion only concerns the stated **factor-free** gates. On these very primes one call listing the divisors of `p+1` suffices to make the ★ solution available at bounded depth: select `f≡3 mod 4` from §5 and use `b=(p+1)/f`, `D=(f+1)/4`, giving denominators `bD,pbD,pD`. This is not a claim that every response from an oracle supplying a single arbitrary divisor works.
 
 ## 7. Hostile checks and remaining problem
 
-* **Finite algebra check (illustrative, not a prime transfer).** For `J=1,L=37`, take `(s,q,p)=(61,193432427,14485939529)`. For `L=7`, take `(r,s,q,p)=(19,11,73561,1538093)`. These test (4)–(5) and the matrix identity only, not the size hypothesis of (6), the hard residue, (1) or the absence of other words. In the first example, e.g., the two different `(3,3)` first tapes in doubled digits are `(4,4,2,2,126,41724,3915203242)` and `(4,4,2,2,4762,1098,3918327906)`; the latter's partner is `(3915121014,1585512,4,2,2,4,4)`, not the reverse. All arithmetic assertions in the proof are independent of these examples.
-* On formal unit rectangles the composite control supplied in the z126 MIN lane is especially sharp. At `n=4545` take **undoubled** `F=(1,3,7,1,1,10,1241)` and `G=rev F`. The following short replay uses [TILT §1](../z124/TILT.md) directly; `EISEN` §§6,9 exclude a formal one. So a shortening to one, unlike the mere algebra of (2), needs more than the unit condition.
+* **Finite algebra check (illustrative, not a prime transfer).** For `J=1,L=37`, take `(s,q,p)=(61,193432427,14485939529)`. For `L=7`, take `(r,s,q,p)=(19,11,73561,1538093)`. The example primes p are respectively `89,53 mod 840`, both **outside** the theorem's class `1 mod 840`. They illustrate (4)–(5), (2) and the portal criterion `q<p`, not the size hypothesis of (6), (1) or the absence of other words. In the first example, e.g., the two different `(3,3)` first tapes in doubled digits are `(4,4,2,2,126,41724,3915203242)` and `(4,4,2,2,4762,1098,3918327906)`; the latter's partner is `(3915121014,1585512,4,2,2,4,4)`, not the reverse. All arithmetic assertions in the proof are independent of these examples.
+* On formal unit rectangles the composite control supplied in the z126 MIN lane is especially sharp. At `n=4545` take **undoubled** `F=(1,3,7,1,1,10,1241)` and `G=rev F`. The following command replays all five prime-example pairs (including primality and `q<p`, using §1 for the portal deduction) and checks the 4545 rectangle using [TILT §1](../z124/TILT.md) directly; `EISEN` §§6,9 exclude a formal one. So a shortening to one, unlike the mere algebra of (2), needs more than the unit condition.
 
 ```sh
 (ulimit -v 680000; timeout 12 uv run --offline --no-project python -B - <<'PY'
-from math import gcd
-def K(z):
+from math import gcd,isqrt
+def prime(n):
+    return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+def cont(z):
     a,b=0,1
-    for w in z:a,b=b,2*w*b-a
+    for w in z:a,b=b,w*b-a
     return b
+def tape(z):  # doubled digits
+    a,b,c,d=1,0,0,1
+    for i,w in enumerate(z):
+        assert 0<w<2*p and w%2==0
+        if i%2:b,d=b-w*a,d-w*c
+        else:a,c=a+w*b,c+w*d
+    return a,b,c,d
+for L,r,s,q,p in [(37,61,61,193432427,14485939529),(7,19,11,73561,1538093)]:
+    assert all(map(prime,(r,s,q,p))) and q<p
+    assert p%840==(89 if L==37 else 53)
+    T=38 if L==37 else 8
+    C=4*(s*T)**2 if L==37 else 4*r*s*T
+    assert (q+L)%C==0 and (p+C)%q==0
+    assert pow(-C,(q-1)//2,q)==q-1
+    def D(M,x):
+        assert cont(M)==L
+        return [(q+L)//(2*x),(2*x+cont(M[1:]))//L]+M
+    pairs=[]
+    if L==37:
+        pairs.append(([(q+1)//2,2],D([2]*6+[4,2],(s*T)**2),False))
+        for w in (1,T):
+            U=[2,2,4,4]
+            pairs.append((D(U,s*T*w),D(U,s*T//w),w==1))
+    else:
+        for w in (1,T):pairs.append((D([2,4],r*w),D([2]*6,s*T//w),False))
+    for Xrev,Y,symmetric in pairs:
+        X=Xrev[::-1]
+        assert len(X)+len(Y)==12 and cont(X)==cont(Y)==q
+        i,j=p*cont(Y[:-1])+cont(X[:-1]),p*cont(X[1:])+cont(Y[1:])
+        assert i%q==j%q==0
+        F,G=X+[i//q],[j//q]+Y
+        a,b,c,d=tape(F)
+        assert abs(d)==q and c%p==0 and tape(G)==(d,c//p,p*b,a)
+        assert (F==G[::-1])==symmetric
+        print(L,F,G)
+def K(z):return cont([2*w for w in z])  # now undoubled powers
 F=(1,3,7,1,1,10,1241); G=F[::-1]; n=4545
 for i in range(7):
     for j in range(7):
