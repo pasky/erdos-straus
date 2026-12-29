@@ -4,9 +4,9 @@
 
 Result: At each sufficiently large hard prime, two strict whole-debt transfers between unrestricted minima can use only primes `≤exp(L^.599)` in the exit coefficient. At least `X exp(−L^.60)` **distinct** final debts are then available, even in a prescribed small progression.
 
-Label: PROVED relative to [DENSE](DENSE.md) §4 `c86bc08d7`, [FLIP](FLIP.md) §3.1 `56f6ae5e3`, [COUNT](COUNT.md) §§2–3 `e3bf33684`, [DUAL](DUAL.md) §§1–3 `43e4c4382` and §5 `08b2b42d6`, [CORREL](CORREL.md) §§1–5 `032665d07`, [COVER](COVER.md) §§1–3 `d0f247406`, and their inputs including Hughes arXiv:2612.15815v1 **as adapted in CORREL §2** and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, Stirling, CRT, elementary divisor moments. No effective onset.
+Label: PROVED relative to [DENSE](DENSE.md) §4 `c86bc08d7`, [FLIP](FLIP.md) §3.1 `56f6ae5e3`, [COUNT](COUNT.md) §§2–3 `e3bf33684`, [DUAL](DUAL.md) §§1–3 `43e4c4382` and §5 `08b2b42d6`, [CORREL](CORREL.md) §§1–5 `032665d07` (clarified `5b03c1cca`), [COVER](COVER.md) §§1–3 `d0f247406`, and their inputs including Hughes arXiv:2612.15815v1 **proof internals as adapted in CORREL** and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, Stirling, CRT, elementary divisor moments. No effective onset.
 
-Scope: At fixed p, distinct debts rather than distinct histories. Not an inverse-log density, not a third strict transfer, no minimum over levels or ES conclusion. No claim about the full set of compatible coefficients at a single label.
+Scope: At fixed p, distinct debts rather than distinct histories. Not an inverse-log density, no minimum over levels or ES conclusion. No claim about the full set of compatible coefficients at a single label. §5 gives a third strict transfer **CONDITIONAL** on its collision test and the above inputs, also using CORREL §6 `5b03c1cca` at the new scale.
 
 Review: none.
 
@@ -129,3 +129,41 @@ For **any** set E of at most `X exp(−L^.60)` integers in `(Y,2Y)`, Cauchy–Sc
 since `w L^.599=o(L^.60)`. This is less than the pair supply and proves the theorem. ∎
 
 **What is missing.** At fixed c the extra condition `n≡−1 mod 4g` has not been used in (7). Paying for every g by cardinality loses a stretched exponential rather than a log power. A harmonic cost per g would be quite different, but a divisor count in that moving progression at the same `c²+4pg` is not given by (7). In particular CORREL's next exceptional sets have only inverse-log savings. This proof cannot yet ensure a third strict whole-debt move.
+
+## 5. Sufficient collision tests for one more whole transfer
+
+Take `D₀=1`, the §2 joint profile, and `κ=σ−D_τ(ρ)−β>.005`. Put `V=(Y,2Y)`. For each integer c in V let `μ(c)` count **all** triples `(b,s,g)` such that
+
+* `X<b<2X` with the selected `v,(z_i)`, `L^σ/2<s≤L^σ`, `n=4bs−1` with exactly `⌊ρw⌋` primes in M, all simple, none dividing F;
+* the M′ columns of b span the full valuation-parity hyperplane at n; g is any squarefree product of those columns' primes and `n|c²+4pg`.
+
+No arrival, W, next sign or q condition is imposed. Write `N_j(E)=∑_{c∈E} μ(c)(μ(c)−1)⋯(μ(c)−j+1)`. It suffices that the following hold for the chosen profile with a constant uniform as p varies (alternatively impose it uniformly for every possible such profile):
+
+    N₂(V) ≪ X L^{2κ+.16}.                                             (8)
+
+**Relaxation with two extra tests.** One can replace `.16` by **`.26`** if additionally
+
+    N₂(V_lo) ≪ X L^{2κ+.26−.05},     N₂(B) ≪ X L^{2κ+.26−.134}.       (9)
+
+Both extra sets are defined without any new p-sign test. Use `Λ=log Y`, `w′=log Λ`, `M₀=[Λ²⁰,exp(Λ^τ)]`, `z=ω_{M₀}(c)/w′`. Take `V_lo={c∈V:z<.70}`. For (9) take `r=.525` on `V_lo`, `.565` otherwise. Put `J=⌊Λ^{rℓ−.001}⌋`. Count `j≤J` at which `m=4cj−1` has `⌊rw′⌋` distinct M₀-primes but the M₀ columns of c fail to span the valuation-parity hyperplane at m. B is the set of c with this count `≥J Λ^{−D_τ(r)−.0002}`.
+
+**Proof of sufficiency.** The §3 argument with S restricted to the displayed dyad (still `J` of §3 comparable to `L^σ`) supplies `≥X L^{κ−.0002}` pairs and hence as many selected triples including their c, a subcount of μ. For the next step on V we claim:
+
+* At constant `r=.48`, off `O(X L^−.163)` c one can transfer c to a strictly smaller unrestricted minimum with credit a multiple of c.
+* With the two r's of (9), `|V_lo|≪X L^−.05` and `|B|≪X L^−.134`. Outside B the further exceptions are `O(X L^−.225)` on `V_lo` and `O(X L^−.277)` off it.
+
+Indeed `D_τ(.70)>.05` gives the first size bound by (2) without F. For each r use CORREL §§1,5,6 at scale Y with the same exact-profile prescription as §3. The exceptional c with fewer than `2J Λ^{−D_τ(r)−.0002}` negative bits on this profile cost `O(X L^{−rℓ+.001+D_τ(r)+o(1)})`, giving respectively the `.163,.225,.277` savings. For rank, (6) at fixed j without any F list, with `M′=M=M₀` there, gives a cost after summing and dividing by the B threshold with saving at least
+
+    D_τ(z)+(z−r)ℓ−η−.0002+o(1).
+
+The bound holds for `z≤100` and larger z can be discarded by the §2 list tail. Only the character of `f≤√m` is needed for this count. Minimize at `z=τ/2` for `.48,.525`, at `.70` on the upper side for `.565`, obtaining savings `>.166,.135,.143` respectively. M₀-prime squares at any such j and COVER exceptions are negligible by the same counts as §3: COVER §2's CRT proof uses `log Y≍log p` and local units, unchanged with interval scale Y and parameter Λ. Apply its exit at `γ′=rℓ−.0005`, targeting the interval `(Y/4,Y/2)` at one remaining compatible label. The lock bounds are unchanged, proving the claims.
+
+For exceptions `E⊆E₀`, their selected mass is at most `|E|+√(|E|N₂(E₀))`. In (8) use `E₀=V`. With (9) use respectively `E₀=B,V_lo,V` for rank, low and high exceptions; the three collision surcharges `.126,.21,.26` are strictly below `.134,.225,.277`. In either case total loss is `o(X L^{κ−.0002})`, proving the conditional third transfer. The unstratified second-moment argument alone does **not** give `.26`; alternatively the single test `N₃(V)≪X L^{3κ+.30}` suffices by Hölder at `.163`.
+
+**Calibration.** In fact `∑_V μ(c)≪X L^{κ+.043}`. For each s, (2) with the extra n-list costs `L^{−d−I−D_τ(ρ)+o(1)}` since the lists are disjoint and the total mass of primes where n and F could coincide is negligible as in §3. For each full-rank pair the total number of roots over g is zero or exactly `2^{vw+1}` by rank-nullity. We may charge only a fraction `O(L^{.001−σ})` for the interval V, outside `O(X L^−30)` exceptional b. Here are details of this upper counterpart of COVER.
+
+For its `m₀=⌊ρw⌋` independent shifts, let Z count subset sums in any fixed arc of length `λ=10 L^−σ`. For fixed integer k, `E Z^k≪_k(2^{m₀}λ)^k`: group the k binary rows by real rank h. There are `O_k(2^{h m₀})` matrices since h basis rows determine their span and projection to h pivot coordinates is injective there. Freeze shifts off those pivot columns. Replacing the h remaining shifts by independent continuous circle variables changes sums by `O_k(L^−20)` under quantile coupling. The h basis sums then have uniform joint law by the nonsingular integer minor (character orthogonality), so the probability is `O_k(λ^h)`. Sum using `2^{m₀}λ≥1`. A grid of `O(1/λ)` arcs covers every interval of length `≤λ/2` by containment in one arc. Markov at `L^.001·2^{m₀}λ` with k sufficiently large saves arbitrary log powers, transferring as in COVER §2 uniformly over g and outside orientations; `Y/n≤λ/2`. This proves the claimed fraction. Exceptional b cost `O(X L^−30·L·2^{vw+1})` by the unrestricted root count. Consequently the exponent of the total mass divided by X is at most
+
+    vℓ−d−I−D_τ(ρ)+.001+o(1) = κ+e+(v−ρ)ℓ+.003+o(1) < κ+.043
+
+by §3 and `e≤A+o(1)`. **Heuristic only:** independent uniform endpoints for this many triples would have expected `N₂(E)≪X L^{2κ+.087}|E|/Y` for any fixed test set E. This motivates both budgets; actual congruences, repeated labels and shared coefficients are not independent. Neither collision bound is established.
