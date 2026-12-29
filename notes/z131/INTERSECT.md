@@ -157,3 +157,92 @@ More explicitly, expand into individual classes at the extra primes, including f
 since `log B=w^.86+O(log w)`. These are additional to the old costs checked in §2. Thus the same Lemma 35 and cube count still give total normalized error `≪x^{−1/(3000w²)}`. The bounds for intervals and boundary cubes are used with the same goodness tests as before: the new factors impose only residue conditions. In the model the positive majorant has mean `≤L^{−5·10⁶ R}` at each path by (8). Its total cost including absolute weights is `≤O(1)^{2R}L^{−5·10⁶ R}` since the sum with absolute raw edge weights is the corresponding unmasked absolute model trace, bounded by the old-sector argument of §4. Use this same positive comparison in transferring the majorant from model to arithmetic. This proves claim 2. ∎
 
 **Limit.** The extra observation is evaluated on actual integers only through the specified residues. In particular (1) does not give arbitrary dependence of `α_m,β_k,γ_h` on the observed list. The use of a bounded edge function independently of those coefficients is essential to this proof.
+
+## 6. Extension: short m, shared hits, and arbitrary coefficients at the upper coordinates
+
+**Star lemma (separate proof; same relative inputs, using only the raw part of Hughes).** Keep §1's parameters except
+
+    exp(L/exp(3w^.98)) ≤ M ≤ exp(L/exp(.5w^.98)),   N′=x/M.
+
+Keep the set 𝓛 and its at most three marks per prime. In addition observe the class `−ν` at each prime, as a **shared** hit. On a raw pair
+
+    mk+ν=ah,   m′k′+ν=bh,       a,b∈𝒜,    m,m′∈(M,2M], k,k′∈(N′,2N′],
+
+let C,C′ be the two ordinary mark records of `t=mk,t′=m′k′`, and W the record of shared hits (`t=−ν`, equivalently `t′=−ν`). Let `F=F_{m,m′,a,b}(C,C′,W)` be any complex function of absolute value ≤1 with the indicated dependence. Its mean `F₀` uses **independent** uniform residues for C and C′ and independent Bernoulli `1/r` hits for W, independent over primes and between all three records. Specify F also on unattainable observations. Take any 1-bounded β,β′ supported on integers free of prime factors through `exp((log x)^.95)`. On any band-product dyad Y,
+
+    (∏ V_i^{-2}) ∑_{raw pairs} ψ₀(a/Y)ψ₀(b/Y) β(k) β′(k′) (F−F₀)
+         ≪ xY L^{-1000}.                                             (9)
+
+In particular both centered tests of §1 of [SIDESTEP](SIDESTEP.md) `4a6e06976` in the Single convention can use the actual medium-prime lists on m and m′ as coefficient data. The lemma only handles the centering in (9), **not** the unmasked mean estimate, the creation of this range of m or (H) on its own. No arbitrary dependence on h in F. The screens of §0 still apply to the intended application; (9) alone does not require the twist at p and cannot distinguish squares.
+
+The key is to freeze the upper row and vary the long coordinate by integral shears (suggested by the director). We first prove local degree bounds on the **arithmetic** graph, before making any change of the lower coordinates.
+
+## 7. Star bounds on the arithmetic graph
+
+Use the raw arithmetic operator on pp. 31–35 as in §2, initially without any extra mask. Ignore `(a,b)>1` by p. 30 as before. Use the same `d₀` dyads, same state normalization `C_*²`, raw edge magnitudes, and the same good tests. The weighted count of states is `O(d₀Y x)` by (8.4) with unit endpoint coefficients. For the degree tests only, allow neighbors **any integral second coordinate**, keeping their first coordinate in the old range, primitivity, determinant and list conditions; ignore goodness at neighbors. A state `(Q,G′)` has `Q=(u,v)`, its normalized inverse `c/u` as in Lemma 31, `G′` of product `Da`. Write a neighbor as `P=g E (h,j)^t`, with g the root matrix there and E as in §2. Here h is a local coordinate unrelated to (9). Thus
+
+    j=D(a−b),    1/16≤h−ν(c/u)j≤16,    Db=∏G′−j.                   (10)
+
+All these tests, including the two good tests at the source, are invariant on replacing `(u,v)` by `(u,v+l u)` for any integer l (the entire neighbor set is sheared). The absolute edge weights are symmetric. Call a filter **any** one nontrivial affine linear congruence on `(h,j)` modulo a prime `r≥L^{10⁹}`; constant false filters are allowed too. Except at good source states of total normalized count `≪d₀Y x L^{−10^5 R}`, the following hold:
+
+* total absolute degree at most L;
+* absolute degree through **each** filter at most `L^{−10⁸}`.
+
+**Proof.** The count of filters needed for upper bounds is `exp(o(R))`. Indeed `|j|,|h|≪L d₀Y` by (10). On this box congruence lines for primes greater than a sufficiently large constant times `(L d₀Y)²` have all their points on one rational line, by the three-point determinant. Any two points determine it; it can be replaced by its reduction at a single prime just above this bound (take a primitive equation, whose two linear coefficients are coprime). Singleton patterns are covered by a coordinate line. All smaller primes and all coefficients also fit this count by §2's `log(d₀Y)+w=o(R)`.
+
+Take the `n=⌈exp(w^.90)⌉`-th moment of degree, separately with each such filter or without one. First compute in the old line model at fixed continuous root as for (8.8). Condition on the root list lines, of total weight at most one after summing lists with `C_*²` by Lemma 25. Expand the n neighbors in sequence. Previous neighbors have specified the values of at most `n K` other lines; inconsistent specifications have zero weight. At each step fix which arriving primes of b are among these (they are never in the root list). If none, the fresh primes cost precisely `∏_{r|b}1/(r+1)` by Lemma 31(iv). Including the kernel this gives the forward sum (7.2) with empty I, hence `O(1)` unfiltered. With a filter it is
+
+    ≪ 2^K (L^{−10⁹}+Y^{−.1}),
+
+by (6.1) exactly as for (5): for fixed omission use the congruence in `(h,j/D)` with `r∤D` when r is outside the bands. **For this assertion restrict filters to primes outside the bands**, as we do henceforth and as suffices in (9); choose the replacement large prime above all bands as well. If a nonempty I of arriving primes has specified lines, each must match `[z]_{b_i}`. The other primes still cost their fresh probabilities. This is bounded by the raw forward estimate of Lemma 27 with the specified primes as `E′`, of size `≤nK`: (4.3) fixes at most one omission and complementary excited product after fixing the largest excited prime and the fresh primes outside the exceptional set. Thus summing the nonempty choices costs
+
+    ≪ exp(O(K)) (nK (J+1)^{-K} + (nK)^K f^{-1/4}),
+
+smaller than every fixed inverse power of L. Only (10), primitivity, line conditions and source goodness are used on p. 28 in this bound. This proves conditional moment upper bounds `O(1)^n` and `L^{−5·10⁸ n}` respectively, by induction. The fixed continuous root uses the same range (10) even if the second coordinate of a neighbor is outside the original box.
+
+Transfer these **star** sums to actual roots by Lemma 35: as in (8.9), the required lines are exactly those for each prime of `G′` and each new b-prime in the n neighbors. They involve log modulus `O((J+n) K exp(w^.75))`. The logarithm of the number of terms including choices of all lists, h,j, residue classes, and the log absolute coefficients including `C_*²` are bounded by
+
+    O((n+1) K(J+1)(exp(w^.75)+w)+n log(Ld₀Y)) = o(log M).
+
+The position tests reduce to first-coordinate inequalities (10) and the original source box. The two goodness tests depend only on `c/u` and have `exp(o(log M))` boundary and derivative costs as in WIDE §2.2 (only the source is tested). More explicitly (10) is linear in `c/u` and the test for the neighboring first coordinate divides by u as on p. 34, with ratio in `[1/16,16]`. Thus one can use cubes of side `M^{−1/1000}` in the three normalized coordinates; Lemma 35 costs `M^{−1/100+3/1000+o(1)}` and boundaries `M^{−1/1000+o(1)}` relatively. This error is negligible even after summing the filters. Markov and the union bound prove both assertions (with filters outside the bands). The same transfer for the first unfiltered moment at bad sources gives `O(d₀Y x(f^{−1/3}+M^{−1/2000}))` by (8.5) and the unfiltered fresh bound, which needs no goodness.
+
+Delete all these bad sources and their incident edges. Their total absolute edge cost is smaller than `d₀Y x` times every fixed inverse log power: for good sources failing a degree test one may even charge the crude degree `O(2^K Y)` from (10) and the omission average. At a retained source the degree through one congruence specifying a class of b modulo r is also `≤L^{−10⁸}` **when stated as a class of the ratio b/a**, since `b/a=1−j/∏G′`. We only use this ratio version.
+
+## 8. Upper zeros and the sheared graph
+
+Work on this graph restricted back to the original box. Keep the two m ranges as endpoint conditions, since they depend only on first coordinates and lists. On every edge use the shears `P₂↦P₂+l P₁, Q₂↦Q₂+l Q₁`; in (3) the slopes for t and t′ are `P₁Q₁/(Db)` and `P₁Q₁/(Da)`. Replace the scalar l by independent uniform residues `l_r` for `r∈𝓛`. All ordinary mark tests and the W test are now functions of these extra variables.
+
+If r divides either upper coordinate, one of t,t′ is identically zero; neither can give W. Delete the edge if the other meets an ordinary mark there. Indeed for `r|Q₁` we have `t′=0`; a hit means `b(C+ν)=aν` modulo r. This costs `O(L·L^{−10⁸})` in degree at Q by §7 since there are `O(L)` prime factors of `Q₁`. Use the reverse bound at P for `r|P₁`. In the arithmetic pairing of bounded endpoints this deletion is negligible by summing degrees. This deletion too is invariant under integral shear.
+
+At all remaining edges the probability of any observation at r is `≤7/r`. For fixed input, fixed r and **fixed** `l_r`, the absolute degree of edges with any observation there is `≤7 L^{−10⁸}`. Indeed apply (10) after shear, replacing the second row of the root matrix by itself plus `l_r` times its first row. The individual tests are nontrivial affine congruences in h,j by the same calculation as (5), **independent of the omission** since `Da=∏G′, Db=∏G′−j`. The first coordinate at the source is nonzero modulo r on such hits. W is just the nonzero class `−ν` of t. The same argument applies backwards.
+
+The expectation under shear differs from `F₀` by a matrix of small absolute row and column sums (`≪L^{-10⁷}` after multiplying by raw weights). To see this, at upper zeros the error in local total variation is `O(1/r)` and their aggregate over the prime factors of `P₁Q₁` is `≪L·L^{-10⁹}` pointwise. Else t and t′ are individually uniform; W cannot coincide with either ordinary hit. The local error is `O(1/r²)` except for `b(C+ν)=a(C′+ν)` at ordinary marks, when it is `O(1/r)`. Use §7's ratio bound for each such class and `∑1/r≤2w`. This proves the assertion even for edge-dependent F. We can subtract the shear expectation instead in the arithmetic sum, at negligible cost. Call the resulting edge mask H, of absolute value at most 2.
+
+## 9. A one-coordinate estimate for the centered operator
+
+Let A be the resulting matrix (raw weights times H), acting on state vectors with values in `L²` of the product of shear variables. Its norm is `≤2L` by the degree bound. Let Π project on degree `≤B=⌈10⁸Rw⌉` in these variables, using the constant/orthogonal decomposition of §4. Write `a_{st}` for the absolute raw weights after deletions, from state t to s. For a vector v of degree ≤B,
+
+    ∑_r ‖v−𝔼_r v‖² ≤ B ‖v‖²,
+
+where `𝔼_r` integrates only coordinate r. This counts each sector with multiplicity its degree. Use independent copies l,y of the whole assignment. Put `Z_{str}` equal to the sum of the two hit indicators at r on edge st, using `l_r,y_r` respectively. The hit event here includes shared hits. Then
+
+    ∑_{s,t,r} a_{st} 𝔼 Z_{str} |v_t(l)|² ≪ (Lw+B L^{−10⁸}) ‖v‖²,
+    ∑_{s,t,r} a_{st} 𝔼 Z_{str} |v_t(l)−v_t(l^{(r)})|² ≪ B L^{−10⁸} ‖v‖²,     (11)
+
+where `l^{(r)}` replaces just coordinate r by `y_r`. For the first bound split off `𝔼_r v_t`; this part uses probabilities `≤7/r` and degree L. For the other part use §8's fixed-coordinate degree bound pointwise, then the sector inequality. For the second bound use this same fixed-coordinate bound and integrate the squared difference, equal in mean to twice the squared centered norm. Either vector argument may be swapped with its r-replacement, and we have the same bounds for output vectors by the reverse degree bounds.
+
+To pair A against two vectors of degree ≤B, replace `H(l)` on each edge by `H(l)−H(y)` in expectation, using centering. Telescope by replacing the coordinates in order. The r-th difference is bounded in absolute value by `2 Z_{str}` since the observation is unchanged if both digits miss. It is antisymmetric on swapping `l_r,y_r`. We may therefore replace the product of input and conjugate output values at l by half its difference from that product at `l^{(r)}`. Split this difference by the product rule and apply Cauchy over edges, coordinates and assignments, using (11) once each way. This gives
+
+    ‖Π A Π‖ ≪ ((Lw+B L^{−10⁸}) B L^{−10⁸})^{1/2} ≪ L^{−10000}.
+
+This step requires only one affine filter at a time; it does not count large sets of active registers.
+
+For a path of length `j≤2R` the product of its H factors, divided by `2^j`, has the union approximation of §4.2 with error bounded by `(1+3^B)binom(N,B)` and squared error-majorant mean `≤L^{−10⁷ R}` as in (8); the nonzero probability at r is now at most `7j/r`. This applies also to adjoint steps. Thus from each unit state vector with constant extra coordinate the part above degree B after `≤R` steps has norm `≤(2L)^R L^{−5·10⁶R}` by the same path triangle inequality, using the absolute graph norm ≤L. Insert Π after each step by telescoping as in §4.2. The resulting bound on each diagonal of `𝔼_l (A(l) A(l)^*)^R` is `≪L^{−10000R}`, by taking the norm squared of the alternating word of length R from that state. All these estimates are on the **fixed arithmetic graph**, not after any assumption of independent line variables at its vertices.
+
+## 10. Back to the original graph
+
+For the arithmetic trace we need `l=0`, not a random shear. First average over **integral** shears `1≤l≤⌊x^.2⌋`. Translating every position of the path by this same shear preserves the raw weights, lists, m data, good tests, enlarged degree tests and upper-zero deletions. The subtracted shear expectations in H are invariant by translation of the independent uniform variables. Thus in comparing the trace at zero with that at an integral shear, the only cost comes from the two boundaries of the second-coordinate range. Indeed on the common graph the translation gives an exact correspondence. In the original box any lost path touches a position within `16x^.2 d₀Y M` of a boundary, and similarly for the inverse translation. These positions have total normalized state count `≪d₀Y x·x^{−.6}` by the count of (8.4) (even without primitivity), since `d₀Y M=x^{o(1)}`. Charge each of the `2R` possible locations as start of the closed path, with absolute path mass at most `(2L)^{2R}` there. This is negligible.
+
+For each fixed path the integer average agrees with the independent shear average for the union polynomial and its positive error majorant up to `x^{−.2+o(1)}`. Indeed expand through B primes as in §5; the number of terms including residues, moduli and absolute coefficients is `exp(O(B log(2 max(𝓛∪{2}))))=x^{o(1)}` and each CRT class has error `O(x^{−.2})`. The majorant mean is at most `L^{−5·10⁶ R}` by §9. These errors, restoring `2^{2R}`, can be summed against the absolute raw graph of degree ≤L and normalized state count `O(d₀Y x)`. Hence the normalized arithmetic trace at zero is `≪d₀Y x L^{−8000R}`.
+
+Apply the slope partition and trace Hölder argument of (8.10)–(8.11) just as in §2. It needs only the trace bound, absolute endpoint suprema ≤1, (8.4) and `log(d₀Y)+K(J+1)w=o(R)`. Take the endpoints to supply the β factors on the second coordinates and the m ranges on the first, with conjugations as needed (the two endpoints need not be the same vector). The pairing is `≪d₀Y x L^{−3400}`. Restoring deletions and removing the auxiliary list by the same harmonic average as in §2 proves (9). ∎
