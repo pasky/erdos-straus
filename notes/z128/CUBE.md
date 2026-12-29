@@ -4,13 +4,13 @@
 
 Result: At every sufficiently large prime `p≡1 (24)` a common short label k supports both actual partial root payment at `(p+k)/4` and, on transposing to genuinely different denominators, actual partial payment with an exponentially small relative floor error. The remaining factors in §1 are squarefree and rough.
 
-Label: PROVED relative to Burgess for a prime modulus, Mertens, Brun–Titchmarsh (BT), Linnik, PNT in fixed progressions, quadratic reciprocity, Erdős–Turán and the lower fundamental lemma of sieve theory in dimension at most two. No GRH. No numerical onset or external priority claim.
+Label: PROVED relative to Burgess for a prime modulus, Mertens, Brun–Titchmarsh (BT), Linnik, PNT in fixed progressions, quadratic reciprocity, Erdős–Turán and the lower fundamental lemma of sieve theory in dimension at most two. §6 also uses the classical divisor bound and the director's SCARCITY argument. No GRH. No numerical onset or external priority claim.
 
 Scope: One prescribed p, not an average. The many prime factors are in the **label**, not required in the denominator. The two sides can use different squarefree coefficients and different root signs. A partial divisor is not the final divisor; in particular this is **not** a linked cap-one theorem or ES.
 
 Review: none
 
-Triage: NULL (positive partial-payment mechanism, not a STATUS record)
+Triage: NULL (positive partial-payment mechanism, not a STATUS record); §6 BARRIER-SCOPED (merge with SCARCITY)
 
 STATUS delta: none
 
@@ -25,9 +25,9 @@ STATUS delta: none
 
 ## 1. Simultaneous statement
 
-Write `L=log p`, `θ=1/(4√e)` (Euler's number), `0<ε<.01`, and put
+Write `L=log p`, `θ=1/(4√e)` (Euler's number), `0<ε<.01`. Fix an absolute `s₀≥100` sufficiently large for the lower fundamental lemma in §5 and put
 
-    δ=ε/20,   n=⌊δ L/(20 log L)⌋,   Y=exp(10^(−7)n),   Z=exp(10^(−4)n).
+    δ=ε/20,   n=⌊δ L/(20 log L)⌋,   Z=exp(.01n/s₀),   Y=Z^.001.
 
 Let `D_s,D_m` be respectively the largest powers of 2 and 3 not exceeding Y. There is a squarefree `p^δ≤k≤p^(θ+ε)`, `k≡3 mod 4`, `(p/k)=−1`, and squarefree `G_s,G_m≤L^o(1)` with the following properties. In both tests u is an actual positive integer with
 
@@ -121,7 +121,7 @@ Use the moving interval `k/4<u<k/3` and the two static intervals in §1. On eith
 
     ρ(b) · ( |I|/(D b k) + O(exp(−.02n)) )
 
-of the cube, where I is the u-interval and ρ is multiplicative with the indicated local counts. Indeed each class specifies u modulo Db, and the interval in the modular quotient for that class has length `|I|/(Dbk)` on the circle. The sum of the errors is `≪exp(−.01n)(1+n)` by `ρ(b)≤τ(b)`. By Mertens the density product through Z is `≫(log Z)^(−2)` and the dimension-two upper product condition holds uniformly. The lower fundamental lemma with level `Z^100` therefore leaves a fraction `≫|I|/(D k n²)≥Y^(−5)` eventually (on the static side `|I|=U/(JY²)`, `G=exp(o(n·10^(−7)))`). One can equally use the fundamental lemma with any sufficiently large fixed sieve parameter by decreasing the constant in log Z and then that in log Y. The sieve includes `h=1`, not `h=0`.
+of the cube, where I is the u-interval and ρ is multiplicative with the indicated local counts. Indeed each class specifies u modulo Db, and the interval in the modular quotient for that class has length `|I|/(Dbk)` on the circle. The sum of the errors is `≪exp(−.01n)(1+n)` by `ρ(b)≤τ(b)`. By Mertens the density product through Z is `≫(log Z)^(−2)` and the dimension-two upper product condition holds uniformly. The lower fundamental lemma with level `Z^s₀` therefore leaves a fraction `≫|I|/(D k n²)≥Y^(−5)` eventually (on the static side `|I|=U/(JY²)`, `G=Y^o(1)`). The sieve includes `h=1`, not `h=0`.
 
 **Large squares.** For fixed side and J, count lost pairs `(l,u)` from any `w²|r`, `w>Z` prime. The positive integer r is `≤2mH` and
 
@@ -143,4 +143,12 @@ Here G divides both A and C and `(u,t)=1`. Thus the reduced denominator of the l
 
 **Why not force zero by refining this same cube?** Even with no richness requirement on x, the many different prime factors of k itself prevent this from being a universal recipe for zero in (2). In a dyad `P<p≤2P` all such k satisfy `ω(k)≥c_ε log P/log log P` and `k≤P^.17` eventually. At zero, `Gu|(k+1)/4` so for fixed k there are `P^o(1)` possibilities for G,u, each forcing one p class by (1). The harmonic mass of the k's is `≤P^(−c_ε+o(1))` by selecting that many prime factors, using Mertens and dividing by the factorial, exactly the factorial tail in SCARCITY §2 (reduce `c_ε` if needed). Hence only `P^(1−c_ε+o(1))` inputs can pay this way. The same warning applies to `h=1` in (4). This is about keeping this auxiliary label, not a bound for unrestricted ES.
 
-**Next test (Assessment).** In (4) the old factor k is absent from the modulus `hT`, and `X₊` need not retain the old divisor count. Can one replace the cut-paying ratio by a ratio of divisors of `p X₊` paying `−1 mod hT`, without requiring `h=1`? One must preserve the **same** congruence modulo T while correcting h; two separate projections are insufficient. The above proof makes h squarefree with few prime factors but does not yet control this simultaneous test.
+**Even changing the ratio at (4) fails as a universal route (director's argument, cf. [SCARCITY §§1,4.2](SCARCITY.md) at `10ae2ecab`).** Outside a power-saving exceptional set in the same dyad, *no* such `X₊` admits any completion. For `h>1`, write `A=Gu²`, so `p=kT−4A`, `X₊=(k+h)T/4−A`. A completion requires coprime a,b with `abg=X₊` and either `hT|a+b` or `hT|pa+b`. In the first case order `a≤b`. Then `b≥T/2`, `ag≪k`, and `ga²≡A mod T` forces equality by size. Since `ga(a+b)=(k+h)T/4`, we get `h|k`, impossible by `(h,k)=1`.
+
+In the second case `T|b−4Aa` and `T|4ga²+1`, the latter by substituting in `4gab≡−4A mod T` and cancelling the unit A. Thus `b<T`, since otherwise `ag≪k` is impossible by size. Equality `b=4Aa` forces `4A|X₊`, hence `A|(k+h)/4=GJu` since `(A,T)=1`, impossible as `u>J`. Otherwise `a≥T/(4A)` gives `bg≪kA`, and `T|b²g+4A²` by multiplying `b≡4Aa` by bg. For fixed k,u,G the number of b,g is `≤P^(.496+o(1))` using `k,u≤P^.162`, `G≤P^.010`; each gives `P^o(1)` choices for T and T fixes p, independently of h. The number of k,u,G triples is `≤P^.334`, sufficient. No label count from the original denominator x is assumed here.
+
+**A test that changes the cut (Assessment; open).** With `h=4GJu−k` on either static wing, the exact identity
+
+    4GJ²p+1 = k(4GJ²T−k−2h) − (h²−1)
+
+suggests trying *all* the supplied k, not just shifting one u. Look for an actual divisor `K≡−1 mod 4GJ` of the left side with `0<|K−k|≤k/Y`, not requiring the old dyadic factor D in the new budget. Then `u′=(K+1)/(4GJ)`, `T′=(p+4Gu′²)/K` give an integral solution with first denominator `(p+T′)/4=Gu′(JT′−u′)` and the remaining two `pGJu′, pGJ(JT′−u′)`. Here `T′≠T`: otherwise `|K−k|T=4G|u′²−u²|≪k²=o(T)`. This is a new tied-divisor test, **not** a consequence of the small error: the left side is independent of k at fixed G,J, and many choices of k must not be counted as independent opportunities at those G,J. No positive lower bound for passing it.
