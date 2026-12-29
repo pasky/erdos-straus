@@ -2,7 +2,7 @@
 
     (ulimit -v 680000; timeout 90 uv run --offline --no-project python -B scripts/z127_chord.py)
 
-Storage: no list of all p switches or rows. In the two replays fewer than
+Storage: no list of all p switches or rows. In each of the three replays fewer than
 1500 labels are retained. The scan is independent of the height bound.
 """
 
