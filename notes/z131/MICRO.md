@@ -6,7 +6,7 @@ Result: At every sufficiently large hard prime, two consecutive strict whole-deb
 
 Label: PROVED relative to the pinned inputs in §1 (notably Hughes arXiv:2612.15815v1 as adapted in CORREL, unrefereed, and Dirichlet GRH, external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2, unrefereed; deductions not formalized), GRH prime-character bounds, PNT, Mertens including fixed progressions, CRT, reciprocity, Hensel, Erdős–Turán, Stirling, Bonferroni, Cauchy–Schwarz and elementary linear algebra. At smaller X the two-drop conclusion here is CONDITIONAL on (M), not the incidence supply or the upper estimates. No effective onset.
 
-Scope: Three jointly constructed levels, not a transition from a prescribed level. Unrestricted minimum at each level, not over levels. Exhibited credits, not cumulative. Noncompact method; the last debt still has size `X^(1+o(1))`. No third drop forced and no ES conclusion.
+Scope: Three jointly constructed levels, not a transition from a prescribed level. Unrestricted minimum at each level, not over levels. Exhibited credits, not cumulative. Noncompact method; the last debt still has size `X^(1+o(1))`. §5 gives a necessary divisor avoidance in the small-scale high-multiplicity alternative. §6 inherits further steps only under the Jacobi tests of [HEIR](../z130/HEIR.md) §§2–3 as rescaled in [TWIST](../z130/TWIST.md) §4 (both at `a0563abc2`, including their inputs). No third drop forced and no ES conclusion.
 
 Review: none.
 
@@ -189,3 +189,26 @@ Total deletion costs `O(l^−.124)` in ν. Under (M) this leaves `≫l^−.12302
 ## 5. What is missing at polylogarithmic X
 
 Even at `X=L^1000` the unconditional-in-(M) estimates above give `≫X l^−.07001` incidences and `O(l^−.124)` total W-cost of the deleted set. But the elementary bound on `Q_b` there is only `O(L/l)`, **not** a small power of l. (M) asks for enough incidences off that high-multiplicity tail. Splitting q into a bounded number of primes in fixed positive log-scale bands would not by itself justify a moment bound: a counted product already has size `>32X` with P included, so adding even one more such factor exceeds the CRT counting length by a power. The near-subset moment used in §3 only covers the `X^{o(1)}` part. No estimate here forces a first arrival off the deleted set at that X.
+
+**A tied test if the multiplicity loss really occurs.** One can in fact insist on `B=4g | b` throughout, using (M) restricted to those b. This costs just a bounded factor. In §2 count roots of `B²z²≡−4pg mod m` with `b=Bz`: multiplication by a unit leaves the cosine estimate unchanged and the normalized interval length is at least `1/(64B)`. Thus (2) still holds with its stated exponents by the slack there. The upper bounds of §§3–4 still apply by restriction, with no change in ambient normalization.
+
+Consequently at `X=L^1000`, if even (1) with its stated multiplicities is unavailable and p fails ES, one must have
+
+    ∑_{B|b, Q_b>l^.053} I_b ≥ (X/2) l^−.07001,     and for every such b,
+    −1 mod b is absent among the divisors of N_b=p+4g z²,    z=b/(4g).
+
+In particular all squarefree subset products of the `Q_b` distinct q avoid that class, since `F=4g N_b` and `q∤4g`. Indeed if `n|N_b` and `n≡−1 mod b`, put `n=4gz j−1`, `k=N_b/n`. Then `0<k<p`, `k≡3 mod 4` and `x=(p+k)/4=gz V` with `nV=pj+z`. This pays, explicitly
+
+    4/p = 1/x + 1/(p g z j) + 1/(p g V j).
+
+This test uses the same integer as the multiplicity, but the available congruence is only `m≡−1 mod 4g`. Even `l^.053` distinct q are far short of the entropy needed to cover all units modulo b by taking their subsets alone. No coverage assumption is made.
+
+## 6. Inheritance
+
+As in TWO §3 take TWIST §4 at `L′=w`, `w′=log w`, starting at `X′₁=Y`. We can require the first stage modulus `M′₁` to be prime to the chosen n. To justify the exclusion count, in §4's CORREL test we may also insist that there are no other unmarked test-primes outside M, precisely as in CORREL (4a). This adds `η` to the cost exponent `D_τ(ρ)`; replace the loss `.0001` in the lower bound for s by `.00011` and the sign-exception exponent by `−σ+D(ρ)+η+o(1)`. The strict margins still hold. The tail argument there now gives `ω(n)=(ρ+o(1))w` except at a further `O(X l^−2)` b. To charge even that exception one can use (5) with `β=2−o(1)`, after the global deletions in §3.
+
+Thus omitting all primes of n in the bank samples on `(w³⁰,2w³⁰]` and `(w⁴⁰,2w⁴⁰]` costs `o(1)` in the sampling means by PNT. The prime-character estimates here involve only the small bank moduli, not conductor p. TWIST §4 gives `log M′₁=O(w^.8(log w)⁴)=o(w)` so it fits the §1 prescription on c. For `⌊.04 log w/log log w⌋` further rounds, given the current debt h starting with this c, take any `1≤j≤⌊(log w)²⌋` and `N′=4h j−1`. A new minimizing lift of credit hj with strictly smaller debt, ready for the next round if one remains, is available **if**
+
+    (−p/f)=1 for every squarefree f|N′ on which (r/f)=1 for all primes r|hj.
+
+This is the local compatibility test of HEIR §3, not necessarily a single bit. Its root-distribution argument depends on ratios of successive scales (`exp(−.001 J′_i)` as in TWIST), and `log X′_i=l+O(w+w^.8)` keeps all representatives in range and gives the same upper power bounds for the CHARGE lock as in §2. Even passage of all these tests leaves debt `X^(1+o(1))`.
