@@ -156,6 +156,13 @@ def check():
     print('least length, a,b,c,D,k:', min(lengths))
     print('source, target, intersection:', len(source), len(target), len(source & target))
     assert not (source & target)
+    # Distinct from the mixed second difference -L: opposite middles of each diamond.
+    old_size = len(source)
+    for i in range(6):
+        for j in range(6):
+            mark(E[i+1][j] - E[i][j+1])
+    print('added flip residues, new intersection:', len(source) - old_size, sorted(source & target))
+    assert source & target == {74, pow(74, -1, p)}
     assert min(lengths)[0] > 2 * (3927 + 3964) + 10
 
 
