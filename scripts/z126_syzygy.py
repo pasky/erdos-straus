@@ -51,6 +51,7 @@ def owners(p, u):
 
 def neighborhood(p, roots, cap):
     """All rows meeting a root on any denominator or level (including roots)."""
+    assert p % 4 == 1 and 1 <= cap < p  # hypotheses of (1a)
     levels = {(F(4, p)-t).numerator for r in roots for t in r}
     denoms = {t.denominator for r in roots for t in r}
     matches = set()

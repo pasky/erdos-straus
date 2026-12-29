@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: For every fixed $\epsilon>0$, at least $P^{1-\epsilon}$ ★-soluble hard primes per sufficiently large dyad have two opposite **negative** least-lift owners of reduced cost 2 whose two rows are a whole component through cost $p^{c(\epsilon)}$ ($c(\epsilon)>0$), even permitting any common denominator or complementary numerator; §10 escapes at higher cost via level 2 and §2 separately bounds joint prices at a prescribed prime.
+Result: For each fixed $\epsilon>0$, at least $P^{1-\epsilon}$ ★-soluble primes $p\equiv1\pmod{840}$ per sufficiently large dyad $(P,2P]$ have a pair of cost-2 rows (5) from opposite negative owners. They form a whole component through cost $p^{c(\epsilon)}$, $c(\epsilon)>0$, in the §1 row graph (at most one non-unit fraction; adjacency by any common denominator or common level). The least ceiling for escape to payment is in $(p^{c(\epsilon)},2E-4]$, where $2E-4\asymp p^{\theta\lambda}$ (§§4,10). Separately §2 gives joint price rigidity at a prescribed prime.
 
-Label: PROVED (algebra elementary; §§4–9 relative to fixed-AP PNT, Bombieri–Vinogradov, Mertens, the fundamental lemma of sieve theory, Montgomery's Dirichlet zero-density estimate, the smooth explicit formula and elementary quadratic norm counting, as specified below). The optional §2 asymptotic comparisons use Burgess or Dirichlet GRH as indicated. EVIDENCE: §1 small illustrations, one committed Python engine, no independent review.
+Label: PROVED (algebra elementary; §§4–9 relative to fixed-AP PNT, Bombieri–Vinogradov, Mertens, the fundamental lemma of sieve theory, Montgomery's Dirichlet zero-density estimate, the smooth explicit formula and elementary quadratic norm counting, as specified below). The optional §2 asymptotic comparisons use Burgess or Dirichlet GRH as indicated. CERTIFIED: §1 neighborhoods and exact escape ceiling at 180289 (`scripts/z126_syzygy.py`, independent Opus A enumeration, and Opus C's alternative algorithm with the §1 replay correction).
 
 Scope: A trap for **selected** starts. It is at the global price floor among pairs with **neither** side paid (both costs 2), not asserted at a global minimum including payments. Not an obstruction to a jump changing all denominators and levels. No ES proof or disproof.
 
-Review: none
+Review: cross-model, three internal Opus reviews of `134c727ee`, all ACCEPT-WITH-FIXES. [A](../../data/z126/xreview/REVIEW_SYZYGY_OPUS.md) `abfb115e2`: §§1–11, including §2 and its comparisons, §4 parameter and argument audit, and independent coprime-split enumeration. [B](../../data/z126/xreview/REVIEW_SYZYGY_OPUSB.md) `0bce2c0f5`: §§6–8 line by line plus the §3–5 inputs used there, including the progression estimate and (6). [C](../../data/z126/xreview/REVIEW_SYZYGY_OPUSC.md) `8a71677c4`: §9, assembly, §10, §11 refit algebra, independent enumeration via $(mX-N)(mY-hN)=hN^2$, and the §1 and §10 escape at 180289. All ran the lane script. A independently checked both neighborhoods (7681 through 2, 180289 through 10); C independently checked 7681 and most of 180289, with both replayed exactly by the author after correcting C's candidate generation (§1). The reviews cover the proof relative to the stated inputs, not fresh audits of the cited analytic theorems, numerical verification at the asymptotic scales, external priority or the post-review edits. A F1–6, B F1–6 and C's required fixes addressed here.
 
 Triage: BARRIER-SCOPED (owner resets); §2 elementary reduction
 
@@ -25,7 +25,7 @@ STATUS delta: none
 
 ## 1. The test
 
-A row of cost $h$ is
+Let $p\equiv1\pmod4$ be prime. A row of cost $h$ is
 $$
  \frac4p=\frac1X+\frac1Y+\frac hC,\qquad (h,C)=1
 $$
@@ -69,9 +69,18 @@ $$
 $$
 Keep the last term and replace the first two by $1/738779250+1/45075$. Thus **10 is the exact least cost ceiling for escape to payment** here. Replay `ulimit -v 500000; timeout 12 uv run --offline --no-project python -B scripts/z126_syzygy.py`. It tries every retained denominator and every (1a) for all five levels, trial-divides the budgets in (1), and checks reduction and the rational identity.
 
+**Replay correction to review C, Appendix A.** The appendix's `/4` uses floating point. At 180289, on the inverse face of (1a) for $m=2680642,2894530$ it rounds the integer $Z=p(pm+j)/4$ incorrectly for $j=2,6,10$. Three of those six candidates pass $(j,Z)=1$: $(2680642,2),(2680642,10),(2894530,2)$. The lane script uses exact division. I also reran C's independent divisor algorithm on both examples with just these two candidate-generation lines substituted for the `for Z in [...]` loop and its body:
+
+```python
+for Z in [m+j*p, p*(m+j), p*(p*m+j)]:
+    if Z % 4 == 0: Zs.add(Z//4)
+```
+
+The full output agrees: three extra rows of cost 2 at 7681 and just the displayed extra row of cost 10 at 180289.
+
 ## 2. A joint bound before building the trap
 
-Fix a hard prime and any such negative opposite owners with their ceilings, allowing levels above $p$ here. Write
+Fix a prime $p\equiv1\pmod{24}$ (in particular any prime in the Mordell hard classes 𝔐 of [STATUS](../../STATUS.md)) and any such negative opposite owners with their ceilings, allowing levels above $p$ here. Write
 $$
  A=ks-v,\quad B=kt-u,\quad L=(4AB-1)/k,\quad J=(p-L)/4,
  \qquad S=st,\quad \alpha=tA,\quad\beta=sB.
@@ -93,7 +102,7 @@ $$
 $$
 Both factors are positive integers. Thus a bounded two-price and ceiling search has a finite list **independent of the input**, unlike a bound on just one price.
 
-Indeed $(\alpha,\beta,J)\mid S$ by $4\alpha\beta=L(J+\alpha+\beta)+S$, so $(\alpha,\beta,SJ)\mid S^2$. The product $(\alpha,SJ)(\beta,SJ)$ therefore divides $S^3 J$ (take lcm times gcd), giving $z=DJ/(\alpha\beta)$ integral. At negative $J$, $S k L<4\alpha\beta\le4D|J|<D L$ and $S k=us+vt-J>p/2$. At $J\le0$, $kS\le\alpha+\beta<k(t+s)$ forces, say, $t=1$. Then $us\le A<k<4u$, giving $s\le3$. At $J=0$, $A=us,B=v/s$ so $A\mid uv$. For every divisor of $uv$, its Jacobi sign at $k$ equals its Legendre sign at $p$ by $pk\equiv-1\bmod4uv$ and reciprocity (including 2). But $(A/k)=(-v/k)=+1$, while $\chi_p(us)=-1$ since $s\le3$, impossible. In contrast a bound on just one price at bounded ceilings allows infinitely many inputs: at primes $p\equiv1\bmod840$, $p\equiv-1\bmod11$ (Dirichlet), $u=(p+11)/4,v=(p+1)/11$ give $s=1,t=3,A=1$ and negative signs for large $p$.
+Indeed $(\alpha,\beta,J)\mid S$ by $4\alpha\beta=L(J+\alpha+\beta)+S$, so $(\alpha,\beta,SJ)\mid S^2$. The product $(\alpha,SJ)(\beta,SJ)$ therefore divides $S^3 J$ (take lcm times gcd), giving $z=DJ/(\alpha\beta)$ integral. At negative $J$, $S k L<4\alpha\beta\le4D|J|<D L$ and $S k=us+vt-J>p/2$. At $J\le0$, $kS\le\alpha+\beta<k(t+s)$ forces, say, $t=1$. Then $us\le A<k<4u$, giving $s\le3$. At $J=0$, $A=us,B=v/s$ so $A\mid uv$. For every divisor of $uv$, its Jacobi sign at $k$ equals its Legendre sign at $p$ by $pk\equiv-1\bmod4uv$ and reciprocity (including 2). But $(A/k)=(-v/k)=+1$, while $\chi_p(us)=-1$ since $s\le3$ and $\chi_p(2)=\chi_p(3)=1$ by $p\equiv1\pmod{24}$, impossible. Merely requiring $p\equiv1\pmod4$ fails here: $p=37,u=8,v=22,k=19,s=2,t=1$ has $J=0$ (review A). In contrast a bound on just one price at bounded ceilings allows infinitely many inputs: at primes $p\equiv1\bmod840$, $p\equiv-1\bmod11$ (Dirichlet), $u=(p+11)/4,v=(p+1)/11$ give $s=1,t=3,A=1$ and negative signs for large $p$.
 
 At positive $J$, substitution gives $F\alpha\beta=D[L(\alpha+\beta)+S]$, hence (3). For $1\le L<4D$, the right side of the factorization is $\ll D^2 L^2+D S F$. Bounding the sum of its two factors by one plus their product gives $\alpha\beta\ll D^3 L^3$ since $F\ge1,S\le D$; now $z/D<4/L$ proves the claim.
 
@@ -119,13 +128,13 @@ Both last denominators are odd. Also $\chi_p(a)=(-E/a)=(-36/a)=-1$ and $\chi_p(\
 
 ## 4. Scales and a progression with protected large factors
 
-Choose a sufficiently small fixed $0<\eta<10^{-3}$ so the lower fundamental lemma for dimension at most four gives at least half the density product at sieve level $U^{1/8}$ and cutoff $U^\eta$ below. Take
+Choose a sufficiently small fixed $0<\eta<10^{-3}$ so the lower fundamental lemma for dimension at most four gives at least half the density product in both applications. Both have prime cutoff $M^\eta$: the §5 sieve on $\mu$ has level $M^{1/8}$, and the §6 sieve on $p$ has level $M$ (logarithmic level-to-cutoff ratios $1/(8\eta)$ and $1/\eta$ respectively). Take
 $$
  \lambda=\eta/10,\quad \delta=\lambda/10^5,\quad \theta=\min(\delta/1000,\epsilon/10),
  \quad M=P^\theta,\quad M^\lambda<a\le2M^\lambda,\quad M<\mu\le2M,
  \quad H=\lfloor a^{1/10}\rfloor .
 $$
-It suffices to take $c=\theta\lambda/12$, since then $p^c\le H$ in the dyad for large $P$. We describe the only use of a zero-density theorem. List the primitive nonprincipal characters through conductor $M^8$ having a nontrivial zero with real part at least $1-\delta$ and ordinate of magnitude at most $M^{30}$. Ban every prime factor of their conductors. There are $\ll M^{\lambda/10}$ banned primes: Montgomery's bound $(Q^2 U)^{3\delta}\log^9(2QU)$ with $Q=M^8,U=M^{30}$ suffices; compare [z79 WILD_ES §§2,9.3](../z79/WILD_ES.md) for precise input and reference. Only **large** factors of an imposed modulus will have to avoid the list.
+It suffices to take $c=\theta\lambda/12$, since then $p^c\le H$ in the dyad for large $P$. We describe the only use of a zero-density theorem. List the primitive nonprincipal characters through conductor $M^8$ having a nontrivial zero with real part at least $1-\delta$ and ordinate of magnitude at most $M^{30}$. Ban every prime factor of their conductors. There are $\ll M^{\lambda/10}$ banned primes: Montgomery's bound $(Q^2 U)^{3\delta}\log^9(2QU)$ with $Q=M^8,U=M^{30}$ gives $M^{138\delta}\log^{10} M$ up to a constant after allowing $O(\log M)$ prime factors per conductor; compare [z79 WILD_ES §§2,9.3](../z79/WILD_ES.md) for precise input and reference. Only **large** factors of an imposed modulus will have to avoid the list.
 
 **Progression estimate.** Suppose $V\le M^6$ is prime to 840 and has no banned prime factor. For squarefree $d\le M$ coprime to $840V$, on any unit class modulo $840Vd$ the smooth count of primes in $(P,2P]$ equals the smooth count in its projected class modulo $840d$ divided by $\varphi(V)$, up to $O(P M^{-20})$. Use a fixed nonnegative smooth bump supported in $(1,2)$, bounded by one, of positive integral, evaluated at $p/P$, with weight $\log p$.
 
@@ -151,11 +160,13 @@ For one common digit on $b$ use
 $$
  \mu\equiv-1/(8a^2),\qquad b\equiv1/(16a),\qquad T\equiv-32 a^2\pmod k.
 $$
-For digits $e,m,n,j$ in order the product is $(-1)^{m+j}2^{-3m-4n+5j}a^{e-2m-n+2j}$. Its comparison with $-h$ is an equality over the rationals if true modulo $k$, by size ($k\asymp aM$, $a\asymp M^\lambda$). Since $a$ is prime above $H$, its exponent vanishes. The odd $m+j$ cases left have dyadic exponent $\pm1$, and the positive exponent gives exactly (6).
+For digits $e,m_0,n,i$ in order the product is $(-1)^{m_0+i}2^{-3m_0-4n+5i}a^{e-2m_0-n+2i}$. Its comparison with $-h$ is an equality over the rationals if true modulo $k$: after clearing denominators the absolute difference is at most $2^{12}a^6(H+1)<k$ for large $M$ since $k\asymp aM$, $a\asymp M^\lambda$. Since $a$ is prime above $H$, its exponent vanishes. The odd $m_0+i$ cases left have dyadic exponent $\pm1$, and the positive exponent gives exactly (6).
 
 If the digits on $b$ are not constant, remove their heaviest group by product using the displayed residue of $b$. The other two group products have product $\le b^{2/3}$, at least one nontrivial, with nonzero exponent differences of magnitude at most two. The resulting comparison cannot be an identity over the rationals: the groups are coprime, with primes $>M^\eta>H,a$. For each pair of group products, $h$ and the bounded digit data, $k$ must divide a nonzero integer of polynomial size in $M$, hence has $M^{o(1)}$ choices. It determines $\mu$. Thus deleting $O(H (a M)^{2/3} M^{o(1)})$ further candidates suffices, less than the supply. Fix one surviving $\mu$.
 
 ## 6. The four moving inventories at the two smaller levels
+
+**Notation for §§6–10.** The $D,F,z$ of §2 are local to that lemma. In §§6–8, $D$ denotes a cofactor after removing $xy$ (not the denominator gcd $d$ of (1)), and $F,G$ are local coefficients. In §9, $D,D',D''$ are the slots in (1a) before any outside $p$ factor, and $D_0$ is a cofactor. Throughout, $m$ denotes a level and $j$ the numerator on a retained denominator or level; $\iota$ below is the net $p$-exponent and $m_0$ the digit on $\mu$. In §10, $z$ is a divisor and $M_0=(p+1)/2$ is unrelated to the sieve scale $M$.
 
 Take an unbanned prime $4k<f<8k$, $f\equiv-1\bmod4$, by the fixed-AP PNT. Require $p\equiv1\bmod840$, $p\equiv-1\bmod f$. This gives ★: $p=4dy-1-y$ with $d=(f+1)/4$, $y=(p+1)/f$. Also $f$ divides none of $p+E,p+k,pE+1,pk+1$.
 
@@ -165,7 +176,7 @@ $$
 $$
 the parts supported on $u b$ can be forced to be exactly the displayed $a\mu,a\mu b,1,1$. Indeed $E k\equiv1\bmod u$, $k L\equiv-1\bmod b$. At primes of $u$ the other two sides are units since $(E^2-1,u)=1$ ($E\equiv36\bmod a$ and $\mu>E^2$). At primes of $b$, the other three sides are units since $L+E=8a$, $L^2-1$, $LE+1$ have no such prime by size. At each prime of $u b$ avoid at most two lifts of $p$ modulo its square. All four numbers in (7) are odd and units at $3,5,7$ by §5. This fixes a reduced progression modulo $840V$, $V=u^2 b^2 f<M^6$.
 
-In this progression sieve the tails $s,T,X_k,Y_E$ free of primes through $M^\eta$. For $\ell\nmid840V$ at most four reduced classes are excluded; coincidences are harmless. At $d\le M$ use §4 on the $\le4^{\omega(d)}$ classes: the errors $O(P M^{-20})$ sum to $O(P M^{-18})$. The projected BV errors, divided by $\varphi(V)$, cost $\ll_B P/(\varphi(V)\log^B P)$ for any fixed $B$. The lower fundamental lemma therefore gives at least
+In this progression sieve the tails $s,T,X_k,Y_E$ free of primes through $M^\eta$. For $\ell\nmid840V$ at most four reduced classes are excluded; coincidences are harmless. At $d\le M$ use §4 on the $\le4^{\omega(d)}$ classes: the errors $O(P M^{-20})$ sum to $O(P M^{-18})$. The projected BV errors, divided by $\varphi(V)$, cost $\ll_\nu P/(\varphi(V)\log^\nu P)$ for any fixed $\nu>0$. The lower fundamental lemma therefore gives at least
 $$
  \gg \frac{P}{V\log^5 P}                                             \tag{8}
 $$
@@ -175,12 +186,12 @@ primes, after removing weights. Discard nonsquarefree tails at negligible cost b
 
 Indeed, if not, eliminate the heaviest of the three digit groups using the total tail residue ($X_m\equiv p/4$, $Y_m\equiv1/4$, dividing out its small part). The remaining two groups have product $v_0\ll(kP)^{2/3}$, are coprime, and at least one is nontrivial. Given $v_0$ with its grouping, that divisor of the tail fixes a class of $p\bmod v_0$; $(v_0,840V m)=1$ since the relevant side is a unit modulo $m$. The test has the form
 $$
- p^j c_0 D_1^{i_1}D_2^{i_2}=-h\pmod m,
- \qquad |j|\le2,\quad 1\le |i_1|,|i_2|\le2.
+ p^\iota c_0 D_1^{i_1}D_2^{i_2}=-h\pmod m,
+ \qquad |\iota|\le2,\quad 1\le |i_1|,|i_2|\le2.
 $$
-Here $D_1 D_2=v_0$ and $c_0$ is a fixed unit from the small digits and 4. For instance the tail $s$ is $(4a\mu)^{-1}p$ modulo $E$, so replacing a group of exponent $i$ contributes $p^i(4a\mu)^{-i}$ and subtracts $i$ from the other two exponents. There are boundedly many choices of these digits by §5. For $j\ne0$ this gives at most $2^{\omega(m)}$ classes modulo the odd $m$ (no solutions for nonunit $h$). As $(m,V)=1$, counting integers costs $O(P 2^{\omega(m)}/(V v_0 m))$: the modulus including $840V,v_0,m$ is below $P$ by the scales. Summing with $v_0$ grouped costs at most logarithmic factors, by the harmonic divisor sum. The same argument without $v_0$ removes every **common** digit test with $j\ne0$, including on the static sides where there are $m^{o(1)}$ divisor choices besides $p$.
+Here $D_1 D_2=v_0$ and $c_0$ is a fixed unit from the small digits and 4. For instance the tail $s$ is $(4a\mu)^{-1}p$ modulo $E$, so replacing a group of exponent $i$ contributes $p^i(4a\mu)^{-i}$ and subtracts $i$ from the other two exponents. There are boundedly many choices of these digits by §5. For $\iota\ne0$ this gives at most $2^{\omega(m)}$ classes modulo the odd $m$ (no solutions for nonunit $h$). As $(m,V)=1$, the combined modulus for a compatible class is $\operatorname{lcm}(840Vv_0,m)\asymp Vv_0m$; the overlap with 840 is bounded, not assumed trivial ($3\mid k$). This modulus is below $P$, so the count is $O(P 2^{\omega(m)}/(V v_0 m))$ including the rounding term. Equivalently, for each $h$ the $+1$ terms sum to $O((kP)^{2/3+o(1)})$ by counting groupings with the divisor bound. Summing with $v_0$ grouped costs at most logarithmic factors, by the harmonic divisor sum. The same argument without $v_0$ removes every **common** digit test with $\iota\ne0$, including on the static sides where there are $m^{o(1)}$ divisor choices besides $p$.
 
-For $j=0$ and nonconstant digits, mark one prime of $v_0$. With all other primes fixed this prime has at most $2^{\omega(m)}$ classes modulo $m$. Its harmonic cost above $M^\eta$ is $O(2^{\omega(m)}(M^{-\eta}+\log(P)/m))$, even summing integers in those classes. There are boundedly many primes in the two groups since $M^\eta=P^{\theta\eta}$; summing the others costs at most fixed logarithmic powers. Using $O(P/(V v_0))$ before this harmonic summation, the joint loss in both arguments, including all $h$, is
+For $\iota=0$ and nonconstant digits, mark one prime of $v_0$. With all other primes fixed this prime has at most $2^{\omega(m)}$ classes modulo $m$. Its harmonic cost above $M^\eta$ is $O(2^{\omega(m)}(M^{-\eta}+\log(P)/m))$, even summing integers in those classes. There are boundedly many primes in the two groups since $M^\eta=P^{\theta\eta}$; summing the others costs at most fixed logarithmic powers. Using $O(P/(V v_0))$ before this harmonic summation, the joint loss in both arguments, including all $h$, is
 $$
  \ll (P/V) H M^{o(1)}(M^{-\eta}+1/E+1/k)=o(P/(V\log^5 P)).
 $$
@@ -189,9 +200,11 @@ $$
 
 On $Y_k$ we have precisely (6) with $y/x=u/b,v/a$. On $p X_E$ we have $\mu\equiv-1/(8a^2)$ and $s\equiv-2a p\bmod E$. With $p$ canceled the comparison is
 $$
- (-1)^{m_0+j}2^{-3m_0+j} a^{e-2m_0+j}=-h\pmod E
+ (-1)^{m_0+i}2^{-3m_0+i} a^{e-2m_0+i}=-h\pmod E
 $$
-for digits $e,m_0,j$ on $a,\mu,s$. Substitute $a\equiv-36/5\bmod E$; the congruence is a rational equality since the remaining constants are absolute and $H=o(E)$. Any nonzero exponent of $a$ would leave a denominator divisible by 5 or 3. With exponent zero the only negative integral possibility has $m_0=0,j=1,e=-1$, giving $h=2,y/x=s/(pa)$. By (1) these are exactly the rows (5) at the two smaller levels. In particular the inverse level really does permit an owner switch.
+for digits $e,m_0,i$ on $a,\mu,s$. Substitute $a\equiv-36/5\bmod E$. Both exponents have magnitude at most four, so $E>2^4\cdot36^4(H+1)$ suffices for the comparison to be a rational equality after clearing denominators; this holds eventually. Any nonzero exponent of $a$ would leave a denominator divisible by 5 or 3. With exponent zero the only negative integral possibility has $m_0=0,i=1,e=-1$, giving $h=2,y/x=s/(pa)$. By (1) these are exactly the rows (5) at the two smaller levels. In particular the inverse level really does permit an owner switch.
+
+The size restriction matters. At $a=107$, $E=571=576-5$ gives $\mu s/p\equiv1/(4a)\equiv-5/144\equiv-4\bmod E$. In review B's small instances this gives an extra cost-4 row at $X_E$: take $x=p,y=\mu s$ in (1), so $d=a(4p+\mu s)/571$ is odd, as is $y$. This is not a test of asymptotic isolation ($\lfloor107^{1/10}\rfloor=1$).
 
 ## 7. The large level and the second unpaid denominator
 
@@ -214,7 +227,7 @@ The latter two rows mean $p$ was on $x$ or $y$ respectively. All $N_0$ here are 
 
 If $F x+G y\ne0$, one variable, say $x$ after interchanging coefficients too, is $\gg P/Z^3$, hence $Dy\ll Z^4$. On the nonstatic sides one gets $m\mid -j F+4lG D y^2$, a nonzero integer of size $O(Z^{12})$ (opposite signs, or $4l>j w$). At $C_W$ one gets $m\mid F+4G D y^2$. Vanishing is again impossible: for $(w,1)$ the signs agree; for $(-w,2b)$ the first order fails by size and the reverse by $2b\equiv2\bmod4$; for $(2bw,-1)$ the first would require $b\mid D y^2$ and the reverse is impossible by size. Here $(b,C_W)=1$: a common prime divides $u+1$ by (4), hence divides $L-1$ since $k L\equiv-1\bmod b$, contrary to roughness.
 
-For actual equality in (9), at $C_W$ both orders fail by the same coprimality since $(b,w)=1$. At $X_W=bT$, $x,y$ have no prime factors $\le H$. Thus only $w=2$, $x=b,y=1$ for $(-w,2b)$ works, reproducing (5). For $C$, equality forces $l\mid w C$. But $(l,u)\mid |2-j|$ if $j\ne2$ by $u=k-2b$, $(u,b)=1$. For each such $j,w$ the integer $l/(l,wu)\gg k/H$ would divide $T$. Since $4ub T=pk+1$, this is impossible at a common prime with $k$; otherwise it fixes one class mod that integer, which must be coprime to $840V$ by the sieve. The total cost is $O(P H^2/(V k)+H)$, negligible. At $j=2$ one has $w=1,l=u$. The two orders amount to $u$ and 1 by coprimality, and the remaining unit pair is exactly (5).
+For a zero dividend in (9), $wx+y=0$ is impossible. At $C_W$ both remaining orders fail by the same coprimality since $(b,w)=1$. At $X_W=bT$, $x,y$ are odd and have no prime factors $\le H$. The equation $y=2bwx$ fails by parity. In $wx=2by$, $w=1$ would force $x=2b$ by coprimality, again even. For $H\ge2$ (as here eventually), $w\mid 2by$ requires $w\mid2$ by roughness. Thus only $w=2$, $x=b,y=1$ works, reproducing (5). For $C$, equality forces $l\mid w C$. But $(l,u)\mid |2-j|$ if $j\ne2$ by $u=k-2b$, $(u,b)=1$. For each such $j,w$ the integer $l/(l,wu)\gg k/H$ would divide $T$. Since $4ub T=pk+1$, this is impossible at a common prime with $k$; otherwise it fixes one class mod that integer, which must be coprime to $840V$ by the sieve. The total cost is $O(P H^2/(V k)+H)$, negligible. At $j=2$ one has $w=1,l=u$. The two orders amount to $u$ and 1 by coprimality, and the remaining unit pair is exactly (5).
 
 **Inverse side of $W$.** We give details of the moving-level estimate since the nonsquare discriminant sign in [WILD2 §4](../z122/WILD2.md) is not assumed here. Let $m=W=(lp+1)/u$, $l=2b$. If $Y_W$ admits (1), write, after sorting,
 $$
@@ -250,7 +263,7 @@ Since $k$ is odd and coprime to $a u$, $n k-4 j F a u\ne0$ ($jF\le H<k$). Cleari
 $$
  16 a u G D y^2=(nk-4j F a u)p^2+n c_j p+nE.
 $$
-The leading term dominates by the scales, so $D y^2\gg P^2/(a u H)$, hence $D\ll a u H^3$. For fixed $n,D,j,F,G$ the quadratic has discriminant
+The leading term dominates by the scales, so its coefficient is positive (the left side is positive). Thus $D y^2\gg P^2/(a u H)$, hence $D\ll a u H^3$. For fixed $n,D,j,F,G$ the quadratic has discriminant
 $$
  n\{n(c_j^2-4kE)+16 j F a u E\}.
 $$
@@ -270,18 +283,18 @@ At $m_1,m_2$ a paid term is impossible by parity. We show that even allowing all
 
 Let $m=E,k$, so $j\equiv1\bmod4$ and $(j,m)=1$. On the static side $D'=(m+j)/4$, a pair omitting $p$ has sum $\le D'+1<m$. A pair using $p$ prescribes its class modulo $m$ for each of $m^{o(1)}$ splits; the count as in §6 is negligible.
 
-The moving sides $D,D''$ are **coprime to $V$**. At the primes of $u$ use $p=-E$, $k=1/E$ in the residue field. Besides unit factors and $j-1$ the only tests are $1-jE^2$ and $j-E^2$: at $a$ use $E^2\equiv1296$ and $j\equiv1\bmod4$ (so $j\ne1296$), at $\mu$ use size. At primes of $b$ use $p=L$, $k=-1/L$: $jL+E, LE+j,jL^2-1,j-1$ are nonzero and smaller than each prime. At $f$ use $p=-1$ and $j<m<f$.
+We do **not** sieve these additional moving sides $D,D''$; the argument below allows arbitrary factorizations. Both sides are **coprime to $V$**. At the primes of $u$ use $p=-E$, $k=1/E$ in the residue field. Besides unit factors and $j-1$ the only tests are $1-jE^2$ and $j-E^2$: at $a$ use $E^2\equiv1296$ and $j\equiv1\bmod4$ (so $j\ne1296$), at $\mu$ use size. At primes of $b$ use $p=L$, $k=-1/L$: $jL+E, LE+j,jL^2-1,j-1$ are nonzero and smaller than each prime. At $f$ use $p=-1$ and $j<m<f$.
 
 Write the relevant side as $x y d$ after stripping any $p$ from the coprime pair in (1). Thus $p^i y/x=-1\bmod m$, $|i|\le1$, with $i=0$ on $D''$. Eliminate the largest of $x,y,d$, using the side's residue $jp/4$ or $j/4$. The other two variables $U_1,U_2$ have product $v_0\ll (kP)^{2/3}$, prime to $V m$, and the result is
 $$
  p^e(j/4)^r U_1^{i'} U_2^{i''}=-1\pmod m,
  \qquad |e|\le2,\quad |r|\le1,\quad 1\le |i'|,|i''|\le2,
 $$
-where $r\in\{-1,0,1\}$. Divisibility by $v_0$ fixes a class of $p\bmod v_0$ (on $D$ use $(j,v_0)=1$). The count for $e\ne0$ is as in §6, with a factor $H$ now for $j$. For $e=0$, clearing denominators gives a **positive** multiple of $m$ of size $O(H\max(U_1,U_2)^4)$. Hence the larger variable is $\gg (m/H)^{1/4}$, and for fixed other variable occupies at most $2^{\omega(m)}$ classes modulo $m$. Summing integers in those classes costs $O(2^{\omega(m)}((H/m)^{1/4}+\log(P)/m))$ harmonically. Using the integer count $O(P/(V v_0))$ as before, the loss for all these extra tests is
+where $r\in\{-1,0,1\}$. Divisibility by $v_0$ fixes a class of $p\bmod v_0$ (on $D$ use $(j,v_0)=1$). The count for $e\ne0$ is as in §6, with a factor $H$ now for $j$. Unlike §6, $v_0$ itself may share factors with 840. Since $V,v_0,m$ are pairwise coprime, $Vv_0m\le\operatorname{lcm}(840V,v_0,m)\le840Vv_0m$, so the same bounds hold, with a loss of at most 840 compared to assuming complete coprimality. For $e=0$, clearing denominators gives a **positive** multiple of $m$ of size $O(H\max(U_1,U_2)^4)$. Hence the larger variable is $\gg (m/H)^{1/4}$, and for fixed other variable occupies at most $2^{\omega(m)}$ classes modulo $m$. Summing integers in those classes costs $O(2^{\omega(m)}((H/m)^{1/4}+\log(P)/m))$ harmonically. Using the integer count $O(P/(V v_0))$ as before, the loss for all these extra tests is
 $$
  \ll (P/V) H M^{o(1)}(H/E)^{1/4}=o(P/(V\log^5 P)).
 $$
-This is why the cutoff $H$ was chosen well below $\sqrt E$.
+In fact $H^5\asymp E^{1/2}$ here, so $H(H/E)^{1/4}\asymp E^{-1/8}$. This power margin in $H^5/E$ covers the $M^{o(1)}$ and logarithmic losses, and more than suffices for $H^2,H^3=o(E)$ in §6.
 
 ### 9.2. The two linear levels
 
@@ -305,7 +318,7 @@ At $m=m_1$, $j\equiv2\bmod4$. On $D,D'$ the two-unit pair must use $p$ since bot
 $$
  n m= j p^e +4 D_0 y^2,\qquad e=2\text{ for }D,\quad e=1\text{ for }D'.
 $$
-We have $n\ll H a$. For $e=2$, $n k-4j a u\ne0$ as before; for $e=1$ the leading coefficient is $nk$. Thus $D_0\ll a u$, and unless the quadratic discriminant vanishes we have the negligible norm count of §8. For $e=1$ the discriminant is $(2n-4j a u)^2-4 n^2 k E\ne0$: $kE=8a^2\mu+1$ is not square since $\mu$ would divide one of two positive factors $\sqrt{kE}\pm1<\mu$. For $e=2$, vanishing requires $2n=jE$ and gives $D_0 y^2=(j/2)\mu s^2$. As $(j,N_0)=1$ for the subtracted fraction $j/D$, this forces $j=2$, already covered by the denominator moves.
+We have $n\ll H a$. For $e=2$, $n k-4j a u\ne0$ as before; for $e=1$ the leading coefficient is $nk$. Thus $D_0\ll a u$, and unless the quadratic discriminant vanishes we have the negligible norm count of §8. For $e=1$ the discriminant is $(2n-4j a u)^2-4 n^2 k E\ne0$: $kE=8a^2\mu+1$ is not square since $\mu$ would divide one of two positive factors $\sqrt{kE}\pm1<\mu$. For $e=2$, vanishing requires $2n=jE$ and gives $D_0 y^2=(j/2)\mu s^2$. Here $j/2$ is odd, and any prime of $j/2$ must divide $D_0 y\mid D=N_0$. This contradicts $(j,D)=1$ for the subtracted fraction $j/D$ unless $j=2$, already covered by the denominator moves.
 
 Finally at $D''$ use $4gxy=pm+j$, $x+y=n m$, $x\le y$. Again $x\ll P/(gn)$ and $1\le R=4gnx-p=(4g x^2+j)/m\ll H a/(gn^2)$. But $4gn^2(Rm-j)=(p+R)^2$. Substituting $m_1$ and comparing leading coefficients forces $g n^2 R k=a u$: otherwise a nonzero integer times $p^2$ is $O(Z^{12}p)$, impossible. This contradicts $(k,a u)=1$.
 
@@ -322,7 +335,7 @@ we have
 $$
  \frac4p=\frac jC+\frac1{pY_m}+\frac{z}{C Y_m}.                  \tag{12}
 $$
-Indeed $4C-jp=2$ and $2Y_m-C=pz$. The last term is a unit fraction exactly under the displayed divisibility; require $C$ odd to have $(C,j)=1$, equivalently $z$ odd. Then its first term really has level 2. At $180289$, $m=1643$ and $z=819$ give exactly the new neighbor. At every such $m$ one may at least take $z=1$.
+Indeed $4C-jp=2$ and $2Y_m-C=pz$. The last term is a unit fraction exactly under the displayed divisibility; require $C$ odd to have $(C,j)=1$, equivalently $z$ odd. Then its first term really has level 2. At $180289$, $m=k=1643$ and $z=819$ give exactly the new neighbor, retaining the common slot $pY_k=puv$. At every such $m$ one may at least take $z=1$.
 
 For **every prime in our construction** the least ceiling for a path from (5) to payment therefore lies in
 $$
