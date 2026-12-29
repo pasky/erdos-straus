@@ -4,13 +4,15 @@
 
 Result (§§1–4): At every sufficiently large hard prime either CUT's two strict decreases occur with the modified spacing below, or the large-prime banks simultaneously cover **every quotient of order ≤exp(w^.1)** on actual earlier arrivals, `w=log log X`, `X=(log p)^1000`. Here one subset per quotient is allowed. At this first scale the earlier debts have size `exp(10⁸ log X · w)`. No claim of coverage in the full group.
 
+Result (§§5–6): The same quotient conclusion at **polylogarithmic scales**: destination b and preceding debt B′ at `X,X²`, or at `X²,X⁴`. In the second case the covered orders may grow to `exp(10^−26 l/w³)`, `l=log X`. Again no full-group conclusion.
+
 Label: PROVED relative to [CUT](CUT.md) §§1–4 `31da71e96` and its §0 inputs, in particular the GRH prime-character estimate for Dirichlet characters (external Lean verification of Dirichlet GRH reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), the fixed-AP PNT, Mertens, reciprocity, CRT, Erdős–Turán, the dimension-one lower linear sieve, finite abelian Fourier analysis, elementary Hilbert-space inequalities and [z129 CHARGE](../z129/CHARGE.md) §3 at `a0563abc2`. Only the diffuse conclusion of §1 uses the internal adaptations of Hughes arXiv:2612.15815v1 in CUT §3 including the proof internals and its cited z131 inputs, unrefereed. The bank supply, earlier arrivals and quotient results do not use Hughes.
 
 Scope: At each selected direct level minimize over both types, all lifts and all credits. On the concentrated side there are two **separate** populations of first transfers; a class in a proper quotient need not join them. No minimum over levels, iterative descent, payment at debt one or ES. Numerically vacuous (already `4·10¹⁰ (log(w^1.2))² < w^.05` in §1); no effective onset or priority claim.
 
 Review: none.
 
-Triage: NULL (pointwise partial transfer).
+Triage: NULL (pointwise partial transfer; §§5–6 supersede the scales of §§1–4).
 
 STATUS delta: none.
 
@@ -124,3 +126,60 @@ A hit on `−1` in **G itself** would give `B′|(m+1)/4`, since B′ is odd. Th
     ∑_{q∈A_i} (1−ε Re χ(q)) ≤ 4 log(4Y),        ε∈{1,−1},          (6)
 
 by the same Fourier bound, since otherwise the sum of absolute nonprincipal coefficients is less than 1. Its j-th power has the corresponding bound `4j² log(4Y)` with `ε^j`, by telescoping on the unit circle. This alone gives no upper bound for its order. It may depend on **both** i and B′; (3) has not charged such a choice.
+
+## 5. Multiplying characters, keeping the bank fixed
+
+The director suggested stratifying by the conductor and charging only the corresponding number of **possible** supports. To make that work with the elementary `O(L/V)` multiplicity loss, either we reduce that loss on half of the §2 population, or the very same population supplies much larger destination banks for a second attempt. We first give the character estimate used on both attempts.
+
+Use the notation of §3 with `ρ≫1/l`, `log n≥w^1.2`. Let β be a probability law on odd integers `B∈(1,2X⁴]` with at most `2·10⁶ w` prime factors counted with multiplicity, and assume
+
+    max_{primes z} β{z|B} ≤ exp(−c l/w)
+
+for some absolute `c>0`. For each B, before choosing a bank, give a list of at most J nonprincipal characters mod B. In any one position (skip B if absent) suppose that the law of the inducing primitive character has atoms at most `exp(−h)`, where `c′l/w ≤ h ≤ l` for some absolute `c′>0`. Put
+
+    r=⌈10l/h⌉,         r log J ≤ (log n)/8.                           (7)
+
+Then with probability `≥1−w^−3` over independent B and bank i, all characters on the list satisfy
+
+    |avg_{q∈A_i, q∤B} χ(q)| ≤ 1−w^−4.                              (8)
+
+**Proof.** Suppose the failure probability is `>w^−3`. Sample r independent B's at a **common** i. By Jensen, with probability `>w^(−3r)` each B has some failing position. Require the r moduli pairwise coprime. This deletes at most `O(r² w exp(−c l/w))=o(w^(−3r))` by independence and the prime-factor count. There is a tuple of fixed positions with joint failure and coprimality probability at least `w^(−3r)/(2J^r)`.
+
+Take the law ν of the product of those r primitive characters, retaining only coprimality and the existence of the positions, **not** any test based on i. This is primitive of conductor the product of the r conductors, by CRT. It is of conductor `≤(2X⁴)^r≤exp(l³)` eventually. A given product permits at most `r^{2·10⁶ r w}` assignments of the prime powers in its conductor to r slots, and each assignment determines each primitive character by restriction to the local factors. By independence each atom is therefore at most
+
+    r^{2·10⁶ r w} exp(−r h) ≤ X^−9.
+
+On the joint failure event the mean of the product on the whole bank has absolute value `≥1/2`. Indeed each failing character on its available primes has mean squared distance from a unit constant `<2w^−4`, choosing its mean phase. On the common available primes the product differs from the product of these constants by at most the sum of the individual distances; normalized by n the total difference is at most `r√2 w^−2=o(1)` by Cauchy. There the primitive values agree. The removed primes cost at most `O(rw/n)` in the whole-bank mean, even if some primitive values are nonzero there. Thus (3) and Markov bound the joint probability by `O(l¹¹/√n)`, smaller than `w^(−3r)/(2J^r)` by (7), `r=O(w)` and `log n≥w^1.2`. Contradiction. ∎
+
+## 6. Two attempts within fixed powers of X
+
+Use the §1 alternatives. In the banks outcome we obtain the following with one of `A=1,2`, writing `X₀=X^A`. There are destination banks with `X₀<b_i<2X₀` satisfying §1's first-arrow and divisibility conditions (at `X₀` instead of X), a common `g∈{1,2}`, common odd P, and actual earlier arrivals `X₀²<B′<2X₀²` with the §2 first arrow. For a `1−o(1)` proportion of pairs in the laws below, after removing any primes dividing B′ from the bank, (8) holds simultaneously on all nonprincipal characters modulo B′ of order at most
+
+    K₁=exp(w^.1)           if A=1,
+    K₂=exp(10^−26 l/w³)    if A=2.                                   (9)
+
+Consequently (5) covers every quotient of order at most the corresponding bound, separately. More precisely in the two cases:
+
+**First attempt.** Use §2 with `Y=X²`, so `Z₀=exp(2·10^−6 l/w)`. Set `n_*=⌈exp(10^−8 l/w)⌉` and denote by `I(B′)` the number of counted q′ for that B′. If at least half the pairs have `I(B′)<n_*`, condition μ on this restriction to get β. Use the original §1 banks, `A=1`, and the product law of β and the bank weights of §4. The prime probability bound of §5 follows from roughness and (2), and the factor count from `log(2Y)/log Z₀ ≤ 2·10⁶ w`.
+
+For any `d>1` coprime to P′, the number of possible B′ divisible by d is at most `D′(Y/(P′d)+1)`: they are in `D′` classes modulo P′. With the new multiplicity bound and the §2 lower count this gives
+
+    β{d|B′} ≪ n_* l² (1/d+P′/Y).                                    (10)
+
+If d shares a prime with P′ the probability is zero. In applying (10) the loss is `n_*`, **not** `L/V`, and P′ cancels from the first term.
+
+Divide the characters under test by conductor into lists indexed by
+
+    Z₀^j ≤ d < Z₀^{j+1},      1≤j≤2·10⁶ w.
+
+There is no smaller nonprincipal conductor. Ignore empty ranges with `Z₀^j>2Y`. In this list the atom bound of §5 holds with `h=min(l,.4j log Z₀)` by (10), since `log(P′/Y)=−(1.96+o(1))l`, `log n_*=(.005+o(1))log Z₀`. Each character in the list is supported on at most j of the prime factors of B′. There are at most `(1+2·10⁶w)^j` support choices, and for each given order at most `K₁^j` choices of local characters there, by cyclicity even at prime powers. Thus `J=⌈(1+2·10⁶w)^j K₁^{j+1}⌉` suffices. Here `r=O(w/j)` and
+
+    r log J = O(w (log w + w^.1)) = o(log n).
+
+Apply (8) on each list: the total failure probability is `O(w^−2)`. This proves (9) in the first case.
+
+**Second attempt.** Otherwise at least half the pairs have `I(B′)≥n_*`. Make **these** earlier arrivals the destinations `b_i` at `X₀=X²`, with `g,P,Q` now the parameters `g′,P′,Q′` of that §2 application. As in §1, partition their q′ into banks of size `n_*`, discarding the remainder at each b. From §2 the retained mass is `≫N′D′/l` and the overlap is `≤2D′`, giving `ρ≫1/l`. In particular `X^.9<Q′<X⁴`. No assertion that the original b's have these larger banks is needed.
+
+Take the earlier B′ now from a **fresh** application of §2 with `Y=X⁴` and β its entire incidence law μ. We have `Z₀=exp(4·10^−6 l/w)`. Roughness and (2) give the required prime probability bound and even for arbitrary lists the atom bound with `h=10^−6 l/w` since every nonprincipal conductor exceeds Z₀. Again `Ω(B′)≤2·10⁶ w` (here Ω counts prime factors with multiplicity). With `r=⌈10⁷ w⌉`, even `J=⌊exp(10^−18 l/w²)⌋` gives `r log J≤(log n_*)/8` for large p. The full list through order K₂ has size at most `K₂^{1+2·10⁶w}≤J`. Apply §5 with `n_*` in place of n, proving (9) for `A=2` under this new product law.
+
+**Class and size checks.** In both cases P has only prime factors below the roughness threshold for the current B′ (`O(Z³⁰)` or `≤2l²`). The removal `q|B′` costs `O(w)` primes per bank, leaving `n−O(w)` or `n_*−O(w)`. The argument of §4 with these lengths and (8) therefore still gives the stated coverage. The logs of the label products are `O(l·max(n,n_*))=o(L)`, and `4g|m+1` in each case. The large-P bank in case 2 need not have `4g|b_i`; that restriction was not used in (2) of CUT or in the bridge. Both `H′` and B′ are now at most `17X⁴`, b is smaller, and a full-group hit would give another strict decrease by a whole power of `X₀`. This last assertion concerns debts, **not** the size of the new credit `(m+1)/4`. No such hit follows yet: (6) only forces the obstructing character to have order above (9), even in the large-bank case. ∎
