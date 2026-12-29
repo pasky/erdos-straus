@@ -12,6 +12,8 @@ Result (§4): The least missed height of an admissible finite specification of *
 
 Label (§4): PROVED rel. §§2–3's analytic inputs for supply; Elsholtz–Tao Thm 1.1, [z128 SCARCITY §2](../z128/SCARCITY.md) including its z80 EXTREME moment, and PNT for sharpness. No priority claim. No dependence of §4 on CHARGE.
 
+Result (§5, same supply inputs; sharpness by Elsholtz–Tao Thm 1.1 and PNT): Every locally admissible **unit triple** of denominator residues is attained in sorted order by Type II, simultaneously through moduli `(log H)^{α/2}` off the §0 exceptions. The least missed modulus is `(log p)^{3/2+o(1)}` in prime probability even allowing both types.
+
 Review: none
 
 Triage: HEADLINE candidate (§4); NULL for STATUS (graph alone).
@@ -133,3 +135,34 @@ Thus among the lifts to `q=b₀ B J P` the fraction lies between `1/(BJ (log L)^
 At each private r the successful indices are disjoint as before: divide the recovered magnitude by `4A D²` before taking its squarefree kernel g. The small test has period dividing `s B J P` in p. Section 3's centered moment and transfer therefore apply with `A D B J≤Y`. There are only polynomially many prescriptions in U (use A,D,B,J and P). Taking their union proves supply.
 
 **Sharpness.** On `X<p≤2X`, write `V=log X`. Outside `o(π(X))` exceptions each prime has at most `V^{3+ε/4}` solutions by Elsholtz–Tao Thm 1.1 and Markov. Moreover every least denominator of every solution has `O(log V)` distinct prime factors by SCARCITY §2: the least x is at most `3p/4`, hence prime to p, and `2^{ω(x)}≤τ(x)`. There are `≫_ε V^{3+ε/2}/log V` primes `l∈(V^{3+ε/2},2V^{3+ε/2}]`. Thus at least one of the single columns `(1,1,0)` at such primes cannot be met, even allowing both types. Consequently `F(p)≤V^{3+ε}` almost everywhere. Combine `F₂≤F` with the interval supply for α arbitrarily close to 3, using PNT. ∎
+
+## 5. All unit triples, including a nonunit diagonal
+
+For odd primes p and `(M,p)=1`, call `X₀,Y₀,Z₀∈(ℤ/M)^×` admissible if
+
+    1/X₀+1/Y₀+1/Z₀=4/p mod M.
+
+There are no such triples at even M. Define the least missed modulus as the first M with some such triple unattained by the three denominators in **sorted order**. This may refer to all solutions or just Type II.
+
+**Theorem.** In any H consecutive positive integers, off the §0 exception bound for primes, every admissible triple at every `1<M≤U^{α/2}` is attained by Type II. For either version the least missed modulus is `(log p)^{3/2+o(1)}` in prime probability. The omission of M=1 in the supply is harmless by §4.
+
+**Proof.** For a fixed admissible request use (5) with `d=a`, G itself squarefree, and
+
+    m₀=4Y₀/p−1 mod M,    n=gcd(m₀,M),    k₀=4X₀−p,     s=n s₀,
+
+where representatives of `X₀,Y₀,Z₀` are fixed and a,G,s₀ have the §2 ranges and pairwise coprimalities and are prime to `2M`. Use all `w mod nM` with `w≡m₀ mod M`, `(w,nM)=n`. There are between `φ(n)` and n such classes: locally at `l^e∥M`, if `l^v∥n`, v<e, every lift works; if v=e then precisely a fraction `1−1/l` work. Require
+
+    p+4Gd²≡w k₀ mod nM,         p+4Gd²≡0 mod s₀,
+    s₀ r≡w/n mod M,              sr≡−1 mod 4Gd.                      (7)
+
+These are small tests (as functions of p), followed by the usual private event `p+4Gd²≡0 mod r`. Impose p a unit modulo M and admissibility in the small tests. When successful, the level `m=s r` satisfies `m≡w mod nM`. Since n divides `p+4Gd²` and is coprime to `s₀r`, the level k is integral. Dividing by n and using `(m/n,M)=1` gives `k≡k₀ mod M`, even when m was not a unit. Thus `x≡X₀`; also `y=p(m+1)/4≡Y₀`. Finally `z≡Z₀` by the cleared ES equation, whose z coefficient is a unit up to multiplication by units by admissibility. The size and order checks are as in §4.
+
+For fixed a,s₀,w and unit digits the G-class in (7) modulo `s₀ nM` is a unit class: locally modulo M one has `m₀ k₀=p+4X₀Y₀/Z₀`, so `G≡X₀Y₀/(Z₀ d²)`. For arbitrary small digits there is at most one eligible class. The conditional reciprocal intensity is bounded above and below, up to powers of `log L`, by
+
+    n · (L/(nM)) · L · L · 1/M = L³/M².
+
+Indeed the harmonic G count of §2 now costs `1/(nM s₀)`; the last factor `1/M` comes from one unit class for r modulo `4Gd M` rather than `4Gd`. This is a joint count: the singular part n enters s but we do **not** pay twice for the same n digits. The BV error proof in §2 works with `q=4Gd M`, multiplicity enlarged by at most n (a log power), and with the four-s moment on `s₀`, ignoring the nM condition for the error. The exponents in all the elementary length bounds are unchanged up to `o(1)` since `M²≤Y≤L³`. BT gives the uniform upper estimate, the lower one is for unit digits with the requested admissibility.
+
+At fixed private r, a success determines G and d as in §3, then s from `sr≡−1 mod 4Gd` and `s<4Gd`, then w. Thus the r events are again disjoint. The small test is periodic in p of period dividing `s₀ M²` (n is determined modulo M; alternatively list all `n|M` and test equality to the gcd). Hence §3 applies with `D` in the mean replaced by `M²≤Y`. Union over at most polynomially many requests in U proves the claim.
+
+For sharpness on a dyad use §4's solution-count bound from Elsholtz–Tao and a prime `l≍(log X)^{3/2+ε}`. At least `(l−1)(l−2)` admissible triples exist, since the first two residues determine the third unless its reciprocal would be zero. Every sorted solution contributes at most one. This proves sharpness and also shows that the least missed modulus exists at fixed p by taking l sufficiently large. ∎
