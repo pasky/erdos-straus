@@ -1,28 +1,35 @@
-# RELAY — prescribed exact debts down to one, off a small exceptional set
+# RELAY — sharp almost-all scales for local ES triples and an exact-debt graph
 
 ## §0
 
-Result: Outside `O(H exp(−(log H)^((3−α)/4−η)))` exceptions per H consecutive integers the direct debt graph at primes `p≡1 (4)` contains every arrow `D→h` on `[1,(log H)^α]`, `0<α<3`, with the entire incoming D in the actual gcd, the outgoing h an **unrestricted minimum**, and the previous credit released (§1).
+Parameters: Fix `0<α<3`, `0<η<(3−α)/4`. In any H consecutive positive integers, `H≥H₀(α,η)`, the exception bounds below are **absolute counts** of primes in the indicated class, not proportions among the primes present. Write `E=O_{α,η}(H exp(−(log H)^((3−α)/4−η)))`. Constants and onset are ineffective here. No priority claim.
 
-Label: PROVED rel. Bombieri–Vinogradov (BV), Brun–Titchmarsh (BT), Mertens, the elementary divisor bound and [CHARGE §3](CHARGE.md) (`8c30c331b`); uses the private-prime and conditional moment methods of [z120 LIULIFT §§3,4,6](../z120/LIULIFT.md), including the interval transfer after Liu II §§6.3,9.5. Ineffective, no external priority claim.
+Result (§§1–3): Off E exceptions at primes `p≡1 (4)` the direct debt graph contains every arrow `D→h` on `[1,(log H)^α]`: at some direct level k an **exhibited minimizer** has the entire incoming D in its actual gcd and the outgoing h as **unrestricted minimum**. On consecutive table arrows the previous credit can be released (§1).
 
-Scope: Almost all only. The graph permits **any** strictly decreasing itinerary from any in-range exact debt to 1, online on the same p. Its last arrow alone gives an ES solution. Each intermediate receiving level with debt >1 admits **no** ES completion. This does not start a pointwise proof, improve the known ES exceptional exponent, give compact REMDESC states or keep the same lift.
+Label (§§1–3): PROVED rel. Bombieri–Vinogradov (BV), Brun–Titchmarsh (BT), Mertens, the elementary divisor bound and CHARGE §3 (`git show 8c30c331b:notes/z129/CHARGE.md`; reciprocity for screen F1). Uses the private-prime and conditional moment methods of [z120 LIULIFT §§3,4,6](../z120/LIULIFT.md), including the interval transfer after Liu II §§6.3,9.5.
+
+Scope: Almost all only. The graph permits **any** in-range itinerary online at the same p. A final arrow to 1 alone gives an ES solution. Each receiving level with debt >1 admits **no** ES completion. The table lifts give compact states, but we control the minimum debt, not a REMDESC path or decreasing floor remainder. An arrow need not preserve the donor's integer root u. No pointwise proof, improved ES exceptional exponent or named-conjecture implication.
 
 Result (§4): The least missed height of an admissible finite specification of **all three exact sorted denominator valuations** is `(log p)^{3+o(1)}` in prime probability, even requiring Type II. The lower bound (supply) has §0's same uniform interval exceptions. The test height charges a marked prime to the maximum requested exponent or 1, whichever is greater.
 
 Label (§4): PROVED rel. §§2–3's analytic inputs for supply; Elsholtz–Tao Thm 1.1, [z128 SCARCITY §2](../z128/SCARCITY.md) including its z80 EXTREME moment, and PNT for sharpness. No priority claim. No dependence of §4 on CHARGE.
 
-Result (§5, same supply inputs; sharpness by Elsholtz–Tao Thm 1.1 and PNT): Every locally admissible **unit triple** of denominator residues is attained in sorted order by Type II, simultaneously through moduli `(log H)^{α/2}` off the §0 exceptions. The least missed modulus is `(log p)^{3/2+o(1)}` in prime probability even allowing both types.
+Result (§5): Off E exceptions among **all odd primes**, every locally admissible **unit triple** of denominator residues is attained in sorted order by Type II, simultaneously for odd moduli `1<M≤(log H)^{α/2}` coprime to p. The least missed modulus for unit triples is `(log p)^{3/2+o(1)}` in prime probability even allowing both types.
+
+Label (§5): PROVED rel. BV, BT, Mertens and the divisor bound for supply; Elsholtz–Tao Thm 1.1 and PNT for sharpness. Independent of CHARGE, ineffective, no priority claim. §§4 and 5 are companion tests; neither alone gives the other. The mixed and full versions below go further.
 
 Result (§6, same supply inputs): One may prescribe both the valuations of §4 and the stripped unit parts to t digits at each marked l, at height cost `l^{max(1,e+2t)}` for maximum valuation e. Only the normalized local equation is needed in addition to the valuation rule.
 
 Result (§7, same supply inputs, sharpness as §5): **All locally liftable triples modulo all `M≤(log H)^{α/2}` coprime to p**, including nonunits and zero coordinates, occur in sorted Type II solutions off the same absolute interval exception bound. Least missed modulus `(log p)^{3/2+o(1)}` in prime probability, unchanged allowing both types.
 
-Review: none
+Review: Cross-lab Opus (ACCEPT-WITH-FIXES at the listed pins; later wording, compact-state correction and other deltas not thereby audited). No numerical test of asymptotic ranges or independent verification of external inputs or priority.
 
-Triage: HEADLINE candidate (§§4–7); NULL for STATUS (graph alone).
+* §§1–3 at `a25cbebb2`: [A](../../data/z129/xreview/REVIEW_RELAY_OPUS.md) `402ada67c` checked by hand including the weighted BV and V⁴ estimates, moment transfer and adaptive continuation; [B](../../data/z129/xreview/REVIEW_RELAY_OPUSB.md) `451326651` checked arithmetic, local factors, moment exponents, transfer and continuation, reading the BV error argument at exponent level. Both rederived CHARGE §3 at `8c30c331b`. Toy checks: A 300 table instances including 75 in the nontrivial lock regime and three chains; B 4,175 arrows, 70 lock checks, five compact states. B identified the incorrect earlier compactness disclaimer. These pins predate §§4–7.
+* §5 at `adb193adb`: [F](../../data/z129/xreview/REVIEW_RELAY_OPUSF.md) `34d142977` and [G](../../data/z129/xreview/REVIEW_RELAY_OPUSG.md) `924ae4811` checked the unit construction, singular lifts, conditional mean, disjointness, period, order and sharpness by hand. F checked the §§2–3 interface changes, G spot-checked the analytic error and exponent bookkeeping; neither reaudited the whole core or §4 beyond the interface. Toy checks: F 19 general and 186 singular hits (five order failures **outside** the size regime); G 3,246 CRT instances including 2,686 singular. Neither reviewed §§6–7.
 
-STATUS delta: proposed §1D least denominators: “At almost all primes, the least `M` coprime to p with any locally liftable triple of denominator residues missing in sorted ES solutions is `(log p)^{3/2+o(1)}`, even requiring Type II. Least missed height of admissible exact valuation columns away from p is `(log p)^{3+o(1)}` (height multiplies marked primes to `max(1,column maximum)`; §§4–7).”
+Triage: HEADLINE candidate (§§4–7, cross-review owed for §§4,6–7; §5 unit record included, no separate row); NULL for STATUS (graph alone).
+
+STATUS delta: proposed §1D least denominators: “At almost all primes, the least `M` coprime to p with any locally liftable triple of denominator residues missing in sorted ES solutions is `(log p)^{3/2+o(1)}`, even requiring Type II; same exponent for unit triples alone. Least missed height of admissible exact valuation columns away from p is `(log p)^{3+o(1)}` (height multiplies marked primes to `max(1,column maximum)`; §§4–7).”
 
 |Screen|Where|
 |---|---|
@@ -31,31 +38,41 @@ STATUS delta: proposed §1D least denominators: “At almost all primes, the lea
 |F3 composites|Counted over integers but asserted only at primes. No Type II conclusion at 4545.|
 |F4 restricted|G, the extra gcd factor a and the third parameter j can all vary, with no ★, López, `II₁` or other fixed-family assertion at 409, 2521 or 3361.|
 
+**Comparison.** For ES existence alone, throughout the note E is weaker than the known `O(H exp(−c(log H)^{3/4}))` interval bound ([internal m/n note](../../paper/es-mn-short-note.tex), [STATUS §1A](../../STATUS.md) for prior results). Here s supplies a third harmonic variable beside a and G, versus the two logarithms and exponent `(2−α)/3−η` for the different Type I gcd problem of LIULIFT §6. CHARGE §§2,4 are pointwise, GRH-relative, jointly chosen pairs; this graph is unconditional, online, and only almost everywhere.
+
 **Screen.** This uses growing periods and actual divisibility. It solves the tied test for the last arrow only off the exceptional set. Sampling p in an interval (not averaging labels at the given p) is essential. There is no near-square guarantee, no reflection or inference from a generated subgroup. No power-count of solutions.
 
 ## 1. Statement and arithmetic
 
-Fix `0<α<3`, `0<η<(3−α)/4`. Put `U=log H`, `Y=U^α`, `L=U^((1+α)/4)`, `Z=exp L`. Discard `p≤Z^100` as well, at negligible cost. At a direct `k≡3 (4)`, `0<k<p`, put `x=(p+k)/4`. We compare all positive lifts
+Take §0's α,η. Put `U=log H`, `Y=U^α`, `L=U^((1+α)/4)`, `Z=exp L`. Discard `p≤Z^100` as well, at negligible cost. In §§1–3 take `p≡1 (4)` prime. At a direct level `k≡3 (4)`, `0<k<p`, put `x=(p+k)/4`. We compare all positive lifts
 
     G|x,   k|T+4Gu²,   T=p (II) or 1 (I),   d=(u,x/G),   credit=Gd,   debt=u/d.
 
-No credit ceiling. At every nonexceptional prime in §0, **simultaneously** for every `1≤D,h≤Y` there is an arrow of the following table:
+The **direct debt graph** at p has positive integer vertices. An arrow `D→h` means that at some direct level k the least debt over both types, all lifts and **all credits** is h, and some minimizing lift there has `D|d`. Only that exhibited minimizer need carry D. At every nonexceptional prime as above, **simultaneously** for every `1≤D,h≤Y` there is such an arrow with the following Type II data:
 
     d=D a,   u=d h,   G squarefree,   m=s r=4Gd j−1,   p≡−4Gd² h² mod m,
     k=(p+4Gd² h²)/m,   x=Gd C,   C=(p j+d h²)/m,   (h,G a C)=1,         (1)
     Z^.01≤a,G≤Z^.02,   s≤Z^.002,   Z<r≤Z² prime,   (G,a)=1.
 
-Each such table arrow **obtained by §§2–3** permits any next request `h→h′`, `1≤h′≤Y`, with `r′≠r` and
+For continuation take the **enlarged table** of §3: (1) with a,G,s pairwise coprime and each coprime to `2D·rad(h)`, i.e. successful indices from §2 with `M=1`. From **each** such arrow one can take any next request `h→h′`, `1≤h′≤Y`, on the enlarged table, with different private primes `r′≠r` between consecutive arrows only and with previous credit **released** in the sense
 
-    (Gd,x′/h)=1.                                                       (2)
+    (Gd,x′/h)=1.                                                       (2R)
 
-In particular the gcd of the old spent credit with the next direct denominator is precisely `(Gd,h)`; an overlapping factor may be required back as debt. The **whole** previous debt divides `d′=h a′`, not just the portion on some preselected small primes. The first arrow can be taken from any supplied state of exact debt D; no coprimality with that external donor's credit is needed or guaranteed. One may also preassign a single forbidden integer `M≤Z^.05` in advance of the interval experiment, requiring `(M,x/D)=1` on that first arrow. Exceptions can depend on this M; the continuation claim (2) is simultaneous without preassignment. All these assertions have the §0 exception bound.
+In particular the gcd of the old spent credit with the next direct denominator is precisely `(Gd,h)`; an overlapping factor may be required back as debt. The **whole** previous debt divides `d′=h a′`, not just the portion on some preselected small primes. The first arrow can be taken from any supplied state of exact debt D; no coprimality with that external donor's credit is needed or guaranteed. One may also preassign a single forbidden integer `M≤Z^.05` in advance of the interval experiment, requiring `(M,x/D)=1` on that first arrow. Exceptions can depend on this M; the continuation claim (2R) is simultaneous without preassignment. All these assertions have the §0 exception bound.
 
 Indeed `k≡3 (4)` lies strictly between 0 and p, and `4Gd j=m+1` gives the displayed formula for x, hence C is integral by `(m,4Gd)=1`. Then `d=(u,x/G)` literally and
 
     4/p = 1/x + 1/(pGd j) + h²/(p G C j).
 
-The last numerator is reduced since `m C=p j+d h²` gives `(h,j)=1`. Thus the terminal arrow `D→1` gives ordinary ES, including a solution whose two displayed integral slots have common divisor `D a G`. With `R=Gu²≤Z^.07`, `x/k≤Z³`, `h≤Y`, `k≥p/Z³`, both inequalities (2) of CHARGE §3 hold by size. That lemma gives at h>1 the exact minimum h against **all** credits and both types, hence no ES at this x; at 1 minimality is automatic. A strictly decreasing chain never repeats k and needs no marking by a lift larger than a cheaper one at that level. In particular one may ask for `⌊Y⌋,⌊Y⌋−1,…,1` as successive exact minima. The old price `Gdh` is **not** carried cumulatively. Opposite auxiliary levels m are much smaller than k. The direct levels do not decrease by a prescribed scale factor; the minimum debt does.
+The last numerator is reduced since `m C=p j+d h²` and `(m,h)=(h,C)=1` give `(h,j)=1`. At `h=1` this is the classical Type II identity; the slots x and `pGd j` share the divisor `D a G`.
+
+**Unrestricted minimum.** In CHARGE §3 substitute `t=m`, `g=G`, `U_CHARGE=u=dh`, `D_CHARGE=d`, `W_CHARGE=h`. Its proof uses only primality, odd `0<k<p` with `(x,k)=1`, and the stated factor, size and `h>1` hypotheses, not the extra Mordell-class restriction. Here `R=Gu²≤Z^.06 Y⁴≤Z^.07`, `x/k≤(m+1)/4≤Z^2.002`, so for large H
+
+    max{1+16(x/k)²h²+4R, 64(x/k)²R²h⁴+4R²h²} ≤ Z^6.2 < p/Z^2.002 ≤ k.
+
+Thus CHARGE §3 (2) applies at `h>1`, giving exact minimum h and no ES completion at this x; minimality at 1 is automatic. We may prescribe arbitrary in-range itineraries, not just decreasing ones. Strictly decreasing minima cannot repeat k: for instance request `⌊Y⌋,⌊Y⌋−1,…,1` as successive minima. The old price `Gdh` is **not** carried cumulatively. The debt is prescribed, not a scale ratio between the levels.
+
+**Compactness correction (review B).** Contrary to the earlier scope sentence, the exhibited lifts do give compact Type II states in the format of [REMDESC §1](../z116/REMDESC.md) (that note takes `p≡1 (8)`). Indeed `kj=C+dh²`, so the [SWAP §1](../z128/SWAP.md) floor is `j₀=⌊(x/G+u²)/(ku)⌋=⌊j/h⌋`. Set `v=j₀ k−u`, `e=(x/G−uv)/k=d(j−h j₀)`. Then `0≤e<u<v` since `j≥Z/(4Gd)≫h` and `k>2u`, and `4G(uv+ke)=p+k`. This does not start from the canonical REMDESC minimizers, preserve a common label, or force a decrease of e. Symbols are local: §2's W is a radical, its N a sieve modulus; §3 uses N for a count.
 
 ## 2. A lower bound uniform in the small digits
 
@@ -118,7 +135,7 @@ Indeed `k=(p+4Gd²)/m≡−p mod 4` here (this is 3 mod 4 only for `p≡1 mod 4`
 
     J|j,   B|C,   (j/J,P)=(C/B,P)=1.                                  (6)
 
-Exactly the prescribed columns result. These are **separate** terminal tables, not a simultaneous requirement of (2) with arbitrary columns.
+Exactly the prescribed columns result. These are **separate** terminal tables, not a simultaneous requirement of (2R) with arbitrary columns.
 
 Use the first two small tests in (3) and replace its last test by (6), reading the C test on `p j+d` since m is a unit at P. As before we work conditionally on the small digits. We claim the same mean bounds (4), now with denominator `A D B J` instead of D, for a suitable absolute logarithmic loss. The upper bound holds even at nonunit digits if the tests require p a unit modulo P; impose this explicitly. That extra condition is automatic on the intended primes.
 
@@ -140,34 +157,34 @@ At each private r the successful indices are disjoint as before: divide the reco
 
 **Sharpness.** On `X<p≤2X`, write `V=log X`. Outside `o(π(X))` exceptions each prime has at most `V^{3+ε/4}` solutions by Elsholtz–Tao Thm 1.1 and Markov. Moreover every least denominator of every solution has `O(log V)` distinct prime factors by SCARCITY §2: the least x is at most `3p/4`, hence prime to p, and `2^{ω(x)}≤τ(x)`. There are `≫_ε V^{3+ε/2}/log V` primes `l∈(V^{3+ε/2},2V^{3+ε/2}]`. Thus at least one of the single columns `(1,1,0)` at such primes cannot be met, even allowing both types. Consequently `F(p)≤V^{3+ε}` almost everywhere. Combine `F₂≤F` with the interval supply for α arbitrarily close to 3, using PNT. ∎
 
-## 5. All unit triples, including a nonunit diagonal
+## 5. All unit triples, even with nonunit auxiliary level m modulo M
 
 For odd primes p and `(M,p)=1`, call `X₀,Y₀,Z₀∈(ℤ/M)^×` admissible if
 
     1/X₀+1/Y₀+1/Z₀=4/p mod M.
 
-There are no such triples at even M. Define the least missed modulus as the first M with some such triple unattained by the three denominators in **sorted order**. This may refer to all solutions or just Type II.
+There are no such triples at even M. Define the least missed modulus here as the first M with some such triple unattained by the three denominators in **sorted order**. This may refer to all solutions or just Type II. This section alone only prescribes units: no prime of M occurs in any denominator. It gives no Type I-only or pointwise assertion, and does not by itself mix §4's other valuation columns with these residues (see §6). The auxiliary level m below can nevertheless be a nonunit: `4Y₀≡p` at some prime dividing M, which forces `Z₀≡−X₀` there.
 
 **Theorem.** In any H consecutive positive integers, off the §0 exception bound for primes, every admissible triple at every `1<M≤U^{α/2}` is attained by Type II. For either version the least missed modulus is `(log p)^{3/2+o(1)}` in prime probability. The omission of M=1 in the supply is harmless by §4.
 
-**Proof.** For a fixed admissible request use (5) with `d=a`, G itself squarefree, and
+**Proof.** Fix an odd M and three unit residues, and use (5) with `d=a` and G itself squarefree. Before sampling p list indices `(n,w,a,s₀,G,r)` with `n|M`, `w mod nM` satisfying `(w,nM)=n`, and a,G,s₀,r in the §2 ranges, a,G,s₀ pairwise coprime and prime to `2M`. Set `s=n s₀`. As small tests impose that p is a unit modulo M, the request is admissible and
 
-    m₀=4Y₀/p−1 mod M,    n=gcd(m₀,M),    k₀=4X₀−p,     s=n s₀,
+    m₀=4Y₀/p−1 mod M,    n=gcd(m₀,M),    w≡m₀ mod M;    put k₀=4X₀−p.
 
-where representatives of `X₀,Y₀,Z₀` are fixed and a,G,s₀ have the §2 ranges and pairwise coprimalities and are prime to `2M`. Use all `w mod nM` with `w≡m₀ mod M`, `(w,nM)=n`. There are between `φ(n)` and n such classes: locally at `l^e∥M`, if `l^v∥n`, v<e, every lift works; if v=e then precisely a fraction `1−1/l` work. Require
+For this n there are between `φ(n)` and n such w-classes: locally at `l^e∥M`, if `l^v∥n`, v<e, every lift works; if v=e then precisely a fraction `1−1/l` work. Require
 
     p+4Gd²≡w k₀ mod nM,         p+4Gd²≡0 mod s₀,
     s₀ r≡w/n mod M,              sr≡−1 mod 4Gd.                      (7)
 
-These are small tests (as functions of p), followed by the usual private event `p+4Gd²≡0 mod r`. Impose p a unit modulo M and admissibility in the small tests. When successful, the level `m=s r` satisfies `m≡w mod nM`. Since n divides `p+4Gd²` and is coprime to `s₀r`, the level k is integral. Dividing by n and using `(m/n,M)=1` gives `k≡k₀ mod M`, even when m was not a unit. Thus `x≡X₀`; also `y=p(m+1)/4≡Y₀`. Finally `z≡Z₀` by the cleared ES equation, whose z coefficient is a unit up to multiplication by units by admissibility. The size and order checks are as in §4.
+These too are small tests (as functions of p), followed by the usual private event `p+4Gd²≡0 mod r`. Changing the representative of `X₀` leaves `w k₀ mod nM` unchanged since `n|w`. When successful, the level `m=s r` satisfies `m≡w mod nM`. Since n divides `p+4Gd²` and is coprime to `s₀r`, the level k is integral. With this m the first test of (7) is equivalent to `k≡k₀ mod M`: divide by n and use `(m/n,M)=1`. Thus `x≡X₀`; also `y=p(m+1)/4≡Y₀`. Finally `z(4xy−p(x+y))=pxy` and `4X₀Y₀−p(X₀+Y₀)=pX₀Y₀/Z₀` is a unit modulo M, so `z≡Z₀`. The size and order checks are as in §4.
 
 For fixed a,s₀,w and unit digits the G-class in (7) modulo `s₀ nM` is a unit class: locally modulo M one has `m₀ k₀=p+4X₀Y₀/Z₀`, so `G≡X₀Y₀/(Z₀ d²)`. For arbitrary small digits there is at most one eligible class. The conditional reciprocal intensity is bounded above and below, up to powers of `log L`, by
 
     n · (L/(nM)) · L · L · 1/M = L³/M².
 
-Indeed the harmonic G count of §2 now costs `1/(nM s₀)`; the last factor `1/M` comes from one unit class for r modulo `4Gd M` rather than `4Gd`. This is a joint count: the singular part n enters s but we do **not** pay twice for the same n digits. The BV error proof in §2 works with `q=4Gd M`, multiplicity enlarged by at most n (a log power), and with the four-s moment on `s₀`, ignoring the nM condition for the error. The exponents in all the elementary length bounds are unchanged up to `o(1)` since `M²≤Y≤L³`. BT gives the uniform upper estimate, the lower one is for unit digits with the requested admissibility.
+Indeed the harmonic G count of §2 now costs `1/(nM s₀)`; the last factor `1/M` comes from one unit class for r modulo `4Gd M` rather than `4Gd`. This is a joint count: the singular part n enters s but we do **not** pay twice for the same n digits. The BV error proof in §2 works with `q=4Gd M` and the four-s moment on `s₀`, ignoring the nM condition for the error. The extra multiplicity is at most n for the eligible divisor, at worst `M τ(M)=L^{O(1)}` even summing over divisors, absorbed by BV's arbitrary `L^{−A}` savings. The exponents in all the elementary length bounds are unchanged up to `o(1)` since `M²≤Y≤L³`. BT gives the uniform upper estimate, the lower one is for unit digits with the requested admissibility.
 
-At fixed private r, a success determines G and d as in §3, then s from `sr≡−1 mod 4Gd` and `s<4Gd`, then w. Thus the r events are again disjoint. The small test is periodic in p of period dividing `s₀ M²` (n is determined modulo M; alternatively list all `n|M` and test equality to the gcd). Hence §3 applies with `D` in the mean replaced by `M²≤Y`. Union over at most polynomially many requests in U proves the claim.
+At fixed private r, a success determines G and d as in §3, then s from `sr≡−1 mod 4Gd` and `s<4Gd`, then `n=(s,M)`, `s₀=s/n` and `w=m mod nM`. Thus successes at the same r are disjoint. The small test is periodic in p of period dividing `s₀ M²`. Hence §3 applies with `D` in the mean replaced by `M²≤Y`. Union over at most polynomially many requests in U proves the claim.
 
 For sharpness on a dyad use §4's solution-count bound from Elsholtz–Tao and a prime `l≍(log X)^{3/2+ε}`. At least `(l−1)(l−2)` admissible triples exist, since the first two residues determine the third unless its reciprocal would be zero. Every sorted solution contributes at most one. This proves sharpness and also shows that the least missed modulus exists at fixed p by taking l sufficiently large. ∎
 
