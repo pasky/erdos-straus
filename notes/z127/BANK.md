@@ -127,3 +127,18 @@ It remains to pay an arbitrary square modulo k using squares of the list letters
 ## 7. Comparison (Assessment, 2026-12-29)
 
 The comparison for BANK and LEAST is internal, with z116 REMDESC §§19–21, z85 CAP and z120 SYNTHETIC. A limited web search on ES, multiplicative subgroups, least nonresidues and small first denominators did not identify a matching theorem; not a priority determination. In the retrieved excerpts, [arXiv:2608.24035](https://arxiv.org/html/2608.24035) Thm 4.6 gives a necessary local nonresidue condition for a divisor pair, not this pointwise supply; [Cheng](https://rxiverse.org/pdf/2611.0032v1.pdf) distinguishes local signs from actual success in a finite search. The [Zenodo abstract](https://doi.org/10.5281/zenodo.24695010) on common divisors has an exceptional set and a different target. For a stronger-sounding [bounded-parameter claim](https://github.com/pottertech/erdos-straus-divisor-residue) see [z108 SEEDS](../z108/SEEDS.md) on the specific earlier revision, not an audit of subsequent versions. No external result in this comparison is used as an input.
+
+## 8. Many actual compact starts (separate corollary, no (G))
+
+**PROVED rel. LEAST §§1–3, effective Linnik and PNT;** we use the elementary floor in [REMDESC §§1,19.2](../z116/REMDESC.md). Not the full-generation window of the preceding theorem. Fix `0<ε<.01`. At every sufficiently large prime `p≡1 (8)` there is **one** `k≡3 (4)`, prime or a product of two distinct primes, `k≤p^(θ+ε)`, giving at least `exp(c_ε log p/log log p)` different squarefree `G≤p^ε` in compact Type II states
+
+    t=k,    0≤e<u<k/2<v,    k|u+v,    4G(uv+ke)=p+k.
+
+The prime factors of `x=(p+k)/4` also generate an odd-index subgroup there. This is a p-form improvement for compact launch cost versus z116 §19, not an ℓ-form improvement. Neither the number of such starts nor a strict drop from costs above k forces a mark `e=0`. The screens of LEAST §4 apply unchanged.
+
+Indeed with Linnik exponent `H≥1` take `δ=ε/(10H)` and let F be the product of the odd primes up to `(δ/2)log p` excluding ℓ, the least quadratic nonresidue. Then `F≤p^δ`, `ω(F)≫_ε log p/log log p`. We make all letters of F divide x.
+
+* For `ℓ≤p^δ` take a prime `k≡−p mod 4ℓF` by Linnik, so `k≪p^(2Hδ)` and `(ℓ/k)=−1`. For each divisor of F use either it or ℓ times it as G to make `−p/G` square mod k; exactly one works.
+* Otherwise choose q by LEAST §2 with `κ=δ`, including a bounded odd prime b nonsquare mod q (hence `b|F` eventually). Take h prime `≡−q mod 4`, `≡−p/q mod F`, so `h≪p^(Hδ)` by Linnik. To ensure `h<ℓ`, if necessary **shrink F** to the same product with cutoff `(δ/(2H))log p` in this branch; then `F≤p^(3δ/(4H))` eventually, b remains, and `h<ℓ≤q`. Put `k=qh`. As in LEAST §3, the signs of x are `−,+` and those of b are `−,−`; every prime dividing F has equal signs in both positions by reciprocity. So does `−p`, since `k≡3 mod 4` and `(p/k)=−1`. Exactly half the divisors G of F make `−p/G` a square modulo k by toggling b.
+
+In each case the indicated signs span the squareclasses, `k≤p^(θ+ε)` eventually, and the distinct G divide x and satisfy `G≤p^ε`. For each G choose a root `4Gu²≡−p mod k` in `0<u<k/2`. Put `j=⌊(x/G+u²)/(ku)⌋`, `v=jk−u`, `e=(x/G−uv)/k`. The root ensures integrality, the floor gives `0≤e<u`, and `Gk²=o(p)` gives `j≥1`, hence `v>k/2`. For this root, the last exact payment test is `u | x/G`: indeed `x/G≡ke mod u` and `(k,u)=1`. We have many genuine divisors G, not a way to make that final test succeed.
