@@ -8,7 +8,7 @@ Label: PROVED (§§1–2, elementary and quadratic reciprocity). Theorem: intern
 
 Scope: A sufficient step and an obstruction to a selection rule for ordinary ES. The minimum is over [WILD](../z124/WILD.md) edges, **not** all ES trials, charges, negative seeds or windings. The construction varies p only to disprove a method. No proof or disproof of ordinary ES, no eventual ES claim or priority claim.
 
-Review: Opus A `b83f83e56:data/z126/xreview/REVIEW_MIX_OPUS.md` on `3e886e40e`, ACCEPT-WITH-FIXES with a HOLD on assertions 3 and 5. The old (18) was false, as at `p=409,j=7` (§8). Repaired below using the **other** necessary divisibility and a separate count for growing n. Recheck owed; A did not audit the full §§7–10 sieve and counting arguments.
+Review: Opus A `b83f83e56:data/z126/xreview/REVIEW_MIX_OPUS.md` and Opus B `65b33c8c4:data/z126/xreview/REVIEW_MIX_OPUSB.md` on `3e886e40e`, ACCEPT-WITH-FIXES with a HOLD on assertions 3 and 5. The old (18) was false, as at `p=409,j=7` (§8); repair `1f11db4f0` uses the **other** necessary divisibility and a separate count for growing n (A F1 / B G1). B also found a nonuniform bound in §9.4 (G2); the replacement below is B's divisor argument. Rechecks owed on these repairs. B checked §§7–10, §7 at plausibility level without the full sieve error terms; A did not audit that bookkeeping.
 
 Triage: BARRIER-SCOPED / METHOD-CX
 
@@ -204,7 +204,14 @@ For `P<p≤2P` take `z=P^η`, η sufficiently small in terms of n. The lower-bou
 
     ≫ₙ η (P/M) V,       V=∏_{l<z, l prime, l∤M}(1−(n+1)/l).         (14)
 
-Use the fixed-dimensional fundamental lemma with level `P^(1/3)`, Bombieri–Vinogradov for fixed M (the weight `O_n(1)^ω(d)` is absorbed by Cauchy, the trivial `O(P/d)` discrepancy bound and divisor moments), and Mertens. Indeed the prime sieve product is `∏(1−n/(l−1))` and the unsieved count has scale `P/(φ(M) log P)`, giving (14) since `∏_{l|M}(1−1/l)=φ(M)/M`, `log z=η log P`, and all primes of M are below z eventually. Include all primes `≤2n+10` in M. Constants in (14) are independent of later fixed parameters, with onset allowed to depend on them.
+Use the fixed-dimensional fundamental lemma at level `P^(1/3)`, Bombieri–Vinogradov for fixed M, and Mertens. Include all primes `≤2n+10` in M. On primes in the progression the dimension bound n holds uniformly: away from M at most n reduced unit classes are removed mod l, and the product of `(1−n/(l−1))⁻¹` over primes from y to x away from M is `≤(log x/log y)^n(1+O_n(1/log y))` by Mertens (omitting factors only decreases it). The prime sieve product is `∏(1−n/(l−1))` and the unsieved count has scale `P/(φ(M) log P)`, giving (14) since `∏_{l|M}(1−1/l)=φ(M)/M`, `log z=η log P`, and all primes of M are below z eventually. Take η small enough that the lower main factor is at least 1/2. Constants in (14) are independent of the later fixed arithmetic data, with onset allowed to depend on them.
+
+For bookkeeping, write `E(q)` for the maximum absolute discrepancy over reduced classes in the dyad against `(li(2P)−li(P))/φ(q)`. A squarefree sieve divisor d coprime to M prescribes at most `n^ω(d)` classes mod `Md`. For fixed dimension take weights bounded by `C_n^ω(d)` including that multiplicity. For any fixed A the total error at this level is bounded by
+
+    (∑ E(Md))^(1/2) (∑ C_n^(2ω(d)) E(Md))^(1/2)
+      ≪_{A,n} (P/log^A P)^(1/2) (P log^O_n(1) P)^(1/2).
+
+The first sum uses `M P^(1/3)≤P^(1/2)/log^{B(A)}P` eventually. In the second, the trivial dyadic bound gives `E(Md)≪P/d` in this range (use `q/φ(q)≪log q`), then the Euler product for the harmonic sum. Taking A sufficiently large in terms of n gives `o(η P V/M)` for each fixed M,η. This calculation also applies to the nonconstant number of excluded classes per prime in the band upper sieve below.
 
 **Many private primes.** We can require at least L distinct primes in each tail at negligible fixed fractional cost. Choose θ sufficiently small in terms of n, then a small fixed `b∈(0,1)` and use the L disjoint prime bands `[P^(θ b^i),P^(θ b^(i−1)))`, `1≤i≤L`. Take η below `θ b^L`. To miss a band at one tail, in addition to the conditions at primes below z we can sieve out one more residue per prime in the band, all off M for P large. The **prime** upper-bound sieve at the same level `P^(1/3)` gives `≪ₙ b η (P/M) V` by Mertens: multiply the prime sieve product by `∏_{band}(1−1/(l−1))≍b`. The dimension is at most n, the same Bombieri–Vinogradov bound applies, and the level-to-largest-prime ratio in logarithms is at least `1/(3θ)`. Choose b small enough that the sum of these losses is below one tenth of (14). The choices are uniform for the bounded list lengths.
 
@@ -230,7 +237,7 @@ Let `p∤l`, `l≡3 mod 4` and
 
     A l=B p+N                                                        (17)
 
-with A,B,N fixed positive integers. Here are two tests needed below; they follow the elimination of [ESCAPE §5](../z121/ESCAPE.md) and [MINIMUM §4](../z122/MINIMUM.md), with the exceptional integral root retained.
+with A,B,N **fixed** positive integers, so `l≍p`. Here are two tests needed below; they follow the elimination of [ESCAPE §5](../z121/ESCAPE.md) and [MINIMUM §4](../z122/MINIMUM.md), with the exceptional integral root retained. The identities also hold with variable coefficients, but the exceptional count below is not asserted uniform in them.
 * At `S_l` the p slot is necessary by size. Take `D D′=S_l²`, `4D≡−p mod l` by the ratio test. Then
 
       4B D=N+v l,     4N D′=B+v′ l.
@@ -334,7 +341,7 @@ If `c′≥z`, enumerate `d,a,R,e` at cost `≪P^(1+o(1))/z`. Then b and l have 
 
 * If also `b<z`, b is bounded. Eliminate a using (20): `l|R−4u b² c′ T`, with equality impossible by (21). For `t=min(R,T)` and the nonzero signed quotient f of that difference by l we have `d t |f|≪P/M₁`, since `Z≍P`. These three parameters give divisor-many l: use the last test in (24) for `t=T`, or `l|d R²+4u² b² c′` for `t=R` by squaring (20) modulo l in the penultimate test. This again determines p up to divisor-many choices.
 * If `b≥z` and `e≥P^γ`, fix `d,a,R` with `d a R≪P^(1−γ)`. The penultimate test gives divisor-many l, hence b. Count e in its class mod b by `O(P/(d a R z)+1)`. This saves a power after summation.
-* If `d≥P^γ`, take d on a dyad of size D and fix `a,R,e` with `a R e≪P/D`. Then b has divisor-many choices, fixing l. The penultimate test leaves only `O(D/M₁+1)` choices for d since its coefficient is a unit. The total `≪P^o(1)(P/M₁+P/D)` saves a power.
+* If `d≥P^γ`, take d on a dyad of size D and fix `a,R,e` with `a R e≪P/D`. Then b has divisor-many choices; `m=a b c′` is now known, fixing l by (20). The penultimate test leaves only `O(D/M₁+1)` choices for d since its coefficient is a unit. The total `≪P^o(1)(P/M₁+P/D)` saves a power.
 * Otherwise `d,e<P^γ`. Since `R≤e l/a`, `T≤e l/b`, we have `P≪Z≪d e² m` with `c′` bounded, so `n≪P^(3γ)<z`. Hence n is bounded. Apply the fixed-coefficient (19) at `A=j n, B=u, N=n+ju`. The quadratic factors as `(v−j)(uv−n)`. An integer root `n/u` contradicts (21). At `v=j`, the definition of v would give `(jl−1)/4=u m|Y_l²`, hence `u|m Z²`, also impossible. The exceptional set in §8 is acceptable for the bounded list of n.
 
 **Row two.** Here `X_l=m h`. In II write `m=a b c′`, take `R T|h` with `l|a R+b T`. In I write `D|X_l², 4D≡−1 mod l` as `D=a² c′ R`, `m=a b c′`, `R|h²` (allocate each occurrence in m with exponent 2,0,1 respectively). In each case fix `h≪P/M₁` and its indicated divisors, and dyadically sort the three parts of m. One part is `≫M₁^(1/3)`. Leave it free, fixing the other two. In the following table l divides the given expression, which is **independent of the free part**, by (20):
@@ -354,7 +361,7 @@ In II write `X_l=dab`, `a≤b`, `a+b=e l`. Then `p=(4dae−1)l−4da²` and `dae
 
 If the right side is zero, `p+j=(4da²−j)(jl−1)` forces `u|n`, impossible. Thus fixing `d,a,e` determines m up to a divisor count, saving a power as before.
 
-In I use `X_l=dab`, `l|4da²+1`. If `b≥P^γ`, fix d,a with `da≪P^(1−γ)`; there are divisor-many choices for l, giving m. Since `m|4jdab+j²−1`, b lies in `O_j(1)` residue classes modulo m (`gcd(4jda,m)|j²−1`). Summing `O(P/(da M₁)+1)` gives a power saving. Otherwise dyadically sort d and a, and call the larger scale W, so `W≫P^(.5−γ/2)`. For `m<P^(.5−δ)`, fix m,b and the smaller variable. The larger one is in `P^o(1)` classes modulo `m l`: combine the last congruence (again at most `j²−1` classes modulo m) and `l|4da²+1` by CRT, using at most `2^ω(l)` unit square roots. The dyadic cost is
+In I use `X_l=dab`, `l|4da²+1`. In the large-b subcase of I, `b≥P^γ`, fix d,a with `da≪P^(1−γ)`; there are divisor-many choices for l, giving m. Since `m|4jdab+j²−1`, b lies in `O_j(1)` residue classes modulo m (`gcd(4jda,m)|j²−1`). Summing `O(P/(da M₁)+1)` gives a power saving. In the remaining subcase of I, `b<P^γ` forces `da=X_l/b≫P^(1−γ)`. Dyadically sort d and a, and call the larger scale W, so `W≫P^(.5−γ/2)`. For `m<P^(.5−δ)`, fix m,b and the smaller variable. The larger one is in `P^o(1)` classes modulo `m l`: combine the last congruence (again at most `j²−1` classes modulo m) and `l|4da²+1` by CRT, using at most `2^ω(l)` unit square roots. The dyadic cost is
 
     ≪ P^o(1) M₁ (P/W) (W/M₁²+1),
 
@@ -376,7 +383,17 @@ For `m>P^(.5+δ/2)`, `n≪P^(.5−δ/2)`. The exceptional root `u v²−h v+n=0`
 
 Thus `v>j`, `v−j|u j(j²−1)` and n is bounded. In particular `n|m₀ S_j` as in §9.1 and `n>u j²` by this formula. At k this contradicts `m₀=r`. At c it forces `n=s t`, `t|S_c`, and `u<s S_c/c²≪_r k`. But `u≡−n mod c`, so `4r u≡t mod c` gives equality by size (`c≫k` with `c/k→∞`), impossible since `r∤S_c`.
 
-Off the root, for `d>P^(.5+δ/4)` use `v≪a/e+1≪P^(.5−δ/4)` by `a≤e l`, `dae≪P`. Fix n,v and apply the divisor bound in (19), giving a power saving. For the remaining d, enumerate `n,d,e` in `≪P^(1−δ/4+γ)` choices. Use the norm equation in §8 with `D=u d`, `W=D e²−n`, `N=h`. At `W=0` one has `u|n`, impossible by (21). For positive W the norm `h²+4uW` is positive. For negative W the equation `D(a−b)²=W l²+h l−u` has no solution for large P since `h≪P^(.5−δ/2)` and `l≫P^(.5+δ/2)`. For a square `4DW` the difference of squares gives `P^o(1)` possibilities. Otherwise factor the positive norm in the maximal order of the real quadratic field of `√(4DW)`: there are at most divisor-many ideals of this norm, and generators of any one differ by units. Both embeddings have polynomial upper and reciprocal bounds; a real quadratic unit of absolute value greater than one has absolute value at least the golden ratio by integral trace. Hence there are `O(log P)` possibilities per ideal, uniformly also as the field varies. This proves the final power saving. Summing over dyads, fixed labels and the bounded u gives the required power saving. Every factor in (7) contains a private prime as in §7. Finally at `k,c`, D of (10) is exactly 3,2 respectively by §4, so the only negative divisors not involving private primes are among `s,3s,2s`. Their required lifts were included explicitly when requiring assertion 4. This proves assertions 3 and 5.
+**Large d off the root (Opus B §3, G2 repair).** Suppose `d>P^(.5+δ/4)`. One cannot use `v≪a/e+1` here: `v b=a p+e` exactly, and `p/l` can grow with n. Instead set
+
+    R(v)=u v²−h v+n,      w=u v e−n a.
+
+By (19), `4d a w=R(v)≠0`. Reducing `u e² R(v)` modulo w, i.e. substituting `u e v≡n a`, gives
+
+    w | Q,         Q=n(n a²−h e a+u e²).
+
+In fact `Q≠0`: otherwise `e/a` is a root, so `R(v)=(v−e/a)(u v−n a/e)=(v−e/a)w/e`. Cancelling the nonzero w yields `p+v=4d a e=v−e/a`, impossible. Now `4d a e≤2p+2/l` by `a≤b` and `a+b=e l`. Thus `a e≪P^(.5−δ/4)`, and `n≪P^(.5−δ/2)` in this range. Enumerate `n,a,e`, at cost `≪P^(1−3δ/4+o(1))` by harmonic summation over e. These fix h via `j h=n+u`, and Q is polynomially bounded. There are `P^o(1)` signed divisors w of Q. Each gives at most one `v=(w+n a)/(u e)`, then `d=R(v)/(4a w)` and `p=4d a e−v`. This saves a power without uniformity in (17).
+
+**Remaining d off the root.** For `d≤P^(.5+δ/4)` enumerate `n,d,e` in `≪P^(1−δ/4+γ)` choices. Use the norm equation in §8 with `D=u d`, `W=D e²−n`, `N=h`. At `W=0` one has `u|n`, impossible by (21). For positive W the norm `h²+4uW` is positive. For negative W the equation `D(a−b)²=W l²+h l−u` has no solution for large P since `h≪P^(.5−δ/2)` and `l≫P^(.5+δ/2)`. For a square `4DW` the difference of squares gives `P^o(1)` possibilities. Otherwise factor the positive norm in the maximal order of the real quadratic field of `√(4DW)`: there are at most divisor-many ideals of this norm, and generators of any one differ by units. Both embeddings have polynomial upper and reciprocal bounds; a real quadratic unit of absolute value greater than one has absolute value at least the golden ratio by integral trace. Hence there are `O(log P)` possibilities per ideal, uniformly also as the field varies. This proves the final power saving. Summing over dyads, fixed labels and the bounded u gives the required power saving. Every factor in (7) contains a private prime as in §7. Finally at `k,c`, D of (10) is exactly 3,2 respectively by §4, so the only negative divisors not involving private primes are among `s,3s,2s`. Their required lifts were included explicitly when requiring assertion 4. This proves assertions 3 and 5.
 
 ## 10. A second switch must spend a power
 
