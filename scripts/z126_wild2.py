@@ -75,7 +75,7 @@ def main():
     print('all, paid, price 3, I=3 at price 3:', len(prices), len(paid), len(starts), len(thin))
     for f in sorted(starts):
         print(f, signatures[f], sorted(marks[f]))
-    assert starts > thin and thin and paid
+    assert (len(prices), len(paid), len(starts), len(thin)) == (47, 26, 5, 3)
 
     def contact(f, h):
         return signatures[f] == signatures[h] or any(
