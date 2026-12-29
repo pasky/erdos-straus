@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At the two marks of [CORNERS §4](../z125/CORNERS.md), **all** unreduced inventories miss even after unlimited re-entry in the larger integral-slot graph of §1, retaining any slot, slot ratio, displayed denominator or trace. Yet a genuine third walk appears. Eight steps out on it one gets a prime factor absent from **both entire original walks**; it buys both types at another denominator. At a lone mark at 2521, even pooling the original factors with unrestricted exponents cannot supply a primitive ratio of either type; a re-entry and two steps suffice. §5 supplies simultaneous prime-power factors on arbitrary walks.
+Result: At the two marks of [CORNERS §4](../z125/CORNERS.md), all unreduced inventories miss even after unlimited **retention** moves in §3's larger graph. Factor extraction already escapes with the old factor 11. Illustrations: a third walk has a new prime 3 one step out paying Type I, and 19 eight steps out, the least new prime paying both types by §4's tests. At the lone mark at 2521, pooling only the prime factors of all X-terms with unrestricted exponents cannot supply a primitive ratio of either type. Adding h=7 (already in S,T and N) pays both; re-entry also works. §5 independently allocates all powers of primes `q≥5, q≠p` dividing `N−1` (none at `N=2`); for odd `q∤pN(N−1)` an adjacent zero pair is needed and unlimited lifting requires its valuation to reach t there.
 
-Label: PROVED (elementary §§1–2,5 and the transfer rules; the inverse packet facts use [OFFAXIS](../z124/OFFAXIS.md) §1). EVIDENCE pending independent replay: exact finite method counterexamples and positive controls §§3–6, one author Python implementation.
+Label: PROVED (elementary §§1–2,5 and the transfer rules; the inverse packet facts use [OFFAXIS](../z124/OFFAXIS.md) §1). CERTIFIED: finite method counterexamples and controls §§3–6, author Python plus independent implementations as below.
 
 Scope: Prescribed primes, not an all-prime supply of paying factors. The slot graph contains all inverse packets but not all rational ES packets. The successful extraction drops the old denominator, not just its partners. No proof of ES or of eventual ES.
 
-Review: none
+Review: Opus 5.5 [A](../../data/z126/xreview/REVIEW_UNROLL_OPUS.md) `3013c020c` and [B](../../data/z126/xreview/REVIEW_UNROLL_OPUSB.md) `f44dc20c0` on `dd5873b88`, both ACCEPT-WITH-FIXES; A F1–6, B R1–5 addressed. Both checked the proofs and replayed the author engine, with A covering the inventory equivalence and norm argument, B concentrating on §§5–6. Independent Python (A) and C/Python (B) reimplementations checked the 753001 walks, cut and nonpayment, the 2521 obstruction and 20521 lifting controls. B also enumerated all triples at 753001, checked the direct trace test and sampled the lifting dichotomy on 308 walks at 20521; see their §1 for coverage. No independent review of these edits, upstream proofs or priority.
 
 Triage: METHOD-CX / BARRIER-SCOPED
 
@@ -47,7 +47,7 @@ Permutations of S,T are free. At a vertex there are two useful interpretations o
 
 For I use `4NX(S−X)=S(S+pN)` from (1). For II use (1) directly. These are positive rational triples. We will not assume integrality of a residual denominator.
 
-**Inverse embedding.** For OFFAXIS (1) with `4Kxy=ph+r²`, `x+y=nhr`, take
+**Inverse embedding.** A mark here is an OFFAXIS choice giving an exchange orbit, represented by its reduced packet. Its two inventories use the positive divisors of `Kx²` and `Kn²r²` in OFFAXIS (7); a payment means an integral positive ES triple. For OFFAXIS (1) with `4Kxy=ph+r²`, `x+y=nhr`, take
 
     X=Knrx,   a=r²,   b=4Kx²,   J=Kn²,   N=K(nh)².
 
@@ -82,7 +82,7 @@ Allow arbitrary chains on (1), at the same prime. At each step keep **any one** 
 * any ratio of two different slots, even in a different role;
 * any one denominator of any of (4), even a rational one and even between interpretations.
 
-No bound on the intermediary terms, number of steps or orientations. In particular any inverse mark switch and any re-split at a fixed X is covered. This does **not** allow all rational conic moves or ratios of arbitrary denominators. At any vertex one may try (5), or try to pay a Type II solution with direct MINWIND trace N.
+No bound on the intermediary terms, number of steps or orientations. Comparisons are **within** a bullet: e.g. no slot-to-N or ratio-to-slot comparison. In particular any inverse mark switch and any re-split at a fixed X is covered. This does **not** allow all rational conic moves or ratios of arbitrary denominators. At any vertex one may try (5), or try to pay a Type II solution with direct MINWIND trace N.
 
 **Finite certificate (author Python engine; proof of coverage below).** At `p=753001`, the first two rows, precisely the CORNERS marks, constitute with the third row one whole component. The fourth, the universal auxiliary launch, is another whole component by itself. Neither component pays by any of the stated tests.
 
@@ -93,7 +93,7 @@ No bound on the intermediary terms, number of steps or orientations. In particul
 |188870|57370104|2786531506|2040200,17,823|
 |648351|1036453|2|842402,998001,1|
 
-The first two share N; the second and third share X. The third is a **genuine** additional trace; `J=4114`, not of the inverse shape at this split (`17` is not square). The q=19 escape below needs this change or some other input. The table does not say that p is difficult for ES.
+The first two share N; the second and third share X. The third is a **genuine** additional trace; `J=4114`. It is never of inverse shape: a,b have squarefree parts 2,17 respectively, invariant up to exchange since `a′=(ph+b)²/a`, whereas an inverse split has a square entry.
 
 **Coverage.** `scripts/z126_unroll.py` lists every `p/4<X<p` and coprime unordered `a,b` with `ab|(2X)²` by assigning every used prime power to exactly one side. It requires `F|a+b` and `max(a,b)≤2hX`, the two-neighbor minimum condition. By §§1–2 this exhausts walks: 1330 distinct `(X_0,X_1,N)` here, all `p∤N`. There is no crossing by N. For any modulus m, (3) is invertible on ordered residue pairs and cycles after at most `m²` steps. Store separately all X residues and all adjacent sums S (including T by shifting). For each inside/outside pair and **each ordered slot comparison separately**, some m gives disjoint sets. Compare also `S/N=S′/N′` after clearing the reduced coefficients. Moduli `2≤m≤421` suffice for the three-walk cut; through 475 for the single walk.
 
@@ -101,16 +101,17 @@ For ratios, mod p the three slots scale together along each whole walk. Indeed `
 
 Finally the lists of X through `2p²` for the first three walks have sizes `3,3,2` (fourth walk: 18). Both interpretations of (4) miss integrality there. By (5) and closure under any X re-entry this excludes **every** inventory at **every** term. To test the other trace convention use `N=Y+Z` for a putative Type II `(X,pY,pZ)`. Then `F YZ=XN`, so `F|N` and `N²−(p+F)N/F` must be a nonnegative square. No `F≡3 (4)` through `2p` works; here X is necessarily least. This last test does not assert an absence of unbased paths.
 
-## 4. A factor outside the entire old inventory buys a smaller direct trace
+## 4. Illustrations after dropping the denominator
 
-Here is a rule that **leaves** the cut. Compare the prime supports of the terms on both old walks with that on the third. For each q the complete test is just the occurrence of zero in the X residues from §3, not a random-factor model. Take the least new prime `q>7`. It is **19**. On the third walk it appears at `i=−8`, nowhere at `|i|≤7`. Thus 19 is missing from every `Kx²` and `Kn²r²` of both original orbits, not just from their four known reduced tests. On the new walk `38|X_{−8}`, and `2|X_0`.
+Already `K=11` divides every term of both original walks. In (8) below use `(A,B)=(1,11), e=3`, since `3p+1=4·11·51341`. This gives `(205364,2259004,564751p)` immediately. There is no need to change walks to solve this input.
 
-Take `e` the least positive residue of `−p mod 4q`, hence `q|M=(p+e)/4`. This always produces a candidate denominator from the prime, not necessarily a payment. Here `e=7` and `M=188252=76·2477`. Check the **actual** factors after transfer:
+For an illustration with **new** primes, test for zero among the X residues as in §3 on each of the three walks. A candidate q on the third walk but neither old one is absent from every `Kx², Kn²r²` on both old orbits. Take `e=[−p]_{4q}` (least positive residue), `M=(p+e)/4`; this gives `q|M`. Try II with `4q|M, e|1+4q` and I with `e|1+pq`, the latter giving `(M,pMt,Mt/q)` for `t=(1+pq)/e`. The new primes through 19 are exactly:
 
-* `76=4q` divides both `X_0 X_{−8}` and M; `e|1+76`. Thus `(M,11pM,11pM/76)` works. Its direct trace `11·2477·77=2098019` is below `15603291`.
-* `e|1+p q`. Put `t=(1+p q)/e`; then `(M,pMt,Mt/q)` works.
+* 3 at indices 1,2: `e=11, M=188253, t=205364`; I only.
+* 7 at indices 3,4: `e=3`, neither test.
+* 19 at `i=−8` (nowhere at `|i|≤7`): `e=7, M=188252=76·2477`. Both tests pass, II giving `(M,11pM,11pM/76)`.
 
-These are the two payments of CORNERS §4. The point here is how to obtain the missing factor beyond an **all-index** cut, not new coverage of p or a new identity for its parametrized family. In particular the other escape through `3p+1` mentioned by the director uses just the old factor 11, and is not excluded by the cut. The displayed approach does not say that the least fresh prime always works.
+These last two payments are CORNERS §4's. The walk supplies the **name** 19 only; even `76|X_0 X_{−8}` is not needed to pay. These are ordinary congruences, not new coverage or a mechanism forcing q.
 
 ## 5. Factors whose powers can actually be scheduled
 
@@ -145,9 +146,9 @@ In particular there is no assumption excluding exceptional prime powers of the m
 
 by the binomial theorem. Hence the order at level k is as stated (any returning exponent is a multiple of d, and a further q-unit multiplier does not increase the displayed valuation). Up to level t the class i either persists or dies with no alternative. Here the two valuations agree by the adjacent sum identity. At higher levels B has trace zero mod q by the determinant and commutes with A, hence `B=α(A−(2N−1)I) mod q` for some nonzero α: the centralizer over the field consists of linear polynomials by cyclicity. So the first coordinate of `Bv` is `2α(N−1)c`, a unit. This gives one lift by the same first-coordinate argument as before, and the second coordinate comes along automatically. The compatibility statement is CRT. ∎
 
-Thus the prime 19 on the third walk of §4 can in fact be taken to any power: `d=20,t=1`, first-level adjacent class `−9 mod 20`. Likewise 29 on the alternative walk of §6 has `d=28,t=1`, adjacent class `−3 mod 28` (direct modular powers, including `A^d≠I mod q²`). Neither fact requires the authority to reuse a prime more times than it occurs.
+Thus the prime 19 on the third walk of §4 can in fact be taken to any power: `d=20,t=1`, first-level adjacent class `−9 mod 20`. Likewise 29 on the alternative walk of §6 has `d=28,t=1`, adjacent class `−3 mod 28` (direct modular powers, including `A^d≠I mod q²`). The payment examples need just the first power of the named prime.
 
-**A genuine two-factor example.** At the hard prime `20521`, start with the inverse packet `K=22,n=1,h=839,r=9,x=26`. Its `(X_0,X_1,N)` is `(5148,1489950,15486262)`. Here `N−1=3·7·29·59·431`. Take the two smallest primes above 7 in this factorization. Neither 29 nor 59 occurs in `X_{−1},X_0,X_1`. They occur **together** in both `X_{187},X_{188}` by (7), with `187≡13 (29), 187≡10 (59)`. And `129≡13 (29), 129≡11 (59)` gives the split `29|x_{129}, 59|r_{129}`, one on each inventory. Now `e=[−p]_{4·29·59}=11`, `p+11=4·3·29·59`, `29+59=8·11`. This gives the Type II denominators `3·29·59, p·3·29·8, p·3·59·8`, direct trace `2112`. The candidate factors in this example are already named by `N−1`: the lemma proves simultaneous realization, not a larger stock of distinct primes than factoring `N−1` itself. The 19 of §4 is not supplied this way on the new trace.
+**A genuine two-factor example.** At the hard prime `20521≡361 (840)`, start with the inverse packet `K=22,n=1,h=839,r=9,x=26`. Its `(X_0,X_1,N)` is `(5148,1489950,15486262)`. Here `N−1=3·7·29·59·431`. Take the two smallest primes above 7 in this factorization. Neither 29 nor 59 occurs in `X_{−1},X_0,X_1`. They occur **together** in both `X_{187},X_{188}` by (7), with `187≡13 (29), 187≡10 (59)`. And `129≡13 (29), 129≡11 (59)` gives the split `29|x_{129}, 59|r_{129}`, one on each inventory. Now `e=[−p]_{4·29·59}=11`, `p+11=4·3·29·59`, `29+59=8·11`. This gives the Type II denominators `3·29·59, p·3·29·8, p·3·59·8`, direct trace `2112`. This is a payment at `3·29·59`, **not** at `X_{129}` (excluded by (6)). The candidate factors in this example are already named by `N−1`: the lemma proves simultaneous realization, not a larger stock of distinct primes than factoring `N−1` itself. The 19 of §4 is not supplied this way on the new trace.
 
 ## 6. A lone mark and what even **unlimited pooling** can miss
 
@@ -163,6 +164,8 @@ For given A,B only the least positive residue of `−1/p` or `−p` modulo `4AB`
     7, 29, 43, 53, 163
 
 are absent (complete periods as in §3). Every one of the nine unordered ES triples has at least one of the five in its primitive product AB. The script enumerates all `p/4<X≤3p/4` as least denominator and all divisors of `(pX)²` by the factorization in §1, checking the identity and the two-denominator ratio. This is about the factors in the **inventories**, not an alphabet also containing h, N or the moduli F, and not the different weighted test of §4.
+
+Adding just **h=7** to the X-alphabet suffices for both types. The primes 2,3,23,47 occur at indices 0,1,17,18 respectively. Thus (8) works for II with `A,B=4,161`, giving `(644,30252,1217643)`, and for I with `A,B=3,329`, giving `(636,69748,131876031)`. In particular taking all three slots instead of X alone dissolves the obstruction, since 7 divides both incident sums.
 
 **Positive re-entry.** At the very same `X=646`, `F=63`, one can instead take `(a,b)=(17,361)` in (2), using only factors at hand. This gives `(X_0,X_1,N)=(646,27098,9792)`. Unroll twice the other way:
 
