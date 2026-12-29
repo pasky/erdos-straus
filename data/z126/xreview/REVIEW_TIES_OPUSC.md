@@ -110,7 +110,7 @@ with uv, `ulimit -v 2e6` and runs under 90 s each.
    * The trivial τ meeting O–O is opposite-sheet, so it needs no exclusion.
 7. **Star-fixed with a<0, and an "asymmetric" minimum.** The argument is right if "asymmetric" means `*P≠P`. In the
    abelian Klein group an orbit contains a *-fixed element iff P is *-fixed. If it means "fixed by no symmetry", the
-   statement is weaker than needed (F4).
+   statement is weaker than needed (F3).
 8. **§11.** It is scoped correctly as a reduction plus an isolated numerical hit. The arithmetic was replayed.
 
 The **same-sheet** usage is sound throughout. Same sheet ⇔ the angle difference of the two arrivals is ≡0 mod 4π ⇔ the
