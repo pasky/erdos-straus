@@ -8,6 +8,8 @@ Label: PROVED relative to Dirichlet GRH (Lean-checked, unrefereed as in [z84 LIT
 
 Scope: Prescribed sufficiently large prime `p≡1 mod 8`. **The lift is selected jointly with the recipient.** Both costs exceed the original level k; no decrease below [RETUNE](RETUNE.md)'s all-lift minimum and no way to force the last unit. This is not a capped ES result or a proof of ordinary ES.
 
+Addendum §4 (PROVED with the same inputs): two successive full transfers if one releases the first credit on the second change. The middle level exceeds p; the separate activated determinant realization uses a rebound, not two consecutive REM drops. Same screens and no improvement below the old minimum.
+
 Review: none
 
 Triage: NULL (positive construction only)
@@ -93,3 +95,25 @@ For larger l, each particular m has unconditional mass at most `J! (O(log L/Y))^
 Retain just the first `a=⌊J/8⌋` factors, with product P of their primes. Given those distinct draws the remaining product is pointwise relatively uniform modulo PM on units, since `P≤p^(.0125+o(1))`, `M≤p^(.01+o(1))` and `(O(L^−9))^(J−a)=p^(−.039375+o(1))`. As always this estimate counts units only; the excluded repetitions are handled by putting zero on nondistinct tuples before upper-bounding the mean by the full unit sum. Thus with the M-digit imposed the inverses in the retained cosines are averaged over independent uniform units up to relative `1+o(1)`. For all but `o(J)` retained primes (those dividing j) the mean absolute cosine is at most `1/√2` by the second moment. Consequently the conditional mean of the coefficient restricted to distinct tuples is `≤exp(−.04 J)` for large p. Markov at `exp(−.02 J)`, a union over j and Erdős–Turán give discrepancy `O(exp(−.005 J))` on all but `o(1/log L)` conditional probability. The simultaneous gcd and distinctness conditions therefore leave a choice. The interval for `b=1+N [(z−1)/N]_m` in (2) has normalized length `exp(−.001 J)/N`, larger than the discrepancy. This gives (2) and the theorem.
 
 **Limit.** An arbitrary lift can be made large without this construction. What is forced here is that the entire actual old numerator root occurs as credit, the landing has a smaller *reduced* numerator, and the same two choices work in an active signed REM step. The incoming lift also costs the entire product digit in §3. Choosing it this way cannot lower the previous level's minimum: in `h≡h₀ mod k` one can already take `h≤k exp(O((log L)²))` coprime to X by odd Bonferroni truncation at `100 log L` (one forbidden class per prime of X, density sum `≤log L+O(1)`, product `≫L^−2`, and `exp(O((log L)²))` rounding cost, as in RETUNE §3). Thus even the minimum with credit exactly `Gd` is much smaller than b. The short-root estimate here does not approach b=1.
+
+## 4. Two transfers by a complementary factor
+
+At each sufficiently large `p≡1 (8)` take a prime `k≍L^10`, `k≡3 (8)`, `χ(k)=−1` as in §1. Take `G=d=1`. We can achieve the following **two** exact (credit, unpaid root) changes:
+
+    (1,H) → (H,h) → (h,b),   H∼p/k,   h=p^(.1+o(1)),   b/h≤exp(−.0008 J).
+
+The first payment of H is released in the second change. This is in the positive arithmetic (3)–(4) without the upper bound on the additive level: the middle one **exceeds p**. The first cost here is deliberately huge.
+
+Choose h and b as in (2), except that we replace the h residue by the following construction. Put
+
+    m=4h−1,     Q=(4p+h²)/k=4H−1,      I=(k+h²)/4.
+
+For H integral with `4H²≡−p mod k`, take a root `4h₀²≡−p mod k` and impose
+
+    h odd,      h²≡−4p+k(4h₀−1) mod k².
+
+Either nonzero root modulo k lifts, and at least one choice has `k∤4h−1`. Thus `H≡h₀ mod k` and we have prescribed a unit m-class modulo `8k²`. Require also `(H,X)=1`, `(H,h)=1`, `(H,m)=1`. The first gives the exact numerator H² at X by (3). For the second row, `Q|4p+h²` gives `(p+H h²)/Q=I`. Hence (4) at `H,h` gives denominators `H I,p H,p I/h²`; `h` is coprime to I, as `k∤h`. The middle additive level is `4H I−p∼p h²/k`. Now (4) at `h,b` gives denominators `h(p+h b²)/m,p h,p(p+h b²)/(mb²)`. Each reduced numerator is exact, including in this last step since `b<p`. In particular the middle root itself, not just a chosen small factor, becomes the common credit.
+
+**Simultaneous choices.** In §3 omit also prime divisors of `(4p+k)(64p+1+16k)` from the draws; this gives `(H,m)=1` by `4kH=4p+h²+k` and `4h≡1 mod m`. For the other gcds, at primes `l|X` forbid `h²≡3k mod l`, and at primes `l|4p+k` forbid `h≡0 mod l`. Indeed X is odd, and `4kH≡h²−3k mod X`. Both support sets are prime to `2k`; their intersection is supported at 3 since `4p+k−(p+k)=3p`. Thus we remove at most two of the `l−1` unit m-classes at each l, at most **one** at 3. Section 3 applies with `M=8k²`, these deletions and local densities equal to the numbers removed divided by `l−1`: the small-prime product is `≫1/(log L)²`, and each large prime costs at most two h-progressions with step `2k² l` (the single prescribed h-class modulo `2k²` is fixed in advance). The same root estimate gives b. This proves the two transfers.
+
+**Where this touches REM.** The middle row also occurs at an active signed site with first diagonal k, opposite Q, `t=v=1`, first letter I of §2's notation now equal to H, width `(k+h²)/4` and **defect exactly h²**. Both diagonals are negative by `kQ≡h² mod p`. At fixed k and width, raise v to `m<v≤2m` with `4Hv≡1 mod m` using `(H,m)=1`. Now m divides the opposite diagonal; drop from this rebound to §2's successor at m. Indeed the rebound defect `v(k+h²)−k` is `≫mh²`, whereas `4h b²−m=o(mh²)`; all three widths and defects are `≤p^(.3+o(1))`. The activation here does not apply to a §2-style launch with width H². Nor is the **net** change from the h² site a decrease of REM defect. To get a useful step below the old lift scale one would need a small b among roots on `m=4h−1` with **h itself short** in its prescribed class. The product construction needs room beyond that class modulus, and has no such conclusion.
