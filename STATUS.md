@@ -218,11 +218,11 @@ purpose.
 
 ## 4. Refuted or corrected claims (do not rely on the old versions)
 * **Refuted, or refuted in the checked range:**
+  * **z127 BANK §8 same-rich-level target:** REFUTED (z128 `notes/z128/SCARCITY.md` §§1–2, PROVED rel. §0): almost all primes admit no ES completion on any such divisor-rich level. The supply and both §1 records stand.
   * **z120 six-key Hardy packing (32)**: REFUTED infinitely often in each hard class at soluble primes (z121, `notes/z121/PACK.md` §§1–5, PROVED rel. §0 inputs). Not a refutation of ES or of other weights.
   * **z68 dense profile covering PC(F,η)** (not z84 PC): REFUTED for all F,η, even without bounding periods on profiles (z111, `notes/z111/BLIND.md` §1, PROVED rel. ET and Mertens). This invalidates a proposed sufficient hypothesis, not ES or the bridge implication.
   * Conjecture H₂ (polylog forest witnesses): `H4_NOT_POLYLOG.md`.
-  * The (H⁻_𝔉) inequality fails at the checked primes with R_𝔉 = 0 < M_𝔉. M_𝔉 > 0 was replayed through the 10¹²-range
-    scans, and zeros were found up to 10¹⁵. So any true version needs a large p₀, but the eventual statement is **not**
+  * The (H⁻_𝔉) inequality fails at the checked primes with R_𝔉 = 0 < M_𝔉. M_𝔉 > 0 was replayed through the 10¹²-range scans, and zeros were found up to 10¹⁵. So any true version needs a large p₀, but the eventual statement is **not**
     disproved (`Z55_CROSSF.md` §4(ii)).
   * **Three-exception clause of z68 U₇ Conjecture C** (`c ∈ {1,3,5}` except `{3361, 21841, 76441}`): **false** at `2,238,327,841` and `4,367,159,449` (CERTIFIED, independent Opus enumeration, `notes/z81/S_U7_FORCE.md` §1; both satisfy B and six-cofactor C).
   * Q3 pivot universality, at p = 7,909,441: `Q3_PIVOT.md`.
