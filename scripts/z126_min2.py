@@ -19,6 +19,7 @@ def divs(n):
 
 
 def check(p, f, g, j=None):
+    """The three noncanonical A examples only: m=1 in (9)–(16)."""
     assert p % 24 == 1 and len(divs(p)) == 2
     for i, r in product(range(len(f) + 1), range(len(g) + 1)):
         z = label(p, f[:i], g[:r])
@@ -27,7 +28,8 @@ def check(p, f, g, j=None):
     s, t = g
     Q, B = k((u, v)), k((v, w))
     x, y = label(p, f[:-1], g), label(p, f, g[:-1])
-    assert label(p, f, g) == 2 and y > 1 and x < p
+    m, rem = divmod(label(p, f, g), 2)
+    assert rem == 0 and m == 1 and y > 1 and x < p
     h, L = (y - 1) // 4, (p - x) // 4
     assert y == 1 + 4 * h and p == x + 4 * L
     assert label(p, (s, t, h), (u, v)) == 2 * L
