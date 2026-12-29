@@ -132,7 +132,7 @@ For §§4–7 put `L=log X` and take
 
 Choose ρ small enough for a positive constant lower bound in the dimension-two lower fundamental lemma with `.001/ρ` as level-to-cutoff log ratio. The scales are asymptotic; e.g., all the powers `X^{β/2^i}` eventually exceed `2L¹²`.
 
-Use primes H in `(Y,2Y]`, primes `t≡3 mod 4` in `(T,2T]`, and primes
+Use primes H in `(Y,2Y]`, primes **`t≡3 mod 8`** in `(T,2T]`, and primes
 
     X^{β/2^i}<n_i=4b_i−1≤2X^{β/2^i},   0≤i<r,
 
@@ -152,7 +152,7 @@ The Type I level, integral by (5), is
 
     k=(1+4H b²)/t,      x=(p+k)/4=H V.                               (6)
 
-Indeed `k≡3 mod 8`, `0<k<p`, and `p+k≡0 mod H`. Require V to be free of prime factors through Z. Then `(b,V)=1` since `b<Z`, so `G=H, u=b` gives the asserted pair `(H,b)`.
+Indeed `0<k<p`, and `p+k≡0 mod H` by (5). Since b is even, `tk=1+4Hb²≡1 mod 8`, so `k≡t⁻¹≡3 mod 8`. Thus `p+k≡4 mod 8`, and both x and V are odd. This is why we exclude `t≡7 mod 8`: then x and V would be even, and (9) below sifts only odd primes. Require V to be free of prime factors through Z. Then `(b,V)=1` since `b<Z`, so `G=H, u=b` gives the asserted pair `(H,b)`.
 
 ## 5. Ruling out fresh factors at (6)
 
@@ -188,7 +188,7 @@ For each b call t eligible if `t∤b`, no **odd** prime of b divides `pt+1`, and
 
     1+pt+4h b² ≢0 mod t₀.                                         (8)
 
-All these tests depend only on small digits. **Uniformly in all their assignments** there are `≫ T/L²` eligible t. For each odd prime `q|b` forbid one unit class `−p⁻¹ mod q`; (8) forbids at most one class, which can be treated separately from the other primes or combined at `t₀` (if `t₀|b` the classes agree). A zero class at `t₀` costs at most the single prime `t₀` and in fact none here. In the progression `3 mod 4` the remaining fraction among units is `≫1/L` by Mertens since `1−1/(q−1)` differs from `1−1/q` by a summably small relative correction for odd q. Use inclusion-exclusion and the GRH progression estimate for primes t, at most `O(2^{ω(b)})=X^{o(1)}` terms of error `O(√T L²)` each. Prime t dividing b can be discarded separately.
+All these tests depend only on small digits. **Uniformly in all their assignments** there are `≫ T/L²` eligible t. For each odd prime `q|b` forbid one unit class `−p⁻¹ mod q`; (8) forbids at most one class, which can be treated separately from the other primes or combined at `t₀` (if `t₀|b` the classes agree). A zero class at `t₀` costs at most the single prime `t₀` and in fact none here. In the progression `3 mod 8` the odd-prime exclusions are unchanged by CRT: for each inclusion-exclusion modulus d the unit class now has density `1/φ(8d)=1/(4φ(d))` among primes. The remaining fraction within the progression is `≫1/L` by Mertens since `1−1/(q−1)` differs from `1−1/q` by a summably small relative correction for odd q. Use inclusion-exclusion and the GRH progression estimate for primes t, at most `O(2^{ω(b)})=X^{o(1)}` terms of error `O(√T L²)` each. Prime t dividing b can be discarded separately.
 
 Let `λ_a⁻` be lower fundamental-lemma weights for odd primes through Z at level `D₀`, supported on squarefree `a≤D₀`, `|λ_a⁻|≤1`. Use the usual universal combinatorial lower weights, i.e. their support restriction to products of a sublist of those primes is the same construction for the sublist (or assign the omitted primes density zero). For eligible t and H satisfying the first two congruences of (5), define the small-digit weight
 
