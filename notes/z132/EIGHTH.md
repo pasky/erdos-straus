@@ -4,13 +4,15 @@
 
 Result: On the residual inverse-five branch every payment retaining the designated `5px` requires debt `y≫p^{1/8}` in the starting representation. The exponent is attained, even for an **unrestricted minimum**, on a family of primes conditional on Schinzel H. The retained-denominator identity is elementary. Up to any constant multiple of this threshold only finitely many output levels are possible, and **even without a debt cutoff** only `P^{5/6+o(1)}` primes per dyad can admit any such payment (§1).
 
-Label: §1 PROVED elementary (including the divisor bound), using [FIVE](FIVE.md) §§1–2 at `df7bb0aa9`. §§2–4 conditional prime realization: CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials. Also use Hilbert irreducibility over the rationals (finite list, integer specialization in a fixed progression), CRT, Hensel, quadratic reciprocity and Dirichlet, adapting FIVE §§3–4. The changed direct level is **fixed** along each progression here, unlike FIVE. No external verification or priority claim.
+Result (§5): For **all** unpaid Type II starts with shift price `hv≤P^.06`, jointly outside `P^{73/75+o(1)}` primes per dyad, any payment retaining their second denominator must already involve a small direct level `k′≤v/h`. In particular none exists at full credit, irrespective of the residue branch or debt size. This does not concern Type I starts, other denominators, or general credit transfers.
+
+Label: §5 PROVED elementary (including the divisor bound, Rankin's trick and CRT), self-contained adaptation of §1. §1 PROVED elementary (including the divisor bound), using [FIVE](FIVE.md) §§1–2 at `df7bb0aa9`. §§2–4 conditional prime realization: CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials. Also use Hilbert irreducibility over the rationals (finite list, integer specialization in a fixed progression), CRT, Hensel, quadratic reciprocity and Dirichlet, adapting FIVE §§3–4. The changed direct level is **fixed** along each progression here, unlike FIVE. No external verification or priority claim.
 
 Scope: One retention problem, not a lower bound for arbitrary transfers, all completions of a given price, or ES. No existence of a suitable representation at a prescribed input. Schinzel H is used for simultaneous primality, not to manufacture the payment once the parameters are given.
 
 Review: none.
 
-Triage: NULL for STATUS (conditional sharpness on a local slice).
+Triage: BARRIER-SCOPED (retaining one denominator).
 
 STATUS delta: none.
 
@@ -148,3 +150,52 @@ The only polynomial squares left to check are a positive rational square times 1
 For a multiple of Y we must therefore have `j−b−δ=−1` and `l−c−δ=0` in (7). In II this gives `b=1,j=l=c=0`, with multiplier `6v₀/a₀`. This cannot be a rational square below 1 since every valuation is at least −1. In I it gives `b=j=c=0,l=1`, with multiplier `v₀/(4s a₀)`. Its 2-adic valuation is negative, so it cannot give an **integral** square after multiplication by the odd square Y. No lift of debt strictly below y remains. Applying H now gives the asserted sequence; `F=G,u=d y` itself realizes y. ∎
 
 **Limit.** In contrast to FIVE's growing new level, e is fixed *after* N,J have been prescribed. This proves sharpness of (2) subject to H, not an escape with a freely varying level at that sharp exponent. It does not force any prescribed p to lie in the family.
+
+## 5. Beyond five: every low shift price simultaneously
+
+We now drop every sign, progression and shift-factor restriction, and even allow partial credit. Notation here resets. Use any large prime `P<p≤2P` and any Type II direct lift in the conventions of [ISLAND](ISLAND.md) (1), at `0<k<p`, `k≡3 mod 4`, `x=(p+k)/4`. Thus
+
+    x=Gdv,    u=dy,    (y,v)=1,    Y=y²,    kh=v+dY,
+    C=hGd,    4/p=1/x+1/(pC)+Y/(pGvh).                              (8)
+
+Here d is the gcd, Gd the credit, y the debt and h the quotient. The **shift price** `hv` of [FORCE](FORCE.md) §1 comes from `hp+v=(4hGv−Y)d`; it is not Gu. We require an unpaid triple, i.e. `Y∤pGvh`. In particular `y>1`. Throughout `1≤hv≤Z≤P^.06`.
+
+**Theorem.** Outside a set of at most
+
+    P^{o(1)} (P^{5/6} Z^{7/3} + P^{2/3} Z^{11/3} + √P Z^{5/2})         (9)
+
+primes in the dyad, simultaneously at all these starts, every integral ES solution retaining `pC` contains a denominator `x′=(p+k′)/4` with `0<k′≤v/h`, `k′≡3 mod 4`. In particular there are **no** such completions if `v<3h`, including full credit `v=1`. At `Z=P^.06` the largest exponent is `73/75`. No minimality is needed; (9) is absolute and says nothing about whether exceptions include any specified thin family.
+
+**Reduction.** We have `dY<hp`, `(y,h)=1` (by `kh=v+dY`), `p∤C` and `p∤dY` by size. Set `n=4C−1`, so `nv=hp+dY` and `nk=p+4R` for `R=Gd²Y`. A solution retaining `pC` splits the reduced fraction `n/(pC)` and, by the classical criterion in ISLAND §2, has a representation
+
+    rt|C,    n|pt+r,    R′=C r/t | C²,    k′=(p+4R′)/n ≡3 mod 4.
+
+Indeed the split must use p since `C+1<n` (C grows since `C=hx/v`); write its two coprime factors as `pt,r`. Then `n|p+4R′` since `4C≡1 mod n` and `(t,n)=1`. One of the **actual** denominators is `C(pt+r)/(tn)=C k′−R′=(p+k′)/4`. Equality `R′=R` would give `Y|h²G`, impossible since `(y,h)=1` and the old triple is unpaid.
+
+**Larger R′.** If `R′>R`, then `hr−dYt=i n` with i a positive integer by the two congruences for n. Put `f=C/r`, so `t|f` and
+
+    (h−4if)C=f(dYt−i),        if<h,       d|if.
+
+Here `if<h` follows from `if n<h C`. The coefficient `h−4if` cannot vanish since that would imply `i=dYt` and `y|h`. For fixed h,v there are at most `h P^{o(1)}` choices for i,f,t,d (factor if). Then y has `O(√(hP))` possibilities, each fixing C, hence G and p by (8). Summed over pairs `hv≤Z` this costs at most the last term of (9), including divisor factors.
+
+**Smaller R′.** Suppose `R′<R` and `M=hk′−v>0`; all other cases already meet the theorem. Let
+
+    A=(k−k′)/4=(R−R′)/n,     M=dY−4hA,       R′=GdM+A,
+    B=h²G A/R′=h²G−(M/d)(C²/R′).
+
+The last expression is integral since `4hR′≡−M mod d` and `d|C²`, and gives `M|d(h²G−B)`. As in §1,
+
+    L=hY−4MB,    J=dL−hM,    hGJ=B(dY−M)>0,
+    J(hGL−YB)=(2MB)²,      J|4d²B²,     J|[h(dY−M)]².
+
+These follow by clearing B and using `(h²G−B)J=4dMB²`; in particular `J,L>0`. Fix h,v and dyadic scales `d≍D,y≍R₀,M≍H,B≍K`. Now `DR₀²≪hP`, `HK≪hR₀²`. The three counts in §1 generalize to
+
+    D H R₀,      D K + R₀,       R₀(v K+h H/D),                       (10)
+
+again suppressing `P^{o(1)}` factors. For the first, given d,M,y take a divisor J of the last square and recover B, G, p successively. For the second put `b=dB`, choose d and `J|4b²` at divisor cost, and use
+
+    h d y² ≡ J mod 4b+h.
+
+Strip all prime powers supported on `2h` from `4b+h`, writing it as `s q`, `(q,2h)=1`. Then `(q,hdJ)=1` and the root count modulo q is `P^{o(1)}`. Since `4b+h` need not be `O(DK)`, first take the case `DK≥h`: there are `O(DK/s)` choices of b per s, with `O((1+R₀ s/(DK))P^{o(1)})` possible y each. Only `P^{o(1)}` values of s occur: for any fixed `0<η<1`, their number is at most `P^{O(η)}∏_{r|2h, r prime}(1−r^{−η})^{−1}` by Rankin, and the log of the product is `O_η(1+ω(2h)^{1−η})=o(log P)` by summing over the first `ω(2h)` integers starting at 2. If `DK<h` instead, simply allow all `O(R₀)` y at each b, giving `O(h R₀ P^{o(1)})`; use this **in place** of the second bound of (10) in that case. In either case M follows from `J=hdY−(4b+h)M`. For the third count `Y<4hGv` gives `J<4vBd`, so `L≪vK+hH/D`. Given y,L recover M,B by factoring `hY−L`, then J by factoring `(2MB)²`, and d,G,p as before.
+
+Indeed the `DK<h` cost per pair is `≪h^{3/2}√P` up to divisor factors. Otherwise for `D≤R₀` combine the first two counts as in §1, getting `≪√h D R₀^{3/2}+R₀≪√h(hP)^{5/6}`. For `D≥R₀` combine first and third, getting `≪√(hv) √D R₀²+h² R₀²≪√(hv)(hP)^{5/6}+h²(hP)^{2/3}`. Finally `hv≤Z` allows at most `Z P^{o(1)}` pairs. This proves (9). ∎
