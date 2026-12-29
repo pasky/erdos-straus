@@ -8,6 +8,8 @@ Label: PROVED relative to Dirichlet GRH as in [z84 LIT_SCOUT](../z84/LIT_SCOUT.m
 
 Scope: The equivalence concerns Type II recipients at the indicated label, with **arbitrary** lifts. No guarantee that the bit is favorable, no compactness, no iteration to debt 1 and no ES proof or disproof. New credit absorbs the previous debt, not all previous credits or their product. The common feature of these minima is the link between them; small unlinked minima cost much less.
 
+Result (§5, PROVED rel. PNT in the fixed class 3 mod 4 and CHARGE §3; sharpness obstruction additionally rel. Dirichlet GRH): In a different table, whole-debt links between unrestricted minima repeat any fixed number of times down to logarithmic-scale debts, with a power-saving exceptional count per interval. They can repeat a growing number of times with a weaker saving. Below log exponent 1 a power saving for these bands fails. No pointwise claim in §5.
+
 Review: pending.
 
 Triage: NULL (partial forcing).
@@ -92,3 +94,43 @@ Conversely take `χ(n)=−1`. By §3 choose a squarefree product g of primes ≤
 Indeed `g a²|B|b`. Then `4bs≡1 mod n` and `c²≡−4pG s² mod n` give integrality. Again `0<k<p`, `k≡3 mod 4`, and `x=b V` where `n V=p s+D c²`. Thus `(c,V)|s` since `c<p`. The displayed lift has credit `b(c,V)` and debt `h=c/(c,V)`. Extracting the square from G gives the canonical coefficient g and root `a u`. As `(a,c)=1`, the new gcd is `aD(c,aV)=aD(c,V)`, so h is unchanged. For `h>1` CHARGE §3 with that coefficient and the size bounds above proves minimality. At `h=1` it is automatic. This proves 2, and 2 ⇒ 3 is immediate. ∎
 
 **Missing step.** The second move would follow from a single `χ(4bs−1)=−1` on the surviving b's. Our lower bound gives only a polynomial-in-L loss relative to all the classes (3) combined. GRH estimates the sign on each whole progression of primes, not on this selected subset of roots. We have not proved that a bit is favorable, much less that the successor can repeat at still lower debt.
+
+## 5. Iterating the sign test off a power-saving exceptional set
+
+**Different experiment.** Allow p to vary. Instead of the factorial and the fixed P, insist that each successive `4b−1` is prime and that the *chosen short root itself* gives the next such prime (except at the end). This removes the issue of choosing a representative which can start again. We count complete chains, not individual short roots. The proof uses the private-prime moment idea of [RELAY](RELAY.md) §§2–3 at `a25cbebb2`, but the random variables of interest are now linked across layers. Compared with RELAY this gives a stronger exception estimate and much tighter control of the credit and multiplier, **not** arbitrary prescribed arrows, and most importantly no terminal debt 1.
+
+**Theorem.** Take any H consecutive positive integers, `U=log H`, `T=U^β`, β fixed greater than 1. For
+
+    2≤r≤(β−1) log U/(4 log log U)
+
+all but `O_β(H exp(−c_β U/r))` primes `p≡1 (4)` in the interval admit r direct levels, each with a Type II lift attaining its unrestricted minimum. For `0≤i<r` the credit is `b_i`, the debt is `b_{i+1}`, the complementary label is the prime `m_i=4b_i−1`, and
+
+    8^{r−i} T < b_i ≤ 2·8^{r−i} T       (0≤i≤r).                     (5)
+
+These are r−1 strict transfers of the **entire** previous minimum to the next credit, none cumulative. They can be taken simultaneously for all the indicated lengths (truncate from the beginning of a longest chain, or use the union bound up to the desired r). The terminal integer may be restricted to any fixed-in-advance subset of at least T/3 integers in its band. In particular this is a power saving for each fixed r. One can restrict to hard primes, though the construction works also for `p≡1 (4)` outside the hard classes.
+
+**Proof.** Discard `p≤H^.5`. For each adjacent pair require
+
+    m_i | 4p+b_{i+1}²,    k_i=(p+4b_i² b_{i+1}²)/m_i.                (6)
+
+This gives `x_i=b_i V_i`, `m_i V_i=p+b_i b_{i+1}²`, whence `(b_{i+1},V_i)=1`. The lift `G=1, u=b_i b_{i+1}` works and the lock of §4 applies with all `b_i,m_i` of size `U^{β+o(1)}`, far below any fixed positive power of p. Thus the credit and minimum are exact, and each individual x is sterile. No compactness is asserted. In fact for m_i as fixed here the same calculation as [CHARGE](CHARGE.md) §6 gives multiplier 1, less than the debt. The congruence implies `χ(m_i)=−1`, the required bit.
+
+First sample the input as independent uniform digits at every prime in the r disjoint bands for `m_i`. Use all primes of the given form in those bands. Let `N_i` count paths from layer i to the allowed terminal set, whose size is `N_r`. For each fixed prime in layer i, the digits for distinct possible successors are disjoint: positive successors are below `m_i/2`, with distinct squares. In particular there is at most one continuation per vertex. Given all later layers, `N_i` is a sum of independent Bernoulli variables of mean `a_i N_{i+1}`, where
+
+    a_i=Σ_{m_i} 1/m_i ≍_β 1/log U.
+
+This follows from the fixed-AP PNT, uniformly since the endpoint ratio tends to 2. Thus the unconditional means `μ_i` satisfy
+
+    μ_i≥μ₀=N_r ∏_{i<r} a_i ≥ U^{1+(β−1)/2}
+
+for large H. Uniform digits, not prime-conditioned digits, are essential here: no PNT for the sampled inputs or equidistribution of actual roots at each p has been used.
+
+Choose `J=⌊δ U/(r log U)⌋` for a small constant δ depending on β. With `D_i=‖N_i−μ_i‖_{2J}/μ_i`, conditional centering and the triangle inequality give
+
+    D_i ≤ D_{i+1}+ C ( √(J(1+D_{i+1})/μ_i) + J/μ_i ).                (7)
+
+Indeed for a Bernoulli sum of mean λ the centered `2J` norm is `≤C(√(Jλ)+J)` by the exponential moment bound `exp(Cλt²)` at `|t|≤1`, integrating the two-sided tail as in RELAY §3. Apply this conditionally and use `‖a_i N_{i+1}‖_J≤μ_i(1+D_{i+1})`. Starting at `D_r=0` the right increments as long as `D_{i+1}≤1` sum to `O_β(r U^{−(β−1)/4})` or less, so by induction `D₀≤U^{−(β−1)/5}`.
+
+Transfer `((N₀−μ₀)/μ₀)^{2J}` to the uniform integer interval. There are `≤U^{C_β r}` possible paths and each event has period `≤U^{C_β r}`; the centered normalized path count is the sum of their indicators divided by `μ₀`, minus one. The expansion thus has interval expectation error `≤U^{O_β(rJ)}/H≤H^{−.8}` for sufficiently small δ, by bounding the product periods by the products of the individual periods. The model moment is at most `exp(−2J(β−1) log U/5)`. This bounds the proportion with `N₀=0` after adding the transfer error, as required. ∎
+
+**Scope of the logarithmic threshold.** For fixed `0<β<1`, even the last band for a single complementary label in (5) can fail on `H^{1−o(1)}` primes in `(H,2H]` relative to Dirichlet GRH. Take all primes 1 modulo `840` times the product of primes through `100T`; the modulus is `H^{o(1)}` by PNT, so GRH in that progression gives the claimed count. Every possible last `m_{r−1}` has positive character at such p. Thus no power saving at this scale is possible for the specified bands, even on hard primes. There is no lower bound here for the unrestricted minimum over levels (or for arbitrary complementary labels). This proof needs the free terminal band: one terminal value gives mean at most `∏ a_i`, and a payment at the very last prime in (6) would require a prime divisor of `4p+1` in its band. Thus adding another fixed number of steps would not address the endpoint.
