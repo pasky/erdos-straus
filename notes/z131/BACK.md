@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At large levels with a short **nonintegral** negative residue of p, two divisor tests give the minimum and the largest available credit (in the divisibility order), or exclude every cheap lift. Every cheap Type I entry supplies a Type II entry, necessarily no cheaper.
+Result: At large levels with a short **nonintegral** negative residue of p, two divisor tests give the minimum and the largest available credit (in the divisibility order), or exclude every cheap lift. Every Type I entry supplies a Type II entry, necessarily no cheaper. In the linear reversal of §2, **any** cheap lift requires a ★ word at 4p.
 
 Label: PROVED (elementary).
 
@@ -60,6 +60,8 @@ Lastly `H≤2c≤2P` because `(2c)²` is a multiple of `4c`. Write `g=(a,4c)=(a,
 
 **Example.** At the prime p of [FAN](../z130/FAN.md) §4, take `k=(cp+a)/j`. The triples `(a,c,j)=(1,96,191),(4,7,17),(52,25,131)` give respectively `(I,H)=(2,48),(absent,7),(5,5)`. In each case `v₀=1`. These are three unrelated levels, illustrating competition, not a chain. One can check (2) at this finite p directly by the bounds above: even `1024p^.65<p^.9`.
 
+**A global check on full credit.** Even outside (1), a Type I lift has a full-credit II counterpart: set `G′=x/G`, `d′=G`, `v′=1`, `h′=2u`; then `v′+d′h′²=1+4Gu²` is divisible by k. This usually loses the price comparison. Conversely a full-credit II lift has `k|1+d h²`. If h is even, I with coefficient d and root `h/2` is strictly cheaper; if `4|d`, I with coefficient `d/4` and root h is no more expensive. Thus a full-credit II minimizer must have **odd** debt, and if `4|d` it cannot strictly beat I. These are minimum conditions, not claims about the existence of full credit at that minimum.
+
 ## 2. Reading a last move backwards
 
 To seek a level in (1), choose the actual divisor `j|cp+a` with `k=(cp+a)/j` in range and `3 mod 4`; thus `j>c` and `4jx=p(j+c)+a`. This last identity checks each required credit without factoring x. For example, with `a=1`, `c=b²`, `1<b≤√P`, the I minimum is `b/r` where r is the largest divisor of b with `r²|x` (I is always present). In particular when `(b,x)=1` the whole of x is available to absorb a preceding debt larger than b, without any further lock inequality. But j must exceed `b²` and divide `pb²+1`. Sampling a short root relative to j as in [BIT](../z129/BIT.md) §2 does not force the needed root **below the square root** of j. In the reverse direction, one can start with this cheap endpoint but must still find an actual preceding minimum dividing x.
@@ -72,6 +74,13 @@ Here `N>b²`. Setting `G=b` for odd squarefree `b>1` and `λ=1` looks useful: `N
 
     (4p+b)/m = 4b d−1,            not merely 3 mod 4.                (4)
 
-Indeed `p+v=b m d`, so the quotient has to be `−1 mod 4b`. Conversely integers `m>b` satisfying (4) give `m≡−b mod 4`, the indicated v, and (3), with `(v,b)=1` if `b<p`. In the small range `4v²,b≤P`, `k≥p^.9`, the direct level is in (1) with `a=4v²,c=b` (the formula gives `k=v+d b²≡3 mod 4` and `k<p` for large p). The II debt is exactly b, with exhibited credit `bd`, but the I test can still beat it: it does so iff `4v|d`, giving debt one. Indeed `x=bdv` and `I²|b` forces `I=1`.
+Indeed `p+v=b m d`. Here is why **no change of lift at that level**, even switching types, gets around the missing factor b. Take any odd squarefree `b>1`, `m>b`, `m≡−b mod 4`, `m|4p+b`. Set
+
+    v=(m+b)/4,   A=(p+v)/m,   x=A v,   k=4x−p=v+A b.
+
+The integer A exists since m is odd and `4(p+v)=4p+b+m`. Assume `4v²,b≤P`. Then `m k=pb+4v²`, so `k≥p^.9` and `k<p` for large p (use `m≤2√P` and `m>b`). Also `(v,b)=1` since `b<p` and `m|4p+b`. Thus (1) applies with `a=4v²,c=b`.
+
+* A lift of **either** type with debt `≤2P` exists iff `b|A`. Indeed §1 requires the II entry, where `H=b`, `D=b v²`, `V=v`; thus `D/V|x` is necessary and sufficient, i.e. `b v|A v`.
+* If `b|A`, (4) holds with `d=A/b` and the original lift `(G,d,h)=(b,A/b,b)` attains the II minimum. The I test beats it iff `4v|d`, giving debt one: `I²|b` forces `I=1` and `x=b d v`.
 
 Even without that competitor, (4) is precisely a ★ word **at 4p**, namely `4p=4d b m−b−m`. Thus backward square cancellation has restored a tied divisor, not an unrestricted linear-remainder problem. If `4|d` it even gives a Type II solution at p: `4 b m·4·(d/4)=b+m+4p`. There is no reason here to discard the factor b in (4), force `4|d`, or infer an integral solution from the word at 4p in general. I found no argument supplying two successive whole-debt drops by these reversals.
