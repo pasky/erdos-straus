@@ -14,6 +14,8 @@ Label (§4): PROVED rel. §§2–3's analytic inputs for supply; Elsholtz–Tao 
 
 Result (§5, same supply inputs; sharpness by Elsholtz–Tao Thm 1.1 and PNT): Every locally admissible **unit triple** of denominator residues is attained in sorted order by Type II, simultaneously through moduli `(log H)^{α/2}` off the §0 exceptions. The least missed modulus is `(log p)^{3/2+o(1)}` in prime probability even allowing both types.
 
+Result (§6, same supply inputs): One may prescribe both the valuations of §4 and the stripped unit parts to t digits at each marked l, at height cost `l^{max(1,e+2t)}` for maximum valuation e. Only the normalized local equation is needed in addition to the valuation rule.
+
 Review: none
 
 Triage: HEADLINE candidate (§4); NULL for STATUS (graph alone).
@@ -103,7 +105,7 @@ In particular absence at a marked odd prime costs that prime. Let F(p) be the le
 
     log F₂(p)/log log p → 3,         log F(p)/log log p → 3.
 
-These are local columns of **one triple at a time**: the triple may change with the whole prescription. Mere divisibility of a common factor follows for example from the uniform `4A/p` exception theorem in `paper/es-mn-short-note.tex`; it need not give the requested exact exponents or different pairs at different primes. [z120 ARTIN §7](../z120/ARTIN.md) maximizes repeated-prime statistics in a single least denominator, and (16) there also gives a sharp upper test via one prescribed divisor. We give the upper argument below to avoid relying on that sharper transfer. The density upper test is not a pointwise upper bound on F.
+These are local columns of **one triple at a time**: the triple may change with the whole prescription. Mere divisibility of a common factor follows for example from the uniform `4A/p` exception theorem in `paper/es-mn-short-note.tex`; it need not give the requested exact exponents or different pairs at different primes. [z120 ARTIN §7](../z120/ARTIN.md) maximizes repeated-prime statistics in a single least denominator, and (16) there also gives a sharp upper test via one prescribed divisor. We give the upper argument below to avoid relying on that sharper transfer. The density upper test is not a pointwise upper bound on F. Throughout §§4–7 we vary the input prime and only prescribe places away from p. This is **not** strong approximation at a fixed input or a result about places dividing that input; compare the fixed-n Brauer–Manin setting of Bright–Loughran (arXiv:1908.02526).
 
 **Proof of supply.** Use J locally as an arithmetic factor, distinct from §3's moment parameter. Encode the columns by A,D,B,J: the minimum exponent at l goes into A and the remaining difference, if any, into D for slots 12, B for 13, J for 23. Thus D,B,J are pairwise coprime; A can overlap them; `A D B J≤Y`. Let `P=∏_{l∈S}l≤Y`. Repeat the terminal case h=1 of (1), replacing G by `A g` with g squarefree in the original range for G. The denominators are
 
@@ -166,3 +168,78 @@ Indeed the harmonic G count of §2 now costs `1/(nM s₀)`; the last factor `1/M
 At fixed private r, a success determines G and d as in §3, then s from `sr≡−1 mod 4Gd` and `s<4Gd`, then w. Thus the r events are again disjoint. The small test is periodic in p of period dividing `s₀ M²` (n is determined modulo M; alternatively list all `n|M` and test equality to the gcd). Hence §3 applies with `D` in the mean replaced by `M²≤Y`. Union over at most polynomially many requests in U proves the claim.
 
 For sharpness on a dyad use §4's solution-count bound from Elsholtz–Tao and a prime `l≍(log X)^{3/2+ε}`. At least `(l−1)(l−2)` admissible triples exist, since the first two residues determine the third unless its reciprocal would be zero. Every sorted solution contributes at most one. This proves sharpness and also shows that the least missed modulus exists at fixed p by taking l sufficiently large. ∎
+
+## 6. Mixed local data: exact valuations and unit parts
+
+Use §4's S, ownership factors `A,D,B,J`, product P of the marked primes and sorted denominators `x,y,z`. At each `l∈S` take a depth `t_l≥0` (possibly different at different primes). In addition to the exact valuations, prescribe the three unit parts after removing these powers of l, modulo `l^{t_l}`. Equivalently, writing `T=∏ l^{t_l}`, prescribe the unit residues
+
+    X=x/(A D B),     Y₁=y/(p A D J),     Z₁=z/(p A B J)  mod T.
+
+Indeed the extra factors removed are known units at the relevant prime. Besides the valuation rule in §4 require
+
+    4 A D B J = p J/X + B/Y₁ + D/Z₁    mod T.                         (8)
+
+**Theorem.** With the same interval exceptions as §4 all such prescriptions with
+
+    ∏ l^{max(1,e_l+2t_l)} ≤ U^α
+
+are realized by Type II. This log exponent is sharp already on the subfamilies §§4–5. Here and below a unit specification is vacuous at depth 0.
+
+**A version for several allowed extensions.** The proof will also apply for any fixed C to a list of `≤U^C` requests with `P,A D B J,T≤U^C` separately. For each request allow a list of K distinct solutions of (8), rather than one, with `1≤K≤U^C` fixed in advance for that request and
+
+    A D B J T² / K ≤ U^α.                                              (9)
+
+The K choices may be a fixed function of p modulo T, and the request may be inactive at any digits where K are unavailable. The supply is one triple in the list per active request. The list of requests is fixed before sampling p; no simultaneous guarantee over all functions is intended. Constants can now depend on C. To deduce the theorem, take `K=1`; the prescriptions at the stated height are polynomial in U in number, specifying `P,A,D,B,J,T` and three unit parts. Any change of normalization by p depends only on p modulo T. For the proof it suffices to treat the mean **per** unit triple, then prove disjointness at a given r even across these K alternatives.
+
+### 6.1 Local choices at positive depth
+
+Use (5) with `G=A g`, `d=D a`, `s=n s₀` as specified below. Require a,g,s₀ pairwise coprime, prime to `6P`, g squarefree, in the §4 ranges for a,g,s. Fix the small digits, requiring p a unit modulo P; at unit digits (8) and each request are read before any private event. Write locally
+
+    c=C/B,   v=j/J,      g_* = X Y₁/(a² Z₁),    c_* = a Z₁/Y₁,   v_* = a Z₁/X.
+
+Prescribing `g,c,v` to be these units gives exactly X,Y₁,Z₁, since `X=g a c`, `Y₁=g a v`, `Z₁=g c v`. In particular
+
+    m_* = 4A D J Y₁−1 = 4 A g_* d J v_*−1,
+    m_* B c_* = p J v_* + d     mod l^t,                              (10)
+
+by (8), where `t=t_l>0`. Write `b=ord_l(B)`, `f=ord_l(J)` and `i=min(t,ord_l(m_*))`, defined on the residue class. Set `n=∏_{t_l>0}l^i`. We always impose
+
+    p+4Gd²≡0 mod s₀,      m=s r≡−1 mod b₀,     b₀=4Gd,
+
+and finally test `p+4Gd²≡0 mod r`. Note `(n,b₀)=1` by (10). The remaining local prescriptions are as follows.
+
+* **Regular, i=0.** Fix `g≡g_* mod l^t`. If `b=0`, prescribe `j≡J v_* mod l^{f+t}`. Then m is a unit at l, and (10) ensures `C≡B c_* mod l^t`. If `b>0` then `f=0`; prescribe instead
+
+      j≡−(d+B c_*)/(p−4Gd B c_*) mod l^{b+t}.
+
+  The denominator is a unit. By (10) this agrees with `J v_* mod l^t`, and enforces `p j+d≡m B c_* mod l^{b+t}`. Thus the desired units and exact valuations hold also in this case. In either case these prescriptions on j fix one unit lift of r from the base class mod `b₀` to modulus `b₀ l^{b+f+t}`: j varies with slope s, a unit, and m is a unit.
+* **Singular, i>0.** Here `l∤2 A D J`, so `f=0`, but b need not vanish. Use every w modulo `l^{b+t+i}` lifting `m_* mod l^t` with exact valuation i. There are `l^{b+i}` choices if `i<t`, and `(1−1/l)l^{b+i}` if `i=t`. Prescribe
+
+      4 A g d (d−w B c_*) ≡ −(1+w)p   mod l^{b+t+i},
+      (s/l^i) r ≡ w/l^i                  mod l^{b+t}.                  (11)
+
+  Both specify one unit class, the first for g, the second for r. The chosen representative for `c_*` is immaterial because `l^{b+i}|wB`. The g-class agrees with `g_* mod l^t` by (10). Now `m≡w mod l^{b+t+i}` so j has the required unit digits. The first congruence gives
+
+      p+4Gd² ≡ m (4Gd B c_*−p) mod l^{b+t+i}.
+
+  In particular the missing small divisibility at `l^i∥n` has already been imposed. After the private event, k is integral. Dividing by m locally loses exactly i digits and gives `k≡4Gd B c_*−p mod l^{b+t}`. Since `4Gd` is a unit this recovers `C≡B c_* mod l^{b+t}` as required. Even simultaneous singularity of k causes no problem.
+
+At depth zero keep precisely the §4 local tests at those primes, with `s=n s₀` still a unit there. In particular at 3 the special restriction of §4 is only for a depth-zero marked prime; it must **not** additionally be imposed on (10) or (11). The reassembled (5) has the claimed valuations and units. The same size bounds give sorted order, since all fixed powers of U are `Z^{o(1)}`.
+
+### 6.2 Mean and transfer
+
+For one admissible unit triple the conditional mean lies between
+
+    L³/(A D B J T²) · (log L)^{±O(1)},                               (12)
+
+meaning upper and lower bounds with possibly different log losses; only the upper bound is needed away from unit small digits. Here is the full accounting. Let `B_+,J_+` be the parts supported at positive depths, and `B₀,J₀,P₀` the parts of B,J,P at depth zero. For each tuple of w's the g condition over the positive-depth primes is a single unit class modulo
+
+    T n ∏_{i>0}l^b.
+
+It combines freely with the `s₀` test and the depth-zero restrictions. The number of tuples is at most `n ∏_{i>0}l^b` and at least that number times `∏_{l|P}(1−1/l)`, by (11). Thus after summing tuples the g harmonic count changes, up to log powers, from `L/s₀` to `L/(s₀ T)`. This is the same squarefree progression count as in §4 with all added moduli polynomial in U. In particular we did not charge a second factor n: (11) already enforces divisibility by n. The r condition at the positive-depth primes costs `1/(T B_+ J_+)` up to log powers, by a single unit class lift from `b₀` to `b₀ T B_+ J_+`. Section 4 contributes a further fraction between `1/(B₀ J₀ (log L)^{O(1)})` and `1/(B₀ J₀)` among the remaining lifts. Thus the BV and BT modulus is
+
+    q = 4 A g D a T B J P₀.
+
+All extra multiplicities at fixed g,a,s₀ (w tuples and class lifts) cost only a polynomial in U in the BV error. The four-s moment of §2 uses just `s₀|p+4A g D² a²`; `s₀≤Z^.002`, prime to `2 A D a`. At fixed q the product `g a` is fixed. This proves (12) exactly as in §§2,4, including uniformity for polynomial-size auxiliary data.
+
+At r a success gives g and a as in §4, then s as `s<4Gd`, then `m,j`. With p fixed modulo `P B J T²` the normalized unit triple at T is determined as well: at a positive-depth prime we need only read `C=(p j+d)/m` modulo `l^{b+t}`, losing at most t digits, and m has valuation exactly i. This conclusion applies **before** enforcing the private digit at r: the tested congruences give these local quotients at the marked primes. Hence the K alternatives are disjoint at r; w is determined by m, and n by the triple. The small test is periodic in p of period dividing `s₀ P B J T²` (or its product with T if needed for a choice function). The centered moment and transfer of §3 apply with the upper and lower means in (12) multiplied by K, by (9), and all list sizes polynomial in U. This proves both versions. ∎
