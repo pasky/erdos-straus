@@ -4,11 +4,14 @@
 
 Result: At soluble hard primes with determinant zero excluded **globally**, **twice the least nonresidue** can be the unique minimizer of MIRROR’s determinant on an arbitrarily long initial interval, with value 2. All seven Elsholtz–Tao searches can miss throughout that interval. There is an exact two-family description of *all* low-cost trials there. The underlying prescribed-digit avoidance theorem has one exceptional slope, 221.
 
-Label: PROVED relative to the seven-chart and one-prime-line results specified in §2 (Elsholtz–Tao, `Z66_UCOVER`), the divisor bound, elementary quadratic ideal theory, reciprocity and fixed-AP PNT. §7 uses Linnik for the size option OR Bombieri–Vinogradov, Mertens, the semilinear and upper-bound sieves for the global-zero exclusion. The additional one-denominator exclusion in §8 is CONDITIONAL on the quantitative Hardy–Littlewood conjecture for finite affine prime tuples. No computation is used as a proof input.
+Label: PROVED relative to the seven-chart and one-prime-line results specified in §2 (Elsholtz–Tao, `Z66_UCOVER`), the divisor bound, elementary quadratic ideal theory, reciprocity and fixed-AP PNT. In §7, (b) uses Linnik; (a) uses Bombieri–Vinogradov, Mertens, the semilinear and upper-bound sieves. The additional one-denominator exclusion in §8 is CONDITIONAL on quantitative Hardy–Littlewood for finite affine prime tuples, relative also to Elsholtz–Tao Prop. 1.9 (Cited Theorem ET19), Dirichlet and the §3 norm bound. The fixed-letter exclusion in §9 is CONDITIONAL on qualitative Dickson and uses [DEDEKIND_ES Thm 4.5](../../DEDEKIND_ES.md). No computation is used as a proof input.
 
 Scope: Ordinary integer ES. The minimum is over a **prefix**, NOT the whole graph. The prefix can exceed any prescribed function of the least nonresidue. Separately, without excluding zero globally, the prefix can contain every label up to an absolute constant times log p. No ES proof or disproof, no assertion about genuine global minimizers of cost 2. The exceptional slope means a profile hit, not a prime failure.
 
-Review: none (author self-check only).
+Review: cross-model, two Opus audits of `6436b8f1d`, both ACCEPT-WITH-FIXES; required wording, notation and scope fixes applied here, not re-reviewed.
+
+* [Opus A](../../data/z126/xreview/REVIEW_WILD_OPUS.md), `cec679eb4`: §§1–6 line by line; §7 terminal identity, option (b) and structure/exponents of (a); §8 setup only. Appendix: independent symbolic checks, level-one census through `Z=40000`, `r221.py` formula check, small higher-level samples and `prefix.py` option-(b) examples with `T<Z²`. No reproof of `Z66_UCOVER` Lemma 1 or the ET sextuple bounds.
+* [Opus B](../../data/z126/xreview/REVIEW_WILD_OPUSB.md), `b73263160`: §§6–9 and their §0/§1 claims by hand, including the sieve, (13), norm count and diagonalization, taking the digit lemma as input. Independent symbolic and finite checks of the lists and prime prefixes, plus a bounded `k=3` sample. Neither audit numerically certifies the asymptotic tail or sieve supply; no reproof of ET19 or the word decoder.
 
 Triage: BARRIER-SCOPED / METHOD-CX.
 
@@ -35,13 +38,13 @@ Fix **any** integer `R≥5`, `R≡1 (4)`, `R≠221`. Take sufficiently large pri
 
     Z≡3 (4),       R | 4Z+1.                                               (2)
 
-All but a power-saving exceptional set work: in `(X,2X]` there are `O_R(X^{1−δ})` possible exceptions for some absolute `δ>0`. The class (2) is reduced modulo `4R`, so by the fixed-AP PNT both R and Z may be taken arbitrarily large, **in that order**. Constants and onsets may depend on R. For each such good Z and every integer `T≥2Z`, there is a prime `p>T`, `p≡1 (840)`, with:
+All but a power-saving exceptional set work: in `(X,2X]` there are `O_R(X^{1−δ})` possible exceptions with `δ=.00025`. The class (2) is reduced modulo `4R`, so by the fixed-AP PNT both R and Z may be taken arbitrarily large, **in that order**. Constants and onsets may depend on R. For each such good Z and every integer `T≥2Z`, there is a prime `p>T`, `p≡1 (840)`, with:
 
 * Least quadratic nonresidue **Z**. Among all trials (1) with `q≤T`, the unique minimum is `D=2` at `q=2Z`, with `r=R`, `s=(4Z+1)/R`, v odd. At `q=Z` the determinant is 4. For `R>5` there is no 3 anywhere in the prefix.
 * `H_ES(p)>T` in the seven-period convention of [z78 WILD_ES §6](../z78/WILD_ES.md), both orientations. Nevertheless p has an actual Type II solution of period between T and `2T` in chart II2.
 * **Either option:** (a) no `D=0` at **any** negative `q<p`, with infinitely many p per fixed prefix; or (b) `log p≪T` with absolute implied constant. No simultaneous size bound in (a). Thus an argument testing all these comparisons through any prescribed function of Z, including iterated exponentials of Z, need not have seen anything else at the minimum or found a solution by any of the period searches.
 
-Here is more information than the minimum. Within `q≤T`, **all** negative trials with `0<D<Z/R` are just the following two lists, subject to the displayed integrality, positivity and `r,s<q`. In both `q=Zh`; retain only that prefix.
+For `R=5`, the prefix contains `D=3` exactly at `q=3Z` if `3Z≤T`, and not at all otherwise. Within `q≤T`, **all** negative trials with `0<D<Z/R` are just the following two lists, subject to the displayed integrality, positivity and `r,s<q`. In both `q=Zh`, `(h,Z)=1`; retain only that prefix.
 
 1. `h|R+1`, `r=R`, `s=(1+hDZ)/R`.
 2. `i≥1`, `i≡4 mod R`, `s=(1+iZ)/R`, `h|s+1`, `r=R+iZ`, `D=i(s+1)/h`.
@@ -56,18 +59,20 @@ Let `π` have component 1 at every prime except Z, and component `g∈ℤ_Z^×` 
 
     g ≡ −R mod Z.                                                          (3)
 
-**Digit lemma.** For Z as in §1, outside the stated exceptional set, a proportion `1−o_R(1)` of the cylinder (3) lies on **no** ET class, at any period. If `R=221`, for all sufficiently large Z in (2) **the whole cylinder** on this line lies in a single ET class (depending on Z).
+**Digit lemma.** For `R≠221` as in §1, a proportion `1−o_R(1)` of the cylinder (3) lies on **no** ET class, at any period, as Z tends to infinity through non-exceptional primes in (2). The exceptions in `(X,2X]` are the union of level-one hits (`≪ X^{.98+o(1)}` by §3) and the Markov exceptions of (7) (`≪ X^{1−δ₀/2}` by §§4–5), giving `δ=δ₀/2=.00025`. If `R=221`, for all sufficiently large Z in (2) **the whole cylinder** on this line lies in a single ET class (depending on Z).
 
 We use exactly [Z66_UCOVER Lemma 1, §§2–2.2,4](../../Z66_UCOVER.md), including the counts there from Elsholtz–Tao §3, Prop. 1.7. For clarity write the portion needed here. A catch at some period implies one of the following generators at a level `k≥1`; put `N=Z^j`.
 
-* **F**, `j=k` odd: `4acd=Z^k f+1`, `f|a+c`, `Z∤f`, `g≡−a/c mod Z^k`. Conversely these data give a catch.
-* **E/D**, `j=k` odd, and **A**, `k≤j≤2k−1` (for A, `j=k+k₁`, `k−k₁` odd): use the Type II data
+Denote the source's families F, E/D and A by `G_F`, `G_E` and `G_A`, distinct from the numerical labels F,E in (4) and the determinant D.
+
+* `G_F`, `j=k` odd: `4acd=Z^k f+1`, `f|a+c`, `Z∤f`, `g≡−a/c mod Z^k`. Conversely these data give a catch.
+* `G_E`, `j=k` odd, and `G_A`, `k≤j≤2k−1` (for `G_A`, `j=k+k₁`, `k−k₁` odd): use the Type II data
 
       a+b=ce,      4abd=N+e,      F=4acd−1,      E=4bcd−1.                (4)
 
-  A catch requires `g≡−F` or `−E mod Z^k`, allowing both orders. Indeed `FE=4Nc²d+1`, so inversion just swaps the labels. For A the embedding in §2.2 of the cited note sends `(C,w,a′,d′)` to `(a,b,c,d)` in (4), hence `4a′d′C−1=F`.
+  A catch requires `g≡−F` or `−E mod Z^k`, allowing both orders. Indeed `FE=4Nc²d+1`, so inversion just swaps the labels. For `G_A` the embedding in §2.2 of the cited note sends `(C,w,a′,d′)` to `(a,b,c,d)` in (4), hence `4a′d′C−1=F`.
 
-We may order `a≤b` in (4). For bounds, each level has at most `O((Z^k)^{3/5+o(1)})` F-generators, `O((Z^k)^{2/5+o(1)})` E/D-generators, and `O((Z^j)^{2/5+o(1)})` A-generators per j. These are counts of all positive sextuples, with uniform `o(1)` as Z grows, as in the cited proof. Each compatible residue costs `Z^{1−k}` **conditional** on (3). Thus all `k≥4` together cost `o(1)` by geometric summation (worst exponent `3/5−k/5+o(k)`). At `k=2,3` all but the A terms `(k,j)=(2,3),(3,5)` also cost `o(1)`: in particular F and E/D are absent at 2. We need to exclude level one and to beat the estimates `Z^{6/5+o(1)}, Z^{2+o(1)}` on these two A terms, **inside one digit**.
+We may order `a≤b` in (4). For bounds, each level has at most `O((Z^k)^{3/5+o(1)})` generators of `G_F`, `O((Z^k)^{2/5+o(1)})` of `G_E`, and `O((Z^j)^{2/5+o(1)})` of `G_A` per j. These are counts of all positive sextuples, with uniform `o(1)` as Z grows, as in the cited proof. Each compatible residue costs `Z^{1−k}` **conditional** on (3). Thus all `k≥4` together cost `o(1)` by geometric summation (worst exponent `3/5−k/5+o(k)`). At `k=2,3` all but the `G_A` terms `(k,j)=(2,3),(3,5)` also cost `o(1)`: in particular `G_F` and `G_E` are absent at 2. We need to exclude level one and to beat the estimates `Z^{6/5+o(1)}, Z^{2+o(1)}` on these two `G_A` terms, **inside one digit**.
 
 ## 3. Level one: a small resultant and a binary norm
 
@@ -75,12 +80,12 @@ All big-O constants below may depend on R. Put `S=(4Z+1)/R`; for large Z both `R
 
     F=(Zc+a)/b ≤2Z+1
 
-since `c≤a+b` and `a≤b`. But `F≡3 (4)` and `F mod Z` must be R or S. The multiple of Z added to either is 2 modulo 4, impossible. This excludes both A and E/D.
+since `c≤a+b` and `a≤b`. But `F≡3 (4)` and `F mod Z` must be R or S. Write `F=R+mZ` or `F=S+mZ`. Since `Z≡3 (4)`, `m≡2 (4)`; positivity gives `m≥2`. Thus `F≥2Z+5`, impossible. This excludes both `G_A` and `G_E`.
 
-For an F-generator order `a≤c`. We may assume `(a,c)=1`: divide both by their gcd and multiply d by its square, since f is prime to that gcd. Set `w=(a+c)/f` and
+For a generator of `G_F` order `a≤c`. We may assume `(a,c)=1`: divide both by their gcd and multiply d by its square, since f is prime to that gcd. Set `w=(a+c)/f` and
 
-    e=4adw−Z,    l=4cdw−Z,
-    ec=Za+w,     la=Zc+w,     el=Z²+4dw².                               (5)
+    e=4adw−Z,    e′=4cdw−Z,
+    ec=Za+w,     e′a=Zc+w,     ee′=Z²+4dw².                             (5)
 
 We have `adw≪Z` (use `w(4ad−1)≤2Z`), and for one of `(A,B)=(R,1),(1,R)`,
 
@@ -96,19 +101,19 @@ Here `e=1` would give `a|3`, impossible. Write `a=4+t e`; then `t≥1` as `e≥5
 
     a=17,   c=(17Z+1)/13,   d=(Z+13)/68,   f=a+c.
 
-These are integers by (2); `4acd−1=Zf`, `a/c≡221 mod Z`, `Z∤f` for large Z. The F-generator proves the exceptional assertion. This does **not** give all p with just that digit: the other components on the line are 1.
+These are integers by (2); `4acd−1=Zf`, `a/c≡221 mod Z`, `Z∤f` for large Z. The generator of `G_F` proves the exceptional assertion. This does **not** give all p with just that digit: the other components on the line are 1.
 
 **All noncoincidences are sparse.** Count possible Z in `(X,2X]`.
 
 * If `w≥X^.02`, sum over `ad≪X^.98` and the divisors Z of `4B a²d−A≠0` (parity). This costs `X^{.98+o(1)}`.
 * Otherwise put `n=(Bae−Aw)/Z≠0`. If `ae≤X^{1.1}`, then `e≪X^.55`, `|n|≪X^.1`. For each `e,n,w`, `a|Aw−ne`, since `a(Be−4dwn)=Aw−ne`. This is nonzero by parity on the left. The divisor bound and `Z=(Bae−Aw)/n` give at most `X^{.67+o(1)}` choices.
-* If `ae>X^{1.1}`, write `Al−Be=jZ`. Since `l≥e`, `l≥Z` and `el≪X²`, now `dw(1+|j|)≪X²/(ae)≪X^.9`. For each `d,w,j`,
+* If `ae>X^{1.1}`, write `Ae′−Be=n′Z`. Since `e′≥e`, `e′≥Z` and `ee′≪X²`, now `dw(1+|n′|)≪X²/(ae)≪X^.9`. For each `d,w,n′`,
 
-      (2Be+jZ)²−(j²+4AB)Z²=16ABdw².
+      (2Be+n′Z)²−((n′)²+4AB)Z²=16ABdw².
 
   This costs `X^{o(1)}` choices, hence `X^{.9+o(1)}` altogether.
 
-For the uniform norm bound here and below, in `U²−D V²=M≠0` all quantities are polynomially bounded in X. For positive square D factor the left side over the integers. For nonsquare `D≠0` pass to the full quadratic integer ring: the principal ideal of `U+V√D` divides `(M)`, giving at most `τ(|M|)^{O(1)}` ideals by prime ideal factorization. Generators differ by units, with bounded torsion and in the real case `O(log X)` possible powers since both conjugate sizes are between reciprocal polynomial and polynomial and the absolute value of a real quadratic unit above 1 is uniformly bounded away from 1. This proves the claimed bound without any uniform estimate of class numbers.
+For the uniform norm bound here and below, in `U²−Δ₀ V²=m₀≠0` all quantities are polynomially bounded in X. For positive square Δ₀ factor the left side over the integers. For nonsquare `Δ₀≠0` pass to the full quadratic integer ring: the principal ideal of `U+V√Δ₀` divides `(m₀)`, giving at most `τ(|m₀|)^{O(1)}` ideals by prime ideal factorization. Generators differ by units, with bounded torsion and in the real case `O(log X)` possible powers since both conjugate sizes are between reciprocal polynomial and polynomial and the absolute value of a real quadratic unit above 1 is uniformly bounded away from 1. This proves the claimed bound without any uniform estimate of class numbers.
 
 ## 4. Higher contacts: the extra integer
 
@@ -133,11 +138,11 @@ For `(A,B)` as in (6), `A/B≡F mod Z` implies `A b≡B a mod Z` by `bF=Nc+a`. T
 
 At level two in the difficult size range the elementary count by `a,c,d` or by F in its class just touches the required exponent. Instead use `a,d,K`: fixing all but the **largest** of these gives an integer very close to a curve of controlled curvature. At level three use Z itself as abscissa and K as ordinate. It is important that (9) comes from an actual divisor split of the integer at that level.
 
-**Elementary spacing rule.** For `m=2,3`, suppose distinct integers z in an interval of length H have integer ordinates y with `|y−φ(z)|≤Δ`, and on their convex hull `λ≪|φ^(m)|≪λ`, with continuous derivative. If
+**Elementary spacing rule.** For `m=2,3`, suppose distinct integers z in an interval of length H have integer ordinates y with `|y−φ(z)|≤Δ`. On their convex hull assume `λ/C≤|φ^(m)|≤Cλ` with continuous derivative, `λ>0`, `C≥1`. Take `c=1/(2^{m+2} C)`. If
 
-    Δ/J^m=o(λ),      λ H^{m(m+1)/2}=o(1),
+    Δ≤c λ J^m,      λ H^{m(m+1)/2}≤c,
 
-there are `O_m(1+J)` points for `J≥1`. Otherwise pick `m+1` spaced by at least J. The m-th divided difference of their y's is nonzero of size `≍λ`, by the mean value theorem and the error bound. Multiplication by the Vandermonde gives the integer determinant with columns `1,z,…,z^{m−1},y`, of absolute value strictly between 0 and 1.
+there are `O_m(1+J)` points for `J≥1`. Otherwise pick `m+1` spaced by at least J. By the mean value theorem the m-th divided difference of φ has magnitude between `λ/(C m!)` and `Cλ/m!`. Replacing φ by y costs at most `2^m Δ/(m! J^m)≤λ/(4C m!)`, by bounding the absolute denominator at point i (indexed from 0) below by `J^m i!(m−i)!`. Multiplication by the Vandermonde gives the integer determinant with columns `1,z,…,z^{m−1},y`, of absolute value strictly between 0 and 1.
 
 ## 5. Proof of (7)
 
@@ -145,7 +150,7 @@ there are `O_m(1+J)` points for `J≥1`. Otherwise pick `m+1` spaced by at least
 
     φ(Z) = A Z⁴/(4ad) − B a/Z
 
-by `O(X^{−1+2η})`. The third derivative is `6A Z/(ad)+6B a/Z⁴ ≍ X/(ad)`. Apply the rule with `m=3`, `J=X^.01`, `H=X^.04`: the lower derivative bound is `≫X^{−1−4η}`, the upper `≪X^{−1+η}`. This costs `O(X^.97)` values of Z. Each Z gives at most one K, then b,e,c are determined from (9),(4). Sum over `O(X^{2+4η})` pairs.
+by `O(X^{−1+2η})`. The third derivative is `6A Z/(ad)+6B a/Z⁴ ≍ X/(ad)`. For each fixed pair take `λ=X/(ad)` and apply the rule with `m=3`, `J=X^.01`, `H=X^.04`. The worst bounds across pairs are `λ≫X^{−1−4η}` and `λ≪X^{−1+η}`, so both smallness conditions hold for large X. This costs `O(X^.97)` values of Z. Each Z gives at most one K, then b,e,c are determined from (9),(4). Sum over `O(X^{2+4η})` pairs.
 
 **k=2.** Now
 
@@ -169,7 +174,7 @@ In every case `|φ''|≍M/X²` on the hull of the points in the box. For K the p
 
 If `K<0`, then `|K|Z≤B a` and `a²d≪X³` at an actual point, whence `K²≪X/d` and the first factor stays bounded below throughout. Both positive functions are increasing, so have size `≍M` on the hull.
 
-Use the spacing rule with `m=2`, `J=X^.01`, `H=X^{1.04}/M`: the determinant upper bound is `O(X^{1.12}/M²)=o(1)`. The ordinate is unique at each Z by the error bound, and together with the two fixed integers determines b,e,c. The number of points is `O(M X^{−.03})`. Summing the boxes costs `X^{2+η−.03+o(1)}`. Including the discarded keys, this proves (7) for both k, e.g. with `δ₀=.0005`. This completes the digit lemma.
+Use the spacing rule with `λ=M/X²`, `m=2`, `J=X^.01`, `H=X^{1.04}/M`: the determinant upper bound is `O(X^{1.12}/M²)=o(1)`. The ordinate is unique at each Z by the error bound, and together with the two fixed integers determines b,e,c. The number of points is `O(M X^{−.03})`. Summing the boxes costs `X^{2+η−.03+o(1)}`. Including the discarded keys, this proves (7) for both k, e.g. with `δ₀=.0005`. This completes the digit lemma.
 
 ## 6. Every low determinant in the prefix
 
@@ -187,37 +192,37 @@ Count *all* D in the interval at once. For `ha≤L` the product must lie in the 
 
     ≪ε L^ε (L/Z+√L+Z)
 
-for every fixed `ε>0`. Each fixes the residue of g modulo `Z^k` by `−r`, so multiply by `Z^{1−k}`. Already at k=3 the exponent of Z is at most `−1/3+8ε/3`, and it decreases at least linearly for small ε. Sum over all odd k. We can therefore choose g satisfying this exclusion **and** the digit lemma. It can be taken irrational in the Z-adic field since the surviving set has positive measure.
+for every fixed `ε>0`. Each fixes the residue of g modulo `Z^k` by `−r`, so multiply by `Z^{1−k}`. Already at k=3 the exponent of Z is at most `−1/3+8ε/3`, and it decreases at least linearly for `0<ε<1/8`. Sum over all odd k. We can therefore choose g satisfying this exclusion **and** the digit lemma. It can be taken irrational in the Z-adic field since the surviving set has positive measure.
 
-**The remaining k=1.** Put `r=R+iZ` and `R s=1+j Z`, so `i≥0,j≥1` and `j≡4 mod R`. If `i=0`, we get the first list since `h|R+1` and `j=hD`. Otherwise
+**The remaining k=1.** Put `r=R+iZ` and `R s=1+i′ Z`, so `i≥0,i′≥1` and `i′≡4 mod R`. If `i=0`, we get the first list since `h|R+1` and `i′=hD`. Otherwise
 
-    R D h=i+R j+i j Z,      h | i−j.
+    R D h=i+R i′+i i′ Z,      h | i−i′.
 
-The second follows by subtracting `r+1` and `R(s+1)` and using `(h,Z)=1`. As `R D<Z`, `h>ij≥|i−j|`, so `i=j`. This gives the second list by `r+1=R(s+1)` and `rs−1=iZ(s+1)`. Conversely each list has `r≡R mod Z`, `s≡1/R mod Z`, `r≡s≡−1 mod h` (in list 1 use `(h,R)=1`), `(h,Z)=1`, and the stated determinant. The size restrictions make them the least representatives.
+The second follows by subtracting `r+1` and `R(s+1)` and using `(h,Z)=1`. As `R D<Z`, `h>ii′≥|i−i′|`, so `i=i′`. This gives the second list by `r+1=R(s+1)` and `rs−1=iZ(s+1)`. Conversely each list has `r≡R mod Z`, `s≡1/R mod Z`, `r≡s≡−1 mod h` (in list 1 use `(h,R)=1`), `(h,Z)=1`, and the stated determinant. The size restrictions make them the least representatives.
 
-In list 2, `D≥i≥4`. In list 1, D=1 would require `h≡4 mod R` and `h|R+1`, impossible. D=2 requires `h≡2 mod R`, so `h=2`, and indeed it works. For D=3 one needs `3h=4+mR` with `m=1,2` and hence `h|4−m`; this forces `R≤5`. Finally `h=1,D=4` works. On transfer to a prime in the progression the quotient `v=(p+R)/(2Z)` at the minimum is odd since `p+R≡2 mod 4`. This proves the claimed prefix description.
+In list 2, `D≥i≥4`. In list 1, D=1 would require `h≡4 mod R` and `h|R+1`, impossible. D=2 requires `h≡2 mod R`, so `h=2`, and indeed it works. For D=3 one needs `3h=4+mR` with `m=1,2` and hence `h|4−m`; this forces `R=5,h=3`, which works if `3Z≤T`. Finally `h=1,D=4` works. On transfer to a prime in the progression the quotient `v=(p+R)/(2Z)` at the minimum is odd since `p+R≡2 mod 4`. This proves the claimed prefix description.
 
 ## 7. Realizing the prefix at actual primes
 
-Impose `p≡π mod lcm(1,…,T)` (coordinatewise). Choose a prime `f≡23 (48)` in `(T,2T]`, possible by fixed-AP PNT, and impose `3p≡−2 mod f`. This defines one reduced class modulo `M=f lcm(1,…,T)`. Every prime in the class exceeds T since all primes through T divide M. By Linnik and Chebyshev its least prime has `log p≪T`. It is 1 modulo 840 and the least nonresidue and the whole prefix in §6 are as stated. Every ET period through T was excluded by π. For an independent solution take
+Impose `p≡π mod lcm(1,…,T)` (coordinatewise). Choose a prime `f₀≡23 (48)` in `(T,2T]`, possible by fixed-AP PNT, and impose `3p≡−2 mod f₀`. This defines one reduced class modulo `M₀=f₀ lcm(1,…,T)`. Every prime in the class exceeds T since all primes through T divide M₀. By Linnik and Chebyshev its least prime has `log p≪T`. It is 1 modulo 840 and the least nonresidue and the whole prefix in §6 are as stated. The period m in [z78 WILD_ES §6](../z78/WILD_ES.md) is the class modulus in each row. Thus for `m≤T`, p agrees modulo m with π, which lies on no ET class **at any period** by the §2 digit lemma and our choice in §6. For an independent solution take
 
-    a=2,   c=3,   d=(f+1)/24,   e=(p+16d)/f,   b=3e−2.
+    a=2,   c=3,   d=(f₀+1)/24,   e=(p+16d)/f₀,   b=3e−2.
 
-Here `4acd−1=f`, d is odd, e is integral since `16d≡2/3 mod f`, and `4abd=p+e`, `a+b=ce`. Thus `abd,pacd,pbcd` are ordinary ES denominators. This is the II2 row of period f. Unlike `p≡−1 mod f`, this terminal condition does not impose determinant zero.
+Here `4acd−1=f₀`, d is odd, e is integral since `16d≡2/3 mod f₀`, and `4abd=p+e`, `a+b=ce`. Thus `abd,pacd,pbcd` are ordinary ES denominators. This is the II2 row of period f₀. Unlike `p≡−1 mod f₀`, this terminal condition does not impose determinant zero.
 
-**Excluding zero globally, with M fixed.** This is the classical half-dimensional sieve with a parity tail, cf. [z108 SEEDS §4](../z108/SEEDS.md) for a more elaborate version at a different shift. Put `x=(p+1)/2`. It is `1 mod 4` and coprime to M: at Z use `R>1`, at f use `3p≡−2`, and at other odd primes use π. Having no prime `3 mod 4` in x is equivalent to no `D=0` at any negative label: for an odd prime `l|p+1`, `l<p` and `(l/p)=(−1/l)`, and 2 is positive.
+**Excluding zero globally, with M₀ fixed.** This is the classical half-dimensional sieve with a parity tail, cf. [z108 SEEDS §4](../z108/SEEDS.md) for a more elaborate version at a different shift. Put `x=(p+1)/2`. It is `1 mod 4` and coprime to M₀: at Z use `R>1`, at f₀ use `3p≡−2`, and at other odd primes use π. Having no prime `3 mod 4` in x is equivalent to no `D=0` at any negative label: for an odd prime `l|p+1`, `l<p` and `(l/p)=(−1/l)`, and 2 is positive.
 
-Take `Y<p≤2Y` in this fixed class. Sieve away the primes `l≡3 (4)`, `l∤M`, dividing x through `z=Y^{1/2−ε}`, for a small fixed `0<ε<.02`. The sifted count is
+Take `Y<p≤2Y` in this fixed class. Sieve away the primes `l≡3 (4)`, `l∤M₀`, dividing x through `z=Y^{1/2−ε}`, for a small fixed `0<ε<.02`. The sifted count is
 
-    ≫_M √ε Y/(log Y)^{3/2},
+    ≫_{M₀} √ε Y/(log Y)^{3/2},
 
-with the implied constant independent of small ε for sufficiently large Y depending on both. Indeed the local factor removed is `1/(l−1)`, so the product has order `(log z)^{−1/2}` by Mertens in fixed progressions. Use the classical lower semilinear sieve at level `Y^{1/2−ε/2}`: at `s=(1/2−ε/2)/(1/2−ε)` its coefficient `2√(exp(γ)/(πs)) asinh√(s−1)` is `≫√ε`. The fixed-AP Mertens bound gives the dimension hypothesis (ratio at most `(log v/log u)^{1/2}(1+O_M(1/log u))` between u and v), and Bombieri–Vinogradov absorbs the errors over moduli `M d` at this level, since each squarefree d tested prescribes one reduced class.
+with the implied constant independent of small ε for sufficiently large Y depending on both. Indeed the local factor removed is `1/(l−1)`, so the product has order `(log z)^{−1/2}` by Mertens in fixed progressions. Use the classical lower semilinear sieve at level `Y^{1/2−ε/2}`: at `s=(1/2−ε/2)/(1/2−ε)` its coefficient `2√(exp(γ)/(πs)) asinh√(s−1)` is `≫√ε`. The fixed-AP Mertens bound gives the dimension hypothesis (ratio at most `(log v/log u)^{1/2}(1+O_{M₀}(1/log u))` between u and v), and Bombieri–Vinogradov absorbs the errors over moduli `M₀ d` at this level, since each squarefree d tested prescribes one reduced class.
 
 Any remaining unwanted factors must be exactly two with multiplicity by `x≡1 (4)` and size. Write `x=m r t` with r,t primes above z, `m≤2Y^{2ε}` supported on primes `1 mod 4`. For each m,r an upper-bound sieve on t with t and `2mrt−1` prime, dropping the progression condition, costs at most
 
     ≪ Y/(mr log²Y) ∏_{l|2mr}(1+C/l)
 
-with absolute constants. Indeed the interval length bound `2Y/(mr)` is `≥z` when relevant, with two distinct forbidden classes off `2mr`; use the elementary dimension-two upper sieve through a sufficiently small fixed power of Y (integer remainders `O(2^ω(d))` at level `Y^.2` suffice). Sum r in `[z,2Y/z]` at reciprocal cost `O(ε)` by Mertens, and m by the split-prime Euler product at cost `O(√(ε log Y))`, including the displayed weights. Thus the tail is `O(ε^{3/2}Y/(log Y)^{3/2})`. Taking ε small in terms of M proves option (a). Nothing here excludes an untested determinant one.
+with absolute constants. Indeed the interval length bound `2Y/(mr)` is `≥z` when relevant, with two distinct forbidden classes off `2mr`; use the elementary dimension-two upper sieve through a sufficiently small fixed power of Y (integer remainders `O(2^ω(d))` at level `Y^.2` suffice). Sum r in `[z,2Y/z]` at reciprocal cost `O(ε)` by Mertens, and m by the split-prime Euler product at cost `O(√(ε log Y))`, including the displayed weights. Thus the tail is `O(ε^{3/2}Y/(log Y)^{3/2})`. Taking ε small in terms of M₀ proves option (a). Nothing here excludes an untested determinant one.
 
 ## 8. Leaving the completion arbitrary (conditional)
 
@@ -225,11 +230,11 @@ Can one complete **one** expression read from the unique prefix minimizer, witho
 
 **Additional result.** Assume the quantitative Hardy–Littlewood conjecture in this form: any fixed admissible list of m pairwise nonproportional integer affine linear forms of positive slope takes simultaneous prime values at `≫ X/(log X)^m` arguments in `(X,2X]`. Fix R,Z and a surviving π as above. There is a sequence of increasing primes converging profinitely to π, satisfying §1(a) for prefixes T tending to infinity, **without the Linnik size bound**, such that for every fixed `f∈ℚ(P)` only finitely many of the primes have any solution containing `f(p)`. This includes any fixed rational expression of the displayed minimizer's `p,q,r,s,u,v` (fixed R,Z), with unrestricted integral completion. The starting index depends on f. In particular every fixed level on all three faces eventually misses. No test on p of unbounded complexity is excluded.
 
-This follows the one-coordinate argument of [z86 WILD §4](../z86/WILD.md), but **includes** its withdrawn exceptional shape `P D(P), D(0)=1/4` by using a quantitative instead of qualitative prime-tuples input. The inverse-face calculation below adapts [z121 CROSS §4](../z121/CROSS.md). We give details to separate the two hypotheses. The polynomial exclusion alone uses just an ET-avoiding profile equal to 1 off Z with irrational Z-component. The special digit gives the simultaneous minimum assertions and the absence of the three classical factor tests below.
+The [z86 correction](../../data/z86/xreview/REVIEW_WILD_SUPPLEMENT_OPUS.md) §3.2 **stands for the original construction** in [z86 WILD §4](../z86/WILD.md). We remove its exception `P D(P), D(0)=1/4` here only for the family above. In this exceptional case, constant reduced numerator A needs the extra forms `pk+1`, for which qualitative Dickson suffices. Affine nonconstant A uses quantitative Hardy–Littlewood abundance; the inverse-face calculation adapts [z121 CROSS §4](../z121/CROSS.md). For degree at least two, the reduction to bounded first gap needs neither hypothesis (we still use the stripped-form construction to exclude bounded gaps on the sequence). The special digit gives the simultaneous minimum assertions and the absence of the three classical factor tests below.
 
 **No polynomial triple.** Along primes tending to π, no fixed polynomial triple over ℚ can work infinitely often. Otherwise the identity holds in `ℚ(P)`, integrality is periodic on the integers, and positivity eventual. There would be a primitive progression through π solvable by polynomials. By Elsholtz–Tao Prop. 1.9 in the form of [Cited Theorem ET19](../../paper/es-coverings-note.tex), its large primes would lie in finitely many ET classes. Pass to a smaller progression through π missing them and apply Dirichlet. Also, a rational function integral at infinitely many integers tending to infinity must be a polynomial: after polynomial division the proper part tends to zero and the polynomial part takes values on a fixed rational grid.
 
-**Setup of the sequence.** At stage T impose §7's congruences, retaining the independent prime f there. For every integer `1≤k≤T/4` take the two forms `p+k, pk+1` (once only at k=1). At each prime `l≤3T+Z+10` **except f**, prescribe p close enough to π to fix all valuations of these forms. Neither vanishes at the indicated components. At f use only §7's condition: `3k−2` and `3−2k` are nonzero of magnitude below f. Strip the resulting fixed prime powers, and ask that p and each stripped form be prime simultaneously. These are nonproportional affine forms in the progression parameter. Take the progression step with high enough valuations that their coefficients and constants are integral and that they stay units at all the indicated small primes. Outside that support the leading coefficients are units (all prime factors of k were included), and there are fewer forbidden roots than residues. Thus the tuple is admissible. For each fixed k the stripped part is eventually constant: off Z it is the corresponding part of `1+k`, and the valuation at Z stabilizes by irrationality. At the moving prime f it would be zero even at π. Below we select late enough prime values at each stage, using quantitative abundance only to avoid sparse exceptional completions.
+**Setup of the sequence.** At stage T impose §7's congruences, retaining the independent prime f₀ there. For every integer `1≤k≤T/4` take the two forms `p+k, pk+1` (once only at k=1). At each prime `l≤3T+Z+10` **except f₀**, prescribe p close enough to π to fix all valuations of these forms. Neither vanishes at the indicated components. At f₀ use only §7's condition: `3k−2` and `3−2k` are nonzero of magnitude below f₀. Strip the resulting fixed prime powers, and ask that p and each stripped form be prime simultaneously. These are nonproportional affine forms in the progression parameter. Take the progression step with high enough valuations that their coefficients and constants are integral and that they stay units at all the indicated small primes. Outside that support the leading coefficients are units (all prime factors of k were included), and there are fewer forbidden roots than residues. Thus the tuple is admissible. For each fixed k the stripped part is eventually constant: off Z it is the corresponding part of `1+k`, and the valuation at Z stabilizes by irrationality. At the moving prime f₀ the valuation would be zero even at π. Below we select late enough prime values at each stage, using quantitative abundance only to avoid sparse exceptional completions.
 
 In particular `(p+1)/2`, `(p+4)/5`, `(4p+1)/5` are all primes `1 mod 4` for large T by the prescribed valuations at π (Z divides none), so all three classical `3 mod 4` factor tests miss, including the global determinant-zero test.
 
@@ -274,4 +279,12 @@ Finally enumerate the countably many exceptional affine polynomials A. At each s
 
 ## 9. Remaining question
 
-On §7(a)'s primes, the **global** minimum is either 1 or 2. Thus merely enlarging the prefix as a function of Z cannot settle the next step. A sharper test: on that family, is there always a negative cost-one label `q>T` for which at least one of the three letters `r,s,v` is bounded by a fixed power of `log p`? This asks for a real far-away reversal, not a local completion of the short label `2Z`. Even without a bound on the letters, no existence argument is supplied here. At fixed letter the stripped-form construction of §8 can already defeat this approach under prime tuples: fixing r or s makes q a divisor of `p+r` or `ps+1`, and fixing v makes `vs−1` a divisor of `p+v`. A divisor thus comes from a finite polynomial list; the remaining two letters follow by division and must be polynomial along an infinite successful subsequence. The negative three-letter decoder then gives a polynomial ES triple (choose a fixed slot on a subsequence), impossible. So individual fixed letters cannot replace the growing bound in this test. The additional absence of primes `3 mod 4` dividing `p+4` or `4p+1` in §8 is only conditional; a second concrete test is to remove this hypothesis for simultaneous avoidance of those factors and determinant zero with a given prefix.
+On §7(a)'s primes, the **global** minimum is either 1 or 2. Thus merely enlarging the prefix as a function of Z cannot settle the next step. A sharper test: on that family, is there always a negative cost-one label `q>T` for which at least one of the three letters `r,s,v` is bounded by a fixed power of `log p`? This asks for a real far-away reversal, not a local completion of the short label `2Z`. Even without a bound on the letters, no existence argument is supplied here.
+
+**Fixed letters (CONDITIONAL on qualitative Dickson).** Only stripped-form primality and the no-polynomial-triple argument of §8 are needed, not quantitative abundance. At **D=1**, fixing r or s makes q a divisor of `p+r` or `ps+1`. For fixed v, use the identity from (1)
+
+    D(p+v)=(D−1)(v−r)+r(vs−1).
+
+Thus `p+v=r(vs−1)` at D=1; this last divisibility is not assumed for general D. In each case the indicated divisor comes from a finite polynomial list, and the remaining two letters follow by division and must be polynomial along an infinite successful subsequence by the grid argument. The negative three-letter decoder [DEDEKIND_ES Thm 4.5](../../DEDEKIND_ES.md) then gives a polynomial ES triple (choose a fixed slot on a subsequence), impossible. So individual fixed letters cannot replace the growing bound in this test.
+
+The additional absence of primes `3 mod 4` dividing `p+4` or `4p+1` in §8 is only conditional; a second concrete test is to remove this hypothesis for simultaneous avoidance of those factors and determinant zero with a given prefix.
