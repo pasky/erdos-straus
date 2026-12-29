@@ -4,11 +4,11 @@
 
 Result: At a sufficiently large hard prime with a divisor `m≡11 (20)` of `5p+1` in `[1024 p^.1,p^.124]`, one can prepend a power-sized strict decrease to [THREE](../z131/THREE.md), giving four strict whole-debt decreases (§§2–3). This branch occurs on a positive relative proportion in each hard class (§4), not necessarily on a positive proportion without the easier exits there.
 
-Result (§5): At almost all hard primes a common gcd supplies `(log p)^{log 2−o(1)}` distinct locked full-credit debts above `exp(log p/(log log p)⁵)` and a final strict decrease to three. On a positive proportion in each hard class one can have this many debts at power scale and any fixed number of power-factor decreases, followed by either three or the §3 tail (not both in succession).
+Result (§§5–6): At almost all hard primes a common gcd supplies `(log p)^{log 2−o(1)}` distinct locked full-credit debts above `exp(log p/(log log p)⁵)` and a strict decrease to three; one can also reserve a classical payment to finish at one with a different gcd. On a positive proportion in each hard class one can have this many debts at power scale and any fixed number of power-factor decreases, followed by either this ending or the §3 tail (not both in succession). On the residual inputs of §6 the full-credit quotient-five minimum is exactly three when (7) applies.
 
-Label: §1 PROVED, elementary. §§2–3 CONDITIONAL on exactly the input stack of [THREE](../z131/THREE.md) §§0–2 (including INTERSECT (1),(9), SIDESTEP (4), the adaptations of Hughes arXiv:2612.15815v1 proof internals and Dirichlet GRH, external Lean check of the latter reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), plus classical GRH prime-character bounds, Mertens, CRT and Bonferroni. Only §2's modified MESH supply and the new prefix are needed for two strict decreases here (PROVED relative to MESH's §0 inputs, reciprocity and Bonferroni; no Hughes). §4 density and §5 up to and including debt three PROVED relative to Bombieri–Vinogradov, fixed-AP PNT, partial summation and elementary moments. Only §5's alternative tail uses §§2–3 with their labels.
+Label: §1 PROVED, elementary. §§2–3 CONDITIONAL on exactly the input stack of [THREE](../z131/THREE.md) §§0–2 (including INTERSECT (1),(9), SIDESTEP (4), the adaptations of Hughes arXiv:2612.15815v1 proof internals and Dirichlet GRH, external Lean check of the latter reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), plus classical GRH prime-character bounds, Mertens, CRT and Bonferroni. Only §2's modified MESH supply and the new prefix are needed for two strict decreases here (PROVED relative to MESH's §0 inputs, reciprocity and Bonferroni; no Hughes). §4 density and §§5–6 including the reserved payment PROVED relative to Bombieri–Vinogradov, fixed-AP PNT, partial summation and elementary moments. Only §5's alternative tail uses §§2–3 with their labels.
 
-Scope: At each selected level the displayed lift attains the unrestricted minimum over both types; its credit pays the preceding debt. Not a minimum over levels, not inherited credit at every step. No claim for primes lacking the respective divisors, no guaranteed payment of the terminal debt or proof of ES. Ineffective, numerically vacuous as in THREE.
+Scope: At each selected level the displayed lift attains the unrestricted minimum over both types; its credit pays the preceding debt. Not a minimum over levels, not inherited credit at every step. No claim for primes lacking the respective divisors, no guaranteed payment of the terminal debt in (6) or proof of ES in general. The payment in §6 uses its own classical divisor, not merely (4). Ineffective, numerically vacuous as in THREE.
 
 Review: none.
 
@@ -21,9 +21,9 @@ STATUS delta: none.
 |F1 odd squares|No split auxiliary t of class 3 mod 4 at an odd unit square. The terminal prime twist also uses p.|
 |F2 numerator eight|The coefficient 4 is square; the displayed labels and parities are for 4 only. No prediction at 131,241.|
 |F3 composites|Prime p in the twists and coprimalities. No prediction at 4545.|
-|F4 restricted|Not even a triple from the chain, no restricted prediction at 409,2521,3361.|
+|F4 restricted|Not a triple from (6). The §6 exit is a classical divisor condition at large p; no prediction at 409,2521,3361.|
 
-All sampling for the chain, including near squares, fixes p. Its large counts are of unpaid minima. Averaging p in §4 is only to locate the branch. A final divisor at a tied modulus is not inferred.
+The pointwise criteria, including near squares, fix p. Their large counts are of unpaid minima. Averaging p in §§4–6 locates subfamilies; it does not supply a tied divisor at any prescribed p.
 
 ## 1. A dual Type II lock
 
@@ -157,3 +157,21 @@ Their sizes and the ratio of the smallest element of each higher group to the la
 ### 5.3. Almost all inputs with one common d
 
 At relative density one in each hard class one can take `(log p)^{log 2−o(1)}` distinct y in (7) **above** `exp(log p/(log log p)⁵)` and end at 3, without imposing (4) or appending §3. Use the same small products B and instead require one prime m in `(Z₃,Z₂]`, `m≡11 (20)`, and one prime `r₀` in `(2 Z₅,Z₄]`, `r₀≡1 (5)`, both dividing `5p+1`. Each exists with relative probability tending to one: the same two-moment proof gives mean asymptotic to `log(w₀)/φ(20)` and `log(w₀)/φ(5)` respectively, and variance of the order of the mean. Now `a=r₀ B` works since `3 Z₄ Z₇<√Z₃`. The lower bound with p in place of Y follows from `log p−U≤log 2`. No estimate here forces a suitable m or large d-divisor on every input.
+
+## 6. Paying separately and the residual cost of three
+
+For a full-credit lift write `x=Fd`, `u=d z`, so that d is its actual gcd. Put `α=1` in II and `α=p` in I. Multiplying the congruence by `p/T` and using `4x≡p (k)` gives
+
+    h=(1+α d z²)/k ∈ ℕ,       (4F h−α z²)d=p h+1.                  (8)
+
+Here h is the **quotient**, not the price `Fu` of CHARGE. Every (7) uses `h=5`.
+
+**A reserved exit (director's observation).** Both distribution statements §§5.2–3 still hold if we require also a prime `m′≡19 (20)` in `(Z₇,Z₆]` dividing `5p+1`. The same two moments used in §5.3 give mean asymptotic to `log(w₀)/φ(20)` and variance of its order, so this extra event holds off a relative `o(1)` in each hard class. It is disjoint in prime support from m and **every** y in the constructed lists, including 3. Thus `d′=(5p+1)/m′` is divisible by all these y. Use (3) at `h=5`, `y=1`, `G′=(m′+1)/20`: the level `k′=(d′+1)/5=4G′d′−p` is direct, and the lift with `u=d′` at `x′=G′d′` pays, at minimum one. It can follow 3 or replace it. The gcd has changed. This is simply the classical payment
+
+    4/p = 1/x′ + 1/(5p x′) + 1/(5p G′).
+
+It would work without any of the earlier levels. This concerns the distribution results, **not** arbitrary p satisfying (4), and does not append a payment after z in (6).
+
+**A sharp residual statement.** Suppose instead `p≡1 (5)` and all prime factors of `(5p+1)/6` are `1 (5)`, as in [z127 WILD](../z127/WILD.md) §2. Assume the criterion of §5.1. Among full-credit lifts of **either** type with quotient five the smallest debt is exactly **3**, even if one requires each candidate to minimize without restrictions at its own level. Indeed at `h=5` the factor `4F h−α z²` in (8) is positive and cannot be divisible by 4, since `5p+1≡2 (4)`. Hence z must be odd. At `z=1` it is `−1` or `−p mod 20`, in particular `4 mod 5`. But the divisors of `5p+1` have residues only `1,2,3 mod 5`, by separating 6. Equation (7) at 3 supplies attainment. Thus even the freedom of all divisor choices in this full-credit quotient cannot close the last move here. This does not classify cheap lifts with another quotient or credit, and it does not assert a positive density for the residual hypotheses.
+
+For instance, a change to quotient two **does** pay the preceding 3 whenever `(2p+1)/3` has a divisor `M≡7 (8)`: (3) works at `h=2`, `G=(M+1)/8`, `d=(2p+1)/M`, `y=1`, with `3|d` and `k=(1+d)/2<p`. For this particular exit to fail the primes of `(2p+1)/3` must all lie in `{1,3}` or all in `{1,5}` modulo 8, since a 7 or a product of a 3 and a 5 would work. We have no contradiction between this requirement and the residual condition at five.
