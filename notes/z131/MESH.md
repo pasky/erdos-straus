@@ -4,11 +4,11 @@
 
 Result: At every sufficiently large hard prime, use `w=log log p`, `η=w^−.02`, block count and moment order `⌈w^.1⌉`, and fill the profile at density 1. In any class modulo `B≤(log p)^.01`, actual first arrivals retain a share `≥exp(−o(w/log w))` of the total local-divisor weight. This tolerates deletions on the `exp(−c w/log w)` scale, **in that weight**. A squarefree first correction `g₀≤log p` costs at most an additional factor `g₀` in the weighted lower bound.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, Mertens, Chebyshev's upper bound for primes, CRT, Stirling, Erdős–Turán, Cauchy–Schwarz, Markov, Bonferroni and [z129 CHARGE](../z129/CHARGE.md) §3's elementary unrestricted lock. No effective onset. We adapt [DENSE](DENSE.md) §§1–3, [FLIP](FLIP.md) §3.1 F-only and [COUNT](COUNT.md) §§2–3 at `7af65bd99` (see also [MICRO](MICRO.md) §2 for a fixed twist). We do **not** substitute growing parameters into their fixed-parameter conclusions. No reliance on a signed two-shift estimate or any subsequent exit.
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate as in [z129 SIGN](../z129/SIGN.md) §2, character orthogonality and partial summation (including prime counts in progressions under GRH), Mertens, Chebyshev's upper bound for primes, CRT, Stirling, Erdős–Turán, Cauchy–Schwarz (including the second-moment lower bound), Markov, Bonferroni, elementary binary entropy and cofactor bounds and [z129 CHARGE](../z129/CHARGE.md) §3's elementary unrestricted lock. No effective onset. We adapt [DENSE](DENSE.md) §§1–3, [FLIP](FLIP.md) §3.1 F-only and [COUNT](COUNT.md) §§2–3 at `7af65bd99` (see also [MICRO](MICRO.md) §2 for a fixed twist). We do **not** substitute growing parameters into their fixed-parameter conclusions. No reliance on a signed two-shift estimate or any subsequent exit.
 
-Scope: Jointly selected levels, at a **fixed** p. An exhibited minimizer at the second level credits the whole first minimum, not a result about all minimizers. Only one strict drop, no compactness, no minimum over levels or ES conclusion. `exp(−o(w/log w))` is not a lower bound for ordinary density of these arrivals. The share stated without the `g₀` loss takes `g₀=1`.
+Scope: Jointly selected levels, at a **fixed** p. The exhibited second minimizer has credit H; every second minimizer has credit a multiple of H (§2). Only one strict drop (`H>4b`), no compactness, no minimum over levels or ES conclusion. The share stated without the `g₀` loss takes `g₀=1`. The ordinary density bound after deletion, `L^{−(2 log 2−1)−o(1)}`, is weaker than COUNT's `L^−.2222` for multiples of B or `L^−.16` in classes, for different arrival profiles. The gain is the weighted deletion interface, not a better unweighted count. Numerically vacuous: already `L^.09>64` is used at the largest B, and even `w^.98<.002w/log w` in (4) requires `w>exp(600)` on the large-w branch.
 
-Review: none.
+Review: Cross-lab Opus [A](../../data/z131/xreview/REVIEW_MESH_OPUS.md) `1f0777176` and [B](../../data/z131/xreview/REVIEW_MESH_OPUSB.md) `cf9f8d3eb`, both ACCEPT-WITH-FIXES at `dd56f954c`. Both checked §§1–5 by hand, including the CHARGE interface, growing pivot constants, CRT errors, weight and deletion bounds. A replayed 160 toy pairs of minima (99 satisfying the lock inequalities), 30 negative controls and 1,050 CRT Fourier checks. B replayed 300 Fourier checks and 70 algebra/minimum toys (none satisfying the lock inequalities; 69 in range for the second level, 40 matching both minima). Both checked elementary moment inequalities numerically. No independent audit of GRH, the inherited prime estimates or CHARGE proof, numerical realization of the asymptotics, downstream uses or priority. Post-review edits not independently re-reviewed.
 
 Triage: NULL (partial descent input).
 
@@ -34,7 +34,7 @@ Use positive integers throughout, natural logs, and
     L=log p,   w=log L,   X=p^.05,   η=w^−.02,   S=1−η,
     N=⌈w^.1⌉,   h=S/N,   j=⌊hw⌋,   a=j/(hw),   J=Nj.
 
-Let M be all primes in `[L^C,exp(L^S)]` except any set of reciprocal sum at most `w^.4`, where `C≥20` is any fixed constant, e.g. `10^9`. Use N successive blocks of width h in `(log log r)/w ∈[0,S]`, right-closed. Thus it is permissible to omit `⌈w^.3⌉` bands `(exp(y),exp(2y)]` by Mertens, also all primes dividing any `1+64pg₀s²` with `1≤s≤L` (at most `O(L²)` primes altogether). All removals defining M are fixed before b varies. A profiled P is squarefree on M with exactly j primes in each block. Even `j≥1` is not enough for the proof: e.g. we use `hw≫log(Cw)+w^.4` with ratio tending to infinity.
+Let M be all primes in `[L^C,exp(L^S)]` except any set of reciprocal sum at most `w^.4`, where `C≥20` is any fixed constant, e.g. `10^9`. Use N successive blocks of width h in `(log log r)/w ∈[0,S]`, right-closed. Thus it is permissible to omit `⌈w^.3⌉` bands `(exp(y),exp(2y)]` by Mertens, also all primes dividing any `1+64pg₀s²` with `1≤s≤L` (at most `O(L²)` primes altogether). These optional exclusions serve downstream interfaces; all removals defining M are fixed before b varies. A profiled P is squarefree on M with exactly j primes in each block. Even `j≥1` is not enough for the proof: e.g. we use `hw≫log(Cw)+w^.4` with ratio tending to infinity.
 
 Take **any** squarefree `1≤g₀≤L`, any integer `1≤B≤L^.01` and any class v mod B. On `ℬ={X<b<2X : b≡v mod B}` set
 
@@ -55,19 +55,19 @@ In particular `H>4b`. Let A be the set of arrivals in ℬ.
 
     ν(A) ≥ g₀⁻¹ exp(−w^.98−O(w^.4)),        ν(ℬ) ≤ exp(O(w^.9)).     (1)
 
-Here are the component estimates, usable also for deletions. Let `m_i` be the number of **distinct** prime divisors of F in block i, `t_i=m_i/(hw)`, and use `0 log 0=0`:
+Here are the component estimates, usable also for deletions. Let `m_i` be the number of **distinct M-primes** dividing F in block i, `t_i=m_i/(hw)`, and use `0 log 0=0`:
 
     D(z)=1−z+z log z,       I(t)=∑_i h D(t_i),
     H_a(z)=z log z−a log a−(z−a) log(z−a)       (z≥a),
     Δ(t)=max_{0≤s≤N} ∑_{i≤s} h [H_a(t_i)−1].
 
-Only use Δ for `W>0`, hence `t_i≥a`. For each profile with `∑ m_i≤100w`,
+Only use Δ for `W>0`, hence `t_i≥a`. For every such profile `Δ(t)≤I(t)` without exception (§4). For each profile with `∑ m_i≤100w`,
 
     μ(profile t) ≤ exp(−w I(t)+O(w^.4)).                              (2)
 
 Except for a set of total `ν`-cost `O(L^−30)`, all b with `W>0` satisfy
 
-    ∑ m_i≤100w,     W(b) ≤ exp(w Δ(t)+O(w^.9)),     Δ(t)≤I(t).       (3)
+    ∑ m_i≤100w,     W(b) ≤ exp(w Δ(t)+O(w^.9)).                     (3)
 
 The number of such count profiles is `exp(O(w^.1 log w))`. In particular `I(t)` is **not** restricted to typical profiles in (2)–(3).
 
@@ -76,7 +76,7 @@ The number of such count profiles is `exp(O(w^.1 log w))`. In particular `I(t)` 
     ν(A∖E) ≥ ½ g₀⁻¹ exp(−w^.98−O(w^.4)),
     μ(A∖E) ≥ L^{−(2 log 2−1)−o(1)}.                                 (4)
 
-This also holds for deletion of a fraction `≤exp(−c d_*)` of `ν(ℬ)`, or e.g. if `μ(E∩{profile t})≤exp(−w I(t)−c d_*)` for every profile in (3). The unnormalized count in (4) has the extra factor `X/B`. The first bound in (4) still works for larger `g₀≤L` if the absolute ν-deletion allowance is divided by `g₀`; we do not then assert the second bound. The power bound for μ is proved in §5. In particular at `g₀=1`, `B` may be a product of `⌊.002w/log w⌋` primes in `(w²,2w²]` prescribing `B|b`, since `log B≤(.004+o(1))w`.
+This also holds for deletion of a fraction `≤exp(−c d_*)` of `ν(ℬ)`, or e.g. if `μ(E∩{profile t})≤exp(−w I(t)−c d_*)` for every profile in (3). A global unweighted deletion `μ(E)≤exp(−c d_*)` is **not** covered: these estimates permit the arrival weight to concentrate on a doubled profile of ordinary mass `L^{−S D(2)+o(1)}` (§5). The unnormalized count in (4) has the extra factor `X/B`. The first bound in (4) still works for larger `g₀≤L` if the absolute ν-deletion allowance is divided by `g₀`; we do not then assert the second bound. The power bound for μ is proved in §5. In particular at `g₀=1`, `B` may be a product of `⌊.002w/log w⌋` primes in `(w²,2w²]` prescribing `B|b`, since `log B≤(.004+o(1))w`.
 
 ## 2. Supply with a prescribed squarefree coefficient
 
@@ -112,7 +112,7 @@ These are actual arrivals. Integrality of `k₁` follows by multiplying its nume
 
     x₁=H V,       m V=p+(H/g₀)b²,       (V,b)=1.
 
-In particular `gcd((H/g₀)b,x₁/g₀)=H/g₀` regardless of common primes of H and b. In CHARGE §3 notation `R=Gu²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, both displayed debts are `≤p^{.05+o(1)}` and `k≥p^{.95−o(1)}`. Both left sides of CHARGE (2) are `≤p^{.7+o(1)}`; G is squarefree. This proves unrestricted minimality.
+In particular `gcd((H/g₀)b,x₁/g₀)=H/g₀` regardless of common primes of H and b. In CHARGE §3 notation `R=Gu²≤p^{.2+o(1)}`, `x/k≤p^{.05+o(1)}`, both displayed debts are `≤p^{.05+o(1)}` and `k≥p^{.95−o(1)}`. Both left sides of CHARGE (2) are `≤p^{.7+o(1)}`; G is squarefree. This proves unrestricted minimality. At `k₁`, CHARGE's `D=H/g₀`, `W=b`. Its §3 equality case gives every minimizer as Type II with coefficient `g₀e²` and credit `g₀eD=eH` for some positive integer e, not necessarily the displayed representation.
 
 Only `O(1)` primes `q=p^{.05−o(1)}` divide `F≪pL` for the same b over **all** the P. For each q the P lie in `(32X/q,64X/q]`. Counting each tuple `(P,q,b)` once therefore yields
 
@@ -134,7 +134,7 @@ A squarefree product of `O(w)` M-primes has logarithm `O(w L^S)=o(L)`, and there
 
 The normalized second moment of W is `≤L^{6+o(1)}`. Expand two profiled divisors ignoring their location in log intervals, use the CRT bound on their union, and estimate the main terms by `∏_{r∈M}(1+6/r)` since each used prime has three membership choices. Also `μ(∑ m_i>100w)≪L^−100` by counting unordered choices of `k=⌊100w⌋` hits, at most `(2w)^k/k!` plus power-small error by (6). Hence this tail and any set of normalized mass `O(L^−100)` have `ν`-cost `O(L^−30)` by Cauchy–Schwarz.
 
-For fixed retained counts specify the distinct hits and require no other hits. Use upper Bonferroni through the next even order after `10⁴ w` on the unlisted primes. The CRT errors over all lists and terms are summable as above. In the independent model with these local probabilities the no-hit product is at most `exp(−Sw+O(w^.4))` by (6), since the listed primes remove `o(1)` mass. The first omitted absolute sum `(≤(2w)^k/k!)` at the omitted order k is negligible on this scale. Summing over ordered hit lists with factorial division gives the upper bound
+For fixed retained counts specify the distinct hits and require no other hits. Use upper Bonferroni through the next even order after `10⁴ w` on the unlisted primes. The CRT errors over all lists and terms are summable as above. In the independent model with these local probabilities the no-hit product is at most `exp(−Sw+O(w^.4))` by (6), since the listed primes remove `o(1)` mass. At the first omitted order k the bound `(2w)^k/k!` for the absolute sum is negligible relative to `exp(−Sw)` (the ratio is at most `exp(w)(2ew/k)^k`). Like the no-hit product, this remainder **multiplies** the common product of the listed `λ_r` before summing lists; it is not an absolute error added to (2). Summing over ordered hit lists with factorial division gives the upper bound
 
     exp(−Sw+O(w^.4)) ∏_i λ_i^{m_i}/m_i!  +  p^{−.05+o(1)}.
 
@@ -142,31 +142,31 @@ Using the upper half of (6), replacing `λ_i` by `hw` in this upper bound costs 
 
 ## 4. A growing near-subset moment
 
-Take `q=⌈w^.1⌉` in this section only (unrelated to the large prime in §2). At each retained profile with `m_i≥j` we prove
+Take moment order `n=⌈w^.1⌉`. At each retained profile with `m_i≥j` we prove
 
-    (B/X) ∑_{b of this profile} W(b)^q ≤ exp(100w+q w (Δ(t)+h)).     (7)
+    (B/X) ∑_{b of this profile} W(b)^n ≤ exp(100w+n w (Δ(t)+h)).     (7)
 
-The issue here is the dependence on q of both the number of possible spaces and the archimedean pivot bounds in FLIP §3.1.
+The issue here is the dependence on n of both the number of possible spaces and the archimedean pivot bounds in FLIP §3.1.
 
-Order the `m_i` hit primes arbitrarily in each block, dividing by `∏ m_i!`. At a given b the q ordered profiled subsets from any one maximizing dyad have log-products differing from the first by at most `ℓ=log 2`. Count all ordered q-tuples with this latter property, allowing repeated subsets. After recording their binary membership matrix, drop the requirement of no further hits of F: the listed primes need only divide F. For the main terms use `∏ 2/r` over the listed primes by CRT. There are at most `2^{100qw}` choices of matrices per ordered list, within §3's error allowance.
+Order the `m_i` hit primes arbitrarily in each block, dividing by `∏ m_i!`. At a given b the n ordered profiled subsets from any one maximizing dyad have log-products differing from the first by at most `ℓ=log 2`. Count all ordered n-tuples with this latter property, allowing repeated subsets. After recording their binary membership matrix, drop the requirement of no further hits of F: the listed primes need only divide F. For the main terms use `∏ 2/r` over the listed primes by CRT. There are at most `2^{100nw}` choices of matrices per ordered list, within §3's error allowance.
 
-Subtract row one in each column from rows two through q, projecting each binary column to a vector in `ℝ^{q−1}`. For block i let `V_i` be the real span of all projected columns in that block and higher blocks, `d_i=dim V_i`, `d_{N+1}=0`. There are at most `(1+2^q)^{qN}` sequences of spaces, since each space has a basis of at most q projected binary columns. This costs `O(Nq²)=o(w)` in the log. For a fixed sequence, the unprojected columns in block i lie in a space of dimension `d_i+1` (preimage of `V_i`). Choose `d_i+1` coordinate rows giving an injective projection on this space. Each row on this block has exactly j ones. Hence the number of matrices is at most
+Subtract row one in each column from rows two through n, projecting each binary column to a vector in `ℝ^{n−1}`. For block i let `V_i` be the real span of all projected columns in that block and higher blocks, `d_i=dim V_i`, `d_{N+1}=0`. There are at most `(1+2^n)^{nN}` sequences of spaces, since each space has a basis of at most n projected binary columns. This costs `O(Nn²)=o(w)` in the log. For a fixed sequence, the unprojected columns in block i lie in a space of dimension `d_i+1` (preimage of `V_i`). Choose `d_i+1` coordinate rows giving an injective projection on this space. Each row on this block has exactly j ones. Hence the number of matrices is at most
 
     ∏_i binom(m_i,j)^{d_i+1} ≤ exp(w ∑_i (d_i+1) e_i),    e_i=h H_a(t_i).
 
 Here the binomial bound follows from the binary entropy inequality, valid also at `m_i=j`. In particular `∑ e_i≤100ℓ` by `H_a(z)≤zℓ`.
 
-For each matrix, choose pivots by extending the basis downwards from the highest block, taking `d_i−d_{i+1}` pivot columns in block i. Fix all nonpivot primes. The inequalities for the `q−1` projected log sums (absolute values at most ℓ) then confine each pivot log to a single interval of length at most `2q!`. Indeed a nonsingular `d₁`-row minor has nonzero integral determinant and all entries in `{−1,0,1}`, so each inverse row has sum of absolute values at most `d₁!` by the cofactor formula. If `d₁=0` no pivot is needed. The intervals may have arbitrary centers. Covering each by unit log intervals starting at or above the block's lower log-height `L^{(i−1)h}` after intersection, Chebyshev's upper bound gives harmonic cost
+For each matrix, choose pivots by extending the basis downwards from the highest block, taking `d_i−d_{i+1}` pivot columns in block i. Fix all nonpivot primes. The inequalities for the `n−1` projected log sums (absolute values at most ℓ) then confine each pivot log to a single interval of length at most `2ℓ·d₁!≤2n!`. Indeed a nonsingular `d₁`-row minor has nonzero integral determinant and all entries in `{−1,0,1}`, so each inverse row has sum of absolute values at most `d₁!` by the cofactor formula. If `d₁=0` no pivot is needed. The intervals may have arbitrary centers. Covering each by unit log intervals starting at or above the block's lower log-height `L^{(i−1)h}` after intersection, Chebyshev's upper bound gives harmonic cost
 
-    ≪ (1+q!) L^{−(i−1)h}
+    ≪ (1+n!) L^{−(i−1)h}
 
-for that pivot with weight `2/r`. There are at most q pivots, so the total constant costs `O(q² log q)=o(w)` in the log. Nonpivots can use the whole block and need not be distinct in the harmonic bound. Padding each block's mass `∑ 2/r` to at least 1, the product of these mass bounds to the nonpivot counts divided by `∏ m_i!` is `≤exp(2w+o(w))` by the exponential series and Mertens. These relaxations occur **after** CRT on distinct primes.
+for that pivot with weight `2/r`. There are at most n pivots, so the total constant costs `O(n² log n)=o(w)` in the log. Nonpivots can use the whole block and need not be distinct in the harmonic bound. Padding each block's mass `∑ 2/r` to at least 1, the product of these mass bounds to the nonpivot counts divided by `∏ m_i!` is `≤exp(2w+o(w))` by the exponential series and Mertens. These relaxations occur **after** CRT on distinct primes.
 
 The pivot saving in units of w is `∑ (i−1)h(d_i−d_{i+1})=h∑_{i≥2} d_i`. Since the d's are nonincreasing,
 
-    ∑ d_i(e_i−h) = ∑_s (d_s−d_{s+1}) ∑_{i≤s}(e_i−h) ≤ q Δ(t).
+    ∑ d_i(e_i−h) = ∑_s (d_s−d_{s+1}) ∑_{i≤s}(e_i−h) ≤ n Δ(t).
 
-The uncharged first block contributes at most `qh`. The remaining terms have log at most `(100ℓ+2)w+o(w)<100w` eventually, giving (7). By Markov at `exp(w(Δ+h+300/q))`, the exceptional μ-mass is `≤exp(−200w)` per profile. Summing over at most `(101w)^N=exp(o(w))` profiles and using §3 yields the weight bound of (3). Finally the identity
+The uncharged first block contributes at most `nh`. The remaining terms have log at most `(100ℓ+2)w+o(w)<100w` eventually, giving (7). By Markov at `exp(w(Δ+h+300/n))`, the exceptional μ-mass is `≤exp(−200w)` per profile. Summing over at most `(101w)^N=exp(o(w))` profiles and using §3 yields the weight bound of (3). Finally the identity
 
     H_a(t)−1 = D(t)−D(t−a)−D(a)      (t≥a)
 
@@ -182,6 +182,6 @@ In particular `I≤D(2)+o(1)`: on the prefix use
 
     D(a+y) ≤ D(2)+O(√D(y)+D(y))      (y≥0,  1/2≤a≤1).
 
-For `|y−1|≤1/2`, use `1≤a+y≤2+|y−1|`, monotonicity on `[1,∞)` and `D(y)≫(y−1)²`; outside this interval `D(y)` is bounded away from zero and `D(a+y)=O(D(y))` uniformly by continuity and comparison at infinity. Sum by Cauchy–Schwarz on the prefix and use the displayed identity for its complement. Applying (3) on the selected set now gives the second part of (4), since `D(2)=2 log 2−1`. This uses no unweighted small-exception assertion at the first launch. ∎
+For `|y−1|≤1/2`, use `1≤a+y≤2+|y−1|`, monotonicity on `[1,∞)` and `D(y)≫(y−1)²`; outside this interval `D(y)` is bounded away from zero and `D(a+y)=O(D(y))` uniformly by continuity and comparison at infinity. Sum by Cauchy–Schwarz on the prefix and use the displayed identity for its complement. Applying (3) on the selected set now gives the second part of (4), since `D(2)=2 log 2−1`; the exponent loss is `O((log w)^{−1/2})`. This uses no unweighted small-exception assertion at the first launch. ∎
 
 The endpoint profile `t_i≈2` can carry `I≈Δ≈D(2)` in this ledger. Thus the `o(d_*)` comparison of weighted costs does not by itself give an unweighted count near `X/B`, nor does it remove any multiplicity from a further transfer to another debt.
