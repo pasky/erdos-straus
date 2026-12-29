@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: On the residual inverse-five branch every payment retaining the designated `5px` requires debt `y≫p^{1/8}` in the starting representation. The exponent is attained, even for an **unrestricted minimum**, on a family of primes conditional on Schinzel H. The retained-denominator identity is elementary. Up to any constant multiple of this threshold only finitely many output levels are possible, and up to `p^(.30−ε)` the primes allowing such a payment form a power-sparse set (§1).
+Result: On the residual inverse-five branch every payment retaining the designated `5px` requires debt `y≫p^{1/8}` in the starting representation. The exponent is attained, even for an **unrestricted minimum**, on a family of primes conditional on Schinzel H. The retained-denominator identity is elementary. Up to any constant multiple of this threshold only finitely many output levels are possible, and **even without a debt cutoff** only `P^{5/6+o(1)}` primes per dyad can admit any such payment (§1).
 
 Label: §1 PROVED elementary (including the divisor bound), using [FIVE](FIVE.md) §§1–2 at `df7bb0aa9`. §§2–4 conditional prime realization: CONDITIONAL on Schinzel's hypothesis H for finite lists of integral univariate polynomials. Also use Hilbert irreducibility over the rationals (finite list, integer specialization in a fixed progression), CRT, Hensel, quadratic reciprocity and Dirichlet, adapting FIVE §§3–4. The changed direct level is **fixed** along each progression here, unlike FIVE. No external verification or priority claim.
 
@@ -56,6 +56,26 @@ This also imposes an upper bound `O_C(P^{1/8})` for the number of such primes up
     D⁵ P^{−1/2+o(1)}
 
 such primes, without any requirement that y be minimal. Indeed (2)'s individual bounds before dropping L give `p L²≪Y⁴`. For each y there are thus `O(y⁴/√P)` positive L to try. The nonzero positive integer `5Y−L=4MB` fixes M,B up to `P^{o(1)}` possibilities; then `J₀V=(2MB)²` does the same for `J₀,V`. Reconstruction gives the count on summing over y. In particular, for any fixed `0<ε<.30` allowing even `y≤p^(.30−ε)` gives only `O_ε(P^{1−5ε+o(1)})` primes in that dyad. This is an absolute upper bound; it does not estimate a conditional proportion inside a rarer exceptional set.
+
+**All debts.** In fact in `P<p≤2P` at most `P^{5/6+o(1)}` primes admit **any** retention as in §1 (all choices of m,d,y, no minimality). To see this use both additional divisibilities
+
+    J₀ | 4d²B²,             J₀ | [5(dY−M)]².                           (2a)
+
+Indeed `5GJ₀=B(dY−M)` gives `(25G−B)J₀=4dMB²`, so the first follows by `M|d(25G−B)` in FIVE (2). For the second, `5(dY−M)=J₀+4dMB` and `J₀|(2MB)²`. All divided quantities are nonzero. Work on dyadic blocks
+
+    d≍D, y≍R, M≍H, B≍K;        DR²≪P, HK≪R²,
+
+where `D,R,H,K≥1` are now scale parameters (D reset); use `Y<m` and `4MB<5Y`. We have three bounds for the number of primes in one block, suppressing `P^{o(1)}` factors:
+
+1. `D H R`: fix d,M,y. By the second part of (2a) there are divisor-many choices for `J₀`; then B follows from `J₀=5dY−(4dB+5)M`, and G from `5GJ₀=B(dY−M)`.
+2. `D K + R`: fix `n=dB≍DK`, then its factorization and `J₀|4n²` cost only divisor factors. We need
+
+       5d y² ≡ J₀ mod 4n+5.
+
+   Write `4n+5=5^v q` with `5∤q`. The odd q is coprime to `5dJ₀`, hence allows at most `2^{ω(q)}` root classes by CRT. For fixed v at most `O(DK/5^v)` integers n occur (count the multiples `4n+5≪DK`), each with `≪(1+R·5^v/(DK))P^{o(1)}` candidate y. Summing over `O(log P)` valuations gives the bound, since M is then fixed by the same equation as in 1.
+3. `R(K+H/D)`: by `Y<m<20G`, `5GJ₀=B(dY−M)` gives `J₀<4Bd`, so `L=(J₀+5M)/d≪K+H/D`. Count y,L and use the divisor reconstruction above.
+
+If `D≤R`, combine 1 and 2, using `min(a,b+c)≤√(ab)+c` for nonnegative reals. This gives `≪D R^{3/2}+R≪P^{5/6}` up to divisor factors, since `D R^{3/2}=(D R²)^{5/6}(D/R)^{1/6}`. If `D≥R`, combine 1 and 3 in the same way, giving `≪√D R²+RH/D≪P^{5/6}` since `√D R²=(D R²)^{5/6}(R/D)^{1/3}` and `RH/D≪R²≪P^{2/3}`. The dyadic losses are absorbed. This is a bound for one specific **way of paying**, not for the number of primes soluble on the residual branch, nor for the size of that branch. ∎
 
 ## 2. Interchanging the growing and fixed parameters
 
