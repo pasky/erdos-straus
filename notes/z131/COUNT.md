@@ -1,16 +1,16 @@
-# COUNT — removing the local-divisor weight from actual arrivals
+# COUNT — distinct arrivals from a local-divisor weight
 
 ## §0
 
-Result: At each sufficiently large hard prime, a set of relative size `≤L^−.233` costs `≪L^−.0980` in the `.60` DENSE weight; there are at least `X/(B L^.2222)` distinct actual arrivals with `ω_M(b)>.599w` (§1), or `X/(B L^.16)` with `ω_M(b)>.575w` using a three-band profile (§4).
+Result: At each sufficiently large hard prime (`0<η≤.000005`, block widths `≤.00001`), a set of relative size `≤L^−.233` costs `≪L^−.0980` in the `.60` DENSE weight for `B≤L`; for `B≤L^.15` there are at least `X/(B L^.2222)` distinct actual arrivals with `B|b`, `ω_M(b)>.599w` (§1). The three-band arrival notion of §4 gives `X/(B L^.16)` with `ω_M(b)>.575w` in any class mod B, `BZ≤L^.414`, `Z≥1`; this improves the worst-case exponent, not the guarantee near `v=.60` in (3).
 
-Label: PROVED relative to [DENSE](DENSE.md) §§1–3 at `76f61b8d4` and [FLIP](FLIP.md) §3.1 (uniform F-only variant) at `56f6ae5e3` and their applicable inputs, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), GRH prime-character bounds, PNT, Mertens, Stirling, CRT, Bonferroni and Cauchy–Schwarz. No effective onset.
+Label: PROVED relative to [DENSE](DENSE.md) §§1–3 at `76f61b8d4` (not its later optional calibration) and [FLIP](FLIP.md) §§2.2, 3.1 (uniform F-only variant) at `56f6ae5e3` and their applicable inputs, including Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), GRH prime-character bounds, PNT, Mertens, Stirling, CRT, Bonferroni and Cauchy–Schwarz. Only the FLIP-good corollary additionally uses FLIP §1's weighted rank theorem. These sibling-lane pins had `Review: none`; links resolve upon integration, and later input reviews are internal only. No effective onset: even `⌊.60 h w⌋≥1` needs `w>166666`.
 
-Additional input for §4: [DENSE](DENSE.md) §4 at `c86bc08d7` including its elementary random-translation argument.
+Additional input for §4: [DENSE](DENSE.md) §4 at `c86bc08d7` including its elementary random-translation argument (uniformity clarified in `265005188`, same (4)). In §4 we extend FLIP §3.1 to per-block parameters and both its F-only variant and our §2 to arbitrary classes mod B with `BZ≤L^.414`.
 
 Scope: Strict first drop between selected unrestricted minima. No unweighted exponent `.10`, no favorable bit, no second drop by itself, no minimum over levels or ES conclusion.
 
-Review: none.
+Review: Cross-lab Opus, all ACCEPT-WITH-FIXES. [A](../../data/z131/xreview/REVIEW_COUNT_OPUS.md) `c57bca160` and [B](../../data/z131/xreview/REVIEW_COUNT_OPUSB.md) `71c12f81c` checked §§0–3 at `e3bf33684`, including the CRT/profile and deletion arguments, the stated input interfaces and all numerical inequalities (A with exact rational log series and high precision, B with 60-digit decimals). B also checked the structure of FLIP's F-only moment and DENSE's discrepancy and exponent bookkeeping. [C](../../data/z131/xreview/REVIEW_COUNT_OPUSC.md) `ad7cf93f1` checked §4 and its §0 additions at `bf8094408`, including the per-block and progression extensions, DENSE §4 hypotheses and all §4 numerics (floating point, not interval certification); earlier sections only where reused. No full re-audit of the input proofs, locks, GRH or downstream uses. Post-review edits and comments below not separately reviewed.
 
 Triage: NULL (partial descent input).
 
@@ -38,7 +38,7 @@ for fixed η and fixed integer N. The blocks divide `[0,S]` equally according to
 
     μ(E) ≤ L^−.233   ⇒   ν(E) ≪ L^−.0980.                           (1)
 
-More generally, put `v=ω_M(b)/w`, `D(v)=1−v+v log v` (zero times log zero is zero). On **one** profile v, `μ(E)≤L^−β` implies
+More generally put `D(v)=1−v+v log v` (zero times log zero is zero). Uniformly for `E⊆{b : ω_M(b)=vw}` in this population and real β (both v and β may depend on p), `μ(E)≤L^−β` implies, with the additive term covering §2's tail and §3's exceptional set,
 
     ν(E) ≪ L^−1 + L^{.00003 − max{D(v), .421β+.579D(v)}}.           (2)
 
@@ -47,7 +47,9 @@ More generally, put `v=ω_M(b)/w`, `D(v)=1−v+v log v` (zero times log zero is 
     D(v)≤.09355,   .599<v<1.49,
     μ(remaining arrivals of profile v) ≥ L^{−.2222+1.375D(v)}.        (3)
 
-For example if the selected `v≤.61`, the right side is at least `L^−.101`; the availability of such a low v is **not** asserted. In particular (1) can be used to charge a bad set **before** choosing the profile. The lower bound for ν here uses DENSE's precise exponent, not merely its rounded `.10`.
+For example if the selected `v≤.61`, the right side is at least `L^−.101`; the availability of such a low v is **not** asserted. One can charge a bad set by (1) **before** choosing the profile, but its count threshold is smaller than the worst-case arrival guarantee by `L^−.0108`. A direct ν-bound needs no such count comparison. In particular, under FLIP §1's further parameter restrictions, its non-good set has ν-mass `≪L^−.13`, leaving `≥X/(B L^.2222)` distinct FLIP-good arrivals even at its `B=lcm(1,…,⌊.05w⌋)²`.
+
+**Calibration.** Summing (2) at `β=0` over the `O(w)` retained v (allowing a bounded split if μ exceeds 1) and including the tail gives `ν(all)≤L^{.00003+o(1)}`. Thus the guaranteed share of the total W-mass is `≥L^{−.09354−o(1)}`, using DENSE's precise exponent, not merely its rounded `.10`. This share is not an unweighted density.
 
 ## 2. A joint profile bound
 
@@ -80,7 +82,7 @@ For `a=.60`,
 
     H_a(z)−1 ≤ .579 D(z)      (z≥a).                                 (6)
 
-Indeed the difference is strictly concave with derivative `log(z/(z−a))−.579 log z`. The derivative at `1.91434` is positive, at `1.91454` negative, and at `1.91444` of absolute value `<.000004` with function value `<−.000002`. Apply the tangent at the middle point. All decimal log bounds in this note can be checked with `log y=2∑_{j≥0} u^{2j+1}/(2j+1)`, `u=(y−1)/(y+1)`, using 40 terms and bounding the tail by `2|u|^81/(81(1−u²))`.
+Indeed the difference is strictly concave with derivative `log(z/(z−a))−.579 log z`. The derivative at `1.91434` is positive, at `1.91454` negative, and at `1.91444` of absolute value `<.000004` with function value `<−.000002`. Thus the maximizer lies in `[1.91434,1.91454]`, where the tangent at the middle point adds at most `.000004·.0001` to its value. This constant is tight to about `.0000081`: the best coefficient lies between `.5789918` and `.5789920` (the former fails at the midpoint, the latter gives value `<−.00000003`, the same derivative bracket and midpoint derivative bound). All decimal log bounds in this note can be checked with `log y=2∑_{j≥0} u^{2j+1}/(2j+1)`, `u=(y−1)/(y+1)`, using 40 terms and bounding the tail by `2|u|^81/(81(1−u²))`.
 
 Thus `Δ≤.579 I(t)+o(1)` by nonnegativity and continuity (rounding), regardless of the maximizing prefix. On a given profile use the smaller of `L^−β` and (4) to bound the mass in E, then multiply by (5). The saving before ε and `o(1)` is at least
 
@@ -93,7 +95,9 @@ Finally DENSE gives `ν(A)≥L^{−η−S D(.60)+o(1)}≥L^−.09351` since `D(.
 
     .421·.2222−.00003+(.579−.421·1.375)D(v) ≥ .0935162.
 
-This is impossible for large p. The same argument applies uniformly for all indicated B. ∎
+This is impossible for large p. The same argument applies uniformly for all indicated B. The margins are small: `η+S D(.60)≤.0935092`, only about `.0000008` below `.09351` at the endpoint and `.000007` below `.0935162`. ∎
+
+**Assessment.** The `.2222` is a worst-case guarantee from W, not an estimate of the actual density: the ledger allows `t_i≈1.91444` on a prefix of cost `I≈.2221` and `t_i≈1` afterwards, making (6) nearly tight on that prefix. An incidence heuristic closer to `L^−.10` is discussed in review A §2 D2, not used here.
 
 ## 4. A lighter unweighted loss by varying the profile
 
@@ -111,7 +115,9 @@ Even after deleting ν-mass `O(L^−.10634)`, for some `v=ω_M(b)/w>.575` we hav
 
     μ(remaining arrivals of profile v) ≥ L^{−.16+.5D(v)}.            (9)
 
-**Proof.** Here `S∑ d_j a_j log 2>.41405` and `η+S∑ d_j D(a_j)<.106328`, so DENSE §4 supplies the first bound of (8). Rules (4) and (5) remain valid with the corresponding `h_i,a_j` in each block. Indeed B is invertible at every M-prime, so all CRT counts in §2 and the F-only moment use the same local probabilities. In FLIP §3.1 the matrix count in block i now uses `binom(m_i,⌊a_j h_i w⌋)` for `m_i` hits there; the projection bound uses only that every row has this same count **in that block**. The unchanged `∑ e_i≤100 log 2` and pivot saving up to `q max h_i` in its q-th moment give (5) with the same ε. As before all rounding costs are `o(1)` in exponents.
+In this section §2's counting rule, tail deletion and second moment and the FLIP exceptional-set bound are all used in the indicated class with `B≤L^.414`.
+
+**Proof.** Here `S∑ d_j a_j log 2>.41405` and `η+S∑ d_j D(a_j)<.106328`, so DENSE §4 supplies the first bound of (8). Rules (4) and (5) remain valid with the corresponding `h_i,a_j` in each block. Every prime factor of B is below `L²⁰`, so `b=c+Bz` is an invertible change at every M-prime. All CRT counts in §2 and the F-only moment therefore use the same local probabilities and the same rounding bound per residue. In FLIP §3.1 the matrix count in block i now uses `binom(m_i,⌊a_j h_i w⌋)` for `m_i` hits there; the projection bound uses only that every row has this same count **in that block**. The unchanged `∑ e_i≤100 log 2` and pivot saving up to `q max h_i` in its q-th moment give (5) with the same ε. As before all rounding costs are `o(1)` in exponents.
 
 For a maximizing prefix ending in band k (use `k=1` for the empty prefix), take the following `q_k` as the **weight on β** in (7). For `j≤k`, `t≥a_j`, the listed numbers `c_{kj}` satisfy
 
@@ -122,7 +128,7 @@ For a maximizing prefix ending in band k (use `k=1` for the empty prefix), take 
        2   .26722     .117022   0                    1.6416  1.8484
        3   .02886     .150233   .056187   0          1.5120  1.6852  1.8885
 
-Indeed these functions are strictly concave. At each listed point the value is below `−c_{kj}−.0000003`, the derivative `q_k log t−log(t−a_j)` has absolute value `<.00003` and is positive `.0001` to its left and negative `.0001` to its right (same series as §3). Thus the tangent suffices.
+Indeed these functions are strictly concave. At each listed point the value is below `−c_{kj}−.0000003`, the derivative `q_k log t−log(t−a_j)` has absolute value `<.00003` and is positive `.0001` to its left and negative `.0001` to its right (same series as §3). Thus the maximizer lies within `.0001` of the listed point, so the tangent adds at most `.00003·.0001` to the listed-point value.
 
 Every earlier band is fully present. Hence `Δ≤(1−q_k)I(t)−S∑_{j<k} d_j c_{kj}+o(1)`. If the slice at v has μ-mass `≤L^{−β}` with `β=.16−.5D(v)`, its saving in (7) before ε and `o(1)` is at least
 
@@ -130,3 +136,5 @@ Every earlier band is fully present. Hence `Δ≤(1−q_k)I(t)−S∑_{j<k} d_j 
        ≥ S(.16 q_k+∑_{j<k} d_j c_{kj})−.5q_k η  > .106362,
 
 since `1−1.5q_k>0`, `D(v)≤D_S(v)+η`, and the parentheses exceed `.106365` in every row. Summing profiles proves the second bound of (8) even with this relaxed slice size. Also `Δ≤I(t)+o(1)`, so by (4) the total ν-cost of `v≤.575` is `≪L^{−D(.575)+.00003}≪L^−.1067`. Removing these and the allowed deletion from the first bound of (8) forces (9). ∎
+
+**Further transfer (Assessment).** A fixed bank of `Θ(w)` primes in b could limit the choice of a correcting product to `L^{O(1)}` possibilities. But forcing that bank by divisibility alone costs at least `exp(Ω(w log w))` in density (even the product of the first primes is at least a factorial). With only `L^{O(1)}` exits per b this cannot yield a dense population of new debts at a comparable scale. Nor does controlling the local weight for a fixed correction g handle a varying g in `4bs−1 | c²+4pg` with `g|b`: one would need a multiplicity estimate retaining the restriction `4bs−1≡−1 mod g`.
