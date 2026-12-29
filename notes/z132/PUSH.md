@@ -4,9 +4,11 @@
 
 Result: At a sufficiently large hard prime with a divisor `m≡11 (20)` of `5p+1` in `[1024 p^.1,p^.124]`, one can prepend a power-sized strict decrease to [THREE](../z131/THREE.md), giving four strict whole-debt decreases (§§2–3). This branch occurs on a positive relative proportion in each hard class (§4), not necessarily on a positive proportion without the easier exits there.
 
-Label: §1 PROVED, elementary. §§2–3 CONDITIONAL on exactly the input stack of [THREE](../z131/THREE.md) §§0–2 (including INTERSECT (1),(9), SIDESTEP (4), the adaptations of Hughes arXiv:2612.15815v1 proof internals and Dirichlet GRH, external Lean check of the latter reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), plus classical GRH prime-character bounds, Mertens, CRT and Bonferroni. Only §2's modified MESH supply and the new prefix are needed for two strict decreases here (PROVED relative to MESH's §0 inputs, reciprocity and Bonferroni; no Hughes). §4 density PROVED relative to Bombieri–Vinogradov, fixed-AP PNT and partial summation.
+Result (§5): At almost all hard primes a common gcd supplies `(log p)^{log 2−o(1)}` distinct locked full-credit debts above `exp(log p/(log log p)⁵)` and a final strict decrease to three. On a positive proportion in each hard class one can have this many debts at power scale and any fixed number of power-factor decreases, followed by either three or the §3 tail (not both in succession).
 
-Scope: At each selected level the displayed lift attains the unrestricted minimum over both types; its credit pays the preceding debt. Not a minimum over levels, not inherited credit at every step. No claim for primes lacking the indicated divisor, no payment of the terminal debt or proof of ES. Ineffective, numerically vacuous as in THREE.
+Label: §1 PROVED, elementary. §§2–3 CONDITIONAL on exactly the input stack of [THREE](../z131/THREE.md) §§0–2 (including INTERSECT (1),(9), SIDESTEP (4), the adaptations of Hughes arXiv:2612.15815v1 proof internals and Dirichlet GRH, external Lean check of the latter reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed), plus classical GRH prime-character bounds, Mertens, CRT and Bonferroni. Only §2's modified MESH supply and the new prefix are needed for two strict decreases here (PROVED relative to MESH's §0 inputs, reciprocity and Bonferroni; no Hughes). §4 density and §5 up to and including debt three PROVED relative to Bombieri–Vinogradov, fixed-AP PNT, partial summation and elementary moments. Only §5's alternative tail uses §§2–3 with their labels.
+
+Scope: At each selected level the displayed lift attains the unrestricted minimum over both types; its credit pays the preceding debt. Not a minimum over levels, not inherited credit at every step. No claim for primes lacking the respective divisors, no guaranteed payment of the terminal debt or proof of ES. Ineffective, numerically vacuous as in THREE.
 
 Review: none.
 
@@ -117,3 +119,41 @@ Indeed use the one reduced class modulo `840m` prescribed by `m|5p+1` and the cl
 **Earlier exits.** [z127 WILD](../z127/WILD.md) §2 applies: a prime factor `11 (20)` of `5p+1` gives a negative label since `χ_p(m)=(−5/m)=−1`, and the Jacobi calculation works for any m in (4). In fact `3∤m` is not required for this calculation. When `p≡4 (5)` there is an immediate Type I payment there. When `p≡1 (5)` the elementary tests there already pay unless all prime factors of `(5p+1)/6` are 1 mod 5. We claim no density in this residual case, no exclusion of any other payment, and no implication from a long chain to a payment.
 
 **Open.** For varying h in (3), a root to `H²≡−m mod 4h` must still land at the desired H. Taking h comparable to m gains the length for a divisor search but leaves a square-root-sized target interval (since `H²<m`). Taking h well below H loses that length; for (4) we assume the divisor and use variation of H only after it has been selected. This bypasses rather than solves the transport of MESH's incoming weight through the c-selection. The loss `L^{−(2 log 2−1)−o(1)}` on passing to distinct b is still present.
+
+## 5. Reusing the divisor, not the level
+
+Here the same parameter m supplies all the long-chain entries. The direct levels k and denominators x genuinely change. We count the full-credit family, **not** unrestricted lengths: [RELAY](../z129/RELAY.md) §§1–3 already supplies a larger complete graph on polylogarithmic debts at almost all primes, even ending at one. [RANK](../z131/RANK.md) §§4–5 supplies any fixed number of power-factor decreases with **exact** previous-debt credit away from a power-saving exceptional set. Our credits are multiples, not necessarily equal, and our prescribed power-factor result is only positive-proportion. The distinctions here are a single common actual gcd at all these full-credit minima, a growing length with even the small nonterminal debts beyond every fixed polylog, and a pointwise test for attaching them to §3. These lifts use large roots and are not asserted compact.
+
+### 5.1. Deterministic criterion
+
+Take any **prime** `11<m≤p^.124`, `m≡11 (20)`, `m|5p+1` at a sufficiently large hard prime p. Write `d=(5p+1)/m`. Then `6|d`, `4∤d`, since `p≡1 (24)` and `m>3`. Use all the debts
+
+    y=3a<√m,    a|d/6,    a≡1 (5),
+    G_y=(m+y²)/20,    k_y=(p y²+4G_y)/m,    x_y=G_y d.             (7)
+
+Since a is odd, `y²≡9 (20)`; also `(G_y,y)=1` by primality of m. Thus §1 applies with `h=5`. To check uniformly even at y=3, take `C≤m/(2y²), G_y≤m/10`. The ratio of the left side in (2) to `k_y≥p y²/m` is `O(m⁵ y²/p)=O(m⁶/p)=o(1)`. Hence each displayed II lift has unrestricted minimum y, credit `x_y` and **gcd exactly d**, with `u=d y`. All the k's are distinct and increase with y. Every y divides d. Consequently one can order **any** of these debts decreasingly and end at `3` (take `a=1`); the charge divides even the gcd at the next level. This is a complete graph on the displayed debts, not a way to create a new divisor of d. Each such x is sterile by the debt-one test. At y=3, `G_3=(m+9)/20`; the multiplication by 9 cannot be removed by §1 since `3∤G_3` and `4∤d`.
+
+If (4) also holds, **instead** of ending at 3 we may proceed from any part of (7) above `17X` to H in (5), then `b,c,z` as in (6). Indeed `x_H=Gd` and the gcd d is the same. No divisibility of H by the previous labels and no condition `H|d` are needed. This replaces the first `(1,G)` of §3; we do not append 3 to z.
+
+### 5.2. Power-sized debts with an arbitrarily long fixed list of power gaps
+
+Fix `j≥1`. On a positive lower relative proportion in **each** hard class there are `(log p)^{log 2−o(1)}` distinct y in (7) between `p^.051` and `p^.057`, on which one can take at least j strict decreases by factors `≥p^{.001/j}` while keeping this count of debts. One may then end as in either option of §5.1. No uniformity in j or claim of positive proportion after excluding earlier ES exits.
+
+In `(Y,2Y]` take m prime as above in `(Y^.119,Y^.12]`. Require also distinct primes
+
+    Y^.052<r₀≤Y^.053,       Y^(.002/j)<r_i≤Y^(.003/j)    (1≤i≤j),
+    r_i≡1 (5),            m r₀ r₁...r_j | 5p+1.
+
+These requirements have positive lower relative frequency. Sum incidences of unordered sets of the j smaller primes, so each product modulus occurs only once. The total modulus including 840 is `≤840Y^.176`; BV in the unique reduced class at each modulus gives the main term as in §4 times the corresponding product of reciprocal-prime masses (using `1/(r−1)`), with the j-fold mass divided by `j!` and negligible repeats. Each mass tends to a strictly positive constant by fixed-AP PNT. Each p has boundedly many choices depending only on j by the product bound and the fixed lower exponents. This gives the claim without requiring independence of primality at the different parameters.
+
+The extra small-prime choices below hold with relative probability tending to one in the whole hard class, hence may be imposed here. Write `U=log Y`, `w₀=log U`, `Z_i=exp(U/w₀^i)`. Apart from `o(π(Y))` primes in the class, `5p+1` has `(1+o(1))w₀` distinct prime factors `7<r≤Z₈`, including at least three `2 (5)`, with their total product `≤Z₇`. Indeed for either set of primes (all or just `2 mod 5`), the first two moments of the count differ from those of independent hits with probabilities `1/(r−1)` by `o(1)`, by BV at `840r,840rs`, `r≠s`. The weights in the expansions are bounded, the number of copies per modulus at most two, and normalizing the main term by the actual prime count costs arbitrarily small inverse log powers by fixed-AP PNT. Thus the mean is asymptotic to `w₀` or `w₀/4` by Mertens in fixed progressions, variance `O(w₀)`. The mean sum of the logs is `O(log Z₈)` by the same calculation with weights `≤U`; use Chebyshev and Markov. This proves the assertions (one can allow count deviations `w₀^{3/4}` from the means).
+
+These primes are disjoint from the anchors and divide `d/6`. Reserve three of residue 2; every subset of the others has a unique correction in the **number** `0,1,2,3` of reserved primes needed to make its product `1 (5)` (use them in fixed order). This gives `2^{(1+o(1))w₀}` distinct products B, all `≤Z₇`. For each `i=0,...,j`, take in (7)
+
+    a=r₀ r₁...r_i B.
+
+Their sizes and the ratio of the smallest element of each higher group to the largest element of the next lower one give the stated ranges and gaps, since `Z₇=Y^{o(1)}` and j is fixed. In particular all these y are below `√m` and above `17X`. This proves the claim.
+
+### 5.3. Almost all inputs with one common d
+
+At relative density one in each hard class one can take `(log p)^{log 2−o(1)}` distinct y in (7) **above** `exp(log p/(log log p)⁵)` and end at 3, without imposing (4) or appending §3. Use the same small products B and instead require one prime m in `(Z₃,Z₂]`, `m≡11 (20)`, and one prime `r₀` in `(2 Z₅,Z₄]`, `r₀≡1 (5)`, both dividing `5p+1`. Each exists with relative probability tending to one: the same two-moment proof gives mean asymptotic to `log(w₀)/φ(20)` and `log(w₀)/φ(5)` respectively, and variance of the order of the mean. Now `a=r₀ B` works since `3 Z₄ Z₇<√Z₃`. The lower bound with p in place of Y follows from `log p−U≤log 2`. No estimate here forces a suitable m or large d-divisor on every input.
