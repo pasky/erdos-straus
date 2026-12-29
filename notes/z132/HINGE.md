@@ -169,6 +169,12 @@ by CRT, independent of the fixed class. Summing this bound costs `O((log P)·1·
 
 Apply this last result to any finite list of distinct λ, covering all but a proportion `2^{−#list}` of the primes `1 mod 4` up to `o(1)` by CRT and the fixed-AP PNT. Take the limsup before enlarging the list. This proves the theorem without any uniformity in λ. ∎
 
+**One small instance (EVIDENCE, not in the asymptotic ranges).** Take `p=1645561≡1 mod 840`, `(r,c,q,t,λ)=(5,11,17,2420,67)`. The three levels k and their displayed (credit, debt) are
+
+    25283    (1,110)       242039    (12100,10)       39    (12100,1).
+
+The integral payment denominators are `411400, 19911288100, 135396759080`; the middle triple already has `19911288100`. Replay in integer arithmetic: check primality by trial division through `⌊√p⌋`. For each of the first two levels put `x=(p+k)/4`. Loop over `F|x, a|x/F, 1≤z≤110` (respectively `≤10`), keeping `(z,x/(Fa))=1`. For both `T=1,p` test `k|T+4F a² z²`. Out of 5052 and 23004 tests respectively the only hits `(T,F,a,z)` are `(p,1,1,110)` and `(p,5,2420,10)`. This checks the minima **only at these levels**. The first arrow changes all denominators.
+
 ## 6. A pointwise converse when no credit is released
 
 This last result is independent of every prime-distribution and exceptional-set argument above. Write ★ as in FRONTIER §2.1, with variables A,B,t. Take any sufficiently large prime `p≡1 mod 4`.
