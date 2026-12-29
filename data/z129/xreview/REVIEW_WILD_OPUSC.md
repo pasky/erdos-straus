@@ -70,7 +70,7 @@ multiplying it by B gives D|4dAx²−BL₀. Both are right.
   373, and r=1099=7·157 | m, 1099≡−1 (220), is a Type II payment with (x,y,d)=(55,1,5).
 
 **NF1 identification.** I checked (4) against z113 NF1 (Q≡−1 or −p mod 4ac, with a,c coprime):
-* Type II: 4/p=1/(bdx)+1/(pbdy)+1/(pbdx·…). This matches the §1 denominators abd, pacd, pbcd.
+* Type II: b=(py+x)/r gives 4/p=1/(bdx)+1/(pdxy)+1/(pbdy). This matches the §1 denominators abd, pacd, pbcd with a=x, c=y.
 * Type I: b=(py+x)/r gives 4/p=1/(bdx)+1/(pbdy)+1/(dxy). ✓
 * "Every actual Type I or II payment" is therefore covered, relative to NF1 (PROVED in z113).
 
