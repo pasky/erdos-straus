@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: On one positive return, repeated exact charts are ordered even at **formal letter cuts**; at the unrestricted odd minimum all its signed charts are distinct. At a signed chart the least-J contacts form a noncrossing forest. On the canonical geodesics of **all** least-J odd-winding minimizers, true crossings are confined to the opposite sheet in strictly reversed order. In particular no asymmetric minimizer crosses its star, and a symmetric one is simple.
+Result: Repeated exact charts on one return are ordered even at **formal letter cuts**; at the unrestricted odd minimum all its chart-and-sheet pairs are distinct. Least-J contacts at one chart and sheet form a noncrossing forest. On the canonical arcs of **all** least-J odd-winding minimizers, true crossings are opposite-sheet in strictly reversed order. No asymmetric arc crosses its star. At any positive winding, reflection descent in two colors reduces the entire orbit to one portal leg up to exchange; its least O-returns need at most one more cut. At 1009 two folds take an unpaid J of 529 to a paying 64 at winding three.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10,13 (positive cone, character, realization, cost and the two portals), [SPLICE](../z120/SPLICE.md) §1 (normalized tapes, relative charts), [TILT](../z124/TILT.md) §1 (continuants and rectangle positivity), [CURL](../z123/CURL.md) §1 (polar angle), [SWITCH](../z121/SWITCH.md) §2 (projected portals). §2 forest uses [DIAMOND](../z126/DIAMOND.md) §7 for the last four-cycle. Elementary hyperbolic geometry throughout.
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8,10,13 (positive cone, character, realization, cost and the two portals), [SPLICE](../z120/SPLICE.md) §1 (normalized tapes, relative charts), [TILT](../z124/TILT.md) §1 (continuants and rectangle positivity), [CURL](../z123/CURL.md) §1 (polar angle), [SWITCH](../z121/SWITCH.md) §2 (projected portals). §2 forest uses [DIAMOND](../z126/DIAMOND.md) §7 for the last four-cycle. §§4–6 also use [MINWIND](../z115/MINWIND.md) §1 (cross legs and K4) and DIAMOND §4 (fixed-product test). Elementary hyperbolic geometry. The first, order-only clause of §1 needs just the algebra and TILT §1's positivity and rotations; the second uses CURL §1 and SPLICE (1) for the angle and sheet.
 
-Scope: At one prime `p≡1 (4)`. A property of all positive returns and a restriction at the *unrestricted* minimum, not a way of forcing a second return, winding one, Type I or ES.
+Scope: At one prime `p≡1 (4)` unless stated otherwise. The second clause of §1 is automatic at r=1, nontrivial only at a hypothetical unrestricted odd minimum `r≥3` (Type II absent). No such prime is known or tested. The orbit descent changes the product, **not** the winding. No forcing of a second return, winding one, Type I or ES. No averages, parity-for-class substitution, or priority claim. The actual tied-modulus checks surviving the descent include the divisor of `1+4pJ` modulo `4J/s` with `s²` the greatest square divisor of J (§6).
 
-Review: none
+Review: Cross-model [Opus A](../../data/z127/xreview/REVIEW_ORDER_OPUS.md), `a51556321`, ACCEPT-WITH-FIXES on `15512fde2` §§0–1 by reading and bounded exact-integer replays (including formal cuts at 9, 25 and 4545; no nontrivial r≥3 sheet test, no upstream re-audit). R1–8 addressed below. Subsequent changes not covered by that review.
 
 Triage: NULL (structural)
 
@@ -16,9 +16,9 @@ STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The odd input uses the nontrivial sheet character of EISEN (5), unavailable on units at an odd square. |
+| F1 odd squares | The odd input uses the nontrivial sheet character of EISEN (5), unavailable on units at an odd square. The order-only clause of §1 still holds there. |
 | F2 numerator 8 | Two width-two shears give four. The extra parity condition for 8 in EISEN §6 is not imposed or preserved; no 8-payment at 241, and 131 outside the prime class. |
-| F3 composites | The prime overlap graph and character supply are used at primes. The continuant calculation alone would not exclude 4545's odd three without a formal one ([MIN](../z126/MIN.md) §4). |
+| F3 composites | The prime overlap graph and character supply are used at primes. The order-only clause of §1 holds also at 4545, which admits a formal odd three but no formal one ([MIN](../z126/MIN.md) §4). |
 | F4 restricted | Winding one at O pays full Type II, not just ★ or symmetric `II₁`. At 3361 the unrestricted minimum is one despite the `II₁` miss. No bound on a symmetric or specified-center minimum is assumed. |
 
 ## 1. No inverted self-meeting
@@ -29,11 +29,13 @@ Use normalized positive tapes F,G with `H F=G H`, where
 
 Each nonempty return has both tapes starting and ending A and using B. Its winding ν is one quarter the total switches. Use the actual SL₂ lifts of words. At **any** two prefix lengths in letters, write `f,g` for the prefixes and `N=g⁻¹ H f` for the chart (`E N` in the original coordinates). Projective equality of these charts suffices for exact equality by the upper-right entry mod 4. A matching pair of charts permits exchanging the continuations. Compare [DIAMOND](../z126/DIAMOND.md) §7 and [TIES](../z126/TIES.md) §§9–10; there is no overlap or retiming condition here.
 
-**Theorem.** On one return, at any cost, two cuts with the same chart are coordinatewise ordered. At the least **odd** winding r, even allowing a meeting at the base, the *signed* charts are injective on the entire letter grid of each return. Here the signs at a common chart agree iff `χ(f₁ f₂⁻¹)=+1` in EISEN (5).
+**Theorem.** On one return, at any cost, two cuts with the same chart are coordinatewise ordered. This includes formal returns at any odd level >1. At prime p and the least **odd** winding r, even allowing a meeting at the base, the *chart-and-sheet pairs* are injective on the entire letter grid of each return. The sheet of a cut is its lift from the initial O to the χ cover, algebraically the class `ker(χ) f` for `ker(χ)≤Θ` from EISEN (5); thus two sheets at a common chart agree iff `χ(f₁ f₂⁻¹)=+1`. This differs from the overall matrix sign.
+
+This is identity matching only. It empties the shifted single-return same-sheet subcase of DIAMOND §7. It does not extend the image tests of TIES §§9–10 beyond physical cuts: see its example at 13 for incomparable formal τ-image cuts.
 
 **Insertion calculation.** For a positive nonempty word W let `K(W)` be the negative continuant of its run lengths doubled; let `k(W)` omit both exterior digits when W is mixed from A to A. These are `|W₂₁|,|W₁₂|` respectively for such mixed words. Duplicating any nonempty consecutive block of a mixed A-to-A word strictly increases K and does not decrease k. For a pure block this just lengthens a run. For a mixed block split it as `X₁ X₂` at an internal switch. Doubling inserts `X₂ X₁` at that switch, keeping the old runs intact. Inserting a digit 2 into any gap strictly increases a continuant: dividing the gain by the two flanking continuants gives `(1−u)(1−v)>0`, with u,v the ratios obtained by deleting the nearest digit on the respective sides (zero at a missing side). Increasing a digit also strictly increases the continuant by the positive cofactor.
 
-Conversely suppose that **deleting** a nonempty block X from a mixed A-to-A word, still leaving such a word, does **not** decrease K. Both flanks must be present with the same adjacent letter: otherwise adding X back just inserts digits or increases old ones. Write the two flanking doubled powers as a,b, the more distant ratios as u,v, and put `L=a−u>1, R=b−v>1`. After dividing out the two distant continuants the deletion result is `L+R` by merging. If X only extends that run it cannot qualify. Otherwise the original gives
+Conversely suppose that **deleting** a nonempty block X from a mixed A-to-A word, still leaving such a word, does **not** decrease K. Both flanks must be present with the same adjacent letter: otherwise adding X back just inserts digits or increases old ones. Write the two flanking doubled powers as a,b, and let U,V be the lists strictly outside those flanks. Set `u=K(U minus last)/K(U), v=K(V minus first)/K(V)` (zero for a missing list), and `L=a−u>1, R=b−v>1`. After dividing out `K(U)K(V)` the deletion result is `L+R` by merging. If X only extends that run it cannot qualify. Otherwise the recurrence absorbs each deleted-neighbor ratio into the next digit, so using the same determinant definition at real endpoints the original gives
 
     K(L+e, S, R+h),
 
@@ -43,7 +45,7 @@ with e,h nonnegative even extensions of the flanks, and S the remaining nonempty
 
     N X = Y⁻¹ N.                                                     (1)
 
-Recombine. The two outputs double X and delete Y, or delete X and double Y. Both are positive returns since a doubled block survives. On every return `K(F)=p k(G)` and `K(G)=p k(F)` by the matrix equation. Duplication on either tape therefore implies nondecrease of the **full** continuant on deleting the other block. By the calculation, X and Y are alternating unit blocks and the meet and both cuts are complete-run cuts.
+Recombine. The two outputs double X and delete Y, or delete X and double Y. A doubled block survives, so neither output tape can be empty (the equation and freeness would force both empty). Both outputs are mixed A-to-A by SPLICE §1. Even formally, pure powers are impossible by conjugation and freeness, and an initial B on F would give opposite signs in the second column, `|F₁₂|>|F₂₂|`. Then G has opposite signs in its first column with `|G₂₁|=p|F₁₂|>|G₁₁|`, impossible since opposite signs require initial B and hence a dominant top row, by continuants. Reverse to exclude terminal B. On every return `K(F)=p k(G)` and `K(G)=p k(F)` by the matrix equation. Duplication on either tape therefore implies nondecrease of the **full** continuant on deleting the other block. By the calculation, X and Y are alternating unit blocks and the meet and both cuts are complete-run cuts. Both flanks exist on each tape: at the meet each run count is at least one, at the ends of the blocks at least one run remains. Thus all three cuts are in TILT's positive rectangle and in particular x at the meet is positive (unlike the initial x=0).
 
 Let `i,j` count complete runs before X,Y, `u=i mod 2, v=j mod 2`, `S=[0,−1;1,0]`. Conjugate X,Y to start A by `S⁻ᵘ X Sᵘ, S⁻ᵛ Y Sᵛ`. For odd block length l the result is, up to sign,
 
