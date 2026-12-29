@@ -158,3 +158,19 @@ Use the interval on `(z−1)/2 mod t` which gives **odd** `t/(6DB)<z<t/(5DB)`. I
 Set `U=DB z`. We have `x=k(t+1)/4−U²`, so `(U,x)=(U,(t+1)/4)=D` by the gcd just proved. The size of t in (5) follows from `(1+1/L)^J≤2`; t is `3 mod 4`, and k integral `3 mod 4` in range. The bounds (2) hold with `R=U²≤p^{.1+o(1)}`, `x/k≤p^{.05+o(1)}`, `W≤p^{.05+o(1)}`, `k≥p^{.95+o(1)}`; hence W is the unrestricted minimum.
 
 For the compact claim, a sorted state at primary k has `u≤√x<k/2`, `v≥k−u`, so `Gu≤2x/k≪t`. Thus `Gu²≤(Gu)²≪t²=o(k)` and necessarily `Gu²=U²`. A squarefree G must equal 1, so `u=U`. Even allowing `G=b²` instead gives `Gu=bU`; writing `v=jk−u` and `x=G(uv+ke)` forces `j b U≤(t+1)/4`, hence `jb=1` by (5). This proves uniqueness and (6). ∎
+
+## 6. The compact whole-price gap
+
+**Why §4 does not simply compactify (elementary).** At a compact II recipient with root `u=d b`, credit `A=Gd`, write `x=A I`, `t=(p+4G u²)/k`. Then `t≡−1 mod 4A` because `k≡−p mod 4A`. Writing `t=4A λ−1`, we have
+
+    t | 4G p λ²+b²,       k λ = I+d b²,       (b,λ)=1,       λ≥b.   (7)
+
+Indeed multiply by `4Gλ²` for the first congruence, and use `(I,b)=(k,b)=1` for the gcd. For a state `x/G=u(jk−u)+ke`, `e≥0`, the identity `λ=jb+e/d` gives the inequality. If it pays the whole previous debt W into its credit and `b<W`, then `A≥W>b`, so `b<√t/2`. The sampling of §4 only forces a root of size `t^{1−o(1)}`, and in its particular allocation `λ=1` compactness would require `b=1`. This restriction concerns compact II, not every possible recipient.
+
+**A precise alternative test (open).** Take just **one** §5 compact old level with `D=1` and `B` including the least nonresidue ℓ. For some such W, can one make the least positive `k′≡−p mod 4W` satisfy
+
+    k′≤2W,      −T/G a unit square modulo k′ for some G|B, T=1 or p?
+
+This would give compact-to-compact payment with a strict drop from the old unrestricted minimum. Indeed solve `4G(W/G)²r²≡−T mod k′` with `0<r<k′/2≤W`. For `x′=WV`, `u′=(W/G)r`, the credit is `W(r,V)` and debt `r/(r,V)<W`. The compact reading follows as in §2 from `W⁴=o(p)`; one can require B squarefree. No lock at the recipient is needed for this test.
+
+The obstruction in combining the supplies is quantitative. In §5, prescribing the old t makes W lie in a sparse list of root classes. In §2 the count discarding bad sign rank charges all k′ in a progression, **forgetting** those root classes. Even retaining only a prescribed divisor P of t would constrain W to at most `2^ω(P)` classes modulo P for squarefree P. Divisibility of `k′=4W⌈p/(4W)⌉−p` by a factor s is not a single linear class in W. The small-modulus discrepancy argument in SWAP does not cover the whole range `s≤√k′`. I have no joint estimate or alternate payment rule. This is a question about a selected pair, still not a recurrence at an arbitrary minimum.
