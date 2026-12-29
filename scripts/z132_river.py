@@ -106,8 +106,16 @@ def check():
     z = Q('.56754')
     require(D(z, 1) < Q('.110981'))
     require(c_lower(z, Q(1, 2)) > Q('.000007'))
+    require(D(Q('.58'), 1) < Q('.10406'))
+    require(c_lower(Q('.58'), Q(1, 2)) > -Q('.01118'))
+    # The convex minimum in §6 lies between .618 and .619.
+    require(D(Q('.619')) + D(Q('1.618')) > Q('.24'))
+    require(D(Q('.60')) > Q('.09'))
+    require(D(Q('1.60')) > Q('.15'))
+    require(D(Q('1.58')) > Q('.13'))
     print('PASS: launch entropy > .384, all prefix margins > 1e-7;')
-    print('D(.56754)<.110981, c_(1/2)(.56754)>.000007.')
+    print('D(.56754)<.110981, c_(1/2)(.56754)>.000007;')
+    print('D(.58)<.10406, c_(1/2)(.58)>-.01118; §6 lower bounds.')
 
 
 if __name__ == '__main__':

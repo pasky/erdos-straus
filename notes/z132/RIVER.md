@@ -6,6 +6,8 @@ Result: At each sufficiently large hard prime there are four whole-debt transfer
 
 Label: **CONDITIONAL** on [z131 SIDESTEP](../z131/SIDESTEP.md) (4) and [INTERSECT](../z131/INTERSECT.md) (9) in their stated ranges and the inputs below, in particular Dirichlet GRH (external Lean verification reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed) and Hughes [arXiv:2612.15815v1](https://arxiv.org/abs/2612.15815v1) proof internals as adapted there, not the paper's stated theorem. We use proposed estimates, not an independently verified analytic stack. The first arrow and its unweighted count (§2) alone are PROVED relative to DENSE, MESH and their §0 inputs incl. GRH, no Hughes. All z131 references here are as at `471e59584`.
 
+Extension (§5): `H>d>c>z>b` with `H/c>4 L^.235`, `c/z>L^.007/2`, CONDITIONAL also on the first launch of [HUB](HUB.md) §1 (`bdb26ccb5`; the sibling link resolves after integration). §6 is a separate elementary bound on a numerical iteration rule, not an obstruction to actual paths.
+
 Scope: The order includes `b<z<c<d`. **Only b is a new record low after H.** Not four strict drops (compare the three in [THREE](../z131/THREE.md)), not a contraction from arbitrary c, not a way to re-enter the same hypothesis at z. Not a minimum over levels, cumulative credit, compactness, payment to one or ES. No effective onset. Even `w^.02>3` at `w=log L` would need `w>3^50`, and the numerical slacks here require much more.
 
 Review: none.
@@ -32,7 +34,7 @@ Let p be prime in `{1,121,169,289,361,529} mod 840`. At each direct level `0<k<p
 Take natural logs, `L=log p, w=log L, ℓ=log 2, X=p^.05, Y=X L^.25`. For sufficiently large p there are five levels with Type II (`T=p`) lifts attaining the unrestricted minima with respective (exhibited credit, minimum debt)
 
     (1,H) → (H,b) → (bs,c) → (cj,d) → (di,z),                      (1)
-    8X L^.38 < H ≤ 16X L^.38,          X<b<2X,       Y<c<2Y,
+    8X L^.38 < H < 17X L^.38,          X<b<2X,       Y<c<2Y,
     Y L^(μ+.00010) < d < 2Y L^(μ+.00010),          0≤μ≤.24958,
     Y L^−.00030 < z < 2Y L^−.00030,                  s,j,i≤L.
 
@@ -78,7 +80,7 @@ All ingredients in the rest of the proof are relative to the analytic inputs in 
 
 For the remaining steps use the growing mesh of THREE §1 and REACH: `η=w^−.02, N=⌈w^.1⌉, h=(1−η)/N`. Use the same medium set throughout, the primes in `[L^{10⁹},exp(L^{1−η})]` omitting the K bands of SIDESTEP §1 (`K=⌈w^.3⌉`) and prime divisors of `1+64p s²` for all `s≤L`. The omissions cost `O(w^.3)` reciprocal mass. Take input scale B and output scale B′ with `X≤B,B′≤X L`, using the corresponding open dyads. Write r for the input, `F(r)=r²+4p`. At r use the count profile t of F with `I=I(t)` as above. Write
 
-    a=.56754 or 1,      R(a)=D(a)+aℓ,       .4≤σ≤.96,     S=L^σ.
+    a=.56754, .58 or 1,      R(a)=D(a)+aℓ,       .4≤σ≤.96,     S=L^σ.
 
 ### Forward
 
@@ -144,3 +146,49 @@ Spacing exceptions are also negligible by (5). The label n has no prime divisor 
 **Independent use of the last block.** The argument starting at (6) only needs `≥Y L^{−.24956−Δ}` members of one profile of c, with `≤100w` hits and enough primes in each block for (3) at `.56754`. Equivalently for the application, a set of c permitting no such two-step contraction (ignoring the earlier history) has size below this bound on every such profile. No near-uniformity of arrival inside that profile is requested.
 
 **Limit.** The factor two in `2Δ≤I` is used because a repeat at c both costs a pair and raises the required overshoot to d unless the cell itself is rare. The last correction e, by contrast, varies with d; (5) gives no corresponding bound at z. Even if that projection were manageable, restarting from an arbitrary z would need a new supply theorem. Neither moving to the smaller z nor prescribing its small-modulus class lowers b.
+
+## 5. All later minima below H, using HUB
+
+Use [HUB](HUB.md) §§1–4 at `bdb26ccb5` with `Z=L^.47` and **any** input class modulo `B₀≤L^.0001`. Then `B₀ Z≤L^.472` and there are at least `X L^−.1301` distinct b in this class with `8X L^.47<H<17X L^.47`. We again obtain the five credit and debt pairs in (1), now with
+
+    Y′=X L^.235,         Y′<c<2Y′,      0≤μ≤.2345,
+    Y′ L^(μ+.00020)<d<2Y′ L^(μ+.00020),    Y′ L^−.007<z<2Y′ L^−.007.
+
+Here the **second** lift (arriving at b) uses HUB's prime coefficient `g|H`, rather than 1. No relation between g and the last correction is assumed. The last residue can again be requested after fixing the preceding levels and multiplier, now through `M≤L^.0003`. In particular `d<2X L^.46970<H`. This version does not use §2 or require the separate signed test in HUB §6.
+
+For the proof use §3 with `a=.58` in the first Fixed transfer. The checker gives
+
+    D(a)<.10406,   c_{1/2}(a)>−.01118,   hence 2Δ−I≤.02236+o(1).
+
+Use `σ=aℓ+.23495`, `γ=aℓ−.00001`, output scale Y′. The exceptional saving exceeds `.13088` eventually. The number of pairs divided by Y′ is at least `L^{−.1301−.10406−.00005−o(1)}`. By (5) some c-profile has at least `Y′ L^{−.2343−Δ}` actual c. Thus `μ=.2345+Δ−I≥0`, `I≤.49097` and `Δ≤.25667` eventually. The upper bound on μ follows from `Δ≤I`: use `H_a(t)−1=D(t)−D(a)−D(t−a)` with the fixed positive margin `D(a)` to absorb clipping.
+
+Use the second Fixed transfer at `a=1`, `σ=ℓ+μ+.00010`, `γ=ℓ−.00001`. Its conditional exceptional saving `I+μ+.00010` exceeds `.2343+Δ`. The pair count divided by the new scale is at least `L^{−.2344−Δ−o(1)}`. Invert as in §4 and use Free at `σ=ℓ−μ−.0076`, `γ=ℓ−.00001`. Its saving after inversion is `≥.4924−μ−o(1)`; the margin over `.2344+Δ` is at least `.0235−.02236−o(1)`. The three output intervals exceed their respective spacing costs by factors `≫L^.00004, L^.00009, L^.00009`, the last even including M. This proves the extension. ∎
+
+## 6. How far could one iterate just the fixed-coefficient bounds?
+
+Here is a limit of the **numerical bookkeeping**, with all `o(1)` and positive slack dropped. Use arbitrary partitions with total width 1 and block parameters `0<a≤1`, even varying at each transfer in response to the previously selected profiles. Write `⟨·⟩` for the width average, `A=⟨D(a)⟩`, `I=⟨D(t)⟩` and Δ as in (3). Consider just these rules:
+
+* A §2-style launch with coefficient 1 gives initial log gain `≤ℓ⟨a₀⟩` (base L) down to b. Its normalized weight costs `A₀`. For an arrived set of normalized weight cost W and fixed profile, record an ordinary cost `β=W+Δ`, and a deficit within that profile `μ=β−I`. Allow any profile with `μ≥0` and `t≥a`. Costs are exponents of reciprocal proportions.
+* At a Fixed transfer i, a rise of exponent `δ_i≥μ_{i−1}+A_i` is needed in this rule: the choice count costs `R= A_i+ℓ⟨a_i⟩`, the input exception needs `σ−R≥μ_{i−1}`, and the spacing needs `δ_i≥σ−ℓ⟨a_i⟩`. Counting one output per multiplier at this threshold gives next normalized weight cost `W_i=β_{i−1}+A_i`. Use this same favorable cost even for a larger rise. Then set `β_i=W_i+Δ_i`, `μ_i=β_i−I_i`.
+* After m Fixed transfers use one Free transfer, allowing relative size exponent `δ_F≥μ_m−.5` on the selected final profile (using the profile bound in §3). Negative exponents mean a drop.
+
+A guarantee from these rules must work for **all** allowed profile replies. With `m=2` (four transfers including launch) one cannot so guarantee a new low below b; with `m≥3` one cannot even guarantee a net drop from H. This does not apply to a different launch such as HUB, a different preimage estimate, a constraint on which profiles occur, or an arithmetic use of the labels not encoded in these costs.
+
+Indeed take the reply `t=1+a` block by block. Since `Δ≥I−A` by taking the full prefix, at launch this gives `β₀≥f(u₀)`, and subsequently
+
+    β_i≥β_{i−1}+f(u_i),      μ_i≥β_{i−1},
+    u_i=⟨a_i⟩,        f(u)=max(D(u),D(1+u)).
+
+These inequalities follow by convexity, including the empty prefix. These replies are admissible, even if an indicator for the number of medium factors of the input integer were added at its typical value. In the last Free bound the minimizing count `v=.5` in §3 is not ruled out merely by size when `μ_m≥D(.5)`, as here. The checks below use `D(u)+D(1+u)>.24` (minimum where `u(1+u)=1`), hence `f(u)>.12` and `D(u)+2f(u)>.36`.
+
+For `m=2` modify only the launch reply if `A₀>.09`: use `t=1` everywhere, so `I₀=Δ₀=0` since `H_a(1)≤ℓ`. Then `μ₀+2β₀>.27`; otherwise `u₀>.60` and the original reply gives `2β₀≥2D(1.60)>.30`. In either case `μ₂≥β₁>.21>D(.5)`. The total exponent after b is at least
+
+    μ₀+2β₀ + D(u₁)+f(u₁) −.5 > .01.
+
+For `m≥3` use the original reply throughout. The sum of the first three rise bounds costs at least `D(u₁)+D(u₂)+β₀+β₁`; the last bound costs at least `β₂−.5`. After subtracting the launch gain the result is at least
+
+    3f(u₀)−ℓu₀ + D(u₁)+2f(u₁) + D(u₂)+f(u₂) −.5 > .05.
+
+In fact `3f(u)−ℓu>−.05` by `f>.12` up to `.58` and by monotonicity of `3D(1+u)−ℓu` thereafter. ∎
+
+The replies are numerical adversaries, **not** constructed integer examples or a claim that the ledger is sharp for actual primes.
