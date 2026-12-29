@@ -74,7 +74,11 @@ These imply (1): in (8.10) take `L^{-7000R}` in place of `L^{-2RE*}`, then (8.11
 
 ## 3. Local estimates
 
-For fixed edge, say r **hits** if t or t′ meets any mark there. The probability is `≤12/r`. In fact given P the second vector Q is uniform subject to the determinant when that determinant is nonzero. Thus at any specified nonzero value the probability for t is `r/(r²−1)` (choose `P₁≠0`, then one Q). If the determinant vanishes, Q is a fixed nonzero multiple of P and the probability is `1/(r+1)`. Both are `1/r+O(1/r²)`; likewise for t′. This includes the case `r|a−b`.
+For fixed edge, say r **hits** if t or t′ meets any mark there. The probability is `≤12/r`. Here is the local count (corrected after REGISTER's observation at `23d29bcd8`). If `Dν(a−b)≠0 mod r`, the pair `(P,Q)` is uniform among the `r(r²−1)` matrices of this determinant. For a mark `t=C≠0` there are `r−1` choices of `P₁`, each fixing `Q₂=Db C/P₁`, and
+
+    P₂Q₁=D[b(C+ν)−aν].
+
+Thus there are `(r−1)²` matrices if the right side is nonzero, but `(r−1)(2r−1)` if it vanishes, i.e. `t′=0`. In the first case the probability is `1/r+O(1/r²)`; in the second it is only bounded by `2/r`. If `r|a−b`, Q is a fixed nonzero multiple of the uniform nonzero vector P, giving probability `(r−1)/(r²−1)=1/(r+1)` for each nonzero mark. Interchanging P,Q and a,b gives the corresponding counts for t′. The union bound over the six possible marks gives the asserted `12/r`, including on exceptional edges.
 
 For the clean old-band sector (both S and I empty in (5.2)), use the positive Schur weights of (7.1). Fix the input `z′,G′` and an omission a (thus D) in the forward sum (7.2). The possible b lie in `[Y,4Y]` with individual weight `≪2^K/Y` from `m(b)`, and there are at most 16 positions per b by (4.2). The omission sum is an average. We need two estimates, also valid backwards by interchanging endpoints.
 
@@ -82,7 +86,7 @@ For the clean old-band sector (both S and I empty in (5.2)), use the positive Sc
 
     ≪ 2^K ∑_{r∈𝓛} (1/r²+1/(Yr)) ≪ L^{-10⁸}.                         (4)
 
-Indeed compare the two lists to independent uniform digits. At r the total variation error is `O(1/r²)` unless a simultaneous hit is possible, when it is `O(1/r)`. This follows from the one-point probabilities just computed and the fact that there are at most three marks. Simultaneous hits require `b(C+ν)=a(C′+ν)` modulo r, at most nine classes of b. Sum their weights and use the product-law total variation bound.
+Indeed compare the two lists to independent uniform digits. Call a class exceptional if `b(C+ν)=a(C′+ν)` modulo r, where each of C and C′ is either a mark **or zero**, and at least one is a mark. This includes both a simultaneous hit and either exceptional one-point case above. There are at most 15 classes of b for fixed a, or of a for fixed b, since neither shifted value can vanish. Outside them each one-point mark probability differs from `1/r` by `O(1/r²)` and simultaneous hits are impossible, versus total probability `≤9/r²` in the independent model. Thus the local mark-pair total variation error is `O(1/r²)` there; on exceptional classes it is `O(1/r)` by the hit bound. The exceptional classes have total Schur weight `≪2^K(1/r+1/Y)` by counting b in the interval, also in reverse. Summing and using the product-law total variation bound proves (4). Zero is not itself a mark in the observation, so (5) and the later `12/r` hit estimates are unchanged.
 
 **Fixed fields.** If `g_r` is fixed for all r in a nonempty set J₁ of marked primes, the same positive Schur row or column sum restricted to hits at every r in J₁ is
 
