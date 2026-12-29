@@ -2,7 +2,7 @@
 
 ## §0
 
-Result: At a Mordell prime under [MIDDLE](../z127/MIDDLE.md) (6) at exact three, 37 supplies a winding-two donor at **both** portals with first label 2. Thus not even a five-step approach to 2 can exist; in particular K4 misses and **every** `p+4v` lacks opposite divisors mod `4v` for `p∤v`. The same absences hold at the unrestricted odd O minimum `r>3` outside `p≡1 mod 124320` on the Mordell classes.
+Result: At a Mordell prime under [MIDDLE](../z127/MIDDLE.md) (6) at exact three, 37 supplies a winding-two donor at **both** portals with first label 2. Thus not even a five-step approach to 2 can exist; in particular K4 misses and **every** `p+4v` lacks opposite divisors mod `4v` for `p∤v`. The same absences hold at the unrestricted odd O minimum `r>3` outside `p≡1 mod 124320` on the Mordell classes. But at **all** levels with either prime corner dividing `p+4v`, the opposite and mixed tests (2) are arithmetically impossible even without the price hypothesis.
 
 Label: PROVED (computer-assisted) rel. [CORNERS](../z128/CORNERS.md) §§1–3, MIDDLE §§3–4, [ORBIT](../z128/ORBIT.md) §§1,3 (positive legs and even donors), [MINWIND](../z115/MINWIND.md) §1 (K4), hence their positive dictionary inputs; one exact Python gate check, no independent replay yet.
 
@@ -10,7 +10,7 @@ Scope: No narrow cut assumed. A Mordell prime means `p mod 840 ∈ {1,121,169,28
 
 Review: none
 
-Triage: NULL (positive refit and necessary conditions)
+Triage: BARRIER-SCOPED (§4; also positive refit and necessary conditions)
 
 STATUS delta: none
 
@@ -73,4 +73,48 @@ Depth one is free. At k and l use S for divisors of `v+1`, M for divisors of B. 
 
 Thus **no** divisor of `B²` can be `−p mod 4v`, equivalently B has no two opposite divisors there: write an arbitrary divisor of `B²` as `a(B/b)` with `a,b|B` and use `B≡p mod 4v`. Likewise no divisor of `(v+1)²` can be `−p mod 4v` if prime to p. Mixed products also count. No large exponent or generation outside the actual divisor budget is allowed. Compare CORNERS (5), which excludes a different single-factor test at every `p+12a`.
 
-**Gap.** I cannot force (1) to fail, even in conjunction with both prime corners. A specific remaining test in the high-price case is to take `D` either of q,Q and force a collision involving the actual prime D on a level `v=(cD+1)/144`, `c>0`, `c≡−D⁻¹ mod 144`. Here `D|B` since `36B=D(c+qQ/D)`. One may try both directions of the opposite-divisor test in B, or a mixed split. This is not a reduction to a fixed set of c's or a claim that the collision exists.
+A further choice is `k≡3 mod 4, k|4v+1`, retaining `l|B` or `l|v+1`. Require `p∤kl(k+1)`. Replace the first 2 on the arm by `(k+1)/2`, use S at this new label and at k (`k|v+(k+1)/4`), then proceed as above. The join at the final 2 still has either bit. For (1) or this further choice, a factor `l|B` permits replacing `p+kl≡0 mod 4v` by `B/l+k≡0 mod 4v` since l is a unit. Thus, writing `s=B/l` and allowing the interchange in (1), the following specific tests are forbidden:
+
+    s | B,    s+y ≡ 0 mod 4v,     y | B,   y | v+1,   or   y | 4v+1 with y≡3 mod 4.    (2)
+
+In (2) require `p∤y` and additionally `p∤y+1` in the last alternative.
+
+## 4. The prime corners cannot themselves deliver (2)
+
+**Theorem.** Assume only `p≡1 mod 3360` prime and `36p+1=DE`, where D and E are primes `7 mod 12` with ratio in `(5/8,8/5)`. For **every** `v>0` with `D|p+4v`, (2) is impossible, even without the conditions at p. Either corner can be D. This uses neither absence of Type II nor minimality. Example satisfying the arithmetic hypotheses: `p=63841, D=1231, E=1867` (trial division through 252 suffices). The hypotheses do hold in §2's high-price case: in MIDDLE (7), `L=(q+Q−2)/36≥19` from `p≥3361`, and `α²/L²<2/5+1/L` by MIDDLE §4. Hence `α/L<.68` and `Q/q<(3+.68)/(3−.68)<8/5`.
+
+**Proof.** Write `V=4v`. Both primes exceed 270 by their ratio and `p≥3361`. There is an integer c with
+
+    36V=cD+1,       B=DH,        36H=E+c.
+
+In particular `c≡5 mod 12`, `c≥5`, and `H/V=(E+c)/(cD+1)<1/3`. If both divisors in (2) come from B, cancel their gcd (a unit mod V). Now at most one contains D; at least one must since `2H<V`. In either other case s must contain D, as `v+1` and `(V+1)/3` are both below `2V/3` (the cofactor of y in `V+1` must be `3 mod 4` in the last test). Thus in all cases, possibly exchanging the two divisors in the first, we have
+
+    Da+y=tV,    a|H,    y|H or y|v+1 or (y|V+1 and y≡3 mod 4).
+
+Introduce j by
+
+    36y=t+jD,    36a=tc−j.                                           (3)
+
+One has `j≥1`: in fact `y<V`, so `t<Da/V+1< D/3+1`, and `j=0` would give `a=cy`, forcing `c|E` despite `c≡5 mod 12`.
+
+**Both in B.** Here `y|H`, and since `(a,y)=1`, `ay|H`. Consequently `a≤(E+c)/D` by (3), and `c≤36a+36y/D≤37(E+c)/D` by the sum. Thus `c<69`, so `(E+c)/D<2`, forcing `a=1` and `H/y=1`. Now `(tc−36)D=E+c−t`. Since `t<D/3+1` and `E>5D/8`, this forces `tc=37`, impossible.
+
+**Mixed.** Set `f=H/a` and `m=(v+1)/y` or `(V+1)/y` respectively. In the first case set `b=4`, in the second `b=1`. Then `bmy=V+b`. Substitute (3) and set `z=c−bmj`:
+
+    bmt=36b+1+zD,    a=bj+zy,    E+jf=c(tf−1).                       (4)
+
+The first identity gives `z≥0`; if b=4 then `z≡1 mod 4`. If b=1 then `m≡3 mod 4`, so `mt≠37` and `z>0`. Moreover `t≡j mod 4` by (3), giving `z≡j+1 mod 4` for b=1.
+
+Since `tf≥2` and `a≥zy`, (3)–(4) give
+
+    zjf D < 36af = E+c ≤ 2E+jf,    whence zjf < 3.3.
+
+For b=1 the congruence leaves only `z=2, j=f=1`. Then `t≡−D mod 36` implies `t≥5`, so `c≤(E+1)/4`; yet `E=2D+36+2t−c` by (4), contradicting `E<8D/5`.
+
+For b=4 we must have `z=1`. The option `3|j` is excluded by `c=4mj+1≡5 mod 12`. If `jf>1` then `(j,f)=(2,1)` or `(1,3)` since f is odd. From `t≡−jD mod 36` the former gives `t≥10`, the latter `t≥5`. Thus `c≤(E+3)/9` and `E+c<2D`, impossible. Hence `j=f=1`. This leaves a single shape:
+
+    D=(c−1)t−145,     E=(t−1)c−1,      c,t≡−1 mod 3.
+
+Write `c=3C−1, t=3T−1, S=C+T`. Multiplication gives `DE≡1−144+9(2S²−S) mod 27`. But `DE=36p+1≡37 mod 27`, requiring `2S²−S≡2 mod 3`, impossible. ∎
+
+**Gap.** At levels with `D|B`, (2) fails on the full unbounded range, not just for small c. The theorem does not exclude both factors in `(v+1)²` or a different first step. In particular with `k≡3 mod 4`, try **all** `u|(p+k)/4`, `k|u+v`, and `k≡−s mod 4v` for `s|B, s≡1 mod 4`: use the initial labels `1,2u,k` (M), S at k, then (1)'s final three labels with `l=B/s`. Require `p∤uk`. Neither this test nor a nonflat competitor away from these levels is forced. No ES conclusion.
