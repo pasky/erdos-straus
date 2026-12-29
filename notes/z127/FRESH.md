@@ -2,24 +2,24 @@
 
 ## §0
 
-Result: Reversing the tie walk transfers between types on the same unrestricted cofactor, paying at 3361 with the old sign entirely blocked there (§1.1); on the two reciprocal single-prime branches with moving quotient h, outside `O(X exp(−c √(log X / log log X)))` primes `p≡1 (8)` in `(X,2X]` a **single pair of positions on each walk** carries `≫ √(log X / log log X)` distinct payments of **each** type, and at a different scale almost every hard prime `1 (840)` with no `3 mod 4` factor of `3p+2` has both on a common pair for **every** h of §6.
+Result: Outside `O(X exp(−c √(log X / log log X)))` primes `p≡1 (8)` in `(X,2X]`, the moduli q of `≫ √(log X / log log X)` classical congruence payments of each type have compatible index classes and divide one common adjacent pair on each walk (§2); at a different scale almost every prime `p≡1 (840)` with no `3 mod 4` prime factor of `3p+2` has this compatibility for both types at every h of §6.
 
-Label: PROVED (pointwise identities and transfer elementary, using [UNROLL §§1,7](../z126/UNROLL.md) for the walks; almost-all theorem relative to Dedekind ERH, effective Chebotarev and prime ideal theorem under ERH, Dirichlet GRH prime number theorem in progressions, classical upper-bound sieve, Mertens in fixed progressions, Brun–Titchmarsh, divisor bound and the Kummer calculation of UNROLL §11; §6 additionally the classical lower semilinear sieve and Bombieri–Vinogradov as in [WILD §7](../z126/WILD.md)). Dedekind ERH as reported Lean-checked, unrefereed ([z99 LIT_UPDATE §1](../z99/LIT_UPDATE.md), [z113 LIT §3](../z113/LIT.md)); no independent or formal check here.
+Label: §§1–1.1 PROVED (elementary; walks from [UNROLL §§1,7](../z126/UNROLL.md)); examples at 583689289 and 3361 CERTIFIED (author Python and independent Opus A/B/C replays of both, below). §2 CONDITIONAL on Dedekind ERH, relative to effective Chebotarev and the prime ideal theorem under ERH, the prime number theorem in progressions under Dirichlet GRH (a consequence of ERH), classical upper-bound sieve, Mertens in fixed progressions, divisor bound and UNROLL §11's Kummer calculation. §6 CONDITIONAL on Dedekind ERH with the same inputs plus Brun–Titchmarsh, the classical lower semilinear sieve and Bombieri–Vinogradov as in [WILD §7](../z126/WILD.md). §§3,5,6 are proof sketches without tracked sieve or Chebotarev constants; not formalized. We have not verified the scope of the reported Lean check of ERH ([z99 LIT_UPDATE §1](../z99/LIT_UPDATE.md), [z113 LIT §3](../z113/LIT.md)).
 
-Scope: The sieve is **over inputs**, not a transfer to every prescribed prime. No assertion of ES or either type at all large primes and no improvement of the general ES exceptional bound. The exits are classical ET congruences after eliminating the walk coordinates. What is supplied is simultaneous exact payment, including the opposite signs on one common pair, not a way of forcing those congruences at a remaining input. No priority claim.
+Scope: The sieve is **over inputs**, not a transfer to every prescribed prime. No assertion of ES or either type at all large primes and no improvement of the general ES exceptional bound. For fixed q,h the §1 payment criterion uses only `p mod 8q`. At the full-order primes used here, the extra walk condition after arranging coprime odd parts of `q+1` is alignment of j modulo 4 (§4). On `W=(hp+a)/q` both classical divisor tests apply without the walks; at 3361 only the single test `(q,a,h)=(11,1,9)` is shown to miss II and pay I, not a failure of II at p (§1.1). No priority claim.
 
-Review: none.
+Review: cross-lab Opus on `a00e2e83d`, all ACCEPT-WITH-FIXES. [A](../../data/z127/xreview/REVIEW_FRESH_OPUS.md) `8a8c6a24f` checked §§1–1.1 line by line and §§3–6 budgets, replayed recurrences at five primes, sign algebra for q<400 and 14 lifted §4 examples. [B](../../data/z127/xreview/REVIEW_FRESH_OPUSB.md) `0a9a5ab20` checked §§1–5 line by line and §6 bounds, replayed §4 at full-order q<400, one joint CRT example and §6 densities for primes 5…59. [C](../../data/z127/xreview/REVIEW_FRESH_OPUSC.md) `77dbdd24e` checked §§1–6 with emphasis on §§4–6, replayed §4 on ten q and 122 class-tests (30 hits). All three independently verified both numerical examples. No audit of the full upstream inputs, ERH verification, priority, §7 search or these edits. A fixes 1–7, B F1–6 and C 1–7 addressed, using the conservative CONDITIONAL label.
 
-Triage: NULL for pointwise ES; positive restricted almost-all theorem.
+Triage: NULL
 
 STATUS delta: none.
 
 |Screen|Application|
 |---|---|
 |F1 odd squares|At a common prime `q≡3 (8)` the norm walk forces `−p` to be a unit square modulo q, so `(p/q)=−1`. This fails for square units. No claim about scaled solutions.|
-|F2 numerator eight|The denominator `8q` in the cofactor is `4·2q`, not `8·2q`. Neither reciprocal test supplies the extra 2. No inference to `8/241`; 131 is outside the domain.|
+|F2 numerator eight|The denominator `8q` in the cofactor is `4·2q`, not `8·2q`. Neither reciprocal test supplies the extra 2. No inference to `8/241`; `131≢1 (8)`.|
 |F3 composite zeros|The launch is at prime p via its norm representation. The count of lattice points overcounts primes and is not an existence assertion for composites such as 4545.|
-|F4 restricted|In §2 the ratios are `2:q` and h grows; §1.1 allows other ratios and §6 includes fixed h. There is no assertion of universal success on the hard classes, or on ★, `II₁` or the López lines at their zeros. No minimum (global, symmetric, exact at a label, or otherwise) is used. Winding one decodes II only.|
+|F4 restricted|In §2 the ratios are `2:q` and h grows; §1.1 allows other ratios and §6 includes fixed h. There is no assertion of universal success on the hard classes, or on ★, `II₁` or the López lines at their zeros. No minimum (global, symmetric, exact at a label, or otherwise) is used. The paired-positive winding-one criterion concerns Type II, not all ES; it is not used here.|
 
 **Screen.** For the fixed-p part there is no estimate on an average, relaxation-to-integrality assertion, character-to-class inference or use of a shared large prime at two different shifts. For the almost-all part, all exclusions are measured against the population in a dyadic interval; the argument remains one-sided and does not infer a hit on any near-square subsequence. Compare [TRACE §§7–11](../z126/TRACE.md) (schedules without a row selector) and UNROLL §§7–12 (joint schedules, exact II at one ray under a digit hypothesis, and approximations). Here both directions come from the **same arithmetic test up to inversion**. The order and timing restrictions are imposed on the primes actually used to pay, not on some other collection of available factors.
 
@@ -61,6 +61,8 @@ Indeed `V/S≡−p VS mod q`. Since `e≡2/h mod q`, the cross test and `e≡7 (
 
 Thus exactly one of the reciprocal targets belongs to the elementary odd-index tie schedule `(p/q)=(P/q)=−1` of TRACE (10): II when `σ=+1`, I when `σ=−1`. For `h=b²+2` this is the II rule of UNROLL §7.3. We allow both signs, in particular h need not be of that form. In the growing ranges below, **not one** of the paying q divides `3p+2` or `2p+3`: substituting the two residue classes would imply `q|h−3` or `q|3h−4`, with both positive and smaller than q.
 
+For one `q≡3 (8)` with `(p/q)=(P/q)=−1` and λ of full order, appearances on both walks with either prescribed sign are automatic (§4). Thus for fixed q,h satisfying (2) the arithmetic payment test uses only `p mod 8q`: it is the classical congruence `p≡−2/h` or `−h/2 mod q` at `p≡1 (8)`. What may need alignment across q is the index class j.
+
 At a prescribed prime this gives a constructive test: factor the common gcd, split q by the sign (1), and try (2) in the indicated cross test. Equivalently, test the least positive representative of `2 S/V` or `−2 V/S` modulo q as h. The simultaneous absence of I and II forbids **both** signed tests at every such pair. It does not force any new sign choice to meet (2). In particular once one has eliminated V and S there is still a moving-modulus problem, even though no fixed side integer `3p+2` is required.
 
 **Example (integer certificate; not a census).** At `p=583689289≡169 (840)`, both `3p+2` and `2p+3` are prime. Take `(u,v)=(20735,16619)`, `j=5227, m=19045`. Use h=19 on **both** signs. The table gives residues modulo `q²`, not just modulo q.
@@ -72,9 +74,9 @@ At a prescribed prime this gives a constructive test: factor the common gcd, spl
 
 Check primality by trial division through the square root. To replay the residues by repeated squaring, use multiplication `(a,b)(c,d)=(ac+n bd,ad+bc)` with n=2 for the first walk and n=`pP` for the second. For the latter take `(a,b)=(2p+1,2)^((m−1)/2)`, giving `S=a+Pb`, `A_m=a+pb`. In particular `VS` is neither global sign modulo `(587·131)²`. This example illustrates §1, not the sizes or index normalizations of the asymptotic theorems.
 
-### 1.1. Turning the walk around: both types on **one** unrestricted cofactor
+### 1.1. Two classical divisor tests on the cofactor `(hp+a)/q`
 
-There is a second use of the sign, without the requirement `h|q+2`. Keep a common q as in (1); in this subsection `q≡3 mod 4` suffices, not necessarily `3 mod 8`. Orient m so `VS≡+1 mod q²`; reversing m preserves `A_m` and negates S. In fact it uses the **very same adjacent slots in reverse order**, since `C_{−i}=C_i`. Choose **any** positive a not divisible by q or p. Take any positive p-unit h in the class
+The walks are unnecessary here: for any positive a and prime `q∤pa`, `q|hp+a` is just the always solvable class `h≡−a/p mod q`. Any such q can be absorbed into the factor b below. To see the walk notation, keep a common q as in (1) (`q≡3 mod 4` suffices), with `p∤a`. Orient m so `VS≡+1 mod q²`. Reversal is just the relabelling `S↦−S`: it preserves `A_m` and reverses the order of the adjacent slots since `C_{−i}=C_i`. Take any positive p-unit h in the class
 
     h V ≡ a S  (mod q),      so      W=(hp+a)/q  is integral.             (T)
 
@@ -87,21 +89,21 @@ For **any** positive factorization `W=b f` we can now try either row:
 |m, II|`f≡−1 mod 4ah`|`(f+1)/(4ah)`|`a q b D, p a h D, p q b h D`|
 |−m, I|`f≡−p mod 4ah`|`(f+p)/(4ah)`|`a h D, a q b D, p h q b D`|
 
-These are exact, in both directions for the displayed shapes: multiplying through in the ES equation gives `hp+a=qb(4ahD−1)` and `hp+a=qb(4ahD−p)` respectively. Thus at a failure of both types, **every** divisor of the same W avoids both classes. Only the q-part has to come from the walks, not a single prime of W. For `b=1`, `(a,h)=(2,h₀)` in II and `(h₀,2)` in I give the §1 tests when (2) holds for `h₀`. Here the two orientations need **not** use the same coefficient 2. After eliminating the walks these are the two classical divisor tests on `hp+a`; compare [EXTRACT §14](../z88/EXTRACT.md) on `pU+2`, [CRITICAL §§7–9](../z93/CRITICAL.md) on `pd+2`. The walk does not ensure the remaining class, and changing orientation alone without swapping the coefficients would not give (T).
+These are exact, in both directions for the displayed shapes: multiplying through in the ES equation gives `hp+a=qb(4ahD−1)` and `hp+a=qb(4ahD−p)` respectively. Here `p∤qb` since `p∤a`, and `p∤D` since otherwise all three denominators would be multiples of p and their reciprocals would sum to at most `3/p`. Thus at a failure of both types, **every** divisor of the same W avoids both classes. The walk notation supplies no information about this factorization. For `b=1`, `(a,h)=(2,h₀)` in II and `(h₀,2)` in I give the §1 tests when (2) holds for `h₀`. Here the two orientations need **not** use the same coefficient 2. After eliminating the walks these are the two classical divisor tests on `hp+a`; compare [EXTRACT §14](../z88/EXTRACT.md) on `pU+2`, [CRITICAL §§7–9](../z93/CRITICAL.md) on `pd+2`. The walk does not ensure the remaining class, and changing orientation alone without swapping the coefficients would not give (T).
 
-**A whole positive face missed, with a proper factor paying on reversal.** At `p=3361`, take `q=11`, `(u,v)=(41,1)`, `j=m=5`. Modulo 121, `(V,u_j,S,A_m)=(40,22,118,88)` by the same powering rule as above. With `a=1`, the least h in (T) is 9. Then `W=2750=2·5³·11`. Its divisors modulo 36 comprise
+**One cofactor with no II divisor and an I divisor.** At `p=3361`, take `q=11`, `(u,v)=(41,1)`, `j=m=5`. Modulo 121, `(V,u_j,S,A_m)=(40,22,118,88)` by the same powering rule as above. With `a=1`, the least h in (T) is 9. Then `W=2750=2·5³·11`. Its divisors modulo 36 comprise
 
     {1,2,5,7,10,11,14,17,19,22,23,25,34}.
 
-There is no II exit in this entire test at `(q,a,h)`. But `−p≡23`, and `f=275, b=10` give I with `D=101`, triple `(909,11110,336066390)`. In particular `b=1` fails both ways. This is not a failure of II at p: it is the `II₁ ∪ I_q` exception in [GEOM_LATTICE §§7,12](../z84/GEOM_LATTICE.md), with q the least nonresidue. The reversed payment uses full gcd 101, not 11.
+There is no II exit in this entire test at `(q,a,h)`. But `−p≡23`, and `f=275, b=10` give I with `D=101`, triple `(909,11110,336066390)`. In particular `b=1` fails both ways. This is not a failure of II at p: it is the `II₁ ∪ I_q` exception in [GEOM_LATTICE §§7,12](../z84/GEOM_LATTICE.md), with q the least nonresidue. The gcd of the three displayed denominators is `D=101`, not 11.
 
-## 2. One pair carrying many exact payments
+## 2. Multiplicity of classical congruences with compatible indices
 
-**Theorem (relative to §0).** Put
+**Theorem (CONDITIONAL on Dedekind ERH, inputs in §0).** Put
 
     R = √(log X / log log X),   L = b √(log X log log X),   Y=exp L,
 
-for a sufficiently small fixed `b>0`. Except for `O(X exp(−c R))` primes `p≡1 (8)` in `(X,2X]`, there exist positive `j,m ≤ X^(1/4)`, `4|j`, `m≡1 (4)`, for which **each row** of §1 pays at `≫ R` distinct primes q on that very same pair. One can require `Y≤q≤Y²` and `q^.0005 ≤ h ≤ q^.003` for every payment. In particular these are not fixed h, bounded windows, or the large-q size band of UNROLL §12. No restriction is imposed on the factorization of D.
+for a sufficiently small fixed `b>0`. Except for `O(X exp(−c R))` primes `p≡1 (8)` in `(X,2X]`, there are `≫ R` distinct prime moduli q for each of the classical congruence payments `p≡−2/h` (II) and `p≡−h/2` (I) in §1. The selected `(q+1)/4` are pairwise coprime, and the prescribed signs align at `j≡0 (4)` as in (7). Thus all these q divide one common adjacent pair on each walk, with positive `j,m ≤ X^(1/4)`, `4|j`, `m≡1 (4)`. One can require `Y≤q≤Y²` and `q^.0005 ≤ h ≤ q^.003` for every payment. In particular these are not fixed h, bounded windows, or the large-q size band of UNROLL §12. No restriction is imposed on the factorization of D.
 
 The key to the proof is to sieve the two **norm coordinates**, not assume that CRT for p alone controls which fourth of the norm orbit is being used. We first construct the lists to sieve against.
 
@@ -117,11 +119,11 @@ The order is in the norm-one torus over `𝔽_q` (`(2/q)=−1`). We claim that t
 
     ≫ T / log K                                                        (5)
 
-such pairs in each interval. For what follows one may retain only h with `h/φ(h)≤C₀`, for a sufficiently large absolute constant `C₀`. These h have `∑1/h ≫ log T`: before the cutoff this follows from the fixed progression and the bounded reciprocal sum of the values `b²+2`, and the total `∑_{h≤x} 1/φ(h) ≪ log(2x)` follows by expanding `h/φ(h)=∑_{d|h} μ²(d)/φ(d)` and summing first over multiples of d.
+such pairs in each interval. For what follows one may retain only h with `h/φ(h)≤C₀`, for a sufficiently large absolute constant `C₀`. Before the cutoff the indicated h have `∑1/h ≫ log T` by the fixed progression and the bounded reciprocal sum of the values `b²+2`. The loss is at most `C₀^(−1)∑_{h≤T^.002} 1/φ(h) ≪ (log T)/C₀`, so the lower bound persists. Indeed `∑_{h≤x} 1/φ(h)=c log x+O(1)` follows by expanding `h/φ(h)=∑_{d|h} μ²(d)/φ(d)` and summing first over multiples of d, with `c=∑_{d≥1} μ²(d)/(dφ(d))` and `∑_{d≥1} log(2d)/(dφ(d))<∞`.
 
 **Before the order test.** At each retained h we have `≫ T/(φ(h) log T log K)` primes. Indeed count `q≡3 mod 8, −2 mod h` by the GRH prime number theorem for progressions, requiring `q+1` free of the small odd primes. Those dividing h are already avoided. In the main term the remaining exclusions cost the product `∏(1−1/(r−1))` over odd primes `r≤K, r∤h`, which is `≫1/log K` by Mertens. This calculation survives imposing **either** sign: `h−2≡1 (8)` so the sign reads `(q/(h−2))`. There is a prime `l≥5` with odd valuation in `h−2`, since its squarefree part is `1 mod 8` and exceeds one. On fixing every other prime-power digit, both signs occur on at least a third of the permitted units modulo the l-part, even if `−1 mod l` is excluded. We used `(h,h−2)=1`. Coprimality at the factors of `h−2` is automatic for the primes counted.
 
-For explicit error control first impose all small-prime exclusions at divisors of `h−2` by enumerating the allowed classes modulo `h−2` with the requested sign. On the remaining odd primes through K not dividing h use the lower Bonferroni truncation through the first odd integer `≥(log log T)²` in the number of factors. The main term differs from the product by `o(1/log K)` by the exponential tail with argument `∑_{r≤K, r odd}1/(r−1) ≪ log log K`. There are `T^o(1)` squarefree products in the truncation and each is `T^o(1)`. With the at most `h−2` classes the total GRH error for this h is `≪T^(.502+o(1))`, using `O(√T log² T)` per progression. Thus before the order test we have (5).
+For explicit error control first impose all small-prime exclusions at divisors of `h−2` by enumerating the allowed classes modulo `h−2` with the requested sign. On the remaining odd primes through K not dividing `h(h−2)` use the lower Bonferroni truncation through the first odd integer `≥(log log T)²` in the number of factors. The main term differs from the product by `o(1/log K)` by the exponential tail with argument `∑_{r≤K, r odd}1/(r−1) ≪ log log K`. There are `T^o(1)` squarefree products in the truncation and each is `T^o(1)`. With the at most `h−2` classes the total GRH error for this h is `≪T^(.502+o(1))`, using `O(√T log² T)` per progression. Thus before the order test we have (5).
 
 **Order test.** As in [UNROLL §11](../z126/UNROLL.md), `λ^((q+1)/2)=−1`, by taking the norm of `1+√2`. A failure therefore requires an odd prime
 
@@ -156,7 +158,7 @@ For the norm walk consider all ordinary integer pairs `(u,v)` and put `p*=2u²�
 
     v+u√2 ∈ (ε/S_i) · ⟨λ⁴⟩    in 𝔽_{q²}.                            (7)
 
-The norm of the right side is `−p₀`, so (7) alone includes the first requirement. Since λ has full order there are exactly `(q+1)/4` residue pairs for each h. A successful pair gives a class `j≡0 (4)` modulo `q+1` such that `u_j≡0, v_j≡ε/S_i (q)`. Thus given a family of successes with the odd parts `(q+1)/4` pairwise coprime, take a **single j** by CRT and a **single m** multiple of all i with `m≡1 (4)`. Both indices can be chosen positive at most `4∏(q+1)`. For actual prime p represented by the pair, (1) now holds with the desired sign even modulo `q²`, and the cross tests pay. This use of the order test concerns the norm unit, not the order of the tie unit.
+The norm of the right side is `−p₀`, so (7) alone includes the first requirement. For **every** pair of this norm, full order of λ gives a unique j modulo `q+1` sending `v+u√2` to `ε/S_i`, for either specified ε. Event (7) imposes just `j≡0 (4)`: it selects `(q+1)/4` out of the `q+1` residue pairs of that norm, conditional probability exactly `1/4` in the uniform local model given `p*≡p₀`. For a successful pair `u_j≡0, v_j≡ε/S_i (q)`. Thus given a family of successes with the odd parts `(q+1)/4` pairwise coprime, take a **single j** by CRT and a **single m** multiple of all i with `m≡1 (4)`. Both indices can be chosen positive at most `4∏(q+1)`. For actual prime p represented by the pair, (1) now holds with the desired sign even modulo `q²`, and the cross tests pay. This use of the order test concerns the norm unit, not the order of the tie unit.
 
 For each q the union of (7) over h is one event, of exact density
 
@@ -190,7 +192,7 @@ This proves the theorem since `M≍R`, and the CRT bound of §4 with `2J` primes
 
 There is another regime in which the switch is more constrained. Let `𝒫(X)` consist of the primes `X<p≤2X`, `p≡1 mod 840`, for which **every prime factor of `3p+2` is `1 mod 4`**. Thus even a composite divisor `3 mod 4` of that integer is unavailable. In particular the entire `h=3` exit of UNROLL §7.3 is impossible, not just its approximation band. We have `|𝒫(X)| ≫ X/(log X)^(3/2)` as recalled below. So already §2 applies at relative density one here.
 
-**Same-quotient theorem (relative to §0).** Put `W=log log X`. For every fixed `B≥1`, outside
+**Same-quotient theorem (CONDITIONAL on Dedekind ERH, inputs in §0).** Put `W=log log X`. For every fixed `B≥1`, outside
 
     O_B(X / ((log X)^(3/2) W^B))
 
@@ -198,11 +200,11 @@ members of `𝒫(X)`, there is **one** choice of j,m as in §2 (now `≤X^o(1)`)
 
     11 ≤ h ≤ H=c_B W/(log W)²,     h≡3 mod 8,      h−2 nonsquare,         (8)
 
-the two actual coordinates pass **both** cross tests, one on each sign, with distinct q throughout. Here `c_B>0` is sufficiently small. In particular `h=19` is eventually included. The q's are in `[exp((log X)^(.25)), exp((log X)^(.5))]`. This is a different scale and pair than in §2. The h-range is not a truncation in a pointwise proof.
+the two actual coordinates pass **both** cross tests, one on each sign, with distinct q throughout. Here `c_B>0` is sufficiently small. The first admissible h is 19: 11 and 27 are both excluded because `h−2` is square. The q's are in `[exp((log X)^(.25)), exp((log X)^(.5))]`. This is a different scale and pair than in §2. The h-range is not a truncation in a pointwise proof.
 
 **Size of the reference set.** We give the adaptation of [WILD §7(a)](../z126/WILD.md) to avoid any conjectural input on the simultaneous factorization of linear forms. Sieve `n=3p+2` for the forbidden primes `l≡3 mod 4` up to `z₀=X^(.5−δ)` at level `X^(.5−δ/2)` for small fixed `0<δ<.01`. Neither 3 nor 7 divides n here. The other forbidden primes have density `1/(l−1)` in the sieve, with the dimension 1/2 product condition by Mertens in fixed progressions. The lower semilinear sieve gives `≫√δ X/(log X)^(3/2)` with the constant independent of small δ: the lower coefficient at `s=(.5−δ/2)/(.5−δ)` is `≫√(s−1)` as in WILD, and each squarefree sieve divisor prescribes one reduced class modulo 840 times the divisor, so Bombieri–Vinogradov suffices. The onset may depend on δ.
 
-Since `n≡1 mod 4`, any surviving forbidden factors occur exactly twice with multiplicity counted (three exceed n). Write `n=d r t`, with r,t the two primes above `z₀` and `d≤8 X^(2δ)` supported on primes `1 mod 4`. For fixed d,r sieve t and `drt−2` outside the primes of `6dr` through `X^.01`. Since t and `(drt−2)/3` are prime and large, the upper sieve as in (6) costs
+Since `n≡1 mod 4`, any surviving forbidden factors occur exactly twice with multiplicity counted (three exceed n). Write `n=d r t`, with r,t the two primes above `z₀` and `d≤8 X^(2δ)` supported on primes `1 mod 4`. The case `r=t` costs `O(∑_{r>z₀} X/r²)=O(X/z₀)` by counting d. For distinct r,t and fixed d,r sieve t and `drt−2` outside the primes of `6dr` through `X^.01`. Since t and `(drt−2)/3` are prime and large, the upper sieve as in (6) costs
 
     ≪ X/(d r log² X) ∏_{l|6dr} (1+C/l)
 
