@@ -2,9 +2,9 @@
 
 ## §0
 
-Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. The absence of doubles persists at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each, none of whose two integral coordinates **anywhere in those orbits** belongs to any ES solution.
+Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. Even across different traces and both the inverse and the direct channels there is at most one reduced packet per real quadratic field on such sets (§7). These exclusions persist at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each, none of whose two integral coordinates **anywhere in those orbits** belongs to any ES solution.
 
-Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem), quadratic reciprocity, the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values, fixed-AP PNT. Only §6's growing threshold additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. Landau–Page, log-free zero density and the smoothed explicit formula. The counting is on paper; no computation or priority claim.
+Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem), quadratic reciprocity, the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values, fixed-AP PNT. Only §6's growing threshold additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. Landau–Page, log-free zero density and the smoothed explicit formula. Section 7 additionally uses [MINWIND](../z115/MINWIND.md) §§6–7 and [HSUPPLY](../z113/HSUPPLY.md) §3's elementary unit comparison. The counting is on paper; no computation or priority claim.
 
 Scope: Ordinary primes. Inverse means **exact** `c=1` linked roots; not arbitrary capped packets. A simultaneous obstruction to requiring a second orbit on *some* adaptively chosen inverse trace, even with no search, size or landing restriction. The single-orbit assertion concerns the supplied orbits, **not all** single orbits; the examples can and will have ES solutions elsewhere. No proof or disproof of ES or eventual ES.
 
@@ -157,4 +157,38 @@ Use the clean scales U of STEER §4 with `X=U^A₀` for a sufficiently large fix
 
 Take `B=c log U` for a sufficiently small fixed c, impose `1 mod 8` and unit square digits through B matching the chosen hard class. In `(B,2B]` choose disjoint lists of primes q for the progressions (8), including one list for `r=1`. Each may have `≫B/log B` members by fixed-AP PNT: allocate disjoint fixed subintervals of proportional length. Prescribe the indicated p digits at all of them. The resulting L is eight times an odd squarefree integer, `≤U` by PNT. All these q satisfy §5's size condition uniformly. Now `L≤X^.001` and (3) with e.g. `ε=1/2` costs `o(X/(φ(L) log X))`. Reciprocity excludes all smaller kernels. A surviving prime has the claimed properties, including actual Type I solutions from the root-one list. ∎
 
-**What this does not exclude.** A procedure may choose another singleton trace and change both coordinates or extract a different divisor hit. Nothing in the count distinguishes that operation from selecting the paid trace directly. In particular the conclusion is not that higher roots are intrinsically useless, nor that a given prime lacking a double trace lacks ES. The outstanding positive step is at one prescribed prime.
+## 7. Even changing trace in the same real field
+
+**Theorem F.** In (3) one may add all primes having **any** inverse or direct packet of kernel `K≥B` whose trace unit `λ_N=2N−1+2√(N(N−1))` is not the least `λ_m>1` in its field `ℚ(√(N(N−1)))`, where m ranges over integers `≥2` in the same field convention. In particular in both conclusions of §6 one can require at most **one reduced packet per field**, combining the entire inverse channel with all direct packets, even unbased. No restriction on changing field follows.
+
+This is not a pointwise uniqueness assertion. For example [MINWIND](../z115/MINWIND.md) §7 gives two different Type II payments in the field of `λ₄₇` at `1209542881`. And [HSUPPLY](../z113/HSUPPLY.md) §3 concerns collisions with a paid doubled launch in a **different** period convention, not uniform exclusion of all collisions of these two channels.
+
+**Proof.** Write `N=K s²` as before. By HSUPPLY §3 the minimum is well-defined: for squarefree radicand R, the elements `u+v√R>0` with u odd integral, v even integral and norm 1 form a cyclic group, by discreteness of their logarithms; above 1 these are exactly `λ_m` in that field, with `m=(u+1)/2`. If `λ_N=λ_m^j`, then
+
+    2√N=(√m+√(m−1))^j+(√m−√(m−1))^j.
+
+For nonsquare N, j must be odd and `N/m` a square of an integer by expansion. Hence in the nonminimal case `m=K b²`, `j≥3`, and `s≥b(4m−3)≥K b³` by the cubic formula and monotonicity. Over `N≤Y` there are `O(log(2Y))` possible j per m.
+
+For **inverse** packets use (2), (6), and the quadratic sieve of §4 without change. Do not use (4) or the difference of two F's: now just `F≥1` gives `h≪X²/(K n²)`, hence
+
+    K² b³ n ≤ K s n ≪ X².
+
+For the unit error in (6), the resulting bound `K b^(3/2) ≪ X` alone can cost order X choices. Instead use the extra divisibility at `j=3`:
+
+    s=b(4K b²−3),      4K b²−3 | n(4Kx²+r²),
+    hence  4K b²−3 | n(3x²+b²r²).                                           (10)
+
+For `j≥5`, `s≫ b m²` from the fifth power, so `K³ b⁵ ≪ X²`. This yields `O_ε(X^(2/3+ε))` possible `K,b,j` and splittings `nh=s`. For the cubic with `K≤X^.8`, `K² b³≪X²` gives `≪X^(2/3)∑_{K≤X^.8} K^(−2/3) ≪ X^(14/15)` choices of K,b. For `K>X^.8` one has `b≪X^(2/15)`, `n x r ≪ X^.2` and (10) leaves only `X^o(1)` choices of K for each `b,n,x,r` by the divisor bound. These estimates include the unit errors after the `X^o(1)` costs of boxes, roots, powers and splittings.
+
+For **direct** packets, by MINWIND §§6–7 write
+
+    K=CD squarefree,   p=4Cxy−D r²=4K s x r−4C x²−D r²,    x+y=sD r,
+    x≤y,   r≤2sCx,     K s x r < p,      D≡3 (4).
+
+Thus K is nonsquare, and `(K/p)=−1`: indeed `G=4K s x r−p=4C x²+D r²≡−p mod 4K` is a unit at `2Kxr`, `−K≡(2Cx/r)² mod G`, and `G≡3 (4)`; now use the same even quadratic character as OFFAXIS §1. We have `xr≍X/(Ks)`, `1/(2sC)≤x/r≤sD/2`. Use ordinary boxes with no root-class restriction: per box `O(X/(Ks))` pairs since x and r are positive integers. The form in x,r has the **same** discriminant `16K(N−1)` and its box for `Ks≤X^.01` has the same perimeter bound as §4. Thus the same prime bound applies, with `O(τ(K))` choices of C,D instead of root classes.
+
+In both channels the main summations of §§3–4 still apply with `Knh=Ks`: for each `t>1/2` sum `(Ks)^(−t)` first over j, a geometric tail by the unit formula, then over `K≥B,b≥1` using `Ks≥K² b³`. Absorb all divisor and box costs in arbitrarily small powers of `Ks`; this gives the same `B^(1−2t+δ)` estimate for arbitrarily small δ and the same large-parameter cutoff. The small-parameter sieve error and the unit errors above are within (3).
+
+Finally both channels require a negative K, so the all-square prefix in §§1,6 still removes the bounded kernels. At a surviving prime any two packets in one field would now have identical N. Direct and inverse cannot coincide at N by OFFAXIS §3; direct reduced uniqueness is MINWIND §7, and two inverse orbits were excluded in §1. ∎
+
+**What this does not exclude.** A procedure may choose another singleton trace in a different field and change both coordinates or extract a different divisor hit. Nothing in the count distinguishes that operation from selecting the paid trace directly. In particular the conclusion is not that higher roots are intrinsically useless, nor that a given prime lacking a double trace lacks ES. The outstanding positive step is at one prescribed prime.
