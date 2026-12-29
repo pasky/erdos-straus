@@ -4,7 +4,7 @@
 
 Result: A set of positive lower relative density in **each** hard prime class has **no** inverse trace with two reduced orbits. Even across different traces and both the inverse and the direct channels there is at most one reduced packet per real quadratic field on such sets (§7). These exclusions persist at logarithmically growing least-nonresidue thresholds along a subsequence. Simultaneously one may prescribe any finite list of odd minimum roots `r>1` and obtain arbitrarily many single orbits of each, none of whose two integral coordinates **anywhere in those orbits** belongs to any ES solution.
 
-Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem), quadratic reciprocity, the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values, fixed-AP PNT. Only §6's growing threshold additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. Landau–Page, log-free zero density and the smoothed explicit formula. Section 7 additionally uses [MINWIND](../z115/MINWIND.md) §§6–7 and [HSUPPLY](../z113/HSUPPLY.md) §3's elementary unit comparison. The counting is on paper; no computation or priority claim.
+Label: PROVED rel. [OFFAXIS](../z124/OFFAXIS.md) §§1,3 (normalization and the same-trace theorem), quadratic reciprocity, the ordinary divisor bound, upper-bound sieve, Mertens, Siegel's lower bound for real Dirichlet L-values, fixed-AP PNT. Only §6's growing threshold additionally uses [STEER](../z111/STEER.md) §4's clean-scale prime input incl. Landau–Page, log-free zero density and the smoothed explicit formula. Section 7 additionally uses [MINWIND](../z115/MINWIND.md) §§6–7 and [HSUPPLY](../z113/HSUPPLY.md) §3's elementary unit comparison. Section 8 is elementary; its simultaneous examples use §6. The counting is on paper; no computation or priority claim.
 
 Scope: Ordinary primes. Inverse means **exact** `c=1` linked roots; not arbitrary capped packets. A simultaneous obstruction to requiring a second orbit on *some* adaptively chosen inverse trace, even with no search, size or landing restriction. The single-orbit assertion concerns the supplied orbits, **not all** single orbits; the examples can and will have ES solutions elsewhere. No proof or disproof of ES or eventual ES.
 
@@ -191,4 +191,42 @@ In both channels the main summations of §§3–4 still apply with `Knh=Ks`: for
 
 Finally both channels require a negative K, so the all-square prefix in §§1,6 still removes the bounded kernels. At a surviving prime any two packets in one field would now have identical N. Direct and inverse cannot coincide at N by OFFAXIS §3; direct reduced uniqueness is MINWIND §7, and two inverse orbits were excluded in §1. ∎
 
-**What this does not exclude.** A procedure may choose another singleton trace in a different field and change both coordinates or extract a different divisor hit. Nothing in the count distinguishes that operation from selecting the paid trace directly. In particular the conclusion is not that higher roots are intrinsically useless, nor that a given prime lacking a double trace lacks ES. The outstanding positive step is at one prescribed prime.
+## 8. Positive transfer through a singleton, and the exact large-shift alternative
+
+There **is** a family of useful singletons even when every field is isolated. The test on the supplied data is a divisibility with no new factor search. The point of the converse below is to say when there cannot be *another* payment, even if the factorizations of the coordinates have not been restricted.
+
+**Lemma.** Take any exact (1), not necessarily reduced. We may even use an unnormalized `K=k` as in §5. Assume `r>1`; for either end x put `W=knrx`, `F=4W−p`. Then
+
+    4xr | n   ⇒   ES with denominators  W, pWh/r², pWh/(4kx²).               (11)
+
+The inverse orbit itself need not reach root one. The new direct trace (in the unnormalized convention on the right) is **strictly smaller**:
+
+    N_direct = W h (1/r² + 1/(4kx²)) = (F/(p+F)) k n² h².
+
+Conversely, let ℓ be the least quadratic nonresidue modulo p. If
+
+    F > max{ n² h² r²/x,   n² r⁶ + (n² r⁴ h−1)²/(4ℓ) },                      (12)
+
+**every** ES completion at W is (11), up to exchange. Thus (11) is a necessary and sufficient test in this range. The threshold is only sufficient for uniqueness, not claimed sharp.
+
+**Proof.** The two summands `4kx²` and `r²` of `hF` are coprime. Their product divides W under (11), giving the solution by direct substitution. In ET language this is the Type II tuple
+
+    a=r²,   b=4kx²,   c=h,   d=n/(4xr),       4abcd=a+b+pc.
+
+Conversely any such coprime Type II tuple with odd square `a=r²>1`, `4|b`, gives this transfer. Write `b=4kx²` with k squarefree, take `n=4xrd` and `y=nhr−x`; then `y>0`, (1) holds, and `(h,r)=1` since `h|a+b`. Moreover `y≥x`, `r≤2knhx` so this is a **reduced** higher-root packet, not an outward step from a hidden Type I solution. The trace formula follows by adding the two p-multipliers. On the sets of §7 the field necessarily changes as well.
+
+For uniqueness use (9), valid for every such W. In the Type II case write `a₁≥a₂`, `a₁+a₂=F T`, `W=e a₁a₂`. Substitution in `4xW=nr(Fh−r²)` yields
+
+    F(4x e a₂ T−nhr)=4x e a₂²−nr³.
+
+Since `e a₂≤2W/F < nhr/(2x)`, we have `4x e a₂² < n² h² r²/x`. Under (12) the absolute value of the right side is below F. Thus both sides vanish, and `a₁/a₂=4kx²/r²` as rationals. The product condition forces `4xr|n`. The coprime pair determines the two denominators uniquely by the factorization in §5.
+
+In the Type I case write `4J+1=F T`, `Z=W²/J`. The other positive integer `U=(4x²Z+n²r⁶)/F` is integral since `16x²W²=n²r²(Fh−r²)²`. Put `g=n²r⁶`, `d=n²r²h²`, `β=n²r⁴h`. Multiplying out gives
+
+    F(TU−d)=gT+U−2β,      (FT−1)(TU−d)=n²r²(r²T−h)².
+
+As `(h,r)=1` and `r>1`, `j=TU−d` is strictly positive. In fact `j=4m` with **the squarefree kernel of m a quadratic nonresidue modulo p**. Indeed `F≡T≡h≡3 (4)`, `U≡−g mod 4` and `g≡d mod 4`, giving `4|j`. Set `δ=(r²T−h)/4`. Then `Jm=(nrδ)²`. Without assuming `p∤δ`, write `m=sf(J) z²` with z integral, where sf denotes the squarefree kernel. Since `4J≡−1 mod F`, we have `(sf(J)/F)=−1`. This gives `(sf(J)/p)=−1` as `F≡−p mod 4W`, `sf(J)|W`, and the positive-radicand character is even. Thus `m≥sf(J)≥ℓ`, whether or not p divides z. Finally `gT+U≤gTU+1` gives `Fj≤gj+(β−1)²`, contradicting (12). ∎
+
+**Both outcomes can be planted together.** In §6 for each fixed `r>1`, keep the bad lists and add a disjoint list with the same h but `q≡−1 mod 4hr²` in place of (8)'s q progression. Still set `n=(q+1)/(hr)` and `k=(ph+r²)/(4q)` with the same p digit. Now `4r|n`. At `x=1`, (11) pays and (12) holds for large p since `q=p^o(1)` and `k=p^(1+o(1))`. The fixed-AP and growing-prefix arguments of §6 are unchanged, including the isolation in §7. Thus there are simultaneously prescribed minimum roots of the same size, with **no** retained-coordinate exit on one list but a **unique** such completion at the chosen W on the other. The extra parity for numerator eight would require even d in this Type II tuple; one can take `q≡4hr²−1 mod 8hr²` to make d odd. This is not a test of all Type II tuples at a prime.
+
+**Remaining gap.** A strategy using retained W beyond (12) must supply an actual coprime Type II tuple with one nontrivial odd square and the other leg divisible by four; this cannot be a threshold-free all-hard-prime argument, for instance the two known Type II triples at 3361 have coprime leg pairs `{5,34}` and `{1,29}`. For a genuinely different Type I landing one can instead test the narrow region `ℓ≤m≤(β−1)²/(4(F−g))` when `F>g`. For instance, if the upper bound is below `2ℓ`, m must itself be a prime nonresidue: its squarefree kernel must contain a prime nonresidue ≥ℓ. For each such m the exact test is `T≡3 (4)`, `T|d+4m`, `δ=(r²T−h)/4≠0`, `m(FT−1)=4(nrδ)²`, and `|δ| | kx`. Necessity of the last test follows from `J|W²` giving `δ²|m(kx)²` and m squarefree; conversely these tests give integral `J=(FT−1)/4 | W²` and (9), sufficient by reversing the factorization. The missing step is to force an eligible packet and that matching *before* selecting a paid row, or to change both coordinates and the field. The prime selections above exhibit compatibility, not a way to do that at one prescribed p.
