@@ -8,11 +8,15 @@ Label: PROVED rel. [z85 CAP](../z85/CAP.md) Prop. D, §3 low-conductor estimate 
 
 Scope: Prescribed p, varying the window. `C,N₀` are absolute. Subpower cap for N tending to infinity arbitrarily slowly, **not** for fixed N. Not a bound on the least successful ES shift or an ES proof or disproof.
 
+Result (§8): Separately one prime alone suffices at the sublinear shift `k≤p^((4−γ)θ)` with `log(1+cap) ≪ (log log p)^C` at every sufficiently large prime `p≡1 (8)`, absolute `γ>0`. Not necessarily a small root prime.
+
+Label and scope (§8): PROVED rel. z85 CAP Lemma S and its inputs above, primitive multiplicative large sieve, Burgess, Mertens, quadratic reciprocity and z81 P. No GRH or effective onset claimed. Not `θ+ε` for one prime and not cap zero.
+
 Review: none.
 
-Triage: RECORD (simultaneous qualifier to LEAST only; repository comparison).
+Triage: RECORD (simultaneous qualifiers only; repository comparison).
 
-STATUS delta: In §1B after LEAST: “Even restricting all root primes to `≤(log p)^C` and their count to `N≥N₀`, one has the same shift bound with `log(1+cap) ≤ (2θ+ε) log p/N + O((log log p)^C)` (`notes/z128/OVERFLOW.md` §§1–6, rel. z85 D, (G), primitive large sieve, PNT, BT, Burgess, Mertens, reciprocity, z81 P; no GRH, no effective onset).”
+STATUS delta: In §1B after LEAST: “Even restricting all root primes to `≤(log p)^C` and their count to `N≥N₀`, one has the same shift bound with `log(1+cap) ≤ (2θ+ε) log p/N + O((log log p)^C)`. Separately, with one prime (not necessarily small), `k≤p^((4−γ)θ)` and `log(1+cap) ≪ (log log p)^C` simultaneously, `γ>0` absolute (`notes/z128/OVERFLOW.md` §§1–6,8, rel. z85 D/S, (G), primitive large sieve, PNT, BT, Burgess, Mertens, reciprocity, z81 P; no GRH, no effective onset).”
 
 |Screen|Test|
 |---|---|
@@ -135,3 +139,44 @@ For `ℓ≤(log p)^(AE+2)` use z81 CAP_ZERO Cor. P at ℓ. That construction has
 For (2), a sufficient way to remove *all* excess is to replace the square product by a **reciprocal divisor** `1/a`, `a|x/b`, with `a≡−W mod k`: then `W/a|x` is an actual paid hit. More generally one may use the signed valuation box of `px`. The proof gets no such divisor. At `p=2521,k=11,x=633`, even the full signed box misses: the divisors of `px` give only `1,2,3,4,6 mod 11`, disjoint from their negatives ([z81 CAP_ZERO §3](../z81/CAP_ZERO.md)). [z116 REMDESC §22.4](../z116/REMDESC.md) even programs cap-one packets, full generation and compact launches with no integral payment on any face throughout its forced list. Neither is contradicted: (1) moves the window and still permits excess.
 
 All sampling and averaging for (1) is auxiliary at fixed p. Neither local parity, full coverage with the enlarged digits, nor deleting most of the excess axes is treated as a paid hit. No aggregation of private primes across shifts, induction, signed reflection, near-square assumption, or lower bound on solution counts is used. Even the full-coverage step for q needs `(1+max d_i)^n ≥ (q−1)/2` if all q-squares are demanded from one box. An escape at fixed n and subpower cap for polynomial-sized q would have to be targeted or change the support with the target. ES remains open.
+
+## 8. Instead spend one large letter, still inside a sublinear window
+
+**Theorem.** For absolute constants `γ>0,C>0`, at every sufficiently large prime `p≡1 (8)` a packet as in (1) exists with
+
+    k≤p^((4−γ)θ),      r=q^e,      log(1+e) ≪ (log log p)^C,             (7)
+
+where q is a single odd prime nonresidue at p, `q≤p^(θ(1+γ/8))`. We do not require `q≤(log p)^C` here. This is separate from §§2–6. Compare [z85 CAP A](../z85/CAP.md), which at prime input already has prime-power root and polylogarithmic log-cap with shift `p^O(1)`. Compare also [z120 SYNTHETIC P](../z120/SYNTHETIC.md), which works for a *prescribed* sufficiently large prime nonresidue Q, using at most three root primes with shift `Q^O(1)`. Neither polynomial shift bound by itself is sublinear in p. The gain over these conclusions is unconditional, not over their small-nonresidue consequences under GRH.
+
+Here q plays the **opposite** role: it divides x rather than k. A synchronized product now has to realize just one class modulo q. The point of varying q is that a large-sieve **moment at the product length itself** suffices. We do not first restrict all nontrivial character means to a tiny cutoff and then pay the full cost of amplification. The same product length also leaves enough room to arrange `q∥x` without an extra cyclotomic factor.
+
+**Proof.** Take `0<γ<.01` at most the constant in z85 Lemma S. On a large dyad `Q<q≤2Q` set `U=log Q`, `X=⌊U^A⌋` for fixed `A>10⁴/γ`. Use Lemma S at X to get a pool of `P≥X^(.5+γ)` primes t in `(X,2X]`, `t≡3 mod 4`, and **one** odd H divisible by 3 with `(t−1)/2 | H` for all of them and `log H ≪ (log X)^C`. Set
+
+    j=⌊(2−γ) U/log(2X)⌋,      h=j−2,       μ(χ)=P^−1 Σ_t χ(t).
+
+Over primes q on this dyad, by the primitive multiplicative large sieve,
+
+    Σ_q Σ_{χ mod q, χ≠1} |μ(χ)|^(2h)
+        ≪ Q² h! / P^h ≪ Q^(1−γ).                                     (8)
+
+Indeed every such character is primitive, the ordered h-products have length `(2X)^h<Q²` and squared coefficient sum at most `h! P^h` by unique factorization. The exponent in the power saving uses
+
+    log(P^h/h!) ≥ ((2−γ)(.5+γ−1/A)+o(1)) U > (1+γ) U.
+
+Discard q with inner sum exceeding `Q^(−γ/2)`, at most `O(Q^(1−γ/2))` primes. Write `η(t)=(t/q)` and `σ=−(−1/q)`. On any remaining q, `|μ(η)|=o(1)` since `U/h→∞`. Restrict the pool to `η(t)=σ`, precisely `(q/t)=−1` by reciprocity. Its size `P′=(1/2+o(1))P` and its normalized character means satisfy
+
+    μ′(χ) = (μ(χ)+σ μ(χη))/(1+σ μ(η)),
+    Σ_{χ≠1,η} |μ′(χ)|^(2h) ≤ exp(O(h)) Q^(−γ/2) = o(1).
+
+Thus for every `l≥2h`, a product of l independent uniform draws from this restricted pool hits each unit class a mod q with `η(a)=σ^l` with probability `(2+o(1))/(q−1)`, and every class with probability `O(1/q)`. This is direct character inversion; the omitted terms `1,η` contribute exactly two on the compatible coset. The sign filter depends on q but the large-sieved pool in (8) does not.
+
+Now take `l=2j−1`, and let k be the product. For any p with `(q/p)=−1`, `p≡1 mod 8`, one has `η(−p)=σ`, so the hit `k≡−p mod q` has probability `≫1/Q`. Two exclusions still leave a hit:
+
+* A specified pair of equal draws costs `1/P′`, and conditionally on equality and their value the remaining `2j−3≥2h` draws hit the needed class with probability `O(1/q)`. The total loss is `O(j²/(P′ q))=o(1/Q)`.
+* Even without excluding repeats, `k≡−p mod q²` costs `o(1/Q)`. Fix the first j draws. The product of the remaining `j−1` lies below `Q²` and is in one specified class modulo `q²`, so at most one integer works. Its probability is at most `(j−1)!/(P′)^(j−1)=o(1/Q)` by the same strict exponent margin as in (8).
+
+This gives squarefree `k≡3 mod 4` and `q∥x=(p+k)/4`. At every `t|k`, `q^H≡−1 mod t` by Euler's criterion since H is an odd multiple of `(t−1)/2`. With `w=q^H` take `y=px(1+w)/k`, `z=y/w`, so `v_q(y)=1` and `e=(H−1)/2` exactly. This is a linked **prime-power** packet. The shift satisfies `k≤Q^(4−2γ)`.
+
+Finally use the Burgess–Mertens mass argument of §3 with cutoff `p^(θ(1+γ/8))`. The reciprocal mass of all discarded primes summed over dyads starting at a sufficiently large **fixed** dyadic threshold is smaller than half the positive lower bound. If ℓ exceeds twice that threshold, take a remaining negative prime q on these dyads. Then `(4−2γ)(1+γ/8)<4−γ`, giving (7). Otherwise use z81 P at `q=ℓ`, with bounded cap and bounded shift. This proves the theorem. ∎
+
+The §0 screens still apply: the carrier must have negative sign at p, the choice of odd length supplies a class mod 4, not a prescribed mod-8 lift, and neither a composite nor an integral restricted-line target is asserted. For a direct payment using just the one copy of q one would need `k|q+1`, not `k|q^H+1`. In fact here `k=Q^(4−2γ+o(1))` in the dyadic construction, so this direct replacement is impossible. A true cap-zero argument would have to change the ratio or refit the window.
