@@ -4,7 +4,9 @@
 
 Result: At each sufficiently large hard prime, one can take a strict transfer between two unrestricted direct minima, then pay the entire second minimum at **one** small direct level by lifts of **both** types of strictly lower debt. The last lifts are not asserted to minimize there. The small-level sign matrix stays surjective even after deleting any `10⁻⁶ log₂p` columns.
 
-Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate, PNT, Mertens, Stirling, CRT, reciprocity, Hensel, Dirichlet approximation, van der Corput differencing and second derivative test, Erdős–Turán, elementary Bonferroni and divisor bounds. For the actual arrivals also [DENSE](DENSE.md) §§1–3 at `76f61b8d4` and its inputs including [CHARGE](../z129/CHARGE.md) §3. No effective onset or priority claim.
+Result (§6): At the same kind of actual arrival the final lifts can have debt `≪ b/(log p)^γ` for every fixed `γ<.60 log 2`. With a much larger lift one can prescribe an **exact** final debt in any admissible interval and progression at that resolution.
+
+Label: PROVED relative to Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; unrefereed; deductions not formalized), its classical prime-character estimate, PNT, Mertens, Stirling, CRT, reciprocity, Hensel, Dirichlet approximation, van der Corput differencing and second derivative test, Erdős–Turán, elementary Bonferroni and divisor bounds. For the actual arrivals also [DENSE](DENSE.md) §§1–3 at `76f61b8d4` and its inputs including [CHARGE](../z129/CHARGE.md) §3. For §6 also [COVER](COVER.md) §1 at `d0f247406` (random shifts; including Cauchy–Davenport). No effective onset or priority claim.
 
 Scope: Jointly selected levels at fixed p. Not a favorable BIT bit, not a third unrestricted lock or a decrease of the minimum over levels. The last credit need not retain the first one; the final residual need not be paid. No ES conclusion.
 
@@ -215,4 +217,41 @@ For example this strictly concave function has derivative `log(t/(t−.60))−.7
 
 It follows that (10) is `≥.1443 S`. Take η as in §3.2 and `≤.001`, `h≤.0005`. Even after the stated losses the saving is `>.13` for large p. Summing over `L^{o(1)}` profiles and restoring the exceptional sets proves (1). ∎
 
-**Limit.** At the small level we have no analogue of the large-quotient lock CHARGE (2). The credit assertion is for the constructed lifts, not any cheaper competitor. Nor does the determinant identity determine the final gcd `(c,V/g₂)`. In particular a third step would have to work with the actual new debt, not with b again.
+**Limit.** At the small level we have no analogue of the large-quotient lock CHARGE (2). The credit assertion is for the constructed lifts, not any cheaper competitor. Nor does the determinant identity determine the final gcd `(c,V/g₂)` at this lift. In particular a third step would have to work with the actual new debt, not with b again.
+
+## 6. Near-entropy spacing at the small direct level
+
+We apply [COVER](COVER.md) §1 to the arc of §2.1, **not** to the complementary labels of COVER §2. The level now depends on a quotient V, and so may the primes of the coefficient. We retain both types, including the column prescriptions of §1, and give two versions of the final lift. One keeps `Gu²` small. The other pays the whole new denominator x into the credit and fixes the gcd exactly, but uses a much larger price.
+
+**Theorem.** Fix `K>0` and `0<γ<.60 log 2`. For sufficiently small fixed η and then sufficiently large fixed N, at each sufficiently large hard p, uniformly for `1≤B≤L^.15` there are `X^{1−o(1)}` distinct good DENSE arrivals `X<b<2X, B|b` with the following simultaneous properties. Use `V,k,x` from §1, `T=1` or p, and **any** squarefree g supported on the M-primes of x such that `−Tg` is a unit square modulo k. Again `g₁=(b,g)`, `g₂=g/g₁|V`.
+
+For **each** `1≤D≤L^K`, `(D,k)=1`, each class v modulo D and any open interval inside `(0,b)` of length `D k L^{−γ}`, one may take `c≡v mod D` in that interval in either row, possibly with different c:
+
+|`G`|`u`|credit|debt|root congruence mod k|
+|---|---|---|---|---|
+|g|`(b/g₁)c`|`b g₂(c,V/g₂)`|`c/(c,V/g₂)`|`c²≡−Tg₁²/(4g b²)`|
+|g|`(x/g)c`|x|c|`c²≡−4Tg/p²`|
+
+Indeed both rows give `k|T+4Gu²` by substitution, using `4x≡p mod k` in the second. The first gcd is as in §1 with `a=1`, the second is exactly `x/g`. Thus `D=1` and the interval starting at `b L^{−γ}` give the asserted strict drops (`k<4b`). In the first row `Gu²≤p^(.2+o(1))`; in the second `Gu=x c` and `Gu²=x² c²/g` can be very large. Only the second row asserts a prescription on the actual debt. In particular to use one predetermined `D≤L^{min(K,.15)}` one may take `B=D`, so the unit condition is automatic. There is still no lock at k.
+
+**Enough letters of k.** Choose `γ/log 2<ρ<.60`, let `m=⌊ρw⌋`. We may require that at least m primes in M divide k to exponent exactly one. Indeed choose a small fixed `ζ>0` so that, for sufficiently small η,
+
+    S D₁(ρ/S) − ζ  >  η + S D₁(.60) + ζ.
+
+This is possible since `D₁(ρ)>D₁(.60)`. Excluding the earlier deletions, failure requires `∑ h j_i≤ρ`, which costs exponent at least `S D₁(ρ/S)` in (3) by convexity and monotonicity on `[0,1]`. Use §3.1 with `h≤ζ/2` so that `W≤L^{Δ_F+ζ}`; the F cost `∑ h D₁(t_i)` absorbs `Δ_F` by §5. Thus the loss is negligible against DENSE §1's first bound `L^{−η−S D₁(.60)+o(1)}` in the normalization of §2. The same holds for all earlier deletions and (1). We can also require `k≥X^.9`: each smaller k has `≤τ(x)` choices for b, each of weight `≤τ(F)`.
+
+**Arc transfer of the shifts.** We prove simultaneous coverage off normalized mass `O_A(L^{−A})` for arbitrary fixed A before the W-weight (requiring `ω_M(x)≤100w` and at least m eligible primes of k). This suffices by the W second moment. Fix T, one row and D. Specify disjoint products `g₁,g₂,Q` of M-primes with `ω(g₁g₂)≤100w`, `ω(Q)=m`, `(Q,D)=1`. Count
+
+    g₁|b,    g₂|V,    r||k for each r|Q.
+
+These requirements have probability at most `1/(g₁g₂Q)` in the uniform model for `(b/B,V)` modulo `g₁g₂Q²`. They cover all the necessary cases; no exclusion of extra divisors is needed. Conditional on them and on b modulo Q, the residues of the integer quotients `k/r mod r` are independent uniform **nonzero** residues. Indeed at each such prime b is a unit, and fixing even b modulo `r²` the bijection `V↦4bV−p mod r²` gives the assertion. This local law can be transferred by §2.1, since all moduli, residue counts and products of `O(w)` M-primes here are `p^{o(1)}`.
+
+At each `r|Q` fix a local root `z_r` of the congruence in the chosen row as a function of `b mod r` and the specified parameters only. If none exists the implication about g is vacuous. Given existence elsewhere, choose the remaining local orientations arbitrarily. For the circle of fractions `[D⁻¹(c−v)]_k/k` (brackets mean least residues), switching the independent orientations at Q gives, up to translation, subset sums of
+
+    U_r = [2 D⁻¹ z_r · (k/r)⁻¹]_r / r,       r|Q.
+
+This is CRT, using exponent exactly one. The shifts are therefore independent uniform nonzero grid points in the conditional uniform model. By COVER §1 (`C=19` there), failure to meet every open arc of length `L^{−γ}` costs `O_J(L^{−J})` for arbitrary fixed J. Necessity of this **local** failure for a global miss avoids conditioning on any other signs, the choice of g using the full data, or on the translation, which can depend on all the data. In particular all v are covered at once. To read the assertion on an interval, write `c=v+D t`; the allowed real interval for t has length `k L^{−γ}`, and we may use any integer representative in it by lifting periodically modulo k.
+
+Finally the sum of `1/(g₁g₂Q)` is bounded by `∏_{r∈M}(1+3/r)≤L^{3+o(1)}`. Take J large compared to `A+K`, sum over D and the two rows and types, and absorb the power-small transfer errors. This proves the claimed coverage. DENSE's surviving W-mass gives the asserted count of distinct b as in §1. ∎
+
+Thus the full-credit row realizes many **distinct** prescribed debts per interval and class: at least `2^{⌊10⁻⁶w⌋}` by independently assigning `⌊10⁻⁶w⌋` binary columns and solving on the remainder (when `k>1` robust rank ensures enough columns). The resulting different g are below k by `k≥X^.9` and `log g=o(L)`, and any one c in that row determines g modulo k. This multiplicity does not assert that even one c equals 1. In either row the permitted interval length is above one by a power.
