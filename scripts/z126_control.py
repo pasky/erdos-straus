@@ -158,7 +158,52 @@ def physical(out, f, g):
     return False
 
 
+def review_control():
+    """Opus A's 3537 example. Test local arithmetic, not prime-level geometry."""
+    n = 3537
+    f = (2, 4, 4, 4, 28, 58, 4, 94, 2)
+    g = (2042, 142, 4, 58, 1778)
+    check(n, f, g, 3, True, True, simple=True)
+    ones = one(n)
+    print(n, 'nonunit ones', ones, 'ordered count', sum(
+        (1 + (a != b)) * sum(gcd(k, D//k) == 1 for k in range(1, D+1) if D % k == 0)
+        for a, b, _, D, _ in ones))
+    E = labels(n, f[:-1], g[:-1])
+    assert all(gcd(n, E[i][j]-E[a][b]) == 1
+               for i, j in product(range(len(f)), range(len(g)))
+               for a, b in ((i-1, j), (i, j-1)) if min(a, b) >= 0)
+    levels = [[] for _ in range(13)]
+    widths = []
+    for i, j in product(range(len(f)), range(len(g))):
+        d = E[i][j]
+        ok, forced = extension(n, f[:i], g[:j])
+        assert ok
+        for side, word, where in (('f', f, i), ('g', g, j)):
+            need = tuple(t for a, t, _ in forced if a == side)
+            assert where + len(need) < len(word) and need == word[where:where+len(need)]
+        x = E[i-1][j] if i else n*list(continuants(g[1:j]))[-1] if j else 0
+        y = E[i][j-1] if j else n*list(continuants(f[1:i]))[-1] if i else 0
+        r, s = (d-x) % (2*d), (d-y) % (2*d)
+        levels[i+j].append((d, i, j, min(r*s, (2*d-r)*(2*d-s))))
+        for centered in (False, True):
+            u, v = (d-x % (2*d), d-y % (2*d)) if centered else (d-x, d-y)
+            lam, rem = divmod(n-u*v, d)
+            assert rem == 0
+            if centered and d > 1:
+                widths.append(lam)
+                assert lam > 0 and (i+j+2)*lam + u+v > isqrt(4*n)
+            if lam > 0:
+                assert (14-i-j)*lam - u-v > isqrt(4*n)
+    path = list(map(min, levels))
+    for row, (d, i, j, mu) in zip(levels, path):
+        assert sum(a == d for a, *_ in row) == 1 and mu < n
+    for (a, i, j, _), (b, k, l, _) in zip(path, path[1:]):
+        assert k >= i and l >= j and (a-b)**2 < n
+    print('  minimum labels', [d for d, *_ in path], 'minimum centered width', min(widths))
+
+
 def main():
+    review_control()
     for n, f, g in (
         (141, (16, 2, 46), (10,)+(2,)*9+(4,)),
         (561, (4,)+(2,)*5+(178,), (178,)+(2,)*5+(4,)),
