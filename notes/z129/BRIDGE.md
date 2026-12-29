@@ -6,7 +6,9 @@ Result: On the terminal tables behind RELAY §§4–7, at a **fixed** p, even on
 
 Result: **Even when α<1, with the original much smaller RELAY exceptions**, one can delete all table solutions giving any non-old success at p and still supply every active local request (§4). In an arbitrary progression of cost `Z^{O(1)}` even one non-old success still costs a relative power of Z, aside from private-prime resonances reducible to an explicit list (§5).
 
-Label: PROVED (elementary, including a plane-curve determinant estimate in §2; uses PNT for auxiliary primes). §4 relative to [RELAY](RELAY.md) §§2–7 at `397dfcfb6` and its inputs; no dependence of the upper bounds on the lower bound. No priority claim.
+Result: A nonalgebraic gcd transfer survives the algebraic test. To force this one via a whole cylinder, there is a specific remaining range of **unplanted** divisibility (§6).
+
+Label: PROVED (elementary, including a plane-curve determinant estimate in §2; uses PNT for auxiliary primes). §§4,6 supply relative to [RELAY](RELAY.md) §§2–7 at `397dfcfb6` and its inputs; no dependence of the upper bounds on the lower bound. No priority claim.
 
 Scope: A necessary cost of using a positive fraction of the donor inputs; not a no-go for using **one** specially chosen q, a witness outside the tables, or arbitrary arithmetic on a donor. The bound even allows choosing q and the best answer, all local targets and the reading from a menu after seeing p. The menu must be shared over q. No proof or disproof of ordinary ES.
 
@@ -102,3 +104,35 @@ For the actual terminal tables of RELAY §§4–7 restrict q to **any** one resi
 Indeed k-dependent successes not on an exceptional hypersurface already cost `O(H^{1−c₂})` by §4. Otherwise count exceptional `G,d,j` with weight `gcd(m,M)`: the number of k in the q progression per triple is `O(H gcd(m,M)/(M Gd j))`, by solving the linear congruence and `M Gd j=H^{o(1)}`. If `r∤M`, `gcd(m,M)≤s≤Z^.003`; majorize the weight by the sum of b over divisors `b|M`, `b≤Z^.003`, `b|4Gd j−1`. For fixed G,d and b the j count in a full dyad J is `O(J/b)` by the single progression, cancelling b, with the extra saving `Z^{−c₃}` for deletion 2. For deletion 1 take the saving in the G,d count instead. Summing over `τ(M)=Z^{o(1)}` possibilities and the dyads gives the bound.
 
 **Resonance.** For `r|M` one must allow extra candidates. There are at most C possible private primes r. For each, the AP fixes `4Gd²` by `q≡−4Gd² mod r` and `0<4Gd²<r`. For each local table normalization `G=A g, d=D₀ a` divide by `4A D₀²`, then take the squarefree kernel to recover g, hence a. Also `s<4Gd` is fixed by `s r≡−1 mod 4Gd`, so j is known. There are only polynomially many normalizations in U. Substitute the resulting `G,d,j` into each reading. All integer roots identical in k (for nonzero equations) are the extra candidates, at most `D³` triples per specialization, testable from the progression before seeing any donor. By §2 the other successes cost `O(H^{1−c₂})` inputs as before, adjusting `c₂` for log factors. This proves §5. In particular one cannot simply assume that all algebraic transfers are rare *relatively* on a chosen progression: planting an entire table index in its modulus can collapse the three parameters.
+
+## 6. A transfer outside the algebraic test
+
+Try smaller donor primes q in a half-interval below the target prime p with `p≍H`. Use (1). Set
+
+    h=gcd(k,p−q),       t=k/h.                                       (3)
+
+**Actual implication.** If `q≡p t mod 4Gd`, then ES(p). Indeed `k≡−q mod 4Gd` makes t a unit there so this is equivalent to `4Gd|p+h`. Now `h|p+4Gd²` by (1), and `h` is coprime to `4Gd` since `h|k`. Hence
+
+    C′=(p+h)/(4Gd),        j′=(C′+d)/h
+
+are positive integers. Reinsert them in (1) with level h in place of k. This shortens the donor's full direct level by t while refitting both large factors. It is not enough that the donor got `k≡−q`; the extra congruence uses the **actual quotient** t. All of this also works for any common divisor h, not just the gcd.
+
+**What can one still force?** Put `γ=(3−α)/4−η`, with `β<γ` (the interesting rare-family case). Fix *any* integer `1≤M≤H^B` before sampling q, e.g. the entire modulus used to select donors. Even simultaneously with §4's pruning one can keep the RELAY supply and ensure that, on the surviving answers, every successful transfer of this form satisfies
+
+    h/gcd(h,M) > Z^δ,               h < exp(K U^γ),                    (4)
+
+for some fixed `δ>0`, `K>0`. The exceptional set can depend on M. The assertion is for **every** divisor in (3) on such an answer, not that every answer is like this.
+
+*Proof.* First remove all `G,d` with `gcd(p+4Gd²,M)>Z^δ`. For fixed d in its range the fraction of G removed on a dyad is `O(Z^{−c})` for sufficiently small δ: the linear polynomial `p+4Gd²` in G is primitive since `d<p`. Apply §2's large-prime/small-divisor split to divisors of M at threshold `Z^δ`, using (2) with degree one and `Z^δ` shorter than the G interval. Next remove all pairs with `4Gd|p+h` for some `h≤Z^{2δ}`. For one h the count of possible G on a dyad of length W is
+
+    ≤(2W)^{1−σ} Σ_{v|p+h} v^{−1+σ} ≤ W^{1−σ} Z^{o(1)} O(1)
+
+for fixed `0<σ<β/2`, by the same Euler product as (2). Take `2δ<.008σ`. These two deletions satisfy §4's deletion 1 and prove the first bound of (4).
+
+For the other end simply count all k divisible by some `h|p+4Gd²` above `exp(K U^γ)`. On any k interval of length N as in §4 this costs at most
+
+    N exp(−σ K U^γ) Σ_{v|p+4Gd²} v^{−1+σ} + τ(p+4Gd²).
+
+The sum is `exp(o(U^γ))` by `σ<β<γ`; the divisor bound gives `H^{o(1)}` for the last term. Sum over `G,d,j` (total k lengths `O(H U³)`) and take `σ K>2`. These discarded inputs fit the full exception allowance. ∎
+
+**Sharp gap / next test (Assessment).** Can one force `q≡p(k/h) mod 4Gd` with an h in (4) by choosing q specially **after** exposing the answers? A selection progression cannot just plant h in M and invoke RELAY, even though its exception exponent allows a progression of cost `Z^C` for arbitrarily large fixed C. And prescribing h only to then seek `G,d` with `4Gd|p+h` and `h|p+4Gd²` is the original tied test again. One would need an extra argument controlling the divisors of the realized k against `p−q`; neither the private-prime concentration nor the local freedom supplies it. No exclusion of one exceptional success among all q, or of using several answers jointly.
