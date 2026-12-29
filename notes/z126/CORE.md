@@ -4,22 +4,28 @@
 
 Result: At 2521 a primitive `5+5` refit preserves the whole **state (4) at one cut** and exposes a paying outer label; no middle label on **any** sum-minimizing winding-three pair pays, and all three-pivot tests at all cuts of depths 2, 6 and 10 fail with the least common inward label.
 
+R2 result: A depth-five transfer divides an inner label by a neighbor and can pay Type I from an arm off the K4 locus (`y>1`, i.e. `K(u,v,w,b)≠p`). On selected progressions (§9) there can be arbitrarily many such asymmetric refits with the *same* rigid opposite arm, all giving distinct triples at one inverse label. These primes already have unrestricted winding one (`2399|p+32`); the construction is about combining refits, not descent from a global minimum three. At 3835969 none of the three payment labels of the example occurs among the three conventional labels of any K4.
+
 Label: PROVED rel. [TILT](../z124/TILT.md) §§1–5, [EISEN](../z114/EISEN.md) §§5,6,8,10 for the word dictionary, [MINWIND](../z115/MINWIND.md) §7 and [OFFAXIS](../z124/OFFAXIS.md) §1 for trace conventions. CERTIFIED finite arithmetic in §4 (author and independent Opus engines, set-level agreement). §5 CONDITIONAL on Schinzel H, alternatively on a lower bound for linear prime tuples (also Dirichlet, and standard quadratic ideal and unit facts in the alternative).
 
-Scope: One prescribed prime `p≡1 (4)` in §§1–4. A payment and a restriction on local descent, **not** ES in general. Minima at **exact** winding three, not a prime with unrestricted minimum odd winding three. No symmetry or prescribed midpoint condition.
+R2 label: §§7–9 PROVED rel. the same word dictionary, [SWITCH](../z121/SWITCH.md) §1 and Dirichlet for infinitude; only the additional simultaneous minimum claim in §9 is CONDITIONAL on Dickson. §10 examples CERTIFIED (author engine plus two independent Opus arithmetic replays).
+
+R2 review: Opus 5.5 [C](../../data/z126/xreview/REVIEW_CORE_OPUSC.md) `ac8aa551a`, [D](../../data/z126/xreview/REVIEW_CORE_OPUSD.md) `35e0f5cb4`, both ACCEPT-WITH-FIXES on `0e1f20b1d`. Both checked §§7–10 by hand and independently replayed the four transfers, primality checks and exhaustive K4-label exclusion at 3835969. C tested (16) at M=2,3 (probable primes, including one Dickson example) and bounded F1 screens; D tested M=3 (probable prime) and compared independent lifts (14) with the author's arm sets at 2521, 3361, 4129. Family join checks used the author's construction. No re-audit of upstream results, priority or the subsequent fixes; C R1–6 and D F1–6 addressed.
+
+Scope: One prescribed prime `p≡1 (4)` in §§1–4 and §§7–8; §9 gives sufficient families, not a prescribed-prime supply theorem. A payment and a restriction on local descent, **not** ES in general. Minima at **exact** winding three, not a prime with unrestricted minimum odd winding three. No symmetry or prescribed midpoint condition.
 
 Review: Opus 5.5 [A](../../data/z126/xreview/REVIEW_CORE_OPUS.md) `b211282d9`, [B](../../data/z126/xreview/REVIEW_CORE_OPUSB.md) `b41f13563`, both ACCEPT-WITH-FIXES on `c643580e5`. A checked §§1–4 by hand, replayed §4 independently including arm and output sets, ES list and traces, and read §5. B checked §§5–6, §1–4 dependencies and independently checked triples, pivots, refits and the §3 exit. No fresh review of the upstream geometry, priority or the edits below; A F1–4 and B F1–5 addressed.
 
-Triage: METHOD-CX / BARRIER-SCOPED
+Triage: METHOD-CX / BARRIER-SCOPED (R1); NULL for master-file purposes (R2 positive transfer, not universal supply)
 
 STATUS delta: none
 
 | Screen | Here |
 |---|---|
-| F1 odd squares | The initial odd pair needs the nonsquare sheet (EISEN (5)); a bare continuant identity does not supply that input. |
-| F2 numerator eight | The two width-two alphabets give 4. No extra even Type II multiplier is imposed, so no inference at 241; 131 outside the prime class. |
-| F3 composite | Prime-level realization only. Even requiring all formal labels to be units does not by itself force descent to one: at 4545 use the MIN lane's undoubled `(1,3,7,1,1,10,1241)` and its reverse (unit winding three; no formal one by EISEN §§6,9). No such implication is used. |
-| F4 restricted | Both types; no ★ or `II₁` restriction. At 3361 the winding-one minimum half-sum is 30 by TILT §5; at 2521 the López Type A line fails, but the refit below pays Type I. |
+| F1 odd squares | The initial odd pair needs the nonsquare sheet (EISEN (5)); a bare continuant identity does not supply that input. R2 uses the Type I divisibility, impossible for an odd square with unit factors by ET Prop. 1.6. |
+| F2 numerator eight | The two width-two alphabets give 4. No extra even Type II multiplier is imposed; R2's Type I example even has odd D. No inference at 241; 131 outside the prime class. |
+| F3 composite | Prime-level realization only. Even requiring all formal labels to be units does not by itself force descent to one: at 4545 use the MIN lane's undoubled `(1,3,7,1,1,10,1241)` and its reverse (unit winding three; no formal one by EISEN §§6,9). No such implication is used. §10 gives a nonunit arm paying a Type I-shaped identity there, not a formal one. |
+| F4 restricted | Both types; no ★ or `II₁` restriction. At 3361 the winding-one minimum half-sum is 30 by TILT §5; at 2521 the López Type A line fails, but §§3,10 pay Type I. §9 does not assert global sufficiency of this Type I subfamily. |
 
 No local-to-global, signed-to-positive, or group-to-divisor passage. The exact moving factors in §2 are of `pv+b` or `p+4ub`; the final test uses actual divisors. Varying p in §5 is **only to obstruct a method**, not for the exit.
 
@@ -185,3 +191,111 @@ This gives `X^{o(1)}` choices per d,k. For a square coefficient use ordinary fac
 ## 6. Gap
 
 The central exclusion in §4 survives even reselecting **every** optimizer; the outer exclusion does not. A more discriminating question at a hypothetical global minimum three is whether varying the inward labels b (including unequal choices on the two arms) always exposes a paying outer pivot on *some* half-sum optimizer, or permits lowering that sum first on a non-minimal input. The first potential case is (2), where the smaller arm can be peeled at cost two and, on each side, all three-step representations at a prescribed (4) are accessible via (5)–(6). At fixed b the new neighbors must be the two factors of `p+4Ab`, not just elements of a generated subgroup. One test is to start on a `(1,4)` arm with `G=(s,t,j,k)` and try to arrange `t=k=1` by a change of b. That shortcut is absent at 2521 by the Type A miss, so cannot suffice on the exact-cost family in general. At 2521 the common minimum `b=3` fails and the successful `b=5` uses a new factor of `2p+b`. I have no way to force an analogous transition or a contradiction with all the outer misses at one prime. Neither the primitive peels nor the conditional obstruction settle the global problem.
+
+## 7. Round two — dividing an inner continuant on the A side
+
+Use the exact winding-three problem of §1 at `p≡1 (24)`. Following `f4a824c28:notes/z126/MIN.md` §§2–3, an A approach here is an arm of total depth five (`i+j=5`, normalized as in §1) ending at label 2; a D approach ends at label 4 with `X≡Y≡5 (8)`. This D is a *state*, not the arithmetic multiplier below. The two contents are the gcds g,h of TILT §2 (6), respectively on f A and g B powers, and on f B and g A powers. At a hypothetical global odd minimum three with middle half-sum three, §1 forces these two states. Here is the part of MIN's rigid exchange needed below, checked directly. For any
+
+    p+16=q Q,    q≡5 (8),    Q≡5 (8),
+
+the arm
+
+    F=((Q+3p)/8),     G=(1,1,1,(q+3)/8)
+
+has state `(4;q,Q,4)` by (2) of TILT. Indeed read the four g switches first, giving `2,3,4,q`, and then the f switch. Thus the odd-depth labels are `2,4,4` (MIN's A—D—D), with inward half-label 2. Straight joining at 3 with **any** A approach works by (1). One may change all five runs on the A side and keep the rigid end. We need neither a common optimizer theorem nor a bound for completion of arbitrary prefixes; these substitutions already give actual returns, so satisfy any necessary cut-price tests.
+
+**Transfer.** On an A approach `(u,v,w;s,t)` of §2 set
+
+    K=4vw−1,    e=4us−p,    X=us,    y=4wb−e.
+
+The following two simple divisions suffice:
+
+    y | s,      w | u² (s/y).                                      (11)
+
+They give a Type I solution with first denominator X and inverse label **`n=K/y`**. There is no assumption that the interior reaches label 1. In particular a nontrivial change of inverse label from K to `K/y` is allowed. Compare the three tests on K4 in [MINWIND](../z115/MINWIND.md) §2 and the additive Type I condition in [DUAL](../z122/DUAL.md) §6 (the elementary divisor test itself is not new).
+
+**Proof.** From (6) or TILT (2),
+
+    y=K e−4w s,              t y=u K−w+1.                           (12)
+
+For the second identity use `x=4bt−R, xy=p+4b` and `p=eR−4ub`, or expand the full `(3,2)` label. For arms inside actual prime returns we have `p∤us` by TILT §1 and the no-wrap rule of SWITCH §1 applied to the axis labels `2u,2s`; on formal arms impose `gcd(p,us)=1` separately. Thus `(s,e)=1`. Then `y|s` implies `y|K`, hence `y|w−1`. Conversely `y|K` implies `y|s`, since `(K,4w)=1`. Put
+
+    H=s/y,      m=w H,      n=K/y.
+
+Then `en=4m+1`, and the second test is precisely `m|X²` since `X=uyH` and `(w,y)=1` by `y|w−1`. With `g=gcd(X,m)`, put
+
+    a=X/g,    r=m/g,    D=g/r,    z=a n−r.
+
+Indeed `r|g` by coprimality with a, `X=D a r, m=D r²`, and
+
+    e z=a+p r,     4D r z=p n+1,     r+z=a n.                       (13)
+
+In particular `z>0`. Thus `r,z` are opposite divisors at `Y_n`, or `a,p r` at `p X`. The denominators are
+
+    X,    D a z,    p D r z.
+
+The first two are units at p by `p∤X` and (13). This proves the transfer independently of a successful search among any other divisors. ∎
+
+**Which payments does this cover?** For an additive Type I datum `X=(p+e)/4`, `m|X²`, `n=(4m+1)/e` integral, `p∤X`, define `a,r,D,z` as above. The complete inverse of (11) at this datum is
+
+    w|m,   y | gcd(X w/m, w−1),   4w | n y+1,                      (14)
+
+requiring `X w/m` integral. Here y is positive and `gcd(c,0)=c`. Recover
+
+    H=m/w,   s=y H,   u=X/s,   v=(n y+1)/(4w),
+    t=u n−(w−1)/y,   b=(e+y)/(4w).
+
+Keep `t>0`. Indeed `en=4m+1` makes b integral and `n y+1≡0 (4)` makes `y≡1 (4)`. Since `y|(X w/m)` we have `u∈ℕ`; (12) then holds and `v e−s=b`, giving label 2 and `x=(p+4b)/y>0` by the recurrence. Also `yur=aw` and `(y,w)=1` give `y|a`, so `u²H=wDa²/y²` is a multiple of w as required by (11). This proves both directions. The choice `y=1` is available iff `4r | n+1`: necessarily `r|w`, and conversely take `w=r` (`t=a n−r+1>0`). In that case `p=K(u,v,w,b)` in our undoubled-list convention: `4wb−1=e`, `s=v e−b`, `p=4us−e`. Thus all additive data with `m|X` lift by `w=y=1`, but the extra choices in (14) are real. In this paragraph the inverse classifies projections **by (11)**, not all other tests on a K4 or on its completion.
+
+## 8. Making the test before the arm, with b free
+
+Here is a version that need not start with a payment or even a five-step word. Take any y congruent to 1 modulo 4 and any `w≡1 mod y`, both positive. Choose a positive v with `4v≡1 mod y`, set `n=(4vw−1)/y`, and vary b. The full supply needed for this particular transfer at the given p is
+
+    H=n b−v>0,     e=4wb−y>0,
+    u=(p+e)/(4yH) a positive integer,    w | u² H,    u n>(w−1)/y.    (15)
+
+Indeed `n e=4w H+1`, so `s=y H, t=u n−(w−1)/y` give (12) and (11). Conversely all passing arms arise this way. In the presence of the D arm the straight join at 3 by (1) gives a positive pair, hence an actual prime return by EISEN §10; SWITCH §1 via TILT §1 then supplies `p∤us`. Without such a join check `p∤us` separately. This test need not preserve either the starting powers or b of a given optimizer. It does not require solving all factorizations in both boxes of §2: `H` must divide `n p+1`, from `n(p+e)=4n u y H`, and `H≡−v (n)` fixes the inverse image b once H is selected. This is a divisibility test on actual divisors, not a way of forcing their existence.
+
+A useful distinction: `y|s` and `y>1` do not force a shrink. They require a factor *on the other alternating class* from w and u. In the family below the two TILT contents are both one, even though (11) holds.
+
+## 9. Many asymmetric refits with a fixed rigid end
+
+For each positive integer M there is a reduced progression in `529 mod 840` such that **every sufficiently large prime in it** has M different A approaches with different b, each passing (11), with the *same* rigid D approach from §7. Both contents on each arm are one. These M exact threes exhibit M **different Type I triples at a single inverse label** `n=123`. None of these triples is obtained from a `y=1` arm by (11), even with the two nonmultiples of p exchanged. Infinitude follows from Dirichlet. Under Dickson one may further take infinitely many such primes with all these returns minimizing the middle half-sum at exact winding three, and every such optimizer forced to pair A and D. The last statement does not assert that every optimizer pays by (11).
+
+Take `y=5,w=11,v=14` so `K=615`. For each of M distinct nonnegative j specified below let
+
+    b=29+55j,     d=323+615j,     H=11d,     e=1271+2420j,
+    u=(p+e)/(220d),               t=123u−2.
+
+These are (15), since `123 e=4·11²d+1`. Impose
+
+    T=3·840·2420·2399,    j≡0 mod T·491·983,
+    p≡3835969 mod T,        123p≡−1 mod lcm(all d).                 (16)
+
+Each d is prime to `123 T·491·983` (use `323=17·19` and `615=5·123`); the progression is compatible and reduced. We have `220d|p+e` since `d|p+e`, `d` is prime to 220 and `220|3835969+1271`. Also `11∤u`, since `(p+e)/220≡7 mod 11`. Thus `gcd(u,w,t)=1` and `gcd(v,s)=gcd(14,55d)=1`. The D arm exists using `q=5`, and each of its contents is one from its entries 1. All the inequalities of (15) hold for large p. By (13) the arithmetic parameters are `D=d, a=5u, r=11, z=615u−11`. The denominators X differ between j's and are linear in p; the other nonmultiples `D a z` grow quadratically for each fixed j. Thus the triples are different. The small nonmultiple would require `4·11 | 124` to come from (11) with `y=1`. For the other, (13) exchanges r and z, now with `4z>124`. There is no alternative choice of the reduced ratio: at X the other two denominators have ratio `p r/a`, with `(r,a)=1`; at `D a z` it is `p z/a`, with `(z,a)=1`.
+
+The factor 2399 in T is included solely to keep the global minimum explicit. Every prime so obtained has **unrestricted minimum one**: `2399≡−1 (16)` divides `p+32`, so take the crossed splice of §1 at depth one on each side with half-labels 2 and 4.
+
+For the conditional clause ask that `p, p+4, (p+8)/3` be prime. These linear forms are admissible on (16): at primes dividing T the residues are units by checking `3835969,3835973,1278659` (the modulus includes `3·rad(T)`); at primes dividing d use `123·4−1=491` and `123·8−1=983`. All other primes exceed three and the slopes are units. Now `p+4` prime prevents half-sum two. Both 3 and `(p+8)/3` are 3 modulo 8, so (1) leaves only A and D at half-sum three. ∎
+
+## 10. Tests and the remaining gap
+
+**3835969.** Take `j=0` above. The three primes just requested really are prime here. On the left and right use
+
+    (54,14,11;17765,6640),     (1534388;1,1,1,1).
+
+The states are `(2;767217,5,58)` and `(4;5,767197,4)`. Thus `b=29` versus 2. Equations (11)–(13) give
+
+    4/3835969 = 1/959310 + 1/2895284790 + 1/452475739654543.
+
+**No conventional K4 label at this prime exposes this triple.** This is stronger at the example than the `y=1` clause of §9. The three eligible labels for this particular triple are `1271,11577303191,123` by §2; the middle number exceeds p. On any K4 `p=K(U,V,W,B)` the conventional labels `4UV−1,4VW−1,4WB−1` are all below p by strict continuant increase at either end. If a candidate j occurs as an outer one, reverse as necessary to put it last: `X_j=U(Vj−B)`, `B|S_j`. If it is the inner one, `Y_j=(jB−V)(jU−W)`, `V|S_j`, by MINWIND (1) or multiplication. For `j=1271,123` neither `X_j` nor `Y_j` has any divisor congruent modulo j to the negative of a divisor of `S_j` (script below). This tests a necessary condition in every K4 position (outer and inner), using all divisors. It does not test the pivots themselves: for example 1271 pays the additive pivot by construction. K4 itself is present, for example `(909,96,3,1)`. This is a distinction between ways of reaching **one given triple**, not a miss for all solutions at K4 nor a statement about every label after extending those words.
+
+**2521.** Keep the D side `(4,23,1;158,73)` of §4 with `b=3`. Change the A side to `(4,7,3;159,330)` or `(2,4,1;326,30)`. Now b is 2 or 22; (11) gives respectively `(e,n)=(23,83),(87,15)` and denominators `(636,69748,131876031),(652,18908,23833534)`. Both have `y=1`, hence lie on the K4 locus. These are additional exits, not a derivation of the `b=5` exit by (11). The specific D—D supply via `p+16` is absent here (`2537=43·59`, both 3 modulo 8).
+
+**4545.** The arithmetic transfer even works on `(28,1,2;41,195)` with `y=1,b=6`: `(e,n)=(47,7)`, denominators `(1148,111356,36150930)`. Here `gcd(4545,28·41)=1` is checked separately. This is a Type I-shaped identity, not a formal winding one. The label `E₂₀=111` is nonunit, and `4545+16=4561` is prime, so this is not a unit A—D—D argument.
+
+Author's finite checks, trial division and direct integer identities (independent replays listed in §0):
+
+    (ulimit -v 680000; timeout 12 uv run --offline --no-project python -B scripts/z126_core_r2.py)
+
+**Gap.** At a putative global three with middle half-sum three we can use **all** the A approaches, independently of the D end. By (14), a hit of (15) is equivalent to having a Type I triple with a datum liftable by (14) (including `t>0`). This is a proper subfamily of Type I: e.g. Opus D §2.4 found just four of twelve oriented Type I data liftable at 2521. It is a sufficient target, not a weakening of ES: it would be absent at an ES counterexample, so one would need to **force** such a hit or another genuine payment from the winding-three hypothesis. The A state alone does not give `y|s` on a chosen `(3,2)` arm, let alone the second division, and (16) is a supply only on selected progressions. A completion at unspecified higher winding would not fix this. I have no prescribed-prime forcing argument, nor a reduction of larger odd minima or larger middle sums to this case.
