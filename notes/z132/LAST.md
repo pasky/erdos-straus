@@ -6,7 +6,9 @@ Result: At large primes with no `7 mod 8` divisor of `p+16`, off a power-small e
 
 Result (§§5–7): At infinitely many hard primes, **every** divisor `m≡3 mod 4` of `p+16` gives exact direct minimum two, yet every multiple `m z≡3 mod 4` through any fixed multiplier allowance is sterile on **all three** faces. For m containing any of the large prime factors of `p+16` the multiplier allowance is a power. A different payment is separately planted.
 
-Label: PROVED relative to the divisor bound and elementary quadratic-order norm counts specified in §3. §§5–7 additionally use [UNLOCK](../z131/UNLOCK.md) §§1–4 (including its CHARGE and SMALL inputs), Dirichlet, reciprocity, fixed-progression PNT and Mertens, Bombieri–Vinogradov, the fundamental lemma and the semilinear sieve. Sieve at the careful-sketch level of UNLOCK §3. No effective onset or priority claim.
+Result (§§8–10): A whole component with **exactly three rational triples**, sharing any denominator, even the nonintegral one. The direct minima in the component are 2, 4 and 8. This holds even with debt rebounds to a small power of p, at almost all primes subject to supplying the indicated large split of `p+16`; §10 supplies a thin family with that split.
+
+Label: PROVED relative to the divisor bound and elementary quadratic-order norm counts specified in §3. The component theorem itself needs only elementary arithmetic and the divisor bound; its nonvacuity uses the sieve. §§5–7 additionally use [UNLOCK](../z131/UNLOCK.md) §§1–4 (including its CHARGE and SMALL inputs), Dirichlet, reciprocity, fixed-progression PNT and Mertens, Bombieri–Vinogradov, the fundamental lemma and the semilinear sieve. Sieve at the careful-sketch level of UNLOCK §3. No effective onset or priority claim.
 
 Scope: `X<p≤2X`; fixed ε. A necessary restriction on off-level changes, not payment at arbitrary p. No lower bound on solution counts, no advance of the ES exceptional-set estimate and no conclusion at the global debt minimum itself.
 
@@ -211,3 +213,87 @@ Otherwise call a largest occurrence P and take a prime occurrence P′ assigned 
 Indeed with `J=Z/P` fixed, write `C p+E=D_j J P` where `(C,E)=(1,qj)` or `(qj,1)`. P lies in one progression modulo `CW/D_j` since `(J,CW)=1`. Its length is comparable to `X/(W J)` and `≫_{W,q,H}X^β` when relevant; the factor C in the modulus cancels the larger length in the inverse case. Sieve P and the other `d−1` forms through `X^{β/1000}` above Y at level `X^{β/2}` (decrease the cutoff exponent further in terms of H if needed). The roots are distinct: this is a linear change with invertible slope there, since J is rough, and P takes the role of Z. This gives `≪_{H,β}(X/(W J))(log Y/L₀)^d`. The reciprocal estimates and bounded assignments give `O_{H,β}(𝒱/q)` after summing, also over j. Thus taking q sufficiently large leaves the asserted number of primes. ∎
 
 **Limitation.** The planted exit is not deduced from the launch. The proof does not obstruct a multiplier growing at a small marker, e.g. an unrestricted multiple of q. It rules out not just retaining one denominator but also all bounded extensions of any of the launch labels, even if neither old denominator survives. This does not exclude using a different last two outside the family, nor does it force any smaller debt at a prescribed p.
+
+## 8. Rebounds change the label twice, then stop
+
+Use all direct lifts in CHARGE §1, **both** types, with no restriction on credit or coefficient. Write `α=1` for II or `α=p` for I, and use
+
+    0<k<p,   x=(p+k)/4=G a b,   k c=b+α h²a,   (h,b)=1.
+
+Indeed `u=ah`, `a=(u,x/G)` and multiplication by b gives this version of `k|p/α+4Gu²` (all factors of x are units at k). The identity is
+
+    4/p = 1/x + 1/(p G a c) + h²/((p/α)G b c).                     (10)
+
+Call the three **arguments of the reciprocals** the denominators, so the third is `(p/α)G b c/h²`. For a bound U, take as vertices the unordered triples in (10) with `h≤U`, merging identical triples, and put an edge whenever two vertices share **any one** denominator (as a rational number). No partial factor match is required or sufficient. This differs from [RAW](../z112/RAW.md) §§1–5's unrestricted-height two-slot graph, where even Type II has connectedness; also from [REMDESC](../z116/REMDESC.md) §§11–13's remainder-cost graph. Here the bound is on the reduced root after cancelling the paid divisor, not the raw root u or a remainder; there is no sorting or compactness requirement on u. Only `k<p` is used.
+
+**Theorem.** Fix `0<ε<.01`, `ρ=ε/100`, `U=X^ρ`. Except at `O_ε(X^{1−δ})` primes satisfying (1) in `X<p≤2X` for some `δ>0`, the following holds simultaneously for **every**
+
+    n z=p+16,     n,z≡3 mod 4,     min(n,z)>X^ε.
+
+Put `C=(n+1)/4`, `Z=z+16`, `x₀=(p+z)/4=C z−4`. There is a whole component consisting of the following three triples. The table gives **all** lifts at their direct k through U, all Type II. Parameters `v,w` are positive integers.
+
+    k                x       pGac    third denominator   h     (G,a,b,c)
+    z                x₀      pC      p x₀ C /4           2     (1,1,x₀,C)
+    z+16             C z     pC      p C z /16           4     (C/v²,v,z v,v), v²|C
+    z+16(n+2)        C Z     pC      p Z /64             8w    (w²,C/w²,Z,1), w²|C, 8w≤U.
+
+In particular the unrestricted direct minima at these three levels are exactly **2, 4, 8**, respectively. None of the three integral direct denominators or the common `pC` admits **any** ES completion. One may change k at least twice and allow an arbitrary number of further changes retaining a denominator, even at debts far above eight, without ever reaching debt one. The component is a clique, not a directed descent statement. No exclusion is asserted if a move releases every denominator or if intermediate triples need not be of shape (10).
+
+**The common slot; no averaging.** Both n and z are `3 mod 8` by (1). Thus C, Z and `x₀` are odd. Also `(C,Z)=1`: `k=Z+64C, x=C Z` gives `4x−k=p`, and both factors are smaller than p. All three k in the table are direct by the size of n,z. The entries verify (10) by substitution; the choices `v=w=1` always work. All third denominators are nonintegral.
+
+Suppose a lift has `Gac=C`. For Type I, `k|(1+4G a²h²)` and `k c=b+p a h²` imply `p|(4Gac−1)` by `b(4Gac−1)=p(c+a h²)`, impossible since `4C−1=n<p`. In Type II, `n b=p c+h² a`, so
+
+    n|h²a−16c,       n|G a²h²−4,       n|64G c²−h².                (11)
+
+Also `(h,c)=1` by `k c=b+h² a`. If the first dividend vanishes, a and c odd force `4|h`, and `h²|16` since `(h,c)=1`. Then `h=4,a=c`, giving row two. Otherwise `max(a,c)≥n/(16+h²)`. Thus G times the smaller factor is `O(U²)`. The respective second or third dividend in (11) has size `O(U^6)<n`, so vanishes. The second gives `G=a=1,h=2` by oddness, hence row one. The third gives `G=w²,c=1,h=8w` by `(h,c)=1`, hence row three. No squarefreeness of G is needed.
+
+## 9. Locking both new direct denominators
+
+We rule out all other cheap lifts at each of the three k. All counts over p here are absolute `O(X^{1−δ})` with constants depending on ε. Each k in a row is odd, and `h` in a proposed lift is prime to k by `k c=b+α h²a`.
+
+**First row.** As in §2, now modulo z and allowing h, the congruences are
+
+    II:  b≡−h²a,   G a²h²≡4,    G b²≡4h²;
+    I:   b≡16h²a,  4G a²h²≡−1,  G b²≡−64h².
+
+Equality `G a²h²=4` gives row one by oddness. Equality `G b²=4h²` gives `h²|G` by `(h,b)=1`, impossible since G,b are odd. All other dividends are nonzero, including `b−16h²a`. Thus `max(a,b)≫z/U²`. Fix G, h and the smaller factor; the corresponding nonzero dividend gives divisor-many z. Count the larger factor in its class modulo z, then `p=4Gab−z`. The dyadic product `Gab≪X` gives `≪X^{1−ε+o(1)} U³` inputs including the choice of h and rounding.
+
+**Second row.** Assign the factors of `x=C z` to slots
+
+    G=γ z₁,  a=A z₂,  b=B z₃,       C=γ A B,  z=z₁ z₂ z₃.
+
+At `k=z+16` we have `p≡−64C mod k`. Hence the tests are
+
+    II:  k|B z₃+h² A z₂;        I:  k|z₃−64γ A²h² z₂.             (12)
+
+All factors of x are units at k; in I cancel B. In II if either A or B exceeds `U²`, or in I if either γ or A exceeds `U²`, fix z with its factorization, h and the other two factors of C. The large variable is restricted to divisor-many classes modulo k (a unit square-root test in A in I), giving `≪X^{1+o(1)}/U` choices since `γ A B z≪X`, including rounding and the cost of h. These data determine n and p.
+
+Otherwise write the dividend as `D z₃+E z₂` with nonzero `|D|,|E|≪ U⁸`. It cannot vanish by positivity in II, parity in I. Thus the larger of `z₂,z₃` is `≫k/U⁸` and z₁ times the smaller is `O(U⁸)`. If `z₃≥z₂`, multiply by `z₁z₂` and use `z≡−16 mod k`. We get `E z₁ z₂²=16D` since the sizes are `O(U^24)<k`. When `z₂>z₃` similarly `D z₁ z₃²=16E`. Both identities are impossible in I by sign; the second is impossible in II by oddness of `D=B`. The first in II says `G a²h²=16 C`. Thus `h=4v₀` by oddness and `b=z a v₀²`, forcing `v₀=1` since `(h,b)=1`. This gives exactly row two.
+
+**Third row.** Here `x=C Z` but `k=Z+64C`. Make the same assignments as above with `Z=Z₁ Z₂ Z₃` in place of z. Keep h fixed and take a largest factor among `γ,A,B,Z₁,Z₂,Z₃`, calling it y; it is `≫X^{1/6}`. With the other five fixed, k is linear `L y+M₀` with positive coefficients. It must divide the value at y of
+
+    F=b+h²a     (II),       F=4G a²h²+1      (I).
+
+Unless `F(−M₀/L)=0`, k divides a fixed nonzero integer of polynomial size, namely `L^{deg F}F(−M₀/L)`. This costs `≪X^{5/6+o(1)} U` inputs: count the five factors of product `≪X^{5/6}`, h, and the divisor choices for k recovering y. No coprimality with L is required.
+
+In II the zero requires b and a to occupy opposite terms of `Z+64C`, in the following precise sense. If y occurs in a and C, the ratio `h²a/b` must be `64C/Z`; if y occurs in b and Z, the same ratio follows. The other two ways to occupy a or b give `h²a/b=Z/(64C)`, impossible by parity. A y in G does not occur in F. Thus `G a² h²=64 C²`, giving `G=w²`, `w a h=8 C`. Write `h=8u`, so `w a u=C`, `w b=u Z`. Now `u|w` by `(h,b)=1` and `w/u` divides both C and Z, hence `w=u` and we obtain row three.
+
+In I a zero at a negative argument requires degree one, so y occurs in G. When it occurs in Z this requires `4G a²h²=Z/(64C)`, impossible by parity. When it occurs in C it requires `4G a²h²=64C/Z`, hence `a h² Z²=16 b`. Thus `Z|C` by `Gab=C Z`, impossible since `Z>1` and `(Z,C)=1`. This finishes the direct tests.
+
+## 10. Sharing the rational slot; actual supply
+
+None of the four integral slots of the table can occur in an ES triple: for `pC` use (2), and for the direct slots use §9 since any completion gives a debt-one lift by the direct criterion in §2. Thus in a neighboring rational triple none can be the third argument in (10), since an integral third argument already gives ES. The other two integral arguments, one a p-unit and one divisible by p, are distinguished. So §§8–9 handle every neighbor sharing an integral slot.
+
+Suppose instead the shared denominator is the third, `p/W` with W rational. It must be the new third as well, by nonintegrality. Write the new first arguments as `x′,pY′` and put `R=4−W`. Then
+
+    p/x′+1/Y′=R,          R Y′≡1 mod p.
+
+In the congruence W is a p-integral rational, as seen directly from the three rows. Thus `Y′≡C mod p`. In fact `Y′<p`. In the three cases respectively,
+
+    4p/R = p+p/(x₀ C−1),      p+16 p/(p+z),      p+16n−256/z.
+
+The first correction is `o(1)`, and the other two expressions are within `o(1)` of `p+16` and `p+16n`. Each nearby integer is `1 mod 4`. Hence `4x′−4p/R≥2`, since `x′>p/R`. With `R=4−o(1)` and `x′<p/2`, we have `Y′=x′/(R x′−p)<p`. Thus `Y′=C`, so the triple itself was unchanged. This proves the claimed component theorem. ∎
+
+**Nonvacuity.** In §§5–7 one can require B composite. In §6 discard prime B by the upper fundamental lemma at level `X^.2` on the W-progression, sieving B and p up to a sufficiently small fixed power (depending only on H), the remaining `d−2` forms through `X^β`, all above Y. This costs `≪_H (X/W)(log Y/L₀)^d β^{−(d−2)}=O_H(√β 𝒱)`, absorbed by taking δ small before fixing β and q. B contains a prime `3 mod 8` since B itself is `3 mod 8` with split support. Use this prime as n and the rest of `p+16` as z; both are `3 mod 8` and exceed `X^β`. Apply §8 with `ε=β/2`, discarding the power-small exceptional set, negligible on the fixed-progression scale. Thus the prescribed payment of §5 can coexist with the entire isolated component. In fact for the chosen n even `z+16` and `z+16(n+2)` fail as direct payment levels, not a consequence of the bounded-multiplier exclusions alone.
+
+**Gap.** Only denominators, not the numbers labeling their prime factors, generate the graph of §8. One can try nonlocal changes involving the small factors of the old labels or a new ray as in RAW §1. The conclusion does not obstruct these in general; it concerns a controlled starting population at soluble p, not every minimizing two at a hypothetical counterexample.
