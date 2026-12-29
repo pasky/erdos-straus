@@ -20,7 +20,9 @@ Review: Independent cross-lab Opus, all ACCEPT-WITH-FIXES.
 * [C](../../data/z132/xreview/REVIEW_KIT_OPUSC.md) `e0d7595ea` and [D](../../data/z132/xreview/REVIEW_KIT_OPUSD.md) `37739efb3` on `d08def5d9` §§5–6 and §0 additions: tensor lemma, both attempts, support ranges, (3), supply interfaces and bridge. Toy checks included conductor products, phase inequalities and Fourier identities; not full reviews of §§1–4.
 * [E](../../data/z132/xreview/REVIEW_KIT_OPUSE.md) `18ccf8fad`, [F](../../data/z132/xreview/REVIEW_KIT_OPUSF.md) `7f313d872` and [G](../../data/z132/xreview/REVIEW_KIT_OPUSG.md) `40ec121ad` on `5f6d09278` §7 and §0 changes: ambient counts, Kummer identification, ramification, conductor and error budgets, Fourier test, generation and §4 interfaces. Toy checks included power symbols and exceptional twists. All three identified the missing union in §7.3 for nonconstant order tuples, corrected below.
 
-These audits do not cover the post-review edits, a reproof of the inherited lock or Hughes machinery, independent verification of the GRH inputs or uniform explicit-formula source, external Lean checks, numerical onset or priority. CUT and review links resolve on integration; pins identify the texts on separate branches.
+* [H](../../data/z132/xreview/REVIEW_KIT_OPUSH.md) `cce9bd46b` on `b5cf31d64`: re-audit of §7.3 (union fix confirmed, bounds unchanged), §7.2 (including the explicit-formula input as stated) and §0, also the §7 preamble and §7.4 tail. Not a re-audit of §§1–6, §7.1 or the rest of §7.4.
+
+The post-review edits to §§1, 5 and 6, including the new **List limit** paragraph, remain unreviewed. These audits do not include a reproof of the inherited lock or Hughes machinery, independent verification of the GRH inputs or uniform explicit-formula source, external Lean checks, effective onset or priority. CUT and review links resolve on integration; pins identify the texts on separate branches.
 
 Triage: NULL (pointwise partial transfer; §§5–6 shorten the scales for the bounded-order quotients, not necessarily §4's arbitrary lists; §7 works only at the longer scale).
 
