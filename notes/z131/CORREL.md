@@ -145,7 +145,7 @@ Outside the asserted exceptional fraction both deviations are below `Mm₀/4`. T
 
 ## 5. Tilt and limits
 
-Take F to require exactly `j=⌊ρw⌋` primes in `P₀`. Then `μ=L^{-1+ρ−ρ log ρ+o(1)}`: the reciprocal mass is `(1+o(1))w`, and the probability is `∏(1−1/q)` times the degree-j elementary symmetric function of `1/(q−1)`. The latter is `(∑ 1/(q−1))^j/j!` up to relative `o(1)` by bounding collisions of j independent draws using `q>L^{10A+20}`. Apply Stirling.
+Take F to require exactly `j=⌊ρw⌋` primes in `P₀`. Then `μ=L^{-1+ρ−ρ log ρ+o(1)}`: the reciprocal mass is `(1+o(1))w`, and the probability is `∏(1−1/q)` times the degree-j elementary symmetric function of `1/(q−1)`. The latter is `(∑ 1/(q−1))^j/j!` up to relative `o(1)` by bounding collisions of j independent draws using `q>L^{10A+9}`. Apply Stirling.
 
 Outside a further `O_A(|U|L^{-2A})` b, simultaneously for all s, the distinct factors below or above the tested range contribute `o(w)` to `ω(n_s)`. Indeed let `r=⌊w/√(log w)⌋`. If there are ≥r small primes `≤L^{10A+9}`, take r of them. If there are ≥4r primes above `X^{1/w²}`, take the r smallest; the product is at most `n_s^{1/4}<X^.3`. In either case all candidate products are at most `X^.3`, the reciprocal mass of the prime range through `X^.3` is `O_A(log w)`, and CRT over products costs `≪ (O_A(log w))^r/r!+O(X^.3/|U|)` per s (primes dividing `4sB` are impossible). This saves any fixed log power. On marked labels the K bands add just K. This proves (1), enlarging A at the outset if necessary.
 
@@ -159,5 +159,7 @@ Indeed the K bands all lie in 𝓜 eventually. Require F to insist on exactly `�
     μ=L^{−D(.5505)+.5505 log(1−η)+o(1)}.
 
 The cost exponent `D(.5505)−.5505 log(1−η)<.121` is strictly below `D(.55)=.12118…`, and `.36−.121>.233`. Hence the profile theorem, the tail estimate above and a union bound over `s∈S, q∈𝓜` for `q²|n_s` (cost `≪X L^{.36−20}+X^{o(1)}`) prove (4a). For large w this supplies at least `.55w` and at most `.551w` medium primes. This is a count at **each** nonexceptional b irrespective of how a later choice is made among the s.
+
+**Exact .55 variant (4b).** Under the same conditions, one can instead demand `ω_𝓜(n_s)=⌊.55w⌋` and exponent one on 𝓜, dropping the condition on total ω. Take `⌊.55w⌋−K` prime divisors in `P₀∩𝓜` and impose **no** condition outside 𝓜. Here `μ=L^{−(1−η)D(.55/(1−η))+o(1)}`. The cost is strictly below `D(.55)` for fixed η>0 in this range, since `t D(.55/t)` has derivative `1−.55/t>0` on `[1−η,1]`. Thus one again has at least `|S| L^{−D(.55)}` such negative bits outside `O(X L^{−.233})` b.
 
 The result changes the population and the statistic in BIT §3; it does not prove a two-shift estimate at the original polynomial-size AP modulus. The inverse-density cost in the multiplier count is genuine in the displayed second-moment argument, even with arbitrarily good off-diagonal cancellation. For the remaining step one needs actual divisors of `bs` to supply all the local signs and a short root at the chosen `4bs−1` (or a different payment). A low number of factors there, or even the negative bit at many multipliers, is not that assertion.
