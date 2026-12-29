@@ -6,11 +6,13 @@ Result: At every sufficiently large hard prime the two-drop supply can retain `�
 
 Label: PROVED relative to [COSINE](COSINE.md) §§1–3,5 at `daab2c924` and the inputs there, in particular [CORREL](CORREL.md) §§1,5,6 (also `48288297a`), Hughes arXiv:2612.15815v1 **as adapted there**, and Dirichlet GRH (external Lean check reported in [z84 LIT_SCOUT](../z84/LIT_SCOUT.md) §2; both unrefereed), Mertens, CRT and elementary estimates. §2 does not use any of the analytic inputs. The third drop in §4 is CONDITIONAL on (6) below as well. §5 separately verifies (6) with an exceptional count, PROVED relative to Mertens and elementary CRT/profile estimates. No effective onset.
 
+Result (§6, PROVED rel. the same profile and GRH inputs): At fixed p, **even allowing the correction to be chosen again** from the allowed columns, no preselected collection of `exp(L^.515)` correction values can serve a positive fraction of the actual pairs in §3. Even allowing the multiplier choice too, `exp(L^.024)` values miss almost all the actual b there.
+
 Scope: At fixed p; the debt minimizes over both types, all lifts and all credits at each **selected** level, not over levels. We do not obtain inverse-log density of the debts alone or an ES conclusion. Not an estimate on every collision in the unthinned population of COSINE §5.
 
 Review: none.
 
-Triage: NULL for STATUS (pointwise partial descent).
+Triage: NULL for STATUS (pointwise partial descent); §6 BARRIER-SCOPED for limiting the collection of corrections.
 
 STATUS delta: none.
 
@@ -21,7 +23,7 @@ STATUS delta: none.
 |F3 composites|Primality in gcd and character projections. No prediction at 4545.|
 |F4 restricted|Not even an integral solution, let alone ★, López or II₁ at 409,2521,3361.|
 
-All sampling in §§1–4, even near squares, fixes p. §5 averages p to price the congruence cost only. The large counts are of unpaid minima. In the collision estimate the residue class is tied to the divisor, but we need only **upper** bounds; the final tied-divisor payment remains open.
+All sampling in §§1–4,6, even near squares, fixes p. §5 averages p to price the congruence cost only. The large counts are of unpaid minima. In the collision estimate the residue class is tied to the divisor, but we need only **upper** bounds; the final tied-divisor payment remains open.
 
 ## 1. Statement
 
@@ -73,7 +75,7 @@ For feasible boxes, every pair has `Z_i Z_j≫g` by the determinant bound. Moreo
 
 Indeed in the Boolean test of CORREL §1 require **no** primes of `P₀` outside COSINE's `M=[L²⁰,exp(L^τ)]`, in addition to the stated exact count inside. Here `τ=1−10⁻⁷` and the fixed marked bands are inside M eventually. This costs just `L^{−10⁻⁷+o(1)}` extra in the independent probability by Mertens, as in CORREL §5 (4a); the primes outside the entire tested range contribute `o(w)` except on `O(X L^−2)` b there. Thus COSINE's lower count `2J L^{−D_τ(ρ)−.00005}` of negative bits before rank deletion still holds (`J` the dyad size), with the exceptional fraction still `o(L^−β)` by its (5). Rank-failure, square and spacing deletions are unchanged: their upper bounds need only the exact count in M, not the extra restriction.
 
-The number of squarefree correcting products of the `vw` allowed primes of b is then `2^{vw−ω(n)+1}` by full rank and the negative bit, so at least `L^.0004` by `(v−ρ) log 2≥.0005` in COSINE (5). At most `L^{o(1)}` choices can have product below `H₀`: each prime exceeds `L²⁰`, so at most `√w/20` primes can occur. We can select `g≥H₀`; COSINE's use of COVER is uniform for this choice. Select one c per pair as there. This gives (1).
+Retain `⌊L^{σ−D_τ(ρ)−.0001}⌋` surviving multipliers at each of `≥X L^−β` such b; this still gives the stated pair lower bound. The number of squarefree correcting products of the `vw` allowed primes of b is then `2^{vw−ω(n)+1}` by full rank and the negative bit, so at least `L^.0004` by `(v−ρ) log 2≥.0005` in COSINE (5). At most `L^{o(1)}` choices can have product below `H₀`: each prime exceeds `L²⁰`, so at most `√w/20` primes can occur. We can select `g≥H₀`; COSINE's use of COVER is uniform for this choice. Select one c per pair as there. This gives (1).
 
 **Few possible large parts.** Put `Z=X^{1/(1000w)}`, `t=⌊w/√(log w)⌋` and split `n=A Q` with A containing all powers of the primes `≤Z`. Except on `O(X L^−20)` integers `1≤n≤8XL`, we have
 
@@ -147,3 +149,38 @@ Multiplying and summing gives total at most
 Here `vℓ−d−I−D_τ(ρ) = κ + e + (v−ρ)ℓ + .002 < κ+.043` by COSINE §§2–3 (`e≤.01933+o(1)` and its rounding rule). Markov at `X L^{2κ+.16}` and the profile count give the stated exceptions. ∎
 
 Thus the gcd weight costs only `L^{o(1)}` **in this average**. At a single p, (7) has a rounding error of one per compatible pair and c, not a fraction of order `1/N`. The large-prime disjointness of §4 does not remedy that error.
+
+## 6. A fixed-p obstruction to restricting the corrections
+
+Return to the joint profile of §§1,3. Write `A₀=.01933`, `t=.599`, `ℓ=log 2`; retain `I,d,v,e` from COSINE §2, so `d=D_t(v)`, `β=d+I+e`, `d+e≤A₀+o(1)`. Let Γ be **any** collection of positive integers, allowed to depend on p and on the entire population. Count pairs `(b,s)` in the indicated ranges with the selected b and `F=b²+4p` profiles, and with `n=4bs−1` having `⌊ρw⌋` M-primes, none dividing F. Count a pair if **some** `g∈Γ`, a squarefree product of the M′-primes of b, makes `−pg` a unit square at every M-prime of n. No sign requirement at the other primes, no arrival or root-size test.
+
+* For `|Γ|≤exp(L^.515)` there are `≪X L^{κ−.003}` such pairs. In particular even choosing anew, Γ misses a proportion `1−o(1)` of the pairs actually used in §3, and also of the representatives in §4.
+* For `|Γ|≤exp(L^.024)` there are `≪X L^{−β−.002}` such pairs, hence at most this many distinct b even if s is chosen anew in the dyad under the same n profile. This misses a proportion `1−o(1)` even of the distinct b in §4: their number is at least `X L^{−β−.0002}` by §1's pair bound and §3's cap of `L^{σ−D_τ(ρ)−.0001}` selected multipliers per b.
+
+**Proof.** Write `δ=.515` or `.024`, `u=δ+.0001`. Fix s and a candidate g with `j=ω(g)≤vw`. The cost of `g|b` is `1/g`, forcing j of the b-hits. At the other primes the b, n, F lists are disjoint on the counted pairs. The no-other-hit factor remains `L^{−t−2τ+o(1)}` as in COSINE (6): omitted factors of g and possible coincidences of n and F (primes dividing `1+64ps²`) have negligible reciprocal mass. The mass for n in the list numerator, however, is only `τw/2+o(w)` by GRH, since the nonprincipal character of `−pg` has conductor divisible by p and modulus at most `4pG_*`. Use the same estimate from `L²⁰` for the F-hit masses `h_i w+o(w)`. Thus, with `m=⌊ρw⌋`, `m_i=z_i h_i w`, the normalized count at fixed g is at most
+
+    (1/g) L^{−t−2τ+o(1)} (tw)^{vw−j}/(vw−j)! · (τw/2)^m/m! · ∏_i (h_i w)^{m_i}/m_i!.
+
+Here `L^{o(1)}` absorbs uniform `o(w)` errors in each mass. As in §5 the CRT transfer uses upper Bonferroni to an even order `10⁴ w+O(1)` for the unlisted hits (next term bounded by `(4w)^k/k!`), with power-small total rounding costs even summed over g since `G_*=p^{o(1)}`.
+
+For fixed j the sum of `1/g` over the candidates is at most
+
+    ((u+o(1))w)^j/j! + exp(L^δ−L^u).
+
+Indeed above `exp(L^u)` use cardinality, below it use Mertens on the available primes. Convolution over j in the b term replaces `t` by `t+u` in its numerator only. By Stirling and summing s the pair count is at most
+
+    X L^{σ−d−I−D_τ(ρ)−ρℓ+v log(1+u/t)+o(1)}.                       (8)
+
+Compared to exponent κ the saving is `ρℓ−e−v log(1+u/t)`. By COSINE §3's rounding, `ρℓ≥vℓ−e−.00057`. Thus at `u=.5151` the saving is at least
+
+    2D_t(v)+v log(2t/(t+u))−2A₀−.00057+o(1)
+    ≥ 2t−√(2t(t+u))−2A₀−.00057+o(1) > .0034+o(1).
+
+Compared instead to `−β`, the saving at `u=.0241` is at least
+
+    D(v)+D_t(v)−v log(1+u/t)−A₀+.002−10⁻⁷+o(1)
+    ≥ 1+t−2√(t+u)−A₀+.002−10⁻⁷+o(1) > .0029+o(1),
+
+since `σ=ρℓ−.002`, `ρ≤v<1`, `D_τ(ρ)≥D(v)−10⁻⁷`. Both minima follow by differentiation; the final decimal comparisons follow by squaring. This proves the two bounds. ∎
+
+This explains why a global restriction on g cannot simply erase the cost of summing corrections while retaining this supply. It does **not** preclude a small exceptional subpopulation with a fixed correction, another profile (in particular the nearly full split profile in [THIRD](THIRD.md) §2 at `a6b426195`), or counting a different statistic.
