@@ -2,13 +2,13 @@
 
 ## §0
 
-Result: At 2521 a primitive `5+5` refit preserves the **entire** cut matrix and exposes a paying outer label; no middle label on **any** sum-minimizing winding-three pair pays, and even all three-pivot tests at all eligible cuts fail with the least common inward label.
+Result: At 2521 a primitive `5+5` refit preserves the whole **state (4) at one cut** and exposes a paying outer label; no middle label on **any** sum-minimizing winding-three pair pays, and all three-pivot tests at all cuts of depths 2, 6 and 10 fail with the least common inward label.
 
-Label: PROVED rel. [TILT](../z124/TILT.md) §§1–5, [EISEN](../z114/EISEN.md) §§5,6,8,10 for the word dictionary, [MINWIND](../z115/MINWIND.md) §7 and [OFFAXIS](../z124/OFFAXIS.md) §1 for trace conventions. CERTIFIED finite arithmetic in §4 (one Python engine, no independent replay yet). §5 CONDITIONAL on Schinzel H, alternatively on a lower bound for linear prime tuples (also Dirichlet, and standard quadratic ideal and unit facts in the alternative).
+Label: PROVED rel. [TILT](../z124/TILT.md) §§1–5, [EISEN](../z114/EISEN.md) §§5,6,8,10 for the word dictionary, [MINWIND](../z115/MINWIND.md) §7 and [OFFAXIS](../z124/OFFAXIS.md) §1 for trace conventions. CERTIFIED finite arithmetic in §4 (author and independent Opus engines, set-level agreement). §5 CONDITIONAL on Schinzel H, alternatively on a lower bound for linear prime tuples (also Dirichlet, and standard quadratic ideal and unit facts in the alternative).
 
 Scope: One prescribed prime `p≡1 (4)` in §§1–4. A payment and a restriction on local descent, **not** ES in general. Minima at **exact** winding three, not a prime with unrestricted minimum odd winding three. No symmetry or prescribed midpoint condition.
 
-Review: none
+Review: Opus 5.5 [A](../../data/z126/xreview/REVIEW_CORE_OPUS.md) `b211282d9`, [B](../../data/z126/xreview/REVIEW_CORE_OPUSB.md) `b41f13563`, both ACCEPT-WITH-FIXES on `c643580e5`. A checked §§1–4 by hand, replayed §4 independently including arm and output sets, ES list and traces, and read §5. B checked §§5–6, §1–4 dependencies and independently checked triples, pivots, refits and the §3 exit. No fresh review of the upstream geometry, priority or the edits below; A F1–4 and B F1–5 addressed.
 
 Triage: METHOD-CX / BARRIER-SCOPED
 
@@ -41,7 +41,7 @@ For `p≡1 (8)` and `A+C≤3`, either there is such a payment or, orienting from
 
 Indeed at label 2 peeling is automatic and at 4 the only other possibility is 5, its own inverse mod 8. In (2) straight `q=3` always works. If `p≡1 (24)` it works crossed as well, the mate being `(p+8)/3`. Thus at a global odd minimum with no Type II and half-sum ≤3, `r≡3 (4)` and we have a cheaper even return with the **full other arm** retained.
 
-Both shrink gcds g of TILT (6) in (2) are one. On the left this follows from `g|A`. On the right `g|2`, but `X≡1 (4g)` by the continuant recurrence: in the two even-length factors all nonconstant terms contain at least one of each alternating type, and in the product of the two deleted-first factors of odd lengths at least one carries `2g` and the other 2. More explicitly, on the f list every A power is divisible by g, on the g list every B power; an even-length continuant is `±1 mod 4g`, and the odd g tail starting in B is `0 mod 2g`. The same congruence holds for the other gcd h when present, by using the f tail (and any empty-prefix deleted-first term is zero). So the right arm even has `h=1`.
+**Primitive** means just that the two shrink gcds g of TILT (6) are one. This holds in (2). On the left this follows from `g|A`. On the right `g|2`, but `X≡1 (4g)` by the continuant recurrence: in the two even-length factors all nonconstant terms contain at least one of each alternating type, and in the product of the two deleted-first factors of odd lengths at least one carries `2g` and the other 2. More explicitly, on the f list every A power is divisible by g, on the g list every B power; an even-length continuant is `±1 mod 4g`, and the odd g tail starting in B is `0 mod 2g`. The same congruence holds for the other gcd h when present, by using the f tail (and any empty-prefix deleted-first term is zero). So the right arm has **h odd**, not necessarily one. For example at `p=769`, `F=(1,18,2), G=(195,11)` has state `(4;61,13,6)`, `g=1, h=3` (Opus A F1).
 
 **A restriction on moving the middle.** For any two labels q and Q at distance `j≥1` on a common antidiagonal of the rectangle,
 
@@ -55,7 +55,7 @@ At r=3 write the whole left arm as `(F,G)` of lengths `(3,2)`, `(1,4)` or `(5,0)
 
     (2A; x,y,2b),         xy=p+4Ab,      p∤b.                       (4)
 
-Here `2b` is the inward label at depth three obtained by backing off one step on **each** tape. The last shape is excluded since the boundary `z` there is a multiple of p. There is at most one `(1,4)` refit: `x,2b` are the full g continuant and its penultimate, so successive ceiling divisions recover its digits from the end. Then `2A=2u x−p K(G without first)` determines the f power u. Check the positive lists and (4).
+Here `2b` is the inward label at depth three obtained by backing off one step on **each** tape. The last shape is excluded since the boundary `z` there is a multiple of p (also `K(F)≥6` at length five). There is at most one `(1,4)` refit: `x,2b` are the full g continuant and its penultimate, so successive ceiling divisions recover its digits from the end. Then `2A=2u x−p K(G without first)` determines the f power u. Check the positive lists and (4).
 
 **Two-box refit.** For all `(3,2)` replacements put
 
@@ -69,7 +69,7 @@ At u try the positive factorizations `R e=p+4ub`, recovering `v=(R+1)/(4u), s=v 
 
     t=(x+R)/(4b),     w=(y+e)/(4b)       positive integers.          (6)
 
-These are **all** conditions. A new factorization can change both initial powers, the inner letters and both depth-two labels R and e, without changing either actual neighbor in (4), any subsequent run, or the half-sum. At the smaller state `(2b; e,R,2u)` one is not preserving the full chart.
+These are **all** conditions. A new `(3,2)` factorization can change both initial powers, the inner letters and **all three** depth-two labels, without changing either actual neighbor in (4), any subsequent run, or the half-sum. Within this shape, (4) preserves the rectangle for `i≥2,j≥1`, **not** the entire grid. At the smaller state `(2b; e,R,2u)` one is not preserving the full chart.
 
 *Proof.* The first three steps give `E₂₀=R, E₁₁=e, E₂₁=2(v e−s)=2b`. This implies both factorizations and conversely either test gives `v e−s=b`. The neighboring entries `E₂₂,E₃₁` are x,y by (6); the determinant gives (4), so the remaining rectangle follows with no re-rounding. Since `e≥3`, `p+4ub≥3(4uv−1)`, implying `h(3h−b)≤(p+3)/4` at `h=min(u,v)`. This proves (5). ∎
 
@@ -99,7 +99,7 @@ Not **one** label at depths 2,6,10 pays by the three pivots (§4). In the v box 
 
     748, 4004, 42899857.
 
-The selection of the new arm needs no successful denominator test on the old data. It need not preserve an old projected slit. It also cannot be explained by finding overlooked divisibility of individual powers.
+The selection of the new arm needs no successful denominator test on the old data. It need not preserve an old projected slit. Here `g=h=1` on all three displayed arms; in the two displayed joins 16 of 45 grid entries change, including the depth-six label at `(6,0)` (Opus A F2).
 
 **Whole-matrix scaling cannot change a higher winding to one.** Even if we take an arbitrary positive rational diagonal conjugation of the **entire** first word F and ask only that the new pair have integral positive words (allowing all possible recodings), a one-turn result requires that the original already have one turn. In fact any other based positive pair at the same p with the same two absolute diagonal entries, even interchanged, satisfies this rigidity.
 
@@ -119,11 +119,11 @@ This is not a prime where global odd winding three is known or even possible: `(
 
 To enumerate *all* arms one need only traverse one bounded shuffle per arm. Choose a minimum-sum shuffle from `(1,0,0,−p)` to the prescribed endpoint. As in TILT §4 a step increasing by `δ≥√p` would continue increasing by at least δ at each subsequent step (at a mixed corner interchange the steps to get `d_i²≤p+d_{i−1}d_{i+1}`). The endpoint is ≤4, impossible. So after j steps one can bound the label by `1+j⌊√p⌋` on that shuffle. The script tries all next positive labels in class `−x mod 2d` or `−y mod 2d` in this range, retaining the actual prefixes. This covers all word pairs even when **some other** shuffle runs far outside the box.
 
-[Script](../../scripts/z126_core.py), single engine. Separately inside the script the ES list uses sorted denominators `p/4<x≤3p/4` and positive divisors of `(px)²` up to px for the two-term remainder. The nine triples give 21 distinct unit pivot labels. For Type II with denominators `X,pY,pZ` use trace parameter `Y+Z`; for Type I `x,y,pZ` use `Z(x+y)²/(xy)`. Compare with `|2−4N|` on the word. The script also checks every joined matrix by direct shear multiplication and recomputes labels from the two continuants. Membership of `(abs(trace)+2)/4` would be necessary for a same-absolute-trace payment; the extra test with `−2` in the script is not needed.
+[Author script](../../scripts/z126_core.py), independent Opus replay as in §0. Separately inside the script the ES list uses sorted denominators `p/4<x≤3p/4` and positive divisors of `(px)²` up to px for the two-term remainder. The nine triples give 21 distinct unit pivot labels. For Type II with denominators `X,pY,pZ` use trace parameter `Y+Z`; for Type I `x,y,pZ` use `Z(x+y)²/(xy)`. Compare with `|2−4N|` on the word. The script also checks every joined matrix by direct shear multiplication and recomputes labels from the two continuants. Membership of `(abs(trace)+2)/4` would be necessary for a same-absolute-trace payment; the extra test with `−2` in the script is not needed.
 
     (ulimit -v 680000; timeout 12 uv run --offline --no-project python -B scripts/z126_core.py)
 
-There are 71 left and 27 right arms, 7,668 join records (not quotienting duplicate words), 12,853 distinct depth-six labels, the first three `3, 843, 1263`. There are 2,520 records missing also at both outer depths; the common-3 restriction gives 64 records, all missing. For the slightly different test of allowing any `A+C≤5`, all divisors `3 mod 4` of **either** central inventory together give just `3,43,59,843`, none paying even when ignoring (1). At six the labels 23 and 111 pay; the displayed one-turn pair attains six by selecting its starts and finishes of lengths 2 and 4.
+There are 71 left and 27 right arms, 7,668 join records (distinct output word pairs in these orientations, checked by Opus A), 12,853 distinct depth-six labels, the first three `3, 843, 1263`. There are 2,520 records missing also at both outer depths; the common-3 restriction gives 64 records, all missing. For the slightly different test of allowing any `A+C≤5`, all divisors `3 mod 4` of **either** central inventory together give just `3,43,59,843`, none paying even when ignoring (1). At six the labels 23 and 111 pay; the displayed one-turn pair attains six by selecting its starts and finishes of lengths 2 and 4.
 
 ## 5. Conditional separation by an arbitrarily large factor
 
@@ -137,7 +137,7 @@ The distinction between retaining a small middle and leaving it is not just the 
 
 Thus no bounded-factor control of this secondary objective suffices to leave exact cost three, even at some inputs with many primitive realizations and a direct way out. This is a **method counterexample conditional on a prime-values hypothesis**, not a lower bound for all descent procedures or for any hypothetical counterexample to ES.
 
-**Patterns.** Write `H=B²`, `J₀=1+4H`, and let `h=1,…,H`. Use p near 1 in the congruence sense. Require the following to be prime:
+**Patterns.** Write `H₀=B²`, `J₀=1+4H₀`, and let `h=1,…,H₀`. Use p near 1 in the congruence sense. Require the following to be prime:
 
     p,   T_h=(p+4h)/(1+4h),
     (p+j)/(1+j),   (p j+1)/(1+j)     (3≤j≤J₀, j≡3 mod 4).           (7)
@@ -146,35 +146,35 @@ Arrange that every displayed form is `1 mod L` for an arbitrarily large fixed fa
 
 The remaining possible labels from `p+4h` have the form
 
-    q=F T_h,    F|1+4h,   F≡3 (4),   J=(1+4h)/F,   p=J q−4h.         (8)
+    q=F T_h,    F|1+4h,   F≡3 (4),   J₁=(1+4h)/F,   p=J₁ q−4h.       (8)
 
-Here `J≥3`, q grows, and q specializes to F at `p=1`. For the inverse pivot also require
+Here `J₁≥3`, q grows, and q specializes to F at `p=1`. For the inverse pivot also require
 
     Y_q/S_F = (p q+1)/(F+1) prime.                                (9)
 
-This quadratic is irreducible: in q its discriminant up to rational squares is `16h²−4J`, and `(2h−1)² < 4h²−J < (2h)²` since `J≤(1+4h)/3`. Write `Y_q=S_F W`. Modulo q, after multiplication by `4S_F`, its divisors are represented by positive constants bounded by `4S_F²`: use `4S_F W≡1`. So they cannot be opposite for q large.
+This quadratic is irreducible: in q its discriminant up to rational squares is `16h²−4J₁`, and `(2h−1)² < 4h²−J₁ < (2h)²` since `J₁≤(1+4h)/3`. Write `Y_q=S_F W`. Modulo q, after multiplication by `4S_F`, its divisors are represented by positive constants bounded by `4S_F²`: use `4S_F W≡1`. So they cannot be opposite for q large.
 
-**The two linear moving pivots.** Put `N=S_q` or `X_q`. Then `N≤(J+1)q`, `N(1)=S_F`; impose `N≡S_F mod L` too. Any payment in `pN` requires `a b|N` and one of
+**The two linear moving pivots.** Put `N=S_q` or `X_q`. Then `N≤(J₁+1)q`, `N(1)=S_F`; impose `N≡S_F mod L` too. Any payment in `pN` requires `a b|N` and one of
 
     a+b≡0,     b−4h a≡0   (mod q),                                (10)
 
-since `N<p` for large p. If `b=4ha`, then `4h|N` would force `4h|S_F`, impossible. Otherwise `max(a,b)≥q/(4h+1)`. Hence the larger is `N/l`, with `l≤(J+1)(4h+1)` and the smaller ≤l. Choose L divisible by all these l and all `4h` in advance, so `l|S_F`. Now on any unbounded family of hits pass to fixed l, smaller variable and congruence choice. The quotient by q in (10) is bounded as well, so can also be fixed. Both sides are affine in q. Equality must therefore persist at `q=F`, giving opposite positive divisors of `S_F` modulo F (`−4h≡1 mod F`), impossible. This proves both exclusions.
+since `N<p` for large p. If `b=4ha`, then `4h|N` would force `4h|S_F`, impossible. Otherwise `max(a,b)≥q/(4h+1)`. Hence the larger is `N/l`, with `l≤(J₁+1)(4h+1)` and the smaller ≤l. Choose L divisible by all these l and all `4h` in advance, so `l|S_F`. Now on any unbounded family of hits pass to fixed l, smaller variable and congruence choice. The quotient by q in (10) is bounded as well, so can also be fixed. Both sides are affine in q. Equality must therefore persist at `q=F`, giving opposite positive divisors of `S_F` modulo F (`−4h≡1 mod F`), impossible. This proves both exclusions.
 
 **Simultaneous arms and admissibility.** Take m distinct primes `r≡5 mod 8` dividing `2p+1` and m further such primes dividing `p+1`, by imposing these classes on p, not by assuming anything about typical prime factors. For each in the first list take
 
     F_arm=((2p+1)/r),    G_arm=((r+3)/8,1,1,1),
 
-and in the second replace `2p+1` by `2p+2`. Indeed the g continuant is r and the deleted-first continuant 4. Thus the labels are 2 and 4 respectively, the x neighbors are `r≡5 (8)`, and `xy≡p mod 4A` gives the required y classes. These are positive formal arms. Every combination joins at 3 and the first arm pays independently by §2. There is no half-sum two join since `p+4=5 T₁` has no divisor `3 mod 4`. All possible sum-three joins are primitive by §1 since `p+8=9 T₂` with `T₂≡1 (8)`.
+and in the second replace `2p+1` by `2p+2`. Indeed the g continuant is r and the deleted-first continuant 4. Thus the labels are 2 and 4 respectively, the x neighbors are `r≡5 (8)`, and `xy≡p mod 4A` gives the required y classes. These are positive formal arms. Every combination joins at 3 and the first arm pays independently by §2, here with denominators `X_R,2pX_R/r,2pX_R`, `R=(r+1)/2`. There is no half-sum two join since `p+4=5 T₁` has no divisor `3 mod 4`. All possible sum-three joins are primitive by §1 since `p+8=9 T₂` with `T₂≡1 (8)`.
 
 To justify the simultaneous primality, first take `p=1+M t` with M sufficiently divisible to impose all fixed congruences, make all polynomials integral and make them identically 1 modulo each prime up to their total degree. This works since every expression in (7),(9) takes value 1 at `p=1`. Choose the auxiliary primes r outside M, larger than the total degree, by Dirichlet, avoiding also the finitely many prime divisors of the numerators and denominators of those expressions at `p=−1/2,−1`. None vanishes there: in (9) vanishing would require `F=4(1+4h)/(8h−1)` or `(1+4h)/(4h−1)` respectively, both less than 3. Restrict t to the required progression by CRT. At the new primes there is no zero by construction; at primes dividing M use the original point `t=0` modulo that prime (still reachable since the r's do not divide M), and elsewhere use the total degree bound (in the original t variable the constant terms are 1). The integer polynomials have positive leading coefficients, are irreducible over the rationals, and are jointly admissible. Schinzel H gives the claim. This uses a growing family of progressions as B or m grows, not uniform bounds in either parameter.
 
 **Alternative with linear forms only.** It suffices that the admissible list (7) alone, in the same fixed progression, have `X^{1−o(1)}` simultaneous prime values for `X<p≤2X` along arbitrarily large X. For (8) we can discard all inverse hits at a cost `O_{B,ε}(X^{2/3+ε})` **integers**. Here are details so the alternative does not assume quantitative information for a quadratic. A hit gives
 
-    4d a b=J q²−4h q+1,  a+b=k q,   a≤b.
+    4d a b=J₁ q²−4h q+1,  a+b=k q,   a≤b.
 
-Hence `d a k≪X` and `q|4d a²+1`, giving `k≪a`. At `a≤X^{1/3}` fix a,k and use `b | J a²−4h k a+k²`, nonzero by the same nonsquare discriminant. At larger a fix d,k with `d k≪X^{2/3}`. Then
+Hence `d a k≪X` and `q|4d a²+1`, giving `k≪a`. At `a≤X^{1/3}` fix a,k and use `b | J₁ a²−4h k a+k²`, nonzero by the same nonsquare discriminant. At larger a fix d,k with `d k≪X^{2/3}`. Then
 
-    d(k q−2a)²=R q²+4h q−1,      R=d k²−J.
+    d(k q−2a)²=R q²+4h q−1,      R=d k²−J₁.
 
 For `R=0` there are boundedly many d,k and `O(√X)` possibilities. Otherwise
 
