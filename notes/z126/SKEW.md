@@ -2,15 +2,15 @@
 
 ## §0
 
-Result: Iterated skew cuts generate Θ even resetting to zero-period products each round, but at 193 and 2521 one round from all silent elementary donors gives Type II at tilt 2 while missing every nonzero period in the currently tested family.
+Result: Iterated skew cuts generate Θ even with zero-period resets, though one round at 193 and 2521 misses all nonzero tested periods (§5); if the first χ-negative index is born in unseeded batch ≤2, then Type II holds or every batch-2 negative belongs to a length-five `(3,3)/(3,3)` pair with the four exterior powers of `G_x,G_y` signed divisors of `h=(p−1)/4`.
 
-Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8 (period, signs, word dictionary and two tessellations), [TWIST](../z123/TWIST.md) §§1–3,5 and [PERIOD](../z124/PERIOD.md) §§1–4 (tilted generation), elementary divisor bound; §5 obstruction and §§7–8 numerical examples additionally CERTIFIED (exact Python, coverage below).
+Label: PROVED rel. [EISEN](../z114/EISEN.md) §§5,6,8 (period, signs, word dictionary and two tessellations), [TWIST](../z123/TWIST.md) §§1–3,5 and [PERIOD](../z124/PERIOD.md) §§1–4 (tilted generation), elementary divisor bound; §5 obstruction and §§7–8 numerical examples additionally CERTIFIED (exact Python, coverage below). R2 §§9–11 PROVED rel. §§1,7–8 and the same period/word inputs; §11 sign formula also rel. TWIST §3 and PERIOD §7 (arm weight). The conditional Type II and I exits are elementary with explicit denominators; §11 numerical observations are DATA.
 
-Scope: Primes `p≡1 (4)`, `p≥13` for the rank and elimination results, including both bases and signed, not just directed, words. Iteration permits an arbitrary product before reimposing silence. Ambient means in Θ, not F. In the one-round obstruction the donors, **not** their arbitrary ambient conjugates, supply the pieces; even the outputs' ambient normal closure is tested. The tested family there is TWIST head-pass ∪ PERIOD unlisted `D≥11`, plus PERIOD's sharpened 11 at 2521; adding 2 would invalidate (4). No uniform nonzero period on the tested subgroups; no ES or eventual ES claim.
+Scope: Primes `p≡1 (4)`, `p≥13` for the rank and elimination results, including both bases and signed, not just directed, words. Iteration permits an arbitrary product before reimposing silence. Ambient means in Θ, not F. In the one-round obstruction the donors, **not** their arbitrary ambient conjugates, supply the pieces; even the outputs' ambient normal closure is tested. The tested family there is TWIST head-pass ∪ PERIOD unlisted `D≥11`, plus PERIOD's sharpened 11 at 2521; adding 2 would invalidate (4). No uniform nonzero period on the tested subgroups; no ES or eventual ES claim. R2: no assertion that a negative occurs by the specified layer, or that all synchronized cases pay.
 
-Review: Cross-lab Opus at `2c500940c`, all ACCEPT-WITH-FIXES. [A](../../data/z126/xreview/REVIEW_SKEW_OPUS.md) `82a1afb3e` §§1–3 by hand, free basis on six small primes, signed triples on three, growth from P on eight and elimination versus independent hull growth at 19 primes ≤193. [B](../../data/z126/xreview/REVIEW_SKEW_OPUSB.md) `1e47ad647` §§1–6 including independent §4 matrices, §5 upper certificate and multiplier exclusions at both primes; additionally independent elimination versus two-hull BFS through 241, length-two equivalence below 700, shape checks below 1500 and early exit below 1200 (prime ranges `p≡1 (4), p≥13`). [C](../../data/z126/xreview/REVIEW_SKEW_OPUSC.md) `509844044` §§7–8 including full elimination and §8 tests at all 233 primes `13≤p<3400`, `p≡1 (4)`, and equality with the §5 upper-bound engine at rounds 0–3 of 11 primes ≤241. A/C §5 table replays used the author's script. No independent audit of EISEN/TWIST/PERIOD internals. A F1–5, B F1–5, C F1–8/S1–2 addressed.
+Review: Cross-lab Opus at `2c500940c`, all ACCEPT-WITH-FIXES. [A](../../data/z126/xreview/REVIEW_SKEW_OPUS.md) `82a1afb3e` §§1–3 by hand, free basis on six small primes, signed triples on three, growth from P on eight and elimination versus independent hull growth at 19 primes ≤193. [B](../../data/z126/xreview/REVIEW_SKEW_OPUSB.md) `1e47ad647` §§1–6 including independent §4 matrices, §5 upper certificate and multiplier exclusions at both primes; additionally independent elimination versus two-hull BFS through 241, length-two equivalence below 700, shape checks below 1500 and early exit below 1200 (prime ranges `p≡1 (4), p≥13`). [C](../../data/z126/xreview/REVIEW_SKEW_OPUSC.md) `509844044` §§7–8 including full elimination and §8 tests at all 233 primes `13≤p<3400`, `p≡1 (4)`, and equality with the §5 upper-bound engine at rounds 0–3 of 11 primes ≤241. A/C §5 table replays used the author's script. No independent audit of EISEN/TWIST/PERIOD internals. A F1–5, B F1–5, C F1–8/S1–2 addressed. R2 §§9–11 at `5133bc4e0`: Opus [D](../../data/z126/xreview/REVIEW_SKEW_OPUSD.md) `d46d1eca0` and [E](../../data/z126/xreview/REVIEW_SKEW_OPUSE.md) `f678ac846`, both ACCEPT-WITH-FIXES (D F1–6, E F1–8 addressed). D checked §§9–10 by hand including the sign cases, both exits, independent empty-seed elimination and payment replay at all 328 primes `13≤p<5000`, `p≡1 (4)`, and structure only through batch 2 on `5000≤p<8000`. E independently checked batch shapes and §11 identities through 5200, length-three payments through 2600 by exact rationals, and both examples; by hand §9, §10.1's `|u|≥2` branch and both exits. Neither re-audited §§1–8 or the upstream inputs; the lifting step in the derivation of (9) was covered numerically via its consequences, not independently by hand. No R2 lane script; the two reviews document the independent replays.
 
-Triage: BARRIER-SCOPED / METHOD-CX (§§2,5); skew saturation (§3) is a supply lemma for *ambient* periods only. §§7–8: exact reorganization of Type II search / BARRIER-SCOPED shape lemma, numerics DATA.
+Triage: BARRIER-SCOPED / METHOD-CX (§§2,5); skew saturation (§3) is a supply lemma for *ambient* periods only. §§7–8: exact reorganization of Type II search / BARRIER-SCOPED shape lemma, numerics DATA. R2: BARRIER-SCOPED shape lemma, NULL for uniform supply. Neither §11 conditional exit was decisive below 5000; the Type I example at 1129 lies outside the first-negative regime.
 
 STATUS delta: none
 
@@ -20,6 +20,7 @@ STATUS delta: none
 | F2 numerator eight | The two width-two cycles give `4u` below. No even tilt or even multiplier follows; in particular no 8-payment at 241, and 131 outside the prime class. |
 | F3 composites | The two cycles use the `p+1` prime-projective directions; the four cusp fans and tilted strips are used only at prime level. No transfer from ambient winding at 4545. |
 | F4 restricted | Some tested paying tilt suffices for full II (not asserted necessary), not just ★ or `II₁`. At 3361 the new switch lands in the actual 29 channel despite failure of `II₁`. At 2521 even adding PERIOD's sharp test at 11 does not save one round. |
+| R2 F1–4 | Negative triggers use prime χ, not available on square units. Width two on both tapes gives 4 in §11 with no numerator-eight requirement. No prime-cycle or elimination input is extended to 4545. The exits allow full II or I, not symmetric one or a prescribed slice. |
 
 Fixed p throughout. No inference from averaged counts, congruence closure, parity or a minimum in a restricted cone. The moving class is retained explicitly in §2. The normal-closure result is about **exact integral group membership**; the rank estimate says nothing about whether *one* winning edge is present.
 
@@ -244,3 +245,147 @@ because `P=e_a,R=e_b` and `Ψ` is an involution. This proves test 2 by §7, incl
 Conversely take a paying pair. Its two f indices are of opposite character. Put the later one first, inverting the loop if necessary, so the two paths compared are `Q_x,Q_z` with z born no later than x. The reduced list `W_x W_z⁻¹` has length two. The pivot y of x survives: if z is earlier it uses only old letters, and if simultaneous its unique new entry is different by the pairing (even a self-pair `y=x` cannot be the partner of `z≠x`). Both lists are odd, so after common suffix deletion the remaining lengths sum to two and have equal parity. Only `(1,1)` and `(2,0)` remain as `(0,2)` would lose the pivot. Thus the position of x is at most two. If first, the product has first g index y, and the actual starts have product `|xy|`. The opposite end on f gives test 1 by (2). If second, both surviving entries are from `W_x`, so `W_x=e_a e_y⁻¹ W_z` with z old. Applying `Ψ` gives `W_y=e_z e_x⁻¹ W_a` (no cancellation against x). This is test 2, with `b=z`. ∎
 
 **Sharper gap.** At 2521 the 16 first negative x have positions `(3,3)` eight times, `(2,4)` and `(4,2)` four each, none of the two paying shapes. At 3361 the two first negatives have `(1,1),(3,3)` once each (script above). Thus automatic existence of a paired pivot, even a negative one, does not force either shape at its birth. One concrete next test is to propagate the **old prefixes** P,R in the preceding identities from an unmatched first negative layer to a later `(2,2)` of opposite character or a `(1,1)` with a paying row. The former would not require a separate actual-divisor input; the latter still needs the exact class on `|xy|`. In particular the unmatched `(2,4)` case supplies only one of the two cancellations needed by test 2. Neither this propagation, an alternate Type I exit, nor uniform supply in any tested tilt is established here.
+
+## 9. R2: synchronize the two ends before taking the first negative
+
+Assume `p≥13`. Use §7's one-occurrence rule **starting with the empty set**, numbering the batches of new indices 0,1,2,… . Write `L_i` for batch i (not cumulative), `S=L₀`. A negative means χ-negative. Here are the conclusions:
+
+* `S=±Div(h)`, `h=(p−1)/4`. Every member is χ-positive by §7's zero portal weights (also by reciprocity and the supplement at two). In batch 1 all pairs are `(2,2)` **from both ends**. A negative in this batch pays Type II.
+* If batch 1 has no negative, **every** batch-2 pair is `(1,1)` forward and `(3,3)` backward, vice versa, or `(3,3)` both ways. A negative in either of the first two cases pays Type II. Hence if the first χ-negative index is born in batch ≤2 and Type II fails, every batch-2 negative belongs to the last case: length-five lists, six runs each, and all four exterior powers of `G_x,G_y` signed divisors of h. §11 gives conditional tests there, not a proof of payment.
+
+This synchronization is not just symmetry of the matching. Its key is that three consecutive old entries **at an end** are arithmetically impossible in a newly activated list (§10). The conclusion does not use a global, symmetric or specified-center minimum.
+
+### Order and lengths
+
+The unseeded batches are a **combinatorial re-indexing** of §7. We do not apply the two-hull interpretation of `K_U` at the empty start: it used `1∈U` with tree edge `e_1`, which now counts as outside. We use the involution, old-letter closure, position lemma and lift of length-two reductions. At 2521 the 16 first negatives in §8 were for the **seeded** rounds; unseeded batch 2 has eight negatives, all `(3,3)/(3,3)` (Opus D/E).
+
+An old list uses only old letters, so by the involution no as-yet unmarked list is entirely old. Thus starting without seeds is legitimate: batch 0 gives the singleton lists, containing 1 and h, and thereafter progress follows by comparison with §7 (enlarging the marked set cannot prevent an otherwise available addition). Each round is paired by the same involution argument. Reflection `x↦−x` negates the indices. Reversal and color exchange `x↦−b(x)` reverse the lists and replace every index z by `−b(z)`: invert the portal paths, then exchange A and B on both tapes. This follows also by conjugating by `[0,−1;1,0]`, which swaps the two markings. Both symmetries preserve batches and χ. In particular a backward position means the position counted from the end of the **same list**, and counts as a forward position in this ordering too. The pairing itself is forced independently of the order: in any perfect matching of rows to occurring indices the singleton rows are compulsory, and inductively so are the one-occurrence assignments. The §7 matching is the same since the original two seeds have singleton lists.
+
+Use `f(z)=nearest(p/(4z))` on nonzero centered indices. It is the first power of `G_z` by the strict signed even-fraction bound in §8. The last power is `f(b(z))` by reversal. In particular if `W_z` has one entry then `z∈S=±Div(h)` and `W_z=(h/z)` as in §7. Hereafter statements such as `s|h` permit signed s.
+
+**Two-entry rule.** If `W_x` has at least three entries and starts `s,y` with `s∈S`, then `y∉S` and the last power of `G_y` is `−s`.
+
+Reflect so `s>0`, put `a=h/s`, `x=a+j>0`, `q=4sx−p=4sj−1`. We have `j≠0` since x is not in S. The second power t is nearest to `x/q`, by applying `A^(−s)` on the left and reducing the second column. So `sgn t=sgn j`, `b(y)=−a−t` by the centered B path. We have
+
+    |4st−1| < 2(a+t).
+
+Indeed `x>|q|(|t|−1/2)`; substituting this into `2(a+t)=2(x−j+t)` and subtracting `|4st−1|` gives strictly more than `(4s−2)(|j|−1)` for positive j, or `(4s+2)(|j|−1)` for negative j (use `|t|≥1`). Thus `f(b(y))=−s` since `4s(a+t)−p=4st−1`. If y were in S we would have `f(b(y))=−y` by the singleton formula, hence `y=s` and `b(y)=b(s)=−a`, contradicting `t≠0`.
+
+This already proves the batch-1 assertion. With just one occurrence outside S no two initial or terminal entries can both be old. Hence the length is three with the middle new, on both paired lists. Use §8 test 2, or §7's length-three exit with a singleton partner. These arguments use actual signed words and do not require a tilt to be in the tested range.
+
+**No preimage.** No member y of `L₁` is `f(z)` for any centered index z. Indeed `r=f(y)∈S`, so `U=4ry−p≡−1 mod 4r` and `U≠−1` (else y belongs to S). Thus `4|r|−1≤|U|<2|y|`, implying `|y|≥2|r|`. If `f(z)=y`, monotonicity on the positive half after taking absolute values gives `|z|<|y|`. But then `|4zy−p|<2|z|<2|y|` forces `z=r`, impossible. Thus if a list starts or ends with an index in `S∪L₁`, that index must lie in S (use reversal at the other end).
+
+## 10. The three-old obstruction
+
+Suppose `L₁` has no negatives. We prove that a batch-2 list of length ≥5 cannot begin with three entries `s,y,z` in `S∪L₁`. In this section lower-case x,y,z are consecutive indices only as specified, not necessarily paired; A,B denote the shears and d,λ are local integers. Reflect so `s>0`. By §9, `s∈S`, `y∈L₁`, and, for the first three powers `s,t,c` of `G_x`,
+
+    z=y+c,    G_y=A^r B^u A^v B^(−s),    r∈S,    b(y)=−a−t,    a=h/s.
+
+Letters here denote the signed powers; all are nonzero. Put
+
+    d=4st−1=4ru−1,      U=−4sv−1=4ry−p,      y=uU+s,
+    N=|st|=|ru|,        E=|sv|=|r(y−h/r)|,   R=|r|,    ε=sgn t.
+
+These follow by multiplying `G_y` and comparing its bottom row with `(2(a+t),p)` and top right with `2y`. In particular `s,R` divide **both** N and E. Since the lower right entry p is positive, `tv<0` by the sign of a signed even continuant (strict dominance at every step). Thus
+
+    d=4εN−1,        U=4εE−1,        r<0 ⇒ ε=−1.                        (6)
+
+For the last implication, if `r<0,t>0` then all four powers of `G_y` are negative, giving `ν(C_y)=−1` by the arm weight (as in §7), excluded by hypothesis.
+
+The integer `a−v` is the middle index of `W_y` mod p: it is `−r/d` there, since `d(a−v)=pt−r` by `a+t=r−dv`. This index was born with y, so `k=x−(a−v)≠0`. Define
+
+    m=dx−pt=dk−r,        q=4sx−p=4sk+U,
+    U′=4rz−p=U+4rc,      λ=s−dc.
+
+The signed even divisions on the second column of `G_x` give, after two and three powers, respectively,
+
+    2|m|<|q|,          |q−4mc|=|U′+4kλ|<2|m|.                        (7)
+
+Indeed the reduced columns are `(-2m,−q)` and `(-2m,−q+4mc)`. We need two small consequences of these strict inequalities.
+
+### 10.1. The next old index has the same first power: `f(z)=r`
+
+We show `|U′|<2|z|`. If `|u|≥2`, then `R≤N/2` and `N≥2`. Thus `|m|≥3N|k|` and `|U|>2N|k|` by (7). It follows that
+
+    |c| < |U|/(12N) + 1/3 + 1/2 ≤ |U|/(2N).
+
+Consequently `|U′|≤2|U|` and `|z|≥2|U|−s−|c|>|U|`.
+
+If `|u|=1`, put `ρ=sgn r`, `n=E/R≥1`. Then `N=R`, `z=ρ(4Rn−ε)+s+c` and `U′=4εRn−1+4ρRc`. We have
+
+    |c| < (4Rn+1+4s)/(4(3R−1)) + 1/2 ≤ n/2+9/8,
+
+so `|c|≤n` (including `n=1,2`). For `ρ=ε=1` substitution immediately gives the desired bound: `U′≥−1` and `2z−U′=4R(n−c)−1+2s+2c>0`. If `ε=−1`, use `3R+1` in the denominator to get `|c|<(n+1)/3+1/2`. For `ρ=1` we need `4Rn+1+2s+(4R+2)c>0`. This follows from that bound for `n≥2` (already at `R=s=1`), and from `|c|≤1` at `n=1`. For `ρ=−1` we have `z<0,U′<0` and need `4Rn+1−2s−(4R+2)c>0`. Only `c>0` needs checking. Then k must be positive (`k<0` gives `m>0,q<0`), and `m,q<0`. Use `4Rn+1−4s` in the numerator instead to get `c<n/3+1/2`, hence `c≤n/2`. This proves the inequality. The remaining sign case is excluded by (6).
+
+### 10.2. A forced quadratic exception
+
+If `z∈S`, then `U′=−1` by §10.1. For `ε=−1` we have `|λ|≥3N+1`; for `ε=1` we have `c<0` since `U′=−1` and `r>0`, so `|λ|≥4N`. Both violate `|4kλ−1|<2|m|≤2(5N+1)|k|`.
+
+Thus `z∈L₁`. Write `G_z=A^r B^u′ A^v′ B^(−l)`, so as above
+
+    z=u′U′+l=uU′+λ,         |l|≤min(|ru′|,(|U′|+1)/4).
+
+If `u′=u` this requires `|λ|≤N`, impossible since `|λ|≥3N−ε`. Otherwise `4|λ|≥3|U′|−1`. By (7), with `i=|k|`,
+
+    (12i−4)|λ| < 6|m|+1 ≤ 6((4N−ε)i+R)+1.                         (8)
+
+If `c≠ε`, then `|λ|≥4N−ε+1`, impossible already at `i=1` and with larger slope on the left. With `c=ε`, using `|λ|≥3N−ε` excludes `i≥2` by substitution except possibly `N=1, ε=1`. In that exception `r=s=1`; `k<0` would require `q<0` and then `|q|<4i<2|m|`. For `k>0` use `m=3i−1` in (8), again impossible.
+
+We have `i=1, c=ε`. Since `E≥s`, q has sign ε (a possible `q=−1` violates (7)). Hence `m>0`, `k=ε`. In (8) use `|λ|=4N−ε−s` and `m=4N−ε−r` to get
+
+    8(N−s)+6r < 2ε+1.
+
+Thus `r<0`, `ε=−1`; either `s=N` or `R=N` since both are divisors of N. From (7) and `4|λ|≥3|U′|−1`, now with `U′=−4(E−R)−1`, obtain
+
+    2(E+s)>4N+R,       3(E−R)≤4N−s.
+
+If `s=N`, then E is a multiple of N, `N<E≤R+N`, forcing `E=2N,R=N`. If `R=N`, then E is a multiple of N strictly between N and `3N`, and the first inequality forces `s>N/2`, so `s=N` again. This leaves
+
+    r=−s=−N,      t=−1,    v=2,   p=dU+4rs=28N²+12N+1,    x=7N.
+
+### 10.3. The exception has two more new entries
+
+At this x the first five powers are `N,−1,−1,−1,−1`, by signed division (after the third power the second column is `(-10N−2,−8N−3)`, then `(6N+4,−8N−3)`, then `(6N+4,4N+5)`). Thus the fourth and fifth indices are `(3N+1)/(8N+3)` mod p and one less. Equivalently they are the centered w with `7w≡7N+3` or `7N−4` mod p.
+
+Neither is old. For `N≥5`, write `7w=j p+δ`, with `δ=7N+3` or `7N−4`, `1≤|j|≤3`; `p≥20(7N+3)`. So `|w|>p/9`, `|r₀|=|f(w)|≤2`, and `|4r₀w−p|≥(p−8(7N+3))/7>p/12` since `4r₀ j≠7`. This excludes S. In `L₁` the second exponent `u₀` is nearest to `w/(4r₀w−p)`, so `d₀=4r₀u₀−1` satisfies `3≤|d₀|≤16` by `|d₀−p/(4r₀w−p)|<2|r₀|`. As for y above, `d₀w=p u₀−l₀` with `|l₀|≤(|d₀|+1)/4` (negated last exponent, using `4r₀u₀=4l₀t₀`). But `d₀δ+7l₀` is divisible by p and has magnitude strictly between zero and p: `|l₀|≤4` and `3(7N−4)−28>0`, `16(7N+3)+28<p`. For `N=1,2` the primes are 41,137, with respective w pairs `(19,18),(22,21)`; the first two powers are respectively `(1,1),(2,1)` for both entries, and `|d₀w−p u₀|>(|d₀|+1)/4`. For `N=3,4` the levels 289 and 497 are composite. Thus a single outside entry is impossible, proving the three-old obstruction.
+
+**Conclusion.** Reversal excludes three old entries at the other end too. A batch-2 list has length 3 or 5. At length 3 at least one exterior entry is old, hence in S; a negative therefore pays by the singleton-partner argument in §7 (including the other portal). At length 5 the pivot is precisely in the middle. At length 3 a middle pivot would put both ends in S and would already have been added in batch 1. By §8 a first-position pivot pairs only with first, and by reversal a last-position pivot pairs only with last. Thus if one member has length 3 the other has length 3 as well; otherwise both have length 5. This proves §9's claims, since old endpoints must be in S.
+
+## 11. Two arithmetic exits at a synchronized negative pair
+
+Suppose we are in the remaining batch-2 case of §9, `x↔y`, both lists of length five. Take x negative. Then y is negative as well: the old indices in S are χ-positive by §9 (zero portal weights), those in `L₁` by hypothesis, and the substitution preserves the product of the characters on a list. Indeed on a loop this is `χ(C_u)=χ(u)` from (1), preserved by τ by inversion of the diagonal residue, and `W_1=(h)` with `χ(h)=1`.
+
+Write the **powers**, not switch lists, of `G_x,G_y` as
+
+    (s,t,v,w,j,l),       (σ,t′,υ,ω,ι,λ).
+
+The second list uses distinct symbols for the corresponding powers. In (9) use new scalar names α,β,γ,δ; the shears remain A,B. Then
+
+    δ=1−4st=1−4σt′,            α=1−4jl=1−4ιλ,
+    β=−s−δv=λ+αω,             γ=−σ−δυ=l+αw,
+    p=αδ+4βγ.                                                       (9)
+
+To verify, put `m=y−v,n=x−υ`, the second switch indices. By §8 on the prefixes at a position-three pivot, `Ψ(e_s e_m⁻¹)=e_n e_σ⁻¹`. This lifts without wraps by §7, giving the paired signed three runs `(s,t,−m),(n,−t′,−σ)`; the B powers come from differences in the b-coordinate. Thus `st=σt′` and `pt=σ−δn` by §2. Reversing gives `jl=ιλ`. At the cut after three powers of `G_x` the matrix
+
+    o(A^s B^t A^v)⁻¹ Δ A^x = o(B^w A^j B^l) Δ′ B^(−b(x))
+
+has top left α, bottom right δ, top right `−2s−2δv`, bottom left `2(δx+pt)=2(σ+δυ)=−2(l+αw)`. Exchange x,y to finish (9). In particular `2|β|,2|γ|>max(|α|,|δ|)` by the strict continuant inequalities at the two ends of the two words. Thus `βγ>0`; by reflection use `β,γ>0`.
+
+**Sign interruption.** At least one of α,δ is negative. In fact (1) and TWIST §3 give
+
+    4ν(C_x) = sgn(s)(1−sgn δ) − sgn δ + sgn α + sgn(l)(1−sgn α)    (for β,γ>0).
+
+Indeed the arm numerator is `sgn x` plus the last five signs, using PERIOD §7's Ω calculation. Here `sgn v=−sgn δ`, `sgn w=sgn α` by (9), `sgn x=sgn s`, and t,j have their signs from the two diagonals. Apply the same formula on y. If `δ<0<α`, necessarily `s,σ>0`; if `α<0<δ`, necessarily `l,λ<0`. If both are negative, `s,l` have the same sign, as do `σ,λ`. Thus in the mixed case we can arrange `δ<0<α` by reversal and reflection if needed.
+
+**Mixed case.** Set `q=−δ`, `e=qα`, `N=βγ`. Here `4N=p+e`. The following tests do not require new factors of N:
+
+* If `(α,q)=1` and `s=−λ`, Type II holds. Indeed `β≡−s mod q` and `β≡λ mod α`. Moreover `s|h` and `α≡δ≡1 mod 4s`, so `s|N` by (9). Thus β and s are actual opposite divisors modulo e. For `k=(β+s)/e` take denominators `N,pNk/β,pNk/s`.
+* If `(α,q)=1`, `t=−ι` and `t|βγ²`, Type I holds. Indeed `4βt≡−1` modulo **both** q and α, by `4st=1+q`, `4λι=1−α` and the same two congruences for β. So `R=βt` divides `N²` and `4R≡−1 mod e`. Write `R/N=u/v₀` reduced; both `u,v₀|N`. Then `pu+v₀≡0 mod e` since `(N,e)=1`. With `k=(pu+v₀)/e` use denominators `N,Nk/u,pNk/v₀`. Here `p∤N` since strict dominance gives `p≥4βγ−(2 min(β,γ)−1)²≥4 max(β,γ)−1`. Thus `p∤k` by the displayed formula.
+
+The exchanged tests use γ instead of β. Coprimality in either test can be replaced by checking the indicated congruence modulo e itself; the two residues separately give only the lcm. These tests are transfers **using both ends** of a synchronized pair, not a way to force an arbitrary window.
+
+**Example of the change of type.** At `p=1129`, take `x=385,y=380` with power lists `(1,1,4,5,−1,1)` and `(1,1,9,2,−1,1)` (verify by multiplication in §7). The lists of indices are `(1,376,380,−281,−282)` and `(1,376,385,−281,−282)`. Here `h=282`, `W_376=(1,376,282)` and `W_{−281}=(−1,−281,−282)` by signed division. Hence x,y are in batch 2 and meet the synchronized equations, but 1129 lies **outside** the first-negative regime: batch 1 already has four negatives (Opus D). Equation (9) gives `δ=−3,α=5,β=11,γ=26`, and the sign formula gives odd period. The type-I test works with `t=1=−ι`: `N=286,e=15,R=11,u=1,v₀=26,k=77`.
+
+**DATA (Opus D/E, §0).** At all primes `p≡1 (4)`, `13≤p≤5200`, the first negative appeared in batch 1 or 2 (33 times in batch 2). Only at 2521 were all first negatives synchronized length-five pairs; D's structural pass to `p<8000` found no other such prime or later first batch. Through 5200 the two-negative-diagonal case occurred at 277, 2293, 2797 and 3361. Of the synchronized first negatives, the Type II test passed at 3037 and, only via the direct mod-e form, at 1741, 3613 and 4261. All four primes already had a length-three negative. Type I never passed in this regime. Thus neither exit was decisive in this range.
+
+**Gap.** If the first negative appears by batch 2, the only geometry not automatically paid by §§9–10 is synchronized length five. Synchronization does not force alignment of the two residues in the mixed case or decide the two-negative-diagonal case. For instance the pair at `p=2521`, `x=365,y=723`, has lists `(2,720,723,314,315),(1,360,365,−628,−630)` and powers `(2,1,3,4,1,−2),(1,2,5,2,−2,1)`. The entries 720,360 have lists `(1,360,315),(2,720,630)` and 314,−628 have lists `(2,−628,−630),(−1,314,315)` by §7, giving the synchronized placements. It gives `α=9,δ=−7,β=19,γ=34`, with neither equality in the two tests even after exchange. The separate §7 suffix match works later. A specific missing move is to adjust the two old signed triples giving α and δ so their **same-side exterior** or **opposite middle** powers agree with the signs above, or to change the synchronized row using a later interruption. At a general p the first negative need not be presumed this early: §7 forces some negative eventually, but the three-old argument uses that old nonsingletons have only four powers, not true at arbitrary depth. No ES proof.
